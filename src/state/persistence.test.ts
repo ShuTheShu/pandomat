@@ -234,3 +234,16 @@ describe('sandbox projects', () => {
     app.repository.close()
   })
 })
+
+describe('persistent storage request (found with Firefox)', () => {
+  it('an unanswered permission prompt never blocks saving', async () => {
+    const pending = new Promise<boolean | undefined>(() => undefined) // the user never answers
+    const storage = createStorageController({ mode: 'writable', requestPersistence: () => pending })
+    storage.schedule('a', () => Promise.resolve())
+    await storage.flush()
+    storage.schedule('b', () => Promise.resolve())
+    await storage.flush()
+    expect(storage.store.getState().status).toBe('saved')
+    expect(storage.store.getState().persisted).toBeUndefined()
+  })
+})

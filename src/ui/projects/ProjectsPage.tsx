@@ -1,6 +1,6 @@
 // "Projekte" (level-and-project-model.md §1, security-and-recovery.md): sandbox projects and the
 // working states of levels; open, rename, export, import, restore earlier versions, delete.
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { formatDateTime, t } from '../../i18n'
 import { exportDocument, type ProjectDocument } from '../../state/files'
 import {
@@ -119,7 +119,9 @@ function ProjectCard({ project, active }: { project: ProjectDocument; active: bo
 }
 
 export function ProjectsPage() {
-  const projects = useProjects(sortedProjects)
+  // Select the stable record; sorting in the selector would create a new array on every call.
+  const byId = useProjects((s) => s.projects)
+  const projects = useMemo(() => sortedProjects({ projects: byId, activeSandboxId: undefined }), [byId])
   const activeSandbox = useSandbox((s) => s.projectId)
   return (
     <main className="levels-page" id="main">

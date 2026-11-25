@@ -83,8 +83,10 @@ export function createStorageController(options: StorageControllerOptions): Stor
     store.setState({ status: queue.size > 0 ? 'pending' : 'saved', lastSavedAt: now() })
     if (!persistenceAsked && options.requestPersistence !== undefined) {
       persistenceAsked = true
-      const persisted = await options.requestPersistence()
-      store.setState({ persisted })
+      // Never awaited: Firefox asks the user, and an unanswered prompt must not block saving or export.
+      void options.requestPersistence().then((persisted) => {
+        store.setState({ persisted })
+      })
       options.onPersistenceRequested?.()
     }
   }
