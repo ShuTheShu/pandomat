@@ -10,11 +10,73 @@ Meilensteine gemäß [`roadmap.md`](roadmap.md) (M0–M7). Der Coding-Agent aktu
 | M2 Automaten & headless Simulation | Fertig (25.11.2026), headless; CI-Workflow folgt in M7 | Protokoll „Phase 2“; Commits `c0af576`–`e643ca2` |
 | M3 Welt & Grafik | Fertig (25.11.2026); Animationen für Aufheben/Ablegen folgen mit der Simulationsanzeige in M4 (ADR-029) | Protokoll „Phase 3“; Commits `2f27b90`–`72e2eee` |
 | M4 Programmeditor & Debugger | Fertig (25.11.2026) für die Sandbox; Lernmodus/Leveleditor nutzen dieselben Bereiche in M5 (ADR-030) | Protokoll „Phase 4“; Commits `f61efba`–`1343b02` |
-| M5 Aufgaben & Leveleditor | Offen | – |
+| M5 Aufgaben & Leveleditor | Fertig (25.11.2026) ohne dauerhafte Speicherung: Fortschritt und eigene Level leben bis M6 im Speicher, Export/Import (EDIT-05, PROG-05/06/08) folgt in M6 (ADR-031) | Protokoll „Phase 5“; Commits `cc0cb94`–`42c431f` |
 | M6 Speicherung, PWA & Politur | Offen | – |
 | M7 Android & Release-QA | Offen | – |
 
 ## Protokoll
+
+### 25.11.2026 – Phase 5: Aufgaben & Leveleditor (M5)
+
+**Umgesetzt:**
+
+- **Inhalte:** Eingebaute Level als Modul `content` (ADR-019 ergänzt). Die Datei ist zugleich Golden-Fixture der Referenzläufe.
+- **Core:**
+  - Reine Level-Editierbefehle: Metadaten, Hinweise, Testwelten anlegen/duplizieren/löschen/umbenennen, Hauptwelt, Pflicht, Schrittlimit, Welt, Kriterien.
+  - Geschützte Regeln mit Diagnosen: keine Hauptwelt, Hauptwelt nicht Pflicht, „Programm endet normal“ fehlt.
+- **State:**
+  - Levelbibliothek: eingebaute Level schreibgeschützt; Kopien und eigene Level; Revisionsregel; Referenzlösungen außerhalb der Datei; Lösbarkeitsstatus.
+  - Fortschritt pro Level-ID und Revision.
+  - Level-Sitzung: Testwelt wählen, „Alle Welten testen“, veraltete Ergebnisse, festes Schrittlimit, Hinweise.
+  - Direktsteuerung auf einer Übungskopie; Einführung in drei Schritten; Routen `#/learn…` und `#/create…`.
+- **UI:**
+  - Lernpfad mit Status, Schwierigkeit und „Neue Version verfügbar“.
+  - Level-Arbeitsfläche (breit nebeneinander, schmal mit fünf Reitern); „‹Welt› debuggen“.
+  - „Level erstellen“ ohne Konto, mit Welteditor je Testwelt, Zielen, Prüfung, „Ausprobieren“ und Referenzlösung.
+  - Startseite mit „Lernen“ und „Level erstellen“.
+- Detailentscheidungen in ADR-031.
+
+**Tatsächlich ausgeführte Prüfungen (alle erfolgreich):**
+
+| Befehl | Ergebnis |
+|---|---|
+| `pnpm check` | OK – 293 Unit-/Architektur-/Golden-Tests (neu: 8 Level-Befehle, 35 State-Tests), Typecheck, Lint, Format, Lizenzen, Spezifikationsprüfung (31 ADRs) |
+| `pnpm test:e2e` (zweimal) | jeweils 190 bestanden, 98 übersprungen (Pixel-Baselines nur Chromium Desktop); neu `e2e/levels.spec.ts` (9 Abläufe × 6 Projekte) und Direktsteuerung in der Sandbox |
+| `pnpm build` | OK – Start-Chunk 295 kB (gzip 92 kB; enthält nun Levelbibliothek, eingebaute Level und Level-Checker), Sandbox 275 kB (gzip 80 kB), Graph 253 kB (gzip 87 kB) |
+| Sichtprüfung | Lernpfad, Levelseite (1440 px und 360 px), Leveleditor per Screenshot geprüft |
+| Zwischen-Commit | `f16c81f` einzeln grün (typecheck, lint, format, test) |
+
+**Abnahmefälle (Abdeckung in dieser Phase):**
+
+| Fall | Nachweis |
+|---|---|
+| EDIT-01 | E2E: „Level erstellen“ ohne Konto erreichbar, neues Level angelegt |
+| EDIT-02 | Unit `levels.test.ts`; E2E Kopie ändern, Original im Lernpfad unverändert, `#/create/<eingebaut>` nur Hinweis |
+| EDIT-03 | Unit (neue ID, Revision 1, Herkunft); E2E Kopie im Editor |
+| EDIT-04 | E2E: zweite Testwelt anlegen, einzeln debuggen, alle Welten mit demselben Automaten testen |
+| REF-05 | Unit und E2E: „Lösbarkeit nicht bestätigt“ → nach Referenzlösung „Lösbarkeit bestätigt“ |
+| PROG-01..04, PROG-07 | Unit `levels.test.ts`; E2E Status in Kopfzeile und Lernpfad |
+| EDIT-05, PROG-05, PROG-06, PROG-08 | **Offen** – erfordern Speicherung/Export (M6) |
+
+**Unterwegs gefunden und behoben:**
+
+- Endlosschleife beim Rendern (React-Fehler #185): Ein Zustand-Selektor lieferte bei jedem Aufruf ein neues Objekt. Jetzt werden nur stabile Werte ausgewählt.
+- Die Knöpfe der Direktsteuerung hießen genauso wie die Dreh-Werkzeuge des Welteditors. Für Screenreader waren sie dadurch nicht unterscheidbar; ein bestehender E2E-Test fand die Doppelung.
+- „Hauptwelt Hauptwelt“ in der Testweltliste; die Rolle wird jetzt als Pflicht-/Zusatzwelt angezeigt.
+- Zurück-Links in Browser-Standardblau statt in der Gartenpalette.
+
+**Beobachtung Firefox (Testwerkzeug, keine App-Funktion):**
+
+- Mit acht parallelen Firefox-Instanzen stürzte der Inhaltsprozess bei axe-Läufen zufällig ab, auch auf der unveränderten Sandbox-Seite. Mit einem einzelnen Firefox-Worker liefen alle Läufe stabil; `playwright.config.ts` setzt deshalb `workers: 1` für `firefox-desktop`.
+- Auf der Lernliste brachte zusätzlich die Folge `getByRole('region', …)` → axe den Inhaltsprozess reproduzierbar zum Absturz. Andere Rollenabfragen, axe allein und dieselbe Folge auf anderen Seiten liefen fehlerfrei.
+- Der Test sucht den Abschnitt deshalb über seine Überschrift. Keine Prüfung wurde übersprungen.
+
+**Offen / bewusst nicht in dieser Phase:**
+
+- Fortschritt, eigene Level und Referenzlösungen gehen beim Neuladen verloren; die Oberfläche weist darauf hin. IndexedDB, Export/Import und Backup folgen in M6 (ADR-018, ADR-025).
+- Ergebnisbindung über Objektidentität und Revision statt über Inhalts-Hashes (M6). Die Lösbarkeit wird bei jeder Anzeige neu berechnet und erst mit den Hashes zwischengespeichert.
+- Keine Pixel-Baselines für Lernmodus und Leveleditor; die Darstellung nutzt dieselben Bausteine wie die Sandbox, deren Baselines bestehen.
+- Dekorationen werden weiterhin validiert, aber nicht gezeichnet (M6, siehe Phase 3).
 
 ### 25.11.2026 – Phase 4: Programmeditor & Debugger (M4)
 
