@@ -158,3 +158,13 @@ export function stepBack(run: Run): Run {
   if (run.snapshot.step === 0) return run
   return { ...run, snapshot: snapshotAt(run, run.snapshot.step - 1) }
 }
+
+/**
+ * Jumps to any recorded step (debugger history slider). The run is then `paused`; the future stays
+ * available until a new step is executed (game-semantics §7). Out-of-range steps are clamped.
+ */
+export function jumpTo(run: Run, step: number): Run {
+  const target = Math.max(0, Math.min(run.history.length, Math.round(step)))
+  if (target === run.snapshot.step && run.snapshot.status === 'paused') return run
+  return { ...run, snapshot: snapshotAt(run, target) }
+}

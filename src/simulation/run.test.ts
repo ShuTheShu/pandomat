@@ -7,6 +7,7 @@ import { runToCompletion } from './headless'
 import {
   createRun,
   isTerminal,
+  jumpTo,
   markStale,
   pause,
   reset,
@@ -156,6 +157,16 @@ describe('history and stepping back (game-semantics §7, ADR-028)', () => {
     expect(run.history.length).toBe(4)
     run = stepForward(run)
     expect(run.history.length).toBe(1)
+  })
+
+  it('jumpTo moves along the recorded history and clamps', () => {
+    let run = created({ automaton: walker, initialWorld: world, maxSteps: 10 })
+    for (let i = 0; i < 4; i++) run = stepForward(run)
+    const jumped = jumpTo(run, 1)
+    expect(jumped.snapshot).toMatchObject({ step: 1, status: 'paused', stateId: 'S0' })
+    expect(jumpTo(jumped, 1)).toBe(jumped)
+    expect(jumpTo(jumped, 99).snapshot.step).toBe(4)
+    expect(jumpTo(jumped, -3).snapshot.step).toBe(0)
   })
 
   it('snapshotAt exposes recorded steps read-only', () => {

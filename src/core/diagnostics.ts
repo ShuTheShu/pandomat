@@ -47,6 +47,9 @@ export const LEVEL_CODES = [
   'CONFLICTING_CRITERIA',
 ] as const
 
+/** Rejected editor operations (diagnostics-and-run-status.md §3a). */
+export const EDITOR_CODES = ['CANNOT_REMOVE_LAST_STATE'] as const
+
 export const IMPORT_CODES = [
   'FILE_TOO_LARGE',
   'INVALID_JSON',
@@ -61,6 +64,7 @@ export const DIAGNOSTIC_CODES = [
   ...AUTOMATON_CODES,
   ...WORLD_CODES,
   ...LEVEL_CODES,
+  ...EDITOR_CODES,
   ...IMPORT_CODES,
 ] as const
 

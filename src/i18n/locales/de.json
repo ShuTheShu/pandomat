@@ -48,7 +48,7 @@
     },
     "LIMIT_EXCEEDED": {
       "title": "Grenze überschritten",
-      "detail": "Der Wert {actual} überschreitet die erlaubte Grenze von {max}."
+      "detail": "Die erlaubte Grenze von {max} ist erreicht oder überschritten."
     },
     "START_STATE_UNKNOWN": {
       "title": "Startzustand fehlt",
@@ -185,6 +185,10 @@
     "SCHEMA_VIOLATION": {
       "title": "Ungültiger Dateiinhalt",
       "detail": "Die Datei entspricht nicht dem erwarteten Aufbau (Stelle: {path})."
+    },
+    "CANNOT_REMOVE_LAST_STATE": {
+      "title": "Letzter Zustand",
+      "detail": "Ein Programm braucht mindestens einen Zustand. Lege zuerst einen weiteren Zustand an."
     }
   },
   "home": {

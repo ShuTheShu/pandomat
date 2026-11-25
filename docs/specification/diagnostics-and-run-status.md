@@ -53,6 +53,10 @@ Die Validierung läuft in **zwei Phasen**. Phase 2 läuft nur, wenn Phase 1 kein
 | `STOP_UNREACHABLE` | Warnung | Vom Startzustand aus führt keine Transition nach `STOP`; das Programm kann nie normal enden |
 | `DUPLICATE_STATE_NAME` | Warnung | Zwei Zustände haben nach Trimmen und ohne Groß-/Kleinschreibung denselben Namen |
 
+## 3a. Abgelehnte Editor-Aktionen
+
+`CANNOT_REMOVE_LAST_STATE` – der einzige normale Zustand kann nicht gelöscht werden (ein Automat hat mindestens einen Zustand, PD-006). Grenzen aus PD-007 beim Bearbeiten melden `LIMIT_EXCEEDED`. Unbekannte IDs in Editorbefehlen sind Programmierfehler und keine Diagnosen.
+
 ## 4. Weltvalidierung (Fehler)
 
 `WORLD_SIZE_OUT_OF_RANGE` (Breite/Höhe außerhalb 3–20), `OBJECT_OUT_OF_BOUNDS`, `DUPLICATE_OBJECT` (gleiche Koordinate in derselben Ebene), `OVERLAP_PANDA_ROCK`, `OVERLAP_PANDA_BONSAI`, `OVERLAP_ROCK_BONSAI`, `OVERLAP_ROCK_BLOSSOM`. Panda/Blüte und Bonsai/Blüte sind zulässig. Dekorationen werden nicht auf Belegung geprüft.
