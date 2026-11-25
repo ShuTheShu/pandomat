@@ -30,7 +30,9 @@ const ajv = new Ajv2020({
   strict: true,
   formats: { 'date-time': DATE_TIME },
 })
-for (const file of readdirSync(schemaDir).filter((f) => f.endsWith('.schema.json')).sort()) {
+for (const file of readdirSync(schemaDir)
+  .filter((f) => f.endsWith('.schema.json'))
+  .sort()) {
   const schema = JSON.parse(readFileSync(join(schemaDir, file), 'utf8'))
   if (schema.$id !== BASE + file) throw new Error(`${file}: unexpected $id ${String(schema.$id)}`)
   ajv.addSchema(schema)
@@ -55,14 +57,11 @@ function pgEqual(a, b) {
   return ka.length === Object.keys(b).length && ka.every((k) => Object.hasOwn(b, k) && pgEqual(a[k], b[k]))
 }
 `
-let code = standaloneCode(ajv, refs).replace(
-  /require\("([^"]+)"\)\.default/g,
-  (_, mod) => {
-    const helper = RUNTIME[mod]
-    if (helper === undefined) throw new Error(`unexpected runtime dependency ${mod}`)
-    return helper
-  },
-)
+let code = standaloneCode(ajv, refs).replace(/require\("([^"]+)"\)\.default/g, (_, mod) => {
+  const helper = RUNTIME[mod]
+  if (helper === undefined) throw new Error(`unexpected runtime dependency ${mod}`)
+  return helper
+})
 if (/\brequire\(|\bnew Function\b|\beval\(/.test(code)) throw new Error('generated code must be plain ESM')
 code = code.replace('"use strict";', `"use strict";${HELPERS}`)
 

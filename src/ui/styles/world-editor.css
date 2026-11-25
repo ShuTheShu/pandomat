@@ -43,8 +43,7 @@
   color: var(--color-ink-muted);
 }
 
-.tool-option,
-.tool-button {
+.tool-option {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -66,8 +65,7 @@
   pointer-events: none;
 }
 
-.tool-option:has(input:focus-visible),
-.tool-button:focus-visible {
+.tool-option:has(input:focus-visible) {
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;
 }
@@ -82,16 +80,6 @@
 .tool-option.selected::after {
   content: '✓';
   color: var(--color-moss-dark);
-}
-
-.tool-button[aria-pressed='true'] {
-  border-color: var(--color-moss-dark);
-  font-weight: 700;
-}
-
-.tool-button:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
 }
 
 .tool-image {
@@ -154,23 +142,6 @@
   gap: var(--space-1);
 }
 
-.icon-button {
-  display: inline-grid;
-  place-items: center;
-  width: var(--touch-target);
-  height: var(--touch-target);
-  border: 2px solid var(--color-moss-dark);
-  border-radius: 10px;
-  background: #fff;
-  color: var(--color-moss-dark);
-  cursor: pointer;
-}
-
-.icon-button:focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 2px;
-}
-
 .world-side {
   display: flex;
   flex-direction: column;
@@ -179,14 +150,6 @@
 
 .torus-hint,
 .world-description,
-.rejection {
-  margin: 0;
-  padding: var(--space-3);
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: var(--shadow-card);
-}
-
 .torus-hint {
   border-left: 6px dashed #5b7a3a;
 }
@@ -206,22 +169,6 @@
   color: var(--color-ink-muted);
   font-size: 0.9rem;
   overflow-wrap: anywhere;
-}
-
-.rejection {
-  position: relative;
-  padding-right: calc(var(--touch-target) + var(--space-3));
-  border-left: 6px solid var(--color-terracotta);
-}
-
-.rejection p {
-  margin: 0 0 var(--space-1);
-}
-
-.rejection .icon-button {
-  position: absolute;
-  top: var(--space-2);
-  right: var(--space-2);
 }
 
 .size-dialog {

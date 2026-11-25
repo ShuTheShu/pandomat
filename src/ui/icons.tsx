@@ -25,6 +25,10 @@ export type IconName =
   | 'reset'
   | 'plus'
   | 'trash'
+  | 'upload'
+  | 'download'
+  | 'open'
+  | 'history'
 
 const PATHS: Readonly<Record<IconName, ReactNode>> = {
   erase: <path d="M4 15l8-8 7 7-6 6H8zM9 20h11M7.5 11.5l7 7" />,
@@ -52,6 +56,10 @@ const PATHS: Readonly<Record<IconName, ReactNode>> = {
   reset: <path d="M4 4v6h6M4.6 10A8 8 0 1 1 6 16.9" />,
   plus: <path d="M12 5v14M5 12h14" />,
   trash: <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" />,
+  upload: <path d="M12 16V4M7 9l5-5 5 5M4 15v5h16v-5" />,
+  download: <path d="M12 4v12M7 11l5 5 5-5M4 15v5h16v-5" />,
+  open: <path d="M3 6h7l2 2h9v11H3zM3 10h18" />,
+  history: <path d="M4 4v5h5M4.6 9A8 8 0 1 1 4 12M12 8v4l3 2" />,
 }
 
 export function Icon({ name }: { readonly name: IconName }) {

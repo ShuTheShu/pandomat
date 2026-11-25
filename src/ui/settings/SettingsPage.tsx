@@ -1,0 +1,148 @@
+// "Einstellungen und Hilfe" (security-and-recovery.md, ADR-026): storage status and data-safety
+// notice, full backup export/import, quarantined records, restarting the introduction.
+import { formatDateTime, t, tPlural } from '../../i18n'
+import { exportDocument, saveRawJson, clearQuarantine, canKeepVersions } from '../../state/files'
+import { createBackup } from '../../state/backup'
+import {
+  levelLibrary,
+  navigationStore,
+  onboarding,
+  progress,
+  projectLibrary,
+  storageController,
+  useLevelLibrary,
+  useStorage,
+} from '../../state/hooks'
+import type { StorageMode } from '../../state/storage'
+import { APP_VERSION } from '../app-version'
+import { ImportFlow } from '../files/ImportFlow'
+import { Icon } from '../icons'
+import '../styles/levels.css'
+
+const MODE_TEXT = {
+  writable: 'settings.mode.writable',
+  readOnly: 'settings.mode.readOnly',
+  unavailable: 'settings.mode.unavailable',
+  memory: 'settings.mode.memory',
+} as const satisfies Record<StorageMode, `settings.mode.${StorageMode}`>
+
+export function SettingsPage() {
+  const mode = useStorage((s) => s.mode)
+  const persisted = useStorage((s) => s.persisted)
+  const lastBackupAt = useStorage((s) => s.lastBackupAt)
+  const quarantine = useStorage((s) => s.quarantine)
+  const firstLevel = useLevelLibrary((s) => s.builtIn[0]?.id)
+
+  const exportBackup = async () => {
+    const createdAt = new Date().toISOString()
+    const backup = createBackup(
+      {
+        library: levelLibrary().getState(),
+        projects: projectLibrary().getState(),
+        progress: progress().getState(),
+      },
+      createdAt,
+      APP_VERSION,
+    )
+    await exportDocument(
+      { kind: 'backup', document: backup },
+      t('settings.backupFileTitle', { date: createdAt.slice(0, 10) }),
+    )
+    storageController().store.setState({ lastBackupAt: createdAt })
+  }
+
+  return (
+    <main className="levels-page" id="main">
+      <h1>{t('settings.heading')}</h1>
+
+      <section className="editor-card" aria-labelledby="storage-heading">
+        <h2 id="storage-heading">{t('settings.storageHeading')}</h2>
+        <p>{t(MODE_TEXT[mode])}</p>
+        <p>
+          {persisted === true
+            ? t('settings.persisted')
+            : persisted === false
+              ? t('settings.notPersisted')
+              : t('settings.persistUnknown')}
+        </p>
+        <p className="notice">{t('settings.safetyNotice')}</p>
+      </section>
+
+      <section className="editor-card" aria-labelledby="backup-heading">
+        <h2 id="backup-heading">{t('settings.backupHeading')}</h2>
+        <p>{t('settings.backupIntro')}</p>
+        <p className="muted">
+          {lastBackupAt === undefined
+            ? t('settings.noBackupYet')
+            : t('settings.lastBackup', { time: formatDateTime(lastBackupAt) })}
+        </p>
+        <div className="level-actions">
+          <button
+            type="button"
+            className="button primary"
+            onClick={() => {
+              void exportBackup()
+            }}
+          >
+            <Icon name="download" /> {t('settings.exportBackup')}
+          </button>
+          <ImportFlow
+            label={t('settings.importBackup')}
+            expected={['backup']}
+            mode="stored"
+            disabled={mode === 'readOnly'}
+          />
+        </div>
+      </section>
+
+      {quarantine.length > 0 && (
+        <section className="editor-card" aria-labelledby="quarantine-heading">
+          <h2 id="quarantine-heading">{t('settings.quarantineHeading')}</h2>
+          <p>{tPlural('settings.quarantineText', quarantine.length)}</p>
+          <div className="level-actions">
+            <button
+              type="button"
+              className="button"
+              onClick={() => {
+                saveRawJson('quarantaene.json', quarantine)
+              }}
+            >
+              <Icon name="download" /> {t('settings.exportQuarantine')}
+            </button>
+            <button
+              type="button"
+              className="tool-button danger"
+              disabled={!canKeepVersions()}
+              onClick={() => {
+                if (!window.confirm(t('settings.confirmClearQuarantine'))) return
+                void clearQuarantine()
+              }}
+            >
+              <Icon name="trash" />
+              <span>{t('settings.clearQuarantine')}</span>
+            </button>
+          </div>
+        </section>
+      )}
+
+      <section className="editor-card" aria-labelledby="help-heading">
+        <h2 id="help-heading">{t('settings.helpHeading')}</h2>
+        <p>{t('settings.helpText')}</p>
+        <div className="level-actions">
+          <button
+            type="button"
+            className="button"
+            onClick={() => {
+              onboarding().getState().start()
+              if (firstLevel !== undefined)
+                navigationStore().getState().navigate({ area: 'level', levelId: firstLevel, view: 'task' })
+            }}
+          >
+            {t('learn.restartIntro')}
+          </button>
+        </div>
+        <p className="muted">{t('settings.version', { version: APP_VERSION })}</p>
+      </section>
+    </main>
+  )
+}

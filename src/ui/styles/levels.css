@@ -434,3 +434,18 @@
 .level-editor .level-header a:not(.button) {
   color: var(--color-moss-dark);
 }
+
+.project-card.is-active {
+  border-color: var(--color-moss);
+}
+
+.pack-export {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-2) var(--space-3);
+}
+
+.pack-select {
+  align-self: flex-start;
+}

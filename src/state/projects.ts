@@ -4,7 +4,12 @@ import { createStore } from 'zustand/vanilla'
 import type { Automaton, World } from '../core/types'
 import type { LevelRef, ProjectDocument } from '../persistence/documents'
 import { createDocumentHistory } from './document-history'
-import type { ProgramDocument, ProgramEditorState } from './program-editor'
+import {
+  currentProgram,
+  initialProgramEditorState,
+  type ProgramDocument,
+  type ProgramEditorState,
+} from './program-editor'
 
 export interface ProjectLibraryState {
   readonly projects: Readonly<Record<string, ProjectDocument>>
@@ -67,6 +72,11 @@ export function levelProjectFor(s: ProjectLibraryState, levelId: string): Projec
   return Object.values(s.projects)
     .filter((p) => p.level?.id === levelId)
     .sort(byUpdate)[0]
+}
+
+/** The program a new sandbox project starts with ("Zustand 1", no rules). */
+export function emptyProgram(): ProgramDocument {
+  return currentProgram(initialProgramEditorState())
 }
 
 export function programFromProject(project: ProjectDocument): ProgramDocument {

@@ -134,6 +134,8 @@ export interface WorldEditorActions {
   faceDirection(direction: Direction): void
   resize(width: number, height: number): void
   newWorld(width: number, height: number): void
+  /** Replaces the world with an imported one; undoable like any edit. */
+  replaceWorld(world: World): void
   moveCursor(dx: number, dy: number): void
   setCursor(cell: Cell): void
   toggleGrid(): void
@@ -168,6 +170,9 @@ export function createWorldEditorStore(initial: WorldEditorState = initialWorldE
       },
       newWorld: (width, height) => {
         update((s) => newWorld(s, width, height))
+      },
+      replaceWorld: (world) => {
+        update((s) => ({ ...withEdit(s, { ok: true, world }), cursor: { x: 0, y: 0 } }))
       },
       moveCursor: (dx, dy) => {
         update((s) => moveCursor(s, dx, dy))

@@ -87,6 +87,12 @@
   z-index: 5;
 }
 
+/* WCAG 2.4.11: scrolling to a focused or targeted control keeps it below the sticky view tabs
+   (two rows of tabs on phones). */
+html:has(.sandbox-narrow) {
+  scroll-padding-top: 7.5rem;
+}
+
 .program-pane {
   display: flex;
   flex-direction: column;
@@ -98,78 +104,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-}
-
-.tool-button.primary {
-  background: var(--color-moss);
-  color: #fff;
-  border-color: var(--color-moss-dark);
-}
-
-.tool-button.danger {
-  color: #8a2a2a;
-}
-
-.tool-button:hover:not(:disabled) {
-  border-color: var(--color-moss);
-}
-
-.badge {
-  display: inline-block;
-  margin-left: var(--space-1);
-  padding: 0 0.45rem;
-  border-radius: 999px;
-  border: 1.5px solid currentColor;
-  font-size: 0.78rem;
-  font-weight: 700;
-  line-height: 1.5;
-  white-space: nowrap;
-}
-
-.badge::before {
-  margin-right: 0.2rem;
-}
-
-.error-badge {
-  color: #9c2f2f;
-  background: #fde9e7;
-}
-
-.error-badge::before {
-  content: '⚠';
-}
-
-.warning-badge {
-  color: #7a5500;
-  background: #fff4d6;
-}
-
-.warning-badge::before {
-  content: '!';
-}
-
-.active-badge {
-  color: #1f4f9c;
-  background: #e5efff;
-}
-
-.active-badge::before {
-  content: '▶';
-}
-
-.start-badge {
-  color: var(--color-moss-dark);
-  background: #eef4e6;
-}
-
-.start-badge::before {
-  content: '→';
-}
-
-.muted {
-  margin: 0;
-  color: var(--color-ink-muted);
-  font-size: 0.92rem;
 }
 
 .diagnostics-summary {
@@ -275,28 +209,6 @@
   font-size: 0.9rem;
   font-weight: 600;
   color: var(--color-ink-muted);
-}
-
-.check-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  min-height: var(--touch-target);
-  padding: 0 var(--space-2);
-  border: 2px solid var(--color-sand);
-  border-radius: 999px;
-  background: #fff;
-  cursor: pointer;
-}
-
-.check-chip input {
-  width: 1.15rem;
-  height: 1.15rem;
-}
-
-.check-chip:has(input:checked) {
-  border-color: var(--color-moss-dark);
-  font-weight: 700;
 }
 
 /* Flex children default to min-width: auto, which lets wide tables push the page wider than the
@@ -551,13 +463,6 @@
 .details-header h3 {
   margin: 0;
   font-size: 1.05rem;
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  font-weight: 600;
 }
 
 .condition-grid {

@@ -17,11 +17,13 @@ import { LIMITS } from '../../core/limits'
 import type { Level } from '../../core/types'
 import { createWorld } from '../../core/world-commands'
 import { formatDiagnostic, t } from '../../i18n'
+import { exportDocument } from '../../state/files'
 import { levelLibrary, navigationStore, testWorldEditor, useLevelLibrary } from '../../state/hooks'
 import { findLevel, solvability } from '../../state/level-library'
 import { formatRoute } from '../../state/navigation'
 import { Icon } from '../icons'
 import { WorldEditorPane } from '../world-editor/WorldEditorPane'
+import { VersionList } from '../files/VersionList'
 import { CriteriaEditor } from './CriteriaEditor'
 import { DraftField } from './DraftField'
 import '../styles/world-editor.css'
@@ -43,6 +45,7 @@ export function LevelEditorPage({ levelId }: { readonly levelId: string }) {
   const rejection = useLevelLibrary((s) => s.rejection)
   const status = useLevelLibrary((s) => solvability(s, levelId))
   const [selected, setSelected] = useState('main')
+  const [showVersions, setShowVersions] = useState(false)
   const edit = (fn: (level: Level) => ReturnType<typeof setMetadata>) =>
     levelLibrary().getState().editCustom(levelId, fn)
 
@@ -94,7 +97,38 @@ export function LevelEditorPage({ levelId }: { readonly levelId: string }) {
           <a className="button primary" href={formatRoute({ area: 'level', levelId, view: 'task' })}>
             {t('levelEditor.tryOut')}
           </a>
+          <button
+            type="button"
+            className="button"
+            disabled={report.errors.length > 0}
+            onClick={() => {
+              void exportDocument({ kind: 'level', document: level }, level.metadata.title)
+            }}
+          >
+            <Icon name="download" /> {t('levelEditor.export')}
+          </button>
+          <button
+            type="button"
+            className="tool-button"
+            aria-expanded={showVersions}
+            onClick={() => {
+              setShowVersions(!showVersions)
+            }}
+          >
+            <Icon name="history" />
+            <span>{t('levelEditor.versions')}</span>
+          </button>
         </div>
+        {report.errors.length > 0 && <p className="muted">{t('create.exportBlocked')}</p>}
+        {showVersions && (
+          <VersionList
+            kind="level"
+            id={levelId}
+            onRestore={(version) => {
+              if ('testCases' in version) levelLibrary().getState().restoreCustom(version)
+            }}
+          />
+        )}
       </header>
 
       {rejection !== undefined && (

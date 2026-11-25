@@ -58,7 +58,6 @@ export function LevelListPage() {
     <main className="levels-page" id="main">
       <h1>{t('learn.heading')}</h1>
       <p>{t('learn.intro')}</p>
-      <p className="notice">{t('learn.storageNotice')}</p>
       <div className="level-actions">
         <button
           type="button"

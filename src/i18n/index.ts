@@ -46,6 +46,22 @@ export function formatNumber(value: number): string {
 }
 
 /** Translate a plain message. Missing keys are programming errors and throw. */
+const dateTimeFormat = new Intl.DateTimeFormat(LOCALE, { dateStyle: 'medium', timeStyle: 'short' })
+
+/** Date and time for German readers, e.g. „25.11.2026, 14:05“; empty for invalid input. */
+export function formatDateTime(iso: string): string {
+  const time = Date.parse(iso)
+  return Number.isNaN(time) ? '' : dateTimeFormat.format(time)
+}
+
+const timeFormat = new Intl.DateTimeFormat(LOCALE, { timeStyle: 'short' })
+
+/** Time of day, e.g. „14:05“; empty for invalid input. */
+export function formatTime(iso: string): string {
+  const time = Date.parse(iso)
+  return Number.isNaN(time) ? '' : timeFormat.format(time)
+}
+
 export function t(key: MessageKey, params: MessageParams = {}): string {
   const template = lookup(key)
   if (template === undefined) throw new Error(`Missing i18n key: ${key}`)

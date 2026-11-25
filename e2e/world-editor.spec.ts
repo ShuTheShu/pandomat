@@ -115,6 +115,6 @@ test('PD-010 editor has no serious or critical axe violations and no horizontal 
 
 test('unknown routes fall back to the start page with a hint', async ({ page }) => {
   await page.goto('/#/gibt-es-nicht')
-  await expect(page.getByRole('status')).toContainText('Diese Seite gibt es nicht')
+  await expect(page.getByRole('main').getByRole('status')).toContainText('Diese Seite gibt es nicht')
   await expect(page.getByRole('link', { name: 'Start' })).toHaveAttribute('aria-current', 'page')
 })

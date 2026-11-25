@@ -8,10 +8,10 @@ describe('i18n (ADR-023)', () => {
   })
 
   it('selects German plural forms and interpolates count', () => {
-    expect(tPlural('foundation.areaCount', 1)).toBe('1 Bereich ist geplant.')
-    expect(tPlural('foundation.areaCount', 5)).toBe('5 Bereiche sind geplant.')
-    expect(tPlural('foundation.areaCount', 0)).toBe('0 Bereiche sind geplant.')
-    expect(tPlural('foundation.areaCount', 1000)).toBe('1.000 Bereiche sind geplant.')
+    expect(tPlural('learn.steps', 1)).toBe('nach 1 Schritt')
+    expect(tPlural('learn.steps', 5)).toBe('nach 5 Schritten')
+    expect(tPlural('learn.steps', 0)).toBe('nach 0 Schritten')
+    expect(tPlural('learn.steps', 1000)).toBe('nach 1.000 Schritten')
   })
 
   it('throws for keys missing at runtime', () => {

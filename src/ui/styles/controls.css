@@ -1,0 +1,287 @@
+/* Generic controls used on every page (buttons, badges, chips, fields, messages). Loaded globally
+   from app/main.tsx so that pages do not depend on which workspace was opened before. */
+
+.tool-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+  min-width: var(--touch-target);
+  padding: 0 var(--space-3);
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--color-ink);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.tool-button:focus-visible,
+.icon-button:focus-visible,
+.file-button:has(input:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.tool-button[aria-pressed='true'] {
+  border-color: var(--color-moss-dark);
+  font-weight: 700;
+}
+
+.tool-button:disabled,
+.file-button.is-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border: 2px solid var(--color-moss-dark);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--color-moss-dark);
+  cursor: pointer;
+}
+
+.rejection {
+  position: relative;
+  margin: 0;
+  padding: var(--space-3);
+  padding-right: calc(var(--touch-target) + var(--space-3));
+  border-left: 6px solid var(--color-terracotta);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+.rejection p {
+  margin: 0 0 var(--space-1);
+}
+
+.rejection ul {
+  margin: 0;
+  padding-left: var(--space-4);
+}
+
+.rejection .icon-button {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+}
+
+.tool-button.primary {
+  background: var(--color-moss);
+  color: #fff;
+  border-color: var(--color-moss-dark);
+}
+
+.tool-button.danger {
+  color: #8a2a2a;
+}
+
+.tool-button:hover:not(:disabled) {
+  border-color: var(--color-moss);
+}
+
+.badge {
+  display: inline-block;
+  margin-left: var(--space-1);
+  padding: 0 0.45rem;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.badge::before {
+  margin-right: 0.2rem;
+}
+
+.error-badge {
+  color: #9c2f2f;
+  background: #fde9e7;
+}
+
+.error-badge::before {
+  content: '⚠';
+}
+
+.warning-badge {
+  color: #7a5500;
+  background: #fff4d6;
+}
+
+.warning-badge::before {
+  content: '!';
+}
+
+.active-badge {
+  color: #1f4f9c;
+  background: #e5efff;
+}
+
+.active-badge::before {
+  content: '▶';
+}
+
+.start-badge {
+  color: var(--color-moss-dark);
+  background: #eef4e6;
+}
+
+.start-badge::before {
+  content: '→';
+}
+
+.muted {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: 0.92rem;
+}
+
+.check-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  border: 2px solid var(--color-sand);
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.check-chip input {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.check-chip:has(input:checked) {
+  border-color: var(--color-moss-dark);
+  font-weight: 700;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-weight: 600;
+}
+
+/* M6: save status, storage notices, file import/export, versions */
+.save-indicator {
+  /* One fixed line: a changing status must never shift the page (taps would hit other controls). */
+  height: 1.4em;
+  margin: var(--space-1) 0 0;
+  overflow: hidden;
+  color: var(--color-ink-muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.save-indicator.status-error,
+.save-indicator.status-readOnly,
+.save-indicator.status-unavailable {
+  color: var(--color-blossom-dark);
+  font-weight: 700;
+}
+
+.storage-notice {
+  position: relative;
+  max-width: 72rem;
+  margin: var(--space-3) auto 0;
+  padding-right: calc(var(--touch-target) + var(--space-3));
+}
+
+.storage-notice p {
+  margin: 0;
+}
+
+.storage-notice .icon-button {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+}
+
+.file-import,
+.import-flow {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.file-button {
+  border-color: var(--color-sand);
+}
+
+.import-review {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 2px solid var(--color-moss);
+  border-radius: var(--radius-card);
+  background: #fff;
+}
+
+.import-review h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.import-items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.import-item fieldset {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--color-sand);
+  border-radius: 10px;
+}
+
+.import-item.status-conflict fieldset {
+  border-color: var(--color-terracotta);
+}
+
+.import-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.version-list h4 {
+  margin: 0 0 var(--space-1);
+}
+
+.version-list ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.version-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}

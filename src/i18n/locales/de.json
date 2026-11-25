@@ -6,10 +6,7 @@
   },
   "foundation": {
     "statusHeading": "Entwicklungsstand",
-    "statusText": "Lernpfad mit eingebauten Leveln, Sandbox und Leveleditor sind nutzbar. Speicherung, Austausch von Dateien und die Android-App entstehen in den folgenden Meilensteinen.",
-    "areasHeading": "Geplante Bereiche",
-    "areaCount_one": "{count} Bereich ist geplant.",
-    "areaCount_other": "{count} Bereiche sind geplant.",
+    "statusText": "Lernpfad, Sandbox, Leveleditor, Projekte und Backup sind nutzbar; alles wird lokal im Browser gespeichert. Offline-Betrieb und weitere Politur folgen; die Android-App ist auf später verschoben.",
     "privacyNote": "Panda Garden kommt ohne Konto, Cloud und Telemetrie aus."
   },
   "navigation": {
@@ -268,7 +265,10 @@
       "newWarning": "Die aktuelle Welt wird durch eine leere Welt ersetzt. Das lässt sich rückgängig machen.",
       "apply": "Übernehmen",
       "cancel": "Abbrechen"
-    }
+    },
+    "exportWorld": "Welt exportieren",
+    "exportFileTitle": "meine-welt",
+    "importWorld": "Welt importieren"
   },
   "program": {
     "defaultStateName": "Zustand {n}",
@@ -447,12 +447,13 @@
     "removeCriterion": "Ziel „{goal}“ entfernen",
     "addCriterion": "Ziel hinzufügen",
     "checkHeading": "Prüfung des Levels",
-    "valid": "Das Level ist gültig."
+    "valid": "Das Level ist gültig.",
+    "export": "Level exportieren",
+    "versions": "Frühere Version"
   },
   "learn": {
     "heading": "Lernen",
     "intro": "Jedes Level stellt eine Aufgabe. Dein Programm muss alle Pflicht-Testwelten bestehen und dabei normal im Stopp-Zustand enden.",
-    "storageNotice": "Hinweis: In dieser Entwicklungsversion werden Fortschritt und eigene Level noch nicht gespeichert und gehen beim Neuladen verloren.",
     "restartIntro": "Einführung starten",
     "pathHeading": "Lernpfad",
     "pathProgress": "{done} von {total} Leveln abgeschlossen",
@@ -543,9 +544,118 @@
     "confirmDelete": "Soll das Level „{title}“ wirklich gelöscht werden?",
     "copyHeading": "Eingebautes Level als Vorlage",
     "copyIntro": "Eingebaute Level bleiben unverändert; du bearbeitest eine Kopie.",
-    "copy": "„{title}“ als eigenes Level kopieren"
+    "copy": "„{title}“ als eigenes Level kopieren",
+    "import": "Level oder Paket importieren",
+    "export": "„{title}“ exportieren",
+    "exportBlocked": "Exportieren ist erst möglich, wenn das Level keine Fehler mehr hat (siehe „Prüfung des Levels“).",
+    "selectForPack": "„{title}“ ins Paket aufnehmen",
+    "packTitle": "Titel des Levelpakets",
+    "defaultPackTitle": "Mein Levelpaket",
+    "exportPack_one": "Paket mit {count} Level exportieren",
+    "exportPack_other": "Paket mit {count} Leveln exportieren"
   },
   "projects": {
-    "newSandboxTitle": "Sandbox-Projekt {n}"
+    "newSandboxTitle": "Sandbox-Projekt {n}",
+    "heading": "Projekte",
+    "intro": "Hier liegen deine Sandbox-Projekte und deine Arbeitsstände zu den Leveln. Alles wird automatisch in diesem Browser gespeichert.",
+    "newSandbox": "Neues Sandbox-Projekt",
+    "import": "Projekt importieren",
+    "importWorld": "Welt als neues Projekt importieren",
+    "importedWorldTitle": "Importierte Welt",
+    "none": "Noch keine Projekte. Ein Projekt entsteht, sobald du in der Sandbox oder in einem Level etwas änderst.",
+    "toSandbox": "Zur Sandbox",
+    "kindSandbox": "Sandbox-Projekt",
+    "kindLevel": "Arbeitsstand zu „{title}“",
+    "kindLevelMissing": "Arbeitsstand zu einem gelöschten Level",
+    "active": "In der Sandbox geöffnet",
+    "updatedAt": "Zuletzt geändert: {time}",
+    "title": "Name des Projekts",
+    "open": "„{title}“ öffnen",
+    "export": "„{title}“ exportieren",
+    "versions": "Frühere Versionen von „{title}“",
+    "delete": "„{title}“ löschen",
+    "confirmDelete": "Soll das Projekt „{title}“ wirklich gelöscht werden? Dein Lernfortschritt bleibt erhalten."
+  },
+  "files": {
+    "importFailed": "„{file}“ wurde nicht importiert:"
+  },
+  "import": {
+    "reviewHeading": "Import prüfen",
+    "kind": {
+      "level": "Level",
+      "project": "Projekt"
+    },
+    "status": {
+      "new": "neu",
+      "identical": "bereits vorhanden (identisch)",
+      "conflict": "vorhanden, aber anders",
+      "builtIn": "eingebautes Level – nur als Kopie möglich"
+    },
+    "choice": {
+      "add": "Hinzufügen",
+      "skip": "Vorhandenes behalten",
+      "copy": "Als Kopie importieren",
+      "replace": "Vorhandenes ersetzen"
+    },
+    "progressSummary": "Fortschritt: {added} neu, {completed} zusätzlich abgeschlossen, {unchanged} unverändert. Abschlüsse gehen nie verloren.",
+    "apply": "Importieren",
+    "cancel": "Abbrechen",
+    "cancelled": "Import abgebrochen. Es wurde nichts verändert.",
+    "confirmReplace_one": "{count} vorhandener Eintrag wird ersetzt. Die bisherige Fassung bleibt unter „Frühere Version“ erhalten. Fortfahren?",
+    "confirmReplace_other": "{count} vorhandene Einträge werden ersetzt. Die bisherigen Fassungen bleiben unter „Frühere Version“ erhalten. Fortfahren?",
+    "done": "Import abgeschlossen: {added} hinzugefügt, {copied} als Kopie, {replaced} ersetzt, {skipped} behalten; {progressChanged} Fortschrittseinträge übernommen."
+  },
+  "settings": {
+    "heading": "Einstellungen und Hilfe",
+    "storageHeading": "Speicherung",
+    "mode": {
+      "writable": "Deine Arbeit wird automatisch in diesem Browser gespeichert (IndexedDB) – ohne Konto und ohne Cloud.",
+      "readOnly": "Die gespeicherten Daten stammen aus einer neueren Version von Panda Garden. Sie werden angezeigt, aber Änderungen werden nicht gespeichert. Exportiere ein Backup oder verwende die neuere Version.",
+      "unavailable": "Dieser Browser erlaubt kein lokales Speichern (zum Beispiel im privaten Modus). Änderungen gehen beim Schließen verloren – sichere deine Arbeit über Exporte.",
+      "memory": "Speichern ist in dieser Umgebung nicht eingerichtet."
+    },
+    "persisted": "Der Browser hat dauerhaften Speicher zugesagt: Er löscht die Daten nicht von selbst, um Platz zu schaffen.",
+    "notPersisted": "Der Browser hat keinen dauerhaften Speicher zugesagt: Bei Platzmangel könnte er die Daten löschen. Sichere regelmäßig ein Backup.",
+    "persistUnknown": "Ob der Browser die Daten dauerhaft aufbewahrt, ist noch nicht bekannt (wird beim ersten Speichern angefragt).",
+    "safetyNotice": "Wichtig: Die Daten liegen nur auf diesem Gerät in diesem Browser. Wer die Browserdaten löscht, die App deinstalliert oder das Gerät wechselt, verliert sie ohne Backup unwiederbringlich.",
+    "backupHeading": "Backup",
+    "backupIntro": "Ein Backup enthält alle Projekte, eigenen Level mit Referenzlösungen und den Lernfortschritt. Beim Einlesen wird nichts still überschrieben.",
+    "noBackupYet": "Bisher wurde kein Backup erstellt.",
+    "lastBackup": "Letztes Backup: {time}",
+    "exportBackup": "Backup exportieren",
+    "importBackup": "Backup einlesen",
+    "backupFileTitle": "panda-garden-backup-{date}",
+    "quarantineHeading": "Nicht lesbare Einträge",
+    "quarantineText_one": "{count} gespeicherter Eintrag war beschädigt oder ungültig. Er wurde beiseitegelegt, nicht gelöscht.",
+    "quarantineText_other": "{count} gespeicherte Einträge waren beschädigt oder ungültig. Sie wurden beiseitegelegt, nicht gelöscht.",
+    "exportQuarantine": "Als Datei sichern",
+    "clearQuarantine": "Beiseitegelegte Einträge löschen",
+    "confirmClearQuarantine": "Beiseitegelegte Einträge endgültig löschen?",
+    "helpHeading": "Hilfe",
+    "helpText": "Programmiere den Panda als Zustandsautomat: Jeder Zustand wählt bis zu fünf Sensoren, jede Regel bestimmt Aktionen und den nächsten Zustand. Die Einführung zeigt die ersten Schritte.",
+    "version": "Version {version}"
+  },
+  "storage": {
+    "indicator": {
+      "ready": "Speichern bereit",
+      "saved": "Gespeichert {time}",
+      "saving": "Speichert …",
+      "error": "Speichern fehlgeschlagen",
+      "readOnly": "Schreibgeschützt",
+      "notSaved": "Nicht gespeichert"
+    },
+    "dataNotice": "Deine Arbeit wird automatisch in diesem Browser gespeichert. Gelöschte Browserdaten lassen sich nicht wiederherstellen – sichere deshalb ab und zu ein Backup.",
+    "readOnly": "Die gespeicherten Daten stammen aus einer neueren Version von Panda Garden (Datenbankversion {version}). Änderungen werden nicht gespeichert.",
+    "unavailable": "Dieser Browser erlaubt kein lokales Speichern. Änderungen gehen beim Schließen verloren.",
+    "toSettings": "Zu Einstellungen und Backup",
+    "dismissNotice": "Hinweis ausblenden"
+  },
+  "versions": {
+    "heading": "Frühere Versionen",
+    "loading": "Versionen werden geladen …",
+    "unavailable": "Frühere Versionen gibt es nur, wenn lokal gespeichert wird.",
+    "none": "Noch keine früheren Versionen gespeichert.",
+    "restore": "Stand vom {time} wiederherstellen",
+    "confirm": "Den Stand vom {time} wiederherstellen? Der aktuelle Stand wird dabei ersetzt."
   }
 }

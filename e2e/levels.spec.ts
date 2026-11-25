@@ -60,7 +60,7 @@ test('the learning path lists all built-in levels without progress and passes ax
   await expect(path.getByRole('listitem')).toHaveCount(9)
   await expect(path).toContainText('0 von 9 Leveln abgeschlossen')
   await expect(path.getByText('Noch nicht begonnen')).toHaveCount(9)
-  await expect(page.getByText('noch nicht gespeichert')).toBeVisible()
+  await expect(page.getByText('automatisch in diesem Browser gespeichert')).toBeVisible()
   await expectAccessible(page, 'learn list')
 })
 
@@ -245,6 +245,6 @@ test('a level page passes axe on every viewport', async ({ page }) => {
 
 test('built-in levels cannot be opened in the level editor', async ({ page }) => {
   await page.goto('/#/create/L01-vor-dem-felsen')
-  await expect(page.getByRole('status')).toContainText('schreibgeschützt')
+  await expect(page.getByRole('main').getByRole('status')).toContainText('schreibgeschützt')
   await expect(page.getByLabel('Titel', { exact: true })).toHaveCount(0)
 })

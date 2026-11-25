@@ -2,6 +2,7 @@
 // canvas with zoom/pan, torus explanation, rejection messages and a full text alternative.
 import { useState, type KeyboardEvent } from 'react'
 import { formatDiagnostic, t, type MessageKey } from '../../i18n'
+import { exportDocument, worldDocument } from '../../state/files'
 import { useWorldEditor, type WorldEditorStoreApi } from '../../state/hooks'
 import {
   currentWorld,
@@ -12,6 +13,7 @@ import {
 } from '../../state/world-editor'
 import { SPRITE_URLS } from '../../render/sprite-urls'
 import { Icon, type IconName } from '../icons'
+import { FileImportButton } from '../files/FileImportButton'
 import { SizeDialog, type SizeDialogMode } from './SizeDialog'
 import { WorldDescription } from './WorldDescription'
 import { WorldView } from './WorldView'
@@ -169,6 +171,20 @@ export function WorldEditorPane({ store }: { readonly store: WorldEditorStoreApi
             label="worldEditor.newWorld"
             onClick={() => {
               setDialog('new')
+            }}
+          />
+          <ActionButton
+            icon="download"
+            label="worldEditor.exportWorld"
+            onClick={() => {
+              void exportDocument(worldDocument(world), t('worldEditor.exportFileTitle'))
+            }}
+          />
+          <FileImportButton
+            label={t('worldEditor.importWorld')}
+            expected={['world']}
+            onDocument={(doc) => {
+              if (doc.kind === 'world') actions.replaceWorld(doc.document.world)
             }}
           />
         </div>

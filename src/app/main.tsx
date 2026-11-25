@@ -4,6 +4,7 @@ import { bootstrapAppState } from '../state/bootstrap'
 import { App } from '../ui/App'
 import '../ui/styles/tokens.css'
 import '../ui/styles/base.css'
+import '../ui/styles/controls.css'
 
 const container = document.getElementById('root')
 if (container === null) {

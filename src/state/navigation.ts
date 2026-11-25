@@ -16,6 +16,8 @@ export type Route =
   | { readonly area: 'level'; readonly levelId: string; readonly view: LevelView }
   | { readonly area: 'create' }
   | { readonly area: 'editLevel'; readonly levelId: string }
+  | { readonly area: 'projects' }
+  | { readonly area: 'settings' }
 
 const ID = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/
 
@@ -30,6 +32,8 @@ export const HOME: Route = { area: 'home' }
 export function parseHash(hash: string): NavigationState {
   const path = hash.replace(/^#\/?/, '').replace(/\/+$/, '')
   if (path === '') return { route: HOME, unknownRoute: false }
+  if (path === 'projects') return { route: { area: 'projects' }, unknownRoute: false }
+  if (path === 'settings') return { route: { area: 'settings' }, unknownRoute: false }
   if (path === 'sandbox') return { route: { area: 'sandbox', view: 'table' }, unknownRoute: false }
   const view = SANDBOX_VIEWS.find((v) => path === `sandbox/${v}`)
   if (view !== undefined) return { route: { area: 'sandbox', view }, unknownRoute: false }
@@ -63,6 +67,10 @@ export function formatRoute(route: Route): string {
       return '#/create'
     case 'editLevel':
       return `#/create/${route.levelId}`
+    case 'projects':
+      return '#/projects'
+    case 'settings':
+      return '#/settings'
   }
 }
 

@@ -3,6 +3,7 @@ import { t, type MessageKey } from '../i18n'
 import { useNavigation } from '../state/hooks'
 import { formatRoute, type Route } from '../state/navigation'
 import { HomePage } from './HomePage'
+import { SaveIndicator, StorageNotices } from './StorageStatus'
 
 // PixiJS and React Flow are only loaded with the workspaces that need them.
 const SandboxPage = lazy(() => import('./sandbox/SandboxPage').then((m) => ({ default: m.SandboxPage })))
@@ -14,14 +15,18 @@ const CreateListPage = lazy(() =>
 const LevelEditorPage = lazy(() =>
   import('./create/LevelEditorPage').then((m) => ({ default: m.LevelEditorPage })),
 )
+const ProjectsPage = lazy(() => import('./projects/ProjectsPage').then((m) => ({ default: m.ProjectsPage })))
+const SettingsPage = lazy(() => import('./settings/SettingsPage').then((m) => ({ default: m.SettingsPage })))
 
-type Area = 'home' | 'learn' | 'sandbox' | 'create'
+type Area = 'home' | 'learn' | 'sandbox' | 'create' | 'projects' | 'settings'
 
 const NAV: readonly { area: Area; route: Route; label: MessageKey }[] = [
   { area: 'home', route: { area: 'home' }, label: 'navigation.home' },
   { area: 'learn', route: { area: 'learn' }, label: 'navigation.learn' },
   { area: 'sandbox', route: { area: 'sandbox', view: 'table' }, label: 'navigation.sandboxWorld' },
   { area: 'create', route: { area: 'create' }, label: 'navigation.create' },
+  { area: 'projects', route: { area: 'projects' }, label: 'navigation.projects' },
+  { area: 'settings', route: { area: 'settings' }, label: 'navigation.settings' },
 ]
 
 function areaOf(route: Route): Area {
@@ -35,6 +40,8 @@ const TITLES = {
   learn: 'navigation.learn',
   sandbox: 'sandbox.heading',
   create: 'navigation.create',
+  projects: 'navigation.projects',
+  settings: 'navigation.settings',
 } as const satisfies Record<Area, MessageKey>
 
 function Page({ route, unknownRoute }: { route: Route; unknownRoute: boolean }) {
@@ -51,6 +58,10 @@ function Page({ route, unknownRoute }: { route: Route; unknownRoute: boolean }) 
       return <CreateListPage />
     case 'editLevel':
       return <LevelEditorPage levelId={route.levelId} />
+    case 'projects':
+      return <ProjectsPage />
+    case 'settings':
+      return <SettingsPage />
   }
 }
 
@@ -68,6 +79,7 @@ export function App() {
           <div>
             <p className="app-title">{t('app.title')}</p>
             <p className="app-tagline">{t('app.tagline')}</p>
+            <SaveIndicator />
           </div>
           <nav aria-label={t('app.mainNavigation')}>
             <ul className="main-nav">
@@ -82,6 +94,7 @@ export function App() {
           </nav>
         </div>
       </header>
+      <StorageNotices />
       <Suspense fallback={<p className="loading">{t('worldEditor.loading')}</p>}>
         <Page route={route} unknownRoute={unknownRoute} />
       </Suspense>
