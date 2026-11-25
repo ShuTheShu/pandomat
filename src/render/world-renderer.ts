@@ -1,0 +1,314 @@
+// PixiJS world renderer (ADR-008). Draws layout placements; never mutates domain or store state.
+// Rendering happens on demand (no permanent ticker) so idle screens cost nothing.
+import { Application, Assets, Container, Graphics, Sprite, type Texture } from 'pixi.js'
+import type { Cell, World } from '../core/types'
+import { boardSize, layoutWorld, type LayerId } from './layout'
+import { SPRITE_URLS } from './sprite-urls'
+import type { SpriteId } from './sprites'
+
+/** Logical cell edge in board units. */
+export const TILE = 64
+/** SVGs are rasterised at this multiple of their intrinsic size (sharp up to ~4× zoom). */
+const SVG_RESOLUTION = 3
+const GHOST_ALPHA = 0.35
+const ZOOM_MAX = 4
+
+const LAYER_ORDER: readonly LayerId[] = ['rocks', 'bonsais', 'blossoms', 'panda', 'overlay']
+
+const COLORS = {
+  sandLight: 0xf4e4c3,
+  sandDark: 0xeedab2,
+  margin: 0xf6ecd8,
+  grid: 0xc7ad80,
+  edge: 0x5b7a3a,
+  cursor: 0x1f5fbf,
+  cursorHalo: 0xffffff,
+} as const
+
+/** Screen position = board position × zoom + (x, y); board (0,0) is the corner of the ghost margin. */
+export interface Camera {
+  readonly zoom: number
+  readonly x: number
+  readonly y: number
+}
+
+export interface RendererState {
+  readonly world: World
+  readonly gridVisible: boolean
+  readonly cursor?: Cell
+}
+
+export async function loadSpriteTextures(): Promise<Record<SpriteId, Texture>> {
+  const entries = await Promise.all(
+    (Object.entries(SPRITE_URLS) as [SpriteId, string][]).map(async ([id, src]) => {
+      const texture = await Assets.load<Texture>({ src, data: { resolution: SVG_RESOLUTION } })
+      return [id, texture] as const
+    }),
+  )
+  return Object.fromEntries(entries) as Record<SpriteId, Texture>
+}
+
+export class WorldRenderer {
+  private readonly root = new Container()
+  private readonly ground = new Graphics()
+  private readonly grid = new Graphics()
+  private readonly cursorGraphic = new Graphics()
+  private readonly layers = new Map<LayerId, Container>()
+  private readonly observer: ResizeObserver
+  private state: RendererState | undefined
+  private camera: Camera = { zoom: 1, x: 0, y: 0 }
+  private userMovedCamera = false
+  private cameraListener: ((camera: Camera) => void) | undefined
+  private readonly app: Application
+  private readonly host: HTMLElement
+  private readonly textures: Record<SpriteId, Texture>
+
+  private constructor(app: Application, host: HTMLElement, textures: Record<SpriteId, Texture>) {
+    this.app = app
+    this.host = host
+    this.textures = textures
+    this.root.addChild(this.ground, this.grid)
+    for (const id of LAYER_ORDER) {
+      const layer = new Container()
+      this.layers.set(id, layer)
+      this.root.addChild(layer)
+    }
+    this.root.addChild(this.cursorGraphic)
+    app.stage.addChild(this.root)
+    this.observer = new ResizeObserver(() => {
+      this.resize()
+    })
+    this.observer.observe(host)
+  }
+
+  static async create(host: HTMLElement): Promise<WorldRenderer> {
+    const app = new Application()
+    await app.init({
+      width: Math.max(1, host.clientWidth),
+      height: Math.max(1, host.clientHeight),
+      backgroundAlpha: 0,
+      antialias: true,
+      autoDensity: true,
+      resolution: Math.min(window.devicePixelRatio || 1, 2),
+      autoStart: false,
+      preference: 'webgl',
+    })
+    app.ticker.stop()
+    app.canvas.setAttribute('aria-hidden', 'true')
+    app.canvas.style.display = 'block'
+    host.appendChild(app.canvas)
+    const textures = await loadSpriteTextures()
+    return new WorldRenderer(app, host, textures)
+  }
+
+  get canvas(): HTMLCanvasElement {
+    return this.app.canvas
+  }
+
+  getCamera(): Camera {
+    return this.camera
+  }
+
+  /** Notified after every camera change (zoom, pan, fit, resize). */
+  onCameraChange(listener: ((camera: Camera) => void) | undefined): void {
+    this.cameraListener = listener
+    listener?.(this.camera)
+  }
+
+  /** Updates the scene. A different world size refits the camera unless the user moved it. */
+  setState(next: RendererState): void {
+    const previous = this.state
+    this.state = next
+    const sizeChanged =
+      previous?.world.width !== next.world.width || previous.world.height !== next.world.height
+    if (sizeChanged) this.userMovedCamera = false
+    this.drawGround()
+    this.drawSprites()
+    this.drawCursor()
+    if (sizeChanged || !this.userMovedCamera) this.fit()
+    else this.render()
+  }
+
+  /** Shows the whole board including the torus margin ("Gesamtansicht"). */
+  fit(): void {
+    if (this.state === undefined) return
+    const board = boardSize(this.state.world, TILE, true)
+    const padding = 8
+    const zoom = Math.min(
+      (this.app.screen.width - 2 * padding) / board.width,
+      (this.app.screen.height - 2 * padding) / board.height,
+    )
+    const safeZoom = Math.max(0.05, Math.min(ZOOM_MAX, zoom))
+    this.applyCamera({
+      zoom: safeZoom,
+      x: (this.app.screen.width - board.width * safeZoom) / 2,
+      y: (this.app.screen.height - board.height * safeZoom) / 2,
+    })
+    this.userMovedCamera = false
+  }
+
+  /** Zooms by `factor` keeping the given screen point fixed. */
+  zoomAt(factor: number, screenX: number, screenY: number): void {
+    const zoom = Math.max(this.minZoom(), Math.min(ZOOM_MAX, this.camera.zoom * factor))
+    const k = zoom / this.camera.zoom
+    this.applyCamera({
+      zoom,
+      x: screenX - (screenX - this.camera.x) * k,
+      y: screenY - (screenY - this.camera.y) * k,
+    })
+    this.userMovedCamera = true
+  }
+
+  zoomBy(factor: number): void {
+    this.zoomAt(factor, this.app.screen.width / 2, this.app.screen.height / 2)
+  }
+
+  panBy(dx: number, dy: number): void {
+    this.applyCamera({ ...this.camera, x: this.camera.x + dx, y: this.camera.y + dy })
+    this.userMovedCamera = true
+  }
+
+  /** World cell under a point in canvas CSS pixels; undefined outside the board (margin included). */
+  cellAt(screenX: number, screenY: number): Cell | undefined {
+    if (this.state === undefined) return undefined
+    const bx = (screenX - this.camera.x) / this.camera.zoom - TILE
+    const by = (screenY - this.camera.y) / this.camera.zoom - TILE
+    const x = Math.floor(bx / TILE)
+    const y = Math.floor(by / TILE)
+    const { width, height } = this.state.world
+    return x >= 0 && y >= 0 && x < width && y < height ? { x, y } : undefined
+  }
+
+  /** Screen rectangle of a cell in canvas CSS pixels. */
+  cellRect(cell: Cell): { x: number; y: number; size: number } {
+    const size = TILE * this.camera.zoom
+    return { x: this.camera.x + (cell.x + 1) * size, y: this.camera.y + (cell.y + 1) * size, size }
+  }
+
+  /** Keeps a cell visible (keyboard navigation while zoomed in). */
+  revealCell(cell: Cell): void {
+    const r = this.cellRect(cell)
+    const { width, height } = this.app.screen
+    const dx = r.x < 0 ? -r.x + 8 : r.x + r.size > width ? width - r.x - r.size - 8 : 0
+    const dy = r.y < 0 ? -r.y + 8 : r.y + r.size > height ? height - r.y - r.size - 8 : 0
+    if (dx !== 0 || dy !== 0) this.panBy(dx, dy)
+  }
+
+  /** Drawn sprites with their effective size in board units (semantic checks in the render lab). */
+  sceneSummary(): { sprite: string; layer: LayerId; width: number; height: number; ghost: boolean }[] {
+    const summary: { sprite: string; layer: LayerId; width: number; height: number; ghost: boolean }[] = []
+    for (const [layer, container] of this.layers) {
+      for (const child of container.children) {
+        if (!(child instanceof Sprite)) continue
+        summary.push({
+          sprite: child.label,
+          layer,
+          width: Math.abs(child.width),
+          height: Math.abs(child.height),
+          ghost: child.alpha < 1,
+        })
+      }
+    }
+    return summary
+  }
+
+  resize(): void {
+    const width = Math.max(1, this.host.clientWidth)
+    const height = Math.max(1, this.host.clientHeight)
+    if (width === this.app.screen.width && height === this.app.screen.height) return
+    this.app.renderer.resize(width, height)
+    if (this.userMovedCamera) this.render()
+    else this.fit()
+  }
+
+  destroy(): void {
+    this.observer.disconnect()
+    this.app.destroy({ removeView: true }, { children: true, texture: false })
+  }
+
+  private minZoom(): number {
+    if (this.state === undefined) return 0.05
+    const board = boardSize(this.state.world, TILE, true)
+    const fitZoom = Math.min(this.app.screen.width / board.width, this.app.screen.height / board.height)
+    return Math.max(0.05, Math.min(fitZoom * 0.75, 1))
+  }
+
+  private applyCamera(camera: Camera): void {
+    this.camera = camera
+    this.root.position.set(camera.x, camera.y)
+    this.root.scale.set(camera.zoom)
+    this.render()
+    this.cameraListener?.(camera)
+  }
+
+  private render(): void {
+    this.app.render()
+  }
+
+  private drawGround(): void {
+    const state = this.state
+    if (state === undefined) return
+    const { world, gridVisible } = state
+    const g = this.ground.clear()
+    const board = boardSize(world, TILE, true)
+    // Margin: the wrapped neighbour cells, drawn faded (no wall, PD-001).
+    g.rect(0, 0, board.width, board.height).fill({ color: COLORS.margin })
+    for (let y = 0; y < world.height; y++) {
+      for (let x = 0; x < world.width; x++) {
+        g.rect((x + 1) * TILE, (y + 1) * TILE, TILE, TILE).fill({
+          color: (x + y) % 2 === 0 ? COLORS.sandLight : COLORS.sandDark,
+        })
+      }
+    }
+    const grid = this.grid.clear()
+    if (gridVisible) {
+      for (let x = 0; x <= world.width + 2; x++) grid.moveTo(x * TILE, 0).lineTo(x * TILE, board.height)
+      for (let y = 0; y <= world.height + 2; y++) grid.moveTo(0, y * TILE).lineTo(board.width, y * TILE)
+      grid.stroke({ width: 1.5, color: COLORS.grid, alpha: 0.7 })
+    }
+    // Dashed board edge: marks the wrap line without suggesting a wall.
+    const x0 = TILE
+    const y0 = TILE
+    const x1 = (world.width + 1) * TILE
+    const y1 = (world.height + 1) * TILE
+    const dash = TILE / 4
+    for (let x = x0; x < x1; x += 2 * dash) {
+      const end = Math.min(x + dash, x1)
+      grid.moveTo(x, y0).lineTo(end, y0).moveTo(x, y1).lineTo(end, y1)
+    }
+    for (let y = y0; y < y1; y += 2 * dash) {
+      const end = Math.min(y + dash, y1)
+      grid.moveTo(x0, y).lineTo(x0, end).moveTo(x1, y).lineTo(x1, end)
+    }
+    grid.stroke({ width: 3, color: COLORS.edge, alpha: 0.85 })
+  }
+
+  private drawSprites(): void {
+    const state = this.state
+    if (state === undefined) return
+    for (const layer of this.layers.values()) {
+      for (const child of layer.removeChildren()) child.destroy()
+    }
+    for (const p of layoutWorld(state.world, TILE)) {
+      const sprite = new Sprite(this.textures[p.sprite])
+      sprite.label = p.sprite
+      sprite.anchor.set(0.5)
+      sprite.position.set(p.cx + TILE, p.cy + TILE)
+      sprite.width = p.width
+      sprite.height = p.height
+      if (p.mirrored) sprite.scale.x *= -1
+      sprite.alpha = p.ghost ? GHOST_ALPHA : 1
+      this.layers.get(p.layer)?.addChild(sprite)
+    }
+  }
+
+  private drawCursor(): void {
+    const g = this.cursorGraphic.clear()
+    const cursor = this.state?.cursor
+    if (cursor === undefined) return
+    const x = (cursor.x + 1) * TILE
+    const y = (cursor.y + 1) * TILE
+    g.roundRect(x + 2, y + 2, TILE - 4, TILE - 4, 8).stroke({ width: 7, color: COLORS.cursorHalo })
+    g.roundRect(x + 2, y + 2, TILE - 4, TILE - 4, 8).stroke({ width: 4, color: COLORS.cursor })
+  }
+}
