@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { DIAGNOSTIC_CODES } from '../../src/core/diagnostics'
 import { allMessageKeys } from '../../src/i18n'
 import { listSourceFiles } from '../support/source-files'
 
@@ -11,9 +12,19 @@ describe('i18n completeness (ADR-023)', () => {
       .map((file) => readFileSync(file, 'utf8'))
       .join('\n')
     const unused = allMessageKeys()
+      .filter((key) => !key.startsWith('diagnostic.'))
       .map((key) => key.replace(/_(one|other)$/, ''))
       .filter((key) => !sources.includes(`'${key}'`))
     expect([...new Set(unused)]).toEqual([])
+  })
+
+  it('diagnostic texts exist exactly for the catalogued codes, each with title and detail', () => {
+    const diagnosticKeys = allMessageKeys().filter((key) => key.startsWith('diagnostic.'))
+    const expected = DIAGNOSTIC_CODES.flatMap((code) => [
+      `diagnostic.${code}.title`,
+      `diagnostic.${code}.detail`,
+    ])
+    expect([...diagnosticKeys].sort()).toEqual([...expected].sort())
   })
 
   it('every plural message has an _other variant', () => {

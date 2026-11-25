@@ -1,4 +1,5 @@
 // Lightweight typed i18n layer (ADR-023). German is the only locale in v1.
+import type { Diagnostic } from '../core/diagnostics'
 import de from './locales/de.json'
 
 type Messages = typeof de
@@ -73,4 +74,26 @@ export function allMessageKeys(): string[] {
   }
   walk(de, '')
   return keys
+}
+
+export interface DiagnosticText {
+  readonly title: string
+  readonly detail: string
+}
+
+/**
+ * German title and detail for a diagnostic (diagnostics-and-run-status.md). The key type
+ * `diagnostic.<code>.title` makes a missing text a type error for every DiagnosticCode.
+ * `extra` lets the UI pass display values, e.g. a state name instead of its id.
+ */
+export function formatDiagnostic(diagnostic: Diagnostic, extra: MessageParams = {}): DiagnosticText {
+  const params: Record<string, string | number> = {}
+  for (const [name, value] of Object.entries(diagnostic.params)) {
+    params[name] = typeof value === 'boolean' ? String(value) : value
+  }
+  const merged = { ...params, ...extra }
+  return {
+    title: t(`diagnostic.${diagnostic.code}.title`, merged),
+    detail: t(`diagnostic.${diagnostic.code}.detail`, merged),
+  }
 }

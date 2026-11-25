@@ -17,5 +17,171 @@
     "create": "Level erstellen",
     "projects": "Projekte",
     "settings": "Einstellungen und Hilfe"
+  },
+  "diagnostic": {
+    "BLOCKED_BY_ROCK": {
+      "title": "Felsen im Weg",
+      "detail": "Schritt {step}: Der Panda kann nicht vorwärts gehen, auf Feld ({x} | {y}) liegt ein Felsen. Der ganze Schritt wurde rückgängig gemacht."
+    },
+    "CANNOT_PUSH_BONSAI": {
+      "title": "Bonsai lässt sich nicht schieben",
+      "detail": "Schritt {step}: Der Bonsai kann nicht auf Feld ({x} | {y}) geschoben werden, weil es belegt ist. Der ganze Schritt wurde rückgängig gemacht."
+    },
+    "NO_BLOSSOM_HERE": {
+      "title": "Keine Blüte hier",
+      "detail": "Schritt {step}: Auf Feld ({x} | {y}) liegt keine Blüte, die der Panda aufheben könnte. Der ganze Schritt wurde rückgängig gemacht."
+    },
+    "BLOSSOM_ALREADY_PRESENT": {
+      "title": "Hier liegt schon eine Blüte",
+      "detail": "Schritt {step}: Auf Feld ({x} | {y}) liegt bereits eine Blüte; auf jedem Feld ist höchstens eine Blüte möglich. Der ganze Schritt wurde rückgängig gemacht."
+    },
+    "NO_MATCHING_TRANSITION": {
+      "title": "Keine passende Regel",
+      "detail": "Schritt {step}: Im Zustand {stateId} passt keine Regel zu den aktuellen Sensorwerten. Ergänze eine Regel für diese Situation."
+    },
+    "AMBIGUOUS_TRANSITION": {
+      "title": "Mehrdeutige Regeln",
+      "detail": "Schritt {step}: Im Zustand {stateId} passen mehrere Regeln gleichzeitig ({transitionIds})."
+    },
+    "LIMIT_EXCEEDED": {
+      "title": "Grenze überschritten",
+      "detail": "Der Wert {actual} überschreitet die erlaubte Grenze von {max}."
+    },
+    "START_STATE_UNKNOWN": {
+      "title": "Startzustand fehlt",
+      "detail": "Der Startzustand {stateId} existiert nicht. Wähle einen vorhandenen Zustand als Start."
+    },
+    "RESERVED_STATE_ID": {
+      "title": "Reservierte Kennung",
+      "detail": "Die Kennung STOP ist für den Stopp-Zustand reserviert."
+    },
+    "DUPLICATE_STATE_ID": {
+      "title": "Zustand doppelt",
+      "detail": "Diese Zustandskennung kommt mehrfach vor."
+    },
+    "DUPLICATE_TRANSITION_ID": {
+      "title": "Regel doppelt",
+      "detail": "Diese Regelkennung kommt mehrfach vor."
+    },
+    "TRANSITION_FROM_STOP": {
+      "title": "Regel nach dem Stopp",
+      "detail": "Vom Stopp-Zustand dürfen keine Regeln ausgehen."
+    },
+    "TRANSITION_FROM_UNKNOWN": {
+      "title": "Unbekannter Ausgangszustand",
+      "detail": "Die Regel beginnt in einem Zustand, den es nicht gibt ({stateId})."
+    },
+    "TRANSITION_TO_UNKNOWN": {
+      "title": "Unbekannter Folgezustand",
+      "detail": "Die Regel führt zu einem Zustand, den es nicht gibt ({stateId})."
+    },
+    "CONDITION_ON_UNSELECTED_SENSOR": {
+      "title": "Bedingung auf inaktivem Sensor",
+      "detail": "Die Regel prüft einen Sensor, der in diesem Zustand nicht ausgewählt ist."
+    },
+    "CONDITION_MISSING_SENSOR": {
+      "title": "Bedingung unvollständig",
+      "detail": "Die Regel legt nicht für jeden ausgewählten Sensor „ja“, „nein“ oder „egal“ fest."
+    },
+    "OVERLAPPING_TRANSITIONS": {
+      "title": "Regeln überschneiden sich",
+      "detail": "Die Regeln {first} und {second} können gleichzeitig zutreffen. In jeder Situation darf nur eine Regel passen."
+    },
+    "INCOMPLETE_COVERAGE": {
+      "title": "Nicht alle Situationen abgedeckt",
+      "detail": "Für einige Kombinationen der Sensorwerte gibt es keine Regel (fehlend: {missingCount}). Tritt eine davon ein, stoppt der Lauf mit einem Fehler."
+    },
+    "UNREACHABLE_STATE": {
+      "title": "Zustand nicht erreichbar",
+      "detail": "Dieser Zustand wird vom Startzustand aus nie erreicht."
+    },
+    "STOP_UNREACHABLE": {
+      "title": "Programm endet nie",
+      "detail": "Keine erreichbare Regel führt zum Stopp-Zustand. Das Programm kann nicht normal enden."
+    },
+    "DUPLICATE_STATE_NAME": {
+      "title": "Name doppelt",
+      "detail": "Zwei Zustände tragen denselben Namen."
+    },
+    "WORLD_SIZE_OUT_OF_RANGE": {
+      "title": "Ungültige Weltgröße",
+      "detail": "Die Welt ist {width} × {height} Felder groß; erlaubt sind {min} bis {max} Felder je Seite."
+    },
+    "OBJECT_OUT_OF_BOUNDS": {
+      "title": "Objekt außerhalb der Welt",
+      "detail": "Ein Objekt liegt auf ({x} | {y}) außerhalb der Welt."
+    },
+    "DUPLICATE_OBJECT": {
+      "title": "Objekt doppelt",
+      "detail": "Auf Feld ({x} | {y}) liegt dasselbe Objekt mehrfach."
+    },
+    "OVERLAP_PANDA_ROCK": {
+      "title": "Panda auf einem Felsen",
+      "detail": "Panda und Felsen können nicht auf demselben Feld ({x} | {y}) stehen."
+    },
+    "OVERLAP_PANDA_BONSAI": {
+      "title": "Panda auf einem Bonsai",
+      "detail": "Panda und Bonsai können nicht auf demselben Feld ({x} | {y}) stehen."
+    },
+    "OVERLAP_ROCK_BONSAI": {
+      "title": "Bonsai auf einem Felsen",
+      "detail": "Felsen und Bonsai können nicht auf demselben Feld ({x} | {y}) stehen."
+    },
+    "OVERLAP_ROCK_BLOSSOM": {
+      "title": "Blüte auf einem Felsen",
+      "detail": "Unter einem Felsen kann keine Blüte liegen (Feld ({x} | {y}))."
+    },
+    "NO_MAIN_TEST_CASE": {
+      "title": "Hauptwelt fehlt",
+      "detail": "Das Level braucht genau eine Hauptwelt."
+    },
+    "MULTIPLE_MAIN_TEST_CASES": {
+      "title": "Mehrere Hauptwelten",
+      "detail": "Das Level hat {count} Hauptwelten; erlaubt ist genau eine."
+    },
+    "MAIN_TEST_CASE_NOT_REQUIRED": {
+      "title": "Hauptwelt nicht verpflichtend",
+      "detail": "Die Hauptwelt muss immer bestanden werden."
+    },
+    "DUPLICATE_TEST_CASE_ID": {
+      "title": "Testwelt doppelt",
+      "detail": "Die Kennung dieser Testwelt kommt mehrfach vor."
+    },
+    "MISSING_HALTED_NORMALLY": {
+      "title": "Normales Ende fehlt",
+      "detail": "Jede Testwelt muss das Kriterium „Programm endet normal“ enthalten."
+    },
+    "CRITERION_OUT_OF_BOUNDS": {
+      "title": "Ziel außerhalb der Welt",
+      "detail": "Ein Erfolgskriterium verweist auf Feld ({x} | {y}) außerhalb der Welt."
+    },
+    "CONFLICTING_CRITERIA": {
+      "title": "Widersprüchliche Ziele",
+      "detail": "Die Erfolgskriterien verlangen gleichzeitig verschiedene Positionen oder Blickrichtungen des Pandas."
+    },
+    "FILE_TOO_LARGE": {
+      "title": "Datei zu groß",
+      "detail": "Die Datei ist größer als erlaubt und wird nicht geöffnet."
+    },
+    "INVALID_JSON": {
+      "title": "Datei nicht lesbar",
+      "detail": "Die Datei enthält kein gültiges JSON."
+    },
+    "JSON_TOO_DEEP": {
+      "title": "Datei zu tief verschachtelt",
+      "detail": "Die Datei ist zu tief verschachtelt und wird aus Sicherheitsgründen abgelehnt."
+    },
+    "UNKNOWN_FORMAT": {
+      "title": "Unbekanntes Format",
+      "detail": "Die Datei ist keine Panda-Garden-Datei oder hat ein unbekanntes Format."
+    },
+    "UNSUPPORTED_SCHEMA_VERSION": {
+      "title": "Zu neue Dateiversion",
+      "detail": "Die Datei stammt aus einer neueren Version von Panda Garden und kann nicht geöffnet werden."
+    },
+    "SCHEMA_VIOLATION": {
+      "title": "Ungültiger Dateiinhalt",
+      "detail": "Die Datei entspricht nicht dem erwarteten Aufbau (Stelle: {path})."
+    }
   }
 }
