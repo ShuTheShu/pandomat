@@ -32,3 +32,4 @@ Alle ADRs sind **Accepted** als geplante Produkt-/Architekturentscheidungen. Sie
 | 026 | PWA, Service Worker und Updates |
 | 027 | Lizenz-Allowlist und Prüfwerkzeuge |
 | 028 | Simulationshistorie mit Checkpoints und Replay |
+| 029 | Weltdarstellung und Bedienung des Welteditors |

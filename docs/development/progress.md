@@ -8,13 +8,45 @@ Meilensteine gemäß [`roadmap.md`](roadmap.md) (M0–M7). Der Coding-Agent aktu
 | M0.1 Konsistenzprüfung und Entscheidungen | Fertig (25.11.2026) | PD-005–PD-010, ADR-019–028, Diagnosekatalog, Coding Guidelines, Glossar, Automaten-Golden-Fälle, Seed-Level L07–L09; `python tools/validate_bundle.py` grün inkl. Schema-Validierung der Fixtures; Mutationsproben (4/4 erkannt) |
 | M1 Toolchain & Core | Fertig (25.11.2026) | Protokoll „M1 Teil 1“ und „Phase 2“; Commits `9def0bf`–`e33c9d4`, `12d887c` |
 | M2 Automaten & headless Simulation | Fertig (25.11.2026), headless; CI-Workflow folgt in M7 | Protokoll „Phase 2“; Commits `c0af576`–`e643ca2` |
-| M3 Welt & Grafik | Offen | – |
+| M3 Welt & Grafik | Fertig (25.11.2026); Animationen für Aufheben/Ablegen folgen mit der Simulationsanzeige in M4 (ADR-029) | Protokoll „Phase 3“; Commits `2f27b90`–`72e2eee` |
 | M4 Programmeditor & Debugger | Offen | – |
 | M5 Aufgaben & Leveleditor | Offen | – |
 | M6 Speicherung, PWA & Politur | Offen | – |
 | M7 Android & Release-QA | Offen | – |
 
 ## Protokoll
+
+### 25.11.2026 – Phase 3: Welt & Grafik (M3)
+
+**Umgesetzt:**
+
+- Reine Editierbefehle im Core (`world-commands.ts`): Welt anlegen, Objekte setzen/entfernen, Panda setzen/drehen, Größe ändern mit Vorschau; ein Property-Test zeigt, dass keine Folge von Bearbeitungen eine ungültige Welt erzeugt.
+- Eigene SVG-Sprites (Panda Nord/Ost/Süd, West gespiegelt; Blüte, Felsen, Bonsai im Kübel) mit Provenienz im `assets-manifest.json`.
+- Reines Layout-Modul (Größen nach Styleguide, Blüten-Overlay unter Panda/Bonsai in gleicher Größe, Torus-Randstreifen) und PixiJS-Renderer mit Zeichnen bei Bedarf, Zoom, Verschieben, Gesamtansicht.
+- Undo/Redo-Historie (ADR-022), Welteditor-Store, Hash-Navigation (ADR-024) für Start und Welteditor.
+- Welteditor-UI: Werkzeuge, Drehen, Rückgängig/Wiederholen (auch Strg+Z/Y), Raster, Größe ändern, Neue Welt, Maus/Touch/Pinch/Mausrad, Tastaturmarkierung mit Live-Region, Objektliste als Textalternative, Hinweis zum Torus, kompakte Werkzeugleiste auf Telefonen.
+- Render-Labor (nur Testbuild) und visuelle Regression; Detailentscheidungen in ADR-029.
+
+**Tatsächlich ausgeführte Prüfungen (alle erfolgreich):**
+
+| Befehl | Ergebnis |
+|---|---|
+| `pnpm check` | OK – 239 Unit-/Architektur-/Golden-Tests, Typecheck, Lint, Format, Lizenzen, Spezifikationsprüfung (22 Grafiken inkl. 6 Produktions-Sprites mit Hash) |
+| `pnpm build` | OK – Start-Chunk 242 kB (gzip 77 kB), Welteditor inkl. PixiJS als nachgeladener Chunk 279 kB (gzip 81 kB) |
+| `pnpm test:e2e` | 81 bestanden, 63 übersprungen (Pixel-Baselines nur Chromium): Welteditor-Abläufe in Chromium Desktop/Tablet quer/Tablet hoch/Telefon, Firefox und WebKit inkl. axe |
+| Visuelle Regression | 13 Baselines (`e2e/visual.spec.ts-snapshots/`, win32), zweimal hintereinander stabil; gezeichnete Blüten in allen Kontexten und Pandas in allen Richtungen gleich groß |
+| Sichtprüfung | Screenshots Desktop 1440×900 und Telefon 360×800 mit Bearbeitungen geprüft, keine Konsolenfehler |
+| Zwischen-Commits | `2f27b90`, `8428f57`, `ba26a01`, `ad5a193`, `3bbca7d` einzeln grün (typecheck, lint, test) |
+
+**Unterwegs gefunden und behoben:** zu große Werkzeugleiste auf Telefonen; Dreh-Symbole verwechselbar mit Rückgängig/Wiederholen; ungültige Muster-Fixtures für 12×12/20×20 (vom Render-Labor korrekt abgelehnt, jetzt zusätzlich per Unit-Test geprüft); verwaister Dev-Server aus Phase 1 auf Port 5173.
+
+**Offen / bewusst nicht in dieser Phase:**
+
+- Animationen (Bewegen, Aufheben, Ablegen; visuelle Regression Fall 3) mit der Simulationsanzeige in M4.
+- Dekorationen werden validiert, aber noch nicht gezeichnet; Katalog der Dekorationsarten und Gestaltung folgen spätestens in M6.
+- Welten werden noch nicht gespeichert (M6); „Reset“ auf einen gespeicherten Stand folgt damit.
+- Pixel-Baselines existieren nur für Windows; eine Linux-CI braucht eigene Baselines (M7).
+- Tastaturkürzel zum Wechseln des Werkzeugs gibt es nicht; Werkzeuge sind per Tab und Pfeiltasten in der Werkzeuggruppe erreichbar.
 
 ### 25.11.2026 – Phase 2: frameworkunabhängige Core Engine (Rest M1 + M2)
 

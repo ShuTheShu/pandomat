@@ -1,10 +1,10 @@
 # Panda Garden – agentenbereites Spezifikations-Repository
 
-**Status: M1 und M2 abgeschlossen (headless Core Engine).** Stand: 25. November 2026. Toolchain, Prüfkette, deutschsprachige Start-Shell sowie die frameworkunabhängige Engine (Weltregeln, Automatenvalidierung, Simulation, Historie, Level-Checker) laufen und sind gegen alle Golden-Fixtures getestet; Spielwelt-Grafik, Editoren, Speicherung und Android sind noch nicht implementiert. Befehle: [`docs/development/environment.md`](docs/development/environment.md), Stand: [`docs/development/progress.md`](docs/development/progress.md).
+**Status: M1–M3 abgeschlossen.** Stand: 25. November 2026. Toolchain und Prüfkette, frameworkunabhängige Engine (gegen alle Golden-Fixtures getestet) sowie Spielwelt-Grafik mit eigenen Sprites und ein bedienbarer Welteditor (Sandbox) laufen in Chromium, Firefox und WebKit; Automateneditor, Debugger, Level, Speicherung und Android sind noch nicht implementiert. Befehle: [`docs/development/environment.md`](docs/development/environment.md), Stand: [`docs/development/progress.md`](docs/development/progress.md).
 
 Panda Garden ist eine eigenständige, deutschsprachige, offlinefähige Lernumgebung für deterministische Mealy-Automaten. Ein Panda bewegt sich durch einen Zen-inspirierten Garten; Lernende erstellen Programme als Zustandsdiagramm oder Übergangstabelle. Ein Web-/PWA-Build und eine Android-App auf Basis derselben React/TypeScript-Codebasis sind das Entwicklungsziel.
 
-Dieses Repository liefert **den vollständigen Entwicklungsauftrag**, konsolidierte Produktentscheidungen (PD-001–PD-010), 28 Architecture Decision Records, Coding Guidelines, UI-/Grafikreferenzen, formale Spielregeln, Level-/Projektformate, QA-Vorgaben, Golden-Fixtures, Lizenz- und Dependency-Recherchen. Grafik, Editoren, Speicherung, Android-App und CI sind noch **nicht implementiert**. Die npm-Abhängigkeiten sind installiert und in `pnpm-lock.yaml` fixiert.
+Dieses Repository liefert **den vollständigen Entwicklungsauftrag**, konsolidierte Produktentscheidungen (PD-001–PD-010), 28 Architecture Decision Records, Coding Guidelines, UI-/Grafikreferenzen, formale Spielregeln, Level-/Projektformate, QA-Vorgaben, Golden-Fixtures, Lizenz- und Dependency-Recherchen. Automateneditor, Debugger, Level, Speicherung, Android-App und CI sind noch **nicht implementiert**. Die npm-Abhängigkeiten sind installiert und in `pnpm-lock.yaml` fixiert.
 
 ## Sofortiger Einstieg für einen Coding-Agenten
 

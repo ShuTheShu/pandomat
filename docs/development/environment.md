@@ -43,6 +43,10 @@ pnpm exec playwright install chromium firefox webkit
 | `pnpm spec:check` | `tools/validate_bundle.py` mit `python3`, `python` oder `py -3` |
 | `pnpm licenses:check` / `pnpm licenses:update` | Lizenzprüfung und Bericht nach ADR-027 |
 | `pnpm check` | spec:check, typecheck, lint, format:check, test, licenses:check |
+| `pnpm exec playwright test e2e/visual.spec.ts --update-snapshots` | Pixel-Baselines neu erzeugen – nur nach Sichtprüfung der Änderung |
+| `python tools/update_asset_manifest.py` | Hashes/Abmessungen der Produktionsgrafiken im `assets-manifest.json` nachführen |
+
+Die E2E-Tests bauen die App mit `PANDA_RENDER_LAB=1`, damit die Testseite `render-lab.html` enthalten ist. Für eine Auslieferung immer `pnpm build` (ohne diese Variable) verwenden.
 
 Vor einem Merge zusätzlich `pnpm build` und `pnpm test:e2e` (siehe Coding Guidelines §10).
 
