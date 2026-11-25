@@ -241,6 +241,102 @@
         1072,
         1362
       ]
+    },
+    {
+      "path": "src/assets/sprites/blossom.svg",
+      "origin": "hand-authored-svg-in-repository",
+      "role": "production",
+      "usage": "game-sprite",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Panda Garden",
+      "created": "2026-11-25",
+      "rightsNote": "Eigenes Werk dieses Repositorys, ohne fremde Vorlagen oder Bilddaten; Lizenz folgt der noch offenen Projektlizenz (docs/legal/project-license.md).",
+      "description": "blossom",
+      "sha256": "ce9d3412847d13e0d58f2fb55f6939251be85fd10cd2f93fdc6887ad4fcd86b6",
+      "sizeBytes": 1168,
+      "dimensionsViewBox": [
+        88.0,
+        88.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/bonsai.svg",
+      "origin": "hand-authored-svg-in-repository",
+      "role": "production",
+      "usage": "game-sprite",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Panda Garden",
+      "created": "2026-11-25",
+      "rightsNote": "Eigenes Werk dieses Repositorys, ohne fremde Vorlagen oder Bilddaten; Lizenz folgt der noch offenen Projektlizenz (docs/legal/project-license.md).",
+      "description": "bonsai",
+      "sha256": "8574e4a0f023ff0565fb3ca180ac8e68a37983249b11c62b5c2fbafd6f473ccf",
+      "sizeBytes": 1435,
+      "dimensionsViewBox": [
+        80.0,
+        94.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-east.svg",
+      "origin": "hand-authored-svg-in-repository",
+      "role": "production",
+      "usage": "game-sprite",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Panda Garden",
+      "created": "2026-11-25",
+      "rightsNote": "Eigenes Werk dieses Repositorys, ohne fremde Vorlagen oder Bilddaten; Lizenz folgt der noch offenen Projektlizenz (docs/legal/project-license.md).",
+      "description": "panda-east",
+      "sha256": "26c8fae0346c81cd8a7eb43b5442426cc9765f520debd6650bb3eb2a3af04168",
+      "sizeBytes": 1243,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-north.svg",
+      "origin": "hand-authored-svg-in-repository",
+      "role": "production",
+      "usage": "game-sprite",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Panda Garden",
+      "created": "2026-11-25",
+      "rightsNote": "Eigenes Werk dieses Repositorys, ohne fremde Vorlagen oder Bilddaten; Lizenz folgt der noch offenen Projektlizenz (docs/legal/project-license.md).",
+      "description": "panda-north",
+      "sha256": "8d201444dc91daf599a505efbe1ca511ea758a8fa0eb7c9d69fd7ce983856b12",
+      "sizeBytes": 1067,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-south.svg",
+      "origin": "hand-authored-svg-in-repository",
+      "role": "production",
+      "usage": "game-sprite",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Panda Garden",
+      "created": "2026-11-25",
+      "rightsNote": "Eigenes Werk dieses Repositorys, ohne fremde Vorlagen oder Bilddaten; Lizenz folgt der noch offenen Projektlizenz (docs/legal/project-license.md).",
+      "description": "panda-south",
+      "sha256": "828de0fbd07943951bce568dd75b78527e5d6af7c4262ed42dc1204e090ebf07",
+      "sizeBytes": 1501,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/rock.svg",
+      "origin": "hand-authored-svg-in-repository",
+      "role": "production",
+      "usage": "game-sprite",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Panda Garden",
+      "created": "2026-11-25",
+      "rightsNote": "Eigenes Werk dieses Repositorys, ohne fremde Vorlagen oder Bilddaten; Lizenz folgt der noch offenen Projektlizenz (docs/legal/project-license.md).",
+      "description": "rock",
+      "sha256": "ab81dbd5aa5ce5c68e123e51cc0f086ca34e9950a39906631db5064d2605544d",
+      "sizeBytes": 820,
+      "dimensionsViewBox": [
+        84.0,
+        78.0
+      ]
     }
   ]
 }

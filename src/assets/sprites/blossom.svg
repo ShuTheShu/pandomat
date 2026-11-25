@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="88" viewBox="6 6 88 88">
+  <title>Kirschblüte</title>
+  <defs>
+    <path id="petal" d="M0 -7 C-15 -14 -18 -33 -7 -42 L0 -36 L7 -42 C18 -33 15 -14 0 -7 Z"/>
+  </defs>
+  <g transform="translate(50 50)" fill="#f7b6c6" stroke="#c4587a" stroke-width="2.6" stroke-linejoin="round">
+    <use href="#petal"/>
+    <use href="#petal" transform="rotate(72)"/>
+    <use href="#petal" transform="rotate(144)"/>
+    <use href="#petal" transform="rotate(216)"/>
+    <use href="#petal" transform="rotate(288)"/>
+  </g>
+  <g transform="translate(50 50)" fill="none" stroke="#e98aa4" stroke-width="2" stroke-linecap="round">
+    <path d="M0 -12 L0 -26"/>
+    <path d="M0 -12 L0 -26" transform="rotate(72)"/>
+    <path d="M0 -12 L0 -26" transform="rotate(144)"/>
+    <path d="M0 -12 L0 -26" transform="rotate(216)"/>
+    <path d="M0 -12 L0 -26" transform="rotate(288)"/>
+  </g>
+  <circle cx="50" cy="50" r="9" fill="#fbe08f" stroke="#c98f2a" stroke-width="2.4"/>
+  <circle cx="47" cy="47.5" r="1.8" fill="#c98f2a"/>
+  <circle cx="53" cy="48" r="1.8" fill="#c98f2a"/>
+  <circle cx="50" cy="53.5" r="1.8" fill="#c98f2a"/>
+</svg>

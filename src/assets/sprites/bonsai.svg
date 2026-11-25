@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="94" viewBox="10 4 80 94">
+  <title>Bonsai im Kübel</title>
+  <ellipse cx="50" cy="94" rx="30" ry="4" fill="#3b2f2a" opacity="0.18"/>
+  <path d="M49 62 C44 52 55 46 50 37 C47 31 52 26 57 24" fill="none" stroke="#3b2a1e" stroke-width="10" stroke-linecap="round"/>
+  <path d="M50 44 C41 41 35 37 31 32" fill="none" stroke="#3b2a1e" stroke-width="7" stroke-linecap="round"/>
+  <path d="M49 62 C44 52 55 46 50 37 C47 31 52 26 57 24" fill="none" stroke="#8a5a34" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M50 44 C41 41 35 37 31 32" fill="none" stroke="#8a5a34" stroke-width="3" stroke-linecap="round"/>
+  <g stroke="#3f6b28" stroke-width="3" stroke-linejoin="round" fill="#6aa244">
+    <ellipse cx="30" cy="28" rx="15" ry="9.5"/>
+    <ellipse cx="62" cy="18" rx="20" ry="11.5"/>
+    <ellipse cx="71" cy="37" rx="13" ry="8.5"/>
+  </g>
+  <g fill="#8cc35c">
+    <ellipse cx="27" cy="25.5" rx="7" ry="3.5"/>
+    <ellipse cx="58" cy="14" rx="10" ry="4"/>
+    <ellipse cx="69" cy="34.5" rx="6" ry="3"/>
+  </g>
+  <path d="M25 66 L75 66 L69.5 89 C68.8 92 66.5 94 63 94 L37 94 C33.5 94 31.2 92 30.5 89 Z" fill="#c96a43" stroke="#6e3420" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="20" y="58" width="60" height="10" rx="4" fill="#dd8653" stroke="#6e3420" stroke-width="3"/>
+  <path d="M31 79 L69 79" stroke="#a9532f" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
