@@ -9,7 +9,7 @@
       "revision": 1,
       "metadata": {
         "title": "Vor dem Felsen anhalten",
-        "description": "Gehe vorwärts, bis unmittelbar vor dir ein Felsen steht.",
+        "description": "In gerader Linie vor dir steht ein Felsen. Wie weit er entfernt ist, ist in jeder Testwelt anders. Gehe so lange vorwärts, bis der Felsen direkt vor dir steht, und halte dann an. Dein Programm muss in allen Testwelten funktionieren – zähle also keine Schritte ab, sondern nutze den Sensor „Felsen vorne“.",
         "difficulty": 1,
         "author": "Panda Garden – Seed (noch in TS zu validieren)",
         "tags": ["grundlagen"]
@@ -101,7 +101,7 @@
       "revision": 1,
       "metadata": {
         "title": "Eine Blüte aufnehmen",
-        "description": "Sammle die einzelne Blüte und halte an.",
+        "description": "In gerader Linie vor dir liegt eine Blüte, in jeder Testwelt unterschiedlich weit entfernt. Gehe zu ihr, hebe sie auf und halte an. Der Sensor „Auf Blüte“ sagt dir, ob du auf einer Blüte stehst.",
         "difficulty": 1,
         "author": "Panda Garden – Seed (noch in TS zu validieren)",
         "tags": ["grundlagen"]
@@ -189,7 +189,7 @@
       "revision": 1,
       "metadata": {
         "title": "Mehrere Blüten",
-        "description": "Sammle alle Blüten und halte vor dem Felsen an.",
+        "description": "In gerader Linie vor dir liegen zwei Blüten, dahinter steht ein Felsen. Sammle unterwegs alle Blüten ein und halte vor dem Felsen an. Die Abstände sind in jeder Testwelt anders.",
         "difficulty": 3,
         "author": "Panda Garden – Seed (noch in TS zu validieren)",
         "tags": ["grundlagen"]
@@ -295,7 +295,7 @@
       "revision": 1,
       "metadata": {
         "title": "Blüte ablegen",
-        "description": "Lege auf deinem Startfeld eine Blüte ab und stoppe.",
+        "description": "Du stehst auf einem leeren Feld, in jeder Testwelt mit einer anderen Blickrichtung. Lege genau auf deinem Startfeld eine Blüte ab und halte an. Blüten hast du immer dabei – du musst vorher keine aufheben.",
         "difficulty": 1,
         "author": "Panda Garden – Seed (noch in TS zu validieren)",
         "tags": ["grundlagen"]
@@ -377,7 +377,7 @@
       "revision": 1,
       "metadata": {
         "title": "Bonsai schieben",
-        "description": "Schiebe den Bonsai genau ein Feld vorwärts und stoppe.",
+        "description": "Direkt vor dir steht ein Bonsai im Kübel. Schiebe ihn genau ein Feld weiter, indem du einmal vorwärts gehst, und halte dann an.",
         "difficulty": 2,
         "author": "Panda Garden – Seed (noch in TS zu validieren)",
         "tags": ["grundlagen"]
@@ -469,7 +469,7 @@
       "revision": 1,
       "metadata": {
         "title": "Eine Blüte vor dem Felsen",
-        "description": "Lege unmittelbar vor dem Felsen eine Blüte ab.",
+        "description": "In gerader Linie vor dir steht ein Felsen. Gehe bis direkt vor den Felsen und lege dort eine Blüte ab.",
         "difficulty": 2,
         "author": "Panda Garden – Seed (noch in TS zu validieren)",
         "tags": ["grundlagen"]
@@ -561,7 +561,7 @@
       "revision": 1,
       "metadata": {
         "title": "Durch die Lücke",
-        "description": "Links von dir steht eine Felsenreihe. Gehe an ihr entlang, schlüpfe durch die Lücke und halte vor dem nächsten Felsen an.",
+        "description": "Links neben dir verläuft eine Felsenreihe mit genau einer Lücke. Gehe geradeaus an der Reihe entlang, bis links von dir die Lücke ist. Drehe dich dort nach links, gehe durch die Lücke und weiter geradeaus, bis direkt vor dir ein Felsen steht – dort hältst du an. Die Lücke liegt in den Testwelten an verschiedenen Stellen im Garten.",
         "difficulty": 3,
         "author": "Panda Garden – Seed (noch in TS zu validieren)",
         "tags": ["zustaende", "torus"]
@@ -696,7 +696,7 @@
       "revision": 1,
       "metadata": {
         "title": "Blüte zum Bonsai bringen",
-        "description": "Hebe die Blüte auf und lege sie direkt vor dem Bonsai wieder ab.",
+        "description": "In gerader Linie vor dir liegt eine Blüte, und in derselben Richtung steht weiter hinten ein Bonsai. Hebe die Blüte auf, gehe weiter, bis der Bonsai direkt vor dir steht, lege die Blüte dort ab und bleib stehen. Achtung: Der Garten hat keinen Rand – in einer Testwelt geht der Weg zum Bonsai über die Kante hinaus und auf der anderen Seite weiter.",
         "difficulty": 3,
         "author": "Panda Garden – Seed (noch in TS zu validieren)",
         "tags": ["zustaende", "torus"]
@@ -811,7 +811,7 @@
       "revision": 1,
       "metadata": {
         "title": "Spiegelbild",
-        "description": "Diesmal steht die Felsenreihe rechts von dir. Finde die Lücke und halte vor dem nächsten Felsen an.",
+        "description": "Diesmal verläuft die Felsenreihe rechts neben dir, wieder mit genau einer Lücke. Gehe an ihr entlang, drehe dich an der Lücke nach rechts, gehe hindurch und halte an, sobald direkt vor dir ein Felsen steht. Die Lücke liegt in den Testwelten an verschiedenen Stellen im Garten.",
         "difficulty": 3,
         "author": "Panda Garden – Seed (noch in TS zu validieren)",
         "tags": ["zustaende", "torus", "transfer"]
