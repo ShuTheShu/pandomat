@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "format",
+    "schemaVersion",
+    "id",
+    "title",
+    "automaton"
+  ],
+  "properties": {
+    "format": {
+      "const": "panda-garden-project"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string"
+    },
+    "level": {
+      "type": "object",
+      "required": [
+        "id",
+        "revision"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "world": {
+      "$ref": "world-v1.schema.json"
+    },
+    "automaton": {
+      "$ref": "automaton-v1.schema.json"
+    }
+  },
+  "additionalProperties": false
+}

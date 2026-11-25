@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "format",
+    "schemaVersion",
+    "world"
+  ],
+  "properties": {
+    "format": {
+      "const": "panda-garden-world"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "world": {
+      "$ref": "world-v1.schema.json"
+    }
+  },
+  "additionalProperties": false
+}

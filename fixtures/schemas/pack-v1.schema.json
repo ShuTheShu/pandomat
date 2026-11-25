@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "format",
+    "schemaVersion",
+    "id",
+    "levels"
+  ],
+  "properties": {
+    "format": {
+      "const": "panda-garden-pack"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "levels": {
+      "type": "array",
+      "items": {
+        "$ref": "level-v1.schema.json"
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "format",
+    "schemaVersion",
+    "projects",
+    "customLevels",
+    "progress"
+  ],
+  "properties": {
+    "format": {
+      "const": "panda-garden-backup"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "$ref": "project-v1.schema.json"
+      }
+    },
+    "customLevels": {
+      "type": "array",
+      "items": {
+        "$ref": "level-v1.schema.json"
+      }
+    },
+    "progress": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "levelId",
+          "levelRevision",
+          "status"
+        ],
+        "properties": {
+          "levelId": {
+            "type": "string"
+          },
+          "levelRevision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "status": {
+            "enum": [
+              "notStarted",
+              "inProgress",
+              "completed"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": false
+}
