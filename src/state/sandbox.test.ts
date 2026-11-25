@@ -86,10 +86,10 @@ describe('program editor store', () => {
     s().addState()
     expect(layoutOf(currentProgram(s()))).toEqual({
       s1: { x: 0, y: 0 },
-      s2: { x: 320, y: 0 },
-      s3: { x: 640, y: 0 },
-      s4: { x: 0, y: 220 },
-      STOP: { x: 320, y: 220 },
+      s2: { x: 400, y: 0 },
+      s3: { x: 800, y: 0 },
+      s4: { x: 0, y: 260 },
+      STOP: { x: 400, y: 260 },
     })
     s().select({ kind: 'transition', id: 'nope' })
     expect(s().selection).toBeUndefined()

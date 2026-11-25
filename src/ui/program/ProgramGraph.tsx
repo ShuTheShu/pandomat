@@ -6,15 +6,16 @@ import {
   Background,
   Controls,
   EdgeLabelRenderer,
-  getBezierPath,
   Handle,
   MarkerType,
   Position,
   ReactFlow,
+  useInternalNode,
   useNodesInitialized,
   useReactFlow,
   type Edge,
   type EdgeProps,
+  type InternalNode,
   type Node,
   type NodeChangeset,
   type NodeProps,
@@ -35,6 +36,7 @@ import {
   ruleNumber,
   sensorLabel,
 } from './labels'
+import { edgeLanes, floatingGeometry, selfLoopGeometry, type Box } from './edge-geometry'
 import type { ActiveMarks } from './TransitionTable'
 
 // eslint-disable-next-line @typescript-eslint/consistent-type-definitions -- React Flow data needs a type alias (index signature)
@@ -56,7 +58,12 @@ type RuleEdgeData = {
   summary: string
   error: boolean
   last: boolean
-  offset: number
+  /** Lane within the group of edges between the same two states (centred around 0). */
+  lane: number
+  /** Edges of a group share one orientation, so lanes of opposite edges never coincide. */
+  flip: boolean
+  /** Index among the self-loops of one state. */
+  loop: number
   selfLoop: boolean
   onSelect: () => void
 }
@@ -101,40 +108,20 @@ function StopNodeView({ data, selected }: NodeProps<StopNode>) {
   )
 }
 
+function nodeBox(node: InternalNode | undefined): Box | undefined {
+  if (node === undefined) return undefined
+  const { x, y } = node.internals.positionAbsolute
+  return { x, y, width: node.measured.width ?? 0, height: node.measured.height ?? 0 }
+}
+
 function RuleEdgeView(props: EdgeProps<RuleEdge>) {
-  const {
-    id,
-    sourceX,
-    sourceY,
-    targetX,
-    targetY,
-    sourcePosition,
-    targetPosition,
-    data,
-    markerEnd,
-    selected,
-  } = props
-  if (data === undefined) return null
-  let path: string
-  let labelX: number
-  let labelY: number
-  if (data.selfLoop) {
-    const lift = 120 + data.offset * 55
-    path = `M ${String(sourceX)} ${String(sourceY)} C ${String(sourceX + 70)} ${String(sourceY - lift)}, ${String(targetX - 70)} ${String(targetY - lift)}, ${String(targetX)} ${String(targetY)}`
-    labelX = (sourceX + targetX) / 2
-    labelY = sourceY - lift * 0.8
-  } else {
-    ;[path, labelX, labelY] = getBezierPath({
-      sourceX,
-      sourceY,
-      sourcePosition,
-      targetX,
-      targetY,
-      targetPosition,
-      curvature: 0.25 + data.offset * 0.35,
-    })
-    labelY += data.offset * 34
-  }
+  const { id, source, target, data, markerEnd, selected } = props
+  const sourceBox = nodeBox(useInternalNode(source))
+  const targetBox = nodeBox(useInternalNode(target))
+  if (data === undefined || sourceBox === undefined || targetBox === undefined) return null
+  const { path, labelX, labelY } = data.selfLoop
+    ? selfLoopGeometry(sourceBox, data.loop)
+    : floatingGeometry(sourceBox, targetBox, data.lane, data.flip)
   const className = `rule-edge${data.error ? ' has-error' : ''}${data.last ? ' is-last' : ''}${selected ? ' is-selected' : ''}`
   return (
     <>
@@ -227,11 +214,9 @@ function buildNodes(props: Props): GraphNode[] {
 function buildEdges(props: Props): RuleEdge[] {
   const { automaton, diagnostics, active, selection, store } = props
   const overlaps = overlappingRules(diagnostics)
-  const parallel = new Map<string, number>()
+  const lanes = edgeLanes(automaton.transitions)
   return automaton.transitions.map((tr) => {
-    const pair = `${tr.from}->${tr.to}`
-    const offset = parallel.get(pair) ?? 0
-    parallel.set(pair, offset + 1)
+    const geometry = lanes.get(tr.id) ?? { lane: 0, flip: false, loop: 0 }
     const title = t('program.rule', { n: ruleNumber(automaton, tr) })
     return {
       id: tr.id,
@@ -246,7 +231,7 @@ function buildEdges(props: Props): RuleEdge[] {
         summary: `${conditionSummary(automaton, tr)} → ${actionSummary(tr)}`,
         error: overlaps.has(tr.id),
         last: active.transitionId === tr.id,
-        offset,
+        ...geometry,
         selfLoop: tr.from === tr.to,
         onSelect: () => {
           store.getState().select({ kind: 'transition', id: tr.id })

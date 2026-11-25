@@ -54,8 +54,9 @@ export interface ProgramEditorState {
   readonly rejection: Diagnostic | undefined
 }
 
-const GRID_X = 320
-const GRID_Y = 220
+// Room for an edge label (about 200 px) between neighbouring states (owner feedback on M5).
+const GRID_X = 400
+const GRID_Y = 260
 const COLUMNS = 3
 
 /** Deterministic default positions for nodes without a stored position (STOP after the states). */

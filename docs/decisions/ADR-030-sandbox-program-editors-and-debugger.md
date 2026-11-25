@@ -20,7 +20,7 @@
   - Der letzte Zustand kann nicht gelöscht werden (neuer Editor-Code `CANNOT_REMOVE_LAST_STATE`).
 - **Graph:**
   - React Flow (MIT) mit sichtbarer Attribution, ohne Pro-Funktionen.
-  - Standardlayout: ein Raster mit drei Spalten (320 × 220), STOP nach den Zuständen.
+  - Standardlayout: ein Raster mit drei Spalten (320 × 220), STOP nach den Zuständen. *Abgelöst durch ADR-032 (25.11.2026): 400 × 260 und frei schwebende Kanten auf getrennten Spuren.*
   - Die Ansicht passt sich an, sobald die Knoten vermessen sind und wenn sich die Zahl der Knoten ändert.
   - Löschen nur über Schaltflächen; die Entf-Taste von React Flow ist abgeschaltet, um versehentliches Löschen zu vermeiden.
   - Wird ein Verbindungspunkt auf einen anderen Zustand gezogen, entsteht eine Regel. Ein Detailbereich nutzt dieselben Steuerelemente wie die Tabelle.
