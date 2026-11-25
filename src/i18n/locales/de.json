@@ -6,7 +6,7 @@
   },
   "foundation": {
     "statusHeading": "Entwicklungsstand",
-    "statusText": "Der Welteditor ist nutzbar: Baue Welten mit Panda, Blüten, Felsen und Bonsais. Automateneditor, Simulation, Level und Speicherung entstehen in den folgenden Meilensteinen.",
+    "statusText": "Sandbox mit Welteditor, Übergangstabelle, Zustandsdiagramm und Debugger ist nutzbar. Level, Leveleditor und Speicherung entstehen in den folgenden Meilensteinen.",
     "areasHeading": "Geplante Bereiche",
     "areaCount_one": "{count} Bereich ist geplant.",
     "areaCount_other": "{count} Bereiche sind geplant.",
@@ -19,7 +19,7 @@
     "projects": "Projekte",
     "settings": "Einstellungen und Hilfe",
     "home": "Start",
-    "sandboxWorld": "Welt gestalten"
+    "sandboxWorld": "Sandbox"
   },
   "diagnostic": {
     "BLOCKED_BY_ROCK": {
@@ -192,9 +192,9 @@
     }
   },
   "home": {
-    "worldEditorHeading": "Welt gestalten",
-    "worldEditorText": "Baue im Welteditor deinen eigenen Garten mit Panda, Kirschblüten, Felsen und Bonsais.",
-    "worldEditorLink": "Welteditor öffnen",
+    "worldEditorHeading": "Sandbox",
+    "worldEditorText": "Gestalte eine eigene Gartenwelt, programmiere den Panda als Zustandsautomat und verfolge jeden Schritt im Debugger.",
+    "worldEditorLink": "Sandbox öffnen",
     "unknownRoute": "Diese Seite gibt es nicht. Du bist wieder auf der Startseite."
   },
   "direction": {
@@ -204,7 +204,7 @@
     "west": "Westen"
   },
   "worldEditor": {
-    "heading": "Sandbox: Welt gestalten",
+    "heading": "Welt gestalten",
     "tools": "Werkzeug",
     "tool": {
       "panda": "Panda setzen",
@@ -264,5 +264,144 @@
       "apply": "Übernehmen",
       "cancel": "Abbrechen"
     }
+  },
+  "program": {
+    "defaultStateName": "Zustand {n}",
+    "addState": "Zustand hinzufügen",
+    "stateName": "Name",
+    "stateNameFor": "Name von „{state}“",
+    "start": "Start",
+    "isStart": "Startzustand",
+    "sensorsOf": "Aktive Sensoren von „{state}“",
+    "deleteStateLabel": "„{state}“ löschen",
+    "addRuleTo": "Regel zu „{state}“ hinzufügen",
+    "rule": "Regel {n}",
+    "ruleIn": "Regel {n} in „{state}“",
+    "rulesCaption": "Regeln von „{state}“",
+    "columnRule": "Regel",
+    "columnActions": "Aktionen",
+    "columnTarget": "Folgezustand",
+    "columnDelete": "Löschen",
+    "conditionFor": "{sensor} für {rule}",
+    "targetFor": "Folgezustand für {rule}",
+    "noActions": "keine Aktion",
+    "addActionFor": "Aktion zu {rule} hinzufügen",
+    "addActionPlaceholder": "+ Aktion …",
+    "moveActionUp": "{action} nach vorn",
+    "moveActionDown": "{action} nach hinten",
+    "removeAction": "{action} entfernen",
+    "deleteRule": "{rule} löschen",
+    "stop": "Stopp",
+    "noRules": "Noch keine Regeln. Ohne passende Regel stoppt die Simulation mit einem Fehler.",
+    "noSensors": "Keine Sensoren gewählt: Eine Regel gilt dann immer.",
+    "always": "immer",
+    "active": "aktiv",
+    "lastRule": "zuletzt ausgeführt",
+    "diagnosticsHeading": "Hinweise zum Programm",
+    "noDiagnostics": "Keine Fehler oder Warnungen.",
+    "errors_one": "{count} Fehler",
+    "errors_other": "{count} Fehler",
+    "warnings_one": "{count} Warnung",
+    "warnings_other": "{count} Warnungen",
+    "error": "Fehler",
+    "warning": "Warnung",
+    "show": "Anzeigen",
+    "graphLabel": "Zustandsdiagramm des Programms. Zustände und Regeln sind mit der Tabulatortaste erreichbar.",
+    "selectHint": "Wähle einen Zustand oder eine Regel aus, um sie zu bearbeiten. Neue Regeln entstehen auch, wenn du vom Punkt am rechten Rand eines Zustands zu einem anderen Zustand ziehst.",
+    "stateDetails": "Zustand bearbeiten",
+    "ruleDetails": "Regel bearbeiten",
+    "ruleFrom": "{rule}, von „{state}“",
+    "closeDetails": "Auswahl aufheben"
+  },
+  "sandbox": {
+    "heading": "Sandbox",
+    "views": "Ansichten der Sandbox",
+    "view": {
+      "world": "Welt",
+      "table": "Tabelle",
+      "graph": "Graph",
+      "debugger": "Debugger"
+    },
+    "programHeading": "Programm",
+    "programViews": "Darstellung des Programms"
+  },
+  "sensor": {
+    "rockFront": "Felsen vorne",
+    "rockLeft": "Felsen links",
+    "rockRight": "Felsen rechts",
+    "bonsaiFront": "Bonsai vorne",
+    "onBlossom": "Auf Blüte"
+  },
+  "action": {
+    "move": "Vorwärts",
+    "turnLeft": "Links drehen",
+    "turnRight": "Rechts drehen",
+    "pickBlossom": "Blüte aufheben",
+    "placeBlossom": "Blüte ablegen"
+  },
+  "condition": {
+    "true": "ja",
+    "false": "nein",
+    "any": "egal"
+  },
+  "simulation": {
+    "heading": "Simulation und Debugger",
+    "controls": "Steuerung",
+    "play": "Start",
+    "resume": "Fortsetzen",
+    "pause": "Pause",
+    "step": "Einzelschritt",
+    "stepBack": "Schritt zurück",
+    "stop": "Stopp",
+    "reset": "Zurücksetzen",
+    "speed": "Tempo",
+    "speeds": {
+      "slow": "langsam",
+      "normal": "normal",
+      "fast": "schnell",
+      "veryFast": "sehr schnell",
+      "max": "maximal (ohne Animation)"
+    },
+    "maxSteps": "Schrittlimit",
+    "history": "Verlauf",
+    "historyValue": "Schritt {step} von {total}",
+    "status": {
+      "none": "Noch nicht gestartet",
+      "ready": "Bereit",
+      "running": "Läuft",
+      "paused": "Angehalten",
+      "haltedNormally": "Normal beendet – Stopp erreicht",
+      "stoppedByUser": "Manuell gestoppt",
+      "error": "Fehler",
+      "stepLimitExceeded": "Schrittlimit erreicht – kein normales Ende"
+    },
+    "statusLabel": "Status",
+    "stepLabel": "Schritt",
+    "stepValue": "{step} von höchstens {max}",
+    "stateLabel": "Zustand",
+    "pandaLabel": "Panda",
+    "pandaValue": "Feld ({x} | {y}), Blick nach {direction}",
+    "lastRule": "Letzte Regel",
+    "none": "noch keine",
+    "sensorsRead": "Gelesene Sensoren",
+    "sensorValue": "{sensor}: {value}",
+    "actionsExecuted": "Ausgeführte Aktionen",
+    "stale": "Veraltet: Programm oder Welt wurden geändert. Setze die Simulation zurück, um mit dem neuen Stand zu starten.",
+    "cannotStart": "Die Simulation kann nicht starten:",
+    "banner": "Simulation: Die Welt zeigt den aktuellen Schritt. Zum Bearbeiten der Welt die Simulation zurücksetzen.",
+    "worldLabel": "Simulierte Welt mit {width} × {height} Feldern. Pfeiltasten bewegen die Markierung, um Felder anzusehen."
+  },
+  "graph": {
+    "nodeDescription": "Mit Leertaste oder Eingabe auswählen, mit Pfeiltasten verschieben.",
+    "nodeDescriptionKeyboardDisabled": "Zustand im Diagramm.",
+    "edgeDescription": "Regel im Diagramm. Mit Leertaste oder Eingabe auswählen.",
+    "controls": "Ansicht des Diagramms",
+    "zoomIn": "Diagramm vergrößern",
+    "zoomOut": "Diagramm verkleinern",
+    "fitView": "Ganzes Diagramm zeigen",
+    "interactive": "Bearbeitung sperren oder freigeben",
+    "handle": "Verbindungspunkt: zu einem anderen Zustand ziehen, um eine Regel anzulegen",
+    "nodeMoved": "Zustand verschoben nach {direction}",
+    "stopNode": "Stopp-Zustand"
   }
 }

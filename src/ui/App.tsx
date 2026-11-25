@@ -4,17 +4,14 @@ import { formatRoute } from '../state/navigation'
 import { useNavigation } from '../state/hooks'
 import { HomePage } from './HomePage'
 
-// PixiJS is only loaded when the world editor is opened.
-const WorldEditorPage = lazy(() =>
-  import('./world-editor/WorldEditorPage').then((m) => ({ default: m.WorldEditorPage })),
-)
+// PixiJS and React Flow are only loaded when the sandbox is opened.
+const SandboxPage = lazy(() => import('./sandbox/SandboxPage').then((m) => ({ default: m.SandboxPage })))
 
 export function App() {
   const route = useNavigation((s) => s.route)
   const unknownRoute = useNavigation((s) => s.unknownRoute)
   useEffect(() => {
-    document.title =
-      route.area === 'home' ? t('app.title') : `${t('worldEditor.heading')} – ${t('app.title')}`
+    document.title = route.area === 'home' ? t('app.title') : `${t('sandbox.heading')} – ${t('app.title')}`
   }, [route.area])
   return (
     <div className="app-shell">
@@ -36,7 +33,7 @@ export function App() {
               </li>
               <li>
                 <a
-                  href={formatRoute({ area: 'sandbox', view: 'world' })}
+                  href={formatRoute({ area: 'sandbox', view: 'table' })}
                   aria-current={route.area === 'sandbox' ? 'page' : undefined}
                 >
                   {t('navigation.sandboxWorld')}
@@ -50,7 +47,7 @@ export function App() {
         <HomePage unknownRoute={unknownRoute} />
       ) : (
         <Suspense fallback={<p className="loading">{t('worldEditor.loading')}</p>}>
-          <WorldEditorPage />
+          <SandboxPage view={route.view} />
         </Suspense>
       )}
       <footer className="app-footer">

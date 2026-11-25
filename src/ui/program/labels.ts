@@ -1,0 +1,105 @@
+// German labels for program elements; ids never appear in the UI.
+import type { Diagnostic } from '../../core/diagnostics'
+import { STOP_STATE_ID } from '../../core/limits'
+import type { ActionId, Automaton, ConditionValue, SensorId, Transition } from '../../core/types'
+import { formatDiagnostic, t, type DiagnosticText, type MessageKey } from '../../i18n'
+
+export const SENSOR_LABELS = {
+  rockFront: 'sensor.rockFront',
+  rockLeft: 'sensor.rockLeft',
+  rockRight: 'sensor.rockRight',
+  bonsaiFront: 'sensor.bonsaiFront',
+  onBlossom: 'sensor.onBlossom',
+} as const satisfies Record<SensorId, MessageKey>
+
+export const ACTION_LABELS = {
+  move: 'action.move',
+  turnLeft: 'action.turnLeft',
+  turnRight: 'action.turnRight',
+  pickBlossom: 'action.pickBlossom',
+  placeBlossom: 'action.placeBlossom',
+} as const satisfies Record<ActionId, MessageKey>
+
+export const CONDITION_LABELS = {
+  true: 'condition.true',
+  false: 'condition.false',
+  any: 'condition.any',
+} as const satisfies Record<'true' | 'false' | 'any', MessageKey>
+
+export const sensorLabel = (s: SensorId): string => t(SENSOR_LABELS[s])
+export const actionLabel = (a: ActionId): string => t(ACTION_LABELS[a])
+export const conditionLabel = (v: ConditionValue): string =>
+  t(CONDITION_LABELS[String(v) as 'true' | 'false' | 'any'])
+
+export function stateName(a: Automaton, id: string): string {
+  if (id === STOP_STATE_ID) return t('program.stop')
+  return a.states.find((s) => s.id === id)?.name ?? id
+}
+
+/** 1-based number of a rule within its source state, in table order. */
+export function ruleNumber(a: Automaton, transition: Transition): number {
+  return a.transitions.filter((x) => x.from === transition.from).indexOf(transition) + 1
+}
+
+export function ruleLabel(a: Automaton, transitionId: string): string {
+  const transition = a.transitions.find((x) => x.id === transitionId)
+  if (transition === undefined) return transitionId
+  return t('program.ruleIn', { n: ruleNumber(a, transition), state: stateName(a, transition.from) })
+}
+
+/** Short condition summary, e.g. "Felsen vorne: ja · Auf Blüte: egal" or "immer". */
+export function conditionSummary(a: Automaton, transition: Transition): string {
+  const state = a.states.find((s) => s.id === transition.from)
+  const parts = (state?.selectedSensors ?? [])
+    .map((s) => ({ s, v: transition.conditions[s] ?? 'any' }))
+    .filter(({ v }) => v !== 'any')
+    .map(({ s, v }) => `${sensorLabel(s)}: ${conditionLabel(v)}`)
+  return parts.length === 0 ? t('program.always') : parts.join(' · ')
+}
+
+export function actionSummary(transition: Transition): string {
+  return transition.actions.length === 0
+    ? t('program.noActions')
+    : transition.actions.map(actionLabel).join(', ')
+}
+
+/** Diagnostic text with names instead of ids (state names, "Regel 2 in „Start“"). */
+export function describeDiagnostic(a: Automaton, d: Diagnostic): DiagnosticText {
+  const extra: Record<string, string> = {}
+  const p = d.params
+  if (typeof p.stateId === 'string') extra.stateId = `„${stateName(a, p.stateId)}“`
+  if (typeof p.first === 'string') extra.first = ruleLabel(a, p.first)
+  if (typeof p.second === 'string') extra.second = ruleLabel(a, p.second)
+  if (typeof p.transitionIds === 'string') {
+    extra.transitionIds = p.transitionIds
+      .split(',')
+      .map((id) => ruleLabel(a, id))
+      .join(', ')
+  }
+  return formatDiagnostic(d, extra)
+}
+
+/** Diagnostics that concern a given state or one of its rules. */
+export function diagnosticsFor(
+  a: Automaton,
+  diagnostics: readonly Diagnostic[],
+  stateId: string,
+): Diagnostic[] {
+  const ruleIds = new Set(a.transitions.filter((x) => x.from === stateId).map((x) => x.id))
+  return diagnostics.filter(
+    (d) =>
+      (d.target.kind === 'state' && d.target.id === stateId) ||
+      (d.target.kind === 'transition' && d.target.id !== undefined && ruleIds.has(d.target.id)),
+  )
+}
+
+/** Rules involved in an overlap error (for marking rows and edges). */
+export function overlappingRules(diagnostics: readonly Diagnostic[]): Set<string> {
+  const ids = new Set<string>()
+  for (const d of diagnostics) {
+    if (d.code !== 'OVERLAPPING_TRANSITIONS') continue
+    if (typeof d.params.first === 'string') ids.add(d.params.first)
+    if (typeof d.params.second === 'string') ids.add(d.params.second)
+  }
+  return ids
+}

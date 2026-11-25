@@ -22,7 +22,7 @@ export function HomePage({ unknownRoute }: { readonly unknownRoute: boolean }) {
       <section className="card" aria-labelledby="world-editor-heading">
         <h2 id="world-editor-heading">{t('home.worldEditorHeading')}</h2>
         <p>{t('home.worldEditorText')}</p>
-        <a className="button primary" href={formatRoute({ area: 'sandbox', view: 'world' })}>
+        <a className="button primary" href={formatRoute({ area: 'sandbox', view: 'table' })}>
           {t('home.worldEditorLink')}
         </a>
       </section>

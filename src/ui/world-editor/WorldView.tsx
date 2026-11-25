@@ -1,10 +1,10 @@
 // Canvas host for the PixiJS world plus pointer, wheel, pinch and keyboard interaction.
-// The renderer only draws; every edit goes through the world editor store.
+// Used for editing (with a tool) and for showing simulation snapshots (read-only, animated).
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
-import type { Cell } from '../../core/types'
+import type { Cell, World } from '../../core/types'
+import { wrap } from '../../core/world'
 import { t } from '../../i18n'
-import { useWorldEditor, type WorldEditorStoreApi } from '../../state/hooks'
-import { currentWorld } from '../../state/world-editor'
+import type { StepAnimation } from '../../state/simulation'
 import { TILE, WorldRenderer, type Camera } from '../../render/world-renderer'
 import { Icon } from '../icons'
 import { describeCell } from './describe'
@@ -14,17 +14,37 @@ interface PointerInfo {
   y: number
 }
 
+export interface WorldViewProps {
+  readonly world: World
+  readonly gridVisible: boolean
+  readonly cursor: Cell
+  readonly label: string
+  readonly onCursorChange: (cell: Cell) => void
+  /** Editing mode: the selected tool is applied to cells (one gesture per pointer drag). */
+  readonly editing?: {
+    readonly panTool: boolean
+    readonly apply: (cell: Cell, gesture?: string) => void
+  }
+  /** Simulation mode: animate this step (frames per action). */
+  readonly animation?: StepAnimation | undefined
+  readonly animationMs?: number
+}
+
 let gestureCounter = 0
 
-export function WorldView({ store }: { readonly store: WorldEditorStoreApi }) {
-  const world = useWorldEditor(store, currentWorld)
-  const gridVisible = useWorldEditor(store, (s) => s.gridVisible)
-  const cursor = useWorldEditor(store, (s) => s.cursor)
-  const tool = useWorldEditor(store, (s) => s.tool)
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  )
+}
+
+export function WorldView(props: WorldViewProps) {
+  const { world, gridVisible, cursor, editing, animation, animationMs = 0, onCursorChange } = props
   const hostRef = useRef<HTMLDivElement>(null)
   const rendererRef = useRef<WorldRenderer | undefined>(undefined)
   const pointers = useRef(new Map<number, PointerInfo>())
   const gesture = useRef<{ id: string; last?: Cell; panning: boolean; pinch?: number } | undefined>(undefined)
+  const lastAnimation = useRef<number | undefined>(undefined)
   const [ready, setReady] = useState(false)
   const [failed, setFailed] = useState(false)
   const [focused, setFocused] = useState(false)
@@ -57,9 +77,18 @@ export function WorldView({ store }: { readonly store: WorldEditorStoreApi }) {
   }, [])
 
   useEffect(() => {
-    if (!ready) return
-    rendererRef.current?.setState(focused ? { world, gridVisible, cursor } : { world, gridVisible })
-  }, [ready, world, gridVisible, cursor, focused])
+    const renderer = rendererRef.current
+    if (!ready || renderer === undefined) return
+    const base = focused ? { gridVisible, cursor } : { gridVisible }
+    // The caller passes an animation only while it belongs to the snapshot shown.
+    const isNewAnimation = animation !== undefined && animation.id !== lastAnimation.current
+    if (isNewAnimation) {
+      lastAnimation.current = animation.id
+      renderer.animate(animation.frames, prefersReducedMotion() ? 0 : animationMs, base)
+    } else {
+      renderer.setState({ ...base, world })
+    }
+  }, [ready, world, gridVisible, cursor, focused, animation, animationMs])
 
   // Wheel zoom needs a non-passive listener to prevent page scrolling.
   useEffect(() => {
@@ -89,14 +118,15 @@ export function WorldView({ store }: { readonly store: WorldEditorStoreApi }) {
     if (g === undefined || cell === undefined) return
     if (g.last?.x === cell.x && g.last.y === cell.y) return
     g.last = cell
-    store.getState().applyTool(cell, g.id)
+    if (editing === undefined) onCursorChange(cell)
+    else editing.apply(cell, g.id)
   }
 
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId)
     pointers.current.set(e.pointerId, local(e))
     const twoFingers = pointers.current.size >= 2
-    const panning = tool === 'pan' || e.button === 1 || twoFingers
+    const panning = editing === undefined || editing.panTool || e.button === 1 || twoFingers
     gestureCounter += 1
     gesture.current = { id: `gesture-${String(gestureCounter)}`, panning }
     if (twoFingers) {
@@ -134,7 +164,6 @@ export function WorldView({ store }: { readonly store: WorldEditorStoreApi }) {
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     const renderer = rendererRef.current
-    const state = store.getState()
     const moves: Record<string, [number, number]> = {
       ArrowLeft: [-1, 0],
       ArrowRight: [1, 0],
@@ -144,11 +173,12 @@ export function WorldView({ store }: { readonly store: WorldEditorStoreApi }) {
     const move = moves[e.key]
     if (move !== undefined) {
       e.preventDefault()
-      state.moveCursor(move[0], move[1])
-      renderer?.revealCell(store.getState().cursor)
-    } else if (e.key === 'Enter' || e.key === ' ') {
+      const next = { x: wrap(cursor.x + move[0], world.width), y: wrap(cursor.y + move[1], world.height) }
+      onCursorChange(next)
+      renderer?.revealCell(next)
+    } else if ((e.key === 'Enter' || e.key === ' ') && editing !== undefined) {
       e.preventDefault()
-      state.applyTool(state.cursor)
+      editing.apply(cursor)
     } else if (e.key === '+' || e.key === '=') {
       e.preventDefault()
       renderer?.zoomBy(1.25)
@@ -166,9 +196,9 @@ export function WorldView({ store }: { readonly store: WorldEditorStoreApi }) {
     <div className="world-view">
       <div
         ref={hostRef}
-        className={`world-canvas tool-${tool}`}
+        className={`world-canvas${editing === undefined || editing.panTool ? ' tool-pan' : ''}`}
         role="application"
-        aria-label={t('worldEditor.viewLabel', { width: world.width, height: world.height })}
+        aria-label={props.label}
         aria-describedby={descriptionId}
         tabIndex={0}
         data-ready={ready ? 'true' : 'false'}

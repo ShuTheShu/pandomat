@@ -1,0 +1,215 @@
+// Sandbox simulation controller: runs on immutable snapshots, owns the clock for `running`
+// (diagnostics-and-run-status.md §7, PD-005, PD-006, ADR-028). Core/simulation stay clock-free.
+import { createStore, type StoreApi } from 'zustand/vanilla'
+import { applyAction } from '../core/actions'
+import type { Diagnostic } from '../core/diagnostics'
+import { LIMITS } from '../core/limits'
+import type { Automaton, World } from '../core/types'
+import {
+  createRun,
+  isTerminal,
+  jumpTo,
+  markStale,
+  pause,
+  start,
+  stepBack,
+  stepForward,
+  stop,
+  type Run,
+} from '../simulation/run'
+
+export const SPEEDS = ['slow', 'normal', 'fast', 'veryFast', 'max'] as const
+export type Speed = (typeof SPEEDS)[number]
+
+/** Milliseconds between steps; `max` runs many steps per tick without animation. */
+export const SPEED_INTERVAL: Readonly<Record<Speed, number>> = {
+  slow: 1000,
+  normal: 500,
+  fast: 200,
+  veryFast: 60,
+  max: 16,
+}
+const MAX_STEPS_PER_TICK = 500
+
+/** Intermediate worlds of the last forward step: one frame per executed action (for animation). */
+export interface StepAnimation {
+  readonly id: number
+  /** Step whose snapshot the animation ends in. */
+  readonly step: number
+  readonly frames: readonly World[]
+}
+
+export interface SimulationState {
+  readonly run: Run | undefined
+  readonly speed: Speed
+  readonly maxSteps: number
+  /** Why the last start attempt was refused (validation errors of program or world). */
+  readonly startErrors: readonly Diagnostic[]
+  readonly animation: StepAnimation | undefined
+}
+
+export interface SimulationSources {
+  readonly world: () => World
+  readonly automaton: () => Automaton
+}
+
+export interface SimulationActions {
+  play(): void
+  pause(): void
+  stepForward(): void
+  stepBack(): void
+  stop(): void
+  reset(): void
+  jumpTo(step: number): void
+  setSpeed(speed: Speed): void
+  setMaxSteps(maxSteps: number): void
+  markStale(): void
+  /** One clock tick (called by the timer while running). */
+  tick(): void
+}
+
+export type SimulationStore = SimulationState & SimulationActions
+
+let animationCounter = 0
+
+/** Frames for animating one step: the world before and after each action. */
+export function stepFrames(before: World, run: Run): readonly World[] | undefined {
+  const actions = run.snapshot.lastStep?.actions
+  if (actions === undefined) return undefined
+  const frames: World[] = [before]
+  let current = before
+  for (const action of actions) {
+    const result = applyAction(current, action)
+    if (!result.ok) return undefined
+    current = result.world
+    frames.push(current)
+  }
+  return frames
+}
+
+export function createSimulationStore(sources: SimulationSources): StoreApi<SimulationStore> {
+  let timer: ReturnType<typeof setInterval> | undefined
+
+  const store = createStore<SimulationStore>()((set, get) => {
+    const ensureRun = (): Run | undefined => {
+      const existing = get().run
+      if (existing !== undefined) return existing
+      const created = createRun({
+        automaton: sources.automaton(),
+        initialWorld: sources.world(),
+        maxSteps: get().maxSteps,
+      })
+      if (!created.ok) {
+        set({ startErrors: created.errors })
+        return undefined
+      }
+      set({ run: created.run, startErrors: [] })
+      return created.run
+    }
+
+    const advance = (run: Run, animate: boolean): Run => {
+      const before = run.snapshot.world
+      const next = stepForward(run)
+      if (animate && next !== run && next.snapshot.status !== 'error') {
+        const frames = stepFrames(before, next)
+        animationCounter += 1
+        set({
+          animation:
+            frames === undefined ? undefined : { id: animationCounter, step: next.snapshot.step, frames },
+        })
+      }
+      return next
+    }
+
+    return {
+      run: undefined,
+      speed: 'normal',
+      maxSteps: LIMITS.defaultSandboxMaxSteps,
+      startErrors: [],
+      animation: undefined,
+      play: () => {
+        const run = ensureRun()
+        if (run !== undefined) set({ run: start(run) })
+      },
+      pause: () => {
+        const run = get().run
+        if (run !== undefined) set({ run: pause(run) })
+      },
+      stepForward: () => {
+        const run = ensureRun()
+        if (run === undefined) return
+        set({ run: advance(run.snapshot.status === 'running' ? pause(run) : run, true) })
+      },
+      stepBack: () => {
+        const run = get().run
+        if (run !== undefined) set({ run: stepBack(run), animation: undefined })
+      },
+      stop: () => {
+        const run = get().run
+        if (run !== undefined) set({ run: stop(run) })
+      },
+      reset: () => {
+        set({ run: undefined, startErrors: [], animation: undefined })
+      },
+      jumpTo: (step) => {
+        const run = get().run
+        if (run !== undefined) set({ run: jumpTo(run, step), animation: undefined })
+      },
+      setSpeed: (speed) => {
+        set({ speed })
+      },
+      setMaxSteps: (maxSteps) => {
+        if (!Number.isInteger(maxSteps) || maxSteps < LIMITS.maxStepsMin || maxSteps > LIMITS.maxStepsMax)
+          return
+        // A changed limit applies to the next run; a running one keeps its snapshot of the settings.
+        set({ maxSteps })
+      },
+      markStale: () => {
+        const run = get().run
+        if (run !== undefined && !run.stale) set({ run: markStale(run) })
+      },
+      tick: () => {
+        let run = get().run
+        if (run?.snapshot.status !== 'running') return
+        if (get().speed === 'max') {
+          for (let i = 0; i < MAX_STEPS_PER_TICK && run.snapshot.status === 'running'; i++)
+            run = advance(run, false)
+          set({ run, animation: undefined })
+        } else {
+          set({ run: advance(run, true) })
+        }
+      },
+    }
+  })
+
+  // The clock runs only while the status is `running`.
+  const syncClock = (state: SimulationStore, previous?: SimulationStore) => {
+    const running = state.run?.snapshot.status === 'running'
+    const intervalChanged = previous !== undefined && previous.speed !== state.speed
+    if (timer !== undefined && (!running || intervalChanged)) {
+      clearInterval(timer)
+      timer = undefined
+    }
+    if (running && timer === undefined) {
+      timer = setInterval(() => {
+        store.getState().tick()
+      }, SPEED_INTERVAL[state.speed])
+    }
+  }
+  store.subscribe((state, previous) => {
+    syncClock(state, previous)
+  })
+  return store
+}
+
+/** True when the world shown should be the simulation snapshot rather than the editable world. */
+export function simulationActive(s: SimulationState): boolean {
+  return s.run !== undefined
+}
+
+export function runFinished(s: SimulationState): boolean {
+  return s.run !== undefined && isTerminal(s.run.snapshot.status)
+}
+
+// Re-exported for the UI, which may not import simulation/ directly (ADR-019).
+export { isTerminal, type RunStatus } from '../simulation/run'

@@ -2,7 +2,7 @@
 // canvas with zoom/pan, torus explanation, rejection messages and a full text alternative.
 import { useState, type KeyboardEvent } from 'react'
 import { formatDiagnostic, t, type MessageKey } from '../../i18n'
-import { sandboxWorldEditor, useWorldEditor, type WorldEditorStoreApi } from '../../state/hooks'
+import { useWorldEditor, type WorldEditorStoreApi } from '../../state/hooks'
 import {
   currentWorld,
   redoAvailable,
@@ -64,11 +64,13 @@ function ActionButton(props: {
   )
 }
 
-export function WorldEditorPage({ store = sandboxWorldEditor() }: { readonly store?: WorldEditorStoreApi }) {
+/** Editable world of the sandbox (requirements §C). */
+export function WorldEditorPane({ store }: { readonly store: WorldEditorStoreApi }) {
   const world = useWorldEditor(store, currentWorld)
   const tool = useWorldEditor(store, (s) => s.tool)
   const gridVisible = useWorldEditor(store, (s) => s.gridVisible)
   const rejection = useWorldEditor(store, (s) => s.rejection)
+  const cursor = useWorldEditor(store, (s) => s.cursor)
   const canUndo = useWorldEditor(store, undoAvailable)
   const canRedo = useWorldEditor(store, redoAvailable)
   const [dialog, setDialog] = useState<SizeDialogMode | undefined>(undefined)
@@ -87,8 +89,8 @@ export function WorldEditorPage({ store = sandboxWorldEditor() }: { readonly sto
   }
 
   return (
-    <main className="world-editor" id="main" onKeyDown={onKeyDown}>
-      <h1>{t('worldEditor.heading')}</h1>
+    <section className="world-editor" aria-labelledby="world-editor-heading" onKeyDown={onKeyDown}>
+      <h2 id="world-editor-heading">{t('worldEditor.heading')}</h2>
       <div className="world-toolbar">
         <fieldset className="tool-group">
           <legend>{t('worldEditor.tools')}</legend>
@@ -172,7 +174,21 @@ export function WorldEditorPage({ store = sandboxWorldEditor() }: { readonly sto
         </div>
       </div>
       <div className="world-editor-body">
-        <WorldView store={store} />
+        <WorldView
+          world={world}
+          gridVisible={gridVisible}
+          cursor={cursor}
+          label={t('worldEditor.viewLabel', { width: world.width, height: world.height })}
+          onCursorChange={(cell) => {
+            actions.setCursor(cell)
+          }}
+          editing={{
+            panTool: tool === 'pan',
+            apply: (cell, gesture) => {
+              actions.applyTool(cell, gesture)
+            },
+          }}
+        />
         <aside className="world-side">
           {rejection !== undefined && (
             <div className="rejection" role="alert">
@@ -204,6 +220,6 @@ export function WorldEditorPage({ store = sandboxWorldEditor() }: { readonly sto
           setDialog(undefined)
         }}
       />
-    </main>
+    </section>
   )
 }

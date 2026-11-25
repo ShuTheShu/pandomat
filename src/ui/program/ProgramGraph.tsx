@@ -1,0 +1,311 @@
+// State diagram with React Flow (ADR-009): a view of the same automaton as the table. Only the
+// MIT-licensed library is used; no Pro templates. Errors and the active state are marked with
+// text badges and line styles, not by colour alone.
+import {
+  BaseEdge,
+  Background,
+  Controls,
+  EdgeLabelRenderer,
+  getBezierPath,
+  Handle,
+  MarkerType,
+  Position,
+  ReactFlow,
+  type Edge,
+  type EdgeProps,
+  type Node,
+  type NodeChangeset,
+  type NodeProps,
+} from '@xyflow/react'
+import '@xyflow/react/dist/style.css'
+import { useMemo, useState } from 'react'
+import type { Diagnostic } from '../../core/diagnostics'
+import { STOP_STATE_ID } from '../../core/limits'
+import type { Automaton } from '../../core/types'
+import { t, tPlural } from '../../i18n'
+import type { ProgramEditorStoreApi } from '../../state/hooks'
+import type { NodePosition, Selection } from '../../state/program-editor'
+import {
+  actionSummary,
+  conditionSummary,
+  diagnosticsFor,
+  overlappingRules,
+  ruleNumber,
+  sensorLabel,
+} from './labels'
+import type { ActiveMarks } from './TransitionTable'
+
+// eslint-disable-next-line @typescript-eslint/consistent-type-definitions -- React Flow data needs a type alias (index signature)
+type StateNodeData = {
+  name: string
+  isStart: boolean
+  sensors: string
+  errors: number
+  warnings: number
+  active: boolean
+}
+// eslint-disable-next-line @typescript-eslint/consistent-type-definitions -- React Flow data needs a type alias (index signature)
+type StopNodeData = {
+  active: boolean
+}
+// eslint-disable-next-line @typescript-eslint/consistent-type-definitions -- React Flow data needs a type alias (index signature)
+type RuleEdgeData = {
+  title: string
+  summary: string
+  error: boolean
+  last: boolean
+  offset: number
+  selfLoop: boolean
+  onSelect: () => void
+}
+
+type StateNode = Node<StateNodeData, 'state'>
+type StopNode = Node<StopNodeData, 'stop'>
+type GraphNode = StateNode | StopNode
+type RuleEdge = Edge<RuleEdgeData, 'rule'>
+
+function StateNodeView({ data, selected }: NodeProps<StateNode>) {
+  return (
+    <div
+      className={`graph-node${data.active ? ' is-active' : ''}${selected ? ' is-selected' : ''}${data.errors > 0 ? ' has-error' : ''}`}
+    >
+      <Handle type="target" position={Position.Left} />
+      <div className="graph-node-badges">
+        {data.isStart && <span className="badge start-badge">{t('program.start')}</span>}
+        {data.active && <span className="badge active-badge">{t('program.active')}</span>}
+        {data.errors > 0 && (
+          <span className="badge error-badge">{tPlural('program.errors', data.errors)}</span>
+        )}
+        {data.warnings > 0 && (
+          <span className="badge warning-badge">{tPlural('program.warnings', data.warnings)}</span>
+        )}
+      </div>
+      <strong className="graph-node-name">{data.name}</strong>
+      {data.sensors !== '' && <span className="graph-node-sensors">{data.sensors}</span>}
+      <Handle type="source" position={Position.Right} />
+    </div>
+  )
+}
+
+function StopNodeView({ data, selected }: NodeProps<StopNode>) {
+  return (
+    <div
+      className={`graph-node stop-node${data.active ? ' is-active' : ''}${selected ? ' is-selected' : ''}`}
+    >
+      <Handle type="target" position={Position.Left} />
+      {data.active && <span className="badge active-badge">{t('program.active')}</span>}
+      <strong className="graph-node-name">{t('program.stop')}</strong>
+    </div>
+  )
+}
+
+function RuleEdgeView(props: EdgeProps<RuleEdge>) {
+  const {
+    id,
+    sourceX,
+    sourceY,
+    targetX,
+    targetY,
+    sourcePosition,
+    targetPosition,
+    data,
+    markerEnd,
+    selected,
+  } = props
+  if (data === undefined) return null
+  let path: string
+  let labelX: number
+  let labelY: number
+  if (data.selfLoop) {
+    const lift = 140 + data.offset * 60
+    path = `M ${String(sourceX)} ${String(sourceY)} C ${String(sourceX + 70)} ${String(sourceY - lift)}, ${String(targetX - 70)} ${String(targetY - lift)}, ${String(targetX)} ${String(targetY)}`
+    labelX = (sourceX + targetX) / 2
+    labelY = sourceY - lift * 0.8
+  } else {
+    ;[path, labelX, labelY] = getBezierPath({
+      sourceX,
+      sourceY,
+      sourcePosition,
+      targetX,
+      targetY,
+      targetPosition,
+      curvature: 0.25 + data.offset * 0.35,
+    })
+    labelY += data.offset * 34
+  }
+  const className = `rule-edge${data.error ? ' has-error' : ''}${data.last ? ' is-last' : ''}${selected ? ' is-selected' : ''}`
+  return (
+    <>
+      <BaseEdge
+        id={id}
+        path={path}
+        className={className}
+        interactionWidth={18}
+        {...(markerEnd === undefined ? {} : { markerEnd })}
+      />
+      <EdgeLabelRenderer>
+        <button
+          type="button"
+          className={`edge-label nodrag nopan${data.error ? ' has-error' : ''}${data.last ? ' is-last' : ''}${selected ? ' is-selected' : ''}`}
+          style={{ transform: `translate(-50%, -50%) translate(${String(labelX)}px, ${String(labelY)}px)` }}
+          onClick={data.onSelect}
+        >
+          <span className="edge-title">
+            {data.title}
+            {data.error && <span className="badge error-badge">{t('program.error')}</span>}
+            {data.last && <span className="badge active-badge">{t('program.lastRule')}</span>}
+          </span>
+          <span className="edge-summary">{data.summary}</span>
+        </button>
+      </EdgeLabelRenderer>
+    </>
+  )
+}
+
+const nodeTypes = { state: StateNodeView, stop: StopNodeView }
+const edgeTypes = { rule: RuleEdgeView }
+
+interface Props {
+  readonly store: ProgramEditorStoreApi
+  readonly automaton: Automaton
+  readonly layout: Readonly<Record<string, NodePosition>>
+  readonly diagnostics: readonly Diagnostic[]
+  readonly active: ActiveMarks
+  readonly selection: Selection
+}
+
+function buildNodes(props: Props): GraphNode[] {
+  const { automaton, layout, diagnostics, active, selection } = props
+  const position = (id: string) => layout[id] ?? { x: 0, y: 0 }
+  const states: StateNode[] = automaton.states.map((s) => {
+    const own = diagnosticsFor(automaton, diagnostics, s.id)
+    return {
+      id: s.id,
+      type: 'state',
+      position: position(s.id),
+      selected: selection?.kind === 'state' && selection.id === s.id,
+      ariaLabel: s.name,
+      data: {
+        name: s.name,
+        isStart: automaton.startStateId === s.id,
+        sensors: s.selectedSensors.map(sensorLabel).join(', '),
+        errors: own.filter((d) => d.severity === 'error').length,
+        warnings: own.filter((d) => d.severity === 'warning').length,
+        active: active.stateId === s.id,
+      },
+    }
+  })
+  const stop: StopNode = {
+    id: STOP_STATE_ID,
+    type: 'stop',
+    position: position(STOP_STATE_ID),
+    selectable: false,
+    ariaLabel: t('graph.stopNode'),
+    data: { active: active.stateId === STOP_STATE_ID },
+  }
+  return [...states, stop]
+}
+
+function buildEdges(props: Props): RuleEdge[] {
+  const { automaton, diagnostics, active, selection, store } = props
+  const overlaps = overlappingRules(diagnostics)
+  const parallel = new Map<string, number>()
+  return automaton.transitions.map((tr) => {
+    const pair = `${tr.from}->${tr.to}`
+    const offset = parallel.get(pair) ?? 0
+    parallel.set(pair, offset + 1)
+    const title = t('program.rule', { n: ruleNumber(automaton, tr) })
+    return {
+      id: tr.id,
+      type: 'rule',
+      source: tr.from,
+      target: tr.to,
+      selected: selection?.kind === 'transition' && selection.id === tr.id,
+      markerEnd: { type: MarkerType.ArrowClosed, width: 18, height: 18 },
+      ariaLabel: `${title}: ${conditionSummary(automaton, tr)} – ${actionSummary(tr)}`,
+      data: {
+        title,
+        summary: `${conditionSummary(automaton, tr)} → ${actionSummary(tr)}`,
+        error: overlaps.has(tr.id),
+        last: active.transitionId === tr.id,
+        offset,
+        selfLoop: tr.from === tr.to,
+        onSelect: () => {
+          store.getState().select({ kind: 'transition', id: tr.id })
+        },
+      },
+    }
+  })
+}
+
+export function ProgramGraph(props: Props) {
+  const { store, automaton, layout, diagnostics, selection } = props
+  const { stateId, transitionId } = props.active
+  // Rebuild only when the displayed data changes, so a drag in progress is not reset by unrelated renders.
+  const derivedNodes = useMemo(
+    () => buildNodes({ store, automaton, layout, diagnostics, selection, active: { stateId, transitionId } }),
+    [store, automaton, layout, diagnostics, selection, stateId, transitionId],
+  )
+  const edges = useMemo(
+    () => buildEdges({ store, automaton, layout, diagnostics, selection, active: { stateId, transitionId } }),
+    [store, automaton, layout, diagnostics, selection, stateId, transitionId],
+  )
+  // Local copy for smooth dragging; replaced whenever the derived nodes change (reset during render).
+  const [local, setLocal] = useState({ nodes: derivedNodes, source: derivedNodes })
+  if (local.source !== derivedNodes) setLocal({ nodes: derivedNodes, source: derivedNodes })
+  const nodes = local.nodes
+  const setNodes = (update: (current: GraphNode[]) => GraphNode[]) => {
+    setLocal((s) => ({ nodes: update(s.nodes), source: s.source }))
+  }
+
+  return (
+    <div className="program-graph" aria-label={t('program.graphLabel')} role="region">
+      <ReactFlow<GraphNode, RuleEdge>
+        nodes={nodes}
+        edges={edges}
+        nodeTypes={nodeTypes}
+        edgeTypes={edgeTypes}
+        fitView
+        fitViewOptions={{ maxZoom: 1, padding: 0.2 }}
+        minZoom={0.2}
+        maxZoom={2}
+        deleteKeyCode={null}
+        nodesFocusable
+        edgesFocusable
+        ariaLabelConfig={{
+          'node.a11yDescription.default': t('graph.nodeDescription'),
+          'node.a11yDescription.keyboardDisabled': t('graph.nodeDescriptionKeyboardDisabled'),
+          'node.a11yDescription.ariaLiveMessage': ({ direction }) => t('graph.nodeMoved', { direction }),
+          'edge.a11yDescription.default': t('graph.edgeDescription'),
+          'controls.ariaLabel': t('graph.controls'),
+          'controls.zoomIn.ariaLabel': t('graph.zoomIn'),
+          'controls.zoomOut.ariaLabel': t('graph.zoomOut'),
+          'controls.fitView.ariaLabel': t('graph.fitView'),
+          'controls.interactive.ariaLabel': t('graph.interactive'),
+          'handle.ariaLabel': t('graph.handle'),
+        }}
+        onNodesChange={(changes: NodeChangeset<GraphNode>) => {
+          setNodes((current) => changes.applyTo(current))
+        }}
+        onNodeDragStop={(_event, node) => {
+          store.getState().moveNode(node.id, node.position)
+        }}
+        onNodeClick={(_event, node) => {
+          if (node.type === 'state') store.getState().select({ kind: 'state', id: node.id })
+        }}
+        onEdgeClick={(_event, edge) => {
+          store.getState().select({ kind: 'transition', id: edge.id })
+        }}
+        onPaneClick={() => {
+          store.getState().select(undefined)
+        }}
+        onConnect={(connection) => {
+          store.getState().addTransition(connection.source, connection.target)
+        }}
+      >
+        <Background gap={24} size={1.5} />
+        <Controls showInteractive={false} />
+      </ReactFlow>
+    </div>
+  )
+}

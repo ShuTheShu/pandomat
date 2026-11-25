@@ -1,7 +1,11 @@
 // Typed navigation synchronised with location.hash (ADR-024). Only areas that exist are routable.
 import { createStore } from 'zustand/vanilla'
 
-export type Route = { readonly area: 'home' } | { readonly area: 'sandbox'; readonly view: 'world' }
+/** Sandbox views; on narrow screens each is a page of its own, the table comes first (ADR-010). */
+export const SANDBOX_VIEWS = ['world', 'table', 'graph', 'debugger'] as const
+export type SandboxView = (typeof SANDBOX_VIEWS)[number]
+
+export type Route = { readonly area: 'home' } | { readonly area: 'sandbox'; readonly view: SandboxView }
 
 export interface NavigationState {
   readonly route: Route
@@ -14,8 +18,9 @@ export const HOME: Route = { area: 'home' }
 export function parseHash(hash: string): NavigationState {
   const path = hash.replace(/^#\/?/, '').replace(/\/+$/, '')
   if (path === '') return { route: HOME, unknownRoute: false }
-  if (path === 'sandbox/world' || path === 'sandbox')
-    return { route: { area: 'sandbox', view: 'world' }, unknownRoute: false }
+  if (path === 'sandbox') return { route: { area: 'sandbox', view: 'table' }, unknownRoute: false }
+  const view = SANDBOX_VIEWS.find((v) => path === `sandbox/${v}`)
+  if (view !== undefined) return { route: { area: 'sandbox', view }, unknownRoute: false }
   return { route: HOME, unknownRoute: true }
 }
 

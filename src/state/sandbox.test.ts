@@ -1,0 +1,212 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { createWorld } from '../core/world-commands'
+import { parseHash } from './navigation'
+import {
+  createProgramEditorStore,
+  currentAutomaton,
+  currentProgram,
+  layoutOf,
+  programRedoAvailable,
+  programReport,
+  programUndoAvailable,
+} from './program-editor'
+import { createSandbox } from './sandbox'
+import { stepFrames } from './simulation'
+import { createWorldEditorStore, initialWorldEditorState } from './world-editor'
+
+/** Sandbox with a 5×3 world and a walker: move until a rock is ahead, then stop. */
+function walkerSandbox() {
+  const world = createWorldEditorStore(initialWorldEditorState(createWorld(6, 3)))
+  world.getState().applyTool({ x: 5, y: 1 }) // rock (default tool)
+  world.getState().selectTool('panda')
+  world.getState().applyTool({ x: 0, y: 1 })
+  world.getState().faceDirection('east')
+  const program = createProgramEditorStore()
+  const p = () => program.getState()
+  p().toggleSensor('s1', 'rockFront')
+  p().addTransition('s1', 'STOP') // first uncovered: rockFront = true
+  p().addTransition('s1', 's1') // rockFront = false
+  p().appendAction('t2', 'move')
+  return createSandbox(world, program)
+}
+
+describe('program editor store', () => {
+  it('starts with one state, adds states with generated names and selects new elements', () => {
+    const store = createProgramEditorStore()
+    const s = () => store.getState()
+    expect(currentAutomaton(s()).states).toEqual([{ id: 's1', name: 'Zustand 1', selectedSensors: [] }])
+    s().addState()
+    expect(currentAutomaton(s()).states[1]).toEqual({ id: 's2', name: 'Zustand 2', selectedSensors: [] })
+    expect(s().selection).toEqual({ kind: 'state', id: 's2' })
+    s().addTransition('s2')
+    expect(s().selection).toEqual({ kind: 'transition', id: 't1' })
+    expect(currentAutomaton(s()).transitions[0]).toMatchObject({ from: 's2', to: 's2' })
+    s().removeState('s2')
+    expect(s().selection).toBeUndefined()
+    expect(currentAutomaton(s()).transitions).toEqual([])
+  })
+
+  it('edits rules, keeps rejections, undoes and redoes; layout moves are undoable', () => {
+    const store = createProgramEditorStore()
+    const s = () => store.getState()
+    s().addTransition('s1', 'STOP')
+    s().appendAction('t1', 'move')
+    s().appendAction('t1', 'turnLeft')
+    s().moveAction('t1', 1, 0)
+    s().setTarget('t1', 's1')
+    s().renameState('s1', 'Laufen')
+    expect(currentAutomaton(s()).transitions[0]).toMatchObject({ to: 's1', actions: ['turnLeft', 'move'] })
+    s().removeAction('t1', 0)
+    s().removeState('s1')
+    expect(s().rejection?.code).toBe('CANNOT_REMOVE_LAST_STATE')
+    s().dismissRejection()
+    expect(s().rejection).toBeUndefined()
+    s().moveNode('s1', { x: 10.4, y: 20.6 }, 'drag-1')
+    s().moveNode('s1', { x: 30, y: 40 }, 'drag-1')
+    s().moveNode('s1', { x: 30, y: 40 })
+    expect(currentProgram(s()).layout.s1).toEqual({ x: 30, y: 40 })
+    s().undo()
+    expect(currentProgram(s()).layout.s1).toBeUndefined()
+    expect(programRedoAvailable(s())).toBe(true)
+    s().redo()
+    expect(currentProgram(s()).layout.s1).toEqual({ x: 30, y: 40 })
+    expect(programUndoAvailable(s())).toBe(true)
+  })
+
+  it('reports validation once per automaton and gives default positions to new nodes', () => {
+    const store = createProgramEditorStore()
+    const s = () => store.getState()
+    expect(programReport(s())).toBe(programReport(s()))
+    expect(programReport(s()).warnings.map((w) => w.code)).toEqual([
+      'INCOMPLETE_COVERAGE',
+      'STOP_UNREACHABLE',
+    ])
+    s().addState()
+    s().addState()
+    s().addState()
+    expect(layoutOf(currentProgram(s()))).toEqual({
+      s1: { x: 0, y: 0 },
+      s2: { x: 380, y: 0 },
+      s3: { x: 760, y: 0 },
+      s4: { x: 0, y: 260 },
+      STOP: { x: 380, y: 260 },
+    })
+    s().select({ kind: 'transition', id: 'nope' })
+    expect(s().selection).toBeUndefined()
+    s().select({ kind: 'state', id: 's3' })
+    s().setStart('s3')
+    s().toggleSensor('s3', 'onBlossom')
+    s().addTransition('s3', 'STOP')
+    s().setCondition('t1', 'onBlossom', 'any')
+    s().removeTransition('t1')
+    expect(currentAutomaton(s())).toMatchObject({ startStateId: 's3', transitions: [] })
+  })
+})
+
+describe('simulation controller', () => {
+  beforeEach(() => {
+    vi.useFakeTimers()
+  })
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  it('single steps with animation frames, steps back, resets', () => {
+    const sb = walkerSandbox()
+    const sim = () => sb.simulation.getState()
+    sim().stepForward()
+    expect(sim().run?.snapshot).toMatchObject({ step: 1, status: 'paused' })
+    expect(sim().animation?.frames.map((w) => w.panda.x)).toEqual([0, 1])
+    sim().stepBack()
+    expect(sim().run?.snapshot.step).toBe(0)
+    expect(sim().animation).toBeUndefined()
+    sim().jumpTo(0)
+    sim().reset()
+    expect(sim().run).toBeUndefined()
+  })
+
+  it('runs on the clock until STOP and stops the clock afterwards', () => {
+    const sb = walkerSandbox()
+    const sim = () => sb.simulation.getState()
+    sim().setSpeed('fast')
+    sim().play()
+    expect(sim().run?.snapshot.status).toBe('running')
+    vi.advanceTimersByTime(200 * 3)
+    expect(sim().run?.snapshot.step).toBe(3)
+    vi.advanceTimersByTime(200 * 10)
+    expect(sim().run?.snapshot).toMatchObject({ status: 'haltedNormally', step: 5, stateId: 'STOP' })
+    expect(vi.getTimerCount()).toBe(0)
+  })
+
+  it('pause, manual stop and the max speed without animation', () => {
+    const sb = walkerSandbox()
+    const sim = () => sb.simulation.getState()
+    sim().play()
+    sim().pause()
+    expect(sim().run?.snapshot.status).toBe('paused')
+    expect(vi.getTimerCount()).toBe(0)
+    sim().stop()
+    expect(sim().run?.snapshot.status).toBe('stoppedByUser')
+    sim().reset()
+    sim().setSpeed('max')
+    sim().play()
+    vi.advanceTimersByTime(16)
+    expect(sim().run?.snapshot.status).toBe('haltedNormally')
+    expect(sim().animation).toBeUndefined()
+  })
+
+  it('refuses to start invalid programs and enforces the step limit setting', () => {
+    const sb = walkerSandbox()
+    const sim = () => sb.simulation.getState()
+    sb.program.getState().toggleSensor('s1', 'rockFront') // both rules now overlap
+    sim().play()
+    expect(sim().run).toBeUndefined()
+    expect(sim().startErrors.map((e) => e.code)).toEqual(['OVERLAPPING_TRANSITIONS'])
+    sb.program.getState().undo()
+    sim().setMaxSteps(0)
+    sim().setMaxSteps(2)
+    expect(sim().maxSteps).toBe(2)
+    sim().stepForward()
+    sim().stepForward()
+    expect(sim().run?.snapshot.status).toBe('stepLimitExceeded')
+  })
+
+  it('PD-006: editing the program or world during a run makes it stale; layout moves do not', () => {
+    const sb = walkerSandbox()
+    const sim = () => sb.simulation.getState()
+    sim().stepForward()
+    sb.program.getState().moveNode('s1', { x: 5, y: 5 })
+    expect(sim().run?.stale).toBe(false)
+    sb.program.getState().appendAction('t2', 'turnLeft')
+    expect(sim().run?.stale).toBe(true)
+    sim().reset()
+    sim().stepForward()
+    sb.world.getState().selectTool('blossom')
+    sb.world.getState().applyTool({ x: 3, y: 0 })
+    expect(sim().run?.stale).toBe(true)
+    sim().markStale()
+    expect(sim().run?.stale).toBe(true)
+  })
+
+  it('stepFrames returns one world per action and nothing without a last step', () => {
+    const sb = walkerSandbox()
+    const before = sb.world.getState().history.present
+    sb.simulation.getState().stepForward()
+    const run = sb.simulation.getState().run
+    if (run === undefined) throw new Error('no run')
+    expect(stepFrames(before, run)).toHaveLength(2)
+    sb.simulation.getState().stepBack()
+    const back = sb.simulation.getState().run
+    if (back === undefined) throw new Error('no run')
+    expect(stepFrames(before, back)).toBeUndefined()
+  })
+})
+
+describe('sandbox routes', () => {
+  it('opens the table first and knows every view', () => {
+    expect(parseHash('#/sandbox').route).toEqual({ area: 'sandbox', view: 'table' })
+    for (const view of ['world', 'table', 'graph', 'debugger']) {
+      expect(parseHash(`#/sandbox/${view}`).route).toEqual({ area: 'sandbox', view })
+    }
+  })
+})

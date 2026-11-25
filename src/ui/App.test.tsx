@@ -10,11 +10,8 @@ describe('App shell', () => {
     expect(screen.getByRole('main')).toBeInTheDocument()
     const nav = screen.getByRole('navigation', { name: 'Hauptnavigation' })
     expect(within(nav).getByRole('link', { name: 'Start' })).toHaveAttribute('aria-current', 'page')
-    expect(within(nav).getByRole('link', { name: 'Welt gestalten' })).toHaveAttribute(
-      'href',
-      '#/sandbox/world',
-    )
-    expect(screen.getByRole('link', { name: 'Welteditor öffnen' })).toHaveAttribute('href', '#/sandbox/world')
+    expect(within(nav).getByRole('link', { name: 'Sandbox' })).toHaveAttribute('href', '#/sandbox/table')
+    expect(screen.getByRole('link', { name: 'Sandbox öffnen' })).toHaveAttribute('href', '#/sandbox/table')
     const areas = screen.getByRole('region', { name: 'Geplante Bereiche' })
     expect(
       within(areas)

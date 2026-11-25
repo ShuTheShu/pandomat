@@ -15,6 +15,16 @@ export type IconName =
   | 'zoomOut'
   | 'zoomFit'
   | 'close'
+  | 'arrowUp'
+  | 'arrowDown'
+  | 'play'
+  | 'pause'
+  | 'stepForward'
+  | 'stepBack'
+  | 'stop'
+  | 'reset'
+  | 'plus'
+  | 'trash'
 
 const PATHS: Readonly<Record<IconName, ReactNode>> = {
   erase: <path d="M4 15l8-8 7 7-6 6H8zM9 20h11M7.5 11.5l7 7" />,
@@ -32,6 +42,16 @@ const PATHS: Readonly<Record<IconName, ReactNode>> = {
   zoomOut: <path d="M10.5 4a6.5 6.5 0 110 13 6.5 6.5 0 010-13zM15.5 15.5L21 21M7.5 10.5h6" />,
   zoomFit: <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5M8 8h8v8H8z" />,
   close: <path d="M6 6l12 12M18 6L6 18" />,
+  arrowUp: <path d="M12 19V5M6 11l6-6 6 6" />,
+  arrowDown: <path d="M12 5v14M6 13l6 6 6-6" />,
+  play: <path d="M7 4l13 8-13 8z" />,
+  pause: <path d="M7 4h3v16H7zM14 4h3v16h-3z" />,
+  stepForward: <path d="M5 5l10 7-10 7zM18 5v14" />,
+  stepBack: <path d="M19 5L9 12l10 7zM6 5v14" />,
+  stop: <path d="M6 6h12v12H6z" />,
+  reset: <path d="M4 4v6h6M4.6 10A8 8 0 1 1 6 16.9" />,
+  plus: <path d="M12 5v14M5 12h14" />,
+  trash: <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" />,
 }
 
 export function Icon({ name }: { readonly name: IconName }) {
