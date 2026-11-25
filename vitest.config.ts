@@ -17,6 +17,7 @@ export default mergeConfig(
               'src/persistence/**/*.test.ts',
               'src/i18n/**/*.test.ts',
               'src/render/**/*.test.ts',
+              'src/app/**/*.test.ts',
               'tests/architecture/**/*.test.ts',
               'tests/i18n/**/*.test.ts',
               'tests/spec/**/*.test.ts',
