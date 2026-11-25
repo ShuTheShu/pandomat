@@ -14,7 +14,7 @@
 
 **M5 Aufgaben & Leveleditor:** mindestens sechs eingebaute Level gemäß PD-008 mit Referenzautomaten, offene Zusatzwelten, Ergebnisübersicht und Debug-Einstieg, Referenz-CI inkl. Negativtest, Fortschrittsmodell, Onboarding (PD-009).
 
-**M6 Speicherung, PWA & Politur:** IndexedDB-Repositories, Import/Export (ADR-025), Backup-Konflikte, Migrationen, PWA-Offline und Update-Strategie (ADR-026), Barrierefreiheits-Audit (PD-010), Grafik-Konsistenz. Dazu die Rückmeldungen des Projektinhabers zu M5 (25.11.2026): deutlich erkennbare Hinweise, klares Bestanden-Feedback, Testwelten als kompakte Reiter, „Diese Welt testen“ als animierter Lauf mit einstellbarem Tempo vor „Alle Welten testen“, Panda-Animationen und überarbeitete Panda-Grafik, überschneidungsfreie Kantenbeschriftungen im Graphen.
+**M6 Speicherung, PWA & Politur (fertig 26.11.2026, offene Punkte in progress.md):** IndexedDB-Repositories, Import/Export (ADR-025), Backup-Konflikte, Migrationen, PWA-Offline und Update-Strategie (ADR-026), Barrierefreiheits-Audit (PD-010), Grafik-Konsistenz. Dazu die Rückmeldungen des Projektinhabers zu M5 (25.11.2026): deutlich erkennbare Hinweise, klares Bestanden-Feedback, Testwelten als kompakte Reiter, „Diese Welt testen“ als animierter Lauf mit einstellbarem Tempo vor „Alle Welten testen“, Panda-Animationen und überarbeitete Panda-Grafik, überschneidungsfreie Kantenbeschriftungen im Graphen.
 
 **M7 Release-QA (Web):** CI-Workflows, versionsgenaue Drittanbieter-Lizenzen, Dokumentation und Abschlussbericht für die Web-/PWA-Version.
 

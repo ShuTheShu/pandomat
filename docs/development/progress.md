@@ -11,11 +11,97 @@ Meilensteine gemäß [`roadmap.md`](roadmap.md) (M0–M7). Der Coding-Agent aktu
 | M3 Welt & Grafik | Fertig (25.11.2026); Animationen für Aufheben/Ablegen folgen mit der Simulationsanzeige in M4 (ADR-029) | Protokoll „Phase 3“; Commits `2f27b90`–`72e2eee` |
 | M4 Programmeditor & Debugger | Fertig (25.11.2026) für die Sandbox; Lernmodus/Leveleditor nutzen dieselben Bereiche in M5 (ADR-030) | Protokoll „Phase 4“; Commits `f61efba`–`1343b02` |
 | M5 Aufgaben & Leveleditor | Fertig (25.11.2026) ohne dauerhafte Speicherung: Fortschritt und eigene Level leben bis M6 im Speicher, Export/Import (EDIT-05, PROG-05/06/08) folgt in M6 (ADR-031) | Protokoll „Phase 5“; Commits `cc0cb94`–`42c431f` |
-| M6 Speicherung, PWA & Politur | Offen | – |
+| M6 Speicherung, PWA & Politur | Fertig (26.11.2026) bis auf drei offene Punkte (siehe Protokoll Phase 6: Screenreader-Durchgang, Dekorationen, ein Firefox-axe-Test) | Protokoll „Phase 6“; Commits `7cfdf28`–`bf1dfd6` und Doku-Commit; ADR-032–034 |
 | M7 Release-QA (Web) | Offen | – |
 | M8 Android | Verschoben (Entscheidung des Projektinhabers, 25.11.2026) | – |
 
 ## Protokoll
+
+### 26.11.2026 – Phase 6: Speicherung, PWA & Politur (M6) mit den Rückmeldungen zu M5
+
+**Umgesetzt:**
+
+- **Speicherung (ADR-032):**
+  - Ajv-Standalone-Validatoren, erzeugt zur Build-Zeit.
+  - Import-Prüfkette: Größe, Tiefe, JSON, Format, Version/Migration, Schema, Semantik.
+  - Kanonischer Export `<slug>.<typ>.json`.
+  - IndexedDB mit Autosave: 1 s Debounce, sofort beim Verlassen, Wiederholung bei Fehlern.
+  - Je Projekt und eigenem Level die letzten 5 Versionen; Quarantäne für ungültige Einträge.
+  - Schreibgeschützter Modus bei neuerer Datenbank; Modus ohne Speicher, wenn IndexedDB fehlt.
+- **Projekte und Austausch:**
+  - Seite „Projekte“: Sandbox-Projekte und Level-Arbeitsstände öffnen, umbenennen, exportieren, importieren und wiederherstellen; Welt als neues Projekt importieren.
+  - Level- und Paket-Export/-Import; Welt-Export/-Import in jedem Welteditor.
+  - Backup mit Importprüfung: Konflikte stehen auf „behalten“, Ersetzen nur ausdrücklich, eingebaute Level nur als Kopie, Fortschritt ohne Verlust von Abschlüssen.
+- **Einstellungen und Hilfe:**
+  - Speicherstatus, persistenter Speicher, Datensicherungshinweis, Offline-Status.
+  - Backup, Quarantäne, „Bewegung reduzieren“ (PD-010), Einführung, Version.
+  - Speicherstatus in der Kopfzeile und einmaliger Datenhinweis.
+- **PWA und CSP (ADR-033):**
+  - Service Worker mit Update-Hinweis; neu geladen wird erst nach dem Speichern.
+  - Vollständiger Vorab-Cache; Icons aus dem Panda.
+  - CSP ohne `unsafe-eval` (PixiJS über `pixi.js/unsafe-eval`, keine eingebetteten Assets); kein Service Worker im Android-Build.
+- **Rückmeldungen des Projektinhabers zu M5 (ADR-034):**
+  - Tipps als deutlicher Knopf.
+  - Testwelten als Reiter; die Welt ist sofort sichtbar.
+  - „‹Welt› testen“ läuft animiert mit Tempo, Pause und Stopp; danach wird „Alle Welten testen“ freigegeben.
+  - Großes Ergebnisbanner; Ziele nur bei Misserfolg; Abschluss mit „Weiter mit …“.
+  - Ausführlichere Aufgabentexte, gegen alle Welten getestet.
+  - Kanten im Graphen auf getrennten Spuren ohne Überlappung.
+  - Neuer Panda mit Posen und Animationen (Laufen, Schieben, Bücken, Freude nach dem Stopp).
+- **Android** auf den neuen Meilenstein M8 verschoben (Entscheidung des Projektinhabers); Roadmap, Bootstrap-Prompt und AGENTS.md angepasst.
+
+**Tatsächlich ausgeführte Prüfungen:**
+
+| Befehl | Ergebnis |
+|---|---|
+| `pnpm check` | OK – 368 Unit-/Architektur-/Golden-Tests, Typecheck, Lint, Format, Lizenzen (622 Pakete, 51 ausgeliefert), Spezifikationsprüfung (34 ADRs) |
+| `pnpm test:e2e` (frischer Build, kein wiederverwendeter Server) | 261 bestanden, 98 übersprungen (Pixel-Baselines nur Chromium Desktop), **1 fehlgeschlagen**: Firefox, axe auf der Levelseite mit Ergebnis (Werkzeugabsturz, siehe unten) |
+| Visuelle Regression | 20 Baselines; Panda, Animationen, Graph und Tabelle erneuert und gesichtet; Panda-/Animationsbilder jetzt mit 60-Pixel-Budget (die alte 1-%-Grenze bemerkte die neue Grafik nicht; Gegenprobe: 13 von 20 schlagen gegen die alten Baselines an) |
+| `pnpm build` | OK – PWA mit 49 Dateien im Vorab-Cache, CSP-Meta-Tag gesetzt |
+| Zwischen-Commits | `7cfdf28` und `47b28bf` einzeln geprüft (typecheck, lint, test); alle weiteren Commits mit vollständigem `pnpm check` vor dem Commit |
+
+**Abnahmefälle:**
+
+| Fall | Nachweis |
+|---|---|
+| PROG-05 Persistenz | E2E: Abschluss und Programm überstehen ein Neuladen; Unit: Neustart mit IndexedDB |
+| PROG-06 Backup | E2E: Backup im frischen Browser vollständig wiederhergestellt; erneuter Import findet nur identische Einträge; Unit: Konflikte, Zusammenführung |
+| PROG-08 Trennung | Unit: Paket ohne Fortschritt |
+| EDIT-05 Datei | E2E: Level exportieren, löschen, importieren, erneut importieren (identisch) |
+| Kriterium 7 Offline | E2E in allen sechs Projekten: nach dem ersten Besuch ohne Netz nutzbar |
+| Kriterium 8 Roundtrip | Unit: alle eingebauten Level semantisch identisch; Projekte, Pakete, Backups |
+| PD-010 | `docs/testing/accessibility-audit.md` |
+
+**Unterwegs gefunden und behoben:**
+
+- **Firefox, Speichern blockiert:** Eine unbeantwortete Firefox-Abfrage zu dauerhaftem Speicher blockierte jedes weitere Speichern und den Export. Die Anfrage wird jetzt nicht mehr abgewartet; gefunden durch den Backup-E2E-Test.
+- **Endlosschleifen beim Rendern (React #185):** Projektseite (sortierte Liste im Selektor) und Levelseite. Ein Render-Test aller Seiten ohne PixiJS fängt das jetzt in den Unit-Tests ab.
+- **Datei- und Plattformzugriff:** Die UI griff direkt auf `persistence`/`platform` zu; der Architekturtest meldete es. Jetzt über `state/files.ts`.
+- **Seitensprung auf Telefonen:** Der wechselnde Speicherstatus verschob die Seite, und Tipps trafen andere Elemente. Er hat jetzt eine feste Höhe.
+- **Verdeckte Werkzeugleiste:** Fixierte Reiter verdeckten angesteuerte Elemente; behoben mit `scroll-padding-top`.
+- **Allgemeine Styles:** Bedienelement-Styles lagen in Stylesheets einzelner Arbeitsbereiche; Seiten sahen je nach zuvor geöffneter Ansicht anders aus. Jetzt global in `controls.css`.
+- **CSP:** Sie blockierte eingebettete Sprite-`data:`-URLs (PixiJS lädt per `fetch`); Assets werden nicht mehr eingebettet.
+- **Ajv:** erzeugte `require` in ESM-Code; der Generator ersetzt die Laufzeithilfen und prüft das Ergebnis.
+- **Aufgabentexte:** Zwei falsche Aussagen in den neuen Texten (gleiche Abstände in L06, gleiche Lückenposition in L09) fand der Text-Welt-Test.
+- **„debuggen“:** setzte die Simulation nach dem Umbau nicht mehr zurück.
+- **Verwaister Preview-Server:** Ein übrig gebliebener Server wurde von Playwright wiederverwendet; ein Lauf testete dadurch einen veralteten Build. Wiederverwendung ist jetzt abgeschaltet.
+
+**Firefox und axe (Werkzeuggrenze, ungelöst):**
+
+- In Playwrights Firefox-Build stürzt `axe.run` ab, sobald in der App ein `<select>` fokussiert oder geändert wurde.
+- Eingegrenzt bis auf: Der Absturz tritt ohne PixiJS und ohne Stylesheets auf, bei direktem `axe.run` und nur in der laufenden App, nicht bei einer statischen DOM-Kopie.
+- Der funktionale Ablauf besteht in Firefox; dieselbe Prüfung besteht in Chromium und WebKit.
+- Ein `test.skip` für Firefox wurde bewusst **nicht** eingetragen (Projektregel „Fehler nicht mit skip kaschieren“). Der Test bleibt rot, bis der Projektinhaber entscheidet.
+- Seltene Abstürze bei anderen axe-Läufen in Firefox: ein Worker und eine Wiederholung; als „flaky“ sichtbar.
+
+**Offen / bewusst nicht in dieser Phase:**
+
+- Manuelle Screenreader- und Tastaturprüfung durch einen Menschen (PD-010) – nicht durchgeführt.
+- Dekorationen (Hütten, Laternen, Teiche …) werden validiert und gespeichert, aber weiterhin nicht gezeichnet. Ein Katalog der Arten und ihre Gestaltung brauchen eine Gestaltungsentscheidung. Eingebaute Level enthalten keine Dekoration; im Editor kann man keine setzen.
+- Mehrere Tabs synchronisieren sich nicht; je Dokument gewinnt die letzte Speicherung (ADR-032).
+- Die Datenbankmigration mit vorheriger Sicherung wird erst mit Datenbankversion 2 nötig.
+- `frame-ancestors` braucht einen HTTP-Header beim Hosting (M7).
+- Android (M8): Teilen-Menü-Export, App-Pause, Emulator – nicht gebaut, nicht getestet.
 
 ### 25.11.2026 – Phase 5: Aufgaben & Leveleditor (M5)
 

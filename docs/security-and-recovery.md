@@ -18,7 +18,7 @@ Bösartige Fixtures (zu groß, zu tief, falsches Format, unbekannte Version, Skr
 
 ## Content Security Policy
 
-Ziel für den Web-Build: `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'` – **ohne `unsafe-eval`**. Benötigt eine Bibliothek trotzdem `unsafe-eval` (z. B. ein PixiJS-Codepfad), wird zuerst deren CSP-sicherer Modus genutzt (bei PixiJS `pixi.js/unsafe-eval`-Import); andernfalls wird die Ausnahme hier dokumentiert.
+Ziel für den Web-Build: `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'` – **ohne `unsafe-eval`**. Umgesetzt in M6 (ADR-033) als `<meta>`-Tag (zusätzlich `manifest-src 'self'`, `form-action 'none'`); `frame-ancestors` wirkt nur als HTTP-Header und wird beim Hosting gesetzt. Benötigt eine Bibliothek trotzdem `unsafe-eval` (z. B. ein PixiJS-Codepfad), wird zuerst deren CSP-sicherer Modus genutzt (bei PixiJS `pixi.js/unsafe-eval`-Import); andernfalls wird die Ausnahme hier dokumentiert.
 
 ## Datenschutz
 
@@ -27,7 +27,7 @@ Keine Analytik, keine Telemetrie, keine Drittanbieter-SDKs, keine externen Fonts
 ## Datenverlust und Wiederherstellung
 
 - **Autosave:** gültige Dokumente werden nach 1 s Inaktivität (Debounce) und sofort bei `visibilitychange`/App-Pause gespeichert. Speichern erfolgt transaktional je Dokument; ein abgebrochener Schreibvorgang lässt die vorige Version intakt.
-- **Letzte Versionen:** je Projekt und eigenem Level werden die letzten 5 gespeicherten Versionen aufbewahrt; „Frühere Version wiederherstellen“ in der Projektbibliothek.
+- **Letzte Versionen:** je Projekt und eigenem Level werden die letzten 5 gespeicherten Versionen aufbewahrt (eine neue Version höchstens alle 2 Minuten, ADR-032); „Frühere Version wiederherstellen“ in der Projektbibliothek.
 - **Beschädigte Einträge:** Datensätze, die beim Laden die Validierung nicht bestehen, werden in einen Quarantänebereich verschoben, nicht gelöscht; die App startet trotzdem und bietet Export der Quarantäne als Datei an.
 - **Persistenter Speicher:** `navigator.storage.persist()` wird angefragt (ADR-026); das Ergebnis und ein Hinweis zu Browserdaten-Löschung, Deinstallation und Gerätewechsel stehen in den Einstellungen und vor dem ersten Speichern.
 - **Backup:** Vollständige Sicherung (`.pgbackup.json`) jederzeit über Einstellungen; die App erinnert nicht aufdringlich, zeigt aber das Datum der letzten Sicherung.
