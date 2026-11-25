@@ -6,8 +6,8 @@ Meilensteine gemäß [`roadmap.md`](roadmap.md) (M0–M7). Der Coding-Agent aktu
 |---|---|---|
 | M0 Spezifikationspaket | Fertig | Git-Historie bis `4952e30`, `python tools/validate_bundle.py` |
 | M0.1 Konsistenzprüfung und Entscheidungen | Fertig (25.11.2026) | PD-005–PD-010, ADR-019–028, Diagnosekatalog, Coding Guidelines, Glossar, Automaten-Golden-Fälle, Seed-Level L07–L09; `python tools/validate_bundle.py` grün inkl. Schema-Validierung der Fixtures; Mutationsproben (4/4 erkannt) |
-| M1 Toolchain & Core | **Teilweise** – Toolchain/Fundament fertig (25.11.2026), Core-Weltregeln und Engine-Golden-Tests offen | siehe Protokoll „M1 Teil 1“ |
-| M2 Automaten & headless Simulation | Offen | – |
+| M1 Toolchain & Core | Fertig (25.11.2026) | Protokoll „M1 Teil 1“ und „Phase 2“; Commits `9def0bf`–`e33c9d4`, `12d887c` |
+| M2 Automaten & headless Simulation | Fertig (25.11.2026), headless; CI-Workflow folgt in M7 | Protokoll „Phase 2“; Commits `c0af576`–`e643ca2` |
 | M3 Welt & Grafik | Offen | – |
 | M4 Programmeditor & Debugger | Offen | – |
 | M5 Aufgaben & Leveleditor | Offen | – |
@@ -15,6 +15,39 @@ Meilensteine gemäß [`roadmap.md`](roadmap.md) (M0–M7). Der Coding-Agent aktu
 | M7 Android & Release-QA | Offen | – |
 
 ## Protokoll
+
+### 25.11.2026 – Phase 2: frameworkunabhängige Core Engine (Rest M1 + M2)
+
+**Umgesetzt (`src/core`, `src/simulation`, `src/persistence/hash.ts`):**
+
+- Domänentypen, Diagnosecodes (41, vollständig nach `diagnostics-and-run-status.md`), Torus-Geometrie, Weltvalidierung, fünf Sensoren, fünf Aktionen inkl. Bonsai-Schieben, atomare Aktionsfolgen auf unveränderlichen Welten.
+- Zweiphasige Automatenvalidierung (Struktur → Überlappung/Abdeckung/Erreichbarkeit/Namen), Levelvalidierung und Erfolgskriterien (PD-005, PD-006, PD-007).
+- Schrittfunktion mit Schrittkontext in Laufzeitdiagnosen; headless Lauf; interaktiver Lauf mit Statusmodell (`ready`, `running`, `paused`, `haltedNormally`, `stoppedByUser`, `error`, `stepLimitExceeded`, Merkmal `stale`), exaktem Rückwärtsschritt und Historie mit Checkpoints alle 100 Schritte, Replay und LRU-Cache (ADR-028).
+- Level-Checker (`pass`/`fail`/`error`/`stepLimitExceeded`, `completed` nur bei allen Pflichtwelten).
+- Kanonische Serialisierung und semantische Inhalts-Hashes über Web Crypto (ADR-020).
+- Deutsche Texte für alle Diagnosecodes; fehlende Texte sind Typfehler (ADR-023).
+
+**Tatsächlich ausgeführte Prüfungen (alle erfolgreich):**
+
+| Befehl | Ergebnis |
+|---|---|
+| `pnpm test:coverage` | 21 Dateien, 190 Tests; Coverage `core` 99,7 % Statements / 96,1 % Branches, `simulation` 98,5 % / 96,8 %, `persistence` 100 % (Gate ≥ 90 %) |
+| Golden-Adapter | 31/31 Engine-Fälle, 18/18 Validierungsfälle, 9/9 Laufälle (headless und interaktiv) – Fixtures unverändert |
+| Referenzlevel (REF-01..04) | 9/9 Seed-Level bestehen alle Pflichtwelten; zerstörte Lösung scheitert mit Level/Testwelt; Endlosprogramm endet mit `stepLimitExceeded` |
+| Property-Tests | 60 zufällige Programme × 250 Schritte: rekonstruierte Snapshots = Vorwärtslauf = headless Lauf; 200 Welten: kanonische Form unabhängig von Reihenfolge |
+| Lasttest | 100 000 Schritte auf 20×20 mit Blütenänderung in jedem Schritt, danach exakter Rückwärtsschritt (unter 1 s lokal) |
+| `pnpm check` | OK (spec:check, typecheck inkl. `tsconfig.core.json` ohne DOM, lint, format, test, licenses) |
+| `pnpm build`, `pnpm test:e2e` | OK, 18/18 |
+| Zwischen-Commits | `12d887c`, `c0af576`, `4e082af`, `a8a45c4` einzeln geprüft: typecheck, lint, test grün |
+
+**Gegenprobe:** Entfernen eines Diagnosetextes aus `de.json` lässt den Typecheck scheitern.
+
+**Offen / bewusst nicht in dieser Phase:**
+
+- Editor-Befehle des Automaten (z. B. Sensorauswahl mit `any`-Ergänzung nach PD-006, ADR-022) – gehören zu M4.
+- Kein CI-Workflow; Referenzläufe laufen lokal über `pnpm test` (M7).
+- Hashes werden noch nicht an Testergebnisse gebunden; das geschieht mit der Persistenz/Ergebnisanzeige (M5/M6).
+- `AMBIGUOUS_TRANSITION` ist nur über die unvalidierte Engine-API erreichbar und dort getestet; die App-Unerreichbarkeit wird mit der UI (M4) geprüft.
 
 ### 25.11.2026 – M1 Teil 1: Entwicklungsumgebung und Projektfundament
 
