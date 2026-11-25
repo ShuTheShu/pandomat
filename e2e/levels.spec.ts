@@ -309,7 +309,12 @@ test('a level page passes axe on every viewport', async ({ page }) => {
   await expectAccessible(page, 'level page')
 })
 
-test('a level page with a result passes axe', async ({ page }) => {
+test('a level page with a result passes axe', async ({ page, browserName }) => {
+  // Owner decision (26.11.2026, docs/testing/accessibility-audit.md): after the selects of the rule
+  // table were used, axe.run crashes Playwright's Firefox content process even with the two rules
+  // above disabled. A tool limit, not an app defect: the same flow passes functionally in Firefox
+  // and this check passes in Chromium and WebKit.
+  test.skip(browserName === 'firefox', 'axe crashes Firefox after <select> interaction (tool limit)')
   await openLevel(page, L01)
   await buildWalker(page)
   await testWorld(page, 'Hauptwelt')

@@ -11,7 +11,7 @@ Meilensteine gemäß [`roadmap.md`](roadmap.md) (M0–M7). Der Coding-Agent aktu
 | M3 Welt & Grafik | Fertig (25.11.2026); Animationen für Aufheben/Ablegen folgen mit der Simulationsanzeige in M4 (ADR-029) | Protokoll „Phase 3“; Commits `2f27b90`–`72e2eee` |
 | M4 Programmeditor & Debugger | Fertig (25.11.2026) für die Sandbox; Lernmodus/Leveleditor nutzen dieselben Bereiche in M5 (ADR-030) | Protokoll „Phase 4“; Commits `f61efba`–`1343b02` |
 | M5 Aufgaben & Leveleditor | Fertig (25.11.2026) ohne dauerhafte Speicherung: Fortschritt und eigene Level leben bis M6 im Speicher, Export/Import (EDIT-05, PROG-05/06/08) folgt in M6 (ADR-031) | Protokoll „Phase 5“; Commits `cc0cb94`–`42c431f` |
-| M6 Speicherung, PWA & Politur | Fertig (26.11.2026) bis auf drei offene Punkte (siehe Protokoll Phase 6: Screenreader-Durchgang, Dekorationen, ein Firefox-axe-Test) | Protokoll „Phase 6“; Commits `7cfdf28`–`bf1dfd6` und Doku-Commit; ADR-032–034 |
+| M6 Speicherung, PWA & Politur | Fertig (26.11.2026) bis auf zwei offene Punkte (siehe Protokoll Phase 6: Screenreader-Durchgang, Dekorationen); ein Firefox-axe-Test nach Entscheidung des Projektinhabers ausgelassen | Protokoll „Phase 6“; Commits `7cfdf28`–`bf1dfd6` und Doku-Commit; ADR-032–034 |
 | M7 Release-QA (Web) | Offen | – |
 | M8 Android | Verschoben (Entscheidung des Projektinhabers, 25.11.2026) | – |
 
@@ -55,7 +55,7 @@ Meilensteine gemäß [`roadmap.md`](roadmap.md) (M0–M7). Der Coding-Agent aktu
 | Befehl | Ergebnis |
 |---|---|
 | `pnpm check` | OK – 368 Unit-/Architektur-/Golden-Tests, Typecheck, Lint, Format, Lizenzen (622 Pakete, 51 ausgeliefert), Spezifikationsprüfung (34 ADRs) |
-| `pnpm test:e2e` (frischer Build, kein wiederverwendeter Server) | 261 bestanden, 98 übersprungen (Pixel-Baselines nur Chromium Desktop), **1 fehlgeschlagen**: Firefox, axe auf der Levelseite mit Ergebnis (Werkzeugabsturz, siehe unten) |
+| `pnpm test:e2e` (frischer Build, kein wiederverwendeter Server) | 261 bestanden, 99 übersprungen (98 Pixel-Baselines nur Chromium Desktop; 1 Firefox-axe-Test nach Entscheidung des Projektinhabers, siehe unten), 0 fehlgeschlagen |
 | Visuelle Regression | 20 Baselines; Panda, Animationen, Graph und Tabelle erneuert und gesichtet; Panda-/Animationsbilder jetzt mit 60-Pixel-Budget (die alte 1-%-Grenze bemerkte die neue Grafik nicht; Gegenprobe: 13 von 20 schlagen gegen die alten Baselines an) |
 | `pnpm build` | OK – PWA mit 49 Dateien im Vorab-Cache, CSP-Meta-Tag gesetzt |
 | Zwischen-Commits | `7cfdf28` und `47b28bf` einzeln geprüft (typecheck, lint, test); alle weiteren Commits mit vollständigem `pnpm check` vor dem Commit |
@@ -91,7 +91,7 @@ Meilensteine gemäß [`roadmap.md`](roadmap.md) (M0–M7). Der Coding-Agent aktu
 - In Playwrights Firefox-Build stürzt `axe.run` ab, sobald in der App ein `<select>` fokussiert oder geändert wurde.
 - Eingegrenzt bis auf: Der Absturz tritt ohne PixiJS und ohne Stylesheets auf, bei direktem `axe.run` und nur in der laufenden App, nicht bei einer statischen DOM-Kopie.
 - Der funktionale Ablauf besteht in Firefox; dieselbe Prüfung besteht in Chromium und WebKit.
-- Ein `test.skip` für Firefox wurde bewusst **nicht** eingetragen (Projektregel „Fehler nicht mit skip kaschieren“). Der Test bleibt rot, bis der Projektinhaber entscheidet.
+- Zunächst blieb der Test rot (Projektregel „Fehler nicht mit skip kaschieren“). Der Projektinhaber hat am 26.11.2026 entschieden, ihn in Firefox mit dokumentierter Begründung auszulassen (`docs/testing/accessibility-audit.md`). Erneut prüfen bei einem Update von Playwright oder axe-core.
 - Seltene Abstürze bei anderen axe-Läufen in Firefox: ein Worker und eine Wiederholung; als „flaky“ sichtbar.
 
 **Offen / bewusst nicht in dieser Phase:**
