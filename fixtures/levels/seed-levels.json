@@ -565,6 +565,400 @@
         }
       ],
       "hints": []
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L07-durch-die-luecke",
+      "revision": 1,
+      "metadata": {
+        "title": "Durch die Lücke",
+        "description": "Links von dir steht eine Felsenreihe. Gehe an ihr entlang, schlüpfe durch die Lücke und halte vor dem nächsten Felsen an.",
+        "difficulty": 3,
+        "author": "Panda Garden – Seed (noch in TS zu validieren)",
+        "tags": [
+          "zustaende",
+          "torus"
+        ]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 6,
+            "height": 4,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 1,
+                "y": 0
+              },
+              {
+                "x": 2,
+                "y": 0
+              },
+              {
+                "x": 4,
+                "y": 0
+              },
+              {
+                "x": 5,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 2
+              }
+            ],
+            "bonsais": [],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 3,
+                "y": 3
+              }
+            ]
+          },
+          "maxSteps": 80
+        },
+        {
+          "id": "variant-1",
+          "name": "Testwelt 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 6,
+            "height": 4,
+            "topology": "torus",
+            "panda": {
+              "x": 2,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 1,
+                "y": 0
+              },
+              {
+                "x": 2,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 0
+              },
+              {
+                "x": 4,
+                "y": 0
+              },
+              {
+                "x": 5,
+                "y": 0
+              },
+              {
+                "x": 0,
+                "y": 2
+              }
+            ],
+            "bonsais": [],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 0,
+                "y": 3
+              }
+            ]
+          },
+          "maxSteps": 80
+        }
+      ],
+      "hints": [
+        "Du brauchst zwei Zustände: einen für das Gehen an der Reihe entlang und einen nach der Lücke.",
+        "Der Garten hat keine Mauer: Wer oben hinausgeht, kommt unten wieder herein."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L08-bluete-zum-bonsai",
+      "revision": 1,
+      "metadata": {
+        "title": "Blüte zum Bonsai bringen",
+        "description": "Hebe die Blüte auf und lege sie direkt vor dem Bonsai wieder ab.",
+        "difficulty": 3,
+        "author": "Panda Garden – Seed (noch in TS zu validieren)",
+        "tags": [
+          "zustaende",
+          "torus"
+        ]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 7,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [],
+            "bonsais": [
+              {
+                "x": 6,
+                "y": 1
+              }
+            ],
+            "blossoms": [
+              {
+                "x": 2,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "blossomAt",
+                "x": 5,
+                "y": 1
+              },
+              {
+                "type": "pandaAt",
+                "x": 5,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 80
+        },
+        {
+          "id": "variant-1",
+          "name": "Testwelt 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 7,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 3,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [],
+            "bonsais": [
+              {
+                "x": 2,
+                "y": 1
+              }
+            ],
+            "blossoms": [
+              {
+                "x": 6,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "blossomAt",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "type": "pandaAt",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 80
+        }
+      ],
+      "hints": [
+        "Ein Zustand sucht die Blüte, ein zweiter sucht den Bonsai.",
+        "Der Sensor „Bonsai vorne“ hilft dir beim Anhalten."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L09-spiegelbild",
+      "revision": 1,
+      "metadata": {
+        "title": "Spiegelbild",
+        "description": "Diesmal steht die Felsenreihe rechts von dir. Finde die Lücke und halte vor dem nächsten Felsen an.",
+        "difficulty": 3,
+        "author": "Panda Garden – Seed (noch in TS zu validieren)",
+        "tags": [
+          "zustaende",
+          "torus",
+          "transfer"
+        ]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 6,
+            "height": 4,
+            "topology": "torus",
+            "panda": {
+              "x": 4,
+              "y": 1,
+              "direction": "west"
+            },
+            "rocks": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 1,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 0
+              },
+              {
+                "x": 4,
+                "y": 0
+              },
+              {
+                "x": 5,
+                "y": 0
+              },
+              {
+                "x": 2,
+                "y": 2
+              }
+            ],
+            "bonsais": [],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 2,
+                "y": 3
+              }
+            ]
+          },
+          "maxSteps": 80
+        },
+        {
+          "id": "variant-1",
+          "name": "Testwelt 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 6,
+            "height": 4,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 1,
+              "direction": "west"
+            },
+            "rocks": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 1,
+                "y": 0
+              },
+              {
+                "x": 2,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 0
+              },
+              {
+                "x": 4,
+                "y": 0
+              },
+              {
+                "x": 5,
+                "y": 2
+              }
+            ],
+            "bonsais": [],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 5,
+                "y": 3
+              }
+            ]
+          },
+          "maxSteps": 80
+        }
+      ],
+      "hints": [
+        "Vergleiche mit „Durch die Lücke“: Welcher Sensor und welche Drehung ändern sich?"
+      ]
     }
   ]
 }

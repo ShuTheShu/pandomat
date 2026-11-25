@@ -1,10 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://panda-garden.invalid/schemas/pack-v1.schema.json",
+  "title": "Panda Garden level pack v1",
   "type": "object",
   "required": [
     "format",
     "schemaVersion",
     "id",
+    "title",
     "levels"
   ],
   "properties": {
@@ -15,13 +18,19 @@
       "const": 1
     },
     "id": {
-      "type": "string"
+      "$ref": "common-v1.schema.json#/$defs/id"
     },
     "title": {
-      "type": "string"
+      "$ref": "common-v1.schema.json#/$defs/title"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 2000
     },
     "levels": {
       "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
       "items": {
         "$ref": "level-v1.schema.json"
       }

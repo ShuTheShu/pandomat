@@ -1,5 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://panda-garden.invalid/schemas/project-v1.schema.json",
+  "title": "Panda Garden project v1",
   "type": "object",
   "required": [
     "format",
@@ -16,34 +18,62 @@
       "const": 1
     },
     "id": {
-      "type": "string",
-      "minLength": 1
+      "$ref": "common-v1.schema.json#/$defs/id"
     },
     "title": {
-      "type": "string"
+      "$ref": "common-v1.schema.json#/$defs/title"
+    },
+    "updatedAt": {
+      "$ref": "common-v1.schema.json#/$defs/timestamp"
     },
     "level": {
-      "type": "object",
-      "required": [
-        "id",
-        "revision"
-      ],
-      "properties": {
-        "id": {
-          "type": "string"
-        },
-        "revision": {
-          "type": "integer",
-          "minimum": 1
-        }
-      },
-      "additionalProperties": false
+      "$ref": "common-v1.schema.json#/$defs/levelRef"
     },
     "world": {
       "$ref": "world-v1.schema.json"
     },
     "automaton": {
       "$ref": "automaton-v1.schema.json"
+    },
+    "editor": {
+      "description": "UI-only data (ADR-022); not part of the automaton hash.",
+      "type": "object",
+      "properties": {
+        "graph": {
+          "type": "object",
+          "properties": {
+            "nodes": {
+              "type": "object",
+              "maxProperties": 51,
+              "propertyNames": {
+                "$ref": "common-v1.schema.json#/$defs/id"
+              },
+              "additionalProperties": {
+                "type": "object",
+                "required": [
+                  "x",
+                  "y"
+                ],
+                "properties": {
+                  "x": {
+                    "type": "integer",
+                    "minimum": -100000,
+                    "maximum": 100000
+                  },
+                  "y": {
+                    "type": "integer",
+                    "minimum": -100000,
+                    "maximum": 100000
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
     }
   },
   "additionalProperties": false

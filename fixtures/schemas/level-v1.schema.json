@@ -1,6 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.invalid/panda-garden/schemas/level-v1.json",
+  "$id": "https://panda-garden.invalid/schemas/level-v1.schema.json",
+  "title": "Panda Garden level v1",
   "type": "object",
   "required": [
     "format",
@@ -18,8 +19,7 @@
       "const": 1
     },
     "id": {
-      "type": "string",
-      "minLength": 1
+      "$ref": "common-v1.schema.json#/$defs/id"
     },
     "revision": {
       "type": "integer",
@@ -34,11 +34,11 @@
       ],
       "properties": {
         "title": {
-          "type": "string",
-          "minLength": 1
+          "$ref": "common-v1.schema.json#/$defs/title"
         },
         "description": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 2000
         },
         "difficulty": {
           "type": "integer",
@@ -46,20 +46,29 @@
           "maximum": 5
         },
         "author": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 80
         },
         "tags": {
           "type": "array",
+          "maxItems": 10,
           "items": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 30
           }
         }
       },
       "additionalProperties": false
     },
+    "sourceLevel": {
+      "$ref": "common-v1.schema.json#/$defs/levelRef",
+      "description": "Original level of a copy (PD-002, PD-008)."
+    },
     "testCases": {
       "type": "array",
       "minItems": 1,
+      "maxItems": 10,
       "items": {
         "type": "object",
         "required": [
@@ -74,11 +83,12 @@
         ],
         "properties": {
           "id": {
-            "type": "string",
-            "minLength": 1
+            "$ref": "common-v1.schema.json#/$defs/id"
           },
           "name": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
           },
           "role": {
             "enum": [
@@ -93,129 +103,7 @@
             "const": "visible"
           },
           "world": {
-            "$schema": "https://json-schema.org/draft/2020-12/schema",
-            "$id": "https://example.invalid/panda-garden/schemas/world-v1.json",
-            "title": "Panda Garden world v1 (structural schema; semantic constraints implemented separately)",
-            "type": "object",
-            "required": [
-              "width",
-              "height",
-              "topology",
-              "panda",
-              "rocks",
-              "bonsais",
-              "blossoms"
-            ],
-            "properties": {
-              "width": {
-                "type": "integer",
-                "minimum": 3
-              },
-              "height": {
-                "type": "integer",
-                "minimum": 3
-              },
-              "topology": {
-                "const": "torus"
-              },
-              "panda": {
-                "type": "object",
-                "required": [
-                  "x",
-                  "y",
-                  "direction"
-                ],
-                "properties": {
-                  "x": {
-                    "type": "integer",
-                    "minimum": 0
-                  },
-                  "y": {
-                    "type": "integer",
-                    "minimum": 0
-                  },
-                  "direction": {
-                    "enum": [
-                      "north",
-                      "east",
-                      "south",
-                      "west"
-                    ]
-                  }
-                },
-                "additionalProperties": false
-              },
-              "rocks": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "required": [
-                    "x",
-                    "y"
-                  ],
-                  "properties": {
-                    "x": {
-                      "type": "integer",
-                      "minimum": 0
-                    },
-                    "y": {
-                      "type": "integer",
-                      "minimum": 0
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              },
-              "bonsais": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "required": [
-                    "x",
-                    "y"
-                  ],
-                  "properties": {
-                    "x": {
-                      "type": "integer",
-                      "minimum": 0
-                    },
-                    "y": {
-                      "type": "integer",
-                      "minimum": 0
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              },
-              "blossoms": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "required": [
-                    "x",
-                    "y"
-                  ],
-                  "properties": {
-                    "x": {
-                      "type": "integer",
-                      "minimum": 0
-                    },
-                    "y": {
-                      "type": "integer",
-                      "minimum": 0
-                    }
-                  },
-                  "additionalProperties": false
-                }
-              },
-              "decoration": {
-                "type": "array",
-                "items": {
-                  "type": "object"
-                }
-              }
-            },
-            "additionalProperties": false
+            "$ref": "world-v1.schema.json"
           },
           "successCriteria": {
             "type": "object",
@@ -225,6 +113,19 @@
             "properties": {
               "all": {
                 "type": "array",
+                "minItems": 1,
+                "maxItems": 20,
+                "contains": {
+                  "type": "object",
+                  "required": [
+                    "type"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "haltedNormally"
+                    }
+                  }
+                },
                 "items": {
                   "oneOf": [
                     {
@@ -267,10 +168,10 @@
                           ]
                         },
                         "x": {
-                          "type": "integer"
+                          "$ref": "common-v1.schema.json#/$defs/coordinate"
                         },
                         "y": {
-                          "type": "integer"
+                          "$ref": "common-v1.schema.json#/$defs/coordinate"
                         }
                       },
                       "additionalProperties": false
@@ -286,12 +187,7 @@
                           "const": "pandaFacing"
                         },
                         "direction": {
-                          "enum": [
-                            "north",
-                            "east",
-                            "south",
-                            "west"
-                          ]
+                          "$ref": "common-v1.schema.json#/$defs/direction"
                         }
                       },
                       "additionalProperties": false
@@ -313,8 +209,11 @@
     },
     "hints": {
       "type": "array",
+      "maxItems": 10,
       "items": {
-        "type": "string"
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
       }
     }
   },

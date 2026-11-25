@@ -1,150 +1,464 @@
 #!/usr/bin/env python3
-"""Validate this specification bundle and independently sanity-check seed fixtures.
+"""Validate this specification bundle and independently sanity-check its fixtures.
 
-This does NOT validate any future React/TypeScript/Android implementation.
+This is an independent Python reference of the normative rules in
+docs/specification/game-semantics.md and diagnostics-and-run-status.md.
+It does NOT validate the React/TypeScript/Android implementation.
+Run: python3 tools/validate_bundle.py   (Windows: python tools/validate_bundle.py)
 """
 from __future__ import annotations
+
+import itertools
+import json
+import re
+import sys
+import warnings
 from copy import deepcopy
 from hashlib import sha256
 from pathlib import Path
-import json, sys
 
 ROOT = Path(__file__).resolve().parents[1]
-DIRS = ('docs/specification', 'docs/decisions', 'docs/design/references', 'fixtures/schemas', 'fixtures/golden', 'fixtures/levels', 'docs/legal', 'bootstrap')
-SENSORS = {'rockFront','rockLeft','rockRight','bonsaiFront','onBlossom'}
-ACTIONS = {'move','turnLeft','turnRight','pickBlossom','placeBlossom'}
-DIRECTIONS = ('north','east','south','west')
-VECTORS = {'north':(0,-1), 'east':(1,0), 'south':(0,1), 'west':(-1,0)}
+DIRS = ('docs/specification', 'docs/decisions', 'docs/design/references', 'fixtures/schemas',
+        'fixtures/golden', 'fixtures/levels', 'docs/legal', 'bootstrap')
+SENSORS = ('rockFront', 'rockLeft', 'rockRight', 'bonsaiFront', 'onBlossom')
+ACTIONS = ('move', 'turnLeft', 'turnRight', 'pickBlossom', 'placeBlossom')
+DIRECTIONS = ('north', 'east', 'south', 'west')
+VECTORS = {'north': (0, -1), 'east': (1, 0), 'south': (0, 1), 'west': (-1, 0)}
+STOP = 'STOP'
+SCHEMA_BASE = 'https://panda-garden.invalid/schemas/'
+ID_PATTERN = re.compile(r'^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$')
 
-def read(name): return json.loads((ROOT / name).read_text(encoding='utf-8'))
+
+def read(name):
+    return json.loads((ROOT / name).read_text(encoding='utf-8'))
+
+
 def assert_true(cond, message):
-    if not cond: raise AssertionError(message)
-def at(c): return (c['x'],c['y'])
-def valid_world(w):
-    assert_true(w['topology']=='torus' and w['width']>=3 and w['height']>=3,'world dimensions/topology')
-    arrays=[w['rocks'],w['bonsais'],w['blossoms']]
-    for elements in arrays:
-        assert_true(len({at(c) for c in elements})==len(elements),'duplicate objects in layer')
-        for c in elements: assert_true(0<=c['x']<w['width'] and 0<=c['y']<w['height'],'object outside world')
-    panda=w['panda']; assert_true(panda['direction'] in DIRECTIONS and 0<=panda['x']<w['width'] and 0<=panda['y']<w['height'],'bad panda')
-    r,b,fl=map(lambda es:set(map(at,es)),arrays)
-    assert_true(not (r&b or r&fl or at(panda) in r or at(panda) in b),'invalid overlapping objects')
+    if not cond:
+        raise AssertionError(message)
 
-def neigh(w,pos,heading):
-    dx,dy=VECTORS[heading];return ((pos[0]+dx)%w['width'],(pos[1]+dy)%w['height'])
-def sense(w,k):
-    panda=w['panda'];pos=at(panda);direction=panda['direction'];i=DIRECTIONS.index(direction)
-    rocks=set(map(at,w['rocks'])); bonsais=set(map(at,w['bonsais']));blossoms=set(map(at,w['blossoms']))
-    if k=='onBlossom':return pos in blossoms
-    if k=='rockFront':return neigh(w,pos,direction) in rocks
-    if k=='rockLeft':return neigh(w,pos,DIRECTIONS[(i-1)%4]) in rocks
-    if k=='rockRight':return neigh(w,pos,DIRECTIONS[(i+1)%4]) in rocks
-    if k=='bonsaiFront':return neigh(w,pos,direction) in bonsais
-    raise ValueError('unknown sensor '+k)
 
-class ActionError(Exception):pass
+def at(c):
+    return (c['x'], c['y'])
 
-def action(w,name):
-    p=w['panda'];cur=at(p)
-    if name=='turnLeft':p['direction']=DIRECTIONS[(DIRECTIONS.index(p['direction'])-1)%4];return
-    if name=='turnRight':p['direction']=DIRECTIONS[(DIRECTIONS.index(p['direction'])+1)%4];return
-    if name=='pickBlossom':
-        if cur not in set(map(at,w['blossoms'])):raise ActionError('NO_BLOSSOM_HERE')
-        w['blossoms']=[c for c in w['blossoms'] if at(c)!=cur];return
-    if name=='placeBlossom':
-        if cur in set(map(at,w['blossoms'])):raise ActionError('BLOSSOM_ALREADY_PRESENT')
-        w['blossoms'].append({'x':cur[0],'y':cur[1]});return
-    if name=='move':
-        dest=neigh(w,cur,p['direction'])
-        if dest in set(map(at,w['rocks'])):raise ActionError('BLOCKED_BY_ROCK')
-        bonsais=set(map(at,w['bonsais']))
+
+# --------------------------------------------------------------------------- world
+
+def world_errors(w):
+    errors = []
+    if not (3 <= w['width'] <= 20 and 3 <= w['height'] <= 20):
+        errors.append('WORLD_SIZE_OUT_OF_RANGE')
+    layers = {k: [at(c) for c in w[k]] for k in ('rocks', 'bonsais', 'blossoms')}
+    for cells in layers.values():
+        if len(set(cells)) != len(cells):
+            errors.append('DUPLICATE_OBJECT')
+        if any(not (0 <= x < w['width'] and 0 <= y < w['height']) for x, y in cells):
+            errors.append('OBJECT_OUT_OF_BOUNDS')
+    p = w['panda']
+    if not (0 <= p['x'] < w['width'] and 0 <= p['y'] < w['height']):
+        errors.append('OBJECT_OUT_OF_BOUNDS')
+    r, b, f = (set(layers[k]) for k in ('rocks', 'bonsais', 'blossoms'))
+    if at(p) in r:
+        errors.append('OVERLAP_PANDA_ROCK')
+    if at(p) in b:
+        errors.append('OVERLAP_PANDA_BONSAI')
+    if r & b:
+        errors.append('OVERLAP_ROCK_BONSAI')
+    if r & f:
+        errors.append('OVERLAP_ROCK_BLOSSOM')
+    return sorted(set(errors))
+
+
+def valid_world(w, where):
+    assert_true(w['topology'] == 'torus', f'{where}: topology must be torus')
+    errs = world_errors(w)
+    assert_true(not errs, f'{where}: invalid world {errs}')
+
+
+def neigh(w, pos, heading):
+    dx, dy = VECTORS[heading]
+    return ((pos[0] + dx) % w['width'], (pos[1] + dy) % w['height'])
+
+
+def sense(w, k):
+    panda = w['panda']
+    pos = at(panda)
+    direction = panda['direction']
+    i = DIRECTIONS.index(direction)
+    rocks = set(map(at, w['rocks']))
+    if k == 'onBlossom':
+        return pos in set(map(at, w['blossoms']))
+    if k == 'rockFront':
+        return neigh(w, pos, direction) in rocks
+    if k == 'rockLeft':
+        return neigh(w, pos, DIRECTIONS[(i - 1) % 4]) in rocks
+    if k == 'rockRight':
+        return neigh(w, pos, DIRECTIONS[(i + 1) % 4]) in rocks
+    if k == 'bonsaiFront':
+        return neigh(w, pos, direction) in set(map(at, w['bonsais']))
+    raise ValueError('unknown sensor ' + k)
+
+
+class ActionError(Exception):
+    pass
+
+
+def action(w, name):
+    p = w['panda']
+    cur = at(p)
+    if name == 'turnLeft':
+        p['direction'] = DIRECTIONS[(DIRECTIONS.index(p['direction']) - 1) % 4]
+        return
+    if name == 'turnRight':
+        p['direction'] = DIRECTIONS[(DIRECTIONS.index(p['direction']) + 1) % 4]
+        return
+    if name == 'pickBlossom':
+        if cur not in set(map(at, w['blossoms'])):
+            raise ActionError('NO_BLOSSOM_HERE')
+        w['blossoms'] = [c for c in w['blossoms'] if at(c) != cur]
+        return
+    if name == 'placeBlossom':
+        if cur in set(map(at, w['blossoms'])):
+            raise ActionError('BLOSSOM_ALREADY_PRESENT')
+        w['blossoms'].append({'x': cur[0], 'y': cur[1]})
+        return
+    if name == 'move':
+        dest = neigh(w, cur, p['direction'])
+        if dest in set(map(at, w['rocks'])):
+            raise ActionError('BLOCKED_BY_ROCK')
+        bonsais = set(map(at, w['bonsais']))
         if dest in bonsais:
-            after=neigh(w,dest,p['direction'])
-            if after in set(map(at,w['rocks'])) or after in bonsais or after==cur:raise ActionError('CANNOT_PUSH_BONSAI')
+            after = neigh(w, dest, p['direction'])
+            if after in set(map(at, w['rocks'])) or after in bonsais or after == cur:
+                raise ActionError('CANNOT_PUSH_BONSAI')
             for b in w['bonsais']:
-                if at(b)==dest:b['x'],b['y']=after;break
-        p['x'],p['y']=dest;return
-    raise ValueError('unknown action '+name)
+                if at(b) == dest:
+                    b['x'], b['y'] = after
+                    break
+        p['x'], p['y'] = dest
+        return
+    raise ValueError('unknown action ' + name)
 
-def actions_atomic(w,acts):
-    working=deepcopy(w)
-    try:
-        for a in acts:action(working,a)
-        return 'success',working,None
-    except ActionError as ex:return 'error',deepcopy(w),str(ex)
+
+def actions_atomic(w, acts):
+    """Returns (status, world, errorCode, failedActionIndex)."""
+    working = deepcopy(w)
+    for index, a in enumerate(acts):
+        try:
+            action(working, a)
+        except ActionError as ex:
+            return 'error', deepcopy(w), str(ex), index
+    return 'success', working, None, None
+
 
 def normalize(w):
-    x=deepcopy(w)
-    for layer in ('rocks','bonsais','blossoms'):x[layer].sort(key=lambda c:(c['x'],c['y']))
+    x = deepcopy(w)
+    for layer in ('rocks', 'bonsais', 'blossoms'):
+        x[layer].sort(key=lambda c: (c['y'], c['x']))
     return x
 
-def run_reference(w,program,max_steps):
-    byid={s['id']:s for s in program['states']};state=program['startStateId'];curr=deepcopy(w)
-    assert_true(state in byid,'start not present')
-    for step in range(max_steps+1):
-        if state=='STOP':return {'outcome':'haltedNormally','world':curr,'steps':step}
-        if step==max_steps:break
-        s=byid[state]; sensors={k:sense(curr,k) for k in s['selectedSensors']}
-        matched=[]
-        for t in program['transitions']:
-            if t['from']!=state:continue
-            if all(t['conditions'].get(k,'any')=='any' or t['conditions'][k]==v for k,v in sensors.items()):matched.append(t)
-        if len(matched)!=1:return {'outcome':'error','world':curr,'steps':step}
-        chosen=matched[0];status,nextw,err=actions_atomic(curr,chosen['actions'])
-        if status!='success':return {'outcome':'error','world':curr,'steps':step,'errorCode':err}
-        curr=nextw;state=chosen['to']
-    return {'outcome':'stepLimitExceeded','world':curr,'steps':max_steps}
 
-def check_criterion(result,c):
-    w=result['world'];p=w['panda']; typ=c['type']
-    if typ=='haltedNormally':return result['outcome']=='haltedNormally'
-    if typ=='noBlossomsRemaining':return not w['blossoms']
-    if typ=='pandaAt':return p['x']==c['x'] and p['y']==c['y']
-    if typ=='pandaFacing':return p['direction']==c['direction']
-    if typ=='blossomAt':return (c['x'],c['y']) in set(map(at,w['blossoms']))
-    if typ=='bonsaiAt':return (c['x'],c['y']) in set(map(at,w['bonsais']))
-    raise ValueError('unknown criterion')
+# ----------------------------------------------------------------------- automaton
+
+def overlaps(t1, t2, sensors):
+    return all(t1['conditions'].get(k, 'any') == 'any' or t2['conditions'].get(k, 'any') == 'any'
+               or t1['conditions'][k] == t2['conditions'][k] for k in sensors)
+
+
+def matches(t, sensors, values):
+    return all(t['conditions'].get(k, 'any') in ('any', values[k]) for k in sensors)
+
+
+def validate_automaton(a):
+    """Two-phase validation per diagnostics-and-run-status.md §3. Returns (errors, warnings) as sorted code sets."""
+    errors, warnings_ = set(), set()
+    ids = [s['id'] for s in a['states']]
+    states = {s['id']: s for s in a['states']}
+    per_state = [t['from'] for t in a['transitions']]
+    if (len(a['states']) > 50 or any(len(t['actions']) > 20 for t in a['transitions'])
+            or any(per_state.count(s) > 32 for s in set(per_state))):
+        errors.add('LIMIT_EXCEEDED')
+    if a['startStateId'] not in states or a['startStateId'] == STOP:
+        errors.add('START_STATE_UNKNOWN')
+    if STOP in states:
+        errors.add('RESERVED_STATE_ID')
+    if len(set(ids)) != len(ids):
+        errors.add('DUPLICATE_STATE_ID')
+    tids = [t['id'] for t in a['transitions']]
+    if len(set(tids)) != len(tids):
+        errors.add('DUPLICATE_TRANSITION_ID')
+    for t in a['transitions']:
+        if t['from'] == STOP:
+            errors.add('TRANSITION_FROM_STOP')
+            continue
+        if t['from'] not in states:
+            errors.add('TRANSITION_FROM_UNKNOWN')
+            continue
+        if t['to'] != STOP and t['to'] not in states:
+            errors.add('TRANSITION_TO_UNKNOWN')
+        selected = set(states[t['from']]['selectedSensors'])
+        if set(t['conditions']) - selected:
+            errors.add('CONDITION_ON_UNSELECTED_SENSOR')
+        if selected - set(t['conditions']):
+            errors.add('CONDITION_MISSING_SENSOR')
+    if errors:
+        return sorted(errors), []
+    # Phase 2
+    for sid, s in states.items():
+        sel = s['selectedSensors']
+        outgoing = [t for t in a['transitions'] if t['from'] == sid]
+        for t1, t2 in itertools.combinations(outgoing, 2):
+            if overlaps(t1, t2, sel):
+                errors.add('OVERLAPPING_TRANSITIONS')
+        for combo in itertools.product([True, False], repeat=len(sel)):
+            if not any(matches(t, sel, dict(zip(sel, combo))) for t in outgoing):
+                warnings_.add('INCOMPLETE_COVERAGE')
+                break
+    reachable, todo = {a['startStateId']}, [a['startStateId']]
+    while todo:
+        cur = todo.pop()
+        for t in a['transitions']:
+            if t['from'] == cur and t['to'] not in reachable:
+                reachable.add(t['to'])
+                if t['to'] != STOP:
+                    todo.append(t['to'])
+    if set(states) - reachable:
+        warnings_.add('UNREACHABLE_STATE')
+    if STOP not in reachable:
+        warnings_.add('STOP_UNREACHABLE')
+    names = [s['name'].strip().casefold() for s in a['states']]
+    if len(set(names)) != len(names):
+        warnings_.add('DUPLICATE_STATE_NAME')
+    return sorted(errors), sorted(warnings_)
+
+
+def run(world, program, max_steps):
+    """Runs a validated automaton per PD-005. Returns a result dict."""
+    states = {s['id']: s for s in program['states']}
+    state = program['startStateId']
+    curr = deepcopy(world)
+    steps = 0
+    while True:
+        if state == STOP:
+            return {'status': 'haltedNormally', 'world': curr, 'steps': steps, 'stateId': STOP}
+        if steps == max_steps:
+            return {'status': 'stepLimitExceeded', 'world': curr, 'steps': steps, 'stateId': state}
+        sel = states[state]['selectedSensors']
+        values = {k: sense(curr, k) for k in sel}
+        matched = [t for t in program['transitions'] if t['from'] == state and matches(t, sel, values)]
+        if len(matched) != 1:
+            code = 'NO_MATCHING_TRANSITION' if not matched else 'AMBIGUOUS_TRANSITION'
+            return {'status': 'error', 'world': curr, 'steps': steps, 'stateId': state,
+                    'errorCode': code, 'errorStep': steps + 1}
+        chosen = matched[0]
+        status, nextw, err, index = actions_atomic(curr, chosen['actions'])
+        if status != 'success':
+            return {'status': 'error', 'world': curr, 'steps': steps, 'stateId': state, 'errorCode': err,
+                    'errorStep': steps + 1, 'errorActionIndex': index, 'transitionId': chosen['id']}
+        curr, state, steps = nextw, chosen['to'], steps + 1
+
+
+def check_criterion(result, c):
+    w = result['world']
+    p = w['panda']
+    typ = c['type']
+    if typ == 'haltedNormally':
+        return result['status'] == 'haltedNormally'
+    if typ == 'noBlossomsRemaining':
+        return not w['blossoms']
+    if typ == 'pandaAt':
+        return (p['x'], p['y']) == (c['x'], c['y'])
+    if typ == 'pandaFacing':
+        return p['direction'] == c['direction']
+    if typ == 'blossomAt':
+        return (c['x'], c['y']) in set(map(at, w['blossoms']))
+    if typ == 'bonsaiAt':
+        return (c['x'], c['y']) in set(map(at, w['bonsais']))
+    raise ValueError('unknown criterion ' + typ)
+
+
+def level_errors(lvl):
+    errors = []
+    tcs = lvl['testCases']
+    mains = [t for t in tcs if t['role'] == 'main']
+    if not mains:
+        errors.append('NO_MAIN_TEST_CASE')
+    if len(mains) > 1:
+        errors.append('MULTIPLE_MAIN_TEST_CASES')
+    if any(not t['required'] for t in mains):
+        errors.append('MAIN_TEST_CASE_NOT_REQUIRED')
+    if len({t['id'] for t in tcs}) != len(tcs):
+        errors.append('DUPLICATE_TEST_CASE_ID')
+    for t in tcs:
+        crit = t['successCriteria']['all']
+        if not any(c['type'] == 'haltedNormally' for c in crit):
+            errors.append('MISSING_HALTED_NORMALLY')
+        w = t['world']
+        if any('x' in c and not (0 <= c['x'] < w['width'] and 0 <= c['y'] < w['height']) for c in crit):
+            errors.append('CRITERION_OUT_OF_BOUNDS')
+        errors += world_errors(w)
+    return sorted(set(errors))
+
+
+# ------------------------------------------------------------------------- schemas
+
+def check_schemas():
+    store = {}
+    for f in sorted((ROOT / 'fixtures/schemas').glob('*.json')):
+        s = json.loads(f.read_text(encoding='utf-8'))
+        assert_true(s.get('$id') == SCHEMA_BASE + f.name, f'schema $id must be {SCHEMA_BASE + f.name}')
+        store[s['$id']] = s
+        refs = re.findall(r'"\$ref":\s*"([^"#]+)', f.read_text(encoding='utf-8'))
+        for r in refs:
+            assert_true((ROOT / 'fixtures/schemas' / r).is_file(), f'{f.name}: unresolvable $ref {r}')
+    try:
+        from jsonschema import Draft7Validator, RefResolver
+    except ImportError:
+        return store, None
+    warnings.simplefilter('ignore', DeprecationWarning)
+
+    def validate(name, instance, where):
+        s = store[SCHEMA_BASE + name]
+        v = Draft7Validator(s, resolver=RefResolver(s['$id'], s, store=store))
+        errs = [e.message for e in v.iter_errors(instance)]
+        assert_true(not errs, f'schema violation {where}: {errs[:3]}')
+    return store, validate
+
+
+# ---------------------------------------------------------------------------- main
 
 def main():
-    for d in DIRS:assert_true((ROOT/d).is_dir(),f'missing dir {d}')
-    assert_true((ROOT/'AGENTS.md').is_file(),'no AGENTS.md')
-    assert_true((ROOT/'BOOTSTRAP_AGENT_PROMPT.md').is_file(),'no bootstrap prompt')
-    adr=list((ROOT/'docs/decisions').glob('ADR-*.md'))
-    assert_true(len(adr)>=18,f'expect at least 18 ADRs, got {len(adr)}')
-    adr_index=(ROOT/'docs/decisions/README.md').read_text(encoding='utf-8')
-    for i in range(1,len(adr)+1):
-        assert_true(len(list((ROOT/'docs/decisions').glob(f'ADR-{i:03d}-*.md')))==1,f'ADR numbering must be contiguous: missing ADR {i:03d}')
-        assert_true(f'| {i:03d} |' in adr_index,f'ADR {i:03d} missing in docs/decisions/README.md')
-    assert_true(not (ROOT/'LICENSE').exists(),'project license must remain undecided')
-    images=read('assets-manifest.json')['assets']
+    for d in DIRS:
+        assert_true((ROOT / d).is_dir(), f'missing dir {d}')
+    for f in ('AGENTS.md', 'BOOTSTRAP_AGENT_PROMPT.md', 'docs/development/coding-guidelines.md',
+              'docs/development/glossary.md', 'docs/specification/diagnostics-and-run-status.md'):
+        assert_true((ROOT / f).is_file(), f'missing {f}')
+
+    adr = list((ROOT / 'docs/decisions').glob('ADR-*.md'))
+    assert_true(len(adr) >= 18, f'expect at least 18 ADRs, got {len(adr)}')
+    adr_index = (ROOT / 'docs/decisions/README.md').read_text(encoding='utf-8')
+    for i in range(1, len(adr) + 1):
+        assert_true(len(list((ROOT / 'docs/decisions').glob(f'ADR-{i:03d}-*.md'))) == 1,
+                    f'ADR numbering must be contiguous: missing ADR {i:03d}')
+        assert_true(f'| {i:03d} |' in adr_index, f'ADR {i:03d} missing in docs/decisions/README.md')
+    assert_true(not (ROOT / 'LICENSE').exists(), 'project license must remain undecided')
+
+    images = read('assets-manifest.json')['assets']
     for a in images:
-        p=ROOT/a['path'];assert_true(p.is_file(),f'missing asset {p}')
-        assert_true(sha256(p.read_bytes()).hexdigest()==a['sha256'],f'hash mismatch {p}')
-    for filename in (ROOT/'fixtures/schemas').glob('*.json'):json.loads(filename.read_text(encoding='utf-8'))
-    g=read('fixtures/golden/engine-cases.json');tested=0
+        p = ROOT / a['path']
+        assert_true(p.is_file(), f'missing asset {p}')
+        assert_true(sha256(p.read_bytes()).hexdigest() == a['sha256'], f'hash mismatch {p}')
+
+    store, validate = check_schemas()
+
+    # Engine golden cases (actions and sensors)
+    g = read('fixtures/golden/engine-cases.json')
     for c in g['cases']:
-        valid_world(c['initial']); expected=c['expected']; op=c['operation']
-        if op['type']=='readSensors':
-            for sensor,v in expected['values'].items():assert_true(sense(c['initial'],sensor)==v,f'sensor mismatch {c["id"]}/{sensor}')
+        valid_world(c['initial'], c['id'])
+        if validate:
+            validate('world-v1.schema.json', c['initial'], c['id'])
+        expected, op = c['expected'], c['operation']
+        if op['type'] == 'readSensors':
+            for sensor, v in expected['values'].items():
+                assert_true(sense(c['initial'], sensor) == v, f'sensor mismatch {c["id"]}/{sensor}')
         else:
-            status,res,error=actions_atomic(c['initial'],op['actions']);assert_true(status==expected['outcome'],f'outcome mismatch {c["id"]}')
-            assert_true(normalize(res)==normalize(expected['world']),f'world mismatch {c["id"]}')
-            if 'errorCode' in expected:assert_true(error==expected['errorCode'],f'error mismatch {c["id"]}')
-        tested+=1
-    seed=read('fixtures/levels/seed-levels.json')['levels'];refs=read('fixtures/levels/seed-reference-automata.json')['solutions'];index={(r['levelId'],r['revision']):r['automaton'] for r in refs}
-    assert_true(len(seed)==6,'expected six level seed designs')
-    total=0
+            status, res, error, _ = actions_atomic(c['initial'], op['actions'])
+            assert_true(status == expected['outcome'], f'outcome mismatch {c["id"]}')
+            assert_true(normalize(res) == normalize(expected['world']), f'world mismatch {c["id"]}')
+            if 'errorCode' in expected:
+                assert_true(error == expected['errorCode'], f'error mismatch {c["id"]}')
+
+    # Automaton golden cases (validation and runs)
+    ac = read('fixtures/golden/automaton-cases.json')
+    assert_true(ac['format'] == 'panda-garden-golden-automaton-cases', 'automaton cases format')
+    n_validation = n_runs = 0
+    for c in ac['cases']:
+        if validate:
+            validate('automaton-v1.schema.json', c['automaton'], c['id'])
+        errors, warns = validate_automaton(c['automaton'])
+        if c['category'] == 'validation':
+            assert_true(errors == sorted(c['expected']['errors']), f'{c["id"]}: errors {errors}')
+            assert_true(warns == sorted(c['expected']['warnings']), f'{c["id"]}: warnings {warns}')
+            n_validation += 1
+        else:
+            assert_true(not errors, f'{c["id"]}: run case needs a valid automaton, got {errors}')
+            valid_world(c['world'], c['id'])
+            res = run(c['world'], c['automaton'], c['maxSteps'])
+            exp = c['expected']
+            for key in ('status', 'steps', 'stateId', 'errorCode', 'errorStep', 'errorActionIndex'):
+                if key in exp:
+                    assert_true(res.get(key) == exp[key], f'{c["id"]}: {key} {res.get(key)!r} != {exp[key]!r}')
+            assert_true(normalize(res['world']) == normalize(exp['world']), f'{c["id"]}: world mismatch')
+            n_runs += 1
+
+    # Seed levels and reference automata (PD-003, PD-005, PD-008)
+    seed = read('fixtures/levels/seed-levels.json')['levels']
+    refs = read('fixtures/levels/seed-reference-automata.json')['solutions']
+    index = {(r['levelId'], r['revision']): r['automaton'] for r in refs}
+    assert_true(len(seed) >= 6, 'expected at least six seed levels')
+    assert_true(len({lvl['id'] for lvl in seed}) == len(seed), 'duplicate seed level id')
+    total = 0
+    multi_state = 0
+    used_sensors, used_actions, wraps = set(), set(), False
     for lvl in seed:
-        a=index[(lvl['id'],lvl['revision'])]
-        assert_true(sum(t['role']=='main' for t in lvl['testCases'])==1,'must have one main')
+        assert_true(ID_PATTERN.match(lvl['id']), f'bad level id {lvl["id"]}')
+        if validate:
+            validate('level-v1.schema.json', lvl, lvl['id'])
+        errs = level_errors(lvl)
+        assert_true(not errs, f'{lvl["id"]}: level errors {errs}')
+        a = index[(lvl['id'], lvl['revision'])]
+        if validate:
+            validate('automaton-v1.schema.json', a, lvl['id'] + ' reference')
+        errors, _ = validate_automaton(a)
+        assert_true(not errors, f'{lvl["id"]}: reference automaton invalid {errors}')
+        multi_state += len(a['states']) >= 2
+        for s in a['states']:
+            used_sensors.update(s['selectedSensors'])
+        for t in a['transitions']:
+            used_actions.update(t['actions'])
         for test in lvl['testCases']:
-            valid_world(test['world']);result=run_reference(test['world'],a,test['maxSteps'])
-            assert_true(all(check_criterion(result,c) for c in test['successCriteria']['all']),f'seed reference does not pass: {lvl["id"]}/{test["id"]}: {result}')
-            total+=1
-    print(f'OK: {len(adr)} ADRs, {len(images)} referenced graphics, {tested} golden cases, {len(seed)} seed levels, {total} seed-world reference checks')
+            res = run(test['world'], a, test['maxSteps'])
+            ok = all(check_criterion(res, c) for c in test['successCriteria']['all'])
+            assert_true(ok, f'seed reference does not pass: {lvl["id"]}/{test["id"]}: {res["status"]}')
+            wraps = wraps or crosses_edge(test['world'], a, test['maxSteps'])
+            total += 1
+    assert_true(multi_state >= 2, 'PD-008: at least two levels need a reference automaton with >= 2 states')
+    assert_true(used_sensors == set(SENSORS), f'PD-008: sensors unused {set(SENSORS) - used_sensors}')
+    assert_true(used_actions == set(ACTIONS), f'PD-008: actions unused {set(ACTIONS) - used_actions}')
+    assert_true(wraps, 'PD-008: at least one reference run must cross a torus edge')
+
+    print(f'OK: {len(adr)} ADRs, {len(images)} referenced graphics, {len(store)} schemas, '
+          f'{len(g["cases"])} engine golden cases, {n_validation} automaton validation cases, '
+          f'{n_runs} automaton run cases, {len(seed)} seed levels, {total} seed-world reference checks')
+    if validate:
+        print('OK: fixtures validated against JSON schemas (jsonschema, Draft-7 keyword subset)')
+    else:
+        print('SKIPPED: JSON-schema validation of fixtures (Python package "jsonschema" not installed); '
+              '$id/$ref consistency was checked')
     print('IMPORTANT: Only a Python fixture sanity-check. No TypeScript application or Android emulator tested.')
 
-if __name__=='__main__':
-    try:main()
-    except Exception as ex:
-        print(f'FAIL: {ex}',file=sys.stderr);sys.exit(1)
+
+def crosses_edge(world, program, max_steps):
+    """True if any move/push during the run wraps around the torus."""
+    states = {s['id']: s for s in program['states']}
+    state, curr, steps = program['startStateId'], deepcopy(world), 0
+    while state != STOP and steps < max_steps:
+        sel = states[state]['selectedSensors']
+        values = {k: sense(curr, k) for k in sel}
+        t = [t for t in program['transitions'] if t['from'] == state and matches(t, sel, values)][0]
+        for a in t['actions']:
+            before = at(curr['panda'])
+            action(curr, a)
+            dx, dy = VECTORS[curr['panda']['direction']]
+            if a == 'move' and (before[0] + dx, before[1] + dy) != at(curr['panda']):
+                return True
+        state, steps = t['to'], steps + 1
+    return False
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except Exception as ex:  # noqa: BLE001 - report any failure as preflight failure
+        print(f'FAIL: {ex}', file=sys.stderr)
+        sys.exit(1)

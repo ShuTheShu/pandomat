@@ -223,6 +223,211 @@
           }
         ]
       }
+    },
+    {
+      "levelId": "L07-durch-die-luecke",
+      "revision": 1,
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "Entlang",
+            "selectedSensors": [
+              "rockLeft"
+            ]
+          },
+          {
+            "id": "S1",
+            "name": "Hindurch",
+            "selectedSensors": [
+              "rockFront"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "S0",
+            "conditions": {
+              "rockLeft": true
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t2",
+            "from": "S0",
+            "to": "S1",
+            "conditions": {
+              "rockLeft": false
+            },
+            "actions": [
+              "turnLeft",
+              "move"
+            ]
+          },
+          {
+            "id": "t3",
+            "from": "S1",
+            "to": "S1",
+            "conditions": {
+              "rockFront": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t4",
+            "from": "S1",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true
+            },
+            "actions": []
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L08-bluete-zum-bonsai",
+      "revision": 1,
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "Blüte suchen",
+            "selectedSensors": [
+              "onBlossom"
+            ]
+          },
+          {
+            "id": "S1",
+            "name": "Bonsai suchen",
+            "selectedSensors": [
+              "bonsaiFront"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "S0",
+            "conditions": {
+              "onBlossom": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t2",
+            "from": "S0",
+            "to": "S1",
+            "conditions": {
+              "onBlossom": true
+            },
+            "actions": [
+              "pickBlossom"
+            ]
+          },
+          {
+            "id": "t3",
+            "from": "S1",
+            "to": "S1",
+            "conditions": {
+              "bonsaiFront": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t4",
+            "from": "S1",
+            "to": "STOP",
+            "conditions": {
+              "bonsaiFront": true
+            },
+            "actions": [
+              "placeBlossom"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L09-spiegelbild",
+      "revision": 1,
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "Entlang",
+            "selectedSensors": [
+              "rockRight"
+            ]
+          },
+          {
+            "id": "S1",
+            "name": "Hindurch",
+            "selectedSensors": [
+              "rockFront"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "S0",
+            "conditions": {
+              "rockRight": true
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t2",
+            "from": "S0",
+            "to": "S1",
+            "conditions": {
+              "rockRight": false
+            },
+            "actions": [
+              "turnRight",
+              "move"
+            ]
+          },
+          {
+            "id": "t3",
+            "from": "S1",
+            "to": "S1",
+            "conditions": {
+              "rockFront": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t4",
+            "from": "S1",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true
+            },
+            "actions": []
+          }
+        ]
+      }
     }
   ]
 }

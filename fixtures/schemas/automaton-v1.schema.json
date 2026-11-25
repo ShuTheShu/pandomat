@@ -1,6 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.invalid/panda-garden/schemas/automaton-v1.json",
+  "$id": "https://panda-garden.invalid/schemas/automaton-v1.schema.json",
+  "title": "Panda Garden Mealy automaton v1 (stop state is the reserved id STOP)",
   "type": "object",
   "required": [
     "startStateId",
@@ -9,12 +10,12 @@
   ],
   "properties": {
     "startStateId": {
-      "type": "string",
-      "minLength": 1
+      "$ref": "common-v1.schema.json#/$defs/stateId"
     },
     "states": {
       "type": "array",
       "minItems": 1,
+      "maxItems": 50,
       "items": {
         "type": "object",
         "required": [
@@ -24,23 +25,19 @@
         ],
         "properties": {
           "id": {
-            "type": "string",
-            "minLength": 1
+            "$ref": "common-v1.schema.json#/$defs/stateId"
           },
           "name": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
           },
           "selectedSensors": {
             "type": "array",
             "uniqueItems": true,
+            "maxItems": 5,
             "items": {
-              "enum": [
-                "rockFront",
-                "rockLeft",
-                "rockRight",
-                "bonsaiFront",
-                "onBlossom"
-              ]
+              "$ref": "common-v1.schema.json#/$defs/sensor"
             }
           }
         },
@@ -49,6 +46,7 @@
     },
     "transitions": {
       "type": "array",
+      "maxItems": 1600,
       "items": {
         "type": "object",
         "required": [
@@ -60,16 +58,20 @@
         ],
         "properties": {
           "id": {
-            "type": "string"
+            "$ref": "common-v1.schema.json#/$defs/id"
           },
           "from": {
-            "type": "string"
+            "$ref": "common-v1.schema.json#/$defs/stateId"
           },
           "to": {
-            "type": "string"
+            "$ref": "common-v1.schema.json#/$defs/id"
           },
           "conditions": {
             "type": "object",
+            "maxProperties": 5,
+            "propertyNames": {
+              "$ref": "common-v1.schema.json#/$defs/sensor"
+            },
             "additionalProperties": {
               "enum": [
                 true,
@@ -80,14 +82,9 @@
           },
           "actions": {
             "type": "array",
+            "maxItems": 20,
             "items": {
-              "enum": [
-                "move",
-                "turnLeft",
-                "turnRight",
-                "pickBlossom",
-                "placeBlossom"
-              ]
+              "$ref": "common-v1.schema.json#/$defs/action"
             }
           }
         },

@@ -1,9 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://panda-garden.invalid/schemas/backup-v1.schema.json",
+  "title": "Panda Garden local backup v1 (projects, custom levels, progress)",
   "type": "object",
   "required": [
     "format",
     "schemaVersion",
+    "createdAt",
     "projects",
     "customLevels",
     "progress"
@@ -15,20 +18,30 @@
     "schemaVersion": {
       "const": 1
     },
+    "createdAt": {
+      "$ref": "common-v1.schema.json#/$defs/timestamp"
+    },
+    "appVersion": {
+      "type": "string",
+      "maxLength": 40
+    },
     "projects": {
       "type": "array",
+      "maxItems": 1000,
       "items": {
         "$ref": "project-v1.schema.json"
       }
     },
     "customLevels": {
       "type": "array",
+      "maxItems": 1000,
       "items": {
         "$ref": "level-v1.schema.json"
       }
     },
     "progress": {
       "type": "array",
+      "maxItems": 10000,
       "items": {
         "type": "object",
         "required": [
@@ -38,7 +51,7 @@
         ],
         "properties": {
           "levelId": {
-            "type": "string"
+            "$ref": "common-v1.schema.json#/$defs/id"
           },
           "levelRevision": {
             "type": "integer",
@@ -50,9 +63,15 @@
               "inProgress",
               "completed"
             ]
+          },
+          "updatedAt": {
+            "$ref": "common-v1.schema.json#/$defs/timestamp"
+          },
+          "completedAt": {
+            "$ref": "common-v1.schema.json#/$defs/timestamp"
           }
         },
-        "additionalProperties": true
+        "additionalProperties": false
       }
     }
   },

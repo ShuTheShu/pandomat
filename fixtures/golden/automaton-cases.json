@@ -1,0 +1,2207 @@
+{
+  "format": "panda-garden-golden-automaton-cases",
+  "schemaVersion": 1,
+  "note": "Normative automaton validation and run cases (diagnostics-and-run-status.md, PD-005, PD-006). Error and warning codes are compared as sorted sets. Not yet executed by the TypeScript engine.",
+  "cases": [
+    {
+      "id": "VAL-ZERO-SENSORS-SINGLE",
+      "category": "validation",
+      "description": "0 Sensoren, genau eine bedingungslose Regel ist gültig",
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "S0",
+            "selectedSensors": []
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {},
+            "actions": []
+          }
+        ]
+      },
+      "expected": {
+        "errors": [],
+        "warnings": []
+      }
+    },
+    {
+      "id": "VAL-ZERO-SENSORS-OVERLAP",
+      "category": "validation",
+      "description": "0 Sensoren, zwei bedingungslose Regeln überlappen",
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "S0",
+            "selectedSensors": []
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {},
+            "actions": []
+          },
+          {
+            "id": "t2",
+            "from": "S0",
+            "to": "S0",
+            "conditions": {},
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "errors": [
+          "OVERLAPPING_TRANSITIONS"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "id": "VAL-ONE-SENSOR-COMPLETE",
+      "category": "validation",
+      "description": "1 Sensor, zwei Regeln decken beide Belegungen ab",
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "S0",
+            "selectedSensors": [
+              "rockFront"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true
+            },
+            "actions": []
+          },
+          {
+            "id": "t2",
+            "from": "S0",
+            "to": "S0",
+            "conditions": {
+              "rockFront": false
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "errors": [],
+        "warnings": []
+      }
+    },
+    {
+      "id": "VAL-ANY-OVERLAP",
+      "category": "validation",
+      "description": "any überlappt mit spezifischer Regel",
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "S0",
+            "selectedSensors": [
+              "rockFront",
+              "onBlossom"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "onBlossom": "any"
+            },
+            "actions": []
+          },
+          {
+            "id": "t2",
+            "from": "S0",
+            "to": "S0",
+            "conditions": {
+              "rockFront": true,
+              "onBlossom": false
+            },
+            "actions": [
+              "turnLeft"
+            ]
+          },
+          {
+            "id": "t3",
+            "from": "S0",
+            "to": "S0",
+            "conditions": {
+              "rockFront": false,
+              "onBlossom": "any"
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "errors": [
+          "OVERLAPPING_TRANSITIONS"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "id": "VAL-ANY-PARTITION",
+      "category": "validation",
+      "description": "any-Regel und zwei spezifische Regeln partitionieren alle Belegungen",
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "S0",
+            "selectedSensors": [
+              "rockFront",
+              "onBlossom"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "onBlossom": "any"
+            },
+            "actions": []
+          },
+          {
+            "id": "t2",
+            "from": "S0",
+            "to": "S0",
+            "conditions": {
+              "rockFront": false,
+              "onBlossom": true
+            },
+            "actions": [
+              "pickBlossom"
+            ]
+          },
+          {
+            "id": "t3",
+            "from": "S0",
+            "to": "S0",
+            "conditions": {
+              "rockFront": false,
+              "onBlossom": false
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "errors": [],
+        "warnings": []
+      }
+    },
+    {
+      "id": "VAL-FIVE-SENSORS-32",
+      "category": "validation",
+      "description": "5 Sensoren, 32 vollständig spezifische Regeln sind gültig und vollständig",
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "Alle",
+            "selectedSensors": [
+              "rockFront",
+              "rockLeft",
+              "rockRight",
+              "bonsaiFront",
+              "onBlossom"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t00",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "rockLeft": true,
+              "rockRight": true,
+              "bonsaiFront": true,
+              "onBlossom": true
+            },
+            "actions": []
+          },
+          {
+            "id": "t01",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "rockLeft": true,
+              "rockRight": true,
+              "bonsaiFront": true,
+              "onBlossom": false
+            },
+            "actions": []
+          },
+          {
+            "id": "t02",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "rockLeft": true,
+              "rockRight": true,
+              "bonsaiFront": false,
+              "onBlossom": true
+            },
+            "actions": []
+          },
+          {
+            "id": "t03",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "rockLeft": true,
+              "rockRight": true,
+              "bonsaiFront": false,
+              "onBlossom": false
+            },
+            "actions": []
+          },
+          {
+            "id": "t04",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "rockLeft": true,
+              "rockRight": false,
+              "bonsaiFront": true,
+              "onBlossom": true
+            },
+            "actions": []
+          },
+          {
+            "id": "t05",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "rockLeft": true,
+              "rockRight": false,
+              "bonsaiFront": true,
+              "onBlossom": false
+            },
+            "actions": []
+          },
+          {
+            "id": "t06",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "rockLeft": true,
+              "rockRight": false,
+              "bonsaiFront": false,
+              "onBlossom": true
+            },
+            "actions": []
+          },
+          {
+            "id": "t07",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "rockLeft": true,
+              "rockRight": false,
+              "bonsaiFront": false,
+              "onBlossom": false
+            },
+            "actions": []
+          },
+          {
+            "id": "t08",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "rockLeft": false,
+              "rockRight": true,
+              "bonsaiFront": true,
+              "onBlossom": true
+            },
+            "actions": []
+          },
+          {
+            "id": "t09",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "rockLeft": false,
+              "rockRight": true,
+              "bonsaiFront": true,
+              "onBlossom": false
+            },
+            "actions": []
+          },
+          {
+            "id": "t10",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "rockLeft": false,
+              "rockRight": true,
+              "bonsaiFront": false,
+              "onBlossom": true
+            },
+            "actions": []
+          },
+          {
+            "id": "t11",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "rockLeft": false,
+              "rockRight": true,
+              "bonsaiFront": false,
+              "onBlossom": false
+            },
+            "actions": []
+          },
+          {
+            "id": "t12",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "rockLeft": false,
+              "rockRight": false,
+              "bonsaiFront": true,
+              "onBlossom": true
+            },
+            "actions": []
+          },
+          {
+            "id": "t13",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "rockLeft": false,
+              "rockRight": false,
+              "bonsaiFront": true,
+              "onBlossom": false
+            },
+            "actions": []
+          },
+          {
+            "id": "t14",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "rockLeft": false,
+              "rockRight": false,
+              "bonsaiFront": false,
+              "onBlossom": true
+            },
+            "actions": []
+          },
+          {
+            "id": "t15",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "rockLeft": false,
+              "rockRight": false,
+              "bonsaiFront": false,
+              "onBlossom": false
+            },
+            "actions": []
+          },
+          {
+            "id": "t16",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": false,
+              "rockLeft": true,
+              "rockRight": true,
+              "bonsaiFront": true,
+              "onBlossom": true
+            },
+            "actions": []
+          },
+          {
+            "id": "t17",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": false,
+              "rockLeft": true,
+              "rockRight": true,
+              "bonsaiFront": true,
+              "onBlossom": false
+            },
+            "actions": []
+          },
+          {
+            "id": "t18",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": false,
+              "rockLeft": true,
+              "rockRight": true,
+              "bonsaiFront": false,
+              "onBlossom": true
+            },
+            "actions": []
+          },
+          {
+            "id": "t19",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": false,
+              "rockLeft": true,
+              "rockRight": true,
+              "bonsaiFront": false,
+              "onBlossom": false
+            },
+            "actions": []
+          },
+          {
+            "id": "t20",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": false,
+              "rockLeft": true,
+              "rockRight": false,
+              "bonsaiFront": true,
+              "onBlossom": true
+            },
+            "actions": []
+          },
+          {
+            "id": "t21",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": false,
+              "rockLeft": true,
+              "rockRight": false,
+              "bonsaiFront": true,
+              "onBlossom": false
+            },
+            "actions": []
+          },
+          {
+            "id": "t22",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": false,
+              "rockLeft": true,
+              "rockRight": false,
+              "bonsaiFront": false,
+              "onBlossom": true
+            },
+            "actions": []
+          },
+          {
+            "id": "t23",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": false,
+              "rockLeft": true,
+              "rockRight": false,
+              "bonsaiFront": false,
+              "onBlossom": false
+            },
+            "actions": []
+          },
+          {
+            "id": "t24",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": false,
+              "rockLeft": false,
+              "rockRight": true,
+              "bonsaiFront": true,
+              "onBlossom": true
+            },
+            "actions": []
+          },
+          {
+            "id": "t25",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": false,
+              "rockLeft": false,
+              "rockRight": true,
+              "bonsaiFront": true,
+              "onBlossom": false
+            },
+            "actions": []
+          },
+          {
+            "id": "t26",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": false,
+              "rockLeft": false,
+              "rockRight": true,
+              "bonsaiFront": false,
+              "onBlossom": true
+            },
+            "actions": []
+          },
+          {
+            "id": "t27",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": false,
+              "rockLeft": false,
+              "rockRight": true,
+              "bonsaiFront": false,
+              "onBlossom": false
+            },
+            "actions": []
+          },
+          {
+            "id": "t28",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": false,
+              "rockLeft": false,
+              "rockRight": false,
+              "bonsaiFront": true,
+              "onBlossom": true
+            },
+            "actions": []
+          },
+          {
+            "id": "t29",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": false,
+              "rockLeft": false,
+              "rockRight": false,
+              "bonsaiFront": true,
+              "onBlossom": false
+            },
+            "actions": []
+          },
+          {
+            "id": "t30",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": false,
+              "rockLeft": false,
+              "rockRight": false,
+              "bonsaiFront": false,
+              "onBlossom": true
+            },
+            "actions": []
+          },
+          {
+            "id": "t31",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": false,
+              "rockLeft": false,
+              "rockRight": false,
+              "bonsaiFront": false,
+              "onBlossom": false
+            },
+            "actions": []
+          }
+        ]
+      },
+      "expected": {
+        "errors": [],
+        "warnings": []
+      }
+    },
+    {
+      "id": "VAL-FIVE-SENSORS-31",
+      "category": "validation",
+      "description": "5 Sensoren, eine von 32 Belegungen fehlt",
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "Alle",
+            "selectedSensors": [
+              "rockFront",
+              "rockLeft",
+              "rockRight",
+              "bonsaiFront",
+              "onBlossom"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t00",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "rockLeft": true,
+              "rockRight": true,
+              "bonsaiFront": true,
+              "onBlossom": true
+            },
+            "actions": []
+          },
+          {
+            "id": "t01",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "rockLeft": true,
+              "rockRight": true,
+              "bonsaiFront": true,
+              "onBlossom": false
+            },
+            "actions": []
+          },
+          {
+            "id": "t02",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "rockLeft": true,
+              "rockRight": true,
+              "bonsaiFront": false,
+              "onBlossom": true
+            },
+            "actions": []
+          },
+          {
+            "id": "t03",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "rockLeft": true,
+              "rockRight": true,
+              "bonsaiFront": false,
+              "onBlossom": false
+            },
+            "actions": []
+          },
+          {
+            "id": "t04",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "rockLeft": true,
+              "rockRight": false,
+              "bonsaiFront": true,
+              "onBlossom": true
+            },
+            "actions": []
+          },
+          {
+            "id": "t05",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "rockLeft": true,
+              "rockRight": false,
+              "bonsaiFront": true,
+              "onBlossom": false
+            },
+            "actions": []
+          },
+          {
+            "id": "t06",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "rockLeft": true,
+              "rockRight": false,
+              "bonsaiFront": false,
+              "onBlossom": true
+            },
+            "actions": []
+          },
+          {
+            "id": "t07",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "rockLeft": true,
+              "rockRight": false,
+              "bonsaiFront": false,
+              "onBlossom": false
+            },
+            "actions": []
+          },
+          {
+            "id": "t08",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "rockLeft": false,
+              "rockRight": true,
+              "bonsaiFront": true,
+              "onBlossom": true
+            },
+            "actions": []
+          },
+          {
+            "id": "t09",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "rockLeft": false,
+              "rockRight": true,
+              "bonsaiFront": true,
+              "onBlossom": false
+            },
+            "actions": []
+          },
+          {
+            "id": "t10",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "rockLeft": false,
+              "rockRight": true,
+              "bonsaiFront": false,
+              "onBlossom": true
+            },
+            "actions": []
+          },
+          {
+            "id": "t11",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "rockLeft": false,
+              "rockRight": true,
+              "bonsaiFront": false,
+              "onBlossom": false
+            },
+            "actions": []
+          },
+          {
+            "id": "t12",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "rockLeft": false,
+              "rockRight": false,
+              "bonsaiFront": true,
+              "onBlossom": true
+            },
+            "actions": []
+          },
+          {
+            "id": "t13",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "rockLeft": false,
+              "rockRight": false,
+              "bonsaiFront": true,
+              "onBlossom": false
+            },
+            "actions": []
+          },
+          {
+            "id": "t14",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "rockLeft": false,
+              "rockRight": false,
+              "bonsaiFront": false,
+              "onBlossom": true
+            },
+            "actions": []
+          },
+          {
+            "id": "t15",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "rockLeft": false,
+              "rockRight": false,
+              "bonsaiFront": false,
+              "onBlossom": false
+            },
+            "actions": []
+          },
+          {
+            "id": "t16",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": false,
+              "rockLeft": true,
+              "rockRight": true,
+              "bonsaiFront": true,
+              "onBlossom": true
+            },
+            "actions": []
+          },
+          {
+            "id": "t17",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": false,
+              "rockLeft": true,
+              "rockRight": true,
+              "bonsaiFront": true,
+              "onBlossom": false
+            },
+            "actions": []
+          },
+          {
+            "id": "t18",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": false,
+              "rockLeft": true,
+              "rockRight": true,
+              "bonsaiFront": false,
+              "onBlossom": true
+            },
+            "actions": []
+          },
+          {
+            "id": "t19",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": false,
+              "rockLeft": true,
+              "rockRight": true,
+              "bonsaiFront": false,
+              "onBlossom": false
+            },
+            "actions": []
+          },
+          {
+            "id": "t20",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": false,
+              "rockLeft": true,
+              "rockRight": false,
+              "bonsaiFront": true,
+              "onBlossom": true
+            },
+            "actions": []
+          },
+          {
+            "id": "t21",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": false,
+              "rockLeft": true,
+              "rockRight": false,
+              "bonsaiFront": true,
+              "onBlossom": false
+            },
+            "actions": []
+          },
+          {
+            "id": "t22",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": false,
+              "rockLeft": true,
+              "rockRight": false,
+              "bonsaiFront": false,
+              "onBlossom": true
+            },
+            "actions": []
+          },
+          {
+            "id": "t23",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": false,
+              "rockLeft": true,
+              "rockRight": false,
+              "bonsaiFront": false,
+              "onBlossom": false
+            },
+            "actions": []
+          },
+          {
+            "id": "t24",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": false,
+              "rockLeft": false,
+              "rockRight": true,
+              "bonsaiFront": true,
+              "onBlossom": true
+            },
+            "actions": []
+          },
+          {
+            "id": "t25",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": false,
+              "rockLeft": false,
+              "rockRight": true,
+              "bonsaiFront": true,
+              "onBlossom": false
+            },
+            "actions": []
+          },
+          {
+            "id": "t26",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": false,
+              "rockLeft": false,
+              "rockRight": true,
+              "bonsaiFront": false,
+              "onBlossom": true
+            },
+            "actions": []
+          },
+          {
+            "id": "t27",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": false,
+              "rockLeft": false,
+              "rockRight": true,
+              "bonsaiFront": false,
+              "onBlossom": false
+            },
+            "actions": []
+          },
+          {
+            "id": "t28",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": false,
+              "rockLeft": false,
+              "rockRight": false,
+              "bonsaiFront": true,
+              "onBlossom": true
+            },
+            "actions": []
+          },
+          {
+            "id": "t29",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": false,
+              "rockLeft": false,
+              "rockRight": false,
+              "bonsaiFront": true,
+              "onBlossom": false
+            },
+            "actions": []
+          },
+          {
+            "id": "t30",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": false,
+              "rockLeft": false,
+              "rockRight": false,
+              "bonsaiFront": false,
+              "onBlossom": true
+            },
+            "actions": []
+          }
+        ]
+      },
+      "expected": {
+        "errors": [],
+        "warnings": [
+          "INCOMPLETE_COVERAGE"
+        ]
+      }
+    },
+    {
+      "id": "VAL-INCOMPLETE-COVERAGE",
+      "category": "validation",
+      "description": "fehlende Regel ist nur eine Warnung",
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "S0",
+            "selectedSensors": [
+              "rockFront"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true
+            },
+            "actions": []
+          }
+        ]
+      },
+      "expected": {
+        "errors": [],
+        "warnings": [
+          "INCOMPLETE_COVERAGE"
+        ]
+      }
+    },
+    {
+      "id": "VAL-CONDITION-ON-UNSELECTED",
+      "category": "validation",
+      "description": "Bedingung auf nicht ausgewähltem Sensor",
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "S0",
+            "selectedSensors": [
+              "rockFront"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "onBlossom": true
+            },
+            "actions": []
+          },
+          {
+            "id": "t2",
+            "from": "S0",
+            "to": "S0",
+            "conditions": {
+              "rockFront": false
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "errors": [
+          "CONDITION_ON_UNSELECTED_SENSOR"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "id": "VAL-CONDITION-MISSING-SENSOR",
+      "category": "validation",
+      "description": "ausgewählter Sensor fehlt in der Bedingung",
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "S0",
+            "selectedSensors": [
+              "rockFront",
+              "onBlossom"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true
+            },
+            "actions": []
+          },
+          {
+            "id": "t2",
+            "from": "S0",
+            "to": "S0",
+            "conditions": {
+              "rockFront": false,
+              "onBlossom": "any"
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "errors": [
+          "CONDITION_MISSING_SENSOR"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "id": "VAL-UNKNOWN-TARGET",
+      "category": "validation",
+      "description": "Ziel ist weder Zustand noch STOP; Phase 2 entfällt",
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "S0",
+            "selectedSensors": []
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "S9",
+            "conditions": {},
+            "actions": []
+          }
+        ]
+      },
+      "expected": {
+        "errors": [
+          "TRANSITION_TO_UNKNOWN"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "id": "VAL-UNKNOWN-SOURCE",
+      "category": "validation",
+      "description": "Quelle ist kein Zustand",
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "S0",
+            "selectedSensors": []
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {},
+            "actions": []
+          },
+          {
+            "id": "t2",
+            "from": "S7",
+            "to": "S0",
+            "conditions": {},
+            "actions": []
+          }
+        ]
+      },
+      "expected": {
+        "errors": [
+          "TRANSITION_FROM_UNKNOWN"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "id": "VAL-START-UNKNOWN",
+      "category": "validation",
+      "description": "Startzustand existiert nicht",
+      "automaton": {
+        "startStateId": "S5",
+        "states": [
+          {
+            "id": "S0",
+            "name": "S0",
+            "selectedSensors": []
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {},
+            "actions": []
+          }
+        ]
+      },
+      "expected": {
+        "errors": [
+          "START_STATE_UNKNOWN"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "id": "VAL-DUPLICATE-STATE-ID",
+      "category": "validation",
+      "description": "Zustands-ID doppelt",
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "S0",
+            "selectedSensors": []
+          },
+          {
+            "id": "S0",
+            "name": "Zweiter",
+            "selectedSensors": []
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {},
+            "actions": []
+          }
+        ]
+      },
+      "expected": {
+        "errors": [
+          "DUPLICATE_STATE_ID"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "id": "VAL-DUPLICATE-TRANSITION-ID",
+      "category": "validation",
+      "description": "Transitions-ID doppelt",
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "S0",
+            "selectedSensors": [
+              "rockFront"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true
+            },
+            "actions": []
+          },
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "S0",
+            "conditions": {
+              "rockFront": false
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "errors": [
+          "DUPLICATE_TRANSITION_ID"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "id": "VAL-UNREACHABLE-STATE",
+      "category": "validation",
+      "description": "Zustand S1 ist vom Start aus nicht erreichbar",
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "S0",
+            "selectedSensors": []
+          },
+          {
+            "id": "S1",
+            "name": "S1",
+            "selectedSensors": []
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {},
+            "actions": []
+          },
+          {
+            "id": "t2",
+            "from": "S1",
+            "to": "S1",
+            "conditions": {},
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "errors": [],
+        "warnings": [
+          "UNREACHABLE_STATE"
+        ]
+      }
+    },
+    {
+      "id": "VAL-STOP-UNREACHABLE",
+      "category": "validation",
+      "description": "Programm kann nie normal enden",
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "S0",
+            "selectedSensors": []
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "S0",
+            "conditions": {},
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "errors": [],
+        "warnings": [
+          "STOP_UNREACHABLE"
+        ]
+      }
+    },
+    {
+      "id": "VAL-DUPLICATE-STATE-NAME",
+      "category": "validation",
+      "description": "zwei Zustände mit gleichem Namen (Groß-/Kleinschreibung egal)",
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "Laufen",
+            "selectedSensors": []
+          },
+          {
+            "id": "S1",
+            "name": " laufen ",
+            "selectedSensors": []
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "S1",
+            "conditions": {},
+            "actions": []
+          },
+          {
+            "id": "t2",
+            "from": "S1",
+            "to": "STOP",
+            "conditions": {},
+            "actions": []
+          }
+        ]
+      },
+      "expected": {
+        "errors": [],
+        "warnings": [
+          "DUPLICATE_STATE_NAME"
+        ]
+      }
+    },
+    {
+      "id": "RUN-HALT-WITH-ACTIONS",
+      "category": "run",
+      "description": "Aktionen der Transition nach STOP werden ausgeführt; zählt als ein Schritt",
+      "world": {
+        "width": 4,
+        "height": 3,
+        "topology": "torus",
+        "panda": {
+          "x": 1,
+          "y": 1,
+          "direction": "east"
+        },
+        "rocks": [],
+        "bonsais": [],
+        "blossoms": []
+      },
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "S0",
+            "selectedSensors": []
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {},
+            "actions": [
+              "placeBlossom",
+              "move"
+            ]
+          }
+        ]
+      },
+      "maxSteps": 10,
+      "expected": {
+        "status": "haltedNormally",
+        "steps": 1,
+        "stateId": "STOP",
+        "world": {
+          "width": 4,
+          "height": 3,
+          "topology": "torus",
+          "panda": {
+            "x": 2,
+            "y": 1,
+            "direction": "east"
+          },
+          "rocks": [],
+          "bonsais": [],
+          "blossoms": [
+            {
+              "x": 1,
+              "y": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "RUN-NO-MATCHING-TRANSITION",
+      "category": "run",
+      "description": "fehlende Regel stoppt mit Fehler; Welt bleibt beim letzten Schritt",
+      "world": {
+        "width": 4,
+        "height": 3,
+        "topology": "torus",
+        "panda": {
+          "x": 0,
+          "y": 1,
+          "direction": "east"
+        },
+        "rocks": [
+          {
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "bonsais": [],
+        "blossoms": []
+      },
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "S0",
+            "selectedSensors": [
+              "rockFront"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "S0",
+            "conditions": {
+              "rockFront": false
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      },
+      "maxSteps": 10,
+      "expected": {
+        "status": "error",
+        "steps": 1,
+        "stateId": "S0",
+        "errorCode": "NO_MATCHING_TRANSITION",
+        "errorStep": 2,
+        "world": {
+          "width": 4,
+          "height": 3,
+          "topology": "torus",
+          "panda": {
+            "x": 1,
+            "y": 1,
+            "direction": "east"
+          },
+          "rocks": [
+            {
+              "x": 2,
+              "y": 1
+            }
+          ],
+          "bonsais": [],
+          "blossoms": []
+        }
+      }
+    },
+    {
+      "id": "RUN-STEP-LIMIT",
+      "category": "run",
+      "description": "Endlosschleife endet nach maxSteps ohne Erfolg",
+      "world": {
+        "width": 3,
+        "height": 3,
+        "topology": "torus",
+        "panda": {
+          "x": 1,
+          "y": 1,
+          "direction": "north"
+        },
+        "rocks": [],
+        "bonsais": [],
+        "blossoms": []
+      },
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "S0",
+            "selectedSensors": []
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "S0",
+            "conditions": {},
+            "actions": [
+              "turnLeft"
+            ]
+          }
+        ]
+      },
+      "maxSteps": 5,
+      "expected": {
+        "status": "stepLimitExceeded",
+        "steps": 5,
+        "stateId": "S0",
+        "world": {
+          "width": 3,
+          "height": 3,
+          "topology": "torus",
+          "panda": {
+            "x": 1,
+            "y": 1,
+            "direction": "west"
+          },
+          "rocks": [],
+          "bonsais": [],
+          "blossoms": []
+        }
+      }
+    },
+    {
+      "id": "RUN-HALT-EXACTLY-AT-LIMIT",
+      "category": "run",
+      "description": "Stop genau im Schritt maxSteps ist ein normales Ende",
+      "world": {
+        "width": 4,
+        "height": 3,
+        "topology": "torus",
+        "panda": {
+          "x": 0,
+          "y": 0,
+          "direction": "east"
+        },
+        "rocks": [],
+        "bonsais": [],
+        "blossoms": []
+      },
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "S0",
+            "selectedSensors": []
+          },
+          {
+            "id": "S1",
+            "name": "S1",
+            "selectedSensors": []
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "S1",
+            "conditions": {},
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t2",
+            "from": "S1",
+            "to": "STOP",
+            "conditions": {},
+            "actions": []
+          }
+        ]
+      },
+      "maxSteps": 2,
+      "expected": {
+        "status": "haltedNormally",
+        "steps": 2,
+        "stateId": "STOP",
+        "world": {
+          "width": 4,
+          "height": 3,
+          "topology": "torus",
+          "panda": {
+            "x": 1,
+            "y": 0,
+            "direction": "east"
+          },
+          "rocks": [],
+          "bonsais": [],
+          "blossoms": []
+        }
+      }
+    },
+    {
+      "id": "RUN-LIMIT-ONE-SHORT",
+      "category": "run",
+      "description": "gleiches Programm mit maxSteps 1 überschreitet das Limit",
+      "world": {
+        "width": 4,
+        "height": 3,
+        "topology": "torus",
+        "panda": {
+          "x": 0,
+          "y": 0,
+          "direction": "east"
+        },
+        "rocks": [],
+        "bonsais": [],
+        "blossoms": []
+      },
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "S0",
+            "selectedSensors": []
+          },
+          {
+            "id": "S1",
+            "name": "S1",
+            "selectedSensors": []
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "S1",
+            "conditions": {},
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t2",
+            "from": "S1",
+            "to": "STOP",
+            "conditions": {},
+            "actions": []
+          }
+        ]
+      },
+      "maxSteps": 1,
+      "expected": {
+        "status": "stepLimitExceeded",
+        "steps": 1,
+        "stateId": "S1",
+        "world": {
+          "width": 4,
+          "height": 3,
+          "topology": "torus",
+          "panda": {
+            "x": 1,
+            "y": 0,
+            "direction": "east"
+          },
+          "rocks": [],
+          "bonsais": [],
+          "blossoms": []
+        }
+      }
+    },
+    {
+      "id": "RUN-ACTION-ERROR-ROLLBACK",
+      "category": "run",
+      "description": "dritte Aktion schlägt fehl: ganzer Schritt verworfen",
+      "world": {
+        "width": 5,
+        "height": 3,
+        "topology": "torus",
+        "panda": {
+          "x": 0,
+          "y": 1,
+          "direction": "east"
+        },
+        "rocks": [],
+        "bonsais": [],
+        "blossoms": []
+      },
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "S0",
+            "selectedSensors": []
+          },
+          {
+            "id": "S1",
+            "name": "S1",
+            "selectedSensors": []
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "S1",
+            "conditions": {},
+            "actions": [
+              "move",
+              "move",
+              "pickBlossom"
+            ]
+          },
+          {
+            "id": "t2",
+            "from": "S1",
+            "to": "STOP",
+            "conditions": {},
+            "actions": []
+          }
+        ]
+      },
+      "maxSteps": 10,
+      "expected": {
+        "status": "error",
+        "steps": 0,
+        "stateId": "S0",
+        "errorCode": "NO_BLOSSOM_HERE",
+        "errorStep": 1,
+        "errorActionIndex": 2,
+        "world": {
+          "width": 5,
+          "height": 3,
+          "topology": "torus",
+          "panda": {
+            "x": 0,
+            "y": 1,
+            "direction": "east"
+          },
+          "rocks": [],
+          "bonsais": [],
+          "blossoms": []
+        }
+      }
+    },
+    {
+      "id": "RUN-NO-RESENSE",
+      "category": "run",
+      "description": "Sensoren werden nicht zwischen Aktionen neu gelesen",
+      "world": {
+        "width": 5,
+        "height": 3,
+        "topology": "torus",
+        "panda": {
+          "x": 0,
+          "y": 1,
+          "direction": "east"
+        },
+        "rocks": [
+          {
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "bonsais": [],
+        "blossoms": []
+      },
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "S0",
+            "selectedSensors": [
+              "rockFront"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": false
+            },
+            "actions": [
+              "move",
+              "move"
+            ]
+          },
+          {
+            "id": "t2",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true
+            },
+            "actions": []
+          }
+        ]
+      },
+      "maxSteps": 10,
+      "expected": {
+        "status": "error",
+        "steps": 0,
+        "stateId": "S0",
+        "errorCode": "BLOCKED_BY_ROCK",
+        "errorStep": 1,
+        "errorActionIndex": 1,
+        "world": {
+          "width": 5,
+          "height": 3,
+          "topology": "torus",
+          "panda": {
+            "x": 0,
+            "y": 1,
+            "direction": "east"
+          },
+          "rocks": [
+            {
+              "x": 2,
+              "y": 1
+            }
+          ],
+          "bonsais": [],
+          "blossoms": []
+        }
+      }
+    },
+    {
+      "id": "RUN-EMPTY-ACTIONS-COUNT",
+      "category": "run",
+      "description": "Transition ohne Aktionen zählt als Schritt",
+      "world": {
+        "width": 3,
+        "height": 3,
+        "topology": "torus",
+        "panda": {
+          "x": 0,
+          "y": 0,
+          "direction": "south"
+        },
+        "rocks": [],
+        "bonsais": [],
+        "blossoms": []
+      },
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "S0",
+            "selectedSensors": []
+          },
+          {
+            "id": "S1",
+            "name": "S1",
+            "selectedSensors": []
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "S1",
+            "conditions": {},
+            "actions": []
+          },
+          {
+            "id": "t2",
+            "from": "S1",
+            "to": "STOP",
+            "conditions": {},
+            "actions": []
+          }
+        ]
+      },
+      "maxSteps": 10,
+      "expected": {
+        "status": "haltedNormally",
+        "steps": 2,
+        "stateId": "STOP",
+        "world": {
+          "width": 3,
+          "height": 3,
+          "topology": "torus",
+          "panda": {
+            "x": 0,
+            "y": 0,
+            "direction": "south"
+          },
+          "rocks": [],
+          "bonsais": [],
+          "blossoms": []
+        }
+      }
+    },
+    {
+      "id": "RUN-TWO-STATES-TORUS",
+      "category": "run",
+      "description": "Hin und zurück über den Torus-Rand mit zwei Zuständen",
+      "world": {
+        "width": 4,
+        "height": 3,
+        "topology": "torus",
+        "panda": {
+          "x": 0,
+          "y": 1,
+          "direction": "east"
+        },
+        "rocks": [
+          {
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "bonsais": [],
+        "blossoms": []
+      },
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "Hin",
+            "selectedSensors": [
+              "rockFront"
+            ]
+          },
+          {
+            "id": "S1",
+            "name": "Zurück",
+            "selectedSensors": [
+              "rockFront"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "S0",
+            "conditions": {
+              "rockFront": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t2",
+            "from": "S0",
+            "to": "S1",
+            "conditions": {
+              "rockFront": true
+            },
+            "actions": [
+              "turnLeft",
+              "turnLeft"
+            ]
+          },
+          {
+            "id": "t3",
+            "from": "S1",
+            "to": "S1",
+            "conditions": {
+              "rockFront": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t4",
+            "from": "S1",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true
+            },
+            "actions": []
+          }
+        ]
+      },
+      "maxSteps": 20,
+      "expected": {
+        "status": "haltedNormally",
+        "steps": 5,
+        "stateId": "STOP",
+        "world": {
+          "width": 4,
+          "height": 3,
+          "topology": "torus",
+          "panda": {
+            "x": 3,
+            "y": 1,
+            "direction": "west"
+          },
+          "rocks": [
+            {
+              "x": 2,
+              "y": 1
+            }
+          ],
+          "bonsais": [],
+          "blossoms": []
+        }
+      }
+    }
+  ]
+}

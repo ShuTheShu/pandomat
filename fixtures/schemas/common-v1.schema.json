@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://panda-garden.invalid/schemas/common-v1.schema.json",
+  "title": "Panda Garden shared definitions v1",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+    },
+    "stateId": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/id"
+        },
+        {
+          "not": {
+            "const": "STOP"
+          }
+        }
+      ]
+    },
+    "coordinate": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 19
+    },
+    "cell": {
+      "type": "object",
+      "required": [
+        "x",
+        "y"
+      ],
+      "properties": {
+        "x": {
+          "$ref": "#/$defs/coordinate"
+        },
+        "y": {
+          "$ref": "#/$defs/coordinate"
+        }
+      },
+      "additionalProperties": false
+    },
+    "direction": {
+      "enum": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ]
+    },
+    "sensor": {
+      "enum": [
+        "rockFront",
+        "rockLeft",
+        "rockRight",
+        "bonsaiFront",
+        "onBlossom"
+      ]
+    },
+    "action": {
+      "enum": [
+        "move",
+        "turnLeft",
+        "turnRight",
+        "pickBlossom",
+        "placeBlossom"
+      ]
+    },
+    "levelRef": {
+      "type": "object",
+      "required": [
+        "id",
+        "revision"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "maxLength": 40
+    }
+  }
+}

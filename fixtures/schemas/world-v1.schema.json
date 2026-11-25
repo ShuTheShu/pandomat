@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.invalid/panda-garden/schemas/world-v1.json",
-  "title": "Panda Garden world v1 (structural schema; semantic constraints implemented separately)",
+  "$id": "https://panda-garden.invalid/schemas/world-v1.schema.json",
+  "title": "Panda Garden world v1 (structural schema; semantic constraints in diagnostics-and-run-status.md)",
   "type": "object",
   "required": [
     "width",
@@ -15,11 +15,13 @@
   "properties": {
     "width": {
       "type": "integer",
-      "minimum": 3
+      "minimum": 3,
+      "maximum": 20
     },
     "height": {
       "type": "integer",
-      "minimum": 3
+      "minimum": 3,
+      "maximum": 20
     },
     "topology": {
       "const": "torus"
@@ -33,91 +35,69 @@
       ],
       "properties": {
         "x": {
-          "type": "integer",
-          "minimum": 0
+          "$ref": "common-v1.schema.json#/$defs/coordinate"
         },
         "y": {
-          "type": "integer",
-          "minimum": 0
+          "$ref": "common-v1.schema.json#/$defs/coordinate"
         },
         "direction": {
-          "enum": [
-            "north",
-            "east",
-            "south",
-            "west"
-          ]
+          "$ref": "common-v1.schema.json#/$defs/direction"
         }
       },
       "additionalProperties": false
     },
     "rocks": {
       "type": "array",
+      "maxItems": 400,
       "items": {
-        "type": "object",
-        "required": [
-          "x",
-          "y"
-        ],
-        "properties": {
-          "x": {
-            "type": "integer",
-            "minimum": 0
-          },
-          "y": {
-            "type": "integer",
-            "minimum": 0
-          }
-        },
-        "additionalProperties": false
+        "$ref": "common-v1.schema.json#/$defs/cell"
       }
     },
     "bonsais": {
       "type": "array",
+      "maxItems": 400,
       "items": {
-        "type": "object",
-        "required": [
-          "x",
-          "y"
-        ],
-        "properties": {
-          "x": {
-            "type": "integer",
-            "minimum": 0
-          },
-          "y": {
-            "type": "integer",
-            "minimum": 0
-          }
-        },
-        "additionalProperties": false
+        "$ref": "common-v1.schema.json#/$defs/cell"
       }
     },
     "blossoms": {
       "type": "array",
+      "maxItems": 400,
+      "items": {
+        "$ref": "common-v1.schema.json#/$defs/cell"
+      }
+    },
+    "decoration": {
+      "description": "Purely visual elements; may lie outside the grid; never affect game logic.",
+      "type": "array",
+      "maxItems": 400,
       "items": {
         "type": "object",
         "required": [
+          "kind",
           "x",
           "y"
         ],
         "properties": {
+          "kind": {
+            "$ref": "common-v1.schema.json#/$defs/id"
+          },
           "x": {
             "type": "integer",
-            "minimum": 0
+            "minimum": -20,
+            "maximum": 40
           },
           "y": {
             "type": "integer",
-            "minimum": 0
+            "minimum": -20,
+            "maximum": 40
+          },
+          "variant": {
+            "type": "string",
+            "maxLength": 40
           }
         },
         "additionalProperties": false
-      }
-    },
-    "decoration": {
-      "type": "array",
-      "items": {
-        "type": "object"
       }
     }
   },
