@@ -1,0 +1,13 @@
+# Specification, fixtures and generated legal reports keep their reviewed formatting.
+docs/
+fixtures/
+bootstrap/
+*.md
+assets-manifest.json
+pnpm-lock.yaml
+dist/
+coverage/
+playwright-report/
+test-results/
+android/
+.venv/

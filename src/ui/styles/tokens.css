@@ -1,0 +1,24 @@
+/* Design tokens (visual-guidelines.md: sand, moss, muted green, cherry pink, terracotta, cream).
+   All text/background pairs below meet WCAG 2.2 AA contrast (PD-010). */
+:root {
+  --color-cream: #fbf6ec;
+  --color-sand: #efe4cf;
+  --color-moss: #4f6b3a;
+  --color-moss-dark: #33472a;
+  --color-blossom: #e8a3b5;
+  --color-blossom-dark: #9c3d58;
+  --color-terracotta: #b5603e;
+  --color-ink: #2b2620;
+  --color-ink-muted: #5a5046;
+  --color-focus: #1f5fbf;
+
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+  --radius-card: 14px;
+  --shadow-card: 0 2px 8px rgb(43 38 32 / 12%);
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --touch-target: 44px;
+}

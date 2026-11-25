@@ -1,0 +1,21 @@
+{
+  "app": {
+    "title": "Panda Garden",
+    "tagline": "Lernumgebung für deterministische Mealy-Automaten"
+  },
+  "foundation": {
+    "statusHeading": "Entwicklungsstand",
+    "statusText": "Dies ist das technische Grundgerüst der Anwendung. Spielwelt, Automateneditor, Simulation und Level entstehen in den folgenden Meilensteinen.",
+    "areasHeading": "Geplante Bereiche",
+    "areaCount_one": "{count} Bereich ist geplant.",
+    "areaCount_other": "{count} Bereiche sind geplant.",
+    "privacyNote": "Panda Garden kommt ohne Konto, Cloud und Telemetrie aus."
+  },
+  "navigation": {
+    "learn": "Lernen",
+    "sandbox": "Sandbox",
+    "create": "Level erstellen",
+    "projects": "Projekte",
+    "settings": "Einstellungen und Hilfe"
+  }
+}

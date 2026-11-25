@@ -1,0 +1,11 @@
+// ADR-019: core and simulation must compile without DOM, Node or framework types.
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.core.tsbuildinfo",
+    "lib": ["ES2023"],
+    "types": []
+  },
+  "include": ["src/core/**/*.ts", "src/simulation/**/*.ts"],
+  "exclude": ["src/**/*.test.ts"]
+}
