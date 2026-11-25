@@ -169,3 +169,22 @@ test('phones open the table first and every view passes axe (PD-010)', async ({ 
     expect(overflow, view).toBeLessThanOrEqual(0)
   }
 })
+
+test('direct control acts on a practice copy and never changes the edited world (PD-009)', async ({
+  page,
+}) => {
+  await openWorldEditor(page)
+  await openView(page, 'debugger')
+  const direct = page.getByRole('group', { name: 'Panda direkt steuern' })
+  await direct.getByRole('button', { name: 'Vorwärts – direkt ausführen' }).click()
+  await direct.getByRole('button', { name: 'Rechts drehen – direkt ausführen' }).click()
+  await expect(page.getByText('Ausgeführte Aktionen in der Übungskopie: 2')).toBeVisible()
+  const banner = page.locator('.simulation-banner')
+  await expect(banner).toContainText('Übungskopie der Welt')
+  await banner.getByRole('button', { name: 'Zurücksetzen' }).click()
+  await expect(banner).toHaveCount(0)
+  await goTo(page, 'Welt')
+  await expect(page.getByRole('region', { name: 'Objekte in der Welt' })).toContainText(
+    'Panda auf Feld (3 | 3), Blick nach Süden',
+  )
+})
