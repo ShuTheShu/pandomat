@@ -13,6 +13,7 @@ export const MODULES = [
   'render',
   'ui',
   'assets',
+  'content',
   'app',
 ] as const
 export type ModuleName = (typeof MODULES)[number]
@@ -43,6 +44,7 @@ export const RULES: Readonly<Record<ModuleName, ModuleRule>> = {
       persistence: 'full',
       platform: 'full',
       i18n: 'full',
+      content: 'full',
       state: 'full',
     },
     packages: ['zustand', 'zustand/*'],
@@ -53,6 +55,7 @@ export const RULES: Readonly<Record<ModuleName, ModuleRule>> = {
     packages: ['react', 'react/*', 'react-dom', 'react-dom/*', '@xyflow/react', '@xyflow/react/*'],
   },
   assets: { modules: { assets: 'full' }, packages: [] },
+  content: { modules: { core: 'type', content: 'full' }, packages: [] },
   app: { modules: ALL_MODULES, packages: ['react', 'react/*', 'react-dom', 'react-dom/*'] },
 }
 

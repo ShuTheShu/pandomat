@@ -392,7 +392,7 @@ def main():
             n_runs += 1
 
     # Seed levels and reference automata (PD-003, PD-005, PD-008)
-    seed = read('fixtures/levels/seed-levels.json')['levels']
+    seed = read('src/content/levels/builtin-levels.json')['levels']
     refs = read('fixtures/levels/seed-reference-automata.json')['solutions']
     index = {(r['levelId'], r['revision']): r['automaton'] for r in refs}
     assert_true(len(seed) >= 6, 'expected at least six seed levels')

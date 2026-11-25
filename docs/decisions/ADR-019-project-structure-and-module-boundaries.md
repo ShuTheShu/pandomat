@@ -16,10 +16,11 @@ Ein einzelnes pnpm-Paket (kein Monorepo) mit folgenden Modulen unter `src/`:
 | `persistence/` | generierte Schema-Validatoren, Import/Export, Migrationen, Hashing, IndexedDB-Repositories | `core/`, `simulation/` (nur Typen) |
 | `platform/` | Web- und Capacitor-Adapter (Dateien, Teilen, Lebenszyklus, Zurück-Taste) hinter Interfaces | `core/` (nur Typen) |
 | `i18n/` | Wörterbuch `de.json`, `t()`, Formatierung | `core/` (nur Typen) |
-| `state/` | Zustand-Stores, Anwendungsfälle, Undo/Redo, Navigation | alle obigen |
+| `state/` | Zustand-Stores, Anwendungsfälle, Undo/Redo, Navigation | `core/`, `simulation/`, `persistence/`, `platform/`, `i18n/`, `content/` |
 | `render/` | PixiJS-Weltrenderer, liest nur Snapshots | `core/` (nur Typen), `assets/` |
 | `ui/` | React-Komponenten | `state/`, `render/`, `i18n/`, `core/` |
 | `assets/` | eigene Produktionsgrafiken mit Provenienz | – |
+| `content/` | ausgelieferte Inhalte (eingebaute Level, ab M5) als validierte JSON-Daten | `core/` (nur Typen) |
 | `app/` | Einstiegspunkt und Komposition | alles |
 
 `core/` und `simulation/` werden mit einer eigenen `tsconfig.core.json` (`lib: ["ES2022"]`, `types: []`) geprüft, sodass DOM-, Node- und Framework-APIs dort nicht kompilieren. Tests: Unit-Tests als `*.test.ts` neben dem Code, Golden-Adapter in `tests/golden/`, Integration in `tests/integration/`, Architekturtests in `tests/architecture/`, E2E in `e2e/`.

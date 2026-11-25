@@ -105,7 +105,7 @@ Die Dateigröße wird **vor** `JSON.parse` geprüft, Tiefe und Anzahlen vor jede
 
 ## PD-008 – Eingebaute Level und Lernpfad
 
-- v1 liefert einen geordneten Lernpfad aus mindestens sechs Leveln. Ausgeliefert werden die Seed-Level aus `fixtures/levels/seed-levels.json` (derzeit neun), sobald sie die echte Core Engine bestehen.
+- v1 liefert einen geordneten Lernpfad aus mindestens sechs Leveln. Ausgeliefert werden die Level aus `src/content/levels/builtin-levels.json` (derzeit neun); sie bestehen die echte Core Engine mit ihren Referenzautomaten aus `fixtures/levels/seed-reference-automata.json` (CI-Test `tests/golden/reference-levels.test.ts`).
 - Über den Lernpfad hinweg gilt, jeweils nachgewiesen durch die Referenzautomaten:
   - mindestens **zwei** Level benötigen einen Referenzautomaten mit **≥ 2 normalen Zuständen**,
   - jede der fünf Aktionen und jeder der fünf Sensoren kommt in mindestens einem Referenzautomaten vor,

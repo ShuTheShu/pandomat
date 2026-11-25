@@ -1,0 +1,140 @@
+import { describe, expect, it } from 'vitest'
+import { validateLevel } from './level'
+import {
+  addCriterion,
+  addTestCase,
+  copyLevel,
+  createLevel,
+  duplicateTestCase,
+  levelSemantics,
+  removeCriterion,
+  removeTestCase,
+  renameTestCase,
+  setHints,
+  setMainTestCase,
+  setMaxSteps,
+  setMetadata,
+  setRequired,
+  setTestCaseWorld,
+  updateCriterion,
+  type LevelEdit,
+} from './level-commands'
+import type { Level } from './types'
+import { createWorld } from './world-commands'
+
+const take = (r: LevelEdit): Level => {
+  if (!r.ok) throw new Error(r.diagnostic.code)
+  return r.level
+}
+const code = (r: LevelEdit) => (r.ok ? 'ok' : r.diagnostic.code)
+
+const base = createLevel('custom-1', 'Mein Level', 'Hauptwelt', createWorld(5, 5))
+
+describe('level commands', () => {
+  it('creates a valid level with one required main world and haltedNormally', () => {
+    expect(validateLevel(base)).toEqual({ errors: [], warnings: [] })
+    expect(base.testCases[0]).toMatchObject({ role: 'main', required: true, maxSteps: 500 })
+  })
+
+  it('copies with a new id, revision 1 and the source noted (PD-002)', () => {
+    const builtIn = { ...base, id: 'L01', revision: 3 }
+    expect(copyLevel(builtIn, 'custom-2')).toMatchObject({
+      id: 'custom-2',
+      revision: 1,
+      sourceLevel: { id: 'L01', revision: 3 },
+    })
+  })
+
+  it('edits metadata and hints within PD-007 limits', () => {
+    const edited = take(setMetadata(base, { title: '  Neuer Titel ', description: 'Text', difficulty: 3 }))
+    expect(edited.metadata).toMatchObject({ title: 'Neuer Titel', difficulty: 3 })
+    expect(code(setMetadata(base, { title: ' ' }))).toBe('LIMIT_EXCEEDED')
+    expect(code(setMetadata(base, { description: 'x'.repeat(2001) }))).toBe('LIMIT_EXCEEDED')
+    expect(code(setMetadata(base, { difficulty: 6 }))).toBe('LIMIT_EXCEEDED')
+    expect(take(setHints(base, [' Tipp 1 ', '', 'Tipp 2'])).hints).toEqual(['Tipp 1', 'Tipp 2'])
+    expect(
+      code(
+        setHints(
+          base,
+          Array.from({ length: 11 }, () => 'x'),
+        ),
+      ),
+    ).toBe('LIMIT_EXCEEDED')
+    expect(code(setHints(base, ['x'.repeat(501)]))).toBe('LIMIT_EXCEEDED')
+  })
+
+  it('adds, duplicates, renames and removes test worlds; the main world stays', () => {
+    let level = take(setMaxSteps(base, 'main', 80))
+    level = take(addCriterion(level, 'main', { type: 'pandaAt', x: 1, y: 1 }))
+    level = take(addTestCase(level, 'w2', 'Testwelt 2', createWorld(4, 4)))
+    expect(level.testCases[1]).toMatchObject({ role: 'additional', required: true, maxSteps: 80 })
+    level = take(duplicateTestCase(level, 'main', 'w3', 'Kopie'))
+    expect(level.testCases[2]).toMatchObject({
+      maxSteps: 80,
+      successCriteria: level.testCases[0]?.successCriteria,
+    })
+    level = take(renameTestCase(level, 'w3', 'Variante'))
+    expect(level.testCases[2]?.name).toBe('Variante')
+    expect(code(renameTestCase(level, 'w3', ''))).toBe('LIMIT_EXCEEDED')
+    expect(code(removeTestCase(level, 'main'))).toBe('NO_MAIN_TEST_CASE')
+    level = take(removeTestCase(level, 'w3'))
+    expect(level.testCases.map((tc) => tc.id)).toEqual(['main', 'w2'])
+    expect(() => addTestCase(level, 'w2', 'x', createWorld(3, 3))).toThrow('taken')
+    expect(() => renameTestCase(level, 'nope', 'x')).toThrow('unknown test case')
+    let full = base
+    for (let i = 2; i <= 10; i++) full = take(addTestCase(full, `w${String(i)}`, 'W', createWorld(3, 3)))
+    expect(code(addTestCase(full, 'w11', 'W', createWorld(3, 3)))).toBe('LIMIT_EXCEEDED')
+    expect(code(duplicateTestCase(full, 'main', 'w11', 'W'))).toBe('LIMIT_EXCEEDED')
+  })
+
+  it('moves the main role; the main world is always required (PD-005)', () => {
+    let level = take(addTestCase(base, 'w2', 'Testwelt 2', createWorld(4, 4)))
+    level = take(setRequired(level, 'w2', false))
+    expect(code(setRequired(level, 'main', false))).toBe('MAIN_TEST_CASE_NOT_REQUIRED')
+    level = take(setMainTestCase(level, 'w2'))
+    expect(level.testCases.map((tc) => [tc.role, tc.required])).toEqual([
+      ['additional', true],
+      ['main', true],
+    ])
+    expect(validateLevel(level).errors).toEqual([])
+  })
+
+  it('keeps haltedNormally and edits further criteria', () => {
+    let level = take(addCriterion(base, 'main', { type: 'noBlossomsRemaining' }))
+    expect(take(addCriterion(level, 'main', { type: 'haltedNormally' }))).toBe(level)
+    level = take(updateCriterion(level, 'main', 1, { type: 'pandaFacing', direction: 'west' }))
+    expect(level.testCases[0]?.successCriteria.all).toEqual([
+      { type: 'haltedNormally' },
+      { type: 'pandaFacing', direction: 'west' },
+    ])
+    expect(code(updateCriterion(level, 'main', 0, { type: 'noBlossomsRemaining' }))).toBe(
+      'MISSING_HALTED_NORMALLY',
+    )
+    expect(code(updateCriterion(level, 'main', 1, { type: 'haltedNormally' }))).toBe(
+      'MISSING_HALTED_NORMALLY',
+    )
+    expect(code(removeCriterion(level, 'main', 0))).toBe('MISSING_HALTED_NORMALLY')
+    level = take(removeCriterion(level, 'main', 1))
+    expect(level.testCases[0]?.successCriteria.all).toEqual([{ type: 'haltedNormally' }])
+    expect(() => removeCriterion(level, 'main', 5)).toThrow()
+    expect(() => updateCriterion(level, 'main', 5, { type: 'noBlossomsRemaining' })).toThrow()
+    let many = base
+    for (let i = 1; i < 20; i++) many = take(addCriterion(many, 'main', { type: 'noBlossomsRemaining' }))
+    expect(code(addCriterion(many, 'main', { type: 'noBlossomsRemaining' }))).toBe('LIMIT_EXCEEDED')
+  })
+
+  it('rejects step limits outside 1..100000 and replaces worlds', () => {
+    expect(code(setMaxSteps(base, 'main', 0))).toBe('LIMIT_EXCEEDED')
+    expect(code(setMaxSteps(base, 'main', 100001))).toBe('LIMIT_EXCEEDED')
+    const world = createWorld(7, 3)
+    expect(take(setTestCaseWorld(base, 'main', world)).testCases[0]?.world).toBe(world)
+  })
+
+  it('semantics change with worlds and criteria, not with texts', () => {
+    const before = levelSemantics(base)
+    expect(levelSemantics(take(setMetadata(base, { title: 'Anders', description: 'x' })))).toBe(before)
+    expect(levelSemantics(take(setHints(base, ['Tipp'])))).toBe(before)
+    expect(levelSemantics(take(setMaxSteps(base, 'main', 81)))).not.toBe(before)
+    expect(levelSemantics(take(setTestCaseWorld(base, 'main', createWorld(6, 5))))).not.toBe(before)
+  })
+})

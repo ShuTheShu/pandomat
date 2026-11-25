@@ -52,7 +52,7 @@ export const automatonCases = (): readonly AutomatonCase[] =>
   (load('fixtures/golden/automaton-cases.json') as { cases: AutomatonCase[] }).cases
 
 export const seedLevels = (): readonly Level[] =>
-  (load('fixtures/levels/seed-levels.json') as { levels: Level[] }).levels
+  (load('src/content/levels/builtin-levels.json') as { levels: Level[] }).levels
 
 export const referenceSolutions = (): readonly ReferenceSolution[] =>
   (load('fixtures/levels/seed-reference-automata.json') as { solutions: ReferenceSolution[] }).solutions
