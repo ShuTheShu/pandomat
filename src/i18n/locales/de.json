@@ -544,5 +544,8 @@
     "copyHeading": "Eingebautes Level als Vorlage",
     "copyIntro": "Eingebaute Level bleiben unverändert; du bearbeitest eine Kopie.",
     "copy": "„{title}“ als eigenes Level kopieren"
+  },
+  "projects": {
+    "newSandboxTitle": "Sandbox-Projekt {n}"
   }
 }

@@ -1,5 +1,5 @@
 // Local learning progress (PD-004, ADR-018): one entry per (levelId, levelRevision).
-// Persistence in IndexedDB follows in M6; until then progress lives in memory.
+// Stored in IndexedDB through persistence-sync.ts.
 import { createStore } from 'zustand/vanilla'
 
 export type ProgressStatus = 'notStarted' | 'inProgress' | 'completed'
@@ -34,18 +34,31 @@ export function newVersionAvailable(s: ProgressState, levelId: string, revision:
   )
 }
 
+/** Combines two records of the same key without ever losing a completion (backup import). */
+export function mergeProgress(a: ProgressEntry | undefined, b: ProgressEntry): ProgressEntry {
+  if (a === undefined) return b
+  if (a.status === 'completed') return a
+  return b.status === 'completed' ? b : a
+}
+
 export interface ProgressActions {
   /** Work has begun (program edited, tests run); never downgrades `completed`. */
   markStarted(levelId: string, revision: number): void
   /** All required test worlds passed for exactly this revision. */
   markCompleted(levelId: string, revision: number): void
+  /** Merges an imported record (never loses a completion); returns whether anything changed. */
+  merge(entry: ProgressEntry): boolean
 }
 
 export type ProgressStore = ProgressState & ProgressActions
 
-export function createProgressStore(now: () => string = () => new Date().toISOString()) {
+export function createProgressStore(
+  now: () => string = () => new Date().toISOString(),
+  initial: readonly ProgressEntry[] = [],
+) {
+  const entries = Object.fromEntries(initial.map((e) => [progressKey(e.levelId, e.levelRevision), e]))
   return createStore<ProgressStore>()((set, get) => ({
-    entries: {},
+    entries,
     markStarted: (levelId, revision) => {
       if (hasRecord(get(), levelId, revision)) return
       const entry: ProgressEntry = {
@@ -55,6 +68,14 @@ export function createProgressStore(now: () => string = () => new Date().toISOSt
         updatedAt: now(),
       }
       set({ entries: { ...get().entries, [progressKey(levelId, revision)]: entry } })
+    },
+    merge: (entry) => {
+      const key = progressKey(entry.levelId, entry.levelRevision)
+      const local = get().entries[key]
+      const merged = mergeProgress(local, entry)
+      if (merged === local) return false
+      set({ entries: { ...get().entries, [key]: merged } })
+      return true
     },
     markCompleted: (levelId, revision) => {
       if (statusOf(get(), levelId, revision) === 'completed') return

@@ -1,7 +1,7 @@
 // Sandbox workspace (ui-and-interactions.md, ADR-010, ADR-024): on wide screens world, debugger and
 // program side by side; on narrow screens one view per page with the transition table first.
 import { t, type MessageKey } from '../../i18n'
-import { sandbox, useSimulation } from '../../state/hooks'
+import { useSandbox, useSimulation } from '../../state/hooks'
 import { formatRoute, SANDBOX_VIEWS, type SandboxView } from '../../state/navigation'
 import { ProgramPane } from '../program/ProgramPane'
 import { DebuggerPanel } from '../simulation/DebuggerPanel'
@@ -47,7 +47,7 @@ function ViewTabs({
 }
 
 export function SandboxPage({ view }: { readonly view: SandboxView }) {
-  const { world, program, simulation } = sandbox()
+  const { world, program, simulation } = useSandbox((s) => s.sandbox)
   const wide = useMediaQuery('(min-width: 1024px)')
   const simulating = useSimulation(simulation, (s) => s.run !== undefined || s.practice !== undefined)
   const worldPane = simulating ? (

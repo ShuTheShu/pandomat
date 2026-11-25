@@ -1,5 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { bootstrapAppState } from '../state/bootstrap'
 import { App } from '../ui/App'
 import '../ui/styles/tokens.css'
 import '../ui/styles/base.css'
@@ -9,8 +10,11 @@ if (container === null) {
   throw new Error('Root element #root is missing in index.html')
 }
 
-createRoot(container).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+// Stored data is loaded and validated before the workspaces render (ADR-026).
+void bootstrapAppState().then(() => {
+  createRoot(container).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  )
+})

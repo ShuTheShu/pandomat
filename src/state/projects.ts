@@ -1,0 +1,99 @@
+// Project library (level-and-project-model.md §1): sandbox projects with their own world and level
+// projects holding the learner's program for one level. Projects never change built-in levels.
+import { createStore } from 'zustand/vanilla'
+import type { Automaton, World } from '../core/types'
+import type { LevelRef, ProjectDocument } from '../persistence/documents'
+import { createDocumentHistory } from './document-history'
+import type { ProgramDocument, ProgramEditorState } from './program-editor'
+
+export interface ProjectLibraryState {
+  readonly projects: Readonly<Record<string, ProjectDocument>>
+  /** The sandbox project shown under "Sandbox". */
+  readonly activeSandboxId: string | undefined
+}
+
+export interface ProjectLibraryActions {
+  upsert(project: ProjectDocument): void
+  remove(id: string): void
+  rename(id: string, title: string): void
+  setActiveSandbox(id: string | undefined): void
+}
+
+export type ProjectLibraryStore = ProjectLibraryState & ProjectLibraryActions
+
+export const newProjectId = (): string => `project-${crypto.randomUUID()}`
+
+export function createProjectLibrary(
+  initial: { readonly projects?: readonly ProjectDocument[]; readonly activeSandboxId?: string } = {},
+  now: () => string = () => new Date().toISOString(),
+) {
+  const projects = Object.fromEntries((initial.projects ?? []).map((p) => [p.id, p]))
+  const active = initial.activeSandboxId
+  return createStore<ProjectLibraryStore>()((set, get) => ({
+    projects,
+    activeSandboxId: active !== undefined && projects[active]?.world !== undefined ? active : undefined,
+    upsert: (project) => {
+      set({ projects: { ...get().projects, [project.id]: { ...project, updatedAt: now() } } })
+    },
+    remove: (id) => {
+      const rest = Object.fromEntries(Object.entries(get().projects).filter(([key]) => key !== id))
+      set({
+        projects: rest,
+        activeSandboxId: get().activeSandboxId === id ? undefined : get().activeSandboxId,
+      })
+    },
+    rename: (id, title) => {
+      const project = get().projects[id]
+      const trimmed = title.trim().slice(0, 80)
+      if (project === undefined || trimmed === '' || trimmed === project.title) return
+      set({ projects: { ...get().projects, [id]: { ...project, title: trimmed, updatedAt: now() } } })
+    },
+    setActiveSandbox: (id) => {
+      set({ activeSandboxId: id })
+    },
+  }))
+}
+
+const byUpdate = (a: ProjectDocument, b: ProjectDocument): number =>
+  (b.updatedAt ?? '').localeCompare(a.updatedAt ?? '')
+
+/** Newest first; used by the project page. */
+export function sortedProjects(s: ProjectLibraryState): ProjectDocument[] {
+  return Object.values(s.projects).sort(byUpdate)
+}
+
+/** The learner's working state for a level, whatever revision it was saved for. */
+export function levelProjectFor(s: ProjectLibraryState, levelId: string): ProjectDocument | undefined {
+  return Object.values(s.projects)
+    .filter((p) => p.level?.id === levelId)
+    .sort(byUpdate)[0]
+}
+
+export function programFromProject(project: ProjectDocument): ProgramDocument {
+  return { automaton: project.automaton, layout: project.editor?.graph?.nodes ?? {} }
+}
+
+export function programEditorStateFrom(program: ProgramDocument): ProgramEditorState {
+  return { history: createDocumentHistory(program), selection: undefined, rejection: undefined }
+}
+
+export function projectDocument(fields: {
+  readonly id: string
+  readonly title: string
+  readonly program: ProgramDocument
+  readonly world?: World
+  readonly level?: LevelRef
+}): ProjectDocument {
+  const automaton: Automaton = fields.program.automaton
+  const nodes = fields.program.layout
+  return {
+    format: 'panda-garden-project',
+    schemaVersion: 1,
+    id: fields.id,
+    title: fields.title,
+    ...(fields.level === undefined ? {} : { level: fields.level }),
+    ...(fields.world === undefined ? {} : { world: fields.world }),
+    automaton,
+    ...(Object.keys(nodes).length === 0 ? {} : { editor: { graph: { nodes } } }),
+  }
+}

@@ -32,6 +32,10 @@ export interface LevelLibraryActions {
   /** Applies an edit to a custom level; bumps the revision when success rules change after work began. */
   editCustom(levelId: string, edit: (level: Level) => LevelEdit): boolean
   deleteCustom(levelId: string): void
+  /** Adds or replaces a custom level as it is (import after the user chose to). */
+  putCustom(level: Level): void
+  /** "Frühere Version wiederherstellen": applies an older version like an edit (revision rule). */
+  restoreCustom(version: Level): void
   setReference(levelId: string, automaton: Automaton): void
   dismissRejection(): void
 }
@@ -56,22 +60,38 @@ export function solvability(s: LevelLibraryState, levelId: string): Solvability 
   if (entry?.builtIn === true) return 'reference'
   const reference = s.references[levelId]
   if (entry === undefined || reference === undefined) return 'unconfirmed'
-  const check = checkLevel(entry.level, reference)
-  return check.ok && check.check.completed ? 'confirmed' : 'unconfirmed'
+  // Levels and automata are immutable: the result is cached per (level, reference) pair.
+  let perLevel = solvabilityCache.get(entry.level)
+  if (perLevel === undefined) {
+    perLevel = new WeakMap()
+    solvabilityCache.set(entry.level, perLevel)
+  }
+  let result = perLevel.get(reference)
+  if (result === undefined) {
+    const check = checkLevel(entry.level, reference)
+    result = check.ok && check.check.completed ? 'confirmed' : 'unconfirmed'
+    perLevel.set(reference, result)
+  }
+  return result
 }
+
+const solvabilityCache = new WeakMap<Level, WeakMap<Automaton, Solvability>>()
 
 export interface LevelLibraryOptions {
   readonly builtIn?: readonly Level[]
   readonly progress: StoreApi<ProgressStore>
   readonly newId?: () => string
+  /** Stored custom levels and reference solutions (loaded before the app renders). */
+  readonly custom?: readonly Level[]
+  readonly references?: Readonly<Record<string, Automaton>>
 }
 
 export function createLevelLibrary(options: LevelLibraryOptions): StoreApi<LevelLibraryStore> {
   const newId = options.newId ?? (() => `custom-${crypto.randomUUID()}`)
   return createStore<LevelLibraryStore>()((set, get) => ({
     builtIn: options.builtIn ?? BUILTIN_LEVELS,
-    custom: [],
-    references: {},
+    custom: options.custom ?? [],
+    references: options.references ?? {},
     rejection: undefined,
     createCustom: () => {
       const id = newId()
@@ -116,6 +136,20 @@ export function createLevelLibrary(options: LevelLibraryOptions): StoreApi<Level
     deleteCustom: (levelId) => {
       const references = Object.fromEntries(Object.entries(get().references).filter(([id]) => id !== levelId))
       set({ custom: get().custom.filter((l) => l.id !== levelId), references })
+    },
+    putCustom: (level) => {
+      if (get().builtIn.some((l) => l.id === level.id))
+        throw new Error(`putCustom: ${level.id} is a built-in level id`)
+      const exists = get().custom.some((l) => l.id === level.id)
+      set({
+        custom: exists ? get().custom.map((l) => (l.id === level.id ? level : l)) : [...get().custom, level],
+      })
+    },
+    restoreCustom: (version) => {
+      get().editCustom(version.id, (current) => ({
+        ok: true,
+        level: { ...version, revision: current.revision },
+      }))
     },
     setReference: (levelId, automaton) => {
       if (get().custom.every((l) => l.id !== levelId))
