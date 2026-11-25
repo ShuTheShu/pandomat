@@ -1,6 +1,7 @@
 # ADR-016: Frei zugänglicher Leveleditor als eigener Modus
 
-**Status:** Accepted
+**Status:** Accepted (Produkt-/Architekturentscheidung, nicht Implementierungsnachweis)  
+**Gültig für:** Panda Garden v1
 
 ## Kontext
 Panda Garden dient sowohl dem eigenständigen Lernen als auch dem Erstellen von Unterrichtsaufgaben. Eine Rollen- oder Kontenverwaltung wäre für die Offline-first-Anwendung unnötig komplex.
@@ -16,3 +17,9 @@ Alle Nutzer können den separaten Modus „Level erstellen“ ohne Freischaltung
 - Separate Navigation, Schreibschutzprüfung und Kopierfunktion.
 - Gemeinsames Datenmodell für eingebauten und eigenen Inhalt; Herkunft und Revision bleiben nachvollziehbar.
 - Alle sichtbaren Testwelten sind im gleichen Debugger ausführbar; Definition und Simulations-Snapshot bleiben getrennt.
+
+## Test-/Compliance-Nachweis
+Abnahmefälle EDIT-01 bis EDIT-05 (Web und Android-Emulator).
+
+## Ablösung
+Änderungen an dieser Entscheidung erfordern eine neue dokumentierte ADR und Anpassung der normativen Spezifikationen und Akzeptanztests.

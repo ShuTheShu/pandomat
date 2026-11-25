@@ -110,8 +110,11 @@ def main():
     assert_true((ROOT/'AGENTS.md').is_file(),'no AGENTS.md')
     assert_true((ROOT/'BOOTSTRAP_AGENT_PROMPT.md').is_file(),'no bootstrap prompt')
     adr=list((ROOT/'docs/decisions').glob('ADR-*.md'))
-    assert_true(len(adr)==18,f'expect 18 ADRs, got {len(adr)}')
-    for i in range(1,19):assert_true(len(list((ROOT/'docs/decisions').glob(f'ADR-{i:03d}-*.md')))==1,f'missing ADR {i:03d}')
+    assert_true(len(adr)>=18,f'expect at least 18 ADRs, got {len(adr)}')
+    adr_index=(ROOT/'docs/decisions/README.md').read_text(encoding='utf-8')
+    for i in range(1,len(adr)+1):
+        assert_true(len(list((ROOT/'docs/decisions').glob(f'ADR-{i:03d}-*.md')))==1,f'ADR numbering must be contiguous: missing ADR {i:03d}')
+        assert_true(f'| {i:03d} |' in adr_index,f'ADR {i:03d} missing in docs/decisions/README.md')
     assert_true(not (ROOT/'LICENSE').exists(),'project license must remain undecided')
     images=read('assets-manifest.json')['assets']
     for a in images:
