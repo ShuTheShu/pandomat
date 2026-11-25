@@ -1,0 +1,140 @@
+{
+  "status": "proposed-not-installed",
+  "validatedAsOf": "2026-11-25",
+  "warning": "NO versions or lockfile yet; agent must select compatible stable versions and audit each license.",
+  "runtime": [
+    {
+      "name": "react",
+      "purpose": "React UI"
+    },
+    {
+      "name": "react-dom",
+      "purpose": "React DOM renderer"
+    },
+    {
+      "name": "pixi.js",
+      "purpose": "2D sprites/gameboard"
+    },
+    {
+      "name": "@xyflow/react",
+      "purpose": "visual finite-state graph editor"
+    },
+    {
+      "name": "zustand",
+      "purpose": "ui/application state"
+    },
+    {
+      "name": "@capacitor/core",
+      "purpose": "Android bridge/runtime"
+    }
+  ],
+  "development": [
+    {
+      "name": "vite",
+      "purpose": "app bundler"
+    },
+    {
+      "name": "@vitejs/plugin-react",
+      "purpose": "Vite React integration"
+    },
+    {
+      "name": "typescript",
+      "purpose": "TypeScript compiler"
+    },
+    {
+      "name": "@types/react",
+      "purpose": "React type definitions"
+    },
+    {
+      "name": "@types/react-dom",
+      "purpose": "React DOM type definitions"
+    },
+    {
+      "name": "@types/node",
+      "purpose": "Node type definitions"
+    },
+    {
+      "name": "vitest",
+      "purpose": "unit/integration tests"
+    },
+    {
+      "name": "@vitest/coverage-v8",
+      "purpose": "coverage"
+    },
+    {
+      "name": "@playwright/test",
+      "purpose": "browser E2E"
+    },
+    {
+      "name": "eslint",
+      "purpose": "lint"
+    },
+    {
+      "name": "typescript-eslint",
+      "purpose": "TS lint integration"
+    },
+    {
+      "name": "eslint-plugin-react-hooks",
+      "purpose": "React Hooks lint"
+    },
+    {
+      "name": "prettier",
+      "purpose": "format"
+    },
+    {
+      "name": "@capacitor/cli",
+      "purpose": "native app CLI"
+    },
+    {
+      "name": "@capacitor/android",
+      "purpose": "Android runtime/project"
+    },
+    {
+      "name": "jsdom",
+      "purpose": "DOM test env"
+    },
+    {
+      "name": "@testing-library/react",
+      "purpose": "component tests"
+    },
+    {
+      "name": "@testing-library/jest-dom",
+      "purpose": "DOM matchers"
+    }
+  ],
+  "optional_audit_before_use": [
+    {
+      "name": "idb",
+      "purpose": "IndexedDB helper"
+    },
+    {
+      "name": "zod",
+      "purpose": "runtime input validation"
+    },
+    {
+      "name": "vite-plugin-pwa",
+      "purpose": "PWA service worker"
+    },
+    {
+      "name": "@capacitor/filesystem",
+      "purpose": "native filesystem"
+    },
+    {
+      "name": "@capacitor/share",
+      "purpose": "native share sheet"
+    },
+    {
+      "name": "@testing-library/user-event",
+      "purpose": "user-event simulation"
+    }
+  ],
+  "system_tools": [
+    "Git",
+    "Node.js supported LTS",
+    "pnpm via Corepack",
+    "JDK (matching Capacitor/Gradle)",
+    "Android Studio",
+    "Android SDK and AVD",
+    "Playwright browser binaries"
+  ]
+}

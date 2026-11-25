@@ -1,0 +1,45 @@
+{
+  "name": "panda-garden",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "TEMPLATE ONLY. Resolve versions, install dependencies and create lockfile before executing.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "android:sync": "cap sync android",
+    "android:open": "cap open android"
+  },
+  "dependencies": {
+    "react": "<RESOLVE_COMPATIBLE_VERSION>",
+    "react-dom": "<RESOLVE_COMPATIBLE_VERSION>",
+    "pixi.js": "<RESOLVE_COMPATIBLE_VERSION>",
+    "@xyflow/react": "<RESOLVE_COMPATIBLE_VERSION>",
+    "zustand": "<RESOLVE_COMPATIBLE_VERSION>",
+    "@capacitor/core": "<RESOLVE_COMPATIBLE_VERSION>"
+  },
+  "devDependencies": {
+    "vite": "<RESOLVE_COMPATIBLE_VERSION>",
+    "@vitejs/plugin-react": "<RESOLVE_COMPATIBLE_VERSION>",
+    "typescript": "<RESOLVE_COMPATIBLE_VERSION>",
+    "@types/react": "<RESOLVE_COMPATIBLE_VERSION>",
+    "@types/react-dom": "<RESOLVE_COMPATIBLE_VERSION>",
+    "@types/node": "<RESOLVE_COMPATIBLE_VERSION>",
+    "vitest": "<RESOLVE_COMPATIBLE_VERSION>",
+    "@vitest/coverage-v8": "<RESOLVE_COMPATIBLE_VERSION>",
+    "@playwright/test": "<RESOLVE_COMPATIBLE_VERSION>",
+    "eslint": "<RESOLVE_COMPATIBLE_VERSION>",
+    "typescript-eslint": "<RESOLVE_COMPATIBLE_VERSION>",
+    "eslint-plugin-react-hooks": "<RESOLVE_COMPATIBLE_VERSION>",
+    "prettier": "<RESOLVE_COMPATIBLE_VERSION>",
+    "@capacitor/cli": "<RESOLVE_COMPATIBLE_VERSION>",
+    "@capacitor/android": "<RESOLVE_COMPATIBLE_VERSION>",
+    "jsdom": "<RESOLVE_COMPATIBLE_VERSION>",
+    "@testing-library/react": "<RESOLVE_COMPATIBLE_VERSION>",
+    "@testing-library/jest-dom": "<RESOLVE_COMPATIBLE_VERSION>"
+  }
+}
