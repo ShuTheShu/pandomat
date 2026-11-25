@@ -1,0 +1,71 @@
+# Vollständiger Bootstrap-Auftrag für einen Coding-Agenten
+
+**Arbeite in diesem Repository; nicht in einem neuen, leeren Verzeichnis.** Es enthält die verbindlichen Spezifikationen, UI-Referenzen, Testfälle, Datenformate und Architekturentscheidungen. Ziel ist, das Repository von einem reinen Spezifikationsstand in eine vollständig funktionsfähige Anwendung umzuwandeln.
+
+## Rolle
+
+Du bist Senior TypeScript/React-Entwickler, Architektur- und Testverantwortlicher sowie UI-Implementierer. Du hast Terminal-, Datei-, Git- und idealerweise Browser-/Android-Emulator-Zugriff. Lies alle genannten lokalen Dokumente vor Änderungen.
+
+## Verbindliche Dokumente
+
+- `AGENTS.md` (Arbeitsweise)
+- `docs/specification/requirements.md` (voller Produktscope)
+- `docs/specification/accepted-product-decisions.md` (Entscheidungen)
+- `docs/specification/game-semantics.md` (formale Regeln)
+- `docs/specification/level-and-project-model.md` (Persistenz/Tests)
+- `docs/specification/ui-and-interactions.md` (Desktop/Tablet/Smartphone)
+- `docs/testing/acceptance-matrix.md`, `fixtures/golden/` (Testfälle)
+- `docs/decisions/` (ADRs)
+- `docs/design/` (Bilder und Regelhierarchie)
+- `docs/legal/`, `docs/development/dependencies.md` (Lizenzierung)
+
+## Ergebnis
+
+Implementiere Panda Garden: Web/PWA und Android über React/TypeScript + Vite + Capacitor, PixiJS-Welt, React-Flow-Mealy-Editor, synchronisierte Tabelle, deterministic Core Engine, Level- und Welteditor, sichtbare debuggare Zusatzwelten, lokale Bibliothek und Fortschritt, Dateiimport/Export, mindestens sechs verifizierte eingebaute Level, hochwertige eigenständige Grafik und eine nachvollziehbare Git-Historie.
+
+### Funktionale Muss-Kriterien
+
+- Ein Panda auf quadratischem toroidal gekoppeltem Raster (mindestens 3×3) mit vier Blickrichtungen.
+- Grundobjekte Kirschblüte (sammelbar), Felsen (fest), Bonsai im Kübel (einzeln schiebbar); rein dekorative Ebenen getrennt.
+- Fünf Aktionen: `move`, `turnLeft`, `turnRight`, `pickBlossom`, `placeBlossom`.
+- Fünf boolesche Sensoren: `rockFront`, `rockLeft`, `rockRight`, `bonsaiFront`, `onBlossom` (ein Alias `potFront` darf nur im Importformat dokumentiert werden, nicht als sechster Sensor).
+- Frei wählbare Teilmenge (0 bis 5) aktiver Sensoren pro Automatenzustand; 3-wertige Bedingungen (`true`/`false`/`any`) und Erkennung von Überschneidungen.
+- Deterministische Mealy-Automaten mit genau einem Start- und speziellem Stop-Zustand; mehrere geordnete Aktionen pro Transition.
+- Atomare Schritte, klare Fehlermeldungen, vorwärts/rückwärts Debugger, Verlauf, Tempo, Start/Pause/Stopp/Reset.
+- Grafischer Editor und Übergangstabelle konsistent; mobile Tabelle als Hauptzugang.
+- Editor für Welten und für Level (eigener frei zugänglicher Modus), einschl. Aufgabenprüfung und mehrerer debuggbarer Testwelten.
+- Alle eingebauten Level haben maschinenlesbare Referenzautomaten; CI führt dieselben Automaten unverändert gegen alle Pflichtwelten aus.
+- Lokale IndexedDB-Projekte und Revision-gebundener Lernfortschritt; Backup und konfliktbewusster Restore.
+- Deutsch komplett, Lokalisierbarkeit vorbereitet, Tastatur/Touch und Barrierefreiheit berücksichtigt.
+- Kein Konto, Backend, Telemetrie, Blockly, Inventar, Tore, Druckplatten, Portale oder alter Kara-Import.
+
+### Visuals
+
+Lies `docs/design/visual-guidelines.md`. Erstelle echte spielgeeignete Sprites; die Bildtafeln in `docs/design/references/` sind inspirierende Konzeptbilder, deren Größen, Richtungen, Texte und sogar Logik teilweise falsch sind. **Verbindlich sind Spiel- und Grafikregeln, nicht der Bildinhalt.** Blüten sind immer gleich groß, auch bei Bonsai/Panda-Belegung oder beim Aufheben/Ablegen; Panda mit Augen, wenn er nach Süden schaut; Felsen deutlich kleiner als ein Rasterfeld.
+
+### Tech und Lizenzprüfung
+
+Installationsplan: `bootstrap/dependencies.json` und `bootstrap/commands.md`. Verifiziere zum Installationszeitpunkt stabile, kompatible Versionen; generiere Lockfile und echte Lizenzinventare. Keine unbekannten eingeschränkten Pakete ohne Entscheidung. Die Lizenz für den **eigenen** Code ist offen: keine Root-`LICENSE` anlegen.
+
+### Meilensteine
+
+1. Arbeitsumgebung, echte Paketverwaltung, Buildskripte, Lizenzinventar und Architekturtests.
+2. Frameworkunabhängige Core Engine mit Golden Tests und mindestens 90 % Branch-/Statement-Coverage.
+3. Raster-Renderer und Welteditor mit originalen, konsistenten Grafiken.
+4. Mealy-Editor + Tabelle + Validators, Synchronisation und Undo/Redo.
+5. Simulation, Debugger, reversible Snapshots, Tests und visuelle Regression.
+6. Levelsystem mit sichtbaren Testwelten, Referenzlösungen, Levelbearbeitung, lokalem Fortschritt.
+7. Speicherung, Austauschformate, Backups, responsive UX, Onboarding und Accessibility.
+8. PWA/Offline, Android/Emulator, CI, Dokumentation und Abschlusssicherung.
+
+Nach jedem Meilenstein: Checks ausführen, Fortschritt aktualisieren, relevanten ADR ergänzen, sinnvollen Git-Commit erstellen. Keine künstlich rückdatierte oder simulierte Historie.
+
+### Definition of Done
+
+`docs/specification/acceptance-criteria.md` und `docs/testing/acceptance-matrix.md` gelten vollständig. Nachweislich erfolgreiche Web- und Android-Emulator-Hauptabläufe. Nicht verifizierte Teile ehrlich benennen, statt sie als fertig auszugeben.
+
+### Abschlussbericht
+
+Gib alle tatsächlich verwendeten Versionsnummern, exakte Start-/Build-/Testbefehle, ausführbare Artefakt-Pfade, Android-Build-/Emulatorergebnisse, E2E-Ergebnisse, Coverage, Lizenzwarnungen, Git-Commit-Übersicht und offene Einschränkungen an.
+
+**Starte jetzt mit dem Preflight der bereitgestellten Dateien und der Implementierung; liefere nicht nur einen Plan.**

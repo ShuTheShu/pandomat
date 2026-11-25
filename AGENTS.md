@@ -1,0 +1,53 @@
+# AGENTS.md – Regeln für Coding-Agenten
+
+Diese Datei gilt für alle Aufgaben im Repository. Die Sprache der Anwendung und ihrer Dokumentation ist **Deutsch**; interne Codekennungen sind englisch.
+
+## Vor jeder Implementierung
+
+1. `README.md`, `BOOTSTRAP_AGENT_PROMPT.md`, `docs/specification/accepted-product-decisions.md`, `docs/specification/game-semantics.md` und relevante ADRs lesen.
+2. Unterschiede zu Referenzbildern erkennen: **Text-Spezifikation schlägt Bilder**.
+3. Prüfen, ob die Änderung v1-Scope betrifft; Erweiterungen benötigen eine bewusste Produktentscheidung.
+4. Erst vorhandene Dateien, Tests und `docs/development/progress.md` prüfen, bevor neue Strukturen angelegt werden.
+
+## Architektur und Semantik
+
+- `core` und `simulation` sind unabhängig von React, PixiJS, Capacitor und React Flow.
+- Ein simulierter Schritt ist deterministisch und atomar. Sensoren werden **vor** einer geordneten Aktionsfolge gelesen.
+- Die Welt ist toroidal; Bonsai schiebbar, Felsen starr; Blüten können unter Panda/Bonsai liegen.
+- Kein Inventar. `placeBlossom` verbraucht keine Ressourcen.
+- Sensoren werden **pro Zustand** ausgewählt, nicht global; bis zu fünf aktive Sensoren.
+- Der Stop-Zustand und Fehler/Manuell-Stopp/Schrittlimit sind verschiedene Ergebnisse.
+- Der laufende Debugger verwendet immutable Snapshots, nicht editierbare Quelldaten.
+- Der gleiche Automat wird für alle verpflichtenden Testwelten eines Levels geprüft.
+- Eigene Level entstehen ohne Konten/Rollen; eingebaute Level sind schreibgeschützt und können dupliziert werden.
+
+## UI und Design
+
+- Der grafische Mealy-Editor und die Übergangstabelle bearbeiten **ein gemeinsames Modell**.
+- Auf Telefonen ist die Tabelle der Haupteditor; der Graph bleibt zugänglich.
+- Nur die vier v1-Objekte sind interaktiv. Hütten, Brücken, Teiche, Laternen etc. nur Dekoration.
+- Panda in vier konsistenten Blickrichtungen; **Süden mit Augen**.
+- Blüte immer gleiche logische/renderseitige Größe, auch bei Aufnahme, Ablage und Überlagerung.
+- Felsen passen in ein Feld; Bonsai im **Kübel**, nicht unbestimmter Strauch.
+- Kein Blockly-Befehlseditor im ersten Release, auch wenn historische Bilder ihn zeigen.
+
+## Entwicklung und Git
+
+- In vertikalen, ausführbaren Meilensteinen arbeiten: erst Engine+Tests, dann Welt/UI, Editor, Aufgaben, Speicherung, Android.
+- Sinnvolle `feat:`, `fix:`, `test:`, `docs:`, `chore:` Conventional Commits **während** der tatsächlichen Arbeit erstellen.
+- Tests mit jedem fachlichen Feature; Fehler nicht mit `skip`/Abschaltung kaschieren.
+- Vor Commits relevante Checks ausführen; vor finaler Abgabe Typecheck/Lint/Tests/Web-Build/E2E sowie Android-Build oder transparenten Blocker dokumentieren.
+- Keine Secrets, generierte Artefakte, `node_modules`, `dist`, signing keys oder fremde unlizenzierte Assets committen.
+- `docs/development/progress.md` nach jedem Meilenstein aktualisieren; Behauptungen von 'fertig' nur mit Prüfnachweis.
+
+## Abhängigkeiten und Lizenzen
+
+- **Keine neue Lizenz für unseren eigenen Code festlegen.** `docs/legal/project-license.md` beachten.
+- Für jede neue Runtime-/Dev-/Android-Abhängigkeit Version, SPDX-Lizenz, Quelle und Notice-Pflichten in Git dokumentieren.
+- Keine kostenpflichtigen Pro-Templates, proprietären oder NC-Abhängigkeiten ohne dokumentierte Entscheidung.
+- `docs/legal/third-party-licenses.md` und `THIRD_PARTY_NOTICES.md` aus der realen Dependency-Auflösung fortschreiben.
+- Die momentan genannten Lizenzen sind **Vorprüfung**, keine auditierten transitive Dependencies.
+
+## Qualitätsgrenzen
+
+Keine tote UI, keine Schein-Tests, keine verdichteten Fehler, kein heimlicher Scope Creep, keine 'Android getestet'-Behauptung ohne Emulator-/Gerätetest. Ungeklärte Details als Entscheidung mit Begründung dokumentieren, nicht übergehen.
