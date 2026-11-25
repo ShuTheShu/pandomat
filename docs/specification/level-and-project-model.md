@@ -12,7 +12,7 @@
 
 ## 2. Levelstruktur
 
-Empfohlene Hauptfelder: `format`, `schemaVersion`, `id`, `revision`, `metadata` (`title`, `description`, `author`, `difficulty`, `tags`), `testCases[]`, `hints[]`. Ein Testfall hat `id`, `name`, `role: main|additional`, `required: boolean`, `world`, `success: {all:[...]}`, `maxSteps` und `visibility: visible` (v1 einzig erlaubt). Mindestens ein Hauptfall; eindeutige IDs. Ein Level ist **kein beliebiges Script**.
+Empfohlene Hauptfelder: `format`, `schemaVersion`, `id`, `revision`, `metadata` (`title`, `description`, `author`, `difficulty`, `tags`), `testCases[]`, `hints[]`. Ein Testfall hat `id`, `name`, `role: main|additional`, `required: boolean`, `world`, `successCriteria: {all:[...]}`, `maxSteps` und `visibility: visible` (v1 einzig erlaubt). Mindestens ein Hauptfall; eindeutige IDs. Ein Level ist **kein beliebiges Script**.
 
 Kriterien in v1: `haltedNormally`, `noBlossomsRemaining`, `pandaAt`, `pandaFacing`, `blossomAt`, `bonsaiAt`; optional `maxSteps` als Runner-Grenze. Kombinierbarkeit über `all`, nicht beliebiges JS. Erfolg einer Welt benötigt grundsätzlich `haltedNormally` plus ihre definierten Bedingungen. `required=false` ist informativ und darf nicht fälschlich `completed` verhindern.
 
@@ -22,7 +22,7 @@ Jeder Lauf startet mit **identischem Automatensnapshot**, aber unabhängigem Wel
 
 ## 4. Referenzlösungen
 
-Jedes **mitgelieferte** Level hat einen gespeicherten Referenz-Mealy-Automaten in `fixtures/levels/reference/` oder einem gleichwertigen, getrennten Verzeichnis. Der vollständige Runner muss ihn ohne Änderung gegen **alle required-Welten** ausführen und die Ziele nach normalem Halt erfüllen. Diese Fixtures sind Teil der CI-Suite und müssen mit Levelrevision und Engine-Schema versioniert sein.
+Jedes **mitgelieferte** Level hat einen gespeicherten Referenz-Mealy-Automaten in `fixtures/levels/` (Datei `seed-reference-automata.json`, Format `panda-garden-seed-reference-automata`; später gleichwertig `fixtures/levels/reference/<levelId>.r<revision>.json`), getrennt von den Leveldateien. Der vollständige Runner muss ihn ohne Änderung gegen **alle required-Welten** ausführen und die Ziele nach normalem Halt erfüllen. Diese Fixtures sind Teil der CI-Suite und müssen mit Levelrevision und Engine-Schema versioniert sein.
 
 Für selbst erstellte Level ist eine Referenzlösung optional; wenn keine validierte Referenzlösung existiert, steht im Editor **„Lösbarkeit nicht bestätigt“**. Eine allgemeine automatische Suche nach Lösungen ist nicht verlangt. Referenzlösungen sind nicht Teil von Endnutzer-Levelpaketen, sofern man sie nicht ausdrücklich exportiert.
 

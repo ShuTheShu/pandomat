@@ -9,7 +9,7 @@ Diese Fälle sind verpflichtende Akzeptanztests. Zusätzlich sind Property-based
 | TOR-03 | Torus | Panda bei `(x,0)`, Blick Norden, `move` | Panda bei `(x,H-1)` | Unit |
 | TOR-04 | Torus | Panda bei `(x,H-1)`, Blick Süden, `move` | Panda bei `(x,0)` | Unit |
 | TOR-05 | Sensoren | Felsen auf gegenüberliegendem Randfeld | Sensor in Richtung des Randes erkennt Felsen | Unit |
-| TOR-06 | Sensoren | Bonsai auf gegenüberliegendem Randfeld | `potFront` erkennt Bonsai | Unit |
+| TOR-06 | Sensoren | Bonsai auf gegenüberliegendem Randfeld | `bonsaiFront` erkennt Bonsai | Unit |
 | TOR-07 | Schieben | Bonsai am Rand, Ziel auf Gegenseite frei | Panda und Bonsai bewegen sich korrekt gewrappt | Unit/Integration |
 | TOR-08 | Schieben | Bonsai am Rand, Ziel auf Gegenseite blockiert | Atomarer Fehler, Welt unverändert | Unit |
 | TOR-09 | Grafik | Panda überschreitet Rand | Eindeutig lesbare Überquerung; genau ein logischer Schritt | E2E/Visuell |
@@ -38,5 +38,5 @@ Diese Fälle sind verpflichtende Akzeptanztests. Zusätzlich sind Property-based
 - Alle oben genannten Tests wurden implementiert und bestehen.
 - Mindestens ein Android-Emulator-Test deckt Zugänglichkeit des Leveleditors, Speichern und Fortschritt über einen Neustart ab.
 - CI führt alle Referenzlösungen für mitgelieferte Level aus.
-- Die vier ADRs stehen auf `Accepted` und stimmen mit Code und Dokumentation überein.
+- ADR-005 sowie ADR-016 bis ADR-018 (die vier ADRs zu PD-001 bis PD-004) stehen auf `Accepted` und stimmen mit Code und Dokumentation überein.
 - Änderungen an diesen Entscheidungen benötigen einen neuen ADR beziehungsweise die explizite Ablösung eines bestehenden ADRs.
