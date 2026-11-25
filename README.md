@@ -1,10 +1,10 @@
 # Panda Garden – agentenbereites Spezifikations-Repository
 
-**Status: Spezifikationspaket, noch keine implementierte Anwendung.** Stand: 25. November 2026.
+**Status: Spezifikation plus technisches Grundgerüst (M1, Teil Toolchain).** Stand: 25. November 2026. Toolchain, Prüfkette und eine deutschsprachige Start-Shell laufen; Spiellogik, Editoren und Android sind noch nicht implementiert. Befehle: [`docs/development/environment.md`](docs/development/environment.md), Stand: [`docs/development/progress.md`](docs/development/progress.md).
 
 Panda Garden ist eine eigenständige, deutschsprachige, offlinefähige Lernumgebung für deterministische Mealy-Automaten. Ein Panda bewegt sich durch einen Zen-inspirierten Garten; Lernende erstellen Programme als Zustandsdiagramm oder Übergangstabelle. Ein Web-/PWA-Build und eine Android-App auf Basis derselben React/TypeScript-Codebasis sind das Entwicklungsziel.
 
-Dieses Repository liefert **den vollständigen Entwicklungsauftrag**, konsolidierte Produktentscheidungen (PD-001–PD-010), 28 Architecture Decision Records, Coding Guidelines, UI-/Grafikreferenzen, formale Spielregeln, Level-/Projektformate, QA-Vorgaben, Golden-Fixtures, Lizenz- und Dependency-Recherchen. Die Engine, UI, Android-App und CI sind noch **nicht implementiert oder erfolgreich gebaut**. Die benötigten Abhängigkeiten sind als Installationsplan aufgeführt, nicht als bereits gelockte oder installierte Software.
+Dieses Repository liefert **den vollständigen Entwicklungsauftrag**, konsolidierte Produktentscheidungen (PD-001–PD-010), 28 Architecture Decision Records, Coding Guidelines, UI-/Grafikreferenzen, formale Spielregeln, Level-/Projektformate, QA-Vorgaben, Golden-Fixtures, Lizenz- und Dependency-Recherchen. Engine, Editoren, Android-App und CI sind noch **nicht implementiert**. Die npm-Abhängigkeiten sind installiert und in `pnpm-lock.yaml` fixiert.
 
 ## Sofortiger Einstieg für einen Coding-Agenten
 

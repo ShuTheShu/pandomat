@@ -1,7 +1,6 @@
-# Abhängigkeiten – Vorprüfung und Installationsplan (25.11.2026)
+# Abhängigkeiten – Plan und installierter Stand
 
-**Wichtig:** Das vorliegende Starter-Repo ist ein **Dokumentationspaket**, nicht das installierte Softwareprojekt. Es gibt bewusst noch **kein** `pnpm-lock.yaml`, keine `node_modules/` und keine verifizierte konkrete Versionenkombination. `bootstrap/dependencies.json` listet zu installierende Pakete. Der Agent muss bei Implementierungsbeginn Versionen, Engine Requirements, Peer Dependencies und **Lizenz der konkreten Release-Version** prüfen, installieren, im Lockfile festhalten und Lizenzreport in Git dokumentieren. Es wäre irreführend, nicht installierte Versionen als geprüft zu markieren.
-
+**Stand 25.11.2026 (M1):** Die Abhängigkeiten sind mit pnpm 12.23.0 installiert und in `package.json` (exakte Versionen) sowie `pnpm-lock.yaml` fixiert. Die **installierten Versionen und geprüften Lizenzen** stehen in [`../legal/third-party-licenses.md`](../legal/third-party-licenses.md) und maschinenlesbar in `docs/legal/npm-license-report.json`; Versionsentscheidungen (u. a. TypeScript 6.0.3) in [`environment.md`](environment.md). Die Tabellen unten sind der ursprüngliche Plan mit Begründung je Paket.
 ## Runtime / UI
 
 | Paket | Funktion | Vorläufige Lizenz | Originalquelle |

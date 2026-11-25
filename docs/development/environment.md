@@ -1,21 +1,51 @@
-# Arbeitsumgebung vorbereiten
+# Arbeitsumgebung
 
-## Voraussetzungen
+## Geprüfte Umgebung (25.11.2026, M1)
 
-Git, Node.js in von den gewählten Paketen unterstützter LTS-Version, `corepack`/pnpm, Android Studio, Android SDK und Emulator, passendes JDK/Gradle, Browser mit Playwright-Unterstützung sowie Python 3 für den Starter-Kit-Preflight.
+| Werkzeug | Version | Hinweis |
+|---|---|---|
+| Windows 11 Pro | 10.0.26200 | Entwicklungsrechner |
+| Git | 2.56.1.windows.1 | `.gitattributes` erzwingt LF im Arbeitsverzeichnis |
+| Node.js | 26.13.1 | `package.json` verlangt `>=22.12.0` (Vitest 5, Capacitor 8) |
+| npm | 11.20.0 | nur zur Installation von pnpm |
+| pnpm | 12.23.0 | `packageManager` in `package.json`; Corepack ist ab Node 25 nicht mehr enthalten, daher `npm install -g pnpm@12.23.0` |
+| Python | 3.9.7 | Spezifikations-Preflight; `jsonschema` (optional) für die Schema-Validierung der Fixtures |
+| Playwright-Browser | Chromium 1255, Firefox 1572, WebKit 2388 | `pnpm exec playwright install chromium firefox webkit` |
+| Android SDK / JDK / Emulator | – | noch nicht eingerichtet (M7) |
 
-## Preflight
+### Versionsentscheidungen
+
+- **TypeScript 6.0.3 statt 7.0.2:** `typescript-eslint` 8.74 unterstützt TypeScript nur `<6.1`. Ein Wechsel auf TypeScript 7 folgt, sobald `typescript-eslint` ihn unterstützt; die Architekturtests nutzen die JS-Compiler-API von TypeScript 6.
+- **pnpm `minimumReleaseAge`:** pnpm 12 lehnt Pakete ab, die jünger als 24 Stunden sind. Statt Ausnahmen einzutragen, wurden die jeweils letzten älteren Versionen gewählt (`vitest`/`@vitest/coverage-v8` 5.1.1, `@types/node` 26.6.6, `@types/react` 19.3.0).
+- **Ausstehende pnpm-Freigabe „pixi.js skills“:** `pixi.js` hat keine Install-Skripte; pnpm meldet nur ein mitgeliefertes `skills`-Verzeichnis für KI-Agenten. Es wird für die App nicht benötigt und bewusst **nicht** freigegeben (`pnpm approve` nicht ausführen).
+- **ESLint statt oxlint:** Das aktuelle Vite-Gerüst bringt oxlint mit; gemäß Plan wird ESLint mit `typescript-eslint` verwendet (Modulgrenzen, typbasierte Regeln).
+
+## Einrichtung
 
 ```bash
-python3 tools/validate_bundle.py
+npm install -g pnpm@12.23.0       # falls pnpm fehlt
+pnpm install                      # exakt nach pnpm-lock.yaml
+pnpm exec playwright install chromium firefox webkit
 ```
 
-Dies validiert nur das Dokumentationspaket und die Fixtures, **nicht** die App.
+## Befehle
 
-## Initialisierung der Anwendung durch den Agenten
+| Befehl | Zweck |
+|---|---|
+| `pnpm dev` | Entwicklungsserver (http://localhost:5173) |
+| `pnpm build` | Typecheck + Produktions-Build nach `dist/` |
+| `pnpm preview` | Build lokal ausliefern (http://localhost:4173) |
+| `pnpm typecheck` | `tsc -b` über core (ohne DOM), app, test, node |
+| `pnpm lint` | ESLint, keine Warnungen erlaubt |
+| `pnpm format` / `pnpm format:check` | Prettier |
+| `pnpm test` / `pnpm test:coverage` | Vitest (Projekte `node` und `dom`), Coverage-Gate 90 % für `core`/`simulation` |
+| `pnpm test:e2e` | Playwright gegen den Produktions-Build, 6 Browser-/Viewport-Projekte inkl. axe |
+| `pnpm spec:check` | `tools/validate_bundle.py` mit `python3`, `python` oder `py -3` |
+| `pnpm licenses:check` / `pnpm licenses:update` | Lizenzprüfung und Bericht nach ADR-027 |
+| `pnpm check` | spec:check, typecheck, lint, format:check, test, licenses:check |
 
-Siehe `bootstrap/commands.md`. Das App-Paket `package.json` und Lockfile werden erst dann generiert. Die bestehende Ordnerstruktur, Grafiken, ADRs und Git-Commits müssen erhalten bleiben. Vor allem keine Lizenzentscheidung automatisch treffen.
+Vor einem Merge zusätzlich `pnpm build` und `pnpm test:e2e` (siehe Coding Guidelines §10).
 
 ## Android
 
-Ein Android Virtual Device nach offizieller Capacitor-/Android-Dokumentation anlegen und dokumentieren: Android API-Level, Systemimage, Auflösung, Emulator-Version. Installieren/Starten/Orientierung/Dateiimport/Offline/Datenerhalt prüfen. Nie einen Emulator-Test behaupten, der mangels SDK nicht durchgeführt wurde.
+Ein Android Virtual Device nach offizieller Capacitor-/Android-Dokumentation anlegen und dokumentieren: Android API-Level, Systemimage, Auflösung, Emulator-Version. Installieren/Starten/Orientierung/Dateiimport/Offline/Datenerhalt prüfen. Nie einen Emulator-Test behaupten, der mangels SDK nicht durchgeführt wurde. (Meilenstein M7.)
