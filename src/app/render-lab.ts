@@ -2,7 +2,8 @@
 // Built only with PANDA_RENDER_LAB=1 (see vite.config.ts); never part of the shipped app.
 import { validateWorld } from '../core/world'
 import { WorldRenderer } from '../render/world-renderer'
-import { RENDER_LAB_CASES } from './render-lab-cases'
+import type { World } from '../core/types'
+import { RENDER_LAB_ANIMATIONS, RENDER_LAB_CASES } from './render-lab-cases'
 
 declare global {
   interface Window {
@@ -10,15 +11,29 @@ declare global {
   }
 }
 
-async function main(): Promise<void> {
-  const name = new URLSearchParams(window.location.search).get('case') ?? 'objects'
-  const world = RENDER_LAB_CASES[name]
-  const host = document.getElementById('lab')
-  if (world === undefined || host === null) throw new Error(`unknown render lab case: ${name}`)
+function checked(name: string, world: World | undefined): World {
+  if (world === undefined) throw new Error(`unknown render lab case: ${name}`)
   const errors = validateWorld(world)
   if (errors.length > 0) throw new Error(`invalid fixture ${name}: ${errors.map((e) => e.code).join(', ')}`)
+  return world
+}
+
+async function main(): Promise<void> {
+  const params = new URLSearchParams(window.location.search)
+  const host = document.getElementById('lab')
+  if (host === null) throw new Error('render lab host missing')
+  const animation = params.get('anim')
   const renderer = await WorldRenderer.create(host)
-  renderer.setState({ world, gridVisible: true })
+  if (animation === null) {
+    const name = params.get('case') ?? 'objects'
+    renderer.setState({ world: checked(name, RENDER_LAB_CASES[name]), gridVisible: true })
+  } else {
+    const frames = RENDER_LAB_ANIMATIONS[animation]
+    const progress = Number(params.get('k') ?? '0.5')
+    renderer.showInterpolated(checked(animation, frames?.prev), checked(animation, frames?.next), progress, {
+      gridVisible: true,
+    })
+  }
   window.pandaRenderLab = { ready: true, scene: renderer.sceneSummary() }
   host.dataset.ready = 'true'
 }

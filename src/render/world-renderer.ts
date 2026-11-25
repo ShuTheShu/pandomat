@@ -62,6 +62,7 @@ export class WorldRenderer {
   private userMovedCamera = false
   private cameraListener: ((camera: Camera) => void) | undefined
   private animationHandle: number | undefined
+  private drawn: { placement: SpritePlacement; sprite: Sprite }[] = []
   private readonly app: Application
   private readonly host: HTMLElement
   private readonly textures: Record<SpriteId, Texture>
@@ -261,21 +262,22 @@ export class WorldRenderer {
   }
 
   /** Drawn sprites with their effective size in board units (semantic checks in the render lab). */
-  sceneSummary(): { sprite: string; layer: LayerId; width: number; height: number; ghost: boolean }[] {
-    const summary: { sprite: string; layer: LayerId; width: number; height: number; ghost: boolean }[] = []
-    for (const [layer, container] of this.layers) {
-      for (const child of container.children) {
-        if (!(child instanceof Sprite)) continue
-        summary.push({
-          sprite: child.label,
-          layer,
-          width: Math.abs(child.width),
-          height: Math.abs(child.height),
-          ghost: child.alpha < 1,
-        })
-      }
-    }
-    return summary
+  sceneSummary(): {
+    sprite: string
+    layer: LayerId
+    width: number
+    height: number
+    ghost: boolean
+    alpha: number
+  }[] {
+    return this.drawn.map(({ placement, sprite }) => ({
+      sprite: placement.sprite,
+      layer: placement.layer,
+      width: Math.abs(sprite.width),
+      height: Math.abs(sprite.height),
+      ghost: placement.ghost,
+      alpha: sprite.alpha,
+    }))
   }
 
   resize(): void {
@@ -354,9 +356,9 @@ export class WorldRenderer {
     for (const layer of this.layers.values()) {
       for (const child of layer.removeChildren()) child.destroy()
     }
+    this.drawn = []
     for (const p of placements) {
       const sprite = new Sprite(this.textures[p.sprite])
-      sprite.label = p.sprite
       sprite.anchor.set(0.5)
       sprite.position.set(p.cx + TILE, p.cy + TILE)
       sprite.width = p.width
@@ -364,6 +366,7 @@ export class WorldRenderer {
       if (p.mirrored) sprite.scale.x *= -1
       sprite.alpha = (p.ghost ? GHOST_ALPHA : 1) * (p.alpha ?? 1)
       this.layers.get(p.layer)?.addChild(sprite)
+      this.drawn.push({ placement: p, sprite })
     }
   }
 

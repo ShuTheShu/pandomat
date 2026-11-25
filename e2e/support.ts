@@ -1,8 +1,8 @@
 import type { Locator, Page } from '@playwright/test'
 
 /** Opens the sandbox world editor and waits until the PixiJS scene is ready. */
-export async function openWorldEditor(page: Page): Promise<Locator> {
-  await page.goto('/#/sandbox/world')
+export async function openWorldEditor(page: Page, navigate = true): Promise<Locator> {
+  if (navigate) await page.goto('/#/sandbox/world')
   const canvas = page.getByRole('application')
   await canvas.and(page.locator('[data-ready="true"]')).waitFor({ timeout: 30_000 })
   return canvas
@@ -26,4 +26,9 @@ export async function clickCell(page: Page, canvas: Locator, x: number, y: numbe
 
 export function objectList(page: Page): Locator {
   return page.getByRole('region', { name: 'Objekte in der Welt' })
+}
+
+/** The editable world section of the sandbox. */
+export function worldSection(page: Page): Locator {
+  return page.getByRole('region', { name: 'Welt gestalten' })
 }

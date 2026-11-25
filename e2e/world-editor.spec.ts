@@ -1,15 +1,16 @@
 // World editor (requirements §C, PD-001, PD-010) in every browser/viewport project.
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
-import { cellCenter, clickCell, objectList, openWorldEditor } from './support'
+import { cellCenter, clickCell, objectList, openWorldEditor, worldSection } from './support'
 
-test('opens from the start page and explains the torus', async ({ page }) => {
+test('opens the sandbox from the start page; the world view explains the torus', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('link', { name: 'Welteditor öffnen' }).click()
-  await expect(page.getByRole('heading', { level: 1, name: 'Sandbox: Welt gestalten' })).toBeVisible()
-  await expect(page).toHaveTitle('Sandbox: Welt gestalten – Panda Garden')
+  await page.getByRole('link', { name: 'Sandbox öffnen' }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Sandbox' })).toBeVisible()
+  await expect(page).toHaveTitle('Sandbox – Panda Garden')
+  await openWorldEditor(page)
+  await expect(page.getByRole('heading', { level: 2, name: 'Welt gestalten' })).toBeVisible()
   await expect(page.getByText('Diese Welt hat keine Mauern')).toBeVisible()
-  await expect(page.locator('[data-ready="true"]')).toHaveCount(1, { timeout: 30_000 })
 })
 
 test('keyboard only: move the cursor, place, get a rejection, undo and redo', async ({ page }) => {
@@ -32,7 +33,7 @@ test('keyboard only: move the cursor, place, get a rejection, undo and redo', as
 
   await page.keyboard.press('Control+z')
   await expect(list).toContainText('0 Felsen')
-  await page.getByRole('button', { name: 'Wiederholen' }).click()
+  await worldSection(page).getByRole('button', { name: 'Wiederholen' }).click()
   await expect(list).toContainText('1 Felsen')
 })
 
@@ -52,7 +53,7 @@ test('pointer: place a bonsai, paint rocks in one drag and undo the drag at once
   await page.mouse.move(end.x, end.y, { steps: 12 })
   await page.mouse.up()
   await expect(list).toContainText('4 Felsen')
-  await page.getByRole('button', { name: 'Rückgängig' }).click()
+  await worldSection(page).getByRole('button', { name: 'Rückgängig' }).click()
   await expect(list).toContainText('0 Felsen')
   await expect(list).toContainText('1 Bonsai')
 })
@@ -91,9 +92,9 @@ test('resize with preview of removed objects; invalid sizes cannot be applied', 
 test('zoom buttons change the cell size and the overview restores it', async ({ page }) => {
   const canvas = await openWorldEditor(page)
   const initial = Number(await canvas.getAttribute('data-cell-size'))
-  await page.getByRole('button', { name: 'Vergrößern' }).click()
+  await page.getByRole('button', { name: 'Vergrößern', exact: true }).click()
   await expect.poll(async () => Number(await canvas.getAttribute('data-cell-size'))).toBeGreaterThan(initial)
-  await page.getByRole('button', { name: 'Gesamtansicht' }).click()
+  await page.getByRole('button', { name: 'Gesamtansicht', exact: true }).click()
   await expect.poll(async () => Number(await canvas.getAttribute('data-cell-size'))).toBeCloseTo(initial, 3)
 })
 

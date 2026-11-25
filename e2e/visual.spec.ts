@@ -16,7 +16,7 @@ const LAB_CASES = [
   'world-20',
 ] as const
 
-type LabWindow = Window & { pandaRenderLab?: { scene: SceneSprite[] } }
+type LabWindow = Window & { pandaRenderLab?: { scene: (SceneSprite & { alpha: number })[] } }
 
 interface SceneSprite {
   sprite: string
@@ -64,6 +64,97 @@ test.describe('render lab', () => {
       sizes.push(`${panda?.width.toFixed(3)}x${panda?.height.toFixed(3)}`)
     }
     expect(new Set(sizes).size).toBe(1)
+  })
+})
+
+test.describe('animation frames (case 3)', () => {
+  test.beforeEach(() => {
+    test.skip(
+      test.info().project.name !== 'chromium-desktop',
+      'pixel baselines exist for chromium-desktop only',
+    )
+  })
+
+  for (const name of ['anim-pick', 'anim-place', 'anim-move-wrap', 'anim-push'] as const) {
+    test(`renders ${name} halfway`, async ({ page }) => {
+      await page.goto(`/render-lab.html?anim=${name}&k=0.5`)
+      await expect(page.locator('#lab[data-ready="true"]')).toHaveCount(1, { timeout: 30_000 })
+      await expect(page.locator('#lab')).toHaveScreenshot(`${name}.png`)
+    })
+  }
+
+  test('picking and placing keep the blossom size and differ visibly in direction', async ({ page }) => {
+    const sample = async (name: string, k: number) => {
+      await page.goto(`/render-lab.html?anim=${name}&k=${String(k)}`)
+      await expect(page.locator('#lab[data-ready="true"]')).toHaveCount(1, { timeout: 30_000 })
+      const scene = await page.evaluate(() => (window as LabWindow).pandaRenderLab?.scene ?? [])
+      const blossom = scene.find((s) => s.sprite === 'blossom' && !s.ghost)
+      if (blossom === undefined) throw new Error(`no blossom in ${name}`)
+      return blossom
+    }
+    const pickStart = await sample('anim-pick', 0.2)
+    const pickEnd = await sample('anim-pick', 0.8)
+    const placeStart = await sample('anim-place', 0.2)
+    const placeEnd = await sample('anim-place', 0.8)
+    expect(new Set([pickStart, pickEnd, placeStart, placeEnd].map((b) => b.width.toFixed(3))).size).toBe(1)
+    // Picking fades out, placing fades in.
+    expect(pickStart.alpha).toBeGreaterThan(pickEnd.alpha)
+    expect(placeStart.alpha).toBeLessThan(placeEnd.alpha)
+  })
+})
+
+test.describe('program editor screenshots (cases 7 and 8)', () => {
+  test.beforeEach(() => {
+    test.skip(
+      test.info().project.name !== 'chromium-desktop',
+      'pixel baselines exist for chromium-desktop only',
+    )
+  })
+
+  test('graph with three states, self loop, start, stop and the last rule highlighted', async ({ page }) => {
+    await page.goto('/#/sandbox/table')
+    const add = (state: string) => page.getByRole('button', { name: `Regel zu „${state}“ hinzufügen` })
+    await page.getByRole('checkbox', { name: 'Felsen vorne' }).check()
+    await add('Zustand 1').click()
+    await add('Zustand 1').click()
+    await page.getByLabel('Aktion zu Regel 2 in „Zustand 1“ hinzufügen').selectOption('move')
+    await page.getByRole('button', { name: 'Zustand hinzufügen' }).click()
+    await page.getByRole('button', { name: 'Zustand hinzufügen' }).click()
+    await page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“').selectOption({ label: 'Zustand 2' })
+    await add('Zustand 2').click()
+    await page.getByLabel('Folgezustand für Regel 1 in „Zustand 2“').selectOption({ label: 'Zustand 3' })
+    await page.getByLabel('Aktion zu Regel 1 in „Zustand 2“ hinzufügen').selectOption('turnLeft')
+    await add('Zustand 3').click()
+    await page.getByLabel('Folgezustand für Regel 1 in „Zustand 3“').selectOption('STOP')
+    await page.getByRole('button', { name: 'Einzelschritt' }).click()
+    await page.getByRole('link', { name: 'Graph', exact: true }).click()
+    const graph = page.locator('.program-graph')
+    await expect(graph.locator('.graph-node')).toHaveCount(4)
+    await expect(graph.locator('.edge-label.is-last')).toHaveCount(1)
+    await page.mouse.move(0, 0)
+    await expect(graph).toHaveScreenshot('graph-three-states.png')
+  })
+
+  test('table with zero, one and five selected sensors', async ({ page }) => {
+    await page.goto('/#/sandbox/table')
+    await page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' }).click()
+    await page.getByRole('button', { name: 'Zustand hinzufügen' }).click()
+    await page.getByRole('checkbox', { name: 'Auf Blüte' }).nth(1).check()
+    await page.getByRole('button', { name: 'Regel zu „Zustand 2“ hinzufügen' }).click()
+    await page.getByRole('button', { name: 'Regel zu „Zustand 2“ hinzufügen' }).click()
+    await page.getByRole('button', { name: 'Zustand hinzufügen' }).click()
+    for (const sensor of ['Felsen vorne', 'Felsen links', 'Felsen rechts', 'Bonsai vorne', 'Auf Blüte']) {
+      await page
+        .getByRole('group', { name: 'Aktive Sensoren von „Zustand 3“' })
+        .getByRole('checkbox', { name: sensor })
+        .check()
+    }
+    await page.getByRole('button', { name: 'Regel zu „Zustand 3“ hinzufügen' }).click()
+    await expect(
+      page.getByRole('table', { name: 'Regeln von „Zustand 3“' }).getByRole('columnheader'),
+    ).toHaveCount(9)
+    await page.mouse.move(0, 0)
+    await expect(page.locator('.transition-table')).toHaveScreenshot('table-0-1-5-sensors.png')
   })
 })
 

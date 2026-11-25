@@ -59,3 +59,31 @@ export const RENDER_LAB_CASES: Readonly<Record<string, World>> = {
   'world-12': pattern(12),
   'world-20': pattern(20),
 }
+
+/** Frozen animation frames (visual regression case 3): the action between `prev` and `next`. */
+export const RENDER_LAB_ANIMATIONS: Readonly<Record<string, { prev: World; next: World }>> = {
+  'anim-pick': {
+    prev: { ...base(4, 3, { x: 1, y: 1, direction: 'east' }), blossoms: [{ x: 1, y: 1 }] },
+    next: base(4, 3, { x: 1, y: 1, direction: 'east' }),
+  },
+  'anim-place': {
+    prev: base(4, 3, { x: 1, y: 1, direction: 'east' }),
+    next: { ...base(4, 3, { x: 1, y: 1, direction: 'east' }), blossoms: [{ x: 1, y: 1 }] },
+  },
+  'anim-move-wrap': {
+    prev: base(4, 3, { x: 3, y: 1, direction: 'east' }),
+    next: base(4, 3, { x: 0, y: 1, direction: 'east' }),
+  },
+  'anim-push': {
+    prev: {
+      ...base(5, 3, { x: 1, y: 1, direction: 'east' }),
+      bonsais: [{ x: 2, y: 1 }],
+      blossoms: [{ x: 2, y: 1 }],
+    },
+    next: {
+      ...base(5, 3, { x: 2, y: 1, direction: 'east' }),
+      bonsais: [{ x: 3, y: 1 }],
+      blossoms: [{ x: 2, y: 1 }],
+    },
+  },
+}
