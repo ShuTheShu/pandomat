@@ -6,15 +6,15 @@
 
 **Level:** ID/Revision/Metadaten/Haupttestwelt/weitere sichtbare Testwelten, Prüfbedingungen/Schrittlimit/Hinweise; kein Schüler-Automat. Eine Testwelt ist vollständig debuggbar. Mitgelieferte Level haben gesonderte maschinenlesbare Referenzlösungen.
 
-**Project:** Eigener Automat, bearbeitbarer Arbeitsstand (Welt im Sandbox-Modus), zugeordnetes Level (`id`, `revision`) und editierbare UI-Informationen. Projektänderungen dürfen eingebautes Level nie verändern.
+**Project:** Eigener Automat, bearbeitbarer Arbeitsstand (Welt im Sandbox-Modus), zugeordnetes Level (`id`, `revision`) und editierbare UI-Informationen im Abschnitt `editor` (Knotenpositionen des Graphen, ADR-022). Das Layout gehört nicht zum Automaten und geht nicht in den Automaten-Hash ein. Projektänderungen dürfen eingebautes Level nie verändern.
 
 **Progress/Backup:** lokal gespeicherte Statuswerte und Artefakte; Fortschritt wird nicht durch Projekt- oder Levelexport offengelegt.
 
 ## 2. Levelstruktur
 
-Empfohlene Hauptfelder: `format`, `schemaVersion`, `id`, `revision`, `metadata` (`title`, `description`, `author`, `difficulty`, `tags`), `testCases[]`, `hints[]`. Ein Testfall hat `id`, `name`, `role: main|additional`, `required: boolean`, `world`, `successCriteria: {all:[...]}`, `maxSteps` und `visibility: visible` (v1 einzig erlaubt). Mindestens ein Hauptfall; eindeutige IDs. Ein Level ist **kein beliebiges Script**.
+Hauptfelder: `format`, `schemaVersion`, `id`, `revision`, `metadata` (`title`, `description`, `author`, `difficulty`, `tags`), optional `sourceLevel` (`{id, revision}` des kopierten Originals), `testCases[]`, `hints[]`. Verbindlich ist `fixtures/schemas/level-v1.schema.json`. Ein Testfall hat `id`, `name`, `role: main|additional`, `required: boolean`, `world`, `successCriteria: {all:[...]}`, `maxSteps` und `visibility: visible` (v1 einzig erlaubt). Mindestens ein Hauptfall; eindeutige IDs. Ein Level ist **kein beliebiges Script**.
 
-Kriterien in v1: `haltedNormally`, `noBlossomsRemaining`, `pandaAt`, `pandaFacing`, `blossomAt`, `bonsaiAt`; optional `maxSteps` als Runner-Grenze. Kombinierbarkeit über `all`, nicht beliebiges JS. Erfolg einer Welt benötigt grundsätzlich `haltedNormally` plus ihre definierten Bedingungen. `required=false` ist informativ und darf nicht fälschlich `completed` verhindern.
+Kriterien in v1: `haltedNormally`, `noBlossomsRemaining`, `pandaAt`, `pandaFacing`, `blossomAt`, `bonsaiAt`. Das Schrittlimit ist kein Kriterium, sondern das Pflichtfeld `maxSteps` der Testwelt (PD-005). Kombinierbarkeit über `all`, nicht beliebiges JS. `haltedNormally` steht in jeder Testwelt explizit in `successCriteria.all`. Genau eine Testwelt hat `role: main` und ist `required: true`. `required=false` ist informativ und darf nicht fälschlich `completed` verhindern.
 
 ## 3. Testwelten und Debugger
 
@@ -28,7 +28,7 @@ Für selbst erstellte Level ist eine Referenzlösung optional; wenn keine validi
 
 ## 5. Schreibschutz und Levelbearbeitung
 
-Eingebaute Level sind unveränderlich. `Als eigenes Level kopieren` erstellt eine neue stabile ID mit `sourceLevel`-Hinweis; die Kopie gehört der lokalen Bibliothek. Leveleditor ist allen Nutzern ohne Anmeldung zugänglich. Vorschau und Editieren sind getrennte Modi. Testwelten im Lernmodus sind read-only, aber dürfen in Sandbox kopiert werden.
+Eingebaute Level sind unveränderlich; ob ein Level eingebaut ist, ergibt sich nur aus seiner Herkunft im App-Bundle (PD-008). `Als eigenes Level kopieren` erstellt eine neue stabile ID `custom-<UUID>` mit `sourceLevel: {id, revision}`; die Kopie gehört der lokalen Bibliothek. Leveleditor ist allen Nutzern ohne Anmeldung zugänglich. Vorschau und Editieren sind getrennte Modi. Testwelten im Lernmodus sind read-only, aber dürfen in Sandbox kopiert werden.
 
 ## 6. Lokaler Fortschritt
 

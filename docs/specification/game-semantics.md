@@ -41,7 +41,7 @@ Ein Bonsai gilt für `rockFront` **nicht** als Felsen. Die Belegung einer Blüte
 
 ## 5. Automaten
 
-Ein Mealy-Automat besitzt eindeutige Zustand-IDs, genau einen Startzustand, genau einen eingebauten terminalen Stop-Zustand, für jeden normalen Zustand eine **Teilmenge** der fünf Sensoren und Transitionen mit Bedingungsvektor, geordneter Aktionsfolge und Folgezustand. Sensorbedingungen sind für die **ausgewählten** Sensoren `true|false|any`.
+Ein Mealy-Automat besitzt eindeutige Zustand-IDs, genau einen Startzustand, genau einen eingebauten terminalen Stop-Zustand mit der reservierten ID `STOP` (PD-006), für jeden normalen Zustand eine **Teilmenge** der fünf Sensoren und Transitionen mit Bedingungsvektor, geordneter Aktionsfolge und Folgezustand. Sensorbedingungen sind für die **ausgewählten** Sensoren `true|false|any`; jede Transition nennt jeden ausgewählten Sensor ihres Quellzustands genau einmal.
 
 Nicht ausgewählte Sensoren dürfen auf Transitionen nicht entscheidungswirksam sein. Die gewählten Sensoren sind **pro Zustand** konfigurierbar. 0 ausgewählte Sensoren → maximal eine widerspruchsfreie bedingungslose Regel, 5 → maximal 32 vollständig spezifische Kombinationen. Regeln mit `any` können mehrere Kombinationen repräsentieren, dürfen aber nicht mit anderen anwendbaren Regeln überlappen.
 
@@ -53,13 +53,13 @@ Unerreichbare Zustände sind eine **Warnung**, keine automatische Umstrukturieru
 
 1. Prüfe, ob Status `running` bzw. ein Schritt explizit angefordert wurde und aktueller Zustand normal ist.
 2. Lese alle ausgewählten Sensoren einmal aus dem Welt-Snapshot.
-3. Ermittle genau eine passende Transition. Keine → Laufzeitfehler `NO_MATCHING_TRANSITION`; mehr als eine → `AMBIGUOUS_TRANSITION`/Validierungsfehler.
+3. Ermittle genau eine passende Transition. Keine → Laufzeitfehler `NO_MATCHING_TRANSITION`. Mehr als eine ist bereits vor dem Start ein Validierungsfehler `OVERLAPPING_TRANSITIONS` (PD-006); ein solches Programm wird nicht gestartet. `AMBIGUOUS_TRANSITION` existiert nur als defensiver Code der Engine-API für unvalidierte Eingaben.
 4. Erzeuge **eine Arbeitskopie** der Welt. Wende geordnete Aktionsliste nacheinander auf der Arbeitskopie an. Aktionen können den Weltzustand ändern; Sensoren werden **innerhalb desselben Übergangs nicht erneut** gemessen.
 5. Schlägt eine Aktion fehl, verwirf die Arbeitskopie **vollständig**; aktueller Zustand/Welt bleiben wie vor dem Schritt, Laufstatus `error`, Fehler bezieht sich auf Aktion/Transition und Schrittindex.
 6. Gelingt alles, setze Folgezustand; erfasse vollständigen Snapshot (inkl. Schrittzähler, relevante Engine-Statusdaten). Eine Transition zählt als **ein** logischer Schritt, auch mit mehreren Aktionen.
 7. Wird Stop erreicht, Status `haltedNormally` und keine weitere Aktion; wenn unter Schrittlimit, kann der Levelchecker Erfolgskriterien prüfen.
 
-Ein `paused`-Lauf kann fortgesetzt werden; `stoppedByUser` ist nicht gleich `haltedNormally` und erfüllt kein `haltedNormally`-Kriterium. Bei Überschreiten des Schrittlimits Status `stepLimitExceeded`, niemals Erfolg. Ein Reset nimmt den definierten initialen Snapshot, nicht die zuletzt editierte Welt.
+Ein `paused`-Lauf kann fortgesetzt werden; `stoppedByUser` ist nicht gleich `haltedNormally` und erfüllt kein `haltedNormally`-Kriterium. Ist nach `maxSteps` Schritten Stop nicht erreicht, endet der Lauf vor dem nächsten Schritt mit `stepLimitExceeded`, niemals Erfolg; Stop genau im Schritt `maxSteps` ist ein normales Ende (PD-005). Ein Reset nimmt den definierten initialen Snapshot, nicht die zuletzt editierte Welt. Vollständiges Statusmodell und alle Codes: [`diagnostics-and-run-status.md`](diagnostics-and-run-status.md).
 
 ## 7. Verlauf und Determinismus
 
@@ -71,4 +71,4 @@ Der Editor muss ungültige Überlagerungen verhindern: Panda/Felsen; Panda/Bonsa
 
 ## 9. Golden-Testanforderungen
 
-`fixtures/golden/engine-cases.json` liefert Fälle für Ränder, alle Richtungen, Sensoren, Pflanzkübel/Bonsai-Kollision, Blüte darunter, Fehler-Rollback und mehrere Aktionen. Diese Daten sind **Akzeptanz-Fixtures**, kein bereits ausgeführter Test in der zu entwickelnden TypeScript-Engine.
+`fixtures/golden/engine-cases.json` liefert Fälle für Ränder, alle Richtungen, Sensoren, Pflanzkübel/Bonsai-Kollision, Blüte darunter, Fehler-Rollback und mehrere Aktionen. `fixtures/golden/automaton-cases.json` liefert Fälle für Automatenvalidierung (Überlappung, Abdeckung, Erreichbarkeit, 0/1/5 Sensoren) und komplette Läufe (Halt, fehlende Transition, Schrittlimit, Rollback, Torus). Diese Daten sind **Akzeptanz-Fixtures**, kein bereits ausgeführter Test in der zu entwickelnden TypeScript-Engine.

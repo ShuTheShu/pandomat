@@ -54,10 +54,85 @@ Priorität: Bei Widersprüchen mit älteren Konzepten oder Mockups gilt dieses D
 - Fortschrittsdaten sind vom Levelpaket getrennt, damit Lehrkräfte keine Lernergebnisse unbeabsichtigt verteilen.
 - Datenformate werden versioniert, validiert und bei Schemaänderungen migriert; Migrationen haben automatisierte Tests.
 
+## PD-005 – Schrittlimits und Endebedingungen
+
+*Entschieden am 25.11.2026 im Rahmen der Konsistenzprüfung; vom Projektinhaber delegiert und freigegeben. Gilt ebenso für PD-006 bis PD-010.*
+
+- Das Schrittlimit wird **pro Testwelt** als Pflichtfeld `maxSteps` (1–100 000) gespeichert. Die Formulierung „Schrittlimit pro Level“ in PD-003 und `requirements.md` ist damit erfüllt: Der Leveleditor schlägt für neue Testwelten 500 vor und bietet „Für alle Testwelten übernehmen“ an. Ein separates Level-Feld gibt es nicht.
+- **Ein Schritt = eine ausgeführte Transition**, unabhängig von der Anzahl ihrer Aktionen (auch bei leerer Aktionsliste). Eine Transition in den Stop-Zustand ist ebenfalls ein Schritt; ihre Aktionen werden ausgeführt.
+- Ist nach Schritt `n ≤ maxSteps` der Stop-Zustand erreicht, endet der Lauf mit `haltedNormally`. Ist nach `maxSteps` Schritten Stop nicht erreicht, endet er mit `stepLimitExceeded`, **bevor** Schritt `maxSteps + 1` ausgeführt wird.
+- Ein fehlgeschlagener Schritt erhöht den Schrittzähler nicht; die Diagnose nennt den versuchten Schritt `n + 1`.
+- Sandbox-Läufe ohne Level verwenden ein Standardlimit von 10 000 Schritten, einstellbar von 1 bis 100 000.
+- `haltedNormally` muss in **jeder** Testwelt explizit in `successCriteria.all` stehen (Schema-Pflicht); der Leveleditor zeigt es als nicht entfernbares Kriterium. Weitere Kriterien werden auf der Endwelt nach normalem Halt geprüft; ihre Koordinaten müssen innerhalb der Welt liegen.
+- Jedes Level hat genau eine Testwelt mit `role: main`; sie ist immer `required: true`. Testwelten werden in der Reihenfolge von `testCases` geprüft und angezeigt.
+
+## PD-006 – Programmvalidierung und Ausführbarkeit
+
+- Diagnosen sind **Fehler** (blockieren Start und Einzelschritt) oder **Warnungen** (Start erlaubt). Der vollständige Katalog steht in [`diagnostics-and-run-status.md`](diagnostics-and-run-status.md). Graph und Tabelle zeigen dieselben Diagnosen an denselben Elementen.
+- Überlappende Transitionen sind **ausschließlich ein Validierungsfehler** (`OVERLAPPING_TRANSITIONS`); ein Programm mit Überlappung ist nicht startbar. `AMBIGUOUS_TRANSITION` bleibt nur als defensiver Laufzeitcode der Engine-API für unvalidierte Eingaben bestehen und darf in der App nicht erreichbar sein (Test).
+- Fehlende Transitionen sind erlaubt; nicht abgedeckte Sensorkombinationen erscheinen als Warnung `INCOMPLETE_COVERAGE`. Tritt eine solche Kombination zur Laufzeit ein, endet der Lauf mit `error` / `NO_MATCHING_TRANSITION`.
+- Jede Transition nennt **jeden** ausgewählten Sensor ihres Quellzustands genau einmal (`true`, `false` oder `any`) und keine anderen Sensoren.
+- Wird einem Zustand ein Sensor hinzugefügt, erhalten alle bestehenden Transitionen dieses Zustands dafür `any` – die Semantik bleibt unverändert. Wird ein Sensor entfernt, entfällt seine Bedingung; dadurch entstehende Überlappungen werden als Fehler angezeigt, nicht automatisch aufgelöst. Beides ist per Undo rückgängig zu machen.
+- Der Stop-Zustand hat die **reservierte ID `STOP`**, steht nicht in `states[]`, hat keine ausgehenden Transitionen und wird über einen i18n-Key als „Stopp“ angezeigt. Ein Automat hat mindestens einen normalen Zustand; der Startzustand ist ein normaler Zustand.
+- Transitionen haben **keine Priorität**. Ihre Reihenfolge in Datei und Tabelle ist reine Darstellung.
+- Wird das Programm während eines Laufs geändert, wird der Lauf angehalten und als **veraltet** markiert. Er kann nicht fortgesetzt werden; seine Historie bleibt bis zum Reset ansehbar. Testergebnisse werden ungültig (siehe `level-and-project-model.md` §3).
+
+## PD-007 – Mengen- und Importgrenzen
+
+Die Grenzen gelten für Editor, Import und Engine-API gleichermaßen; Überschreitungen ergeben die Diagnose `LIMIT_EXCEEDED` mit der betroffenen Größe.
+
+| Größe | Grenze v1 |
+|---|---|
+| Weltbreite und -höhe | 3–20 Felder (Leistungs- und Grafiktests decken 20×20 ab; größere Welten erfordern eine neue PD) |
+| Dekorationselemente je Welt | ≤ 400 |
+| Normale Zustände je Automat | 1–50 |
+| Transitionen je Zustand | ≤ 32 |
+| Aktionen je Transition | 0–20 |
+| Zustandsname | 1–40 Zeichen; doppelte Namen sind eine Warnung |
+| Testwelten je Level | 1–10 |
+| Level je Paket | 1–100 |
+| Hinweise je Level | 0–10, je ≤ 500 Zeichen |
+| Leveltitel / Beschreibung | 1–80 / ≤ 2000 Zeichen; Tags ≤ 10 zu je ≤ 30 Zeichen |
+| IDs (Level, Testwelt, Zustand, Transition, Projekt, Paket) | `^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$`; `STOP` ist als Zustands-ID reserviert |
+| `maxSteps` | 1–100 000 |
+| Importdatei | ≤ 5 MiB (Welt, Level, Projekt, Paket); ≤ 50 MiB (Backup) |
+| JSON-Verschachtelungstiefe | ≤ 32 |
+| Backup-Inhalt | ≤ 1000 Projekte, ≤ 1000 eigene Level, ≤ 10 000 Fortschrittseinträge |
+| Undo-Historie | 100 Einträge je geöffnetem Dokument |
+| Debugger-Historie | vollständig bis `maxSteps`, exakt rückwärts bis Schritt 0 (ADR-028) |
+
+Die Dateigröße wird **vor** `JSON.parse` geprüft, Tiefe und Anzahlen vor jeder weiteren Verarbeitung.
+
+## PD-008 – Eingebaute Level und Lernpfad
+
+- v1 liefert einen geordneten Lernpfad aus mindestens sechs Leveln. Ausgeliefert werden die Seed-Level aus `fixtures/levels/seed-levels.json` (derzeit neun), sobald sie die echte Core Engine bestehen.
+- Über den Lernpfad hinweg gilt, jeweils nachgewiesen durch die Referenzautomaten:
+  - mindestens **zwei** Level benötigen einen Referenzautomaten mit **≥ 2 normalen Zuständen**,
+  - jede der fünf Aktionen und jeder der fünf Sensoren kommt in mindestens einem Referenzautomaten vor,
+  - mindestens ein Referenzlauf überquert einen Torus-Rand.
+- Alle eingebauten Level sind sofort zugänglich; die Reihenfolge ist eine Empfehlung, keine Freischaltung.
+- Eingebaute Level-IDs sind sprechende Slugs (`L01-…`); eigene Level erhalten `custom-<UUID v4>`. Ob ein Level eingebaut und damit schreibgeschützt ist, ergibt sich ausschließlich aus seiner Herkunft im App-Bundle, **nie** aus einem Feld der Datei. Ein Import mit der ID eines eingebauten Levels wird als Kopie mit neuer ID angeboten.
+
+## PD-009 – Einstieg und Hilfen
+
+- Beim ersten Start bietet die App einen kurzen, jederzeit überspringbaren geführten Einstieg im ersten Level an: (1) **Direktsteuerung** – Aktionsschaltflächen wirken einzeln auf eine Übungskopie der Welt, ohne Programm und ohne Fortschritt; (2) erste Regel mit einem Sensor in der Übergangstabelle; (3) Ausführen und Einzelschritt. Der Einstieg ist über „Hilfe“ erneut startbar; „bereits gesehen“ wird lokal gespeichert.
+- Die Direktsteuerung bleibt in der Sandbox als „Panda direkt steuern“ verfügbar. Sie nutzt dieselbe Core-Funktion wie Transitionen, arbeitet auf dem Simulations-Snapshot und verändert nie die bearbeitete Welt; Reset stellt den Ausgangszustand her.
+- Levelhinweise werden nacheinander aufgedeckt. Das Aufdecken wird nicht bewertet und beeinflusst `completed` nicht.
+- Keine Punkte, Sterne, Zeitmessung oder Ranglisten.
+
+## PD-010 – Barrierefreiheit und Plattformziele
+
+- **Ziel: WCAG 2.2 Stufe AA** für alle Bedienabläufe. Der Grapheneditor darf für Feinmanipulation Zeigereingaben voraussetzen, weil die Übergangstabelle dieselben Funktionen vollständig per Tastatur und Screenreader bietet. Die Weltansicht erhält eine textuelle Alternative (Objektliste mit Koordinaten und Pandastatus).
+- Mindestgröße für Touch-Ziele: 44 × 44 CSS-Pixel. `prefers-reduced-motion` wird befolgt und ist zusätzlich in den Einstellungen schaltbar.
+- Automatisierte Prüfung mit axe-core in Playwright für jede Hauptansicht: keine Verstöße der Stufen `serious` oder `critical`. Ergänzend eine dokumentierte manuelle Prüfung (nur Tastatur; NVDA oder vergleichbar im Browser; TalkBack-Smoke im Emulator).
+- **Browser:** jeweils aktuelle und vorherige Hauptversion von Chrome, Edge, Firefox und Safari (macOS/iPadOS) zum Releasezeitpunkt; Playwright-Projekte Chromium, Firefox und WebKit.
+- **Android:** `minSdk` entspricht der Vorgabe der gewählten Capacitor-Version und wird nicht abgesenkt. Emulatortests mindestens auf dem neuesten stabilen API-Level sowie, falls als Systemimage verfügbar, auf `minSdk`; je ein Telefon- (≈ 360 × 800 dp) und Tablet-Profil (≈ 800 × 1280 dp).
+- **E2E-Viewports:** 360 × 800 (Telefon), 768 × 1024 (Tablet hoch), 1024 × 768 (Tablet quer), 1440 × 900 (Desktop).
+
 ## Nicht-Ziele für Version 1
 
 Keine Cloud-Synchronisierung, kein Mehrbenutzerkonto, keine Rollenverwaltung, keine versteckten Prüfungstests, keine automatische Lösbarkeitssuche für eigene Level, keine begrenzten Spielfeldränder.
 
 ## Abnahme
 
-Details und konkrete Fälle: [`../testing/acceptance-matrix.md`](../testing/acceptance-matrix.md). Architekturbegründungen: ADR-005 und ADR-016 bis ADR-018.
+Details und konkrete Fälle: [`../testing/acceptance-matrix.md`](../testing/acceptance-matrix.md) und `fixtures/golden/`. Architekturbegründungen: ADR-005 und ADR-016 bis ADR-018 für PD-001 bis PD-004; ADR-019 bis ADR-028 für die technische Umsetzung von PD-005 bis PD-010.

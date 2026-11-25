@@ -1,6 +1,6 @@
 # Vollständige Produktspezifikation – Panda Garden v1
 
-**Status: Normativ.** Gültigkeit: erster vollständiger Funktionsstand (Web/PWA und Android-Emulator). Bei Konflikten gelten [`accepted-product-decisions.md`](accepted-product-decisions.md) und [`game-semantics.md`](game-semantics.md) vor älteren Illustrationen oder Beispieltexten.
+**Status: Normativ.** Gültigkeit: erster vollständiger Funktionsstand (Web/PWA und Android-Emulator). Bei Konflikten gelten [`accepted-product-decisions.md`](accepted-product-decisions.md), [`game-semantics.md`](game-semantics.md) und [`diagnostics-and-run-status.md`](diagnostics-and-run-status.md) vor diesem Dokument und vor älteren Illustrationen oder Beispieltexten.
 
 ## A. Ziel, Zielgruppen und Produktumfang
 
@@ -32,11 +32,11 @@ Ein Programm besitzt endlich viele benannte normale Zustände, genau einen Start
 
 - Pro Zustand/Eingabesituation darf höchstens eine Transition passen; `any`-Überlappung ist ein Validierungsfehler.
 - Fehlende Transitionen bleiben im Editor zulässig, stoppen die Ausführung bei Eintritt aber mit klarer Diagnose.
-- Bei Startzustand ohne aktive Sensoren ist maximal eine bedingungslose Regel widerspruchsfrei.
+- In einem Zustand ohne aktive Sensoren ist maximal eine bedingungslose Regel widerspruchsfrei.
 - Ein logischer Simulationsschritt: Sensoren lesen → Transition ermitteln → alle Aktionen atomar anwenden → Folgezustand aktualisieren → Snapshot in Historie schreiben.
 - Fehler in einer beliebigen Teilaktion: vollständiger Rollback des Schrittes, `error` als Ergebnisstatus; kein partiell veränderter Weltzustand.
 - `haltedNormally` (Stop erreicht), `paused`, `stoppedByUser`, `error`, `stepLimitExceeded` und `running` klar unterscheiden.
-- Loop-/Schrittlimit konfigurierbar pro Level; kein unbegrenzter synchroner Run-to-Completion auf dem UI-Thread.
+- Schrittlimit im Level je Testwelt konfigurierbar, in der Sandbox über die Einstellungen (PD-005); kein unbegrenzter synchroner Run-to-Completion auf dem UI-Thread.
 
 ## E. Programmeditoren
 

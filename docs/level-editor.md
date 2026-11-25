@@ -13,7 +13,7 @@ Ein Level ist kein UI-Screenshot und kein ausführbares Skript. Verfügbare Erfo
 
 ## Test- und Debugger-Lauf
 
-`Alle Welten testen` führt jede Pflichtwelt unabhängig in einem eigenen World-Snapshot mit dem unveränderten Automaten aus. Ergebnis zeigt `pass|fail|error|stepLimitExceeded`, Schritte und die spezifische fehlgeschlagene Bedingung. `Debuggen` öffnet die richtige Welt mit Snapshot/Automat und Einzelschritt-/Rückwärtssteuerung. Simulation ändert nie die Autorendaten.
+`Alle Welten testen` führt jede Pflichtwelt unabhängig in einem eigenen World-Snapshot mit dem unveränderten Automaten aus. Ergebnis zeigt `pass|fail|error|stepLimitExceeded|cancelled` (Definition: `specification/diagnostics-and-run-status.md` §8), Schritte und die spezifische fehlgeschlagene Bedingung. `Debuggen` öffnet die richtige Welt mit Snapshot/Automat und Einzelschritt-/Rückwärtssteuerung. Simulation ändert nie die Autorendaten.
 
 ## Export und Referenzlösung
 
