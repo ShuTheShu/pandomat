@@ -1,0 +1,74 @@
+# Normative Semantik der Panda-Garden-Engine (v1)
+
+**Verbindliches Fachmodell.** Dieses Dokument definiert Logik unabhängig von UI, Grafik, Framework, Geschwindigkeit und Plattform. Ziel: eindeutige Implementierbarkeit und reproduzierbare Tests.
+
+## 1. Koordinaten und Topologie
+
+`width >= 3`, `height >= 3`; `(0,0)` oben links; `x` nach rechts, `y` nach unten; Richtungen `north (0,-1)`, `east (1,0)`, `south (0,1)`, `west (-1,0)`; Rotationen im Uhrzeigersinn nach `turnRight`.
+
+`wrap(n,m) = ((n % m) + m) % m`, jedes Ergebnis im gültigen Raster. Bewegung, Richtungssensoren und die beiden Zielprüfungen beim Bonsai-Schieben benutzen dieselbe Wrap-Operation. Ein Randübertritt zählt **als ein Schritt**.
+
+## 2. Weltzustand
+
+Jeder Weltzustand besitzt Panda-Position/-Richtung, Menge von Felsen, Menge von Bonsai-Koordinaten, Menge von Blüten-Koordinaten und dekorative Metadaten getrennt davon. Es gibt **genau einen Panda**, keine doppelten Felsen/Bonsais/Blüten pro Koordinate. Ein Felsen schließt Panda, Bonsai und Blüte auf demselben Feld aus. Panda und Bonsai dürfen nie dasselbe Feld belegen. Eine Blüte darf mit Panda **oder** Bonsai dasselbe Feld belegen (nicht mit Felsen). Dekorationen verändern niemals Kollisionslogik.
+
+## 3. Sensoren (alle boolesch)
+
+- `rockFront`: Felsen auf dem unmittelbaren Nachbarfeld in Blickrichtung.
+- `rockLeft`: Felsen auf dem unmittelbaren Nachbarfeld links relativ zur Blickrichtung.
+- `rockRight`: Felsen auf dem unmittelbaren Nachbarfeld rechts relativ zur Blickrichtung.
+- `bonsaiFront`: Bonsai auf dem unmittelbaren Nachbarfeld in Blickrichtung.
+- `onBlossom`: eine Blüte unter dem Panda auf seiner aktuellen Koordinate.
+
+Ein Bonsai gilt für `rockFront` **nicht** als Felsen. Die Belegung einer Blüte unter einem Bonsai wird nicht durch einen zusätzlichen Sensor erfassbar, bevor der Bonsai verschoben wurde. Alle Sensoren betrachten denselben Snapshot **vor** Aktionen. Kein Sensor liefert Zahlen oder Inventarinhalte.
+
+## 4. Aktionen
+
+`turnLeft` / `turnRight`: lediglich Richtungsänderung um 90°; keine Positionsänderung.
+
+`move`:
+1. Bestimme das Nachbarfeld in Blickrichtung mit Wrap.
+2. Ist dort Felsen → Fehler `BLOCKED_BY_ROCK`.
+3. Ist dort Bonsai → ermittle dahinter das nächste Feld mit Wrap; ist dort Felsen, Bonsai oder Panda → Fehler `CANNOT_PUSH_BONSAI`; andernfalls verschiebe Bonsai auf dieses Feld, anschließend Panda auf das ursprüngliche Bonsai-Feld.
+4. Sonst gehe genau einen Schritt auf das Nachbarfeld.
+5. Blüten liegen als unabhängige Ebene auf ihren Koordinaten und werden durch Bewegung/Schieben weder aufgenommen noch verschoben noch zerstört.
+
+`pickBlossom`: Existiert Blüte auf Panda-Koordinate, entferne genau sie. Sonst Fehler `NO_BLOSSOM_HERE`. Kein Inventar wird angelegt oder erhöht.
+
+`placeBlossom`: Existiert noch keine Blüte auf Panda-Koordinate, lege genau eine Blüte ab. Sonst Fehler `BLOSSOM_ALREADY_PRESENT`. Die Aktion benötigt **keinen Vorrat**; beliebig viele verschiedene Felder können mit Blüten belegt werden.
+
+**Besonderer Fall:** Eine Blüte darf unter Bonsai liegen; beim Bonsai-Schieben bleibt sie unverändert liegen. Der Panda kann sie nach Freilegen später aufsammeln. Das Item ist visuell immer in unveränderter Größe vorhanden.
+
+## 5. Automaten
+
+Ein Mealy-Automat besitzt eindeutige Zustand-IDs, genau einen Startzustand, genau einen eingebauten terminalen Stop-Zustand, für jeden normalen Zustand eine **Teilmenge** der fünf Sensoren und Transitionen mit Bedingungsvektor, geordneter Aktionsfolge und Folgezustand. Sensorbedingungen sind für die **ausgewählten** Sensoren `true|false|any`.
+
+Nicht ausgewählte Sensoren dürfen auf Transitionen nicht entscheidungswirksam sein. Die gewählten Sensoren sind **pro Zustand** konfigurierbar. 0 ausgewählte Sensoren → maximal eine widerspruchsfreie bedingungslose Regel, 5 → maximal 32 vollständig spezifische Kombinationen. Regeln mit `any` können mehrere Kombinationen repräsentieren, dürfen aber nicht mit anderen anwendbaren Regeln überlappen.
+
+Überschneidungstest zweier Regeln desselben Zustands: Wenn für jeden aktivierten Sensor beide Werte gleich sind **oder** mindestens eine Regel `any` enthält, sind die Regeln überlappend. Dies ist ein **Fehler in der Programmdefinition**.
+
+Unerreichbare Zustände sind eine **Warnung**, keine automatische Umstrukturierung.
+
+## 6. Atomare Ausführung eines Übergangs
+
+1. Prüfe, ob Status `running` bzw. ein Schritt explizit angefordert wurde und aktueller Zustand normal ist.
+2. Lese alle ausgewählten Sensoren einmal aus dem Welt-Snapshot.
+3. Ermittle genau eine passende Transition. Keine → Laufzeitfehler `NO_MATCHING_TRANSITION`; mehr als eine → `AMBIGUOUS_TRANSITION`/Validierungsfehler.
+4. Erzeuge **eine Arbeitskopie** der Welt. Wende geordnete Aktionsliste nacheinander auf der Arbeitskopie an. Aktionen können den Weltzustand ändern; Sensoren werden **innerhalb desselben Übergangs nicht erneut** gemessen.
+5. Schlägt eine Aktion fehl, verwirf die Arbeitskopie **vollständig**; aktueller Zustand/Welt bleiben wie vor dem Schritt, Laufstatus `error`, Fehler bezieht sich auf Aktion/Transition und Schrittindex.
+6. Gelingt alles, setze Folgezustand; erfasse vollständigen Snapshot (inkl. Schrittzähler, relevante Engine-Statusdaten). Eine Transition zählt als **ein** logischer Schritt, auch mit mehreren Aktionen.
+7. Wird Stop erreicht, Status `haltedNormally` und keine weitere Aktion; wenn unter Schrittlimit, kann der Levelchecker Erfolgskriterien prüfen.
+
+Ein `paused`-Lauf kann fortgesetzt werden; `stoppedByUser` ist nicht gleich `haltedNormally` und erfüllt kein `haltedNormally`-Kriterium. Bei Überschreiten des Schrittlimits Status `stepLimitExceeded`, niemals Erfolg. Ein Reset nimmt den definierten initialen Snapshot, nicht die zuletzt editierte Welt.
+
+## 7. Verlauf und Determinismus
+
+Jeder Snapshot umfasst mindestens Welt, Zustand-ID, Schrittindex, Ausführungsstatus und die zugeordneten Übergangs-/Sensormetadaten. Rückwärtsschritt stellt den vorherigen Snapshot **exakt** wieder her und verwirft danach gegebenenfalls den zukünftigen Pfad, sobald ein neuer Schritt ausgeführt wird. Eine zufallsabhängige Weltmechanik existiert in v1 nicht. Engine darf auch ohne Canvas oder Animation getestet werden.
+
+## 8. Welteditorvalidierung
+
+Der Editor muss ungültige Überlagerungen verhindern: Panda/Felsen; Panda/Bonsai; Felsen/Blüte; Felsen/Bonsai. Zulässig: Panda/Blüte, Bonsai/Blüte. Änderungen an Größe, Topologie oder Position müssen validiert und optional mit Vorschau auf die betroffenen Objekte bestätigt werden.
+
+## 9. Golden-Testanforderungen
+
+`fixtures/golden/engine-cases.json` liefert Fälle für Ränder, alle Richtungen, Sensoren, Pflanzkübel/Bonsai-Kollision, Blüte darunter, Fehler-Rollback und mehrere Aktionen. Diese Daten sind **Akzeptanz-Fixtures**, kein bereits ausgeführter Test in der zu entwickelnden TypeScript-Engine.

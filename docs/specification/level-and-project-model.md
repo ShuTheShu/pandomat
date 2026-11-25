@@ -1,0 +1,49 @@
+# Level-, Testwelt-, Projekt- und Fortschrittsmodell
+
+## 1. Vier getrennte Dokumenttypen
+
+**World:** Rastergröße/Topologie/Panda/Blüten/Felsen/Bonsais/dekorative Ebenen. Kein Automat, keine Lernresultate.
+
+**Level:** ID/Revision/Metadaten/Haupttestwelt/weitere sichtbare Testwelten, Prüfbedingungen/Schrittlimit/Hinweise; kein Schüler-Automat. Eine Testwelt ist vollständig debuggbar. Mitgelieferte Level haben gesonderte maschinenlesbare Referenzlösungen.
+
+**Project:** Eigener Automat, bearbeitbarer Arbeitsstand (Welt im Sandbox-Modus), zugeordnetes Level (`id`, `revision`) und editierbare UI-Informationen. Projektänderungen dürfen eingebautes Level nie verändern.
+
+**Progress/Backup:** lokal gespeicherte Statuswerte und Artefakte; Fortschritt wird nicht durch Projekt- oder Levelexport offengelegt.
+
+## 2. Levelstruktur
+
+Empfohlene Hauptfelder: `format`, `schemaVersion`, `id`, `revision`, `metadata` (`title`, `description`, `author`, `difficulty`, `tags`), `testCases[]`, `hints[]`. Ein Testfall hat `id`, `name`, `role: main|additional`, `required: boolean`, `world`, `success: {all:[...]}`, `maxSteps` und `visibility: visible` (v1 einzig erlaubt). Mindestens ein Hauptfall; eindeutige IDs. Ein Level ist **kein beliebiges Script**.
+
+Kriterien in v1: `haltedNormally`, `noBlossomsRemaining`, `pandaAt`, `pandaFacing`, `blossomAt`, `bonsaiAt`; optional `maxSteps` als Runner-Grenze. Kombinierbarkeit über `all`, nicht beliebiges JS. Erfolg einer Welt benötigt grundsätzlich `haltedNormally` plus ihre definierten Bedingungen. `required=false` ist informativ und darf nicht fälschlich `completed` verhindern.
+
+## 3. Testwelten und Debugger
+
+Jeder Lauf startet mit **identischem Automatensnapshot**, aber unabhängigem Welt-Snapshot. Beim Test aller Welten werden sie in deterministischer Reihenfolge mit definiertem Schrittlimit bewertet. Im Ergebnis für jede Welt: Status, Schrittanzahl, Kriterienergebnis, Fehlerdiagnose, zugehörige Hashes/Revisionen von Level und Automat. Ein Klick auf `Debuggen` öffnet exakt diese Welt und ermöglicht Einzelschritte, Rücksprung, Zustands-/Sensorinspektion. Das Ändern des Automaten macht alte Testergebnisse ungültig; neue Durchläufe setzen jede Testwelt zurück.
+
+## 4. Referenzlösungen
+
+Jedes **mitgelieferte** Level hat einen gespeicherten Referenz-Mealy-Automaten in `fixtures/levels/reference/` oder einem gleichwertigen, getrennten Verzeichnis. Der vollständige Runner muss ihn ohne Änderung gegen **alle required-Welten** ausführen und die Ziele nach normalem Halt erfüllen. Diese Fixtures sind Teil der CI-Suite und müssen mit Levelrevision und Engine-Schema versioniert sein.
+
+Für selbst erstellte Level ist eine Referenzlösung optional; wenn keine validierte Referenzlösung existiert, steht im Editor **„Lösbarkeit nicht bestätigt“**. Eine allgemeine automatische Suche nach Lösungen ist nicht verlangt. Referenzlösungen sind nicht Teil von Endnutzer-Levelpaketen, sofern man sie nicht ausdrücklich exportiert.
+
+## 5. Schreibschutz und Levelbearbeitung
+
+Eingebaute Level sind unveränderlich. `Als eigenes Level kopieren` erstellt eine neue stabile ID mit `sourceLevel`-Hinweis; die Kopie gehört der lokalen Bibliothek. Leveleditor ist allen Nutzern ohne Anmeldung zugänglich. Vorschau und Editieren sind getrennte Modi. Testwelten im Lernmodus sind read-only, aber dürfen in Sandbox kopiert werden.
+
+## 6. Lokaler Fortschritt
+
+Schlüssel `(levelId, levelRevision)`, Status `notStarted`, `inProgress`, `completed`; `completed` ausschließlich nach Erfolg auf allen verpflichtenden Welten. Nicht bestandene Wiederholung setzt bestätigtes `completed` derselben Revision nicht zurück. Neue Revision gilt nicht automatisch als abgeschlossen, alter Verlauf bleibt sichtbar. Projektdatei des Lernenden ist separat; ein löschbares Projekt muss nicht automatisch den historischen Levelerfolg löschen.
+
+## 7. Persistenz, Backup und Migration
+
+IndexedDB lokal, versionierte Schemata, zuverlässiges Autosave und regelmäßiges Debounce, auch bei App-Pause. Backup enthält explizit eigene Projekte, eigene Level und Fortschritt; Import zeigt Merge-/Umbenennungs-/Überschreibkonflikte, überschreibt nie stillschweigend. Kein Austausch fremder JavaScript-Funktionen oder dynamischer Auswertung. Unbekannte JSON-Formatversionen mit klarer Diagnose ablehnen. Datenbankmigrationen mit Fixtures und E2E-Tests prüfen. Ein Datenschutz-/Datensicherungs-Hinweis macht Risiken gelöschter Browserdaten deutlich.
+
+## 8. Dateiendungen
+
+- `.pgworld.json` – Welt
+- `.pglevel.json` – Leveldefinition
+- `.pgproject.json` – Arbeitsstand
+- `.pgpack.json` – geordnete Sammlung von Leveln
+- `.pgbackup.json` – lokales Backup inklusive Fortschritt
+
+JSONs enthalten `format` und `schemaVersion`; JSON-Schemata liegen in `fixtures/schemas/`. Ein Back-up ist kein Levelpaket.
