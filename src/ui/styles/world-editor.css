@@ -291,15 +291,15 @@
     clip: rect(0 0 0 0);
   }
 
-  .tool-option,
-  .tool-button {
+  .world-toolbar .tool-option,
+  .world-toolbar .tool-button {
     padding: 0;
     justify-content: center;
     width: var(--touch-target);
   }
 
-  .tool-option span,
-  .tool-button span {
+  .world-toolbar .tool-option span,
+  .world-toolbar .tool-button span {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -308,7 +308,7 @@
     white-space: nowrap;
   }
 
-  .tool-option.selected::after {
+  .world-toolbar .tool-option.selected::after {
     position: absolute;
     right: 1px;
     bottom: -2px;

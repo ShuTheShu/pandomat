@@ -194,8 +194,10 @@ export function DebuggerPanel({ simulation, program }: Props) {
       <dl className="debugger-info">
         <div>
           <dt>{t('simulation.statusLabel')}</dt>
-          <dd className={`status status-${status ?? 'none'}`} role="status">
-            {status === undefined ? t('simulation.status.none') : t(STATUS_LABELS[status])}
+          <dd>
+            <span className={`status status-${status ?? 'none'}`} role="status">
+              {status === undefined ? t('simulation.status.none') : t(STATUS_LABELS[status])}
+            </span>
           </dd>
         </div>
         {snapshot !== undefined && run !== undefined && (

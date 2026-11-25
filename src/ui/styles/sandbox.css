@@ -299,7 +299,20 @@
   font-weight: 700;
 }
 
+/* Flex children default to min-width: auto, which lets wide tables push the page wider than the
+   screen (mobile browsers then zoom out). Allow every level to shrink; the table scrolls itself. */
+.sandbox > *,
+.sandbox-program > *,
+.program-pane > *,
+.transition-table > *,
+.state-section > * {
+  min-width: 0;
+}
+
 .table-scroll {
+  /* Contains absolutely positioned screen-reader texts, which would otherwise widen the page. */
+  position: relative;
+  max-width: 100%;
   overflow-x: auto;
 }
 

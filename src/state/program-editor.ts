@@ -54,8 +54,8 @@ export interface ProgramEditorState {
   readonly rejection: Diagnostic | undefined
 }
 
-const GRID_X = 380
-const GRID_Y = 260
+const GRID_X = 320
+const GRID_Y = 220
 const COLUMNS = 3
 
 /** Deterministic default positions for nodes without a stored position (STOP after the states). */

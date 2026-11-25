@@ -11,6 +11,8 @@ import {
   MarkerType,
   Position,
   ReactFlow,
+  useNodesInitialized,
+  useReactFlow,
   type Edge,
   type EdgeProps,
   type Node,
@@ -18,7 +20,7 @@ import {
   type NodeProps,
 } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { Diagnostic } from '../../core/diagnostics'
 import { STOP_STATE_ID } from '../../core/limits'
 import type { Automaton } from '../../core/types'
@@ -117,7 +119,7 @@ function RuleEdgeView(props: EdgeProps<RuleEdge>) {
   let labelX: number
   let labelY: number
   if (data.selfLoop) {
-    const lift = 140 + data.offset * 60
+    const lift = 120 + data.offset * 55
     path = `M ${String(sourceX)} ${String(sourceY)} C ${String(sourceX + 70)} ${String(sourceY - lift)}, ${String(targetX - 70)} ${String(targetY - lift)}, ${String(targetX)} ${String(targetY)}`
     labelX = (sourceX + targetX) / 2
     labelY = sourceY - lift * 0.8
@@ -160,6 +162,22 @@ function RuleEdgeView(props: EdgeProps<RuleEdge>) {
       </EdgeLabelRenderer>
     </>
   )
+}
+
+// Room for HTML edge labels (not part of the node bounds); self-loop labels sit high above nodes.
+const FIT_OPTIONS = {
+  maxZoom: 1,
+  padding: { top: '110px', bottom: '40px', left: '70px', right: '70px' },
+} as const
+
+/** Fits the diagram once nodes are measured and whenever states are added or removed. */
+function AutoFit({ count }: { readonly count: number }) {
+  const { fitView } = useReactFlow()
+  const initialized = useNodesInitialized()
+  useEffect(() => {
+    if (initialized) void fitView(FIT_OPTIONS)
+  }, [initialized, count, fitView])
+  return null
 }
 
 const nodeTypes = { state: StateNodeView, stop: StopNodeView }
@@ -265,8 +283,6 @@ export function ProgramGraph(props: Props) {
         edges={edges}
         nodeTypes={nodeTypes}
         edgeTypes={edgeTypes}
-        fitView
-        fitViewOptions={{ maxZoom: 1, padding: 0.2 }}
         minZoom={0.2}
         maxZoom={2}
         deleteKeyCode={null}
@@ -303,6 +319,7 @@ export function ProgramGraph(props: Props) {
           store.getState().addTransition(connection.source, connection.target)
         }}
       >
+        <AutoFit count={nodes.length} />
         <Background gap={24} size={1.5} />
         <Controls showInteractive={false} />
       </ReactFlow>
