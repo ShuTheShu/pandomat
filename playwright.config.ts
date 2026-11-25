@@ -61,7 +61,9 @@ export default defineConfig({
     command: 'pnpm schemas:build && pnpm exec vite build && pnpm exec vite preview',
     env: { PANDA_RENDER_LAB: '1' },
     url: `http://localhost:${PORT}`,
-    reuseExistingServer: !isCI,
+    // Never reuse a running server: a leftover preview once served a stale build and the tests
+    // silently checked old code (M6). A busy port now fails loudly (strictPort in vite.config.ts).
+    reuseExistingServer: false,
     timeout: 120_000,
   },
 })

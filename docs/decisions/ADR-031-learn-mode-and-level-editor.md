@@ -1,6 +1,6 @@
 # ADR-031: Lernmodus, Fortschritt und Leveleditor in M5
 
-**Status:** Accepted (25.11.2026; vom Projektinhaber delegiert und freigegeben – Detailentscheidungen innerhalb von PD-002, PD-003, PD-004, PD-008, PD-009, ADR-016, ADR-017, ADR-018, ADR-019, ADR-030, nicht Implementierungsnachweis)  
+**Status:** Accepted (25.11.2026; Speicherung bis M6, Ergebnisbindung und Lernablauf abgelöst durch ADR-032 und ADR-034; vom Projektinhaber delegiert und freigegeben – Detailentscheidungen innerhalb von PD-002, PD-003, PD-004, PD-008, PD-009, ADR-016, ADR-017, ADR-018, ADR-019, ADR-030, nicht Implementierungsnachweis)  
 **Gültig für:** Panda Garden v1
 
 ## Kontext

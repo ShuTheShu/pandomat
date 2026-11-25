@@ -32,6 +32,15 @@ body {
   }
 }
 
+/* The settings switch "Bewegung reduzieren" (PD-010) has the same effect. */
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
 .app-shell {
   display: flex;
   flex-direction: column;

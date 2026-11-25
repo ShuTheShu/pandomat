@@ -8,6 +8,7 @@ import type { LoadedData, Repository } from '../persistence/database'
 import type { LevelSession, LevelSessionStore } from './level-session'
 import { createLevelLibrary, type LevelLibraryStore } from './level-library'
 import { createNavigationStore, syncWithHash, type NavigationStore } from './navigation'
+import { createMotionStore, type MotionStore } from './motion'
 import { createOnboardingStore, type OnboardingStore } from './onboarding'
 import { connectPersistence, META_KEYS } from './persistence-sync'
 import type { ProgramEditorStore } from './program-editor'
@@ -54,6 +55,7 @@ export interface AppStateOptions {
 let app: AppState | undefined
 let navigation: StoreApi<NavigationStore> | undefined
 let onboardingInstance: StoreApi<OnboardingStore> | undefined
+let motionInstance: StoreApi<MotionStore> | undefined
 const testWorldEditors = new Map<string, WorldEditorStoreApi>()
 
 const metaString = (data: LoadedData | undefined, key: string): string | undefined => {
@@ -199,6 +201,15 @@ export function useProjects<T>(selector: (s: ProjectLibraryStore) => T): T {
 
 export function useStorage<T>(selector: (s: StorageState) => T): T {
   return useStore(storageController().store, selector)
+}
+
+export function motion(): StoreApi<MotionStore> {
+  motionInstance ??= createMotionStore()
+  return motionInstance
+}
+
+export function useMotion<T>(selector: (s: MotionStore) => T): T {
+  return useStore(motion(), selector)
 }
 
 export function useAppUpdate<T>(selector: (s: AppUpdateState) => T): T {

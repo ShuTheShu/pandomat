@@ -650,7 +650,10 @@
     "confirmClearQuarantine": "Beiseitegelegte Einträge endgültig löschen?",
     "helpHeading": "Hilfe",
     "helpText": "Programmiere den Panda als Zustandsautomat: Jeder Zustand wählt bis zu fünf Sensoren, jede Regel bestimmt Aktionen und den nächsten Zustand. Die Einführung zeigt die ersten Schritte.",
-    "version": "Version {version}"
+    "version": "Version {version}",
+    "displayHeading": "Darstellung",
+    "reduceMotion": "Bewegung reduzieren",
+    "reduceMotionHelp": "Schaltet Animationen ab: Der Panda springt dann direkt ins nächste Feld, Hinweise erscheinen ohne Einblenden. Die Systemeinstellung „Bewegung reduzieren“ wird ohnehin beachtet."
   },
   "storage": {
     "indicator": {

@@ -5,6 +5,7 @@ import { exportDocument, saveRawJson, clearQuarantine, canKeepVersions } from '.
 import { createBackup } from '../../state/backup'
 import {
   levelLibrary,
+  motion,
   navigationStore,
   onboarding,
   progress,
@@ -12,6 +13,7 @@ import {
   storageController,
   useAppUpdate,
   useLevelLibrary,
+  useMotion,
   useStorage,
 } from '../../state/hooks'
 import type { StorageMode } from '../../state/storage'
@@ -33,6 +35,7 @@ export function SettingsPage() {
   const lastBackupAt = useStorage((s) => s.lastBackupAt)
   const quarantine = useStorage((s) => s.quarantine)
   const offlineReady = useAppUpdate((s) => s.offlineReady)
+  const reduceMotion = useMotion((s) => s.reduceMotion)
   const firstLevel = useLevelLibrary((s) => s.builtIn[0]?.id)
 
   const exportBackup = async () => {
@@ -127,6 +130,21 @@ export function SettingsPage() {
           </div>
         </section>
       )}
+
+      <section className="editor-card" aria-labelledby="display-heading">
+        <h2 id="display-heading">{t('settings.displayHeading')}</h2>
+        <label className="check-chip">
+          <input
+            type="checkbox"
+            checked={reduceMotion}
+            onChange={(e) => {
+              motion().getState().setReduceMotion(e.target.checked)
+            }}
+          />
+          <span>{t('settings.reduceMotion')}</span>
+        </label>
+        <p className="muted">{t('settings.reduceMotionHelp')}</p>
+      </section>
 
       <section className="editor-card" aria-labelledby="help-heading">
         <h2 id="help-heading">{t('settings.helpHeading')}</h2>

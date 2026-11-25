@@ -350,3 +350,16 @@ describe('testing one world first (owner feedback on M5)', () => {
     expect(session.session.getState().worldResults.main?.result.failedCriteria[0]?.type).toBe('pandaAt')
   })
 })
+
+describe('reduce motion switch (PD-010)', () => {
+  afterEach(() => {
+    localStorage.clear()
+  })
+  it('is off by default and remembered on this device', async () => {
+    const { createMotionStore, REDUCE_MOTION_FLAG } = await import('./motion')
+    expect(createMotionStore().getState().reduceMotion).toBe(false)
+    createMotionStore().getState().setReduceMotion(true)
+    expect(localStorage.getItem(`panda-garden:${REDUCE_MOTION_FLAG}`)).toBe('true')
+    expect(createMotionStore().getState().reduceMotion).toBe(true)
+  })
+})

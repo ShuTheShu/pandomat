@@ -35,3 +35,6 @@ Alle ADRs sind **Accepted** als geplante Produkt-/Architekturentscheidungen. Sie
 | 029 | Weltdarstellung und Bedienung des Welteditors |
 | 030 | Sandbox-Arbeitsfläche, Programmeditoren und Debugger-Bedienung |
 | 031 | Lernmodus, Fortschritt und Leveleditor in M5 |
+| 032 | Speicherung, Austausch und Wiederherstellung |
+| 033 | PWA, Offline-Betrieb und Content Security Policy |
+| 034 | Lernablauf, Zustandsdiagramm und Panda nach den Rückmeldungen zu M5 |

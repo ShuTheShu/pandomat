@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { t, type MessageKey } from '../i18n'
-import { useNavigation } from '../state/hooks'
+import { useMotion, useNavigation } from '../state/hooks'
 import { formatRoute, type Route } from '../state/navigation'
 import { HomePage } from './HomePage'
 import { SaveIndicator, StorageNotices, UpdateNotice } from './StorageStatus'
@@ -69,6 +69,10 @@ export function App() {
   const route = useNavigation((s) => s.route)
   const unknownRoute = useNavigation((s) => s.unknownRoute)
   const area = areaOf(route)
+  const reduceMotion = useMotion((s) => s.reduceMotion)
+  useEffect(() => {
+    document.documentElement.classList.toggle('reduce-motion', reduceMotion)
+  }, [reduceMotion])
   useEffect(() => {
     document.title = area === 'home' ? t('app.title') : `${t(TITLES[area])} – ${t('app.title')}`
   }, [area])

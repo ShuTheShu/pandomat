@@ -35,7 +35,9 @@ export interface WorldViewProps {
 let gestureCounter = 0
 const CELEBRATION_MS = 1100
 
+/** System setting or the app's own switch (PD-010; the App puts `reduce-motion` on <html>). */
 function prefersReducedMotion(): boolean {
+  if (document.documentElement.classList.contains('reduce-motion')) return true
   return (
     typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   )

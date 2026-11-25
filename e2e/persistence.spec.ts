@@ -173,6 +173,19 @@ async function expectAccessible(page: Page, label: string): Promise<void> {
   expect(overflow, label).toBeLessThanOrEqual(0)
 }
 
+test('"Bewegung reduzieren" in the settings applies at once and survives a reload (PD-010)', async ({
+  page,
+}) => {
+  await page.goto('/#/settings')
+  const toggle = page.getByRole('checkbox', { name: 'Bewegung reduzieren' })
+  await expect(toggle).not.toBeChecked()
+  await toggle.check()
+  await expect(page.locator('html')).toHaveClass(/reduce-motion/)
+  await page.reload()
+  await expect(page.locator('html')).toHaveClass(/reduce-motion/)
+  await expect(page.getByRole('checkbox', { name: 'Bewegung reduzieren' })).toBeChecked()
+})
+
 test('settings and projects pages pass axe', async ({ page }) => {
   await page.goto('/#/settings')
   await expect(page.getByRole('heading', { level: 1, name: 'Einstellungen und Hilfe' })).toBeVisible()
