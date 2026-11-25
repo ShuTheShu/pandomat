@@ -674,5 +674,11 @@
     "none": "Noch keine früheren Versionen gespeichert.",
     "restore": "Stand vom {time} wiederherstellen",
     "confirm": "Den Stand vom {time} wiederherstellen? Der aktuelle Stand wird dabei ersetzt."
+  },
+  "pwa": {
+    "updateAvailable": "Eine neue Version von Panda Garden ist verfügbar. Deine Arbeit wird vor dem Neuladen gespeichert.",
+    "reload": "Neu laden",
+    "offlineReady": "Panda Garden funktioniert auf diesem Gerät jetzt auch ohne Internet.",
+    "offlineNotYet": "Die Offline-Nutzung wird vorbereitet, sobald die App einmal vollständig geladen wurde."
   }
 }

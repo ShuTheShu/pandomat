@@ -1224,7 +1224,7 @@
       "name": "@types/trusted-types",
       "version": "2.0.7",
       "license": "MIT",
-      "scope": "development",
+      "scope": "shipped",
       "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/trusted-types"
     },
     {
@@ -4192,7 +4192,7 @@
       "name": "workbox-core",
       "version": "7.4.1",
       "license": "MIT",
-      "scope": "development",
+      "scope": "shipped",
       "homepage": "https://github.com/GoogleChrome/workbox"
     },
     {
@@ -4269,7 +4269,7 @@
       "name": "workbox-window",
       "version": "7.4.1",
       "license": "MIT",
-      "scope": "development",
+      "scope": "shipped",
       "homepage": "https://github.com/GoogleChrome/workbox"
     },
     {

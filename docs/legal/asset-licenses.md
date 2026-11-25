@@ -12,6 +12,7 @@
 |---|---|---|---|---|
 | `src/assets/sprites/panda-<north|east|south>[-stepA|-stepB|-bend|-happy].svg` (15 Dateien, M6) | erzeugt mit `tools/generate-panda-sprites.mjs` aus gemeinsamen Vektorformen (ersetzt die drei M3-Pandas) | Coding-Agent (Claude) im Auftrag des Projekts | 25.11.2026 | eigenes Werk, Projektlizenz offen; Formensprache angelehnt an die Referenzbilder des Projektinhabers (siehe unten) |
 | `src/assets/sprites/blossom.svg`, `rock.svg`, `bonsai.svg` | handgeschriebenes SVG in diesem Repository | Coding-Agent (Claude) im Auftrag des Projekts | 25.11.2026 | eigenes Werk, Projektlizenz offen |
+| `public/icons/favicon.svg`, `icon-192.png`, `icon-512.png`, `maskable-512.png`, `apple-touch-icon.png` (M6) | gerendert mit `tools/render-icons.mjs` aus `panda-south.svg` | Coding-Agent (Claude) im Auftrag des Projekts | 25.11.2026 | eigenes Werk, Projektlizenz offen |
 
 Die Sprites sind nicht aus den Referenzbildern ausgeschnitten oder nachgezeichnet, sondern frei als Vektorformen nach dem Styleguide entworfen; sie enthalten keine fremden Bilddaten, Fonts oder externen Verweise. Hashes und Abmessungen stehen in `assets-manifest.json` (Rolle `production`), Pflege über `python tools/update_asset_manifest.py`. UI-Schrift: Systemschriften, keine eingebetteten Fonts.
 

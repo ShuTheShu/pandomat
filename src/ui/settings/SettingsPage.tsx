@@ -10,6 +10,7 @@ import {
   progress,
   projectLibrary,
   storageController,
+  useAppUpdate,
   useLevelLibrary,
   useStorage,
 } from '../../state/hooks'
@@ -31,6 +32,7 @@ export function SettingsPage() {
   const persisted = useStorage((s) => s.persisted)
   const lastBackupAt = useStorage((s) => s.lastBackupAt)
   const quarantine = useStorage((s) => s.quarantine)
+  const offlineReady = useAppUpdate((s) => s.offlineReady)
   const firstLevel = useLevelLibrary((s) => s.builtIn[0]?.id)
 
   const exportBackup = async () => {
@@ -65,6 +67,7 @@ export function SettingsPage() {
               ? t('settings.notPersisted')
               : t('settings.persistUnknown')}
         </p>
+        <p>{offlineReady ? t('pwa.offlineReady') : t('pwa.offlineNotYet')}</p>
         <p className="notice">{t('settings.safetyNotice')}</p>
       </section>
 

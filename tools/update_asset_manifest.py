@@ -15,6 +15,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / 'assets-manifest.json'
 PRODUCTION_DIR = ROOT / 'src' / 'assets'
+# PWA icons rendered from the panda sprite by tools/render-icons.mjs (M6).
+ICON_DIR = ROOT / 'public' / 'icons'
 SUFFIXES = {'.svg', '.png', '.webp'}
 
 
@@ -29,12 +31,27 @@ def svg_dimensions(path: Path) -> list[float] | None:
 def main() -> None:
     manifest = json.loads(MANIFEST.read_text(encoding='utf-8'))
     by_path = {a['path']: a for a in manifest['assets']}
-    for file in sorted(PRODUCTION_DIR.rglob('*')):
+    files = sorted(PRODUCTION_DIR.rglob('*')) + sorted(ICON_DIR.glob('*'))
+    for file in files:
         if file.suffix not in SUFFIXES:
             continue
         rel = file.relative_to(ROOT).as_posix()
         data = file.read_bytes()
         entry = by_path.get(rel)
+        if entry is None and file.parent == ICON_DIR:
+            entry = {
+                'path': rel,
+                'origin': 'rendered-by-tools/render-icons.mjs-from-src/assets/sprites/panda-south.svg',
+                'role': 'production',
+                'usage': 'pwa-icon',
+                'author': 'Coding-Agent (Claude) im Auftrag des Projekts, Panda Garden',
+                'created': date.today().isoformat(),
+                'rightsNote': 'Aus dem eigenen Panda-Sprite gerendert; keine fremden Bilddaten. '
+                              'Lizenz folgt der noch offenen Projektlizenz (docs/legal/project-license.md).',
+                'description': file.stem,
+            }
+            manifest['assets'].append(entry)
+            by_path[rel] = entry
         if entry is None:
             entry = {
                 'path': rel,

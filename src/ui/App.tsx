@@ -3,7 +3,7 @@ import { t, type MessageKey } from '../i18n'
 import { useNavigation } from '../state/hooks'
 import { formatRoute, type Route } from '../state/navigation'
 import { HomePage } from './HomePage'
-import { SaveIndicator, StorageNotices } from './StorageStatus'
+import { SaveIndicator, StorageNotices, UpdateNotice } from './StorageStatus'
 
 // PixiJS and React Flow are only loaded with the workspaces that need them.
 const SandboxPage = lazy(() => import('./sandbox/SandboxPage').then((m) => ({ default: m.SandboxPage })))
@@ -94,6 +94,7 @@ export function App() {
           </nav>
         </div>
       </header>
+      <UpdateNotice />
       <StorageNotices />
       <Suspense fallback={<p className="loading">{t('worldEditor.loading')}</p>}>
         <Page route={route} unknownRoute={unknownRoute} />

@@ -20,6 +20,7 @@ Lizenzangaben stammen aus den Paket-Metadaten (`pnpm licenses list`), nicht aus 
 | `idb` | 8.0.4 | ISC | IndexedDB (ADR-011) |
 | `pixi.js` | 8.23.0 | MIT | Weltrenderer (ADR-008) |
 | `react`, `react-dom` | 19.3.1 | MIT | UI |
+| `workbox-window` (transitiv `workbox-core` 7.4.1, `@types/trusted-types` 2.0.7) | 7.4.1 | MIT | Service-Worker-Registrierung und Update-Hinweis der PWA (ADR-026, M6); Quelle npm/github.com/GoogleChrome/workbox; Notice in `THIRD_PARTY_NOTICES.md` |
 | `zustand` | 5.1.0 | MIT | Anwendungszustand |
 
 ### Nur Entwicklung, Build und Test
@@ -47,7 +48,7 @@ Lizenzangaben stammen aus den Paket-Metadaten (`pnpm licenses list`), nicht aus 
 
 ## Transitive Lizenzverteilung (alle 622 Pakete)
 
-MIT 511, ISC 34, Apache-2.0 29, BlueOak-1.0.0 18, BSD-2-Clause 11, BSD-3-Clause 10, MPL-2.0 4, Unlicense 2, 0BSD 1, CC-BY-4.0 1, `(MIT OR CC0-1.0)` 1. Alle ausgelieferten Pakete (48) verwenden ausschließlich MIT, ISC, BSD-3-Clause oder 0BSD. MPL-2.0, Unlicense, CC-BY-4.0 und BlueOak-1.0.0 kommen nur in Entwicklungswerkzeugen vor. Ausnahmen nach ADR-027: keine.
+MIT 511, ISC 34, Apache-2.0 29, BlueOak-1.0.0 18, BSD-2-Clause 11, BSD-3-Clause 10, MPL-2.0 4, Unlicense 2, 0BSD 1, CC-BY-4.0 1, `(MIT OR CC0-1.0)` 1. Alle ausgelieferten Pakete (51) verwenden ausschließlich MIT, ISC, BSD-3-Clause oder 0BSD. MPL-2.0, Unlicense, CC-BY-4.0 und BlueOak-1.0.0 kommen nur in Entwicklungswerkzeugen vor. Ausnahmen nach ADR-027: keine.
 
 ## Werkzeuge außerhalb von npm
 

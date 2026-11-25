@@ -1,5 +1,7 @@
 // PixiJS world renderer (ADR-008). Draws layout placements; never mutates domain or store state.
 // Rendering happens on demand (no permanent ticker) so idle screens cost nothing.
+// CSP without 'unsafe-eval' (security-and-recovery.md): PixiJS's polyfills instead of new Function.
+import 'pixi.js/unsafe-eval'
 import { Application, Assets, Container, Graphics, Sprite, type Texture } from 'pixi.js'
 import type { Cell, World } from '../core/types'
 import {

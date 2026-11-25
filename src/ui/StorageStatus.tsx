@@ -1,7 +1,7 @@
 // Save status in the header and storage notices (security-and-recovery.md, ADR-026): users always
 // see whether their work is stored, and are told about the risk of deleted browser data.
 import { formatTime, t } from '../i18n'
-import { storageController, useStorage } from '../state/hooks'
+import { storageController, useAppUpdate, useStorage } from '../state/hooks'
 import { formatRoute } from '../state/navigation'
 import { Icon } from './icons'
 
@@ -66,6 +66,29 @@ export function StorageNotices() {
       >
         <Icon name="close" />
       </button>
+    </div>
+  )
+}
+
+/** "Neue Version verfügbar – neu laden" (ADR-026): offered, never forced; saves before reloading. */
+export function UpdateNotice() {
+  const available = useAppUpdate((s) => s.available)
+  const activate = useAppUpdate((s) => s.activate)
+  if (!available || activate === undefined) return null
+  return (
+    <div className="notice storage-notice update-notice" role="status">
+      <p>
+        {t('pwa.updateAvailable')}{' '}
+        <button
+          type="button"
+          className="button primary"
+          onClick={() => {
+            void activate()
+          }}
+        >
+          {t('pwa.reload')}
+        </button>
+      </p>
     </div>
   )
 }

@@ -3,6 +3,7 @@
 // app renders (bootstrap.ts), or lazily and empty (tests, render lab).
 import { useStore, type StoreApi } from 'zustand'
 import type { Automaton } from '../core/types'
+import { appUpdateStore, type AppUpdateState } from './app-update'
 import type { LoadedData, Repository } from '../persistence/database'
 import type { LevelSession, LevelSessionStore } from './level-session'
 import { createLevelLibrary, type LevelLibraryStore } from './level-library'
@@ -198,6 +199,10 @@ export function useProjects<T>(selector: (s: ProjectLibraryStore) => T): T {
 
 export function useStorage<T>(selector: (s: StorageState) => T): T {
   return useStore(storageController().store, selector)
+}
+
+export function useAppUpdate<T>(selector: (s: AppUpdateState) => T): T {
+  return useStore(appUpdateStore, selector)
 }
 
 export function useOnboarding<T>(selector: (s: OnboardingStore) => T): T {

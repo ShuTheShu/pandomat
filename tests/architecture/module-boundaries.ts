@@ -56,7 +56,11 @@ export const RULES: Readonly<Record<ModuleName, ModuleRule>> = {
   },
   assets: { modules: { assets: 'full' }, packages: [] },
   content: { modules: { core: 'type', content: 'full' }, packages: [] },
-  app: { modules: ALL_MODULES, packages: ['react', 'react/*', 'react-dom', 'react-dom/*'] },
+  // virtual:pwa-register is provided by vite-plugin-pwa at build time (service worker, ADR-026/032).
+  app: {
+    modules: ALL_MODULES,
+    packages: ['react', 'react/*', 'react-dom', 'react-dom/*', 'virtual:pwa-register'],
+  },
 }
 
 export interface ImportRef {

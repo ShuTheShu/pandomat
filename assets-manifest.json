@@ -529,6 +529,70 @@
         88.0,
         96.0
       ]
+    },
+    {
+      "path": "public/icons/apple-touch-icon.png",
+      "origin": "rendered-by-tools/render-icons.mjs-from-src/assets/sprites/panda-south.svg",
+      "role": "production",
+      "usage": "pwa-icon",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Panda Garden",
+      "created": "2026-11-25",
+      "rightsNote": "Aus dem eigenen Panda-Sprite gerendert; keine fremden Bilddaten. Lizenz folgt der noch offenen Projektlizenz (docs/legal/project-license.md).",
+      "description": "apple-touch-icon",
+      "sha256": "527d151bcb95daffc0676e33950fcadd7fd03efd3525d21bb7c918fa01f0028f",
+      "sizeBytes": 10411
+    },
+    {
+      "path": "public/icons/favicon.svg",
+      "origin": "rendered-by-tools/render-icons.mjs-from-src/assets/sprites/panda-south.svg",
+      "role": "production",
+      "usage": "pwa-icon",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Panda Garden",
+      "created": "2026-11-25",
+      "rightsNote": "Aus dem eigenen Panda-Sprite gerendert; keine fremden Bilddaten. Lizenz folgt der noch offenen Projektlizenz (docs/legal/project-license.md).",
+      "description": "favicon",
+      "sha256": "87fe84430cf5888e4964508cd1587e6da974471679aaec0a72b2f98a2ff9392f",
+      "sizeBytes": 2074,
+      "dimensionsViewBox": [
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "path": "public/icons/icon-192.png",
+      "origin": "rendered-by-tools/render-icons.mjs-from-src/assets/sprites/panda-south.svg",
+      "role": "production",
+      "usage": "pwa-icon",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Panda Garden",
+      "created": "2026-11-25",
+      "rightsNote": "Aus dem eigenen Panda-Sprite gerendert; keine fremden Bilddaten. Lizenz folgt der noch offenen Projektlizenz (docs/legal/project-license.md).",
+      "description": "icon-192",
+      "sha256": "05b67be00ff5ee316517abdca84b92cb71b9471743e2b7a69c8f5de76a74e176",
+      "sizeBytes": 16475
+    },
+    {
+      "path": "public/icons/icon-512.png",
+      "origin": "rendered-by-tools/render-icons.mjs-from-src/assets/sprites/panda-south.svg",
+      "role": "production",
+      "usage": "pwa-icon",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Panda Garden",
+      "created": "2026-11-25",
+      "rightsNote": "Aus dem eigenen Panda-Sprite gerendert; keine fremden Bilddaten. Lizenz folgt der noch offenen Projektlizenz (docs/legal/project-license.md).",
+      "description": "icon-512",
+      "sha256": "af60c77fdf1ebd0a3ca487678c3805a8a5eacd02c95b52d4c258b877f853c5e6",
+      "sizeBytes": 45691
+    },
+    {
+      "path": "public/icons/maskable-512.png",
+      "origin": "rendered-by-tools/render-icons.mjs-from-src/assets/sprites/panda-south.svg",
+      "role": "production",
+      "usage": "pwa-icon",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Panda Garden",
+      "created": "2026-11-25",
+      "rightsNote": "Aus dem eigenen Panda-Sprite gerendert; keine fremden Bilddaten. Lizenz folgt der noch offenen Projektlizenz (docs/legal/project-license.md).",
+      "description": "maskable-512",
+      "sha256": "4b1c09fe49c852a77f6227cb3d20808ef9e4e47428064d808bd679ebebfbd0f6",
+      "sizeBytes": 27605
     }
   ]
 }
