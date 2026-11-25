@@ -1,0 +1,236 @@
+// Learn mode for one level (PD-002, PD-004, ADR-010/030): task and test worlds, program (table and
+// graph), debugger on the selected test world. Level worlds are read-only here.
+import { t, type MessageKey } from '../../i18n'
+import {
+  levelLibrary,
+  levelSession,
+  navigationStore,
+  useLevelLibrary,
+  useLevelSession,
+  useOnboarding,
+  useProgress,
+} from '../../state/hooks'
+import { findLevel } from '../../state/level-library'
+import { selectedTestCase } from '../../state/level-session'
+import { formatRoute, LEVEL_VIEWS, type LevelView } from '../../state/navigation'
+import { newVersionAvailable, statusOf, type ProgressStatus } from '../../state/progress'
+import { ProgramPane } from '../program/ProgramPane'
+import { DebuggerPanel } from '../simulation/DebuggerPanel'
+import { DirectControl } from '../simulation/DirectControl'
+import { SimulationWorldPane } from '../simulation/SimulationWorldPane'
+import { useMediaQuery } from '../useMediaQuery'
+import { OnboardingGuide } from './OnboardingGuide'
+import { TaskPanel } from './TaskPanel'
+import '../styles/world-editor.css'
+import '../styles/sandbox.css'
+import '../styles/levels.css'
+
+const VIEW_LABELS = {
+  task: 'level.view.task',
+  world: 'sandbox.view.world',
+  table: 'sandbox.view.table',
+  graph: 'sandbox.view.graph',
+  debugger: 'sandbox.view.debugger',
+} as const satisfies Record<LevelView, MessageKey>
+
+const STATUS_LABELS = {
+  notStarted: 'learn.status.notStarted',
+  inProgress: 'learn.status.inProgress',
+  completed: 'learn.status.completed',
+} as const satisfies Record<ProgressStatus, MessageKey>
+
+function Tabs({
+  levelId,
+  views,
+  current,
+  label,
+}: {
+  levelId: string
+  views: readonly LevelView[]
+  current: LevelView
+  label: MessageKey
+}) {
+  return (
+    <nav className="view-tabs" aria-label={t(label)}>
+      <ul>
+        {views.map((view) => (
+          <li key={view}>
+            <a
+              href={formatRoute({ area: 'level', levelId, view })}
+              aria-current={view === current ? 'page' : undefined}
+            >
+              {t(VIEW_LABELS[view])}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
+
+export function LevelPage({ levelId, view }: { readonly levelId: string; readonly view: LevelView }) {
+  // Select stable references only: findLevel builds a new entry object on every call.
+  const level = useLevelLibrary((s) => findLevel(s, levelId)?.level)
+  const builtIn = useLevelLibrary((s) => findLevel(s, levelId)?.builtIn === true)
+  const entry = level === undefined ? undefined : { level, builtIn }
+  const firstBuiltIn = useLevelLibrary((s) => s.builtIn[0]?.id)
+  const onboardingActive = useOnboarding((s) => s.active)
+  const progress = useProgress((s) => s)
+  const wide = useMediaQuery('(min-width: 1024px)')
+  if (entry === undefined) {
+    return (
+      <main className="levels-page" id="main">
+        <h1>{t('learn.heading')}</h1>
+        <p className="notice" role="status">
+          {t('learn.unknownLevel')} <a href={formatRoute({ area: 'learn' })}>{t('learn.backToList')}</a>
+        </p>
+      </main>
+    )
+  }
+  return (
+    <LevelWorkspace
+      levelId={levelId}
+      view={view}
+      wide={wide}
+      builtIn={entry.builtIn}
+      showOnboarding={onboardingActive && levelId === firstBuiltIn}
+      status={t(STATUS_LABELS[statusOf(progress, levelId, entry.level.revision)])}
+      newVersion={newVersionAvailable(progress, levelId, entry.level.revision)}
+    />
+  )
+}
+
+interface WorkspaceProps {
+  readonly levelId: string
+  readonly view: LevelView
+  readonly wide: boolean
+  readonly builtIn: boolean
+  readonly showOnboarding: boolean
+  readonly status: string
+  readonly newVersion: boolean
+}
+
+function LevelWorkspace({
+  levelId,
+  view,
+  wide,
+  builtIn,
+  showOnboarding,
+  status,
+  newVersion,
+}: WorkspaceProps) {
+  const { program, simulation, session } = levelSession(levelId)
+  const level = useLevelLibrary((s) => findLevel(s, levelId)?.level)
+  const selectedId = useLevelSession(session, (s) => s.selectedTestCaseId)
+  if (level === undefined) return null
+  const testCase = selectedTestCase(level, selectedId)
+  const programView = view === 'graph' ? 'graph' : 'table'
+  const goTo = (target: LevelView) => {
+    navigationStore().getState().navigate({ area: 'level', levelId, view: target })
+  }
+
+  const header = (
+    <header className="level-header">
+      <p className="muted">
+        <a href={formatRoute({ area: 'learn' })}>{t('learn.backToList')}</a>
+      </p>
+      <h1>{level.metadata.title}</h1>
+      <p className="level-meta">
+        <span className="progress-status">{status}</span>
+        <span>{builtIn ? t('level.builtIn') : t('level.custom')}</span>
+      </p>
+      {newVersion && <p className="notice">{t('learn.newVersion')}</p>}
+      <div className="level-actions">
+        {builtIn ? (
+          <button
+            type="button"
+            className="button"
+            onClick={() => {
+              const id = levelLibrary().getState().copyAsCustom(levelId)
+              navigationStore().getState().navigate({ area: 'editLevel', levelId: id })
+            }}
+          >
+            {t('level.copyAsCustom')}
+          </button>
+        ) : (
+          <a className="button" href={formatRoute({ area: 'editLevel', levelId })}>
+            {t('level.edit')}
+          </a>
+        )}
+      </div>
+    </header>
+  )
+  const guide = showOnboarding ? <OnboardingGuide program={program} simulation={simulation} /> : null
+  const task = (
+    <TaskPanel
+      level={level}
+      builtIn={builtIn}
+      session={session}
+      program={program}
+      simulation={simulation}
+      onDebug={() => {
+        if (!wide) goTo('debugger')
+      }}
+    />
+  )
+  const world = (
+    <SimulationWorldPane
+      simulation={simulation}
+      baseWorld={testCase.world}
+      heading={t('level.worldHeading', { world: testCase.name })}
+    />
+  )
+  const debuggerPanel = (
+    <>
+      <DebuggerPanel simulation={simulation} program={program} limitEditable={false} />
+      <DirectControl simulation={simulation} />
+    </>
+  )
+
+  if (wide) {
+    return (
+      <main className="sandbox sandbox-wide level-page" id="main">
+        {header}
+        {guide}
+        <div className="sandbox-grid">
+          <div className="sandbox-column">
+            {task}
+            {world}
+            {debuggerPanel}
+          </div>
+          <section className="sandbox-program" aria-labelledby="program-heading">
+            <h2 id="program-heading">{t('sandbox.programHeading')}</h2>
+            <Tabs
+              levelId={levelId}
+              views={['table', 'graph']}
+              current={programView}
+              label="sandbox.programViews"
+            />
+            <ProgramPane store={program} simulation={simulation} view={programView} />
+          </section>
+        </div>
+      </main>
+    )
+  }
+  return (
+    <main className="sandbox sandbox-narrow level-page" id="main">
+      {header}
+      <Tabs levelId={levelId} views={LEVEL_VIEWS} current={view} label="level.views" />
+      {guide}
+      {view === 'task' && task}
+      {view === 'world' && world}
+      {(view === 'table' || view === 'graph') && (
+        <section className="sandbox-program" aria-labelledby="program-heading">
+          <h2 id="program-heading">{t(VIEW_LABELS[view])}</h2>
+          <ProgramPane store={program} simulation={simulation} view={view} />
+        </section>
+      )}
+      {view === 'debugger' && (
+        <>
+          {world}
+          {debuggerPanel}
+        </>
+      )}
+    </main>
+  )
+}

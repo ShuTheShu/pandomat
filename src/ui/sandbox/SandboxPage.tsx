@@ -5,6 +5,7 @@ import { sandbox, useSimulation } from '../../state/hooks'
 import { formatRoute, SANDBOX_VIEWS, type SandboxView } from '../../state/navigation'
 import { ProgramPane } from '../program/ProgramPane'
 import { DebuggerPanel } from '../simulation/DebuggerPanel'
+import { DirectControl } from '../simulation/DirectControl'
 import { SimulationWorldPane } from '../simulation/SimulationWorldPane'
 import { useMediaQuery } from '../useMediaQuery'
 import { WorldEditorPane } from '../world-editor/WorldEditorPane'
@@ -48,7 +49,7 @@ function ViewTabs({
 export function SandboxPage({ view }: { readonly view: SandboxView }) {
   const { world, program, simulation } = sandbox()
   const wide = useMediaQuery('(min-width: 1024px)')
-  const simulating = useSimulation(simulation, (s) => s.run !== undefined)
+  const simulating = useSimulation(simulation, (s) => s.run !== undefined || s.practice !== undefined)
   const worldPane = simulating ? (
     <SimulationWorldPane simulation={simulation} />
   ) : (
@@ -64,6 +65,7 @@ export function SandboxPage({ view }: { readonly view: SandboxView }) {
           <div className="sandbox-column">
             {worldPane}
             <DebuggerPanel simulation={simulation} program={program} />
+            <DirectControl simulation={simulation} />
           </div>
           <section className="sandbox-program" aria-labelledby="program-heading">
             <h2 id="program-heading">{t('sandbox.programHeading')}</h2>
@@ -90,6 +92,7 @@ export function SandboxPage({ view }: { readonly view: SandboxView }) {
         <>
           {simulating && <SimulationWorldPane simulation={simulation} />}
           <DebuggerPanel simulation={simulation} program={program} />
+          <DirectControl simulation={simulation} />
         </>
       )}
     </main>

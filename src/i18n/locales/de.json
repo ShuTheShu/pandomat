@@ -6,7 +6,7 @@
   },
   "foundation": {
     "statusHeading": "Entwicklungsstand",
-    "statusText": "Sandbox mit Welteditor, Übergangstabelle, Zustandsdiagramm und Debugger ist nutzbar. Level, Leveleditor und Speicherung entstehen in den folgenden Meilensteinen.",
+    "statusText": "Lernpfad mit eingebauten Leveln, Sandbox und Leveleditor sind nutzbar. Speicherung, Austausch von Dateien und die Android-App entstehen in den folgenden Meilensteinen.",
     "areasHeading": "Geplante Bereiche",
     "areaCount_one": "{count} Bereich ist geplant.",
     "areaCount_other": "{count} Bereiche sind geplant.",
@@ -14,7 +14,6 @@
   },
   "navigation": {
     "learn": "Lernen",
-    "sandbox": "Sandbox",
     "create": "Level erstellen",
     "projects": "Projekte",
     "settings": "Einstellungen und Hilfe",
@@ -195,7 +194,13 @@
     "worldEditorHeading": "Sandbox",
     "worldEditorText": "Gestalte eine eigene Gartenwelt, programmiere den Panda als Zustandsautomat und verfolge jeden Schritt im Debugger.",
     "worldEditorLink": "Sandbox öffnen",
-    "unknownRoute": "Diese Seite gibt es nicht. Du bist wieder auf der Startseite."
+    "unknownRoute": "Diese Seite gibt es nicht. Du bist wieder auf der Startseite.",
+    "learnHeading": "Lernen",
+    "learnText": "Löse Aufgaben Schritt für Schritt: Programmiere den Panda als Zustandsautomat und prüfe deine Lösung in allen Testwelten.",
+    "learnLink": "Lernpfad öffnen",
+    "createHeading": "Level erstellen",
+    "createText": "Gestalte eigene Aufgaben mit mehreren Testwelten – ohne Anmeldung, für alle.",
+    "createLink": "Level erstellen"
   },
   "direction": {
     "north": "Norden",
@@ -389,7 +394,13 @@
     "stale": "Veraltet: Programm oder Welt wurden geändert. Setze die Simulation zurück, um mit dem neuen Stand zu starten.",
     "cannotStart": "Die Simulation kann nicht starten:",
     "banner": "Simulation: Die Welt zeigt den aktuellen Schritt. Zum Bearbeiten der Welt die Simulation zurücksetzen.",
-    "worldLabel": "Simulierte Welt mit {width} × {height} Feldern. Pfeiltasten bewegen die Markierung, um Felder anzusehen."
+    "worldLabel": "Simulierte Welt mit {width} × {height} Feldern. Pfeiltasten bewegen die Markierung, um Felder anzusehen.",
+    "practiceBanner": "Direktsteuerung: Du steuerst eine Übungskopie der Welt. Zurücksetzen stellt den Anfang wieder her.",
+    "directHeading": "Panda direkt steuern",
+    "directHelp": "Probiere die Aktionen einzeln aus. Die eigentliche Welt bleibt dabei unverändert.",
+    "directDisabled": "Während einer Simulation ist die Direktsteuerung gesperrt. Setze die Simulation zurück.",
+    "directCount": "Ausgeführte Aktionen in der Übungskopie: {count}",
+    "directAction": "{action} – direkt ausführen"
   },
   "graph": {
     "nodeDescription": "Mit Leertaste oder Eingabe auswählen, mit Pfeiltasten verschieben.",
@@ -403,5 +414,135 @@
     "handle": "Verbindungspunkt: zu einem anderen Zustand ziehen, um eine Regel anzulegen",
     "nodeMoved": "Zustand verschoben nach {direction}",
     "stopNode": "Stopp-Zustand"
+  },
+  "levelEditor": {
+    "newLevelTitle": "Neues Level",
+    "mainWorldName": "Hauptwelt",
+    "copyTitle": "Kopie von {title}",
+    "heading": "Level bearbeiten: {title}",
+    "backToList": "Zur Liste der eigenen Level",
+    "builtInReadOnly": "Eingebaute Level sind schreibgeschützt. Kopiere es, um eine eigene Variante zu bearbeiten.",
+    "revision": "Revision {revision}",
+    "tryOut": "Ausprobieren",
+    "taskHeading": "Aufgabe",
+    "title": "Titel",
+    "description": "Aufgabenbeschreibung",
+    "difficulty": "Schwierigkeit",
+    "hints": "Hinweise (einer pro Zeile)",
+    "worldsHeading": "Testwelten",
+    "editWorld": "„{world}“ bearbeiten",
+    "worldName": "Name der Testwelt",
+    "required": "Pflichtwelt",
+    "duplicateWorld": "„{world}“ duplizieren",
+    "copyOf": "Kopie von {world}",
+    "removeWorld": "„{world}“ löschen",
+    "addWorld": "Testwelt hinzufügen",
+    "newWorldName": "Testwelt {n}",
+    "criteriaHeading": "Ziele für „{world}“",
+    "fixedCriterion": "(immer verlangt)",
+    "criterionType": "Art des Ziels {n}",
+    "coordX": "x (Spalte)",
+    "coordY": "y (Zeile)",
+    "direction": "Richtung",
+    "removeCriterion": "Ziel „{goal}“ entfernen",
+    "addCriterion": "Ziel hinzufügen",
+    "checkHeading": "Prüfung des Levels",
+    "valid": "Das Level ist gültig."
+  },
+  "learn": {
+    "heading": "Lernen",
+    "intro": "Jedes Level stellt eine Aufgabe. Dein Programm muss alle Pflicht-Testwelten bestehen und dabei normal im Stopp-Zustand enden.",
+    "storageNotice": "Hinweis: In dieser Entwicklungsversion werden Fortschritt und eigene Level noch nicht gespeichert und gehen beim Neuladen verloren.",
+    "restartIntro": "Einführung starten",
+    "pathHeading": "Lernpfad",
+    "pathProgress": "{done} von {total} Leveln abgeschlossen",
+    "customHeading": "Eigene Level",
+    "noCustom": "Du hast noch keine eigenen Level.",
+    "toCreate": "Level erstellen",
+    "difficulty": "Schwierigkeit {n} von 5",
+    "status": {
+      "notStarted": "Noch nicht begonnen",
+      "inProgress": "In Arbeit",
+      "completed": "Abgeschlossen ✓"
+    },
+    "newVersion": "Neue Version verfügbar – erneut lösen.",
+    "unconfirmed": "Lösbarkeit nicht bestätigt",
+    "confirmed": "Lösbarkeit bestätigt (Referenzlösung besteht alle Pflichtwelten)",
+    "unknownLevel": "Dieses Level gibt es nicht (mehr).",
+    "backToList": "Zur Levelübersicht",
+    "taskHeading": "Aufgabe",
+    "hintsHeading": "Hinweise",
+    "showHint": "Hinweis {n} von {total} anzeigen",
+    "worldsHeading": "Testwelten",
+    "mainWorld": "Hauptwelt",
+    "requiredWorld": "Pflichtwelt",
+    "optionalWorld": "freiwillige Zusatzwelt",
+    "maxSteps": "höchstens {max} Schritte",
+    "outcome": {
+      "pass": "Bestanden ✓",
+      "fail": "Nicht bestanden – Ziel verfehlt",
+      "error": "Fehler",
+      "stepLimitExceeded": "Schrittlimit erreicht – kein normales Ende",
+      "cancelled": "Abgebrochen"
+    },
+    "steps_one": "nach {count} Schritt",
+    "steps_other": "nach {count} Schritten",
+    "notMet": "Nicht erfüllt: {goal}",
+    "debug": "„{world}“ debuggen",
+    "testAll": "Alle Welten testen",
+    "resultsStale": "Das Programm oder das Level wurde geändert – teste erneut.",
+    "completed": "Geschafft: Alle Pflichtwelten sind bestanden. Das Level ist abgeschlossen.",
+    "notCompleted": "Noch nicht alle Pflichtwelten bestanden.",
+    "useAsReference": "Als Referenzlösung übernehmen"
+  },
+  "level": {
+    "views": "Ansichten des Levels",
+    "view": {
+      "task": "Aufgabe"
+    },
+    "builtIn": "Eingebautes Level (schreibgeschützt)",
+    "custom": "Eigenes Level",
+    "copyAsCustom": "Als eigenes Level kopieren",
+    "edit": "Level bearbeiten",
+    "worldHeading": "Testwelt „{world}“"
+  },
+  "criterion": {
+    "haltedNormally": "Programm endet normal (Stopp erreicht)",
+    "noBlossomsRemaining": "Keine Blüte mehr in der Welt",
+    "pandaAt": "Panda steht auf Feld ({x} | {y})",
+    "pandaFacing": "Panda blickt nach {direction}",
+    "blossomAt": "Blüte liegt auf Feld ({x} | {y})",
+    "bonsaiAt": "Bonsai steht auf Feld ({x} | {y})",
+    "type": {
+      "haltedNormally": "Programm endet normal",
+      "noBlossomsRemaining": "Keine Blüte übrig",
+      "pandaAt": "Panda auf Feld",
+      "pandaFacing": "Blickrichtung des Pandas",
+      "blossomAt": "Blüte auf Feld",
+      "bonsaiAt": "Bonsai auf Feld"
+    }
+  },
+  "onboarding": {
+    "heading": "Einführung in drei Schritten",
+    "direct": "Steuere den Panda unter „Panda direkt steuern“ beim Debugger mit einzelnen Aktionen.",
+    "rule": "Wähle in der Tabelle einen Sensor für „Zustand 1“ und lege eine Regel an.",
+    "run": "Führe dein Programm im Debugger mit „Einzelschritt“ oder „Start“ aus.",
+    "done": "✓ erledigt:",
+    "open": "○ offen:",
+    "skip": "Einführung überspringen",
+    "finish": "Einführung abschließen"
+  },
+  "create": {
+    "heading": "Level erstellen",
+    "intro": "Hier kann jede und jeder eigene Aufgaben bauen: Welten gestalten, Ziele festlegen, Testwelten anlegen und alles sofort ausprobieren.",
+    "newLevel": "Neues Level",
+    "none": "Noch keine eigenen Level.",
+    "edit": "„{title}“ bearbeiten",
+    "tryOut": "„{title}“ ausprobieren",
+    "delete": "„{title}“ löschen",
+    "confirmDelete": "Soll das Level „{title}“ wirklich gelöscht werden?",
+    "copyHeading": "Eingebautes Level als Vorlage",
+    "copyIntro": "Eingebaute Level bleiben unverändert; du bearbeitest eine Kopie.",
+    "copy": "„{title}“ als eigenes Level kopieren"
   }
 }

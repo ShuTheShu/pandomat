@@ -40,6 +40,9 @@ export default defineConfig({
     {
       name: 'firefox-desktop',
       use: { ...devices['Desktop Firefox'], viewport: { width: 1440, height: 900 } },
+      // Several parallel Firefox instances crashed the content process at random during axe runs
+      // (on new and existing pages alike); one Firefox worker at a time is stable (progress.md, M5).
+      workers: 1,
     },
     {
       name: 'webkit-desktop',

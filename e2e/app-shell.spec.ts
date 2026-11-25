@@ -14,7 +14,7 @@ test('M1 shell renders the German start page without console errors', async ({ p
   await expect(page.locator('html')).toHaveAttribute('lang', 'de')
   await expect(page.getByRole('heading', { level: 1, name: 'Panda Garden' })).toBeVisible()
   await expect(page.getByRole('main')).toBeVisible()
-  await expect(page.getByRole('region', { name: 'Geplante Bereiche' }).getByRole('listitem')).toHaveCount(5)
+  await expect(page.getByRole('region', { name: 'Geplante Bereiche' }).getByRole('listitem')).toHaveCount(2)
   expect(errors).toEqual([])
 })
 

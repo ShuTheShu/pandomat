@@ -5,7 +5,19 @@ import { createStore } from 'zustand/vanilla'
 export const SANDBOX_VIEWS = ['world', 'table', 'graph', 'debugger'] as const
 export type SandboxView = (typeof SANDBOX_VIEWS)[number]
 
-export type Route = { readonly area: 'home' } | { readonly area: 'sandbox'; readonly view: SandboxView }
+/** Views of a level in learn mode; on narrow screens one per page, the task comes first. */
+export const LEVEL_VIEWS = ['task', 'world', 'table', 'graph', 'debugger'] as const
+export type LevelView = (typeof LEVEL_VIEWS)[number]
+
+export type Route =
+  | { readonly area: 'home' }
+  | { readonly area: 'sandbox'; readonly view: SandboxView }
+  | { readonly area: 'learn' }
+  | { readonly area: 'level'; readonly levelId: string; readonly view: LevelView }
+  | { readonly area: 'create' }
+  | { readonly area: 'editLevel'; readonly levelId: string }
+
+const ID = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/
 
 export interface NavigationState {
   readonly route: Route
@@ -21,11 +33,37 @@ export function parseHash(hash: string): NavigationState {
   if (path === 'sandbox') return { route: { area: 'sandbox', view: 'table' }, unknownRoute: false }
   const view = SANDBOX_VIEWS.find((v) => path === `sandbox/${v}`)
   if (view !== undefined) return { route: { area: 'sandbox', view }, unknownRoute: false }
+  const [first, id, sub, ...rest] = path.split('/')
+  if (first === 'learn' && id === undefined) return { route: { area: 'learn' }, unknownRoute: false }
+  if (first === 'create' && id === undefined) return { route: { area: 'create' }, unknownRoute: false }
+  if (id !== undefined && ID.test(id) && rest.length === 0) {
+    if (first === 'learn') {
+      const levelView = sub === undefined ? 'task' : LEVEL_VIEWS.find((v) => v === sub)
+      if (levelView !== undefined)
+        return { route: { area: 'level', levelId: id, view: levelView }, unknownRoute: false }
+    }
+    if (first === 'create' && sub === undefined) {
+      return { route: { area: 'editLevel', levelId: id }, unknownRoute: false }
+    }
+  }
   return { route: HOME, unknownRoute: true }
 }
 
 export function formatRoute(route: Route): string {
-  return route.area === 'home' ? '#/' : `#/${route.area}/${route.view}`
+  switch (route.area) {
+    case 'home':
+      return '#/'
+    case 'sandbox':
+      return `#/sandbox/${route.view}`
+    case 'learn':
+      return '#/learn'
+    case 'level':
+      return `#/learn/${route.levelId}/${route.view}`
+    case 'create':
+      return '#/create'
+    case 'editLevel':
+      return `#/create/${route.levelId}`
+  }
 }
 
 export interface NavigationStore extends NavigationState {

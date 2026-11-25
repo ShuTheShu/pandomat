@@ -17,7 +17,10 @@ describe('App shell', () => {
       within(areas)
         .getAllByRole('listitem')
         .map((li) => li.textContent),
-    ).toEqual(['Lernen', 'Sandbox', 'Level erstellen', 'Projekte', 'Einstellungen und Hilfe'])
+    ).toEqual(['Projekte', 'Einstellungen und Hilfe'])
+    expect(within(nav).getByRole('link', { name: 'Lernen' })).toHaveAttribute('href', '#/learn')
+    expect(within(nav).getByRole('link', { name: 'Level erstellen' })).toHaveAttribute('href', '#/create')
+    expect(screen.getByRole('link', { name: 'Lernpfad öffnen' })).toHaveAttribute('href', '#/learn')
     expect(document.title).toBe('Panda Garden')
   })
 })

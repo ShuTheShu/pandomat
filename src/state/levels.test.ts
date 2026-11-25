@@ -1,0 +1,279 @@
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { addCriterion, addTestCase, setHints, setMetadata } from '../core/level-commands'
+import type { Automaton } from '../core/types'
+import { createWorld } from '../core/world-commands'
+import { BUILTIN_LEVELS } from '../content/levels'
+import { createLevelLibrary, findLevel, solvability } from './level-library'
+import { createLevelSession, resultsCurrent, selectedTestCase } from './level-session'
+import { formatRoute, parseHash } from './navigation'
+import { completedSteps, createOnboardingStore, ONBOARDING_FLAG } from './onboarding'
+import { createProgressStore, newVersionAvailable, statusOf } from './progress'
+
+/** Reference solution of L01 (walk until a rock is ahead). */
+const walker: Automaton = {
+  startStateId: 's1',
+  states: [{ id: 's1', name: 'Gehen', selectedSensors: ['rockFront'] }],
+  transitions: [
+    { id: 't1', from: 's1', to: 'STOP', conditions: { rockFront: true }, actions: [] },
+    { id: 't2', from: 's1', to: 's1', conditions: { rockFront: false }, actions: ['move'] },
+  ],
+}
+
+function setup() {
+  let counter = 0
+  const progress = createProgressStore(() => '2026-11-25T12:00:00.000Z')
+  const library = createLevelLibrary({ progress, newId: () => `custom-${String(++counter)}` })
+  return { progress, library }
+}
+
+/** Builds the walker through the program store, like a learner would. */
+function writeWalker(session: ReturnType<typeof createLevelSession>) {
+  const p = () => session.program.getState()
+  p().toggleSensor('s1', 'rockFront')
+  p().addTransition('s1', 'STOP')
+  p().addTransition('s1', 's1')
+  p().appendAction('t2', 'move')
+}
+
+describe('progress (PD-004)', () => {
+  it('PROG-01/02/03/07: notStarted -> inProgress -> completed, never downgraded', () => {
+    const progress = createProgressStore(() => 'now')
+    const s = () => progress.getState()
+    expect(statusOf(s(), 'L01', 1)).toBe('notStarted')
+    s().markStarted('L01', 1)
+    expect(statusOf(s(), 'L01', 1)).toBe('inProgress')
+    s().markCompleted('L01', 1)
+    s().markStarted('L01', 1)
+    s().markCompleted('L01', 1)
+    expect(s().entries['L01@1']).toEqual({
+      levelId: 'L01',
+      levelRevision: 1,
+      status: 'completed',
+      updatedAt: 'now',
+      completedAt: 'now',
+    })
+  })
+
+  it('PROG-04: a new revision starts open; the old completion stays visible', () => {
+    const progress = createProgressStore(() => 'now')
+    progress.getState().markCompleted('L01', 1)
+    expect(statusOf(progress.getState(), 'L01', 2)).toBe('notStarted')
+    expect(newVersionAvailable(progress.getState(), 'L01', 2)).toBe(true)
+    expect(newVersionAvailable(progress.getState(), 'L01', 1)).toBe(false)
+    progress.getState().markCompleted('L01', 2)
+    expect(newVersionAvailable(progress.getState(), 'L01', 2)).toBe(false)
+  })
+})
+
+describe('level library (PD-002, PD-003, PD-008)', () => {
+  it('ships the built-in learning path read-only and in order', () => {
+    const { library } = setup()
+    expect(library.getState().builtIn).toBe(BUILTIN_LEVELS)
+    expect(BUILTIN_LEVELS.length).toBeGreaterThanOrEqual(6)
+    expect(findLevel(library.getState(), 'L01-vor-dem-felsen')?.builtIn).toBe(true)
+    expect(() =>
+      library.getState().editCustom('L01-vor-dem-felsen', (l) => ({ ok: true, level: l })),
+    ).toThrow()
+    expect(solvability(library.getState(), 'L01-vor-dem-felsen')).toBe('reference')
+  })
+
+  it('EDIT-02/03: copying creates an editable custom level and leaves the original unchanged', () => {
+    const { library } = setup()
+    const original = findLevel(library.getState(), 'L01-vor-dem-felsen')?.level
+    const id = library.getState().copyAsCustom('L01-vor-dem-felsen')
+    library.getState().editCustom(id, (l) => setMetadata(l, { title: 'Meine Variante' }))
+    const copy = findLevel(library.getState(), id)
+    expect(copy).toMatchObject({
+      builtIn: false,
+      level: { id: 'custom-1', revision: 1, sourceLevel: { id: 'L01-vor-dem-felsen', revision: 1 } },
+    })
+    expect(copy?.level.metadata.title).toBe('Meine Variante')
+    expect(findLevel(library.getState(), 'L01-vor-dem-felsen')?.level).toBe(original)
+    expect(() => library.getState().copyAsCustom('nope')).toThrow()
+  })
+
+  it('REF-05: custom levels are unconfirmed until a stored reference passes the current revision', () => {
+    const { library } = setup()
+    const id = library.getState().copyAsCustom('L01-vor-dem-felsen')
+    expect(solvability(library.getState(), id)).toBe('unconfirmed')
+    library.getState().setReference(id, walker)
+    expect(solvability(library.getState(), id)).toBe('confirmed')
+    library.getState().editCustom(id, (l) => addCriterion(l, 'main', { type: 'pandaAt', x: 0, y: 0 }))
+    expect(solvability(library.getState(), id)).toBe('unconfirmed')
+    expect(() => {
+      library.getState().setReference('L01-vor-dem-felsen', walker)
+    }).toThrow()
+    library.getState().deleteCustom(id)
+    expect(library.getState().custom).toEqual([])
+    expect(library.getState().references).toEqual({})
+  })
+
+  it('bumps the revision only for success-relevant changes after work began (PD-004)', () => {
+    const { library, progress } = setup()
+    const id = library.getState().createCustom()
+    const rev = () => findLevel(library.getState(), id)?.level.revision
+    library.getState().editCustom(id, (l) => addTestCase(l, 'w2', 'Testwelt 2', createWorld(4, 4)))
+    expect(rev()).toBe(1)
+    progress.getState().markStarted(id, 1)
+    library.getState().editCustom(id, (l) => setHints(l, ['Tipp']))
+    expect(rev()).toBe(1)
+    library.getState().editCustom(id, (l) => addCriterion(l, 'w2', { type: 'noBlossomsRemaining' }))
+    expect(rev()).toBe(2)
+    expect(library.getState().editCustom(id, (l) => setMetadata(l, { title: '' }))).toBe(false)
+    expect(library.getState().rejection?.code).toBe('LIMIT_EXCEEDED')
+    library.getState().dismissRejection()
+    expect(library.getState().rejection).toBeUndefined()
+    expect(library.getState().editCustom(id, (l) => ({ ok: true, level: l }))).toBe(true)
+  })
+})
+
+describe('level session', () => {
+  it('tests all worlds, marks progress and invalidates results on program changes', () => {
+    const { library, progress } = setup()
+    const session = createLevelSession('L01-vor-dem-felsen', library, progress)
+    const s = () => session.session.getState()
+    expect(s().selectedTestCaseId).toBe('main')
+    s().testAll()
+    expect(statusOf(progress.getState(), 'L01-vor-dem-felsen', 1)).toBe('inProgress')
+    expect(s().results?.check.completed).toBe(false)
+    writeWalker(session)
+    const level = findLevel(library.getState(), 'L01-vor-dem-felsen')?.level
+    if (level === undefined) throw new Error('missing level')
+    expect(resultsCurrent(s().results, session.program.getState().history.present.automaton, level)).toBe(
+      false,
+    )
+    s().testAll()
+    expect(s().results?.check.results.map((r) => r.outcome)).toEqual(['pass', 'pass'])
+    expect(statusOf(progress.getState(), 'L01-vor-dem-felsen', 1)).toBe('completed')
+    session.program.getState().appendAction('t1', 'turnLeft')
+    expect(statusOf(progress.getState(), 'L01-vor-dem-felsen', 1)).toBe('completed')
+  })
+
+  it('debugs the selected test world with its fixed step limit and reveals hints one by one', () => {
+    const { library, progress } = setup()
+    const session = createLevelSession('L07-durch-die-luecke', library, progress)
+    const level = findLevel(library.getState(), 'L07-durch-die-luecke')?.level
+    if (level === undefined) throw new Error('missing level')
+    session.session.getState().selectTestCase('variant-1')
+    session.session.getState().selectTestCase('variant-1')
+    session.simulation.getState().stepForward()
+    const run = session.simulation.getState().run
+    expect(run?.config.maxSteps).toBe(selectedTestCase(level, 'variant-1').maxSteps)
+    expect(run?.config.initialWorld).toEqual(selectedTestCase(level, 'variant-1').world)
+    expect(statusOf(progress.getState(), level.id, 1)).toBe('inProgress')
+    session.session.getState().selectTestCase('main')
+    expect(session.simulation.getState().run).toBeUndefined()
+    for (let i = 0; i < 5; i++) session.session.getState().revealHint()
+    expect(session.session.getState().hintsShown).toBe(level.hints?.length)
+    expect(selectedTestCase(level, 'nope').id).toBe('main')
+  })
+
+  it('reports validation errors of invalid programs instead of results', () => {
+    const { library, progress } = setup()
+    const session = createLevelSession('L01-vor-dem-felsen', library, progress)
+    session.program.getState().addTransition('s1', 'STOP')
+    session.program.getState().addTransition('s1', 's1')
+    session.session.getState().testAll()
+    expect(session.session.getState().testErrors.map((e) => e.code)).toEqual(['OVERLAPPING_TRANSITIONS'])
+    expect(session.session.getState().results).toBeUndefined()
+  })
+
+  it('direct control works on a practice copy and never on the level world (PD-009)', () => {
+    const { library, progress } = setup()
+    const session = createLevelSession('L01-vor-dem-felsen', library, progress)
+    const sim = () => session.simulation.getState()
+    // L01 main world: panda at (1|1) facing east, rock at (3|1).
+    sim().directAction('move')
+    expect(sim().practice?.panda.x).toBe(2)
+    sim().directAction('move')
+    expect(sim().practiceError?.code).toBe('BLOCKED_BY_ROCK')
+    expect(sim().practice?.panda.x).toBe(2)
+    expect(sim().practiceActions).toBe(1)
+    expect(findLevel(library.getState(), 'L01-vor-dem-felsen')?.level.testCases[0]?.world.panda.x).toBe(1)
+    sim().reset()
+    expect(sim().practice).toBeUndefined()
+    writeWalker(session)
+    sim().stepForward()
+    sim().directAction('turnLeft')
+    expect(sim().practice).toBeUndefined()
+  })
+
+  it('custom level changes make a running simulation stale', () => {
+    const { library, progress } = setup()
+    const id = library.getState().copyAsCustom('L01-vor-dem-felsen')
+    const session = createLevelSession(id, library, progress)
+    writeWalker(session)
+    session.simulation.getState().stepForward()
+    library.getState().editCustom(id, (l) => setHints(l, ['neu']))
+    expect(session.simulation.getState().run?.stale).toBe(true)
+  })
+})
+
+describe('onboarding (PD-009)', () => {
+  afterEach(() => {
+    localStorage.clear()
+    vi.restoreAllMocks()
+  })
+
+  it('derives step completion from actual actions', () => {
+    const empty: Automaton = {
+      startStateId: 's1',
+      states: [{ id: 's1', name: 'a', selectedSensors: [] }],
+      transitions: [],
+    }
+    expect(completedSteps({ practiceActions: 0, automaton: empty, stepsExecuted: 0 })).toEqual({
+      direct: false,
+      rule: false,
+      run: false,
+    })
+    expect(completedSteps({ practiceActions: 1, automaton: walker, stepsExecuted: 2 })).toEqual({
+      direct: true,
+      rule: true,
+      run: true,
+    })
+  })
+
+  it('is active until finished; "seen" is stored locally and it can be restarted', () => {
+    expect(createOnboardingStore().getState().active).toBe(true)
+    const store = createOnboardingStore()
+    store.getState().finish()
+    expect(localStorage.getItem(`panda-garden:${ONBOARDING_FLAG}`)).toBe('true')
+    expect(createOnboardingStore().getState().active).toBe(false)
+    store.getState().start()
+    expect(store.getState().active).toBe(true)
+  })
+
+  it('keeps working when storage is unavailable', () => {
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('blocked')
+    })
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('blocked')
+    })
+    const store = createOnboardingStore()
+    expect(store.getState().active).toBe(true)
+    store.getState().finish()
+    expect(store.getState().active).toBe(false)
+  })
+})
+
+describe('learn and create routes', () => {
+  it('parses and formats level routes', () => {
+    expect(parseHash('#/learn').route).toEqual({ area: 'learn' })
+    expect(parseHash('#/learn/L01-vor-dem-felsen').route).toEqual({
+      area: 'level',
+      levelId: 'L01-vor-dem-felsen',
+      view: 'task',
+    })
+    expect(parseHash('#/learn/L01/graph').route).toEqual({ area: 'level', levelId: 'L01', view: 'graph' })
+    expect(parseHash('#/learn/L01/unknown').unknownRoute).toBe(true)
+    expect(parseHash('#/learn/bad id').unknownRoute).toBe(true)
+    expect(parseHash('#/create').route).toEqual({ area: 'create' })
+    expect(parseHash('#/create/custom-1').route).toEqual({ area: 'editLevel', levelId: 'custom-1' })
+    expect(parseHash('#/create/custom-1/x').unknownRoute).toBe(true)
+    expect(formatRoute({ area: 'learn' })).toBe('#/learn')
+    expect(formatRoute({ area: 'level', levelId: 'L01', view: 'table' })).toBe('#/learn/L01/table')
+    expect(formatRoute({ area: 'create' })).toBe('#/create')
+    expect(formatRoute({ area: 'editLevel', levelId: 'custom-1' })).toBe('#/create/custom-1')
+  })
+})

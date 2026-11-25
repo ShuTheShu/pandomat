@@ -62,7 +62,7 @@ test('panda: rotate and move; blossoms may lie under the panda', async ({ page }
   const canvas = await openWorldEditor(page)
   const list = objectList(page)
   await expect(list).toContainText('Panda auf Feld (3 | 3), Blick nach Süden')
-  await page.getByRole('button', { name: 'Rechts drehen' }).click()
+  await worldSection(page).getByRole('button', { name: 'Rechts drehen', exact: true }).click()
   await expect(list).toContainText('Blick nach Westen')
   await page.getByRole('radio', { name: 'Blüte' }).check({ force: true })
   await clickCell(page, canvas, 5, 5)

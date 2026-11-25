@@ -65,9 +65,11 @@ function ControlButton(props: {
 interface Props {
   readonly simulation: SimulationStoreApi
   readonly program: ProgramEditorStoreApi
+  /** Levels fix the limit per test world (PD-005); the sandbox limit is editable. */
+  readonly limitEditable?: boolean
 }
 
-export function DebuggerPanel({ simulation, program }: Props) {
+export function DebuggerPanel({ simulation, program, limitEditable = true }: Props) {
   const run = useSimulation(simulation, (s) => s.run)
   const speed = useSimulation(simulation, (s) => s.speed)
   const maxSteps = useSimulation(simulation, (s) => s.maxSteps)
@@ -159,18 +161,22 @@ export function DebuggerPanel({ simulation, program }: Props) {
             </option>
           ))}
         </select>
-        <label htmlFor={limitId}>{t('simulation.maxSteps')}</label>
-        <input
-          id={limitId}
-          type="number"
-          min={LIMITS.maxStepsMin}
-          max={LIMITS.maxStepsMax}
-          value={maxSteps}
-          disabled={run !== undefined}
-          onChange={(e) => {
-            sim().setMaxSteps(Number(e.target.value))
-          }}
-        />
+        {limitEditable && (
+          <>
+            <label htmlFor={limitId}>{t('simulation.maxSteps')}</label>
+            <input
+              id={limitId}
+              type="number"
+              min={LIMITS.maxStepsMin}
+              max={LIMITS.maxStepsMax}
+              value={maxSteps}
+              disabled={run !== undefined}
+              onChange={(e) => {
+                sim().setMaxSteps(Number(e.target.value))
+              }}
+            />
+          </>
+        )}
       </div>
 
       {stale && (

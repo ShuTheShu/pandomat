@@ -1,14 +1,8 @@
 import { t, tPlural, type MessageKey } from '../i18n'
 import { formatRoute } from '../state/navigation'
 
-/** Main navigation areas from ui-and-interactions.md; the remaining ones follow in M4–M6. */
-const PLANNED_AREAS = [
-  'navigation.learn',
-  'navigation.sandbox',
-  'navigation.create',
-  'navigation.projects',
-  'navigation.settings',
-] as const satisfies readonly MessageKey[]
+/** Main navigation areas from ui-and-interactions.md that follow in M6. */
+const PLANNED_AREAS = ['navigation.projects', 'navigation.settings'] as const satisfies readonly MessageKey[]
 
 export function HomePage({ unknownRoute }: { readonly unknownRoute: boolean }) {
   return (
@@ -19,11 +13,25 @@ export function HomePage({ unknownRoute }: { readonly unknownRoute: boolean }) {
           {t('home.unknownRoute')}
         </p>
       )}
+      <section className="card" aria-labelledby="learn-heading">
+        <h2 id="learn-heading">{t('home.learnHeading')}</h2>
+        <p>{t('home.learnText')}</p>
+        <a className="button primary" href={formatRoute({ area: 'learn' })}>
+          {t('home.learnLink')}
+        </a>
+      </section>
       <section className="card" aria-labelledby="world-editor-heading">
         <h2 id="world-editor-heading">{t('home.worldEditorHeading')}</h2>
         <p>{t('home.worldEditorText')}</p>
-        <a className="button primary" href={formatRoute({ area: 'sandbox', view: 'table' })}>
+        <a className="button" href={formatRoute({ area: 'sandbox', view: 'table' })}>
           {t('home.worldEditorLink')}
+        </a>
+      </section>
+      <section className="card" aria-labelledby="create-heading">
+        <h2 id="create-heading">{t('home.createHeading')}</h2>
+        <p>{t('home.createText')}</p>
+        <a className="button" href={formatRoute({ area: 'create' })}>
+          {t('home.createLink')}
         </a>
       </section>
       <section className="card" aria-labelledby="status-heading">

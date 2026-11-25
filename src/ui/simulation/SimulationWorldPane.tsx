@@ -1,6 +1,7 @@
-// The world as the simulation sees it: the current immutable snapshot, animated step by step.
+// The world as the simulation sees it: the running snapshot (animated), otherwise the practice copy
+// of direct control, otherwise a read-only base world (e.g. the selected test world of a level).
 import { useState } from 'react'
-import type { Cell } from '../../core/types'
+import type { Cell, World } from '../../core/types'
 import { t } from '../../i18n'
 import { useSimulation, type SimulationStoreApi } from '../../state/hooks'
 import { SPEED_INTERVAL } from '../../state/simulation'
@@ -8,30 +9,53 @@ import { Icon } from '../icons'
 import { WorldDescription } from '../world-editor/WorldDescription'
 import { WorldView } from '../world-editor/WorldView'
 
-export function SimulationWorldPane({ simulation }: { readonly simulation: SimulationStoreApi }) {
+interface Props {
+  readonly simulation: SimulationStoreApi
+  /** Shown read-only while neither a run nor a practice copy exists. */
+  readonly baseWorld?: World
+  readonly heading?: string
+}
+
+export function SimulationWorldPane({ simulation, baseWorld, heading }: Props) {
   const snapshot = useSimulation(simulation, (s) => s.run?.snapshot)
+  const practice = useSimulation(simulation, (s) => s.practice)
   const animation = useSimulation(simulation, (s) => s.animation)
   const speed = useSimulation(simulation, (s) => s.speed)
   const [cursor, setCursor] = useState<Cell>({ x: 0, y: 0 })
-  if (snapshot === undefined) return null
-  const world = snapshot.world
-  const currentAnimation = animation?.step === snapshot.step ? animation : undefined
+  const world = snapshot?.world ?? practice ?? baseWorld
+  if (world === undefined) return null
+  const currentAnimation =
+    snapshot !== undefined
+      ? animation?.step === snapshot.step
+        ? animation
+        : undefined
+      : practice !== undefined && animation?.step === -1
+        ? animation
+        : undefined
+  const banner =
+    snapshot !== undefined
+      ? t('simulation.banner')
+      : practice !== undefined
+        ? t('simulation.practiceBanner')
+        : undefined
   return (
     <section className="world-editor simulation-world" aria-labelledby="simulation-world-heading">
-      <h2 id="simulation-world-heading">{t('sandbox.view.world')}</h2>
-      <div className="notice simulation-banner" role="status">
-        <p>{t('simulation.banner')}</p>
-        <button
-          type="button"
-          className="tool-button"
-          onClick={() => {
-            simulation.getState().reset()
-          }}
-        >
-          <Icon name="reset" />
-          <span>{t('simulation.reset')}</span>
-        </button>
-      </div>
+      <h2 id="simulation-world-heading">{heading ?? t('sandbox.view.world')}</h2>
+      {banner !== undefined && (
+        <div className="notice simulation-banner" role="status">
+          <p>{banner}</p>
+          <button
+            type="button"
+            className="tool-button"
+            onClick={() => {
+              simulation.getState().reset()
+            }}
+          >
+            <Icon name="reset" />
+            <span>{t('simulation.reset')}</span>
+          </button>
+        </div>
+      )}
       <div className="world-editor-body">
         <WorldView
           world={world}

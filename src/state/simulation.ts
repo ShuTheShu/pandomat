@@ -2,9 +2,10 @@
 // (diagnostics-and-run-status.md §7, PD-005, PD-006, ADR-028). Core/simulation stay clock-free.
 import { createStore, type StoreApi } from 'zustand/vanilla'
 import { applyAction } from '../core/actions'
+import { error } from '../core/diagnostics'
 import type { Diagnostic } from '../core/diagnostics'
 import { LIMITS } from '../core/limits'
-import type { Automaton, World } from '../core/types'
+import type { ActionId, Automaton, World } from '../core/types'
 import {
   createRun,
   isTerminal,
@@ -46,11 +47,17 @@ export interface SimulationState {
   /** Why the last start attempt was refused (validation errors of program or world). */
   readonly startErrors: readonly Diagnostic[]
   readonly animation: StepAnimation | undefined
+  /** Direct control (PD-009): practice copy of the world, never the edited world. */
+  readonly practice: World | undefined
+  readonly practiceActions: number
+  readonly practiceError: Diagnostic | undefined
 }
 
 export interface SimulationSources {
   readonly world: () => World
   readonly automaton: () => Automaton
+  /** Fixed step limit (level test worlds, PD-005); the sandbox limit is editable when omitted. */
+  readonly maxSteps?: () => number
 }
 
 export interface SimulationActions {
@@ -64,6 +71,8 @@ export interface SimulationActions {
   setSpeed(speed: Speed): void
   setMaxSteps(maxSteps: number): void
   markStale(): void
+  /** Applies one action to the practice copy (created from the source world on first use). */
+  directAction(action: ActionId): void
   /** One clock tick (called by the timer while running). */
   tick(): void
 }
@@ -97,13 +106,13 @@ export function createSimulationStore(sources: SimulationSources): StoreApi<Simu
       const created = createRun({
         automaton: sources.automaton(),
         initialWorld: sources.world(),
-        maxSteps: get().maxSteps,
+        maxSteps: sources.maxSteps?.() ?? get().maxSteps,
       })
       if (!created.ok) {
         set({ startErrors: created.errors })
         return undefined
       }
-      set({ run: created.run, startErrors: [] })
+      set({ run: created.run, startErrors: [], practice: undefined, practiceError: undefined })
       return created.run
     }
 
@@ -127,6 +136,9 @@ export function createSimulationStore(sources: SimulationSources): StoreApi<Simu
       maxSteps: LIMITS.defaultSandboxMaxSteps,
       startErrors: [],
       animation: undefined,
+      practice: undefined,
+      practiceActions: 0,
+      practiceError: undefined,
       play: () => {
         const run = ensureRun()
         if (run !== undefined) set({ run: start(run) })
@@ -149,7 +161,13 @@ export function createSimulationStore(sources: SimulationSources): StoreApi<Simu
         if (run !== undefined) set({ run: stop(run) })
       },
       reset: () => {
-        set({ run: undefined, startErrors: [], animation: undefined })
+        set({
+          run: undefined,
+          startErrors: [],
+          animation: undefined,
+          practice: undefined,
+          practiceError: undefined,
+        })
       },
       jumpTo: (step) => {
         const run = get().run
@@ -163,6 +181,23 @@ export function createSimulationStore(sources: SimulationSources): StoreApi<Simu
           return
         // A changed limit applies to the next run; a running one keeps its snapshot of the settings.
         set({ maxSteps })
+      },
+      directAction: (action) => {
+        if (get().run !== undefined) return
+        const before = get().practice ?? sources.world()
+        const result = applyAction(before, action)
+        if (!result.ok) {
+          const params = { ...result.failure.params, step: get().practiceActions + 1 }
+          set({ practice: before, practiceError: error(result.failure.code, { kind: 'world' }, params) })
+          return
+        }
+        animationCounter += 1
+        set({
+          practice: result.world,
+          practiceActions: get().practiceActions + 1,
+          practiceError: undefined,
+          animation: { id: animationCounter, step: -1, frames: [before, result.world] },
+        })
       },
       markStale: () => {
         const run = get().run
