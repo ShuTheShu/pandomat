@@ -51,7 +51,7 @@ Installationsplan: `bootstrap/dependencies.json` und `bootstrap/commands.md`. Ve
 
 ### Meilensteine
 
-Verbindlich ist die Zählung M0–M7 in [`docs/development/roadmap.md`](docs/development/roadmap.md):
+Verbindlich ist die Zählung M0–M8 in [`docs/development/roadmap.md`](docs/development/roadmap.md):
 
 1. **M1** Arbeitsumgebung, echte Paketverwaltung, Buildskripte, Lizenzinventar, Architekturtests, i18n-Grundgerüst; Core-Weltregeln mit Engine-Golden-Tests.
 2. **M2** Automatenmodell, Validierung, headless Simulation, Historie und Level-Checker mit Automaten-Golden-Tests und mindestens 90 % Branch-/Statement-Coverage.
@@ -59,7 +59,8 @@ Verbindlich ist die Zählung M0–M7 in [`docs/development/roadmap.md`](docs/dev
 4. **M4** Mealy-Editor + Tabelle, Synchronisation, Undo/Redo, Debugger-UI und responsive Navigation.
 5. **M5** Levelsystem mit sichtbaren Testwelten, Referenzlösungen, Levelbearbeitung, lokalem Fortschritt und Onboarding.
 6. **M6** Speicherung, Austauschformate, Backups, PWA/Offline und Accessibility-Audit.
-7. **M7** Android/Emulator, CI, Dokumentation und Abschlusssicherung.
+7. **M7** CI, Dokumentation und Abschlusssicherung der Web-/PWA-Version.
+8. **M8** Android/Emulator – am 25.11.2026 vom Projektinhaber nach hinten verschoben.
 
 Nach jedem Meilenstein: Checks ausführen, Fortschritt aktualisieren, relevanten ADR ergänzen, sinnvollen Git-Commit erstellen. Keine künstlich rückdatierte oder simulierte Historie.
 

@@ -1,6 +1,6 @@
 # Meilensteinplan für den Coding-Agenten
 
-**Verbindliche Zählung M0–M7.** `BOOTSTRAP_AGENT_PROMPT.md` und `progress.md` verwenden dieselben Nummern. Reihenfolge gemäß `AGENTS.md`: erst Engine und Tests, dann Welt/UI, Editor, Aufgaben, Speicherung, Android.
+**Verbindliche Zählung M0–M8** (M8 seit 25.11.2026, siehe unten). `BOOTSTRAP_AGENT_PROMPT.md` und `progress.md` verwenden dieselben Nummern. Reihenfolge gemäß `AGENTS.md`: erst Engine und Tests, dann Welt/UI, Editor, Aufgaben, Speicherung, Android.
 
 **M0 Spec-Repo (dieser Stand):** ADRs, Fixtures, UI-Bilder, Plan, keine App.
 
@@ -14,8 +14,10 @@
 
 **M5 Aufgaben & Leveleditor:** mindestens sechs eingebaute Level gemäß PD-008 mit Referenzautomaten, offene Zusatzwelten, Ergebnisübersicht und Debug-Einstieg, Referenz-CI inkl. Negativtest, Fortschrittsmodell, Onboarding (PD-009).
 
-**M6 Speicherung, PWA & Politur:** IndexedDB-Repositories, Import/Export (ADR-025), Backup-Konflikte, Migrationen, PWA-Offline und Update-Strategie (ADR-026), Barrierefreiheits-Audit (PD-010), Grafik-Konsistenz.
+**M6 Speicherung, PWA & Politur:** IndexedDB-Repositories, Import/Export (ADR-025), Backup-Konflikte, Migrationen, PWA-Offline und Update-Strategie (ADR-026), Barrierefreiheits-Audit (PD-010), Grafik-Konsistenz. Dazu die Rückmeldungen des Projektinhabers zu M5 (25.11.2026): deutlich erkennbare Hinweise, klares Bestanden-Feedback, Testwelten als kompakte Reiter, „Diese Welt testen“ als animierter Lauf mit einstellbarem Tempo vor „Alle Welten testen“, Panda-Animationen und überarbeitete Panda-Grafik, überschneidungsfreie Kantenbeschriftungen im Graphen.
 
-**M7 Android & Release-QA:** Capacitor Android in Git, `assembleDebug`, Emulator-Smoke, CI-Workflows, versionsgenaue Drittanbieter-Lizenzen, Dokumentation und Abschlussbericht.
+**M7 Release-QA (Web):** CI-Workflows, versionsgenaue Drittanbieter-Lizenzen, Dokumentation und Abschlussbericht für die Web-/PWA-Version.
+
+**M8 Android (verschoben):** Capacitor Android in Git, `assembleDebug`, Emulator-Smoke, Android-Lizenzen und Plattformadapter (Teilen-Menü, App-Pause). Am 25.11.2026 vom Projektinhaber nach hinten verschoben; bis dahin gilt keine Aussage zu Android als geprüft. Die Android-bezogenen Abnahmefälle (z. B. „E2E Web/Android“, Emulator-Test der Definition of Done) bleiben offen, bis M8 umgesetzt ist.
 
 Nach jedem Meilenstein: Checks ausführen, Status in `progress.md`, ggf. neue ADR, echte fachliche Git-Commits, kein künstlicher nachträglicher Commit-Split. Die Implementierung darf nicht bei statischen Mockups stehenbleiben. Querschnittsthemen (i18n-Keys, Barrierefreiheit, Lizenzdokumentation) gelten ab M1 für jeden neuen Code, nicht erst im Politur-Meilenstein.

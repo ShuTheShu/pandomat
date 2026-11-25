@@ -34,7 +34,7 @@ Diese Datei gilt für alle Aufgaben im Repository. Die Sprache der Anwendung und
 
 ## Entwicklung und Git
 
-- In vertikalen, ausführbaren Meilensteinen M1–M7 (`docs/development/roadmap.md`) arbeiten: erst Engine+Tests, dann Welt/UI, Editor, Aufgaben, Speicherung, Android.
+- In vertikalen, ausführbaren Meilensteinen M1–M8 (`docs/development/roadmap.md`) arbeiten: erst Engine+Tests, dann Welt/UI, Editor, Aufgaben, Speicherung, Release-QA, zuletzt Android (M8, vom Projektinhaber verschoben).
 - Branch-, Commit- und Scope-Regeln: `docs/development/coding-guidelines.md` §10.
 - Sinnvolle `feat:`, `fix:`, `test:`, `docs:`, `chore:` Conventional Commits **während** der tatsächlichen Arbeit erstellen.
 - Tests mit jedem fachlichen Feature; Fehler nicht mit `skip`/Abschaltung kaschieren.

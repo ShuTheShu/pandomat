@@ -11,7 +11,7 @@
 | pnpm | 12.23.0 | `packageManager` in `package.json`; Corepack ist ab Node 25 nicht mehr enthalten, daher `npm install -g pnpm@12.23.0` |
 | Python | 3.9.7 | Spezifikations-Preflight; `jsonschema` (optional) für die Schema-Validierung der Fixtures |
 | Playwright-Browser | Chromium 1255, Firefox 1572, WebKit 2388 | `pnpm exec playwright install chromium firefox webkit` |
-| Android SDK / JDK / Emulator | – | noch nicht eingerichtet (M7) |
+| Android SDK / JDK / Emulator | – | noch nicht eingerichtet (M8, verschoben) |
 
 ### Versionsentscheidungen
 
@@ -52,4 +52,4 @@ Vor einem Merge zusätzlich `pnpm build` und `pnpm test:e2e` (siehe Coding Guide
 
 ## Android
 
-Ein Android Virtual Device nach offizieller Capacitor-/Android-Dokumentation anlegen und dokumentieren: Android API-Level, Systemimage, Auflösung, Emulator-Version. Installieren/Starten/Orientierung/Dateiimport/Offline/Datenerhalt prüfen. Nie einen Emulator-Test behaupten, der mangels SDK nicht durchgeführt wurde. (Meilenstein M7.)
+Ein Android Virtual Device nach offizieller Capacitor-/Android-Dokumentation anlegen und dokumentieren: Android API-Level, Systemimage, Auflösung, Emulator-Version. Installieren/Starten/Orientierung/Dateiimport/Offline/Datenerhalt prüfen. Nie einen Emulator-Test behaupten, der mangels SDK nicht durchgeführt wurde. (Meilenstein M8, vom Projektinhaber verschoben.)
