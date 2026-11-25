@@ -26,6 +26,26 @@
     {
       "name": "@capacitor/core",
       "purpose": "Android bridge/runtime"
+    },
+    {
+      "name": "ajv",
+      "purpose": "JSON-Schema validators, generated standalone at build time (ADR-021)"
+    },
+    {
+      "name": "idb",
+      "purpose": "IndexedDB promise wrapper (ADR-011)"
+    },
+    {
+      "name": "@capacitor/app",
+      "purpose": "Android back button and lifecycle (ADR-024)"
+    },
+    {
+      "name": "@capacitor/filesystem",
+      "purpose": "Android export to cache directory (ADR-025)"
+    },
+    {
+      "name": "@capacitor/share",
+      "purpose": "Android share sheet for export (ADR-025)"
     }
   ],
   "development": [
@@ -100,34 +120,29 @@
     {
       "name": "@testing-library/jest-dom",
       "purpose": "DOM matchers"
-    }
-  ],
-  "optional_audit_before_use": [
-    {
-      "name": "idb",
-      "purpose": "IndexedDB helper"
     },
     {
-      "name": "zod",
-      "purpose": "runtime input validation"
+      "name": "@eslint/js",
+      "purpose": "ESLint recommended rules"
+    },
+    {
+      "name": "globals",
+      "purpose": "ESLint globals definitions"
     },
     {
       "name": "vite-plugin-pwa",
-      "purpose": "PWA service worker"
-    },
-    {
-      "name": "@capacitor/filesystem",
-      "purpose": "native filesystem"
-    },
-    {
-      "name": "@capacitor/share",
-      "purpose": "native share sheet"
+      "purpose": "Service worker / PWA manifest (ADR-026)"
     },
     {
       "name": "@testing-library/user-event",
-      "purpose": "user-event simulation"
+      "purpose": "realistic user interaction in component tests"
+    },
+    {
+      "name": "@axe-core/playwright",
+      "purpose": "accessibility checks in E2E (PD-010; MPL-2.0 dev-only per ADR-027)"
     }
   ],
+  "optional_audit_before_use": [],
   "system_tools": [
     "Git",
     "Node.js supported LTS",
@@ -136,5 +151,20 @@
     "Android Studio",
     "Android SDK and AVD",
     "Playwright browser binaries"
+  ],
+  "decisions": "ADR-021 (ajv, no zod), ADR-023 (no i18n library), ADR-024 (no router, @capacitor/app), ADR-025 (filesystem/share), ADR-026 (vite-plugin-pwa), ADR-027 (license allowlist), PD-010 (axe-core)",
+  "rejected": [
+    {
+      "name": "zod",
+      "reason": "JSON Schema is the single structural source (ADR-021)"
+    },
+    {
+      "name": "i18next / react-intl",
+      "reason": "own typed i18n layer (ADR-023)"
+    },
+    {
+      "name": "react-router",
+      "reason": "hash navigation in store (ADR-024)"
+    }
   ]
 }

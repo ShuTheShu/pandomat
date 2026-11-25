@@ -14,6 +14,11 @@
 | Playwright | Apache-2.0 | https://github.com/microsoft/playwright/blob/main/LICENSE | Quelle geprüft, NOTICE prüfen |
 | ESLint | MIT | https://github.com/eslint/eslint | Quelle geprüft, Version offen |
 | Prettier | MIT | https://github.com/prettier/prettier/blob/main/package.json | Quelle geprüft, Version offen |
+| Ajv | MIT | https://github.com/ajv-validator/ajv | Vorprüfung aus Wissensstand, **nicht online verifiziert**, Version offen |
+| idb | ISC | https://github.com/jakearchibald/idb | Vorprüfung, nicht online verifiziert, Version offen |
+| vite-plugin-pwa (inkl. Workbox) | MIT | https://github.com/vite-pwa/vite-plugin-pwa | Vorprüfung, nicht online verifiziert; Workbox transitiv prüfen |
+| Capacitor-Plugins app/filesystem/share | MIT | https://github.com/ionic-team/capacitor-plugins | Vorprüfung, nicht online verifiziert |
+| @axe-core/playwright, axe-core | MPL-2.0 | https://github.com/dequelabs/axe-core-npm | Vorprüfung; nur Entwicklung (ADR-027) |
 | Android Gradle / Maven Artefakte | nicht pauschal geklärt | pro Artefakt | **offen** |
 | Sonstige npm-Transitiven | nicht geklärt | pro lockfile-Eintrag | **offen** |
 

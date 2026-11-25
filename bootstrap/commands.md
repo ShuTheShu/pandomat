@@ -15,11 +15,14 @@
 ## Empfohlene Reihenfolge der Kernpakete (Namen, **keine** Versionsgarantie)
 
 ```text
-Runtime:      react react-dom pixi.js @xyflow/react zustand @capacitor/core
+Runtime:      react react-dom pixi.js @xyflow/react zustand @capacitor/core ajv idb
+              @capacitor/app @capacitor/filesystem @capacitor/share
 Build/Tests:  vite @vitejs/plugin-react typescript vitest @vitest/coverage-v8 @playwright/test
+              vite-plugin-pwa jsdom @testing-library/react @testing-library/jest-dom
+              @testing-library/user-event @axe-core/playwright
 Android:      @capacitor/cli @capacitor/android
-Quality:      eslint typescript-eslint prettier
-Optional:     idb zod vite-plugin-pwa @capacitor/filesystem @capacitor/share
+Quality:      eslint @eslint/js typescript-eslint eslint-plugin-react-hooks globals prettier
+Nicht nutzen: zod, i18n- und Router-Bibliotheken (ADR-021, ADR-023, ADR-024)
 ```
 
 Android: dokumentiere AVD/API, genaue Gradle/JDK/SDK-Kombination und Testergebnisse. Vor einem öffentlichen Release Root-Lizenz, Drittanbieter-Notices, Signierung und Store-Regeln klären.

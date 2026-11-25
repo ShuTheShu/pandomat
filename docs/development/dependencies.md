@@ -11,8 +11,11 @@
 | `@xyflow/react` | Graphischer Automateneditor | MIT (Library) | https://github.com/xyflow/xyflow/tree/main/packages/react |
 | `zustand` | UI-State-Management | MIT | https://github.com/pmndrs/zustand/blob/main/LICENSE |
 | `@capacitor/core` | Native Brücke | MIT | https://github.com/ionic-team/capacitor/blob/main/core/LICENSE |
-| `idb` | IndexedDB-Wrapper, optional | vor Installation prüfen | https://github.com/jakearchibald/idb |
-| `zod` | Laufzeit-/Importschema-Validierung, optional | vor Installation prüfen | https://github.com/colinhacks/zod |
+| `idb` | IndexedDB-Wrapper (ADR-011) | ISC (Vorprüfung, vor Installation bestätigen) | https://github.com/jakearchibald/idb |
+| `ajv` | JSON-Schema-Validierung, Standalone-Code zur Build-Zeit (ADR-021) | MIT (Vorprüfung) | https://github.com/ajv-validator/ajv |
+| `@capacitor/app`, `@capacitor/filesystem`, `@capacitor/share` | Zurück-Taste/Lebenszyklus, Export über Teilen-Menü (ADR-024, ADR-025) | MIT (Vorprüfung, je Paket bestätigen) | https://github.com/ionic-team/capacitor-plugins |
+
+**Nicht verwendet:** `zod` (ADR-021), i18n-Bibliotheken (ADR-023), Router-Bibliotheken (ADR-024).
 
 ## Build / Entwicklung / Test
 
@@ -27,8 +30,10 @@
 | `prettier` | Formatting | MIT | https://github.com/prettier/prettier/blob/main/LICENSE |
 | `@testing-library/react`, `@testing-library/jest-dom` | DOM-Tests | konkret prüfen | https://github.com/testing-library |
 | `@types/react`, `@types/react-dom`, `@types/node`, `jsdom` | Typen/DOM-Tests | konkret prüfen | Paket-Metadaten nach Installation |
-| `vite-plugin-pwa` | PWA, optionales Plugin | vor Installation prüfen | https://github.com/vite-pwa/vite-plugin-pwa |
-| `@capacitor/filesystem`, `@capacitor/share` | Native Dateien/Share, optional | einzeln vor Installation prüfen | https://github.com/ionic-team/capacitor-plugins |
+| `vite-plugin-pwa` | Service Worker/Manifest (ADR-026) | MIT (Vorprüfung) | https://github.com/vite-pwa/vite-plugin-pwa |
+| `@eslint/js`, `globals` | ESLint-Basisregeln und Globals | MIT (Vorprüfung) | https://github.com/eslint/eslint / https://github.com/sindresorhus/globals |
+| `@testing-library/user-event` | Benutzerinteraktion in Komponententests | MIT (Vorprüfung) | https://github.com/testing-library/user-event |
+| `@axe-core/playwright` | Barrierefreiheitsprüfung in E2E (PD-010) | MPL-2.0 (Vorprüfung; nur Entwicklung, laut ADR-027 erlaubt) | https://github.com/dequelabs/axe-core-npm |
 | Node.js, pnpm | Toolchain | Tools gesondert prüfen | https://nodejs.org/ / https://pnpm.io/ |
 
 **Wichtig:** React Flow Pro-Beispiele/Templates stehen unter gesonderten Bedingungen. Nutze nur die MIT-lizenzierte `@xyflow/react`-Bibliothek und selbst entwickelte Widgets.
@@ -43,7 +48,7 @@ JDK, Android SDK/Build Tools, Gradle, Android Gradle Plugin und deren transitive
 2. Projekt mit `pnpm` initialisieren; Paketliste aus `bootstrap/dependencies.json` übernehmen.
 3. `pnpm-lock.yaml`, `package.json`, Toolchain-Versionen und Android-Projekt-Gradle-Dateien **git-versionieren**.
 4. `pnpm licenses list --json` (falls im gewählten pnpm verfügbar) bzw. verifiziertes License-Checker-Tool installieren; transitive Angaben prüfen.
-5. Automatisierte unknown-/restricted-License-Policy einrichten, Version und SPDX in `docs/legal/third-party-licenses.md` fortschreiben.
+5. Automatisierte unknown-/restricted-License-Policy gemäß ADR-027 (Allowlist, `tools/check-licenses.mjs`, `docs/legal/license-exceptions.md`) einrichten, Version und SPDX in `docs/legal/third-party-licenses.md` fortschreiben.
 6. Runtime-/Dev-/Android-Lizenzhinweise in `THIRD_PARTY_NOTICES.md` und App-Distribution beifügen, wo erforderlich.
 
 Die Webrecherche bestätigt nach heutigem Stand unter anderem MIT für React, PixiJS, React Flow, Zustand, Vite, Vitest und Capacitor sowie Apache-2.0 für Playwright. **Sie ersetzt kein versionsgenaues Audit**.

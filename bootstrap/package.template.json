@@ -12,7 +12,12 @@
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
     "android:sync": "cap sync android",
-    "android:open": "cap open android"
+    "android:open": "cap open android",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test:watch": "vitest",
+    "spec:check": "python3 tools/validate_bundle.py"
   },
   "dependencies": {
     "react": "<RESOLVE_COMPATIBLE_VERSION>",
@@ -20,7 +25,12 @@
     "pixi.js": "<RESOLVE_COMPATIBLE_VERSION>",
     "@xyflow/react": "<RESOLVE_COMPATIBLE_VERSION>",
     "zustand": "<RESOLVE_COMPATIBLE_VERSION>",
-    "@capacitor/core": "<RESOLVE_COMPATIBLE_VERSION>"
+    "@capacitor/core": "<RESOLVE_COMPATIBLE_VERSION>",
+    "ajv": "<RESOLVE_COMPATIBLE_VERSION>",
+    "idb": "<RESOLVE_COMPATIBLE_VERSION>",
+    "@capacitor/app": "<RESOLVE_COMPATIBLE_VERSION>",
+    "@capacitor/filesystem": "<RESOLVE_COMPATIBLE_VERSION>",
+    "@capacitor/share": "<RESOLVE_COMPATIBLE_VERSION>"
   },
   "devDependencies": {
     "vite": "<RESOLVE_COMPATIBLE_VERSION>",
@@ -40,6 +50,11 @@
     "@capacitor/android": "<RESOLVE_COMPATIBLE_VERSION>",
     "jsdom": "<RESOLVE_COMPATIBLE_VERSION>",
     "@testing-library/react": "<RESOLVE_COMPATIBLE_VERSION>",
-    "@testing-library/jest-dom": "<RESOLVE_COMPATIBLE_VERSION>"
+    "@testing-library/jest-dom": "<RESOLVE_COMPATIBLE_VERSION>",
+    "@eslint/js": "<RESOLVE_COMPATIBLE_VERSION>",
+    "globals": "<RESOLVE_COMPATIBLE_VERSION>",
+    "vite-plugin-pwa": "<RESOLVE_COMPATIBLE_VERSION>",
+    "@testing-library/user-event": "<RESOLVE_COMPATIBLE_VERSION>",
+    "@axe-core/playwright": "<RESOLVE_COMPATIBLE_VERSION>"
   }
 }
