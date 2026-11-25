@@ -1,0 +1,246 @@
+{
+  "manifestVersion": 1,
+  "created": "2026-11-25",
+  "project": "Panda Garden",
+  "notes": "Image references from this user conversation; not production sprites; no copied KaraWeb artwork; own project licensing pending.",
+  "assets": [
+    {
+      "path": "docs/design/references/01-current-bonsai-styleguide.png",
+      "sourceFile": "panda_garden_styleguide_mit_bonsai.png",
+      "origin": "generated-in-user-conversation",
+      "role": "current",
+      "usage": "visual-reference-only",
+      "rightsNote": "Not an external copyrighted source, but separate project/asset usage policy is pending; assess before distribution.",
+      "description": "Aktuelle Bonsai-Form, Blumen-/Felsen-Stil und Gesamtlook; kein maßgenaues Sprite",
+      "sha256": "a40f313a2dae6bed6a73093561041887c2452cf1ea72b91613d6bb87b88ab44c",
+      "sizeBytes": 2180100,
+      "dimensionsPx": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "path": "docs/design/references/02-20x20-board-reference.png",
+      "sourceFile": "a_detailed_polished_infographic_reference_sheet_i.png",
+      "origin": "generated-in-user-conversation",
+      "role": "current",
+      "usage": "visual-reference-only",
+      "rightsNote": "Not an external copyrighted source, but separate project/asset usage policy is pending; assess before distribution.",
+      "description": "20×20-Weltgröße als UX-/Lesbarkeitsreferenz; Zellen nach echten Daten zeichnen",
+      "sha256": "51b41773665819f737827531cda82d354889501057cbff808c50e5690d70b456",
+      "sizeBytes": 2118031,
+      "dimensionsPx": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "path": "docs/design/references/03-desktop-mealy-editor-reference.png",
+      "sourceFile": "a_detailed_polished_colorful_ui_screenshot_of_th.png",
+      "origin": "generated-in-user-conversation",
+      "role": "current",
+      "usage": "visual-reference-only",
+      "rightsNote": "Not an external copyrighted source, but separate project/asset usage policy is pending; assess before distribution.",
+      "description": "Visuelles Beispiel für Welt + Graph + Tabelle + Debugger; Texte/Regeln nicht normativ",
+      "sha256": "4988925f91b910d31b9a1746454e1a65af685f22ad5e2ce7c3ed460b57c698eb",
+      "sizeBytes": 2007827,
+      "dimensionsPx": [
+        1672,
+        941
+      ]
+    },
+    {
+      "path": "docs/design/references/04-desktop-tablet-mobile-reference.png",
+      "sourceFile": "a_wide_clean_infographic_style_concept_art_and_u.png",
+      "origin": "generated-in-user-conversation",
+      "role": "current",
+      "usage": "visual-reference-only",
+      "rightsNote": "Not an external copyrighted source, but separate project/asset usage policy is pending; assess before distribution.",
+      "description": "Responsive und mobile Ansicht; kein Produktionslayout/Pixelmaß",
+      "sha256": "b7767a722fd38d4eab38cf74cc617f4f4e1a9157c7b08036fa475bc37e859ddb",
+      "sizeBytes": 2194930,
+      "dimensionsPx": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "path": "docs/design/references/05-objects-and-terrain-reference.png",
+      "sourceFile": "a_detailed_clean_colorful_game_art_reference_she.png",
+      "origin": "generated-in-user-conversation",
+      "role": "current",
+      "usage": "visual-reference-only",
+      "rightsNote": "Not an external copyrighted source, but separate project/asset usage policy is pending; assess before distribution.",
+      "description": "Objekte, Terrain und Kontrast; historische Darstellungen können abweichen",
+      "sha256": "582b50e477ff0843f076d522afd4279d5706bc43217666e13a55584443bcd24a",
+      "sizeBytes": 2392511,
+      "dimensionsPx": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "path": "docs/design/references/archive/superseded-styleguide-v1.png",
+      "sourceFile": "a_detailed_style_guide_and_asset_reference_sheet_f.png",
+      "origin": "generated-in-user-conversation",
+      "role": "historical",
+      "usage": "visual-reference-only",
+      "rightsNote": "Not an external copyrighted source, but separate project/asset usage policy is pending; assess before distribution.",
+      "description": "Ältere Figuren-/Objektversion, teils ohne korrekte Bonsai/Blütengrößen",
+      "sha256": "55fb781d10745768d89af3ab72333443dd88f781671f96a416f35726bb975971",
+      "sizeBytes": 2150271,
+      "dimensionsPx": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "path": "docs/design/references/archive/superseded-styleguide-v1-1.png",
+      "sourceFile": "a_detailed_polished_updated_panda_garden_visu.png",
+      "origin": "generated-in-user-conversation",
+      "role": "historical",
+      "usage": "visual-reference-only",
+      "rightsNote": "Not an external copyrighted source, but separate project/asset usage policy is pending; assess before distribution.",
+      "description": "Überarbeitete alte Fassung; neue Styleguide-Regeln haben Vorrang",
+      "sha256": "2562e9c3c38a7c1d27895684b90ad68a9d49050abaf7dc85060320adb0dc8e42",
+      "sizeBytes": 2126699,
+      "dimensionsPx": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "path": "docs/design/references/archive/superseded-animation-study.png",
+      "sourceFile": "panda_garden_styleguide_mit_animationen.png",
+      "origin": "generated-in-user-conversation",
+      "role": "historical",
+      "usage": "visual-reference-only",
+      "rightsNote": "Not an external copyrighted source, but separate project/asset usage policy is pending; assess before distribution.",
+      "description": "Früher Entwurf mit unzureichenden Aufheben-/Ablegen-Posen und Blütengrößen",
+      "sha256": "4c33dd8909bc3957525590131c157ee1f3df71414a3a1e2eddca2c22473db14d",
+      "sizeBytes": 2196072,
+      "dimensionsPx": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "path": "docs/design/references/archive/original-animation-study.png",
+      "sourceFile": "a_detailed_colorful_polished_visual_design_refe.png",
+      "origin": "generated-in-user-conversation",
+      "role": "historical",
+      "usage": "visual-reference-only",
+      "rightsNote": "Not an external copyrighted source, but separate project/asset usage policy is pending; assess before distribution.",
+      "description": "Richtung-/Bewegungsstudie, nicht Sprite-Spezifikation",
+      "sha256": "19b3db4d7ac1c8e09807261e1d7b2879b67bdc1b26b3d175d27e3cb54882305b",
+      "sizeBytes": 2349278,
+      "dimensionsPx": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "path": "docs/design/references/archive/original-panda-study.png",
+      "sourceFile": "panda_puzzle_garden_direction_guide.png",
+      "origin": "generated-in-user-conversation",
+      "role": "historical",
+      "usage": "visual-reference-only",
+      "rightsNote": "Not an external copyrighted source, but separate project/asset usage policy is pending; assess before distribution.",
+      "description": "Panda-Spielwelt und Richtungsskizzen aus frühem Entwurf",
+      "sha256": "f9700e397b6c50a3348aa1f026b9d6ad3f6246110e48c523662e001d34663290",
+      "sizeBytes": 2433586,
+      "dimensionsPx": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "path": "docs/design/references/archive/storybook-panda-study.png",
+      "sourceFile": "panda_beispielwelt_gartenabenteuer.png",
+      "origin": "generated-in-user-conversation",
+      "role": "historical",
+      "usage": "visual-reference-only",
+      "rightsNote": "Not an external copyrighted source, but separate project/asset usage policy is pending; assess before distribution.",
+      "description": "Storybook-Variante des frühen Bambuswalds",
+      "sha256": "84ffc30f71dd575aeb2252c392b2349829c2106cadbe9139b374610547c53245",
+      "sizeBytes": 3050941,
+      "dimensionsPx": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "path": "docs/design/references/archive/soft-flat-panda-study.png",
+      "sourceFile": "panda_beispielwelt_sanftes_rätselabenteuer.png",
+      "origin": "generated-in-user-conversation",
+      "role": "historical",
+      "usage": "visual-reference-only",
+      "rightsNote": "Not an external copyrighted source, but separate project/asset usage policy is pending; assess before distribution.",
+      "description": "Soft-Flat-Variante des frühen Bambuswalds",
+      "sha256": "849978e693ceb534a44f8e274d6e2ec423aaf4550f65aba282dacbfe1319edec",
+      "sizeBytes": 1896619,
+      "dimensionsPx": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "path": "docs/design/references/archive/pixel-panda-study.png",
+      "sourceFile": "panda_beispielwelt_bambusgarten_abenteuer.png",
+      "origin": "generated-in-user-conversation",
+      "role": "historical",
+      "usage": "visual-reference-only",
+      "rightsNote": "Not an external copyrighted source, but separate project/asset usage policy is pending; assess before distribution.",
+      "description": "Pixel-Art-Vergleichsstudie (nicht gewählter Hauptstil)",
+      "sha256": "7a4a82bd2add507ee9f9f269e9122c36dc9ecdcdf3f032c5816dc4ee601338f6",
+      "sizeBytes": 1917769,
+      "dimensionsPx": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "path": "docs/design/references/archive/blockly-ui-study-do-not-implement.png",
+      "sourceFile": "a_colorful_detailed_ui_screenshot_of_a_kid_friend.png",
+      "origin": "generated-in-user-conversation",
+      "role": "historical",
+      "usage": "visual-reference-only",
+      "rightsNote": "Not an external copyrighted source, but separate project/asset usage policy is pending; assess before distribution.",
+      "description": "Historischer Blockly-UI-Entwurf; v1 verwendet ausschließlich Mealy-Automaten",
+      "sha256": "67166046579f2855ac974f999fe7e21096c6fc6fba8b1bee276ceaf9cd6c2308",
+      "sizeBytes": 2417158,
+      "dimensionsPx": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "path": "docs/design/references/archive/initial-moodboard.png",
+      "sourceFile": "a_detailed_well_composed_mood_board_poster_for.png",
+      "origin": "generated-in-user-conversation",
+      "role": "historical",
+      "usage": "visual-reference-only",
+      "rightsNote": "Not an external copyrighted source, but separate project/asset usage policy is pending; assess before distribution.",
+      "description": "Frühes Kara-2.0-Konzept vor Panda-Entscheidung, rein historische Inspiration",
+      "sha256": "1a3519d2d695671c53402b61acba0c01fb7b239930d89f84008f24cf91f99ecd",
+      "sizeBytes": 1723075,
+      "dimensionsPx": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "path": "docs/design/references/contact-sheet.png",
+      "origin": "derived-contact-sheet",
+      "role": "index",
+      "usage": "visual-reference-only",
+      "description": "Thumbnail overview of the current reference boards",
+      "sha256": "d240fcde2463d43ca00b85e766a3935117a3d1efe40f3dccbf5a04cf404b3e5b",
+      "sizeBytes": 1260593,
+      "dimensionsPx": [
+        1072,
+        1362
+      ]
+    }
+  ]
+}
