@@ -39,6 +39,27 @@
         "$ref": "level-v1.schema.json"
       }
     },
+    "referenceSolutions": {
+      "description": "Optional reference solutions of custom levels (PD-003, ADR-032); kept outside the level documents.",
+      "type": "array",
+      "maxItems": 1000,
+      "items": {
+        "type": "object",
+        "required": [
+          "levelId",
+          "automaton"
+        ],
+        "properties": {
+          "levelId": {
+            "$ref": "common-v1.schema.json#/$defs/id"
+          },
+          "automaton": {
+            "$ref": "automaton-v1.schema.json"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
     "progress": {
       "type": "array",
       "maxItems": 10000,

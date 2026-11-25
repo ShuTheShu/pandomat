@@ -32,6 +32,7 @@ export default defineConfig([
     'android',
     '.venv',
     'node_modules',
+    'src/persistence/generated',
   ]),
   {
     files: ['**/*.{ts,tsx}'],

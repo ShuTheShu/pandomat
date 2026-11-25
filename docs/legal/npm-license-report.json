@@ -5,7 +5,7 @@
   "summary": {
     "(MIT OR CC0-1.0)": 1,
     "0BSD": 1,
-    "Apache-2.0": 28,
+    "Apache-2.0": 29,
     "BSD-2-Clause": 11,
     "BSD-3-Clause": 10,
     "BlueOak-1.0.0": 18,
@@ -2171,6 +2171,13 @@
       "license": "Apache-2.0",
       "scope": "development",
       "homepage": "https://github.com/mmkal/expect-type#readme"
+    },
+    {
+      "name": "fake-indexeddb",
+      "version": "6.2.8",
+      "license": "Apache-2.0",
+      "scope": "development",
+      "homepage": "https://github.com/dumbmatter/fakeIndexedDB"
     },
     {
       "name": "fast-deep-equal",

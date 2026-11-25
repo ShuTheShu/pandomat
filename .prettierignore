@@ -10,4 +10,5 @@ coverage/
 playwright-report/
 test-results/
 android/
+src/persistence/generated/
 .venv/

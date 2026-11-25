@@ -36,6 +36,7 @@ Lizenzangaben stammen aus den Paket-Metadaten (`pnpm licenses list`), nicht aus 
 | `@vitest/coverage-v8`, `vitest` | 5.1.1 | MIT |
 | `eslint` | 10.15.0 | MIT |
 | `eslint-plugin-react-hooks` | 7.1.1 | MIT |
+| `fake-indexeddb` | 6.2.8 | Apache-2.0 – nur Test: IndexedDB für Persistenz-Unit-Tests in Node (M6) |
 | `globals` | 17.14.0 | MIT |
 | `jsdom` | 31.0.1 | MIT |
 | `prettier` | 3.10.1 | MIT |
@@ -44,9 +45,9 @@ Lizenzangaben stammen aus den Paket-Metadaten (`pnpm licenses list`), nicht aus 
 | `vite` | 8.3.8 | MIT |
 | `vite-plugin-pwa` | 2.0.0 | MIT (transitiv Workbox, MIT) |
 
-## Transitive Lizenzverteilung (alle 621 Pakete)
+## Transitive Lizenzverteilung (alle 622 Pakete)
 
-MIT 511, ISC 34, Apache-2.0 28, BlueOak-1.0.0 18, BSD-2-Clause 11, BSD-3-Clause 10, MPL-2.0 4, Unlicense 2, 0BSD 1, CC-BY-4.0 1, `(MIT OR CC0-1.0)` 1. Alle ausgelieferten Pakete (48) verwenden ausschließlich MIT, ISC, BSD-3-Clause oder 0BSD. MPL-2.0, Unlicense, CC-BY-4.0 und BlueOak-1.0.0 kommen nur in Entwicklungswerkzeugen vor. Ausnahmen nach ADR-027: keine.
+MIT 511, ISC 34, Apache-2.0 29, BlueOak-1.0.0 18, BSD-2-Clause 11, BSD-3-Clause 10, MPL-2.0 4, Unlicense 2, 0BSD 1, CC-BY-4.0 1, `(MIT OR CC0-1.0)` 1. Alle ausgelieferten Pakete (48) verwenden ausschließlich MIT, ISC, BSD-3-Clause oder 0BSD. MPL-2.0, Unlicense, CC-BY-4.0 und BlueOak-1.0.0 kommen nur in Entwicklungswerkzeugen vor. Ausnahmen nach ADR-027: keine.
 
 ## Werkzeuge außerhalb von npm
 

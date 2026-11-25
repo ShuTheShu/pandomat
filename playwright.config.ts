@@ -55,7 +55,7 @@ export default defineConfig({
   },
   webServer: {
     // The production build plus the test-only render lab page (visual regression fixtures).
-    command: 'pnpm exec vite build && pnpm exec vite preview',
+    command: 'pnpm schemas:build && pnpm exec vite build && pnpm exec vite preview',
     env: { PANDA_RENDER_LAB: '1' },
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !isCI,

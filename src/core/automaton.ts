@@ -59,7 +59,8 @@ function duplicates(values: readonly string[]): string[] {
   return [...dup]
 }
 
-function structuralErrors(a: Automaton): Diagnostic[] {
+/** Phase 1 only: structure, references, conditions and limits (used to accept work in progress). */
+export function automatonStructureErrors(a: Automaton): Diagnostic[] {
   const errors: Diagnostic[] = []
   const automatonTarget = { kind: 'automaton' } as const
   const limit = (name: string, actual: number, max: number): void => {
@@ -206,7 +207,7 @@ function semanticDiagnostics(a: Automaton): ValidationReport {
  * when phase 1 (structure, references, conditions, limits) found no errors.
  */
 export function validateAutomaton(automaton: Automaton): ValidationReport {
-  const structural = structuralErrors(automaton)
+  const structural = automatonStructureErrors(automaton)
   if (structural.length > 0) return { errors: structural, warnings: [] }
   return semanticDiagnostics(automaton)
 }

@@ -1,0 +1,152 @@
+import 'fake-indexeddb/auto'
+import { IDBFactory } from 'fake-indexeddb'
+import { openDB } from 'idb'
+import { beforeEach, describe, expect, it } from 'vitest'
+import { createWorld } from '../core/world-commands'
+import { BUILTIN_LEVELS } from '../content/levels'
+import {
+  DB_NAME,
+  DB_VERSION,
+  openRepository,
+  VERSION_INTERVAL_MS,
+  VERSIONS_KEPT,
+  type Repository,
+} from './database'
+import type { ProjectDocument } from './documents'
+
+const L01 = BUILTIN_LEVELS[0]!
+const project = (title: string): ProjectDocument => ({
+  format: 'panda-garden-project',
+  schemaVersion: 1,
+  id: 'project-1',
+  title,
+  world: createWorld(8, 8),
+  automaton: {
+    startStateId: 's1',
+    states: [{ id: 's1', name: 'Zustand 1', selectedSensors: [] }],
+    transitions: [],
+  },
+})
+
+/** A controllable clock: each call returns the current time; `advance` moves it forward. */
+function clock(start = Date.parse('2026-11-25T10:00:00Z')) {
+  let t = start
+  return { now: () => new Date(t).toISOString(), advance: (ms: number) => (t += ms) }
+}
+
+async function writable(now?: () => string): Promise<Repository> {
+  const opened = await openRepository(now === undefined ? {} : { now })
+  if (opened.mode !== 'writable') throw new Error(`expected writable, got ${opened.mode}`)
+  return opened.repository
+}
+
+beforeEach(() => {
+  // A fresh, empty IndexedDB per test.
+  globalThis.indexedDB = new IDBFactory()
+})
+
+describe('IndexedDB repository (ADR-011, ADR-018, security-and-recovery.md)', () => {
+  it('stores and reloads projects, custom levels, references, progress and meta (PROG-05)', async () => {
+    const repo = await writable()
+    await repo.putProject(project('Garten'))
+    await repo.putLevel({ ...L01, id: 'custom-1' })
+    await repo.putReference({ levelId: 'custom-1', automaton: project('x').automaton })
+    await repo.putProgress({
+      levelId: L01.id,
+      levelRevision: 1,
+      status: 'completed',
+      completedAt: '2026-11-25T10:00:00.000Z',
+    })
+    await repo.putProgress({ levelId: L01.id, levelRevision: 2, status: 'inProgress' })
+    await repo.setMeta('lastBackupAt', '2026-11-25T11:00:00.000Z')
+    repo.close()
+
+    const reopened = await openRepository()
+    expect(reopened.mode).toBe('writable')
+    if (reopened.mode !== 'writable') return
+    const { data } = reopened
+    expect(data.projects.map((p) => p.title)).toEqual(['Garten'])
+    expect(data.levels.map((l) => l.id)).toEqual(['custom-1'])
+    expect(data.references.map((r) => r.levelId)).toEqual(['custom-1'])
+    expect(data.progress.map((p) => `${p.levelId}@${String(p.levelRevision)}:${p.status}`)).toEqual([
+      `${L01.id}@1:completed`,
+      `${L01.id}@2:inProgress`,
+    ])
+    expect(data.meta.lastBackupAt).toBe('2026-11-25T11:00:00.000Z')
+    expect(data.quarantine).toEqual([])
+    reopened.repository.close()
+  })
+
+  it('keeps at most five versions, recorded at most every two minutes', async () => {
+    const c = clock()
+    const repo = await writable(c.now)
+    await repo.putProject(project('v1'))
+    await repo.putProject(project('v1b')) // within the interval: no new version
+    for (let i = 2; i <= 7; i++) {
+      c.advance(VERSION_INTERVAL_MS)
+      await repo.putProject(project(`v${String(i)}`))
+    }
+    const versions = await repo.versions('project', 'project-1')
+    expect(versions).toHaveLength(VERSIONS_KEPT)
+    expect(versions.map((v) => (v.document as ProjectDocument).title)).toEqual(['v7', 'v6', 'v5', 'v4', 'v3'])
+    await repo.deleteProject('project-1')
+    expect(await repo.versions('project', 'project-1')).toEqual([])
+    repo.close()
+  })
+
+  it('moves invalid records into the quarantine instead of deleting them', async () => {
+    const repo = await writable()
+    repo.close()
+    // Simulate a damaged record written outside the app.
+    const raw = await openDB(DB_NAME, DB_VERSION)
+    await raw.put('levels', { ...L01, id: 'custom-broken', revision: 0 })
+    await raw.put('progress', { levelId: 'x', levelRevision: 1, status: 'done' })
+    await raw.put('levels', { ...L01, id: 'custom-ok' })
+    raw.close()
+
+    const opened = await openRepository()
+    if (opened.mode !== 'writable') throw new Error(opened.mode)
+    expect(opened.data.levels.map((l) => l.id)).toEqual(['custom-ok'])
+    expect(opened.data.quarantine.map((q) => q.store).sort()).toEqual(['levels', 'progress'])
+    expect(opened.data.quarantine[0]?.diagnostics[0]?.code).toBe('SCHEMA_VIOLATION')
+    opened.repository.close()
+
+    // The app starts normally next time; the quarantine survives until it is cleared.
+    const again = await openRepository()
+    if (again.mode !== 'writable') throw new Error(again.mode)
+    expect(again.data.quarantine).toHaveLength(2)
+    await again.repository.clearQuarantine()
+    again.repository.close()
+    const cleared = await openRepository()
+    expect(cleared.mode === 'writable' && cleared.data.quarantine).toEqual([])
+  })
+
+  it('opens a database from a newer app version read-only, with its data (ADR-026)', async () => {
+    const repo = await writable()
+    await repo.putProject(project('Aus der Zukunft'))
+    repo.close()
+    const newer = await openDB(DB_NAME, DB_VERSION + 1, {
+      upgrade(db) {
+        db.createObjectStore('somethingNew')
+      },
+    })
+    newer.close()
+
+    const opened = await openRepository()
+    expect(opened.mode).toBe('readOnly')
+    if (opened.mode !== 'readOnly') return
+    expect(opened.databaseVersion).toBe(DB_VERSION + 1)
+    expect(opened.data.projects.map((p) => p.title)).toEqual(['Aus der Zukunft'])
+  })
+
+  it('reports IndexedDB as unavailable instead of failing', async () => {
+    const original = globalThis.indexedDB
+    // @ts-expect-error simulating a browser without IndexedDB
+    delete globalThis.indexedDB
+    try {
+      expect((await openRepository()).mode).toBe('unavailable')
+    } finally {
+      globalThis.indexedDB = original
+    }
+  })
+})
