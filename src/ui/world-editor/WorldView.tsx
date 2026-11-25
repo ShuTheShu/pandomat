@@ -28,9 +28,12 @@ export interface WorldViewProps {
   /** Simulation mode: animate this step (frames per action). */
   readonly animation?: StepAnimation | undefined
   readonly animationMs?: number
+  /** A new value lets the panda celebrate once (normal halt); undefined: no celebration. */
+  readonly celebrate?: string | undefined
 }
 
 let gestureCounter = 0
+const CELEBRATION_MS = 1100
 
 function prefersReducedMotion(): boolean {
   return (
@@ -39,7 +42,7 @@ function prefersReducedMotion(): boolean {
 }
 
 export function WorldView(props: WorldViewProps) {
-  const { world, gridVisible, cursor, editing, animation, animationMs = 0, onCursorChange } = props
+  const { world, gridVisible, cursor, editing, animation, animationMs = 0, celebrate, onCursorChange } = props
   const hostRef = useRef<HTMLDivElement>(null)
   const rendererRef = useRef<WorldRenderer | undefined>(undefined)
   const pointers = useRef(new Map<number, PointerInfo>())
@@ -89,6 +92,13 @@ export function WorldView(props: WorldViewProps) {
       renderer.setState({ ...base, world })
     }
   }, [ready, world, gridVisible, cursor, focused, animation, animationMs])
+
+  // After the step effect above, so the jump waits for the last step's animation.
+  useEffect(() => {
+    const renderer = rendererRef.current
+    if (!ready || renderer === undefined || celebrate === undefined) return
+    if (!prefersReducedMotion()) renderer.celebrate(CELEBRATION_MS)
+  }, [ready, celebrate])
 
   // Wheel zoom needs a non-passive listener to prevent page scrolling.
   useEffect(() => {

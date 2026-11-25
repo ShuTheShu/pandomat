@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { World } from '../core/types'
 import { DIRECTIONS } from '../core/types'
-import { boardSize, interpolateFrame, layoutWorld, type SpritePlacement } from './layout'
+import { boardSize, celebrationFrame, interpolateFrame, layoutWorld, type SpritePlacement } from './layout'
 import { SPRITE_METRICS } from './sprites'
 
 const T = 64
@@ -175,5 +175,63 @@ describe('interpolateFrame (step animations)', () => {
     const frame = interpolateFrame(scene, turned, 0.5, T)
     expect(frame.find((p) => p.sprite === 'rock')).toMatchObject({ cx: 3.5 * T, cy: 0.5 * T })
     expect(frame.find((p) => p.sprite === 'bonsai')).toMatchObject({ cx: 0.5 * T, cy: 2.5 * T })
+  })
+})
+
+describe('panda motion (owner feedback on M5: walk, push, pick, place and stop are animated)', () => {
+  const w: World = {
+    width: 5,
+    height: 3,
+    topology: 'torus',
+    panda: { x: 1, y: 1, direction: 'east' },
+    rocks: [],
+    bonsais: [],
+    blossoms: [],
+  }
+  const panda = (ps: SpritePlacement[]) => ps.find((p) => p.layer === 'panda')
+
+  it('walks with alternating steps and a small hop, landing exactly on the next frame', () => {
+    const next: World = { ...w, panda: { ...w.panda, x: 2 } }
+    expect(panda(interpolateFrame(w, next, 0.25, T))?.sprite).toBe('panda-east-stepA')
+    expect(panda(interpolateFrame(w, next, 0.75, T))?.sprite).toBe('panda-east-stepB')
+    expect(panda(interpolateFrame(w, next, 0.5, T))?.offsetY).toBeLessThan(0)
+    const end = panda(interpolateFrame(w, next, 1, T))
+    expect(end?.offsetY ?? 0).toBeCloseTo(0)
+    expect(end?.rotation ?? 0).toBeCloseTo(0)
+    expect(end?.width).toBeCloseTo(0.74 * T)
+  })
+
+  it('leans into a pushed bonsai; west mirrors the lean', () => {
+    const before: World = { ...w, bonsais: [{ x: 2, y: 1 }] }
+    const after: World = { ...w, panda: { ...w.panda, x: 2 }, bonsais: [{ x: 3, y: 1 }] }
+    expect(panda(interpolateFrame(before, after, 0.5, T))?.rotation).toBeGreaterThan(0)
+    const westBefore: World = { ...before, panda: { x: 3, y: 1, direction: 'west' } }
+    const westAfter: World = { ...w, panda: { x: 2, y: 1, direction: 'west' }, bonsais: [{ x: 1, y: 1 }] }
+    const west = panda(interpolateFrame(westBefore, westAfter, 0.5, T))
+    expect(west?.rotation).toBeLessThan(0)
+    expect(west?.mirrored).toBe(true)
+  })
+
+  it('bends down to pick up and to place a blossom; the blossom keeps its size', () => {
+    const on: World = { ...w, blossoms: [{ x: 1, y: 1 }] }
+    for (const [from, to] of [
+      [on, w],
+      [w, on],
+    ] as const) {
+      const middle = interpolateFrame(from, to, 0.5, T)
+      expect(panda(middle)?.sprite).toBe('panda-east-bend')
+      expect(panda(middle)?.scaleY).toBeLessThan(1)
+      expect(middle.find((p) => p.sprite === 'blossom')?.width).toBeCloseTo(0.38 * T)
+      expect(panda(interpolateFrame(from, to, 0.1, T))?.sprite).toBe('panda-east')
+    }
+  })
+
+  it('celebrates a normal halt with jumps in the happy pose and ends in the plain view', () => {
+    const middle = panda(celebrationFrame(w, 0.25, T))
+    expect(middle?.sprite).toBe('panda-east-happy')
+    expect(middle?.offsetY).toBeLessThan(0)
+    expect(panda(celebrationFrame(w, 1, T))).toEqual(panda(layoutWorld(w, T, { ghosts: false })))
+    const south = { ...w, panda: { ...w.panda, direction: 'south' as const } }
+    expect(panda(celebrationFrame(south, 0.25, T))?.sprite).toBe('panda-south-happy')
   })
 })

@@ -276,15 +276,15 @@
     },
     {
       "path": "src/assets/sprites/panda-east.svg",
-      "origin": "hand-authored-svg-in-repository",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
       "role": "production",
-      "usage": "game-sprite",
+      "usage": "game-sprite (panda view/pose)",
       "author": "Coding-Agent (Claude) im Auftrag des Projekts, Panda Garden",
       "created": "2026-11-25",
-      "rightsNote": "Eigenes Werk dieses Repositorys, ohne fremde Vorlagen oder Bilddaten; Lizenz folgt der noch offenen Projektlizenz (docs/legal/project-license.md).",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Formensprache angelehnt an die vom Projektinhaber erstellten Referenzbilder in docs/design/references, deren Verwendung der Projektinhaber am 25.11.2026 freigegeben hat. Lizenz folgt der noch offenen Projektlizenz.",
       "description": "panda-east",
-      "sha256": "26c8fae0346c81cd8a7eb43b5442426cc9765f520debd6650bb3eb2a3af04168",
-      "sizeBytes": 1243,
+      "sha256": "7dedff5dd52543356a9ebce506a0ccd4f090a332461e40839945c1b2f5042625",
+      "sizeBytes": 1552,
       "dimensionsViewBox": [
         88.0,
         96.0
@@ -292,15 +292,15 @@
     },
     {
       "path": "src/assets/sprites/panda-north.svg",
-      "origin": "hand-authored-svg-in-repository",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
       "role": "production",
-      "usage": "game-sprite",
+      "usage": "game-sprite (panda view/pose)",
       "author": "Coding-Agent (Claude) im Auftrag des Projekts, Panda Garden",
       "created": "2026-11-25",
-      "rightsNote": "Eigenes Werk dieses Repositorys, ohne fremde Vorlagen oder Bilddaten; Lizenz folgt der noch offenen Projektlizenz (docs/legal/project-license.md).",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Formensprache angelehnt an die vom Projektinhaber erstellten Referenzbilder in docs/design/references, deren Verwendung der Projektinhaber am 25.11.2026 freigegeben hat. Lizenz folgt der noch offenen Projektlizenz.",
       "description": "panda-north",
-      "sha256": "8d201444dc91daf599a505efbe1ca511ea758a8fa0eb7c9d69fd7ce983856b12",
-      "sizeBytes": 1067,
+      "sha256": "0010cc91177330eef34d7b10654f2fc52083af6dd058dd4969f65cf21789d67b",
+      "sizeBytes": 963,
       "dimensionsViewBox": [
         88.0,
         96.0
@@ -308,15 +308,15 @@
     },
     {
       "path": "src/assets/sprites/panda-south.svg",
-      "origin": "hand-authored-svg-in-repository",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
       "role": "production",
-      "usage": "game-sprite",
+      "usage": "game-sprite (panda view/pose)",
       "author": "Coding-Agent (Claude) im Auftrag des Projekts, Panda Garden",
       "created": "2026-11-25",
-      "rightsNote": "Eigenes Werk dieses Repositorys, ohne fremde Vorlagen oder Bilddaten; Lizenz folgt der noch offenen Projektlizenz (docs/legal/project-license.md).",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Formensprache angelehnt an die vom Projektinhaber erstellten Referenzbilder in docs/design/references, deren Verwendung der Projektinhaber am 25.11.2026 freigegeben hat. Lizenz folgt der noch offenen Projektlizenz.",
       "description": "panda-south",
-      "sha256": "828de0fbd07943951bce568dd75b78527e5d6af7c4262ed42dc1204e090ebf07",
-      "sizeBytes": 1501,
+      "sha256": "eaf03bb6ffc3f915fb86abf0e4f79ca1366705d9899bc0aae9b236791c944891",
+      "sizeBytes": 1900,
       "dimensionsViewBox": [
         88.0,
         96.0
@@ -336,6 +336,198 @@
       "dimensionsViewBox": [
         84.0,
         78.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-east-bend.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda view/pose)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Panda Garden",
+      "created": "2026-11-25",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Formensprache angelehnt an die vom Projektinhaber erstellten Referenzbilder in docs/design/references, deren Verwendung der Projektinhaber am 25.11.2026 freigegeben hat. Lizenz folgt der noch offenen Projektlizenz.",
+      "description": "panda-east-bend",
+      "sha256": "7c6a41d0d432bbe9d934af74abeb0a22a319f7ce154483c28b46f9660a1ef4e2",
+      "sizeBytes": 1566,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-east-happy.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda view/pose)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Panda Garden",
+      "created": "2026-11-25",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Formensprache angelehnt an die vom Projektinhaber erstellten Referenzbilder in docs/design/references, deren Verwendung der Projektinhaber am 25.11.2026 freigegeben hat. Lizenz folgt der noch offenen Projektlizenz.",
+      "description": "panda-east-happy",
+      "sha256": "5cc2f030b59e3922b76fa1916fac4882c99475358032cd0d5fefcc697255a5d6",
+      "sizeBytes": 1367,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-east-stepA.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda view/pose)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Panda Garden",
+      "created": "2026-11-25",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Formensprache angelehnt an die vom Projektinhaber erstellten Referenzbilder in docs/design/references, deren Verwendung der Projektinhaber am 25.11.2026 freigegeben hat. Lizenz folgt der noch offenen Projektlizenz.",
+      "description": "panda-east-stepA",
+      "sha256": "b0d48d963c02310a0ee53d7406a2b99e9594c392844619281b0017352ca28671",
+      "sizeBytes": 1561,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-east-stepB.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda view/pose)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Panda Garden",
+      "created": "2026-11-25",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Formensprache angelehnt an die vom Projektinhaber erstellten Referenzbilder in docs/design/references, deren Verwendung der Projektinhaber am 25.11.2026 freigegeben hat. Lizenz folgt der noch offenen Projektlizenz.",
+      "description": "panda-east-stepB",
+      "sha256": "5616221cb51ecbe2aa7c4f13ef89b76e026cbfb3b8cf7d8322a7866902b36ea5",
+      "sizeBytes": 1560,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-north-bend.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda view/pose)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Panda Garden",
+      "created": "2026-11-25",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Formensprache angelehnt an die vom Projektinhaber erstellten Referenzbilder in docs/design/references, deren Verwendung der Projektinhaber am 25.11.2026 freigegeben hat. Lizenz folgt der noch offenen Projektlizenz.",
+      "description": "panda-north-bend",
+      "sha256": "dc4f006fa88cff467553d3c7fed5c379a551fca71e3646326147efdde5021bf1",
+      "sizeBytes": 974,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-north-happy.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda view/pose)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Panda Garden",
+      "created": "2026-11-25",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Formensprache angelehnt an die vom Projektinhaber erstellten Referenzbilder in docs/design/references, deren Verwendung der Projektinhaber am 25.11.2026 freigegeben hat. Lizenz folgt der noch offenen Projektlizenz.",
+      "description": "panda-north-happy",
+      "sha256": "5638029b73dc464ac3ca2d0f8fc90b15b489c023832418b3d6ad8f930b027eb5",
+      "sizeBytes": 975,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-north-stepA.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda view/pose)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Panda Garden",
+      "created": "2026-11-25",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Formensprache angelehnt an die vom Projektinhaber erstellten Referenzbilder in docs/design/references, deren Verwendung der Projektinhaber am 25.11.2026 freigegeben hat. Lizenz folgt der noch offenen Projektlizenz.",
+      "description": "panda-north-stepA",
+      "sha256": "3b7926249db1703adbfeaa51f41d743d30f3bceb70c03d3621d4e737fc3c222a",
+      "sizeBytes": 972,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-north-stepB.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda view/pose)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Panda Garden",
+      "created": "2026-11-25",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Formensprache angelehnt an die vom Projektinhaber erstellten Referenzbilder in docs/design/references, deren Verwendung der Projektinhaber am 25.11.2026 freigegeben hat. Lizenz folgt der noch offenen Projektlizenz.",
+      "description": "panda-north-stepB",
+      "sha256": "00f2b4d7ed56be3dac1e8a6ff96eaac91baa3f69ee6be1bf201d0633a113c31e",
+      "sizeBytes": 972,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-south-bend.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda view/pose)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Panda Garden",
+      "created": "2026-11-25",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Formensprache angelehnt an die vom Projektinhaber erstellten Referenzbilder in docs/design/references, deren Verwendung der Projektinhaber am 25.11.2026 freigegeben hat. Lizenz folgt der noch offenen Projektlizenz.",
+      "description": "panda-south-bend",
+      "sha256": "6cc376fbe2b8aca896237ed312b95a56b10bcf9fb1cea4bba42a15a7f6355b0e",
+      "sizeBytes": 1907,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-south-happy.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda view/pose)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Panda Garden",
+      "created": "2026-11-25",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Formensprache angelehnt an die vom Projektinhaber erstellten Referenzbilder in docs/design/references, deren Verwendung der Projektinhaber am 25.11.2026 freigegeben hat. Lizenz folgt der noch offenen Projektlizenz.",
+      "description": "panda-south-happy",
+      "sha256": "277ee1db235c05d8c825990dd72b1d59db8848053efc70a1bb40cb30cdf90c0b",
+      "sizeBytes": 1725,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-south-stepA.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda view/pose)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Panda Garden",
+      "created": "2026-11-25",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Formensprache angelehnt an die vom Projektinhaber erstellten Referenzbilder in docs/design/references, deren Verwendung der Projektinhaber am 25.11.2026 freigegeben hat. Lizenz folgt der noch offenen Projektlizenz.",
+      "description": "panda-south-stepA",
+      "sha256": "caca2036faf68e75f25e1ad40829e90c1e1106d2d9f39640ac78291e6d337eff",
+      "sizeBytes": 1909,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-south-stepB.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda view/pose)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Panda Garden",
+      "created": "2026-11-25",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Formensprache angelehnt an die vom Projektinhaber erstellten Referenzbilder in docs/design/references, deren Verwendung der Projektinhaber am 25.11.2026 freigegeben hat. Lizenz folgt der noch offenen Projektlizenz.",
+      "description": "panda-south-stepB",
+      "sha256": "4855b5ff243319baabac75c0c7540a8c013d352a426a9893d06e077a0ff61576",
+      "sizeBytes": 1909,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
       ]
     }
   ]

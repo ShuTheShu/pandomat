@@ -1,17 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="88" height="96" viewBox="8 4 88 96">
-  <title>Panda, Blick nach Norden (Rückenansicht)</title>
-  <ellipse cx="50" cy="95" rx="30" ry="4.5" fill="#3b2f2a" opacity="0.16"/>
-  <g stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round">
-    <ellipse cx="35" cy="87" rx="10" ry="7" fill="#2d2b31"/>
-    <ellipse cx="65" cy="87" rx="10" ry="7" fill="#2d2b31"/>
-    <ellipse cx="50" cy="68" rx="27" ry="21" fill="#fbf8f2"/>
-    <path d="M24.5 60 Q50 72 75.5 60 L76.5 69 Q50 82 23.5 69 Z" fill="#2d2b31"/>
-    <ellipse cx="25" cy="70" rx="7.5" ry="11" fill="#2d2b31" transform="rotate(14 25 70)"/>
-    <ellipse cx="75" cy="70" rx="7.5" ry="11" fill="#2d2b31" transform="rotate(-14 75 70)"/>
-    <circle cx="50" cy="85" r="5" fill="#fbf8f2"/>
-    <ellipse cx="50" cy="41" rx="30" ry="26" fill="#fbf8f2"/>
-    <circle cx="28" cy="21" r="10" fill="#2d2b31"/>
-    <circle cx="72" cy="21" r="10" fill="#2d2b31"/>
-  </g>
-  <path d="M38 30 Q50 24 62 30" fill="none" stroke="#e6ded2" stroke-width="3" stroke-linecap="round"/>
+  <title>Panda, Blick nach Norden</title>
+  <ellipse cx="50" cy="95.5" rx="28" ry="4.5" fill="#3b2f2a" opacity="0.16"/>
+  <g stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round"><ellipse cx="35" cy="88" rx="10" ry="7" fill="#2d2b31"/><ellipse cx="65" cy="88" rx="10" ry="7" fill="#2d2b31"/><ellipse cx="28" cy="70" rx="7.5" ry="11" fill="#2d2b31" transform="rotate(25 28 70)"/><ellipse cx="72" cy="70" rx="7.5" ry="11" fill="#2d2b31" transform="rotate(-25 72 70)"/><ellipse cx="50" cy="72" rx="25" ry="19" fill="#fbf8f2"/><circle cx="26" cy="19" r="11" fill="#2d2b31"/><circle cx="74" cy="19" r="11" fill="#2d2b31"/></g>
+  <g stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round"><ellipse cx="50" cy="42" rx="33" ry="28" fill="#fbf8f2"/><circle cx="50" cy="85" r="5" fill="#fbf8f2"/></g>
+  <ellipse cx="50" cy="48" rx="20" ry="12" fill="#ece5d8" opacity="0.55"/>
 </svg>

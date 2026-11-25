@@ -69,6 +69,7 @@ export function SimulationWorldPane({ simulation, baseWorld, heading, compact = 
           onCursorChange={setCursor}
           animation={currentAnimation}
           animationMs={Math.round(SPEED_INTERVAL[speed] * 0.8)}
+          celebrate={snapshot?.status === 'haltedNormally' ? `halt-${String(snapshot.step)}` : undefined}
         />
         {compact ? (
           <details className="world-details">

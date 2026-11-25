@@ -38,7 +38,9 @@ test.describe('render lab', () => {
     test(`renders ${name}`, async ({ page }) => {
       await page.goto(`/render-lab.html?case=${name}`)
       await expect(page.locator('#lab[data-ready="true"]')).toHaveCount(1, { timeout: 30_000 })
-      await expect(page.locator('#lab')).toHaveScreenshot(`${name}.png`)
+      // Sprites are small parts of these scenes: a fixed pixel budget instead of the global 1 %
+      // ratio, so a changed sprite (e.g. a new panda pose) cannot slip through (M6).
+      await expect(page.locator('#lab')).toHaveScreenshot(`${name}.png`, { maxDiffPixels: 60 })
     })
   }
 
@@ -79,7 +81,7 @@ test.describe('animation frames (case 3)', () => {
     test(`renders ${name} halfway`, async ({ page }) => {
       await page.goto(`/render-lab.html?anim=${name}&k=0.5`)
       await expect(page.locator('#lab[data-ready="true"]')).toHaveCount(1, { timeout: 30_000 })
-      await expect(page.locator('#lab')).toHaveScreenshot(`${name}.png`)
+      await expect(page.locator('#lab')).toHaveScreenshot(`${name}.png`, { maxDiffPixels: 60 })
     })
   }
 

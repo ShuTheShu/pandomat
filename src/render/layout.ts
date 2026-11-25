@@ -1,7 +1,7 @@
 // Pure scene layout: World -> sprite placements in pixels (no PixiJS, testable in Node).
 // Rules: visual-guidelines.md (sizes, blossom overlays), ADR-005/PD-001 (torus edge explanation).
 import type { Cell, Direction, World } from '../core/types'
-import { SPRITE_METRICS, type SpriteId } from './sprites'
+import { pandaSpriteId, SPRITE_METRICS, type PandaPose, type PandaView, type SpriteId } from './sprites'
 
 export type LayerId = 'rocks' | 'bonsais' | 'blossoms' | 'panda' | 'overlay'
 
@@ -24,6 +24,11 @@ export interface SpritePlacement {
   readonly blossomContext?: BlossomContext
   /** Opacity during animations (1 when omitted). */
   readonly alpha?: number
+  /** Animation transforms (panda only): rotation in radians, scale factors, vertical offset in px. */
+  readonly rotation?: number
+  readonly scaleX?: number
+  readonly scaleY?: number
+  readonly offsetY?: number
 }
 
 /** Blossom overlay anchors inside the cell (fractions of T); the size never changes. */
@@ -33,12 +38,20 @@ export const BLOSSOM_ANCHORS: Readonly<Record<BlossomContext, Cell>> = {
   underBonsai: { x: 0.25, y: 0.76 },
 }
 
-const PANDA_SPRITE: Readonly<Record<Direction, { sprite: SpriteId; mirrored: boolean }>> = {
-  north: { sprite: 'panda-north', mirrored: false },
-  east: { sprite: 'panda-east', mirrored: false },
-  south: { sprite: 'panda-south', mirrored: false },
+const PANDA_VIEW: Readonly<Record<Direction, { view: PandaView; mirrored: boolean }>> = {
+  north: { view: 'north', mirrored: false },
+  east: { view: 'east', mirrored: false },
+  south: { view: 'south', mirrored: false },
   // West is the mirrored east view (visual guidelines).
-  west: { sprite: 'panda-east', mirrored: true },
+  west: { view: 'east', mirrored: true },
+}
+
+function pandaSprite(
+  direction: Direction,
+  pose: PandaPose = 'idle',
+): { sprite: SpriteId; mirrored: boolean } {
+  const { view, mirrored } = PANDA_VIEW[direction]
+  return { sprite: pandaSpriteId(view, pose), mirrored }
 }
 
 const key = (c: Cell) => `${c.x},${c.y}`
@@ -105,7 +118,7 @@ export function layoutWorld(
       blossomContext: context,
     })
   }
-  const { sprite, mirrored } = PANDA_SPRITE[world.panda.direction]
+  const { sprite, mirrored } = pandaSprite(world.panda.direction)
   place(sprite, 'panda', world.panda, centre, { mirrored })
   return placements
 }
@@ -149,6 +162,81 @@ function moved(p: SpritePlacement, from: Cell, to: Cell, k: number): SpritePlace
   return { ...p, cx: lerp(from.x, to.x, k), cy: lerp(from.y, to.y, k) }
 }
 
+export type PandaAction = 'move' | 'push' | 'turn' | 'bend' | 'none'
+
+/**
+ * Pose and body motion of the panda during one action (owner feedback on M5: walking, pushing,
+ * picking and placing are animated). Pure and deterministic in k; the logical step is unchanged.
+ * - move: alternating steps with a small hop and sway;
+ * - push: the same steps, leaning into the pushed bonsai;
+ * - bend (pickBlossom/placeBlossom): bends down and up again – the blossom keeps its size;
+ * - turn: a small hop while the view switches halfway.
+ */
+export function pandaMotion(
+  action: PandaAction,
+  direction: Direction,
+  k: number,
+  tile: number,
+  mirrored: boolean,
+): Partial<Pick<SpritePlacement, 'sprite' | 'mirrored' | 'rotation' | 'scaleX' | 'scaleY' | 'offsetY'>> {
+  const wave = Math.sin(Math.PI * k)
+  const step: PandaPose = k < 0.5 ? 'stepA' : 'stepB'
+  // Leaning forward: clockwise for the east view, mirrored for west; a squash for north/south.
+  const lean = direction === 'east' ? 1 : direction === 'west' ? -1 : 0
+  switch (action) {
+    case 'move':
+      return {
+        ...pandaSprite(direction, step),
+        mirrored,
+        offsetY: -wave * 0.08 * tile,
+        rotation: Math.sin(2 * Math.PI * k) * 0.06,
+        scaleY: 1 + wave * 0.03,
+      }
+    case 'push':
+      return {
+        ...pandaSprite(direction, step),
+        mirrored,
+        offsetY: -wave * 0.03 * tile,
+        rotation: lean * 0.14,
+        scaleX: 1 + (lean === 0 ? 0.05 : 0.02),
+        scaleY: lean === 0 ? 0.95 : 0.98,
+      }
+    case 'bend':
+      return {
+        ...pandaSprite(direction, wave > 0.35 ? 'bend' : 'idle'),
+        mirrored,
+        offsetY: wave * 0.04 * tile,
+        scaleY: 1 - wave * 0.08,
+        scaleX: 1 + wave * 0.04,
+      }
+    case 'turn':
+      return { offsetY: -wave * 0.06 * tile, scaleY: 1 + wave * 0.02 }
+    case 'none':
+      return {}
+  }
+}
+
+/**
+ * Celebration after a normal halt (owner feedback on M5: animate stopping): two small jumps in the
+ * happy pose, ending in the plain view at k = 1.
+ */
+export function celebrationFrame(world: World, k: number, tile: number): SpritePlacement[] {
+  const placements = layoutWorld(world, tile, { ghosts: false })
+  if (k >= 1) return placements
+  const jump = Math.abs(Math.sin(2 * Math.PI * k))
+  return placements.map((p) =>
+    p.layer === 'panda'
+      ? {
+          ...p,
+          ...pandaSprite(world.panda.direction, 'happy'),
+          offsetY: -jump * 0.16 * tile,
+          scaleY: 1 + jump * 0.04,
+          scaleX: 1 - jump * 0.02,
+        }
+      : p,
+  )
+}
+
 /**
  * Placements between two consecutive worlds of one action (0 <= k <= 1) – visual guidelines:
  * picking moves the blossom at unchanged size to the panda and fades it out; placing lets it appear
@@ -163,7 +251,7 @@ export function interpolateFrame(prev: World, next: World, k: number, tile: numb
   const pandaB = b.find((p) => p.layer === 'panda')
   if (pandaA === undefined || pandaB === undefined) return b
   const pandaTo = movementTarget(pandaA, pandaB, direction, tile)
-  const pandaNow = moved(k < 0.5 ? pandaA : pandaB, { x: pandaA.cx, y: pandaA.cy }, pandaTo, k)
+  const base = moved(k < 0.5 ? pandaA : pandaB, { x: pandaA.cx, y: pandaA.cy }, pandaTo, k)
 
   for (const p of b.filter((x) => x.sprite === 'rock')) result.push(p)
 
@@ -174,6 +262,19 @@ export function interpolateFrame(prev: World, next: World, k: number, tile: numb
   const keysB = new Set(bonsaisB.map(bonsaiKey))
   const pushedFrom = bonsaisA.find((p) => !keysB.has(bonsaiKey(p)))
   const pushedTo = bonsaisB.find((p) => !keysA.has(bonsaiKey(p)))
+  const blossomCountA = a.filter((p) => p.sprite === 'blossom').length
+  const blossomCountB = b.filter((p) => p.sprite === 'blossom').length
+  const action: PandaAction =
+    pushedFrom !== undefined
+      ? 'push'
+      : pandaA.cx !== pandaB.cx || pandaA.cy !== pandaB.cy
+        ? 'move'
+        : prev.panda.direction !== next.panda.direction
+          ? 'turn'
+          : blossomCountB !== blossomCountA
+            ? 'bend'
+            : 'none'
+  const pandaNow = { ...base, ...pandaMotion(action, next.panda.direction, k, tile, base.mirrored) }
   for (const p of bonsaisB) {
     if (pushedFrom !== undefined && p === pushedTo) {
       result.push(

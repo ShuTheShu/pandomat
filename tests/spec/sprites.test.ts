@@ -17,11 +17,20 @@ describe('sprite files', () => {
     expect(source).not.toMatch(/<script|<image|xlink:href="http|href="http/)
   })
 
-  it('all panda directions share one viewBox', () => {
-    const boxes = (['panda-north', 'panda-east', 'panda-south'] as const).map(
-      (id) => /viewBox="([^"]+)"/.exec(svg(id))?.[1],
-    )
+  it('all panda directions and poses share one viewBox (no size jumps while animating)', () => {
+    const ids = (Object.keys(SPRITE_FILES) as SpriteId[]).filter((id) => id.startsWith('panda-'))
+    expect(ids).toHaveLength(15)
+    const boxes = ids.map((id) => /viewBox="([^"]+)"/.exec(svg(id))?.[1])
     expect(new Set(boxes).size).toBe(1)
+  })
+
+  it('only the south view shows eyes (AGENTS.md: "Süden mit Augen")', () => {
+    // Eyes are drawn as white circles with a dark pupil; north views have no face at all.
+    for (const pose of ['', '-stepA', '-stepB', '-bend', '-happy']) {
+      const north = readFileSync(`src/assets/sprites/panda-north${pose}.svg`, 'utf8')
+      expect(north).not.toMatch(/fill="#ffffff"/)
+    }
+    expect(svg('panda-south')).toMatch(/fill="#ffffff"/)
   })
 
   it('every production sprite is listed with provenance in the asset manifest', () => {

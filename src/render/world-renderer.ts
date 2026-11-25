@@ -2,7 +2,14 @@
 // Rendering happens on demand (no permanent ticker) so idle screens cost nothing.
 import { Application, Assets, Container, Graphics, Sprite, type Texture } from 'pixi.js'
 import type { Cell, World } from '../core/types'
-import { boardSize, interpolateFrame, layoutWorld, type LayerId, type SpritePlacement } from './layout'
+import {
+  boardSize,
+  celebrationFrame,
+  interpolateFrame,
+  layoutWorld,
+  type LayerId,
+  type SpritePlacement,
+} from './layout'
 import { SPRITE_URLS } from './sprite-urls'
 import type { SpriteId } from './sprites'
 
@@ -50,6 +57,9 @@ export async function loadSpriteTextures(): Promise<Record<SpriteId, Texture>> {
   return Object.fromEntries(entries) as Record<SpriteId, Texture>
 }
 
+/** Vertical pivot of the panda sprite (its feet), as a fraction of the sprite height. */
+const PANDA_PIVOT_Y = 0.9
+
 export class WorldRenderer {
   private readonly root = new Container()
   private readonly ground = new Graphics()
@@ -62,6 +72,8 @@ export class WorldRenderer {
   private userMovedCamera = false
   private cameraListener: ((camera: Camera) => void) | undefined
   private animationHandle: number | undefined
+  /** Celebration requested while a step animation still runs; starts when it ends. */
+  private pendingCelebration: number | undefined
   private drawn: { placement: SpritePlacement; sprite: Sprite }[] = []
   private readonly app: Application
   private readonly host: HTMLElement
@@ -159,6 +171,9 @@ export class WorldRenderer {
         this.animationHandle = undefined
         this.drawPlacements(layoutWorld(last, TILE))
         this.render()
+        const celebration = this.pendingCelebration
+        this.pendingCelebration = undefined
+        if (celebration !== undefined) this.runCelebration(celebration)
         return
       }
       const position = elapsed * segments
@@ -194,6 +209,34 @@ export class WorldRenderer {
   private cancelAnimation(): void {
     if (this.animationHandle !== undefined) cancelAnimationFrame(this.animationHandle)
     this.animationHandle = undefined
+    this.pendingCelebration = undefined
+  }
+
+  /**
+   * The panda's little jump of joy after a normal halt (owner feedback on M5). Waits for a running
+   * step animation; any new state cancels it. Without duration (reduced motion) nothing happens.
+   */
+  celebrate(durationMs: number): void {
+    if (durationMs <= 0 || this.state === undefined) return
+    if (this.animationHandle !== undefined) {
+      this.pendingCelebration = durationMs
+      return
+    }
+    this.runCelebration(durationMs)
+  }
+
+  private runCelebration(durationMs: number): void {
+    const world = this.state?.world
+    if (world === undefined) return
+    const ghosts = layoutWorld(world, TILE).filter((p) => p.ghost)
+    const startTime = performance.now()
+    const frame = (now: number) => {
+      const k = Math.min(1, (now - startTime) / durationMs)
+      this.drawPlacements([...ghosts, ...celebrationFrame(world, k, TILE)])
+      this.render()
+      this.animationHandle = k < 1 ? requestAnimationFrame(frame) : undefined
+    }
+    this.animationHandle = requestAnimationFrame(frame)
   }
 
   /** Shows the whole board including the torus margin ("Gesamtansicht"). */
@@ -359,10 +402,15 @@ export class WorldRenderer {
     this.drawn = []
     for (const p of placements) {
       const sprite = new Sprite(this.textures[p.sprite])
-      sprite.anchor.set(0.5)
-      sprite.position.set(p.cx + TILE, p.cy + TILE)
+      // The panda turns, leans and squashes around its feet; everything else around its centre.
+      const anchorY = p.layer === 'panda' ? PANDA_PIVOT_Y : 0.5
+      sprite.anchor.set(0.5, anchorY)
+      sprite.position.set(p.cx + TILE, p.cy + TILE + (anchorY - 0.5) * p.height + (p.offsetY ?? 0))
       sprite.width = p.width
       sprite.height = p.height
+      sprite.scale.x *= p.scaleX ?? 1
+      sprite.scale.y *= p.scaleY ?? 1
+      sprite.rotation = p.rotation ?? 0
       if (p.mirrored) sprite.scale.x *= -1
       sprite.alpha = (p.ghost ? GHOST_ALPHA : 1) * (p.alpha ?? 1)
       this.layers.get(p.layer)?.addChild(sprite)
