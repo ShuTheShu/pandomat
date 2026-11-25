@@ -49,7 +49,10 @@ function licenseTexts(dir) {
   return readdirSync(dir)
     .filter((file) => /^(licen[cs]e|copying|notice)(\..*)?$/i.test(file))
     .sort()
-    .map((file) => ({ file, text: readFileSync(join(dir, file), 'utf8').trim() }))
+    .map((file) => ({
+      file,
+      text: readFileSync(join(dir, file), 'utf8').replace(/\r\n?/g, '\n').trim(),
+    }))
 }
 
 const prod = flatten(pnpm(['licenses', 'list', '--json', '--prod']))
