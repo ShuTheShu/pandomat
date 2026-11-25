@@ -1,7 +1,7 @@
 {
-  "status": "proposed-not-installed",
+  "status": "installed-see-package-json",
   "validatedAsOf": "2026-11-25",
-  "warning": "NO versions or lockfile yet; agent must select compatible stable versions and audit each license.",
+  "warning": "Exact versions live in package.json and pnpm-lock.yaml; licenses in docs/legal/npm-license-report.json. This file documents the planned package set.",
   "runtime": [
     {
       "name": "react",
@@ -46,6 +46,10 @@
     {
       "name": "@capacitor/share",
       "purpose": "Android share sheet for export (ADR-025)"
+    },
+    {
+      "name": "@capacitor/android",
+      "purpose": "Android runtime/project (shipped in the APK)"
     }
   ],
   "development": [
@@ -106,10 +110,6 @@
       "purpose": "native app CLI"
     },
     {
-      "name": "@capacitor/android",
-      "purpose": "Android runtime/project"
-    },
-    {
       "name": "jsdom",
       "purpose": "DOM test env"
     },
@@ -140,6 +140,10 @@
     {
       "name": "@axe-core/playwright",
       "purpose": "accessibility checks in E2E (PD-010; MPL-2.0 dev-only per ADR-027)"
+    },
+    {
+      "name": "@testing-library/dom",
+      "purpose": "peer dependency of @testing-library/react"
     }
   ],
   "optional_audit_before_use": [],

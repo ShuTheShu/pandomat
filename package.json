@@ -26,6 +26,7 @@
     "check": "pnpm spec:check && pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm licenses:check"
   },
   "dependencies": {
+    "@capacitor/android": "8.6.2",
     "@capacitor/app": "8.1.2",
     "@capacitor/core": "8.6.2",
     "@capacitor/filesystem": "8.1.5",
@@ -40,7 +41,6 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
-    "@capacitor/android": "8.6.2",
     "@capacitor/cli": "8.6.2",
     "@eslint/js": "10.0.1",
     "@playwright/test": "1.65.1",
