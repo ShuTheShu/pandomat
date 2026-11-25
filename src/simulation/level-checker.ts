@@ -55,6 +55,26 @@ export function checkTestCase(automaton: Automaton, testCase: TestCase): TestCas
   return { ...base, outcome: failedCriteria.length === 0 ? 'pass' : 'fail', failedCriteria }
 }
 
+/**
+ * Result of a direct-control attempt (ADR-035): the learner steered the panda and pressed "Fertig",
+ * which counts as a normal halt; the criteria are evaluated on the steered world.
+ */
+export function checkDirectAttempt(testCase: TestCase, world: World, steps: number): TestCaseResult {
+  const failedCriteria = testCase.successCriteria.all
+    .map((criterion, index) => ({ criterion, index }))
+    .filter(({ criterion }) => !evaluateCriterion(criterion, world, true))
+    .map(({ criterion, index }) => ({ index, type: criterion.type }))
+  return {
+    testCaseId: testCase.id,
+    required: testCase.required,
+    outcome: failedCriteria.length === 0 ? 'pass' : 'fail',
+    steps,
+    finalStateId: 'STOP',
+    finalWorld: world,
+    failedCriteria,
+  }
+}
+
 /** Validates level and automaton, then checks all test worlds in their defined order. */
 export function checkLevel(level: Level, automaton: Automaton): LevelCheck {
   const errors = [...validateLevel(level).errors, ...validateAutomaton(automaton).errors]

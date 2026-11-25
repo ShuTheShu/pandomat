@@ -1,6 +1,7 @@
 // Overview of all test worlds: "Alle Welten testen" is unlocked once the selected world passed,
-// completion is celebrated clearly and leads to the next level (owner feedback on M5: 2 and 4).
-import type { Level } from '../../core/types'
+// completion is celebrated clearly and leads to the next main level of the path, offering the
+// optional levels that branch off here (owner feedback on M5: 2 and 4; ADR-035).
+import { levelMode, type Level } from '../../core/types'
 import { t, tPlural } from '../../i18n'
 import {
   levelLibrary,
@@ -10,9 +11,12 @@ import {
   useProgress,
   type LevelSessionStoreApi,
   type ProgramEditorStoreApi,
+  type SimulationStoreApi,
+  useSimulation,
 } from '../../state/hooks'
-import { solvability } from '../../state/level-library'
-import { canTestAll, currentWorldResult } from '../../state/level-session'
+import { branchesOf, nextMainLevel } from '../../state/learn-path'
+import { findLevel, solvability } from '../../state/level-library'
+import { actionSequenceAutomaton, canTestAll, currentWorldResult } from '../../state/level-session'
 import { formatRoute } from '../../state/navigation'
 import { statusOf } from '../../state/progress'
 import { currentAutomaton } from '../../state/program-editor'
@@ -23,9 +27,10 @@ interface Props {
   readonly builtIn: boolean
   readonly session: LevelSessionStoreApi
   readonly program: ProgramEditorStoreApi
+  readonly simulation: SimulationStoreApi
 }
 
-export function LevelSummary({ level, builtIn, session, program }: Props) {
+export function LevelSummary({ level, builtIn, session, program, simulation }: Props) {
   const automaton = useProgramEditor(program, currentAutomaton)
   const worldResults = useLevelSession(session, (s) => s.worldResults)
   const unlocked = useLevelSession(session, (s) => canTestAll(s, automaton, level))
@@ -38,31 +43,38 @@ export function LevelSummary({ level, builtIn, session, program }: Props) {
   const required = results.filter((r) => r.tc.required)
   const passedRequired = required.filter((r) => r.result?.outcome === 'pass').length
   const allPassed = passedRequired === required.length
-  const index = library.builtIn.findIndex((l) => l.id === level.id)
-  const next = index >= 0 ? library.builtIn[index + 1] : undefined
+  const direct = levelMode(level) === 'direct'
+  const steered = useSimulation(simulation, (s) => s.practiceLog)
+  const nextId = builtIn ? nextMainLevel(level.id) : undefined
+  const next = nextId === undefined ? undefined : findLevel(library, nextId)?.level
+  const branches = (builtIn ? branchesOf(level.id) : [])
+    .map((id) => findLevel(library, id)?.level)
+    .filter((l): l is Level => l !== undefined)
 
   return (
     <section className="level-summary" aria-labelledby="summary-heading">
       <h2 id="summary-heading">{t('learn.summaryHeading')}</h2>
       <p>{t('learn.passedCount', { passed: passedRequired, total: required.length })}</p>
-      <div className="test-all-row">
-        <button
-          type="button"
-          className="button"
-          disabled={!unlocked}
-          aria-describedby={unlocked ? undefined : 'test-all-locked'}
-          onClick={() => {
-            session.getState().testAll()
-          }}
-        >
-          {tPlural('learn.testAll', level.testCases.length)}
-        </button>
-        {!unlocked && (
-          <p className="muted" id="test-all-locked">
-            {t('learn.testAllLocked')}
-          </p>
-        )}
-      </div>
+      {!direct && (
+        <div className="test-all-row">
+          <button
+            type="button"
+            className="button"
+            disabled={!unlocked}
+            aria-describedby={unlocked ? undefined : 'test-all-locked'}
+            onClick={() => {
+              session.getState().testAll()
+            }}
+          >
+            {tPlural('learn.testAll', level.testCases.length)}
+          </button>
+          {!unlocked && (
+            <p className="muted" id="test-all-locked">
+              {t('learn.testAllLocked')}
+            </p>
+          )}
+        </div>
+      )}
       {allPassed && completed && (
         <div className="celebration" role="status">
           <span className="celebration-icon" aria-hidden="true">
@@ -80,6 +92,15 @@ export function LevelSummary({ level, builtIn, session, program }: Props) {
                   {t('learn.nextLevel', { title: next.metadata.title })}
                 </a>
               )}
+              {branches.map((b) => (
+                <a
+                  key={b.id}
+                  className="button"
+                  href={formatRoute({ area: 'level', levelId: b.id, view: 'task' })}
+                >
+                  <Icon name="puzzle" /> {t('learn.tryOptional', { title: b.metadata.title })}
+                </a>
+              ))}
               <a className="button" href={formatRoute({ area: 'learn' })}>
                 {t('learn.backToList')}
               </a>
@@ -88,7 +109,10 @@ export function LevelSummary({ level, builtIn, session, program }: Props) {
                   type="button"
                   className="tool-button"
                   onClick={() => {
-                    levelLibrary().getState().setReference(level.id, automaton)
+                    // Direct control: the steered sequence becomes a program without sensors.
+                    levelLibrary()
+                      .getState()
+                      .setReference(level.id, direct ? actionSequenceAutomaton(steered) : automaton)
                   }}
                 >
                   {t('learn.useAsReference')}

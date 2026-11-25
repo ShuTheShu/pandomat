@@ -14,6 +14,7 @@ import {
   setMainTestCase,
   setMaxSteps,
   setMetadata,
+  setMode,
   setRequired,
   setTestCaseWorld,
   updateCriterion,
@@ -51,6 +52,12 @@ describe('level commands', () => {
     expect(code(setMetadata(base, { title: ' ' }))).toBe('LIMIT_EXCEEDED')
     expect(code(setMetadata(base, { description: 'x'.repeat(2001) }))).toBe('LIMIT_EXCEEDED')
     expect(code(setMetadata(base, { difficulty: 6 }))).toBe('LIMIT_EXCEEDED')
+    expect(code(setMetadata(base, { difficulty: -1 }))).toBe('LIMIT_EXCEEDED')
+    // ADR-035: difficulty 0 (direct control) and a story line; an empty story is stored as absent.
+    const story = take(setMetadata(base, { difficulty: 0, story: '  Hallo!  ' }))
+    expect(story.metadata).toMatchObject({ difficulty: 0, story: 'Hallo!' })
+    expect('story' in take(setMetadata(story, { story: '  ' })).metadata).toBe(false)
+    expect(code(setMetadata(base, { story: 'x'.repeat(301) }))).toBe('LIMIT_EXCEEDED')
     expect(take(setHints(base, [' Tipp 1 ', '', 'Tipp 2'])).hints).toEqual(['Tipp 1', 'Tipp 2'])
     expect(
       code(
@@ -136,5 +143,10 @@ describe('level commands', () => {
     expect(levelSemantics(take(setHints(base, ['Tipp'])))).toBe(before)
     expect(levelSemantics(take(setMaxSteps(base, 'main', 81)))).not.toBe(before)
     expect(levelSemantics(take(setTestCaseWorld(base, 'main', createWorld(6, 5))))).not.toBe(before)
+    expect(levelSemantics(take(setMetadata(base, { title: 'x', story: 'Neu' })))).toBe(before)
+    // How the level is solved decides success, so the mode is part of the semantics (ADR-035).
+    expect(levelSemantics(setMode(base, 'direct'))).not.toBe(before)
+    expect(setMode(setMode(base, 'direct'), 'program')).toEqual(base)
+    expect(setMode(base, 'direct').mode).toBe('direct')
   })
 })

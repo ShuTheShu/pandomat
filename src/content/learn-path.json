@@ -1,0 +1,167 @@
+{
+  "chapters": [
+    {
+      "id": "kennenlernen",
+      "title": "Den Panda kennenlernen",
+      "intro": "Du steuerst den Panda selbst – Knopf für Knopf, ganz ohne Programm.",
+      "levels": [
+        {
+          "levelId": "L10-erste-schritte",
+          "concepts": ["aktion"]
+        },
+        {
+          "levelId": "L11-blueten-pflanzen"
+        },
+        {
+          "levelId": "L12-um-die-ecke",
+          "concepts": ["blickrichtung"]
+        },
+        {
+          "levelId": "L13-bonsai-schubsen",
+          "concepts": ["bonsai"]
+        },
+        {
+          "levelId": "L14-ueber-den-rand",
+          "concepts": ["rand"]
+        }
+      ]
+    },
+    {
+      "id": "erste-programme",
+      "title": "Erste Programme",
+      "intro": "Jetzt schreibst du ein Programm, und der Panda führt es allein aus.",
+      "levels": [
+        {
+          "levelId": "L04-bluete-ablegen",
+          "concepts": ["automat", "zustand", "regel", "stopp"]
+        },
+        {
+          "levelId": "L05-bonsai-schieben"
+        },
+        {
+          "levelId": "L15-drei-schritte",
+          "concepts": ["aktionsfolge"]
+        },
+        {
+          "levelId": "L16-kehrtwende"
+        },
+        {
+          "levelId": "L01-vor-dem-felsen",
+          "concepts": ["sensor", "bedingung", "schleife", "testwelt"]
+        }
+      ]
+    },
+    {
+      "id": "blueten",
+      "title": "Blüten sammeln und pflanzen",
+      "intro": "Mit Sensoren reagiert der Panda auf das, was er vorfindet.",
+      "levels": [
+        {
+          "levelId": "L02-eine-bluete",
+          "concepts": ["schrittlimit"]
+        },
+        {
+          "levelId": "L06-bluete-vor-felsen"
+        },
+        {
+          "levelId": "L17-bluetenreihe"
+        },
+        {
+          "levelId": "L03-zwei-blueten",
+          "concepts": ["egal", "debugger"]
+        },
+        {
+          "levelId": "L18-luecken-fuellen",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "bonsai",
+      "title": "Bonsai im Kübel",
+      "intro": "Bonsais lassen sich schieben. Und manchmal verstecken sie etwas.",
+      "levels": [
+        {
+          "levelId": "L19-bis-zur-bluete-schieben"
+        },
+        {
+          "levelId": "L20-versteckte-bluete"
+        },
+        {
+          "levelId": "L08-bluete-zum-bonsai",
+          "concepts": ["zustandswechsel"]
+        }
+      ]
+    },
+    {
+      "id": "wege",
+      "title": "Wege finden",
+      "intro": "Umwege, Lücken und Runden: Jetzt arbeiten mehrere Zustände zusammen.",
+      "levels": [
+        {
+          "levelId": "L21-um-den-felsen"
+        },
+        {
+          "levelId": "L22-felsen-slalom",
+          "optional": true
+        },
+        {
+          "levelId": "L07-durch-die-luecke"
+        },
+        {
+          "levelId": "L09-spiegelbild"
+        },
+        {
+          "levelId": "L23-hin-und-her"
+        },
+        {
+          "levelId": "L24-einmal-rundherum",
+          "concepts": ["merkzeichen"]
+        }
+      ]
+    },
+    {
+      "id": "merken",
+      "title": "Zählen und merken",
+      "intro": "Sensoren können nicht zählen – aber Zustände können sich etwas merken.",
+      "levels": [
+        {
+          "levelId": "L25-die-dritte-bluete",
+          "concepts": ["zaehlen"]
+        },
+        {
+          "levelId": "L26-zweite-luecke",
+          "optional": true
+        },
+        {
+          "levelId": "L27-hin-und-zurueck"
+        },
+        {
+          "levelId": "L28-gerade-oder-ungerade"
+        }
+      ]
+    },
+    {
+      "id": "labyrinthe",
+      "title": "Labyrinthe",
+      "intro": "Mit einer einzigen klugen Regel findest du durch jedes dieser Labyrinthe.",
+      "levels": [
+        {
+          "levelId": "L29-an-der-wand-entlang",
+          "concepts": ["rechte-hand"]
+        },
+        {
+          "levelId": "L30-labyrinth"
+        },
+        {
+          "levelId": "L31-garten-bepflanzen",
+          "optional": true
+        },
+        {
+          "levelId": "L32-grosses-labyrinth",
+          "optional": true
+        }
+      ]
+    }
+  ]
+}

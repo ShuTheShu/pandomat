@@ -1,7 +1,7 @@
 // The world of the selected test world with compact tabs, its goals, "Diese Welt testen" (animated
 // run with adjustable speed) and a clear result (owner feedback on M5: points 2, 3, 4, 6, 7).
 import { useId, type KeyboardEvent } from 'react'
-import type { Level, TestCase } from '../../core/types'
+import { levelMode, type Level, type TestCase } from '../../core/types'
 import { t, tPlural } from '../../i18n'
 import {
   useLevelSession,
@@ -19,6 +19,7 @@ import { describeDiagnostic } from '../program/labels'
 import { SimulationWorldPane } from '../simulation/SimulationWorldPane'
 import { SpeedSelect } from '../simulation/SpeedSelect'
 import { criterionText } from './criteria'
+import { DirectPlay } from './DirectPlay'
 
 interface Props {
   readonly level: Level
@@ -111,23 +112,26 @@ function ResultBanner({
   testCase,
   result,
   delayMs,
+  direct,
   onDebug,
 }: {
   testCase: TestCase
   result: TestCaseResult
   delayMs: number
+  /** Direct-control level: the learner steered, there is no program to debug. */
+  direct: boolean
   onDebug: () => void
 }) {
   const passed = result.outcome === 'pass'
+  const steps = tPlural('learn.steps', result.steps)
   const detail = (() => {
     switch (result.outcome) {
       case 'pass':
-        return t('learn.result.passText', {
-          world: testCase.name,
-          steps: tPlural('learn.steps', result.steps),
-        })
+        return direct
+          ? t('learn.result.passTextDirect', { world: testCase.name, steps })
+          : t('learn.result.passText', { world: testCase.name, steps })
       case 'fail':
-        return t('learn.result.failText', { steps: tPlural('learn.steps', result.steps) })
+        return direct ? t('learn.result.failTextDirect', { steps }) : t('learn.result.failText', { steps })
       case 'stepLimitExceeded':
         return t('learn.result.limitText', { max: testCase.maxSteps })
       case 'error':
@@ -159,7 +163,7 @@ function ResultBanner({
             })}
           </ul>
         )}
-        {!passed && (
+        {!passed && !direct && (
           <button type="button" className="tool-button" onClick={onDebug}>
             <Icon name="stepForward" />
             <span>{t('learn.debug', { world: testCase.name })}</span>
@@ -179,13 +183,18 @@ export function LevelStage({ level, session, program, simulation, onDebug }: Pro
   const runStep = useSimulation(simulation, (s) => s.run?.snapshot.step)
   const speed = useSimulation(simulation, (s) => s.speed)
   const practicing = useSimulation(simulation, (s) => s.practice !== undefined)
+  const practiceWorld = useSimulation(simulation, (s) => s.practice)
   const testCase = selectedTestCase(level, selectedId)
   const { result } = useWorldStatus(level, session, program)(testCase)
+  const direct = levelMode(level) === 'direct'
   const running = status === 'running'
   const paused = status === 'paused'
   // Show the result once the run of this world has ended (after the last step's animation).
   const ended = status !== undefined && !running && !paused && status !== 'ready'
-  const showResult = result !== undefined && (status === undefined || ended)
+  // Direct control: the result belongs to the world as it was when "Fertig" was pressed.
+  const showResult = direct
+    ? result?.finalWorld === (practiceWorld ?? testCase.world)
+    : result !== undefined && (status === undefined || ended)
   const sim = () => simulation.getState()
 
   return (
@@ -201,67 +210,70 @@ export function LevelStage({ level, session, program, simulation, onDebug }: Pro
           heading={t('level.worldHeading', { world: testCase.name })}
           compact
         />
-        <div className="test-bar" role="group" aria-label={t('learn.testControls')}>
-          {running ? (
-            <button
-              type="button"
-              className="button"
-              onClick={() => {
-                sim().pause()
-              }}
-            >
-              <Icon name="pause" /> {t('simulation.pause')}
-            </button>
-          ) : paused ? (
-            <button
-              type="button"
-              className="button primary"
-              onClick={() => {
-                sim().play()
-              }}
-            >
-              <Icon name="play" /> {t('simulation.resume')}
-            </button>
-          ) : (
-            <button
-              type="button"
-              className="button primary test-button"
-              onClick={() => {
-                session.getState().testSelected()
-              }}
-            >
-              <Icon name="play" /> {t('learn.testThisWorld', { world: testCase.name })}
-            </button>
-          )}
-          {(running || paused) && (
-            <button
-              type="button"
-              className="tool-button"
-              onClick={() => {
-                sim().stop()
-              }}
-            >
-              <Icon name="stop" />
-              <span>{t('simulation.stop')}</span>
-            </button>
-          )}
-          {((status !== undefined && !running && !paused) || practicing) && (
-            <button
-              type="button"
-              className="tool-button"
-              onClick={() => {
-                sim().reset()
-              }}
-            >
-              <Icon name="reset" />
-              <span>{t('simulation.reset')}</span>
-            </button>
-          )}
-          <SpeedSelect simulation={simulation} />
-          {(running || paused) && runStep !== undefined && (
-            <span className="muted">{tPlural('learn.stepCounter', runStep)}</span>
-          )}
-        </div>
+        {direct && <DirectPlay testCase={testCase} session={session} simulation={simulation} />}
+        {!direct && (
+          <div className="test-bar" role="group" aria-label={t('learn.testControls')}>
+            {running ? (
+              <button
+                type="button"
+                className="button"
+                onClick={() => {
+                  sim().pause()
+                }}
+              >
+                <Icon name="pause" /> {t('simulation.pause')}
+              </button>
+            ) : paused ? (
+              <button
+                type="button"
+                className="button primary"
+                onClick={() => {
+                  sim().play()
+                }}
+              >
+                <Icon name="play" /> {t('simulation.resume')}
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="button primary test-button"
+                onClick={() => {
+                  session.getState().testSelected()
+                }}
+              >
+                <Icon name="play" /> {t('learn.testThisWorld', { world: testCase.name })}
+              </button>
+            )}
+            {(running || paused) && (
+              <button
+                type="button"
+                className="tool-button"
+                onClick={() => {
+                  sim().stop()
+                }}
+              >
+                <Icon name="stop" />
+                <span>{t('simulation.stop')}</span>
+              </button>
+            )}
+            {((status !== undefined && !running && !paused) || practicing) && (
+              <button
+                type="button"
+                className="tool-button"
+                onClick={() => {
+                  sim().reset()
+                }}
+              >
+                <Icon name="reset" />
+                <span>{t('simulation.reset')}</span>
+              </button>
+            )}
+            <SpeedSelect simulation={simulation} />
+            {(running || paused) && runStep !== undefined && (
+              <span className="muted">{tPlural('learn.stepCounter', runStep)}</span>
+            )}
+          </div>
+        )}
         {testErrors.length > 0 && (
           <div className="rejection" role="alert">
             <p>
@@ -274,12 +286,13 @@ export function LevelStage({ level, session, program, simulation, onDebug }: Pro
             </ul>
           </div>
         )}
-        {showResult && (
+        {showResult && result !== undefined && (
           <ResultBanner
             key={`${testCase.id}-${String(runStep ?? -1)}`}
             testCase={testCase}
             result={result}
             delayMs={status === undefined ? 0 : Math.round(SPEED_INTERVAL[speed] * 0.8)}
+            direct={direct}
             onDebug={() => {
               // Debugging starts at step 0 of this world.
               sim().reset()

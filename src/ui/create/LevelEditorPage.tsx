@@ -11,10 +11,11 @@ import {
   setMainTestCase,
   setMaxSteps,
   setMetadata,
+  setMode,
   setRequired,
 } from '../../core/level-commands'
 import { LIMITS } from '../../core/limits'
-import type { Level } from '../../core/types'
+import { levelMode, type Level, type LevelMode } from '../../core/types'
 import { createWorld } from '../../core/world-commands'
 import { formatDiagnostic, t } from '../../i18n'
 import { exportDocument } from '../../state/files'
@@ -160,6 +161,12 @@ export function LevelEditorPage({ levelId }: { readonly levelId: string }) {
           onCommit={(title) => edit((l) => setMetadata(l, { title }))}
         />
         <DraftField
+          label={t('levelEditor.story')}
+          value={level.metadata.story ?? ''}
+          maxLength={LIMITS.storyMaxLength}
+          onCommit={(story) => edit((l) => setMetadata(l, { story }))}
+        />
+        <DraftField
           label={t('levelEditor.description')}
           value={level.metadata.description}
           multiline
@@ -167,12 +174,30 @@ export function LevelEditorPage({ levelId }: { readonly levelId: string }) {
           onCommit={(description) => edit((l) => setMetadata(l, { description }))}
         />
         <label className="field">
+          <span>{t('levelEditor.mode')}</span>
+          <select
+            value={levelMode(level)}
+            onChange={(e) => {
+              const mode = e.target.value as LevelMode
+              // Difficulty 0 means direct control (ADR-035); keep both in step.
+              edit((l) =>
+                setMetadata(setMode(l, mode), {
+                  difficulty: mode === 'direct' ? 0 : l.metadata.difficulty === 0 ? 1 : l.metadata.difficulty,
+                }),
+              )
+            }}
+          >
+            <option value="program">{t('levelEditor.modeProgram')}</option>
+            <option value="direct">{t('levelEditor.modeDirect')}</option>
+          </select>
+        </label>
+        <label className="field">
           <span>{t('levelEditor.difficulty')}</span>
           <select
             value={level.metadata.difficulty}
             onChange={(e) => edit((l) => setMetadata(l, { difficulty: Number(e.target.value) }))}
           >
-            {[1, 2, 3, 4, 5].map((d) => (
+            {(levelMode(level) === 'direct' ? [0] : [1, 2, 3, 4, 5]).map((d) => (
               <option key={d} value={d}>
                 {t('learn.difficulty', { n: d })}
               </option>

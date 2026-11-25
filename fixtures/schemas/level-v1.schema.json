@@ -41,9 +41,15 @@
           "maxLength": 2000
         },
         "difficulty": {
+          "description": "0 = solved by direct control (mode direct), 1-5 = program levels (ADR-035).",
           "type": "integer",
-          "minimum": 1,
+          "minimum": 0,
           "maximum": 5
+        },
+        "story": {
+          "description": "One short line from the panda, shown above the task. Never a success rule.",
+          "type": "string",
+          "maxLength": 300
         },
         "author": {
           "type": "string",
@@ -60,6 +66,13 @@
         }
       },
       "additionalProperties": false
+    },
+    "mode": {
+      "description": "How the level is solved: by a program (default) or by steering the panda directly (ADR-035).",
+      "enum": [
+        "program",
+        "direct"
+      ]
     },
     "sourceLevel": {
       "$ref": "common-v1.schema.json#/$defs/levelRef",

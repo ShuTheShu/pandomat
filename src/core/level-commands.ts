@@ -4,7 +4,15 @@
 import { canonicalJson, canonicalLevel } from './canonical'
 import { error, type Diagnostic, type DiagnosticCode } from './diagnostics'
 import { LIMITS } from './limits'
-import type { Level, LevelMetadata, SuccessCriterion, TestCase, World } from './types'
+import {
+  levelMode,
+  type Level,
+  type LevelMetadata,
+  type LevelMode,
+  type SuccessCriterion,
+  type TestCase,
+  type World,
+} from './types'
 
 export type LevelEdit =
   { readonly ok: true; readonly level: Level } | { readonly ok: false; readonly diagnostic: Diagnostic }
@@ -69,10 +77,29 @@ export function setMetadata(level: Level, patch: Partial<LevelMetadata>): LevelE
   if (metadata.description.length > LIMITS.descriptionMaxLength) {
     return limit('descriptionMaxLength', LIMITS.descriptionMaxLength, target)
   }
-  if (!Number.isInteger(metadata.difficulty) || metadata.difficulty < 1 || metadata.difficulty > 5) {
-    return limit('difficulty', 5, target)
+  if (
+    !Number.isInteger(metadata.difficulty) ||
+    metadata.difficulty < LIMITS.difficultyMin ||
+    metadata.difficulty > LIMITS.difficultyMax
+  ) {
+    return limit('difficulty', LIMITS.difficultyMax, target)
   }
-  return ok({ ...level, metadata: { ...metadata, title } })
+  if ((metadata.story?.length ?? 0) > LIMITS.storyMaxLength)
+    return limit('storyMaxLength', LIMITS.storyMaxLength, target)
+  const story = metadata.story?.trim()
+  const next: { -readonly [K in keyof LevelMetadata]: LevelMetadata[K] } = { ...metadata, title }
+  // An empty story is stored as absent.
+  if (story === undefined || story.length === 0) delete next.story
+  else next.story = story
+  return ok({ ...level, metadata: next })
+}
+
+/** Program or direct control (ADR-035); `program` is stored as the absent default. */
+export function setMode(level: Level, mode: LevelMode): Level {
+  const next: { -readonly [K in keyof Level]: Level[K] } = { ...level }
+  if (mode === 'program') delete next.mode
+  else next.mode = mode
+  return next
 }
 
 export function setHints(level: Level, hints: readonly string[]): LevelEdit {
@@ -206,7 +233,11 @@ export function removeCriterion(level: Level, id: string, index: number): LevelE
  */
 export function levelSemantics(level: Level): string {
   return canonicalJson(
-    canonicalLevel({ ...level, metadata: { title: '', description: '', difficulty: 1 }, hints: [] })
-      .testCases,
+    // The mode decides how success is reached, so it belongs to the semantics (ADR-035).
+    [
+      levelMode(level),
+      canonicalLevel({ ...level, metadata: { title: '', description: '', difficulty: 1 }, hints: [] })
+        .testCases,
+    ],
   )
 }

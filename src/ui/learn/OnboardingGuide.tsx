@@ -1,4 +1,4 @@
-// Guided introduction (PD-009): direct control -> first rule with a sensor -> run and single step.
+// Guided introduction (PD-009, ADR-035): first rule -> run and single step.
 import { t, type MessageKey } from '../../i18n'
 import {
   onboarding,
@@ -11,7 +11,6 @@ import { completedSteps, ONBOARDING_STEPS, type OnboardingStep } from '../../sta
 import { currentAutomaton } from '../../state/program-editor'
 
 const STEP_TEXT = {
-  direct: 'onboarding.direct',
   rule: 'onboarding.rule',
   run: 'onboarding.run',
 } as const satisfies Record<OnboardingStep, MessageKey>
@@ -24,9 +23,8 @@ export function OnboardingGuide({
   readonly simulation: SimulationStoreApi
 }) {
   const automaton = useProgramEditor(program, currentAutomaton)
-  const practiceActions = useSimulation(simulation, (s) => s.practiceActions)
   const stepsExecuted = useSimulation(simulation, (s) => s.run?.history.length ?? 0)
-  const done = completedSteps({ practiceActions, automaton, stepsExecuted })
+  const done = completedSteps({ automaton, stepsExecuted })
   const allDone = ONBOARDING_STEPS.every((step) => done[step])
   return (
     <section className="onboarding" aria-labelledby="onboarding-heading">

@@ -449,11 +449,15 @@
     "checkHeading": "Prüfung des Levels",
     "valid": "Das Level ist gültig.",
     "export": "Level exportieren",
-    "versions": "Frühere Version"
+    "versions": "Frühere Version",
+    "story": "Satz des Pandas (optional, erscheint über der Aufgabe)",
+    "mode": "Lösungsweg",
+    "modeProgram": "Programm schreiben",
+    "modeDirect": "Panda direkt steuern (Schwierigkeit 0)"
   },
   "learn": {
     "heading": "Lernen",
-    "intro": "Jedes Level stellt eine Aufgabe. Dein Programm muss alle Pflicht-Testwelten bestehen und dabei normal im Stopp-Zustand enden.",
+    "intro": "Folge dem Gartenweg: Jede Station ist ein Level. Am Anfang steuerst du den Panda selbst, danach schreibst du Programme für ihn. Abzweigungen mit Puzzleteil sind freiwillige Knobel-Level. Alle Level sind jederzeit offen.",
     "restartIntro": "Einführung starten",
     "pathHeading": "Lernpfad",
     "pathProgress": "{done} von {total} Leveln abgeschlossen",
@@ -501,7 +505,9 @@
       "failTitle": "Noch nicht geschafft",
       "failText": "Das Programm hat {steps} angehalten, aber nicht alle Ziele erreicht.",
       "limitText": "Nach {max} Schritten ist der Panda immer noch unterwegs – er hält nie an.",
-      "errorText": "Der Lauf ist mit einem Fehler stehen geblieben. Im Debugger siehst du, bei welchem Schritt."
+      "errorText": "Der Lauf ist mit einem Fehler stehen geblieben. Im Debugger siehst du, bei welchem Schritt.",
+      "failTextDirect": "Du hast {steps} angehalten, aber noch nicht alle Ziele erreicht. Mit „Neu beginnen“ startest du von vorn.",
+      "passTextDirect": "Du hast „{world}“ {steps} geschafft."
     },
     "summaryHeading": "Alle Testwelten",
     "passedCount": "{passed} von {total} Pflichtwelten bestanden.",
@@ -510,7 +516,24 @@
     "testAllLocked": "Teste zuerst die gewählte Welt erfolgreich – dann kannst du alle Welten auf einmal prüfen.",
     "completedTitle": "Level geschafft!",
     "completedEarlier": "Dieses Level hast du schon einmal geschafft. Dein aktuelles Programm wurde noch nicht vollständig getestet.",
-    "nextLevel": "Weiter mit „{title}“"
+    "nextLevel": "Weiter mit „{title}“",
+    "direct": {
+      "controls": "Panda steuern",
+      "finish": "Fertig – Panda hält an",
+      "undo": "Schritt zurück",
+      "restart": "Neu beginnen",
+      "count": "Aktionen: {count} von höchstens {max}",
+      "limit": "Du hast alle Aktionen verbraucht. Drücke „Fertig“ oder nimm mit „Schritt zurück“ Aktionen zurück."
+    },
+    "pandaSays": "Der Panda sagt:",
+    "newConcepts": "Neu in diesem Level",
+    "tryOptional": "Knobel-Level: „{title}“",
+    "stationNumber": "Level {n}:",
+    "optionalBadge": "Knobel",
+    "suggested": "als Nächstes empfohlen",
+    "newVersionShort": "neue Version",
+    "chapter": "Kapitel {n}",
+    "chapterProgress": "{done} von {total} geschafft"
   },
   "level": {
     "views": "Ansichten des Levels",
@@ -541,9 +564,8 @@
     }
   },
   "onboarding": {
-    "heading": "Einführung in drei Schritten",
-    "direct": "Steuere den Panda unter „Panda direkt steuern“ beim Debugger mit einzelnen Aktionen.",
-    "rule": "Wähle in der Tabelle einen Sensor für „Zustand 1“ und lege eine Regel an.",
+    "heading": "Einführung in zwei Schritten",
+    "rule": "Lege in der Tabelle für „Zustand 1“ eine Regel an. Die Begriffe erklärt „Neu in diesem Level“.",
     "run": "Teste dein Programm mit „… testen“ unter der Welt oder im Debugger mit „Einzelschritt“.",
     "done": "✓ erledigt:",
     "open": "○ offen:",

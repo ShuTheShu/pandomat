@@ -79,10 +79,18 @@ export interface TestCase {
   readonly maxSteps: number
 }
 
+export type LevelMode = 'program' | 'direct'
+
+/** A level without `mode` is solved by a program. */
+export const levelMode = (level: { readonly mode?: LevelMode }): LevelMode => level.mode ?? 'program'
+
 export interface LevelMetadata {
   readonly title: string
   readonly description: string
+  /** 0 = direct-control level, 1-5 = program levels (ADR-035). */
   readonly difficulty: number
+  /** One short line from the panda above the task; never a success rule. */
+  readonly story?: string
   readonly author?: string
   readonly tags?: readonly string[]
 }
@@ -93,6 +101,8 @@ export interface Level {
   readonly id: string
   readonly revision: number
   readonly metadata: LevelMetadata
+  /** Solved by a program (default) or by steering the panda directly, one action at a time. */
+  readonly mode?: LevelMode
   readonly sourceLevel?: { readonly id: string; readonly revision: number }
   readonly testCases: readonly TestCase[]
   readonly hints?: readonly string[]

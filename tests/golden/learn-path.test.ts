@@ -1,0 +1,124 @@
+// The built-in learning path (ADR-035): every level appears exactly once, chapters start with a
+// main level, optional levels branch off, concepts exist in the glossary, direct-control levels are
+// difficulty 0, every level has a story and staged hints, and the texts stay readable for children
+// from 10 years (short sentences).
+import { describe, expect, it } from 'vitest'
+import { GLOSSARY, glossaryTerm } from '../../src/content/glossary'
+import {
+  branchesOf,
+  LEARN_PATH,
+  nextMainLevel,
+  pathEntries,
+  type Chapter,
+} from '../../src/content/learn-path'
+import { BUILTIN_LEVELS } from '../../src/content/levels'
+import { levelMode } from '../../src/core/types'
+import { referenceSolutions } from './fixtures'
+
+const entries = pathEntries()
+
+describe('learning path structure', () => {
+  it('lists every built-in level exactly once, in the order of the level collection', () => {
+    expect(entries.map((e) => e.levelId)).toEqual(BUILTIN_LEVELS.map((l) => l.id))
+  })
+
+  it('has at least 25 levels, several optional ones and levels of difficulty 0 to 5', () => {
+    expect(entries.length).toBeGreaterThanOrEqual(25)
+    expect(entries.filter((e) => e.optional === true).length).toBeGreaterThanOrEqual(4)
+    const difficulties = new Set(BUILTIN_LEVELS.map((l) => l.metadata.difficulty))
+    expect([...difficulties].sort()).toEqual([0, 1, 2, 3, 4, 5])
+  })
+
+  it('starts every chapter with a main level, so each optional level has a branch point', () => {
+    for (const chapter of LEARN_PATH) expect(chapter.levels[0]?.optional, chapter.id).not.toBe(true)
+    for (const e of entries.filter((x) => x.optional === true)) expect(e.branchOf).toBeDefined()
+  })
+
+  it('numbers main levels consecutively and leaves optional levels unnumbered', () => {
+    const numbers = entries.filter((e) => e.optional !== true).map((e) => e.number)
+    expect(numbers).toEqual(numbers.map((_, i) => i + 1))
+    expect(entries.filter((e) => e.optional === true).every((e) => e.number === undefined)).toBe(true)
+  })
+
+  it('"Weiter mit" skips optional levels; branches belong to the main level before them', () => {
+    const path: Chapter[] = [
+      { id: 'a', title: 'A', intro: '', levels: [{ levelId: 'm1' }, { levelId: 'o1', optional: true }] },
+      { id: 'b', title: 'B', intro: '', levels: [{ levelId: 'm2' }, { levelId: 'o2', optional: true }] },
+    ]
+    expect(nextMainLevel('m1', path)).toBe('m2')
+    expect(nextMainLevel('o1', path)).toBe('m2')
+    expect(nextMainLevel('o2', path)).toBeUndefined()
+    expect(branchesOf('m1', path)).toEqual(['o1'])
+    expect(branchesOf('m2', path)).toEqual(['o2'])
+  })
+
+  it('introduces every concept from the glossary, each only once', () => {
+    const concepts = entries.flatMap((e) => e.concepts ?? [])
+    for (const c of concepts) expect(glossaryTerm(c), c).toBeDefined()
+    expect(new Set(concepts).size).toBe(concepts.length)
+    expect(new Set(GLOSSARY.map((g) => g.id)).size).toBe(GLOSSARY.length)
+  })
+})
+
+describe('built-in level content', () => {
+  const solutions = referenceSolutions()
+
+  it('direct-control levels are difficulty 0 and come first; program levels are 1 to 5', () => {
+    const modes = BUILTIN_LEVELS.map((l) => levelMode(l))
+    for (const level of BUILTIN_LEVELS)
+      expect(level.metadata.difficulty === 0, level.id).toBe(levelMode(level) === 'direct')
+    expect(modes.lastIndexOf('direct')).toBeLessThan(modes.indexOf('program'))
+  })
+
+  it('direct-control references are a plain action sequence that fits the step limit', () => {
+    for (const level of BUILTIN_LEVELS.filter((l) => levelMode(l) === 'direct')) {
+      const automaton = solutions.find((s) => s.levelId === level.id)?.automaton
+      expect(
+        automaton?.states.every((s) => s.selectedSensors.length === 0),
+        level.id,
+      ).toBe(true)
+      const actions = automaton?.transitions.flatMap((t) => t.actions) ?? []
+      for (const tc of level.testCases) expect(actions.length).toBeLessThanOrEqual(tc.maxSteps)
+    }
+  })
+
+  it('every level has a story line and at least two staged hints', () => {
+    for (const level of BUILTIN_LEVELS) {
+      expect(level.metadata.story?.length ?? 0, level.id).toBeGreaterThan(0)
+      expect(level.hints?.length ?? 0, level.id).toBeGreaterThanOrEqual(2)
+    }
+  })
+})
+
+describe('readability for children from 10 years', () => {
+  const sentences = (text: string) => text.split(/(?<=[.!?])\s+(?=[A-ZÄÖÜ„])/).filter((s) => s.length > 0)
+  const words = (sentence: string) => sentence.split(/\s+/).filter((w) => /[A-Za-zÄÖÜäöüß]/.test(w)).length
+  const texts: [string, string][] = [
+    ...BUILTIN_LEVELS.flatMap((l): [string, string][] => [
+      [`${l.id} description`, l.metadata.description],
+      [`${l.id} story`, l.metadata.story ?? ''],
+      ...(l.hints ?? []).map((h, i): [string, string] => [`${l.id} hint ${String(i + 1)}`, h]),
+    ]),
+    ...GLOSSARY.map((g): [string, string] => [`glossary ${g.id}`, g.text]),
+    ...LEARN_PATH.map((c): [string, string] => [`chapter ${c.id}`, c.intro]),
+  ]
+
+  it('no sentence is longer than 20 words', () => {
+    const long = texts.flatMap(([where, text]) =>
+      sentences(text)
+        .filter((s) => words(s) > 20)
+        .map((s) => `${where}: ${s}`),
+    )
+    expect(long).toEqual([])
+  })
+
+  it('sentences are short on average (at most 12 words)', () => {
+    const all = texts.flatMap(([, text]) => sentences(text)).map(words)
+    expect(all.reduce((a, b) => a + b, 0) / all.length).toBeLessThanOrEqual(12)
+  })
+
+  it('addresses the learner with "du", never with "Sie"', () => {
+    const formal = texts.filter(([, text]) => /\b(Sie|Ihr|Ihre|Ihnen)\b/.test(text)).map(([where]) => where)
+    expect(formal).toEqual([])
+  })
+})

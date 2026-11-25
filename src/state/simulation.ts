@@ -49,6 +49,10 @@ export interface SimulationState {
   readonly animation: StepAnimation | undefined
   /** Direct control (PD-009): practice copy of the world, never the edited world. */
   readonly practice: World | undefined
+  /** Worlds before each successful direct action, oldest first ("Schritt zurück", paw trail). */
+  readonly practiceHistory: readonly World[]
+  /** The successful direct actions in order (reference solution of direct-control levels). */
+  readonly practiceLog: readonly ActionId[]
   readonly practiceActions: number
   readonly practiceError: Diagnostic | undefined
 }
@@ -58,6 +62,8 @@ export interface SimulationSources {
   readonly automaton: () => Automaton
   /** Fixed step limit (level test worlds, PD-005); the sandbox limit is editable when omitted. */
   readonly maxSteps?: () => number
+  /** Maximum number of direct actions (direct-control levels, ADR-035); unlimited when omitted. */
+  readonly practiceLimit?: () => number | undefined
 }
 
 export interface SimulationActions {
@@ -73,6 +79,8 @@ export interface SimulationActions {
   markStale(): void
   /** Applies one action to the practice copy (created from the source world on first use). */
   directAction(action: ActionId): void
+  /** Takes back the last direct action. */
+  undoDirectAction(): void
   /** One clock tick (called by the timer while running). */
   tick(): void
 }
@@ -112,7 +120,15 @@ export function createSimulationStore(sources: SimulationSources): StoreApi<Simu
         set({ startErrors: created.errors })
         return undefined
       }
-      set({ run: created.run, startErrors: [], practice: undefined, practiceError: undefined })
+      set({
+        run: created.run,
+        startErrors: [],
+        practice: undefined,
+        practiceHistory: [],
+        practiceLog: [],
+        practiceActions: 0,
+        practiceError: undefined,
+      })
       return created.run
     }
 
@@ -137,6 +153,8 @@ export function createSimulationStore(sources: SimulationSources): StoreApi<Simu
       startErrors: [],
       animation: undefined,
       practice: undefined,
+      practiceHistory: [],
+      practiceLog: [],
       practiceActions: 0,
       practiceError: undefined,
       play: () => {
@@ -166,6 +184,9 @@ export function createSimulationStore(sources: SimulationSources): StoreApi<Simu
           startErrors: [],
           animation: undefined,
           practice: undefined,
+          practiceHistory: [],
+          practiceLog: [],
+          practiceActions: 0,
           practiceError: undefined,
         })
       },
@@ -184,6 +205,8 @@ export function createSimulationStore(sources: SimulationSources): StoreApi<Simu
       },
       directAction: (action) => {
         if (get().run !== undefined) return
+        const limit = sources.practiceLimit?.()
+        if (limit !== undefined && get().practiceActions >= limit) return
         const before = get().practice ?? sources.world()
         const result = applyAction(before, action)
         if (!result.ok) {
@@ -194,9 +217,24 @@ export function createSimulationStore(sources: SimulationSources): StoreApi<Simu
         animationCounter += 1
         set({
           practice: result.world,
+          practiceHistory: [...get().practiceHistory, before],
+          practiceLog: [...get().practiceLog, action],
           practiceActions: get().practiceActions + 1,
           practiceError: undefined,
           animation: { id: animationCounter, step: -1, frames: [before, result.world] },
+        })
+      },
+      undoDirectAction: () => {
+        const history = get().practiceHistory
+        const previous = history.at(-1)
+        if (previous === undefined || get().run !== undefined) return
+        set({
+          practice: history.length === 1 ? undefined : previous,
+          practiceHistory: history.slice(0, -1),
+          practiceLog: get().practiceLog.slice(0, -1),
+          practiceActions: get().practiceActions - 1,
+          practiceError: undefined,
+          animation: undefined,
         })
       },
       markStale: () => {

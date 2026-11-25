@@ -1,5 +1,7 @@
-// Learn mode for one level (PD-002, PD-004, ADR-010/030): task and test worlds, program (table and
-// graph), debugger on the selected test world. Level worlds are read-only here.
+// Learn mode for one level (PD-002, PD-004, ADR-010/030/035): task and test worlds, program (table
+// and graph), debugger on the selected test world. Direct-control levels (difficulty 0) have no
+// program: the learner steers the panda below the world. Level worlds are read-only here.
+import { levelMode } from '../../core/types'
 import { t, type MessageKey } from '../../i18n'
 import {
   levelLibrary,
@@ -16,7 +18,6 @@ import { formatRoute, LEVEL_VIEWS, type LevelView } from '../../state/navigation
 import { newVersionAvailable, statusOf, type ProgressStatus } from '../../state/progress'
 import { ProgramPane } from '../program/ProgramPane'
 import { DebuggerPanel } from '../simulation/DebuggerPanel'
-import { DirectControl } from '../simulation/DirectControl'
 import { SimulationWorldPane } from '../simulation/SimulationWorldPane'
 import { useMediaQuery } from '../useMediaQuery'
 import { OnboardingGuide } from './OnboardingGuide'
@@ -74,7 +75,8 @@ export function LevelPage({ levelId, view }: { readonly levelId: string; readonl
   const level = useLevelLibrary((s) => findLevel(s, levelId)?.level)
   const builtIn = useLevelLibrary((s) => findLevel(s, levelId)?.builtIn === true)
   const entry = level === undefined ? undefined : { level, builtIn }
-  const firstBuiltIn = useLevelLibrary((s) => s.builtIn[0]?.id)
+  // The guided introduction belongs to the first program level; direct control comes before it.
+  const firstProgramLevel = useLevelLibrary((s) => s.builtIn.find((l) => levelMode(l) === 'program')?.id)
   const onboardingActive = useOnboarding((s) => s.active)
   const progress = useProgress((s) => s)
   const wide = useMediaQuery('(min-width: 1024px)')
@@ -94,7 +96,7 @@ export function LevelPage({ levelId, view }: { readonly levelId: string; readonl
       view={view}
       wide={wide}
       builtIn={entry.builtIn}
-      showOnboarding={onboardingActive && levelId === firstBuiltIn}
+      showOnboarding={onboardingActive && levelId === firstProgramLevel}
       status={t(STATUS_LABELS[statusOf(progress, levelId, entry.level.revision)])}
       newVersion={newVersionAvailable(progress, levelId, entry.level.revision)}
     />
@@ -125,6 +127,7 @@ function LevelWorkspace({
   const selectedId = useLevelSession(session, (s) => s.selectedTestCaseId)
   if (level === undefined) return null
   const testCase = selectedTestCase(level, selectedId)
+  const direct = levelMode(level) === 'direct'
   const programView = view === 'graph' ? 'graph' : 'table'
   const goTo = (target: LevelView) => {
     navigationStore().getState().navigate({ area: 'level', levelId, view: target })
@@ -176,10 +179,24 @@ function LevelWorkspace({
         }}
       />
       {wide && guide}
-      <LevelSummary level={level} builtIn={builtIn} session={session} program={program} />
+      <LevelSummary
+        level={level}
+        builtIn={builtIn}
+        session={session}
+        program={program}
+        simulation={simulation}
+      />
     </>
   )
 
+  if (direct) {
+    return (
+      <main className="sandbox level-page level-page-direct" id="main">
+        {header}
+        <div className="direct-level">{stage}</div>
+      </main>
+    )
+  }
   if (wide) {
     return (
       <main className="sandbox sandbox-wide level-page" id="main">
@@ -193,7 +210,6 @@ function LevelWorkspace({
               limitEditable={false}
               showSpeed={false}
             />
-            <DirectControl simulation={simulation} />
           </div>
           <section className="sandbox-program" aria-labelledby="program-heading">
             <h2 id="program-heading">{t('sandbox.programHeading')}</h2>
@@ -228,7 +244,6 @@ function LevelWorkspace({
             heading={t('level.worldHeading', { world: testCase.name })}
           />
           <DebuggerPanel simulation={simulation} program={program} limitEditable={false} />
-          <DirectControl simulation={simulation} />
         </>
       )}
       {guide}

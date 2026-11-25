@@ -1,0 +1,104 @@
+{
+  "terms": [
+    {
+      "id": "aktion",
+      "term": "Aktion",
+      "text": "Etwas, das der Panda tut: vorwärts gehen, sich nach links oder rechts drehen, eine Blüte aufheben oder eine Blüte ablegen."
+    },
+    {
+      "id": "blickrichtung",
+      "term": "Blickrichtung",
+      "text": "Die Richtung, in die der Panda schaut. „Links“ und „rechts“ meinen immer links und rechts vom Panda aus gesehen."
+    },
+    {
+      "id": "bonsai",
+      "term": "Bonsai",
+      "text": "Ein kleiner Baum im Kübel. Läuft der Panda dagegen, schiebt er ihn ein Feld weiter, wenn dahinter Platz ist. Felsen lassen sich nicht schieben."
+    },
+    {
+      "id": "rand",
+      "term": "Rand (Torus)",
+      "text": "Der Garten hat keine Mauer. Wer rechts hinausgeht, kommt links wieder herein. Wer oben hinausgeht, kommt unten wieder herein. Eine solche Welt heißt Torus."
+    },
+    {
+      "id": "automat",
+      "term": "Automat",
+      "text": "Ein Programm aus Zuständen und Regeln. Der Panda führt es Schritt für Schritt allein aus. Genauer heißt es Mealy-Automat, nach dem Forscher George H. Mealy."
+    },
+    {
+      "id": "zustand",
+      "term": "Zustand",
+      "text": "Ein Zustand ist so etwas wie die Aufgabe, an der der Panda gerade arbeitet, zum Beispiel „suchen“ oder „zurückgehen“. In jedem Zustand gelten eigene Regeln. Das Programm beginnt im Startzustand."
+    },
+    {
+      "id": "regel",
+      "term": "Regel (Übergang)",
+      "text": "Eine Regel sagt: Wenn die Sensoren das melden, dann führe diese Aktionen aus und wechsle in diesen Zustand. Fachleute sagen auch Übergang oder Transition."
+    },
+    {
+      "id": "stopp",
+      "term": "Stopp-Zustand",
+      "text": "Erreicht das Programm den Stopp-Zustand, hält der Panda an. Nur so endet ein Lauf normal."
+    },
+    {
+      "id": "aktionsfolge",
+      "term": "Aktionsfolge",
+      "text": "Eine Regel kann mehrere Aktionen nacheinander ausführen. Alle zusammen zählen als ein einziger Schritt."
+    },
+    {
+      "id": "sensor",
+      "term": "Sensor",
+      "text": "Ein Sensor beantwortet eine Ja-Nein-Frage, zum Beispiel „Steht vorne ein Felsen?“. Jeder Zustand wählt selbst, welche Sensoren er benutzt."
+    },
+    {
+      "id": "bedingung",
+      "term": "Bedingung",
+      "text": "Die Bedingung einer Regel legt fest, bei welchen Sensorwerten die Regel passt: ja, nein oder egal. In jeder Lage muss genau eine Regel passen."
+    },
+    {
+      "id": "schleife",
+      "term": "Schleife",
+      "text": "Führt eine Regel in denselben Zustand zurück, wiederholt er sich. So läuft der Panda zum Beispiel weiter, bis ein Sensor etwas meldet."
+    },
+    {
+      "id": "testwelt",
+      "term": "Testwelt",
+      "text": "Ein Level hat oft mehrere Testwelten. Dein Programm muss in allen Pflichtwelten funktionieren. Deshalb hilft es nicht, Schritte abzuzählen."
+    },
+    {
+      "id": "schrittlimit",
+      "term": "Schrittlimit",
+      "text": "Jede Testwelt erlaubt nur eine bestimmte Zahl von Schritten. Hält der Panda bis dahin nicht an, ist der Test nicht bestanden. So bleibt kein Programm ewig hängen."
+    },
+    {
+      "id": "egal",
+      "term": "„egal“",
+      "text": "Steht bei einem Sensor „egal“, passt die Regel, ganz gleich, was dieser Sensor meldet."
+    },
+    {
+      "id": "debugger",
+      "term": "Debugger",
+      "text": "Mit dem Debugger gehst du dein Programm Schritt für Schritt durch. Du siehst, welche Regel gerade passt. So findest du Fehler, die auf Englisch „Bugs“ heißen."
+    },
+    {
+      "id": "zustandswechsel",
+      "term": "Zustandswechsel",
+      "text": "Eine Regel kann in einen anderen Zustand führen. Ab dann gelten dessen Regeln. So erledigt der Panda mehrere Aufgaben nacheinander."
+    },
+    {
+      "id": "merkzeichen",
+      "term": "Merkzeichen",
+      "text": "Eine abgelegte Blüte kann eine Stelle markieren. Später erkennt der Panda die Stelle mit dem Sensor „Auf Blüte“ wieder."
+    },
+    {
+      "id": "zaehlen",
+      "term": "Zählen mit Zuständen",
+      "text": "Sensoren können nicht zählen. Aber für jede Zahl kann es einen eigenen Zustand geben: „noch keine“, „eine“, „zwei“. So merkt sich der Panda, wie weit er schon ist."
+    },
+    {
+      "id": "rechte-hand",
+      "term": "Rechte-Hand-Regel",
+      "text": "Lass in einem Labyrinth immer die rechte Hand an der Wand. Dann kommst du ans Ziel, wenn das Labyrinth keine Rundwege hat."
+    }
+  ]
+}

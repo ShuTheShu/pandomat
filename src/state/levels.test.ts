@@ -227,16 +227,8 @@ describe('onboarding (PD-009)', () => {
       states: [{ id: 's1', name: 'a', selectedSensors: [] }],
       transitions: [],
     }
-    expect(completedSteps({ practiceActions: 0, automaton: empty, stepsExecuted: 0 })).toEqual({
-      direct: false,
-      rule: false,
-      run: false,
-    })
-    expect(completedSteps({ practiceActions: 1, automaton: walker, stepsExecuted: 2 })).toEqual({
-      direct: true,
-      rule: true,
-      run: true,
-    })
+    expect(completedSteps({ automaton: empty, stepsExecuted: 0 })).toEqual({ rule: false, run: false })
+    expect(completedSteps({ automaton: walker, stepsExecuted: 2 })).toEqual({ rule: true, run: true })
   })
 
   it('is active until finished; "seen" is stored locally and it can be restarted', () => {
@@ -361,5 +353,84 @@ describe('reduce motion switch (PD-010)', () => {
     createMotionStore().getState().setReduceMotion(true)
     expect(localStorage.getItem(`panda-garden:${REDUCE_MOTION_FLAG}`)).toBe('true')
     expect(createMotionStore().getState().reduceMotion).toBe(true)
+  })
+})
+
+describe('direct-control levels (ADR-035)', () => {
+  const L10 = 'L10-erste-schritte'
+  const L14 = 'L14-ueber-den-rand'
+
+  it('"Fertig" checks the goals on the steered world and completes the level', () => {
+    const { library, progress } = setup()
+    const session = createLevelSession(L10, library, progress)
+    const sim = () => session.simulation.getState()
+    const level = findLevel(library.getState(), L10)?.level
+    if (level === undefined) throw new Error('missing level')
+    const automaton = session.program.getState().history.present.automaton
+    session.session.getState().finishDirect()
+    expect(
+      currentWorldResult(session.session.getState().worldResults, 'main', automaton, level),
+    ).toMatchObject({
+      outcome: 'fail',
+      steps: 0,
+      failedCriteria: [{ type: 'noBlossomsRemaining' }],
+    })
+    expect(statusOf(progress.getState(), L10, 1)).toBe('inProgress')
+    for (const action of ['move', 'move', 'move', 'pickBlossom'] as const) sim().directAction(action)
+    expect(level.testCases[0]?.world.blossoms).toHaveLength(1)
+    session.session.getState().finishDirect()
+    expect(
+      currentWorldResult(session.session.getState().worldResults, 'main', automaton, level)?.outcome,
+    ).toBe('pass')
+    expect(statusOf(progress.getState(), L10, 1)).toBe('completed')
+  })
+
+  it('"Schritt zurück" takes back actions; the step limit stops further actions', () => {
+    const { library, progress } = setup()
+    const session = createLevelSession(L14, library, progress)
+    const sim = () => session.simulation.getState()
+    sim().directAction('turnLeft')
+    sim().directAction('turnLeft')
+    expect(sim().practice?.panda.direction).toBe('west')
+    sim().undoDirectAction()
+    expect(sim().practice?.panda.direction).toBe('north')
+    sim().undoDirectAction()
+    expect(sim().practice).toBeUndefined()
+    expect(sim().practiceActions).toBe(0)
+    for (let i = 0; i < 6; i++) sim().directAction('turnLeft')
+    expect(sim().practiceActions).toBe(4)
+    expect(sim().practiceHistory).toHaveLength(4)
+    sim().reset()
+    expect(sim().practiceActions).toBe(0)
+    expect(sim().practiceHistory).toEqual([])
+  })
+
+  it('a rejected action changes nothing and is not counted', () => {
+    const { library, progress } = setup()
+    const session = createLevelSession('L11-blueten-pflanzen', library, progress)
+    const sim = () => session.simulation.getState()
+    sim().directAction('pickBlossom')
+    expect(sim().practiceError?.code).toBe('NO_BLOSSOM_HERE')
+    expect(sim().practiceActions).toBe(0)
+  })
+})
+
+describe('reference solutions of direct-control levels (ADR-035)', () => {
+  it('turns a steered sequence into a program without sensors that solves the level', async () => {
+    const { actionSequenceAutomaton } = await import('./level-session')
+    const { checkLevel } = await import('../simulation/level-checker')
+    const level = BUILTIN_LEVELS.find((l) => l.id === 'L12-um-die-ecke')
+    if (level === undefined) throw new Error('missing level')
+    const steps = ['move', 'turnRight', 'move', 'move', 'turnLeft', 'move', 'move', 'pickBlossom'] as const
+    const result = checkLevel(level, actionSequenceAutomaton(steps))
+    expect(result.ok && result.check.completed).toBe(true)
+    const long = actionSequenceAutomaton(Array.from({ length: 45 }, () => 'turnLeft' as const))
+    expect(long.states).toHaveLength(3)
+    expect(long.transitions.map((t) => [t.actions.length, t.to])).toEqual([
+      [20, 'S2'],
+      [20, 'S3'],
+      [5, 'STOP'],
+    ])
+    expect(actionSequenceAutomaton([]).transitions[0]?.actions).toEqual([])
   })
 })

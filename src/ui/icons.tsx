@@ -32,6 +32,11 @@ export type IconName =
   | 'hint'
   | 'check'
   | 'cross'
+  | 'pick'
+  | 'place'
+  | 'flag'
+  | 'puzzle'
+  | 'book'
 
 const PATHS: Readonly<Record<IconName, ReactNode>> = {
   erase: <path d="M4 15l8-8 7 7-6 6H8zM9 20h11M7.5 11.5l7 7" />,
@@ -66,6 +71,11 @@ const PATHS: Readonly<Record<IconName, ReactNode>> = {
   hint: <path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z" />,
   check: <path d="M4 12.5l5 5L20 6.5" />,
   cross: <path d="M6 6l12 12M18 6L6 18" />,
+  pick: <path d="M12 13V3M8 7l4-4 4 4M12 15.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM7 18h2.5M14.5 18H17" />,
+  place: <path d="M12 3v10M8 9l4 4 4-4M12 15.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM7 18h2.5M14.5 18H17" />,
+  flag: <path d="M5 21V4M5 4h11l-2 4 2 4H5" />,
+  puzzle: <path d="M4 8h4a2 2 0 114 0h4v4a2 2 0 110 4v4h-4a2 2 0 10-4 0H4v-4a2 2 0 100-4z" />,
+  book: <path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 21V5M8 7h7M8 11h7" />,
 }
 
 export function Icon({ name }: { readonly name: IconName }) {

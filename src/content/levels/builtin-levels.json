@@ -5,194 +5,15 @@
     {
       "format": "panda-garden-level",
       "schemaVersion": 1,
-      "id": "L01-vor-dem-felsen",
+      "id": "L10-erste-schritte",
       "revision": 1,
       "metadata": {
-        "title": "Vor dem Felsen anhalten",
-        "description": "In gerader Linie vor dir steht ein Felsen. Wie weit er entfernt ist, ist in jeder Testwelt anders. Gehe so lange vorwärts, bis der Felsen direkt vor dir steht, und halte dann an. Dein Programm muss in allen Testwelten funktionieren – zähle also keine Schritte ab, sondern nutze den Sensor „Felsen vorne“.",
-        "difficulty": 1,
-        "author": "Panda Garden – Seed (noch in TS zu validieren)",
-        "tags": ["grundlagen"]
-      },
-      "testCases": [
-        {
-          "id": "main",
-          "name": "Hauptwelt",
-          "role": "main",
-          "required": true,
-          "visibility": "visible",
-          "world": {
-            "width": 5,
-            "height": 3,
-            "topology": "torus",
-            "panda": {
-              "x": 1,
-              "y": 1,
-              "direction": "east"
-            },
-            "rocks": [
-              {
-                "x": 3,
-                "y": 1
-              }
-            ],
-            "bonsais": [],
-            "blossoms": []
-          },
-          "successCriteria": {
-            "all": [
-              {
-                "type": "haltedNormally"
-              },
-              {
-                "type": "pandaAt",
-                "x": 2,
-                "y": 1
-              }
-            ]
-          },
-          "maxSteps": 80
-        },
-        {
-          "id": "variant-1",
-          "name": "Testwelt 2",
-          "role": "additional",
-          "required": true,
-          "visibility": "visible",
-          "world": {
-            "width": 5,
-            "height": 3,
-            "topology": "torus",
-            "panda": {
-              "x": 1,
-              "y": 1,
-              "direction": "east"
-            },
-            "rocks": [
-              {
-                "x": 4,
-                "y": 1
-              }
-            ],
-            "bonsais": [],
-            "blossoms": []
-          },
-          "successCriteria": {
-            "all": [
-              {
-                "type": "haltedNormally"
-              },
-              {
-                "type": "pandaAt",
-                "x": 3,
-                "y": 1
-              }
-            ]
-          },
-          "maxSteps": 80
-        }
-      ],
-      "hints": []
-    },
-    {
-      "format": "panda-garden-level",
-      "schemaVersion": 1,
-      "id": "L02-eine-bluete",
-      "revision": 1,
-      "metadata": {
-        "title": "Eine Blüte aufnehmen",
-        "description": "In gerader Linie vor dir liegt eine Blüte, in jeder Testwelt unterschiedlich weit entfernt. Gehe zu ihr, hebe sie auf und halte an. Der Sensor „Auf Blüte“ sagt dir, ob du auf einer Blüte stehst.",
-        "difficulty": 1,
-        "author": "Panda Garden – Seed (noch in TS zu validieren)",
-        "tags": ["grundlagen"]
-      },
-      "testCases": [
-        {
-          "id": "main",
-          "name": "Hauptwelt",
-          "role": "main",
-          "required": true,
-          "visibility": "visible",
-          "world": {
-            "width": 5,
-            "height": 3,
-            "topology": "torus",
-            "panda": {
-              "x": 1,
-              "y": 1,
-              "direction": "east"
-            },
-            "rocks": [],
-            "bonsais": [],
-            "blossoms": [
-              {
-                "x": 2,
-                "y": 1
-              }
-            ]
-          },
-          "successCriteria": {
-            "all": [
-              {
-                "type": "haltedNormally"
-              },
-              {
-                "type": "noBlossomsRemaining"
-              }
-            ]
-          },
-          "maxSteps": 80
-        },
-        {
-          "id": "variant-1",
-          "name": "Testwelt 2",
-          "role": "additional",
-          "required": true,
-          "visibility": "visible",
-          "world": {
-            "width": 5,
-            "height": 3,
-            "topology": "torus",
-            "panda": {
-              "x": 1,
-              "y": 1,
-              "direction": "east"
-            },
-            "rocks": [],
-            "bonsais": [],
-            "blossoms": [
-              {
-                "x": 3,
-                "y": 1
-              }
-            ]
-          },
-          "successCriteria": {
-            "all": [
-              {
-                "type": "haltedNormally"
-              },
-              {
-                "type": "noBlossomsRemaining"
-              }
-            ]
-          },
-          "maxSteps": 80
-        }
-      ],
-      "hints": []
-    },
-    {
-      "format": "panda-garden-level",
-      "schemaVersion": 1,
-      "id": "L03-zwei-blueten",
-      "revision": 1,
-      "metadata": {
-        "title": "Mehrere Blüten",
-        "description": "In gerader Linie vor dir liegen zwei Blüten, dahinter steht ein Felsen. Sammle unterwegs alle Blüten ein und halte vor dem Felsen an. Die Abstände sind in jeder Testwelt anders.",
-        "difficulty": 3,
-        "author": "Panda Garden – Seed (noch in TS zu validieren)",
-        "tags": ["grundlagen"]
+        "title": "Erste Schritte",
+        "description": "In diesem Level steuerst du den Panda selbst. Jeder Knopf unter der Welt ist eine Aktion. In gerader Linie vor dir liegt eine Blüte. Gehe mit „Vorwärts“ bis auf die Blüte und hebe sie mit „Blüte aufheben“ auf. Drücke dann „Fertig“.",
+        "difficulty": 0,
+        "story": "Hallo, ich bin der Panda! Siehst du die Blüte da vorne? Die hätte ich gern.",
+        "author": "Panda Garden",
+        "tags": ["direkt"]
       },
       "testCases": [
         {
@@ -210,18 +31,9 @@
               "y": 1,
               "direction": "east"
             },
-            "rocks": [
-              {
-                "x": 5,
-                "y": 1
-              }
-            ],
+            "rocks": [],
             "bonsais": [],
             "blossoms": [
-              {
-                "x": 1,
-                "y": 1
-              },
               {
                 "x": 3,
                 "y": 1
@@ -238,12 +50,33 @@
               }
             ]
           },
-          "maxSteps": 100
-        },
+          "maxSteps": 20
+        }
+      ],
+      "hints": [
+        "Die Blüte liegt drei Felder vor dir.",
+        "Drücke dreimal „Vorwärts“, dann „Blüte aufheben“ und zum Schluss „Fertig“."
+      ],
+      "mode": "direct"
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L11-blueten-pflanzen",
+      "revision": 1,
+      "metadata": {
+        "title": "Blüten pflanzen",
+        "description": "Hinter dir und zwei Felder vor dir steht je ein Felsen. Dazwischen liegen drei leere Felder, auf dem ersten stehst du. Lege auf jedes dieser drei Felder eine Blüte. Blüten hast du immer genug. Drücke danach „Fertig“.",
+        "difficulty": 0,
+        "story": "Zwischen den beiden Felsen ist es so leer. Lass uns Blüten pflanzen!",
+        "author": "Panda Garden",
+        "tags": ["direkt"]
+      },
+      "testCases": [
         {
-          "id": "variant-1",
-          "name": "Testwelt 2",
-          "role": "additional",
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
           "required": true,
           "visibility": "visible",
           "world": {
@@ -257,18 +90,208 @@
             },
             "rocks": [
               {
-                "x": 5,
+                "x": 0,
+                "y": 1
+              },
+              {
+                "x": 4,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "blossomAt",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 2,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 3,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 20
+        }
+      ],
+      "hints": [
+        "Mit „Blüte ablegen“ legst du eine Blüte auf das Feld, auf dem du stehst.",
+        "Ablegen, vorwärts, ablegen, vorwärts, ablegen – und dann „Fertig“."
+      ],
+      "mode": "direct"
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L12-um-die-ecke",
+      "revision": 1,
+      "metadata": {
+        "title": "Um die Ecke",
+        "description": "Die Blüte liegt nicht in gerader Linie vor dir. Außerdem versperrt ein Felsen den Weg geradeaus. Mit „Links drehen“ und „Rechts drehen“ änderst du deine Blickrichtung. Finde einen Weg zur Blüte, hebe sie auf und drücke „Fertig“.",
+        "difficulty": 0,
+        "story": "Oh, ein Felsen! Da komme ich nicht durch.",
+        "author": "Panda Garden",
+        "tags": ["direkt"]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 6,
+            "height": 4,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 2,
                 "y": 1
               }
             ],
             "bonsais": [],
             "blossoms": [
               {
-                "x": 2,
-                "y": 1
+                "x": 3,
+                "y": 3
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
               },
               {
+                "type": "noBlossomsRemaining"
+              }
+            ]
+          },
+          "maxSteps": 30
+        }
+      ],
+      "hints": [
+        "Links und rechts gelten immer aus der Sicht des Pandas.",
+        "Gehe ein Feld vorwärts und drehe dich nach rechts. Gehe zwei Felder und drehe dich nach links. Jetzt ist die Blüte nah."
+      ],
+      "mode": "direct"
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L13-bonsai-schubsen",
+      "revision": 1,
+      "metadata": {
+        "title": "Bonsai schubsen",
+        "description": "In gerader Linie vor dir steht ein Bonsai im Kübel, dahinter ein Felsen. Läufst du gegen den Bonsai, schiebst du ihn ein Feld weiter. Felsen kannst du nicht schieben. Schiebe den Bonsai, bis er direkt vor dem Felsen steht. Drücke dann „Fertig“.",
+        "difficulty": 0,
+        "story": "Der Bonsai im Kübel steht mitten im Weg. Ich schiebe ihn einfach nach vorne!",
+        "author": "Panda Garden",
+        "tags": ["direkt", "bonsai"]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 7,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 5,
+                "y": 1
+              }
+            ],
+            "bonsais": [
+              {
+                "x": 2,
+                "y": 1
+              }
+            ],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "bonsaiAt",
                 "x": 4,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 20
+        }
+      ],
+      "hints": [
+        "Gehe einfach mit „Vorwärts“ gegen den Bonsai.",
+        "Steht der Bonsai direkt vor dem Felsen, lässt er sich nicht mehr schieben. Dann bist du fertig."
+      ],
+      "mode": "direct"
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L14-ueber-den-rand",
+      "revision": 1,
+      "metadata": {
+        "title": "Über den Rand",
+        "description": "Hinter dir liegt eine Blüte. Der Garten hat keine Mauer: Wer rechts hinausgeht, kommt links wieder herein. Du hast nur vier Aktionen. Hole die Blüte und drücke „Fertig“.",
+        "difficulty": 0,
+        "story": "Hinter mir liegt eine Blüte. Aber ich habe es eilig!",
+        "author": "Panda Garden",
+        "tags": ["direkt", "torus"]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 6,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 3,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 0,
                 "y": 1
               }
             ]
@@ -283,10 +306,14 @@
               }
             ]
           },
-          "maxSteps": 100
+          "maxSteps": 4
         }
       ],
-      "hints": []
+      "hints": [
+        "Umdrehen kostet zwei Aktionen. Das sind zu viele.",
+        "Gehe dreimal vorwärts über den Rand und hebe die Blüte auf."
+      ],
+      "mode": "direct"
     },
     {
       "format": "panda-garden-level",
@@ -297,7 +324,8 @@
         "title": "Blüte ablegen",
         "description": "Du stehst auf einem leeren Feld, in jeder Testwelt mit einer anderen Blickrichtung. Lege genau auf deinem Startfeld eine Blüte ab und halte an. Blüten hast du immer dabei – du musst vorher keine aufheben.",
         "difficulty": 1,
-        "author": "Panda Garden – Seed (noch in TS zu validieren)",
+        "story": "Ich möchte eine Blüte genau hier, wo ich stehe.",
+        "author": "Panda Garden",
         "tags": ["grundlagen"]
       },
       "testCases": [
@@ -368,7 +396,10 @@
           "maxSteps": 80
         }
       ],
-      "hints": []
+      "hints": [
+        "Du brauchst keinen Sensor. Eine einzige Regel genügt.",
+        "Die Regel führt „Blüte ablegen“ aus. Als Folgezustand wählst du „Stopp“."
+      ]
     },
     {
       "format": "panda-garden-level",
@@ -379,7 +410,8 @@
         "title": "Bonsai schieben",
         "description": "Direkt vor dir steht ein Bonsai im Kübel. Schiebe ihn genau ein Feld weiter, indem du einmal vorwärts gehst, und halte dann an.",
         "difficulty": 2,
-        "author": "Panda Garden – Seed (noch in TS zu validieren)",
+        "story": "Der Bonsai braucht mehr Sonne. Ein Feld weiter steht er besser.",
+        "author": "Panda Garden",
         "tags": ["grundlagen"]
       },
       "testCases": [
@@ -460,7 +492,387 @@
           "maxSteps": 80
         }
       ],
-      "hints": []
+      "hints": [
+        "Gehst du gegen den Bonsai, schiebst du ihn ein Feld weiter.",
+        "Eine Regel ohne Sensor: „Vorwärts“, dann Stopp."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L15-drei-schritte",
+      "revision": 1,
+      "metadata": {
+        "title": "Drei Schritte",
+        "description": "Gehe genau drei Felder geradeaus und halte dann an. Die drei Felder vor dir sind frei. Eine Regel darf mehrere Aktionen nacheinander ausführen. In den Testwelten schaust du in verschiedene Richtungen.",
+        "difficulty": 1,
+        "story": "Drei Schritte, dann eine Pause. So mag ich das.",
+        "author": "Panda Garden",
+        "tags": ["aktionsfolge"]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 7,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [],
+            "bonsais": [],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 4,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 20
+        },
+        {
+          "id": "variant-1",
+          "name": "Testwelt 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 5,
+            "height": 5,
+            "topology": "torus",
+            "panda": {
+              "x": 2,
+              "y": 4,
+              "direction": "north"
+            },
+            "rocks": [],
+            "bonsais": [],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 2,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 20
+        }
+      ],
+      "hints": [
+        "Du brauchst keinen Sensor.",
+        "Lege eine Regel an und füge dreimal die Aktion „Vorwärts“ hinzu. Der Folgezustand ist „Stopp“."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L16-kehrtwende",
+      "revision": 1,
+      "metadata": {
+        "title": "Kehrtwende",
+        "description": "Direkt vor dir steht ein Felsen. Zwei Felder hinter dir liegt eine Blüte. Drehe dich um, gehe zur Blüte, hebe sie auf und halte an. Eine Regel mit mehreren Aktionen schafft das in einem einzigen Schritt.",
+        "difficulty": 1,
+        "story": "Huch, ich bin an der Blüte vorbeigelaufen!",
+        "author": "Panda Garden",
+        "tags": ["aktionsfolge"]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 6,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 3,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 4,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 1,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              }
+            ]
+          },
+          "maxSteps": 20
+        },
+        {
+          "id": "variant-1",
+          "name": "Testwelt 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 5,
+            "height": 5,
+            "topology": "torus",
+            "panda": {
+              "x": 2,
+              "y": 2,
+              "direction": "south"
+            },
+            "rocks": [
+              {
+                "x": 2,
+                "y": 3
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 2,
+                "y": 0
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              }
+            ]
+          },
+          "maxSteps": 20
+        }
+      ],
+      "hints": [
+        "Zweimal „Links drehen“ ist eine halbe Drehung.",
+        "Die Regel: Links drehen, Links drehen, Vorwärts, Vorwärts, Blüte aufheben. Der Folgezustand ist „Stopp“."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L01-vor-dem-felsen",
+      "revision": 1,
+      "metadata": {
+        "title": "Vor dem Felsen anhalten",
+        "description": "In gerader Linie vor dir steht ein Felsen. Wie weit er entfernt ist, ist in jeder Testwelt anders. Gehe so lange vorwärts, bis der Felsen direkt vor dir steht, und halte dann an. Dein Programm muss in allen Testwelten funktionieren – zähle also keine Schritte ab, sondern nutze den Sensor „Felsen vorne“.",
+        "difficulty": 1,
+        "story": "Felsen sind hart. Da will ich nicht dagegenlaufen!",
+        "author": "Panda Garden",
+        "tags": ["grundlagen"]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 5,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 3,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 2,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 80
+        },
+        {
+          "id": "variant-1",
+          "name": "Testwelt 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 5,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 4,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 3,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 80
+        }
+      ],
+      "hints": [
+        "Der Sensor „Felsen vorne“ sagt dir, ob direkt vor dir ein Felsen steht.",
+        "Du brauchst zwei Regeln. Kein Felsen vorne: Vorwärts und im selben Zustand bleiben.",
+        "Felsen vorne: keine Aktion, Folgezustand „Stopp“."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L02-eine-bluete",
+      "revision": 1,
+      "metadata": {
+        "title": "Eine Blüte aufnehmen",
+        "description": "In gerader Linie vor dir liegt eine Blüte, in jeder Testwelt unterschiedlich weit entfernt. Gehe zu ihr, hebe sie auf und halte an. Der Sensor „Auf Blüte“ sagt dir, ob du auf einer Blüte stehst.",
+        "difficulty": 1,
+        "story": "Mmh, wie die duftet!",
+        "author": "Panda Garden",
+        "tags": ["grundlagen"]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 5,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 2,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              }
+            ]
+          },
+          "maxSteps": 80
+        },
+        {
+          "id": "variant-1",
+          "name": "Testwelt 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 5,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 3,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              }
+            ]
+          },
+          "maxSteps": 80
+        }
+      ],
+      "hints": [
+        "Der Sensor „Auf Blüte“ sagt dir, ob du gerade auf einer Blüte stehst.",
+        "Nicht auf Blüte: Vorwärts. Auf Blüte: Blüte aufheben und Stopp."
+      ]
     },
     {
       "format": "panda-garden-level",
@@ -470,8 +882,9 @@
       "metadata": {
         "title": "Eine Blüte vor dem Felsen",
         "description": "In gerader Linie vor dir steht ein Felsen. Gehe bis direkt vor den Felsen und lege dort eine Blüte ab.",
-        "difficulty": 2,
-        "author": "Panda Garden – Seed (noch in TS zu validieren)",
+        "difficulty": 1,
+        "story": "An den grauen Felsen fehlt etwas Farbe.",
+        "author": "Panda Garden",
         "tags": ["grundlagen"]
       },
       "testCases": [
@@ -552,7 +965,993 @@
           "maxSteps": 80
         }
       ],
-      "hints": []
+      "hints": [
+        "Fast wie „Vor dem Felsen anhalten“ – nur machst du am Ende noch etwas.",
+        "Felsen vorne: Blüte ablegen und Stopp. Sonst: Vorwärts."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L17-bluetenreihe",
+      "revision": 1,
+      "metadata": {
+        "title": "Blütenreihe",
+        "description": "In gerader Linie vor dir steht ein Felsen. Wie weit er entfernt ist, ist in jeder Testwelt anders. Lege auf dein Startfeld und auf jedes Feld bis zum Felsen eine Blüte. Auch das Feld direkt vor dem Felsen bekommt eine.",
+        "difficulty": 2,
+        "story": "Ein Blütenweg bis zum Felsen – das wäre schön!",
+        "author": "Panda Garden",
+        "tags": ["sensoren", "aktionsfolge"]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 7,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 4,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "blossomAt",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 2,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 3,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 40
+        },
+        {
+          "id": "variant-1",
+          "name": "Testwelt 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 8,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 7,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "blossomAt",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 2,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 3,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 4,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 5,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 6,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 40
+        }
+      ],
+      "hints": [
+        "Eine Regel darf zwei Aktionen haben: erst ablegen, dann vorwärts.",
+        "Kein Felsen vorne: Blüte ablegen und Vorwärts. Felsen vorne: Blüte ablegen und Stopp."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L03-zwei-blueten",
+      "revision": 1,
+      "metadata": {
+        "title": "Mehrere Blüten",
+        "description": "In gerader Linie vor dir liegen zwei Blüten, dahinter steht ein Felsen. Sammle unterwegs alle Blüten ein und halte vor dem Felsen an. Die Abstände sind in jeder Testwelt anders.",
+        "difficulty": 2,
+        "story": "Zwei Blüten auf einmal? Ich nehme beide!",
+        "author": "Panda Garden",
+        "tags": ["grundlagen"]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 6,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 5,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 1,
+                "y": 1
+              },
+              {
+                "x": 3,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              }
+            ]
+          },
+          "maxSteps": 100
+        },
+        {
+          "id": "variant-1",
+          "name": "Testwelt 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 6,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 5,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 2,
+                "y": 1
+              },
+              {
+                "x": 4,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              }
+            ]
+          },
+          "maxSteps": 100
+        }
+      ],
+      "hints": [
+        "Hier brauchst du zwei Sensoren: „Auf Blüte“ und „Felsen vorne“.",
+        "Auf Blüte: aufheben und im Zustand bleiben. Der Felsen ist dabei egal.",
+        "Keine Blüte und kein Felsen: Vorwärts. Keine Blüte, aber Felsen vorne: Stopp."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L18-luecken-fuellen",
+      "revision": 1,
+      "metadata": {
+        "title": "Lücken füllen",
+        "description": "In gerader Linie vor dir liegt eine Blütenreihe mit Lücken, am Ende steht ein Felsen. Fülle die Lücken, bis vom Startfeld bis zum Felsen auf jedem Feld eine Blüte liegt. Wo schon eine Blüte liegt, kannst du keine zweite ablegen.",
+        "difficulty": 2,
+        "story": "Jemand hat schon angefangen zu pflanzen. Aber da fehlen ja welche!",
+        "author": "Panda Garden",
+        "tags": ["sensoren", "knobel"]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 8,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 7,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 1,
+                "y": 1
+              },
+              {
+                "x": 2,
+                "y": 1
+              },
+              {
+                "x": 5,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "blossomAt",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 2,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 3,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 4,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 5,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 6,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 60
+        },
+        {
+          "id": "variant-1",
+          "name": "Testwelt 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 7,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 6,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 2,
+                "y": 1
+              },
+              {
+                "x": 3,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "blossomAt",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 2,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 3,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 4,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 5,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 60
+        }
+      ],
+      "hints": [
+        "Du brauchst die Sensoren „Auf Blüte“ und „Felsen vorne“. Das ergibt vier Fälle.",
+        "Liegt schon eine Blüte da, gehst du einfach weiter.",
+        "Denk an das letzte Feld vor dem Felsen: Auch dort fehlt vielleicht eine Blüte."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L19-bis-zur-bluete-schieben",
+      "revision": 1,
+      "metadata": {
+        "title": "Bis zur Blüte schieben",
+        "description": "Direkt vor dir steht ein Bonsai. Weiter vorne in gerader Linie liegt eine Blüte. Schiebe den Bonsai vor dir her, bis du selbst auf der Blüte stehst, und halte dort an. Schiebst du den Bonsai über die Blüte, bleibt sie einfach liegen. Die Abstände sind in jeder Testwelt anders.",
+        "difficulty": 1,
+        "story": "Mein Bonsai soll hinter der Blüte stehen.",
+        "author": "Panda Garden",
+        "tags": ["bonsai"]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 7,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [],
+            "bonsais": [
+              {
+                "x": 1,
+                "y": 1
+              }
+            ],
+            "blossoms": [
+              {
+                "x": 4,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 4,
+                "y": 1
+              },
+              {
+                "type": "bonsaiAt",
+                "x": 5,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 30
+        },
+        {
+          "id": "variant-1",
+          "name": "Testwelt 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 8,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [],
+            "bonsais": [
+              {
+                "x": 2,
+                "y": 1
+              }
+            ],
+            "blossoms": [
+              {
+                "x": 3,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 3,
+                "y": 1
+              },
+              {
+                "type": "bonsaiAt",
+                "x": 4,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 30
+        }
+      ],
+      "hints": [
+        "Der Sensor „Auf Blüte“ prüft dein eigenes Feld, nicht das Feld des Bonsais.",
+        "Nicht auf Blüte: Vorwärts. Auf Blüte: Stopp."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L20-versteckte-bluete",
+      "revision": 1,
+      "metadata": {
+        "title": "Die versteckte Blüte",
+        "description": "In gerader Linie vor dir steht ein Bonsai. Unter ihm liegt eine Blüte versteckt. Gehe zum Bonsai und schiebe ihn ein Feld weiter. Dann stehst du auf der Blüte. Hebe sie auf und halte an. Der Bonsai steht in jeder Testwelt woanders.",
+        "difficulty": 1,
+        "story": "Ich glaube, unter dem Bonsai liegt eine Blüte versteckt.",
+        "author": "Panda Garden",
+        "tags": ["bonsai"]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 7,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [],
+            "bonsais": [
+              {
+                "x": 3,
+                "y": 1
+              }
+            ],
+            "blossoms": [
+              {
+                "x": 3,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              },
+              {
+                "type": "bonsaiAt",
+                "x": 4,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 30
+        },
+        {
+          "id": "variant-1",
+          "name": "Testwelt 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 8,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [],
+            "bonsais": [
+              {
+                "x": 5,
+                "y": 1
+              }
+            ],
+            "blossoms": [
+              {
+                "x": 5,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              },
+              {
+                "type": "bonsaiAt",
+                "x": 6,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 30
+        }
+      ],
+      "hints": [
+        "Der Sensor „Bonsai vorne“ meldet, wenn der Bonsai direkt vor dir steht.",
+        "Bonsai vorne: Vorwärts (das schiebt ihn), Blüte aufheben, Stopp. Sonst: Vorwärts."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L08-bluete-zum-bonsai",
+      "revision": 1,
+      "metadata": {
+        "title": "Blüte zum Bonsai bringen",
+        "description": "In gerader Linie vor dir liegt eine Blüte. In derselben Richtung steht weiter hinten ein Bonsai. Hebe die Blüte auf und gehe weiter, bis der Bonsai direkt vor dir steht. Lege die Blüte dort ab und bleib stehen. Achtung: Der Garten hat keinen Rand. In einer Testwelt geht der Weg zum Bonsai über die Kante hinaus und auf der anderen Seite weiter.",
+        "difficulty": 3,
+        "story": "Ich bringe dem Bonsai eine Blüte als Geschenk.",
+        "author": "Panda Garden",
+        "tags": ["zustaende", "torus"]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 7,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [],
+            "bonsais": [
+              {
+                "x": 6,
+                "y": 1
+              }
+            ],
+            "blossoms": [
+              {
+                "x": 2,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "blossomAt",
+                "x": 5,
+                "y": 1
+              },
+              {
+                "type": "pandaAt",
+                "x": 5,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 80
+        },
+        {
+          "id": "variant-1",
+          "name": "Testwelt 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 7,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 3,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [],
+            "bonsais": [
+              {
+                "x": 2,
+                "y": 1
+              }
+            ],
+            "blossoms": [
+              {
+                "x": 6,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "blossomAt",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "type": "pandaAt",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 80
+        }
+      ],
+      "hints": [
+        "Ein Zustand sucht die Blüte, ein zweiter sucht den Bonsai.",
+        "Der Sensor „Bonsai vorne“ hilft dir beim Anhalten.",
+        "Der zweite Zustand beginnt, sobald du die Blüte aufgehoben hast."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L21-um-den-felsen",
+      "revision": 1,
+      "metadata": {
+        "title": "Um den Felsen herum",
+        "description": "In gerader Linie vor dir steht ein Felsen. Dahinter liegt in derselben Linie eine Blüte. Gehe außen um den Felsen herum und zurück in deine Linie. Gehe dann weiter, hebe die Blüte auf und halte an. Neben dem Felsen ist auf beiden Seiten Platz.",
+        "difficulty": 2,
+        "story": "Ein Felsen auf meinem Weg! Ich gehe einfach außen herum.",
+        "author": "Panda Garden",
+        "tags": ["sensoren", "aktionsfolge"]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 9,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 3,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 6,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              }
+            ]
+          },
+          "maxSteps": 60
+        },
+        {
+          "id": "variant-1",
+          "name": "Testwelt 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 10,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 5,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 8,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              }
+            ]
+          },
+          "maxSteps": 60
+        }
+      ],
+      "hints": [
+        "Eine Regel darf viele Aktionen haben – auch einen ganzen Umweg.",
+        "Der Umweg links herum: Links drehen, Vorwärts, Rechts drehen, Vorwärts, Vorwärts, Rechts drehen, Vorwärts, Links drehen.",
+        "Prüfe zuerst „Auf Blüte“. Ist der Felsen dabei egal, wähle für ihn „egal“."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L22-felsen-slalom",
+      "revision": 1,
+      "metadata": {
+        "title": "Felsen-Slalom",
+        "description": "Wie bei „Um den Felsen herum“, aber jetzt stehen mehrere Felsen in deiner Linie. Wie viele es sind, ist in jeder Testwelt anders. Gehe um jeden Felsen herum. Hebe am Ende die Blüte auf und halte an.",
+        "difficulty": 2,
+        "story": "Felsen, Felsen, noch mehr Felsen! Zum Glück kenne ich den Trick.",
+        "author": "Panda Garden",
+        "tags": ["sensoren", "knobel"]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 14,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 3,
+                "y": 1
+              },
+              {
+                "x": 7,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 11,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              }
+            ]
+          },
+          "maxSteps": 120
+        },
+        {
+          "id": "variant-1",
+          "name": "Testwelt 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 16,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 2,
+                "y": 1
+              },
+              {
+                "x": 6,
+                "y": 1
+              },
+              {
+                "x": 10,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 14,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              }
+            ]
+          },
+          "maxSteps": 120
+        }
+      ],
+      "hints": [
+        "Probiere dein Programm aus „Um den Felsen herum“. Funktioniert es auch hier?",
+        "Nach dem Umweg bleibst du im selben Zustand. So findest du auch den nächsten Felsen."
+      ]
     },
     {
       "format": "panda-garden-level",
@@ -561,9 +1960,10 @@
       "revision": 1,
       "metadata": {
         "title": "Durch die Lücke",
-        "description": "Links neben dir verläuft eine Felsenreihe mit genau einer Lücke. Gehe geradeaus an der Reihe entlang, bis links von dir die Lücke ist. Drehe dich dort nach links, gehe durch die Lücke und weiter geradeaus, bis direkt vor dir ein Felsen steht – dort hältst du an. Die Lücke liegt in den Testwelten an verschiedenen Stellen im Garten.",
+        "description": "Links neben dir verläuft eine Felsenreihe mit genau einer Lücke. Gehe geradeaus an der Reihe entlang, bis links von dir die Lücke ist. Drehe dich dort nach links und gehe durch die Lücke. Gehe weiter geradeaus, bis direkt vor dir ein Felsen steht. Dort hältst du an. Die Lücke liegt in den Testwelten an verschiedenen Stellen im Garten.",
         "difficulty": 3,
-        "author": "Panda Garden – Seed (noch in TS zu validieren)",
+        "story": "Hinter der Felsenmauer gibt es einen Durchgang. Aber wo?",
+        "author": "Panda Garden",
         "tags": ["zustaende", "torus"]
       },
       "testCases": [
@@ -686,122 +2086,8 @@
       ],
       "hints": [
         "Du brauchst zwei Zustände: einen für das Gehen an der Reihe entlang und einen nach der Lücke.",
-        "Der Garten hat keine Mauer: Wer oben hinausgeht, kommt unten wieder herein."
-      ]
-    },
-    {
-      "format": "panda-garden-level",
-      "schemaVersion": 1,
-      "id": "L08-bluete-zum-bonsai",
-      "revision": 1,
-      "metadata": {
-        "title": "Blüte zum Bonsai bringen",
-        "description": "In gerader Linie vor dir liegt eine Blüte, und in derselben Richtung steht weiter hinten ein Bonsai. Hebe die Blüte auf, gehe weiter, bis der Bonsai direkt vor dir steht, lege die Blüte dort ab und bleib stehen. Achtung: Der Garten hat keinen Rand – in einer Testwelt geht der Weg zum Bonsai über die Kante hinaus und auf der anderen Seite weiter.",
-        "difficulty": 3,
-        "author": "Panda Garden – Seed (noch in TS zu validieren)",
-        "tags": ["zustaende", "torus"]
-      },
-      "testCases": [
-        {
-          "id": "main",
-          "name": "Hauptwelt",
-          "role": "main",
-          "required": true,
-          "visibility": "visible",
-          "world": {
-            "width": 7,
-            "height": 3,
-            "topology": "torus",
-            "panda": {
-              "x": 0,
-              "y": 1,
-              "direction": "east"
-            },
-            "rocks": [],
-            "bonsais": [
-              {
-                "x": 6,
-                "y": 1
-              }
-            ],
-            "blossoms": [
-              {
-                "x": 2,
-                "y": 1
-              }
-            ]
-          },
-          "successCriteria": {
-            "all": [
-              {
-                "type": "haltedNormally"
-              },
-              {
-                "type": "blossomAt",
-                "x": 5,
-                "y": 1
-              },
-              {
-                "type": "pandaAt",
-                "x": 5,
-                "y": 1
-              }
-            ]
-          },
-          "maxSteps": 80
-        },
-        {
-          "id": "variant-1",
-          "name": "Testwelt 2",
-          "role": "additional",
-          "required": true,
-          "visibility": "visible",
-          "world": {
-            "width": 7,
-            "height": 3,
-            "topology": "torus",
-            "panda": {
-              "x": 3,
-              "y": 1,
-              "direction": "east"
-            },
-            "rocks": [],
-            "bonsais": [
-              {
-                "x": 2,
-                "y": 1
-              }
-            ],
-            "blossoms": [
-              {
-                "x": 6,
-                "y": 1
-              }
-            ]
-          },
-          "successCriteria": {
-            "all": [
-              {
-                "type": "haltedNormally"
-              },
-              {
-                "type": "blossomAt",
-                "x": 1,
-                "y": 1
-              },
-              {
-                "type": "pandaAt",
-                "x": 1,
-                "y": 1
-              }
-            ]
-          },
-          "maxSteps": 80
-        }
-      ],
-      "hints": [
-        "Ein Zustand sucht die Blüte, ein zweiter sucht den Bonsai.",
-        "Der Sensor „Bonsai vorne“ hilft dir beim Anhalten."
+        "Der Garten hat keine Mauer: Wer oben hinausgeht, kommt unten wieder herein.",
+        "Zustand „Entlang“: Felsen links bedeutet Vorwärts. Kein Felsen links bedeutet: links drehen, vorwärts und weiter im Zustand „Hindurch“."
       ]
     },
     {
@@ -811,9 +2097,10 @@
       "revision": 1,
       "metadata": {
         "title": "Spiegelbild",
-        "description": "Diesmal verläuft die Felsenreihe rechts neben dir, wieder mit genau einer Lücke. Gehe an ihr entlang, drehe dich an der Lücke nach rechts, gehe hindurch und halte an, sobald direkt vor dir ein Felsen steht. Die Lücke liegt in den Testwelten an verschiedenen Stellen im Garten.",
+        "description": "Diesmal verläuft die Felsenreihe rechts neben dir, wieder mit genau einer Lücke. Gehe an ihr entlang und drehe dich an der Lücke nach rechts. Gehe hindurch und halte an, sobald direkt vor dir ein Felsen steht. Die Lücke liegt in den Testwelten an verschiedenen Stellen im Garten.",
         "difficulty": 3,
-        "author": "Panda Garden – Seed (noch in TS zu validieren)",
+        "story": "Und jetzt alles andersherum!",
+        "author": "Panda Garden",
         "tags": ["zustaende", "torus", "transfer"]
       },
       "testCases": [
@@ -934,7 +2221,3545 @@
           "maxSteps": 80
         }
       ],
-      "hints": ["Vergleiche mit „Durch die Lücke“: Welcher Sensor und welche Drehung ändern sich?"]
+      "hints": [
+        "Vergleiche mit „Durch die Lücke“: Welcher Sensor und welche Drehung ändern sich?",
+        "Statt „Felsen links“ brauchst du „Felsen rechts“.",
+        "An der Lücke drehst du dich nach rechts."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L23-hin-und-her",
+      "revision": 1,
+      "metadata": {
+        "title": "Hin und her",
+        "description": "Du stehst in einem Gang zwischen zwei Felsen und schaust zu einem davon. Gehe bis zum Felsen vor dir. Drehe dich dort um und gehe zurück bis zum anderen Felsen. Halte dort an. Mit nur einem Zustand würdest du ewig hin und her laufen.",
+        "difficulty": 3,
+        "story": "Ich laufe gern hin und her. Aber nur einmal!",
+        "author": "Panda Garden",
+        "tags": ["zustaende"]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 8,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 2,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 0,
+                "y": 1
+              },
+              {
+                "x": 6,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "type": "pandaFacing",
+                "direction": "west"
+              }
+            ]
+          },
+          "maxSteps": 60
+        },
+        {
+          "id": "variant-1",
+          "name": "Testwelt 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 9,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 5,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 1,
+                "y": 1
+              },
+              {
+                "x": 8,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 2,
+                "y": 1
+              },
+              {
+                "type": "pandaFacing",
+                "direction": "west"
+              }
+            ]
+          },
+          "maxSteps": 60
+        }
+      ],
+      "hints": [
+        "Du brauchst zwei Zustände: einen für „hin“ und einen für „zurück“.",
+        "Am ersten Felsen drehst du dich zweimal und wechselst in den Zustand „zurück“. Am zweiten Felsen hältst du an."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L24-einmal-rundherum",
+      "revision": 1,
+      "metadata": {
+        "title": "Einmal rundherum",
+        "description": "In deiner Reihe liegen keine Felsen und keine Blüten. Weil der Garten keine Mauer hat, kommst du nach einer Runde wieder an deinem Startfeld an. Lauf einmal rundherum und halte auf dem Startfeld an. Am Ende soll keine Blüte im Garten liegen. Die Testwelten sind verschieden breit.",
+        "difficulty": 3,
+        "story": "Ich will einmal um den ganzen Garten laufen. Aber wo habe ich angefangen?",
+        "author": "Panda Garden",
+        "tags": ["zustaende", "torus"]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 6,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 2,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [],
+            "bonsais": [],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 2,
+                "y": 1
+              },
+              {
+                "type": "noBlossomsRemaining"
+              }
+            ]
+          },
+          "maxSteps": 40
+        },
+        {
+          "id": "variant-1",
+          "name": "Testwelt 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 9,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [],
+            "bonsais": [],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "type": "noBlossomsRemaining"
+              }
+            ]
+          },
+          "maxSteps": 40
+        }
+      ],
+      "hints": [
+        "Woran erkennst du dein Startfeld wieder? Lege dort eine Blüte als Merkzeichen ab.",
+        "Zustand 1 legt die Blüte ab und geht los. Zustand 2 geht weiter, bis du wieder auf der Blüte stehst.",
+        "Hebe das Merkzeichen am Ende wieder auf."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L25-die-dritte-bluete",
+      "revision": 1,
+      "metadata": {
+        "title": "Die dritte Blüte",
+        "description": "In gerader Linie vor dir liegen mehrere Blüten. Die Blüten liegen in jeder Testwelt anders, manchmal direkt nebeneinander. Gehe los und halte auf der dritten Blüte an. Hebe keine Blüte auf.",
+        "difficulty": 4,
+        "story": "Die dritte Blüte ist die schönste. Da will ich hin!",
+        "author": "Panda Garden",
+        "tags": ["zustaende", "zaehlen"]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 10,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 2,
+                "y": 1
+              },
+              {
+                "x": 3,
+                "y": 1
+              },
+              {
+                "x": 6,
+                "y": 1
+              },
+              {
+                "x": 8,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 6,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 2,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 3,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 6,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 8,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 40
+        },
+        {
+          "id": "variant-1",
+          "name": "Testwelt 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 10,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 1,
+                "y": 1
+              },
+              {
+                "x": 4,
+                "y": 1
+              },
+              {
+                "x": 5,
+                "y": 1
+              },
+              {
+                "x": 7,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 5,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 4,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 5,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 7,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 40
+        },
+        {
+          "id": "variant-2",
+          "name": "Testwelt 3",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 8,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 3,
+                "y": 1
+              },
+              {
+                "x": 4,
+                "y": 1
+              },
+              {
+                "x": 5,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 5,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 3,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 4,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 5,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 40
+        }
+      ],
+      "hints": [
+        "Ein Sensor kann nicht zählen. Aber Zustände können sich merken, wie viele Blüten du schon gesehen hast.",
+        "Nimm drei Zustände: „noch keine“, „eine gesehen“ und „zwei gesehen“.",
+        "Auf einer Blüte gehst du vorwärts und wechselst in den nächsten Zustand. Im Zustand „zwei gesehen“ hältst du auf der nächsten Blüte an."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L26-zweite-luecke",
+      "revision": 1,
+      "metadata": {
+        "title": "Die zweite Lücke",
+        "description": "Links neben dir verläuft eine Felsenreihe mit zwei Lücken. Gehe an der ersten Lücke vorbei. Gehe durch die zweite Lücke und weiter geradeaus, bis direkt vor dir ein Felsen steht. Halte dort an. Die Lücken liegen in jeder Testwelt woanders.",
+        "difficulty": 4,
+        "story": "Die erste Lücke ist mir zu eng. Ich nehme die zweite!",
+        "author": "Panda Garden",
+        "tags": ["zustaende", "zaehlen", "knobel"]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 9,
+            "height": 4,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 1,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 0
+              },
+              {
+                "x": 4,
+                "y": 0
+              },
+              {
+                "x": 6,
+                "y": 0
+              },
+              {
+                "x": 7,
+                "y": 0
+              },
+              {
+                "x": 8,
+                "y": 0
+              },
+              {
+                "x": 5,
+                "y": 2
+              }
+            ],
+            "bonsais": [],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 5,
+                "y": 3
+              }
+            ]
+          },
+          "maxSteps": 60
+        },
+        {
+          "id": "variant-1",
+          "name": "Testwelt 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 9,
+            "height": 4,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 2,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 0
+              },
+              {
+                "x": 4,
+                "y": 0
+              },
+              {
+                "x": 5,
+                "y": 0
+              },
+              {
+                "x": 7,
+                "y": 0
+              },
+              {
+                "x": 8,
+                "y": 0
+              },
+              {
+                "x": 6,
+                "y": 2
+              }
+            ],
+            "bonsais": [],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 6,
+                "y": 3
+              }
+            ]
+          },
+          "maxSteps": 60
+        }
+      ],
+      "hints": [
+        "Wie „Durch die Lücke“ – aber ein Zustand muss sich merken, dass du die erste Lücke schon gesehen hast.",
+        "Drei Zustände: „vor der ersten Lücke“, „nach der ersten Lücke“ und „hindurch“."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L27-hin-und-zurueck",
+      "revision": 1,
+      "metadata": {
+        "title": "Hin und zurück",
+        "description": "In gerader Linie vor dir steht ein Felsen. Gehe bis direkt vor den Felsen. Drehe dich um und gehe zurück, bis du wieder auf deinem Startfeld stehst. Halte dort an, mit dem Rücken zum Felsen. Am Ende soll keine Blüte im Garten liegen. Die Abstände sind in jeder Testwelt anders.",
+        "difficulty": 4,
+        "story": "Ich gehe kurz zum Felsen und komme gleich wieder. Hoffentlich finde ich zurück!",
+        "author": "Panda Garden",
+        "tags": ["zustaende", "merkzeichen"]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 8,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 5,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "type": "pandaFacing",
+                "direction": "west"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              }
+            ]
+          },
+          "maxSteps": 60
+        },
+        {
+          "id": "variant-1",
+          "name": "Testwelt 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 9,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 2,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 8,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 2,
+                "y": 1
+              },
+              {
+                "type": "pandaFacing",
+                "direction": "west"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              }
+            ]
+          },
+          "maxSteps": 60
+        }
+      ],
+      "hints": [
+        "Wie findest du dein Startfeld wieder? Ein Merkzeichen hilft.",
+        "Lege am Start eine Blüte ab. Auf dem Rückweg hältst du auf ihr an und hebst sie wieder auf.",
+        "Drei Zustände: „Merkzeichen ablegen“, „hin“ und „zurück“."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L28-gerade-oder-ungerade",
+      "revision": 1,
+      "metadata": {
+        "title": "Gerade oder ungerade?",
+        "description": "In gerader Linie vor dir liegen einige Blüten, dahinter steht ein Felsen. Sammle alle Blüten ein und halte vor dem Felsen an. Hast du eine gerade Anzahl gesammelt, drehst du dich am Ende nach links. Bei einer ungeraden Anzahl drehst du dich nach rechts. Zwei, vier und sechs sind gerade Zahlen.",
+        "difficulty": 4,
+        "story": "Ich sammle Blüten und merke mir: gerade oder ungerade?",
+        "author": "Panda Garden",
+        "tags": ["zustaende", "zaehlen"]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 10,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 8,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 2,
+                "y": 1
+              },
+              {
+                "x": 5,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              },
+              {
+                "type": "pandaAt",
+                "x": 7,
+                "y": 1
+              },
+              {
+                "type": "pandaFacing",
+                "direction": "north"
+              }
+            ]
+          },
+          "maxSteps": 60
+        },
+        {
+          "id": "variant-1",
+          "name": "Testwelt 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 10,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 7,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 1,
+                "y": 1
+              },
+              {
+                "x": 3,
+                "y": 1
+              },
+              {
+                "x": 4,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              },
+              {
+                "type": "pandaAt",
+                "x": 6,
+                "y": 1
+              },
+              {
+                "type": "pandaFacing",
+                "direction": "south"
+              }
+            ]
+          },
+          "maxSteps": 60
+        },
+        {
+          "id": "variant-2",
+          "name": "Testwelt 3",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 9,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 6,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 1,
+                "y": 1
+              },
+              {
+                "x": 2,
+                "y": 1
+              },
+              {
+                "x": 3,
+                "y": 1
+              },
+              {
+                "x": 5,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              },
+              {
+                "type": "pandaAt",
+                "x": 5,
+                "y": 1
+              },
+              {
+                "type": "pandaFacing",
+                "direction": "north"
+              }
+            ]
+          },
+          "maxSteps": 60
+        },
+        {
+          "id": "variant-3",
+          "name": "Testwelt 4",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 6,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 5,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 3,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              },
+              {
+                "type": "pandaAt",
+                "x": 4,
+                "y": 1
+              },
+              {
+                "type": "pandaFacing",
+                "direction": "south"
+              }
+            ]
+          },
+          "maxSteps": 60
+        }
+      ],
+      "hints": [
+        "Du musst nicht zählen. Es reicht, dir zu merken: gerade oder ungerade?",
+        "Zwei Zustände: „gerade“ und „ungerade“. Jede Blüte, die du aufhebst, wechselt den Zustand.",
+        "Am Felsen drehst du dich im Zustand „gerade“ nach links und im Zustand „ungerade“ nach rechts."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L29-an-der-wand-entlang",
+      "revision": 1,
+      "metadata": {
+        "title": "An der Wand entlang",
+        "description": "Du stehst in einem schmalen Gang aus Felsen. Am Ende des Gangs liegt eine Blüte. Folge dem Gang, hebe die Blüte auf und halte an. Der Gang biegt mal nach links und mal nach rechts ab, in jeder Testwelt anders.",
+        "difficulty": 4,
+        "story": "Ein Gang voller Kurven! Ich halte mich einfach an der rechten Wand fest.",
+        "author": "Panda Garden",
+        "tags": ["labyrinth", "sensoren"]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 8,
+            "height": 7,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 1,
+                "y": 0
+              },
+              {
+                "x": 2,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 0
+              },
+              {
+                "x": 4,
+                "y": 0
+              },
+              {
+                "x": 5,
+                "y": 0
+              },
+              {
+                "x": 6,
+                "y": 0
+              },
+              {
+                "x": 7,
+                "y": 0
+              },
+              {
+                "x": 0,
+                "y": 1
+              },
+              {
+                "x": 5,
+                "y": 1
+              },
+              {
+                "x": 6,
+                "y": 1
+              },
+              {
+                "x": 7,
+                "y": 1
+              },
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 1,
+                "y": 2
+              },
+              {
+                "x": 2,
+                "y": 2
+              },
+              {
+                "x": 3,
+                "y": 2
+              },
+              {
+                "x": 5,
+                "y": 2
+              },
+              {
+                "x": 6,
+                "y": 2
+              },
+              {
+                "x": 7,
+                "y": 2
+              },
+              {
+                "x": 0,
+                "y": 3
+              },
+              {
+                "x": 5,
+                "y": 3
+              },
+              {
+                "x": 6,
+                "y": 3
+              },
+              {
+                "x": 7,
+                "y": 3
+              },
+              {
+                "x": 0,
+                "y": 4
+              },
+              {
+                "x": 2,
+                "y": 4
+              },
+              {
+                "x": 3,
+                "y": 4
+              },
+              {
+                "x": 4,
+                "y": 4
+              },
+              {
+                "x": 5,
+                "y": 4
+              },
+              {
+                "x": 6,
+                "y": 4
+              },
+              {
+                "x": 7,
+                "y": 4
+              },
+              {
+                "x": 0,
+                "y": 5
+              },
+              {
+                "x": 2,
+                "y": 5
+              },
+              {
+                "x": 3,
+                "y": 5
+              },
+              {
+                "x": 4,
+                "y": 5
+              },
+              {
+                "x": 5,
+                "y": 5
+              },
+              {
+                "x": 6,
+                "y": 5
+              },
+              {
+                "x": 7,
+                "y": 5
+              },
+              {
+                "x": 0,
+                "y": 6
+              },
+              {
+                "x": 1,
+                "y": 6
+              },
+              {
+                "x": 2,
+                "y": 6
+              },
+              {
+                "x": 3,
+                "y": 6
+              },
+              {
+                "x": 4,
+                "y": 6
+              },
+              {
+                "x": 5,
+                "y": 6
+              },
+              {
+                "x": 6,
+                "y": 6
+              },
+              {
+                "x": 7,
+                "y": 6
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 1,
+                "y": 5
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              }
+            ]
+          },
+          "maxSteps": 100
+        },
+        {
+          "id": "variant-1",
+          "name": "Testwelt 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 9,
+            "height": 6,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 1,
+              "direction": "south"
+            },
+            "rocks": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 1,
+                "y": 0
+              },
+              {
+                "x": 2,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 0
+              },
+              {
+                "x": 4,
+                "y": 0
+              },
+              {
+                "x": 5,
+                "y": 0
+              },
+              {
+                "x": 6,
+                "y": 0
+              },
+              {
+                "x": 7,
+                "y": 0
+              },
+              {
+                "x": 8,
+                "y": 0
+              },
+              {
+                "x": 0,
+                "y": 1
+              },
+              {
+                "x": 2,
+                "y": 1
+              },
+              {
+                "x": 3,
+                "y": 1
+              },
+              {
+                "x": 4,
+                "y": 1
+              },
+              {
+                "x": 5,
+                "y": 1
+              },
+              {
+                "x": 6,
+                "y": 1
+              },
+              {
+                "x": 7,
+                "y": 1
+              },
+              {
+                "x": 8,
+                "y": 1
+              },
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 2,
+                "y": 2
+              },
+              {
+                "x": 6,
+                "y": 2
+              },
+              {
+                "x": 7,
+                "y": 2
+              },
+              {
+                "x": 8,
+                "y": 2
+              },
+              {
+                "x": 0,
+                "y": 3
+              },
+              {
+                "x": 2,
+                "y": 3
+              },
+              {
+                "x": 4,
+                "y": 3
+              },
+              {
+                "x": 5,
+                "y": 3
+              },
+              {
+                "x": 6,
+                "y": 3
+              },
+              {
+                "x": 7,
+                "y": 3
+              },
+              {
+                "x": 8,
+                "y": 3
+              },
+              {
+                "x": 0,
+                "y": 4
+              },
+              {
+                "x": 4,
+                "y": 4
+              },
+              {
+                "x": 5,
+                "y": 4
+              },
+              {
+                "x": 6,
+                "y": 4
+              },
+              {
+                "x": 7,
+                "y": 4
+              },
+              {
+                "x": 8,
+                "y": 4
+              },
+              {
+                "x": 0,
+                "y": 5
+              },
+              {
+                "x": 1,
+                "y": 5
+              },
+              {
+                "x": 2,
+                "y": 5
+              },
+              {
+                "x": 3,
+                "y": 5
+              },
+              {
+                "x": 4,
+                "y": 5
+              },
+              {
+                "x": 5,
+                "y": 5
+              },
+              {
+                "x": 6,
+                "y": 5
+              },
+              {
+                "x": 7,
+                "y": 5
+              },
+              {
+                "x": 8,
+                "y": 5
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 5,
+                "y": 2
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              }
+            ]
+          },
+          "maxSteps": 100
+        }
+      ],
+      "hints": [
+        "Stell dir vor, deine rechte Pfote berührt immer die Felsenwand.",
+        "Ist rechts frei: rechts drehen und vorwärts. Ist rechts ein Felsen und vorne frei: vorwärts. Sonst: links drehen.",
+        "Prüfe zuerst „Auf Blüte“. Dann bist du am Ziel."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L30-labyrinth",
+      "revision": 1,
+      "metadata": {
+        "title": "Labyrinth",
+        "description": "Du stehst in einem Labyrinth aus Felsen. Irgendwo darin liegt eine Blüte. Finde sie, hebe sie auf und halte an. Jede Testwelt hat ein anderes Labyrinth, und es gibt Sackgassen.",
+        "difficulty": 5,
+        "story": "Ein echtes Labyrinth! Irgendwo hier duftet es nach Blüte.",
+        "author": "Panda Garden",
+        "tags": ["labyrinth"]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 9,
+            "height": 9,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 1,
+                "y": 0
+              },
+              {
+                "x": 2,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 0
+              },
+              {
+                "x": 4,
+                "y": 0
+              },
+              {
+                "x": 5,
+                "y": 0
+              },
+              {
+                "x": 6,
+                "y": 0
+              },
+              {
+                "x": 7,
+                "y": 0
+              },
+              {
+                "x": 8,
+                "y": 0
+              },
+              {
+                "x": 0,
+                "y": 1
+              },
+              {
+                "x": 4,
+                "y": 1
+              },
+              {
+                "x": 8,
+                "y": 1
+              },
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 1,
+                "y": 2
+              },
+              {
+                "x": 2,
+                "y": 2
+              },
+              {
+                "x": 4,
+                "y": 2
+              },
+              {
+                "x": 6,
+                "y": 2
+              },
+              {
+                "x": 8,
+                "y": 2
+              },
+              {
+                "x": 0,
+                "y": 3
+              },
+              {
+                "x": 4,
+                "y": 3
+              },
+              {
+                "x": 6,
+                "y": 3
+              },
+              {
+                "x": 8,
+                "y": 3
+              },
+              {
+                "x": 0,
+                "y": 4
+              },
+              {
+                "x": 2,
+                "y": 4
+              },
+              {
+                "x": 3,
+                "y": 4
+              },
+              {
+                "x": 4,
+                "y": 4
+              },
+              {
+                "x": 6,
+                "y": 4
+              },
+              {
+                "x": 8,
+                "y": 4
+              },
+              {
+                "x": 0,
+                "y": 5
+              },
+              {
+                "x": 6,
+                "y": 5
+              },
+              {
+                "x": 8,
+                "y": 5
+              },
+              {
+                "x": 0,
+                "y": 6
+              },
+              {
+                "x": 1,
+                "y": 6
+              },
+              {
+                "x": 2,
+                "y": 6
+              },
+              {
+                "x": 3,
+                "y": 6
+              },
+              {
+                "x": 4,
+                "y": 6
+              },
+              {
+                "x": 6,
+                "y": 6
+              },
+              {
+                "x": 8,
+                "y": 6
+              },
+              {
+                "x": 0,
+                "y": 7
+              },
+              {
+                "x": 6,
+                "y": 7
+              },
+              {
+                "x": 8,
+                "y": 7
+              },
+              {
+                "x": 0,
+                "y": 8
+              },
+              {
+                "x": 1,
+                "y": 8
+              },
+              {
+                "x": 2,
+                "y": 8
+              },
+              {
+                "x": 3,
+                "y": 8
+              },
+              {
+                "x": 4,
+                "y": 8
+              },
+              {
+                "x": 5,
+                "y": 8
+              },
+              {
+                "x": 6,
+                "y": 8
+              },
+              {
+                "x": 7,
+                "y": 8
+              },
+              {
+                "x": 8,
+                "y": 8
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 1,
+                "y": 7
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              }
+            ]
+          },
+          "maxSteps": 300
+        },
+        {
+          "id": "variant-1",
+          "name": "Testwelt 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 9,
+            "height": 9,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 7,
+              "direction": "north"
+            },
+            "rocks": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 1,
+                "y": 0
+              },
+              {
+                "x": 2,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 0
+              },
+              {
+                "x": 4,
+                "y": 0
+              },
+              {
+                "x": 5,
+                "y": 0
+              },
+              {
+                "x": 6,
+                "y": 0
+              },
+              {
+                "x": 7,
+                "y": 0
+              },
+              {
+                "x": 8,
+                "y": 0
+              },
+              {
+                "x": 0,
+                "y": 1
+              },
+              {
+                "x": 4,
+                "y": 1
+              },
+              {
+                "x": 8,
+                "y": 1
+              },
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 2,
+                "y": 2
+              },
+              {
+                "x": 4,
+                "y": 2
+              },
+              {
+                "x": 6,
+                "y": 2
+              },
+              {
+                "x": 7,
+                "y": 2
+              },
+              {
+                "x": 8,
+                "y": 2
+              },
+              {
+                "x": 0,
+                "y": 3
+              },
+              {
+                "x": 2,
+                "y": 3
+              },
+              {
+                "x": 6,
+                "y": 3
+              },
+              {
+                "x": 8,
+                "y": 3
+              },
+              {
+                "x": 0,
+                "y": 4
+              },
+              {
+                "x": 2,
+                "y": 4
+              },
+              {
+                "x": 3,
+                "y": 4
+              },
+              {
+                "x": 4,
+                "y": 4
+              },
+              {
+                "x": 5,
+                "y": 4
+              },
+              {
+                "x": 6,
+                "y": 4
+              },
+              {
+                "x": 8,
+                "y": 4
+              },
+              {
+                "x": 0,
+                "y": 5
+              },
+              {
+                "x": 2,
+                "y": 5
+              },
+              {
+                "x": 8,
+                "y": 5
+              },
+              {
+                "x": 0,
+                "y": 6
+              },
+              {
+                "x": 2,
+                "y": 6
+              },
+              {
+                "x": 4,
+                "y": 6
+              },
+              {
+                "x": 5,
+                "y": 6
+              },
+              {
+                "x": 6,
+                "y": 6
+              },
+              {
+                "x": 8,
+                "y": 6
+              },
+              {
+                "x": 0,
+                "y": 7
+              },
+              {
+                "x": 2,
+                "y": 7
+              },
+              {
+                "x": 6,
+                "y": 7
+              },
+              {
+                "x": 8,
+                "y": 7
+              },
+              {
+                "x": 0,
+                "y": 8
+              },
+              {
+                "x": 1,
+                "y": 8
+              },
+              {
+                "x": 2,
+                "y": 8
+              },
+              {
+                "x": 3,
+                "y": 8
+              },
+              {
+                "x": 4,
+                "y": 8
+              },
+              {
+                "x": 5,
+                "y": 8
+              },
+              {
+                "x": 6,
+                "y": 8
+              },
+              {
+                "x": 7,
+                "y": 8
+              },
+              {
+                "x": 8,
+                "y": 8
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 7,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              }
+            ]
+          },
+          "maxSteps": 300
+        },
+        {
+          "id": "variant-2",
+          "name": "Testwelt 3",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 10,
+            "height": 9,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 1,
+                "y": 0
+              },
+              {
+                "x": 2,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 0
+              },
+              {
+                "x": 4,
+                "y": 0
+              },
+              {
+                "x": 5,
+                "y": 0
+              },
+              {
+                "x": 6,
+                "y": 0
+              },
+              {
+                "x": 7,
+                "y": 0
+              },
+              {
+                "x": 8,
+                "y": 0
+              },
+              {
+                "x": 9,
+                "y": 0
+              },
+              {
+                "x": 0,
+                "y": 1
+              },
+              {
+                "x": 7,
+                "y": 1
+              },
+              {
+                "x": 9,
+                "y": 1
+              },
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 2,
+                "y": 2
+              },
+              {
+                "x": 3,
+                "y": 2
+              },
+              {
+                "x": 4,
+                "y": 2
+              },
+              {
+                "x": 5,
+                "y": 2
+              },
+              {
+                "x": 7,
+                "y": 2
+              },
+              {
+                "x": 9,
+                "y": 2
+              },
+              {
+                "x": 0,
+                "y": 3
+              },
+              {
+                "x": 2,
+                "y": 3
+              },
+              {
+                "x": 5,
+                "y": 3
+              },
+              {
+                "x": 9,
+                "y": 3
+              },
+              {
+                "x": 0,
+                "y": 4
+              },
+              {
+                "x": 2,
+                "y": 4
+              },
+              {
+                "x": 4,
+                "y": 4
+              },
+              {
+                "x": 5,
+                "y": 4
+              },
+              {
+                "x": 7,
+                "y": 4
+              },
+              {
+                "x": 8,
+                "y": 4
+              },
+              {
+                "x": 9,
+                "y": 4
+              },
+              {
+                "x": 0,
+                "y": 5
+              },
+              {
+                "x": 4,
+                "y": 5
+              },
+              {
+                "x": 7,
+                "y": 5
+              },
+              {
+                "x": 9,
+                "y": 5
+              },
+              {
+                "x": 0,
+                "y": 6
+              },
+              {
+                "x": 1,
+                "y": 6
+              },
+              {
+                "x": 2,
+                "y": 6
+              },
+              {
+                "x": 4,
+                "y": 6
+              },
+              {
+                "x": 6,
+                "y": 6
+              },
+              {
+                "x": 7,
+                "y": 6
+              },
+              {
+                "x": 9,
+                "y": 6
+              },
+              {
+                "x": 0,
+                "y": 7
+              },
+              {
+                "x": 4,
+                "y": 7
+              },
+              {
+                "x": 9,
+                "y": 7
+              },
+              {
+                "x": 0,
+                "y": 8
+              },
+              {
+                "x": 1,
+                "y": 8
+              },
+              {
+                "x": 2,
+                "y": 8
+              },
+              {
+                "x": 3,
+                "y": 8
+              },
+              {
+                "x": 4,
+                "y": 8
+              },
+              {
+                "x": 5,
+                "y": 8
+              },
+              {
+                "x": 6,
+                "y": 8
+              },
+              {
+                "x": 7,
+                "y": 8
+              },
+              {
+                "x": 8,
+                "y": 8
+              },
+              {
+                "x": 9,
+                "y": 8
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 8,
+                "y": 5
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              }
+            ]
+          },
+          "maxSteps": 300
+        }
+      ],
+      "hints": [
+        "Die Rechte-Hand-Regel aus „An der Wand entlang“ findet auch hier den Weg.",
+        "In einer Sackgasse drehst du dich, bis du wieder herauskommst. Das macht die Regel von allein.",
+        "Prüfe zuerst „Auf Blüte“."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L31-garten-bepflanzen",
+      "revision": 1,
+      "metadata": {
+        "title": "Garten bepflanzen",
+        "description": "Du stehst in der oberen linken Ecke eines Beets und schaust nach rechts. Das Beet ist ringsum von Felsen umgeben. Lege auf jedes Feld im Beet eine Blüte. Die Beete sind in den Testwelten verschieden groß.",
+        "difficulty": 5,
+        "story": "Ein ganzes Beet nur für Blüten! Reihe für Reihe.",
+        "author": "Panda Garden",
+        "tags": ["zustaende", "knobel"]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 7,
+            "height": 5,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 1,
+                "y": 0
+              },
+              {
+                "x": 2,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 0
+              },
+              {
+                "x": 4,
+                "y": 0
+              },
+              {
+                "x": 5,
+                "y": 0
+              },
+              {
+                "x": 6,
+                "y": 0
+              },
+              {
+                "x": 0,
+                "y": 1
+              },
+              {
+                "x": 6,
+                "y": 1
+              },
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 6,
+                "y": 2
+              },
+              {
+                "x": 0,
+                "y": 3
+              },
+              {
+                "x": 6,
+                "y": 3
+              },
+              {
+                "x": 0,
+                "y": 4
+              },
+              {
+                "x": 1,
+                "y": 4
+              },
+              {
+                "x": 2,
+                "y": 4
+              },
+              {
+                "x": 3,
+                "y": 4
+              },
+              {
+                "x": 4,
+                "y": 4
+              },
+              {
+                "x": 5,
+                "y": 4
+              },
+              {
+                "x": 6,
+                "y": 4
+              }
+            ],
+            "bonsais": [],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "blossomAt",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 2,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 3,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 4,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 5,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 1,
+                "y": 2
+              },
+              {
+                "type": "blossomAt",
+                "x": 2,
+                "y": 2
+              },
+              {
+                "type": "blossomAt",
+                "x": 3,
+                "y": 2
+              },
+              {
+                "type": "blossomAt",
+                "x": 4,
+                "y": 2
+              },
+              {
+                "type": "blossomAt",
+                "x": 5,
+                "y": 2
+              },
+              {
+                "type": "blossomAt",
+                "x": 1,
+                "y": 3
+              },
+              {
+                "type": "blossomAt",
+                "x": 2,
+                "y": 3
+              },
+              {
+                "type": "blossomAt",
+                "x": 3,
+                "y": 3
+              },
+              {
+                "type": "blossomAt",
+                "x": 4,
+                "y": 3
+              },
+              {
+                "type": "blossomAt",
+                "x": 5,
+                "y": 3
+              }
+            ]
+          },
+          "maxSteps": 200
+        },
+        {
+          "id": "variant-1",
+          "name": "Testwelt 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 6,
+            "height": 6,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 1,
+                "y": 0
+              },
+              {
+                "x": 2,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 0
+              },
+              {
+                "x": 4,
+                "y": 0
+              },
+              {
+                "x": 5,
+                "y": 0
+              },
+              {
+                "x": 0,
+                "y": 1
+              },
+              {
+                "x": 5,
+                "y": 1
+              },
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 5,
+                "y": 2
+              },
+              {
+                "x": 0,
+                "y": 3
+              },
+              {
+                "x": 5,
+                "y": 3
+              },
+              {
+                "x": 0,
+                "y": 4
+              },
+              {
+                "x": 5,
+                "y": 4
+              },
+              {
+                "x": 0,
+                "y": 5
+              },
+              {
+                "x": 1,
+                "y": 5
+              },
+              {
+                "x": 2,
+                "y": 5
+              },
+              {
+                "x": 3,
+                "y": 5
+              },
+              {
+                "x": 4,
+                "y": 5
+              },
+              {
+                "x": 5,
+                "y": 5
+              }
+            ],
+            "bonsais": [],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "blossomAt",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 2,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 3,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 4,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 1,
+                "y": 2
+              },
+              {
+                "type": "blossomAt",
+                "x": 2,
+                "y": 2
+              },
+              {
+                "type": "blossomAt",
+                "x": 3,
+                "y": 2
+              },
+              {
+                "type": "blossomAt",
+                "x": 4,
+                "y": 2
+              },
+              {
+                "type": "blossomAt",
+                "x": 1,
+                "y": 3
+              },
+              {
+                "type": "blossomAt",
+                "x": 2,
+                "y": 3
+              },
+              {
+                "type": "blossomAt",
+                "x": 3,
+                "y": 3
+              },
+              {
+                "type": "blossomAt",
+                "x": 4,
+                "y": 3
+              },
+              {
+                "type": "blossomAt",
+                "x": 1,
+                "y": 4
+              },
+              {
+                "type": "blossomAt",
+                "x": 2,
+                "y": 4
+              },
+              {
+                "type": "blossomAt",
+                "x": 3,
+                "y": 4
+              },
+              {
+                "type": "blossomAt",
+                "x": 4,
+                "y": 4
+              }
+            ]
+          },
+          "maxSteps": 200
+        }
+      ],
+      "hints": [
+        "Gehe Reihe für Reihe: nach rechts, eine Reihe tiefer, nach links, wieder tiefer und so weiter.",
+        "Am Ende einer Reihe brauchst du einen Zustand, der prüft: Geht es noch eine Reihe tiefer?",
+        "Vier Zustände: „nach rechts“, „rechts wenden“, „nach links“ und „links wenden“."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L32-grosses-labyrinth",
+      "revision": 1,
+      "metadata": {
+        "title": "Das große Labyrinth",
+        "description": "Zwei große Labyrinthe aus Felsen, jedes mit vielen Gängen und Sackgassen. Irgendwo darin liegt eine Blüte. Finde sie, hebe sie auf und halte an. Klappt dein Programm aus „Labyrinth“ auch hier?",
+        "difficulty": 5,
+        "story": "Das ist das größte Labyrinth im ganzen Garten. Schaffe ich das?",
+        "author": "Panda Garden",
+        "tags": ["labyrinth", "knobel"]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 13,
+            "height": 13,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 1,
+                "y": 0
+              },
+              {
+                "x": 2,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 0
+              },
+              {
+                "x": 4,
+                "y": 0
+              },
+              {
+                "x": 5,
+                "y": 0
+              },
+              {
+                "x": 6,
+                "y": 0
+              },
+              {
+                "x": 7,
+                "y": 0
+              },
+              {
+                "x": 8,
+                "y": 0
+              },
+              {
+                "x": 9,
+                "y": 0
+              },
+              {
+                "x": 10,
+                "y": 0
+              },
+              {
+                "x": 11,
+                "y": 0
+              },
+              {
+                "x": 12,
+                "y": 0
+              },
+              {
+                "x": 0,
+                "y": 1
+              },
+              {
+                "x": 6,
+                "y": 1
+              },
+              {
+                "x": 12,
+                "y": 1
+              },
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 1,
+                "y": 2
+              },
+              {
+                "x": 2,
+                "y": 2
+              },
+              {
+                "x": 3,
+                "y": 2
+              },
+              {
+                "x": 4,
+                "y": 2
+              },
+              {
+                "x": 6,
+                "y": 2
+              },
+              {
+                "x": 8,
+                "y": 2
+              },
+              {
+                "x": 9,
+                "y": 2
+              },
+              {
+                "x": 10,
+                "y": 2
+              },
+              {
+                "x": 12,
+                "y": 2
+              },
+              {
+                "x": 0,
+                "y": 3
+              },
+              {
+                "x": 6,
+                "y": 3
+              },
+              {
+                "x": 10,
+                "y": 3
+              },
+              {
+                "x": 12,
+                "y": 3
+              },
+              {
+                "x": 0,
+                "y": 4
+              },
+              {
+                "x": 2,
+                "y": 4
+              },
+              {
+                "x": 3,
+                "y": 4
+              },
+              {
+                "x": 4,
+                "y": 4
+              },
+              {
+                "x": 5,
+                "y": 4
+              },
+              {
+                "x": 6,
+                "y": 4
+              },
+              {
+                "x": 7,
+                "y": 4
+              },
+              {
+                "x": 8,
+                "y": 4
+              },
+              {
+                "x": 10,
+                "y": 4
+              },
+              {
+                "x": 12,
+                "y": 4
+              },
+              {
+                "x": 0,
+                "y": 5
+              },
+              {
+                "x": 2,
+                "y": 5
+              },
+              {
+                "x": 8,
+                "y": 5
+              },
+              {
+                "x": 10,
+                "y": 5
+              },
+              {
+                "x": 12,
+                "y": 5
+              },
+              {
+                "x": 0,
+                "y": 6
+              },
+              {
+                "x": 2,
+                "y": 6
+              },
+              {
+                "x": 4,
+                "y": 6
+              },
+              {
+                "x": 5,
+                "y": 6
+              },
+              {
+                "x": 6,
+                "y": 6
+              },
+              {
+                "x": 8,
+                "y": 6
+              },
+              {
+                "x": 10,
+                "y": 6
+              },
+              {
+                "x": 12,
+                "y": 6
+              },
+              {
+                "x": 0,
+                "y": 7
+              },
+              {
+                "x": 4,
+                "y": 7
+              },
+              {
+                "x": 6,
+                "y": 7
+              },
+              {
+                "x": 8,
+                "y": 7
+              },
+              {
+                "x": 10,
+                "y": 7
+              },
+              {
+                "x": 12,
+                "y": 7
+              },
+              {
+                "x": 0,
+                "y": 8
+              },
+              {
+                "x": 1,
+                "y": 8
+              },
+              {
+                "x": 2,
+                "y": 8
+              },
+              {
+                "x": 3,
+                "y": 8
+              },
+              {
+                "x": 4,
+                "y": 8
+              },
+              {
+                "x": 6,
+                "y": 8
+              },
+              {
+                "x": 8,
+                "y": 8
+              },
+              {
+                "x": 10,
+                "y": 8
+              },
+              {
+                "x": 12,
+                "y": 8
+              },
+              {
+                "x": 0,
+                "y": 9
+              },
+              {
+                "x": 6,
+                "y": 9
+              },
+              {
+                "x": 10,
+                "y": 9
+              },
+              {
+                "x": 12,
+                "y": 9
+              },
+              {
+                "x": 0,
+                "y": 10
+              },
+              {
+                "x": 2,
+                "y": 10
+              },
+              {
+                "x": 3,
+                "y": 10
+              },
+              {
+                "x": 4,
+                "y": 10
+              },
+              {
+                "x": 5,
+                "y": 10
+              },
+              {
+                "x": 6,
+                "y": 10
+              },
+              {
+                "x": 7,
+                "y": 10
+              },
+              {
+                "x": 8,
+                "y": 10
+              },
+              {
+                "x": 9,
+                "y": 10
+              },
+              {
+                "x": 10,
+                "y": 10
+              },
+              {
+                "x": 12,
+                "y": 10
+              },
+              {
+                "x": 0,
+                "y": 11
+              },
+              {
+                "x": 12,
+                "y": 11
+              },
+              {
+                "x": 0,
+                "y": 12
+              },
+              {
+                "x": 1,
+                "y": 12
+              },
+              {
+                "x": 2,
+                "y": 12
+              },
+              {
+                "x": 3,
+                "y": 12
+              },
+              {
+                "x": 4,
+                "y": 12
+              },
+              {
+                "x": 5,
+                "y": 12
+              },
+              {
+                "x": 6,
+                "y": 12
+              },
+              {
+                "x": 7,
+                "y": 12
+              },
+              {
+                "x": 8,
+                "y": 12
+              },
+              {
+                "x": 9,
+                "y": 12
+              },
+              {
+                "x": 10,
+                "y": 12
+              },
+              {
+                "x": 11,
+                "y": 12
+              },
+              {
+                "x": 12,
+                "y": 12
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 11,
+                "y": 11
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              }
+            ]
+          },
+          "maxSteps": 1000
+        },
+        {
+          "id": "variant-1",
+          "name": "Testwelt 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 15,
+            "height": 15,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 1,
+              "direction": "south"
+            },
+            "rocks": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 1,
+                "y": 0
+              },
+              {
+                "x": 2,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 0
+              },
+              {
+                "x": 4,
+                "y": 0
+              },
+              {
+                "x": 5,
+                "y": 0
+              },
+              {
+                "x": 6,
+                "y": 0
+              },
+              {
+                "x": 7,
+                "y": 0
+              },
+              {
+                "x": 8,
+                "y": 0
+              },
+              {
+                "x": 9,
+                "y": 0
+              },
+              {
+                "x": 10,
+                "y": 0
+              },
+              {
+                "x": 11,
+                "y": 0
+              },
+              {
+                "x": 12,
+                "y": 0
+              },
+              {
+                "x": 13,
+                "y": 0
+              },
+              {
+                "x": 14,
+                "y": 0
+              },
+              {
+                "x": 0,
+                "y": 1
+              },
+              {
+                "x": 2,
+                "y": 1
+              },
+              {
+                "x": 8,
+                "y": 1
+              },
+              {
+                "x": 14,
+                "y": 1
+              },
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 2,
+                "y": 2
+              },
+              {
+                "x": 4,
+                "y": 2
+              },
+              {
+                "x": 5,
+                "y": 2
+              },
+              {
+                "x": 6,
+                "y": 2
+              },
+              {
+                "x": 8,
+                "y": 2
+              },
+              {
+                "x": 10,
+                "y": 2
+              },
+              {
+                "x": 11,
+                "y": 2
+              },
+              {
+                "x": 12,
+                "y": 2
+              },
+              {
+                "x": 14,
+                "y": 2
+              },
+              {
+                "x": 0,
+                "y": 3
+              },
+              {
+                "x": 2,
+                "y": 3
+              },
+              {
+                "x": 4,
+                "y": 3
+              },
+              {
+                "x": 8,
+                "y": 3
+              },
+              {
+                "x": 12,
+                "y": 3
+              },
+              {
+                "x": 14,
+                "y": 3
+              },
+              {
+                "x": 0,
+                "y": 4
+              },
+              {
+                "x": 2,
+                "y": 4
+              },
+              {
+                "x": 4,
+                "y": 4
+              },
+              {
+                "x": 6,
+                "y": 4
+              },
+              {
+                "x": 7,
+                "y": 4
+              },
+              {
+                "x": 8,
+                "y": 4
+              },
+              {
+                "x": 9,
+                "y": 4
+              },
+              {
+                "x": 10,
+                "y": 4
+              },
+              {
+                "x": 12,
+                "y": 4
+              },
+              {
+                "x": 14,
+                "y": 4
+              },
+              {
+                "x": 0,
+                "y": 5
+              },
+              {
+                "x": 4,
+                "y": 5
+              },
+              {
+                "x": 10,
+                "y": 5
+              },
+              {
+                "x": 12,
+                "y": 5
+              },
+              {
+                "x": 14,
+                "y": 5
+              },
+              {
+                "x": 0,
+                "y": 6
+              },
+              {
+                "x": 1,
+                "y": 6
+              },
+              {
+                "x": 2,
+                "y": 6
+              },
+              {
+                "x": 3,
+                "y": 6
+              },
+              {
+                "x": 4,
+                "y": 6
+              },
+              {
+                "x": 6,
+                "y": 6
+              },
+              {
+                "x": 7,
+                "y": 6
+              },
+              {
+                "x": 8,
+                "y": 6
+              },
+              {
+                "x": 10,
+                "y": 6
+              },
+              {
+                "x": 12,
+                "y": 6
+              },
+              {
+                "x": 14,
+                "y": 6
+              },
+              {
+                "x": 0,
+                "y": 7
+              },
+              {
+                "x": 6,
+                "y": 7
+              },
+              {
+                "x": 10,
+                "y": 7
+              },
+              {
+                "x": 12,
+                "y": 7
+              },
+              {
+                "x": 14,
+                "y": 7
+              },
+              {
+                "x": 0,
+                "y": 8
+              },
+              {
+                "x": 2,
+                "y": 8
+              },
+              {
+                "x": 3,
+                "y": 8
+              },
+              {
+                "x": 4,
+                "y": 8
+              },
+              {
+                "x": 5,
+                "y": 8
+              },
+              {
+                "x": 6,
+                "y": 8
+              },
+              {
+                "x": 8,
+                "y": 8
+              },
+              {
+                "x": 9,
+                "y": 8
+              },
+              {
+                "x": 10,
+                "y": 8
+              },
+              {
+                "x": 12,
+                "y": 8
+              },
+              {
+                "x": 14,
+                "y": 8
+              },
+              {
+                "x": 0,
+                "y": 9
+              },
+              {
+                "x": 2,
+                "y": 9
+              },
+              {
+                "x": 8,
+                "y": 9
+              },
+              {
+                "x": 12,
+                "y": 9
+              },
+              {
+                "x": 14,
+                "y": 9
+              },
+              {
+                "x": 0,
+                "y": 10
+              },
+              {
+                "x": 2,
+                "y": 10
+              },
+              {
+                "x": 4,
+                "y": 10
+              },
+              {
+                "x": 5,
+                "y": 10
+              },
+              {
+                "x": 6,
+                "y": 10
+              },
+              {
+                "x": 7,
+                "y": 10
+              },
+              {
+                "x": 8,
+                "y": 10
+              },
+              {
+                "x": 10,
+                "y": 10
+              },
+              {
+                "x": 11,
+                "y": 10
+              },
+              {
+                "x": 12,
+                "y": 10
+              },
+              {
+                "x": 14,
+                "y": 10
+              },
+              {
+                "x": 0,
+                "y": 11
+              },
+              {
+                "x": 2,
+                "y": 11
+              },
+              {
+                "x": 4,
+                "y": 11
+              },
+              {
+                "x": 10,
+                "y": 11
+              },
+              {
+                "x": 14,
+                "y": 11
+              },
+              {
+                "x": 0,
+                "y": 12
+              },
+              {
+                "x": 2,
+                "y": 12
+              },
+              {
+                "x": 4,
+                "y": 12
+              },
+              {
+                "x": 5,
+                "y": 12
+              },
+              {
+                "x": 6,
+                "y": 12
+              },
+              {
+                "x": 7,
+                "y": 12
+              },
+              {
+                "x": 8,
+                "y": 12
+              },
+              {
+                "x": 9,
+                "y": 12
+              },
+              {
+                "x": 10,
+                "y": 12
+              },
+              {
+                "x": 12,
+                "y": 12
+              },
+              {
+                "x": 13,
+                "y": 12
+              },
+              {
+                "x": 14,
+                "y": 12
+              },
+              {
+                "x": 0,
+                "y": 13
+              },
+              {
+                "x": 12,
+                "y": 13
+              },
+              {
+                "x": 14,
+                "y": 13
+              },
+              {
+                "x": 0,
+                "y": 14
+              },
+              {
+                "x": 1,
+                "y": 14
+              },
+              {
+                "x": 2,
+                "y": 14
+              },
+              {
+                "x": 3,
+                "y": 14
+              },
+              {
+                "x": 4,
+                "y": 14
+              },
+              {
+                "x": 5,
+                "y": 14
+              },
+              {
+                "x": 6,
+                "y": 14
+              },
+              {
+                "x": 7,
+                "y": 14
+              },
+              {
+                "x": 8,
+                "y": 14
+              },
+              {
+                "x": 9,
+                "y": 14
+              },
+              {
+                "x": 10,
+                "y": 14
+              },
+              {
+                "x": 11,
+                "y": 14
+              },
+              {
+                "x": 12,
+                "y": 14
+              },
+              {
+                "x": 13,
+                "y": 14
+              },
+              {
+                "x": 14,
+                "y": 14
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 5,
+                "y": 11
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              }
+            ]
+          },
+          "maxSteps": 1000
+        }
+      ],
+      "hints": [
+        "Mit der Rechte-Hand-Regel findest du in jedem dieser Labyrinthe zur Blüte.",
+        "Teste mit hohem Tempo – der Weg ist lang."
+      ]
     }
   ]
 }

@@ -3,8 +3,10 @@
 import { createStore, type StoreApi } from 'zustand/vanilla'
 import { canonicalAutomaton, canonicalJson } from '../core/canonical'
 import type { Diagnostic } from '../core/diagnostics'
-import type { Automaton, Level, TestCase } from '../core/types'
+import { LIMITS } from '../core/limits'
+import { levelMode, type ActionId, type Automaton, type Level, type TestCase } from '../core/types'
 import {
+  checkDirectAttempt,
   checkLevel,
   checkTestCase,
   type LevelCheckResult,
@@ -54,6 +56,8 @@ export interface LevelSessionActions {
   /** "Diese Welt testen": restarts the debugger run on the selected world and plays it animated. */
   testSelected(): void
   testAll(): void
+  /** Direct-control levels (ADR-035): "Fertig" ends the attempt on the selected world. */
+  finishDirect(): void
   revealHint(): void
 }
 
@@ -75,6 +79,33 @@ export function automatonKey(automaton: Automaton): string {
     keys.set(automaton, key)
   }
   return key
+}
+
+/**
+ * A steered action sequence as a program without sensors (ADR-035): one state per 20 actions (the
+ * per-rule limit, PD-007), each with one unconditional rule. Used as the reference solution of a
+ * custom direct-control level, so solvability is checked by the same engine as every other level.
+ */
+export function actionSequenceAutomaton(actions: readonly ActionId[]): Automaton {
+  const size = LIMITS.actionsPerTransitionMax
+  const chunks = Array.from({ length: Math.max(1, Math.ceil(actions.length / size)) }, (_, i) =>
+    actions.slice(i * size, (i + 1) * size),
+  )
+  return {
+    startStateId: 'S1',
+    states: chunks.map((_, i) => ({
+      id: `S${String(i + 1)}`,
+      name: `Teil ${String(i + 1)}`,
+      selectedSensors: [],
+    })),
+    transitions: chunks.map((chunk, i) => ({
+      id: `t${String(i + 1)}`,
+      from: `S${String(i + 1)}`,
+      to: i === chunks.length - 1 ? 'STOP' : `S${String(i + 2)}`,
+      conditions: {},
+      actions: chunk,
+    })),
+  }
 }
 
 /** The result of a test world if it belongs to the current program and level revision. */
@@ -173,6 +204,12 @@ export function createLevelSession(
       })
       if (result.check.completed) progress.getState().markCompleted(levelId, current.revision)
     },
+    finishDirect: () => {
+      started()
+      const sim = simulation.getState()
+      const tc = testCase()
+      record(tc, checkDirectAttempt(tc, sim.practice ?? tc.world, sim.practiceActions))
+    },
     revealHint: () => {
       set({ hintsShown: Math.min(get().hintsShown + 1, level().hints?.length ?? 0) })
     },
@@ -183,6 +220,7 @@ export function createLevelSession(
     world: () => testCase().world,
     automaton: () => currentAutomaton(program.getState()),
     maxSteps: () => testCase().maxSteps,
+    practiceLimit: () => (levelMode(level()) === 'direct' ? testCase().maxSteps : undefined),
   })
 
   program.subscribe((state, previous) => {
@@ -210,10 +248,18 @@ export function createLevelSession(
     if (!isTerminal(status) || status === 'stoppedByUser') return
     // Only a new snapshot counts (speed changes or animation frames do not end a run again).
     if (previous.run?.snapshot === run.snapshot) return
-    const current = level()
     const tc = testCase()
+    record(tc, checkTestCase(currentAutomaton(program.getState()), tc))
+  }
+
+  /**
+   * Stores the result of one test world and completes the level once every required world passed
+   * with the same program. Direct-control levels have no program to edit, so their (unchanged,
+   * empty) program keys the results the same way.
+   */
+  function record(tc: TestCase, result: TestCaseResult): void {
+    const current = level()
     const automaton = currentAutomaton(program.getState())
-    const result = checkTestCase(automaton, tc)
     const worldResults = {
       ...session.getState().worldResults,
       [tc.id]: { automatonKey: automatonKey(automaton), levelRevision: current.revision, result },
