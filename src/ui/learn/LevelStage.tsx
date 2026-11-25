@@ -1,0 +1,293 @@
+// The world of the selected test world with compact tabs, its goals, "Diese Welt testen" (animated
+// run with adjustable speed) and a clear result (owner feedback on M5: points 2, 3, 4, 6, 7).
+import { useId, type KeyboardEvent } from 'react'
+import type { Level, TestCase } from '../../core/types'
+import { t, tPlural } from '../../i18n'
+import {
+  useLevelSession,
+  useProgramEditor,
+  useSimulation,
+  type LevelSessionStoreApi,
+  type ProgramEditorStoreApi,
+  type SimulationStoreApi,
+} from '../../state/hooks'
+import { currentWorldResult, selectedTestCase, type TestCaseResult } from '../../state/level-session'
+import { currentAutomaton } from '../../state/program-editor'
+import { SPEED_INTERVAL } from '../../state/simulation'
+import { Icon } from '../icons'
+import { describeDiagnostic } from '../program/labels'
+import { SimulationWorldPane } from '../simulation/SimulationWorldPane'
+import { SpeedSelect } from '../simulation/SpeedSelect'
+import { criterionText } from './criteria'
+
+interface Props {
+  readonly level: Level
+  readonly session: LevelSessionStoreApi
+  readonly program: ProgramEditorStoreApi
+  readonly simulation: SimulationStoreApi
+  readonly onDebug: () => void
+}
+
+type TabStatus = 'pass' | 'fail' | 'open'
+
+function useWorldStatus(level: Level, session: LevelSessionStoreApi, program: ProgramEditorStoreApi) {
+  const automaton = useProgramEditor(program, currentAutomaton)
+  const worldResults = useLevelSession(session, (s) => s.worldResults)
+  return (tc: TestCase): { status: TabStatus; result: TestCaseResult | undefined } => {
+    const result = currentWorldResult(worldResults, tc.id, automaton, level)
+    return { status: result === undefined ? 'open' : result.outcome === 'pass' ? 'pass' : 'fail', result }
+  }
+}
+
+const STATUS_TEXT = {
+  pass: 'learn.tabStatus.pass',
+  fail: 'learn.tabStatus.fail',
+  open: 'learn.tabStatus.open',
+} as const
+
+function WorldTabs({
+  level,
+  session,
+  program,
+  panelId,
+}: Omit<Props, 'simulation' | 'onDebug'> & { panelId: string }) {
+  const selected = useLevelSession(session, (s) => s.selectedTestCaseId)
+  const statusOf = useWorldStatus(level, session, program)
+  const ids = level.testCases.map((tc) => tc.id)
+  const select = (id: string) => {
+    session.getState().selectTestCase(id)
+  }
+  // Arrow keys move between tabs (WAI-ARIA tabs pattern, automatic activation).
+  const onKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
+    const index = ids.indexOf(selected)
+    const next =
+      e.key === 'ArrowRight'
+        ? ids[(index + 1) % ids.length]
+        : e.key === 'ArrowLeft'
+          ? ids.at(index - 1)
+          : undefined
+    if (next === undefined) return
+    e.preventDefault()
+    select(next)
+    document.getElementById(`world-tab-${next}`)?.focus()
+  }
+  return (
+    <div className="world-tabs" role="tablist" aria-label={t('learn.worldsHeading')}>
+      {level.testCases.map((tc) => {
+        const { status } = statusOf(tc)
+        const active = tc.id === selected
+        return (
+          <button
+            key={tc.id}
+            id={`world-tab-${tc.id}`}
+            type="button"
+            role="tab"
+            aria-selected={active}
+            aria-controls={panelId}
+            tabIndex={active ? 0 : -1}
+            className={`world-tab status-${status}`}
+            onClick={() => {
+              select(tc.id)
+            }}
+            onKeyDown={onKeyDown}
+          >
+            <span className="world-tab-icon" aria-hidden="true">
+              {status === 'pass' ? '✓' : status === 'fail' ? '✗' : '○'}
+            </span>
+            <span>{tc.name}</span>
+            <span className="visually-hidden">
+              {' – '}
+              {t(STATUS_TEXT[status])}
+              {tc.required ? '' : `, ${t('learn.optionalWorld')}`}
+            </span>
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
+function ResultBanner({
+  testCase,
+  result,
+  delayMs,
+  onDebug,
+}: {
+  testCase: TestCase
+  result: TestCaseResult
+  delayMs: number
+  onDebug: () => void
+}) {
+  const passed = result.outcome === 'pass'
+  const detail = (() => {
+    switch (result.outcome) {
+      case 'pass':
+        return t('learn.result.passText', {
+          world: testCase.name,
+          steps: tPlural('learn.steps', result.steps),
+        })
+      case 'fail':
+        return t('learn.result.failText', { steps: tPlural('learn.steps', result.steps) })
+      case 'stepLimitExceeded':
+        return t('learn.result.limitText', { max: testCase.maxSteps })
+      case 'error':
+      case 'cancelled':
+        return t('learn.result.errorText')
+    }
+  })()
+  return (
+    <div
+      className={`result-banner ${passed ? 'is-pass' : 'is-fail'}`}
+      role="status"
+      style={{ animationDelay: `${String(delayMs)}ms` }}
+    >
+      <span className="result-icon" aria-hidden="true">
+        <Icon name={passed ? 'check' : 'cross'} />
+      </span>
+      <div className="result-body">
+        <p className="result-title">{passed ? t('learn.result.passTitle') : t('learn.result.failTitle')}</p>
+        <p>{detail}</p>
+        {result.failedCriteria.length > 0 && (
+          <ul>
+            {result.failedCriteria.map((f) => {
+              const c = testCase.successCriteria.all[f.index]
+              return (
+                <li key={f.index}>
+                  {t('learn.notMet', { goal: c === undefined ? f.type : criterionText(c) })}
+                </li>
+              )
+            })}
+          </ul>
+        )}
+        {!passed && (
+          <button type="button" className="tool-button" onClick={onDebug}>
+            <Icon name="stepForward" />
+            <span>{t('learn.debug', { world: testCase.name })}</span>
+          </button>
+        )}
+      </div>
+    </div>
+  )
+}
+
+export function LevelStage({ level, session, program, simulation, onDebug }: Props) {
+  const panelId = useId()
+  const selectedId = useLevelSession(session, (s) => s.selectedTestCaseId)
+  const testErrors = useLevelSession(session, (s) => s.testErrors)
+  const automaton = useProgramEditor(program, currentAutomaton)
+  const status = useSimulation(simulation, (s) => s.run?.snapshot.status)
+  const runStep = useSimulation(simulation, (s) => s.run?.snapshot.step)
+  const speed = useSimulation(simulation, (s) => s.speed)
+  const practicing = useSimulation(simulation, (s) => s.practice !== undefined)
+  const testCase = selectedTestCase(level, selectedId)
+  const { result } = useWorldStatus(level, session, program)(testCase)
+  const running = status === 'running'
+  const paused = status === 'paused'
+  // Show the result once the run of this world has ended (after the last step's animation).
+  const ended = status !== undefined && !running && !paused && status !== 'ready'
+  const showResult = result !== undefined && (status === undefined || ended)
+  const sim = () => simulation.getState()
+
+  return (
+    <section className="level-stage" aria-labelledby={`${panelId}-heading`}>
+      <h2 id={`${panelId}-heading`} className="visually-hidden">
+        {t('learn.worldsHeading')}
+      </h2>
+      <WorldTabs level={level} session={session} program={program} panelId={panelId} />
+      <div id={panelId} role="tabpanel" aria-labelledby={`world-tab-${testCase.id}`} className="world-panel">
+        <SimulationWorldPane
+          simulation={simulation}
+          baseWorld={testCase.world}
+          heading={t('level.worldHeading', { world: testCase.name })}
+          compact
+        />
+        <div className="test-bar" role="group" aria-label={t('learn.testControls')}>
+          {running ? (
+            <button
+              type="button"
+              className="button"
+              onClick={() => {
+                sim().pause()
+              }}
+            >
+              <Icon name="pause" /> {t('simulation.pause')}
+            </button>
+          ) : paused ? (
+            <button
+              type="button"
+              className="button primary"
+              onClick={() => {
+                sim().play()
+              }}
+            >
+              <Icon name="play" /> {t('simulation.resume')}
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="button primary test-button"
+              onClick={() => {
+                session.getState().testSelected()
+              }}
+            >
+              <Icon name="play" /> {t('learn.testThisWorld', { world: testCase.name })}
+            </button>
+          )}
+          {(running || paused) && (
+            <button
+              type="button"
+              className="tool-button"
+              onClick={() => {
+                sim().stop()
+              }}
+            >
+              <Icon name="stop" />
+              <span>{t('simulation.stop')}</span>
+            </button>
+          )}
+          {((status !== undefined && !running && !paused) || practicing) && (
+            <button
+              type="button"
+              className="tool-button"
+              onClick={() => {
+                sim().reset()
+              }}
+            >
+              <Icon name="reset" />
+              <span>{t('simulation.reset')}</span>
+            </button>
+          )}
+          <SpeedSelect simulation={simulation} />
+          {(running || paused) && runStep !== undefined && (
+            <span className="muted">{tPlural('learn.stepCounter', runStep)}</span>
+          )}
+        </div>
+        {testErrors.length > 0 && (
+          <div className="rejection" role="alert">
+            <p>
+              <strong>{t('simulation.cannotStart')}</strong>
+            </p>
+            <ul>
+              {testErrors.map((d, i) => (
+                <li key={`${d.code}-${String(i)}`}>{describeDiagnostic(automaton, d).detail}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {showResult && (
+          <ResultBanner
+            key={`${testCase.id}-${String(runStep ?? -1)}`}
+            testCase={testCase}
+            result={result}
+            delayMs={status === undefined ? 0 : Math.round(SPEED_INTERVAL[speed] * 0.8)}
+            onDebug={() => {
+              // Debugging starts at step 0 of this world.
+              sim().reset()
+              onDebug()
+            }}
+          />
+        )}
+      </div>
+    </section>
+  )
+}

@@ -14,9 +14,11 @@ interface Props {
   /** Shown read-only while neither a run nor a practice copy exists. */
   readonly baseWorld?: World
   readonly heading?: string
+  /** Level stage: heading only for screen readers, object list folded away below the world. */
+  readonly compact?: boolean
 }
 
-export function SimulationWorldPane({ simulation, baseWorld, heading }: Props) {
+export function SimulationWorldPane({ simulation, baseWorld, heading, compact = false }: Props) {
   const snapshot = useSimulation(simulation, (s) => s.run?.snapshot)
   const practice = useSimulation(simulation, (s) => s.practice)
   const animation = useSimulation(simulation, (s) => s.animation)
@@ -40,8 +42,10 @@ export function SimulationWorldPane({ simulation, baseWorld, heading }: Props) {
         : undefined
   return (
     <section className="world-editor simulation-world" aria-labelledby="simulation-world-heading">
-      <h2 id="simulation-world-heading">{heading ?? t('sandbox.view.world')}</h2>
-      {banner !== undefined && (
+      <h2 id="simulation-world-heading" className={compact ? 'visually-hidden' : undefined}>
+        {heading ?? t('sandbox.view.world')}
+      </h2>
+      {banner !== undefined && !compact && (
         <div className="notice simulation-banner" role="status">
           <p>{banner}</p>
           <button
@@ -66,9 +70,16 @@ export function SimulationWorldPane({ simulation, baseWorld, heading }: Props) {
           animation={currentAnimation}
           animationMs={Math.round(SPEED_INTERVAL[speed] * 0.8)}
         />
-        <aside className="world-side">
-          <WorldDescription world={world} />
-        </aside>
+        {compact ? (
+          <details className="world-details">
+            <summary>{t('level.worldDetails')}</summary>
+            <WorldDescription world={world} />
+          </details>
+        ) : (
+          <aside className="world-side">
+            <WorldDescription world={world} />
+          </aside>
+        )}
       </div>
     </section>
   )

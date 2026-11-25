@@ -20,14 +20,15 @@ import { DirectControl } from '../simulation/DirectControl'
 import { SimulationWorldPane } from '../simulation/SimulationWorldPane'
 import { useMediaQuery } from '../useMediaQuery'
 import { OnboardingGuide } from './OnboardingGuide'
-import { TaskPanel } from './TaskPanel'
+import { LevelStage } from './LevelStage'
+import { LevelSummary } from './LevelSummary'
+import { TaskCard } from './TaskCard'
 import '../styles/world-editor.css'
 import '../styles/sandbox.css'
 import '../styles/levels.css'
 
 const VIEW_LABELS = {
   task: 'level.view.task',
-  world: 'sandbox.view.world',
   table: 'sandbox.view.table',
   graph: 'sandbox.view.graph',
   debugger: 'sandbox.view.debugger',
@@ -161,29 +162,21 @@ function LevelWorkspace({
     </header>
   )
   const guide = showOnboarding ? <OnboardingGuide program={program} simulation={simulation} /> : null
-  const task = (
-    <TaskPanel
-      level={level}
-      builtIn={builtIn}
-      session={session}
-      program={program}
-      simulation={simulation}
-      onDebug={() => {
-        if (!wide) goTo('debugger')
-      }}
-    />
-  )
-  const world = (
-    <SimulationWorldPane
-      simulation={simulation}
-      baseWorld={testCase.world}
-      heading={t('level.worldHeading', { world: testCase.name })}
-    />
-  )
-  const debuggerPanel = (
+  const stage = (
     <>
-      <DebuggerPanel simulation={simulation} program={program} limitEditable={false} />
-      <DirectControl simulation={simulation} />
+      <TaskCard level={level} session={session} />
+      <LevelStage
+        level={level}
+        session={session}
+        program={program}
+        simulation={simulation}
+        onDebug={() => {
+          if (!wide) goTo('debugger')
+          else document.getElementById('debugger-heading')?.scrollIntoView({ block: 'start' })
+        }}
+      />
+      {wide && guide}
+      <LevelSummary level={level} builtIn={builtIn} session={session} program={program} />
     </>
   )
 
@@ -191,12 +184,16 @@ function LevelWorkspace({
     return (
       <main className="sandbox sandbox-wide level-page" id="main">
         {header}
-        {guide}
         <div className="sandbox-grid">
           <div className="sandbox-column">
-            {task}
-            {world}
-            {debuggerPanel}
+            {stage}
+            <DebuggerPanel
+              simulation={simulation}
+              program={program}
+              limitEditable={false}
+              showSpeed={false}
+            />
+            <DirectControl simulation={simulation} />
           </div>
           <section className="sandbox-program" aria-labelledby="program-heading">
             <h2 id="program-heading">{t('sandbox.programHeading')}</h2>
@@ -216,9 +213,7 @@ function LevelWorkspace({
     <main className="sandbox sandbox-narrow level-page" id="main">
       {header}
       <Tabs levelId={levelId} views={LEVEL_VIEWS} current={view} label="level.views" />
-      {guide}
-      {view === 'task' && task}
-      {view === 'world' && world}
+      {view === 'task' && stage}
       {(view === 'table' || view === 'graph') && (
         <section className="sandbox-program" aria-labelledby="program-heading">
           <h2 id="program-heading">{t(VIEW_LABELS[view])}</h2>
@@ -227,10 +222,16 @@ function LevelWorkspace({
       )}
       {view === 'debugger' && (
         <>
-          {world}
-          {debuggerPanel}
+          <SimulationWorldPane
+            simulation={simulation}
+            baseWorld={testCase.world}
+            heading={t('level.worldHeading', { world: testCase.name })}
+          />
+          <DebuggerPanel simulation={simulation} program={program} limitEditable={false} />
+          <DirectControl simulation={simulation} />
         </>
       )}
+      {guide}
     </main>
   )
 }

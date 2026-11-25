@@ -4,7 +4,13 @@ import type { Automaton } from '../core/types'
 import { createWorld } from '../core/world-commands'
 import { BUILTIN_LEVELS } from '../content/levels'
 import { createLevelLibrary, findLevel, solvability } from './level-library'
-import { createLevelSession, resultsCurrent, selectedTestCase } from './level-session'
+import {
+  canTestAll,
+  createLevelSession,
+  currentWorldResult,
+  resultsCurrent,
+  selectedTestCase,
+} from './level-session'
 import { formatRoute, parseHash } from './navigation'
 import { completedSteps, createOnboardingStore, ONBOARDING_FLAG } from './onboarding'
 import { createProgressStore, newVersionAvailable, statusOf } from './progress'
@@ -275,5 +281,72 @@ describe('learn and create routes', () => {
     expect(formatRoute({ area: 'level', levelId: 'L01', view: 'table' })).toBe('#/learn/L01/table')
     expect(formatRoute({ area: 'create' })).toBe('#/create')
     expect(formatRoute({ area: 'editLevel', levelId: 'custom-1' })).toBe('#/create/custom-1')
+  })
+})
+
+describe('testing one world first (owner feedback on M5)', () => {
+  const L01 = 'L01-vor-dem-felsen'
+  const playToEnd = (session: ReturnType<typeof createLevelSession>) => {
+    session.simulation.getState().setSpeed('max')
+    session.session.getState().testSelected()
+    for (let i = 0; i < 10 && session.simulation.getState().run?.snapshot.status === 'running'; i++)
+      session.simulation.getState().tick()
+  }
+
+  it('"Diese Welt testen" plays the run; its end is the result of that world', () => {
+    const { progress, library } = setup()
+    const session = createLevelSession(L01, library, progress)
+    writeWalker(session)
+    const level = findLevel(library.getState(), L01)?.level
+    if (level === undefined) throw new Error('missing level')
+    const automaton = session.program.getState().history.present.automaton
+    const s = () => session.session.getState()
+    expect(canTestAll(s(), automaton, level)).toBe(false)
+    playToEnd(session)
+    expect(session.simulation.getState().run?.snapshot.status).toBe('haltedNormally')
+    expect(currentWorldResult(s().worldResults, 'main', automaton, level)?.outcome).toBe('pass')
+    expect(canTestAll(s(), automaton, level)).toBe(true)
+    // One world is not the whole level.
+    expect(statusOf(progress.getState(), L01, 1)).toBe('inProgress')
+  })
+
+  it('passing every required world one by one completes the level', () => {
+    const { progress, library } = setup()
+    const session = createLevelSession(L01, library, progress)
+    writeWalker(session)
+    playToEnd(session)
+    session.session.getState().selectTestCase('variant-1')
+    playToEnd(session)
+    expect(statusOf(progress.getState(), L01, 1)).toBe('completed')
+  })
+
+  it('a manual stop is no result; changing the program makes results outdated', () => {
+    const { progress, library } = setup()
+    const session = createLevelSession(L01, library, progress)
+    writeWalker(session)
+    session.simulation.getState().setSpeed('slow')
+    session.session.getState().testSelected()
+    session.simulation.getState().tick()
+    session.simulation.getState().stop()
+    expect(session.session.getState().worldResults).toEqual({})
+
+    playToEnd(session)
+    const level = findLevel(library.getState(), L01)?.level
+    if (level === undefined) throw new Error('missing level')
+    session.program.getState().addState()
+    const changed = session.program.getState().history.present.automaton
+    expect(
+      currentWorldResult(session.session.getState().worldResults, 'main', changed, level),
+    ).toBeUndefined()
+    expect(canTestAll(session.session.getState(), changed, level)).toBe(false)
+  })
+
+  it('a failing world records the failed goal', () => {
+    const { progress, library } = setup()
+    const session = createLevelSession(L01, library, progress)
+    session.program.getState().addTransition('s1', 'STOP')
+    playToEnd(session)
+    expect(session.session.getState().worldResults.main?.result.outcome).toBe('fail')
+    expect(session.session.getState().worldResults.main?.result.failedCriteria[0]?.type).toBe('pandaAt')
   })
 })

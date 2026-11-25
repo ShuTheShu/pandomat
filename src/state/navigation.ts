@@ -5,8 +5,8 @@ import { createStore } from 'zustand/vanilla'
 export const SANDBOX_VIEWS = ['world', 'table', 'graph', 'debugger'] as const
 export type SandboxView = (typeof SANDBOX_VIEWS)[number]
 
-/** Views of a level in learn mode; on narrow screens one per page, the task comes first. */
-export const LEVEL_VIEWS = ['task', 'world', 'table', 'graph', 'debugger'] as const
+/** Views of a level in learn mode; on narrow screens one per page. The task view shows the world too. */
+export const LEVEL_VIEWS = ['task', 'table', 'graph', 'debugger'] as const
 export type LevelView = (typeof LEVEL_VIEWS)[number]
 
 export type Route =

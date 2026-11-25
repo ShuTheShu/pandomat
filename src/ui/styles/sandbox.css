@@ -87,10 +87,20 @@
   z-index: 5;
 }
 
-/* WCAG 2.4.11: scrolling to a focused or targeted control keeps it below the sticky view tabs
-   (two rows of tabs on phones). */
+/* One row of view tabs on phones (scrolls sideways if a translation gets longer). */
+.sandbox-narrow .view-tabs ul {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+
+.sandbox-narrow .view-tabs a {
+  padding: 0 var(--space-2);
+  white-space: nowrap;
+}
+
+/* WCAG 2.4.11: scrolling to a focused or targeted control keeps it below the sticky view tabs. */
 html:has(.sandbox-narrow) {
-  scroll-padding-top: 7.5rem;
+  scroll-padding-top: 4.5rem;
 }
 
 .program-pane {

@@ -4,7 +4,13 @@ import { createStore, type StoreApi } from 'zustand/vanilla'
 import { canonicalAutomaton, canonicalJson } from '../core/canonical'
 import type { Diagnostic } from '../core/diagnostics'
 import type { Automaton, Level, TestCase } from '../core/types'
-import { checkLevel, type LevelCheckResult } from '../simulation/level-checker'
+import {
+  checkLevel,
+  checkTestCase,
+  type LevelCheckResult,
+  type TestCaseResult,
+} from '../simulation/level-checker'
+import { isTerminal } from '../simulation/run'
 import { findLevel, type LevelLibraryStore } from './level-library'
 import {
   createProgramEditorStore,
@@ -24,9 +30,20 @@ export interface TestRun {
   readonly check: LevelCheckResult
 }
 
+/** Result of one test world for one program (semantic form) and level revision. */
+export type { TestCaseResult }
+
+export interface WorldResult {
+  readonly automatonKey: string
+  readonly levelRevision: number
+  readonly result: TestCaseResult
+}
+
 export interface LevelSessionState {
   readonly selectedTestCaseId: string
   readonly results: TestRun | undefined
+  /** Latest result per test world: from "Diese Welt testen", any run that ends, or "Alle Welten testen". */
+  readonly worldResults: Readonly<Record<string, WorldResult>>
   /** Validation errors that prevented "Alle Welten testen". */
   readonly testErrors: readonly Diagnostic[]
   readonly hintsShown: number
@@ -34,6 +51,8 @@ export interface LevelSessionState {
 
 export interface LevelSessionActions {
   selectTestCase(id: string): void
+  /** "Diese Welt testen": restarts the debugger run on the selected world and plays it animated. */
+  testSelected(): void
   testAll(): void
   revealHint(): void
 }
@@ -56,6 +75,25 @@ export function automatonKey(automaton: Automaton): string {
     keys.set(automaton, key)
   }
   return key
+}
+
+/** The result of a test world if it belongs to the current program and level revision. */
+export function currentWorldResult(
+  worldResults: LevelSessionState['worldResults'],
+  testCaseId: string,
+  automaton: Automaton,
+  level: Level,
+): TestCaseResult | undefined {
+  const entry = worldResults[testCaseId]
+  if (entry === undefined) return undefined
+  return entry.automatonKey === automatonKey(automaton) && entry.levelRevision === level.revision
+    ? entry.result
+    : undefined
+}
+
+/** "Alle Welten testen" is unlocked once the selected world passed with the current program. */
+export function canTestAll(s: LevelSessionState, automaton: Automaton, level: Level): boolean {
+  return currentWorldResult(s.worldResults, s.selectedTestCaseId, automaton, level)?.outcome === 'pass'
 }
 
 /** Results are valid only for the current program semantics and level revision. */
@@ -100,12 +138,20 @@ export function createLevelSession(
   const session = createStore<LevelSessionStore>()((set, get) => ({
     selectedTestCaseId: selectedTestCase(level(), 'main').id,
     results: undefined,
+    worldResults: {},
     testErrors: [],
     hintsShown: 0,
     selectTestCase: (id) => {
       if (id === get().selectedTestCaseId) return
       set({ selectedTestCaseId: selectedTestCase(level(), id).id })
       simulation.getState().reset()
+    },
+    testSelected: () => {
+      started()
+      const sim = simulation.getState()
+      sim.reset()
+      sim.play()
+      set({ testErrors: simulation.getState().startErrors })
     },
     testAll: () => {
       started()
@@ -116,13 +162,14 @@ export function createLevelSession(
         set({ testErrors: result.errors, results: undefined })
         return
       }
+      const key = automatonKey(automaton)
+      const worldResults = { ...get().worldResults }
+      for (const r of result.check.results)
+        worldResults[r.testCaseId] = { automatonKey: key, levelRevision: current.revision, result: r }
       set({
         testErrors: [],
-        results: {
-          automatonKey: automatonKey(automaton),
-          levelRevision: current.revision,
-          check: result.check,
-        },
+        worldResults,
+        results: { automatonKey: key, levelRevision: current.revision, check: result.check },
       })
       if (result.check.completed) progress.getState().markCompleted(levelId, current.revision)
     },
@@ -148,7 +195,39 @@ export function createLevelSession(
   })
   simulation.subscribe((state, previous) => {
     if (state.run !== undefined && previous.run === undefined) started()
+    recordFinishedRun(state, previous)
   })
+
+  /**
+   * A run that ends (normally, with an error or at the step limit) is a test of its world: the
+   * simulation is deterministic, so the result equals the headless check. Manual stops and stale
+   * runs (program or level changed meanwhile) are not results.
+   */
+  function recordFinishedRun(state: SimulationStore, previous: SimulationStore): void {
+    const run = state.run
+    if (run === undefined || run.stale) return
+    const status = run.snapshot.status
+    if (!isTerminal(status) || status === 'stoppedByUser') return
+    // Only a new snapshot counts (speed changes or animation frames do not end a run again).
+    if (previous.run?.snapshot === run.snapshot) return
+    const current = level()
+    const tc = testCase()
+    const automaton = currentAutomaton(program.getState())
+    const result = checkTestCase(automaton, tc)
+    const worldResults = {
+      ...session.getState().worldResults,
+      [tc.id]: { automatonKey: automatonKey(automaton), levelRevision: current.revision, result },
+    }
+    session.setState({ worldResults })
+    // All required worlds passed with this program: the level is completed (same as "Alle Welten testen").
+    const all = current.testCases
+      .filter((x) => x.required)
+      .every(
+        (x) =>
+          currentWorldResult(session.getState().worldResults, x.id, automaton, current)?.outcome === 'pass',
+      )
+    if (all) progress.getState().markCompleted(levelId, current.revision)
+  }
   // A changed custom level (new revision or edited test worlds) invalidates a running simulation.
   library.subscribe((state, previous) => {
     if (findLevel(state, levelId)?.level !== findLevel(previous, levelId)?.level)

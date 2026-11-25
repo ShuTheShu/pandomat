@@ -130,11 +130,12 @@
   background: #fff;
 }
 
-/* Level workspace */
+/* Level workspace (owner feedback on M5: world visible at once, compact tabs, clear results) */
 .level-header {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
   grid-column: 1 / -1;
 }
 
@@ -147,10 +148,15 @@
   margin: 0;
 }
 
-.task-panel {
+.level-header .level-actions {
+  margin-left: auto;
+}
+
+.task-card,
+.level-summary {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-2);
   min-width: 0;
   padding: var(--space-3);
   border-radius: var(--radius-card);
@@ -158,14 +164,19 @@
   box-shadow: var(--shadow-card);
 }
 
-.task-panel h2,
-.task-panel h3 {
+.task-card h2,
+.level-summary h2 {
   margin: 0;
   font-size: 1.1rem;
 }
 
-.task-panel p {
+.task-card p,
+.level-summary p {
   margin: 0;
+}
+
+.task-description {
+  font-size: 1.05rem;
 }
 
 .hints {
@@ -175,36 +186,19 @@
   gap: var(--space-2);
 }
 
-.hints ol,
-.result ul {
-  margin: 0;
-  padding-left: var(--space-4);
-}
-
-.result {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-1);
-  margin-top: var(--space-1);
-}
-
-.test-world-select {
-  display: flex;
-  align-items: flex-start;
+/* A real button with a lamp icon: hints must not look like plain text. */
+.hint-button {
   gap: var(--space-2);
-  min-height: var(--touch-target);
-  cursor: pointer;
+  border-color: #b07d00;
+  background: #fff8e1;
+  color: #5c4100;
 }
 
-.test-world-select input {
-  width: 1.25rem;
-  height: 1.25rem;
-  margin-top: 0.15rem;
-  accent-color: var(--color-moss);
+.hint-button:hover {
+  background: #ffefc2;
 }
 
-.test-worlds {
+.hint-list {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
@@ -213,43 +207,232 @@
   list-style: none;
 }
 
-.test-world {
+.hint {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-left: 5px solid #b07d00;
+  border-radius: 8px;
+  background: #fff8e1;
+}
+
+.level-stage {
   display: flex;
   flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.world-tabs {
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--space-1);
-  padding: var(--space-2) var(--space-3);
+}
+
+.world-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--touch-target);
+  padding: 0 var(--space-3);
   border: 2px solid var(--color-sand);
-  border-radius: 10px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--color-ink);
+  font: inherit;
+  cursor: pointer;
 }
 
-.test-world.is-selected {
-  border-color: var(--color-moss);
+.world-tab[aria-selected='true'] {
+  border-color: var(--color-moss-dark);
+  background: #eef4e6;
+  font-weight: 700;
 }
 
-.goals {
+.world-tab:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.world-tab-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.world-tab.status-pass .world-tab-icon {
+  background: var(--color-moss);
+  color: #fff;
+}
+
+.world-tab.status-fail .world-tab-icon {
+  background: var(--color-blossom-dark);
+  color: #fff;
+}
+
+.world-tab.status-open .world-tab-icon {
+  color: var(--color-ink-muted);
+}
+
+.world-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.world-goals {
   margin: 0;
-  padding-left: var(--space-4);
-  font-size: 0.95rem;
 }
 
-.result-pass {
-  color: var(--color-moss-dark);
-  font-weight: 600;
+.level-page .world-canvas {
+  height: min(52vh, 32rem);
 }
 
-.result-fail,
-.result-error,
-.result-stepLimitExceeded,
-.result-cancelled {
-  color: var(--color-blossom-dark);
-  font-weight: 600;
+.level-page .simulation-world .world-editor-body {
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.test-all {
+.world-details summary {
+  min-height: var(--touch-target);
+  padding: var(--space-2) 0;
+  cursor: pointer;
+}
+
+.test-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.test-button {
   gap: var(--space-2);
+  font-size: 1.05rem;
+}
+
+.speed-select {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 600;
+}
+
+.speed-select select {
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-ink-muted);
+  border-radius: 8px;
+  font: inherit;
+}
+
+/* Results: icon, colour, title and text – never colour alone (PD-010). */
+.result-banner,
+.celebration {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-card);
+  border: 3px solid;
+  animation: result-in 320ms ease-out both;
+}
+
+.result-banner.is-pass,
+.celebration {
+  border-color: var(--color-moss);
+  background: #eef6e4;
+}
+
+.result-banner.is-fail {
+  border-color: var(--color-terracotta);
+  background: #fdf0ea;
+}
+
+.result-icon,
+.celebration-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  color: #fff;
+}
+
+.result-icon .icon,
+.celebration-icon .icon {
+  width: 1.8rem;
+  height: 1.8rem;
+  stroke-width: 3;
+}
+
+.is-pass .result-icon,
+.celebration-icon {
+  background: var(--color-moss);
+}
+
+.is-fail .result-icon {
+  background: var(--color-terracotta);
+}
+
+.result-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+.result-body p,
+.celebration p {
+  margin: 0;
+}
+
+.result-body ul {
+  margin: 0;
+  padding-left: var(--space-4);
+}
+
+.result-title {
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.celebration .result-title {
+  font-size: 1.5rem;
+}
+
+.celebration .level-actions {
+  margin-top: var(--space-2);
+}
+
+.test-all-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+@keyframes result-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .result-banner,
+  .celebration {
+    animation: none;
+  }
 }
 
 .notice.success p,
@@ -448,4 +631,22 @@
 
 .pack-select {
   align-self: flex-start;
+}
+
+@media (max-width: 767px) {
+  .level-header h1 {
+    font-size: 1.2rem;
+  }
+
+  .level-header .level-meta {
+    font-size: 0.85rem;
+  }
+
+  .level-header .level-actions {
+    margin-left: 0;
+  }
+
+  .task-description {
+    font-size: 1rem;
+  }
 }

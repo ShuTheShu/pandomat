@@ -11,7 +11,8 @@ import {
   type SimulationStoreApi,
 } from '../../state/hooks'
 import { currentAutomaton } from '../../state/program-editor'
-import { isTerminal, SPEEDS, type RunStatus, type Speed } from '../../state/simulation'
+import { isTerminal, type RunStatus } from '../../state/simulation'
+import { SpeedSelect } from './SpeedSelect'
 import { Icon, type IconName } from '../icons'
 import {
   actionLabel,
@@ -32,14 +33,6 @@ const STATUS_LABELS = {
   error: 'simulation.status.error',
   stepLimitExceeded: 'simulation.status.stepLimitExceeded',
 } as const satisfies Record<RunStatus, MessageKey>
-
-const SPEED_LABELS = {
-  slow: 'simulation.speeds.slow',
-  normal: 'simulation.speeds.normal',
-  fast: 'simulation.speeds.fast',
-  veryFast: 'simulation.speeds.veryFast',
-  max: 'simulation.speeds.max',
-} as const satisfies Record<Speed, MessageKey>
 
 function ControlButton(props: {
   icon: IconName
@@ -67,15 +60,15 @@ interface Props {
   readonly program: ProgramEditorStoreApi
   /** Levels fix the limit per test world (PD-005); the sandbox limit is editable. */
   readonly limitEditable?: boolean
+  /** The level page shows the speed next to its test controls instead. */
+  readonly showSpeed?: boolean
 }
 
-export function DebuggerPanel({ simulation, program, limitEditable = true }: Props) {
+export function DebuggerPanel({ simulation, program, limitEditable = true, showSpeed = true }: Props) {
   const run = useSimulation(simulation, (s) => s.run)
-  const speed = useSimulation(simulation, (s) => s.speed)
   const maxSteps = useSimulation(simulation, (s) => s.maxSteps)
   const startErrors = useSimulation(simulation, (s) => s.startErrors)
   const automaton: Automaton = useProgramEditor(program, currentAutomaton)
-  const speedId = useId()
   const limitId = useId()
   const historyId = useId()
   const sim = () => simulation.getState()
@@ -146,21 +139,7 @@ export function DebuggerPanel({ simulation, program, limitEditable = true }: Pro
         />
       </div>
       <div className="debugger-settings">
-        <label htmlFor={speedId}>{t('simulation.speed')}</label>
-        <select
-          id={speedId}
-          value={speed}
-          onChange={(e) => {
-            const next = SPEEDS.find((x) => x === e.target.value)
-            if (next !== undefined) sim().setSpeed(next)
-          }}
-        >
-          {SPEEDS.map((s) => (
-            <option key={s} value={s}>
-              {t(SPEED_LABELS[s])}
-            </option>
-          ))}
-        </select>
+        {showSpeed && <SpeedSelect simulation={simulation} />}
         {limitEditable && (
           <>
             <label htmlFor={limitId}>{t('simulation.maxSteps')}</label>

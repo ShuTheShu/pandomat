@@ -1,6 +1,5 @@
 // Learn mode, progress, onboarding and the level editor (M5: PD-002, PD-004, PD-009, ADR-016,
-// acceptance EDIT-01..05, PROG-01..04, REF-05) in every browser/viewport project.
-// Progress and custom levels live in memory until M6, so every flow navigates by links, not reloads.
+// acceptance EDIT-01..04, PROG-01..04, REF-05; owner feedback on M5) in every browser/viewport project.
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { openWorldEditor } from './support'
@@ -9,10 +8,7 @@ const narrow = (page: Page) => (page.viewportSize()?.width ?? 0) < 1024
 const L01 = 'Vor dem Felsen anhalten'
 
 /** Level view tabs exist only on narrow screens; wide screens show task, world and debugger together. */
-async function levelView(
-  page: Page,
-  view: 'Aufgabe' | 'Welt' | 'Tabelle' | 'Graph' | 'Debugger',
-): Promise<void> {
+async function levelView(page: Page, view: 'Aufgabe' | 'Tabelle' | 'Graph' | 'Debugger'): Promise<void> {
   if (!narrow(page) && view !== 'Tabelle' && view !== 'Graph') return
   await page.getByRole('link', { name: view, exact: true }).click()
 }
@@ -37,9 +33,15 @@ async function buildWalker(page: Page): Promise<void> {
 /** PD-010: no serious/critical WCAG 2.2 AA violations and no horizontal overflow. */
 async function expectAccessible(page: Page, label: string): Promise<void> {
   await page.waitForLoadState('networkidle')
-  const results = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-    .analyze()
+  // Measure final colours, not a fade-in in progress.
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running'))
+  const builder = new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+  // In Playwright's Firefox build these two rules crash the content process once any <select> of
+  // the app was focused or changed (reproduced with axe.run directly, without PixiJS and without
+  // stylesheets; a static page with a select does not crash). They run in Chromium and WebKit.
+  if (page.context().browser()?.browserType().name() === 'firefox')
+    builder.disableRules(['nested-interactive', 'aria-allowed-attr'])
+  const results = await builder.analyze()
   const blocking = results.violations
     .filter((v) => v.impact === 'serious' || v.impact === 'critical')
     .map((v) => `${label}: ${v.id}: ${v.help} (${v.nodes.map((n) => n.target.join(' ')).join(', ')})`)
@@ -48,14 +50,26 @@ async function expectAccessible(page: Page, label: string): Promise<void> {
   expect(overflow, label).toBeLessThanOrEqual(0)
 }
 
-const task = (page: Page) => page.getByRole('region', { name: 'Aufgabe' })
+const stage = (page: Page) => page.locator('.level-stage')
+const summary = (page: Page) => page.getByRole('region', { name: 'Alle Testwelten' })
+const worldTab = (page: Page, name: string) =>
+  stage(page).getByRole('tab', { name: new RegExp(`^${name} – `) })
+
+/** "„world“ testen" at the given speed; waits for the result banner. */
+async function testWorld(page: Page, world: string, speed = 'max'): Promise<void> {
+  await levelView(page, 'Aufgabe')
+  await stage(page).getByLabel('Tempo').selectOption(speed)
+  await stage(page)
+    .getByRole('button', { name: `„${world}“ testen` })
+    .click()
+  await expect(stage(page).locator('.result-banner')).toBeVisible({ timeout: 20_000 })
+}
 
 test('the learning path lists all built-in levels without progress and passes axe', async ({ page }) => {
   await page.goto('/#/learn')
   await expect(page.getByRole('heading', { level: 1, name: 'Lernen' })).toBeVisible()
   // The section is located by its heading, not getByRole('region'): in Playwright's Firefox build a
-  // region role query followed by axe on this page crashed the content process reproducibly, while
-  // the same queries on other pages and every other role query did not (progress.md, M5).
+  // region role query followed by axe on this page crashed the content process (progress.md, M5).
   const path = page.locator('section', { has: page.getByRole('heading', { level: 2, name: 'Lernpfad' }) })
   await expect(path.getByRole('listitem')).toHaveCount(9)
   await expect(path).toContainText('0 von 9 Leveln abgeschlossen')
@@ -64,75 +78,128 @@ test('the learning path lists all built-in levels without progress and passes ax
   await expectAccessible(page, 'learn list')
 })
 
-test('solving L01 in all test worlds completes the level and shows it in the path', async ({ page }) => {
+test('the world is visible at once; test worlds are compact tabs with arrow-key navigation', async ({
+  page,
+}) => {
+  await openLevel(page, L01)
+  // The data notice is shown once; a learner dismisses it like this.
+  await page.getByRole('button', { name: 'Hinweis ausblenden' }).click()
+  const world = stage(page).getByRole('application')
+  await expect(world).toBeInViewport()
+  await expect(worldTab(page, 'Hauptwelt')).toHaveAttribute('aria-selected', 'true')
+  await expect(worldTab(page, 'Hauptwelt')).toHaveAccessibleName('Hauptwelt – noch nicht getestet')
+  await worldTab(page, 'Hauptwelt').focus()
+  await page.keyboard.press('ArrowRight')
+  await expect(worldTab(page, 'Testwelt 2')).toHaveAttribute('aria-selected', 'true')
+  await expect(worldTab(page, 'Testwelt 2')).toBeFocused()
+  // Exact goals are only shown when a world was not passed (owner feedback).
+  await expect(stage(page)).not.toContainText('Panda steht auf Feld')
+})
+
+test('"Alle Welten testen" unlocks after the selected world passed; passing all completes the level', async ({
+  page,
+}) => {
   await openLevel(page, L01)
   await expect(page.locator('.level-header')).toContainText('Noch nicht begonnen')
-  await buildWalker(page)
+  const testAll = summary(page).getByRole('button', { name: 'Alle Welten testen (2 Welten)' })
   await levelView(page, 'Aufgabe')
-  await task(page).getByRole('button', { name: 'Alle Welten testen' }).click()
-  await expect(task(page).getByText('Bestanden ✓')).toHaveCount(2)
-  await expect(task(page).getByRole('status')).toContainText('Das Level ist abgeschlossen.')
-  await expect(page.locator('.level-header')).toContainText('Abgeschlossen ✓')
+  await expect(testAll).toBeDisabled()
+  await expect(summary(page)).toContainText('Teste zuerst die gewählte Welt erfolgreich')
 
-  // Changing the program makes the results stale instead of silently keeping them.
+  await buildWalker(page)
+  await testWorld(page, 'Hauptwelt')
+  const banner = stage(page).locator('.result-banner')
+  await expect(banner).toContainText('Bestanden!')
+  await expect(banner).toContainText('„Hauptwelt“ nach 2 Schritten geschafft')
+  await expect(worldTab(page, 'Hauptwelt')).toHaveAccessibleName('Hauptwelt – bestanden')
+  await expect(page.locator('.level-header')).toContainText('In Arbeit')
+  await expect(testAll).toBeEnabled()
+
+  await testAll.click()
+  await expect(summary(page)).toContainText('2 von 2 Pflichtwelten bestanden.')
+  await expect(summary(page).getByRole('status')).toContainText('Level geschafft!')
+  await expect(page.locator('.level-header')).toContainText('Abgeschlossen ✓')
+  await expect(summary(page).getByRole('link', { name: 'Weiter mit „Eine Blüte aufnehmen“' })).toBeVisible()
+
+  // Changing the program makes the results outdated instead of silently keeping them.
   await levelView(page, 'Tabelle')
   await page.getByRole('button', { name: 'Regel 1 löschen' }).click()
   await levelView(page, 'Aufgabe')
-  await expect(task(page)).toContainText('teste erneut')
-  await expect(task(page).getByText('Bestanden ✓')).toHaveCount(0)
+  await expect(worldTab(page, 'Hauptwelt')).toHaveAccessibleName('Hauptwelt – noch nicht getestet')
+  await expect(testAll).toBeDisabled()
 
-  await page.getByRole('link', { name: 'Zur Levelübersicht' }).click()
+  await page.getByRole('link', { name: 'Zur Levelübersicht' }).first().click()
   const card = page.getByRole('listitem').filter({ hasText: L01 })
   await expect(card).toContainText('Abgeschlossen ✓')
-  await expect(page.getByRole('region', { name: 'Lernpfad' })).toContainText('1 von 9 Leveln abgeschlossen')
 })
 
-test('a failing test world names the missed goal and opens in the debugger with a fixed limit', async ({
+test('a test is an animated run with adjustable speed; pause, resume and stop work', async ({ page }) => {
+  await openLevel(page, L01)
+  await buildWalker(page)
+  await levelView(page, 'Aufgabe')
+  await stage(page).getByLabel('Tempo').selectOption('slow')
+  await stage(page).getByRole('button', { name: '„Hauptwelt“ testen' }).click()
+  // While the run plays: pause/stop instead of the test button, a step counter, no result yet.
+  await expect(stage(page).getByRole('button', { name: 'Pause' })).toBeVisible()
+  await expect(stage(page).locator('.result-banner')).toHaveCount(0)
+  await stage(page).getByRole('button', { name: 'Pause' }).click()
+  await expect(stage(page).getByRole('button', { name: 'Fortsetzen' })).toBeVisible()
+  // The speed can be changed during the run.
+  await stage(page).getByLabel('Tempo').selectOption('max')
+  await stage(page).getByRole('button', { name: 'Fortsetzen' }).click()
+  await expect(stage(page).locator('.result-banner')).toContainText('Bestanden!', { timeout: 20_000 })
+
+  // A manual stop gives no result.
+  await stage(page).getByRole('button', { name: 'Zurücksetzen' }).click()
+  await stage(page).getByLabel('Tempo').selectOption('slow')
+  await worldTab(page, 'Testwelt 2').click()
+  await stage(page).getByRole('button', { name: '„Testwelt 2“ testen' }).click()
+  await stage(page).getByRole('button', { name: 'Stopp' }).click()
+  await expect(stage(page).locator('.result-banner')).toHaveCount(0)
+  await expect(worldTab(page, 'Testwelt 2')).toHaveAccessibleName('Testwelt 2 – noch nicht getestet')
+})
+
+test('a failing world names the missed goal and opens in the debugger with a fixed limit', async ({
   page,
 }) => {
   await openLevel(page, L01)
   await levelView(page, 'Tabelle')
-  // A program that stops immediately misses the target cell in both worlds.
+  // A program that stops immediately misses the target cell.
   await page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' }).click()
   await page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“').selectOption('STOP')
-  await levelView(page, 'Aufgabe')
-  await task(page).getByRole('button', { name: 'Alle Welten testen' }).click()
-  await expect(task(page).getByText('Nicht bestanden – Ziel verfehlt')).toHaveCount(2)
-  await expect(task(page)).toContainText('Nicht erfüllt: Panda steht auf Feld (2 | 1)')
-  await expect(task(page).getByRole('status')).toContainText('Noch nicht alle Pflichtwelten bestanden.')
-  await expect(page.locator('.level-header')).toContainText('In Arbeit')
+  await testWorld(page, 'Hauptwelt')
+  const banner = stage(page).locator('.result-banner')
+  await expect(banner).toContainText('Noch nicht geschafft')
+  await expect(banner).toContainText('Nicht erfüllt: Panda steht auf Feld (2 | 1)')
+  await expect(worldTab(page, 'Hauptwelt')).toHaveAccessibleName('Hauptwelt – nicht bestanden')
+  await expect(summary(page).getByRole('button', { name: /Alle Welten testen/ })).toBeDisabled()
 
-  const second = task(page).getByRole('radio').nth(1)
-  const secondName = (await second.locator('xpath=..').locator('strong').textContent()) ?? ''
-  await task(page)
-    .getByRole('button', { name: `„${secondName}“ debuggen` })
-    .click()
-  // Narrow screens switch to the debugger view; wide ones keep the task panel visible.
-  if (!narrow(page)) await expect(task(page).getByRole('radio').nth(1)).toBeChecked()
-  else
+  await banner.getByRole('button', { name: '„Hauptwelt“ debuggen' }).click()
+  if (narrow(page))
     await expect(page.getByRole('link', { name: 'Debugger', exact: true })).toHaveAttribute(
       'aria-current',
       'page',
     )
-  await expect(page.getByRole('heading', { name: `Testwelt „${secondName}“` })).toBeVisible()
   await expect(page.getByLabel('Schrittlimit')).toHaveCount(0)
   await page.getByRole('button', { name: 'Einzelschritt' }).click()
   await expect(page.locator('.debugger-info')).toContainText('1 von höchstens 80')
   await expect(page.locator('.debugger-info .status')).toHaveText('Normal beendet – Stopp erreicht')
 })
 
-test('hints are revealed one at a time', async ({ page }) => {
+test('hints are a clearly visible button and are revealed one at a time', async ({ page }) => {
   await openLevel(page, 'Durch die Lücke')
   await levelView(page, 'Aufgabe')
-  const hints = task(page).locator('.hints')
-  const reveal = hints.getByRole('button', { name: 'Hinweis 1 von 2 anzeigen' })
+  const hints = page.locator('.hints')
+  const reveal = hints.getByRole('button', { name: 'Tipp anzeigen (2 Tipps verfügbar)' })
   await expect(reveal).toBeVisible()
   await expect(hints.getByRole('listitem')).toHaveCount(0)
   await reveal.click()
   await expect(hints.getByRole('listitem')).toHaveCount(1)
-  await hints.getByRole('button', { name: 'Hinweis 2 von 2 anzeigen' }).click()
+  await expect(hints.getByRole('listitem').first()).toContainText('Tipp 1:')
+  await hints.getByRole('button', { name: 'Nächsten Tipp anzeigen (2 von 2)' }).click()
   await expect(hints.getByRole('listitem')).toHaveCount(2)
   await expect(hints.getByRole('button')).toHaveCount(0)
+  await expect(hints).toContainText('Alle Tipps sind aufgedeckt.')
 })
 
 test('the guided introduction tracks direct control, the first rule and a run', async ({ page }) => {
@@ -147,7 +214,6 @@ test('the guided introduction tracks direct control, the first rule and a run', 
     .getByRole('group', { name: 'Panda direkt steuern' })
     .getByRole('button', { name: 'Vorwärts – direkt ausführen' })
     .click()
-  await expect(page.getByText('Übungskopie der Welt')).toBeVisible()
   await expect(page.getByText('Ausgeführte Aktionen in der Übungskopie: 1')).toBeVisible()
   await expect(guide.getByText('✓ erledigt:')).toHaveCount(1)
 
@@ -227,11 +293,11 @@ test('create a level with a second test world, solve it and confirm solvability 
   await page.getByRole('link', { name: 'Ausprobieren' }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Neues Level' })).toBeVisible()
   await buildWalker(page)
-  await levelView(page, 'Aufgabe')
-  await task(page).getByRole('button', { name: 'Alle Welten testen' }).click()
-  await expect(task(page).getByText('Bestanden ✓')).toHaveCount(2)
-  await task(page).getByRole('button', { name: 'Als Referenzlösung übernehmen' }).click()
-  await expect(task(page)).toContainText('Lösbarkeit bestätigt')
+  await testWorld(page, 'Hauptwelt')
+  await summary(page).getByRole('button', { name: 'Alle Welten testen (2 Welten)' }).click()
+  await expect(summary(page)).toContainText('Level geschafft!')
+  await summary(page).getByRole('button', { name: 'Als Referenzlösung übernehmen' }).click()
+  await expect(summary(page)).toContainText('Lösbarkeit bestätigt')
 
   await page.getByRole('link', { name: 'Level bearbeiten' }).click()
   await expect(page.locator('.level-header')).toContainText('Lösbarkeit bestätigt')
@@ -241,6 +307,13 @@ test('create a level with a second test world, solve it and confirm solvability 
 test('a level page passes axe on every viewport', async ({ page }) => {
   await openLevel(page, L01)
   await expectAccessible(page, 'level page')
+})
+
+test('a level page with a result passes axe', async ({ page }) => {
+  await openLevel(page, L01)
+  await buildWalker(page)
+  await testWorld(page, 'Hauptwelt')
+  await expectAccessible(page, 'level page with result')
 })
 
 test('built-in levels cannot be opened in the level editor', async ({ page }) => {
