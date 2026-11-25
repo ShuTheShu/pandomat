@@ -1,0 +1,321 @@
+/* World editor (M3). Touch targets >= 44px, visible focus, state not conveyed by colour alone. */
+.world-editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  width: 100%;
+  max-width: 90rem;
+  margin: 0 auto;
+}
+
+.world-editor h1 {
+  margin: 0;
+  color: var(--color-moss-dark);
+  font-size: clamp(1.35rem, 4vw, 1.75rem);
+}
+
+.world-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  align-items: flex-end;
+}
+
+.tool-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-1);
+  border: 0;
+  border-radius: 12px;
+  background: var(--color-sand);
+}
+
+.tool-group legend {
+  float: left;
+  width: 100%;
+  margin-bottom: var(--space-1);
+  padding: 0 var(--space-1);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+
+.tool-option,
+.tool-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+  min-width: var(--touch-target);
+  padding: 0 var(--space-3);
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--color-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.tool-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tool-option:has(input:focus-visible),
+.tool-button:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Selected tool: border, weight and a check mark – not colour alone. */
+.tool-option.selected {
+  border-color: var(--color-moss-dark);
+  background: #eef4e6;
+  font-weight: 700;
+}
+
+.tool-option.selected::after {
+  content: '✓';
+  color: var(--color-moss-dark);
+}
+
+.tool-button[aria-pressed='true'] {
+  border-color: var(--color-moss-dark);
+  font-weight: 700;
+}
+
+.tool-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tool-image {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.world-editor-body {
+  display: grid;
+  gap: var(--space-3);
+}
+
+@media (min-width: 1024px) {
+  .world-editor-body {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+  }
+}
+
+.world-view {
+  position: relative;
+}
+
+.world-canvas {
+  position: relative;
+  height: min(70vh, 44rem);
+  min-height: 18rem;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #e9dcc0;
+  box-shadow: var(--shadow-card);
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.world-canvas.tool-pan {
+  cursor: grab;
+}
+
+.world-canvas:focus-visible {
+  outline: 4px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.world-canvas-status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: var(--space-3);
+  text-align: center;
+}
+
+.zoom-controls {
+  position: absolute;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  display: flex;
+  gap: var(--space-1);
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border: 2px solid var(--color-moss-dark);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--color-moss-dark);
+  cursor: pointer;
+}
+
+.icon-button:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.world-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.torus-hint,
+.world-description,
+.rejection {
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+.torus-hint {
+  border-left: 6px dashed #5b7a3a;
+}
+
+.world-description h3 {
+  margin-top: 0;
+  font-size: 1.05rem;
+}
+
+.world-description ul {
+  margin: 0;
+  padding-left: var(--space-4);
+}
+
+.world-description .cells {
+  display: block;
+  color: var(--color-ink-muted);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.rejection {
+  position: relative;
+  padding-right: calc(var(--touch-target) + var(--space-3));
+  border-left: 6px solid var(--color-terracotta);
+}
+
+.rejection p {
+  margin: 0 0 var(--space-1);
+}
+
+.rejection .icon-button {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+}
+
+.size-dialog {
+  max-width: min(28rem, calc(100vw - 2rem));
+  border: 0;
+  border-radius: 14px;
+  padding: var(--space-4);
+  box-shadow: 0 10px 40px rgb(43 38 32 / 30%);
+}
+
+.size-dialog::backdrop {
+  background: rgb(43 38 32 / 40%);
+}
+
+.size-dialog h3 {
+  margin-top: 0;
+}
+
+.size-fields {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.size-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-weight: 600;
+}
+
+.size-fields input {
+  width: 6rem;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  font: inherit;
+  border: 2px solid var(--color-ink-muted);
+  border-radius: 8px;
+}
+
+.error-text {
+  color: #9c2f2f;
+  font-weight: 600;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+/* Phones: icon-only tools (names stay available to screen readers and as tooltips). */
+@media (max-width: 600px) {
+  .world-editor {
+    padding: var(--space-2);
+    gap: var(--space-2);
+  }
+
+  .world-toolbar {
+    gap: var(--space-1);
+  }
+
+  .tool-group legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .tool-option,
+  .tool-button {
+    padding: 0;
+    justify-content: center;
+    width: var(--touch-target);
+  }
+
+  .tool-option span,
+  .tool-button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .tool-option.selected::after {
+    position: absolute;
+    right: 1px;
+    bottom: -2px;
+    font-size: 0.8rem;
+  }
+
+  .world-canvas {
+    height: 62vh;
+  }
+}

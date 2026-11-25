@@ -1,11 +1,12 @@
 {
   "app": {
     "title": "Panda Garden",
-    "tagline": "Lernumgebung für deterministische Mealy-Automaten"
+    "tagline": "Lernumgebung für deterministische Mealy-Automaten",
+    "mainNavigation": "Hauptnavigation"
   },
   "foundation": {
     "statusHeading": "Entwicklungsstand",
-    "statusText": "Dies ist das technische Grundgerüst der Anwendung. Spielwelt, Automateneditor, Simulation und Level entstehen in den folgenden Meilensteinen.",
+    "statusText": "Der Welteditor ist nutzbar: Baue Welten mit Panda, Blüten, Felsen und Bonsais. Automateneditor, Simulation, Level und Speicherung entstehen in den folgenden Meilensteinen.",
     "areasHeading": "Geplante Bereiche",
     "areaCount_one": "{count} Bereich ist geplant.",
     "areaCount_other": "{count} Bereiche sind geplant.",
@@ -16,7 +17,9 @@
     "sandbox": "Sandbox",
     "create": "Level erstellen",
     "projects": "Projekte",
-    "settings": "Einstellungen und Hilfe"
+    "settings": "Einstellungen und Hilfe",
+    "home": "Start",
+    "sandboxWorld": "Welt gestalten"
   },
   "diagnostic": {
     "BLOCKED_BY_ROCK": {
@@ -182,6 +185,80 @@
     "SCHEMA_VIOLATION": {
       "title": "Ungültiger Dateiinhalt",
       "detail": "Die Datei entspricht nicht dem erwarteten Aufbau (Stelle: {path})."
+    }
+  },
+  "home": {
+    "worldEditorHeading": "Welt gestalten",
+    "worldEditorText": "Baue im Welteditor deinen eigenen Garten mit Panda, Kirschblüten, Felsen und Bonsais.",
+    "worldEditorLink": "Welteditor öffnen",
+    "unknownRoute": "Diese Seite gibt es nicht. Du bist wieder auf der Startseite."
+  },
+  "direction": {
+    "north": "Norden",
+    "east": "Osten",
+    "south": "Süden",
+    "west": "Westen"
+  },
+  "worldEditor": {
+    "heading": "Sandbox: Welt gestalten",
+    "tools": "Werkzeug",
+    "tool": {
+      "panda": "Panda setzen",
+      "rock": "Felsen",
+      "bonsai": "Bonsai",
+      "blossom": "Blüte",
+      "erase": "Entfernen",
+      "pan": "Verschieben"
+    },
+    "pandaGroup": "Panda drehen",
+    "rotateLeft": "Links drehen",
+    "rotateRight": "Rechts drehen",
+    "editGroup": "Bearbeiten",
+    "undo": "Rückgängig",
+    "redo": "Wiederholen",
+    "worldGroup": "Welt",
+    "grid": "Raster anzeigen",
+    "resize": "Größe ändern …",
+    "newWorld": "Neue Welt …",
+    "size": "Größe: {width} × {height}",
+    "viewLabel": "Spielwelt mit {width} × {height} Feldern. Pfeiltasten bewegen die Markierung, Eingabe oder Leertaste wendet das Werkzeug an, Plus und Minus zoomen, 0 zeigt die ganze Welt.",
+    "zoomGroup": "Ansicht",
+    "zoomIn": "Vergrößern",
+    "zoomOut": "Verkleinern",
+    "zoomFit": "Gesamtansicht",
+    "loading": "Grafik wird geladen …",
+    "renderFailed": "Die Spielwelt konnte nicht gezeichnet werden. Die Objektliste zeigt die Welt trotzdem vollständig.",
+    "torusHint": "Diese Welt hat keine Mauern: Wer rechts hinausgeht, kommt links wieder herein, und oben und unten ist es genauso. Die blassen Felder am Rand zeigen die gegenüberliegende Seite.",
+    "cellDescription": "Feld ({x} | {y}): {content}",
+    "cellEmpty": "leer",
+    "content": {
+      "panda": "Panda mit Blick nach {direction}",
+      "rock": "Felsen",
+      "bonsai": "Bonsai",
+      "blossom": "Blüte"
+    },
+    "dismiss": "Hinweis schließen",
+    "objectsHeading": "Objekte in der Welt",
+    "objectsPanda": "Panda auf Feld ({x} | {y}), Blick nach {direction}",
+    "objectsRocks_one": "{count} Felsen",
+    "objectsRocks_other": "{count} Felsen",
+    "objectsBonsais_one": "{count} Bonsai",
+    "objectsBonsais_other": "{count} Bonsais",
+    "objectsBlossoms_one": "{count} Blüte",
+    "objectsBlossoms_other": "{count} Blüten",
+    "cellList": "Felder: {cells}",
+    "dialog": {
+      "resizeTitle": "Weltgröße ändern",
+      "newTitle": "Neue Welt",
+      "width": "Breite",
+      "height": "Höhe",
+      "sizeHelp": "Erlaubt sind {min} bis {max} Felder je Seite.",
+      "removed_one": "{count} Objekt wird entfernt.",
+      "removed_other": "{count} Objekte werden entfernt.",
+      "pandaMoved": "Der Panda wird auf Feld ({x} | {y}) versetzt.",
+      "newWarning": "Die aktuelle Welt wird durch eine leere Welt ersetzt. Das lässt sich rückgängig machen.",
+      "apply": "Übernehmen",
+      "cancel": "Abbrechen"
     }
   }
 }

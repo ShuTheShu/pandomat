@@ -1,36 +1,58 @@
-import { t, tPlural, type MessageKey } from '../i18n'
+import { lazy, Suspense, useEffect } from 'react'
+import { t } from '../i18n'
+import { formatRoute } from '../state/navigation'
+import { useNavigation } from '../state/hooks'
+import { HomePage } from './HomePage'
 
-/** Main navigation areas from ui-and-interactions.md; interactive navigation follows in M4 (ADR-024). */
-const PLANNED_AREAS = [
-  'navigation.learn',
-  'navigation.sandbox',
-  'navigation.create',
-  'navigation.projects',
-  'navigation.settings',
-] as const satisfies readonly MessageKey[]
+// PixiJS is only loaded when the world editor is opened.
+const WorldEditorPage = lazy(() =>
+  import('./world-editor/WorldEditorPage').then((m) => ({ default: m.WorldEditorPage })),
+)
 
 export function App() {
+  const route = useNavigation((s) => s.route)
+  const unknownRoute = useNavigation((s) => s.unknownRoute)
+  useEffect(() => {
+    document.title =
+      route.area === 'home' ? t('app.title') : `${t('worldEditor.heading')} – ${t('app.title')}`
+  }, [route.area])
   return (
     <div className="app-shell">
       <header className="app-header">
-        <h1 className="app-title">{t('app.title')}</h1>
-        <p className="app-tagline">{t('app.tagline')}</p>
+        <div className="app-header-inner">
+          <div>
+            <p className="app-title">{t('app.title')}</p>
+            <p className="app-tagline">{t('app.tagline')}</p>
+          </div>
+          <nav aria-label={t('app.mainNavigation')}>
+            <ul className="main-nav">
+              <li>
+                <a
+                  href={formatRoute({ area: 'home' })}
+                  aria-current={route.area === 'home' ? 'page' : undefined}
+                >
+                  {t('navigation.home')}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={formatRoute({ area: 'sandbox', view: 'world' })}
+                  aria-current={route.area === 'sandbox' ? 'page' : undefined}
+                >
+                  {t('navigation.sandboxWorld')}
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
       </header>
-      <main className="app-main">
-        <section className="card" aria-labelledby="status-heading">
-          <h2 id="status-heading">{t('foundation.statusHeading')}</h2>
-          <p>{t('foundation.statusText')}</p>
-        </section>
-        <section className="card" aria-labelledby="areas-heading">
-          <h2 id="areas-heading">{t('foundation.areasHeading')}</h2>
-          <p>{tPlural('foundation.areaCount', PLANNED_AREAS.length)}</p>
-          <ul className="area-list">
-            {PLANNED_AREAS.map((key) => (
-              <li key={key}>{t(key)}</li>
-            ))}
-          </ul>
-        </section>
-      </main>
+      {route.area === 'home' ? (
+        <HomePage unknownRoute={unknownRoute} />
+      ) : (
+        <Suspense fallback={<p className="loading">{t('worldEditor.loading')}</p>}>
+          <WorldEditorPage />
+        </Suspense>
+      )}
       <footer className="app-footer">
         <p>{t('foundation.privacyNote')}</p>
       </footer>

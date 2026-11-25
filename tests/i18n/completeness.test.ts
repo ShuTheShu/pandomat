@@ -14,7 +14,7 @@ describe('i18n completeness (ADR-023)', () => {
     const unused = allMessageKeys()
       .filter((key) => !key.startsWith('diagnostic.'))
       .map((key) => key.replace(/_(one|other)$/, ''))
-      .filter((key) => !sources.includes(`'${key}'`))
+      .filter((key) => !sources.includes(`'${key}'`) && !sources.includes(`"${key}"`))
     expect([...new Set(unused)]).toEqual([])
   })
 
