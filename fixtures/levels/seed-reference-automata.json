@@ -1,0 +1,228 @@
+{
+  "format": "panda-garden-seed-reference-automata",
+  "schemaVersion": 1,
+  "warning": "Not yet verified by application core engine; must be added to CI and pass before release.",
+  "solutions": [
+    {
+      "levelId": "L01-vor-dem-felsen",
+      "revision": 1,
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "Start",
+            "selectedSensors": [
+              "rockFront"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true
+            },
+            "actions": []
+          },
+          {
+            "id": "t2",
+            "from": "S0",
+            "to": "S0",
+            "conditions": {
+              "rockFront": false
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L02-eine-bluete",
+      "revision": 1,
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "Start",
+            "selectedSensors": [
+              "onBlossom"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "onBlossom": true
+            },
+            "actions": [
+              "pickBlossom"
+            ]
+          },
+          {
+            "id": "t2",
+            "from": "S0",
+            "to": "S0",
+            "conditions": {
+              "onBlossom": false
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L03-zwei-blueten",
+      "revision": 1,
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "Start",
+            "selectedSensors": [
+              "rockFront",
+              "onBlossom"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "S0",
+            "conditions": {
+              "rockFront": "any",
+              "onBlossom": true
+            },
+            "actions": [
+              "pickBlossom"
+            ]
+          },
+          {
+            "id": "t2",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "onBlossom": false
+            },
+            "actions": []
+          },
+          {
+            "id": "t3",
+            "from": "S0",
+            "to": "S0",
+            "conditions": {
+              "rockFront": false,
+              "onBlossom": false
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L04-bluete-ablegen",
+      "revision": 1,
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "Start",
+            "selectedSensors": []
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {},
+            "actions": [
+              "placeBlossom"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L05-bonsai-schieben",
+      "revision": 1,
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "Start",
+            "selectedSensors": []
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {},
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L06-bluete-vor-felsen",
+      "revision": 1,
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "Start",
+            "selectedSensors": [
+              "rockFront"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true
+            },
+            "actions": [
+              "placeBlossom"
+            ]
+          },
+          {
+            "id": "t2",
+            "from": "S0",
+            "to": "S0",
+            "conditions": {
+              "rockFront": false
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

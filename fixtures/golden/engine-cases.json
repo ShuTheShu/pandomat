@@ -1,0 +1,1314 @@
+{
+  "format": "panda-garden-golden-engine-cases",
+  "schemaVersion": 1,
+  "note": "Acceptance fixtures only. The future TypeScript engine must implement these; no app tests have yet run.",
+  "cases": [
+    {
+      "id": "TOR-EAST",
+      "category": "topology",
+      "initial": {
+        "width": 5,
+        "height": 4,
+        "topology": "torus",
+        "panda": {
+          "x": 4,
+          "y": 1,
+          "direction": "east"
+        },
+        "rocks": [],
+        "bonsais": [],
+        "blossoms": []
+      },
+      "operation": {
+        "type": "actions",
+        "actions": [
+          "move"
+        ]
+      },
+      "expected": {
+        "outcome": "success",
+        "world": {
+          "width": 5,
+          "height": 4,
+          "topology": "torus",
+          "panda": {
+            "x": 0,
+            "y": 1,
+            "direction": "east"
+          },
+          "rocks": [],
+          "bonsais": [],
+          "blossoms": []
+        }
+      }
+    },
+    {
+      "id": "TOR-WEST",
+      "category": "topology",
+      "initial": {
+        "width": 5,
+        "height": 4,
+        "topology": "torus",
+        "panda": {
+          "x": 0,
+          "y": 2,
+          "direction": "west"
+        },
+        "rocks": [],
+        "bonsais": [],
+        "blossoms": []
+      },
+      "operation": {
+        "type": "actions",
+        "actions": [
+          "move"
+        ]
+      },
+      "expected": {
+        "outcome": "success",
+        "world": {
+          "width": 5,
+          "height": 4,
+          "topology": "torus",
+          "panda": {
+            "x": 4,
+            "y": 2,
+            "direction": "west"
+          },
+          "rocks": [],
+          "bonsais": [],
+          "blossoms": []
+        }
+      }
+    },
+    {
+      "id": "TOR-NORTH",
+      "category": "topology",
+      "initial": {
+        "width": 5,
+        "height": 4,
+        "topology": "torus",
+        "panda": {
+          "x": 2,
+          "y": 0,
+          "direction": "north"
+        },
+        "rocks": [],
+        "bonsais": [],
+        "blossoms": []
+      },
+      "operation": {
+        "type": "actions",
+        "actions": [
+          "move"
+        ]
+      },
+      "expected": {
+        "outcome": "success",
+        "world": {
+          "width": 5,
+          "height": 4,
+          "topology": "torus",
+          "panda": {
+            "x": 2,
+            "y": 3,
+            "direction": "north"
+          },
+          "rocks": [],
+          "bonsais": [],
+          "blossoms": []
+        }
+      }
+    },
+    {
+      "id": "TOR-SOUTH",
+      "category": "topology",
+      "initial": {
+        "width": 5,
+        "height": 4,
+        "topology": "torus",
+        "panda": {
+          "x": 2,
+          "y": 3,
+          "direction": "south"
+        },
+        "rocks": [],
+        "bonsais": [],
+        "blossoms": []
+      },
+      "operation": {
+        "type": "actions",
+        "actions": [
+          "move"
+        ]
+      },
+      "expected": {
+        "outcome": "success",
+        "world": {
+          "width": 5,
+          "height": 4,
+          "topology": "torus",
+          "panda": {
+            "x": 2,
+            "y": 0,
+            "direction": "south"
+          },
+          "rocks": [],
+          "bonsais": [],
+          "blossoms": []
+        }
+      }
+    },
+    {
+      "id": "TURN-LEFT-NORTH",
+      "category": "rotation",
+      "initial": {
+        "width": 5,
+        "height": 4,
+        "topology": "torus",
+        "panda": {
+          "x": 1,
+          "y": 1,
+          "direction": "north"
+        },
+        "rocks": [],
+        "bonsais": [],
+        "blossoms": []
+      },
+      "operation": {
+        "type": "actions",
+        "actions": [
+          "turnLeft"
+        ]
+      },
+      "expected": {
+        "outcome": "success",
+        "world": {
+          "width": 5,
+          "height": 4,
+          "topology": "torus",
+          "panda": {
+            "x": 1,
+            "y": 1,
+            "direction": "west"
+          },
+          "rocks": [],
+          "bonsais": [],
+          "blossoms": []
+        }
+      }
+    },
+    {
+      "id": "TURN-RIGHT-NORTH",
+      "category": "rotation",
+      "initial": {
+        "width": 5,
+        "height": 4,
+        "topology": "torus",
+        "panda": {
+          "x": 1,
+          "y": 1,
+          "direction": "north"
+        },
+        "rocks": [],
+        "bonsais": [],
+        "blossoms": []
+      },
+      "operation": {
+        "type": "actions",
+        "actions": [
+          "turnRight"
+        ]
+      },
+      "expected": {
+        "outcome": "success",
+        "world": {
+          "width": 5,
+          "height": 4,
+          "topology": "torus",
+          "panda": {
+            "x": 1,
+            "y": 1,
+            "direction": "east"
+          },
+          "rocks": [],
+          "bonsais": [],
+          "blossoms": []
+        }
+      }
+    },
+    {
+      "id": "TURN-LEFT-EAST",
+      "category": "rotation",
+      "initial": {
+        "width": 5,
+        "height": 4,
+        "topology": "torus",
+        "panda": {
+          "x": 1,
+          "y": 1,
+          "direction": "east"
+        },
+        "rocks": [],
+        "bonsais": [],
+        "blossoms": []
+      },
+      "operation": {
+        "type": "actions",
+        "actions": [
+          "turnLeft"
+        ]
+      },
+      "expected": {
+        "outcome": "success",
+        "world": {
+          "width": 5,
+          "height": 4,
+          "topology": "torus",
+          "panda": {
+            "x": 1,
+            "y": 1,
+            "direction": "north"
+          },
+          "rocks": [],
+          "bonsais": [],
+          "blossoms": []
+        }
+      }
+    },
+    {
+      "id": "TURN-RIGHT-EAST",
+      "category": "rotation",
+      "initial": {
+        "width": 5,
+        "height": 4,
+        "topology": "torus",
+        "panda": {
+          "x": 1,
+          "y": 1,
+          "direction": "east"
+        },
+        "rocks": [],
+        "bonsais": [],
+        "blossoms": []
+      },
+      "operation": {
+        "type": "actions",
+        "actions": [
+          "turnRight"
+        ]
+      },
+      "expected": {
+        "outcome": "success",
+        "world": {
+          "width": 5,
+          "height": 4,
+          "topology": "torus",
+          "panda": {
+            "x": 1,
+            "y": 1,
+            "direction": "south"
+          },
+          "rocks": [],
+          "bonsais": [],
+          "blossoms": []
+        }
+      }
+    },
+    {
+      "id": "TURN-LEFT-SOUTH",
+      "category": "rotation",
+      "initial": {
+        "width": 5,
+        "height": 4,
+        "topology": "torus",
+        "panda": {
+          "x": 1,
+          "y": 1,
+          "direction": "south"
+        },
+        "rocks": [],
+        "bonsais": [],
+        "blossoms": []
+      },
+      "operation": {
+        "type": "actions",
+        "actions": [
+          "turnLeft"
+        ]
+      },
+      "expected": {
+        "outcome": "success",
+        "world": {
+          "width": 5,
+          "height": 4,
+          "topology": "torus",
+          "panda": {
+            "x": 1,
+            "y": 1,
+            "direction": "east"
+          },
+          "rocks": [],
+          "bonsais": [],
+          "blossoms": []
+        }
+      }
+    },
+    {
+      "id": "TURN-RIGHT-SOUTH",
+      "category": "rotation",
+      "initial": {
+        "width": 5,
+        "height": 4,
+        "topology": "torus",
+        "panda": {
+          "x": 1,
+          "y": 1,
+          "direction": "south"
+        },
+        "rocks": [],
+        "bonsais": [],
+        "blossoms": []
+      },
+      "operation": {
+        "type": "actions",
+        "actions": [
+          "turnRight"
+        ]
+      },
+      "expected": {
+        "outcome": "success",
+        "world": {
+          "width": 5,
+          "height": 4,
+          "topology": "torus",
+          "panda": {
+            "x": 1,
+            "y": 1,
+            "direction": "west"
+          },
+          "rocks": [],
+          "bonsais": [],
+          "blossoms": []
+        }
+      }
+    },
+    {
+      "id": "TURN-LEFT-WEST",
+      "category": "rotation",
+      "initial": {
+        "width": 5,
+        "height": 4,
+        "topology": "torus",
+        "panda": {
+          "x": 1,
+          "y": 1,
+          "direction": "west"
+        },
+        "rocks": [],
+        "bonsais": [],
+        "blossoms": []
+      },
+      "operation": {
+        "type": "actions",
+        "actions": [
+          "turnLeft"
+        ]
+      },
+      "expected": {
+        "outcome": "success",
+        "world": {
+          "width": 5,
+          "height": 4,
+          "topology": "torus",
+          "panda": {
+            "x": 1,
+            "y": 1,
+            "direction": "south"
+          },
+          "rocks": [],
+          "bonsais": [],
+          "blossoms": []
+        }
+      }
+    },
+    {
+      "id": "TURN-RIGHT-WEST",
+      "category": "rotation",
+      "initial": {
+        "width": 5,
+        "height": 4,
+        "topology": "torus",
+        "panda": {
+          "x": 1,
+          "y": 1,
+          "direction": "west"
+        },
+        "rocks": [],
+        "bonsais": [],
+        "blossoms": []
+      },
+      "operation": {
+        "type": "actions",
+        "actions": [
+          "turnRight"
+        ]
+      },
+      "expected": {
+        "outcome": "success",
+        "world": {
+          "width": 5,
+          "height": 4,
+          "topology": "torus",
+          "panda": {
+            "x": 1,
+            "y": 1,
+            "direction": "north"
+          },
+          "rocks": [],
+          "bonsais": [],
+          "blossoms": []
+        }
+      }
+    },
+    {
+      "id": "SENSOR-ROCK-FRONT",
+      "category": "sensors",
+      "initial": {
+        "width": 5,
+        "height": 4,
+        "topology": "torus",
+        "panda": {
+          "x": 1,
+          "y": 1,
+          "direction": "east"
+        },
+        "rocks": [
+          {
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "bonsais": [],
+        "blossoms": []
+      },
+      "operation": {
+        "type": "readSensors",
+        "ids": [
+          "rockFront",
+          "rockLeft",
+          "rockRight",
+          "bonsaiFront",
+          "onBlossom"
+        ]
+      },
+      "expected": {
+        "outcome": "success",
+        "values": {
+          "rockFront": true,
+          "rockLeft": false,
+          "rockRight": false,
+          "bonsaiFront": false,
+          "onBlossom": false
+        }
+      }
+    },
+    {
+      "id": "SENSOR-ROCK-LEFT",
+      "category": "sensors",
+      "initial": {
+        "width": 5,
+        "height": 4,
+        "topology": "torus",
+        "panda": {
+          "x": 1,
+          "y": 1,
+          "direction": "east"
+        },
+        "rocks": [
+          {
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "bonsais": [],
+        "blossoms": []
+      },
+      "operation": {
+        "type": "readSensors",
+        "ids": [
+          "rockFront",
+          "rockLeft",
+          "rockRight"
+        ]
+      },
+      "expected": {
+        "outcome": "success",
+        "values": {
+          "rockFront": false,
+          "rockLeft": true,
+          "rockRight": false
+        }
+      }
+    },
+    {
+      "id": "SENSOR-ROCK-RIGHT",
+      "category": "sensors",
+      "initial": {
+        "width": 5,
+        "height": 4,
+        "topology": "torus",
+        "panda": {
+          "x": 1,
+          "y": 1,
+          "direction": "east"
+        },
+        "rocks": [
+          {
+            "x": 1,
+            "y": 2
+          }
+        ],
+        "bonsais": [],
+        "blossoms": []
+      },
+      "operation": {
+        "type": "readSensors",
+        "ids": [
+          "rockFront",
+          "rockLeft",
+          "rockRight"
+        ]
+      },
+      "expected": {
+        "outcome": "success",
+        "values": {
+          "rockFront": false,
+          "rockLeft": false,
+          "rockRight": true
+        }
+      }
+    },
+    {
+      "id": "SENSOR-BONSAI",
+      "category": "sensors",
+      "initial": {
+        "width": 5,
+        "height": 4,
+        "topology": "torus",
+        "panda": {
+          "x": 1,
+          "y": 1,
+          "direction": "east"
+        },
+        "rocks": [],
+        "bonsais": [
+          {
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "blossoms": []
+      },
+      "operation": {
+        "type": "readSensors",
+        "ids": [
+          "rockFront",
+          "bonsaiFront"
+        ]
+      },
+      "expected": {
+        "outcome": "success",
+        "values": {
+          "rockFront": false,
+          "bonsaiFront": true
+        }
+      }
+    },
+    {
+      "id": "SENSOR-BLOSSOM",
+      "category": "sensors",
+      "initial": {
+        "width": 5,
+        "height": 4,
+        "topology": "torus",
+        "panda": {
+          "x": 1,
+          "y": 1,
+          "direction": "east"
+        },
+        "rocks": [],
+        "bonsais": [],
+        "blossoms": [
+          {
+            "x": 1,
+            "y": 1
+          }
+        ]
+      },
+      "operation": {
+        "type": "readSensors",
+        "ids": [
+          "onBlossom"
+        ]
+      },
+      "expected": {
+        "outcome": "success",
+        "values": {
+          "onBlossom": true
+        }
+      }
+    },
+    {
+      "id": "SENSOR-ROCK-TORUS",
+      "category": "sensors",
+      "initial": {
+        "width": 5,
+        "height": 4,
+        "topology": "torus",
+        "panda": {
+          "x": 4,
+          "y": 1,
+          "direction": "east"
+        },
+        "rocks": [
+          {
+            "x": 0,
+            "y": 1
+          }
+        ],
+        "bonsais": [],
+        "blossoms": []
+      },
+      "operation": {
+        "type": "readSensors",
+        "ids": [
+          "rockFront",
+          "bonsaiFront"
+        ]
+      },
+      "expected": {
+        "outcome": "success",
+        "values": {
+          "rockFront": true,
+          "bonsaiFront": false
+        }
+      }
+    },
+    {
+      "id": "SENSOR-BONSAI-TORUS",
+      "category": "sensors",
+      "initial": {
+        "width": 5,
+        "height": 4,
+        "topology": "torus",
+        "panda": {
+          "x": 0,
+          "y": 1,
+          "direction": "west"
+        },
+        "rocks": [],
+        "bonsais": [
+          {
+            "x": 4,
+            "y": 1
+          }
+        ],
+        "blossoms": []
+      },
+      "operation": {
+        "type": "readSensors",
+        "ids": [
+          "bonsaiFront"
+        ]
+      },
+      "expected": {
+        "outcome": "success",
+        "values": {
+          "bonsaiFront": true
+        }
+      }
+    },
+    {
+      "id": "PUSH-BASIC",
+      "category": "push",
+      "initial": {
+        "width": 5,
+        "height": 4,
+        "topology": "torus",
+        "panda": {
+          "x": 1,
+          "y": 1,
+          "direction": "east"
+        },
+        "rocks": [],
+        "bonsais": [
+          {
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "blossoms": []
+      },
+      "operation": {
+        "type": "actions",
+        "actions": [
+          "move"
+        ]
+      },
+      "expected": {
+        "outcome": "success",
+        "world": {
+          "width": 5,
+          "height": 4,
+          "topology": "torus",
+          "panda": {
+            "x": 2,
+            "y": 1,
+            "direction": "east"
+          },
+          "rocks": [],
+          "bonsais": [
+            {
+              "x": 3,
+              "y": 1
+            }
+          ],
+          "blossoms": []
+        }
+      }
+    },
+    {
+      "id": "PUSH-WRAP",
+      "category": "push",
+      "initial": {
+        "width": 5,
+        "height": 4,
+        "topology": "torus",
+        "panda": {
+          "x": 3,
+          "y": 1,
+          "direction": "east"
+        },
+        "rocks": [],
+        "bonsais": [
+          {
+            "x": 4,
+            "y": 1
+          }
+        ],
+        "blossoms": []
+      },
+      "operation": {
+        "type": "actions",
+        "actions": [
+          "move"
+        ]
+      },
+      "expected": {
+        "outcome": "success",
+        "world": {
+          "width": 5,
+          "height": 4,
+          "topology": "torus",
+          "panda": {
+            "x": 4,
+            "y": 1,
+            "direction": "east"
+          },
+          "rocks": [],
+          "bonsais": [
+            {
+              "x": 0,
+              "y": 1
+            }
+          ],
+          "blossoms": []
+        }
+      }
+    },
+    {
+      "id": "PUSH-BLOCKED-ROCK",
+      "category": "push",
+      "initial": {
+        "width": 5,
+        "height": 4,
+        "topology": "torus",
+        "panda": {
+          "x": 1,
+          "y": 1,
+          "direction": "east"
+        },
+        "rocks": [
+          {
+            "x": 3,
+            "y": 1
+          }
+        ],
+        "bonsais": [
+          {
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "blossoms": []
+      },
+      "operation": {
+        "type": "actions",
+        "actions": [
+          "move"
+        ]
+      },
+      "expected": {
+        "outcome": "error",
+        "world": {
+          "width": 5,
+          "height": 4,
+          "topology": "torus",
+          "panda": {
+            "x": 1,
+            "y": 1,
+            "direction": "east"
+          },
+          "rocks": [
+            {
+              "x": 3,
+              "y": 1
+            }
+          ],
+          "bonsais": [
+            {
+              "x": 2,
+              "y": 1
+            }
+          ],
+          "blossoms": []
+        },
+        "errorCode": "CANNOT_PUSH_BONSAI"
+      }
+    },
+    {
+      "id": "PUSH-BLOCKED-BONSAI",
+      "category": "push",
+      "initial": {
+        "width": 5,
+        "height": 4,
+        "topology": "torus",
+        "panda": {
+          "x": 1,
+          "y": 1,
+          "direction": "east"
+        },
+        "rocks": [],
+        "bonsais": [
+          {
+            "x": 2,
+            "y": 1
+          },
+          {
+            "x": 3,
+            "y": 1
+          }
+        ],
+        "blossoms": []
+      },
+      "operation": {
+        "type": "actions",
+        "actions": [
+          "move"
+        ]
+      },
+      "expected": {
+        "outcome": "error",
+        "world": {
+          "width": 5,
+          "height": 4,
+          "topology": "torus",
+          "panda": {
+            "x": 1,
+            "y": 1,
+            "direction": "east"
+          },
+          "rocks": [],
+          "bonsais": [
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 3,
+              "y": 1
+            }
+          ],
+          "blossoms": []
+        },
+        "errorCode": "CANNOT_PUSH_BONSAI"
+      }
+    },
+    {
+      "id": "PUSH-LEAVE-BLOSSOM",
+      "category": "push",
+      "initial": {
+        "width": 5,
+        "height": 4,
+        "topology": "torus",
+        "panda": {
+          "x": 1,
+          "y": 1,
+          "direction": "east"
+        },
+        "rocks": [],
+        "bonsais": [
+          {
+            "x": 2,
+            "y": 1
+          }
+        ],
+        "blossoms": [
+          {
+            "x": 2,
+            "y": 1
+          }
+        ]
+      },
+      "operation": {
+        "type": "actions",
+        "actions": [
+          "move"
+        ]
+      },
+      "expected": {
+        "outcome": "success",
+        "world": {
+          "width": 5,
+          "height": 4,
+          "topology": "torus",
+          "panda": {
+            "x": 2,
+            "y": 1,
+            "direction": "east"
+          },
+          "rocks": [],
+          "bonsais": [
+            {
+              "x": 3,
+              "y": 1
+            }
+          ],
+          "blossoms": [
+            {
+              "x": 2,
+              "y": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "PICK-EXISTING",
+      "category": "blossom",
+      "initial": {
+        "width": 5,
+        "height": 4,
+        "topology": "torus",
+        "panda": {
+          "x": 1,
+          "y": 1,
+          "direction": "north"
+        },
+        "rocks": [],
+        "bonsais": [],
+        "blossoms": [
+          {
+            "x": 1,
+            "y": 1
+          }
+        ]
+      },
+      "operation": {
+        "type": "actions",
+        "actions": [
+          "pickBlossom"
+        ]
+      },
+      "expected": {
+        "outcome": "success",
+        "world": {
+          "width": 5,
+          "height": 4,
+          "topology": "torus",
+          "panda": {
+            "x": 1,
+            "y": 1,
+            "direction": "north"
+          },
+          "rocks": [],
+          "bonsais": [],
+          "blossoms": []
+        }
+      }
+    },
+    {
+      "id": "PLACE-UNLIMITED",
+      "category": "blossom",
+      "initial": {
+        "width": 5,
+        "height": 4,
+        "topology": "torus",
+        "panda": {
+          "x": 1,
+          "y": 1,
+          "direction": "north"
+        },
+        "rocks": [],
+        "bonsais": [],
+        "blossoms": []
+      },
+      "operation": {
+        "type": "actions",
+        "actions": [
+          "placeBlossom"
+        ]
+      },
+      "expected": {
+        "outcome": "success",
+        "world": {
+          "width": 5,
+          "height": 4,
+          "topology": "torus",
+          "panda": {
+            "x": 1,
+            "y": 1,
+            "direction": "north"
+          },
+          "rocks": [],
+          "bonsais": [],
+          "blossoms": [
+            {
+              "x": 1,
+              "y": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "PICK-NONEXISTENT",
+      "category": "blossom",
+      "initial": {
+        "width": 5,
+        "height": 4,
+        "topology": "torus",
+        "panda": {
+          "x": 1,
+          "y": 1,
+          "direction": "east"
+        },
+        "rocks": [],
+        "bonsais": [],
+        "blossoms": []
+      },
+      "operation": {
+        "type": "actions",
+        "actions": [
+          "pickBlossom"
+        ]
+      },
+      "expected": {
+        "outcome": "error",
+        "world": {
+          "width": 5,
+          "height": 4,
+          "topology": "torus",
+          "panda": {
+            "x": 1,
+            "y": 1,
+            "direction": "east"
+          },
+          "rocks": [],
+          "bonsais": [],
+          "blossoms": []
+        },
+        "errorCode": "NO_BLOSSOM_HERE"
+      }
+    },
+    {
+      "id": "PLACE-DUPLICATE",
+      "category": "blossom",
+      "initial": {
+        "width": 5,
+        "height": 4,
+        "topology": "torus",
+        "panda": {
+          "x": 1,
+          "y": 1,
+          "direction": "east"
+        },
+        "rocks": [],
+        "bonsais": [],
+        "blossoms": [
+          {
+            "x": 1,
+            "y": 1
+          }
+        ]
+      },
+      "operation": {
+        "type": "actions",
+        "actions": [
+          "placeBlossom"
+        ]
+      },
+      "expected": {
+        "outcome": "error",
+        "world": {
+          "width": 5,
+          "height": 4,
+          "topology": "torus",
+          "panda": {
+            "x": 1,
+            "y": 1,
+            "direction": "east"
+          },
+          "rocks": [],
+          "bonsais": [],
+          "blossoms": [
+            {
+              "x": 1,
+              "y": 1
+            }
+          ]
+        },
+        "errorCode": "BLOSSOM_ALREADY_PRESENT"
+      }
+    },
+    {
+      "id": "MULTI-ATOMIC-ROLLBACK",
+      "category": "atomicity",
+      "initial": {
+        "width": 5,
+        "height": 4,
+        "topology": "torus",
+        "panda": {
+          "x": 1,
+          "y": 1,
+          "direction": "east"
+        },
+        "rocks": [
+          {
+            "x": 3,
+            "y": 1
+          }
+        ],
+        "bonsais": [],
+        "blossoms": []
+      },
+      "operation": {
+        "type": "actions",
+        "actions": [
+          "move",
+          "move"
+        ]
+      },
+      "expected": {
+        "outcome": "error",
+        "world": {
+          "width": 5,
+          "height": 4,
+          "topology": "torus",
+          "panda": {
+            "x": 1,
+            "y": 1,
+            "direction": "east"
+          },
+          "rocks": [
+            {
+              "x": 3,
+              "y": 1
+            }
+          ],
+          "bonsais": [],
+          "blossoms": []
+        },
+        "errorCode": "BLOCKED_BY_ROCK"
+      }
+    },
+    {
+      "id": "MULTI-TURN-MOVE",
+      "category": "atomicity",
+      "initial": {
+        "width": 5,
+        "height": 4,
+        "topology": "torus",
+        "panda": {
+          "x": 1,
+          "y": 1,
+          "direction": "north"
+        },
+        "rocks": [],
+        "bonsais": [],
+        "blossoms": []
+      },
+      "operation": {
+        "type": "actions",
+        "actions": [
+          "turnRight",
+          "move"
+        ]
+      },
+      "expected": {
+        "outcome": "success",
+        "world": {
+          "width": 5,
+          "height": 4,
+          "topology": "torus",
+          "panda": {
+            "x": 2,
+            "y": 1,
+            "direction": "east"
+          },
+          "rocks": [],
+          "bonsais": [],
+          "blossoms": []
+        }
+      }
+    },
+    {
+      "id": "EMPTY-ACTION-SEQUENCE",
+      "category": "atomicity",
+      "initial": {
+        "width": 5,
+        "height": 4,
+        "topology": "torus",
+        "panda": {
+          "x": 1,
+          "y": 1,
+          "direction": "west"
+        },
+        "rocks": [],
+        "bonsais": [],
+        "blossoms": []
+      },
+      "operation": {
+        "type": "actions",
+        "actions": []
+      },
+      "expected": {
+        "outcome": "success",
+        "world": {
+          "width": 5,
+          "height": 4,
+          "topology": "torus",
+          "panda": {
+            "x": 1,
+            "y": 1,
+            "direction": "west"
+          },
+          "rocks": [],
+          "bonsais": [],
+          "blossoms": []
+        }
+      }
+    }
+  ]
+}
