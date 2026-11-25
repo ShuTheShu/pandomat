@@ -2,9 +2,11 @@
 // Rendering happens on demand (no permanent ticker) so idle screens cost nothing.
 import { Application, Assets, Container, Graphics, Sprite, type Texture } from 'pixi.js'
 import type { Cell, World } from '../core/types'
-import { boardSize, layoutWorld, type LayerId } from './layout'
+import { boardSize, interpolateFrame, layoutWorld, type LayerId, type SpritePlacement } from './layout'
 import { SPRITE_URLS } from './sprite-urls'
 import type { SpriteId } from './sprites'
+
+const easeInOut = (k: number): number => (k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2)
 
 /** Logical cell edge in board units. */
 export const TILE = 64
@@ -59,6 +61,7 @@ export class WorldRenderer {
   private camera: Camera = { zoom: 1, x: 0, y: 0 }
   private userMovedCamera = false
   private cameraListener: ((camera: Camera) => void) | undefined
+  private animationHandle: number | undefined
   private readonly app: Application
   private readonly host: HTMLElement
   private readonly textures: Record<SpriteId, Texture>
@@ -117,16 +120,79 @@ export class WorldRenderer {
 
   /** Updates the scene. A different world size refits the camera unless the user moved it. */
   setState(next: RendererState): void {
+    this.cancelAnimation()
     const previous = this.state
     this.state = next
     const sizeChanged =
       previous?.world.width !== next.world.width || previous.world.height !== next.world.height
     if (sizeChanged) this.userMovedCamera = false
     this.drawGround()
-    this.drawSprites()
+    this.drawPlacements(layoutWorld(next.world, TILE))
     this.drawCursor()
     if (sizeChanged || !this.userMovedCamera) this.fit()
     else this.render()
+  }
+
+  /**
+   * Animates one simulation step through its per-action frames (visual guidelines: smooth but
+   * logically discrete steps). Ends exactly on the last frame; a new setState cancels it.
+   */
+  animate(frames: readonly World[], durationMs: number, base: Omit<RendererState, 'world'>): void {
+    const last = frames.at(-1)
+    if (last === undefined) return
+    const sameSize = this.state?.world.width === last.width && this.state.world.height === last.height
+    if (frames.length < 2 || durationMs <= 0 || !sameSize) {
+      this.setState({ ...base, world: last })
+      return
+    }
+    this.cancelAnimation()
+    this.state = { ...base, world: last }
+    this.drawGround()
+    this.drawCursor()
+    const ghosts = layoutWorld(last, TILE).filter((p) => p.ghost)
+    const segments = frames.length - 1
+    const startTime = performance.now()
+    const frame = (now: number) => {
+      const elapsed = Math.min(1, (now - startTime) / durationMs)
+      if (elapsed >= 1) {
+        this.animationHandle = undefined
+        this.drawPlacements(layoutWorld(last, TILE))
+        this.render()
+        return
+      }
+      const position = elapsed * segments
+      const index = Math.min(segments - 1, Math.floor(position))
+      this.showFrame(frames[index], frames[index + 1], easeInOut(position - index), ghosts)
+      this.animationHandle = requestAnimationFrame(frame)
+    }
+    this.animationHandle = requestAnimationFrame(frame)
+  }
+
+  /** Draws a frozen intermediate frame (render lab, visual regression of animations). */
+  showInterpolated(previous: World, next: World, progress: number, base: Omit<RendererState, 'world'>): void {
+    this.setState({ ...base, world: next })
+    this.showFrame(
+      previous,
+      next,
+      progress,
+      layoutWorld(next, TILE).filter((p) => p.ghost),
+    )
+  }
+
+  private showFrame(
+    previous: World | undefined,
+    next: World | undefined,
+    k: number,
+    ghosts: SpritePlacement[],
+  ): void {
+    if (previous === undefined || next === undefined) return
+    this.drawPlacements([...ghosts, ...interpolateFrame(previous, next, k, TILE)])
+    this.render()
+  }
+
+  private cancelAnimation(): void {
+    if (this.animationHandle !== undefined) cancelAnimationFrame(this.animationHandle)
+    this.animationHandle = undefined
   }
 
   /** Shows the whole board including the torus margin ("Gesamtansicht"). */
@@ -222,6 +288,7 @@ export class WorldRenderer {
   }
 
   destroy(): void {
+    this.cancelAnimation()
     this.observer.disconnect()
     this.app.destroy({ removeView: true }, { children: true, texture: false })
   }
@@ -283,13 +350,11 @@ export class WorldRenderer {
     grid.stroke({ width: 3, color: COLORS.edge, alpha: 0.85 })
   }
 
-  private drawSprites(): void {
-    const state = this.state
-    if (state === undefined) return
+  private drawPlacements(placements: readonly SpritePlacement[]): void {
     for (const layer of this.layers.values()) {
       for (const child of layer.removeChildren()) child.destroy()
     }
-    for (const p of layoutWorld(state.world, TILE)) {
+    for (const p of placements) {
       const sprite = new Sprite(this.textures[p.sprite])
       sprite.label = p.sprite
       sprite.anchor.set(0.5)
@@ -297,7 +362,7 @@ export class WorldRenderer {
       sprite.width = p.width
       sprite.height = p.height
       if (p.mirrored) sprite.scale.x *= -1
-      sprite.alpha = p.ghost ? GHOST_ALPHA : 1
+      sprite.alpha = (p.ghost ? GHOST_ALPHA : 1) * (p.alpha ?? 1)
       this.layers.get(p.layer)?.addChild(sprite)
     }
   }

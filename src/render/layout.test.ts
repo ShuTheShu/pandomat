@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { World } from '../core/types'
 import { DIRECTIONS } from '../core/types'
-import { boardSize, layoutWorld, type SpritePlacement } from './layout'
+import { boardSize, interpolateFrame, layoutWorld, type SpritePlacement } from './layout'
 import { SPRITE_METRICS } from './sprites'
 
 const T = 64
@@ -109,5 +109,71 @@ describe('layoutWorld', () => {
     expect(layoutWorld(world, T, { ghosts: false }).every((p) => !p.ghost)).toBe(true)
     expect(boardSize(world, T, true)).toEqual({ width: 7 * T, height: 6 * T, origin: T })
     expect(boardSize(world, T, false)).toEqual({ width: 5 * T, height: 4 * T, origin: 0 })
+  })
+})
+
+describe('interpolateFrame (step animations)', () => {
+  const w: World = {
+    width: 4,
+    height: 3,
+    topology: 'torus',
+    panda: { x: 1, y: 1, direction: 'east' },
+    rocks: [],
+    bonsais: [],
+    blossoms: [],
+  }
+  const panda = (ps: SpritePlacement[]) => ps.find((p) => p.layer === 'panda')
+  const blossom = (ps: SpritePlacement[]) => ps.find((p) => p.sprite === 'blossom')
+
+  it('moves the panda smoothly and ends exactly on the next frame', () => {
+    const next: World = { ...w, panda: { ...w.panda, x: 2 } }
+    expect(panda(interpolateFrame(w, next, 0, T))?.cx).toBeCloseTo(1.5 * T)
+    expect(panda(interpolateFrame(w, next, 0.5, T))?.cx).toBeCloseTo(2 * T)
+    expect(panda(interpolateFrame(w, next, 1, T))?.cx).toBeCloseTo(2.5 * T)
+  })
+
+  it('crosses a torus edge by moving into the margin instead of across the board', () => {
+    const atEdge: World = { ...w, panda: { ...w.panda, x: 3 } }
+    const wrapped: World = { ...w, panda: { ...w.panda, x: 0 } }
+    expect(panda(interpolateFrame(atEdge, wrapped, 1, T))?.cx).toBeCloseTo(4.5 * T)
+    const pushed: World = { ...atEdge, bonsais: [{ x: 0, y: 1 }] }
+    const afterPush: World = { ...w, panda: { ...w.panda, x: 0 }, bonsais: [{ x: 1, y: 1 }] }
+    const bonsai = interpolateFrame(pushed, afterPush, 0.5, T).find((p) => p.sprite === 'bonsai')
+    expect(bonsai?.cx).toBeCloseTo(1 * T)
+  })
+
+  it('switches the panda sprite halfway through a turn without changing its size', () => {
+    const turned: World = { ...w, panda: { ...w.panda, direction: 'south' } }
+    expect(panda(interpolateFrame(w, turned, 0.4, T))?.sprite).toBe('panda-east')
+    expect(panda(interpolateFrame(w, turned, 0.6, T))?.sprite).toBe('panda-south')
+    expect(panda(interpolateFrame(w, turned, 0.6, T))?.width).toBeCloseTo(0.74 * T)
+  })
+
+  it('picking moves the blossom at unchanged size to the panda and fades it out', () => {
+    const on: World = { ...w, blossoms: [{ x: 1, y: 1 }] }
+    const start = blossom(interpolateFrame(on, w, 0, T))
+    const middle = blossom(interpolateFrame(on, w, 0.5, T))
+    const end = blossom(interpolateFrame(on, w, 1, T))
+    expect([start?.alpha, middle?.alpha, end?.alpha]).toEqual([1, 0.5, 0])
+    expect(new Set([start?.width, middle?.width, end?.width]).size).toBe(1)
+    expect(end?.cx).toBeCloseTo(1.5 * T)
+  })
+
+  it('placing lets the blossom appear at the panda and move to its anchor', () => {
+    const placed: World = { ...w, blossoms: [{ x: 1, y: 1 }] }
+    const start = blossom(interpolateFrame(w, placed, 0, T))
+    const end = blossom(interpolateFrame(w, placed, 1, T))
+    expect(start).toMatchObject({ alpha: 0, cx: 1.5 * T, layer: 'overlay' })
+    expect(end?.alpha).toBe(1)
+    expect(end?.cx).toBeCloseTo((1 + 0.74) * T)
+    expect(end?.width).toBeCloseTo(0.38 * T)
+  })
+
+  it('keeps unchanged objects in place', () => {
+    const scene: World = { ...w, rocks: [{ x: 3, y: 0 }], bonsais: [{ x: 0, y: 2 }] }
+    const turned: World = { ...scene, panda: { ...scene.panda, direction: 'north' } }
+    const frame = interpolateFrame(scene, turned, 0.5, T)
+    expect(frame.find((p) => p.sprite === 'rock')).toMatchObject({ cx: 3.5 * T, cy: 0.5 * T })
+    expect(frame.find((p) => p.sprite === 'bonsai')).toMatchObject({ cx: 0.5 * T, cy: 2.5 * T })
   })
 })
