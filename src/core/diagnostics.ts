@@ -1,0 +1,110 @@
+// Diagnostic codes and shape (docs/specification/diagnostics-and-run-status.md).
+
+export const RUNTIME_CODES = [
+  'BLOCKED_BY_ROCK',
+  'CANNOT_PUSH_BONSAI',
+  'NO_BLOSSOM_HERE',
+  'BLOSSOM_ALREADY_PRESENT',
+  'NO_MATCHING_TRANSITION',
+  'AMBIGUOUS_TRANSITION',
+] as const
+
+export const AUTOMATON_CODES = [
+  'LIMIT_EXCEEDED',
+  'START_STATE_UNKNOWN',
+  'RESERVED_STATE_ID',
+  'DUPLICATE_STATE_ID',
+  'DUPLICATE_TRANSITION_ID',
+  'TRANSITION_FROM_STOP',
+  'TRANSITION_FROM_UNKNOWN',
+  'TRANSITION_TO_UNKNOWN',
+  'CONDITION_ON_UNSELECTED_SENSOR',
+  'CONDITION_MISSING_SENSOR',
+  'OVERLAPPING_TRANSITIONS',
+  'INCOMPLETE_COVERAGE',
+  'UNREACHABLE_STATE',
+  'STOP_UNREACHABLE',
+  'DUPLICATE_STATE_NAME',
+] as const
+
+export const WORLD_CODES = [
+  'WORLD_SIZE_OUT_OF_RANGE',
+  'OBJECT_OUT_OF_BOUNDS',
+  'DUPLICATE_OBJECT',
+  'OVERLAP_PANDA_ROCK',
+  'OVERLAP_PANDA_BONSAI',
+  'OVERLAP_ROCK_BONSAI',
+  'OVERLAP_ROCK_BLOSSOM',
+] as const
+
+export const LEVEL_CODES = [
+  'NO_MAIN_TEST_CASE',
+  'MULTIPLE_MAIN_TEST_CASES',
+  'MAIN_TEST_CASE_NOT_REQUIRED',
+  'DUPLICATE_TEST_CASE_ID',
+  'MISSING_HALTED_NORMALLY',
+  'CRITERION_OUT_OF_BOUNDS',
+  'CONFLICTING_CRITERIA',
+] as const
+
+export const IMPORT_CODES = [
+  'FILE_TOO_LARGE',
+  'INVALID_JSON',
+  'JSON_TOO_DEEP',
+  'UNKNOWN_FORMAT',
+  'UNSUPPORTED_SCHEMA_VERSION',
+  'SCHEMA_VIOLATION',
+] as const
+
+export const DIAGNOSTIC_CODES = [
+  ...RUNTIME_CODES,
+  ...AUTOMATON_CODES,
+  ...WORLD_CODES,
+  ...LEVEL_CODES,
+  ...IMPORT_CODES,
+] as const
+
+export type DiagnosticCode = (typeof DIAGNOSTIC_CODES)[number]
+export type Severity = 'error' | 'warning'
+export type TargetKind = 'file' | 'world' | 'automaton' | 'state' | 'transition' | 'level' | 'testCase'
+export type DiagnosticParams = Readonly<Record<string, string | number | boolean>>
+
+export interface DiagnosticTarget {
+  readonly kind: TargetKind
+  readonly id?: string
+  readonly path?: string
+}
+
+export interface Diagnostic {
+  readonly code: DiagnosticCode
+  readonly severity: Severity
+  readonly target: DiagnosticTarget
+  readonly params: DiagnosticParams
+}
+
+export function error(
+  code: DiagnosticCode,
+  target: DiagnosticTarget,
+  params: DiagnosticParams = {},
+): Diagnostic {
+  return { code, severity: 'error', target, params }
+}
+
+export function warning(
+  code: DiagnosticCode,
+  target: DiagnosticTarget,
+  params: DiagnosticParams = {},
+): Diagnostic {
+  return { code, severity: 'warning', target, params }
+}
+
+/** Result of a validation: errors block execution, warnings do not (PD-006). */
+export interface ValidationReport {
+  readonly errors: readonly Diagnostic[]
+  readonly warnings: readonly Diagnostic[]
+}
+
+/** Sorted, de-duplicated codes of a list of diagnostics (used by golden tests). */
+export function codesOf(diagnostics: readonly Diagnostic[]): DiagnosticCode[] {
+  return [...new Set(diagnostics.map((d) => d.code))].sort()
+}

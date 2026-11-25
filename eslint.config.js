@@ -120,6 +120,11 @@ export default defineConfig([
     ),
   },
   {
+    // Coding guidelines §2: non-null assertions are acceptable in tests only.
+    files: ['**/*.test.{ts,tsx}', 'tests/**/*.ts', 'e2e/**/*.ts'],
+    rules: { '@typescript-eslint/no-non-null-assertion': 'off' },
+  },
+  {
     files: ['tests/**/*.{ts,tsx}', 'e2e/**/*.ts', '*.config.ts'],
     languageOptions: { globals: globals.node },
   },
