@@ -33,3 +33,4 @@ Alle ADRs sind **Accepted** als geplante Produkt-/Architekturentscheidungen. Sie
 | 027 | Lizenz-Allowlist und Prüfwerkzeuge |
 | 028 | Simulationshistorie mit Checkpoints und Replay |
 | 029 | Weltdarstellung und Bedienung des Welteditors |
+| 030 | Sandbox-Arbeitsfläche, Programmeditoren und Debugger-Bedienung |

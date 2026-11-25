@@ -9,12 +9,49 @@ Meilensteine gemäß [`roadmap.md`](roadmap.md) (M0–M7). Der Coding-Agent aktu
 | M1 Toolchain & Core | Fertig (25.11.2026) | Protokoll „M1 Teil 1“ und „Phase 2“; Commits `9def0bf`–`e33c9d4`, `12d887c` |
 | M2 Automaten & headless Simulation | Fertig (25.11.2026), headless; CI-Workflow folgt in M7 | Protokoll „Phase 2“; Commits `c0af576`–`e643ca2` |
 | M3 Welt & Grafik | Fertig (25.11.2026); Animationen für Aufheben/Ablegen folgen mit der Simulationsanzeige in M4 (ADR-029) | Protokoll „Phase 3“; Commits `2f27b90`–`72e2eee` |
-| M4 Programmeditor & Debugger | Offen | – |
+| M4 Programmeditor & Debugger | Fertig (25.11.2026) für die Sandbox; Lernmodus/Leveleditor nutzen dieselben Bereiche in M5 (ADR-030) | Protokoll „Phase 4“; Commits `f61efba`–`1343b02` |
 | M5 Aufgaben & Leveleditor | Offen | – |
 | M6 Speicherung, PWA & Politur | Offen | – |
 | M7 Android & Release-QA | Offen | – |
 
 ## Protokoll
+
+### 25.11.2026 – Phase 4: Programmeditor & Debugger (M4)
+
+**Umgesetzt:**
+
+- Reine Automaten-Editierbefehle im Core (Zustände, Sensorauswahl nach PD-006, Regeln mit erster freier Bedingung, Aktionslisten mit Reihenfolge, Grenzen nach PD-007; neuer Editor-Code `CANNOT_REMOVE_LAST_STATE`), `jumpTo` für den Verlauf.
+- Programm-Dokument (Automat + Graph-Layout) mit Undo/Redo, Simulations-Controller mit Takt, Geschwindigkeiten, Schrittlimit, Animations-Frames, Veraltet-Erkennung, Sandbox-Routen (Tabelle zuerst).
+- Übergangstabelle, React-Flow-Zustandsdiagramm und Detailbereich auf demselben Modell; Diagnosen mit Namen statt IDs an beiden Stellen; Debugger mit Textstatus, Schritt, Zustand, Panda, letzter Regel, gelesenen Sensoren, Aktionen, Fehlern, Verlaufsregler.
+- Schrittanimationen je Aktion (Bewegen über den Torus-Rand, Drehen, Aufheben/Ablegen in gleicher Blütengröße, Schieben); `prefers-reduced-motion` wird beachtet.
+- Responsive Sandbox: ab 1024 px nebeneinander, sonst eine Ansicht je Seite. Detailentscheidungen in ADR-030.
+
+**Tatsächlich ausgeführte Prüfungen (alle erfolgreich):**
+
+| Befehl | Ergebnis |
+|---|---|
+| `pnpm check` | OK – 270 Unit-/Architektur-/Golden-Tests, Typecheck, Lint, Format, Lizenzen, Spezifikationsprüfung |
+| `pnpm test:e2e` (zweimal) | jeweils 130 bestanden, 98 übersprungen (Pixel-Baselines nur Chromium Desktop): Programm- und Debugger-Abläufe, Welteditor, Startseite in Chromium Desktop/Tablet quer/Tablet hoch/Telefon, Firefox, WebKit inkl. axe und Überlaufprüfung |
+| Visuelle Regression | 19 Baselines; neu: Animationsbilder (Aufheben, Ablegen, Randübertritt, Schieben), Graph mit drei Zuständen/Selbstschleife/Start/Stopp/letzter Regel, Tabelle mit 0/1/5 Sensoren; Editor 20×20 an das Sandbox-Layout angepasst |
+| `pnpm build` | OK – Start-Chunk 265 kB (gzip 84 kB), Sandbox 306 kB (gzip 88 kB), Graph 253 kB (gzip 87 kB), jeweils nachgeladen |
+| Sichtprüfung | Programm über die Tabelle gebaut, Einzelschritte, Fortsetzen bis zum normalen Halt, Graph mit aktivem Stopp und letzter Regel geprüft; keine Konsolenfehler |
+| Zwischen-Commits | `f61efba`, `fa82fcb`, `ffc53e1`, `e3d2654` einzeln grün (typecheck, lint, test) |
+
+**Unterwegs gefunden und behoben:**
+
+- Horizontaler Überlauf auf Telefonen durch eine nur für Screenreader sichtbare Tabellenüberschrift: Mobile Browser zoomten heraus, Tipps trafen falsche Elemente.
+- `role="status"` auf `<dd>` (axe).
+- Der Graph passte sich nicht an; React Flow 13 erwartet Abstände mit Einheit.
+- Vite lud beim ersten Öffnen des Graphen die Seite neu und verlor dabei den Sandbox-Zustand (nur Entwicklungsserver).
+- Fehlerhafte Animationserkennung über Objektidentität.
+- Unbekannte IDs wurden fälschlich als Fachdiagnosen gemeldet.
+- Ein State-Commit enthielt versehentlich eine vorgemerkte Umbenennung; die drei lokalen Commits wurden neu aufgeteilt.
+
+**Offen / bewusst nicht in dieser Phase:**
+
+- Sandbox-Zustand wird noch nicht gespeichert (M6).
+- Lernmodus, Level und Testwelten im Debugger folgen in M5.
+- Unter Windows bleibt nach dem Beenden von `pnpm dev` aus Werkzeugen heraus gelegentlich ein Vite-Prozess bestehen (Port 5173); vor E2E-Läufen prüfen.
 
 ### 25.11.2026 – Phase 3: Welt & Grafik (M3)
 

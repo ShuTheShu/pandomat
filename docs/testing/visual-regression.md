@@ -11,6 +11,6 @@
 9. Offline-Modus/Fehlerstatus/Pause/Stop nicht ausschließlich durch Farben vermittelt.
 10. Android-Emulator: Geräteorientierung, Safe Area, Panning/Zooming und Touch-Flächen.
 
-**Umsetzungsstand (M3, ADR-029):** Fälle 1, 2, 4, 5 und 6 sind in `e2e/visual.spec.ts` umgesetzt (Render-Labor `render-lab.html`, nur mit `PANDA_RENDER_LAB=1` gebaut; Baselines in `e2e/visual.spec.ts-snapshots/`). Fall 3 folgt mit der Simulationsanzeige (M4), Fälle 7–9 mit Editor/Debugger (M4), Fall 10 mit Android (M7). Baselines aktualisieren nur nach Sichtprüfung: `pnpm exec playwright test e2e/visual.spec.ts --update-snapshots`.
+**Umsetzungsstand (M4, ADR-029/030):** Fälle 1–8 sind in `e2e/visual.spec.ts` umgesetzt (Render-Labor `render-lab.html`, nur mit `PANDA_RENDER_LAB=1` gebaut; Baselines in `e2e/visual.spec.ts-snapshots/`); Fall 3 über eingefrorene Animationsbilder plus Größen- und Deckkraftprüfung. Fall 9 ist funktional geprüft (Status, Fehler und Veraltet-Hinweis als Text in `e2e/program.spec.ts`); Offline-Anzeige folgt mit der PWA (M6). Fall 10 mit Android (M7). Baselines aktualisieren nur nach Sichtprüfung: `pnpm exec playwright test e2e/visual.spec.ts --update-snapshots`.
 
 Tests mit Playwright-Snapshots erstellen; Bildern möglichst semantische Metadaten-Prüfungen für Größenkonstanz ergänzen. Referenztafeln sind keine pixelperfekten Golden-Screenshots.
