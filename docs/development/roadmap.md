@@ -1,19 +1,21 @@
 # Meilensteinplan für den Coding-Agenten
 
+**Verbindliche Zählung M0–M7.** `BOOTSTRAP_AGENT_PROMPT.md` und `progress.md` verwenden dieselben Nummern. Reihenfolge gemäß `AGENTS.md`: erst Engine und Tests, dann Welt/UI, Editor, Aufgaben, Speicherung, Android.
+
 **M0 Spec-Repo (dieser Stand):** ADRs, Fixtures, UI-Bilder, Plan, keine App.
 
-**M1 Toolchain & Core:** kompatible Abhängigkeiten installieren und fixieren, Web-Skeleton, License Audit; Engine-Datentypen, Torus/Objekte/Aktionen/Sensoren, Golden Tests. Commit(s): `chore: initialize web tooling`, `feat(core): add deterministic garden rules`, `test(core): cover toroidal interactions`.
+**M1 Toolchain & Core:** kompatible Abhängigkeiten installieren und fixieren, Lockfile, echte Skripte (`dev`, `build`, `typecheck`, `lint`, `test`, `test:e2e`), Lizenzinventar und Lizenzprüfung (ADR-027), Modulgrenzen als Lint- und Architekturtest (ADR-019), i18n-Grundgerüst (ADR-023) von Anfang an. Engine-Datentypen, Torus/Objekte/Aktionen/Sensoren, kanonische Serialisierung (ADR-020), Golden Tests aus `fixtures/golden/engine-cases.json`. Commits z. B. `chore: initialize web tooling`, `feat(core): add deterministic garden rules`, `test(core): cover toroidal interactions`.
 
-**M2 Automaten:** Mealy-Engine mit Sensoren pro Zustand, Validierungslogik, atomare Schritte und Stop/Fehler; headless Tests; mind. 90 % Core-Coverage. Commits `feat(automata): ...`, `test(automata): ...`.
+**M2 Automaten & headless Simulation:** Automatenmodell, Validierung und Diagnosen (`docs/specification/diagnostics-and-run-status.md`), Runner mit Statusmodell und Schrittlimit (PD-005), Historie (ADR-028), Level-Checker, Golden Tests aus `fixtures/golden/automaton-cases.json`, headless Referenzlauf aller Seed-Level, mindestens 90 % Statement-/Branch-Coverage in `core` und `simulation`. Commits `feat(automata): …`, `feat(sim): …`, `test(sim): …`.
 
-**M3 Welt & Grafik:** PixiJS mit eigenen produktionsfähigen Sprites, Welteditor, 20×20, Overlay/Blütengröße, vier Richtungen, visuelle Regression. Commits nach Feature.
+**M3 Welt & Grafik:** PixiJS mit eigenen produktionsfähigen Sprites, Welteditor, 20×20, Overlay/Blütengröße, vier Richtungen, visuelle Regression.
 
-**M4 Editor & Debugger:** React Flow, Tabelle, gemeinsame Daten, Undo/Redo, Simulation mit Snapshots, mobile Navigation; Browser-E2E.
+**M4 Programmeditor & Debugger:** React Flow, Tabelle, gemeinsames Modell, Undo/Redo (ADR-022), Debugger-UI auf Snapshots, Navigation (ADR-024) inkl. Telefon-Layout; Browser-E2E.
 
-**M5 Aufgaben und Leveleditor:** sechs echte eingebaute Level und Referenzautomaten, offene Zusatzwelten und vollständige Debuginfrastruktur, Referenz-CI, lokale Fortschrittsmodelle.
+**M5 Aufgaben & Leveleditor:** mindestens sechs eingebaute Level gemäß PD-008 mit Referenzautomaten, offene Zusatzwelten, Ergebnisübersicht und Debug-Einstieg, Referenz-CI inkl. Negativtest, Fortschrittsmodell, Onboarding (PD-009).
 
-**M6 Speicherung/Politur:** JSON-Schemas, Backup-Konflikte, PWA, i18n, A11y, Onboarding, Tests und Grafik-Konsistenz.
+**M6 Speicherung, PWA & Politur:** IndexedDB-Repositories, Import/Export (ADR-025), Backup-Konflikte, Migrationen, PWA-Offline und Update-Strategie (ADR-026), Barrierefreiheits-Audit (PD-010), Grafik-Konsistenz.
 
-**M7 Android & Release Quality:** Capacitor Android in Git, Emulator-Smoke, CI, versionsgenaue Drittanbieter-Lizenzen, Dokumentation und Abschlussbericht.
+**M7 Android & Release-QA:** Capacitor Android in Git, `assembleDebug`, Emulator-Smoke, CI-Workflows, versionsgenaue Drittanbieter-Lizenzen, Dokumentation und Abschlussbericht.
 
-Nach jedem Meilenstein: Tests und Status in `progress.md`, echte fachliche Git-Commits, kein künstlicher nachträglicher Commit-Split. Die Implementierung darf nicht bei statischen Mockups stehenbleiben.
+Nach jedem Meilenstein: Checks ausführen, Status in `progress.md`, ggf. neue ADR, echte fachliche Git-Commits, kein künstlicher nachträglicher Commit-Split. Die Implementierung darf nicht bei statischen Mockups stehenbleiben. Querschnittsthemen (i18n-Keys, Barrierefreiheit, Lizenzdokumentation) gelten ab M1 für jeden neuen Code, nicht erst im Politur-Meilenstein.

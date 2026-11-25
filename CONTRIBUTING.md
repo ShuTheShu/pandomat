@@ -2,7 +2,8 @@
 
 Der erste Stand ist ein Spezifikations-Repository. Contributions müssen die [verbindlichen Produktentscheidungen](docs/specification/accepted-product-decisions.md) und [Semantik](docs/specification/game-semantics.md) einhalten.
 
-- Änderungen an fachlicher Semantik benötigen vorher Testfälle und eine dokumentierte ADR-Entscheidung.
+- Code folgt den [Coding Guidelines](docs/development/coding-guidelines.md) und dem [Glossar](docs/development/glossary.md).
+- Änderungen an fachlicher Semantik benötigen vorher Testfälle und eine dokumentierte ADR-Entscheidung (Vorlage: `docs/decisions/_TEMPLATE.md`).
 - Neue Abhängigkeiten nur mit dokumentierten Lizenzen (`docs/legal/`).
 - Grafiken niemals aus dem Original-Kara oder KaraWeb kopieren. Historische KI-Referenzen nicht als Sprite-Dateien verwenden.
 - Typ- und Teständerungen gemeinsam committen, Conventional Commits verwenden.

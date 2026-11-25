@@ -2,7 +2,7 @@
 
 ## Engine
 
-Vitest Unit- und Integrationstests gegen pure Core; mindestens 90 % Statements/Branches. `fixtures/golden/engine-cases.json` als maschinenlesbare Soll-Daten für Logik; weitere zufallsbasierte Tests für Wrap, Undo und Serialisierung. Die Golden-Datei wird in diesem Paket nur auf Struktur geprüft, **nicht** gegen eine noch nicht vorhandene Engine.
+Vitest Unit- und Integrationstests gegen pure Core; mindestens 90 % Statements/Branches. `fixtures/golden/engine-cases.json` (Aktionen/Sensoren) und `fixtures/golden/automaton-cases.json` (Validierung/Läufe) als maschinenlesbare Soll-Daten für Logik; weitere zufallsbasierte Tests für Wrap, Undo und Serialisierung. Die Golden-Datei wird in diesem Paket nur auf Struktur geprüft, **nicht** gegen eine noch nicht vorhandene Engine.
 
 ## Level-Referenztests
 

@@ -8,16 +8,18 @@ Du bist Senior TypeScript/React-Entwickler, Architektur- und Testverantwortliche
 
 ## Verbindliche Dokumente
 
-- `AGENTS.md` (Arbeitsweise)
+- `AGENTS.md` (Arbeitsweise), `docs/development/coding-guidelines.md`, `docs/development/glossary.md`
 - `docs/specification/requirements.md` (voller Produktscope)
 - `docs/specification/accepted-product-decisions.md` (Entscheidungen)
 - `docs/specification/game-semantics.md` (formale Regeln)
+- `docs/specification/diagnostics-and-run-status.md` (Fehlercodes, Laufstatus)
 - `docs/specification/level-and-project-model.md` (Persistenz/Tests)
 - `docs/specification/ui-and-interactions.md` (Desktop/Tablet/Smartphone)
 - `docs/testing/acceptance-matrix.md`, `fixtures/golden/` (Testfälle)
 - `docs/decisions/` (ADRs)
 - `docs/design/` (Bilder und Regelhierarchie)
 - `docs/legal/`, `docs/development/dependencies.md` (Lizenzierung)
+- `docs/security-and-recovery.md` (Import-Sicherheit, Datensicherung)
 
 ## Ergebnis
 
@@ -49,14 +51,15 @@ Installationsplan: `bootstrap/dependencies.json` und `bootstrap/commands.md`. Ve
 
 ### Meilensteine
 
-1. Arbeitsumgebung, echte Paketverwaltung, Buildskripte, Lizenzinventar und Architekturtests.
-2. Frameworkunabhängige Core Engine mit Golden Tests und mindestens 90 % Branch-/Statement-Coverage.
-3. Raster-Renderer und Welteditor mit originalen, konsistenten Grafiken.
-4. Mealy-Editor + Tabelle + Validators, Synchronisation und Undo/Redo.
-5. Simulation, Debugger, reversible Snapshots, Tests und visuelle Regression.
-6. Levelsystem mit sichtbaren Testwelten, Referenzlösungen, Levelbearbeitung, lokalem Fortschritt.
-7. Speicherung, Austauschformate, Backups, responsive UX, Onboarding und Accessibility.
-8. PWA/Offline, Android/Emulator, CI, Dokumentation und Abschlusssicherung.
+Verbindlich ist die Zählung M0–M7 in [`docs/development/roadmap.md`](docs/development/roadmap.md):
+
+1. **M1** Arbeitsumgebung, echte Paketverwaltung, Buildskripte, Lizenzinventar, Architekturtests, i18n-Grundgerüst; Core-Weltregeln mit Engine-Golden-Tests.
+2. **M2** Automatenmodell, Validierung, headless Simulation, Historie und Level-Checker mit Automaten-Golden-Tests und mindestens 90 % Branch-/Statement-Coverage.
+3. **M3** Raster-Renderer und Welteditor mit originalen, konsistenten Grafiken, visuelle Regression.
+4. **M4** Mealy-Editor + Tabelle, Synchronisation, Undo/Redo, Debugger-UI und responsive Navigation.
+5. **M5** Levelsystem mit sichtbaren Testwelten, Referenzlösungen, Levelbearbeitung, lokalem Fortschritt und Onboarding.
+6. **M6** Speicherung, Austauschformate, Backups, PWA/Offline und Accessibility-Audit.
+7. **M7** Android/Emulator, CI, Dokumentation und Abschlusssicherung.
 
 Nach jedem Meilenstein: Checks ausführen, Fortschritt aktualisieren, relevanten ADR ergänzen, sinnvollen Git-Commit erstellen. Keine künstlich rückdatierte oder simulierte Historie.
 

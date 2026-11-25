@@ -3,7 +3,7 @@
 - [ ] `tools/validate_bundle.py` besteht auf dem Starter-Paket
 - [ ] Fachliche Regeln in Core modelliert und Golden-Fixtures integriert
 - [ ] Echte Laufzeit-/Dev-Pakete installiert und Lockfile in Git
-- [ ] Alle 18 ADRs weiterhin konsistent zu Code und Doku
+- [ ] Alle ADRs (derzeit 28) weiterhin konsistent zu Code und Doku
 - [ ] React-/PixiJS-/Flow-Komponenten funktionsfähig, keine statischen Prototypflächen
 - [ ] Mealy-Graph und Tabelle manipulieren dieselben Daten
 - [ ] Lern-/Sandbox-/Leveleditor-Modi nutzbar

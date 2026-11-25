@@ -4,14 +4,15 @@ Diese Datei gilt für alle Aufgaben im Repository. Die Sprache der Anwendung und
 
 ## Vor jeder Implementierung
 
-1. `README.md`, `BOOTSTRAP_AGENT_PROMPT.md`, `docs/specification/accepted-product-decisions.md`, `docs/specification/game-semantics.md` und relevante ADRs lesen.
-2. Unterschiede zu Referenzbildern erkennen: **Text-Spezifikation schlägt Bilder**.
-3. Prüfen, ob die Änderung v1-Scope betrifft; Erweiterungen benötigen eine bewusste Produktentscheidung.
-4. Erst vorhandene Dateien, Tests und `docs/development/progress.md` prüfen, bevor neue Strukturen angelegt werden.
+1. `README.md`, `BOOTSTRAP_AGENT_PROMPT.md`, `docs/specification/accepted-product-decisions.md`, `docs/specification/game-semantics.md`, `docs/specification/diagnostics-and-run-status.md` und relevante ADRs lesen.
+2. Für Code: [`docs/development/coding-guidelines.md`](docs/development/coding-guidelines.md) und [`docs/development/glossary.md`](docs/development/glossary.md) sind verbindlich.
+3. Unterschiede zu Referenzbildern erkennen: **Text-Spezifikation schlägt Bilder**.
+4. Prüfen, ob die Änderung v1-Scope betrifft; Erweiterungen benötigen eine bewusste Produktentscheidung.
+5. Erst vorhandene Dateien, Tests und `docs/development/progress.md` prüfen, bevor neue Strukturen angelegt werden.
 
 ## Architektur und Semantik
 
-- `core` und `simulation` sind unabhängig von React, PixiJS, Capacitor und React Flow.
+- `core` und `simulation` sind unabhängig von React, PixiJS, Capacitor und React Flow; Modulgrenzen gemäß ADR-019.
 - Ein simulierter Schritt ist deterministisch und atomar. Sensoren werden **vor** einer geordneten Aktionsfolge gelesen.
 - Die Welt ist toroidal; Bonsai schiebbar, Felsen starr; Blüten können unter Panda/Bonsai liegen.
 - Kein Inventar. `placeBlossom` verbraucht keine Ressourcen.
@@ -33,7 +34,8 @@ Diese Datei gilt für alle Aufgaben im Repository. Die Sprache der Anwendung und
 
 ## Entwicklung und Git
 
-- In vertikalen, ausführbaren Meilensteinen arbeiten: erst Engine+Tests, dann Welt/UI, Editor, Aufgaben, Speicherung, Android.
+- In vertikalen, ausführbaren Meilensteinen M1–M7 (`docs/development/roadmap.md`) arbeiten: erst Engine+Tests, dann Welt/UI, Editor, Aufgaben, Speicherung, Android.
+- Branch-, Commit- und Scope-Regeln: `docs/development/coding-guidelines.md` §10.
 - Sinnvolle `feat:`, `fix:`, `test:`, `docs:`, `chore:` Conventional Commits **während** der tatsächlichen Arbeit erstellen.
 - Tests mit jedem fachlichen Feature; Fehler nicht mit `skip`/Abschaltung kaschieren.
 - Vor Commits relevante Checks ausführen; vor finaler Abgabe Typecheck/Lint/Tests/Web-Build/E2E sowie Android-Build oder transparenten Blocker dokumentieren.
