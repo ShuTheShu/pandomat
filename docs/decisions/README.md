@@ -1,55 +1,134 @@
 # Architecture Decision Records
 
-Alle ADRs sind **Accepted** als geplante Produkt-/Architekturentscheidungen. Sie bestätigen **nicht**, dass Implementierung oder Tests existieren. Änderungen erfordern eine ersetzende ADR und Anpassung der fachlichen Spezifikation. Neue ADRs entstehen aus [`_TEMPLATE.md`](_TEMPLATE.md) mit fortlaufender Nummer; `tools/validate_bundle.py` prüft lückenlose Nummerierung und diesen Index.
+All ADRs are **accepted** product or architecture decisions unless marked otherwise. They do **not** confirm that an implementation or tests exist; the Evidence section names what proves it. `tools/validate_bundle.py` checks contiguous numbering and this index.
 
-| ADR | Thema |
+| ADR | Title | Status |
+|---|---|---|
+| 001 | [Shared web/Android codebase](ADR-001-shared-web-android.md) | Accepted |
+| 002 | [Framework-independent core engine](ADR-002-framework-independent-core.md) | Accepted |
+| 003 | [Deterministic Mealy automata as the v1 model](ADR-003-deterministic-mealy.md) | Accepted |
+| 004 | [Sensor selection per state](ADR-004-state-specific-sensors.md) | Accepted |
+| 005 | [Toroidal world geometry](ADR-005-toroidal-world.md) | Accepted |
+| 006 | [Cherry blossoms without inventory](ADR-006-unlimited-blossoms.md) | Accepted |
+| 007 | [Atomic simulation steps and error model](ADR-007-atomic-steps.md) | Accepted |
+| 008 | [PixiJS for the world view](ADR-008-pixijs-world-renderer.md) | Accepted |
+| 009 | [React Flow and a synchronized transition table](ADR-009-flow-and-table.md) | Accepted |
+| 010 | [Mobile-first with the table as primary program editor](ADR-010-mobile-table-first.md) | Accepted |
+| 011 | [Offline-first with IndexedDB](ADR-011-offline-first.md) | Accepted |
+| 012 | [Versioned JSON exchange formats](ADR-012-versioned-serialization.md) | Accepted |
+| 013 | [German first, localizable by structure](ADR-013-german-i18n.md) | Accepted |
+| 014 | [License and asset governance](ADR-014-license-governance.md) | Accepted |
+| 015 | [Targeted extension points without overengineering](ADR-015-scoped-extension-points.md) | Accepted |
+| 016 | [Level editor open to everyone as a separate mode](ADR-016-level-editor-access.md) | Accepted |
+| 017 | [Mandatory reference solutions for bundled levels](ADR-017-bundled-level-reference-solutions.md) | Accepted |
+| 018 | [Locally stored learning progress](ADR-018-local-learning-progress.md) | Accepted |
+| 019 | [Project structure and module boundaries](ADR-019-project-structure-and-module-boundaries.md) | Accepted |
+| 020 | [Canonical serialization and content hashes](ADR-020-canonical-serialization-and-hashes.md) | Accepted |
+| 021 | [JSON Schema as the only structure source, validation and migrations](ADR-021-schema-validation-and-migrations.md) | Accepted |
+| 022 | [Editor documents, undo/redo and graph layout](ADR-022-editor-undo-and-layout.md) | Accepted |
+| 023 | [Lightweight typed i18n layer without a library](ADR-023-lightweight-i18n.md) | Accepted |
+| 024 | [Navigation without a router library](ADR-024-navigation-without-router.md) | Accepted |
+| 025 | [File import and export on web and Android](ADR-025-file-import-export.md) | Accepted |
+| 026 | [PWA, service worker and updates](ADR-026-pwa-update-strategy.md) | Accepted |
+| 027 | [License allowlist and checking tools](ADR-027-license-allowlist-and-tooling.md) | Accepted |
+| 028 | [Simulation history with checkpoints and deterministic replay](ADR-028-simulation-history.md) | Accepted |
+| 029 | [World rendering with SVG sprites and a pure layout function](ADR-029-world-rendering-and-editor-interaction.md) | Accepted |
+| 030 | [Separate world and program documents with their own undo histories](ADR-030-sandbox-program-editors-and-debugger.md) | Accepted |
+| 031 | [Learning progress – when a level is in progress and when it is completed](ADR-031-learn-mode-and-level-editor.md) | Accepted |
+| 032 | [IndexedDB database layout and projects](ADR-032-storage-exchange-and-recovery.md) | Accepted |
+| 033 | [Content Security Policy without `unsafe-eval`](ADR-033-pwa-and-content-security-policy.md) | Accepted |
+| 034 | [Test the selected world first, as an animated run](ADR-034-learn-flow-graph-and-panda-after-owner-feedback.md) | Accepted |
+| 035 | [The learning path is data, with optional branches](ADR-035-learning-path-content-and-engagement.md) | Accepted |
+| 036 | [CI workflow for the web version](ADR-036-release-qa-ci-hosting-and-versioning.md) | Accepted |
+| 037 | [At most one action per rule](ADR-037-one-action-per-rule-and-unambiguous-tasks.md) | Accepted |
+| 038 | [Scrolling the page takes precedence over zooming world and diagram](ADR-038-scroll-zoom-debugger-dock-path-and-help.md) | Accepted |
+| 039 | [Automatic layout of the state diagram](ADR-039-automatic-graph-layout.md) | Accepted |
+| 040 | [The acceptor is a restricted automaton of the same engine](ADR-040-acceptors-help-stages-and-blossom-kinds.md) | Accepted |
+| 041 | [Step-by-step guides that check the program and follow the run](ADR-041-step-by-step-guides.md) | Accepted |
+| 042 | [Local profiles – one IndexedDB database per profile](ADR-042-local-profiles.md) | Accepted |
+| 043 | [„Level neu beginnen“ (Restart level) resets one level as if it had never been opened](ADR-043-help-while-testing-and-level-restart.md) | Accepted |
+| 044 | [Program help only open the first time, below the program, with an X](ADR-044-program-help-once-below-with-close.md) | Superseded → ADR-047 |
+| 045 | [Sensors and actions are introduced step by step along the learning path](ADR-045-tester-feedback-sensors-demo-table-touch.md) | Accepted |
+| 046 | [Introduction pages before levels with new terms and controls](ADR-046-lessons-before-levels.md) | Accepted |
+| 047 | [One „Hilfe“ (Help) button per level that asks what kind of help is needed](ADR-047-one-help-and-three-ways-in.md) | Accepted |
+| 048 | [Introductions are book stations on the path map](ADR-048-lessons-on-the-map-book-and-trying-alone.md) | Accepted |
+| 049 | [Every introduction has its own motivating text and figures from the real game graphics](ADR-049-rich-lessons-and-actions-step-by-step.md) | Accepted |
+| 050 | [Edge strip that explains the torus](ADR-050-torus-edge-strip.md) | Accepted |
+| 051 | [Shrinking a world removes objects outside the new size](ADR-051-shrinking-a-world.md) | Accepted |
+| 052 | [Visual regression with reviewed, platform-specific pixel baselines](ADR-052-visual-regression-baselines.md) | Accepted |
+| 053 | [The world is read-only while a run exists](ADR-053-world-read-only-during-a-run.md) | Accepted |
+| 054 | [Built-in levels live in the module `content`](ADR-054-builtin-levels-in-content-module.md) | Accepted |
+| 055 | [When a level revision increases](ADR-055-level-revision-rule.md) | Accepted |
+| 056 | [Test results are bound to the automaton's semantic form and the level revision](ADR-056-test-result-binding.md) | Accepted |
+| 057 | [Reference solutions of custom levels are kept beside the level](ADR-057-custom-level-reference-solutions.md) | Accepted |
+| 058 | [Direct control acts on a practice copy](ADR-058-direct-control-on-a-practice-copy.md) | Accepted |
+| 059 | [First-run tour – the help opens by itself in the first program level](ADR-059-first-run-tour.md) | Accepted |
+| 060 | [Fixed check order for imported files](ADR-060-import-check-order.md) | Accepted |
+| 061 | [Two validation levels – exchange and stored](ADR-061-exchange-and-stored-validation-levels.md) | Accepted |
+| 062 | [Autosave per document with a short debounce](ADR-062-autosave.md) | Accepted |
+| 063 | [Last five versions of projects and custom levels](ADR-063-earlier-versions.md) | Accepted |
+| 064 | [Quarantine instead of deleting invalid records](ADR-064-quarantine.md) | Accepted |
+| 065 | [Three storage modes – writable, read-only, unavailable](ADR-065-storage-modes.md) | Accepted |
+| 066 | [Import review – keep existing data by default](ADR-066-import-review.md) | Accepted |
+| 067 | [The service worker precaches the complete build; updates need one click](ADR-067-service-worker-precache-and-update.md) | Accepted |
+| 068 | [Panda sprites generated from shared vector shapes](ADR-068-generated-panda-sprites.md) | Accepted |
+| 069 | [Task texts are unambiguous and checked against all test worlds](ADR-069-unambiguous-task-texts.md) | Accepted |
+| 070 | [State diagram edges float between node borders and bend around other states](ADR-070-state-diagram-edge-routing.md) | Accepted |
+| 071 | [The learning path map is computed from data and drawn as a garden path](ADR-071-learning-path-map.md) | Accepted |
+| 072 | [Direct-control levels with difficulty 0](ADR-072-direct-control-levels.md) | Accepted |
+| 073 | [New optional format fields stay in schema version 1 until 1.0 is published](ADR-073-optional-fields-in-schema-version-1.md) | Accepted |
+| 074 | [Content of the built-in learning path and the difficulty scale](ADR-074-builtin-learning-path-content.md) | Accepted |
+| 075 | [Readability rules for child-facing texts are tested](ADR-075-readability-rules.md) | Accepted |
+| 076 | [Technical terms stay and are explained in a glossary](ADR-076-technical-terms-and-glossary.md) | Accepted |
+| 077 | [Game feel without rewards – reactions, paw trail and confetti, no sounds](ADR-077-game-feel-without-rewards.md) | Accepted |
+| 078 | [Hosting requirements without choosing a provider](ADR-078-hosting-requirements.md) | Accepted |
+| 079 | [The first complete web version is `1.0.0-rc.1`](ADR-079-release-candidate-version.md) | Accepted |
+| 080 | [The debugger is a dock at the bottom edge](ADR-080-debugger-dock.md) | Accepted |
+| 081 | [Four acceptor help stages, defined only in `acceptorRules(stage)`](ADR-081-acceptor-help-stages.md) | Accepted |
+| 082 | [Blossom kinds and the sensor „Blüte?“ (Blossom?)](ADR-082-blossom-kinds.md) | Accepted |
+| 083 | [Acceptor levels describe a language by example words](ADR-083-acceptor-levels.md) | Accepted |
+| 084 | [Resetting the learning path](ADR-084-reset-learning-path.md) | Accepted |
+| 085 | [Dialog „Super, geschafft!“ (Great, done!) after completing a built-in level](ADR-085-completion-dialog.md) | Accepted |
+| 086 | [The demo replays the level's guide in a separate session](ADR-086-demo.md) | Accepted |
+| 087 | [Encourage trying a level again alone after much help](ADR-087-try-again-alone.md) | Accepted |
+| 088 | [The learning book lists all introductions](ADR-088-learning-book.md) | Accepted |
+| 089 | [Tasks of an introduction and golden introductions](ADR-089-lesson-missions-and-golden.md) | Accepted |
+| 090 | [Mini-worlds in introductions](ADR-090-mini-worlds-in-introductions.md) | Accepted |
+
+## How to write an ADR
+
+- **One decision per ADR.** Context, the decision, the alternatives considered, consequences and evidence belong to exactly one decision. ADRs describe decisions, not feedback rounds: if one round of feedback leads to several decisions, write several ADRs (or extend the existing ADR for the same decision).
+- **Numbers are contiguous.** Copy [`_TEMPLATE.md`](_TEMPLATE.md) as `ADR-NNN-short-english-slug.md` with the next free number and add a row to the table above. File names never change once committed, because other documents link to them.
+- **Supersede, don't silently edit.** An accepted decision is changed by a new or merged record that says what changed and when; the old record gets `Status: Superseded – … (date)` and a link. Only editorial fixes (typos, links, translation) are made in place. Adjust the normative specifications and acceptance tests together with the decision.
+- **Keep facts.** Numbers, test files, commands, dates and who decided stay exact; if no alternatives were recorded, say so instead of inventing them.
+- **UI details are not ADRs.** Positions, sizes, labels and similar details without real alternatives belong in [`../specification/ui-and-interactions.md`](../specification/ui-and-interactions.md); the ADR keeps a one-line reference.
+- Product decisions (PD-NNN) are in [`../specification/accepted-product-decisions.md`](../specification/accepted-product-decisions.md); an ADR names the PD it implements.
+
+## Restructuring 2026-11-26
+
+On 2026-11-26 the records were translated to English and restructured so that each ADR holds one decision. Every old number still exists with its file name and keeps the decision most central to its old title; split-out decisions got the numbers 050–090.
+
+| Old ADR | Where its content lives now |
 |---|---|
-| 001 | Gemeinsame Web-/Android-Codebasis |
-| 002 | Frameworkunabhängige Core Engine |
-| 003 | Deterministische Mealy-Automaten |
-| 004 | Sensorauswahl pro Zustand |
-| 005 | Toroidale Weltgeometrie |
-| 006 | Kirschblüten ohne Inventar |
-| 007 | Atomare Simulationsschritte |
-| 008 | PixiJS-Welt-Rendering |
-| 009 | React Flow + synchronisierte Tabelle |
-| 010 | Mobile-first mit primärem Tabelleneditor |
-| 011 | Offline-first mit IndexedDB |
-| 012 | Versionierte JSON-Austauschformate |
-| 013 | Deutsch zuerst, lokalisierbar |
-| 014 | Lizenz- und Asset-Governance |
-| 015 | Zielgerichtete Erweiterungspunkte |
-| 016 | Für alle zugänglicher Leveleditor |
-| 017 | Verpflichtende Referenzlösungen für eingebauten Inhalt |
-| 018 | Lokal gespeicherter Lernfortschritt |
-| 019 | Projektstruktur und Modulgrenzen |
-| 020 | Kanonische Serialisierung und Inhalts-Hashes |
-| 021 | JSON-Schema als Strukturquelle, Ajv-Validierung, Migrationen |
-| 022 | Editor-Dokumente, Undo/Redo und Graph-Layout |
-| 023 | Schlanke typisierte i18n-Schicht |
-| 024 | Navigation ohne Router-Bibliothek |
-| 025 | Dateiimport und -export auf Web und Android |
-| 026 | PWA, Service Worker und Updates |
-| 027 | Lizenz-Allowlist und Prüfwerkzeuge |
-| 028 | Simulationshistorie mit Checkpoints und Replay |
-| 029 | Weltdarstellung und Bedienung des Welteditors |
-| 030 | Sandbox-Arbeitsfläche, Programmeditoren und Debugger-Bedienung |
-| 031 | Lernmodus, Fortschritt und Leveleditor in M5 |
-| 032 | Speicherung, Austausch und Wiederherstellung |
-| 033 | PWA, Offline-Betrieb und Content Security Policy |
-| 034 | Lernablauf, Zustandsdiagramm und Panda nach den Rückmeldungen zu M5 |
-| 035 | Lernpfad, Inhalte und Spielgefühl (M6.5) |
-| 036 | Release-QA der Web-Version: CI, Hosting-Anforderungen und Versionsnummer |
-| 037 | Eine Aktion pro Regel und eindeutige Aufgaben |
-| 038 | Mausrad, Debugger-Leiste, Gartenweg und Programmhilfe |
-| 039 | Automatisches Layout des Zustandsdiagramms |
-| 040 | Akzeptoren, Hilfestufen und Blütensorten |
-| 041 | Schritt-für-Schritt-Anleitungen und „Was muss ich jetzt tun?“ |
-| 042 | Lokale Profile und Zurücksetzen des Lernpfads |
-| 043 | Einführung über „Was muss ich jetzt tun?“, Hilfe beim Testen und „Level neu beginnen“ |
-| 044 | Programmhilfe nur beim ersten Mal offen, unter dem Programm, mit X |
-| 045 | Rückmeldungen eines Testers: Sensoren nach und nach, Vorführung, schlankere Tabelle, Abschluss-Dialog, Touch |
-| 046 | Einführungsseiten vor Leveln mit neuen Begriffen und Bedienelementen |
-| 047 | Eine Hilfe im Level und drei Wege aus der Einführung |
-| 048 | Einführungen auf der Pfadkarte, Lernbuch, Programmhilfe als Frage, „Nochmal allein versuchen“ |
-| 049 | Ausführliche Einführungen mit Bildern und Mini-Welten, Aktionen nach und nach |
+| 001–028 | Unchanged decisions, translated to English (same numbers). |
+| 029 | 029 (world rendering); 050 (torus edge strip); 051 (shrinking a world); 052 (visual regression); keyboard operation, camera, new-world defaults and „Reset“ → `ui-and-interactions.md`; wheel zoom changed by 038. |
+| 030 | 030 (separate world/program documents and undo); 053 (world read-only during a run); default grid → 039; layout, new-element defaults, graph operation, markers, simulation controls, speeds, animation → `ui-and-interactions.md`. |
+| 031 | 031 (progress status); 054 (module `content`); 055 (revision rule); 056 (binding of test results); 057 (custom reference solutions); 058 (direct control); 059 (first-run tour); storage until M6 → history of 031, superseded by 032; learn-mode layout and level-editor details → `ui-and-interactions.md`. |
+| 032 | 032 (database layout and projects); 060 (import check order); 061 (validation levels); 062 (autosave); 063 (earlier versions); 064 (quarantine); 065 (storage modes); 066 (import review); binding of results → 056; backup field `referenceSolutions` → 057; revision on restore/import → 055. |
+| 033 | 033 (CSP); 067 (service worker, update, registration, icons). |
+| 034 | 034 (test the selected world first); 068 (panda sprites); 069 (task texts); 070 (edge routing); grid 400 × 260 → 039; pixel budget → 052; result banner, test-world tabs, hints button, compact header → `ui-and-interactions.md`. |
+| 035 | 035 (learning path as data); 071 (path map); 072 (direct-control levels); 073 (optional fields in schema version 1); 074 (content and difficulty scale); 075 (readability); 076 (technical terms and glossary); 077 (game feel without rewards); tour → 059; direct control in program levels → 058; small-screen layout and result texts → `ui-and-interactions.md`. |
+| 036 | 036 (CI workflow, acceptance run); 052 (pixel baselines in CI); 078 (hosting); 079 (version `1.0.0-rc.1`). |
+| 037 | 037 (one action per rule); 069 (unambiguous tasks, level review table); 055 (revision rule for built-in levels). |
+| 038 | 038 (scrolling before zooming, now also touch); 080 (debugger dock); 071 (garden path); program help → 047; garden-path styling → `ui-and-interactions.md`. |
+| 039 | 039 (automatic layout, with the grid history of 030 and 034); 070 (edges bending around states). |
+| 040 | 040 (acceptor engine); 081 (help stages); 082 (blossom kinds); 083 (acceptor levels); format → 073; acceptor table as cards → `ui-and-interactions.md`. |
+| 041 | 041 (guides, now with run hints and step text at the control); the button „Was muss ich jetzt tun?“ → 047. |
+| 042 | 042 (profiles); 084 (reset learning path). |
+| 043 | 043 (restart a level); run hints → 041; help opening as the introduction → 059; stale run shows „… testen“ → `ui-and-interactions.md`. |
+| 044 | Stub; merged into 047. Close-button details → `ui-and-interactions.md`. |
+| 045 | 045 (sensors and, merged from 049, actions step by step); 085 (completion dialog); 086 (demo); help size and table text → 047; touch → 038; „Zustand hinzufügen“ position and „+ Neuer Zustand“ → `ui-and-interactions.md`. |
+| 046 | 046 (introduction pages, now with the three ways out and the routing of 048); step text at the control → 041. |
+| 047 | 047 (one „Hilfe“ button, now including the program help of 038/044/048 and the help size of 045); three ways out → 046; tour opening on „Ich komme gar nicht weiter“ → 059. |
+| 048 | 048 (book stations on the map); 087 (try again alone); 088 (learning book); 089 (tasks and golden); program help question and not sticky → 047; „Rundgang“ → 059; fallback titles → 046. |
+| 049 | 049 (own text and figures); 090 (mini-worlds); actions step by step → 045. |
