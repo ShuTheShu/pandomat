@@ -118,7 +118,11 @@ test('a tutorial leads click by click; the next level offers the next step in "H
   await page.getByLabel('Aktion von Regel 1 in „Zustand 1“').selectOption('move')
   // A second action in the same rule (PD-011): the guide points at "+ weitere Aktion".
   await expect(guide.locator('.guide-text')).toContainText('+ weitere Aktion')
-  await page.getByLabel('Weitere Aktion für Regel 1 in „Zustand 1“').selectOption('move')
+  await page.getByRole('button', { name: 'Weitere Aktion für Regel 1 in „Zustand 1“' }).click()
+  await page
+    .getByRole('group', { name: 'Aktion anhängen an Regel 1 in „Zustand 1“' })
+    .getByRole('button', { name: 'Vorwärts', exact: true })
+    .click()
   await page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“').selectOption('STOP')
   await expect(guide.getByText('Schritt 6 von 6')).toBeVisible()
   if (narrow(page)) await guide.getByRole('button', { name: 'Zur Aufgabe' }).click()

@@ -106,6 +106,7 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 100 | [Task type separate from the level mode; optional fields in schema v1](ADR-100-task-type-separate-from-mode.md) | Accepted |
 | 101 | [State limit and split tool as level options](ADR-101-state-limit-and-split-tool-as-level-options.md) | Accepted |
 | 102 | [Learn flow after tester feedback – page kinds, scroll position, optional guides and demo, task on top](ADR-102-learn-flow-after-tester-feedback.md) | Accepted |
+| 103 | [Program editor and debugger after the tester feedback of 2026-11-26](ADR-103-editor-and-debugger-after-tester-feedback.md) | Accepted |
 | 104 | [One question card, „Erst alle, dann Lauf“, and cells chosen on the world](ADR-104-one-question-card-and-cells-on-the-world.md) | Accepted |
 
 ## How to write an ADR

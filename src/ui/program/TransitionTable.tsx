@@ -1,11 +1,12 @@
 // Transition table (requirements §E): the same automaton as the graph, fully keyboard accessible.
-import { useEffect, useId, useRef, useState } from 'react'
+import { Fragment, useEffect, useId, useRef, useState } from 'react'
 import type { Automaton, AutomatonState, WordSymbol } from '../../core/types'
 import { t } from '../../i18n'
 import type { ProgramEditorStoreApi } from '../../state/hooks'
 import { Icon } from '../icons'
 import {
-  ActionSelect,
+  ActionExtras,
+  ActionList,
   ActionText,
   ChangedBadge,
   ConditionSelect,
@@ -15,6 +16,8 @@ import {
   StateNameInput,
   TargetSelect,
   ValueText,
+  hasActionExtras,
+  useMaxActions,
 } from './controls'
 import { useEditAccess, type EditAccess } from './edit-access'
 import {
@@ -73,6 +76,7 @@ function StateSection({
   const canStart = access.kind('targets')
   const sensorsEditable = access.state(state.id, 'sensors')
   const deleteColumn = access.state(state.id, 'removeRules')
+  const maxActions = useMaxActions(store)
   return (
     <section
       className={`state-section${active.stateId === state.id ? ' is-active' : ''}${collapsible ? ' is-collapsible' : ''}${collapsed ? ' is-collapsed' : ''}`}
@@ -172,93 +176,109 @@ function StateSection({
               }
               // A row with text cells is announced as one sentence (concept §6.1).
               const asText = !can.conditions || !can.actions || !can.targets
+              // Tester feedback #6 (ADR-103): the actions run top to bottom, then the rule leads to
+              // its next state, which sits beside the last action. „+ weitere Aktion“ (or the split
+              // hint) gets a row of its own below, so it never pushes the next state down.
+              const extras = can.actions && hasActionExtras(rule.actions.length, maxActions)
+              const span = extras ? 2 : undefined
               return (
-                <tr
-                  key={rule.id}
-                  className={`${isLast ? 'is-last-rule' : ''}${overlap ? ' has-error' : ''}`}
-                  data-rule-id={rule.id}
-                >
-                  <th scope="row">
-                    {asText ? (
-                      <>
-                        <span aria-hidden="true">{label}</span>
-                        <span className="visually-hidden">{ruleSentence(automaton, rule, ruleIsLocked)}</span>
-                      </>
-                    ) : (
-                      label
-                    )}
-                    {overlap && <span className="badge error-badge">{t('program.error')}</span>}
-                    {isLast && <span className="badge active-badge">{t('program.lastRule')}</span>}
-                    {ruleIsLocked && !locked && <LockedBadge hidden={asText} />}
-                    {access.ruleChanged(rule.id) && <ChangedBadge />}
-                  </th>
-                  {state.selectedSensors.map((sensor) => (
-                    <td key={sensor}>
-                      {can.conditions ? (
-                        <ConditionSelect
-                          store={store}
+                <Fragment key={rule.id}>
+                  <tr
+                    className={`${isLast ? 'is-last-rule' : ''}${overlap ? ' has-error' : ''}${extras ? ' has-extras' : ''}`}
+                    data-rule-id={rule.id}
+                  >
+                    <th scope="row" rowSpan={span}>
+                      {asText ? (
+                        <>
+                          <span aria-hidden="true">{label}</span>
+                          <span className="visually-hidden">
+                            {ruleSentence(automaton, rule, ruleIsLocked)}
+                          </span>
+                        </>
+                      ) : (
+                        label
+                      )}
+                      {overlap && <span className="badge error-badge">{t('program.error')}</span>}
+                      {isLast && <span className="badge active-badge">{t('program.lastRule')}</span>}
+                      {ruleIsLocked && !locked && <LockedBadge hidden={asText} />}
+                      {access.ruleChanged(rule.id) && <ChangedBadge />}
+                    </th>
+                    {state.selectedSensors.map((sensor) => (
+                      <td key={sensor} rowSpan={span}>
+                        {can.conditions ? (
+                          <ConditionSelect
+                            store={store}
+                            automaton={automaton}
+                            transitionId={rule.id}
+                            sensor={sensor}
+                            value={rule.conditions[sensor] ?? 'any'}
+                          />
+                        ) : (
+                          <ValueText
+                            text={conditionLabel(rule.conditions[sensor] ?? 'any')}
+                            marked={access.marked(false, { rule })}
+                          />
+                        )}
+                      </td>
+                    ))}
+                    <td className="actions-cell">
+                      {can.actions ? (
+                        <ActionList store={store} automaton={automaton} transitionId={rule.id} />
+                      ) : (
+                        <ActionText
                           automaton={automaton}
                           transitionId={rule.id}
-                          sensor={sensor}
-                          value={rule.conditions[sensor] ?? 'any'}
-                        />
-                      ) : (
-                        <ValueText
-                          text={conditionLabel(rule.conditions[sensor] ?? 'any')}
                           marked={access.marked(false, { rule })}
                         />
                       )}
                     </td>
-                  ))}
-                  <td>
-                    {can.actions ? (
-                      <ActionSelect
-                        store={store}
-                        automaton={automaton}
-                        transitionId={rule.id}
-                        splittable={access.split(rule)}
-                      />
-                    ) : (
-                      <ActionText
-                        automaton={automaton}
-                        transitionId={rule.id}
-                        marked={access.marked(false, { rule })}
-                      />
-                    )}
-                  </td>
-                  <td>
-                    {can.targets ? (
-                      <TargetSelect
-                        store={store}
-                        automaton={automaton}
-                        transitionId={rule.id}
-                        allowNewState={access.kind('addStates')}
-                      />
-                    ) : (
-                      <ValueText
-                        text={stateName(automaton, rule.to)}
-                        marked={access.marked(false, { rule })}
-                      />
-                    )}
-                  </td>
-                  {deleteColumn && (
-                    <td>
-                      {access.rule(rule, 'removeRules') && (
-                        <button
-                          type="button"
-                          className="mini-button"
-                          aria-label={t('program.deleteRule', { rule: label })}
-                          title={t('program.deleteRule', { rule: label })}
-                          onClick={() => {
-                            s().removeTransition(rule.id)
-                          }}
-                        >
-                          <Icon name="trash" />
-                        </button>
+                    <td className="target-cell">
+                      {can.targets ? (
+                        <TargetSelect
+                          store={store}
+                          automaton={automaton}
+                          transitionId={rule.id}
+                          allowNewState={access.kind('addStates')}
+                        />
+                      ) : (
+                        <ValueText
+                          text={stateName(automaton, rule.to)}
+                          marked={access.marked(false, { rule })}
+                        />
                       )}
                     </td>
+                    {deleteColumn && (
+                      <td rowSpan={span}>
+                        {access.rule(rule, 'removeRules') && (
+                          <button
+                            type="button"
+                            className="mini-button"
+                            aria-label={t('program.deleteRule', { rule: label })}
+                            title={t('program.deleteRule', { rule: label })}
+                            onClick={() => {
+                              s().removeTransition(rule.id)
+                            }}
+                          >
+                            <Icon name="trash" />
+                          </button>
+                        )}
+                      </td>
+                    )}
+                  </tr>
+                  {extras && (
+                    <tr className={`rule-extras${isLast ? ' is-last-extras' : ''}`} data-extras-of={rule.id}>
+                      <td className="extras-cell">
+                        <ActionExtras
+                          store={store}
+                          automaton={automaton}
+                          transitionId={rule.id}
+                          splittable={access.split(rule)}
+                        />
+                      </td>
+                      <td className="extras-cell" />
+                    </tr>
                   )}
-                </tr>
+                </Fragment>
               )
             })}
           </tbody>

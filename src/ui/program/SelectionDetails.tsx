@@ -7,7 +7,8 @@ import type { ProgramEditorStoreApi } from '../../state/hooks'
 import type { Selection } from '../../state/program-editor'
 import { Icon } from '../icons'
 import {
-  ActionSelect,
+  ActionExtras,
+  ActionList,
   ActionText,
   ChangedBadge,
   ConditionSelect,
@@ -174,12 +175,15 @@ export function SelectionDetails({ store, automaton, selection }: Props) {
       <div className="field">
         <span>{t('program.columnActions')}</span>
         {can.actions ? (
-          <ActionSelect
-            store={store}
-            automaton={automaton}
-            transitionId={rule.id}
-            splittable={access.split(rule)}
-          />
+          <>
+            <ActionList store={store} automaton={automaton} transitionId={rule.id} />
+            <ActionExtras
+              store={store}
+              automaton={automaton}
+              transitionId={rule.id}
+              splittable={access.split(rule)}
+            />
+          </>
         ) : (
           <ActionText automaton={automaton} transitionId={rule.id} marked={access.marked(false, { rule })} />
         )}

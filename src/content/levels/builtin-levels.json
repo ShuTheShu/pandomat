@@ -731,7 +731,7 @@
             }
           },
           {
-            "text": "Unter der ersten Aktion steht „+ weitere Aktion“. Wähle dort noch einmal „Vorwärts“. Beide Aktionen gehören zu derselben Regel.",
+            "text": "Klicke unter der ersten Aktion auf „+ weitere Aktion“ und dann noch einmal auf „Vorwärts“. Beide Aktionen gehören zu derselben Regel.",
             "target": {
               "kind": "action",
               "state": 0,
@@ -889,7 +889,7 @@
             }
           },
           {
-            "text": "Unter der ersten Aktion steht „+ weitere Aktion“. Wähle dort „Vorwärts“.",
+            "text": "Klicke unter der ersten Aktion auf „+ weitere Aktion“ und dann auf „Vorwärts“.",
             "target": {
               "kind": "action",
               "state": 0,
@@ -905,7 +905,7 @@
             }
           },
           {
-            "text": "Noch ein Schritt: Wähle bei „+ weitere Aktion“ wieder „Vorwärts“.",
+            "text": "Noch ein Schritt: Klicke bei „+ weitere Aktion“ wieder auf „Vorwärts“.",
             "target": {
               "kind": "action",
               "state": 0,
@@ -1080,7 +1080,7 @@
             }
           },
           {
-            "text": "Unter der ersten Aktion steht „+ weitere Aktion“. Wähle dort noch einmal „Links drehen“. Zweimal links ist eine halbe Drehung.",
+            "text": "Klicke unter der ersten Aktion auf „+ weitere Aktion“ und dann noch einmal auf „Links drehen“. Zweimal links ist eine halbe Drehung.",
             "target": {
               "kind": "action",
               "state": 0,
@@ -1096,7 +1096,7 @@
             }
           },
           {
-            "text": "Wähle bei „+ weitere Aktion“ den Eintrag „Vorwärts“.",
+            "text": "Klicke bei „+ weitere Aktion“ auf „Vorwärts“.",
             "target": {
               "kind": "action",
               "state": 0,

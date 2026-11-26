@@ -44,13 +44,137 @@ describe('transition table: action sequences (PD-011)', () => {
     const first = screen.getByLabelText('Aktion von Regel 1 in „Zustand 1“')
     expect(first).toHaveValue('')
     fireEvent.change(first, { target: { value: 'turnLeft' } })
-    fireEvent.change(screen.getByLabelText('Weitere Aktion für Regel 1 in „Zustand 1“'), {
-      target: { value: 'move' },
-    })
+    fireEvent.click(screen.getByRole('button', { name: 'Weitere Aktion für Regel 1 in „Zustand 1“' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Vorwärts' }))
     expect(currentAutomaton(store.getState()).transitions[0]?.actions).toEqual(['turnLeft', 'move'])
     fireEvent.change(screen.getByLabelText('Aktion 2 von Regel 1 in „Zustand 1“'), { target: { value: '' } })
     fireEvent.change(screen.getByLabelText('Aktion von Regel 1 in „Zustand 1“'), { target: { value: '' } })
     expect(currentAutomaton(store.getState()).transitions[0]?.actions).toEqual([])
+  })
+
+  // Tester feedback #7 (ADR-103): the control the learner touched must keep the chosen action. The
+  // old cell turned the touched select into the grey, empty „+ weitere Aktion“ and inserted a new
+  // select before it, or replaced it (key by value); a native picker that still showed the old
+  // choice then fired no change event when the same action was chosen again.
+  it('#7 the select the learner used keeps the chosen action and stays the same element', () => {
+    const store = createProgramEditorStore()
+    store.getState().addTransition('s1', 'STOP')
+    render(<Table store={store} />)
+    const first = screen.getByLabelText('Aktion von Regel 1 in „Zustand 1“')
+    fireEvent.change(first, { target: { value: 'move' } })
+    expect(first).toBeInTheDocument()
+    expect(first).toHaveValue('move')
+    expect(first).not.toHaveClass('is-empty')
+    expect(first).toHaveAccessibleName('Aktion von Regel 1 in „Zustand 1“')
+    fireEvent.change(first, { target: { value: 'turnLeft' } })
+    expect(first).toBeInTheDocument()
+    expect(first).toHaveValue('turnLeft')
+    expect(currentAutomaton(store.getState()).transitions[0]?.actions).toEqual(['turnLeft'])
+  })
+
+  it('#7 adds the same action several times with one tap each', () => {
+    const store = createProgramEditorStore()
+    store.getState().addTransition('s1', 'STOP')
+    render(<Table store={store} />)
+    fireEvent.change(screen.getByLabelText('Aktion von Regel 1 in „Zustand 1“'), {
+      target: { value: 'move' },
+    })
+    const toggle = screen.getByRole('button', { name: 'Weitere Aktion für Regel 1 in „Zustand 1“' })
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    fireEvent.click(toggle)
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    const palette = screen.getByRole('group', { name: 'Aktion anhängen an Regel 1 in „Zustand 1“' })
+    const forward = within(palette).getByRole('button', { name: 'Vorwärts' })
+    fireEvent.click(forward)
+    fireEvent.click(forward)
+    fireEvent.click(within(palette).getByRole('button', { name: 'Links drehen' }))
+    expect(currentAutomaton(store.getState()).transitions[0]?.actions).toEqual([
+      'move',
+      'move',
+      'move',
+      'turnLeft',
+    ])
+    expect(screen.getByLabelText('Aktion 4 von Regel 1 in „Zustand 1“')).toHaveValue('turnLeft')
+    // The palette stays open for the next tap until „Fertig“.
+    fireEvent.click(within(palette).getByRole('button', { name: 'Fertig' }))
+    expect(screen.queryByRole('group', { name: /Aktion anhängen an/ })).toBeNull()
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+  })
+
+  it('#7 removes an action in the middle and keeps the others in order', () => {
+    const store = createProgramEditorStore()
+    store.getState().addTransition('s1', 'STOP')
+    const id = currentAutomaton(store.getState()).transitions[0]?.id ?? ''
+    for (const [i, action] of (['move', 'turnLeft', 'move'] as const).entries())
+      store.getState().setActionAt(id, i, action)
+    render(<Table store={store} />)
+    fireEvent.change(screen.getByLabelText('Aktion 2 von Regel 1 in „Zustand 1“'), { target: { value: '' } })
+    expect(currentAutomaton(store.getState()).transitions[0]?.actions).toEqual(['move', 'move'])
+    expect(screen.getByLabelText('Aktion 2 von Regel 1 in „Zustand 1“')).toHaveValue('move')
+  })
+
+  it('#6 shows the actions top to bottom and the next state beside the last one', () => {
+    const store = createProgramEditorStore()
+    store.getState().addTransition('s1', 'STOP')
+    const id = currentAutomaton(store.getState()).transitions[0]?.id ?? ''
+    store.getState().setActionAt(id, 0, 'move')
+    store.getState().setActionAt(id, 1, 'turnLeft')
+    const { container } = render(<Table store={store} />)
+    const list = container.querySelector('ol.action-list')
+    expect(list?.querySelectorAll('li')).toHaveLength(2)
+    // The target sits in the same table row as the actions and aligns with the last one (CSS
+    // `vertical-align: bottom`); the add control has its own row below.
+    const row = container.querySelector<HTMLElement>(`tr[data-rule-id="${id}"]`)
+    const target = screen.getByLabelText('Folgezustand für Regel 1 in „Zustand 1“')
+    expect(row?.contains(target)).toBe(true)
+    expect(target.closest('td')).toHaveClass('target-cell')
+    const add = screen.getByRole('button', { name: 'Weitere Aktion für Regel 1 in „Zustand 1“' })
+    expect(row?.contains(add)).toBe(false)
+  })
+
+  it('#7 the details panel of the graph appends equal actions the same way', () => {
+    const store = createProgramEditorStore()
+    store.getState().addTransition('s1', 'STOP')
+    const id = currentAutomaton(store.getState()).transitions[0]?.id ?? ''
+    function Details() {
+      const automaton = useProgramEditor(store, currentAutomaton)
+      return <SelectionDetails store={store} automaton={automaton} selection={{ kind: 'transition', id }} />
+    }
+    render(<Details />)
+    fireEvent.change(screen.getByLabelText('Aktion von Regel 1 in „Zustand 1“'), {
+      target: { value: 'turnRight' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Weitere Aktion für Regel 1 in „Zustand 1“' }))
+    const turn = screen.getByRole('button', { name: 'Rechts drehen' })
+    fireEvent.click(turn)
+    fireEvent.click(turn)
+    expect(currentAutomaton(store.getState()).transitions[0]?.actions).toEqual([
+      'turnRight',
+      'turnRight',
+      'turnRight',
+    ])
+    expect(screen.getByText('Rechts drehen angehängt. Jetzt 3 Aktionen.')).toBeInTheDocument()
+    // One undo step per tap.
+    act(() => {
+      store.getState().undo()
+    })
+    expect(currentAutomaton(store.getState()).transitions[0]?.actions).toEqual(['turnRight', 'turnRight'])
+  })
+
+  it('#7 the add buttons disappear when the level limit is reached', () => {
+    const store = createProgramEditorStore({
+      ...initialProgramEditorState(),
+      rules: { maxActionsPerRule: 2 },
+    })
+    store.getState().addTransition('s1', 'STOP')
+    render(<Table store={store} />)
+    fireEvent.change(screen.getByLabelText('Aktion von Regel 1 in „Zustand 1“'), {
+      target: { value: 'move' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Weitere Aktion für Regel 1 in „Zustand 1“' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Vorwärts' }))
+    expect(currentAutomaton(store.getState()).transitions[0]?.actions).toEqual(['move', 'move'])
+    expect(screen.queryByRole('button', { name: /^Weitere Aktion für/ })).toBeNull()
   })
 
   it('offers one action where the level allows one, and splits longer rules on click', () => {
@@ -251,8 +375,9 @@ describe('transition table: read-only and locked programs (PD-034, ADR-096)', ()
         })}
       />,
     )
-    // Per rule: one select per condition, the action and the empty „+ weitere Aktion“, the target.
-    expect(container.querySelectorAll('select').length).toBe(11)
+    // Per rule: one select per condition, the action, the target; „+ weitere Aktion“ is a button.
+    expect(container.querySelectorAll('select').length).toBe(8)
+    expect(screen.getAllByRole('button', { name: /^Weitere Aktion für/ })).toHaveLength(3)
     expect(screen.queryByText('gesperrt')).toBeNull()
     expect(screen.queryByText('geändert')).toBeNull()
     expect(screen.queryByRole('button', { name: /Regeln (zeigen|verbergen)/ })).toBeNull()

@@ -71,8 +71,8 @@
           "terms": ["aktionsfolge"],
           "paragraphs": [
             "Im Beispiel dreht sich der Panda zuerst nach rechts. Danach geht er ein Feld vorwärts. Dann hält er an.",
-            "Beide Aktionen stehen in derselben Regel. Der Panda führt sie in dieser Reihenfolge aus, wie bei einem Rezept.",
-            "Unter der letzten Aktion steht „+ weitere Aktion“. Dort hängst du die nächste an. Mit „– entfernen –“ nimmst du eine wieder weg."
+            "Beide Aktionen stehen in derselben Regel. Der Panda führt sie von oben nach unten aus, wie bei einem Rezept. Der Folgezustand steht neben der letzten Aktion: Erst kommen alle Aktionen, dann wechselt der Panda in den Folgezustand.",
+            "Unter der letzten Aktion steht „+ weitere Aktion“. Klicke darauf und dann auf eine Aktion. Jeder Klick hängt eine Aktion an, auch dieselbe noch einmal. Mit „– entfernen –“ nimmst du eine wieder weg."
           ],
           "example": {
             "views": ["table"],

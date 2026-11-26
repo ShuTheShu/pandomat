@@ -212,6 +212,8 @@ export interface ProgramEditorActions {
   setAction(id: string, action: ActionId | undefined): void
   /** Sets, appends (index = length) or removes (`undefined`) one action of a rule's sequence. */
   setActionAt(id: string, index: number, action: ActionId | undefined): void
+  /** Appends one action to a rule's current sequence (the add buttons, ADR-103). */
+  appendAction(id: string, action: ActionId): void
   /** Splits a rule with several actions into a chain of single-action steps (PD-011). */
   splitActions(id: string): void
   moveNode(id: string, position: NodePosition, gesture?: string): void
@@ -311,6 +313,14 @@ export function createProgramEditorStore(initial: ProgramEditorState = initialPr
       },
       setActionAt: (id, index, action) => {
         update((s) => edit(s, (a) => setActionAt(a, id, index, action)))
+      },
+      appendAction: (id, action) => {
+        update((s) =>
+          edit(s, (a) => {
+            const length = a.transitions.find((x) => x.id === id)?.actions.length ?? 0
+            return setActionAt(a, id, length, action)
+          }),
+        )
       },
       splitActions: (id) => {
         update((s) => {

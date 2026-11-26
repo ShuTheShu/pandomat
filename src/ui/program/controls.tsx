@@ -1,5 +1,5 @@
 // Form controls shared by the transition table and the graph details panel (one model, ADR-009).
-import { useId, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import { LIMITS, STOP_STATE_ID } from '../../core/limits'
 import {
   ACTIONS,
@@ -94,7 +94,10 @@ export function ValueText({
   )
 }
 
-/** The actions of a rule as text, e.g. „Vorwärts, Links drehen“. */
+/**
+ * The actions of a rule as text, top to bottom like the editable list (#6, ADR-103); one line
+ * „keine Aktion“ for an empty rule.
+ */
 export function ActionText({
   automaton,
   transitionId,
@@ -106,7 +109,16 @@ export function ActionText({
 }) {
   const transition = automaton.transitions.find((x) => x.id === transitionId)
   if (transition === undefined) return null
-  return <ValueText text={actionSummary(transition)} marked={marked} />
+  if (transition.actions.length <= 1) return <ValueText text={actionSummary(transition)} marked={marked} />
+  return (
+    <ol className="action-list">
+      {transition.actions.map((action, index) => (
+        <li key={index}>
+          <ValueText text={actionLabel(action)} marked={marked} />
+        </li>
+      ))}
+    </ol>
+  )
 }
 
 export function StateNameInput({
@@ -308,13 +320,82 @@ export function TargetSelect({
   )
 }
 
+/** Most actions a rule may have here: the level rule (PD-011) or the format limit. */
+export function useMaxActions(store: ProgramEditorStoreApi): number {
+  return useProgramEditor(store, (s) => s.rules?.maxActionsPerRule) ?? LIMITS.actionsPerTransitionMax
+}
+
 /**
- * The actions of a rule (PD-011): one choice per action, run in this order as one step, and an
- * empty choice that adds the next one ("keine Aktion" while the rule has none). Choosing "keine
- * Aktion" or "entfernen" removes an action. Levels that allow one action per rule hide the extra
- * choice; rules with more actions than allowed offer a one-click split into single steps.
+ * Whether a rule shows something below its actions: „+ weitere Aktion“ (at least one action and
+ * room for more) or the hint to split a rule with more actions than allowed.
  */
-export function ActionSelect({
+export function hasActionExtras(count: number, max: number): boolean {
+  return count > max || (count >= 1 && count < max)
+}
+
+const actionGuideKey = (automaton: Automaton, transitionId: string, index: number) => {
+  const base = ruleGuideKey(automaton, transitionId, 'action')
+  return base === undefined ? undefined : `${base}-${String(index)}`
+}
+
+/**
+ * The actions of a rule (PD-011), top to bottom in the order they run as one step: one choice per
+ * action, and „keine Aktion“ while the rule has none. Choosing „keine Aktion“ or „– entfernen –“
+ * removes an action. Each select belongs to its position (key = index), so the control the learner
+ * just used stays the same element and keeps the chosen action (tester feedback #7, ADR-103).
+ */
+export function ActionList({
+  store,
+  automaton,
+  transitionId,
+}: {
+  store: ProgramEditorStoreApi
+  automaton: Automaton
+  transitionId: string
+}) {
+  const transition = automaton.transitions.find((x) => x.id === transitionId)
+  if (transition === undefined) return null
+  const rule = ruleLabel(automaton, transitionId)
+  const { actions } = transition
+  // An empty rule still shows its first choice ("keine Aktion").
+  const slots: readonly (ActionId | '')[] = actions.length === 0 ? [''] : actions
+  return (
+    <ol className="action-list">
+      {slots.map((action, index) => (
+        <li key={index}>
+          <select
+            className={`action-select${action === '' ? ' is-empty' : ''}`}
+            data-guide={actionGuideKey(automaton, transitionId, index)}
+            value={action}
+            aria-label={
+              index === 0 ? t('program.actionFor', { rule }) : t('program.actionNFor', { n: index + 1, rule })
+            }
+            onChange={(e) => {
+              const value = ACTIONS.find((a) => a === e.target.value)
+              store.getState().setActionAt(transitionId, index, value)
+            }}
+          >
+            <option value="">{index === 0 ? t('program.noActions') : t('program.removeAction')}</option>
+            {ACTIONS.map((a) => (
+              <option key={a} value={a}>
+                {actionLabel(a)}
+              </option>
+            ))}
+          </select>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+/**
+ * Below the actions of a rule: „+ weitere Aktion“ opens a row of action buttons. Every tap appends
+ * that action, also the same one again; the buttons stay open until „Fertig“ (tester feedback #7,
+ * ADR-103). A button fires on every tap, unlike a select, which reports only a changed value.
+ * Levels with one action per rule show nothing here; rules with more actions than allowed offer a
+ * one-click split into single steps instead.
+ */
+export function ActionExtras({
   store,
   automaton,
   transitionId,
@@ -326,79 +407,85 @@ export function ActionSelect({
   /** `false`: no „In Einzelschritte aufteilen“ (`offerSplit: false`, ADR-101, or locks). */
   splittable?: boolean
 }) {
-  const max = useProgramEditor(store, (s) => s.rules?.maxActionsPerRule) ?? LIMITS.actionsPerTransitionMax
+  const max = useMaxActions(store)
+  const [open, setOpen] = useState(false)
+  const [announcement, setAnnouncement] = useState('')
+  const toggleRef = useRef<HTMLButtonElement>(null)
+  const paletteId = useId()
   const transition = automaton.transitions.find((x) => x.id === transitionId)
   if (transition === undefined) return null
   const rule = ruleLabel(automaton, transitionId)
-  const s = () => store.getState()
-  const { actions } = transition
-  const key = (index: number) => {
-    const base = ruleGuideKey(automaton, transitionId, 'action')
-    return base === undefined ? undefined : `${base}-${String(index)}`
+  const count = transition.actions.length
+  if (count > max) {
+    return (
+      <div className="split-actions">
+        <p>{t('program.tooManyActions', { count })}</p>
+        {splittable && (
+          <button
+            type="button"
+            className="tool-button"
+            aria-label={t('program.splitActionsFor', { rule })}
+            onClick={() => {
+              store.getState().splitActions(transitionId)
+            }}
+          >
+            <Icon name="split" />
+            <span>{t('program.splitActions')}</span>
+          </button>
+        )}
+      </div>
+    )
   }
-  const choose = (index: number, value: string) => {
-    s().setActionAt(transitionId, index, ACTIONS.find((a) => a === value) satisfies ActionId | undefined)
-  }
+  if (!hasActionExtras(count, max)) return null
   return (
-    <div className="action-cell">
-      {actions.map((action, index) => (
-        <select
-          // Position and value: a removed action never hands its select to the next one.
-          key={`${String(index)}-${action}`}
-          className="action-select"
-          data-guide={key(index)}
-          value={action}
-          aria-label={
-            index === 0 ? t('program.actionFor', { rule }) : t('program.actionNFor', { n: index + 1, rule })
-          }
-          onChange={(e) => {
-            choose(index, e.target.value)
-          }}
+    <div className="action-add" data-guide={actionGuideKey(automaton, transitionId, count)}>
+      <button
+        ref={toggleRef}
+        type="button"
+        className="tool-button add-action-toggle"
+        aria-expanded={open}
+        aria-controls={open ? paletteId : undefined}
+        aria-label={t('program.addActionFor', { rule })}
+        onClick={() => {
+          setOpen(!open)
+          setAnnouncement('')
+        }}
+      >
+        {t('program.addAction')}
+      </button>
+      {open && (
+        <div
+          id={paletteId}
+          role="group"
+          className="action-palette"
+          aria-label={t('program.appendActionTo', { rule })}
         >
-          <option value="">{index === 0 ? t('program.noActions') : t('program.removeAction')}</option>
           {ACTIONS.map((a) => (
-            <option key={a} value={a}>
-              {actionLabel(a)}
-            </option>
-          ))}
-        </select>
-      ))}
-      {actions.length < max && (
-        <select
-          className={`action-select is-empty${actions.length > 0 ? ' is-add' : ''}`}
-          data-guide={key(actions.length)}
-          value=""
-          aria-label={
-            actions.length === 0 ? t('program.actionFor', { rule }) : t('program.addActionFor', { rule })
-          }
-          onChange={(e) => {
-            choose(actions.length, e.target.value)
-          }}
-        >
-          <option value="">{actions.length === 0 ? t('program.noActions') : t('program.addAction')}</option>
-          {ACTIONS.map((a) => (
-            <option key={a} value={a}>
-              {actionLabel(a)}
-            </option>
-          ))}
-        </select>
-      )}
-      {actions.length > max && (
-        <div className="split-actions">
-          <p>{t('program.tooManyActions', { count: actions.length })}</p>
-          {splittable && (
             <button
+              key={a}
               type="button"
-              className="tool-button"
-              aria-label={t('program.splitActionsFor', { rule })}
+              className="tool-button palette-action"
               onClick={() => {
-                s().splitActions(transitionId)
+                store.getState().appendAction(transitionId, a)
+                setAnnouncement(t('program.actionAppended', { action: actionLabel(a), count: count + 1 }))
               }}
             >
-              <Icon name="split" />
-              <span>{t('program.splitActions')}</span>
+              {actionLabel(a)}
             </button>
-          )}
+          ))}
+          <button
+            type="button"
+            className="tool-button palette-done"
+            onClick={() => {
+              setOpen(false)
+              toggleRef.current?.focus()
+            }}
+          >
+            {t('program.appendDone')}
+          </button>
+          <span className="visually-hidden" aria-live="polite">
+            {announcement}
+          </span>
         </div>
       )}
     </div>
