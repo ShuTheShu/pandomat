@@ -13,9 +13,15 @@ async function levelView(page: Page, view: 'Aufgabe' | 'Tabelle' | 'Graph' | 'De
   await page.getByRole('link', { name: view, exact: true }).click()
 }
 
+const escapeRegExp = (text: string) => text.replace(/[?.()[\]\\^$*+{}|]/g, (c) => `\\${c}`)
+
+/** A station of the path map; its name is "Level n: Titel, Status, …" (or "Knobel Titel, …"). */
+const station = (page: Page, title: string) =>
+  page.getByRole('link', { name: new RegExp(`^(Level \\d+: |Knobel )?${escapeRegExp(title)}\\s*,`) })
+
 async function openLevel(page: Page, title: string): Promise<void> {
   await page.goto('/#/learn')
-  await page.getByRole('link', { name: title, exact: true }).click()
+  await station(page, title).click()
   await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible()
 }
 
@@ -34,7 +40,12 @@ async function buildWalker(page: Page): Promise<void> {
 async function expectAccessible(page: Page, label: string): Promise<void> {
   await page.waitForLoadState('networkidle')
   // Measure final colours, not a fade-in in progress.
-  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running'))
+  // (The endless pulse of the suggested station keeps its colours and is not waited for.)
+  await page.waitForFunction(() =>
+    document
+      .getAnimations()
+      .every((a) => a.playState !== 'running' || a.effect?.getTiming().iterations === Infinity),
+  )
   const builder = new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
   // In Playwright's Firefox build these two rules crash the content process once any <select> of
   // the app was focused or changed (reproduced with axe.run directly, without PixiJS and without
@@ -65,17 +76,80 @@ async function testWorld(page: Page, world: string, speed = 'max'): Promise<void
   await expect(stage(page).locator('.result-banner')).toBeVisible({ timeout: 20_000 })
 }
 
-test('the learning path lists all built-in levels without progress and passes axe', async ({ page }) => {
+test('the learning path is a garden path map with chapters, branches and a suggested start', async ({
+  page,
+}) => {
   await page.goto('/#/learn')
   await expect(page.getByRole('heading', { level: 1, name: 'Lernen' })).toBeVisible()
   // The section is located by its heading, not getByRole('region'): in Playwright's Firefox build a
   // region role query followed by axe on this page crashed the content process (progress.md, M5).
   const path = page.locator('section', { has: page.getByRole('heading', { level: 2, name: 'Lernpfad' }) })
-  await expect(path.getByRole('listitem')).toHaveCount(9)
-  await expect(path).toContainText('0 von 9 Leveln abgeschlossen')
-  await expect(path.getByText('Noch nicht begonnen')).toHaveCount(9)
+  await expect(path.locator('.station')).toHaveCount(32)
+  await expect(path.getByRole('heading', { level: 3 })).toHaveCount(7)
+  await expect(path.getByRole('heading', { level: 3 }).first()).toHaveText('Kapitel 1 Den Panda kennenlernen')
+  await expect(path).toContainText('0 von 32 Leveln abgeschlossen')
+  // Main levels are numbered; optional "Knobel" levels branch off without a number.
+  await expect(station(page, 'Erste Schritte')).toHaveAccessibleName(
+    /^Level 1: Erste Schritte\s*, Noch nicht begonnen, Schwierigkeit 0 von 5, als Nächstes empfohlen$/,
+  )
+  await expect(station(page, 'Lücken füllen')).toHaveAccessibleName(/^Knobel Lücken füllen\s*, /)
+  await expect(path.locator('.station.is-optional')).toHaveCount(5)
   await expect(page.getByText('automatisch in diesem Browser gespeichert')).toBeVisible()
   await expectAccessible(page, 'learn list')
+})
+
+test('a direct-control level: steer the panda, take back, finish and continue', async ({ page }) => {
+  await openLevel(page, 'Erste Schritte')
+  await expect(page.locator('.panda-says')).toContainText('Hallo, ich bin der Panda!')
+  // New terms are named in one line and explained when unfolded.
+  await expect(page.locator('.concepts summary')).toContainText('Neu: Aktion')
+  await page.locator('.concepts summary').click()
+  await expect(page.locator('.concepts')).toContainText('Etwas, das der Panda tut')
+  // No program in difficulty 0: neither table nor debugger.
+  await expect(page.getByRole('link', { name: 'Tabelle', exact: true })).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Programm' })).toHaveCount(0)
+  const controls = page.getByRole('group', { name: 'Panda steuern' })
+  const banner = stage(page).locator('.result-banner')
+
+  // "Fertig" too early: the goal is named.
+  await controls.getByRole('button', { name: 'Fertig – Panda hält an' }).click()
+  await expect(banner).toContainText('Fast!')
+  await expect(banner).toContainText('Nicht erfüllt:')
+  await expect(banner.getByRole('button', { name: /debuggen/ })).toHaveCount(0)
+
+  await controls.getByRole('button', { name: 'Blüte aufheben' }).click()
+  await expect(controls.getByRole('alert')).toContainText('Keine Blüte hier')
+  await expect(controls).toContainText('Aktionen: 0 von höchstens 20')
+  await controls.getByRole('button', { name: 'Links drehen' }).click()
+  await controls.getByRole('button', { name: 'Schritt zurück' }).click()
+  await expect(controls).toContainText('Aktionen: 0 von höchstens 20')
+  for (let i = 0; i < 3; i++) await controls.getByRole('button', { name: 'Vorwärts' }).click()
+  await controls.getByRole('button', { name: 'Blüte aufheben' }).click()
+  await expect(controls).toContainText('Aktionen: 4 von höchstens 20')
+  await controls.getByRole('button', { name: 'Fertig – Panda hält an' }).click()
+  await expect(banner).toContainText('Bestanden!')
+  await expect(banner).toContainText('Du hast „Hauptwelt“ nach 4 Schritten geschafft.')
+  await expect(page.locator('.level-header')).toContainText('Abgeschlossen ✓')
+  // No region role queries around axe here: in Playwright's Firefox that combination crashes the
+  // content process (tool limit, docs/testing/accessibility-audit.md).
+  await expectAccessible(page, 'direct level')
+  await expect(page.locator('.level-summary').getByRole('status')).toContainText('Level geschafft!')
+  await page.locator('.level-summary').getByRole('link', { name: 'Weiter mit „Blüten pflanzen“' }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Blüten pflanzen' })).toBeVisible()
+})
+
+test('a direct-control level caps the actions at the step limit', async ({ page }) => {
+  await openLevel(page, 'Über den Rand')
+  const controls = page.getByRole('group', { name: 'Panda steuern' })
+  for (let i = 0; i < 4; i++) await controls.getByRole('button', { name: 'Links drehen' }).click()
+  await expect(controls).toContainText('Aktionen: 4 von höchstens 4')
+  await expect(controls.getByRole('button', { name: 'Vorwärts' })).toBeDisabled()
+  await expect(controls.getByRole('status')).toContainText('alle Aktionen verbraucht')
+  await controls.getByRole('button', { name: 'Neu beginnen' }).click()
+  for (let i = 0; i < 3; i++) await controls.getByRole('button', { name: 'Vorwärts' }).click()
+  await controls.getByRole('button', { name: 'Blüte aufheben' }).click()
+  await controls.getByRole('button', { name: 'Fertig – Panda hält an' }).click()
+  await expect(stage(page).locator('.result-banner')).toContainText('Bestanden!')
 })
 
 test('the world is visible at once; test worlds are compact tabs with arrow-key navigation', async ({
@@ -129,8 +203,7 @@ test('"Alle Welten testen" unlocks after the selected world passed; passing all 
   await expect(testAll).toBeDisabled()
 
   await page.getByRole('link', { name: 'Zur Levelübersicht' }).first().click()
-  const card = page.getByRole('listitem').filter({ hasText: L01 })
-  await expect(card).toContainText('Abgeschlossen ✓')
+  await expect(station(page, L01)).toHaveAccessibleName(/Abgeschlossen ✓/)
 })
 
 test('a test is an animated run with adjustable speed; pause, resume and stop work', async ({ page }) => {
@@ -169,7 +242,7 @@ test('a failing world names the missed goal and opens in the debugger with a fix
   await page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“').selectOption('STOP')
   await testWorld(page, 'Hauptwelt')
   const banner = stage(page).locator('.result-banner')
-  await expect(banner).toContainText('Noch nicht geschafft')
+  await expect(banner).toContainText('Fast!')
   await expect(banner).toContainText('Nicht erfüllt: Panda steht auf Feld (2 | 1)')
   await expect(worldTab(page, 'Hauptwelt')).toHaveAccessibleName('Hauptwelt – nicht bestanden')
   await expect(summary(page).getByRole('button', { name: /Alle Welten testen/ })).toBeDisabled()
@@ -190,42 +263,37 @@ test('hints are a clearly visible button and are revealed one at a time', async 
   await openLevel(page, 'Durch die Lücke')
   await levelView(page, 'Aufgabe')
   const hints = page.locator('.hints')
-  const reveal = hints.getByRole('button', { name: 'Tipp anzeigen (2 Tipps verfügbar)' })
+  const reveal = hints.getByRole('button', { name: 'Tipp anzeigen (3 Tipps verfügbar)' })
   await expect(reveal).toBeVisible()
   await expect(hints.getByRole('listitem')).toHaveCount(0)
   await reveal.click()
   await expect(hints.getByRole('listitem')).toHaveCount(1)
   await expect(hints.getByRole('listitem').first()).toContainText('Tipp 1:')
-  await hints.getByRole('button', { name: 'Nächsten Tipp anzeigen (2 von 2)' }).click()
+  await hints.getByRole('button', { name: 'Nächsten Tipp anzeigen (2 von 3)' }).click()
   await expect(hints.getByRole('listitem')).toHaveCount(2)
+  await hints.getByRole('button', { name: 'Nächsten Tipp anzeigen (3 von 3)' }).click()
+  await expect(hints.getByRole('listitem')).toHaveCount(3)
   await expect(hints.getByRole('button')).toHaveCount(0)
   await expect(hints).toContainText('Alle Tipps sind aufgedeckt.')
 })
 
-test('the guided introduction tracks direct control, the first rule and a run', async ({ page }) => {
+test('the guided introduction runs in the first program level: first rule, then a run', async ({ page }) => {
   await page.goto('/#/learn')
   await page.getByRole('button', { name: 'Einführung starten' }).click()
-  await expect(page.getByRole('heading', { level: 1, name: L01 })).toBeVisible()
-  const guide = page.getByRole('region', { name: 'Einführung in drei Schritten' })
-  await expect(guide.getByText('○ offen:')).toHaveCount(3)
+  await expect(page.getByRole('heading', { level: 1, name: 'Blüte ablegen' })).toBeVisible()
+  const guide = page.getByRole('region', { name: 'Einführung in zwei Schritten' })
+  await expect(guide.getByText('○ offen:')).toHaveCount(2)
+  await levelView(page, 'Aufgabe')
+  await expect(page.locator('.concepts')).toContainText('Automat')
+  // Direct control was learnt in chapter 1; program levels do not offer it any more.
+  await expect(page.getByRole('group', { name: 'Panda direkt steuern' })).toHaveCount(0)
 
-  await levelView(page, 'Debugger')
-  await page
-    .getByRole('group', { name: 'Panda direkt steuern' })
-    .getByRole('button', { name: 'Vorwärts – direkt ausführen' })
-    .click()
-  await expect(page.getByText('Ausgeführte Aktionen in der Übungskopie: 1')).toBeVisible()
+  await levelView(page, 'Tabelle')
+  await page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' }).click()
   await expect(guide.getByText('✓ erledigt:')).toHaveCount(1)
-
-  await buildWalker(page)
-  await expect(guide.getByText('✓ erledigt:')).toHaveCount(2)
   await levelView(page, 'Debugger')
   await page.getByRole('button', { name: 'Einzelschritt' }).click()
-  await expect(guide.getByText('✓ erledigt:')).toHaveCount(3)
-  // While a run exists the practice copy is gone and direct control is locked.
-  await expect(
-    page.getByRole('group', { name: 'Panda direkt steuern' }).getByRole('button').first(),
-  ).toBeDisabled()
+  await expect(guide.getByText('✓ erledigt:')).toHaveCount(2)
   await guide.getByRole('button', { name: 'Einführung abschließen' }).click()
   await expect(guide).toHaveCount(0)
 })
@@ -245,7 +313,7 @@ test('copying a built-in level leaves the original unchanged (EDIT-01, EDIT-02)'
   ).toBeVisible()
 
   await page.getByRole('link', { name: 'Lernen', exact: true }).click()
-  await expect(page.getByRole('region', { name: 'Lernpfad' }).getByRole('link', { name: L01 })).toBeVisible()
+  await expect(station(page, L01)).toBeVisible()
   await expect(
     page.getByRole('region', { name: 'Eigene Level' }).getByRole('link', { name: 'Mein Felsenlevel' }),
   ).toBeVisible()

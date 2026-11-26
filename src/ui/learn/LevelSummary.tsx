@@ -30,6 +30,14 @@ interface Props {
   readonly simulation: SimulationStoreApi
 }
 
+/** Blossom petals falling once when a level is completed (ADR-035); none with reduced motion. */
+const PETALS = Array.from({ length: 18 }, (_, i) => ({
+  x: (i * 37) % 100,
+  delay: (i * 97) % 700,
+  drift: ((i * 53) % 60) - 30,
+  turn: 180 + ((i * 71) % 360),
+}))
+
 export function LevelSummary({ level, builtIn, session, program, simulation }: Props) {
   const automaton = useProgramEditor(program, currentAutomaton)
   const worldResults = useLevelSession(session, (s) => s.worldResults)
@@ -77,6 +85,19 @@ export function LevelSummary({ level, builtIn, session, program, simulation }: P
       )}
       {allPassed && completed && (
         <div className="celebration" role="status">
+          <div className="confetti" aria-hidden="true">
+            {PETALS.map((p, i) => (
+              <span
+                key={i}
+                style={{
+                  ['--x' as string]: `${String(p.x)}%`,
+                  ['--delay' as string]: `${String(p.delay)}ms`,
+                  ['--drift' as string]: `${String(p.drift)}px`,
+                  ['--turn' as string]: `${String(p.turn)}deg`,
+                }}
+              />
+            ))}
+          </div>
           <span className="celebration-icon" aria-hidden="true">
             <Icon name="check" />
           </span>

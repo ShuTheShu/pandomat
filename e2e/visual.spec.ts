@@ -178,3 +178,46 @@ test.describe('world editor screenshots', () => {
     await expect(canvas).toHaveScreenshot('editor-20x20.png')
   })
 })
+
+test.describe('learning path and reactions (ADR-035)', () => {
+  test.beforeEach(() => {
+    test.skip(
+      test.info().project.name !== 'chromium-desktop',
+      'pixel baselines exist for chromium-desktop only',
+    )
+  })
+
+  test('the first chapter of the path map', async ({ page }) => {
+    await page.goto('/#/learn')
+    await page.getByRole('button', { name: 'Hinweis ausblenden' }).click()
+    const chapter = page.locator('.path-chapter').first()
+    // The suggested station pulses; freeze animations for a stable picture.
+    await expect(chapter).toHaveScreenshot('path-chapter-1.png', { animations: 'disabled' })
+  })
+
+  test('paw trail and the bump reaction in a direct-control level', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/#/learn/L12-um-die-ecke/task')
+    const controls = page.getByRole('group', { name: 'Panda steuern' })
+    // Around the corner and back up into the rock: the trail shows the way, the bump the error.
+    for (const action of [
+      'Vorwärts',
+      'Rechts drehen',
+      'Vorwärts',
+      'Vorwärts',
+      'Links drehen',
+      'Vorwärts',
+      'Links drehen',
+      'Vorwärts',
+      'Vorwärts',
+    ])
+      await controls.getByRole('button', { name: action, exact: true }).click()
+    await expect(controls.getByRole('alert')).toContainText('Felsen im Weg')
+    await expect(page.locator('.level-stage').getByRole('application')).toHaveScreenshot(
+      'trail-and-bump.png',
+      {
+        maxDiffPixels: 60,
+      },
+    )
+  })
+})

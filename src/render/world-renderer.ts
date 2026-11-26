@@ -9,7 +9,9 @@ import {
   celebrationFrame,
   interpolateFrame,
   layoutWorld,
+  pawPrints,
   type LayerId,
+  type PawMark,
   type SpritePlacement,
 } from './layout'
 import { SPRITE_URLS } from './sprite-urls'
@@ -34,7 +36,14 @@ const COLORS = {
   edge: 0x5b7a3a,
   cursor: 0x1f5fbf,
   cursorHalo: 0xffffff,
+  paw: 0x8a6a45,
+  bump: 0xf2c230,
+  ink: 0x2b2620,
+  bubble: 0xffffff,
 } as const
+
+/** A reaction of the panda shown above its head (ADR-035): bumped into something, or fell asleep. */
+export type PandaEmote = 'bump' | 'sleep'
 
 /** Screen position = board position × zoom + (x, y); board (0,0) is the corner of the ghost margin. */
 export interface Camera {
@@ -47,6 +56,9 @@ export interface RendererState {
   readonly world: World
   readonly gridVisible: boolean
   readonly cursor?: Cell
+  /** Paw prints of the way walked so far (ADR-035). */
+  readonly trail?: readonly PawMark[]
+  readonly emote?: PandaEmote
 }
 
 export async function loadSpriteTextures(): Promise<Record<SpriteId, Texture>> {
@@ -67,6 +79,8 @@ export class WorldRenderer {
   private readonly ground = new Graphics()
   private readonly grid = new Graphics()
   private readonly cursorGraphic = new Graphics()
+  private readonly trailGraphic = new Graphics()
+  private readonly emoteGraphic = new Graphics()
   private readonly layers = new Map<LayerId, Container>()
   private readonly observer: ResizeObserver
   private state: RendererState | undefined
@@ -85,13 +99,13 @@ export class WorldRenderer {
     this.app = app
     this.host = host
     this.textures = textures
-    this.root.addChild(this.ground, this.grid)
+    this.root.addChild(this.ground, this.grid, this.trailGraphic)
     for (const id of LAYER_ORDER) {
       const layer = new Container()
       this.layers.set(id, layer)
       this.root.addChild(layer)
     }
-    this.root.addChild(this.cursorGraphic)
+    this.root.addChild(this.cursorGraphic, this.emoteGraphic)
     app.stage.addChild(this.root)
     this.observer = new ResizeObserver(() => {
       this.resize()
@@ -142,8 +156,10 @@ export class WorldRenderer {
       previous?.world.width !== next.world.width || previous.world.height !== next.world.height
     if (sizeChanged) this.userMovedCamera = false
     this.drawGround()
+    this.drawTrail()
     this.drawPlacements(layoutWorld(next.world, TILE))
     this.drawCursor()
+    this.drawEmote()
     if (sizeChanged || !this.userMovedCamera) this.fit()
     else this.render()
   }
@@ -163,7 +179,10 @@ export class WorldRenderer {
     this.cancelAnimation()
     this.state = { ...base, world: last }
     this.drawGround()
+    this.drawTrail()
     this.drawCursor()
+    // The reaction appears once the step has been played.
+    this.emoteGraphic.clear()
     const ghosts = layoutWorld(last, TILE).filter((p) => p.ghost)
     const segments = frames.length - 1
     const startTime = performance.now()
@@ -172,6 +191,7 @@ export class WorldRenderer {
       if (elapsed >= 1) {
         this.animationHandle = undefined
         this.drawPlacements(layoutWorld(last, TILE))
+        this.drawEmote()
         this.render()
         const celebration = this.pendingCelebration
         this.pendingCelebration = undefined
@@ -417,6 +437,52 @@ export class WorldRenderer {
       sprite.alpha = (p.ghost ? GHOST_ALPHA : 1) * (p.alpha ?? 1)
       this.layers.get(p.layer)?.addChild(sprite)
       this.drawn.push({ placement: p, sprite })
+    }
+  }
+
+  private drawTrail(): void {
+    const g = this.trailGraphic.clear()
+    for (const c of pawPrints(this.state?.trail ?? [], TILE))
+      g.circle(c.cx + TILE, c.cy + TILE, c.r).fill({ color: COLORS.paw, alpha: c.alpha * 0.55 })
+  }
+
+  private drawEmote(): void {
+    const g = this.emoteGraphic.clear()
+    const state = this.state
+    if (state?.emote === undefined) return
+    // Above the panda's head, slightly to the right, inside its own cell column.
+    const x = (state.world.panda.x + 1) * TILE + TILE * 0.78
+    const y = (state.world.panda.y + 1) * TILE + TILE * 0.05
+    const r = TILE * 0.24
+    if (state.emote === 'bump') {
+      const points: number[] = []
+      for (let i = 0; i < 16; i++) {
+        const angle = (i / 16) * Math.PI * 2 - Math.PI / 2
+        const radius = i % 2 === 0 ? r * 1.15 : r * 0.72
+        points.push(x + Math.cos(angle) * radius, y + Math.sin(angle) * radius)
+      }
+      g.poly(points).fill({ color: COLORS.bump }).stroke({ width: 2, color: COLORS.ink })
+      g.roundRect(x - r * 0.1, y - r * 0.55, r * 0.2, r * 0.7, r * 0.08).fill({ color: COLORS.ink })
+      g.circle(x, y + r * 0.42, r * 0.11).fill({ color: COLORS.ink })
+      return
+    }
+    g.circle(x, y, r).fill({ color: COLORS.bubble }).stroke({ width: 2, color: COLORS.ink })
+    g.circle(x - r * 0.95, y + r * 0.95, r * 0.18)
+      .fill({ color: COLORS.bubble })
+      .stroke({ width: 2, color: COLORS.ink })
+    // "Zz": two zigzag letters.
+    for (const [ox, oy, s] of [
+      [-0.45, -0.05, 0.42],
+      [0.15, -0.35, 0.32],
+    ] as const) {
+      const left = x + r * ox
+      const top = y + r * oy
+      const size = r * s
+      g.moveTo(left, top)
+        .lineTo(left + size, top)
+        .lineTo(left, top + size)
+        .lineTo(left + size, top + size)
+        .stroke({ width: 2.5, color: COLORS.ink })
     }
   }
 

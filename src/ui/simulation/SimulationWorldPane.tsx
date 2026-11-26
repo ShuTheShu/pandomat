@@ -4,7 +4,7 @@ import { useState } from 'react'
 import type { Cell, World } from '../../core/types'
 import { t } from '../../i18n'
 import { useSimulation, type SimulationStoreApi } from '../../state/hooks'
-import { SPEED_INTERVAL } from '../../state/simulation'
+import { SPEED_INTERVAL, simulationTrail } from '../../state/simulation'
 import { Icon } from '../icons'
 import { WorldDescription } from '../world-editor/WorldDescription'
 import { WorldView } from '../world-editor/WorldView'
@@ -23,6 +23,8 @@ export function SimulationWorldPane({ simulation, baseWorld, heading, compact = 
   const practice = useSimulation(simulation, (s) => s.practice)
   const animation = useSimulation(simulation, (s) => s.animation)
   const speed = useSimulation(simulation, (s) => s.speed)
+  const trail = useSimulation(simulation, simulationTrail)
+  const practiceFailed = useSimulation(simulation, (s) => s.practiceError !== undefined)
   const [cursor, setCursor] = useState<Cell>({ x: 0, y: 0 })
   const world = snapshot?.world ?? practice ?? baseWorld
   if (world === undefined) return null
@@ -70,6 +72,14 @@ export function SimulationWorldPane({ simulation, baseWorld, heading, compact = 
           animation={currentAnimation}
           animationMs={Math.round(SPEED_INTERVAL[speed] * 0.8)}
           celebrate={snapshot?.status === 'haltedNormally' ? `halt-${String(snapshot.step)}` : undefined}
+          trail={trail}
+          emote={
+            snapshot?.status === 'error' || (snapshot === undefined && practiceFailed)
+              ? 'bump'
+              : snapshot?.status === 'stepLimitExceeded'
+                ? 'sleep'
+                : undefined
+          }
         />
         {compact ? (
           <details className="world-details">

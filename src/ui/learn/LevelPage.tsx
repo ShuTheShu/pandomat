@@ -23,7 +23,7 @@ import { useMediaQuery } from '../useMediaQuery'
 import { OnboardingGuide } from './OnboardingGuide'
 import { LevelStage } from './LevelStage'
 import { LevelSummary } from './LevelSummary'
-import { TaskCard } from './TaskCard'
+import { PandaSays, TaskCard } from './TaskCard'
 import '../styles/world-editor.css'
 import '../styles/sandbox.css'
 import '../styles/levels.css'
@@ -141,7 +141,7 @@ function LevelWorkspace({
       <h1>{level.metadata.title}</h1>
       <p className="level-meta">
         <span className="progress-status">{status}</span>
-        <span>{builtIn ? t('level.builtIn') : t('level.custom')}</span>
+        <span className="level-origin">{builtIn ? t('level.builtIn') : t('level.custom')}</span>
       </p>
       {newVersion && <p className="notice">{t('learn.newVersion')}</p>}
       <div className="level-actions">
@@ -165,9 +165,11 @@ function LevelWorkspace({
     </header>
   )
   const guide = showOnboarding ? <OnboardingGuide program={program} simulation={simulation} /> : null
+  // Wide: task above the world. Narrow: the panda's line, then the world, then the task, so the
+  // world is visible at once despite the detailed task texts (owner feedback on M5, ADR-035).
   const stage = (
     <>
-      <TaskCard level={level} session={session} />
+      {wide ? <TaskCard level={level} session={session} /> : <PandaSays level={level} />}
       <LevelStage
         level={level}
         session={session}
@@ -178,6 +180,7 @@ function LevelWorkspace({
           else document.getElementById('debugger-heading')?.scrollIntoView({ block: 'start' })
         }}
       />
+      {!wide && <TaskCard level={level} session={session} withStory={false} />}
       {wide && guide}
       <LevelSummary
         level={level}

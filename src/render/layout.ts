@@ -313,3 +313,50 @@ export function interpolateFrame(prev: World, next: World, k: number, tile: numb
   result.push(pandaNow)
   return result
 }
+
+export interface PawMark {
+  readonly x: number
+  readonly y: number
+  readonly direction: Direction
+}
+
+export interface PawCircle {
+  readonly cx: number
+  readonly cy: number
+  readonly r: number
+  /** Older prints fade (0..1). */
+  readonly alpha: number
+}
+
+const UNIT: Readonly<Record<Direction, Cell>> = {
+  north: { x: 0, y: -1 },
+  south: { x: 0, y: 1 },
+  east: { x: 1, y: 0 },
+  west: { x: -1, y: 0 },
+}
+
+/**
+ * Paw prints of the trail (ADR-035): one print per cell, a pad and three toes pointing in the
+ * direction the panda walked on. Board coordinates without the ghost margin; older prints fade.
+ */
+export function pawPrints(trail: readonly PawMark[], tile: number): PawCircle[] {
+  const circles: PawCircle[] = []
+  trail.forEach((mark, i) => {
+    const alpha = 0.35 + 0.45 * ((i + 1) / trail.length)
+    const d = UNIT[mark.direction]
+    const side = { x: -d.y, y: d.x }
+    const cx = (mark.x + 0.5) * tile
+    const cy = (mark.y + 0.5) * tile
+    circles.push({ cx: cx - d.x * tile * 0.06, cy: cy - d.y * tile * 0.06, r: tile * 0.1, alpha })
+    for (const s of [-1, 0, 1]) {
+      const forward = s === 0 ? 0.16 : 0.12
+      circles.push({
+        cx: cx + d.x * tile * forward + side.x * tile * 0.1 * s,
+        cy: cy + d.y * tile * forward + side.y * tile * 0.1 * s,
+        r: tile * 0.045,
+        alpha,
+      })
+    }
+  })
+  return circles
+}

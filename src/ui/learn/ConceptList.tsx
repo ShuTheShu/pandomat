@@ -2,17 +2,11 @@
 // decision 26.11.2026, ADR-035). The same explanations make up the "Lexikon" in the help.
 import { glossaryTerm, type GlossaryTerm } from '../../state/learn-path'
 
-export function ConceptList({
-  ids,
-  headingId,
-}: {
-  readonly ids: readonly string[]
-  readonly headingId?: string
-}) {
+export function ConceptList({ ids }: { readonly ids: readonly string[] }) {
   const terms = ids.map(glossaryTerm).filter((x): x is GlossaryTerm => x !== undefined)
   if (terms.length === 0) return null
   return (
-    <dl className="concept-list" aria-labelledby={headingId}>
+    <dl className="concept-list">
       {terms.map((term) => (
         <div key={term.id} className="concept">
           <dt>{term.term}</dt>

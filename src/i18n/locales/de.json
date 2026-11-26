@@ -5,8 +5,8 @@
     "mainNavigation": "Hauptnavigation"
   },
   "foundation": {
-    "statusHeading": "Entwicklungsstand",
-    "statusText": "Lernpfad, Sandbox, Leveleditor, Projekte und Backup sind nutzbar; alles wird lokal im Browser gespeichert. Offline-Betrieb und weitere Politur folgen; die Android-App ist auf später verschoben.",
+    "statusHeading": "Wie funktioniert Panda Garden?",
+    "statusText": "Der Panda kann gehen, sich drehen und Blüten aufheben oder ablegen. Mit Sensoren merkt er, was um ihn herum ist. Du schreibst ihm Regeln, und er führt sie Schritt für Schritt aus. Alles bleibt auf diesem Gerät und funktioniert auch ohne Internet.",
     "privacyNote": "Panda Garden kommt ohne Konto, Cloud und Telemetrie aus."
   },
   "navigation": {
@@ -193,7 +193,7 @@
     "worldEditorLink": "Sandbox öffnen",
     "unknownRoute": "Diese Seite gibt es nicht. Du bist wieder auf der Startseite.",
     "learnHeading": "Lernen",
-    "learnText": "Löse Aufgaben Schritt für Schritt: Programmiere den Panda als Zustandsautomat und prüfe deine Lösung in allen Testwelten.",
+    "learnText": "Folge dem Gartenweg von Level zu Level: Erst steuerst du den Panda selbst, dann programmierst du ihn als Zustandsautomat. Tipps helfen, wenn du nicht weiterkommst.",
     "learnLink": "Lernpfad öffnen",
     "createHeading": "Level erstellen",
     "createText": "Gestalte eigene Aufgaben mit mehreren Testwelten – ohne Anmeldung, für alle.",
@@ -502,12 +502,15 @@
     "result": {
       "passTitle": "Bestanden!",
       "passText": "Der Panda hat „{world}“ {steps} geschafft und ist normal stehen geblieben.",
-      "failTitle": "Noch nicht geschafft",
-      "failText": "Das Programm hat {steps} angehalten, aber nicht alle Ziele erreicht.",
-      "limitText": "Nach {max} Schritten ist der Panda immer noch unterwegs – er hält nie an.",
+      "failTitle": "Fast!",
+      "failText": "Der Panda hat {steps} angehalten, aber noch nicht alle Ziele erreicht.",
+      "limitText": "Nach {max} Schritten ist der Panda immer noch unterwegs und schläft vor Müdigkeit ein. Führt eine Regel in den Stopp-Zustand?",
       "errorText": "Der Lauf ist mit einem Fehler stehen geblieben. Im Debugger siehst du, bei welchem Schritt.",
       "failTextDirect": "Du hast {steps} angehalten, aber noch nicht alle Ziele erreicht. Mit „Neu beginnen“ startest du von vorn.",
-      "passTextDirect": "Du hast „{world}“ {steps} geschafft."
+      "passTextDirect": "Du hast „{world}“ {steps} geschafft.",
+      "errorTitle": "Autsch!",
+      "limitTitle": "Puh, das dauert zu lange!",
+      "errorHint": "Mit „debuggen“ siehst du Schritt für Schritt, wie es dazu kam."
     },
     "summaryHeading": "Alle Testwelten",
     "passedCount": "{passed} von {total} Pflichtwelten bestanden.",
@@ -526,7 +529,7 @@
       "limit": "Du hast alle Aktionen verbraucht. Drücke „Fertig“ oder nimm mit „Schritt zurück“ Aktionen zurück."
     },
     "pandaSays": "Der Panda sagt:",
-    "newConcepts": "Neu in diesem Level",
+    "newConcepts": "Neu",
     "tryOptional": "Knobel-Level: „{title}“",
     "stationNumber": "Level {n}:",
     "optionalBadge": "Knobel",
@@ -671,11 +674,13 @@
     "clearQuarantine": "Beiseitegelegte Einträge löschen",
     "confirmClearQuarantine": "Beiseitegelegte Einträge endgültig löschen?",
     "helpHeading": "Hilfe",
-    "helpText": "Programmiere den Panda als Zustandsautomat: Jeder Zustand wählt bis zu fünf Sensoren, jede Regel bestimmt Aktionen und den nächsten Zustand. Die Einführung zeigt die ersten Schritte.",
+    "helpText": "Panda Garden bringt dir bei, den Panda mit einem Automaten zu programmieren. Im Lernpfad steuerst du ihn zuerst selbst, dann schreibst du Programme aus Zuständen und Regeln. Die Einführung zeigt dir im ersten Programm-Level die ersten Schritte.",
     "version": "Version {version}",
     "displayHeading": "Darstellung",
     "reduceMotion": "Bewegung reduzieren",
-    "reduceMotionHelp": "Schaltet Animationen ab: Der Panda springt dann direkt ins nächste Feld, Hinweise erscheinen ohne Einblenden. Die Systemeinstellung „Bewegung reduzieren“ wird ohnehin beachtet."
+    "reduceMotionHelp": "Schaltet Animationen ab: Der Panda springt dann direkt ins nächste Feld, Hinweise erscheinen ohne Einblenden. Die Systemeinstellung „Bewegung reduzieren“ wird ohnehin beachtet.",
+    "glossaryHeading": "Lexikon",
+    "glossaryIntro": "Die wichtigsten Begriffe aus Panda Garden, kurz erklärt. Im Lernpfad erscheinen sie unter „Neu in diesem Level“, sobald du sie brauchst."
   },
   "storage": {
     "indicator": {

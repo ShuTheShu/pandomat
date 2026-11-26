@@ -235,3 +235,22 @@ describe('panda motion (owner feedback on M5: walk, push, pick, place and stop a
     expect(panda(celebrationFrame(south, 0.25, T))?.sprite).toBe('panda-south-happy')
   })
 })
+
+describe('paw prints (ADR-035)', () => {
+  it('draws a pad and three toes per cell, toes ahead in walking direction, older prints fainter', async () => {
+    const { pawPrints } = await import('./layout')
+    const circles = pawPrints(
+      [
+        { x: 0, y: 0, direction: 'east' },
+        { x: 1, y: 0, direction: 'south' },
+      ],
+      64,
+    )
+    expect(circles).toHaveLength(8)
+    const [pad, ...toes] = circles.slice(0, 4)
+    for (const toe of toes) expect(toe.cx).toBeGreaterThan(pad?.cx ?? 0)
+    const southToes = circles.slice(5)
+    for (const toe of southToes) expect(toe.cy).toBeGreaterThan(circles[4]?.cy ?? 0)
+    expect(circles[0]?.alpha).toBeLessThan(circles[4]?.alpha ?? 0)
+  })
+})

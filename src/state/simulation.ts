@@ -6,6 +6,7 @@ import { error } from '../core/diagnostics'
 import type { Diagnostic } from '../core/diagnostics'
 import { LIMITS } from '../core/limits'
 import type { ActionId, Automaton, World } from '../core/types'
+import { runTrail, trailOf, type TrailMark } from '../simulation/trail'
 import {
   createRun,
   isTerminal,
@@ -286,3 +287,31 @@ export function runFinished(s: SimulationState): boolean {
 
 // Re-exported for the UI, which may not import simulation/ directly (ADR-019).
 export { isTerminal, type RunStatus } from '../simulation/run'
+
+const EMPTY_TRAIL: readonly TrailMark[] = []
+const runTrails = new WeakMap<object, readonly TrailMark[]>()
+const practiceTrails = new WeakMap<object, readonly TrailMark[]>()
+
+/**
+ * Paw trail of what the world currently shows (ADR-035): the running snapshot or the practice copy.
+ * Cached per snapshot / practice log, so selectors get stable references.
+ */
+export function simulationTrail(s: SimulationState): readonly TrailMark[] {
+  const run = s.run
+  if (run !== undefined) {
+    let trail = runTrails.get(run.snapshot)
+    if (trail === undefined) {
+      trail = runTrail(run)
+      runTrails.set(run.snapshot, trail)
+    }
+    return trail
+  }
+  const start = s.practiceHistory[0]
+  if (start === undefined) return EMPTY_TRAIL
+  let trail = practiceTrails.get(s.practiceLog)
+  if (trail === undefined) {
+    trail = trailOf(start, s.practiceLog)
+    practiceTrails.set(s.practiceLog, trail)
+  }
+  return trail
+}

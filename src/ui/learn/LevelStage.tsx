@@ -1,7 +1,7 @@
 // The world of the selected test world with compact tabs, its goals, "Diese Welt testen" (animated
 // run with adjustable speed) and a clear result (owner feedback on M5: points 2, 3, 4, 6, 7).
 import { useId, type KeyboardEvent } from 'react'
-import { levelMode, type Level, type TestCase } from '../../core/types'
+import { levelMode, type Automaton, type Level, type TestCase } from '../../core/types'
 import { t, tPlural } from '../../i18n'
 import {
   useLevelSession,
@@ -113,10 +113,12 @@ function ResultBanner({
   result,
   delayMs,
   direct,
+  automaton,
   onDebug,
 }: {
   testCase: TestCase
   result: TestCaseResult
+  automaton: Automaton
   delayMs: number
   /** Direct-control level: the learner steered, there is no program to debug. */
   direct: boolean
@@ -136,9 +138,19 @@ function ResultBanner({
         return t('learn.result.limitText', { max: testCase.maxSteps })
       case 'error':
       case 'cancelled':
-        return t('learn.result.errorText')
+        return result.diagnostic === undefined
+          ? t('learn.result.errorText')
+          : `${describeDiagnostic(automaton, result.diagnostic).detail} ${t('learn.result.errorHint')}`
     }
   })()
+  const title =
+    result.outcome === 'pass'
+      ? t('learn.result.passTitle')
+      : result.outcome === 'error'
+        ? t('learn.result.errorTitle')
+        : result.outcome === 'stepLimitExceeded'
+          ? t('learn.result.limitTitle')
+          : t('learn.result.failTitle')
   return (
     <div
       className={`result-banner ${passed ? 'is-pass' : 'is-fail'}`}
@@ -149,7 +161,7 @@ function ResultBanner({
         <Icon name={passed ? 'check' : 'cross'} />
       </span>
       <div className="result-body">
-        <p className="result-title">{passed ? t('learn.result.passTitle') : t('learn.result.failTitle')}</p>
+        <p className="result-title">{title}</p>
         <p>{detail}</p>
         {result.failedCriteria.length > 0 && (
           <ul>
@@ -293,6 +305,7 @@ export function LevelStage({ level, session, program, simulation, onDebug }: Pro
             result={result}
             delayMs={status === undefined ? 0 : Math.round(SPEED_INTERVAL[speed] * 0.8)}
             direct={direct}
+            automaton={automaton}
             onDebug={() => {
               // Debugging starts at step 0 of this world.
               sim().reset()

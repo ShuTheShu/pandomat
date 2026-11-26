@@ -105,7 +105,7 @@ Die Dateigröße wird **vor** `JSON.parse` geprüft, Tiefe und Anzahlen vor jede
 
 ## PD-008 – Eingebaute Level und Lernpfad
 
-- v1 liefert einen geordneten Lernpfad aus mindestens sechs Leveln. Ausgeliefert werden die Level aus `src/content/levels/builtin-levels.json` (derzeit neun); sie bestehen die echte Core Engine mit ihren Referenzautomaten aus `fixtures/levels/seed-reference-automata.json` (CI-Test `tests/golden/reference-levels.test.ts`).
+- v1 liefert einen geordneten Lernpfad aus mindestens sechs Leveln. Ausgeliefert werden die Level aus `src/content/levels/builtin-levels.json` (seit M6.5: 32 Level in 7 Kapiteln mit Knobel-Abzweigungen, Reihenfolge und Kapitel in `src/content/learn-path.json`, ADR-035); sie bestehen die echte Core Engine mit ihren Referenzautomaten aus `fixtures/levels/seed-reference-automata.json` (CI-Test `tests/golden/reference-levels.test.ts`).
 - Über den Lernpfad hinweg gilt, jeweils nachgewiesen durch die Referenzautomaten:
   - mindestens **zwei** Level benötigen einen Referenzautomaten mit **≥ 2 normalen Zuständen**,
   - jede der fünf Aktionen und jeder der fünf Sensoren kommt in mindestens einem Referenzautomaten vor,
@@ -115,7 +115,7 @@ Die Dateigröße wird **vor** `JSON.parse` geprüft, Tiefe und Anzahlen vor jede
 
 ## PD-009 – Einstieg und Hilfen
 
-- Beim ersten Start bietet die App einen kurzen, jederzeit überspringbaren geführten Einstieg im ersten Level an: (1) **Direktsteuerung** – Aktionsschaltflächen wirken einzeln auf eine Übungskopie der Welt, ohne Programm und ohne Fortschritt; (2) erste Regel mit einem Sensor in der Übergangstabelle; (3) Ausführen und Einzelschritt. Der Einstieg ist über „Hilfe“ erneut startbar; „bereits gesehen“ wird lokal gespeichert.
+- Beim ersten Start bietet die App einen kurzen, jederzeit überspringbaren geführten Einstieg an: (1) **Direktsteuerung** – Aktionsschaltflächen wirken einzeln auf eine Übungskopie der Welt, ohne Programm; (2) erste Regel in der Übergangstabelle; (3) Ausführen und Einzelschritt. Seit M6.5 (Entscheidung des Projektinhabers vom 26.11.2026, ADR-035) übernehmen die Direkt-Level von Kapitel 1 (Schwierigkeit 0) Schritt 1; der geführte Einstieg mit den Schritten 2 und 3 läuft im ersten Programm-Level, und der Sensor folgt mit „Neu in diesem Level“ im ersten Level mit Sensor. Der Einstieg ist über „Hilfe“ erneut startbar; „bereits gesehen“ wird lokal gespeichert.
 - Die Direktsteuerung bleibt in der Sandbox als „Panda direkt steuern“ verfügbar. Sie nutzt dieselbe Core-Funktion wie Transitionen, arbeitet auf dem Simulations-Snapshot und verändert nie die bearbeitete Welt; Reset stellt den Ausgangszustand her.
 - Levelhinweise werden nacheinander aufgedeckt. Das Aufdecken wird nicht bewertet und beeinflusst `completed` nicht.
 - Keine Punkte, Sterne, Zeitmessung oder Ranglisten.

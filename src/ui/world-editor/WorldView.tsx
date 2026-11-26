@@ -5,7 +5,8 @@ import type { Cell, World } from '../../core/types'
 import { wrap } from '../../core/world'
 import { t } from '../../i18n'
 import type { StepAnimation } from '../../state/simulation'
-import { TILE, WorldRenderer, type Camera } from '../../render/world-renderer'
+import type { PawMark } from '../../render/layout'
+import { TILE, WorldRenderer, type Camera, type PandaEmote } from '../../render/world-renderer'
 import { Icon } from '../icons'
 import { describeCell } from './describe'
 
@@ -30,6 +31,10 @@ export interface WorldViewProps {
   readonly animationMs?: number
   /** A new value lets the panda celebrate once (normal halt); undefined: no celebration. */
   readonly celebrate?: string | undefined
+  /** Paw prints of the way walked so far (ADR-035). */
+  readonly trail?: readonly PawMark[]
+  /** Reaction above the panda: bumped into something or fell asleep at the step limit. */
+  readonly emote?: PandaEmote | undefined
 }
 
 let gestureCounter = 0
@@ -44,7 +49,18 @@ function prefersReducedMotion(): boolean {
 }
 
 export function WorldView(props: WorldViewProps) {
-  const { world, gridVisible, cursor, editing, animation, animationMs = 0, celebrate, onCursorChange } = props
+  const {
+    world,
+    gridVisible,
+    cursor,
+    editing,
+    animation,
+    animationMs = 0,
+    celebrate,
+    onCursorChange,
+    trail,
+    emote,
+  } = props
   const hostRef = useRef<HTMLDivElement>(null)
   const rendererRef = useRef<WorldRenderer | undefined>(undefined)
   const pointers = useRef(new Map<number, PointerInfo>())
@@ -84,7 +100,12 @@ export function WorldView(props: WorldViewProps) {
   useEffect(() => {
     const renderer = rendererRef.current
     if (!ready || renderer === undefined) return
-    const base = focused ? { gridVisible, cursor } : { gridVisible }
+    const base = {
+      gridVisible,
+      ...(focused ? { cursor } : {}),
+      ...(trail === undefined ? {} : { trail }),
+      ...(emote === undefined ? {} : { emote }),
+    }
     // The caller passes an animation only while it belongs to the snapshot shown.
     const isNewAnimation = animation !== undefined && animation.id !== lastAnimation.current
     if (isNewAnimation) {
@@ -93,7 +114,7 @@ export function WorldView(props: WorldViewProps) {
     } else {
       renderer.setState({ ...base, world })
     }
-  }, [ready, world, gridVisible, cursor, focused, animation, animationMs])
+  }, [ready, world, gridVisible, cursor, focused, animation, animationMs, trail, emote])
 
   // After the step effect above, so the jump waits for the last step's animation.
   useEffect(() => {

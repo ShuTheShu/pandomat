@@ -1,6 +1,6 @@
 # Meilensteinplan für den Coding-Agenten
 
-**Verbindliche Zählung M0–M8** (M8 seit 25.11.2026, siehe unten). `BOOTSTRAP_AGENT_PROMPT.md` und `progress.md` verwenden dieselben Nummern. Reihenfolge gemäß `AGENTS.md`: erst Engine und Tests, dann Welt/UI, Editor, Aufgaben, Speicherung, Android.
+**Verbindliche Zählung M0–M8** (M8 seit 25.11.2026, M6.5 seit 26.11.2026, siehe unten). `BOOTSTRAP_AGENT_PROMPT.md` und `progress.md` verwenden dieselben Nummern. Reihenfolge gemäß `AGENTS.md`: erst Engine und Tests, dann Welt/UI, Editor, Aufgaben, Speicherung, Android.
 
 **M0 Spec-Repo (dieser Stand):** ADRs, Fixtures, UI-Bilder, Plan, keine App.
 
@@ -15,6 +15,8 @@
 **M5 Aufgaben & Leveleditor:** mindestens sechs eingebaute Level gemäß PD-008 mit Referenzautomaten, offene Zusatzwelten, Ergebnisübersicht und Debug-Einstieg, Referenz-CI inkl. Negativtest, Fortschrittsmodell, Onboarding (PD-009).
 
 **M6 Speicherung, PWA & Politur (fertig 26.11.2026, offene Punkte in progress.md):** IndexedDB-Repositories, Import/Export (ADR-025), Backup-Konflikte, Migrationen, PWA-Offline und Update-Strategie (ADR-026), Barrierefreiheits-Audit (PD-010), Grafik-Konsistenz. Dazu die Rückmeldungen des Projektinhabers zu M5 (25.11.2026): deutlich erkennbare Hinweise, klares Bestanden-Feedback, Testwelten als kompakte Reiter, „Diese Welt testen“ als animierter Lauf mit einstellbarem Tempo vor „Alle Welten testen“, Panda-Animationen und überarbeitete Panda-Grafik, überschneidungsfreie Kantenbeschriftungen im Graphen.
+
+**M6.5 Inhalte und Spielgefühl (vom Projektinhaber am 26.11.2026 eingefügt, ADR-035):** Lernpfad als datengetriebene Gartenkarte mit Kapiteln und Knobel-Abzweigungen, 32 eingebaute Level (Schwierigkeit 0–5, darunter Direkt-Level ohne Automat), gestufte Tipps und Panda-Satz für jedes Level, Lexikon der Fachbegriffe, kindgerechte Rückmeldungen, Pfotenspur, Blütenkonfetti. Keine Belohnungen (PD-009), noch keine Geräusche.
 
 **M7 Release-QA (Web):** CI-Workflows, versionsgenaue Drittanbieter-Lizenzen, Dokumentation und Abschlussbericht für die Web-/PWA-Version.
 

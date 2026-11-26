@@ -57,21 +57,28 @@ function Station({
             String(node.number)
           )}
         </span>
+        {/* The name comes from the content (WCAG 2.5.3): "Level 3: Titel, Status, Schwierigkeit …". */}
         <span className="station-title">
           {node.number !== undefined && (
             <span className="visually-hidden">{t('learn.stationNumber', { n: node.number })} </span>
           )}
-          {node.optional && <span className="station-badge">{t('learn.optionalBadge')}</span>}
+          {node.optional && <span className="station-badge">{t('learn.optionalBadge')}</span>}{' '}
           {level.metadata.title}
           <span className="visually-hidden">
-            {', '}
-            {t(STATUS_LABELS[status])}
-            {', '}
-            {t('learn.difficulty', { n: level.metadata.difficulty })}
-            {suggested ? `, ${t('learn.suggested')}` : ''}
+            {[
+              '',
+              t(STATUS_LABELS[status]),
+              t('learn.difficulty', { n: level.metadata.difficulty }),
+              ...(updated ? [t('learn.newVersionShort')] : []),
+              ...(suggested ? [t('learn.suggested')] : []),
+            ].join(', ')}
           </span>
         </span>
-        {updated && <span className="station-badge is-update">{t('learn.newVersionShort')}</span>}
+        {updated && (
+          <span className="station-badge is-update" aria-hidden="true">
+            {t('learn.newVersionShort')}
+          </span>
+        )}
       </a>
     </li>
   )

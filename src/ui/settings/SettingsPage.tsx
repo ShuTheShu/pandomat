@@ -1,6 +1,8 @@
 // "Einstellungen und Hilfe" (security-and-recovery.md, ADR-026): storage status and data-safety
 // notice, full backup export/import, quarantined records, restarting the introduction.
+import { levelMode } from '../../core/types'
 import { formatDateTime, t, tPlural } from '../../i18n'
+import { GLOSSARY } from '../../state/learn-path'
 import { exportDocument, saveRawJson, clearQuarantine, canKeepVersions } from '../../state/files'
 import { createBackup } from '../../state/backup'
 import {
@@ -36,7 +38,8 @@ export function SettingsPage() {
   const quarantine = useStorage((s) => s.quarantine)
   const offlineReady = useAppUpdate((s) => s.offlineReady)
   const reduceMotion = useMotion((s) => s.reduceMotion)
-  const firstLevel = useLevelLibrary((s) => s.builtIn[0]?.id)
+  // The introduction is shown in the first program level (ADR-035).
+  const firstLevel = useLevelLibrary((s) => s.builtIn.find((l) => levelMode(l) === 'program')?.id)
 
   const exportBackup = async () => {
     const createdAt = new Date().toISOString()
@@ -163,6 +166,19 @@ export function SettingsPage() {
           </button>
         </div>
         <p className="muted">{t('settings.version', { version: APP_VERSION })}</p>
+      </section>
+
+      <section className="editor-card" aria-labelledby="glossary-heading">
+        <h2 id="glossary-heading">{t('settings.glossaryHeading')}</h2>
+        <p>{t('settings.glossaryIntro')}</p>
+        <dl className="glossary">
+          {GLOSSARY.map((term) => (
+            <div key={term.id}>
+              <dt>{term.term}</dt>
+              <dd>{term.text}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
     </main>
   )

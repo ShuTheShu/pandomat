@@ -638,6 +638,41 @@
     font-size: 1.2rem;
   }
 
+  /* Compact head on phones so the world is visible at once (owner feedback on M5): status and the
+     copy/edit action share one row; the copy button itself says the level is not editable. */
+  .level-page .level-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--space-2);
+  }
+
+  .level-page .level-header > p.muted,
+  .level-page .level-header > h1,
+  .level-page .level-header > .notice {
+    flex-basis: 100%;
+  }
+
+  .level-page .level-header .level-actions .button {
+    min-height: var(--touch-target);
+    padding-block: 0;
+    font-size: 0.9rem;
+  }
+
+  .panda-says {
+    font-size: 0.92rem;
+  }
+
+  .panda-says img {
+    width: 34px;
+    height: 34px;
+  }
+
+  .hint-button {
+    padding-inline: var(--space-2);
+    font-size: 0.95rem;
+  }
+
   .level-header .level-meta {
     font-size: 0.85rem;
   }
@@ -867,12 +902,31 @@
   background: #f3f7ea;
 }
 
-.concepts h3 {
+.concepts summary {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  margin: 0 0 var(--space-1);
-  font-size: 1rem;
+  min-height: var(--touch-target);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.concepts summary::after {
+  margin-left: auto;
+  padding: 0.1em 0.6em;
+  border: 2px solid var(--color-moss);
+  border-radius: 999px;
+  color: var(--color-moss-dark);
+  font-size: 0.85rem;
+  content: 'erklären';
+}
+
+.concepts[open] summary::after {
+  content: 'zuklappen';
+}
+
+.concepts[open] summary {
+  margin-bottom: var(--space-2);
 }
 
 .concept-list {
@@ -925,4 +979,74 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
+}
+
+/* Blossom petals when a level is completed (ADR-035). */
+.celebration {
+  position: relative;
+  overflow: hidden;
+}
+
+.confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.confetti span {
+  position: absolute;
+  top: -12px;
+  left: var(--x);
+  width: 12px;
+  height: 9px;
+  border-radius: 60% 0 60% 0;
+  background: var(--color-blossom);
+  opacity: 0;
+  animation: petal-fall 2.4s ease-in var(--delay) 1 forwards;
+}
+
+.confetti span:nth-child(3n) {
+  background: #f6c8d4;
+}
+
+.confetti span:nth-child(4n) {
+  background: #fff1b8;
+}
+
+@keyframes petal-fall {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--drift), 220px) rotate(var(--turn));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti {
+    display: none;
+  }
+}
+
+.reduce-motion .confetti {
+  display: none;
+}
+
+/* Lexikon (help page) */
+.glossary {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.glossary dt {
+  font-weight: 700;
+}
+
+.glossary dd {
+  margin: var(--space-1) 0 0;
 }

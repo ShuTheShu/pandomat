@@ -12,7 +12,7 @@
 
 ## 2. Levelstruktur
 
-Hauptfelder: `format`, `schemaVersion`, `id`, `revision`, `metadata` (`title`, `description`, `author`, `difficulty`, `tags`), optional `sourceLevel` (`{id, revision}` des kopierten Originals), `testCases[]`, `hints[]`. Verbindlich ist `fixtures/schemas/level-v1.schema.json`. Ein Testfall hat `id`, `name`, `role: main|additional`, `required: boolean`, `world`, `successCriteria: {all:[...]}`, `maxSteps` und `visibility: visible` (v1 einzig erlaubt). Mindestens ein Hauptfall; eindeutige IDs. Ein Level ist **kein beliebiges Script**.
+Hauptfelder: `format`, `schemaVersion`, `id`, `revision`, `metadata` (`title`, `description`, `author`, `difficulty` 0–5, optional `story`, `tags`), optional `mode` (`program` | `direct`, fehlt = `program`; `direct` = Lösung durch Direktsteuerung, „Fertig“ gilt als normaler Halt, ADR-035), optional `sourceLevel` (`{id, revision}` des kopierten Originals), `testCases[]`, `hints[]`. Verbindlich ist `fixtures/schemas/level-v1.schema.json`. Ein Testfall hat `id`, `name`, `role: main|additional`, `required: boolean`, `world`, `successCriteria: {all:[...]}`, `maxSteps` und `visibility: visible` (v1 einzig erlaubt). Mindestens ein Hauptfall; eindeutige IDs. Ein Level ist **kein beliebiges Script**.
 
 Kriterien in v1: `haltedNormally`, `noBlossomsRemaining`, `pandaAt`, `pandaFacing`, `blossomAt`, `bonsaiAt`. Das Schrittlimit ist kein Kriterium, sondern das Pflichtfeld `maxSteps` der Testwelt (PD-005). Kombinierbarkeit über `all`, nicht beliebiges JS. `haltedNormally` steht in jeder Testwelt explizit in `successCriteria.all`. Genau eine Testwelt hat `role: main` und ist `required: true`. `required=false` ist informativ und darf nicht fälschlich `completed` verhindern.
 
