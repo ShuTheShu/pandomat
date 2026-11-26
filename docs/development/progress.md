@@ -20,9 +20,47 @@ Meilensteine gemäß [`roadmap.md`](roadmap.md) (M0–M7). Der Coding-Agent aktu
 | Hilfe beim Testen, Level neu beginnen | Fertig (26.11.2026) für die Web-Version | Protokoll „Hilfe beim Testen und Debuggen, Level neu beginnen“; Branch `feat/guide-testing`, Commit `bc34007`; ADR-043 |
 | Programmhilfe einmalig, unten, mit X | Fertig (26.11.2026) für die Web-Version | Protokoll „Programmhilfe nur beim ersten Mal offen“; Branch `feat/program-help-close`; ADR-044 |
 | Tablet im lokalen Netz | Behoben (26.11.2026) | Protokoll „App über http im lokalen Netz“; Branch `fix/insecure-context-lan` |
+| Rückmeldungen aus dem Kindertest | Fertig (26.11.2026) für die Web-Version | Protokoll „Rückmeldungen aus dem Test mit einem Kind“; Branch `feat/tester-feedback`; PD-015, ADR-045 |
 | M8 Android | Verschoben (Entscheidung des Projektinhabers, 25.11.2026) | – |
 
 ## Protokoll
+
+### 26.11.2026 – Rückmeldungen aus dem Test mit einem Kind (PD-015, ADR-045)
+
+**Anlass:** Notizen des Projektinhabers aus einem Test:
+
+1. Sensoren verwirren am Anfang.
+2. Die Hilfe ist zu aufdringlich.
+3. Der Knopf zum nächsten Level wird übersehen.
+4. Die Tabelle wird zu wenig eingeführt.
+5. Die Tabelle hat zu viel Text.
+6. „Zustand hinzufügen“ wird unten erwartet.
+7. Beim Folgezustand fehlt „neuer Zustand“.
+8. Auf Touch-Geräten verschiebt man Welt und Diagramm statt zu scrollen.
+
+**Umgesetzt:**
+
+1. **Sensoren nach und nach:** Lexikon-Begriffe mit `sensor` werden in `learn-path.json` eingeführt, `sensorsAvailableAt` sammelt sie. L04–L16 zeigen keine Sensorauswahl.
+2. **Hilfe:** nur in L04 und L05 groß, danach ein kleiner Knopf.
+3. **Abschluss:** Dialog „Super, geschafft!“ mit Fokus auf „Weiter mit …“, nur für eingebaute Level.
+4. **Vorführung:** spielt die Anleitung in einer eigenen Sitzung ab, angeboten in Leveln mit Anleitung und neuen Begriffen.
+5. **Weniger Text:** Hinweise ohne Regeln, Sensor- und Lesehinweis entfallen. Die Hinweisliste steht unter dem Programm.
+6. **„Zustand hinzufügen“** steht unter den Zuständen.
+7. **„+ Neuer Zustand“** in der Auswahl des Folgezustands und in der Akzeptor-Tabelle, mit einem Rückgängig-Schritt.
+8. **Touch:** Ein Finger scrollt, zwei Finger verschieben und zoomen, in Welt und Diagramm.
+
+**Unterwegs gefunden:** Beim Wechsel zum nächsten Level blieb der Arbeitsbereich derselbe React-Baum. Der Dialog blieb dadurch offen. Jedes Level bekommt jetzt einen eigenen Arbeitsbereich (Schlüssel mit der Level-ID).
+
+**Tatsächlich ausgeführte Prüfungen:**
+
+| Befehl | Ergebnis |
+|---|---|
+| `pnpm check` | OK – 591 Tests, Lizenzen OK |
+| `pnpm build` + E2E (alle sechs Projekte, ohne Wiederholungen) | 407 bestanden, 121 übersprungen, 0 fehlgeschlagen |
+| Touch über CDP (Chromium, Pixel 7) | Welt: 1 Finger scrollt 135 px, Welt unverändert; Diagramm: 1 Finger scrollt, 2 Finger verschieben |
+| Sichtprüfung (Desktop, Telefon) | Vorführung, Dialog, kleiner Hilfe-Knopf; Pixel-Referenz der Tabelle erneuert |
+
+**Offen:** Mehrstufige Aufgaben; manueller Barrierefreiheitsdurchgang, CI auf GitHub, Veröffentlichung (aus M7). Ein Test mit echten Touch-Geräten steht aus; die Gesten sind nur über das DevTools-Protokoll geprüft.
 
 ### 26.11.2026 – App über http im lokalen Netz (Tablet)
 

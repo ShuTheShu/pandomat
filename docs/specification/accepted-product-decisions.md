@@ -172,6 +172,17 @@ Die Dateigröße wird **vor** `JSON.parse` geprüft, Tiefe und Anzahlen vor jede
 - Ein Backup sichert und ein Import füllt immer das **aktive** Profil.
 - **Lernpfad zurücksetzen** (im aktiven Profil, nach Rückfrage): Gelöscht werden der Fortschritt aller Level und die Programme in den Leveln; die Einführung erscheint wieder. Sandbox-Projekte, eigene Level, Referenzlösungen und andere Profile bleiben.
 
+## PD-015 – Rückmeldungen aus dem Test mit einem Kind
+
+*Entschieden am 26.11.2026 vom Projektinhaber (Notizen aus einem Test: Sensoren, Hilfe, nächstes Level, Vorführung, Text in der Tabelle, Zustände anlegen, Touch); Umsetzung in ADR-045.*
+
+- **Sensoren nach und nach:** Die ersten Programm-Level bieten keinen Sensor an. Jeder Sensor erscheint ab dem Level des Lernpfads, das ihn unter „Neu in diesem Level“ einführt. Eigene Level und die Sandbox bieten alle Sensoren an.
+- **„Was muss ich jetzt tun?“** ist nur in den ersten beiden Programm-Leveln groß und erklärt, danach ein kleiner Knopf.
+- **Abschluss:** Wird ein Level des Lernpfads geschafft, erscheint der Dialog „Super, geschafft!“ mit „Weiter mit ‹nächstes Level›“.
+- **Vorführung:** Wo ein Level neue Begriffe mit einer Anleitung einführt, kann man erst zuschauen, wie das Programm Schritt für Schritt entsteht und getestet wird, und danach selbst üben. Die Vorführung verändert weder das eigene Programm noch den Fortschritt.
+- **Tabelle:** wenig erklärender Text. „Zustand hinzufügen“ steht unter den Zuständen, der Folgezustand bietet „+ Neuer Zustand“.
+- **Touch:** Ein Finger auf Welt oder Diagramm scrollt die Seite; zwei Finger verschieben und zoomen.
+
 ## Nicht-Ziele für Version 1
 
 Keine Cloud-Synchronisierung, kein Mehrbenutzerkonto (lokale Profile ohne Anmeldung nach PD-014 sind keine Konten), keine Rollenverwaltung, keine versteckten Prüfungstests, keine automatische Lösbarkeitssuche für eigene Level, keine begrenzten Spielfeldränder.

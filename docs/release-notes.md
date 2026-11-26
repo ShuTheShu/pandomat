@@ -1,5 +1,14 @@
 # Versionshinweise
 
+## Nach 1.0.0-rc.1 – Rückmeldungen aus einem Test mit einem Kind (26.11.2026)
+
+- **Sensoren nach und nach** (PD-015, ADR-045): Die ersten Programm-Level zeigen keine Sensoren. Danach kommt jeder Sensor in dem Level dazu, das ihn unter „Neu in diesem Level“ einführt.
+- **Vorführung ansehen:** Wo neue Begriffe mit einer Anleitung kommen, baut und testet der Panda das Programm erst selbst vor. Danach übt man.
+- **„Super, geschafft!“:** Nach dem Lösen führt ein Dialog direkt zum nächsten Level.
+- **Ruhigere Hilfe:** „Was muss ich jetzt tun?“ ist ab dem dritten Programm-Level ein kleiner Knopf.
+- **Tabelle:** weniger Text. „Zustand hinzufügen“ steht unter den Zuständen, und beim Folgezustand gibt es „+ Neuer Zustand“.
+- **Touch:** Ein Finger auf Welt oder Diagramm scrollt die Seite; zwei Finger verschieben und zoomen.
+
 ## Nach 1.0.0-rc.1 – Hilfe beim Testen und Level neu beginnen (26.11.2026)
 
 - **Einführung:** Im ersten Programm-Level öffnet sich „Was muss ich jetzt tun?“ von selbst und erklärt sich; die eigene Einführungskarte entfällt (ADR-043).
