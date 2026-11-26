@@ -1,4 +1,4 @@
-// „Lösungsweg“ in „Level erstellen“ (PD-034, concept §5.5): the kind of task, the given programs
+// „Art der Aufgabe“ (kind of task) in „Level erstellen“ (PD-034, concept §5.5): the kind of task, the given programs
 // (taken over from saved projects), locks, the state limit, the split tool, questions with their live
 // answers and the two acceptors of a comparison with their live result.
 import { useId } from 'react'

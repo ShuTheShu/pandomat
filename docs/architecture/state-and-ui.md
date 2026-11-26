@@ -335,7 +335,7 @@ flowchart TD
   selects or a tap on the world via `SimulationWorldPane`'s `pick`),
   [`DistinguishPane.tsx`](../../src/ui/learn/DistinguishPane.tsx),
   [`StartBanner.tsx`](../../src/ui/learn/StartBanner.tsx) (kind of task, what may change, origin and
-  restart) and [`TaskEditor.tsx`](../../src/ui/create/TaskEditor.tsx) („Lösungsweg“ in „Level
+  restart) and [`TaskEditor.tsx`](../../src/ui/create/TaskEditor.tsx) („Art der Aufgabe“ in „Level
   erstellen“).
 
 ## Profiles and preferences

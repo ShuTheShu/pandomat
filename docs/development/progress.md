@@ -30,6 +30,35 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 
 ## Log
 
+### 2026-11-26 – Further task types (PD-034, ADR-096–ADR-101)
+
+**Reason:** The project owner accepted the concept [`../concepts/task-types.md`](../concepts/task-types.md) with every recommendation of its section 7.3 ("Das Konzept mit den Empfehlungen sieht gut aus, setze das so um.").
+
+**Done (branch `feat/task-types`):**
+
+- **Engine and model:** optional level fields `task` (`predict`, `distinguish`), `start` (`fix`, `complete`, `continue`), `locks`, `maxStates`, `offerSplit`; project fields `start` and `answers` (schema version 1, ADR-100). Locks compare by id and are enforced by one gate in the program editor and again by the checker (`levelRequirements`, ADR-096). Predict answers are computed by the engine; „hört nie auf“ only with a proven cycle (`detectCycles`, ADR-098). Equivalence of two acceptors by a pair search; in help stages 1–3 both must be complete (ADR-099). `maxStates` and `offerSplit` (ADR-101). New diagnostics `TASK_SPEC_MISMATCH`, `START_KIND_MISMATCH`, `LOCK_TARGET_MISSING`, `QUESTION_TARGET_MISSING`, `QUESTION_UNDEFINED`, `START_ALREADY_SOLVES`, `LOCKED_PART_CHANGED`, `TOO_MANY_STATES`, `READ_ONLY_PROGRAM`.
+- **State:** start programs in the level session, start resolution of „Baue weiter“ with a saved snapshot and „Mit dem Beispielprogramm neu beginnen“ (ADR-097), answers saved in the level project, sessions rebuilt when the task fields of an own level change.
+- **Learn UI:** question card (cells by „Spalte“/„Zeile“ or a tap on the world; „Prüfen“ only with an answer; „Ich weiß es nicht – zeig es mir“; the debugger appears only after one of them), comparison pane, start banner, read-only and locked program views with „gesperrt“ and „geändert“ badges, task-type icons on the path map, help per task type.
+- **Level editor:** „Art der Aufgabe“ with given programs taken over from saved projects, locks, state limit, split tool, questions with live answers and comparisons with the live shortest word.
+- **Content:** 10 new levels L54–L63 (5 predict, 2 fix, 1 complete, 1 continue, 1 distinguish), L09 „Spiegelbild“ and L50 „Kehrtwende in Einzelschritten“ converted to „Baue weiter“ (revision 2); now 63 levels, 36 introductions, 47 glossary terms. Details in `src/content/README.md`.
+- **Checks:** shared golden file `fixtures/golden/task-cases.json` (73 cases) run by the TypeScript engine and the independent Python check; reference tests per task type (fix/complete starts fail, continue starts equal the predecessor's reference, every question defined, stored comparison answer verified, coverage from build levels only).
+
+**Checks actually run:**
+
+| Command | Result |
+|---|---|
+| `pnpm check` | OK – 954 tests; `validate_bundle.py` OK (101 ADRs, 65 diagnostic codes, 73 task cases, 63 seed levels) |
+| `pnpm build` + E2E, five Chromium/WebKit projects | 429 passed, 96 skipped, 5 failed – the same test in every project (a label clash „Lösungsweg“, fixed by naming the new section „Art der Aufgabe“); afterwards `levels.spec.ts` and `task-types.spec.ts` in chromium-desktop, chromium-phone and webkit-desktop: 60 passed |
+| E2E Firefox | 82 passed, 24 skipped, 0 failed |
+| Screenshots of the four new views (desktop, phone) | checked by eye; no overlap or horizontal scrolling |
+
+**Open:**
+
+- L61 „Ja oder Nein? Von Hand“ (predict, no automaton) counts as the first acceptor level for the help-stage card, so its introduction shows the stage-1 card instead of L34. Proposed fix: no stage for a predict level without a program in `previousAcceptorStage` (`src/state/learn-path.ts`), `newStage` (`src/state/lessons.ts`) and `StageIntro.tsx`. Not done: the content agent's edit of `learn-path.ts` was refused by a permission check; the owner decides.
+- The guide of L50 follows positions of the example program; a learner's own L16 program with another structure may not match it.
+- „Denk nach“ lesson sections (concept Q9) are allowed but not used yet. Later, each with its own decision: matching programs (T4), counterexample worlds (T5 step 2), a judge automaton (T10c).
+- From before: see the previous entry.
+
 ### 2026-11-26 – Review fixes, action sequences and English documentation (PD-011, PD-032, PD-033, ADR-091–ADR-095)
 
 **Reason:** After a review of the repository the project owner asked to (1) fix the critical bugs it found, with the decision that „Auf Blüte“ and „Blüte?“ are never needed together; (2) allow several actions per rule again, as in Kara, with a few one-action tasks before the acceptors so learners see that both kinds of automata are equally powerful, and re-rate the difficulties; (3) bring the documentation up to date, one decision per ADR, all in English (the app stays German); (4) document the architecture with Mermaid diagrams; (5) add rules so future changes are documented; and a concept for further task types.
@@ -60,7 +89,7 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 - All documentation translated to English; ADRs split into one decision each (ADR-050–ADR-090, mapping in `docs/decisions/README.md`), product decisions split (PD-020–PD-031), UI details moved to `ui-and-interactions.md`.
 - Architecture documentation in `docs/architecture/` with Mermaid diagrams.
 - Documentation rules: `docs/development/documentation.md`, referenced from `AGENTS.md`, `CONTRIBUTING.md`, the coding guidelines and the pull request template; `tools/validate_bundle.py` now also checks the diagnostic catalog against `src/core/diagnostics.ts` and all relative Markdown links.
-- Concept for further task types: `docs/concepts/task-types.md` (not implemented; open questions for the owner).
+- Concept for further task types: `docs/concepts/task-types.md` (implemented in the next entry).
 
 **Checks actually run:**
 

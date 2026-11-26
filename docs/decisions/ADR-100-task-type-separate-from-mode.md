@@ -20,7 +20,7 @@ Levels say with `mode` what kind of automaton and world they use (`program`, `di
 
 ## Consequences
 - The Python bundle check validates the new fields independently (`tools/validate_bundle.py`).
-- The level editor offers „Lösungsweg“ (way to solve) per task type.
+- The level editor offers „Art der Aufgabe“ (kind of task) next to „Lösungsweg“ (way to solve, the mode).
 
 ## Evidence
 - `src/simulation/prediction.test.ts`, `src/core/level.test.ts` (validation of the combinations).

@@ -137,7 +137,7 @@ function withoutTaskFields(level: Level): Level {
 export type TaskChoice = 'build' | LevelStart['purpose'] | LevelTask['type']
 
 /**
- * „Lösungsweg“: changes the kind of task. A start program, locks and questions that no longer fit
+ * „Art der Aufgabe“: changes the kind of task. A start program, locks and questions that no longer fit
  * are removed; `program` is the given program a new start, question or comparison begins with. A
  * distinguish level has no example words (the learner finds the word).
  */

@@ -648,7 +648,7 @@
     "blossomKind": "Sorte",
     "anyBlossom": "jede Sorte",
     "task": {
-      "heading": "Lösungsweg",
+      "heading": "Art der Aufgabe",
       "choice": "Was tun die Lernenden?",
       "build": "Programm bauen (leer)",
       "fix": "Finde den Fehler (Startprogramm mit Fehler)",
@@ -680,7 +680,7 @@
       "name": "Name von Automat {n}",
       "same": "Die beiden sagen zu jedem Wort dasselbe.",
       "shortest": "Kürzestes Wort mit Unterschied: {word}",
-      "confirmChange": "Startprogramm, Sperren, Fragen oder Automaten des bisherigen Lösungswegs gehen verloren. Trotzdem wechseln?",
+      "confirmChange": "Startprogramm, Sperren, Fragen oder Automaten der bisherigen Aufgabe gehen verloren. Trotzdem wechseln?",
       "kind": {
         "endCell": "Feld am Ende",
         "endFacing": "Blickrichtung am Ende",
