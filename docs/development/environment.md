@@ -60,7 +60,7 @@ Then open `http://192.168.x.y:4173` on the device.
   - `crypto.randomUUID` is missing. IDs are therefore created through `platform/ids.ts` (`randomId`), which falls back to `crypto.getRandomValues`. New code must not use `crypto.randomUUID` and `crypto.subtle` directly in the app.
 - **Separate data:** IndexedDB and settings belong to the address (origin). On the tablet you therefore start with an empty learning path.
 - **Firewall:** if the Windows network profile is "Public" and the firewall is active there, Node.js must be allowed to accept incoming connections.
-- **Port in use:** `pnpm preview` always uses port 4173 (`strictPort`). If an old preview is still running there, the command aborts with "Port 4173 is already in use". Then stop the old preview or pass `--port 4174`.
+- **Port in use:** `pnpm preview` always uses port 4173 (`strictPort`). If an old preview is still running there, the command aborts with "Port 4173 is already in use". Then stop the old preview or pass `--port 4174`. The E2E tests start their own preview on `PLAYWRIGHT_PORT` (default 4173); give each parallel checkout (git worktree) its own, e.g. `PLAYWRIGHT_PORT=4184 pnpm test:e2e`.
 
 The E2E tests build the app with `PANDA_RENDER_LAB=1` so that the test page `render-lab.html` is included. For a release, always use `pnpm build` (without this variable).
 

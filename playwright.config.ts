@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test'
 
-const PORT = 4173
+// PLAYWRIGHT_PORT lets parallel checkouts (git worktrees) test side by side without sharing a server.
+const PORT = Number(process.env.PLAYWRIGHT_PORT ?? 4173)
 const isCI = Boolean(process.env.CI)
 
 // Viewports and browsers per PD-010.
@@ -58,7 +59,7 @@ export default defineConfig({
   },
   webServer: {
     // The production build plus the test-only render lab page (visual regression fixtures).
-    command: 'pnpm schemas:build && pnpm exec vite build && pnpm exec vite preview',
+    command: `pnpm schemas:build && pnpm exec vite build && pnpm exec vite preview --port ${String(PORT)}`,
     env: { PANDA_RENDER_LAB: '1' },
     url: `http://localhost:${PORT}`,
     // Never reuse a running server: a leftover preview once served a stale build and the tests
