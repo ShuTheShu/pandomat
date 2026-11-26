@@ -108,20 +108,19 @@ test('a tutorial leads click by click; the next level offers the next step in "H
   const id = 'L47-anleitung-zwei-schritte'
   await openLevel(page, id)
   const guide = page.getByRole('region', { name: 'Anleitung: Schritt für Schritt' })
-  await expect(guide.getByText('Schritt 1 von 9')).toBeVisible()
+  await expect(guide.getByText('Schritt 1 von 6')).toBeVisible()
   await guide.getByRole('button', { name: 'Weiter' }).click()
   // The step stands in the help and, next to the element, beside the ring (ADR-046).
-  await expect(guide.locator('.guide-text')).toContainText('Klicke auf „Zustand hinzufügen“')
+  await expect(guide.locator('.guide-text')).toContainText('Klicke unter Zustand 1 auf „Regel … hinzufügen“')
   if (narrow(page)) await guide.getByRole('button', { name: 'Zur Tabelle' }).click()
   await expect(page.locator('.guide-ring')).toBeVisible()
-  await page.getByRole('button', { name: 'Zustand hinzufügen' }).first().click()
   await page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' }).click()
   await page.getByLabel('Aktion von Regel 1 in „Zustand 1“').selectOption('move')
-  await page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“').selectOption({ label: 'Zustand 2' })
-  await page.getByRole('button', { name: 'Regel zu „Zustand 2“ hinzufügen' }).click()
-  await page.getByLabel('Aktion von Regel 1 in „Zustand 2“').selectOption('move')
-  await page.getByLabel('Folgezustand für Regel 1 in „Zustand 2“').selectOption('STOP')
-  await expect(guide.getByText('Schritt 9 von 9')).toBeVisible()
+  // A second action in the same rule (PD-011): the guide points at "+ weitere Aktion".
+  await expect(guide.locator('.guide-text')).toContainText('+ weitere Aktion')
+  await page.getByLabel('Weitere Aktion für Regel 1 in „Zustand 1“').selectOption('move')
+  await page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“').selectOption('STOP')
+  await expect(guide.getByText('Schritt 6 von 6')).toBeVisible()
   if (narrow(page)) await guide.getByRole('button', { name: 'Zur Aufgabe' }).click()
   await page.getByRole('button', { name: '„Hauptwelt“ testen' }).click()
   // One world passed: the guide now asks for all worlds (ADR-043), then celebrates.
@@ -141,7 +140,7 @@ test('a tutorial leads click by click; the next level offers the next step in "H
   await openLevel(page, 'L15-drei-schritte')
   await page.getByRole('button', { name: 'Hilfe', exact: true }).click()
   await page.getByRole('button', { name: 'Ich komme gar nicht weiter' }).click()
-  await expect(page.locator('.guide-text')).toContainText('Für drei Schritte brauchst du drei Zustände.')
+  await expect(page.locator('.guide-text')).toContainText('Klicke unter Zustand 1 auf „Regel … hinzufügen“')
 })
 
 test('the sandbox has acceptors with a word, alphabet and help stage', async ({ page }) => {

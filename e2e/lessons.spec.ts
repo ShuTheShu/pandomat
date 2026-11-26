@@ -63,8 +63,10 @@ test('the book station before a level opens its introduction, the level station 
 })
 
 test('renaming states and adding states are introduced with examples to try', async ({ page }) => {
-  await page.goto('/#/learn/L47-anleitung-zwei-schritte/intro')
-  await expect(page.getByRole('heading', { level: 1, name: 'Mehrere Schritte nacheinander' })).toBeVisible()
+  // Since action sequences are allowed again (PD-011), states are introduced with the change of
+  // state in L49; L47 introduces several actions in one rule.
+  await page.goto('/#/learn/L49-anleitung-erst-bluete-dann-felsen/intro')
+  await expect(page.getByRole('heading', { level: 1, name: 'Zustandswechsel und der Graph' })).toBeVisible()
 
   const rename = example(page, 'Zustände umbenennen')
   const name = rename.getByRole('textbox', { name: 'Name von „Zustand 1“' })
@@ -83,7 +85,28 @@ test('renaming states and adding states are introduced with examples to try', as
     .click()
   await expect(add.locator('.state-section')).toHaveCount(1)
   await expect(task(page, 'Neue Zustände anlegen')).not.toContainText('Geschafft!')
+  await expectAccessible(page, 'introduction L49 states')
+})
+
+test('several actions in one rule are introduced with an example to try (PD-011)', async ({ page }) => {
+  await page.goto('/#/learn/L47-anleitung-zwei-schritte/intro')
+  await expect(page.getByRole('heading', { level: 1, name: 'Mehrere Schritte nacheinander' })).toBeVisible()
+  const rule = example(page, 'Mehrere Aktionen in einer Regel')
+  await rule.getByLabel('Weitere Aktion für Regel 1 in „Los“').selectOption('move')
+  await expect(rule.getByLabel('Aktion 3 von Regel 1 in „Los“')).toHaveValue('move')
+  await expect(task(page, 'Mehrere Aktionen in einer Regel')).toContainText('Geschafft!')
   await expectAccessible(page, 'introduction L47')
+})
+
+test('one action per rule: the example splits a sequence into a chain of states (PD-011)', async ({ page }) => {
+  await page.goto('/#/learn/L50-kehrtwende-einzeln/intro')
+  await expect(page.getByRole('heading', { level: 1, name: 'Ein Schritt, eine Aktion' })).toBeVisible()
+  const chain = example(page, 'Nur eine Aktion pro Regel')
+  await expect(chain.getByText(/Diese Regel hat 3 Aktionen/).first()).toBeVisible()
+  await chain.getByRole('button', { name: 'Regel 1 in „Los“ in Einzelschritte aufteilen' }).click()
+  await expect(chain.locator('.state-section')).toHaveCount(3)
+  await expect(task(page, 'Nur eine Aktion pro Regel')).toContainText('Geschafft!')
+  await expectAccessible(page, 'introduction L50')
 })
 
 test('the graph view is introduced: the example switches between table and graph', async ({ page }) => {
@@ -251,7 +274,7 @@ test('after much help, solving the level suggests trying it again alone', async 
   await page.goto('/#/learn/L04-bluete-ablegen/table')
   await expect(page.getByText('Noch keine Regel.')).toBeVisible()
   await page.goto('/#/learn')
-  await expect(page.getByText(/von 49 Leveln abgeschlossen/)).toHaveText(/^1 von 49/)
+  await expect(page.getByText(/von 53 Leveln abgeschlossen/)).toHaveText(/^1 von 53/)
 })
 
 test('the first introduction shows the garden and lets the learner steer in a small world', async ({

@@ -463,7 +463,7 @@
       "metadata": {
         "title": "Bonsai schieben",
         "description": "Direkt vor dir steht ein Bonsai im Kübel. Schiebe ihn genau ein Feld weiter, indem du einmal vorwärts gehst, und halte dann an.",
-        "difficulty": 2,
+        "difficulty": 1,
         "story": "Der Bonsai braucht mehr Sonne. Ein Feld weiter steht er besser.",
         "author": "Panda Garden",
         "tags": ["grundlagen"]
@@ -614,9 +614,9 @@
         "title": "Anleitung: Zwei Schritte",
         "difficulty": 1,
         "author": "Panda Garden",
-        "tags": ["anleitung", "zustaende"],
+        "tags": ["anleitung", "aktionsfolge"],
         "story": "Zeig mir, wie man zwei Schritte programmiert!",
-        "description": "Gehe genau zwei Felder geradeaus und halte dann an. Jede Regel macht nur eine Aktion. Darum brauchst du zwei Zustände. Die Anleitung zeigt dir jeden Klick."
+        "description": "Gehe genau zwei Felder geradeaus und halte dann an. Eine Regel kann mehrere Aktionen nacheinander ausführen. Die Anleitung zeigt dir jeden Klick."
       },
       "testCases": [
         {
@@ -688,7 +688,7 @@
       ],
       "hints": [
         "Die Anleitung zeigt dir am gelben Rahmen immer den nächsten Klick.",
-        "Zustand 1 geht vorwärts und dann zu Zustand 2. Zustand 2 geht vorwärts und dann zu „Stopp“."
+        "Eine Regel mit zweimal „Vorwärts“. Danach geht es nach „Stopp“."
       ],
       "guide": {
         "mode": "tutorial",
@@ -700,16 +700,6 @@
             },
             "done": {
               "type": "confirm"
-            }
-          },
-          {
-            "text": "Jede Regel macht nur eine Aktion. Für zwei Schritte brauchst du deshalb zwei Zustände. Klicke auf „Zustand hinzufügen“.",
-            "target": {
-              "kind": "addState"
-            },
-            "done": {
-              "type": "stateCount",
-              "min": 2
             }
           },
           {
@@ -729,65 +719,43 @@
             "target": {
               "kind": "action",
               "state": 0,
-              "rule": 0
+              "rule": 0,
+              "index": 0
             },
             "done": {
               "type": "action",
               "state": 0,
               "rule": 0,
+              "index": 0,
               "action": "move"
             }
           },
           {
-            "text": "Wähle als Folgezustand {state1}. Dort macht der Panda im nächsten Schritt weiter.",
-            "target": {
-              "kind": "target",
-              "state": 0,
-              "rule": 0
-            },
-            "done": {
-              "type": "target",
-              "state": 0,
-              "rule": 0,
-              "to": 1
-            }
-          },
-          {
-            "text": "Auch {state1} braucht eine Regel. Klicke unter {state1} auf „Regel … hinzufügen“.",
-            "target": {
-              "kind": "addRule",
-              "state": 1
-            },
-            "done": {
-              "type": "ruleCount",
-              "state": 1,
-              "min": 1
-            }
-          },
-          {
-            "text": "Wähle bei „Aktion“ den Eintrag „Vorwärts“. Das ist der zweite Schritt.",
+            "text": "Unter der ersten Aktion steht „+ weitere Aktion“. Wähle dort noch einmal „Vorwärts“. Beide Aktionen gehören zu derselben Regel.",
             "target": {
               "kind": "action",
-              "state": 1,
-              "rule": 0
+              "state": 0,
+              "rule": 0,
+              "index": 1
             },
             "done": {
               "type": "action",
-              "state": 1,
+              "state": 0,
               "rule": 0,
+              "index": 1,
               "action": "move"
             }
           },
           {
-            "text": "Wähle als Folgezustand „Stopp“. Danach hört das Programm auf.",
+            "text": "Wähle als Folgezustand „Stopp“. Nach den zwei Schritten hört das Programm auf.",
             "target": {
               "kind": "target",
-              "state": 1,
+              "state": 0,
               "rule": 0
             },
             "done": {
               "type": "target",
-              "state": 1,
+              "state": 0,
               "rule": 0,
               "to": -1
             }
@@ -811,7 +779,7 @@
       "revision": 1,
       "metadata": {
         "title": "Drei Schritte",
-        "description": "Gehe genau drei Felder geradeaus und halte dann an. Die drei Felder vor dir sind frei. Jede Regel führt höchstens eine Aktion aus. Für drei Schritte brauchst du deshalb drei Zustände, die nacheinander drankommen. In den Testwelten schaust du in verschiedene Richtungen.",
+        "description": "Gehe genau drei Felder geradeaus und halte dann an. Die drei Felder vor dir sind frei. Eine Regel kann mehrere Aktionen nacheinander ausführen. In den Testwelten schaust du in verschiedene Richtungen.",
         "difficulty": 1,
         "story": "Drei Schritte, dann eine Pause. So mag ich das.",
         "author": "Panda Garden",
@@ -886,33 +854,12 @@
         }
       ],
       "hints": [
-        "Du brauchst keinen Sensor.",
-        "Lege drei Zustände an. Jeder hat eine Regel mit „Vorwärts“ und führt in den nächsten Zustand.",
-        "Die Regel des dritten Zustands führt nach „Stopp“."
+        "Du brauchst keinen Sensor und nur einen Zustand.",
+        "Eine Regel mit dreimal „Vorwärts“. Danach geht es nach „Stopp“."
       ],
       "guide": {
         "mode": "onRequest",
         "steps": [
-          {
-            "text": "Für drei Schritte brauchst du drei Zustände. Klicke auf „Zustand hinzufügen“.",
-            "target": {
-              "kind": "addState"
-            },
-            "done": {
-              "type": "stateCount",
-              "min": 2
-            }
-          },
-          {
-            "text": "Noch ein Zustand fehlt. Klicke auf „Zustand hinzufügen“.",
-            "target": {
-              "kind": "addState"
-            },
-            "done": {
-              "type": "stateCount",
-              "min": 3
-            }
-          },
           {
             "text": "Jetzt bekommt {state0} eine Regel. Klicke unter {state0} auf „Regel … hinzufügen“.",
             "target": {
@@ -930,92 +877,46 @@
             "target": {
               "kind": "action",
               "state": 0,
-              "rule": 0
+              "rule": 0,
+              "index": 0
             },
             "done": {
               "type": "action",
               "state": 0,
               "rule": 0,
+              "index": 0,
               "action": "move"
             }
           },
           {
-            "text": "Wähle als Folgezustand {state1}.",
-            "target": {
-              "kind": "target",
-              "state": 0,
-              "rule": 0
-            },
-            "done": {
-              "type": "target",
-              "state": 0,
-              "rule": 0,
-              "to": 1
-            }
-          },
-          {
-            "text": "Jetzt bekommt {state1} eine Regel. Klicke unter {state1} auf „Regel … hinzufügen“.",
-            "target": {
-              "kind": "addRule",
-              "state": 1
-            },
-            "done": {
-              "type": "ruleCount",
-              "state": 1,
-              "min": 1
-            }
-          },
-          {
-            "text": "Wähle bei „Aktion“ den Eintrag „Vorwärts“.",
+            "text": "Unter der ersten Aktion steht „+ weitere Aktion“. Wähle dort „Vorwärts“.",
             "target": {
               "kind": "action",
-              "state": 1,
-              "rule": 0
+              "state": 0,
+              "rule": 0,
+              "index": 1
             },
             "done": {
               "type": "action",
-              "state": 1,
+              "state": 0,
               "rule": 0,
+              "index": 1,
               "action": "move"
             }
           },
           {
-            "text": "Wähle als Folgezustand {state2}.",
-            "target": {
-              "kind": "target",
-              "state": 1,
-              "rule": 0
-            },
-            "done": {
-              "type": "target",
-              "state": 1,
-              "rule": 0,
-              "to": 2
-            }
-          },
-          {
-            "text": "Jetzt bekommt {state2} eine Regel. Klicke unter {state2} auf „Regel … hinzufügen“.",
-            "target": {
-              "kind": "addRule",
-              "state": 2
-            },
-            "done": {
-              "type": "ruleCount",
-              "state": 2,
-              "min": 1
-            }
-          },
-          {
-            "text": "Wähle bei „Aktion“ den Eintrag „Vorwärts“.",
+            "text": "Noch ein Schritt: Wähle bei „+ weitere Aktion“ wieder „Vorwärts“.",
             "target": {
               "kind": "action",
-              "state": 2,
-              "rule": 0
+              "state": 0,
+              "rule": 0,
+              "index": 2
             },
             "done": {
               "type": "action",
-              "state": 2,
+              "state": 0,
               "rule": 0,
+              "index": 2,
               "action": "move"
             }
           },
@@ -1023,12 +924,12 @@
             "text": "Wähle als Folgezustand „Stopp“.",
             "target": {
               "kind": "target",
-              "state": 2,
+              "state": 0,
               "rule": 0
             },
             "done": {
               "type": "target",
-              "state": 2,
+              "state": 0,
               "rule": 0,
               "to": -1
             }
@@ -1052,8 +953,8 @@
       "revision": 1,
       "metadata": {
         "title": "Kehrtwende",
-        "description": "Direkt vor dir steht ein Felsen. Zwei Felder hinter dir liegt eine Blüte. Drehe dich um, gehe zur Blüte, hebe sie auf und halte an. Jede Aktion braucht eine eigene Regel, und jede Regel führt in den nächsten Zustand.",
-        "difficulty": 1,
+        "description": "Direkt vor dir steht ein Felsen. Zwei Felder hinter dir liegt eine Blüte. Drehe dich um, gehe zur Blüte, hebe sie auf und halte an. Alle Aktionen passen nacheinander in eine Regel.",
+        "difficulty": 2,
         "story": "Huch, ich bin an der Blüte vorbeigelaufen!",
         "author": "Panda Garden",
         "tags": ["aktionsfolge"]
@@ -1144,22 +1045,12 @@
       ],
       "hints": [
         "Zweimal „Links drehen“ ist eine halbe Drehung.",
-        "Du brauchst fünf Zustände: Links drehen, Links drehen, Vorwärts, Vorwärts, Blüte aufheben.",
-        "Die Regel des letzten Zustands hebt die Blüte auf und führt nach „Stopp“."
+        "Eine Regel mit fünf Aktionen: Links drehen, Links drehen, Vorwärts, Vorwärts, Blüte aufheben.",
+        "Die Regel führt danach nach „Stopp“."
       ],
       "guide": {
         "mode": "onRequest",
         "steps": [
-          {
-            "text": "Fünf Aktionen brauchen fünf Zustände: links, links, vorwärts, vorwärts, aufheben. Lege so viele an. Klicke auf „Zustand hinzufügen“.",
-            "target": {
-              "kind": "addState"
-            },
-            "done": {
-              "type": "stateCount",
-              "min": 5
-            }
-          },
           {
             "text": "Jetzt bekommt {state0} eine Regel. Klicke unter {state0} auf „Regel … hinzufügen“.",
             "target": {
@@ -1177,172 +1068,78 @@
             "target": {
               "kind": "action",
               "state": 0,
-              "rule": 0
+              "rule": 0,
+              "index": 0
             },
             "done": {
               "type": "action",
               "state": 0,
               "rule": 0,
+              "index": 0,
               "action": "turnLeft"
             }
           },
           {
-            "text": "Wähle als Folgezustand {state1}.",
-            "target": {
-              "kind": "target",
-              "state": 0,
-              "rule": 0
-            },
-            "done": {
-              "type": "target",
-              "state": 0,
-              "rule": 0,
-              "to": 1
-            }
-          },
-          {
-            "text": "Jetzt bekommt {state1} eine Regel. Klicke unter {state1} auf „Regel … hinzufügen“.",
-            "target": {
-              "kind": "addRule",
-              "state": 1
-            },
-            "done": {
-              "type": "ruleCount",
-              "state": 1,
-              "min": 1
-            }
-          },
-          {
-            "text": "Wähle bei „Aktion“ den Eintrag „Links drehen“. Zweimal links drehen ist eine halbe Drehung.",
+            "text": "Unter der ersten Aktion steht „+ weitere Aktion“. Wähle dort noch einmal „Links drehen“. Zweimal links ist eine halbe Drehung.",
             "target": {
               "kind": "action",
-              "state": 1,
-              "rule": 0
+              "state": 0,
+              "rule": 0,
+              "index": 1
             },
             "done": {
               "type": "action",
-              "state": 1,
+              "state": 0,
               "rule": 0,
+              "index": 1,
               "action": "turnLeft"
             }
           },
           {
-            "text": "Wähle als Folgezustand {state2}.",
-            "target": {
-              "kind": "target",
-              "state": 1,
-              "rule": 0
-            },
-            "done": {
-              "type": "target",
-              "state": 1,
-              "rule": 0,
-              "to": 2
-            }
-          },
-          {
-            "text": "Jetzt bekommt {state2} eine Regel. Klicke unter {state2} auf „Regel … hinzufügen“.",
-            "target": {
-              "kind": "addRule",
-              "state": 2
-            },
-            "done": {
-              "type": "ruleCount",
-              "state": 2,
-              "min": 1
-            }
-          },
-          {
-            "text": "Wähle bei „Aktion“ den Eintrag „Vorwärts“.",
+            "text": "Wähle bei „+ weitere Aktion“ den Eintrag „Vorwärts“.",
             "target": {
               "kind": "action",
-              "state": 2,
-              "rule": 0
+              "state": 0,
+              "rule": 0,
+              "index": 2
             },
             "done": {
               "type": "action",
-              "state": 2,
+              "state": 0,
               "rule": 0,
+              "index": 2,
               "action": "move"
             }
           },
           {
-            "text": "Wähle als Folgezustand {state3}.",
-            "target": {
-              "kind": "target",
-              "state": 2,
-              "rule": 0
-            },
-            "done": {
-              "type": "target",
-              "state": 2,
-              "rule": 0,
-              "to": 3
-            }
-          },
-          {
-            "text": "Jetzt bekommt {state3} eine Regel. Klicke unter {state3} auf „Regel … hinzufügen“.",
-            "target": {
-              "kind": "addRule",
-              "state": 3
-            },
-            "done": {
-              "type": "ruleCount",
-              "state": 3,
-              "min": 1
-            }
-          },
-          {
-            "text": "Wähle bei „Aktion“ den Eintrag „Vorwärts“.",
+            "text": "Noch ein Feld: Wähle wieder „Vorwärts“.",
             "target": {
               "kind": "action",
-              "state": 3,
-              "rule": 0
+              "state": 0,
+              "rule": 0,
+              "index": 3
             },
             "done": {
               "type": "action",
-              "state": 3,
+              "state": 0,
               "rule": 0,
+              "index": 3,
               "action": "move"
             }
           },
           {
-            "text": "Wähle als Folgezustand {state4}.",
-            "target": {
-              "kind": "target",
-              "state": 3,
-              "rule": 0
-            },
-            "done": {
-              "type": "target",
-              "state": 3,
-              "rule": 0,
-              "to": 4
-            }
-          },
-          {
-            "text": "Jetzt bekommt {state4} eine Regel. Klicke unter {state4} auf „Regel … hinzufügen“.",
-            "target": {
-              "kind": "addRule",
-              "state": 4
-            },
-            "done": {
-              "type": "ruleCount",
-              "state": 4,
-              "min": 1
-            }
-          },
-          {
-            "text": "Wähle bei „Aktion“ den Eintrag „Blüte aufheben“.",
+            "text": "Zum Schluss wählst du „Blüte aufheben“.",
             "target": {
               "kind": "action",
-              "state": 4,
-              "rule": 0
+              "state": 0,
+              "rule": 0,
+              "index": 4
             },
             "done": {
               "type": "action",
-              "state": 4,
+              "state": 0,
               "rule": 0,
+              "index": 4,
               "action": "pickBlossom"
             }
           },
@@ -1350,12 +1147,12 @@
             "text": "Wähle als Folgezustand „Stopp“.",
             "target": {
               "kind": "target",
-              "state": 4,
+              "state": 0,
               "rule": 0
             },
             "done": {
               "type": "target",
-              "state": 4,
+              "state": 0,
               "rule": 0,
               "to": -1
             }
@@ -2187,7 +1984,7 @@
       "metadata": {
         "title": "Blütenreihe",
         "description": "In gerader Linie vor dir steht ein Felsen. Wie weit er entfernt ist, ist in jeder Testwelt anders. Lege auf dein Startfeld und auf jedes Feld bis zum Felsen eine Blüte. Auch das Feld direkt vor dem Felsen bekommt eine.",
-        "difficulty": 2,
+        "difficulty": 1,
         "story": "Ein Blütenweg bis zum Felsen – das wäre schön!",
         "author": "Panda Garden",
         "tags": ["sensoren", "aktionsfolge"]
@@ -2311,9 +2108,9 @@
         }
       ],
       "hints": [
-        "Ablegen und weitergehen sind zwei Aktionen. Dafür brauchst du zwei Zustände.",
-        "Zustand „Ablegen“ prüft „Felsen vorne“. Kein Felsen: Blüte ablegen, weiter mit „Gehen“. Felsen vorne: Blüte ablegen und Stopp.",
-        "Zustand „Gehen“ braucht keinen Sensor: Vorwärts und zurück zu „Ablegen“."
+        "Ablegen und weitergehen passen in eine Regel.",
+        "Kein Felsen vorne: Blüte ablegen, dann Vorwärts. Felsen vorne: Blüte ablegen und Stopp.",
+        "Ein Zustand mit dem Sensor „Felsen vorne“ genügt."
       ]
     },
     {
@@ -2836,8 +2633,8 @@
       ],
       "hints": [
         "Der Sensor „Bonsai vorne“ meldet, wenn der Bonsai direkt vor dir steht.",
-        "Bonsai vorne: Vorwärts (das schiebt ihn) und weiter in einen zweiten Zustand. Sonst: Vorwärts.",
-        "Der zweite Zustand hebt die Blüte auf und führt nach „Stopp“."
+        "Bonsai vorne: „Vorwärts“ schiebt ihn, dann „Blüte aufheben“. Beides passt in eine Regel, danach „Stopp“.",
+        "Steht kein Bonsai vorne, gehst du einfach vorwärts."
       ]
     },
     {
@@ -3733,9 +3530,9 @@
         }
       ],
       "hints": [
-        "Ein Umweg besteht aus vielen Aktionen. Jede Aktion bekommt einen eigenen Zustand.",
-        "Der Umweg links herum: Links drehen, Vorwärts, Rechts drehen, Vorwärts, Vorwärts, Rechts drehen, Vorwärts, Links drehen. Danach geht es zurück in den ersten Zustand.",
-        "Prüfe im ersten Zustand zuerst „Auf Blüte“. Ist der Felsen dabei egal, wähle für ihn „egal“."
+        "Ein Umweg besteht aus vielen Aktionen. Die passen alle in eine Regel.",
+        "Der Umweg links herum: Links drehen, Vorwärts, Rechts drehen, Vorwärts, Vorwärts, Rechts drehen, Vorwärts, Links drehen. Danach bleibt der Panda im selben Zustand.",
+        "Prüfe in deinem Zustand zuerst „Auf Blüte“. Ist der Felsen dabei egal, wähle für ihn „egal“."
       ]
     },
     {
@@ -3849,7 +3646,7 @@
       ],
       "hints": [
         "Probiere dein Programm aus „Um den Felsen herum“. Funktioniert es auch hier?",
-        "Nach dem Umweg kehrst du in den ersten Zustand zurück. So findest du auch den nächsten Felsen."
+        "Nach dem Umweg bleibt der Panda im selben Zustand. So findet er auch den nächsten Felsen."
       ]
     },
     {
@@ -4370,8 +4167,8 @@
         }
       ],
       "hints": [
-        "Du brauchst drei Zustände: „hin“, „umdrehen“ und „zurück“.",
-        "Jede Regel macht nur eine Aktion. Am ersten Felsen drehst du dich einmal und wechselst nach „umdrehen“. Dort drehst du dich ein zweites Mal und wechselst nach „zurück“.",
+        "Du brauchst zwei Zustände: „hin“ und „zurück“.",
+        "Am ersten Felsen drehst du dich in einer Regel zweimal und wechselst nach „zurück“.",
         "Im Zustand „zurück“ hältst du am zweiten Felsen an."
       ]
     },
@@ -4383,7 +4180,7 @@
       "metadata": {
         "title": "Einmal rundherum",
         "description": "Du stehst in einem Gang zwischen zwei Felsenreihen. Irgendwo im Gang liegt eine Blüte. Der Garten hat keine Mauer: Wer rechts hinausgeht, kommt links wieder herein. So führt der Gang einmal rundherum. Lauf einmal rundherum, sammle die Blüte ein und halte wieder auf deinem Startfeld an. Am Ende soll keine Blüte im Garten liegen. Die Testwelten sind verschieden breit.",
-        "difficulty": 3,
+        "difficulty": 4,
         "story": "Ich will einmal um den ganzen Garten laufen. Aber wo habe ich angefangen?",
         "author": "Panda Garden",
         "tags": ["zustaende", "torus"]
@@ -4671,7 +4468,7 @@
       "hints": [
         "Woran erkennst du dein Startfeld wieder? Lege dort zuerst eine Blüte als Merkzeichen ab.",
         "Dann liegen zwei Blüten im Gang. Ein Zustand sucht die Blüte im Gang, ein anderer danach dein Merkzeichen.",
-        "Vier Zustände: „Merkzeichen ablegen“, „losgehen“, „Blüte suchen“ und „heimgehen“."
+        "Drei Zustände: „Merkzeichen ablegen“, „Blüte suchen“ und „heimgehen“. Nach dem Ablegen gehst du gleich los."
       ]
     },
     {
@@ -5156,7 +4953,7 @@
       "hints": [
         "Wie findest du dein Startfeld wieder? Ein Merkzeichen hilft.",
         "Lege am Start eine Blüte ab. Auf dem Rückweg hältst du auf ihr an und hebst sie wieder auf.",
-        "Vier Zustände: „Merkzeichen ablegen“, „hin“, „umdrehen“ und „zurück“."
+        "Drei Zustände: „Merkzeichen ablegen“, „hin“ und „zurück“. Am Felsen drehst du dich in einer Regel zweimal."
       ]
     },
     {
@@ -5851,7 +5648,7 @@
       ],
       "hints": [
         "Stell dir vor, deine rechte Pfote berührt immer die Felsenwand.",
-        "Ist rechts frei: rechts drehen und in den Zustand „Schritt“ wechseln. Er geht nur vorwärts und wechselt zurück. Ist rechts ein Felsen und vorne frei: vorwärts. Sonst: links drehen.",
+        "Ist rechts frei: rechts drehen und vorwärts, beides in einer Regel. Ist rechts ein Felsen und vorne frei: vorwärts. Sonst: links drehen.",
         "Prüfe zuerst „Auf Blüte“. Dann bist du am Ziel."
       ]
     },
@@ -7002,7 +6799,7 @@
       "hints": [
         "Gehe Reihe für Reihe: nach rechts, eine Reihe tiefer, nach links, wieder tiefer und so weiter.",
         "Am Ende einer Reihe brauchst du einen Zustand, der prüft: Geht es noch eine Reihe tiefer?",
-        "Eine Wende besteht aus mehreren Aktionen: drehen, vorwärts, drehen. Jede davon bekommt einen eigenen Zustand. Prüfe vor dem Vorwärtsgehen, ob unten ein Felsen ist."
+        "Eine Wende besteht aus mehreren Aktionen: drehen, vorwärts, drehen. Prüfe vor dem Vorwärtsgehen, ob unten ein Felsen ist."
       ]
     },
     {
@@ -8006,6 +7803,826 @@
     {
       "format": "panda-garden-level",
       "schemaVersion": 1,
+      "id": "L50-kehrtwende-einzeln",
+      "revision": 1,
+      "metadata": {
+        "title": "Kehrtwende in Einzelschritten",
+        "description": "Wie in „Kehrtwende“: Direkt vor dir steht ein Felsen. Zwei Felder hinter dir liegt eine Blüte. Drehe dich um, gehe zur Blüte, hebe sie auf und halte an. Neu: Jede Regel darf hier nur eine Aktion haben.",
+        "difficulty": 3,
+        "story": "Heute mache ich alles der Reihe nach. Eins nach dem anderen!",
+        "author": "Panda Garden",
+        "tags": ["eine-aktion"]
+      },
+      "maxActionsPerRule": 1,
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 6,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 3,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 4,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 1,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              }
+            ]
+          },
+          "maxSteps": 20
+        },
+        {
+          "id": "variant-1",
+          "name": "Testwelt 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 5,
+            "height": 5,
+            "topology": "torus",
+            "panda": {
+              "x": 2,
+              "y": 2,
+              "direction": "south"
+            },
+            "rocks": [
+              {
+                "x": 2,
+                "y": 3
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 2,
+                "y": 0
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              }
+            ]
+          },
+          "maxSteps": 20
+        }
+      ],
+      "hints": [
+        "Jede Aktion bekommt einen eigenen Zustand. Jeder Zustand gibt an den nächsten weiter.",
+        "Du brauchst fünf Zustände: Links drehen, Links drehen, Vorwärts, Vorwärts, Blüte aufheben.",
+        "Schreib zuerst alle Aktionen in eine Regel. Dann hilft dir „In Einzelschritte aufteilen“."
+      ],
+      "guide": {
+        "mode": "onRequest",
+        "steps": [
+          {
+            "text": "Jede Regel darf hier nur eine Aktion haben. Fünf Aktionen brauchen fünf Zustände: links, links, vorwärts, vorwärts, aufheben. Klicke auf „Zustand hinzufügen“, bis es fünf sind.",
+            "target": {
+              "kind": "addState"
+            },
+            "done": {
+              "type": "stateCount",
+              "min": 5
+            }
+          },
+          {
+            "text": "Jetzt bekommt {state0} eine Regel. Klicke unter {state0} auf „Regel … hinzufügen“.",
+            "target": {
+              "kind": "addRule",
+              "state": 0
+            },
+            "done": {
+              "type": "ruleCount",
+              "state": 0,
+              "min": 1
+            }
+          },
+          {
+            "text": "Wähle bei „Aktion“ den Eintrag „Links drehen“.",
+            "target": {
+              "kind": "action",
+              "state": 0,
+              "rule": 0
+            },
+            "done": {
+              "type": "action",
+              "state": 0,
+              "rule": 0,
+              "action": "turnLeft"
+            }
+          },
+          {
+            "text": "Wähle als Folgezustand {state1}.",
+            "target": {
+              "kind": "target",
+              "state": 0,
+              "rule": 0
+            },
+            "done": {
+              "type": "target",
+              "state": 0,
+              "rule": 0,
+              "to": 1
+            }
+          },
+          {
+            "text": "Jetzt bekommt {state1} eine Regel. Klicke unter {state1} auf „Regel … hinzufügen“.",
+            "target": {
+              "kind": "addRule",
+              "state": 1
+            },
+            "done": {
+              "type": "ruleCount",
+              "state": 1,
+              "min": 1
+            }
+          },
+          {
+            "text": "Wähle bei „Aktion“ den Eintrag „Links drehen“. Zweimal links drehen ist eine halbe Drehung.",
+            "target": {
+              "kind": "action",
+              "state": 1,
+              "rule": 0
+            },
+            "done": {
+              "type": "action",
+              "state": 1,
+              "rule": 0,
+              "action": "turnLeft"
+            }
+          },
+          {
+            "text": "Wähle als Folgezustand {state2}.",
+            "target": {
+              "kind": "target",
+              "state": 1,
+              "rule": 0
+            },
+            "done": {
+              "type": "target",
+              "state": 1,
+              "rule": 0,
+              "to": 2
+            }
+          },
+          {
+            "text": "Jetzt bekommt {state2} eine Regel. Klicke unter {state2} auf „Regel … hinzufügen“.",
+            "target": {
+              "kind": "addRule",
+              "state": 2
+            },
+            "done": {
+              "type": "ruleCount",
+              "state": 2,
+              "min": 1
+            }
+          },
+          {
+            "text": "Wähle bei „Aktion“ den Eintrag „Vorwärts“.",
+            "target": {
+              "kind": "action",
+              "state": 2,
+              "rule": 0
+            },
+            "done": {
+              "type": "action",
+              "state": 2,
+              "rule": 0,
+              "action": "move"
+            }
+          },
+          {
+            "text": "Wähle als Folgezustand {state3}.",
+            "target": {
+              "kind": "target",
+              "state": 2,
+              "rule": 0
+            },
+            "done": {
+              "type": "target",
+              "state": 2,
+              "rule": 0,
+              "to": 3
+            }
+          },
+          {
+            "text": "Jetzt bekommt {state3} eine Regel. Klicke unter {state3} auf „Regel … hinzufügen“.",
+            "target": {
+              "kind": "addRule",
+              "state": 3
+            },
+            "done": {
+              "type": "ruleCount",
+              "state": 3,
+              "min": 1
+            }
+          },
+          {
+            "text": "Wähle bei „Aktion“ den Eintrag „Vorwärts“.",
+            "target": {
+              "kind": "action",
+              "state": 3,
+              "rule": 0
+            },
+            "done": {
+              "type": "action",
+              "state": 3,
+              "rule": 0,
+              "action": "move"
+            }
+          },
+          {
+            "text": "Wähle als Folgezustand {state4}.",
+            "target": {
+              "kind": "target",
+              "state": 3,
+              "rule": 0
+            },
+            "done": {
+              "type": "target",
+              "state": 3,
+              "rule": 0,
+              "to": 4
+            }
+          },
+          {
+            "text": "Jetzt bekommt {state4} eine Regel. Klicke unter {state4} auf „Regel … hinzufügen“.",
+            "target": {
+              "kind": "addRule",
+              "state": 4
+            },
+            "done": {
+              "type": "ruleCount",
+              "state": 4,
+              "min": 1
+            }
+          },
+          {
+            "text": "Wähle bei „Aktion“ den Eintrag „Blüte aufheben“.",
+            "target": {
+              "kind": "action",
+              "state": 4,
+              "rule": 0
+            },
+            "done": {
+              "type": "action",
+              "state": 4,
+              "rule": 0,
+              "action": "pickBlossom"
+            }
+          },
+          {
+            "text": "Wähle als Folgezustand „Stopp“.",
+            "target": {
+              "kind": "target",
+              "state": 4,
+              "rule": 0
+            },
+            "done": {
+              "type": "target",
+              "state": 4,
+              "rule": 0,
+              "to": -1
+            }
+          },
+          {
+            "text": "Dein Programm ist fertig. Klicke auf den grünen Knopf „… testen“ und schau dem Panda zu.",
+            "target": {
+              "kind": "testWorld"
+            },
+            "done": {
+              "type": "passed"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L51-bluetenreihe-einzeln",
+      "revision": 1,
+      "metadata": {
+        "title": "Blütenreihe in Einzelschritten",
+        "description": "Wie in „Blütenreihe“: In gerader Linie vor dir steht ein Felsen, in jeder Testwelt anders weit weg. Lege auf dein Startfeld und auf jedes Feld bis zum Felsen eine Blüte. Jede Regel darf nur eine Aktion haben.",
+        "difficulty": 3,
+        "story": "Ablegen, weitergehen, ablegen … aber immer nur eins auf einmal.",
+        "author": "Panda Garden",
+        "tags": ["eine-aktion"]
+      },
+      "maxActionsPerRule": 1,
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 7,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 4,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "blossomAt",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 2,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 3,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 40
+        },
+        {
+          "id": "variant-1",
+          "name": "Testwelt 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 8,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 7,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "blossomAt",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 2,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 3,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 4,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 5,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 6,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 40
+        }
+      ],
+      "hints": [
+        "Ablegen und weitergehen sind zwei Aktionen. Dafür brauchst du zwei Zustände.",
+        "Zustand „Ablegen“ prüft „Felsen vorne“. Kein Felsen: Blüte ablegen, weiter mit „Gehen“. Felsen vorne: Blüte ablegen und Stopp.",
+        "Zustand „Gehen“ braucht keinen Sensor: Vorwärts und zurück zu „Ablegen“."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L52-hin-und-her-einzeln",
+      "revision": 1,
+      "metadata": {
+        "title": "Hin und her in Einzelschritten",
+        "description": "Wie in „Hin und her“: Du stehst in einem Gang zwischen zwei Felsen und schaust zu einem davon. Gehe bis zum Felsen vor dir. Drehe dich um und gehe zurück bis zum anderen Felsen. Halte dort an. Jede Regel darf nur eine Aktion haben.",
+        "difficulty": 4,
+        "story": "Umdrehen sind zwei Drehungen. Und jede braucht ihre eigene Regel!",
+        "author": "Panda Garden",
+        "tags": ["eine-aktion"]
+      },
+      "maxActionsPerRule": 1,
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 8,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 2,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 1,
+                "y": 0
+              },
+              {
+                "x": 2,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 0
+              },
+              {
+                "x": 4,
+                "y": 0
+              },
+              {
+                "x": 5,
+                "y": 0
+              },
+              {
+                "x": 6,
+                "y": 0
+              },
+              {
+                "x": 7,
+                "y": 0
+              },
+              {
+                "x": 0,
+                "y": 1
+              },
+              {
+                "x": 6,
+                "y": 1
+              },
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 1,
+                "y": 2
+              },
+              {
+                "x": 2,
+                "y": 2
+              },
+              {
+                "x": 3,
+                "y": 2
+              },
+              {
+                "x": 4,
+                "y": 2
+              },
+              {
+                "x": 5,
+                "y": 2
+              },
+              {
+                "x": 6,
+                "y": 2
+              },
+              {
+                "x": 7,
+                "y": 2
+              }
+            ],
+            "bonsais": [],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "type": "pandaFacing",
+                "direction": "west"
+              }
+            ]
+          },
+          "maxSteps": 60
+        },
+        {
+          "id": "variant-1",
+          "name": "Testwelt 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 9,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 5,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 1,
+                "y": 0
+              },
+              {
+                "x": 2,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 0
+              },
+              {
+                "x": 4,
+                "y": 0
+              },
+              {
+                "x": 5,
+                "y": 0
+              },
+              {
+                "x": 6,
+                "y": 0
+              },
+              {
+                "x": 7,
+                "y": 0
+              },
+              {
+                "x": 8,
+                "y": 0
+              },
+              {
+                "x": 1,
+                "y": 1
+              },
+              {
+                "x": 8,
+                "y": 1
+              },
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 1,
+                "y": 2
+              },
+              {
+                "x": 2,
+                "y": 2
+              },
+              {
+                "x": 3,
+                "y": 2
+              },
+              {
+                "x": 4,
+                "y": 2
+              },
+              {
+                "x": 5,
+                "y": 2
+              },
+              {
+                "x": 6,
+                "y": 2
+              },
+              {
+                "x": 7,
+                "y": 2
+              },
+              {
+                "x": 8,
+                "y": 2
+              }
+            ],
+            "bonsais": [],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 2,
+                "y": 1
+              },
+              {
+                "type": "pandaFacing",
+                "direction": "west"
+              }
+            ]
+          },
+          "maxSteps": 60
+        }
+      ],
+      "hints": [
+        "Du brauchst drei Zustände: „hin“, „umdrehen“ und „zurück“.",
+        "Am ersten Felsen drehst du dich einmal und wechselst nach „umdrehen“. Dort drehst du dich ein zweites Mal und wechselst nach „zurück“.",
+        "Im Zustand „zurück“ hältst du am zweiten Felsen an."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L53-umweg-einzeln",
+      "revision": 1,
+      "metadata": {
+        "title": "Umweg in Einzelschritten",
+        "description": "Wie in „Um den Felsen herum“: In gerader Linie vor dir steht ein Felsen, dahinter liegt eine Blüte. Gehe außen um den Felsen herum und zurück in deine Linie. Hebe dann die Blüte auf und halte an. Jede Regel darf nur eine Aktion haben.",
+        "difficulty": 4,
+        "story": "Ein langer Umweg, Schritt für Schritt. Das wird eine lange Kette!",
+        "author": "Panda Garden",
+        "tags": ["eine-aktion"]
+      },
+      "maxActionsPerRule": 1,
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 9,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 3,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 6,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              }
+            ]
+          },
+          "maxSteps": 60
+        },
+        {
+          "id": "variant-1",
+          "name": "Testwelt 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 10,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 5,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 8,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              }
+            ]
+          },
+          "maxSteps": 60
+        }
+      ],
+      "hints": [
+        "Ein Umweg besteht aus vielen Aktionen. Jede Aktion bekommt einen eigenen Zustand.",
+        "Der Umweg links herum hat acht Aktionen. Also brauchst du sieben neue Zustände nur für den Umweg.",
+        "Am Ende der Kette geht es zurück in den ersten Zustand. Dort prüfst du zuerst „Auf Blüte“."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
       "id": "L33-ja-oder-nein",
       "revision": 1,
       "metadata": {
@@ -8963,7 +9580,7 @@
       "revision": 1,
       "metadata": {
         "title": "Nur die weißen",
-        "difficulty": 3,
+        "difficulty": 2,
         "author": "Panda Garden",
         "tags": ["bluetensorten"],
         "story": "Heute pflücke ich nur die weißen Blüten.",

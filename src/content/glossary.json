@@ -33,7 +33,7 @@
     {
       "id": "regel",
       "term": "Regel (Übergang)",
-      "text": "Eine Regel sagt: Wenn die Sensoren das melden, dann führe diese eine Aktion aus und wechsle in diesen Zustand. Eine Regel darf auch keine Aktion haben. Fachleute sagen auch Übergang oder Transition."
+      "text": "Eine Regel sagt: Wenn die Sensoren das melden, dann führe diese Aktionen aus und wechsle in diesen Zustand. Eine Regel darf auch keine Aktion haben. Fachleute sagen auch Übergang oder Transition."
     },
     {
       "id": "stopp",
@@ -43,7 +43,7 @@
     {
       "id": "aktionsfolge",
       "term": "Aktionsfolge",
-      "text": "Jede Regel führt höchstens eine Aktion aus und zählt als ein Schritt. Für mehrere Aktionen nacheinander brauchst du mehrere Zustände. Jeder erledigt eine Aktion und gibt dann an den nächsten weiter."
+      "text": "Eine Regel kann mehrere Aktionen nacheinander ausführen, zum Beispiel „Links drehen“, „Links drehen“, „Vorwärts“. Zusammen zählen sie als ein Schritt."
     },
     {
       "id": "sensor",
@@ -99,6 +99,16 @@
       "id": "rechte-hand",
       "term": "Rechte-Hand-Regel",
       "text": "Lass in einem Labyrinth immer die rechte Hand an der Wand. Dann kommst du ans Ziel, wenn das Labyrinth keine Rundwege hat."
+    },
+    {
+      "id": "eine-aktion",
+      "term": "Eine Aktion pro Regel",
+      "text": "In manchen Leveln darf jede Regel nur eine Aktion haben. Eine Aktionsfolge wird dann zu einer Kette von Zuständen. Jeder Zustand der Kette macht eine Aktion."
+    },
+    {
+      "id": "gleich-maechtig",
+      "term": "Gleich mächtig",
+      "text": "Zwei Arten von Automaten sind gleich mächtig, wenn sie dieselben Aufgaben lösen können. Automaten mit Aktionsfolgen und Automaten mit einer Aktion pro Regel sind gleich mächtig. Die Kette braucht nur mehr Schritte."
     },
     {
       "id": "wort",

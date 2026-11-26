@@ -83,7 +83,7 @@ test('the demo builds and tests the program by itself; the own program stays emp
   await page.goto(`/#/learn/${L04}/table`)
   await expect(page.getByLabel('Aktion von Regel 1 in „Zustand 1“')).toHaveCount(0)
   await page.goto('/#/learn')
-  await expect(page.getByText(/von 49 Leveln abgeschlossen/)).toHaveText(/^0 von 49/)
+  await expect(page.getByText(/von 53 Leveln abgeschlossen/)).toHaveText(/^0 von 53/)
 })
 
 test('touch: one finger on the world scrolls the page and leaves the world in place', async ({ page }) => {

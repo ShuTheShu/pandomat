@@ -7,8 +7,8 @@
     "L14-ueber-den-rand": "Die Blüte liegt hinter dir. Du kannst auch nach vorn gehen: Am Rand kommst du auf der anderen Seite wieder herein.",
     "L04-bluete-ablegen": "Bleib, wo du bist. Leg eine Blüte unter dich und hör dann auf.",
     "L05-bonsai-schieben": "Mach genau einen Schritt nach vorn. Dabei schiebst du den Bonsai. Dann hör auf.",
-    "L47-anleitung-zwei-schritte": "Zwei Schritte nach vorn, dann stehen bleiben. Die Anleitung zeigt dir jeden Klick.",
-    "L15-drei-schritte": "Drei Schritte nach vorn, dann stehen bleiben. Für jeden Schritt brauchst du einen eigenen Zustand.",
+    "L47-anleitung-zwei-schritte": "Zwei Schritte nach vorn, dann stehen bleiben. Beide passen in eine Regel. Die Anleitung zeigt dir jeden Klick.",
+    "L15-drei-schritte": "Drei Schritte nach vorn, dann stehen bleiben. Alle drei Schritte passen in eine Regel.",
     "L16-kehrtwende": "Die Blüte liegt hinter dir. Dreh dich ganz um, lauf zwei Felder, heb sie auf und bleib stehen.",
     "L48-anleitung-bis-zum-felsen": "Lauf auf den Felsen zu. Wenn er direkt vor dir steht, bleib stehen. Die Anleitung zeigt dir, wie.",
     "L01-vor-dem-felsen": "Lauf nach vorn, solange der Weg frei ist. Steht der Felsen direkt vor dir, hör auf.",
@@ -48,6 +48,10 @@
     "L43-eine-weisse-dabei": "Ist im Beet mindestens eine weiße Blüte? Dann Ja. Sonst Nein.",
     "L44-nach-weiss-kein-rosa": "Kommt nach einer weißen Blüte noch irgendwo eine rosa, ist die Antwort Nein. Sonst Ja.",
     "L45-keine-gleichen-nachbarn": "Liegen irgendwo zwei rosa oder zwei weiße Blüten direkt nebeneinander, ist die Antwort Nein. Sonst Ja.",
-    "L46-zwei-mal-gerade": "Zähl rosa und weiße Blüten getrennt. Sind beide Zahlen gerade, ist die Antwort Ja. Sonst Nein."
+    "L46-zwei-mal-gerade": "Zähl rosa und weiße Blüten getrennt. Sind beide Zahlen gerade, ist die Antwort Ja. Sonst Nein.",
+    "L50-kehrtwende-einzeln": "Umdrehen, zwei Felder laufen, Blüte aufheben, stehen bleiben. Jede Regel macht nur eine Aktion.",
+    "L51-bluetenreihe-einzeln": "Bis zum Felsen auf jedes Feld eine Blüte, auch auf dein Startfeld. Eine Aktion pro Regel.",
+    "L52-hin-und-her-einzeln": "Zum Felsen, umdrehen, zum anderen Felsen. Dort stehen bleiben. Eine Aktion pro Regel.",
+    "L53-umweg-einzeln": "Außen um den Felsen herum, dann die Blüte holen und stehen bleiben. Eine Aktion pro Regel."
   }
 }

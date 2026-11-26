@@ -148,9 +148,14 @@ function solved(check: LessonCheck, a: Automaton): Automaton {
       expect(rule).toBeDefined()
       return {
         ...a,
-        transitions: a.transitions.map((t) =>
-          t === rule ? { ...t, actions: check.action === null ? [] : [check.action] } : t,
-        ),
+        transitions: a.transitions.map((t) => {
+          if (t !== rule) return t
+          const index = check.index ?? 0
+          if (check.action === null) return { ...t, actions: t.actions.slice(0, index) }
+          const actions = [...t.actions]
+          actions[index] = check.action
+          return { ...t, actions }
+        }),
       }
     }
     case 'view':

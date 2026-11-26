@@ -373,6 +373,12 @@
                     "minimum": 0,
                     "maximum": 31
                   },
+                  "index": {
+                    "description": "Position in the rule's action sequence (PD-011); default 0.",
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 19
+                  },
                   "sensor": {
                     "$ref": "common-v1.schema.json#/$defs/sensor"
                   }
@@ -412,6 +418,12 @@
                     "type": "integer",
                     "minimum": 0,
                     "maximum": 31
+                  },
+                  "index": {
+                    "description": "Position in the rule's action sequence (PD-011); default 0.",
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 19
                   },
                   "sensor": {
                     "$ref": "common-v1.schema.json#/$defs/sensor"

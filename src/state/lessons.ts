@@ -115,6 +115,9 @@ export function createLessonExample(example: LessonExample, levelId: string) {
   const initial: ProgramEditorState = {
     ...programEditorStateFrom({ automaton: example.automaton, layout: {} }),
     ...(sensors === undefined ? {} : { availableSensors: sensors }),
+    ...(example.maxActionsPerRule === undefined
+      ? {}
+      : { rules: { maxActionsPerRule: example.maxActionsPerRule } }),
   }
   const program = createProgramEditorStore(initial)
   const simulation = createSimulationStore({

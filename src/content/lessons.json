@@ -64,13 +64,15 @@
     {
       "levelId": "L47-anleitung-zwei-schritte",
       "title": "Mehrere Schritte nacheinander",
-      "lead": "Eine Regel macht höchstens eine Aktion. Für mehrere Aktionen brauchst du mehrere Zustände, die sich die Arbeit teilen.",
+      "lead": "Bisher hat jede Regel eine Aktion gemacht. Eine Regel kann aber auch mehrere Aktionen nacheinander ausführen.",
       "sections": [
         {
-          "heading": "Ein Zustand pro Schritt",
+          "heading": "Mehrere Aktionen in einer Regel",
           "terms": ["aktionsfolge"],
           "paragraphs": [
-            "Im Beispiel dreht sich der Panda zuerst. Danach gibt „Drehen“ an „Gehen“ weiter, und der Panda geht ein Feld vorwärts. Dann hält er an."
+            "Im Beispiel dreht sich der Panda zuerst nach rechts. Danach geht er ein Feld vorwärts. Dann hält er an.",
+            "Beide Aktionen stehen in derselben Regel. Der Panda führt sie in dieser Reihenfolge aus, wie bei einem Rezept.",
+            "Unter der letzten Aktion steht „+ weitere Aktion“. Dort hängst du die nächste an. Mit „– entfernen –“ nimmst du eine wieder weg."
           ],
           "example": {
             "views": ["table"],
@@ -79,12 +81,7 @@
               "states": [
                 {
                   "id": "b1",
-                  "name": "Drehen",
-                  "selectedSensors": []
-                },
-                {
-                  "id": "b2",
-                  "name": "Gehen",
+                  "name": "Los",
                   "selectedSensors": []
                 }
               ],
@@ -92,105 +89,30 @@
                 {
                   "id": "bt1",
                   "from": "b1",
-                  "to": "b2",
-                  "conditions": {},
-                  "actions": ["turnRight"]
-                },
-                {
-                  "id": "bt2",
-                  "from": "b2",
                   "to": "STOP",
                   "conditions": {},
-                  "actions": ["move"]
-                }
-              ]
-            }
-          }
-        },
-        {
-          "heading": "Neue Zustände anlegen",
-          "paragraphs": [
-            "Unter dem letzten Zustand steht „Zustand hinzufügen“. Der neue Zustand erscheint darunter.",
-            "Noch schneller geht es beim Folgezustand: „+ Neuer Zustand“ legt einen Zustand an und wählt ihn gleich als Ziel."
-          ],
-          "example": {
-            "views": ["table"],
-            "automaton": {
-              "startStateId": "c1",
-              "states": [
-                {
-                  "id": "c1",
-                  "name": "Zustand 1",
-                  "selectedSensors": []
-                }
-              ],
-              "transitions": [
-                {
-                  "id": "ct1",
-                  "from": "c1",
-                  "to": "STOP",
-                  "conditions": {},
-                  "actions": ["move"]
+                  "actions": ["turnRight", "move"]
                 }
               ]
             }
           },
           "task": {
-            "text": "Lege einen zweiten Zustand an – mit „Zustand hinzufügen“ oder mit „+ Neuer Zustand“ beim Folgezustand.",
+            "text": "Hänge mit „+ weitere Aktion“ noch ein „Vorwärts“ an.",
             "done": {
-              "type": "stateCount",
-              "min": 2
+              "type": "action",
+              "state": 0,
+              "rule": 0,
+              "index": 2,
+              "action": "move"
             }
           }
         },
         {
-          "heading": "Zustände umbenennen",
+          "heading": "Ein Schritt",
           "paragraphs": [
-            "„Zustand 1“ und „Zustand 2“ verwechselt man leicht. Gib deinen Zuständen Namen, die sagen, was der Panda gerade tut, zum Beispiel „losgehen“ oder „umdrehen“.",
-            "Klicke dazu auf den Namen über den Regeln, tippe den neuen Namen und drücke die Eingabetaste.",
-            "Vertan? „Rückgängig“ über der Tabelle nimmt die letzte Änderung zurück."
-          ],
-          "example": {
-            "views": ["table"],
-            "automaton": {
-              "startStateId": "d1",
-              "states": [
-                {
-                  "id": "d1",
-                  "name": "Zustand 1",
-                  "selectedSensors": []
-                },
-                {
-                  "id": "d2",
-                  "name": "Zustand 2",
-                  "selectedSensors": []
-                }
-              ],
-              "transitions": [
-                {
-                  "id": "dt1",
-                  "from": "d1",
-                  "to": "d2",
-                  "conditions": {},
-                  "actions": ["turnLeft"]
-                },
-                {
-                  "id": "dt2",
-                  "from": "d2",
-                  "to": "STOP",
-                  "conditions": {},
-                  "actions": ["turnLeft"]
-                }
-              ]
-            }
-          },
-          "task": {
-            "text": "Gib „Zustand 1“ einen eigenen Namen.",
-            "done": {
-              "type": "renamed",
-              "state": 0
-            }
-          }
+            "Alle Aktionen einer Regel zählen zusammen als ein Schritt. Im Debugger siehst du sie trotzdem einzeln.",
+            "Klappt eine Aktion nicht, etwa weil ein Felsen im Weg steht, dann gilt die ganze Regel nicht. Der Panda bleibt, wo er war."
+          ]
         },
         {
           "heading": "Die Anleitung",
@@ -376,6 +298,91 @@
             "Der Panda hat kein Gedächtnis. Aber der Zustand, in dem er gerade ist, verrät, was schon passiert ist.",
             "Im Beispiel dreht sich der Panda zuerst einmal. Dann wechselt er zu „Laufen“ und geht bis zum Felsen. In „Laufen“ weiß das Programm: Gedreht habe ich mich schon."
           ]
+        },
+        {
+          "heading": "Neue Zustände anlegen",
+          "paragraphs": [
+            "Unter dem letzten Zustand steht „Zustand hinzufügen“. Der neue Zustand erscheint darunter.",
+            "Noch schneller geht es beim Folgezustand: „+ Neuer Zustand“ legt einen Zustand an und wählt ihn gleich als Ziel."
+          ],
+          "example": {
+            "views": ["table"],
+            "automaton": {
+              "startStateId": "c1",
+              "states": [
+                {
+                  "id": "c1",
+                  "name": "Zustand 1",
+                  "selectedSensors": []
+                }
+              ],
+              "transitions": [
+                {
+                  "id": "ct1",
+                  "from": "c1",
+                  "to": "STOP",
+                  "conditions": {},
+                  "actions": ["move"]
+                }
+              ]
+            }
+          },
+          "task": {
+            "text": "Lege einen zweiten Zustand an – mit „Zustand hinzufügen“ oder mit „+ Neuer Zustand“ beim Folgezustand.",
+            "done": {
+              "type": "stateCount",
+              "min": 2
+            }
+          }
+        },
+        {
+          "heading": "Zustände umbenennen",
+          "paragraphs": [
+            "„Zustand 1“ und „Zustand 2“ verwechselt man leicht. Gib deinen Zuständen Namen, die sagen, was der Panda gerade tut, zum Beispiel „losgehen“ oder „umdrehen“.",
+            "Klicke dazu auf den Namen über den Regeln, tippe den neuen Namen und drücke die Eingabetaste.",
+            "Vertan? „Rückgängig“ über der Tabelle nimmt die letzte Änderung zurück."
+          ],
+          "example": {
+            "views": ["table"],
+            "automaton": {
+              "startStateId": "d1",
+              "states": [
+                {
+                  "id": "d1",
+                  "name": "Zustand 1",
+                  "selectedSensors": []
+                },
+                {
+                  "id": "d2",
+                  "name": "Zustand 2",
+                  "selectedSensors": []
+                }
+              ],
+              "transitions": [
+                {
+                  "id": "dt1",
+                  "from": "d1",
+                  "to": "d2",
+                  "conditions": {},
+                  "actions": ["turnLeft"]
+                },
+                {
+                  "id": "dt2",
+                  "from": "d2",
+                  "to": "STOP",
+                  "conditions": {},
+                  "actions": ["turnLeft"]
+                }
+              ]
+            }
+          },
+          "task": {
+            "text": "Gib „Zustand 1“ einen eigenen Namen.",
+            "done": {
+              "type": "renamed",
+              "state": 0
+            }
+          }
         },
         {
           "heading": "Die Graph-Ansicht",
@@ -833,6 +840,70 @@
             "Stell dir vor, du gehst durch ein Labyrinth und lässt die rechte Hand immer an der Wand.",
             "Biegt die Wand ab, gehst du mit. So läufst du nie im Kreis, solange es keine Rundwege gibt.",
             "In diesem Level übt der Panda das erst in einem Gang. Später geht es in echte Labyrinthe."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L50-kehrtwende-einzeln",
+      "title": "Ein Schritt, eine Aktion",
+      "lead": "Bisher durfte eine Regel viele Aktionen nacheinander machen. In Büchern über Automaten hat jede Regel aber nur eine Ausgabe. Kann der Panda dann weniger?",
+      "sections": [
+        {
+          "heading": "Nur eine Aktion pro Regel",
+          "terms": ["eine-aktion"],
+          "paragraphs": [
+            "In diesem Kapitel darf jede Regel nur eine Aktion haben. Eine Aktionsfolge musst du deshalb aufteilen.",
+            "Das geht so: Die Regel macht die erste Aktion und wechselt in einen neuen Zustand. Der neue Zustand macht die zweite Aktion, und so weiter.",
+            "Im Beispiel hat die Regel noch drei Aktionen. Der Knopf „In Einzelschritte aufteilen“ baut die Kette für dich."
+          ],
+          "example": {
+            "views": ["table", "graph"],
+            "maxActionsPerRule": 1,
+            "automaton": {
+              "startStateId": "e1",
+              "states": [
+                {
+                  "id": "e1",
+                  "name": "Los",
+                  "selectedSensors": []
+                }
+              ],
+              "transitions": [
+                {
+                  "id": "et1",
+                  "from": "e1",
+                  "to": "STOP",
+                  "conditions": {},
+                  "actions": ["turnLeft", "turnLeft", "move"]
+                }
+              ]
+            }
+          },
+          "task": {
+            "text": "Klicke auf „In Einzelschritte aufteilen“. Schau dir danach die neuen Zustände an.",
+            "done": {
+              "type": "stateCount",
+              "min": 3
+            }
+          }
+        },
+        {
+          "heading": "Gleich mächtig",
+          "terms": ["gleich-maechtig"],
+          "paragraphs": [
+            "Jede Aktionsfolge lässt sich so in eine Kette von Zuständen verwandeln. Der Panda macht danach genau dasselbe.",
+            "Nur zählt jetzt jede Aktion als eigener Schritt. Ein Programm braucht deshalb mehr Schritte und mehr Zustände.",
+            "Umgekehrt ist eine Regel mit einer Aktion schon eine kurze Aktionsfolge. Beide Arten von Automaten können also dieselben Aufgaben lösen.",
+            "Das ist wichtig für das nächste Kapitel. Dort liest der Panda Wörter, und jede Regel macht genau einen Schritt nach vorn."
+          ]
+        },
+        {
+          "heading": "Hilfszustände",
+          "paragraphs": [
+            "Die Zustände der Kette brauchen keine Sensoren. Jeder gibt nur weiter.",
+            "Gib ihnen Namen, die sagen, was passiert, zum Beispiel „umdrehen“ oder „zweiter Schritt“.",
+            "Achte darauf, wohin die letzte Regel der Kette führt. Dort geht es nach der ganzen Aktionsfolge weiter."
           ]
         }
       ]

@@ -27,11 +27,7 @@ describe('PD-007 limits match fixtures/schemas', () => {
     [automaton, 'properties.states.maxItems', LIMITS.statesMax],
     [automaton, 'properties.states.items.properties.name.maxLength', LIMITS.stateNameMaxLength],
     [automaton, 'properties.transitions.maxItems', LIMITS.statesMax * LIMITS.transitionsPerStateMax],
-    [
-      automaton,
-      'properties.transitions.items.properties.actions.maxItems',
-      LIMITS.actionsPerTransitionMax,
-    ],
+    [automaton, 'properties.transitions.items.properties.actions.maxItems', LIMITS.actionsPerTransitionMax],
     [level, 'properties.testCases.maxItems', LIMITS.testCasesMax],
     [level, 'properties.acceptor.properties.words.maxItems', LIMITS.wordsMax],
     [common, '$defs.word.maxItems', LIMITS.wordLengthMax],

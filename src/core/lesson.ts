@@ -46,6 +46,8 @@ export interface LessonTask {
 
 export interface LessonExample {
   readonly automaton: Automaton
+  /** The example follows the rule "one action per rule" (PD-011), e.g. to show the split. */
+  readonly maxActionsPerRule?: number
   /** Views offered, the first is shown at the start. One view: no switch. */
   readonly views: readonly LessonView[]
 }

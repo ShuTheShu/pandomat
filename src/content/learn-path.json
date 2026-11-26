@@ -180,6 +180,27 @@
       ]
     },
     {
+      "id": "eine-aktion",
+      "title": "Eine Aktion pro Regel",
+      "intro": "Hier darf jede Regel nur eine Aktion haben. Geht das überhaupt? Ja, mit mehr Zuständen!",
+      "levels": [
+        {
+          "levelId": "L50-kehrtwende-einzeln",
+          "concepts": ["eine-aktion", "gleich-maechtig"]
+        },
+        {
+          "levelId": "L51-bluetenreihe-einzeln"
+        },
+        {
+          "levelId": "L52-hin-und-her-einzeln"
+        },
+        {
+          "levelId": "L53-umweg-einzeln",
+          "optional": true
+        }
+      ]
+    },
+    {
       "id": "woerter",
       "title": "Wörter und Sprachen",
       "intro": "Der Panda liest ein Beet und sagt am Ende Ja oder Nein.",

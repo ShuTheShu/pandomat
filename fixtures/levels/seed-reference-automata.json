@@ -453,43 +453,17 @@
             "id": "S0",
             "name": "Los",
             "selectedSensors": []
-          },
-          {
-            "id": "t1-2",
-            "name": "Los · Schritt 2",
-            "selectedSensors": []
-          },
-          {
-            "id": "t1-3",
-            "name": "Los · Schritt 3",
-            "selectedSensors": []
           }
         ],
         "transitions": [
           {
             "id": "t1",
             "from": "S0",
-            "to": "t1-2",
-            "conditions": {},
-            "actions": [
-              "move"
-            ]
-          },
-          {
-            "id": "t1-2",
-            "from": "t1-2",
-            "to": "t1-3",
-            "conditions": {},
-            "actions": [
-              "move"
-            ]
-          },
-          {
-            "id": "t1-3",
-            "from": "t1-3",
             "to": "STOP",
             "conditions": {},
             "actions": [
+              "move",
+              "move",
               "move"
             ]
           }
@@ -506,71 +480,19 @@
             "id": "S0",
             "name": "Los",
             "selectedSensors": []
-          },
-          {
-            "id": "t1-2",
-            "name": "Los · Schritt 2",
-            "selectedSensors": []
-          },
-          {
-            "id": "t1-3",
-            "name": "Los · Schritt 3",
-            "selectedSensors": []
-          },
-          {
-            "id": "t1-4",
-            "name": "Los · Schritt 4",
-            "selectedSensors": []
-          },
-          {
-            "id": "t1-5",
-            "name": "Los · Schritt 5",
-            "selectedSensors": []
           }
         ],
         "transitions": [
           {
             "id": "t1",
             "from": "S0",
-            "to": "t1-2",
-            "conditions": {},
-            "actions": [
-              "turnLeft"
-            ]
-          },
-          {
-            "id": "t1-2",
-            "from": "t1-2",
-            "to": "t1-3",
-            "conditions": {},
-            "actions": [
-              "turnLeft"
-            ]
-          },
-          {
-            "id": "t1-3",
-            "from": "t1-3",
-            "to": "t1-4",
-            "conditions": {},
-            "actions": [
-              "move"
-            ]
-          },
-          {
-            "id": "t1-4",
-            "from": "t1-4",
-            "to": "t1-5",
-            "conditions": {},
-            "actions": [
-              "move"
-            ]
-          },
-          {
-            "id": "t1-5",
-            "from": "t1-5",
             "to": "STOP",
             "conditions": {},
             "actions": [
+              "turnLeft",
+              "turnLeft",
+              "move",
+              "move",
               "pickBlossom"
             ]
           }
@@ -707,31 +629,18 @@
             "selectedSensors": [
               "rockFront"
             ]
-          },
-          {
-            "id": "t1-2",
-            "name": "Pflanzen · Schritt 2",
-            "selectedSensors": []
           }
         ],
         "transitions": [
           {
             "id": "t1",
             "from": "S0",
-            "to": "t1-2",
+            "to": "S0",
             "conditions": {
               "rockFront": false
             },
             "actions": [
-              "placeBlossom"
-            ]
-          },
-          {
-            "id": "t1-2",
-            "from": "t1-2",
-            "to": "S0",
-            "conditions": {},
-            "actions": [
+              "placeBlossom",
               "move"
             ]
           },
@@ -815,32 +724,19 @@
               "onBlossom",
               "rockFront"
             ]
-          },
-          {
-            "id": "t1-2",
-            "name": "Füllen · Schritt 2",
-            "selectedSensors": []
           }
         ],
         "transitions": [
           {
             "id": "t1",
             "from": "S0",
-            "to": "t1-2",
+            "to": "S0",
             "conditions": {
               "onBlossom": false,
               "rockFront": false
             },
             "actions": [
-              "placeBlossom"
-            ]
-          },
-          {
-            "id": "t1-2",
-            "from": "t1-2",
-            "to": "S0",
-            "conditions": {},
-            "actions": [
+              "placeBlossom",
               "move"
             ]
           },
@@ -931,11 +827,6 @@
             "selectedSensors": [
               "bonsaiFront"
             ]
-          },
-          {
-            "id": "t2-2",
-            "name": "Suchen · Schritt 2",
-            "selectedSensors": []
           }
         ],
         "transitions": [
@@ -953,20 +844,12 @@
           {
             "id": "t2",
             "from": "S0",
-            "to": "t2-2",
+            "to": "STOP",
             "conditions": {
               "bonsaiFront": true
             },
             "actions": [
-              "move"
-            ]
-          },
-          {
-            "id": "t2-2",
-            "from": "t2-2",
-            "to": "STOP",
-            "conditions": {},
-            "actions": [
+              "move",
               "pickBlossom"
             ]
           }
@@ -1055,41 +938,6 @@
               "rockFront",
               "onBlossom"
             ]
-          },
-          {
-            "id": "t2-2",
-            "name": "Unterwegs · Schritt 2",
-            "selectedSensors": []
-          },
-          {
-            "id": "t2-3",
-            "name": "Unterwegs · Schritt 3",
-            "selectedSensors": []
-          },
-          {
-            "id": "t2-4",
-            "name": "Unterwegs · Schritt 4",
-            "selectedSensors": []
-          },
-          {
-            "id": "t2-5",
-            "name": "Unterwegs · Schritt 5",
-            "selectedSensors": []
-          },
-          {
-            "id": "t2-6",
-            "name": "Unterwegs · Schritt 6",
-            "selectedSensors": []
-          },
-          {
-            "id": "t2-7",
-            "name": "Unterwegs · Schritt 7",
-            "selectedSensors": []
-          },
-          {
-            "id": "t2-8",
-            "name": "Unterwegs · Schritt 8",
-            "selectedSensors": []
           }
         ],
         "transitions": [
@@ -1108,75 +956,19 @@
           {
             "id": "t2",
             "from": "S0",
-            "to": "t2-2",
+            "to": "S0",
             "conditions": {
               "rockFront": true,
               "onBlossom": false
             },
             "actions": [
-              "turnLeft"
-            ]
-          },
-          {
-            "id": "t2-2",
-            "from": "t2-2",
-            "to": "t2-3",
-            "conditions": {},
-            "actions": [
-              "move"
-            ]
-          },
-          {
-            "id": "t2-3",
-            "from": "t2-3",
-            "to": "t2-4",
-            "conditions": {},
-            "actions": [
-              "turnRight"
-            ]
-          },
-          {
-            "id": "t2-4",
-            "from": "t2-4",
-            "to": "t2-5",
-            "conditions": {},
-            "actions": [
-              "move"
-            ]
-          },
-          {
-            "id": "t2-5",
-            "from": "t2-5",
-            "to": "t2-6",
-            "conditions": {},
-            "actions": [
-              "move"
-            ]
-          },
-          {
-            "id": "t2-6",
-            "from": "t2-6",
-            "to": "t2-7",
-            "conditions": {},
-            "actions": [
-              "turnRight"
-            ]
-          },
-          {
-            "id": "t2-7",
-            "from": "t2-7",
-            "to": "t2-8",
-            "conditions": {},
-            "actions": [
-              "move"
-            ]
-          },
-          {
-            "id": "t2-8",
-            "from": "t2-8",
-            "to": "S0",
-            "conditions": {},
-            "actions": [
+              "turnLeft",
+              "move",
+              "turnRight",
+              "move",
+              "move",
+              "turnRight",
+              "move",
               "turnLeft"
             ]
           },
@@ -1208,41 +1000,6 @@
               "rockFront",
               "onBlossom"
             ]
-          },
-          {
-            "id": "t2-2",
-            "name": "Unterwegs · Schritt 2",
-            "selectedSensors": []
-          },
-          {
-            "id": "t2-3",
-            "name": "Unterwegs · Schritt 3",
-            "selectedSensors": []
-          },
-          {
-            "id": "t2-4",
-            "name": "Unterwegs · Schritt 4",
-            "selectedSensors": []
-          },
-          {
-            "id": "t2-5",
-            "name": "Unterwegs · Schritt 5",
-            "selectedSensors": []
-          },
-          {
-            "id": "t2-6",
-            "name": "Unterwegs · Schritt 6",
-            "selectedSensors": []
-          },
-          {
-            "id": "t2-7",
-            "name": "Unterwegs · Schritt 7",
-            "selectedSensors": []
-          },
-          {
-            "id": "t2-8",
-            "name": "Unterwegs · Schritt 8",
-            "selectedSensors": []
           }
         ],
         "transitions": [
@@ -1261,75 +1018,19 @@
           {
             "id": "t2",
             "from": "S0",
-            "to": "t2-2",
+            "to": "S0",
             "conditions": {
               "rockFront": true,
               "onBlossom": false
             },
             "actions": [
-              "turnLeft"
-            ]
-          },
-          {
-            "id": "t2-2",
-            "from": "t2-2",
-            "to": "t2-3",
-            "conditions": {},
-            "actions": [
-              "move"
-            ]
-          },
-          {
-            "id": "t2-3",
-            "from": "t2-3",
-            "to": "t2-4",
-            "conditions": {},
-            "actions": [
-              "turnRight"
-            ]
-          },
-          {
-            "id": "t2-4",
-            "from": "t2-4",
-            "to": "t2-5",
-            "conditions": {},
-            "actions": [
-              "move"
-            ]
-          },
-          {
-            "id": "t2-5",
-            "from": "t2-5",
-            "to": "t2-6",
-            "conditions": {},
-            "actions": [
-              "move"
-            ]
-          },
-          {
-            "id": "t2-6",
-            "from": "t2-6",
-            "to": "t2-7",
-            "conditions": {},
-            "actions": [
-              "turnRight"
-            ]
-          },
-          {
-            "id": "t2-7",
-            "from": "t2-7",
-            "to": "t2-8",
-            "conditions": {},
-            "actions": [
-              "move"
-            ]
-          },
-          {
-            "id": "t2-8",
-            "from": "t2-8",
-            "to": "S0",
-            "conditions": {},
-            "actions": [
+              "turnLeft",
+              "move",
+              "turnRight",
+              "move",
+              "move",
+              "turnRight",
+              "move",
               "turnLeft"
             ]
           },
@@ -1367,11 +1068,6 @@
             "selectedSensors": [
               "rockFront"
             ]
-          },
-          {
-            "id": "t2-2",
-            "name": "Entlang · Schritt 2",
-            "selectedSensors": []
           }
         ],
         "transitions": [
@@ -1389,20 +1085,12 @@
           {
             "id": "t2",
             "from": "S0",
-            "to": "t2-2",
+            "to": "S1",
             "conditions": {
               "rockLeft": false
             },
             "actions": [
-              "turnLeft"
-            ]
-          },
-          {
-            "id": "t2-2",
-            "from": "t2-2",
-            "to": "S1",
-            "conditions": {},
-            "actions": [
+              "turnLeft",
               "move"
             ]
           },
@@ -1448,11 +1136,6 @@
             "selectedSensors": [
               "rockFront"
             ]
-          },
-          {
-            "id": "t2-2",
-            "name": "Entlang · Schritt 2",
-            "selectedSensors": []
           }
         ],
         "transitions": [
@@ -1470,20 +1153,12 @@
           {
             "id": "t2",
             "from": "S0",
-            "to": "t2-2",
+            "to": "S1",
             "conditions": {
               "rockRight": false
             },
             "actions": [
-              "turnRight"
-            ]
-          },
-          {
-            "id": "t2-2",
-            "from": "t2-2",
-            "to": "S1",
-            "conditions": {},
-            "actions": [
+              "turnRight",
               "move"
             ]
           },
@@ -1524,11 +1199,6 @@
             ]
           },
           {
-            "id": "S1",
-            "name": "Umdrehen",
-            "selectedSensors": []
-          },
-          {
             "id": "S2",
             "name": "Zurück",
             "selectedSensors": [
@@ -1551,20 +1221,12 @@
           {
             "id": "t2",
             "from": "S0",
-            "to": "S1",
+            "to": "S2",
             "conditions": {
               "rockFront": true
             },
             "actions": [
-              "turnLeft"
-            ]
-          },
-          {
-            "id": "t3",
-            "from": "S1",
-            "to": "S2",
-            "conditions": {},
-            "actions": [
+              "turnLeft",
               "turnLeft"
             ]
           },
@@ -1603,11 +1265,6 @@
             "selectedSensors": []
           },
           {
-            "id": "S1",
-            "name": "Losgehen",
-            "selectedSensors": []
-          },
-          {
             "id": "S2",
             "name": "Blüte suchen",
             "selectedSensors": [
@@ -1626,18 +1283,10 @@
           {
             "id": "t1",
             "from": "S0",
-            "to": "S1",
-            "conditions": {},
-            "actions": [
-              "placeBlossom"
-            ]
-          },
-          {
-            "id": "t2",
-            "from": "S1",
             "to": "S2",
             "conditions": {},
             "actions": [
+              "placeBlossom",
               "move"
             ]
           },
@@ -1810,11 +1459,6 @@
             "selectedSensors": [
               "rockFront"
             ]
-          },
-          {
-            "id": "t4-2",
-            "name": "Zweite Lücke suchen · Schritt 2",
-            "selectedSensors": []
           }
         ],
         "transitions": [
@@ -1854,20 +1498,12 @@
           {
             "id": "t4",
             "from": "S1",
-            "to": "t4-2",
+            "to": "S2",
             "conditions": {
               "rockLeft": false
             },
             "actions": [
-              "turnLeft"
-            ]
-          },
-          {
-            "id": "t4-2",
-            "from": "t4-2",
-            "to": "S2",
-            "conditions": {},
-            "actions": [
+              "turnLeft",
               "move"
             ]
           },
@@ -1918,34 +1554,16 @@
             "selectedSensors": [
               "onBlossom"
             ]
-          },
-          {
-            "id": "t1-2",
-            "name": "Merkzeichen · Schritt 2",
-            "selectedSensors": []
-          },
-          {
-            "id": "t3-2",
-            "name": "Hin · Schritt 2",
-            "selectedSensors": []
           }
         ],
         "transitions": [
           {
             "id": "t1",
             "from": "S0",
-            "to": "t1-2",
-            "conditions": {},
-            "actions": [
-              "placeBlossom"
-            ]
-          },
-          {
-            "id": "t1-2",
-            "from": "t1-2",
             "to": "S1",
             "conditions": {},
             "actions": [
+              "placeBlossom",
               "move"
             ]
           },
@@ -1963,20 +1581,12 @@
           {
             "id": "t3",
             "from": "S1",
-            "to": "t3-2",
+            "to": "S2",
             "conditions": {
               "rockFront": true
             },
             "actions": [
-              "turnLeft"
-            ]
-          },
-          {
-            "id": "t3-2",
-            "from": "t3-2",
-            "to": "S2",
-            "conditions": {},
-            "actions": [
+              "turnLeft",
               "turnLeft"
             ]
           },
@@ -2118,11 +1728,6 @@
               "rockRight",
               "rockFront"
             ]
-          },
-          {
-            "id": "t2-2",
-            "name": "Rechte Hand · Schritt 2",
-            "selectedSensors": []
           }
         ],
         "transitions": [
@@ -2142,22 +1747,14 @@
           {
             "id": "t2",
             "from": "S0",
-            "to": "t2-2",
+            "to": "S0",
             "conditions": {
               "onBlossom": false,
               "rockRight": false,
               "rockFront": "any"
             },
             "actions": [
-              "turnRight"
-            ]
-          },
-          {
-            "id": "t2-2",
-            "from": "t2-2",
-            "to": "S0",
-            "conditions": {},
-            "actions": [
+              "turnRight",
               "move"
             ]
           },
@@ -2204,11 +1801,6 @@
               "rockRight",
               "rockFront"
             ]
-          },
-          {
-            "id": "t2-2",
-            "name": "Rechte Hand · Schritt 2",
-            "selectedSensors": []
           }
         ],
         "transitions": [
@@ -2228,22 +1820,14 @@
           {
             "id": "t2",
             "from": "S0",
-            "to": "t2-2",
+            "to": "S0",
             "conditions": {
               "onBlossom": false,
               "rockRight": false,
               "rockFront": "any"
             },
             "actions": [
-              "turnRight"
-            ]
-          },
-          {
-            "id": "t2-2",
-            "from": "t2-2",
-            "to": "S0",
-            "conditions": {},
-            "actions": [
+              "turnRight",
               "move"
             ]
           },
@@ -2309,76 +1893,30 @@
             "selectedSensors": [
               "rockFront"
             ]
-          },
-          {
-            "id": "t1-2",
-            "name": "Nach rechts · Schritt 2",
-            "selectedSensors": []
-          },
-          {
-            "id": "t2-2",
-            "name": "Nach rechts · Schritt 2",
-            "selectedSensors": []
-          },
-          {
-            "id": "t4-2",
-            "name": "Rechts wenden · Schritt 2",
-            "selectedSensors": []
-          },
-          {
-            "id": "t5-2",
-            "name": "Nach links · Schritt 2",
-            "selectedSensors": []
-          },
-          {
-            "id": "t6-2",
-            "name": "Nach links · Schritt 2",
-            "selectedSensors": []
-          },
-          {
-            "id": "t8-2",
-            "name": "Links wenden · Schritt 2",
-            "selectedSensors": []
           }
         ],
         "transitions": [
           {
             "id": "t1",
             "from": "A",
-            "to": "t1-2",
+            "to": "A",
             "conditions": {
               "rockFront": false
             },
             "actions": [
-              "placeBlossom"
-            ]
-          },
-          {
-            "id": "t1-2",
-            "from": "t1-2",
-            "to": "A",
-            "conditions": {},
-            "actions": [
+              "placeBlossom",
               "move"
             ]
           },
           {
             "id": "t2",
             "from": "A",
-            "to": "t2-2",
+            "to": "A2",
             "conditions": {
               "rockFront": true
             },
             "actions": [
-              "placeBlossom"
-            ]
-          },
-          {
-            "id": "t2-2",
-            "from": "t2-2",
-            "to": "A2",
-            "conditions": {},
-            "actions": [
+              "placeBlossom",
               "turnRight"
             ]
           },
@@ -2394,60 +1932,36 @@
           {
             "id": "t4",
             "from": "A2",
-            "to": "t4-2",
+            "to": "B",
             "conditions": {
               "rockFront": false
             },
             "actions": [
-              "move"
-            ]
-          },
-          {
-            "id": "t4-2",
-            "from": "t4-2",
-            "to": "B",
-            "conditions": {},
-            "actions": [
+              "move",
               "turnRight"
             ]
           },
           {
             "id": "t5",
             "from": "B",
-            "to": "t5-2",
+            "to": "B",
             "conditions": {
               "rockFront": false
             },
             "actions": [
-              "placeBlossom"
-            ]
-          },
-          {
-            "id": "t5-2",
-            "from": "t5-2",
-            "to": "B",
-            "conditions": {},
-            "actions": [
+              "placeBlossom",
               "move"
             ]
           },
           {
             "id": "t6",
             "from": "B",
-            "to": "t6-2",
+            "to": "B2",
             "conditions": {
               "rockFront": true
             },
             "actions": [
-              "placeBlossom"
-            ]
-          },
-          {
-            "id": "t6-2",
-            "from": "t6-2",
-            "to": "B2",
-            "conditions": {},
-            "actions": [
+              "placeBlossom",
               "turnLeft"
             ]
           },
@@ -2463,20 +1977,12 @@
           {
             "id": "t8",
             "from": "B2",
-            "to": "t8-2",
+            "to": "A",
             "conditions": {
               "rockFront": false
             },
             "actions": [
-              "move"
-            ]
-          },
-          {
-            "id": "t8-2",
-            "from": "t8-2",
-            "to": "A",
-            "conditions": {},
-            "actions": [
+              "move",
               "turnLeft"
             ]
           }
@@ -2497,11 +2003,6 @@
               "rockRight",
               "rockFront"
             ]
-          },
-          {
-            "id": "t2-2",
-            "name": "Rechte Hand · Schritt 2",
-            "selectedSensors": []
           }
         ],
         "transitions": [
@@ -2521,22 +2022,14 @@
           {
             "id": "t2",
             "from": "S0",
-            "to": "t2-2",
+            "to": "S0",
             "conditions": {
               "onBlossom": false,
               "rockRight": false,
               "rockFront": "any"
             },
             "actions": [
-              "turnRight"
-            ]
-          },
-          {
-            "id": "t2-2",
-            "from": "t2-2",
-            "to": "S0",
-            "conditions": {},
-            "actions": [
+              "turnRight",
               "move"
             ]
           },
@@ -3760,29 +3253,16 @@
             "id": "s1",
             "name": "Zustand 1",
             "selectedSensors": []
-          },
-          {
-            "id": "s2",
-            "name": "Zustand 2",
-            "selectedSensors": []
           }
         ],
         "transitions": [
           {
             "id": "t1",
             "from": "s1",
-            "to": "s2",
-            "conditions": {},
-            "actions": [
-              "move"
-            ]
-          },
-          {
-            "id": "t2",
-            "from": "s2",
             "to": "STOP",
             "conditions": {},
             "actions": [
+              "move",
               "move"
             ]
           }
@@ -3890,6 +3370,375 @@
               "rockFront": true
             },
             "actions": []
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L50-kehrtwende-einzeln",
+      "revision": 1,
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "Los",
+            "selectedSensors": []
+          },
+          {
+            "id": "t1-2",
+            "name": "Los · Schritt 2",
+            "selectedSensors": []
+          },
+          {
+            "id": "t1-3",
+            "name": "Los · Schritt 3",
+            "selectedSensors": []
+          },
+          {
+            "id": "t1-4",
+            "name": "Los · Schritt 4",
+            "selectedSensors": []
+          },
+          {
+            "id": "t1-5",
+            "name": "Los · Schritt 5",
+            "selectedSensors": []
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "t1-2",
+            "conditions": {},
+            "actions": [
+              "turnLeft"
+            ]
+          },
+          {
+            "id": "t1-2",
+            "from": "t1-2",
+            "to": "t1-3",
+            "conditions": {},
+            "actions": [
+              "turnLeft"
+            ]
+          },
+          {
+            "id": "t1-3",
+            "from": "t1-3",
+            "to": "t1-4",
+            "conditions": {},
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t1-4",
+            "from": "t1-4",
+            "to": "t1-5",
+            "conditions": {},
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t1-5",
+            "from": "t1-5",
+            "to": "STOP",
+            "conditions": {},
+            "actions": [
+              "pickBlossom"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L51-bluetenreihe-einzeln",
+      "revision": 1,
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "Pflanzen",
+            "selectedSensors": [
+              "rockFront"
+            ]
+          },
+          {
+            "id": "t1-2",
+            "name": "Pflanzen · Schritt 2",
+            "selectedSensors": []
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "t1-2",
+            "conditions": {
+              "rockFront": false
+            },
+            "actions": [
+              "placeBlossom"
+            ]
+          },
+          {
+            "id": "t1-2",
+            "from": "t1-2",
+            "to": "S0",
+            "conditions": {},
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t2",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true
+            },
+            "actions": [
+              "placeBlossom"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L52-hin-und-her-einzeln",
+      "revision": 1,
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "Hin",
+            "selectedSensors": [
+              "rockFront"
+            ]
+          },
+          {
+            "id": "S1",
+            "name": "Umdrehen",
+            "selectedSensors": []
+          },
+          {
+            "id": "S2",
+            "name": "Zurück",
+            "selectedSensors": [
+              "rockFront"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "S0",
+            "conditions": {
+              "rockFront": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t2",
+            "from": "S0",
+            "to": "S1",
+            "conditions": {
+              "rockFront": true
+            },
+            "actions": [
+              "turnLeft"
+            ]
+          },
+          {
+            "id": "t3",
+            "from": "S1",
+            "to": "S2",
+            "conditions": {},
+            "actions": [
+              "turnLeft"
+            ]
+          },
+          {
+            "id": "t4",
+            "from": "S2",
+            "to": "S2",
+            "conditions": {
+              "rockFront": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t5",
+            "from": "S2",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true
+            },
+            "actions": []
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L53-umweg-einzeln",
+      "revision": 1,
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "Unterwegs",
+            "selectedSensors": [
+              "rockFront",
+              "onBlossom"
+            ]
+          },
+          {
+            "id": "t2-2",
+            "name": "Unterwegs · Schritt 2",
+            "selectedSensors": []
+          },
+          {
+            "id": "t2-3",
+            "name": "Unterwegs · Schritt 3",
+            "selectedSensors": []
+          },
+          {
+            "id": "t2-4",
+            "name": "Unterwegs · Schritt 4",
+            "selectedSensors": []
+          },
+          {
+            "id": "t2-5",
+            "name": "Unterwegs · Schritt 5",
+            "selectedSensors": []
+          },
+          {
+            "id": "t2-6",
+            "name": "Unterwegs · Schritt 6",
+            "selectedSensors": []
+          },
+          {
+            "id": "t2-7",
+            "name": "Unterwegs · Schritt 7",
+            "selectedSensors": []
+          },
+          {
+            "id": "t2-8",
+            "name": "Unterwegs · Schritt 8",
+            "selectedSensors": []
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": "any",
+              "onBlossom": true
+            },
+            "actions": [
+              "pickBlossom"
+            ]
+          },
+          {
+            "id": "t2",
+            "from": "S0",
+            "to": "t2-2",
+            "conditions": {
+              "rockFront": true,
+              "onBlossom": false
+            },
+            "actions": [
+              "turnLeft"
+            ]
+          },
+          {
+            "id": "t2-2",
+            "from": "t2-2",
+            "to": "t2-3",
+            "conditions": {},
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t2-3",
+            "from": "t2-3",
+            "to": "t2-4",
+            "conditions": {},
+            "actions": [
+              "turnRight"
+            ]
+          },
+          {
+            "id": "t2-4",
+            "from": "t2-4",
+            "to": "t2-5",
+            "conditions": {},
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t2-5",
+            "from": "t2-5",
+            "to": "t2-6",
+            "conditions": {},
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t2-6",
+            "from": "t2-6",
+            "to": "t2-7",
+            "conditions": {},
+            "actions": [
+              "turnRight"
+            ]
+          },
+          {
+            "id": "t2-7",
+            "from": "t2-7",
+            "to": "t2-8",
+            "conditions": {},
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t2-8",
+            "from": "t2-8",
+            "to": "S0",
+            "conditions": {},
+            "actions": [
+              "turnLeft"
+            ]
+          },
+          {
+            "id": "t3",
+            "from": "S0",
+            "to": "S0",
+            "conditions": {
+              "rockFront": false,
+              "onBlossom": false
+            },
+            "actions": [
+              "move"
+            ]
           }
         ]
       }
