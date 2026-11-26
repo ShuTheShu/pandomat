@@ -234,21 +234,37 @@ describe('simulation controller', () => {
     expect(sim().run?.snapshot.status).toBe('stepLimitExceeded')
   })
 
-  it('PD-006: editing the program or world during a run makes it stale; layout moves do not', () => {
+  it('#17 editing the program or world resets the debugger; layout moves do not', () => {
     const sb = walkerSandbox()
     const sim = () => sb.simulation.getState()
     sim().stepForward()
     sb.program.getState().moveNode('s1', { x: 5, y: 5 })
-    expect(sim().run?.stale).toBe(false)
+    expect(sim().run?.snapshot.step).toBe(1)
+    // Also while running: the clock stops with the run.
+    sim().play()
     sb.program.getState().setAction('t2', 'turnLeft')
-    expect(sim().run?.stale).toBe(true)
-    sim().reset()
+    expect(sim().run).toBeUndefined()
+    expect(sim().animation).toBeUndefined()
+    expect(sim().discarded).toBe(true)
     sim().stepForward()
     sb.world.getState().selectTool('blossom')
     sb.world.getState().applyTool({ x: 3, y: 0 })
-    expect(sim().run?.stale).toBe(true)
-    sim().markStale()
-    expect(sim().run?.stale).toBe(true)
+    expect(sim().run).toBeUndefined()
+    // Undo is a change as well; without a run nothing happens. A new run clears the notice.
+    sb.program.getState().undo()
+    expect(sim().run).toBeUndefined()
+    sim().stepForward()
+    expect(sim().discarded).toBe(false)
+  })
+
+  it('#17 discarding a run keeps the practice copy of direct control', () => {
+    const sb = walkerSandbox()
+    const sim = () => sb.simulation.getState()
+    sim().directAction('turnLeft')
+    expect(sim().practice).toBeDefined()
+    sb.program.getState().setAction('t2', 'turnLeft')
+    expect(sim().practice).toBeDefined()
+    expect(sim().practiceActions).toBe(1)
   })
 
   it('stepFrames returns one world per action and nothing without a last step', () => {

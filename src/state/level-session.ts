@@ -543,7 +543,7 @@ export function createLevelSession(
   program.subscribe((state, previous) => {
     if (currentAutomaton(state) !== currentAutomaton(previous)) {
       started()
-      simulation.getState().markStale()
+      simulation.getState().discardRun()
     }
     if (currentProgram(state) !== currentProgram(previous))
       options.onProgramChange?.(currentProgram(state), level())
@@ -555,12 +555,12 @@ export function createLevelSession(
 
   /**
    * A run that ends (normally, with an error or at the step limit) is a test of its world: the
-   * simulation is deterministic, so the result equals the headless check. Manual stops and stale
-   * runs (program or level changed meanwhile) are not results.
+   * simulation is deterministic, so the result equals the headless check. Manual stops are not
+   * results; a program or level change discards the run (ADR-103).
    */
   function recordFinishedRun(state: SimulationStore, previous: SimulationStore): void {
     const run = state.run
-    if (run === undefined || run.stale) return
+    if (run === undefined) return
     const status = run.snapshot.status
     if (!isTerminal(status) || status === 'stoppedByUser') return
     // Only a new snapshot counts (speed changes or animation frames do not end a run again).
@@ -601,7 +601,7 @@ export function createLevelSession(
   // A changed custom level (new revision or edited test worlds) invalidates a running simulation.
   library.subscribe((state, previous) => {
     if (findLevel(state, levelId)?.level !== findLevel(previous, levelId)?.level)
-      simulation.getState().markStale()
+      simulation.getState().discardRun()
   })
   return { levelId, program, simulation, session, ...(secondProgram === undefined ? {} : { secondProgram }) }
 }

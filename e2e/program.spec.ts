@@ -186,15 +186,21 @@ test('#23 the page and the graph stay light on a device in dark mode', async ({ 
   })
 })
 
-test('editing the program during a run makes the run stale; undo restores the rule', async ({ page }) => {
+test('#17 editing the program during a run resets the debugger; undo restores the rule', async ({ page }) => {
   await buildWalker(page)
   await goTo(page, 'Debugger')
+  const debuggerPanel = page.getByRole('region', { name: 'Simulation und Debugger' })
   await page.getByRole('button', { name: 'Einzelschritt' }).click()
+  await expect(debuggerPanel.getByText('Angehalten')).toBeVisible()
   await goTo(page, 'Tabelle')
   await page.getByRole('button', { name: 'Regel 2 löschen' }).click()
   await goTo(page, 'Debugger')
-  await expect(page.getByText('Veraltet: Programm oder Welt wurden geändert')).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Fortsetzen' })).toBeDisabled()
+  await expect(debuggerPanel.getByText('Noch nicht gestartet')).toBeVisible()
+  await expect(
+    debuggerPanel.getByRole('status').filter({ hasText: 'Programm oder Garten geändert' }),
+  ).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Zurücksetzen' })).toBeDisabled()
+  await expect(page.getByRole('button', { name: 'Einzelschritt' })).toBeEnabled()
   await goTo(page, 'Tabelle')
   await page.getByRole('button', { name: 'Rückgängig' }).last().click()
   await expect(page.locator('tr[data-rule-id="t2"]')).toBeVisible()

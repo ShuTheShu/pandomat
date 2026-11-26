@@ -65,7 +65,7 @@ World, program and debugger are separate main views; **transition table first**.
 - The sandbox step limit (default 10 000) can be set before the start.
 - A history slider jumps to every recorded step (`jumpTo`). Back on the last step of a finished run, the debugger shows how the run ended (normal end, error or step limit, with the message) and offers no further step (`Run.end`, `diagnostics-and-run-status.md` §7).
 - **Speeds:** „langsam / normal / schnell / sehr schnell“ (slow / normal / fast / very fast) = 1000 / 500 / 200 / 60 ms per step; „maximal“ (maximum) = up to 500 steps per 16 ms without animation. An animation lasts 80 % of the step interval and is omitted with `prefers-reduced-motion`. A step with several actions is animated action by action within its step interval (ADR-091).
-- **Stale run (ADR-043):** if the run is stale, the test bar below the world shows „… testen“ (test …) again instead of „Fortsetzen“ (Resume) / „Stopp“ (Stop); a new test starts with the current program. The debugger keeps showing its notice „Veraltet …“ (Stale …). Rejected: letting „Fortsetzen“ restart stale runs, because it would then do something other than it says.
+- **Program changed during a run (ADR-103):** the debugger resets by itself; the world shows the start again, the test bar below the world shows „… testen“ (test …), and the debugger says „Programm oder Garten geändert: Der Debugger fängt wieder von vorn an.“ until the next run. Moving states in the graph is no change. This replaces the former „Veraltet“ (stale) run of ADR-043.
 - **Debugger dock:** ADR-080.
 
 ## Learn mode

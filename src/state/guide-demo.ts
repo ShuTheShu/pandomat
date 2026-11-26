@@ -72,7 +72,7 @@ export function demoTick(level: Level, guide: LevelGuide, demo: LevelSession, sp
   const automaton = currentAutomaton(program.getState())
   const sim = simulation.getState()
   const running = sim.run?.snapshot.status === 'running'
-  const ran = sim.run !== undefined && !sim.run.stale && sim.run.history.length > 0
+  const ran = sim.run !== undefined && sim.run.history.length > 0
   const state = session.getState()
   const result = currentWorldResult(state.worldResults, state.selectedTestCaseId, automaton, level)
   const index = currentGuideStep(

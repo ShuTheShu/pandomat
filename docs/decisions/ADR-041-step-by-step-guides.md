@@ -28,7 +28,7 @@ Feedback of the project owner (2026-11-26): the first tasks with states are stil
 | World failed, no run or paused | „Klicke auf ‚Einzelschritt‘ … in der Tabelle ist die Regel markiert …“ (Click „Einzelschritt“ (Single step) … the rule is marked in the table …) | „Einzelschritt“ |
 | All steps done, level not solved | „Klicke jetzt auf ‚Alle Welten testen‘“ (Now click „Alle Welten testen“ (Test all worlds)) | „Alle Welten testen“ |
 
-  - The situation follows from the run of the current program (`GuideRunInfo.phase`), the result of the selected world and the progress. A stale run counts as "no run".
+  - The situation follows from the run of the current program (`GuideRunInfo.phase`), the result of the selected world and the progress. A stale run counts as "no run" (since ADR-103 a program change discards the run, so there is none).
   - Acceptor levels get their own texts for "debug" and „Alle Wörter testen“ (Test all words).
   - On phones „Zum Debugger“ or „Zur Aufgabe“ leads to the control, as for building steps.
   - New `data-guide` targets: `world`, `resume`, `debug`, `testAll`. The debugger now sets `step` explicitly (`guide` property instead of deriving it from the CSS class).

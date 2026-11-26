@@ -136,7 +136,7 @@ Transitions:
 - any status with step > 0 → `paused` at the previous snapshot (step backward, also from terminal statuses). The future path is discarded only when a new step is executed afterward (`game-semantics.md` §7).
 - **End snapshot.** A run that ended with `haltedNormally`, `error` or `stepLimitExceeded` remembers that snapshot (`Run.end`). Jumping in the history back to its step restores it with its status, diagnostic and verdict, so single step and start stay unavailable there; there is no step from `STOP` and no step `maxSteps + 1`. A new step from an earlier snapshot discards the end snapshot. After an `error` the failed step is not recorded; the end snapshot sits on the last successful step.
 
-„Veraltet“ (stale, PD-006) is an additional property of a run, not a status of its own: a stale run only allows viewing the history and resetting.
+**Program or garden changed.** A change of the program (not of its graph layout), of the world or flower bed, or of the custom level discards the run: the debugger starts over at `ready` with the current program, and shows „Programm oder Garten geändert: Der Debugger fängt wieder von vorn an.“ (Program or garden changed: the debugger starts over.) until the next run or reset (tester feedback #17, ADR-103). Until 2026-11-26 such a run was kept as „Veraltet“ (stale, PD-006), viewable but not continuable; that property no longer exists.
 
 ## 8. Result of a test world
 

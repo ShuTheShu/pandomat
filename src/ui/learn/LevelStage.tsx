@@ -218,8 +218,6 @@ export function LevelStage({ level, session, program, simulation, onDebug }: Pro
   const testErrors = useLevelSession(session, (s) => s.testErrors)
   const automaton = useProgramEditor(program, currentAutomaton)
   const status = useSimulation(simulation, (s) => s.run?.snapshot.status)
-  // A run of an older program cannot go on (it is paused and stale): offer a new test instead.
-  const stale = useSimulation(simulation, (s) => s.run?.stale === true)
   const runStep = useSimulation(simulation, (s) => s.run?.snapshot.step)
   const speed = useSimulation(simulation, (s) => s.speed)
   const practicing = useSimulation(simulation, (s) => s.practice !== undefined)
@@ -251,8 +249,8 @@ export function LevelStage({ level, session, program, simulation, onDebug }: Pro
         }
   const playable =
     type === 'predict' && unlocked && level.task?.type === 'predict' && level.task.program !== undefined
-  const running = status === 'running' && !stale
-  const paused = status === 'paused' && !stale
+  const running = status === 'running'
+  const paused = status === 'paused'
   // Show the result once the run of this world has ended (after the last step's animation).
   const ended = status !== undefined && !running && !paused && status !== 'ready'
   // Direct control: the result belongs to the world as it was when "Fertig" was pressed.

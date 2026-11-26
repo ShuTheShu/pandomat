@@ -134,6 +134,7 @@ export function DebuggerPanel({
   const run = useSimulation(simulation, (s) => s.run)
   const maxSteps = useSimulation(simulation, (s) => s.maxSteps)
   const startErrors = useSimulation(simulation, (s) => s.startErrors)
+  const discarded = useSimulation(simulation, (s) => s.discarded)
   const automaton: Automaton = useProgramEditor(program, currentAutomaton)
   const limitId = useId()
   const historyId = useId()
@@ -143,7 +144,6 @@ export function DebuggerPanel({
   const status = snapshot?.status
   const running = status === 'running'
   const finished = status !== undefined && isTerminal(status)
-  const stale = run?.stale === true
   const runAutomaton = run?.config.automaton ?? automaton
   const last = snapshot?.lastStep
   const moreHelp = useAcceptorHelp((s) => s.moreHelp)
@@ -173,8 +173,8 @@ export function DebuggerPanel({
               icon="play"
               label={status === 'paused' ? 'simulation.resume' : 'simulation.play'}
               primary
-              {...(status === 'paused' && !stale ? { guide: 'resume' } : {})}
-              disabled={finished || stale}
+              {...(status === 'paused' ? { guide: 'resume' } : {})}
+              disabled={finished}
               onClick={() => {
                 sim().play()
               }}
@@ -185,7 +185,7 @@ export function DebuggerPanel({
             className="step-button"
             guide="step"
             label="simulation.step"
-            disabled={finished || stale}
+            disabled={finished}
             onClick={() => {
               sim().stepForward()
             }}
@@ -236,9 +236,9 @@ export function DebuggerPanel({
         </div>
       </div>
 
-      {stale && (
+      {discarded && (
         <p className="notice" role="status">
-          {t('simulation.stale')}
+          {t('simulation.discarded')}
         </p>
       )}
       {startErrors.length > 0 && run === undefined && (

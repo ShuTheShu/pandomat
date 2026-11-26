@@ -13,7 +13,6 @@ import {
   createRun,
   isTerminal,
   jumpTo,
-  markStale,
   pause,
   start,
   stepBack,
@@ -50,6 +49,8 @@ export interface SimulationState {
   /** Why the last start attempt was refused (validation errors of program or world). */
   readonly startErrors: readonly Diagnostic[]
   readonly animation: StepAnimation | undefined
+  /** The last run was dropped because program or garden changed (ADR-103); until the next run or reset. */
+  readonly discarded: boolean
   /** Direct control (PD-009): practice copy of the world, never the edited world. */
   readonly practice: World | undefined
   /** Worlds before each successful direct action, oldest first ("Schritt zurück", paw trail). */
@@ -83,7 +84,11 @@ export interface SimulationActions {
   jumpTo(step: number): void
   setSpeed(speed: Speed): void
   setMaxSteps(maxSteps: number): void
-  markStale(): void
+  /**
+   * Drops the run, so the debugger starts over with the current program and garden (tester feedback
+   * #17, ADR-103). A practice copy of direct control stays.
+   */
+  discardRun(): void
   /** Applies one action to the practice copy (created from the source world on first use). */
   directAction(action: ActionId): void
   /** Takes back the last direct action. */
@@ -133,6 +138,7 @@ export function createSimulationStore(sources: SimulationSources): StoreApi<Simu
       }
       set({
         run: created.run,
+        discarded: false,
         startErrors: [],
         practice: undefined,
         practiceHistory: [],
@@ -163,6 +169,7 @@ export function createSimulationStore(sources: SimulationSources): StoreApi<Simu
       maxSteps: LIMITS.defaultSandboxMaxSteps,
       startErrors: [],
       animation: undefined,
+      discarded: false,
       practice: undefined,
       practiceHistory: [],
       practiceLog: [],
@@ -194,6 +201,7 @@ export function createSimulationStore(sources: SimulationSources): StoreApi<Simu
           run: undefined,
           startErrors: [],
           animation: undefined,
+          discarded: false,
           practice: undefined,
           practiceHistory: [],
           practiceLog: [],
@@ -248,9 +256,8 @@ export function createSimulationStore(sources: SimulationSources): StoreApi<Simu
           animation: undefined,
         })
       },
-      markStale: () => {
-        const run = get().run
-        if (run !== undefined && !run.stale) set({ run: markStale(run) })
+      discardRun: () => {
+        if (get().run !== undefined) set({ run: undefined, animation: undefined, discarded: true })
       },
       tick: () => {
         let run = get().run

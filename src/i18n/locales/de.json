@@ -577,6 +577,7 @@
       "stepLimitExceeded": "Schrittlimit erreicht – kein normales Ende"
     },
     "statusLabel": "Status",
+    "discarded": "Programm oder Garten geändert: Der Debugger fängt wieder von vorn an.",
     "stepLabel": "Schritt",
     "stepValue": "{step} von höchstens {max}",
     "stateLabel": "Zustand",
@@ -587,7 +588,6 @@
     "sensorsRead": "Gelesene Sensoren",
     "sensorValue": "{sensor}: {value}",
     "actionsExecuted": "Ausgeführte Aktionen",
-    "stale": "Veraltet: Programm oder Welt wurden geändert. Setze die Simulation zurück, um mit dem neuen Stand zu starten.",
     "cannotStart": "Die Simulation kann nicht starten:",
     "banner": "Simulation: Die Welt zeigt den aktuellen Schritt. Zum Bearbeiten der Welt die Simulation zurücksetzen.",
     "worldLabel": "Simulierte Welt mit {width} × {height} Feldern. Pfeiltasten bewegen die Markierung, um Felder anzusehen.",

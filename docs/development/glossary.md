@@ -52,7 +52,7 @@ Binding mapping between the English terms used in the documentation, the German 
 | error | Fehler | `error` | with diagnostic |
 | step limit exceeded | Schrittlimit überschritten | `stepLimitExceeded` | |
 | ready / running / paused | Bereit / Läuft / Pausiert | `ready` / `running` / `paused` | |
-| stale | Veraltet | `stale` | property of a run after a program change |
+| discarded run | Programm oder Garten geändert | `discardRun`, `discarded` | a change of program or garden resets the debugger (ADR-103); replaces the former `stale` run |
 | diagnostic, error, warning | Diagnose, Fehler, Warnung | `diagnostic`, `severity: 'error' \| 'warning'` | |
 | snapshot | Momentaufnahme | `snapshot` | immutable |
 | history (debugger) | Verlauf, Historie (Debugger) | `history` | ≠ undo history |

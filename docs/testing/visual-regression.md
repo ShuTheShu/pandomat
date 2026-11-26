@@ -11,6 +11,6 @@
 9. Offline mode/error status/pause/stop not conveyed only through colors.
 10. Android emulator: device orientation, safe area, panning/zooming, and touch areas.
 
-**Implementation status (M4, ADR-029/030):** cases 1–8 are implemented in `e2e/visual.spec.ts` (render lab `render-lab.html`, built only with `PANDA_RENDER_LAB=1`; baselines in `e2e/visual.spec.ts-snapshots/`); case 3 through frozen animation frames plus size and opacity checks. Case 9 is checked functionally (status, error, and stale notice as text in `e2e/program.spec.ts`); the offline indicator follows with the PWA (M6). Case 10 with Android (M8, postponed). Update baselines only after visual review: `pnpm exec playwright test e2e/visual.spec.ts --update-snapshots`.
+**Implementation status (M4, ADR-029/030):** cases 1–8 are implemented in `e2e/visual.spec.ts` (render lab `render-lab.html`, built only with `PANDA_RENDER_LAB=1`; baselines in `e2e/visual.spec.ts-snapshots/`); case 3 through frozen animation frames plus size and opacity checks. Case 9 is checked functionally (status, error, and the notice after a program change as text in `e2e/program.spec.ts`); the offline indicator follows with the PWA (M6). Case 10 with Android (M8, postponed). Update baselines only after visual review: `pnpm exec playwright test e2e/visual.spec.ts --update-snapshots`.
 
 Create tests with Playwright snapshots; where possible, add semantic metadata checks for size constancy to the images. Reference boards are not pixel-perfect golden screenshots.

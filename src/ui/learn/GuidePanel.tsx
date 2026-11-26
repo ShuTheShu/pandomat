@@ -192,14 +192,10 @@ export function GuidePanel(props: Props) {
   const confirmed = useLevelSession(session, (s) => s.guideConfirmed)
   const selected = useLevelSession(session, (s) => s.selectedTestCaseId)
   const worldResults = useLevelSession(session, (s) => s.worldResults)
-  const ran = useSimulation(
-    simulation,
-    (s) => s.run !== undefined && !s.run.stale && s.run.history.length > 0,
-  )
-  // A stale run belongs to an older program: for the guide there is no run then.
+  const ran = useSimulation(simulation, (s) => s.run !== undefined && s.run.history.length > 0)
   const phase = useSimulation(simulation, (s): GuideRunPhase => {
     const run = s.run
-    if (run === undefined || run.stale) return 'none'
+    if (run === undefined) return 'none'
     const status = run.snapshot.status
     if (status === 'ready' || status === 'running' || status === 'paused') return status
     return isTerminal(status) ? 'ended' : 'none'

@@ -59,7 +59,7 @@ Why it is shaped this way:
 
 ## Run status
 
-A `Run` ([`run.ts`](../../src/simulation/run.ts)) is `{ config, snapshot, history, stale, end? }`.
+A `Run` ([`run.ts`](../../src/simulation/run.ts)) is `{ config, snapshot, history, end? }`.
 `RunConfig` holds the automaton, the initial world, `maxSteps`, the acceptor context and the
 level's program rules (`rules`). `createRun` validates with
 `validateAutomaton(automaton, acceptor, rules)`, refuses automata or worlds with errors and returns
@@ -105,12 +105,14 @@ stateDiagram-v2
 - **Four different endings.** `haltedNormally` (the program reached STOP, or an acceptor gave its
   verdict), `error`, `stepLimitExceeded` and `stoppedByUser` are distinct results. Only
   `haltedNormally` can satisfy the mandatory success criterion; a manual stop never counts.
-- **Stale.** When the program, the world or a custom level changes during a run, the store calls
-  `markStale(run)`. The run is paused and flagged; `start` and `stepForward` refuse a stale run, and
-  only viewing the recorded history and reset remain. "Stale" is a flag, not a status
-  ([`diagnostics-and-run-status.md`](../specification/diagnostics-and-run-status.md) §7). Who marks
-  runs stale: [`sandbox.ts`](../../src/state/sandbox.ts) (program, world or bed changed) and
-  [`level-session.ts`](../../src/state/level-session.ts) (program or level changed).
+- **Changes discard the run.** When the program, the world, the bed or a custom level changes
+  during a run, the store calls `discardRun()`: the run is dropped (the clock stops with it), the
+  debugger starts over with the current program, and `discarded` shows a notice until the next run
+  or reset ([ADR-103](../decisions/ADR-103-editor-and-debugger-after-tester-feedback.md), tester
+  feedback #17; it replaces the former `stale` flag). Who discards:
+  [`sandbox.ts`](../../src/state/sandbox.ts) (program, world or bed changed) and
+  [`level-session.ts`](../../src/state/level-session.ts) (program or level changed). A practice copy
+  of direct control stays.
 - **The clock.** `createSimulationStore` starts a `setInterval` only while the status is `running`
   and calls `tick()`, which calls `stepForward`. Speeds range from 1000 ms to 16 ms per step; the
   fastest speed executes up to 500 steps per tick without animation (`SPEED_INTERVAL`,

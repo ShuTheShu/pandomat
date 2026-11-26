@@ -54,8 +54,6 @@ export interface Run {
   readonly config: RunConfig
   readonly snapshot: Snapshot
   readonly history: History
-  /** Set when the program changed during the run (PD-006): only history viewing and reset remain. */
-  readonly stale: boolean
   /**
    * The snapshot that ended the recorded run (halted, error, step limit). Jumping back to its step
    * restores it, so the debugger never offers another step after the end (no step from STOP, no
@@ -105,7 +103,6 @@ export function createRun(config: RunConfig): CreateRunResult {
       config: frozen,
       snapshot: initialSnapshot(frozen),
       history: createHistory(frozen.initialWorld),
-      stale: false,
     },
   }
 }
@@ -114,13 +111,13 @@ const withStatus = (run: Run, status: RunStatus): Run => ({ ...run, snapshot: { 
 
 /** Sets the new current snapshot after a step; remembers it as the end when it ends the run. */
 function advanced(run: Run, history: History, snapshot: Snapshot): Run {
-  const next = { config: run.config, stale: run.stale, history, snapshot }
+  const next = { config: run.config, history, snapshot }
   return isTerminal(snapshot.status) ? { ...next, end: snapshot } : next
 }
 
 /** ready/paused -> running. The external clock then calls `stepForward` repeatedly. */
 export function start(run: Run): Run {
-  if (run.stale || (run.snapshot.status !== 'ready' && run.snapshot.status !== 'paused')) return run
+  if (run.snapshot.status !== 'ready' && run.snapshot.status !== 'paused') return run
   return withStatus(run, 'running')
 }
 
@@ -138,25 +135,20 @@ export function stop(run: Run): Run {
 export function reset(run: Run): Run {
   return {
     config: run.config,
-    stale: run.stale,
     snapshot: initialSnapshot(run.config),
     history: createHistory(run.config.initialWorld),
   }
 }
 
-export function markStale(run: Run): Run {
-  return run.stale ? run : { ...pause(run), stale: true }
-}
-
 /**
  * Executes one step. From `running` the run stays `running`, otherwise it becomes `paused`, unless
- * the step ends it (`haltedNormally`, `error`, `stepLimitExceeded`). Terminal or stale runs are
+ * the step ends it (`haltedNormally`, `error`, `stepLimitExceeded`). Terminal runs are
  * unchanged. A step after stepping back discards the previous future.
  */
 export function stepForward(run: Run): Run {
   const { snapshot, config } = run
   // Defensive: no step from a terminal snapshot or from STOP (game-semantics §6.1).
-  if (run.stale || isTerminal(snapshot.status) || snapshot.stateId === STOP_STATE_ID) return run
+  if (isTerminal(snapshot.status) || snapshot.stateId === STOP_STATE_ID) return run
   const acceptor = isAcceptor(config.automaton) ? (config.acceptor ?? DEFAULT_ACCEPTOR_CONTEXT) : undefined
   const ended = (base: Snapshot, end: AcceptorEnd): Snapshot =>
     end.status === 'error'

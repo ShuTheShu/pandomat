@@ -12,6 +12,7 @@ import {
   selectedTestCase,
 } from './level-session'
 import { formatRoute, parseHash } from './navigation'
+import { currentAutomaton } from './program-editor'
 import { createOnboardingStore, ONBOARDING_FLAG } from './onboarding'
 import { createProgressStore, newVersionAvailable, statusOf } from './progress'
 
@@ -204,14 +205,31 @@ describe('level session', () => {
     expect(sim().practice).toBeUndefined()
   })
 
-  it('custom level changes make a running simulation stale', () => {
+  it('#17 custom level changes reset the debugger', () => {
     const { library, progress } = setup()
     const id = library.getState().copyAsCustom('L01-vor-dem-felsen')
     const session = createLevelSession(id, library, progress)
     writeWalker(session)
     session.simulation.getState().stepForward()
     library.getState().editCustom(id, (l) => setHints(l, ['neu']))
-    expect(session.simulation.getState().run?.stale).toBe(true)
+    expect(session.simulation.getState().run).toBeUndefined()
+  })
+
+  it('#17 editing the program resets the debugger and records no result of the old run', () => {
+    const { library, progress } = setup()
+    const session = createLevelSession('L01-vor-dem-felsen', library, progress)
+    writeWalker(session)
+    const sim = () => session.simulation.getState()
+    sim().stepForward()
+    expect(sim().run?.snapshot).toMatchObject({ step: 1, status: 'paused' })
+    const rule = currentAutomaton(session.program.getState()).transitions[0]?.id ?? ''
+    session.program.getState().setAction(rule, 'turnLeft')
+    expect(sim().run).toBeUndefined()
+    expect(session.session.getState().worldResults).toEqual({})
+    // The next step starts a new run with the changed program.
+    sim().stepForward()
+    expect(sim().run?.snapshot.step).toBe(1)
+    expect(sim().run?.config.automaton.transitions[0]?.actions).toEqual(['turnLeft'])
   })
 })
 

@@ -31,14 +31,15 @@ export function createSandbox(
   bed?.subscribe((state, previous) => {
     if (state.alphabet !== previous.alphabet || state.stage !== previous.stage)
       program.getState().setAcceptorContext(bedContext(state))
-    if (state !== previous) simulation.getState().markStale()
+    if (state !== previous) simulation.getState().discardRun()
   })
-  // PD-006: changing the program (not just its layout) or the world makes a running simulation stale.
+  // Changing the program (not just its layout) or the world resets the debugger: what it shows always
+  // belongs to the current program (tester feedback #17, ADR-103; formerly a "stale" run, PD-006).
   program.subscribe((state, previous) => {
-    if (currentAutomaton(state) !== currentAutomaton(previous)) simulation.getState().markStale()
+    if (currentAutomaton(state) !== currentAutomaton(previous)) simulation.getState().discardRun()
   })
   world.subscribe((state, previous) => {
-    if (currentWorld(state) !== currentWorld(previous)) simulation.getState().markStale()
+    if (currentWorld(state) !== currentWorld(previous)) simulation.getState().discardRun()
   })
   return bed === undefined ? { world, program, simulation } : { world, program, simulation, bed }
 }

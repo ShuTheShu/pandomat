@@ -8,7 +8,6 @@ import {
   createRun,
   isTerminal,
   jumpTo,
-  markStale,
   pause,
   reset,
   snapshotAt,
@@ -125,17 +124,11 @@ describe('status model (diagnostics §7)', () => {
     expect(run.snapshot.world.panda).toMatchObject({ x: 3, y: 1 })
   })
 
-  it('reset returns to the initial snapshot; stale runs cannot continue', () => {
+  it('reset returns to the initial snapshot', () => {
     let run = stepForward(stepForward(created({ automaton: walker, initialWorld: world, maxSteps: 10 })))
     run = reset(run)
     expect(run.snapshot).toMatchObject({ step: 0, status: 'ready' })
     expect(run.history.length).toBe(0)
-    const stale = markStale(start(stepForward(run)))
-    expect(stale).toMatchObject({ stale: true, snapshot: { status: 'paused' } })
-    expect(markStale(stale)).toBe(stale)
-    expect(stepForward(stale)).toBe(stale)
-    expect(start(stale)).toBe(stale)
-    expect(stepBack(stale).snapshot.step).toBe(0)
   })
 })
 

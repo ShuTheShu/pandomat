@@ -9,7 +9,7 @@
 ## Decision
 - The first start or single step creates the run from the current world and the current program.
 - As long as a run exists, the world area shows the run's snapshot read-only, with a notice. To edit the world, the simulation is reset.
-- Changes to the program (not to the layout) or to the world make an existing run stale (PD-006).
+- Changes to the program (not to the layout) or to the world make an existing run stale (PD-006). *Amended by ADR-103 (2026-11-26): they discard the run; the debugger starts over.*
 
 ## Alternatives
 - Keep the world editable during a simulation: contradicts the snapshots required by `requirements.md` §C.
@@ -22,3 +22,4 @@ Unit tests of the simulation controller; `e2e/program.spec.ts` in all six projec
 
 ## History
 - Split from ADR-030 on 2026-11-26.
+- 2026-11-26: the stale bullet amended by ADR-103 (a change discards the run, tester feedback #17).

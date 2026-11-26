@@ -31,7 +31,7 @@ async function startInWalker(page: Page): Promise<void> {
   await page.getByRole('radio', { name: 'Startzustand' }).nth(1).check()
 }
 
-test('the help follows a running, paused and outdated test up to "Alle Welten testen"', async ({ page }) => {
+test('the help follows a running, paused and reset test up to "Alle Welten testen"', async ({ page }) => {
   await buildSolution(page)
   await startInWalker(page)
   await view(page, 'task')
@@ -41,7 +41,7 @@ test('the help follows a running, paused and outdated test up to "Alle Welten te
   await expect(page.locator('.guide-ring')).toBeVisible()
   await stage(page).getByRole('button', { name: 'Pause' }).click()
   await expect(guide(page)).toContainText('Der Test ist angehalten. Klicke auf „Fortsetzen“')
-  // Changing the program makes the paused run outdated: a new test starts instead of "Fortsetzen".
+  // Changing the program resets the paused run (#17, ADR-103): a new test starts instead of "Fortsetzen".
   await view(page, 'table')
   await page.getByRole('radio', { name: 'Startzustand' }).first().check()
   await view(page, 'task')

@@ -34,6 +34,9 @@ flowchart TD
   end
   workspace --> sandboxWs
   workspace --> session
+  sbProgram -->|"automaton changed: discardRun"| sbSim
+  sbWorld -->|"world changed: discardRun"| sbSim
+  lsProgram -->|"automaton changed: discardRun"| lsSim
   sbProgram -->|"save on change"| projects
   sbWorld -->|"save on change"| projects
   lsProgram -->|"onProgramChange"| projects
@@ -108,7 +111,7 @@ flowchart LR
   table --> access
   graph --> access
   access -->|"readOnly, start, offerSplit"| store
-  controls -->|"setCondition, setActionAt, splitActions, setTarget, ..."| store
+  controls -->|"setCondition, setActionAt, appendAction, splitActions, setTarget, ..."| store
   graph -->|"moveNode, arrange"| store
   store --> commands
   store --> report
@@ -120,11 +123,14 @@ flowchart LR
   [`automaton-commands.ts`](../../src/core/automaton-commands.ts); a rejected command (for example
   removing the last state, or selecting „Auf Blüte“ together with „Blüte?“) is kept as `rejection`
   and shown, without changing the document.
-- **Action sequences.** `ActionSelect` in [`controls.tsx`](../../src/ui/program/controls.tsx) shows
-  one select per action and an empty select that appends the next (`setActionAt(rule, index,
-  action)`). It reads `rules.maxActionsPerRule` from the store: in one-action levels the add select
+- **Action sequences.** `ActionList` in [`controls.tsx`](../../src/ui/program/controls.tsx) shows
+  one select per action, keyed by position (`setActionAt(rule, index, action)`); `ActionExtras`
+  shows „+ weitere Aktion“, whose buttons append one action per tap (`appendAction`), or the split
+  hint. Both read `rules.maxActionsPerRule` from the store: in one-action levels the add button
   disappears once the rule has an action, and a longer rule offers `splitActions`
-  ([ADR-091](../decisions/ADR-091-action-sequences-and-one-action-level-rule.md)). The sensor
+  ([ADR-091](../decisions/ADR-091-action-sequences-and-one-action-level-rule.md),
+  [ADR-103](../decisions/ADR-103-editor-and-debugger-after-tester-feedback.md)). The table puts
+  `ActionExtras` into a row of its own, so the next state stays on the line of the last action. The sensor
   picker locks the chip of the exclusive partner sensor
   ([ADR-092](../decisions/ADR-092-exclusive-blossom-sensors.md)).
 - **Undo/redo** ([`document-history.ts`](../../src/state/document-history.ts),
@@ -162,9 +168,10 @@ flowchart LR
 [`SimulationWorldPane.tsx`](../../src/ui/simulation/SimulationWorldPane.tsx) show a run only through
 `run.snapshot`, `run.history` and `run.config` (the frozen copy of automaton and world made by
 `createRun`). The world pane shows the running snapshot if a run exists, otherwise the practice copy
-of direct control, otherwise the read-only base world. Editing the program while a run exists marks
-the run stale instead of changing it, so what the debugger shows always belongs to the program that
-produced it ([ADR-053](../decisions/ADR-053-world-read-only-during-a-run.md)). The active rule
+of direct control, otherwise the read-only base world. Editing the program while a run exists
+discards the run (`discardRun`), so the debugger starts over and what it shows always belongs to the
+current program ([ADR-053](../decisions/ADR-053-world-read-only-during-a-run.md),
+[ADR-103](../decisions/ADR-103-editor-and-debugger-after-tester-feedback.md)). The active rule
 is highlighted in table and graph from `snapshot.lastStep`. The history slider calls `jumpTo`; on the
 last step of a finished run it gets `run.end` back, so the dock shows the end status and disables
 „Einzelschritt“ and „Start“ ([simulation.md](simulation.md#run-status)).
