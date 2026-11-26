@@ -687,7 +687,7 @@
         }
       ],
       "hints": [
-        "Die Anleitung oben zeigt dir immer den nächsten Klick.",
+        "Die Anleitung zeigt dir am gelben Rahmen immer den nächsten Klick.",
         "Zustand 1 geht vorwärts und dann zu Zustand 2. Zustand 2 geht vorwärts und dann zu „Stopp“."
       ],
       "guide": {
@@ -1464,7 +1464,7 @@
         }
       ],
       "hints": [
-        "Die Anleitung oben zeigt dir immer den nächsten Klick.",
+        "Die Anleitung zeigt dir am gelben Rahmen immer den nächsten Klick.",
         "Zwei Regeln: Kein Felsen vorne heißt vorwärts. Felsen vorne heißt Stopp."
       ],
       "guide": {
@@ -2948,7 +2948,7 @@
         }
       ],
       "hints": [
-        "Die Anleitung oben zeigt dir immer den nächsten Klick.",
+        "Die Anleitung zeigt dir am gelben Rahmen immer den nächsten Klick.",
         "Zustand 1 sucht die Blüte. Nach dem Aufheben geht es in Zustand 2. Zustand 2 sucht den Felsen."
       ],
       "guide": {

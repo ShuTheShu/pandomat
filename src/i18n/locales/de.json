@@ -815,7 +815,7 @@
     "clearQuarantine": "Beiseitegelegte Einträge löschen",
     "confirmClearQuarantine": "Beiseitegelegte Einträge endgültig löschen?",
     "helpHeading": "Hilfe",
-    "helpText": "Panda Garden bringt dir bei, den Panda mit einem Automaten zu programmieren. Im Lernpfad steuerst du ihn zuerst selbst, dann schreibst du Programme aus Zuständen und Regeln. Die Einführung öffnet im ersten Programm-Level die Hilfe „Was muss ich jetzt tun?“ und zeigt dir dort Schritt für Schritt, wo du klicken musst.",
+    "helpText": "Panda Garden bringt dir bei, den Panda mit einem Automaten zu programmieren. Im Lernpfad steuerst du ihn zuerst selbst, dann schreibst du Programme aus Zuständen und Regeln. Vor neuen Leveln erklärt dir eine Einführung, was neu ist. Im Level hilft dir der Knopf „Hilfe“: „Ich komme gar nicht weiter“ zeigt dir Schritt für Schritt, wo du klicken musst.",
     "version": "Version {version}",
     "displayHeading": "Darstellung",
     "reduceMotion": "Bewegung reduzieren",
