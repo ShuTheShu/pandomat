@@ -1,7 +1,7 @@
-# Herkunft und Grenzen der Referenzbilder
+# Origin and limits of the reference images
 
-Diese PNGs stammen aus **Bildgenerierungen im Rahmen der Panda-Garden-Konversation** (November 2026). Sie wurden ausdrücklich als visuelle Konzeption erstellt, nicht von Kara/KaraWeb-Grafiken kopiert. Ein KI-Bild ist **keine eindeutige, technisch validierte Produktionsgrafik**. Lizenz für das eigene Gesamtprojekt und endgültige Sprite-/UI-Assets ist noch nicht bestimmt. Vor externen Releases Provenienz und Rechte individuell dokumentieren.
+These PNGs come from **image generations within the Panda Garden conversation** (November 2026). They were created explicitly as a visual concept, not copied from Kara/KaraWeb graphics. An AI image is **not an unambiguous, technically validated production graphic**. The license for the overall project and the final sprite/UI assets has not been determined yet. Before external releases, document provenance and rights individually.
 
-Das maschinenlesbare `assets-manifest.json` im Repo-Root enthält Quelle, Rolle, SHA-256-Hash, Größe und Bildabmessungen für jede Datei. Die Referenztafeln und der Archive-Ordner enthalten bewusst teilweise Widersprüche (Panda-Südansicht, Größen der Blüten, Bonsai-/Blütenüberlagerung, Blockly). **Normativer Text in `docs/design/visual-guidelines.md` und `docs/specification/game-semantics.md` geht immer vor.**
+The machine-readable `assets-manifest.json` in the repo root contains the source, role, SHA-256 hash, size and image dimensions for every file. The reference sheets and the archive folder deliberately contain some contradictions (panda south view, blossom sizes, bonsai/blossom overlay, Blockly). **The normative text in `docs/design/visual-guidelines.md` and `docs/specification/game-semantics.md` always takes precedence.**
 
-Kein pauschales Recht zur Wiederverwendung fremder Fonts, Markenzeichen oder Bildstile aus den Tafeln wird behauptet. Der spätere Agent entwickelt eigene konsistente Produktionssprites und ergänzt dafür separate Herkunftseinträge.
+No blanket right to reuse third-party fonts, trademarks or image styles from the sheets is claimed. The later agent develops its own consistent production sprites and adds separate provenance entries for them.

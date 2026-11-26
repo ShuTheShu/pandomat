@@ -1,25 +1,25 @@
-# Designreferenzen – Prioritäten
+# Design references – priorities
 
-Dieses Verzeichnis enthält **visuelle Inspirationsbilder**, keine implementierbaren Sprite-Sheets, keine präzisen UI-Spezifikationen und keinen Ersatz für die formale Spiellogik. Die Referenzen wurden in der bisherigen Projektkonversation generiert. Historische Fassungen befinden sich unter `references/archive/` und dürfen weder Funktionalität noch Proportionen vorgeben.
+This directory contains **visual inspiration images**, not implementable sprite sheets, not precise UI specifications and not a substitute for the formal game logic. The references were generated in the earlier project conversation. Historical versions are under `references/archive/` and must dictate neither functionality nor proportions.
 
-## Aktuelle Referenzen (abnehmende Verbindlichkeit)
+## Current references (in decreasing order of authority)
 
-1. `01-current-bonsai-styleguide.png` – aktueller Bonsai im Kübel und Grundatmosphäre.
-2. `02-20x20-board-reference.png` – Lesbarkeit einer 20×20-Welt und Pan/Zoom-Anforderungen.
-3. `03-desktop-mealy-editor-reference.png` – gewünschte **Mealy-Graph+Tabellen+Welt+Debugger**-Komposition.
-4. `04-desktop-tablet-mobile-reference.png` – responsive Ausprägungen (Details sind illustrative Mockups).
-5. `05-objects-and-terrain-reference.png` – Terrain-/Objektstimmung.
-6. `contact-sheet.png` – Miniaturübersicht der fünf aktuellen Tafeln.
+1. `01-current-bonsai-styleguide.png` – current bonsai in a pot and basic atmosphere.
+2. `02-20x20-board-reference.png` – readability of a 20×20 world and pan/zoom requirements.
+3. `03-desktop-mealy-editor-reference.png` – desired composition of **Mealy graph + table + world + debugger**.
+4. `04-desktop-tablet-mobile-reference.png` – responsive variants (details are illustrative mockups).
+5. `05-objects-and-terrain-reference.png` – mood of terrain and objects.
+6. `contact-sheet.png` – thumbnail overview of the five current sheets.
 
-## Was keinesfalls direkt aus Bildern abgeleitet wird
+## What must never be derived directly from images
 
-- Der **Süd-Panda hat Augen** und ist wie die drei anderen Richtungen erkennbar.
-- Eine einzelne Blüte ist in jedem Render-/Animationszustand **gleich groß**. Sie ist deutlich kleiner als der Panda; die Bilder enthalten teilweise fehlerhafte Proportionen.
-- Aufheben/Ablegen sind verschiedene Aktionen mit verständlicher visueller Differenz. Panda steht **logisch** auf dem Blütenfeld, nicht daneben.
-- Eine Blüte kann sich unter Panda oder **Bonsai im Kübel** befinden und wird **nie blockierend**. Sie bleibt im Weltzustand auch beim Bonsai-Schieben erhalten. Darstellung durch Offset/Overlay ohne Größenänderung.
-- Ein Felsen soll in einer Rasterzelle Platz finden.
-- Bilder mit Blockly-Blöcken aus älteren Versionen: nur historische Studien; v1 verwendet Mealy-Automaten.
-- Bilder dürfen nicht den Torus durch eine implizite physische Gartenmauer ersetzen; Randübergang im UI explizit kenntlich machen.
-- Dekorationen außerhalb des Spielfelds beeinflussen niemals die Spielphysik.
+- The **south-facing panda has eyes** and is recognizable like the other three directions.
+- A single blossom has the **same size** in every render/animation state. It is clearly smaller than the panda; the images partly contain wrong proportions.
+- Picking up and putting down are different actions with an understandable visual difference. The panda stands **logically** on the blossom cell, not next to it.
+- A blossom can be under the panda or a **bonsai in a pot** and is **never blocking**. It stays in the world state, also when the bonsai is pushed. It is shown by offset/overlay without changing its size.
+- A rock should fit into one grid cell.
+- Images with Blockly blocks from older versions: historical studies only; v1 uses Mealy automata.
+- Images must not replace the torus with an implied physical garden wall; make the edge crossing explicit in the UI.
+- Decorations outside the board never affect the game physics.
 
-Die **verbindlichen Größen-/Sichtbarkeitsregeln** stehen in `visual-guidelines.md`. Bilder werden **nicht 1:1 per Crop als Assets** verwendet. Produktionsgrafiken müssen als eigene konsistente Sprite-/Vector-Dateien erstellt werden; jede Datei bekommt einen Eintrag im Asset-Manifest.
+The **binding size and visibility rules** are in `visual-guidelines.md`. Images are **not used 1:1 as assets by cropping**. Production graphics must be created as separate, consistent sprite/vector files; each file gets an entry in the asset manifest.

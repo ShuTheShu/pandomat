@@ -1,52 +1,52 @@
-# Verbindlicher visueller Styleguide – Panda Garden v1
+# Binding visual style guide – Panda Garden v1
 
-## Leitstil
+## Main style
 
-Soft Flat Cartoon mit warmen Storybook-Details (ca. 80/20). Heller geharkter Sand, Moos, gedämpftes Grün, Kirschblütenrosa, Keramik-Terrakotta und warme Creme-Flächen; dezente Schatten, klare Konturen, ruhige Flächen. Kein großer 3D-, Isometrie- oder Pixel-Art-Bruch in v1.
+Soft flat cartoon with warm storybook details (about 80/20). Light raked sand, moss, muted green, cherry blossom pink, ceramic terracotta and warm cream surfaces; subtle shadows, clear outlines, calm surfaces. No major break into 3D, isometric or pixel art in v1.
 
-## Größen und Anker pro logischer Zelle
+## Sizes and anchors per logical cell
 
-Bei logischer Zellkantenlänge `T` (z. B. intern 64 px, skalierbar):
+With a logical cell edge length `T` (e.g. 64 px internally, scalable):
 
-| Objekt | Visuell vorgeschlagene Max-Breite | Anchor / Regel |
+| Object | Suggested visual max width | Anchor / rule |
 |---|---:|---|
-| Panda | 0,65–0,78 × T | Im Zellzentrum, Körper vollständig lesbar |
-| **Kirschblüte** | **0,34–0,42 × T** | **Unveränderliche Pixelgröße relativ zu T in jeder Phase** |
-| Felsen | 0,60–0,72 × T | Pro Felsen genau eine Zelle, kein Überlauf |
-| Bonsai im Kübel | 0,72–0,88 × T | Stamm + Keramikkübel, maximal eine Zelle als Kollisionsobjekt |
+| Panda | 0.65–0.78 × T | In the cell center, body fully readable |
+| **Cherry blossom** | **0.34–0.42 × T** | **Unchanging pixel size relative to T in every phase** |
+| Rock | 0.60–0.72 × T | Exactly one cell per rock, no overflow |
+| Bonsai in a pot | 0.72–0.88 × T | Trunk + ceramic pot, at most one cell as a collision object |
 
-Die Skalen sind **normative Designziele**; der Agent darf bei kleinen Displays globalen Zoom ändern, aber nicht die Blüte nur während einer Aktion oder in einem Overlay anders skalieren. Das Blüten-Sprite muss in diesem Maßstab in allen vier relevanten Kontexten identisch sein: allein, unter dem Panda, unter dem Bonsai und bei Aufnahme/Ablage.
+The scales are **normative design targets**; on small displays the agent may change the global zoom, but must not scale the blossom differently only during an action or in an overlay. At this scale the blossom sprite must be identical in all four relevant contexts: alone, under the panda, under the bonsai and when picked up or put down.
 
-## Panda in 4 Blickrichtungen
+## Panda in 4 facing directions
 
-- Norden: Rückenansicht ohne Gesichtsaugen; eindeutige Ausrichtung.
-- Osten: Gesicht rechts, definierte Körperproportionen.
-- Süden: Gesicht und **beide Augen sichtbar**; gegenüber Norden unverwechselbar.
-- Westen: konsistent gespiegelte Ostansicht (ohne stilistische Sprünge).
-- Bei Rotation immer gleich groß; keine Deformation und kein unerwarteter Richtungswechsel.
+- North: back view without facial eyes; unambiguous orientation.
+- East: face to the right, defined body proportions.
+- South: face and **both eyes visible**; unmistakable compared with north.
+- West: consistently mirrored east view (without stylistic jumps).
+- Always the same size when rotating; no deformation and no unexpected change of direction.
 
-## Blüte / Aufnehmen / Ablegen
+## Blossom / picking up / putting down
 
-- Blüte immer **das gleiche Sprite mit derselben logischen Größe**. Keine Schrumpfanimation, keine winzige Kopie auf dem Boden, keine vergrößerte Blüte am Panda.
-- Wenn der Panda auf einer Blüte steht, kann die Blüte als leicht versetztes Vordergrund-Overlay mit unveränderter Größe erscheinen; **fachliche Koordinate bleibt identisch**.
-- Aufnehmen: Blüte bewegt sich in derselben Größe zum Panda und blendet anschließend aus (Sprite entfernt aus Core-Welt). Ablegen: Blüte erscheint am Körper und bewegt sich in derselben Größe an den Zellanker, bleibt im Core-Zustand dort.
-- Bonsai + Blüte: das Blütensprite darf als unskaliertes Overlay am Topfrand sichtbar sein; darunterliegendes Logikobjekt bleibt auf derselben Koordinate. Beim Bonsai-Schieben bleibt die Blüte am Ursprungsfeld.
-- Die Reihenfolge und Sichtbarkeit sind durch visuellen Regressionstest sicherzustellen.
+- A blossom is always **the same sprite with the same logical size**. No shrinking animation, no tiny copy on the ground, no enlarged blossom at the panda.
+- When the panda stands on a blossom, the blossom may appear as a slightly offset foreground overlay with unchanged size; **the domain coordinate stays identical**.
+- Picking up: the blossom moves to the panda at the same size and then fades out (sprite removed from the core world). Putting down: the blossom appears at the body and moves at the same size to the cell anchor, and stays there in the core state.
+- Bonsai + blossom: the blossom sprite may be visible as an unscaled overlay at the rim of the pot; the underlying logical object stays on the same coordinate. When the bonsai is pushed, the blossom stays on its original cell.
+- Order and visibility must be ensured by a visual regression test.
 
-## Welt, Rand und Zoom
+## World, edge and zoom
 
-- Bei 20×20 Feldern muss ein minimales Welt-Gesamtbild möglich sein, aber die **Detailansicht mit Zoom/Pan** dient der Interaktion.
-- Raster im aktiven Editor lesbar, dekorative Texturen niemals wichtiger als Belegungen.
-- Torus-Randübertritt visuell durch Teleport-/Wrap-Hinweis oder fließende Kantenüberblendung erklären; steinerne Randdekoration darf keine feste Mauer suggerieren.
-- Die Außenwelt aus Kirschbäumen, Teichen, Brücken, Laternen ist reine Umgebung; im Raster selbst nur v1-Objekte.
+- At 20×20 cells a minimal overall view of the world must be possible, but the **detail view with zoom/pan** is used for interaction.
+- The grid is readable in the active editor; decorative textures are never more important than occupancy.
+- Explain the torus edge crossing visually with a teleport/wrap hint or a smooth edge cross-fade; stone edge decoration must not suggest a solid wall.
+- The surrounding world of cherry trees, ponds, bridges and lanterns is pure scenery; in the grid itself only v1 objects.
 
 ## UI
 
-- Sofort erkennbare Aktionen, Status- und Fehlertexte auch ohne Farbe.
-- Touch-freundliche Bedienelemente, sichtbare Fokuszustände und Reduzierte-Bewegung-Modus.
-- Desktop: Welt + Mealy-Automat + Tabelle + Debugger. Smartphone: Tabelle vorrangig; Graph separat.
-- Möglichst Vektorgrafik für UI-Icons, selbst gezeichnete Sprites für Spielobjekte. Fremde Fonts nur nach Lizenzdokumentation verwenden.
+- Immediately recognizable actions, status and error texts, also without color.
+- Touch-friendly controls, visible focus states and a reduced-motion mode.
+- Desktop: world + Mealy automaton + table + debugger. Smartphone: table first; graph separate.
+- Vector graphics for UI icons where possible, self-drawn sprites for game objects. Use third-party fonts only after documenting their license.
 
 ## Design QA
 
-Erzeuge Baseline-Screenshots für Panda in 4 Richtungen, alle Objekte, Blüte unter Panda/Bonsai, Aufnehmen/Ablegen ohne Skalierungsänderung, 8×8 und 20×20, Desktop/Tablet/Mobile, Graph mit Selbstkante, Tabelleneditor mit 0 und 5 Sensoren. Vergleiche Änderungen gegen Golden-Baselines und validiere Proportionen möglichst zusätzlich programmatisch über Sprite-Metadaten.
+Create baseline screenshots for the panda in 4 directions, all objects, a blossom under the panda/bonsai, picking up/putting down without a change in scale, 8×8 and 20×20, desktop/tablet/mobile, a graph with a self-loop, and the table editor with 0 and 5 sensors. Compare changes against golden baselines and, where possible, additionally validate proportions programmatically via sprite metadata.
