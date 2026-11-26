@@ -2,7 +2,7 @@
 // and graph), debugger on the selected test world. Direct-control levels (difficulty 0) have no
 // program: the learner steers the panda below the world. Level worlds are read-only here.
 import { useEffect, useState } from 'react'
-import { levelMode } from '../../core/types'
+import { levelMode, taskType } from '../../core/types'
 import { t, type MessageKey } from '../../i18n'
 import {
   demo,
@@ -36,6 +36,8 @@ import { LevelReset } from './LevelReset'
 import { LevelStage } from './LevelStage'
 import { LevelSummary } from './LevelSummary'
 import { PandaSays, TaskCard } from './TaskCard'
+import { StartBanner } from './StartBanner'
+import { distinguishNames } from './DistinguishPane'
 import '../styles/world-editor.css'
 import '../styles/sandbox.css'
 import '../styles/levels.css'
@@ -160,7 +162,7 @@ function LevelWorkspace({
   // While the demo of this level plays, every part of the page shows the demo's own session; the
   // learner's program stays untouched (ADR-045).
   const demoSession = useDemo((s) => (s.levelId === levelId ? s.session : undefined))
-  const { program, simulation, session } = demoSession ?? levelSession(levelId)
+  const { program, simulation, session, secondProgram } = demoSession ?? levelSession(levelId)
   useEffect(
     () => () => {
       if (demo().getState().levelId === levelId) demo().getState().stop()
@@ -170,7 +172,10 @@ function LevelWorkspace({
   const level = useLevelLibrary((s) => findLevel(s, levelId)?.level)
   const selectedId = useLevelSession(session, (s) => s.selectedTestCaseId)
   const customWord = useLevelSession(session, (s) => s.customWord)
-  const automaton = useProgramEditor(program, currentAutomaton)
+  const side = useLevelSession(session, (s) => s.distinguishSide)
+  // Distinguish levels: the debugger follows the acceptor whose run the world shows.
+  const shownProgram = side === 1 && secondProgram !== undefined ? secondProgram : program
+  const automaton = useProgramEditor(shownProgram, currentAutomaton)
   useScrollTopOnViewChange(view, !wide)
   if (level === undefined) return null
   const testCase = selectedTestCase(level, selectedId, customWord)
@@ -184,6 +189,29 @@ function LevelWorkspace({
   const programView = view === 'graph' ? 'graph' : 'table'
   const goTo = (target: LevelView) => {
     navigationStore().getState().navigate({ area: 'level', levelId, view: target })
+  }
+
+  // A distinguish level shows both acceptors, one below the other, each with its name (ADR-099).
+  const programs = (v: 'table' | 'graph') => {
+    if (secondProgram === undefined || taskType(level) !== 'distinguish')
+      return <ProgramPane store={program} simulation={simulation} showHelp={false} view={v} />
+    const names = distinguishNames(level)
+    return (
+      <div className="distinguish-programs">
+        {[program, secondProgram].map((store, i) => (
+          <section
+            key={names[i]}
+            className="distinguish-program"
+            aria-labelledby={`distinguish-program-${String(i)}`}
+          >
+            <h3 id={`distinguish-program-${String(i)}`}>
+              {t('distinguish.programHeading', { name: names[i] ?? '' })}
+            </h3>
+            <ProgramPane store={store} simulation={simulation} showHelp={false} view={v} />
+          </section>
+        ))}
+      </div>
+    )
   }
 
   const header = (
@@ -241,6 +269,7 @@ function LevelWorkspace({
   const stage = (
     <>
       {wide ? <TaskCard level={level} /> : <PandaSays level={level} />}
+      {wide && <StartBanner level={level} session={session} onRestart={onReset} />}
       {direct && wide && stepGuide}
       <LevelStage
         level={level}
@@ -254,6 +283,7 @@ function LevelWorkspace({
         }}
       />
       {!wide && <TaskCard level={level} withStory={false} />}
+      {!wide && <StartBanner level={level} session={session} onRestart={onReset} />}
       {direct && !wide && stepGuide}
       <LevelSummary
         level={level}
@@ -289,12 +319,12 @@ function LevelWorkspace({
               current={programView}
               label="sandbox.programViews"
             />
-            <ProgramPane store={program} simulation={simulation} showHelp={false} view={programView} />
+            {programs(programView)}
           </section>
         </div>
         <DebuggerPanel
           simulation={simulation}
-          program={program}
+          program={shownProgram}
           limitEditable={false}
           showSpeed={false}
           dock
@@ -311,7 +341,7 @@ function LevelWorkspace({
       {(view === 'table' || view === 'graph') && (
         <section className="sandbox-program" aria-labelledby="program-heading">
           <h2 id="program-heading">{t(VIEW_LABELS[view])}</h2>
-          <ProgramPane store={program} simulation={simulation} showHelp={false} view={view} />
+          {programs(view)}
         </section>
       )}
       {view === 'debugger' && (
@@ -327,10 +357,10 @@ function LevelWorkspace({
                   acceptor: { alphabet: spec.alphabet, stateName: (id: string) => stateName(automaton, id) },
                 })}
           />
-          <DebuggerPanel simulation={simulation} program={program} limitEditable={false} dock />
+          <DebuggerPanel simulation={simulation} program={shownProgram} limitEditable={false} dock />
           <section className="debugger-program" aria-labelledby="debugger-program-heading">
             <h2 id="debugger-program-heading">{t('sandbox.programHeading')}</h2>
-            <ProgramPane store={program} simulation={simulation} showHelp={false} view="table" />
+            <ProgramPane store={shownProgram} simulation={simulation} showHelp={false} view="table" />
           </section>
         </div>
       )}

@@ -29,9 +29,11 @@ interface Props {
   readonly level: Level
   readonly session: LevelSessionStoreApi
   readonly program: ProgramEditorStoreApi
+  /** „Was passiert?“ (ADR-098): only the words; their verdicts are what the questions ask for. */
+  readonly quiz?: boolean
 }
 
-export function WordList({ level, session, program }: Props) {
+export function WordList({ level, session, program, quiz = false }: Props) {
   const spec = level.acceptor
   const selected = useLevelSession(session, (s) => s.selectedTestCaseId)
   const worldResults = useLevelSession(session, (s) => s.worldResults)
@@ -44,7 +46,7 @@ export function WordList({ level, session, program }: Props) {
         {spec.words.map((entry, i) => {
           const tc = testCases[i]
           const result = currentWorldResult(worldResults, entry.id, automaton, level)
-          const status = result === undefined ? 'open' : result.outcome === 'pass' ? 'pass' : 'fail'
+          const status = quiz || result === undefined ? 'open' : result.outcome === 'pass' ? 'pass' : 'fail'
           const active = entry.id === selected
           const word = tc === undefined ? entry.word : (readWord(tc.world) ?? entry.word)
           return (
@@ -57,23 +59,29 @@ export function WordList({ level, session, program }: Props) {
                   session.getState().selectTestCase(entry.id)
                 }}
               >
-                <span className="word-entry-icon" aria-hidden="true">
-                  {status === 'pass' ? '✓' : status === 'fail' ? '✗' : '○'}
-                </span>
+                {!quiz && (
+                  <span className="word-entry-icon" aria-hidden="true">
+                    {status === 'pass' ? '✓' : status === 'fail' ? '✗' : '○'}
+                  </span>
+                )}
                 <WordGlyphs word={word} alphabet={spec.alphabet} />
-                <span className={`word-expected is-${entry.expected}`}>
-                  {t('acceptor.words.expected', { verdict: verdictLabel(entry.expected) })}
-                </span>
-                <span className="visually-hidden">
-                  {' – '}
-                  {t(STATUS_TEXT[status])}
-                </span>
+                {!quiz && (
+                  <>
+                    <span className={`word-expected is-${entry.expected}`}>
+                      {t('acceptor.words.expected', { verdict: verdictLabel(entry.expected) })}
+                    </span>
+                    <span className="visually-hidden">
+                      {' – '}
+                      {t(STATUS_TEXT[status])}
+                    </span>
+                  </>
+                )}
               </button>
             </li>
           )
         })}
       </ul>
-      <OwnWord session={session} alphabet={spec.alphabet} active={selected === CUSTOM_WORD_ID} />
+      {!quiz && <OwnWord session={session} alphabet={spec.alphabet} active={selected === CUSTOM_WORD_ID} />}
     </div>
   )
 }

@@ -44,6 +44,10 @@ export type IconName =
   | 'arrowRight'
   | 'pointer'
   | 'word'
+  | 'magnifier'
+  | 'wrench'
+  | 'pencil'
+  | 'scales'
 
 const PATHS: Readonly<Record<IconName, ReactNode>> = {
   erase: <path d="M4 15l8-8 7 7-6 6H8zM9 20h11M7.5 11.5l7 7" />,
@@ -90,6 +94,12 @@ const PATHS: Readonly<Record<IconName, ReactNode>> = {
   arrowRight: <path d="M5 12h14M13 6l6 6-6 6" />,
   pointer: <path d="M9 3v11l2.5-2.5L14 17l2-1-2.5-5H17z" />,
   word: <path d="M3 8h4v8H3zM10 8h4v8h-4zM17 8h4v8h-4z" />,
+  magnifier: <path d="M10.5 4a6.5 6.5 0 110 13 6.5 6.5 0 010-13zM15.5 15.5L21 21" />,
+  wrench: (
+    <path d="M14.5 4a4.5 4.5 0 00-4.2 6.1L4 16.4V20h3.6l6.3-6.3A4.5 4.5 0 0020 9.5l-3 1-2.5-2.5 1-3z" />
+  ),
+  pencil: <path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3" />,
+  scales: <path d="M12 4v16M8 20h8M5 7h14M5 7l-3 6a3 3 0 006 0zM19 7l-3 6a3 3 0 006 0z" />,
 }
 
 export function Icon({ name }: { readonly name: IconName }) {

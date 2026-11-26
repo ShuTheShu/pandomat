@@ -296,6 +296,12 @@ export async function retryLevelAlone(levelId: string): Promise<void> {
   await storageController().flush()
 }
 
+/** „Mit dem Beispielprogramm neu beginnen“ (ADR-097), saved at once like „Level neu beginnen“. */
+export async function restartWithExample(levelId: string): Promise<void> {
+  workspace().restartWithExample(levelId)
+  await storageController().flush()
+}
+
 /** Starts the demo of a level and counts it as strong help of the learner's session (ADR-048). */
 export function watchDemo(levelId: string): void {
   levelSession(levelId).session.getState().noteDemo()

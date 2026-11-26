@@ -1,0 +1,209 @@
+/* Further task types (PD-034): question cards, the comparison of two acceptors and the banner of a
+   level with a start program. Touch targets stay at least 44 × 44 px (PD-010). */
+
+.question-card,
+.distinguish-pane,
+.start-banner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  padding: var(--space-3);
+  border: 2px solid var(--color-moss);
+  border-radius: var(--radius-card);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+.question-card h2,
+.distinguish-pane h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.question-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.question-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.question-step {
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  border: 2px solid var(--color-sand);
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.question-step[aria-current='step'] {
+  border-color: var(--color-moss-dark);
+  background: #eef4e6;
+}
+
+.question-step.is-correct {
+  color: var(--color-moss-dark);
+}
+
+.question-step.is-wrong {
+  color: #9c2f2f;
+}
+
+.question-step:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.question-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.question-text {
+  flex-basis: 100%;
+  margin: 0;
+  padding: 0;
+  font-weight: 700;
+}
+
+.question-options select,
+.question-number {
+  min-height: var(--touch-target);
+  font: inherit;
+}
+
+.question-number {
+  width: 7rem;
+}
+
+.question-cell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+.question-cell-value {
+  min-height: var(--touch-target);
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+}
+
+.question-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.question-actions .muted {
+  flex-basis: 100%;
+}
+
+.question-result:empty {
+  display: none;
+}
+
+.question-result .result-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0 0 var(--space-1);
+}
+
+.question-result .is-pass {
+  color: var(--color-moss-dark);
+}
+
+.question-result .is-fail {
+  color: #9c2f2f;
+}
+
+.distinguish-verdicts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.distinguish-verdicts li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-weight: 700;
+}
+
+.distinguish-programs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.distinguish-program h3 {
+  margin: 0 0 var(--space-1);
+  font-size: 1rem;
+}
+
+.start-banner {
+  border-color: var(--color-sand);
+  border-left: 6px solid var(--color-moss);
+}
+
+.start-banner p {
+  margin: 0;
+}
+
+.start-banner-type {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.start-banner.is-fix {
+  border-left-color: var(--color-terracotta);
+}
+
+.start-banner .level-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.start-banner .confirm-box {
+  flex-basis: 100%;
+}
+
+.station-type {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-left: var(--space-1);
+  color: var(--color-moss-dark);
+}
+
+.station-type .icon {
+  width: 18px;
+  height: 18px;
+}

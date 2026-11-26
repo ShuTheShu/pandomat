@@ -1204,7 +1204,10 @@
       "why": "Warum klappt es nicht?",
       "error": "Erkläre den Fehler",
       "howto": "Wie baue ich ein Programm?",
-      "howtoAcceptor": "Wie baue ich einen Akzeptor?"
+      "howtoAcceptor": "Wie baue ich einen Akzeptor?",
+      "howtoRead": "Wie lese ich ein Programm?",
+      "howtoCompare": "Wie vergleiche ich zwei Automaten?",
+      "whyAnswer": "Warum stimmt meine Antwort nicht?"
     },
     "moreHint": "Noch ein Tipp ({n} von {total})",
     "lastHint": "Das war der letzte Tipp.",
@@ -1219,12 +1222,133 @@
     "error": {
       "program": "Dein Programm hat einen Fehler. Solange er da ist, kann der Panda nicht loslaufen.",
       "run": "Beim letzten Test ist der Panda auf einen Fehler gestoßen:"
-    }
+    },
+    "read": {
+      "intro": "Der Panda fängt im Startzustand an. In jedem Schritt liest er seine Sensoren.",
+      "rule": "Dann sucht er die eine Regel, die gerade passt. Er macht ihre Aktionen und wechselt in den Folgezustand.",
+      "trace": "Geh Regel für Regel durch. Zeichne den Weg mit dem Finger auf der Welt nach.",
+      "end": "Der Lauf endet bei „Stopp“. Er endet auch, wenn eine Aktion nicht geht. Oder er hört nie auf."
+    },
+    "compare": {
+      "intro": "Zwei Automaten sind gleichwertig, wenn sie zu jedem Wort dasselbe sagen.",
+      "try": "Baue kurze Wörter und sieh nach, was beide sagen.",
+      "different": "Sagen sie bei einem Wort Verschiedenes, hast du ein Gegenbeispiel gefunden.",
+      "same": "Findest du keins, überlege: Merken sich beide dasselbe?"
+    },
+    "locks": "Gesperrte Teile tragen ein Schloss. Sie bleiben, wie sie sind. Alles andere darfst du ändern.",
+    "takeover": "Das Programm kommt aus einem früheren Level. Du baust darauf weiter, statt neu anzufangen.",
+    "whyPredict": "Deine Antwort war: {given}. Richtig ist: {expected}.",
+    "whyPredictDebug": "Geh im Debugger Schritt für Schritt durch. Dann siehst du, wo es anders lief.",
+    "whyDistinguishWord": "Bei diesem Wort sagen beide dasselbe. Probiere ein anderes Wort.",
+    "whyDistinguishSame": "Es gibt ein Wort, bei dem die beiden verschieden antworten. Es hat {n} Zeichen."
   },
   "book": {
     "heading": "Lernbuch",
     "intro": "Alle Einführungen zum Nachlesen, geordnet nach den Kapiteln des Lernpfads. Hast du alle Aufgaben zu einer Einführung geschafft, wird sie golden. Knobel-Level zählen nicht mit.",
     "progress": "{done} von {total} Aufgaben geschafft",
     "chapterDone": "Alles geschafft!"
+  },
+  "task": {
+    "type": {
+      "build": "Programm bauen",
+      "predict": "Was passiert?",
+      "fix": "Finde den Fehler",
+      "complete": "Ergänze das Programm",
+      "continue": "Baue weiter",
+      "distinguish": "Gleich oder verschieden?"
+    },
+    "banner": {
+      "fix": "Dieses Programm hat einen Fehler. Finde ihn und repariere ihn!",
+      "complete": "Ein Teil des Programms fehlt noch. Ergänze ihn!",
+      "continuePrevious": "Übernommen aus „{title}“. Baue darauf weiter.",
+      "continueExample": "Dein Programm aus „{title}“ fehlt noch. Du startest mit einem Beispielprogramm.",
+      "editable": "Ändern darfst du: {kinds}.",
+      "maxStates": "Schaffe es mit höchstens {max} Zuständen.",
+      "maxStatesOne": "Schaffe es mit einem einzigen Zustand.",
+      "noSplit": "Teile die Aktionen von Hand auf. Der Knopf dafür fehlt hier mit Absicht.",
+      "predict": "Lies das Programm. Sag vorher, was der Panda tut. Dann prüfst du es.",
+      "distinguish": "Hier sind zwei Automaten. Sagen sie immer dasselbe? Oder findest du ein Wort, bei dem sie verschieden antworten?"
+    },
+    "editKind": {
+      "addStates": "Zustände hinzufügen",
+      "removeStates": "Zustände löschen",
+      "sensors": "Sensoren",
+      "addRules": "Regeln hinzufügen",
+      "removeRules": "Regeln löschen",
+      "conditions": "Bedingungen",
+      "actions": "Aktionen",
+      "targets": "Folgezustände",
+      "accepting": "Ja-Zustände"
+    },
+    "openPrevious": "Zum Level „{title}“",
+    "restartExample": "Mit dem Beispielprogramm neu beginnen",
+    "restartExampleConfirm": "Dein Programm in diesem Level geht dabei verloren. Wirklich mit dem Beispielprogramm neu beginnen?",
+    "restartExampleYes": "Ja, neu beginnen",
+    "cancel": "Abbrechen",
+    "openItemsTitle": "Alle Welten bestanden. Noch offen:",
+    "typeLabel": "Aufgabe: {type}"
+  },
+  "question": {
+    "heading": "Frage {n} von {total}",
+    "list": "Fragen",
+    "kind": {
+      "endCell": "Auf welchem Feld steht der Panda am Ende in „{world}“?",
+      "endFacing": "Wohin schaut der Panda am Ende in „{world}“?",
+      "outcome": "Wie endet der Lauf in „{world}“?",
+      "endState": "In welchem Zustand endet der Lauf in „{world}“?",
+      "stateAfter": "In welchem Zustand ist der Panda nach Schritt {step} in „{world}“?",
+      "steps": "Wie viele Schritte braucht der Panda in „{world}“?",
+      "blossomsLeft": "Wie viele Blüten liegen am Ende in „{world}“?",
+      "failingWorld": "In welchen Testwelten scheitert das Programm?",
+      "verdict": "Was sagt der Automat zum Wort „{word}“?",
+      "belongs": "Gehört das Wort „{word}“ zur Sprache?"
+    },
+    "column": "Spalte",
+    "row": "Zeile",
+    "choose": "– wählen –",
+    "pickHint": "Du kannst auch auf ein Feld der Welt tippen.",
+    "cell": "Feld ({x} | {y})",
+    "number": "Anzahl",
+    "state": "Zustand",
+    "outcome": {
+      "halts": "Er hält an.",
+      "error": "Er bleibt mit einem Fehler stehen.",
+      "neverStops": "Er hört nie auf."
+    },
+    "check": "Prüfen",
+    "checkHint": "Gib zuerst eine Antwort.",
+    "reveal": "Ich weiß es nicht – zeig es mir",
+    "correct": "Richtig!",
+    "incorrect": "Nicht ganz. Richtig ist: {answer}.",
+    "revealed": "Schau dem Panda zu. Dann gib deine Antwort.",
+    "debug": "Im Debugger ansehen",
+    "previous": "Vorige Frage",
+    "next": "Nächste Frage",
+    "status": {
+      "correct": "richtig",
+      "open": "offen",
+      "wrong": "noch nicht richtig"
+    },
+    "summary": "{passed} von {total} Fragen richtig",
+    "summaryHeading": "Deine Antworten"
+  },
+  "distinguish": {
+    "heading": "Zwei Automaten vergleichen",
+    "intro": "Baue ein Wort. Dann siehst du, was beide Automaten dazu sagen.",
+    "word": "Dein Wort: {word}",
+    "says": "{name} sagt: {verdict}",
+    "noVerdict": "{name} gibt keine Antwort",
+    "show": "Lauf von {name} zeigen",
+    "programHeading": "Automat von {name}",
+    "answerWord": "Bei diesem Wort sagen sie Verschiedenes",
+    "answerSame": "Sie sagen immer dasselbe",
+    "correctWord": "Richtig! Bei diesem Wort sagen die beiden Verschiedenes.",
+    "correctSame": "Richtig! Die beiden sagen zu jedem Wort dasselbe. Sie sind gleichwertig.",
+    "wrongWord": "Bei diesem Wort sagen beide dasselbe. Probiere ein anderes Wort.",
+    "wrongNoVerdict": "Einer der beiden gibt bei diesem Wort keine Antwort. Probiere ein anderes Wort.",
+    "wrongSame": "Nicht ganz. Es gibt ein Wort mit {n} Zeichen, bei dem sie verschieden antworten.",
+    "wrongSameEmpty": "Nicht ganz. Schon beim leeren Wort antworten sie verschieden.",
+    "summaryOpen": "Noch keine richtige Antwort.",
+    "summaryDone": "Richtig beantwortet."
   }
 }

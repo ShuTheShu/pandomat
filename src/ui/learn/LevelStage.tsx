@@ -1,7 +1,7 @@
 // The world of the selected test world with compact tabs, its goals, "Diese Welt testen" (animated
 // run with adjustable speed) and a clear result (owner feedback on M5: points 2, 3, 4, 6, 7).
 import { useId, type KeyboardEvent } from 'react'
-import { levelMode, type Automaton, type Level, type TestCase } from '../../core/types'
+import { levelMode, taskType, type Automaton, type Level, type TestCase } from '../../core/types'
 import { t, tPlural } from '../../i18n'
 import {
   useLevelSession,
@@ -25,6 +25,10 @@ import { criterionText } from './criteria'
 import { DirectPlay } from './DirectPlay'
 import { actionsAvailableAt } from '../../state/learn-path'
 import { WordList } from './WordList'
+import { QuestionCard } from './QuestionCard'
+import { DistinguishPane } from './DistinguishPane'
+import { cellAnswer, parseCellAnswer } from '../../simulation/prediction'
+import { questionsOf } from '../../state/level-session'
 
 interface Props {
   readonly level: Level
@@ -226,6 +230,21 @@ export function LevelStage({ level, session, program, simulation, onDebug }: Pro
   const bed = spec === undefined ? undefined : readWord(testCase.world)
   const { result } = useWorldStatus(level, session, program)(testCase)
   const direct = levelMode(level) === 'direct'
+  const type = taskType(level)
+  const build = type === 'build'
+  const questionId = useLevelSession(session, (s) => s.questionId)
+  const answers = useLevelSession(session, (s) => s.answers)
+  const question = questionsOf(level).find((q) => q.id === questionId)
+  // „Auf welchem Feld …?“: a tap on the world of the question picks the answer (ADR-098).
+  const pick =
+    question?.kind === 'endCell' && question.testCaseId === testCase.id
+      ? {
+          cell: parseCellAnswer(answers[question.id] ?? ''),
+          onPick: (cell: { x: number; y: number }) => {
+            session.getState().setAnswer(question.id, cellAnswer(cell))
+          },
+        }
+      : undefined
   const running = status === 'running' && !stale
   const paused = status === 'paused' && !stale
   // Show the result once the run of this world has ended (after the last step's animation).
@@ -241,10 +260,23 @@ export function LevelStage({ level, session, program, simulation, onDebug }: Pro
       <h2 id={`${panelId}-heading`} className="visually-hidden">
         {t('learn.worldsHeading')}
       </h2>
-      {spec === undefined ? (
+      {type === 'predict' && (
+        <QuestionCard
+          level={level}
+          session={session}
+          program={program}
+          onDebug={() => {
+            sim().reset()
+            onDebug()
+          }}
+        />
+      )}
+      {type === 'distinguish' ? (
+        <DistinguishPane level={level} session={session} />
+      ) : spec === undefined ? (
         <WorldTabs level={level} session={session} program={program} panelId={panelId} />
       ) : (
-        <WordList level={level} session={session} program={program} />
+        <WordList level={level} session={session} program={program} quiz={type === 'predict'} />
       )}
       <div
         id={panelId}
@@ -263,6 +295,7 @@ export function LevelStage({ level, session, program, simulation, onDebug }: Pro
               : t('level.worldHeading', { world: testCase.name })
           }
           compact
+          {...(pick === undefined ? {} : { pick })}
           {...(spec === undefined
             ? {}
             : { acceptor: { alphabet: spec.alphabet, stateName: (id: string) => stateName(automaton, id) } })}
@@ -298,7 +331,7 @@ export function LevelStage({ level, session, program, simulation, onDebug }: Pro
               >
                 <Icon name="play" /> {t('simulation.resume')}
               </button>
-            ) : (
+            ) : !build ? null : (
               <button
                 type="button"
                 className="button primary test-button"
@@ -355,7 +388,7 @@ export function LevelStage({ level, session, program, simulation, onDebug }: Pro
             </ul>
           </div>
         )}
-        {showResult && result !== undefined && (
+        {build && showResult && result !== undefined && (
           <ResultBanner
             key={`${testCase.id}-${String(runStep ?? -1)}`}
             testCase={testCase}

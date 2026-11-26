@@ -3,9 +3,11 @@
 import { createStore, type StoreApi } from 'zustand/vanilla'
 import type { Diagnostic } from '../core/diagnostics'
 import { copyLevel, createLevel, levelSemantics, type LevelEdit } from '../core/level-commands'
-import type { Automaton, Level } from '../core/types'
+import { validateLevel } from '../core/level'
+import { taskType, type Automaton, type Level } from '../core/types'
 import { createWorld } from '../core/world-commands'
 import { checkLevel } from '../simulation/level-checker'
+import { undefinedQuestions } from '../simulation/prediction'
 import { BUILTIN_LEVELS } from '../content/levels'
 import { t } from '../i18n'
 import { hasRecord, type ProgressStore } from './progress'
@@ -59,6 +61,11 @@ export type Solvability = 'reference' | 'confirmed' | 'unconfirmed'
 export function solvability(s: LevelLibraryState, levelId: string): Solvability {
   const entry = findLevel(s, levelId)
   if (entry?.builtIn === true) return 'reference'
+  // Predict and distinguish levels are solvable by construction: their answers are computed (PD-034).
+  if (entry !== undefined && taskType(entry.level) !== 'build')
+    return validateLevel(entry.level).errors.length === 0 && undefinedQuestions(entry.level).length === 0
+      ? 'confirmed'
+      : 'unconfirmed'
   // Own keys only: an id must never resolve to an inherited member such as `constructor`.
   const reference = Object.hasOwn(s.references, levelId) ? s.references[levelId] : undefined
   if (entry === undefined || reference === undefined) return 'unconfirmed'

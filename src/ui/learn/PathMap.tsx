@@ -13,6 +13,7 @@ import { findLevel } from '../../state/level-library'
 import { newVersionAvailable, statusOf, type ProgressState, type ProgressStatus } from '../../state/progress'
 import { SPRITE_URLS } from '../../render/sprite-urls'
 import { Icon } from '../icons'
+import { taskTypeIcon, taskTypeLabel } from './StartBanner'
 import {
   connectorPath,
   layoutPath,
@@ -168,6 +169,7 @@ function Station({
 }) {
   const status = statusOf(progress, level.id, level.revision)
   const updated = newVersionAvailable(progress, level.id, level.revision)
+  const typeIcon = taskTypeIcon(level)
   return (
     <li
       className={`station status-${status}${node.optional ? ' is-optional' : ''}${suggested ? ' is-suggested' : ''}`}
@@ -199,9 +201,16 @@ function Station({
           )}
           {node.optional && <span className="station-badge">{t('learn.optionalBadge')}</span>}{' '}
           {level.metadata.title}
+          {/* The kind of task (PD-034): an icon beside the title, its name for screen readers. */}
+          {typeIcon !== undefined && (
+            <span className="station-type" title={taskTypeLabel(level)} aria-hidden="true">
+              <Icon name={typeIcon} />
+            </span>
+          )}
           <span className="visually-hidden">
             {[
               '',
+              ...(typeIcon === undefined ? [] : [taskTypeLabel(level)]),
               t(STATUS_LABELS[status]),
               t('learn.difficulty', { n: level.metadata.difficulty }),
               ...(updated ? [t('learn.newVersionShort')] : []),

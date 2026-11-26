@@ -1,8 +1,8 @@
 // Overview of all test worlds: "Alle Welten testen" is unlocked once the selected world passed,
 // completion is celebrated clearly and leads to the next main level of the path, offering the
 // optional levels that branch off here (owner feedback on M5: 2 and 4; ADR-035).
-import { acceptorContextOf, testCasesOf } from '../../core/level'
-import { levelMode, type Level } from '../../core/types'
+import { acceptorContextOf, levelRequirements, testCasesOf } from '../../core/level'
+import { levelMode, taskType, type Level } from '../../core/types'
 import { openCasesOf } from '../../core/automaton'
 import { t, tPlural } from '../../i18n'
 import {
@@ -19,7 +19,12 @@ import {
 } from '../../state/hooks'
 import { branchesOf, nextMainLevel } from '../../state/learn-path'
 import { findLevel, solvability } from '../../state/level-library'
-import { actionSequenceAutomaton, canTestAll, currentWorldResult } from '../../state/level-session'
+import {
+  actionSequenceAutomaton,
+  canTestAll,
+  currentWorldResult,
+  questionsOf,
+} from '../../state/level-session'
 import { formatRoute } from '../../state/navigation'
 import { statusOf } from '../../state/progress'
 import { currentAutomaton } from '../../state/program-editor'
@@ -47,6 +52,9 @@ const PETALS = Array.from({ length: 18 }, (_, i) => ({
 
 export function LevelSummary({ level, builtIn, session, program, simulation, onRetry }: Props) {
   const automaton = useProgramEditor(program, currentAutomaton)
+  const start = useProgramEditor(program, (s) => s.start?.automaton)
+  const checked = useLevelSession(session, (s) => s.checked)
+  const distinguished = useLevelSession(session, (s) => s.distinguishResult?.result.correct === true)
   const worldResults = useLevelSession(session, (s) => s.worldResults)
   const unlocked = useLevelSession(session, (s) => canTestAll(s, automaton, level))
   const completed = useProgress((s) => statusOf(s, level.id, level.revision) === 'completed')
@@ -58,9 +66,22 @@ export function LevelSummary({ level, builtIn, session, program, simulation, onR
     tc,
     result: currentWorldResult(worldResults, tc.id, automaton, level),
   }))
+  const type = taskType(level)
+  const build = type === 'build'
+  const questions = questionsOf(level)
   const required = results.filter((r) => r.tc.required)
-  const passedRequired = required.filter((r) => r.result?.outcome === 'pass').length
-  const allPassed = passedRequired === required.length
+  // Predict levels count right answers, distinguish levels the one answer (PD-034).
+  const total = type === 'predict' ? questions.length : type === 'distinguish' ? 1 : required.length
+  const passedRequired =
+    type === 'predict'
+      ? questions.filter((q) => checked[q.id]?.correct === true).length
+      : type === 'distinguish'
+        ? distinguished
+          ? 1
+          : 0
+        : required.filter((r) => r.result?.outcome === 'pass').length
+  const allPassed = passedRequired === total
+  const openItems = build ? levelRequirements(level, automaton, start) : []
   const direct = levelMode(level) === 'direct'
   const steered = useSimulation(simulation, (s) => s.practiceLog)
   const nextId = builtIn ? nextMainLevel(level.id) : undefined
@@ -73,14 +94,24 @@ export function LevelSummary({ level, builtIn, session, program, simulation, onR
   return (
     <section className="level-summary" aria-labelledby="summary-heading">
       <h2 id="summary-heading">
-        {context === undefined ? t('learn.summaryHeading') : t('acceptor.summary.heading')}
+        {!build
+          ? t('question.summaryHeading')
+          : context === undefined
+            ? t('learn.summaryHeading')
+            : t('acceptor.summary.heading')}
       </h2>
       <p>
-        {context === undefined
-          ? t('learn.passedCount', { passed: passedRequired, total: required.length })
-          : t('acceptor.summary.passedCount', { passed: passedRequired, total: required.length })}
+        {type === 'predict'
+          ? t('question.summary', { passed: passedRequired, total })
+          : type === 'distinguish'
+            ? distinguished
+              ? t('distinguish.summaryDone')
+              : t('distinguish.summaryOpen')
+            : context === undefined
+              ? t('learn.passedCount', { passed: passedRequired, total })
+              : t('acceptor.summary.passedCount', { passed: passedRequired, total })}
       </p>
-      {!direct && (
+      {!direct && build && (
         <div className="test-all-row">
           <button
             type="button"
@@ -103,7 +134,19 @@ export function LevelSummary({ level, builtIn, session, program, simulation, onR
           )}
         </div>
       )}
-      {allPassed && openCases.length > 0 && (
+      {build && allPassed && openItems.length > 0 && (
+        <div className="notice open-cases" role="status">
+          <p>
+            <strong>{t('task.openItemsTitle')}</strong>
+          </p>
+          <ul>
+            {openItems.map((d, i) => (
+              <li key={`${d.code}-${String(i)}`}>{describeDiagnostic(automaton, d).detail}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {build && allPassed && openCases.length > 0 && (
         <div className="notice open-cases" role="status">
           <p>
             <strong>{t('acceptor.openCases.title')}</strong>
@@ -151,7 +194,7 @@ export function LevelSummary({ level, builtIn, session, program, simulation, onR
               <a className="button" href={formatRoute({ area: 'learn' })}>
                 {t('learn.backToList')}
               </a>
-              {!builtIn && (
+              {!builtIn && build && (
                 <button
                   type="button"
                   className="tool-button"

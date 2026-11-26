@@ -5,7 +5,7 @@
 import { useEffect } from 'react'
 import { helpTopics, situational, stuckHelp, type HelpTopic } from '../../core/help'
 import { testCasesOf } from '../../core/level'
-import { levelMode, type Level } from '../../core/types'
+import { levelMode, taskType, type Level } from '../../core/types'
 import { t, type MessageKey } from '../../i18n'
 import {
   navigationStore,
@@ -18,7 +18,8 @@ import {
   type SimulationStoreApi,
 } from '../../state/hooks'
 import { taskRetell } from '../../state/learn-path'
-import { currentWorldResult, type TestCaseResult } from '../../state/level-session'
+import { currentWorldResult, questionsOf, type TestCaseResult } from '../../state/level-session'
+import { answerText } from './QuestionCard'
 import { currentAutomaton, programReport } from '../../state/program-editor'
 import { statusOf } from '../../state/progress'
 import { Icon } from '../icons'
@@ -55,8 +56,16 @@ const TOPIC_LABELS = {
   howto: 'levelHelp.topic.howto',
 } as const satisfies Record<HelpTopic, MessageKey>
 
-const topicLabel = (topic: HelpTopic, level: Level): string =>
-  t(topic === 'howto' && level.acceptor !== undefined ? 'levelHelp.topic.howtoAcceptor' : TOPIC_LABELS[topic])
+function topicLabel(topic: HelpTopic, level: Level): string {
+  const type = taskType(level)
+  // Predict and distinguish levels: reading and comparing instead of building (concept §6.3).
+  if (topic === 'howto' && type === 'predict') return t('levelHelp.topic.howtoRead')
+  if (topic === 'howto' && type === 'distinguish') return t('levelHelp.topic.howtoCompare')
+  if (topic === 'why' && type !== 'build') return t('levelHelp.topic.whyAnswer')
+  return t(
+    topic === 'howto' && level.acceptor !== undefined ? 'levelHelp.topic.howtoAcceptor' : TOPIC_LABELS[topic],
+  )
+}
 
 /** The current situation of the level for the help: failed test and errors of the current program. */
 function useSituation(level: Level, session: LevelSessionStoreApi, program: ProgramEditorStoreApi) {
@@ -64,11 +73,17 @@ function useSituation(level: Level, session: LevelSessionStoreApi, program: Prog
   const report = useProgramEditor(program, programReport)
   const selected = useLevelSession(session, (s) => s.selectedTestCaseId)
   const worldResults = useLevelSession(session, (s) => s.worldResults)
-  const result = currentWorldResult(worldResults, selected, automaton, level)
+  const wrongAnswer = useLevelSession(session, (s) => {
+    const checked = s.questionId === undefined ? undefined : s.checked[s.questionId]
+    return (checked !== undefined && !checked.correct) || s.distinguishResult?.result.correct === false
+  })
+  const build = taskType(level) === 'build'
+  const result = build ? currentWorldResult(worldResults, selected, automaton, level) : undefined
   const direct = levelMode(level) === 'direct'
-  const programErrors = direct ? [] : report.errors
+  // The learner does not edit a given program: no „Erkläre den Fehler“ there (concept §6.3).
+  const programErrors = direct || !build ? [] : report.errors
   const error = programErrors.length > 0 || result?.outcome === 'error'
-  const failed = result?.outcome === 'fail' || result?.outcome === 'stepLimitExceeded'
+  const failed = build ? result?.outcome === 'fail' || result?.outcome === 'stepLimitExceeded' : wrongAnswer
   const topics = helpTopics({
     hints: level.hints?.length ?? 0,
     guide: level.guide !== undefined,
@@ -275,6 +290,7 @@ function Answer({
         </p>
       )
     case 'why':
+      if (taskType(level) !== 'build') return <WhyAnswer {...props} />
       return situation.result === undefined ? null : (
         <Why {...props} result={situation.result} direct={situation.direct} />
       )
@@ -283,6 +299,7 @@ function Answer({
     case 'howto': {
       // The help that stood below the program (ADR-044), now one of the questions (ADR-048).
       const view = props.view === 'graph' ? 'graph' : 'table'
+      if (taskType(level) !== 'build') return <ReadOrCompare level={level} />
       return (
         <div className="help-howto">
           {level.acceptor === undefined ? (
@@ -290,6 +307,8 @@ function Answer({
           ) : (
             <AcceptorHelpBody view={view} stage={level.acceptor.stage} />
           )}
+          {level.locks !== undefined && <p className="help-text">{t('levelHelp.locks')}</p>}
+          {level.start?.purpose === 'continue' && <p className="help-text">{t('levelHelp.takeover')}</p>}
         </div>
       )
     }
@@ -312,6 +331,72 @@ function DebugPointer({ level, view, wide, text }: Props & { readonly text: stri
       </button>
     )
   return <GuideHighlight targetKey="debug" label={text} anchored={wide} />
+}
+
+/** „Wie lese ich ein Programm?“ / „Wie vergleiche ich zwei Automaten?“ (concept §6.3). */
+function ReadOrCompare({ level }: { readonly level: Level }) {
+  const keys =
+    taskType(level) === 'distinguish'
+      ? ([
+          'levelHelp.compare.intro',
+          'levelHelp.compare.try',
+          'levelHelp.compare.different',
+          'levelHelp.compare.same',
+        ] as const)
+      : ([
+          'levelHelp.read.intro',
+          'levelHelp.read.rule',
+          'levelHelp.read.trace',
+          'levelHelp.read.end',
+        ] as const)
+  return (
+    <div className="help-howto">
+      {keys.map((key) => (
+        <p key={key} className="help-text">
+          {t(key)}
+        </p>
+      ))}
+    </div>
+  )
+}
+
+/** „Warum stimmt meine Antwort nicht?“: the answer given, the right one, and the way to the debugger. */
+function WhyAnswer(props: Props) {
+  const { level, session } = props
+  const automaton = useProgramEditor(props.program, currentAutomaton)
+  const questionId = useLevelSession(session, (s) => s.questionId)
+  const checked = useLevelSession(session, (s) =>
+    s.questionId === undefined ? undefined : s.checked[s.questionId],
+  )
+  const distinguish = useLevelSession(session, (s) => s.distinguishResult)
+  if (distinguish !== undefined && !distinguish.result.correct) {
+    return (
+      <p className="help-text">
+        {distinguish.result.kind === 'same'
+          ? t('levelHelp.whyDistinguishSame', { n: distinguish.result.length })
+          : t('levelHelp.whyDistinguishWord')}
+      </p>
+    )
+  }
+  const q = questionsOf(level).find((x) => x.id === questionId)
+  if (q === undefined || checked === undefined || checked.correct || !checked.expected.ok) return null
+  const debugText = t('levelHelp.whyPredictDebug')
+  return (
+    <>
+      <p className="help-text">
+        {t('levelHelp.whyPredict', {
+          given: answerText(level, automaton, q, checked.answer ?? ''),
+          expected: answerText(level, automaton, q, checked.expected.answer),
+        })}
+      </p>
+      {q.kind !== 'belongs' && q.kind !== 'failingWorld' && (
+        <>
+          <p className="help-text">{debugText}</p>
+          <DebugPointer {...props} text={debugText} />
+        </>
+      )}
+    </>
+  )
 }
 
 function Why(props: Props & { readonly result: TestCaseResult; readonly direct: boolean }) {

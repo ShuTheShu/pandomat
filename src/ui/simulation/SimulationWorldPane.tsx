@@ -26,6 +26,8 @@ interface Props {
     readonly alphabet: readonly WordSymbol[]
     readonly stateName: (id: string) => string
   }
+  /** „Was passiert?“ (ADR-098): a tap, a click or Enter on a cell picks it as the answer. */
+  readonly pick?: { readonly cell: Cell | undefined; readonly onPick: (cell: Cell) => void }
 }
 
 export function SimulationWorldPane({
@@ -35,6 +37,7 @@ export function SimulationWorldPane({
   compact = false,
   foldDetails = compact,
   acceptor,
+  pick,
 }: Props) {
   const snapshot = useSimulation(simulation, (s) => s.run?.snapshot)
   const practice = useSimulation(simulation, (s) => s.practice)
@@ -42,7 +45,8 @@ export function SimulationWorldPane({
   const speed = useSimulation(simulation, (s) => s.speed)
   const trail = useSimulation(simulation, simulationTrail)
   const practiceFailed = useSimulation(simulation, (s) => s.practiceError !== undefined)
-  const [cursor, setCursor] = useState<Cell>({ x: 0, y: 0 })
+  const [ownCursor, setCursor] = useState<Cell>({ x: 0, y: 0 })
+  const cursor = pick?.cell ?? ownCursor
   const world = snapshot?.world ?? practice ?? baseWorld
   if (world === undefined) return null
   const word = acceptor === undefined || baseWorld === undefined ? undefined : readWord(baseWorld)
@@ -95,6 +99,17 @@ export function SimulationWorldPane({
           cursor={{ x: Math.min(cursor.x, world.width - 1), y: Math.min(cursor.y, world.height - 1) }}
           label={t('simulation.worldLabel', { width: world.width, height: world.height })}
           onCursorChange={setCursor}
+          {...(pick === undefined
+            ? {}
+            : {
+                editing: {
+                  panTool: false,
+                  apply: (cell: Cell) => {
+                    setCursor(cell)
+                    pick.onPick(cell)
+                  },
+                },
+              })}
           animation={currentAnimation}
           animationMs={Math.round(SPEED_INTERVAL[speed] * 0.8)}
           celebrate={snapshot?.status === 'haltedNormally' ? `halt-${String(snapshot.step)}` : undefined}
