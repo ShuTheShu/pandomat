@@ -14,9 +14,70 @@ Meilensteine gemäß [`roadmap.md`](roadmap.md) (M0–M7). Der Coding-Agent aktu
 | M6 Speicherung, PWA & Politur | Fertig (26.11.2026) bis auf zwei offene Punkte (siehe Protokoll Phase 6: Screenreader-Durchgang, Dekorationen); ein Firefox-axe-Test nach Entscheidung des Projektinhabers ausgelassen | Protokoll „Phase 6“; Commits `7cfdf28`–`bf1dfd6` und Doku-Commit; ADR-032–034 |
 | M6.5 Inhalte und Spielgefühl | Fertig (26.11.2026); Dekorationen weiter offen (aus M6) | Protokoll „Phase 6.5“; Commits `6df379e`, `7a08910` und Abschluss-Commit; ADR-035 |
 | M7 Release-QA (Web) | Fertig (26.11.2026) als Release-Kandidat `1.0.0-rc.1`; bis 1.0.0 offen: manueller Barrierefreiheitsdurchgang, erster CI-Lauf auf GitHub, Veröffentlichung | Protokoll „Phase 7“; `docs/development/release-report-web.md`; ADR-036 |
+| Rückmeldungen zu rc.1 | Fertig (26.11.2026) für die Web-Version; Konzept Akzeptoren nur als Dokument | Protokoll „Rückmeldungen zu 1.0.0-rc.1“; Branch `feat/owner-feedback-rc1`; PD-011, ADR-037, ADR-038 |
 | M8 Android | Verschoben (Entscheidung des Projektinhabers, 25.11.2026) | – |
 
 ## Protokoll
+
+### 26.11.2026 – Rückmeldungen des Projektinhabers zu 1.0.0-rc.1
+
+**Auftrag (sieben Punkte, „ohne Rückfrage, sinnvolle Entscheidungen treffen“):**
+
+1. Eindeutige Aufgabenstellung, Anlass „Einmal rundherum“; alle Level prüfen.
+2. Nur eine Aktion pro Kante.
+3. Mausrad über Welt und Automat zoomt, statt zu scrollen.
+4. Debugger bedienbar, während Welt und Automat sichtbar sind, ohne Scrollen.
+5. Der „Pfad“ optisch ansprechender.
+6. Konzept (nur Dokument) für „Akzeptieren eines Wortes / einer Sprache“.
+7. Mehr Hilfe: wie und warum Zustände und Regeln hinzufügen.
+
+**Umgesetzt:**
+
+- **Punkt 2 (PD-011, ADR-037):**
+  - Höchstens eine Aktion pro Regel; „keine Aktion“ bleibt erlaubt.
+  - Neuer Fehler `MULTIPLE_ACTIONS`. Das Dateiformat bleibt (bis 20 Einträge), damit alte Dateien importierbar bleiben.
+  - „In Einzelschritte aufteilen“ wandelt alte Regeln in eine Zustandskette um (rückgängig machbar).
+  - Tabelle und Graph-Details haben ein Auswahlfeld statt der sortierbaren Liste.
+  - Neu geschrieben: Referenzautomaten, Golden-Fälle, Direkt-Level-Referenzen, Level-Texte, Tipps und Lexikon.
+- **Punkt 1 (ADR-037):** alle 32 Level mit Text, Welten und Zielen gegengelesen.
+  - L24: Gang zwischen Felsenreihen mit Blüte. Vorher bestand sofortiges Anhalten.
+  - L23: Gangwände ergänzt.
+  - L03: prüft jetzt „vor dem Felsen anhalten“.
+  - L06, L08, L11: klarere Ortsangaben.
+  - Neue Revisionen L03, L23 und L24; Regel für Revisionen festgehalten.
+- **Punkt 3 (ADR-038):** Das Mausrad scrollt. Zoom mit Strg/⌘ + Rad, Pinch oder Lupen; ein kurzer Hinweis erklärt das.
+- **Punkt 4 (ADR-038):**
+  - Der Debugger ist eine Leiste am unteren Rand.
+  - Die Programmspalte haftet oben und folgt beim Einzelschritt der benutzten Regel.
+  - Telefon/Tablet: Debugger-Ansicht mit Welt, Leiste und Tabelle; jede Ansicht beginnt oben.
+  - `scroll-padding-bottom` für WCAG 2.4.11.
+- **Punkt 5 (ADR-038):** Lernpfad als Gartenweg mit Rand, Trittsteinen, grünen gegangenen Abschnitten, Pflanzen und dem Panda an der nächsten Station; weiterhin vollständig aus `learn-path.json` berechnet.
+- **Punkt 6:** `docs/concepts/akzeptoren-und-sprachen.md`. Es empfiehlt einen Akzeptor-Modus mit akzeptierenden Zuständen, Wörtern als „Beet“ und Beispielwörtern als Testwelten, dazu Kapitel 8 mit acht Leveln und offene Fragen. Nicht umgesetzt.
+- **Punkt 7 (ADR-038):** „Hilfe: So baust du ein Programm“ über Tabelle und Graph. Kontexttexte in der Tabelle.
+
+**Tatsächlich ausgeführte Prüfungen:**
+
+| Befehl | Ergebnis |
+|---|---|
+| `pnpm check` | OK – 447 Tests (alle 32 Referenzlösungen mit der echten Engine), Lizenzen OK (622 Pakete) |
+| `python tools/validate_bundle.py` | OK (Teil von `spec:check`) |
+| `pnpm test:coverage` | OK – core 98,4/94,5 %, simulation 98,1/95,3 % |
+| `pnpm build` | OK – 69 Dateien im Vorab-Cache |
+| E2E (alle sechs Projekte inkl. Pixel, frischer Build) | 305 bestanden, 115 übersprungen (Pixel-Baselines nur Chromium Desktop; ohne Mausrad auf Telefonen; bekannter Firefox-axe-Fall), 0 fehlgeschlagen |
+| Neue E2E-Tests (Mausrad, Debugger-Leiste) | 5 Wiederholungen in Chromium, Firefox und WebKit ohne Fehlschlag |
+| Pixelvergleiche | 3 Baselines bewusst erneuert und gesichtet (Lernpfad, Graph, Tabelle), danach 3 × 24 stabil |
+
+**Unterwegs gefunden und behoben:**
+
+- **Telefon, axe:** Nach dem Wechsel aus der (jetzt längeren) Tabellenansicht blieb die Scrollposition erhalten. Die Welt-Reiter lagen dadurch teilweise unter den haftenden Ansichtsreitern. Jetzt beginnt jede Ansicht oben.
+- **Sandbox, Desktop:** Die neue Leiste konnte beim Hineinscrollen die untere Weltreihe verdecken; gefunden durch E2E. Behoben mit `scroll-padding-bottom`.
+- **Hinweis zur Umgebung:** Port 4173 war durch einen älteren `vite preview` belegt, der nicht aus dieser Sitzung stammt. Er wurde nicht beendet; die E2E-Läufe liefen mit einer temporären, nicht eingecheckten Konfiguration auf Port 4174.
+
+**Offen:**
+
+- Weiter offen aus M7: manueller Barrierefreiheitsdurchgang (jetzt einschließlich Debugger-Leiste und Hilfe), erster CI-Lauf auf GitHub, Veröffentlichung.
+- Entscheidung über das Akzeptor-Konzept (offene Fragen F1–F9 im Dokument).
+
 
 ### 26.11.2026 – Phase 7: Release-QA der Web-Version (M7)
 
