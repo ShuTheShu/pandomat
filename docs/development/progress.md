@@ -12,10 +12,74 @@ Meilensteine gemäß [`roadmap.md`](roadmap.md) (M0–M7). Der Coding-Agent aktu
 | M4 Programmeditor & Debugger | Fertig (25.11.2026) für die Sandbox; Lernmodus/Leveleditor nutzen dieselben Bereiche in M5 (ADR-030) | Protokoll „Phase 4“; Commits `f61efba`–`1343b02` |
 | M5 Aufgaben & Leveleditor | Fertig (25.11.2026) ohne dauerhafte Speicherung: Fortschritt und eigene Level leben bis M6 im Speicher, Export/Import (EDIT-05, PROG-05/06/08) folgt in M6 (ADR-031) | Protokoll „Phase 5“; Commits `cc0cb94`–`42c431f` |
 | M6 Speicherung, PWA & Politur | Fertig (26.11.2026) bis auf zwei offene Punkte (siehe Protokoll Phase 6: Screenreader-Durchgang, Dekorationen); ein Firefox-axe-Test nach Entscheidung des Projektinhabers ausgelassen | Protokoll „Phase 6“; Commits `7cfdf28`–`bf1dfd6` und Doku-Commit; ADR-032–034 |
+| M6.5 Inhalte und Spielgefühl | Fertig (26.11.2026); Dekorationen weiter offen (aus M6) | Protokoll „Phase 6.5“; Commits `6df379e`, `7a08910` und Abschluss-Commit; ADR-035 |
 | M7 Release-QA (Web) | Offen | – |
 | M8 Android | Verschoben (Entscheidung des Projektinhabers, 25.11.2026) | – |
 
 ## Protokoll
+
+### 26.11.2026 – Phase 6.5: Inhalte und Spielgefühl (M6.5)
+
+**Auftrag des Projektinhabers:**
+
+- Eigener Meilenstein.
+- Keine Belohnungen, noch keine Geräusche.
+- Kinder sollen den Lernpfad allein schaffen; deshalb mehr Tipps.
+- Lernpfad als Pfad, erweiterbar ohne Grafikarbeit, mit abzweigenden schwereren Leveln.
+- 25 oder mehr Level, darunter Schwierigkeit 0 nur mit Direktsteuerung.
+- Fachwörter beibehalten und erklären.
+- Details entscheidet der Agent (ADR-035).
+
+**Umgesetzt:**
+
+- **Lernpfad als Gartenkarte:**
+  - Berechnet aus `src/content/learn-path.json`, ohne gezeichnete Grafiken.
+  - 7 Kapitel; Hauptweg im Zickzack, Knobel-Level als gestrichelte Abzweigung.
+  - Empfohlene nächste Station; alle Level bleiben offen.
+- **32 eingebaute Level** (vorher 9):
+  - 5 Direkt-Level (Schwierigkeit 0) und 27 Programm-Level (1–5), davon 5 Knobel-Level.
+  - Neue Techniken: Aktionsfolgen, Umwege, Merkzeichen, Zählen, gerade/ungerade, Rechte-Hand-Regel, Beet in Schlangenlinien.
+  - Jedes Level hat einen Panda-Satz und 2–3 gestufte Tipps.
+  - Die neun bisherigen Level behalten ID, Welten und Revision.
+- **Direkt-Level:**
+  - Steuern mit großen Knöpfen, „Schritt zurück“, Aktionslimit.
+  - „Fertig – Panda hält an“ prüft die Ziele.
+  - Ohne Programmeditor und Debugger.
+  - Im Leveleditor als Lösungsweg wählbar; die gesteuerte Folge wird als Referenz übernommen.
+- **Format:**
+  - `difficulty` 0–5, optionales `mode` (`program`/`direct`) und `metadata.story`.
+  - Schemaversion 1, weil alle Felder optional und rückwärtskompatibel sind.
+- **Einführung:** jetzt im ersten Programm-Level (erste Regel, Ausführen). Programm-Level im Lernmodus zeigen keine Direktsteuerung mehr; die Sandbox behält sie.
+- **Lexikon:** 20 Begriffe, kindgerecht erklärt, als aufklappbare Zeile „Neu: …“ im Level und vollständig in der Hilfe.
+- **Rückmeldungen:**
+  - „Autsch!“ mit konkreter Ursache, „Puh, das dauert zu lange!“ am Schrittlimit, „Fast!“ bei verfehlten Zielen.
+  - Reaktionen über dem Panda: Stern bei Fehler, „Zz“ am Limit.
+  - Pfotenspur des aktuellen Laufs; Blütenkonfetti beim Abschluss, entfällt bei reduzierter Bewegung.
+- **Kleine Bildschirme:** Panda-Satz, dann Welt, dann Aufgabe. So bleibt die Welt trotz längerer Texte im ersten Bild. Kompakter Levelkopf.
+- **Tablets:** größere Anfasser im Zustandsdiagramm mit 44-px-Trefferfläche bei Fingerbedienung.
+- **Startseite und Hilfe:** Texte für Kinder neu, veraltete Statuskarte ersetzt.
+
+**Tatsächlich ausgeführte Prüfungen:**
+
+| Befehl | Ergebnis |
+|---|---|
+| `pnpm check` | OK – 434 Tests, darunter die echte Engine mit allen 32 Referenzlösungen, Lernpfad-Struktur, Lesbarkeit und die Ortsangaben aller Aufgabentexte gegen alle Testwelten |
+| `pnpm test:e2e` (frischer Build) | 280 bestanden, 109 übersprungen (Pixel-Baselines nur Chromium Desktop; ein Firefox-axe-Test nach Entscheidung des Projektinhabers), 0 fehlgeschlagen; 1 „flaky“ (Firefox-axe auf der Startseite, bekannte Werkzeuggrenze, bestand in der Wiederholung) |
+| Visuelle Regression | 2 neue Baselines (erstes Kapitel der Karte, Pfotenspur mit Reaktion), gesichtet und dreimal stabil wiederholt |
+
+**Unterwegs gefunden und behoben:**
+
+- **„Garten bepflanzen“:** zu viele Ziele für das Format (über 20). Das Beet wurde verkleinert; gefunden durch den Rundlauf-Test von Export und Import.
+- **Lesbarkeitstest:** drei zu lange Sätze in bestehenden Aufgaben und ein „Ihr“ in einem Tipp; umformuliert.
+- **Telefon:** Der neue Begriffe-Kasten schob die Welt aus dem ersten Bild (E2E). Jetzt zugeklappt und umsortiert.
+- **axe, WCAG 2.5.3:** Ein eigenes `aria-label` der Stationen enthielt den sichtbaren Text nicht wörtlich. Der Name entsteht jetzt aus dem Inhalt.
+- **Firefox:** Der bekannte Absturz von axe nach einer Region-Abfrage trat im neuen Direkt-Level-Test auf (eingegrenzt mit Proben: ohne Region-Abfrage stabil). Der Test fragt die Abschluss-Box deshalb über ihre Klasse ab; die Prüfung selbst läuft in Firefox.
+
+**Offen / bewusst nicht in dieser Phase:**
+
+- Geräusche (vom Projektinhaber zurückgestellt).
+- Dekorationen (Gestaltungsentscheidung, aus M6).
+- Manuelle Prüfung mit Screenreader (aus M6).
 
 ### 26.11.2026 – Phase 6: Speicherung, PWA & Politur (M6) mit den Rückmeldungen zu M5
 

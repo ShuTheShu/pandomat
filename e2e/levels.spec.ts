@@ -394,3 +394,27 @@ test('built-in levels cannot be opened in the level editor', async ({ page }) =>
   await expect(page.getByRole('main').getByRole('status')).toContainText('schreibgeschützt')
   await expect(page.getByLabel('Titel', { exact: true })).toHaveCount(0)
 })
+
+test('a custom direct-control level: steer it, then the steered way confirms solvability (ADR-035)', async ({
+  page,
+}) => {
+  await page.goto('/#/create')
+  await page.getByRole('button', { name: 'Neues Level' }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Level bearbeiten: Neues Level' })).toBeVisible()
+  await page.getByLabel('Lösungsweg').selectOption('direct')
+  await expect(page.getByLabel(/^Schwierigkeit/)).toHaveValue('0')
+  const story = page.getByLabel(/Satz des Pandas/)
+  await story.fill('Einfach mal losgehen!')
+  await story.press('Enter')
+
+  await page.getByRole('link', { name: 'Ausprobieren' }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Neues Level' })).toBeVisible()
+  await expect(page.locator('.panda-says')).toContainText('Einfach mal losgehen!')
+  const controls = page.getByRole('group', { name: 'Panda steuern' })
+  await controls.getByRole('button', { name: 'Vorwärts' }).click()
+  await controls.getByRole('button', { name: 'Fertig – Panda hält an' }).click()
+  const summaryBox = page.locator('.level-summary')
+  await expect(summaryBox).toContainText('Level geschafft!')
+  await summaryBox.getByRole('button', { name: 'Als Referenzlösung übernehmen' }).click()
+  await expect(summaryBox).toContainText('Lösbarkeit bestätigt')
+})
