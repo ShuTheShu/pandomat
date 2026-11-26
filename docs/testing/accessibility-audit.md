@@ -1,51 +1,51 @@
-# Barrierefreiheits-Audit (PD-010) – Stand M6, 26.11.2026
+# Accessibility audit (PD-010) – as of M6, 2026-11-26
 
-Ziel nach PD-010: WCAG 2.2 Stufe AA für alle Bedienabläufe. Dieses Dokument hält fest, was **tatsächlich geprüft** ist und was noch fehlt.
+Goal according to PD-010: WCAG 2.2 level AA for all workflows. This document records what is **actually checked** and what is still missing.
 
-## Automatisierte Prüfung (axe-core 4.14.1 in Playwright)
+## Automated check (axe-core 4.14.1 in Playwright)
 
-Regelsätze `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa`; Abbruch bei `serious` oder `critical`. Dazu prüft jeder dieser Tests, dass die Seite nicht waagerecht überläuft.
+Rule sets `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa`; failure on `serious` or `critical`. In addition, each of these tests checks that the page does not overflow horizontally.
 
-| Ansicht | Test | Chromium (4 Viewports) | WebKit | Firefox |
+| View | Test | Chromium (4 viewports) | WebKit | Firefox |
 |---|---|---|---|---|
-| Startseite | `app-shell.spec.ts` | ✓ | ✓ | – (nur Funktion, siehe unten) |
-| Sandbox: Tabelle, Graph, Debugger | `program.spec.ts` | ✓ | ✓ | – (nur Funktion, siehe unten) |
-| Welteditor | `world-editor.spec.ts` | ✓ | ✓ | – (nur Funktion, siehe unten) |
-| Lernpfad | `levels.spec.ts` | ✓ | ✓ | – (nur Funktion, siehe unten) |
-| Levelseite (Ausgangszustand) | `levels.spec.ts` | ✓ | ✓ | – (nur Funktion, siehe unten) |
-| Levelseite mit Ergebnis | `levels.spec.ts` | ✓ | ✓ | – (nur Funktion, siehe unten) |
-| Leveleditor | `levels.spec.ts` | ✓ | ✓ | – (nur Funktion, siehe unten) |
-| Projekte | `persistence.spec.ts` | ✓ | ✓ | – (nur Funktion, siehe unten) |
-| Einstellungen und Hilfe | `persistence.spec.ts` | ✓ | ✓ | – (nur Funktion, siehe unten) |
-| Einführungen vor Leveln (ADR-046) | `lessons.spec.ts` | ✓ | ✓ | – (nur Funktion, siehe unten) |
+| Start page | `app-shell.spec.ts` | ✓ | ✓ | – (function only, see below) |
+| Sandbox: table, graph, debugger | `program.spec.ts` | ✓ | ✓ | – (function only, see below) |
+| World editor | `world-editor.spec.ts` | ✓ | ✓ | – (function only, see below) |
+| Learning path | `levels.spec.ts` | ✓ | ✓ | – (function only, see below) |
+| Level page (initial state) | `levels.spec.ts` | ✓ | ✓ | – (function only, see below) |
+| Level page with result | `levels.spec.ts` | ✓ | ✓ | – (function only, see below) |
+| Level editor | `levels.spec.ts` | ✓ | ✓ | – (function only, see below) |
+| Projects | `persistence.spec.ts` | ✓ | ✓ | – (function only, see below) |
+| Settings and help | `persistence.spec.ts` | ✓ | ✓ | – (function only, see below) |
+| Introductions before levels (ADR-046) | `lessons.spec.ts` | ✓ | ✓ | – (function only, see below) |
 
-Viewports nach PD-010: 1440 × 900, 1024 × 768, 768 × 1024, 360 × 800.
+Viewports according to PD-010: 1440 × 900, 1024 × 768, 768 × 1024, 360 × 800.
 
-**Firefox: axe abgeschaltet (Entscheidung des Projektinhabers, 26.11.2026):**
-- In Playwrights Firefox-Build stürzte der Inhaltsprozess bei `axe.run` reproduzierbar ab, sobald in der App ein `<select>` fokussiert oder geändert wurde. Das zeigte sich auf immer mehr Seiten (Levelseite mit Ergebnis, Akzeptoren, zuletzt die Einführungen), unter Last auch auf Seiten ohne Auswahlfelder.
-- Nachgewiesen: Der Absturz tritt auch ohne PixiJS und ohne Stylesheets auf, ebenso bei direktem `axe.run` statt AxeBuilder. Er tritt nicht auf bei einer statischen Kopie desselben DOM und nicht auf einer Minimalseite mit `<select>`. Ohne axe bestehen dieselben Abläufe in Firefox.
-- Darum läuft axe in Firefox gar nicht mehr: Der gemeinsame Helfer `axeViolations` in `e2e/support.ts` meldet dort keine Verstöße. Alle Funktions- und Überlaufprüfungen laufen in Firefox weiter; axe prüft dieselben Seiten in Chromium (vier Viewports) und WebKit.
-- Erneut prüfen, sobald Playwright oder axe-core aktualisiert wird.
+**Firefox: axe switched off (decision of the project owner, 2026-11-26):**
+- In Playwright's Firefox build, the content process crashed reproducibly during `axe.run` as soon as a `<select>` in the app was focused or changed. This showed up on more and more pages (level page with result, acceptors, most recently the introductions), and under load also on pages without select fields.
+- Verified: the crash also occurs without PixiJS and without stylesheets, and also with a direct `axe.run` instead of AxeBuilder. It does not occur with a static copy of the same DOM, nor on a minimal page with a `<select>`. Without axe, the same workflows pass in Firefox.
+- Therefore axe no longer runs in Firefox at all: the shared helper `axeViolations` in `e2e/support.ts` reports no violations there. All function and overflow checks keep running in Firefox; axe checks the same pages in Chromium (four viewports) and WebKit.
+- Check again as soon as Playwright or axe-core is updated.
 
-## Tastatur und Fokus (automatisiert)
-- **Gate 5 nur mit Tastatur** (`e2e/keyboard-only.spec.ts`, M7): Level im Lernpfad laden, Programm in der Tabelle schreiben, Welt testen, im Debugger Einzelschritt vor und zurück, alle Welten testen. Der Fokus wandert dabei nur mit Tab, ausgelöst wird mit Enter/Leertaste, Auswahlfelder per Buchstabe. Das läuft in den vier Chromium-Projekten (Desktop, Tablet quer und hoch, Telefon). Firefox und WebKit sind ausgenommen, weil geschlossene Auswahlfelder dort in den Playwright-Builds anders auf Buchstaben reagieren.
-- Welteditor vollständig per Tastatur: Cursor, Setzen, Ablehnung, Undo/Redo (`world-editor.spec.ts`).
-- Programm vollständig über die Übergangstabelle; der Graph darf Zeiger voraussetzen (PD-010).
-- Testwelt-Reiter nach dem WAI-ARIA-Reitermuster: Pfeiltasten wechseln Auswahl und Fokus (`levels.spec.ts`).
-- Fokus nicht verdeckt (WCAG 2.4.11): Unter fixierten Reitern hält `scroll-padding-top` angesteuerte Elemente sichtbar; vorher verdeckten die Reiter die Werkzeugleiste auf Telefonen.
-- Sichtbare Fokusrahmen (3 px `--color-focus`) für alle Knöpfe, Reiter, Dateiauswahl und Datei-Knöpfe.
+## Keyboard and focus (automated)
+- **Gate 5 keyboard only** (`e2e/keyboard-only.spec.ts`, M7): load a level in the learning path, write a program in the table, test the world, single step forward and back in the debugger, test all worlds. Focus moves only with Tab, activation uses Enter/Space, select fields by letter. This runs in the four Chromium projects (desktop, tablet landscape and portrait, phone). Firefox and WebKit are excluded because closed select fields react differently to letters in their Playwright builds.
+- World editor fully by keyboard: cursor, placing, rejection, undo/redo (`world-editor.spec.ts`).
+- Program fully through the transition table; the graph may require a pointer (PD-010).
+- Test world tabs follow the WAI-ARIA tabs pattern: arrow keys change selection and focus (`levels.spec.ts`).
+- Focus not obscured (WCAG 2.4.11): below fixed tabs, `scroll-padding-top` keeps targeted elements visible; before, the tabs covered the toolbar on phones.
+- Visible focus outlines (3 px `--color-focus`) for all buttons, tabs, file selection, and file buttons.
 
-## Weitere Kriterien
-- **Textalternative der Welt:** Objektliste mit Koordinaten und Pandastatus; auf der Levelseite unter „Objekte in dieser Welt“ aufklappbar.
-- **Status nicht nur über Farbe:** Ergebnisse haben Symbol, Titel und Text; Reiter haben ✓/✗/○ und einen Text für Screenreader; Fehler und Warnungen haben Abzeichen mit Symbol.
-- **Live-Regionen:** Speicherstatus, Ergebnisbanner, Importergebnis und Tipps werden angesagt (`role="status"` bzw. `aria-live`).
-- **Bewegung:** `prefers-reduced-motion` und der Schalter „Bewegung reduzieren“ in den Einstellungen schalten Schritt-, Freude- und Einblendanimationen ab (E2E: Schalter wirkt und übersteht ein Neuladen).
-- **Touch-Ziele:** Bedienelemente sind mindestens 44 × 44 CSS-Pixel groß (`--touch-target`). Ausnahme sind die Kantenbeschriftungen im Graphen, der Zeiger voraussetzen darf.
-- **Kontrast:** Die Farbtokens (`tokens.css`) erfüllen AA; axe prüft den Kontrast jeder getesteten Ansicht.
-- **Keine Layoutsprünge:** Der Speicherstatus hat eine feste Höhe, weil ein Textwechsel auf Telefonen die Seite verschob.
+## Further criteria
+- **Text alternative of the world:** object list with coordinates and panda status; expandable on the level page under „Objekte in dieser Welt“ (objects in this world).
+- **Status not only through color:** results have an icon, title, and text; tabs have ✓/✗/○ and a text for screen readers; errors and warnings have badges with an icon.
+- **Live regions:** save status, result banner, import result, and hints are announced (`role="status"` or `aria-live`).
+- **Motion:** `prefers-reduced-motion` and the switch „Bewegung reduzieren“ (reduce motion) in the settings turn off step, joy, and fade-in animations (E2E: the switch works and survives a reload).
+- **Touch targets:** controls are at least 44 × 44 CSS pixels (`--touch-target`). The exception are the edge labels in the graph, which may require a pointer.
+- **Contrast:** the color tokens (`tokens.css`) meet AA; axe checks the contrast of every tested view.
+- **No layout shifts:** the save status has a fixed height because a text change shifted the page on phones.
 
-## Noch nicht durchgeführt (offen)
-- **Manuelle Prüfung mit Screenreader** (NVDA oder vergleichbar): nicht durchgeführt. In dieser Umgebung steht kein Screenreader zur Verfügung.
-- **TalkBack-Smoke im Android-Emulator:** entfällt bis M8 (Android vom Projektinhaber verschoben).
-- **Manueller Durchgang nur mit Tastatur** über alle Seiten durch einen Menschen: nicht durchgeführt; abgedeckt sind nur die automatisierten Tastaturabläufe oben.
-- **Firefox:** axe läuft dort nicht (Werkzeuggrenze oben, Entscheidung des Projektinhabers). Erneut prüfen, sobald Playwright oder axe-core aktualisiert wird.
+## Not yet done (open)
+- **Manual check with a screen reader** (NVDA or comparable): not done. No screen reader is available in this environment.
+- **TalkBack smoke test in the Android emulator:** not applicable until M8 (Android postponed by the project owner).
+- **Manual keyboard-only pass** over all pages by a human: not done; only the automated keyboard workflows above are covered.
+- **Firefox:** axe does not run there (tool limitation above, decision of the project owner). Check again as soon as Playwright or axe-core is updated.
