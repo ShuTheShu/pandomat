@@ -10,7 +10,7 @@ import { createProfilesStore, type ProfilesStore } from './profiles'
 import { appUpdateStore, type AppUpdateState } from './app-update'
 import type { LoadedData, Repository } from '../persistence/database'
 import type { LevelSession, LevelSessionStore } from './level-session'
-import { createLevelLibrary, type LevelLibraryStore } from './level-library'
+import { createLevelLibrary, findLevel, type LevelLibraryStore } from './level-library'
 import { createNavigationStore, formatRoute, syncWithHash, type NavigationStore } from './navigation'
 import { createMotionStore, type MotionStore } from './motion'
 import { createDemoStore, type DemoStore } from './guide-demo'
@@ -31,7 +31,7 @@ import {
 } from './storage'
 import { createTestWorldEditor } from './test-world-editor'
 import { createWorkspace, type SandboxWorkspace, type Workspace } from './workspace'
-import type { WorldEditorStore } from './world-editor'
+import { currentWorld, type WorldEditorStore } from './world-editor'
 
 export type WorldEditorStoreApi = StoreApi<WorldEditorStore>
 export type ProgramEditorStoreApi = StoreApi<ProgramEditorStore>
@@ -176,10 +176,21 @@ export function dropLevelSession(levelId: string): void {
     if (key.startsWith(`${levelId}/`)) testWorldEditors.delete(key)
 }
 
-/** World editor for one test world of a custom level (kept per test world for undo). */
+/**
+ * World editor for one test world of a custom level (kept per test world for undo). The editor is
+ * created again when the level holds a world it did not write itself – after "Frühere Version
+ * wiederherstellen", an import that replaced the level, a mode switch, or a deleted and re-added
+ * test world with the same id – so it never shows, and writes back, an outdated world.
+ */
 export function testWorldEditor(levelId: string, testCaseId: string): WorldEditorStoreApi {
   const key = `${levelId}/${testCaseId}`
+  const stored = findLevel(levelLibrary().getState(), levelId)?.level.testCases.find(
+    (tc) => tc.id === testCaseId,
+  )?.world
   let store = testWorldEditors.get(key)
+  if (store !== undefined && stored !== undefined && currentWorld(store.getState()) !== stored) {
+    store = undefined
+  }
   if (store === undefined) {
     store = createTestWorldEditor(levelLibrary(), levelId, testCaseId)
     testWorldEditors.set(key, store)
