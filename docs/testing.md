@@ -2,7 +2,7 @@
 
 ## Engine
 
-Vitest unit and integration tests against the pure core; at least 90 % statements/branches. `fixtures/golden/engine-cases.json` (actions/sensors) and `fixtures/golden/automaton-cases.json` (validation/runs) as machine-readable expected data for the logic; additional randomized tests for wrap, undo and serialization. The TypeScript engine runs every golden case (`tests/golden/engine-cases.test.ts`, `automaton-cases.test.ts`, `acceptor-cases.test.ts`); `tools/validate_bundle.py` recomputes them with an independent Python implementation of the rules.
+Vitest unit and integration tests against the pure core; at least 90 % statements/branches. `fixtures/golden/engine-cases.json` (actions/sensors) and `fixtures/golden/automaton-cases.json` (validation/runs) as machine-readable expected data for the logic; additional randomized tests for wrap, undo and serialization. The TypeScript engine runs every golden case (`tests/golden/engine-cases.test.ts`, `automaton-cases.test.ts`, `acceptor-cases.test.ts`, `task-cases.test.ts` for the further task types); `tools/validate_bundle.py` recomputes them with an independent Python implementation of the rules.
 
 ## Level reference tests
 

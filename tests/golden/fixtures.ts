@@ -88,3 +88,64 @@ export interface AcceptorCase {
 /** fixtures/golden/acceptor-cases.json (PD-012). */
 export const acceptorCases = (): readonly AcceptorCase[] =>
   (load('fixtures/golden/acceptor-cases.json') as { cases: AcceptorCase[] }).cases
+
+/** An automaton or the name of an entry of `automata` in task-cases.json. */
+export type AutomatonRef = Automaton | string
+
+/** A level fragment of task-cases.json: header fields and `testCases: []` are added by the adapter. */
+export type LevelFragment = Readonly<Record<string, unknown>>
+
+interface TaskCaseBase {
+  readonly id: string
+  readonly description?: string
+}
+
+export type TaskCase = TaskCaseBase &
+  (
+    | {
+        readonly category: 'predict'
+        readonly level: LevelFragment
+        readonly expected: Readonly<Record<string, { readonly answer?: string; readonly undefined?: string }>>
+      }
+    | {
+        readonly category: 'cycle'
+        readonly automaton: AutomatonRef
+        readonly world: World
+        readonly maxSteps: number
+        readonly expected: {
+          readonly status: string
+          readonly steps: number
+          readonly stateId: string
+          readonly panda: World['panda']
+          readonly cycle: { readonly from: number; readonly length: number } | null
+        }
+      }
+    | {
+        readonly category: 'requirements'
+        readonly level: LevelFragment
+        readonly automaton: AutomatonRef
+        readonly snapshot?: Automaton
+        readonly expected: { readonly changes?: readonly string[]; readonly requirements: readonly string[] }
+      }
+    | {
+        readonly category: 'equivalence'
+        readonly alphabet: readonly WordSymbol[]
+        readonly stage: AcceptorStage
+        readonly a: AutomatonRef
+        readonly b: AutomatonRef
+        readonly expected: { readonly equivalent: boolean; readonly shortest?: Word }
+      }
+    | {
+        readonly category: 'levelValidation'
+        readonly level: LevelFragment
+        readonly expected: { readonly errors: readonly string[] }
+      }
+  )
+
+export interface TaskCases {
+  readonly automata: Readonly<Record<string, Automaton>>
+  readonly cases: readonly TaskCase[]
+}
+
+/** fixtures/golden/task-cases.json (PD-034): shared automata and the cases. */
+export const taskCases = (): TaskCases => load('fixtures/golden/task-cases.json') as TaskCases

@@ -1,0 +1,1377 @@
+{
+  "format": "panda-garden-golden-task-cases",
+  "schemaVersion": 1,
+  "note": "Further task types (PD-034, ADR-096 to ADR-101): computed answers of predict questions, cycle proofs, edit locks and the state limit, acceptor equivalence and the validation of the new level fields. A string in place of an automaton names an entry of 'automata'. A 'level' is a fragment: format, schemaVersion, id (the case id), revision 1, metadata and an empty testCases list are added. Checked by the TypeScript engine (tests/golden/task-cases.test.ts) and tools/validate_bundle.py.",
+  "automata": {
+    "walker": {
+      "startStateId": "S0",
+      "states": [
+        { "id": "S0", "name": "Laufen", "selectedSensors": ["rockFront", "onBlossom"] },
+        { "id": "S1", "name": "Gepflückt", "selectedSensors": ["rockFront"] }
+      ],
+      "transitions": [
+        { "id": "t1", "from": "S0", "to": "S0", "conditions": { "rockFront": false, "onBlossom": false }, "actions": ["move"] },
+        { "id": "t2", "from": "S0", "to": "S1", "conditions": { "rockFront": false, "onBlossom": true }, "actions": ["pickBlossom", "move"] },
+        { "id": "t3", "from": "S0", "to": "STOP", "conditions": { "rockFront": true, "onBlossom": "any" }, "actions": [] },
+        { "id": "t4", "from": "S1", "to": "S0", "conditions": { "rockFront": false }, "actions": ["move"] },
+        { "id": "t5", "from": "S1", "to": "STOP", "conditions": { "rockFront": true }, "actions": [] }
+      ]
+    },
+    "forward": {
+      "startStateId": "S0",
+      "states": [{ "id": "S0", "name": "Vor", "selectedSensors": [] }],
+      "transitions": [{ "id": "t1", "from": "S0", "to": "S0", "conditions": {}, "actions": ["move"] }]
+    },
+    "toggle": {
+      "startStateId": "S0",
+      "states": [{ "id": "S0", "name": "Tauschen", "selectedSensors": ["onBlossom"] }],
+      "transitions": [
+        { "id": "t1", "from": "S0", "to": "S0", "conditions": { "onBlossom": true }, "actions": ["pickBlossom", "move"] },
+        { "id": "t2", "from": "S0", "to": "S0", "conditions": { "onBlossom": false }, "actions": ["placeBlossom", "move"] }
+      ]
+    },
+    "walkThenSpin": {
+      "startStateId": "S0",
+      "states": [
+        { "id": "S0", "name": "Laufen", "selectedSensors": ["rockFront"] },
+        { "id": "S1", "name": "Drehen", "selectedSensors": [] }
+      ],
+      "transitions": [
+        { "id": "w1", "from": "S0", "to": "S0", "conditions": { "rockFront": false }, "actions": ["move"] },
+        { "id": "w2", "from": "S0", "to": "S1", "conditions": { "rockFront": true }, "actions": [] },
+        { "id": "w3", "from": "S1", "to": "S1", "conditions": {}, "actions": ["turnLeft"] }
+      ]
+    },
+    "lockStart": {
+      "startStateId": "A",
+      "states": [
+        { "id": "A", "name": "Laufen", "selectedSensors": ["rockFront"] },
+        { "id": "B", "name": "Ende", "selectedSensors": [] }
+      ],
+      "transitions": [
+        { "id": "a1", "from": "A", "to": "A", "conditions": { "rockFront": false }, "actions": ["move"] },
+        { "id": "a2", "from": "A", "to": "B", "conditions": { "rockFront": true }, "actions": ["turnLeft"] },
+        { "id": "b1", "from": "B", "to": "STOP", "conditions": {}, "actions": [] }
+      ]
+    },
+    "odd": {
+      "kind": "acceptor",
+      "startStateId": "g",
+      "states": [
+        { "id": "g", "name": "gerade", "selectedSensors": ["blossomKind"], "accepting": false },
+        { "id": "u", "name": "ungerade", "selectedSensors": ["blossomKind"], "accepting": true }
+      ],
+      "transitions": [
+        { "id": "g0", "from": "g", "to": "g", "conditions": { "blossomKind": "none" }, "actions": ["move"] },
+        { "id": "g1", "from": "g", "to": "u", "conditions": { "blossomKind": "pink" }, "actions": ["move"] },
+        { "id": "u1", "from": "u", "to": "g", "conditions": { "blossomKind": "pink" }, "actions": ["move"] }
+      ]
+    },
+    "undecided": {
+      "kind": "acceptor",
+      "startStateId": "g",
+      "states": [{ "id": "g", "name": "offen", "selectedSensors": ["blossomKind"] }],
+      "transitions": [
+        { "id": "g0", "from": "g", "to": "g", "conditions": { "blossomKind": "none" }, "actions": ["move"] },
+        { "id": "g1", "from": "g", "to": "g", "conditions": { "blossomKind": "pink" }, "actions": ["move"] }
+      ]
+    },
+    "even2": {
+      "kind": "acceptor",
+      "startStateId": "e",
+      "states": [
+        { "id": "e", "name": "gerade", "selectedSensors": ["blossomKind"], "accepting": true },
+        { "id": "o", "name": "ungerade", "selectedSensors": ["blossomKind"], "accepting": false }
+      ],
+      "transitions": [
+        { "id": "e0", "from": "e", "to": "e", "conditions": { "blossomKind": "none" }, "actions": ["move"] },
+        { "id": "e1", "from": "e", "to": "o", "conditions": { "blossomKind": "pink" }, "actions": ["move"] },
+        { "id": "o0", "from": "o", "to": "o", "conditions": { "blossomKind": "none" }, "actions": ["move"] },
+        { "id": "o1", "from": "o", "to": "e", "conditions": { "blossomKind": "pink" }, "actions": ["move"] }
+      ]
+    },
+    "even3": {
+      "kind": "acceptor",
+      "startStateId": "e",
+      "states": [
+        { "id": "e", "name": "gerade", "selectedSensors": ["blossomKind"], "accepting": true },
+        { "id": "f", "name": "auch gerade", "selectedSensors": ["blossomKind"], "accepting": true },
+        { "id": "o", "name": "ungerade", "selectedSensors": ["blossomKind"], "accepting": false }
+      ],
+      "transitions": [
+        { "id": "e0", "from": "e", "to": "f", "conditions": { "blossomKind": "none" }, "actions": ["move"] },
+        { "id": "e1", "from": "e", "to": "o", "conditions": { "blossomKind": "pink" }, "actions": ["move"] },
+        { "id": "f0", "from": "f", "to": "e", "conditions": { "blossomKind": "none" }, "actions": ["move"] },
+        { "id": "f1", "from": "f", "to": "o", "conditions": { "blossomKind": "pink" }, "actions": ["move"] },
+        { "id": "o0", "from": "o", "to": "o", "conditions": { "blossomKind": "none" }, "actions": ["move"] },
+        { "id": "o1", "from": "o", "to": "f", "conditions": { "blossomKind": "pink" }, "actions": ["move"] }
+      ]
+    },
+    "oddPinks": {
+      "kind": "acceptor",
+      "startStateId": "e",
+      "states": [
+        { "id": "e", "name": "gerade", "selectedSensors": ["blossomKind"], "accepting": false },
+        { "id": "o", "name": "ungerade", "selectedSensors": ["blossomKind"], "accepting": true }
+      ],
+      "transitions": [
+        { "id": "e0", "from": "e", "to": "e", "conditions": { "blossomKind": "none" }, "actions": ["move"] },
+        { "id": "e1", "from": "e", "to": "o", "conditions": { "blossomKind": "pink" }, "actions": ["move"] },
+        { "id": "o0", "from": "o", "to": "o", "conditions": { "blossomKind": "none" }, "actions": ["move"] },
+        { "id": "o1", "from": "o", "to": "e", "conditions": { "blossomKind": "pink" }, "actions": ["move"] }
+      ]
+    },
+    "all3": {
+      "kind": "acceptor",
+      "startStateId": "s",
+      "states": [{ "id": "s", "name": "ja", "selectedSensors": ["blossomKind"], "accepting": true }],
+      "transitions": [{ "id": "s1", "from": "s", "to": "s", "conditions": { "blossomKind": "any" }, "actions": ["move"] }]
+    },
+    "secondEmpty": {
+      "kind": "acceptor",
+      "startStateId": "b0",
+      "states": [
+        { "id": "b0", "name": "Anfang", "selectedSensors": ["blossomKind"], "accepting": true },
+        { "id": "b1", "name": "eins gelesen", "selectedSensors": ["blossomKind"], "accepting": true },
+        { "id": "b2", "name": "ja", "selectedSensors": ["blossomKind"], "accepting": true },
+        { "id": "b3", "name": "nein", "selectedSensors": ["blossomKind"], "accepting": false }
+      ],
+      "transitions": [
+        { "id": "r0", "from": "b0", "to": "b1", "conditions": { "blossomKind": "any" }, "actions": ["move"] },
+        { "id": "r1", "from": "b1", "to": "b2", "conditions": { "blossomKind": "none" }, "actions": ["move"] },
+        { "id": "r2", "from": "b1", "to": "b3", "conditions": { "blossomKind": "pink" }, "actions": ["move"] },
+        { "id": "r3", "from": "b1", "to": "b3", "conditions": { "blossomKind": "white" }, "actions": ["move"] },
+        { "id": "r4", "from": "b2", "to": "b2", "conditions": { "blossomKind": "any" }, "actions": ["move"] },
+        { "id": "r5", "from": "b3", "to": "b3", "conditions": { "blossomKind": "any" }, "actions": ["move"] }
+      ]
+    },
+    "evenSilent": {
+      "kind": "acceptor",
+      "startStateId": "s0",
+      "states": [
+        { "id": "s0", "name": "gerade", "selectedSensors": ["blossomKind"], "accepting": true },
+        { "id": "s1", "name": "ungerade", "selectedSensors": ["blossomKind"], "accepting": false }
+      ],
+      "transitions": [
+        { "id": "p0", "from": "s0", "to": "s1", "conditions": { "blossomKind": "pink" }, "actions": ["move"] },
+        { "id": "p1", "from": "s1", "to": "s0", "conditions": { "blossomKind": "pink" }, "actions": ["move"] }
+      ]
+    },
+    "evenSilent4": {
+      "kind": "acceptor",
+      "startStateId": "s0",
+      "states": [
+        { "id": "s0", "name": "null", "selectedSensors": ["blossomKind"], "accepting": true },
+        { "id": "s1", "name": "eins", "selectedSensors": ["blossomKind"], "accepting": false },
+        { "id": "s2", "name": "zwei", "selectedSensors": ["blossomKind"], "accepting": true },
+        { "id": "s3", "name": "drei", "selectedSensors": ["blossomKind"], "accepting": false }
+      ],
+      "transitions": [
+        { "id": "p0", "from": "s0", "to": "s1", "conditions": { "blossomKind": "pink" }, "actions": ["move"] },
+        { "id": "p1", "from": "s1", "to": "s2", "conditions": { "blossomKind": "pink" }, "actions": ["move"] },
+        { "id": "p2", "from": "s2", "to": "s3", "conditions": { "blossomKind": "pink" }, "actions": ["move"] },
+        { "id": "p3", "from": "s3", "to": "s0", "conditions": { "blossomKind": "pink" }, "actions": ["move"] }
+      ]
+    },
+    "evenTrap": {
+      "kind": "acceptor",
+      "startStateId": "s0",
+      "states": [
+        { "id": "s0", "name": "gerade", "selectedSensors": ["blossomKind"], "accepting": true },
+        { "id": "s1", "name": "ungerade", "selectedSensors": ["blossomKind"], "accepting": false },
+        { "id": "t", "name": "Falle", "selectedSensors": ["blossomKind"], "accepting": false }
+      ],
+      "transitions": [
+        { "id": "p0", "from": "s0", "to": "s1", "conditions": { "blossomKind": "pink" }, "actions": ["move"] },
+        { "id": "n0", "from": "s0", "to": "t", "conditions": { "blossomKind": "none" }, "actions": ["move"] },
+        { "id": "p1", "from": "s1", "to": "s0", "conditions": { "blossomKind": "pink" }, "actions": ["move"] },
+        { "id": "n1", "from": "s1", "to": "t", "conditions": { "blossomKind": "none" }, "actions": ["move"] },
+        { "id": "tt", "from": "t", "to": "t", "conditions": { "blossomKind": "any" }, "actions": ["move"] }
+      ]
+    },
+    "alternateDecided": {
+      "kind": "acceptor",
+      "startStateId": "d0",
+      "states": [
+        { "id": "d0", "name": "ja", "selectedSensors": ["blossomKind"], "accepting": true },
+        { "id": "d1", "name": "nein", "selectedSensors": ["blossomKind"], "accepting": false }
+      ],
+      "transitions": [
+        { "id": "x0", "from": "d0", "to": "d1", "conditions": { "blossomKind": "any" }, "actions": ["move"] },
+        { "id": "x1", "from": "d1", "to": "d0", "conditions": { "blossomKind": "any" }, "actions": ["move"] }
+      ]
+    },
+    "alternateOpen": {
+      "kind": "acceptor",
+      "startStateId": "d0",
+      "states": [
+        { "id": "d0", "name": "ja", "selectedSensors": ["blossomKind"], "accepting": true },
+        { "id": "d1", "name": "offen", "selectedSensors": ["blossomKind"] }
+      ],
+      "transitions": [
+        { "id": "x0", "from": "d0", "to": "d1", "conditions": { "blossomKind": "any" }, "actions": ["move"] },
+        { "id": "x1", "from": "d1", "to": "d0", "conditions": { "blossomKind": "any" }, "actions": ["move"] }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "PRED-MEALY-HALTS",
+      "category": "predict",
+      "description": "A halting run; failingWorld lists error, endless, step-limit and failed worlds in level order, required or not",
+      "level": {
+        "task": {
+          "type": "predict",
+          "program": "walker",
+          "questions": [
+            { "id": "cell", "kind": "endCell", "testCaseId": "a" },
+            { "id": "facing", "kind": "endFacing", "testCaseId": "a" },
+            { "id": "outcome", "kind": "outcome", "testCaseId": "a" },
+            { "id": "state", "kind": "endState", "testCaseId": "a" },
+            { "id": "steps", "kind": "steps", "testCaseId": "a" },
+            { "id": "left", "kind": "blossomsLeft", "testCaseId": "a" },
+            { "id": "after3", "kind": "stateAfter", "testCaseId": "a", "step": 3 },
+            { "id": "after5", "kind": "stateAfter", "testCaseId": "a", "step": 5 },
+            { "id": "after6", "kind": "stateAfter", "testCaseId": "a", "step": 6 },
+            { "id": "failing", "kind": "failingWorld" }
+          ]
+        },
+        "testCases": [
+          { "id": "a", "name": "Bis zum Felsen", "role": "main", "required": true, "visibility": "visible", "maxSteps": 20,
+            "world": { "width": 6, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [{ "x": 5, "y": 1 }], "bonsais": [], "blossoms": [{ "x": 2, "y": 1 }] },
+            "successCriteria": { "all": [{ "type": "haltedNormally" }, { "type": "pandaAt", "x": 4, "y": 1 }] } },
+          { "id": "b", "name": "Bonsai vor dem Felsen", "role": "additional", "required": true, "visibility": "visible", "maxSteps": 20,
+            "world": { "width": 5, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [{ "x": 4, "y": 1 }], "bonsais": [{ "x": 3, "y": 1 }], "blossoms": [] },
+            "successCriteria": { "all": [{ "type": "haltedNormally" }] } },
+          { "id": "c", "name": "Ohne Felsen", "role": "additional", "required": true, "visibility": "visible", "maxSteps": 50,
+            "world": { "width": 4, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [], "bonsais": [], "blossoms": [{ "x": 1, "y": 1 }] },
+            "successCriteria": { "all": [{ "type": "haltedNormally" }] } },
+          { "id": "d", "name": "Langer Weg", "role": "additional", "required": false, "visibility": "visible", "maxSteps": 10,
+            "world": { "width": 20, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [{ "x": 19, "y": 1 }], "bonsais": [], "blossoms": [] },
+            "successCriteria": { "all": [{ "type": "haltedNormally" }] } },
+          { "id": "e", "name": "Falsches Ziel", "role": "additional", "required": false, "visibility": "visible", "maxSteps": 20,
+            "world": { "width": 6, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [{ "x": 5, "y": 1 }], "bonsais": [], "blossoms": [{ "x": 2, "y": 1 }] },
+            "successCriteria": { "all": [{ "type": "haltedNormally" }, { "type": "pandaAt", "x": 3, "y": 1 }] } }
+        ]
+      },
+      "expected": {
+        "cell": { "answer": "4,1" },
+        "facing": { "answer": "east" },
+        "outcome": { "answer": "halts" },
+        "state": { "answer": "STOP" },
+        "steps": { "answer": "5" },
+        "left": { "answer": "0" },
+        "after3": { "answer": "S1" },
+        "after5": { "answer": "STOP" },
+        "after6": { "undefined": "tooShort" },
+        "failing": { "answer": "b,c,d,e" }
+      }
+    },
+    {
+      "id": "PRED-MEALY-ERROR",
+      "category": "predict",
+      "description": "After a runtime error: end cell, facing and state as before the failing step; no step count",
+      "level": {
+        "task": {
+          "type": "predict",
+          "program": "walker",
+          "questions": [
+            { "id": "outcome", "kind": "outcome", "testCaseId": "b" },
+            { "id": "cell", "kind": "endCell", "testCaseId": "b" },
+            { "id": "facing", "kind": "endFacing", "testCaseId": "b" },
+            { "id": "state", "kind": "endState", "testCaseId": "b" },
+            { "id": "steps", "kind": "steps", "testCaseId": "b" },
+            { "id": "left", "kind": "blossomsLeft", "testCaseId": "b" },
+            { "id": "after2", "kind": "stateAfter", "testCaseId": "b", "step": 2 },
+            { "id": "after3", "kind": "stateAfter", "testCaseId": "b", "step": 3 }
+          ]
+        },
+        "testCases": [
+          { "id": "b", "name": "Bonsai vor dem Felsen", "role": "main", "required": true, "visibility": "visible", "maxSteps": 20,
+            "world": { "width": 5, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [{ "x": 4, "y": 1 }], "bonsais": [{ "x": 3, "y": 1 }], "blossoms": [] },
+            "successCriteria": { "all": [{ "type": "haltedNormally" }] } }
+        ]
+      },
+      "expected": {
+        "outcome": { "answer": "error" },
+        "cell": { "answer": "2,1" },
+        "facing": { "answer": "east" },
+        "state": { "answer": "S0" },
+        "steps": { "undefined": "notHalting" },
+        "left": { "undefined": "notHalting" },
+        "after2": { "answer": "S0" },
+        "after3": { "undefined": "tooShort" }
+      }
+    },
+    {
+      "id": "PRED-MEALY-CYCLE",
+      "category": "predict",
+      "description": "A torus loop after a picked blossom: neverStops only when the configuration repeats by the step limit (here after 7 steps)",
+      "level": {
+        "task": {
+          "type": "predict",
+          "program": "walker",
+          "questions": [
+            { "id": "outcome", "kind": "outcome", "testCaseId": "c" },
+            { "id": "cell", "kind": "endCell", "testCaseId": "c" },
+            { "id": "facing", "kind": "endFacing", "testCaseId": "c" },
+            { "id": "state", "kind": "endState", "testCaseId": "c" },
+            { "id": "steps", "kind": "steps", "testCaseId": "c" },
+            { "id": "left", "kind": "blossomsLeft", "testCaseId": "c" },
+            { "id": "after2", "kind": "stateAfter", "testCaseId": "c", "step": 2 },
+            { "id": "after30", "kind": "stateAfter", "testCaseId": "c", "step": 30 },
+            { "id": "outcome7", "kind": "outcome", "testCaseId": "c7" },
+            { "id": "outcome6", "kind": "outcome", "testCaseId": "c6" }
+          ]
+        },
+        "testCases": [
+          { "id": "c", "name": "Ohne Felsen", "role": "main", "required": true, "visibility": "visible", "maxSteps": 50,
+            "world": { "width": 4, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [], "bonsais": [], "blossoms": [{ "x": 1, "y": 1 }] },
+            "successCriteria": { "all": [{ "type": "haltedNormally" }] } },
+          { "id": "c7", "name": "Grenze 7", "role": "additional", "required": true, "visibility": "visible", "maxSteps": 7,
+            "world": { "width": 4, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [], "bonsais": [], "blossoms": [{ "x": 1, "y": 1 }] },
+            "successCriteria": { "all": [{ "type": "haltedNormally" }] } },
+          { "id": "c6", "name": "Grenze 6", "role": "additional", "required": true, "visibility": "visible", "maxSteps": 6,
+            "world": { "width": 4, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [], "bonsais": [], "blossoms": [{ "x": 1, "y": 1 }] },
+            "successCriteria": { "all": [{ "type": "haltedNormally" }] } }
+        ]
+      },
+      "expected": {
+        "outcome": { "answer": "neverStops" },
+        "cell": { "undefined": "neverEnds" },
+        "facing": { "undefined": "neverEnds" },
+        "state": { "undefined": "neverEnds" },
+        "steps": { "undefined": "notHalting" },
+        "left": { "undefined": "notHalting" },
+        "after2": { "answer": "S1" },
+        "after30": { "answer": "S0" },
+        "outcome7": { "answer": "neverStops" },
+        "outcome6": { "undefined": "stepLimit" }
+      }
+    },
+    {
+      "id": "PRED-MEALY-LONG-RUN",
+      "category": "predict",
+      "description": "A run that halts after 19 steps: with step limit 10 the outcome is undefined, never neverStops",
+      "level": {
+        "task": {
+          "type": "predict",
+          "program": "walker",
+          "questions": [
+            { "id": "outcome", "kind": "outcome", "testCaseId": "d" },
+            { "id": "cell", "kind": "endCell", "testCaseId": "d" },
+            { "id": "steps", "kind": "steps", "testCaseId": "d" },
+            { "id": "outcome19", "kind": "outcome", "testCaseId": "d19" },
+            { "id": "steps19", "kind": "steps", "testCaseId": "d19" },
+            { "id": "cell19", "kind": "endCell", "testCaseId": "d19" }
+          ]
+        },
+        "testCases": [
+          { "id": "d", "name": "Grenze 10", "role": "main", "required": true, "visibility": "visible", "maxSteps": 10,
+            "world": { "width": 20, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [{ "x": 19, "y": 1 }], "bonsais": [], "blossoms": [] },
+            "successCriteria": { "all": [{ "type": "haltedNormally" }] } },
+          { "id": "d19", "name": "Grenze 19", "role": "additional", "required": true, "visibility": "visible", "maxSteps": 19,
+            "world": { "width": 20, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [{ "x": 19, "y": 1 }], "bonsais": [], "blossoms": [] },
+            "successCriteria": { "all": [{ "type": "haltedNormally" }] } }
+        ]
+      },
+      "expected": {
+        "outcome": { "undefined": "stepLimit" },
+        "cell": { "undefined": "neverEnds" },
+        "steps": { "undefined": "notHalting" },
+        "outcome19": { "answer": "halts" },
+        "steps19": { "answer": "19" },
+        "cell19": { "answer": "18,1" }
+      }
+    },
+    {
+      "id": "PRED-MEALY-MISSING-WORLD",
+      "category": "predict",
+      "description": "Unknown worlds and acceptor questions in a Mealy level have no answer; no failing world gives the empty answer",
+      "level": {
+        "task": {
+          "type": "predict",
+          "program": "walker",
+          "questions": [
+            { "id": "cell", "kind": "endCell", "testCaseId": "nope" },
+            { "id": "verdict", "kind": "verdict", "testCaseId": "a" },
+            { "id": "belongs", "kind": "belongs", "testCaseId": "a" },
+            { "id": "failing", "kind": "failingWorld" }
+          ]
+        },
+        "testCases": [
+          { "id": "a", "name": "Bis zum Felsen", "role": "main", "required": true, "visibility": "visible", "maxSteps": 20,
+            "world": { "width": 6, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [{ "x": 5, "y": 1 }], "bonsais": [], "blossoms": [{ "x": 2, "y": 1 }] },
+            "successCriteria": { "all": [{ "type": "haltedNormally" }, { "type": "pandaAt", "x": 4, "y": 1 }] } }
+        ]
+      },
+      "expected": {
+        "cell": { "undefined": "world" },
+        "verdict": { "undefined": "world" },
+        "belongs": { "undefined": "world" },
+        "failing": { "answer": "" }
+      }
+    },
+    {
+      "id": "PRED-MEALY-NO-PROGRAM",
+      "category": "predict",
+      "description": "Without a given program only belongs questions have an answer",
+      "level": {
+        "task": { "type": "predict", "questions": [{ "id": "cell", "kind": "endCell", "testCaseId": "a" }, { "id": "failing", "kind": "failingWorld" }] },
+        "testCases": [
+          { "id": "a", "name": "Bis zum Felsen", "role": "main", "required": true, "visibility": "visible", "maxSteps": 20,
+            "world": { "width": 6, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [{ "x": 5, "y": 1 }], "bonsais": [], "blossoms": [{ "x": 2, "y": 1 }] },
+            "successCriteria": { "all": [{ "type": "haltedNormally" }] } }
+        ]
+      },
+      "expected": {
+        "cell": { "undefined": "program" },
+        "failing": { "undefined": "program" }
+      }
+    },
+    {
+      "id": "PRED-ACCEPTOR-EXPLICIT",
+      "category": "predict",
+      "description": "verdict runs the given acceptor (a missing rule in stage 1 gives no verdict); belongs takes the word's expected answer",
+      "level": {
+        "mode": "acceptor",
+        "acceptor": {
+          "alphabet": ["none", "pink"],
+          "stage": "explicit",
+          "words": [
+            { "id": "w1", "word": ["pink"], "expected": "accept" },
+            { "id": "w2", "word": ["pink", "pink"], "expected": "reject" },
+            { "id": "w3", "word": ["pink", "none"], "expected": "accept" },
+            { "id": "w4", "word": [], "expected": "reject" },
+            { "id": "w5", "word": ["none", "pink"], "expected": "reject" }
+          ]
+        },
+        "task": {
+          "type": "predict",
+          "program": "odd",
+          "questions": [
+            { "id": "v1", "kind": "verdict", "testCaseId": "w1" },
+            { "id": "v2", "kind": "verdict", "testCaseId": "w2" },
+            { "id": "v3", "kind": "verdict", "testCaseId": "w3" },
+            { "id": "v4", "kind": "verdict", "testCaseId": "w4" },
+            { "id": "v5", "kind": "verdict", "testCaseId": "w5" },
+            { "id": "b3", "kind": "belongs", "testCaseId": "w3" },
+            { "id": "b5", "kind": "belongs", "testCaseId": "w5" },
+            { "id": "v9", "kind": "verdict", "testCaseId": "w9" },
+            { "id": "b9", "kind": "belongs", "testCaseId": "w9" },
+            { "id": "cell", "kind": "endCell", "testCaseId": "w1" }
+          ]
+        }
+      },
+      "expected": {
+        "v1": { "answer": "accept" },
+        "v2": { "answer": "reject" },
+        "v3": { "undefined": "noVerdict" },
+        "v4": { "answer": "reject" },
+        "v5": { "answer": "accept" },
+        "b3": { "answer": "accept" },
+        "b5": { "answer": "reject" },
+        "v9": { "undefined": "world" },
+        "b9": { "undefined": "world" },
+        "cell": { "undefined": "world" }
+      }
+    },
+    {
+      "id": "PRED-ACCEPTOR-CLASSIC",
+      "category": "predict",
+      "description": "In stage 4 a missing rule is a silent no",
+      "level": {
+        "mode": "acceptor",
+        "acceptor": {
+          "alphabet": ["none", "pink"],
+          "stage": "classic",
+          "words": [{ "id": "w1", "word": ["pink"], "expected": "accept" }, { "id": "w3", "word": ["pink", "none"], "expected": "accept" }]
+        },
+        "task": { "type": "predict", "program": "odd", "questions": [{ "id": "v1", "kind": "verdict", "testCaseId": "w1" }, { "id": "v3", "kind": "verdict", "testCaseId": "w3" }] }
+      },
+      "expected": { "v1": { "answer": "accept" }, "v3": { "answer": "reject" } }
+    },
+    {
+      "id": "PRED-ACCEPTOR-UNDECIDED",
+      "category": "predict",
+      "description": "Stage 2: an undecided end of word gives no verdict",
+      "level": {
+        "mode": "acceptor",
+        "acceptor": { "alphabet": ["none", "pink"], "stage": "readsForward", "words": [{ "id": "w1", "word": ["pink"], "expected": "accept" }] },
+        "task": { "type": "predict", "program": "undecided", "questions": [{ "id": "v1", "kind": "verdict", "testCaseId": "w1" }] }
+      },
+      "expected": { "v1": { "undefined": "noVerdict" } }
+    },
+    {
+      "id": "PRED-ACCEPTOR-DEFAULT-NO",
+      "category": "predict",
+      "description": "Stage 3: a state without Ja/Nein says no at the end of the word",
+      "level": {
+        "mode": "acceptor",
+        "acceptor": { "alphabet": ["none", "pink"], "stage": "acceptingStates", "words": [{ "id": "w1", "word": ["pink"], "expected": "accept" }] },
+        "task": { "type": "predict", "program": "undecided", "questions": [{ "id": "v1", "kind": "verdict", "testCaseId": "w1" }] }
+      },
+      "expected": { "v1": { "answer": "reject" } }
+    },
+    {
+      "id": "PRED-BELONGS-ONLY",
+      "category": "predict",
+      "description": "An acceptor predict level without a program: belongs is defined, verdict is not",
+      "level": {
+        "mode": "acceptor",
+        "acceptor": { "alphabet": ["none", "pink"], "stage": "classic", "words": [{ "id": "w1", "word": ["pink"], "expected": "accept" }, { "id": "w2", "word": [], "expected": "reject" }] },
+        "task": { "type": "predict", "questions": [{ "id": "b1", "kind": "belongs", "testCaseId": "w1" }, { "id": "b2", "kind": "belongs", "testCaseId": "w2" }, { "id": "v1", "kind": "verdict", "testCaseId": "w1" }] }
+      },
+      "expected": { "b1": { "answer": "accept" }, "b2": { "answer": "reject" }, "v1": { "undefined": "program" } }
+    },
+    {
+      "id": "CYC-TORUS-LOOP",
+      "category": "cycle",
+      "description": "Walking around the torus repeats the start configuration after 4 steps",
+      "automaton": "forward",
+      "world": { "width": 4, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [], "bonsais": [], "blossoms": [] },
+      "maxSteps": 100,
+      "expected": { "status": "stepLimitExceeded", "steps": 4, "stateId": "S0", "panda": { "x": 0, "y": 1, "direction": "east" }, "cycle": { "from": 0, "length": 4 } }
+    },
+    {
+      "id": "CYC-TORUS-LOOP-AT-LIMIT",
+      "category": "cycle",
+      "description": "A repetition exactly at the step limit is still a proof",
+      "automaton": "forward",
+      "world": { "width": 4, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [], "bonsais": [], "blossoms": [] },
+      "maxSteps": 4,
+      "expected": { "status": "stepLimitExceeded", "steps": 4, "stateId": "S0", "panda": { "x": 0, "y": 1, "direction": "east" }, "cycle": { "from": 0, "length": 4 } }
+    },
+    {
+      "id": "CYC-TORUS-LOOP-BEFORE-LIMIT",
+      "category": "cycle",
+      "description": "The step limit comes before the repetition: no cycle",
+      "automaton": "forward",
+      "world": { "width": 4, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [], "bonsais": [], "blossoms": [] },
+      "maxSteps": 3,
+      "expected": { "status": "stepLimitExceeded", "steps": 3, "stateId": "S0", "panda": { "x": 3, "y": 1, "direction": "east" }, "cycle": null }
+    },
+    {
+      "id": "CYC-BLOSSOM-TOGGLE",
+      "category": "cycle",
+      "description": "The panda is back at its start cell after 3 steps, but the blossoms differ; the configuration repeats after 6",
+      "automaton": "toggle",
+      "world": { "width": 3, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [], "bonsais": [], "blossoms": [{ "x": 1, "y": 1 }] },
+      "maxSteps": 100,
+      "expected": { "status": "stepLimitExceeded", "steps": 6, "stateId": "S0", "panda": { "x": 0, "y": 1, "direction": "east" }, "cycle": { "from": 0, "length": 6 } }
+    },
+    {
+      "id": "CYC-LATE-START",
+      "category": "cycle",
+      "description": "A cycle that starts after step 3: walk to the rock, then turn forever",
+      "automaton": "walkThenSpin",
+      "world": { "width": 5, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [{ "x": 3, "y": 1 }], "bonsais": [], "blossoms": [] },
+      "maxSteps": 100,
+      "expected": { "status": "stepLimitExceeded", "steps": 7, "stateId": "S1", "panda": { "x": 2, "y": 1, "direction": "east" }, "cycle": { "from": 3, "length": 4 } }
+    },
+    {
+      "id": "CYC-HALTS-AFTER-LIMIT",
+      "category": "cycle",
+      "description": "A run that would halt after 19 steps ends at limit 10 without a cycle",
+      "automaton": "walker",
+      "world": { "width": 20, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [{ "x": 19, "y": 1 }], "bonsais": [], "blossoms": [] },
+      "maxSteps": 10,
+      "expected": { "status": "stepLimitExceeded", "steps": 10, "stateId": "S0", "panda": { "x": 10, "y": 1, "direction": "east" }, "cycle": null }
+    },
+    {
+      "id": "CYC-HALTS-AT-LIMIT",
+      "category": "cycle",
+      "description": "Reaching STOP in step maxSteps is a normal end, also with cycle detection",
+      "automaton": "walker",
+      "world": { "width": 20, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [{ "x": 19, "y": 1 }], "bonsais": [], "blossoms": [] },
+      "maxSteps": 19,
+      "expected": { "status": "haltedNormally", "steps": 19, "stateId": "STOP", "panda": { "x": 18, "y": 1, "direction": "east" }, "cycle": null }
+    },
+    {
+      "id": "LOCK-RENAME-ONLY",
+      "category": "requirements",
+      "description": "Renaming a state is always allowed, also in a locked state",
+      "level": { "start": { "purpose": "fix", "automaton": "lockStart" }, "locks": { "editable": [], "lockedStates": ["A"] } },
+      "automaton": {
+        "startStateId": "A",
+        "states": [{ "id": "A", "name": "Anders", "selectedSensors": ["rockFront"] }, { "id": "B", "name": "Ende", "selectedSensors": [] }],
+        "transitions": [
+          { "id": "a1", "from": "A", "to": "A", "conditions": { "rockFront": false }, "actions": ["move"] },
+          { "id": "a2", "from": "A", "to": "B", "conditions": { "rockFront": true }, "actions": ["turnLeft"] },
+          { "id": "b1", "from": "B", "to": "STOP", "conditions": {}, "actions": [] }
+        ]
+      },
+      "expected": { "changes": [], "requirements": [] }
+    },
+    {
+      "id": "LOCK-ADD-STATE",
+      "category": "requirements",
+      "description": "A new state and its rule; only adding rules is allowed",
+      "level": { "start": { "purpose": "complete", "automaton": "lockStart" }, "locks": { "editable": ["addRules"] } },
+      "automaton": {
+        "startStateId": "A",
+        "states": [{ "id": "A", "name": "Laufen", "selectedSensors": ["rockFront"] }, { "id": "B", "name": "Ende", "selectedSensors": [] }, { "id": "C", "name": "Neu", "selectedSensors": [] }],
+        "transitions": [
+          { "id": "a1", "from": "A", "to": "A", "conditions": { "rockFront": false }, "actions": ["move"] },
+          { "id": "a2", "from": "A", "to": "B", "conditions": { "rockFront": true }, "actions": ["turnLeft"] },
+          { "id": "b1", "from": "B", "to": "STOP", "conditions": {}, "actions": [] },
+          { "id": "c1", "from": "C", "to": "STOP", "conditions": {}, "actions": [] }
+        ]
+      },
+      "expected": { "changes": ["addStates state:C", "addRules transition:c1"], "requirements": ["LOCKED_PART_CHANGED state:C lock=addStates"] }
+    },
+    {
+      "id": "LOCK-REMOVE-STATE",
+      "category": "requirements",
+      "description": "Removing a state removes its rules and retargets a rule",
+      "level": { "start": { "purpose": "fix", "automaton": "lockStart" }, "locks": { "editable": ["removeStates", "removeRules"] } },
+      "automaton": {
+        "startStateId": "A",
+        "states": [{ "id": "A", "name": "Laufen", "selectedSensors": ["rockFront"] }],
+        "transitions": [
+          { "id": "a1", "from": "A", "to": "A", "conditions": { "rockFront": false }, "actions": ["move"] },
+          { "id": "a2", "from": "A", "to": "STOP", "conditions": { "rockFront": true }, "actions": ["turnLeft"] }
+        ]
+      },
+      "expected": { "changes": ["removeStates state:B", "removeRules transition:b1", "targets transition:a2"], "requirements": ["LOCKED_PART_CHANGED transition:a2 lock=targets"] }
+    },
+    {
+      "id": "LOCK-SENSOR-ADDED",
+      "category": "requirements",
+      "description": "A sensor added as egal (any) is a change of sensors only, not of conditions",
+      "level": { "start": { "purpose": "fix", "automaton": "lockStart" }, "locks": { "editable": ["conditions"] } },
+      "automaton": {
+        "startStateId": "A",
+        "states": [{ "id": "A", "name": "Laufen", "selectedSensors": ["rockFront", "onBlossom"] }, { "id": "B", "name": "Ende", "selectedSensors": [] }],
+        "transitions": [
+          { "id": "a1", "from": "A", "to": "A", "conditions": { "rockFront": false, "onBlossom": "any" }, "actions": ["move"] },
+          { "id": "a2", "from": "A", "to": "B", "conditions": { "rockFront": true, "onBlossom": "any" }, "actions": ["turnLeft"] },
+          { "id": "b1", "from": "B", "to": "STOP", "conditions": {}, "actions": [] }
+        ]
+      },
+      "expected": { "changes": ["sensors state:A"], "requirements": ["LOCKED_PART_CHANGED state:A lock=sensors"] }
+    },
+    {
+      "id": "LOCK-SENSOR-REPLACED",
+      "category": "requirements",
+      "description": "Conditions on a sensor that is not selected before and after belong to the sensor change",
+      "level": { "start": { "purpose": "fix", "automaton": "lockStart" }, "locks": { "editable": ["sensors"] } },
+      "automaton": {
+        "startStateId": "A",
+        "states": [{ "id": "A", "name": "Laufen", "selectedSensors": ["onBlossom"] }, { "id": "B", "name": "Ende", "selectedSensors": [] }],
+        "transitions": [
+          { "id": "a1", "from": "A", "to": "A", "conditions": { "onBlossom": false }, "actions": ["move"] },
+          { "id": "a2", "from": "A", "to": "B", "conditions": { "onBlossom": true }, "actions": ["turnLeft"] },
+          { "id": "b1", "from": "B", "to": "STOP", "conditions": {}, "actions": [] }
+        ]
+      },
+      "expected": { "changes": ["sensors state:A"], "requirements": [] }
+    },
+    {
+      "id": "LOCK-CONDITIONS",
+      "category": "requirements",
+      "description": "Swapped conditions; only actions and targets may change",
+      "level": { "start": { "purpose": "fix", "automaton": "lockStart" }, "locks": { "editable": ["actions", "targets"] } },
+      "automaton": {
+        "startStateId": "A",
+        "states": [{ "id": "A", "name": "Laufen", "selectedSensors": ["rockFront"] }, { "id": "B", "name": "Ende", "selectedSensors": [] }],
+        "transitions": [
+          { "id": "a1", "from": "A", "to": "A", "conditions": { "rockFront": true }, "actions": ["move"] },
+          { "id": "a2", "from": "A", "to": "B", "conditions": { "rockFront": false }, "actions": ["turnLeft"] },
+          { "id": "b1", "from": "B", "to": "STOP", "conditions": {}, "actions": [] }
+        ]
+      },
+      "expected": {
+        "changes": ["conditions transition:a1", "conditions transition:a2"],
+        "requirements": ["LOCKED_PART_CHANGED transition:a1 lock=conditions", "LOCKED_PART_CHANGED transition:a2 lock=conditions"]
+      }
+    },
+    {
+      "id": "LOCK-ACTIONS-ALLOWED",
+      "category": "requirements",
+      "description": "An allowed change of actions",
+      "level": { "start": { "purpose": "fix", "automaton": "lockStart" }, "locks": { "editable": ["actions"] } },
+      "automaton": {
+        "startStateId": "A",
+        "states": [{ "id": "A", "name": "Laufen", "selectedSensors": ["rockFront"] }, { "id": "B", "name": "Ende", "selectedSensors": [] }],
+        "transitions": [
+          { "id": "a1", "from": "A", "to": "A", "conditions": { "rockFront": false }, "actions": ["move"] },
+          { "id": "a2", "from": "A", "to": "B", "conditions": { "rockFront": true }, "actions": ["turnRight"] },
+          { "id": "b1", "from": "B", "to": "STOP", "conditions": {}, "actions": [] }
+        ]
+      },
+      "expected": { "changes": ["actions transition:a2"], "requirements": [] }
+    },
+    {
+      "id": "LOCK-TARGETS",
+      "category": "requirements",
+      "description": "A changed target when nothing may change",
+      "level": { "start": { "purpose": "fix", "automaton": "lockStart" }, "locks": { "editable": [] } },
+      "automaton": {
+        "startStateId": "A",
+        "states": [{ "id": "A", "name": "Laufen", "selectedSensors": ["rockFront"] }, { "id": "B", "name": "Ende", "selectedSensors": [] }],
+        "transitions": [
+          { "id": "a1", "from": "A", "to": "A", "conditions": { "rockFront": false }, "actions": ["move"] },
+          { "id": "a2", "from": "A", "to": "B", "conditions": { "rockFront": true }, "actions": ["turnLeft"] },
+          { "id": "b1", "from": "B", "to": "A", "conditions": {}, "actions": [] }
+        ]
+      },
+      "expected": { "changes": ["targets transition:b1"], "requirements": ["LOCKED_PART_CHANGED transition:b1 lock=targets"] }
+    },
+    {
+      "id": "LOCK-START-STATE",
+      "category": "requirements",
+      "description": "A new start state counts as a change of targets of the automaton",
+      "level": { "start": { "purpose": "fix", "automaton": "lockStart" }, "locks": { "editable": ["actions"] } },
+      "automaton": {
+        "startStateId": "B",
+        "states": [{ "id": "A", "name": "Laufen", "selectedSensors": ["rockFront"] }, { "id": "B", "name": "Ende", "selectedSensors": [] }],
+        "transitions": [
+          { "id": "a1", "from": "A", "to": "A", "conditions": { "rockFront": false }, "actions": ["move"] },
+          { "id": "a2", "from": "A", "to": "B", "conditions": { "rockFront": true }, "actions": ["turnLeft"] },
+          { "id": "b1", "from": "B", "to": "STOP", "conditions": {}, "actions": [] }
+        ]
+      },
+      "expected": { "changes": ["targets automaton"], "requirements": ["LOCKED_PART_CHANGED automaton lock=targets"] }
+    },
+    {
+      "id": "LOCK-RULE-REPLACED",
+      "category": "requirements",
+      "description": "Ids are the anchor: the same rule under a new id is a removed and an added rule",
+      "level": { "start": { "purpose": "fix", "automaton": "lockStart" }, "locks": { "editable": ["addRules"] } },
+      "automaton": {
+        "startStateId": "A",
+        "states": [{ "id": "A", "name": "Laufen", "selectedSensors": ["rockFront"] }, { "id": "B", "name": "Ende", "selectedSensors": [] }],
+        "transitions": [
+          { "id": "a3", "from": "A", "to": "A", "conditions": { "rockFront": false }, "actions": ["move"] },
+          { "id": "a2", "from": "A", "to": "B", "conditions": { "rockFront": true }, "actions": ["turnLeft"] },
+          { "id": "b1", "from": "B", "to": "STOP", "conditions": {}, "actions": [] }
+        ]
+      },
+      "expected": { "changes": ["addRules transition:a3", "removeRules transition:a1"], "requirements": ["LOCKED_PART_CHANGED transition:a1 lock=removeRules"] }
+    },
+    {
+      "id": "LOCK-LOCKED-STATE-RULE-CHANGED",
+      "category": "requirements",
+      "description": "A changed rule of a locked state breaks the state lock; without editable every kind may change",
+      "level": { "start": { "purpose": "complete", "automaton": "lockStart" }, "locks": { "lockedStates": ["A"] } },
+      "automaton": {
+        "startStateId": "A",
+        "states": [{ "id": "A", "name": "Laufen", "selectedSensors": ["rockFront"] }, { "id": "B", "name": "Ende", "selectedSensors": [] }],
+        "transitions": [
+          { "id": "a1", "from": "A", "to": "A", "conditions": { "rockFront": false }, "actions": ["move", "move"] },
+          { "id": "a2", "from": "A", "to": "B", "conditions": { "rockFront": true }, "actions": ["turnLeft"] },
+          { "id": "b1", "from": "B", "to": "STOP", "conditions": {}, "actions": [] }
+        ]
+      },
+      "expected": { "changes": ["actions transition:a1"], "requirements": ["LOCKED_PART_CHANGED state:A lock=state"] }
+    },
+    {
+      "id": "LOCK-LOCKED-STATE-NEW-RULE",
+      "category": "requirements",
+      "description": "A new rule from a locked state breaks the state lock",
+      "level": { "start": { "purpose": "complete", "automaton": "lockStart" }, "locks": { "lockedStates": ["B"] } },
+      "automaton": {
+        "startStateId": "A",
+        "states": [{ "id": "A", "name": "Laufen", "selectedSensors": ["rockFront"] }, { "id": "B", "name": "Ende", "selectedSensors": [] }],
+        "transitions": [
+          { "id": "a1", "from": "A", "to": "A", "conditions": { "rockFront": false }, "actions": ["move"] },
+          { "id": "a2", "from": "A", "to": "B", "conditions": { "rockFront": true }, "actions": ["turnLeft"] },
+          { "id": "b1", "from": "B", "to": "STOP", "conditions": {}, "actions": [] },
+          { "id": "b2", "from": "B", "to": "A", "conditions": {}, "actions": ["move"] }
+        ]
+      },
+      "expected": { "changes": ["addRules transition:b2"], "requirements": ["LOCKED_PART_CHANGED state:B lock=state"] }
+    },
+    {
+      "id": "LOCK-LOCKED-STATE-REMOVED",
+      "category": "requirements",
+      "description": "Removing a locked state breaks its lock",
+      "level": { "start": { "purpose": "complete", "automaton": "lockStart" }, "locks": { "lockedStates": ["B"] } },
+      "automaton": {
+        "startStateId": "A",
+        "states": [{ "id": "A", "name": "Laufen", "selectedSensors": ["rockFront"] }],
+        "transitions": [
+          { "id": "a1", "from": "A", "to": "A", "conditions": { "rockFront": false }, "actions": ["move"] },
+          { "id": "a2", "from": "A", "to": "STOP", "conditions": { "rockFront": true }, "actions": ["turnLeft"] }
+        ]
+      },
+      "expected": { "changes": ["removeStates state:B", "removeRules transition:b1", "targets transition:a2"], "requirements": ["LOCKED_PART_CHANGED state:B lock=state"] }
+    },
+    {
+      "id": "LOCK-LOCKED-RULE",
+      "category": "requirements",
+      "description": "A locked rule with a new target breaks the rule lock and the kind lock",
+      "level": { "start": { "purpose": "fix", "automaton": "lockStart" }, "locks": { "editable": ["actions"], "lockedRules": ["b1"] } },
+      "automaton": {
+        "startStateId": "A",
+        "states": [{ "id": "A", "name": "Laufen", "selectedSensors": ["rockFront"] }, { "id": "B", "name": "Ende", "selectedSensors": [] }],
+        "transitions": [
+          { "id": "a1", "from": "A", "to": "A", "conditions": { "rockFront": false }, "actions": ["move"] },
+          { "id": "a2", "from": "A", "to": "B", "conditions": { "rockFront": true }, "actions": ["turnLeft"] },
+          { "id": "b1", "from": "B", "to": "A", "conditions": {}, "actions": [] }
+        ]
+      },
+      "expected": { "changes": ["targets transition:b1"], "requirements": ["LOCKED_PART_CHANGED transition:b1 lock=targets", "LOCKED_PART_CHANGED transition:b1 lock=rule"] }
+    },
+    {
+      "id": "LOCK-LOCKED-RULE-UNTOUCHED",
+      "category": "requirements",
+      "description": "Changing another rule keeps a rule lock",
+      "level": { "start": { "purpose": "fix", "automaton": "lockStart" }, "locks": { "lockedRules": ["b1"] } },
+      "automaton": {
+        "startStateId": "A",
+        "states": [{ "id": "A", "name": "Laufen", "selectedSensors": ["rockFront"] }, { "id": "B", "name": "Ende", "selectedSensors": [] }],
+        "transitions": [
+          { "id": "a1", "from": "A", "to": "B", "conditions": { "rockFront": false }, "actions": ["move"] },
+          { "id": "a2", "from": "A", "to": "B", "conditions": { "rockFront": true }, "actions": ["turnLeft"] },
+          { "id": "b1", "from": "B", "to": "STOP", "conditions": {}, "actions": [] }
+        ]
+      },
+      "expected": { "changes": ["targets transition:a1"], "requirements": [] }
+    },
+    {
+      "id": "LOCK-NO-LOCKS",
+      "category": "requirements",
+      "description": "A start program without locks: changes are listed, nothing is required",
+      "level": { "start": { "purpose": "fix", "automaton": "lockStart" } },
+      "automaton": {
+        "startStateId": "A",
+        "states": [{ "id": "A", "name": "Laufen", "selectedSensors": ["rockFront"] }, { "id": "B", "name": "Ende", "selectedSensors": [] }],
+        "transitions": [
+          { "id": "a1", "from": "A", "to": "A", "conditions": { "rockFront": false }, "actions": ["move"] },
+          { "id": "a2", "from": "A", "to": "B", "conditions": { "rockFront": true }, "actions": [] },
+          { "id": "b1", "from": "B", "to": "STOP", "conditions": {}, "actions": [] }
+        ]
+      },
+      "expected": { "changes": ["actions transition:a2"], "requirements": [] }
+    },
+    {
+      "id": "LOCK-ACCEPTING",
+      "category": "requirements",
+      "description": "Ja/Nein of acceptor states; a missing decision differs from Nein",
+      "level": {
+        "mode": "acceptor",
+        "acceptor": { "alphabet": ["none", "pink"], "stage": "acceptingStates", "words": [{ "id": "w1", "word": ["pink"], "expected": "accept" }] },
+        "start": { "purpose": "fix", "automaton": "odd" },
+        "locks": { "editable": ["conditions"] }
+      },
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "g",
+        "states": [
+          { "id": "g", "name": "gerade", "selectedSensors": ["blossomKind"], "accepting": true },
+          { "id": "u", "name": "ungerade", "selectedSensors": ["blossomKind"] }
+        ],
+        "transitions": [
+          { "id": "g0", "from": "g", "to": "g", "conditions": { "blossomKind": "none" }, "actions": ["move"] },
+          { "id": "g1", "from": "g", "to": "u", "conditions": { "blossomKind": "pink" }, "actions": ["move"] },
+          { "id": "u1", "from": "u", "to": "g", "conditions": { "blossomKind": "pink" }, "actions": ["move"] }
+        ]
+      },
+      "expected": { "changes": ["accepting state:g", "accepting state:u"], "requirements": ["LOCKED_PART_CHANGED state:g lock=accepting", "LOCKED_PART_CHANGED state:u lock=accepting"] }
+    },
+    {
+      "id": "LOCK-SNAPSHOT",
+      "category": "requirements",
+      "description": "A continue level compares against the learner's resolved start snapshot, not the example program",
+      "level": { "start": { "purpose": "continue", "automaton": "lockStart", "fromLevel": "L10-erste-schritte" }, "locks": { "editable": [] } },
+      "snapshot": {
+        "startStateId": "A",
+        "states": [{ "id": "A", "name": "Laufen", "selectedSensors": ["rockFront"] }, { "id": "B", "name": "Ende", "selectedSensors": [] }],
+        "transitions": [
+          { "id": "a1", "from": "A", "to": "A", "conditions": { "rockFront": false }, "actions": ["move"] },
+          { "id": "a2", "from": "A", "to": "B", "conditions": { "rockFront": true }, "actions": ["turnRight"] },
+          { "id": "b1", "from": "B", "to": "STOP", "conditions": {}, "actions": [] }
+        ]
+      },
+      "automaton": {
+        "startStateId": "A",
+        "states": [{ "id": "A", "name": "Laufen", "selectedSensors": ["rockFront"] }, { "id": "B", "name": "Ende", "selectedSensors": [] }],
+        "transitions": [
+          { "id": "a1", "from": "A", "to": "A", "conditions": { "rockFront": false }, "actions": ["move"] },
+          { "id": "a2", "from": "A", "to": "B", "conditions": { "rockFront": true }, "actions": ["turnRight"] },
+          { "id": "b1", "from": "B", "to": "STOP", "conditions": {}, "actions": [] }
+        ]
+      },
+      "expected": { "changes": [], "requirements": [] }
+    },
+    {
+      "id": "MAX-STATES-EXCEEDED",
+      "category": "requirements",
+      "description": "More states than maxStates is an open requirement",
+      "level": { "maxStates": 1 },
+      "automaton": "lockStart",
+      "expected": { "requirements": ["TOO_MANY_STATES automaton actual=2 max=1"] }
+    },
+    {
+      "id": "MAX-STATES-KEPT",
+      "category": "requirements",
+      "description": "Exactly maxStates states is fine",
+      "level": { "maxStates": 2 },
+      "automaton": "lockStart",
+      "expected": { "requirements": [] }
+    },
+    {
+      "id": "MAX-STATES-AND-LOCKS",
+      "category": "requirements",
+      "description": "Locks and the state limit are reported together",
+      "level": { "start": { "purpose": "complete", "automaton": "lockStart" }, "locks": { "editable": ["actions"] }, "maxStates": 2 },
+      "automaton": {
+        "startStateId": "A",
+        "states": [{ "id": "A", "name": "Laufen", "selectedSensors": ["rockFront"] }, { "id": "B", "name": "Ende", "selectedSensors": [] }, { "id": "C", "name": "Neu", "selectedSensors": [] }],
+        "transitions": [
+          { "id": "a1", "from": "A", "to": "A", "conditions": { "rockFront": false }, "actions": ["move"] },
+          { "id": "a2", "from": "A", "to": "B", "conditions": { "rockFront": true }, "actions": ["turnLeft"] },
+          { "id": "b1", "from": "B", "to": "STOP", "conditions": {}, "actions": [] }
+        ]
+      },
+      "expected": { "changes": ["addStates state:C"], "requirements": ["LOCKED_PART_CHANGED state:C lock=addStates", "TOO_MANY_STATES automaton actual=3 max=2"] }
+    },
+    {
+      "id": "EQ-SAME-LANGUAGE",
+      "category": "equivalence",
+      "description": "Even number of pink blossoms with two and with three states",
+      "alphabet": ["none", "pink"],
+      "stage": "explicit",
+      "a": "even2",
+      "b": "even3",
+      "expected": { "equivalent": true }
+    },
+    {
+      "id": "EQ-EMPTY-WORD",
+      "category": "equivalence",
+      "description": "Complementary languages differ on the empty word",
+      "alphabet": ["none", "pink"],
+      "stage": "explicit",
+      "a": "even2",
+      "b": "oddPinks",
+      "expected": { "equivalent": false, "shortest": [] }
+    },
+    {
+      "id": "EQ-SHORTEST-IN-ALPHABET-ORDER",
+      "category": "equivalence",
+      "description": "Every word of length 2 with a blossom second differs; the first in alphabet order wins",
+      "alphabet": ["none", "pink", "white"],
+      "stage": "explicit",
+      "a": "all3",
+      "b": "secondEmpty",
+      "expected": { "equivalent": false, "shortest": ["none", "pink"] }
+    },
+    {
+      "id": "EQ-CLASSIC-SILENT-NO-EQUALS-TRAP",
+      "category": "equivalence",
+      "description": "Stage 4: a missing rule (silent no) equals an explicit trap state",
+      "alphabet": ["none", "pink"],
+      "stage": "classic",
+      "a": "evenSilent",
+      "b": "evenTrap",
+      "expected": { "equivalent": true }
+    },
+    {
+      "id": "EQ-STAGE3-MISSING-RULE-IS-ERROR",
+      "category": "equivalence",
+      "description": "Stage 3: the same pair differs, because a missing rule is a failed run, not a no",
+      "alphabet": ["none", "pink"],
+      "stage": "acceptingStates",
+      "a": "evenSilent",
+      "b": "evenTrap",
+      "expected": { "equivalent": false, "shortest": ["none"] }
+    },
+    {
+      "id": "EQ-STAGE1-BOTH-FAIL",
+      "category": "equivalence",
+      "description": "Stage 1: both runs fail on the same words, so the acceptors agree",
+      "alphabet": ["none", "pink"],
+      "stage": "explicit",
+      "a": "evenSilent",
+      "b": "evenSilent4",
+      "expected": { "equivalent": true }
+    },
+    {
+      "id": "EQ-STAGE2-UNDECIDED-IS-ERROR",
+      "category": "equivalence",
+      "description": "Stage 2: an undecided end of word is a failed run and differs from Nein",
+      "alphabet": ["none", "pink"],
+      "stage": "readsForward",
+      "a": "alternateDecided",
+      "b": "alternateOpen",
+      "expected": { "equivalent": false, "shortest": ["none"] }
+    },
+    {
+      "id": "EQ-STAGE3-UNDECIDED-IS-NO",
+      "category": "equivalence",
+      "description": "Stage 3: a state without Ja/Nein says no",
+      "alphabet": ["none", "pink"],
+      "stage": "acceptingStates",
+      "a": "alternateDecided",
+      "b": "alternateOpen",
+      "expected": { "equivalent": true }
+    },
+    {
+      "id": "LVL-BUILD-START-OK",
+      "category": "levelValidation",
+      "description": "A fix level with locks, state limit and no split tool",
+      "level": {
+        "start": { "purpose": "fix", "automaton": "lockStart" },
+        "locks": { "editable": ["actions"], "lockedStates": ["B"], "lockedRules": ["a1"] },
+        "maxStates": 3,
+        "offerSplit": false,
+        "testCases": [
+          { "id": "a", "name": "Bis zum Felsen", "role": "main", "required": true, "visibility": "visible", "maxSteps": 20,
+            "world": { "width": 6, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [{ "x": 5, "y": 1 }], "bonsais": [], "blossoms": [] },
+            "successCriteria": { "all": [{ "type": "haltedNormally" }] } }
+        ]
+      },
+      "expected": { "errors": [] }
+    },
+    {
+      "id": "LVL-LOCKS-WITHOUT-START",
+      "category": "levelValidation",
+      "level": {
+        "locks": { "editable": [] },
+        "testCases": [
+          { "id": "a", "name": "Welt", "role": "main", "required": true, "visibility": "visible", "maxSteps": 20,
+            "world": { "width": 6, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [{ "x": 5, "y": 1 }], "bonsais": [], "blossoms": [] },
+            "successCriteria": { "all": [{ "type": "haltedNormally" }] } }
+        ]
+      },
+      "expected": { "errors": ["TASK_SPEC_MISMATCH"] }
+    },
+    {
+      "id": "LVL-LOCK-TARGET-MISSING",
+      "category": "levelValidation",
+      "level": {
+        "start": { "purpose": "fix", "automaton": "lockStart" },
+        "locks": { "lockedStates": ["Z"], "lockedRules": ["a1"] },
+        "testCases": [
+          { "id": "a", "name": "Welt", "role": "main", "required": true, "visibility": "visible", "maxSteps": 20,
+            "world": { "width": 6, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [{ "x": 5, "y": 1 }], "bonsais": [], "blossoms": [] },
+            "successCriteria": { "all": [{ "type": "haltedNormally" }] } }
+        ]
+      },
+      "expected": { "errors": ["LOCK_TARGET_MISSING"] }
+    },
+    {
+      "id": "LVL-CONTINUE-WITHOUT-FROM",
+      "category": "levelValidation",
+      "level": {
+        "start": { "purpose": "continue", "automaton": "lockStart" },
+        "testCases": [
+          { "id": "a", "name": "Welt", "role": "main", "required": true, "visibility": "visible", "maxSteps": 20,
+            "world": { "width": 6, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [{ "x": 5, "y": 1 }], "bonsais": [], "blossoms": [] },
+            "successCriteria": { "all": [{ "type": "haltedNormally" }] } }
+        ]
+      },
+      "expected": { "errors": ["TASK_SPEC_MISMATCH"] }
+    },
+    {
+      "id": "LVL-FIX-WITH-FROM",
+      "category": "levelValidation",
+      "level": {
+        "start": { "purpose": "fix", "automaton": "lockStart", "fromLevel": "L10-erste-schritte" },
+        "testCases": [
+          { "id": "a", "name": "Welt", "role": "main", "required": true, "visibility": "visible", "maxSteps": 20,
+            "world": { "width": 6, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [{ "x": 5, "y": 1 }], "bonsais": [], "blossoms": [] },
+            "successCriteria": { "all": [{ "type": "haltedNormally" }] } }
+        ]
+      },
+      "expected": { "errors": ["TASK_SPEC_MISMATCH"] }
+    },
+    {
+      "id": "LVL-CONTINUE-FROM-ITSELF",
+      "category": "levelValidation",
+      "level": {
+        "start": { "purpose": "continue", "automaton": "lockStart", "fromLevel": "LVL-CONTINUE-FROM-ITSELF" },
+        "testCases": [
+          { "id": "a", "name": "Welt", "role": "main", "required": true, "visibility": "visible", "maxSteps": 20,
+            "world": { "width": 6, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [{ "x": 5, "y": 1 }], "bonsais": [], "blossoms": [] },
+            "successCriteria": { "all": [{ "type": "haltedNormally" }] } }
+        ]
+      },
+      "expected": { "errors": ["TASK_SPEC_MISMATCH"] }
+    },
+    {
+      "id": "LVL-CONTINUE-OK",
+      "category": "levelValidation",
+      "level": {
+        "start": { "purpose": "continue", "automaton": "lockStart", "fromLevel": "L10-erste-schritte" },
+        "testCases": [
+          { "id": "a", "name": "Welt", "role": "main", "required": true, "visibility": "visible", "maxSteps": 20,
+            "world": { "width": 6, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [{ "x": 5, "y": 1 }], "bonsais": [], "blossoms": [] },
+            "successCriteria": { "all": [{ "type": "haltedNormally" }] } }
+        ]
+      },
+      "expected": { "errors": [] }
+    },
+    {
+      "id": "LVL-START-KIND",
+      "category": "levelValidation",
+      "description": "An acceptor as start program of a Mealy level",
+      "level": {
+        "start": { "purpose": "fix", "automaton": "odd" },
+        "testCases": [
+          { "id": "a", "name": "Welt", "role": "main", "required": true, "visibility": "visible", "maxSteps": 20,
+            "world": { "width": 6, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [{ "x": 5, "y": 1 }], "bonsais": [], "blossoms": [] },
+            "successCriteria": { "all": [{ "type": "haltedNormally" }] } }
+        ]
+      },
+      "expected": { "errors": ["START_KIND_MISMATCH"] }
+    },
+    {
+      "id": "LVL-START-STRUCTURE",
+      "category": "levelValidation",
+      "description": "A start program needs a valid structure",
+      "level": {
+        "start": {
+          "purpose": "fix",
+          "automaton": {
+            "startStateId": "A",
+            "states": [{ "id": "A", "name": "Laufen", "selectedSensors": [] }],
+            "transitions": [{ "id": "a1", "from": "A", "to": "Z", "conditions": {}, "actions": ["move"] }]
+          }
+        },
+        "testCases": [
+          { "id": "a", "name": "Welt", "role": "main", "required": true, "visibility": "visible", "maxSteps": 20,
+            "world": { "width": 6, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [{ "x": 5, "y": 1 }], "bonsais": [], "blossoms": [] },
+            "successCriteria": { "all": [{ "type": "haltedNormally" }] } }
+        ]
+      },
+      "expected": { "errors": ["TASK_SPEC_MISMATCH"] }
+    },
+    {
+      "id": "LVL-START-OVERLAP-ALLOWED",
+      "category": "levelValidation",
+      "description": "A start program may contain the bug to find: overlapping rules are allowed",
+      "level": {
+        "start": {
+          "purpose": "fix",
+          "automaton": {
+            "startStateId": "A",
+            "states": [{ "id": "A", "name": "Laufen", "selectedSensors": ["rockFront"] }],
+            "transitions": [
+              { "id": "a1", "from": "A", "to": "A", "conditions": { "rockFront": "any" }, "actions": ["move"] },
+              { "id": "a2", "from": "A", "to": "STOP", "conditions": { "rockFront": true }, "actions": [] }
+            ]
+          }
+        },
+        "testCases": [
+          { "id": "a", "name": "Welt", "role": "main", "required": true, "visibility": "visible", "maxSteps": 20,
+            "world": { "width": 6, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [{ "x": 5, "y": 1 }], "bonsais": [], "blossoms": [] },
+            "successCriteria": { "all": [{ "type": "haltedNormally" }] } }
+        ]
+      },
+      "expected": { "errors": [] }
+    },
+    {
+      "id": "LVL-DIRECT-MAX-STATES",
+      "category": "levelValidation",
+      "description": "Build options outside a program build level",
+      "level": {
+        "mode": "direct",
+        "maxStates": 2,
+        "testCases": [
+          { "id": "a", "name": "Welt", "role": "main", "required": true, "visibility": "visible", "maxSteps": 20,
+            "world": { "width": 6, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [{ "x": 5, "y": 1 }], "bonsais": [], "blossoms": [] },
+            "successCriteria": { "all": [{ "type": "haltedNormally" }] } }
+        ]
+      },
+      "expected": { "errors": ["TASK_SPEC_MISMATCH"] }
+    },
+    {
+      "id": "LVL-PREDICT-WITH-START",
+      "category": "levelValidation",
+      "level": {
+        "start": { "purpose": "fix", "automaton": "walker" },
+        "task": { "type": "predict", "program": "walker", "questions": [{ "id": "q1", "kind": "endCell", "testCaseId": "a" }] },
+        "testCases": [
+          { "id": "a", "name": "Welt", "role": "main", "required": true, "visibility": "visible", "maxSteps": 20,
+            "world": { "width": 6, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [{ "x": 5, "y": 1 }], "bonsais": [], "blossoms": [] },
+            "successCriteria": { "all": [{ "type": "haltedNormally" }] } }
+        ]
+      },
+      "expected": { "errors": ["TASK_SPEC_MISMATCH"] }
+    },
+    {
+      "id": "LVL-PREDICT-DIRECT",
+      "category": "levelValidation",
+      "level": {
+        "mode": "direct",
+        "task": { "type": "predict", "program": "walker", "questions": [{ "id": "q1", "kind": "endCell", "testCaseId": "a" }] },
+        "testCases": [
+          { "id": "a", "name": "Welt", "role": "main", "required": true, "visibility": "visible", "maxSteps": 20,
+            "world": { "width": 6, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [{ "x": 5, "y": 1 }], "bonsais": [], "blossoms": [] },
+            "successCriteria": { "all": [{ "type": "haltedNormally" }] } }
+        ]
+      },
+      "expected": { "errors": ["TASK_SPEC_MISMATCH"] }
+    },
+    {
+      "id": "LVL-PREDICT-OK",
+      "category": "levelValidation",
+      "level": {
+        "task": { "type": "predict", "program": "walker", "questions": [{ "id": "q1", "kind": "endCell", "testCaseId": "a" }, { "id": "q2", "kind": "stateAfter", "testCaseId": "a", "step": 30 }, { "id": "q3", "kind": "failingWorld" }] },
+        "testCases": [
+          { "id": "a", "name": "Welt", "role": "main", "required": true, "visibility": "visible", "maxSteps": 20,
+            "world": { "width": 6, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [{ "x": 5, "y": 1 }], "bonsais": [], "blossoms": [] },
+            "successCriteria": { "all": [{ "type": "haltedNormally" }] } }
+        ]
+      },
+      "expected": { "errors": [] }
+    },
+    {
+      "id": "LVL-PREDICT-PROGRAM-INVALID",
+      "category": "levelValidation",
+      "description": "A given program must pass validation, here the one-action rule of the level",
+      "level": {
+        "maxActionsPerRule": 1,
+        "task": { "type": "predict", "program": "walker", "questions": [{ "id": "q1", "kind": "endCell", "testCaseId": "a" }] },
+        "testCases": [
+          { "id": "a", "name": "Welt", "role": "main", "required": true, "visibility": "visible", "maxSteps": 20,
+            "world": { "width": 6, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [{ "x": 5, "y": 1 }], "bonsais": [], "blossoms": [] },
+            "successCriteria": { "all": [{ "type": "haltedNormally" }] } }
+        ]
+      },
+      "expected": { "errors": ["TASK_SPEC_MISMATCH"] }
+    },
+    {
+      "id": "LVL-PREDICT-WITHOUT-PROGRAM",
+      "category": "levelValidation",
+      "level": {
+        "task": { "type": "predict", "questions": [{ "id": "q1", "kind": "endCell", "testCaseId": "a" }] },
+        "testCases": [
+          { "id": "a", "name": "Welt", "role": "main", "required": true, "visibility": "visible", "maxSteps": 20,
+            "world": { "width": 6, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [{ "x": 5, "y": 1 }], "bonsais": [], "blossoms": [] },
+            "successCriteria": { "all": [{ "type": "haltedNormally" }] } }
+        ]
+      },
+      "expected": { "errors": ["TASK_SPEC_MISMATCH"] }
+    },
+    {
+      "id": "LVL-PREDICT-BELONGS-WITHOUT-PROGRAM",
+      "category": "levelValidation",
+      "level": {
+        "mode": "acceptor",
+        "acceptor": { "alphabet": ["none", "pink"], "stage": "classic", "words": [{ "id": "w1", "word": ["pink"], "expected": "accept" }, { "id": "w2", "word": [], "expected": "reject" }] },
+        "task": { "type": "predict", "questions": [{ "id": "q1", "kind": "belongs", "testCaseId": "w1" }] }
+      },
+      "expected": { "errors": [] }
+    },
+    {
+      "id": "LVL-QUESTION-TARGETS",
+      "category": "levelValidation",
+      "description": "Unknown world, failingWorld with a world, stateAfter without a step, a step on another kind",
+      "level": {
+        "task": {
+          "type": "predict",
+          "program": "walker",
+          "questions": [
+            { "id": "q1", "kind": "endCell", "testCaseId": "nope" },
+            { "id": "q2", "kind": "failingWorld", "testCaseId": "a" },
+            { "id": "q3", "kind": "stateAfter", "testCaseId": "a" },
+            { "id": "q4", "kind": "endCell", "testCaseId": "a", "step": 2 }
+          ]
+        },
+        "testCases": [
+          { "id": "a", "name": "Welt", "role": "main", "required": true, "visibility": "visible", "maxSteps": 20,
+            "world": { "width": 6, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [{ "x": 5, "y": 1 }], "bonsais": [], "blossoms": [] },
+            "successCriteria": { "all": [{ "type": "haltedNormally" }] } }
+        ]
+      },
+      "expected": { "errors": ["QUESTION_TARGET_MISSING"] }
+    },
+    {
+      "id": "LVL-QUESTION-KIND-MEALY",
+      "category": "levelValidation",
+      "description": "An acceptor question in a Mealy level",
+      "level": {
+        "task": { "type": "predict", "program": "walker", "questions": [{ "id": "q1", "kind": "verdict", "testCaseId": "a" }] },
+        "testCases": [
+          { "id": "a", "name": "Welt", "role": "main", "required": true, "visibility": "visible", "maxSteps": 20,
+            "world": { "width": 6, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [{ "x": 5, "y": 1 }], "bonsais": [], "blossoms": [] },
+            "successCriteria": { "all": [{ "type": "haltedNormally" }] } }
+        ]
+      },
+      "expected": { "errors": ["TASK_SPEC_MISMATCH"] }
+    },
+    {
+      "id": "LVL-QUESTION-KIND-ACCEPTOR",
+      "category": "levelValidation",
+      "description": "A Mealy question in an acceptor level",
+      "level": {
+        "mode": "acceptor",
+        "acceptor": { "alphabet": ["none", "pink"], "stage": "classic", "words": [{ "id": "w1", "word": ["pink"], "expected": "accept" }] },
+        "task": { "type": "predict", "program": "odd", "questions": [{ "id": "q1", "kind": "endCell", "testCaseId": "w1" }] }
+      },
+      "expected": { "errors": ["TASK_SPEC_MISMATCH"] }
+    },
+    {
+      "id": "LVL-QUESTION-DUPLICATE-ID",
+      "category": "levelValidation",
+      "level": {
+        "task": { "type": "predict", "program": "walker", "questions": [{ "id": "q1", "kind": "endCell", "testCaseId": "a" }, { "id": "q1", "kind": "steps", "testCaseId": "a" }] },
+        "testCases": [
+          { "id": "a", "name": "Welt", "role": "main", "required": true, "visibility": "visible", "maxSteps": 20,
+            "world": { "width": 6, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [{ "x": 5, "y": 1 }], "bonsais": [], "blossoms": [] },
+            "successCriteria": { "all": [{ "type": "haltedNormally" }] } }
+        ]
+      },
+      "expected": { "errors": ["TASK_SPEC_MISMATCH"] }
+    },
+    {
+      "id": "LVL-DISTINGUISH-OK",
+      "category": "levelValidation",
+      "description": "A distinguish level has no example words",
+      "level": {
+        "mode": "acceptor",
+        "acceptor": { "alphabet": ["none", "pink"], "stage": "classic", "words": [] },
+        "task": { "type": "distinguish", "programs": ["evenSilent", "evenTrap"], "names": ["Ada", "Bo"] }
+      },
+      "expected": { "errors": [] }
+    },
+    {
+      "id": "LVL-DISTINGUISH-WITH-WORDS",
+      "category": "levelValidation",
+      "level": {
+        "mode": "acceptor",
+        "acceptor": { "alphabet": ["none", "pink"], "stage": "classic", "words": [{ "id": "w1", "word": ["pink"], "expected": "accept" }] },
+        "task": { "type": "distinguish", "programs": ["evenSilent", "evenTrap"], "names": ["Ada", "Bo"] }
+      },
+      "expected": { "errors": ["TASK_SPEC_MISMATCH"] }
+    },
+    {
+      "id": "LVL-DISTINGUISH-MEALY",
+      "category": "levelValidation",
+      "description": "Distinguish needs an acceptor level and two acceptors",
+      "level": {
+        "task": { "type": "distinguish", "programs": ["evenSilent", "walker"], "names": ["Ada", "Bo"] },
+        "testCases": [
+          { "id": "a", "name": "Welt", "role": "main", "required": true, "visibility": "visible", "maxSteps": 20,
+            "world": { "width": 6, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [{ "x": 5, "y": 1 }], "bonsais": [], "blossoms": [] },
+            "successCriteria": { "all": [{ "type": "haltedNormally" }] } }
+        ]
+      },
+      "expected": { "errors": ["START_KIND_MISMATCH", "TASK_SPEC_MISMATCH"] }
+    },
+    {
+      "id": "LVL-DISTINGUISH-BLANK-NAME",
+      "category": "levelValidation",
+      "level": {
+        "mode": "acceptor",
+        "acceptor": { "alphabet": ["none", "pink"], "stage": "classic", "words": [] },
+        "task": { "type": "distinguish", "programs": ["evenSilent", "evenTrap"], "names": ["Ada", "  "] }
+      },
+      "expected": { "errors": ["TASK_SPEC_MISMATCH"] }
+    },
+    {
+      "id": "LVL-ACCEPTOR-BUILD-NO-WORDS",
+      "category": "levelValidation",
+      "description": "Only a distinguish level may have no example words",
+      "level": {
+        "mode": "acceptor",
+        "acceptor": { "alphabet": ["none", "pink"], "stage": "classic", "words": [] }
+      },
+      "expected": { "errors": ["NO_MAIN_TEST_CASE"] }
+    }
+  ]
+}
