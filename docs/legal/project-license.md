@@ -1,7 +1,7 @@
-# Projektlizenz – noch nicht entschieden
+# Project license – not yet decided
 
-**Status: OFFEN.** Für den eigenständig zu entwickelnden Code, die Dokumentation und die Produktionsgrafiken wurde **noch keine Veröffentlichungslizenz** ausgewählt. Das Repository enthält daher absichtlich keine Root-`LICENSE`-Datei. **Die MIT-Lizenz der Frameworks bedeutet nicht, dass unser gesamtes Projekt MIT-lizenziert wäre.**
+**Status: OPEN.** **No publication license** has been chosen yet for the code to be developed independently, the documentation and the production graphics. The repository therefore deliberately contains no root `LICENSE` file. **The MIT license of the frameworks does not mean that our entire project is MIT-licensed.**
 
-Es wird kein Code oder Asset aus Kara/KaraWeb übernommen. Vor öffentlicher Veröffentlichung und Annahme externer Beiträge ist eine Entscheidung für Code-/Dokumenten-/Asset-Lizenz sowie ggf. Contributor-Bedingungen notwendig. Bis dahin sind keine Wiederverwendungsrechte Dritter aus einer Projektlizenz zugesichert.
+No code or assets are taken from Kara/KaraWeb. Before public release and before accepting external contributions, a decision on the code/documentation/asset license and, if applicable, contributor terms is necessary. Until then, no reuse rights for third parties are granted through a project license.
 
-Bibliotheken sind separat gemäß ihren eigenen Lizenzen zu benutzen und deren Notice-Pflichten unabhängig von dieser Entscheidung zu beachten.
+Libraries are to be used separately under their own licenses, and their notice obligations must be observed independently of this decision.

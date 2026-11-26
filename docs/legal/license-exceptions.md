@@ -1,7 +1,7 @@
-# Lizenz-Ausnahmen
+# License exceptions
 
-Begründete Ausnahmen von der Allowlist in ADR-027. Jede Zeile braucht Paket, exakte Version, SPDX-Lizenz, Verwendung (ausgeliefert oder nur Entwicklung), Begründung, Datum und Freigabe. Ohne Eintrag hier lässt die Lizenzprüfung die CI scheitern.
+Justified exceptions to the allowlist in ADR-027. Each row needs the package, exact version, SPDX license, usage (shipped or development only), rationale, date and approval. Without an entry here, the license check makes CI fail.
 
-| Paket | Version | Lizenz | Verwendung | Begründung | Datum | Freigabe |
+| Package | Version | License | Usage | Rationale | Date | Approval |
 |---|---|---|---|---|---|---|
-| – | – | – | – | Derzeit keine Ausnahmen | – | – |
+| – | – | – | – | Currently no exceptions | – | – |

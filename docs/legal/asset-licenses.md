@@ -1,19 +1,19 @@
-# Assets – Herkunft und Lizenzstatus
+# Assets – provenance and license status
 
-**Referenzgrafiken:** KI-generierte Bilder aus dieser Projektkonversation. Sie wurden für das visuelle Konzept erzeugt und sind in `assets-manifest.json` (Dateihash/Dateiname/Zweck/Quelle) und `docs/design/references/ASSET_PROVENANCE.md` verzeichnet. Nicht als einzelne Sprite-Bilddateien übernehmen: Proportionen, Labels und Funktionsdarstellungen können fehlerhaft sein.
+**Reference graphics:** AI-generated images from this project conversation. They were created for the visual concept and are listed in `assets-manifest.json` (file hash/file name/purpose/source) and `docs/design/references/ASSET_PROVENANCE.md`. Do not adopt them as individual sprite image files: proportions, labels and depictions of functions may be wrong.
 
-**Freigabe des Projektinhabers (25.11.2026):** Der Projektinhaber hat die Referenzbilder in `docs/design/references` selbst generiert und ihre Verwendung freigegeben. Für den Panda (M6) wurde daraus nur die Formensprache übernommen (runder großer Kopf, kleiner Körper, schräge Augenflecken mit Glanzpunkt, Wangenröte); die Sprites sind neu gezeichnete Vektorformen ohne übernommene Bilddaten, weil die Referenzbilder Größen- und Richtungswidersprüche enthalten (siehe `ASSET_PROVENANCE.md`).
+**Release by the project owner (2026-11-25):** the project owner generated the reference images in `docs/design/references` personally and released them for use. For the panda (M6), only the design language was taken from them (large round head, small body, slanted eye patches with a highlight, rosy cheeks); the sprites are newly drawn vector shapes without any adopted image data, because the reference images contain contradictions in size and direction (see `ASSET_PROVENANCE.md`).
 
-**Produktionsgrafiken:** Vom Coding-Agenten eigenständig zu erstellen und je Asset mit Quelle/Autor/Erstellungsdatum/Verwendungsrechten in einer aktualisierten Asset-Liste zu dokumentieren. Bei externen Icons/Fonts erst Lizenz des konkreten Pakets/Fonts prüfen; keine unlizenzierte Schriftdatei in das Projekt aufnehmen.
+**Production graphics:** to be created independently by the coding agent and documented per asset with source/author/creation date/usage rights in an updated asset list. For external icons/fonts, first check the license of the specific package/font; do not add any unlicensed font file to the project.
 
-### Erfasste Produktionsgrafiken (Stand 25.11.2026, M3)
+### Recorded production graphics (as of 2026-11-25, M3)
 
-| Datei | Herkunft | Autor | Erstellt | Rechte |
+| File | Origin | Author | Created | Rights |
 |---|---|---|---|---|
-| `src/assets/sprites/panda-<north|east|south>[-stepA|-stepB|-bend|-happy].svg` (15 Dateien, M6) | erzeugt mit `tools/generate-panda-sprites.mjs` aus gemeinsamen Vektorformen (ersetzt die drei M3-Pandas) | Coding-Agent (Claude) im Auftrag des Projekts | 25.11.2026 | eigenes Werk, Projektlizenz offen; Formensprache angelehnt an die Referenzbilder des Projektinhabers (siehe unten) |
-| `src/assets/sprites/blossom.svg`, `rock.svg`, `bonsai.svg` | handgeschriebenes SVG in diesem Repository | Coding-Agent (Claude) im Auftrag des Projekts | 25.11.2026 | eigenes Werk, Projektlizenz offen |
-| `public/icons/favicon.svg`, `icon-192.png`, `icon-512.png`, `maskable-512.png`, `apple-touch-icon.png` (M6) | gerendert mit `tools/render-icons.mjs` aus `panda-south.svg` | Coding-Agent (Claude) im Auftrag des Projekts | 25.11.2026 | eigenes Werk, Projektlizenz offen |
+| `src/assets/sprites/panda-<north|east|south>[-stepA|-stepB|-bend|-happy].svg` (15 files, M6) | generated with `tools/generate-panda-sprites.mjs` from shared vector shapes (replaces the three M3 pandas) | coding agent (Claude) on behalf of the project | 2026-11-25 | own work, project license open; design language based on the project owner's reference images (see below) |
+| `src/assets/sprites/blossom.svg`, `rock.svg`, `bonsai.svg` | hand-written SVG in this repository | coding agent (Claude) on behalf of the project | 2026-11-25 | own work, project license open |
+| `public/icons/favicon.svg`, `icon-192.png`, `icon-512.png`, `maskable-512.png`, `apple-touch-icon.png` (M6) | rendered with `tools/render-icons.mjs` from `panda-south.svg` | coding agent (Claude) on behalf of the project | 2026-11-25 | own work, project license open |
 
-Die Sprites sind nicht aus den Referenzbildern ausgeschnitten oder nachgezeichnet, sondern frei als Vektorformen nach dem Styleguide entworfen; sie enthalten keine fremden Bilddaten, Fonts oder externen Verweise. Hashes und Abmessungen stehen in `assets-manifest.json` (Rolle `production`), Pflege über `python tools/update_asset_manifest.py`. UI-Schrift: Systemschriften, keine eingebetteten Fonts.
+The sprites are not cut out of or traced from the reference images, but freely designed as vector shapes following the style guide; they contain no third-party image data, fonts or external references. Hashes and dimensions are in `assets-manifest.json` (role `production`), maintained via `python tools/update_asset_manifest.py`. UI font: system fonts, no embedded fonts.
 
-**Projektlizenz:** für eigene Assets noch offen (`project-license.md`). Vor öffentlichen Releases Rechte/Asset-Provenienz und Darstellung der Marke „Panda Garden“ gesondert überprüfen.
+**Project license:** still open for our own assets (`project-license.md`). Before public releases, review rights/asset provenance and the presentation of the "Panda Garden" brand separately.
