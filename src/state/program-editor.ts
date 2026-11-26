@@ -26,8 +26,9 @@ import {
   toggleSensor,
   type AutomatonEdit,
 } from '../core/automaton-commands'
-import type { Diagnostic, ValidationReport } from '../core/diagnostics'
-import type { ActionId, Automaton, ConditionValue, SensorId, WordSymbol } from '../core/types'
+import { error, type Diagnostic, type ValidationReport } from '../core/diagnostics'
+import { newLockViolations } from '../core/locks'
+import type { ActionId, Automaton, ConditionValue, EditLocks, SensorId, WordSymbol } from '../core/types'
 import { t } from '../i18n'
 import { autoLayout, placeMissing, type NodePosition } from './graph-layout'
 import {
@@ -68,6 +69,12 @@ export interface ProgramEditorState {
    * every sensor (sandbox, own levels). Sensors a state already uses always stay visible.
    */
   readonly availableSensors?: readonly SensorId[]
+  /** Given programs of „Was passiert?“ and „Gleich oder verschieden?“: every edit is refused (PD-034). */
+  readonly readOnly?: boolean
+  /** Levels with a start program: edits that break a lock are refused (ADR-096). */
+  readonly start?: { readonly automaton: Automaton; readonly locks?: EditLocks }
+  /** `false`: „In Einzelschritte aufteilen“ is not offered (ADR-101). */
+  readonly offerSplit?: boolean
 }
 
 /** In help stages 3-4 a new state's end of word is already "no"; in stages 1-2 it stays open. */
@@ -146,8 +153,14 @@ function edit(
   selection?: Selection,
 ): ProgramEditorState {
   const doc = currentProgram(s)
+  if (s.readOnly === true) return { ...s, rejection: error('READ_ONLY_PROGRAM', { kind: 'automaton' }) }
   const result = fn(doc.automaton)
   if (!result.ok) return { ...s, rejection: result.diagnostic }
+  const broken =
+    s.start === undefined
+      ? undefined
+      : newLockViolations(s.start.automaton, doc.automaton, result.automaton, s.start.locks)[0]
+  if (broken !== undefined) return { ...s, rejection: broken }
   const next: ProgramDocument = {
     automaton: result.automaton,
     layout: layout === undefined ? doc.layout : layout(doc, result.automaton),
@@ -304,7 +317,7 @@ export function createProgramEditorStore(initial: ProgramEditorState = initialPr
           const a = currentAutomaton(s)
           const rule = a.transitions.find((x) => x.id === id)
           const count = splitCount(a, id)
-          if (rule === undefined || count === 0) return s
+          if (rule === undefined || count === 0 || s.offerSplit === false) return s
           const stateIds = freeIds(
             's',
             a.states.map((st) => st.id),
@@ -329,6 +342,7 @@ export function createProgramEditorStore(initial: ProgramEditorState = initialPr
       },
       moveNode: (id, position, gesture) => {
         update((s) => {
+          if (s.readOnly === true) return s
           const doc = currentProgram(s)
           const rounded = { x: Math.round(position.x), y: Math.round(position.y) }
           const current = layoutOf(doc)
@@ -344,7 +358,7 @@ export function createProgramEditorStore(initial: ProgramEditorState = initialPr
       arrange: () => {
         update((s) => {
           const doc = currentProgram(s)
-          if (isAutoLayout(doc)) return s
+          if (isAutoLayout(doc) || s.readOnly === true) return s
           return { ...s, history: commit(s.history, { ...doc, layout: {} }) }
         })
       },

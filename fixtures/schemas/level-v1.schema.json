@@ -86,6 +86,175 @@
       "minimum": 1,
       "maximum": 20
     },
+    "maxStates": {
+      "description": "Build levels: at most this many states, a requirement that blocks completion but not runs (PD-034, ADR-101).",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50
+    },
+    "offerSplit": {
+      "description": "false: „In Einzelschritte aufteilen“ is not offered; the learner converts by hand (PD-034, ADR-101).",
+      "type": "boolean"
+    },
+    "start": {
+      "description": "Build levels with a given start program: „Finde den Fehler“ (fix), „Ergänze das Programm“ (complete) or „Baue weiter“ (continue, ADR-096, ADR-097).",
+      "type": "object",
+      "required": [
+        "purpose",
+        "automaton"
+      ],
+      "properties": {
+        "purpose": {
+          "enum": [
+            "fix",
+            "complete",
+            "continue"
+          ]
+        },
+        "automaton": {
+          "$ref": "automaton-v1.schema.json"
+        },
+        "fromLevel": {
+          "description": "continue: the level whose program is taken over when it passes there.",
+          "$ref": "common-v1.schema.json#/$defs/id"
+        }
+      },
+      "additionalProperties": false
+    },
+    "locks": {
+      "description": "Only with start: what the learner may change compared with the start program (ADR-096).",
+      "type": "object",
+      "properties": {
+        "editable": {
+          "type": "array",
+          "maxItems": 9,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "addStates",
+              "removeStates",
+              "sensors",
+              "addRules",
+              "removeRules",
+              "conditions",
+              "actions",
+              "targets",
+              "accepting"
+            ]
+          }
+        },
+        "lockedStates": {
+          "type": "array",
+          "maxItems": 50,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common-v1.schema.json#/$defs/stateId"
+          }
+        },
+        "lockedRules": {
+          "type": "array",
+          "maxItems": 500,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common-v1.schema.json#/$defs/id"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "task": {
+      "description": "Missing: build a program. predict: „Was passiert?“ questions about a given program; distinguish: „Gleich oder verschieden?“ with two acceptors (PD-034, ADR-098, ADR-099, ADR-100).",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "questions"
+          ],
+          "properties": {
+            "type": {
+              "const": "predict"
+            },
+            "program": {
+              "$ref": "automaton-v1.schema.json"
+            },
+            "questions": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 10,
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "kind"
+                ],
+                "properties": {
+                  "id": {
+                    "$ref": "common-v1.schema.json#/$defs/id"
+                  },
+                  "kind": {
+                    "enum": [
+                      "endCell",
+                      "endFacing",
+                      "outcome",
+                      "endState",
+                      "stateAfter",
+                      "steps",
+                      "blossomsLeft",
+                      "failingWorld",
+                      "verdict",
+                      "belongs"
+                    ]
+                  },
+                  "testCaseId": {
+                    "$ref": "common-v1.schema.json#/$defs/id"
+                  },
+                  "step": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 30
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "programs",
+            "names"
+          ],
+          "properties": {
+            "type": {
+              "const": "distinguish"
+            },
+            "programs": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "$ref": "automaton-v1.schema.json"
+              }
+            },
+            "names": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
     "sourceLevel": {
       "$ref": "common-v1.schema.json#/$defs/levelRef",
       "description": "Original level of a copy (PD-002, PD-008)."

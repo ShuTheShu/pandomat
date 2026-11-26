@@ -42,6 +42,7 @@ Priority: Where this document contradicts older concepts or mockups, this docume
 - **Every** shipped level must have a machine-readable reference Mealy automaton that matches its level revision.
 - The reference automaton must pass all required test worlds of the level without changes.
 - CI runs these reference automata **headless with the same core engine** as the app.
+- *Amended by PD-034:* a „Was passiert?“ (predict) level has no reference: its given program plays that role, and CI proves that every question has a defined answer. A „Gleich oder verschieden?“ (distinguish) level has a stored reference answer (a word or „same“) that CI verifies. A level with a start program has a reference that respects its locks; CI also proves that the start program of a „Finde den Fehler“ (fix) or „Ergänze das Programm“ (complete) level does **not** pass.
 - Success requires a regular end in the stop state **and** all success criteria. Simulation errors, timeouts and step limit violations count as failure.
 - Every level defines a finite, documented step limit; CI runs must not hang.
 - Reference solutions may live in a separate fixture folder; they need not be shown in the learning UI or included in the shipped level pack.
@@ -57,6 +58,7 @@ Priority: Where this document contradicts older concepts or mockups, this docume
 - A progress entry is bound at least to `levelId` **and** `levelRevision`; custom copies have their own level IDs.
 - Status values: `notStarted`, `inProgress`, `completed`.
 - `completed` is only given after a successful run over **all required test worlds**. Manually marking a level as completed is not required in the MVP.
+- *Amended by PD-034:* completion means that every required item is done: all required test worlds or example words, no broken lock and no exceeded state limit; in a predict level every question answered correctly; in a distinguish level a correct answer.
 - Keep the latest work in the project, separate from level progress. A repeated run must not reset an already confirmed completion of the same revision.
 - With a new level revision, the old completion stays traceable but is not silently carried over to the new revision. Shown, for example, as „Neue Version verfügbar – erneut lösen“ (New version available – solve again).
 - After reinstalling, clearing app data or changing devices, local progress is not guaranteed without a backup. The UI must state this limit clearly.
@@ -121,7 +123,7 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 - v1 ships an ordered learning path of at least six levels. The shipped levels come from `src/content/levels/builtin-levels.json` (since M6.5: 32 levels in 7 chapters with optional puzzle branches, ADR-035; since 2026-11-26: 49 levels in 9 chapters; since the one-action chapter (PD-032): 53 levels in 10 chapters with three guide levels, PD-012, PD-013; order and chapters in `src/content/learn-path.json`); they pass the real core engine with their reference automata from `fixtures/levels/seed-reference-automata.json` (CI test `tests/golden/reference-levels.test.ts`).
 - Across the learning path, each proven by the reference automata:
   - at least **two** levels need a reference automaton with **≥ 2 normal states**,
-  - each of the five actions and each of the six sensors occurs in at least one Mealy reference automaton; acceptor levels do not count for this,
+  - each of the five actions and each of the six sensors occurs in at least one Mealy reference automaton; acceptor levels do not count for this, and neither do predict or distinguish levels (PD-034),
   - at least one reference run crosses a torus edge.
 - All built-in levels are accessible immediately; the order is a recommendation, not an unlock.
 - Built-in level IDs are descriptive slugs (`L01-…`); custom levels get `custom-<UUID v4>`. Whether a level is built in, and therefore read-only, follows only from its origin in the app bundle, **never** from a field in the file. An import with the ID of a built-in level is offered as a copy with a new ID.
@@ -345,6 +347,26 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 
 - A state selects at most one of the sensors „Auf Blüte“ (`onBlossom`) and „Blüte?“ (`blossomKind`); both ask for the blossom under the panda. A state therefore selects at most five of the six sensors (PD-007, schema).
 - Both together are the structure error `EXCLUSIVE_SENSORS`; a sensor selected twice is `DUPLICATE_SENSOR`. The editor locks the other sensor and says why.
+
+## PD-034 – Further task types
+
+*Decided on 2026-11-26 by the project owner ("Das Konzept mit den Empfehlungen sieht gut aus, setze das so um." – The concept with its recommendations looks good, implement it like that), based on [`../concepts/task-types.md`](../concepts/task-types.md) with every recommendation of its section 7.3 accepted; implemented in ADR-096 to ADR-101.*
+
+- Besides building a program from an empty table, levels may ask for five further activities:
+  - **„Was passiert?“** (What happens?, predict): the learner reads a given program and predicts end cell, facing, outcome („hält an“ – halts, „Fehler“ – error, „hört nie auf“ – never stops), state, state after step *k*, step count, blossoms left, the failing test world, or an acceptor's verdict; or says by hand whether a word belongs to a language.
+  - **„Finde den Fehler“** (Find the bug, fix): a given program fails at least one test world; the learner repairs it.
+  - **„Ergänze das Programm“** (Complete the program, complete): part of a program is given and locked; the learner fills the open part.
+  - **„Baue weiter“** (Build on it, continue): the learner's own program of a previous level is taken over, and only some kinds of change are allowed (mirror, extend, complement, split into single steps).
+  - **„Gleich oder verschieden?“** (Same or different?, distinguish): two visible acceptors; the learner finds a word on which they answer differently, or says „Sie sagen immer dasselbe“ (they always agree).
+- Ground rules: every check is deterministic and uses only visible data; no scores, stars, timers or attempt counters (PD-021); a wrong answer gives feedback and another try; the same engine computes every answer; table and keyboard first.
+- Predict levels run the given program only after an answer is entered, or with „Ich weiß es nicht – zeig es mir“ (I don't know – show me), which counts as strong help (ADR-048). „Hört nie auf“ is only correct when the run provably repeats a configuration.
+- Locks and the state limit are requirements: they block completion, never a run. A state limit is never an optional bonus goal (PD-021).
+- „Baue weiter“ without a passing program of the previous level starts with the level's example program and says so; „Mit dem Beispielprogramm neu beginnen“ (restart with the example program) is always offered.
+- In the first level that splits action sequences by hand, „In Einzelschritte aufteilen“ is not offered (`offerSplit: false`); later levels offer it.
+- The app may check internally whether two acceptors are equivalent; the method is never shown to learners. A hidden judge automaton is not used.
+- Lesson sections „Denk nach“ (think about it) with „Antwort zeigen“ (show answer) are allowed sparingly; they are not checked, stored or counted.
+- Format: optional fields in schema version 1 (before 1.0.0 is published).
+- The first wave adds one main level per type and chapter and converts L09 „Spiegelbild“ and L50 „Kehrtwende – einzeln“ into „Baue weiter“ levels; whether some existing puzzle levels are replaced is decided after a test with children. Matching programs, counterexample worlds and a judge oracle come later, each with its own decision.
 
 ## Non-goals for version 1
 

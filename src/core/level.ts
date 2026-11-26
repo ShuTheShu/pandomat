@@ -1,12 +1,22 @@
 // Level validation and success criteria (level-and-project-model.md §2, PD-005, diagnostics §5).
 import { normalizeAlphabet, wordKey, wordWorld, type AcceptorContext } from './acceptor'
-import { NO_PROGRAM_RULES, type ProgramRules } from './automaton'
+import {
+  automatonStructureErrors,
+  isAcceptor,
+  NO_PROGRAM_RULES,
+  validateAutomaton,
+  type ProgramRules,
+} from './automaton'
 import { error, warning, type Diagnostic, type ValidationReport } from './diagnostics'
 import { LIMITS } from './limits'
+import { locksRespected, missingLockTargets } from './locks'
 import {
   levelMode,
+  taskType,
   type AcceptorSpec,
+  type Automaton,
   type Level,
+  type Question,
   type SuccessCriterion,
   type TestCase,
   type Word,
@@ -101,7 +111,6 @@ export function testCasesOf(level: Level): readonly TestCase[] {
   return level.acceptor.words.map((w, i) => wordTestCase(w.id, w.word, i === 0))
 }
 
-/** Alphabet and help stage of an acceptor level; undefined for other levels. */
 /** The rules a level sets for its programs (PD-011). */
 export function programRulesOf(level: Pick<Level, 'maxActionsPerRule'>): ProgramRules {
   return level.maxActionsPerRule === undefined
@@ -109,6 +118,7 @@ export function programRulesOf(level: Pick<Level, 'maxActionsPerRule'>): Program
     : { maxActionsPerRule: level.maxActionsPerRule }
 }
 
+/** Alphabet and help stage of an acceptor level; undefined for other levels. */
 export function acceptorContextOf(level: Pick<Level, 'acceptor'>): AcceptorContext | undefined {
   const spec = level.acceptor
   return spec === undefined ? undefined : { alphabet: spec.alphabet, stage: spec.stage }
@@ -137,7 +147,9 @@ function acceptorLevelDiagnostics(level: Level, spec: AcceptorSpec): ValidationR
       }),
     )
   }
-  if (spec.words.length === 0) errors.push(error('NO_MAIN_TEST_CASE', levelTarget))
+  // A distinguish level has no example words: the learner finds the word (PD-034).
+  if (spec.words.length === 0 && taskType(level) !== 'distinguish')
+    errors.push(error('NO_MAIN_TEST_CASE', levelTarget))
   const ids = new Set<string>()
   const words = new Set<string>()
   for (const entry of spec.words) {
@@ -166,7 +178,118 @@ function acceptorLevelDiagnostics(level: Level, spec: AcceptorSpec): ValidationR
   return { errors, warnings }
 }
 
+/** Highest step a `stateAfter` question may ask about (concept §2.4: runs short enough to trace). */
+export const QUESTION_STEP_MAX = 30
+/** At most this many questions in a „Was passiert?“ level. */
+export const QUESTIONS_MAX = 10
+
+const ACCEPTOR_QUESTIONS = new Set<Question['kind']>(['verdict', 'belongs'])
+
+/** A given program must run (predict, distinguish); a start program only needs a valid structure. */
+function givenProgramErrors(level: Level, part: string, program: Automaton, mustRun: boolean): Diagnostic[] {
+  const levelTarget = { kind: 'level', id: level.id } as const
+  if ((levelMode(level) === 'acceptor') !== isAcceptor(program))
+    return [error('START_KIND_MISMATCH', levelTarget, { part })]
+  const errors = mustRun
+    ? validateAutomaton(program, acceptorContextOf(level), programRulesOf(level)).errors
+    : automatonStructureErrors(program)
+  const first = errors[0]
+  return first === undefined ? [] : [error('TASK_SPEC_MISMATCH', levelTarget, { part, code: first.code })]
+}
+
+function questionDiagnostics(level: Level, questions: readonly Question[]): Diagnostic[] {
+  const errors: Diagnostic[] = []
+  const acceptor = levelMode(level) === 'acceptor'
+  const worldIds = new Set(testCasesOf(level).map((tc) => tc.id))
+  if (questions.length === 0 || questions.length > QUESTIONS_MAX)
+    errors.push(error('TASK_SPEC_MISMATCH', { kind: 'level', id: level.id }, { part: 'questions' }))
+  const ids = new Set<string>()
+  for (const q of questions) {
+    const target = { kind: 'level', id: level.id, path: `task.questions.${q.id}` } as const
+    if (ids.has(q.id)) errors.push(error('TASK_SPEC_MISMATCH', target, { part: 'questionId' }))
+    ids.add(q.id)
+    if (ACCEPTOR_QUESTIONS.has(q.kind) !== acceptor)
+      errors.push(error('TASK_SPEC_MISMATCH', target, { part: 'questionKind' }))
+    const needsWorld = q.kind !== 'failingWorld'
+    const worldOk = needsWorld
+      ? q.testCaseId !== undefined && worldIds.has(q.testCaseId)
+      : q.testCaseId === undefined
+    const stepOk =
+      q.kind === 'stateAfter'
+        ? q.step !== undefined && Number.isInteger(q.step) && q.step >= 1 && q.step <= QUESTION_STEP_MAX
+        : q.step === undefined
+    if (!worldOk || !stepOk) errors.push(error('QUESTION_TARGET_MISSING', target, { question: q.id }))
+  }
+  return errors
+}
+
+/**
+ * The fields of the further task types (PD-034): start program, locks and state limit only in build
+ * levels; questions only in predict levels; two acceptors only in distinguish levels.
+ */
+function taskDiagnostics(level: Level): Diagnostic[] {
+  const levelTarget = { kind: 'level', id: level.id } as const
+  const errors: Diagnostic[] = []
+  const mismatch = (part: string) => error('TASK_SPEC_MISMATCH', levelTarget, { part })
+  const build = taskType(level) === 'build' && levelMode(level) !== 'direct'
+  if (
+    !build &&
+    (level.start !== undefined || level.maxStates !== undefined || level.offerSplit !== undefined)
+  )
+    errors.push(mismatch('buildOnly'))
+  if (level.locks !== undefined && level.start === undefined) errors.push(mismatch('locks'))
+  if (
+    level.maxStates !== undefined &&
+    !(Number.isInteger(level.maxStates) && level.maxStates >= 1 && level.maxStates <= LIMITS.statesMax)
+  )
+    errors.push(mismatch('maxStates'))
+  const start = level.start
+  if (start !== undefined) {
+    errors.push(...givenProgramErrors(level, 'start', start.automaton, false))
+    if ((start.purpose === 'continue') !== (start.fromLevel !== undefined) || start.fromLevel === level.id)
+      errors.push(mismatch('fromLevel'))
+    const missing = level.locks === undefined ? [] : missingLockTargets(start.automaton, level.locks)
+    if (missing.length > 0)
+      errors.push(error('LOCK_TARGET_MISSING', levelTarget, { ids: missing.join(', ') }))
+  }
+  const task = level.task
+  if (task?.type === 'predict') {
+    if (levelMode(level) === 'direct') errors.push(mismatch('mode'))
+    if (task.program !== undefined) errors.push(...givenProgramErrors(level, 'program', task.program, true))
+    else if (task.questions.some((q) => q.kind !== 'belongs')) errors.push(mismatch('program'))
+    errors.push(...questionDiagnostics(level, task.questions))
+  }
+  if (task?.type === 'distinguish') {
+    if (levelMode(level) !== 'acceptor' || (level.acceptor?.words.length ?? 0) > 0)
+      errors.push(mismatch('mode'))
+    for (const [i, program] of task.programs.entries())
+      errors.push(...givenProgramErrors(level, `programs.${String(i)}`, program, true))
+    if (task.names.some((n) => n.trim() === '' || n.length > 40)) errors.push(mismatch('names'))
+  }
+  return errors
+}
+
+/**
+ * Requirements that block completion but not runs (PD-034): the locks against the start program
+ * (`start`: the learner's resolved start snapshot, else the level's own) and the state limit.
+ */
+export function levelRequirements(level: Level, automaton: Automaton, start?: Automaton): Diagnostic[] {
+  const base = start ?? level.start?.automaton
+  const locks = base === undefined ? [] : locksRespected(base, automaton, level.locks)
+  const max = level.maxStates
+  const tooMany =
+    max !== undefined && automaton.states.length > max
+      ? [error('TOO_MANY_STATES', { kind: 'automaton' }, { actual: automaton.states.length, max })]
+      : []
+  return [...locks, ...tooMany]
+}
+
 export function validateLevel(level: Level): ValidationReport {
+  const base = baseLevelDiagnostics(level)
+  return { errors: [...base.errors, ...taskDiagnostics(level)], warnings: base.warnings }
+}
+
+function baseLevelDiagnostics(level: Level): ValidationReport {
   const levelTarget = { kind: 'level', id: level.id } as const
   const acceptor = levelMode(level) === 'acceptor'
   if (acceptor !== (level.acceptor !== undefined)) {

@@ -150,6 +150,86 @@ export interface LevelMetadata {
   readonly tags?: readonly string[]
 }
 
+/**
+ * Why a level gives a start program (PD-034): „Finde den Fehler“ (`fix`), „Ergänze das Programm“
+ * (`complete`) or „Baue weiter“ (`continue`, taken over from a previous level).
+ */
+export const START_PURPOSES = ['fix', 'complete', 'continue'] as const
+export type StartPurpose = (typeof START_PURPOSES)[number]
+
+export interface LevelStart {
+  readonly purpose: StartPurpose
+  /** The given program; for `continue` the fallback when the learner has no passing program there. */
+  readonly automaton: Automaton
+  /** `continue`: the didactic predecessor whose program is taken over (ADR-097). */
+  readonly fromLevel?: string
+}
+
+/** Kinds of change a level may forbid (ADR-096); renaming states and moving nodes are always allowed. */
+export const EDIT_KINDS = [
+  'addStates',
+  'removeStates',
+  'sensors',
+  'addRules',
+  'removeRules',
+  'conditions',
+  'actions',
+  'targets',
+  'accepting',
+] as const
+export type EditKind = (typeof EDIT_KINDS)[number]
+
+export interface EditLocks {
+  /** What may change compared with the start program; missing = everything. */
+  readonly editable?: readonly EditKind[]
+  /** These states (sensors, Ja/Nein and their rules) stay exactly as in the start program. */
+  readonly lockedStates?: readonly string[]
+  /** These rules stay exactly as in the start program. */
+  readonly lockedRules?: readonly string[]
+}
+
+/** Questions of a „Was passiert?“ level (PD-034, ADR-098); answers are computed, never stored. */
+export const QUESTION_KINDS = [
+  'endCell',
+  'endFacing',
+  'outcome',
+  'endState',
+  'stateAfter',
+  'steps',
+  'blossomsLeft',
+  'failingWorld',
+  'verdict',
+  'belongs',
+] as const
+export type QuestionKind = (typeof QUESTION_KINDS)[number]
+
+export interface Question {
+  readonly id: string
+  readonly kind: QuestionKind
+  /** World or example word the question is about; missing only for `failingWorld`. */
+  readonly testCaseId?: string
+  /** `stateAfter`: the step number (1 … 30). */
+  readonly step?: number
+}
+
+/** How a run ends, as a „Wie endet der Lauf?“ answer; `neverStops` only with a proven cycle. */
+export const RUN_OUTCOMES = ['halts', 'error', 'neverStops'] as const
+export type RunOutcome = (typeof RUN_OUTCOMES)[number]
+
+export type LevelTask =
+  /** „Was passiert?“: predict what a given program does. `program` may be missing for `belongs` only. */
+  | { readonly type: 'predict'; readonly program?: Automaton; readonly questions: readonly Question[] }
+  /** „Gleich oder verschieden?“: find a word on which two acceptors differ, or say they never do. */
+  | {
+      readonly type: 'distinguish'
+      readonly programs: readonly [Automaton, Automaton]
+      readonly names: readonly [string, string]
+    }
+
+export type TaskType = 'build' | LevelTask['type']
+/** A level without `task` is built from a program (today's levels). */
+export const taskType = (level: { readonly task?: LevelTask }): TaskType => level.task?.type ?? 'build'
+
 export interface Level {
   readonly format: 'panda-garden-level'
   readonly schemaVersion: 1
@@ -163,6 +243,16 @@ export interface Level {
    * sequences become chains of states. Missing: up to `LIMITS.actionsPerTransitionMax`.
    */
   readonly maxActionsPerRule?: number
+  /** At most this many states (a requirement, never a bonus, PD-034): blocks completion, not runs. */
+  readonly maxStates?: number
+  /** `false`: „In Einzelschritte aufteilen“ is not offered (the learner converts by hand, PD-034). */
+  readonly offerSplit?: boolean
+  /** Build levels with a given start program (`fix`, `complete`, `continue`). */
+  readonly start?: LevelStart
+  /** Only with `start`: what the learner may change (ADR-096). */
+  readonly locks?: EditLocks
+  /** Missing = build a program; otherwise predict or distinguish (PD-034). */
+  readonly task?: LevelTask
   readonly sourceLevel?: { readonly id: string; readonly revision: number }
   /** Empty for acceptor levels: their beds are generated from `acceptor.words`. */
   readonly testCases: readonly TestCase[]

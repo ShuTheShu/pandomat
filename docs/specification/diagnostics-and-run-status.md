@@ -76,6 +76,8 @@ The severity is fixed per code; the help stage only decides whether a code is re
 
 `CANNOT_REMOVE_LAST_STATE` – the only normal state cannot be deleted (an automaton has at least one state, PD-006). Limits from PD-007 while editing report `LIMIT_EXCEEDED`. Unknown IDs in editor commands are programming errors, not diagnostics.
 
+`READ_ONLY_PROGRAM` – the program is given and can only be read: the program of a „Was passiert?“ (what happens?) level and both acceptors of a „Gleich oder verschieden?“ (same or different?) level (PD-034). In levels with a start program, an edit that breaks a lock is refused with `LOCKED_PART_CHANGED` (section 5a, ADR-096); edits that keep existing violations (for example of an imported project) are allowed.
+
 ## 4. World validation (errors)
 
 `WORLD_SIZE_OUT_OF_RANGE` (width/height outside 3–20), `OBJECT_OUT_OF_BOUNDS`, `DUPLICATE_OBJECT` (same coordinate in the same layer), `OVERLAP_PANDA_ROCK`, `OVERLAP_PANDA_BONSAI`, `OVERLAP_ROCK_BONSAI`, `OVERLAP_ROCK_BLOSSOM`. Panda/blossom and bonsai/blossom are allowed. Decorations are not checked for occupancy.
@@ -85,6 +87,26 @@ The severity is fixed per code; the help stage only decides whether a code is re
 Acceptor levels (PD-012): errors `ACCEPTOR_SPEC_MISMATCH` (mode and data do not match, invalid alphabet, test worlds present), `DUPLICATE_WORD`, `WORD_SYMBOL_NOT_IN_ALPHABET`, `NO_MAIN_TEST_CASE` (no words), `LIMIT_EXCEEDED` (`wordsMax`, `wordLengthMax`); warnings `NO_POSITIVE_EXAMPLE`, `NO_NEGATIVE_EXAMPLE`. The level checker reports `AUTOMATON_KIND_MISMATCH` if the kind of automaton does not match the mode.
 
 Errors (other levels): `NO_MAIN_TEST_CASE`, `MULTIPLE_MAIN_TEST_CASES`, `MAIN_TEST_CASE_NOT_REQUIRED`, `DUPLICATE_TEST_CASE_ID`, `MISSING_HALTED_NORMALLY`, `CRITERION_OUT_OF_BOUNDS`, and all world errors per test world (`target.kind = testCase`). Warning: `CONFLICTING_CRITERIA` (e.g., two different `pandaAt` or `pandaFacing` in the same test world).
+
+Further task types (PD-034, ADR-100), errors:
+
+| Code | Meaning |
+|---|---|
+| `TASK_SPEC_MISMATCH` | A field does not fit the kind of level (param `part`): start program, locks, `maxStates` or `offerSplit` outside a build level; locks without a start program; `fromLevel` missing for `continue`, present otherwise, or naming the level itself; a predict level without a program although it asks more than `belongs`; a Mealy question in an acceptor level or the reverse; duplicate question ids; zero or more than 10 questions; a distinguish level that is not an acceptor level or has example words; empty names; a given program of a predict or distinguish level with validation errors (param `code`: the first error), or a start program with structure errors. |
+| `START_KIND_MISMATCH` | A given program (`part`: `start`, `program`, `programs.0`, `programs.1`) is a Mealy automaton in an acceptor level or the reverse. |
+| `LOCK_TARGET_MISSING` | `locks.lockedStates` or `locks.lockedRules` name ids that the start program does not contain (`ids`). |
+| `QUESTION_TARGET_MISSING` | A question names no existing test world or example word, names one although it is `failingWorld`, or a `stateAfter` question has no step 1–30 (`question`). |
+| `QUESTION_UNDEFINED` | Computed by the simulation layer, not by `validateLevel` (it needs runs): the question has no defined answer (`question`, `reason`: `stepLimit` – „hört nie auf“ (never stops) is only an answer when a configuration repeats before the step limit, ADR-098; `neverEnds`, `notHalting`, `tooShort`, `noVerdict`, `world`, `program`). The level editor and CI report it; a built-in level never has one. |
+| `START_ALREADY_SOLVES` | Warning of the level editor: the start program of a „Finde den Fehler“ (find the bug) or „Ergänze das Programm“ (complete the program) level already passes every required test world. |
+
+## 5a. Requirements of a level
+
+Requirements block completion but never a run (PD-034). The level checker reports them as `openItems`; „Alle Welten testen“ shows them after the results.
+
+| Code | Meaning |
+|---|---|
+| `LOCKED_PART_CHANGED` | The program changed a locked part compared with the start program (param `lock`: the kind of change, `state` for a locked state, `rule` for a locked rule; target: the state, rule or automaton, ADR-096). |
+| `TOO_MANY_STATES` | The program has more states than the level allows (`actual`, `max`; ADR-101). |
 
 „Lösbarkeit nicht bestätigt“ (solvability not confirmed) is **not** a diagnostic but a level status (PD-003).
 
@@ -126,7 +148,9 @@ Transitions:
 | `stepLimitExceeded` | Run status `stepLimitExceeded` |
 | `cancelled` | „Alle Welten testen“ (test all worlds) cancelled by the user |
 
-A result record contains `levelId`, `levelRevision`, `levelHash`, `automatonHash` (ADR-020), `testCaseId`, the result, the step count, and a diagnostic if any. If one of the hashes no longer matches the current state, the result is invalid. `completed` (PD-004) requires `pass` for **all** test worlds with `required: true`.
+Predict and distinguish levels have no test world results of the learner: their runs show the given program. A predict level is completed when every question was answered correctly with „Prüfen“ (check); a distinguish level when the learner named a word on which the two acceptors give different verdicts, or claimed „Sie sagen immer dasselbe“ (they always agree) for two equivalent acceptors (PD-034).
+
+A result record contains `levelId`, `levelRevision`, `levelHash`, `automatonHash` (ADR-020), `testCaseId`, the result, the step count, and a diagnostic if any. If one of the hashes no longer matches the current state, the result is invalid. `completed` (PD-004) requires `pass` for **all** test worlds with `required: true` and no open requirement (section 5a).
 
 ## 9. Golden fixtures
 

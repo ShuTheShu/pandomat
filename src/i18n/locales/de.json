@@ -269,6 +269,42 @@
     "UNDECIDED_AT_END_OF_WORD": {
       "title": "Wort zu Ende, Antwort offen",
       "detail": "Schritt {step}: Das Wort ist zu Ende. In {stateId} ist noch offen, ob dann Ja oder Nein gilt."
+    },
+    "TASK_SPEC_MISMATCH": {
+      "title": "Aufgabe passt nicht zusammen",
+      "detail": "Ein Teil der Aufgabe passt nicht zur Art des Levels ({part}). Prüfe Startprogramm, Sperren, Fragen und die beiden Automaten."
+    },
+    "START_KIND_MISMATCH": {
+      "title": "Falsche Art von Programm",
+      "detail": "Das gegebene Programm ({part}) passt nicht zum Level: Ein Akzeptor-Level braucht einen Akzeptor, ein Programm-Level ein Panda-Programm."
+    },
+    "LOCK_TARGET_MISSING": {
+      "title": "Sperre ohne Ziel",
+      "detail": "Gesperrt sind Teile, die es im Startprogramm nicht gibt: {ids}."
+    },
+    "QUESTION_TARGET_MISSING": {
+      "title": "Frage ohne Welt",
+      "detail": "Die Frage {question} braucht eine Testwelt oder ein Beispielwort, das es gibt. Bei „Nach Schritt …“ fehlt sonst die Schrittzahl (1 bis 30)."
+    },
+    "QUESTION_UNDEFINED": {
+      "title": "Frage hat keine Antwort",
+      "detail": "Auf die Frage {question} gibt es keine sichere Antwort. Vielleicht hält der Lauf nicht an oder endet zu früh. Bei „Hört nie auf“ muss sich der Lauf vor der Schrittgrenze wiederholen. Erhöhe sonst die Schrittgrenze."
+    },
+    "START_ALREADY_SOLVES": {
+      "title": "Startprogramm löst schon alles",
+      "detail": "Das Startprogramm besteht schon alle Testwelten. Bei „Finde den Fehler“ und „Ergänze das Programm“ muss es noch scheitern."
+    },
+    "LOCKED_PART_CHANGED": {
+      "title": "Gesperrter Teil geändert",
+      "detail": "Dieser Teil ist gesperrt und muss so bleiben wie im Startprogramm. Mit „Rückgängig“ kommst du zurück."
+    },
+    "TOO_MANY_STATES": {
+      "title": "Zu viele Zustände",
+      "detail": "Dein Programm hat {actual} Zustände. Erlaubt sind höchstens {max}. Fasse Zustände zusammen."
+    },
+    "READ_ONLY_PROGRAM": {
+      "title": "Nur zum Lesen",
+      "detail": "Dieses Programm kannst du hier nur lesen, nicht ändern."
     }
   },
   "home": {

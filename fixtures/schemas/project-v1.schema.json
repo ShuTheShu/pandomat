@@ -56,6 +56,22 @@
     "automaton": {
       "$ref": "automaton-v1.schema.json"
     },
+    "start": {
+      "description": "„Baue weiter“: the start program this level project began with (ADR-097); locks compare against it.",
+      "$ref": "automaton-v1.schema.json"
+    },
+    "answers": {
+      "description": "„Was passiert?“: the learner's answers by question id (ADR-098).",
+      "type": "object",
+      "maxProperties": 10,
+      "propertyNames": {
+        "$ref": "common-v1.schema.json#/$defs/id"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "maxLength": 400
+      }
+    },
     "editor": {
       "description": "UI-only data (ADR-022); not part of the automaton hash.",
       "type": "object",

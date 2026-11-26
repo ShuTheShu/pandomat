@@ -63,10 +63,19 @@ export const LEVEL_CODES = [
   'WORD_SYMBOL_NOT_IN_ALPHABET',
   'NO_POSITIVE_EXAMPLE',
   'NO_NEGATIVE_EXAMPLE',
+  'TASK_SPEC_MISMATCH',
+  'START_KIND_MISMATCH',
+  'LOCK_TARGET_MISSING',
+  'QUESTION_TARGET_MISSING',
+  'QUESTION_UNDEFINED',
+  'START_ALREADY_SOLVES',
 ] as const
 
+/** Requirements of a level that block completion, not runs (PD-034, ADR-096, ADR-101). */
+export const REQUIREMENT_CODES = ['LOCKED_PART_CHANGED', 'TOO_MANY_STATES'] as const
+
 /** Rejected editor operations (diagnostics-and-run-status.md §3a). */
-export const EDITOR_CODES = ['CANNOT_REMOVE_LAST_STATE'] as const
+export const EDITOR_CODES = ['CANNOT_REMOVE_LAST_STATE', 'READ_ONLY_PROGRAM'] as const
 
 export const IMPORT_CODES = [
   'FILE_TOO_LARGE',
@@ -82,6 +91,7 @@ export const DIAGNOSTIC_CODES = [
   ...AUTOMATON_CODES,
   ...WORLD_CODES,
   ...LEVEL_CODES,
+  ...REQUIREMENT_CODES,
   ...EDITOR_CODES,
   ...IMPORT_CODES,
 ] as const

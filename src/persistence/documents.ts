@@ -39,6 +39,10 @@ export interface ProjectDocument {
     readonly word: Word
   }
   readonly automaton: Automaton
+  /** „Baue weiter“ level projects: the start program the learner began with (ADR-097). */
+  readonly start?: Automaton
+  /** „Was passiert?“ level projects: the learner's answers by question id (ADR-098). */
+  readonly answers?: Readonly<Record<string, string>>
   readonly editor?: {
     readonly graph?: { readonly nodes?: Readonly<Record<string, GraphNodePosition>> }
   }

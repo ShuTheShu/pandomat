@@ -1,14 +1,17 @@
 // Live workspaces: the active sandbox project and one session per level. Every change of a world or
 // program is written back to the project library, which the autosave persists.
 import { createStore, type StoreApi } from 'zustand/vanilla'
-import type { Level } from '../core/types'
+import { isAcceptor } from '../core/automaton'
+import { levelMode, type Automaton, type Level } from '../core/types'
 import { t } from '../i18n'
-import { createLevelSession, type LevelSession } from './level-session'
-import type { LevelLibraryStore } from './level-library'
+import { checkLevel } from '../simulation/level-checker'
+import { automatonKey, createLevelSession, type LevelSession, type StartSource } from './level-session'
+import { findLevel, type LevelLibraryStore } from './level-library'
 import { bedContext, createBedStore, DEFAULT_BED } from './bed'
 import { createProgramEditorStore, currentProgram, initialProgramEditorState } from './program-editor'
 import type { ProgressStore } from './progress'
 import {
+  emptyProgram,
   isSandboxProject,
   levelProjectFor,
   newProjectId,
@@ -47,6 +50,11 @@ export interface Workspace {
    * the level stays completed.
    */
   retryLevel(levelId: string): void
+  /**
+   * „Mit dem Beispielprogramm neu beginnen“ (ADR-097): a „Baue weiter“ level starts again from its
+   * own example program instead of the learner's program of the previous level.
+   */
+  restartWithExample(levelId: string): void
 }
 
 export interface WorkspaceDeps {
@@ -126,20 +134,80 @@ export function createWorkspace(deps: WorkspaceDeps): Workspace {
     buildSandbox(projects.getState().activeSandboxId ?? newProjectId()),
   )
 
+  /** Writes the level project; fields not given keep their saved value. */
+  function writeLevelProject(
+    levelId: string,
+    level: Level,
+    fields: {
+      readonly program?: ReturnType<typeof currentProgram>
+      readonly start?: Automaton
+      readonly answers?: Readonly<Record<string, string>>
+    },
+  ): void {
+    const existing = levelProjectFor(projects.getState(), levelId)
+    const id = existing?.id ?? newProjectId()
+    sessionProjects.set(levelId, id)
+    const start = fields.start ?? existing?.start
+    const answers = fields.answers ?? existing?.answers
+    const open = sessions.get(levelId)
+    const program =
+      fields.program ??
+      (existing !== undefined
+        ? programFromProject(existing)
+        : open !== undefined
+          ? currentProgram(open.program.getState())
+          : { automaton: start ?? emptyProgram().automaton, layout: {} })
+    projects.getState().upsert(
+      projectDocument({
+        id,
+        title: existing?.title ?? level.metadata.title,
+        program,
+        level: { id: level.id, revision: level.revision },
+        ...(start === undefined ? {} : { start }),
+        ...(answers === undefined ? {} : { answers }),
+      }),
+    )
+  }
+
   function saveLevelProgram(levelId: string) {
     return (program: ReturnType<typeof currentProgram>, level: Level) => {
-      const existing = levelProjectFor(projects.getState(), levelId)
-      const id = existing?.id ?? newProjectId()
-      sessionProjects.set(levelId, id)
-      projects.getState().upsert(
-        projectDocument({
-          id,
-          title: existing?.title ?? level.metadata.title,
-          program,
-          level: { id: level.id, revision: level.revision },
-        }),
-      )
+      writeLevelProject(levelId, level, { program })
     }
+  }
+
+  /**
+   * The start program of a „Baue weiter“ level (ADR-097): the saved snapshot; else the learner's
+   * program of the previous level if it passes there today; else the level's example program.
+   */
+  function resolveStart(level: Level): { start: Automaton; source: StartSource } | undefined {
+    const start = level.start
+    if (start?.purpose !== 'continue' || start.fromLevel === undefined) return undefined
+    const saved = levelProjectFor(projects.getState(), level.id)?.start
+    if (saved !== undefined) {
+      const source = automatonKey(saved) === automatonKey(start.automaton) ? 'example' : 'previous'
+      return { start: saved, source }
+    }
+    const previousLevel = findLevel(library.getState(), start.fromLevel)?.level
+    const previous = levelProjectFor(projects.getState(), start.fromLevel)
+    if (previousLevel !== undefined && previous !== undefined) {
+      const sameKind = (levelMode(level) === 'acceptor') === isAcceptor(previous.automaton)
+      const check = sameKind
+        ? checkLevel(
+            previousLevel,
+            previous.automaton,
+            previous.start === undefined ? {} : { start: previous.start },
+          )
+        : undefined
+      if (check?.ok === true && check.check.completed) {
+        // Saved at once, so a later change of the previous level does not change this start.
+        writeLevelProject(level.id, level, {
+          start: previous.automaton,
+          program: { automaton: previous.automaton, layout: {} },
+        })
+        return { start: previous.automaton, source: 'previous' }
+      }
+    }
+    return { start: start.automaton, source: 'example' }
   }
 
   const workspace: Workspace = {
@@ -157,11 +225,18 @@ export function createWorkspace(deps: WorkspaceDeps): Workspace {
     levelSession: (levelId) => {
       let session = sessions.get(levelId)
       if (session === undefined) {
+        const level = findLevel(library.getState(), levelId)?.level
+        const resolved = level === undefined ? undefined : resolveStart(level)
         const stored = levelProjectFor(projects.getState(), levelId)
         if (stored !== undefined) sessionProjects.set(levelId, stored.id)
         session = createLevelSession(levelId, library, progress, {
           ...(stored === undefined ? {} : { initialProgram: programFromProject(stored) }),
+          ...(stored?.answers === undefined ? {} : { initialAnswers: stored.answers }),
+          ...(resolved === undefined ? {} : { start: resolved.start, startSource: resolved.source }),
           onProgramChange: saveLevelProgram(levelId),
+          onAnswersChange: (answers, current) => {
+            writeLevelProject(levelId, current, { answers })
+          },
         })
         sessions.set(levelId, session)
       }
@@ -185,6 +260,16 @@ export function createWorkspace(deps: WorkspaceDeps): Workspace {
       for (const project of Object.values(projects.getState().projects))
         if (project.level?.id === levelId) projects.getState().remove(project.id)
       workspace.dropLevelSession(levelId)
+    },
+    restartWithExample: (levelId) => {
+      const level = findLevel(library.getState(), levelId)?.level
+      const example = level?.start?.automaton
+      if (level === undefined || example === undefined) return
+      for (const project of Object.values(projects.getState().projects))
+        if (project.level?.id === levelId) projects.getState().remove(project.id)
+      workspace.dropLevelSession(levelId)
+      writeLevelProject(levelId, level, { start: example, program: { automaton: example, layout: {} } })
+      sessionProjects.delete(levelId)
     },
     reloadProject: (id) => {
       if (sandboxStore.getState().projectId === id) {

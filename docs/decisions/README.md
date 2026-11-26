@@ -99,6 +99,12 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 093 | [Error boundary and start-up failure screen](ADR-093-error-boundary-and-start-failure-screen.md) | Accepted |
 | 094 | [Relative base path for the web build](ADR-094-relative-base-path.md) | Accepted |
 | 095 | [Identifiers never name members of `Object.prototype`](ADR-095-ids-never-name-object-prototype-members.md) | Accepted |
+| 096 | [Start programs and edit locks](ADR-096-start-programs-and-edit-locks.md) | Accepted |
+| 097 | [Start from the program of a previous level](ADR-097-start-from-a-previous-level.md) | Accepted |
+| 098 | [Predictions with computed answers and proven cycles](ADR-098-predictions-with-computed-answers.md) | Accepted |
+| 099 | [Equivalence check for two acceptors](ADR-099-acceptor-equivalence-check.md) | Accepted |
+| 100 | [Task type separate from the level mode; optional fields in schema v1](ADR-100-task-type-separate-from-mode.md) | Accepted |
+| 101 | [State limit and split tool as level options](ADR-101-state-limit-and-split-tool-as-level-options.md) | Accepted |
 
 ## How to write an ADR
 

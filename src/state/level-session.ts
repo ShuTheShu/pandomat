@@ -3,9 +3,26 @@
 import { createStore, type StoreApi } from 'zustand/vanilla'
 import { canonicalAutomaton, canonicalJson } from '../core/canonical'
 import type { Diagnostic } from '../core/diagnostics'
-import { acceptorContextOf, programRulesOf, testCasesOf, wordTestCase } from '../core/level'
+import {
+  acceptorContextOf,
+  levelRequirements,
+  programRulesOf,
+  testCasesOf,
+  wordTestCase,
+} from '../core/level'
 import { LIMITS } from '../core/limits'
-import { levelMode, type ActionId, type Automaton, type Level, type TestCase, type Word } from '../core/types'
+import {
+  levelMode,
+  taskType,
+  type ActionId,
+  type Automaton,
+  type Level,
+  type Question,
+  type TestCase,
+  type Word,
+} from '../core/types'
+import { checkDistinguish, type DistinguishAnswer, type DistinguishResult } from '../simulation/distinguish'
+import { checkQuestion, type QuestionResult } from '../simulation/prediction'
 import {
   checkDirectAttempt,
   checkLevel,
@@ -64,7 +81,23 @@ export interface LevelSessionState {
   readonly helpTopic: HelpTopic | undefined
   /** Demo or "Ich komme gar nicht weiter" in this visit (ADR-048): much help encourages trying alone. */
   readonly strongHelp: number
+  /** „Was passiert?“ (ADR-098): the learner's answers by question id, and the question in view. */
+  readonly answers: Readonly<Record<string, string>>
+  readonly questionId: string | undefined
+  /** Result of „Prüfen“ per question, for exactly the answer that was checked. */
+  readonly checked: Readonly<Record<string, QuestionResult>>
+  /** Questions whose run was shown before an answer („Ich weiß es nicht – zeig es mir“). */
+  readonly revealed: readonly string[]
+  /** „Gleich oder verschieden?“ (ADR-099): which acceptor the world shows, and the last answer. */
+  readonly distinguishSide: 0 | 1
+  readonly distinguishResult:
+    { readonly answer: DistinguishAnswer; readonly result: DistinguishResult } | undefined
+  /** „Baue weiter“ (ADR-097): where the start program came from. */
+  readonly startSource: StartSource | undefined
 }
+
+/** `previous`: the learner's own program of the previous level; `example`: the level's program. */
+export type StartSource = 'previous' | 'example'
 
 /** Id of the learner's own word among the test worlds of an acceptor level. */
 export const CUSTOM_WORD_ID = 'eigenes-wort'
@@ -88,6 +121,15 @@ export interface LevelSessionActions {
   closeHelp(): void
   /** The demo of this level started (it runs in a session of its own). */
   noteDemo(): void
+  setAnswer(questionId: string, answer: string): void
+  selectQuestion(questionId: string): void
+  /** „Prüfen“: compares the answer and plays the run of the question's world. */
+  checkAnswer(questionId: string): void
+  /** „Ich weiß es nicht – zeig es mir“: plays the run without an answer; counts as strong help. */
+  revealAnswer(questionId: string): void
+  /** Distinguish levels: shows the run of the first or second acceptor on the current word. */
+  showSide(side: 0 | 1): void
+  answerDistinguish(kind: DistinguishAnswer['kind']): void
 }
 
 export type LevelSessionStore = LevelSessionState & LevelSessionActions
@@ -95,6 +137,8 @@ export type LevelSessionStore = LevelSessionState & LevelSessionActions
 export interface LevelSession {
   readonly levelId: string
   readonly program: StoreApi<ProgramEditorStore>
+  /** Distinguish levels: the second acceptor (read-only); `program` holds the first. */
+  readonly secondProgram?: StoreApi<ProgramEditorStore>
   readonly simulation: StoreApi<SimulationStore>
   readonly session: StoreApi<LevelSessionStore>
 }
@@ -181,24 +225,53 @@ export function selectedTestCase(level: Level, id: string, customWord?: Word): T
   return tc
 }
 
-/** Every required test world passed with this program, and (acceptors) no case is open. */
+/**
+ * Every required test world passed with this program, (acceptors) no case is open, and no lock or
+ * state limit is broken (PD-034).
+ */
 function allPassed(
   level: Level,
   automaton: Automaton,
   worldResults: LevelSessionState['worldResults'],
+  start: Automaton | undefined,
 ): boolean {
   const passed = testCasesOf(level)
     .filter((x) => x.required)
     .every((x) => currentWorldResult(worldResults, x.id, automaton, level)?.outcome === 'pass')
   const context = acceptorContextOf(level)
-  return passed && (context === undefined || openCasesOf(automaton, context).length === 0)
+  return (
+    passed &&
+    (context === undefined || openCasesOf(automaton, context).length === 0) &&
+    levelRequirements(level, automaton, start).length === 0
+  )
 }
+
+/** The questions of a predict level. */
+export function questionsOf(level: Level): readonly Question[] {
+  return level.task?.type === 'predict' ? level.task.questions : []
+}
+
+/** The program a session shows when the learner has none saved (PD-034). */
+function givenProgram(level: Level, start: Automaton | undefined): Automaton | undefined {
+  const task = level.task
+  if (task?.type === 'predict') return task.program
+  if (task?.type === 'distinguish') return task.programs[0]
+  return start ?? level.start?.automaton
+}
+
+const fromAutomaton = (automaton: Automaton): ProgramDocument => ({ automaton, layout: {} })
 
 export interface LevelSessionOptions {
   /** The learner's saved working state for this level. */
   readonly initialProgram?: ProgramDocument
   /** Called after every change of the program document (automaton or layout) for autosave. */
   readonly onProgramChange?: (program: ProgramDocument, level: Level) => void
+  /** „Baue weiter“: the resolved start program (ADR-097); default: the level's own start program. */
+  readonly start?: Automaton
+  readonly startSource?: StartSource
+  /** „Was passiert?“: saved answers, and a callback to save new ones. */
+  readonly initialAnswers?: Readonly<Record<string, string>>
+  readonly onAnswersChange?: (answers: Readonly<Record<string, string>>, level: Level) => void
 }
 
 export function createLevelSession(
@@ -213,32 +286,113 @@ export function createLevelSession(
     return entry.level
   }
   const acceptor = acceptorContextOf(level())
+  const type = taskType(level())
+  const build = type === 'build'
+  const startAutomaton = build ? (options.start ?? level().start?.automaton) : undefined
+  const given = givenProgram(level(), startAutomaton)
+  // Build levels show the saved program; predict and distinguish levels always the given one.
+  const givenDoc = given === undefined ? undefined : fromAutomaton(given)
+  const initialDoc = build ? (options.initialProgram ?? givenDoc) : givenDoc
   const initial =
-    options.initialProgram === undefined
+    initialDoc === undefined
       ? initialProgramEditorState(acceptor)
-      : programEditorStateFrom(options.initialProgram, acceptor)
+      : programEditorStateFrom(initialDoc, acceptor)
   const sensors = sensorsAvailableAt(levelId)
-  const program = createProgramEditorStore({
-    ...initial,
+  const locks = level().locks
+  const editorExtras = {
     rules: programRulesOf(level()),
     hideBlossomKind: !usesWhiteBlossoms(level()),
     ...(sensors === undefined ? {} : { availableSensors: sensors }),
-  })
+    ...(build ? {} : { readOnly: true }),
+    ...(startAutomaton === undefined
+      ? {}
+      : { start: { automaton: startAutomaton, ...(locks === undefined ? {} : { locks }) } }),
+    ...(level().offerSplit === false ? { offerSplit: false } : {}),
+  }
+  const program = createProgramEditorStore({ ...initial, ...editorExtras })
+  const task = level().task
+  const secondProgram =
+    task?.type === 'distinguish'
+      ? createProgramEditorStore({
+          ...programEditorStateFrom(fromAutomaton(task.programs[1]), acceptor),
+          ...editorExtras,
+        })
+      : undefined
+  const firstQuestion = questionsOf(level())[0]
   const started = () => {
     progress.getState().markStarted(levelId, level().revision)
   }
 
+  const distinguish = type === 'distinguish'
   const session = createStore<LevelSessionStore>()((set, get) => ({
-    selectedTestCaseId: selectedTestCase(level(), 'main').id,
+    // A distinguish level has no example words: the world shows the learner's word.
+    selectedTestCaseId: distinguish
+      ? CUSTOM_WORD_ID
+      : (firstQuestion?.testCaseId ?? selectedTestCase(level(), 'main').id),
     results: undefined,
     worldResults: {},
     testErrors: [],
     hintsShown: 0,
-    customWord: undefined,
+    customWord: distinguish ? [] : undefined,
     guideConfirmed: [],
     helpOpen: false,
     helpTopic: undefined,
     strongHelp: 0,
+    answers: options.initialAnswers ?? {},
+    questionId: firstQuestion?.id,
+    checked: {},
+    revealed: [],
+    distinguishSide: 0,
+    distinguishResult: undefined,
+    startSource:
+      build && level().start?.purpose === 'continue' ? (options.startSource ?? 'example') : undefined,
+    setAnswer: (questionId, answer) => {
+      if (get().answers[questionId] === answer) return
+      const answers = { ...get().answers, [questionId]: answer }
+      set({ answers })
+      options.onAnswersChange?.(answers, level())
+    },
+    selectQuestion: (questionId) => {
+      const q = questionsOf(level()).find((x) => x.id === questionId)
+      if (q === undefined) return
+      set({ questionId })
+      if (q.testCaseId !== undefined) get().selectTestCase(q.testCaseId)
+    },
+    checkAnswer: (questionId) => {
+      const q = questionsOf(level()).find((x) => x.id === questionId)
+      const answer = get().answers[questionId]
+      if (q === undefined || answer === undefined || answer.trim() === '') return
+      started()
+      const result = checkQuestion(level(), q, answer)
+      set({ checked: { ...get().checked, [questionId]: result }, questionId })
+      playQuestion(q)
+      const all = questionsOf(level()).every((x) => get().checked[x.id]?.correct === true)
+      if (all) progress.getState().markCompleted(levelId, level().revision)
+    },
+    revealAnswer: (questionId) => {
+      const q = questionsOf(level()).find((x) => x.id === questionId)
+      if (q === undefined) return
+      started()
+      const first = !get().revealed.includes(questionId)
+      set({
+        revealed: first ? [...get().revealed, questionId] : get().revealed,
+        strongHelp: get().strongHelp + (first ? 1 : 0),
+        questionId,
+      })
+      playQuestion(q)
+    },
+    showSide: (side) => {
+      if (side === get().distinguishSide) return
+      set({ distinguishSide: side })
+      simulation.getState().reset()
+    },
+    answerDistinguish: (kind) => {
+      started()
+      const answer: DistinguishAnswer = kind === 'same' ? { kind } : { kind, word: get().customWord ?? [] }
+      const result = checkDistinguish(level(), answer)
+      set({ distinguishResult: { answer, result } })
+      if (result.correct) progress.getState().markCompleted(levelId, level().revision)
+    },
     confirmGuideStep: (index) => {
       if (!get().guideConfirmed.includes(index)) set({ guideConfirmed: [...get().guideConfirmed, index] })
     },
@@ -279,10 +433,15 @@ export function createLevelSession(
       set({ testErrors: simulation.getState().startErrors })
     },
     testAll: () => {
+      if (taskType(level()) !== 'build') return
       started()
       const automaton = currentAutomaton(program.getState())
       const current = level()
-      const result = checkLevel(current, automaton)
+      const result = checkLevel(
+        current,
+        automaton,
+        startAutomaton === undefined ? {} : { start: startAutomaton },
+      )
       if (!result.ok) {
         set({ testErrors: result.errors, results: undefined })
         return
@@ -311,9 +470,20 @@ export function createLevelSession(
 
   const testCase = () =>
     selectedTestCase(level(), session.getState().selectedTestCaseId, session.getState().customWord)
+  /** Selects the question's world and plays the given program there (predict levels). */
+  function playQuestion(q: Question): void {
+    if (q.testCaseId !== undefined) session.getState().selectTestCase(q.testCaseId)
+    // „Gehört das Wort dazu?“ without a program and „In welcher Testwelt …“ have no single run.
+    if (given === undefined || q.kind === 'failingWorld') return
+    session.getState().testSelected()
+  }
+  const runAutomaton = (): Automaton =>
+    session.getState().distinguishSide === 1 && secondProgram !== undefined
+      ? currentAutomaton(secondProgram.getState())
+      : currentAutomaton(program.getState())
   const simulation = createSimulationStore({
     world: () => testCase().world,
-    automaton: () => currentAutomaton(program.getState()),
+    automaton: runAutomaton,
     maxSteps: () => testCase().maxSteps,
     practiceLimit: () => (levelMode(level()) === 'direct' ? testCase().maxSteps : undefined),
     acceptor: () => acceptorContextOf(level()),
@@ -348,6 +518,8 @@ export function createLevelSession(
     const tc = testCase()
     // The learner's own word is only for trying out: it has no expected verdict.
     if (tc.id === CUSTOM_WORD_ID) return
+    // Runs of a given program are not tests of the learner's work.
+    if (taskType(level()) !== 'build') return
     const automaton = currentAutomaton(program.getState())
     const context = acceptorContextOf(level())
     const entry = level().acceptor?.words.find((w) => w.id === tc.id)
@@ -373,7 +545,7 @@ export function createLevelSession(
     }
     session.setState({ worldResults })
     // All required worlds passed with this program: the level is completed (same as "Alle Welten testen").
-    if (allPassed(current, automaton, worldResults))
+    if (allPassed(current, automaton, worldResults, startAutomaton))
       progress.getState().markCompleted(levelId, current.revision)
   }
   // A changed custom level (new revision or edited test worlds) invalidates a running simulation.
@@ -381,5 +553,5 @@ export function createLevelSession(
     if (findLevel(state, levelId)?.level !== findLevel(previous, levelId)?.level)
       simulation.getState().markStale()
   })
-  return { levelId, program, simulation, session }
+  return { levelId, program, simulation, session, ...(secondProgram === undefined ? {} : { secondProgram }) }
 }

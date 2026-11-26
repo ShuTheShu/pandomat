@@ -4,7 +4,13 @@ import { isAcceptor, openCasesOf, validateAutomaton } from '../core/automaton'
 
 export { openCasesOf }
 import { error, type Diagnostic } from '../core/diagnostics'
-import { acceptorContextOf, evaluateCriterion, programRulesOf, validateLevel } from '../core/level'
+import {
+  acceptorContextOf,
+  evaluateCriterion,
+  levelRequirements,
+  programRulesOf,
+  validateLevel,
+} from '../core/level'
 import { LIMITS } from '../core/limits'
 import {
   levelMode,
@@ -53,6 +59,13 @@ export interface LevelCheckResult {
   readonly completed: boolean
   /** Acceptors: missing rules and undecided ends of word that still block completion. */
   readonly openCases?: readonly Diagnostic[]
+  /** Broken locks and too many states (PD-034): they block completion, not runs. */
+  readonly openItems?: readonly Diagnostic[]
+}
+
+export interface CheckOptions {
+  /** The learner's start snapshot of a „Baue weiter“ level (ADR-097); default: the level's own. */
+  readonly start?: Automaton
 }
 
 export type LevelCheck =
@@ -140,8 +153,11 @@ export function languageSample(
   })
 }
 
-/** Validates level and automaton, then checks all test worlds in their defined order. */
-export function checkLevel(level: Level, automaton: Automaton): LevelCheck {
+/**
+ * Validates level and automaton, then checks all test worlds in their defined order. Build levels
+ * only: predict and distinguish levels are checked by `checkPrediction` and `checkDistinguish`.
+ */
+export function checkLevel(level: Level, automaton: Automaton, options: CheckOptions = {}): LevelCheck {
   const context = acceptorContextOf(level)
   const kindMismatch = (levelMode(level) === 'acceptor') !== isAcceptor(automaton)
   const errors = [
@@ -150,6 +166,8 @@ export function checkLevel(level: Level, automaton: Automaton): LevelCheck {
     ...validateAutomaton(automaton, context, programRulesOf(level)).errors,
   ]
   if (errors.length > 0) return { ok: false, errors }
+  const openItems = levelRequirements(level, automaton, options.start)
+  const requirements = openItems.length === 0 ? {} : { openItems }
   if (context !== undefined && level.acceptor !== undefined) {
     const results = level.acceptor.words.map((w) => checkWord(automaton, w, context))
     const openCases = openCasesOf(automaton, context)
@@ -159,8 +177,10 @@ export function checkLevel(level: Level, automaton: Automaton): LevelCheck {
         levelId: level.id,
         levelRevision: level.revision,
         results,
-        completed: results.every((r) => r.outcome === 'pass') && openCases.length === 0,
+        completed:
+          results.every((r) => r.outcome === 'pass') && openCases.length === 0 && openItems.length === 0,
         openCases,
+        ...requirements,
       },
     }
   }
@@ -171,7 +191,8 @@ export function checkLevel(level: Level, automaton: Automaton): LevelCheck {
       levelId: level.id,
       levelRevision: level.revision,
       results,
-      completed: results.every((r) => !r.required || r.outcome === 'pass'),
+      completed: results.every((r) => !r.required || r.outcome === 'pass') && openItems.length === 0,
+      ...requirements,
     },
   }
 }
