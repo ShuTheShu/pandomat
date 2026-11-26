@@ -113,10 +113,13 @@ stateDiagram-v2
   [`sandbox.ts`](../../src/state/sandbox.ts) (program, world or bed changed) and
   [`level-session.ts`](../../src/state/level-session.ts) (program or level changed). A practice copy
   of direct control stays.
-- **The clock.** `createSimulationStore` starts a `setInterval` only while the status is `running`
-  and calls `tick()`, which calls `stepForward`. Speeds range from 1000 ms to 16 ms per step; the
-  fastest speed executes up to 500 steps per tick without animation (`SPEED_INTERVAL`,
-  `MAX_STEPS_PER_TICK`).
+- **The clock.** `createSimulationStore` keeps one `setTimeout` only while the status is `running`
+  and calls `tick()`, which calls `stepForward`. Each wait lasts one interval per action of the step
+  just made, at least one (`stepInterval(speed, actions)`), so the animation of every action fits
+  (tester feedback #27, [ADR-103](../decisions/ADR-103-editor-and-debugger-after-tester-feedback.md)).
+  Intervals range from 1000 ms to 60 ms per action; the fastest speed executes up to 500 steps per
+  16 ms tick without animation (`SPEED_INTERVAL`, `MAX_STEPS_PER_TICK`). The engine step stays one
+  atomic step; only its presentation takes longer.
 
 ## History, checkpoints and replay
 

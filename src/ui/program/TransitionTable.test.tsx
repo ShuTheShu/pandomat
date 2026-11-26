@@ -263,7 +263,7 @@ describe('transition table: tester feedback (ADR-045)', () => {
         detail:
           'Was soll der Panda in „Suchen“ tun bei „Auf Blüte: nein“? Dafür fehlt eine Regel – und für einen weiteren Fall.',
       },
-      { title: 'Eine Regel fehlt', detail: '„Leer“ hat noch keine Regel.' },
+      { title: 'Eine Regel fehlt', detail: '„Leer“ braucht noch eine Regel.' },
     ])
   })
 

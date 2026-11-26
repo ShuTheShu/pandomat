@@ -29,6 +29,7 @@ export interface WorldViewProps {
   }
   /** Simulation mode: animate this step (frames per action). */
   readonly animation?: StepAnimation | undefined
+  /** Animation time of one action; a step with n actions plays them one after another (ADR-103). */
   readonly animationMs?: number
   /** A new value lets the panda celebrate once (normal halt); undefined: no celebration. */
   readonly celebrate?: string | undefined
@@ -122,7 +123,10 @@ export function WorldView(props: WorldViewProps) {
     const isNewAnimation = animation !== undefined && animation.id !== lastAnimation.current
     if (isNewAnimation) {
       lastAnimation.current = animation.id
-      renderer.animate(animation.frames, prefersReducedMotion() ? 0 : animationMs, base)
+      // One action after another (#27, ADR-103). Reduced motion: no gliding, but the actions of a
+      // step still appear one by one as still pictures.
+      const actions = Math.max(1, animation.frames.length - 1)
+      renderer.animate(animation.frames, animationMs * actions, base, prefersReducedMotion())
     } else {
       renderer.setState({ ...base, world })
     }

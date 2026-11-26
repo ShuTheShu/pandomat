@@ -81,24 +81,28 @@ sequenceDiagram
   Note over Sim: frames = world before and after each action
   Sim-->>Pane: run.snapshot and animation (id, step, frames)
   Pane->>View: world, animation if it belongs to the shown step
-  View->>R: animate(frames, duration, base)
+  View->>R: animate(frames, actionMs × actions, base, stills)
   loop requestAnimationFrame until duration is over
-    R->>L: interpolateFrame(frame i, frame i+1, k)
+    R->>L: interpolateFrame(frame i, frame i+1, k, or 1 for stills)
     L-->>R: placements with panda motion
   end
   R->>R: draw last frame exactly, then pending celebration
 ```
 
 - `stepFrames` in [`state/simulation.ts`](../../src/state/simulation.ts) re-applies the step's actions
-  to build one frame per action, so a rule with an action sequence is animated action by action
-  within one step interval. Direct control produces a two-frame animation per action.
+  to build one frame per action. `WorldView` gives each action the same time
+  (`actionAnimationMs(speed)`, 80 % of the interval), so a step with n actions plays them one after
+  another in n times the time of one; the clock waits as long before the next step
+  ([ADR-103](../decisions/ADR-103-editor-and-debugger-after-tester-feedback.md)). Direct control
+  produces a two-frame animation per action.
 - `interpolateFrame` moves the panda between cells, lets picked blossoms travel to the panda and
   fade, lets placed ones appear and travel to their anchor, and switches the panda view halfway
   through a turn. `pandaMotion` adds walking, pushing and bending poses.
 - After a normal halt the panda jumps for joy (`celebrate`, `celebrationFrame`); at an error it shows
   a bump, at the step limit it falls asleep (`PandaEmote`).
-- With reduced motion (system setting or the app's „Bewegung reduzieren“ switch) the duration is 0,
-  so the renderer shows the last frame directly and skips the celebration.
+- With reduced motion (system setting or the app's „Bewegung reduzieren“ switch) nothing glides and
+  the celebration is skipped: a single action shows its last frame directly; a step with several
+  actions shows each action's result as a still picture at its time (`animate(…, stills = true)`).
 - Paw prints come from `simulationTrail` (see [simulation.md](simulation.md#history-checkpoints-and-replay)),
   drawn by `pawPrints` with fading alpha.
 

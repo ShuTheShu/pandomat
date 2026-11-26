@@ -24,7 +24,10 @@ import {
 export const SPEEDS = ['slow', 'normal', 'fast', 'veryFast', 'max'] as const
 export type Speed = (typeof SPEEDS)[number]
 
-/** Milliseconds between steps; `max` runs many steps per tick without animation. */
+/**
+ * Milliseconds per action (a step with n actions takes n of them, ADR-103); `max` runs many steps
+ * per tick without animation.
+ */
 export const SPEED_INTERVAL: Readonly<Record<Speed, number>> = {
   slow: 1000,
   normal: 500,
@@ -33,6 +36,23 @@ export const SPEED_INTERVAL: Readonly<Record<Speed, number>> = {
   max: 16,
 }
 const MAX_STEPS_PER_TICK = 500
+
+/** Share of an action's time its animation takes; the rest is a short rest before the next one. */
+const ANIMATION_SHARE = 0.8
+
+/**
+ * Time from one step to the next while running: one interval per action, at least one, so a step
+ * with three actions plays three actions one after another (tester feedback #27, ADR-103). The step
+ * itself stays one atomic step of the engine.
+ */
+export function stepInterval(speed: Speed, actions: number): number {
+  return speed === 'max' ? SPEED_INTERVAL.max : SPEED_INTERVAL[speed] * Math.max(1, actions)
+}
+
+/** Animation time of one action at a speed. */
+export function actionAnimationMs(speed: Speed): number {
+  return Math.round(SPEED_INTERVAL[speed] * ANIMATION_SHARE)
+}
 
 /** Intermediate worlds of the last forward step: one frame per executed action (for animation). */
 export interface StepAnimation {
@@ -117,7 +137,7 @@ export function stepFrames(before: World, run: Run): readonly World[] | undefine
 }
 
 export function createSimulationStore(sources: SimulationSources): StoreApi<SimulationStore> {
-  let timer: ReturnType<typeof setInterval> | undefined
+  let timer: ReturnType<typeof setTimeout> | undefined
 
   const store = createStore<SimulationStore>()((set, get) => {
     const ensureRun = (): Run | undefined => {
@@ -273,18 +293,26 @@ export function createSimulationStore(sources: SimulationSources): StoreApi<Simu
     }
   })
 
-  // The clock runs only while the status is `running`.
+  // The clock runs only while the status is `running`. Each wait lasts as long as the step just made
+  // needs to be played: one interval per action (#27, ADR-103).
   const syncClock = (state: SimulationStore, previous?: SimulationStore) => {
     const running = state.run?.snapshot.status === 'running'
     const intervalChanged = previous !== undefined && previous.speed !== state.speed
     if (timer !== undefined && (!running || intervalChanged)) {
-      clearInterval(timer)
+      clearTimeout(timer)
       timer = undefined
     }
     if (running && timer === undefined) {
-      timer = setInterval(() => {
-        store.getState().tick()
-      }, SPEED_INTERVAL[state.speed])
+      const actions = state.run.snapshot.lastStep?.actions.length ?? 0
+      timer = setTimeout(
+        () => {
+          // `timer` stays set during the tick, so the store updates of the tick schedule nothing.
+          store.getState().tick()
+          timer = undefined
+          syncClock(store.getState())
+        },
+        stepInterval(state.speed, actions),
+      )
     }
   }
   store.subscribe((state, previous) => {

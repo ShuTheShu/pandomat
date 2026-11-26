@@ -13,7 +13,7 @@ import {
 } from '../../state/hooks'
 import { currentWorldResult, selectedTestCase, type TestCaseResult } from '../../state/level-session'
 import { currentAutomaton } from '../../state/program-editor'
-import { SPEED_INTERVAL } from '../../state/simulation'
+import { actionAnimationMs } from '../../state/simulation'
 import { Icon } from '../icons'
 import { describeDiagnostic } from '../program/labels'
 import { SimulationWorldPane } from '../simulation/SimulationWorldPane'
@@ -220,6 +220,12 @@ export function LevelStage({ level, session, program, simulation, onDebug }: Pro
   const status = useSimulation(simulation, (s) => s.run?.snapshot.status)
   const runStep = useSimulation(simulation, (s) => s.run?.snapshot.step)
   const speed = useSimulation(simulation, (s) => s.speed)
+  // The result waits until every action of the last step has been played (ADR-103).
+  const lastActions = useSimulation(simulation, (s) =>
+    s.animation !== undefined && s.animation.step === s.run?.snapshot.step
+      ? Math.max(1, s.animation.frames.length - 1)
+      : 1,
+  )
   const practicing = useSimulation(simulation, (s) => s.practice !== undefined)
   const practiceWorld = useSimulation(simulation, (s) => s.practice)
   const customWord = useLevelSession(session, (s) => s.customWord)
@@ -417,7 +423,7 @@ export function LevelStage({ level, session, program, simulation, onDebug }: Pro
             key={`${testCase.id}-${String(runStep ?? -1)}`}
             testCase={testCase}
             result={result}
-            delayMs={status === undefined ? 0 : Math.round(SPEED_INTERVAL[speed] * 0.8)}
+            delayMs={status === undefined ? 0 : actionAnimationMs(speed) * lastActions}
             direct={direct}
             automaton={automaton}
             onDebug={() => {

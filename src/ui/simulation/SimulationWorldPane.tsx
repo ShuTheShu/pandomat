@@ -5,7 +5,7 @@ import { readWord } from '../../core/acceptor'
 import type { Cell, World, WordSymbol } from '../../core/types'
 import { t } from '../../i18n'
 import { useSimulation, type SimulationStoreApi } from '../../state/hooks'
-import { SPEED_INTERVAL, simulationTrail } from '../../state/simulation'
+import { actionAnimationMs, simulationTrail } from '../../state/simulation'
 import { Icon } from '../icons'
 import { describePickCell } from '../world-editor/describe'
 import { WorldDescription } from '../world-editor/WorldDescription'
@@ -125,7 +125,7 @@ export function SimulationWorldPane({
                 },
               })}
           animation={currentAnimation}
-          animationMs={Math.round(SPEED_INTERVAL[speed] * 0.8)}
+          animationMs={actionAnimationMs(speed)}
           celebrate={snapshot?.status === 'haltedNormally' ? `halt-${String(snapshot.step)}` : undefined}
           trail={trail}
           emote={

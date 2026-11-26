@@ -172,14 +172,22 @@ export class WorldRenderer {
   }
 
   /**
-   * Animates one simulation step through its per-action frames (visual guidelines: smooth but
-   * logically discrete steps). Ends exactly on the last frame; a new setState cancels it.
+   * Animates one simulation step through its per-action frames, one action after another in equal
+   * parts of `durationMs` (visual guidelines: smooth but logically discrete steps; ADR-103). With
+   * `stills` (reduced motion) nothing glides: each action's result appears at its time. Ends exactly
+   * on the last frame; a new setState cancels it.
    */
-  animate(frames: readonly World[], durationMs: number, base: Omit<RendererState, 'world'>): void {
+  animate(
+    frames: readonly World[],
+    durationMs: number,
+    base: Omit<RendererState, 'world'>,
+    stills = false,
+  ): void {
     const last = frames.at(-1)
     if (last === undefined) return
     const sameSize = this.state?.world.width === last.width && this.state.world.height === last.height
-    if (frames.length < 2 || durationMs <= 0 || !sameSize) {
+    // A single action under reduced motion has nothing to show in between.
+    if (frames.length < (stills ? 3 : 2) || durationMs <= 0 || !sameSize) {
       this.setState({ ...base, world: last })
       return
     }
@@ -208,7 +216,7 @@ export class WorldRenderer {
       }
       const position = elapsed * segments
       const index = Math.min(segments - 1, Math.floor(position))
-      this.showFrame(frames[index], frames[index + 1], easeInOut(position - index), ghosts)
+      this.showFrame(frames[index], frames[index + 1], stills ? 1 : easeInOut(position - index), ghosts)
       this.animationHandle = requestAnimationFrame(frame)
     }
     this.animationHandle = requestAnimationFrame(frame)

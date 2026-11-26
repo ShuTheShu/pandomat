@@ -12,7 +12,7 @@ import {
   programUndoAvailable,
 } from './program-editor'
 import { createSandbox } from './sandbox'
-import { stepFrames } from './simulation'
+import { actionAnimationMs, stepFrames, stepInterval } from './simulation'
 import { createWorldEditorStore, initialWorldEditorState } from './world-editor'
 
 /** Sandbox with a 5×3 world and a walker: move until a rock is ahead, then stop. */
@@ -199,6 +199,43 @@ describe('simulation controller', () => {
     vi.advanceTimersByTime(200 * 10)
     expect(sim().run?.snapshot).toMatchObject({ status: 'haltedNormally', step: 5, stateId: 'STOP' })
     expect(vi.getTimerCount()).toBe(0)
+  })
+
+  it('#27 a step with several actions takes one interval per action; a single step stays one step', () => {
+    const sb = walkerSandbox()
+    sb.program.getState().setActionAt('t2', 1, 'turnLeft')
+    sb.program.getState().setActionAt('t2', 2, 'turnRight')
+    const sim = () => sb.simulation.getState()
+    const step = () => sim().run?.snapshot.step
+    sim().setSpeed('fast')
+    sim().play()
+    vi.advanceTimersByTime(200)
+    expect(step()).toBe(1)
+    // One frame per action: the renderer plays them one after another.
+    expect(sim().animation?.frames).toHaveLength(4)
+    vi.advanceTimersByTime(599)
+    expect(step()).toBe(1)
+    vi.advanceTimersByTime(1)
+    expect(step()).toBe(2)
+    // A new speed applies to the next wait.
+    sim().setSpeed('slow')
+    vi.advanceTimersByTime(2999)
+    expect(step()).toBe(2)
+    vi.advanceTimersByTime(1)
+    expect(step()).toBe(3)
+    sim().pause()
+    sim().stepForward()
+    expect(sim().run?.snapshot).toMatchObject({ step: 4, status: 'paused' })
+    expect(sim().run?.snapshot.lastStep?.actions).toEqual(['move', 'turnLeft', 'turnRight'])
+    expect(vi.getTimerCount()).toBe(0)
+  })
+
+  it('#27 stepInterval and actionAnimationMs', () => {
+    expect(stepInterval('normal', 0)).toBe(500)
+    expect(stepInterval('normal', 1)).toBe(500)
+    expect(stepInterval('normal', 3)).toBe(1500)
+    expect(stepInterval('max', 3)).toBe(16)
+    expect(actionAnimationMs('slow')).toBe(800)
   })
 
   it('pause, manual stop and the max speed without animation', () => {
