@@ -44,7 +44,7 @@ World, program and debugger are separate main views; **transition table first**.
 - A drag gesture is **one** undo step (multiple placement).
 - Rejected edits show the diagnostic and change nothing.
 - Shrinking a world: ADR-051.
-- „Reset“ (requirements §C) is fulfilled in v1 by „Neue Welt …“ (New world …) plus undo; resetting to a *saved* state was planned to follow with persistence (M6).
+- „Reset“ (requirements §C) is fulfilled in v1 by „Neuer Garten …“ (New garden …) plus undo; resetting to a *saved* state was planned to follow with persistence (M6).
 - Tools include „Weiße Blüte“ (White blossom, ADR-082).
 - **Keyboard and text alternative (PD-010):** the game world is focusable. Arrow keys move the marker (with torus wrap-around), Enter or Space apply the tool, `+`, `-` and `0` zoom, Ctrl+Z and Ctrl+Y undo and redo. A live region describes the marked cell; a complete object list stands next to the world. On phones the tools are icon buttons whose names remain for screen readers and as tooltips.
 
@@ -72,8 +72,8 @@ World, program and debugger are separate main views; **transition table first**.
 
 - Level worlds are read-only in learn mode; the step limit comes fixed from the selected test world (ADR-031).
 - **Test worlds** are compact tabs following WAI-ARIA (arrow keys) with a status symbol: ✓ passed, ✗ not passed, ○ open (ADR-034). The world of the selected test world stands directly below the task.
-- „‹Welt› debuggen“ (Debug ‹world›) selects the test world, resets the simulation and, on narrow devices, switches to the debugger.
-- **Result** as a large banner with symbol, title and text, after the animation of the last step. Missed goals appear only on failure, together with „‹Welt› debuggen“ (resets). A completion panel leads to the next level; the dialog „Super, geschafft!“ (Great, done!) is ADR-085. When it opens, focus goes explicitly to „Weiter mit …“ (Continue with …) or, without a next level, to the level list, never to „Nochmal allein versuchen“ (Try again alone), which would clear the program.
+- „‹Garten› debuggen“ (Debug ‹garden›) selects the test world, resets the simulation and, on narrow devices, switches to the debugger.
+- **Result** as a large banner with symbol, title and text, after the animation of the last step. Missed goals appear only on failure, together with „‹Garten› debuggen“ (resets). A completion panel leads to the next level; the dialog „Super, geschafft!“ (Great, done!) is ADR-085. When it opens, focus goes explicitly to „Weiter mit …“ (Continue with …) or, without a next level, to the level list, never to „Nochmal allein versuchen“ (Try again alone), which would clear the program.
 - **Result texts (ADR-077):**
 
   | Result | Title | Text |
@@ -94,7 +94,7 @@ World, program and debugger are separate main views; **transition table first**.
 
 - `#/create` and `#/create/<id>` are reachable without an account (ADR-016). Built-in levels open there only a notice with „Als eigenes Level kopieren“ (Copy as own level).
 - Test worlds are edited with the same world editor as in the sandbox, each with its own undo history.
-- The criterion „Programm endet normal“ (Program ends normally) is fixed and cannot be removed. The main world is always required and cannot be deleted. New test worlds are called „Testwelt N“ (Test world N) and are 8 × 8.
+- The criterion „Programm endet normal“ (Program ends normally) is fixed and cannot be removed. The main world is always required and cannot be deleted. New test worlds are called „Testgarten N“ (Test garden N) and are 8 × 8; the first one is the „Hauptgarten“ (main garden).
 - Fields „Lösungsweg“ (Solution path) for direct-control levels and „Satz des Pandas“ (Panda's sentence) (ADR-072, ADR-074); acceptor mode as in ADR-083.
 - Program levels have the checkbox „Nur eine Aktion pro Regel (Aktionsfolgen werden zu Zustandsketten)“ (Only one action per rule (action sequences become chains of states)); it sets `maxActionsPerRule: 1` (ADR-091).
 - Program levels also have „Sensoren in diesem Level (ohne Haken bietet das Level den Sensor nicht an)“ (Sensors in this level (without a check the level does not offer the sensor)): one checkbox per sensor, all checked for a new level; it sets `allowedSensors` (ADR-105). In the level the sensor picker then leaves the unchecked sensors out; a sensor a state already selects stays, with the error `SENSOR_NOT_AVAILABLE`.
@@ -121,7 +121,7 @@ Computed from `learn-path.json` (ADR-071); book stations: ADR-048. Garden-path s
 - An active simulation uses an immutable world/automaton snapshot; editing actions end or invalidate the run transparently (ADR-053).
 - Switching between test worlds does not discard the program but starts a new world snapshot.
 - Results of all worlds show status and a „Debuggen“ (Debug) entry. No hidden tests in v1.
-- A program level with a single test world shows no „Alle Welten testen“ (Test all worlds): passing that world already completes the level (tester feedback #14; the first levels of the path have one world until the tutorial „Anleitung: Bis zum Felsen“ introduces test worlds).
+- A program level with a single test world shows no „Alle Gärten testen“ (Test all gardens): passing that world already completes the level (tester feedback #14; the first levels of the path have one world until the tutorial „Anleitung: Bis zum Felsen“ introduces test worlds).
 - Error status is separate from manual stop and normal program end.
 - Undo/redo in the editor is separate from backward debugging.
 

@@ -8,8 +8,8 @@ test('opens the sandbox from the start page; the world view explains the torus',
   await expect(page.getByRole('heading', { level: 1, name: 'Sandbox' })).toBeVisible()
   await expect(page).toHaveTitle('Sandbox – Panda Garden')
   await openWorldEditor(page)
-  await expect(page.getByRole('heading', { level: 2, name: 'Welt gestalten' })).toBeVisible()
-  await expect(page.getByText('Diese Welt hat keine Mauern')).toBeVisible()
+  await expect(page.getByRole('heading', { level: 2, name: 'Garten gestalten' })).toBeVisible()
+  await expect(page.getByText('Dieser Garten hat keine Mauern')).toBeVisible()
 })
 
 test('keyboard only: move the cursor, place, get a rejection, undo and redo', async ({ page }) => {
@@ -75,7 +75,7 @@ test('resize with preview of removed objects; invalid sizes cannot be applied', 
   const canvas = await openWorldEditor(page)
   await clickCell(page, canvas, 7, 7)
   await page.getByRole('button', { name: 'Größe ändern …' }).click()
-  const dialog = page.getByRole('dialog', { name: 'Weltgröße ändern' })
+  const dialog = page.getByRole('dialog', { name: 'Gartengröße ändern' })
   await expect(dialog).toBeVisible()
   await dialog.getByLabel('Breite').fill('2')
   await expect(dialog.getByRole('button', { name: 'Übernehmen' })).toBeDisabled()

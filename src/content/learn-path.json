@@ -53,7 +53,7 @@
         },
         {
           "levelId": "L48-anleitung-bis-zum-felsen",
-          "concepts": ["testwelt", "sensor", "sensor-felsen-vorne", "bedingung", "schleife"]
+          "concepts": ["testgarten", "sensor", "sensor-felsen-vorne", "bedingung", "schleife"]
         },
         {
           "levelId": "L01-vor-dem-felsen"

@@ -1,7 +1,7 @@
 // "Hilfe" – "Ich komme gar nicht weiter" – while testing and debugging, and "Level neu beginnen"
 // (ADR-043, ADR-047), in
 // every browser/viewport project. The first program level "Blüte ablegen" has one test world (tester
-// feedback #14); "Vor dem Felsen anhalten" has two, so the help asks for "Alle Welten testen" there.
+// feedback #14); "Vor dem Felsen anhalten" has two, so the help asks for "Alle Gärten testen" there.
 import { expect, test, type Page } from '@playwright/test'
 import { stayAfterCompletion } from './support'
 
@@ -37,7 +37,7 @@ test('the help follows a running, paused and reset test up to the solved level',
   await startInWalker(page)
   await view(page, 'task')
   await stage(page).getByLabel('Tempo').selectOption('slow')
-  await stage(page).getByRole('button', { name: '„Hauptwelt“ testen' }).click()
+  await stage(page).getByRole('button', { name: '„Hauptgarten“ testen' }).click()
   await expect(guide(page)).toContainText('Der Panda läuft gerade.')
   await expect(page.locator('.guide-ring')).toBeVisible()
   await stage(page).getByRole('button', { name: 'Pause' }).click()
@@ -49,15 +49,15 @@ test('the help follows a running, paused and reset test up to the solved level',
   await expect(stage(page).getByRole('button', { name: 'Fortsetzen' })).toHaveCount(0)
   await expect(guide(page)).toContainText('Klicke auf den grünen Knopf „… testen“')
   await stage(page).getByLabel('Tempo').selectOption('max')
-  await stage(page).getByRole('button', { name: '„Hauptwelt“ testen' }).click()
+  await stage(page).getByRole('button', { name: '„Hauptgarten“ testen' }).click()
   await expect(stage(page).locator('.result-banner')).toContainText('Bestanden!', { timeout: 20_000 })
-  // One world: passing it completes the level, so the help does not ask for "Alle Welten testen".
+  // One world: passing it completes the level, so the help does not ask for "Alle Gärten testen".
   await stayAfterCompletion(page)
   await expect(page.getByText('Level geschafft!')).toBeVisible()
   await expect(guide(page)).toContainText('Geschafft! Du hast alles erledigt')
 })
 
-test('with several test worlds the help asks for "Alle Welten testen" after the first one passed', async ({
+test('with several test worlds the help asks for "Alle Gärten testen" after the first one passed', async ({
   page,
 }) => {
   const L01 = 'L01-vor-dem-felsen'
@@ -75,10 +75,10 @@ test('with several test worlds the help asks for "Alle Welten testen" after the 
   await page.getByRole('button', { name: 'Hilfe', exact: true }).click()
   await guide(page).getByRole('button', { name: 'Ich komme gar nicht weiter' }).click()
   await stage(page).getByLabel('Tempo').selectOption('max')
-  await stage(page).getByRole('button', { name: '„Hauptwelt“ testen' }).click()
+  await stage(page).getByRole('button', { name: '„Hauptgarten“ testen' }).click()
   await expect(stage(page).locator('.result-banner')).toContainText('Bestanden!', { timeout: 20_000 })
-  await expect(guide(page)).toContainText('Klicke jetzt auf „Alle Welten testen“')
-  await page.getByRole('button', { name: /Alle Welten testen/ }).click()
+  await expect(guide(page)).toContainText('Klicke jetzt auf „Alle Gärten testen“')
+  await page.getByRole('button', { name: /Alle Gärten testen/ }).click()
   await expect(page.getByText('Level geschafft!')).toBeVisible()
   await stayAfterCompletion(page)
   await expect(guide(page)).toContainText('Geschafft! Du hast alles erledigt')
@@ -89,10 +89,10 @@ test('after a failed test the help leads into the debugger, step by step', async
   await startInWalker(page)
   await view(page, 'task')
   await stage(page).getByLabel('Tempo').selectOption('max')
-  await stage(page).getByRole('button', { name: '„Hauptwelt“ testen' }).click()
+  await stage(page).getByRole('button', { name: '„Hauptgarten“ testen' }).click()
   await expect(stage(page).locator('.result-banner')).toBeVisible({ timeout: 20_000 })
   await expect(guide(page)).toContainText('Das hat noch nicht geklappt.')
-  await page.getByRole('button', { name: '„Hauptwelt“ debuggen' }).click()
+  await page.getByRole('button', { name: '„Hauptgarten“ debuggen' }).click()
   await expect(guide(page)).toContainText('Klicke auf „Einzelschritt“.')
   await expect(page.locator('.guide-ring')).toBeVisible()
   await page.getByRole('button', { name: 'Einzelschritt' }).first().click()
@@ -105,7 +105,7 @@ test('"Level neu beginnen" resets program, hints, guide and progress of this lev
   await guide(page).getByRole('button', { name: 'Gib mir einen Tipp' }).click()
   await expect(page.getByText('Tipp 1:')).toBeVisible()
   await stage(page).getByLabel('Tempo').selectOption('max')
-  await stage(page).getByRole('button', { name: '„Hauptwelt“ testen' }).click()
+  await stage(page).getByRole('button', { name: '„Hauptgarten“ testen' }).click()
   await expect(stage(page).locator('.result-banner')).toContainText('Bestanden!', { timeout: 20_000 })
   await stayAfterCompletion(page)
   await expect(page.getByText('Level geschafft!')).toBeVisible()

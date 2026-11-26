@@ -70,9 +70,9 @@ describe('#20 „Die versteckte Blüte“ needs „Bonsai vorne“', () => {
   })
 })
 
-describe('#14 several test worlds only after „Testwelt“ is introduced', () => {
+describe('#14 several test worlds only after „Testgarten“ is introduced', () => {
   const order = pathEntries()
-  const intro = order.findIndex((e) => e.concepts?.includes('testwelt'))
+  const intro = order.findIndex((e) => e.concepts?.includes('testgarten'))
 
   it('every level before the introduction shows one world; the introducing level needs several', () => {
     expect(intro).toBeGreaterThan(0)

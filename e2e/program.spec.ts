@@ -10,9 +10,9 @@ async function openView(page: Page, view: 'table' | 'graph' | 'debugger' | 'worl
   await expect(page.getByRole('heading', { level: 1, name: 'Sandbox' })).toBeVisible()
 }
 
-async function goTo(page: Page, view: 'Tabelle' | 'Graph' | 'Debugger' | 'Welt'): Promise<void> {
+async function goTo(page: Page, view: 'Tabelle' | 'Graph' | 'Debugger' | 'Garten'): Promise<void> {
   // Wide screens show world and debugger permanently; only table/graph are tabs.
-  if (!narrow(page) && (view === 'Debugger' || view === 'Welt')) return
+  if (!narrow(page) && (view === 'Debugger' || view === 'Garten')) return
   await page.getByRole('link', { name: view, exact: true }).click()
 }
 
@@ -31,13 +31,13 @@ async function buildWalker(page: Page): Promise<void> {
 
 /** Rock three cells south of the panda (panda starts at 3|3 facing south), placed by keyboard. */
 async function placeRockSouth(page: Page): Promise<void> {
-  await goTo(page, 'Welt')
+  await goTo(page, 'Garten')
   const canvas = await openWorldEditor(page, false)
   await canvas.focus()
   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight')
   for (let i = 0; i < 6; i++) await page.keyboard.press('ArrowDown')
   await page.keyboard.press('Enter')
-  await expect(page.getByRole('region', { name: 'Objekte in der Welt' })).toContainText('(3 | 6)')
+  await expect(page.getByRole('region', { name: 'Objekte im Garten' })).toContainText('(3 | 6)')
 }
 
 const status = (page: Page) => page.locator('.debugger-info .status')
@@ -234,11 +234,11 @@ test('direct control acts on a practice copy and never changes the edited world 
   await direct.getByRole('button', { name: 'Rechts drehen – direkt ausführen' }).click()
   await expect(page.getByText('Ausgeführte Aktionen in der Übungskopie: 2')).toBeVisible()
   const banner = page.locator('.simulation-banner')
-  await expect(banner).toContainText('Übungskopie der Welt')
+  await expect(banner).toContainText('Übungskopie des Gartens')
   await banner.getByRole('button', { name: 'Zurücksetzen' }).click()
   await expect(banner).toHaveCount(0)
-  await goTo(page, 'Welt')
-  await expect(page.getByRole('region', { name: 'Objekte in der Welt' })).toContainText(
+  await goTo(page, 'Garten')
+  await expect(page.getByRole('region', { name: 'Objekte im Garten' })).toContainText(
     'Panda auf Feld (3 | 3), Blick nach unten',
   )
 })

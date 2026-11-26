@@ -102,7 +102,7 @@ Further task types (PD-034, ADR-100), errors:
 
 ## 5a. Requirements of a level
 
-Requirements block completion but never a run (PD-034). The level checker reports them as `openItems`; „Alle Welten testen“ shows them after the results.
+Requirements block completion but never a run (PD-034). The level checker reports them as `openItems`; „Alle Gärten testen“ (test all gardens) shows them after the results.
 
 | Code | Meaning |
 |---|---|
@@ -147,7 +147,7 @@ Transitions:
 | `fail` | `haltedNormally`, but at least one criterion missed (`failedCriteria` with index and type) |
 | `error` | Run status `error` (with diagnostic) |
 | `stepLimitExceeded` | Run status `stepLimitExceeded` |
-| `cancelled` | „Alle Welten testen“ (test all worlds) cancelled by the user |
+| `cancelled` | „Alle Gärten testen“ (test all gardens) cancelled by the user |
 
 Predict and distinguish levels have no test world results of the learner: their runs show the given program. A predict level is completed when one „Prüfen“ (check), which checks all questions together (ADR-104), finds every answer correct; a distinguish level when the learner named a word on which the two acceptors give different verdicts, or claimed „Sie sagen immer dasselbe“ (they always agree) for two equivalent acceptors (PD-034).
 

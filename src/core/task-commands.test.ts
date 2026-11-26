@@ -37,7 +37,7 @@ const program: Automaton = {
   ],
   transitions: [{ id: 't1', from: 'S0', to: 'STOP', conditions: {}, actions: ['move'] }],
 }
-const base = createLevel('own', 'Eigenes Level', 'Hauptwelt', createWorld(5, 5))
+const base = createLevel('own', 'Eigenes Level', 'Hauptgarten', createWorld(5, 5))
 
 describe('task commands (PD-034)', () => {
   it('switches the kind of task and keeps the level valid', () => {
@@ -86,7 +86,7 @@ describe('task commands (PD-034)', () => {
   })
 
   it('gives a distinguish level two acceptors and no example words', () => {
-    const acceptor = setLevelKind(base, 'acceptor', 'Hauptwelt', createWorld(5, 5))
+    const acceptor = setLevelKind(base, 'acceptor', 'Hauptgarten', createWorld(5, 5))
     const a: Automaton = {
       kind: 'acceptor',
       startStateId: 's',
@@ -104,7 +104,7 @@ describe('task commands (PD-034)', () => {
   })
 
   it('needs complete acceptors in help stages 1-3, so every word gets two verdicts', () => {
-    const acceptor = setLevelKind(base, 'acceptor', 'Hauptwelt', createWorld(5, 5))
+    const acceptor = setLevelKind(base, 'acceptor', 'Hauptgarten', createWorld(5, 5))
     const partial: Automaton = {
       kind: 'acceptor',
       startStateId: 's',
@@ -125,7 +125,7 @@ describe('task commands (PD-034)', () => {
     const fix = take(setMaxStates(setTaskChoice(base, 'fix', program), 2))
     const direct = setMode(fix, 'direct')
     expect([direct.start, direct.maxStates]).toEqual([undefined, undefined])
-    const acceptor = setLevelKind(fix, 'acceptor', 'Hauptwelt', createWorld(5, 5))
+    const acceptor = setLevelKind(fix, 'acceptor', 'Hauptgarten', createWorld(5, 5))
     expect(acceptor.start).toBeUndefined()
   })
 })

@@ -195,7 +195,7 @@ test('"Hilfe" explains why a test failed and what an error means', async ({ page
   await page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“').selectOption({ label: 'Zustand 1' })
   if (narrow) await page.goto('/#/learn/L06-bluete-vor-felsen/task')
   await page.locator('.level-stage').getByLabel('Tempo').selectOption('max')
-  await page.getByRole('button', { name: '„Hauptwelt“ testen' }).click()
+  await page.getByRole('button', { name: '„Hauptgarten“ testen' }).click()
   await expect(page.locator('.result-banner')).toBeVisible({ timeout: 20_000 })
   // Next to the closed help, the question about the failed test is offered at once.
   await page.getByRole('button', { name: 'Warum klappt es nicht?' }).click()
@@ -241,11 +241,11 @@ test('"Lernbuch" lists every introduction; an introduction shows its levels and 
     await page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“').selectOption('STOP')
     if ((page.viewportSize()?.width ?? 0) < 1024) await page.goto(`/#/learn/${id}/task`)
     await page.locator('.level-stage').getByLabel('Tempo').selectOption('max')
-    await page.getByRole('button', { name: '„Hauptwelt“ testen' }).click()
+    await page.getByRole('button', { name: '„Hauptgarten“ testen' }).click()
     await expect(page.locator('.result-banner')).toContainText('Bestanden!', { timeout: 20_000 })
-    // One world (tester feedback #14): passing it completes the level, without "Alle Welten testen".
+    // One world (tester feedback #14): passing it completes the level, without "Alle Gärten testen".
     await expect(page.getByText('Level geschafft!')).toBeVisible()
-    await expect(page.getByRole('button', { name: /Alle Welten testen/ })).toHaveCount(0)
+    await expect(page.getByRole('button', { name: /Alle Gärten testen/ })).toHaveCount(0)
   }
   await page.goto('/#/book')
   await expect(entry).toHaveClass(/is-done/)
@@ -280,7 +280,7 @@ test('after much help, solving the level suggests trying it again alone', async 
   await page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“').selectOption('STOP')
   if ((page.viewportSize()?.width ?? 0) < 1024) await page.goto('/#/learn/L04-bluete-ablegen/task')
   await page.locator('.level-stage').getByLabel('Tempo').selectOption('max')
-  await page.getByRole('button', { name: '„Hauptwelt“ testen' }).click()
+  await page.getByRole('button', { name: '„Hauptgarten“ testen' }).click()
   await expect(page.locator('.result-banner')).toContainText('Bestanden!', { timeout: 20_000 })
   const dialog = page.getByRole('dialog', { name: 'Super, geschafft!' })
   await expect(dialog).toContainText('Du hattest viel Hilfe')

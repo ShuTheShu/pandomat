@@ -50,7 +50,7 @@ test('keyboard only: load a level, write the program, run, debug and see the res
 
   // Run the selected world and see the result.
   if (narrow(page)) await press(page, page.getByRole('link', { name: 'Aufgabe', exact: true }))
-  await press(page, page.getByRole('button', { name: '„Hauptwelt“ testen' }))
+  await press(page, page.getByRole('button', { name: '„Hauptgarten“ testen' }))
   await expect(page.locator('.result-banner')).toContainText('Bestanden!', { timeout: 20_000 })
 
   // Debug: back to the start and two single steps, one step back.
@@ -65,6 +65,6 @@ test('keyboard only: load a level, write the program, run, debug and see the res
 
   // All worlds: the level is completed.
   if (narrow(page)) await press(page, page.getByRole('link', { name: 'Aufgabe', exact: true }))
-  await press(page, page.getByRole('button', { name: 'Alle Welten testen (2 Welten)' }))
+  await press(page, page.getByRole('button', { name: 'Alle Gärten testen (2 Gärten)' }))
   await expect(page.locator('.level-header')).toContainText('Abgeschlossen ✓')
 })

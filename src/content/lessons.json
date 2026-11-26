@@ -55,7 +55,7 @@
         {
           "heading": "Testen",
           "paragraphs": [
-            "Unter der Welt startest du mit „… testen“ dein Programm. Der Panda führt dann eine Regel nach der anderen aus.",
+            "Unter dem Garten startest du mit „… testen“ dein Programm. Der Panda führt dann eine Regel nach der anderen aus.",
             "Weißt du nicht weiter? Drück auf „Hilfe“ und dann auf „Ich komme gar nicht weiter“. Dann siehst du den nächsten Schritt. Mit „Vorführung ansehen“ baut der Panda das Programm erst einmal selbst."
           ]
         }
@@ -125,16 +125,16 @@
     },
     {
       "levelId": "L48-anleitung-bis-zum-felsen",
-      "title": "Testwelten und Sensoren",
-      "lead": "Bisher hatte jedes Level nur eine Welt. Jetzt soll dein Programm in mehreren Welten klappen. Dafür schaut sich der Panda mit Sensoren um und entscheidet selbst, welche Regel passt.",
+      "title": "Testgärten und Sensoren",
+      "lead": "Bisher hatte jedes Level nur einen Garten. Jetzt soll dein Programm in mehreren Gärten klappen. Dafür schaut sich der Panda mit Sensoren um und entscheidet selbst, welche Regel passt.",
       "sections": [
         {
-          "heading": "Ein Programm für viele Welten",
-          "terms": ["testwelt"],
+          "heading": "Ein Programm für viele Gärten",
+          "terms": ["testgarten"],
           "paragraphs": [
-            "Ab jetzt hat ein Level oft mehrere Testwelten. Über der Welt wählst du, welche du gerade siehst und testest.",
-            "„Alle Welten testen“ prüft dein Programm in allen Welten nacheinander. Erst wenn alle klappen, ist das Level geschafft.",
-            "In jeder Welt steht der Felsen anders weit weg. Abzählen hilft also nicht. Dafür gibt es Sensoren."
+            "Ab jetzt hat ein Level oft mehrere Testgärten. Über dem Garten wählst du, welchen du gerade siehst und testest.",
+            "„Alle Gärten testen“ prüft dein Programm in allen Gärten nacheinander. Erst wenn alle klappen, ist das Level geschafft.",
+            "In jedem Garten steht der Felsen anders weit weg. Abzählen hilft also nicht. Dafür gibt es Sensoren."
           ]
         },
         {
@@ -192,7 +192,7 @@
           "terms": ["schleife"],
           "paragraphs": [
             "Die erste Regel im Beispiel führt zurück zu „Umschauen“. Darum schaut der Panda nach jeder Drehung wieder nach vorn und dreht sich weiter, bis der Felsen kommt.",
-            "So kann dasselbe kleine Programm verschieden lange laufen. Das brauchst du gleich: Der Felsen ist in jeder Welt anders weit weg."
+            "So kann dasselbe kleine Programm verschieden lange laufen. Das brauchst du gleich: Der Felsen ist in jedem Garten anders weit weg."
           ]
         }
       ]
@@ -284,7 +284,7 @@
           "heading": "Fehler finden mit dem Debugger",
           "terms": ["debugger"],
           "paragraphs": [
-            "Klappt eine Welt nicht, klicke unter der Meldung auf „… debuggen“. Mit „Einzelschritt“ macht der Panda dann genau einen Schritt pro Klick.",
+            "Klappt es in einem Garten nicht, klicke unter der Meldung auf „… debuggen“. Mit „Einzelschritt“ macht der Panda dann genau einen Schritt pro Klick.",
             "In der Tabelle ist die Regel markiert, die gerade gilt. So siehst du, wo dein Programm etwas anderes tut, als du denkst.",
             "Gleich brauchst du beides: Der Debugger zeigt dir die Stelle, und „egal“ repariert sie."
           ]
@@ -472,7 +472,7 @@
           "heading": "Was der Panda tun kann",
           "terms": ["aktion"],
           "paragraphs": [
-            "Unter der Welt gibt es Knöpfe. Jeder Knopf ist eine Aktion.",
+            "Unter dem Garten gibt es Knöpfe. Jeder Knopf ist eine Aktion.",
             "Drückst du einen Knopf, macht der Panda genau das – einmal.",
             "Am Anfang gibt es nur zwei Knöpfe. Weitere lernst du in den nächsten Leveln kennen."
           ],
@@ -527,7 +527,7 @@
         {
           "heading": "Wenn du nicht weiterweißt",
           "paragraphs": [
-            "Über der Welt sagt dir der Panda, was er möchte. Darunter steht die genaue Aufgabe.",
+            "Über dem Garten sagt dir der Panda, was er möchte. Darunter steht die genaue Aufgabe.",
             "Der Knopf „Hilfe“ erklärt dir die Aufgabe noch einmal oder gibt dir einen Tipp.",
             "Probier ruhig alles aus. Kaputt gehen kann nichts."
           ]
@@ -720,7 +720,7 @@
           "terms": ["rand"],
           "paragraphs": [
             "Geht der Panda rechts aus dem Garten hinaus, kommt er links wieder herein.",
-            "Oben und unten ist es genauso. So eine Welt heißt Torus. Ein Torus hat die Form eines Donuts.",
+            "Oben und unten ist es genauso. So einen Garten nennt man Torus. Ein Torus hat die Form eines Donuts.",
             "Manchmal ist der Weg über den Rand sogar der kürzeste."
           ],
           "play": {
@@ -1188,7 +1188,7 @@
           "paragraphs": [
             "Ein Programm verrät genau, was der Panda tun wird. Du musst es nur Schritt für Schritt lesen.",
             "Fang im Startzustand an. Such die Regel, die passt. Mach ihre Aktionen im Kopf nach.",
-            "Zeig dabei mit dem Finger auf die Welt. So verlierst du den Weg nicht."
+            "Zeig dabei mit dem Finger auf die Felder im Garten. So verlierst du den Weg nicht."
           ]
         },
         {
@@ -1310,7 +1310,7 @@
           "terms": ["fehler-im-programm"],
           "paragraphs": [
             "Oft ist nur eine einzige Regel falsch. Eine Aktion fehlt, oder ein Folgezustand stimmt nicht.",
-            "Teste zuerst alle Welten. Wo geht es schief?",
+            "Teste zuerst alle Gärten. Wo geht es schief?",
             "Dann hilft dir der Debugger. Geh Schritt für Schritt und vergleiche mit der Aufgabe."
           ]
         },

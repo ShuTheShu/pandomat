@@ -1,4 +1,4 @@
-// Overview of all test worlds: "Alle Welten testen" is unlocked once the selected world passed,
+// Overview of all test worlds: "Alle Gärten testen" is unlocked once the selected world passed,
 // completion is celebrated clearly and leads to the next main level of the path, offering the
 // optional levels that branch off here (owner feedback on M5: 2 and 4; ADR-035).
 import { acceptorContextOf, levelRequirements, testCasesOf } from '../../core/level'
@@ -83,7 +83,7 @@ export function LevelSummary({ level, builtIn, session, program, simulation, onR
   const allPassed = passedRequired === total
   const openItems = build ? levelRequirements(level, automaton, start) : []
   const direct = levelMode(level) === 'direct'
-  // One test world: testing it already tests all, so "Alle Welten testen" would only repeat it.
+  // One test world: testing it already tests all, so "Alle Gärten testen" would only repeat it.
   const single = context === undefined && testCases.length === 1
   const steered = useSimulation(simulation, (s) => s.practiceLog)
   const nextId = builtIn ? nextMainLevel(level.id) : undefined

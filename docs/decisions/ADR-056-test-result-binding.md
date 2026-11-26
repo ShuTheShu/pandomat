@@ -4,7 +4,7 @@
 **Applies to:** Panda Garden v1
 
 ## Context
-Results of „Alle Welten testen“ (Test all worlds) and of single-world tests may only count while they describe the current program and the current level.
+Results of „Alle Gärten testen“ (Test all gardens) and of single-world tests may only count while they describe the current program and the current level.
 
 ## Decision
 - Results apply only while program and level revision are unchanged. Otherwise they appear as stale: „teste erneut“ (test again).

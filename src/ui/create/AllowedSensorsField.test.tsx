@@ -5,7 +5,7 @@ import type { Level } from '../../core/types'
 import { createWorld } from '../../core/world-commands'
 import { AllowedSensorsField } from './AllowedSensorsField'
 
-const base = createLevel('own', 'Eigenes Level', 'Hauptwelt', createWorld(5, 3))
+const base = createLevel('own', 'Eigenes Level', 'Hauptgarten', createWorld(5, 3))
 
 function renderField(level: Level) {
   let current = level

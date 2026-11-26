@@ -16,7 +16,7 @@ const world: World = {
 
 const testCase = (overrides: Partial<TestCase> = {}): TestCase => ({
   id: 'main',
-  name: 'Hauptwelt',
+  name: 'Hauptgarten',
   role: 'main',
   required: true,
   visibility: 'visible',

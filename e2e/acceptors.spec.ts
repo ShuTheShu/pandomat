@@ -127,9 +127,9 @@ test('a tutorial leads click by click; the next level offers the next step in "H
   await page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“').selectOption('STOP')
   await expect(guide.getByText('Schritt 6 von 6')).toBeVisible()
   if (narrow(page)) await guide.getByRole('button', { name: 'Zur Aufgabe' }).click()
-  await page.getByRole('button', { name: '„Hauptwelt“ testen' }).click()
+  await page.getByRole('button', { name: '„Hauptgarten“ testen' }).click()
   // The tutorial has one world (tester feedback #14): passing it completes the level, and the guide
-  // celebrates; "Alle Welten testen" comes with the test worlds in L48 (e2e/guides.spec.ts).
+  // celebrates; "Alle Gärten testen" comes with the test worlds in L48 (e2e/guides.spec.ts).
   await expect(guide.getByText(/Geschafft!/)).toBeVisible({ timeout: 15_000 })
   await stayAfterCompletion(page)
   // The run scrolled the page; on phones the sticky view tabs would then cover the

@@ -60,7 +60,7 @@ test('"Super, geschafft!" leads to the next level', async ({ page }) => {
   await page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“').selectOption('STOP')
   if (narrow(page)) await page.goto(`/#/learn/${L04}/task`)
   await page.locator('.level-stage').getByLabel('Tempo').selectOption('max')
-  await page.getByRole('button', { name: '„Hauptwelt“ testen' }).click()
+  await page.getByRole('button', { name: '„Hauptgarten“ testen' }).click()
   await expect(page.locator('.result-banner')).toContainText('Bestanden!', { timeout: 20_000 })
   // „Blüte ablegen“ has one world (tester feedback #14): passing it completes the level.
   const dialog = page.getByRole('dialog', { name: 'Super, geschafft!' })

@@ -48,7 +48,7 @@ test('the continuous acceptance run of the web version', async ({ page }) => {
   await title.fill('Abnahmelauf')
   await title.press('Enter')
   await expect(page.getByRole('heading', { level: 1, name: 'Level bearbeiten: Abnahmelauf' })).toBeVisible()
-  const objects = page.getByRole('region', { name: 'Objekte in der Welt' })
+  const objects = page.getByRole('region', { name: 'Objekte im Garten' })
   await expect(objects).toContainText('Größe: 8 × 8')
 
   // 2. Main world: rock south of the panda, blossom to the east of the turn, a bonsai aside.
@@ -58,14 +58,14 @@ test('the continuous acceptance run of the web version', async ({ page }) => {
   await expect(objects).toContainText('1 Felsen')
   await expect(objects).toContainText('1 Bonsai')
   await expect(objects).toContainText('1 Blüte')
-  const criteria = page.getByRole('region', { name: 'Ziele für „Hauptwelt“' })
+  const criteria = page.getByRole('region', { name: 'Ziele für „Hauptgarten“' })
   await criteria.getByRole('button', { name: 'Ziel hinzufügen' }).click()
   await criteria.getByLabel('Art des Ziels 1').selectOption('noBlossomsRemaining')
   await expect(criteria).toContainText('Keine Blüte')
 
   // 3. A second test world: the blossom lies on the way south instead.
-  await page.getByRole('button', { name: '„Hauptwelt“ duplizieren' }).click()
-  await page.getByRole('radio', { name: '„Kopie von Hauptwelt“ bearbeiten' }).check()
+  await page.getByRole('button', { name: '„Hauptgarten“ duplizieren' }).click()
+  await page.getByRole('radio', { name: '„Kopie von Hauptgarten“ bearbeiten' }).check()
   await place(page, 'Entfernen', 6, 5)
   await place(page, 'Rosa Blüte', 3, 4)
   await expect(page.getByRole('region', { name: 'Prüfung des Levels' })).toContainText(
@@ -96,7 +96,7 @@ test('the continuous acceptance run of the web version', async ({ page }) => {
   await addAction(page, 2, 'Zustand 2').selectOption('move')
 
   // 5. Main world passes.
-  expect(await testWorld(page, 'Hauptwelt')).toContain('Bestanden!')
+  expect(await testWorld(page, 'Hauptgarten')).toContain('Bestanden!')
 
   // 6. Single step and step back in the debugger.
   await page.locator('.level-stage').getByRole('button', { name: 'Zurücksetzen' }).click()
@@ -108,7 +108,7 @@ test('the continuous acceptance run of the web version', async ({ page }) => {
   await expect(page.locator('.debugger-info')).toContainText('1 von höchstens')
 
   // 7. The other world fails: the panda walks over the blossom and never stops.
-  const failure = await testWorld(page, 'Kopie von Hauptwelt')
+  const failure = await testWorld(page, 'Kopie von Hauptgarten')
   expect(failure).toContain('Puh, das dauert zu lange!')
 
   // 8. Fix: state 1 also looks for blossoms.
@@ -123,8 +123,8 @@ test('the continuous acceptance run of the web version', async ({ page }) => {
   await target(page, 3, 'Zustand 1').selectOption('STOP')
 
   // 9. All required worlds pass; the progress is visible.
-  expect(await testWorld(page, 'Kopie von Hauptwelt')).toContain('Bestanden!')
-  await page.getByRole('button', { name: 'Alle Welten testen (2 Welten)' }).click()
+  expect(await testWorld(page, 'Kopie von Hauptgarten')).toContain('Bestanden!')
+  await page.getByRole('button', { name: 'Alle Gärten testen (2 Gärten)' }).click()
   await expect(page.locator('.level-summary')).toContainText('Level geschafft!')
   await expect(page.locator('.level-header')).toContainText('Abgeschlossen ✓')
   await expect(page.locator('.save-indicator')).toContainText('Gespeichert', { timeout: 10_000 })
@@ -154,7 +154,7 @@ test('the continuous acceptance run of the web version', async ({ page }) => {
   // The program of the level is stored with the learner's work and is reused for the same level.
   await view(page, 'Tabelle')
   await expect(condition(page, 'Auf Blüte', 3, 'Zustand 1')).toHaveValue('true')
-  expect(await testWorld(page, 'Hauptwelt')).toContain('Bestanden!')
-  await page.getByRole('button', { name: 'Alle Welten testen (2 Welten)' }).click()
+  expect(await testWorld(page, 'Hauptgarten')).toContain('Bestanden!')
+  await page.getByRole('button', { name: 'Alle Gärten testen (2 Gärten)' }).click()
   await expect(page.locator('.level-summary')).toContainText('Level geschafft!')
 })

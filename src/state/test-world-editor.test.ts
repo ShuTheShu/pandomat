@@ -39,11 +39,11 @@ describe('test world editors of custom levels', () => {
   it('show the new world when a test world id is reused after deleting one', () => {
     const library = levelLibrary()
     const id = library.getState().createCustom()
-    library.getState().editCustom(id, (l) => addTestCase(l, 'world-2', 'Testwelt 2', createWorld(5, 5)))
+    library.getState().editCustom(id, (l) => addTestCase(l, 'world-2', 'Testgarten 2', createWorld(5, 5)))
     const old = testWorldEditor(id, 'world-2')
     old.getState().newWorld(7, 7)
     library.getState().editCustom(id, (l) => removeTestCase(l, 'world-2'))
-    library.getState().editCustom(id, (l) => addTestCase(l, 'world-2', 'Testwelt 2', createWorld(4, 4)))
+    library.getState().editCustom(id, (l) => addTestCase(l, 'world-2', 'Testgarten 2', createWorld(4, 4)))
     expect(currentWorld(testWorldEditor(id, 'world-2').getState()).width).toBe(4)
   })
 })

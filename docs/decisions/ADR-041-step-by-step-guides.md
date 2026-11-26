@@ -26,7 +26,7 @@ Feedback of the project owner (2026-11-26): the first tasks with states are stil
 | Test paused | „Klicke auf ‚Fortsetzen‘ …“ (Click „Fortsetzen“ (Resume) …) | „Fortsetzen“ |
 | World failed, run finished | „Klicke unter der Meldung auf ‚… debuggen‘ …“ (Below the message, click „… debuggen“ (debug) …) | „… debuggen“ |
 | World failed, no run or paused | „Klicke auf ‚Einzelschritt‘ … in der Tabelle ist die Regel markiert …“ (Click „Einzelschritt“ (Single step) … the rule is marked in the table …) | „Einzelschritt“ |
-| All steps done, level not solved | „Klicke jetzt auf ‚Alle Welten testen‘“ (Now click „Alle Welten testen“ (Test all worlds)) | „Alle Welten testen“ |
+| All steps done, level not solved | „Klicke jetzt auf ‚Alle Gärten testen‘“ (Now click „Alle Gärten testen“ (Test all gardens)) | „Alle Gärten testen“ |
 
   - The situation follows from the run of the current program (`GuideRunInfo.phase`), the result of the selected world and the progress. A stale run counts as "no run" (since ADR-103 a program change discards the run, so there is none).
   - Acceptor levels get their own texts for "debug" and „Alle Wörter testen“ (Test all words).
@@ -52,7 +52,7 @@ Feedback of the project owner (2026-11-26): the first tasks with states are stil
 - `tests/golden/level-guides.test.ts`: every guide is followed with the real editor commands; every step is done afterwards; at the end the level is completed; every guide level is followed by a level with an on-request guide.
 - `src/core/guide.test.ts`: hints for every situation; building steps stay even while a test runs.
 - E2E `e2e/acceptors.spec.ts`: guide L47 click by click up to „Geschafft!“ (Done!), the on-request guide in L15, axe.
-- E2E `e2e/guides.spec.ts`: running, paused and stale test up to „Alle Welten testen“; failed test up to „Einzelschritt“.
+- E2E `e2e/guides.spec.ts`: running, paused and stale test up to „Alle Gärten testen“; failed test up to „Einzelschritt“.
 - E2E `e2e/lessons.spec.ts`: demo with the step text at the pointer.
 
 ## History

@@ -12,7 +12,7 @@ M6.5 brief: some levels with **difficulty 0** – no automaton, only direct cont
   - Failed actions change nothing and do not count. „Schritt zurück“ (Step back) takes actions back; the test world's `maxSteps` limits the number of actions.
   - „Fertig – Panda hält an“ (Done – panda stops) counts as a normal halt; then the criteria are checked on the steered world (`checkDirectAttempt`).
   - The level is completed when all required worlds have passed this way.
-- Direct-control levels have no program, table, graph or debugger and no „Alle Welten testen“ (Test all worlds).
+- Direct-control levels have no program, table, graph or debugger and no „Alle Gärten testen“ (Test all gardens).
 - **Reference solutions:** for built-in direct-control levels the reference is an automaton without sensors whose rules carry out the action sequence, so the same engine CI checks all levels. Custom direct-control levels adopt the steered sequence as their reference (`actionSequenceAutomaton`).
 - Since ADR-091 `actionSequenceAutomaton` packs up to 20 steered actions into the rule of one state (one state per 20 actions). Sequences of more than 1000 actions (50 states × 20, PD-007) do not confirm the solvability of a custom level.
 

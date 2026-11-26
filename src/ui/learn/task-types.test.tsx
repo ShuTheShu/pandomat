@@ -42,7 +42,7 @@ const level = (id: string, fields: Partial<Level>): Level => ({
   id,
   revision: 1,
   metadata: { title: id, description: '', difficulty: 1 },
-  testCases: [tc('main', 'Hauptwelt')],
+  testCases: [tc('main', 'Hauptgarten')],
   ...fields,
 })
 
@@ -87,9 +87,9 @@ describe('QuestionCard', () => {
     card(session, program)
     expect(screen.getByRole('heading', { name: 'Deine Vorhersage' })).toBeInTheDocument()
     expect(
-      screen.getByRole('group', { name: 'Auf welchem Feld steht der Panda am Ende in „Hauptwelt“?' }),
+      screen.getByRole('group', { name: 'Auf welchem Feld steht der Panda am Ende in „Hauptgarten“?' }),
     ).toBeInTheDocument()
-    expect(screen.getByRole('group', { name: 'Wie endet der Lauf in „Hauptwelt“?' })).toBeInTheDocument()
+    expect(screen.getByRole('group', { name: 'Wie endet der Lauf in „Hauptgarten“?' })).toBeInTheDocument()
     const check = screen.getByRole('button', { name: 'Prüfen' })
     expect(check).toBeDisabled()
     expect(screen.getByText('Noch 2 Fragen ohne Antwort.')).toBeInTheDocument()

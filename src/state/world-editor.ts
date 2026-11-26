@@ -101,7 +101,7 @@ export function resize(state: WorldEditorState, width: number, height: number): 
   return { ...next, cursor: clampCell(next.cursor, result.world) }
 }
 
-/** "Neue Welt": an empty world of the given size; undoable like any other edit. */
+/** "Neuer Garten": an empty world of the given size; undoable like any other edit. */
 export function newWorld(state: WorldEditorState, width: number, height: number): WorldEditorState {
   const next = withEdit(state, { ok: true, world: createWorld(width, height) })
   return { ...next, cursor: { x: 0, y: 0 } }

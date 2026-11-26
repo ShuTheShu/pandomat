@@ -236,7 +236,7 @@ flowchart TD
   level["LevelPage<br/>TaskCard, LevelStage, program, debugger"]
   help["HelpPanel (Hilfe)<br/>topics from helpTopics()"]
   guide["GuidePanel<br/>tutorial steps or next step"]
-  test["Diese Welt testen /<br/>Alle Welten testen"]
+  test["‹Garten› testen /<br/>Alle Gärten testen"]
   done{"level completed<br/>during this visit?"}
   dialog["LevelCompleteDialog (Geschafft!)<br/>main path first, then bonus branch"]
   branch["bonus level<br/>branchesOf(), optional"]

@@ -178,7 +178,7 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 
 - Three **guide levels** lead click by click through a program: two states in a row, a sensor with a loop, a change of state. Each is directly followed by a similar task to solve alone.
 - A step names the action in words and marks the control with a frame. The marker shows the **text of the step** at the element, not just „Hier!“ (Here!) – in the demo, the guide and the level help alike. A step counts as done as soon as the program (or the run) shows it. The guide grades nothing and does not affect `completed` (PD-021).
-- **Testing and debugging** (ADR-043, feedback of 2026-11-26; now ADR-041): during the test step the guide follows the run: watch, „Fortsetzen“ (Resume), after a failure „… debuggen“ (Debug …) and „Einzelschritt“ (Single step), finally „Alle Welten testen“ (Test all worlds).
+- **Testing and debugging** (ADR-043, feedback of 2026-11-26; now ADR-041): during the test step the guide follows the run: watch, „Fortsetzen“ (Resume), after a failure „… debuggen“ (Debug …) and „Einzelschritt“ (Single step), finally „Alle Gärten testen“ (Test all gardens).
 
 - *Amended by PD-035:* the guide of a guide level is optional; it can be hidden and shown again in the level, and the level can be started with it hidden.
 
@@ -385,7 +385,7 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 - **The task always stands above the world**, on every screen and in every level.
 - **Guide and demo are optional:** every introduction offers trying it right away; the guide of a guide level can be hidden and shown again in the level. The demo says before and at its end that the learner then builds the same program alone. Its end and the way on appear below the world, where the learner watched it.
 - **Main path first:** after a level, the way on along the main path is the primary choice. A bonus level that branches off is suggested as optional and harder; trying again alone after much help (PD-029) is shown as optional, below the way on.
-- New UI texts in this change say „Garten“ (garden) instead of „Welt“ (world); the global rename follows separately (owner decision, 2026-11-26).
+- New UI texts in this change say „Garten“ (garden) instead of „Welt“ (world); the global rename follows separately (owner decision, 2026-11-26). *Done by PD-038.*
 
 ## PD-036 – Predictions without coordinates, all answers before the run, screen directions
 
@@ -396,7 +396,7 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 - „Ich weiß es nicht – zeig es mir“ is one button for the whole card: it plays the run before any answer and counts once as strong help. Answers given afterwards still count.
 - **Cells without coordinates (#9):** an end cell is answered by tapping or clicking the cell in the world; the chosen cell is marked. The world shows the world of the question being worked on, and a tap there answers that world's cell question. There are no „Spalte“/„Zeile“ selects and no numbers on screen. Keyboard and screen readers use the focusable world (arrow keys, Enter); its description counts cells from 1 and names the edges („Feld 3 von links in Reihe 2 von oben“).
 - **Screen directions (#12):** the panda's facing is named as on the screen – „nach oben“, „nach rechts“, „nach unten“, „nach links“ – everywhere in the app and the content, never „Norden/Osten/Süden/Westen“. Where a facing is chosen, an arrow stands beside it. Turns („Links drehen“, „Rechts drehen“) and the sensors „Felsen links/rechts“ stay relative to the panda, and lessons and glossary say so („zu seiner linken Seite“). Internal ids (`north` …) and the file format are unchanged.
-- New UI texts say „Garten“ (garden) instead of „Welt“ (world), ahead of the planned global rename.
+- New UI texts say „Garten“ (garden) instead of „Welt“ (world), ahead of the planned global rename. *Done by PD-038.*
 
 ## PD-037 – A level may withhold sensors
 
@@ -407,6 +407,17 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 - The task text says which sensor is missing. The level editor offers „Sensoren in diesem Level“ (sensors in this level) for own levels.
 - Purpose: a task that introduces a sensor really needs it; a copied solution of an earlier level does not solve it.
 - L20 „Die versteckte Blüte“ is the first built-in level that withholds a sensor („Auf Blüte“).
+
+## PD-038 – „Garten“ instead of „Welt“
+
+*Decided on 2026-11-26 by the project owner after tester feedback #1 („Willkommen im Garten“: the term „Welt“ (world) was unclear, „Unter der Welt“ (below the world) misleading; the tester would have preferred „Garten“, „Spielfeld“ or „Schachbrett“). Wording details delegated to the coding agent ("make sensible decisions yourself"); the revision rule is ADR-106.*
+
+- The app says **„Garten“ (garden)** wherever it said „Welt“: UI texts, diagnostics, learning content, glossary and the names of test worlds. Compounds follow: „Testgarten“/„Testgärten“, „Hauptgarten“, „Pflichtgarten“, „Zusatzgarten“, „Gartengröße“, „Alle Gärten testen“, „‹Name› testen“ with the garden's name.
+- Sentences are rewritten for the masculine noun (der/den/dem/des Gartens, plural die Gärten), not replaced word by word. Where „auf der Welt“ named a place on the playing field, the text says „im Garten“ or „auf die Felder im Garten“. „Unter der Welt“ becomes „Unter dem Garten“, short and the same everywhere.
+- „Spielfeld“ and „Schachbrett“ are not used: the app and its story already speak of the garden, and new texts since PD-035 say „Garten“.
+- Identifiers do not change: the file type `.pgworld.json`, code names (`world`, `testCase`), i18n keys, routes and level ids stay, so saved projects, levels and progress stay valid. The glossary entry id becomes `testgarten`; glossary ids are content, not stored data.
+- Renaming the test worlds of the built-in levels („Hauptwelt“ → „Hauptgarten“, „Testwelt N“ → „Testgarten N“) keeps every level revision: a test world's name is display text and not part of the success rules (ADR-106). Learners see no „Neue Version verfügbar“.
+- Own levels created before this change keep the names they were given; new ones start with „Hauptgarten“ and „Testgarten N“.
 
 ## Non-goals for version 1
 

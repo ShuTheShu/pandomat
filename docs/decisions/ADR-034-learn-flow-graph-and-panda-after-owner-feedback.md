@@ -7,17 +7,17 @@
 The project owner tried M5 and reported, among other things: the current world should be tested first and „Alle Welten testen“ (Test all worlds) only afterwards; tests should run animated; the speed should be adjustable. In M5 „Alle Welten testen“ ran headless and was always available.
 
 ## Decision
-- „‹Welt› testen“ (Test ‹world›) resets the debugger and plays the run at the chosen speed, with pause, resume, stop and speed changes during the run.
+- „‹Garten› testen“ (Test ‹garden›) resets the debugger and plays the run at the chosen speed, with pause, resume, stop and speed changes during the run.
 - Every run that ends normally, with an error or at the step limit counts as the result of its world. The simulation is deterministic, so the result equals the headless test. A manual stop and a stale run do not count.
-- „Alle Welten testen“ is disabled until the selected world has passed with the current program; a hint names the reason.
-- If all required worlds pass one after another with the same program, the level is completed as well (equivalent to „Alle Welten testen“, ADR-031).
+- „Alle Gärten testen“ (Test all gardens) is disabled until the selected world has passed with the current program; a hint names the reason.
+- If all required worlds pass one after another with the same program, the level is completed as well (equivalent to „Alle Gärten testen“, ADR-031).
 
 ## Alternatives
-- **„Alle Welten testen“ always available:** contradicts the feedback to proceed step by step.
+- **„Alle Gärten testen“ always available:** contradicts the feedback to proceed step by step.
 
 ## Consequences
 - Results are bound to program and revision (ADR-056); a run that becomes stale stops counting.
-- How the result appears (banner, missed goals only on failure, „‹Welt› debuggen“ (Debug ‹world›), completion panel, test-world tabs) is described in `ui-and-interactions.md`.
+- How the result appears (banner, missed goals only on failure, „‹Garten› debuggen“ (Debug ‹garden›), completion panel, test-world tabs) is described in `ui-and-interactions.md`.
 
 ## Evidence
 - Unit: `src/state/levels.test.ts` (single-world test, lock, completion via single tests, manual stop).

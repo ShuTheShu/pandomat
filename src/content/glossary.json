@@ -18,7 +18,7 @@
     {
       "id": "rand",
       "term": "Rand (Torus)",
-      "text": "Der Garten hat keine Mauer. Wer rechts hinausgeht, kommt links wieder herein. Wer oben hinausgeht, kommt unten wieder herein. Eine solche Welt heißt Torus."
+      "text": "Der Garten hat keine Mauer. Wer rechts hinausgeht, kommt links wieder herein. Wer oben hinausgeht, kommt unten wieder herein. Einen solchen Garten nennt man Torus."
     },
     {
       "id": "automat",
@@ -61,9 +61,9 @@
       "text": "Führt eine Regel in denselben Zustand zurück, wiederholt er sich. So läuft der Panda zum Beispiel weiter, bis ein Sensor etwas meldet."
     },
     {
-      "id": "testwelt",
-      "term": "Testwelt",
-      "text": "Ein Level hat oft mehrere Testwelten. Dein Programm muss in allen Pflichtwelten funktionieren. Deshalb hilft es nicht, Schritte abzuzählen."
+      "id": "testgarten",
+      "term": "Testgarten",
+      "text": "Ein Level hat oft mehrere Testgärten. Dein Programm muss in allen Pflichtgärten funktionieren. Deshalb hilft es nicht, Schritte abzuzählen."
     },
     {
       "id": "vorhersage",
@@ -78,12 +78,12 @@
     {
       "id": "schrittlimit",
       "term": "Schrittlimit",
-      "text": "Jede Testwelt erlaubt nur eine bestimmte Zahl von Schritten. Hält der Panda bis dahin nicht an, ist der Test nicht bestanden. So bleibt kein Programm ewig hängen."
+      "text": "Jeder Testgarten erlaubt nur eine bestimmte Zahl von Schritten. Hält der Panda bis dahin nicht an, ist der Test nicht bestanden. So bleibt kein Programm ewig hängen."
     },
     {
       "id": "fehler-im-programm",
       "term": "Fehler im Programm",
-      "text": "Das Programm tut etwas anderes, als es soll. Oft steckt der Fehler in einer einzigen Regel. Eine gute Testwelt macht ihn sichtbar."
+      "text": "Das Programm tut etwas anderes, als es soll. Oft steckt der Fehler in einer einzigen Regel. Ein guter Testgarten macht ihn sichtbar."
     },
     {
       "id": "egal",

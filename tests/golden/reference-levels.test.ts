@@ -208,7 +208,7 @@ describe('„Was passiert?“ levels (PD-034, ADR-098)', () => {
   )
 
   it.each(cases(predictLevels))(
-    '%s: „In welcher Testwelt scheitert es?“ has a failing and a passing world',
+    '%s: „In welchen Testgärten scheitert das Programm?“ has a failing and a passing world',
     (_id, level) => {
       const task = level.task
       if (task?.type !== 'predict') throw new Error('not a predict level')

@@ -45,7 +45,7 @@ Evidence of the single task type:
 
 - **Every** program and acceptor level starts with an empty program. The `Level` type has no field for a given program (`src/core/types.ts`). The learner never reads an automaton they did not write.
 - **Completion** depends only on `results.every(pass)` in `src/simulation/level-checker.ts`. Levels differ only in the world, the goal and the hints.
-- **Test worlds are consumed, never designed.** 26 of the 32 program levels have exactly two test worlds. The concept „Testwelt“ ("test world") is introduced in L01, but no level asks why a second world is needed or what a good one looks like.
+- **Test worlds are consumed, never designed.** 26 of the 32 program levels have exactly two test worlds. The concept „Testgarten“ ("test garden", a test world) is introduced in L01, but no level asks why a second world is needed or what a good one looks like.
 - **Reading programs** happens only in lessons (`src/content/lessons.json`): 29 lessons, 7 sections with an example automaton. Their „Probier es aus“ ("try it") tasks: one changes an action, one adds a state, one renames a state, one switches the view (plus 5 tasks that steer a mini world). None checks what a program *does*.
 - **The debugger** (ADR-028) is used only on the learner's own failures. „Warum klappt es nicht?“ ("Why doesn't it work?", ADR-047) exists only after a self-made failure.
 - **Acceptor levels** are all "construct from a description". „Eigenes Wort testen“ ("test your own word") exists but never counts. L40's third hint already says „Suche ein Gegenbeispiel“ ("look for a counterexample"), but nothing checks it. `languageSample` („Was dein Automat sagt“, "what your automaton says") is implemented in the checker but used only by tests so far.
@@ -72,7 +72,7 @@ The proposed types follow two established sequences from computing education. **
 | G1 Predict | „Erst überlegen, dann testen.“ ("Think first, then test.") | R1 |
 | G2 Investigate and debug | „Ein Fehler hat eine Stelle. Der Debugger zeigt sie.“ ("A bug has a place. The debugger shows it.") | R2, R1 (step and state questions) |
 | G3 Modify and reuse | „Ein gutes Programm baut man nicht jedes Mal neu.“ ("You do not rebuild a good program every time.") | R3, R4 |
-| G4 Test thinking | „Eine Testwelt ist gut, wenn sie einen Fehler zeigt.“ ("A test world is good if it reveals a bug.") | R2 (bug visible only in test world 2), T5 |
+| G4 Test thinking | „Ein Testgarten ist gut, wenn er einen Fehler zeigt.“ ("A test garden is good if it reveals a bug.") | R2 (bug visible only in test world 2), T5 |
 | G5 Equivalence | „Zwei verschiedene Automaten können dasselbe tun.“ ("Two different automata can do the same thing.") | R4 (one-action chapter), R5 |
 | G6 Termination | „Manche Programme hören nie auf. Das kann man vorhersagen.“ ("Some programs never stop. You can predict that.") | R1 (outcome question) |
 
@@ -143,7 +143,7 @@ export interface LevelConstraints {
 ```
 
 - `actionsPerRule: 1` makes the existing `MULTIPLE_ACTIONS` diagnostic an error **in this level only**. The editor offers „In Einzelschritte aufteilen“ as today (ADR-037). Everywhere else sequences are valid after the action-sequence decision.
-- `maxStates` is a **requirement, not a bonus**. It blocks completion like the open cases of acceptors (`openCasesOf`): „Alle Welten bestanden. Noch offen: höchstens 2 Zustände (du hast 3).“ ("All worlds passed. Still open: at most 2 states (you have 3).") It does not block running. It is never an extra goal on a normal level, because an optional "second goal" with a checkmark would act like a star (PD-009).
+- `maxStates` is a **requirement, not a bonus**. It blocks completion like the open cases of acceptors (`openCasesOf`): „Alle Gärten bestanden. Noch offen: höchstens 2 Zustände (du hast 3).“ ("All gardens passed. Still open: at most 2 states (you have 3).") It does not block running. It is never an extra goal on a normal level, because an optional "second goal" with a checkmark would act like a star (PD-009).
 - The available sensors and actions stay in `learn-path.json` (`sensorsAvailableAt`, `actionsAvailableAt`, PD-015, PD-019). They are not duplicated here.
 
 ### 2.4 Questions with engine-computed answers
@@ -174,7 +174,7 @@ export interface Question {
 | `stateAfter` | „In welchem Zustand ist er nach Schritt 4?“ ("Which state after step 4?") | normal states and „Stopp“ | run has at least k steps |
 | `steps` | „Wie viele Schritte braucht er?“ ("How many steps?") | 0 … `maxSteps` | run halts |
 | `blossomsLeft` | „Wie viele Blüten liegen am Ende im Garten?“ ("How many blossoms are left?") | 0 … cells | run halts |
-| `failingWorld` | „In welcher Testwelt scheitert das Programm?“ ("In which test world does it fail?") | set of test world ids | always |
+| `failingWorld` | „In welchen Testgärten scheitert das Programm?“ ("In which test gardens does the program fail?") | set of test world ids | always |
 | `verdict` | „Was sagt der Automat zu diesem Wort?“ ("What does the automaton say?") | Ja, Nein | acceptor run has a verdict |
 | `belongs` | „Gehört das Wort zur Sprache?“ ("Is the word in the language?") | Ja, Nein | always: answer = `expected` of the example word (2.6) |
 
@@ -301,7 +301,7 @@ Each entry lists: learning goal, what the child does, the check, data, engine an
 ### T5 Counterexample world / test-world design – later (first step inside R1)
 
 - **Goal:** G4: "a good test world reveals a bug".
-- **Step 1 (inside R1):** question kind `failingWorld`: „In welcher Testwelt scheitert dieses Programm?“ ("In which test world does this program fail?"). Answering requires a prediction, because running is enabled only after an answer. It is cheap and uses visible worlds.
+- **Step 1 (inside R1):** question kind `failingWorld`: „In welchen Testgärten scheitert das Programm?“ ("In which test gardens does the program fail?"). Answering requires a prediction, because running is enabled only after an answer. It is cheap and uses visible worlds.
 - **Step 2 (later):** the child builds a world in a restricted world editor (for example only blossoms in one row) that makes two visible programs end differently. The check runs both and compares outcome, final panda, blossoms and bonsais.
 - **Why not "a world on which the given program fails the goal":** the goals (`pandaAt`, `blossomAt` …) are tied to coordinates of authored worlds. A world drawn by the child has no goal, so the check would need a judge. Two visible programs avoid hidden judges (same reasoning as 2.6).
 - **Effort:** step 1 is in R1; step 2 takes 4–5 (world editor in learn mode, palette restrictions, compare check, phones).
@@ -414,7 +414,7 @@ The level ids are proposals (next free numbers after L49). **Note (2026-11-26):*
 | 2 Erste Programme | L16 | `L50-was-passiert` „Was passiert?“ | R1 | L16 world; given one-rule program with the sequence turn, turn, move, move, pick. Questions: `endCell`, `endFacing`; second world with a rock in the way: `outcome` = Fehler | main |
 | 2 | L01 | `L51-hoert-er-auf` „Hört der Panda auf?“ | R1 | L01 program and worlds plus a world without rock: the panda circles the torus row forever (cycle of length 5 in the 5 × 3 world). New term „Endlosschleife“ ("infinite loop") | main |
 | 3 Blüten | L17 | `L52-loch-in-der-reihe` „Das Loch in der Reihe“ | R2 | L17 worlds; start program stops at `rockFront` without planting (off by one) | main |
-| 3 | L03 | `L53-der-versteckte-fehler` „Der versteckte Fehler“ | R2 | L03 worlds; start passes the main world, fails test world 2 („Warum gibt es zwei Testwelten?“) | Knobel |
+| 3 | L03 | `L53-der-versteckte-fehler` „Der versteckte Fehler“ | R2 | L03 worlds; start passes the main world, fails test world 2 („Warum gibt es zwei Testgärten?“) | Knobel |
 | 4 Bonsai | L49 | `L54-ergaenze-bonsai` „Ergänze: Bonsai suchen“ | R3 | L08 worlds; state „Blüte suchen“ given and locked, state „Bonsai suchen“ with its sensor but without rules; L08 then is "make" | main (before L08) |
 | 5 Wege | L07 | **L09 „Spiegelbild“ becomes R4** | R4 | from L07; `editable: sensors, conditions, actions`; revision 1 → 2 | main (existing) |
 | 5 | L21 | `L55-wo-scheitert-es` „Wo scheitert es?“ | R1 | a given detour program that stops after the first rock, on one L21 world and the L22 slalom worlds: `failingWorld` | Knobel |

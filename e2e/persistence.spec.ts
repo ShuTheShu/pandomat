@@ -21,9 +21,9 @@ async function solveL01(page: Page): Promise<void> {
   if (narrow(page)) await page.getByRole('link', { name: 'Aufgabe', exact: true }).click()
   const stage = page.locator('.level-stage')
   await stage.getByLabel('Tempo').selectOption('max')
-  await stage.getByRole('button', { name: '„Hauptwelt“ testen' }).click()
+  await stage.getByRole('button', { name: '„Hauptgarten“ testen' }).click()
   await expect(stage.locator('.result-banner')).toContainText('Bestanden!')
-  await page.getByRole('button', { name: 'Alle Welten testen (2 Welten)' }).click()
+  await page.getByRole('button', { name: 'Alle Gärten testen (2 Gärten)' }).click()
   await expect(page.locator('.level-header')).toContainText('Abgeschlossen ✓')
 }
 

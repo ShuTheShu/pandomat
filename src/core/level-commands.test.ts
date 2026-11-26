@@ -38,7 +38,7 @@ const take = (r: LevelEdit): Level => {
 }
 const code = (r: LevelEdit) => (r.ok ? 'ok' : r.diagnostic.code)
 
-const base = createLevel('custom-1', 'Mein Level', 'Hauptwelt', createWorld(5, 5))
+const base = createLevel('custom-1', 'Mein Level', 'Hauptgarten', createWorld(5, 5))
 
 describe('level commands', () => {
   it('creates a valid level with one required main world and haltedNormally', () => {
@@ -82,7 +82,7 @@ describe('level commands', () => {
   it('adds, duplicates, renames and removes test worlds; the main world stays', () => {
     let level = take(setMaxSteps(base, 'main', 80))
     level = take(addCriterion(level, 'main', { type: 'pandaAt', x: 1, y: 1 }))
-    level = take(addTestCase(level, 'w2', 'Testwelt 2', createWorld(4, 4)))
+    level = take(addTestCase(level, 'w2', 'Testgarten 2', createWorld(4, 4)))
     expect(level.testCases[1]).toMatchObject({ role: 'additional', required: true, maxSteps: 80 })
     level = take(duplicateTestCase(level, 'main', 'w3', 'Kopie'))
     expect(level.testCases[2]).toMatchObject({
@@ -104,7 +104,7 @@ describe('level commands', () => {
   })
 
   it('moves the main role; the main world is always required (PD-005)', () => {
-    let level = take(addTestCase(base, 'w2', 'Testwelt 2', createWorld(4, 4)))
+    let level = take(addTestCase(base, 'w2', 'Testgarten 2', createWorld(4, 4)))
     level = take(setRequired(level, 'w2', false))
     expect(code(setRequired(level, 'main', false))).toBe('MAIN_TEST_CASE_NOT_REQUIRED')
     level = take(setMainTestCase(level, 'w2'))
@@ -166,14 +166,14 @@ describe('level commands', () => {
 })
 
 describe('acceptor levels (PD-012)', () => {
-  const base = createLevel('own', 'Eigenes', 'Hauptwelt', createWorld(5, 5))
-  const acceptor = setLevelKind(base, 'acceptor', 'Hauptwelt', createWorld(5, 5))
+  const base = createLevel('own', 'Eigenes', 'Hauptgarten', createWorld(5, 5))
+  const acceptor = setLevelKind(base, 'acceptor', 'Hauptgarten', createWorld(5, 5))
 
   it('switches between test worlds and example words', () => {
     expect(acceptor.testCases).toEqual([])
     expect(acceptor.acceptor?.words.map((w) => w.expected)).toEqual(['accept', 'reject'])
     expect(validateLevel(acceptor).errors).toEqual([])
-    const back = setLevelKind(acceptor, 'program', 'Hauptwelt', createWorld(5, 5))
+    const back = setLevelKind(acceptor, 'program', 'Hauptgarten', createWorld(5, 5))
     expect(back.acceptor).toBeUndefined()
     expect(back.testCases).toHaveLength(1)
     expect(levelSemantics(back)).not.toBe(levelSemantics(acceptor))

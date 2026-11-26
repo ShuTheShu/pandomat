@@ -51,7 +51,7 @@ describe('text alternative of the world (PD-010)', () => {
 
   it('lists all objects with sorted coordinates and German plural forms', () => {
     render(<WorldDescription world={world} />)
-    const region = screen.getByRole('region', { name: 'Objekte in der Welt' })
+    const region = screen.getByRole('region', { name: 'Objekte im Garten' })
     expect(region).toHaveTextContent('Größe: 6 × 4')
     expect(region).toHaveTextContent('Panda auf Feld (2 | 1), Blick nach links')
     expect(region).toHaveTextContent('2 FelsenFelder: (0 | 0), (5 | 3)')

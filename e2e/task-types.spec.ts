@@ -41,7 +41,7 @@ test('„Was passiert?“: all answers first, one „Prüfen“, then the run (P
   await expect(page.getByText('Tippe auf ein Feld. Das ist deine Antwort auf Frage 1.')).toBeVisible()
 
   // Question 1 by keyboard: the button moves the focus to the world, arrows and Enter choose.
-  const q1 = card.getByRole('group', { name: 'Auf welchem Feld steht der Panda am Ende in „Hauptwelt“?' })
+  const q1 = card.getByRole('group', { name: 'Auf welchem Feld steht der Panda am Ende in „Hauptgarten“?' })
   await q1.getByRole('button', { name: 'Feld im Garten wählen' }).click()
   await expect(canvas).toBeFocused()
   await page.keyboard.press('ArrowDown')
@@ -49,9 +49,9 @@ test('„Was passiert?“: all answers first, one „Prüfen“, then the run (P
   await expect(q1.getByText('Gewählt. Das Feld ist im Garten markiert.')).toBeVisible()
 
   // Question 2 is about another world: working on it shows that world, a tap there answers it.
-  const q2 = card.getByRole('group', { name: 'Auf welchem Feld steht der Panda am Ende in „Testwelt 2“?' })
+  const q2 = card.getByRole('group', { name: 'Auf welchem Feld steht der Panda am Ende in „Testgarten 2“?' })
   await q2.getByRole('button', { name: 'Feld im Garten wählen' }).click()
-  await expect(page.getByRole('tab', { name: /Testwelt 2/ })).toHaveAttribute('aria-selected', 'true')
+  await expect(page.getByRole('tab', { name: /Testgarten 2/ })).toHaveAttribute('aria-selected', 'true')
   const canvas2 = page.getByRole('application', { name: /^Garten für Frage 2/ })
   const target = await cellCenter(canvas2, 3, 1)
   if (narrow(page)) await page.touchscreen.tap(target.x, target.y)
@@ -68,7 +68,7 @@ test('„Was passiert?“: all answers first, one „Prüfen“, then the run (P
   await expect(card.getByText(/Richtig ist/)).toHaveCount(0)
   if (!narrow(page)) await expect(page.locator('.debugger.is-dock')).toHaveCount(1)
   // The run of the shown world plays; stopped, it can be watched again.
-  const bar = page.getByRole('group', { name: 'Testwelt prüfen' })
+  const bar = page.getByRole('group', { name: 'Testgarten prüfen' })
   await bar.getByRole('button', { name: 'Stopp' }).click()
   await bar.getByRole('button', { name: 'Zurücksetzen' }).click()
   await expect(bar.getByRole('button', { name: 'Lauf ansehen' })).toBeVisible()

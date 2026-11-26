@@ -1,4 +1,4 @@
-// The world of the selected test world with compact tabs, its goals, "Diese Welt testen" (animated
+// The world of the selected test world with compact tabs, its goals, "Diesen Garten testen" (animated
 // run with adjustable speed) and a clear result (owner feedback on M5: points 2, 3, 4, 6, 7).
 import { useId, type KeyboardEvent } from 'react'
 import { levelMode, taskType, type Automaton, type Level, type TestCase } from '../../core/types'

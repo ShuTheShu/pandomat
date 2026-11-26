@@ -131,12 +131,12 @@
       "detail": "Zwei Zustände tragen denselben Namen."
     },
     "WORLD_SIZE_OUT_OF_RANGE": {
-      "title": "Ungültige Weltgröße",
-      "detail": "Die Welt ist {width} × {height} Felder groß; erlaubt sind {min} bis {max} Felder je Seite."
+      "title": "Ungültige Gartengröße",
+      "detail": "Der Garten ist {width} × {height} Felder groß; erlaubt sind {min} bis {max} Felder je Seite."
     },
     "OBJECT_OUT_OF_BOUNDS": {
-      "title": "Objekt außerhalb der Welt",
-      "detail": "Ein Objekt liegt auf ({x} | {y}) außerhalb der Welt."
+      "title": "Objekt außerhalb des Gartens",
+      "detail": "Ein Objekt liegt auf ({x} | {y}) außerhalb des Gartens."
     },
     "DUPLICATE_OBJECT": {
       "title": "Objekt doppelt",
@@ -159,28 +159,28 @@
       "detail": "Unter einem Felsen kann keine Blüte liegen (Feld ({x} | {y}))."
     },
     "NO_MAIN_TEST_CASE": {
-      "title": "Hauptwelt fehlt",
-      "detail": "Das Level braucht genau eine Hauptwelt."
+      "title": "Hauptgarten fehlt",
+      "detail": "Das Level braucht genau einen Hauptgarten."
     },
     "MULTIPLE_MAIN_TEST_CASES": {
-      "title": "Mehrere Hauptwelten",
-      "detail": "Das Level hat {count} Hauptwelten; erlaubt ist genau eine."
+      "title": "Mehrere Hauptgärten",
+      "detail": "Das Level hat {count} Hauptgärten; erlaubt ist genau einer."
     },
     "MAIN_TEST_CASE_NOT_REQUIRED": {
-      "title": "Hauptwelt nicht verpflichtend",
-      "detail": "Die Hauptwelt muss immer bestanden werden."
+      "title": "Hauptgarten nicht verpflichtend",
+      "detail": "Der Hauptgarten muss immer bestanden werden."
     },
     "DUPLICATE_TEST_CASE_ID": {
-      "title": "Testwelt doppelt",
-      "detail": "Die Kennung dieser Testwelt kommt mehrfach vor."
+      "title": "Testgarten doppelt",
+      "detail": "Die Kennung dieses Testgartens kommt mehrfach vor."
     },
     "MISSING_HALTED_NORMALLY": {
       "title": "Normales Ende fehlt",
-      "detail": "Jede Testwelt muss das Kriterium „Programm endet normal“ enthalten."
+      "detail": "Jeder Testgarten muss das Kriterium „Programm endet normal“ enthalten."
     },
     "CRITERION_OUT_OF_BOUNDS": {
-      "title": "Ziel außerhalb der Welt",
-      "detail": "Ein Erfolgskriterium verweist auf Feld ({x} | {y}) außerhalb der Welt."
+      "title": "Ziel außerhalb des Gartens",
+      "detail": "Ein Erfolgskriterium verweist auf Feld ({x} | {y}) außerhalb des Gartens."
     },
     "CONFLICTING_CRITERIA": {
       "title": "Widersprüchliche Ziele",
@@ -287,8 +287,8 @@
       "detail": "Gesperrt sind Teile, die es im Startprogramm nicht gibt: {ids}."
     },
     "QUESTION_TARGET_MISSING": {
-      "title": "Frage ohne Welt",
-      "detail": "Die Frage {question} braucht eine Testwelt oder ein Beispielwort, das es gibt. Bei „Nach Schritt …“ fehlt sonst die Schrittzahl (1 bis 30)."
+      "title": "Frage ohne Garten",
+      "detail": "Die Frage {question} braucht einen vorhandenen Testgarten oder ein vorhandenes Beispielwort. Bei „Nach Schritt …“ fehlt sonst die Schrittzahl (1 bis 30)."
     },
     "QUESTION_UNDEFINED": {
       "title": "Frage hat keine Antwort",
@@ -296,7 +296,7 @@
     },
     "START_ALREADY_SOLVES": {
       "title": "Startprogramm löst schon alles",
-      "detail": "Das Startprogramm besteht schon alle Testwelten. Bei „Finde den Fehler“ und „Ergänze das Programm“ muss es noch scheitern."
+      "detail": "Das Startprogramm besteht schon alle Testgärten. Bei „Finde den Fehler“ und „Ergänze das Programm“ muss es noch scheitern."
     },
     "LOCKED_PART_CHANGED": {
       "title": "Gesperrter Teil geändert",
@@ -313,14 +313,14 @@
   },
   "home": {
     "worldEditorHeading": "Sandbox",
-    "worldEditorText": "Gestalte eine eigene Gartenwelt, programmiere den Panda als Zustandsautomat und verfolge jeden Schritt im Debugger.",
+    "worldEditorText": "Gestalte einen eigenen Garten, programmiere den Panda als Zustandsautomat und verfolge jeden Schritt im Debugger.",
     "worldEditorLink": "Sandbox öffnen",
     "unknownRoute": "Diese Seite gibt es nicht. Du bist wieder auf der Startseite.",
     "learnHeading": "Lernen",
     "learnText": "Folge dem Gartenweg von Level zu Level: Erst steuerst du den Panda selbst, dann programmierst du ihn als Zustandsautomat. Tipps helfen, wenn du nicht weiterkommst.",
     "learnLink": "Lernpfad öffnen",
     "createHeading": "Level erstellen",
-    "createText": "Gestalte eigene Aufgaben mit mehreren Testwelten – ohne Anmeldung, für alle.",
+    "createText": "Gestalte eigene Aufgaben mit mehreren Testgärten – ohne Anmeldung, für alle.",
     "createLink": "Level erstellen"
   },
   "direction": {
@@ -330,7 +330,7 @@
     "west": "nach links"
   },
   "worldEditor": {
-    "heading": "Welt gestalten",
+    "heading": "Garten gestalten",
     "tools": "Werkzeug",
     "tool": {
       "panda": "Panda setzen",
@@ -347,19 +347,19 @@
     "editGroup": "Bearbeiten",
     "undo": "Rückgängig",
     "redo": "Wiederholen",
-    "worldGroup": "Welt",
+    "worldGroup": "Garten",
     "grid": "Raster anzeigen",
     "resize": "Größe ändern …",
-    "newWorld": "Neue Welt …",
+    "newWorld": "Neuer Garten …",
     "size": "Größe: {width} × {height}",
-    "viewLabel": "Spielwelt mit {width} × {height} Feldern. Pfeiltasten bewegen die Markierung, Eingabe oder Leertaste wendet das Werkzeug an, Plus und Minus zoomen, 0 zeigt die ganze Welt.",
+    "viewLabel": "Garten mit {width} × {height} Feldern. Pfeiltasten bewegen die Markierung, Eingabe oder Leertaste wendet das Werkzeug an, Plus und Minus zoomen, 0 zeigt den ganzen Garten.",
     "zoomGroup": "Ansicht",
     "zoomIn": "Vergrößern",
     "zoomOut": "Verkleinern",
     "zoomFit": "Gesamtansicht",
     "loading": "Grafik wird geladen …",
-    "renderFailed": "Die Spielwelt konnte nicht gezeichnet werden. Die Objektliste zeigt die Welt trotzdem vollständig.",
-    "torusHint": "Diese Welt hat keine Mauern: Wer rechts hinausgeht, kommt links wieder herein, und oben und unten ist es genauso. Die blassen Felder am Rand zeigen die gegenüberliegende Seite.",
+    "renderFailed": "Der Garten konnte nicht gezeichnet werden. Die Objektliste zeigt ihn trotzdem vollständig.",
+    "torusHint": "Dieser Garten hat keine Mauern: Wer rechts hinausgeht, kommt links wieder herein, und oben und unten ist es genauso. Die blassen Felder am Rand zeigen die gegenüberliegende Seite.",
     "cellDescription": "Feld ({x} | {y}): {content}",
     "cellEmpty": "leer",
     "content": {
@@ -370,7 +370,7 @@
       "whiteBlossom": "weiße Blüte"
     },
     "dismiss": "Hinweis schließen",
-    "objectsHeading": "Objekte in der Welt",
+    "objectsHeading": "Objekte im Garten",
     "objectsPanda": "Panda auf Feld ({x} | {y}), Blick {direction}",
     "objectsRocks_one": "{count} Felsen",
     "objectsRocks_other": "{count} Felsen",
@@ -380,21 +380,21 @@
     "objectsBlossoms_other": "{count} Blüten",
     "cellList": "Felder: {cells}",
     "dialog": {
-      "resizeTitle": "Weltgröße ändern",
-      "newTitle": "Neue Welt",
+      "resizeTitle": "Gartengröße ändern",
+      "newTitle": "Neuer Garten",
       "width": "Breite",
       "height": "Höhe",
       "sizeHelp": "Erlaubt sind {min} bis {max} Felder je Seite.",
       "removed_one": "{count} Objekt wird entfernt.",
       "removed_other": "{count} Objekte werden entfernt.",
       "pandaMoved": "Der Panda wird auf Feld ({x} | {y}) versetzt.",
-      "newWarning": "Die aktuelle Welt wird durch eine leere Welt ersetzt. Das lässt sich rückgängig machen.",
+      "newWarning": "Der aktuelle Garten wird durch einen leeren Garten ersetzt. Das lässt sich rückgängig machen.",
       "apply": "Übernehmen",
       "cancel": "Abbrechen"
     },
-    "exportWorld": "Welt exportieren",
-    "exportFileTitle": "meine-welt",
-    "importWorld": "Welt importieren",
+    "exportWorld": "Garten exportieren",
+    "exportFileTitle": "mein-garten",
+    "importWorld": "Garten importieren",
     "objectsWhiteBlossoms_one": "davon {count} weiße Blüte",
     "objectsWhiteBlossoms_other": "davon {count} weiße Blüten"
   },
@@ -518,7 +518,7 @@
     "heading": "Sandbox",
     "views": "Ansichten der Sandbox",
     "view": {
-      "world": "Welt",
+      "world": "Garten",
       "table": "Tabelle",
       "graph": "Graph",
       "debugger": "Debugger"
@@ -593,11 +593,11 @@
     "sensorValue": "{sensor}: {value}",
     "actionsExecuted": "Ausgeführte Aktionen",
     "cannotStart": "Die Simulation kann nicht starten:",
-    "banner": "Simulation: Die Welt zeigt den aktuellen Schritt. Zum Bearbeiten der Welt die Simulation zurücksetzen.",
-    "worldLabel": "Simulierte Welt mit {width} × {height} Feldern. Pfeiltasten bewegen die Markierung, um Felder anzusehen.",
-    "practiceBanner": "Direktsteuerung: Du steuerst eine Übungskopie der Welt. Zurücksetzen stellt den Anfang wieder her.",
+    "banner": "Simulation: Der Garten zeigt den aktuellen Schritt. Zum Bearbeiten des Gartens die Simulation zurücksetzen.",
+    "worldLabel": "Simulierter Garten mit {width} × {height} Feldern. Pfeiltasten bewegen die Markierung, um Felder anzusehen.",
+    "practiceBanner": "Direktsteuerung: Du steuerst eine Übungskopie des Gartens. Zurücksetzen stellt den Anfang wieder her.",
     "directHeading": "Panda direkt steuern",
-    "directHelp": "Probiere die Aktionen einzeln aus. Die eigentliche Welt bleibt dabei unverändert.",
+    "directHelp": "Probiere die Aktionen einzeln aus. Der eigentliche Garten bleibt dabei unverändert.",
     "directDisabled": "Während einer Simulation ist die Direktsteuerung gesperrt. Setze die Simulation zurück.",
     "directCount": "Ausgeführte Aktionen in der Übungskopie: {count}",
     "directAction": "{action} – direkt ausführen"
@@ -617,7 +617,7 @@
   },
   "levelEditor": {
     "newLevelTitle": "Neues Level",
-    "mainWorldName": "Hauptwelt",
+    "mainWorldName": "Hauptgarten",
     "copyTitle": "Kopie von {title}",
     "heading": "Level bearbeiten: {title}",
     "backToList": "Zur Liste der eigenen Level",
@@ -629,15 +629,15 @@
     "description": "Aufgabenbeschreibung",
     "difficulty": "Schwierigkeit",
     "hints": "Hinweise (einer pro Zeile)",
-    "worldsHeading": "Testwelten",
+    "worldsHeading": "Testgärten",
     "editWorld": "„{world}“ bearbeiten",
-    "worldName": "Name der Testwelt",
-    "required": "Pflichtwelt",
+    "worldName": "Name des Testgartens",
+    "required": "Pflichtgarten",
     "duplicateWorld": "„{world}“ duplizieren",
     "copyOf": "Kopie von {world}",
     "removeWorld": "„{world}“ löschen",
-    "addWorld": "Testwelt hinzufügen",
-    "newWorldName": "Testwelt {n}",
+    "addWorld": "Testgarten hinzufügen",
+    "newWorldName": "Testgarten {n}",
     "criteriaHeading": "Ziele für „{world}“",
     "fixedCriterion": "(immer verlangt)",
     "criterionType": "Art des Ziels {n}",
@@ -684,7 +684,7 @@
       "offerSplit": "„In Einzelschritte aufteilen“ anbieten",
       "questions": "Fragen",
       "questionKind": "Art der Frage {n}",
-      "questionWorld": "Testwelt oder Wort von Frage {n}",
+      "questionWorld": "Testgarten oder Wort von Frage {n}",
       "questionStep": "Schritt von Frage {n}",
       "answer": "Antwort: {answer}",
       "addQuestion": "Frage hinzufügen",
@@ -701,7 +701,7 @@
         "stateAfter": "Zustand nach einem Schritt",
         "steps": "Anzahl der Schritte",
         "blossomsLeft": "Blüten am Ende",
-        "failingWorld": "Welche Testwelten scheitern?",
+        "failingWorld": "Welche Testgärten scheitern?",
         "verdict": "Was sagt der Automat?",
         "belongs": "Gehört das Wort zur Sprache?"
       }
@@ -730,21 +730,21 @@
     },
     "newVersion": "Neue Version verfügbar – erneut lösen.",
     "unconfirmed": "Lösbarkeit nicht bestätigt",
-    "confirmed": "Lösbarkeit bestätigt (Referenzlösung besteht alle Pflichtwelten)",
+    "confirmed": "Lösbarkeit bestätigt (Referenzlösung besteht alle Pflichtgärten)",
     "unknownLevel": "Dieses Level gibt es nicht (mehr).",
     "backToList": "Zur Levelübersicht",
     "taskHeading": "Aufgabe",
-    "worldsHeading": "Testwelten",
-    "mainWorld": "Hauptwelt",
-    "optionalWorld": "freiwillige Zusatzwelt",
+    "worldsHeading": "Testgärten",
+    "mainWorld": "Hauptgarten",
+    "optionalWorld": "freiwilliger Zusatzgarten",
     "steps_one": "nach {count} Schritt",
     "steps_other": "nach {count} Schritten",
     "notMet": "Nicht erfüllt: {goal}",
     "debug": "„{world}“ debuggen",
-    "completed": "Dein Programm besteht alle Pflichtwelten. Der Fortschritt ist gespeichert.",
+    "completed": "Dein Programm besteht alle Pflichtgärten. Der Fortschritt ist gespeichert.",
     "useAsReference": "Als Referenzlösung übernehmen",
     "hintLabel": "Tipp {n}:",
-    "testControls": "Testwelt prüfen",
+    "testControls": "Testgarten prüfen",
     "testThisWorld": "„{world}“ testen",
     "stepCounter_one": "Schritt {count}",
     "stepCounter_other": "Schritt {count}",
@@ -766,11 +766,11 @@
       "limitTitle": "Puh, das dauert zu lange!",
       "errorHint": "Mit „debuggen“ siehst du Schritt für Schritt, wie es dazu kam."
     },
-    "summaryHeading": "Alle Testwelten",
-    "passedCount": "{passed} von {total} Pflichtwelten bestanden.",
-    "testAll_one": "Alle Welten testen ({count} Welt)",
-    "testAll_other": "Alle Welten testen ({count} Welten)",
-    "testAllLocked": "Teste zuerst die gewählte Welt erfolgreich – dann kannst du alle Welten auf einmal prüfen.",
+    "summaryHeading": "Alle Testgärten",
+    "passedCount": "{passed} von {total} Pflichtgärten bestanden.",
+    "testAll_one": "Alle Gärten testen ({count} Garten)",
+    "testAll_other": "Alle Gärten testen ({count} Gärten)",
+    "testAllLocked": "Teste zuerst den gewählten Garten erfolgreich – dann kannst du alle Gärten auf einmal prüfen.",
     "completedTitle": "Level geschafft!",
     "completedEarlier": "Dieses Level hast du schon einmal geschafft. Dein aktuelles Programm wurde noch nicht vollständig getestet.",
     "nextLevel": "Weiter mit „{title}“",
@@ -826,12 +826,12 @@
     "custom": "Eigenes Level",
     "copyAsCustom": "Als eigenes Level kopieren",
     "edit": "Level bearbeiten",
-    "worldHeading": "Testwelt „{world}“",
-    "worldDetails": "Objekte in dieser Welt"
+    "worldHeading": "Testgarten „{world}“",
+    "worldDetails": "Objekte in diesem Garten"
   },
   "criterion": {
     "haltedNormally": "Programm endet normal (Stopp erreicht)",
-    "noBlossomsRemaining": "Keine Blüte mehr in der Welt",
+    "noBlossomsRemaining": "Keine Blüte mehr im Garten",
     "pandaAt": "Panda steht auf Feld ({x} | {y})",
     "pandaFacing": "Panda schaut {direction}",
     "blossomAt": "Blüte liegt auf Feld ({x} | {y})",
@@ -853,7 +853,7 @@
   },
   "create": {
     "heading": "Level erstellen",
-    "intro": "Hier kann jede und jeder eigene Aufgaben bauen: Welten gestalten, Ziele festlegen, Testwelten anlegen und alles sofort ausprobieren.",
+    "intro": "Hier kann jede und jeder eigene Aufgaben bauen: Gärten gestalten, Ziele festlegen, Testgärten anlegen und alles sofort ausprobieren.",
     "newLevel": "Neues Level",
     "none": "Noch keine eigenen Level.",
     "edit": "„{title}“ bearbeiten",
@@ -878,8 +878,8 @@
     "intro": "Hier liegen deine Sandbox-Projekte und deine Arbeitsstände zu den Leveln. Alles wird automatisch in diesem Browser gespeichert.",
     "newSandbox": "Neues Sandbox-Projekt",
     "import": "Projekt importieren",
-    "importWorld": "Welt als neues Projekt importieren",
-    "importedWorldTitle": "Importierte Welt",
+    "importWorld": "Garten als neues Projekt importieren",
+    "importedWorldTitle": "Importierter Garten",
     "none": "Noch keine Projekte. Ein Projekt entsteht, sobald du in der Sandbox oder in einem Level etwas änderst.",
     "toSandbox": "Zur Sandbox",
     "kindSandbox": "Sandbox-Projekt",
@@ -1121,13 +1121,13 @@
       "generate": "Fehlende Wörter ergänzen",
       "generateHint": "Neue Wörter bekommen zuerst „soll: Nein“. Stelle das Urteil danach für jedes Wort ein.",
       "wordName": "Wort {n}",
-      "confirmKind": "Beim Wechsel zwischen Testwelten und Beispielwörtern gehen die bisherigen Testwelten oder Wörter verloren. Über „Versionen“ kannst du sie zurückholen. Trotzdem wechseln?"
+      "confirmKind": "Beim Wechsel zwischen Testgärten und Beispielwörtern gehen die bisherigen Testgärten oder Wörter verloren. Über „Versionen“ kannst du sie zurückholen. Trotzdem wechseln?"
     },
     "sandbox": {
       "heading": "Wort zum Ausprobieren",
       "clear": "Wort leeren",
       "bed": "Beet",
-      "newMealy": "Neues Programm mit Welt",
+      "newMealy": "Neues Programm mit Garten",
       "newAcceptor": "Neuer Akzeptor mit Wort"
     }
   },
@@ -1171,7 +1171,7 @@
       "debug": "Das hat noch nicht geklappt. Klicke unter der Meldung auf „… debuggen“. Dann siehst du dem Panda Schritt für Schritt zu und findest die Regel, die nicht passt.",
       "debugWord": "Das hat noch nicht geklappt. Klicke unter der Meldung auf „Dieses Wort Schritt für Schritt ansehen“. Dann siehst du, in welchem Zustand der Panda welches Zeichen liest.",
       "step": "Klicke auf „Einzelschritt“. Bei jedem Klick macht der Panda genau einen Schritt, und in der Tabelle ist die Regel markiert, die gerade gilt. Passt eine Regel nicht? Ändere sie und teste noch einmal.",
-      "testAll": "Diese Welt klappt! Klicke jetzt auf „Alle Welten testen“. Erst wenn der Panda alle Welten schafft, ist das Level gelöst.",
+      "testAll": "Dieser Garten klappt! Klicke jetzt auf „Alle Gärten testen“. Erst wenn der Panda alle Gärten schafft, ist das Level gelöst.",
       "testAllWords": "Dieses Wort klappt! Klicke jetzt auf „Alle Wörter testen“. Erst wenn alle Urteile stimmen, ist das Level gelöst."
     }
   },
@@ -1319,7 +1319,7 @@
       "limit": "Der Panda hat nicht von selbst angehalten. Nach {max} Schritten hat das Schrittlimit den Lauf abgebrochen. Gibt es eine Regel, die zu „Stopp“ führt? Und passt ihre Bedingung irgendwann?",
       "fail": "Der Panda hat angehalten, aber das Ziel ist noch nicht erreicht. Noch nicht erfüllt:",
       "word": "Dein Automat hat dieses Wort falsch beurteilt.",
-      "direct": "Schau dir die Welt noch einmal genau an und probier es dann noch einmal."
+      "direct": "Schau dir den Garten noch einmal genau an und probier es dann noch einmal."
     },
     "error": {
       "program": "Dein Programm hat einen Fehler. Solange er da ist, kann der Panda nicht loslaufen.",
@@ -1328,7 +1328,7 @@
     "read": {
       "intro": "Der Panda fängt im Startzustand an. In jedem Schritt liest er seine Sensoren.",
       "rule": "Dann sucht er die eine Regel, die gerade passt. Er macht ihre Aktionen und wechselt in den Folgezustand.",
-      "trace": "Geh Regel für Regel durch. Zeichne den Weg mit dem Finger auf der Welt nach.",
+      "trace": "Geh Regel für Regel durch. Zeichne den Weg mit dem Finger im Garten nach.",
       "end": "Der Lauf endet bei „Stopp“. Er endet auch, wenn eine Aktion nicht geht. Oder er hört nie auf."
     },
     "compare": {
@@ -1387,7 +1387,7 @@
     "restartExampleConfirm": "Dein Programm in diesem Level geht dabei verloren. Wirklich mit dem Beispielprogramm neu beginnen?",
     "restartExampleYes": "Ja, neu beginnen",
     "cancel": "Abbrechen",
-    "openItemsTitle": "Alle Welten bestanden. Noch offen:"
+    "openItemsTitle": "Alle Gärten bestanden. Noch offen:"
   },
   "question": {
     "cardHeading": "Deine Vorhersage",
@@ -1401,7 +1401,7 @@
       "stateAfter": "In welchem Zustand ist der Panda nach Schritt {step} in „{world}“?",
       "steps": "Wie viele Schritte braucht der Panda in „{world}“?",
       "blossomsLeft": "Wie viele Blüten liegen am Ende in „{world}“?",
-      "failingWorld": "In welchen Testwelten scheitert das Programm?",
+      "failingWorld": "In welchen Testgärten scheitert das Programm?",
       "verdict": "Was sagt der Automat zum Wort „{word}“?",
       "belongs": "Gehört das Wort „{word}“ zur Sprache?"
     },

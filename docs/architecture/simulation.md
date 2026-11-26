@@ -12,7 +12,7 @@ Three callers share the same engine, which is why its results agree everywhere:
 | Caller | Function | Keeps history |
 |---|---|---|
 | Debugger (sandbox, levels, lessons) | `createRun` / `stepForward` in [`run.ts`](../../src/simulation/run.ts) | yes |
-| Level checker ("Alle Welten testen", solvability of custom levels, CI) | `runToCompletion` in [`headless.ts`](../../src/simulation/headless.ts) via [`level-checker.ts`](../../src/simulation/level-checker.ts) | no |
+| Level checker („Alle Gärten testen“, solvability of custom levels, CI) | `runToCompletion` in [`headless.ts`](../../src/simulation/headless.ts) via [`level-checker.ts`](../../src/simulation/level-checker.ts) | no |
 | Direct control | `applyAction` from [`core/actions.ts`](../../src/core/actions.ts) in the simulation store | practice list only |
 
 ## One atomic step
@@ -194,7 +194,7 @@ flowchart TD
 - Results are keyed by the semantic automaton form and the level revision
   ([domain-model.md](domain-model.md#identifiers-revisions-and-hashes)). Once every required world
   has a current `pass`, the level is completed (`progress.markCompleted`), whether the learner used
-  "Diese Welt testen" (test this world) per world or "Alle Welten testen" (test all worlds).
+  „‹Garten› testen“ (test ‹garden›) per world or „Alle Gärten testen“ (test all gardens).
 - The same checker decides solvability of custom levels (`solvability()` in
   [`level-library.ts`](../../src/state/level-library.ts)) and, in CI, that every built-in level's
   reference automaton passes ([`tests/golden/reference-levels.test.ts`](../../tests/golden/reference-levels.test.ts)).

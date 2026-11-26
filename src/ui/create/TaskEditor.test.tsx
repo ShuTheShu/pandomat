@@ -18,7 +18,7 @@ const world = {
   panda: { x: 0, y: 0, direction: 'east' as const },
   rocks: [{ x: 4, y: 0 }],
 }
-const base = createLevel('own', 'Eigenes Level', 'Hauptwelt', world)
+const base = createLevel('own', 'Eigenes Level', 'Hauptgarten', world)
 
 function renderEditor(level: Level) {
   let current = level

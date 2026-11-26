@@ -70,7 +70,7 @@ describe('content hashes (ADR-020)', () => {
       testCases: [
         {
           id: 'main',
-          name: 'Hauptwelt',
+          name: 'Hauptgarten',
           role: 'main',
           required: true,
           visibility: 'visible',

@@ -57,7 +57,7 @@ const description = (id: string) => level(id).metadata.description
 describe('task texts match every test world of the built-in levels', () => {
   it('L01: a rock in a straight line ahead, at different distances', () => {
     expect(description('L01-vor-dem-felsen')).toContain('In gerader Linie vor dir steht ein Felsen')
-    expect(description('L01-vor-dem-felsen')).toContain('ist in jeder Testwelt anders')
+    expect(description('L01-vor-dem-felsen')).toContain('ist in jedem Testgarten anders')
     const distances = worlds('L01-vor-dem-felsen').map((w) => {
       expect(objectsAhead(w)[0]).toBe('rock')
       return lineAhead(w).indexOf('rock')
@@ -67,7 +67,7 @@ describe('task texts match every test world of the built-in levels', () => {
 
   it('L06: a rock in a straight line ahead', () => {
     expect(description('L06-bluete-vor-felsen')).toContain('In gerader Linie vor dir steht ein Felsen')
-    expect(description('L06-bluete-vor-felsen')).not.toContain('in jeder Testwelt anders')
+    expect(description('L06-bluete-vor-felsen')).not.toContain('in jedem Testgarten anders')
     for (const w of worlds('L06-bluete-vor-felsen')) expect(objectsAhead(w)[0]).toBe('rock')
   })
 
@@ -117,7 +117,7 @@ describe('task texts match every test world of the built-in levels', () => {
       ['L09-spiegelbild', 'right', 'rechts neben dir'],
     ] as const) {
       expect(description(id)).toContain(word)
-      expect(description(id)).toContain('an verschiedenen Stellen im Garten')
+      expect(description(id)).toContain('In jedem Testgarten liegt die Lücke an einer anderen Stelle')
       const gaps = worlds(id).map((w) => {
         const row = besideRow(w, side)
         expect(row.filter((t) => t === 'empty')).toHaveLength(1)

@@ -9,7 +9,7 @@ Binding mapping between the English terms used in the documentation, the German 
 | rock | Felsen | `rock` / `rocks` | rigid |
 | bonsai (in a pot) | Bonsai (im Kübel) | `bonsai` / `bonsais` | pushable; legacy alias `potFront` only on import |
 | decoration | Dekoration | `decoration` | purely visual |
-| world | Welt | `world` | grid with objects, file type `.pgworld.json` |
+| world | Garten | `world` | grid with objects, file type `.pgworld.json`; the UI says „Garten“, never „Welt“ (PD-038) |
 | cell | Feld, Zelle | `cell` | coordinate `{x, y}`, 0-based, (0,0) top left |
 | facing direction (up/right/down/left on the screen) | Blickrichtung („nach oben“ / „nach rechts“ / „nach unten“ / „nach links“) | `direction` (`north`/`east`/`south`/`west`) | the UI names screen directions, never compass points (PD-036); turns and side sensors stay relative to the panda |
 | torus, edge wrap | Torus, Randübergang | `topology: 'torus'`, `wrap` | |
@@ -60,10 +60,10 @@ Binding mapping between the English terms used in the documentation, the German 
 | undo / redo | Rückgängig / Wiederholen | `undo` / `redo` | editor only |
 | level, task | Level, Aufgabe | `level` | `.pglevel.json` |
 | level revision | Levelrevision | `revision` | integer ≥ 1 |
-| test world | Testwelt | `testCase` | contains `world` |
-| main world | Hauptwelt | `testCase` with `role: 'main'` | |
-| additional world | Zusatzwelt | `testCase` with `role: 'additional'` | |
-| required world | Pflichtwelt | `testCase` with `required: true` | |
+| test world | Testgarten | `testCase` | contains `world`; its `name` is display text (ADR-106) |
+| main world | Hauptgarten | `testCase` with `role: 'main'` | |
+| additional world | Zusatzgarten | `testCase` with `role: 'additional'` | |
+| required world | Pflichtgarten | `testCase` with `required: true` | |
 | success criterion | Erfolgskriterium | `successCriteria.all[]` | |
 | passed / failed / cancelled | Bestanden / Nicht bestanden / Abgebrochen | `pass` / `fail` / `cancelled` | result of a test world |
 | reference solution | Referenzlösung | `referenceAutomaton` | mandatory only for built-in levels |

@@ -8,8 +8,8 @@ PD-004 and ADR-018 define the progress statuses `notStarted`, `inProgress` and `
 
 ## Decision
 - Status per level ID and revision: `notStarted`, `inProgress`, `completed`.
-- `inProgress` is set by the first program change, the first simulation run or „Alle Welten testen“ (Test all worlds).
-- `completed` is set only when all required worlds have passed with the same program – via „Alle Welten testen“ or, since ADR-034, by passing all required worlds one after another.
+- `inProgress` is set by the first program change, the first simulation run or „Alle Gärten testen“ (Test all gardens).
+- `completed` is set only when all required worlds have passed with the same program – via „Alle Gärten testen“ or, since ADR-034, by passing all required worlds one after another.
 - A later failed attempt never downgrades a completion (PROG-07).
 - A completion always applies to exactly one revision (PD-004). For older completions the level list shows „Neue Version verfügbar“ (New version available); when a revision increases is decided in ADR-055.
 

@@ -119,7 +119,7 @@ describe('level library (PD-002, PD-003, PD-008)', () => {
     const { library, progress } = setup()
     const id = library.getState().createCustom()
     const rev = () => findLevel(library.getState(), id)?.level.revision
-    library.getState().editCustom(id, (l) => addTestCase(l, 'w2', 'Testwelt 2', createWorld(4, 4)))
+    library.getState().editCustom(id, (l) => addTestCase(l, 'w2', 'Testgarten 2', createWorld(4, 4)))
     expect(rev()).toBe(1)
     progress.getState().markStarted(id, 1)
     library.getState().editCustom(id, (l) => setHints(l, ['Tipp']))
@@ -296,7 +296,7 @@ describe('testing one world first (owner feedback on M5)', () => {
       session.simulation.getState().tick()
   }
 
-  it('"Diese Welt testen" plays the run; its end is the result of that world', () => {
+  it('"Diesen Garten testen" plays the run; its end is the result of that world', () => {
     const { progress, library } = setup()
     const session = createLevelSession(L01, library, progress)
     writeWalker(session)

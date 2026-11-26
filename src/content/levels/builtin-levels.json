@@ -9,7 +9,7 @@
       "revision": 1,
       "metadata": {
         "title": "Erste Schritte",
-        "description": "In diesem Level steuerst du den Panda selbst. Jeder Knopf unter der Welt ist eine Aktion. In gerader Linie vor dir liegt eine Blüte. Gehe mit „Vorwärts“ bis auf die Blüte und hebe sie mit „Blüte aufheben“ auf. Drücke dann „Fertig“.",
+        "description": "In diesem Level steuerst du den Panda selbst. Jeder Knopf unter dem Garten ist eine Aktion. In gerader Linie vor dir liegt eine Blüte. Gehe mit „Vorwärts“ bis auf die Blüte und hebe sie mit „Blüte aufheben“ auf. Drücke dann „Fertig“.",
         "difficulty": 0,
         "story": "Hallo, ich bin der Panda! Siehst du die Blüte da vorne? Die hätte ich gern.",
         "author": "Panda Garden",
@@ -18,7 +18,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -75,7 +75,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -148,7 +148,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -210,7 +210,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -274,7 +274,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -331,7 +331,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -438,7 +438,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -550,7 +550,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -684,7 +684,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -825,7 +825,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -1002,12 +1002,12 @@
         "author": "Panda Garden",
         "tags": ["anleitung", "sensoren"],
         "story": "Ich schaue nach vorn, bevor ich gehe.",
-        "description": "Vor dir steht ein Felsen, in jeder Welt anders weit weg. Gehe vorwärts, bis der Felsen direkt vor dir steht. Dann halte an. Die Anleitung zeigt dir, wie ein Sensor hilft."
+        "description": "Vor dir steht ein Felsen, in jedem Garten anders weit weg. Gehe vorwärts, bis der Felsen direkt vor dir steht. Dann halte an. Die Anleitung zeigt dir, wie ein Sensor hilft."
       },
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -1099,7 +1099,7 @@
             }
           },
           {
-            "text": "Der Felsen ist in jeder Welt anders weit weg. Darum soll der Panda nach vorn schauen. Setze bei {state0} den Haken bei „Felsen vorne“.",
+            "text": "Der Felsen ist in jedem Garten anders weit weg. Darum soll der Panda nach vorn schauen. Setze bei {state0} den Haken bei „Felsen vorne“.",
             "target": {
               "kind": "sensor",
               "state": 0,
@@ -1242,7 +1242,7 @@
       "revision": 1,
       "metadata": {
         "title": "Vor dem Felsen anhalten",
-        "description": "In gerader Linie vor dir steht ein Felsen. Wie weit er entfernt ist, ist in jeder Testwelt anders. Gehe so lange vorwärts, bis der Felsen direkt vor dir steht, und halte dann an. Dein Programm muss in allen Testwelten funktionieren – zähle also keine Schritte ab, sondern nutze den Sensor „Felsen vorne“.",
+        "description": "In gerader Linie vor dir steht ein Felsen. Wie weit er entfernt ist, ist in jedem Testgarten anders. Gehe so lange vorwärts, bis der Felsen direkt vor dir steht, und halte dann an. Dein Programm muss in allen Testgärten funktionieren – zähle also keine Schritte ab, sondern nutze den Sensor „Felsen vorne“.",
         "difficulty": 1,
         "story": "Felsen sind hart. Da will ich nicht dagegenlaufen!",
         "author": "Panda Garden",
@@ -1251,7 +1251,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -1289,7 +1289,7 @@
         },
         {
           "id": "variant-1",
-          "name": "Testwelt 2",
+          "name": "Testgarten 2",
           "role": "additional",
           "required": true,
           "visibility": "visible",
@@ -1335,7 +1335,7 @@
         "mode": "onRequest",
         "steps": [
           {
-            "text": "Der Felsen ist in jeder Welt anders weit weg. Setze bei {state0} den Haken bei „Felsen vorne“.",
+            "text": "Der Felsen ist in jedem Garten anders weit weg. Setze bei {state0} den Haken bei „Felsen vorne“.",
             "target": {
               "kind": "sensor",
               "state": 0,
@@ -1487,7 +1487,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -1612,7 +1612,7 @@
         ]
       },
       "hints": [
-        "Geh die Aktionen der Reihe nach durch. Zeig dabei mit dem Finger auf die Welt.",
+        "Geh die Aktionen der Reihe nach durch. Zeig dabei mit dem Finger auf die Felder im Garten.",
         "Zweimal links drehen ist eine halbe Drehung. Danach schaut der Panda zur Blüte hin.",
         "Steht ein Felsen im Weg, kann der Panda nicht vorwärts. Das ist ein Fehler, und der Lauf endet."
       ]
@@ -1624,7 +1624,7 @@
       "revision": 1,
       "metadata": {
         "title": "Hört der Panda auf?",
-        "description": "Das Programm kennst du aus „Vor dem Felsen anhalten“. Sag vorher, wo der Panda in den ersten beiden Welten anhält. In der dritten Welt fehlt der Felsen. Hört der Panda dort jemals auf?",
+        "description": "Das Programm kennst du aus „Vor dem Felsen anhalten“. Sag vorher, wo der Panda in den ersten beiden Gärten anhält. Im dritten Garten fehlt der Felsen. Hört der Panda dort jemals auf?",
         "difficulty": 1,
         "story": "Ohne Felsen laufe ich und laufe ich und laufe ich …",
         "author": "Panda Garden",
@@ -1633,7 +1633,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -1671,7 +1671,7 @@
         },
         {
           "id": "variant-1",
-          "name": "Testwelt 2",
+          "name": "Testgarten 2",
           "role": "additional",
           "required": true,
           "visibility": "visible",
@@ -1788,7 +1788,7 @@
       },
       "hints": [
         "Die Regel mit „Stopp“ passt nur, wenn direkt vor dem Panda ein Felsen steht.",
-        "In der dritten Welt gibt es keinen Felsen. Und der Garten hat keinen Rand.",
+        "Im dritten Garten gibt es keinen Felsen. Und der Garten hat keinen Rand.",
         "Der Panda kommt immer wieder an seinem Startfeld vorbei. Das ist eine Endlosschleife."
       ]
     },
@@ -1799,7 +1799,7 @@
       "revision": 1,
       "metadata": {
         "title": "Eine Blüte aufnehmen",
-        "description": "In gerader Linie vor dir liegt eine Blüte, in jeder Testwelt unterschiedlich weit entfernt. Gehe zu ihr, hebe sie auf und halte an. Der Sensor „Auf Blüte“ sagt dir, ob du auf einer Blüte stehst.",
+        "description": "In gerader Linie vor dir liegt eine Blüte, in jedem Testgarten unterschiedlich weit entfernt. Gehe zu ihr, hebe sie auf und halte an. Der Sensor „Auf Blüte“ sagt dir, ob du auf einer Blüte stehst.",
         "difficulty": 1,
         "story": "Mmh, wie die duftet!",
         "author": "Panda Garden",
@@ -1808,7 +1808,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -1844,7 +1844,7 @@
         },
         {
           "id": "variant-1",
-          "name": "Testwelt 2",
+          "name": "Testgarten 2",
           "role": "additional",
           "required": true,
           "visibility": "visible",
@@ -2039,7 +2039,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -2077,7 +2077,7 @@
         },
         {
           "id": "variant-1",
-          "name": "Testwelt 2",
+          "name": "Testgarten 2",
           "role": "additional",
           "required": true,
           "visibility": "visible",
@@ -2126,7 +2126,7 @@
       "revision": 1,
       "metadata": {
         "title": "Blütenreihe",
-        "description": "In gerader Linie vor dir steht ein Felsen. Wie weit er entfernt ist, ist in jeder Testwelt anders. Lege auf dein Startfeld und auf jedes Feld bis zum Felsen eine Blüte. Auch das Feld direkt vor dem Felsen bekommt eine.",
+        "description": "In gerader Linie vor dir steht ein Felsen. Wie weit er entfernt ist, ist in jedem Testgarten anders. Lege auf dein Startfeld und auf jedes Feld bis zum Felsen eine Blüte. Auch das Feld direkt vor dem Felsen bekommt eine.",
         "difficulty": 1,
         "story": "Ein Blütenweg bis zum Felsen – das wäre schön!",
         "author": "Panda Garden",
@@ -2135,7 +2135,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -2188,7 +2188,7 @@
         },
         {
           "id": "variant-1",
-          "name": "Testwelt 2",
+          "name": "Testgarten 2",
           "role": "additional",
           "required": true,
           "visibility": "visible",
@@ -2305,7 +2305,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -2358,7 +2358,7 @@
         },
         {
           "id": "variant-1",
-          "name": "Testwelt 2",
+          "name": "Testgarten 2",
           "role": "additional",
           "required": true,
           "visibility": "visible",
@@ -2463,7 +2463,7 @@
       "revision": 3,
       "metadata": {
         "title": "Die Blüte am Felsen",
-        "description": "In gerader Linie vor dir liegen zwei Blüten, dahinter steht ein Felsen. Das Programm hier soll unterwegs alle Blüten einsammeln und direkt vor dem Felsen anhalten. In der Hauptwelt klappt das. In „Blüte am Felsen“ liegt eine Blüte direkt vor dem Felsen. Dort geht etwas schief. Finde den Fehler mit dem Debugger und repariere ihn. Eine Änderung genügt.",
+        "description": "In gerader Linie vor dir liegen zwei Blüten, dahinter steht ein Felsen. Das Programm hier soll unterwegs alle Blüten einsammeln und direkt vor dem Felsen anhalten. Im Hauptgarten klappt das. In „Blüte am Felsen“ liegt eine Blüte direkt vor dem Felsen. Dort geht etwas schief. Finde den Fehler mit dem Debugger und repariere ihn. Eine Änderung genügt.",
         "difficulty": 2,
         "story": "Vor dem Felsen liegt noch eine Blüte. Warum bleibe ich da hängen?",
         "author": "Panda Garden",
@@ -2517,7 +2517,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -2668,7 +2668,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -2749,7 +2749,7 @@
         },
         {
           "id": "variant-1",
-          "name": "Testwelt 2",
+          "name": "Testgarten 2",
           "role": "additional",
           "required": true,
           "visibility": "visible",
@@ -2833,7 +2833,7 @@
       "revision": 2,
       "metadata": {
         "title": "Bis zur Blüte schieben",
-        "description": "Direkt vor dir steht ein Bonsai, hinter dir steht ein Felsen. Weiter vorne in gerader Linie liegt eine Blüte. Schiebe den Bonsai vor dir her, bis du selbst auf der Blüte stehst. Schiebst du den Bonsai über die Blüte, bleibt sie einfach liegen. Hebe die Blüte auf und drehe dich um. Gehe dann zurück, bis der Felsen direkt vor dir steht, und halte an. Die Abstände sind in jeder Testwelt anders.",
+        "description": "Direkt vor dir steht ein Bonsai, hinter dir steht ein Felsen. Weiter vorne in gerader Linie liegt eine Blüte. Schiebe den Bonsai vor dir her, bis du selbst auf der Blüte stehst. Schiebst du den Bonsai über die Blüte, bleibt sie einfach liegen. Hebe die Blüte auf und drehe dich um. Gehe dann zurück, bis der Felsen direkt vor dir steht, und halte an. Die Abstände sind in jedem Testgarten anders.",
         "difficulty": 2,
         "story": "Die Blüte hole ich mir. Und dann schnell zurück!",
         "author": "Panda Garden",
@@ -2842,7 +2842,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -2902,7 +2902,7 @@
         },
         {
           "id": "variant-1",
-          "name": "Testwelt 2",
+          "name": "Testgarten 2",
           "role": "additional",
           "required": true,
           "visibility": "visible",
@@ -2974,7 +2974,7 @@
       "revision": 2,
       "metadata": {
         "title": "Die versteckte Blüte",
-        "description": "In gerader Linie vor dir steht ein Bonsai. Unter ihm liegt eine Blüte versteckt. Gehe zum Bonsai und schiebe ihn ein Feld weiter. Dann stehst du auf der Blüte. Hebe sie auf und halte an. Der Bonsai steht in jeder Testwelt woanders. Den Sensor „Auf Blüte“ hat der Panda hier nicht. Nutze den neuen Sensor „Bonsai vorne“.",
+        "description": "In gerader Linie vor dir steht ein Bonsai. Unter ihm liegt eine Blüte versteckt. Gehe zum Bonsai und schiebe ihn ein Feld weiter. Dann stehst du auf der Blüte. Hebe sie auf und halte an. Der Bonsai steht in jedem Testgarten woanders. Den Sensor „Auf Blüte“ hat der Panda hier nicht. Nutze den neuen Sensor „Bonsai vorne“.",
         "difficulty": 1,
         "story": "Ich glaube, unter dem Bonsai liegt eine Blüte versteckt.",
         "author": "Panda Garden",
@@ -2984,7 +2984,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -3030,7 +3030,7 @@
         },
         {
           "id": "variant-1",
-          "name": "Testwelt 2",
+          "name": "Testgarten 2",
           "role": "additional",
           "required": true,
           "visibility": "visible",
@@ -3097,7 +3097,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -3555,7 +3555,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -3807,7 +3807,7 @@
       "revision": 2,
       "metadata": {
         "title": "Blüte zum Bonsai bringen",
-        "description": "In gerader Linie vor dir liegt eine Blüte. In derselben Richtung steht weiter hinten ein Bonsai. Hebe die Blüte auf und gehe weiter, bis der Bonsai direkt vor dir steht. Lege die Blüte dort ab, wo du stehst, und bleib stehen. In einer Testwelt liegt die Blüte schon direkt vor dem Bonsai. Achtung: Der Garten hat keinen Rand. In einer Testwelt geht der Weg zum Bonsai über die Kante hinaus und auf der anderen Seite weiter.",
+        "description": "In gerader Linie vor dir liegt eine Blüte. In derselben Richtung steht weiter hinten ein Bonsai. Hebe die Blüte auf und gehe weiter, bis der Bonsai direkt vor dir steht. Lege die Blüte dort ab, wo du stehst, und bleib stehen. In einem Testgarten liegt die Blüte schon direkt vor dem Bonsai. Achtung: Der Garten hat keinen Rand. In einem Testgarten geht der Weg zum Bonsai über die Kante hinaus und auf der anderen Seite weiter.",
         "difficulty": 3,
         "story": "Ich bringe dem Bonsai eine Blüte als Geschenk.",
         "author": "Panda Garden",
@@ -3816,7 +3816,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -3864,7 +3864,7 @@
         },
         {
           "id": "variant-1",
-          "name": "Testwelt 2",
+          "name": "Testgarten 2",
           "role": "additional",
           "required": true,
           "visibility": "visible",
@@ -4255,7 +4255,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -4296,7 +4296,7 @@
         },
         {
           "id": "variant-1",
-          "name": "Testwelt 2",
+          "name": "Testgarten 2",
           "role": "additional",
           "required": true,
           "visibility": "visible",
@@ -4349,7 +4349,7 @@
       "revision": 1,
       "metadata": {
         "title": "Felsen-Slalom",
-        "description": "Wie bei „Um den Felsen herum“, aber jetzt stehen mehrere Felsen in deiner Linie. Wie viele es sind, ist in jeder Testwelt anders. Gehe um jeden Felsen herum. Hebe am Ende die Blüte auf und halte an.",
+        "description": "Wie bei „Um den Felsen herum“, aber jetzt stehen mehrere Felsen in deiner Linie. Wie viele es sind, ist in jedem Testgarten anders. Gehe um jeden Felsen herum. Hebe am Ende die Blüte auf und halte an.",
         "difficulty": 2,
         "story": "Felsen, Felsen, noch mehr Felsen! Zum Glück kenne ich den Trick.",
         "author": "Panda Garden",
@@ -4358,7 +4358,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -4403,7 +4403,7 @@
         },
         {
           "id": "variant-1",
-          "name": "Testwelt 2",
+          "name": "Testgarten 2",
           "role": "additional",
           "required": true,
           "visibility": "visible",
@@ -4463,7 +4463,7 @@
       "revision": 1,
       "metadata": {
         "title": "Durch die Lücke",
-        "description": "Links neben dir verläuft eine Felsenreihe mit genau einer Lücke. Gehe geradeaus an der Reihe entlang, bis links von dir die Lücke ist. Drehe dich dort nach links und gehe durch die Lücke. Gehe weiter geradeaus, bis direkt vor dir ein Felsen steht. Dort hältst du an. Die Lücke liegt in den Testwelten an verschiedenen Stellen im Garten.",
+        "description": "Links neben dir verläuft eine Felsenreihe mit genau einer Lücke. Gehe geradeaus an der Reihe entlang, bis links von dir die Lücke ist. Drehe dich dort nach links und gehe durch die Lücke. Gehe weiter geradeaus, bis direkt vor dir ein Felsen steht. Dort hältst du an. In jedem Testgarten liegt die Lücke an einer anderen Stelle.",
         "difficulty": 3,
         "story": "Hinter der Felsenmauer gibt es einen Durchgang. Aber wo?",
         "author": "Panda Garden",
@@ -4472,7 +4472,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -4530,7 +4530,7 @@
         },
         {
           "id": "variant-1",
-          "name": "Testwelt 2",
+          "name": "Testgarten 2",
           "role": "additional",
           "required": true,
           "visibility": "visible",
@@ -4600,7 +4600,7 @@
       "revision": 2,
       "metadata": {
         "title": "Spiegelbild",
-        "description": "Diesmal verläuft die Felsenreihe rechts neben dir, wieder mit genau einer Lücke. Du startest mit deinem Programm aus „Durch die Lücke“. Gehe an der Reihe entlang und drehe dich an der Lücke nach rechts. Gehe hindurch und halte an, sobald direkt vor dir ein Felsen steht. Die Lücke liegt in den Testwelten an verschiedenen Stellen im Garten. Neue Zustände brauchst du nicht.",
+        "description": "Diesmal verläuft die Felsenreihe rechts neben dir, wieder mit genau einer Lücke. Du startest mit deinem Programm aus „Durch die Lücke“. Gehe an der Reihe entlang und drehe dich an der Lücke nach rechts. Gehe hindurch und halte an, sobald direkt vor dir ein Felsen steht. In jedem Testgarten liegt die Lücke an einer anderen Stelle. Neue Zustände brauchst du nicht.",
         "difficulty": 2,
         "story": "Und jetzt alles andersherum!",
         "author": "Panda Garden",
@@ -4609,7 +4609,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -4667,7 +4667,7 @@
         },
         {
           "id": "variant-1",
-          "name": "Testwelt 2",
+          "name": "Testgarten 2",
           "role": "additional",
           "required": true,
           "visibility": "visible",
@@ -4806,7 +4806,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -4916,7 +4916,7 @@
         },
         {
           "id": "variant-1",
-          "name": "Testwelt 2",
+          "name": "Testgarten 2",
           "role": "additional",
           "required": true,
           "visibility": "visible",
@@ -5046,7 +5046,7 @@
       "revision": 2,
       "metadata": {
         "title": "Einmal rundherum",
-        "description": "Du stehst in einem Gang zwischen zwei Felsenreihen. Irgendwo im Gang liegt eine Blüte. Der Garten hat keine Mauer: Wer rechts hinausgeht, kommt links wieder herein. So führt der Gang einmal rundherum. Lauf einmal rundherum, sammle die Blüte ein und halte wieder auf deinem Startfeld an. Am Ende soll keine Blüte im Garten liegen. Die Testwelten sind verschieden breit.",
+        "description": "Du stehst in einem Gang zwischen zwei Felsenreihen. Irgendwo im Gang liegt eine Blüte. Der Garten hat keine Mauer: Wer rechts hinausgeht, kommt links wieder herein. So führt der Gang einmal rundherum. Lauf einmal rundherum, sammle die Blüte ein und halte wieder auf deinem Startfeld an. Am Ende soll keine Blüte im Garten liegen. Die Testgärten sind verschieden breit.",
         "difficulty": 4,
         "story": "Ich will einmal um den ganzen Garten laufen. Aber wo habe ich angefangen?",
         "author": "Panda Garden",
@@ -5055,7 +5055,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -5145,7 +5145,7 @@
         },
         {
           "id": "variant-1",
-          "name": "Testwelt 2",
+          "name": "Testgarten 2",
           "role": "additional",
           "required": true,
           "visibility": "visible",
@@ -5259,7 +5259,7 @@
         },
         {
           "id": "variant-2",
-          "name": "Testwelt 3",
+          "name": "Testgarten 3",
           "role": "additional",
           "required": true,
           "visibility": "visible",
@@ -5345,7 +5345,7 @@
       "revision": 1,
       "metadata": {
         "title": "Die dritte Blüte",
-        "description": "In gerader Linie vor dir liegen mehrere Blüten. Die Blüten liegen in jeder Testwelt anders, manchmal direkt nebeneinander. Gehe los und halte auf der dritten Blüte an. Hebe keine Blüte auf.",
+        "description": "In gerader Linie vor dir liegen mehrere Blüten. Die Blüten liegen in jedem Testgarten anders, manchmal direkt nebeneinander. Gehe los und halte auf der dritten Blüte an. Hebe keine Blüte auf.",
         "difficulty": 4,
         "story": "Die dritte Blüte ist die schönste. Da will ich hin!",
         "author": "Panda Garden",
@@ -5354,7 +5354,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -5424,7 +5424,7 @@
         },
         {
           "id": "variant-1",
-          "name": "Testwelt 2",
+          "name": "Testgarten 2",
           "role": "additional",
           "required": true,
           "visibility": "visible",
@@ -5494,7 +5494,7 @@
         },
         {
           "id": "variant-2",
-          "name": "Testwelt 3",
+          "name": "Testgarten 3",
           "role": "additional",
           "required": true,
           "visibility": "visible",
@@ -5567,7 +5567,7 @@
       "revision": 1,
       "metadata": {
         "title": "Die zweite Lücke",
-        "description": "Links neben dir verläuft eine Felsenreihe mit zwei Lücken. Gehe an der ersten Lücke vorbei. Gehe durch die zweite Lücke und weiter geradeaus, bis direkt vor dir ein Felsen steht. Halte dort an. Die Lücken liegen in jeder Testwelt woanders.",
+        "description": "Links neben dir verläuft eine Felsenreihe mit zwei Lücken. Gehe an der ersten Lücke vorbei. Gehe durch die zweite Lücke und weiter geradeaus, bis direkt vor dir ein Felsen steht. Halte dort an. Die Lücken liegen in jedem Testgarten woanders.",
         "difficulty": 4,
         "story": "Die erste Lücke ist mir zu eng. Ich nehme die zweite!",
         "author": "Panda Garden",
@@ -5576,7 +5576,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -5642,7 +5642,7 @@
         },
         {
           "id": "variant-1",
-          "name": "Testwelt 2",
+          "name": "Testgarten 2",
           "role": "additional",
           "required": true,
           "visibility": "visible",
@@ -5719,9 +5719,9 @@
       "revision": 1,
       "metadata": {
         "title": "Die verflixte dritte Blüte",
-        "description": "Wie in „Die dritte Blüte“ soll der Panda auf der dritten Blüte anhalten. Er hebt keine Blüte auf. Dieses Programm klappt in der Hauptwelt. Teste auch die anderen Welten. Finde den Fehler und repariere ihn.",
+        "description": "Wie in „Die dritte Blüte“ soll der Panda auf der dritten Blüte anhalten. Er hebt keine Blüte auf. Dieses Programm klappt im Hauptgarten. Teste auch die anderen Gärten. Finde den Fehler und repariere ihn.",
         "difficulty": 4,
-        "story": "In der Hauptwelt klappt es doch! Warum nicht überall?",
+        "story": "Im Hauptgarten klappt es doch! Warum nicht überall?",
         "author": "Panda Garden",
         "tags": ["fehler-finden"]
       },
@@ -5807,7 +5807,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -5877,7 +5877,7 @@
         },
         {
           "id": "variant-1",
-          "name": "Testwelt 2",
+          "name": "Testgarten 2",
           "role": "additional",
           "required": true,
           "visibility": "visible",
@@ -5947,7 +5947,7 @@
         },
         {
           "id": "variant-2",
-          "name": "Testwelt 3",
+          "name": "Testgarten 3",
           "role": "additional",
           "required": true,
           "visibility": "visible",
@@ -6008,8 +6008,8 @@
         }
       ],
       "hints": [
-        "Teste jede Welt. Wo hält der Panda an der falschen Stelle an?",
-        "Schau dir die Welten an, in denen es schiefgeht. Dort liegt die dritte Blüte direkt neben der zweiten.",
+        "Teste jeden Garten. Wo hält der Panda an der falschen Stelle an?",
+        "Schau dir die Gärten an, in denen es schiefgeht. Dort liegt die dritte Blüte direkt neben der zweiten.",
         "Im Zustand „Eine gesehen“ geht der Panda auf einer Blüte zwei Felder weit. So springt er über die nächste Blüte."
       ]
     },
@@ -6020,7 +6020,7 @@
       "revision": 1,
       "metadata": {
         "title": "Hin und zurück",
-        "description": "In gerader Linie vor dir steht ein Felsen. Gehe bis direkt vor den Felsen. Drehe dich um und gehe zurück, bis du wieder auf deinem Startfeld stehst. Halte dort an, mit dem Rücken zum Felsen. Am Ende soll keine Blüte im Garten liegen. Die Abstände sind in jeder Testwelt anders.",
+        "description": "In gerader Linie vor dir steht ein Felsen. Gehe bis direkt vor den Felsen. Drehe dich um und gehe zurück, bis du wieder auf deinem Startfeld stehst. Halte dort an, mit dem Rücken zum Felsen. Am Ende soll keine Blüte im Garten liegen. Die Abstände sind in jedem Testgarten anders.",
         "difficulty": 4,
         "story": "Ich gehe kurz zum Felsen und komme gleich wieder. Hoffentlich finde ich zurück!",
         "author": "Panda Garden",
@@ -6029,7 +6029,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -6074,7 +6074,7 @@
         },
         {
           "id": "variant-1",
-          "name": "Testwelt 2",
+          "name": "Testgarten 2",
           "role": "additional",
           "required": true,
           "visibility": "visible",
@@ -6140,7 +6140,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -6194,7 +6194,7 @@
         },
         {
           "id": "variant-1",
-          "name": "Testwelt 2",
+          "name": "Testgarten 2",
           "role": "additional",
           "required": true,
           "visibility": "visible",
@@ -6252,7 +6252,7 @@
         },
         {
           "id": "variant-2",
-          "name": "Testwelt 3",
+          "name": "Testgarten 3",
           "role": "additional",
           "required": true,
           "visibility": "visible",
@@ -6314,7 +6314,7 @@
         },
         {
           "id": "variant-3",
-          "name": "Testwelt 4",
+          "name": "Testgarten 4",
           "role": "additional",
           "required": true,
           "visibility": "visible",
@@ -6385,7 +6385,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -6554,7 +6554,7 @@
       "revision": 1,
       "metadata": {
         "title": "An der Wand entlang",
-        "description": "Du stehst in einem schmalen Gang aus Felsen. Am Ende des Gangs liegt eine Blüte. Folge dem Gang, hebe die Blüte auf und halte an. Der Gang biegt mal nach links und mal nach rechts ab, in jeder Testwelt anders.",
+        "description": "Du stehst in einem schmalen Gang aus Felsen. Am Ende des Gangs liegt eine Blüte. Folge dem Gang, hebe die Blüte auf und halte an. Der Gang biegt mal nach links und mal nach rechts ab, in jedem Testgarten anders.",
         "difficulty": 4,
         "story": "Ein Gang voller Kurven! Ich halte mich einfach an der rechten Wand fest.",
         "author": "Panda Garden",
@@ -6563,7 +6563,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -6780,7 +6780,7 @@
         },
         {
           "id": "variant-1",
-          "name": "Testwelt 2",
+          "name": "Testgarten 2",
           "role": "additional",
           "required": true,
           "visibility": "visible",
@@ -7005,7 +7005,7 @@
       "revision": 1,
       "metadata": {
         "title": "Labyrinth",
-        "description": "Du stehst in einem Labyrinth aus Felsen. Irgendwo darin liegt eine Blüte. Finde sie, hebe sie auf und halte an. Jede Testwelt hat ein anderes Labyrinth, und es gibt Sackgassen.",
+        "description": "Du stehst in einem Labyrinth aus Felsen. Irgendwo darin liegt eine Blüte. Finde sie, hebe sie auf und halte an. Jeder Testgarten hat ein anderes Labyrinth, und es gibt Sackgassen.",
         "difficulty": 5,
         "story": "Ein echtes Labyrinth! Irgendwo hier duftet es nach Blüte.",
         "author": "Panda Garden",
@@ -7014,7 +7014,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -7251,7 +7251,7 @@
         },
         {
           "id": "variant-1",
-          "name": "Testwelt 2",
+          "name": "Testgarten 2",
           "role": "additional",
           "required": true,
           "visibility": "visible",
@@ -7492,7 +7492,7 @@
         },
         {
           "id": "variant-2",
-          "name": "Testwelt 3",
+          "name": "Testgarten 3",
           "role": "additional",
           "required": true,
           "visibility": "visible",
@@ -7761,7 +7761,7 @@
       "revision": 1,
       "metadata": {
         "title": "Garten bepflanzen",
-        "description": "Du stehst in der oberen linken Ecke eines Beets und schaust nach rechts. Das Beet ist ringsum von Felsen umgeben. Lege auf jedes Feld im Beet eine Blüte. Die Beete sind in den Testwelten verschieden groß.",
+        "description": "Du stehst in der oberen linken Ecke eines Beets und schaust nach rechts. Das Beet ist ringsum von Felsen umgeben. Lege auf jedes Feld im Beet eine Blüte. Die Beete sind in den Testgärten verschieden groß.",
         "difficulty": 5,
         "story": "Ein ganzes Beet nur für Blüten! Reihe für Reihe.",
         "author": "Panda Garden",
@@ -7770,7 +7770,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -7954,7 +7954,7 @@
         },
         {
           "id": "variant-1",
-          "name": "Testwelt 2",
+          "name": "Testgarten 2",
           "role": "additional",
           "required": true,
           "visibility": "visible",
@@ -8164,7 +8164,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -8593,7 +8593,7 @@
         },
         {
           "id": "variant-1",
-          "name": "Testwelt 2",
+          "name": "Testgarten 2",
           "role": "additional",
           "required": true,
           "visibility": "visible",
@@ -9163,7 +9163,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -9204,7 +9204,7 @@
         },
         {
           "id": "variant-1",
-          "name": "Testwelt 2",
+          "name": "Testgarten 2",
           "role": "additional",
           "required": true,
           "visibility": "visible",
@@ -9504,7 +9504,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -9639,7 +9639,7 @@
       "revision": 1,
       "metadata": {
         "title": "Blütenreihe in Einzelschritten",
-        "description": "Wie in „Blütenreihe“: In gerader Linie vor dir steht ein Felsen, in jeder Testwelt anders weit weg. Lege auf dein Startfeld und auf jedes Feld bis zum Felsen eine Blüte. Jede Regel darf nur eine Aktion haben.",
+        "description": "Wie in „Blütenreihe“: In gerader Linie vor dir steht ein Felsen, in jedem Testgarten anders weit weg. Lege auf dein Startfeld und auf jedes Feld bis zum Felsen eine Blüte. Jede Regel darf nur eine Aktion haben.",
         "difficulty": 3,
         "story": "Ablegen, weitergehen, ablegen … aber immer nur eins auf einmal.",
         "author": "Panda Garden",
@@ -9649,7 +9649,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -9702,7 +9702,7 @@
         },
         {
           "id": "variant-1",
-          "name": "Testwelt 2",
+          "name": "Testgarten 2",
           "role": "additional",
           "required": true,
           "visibility": "visible",
@@ -9787,7 +9787,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -9897,7 +9897,7 @@
         },
         {
           "id": "variant-1",
-          "name": "Testwelt 2",
+          "name": "Testgarten 2",
           "role": "additional",
           "required": true,
           "visibility": "visible",
@@ -10037,7 +10037,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -10078,7 +10078,7 @@
         },
         {
           "id": "variant-1",
-          "name": "Testwelt 2",
+          "name": "Testgarten 2",
           "role": "additional",
           "required": true,
           "visibility": "visible",
@@ -10140,7 +10140,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",
@@ -11543,7 +11543,7 @@
       "testCases": [
         {
           "id": "main",
-          "name": "Hauptwelt",
+          "name": "Hauptgarten",
           "role": "main",
           "required": true,
           "visibility": "visible",

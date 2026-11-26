@@ -43,7 +43,7 @@ export function redo<T>(history: DocumentHistory<T>): DocumentHistory<T> {
 export const canUndo = <T>(h: DocumentHistory<T>): boolean => h.past.length > 0
 export const canRedo = <T>(h: DocumentHistory<T>): boolean => h.future.length > 0
 
-/** Replaces the whole history (e.g. "Neue Welt" is itself undoable via commit; loading is not). */
+/** Replaces the whole history (e.g. "Neuer Garten" is itself undoable via commit; loading is not). */
 export function resetHistory<T>(present: T): DocumentHistory<T> {
   return createDocumentHistory(present)
 }

@@ -46,12 +46,12 @@ export async function clickCell(page: Page, canvas: Locator, x: number, y: numbe
 }
 
 export function objectList(page: Page): Locator {
-  return page.getByRole('region', { name: 'Objekte in der Welt' })
+  return page.getByRole('region', { name: 'Objekte im Garten' })
 }
 
 /** The editable world section of the sandbox. */
 export function worldSection(page: Page): Locator {
-  return page.getByRole('region', { name: 'Welt gestalten' })
+  return page.getByRole('region', { name: 'Garten gestalten' })
 }
 
 /** "Super, geschafft!" opens when a built-in level is completed (ADR-045); "Hier bleiben" closes it. */

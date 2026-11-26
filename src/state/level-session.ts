@@ -1,5 +1,5 @@
 // Working on one level in learn mode: program, selected test world, debugger on that world,
-// "Alle Welten testen" and hints (PD-002, PD-004, level-and-project-model.md §3).
+// "Alle Gärten testen" and hints (PD-002, PD-004, level-and-project-model.md §3).
 import { createStore, type StoreApi } from 'zustand/vanilla'
 import { canonicalAutomaton, canonicalJson } from '../core/canonical'
 import type { Diagnostic } from '../core/diagnostics'
@@ -77,9 +77,9 @@ export interface WorldResult {
 export interface LevelSessionState {
   readonly selectedTestCaseId: string
   readonly results: TestRun | undefined
-  /** Latest result per test world: from "Diese Welt testen", any run that ends, or "Alle Welten testen". */
+  /** Latest result per test world: from "Diesen Garten testen", any run that ends, or "Alle Gärten testen". */
   readonly worldResults: Readonly<Record<string, WorldResult>>
-  /** Validation errors that prevented "Alle Welten testen". */
+  /** Validation errors that prevented "Alle Gärten testen". */
   readonly testErrors: readonly Diagnostic[]
   readonly hintsShown: number
   /** Acceptor levels: the learner's own word ("Eigenes Wort testen"); never counts for completion. */
@@ -125,7 +125,7 @@ export const CUSTOM_WORD_ID = 'eigenes-wort'
 
 export interface LevelSessionActions {
   selectTestCase(id: string): void
-  /** "Diese Welt testen": restarts the debugger run on the selected world and plays it animated. */
+  /** "Diesen Garten testen": restarts the debugger run on the selected world and plays it animated. */
   testSelected(): void
   testAll(): void
   /** Direct-control levels (ADR-035): "Fertig" ends the attempt on the selected world. */
@@ -224,7 +224,7 @@ export function currentWorldResult(
     : undefined
 }
 
-/** "Alle Welten testen" is unlocked once the selected world passed with the current program. */
+/** "Alle Gärten testen" is unlocked once the selected world passed with the current program. */
 export function canTestAll(s: LevelSessionState, automaton: Automaton, level: Level): boolean {
   return currentWorldResult(s.worldResults, s.selectedTestCaseId, automaton, level)?.outcome === 'pass'
 }
@@ -595,7 +595,7 @@ export function createLevelSession(
       [tc.id]: { automatonKey: automatonKey(automaton), levelRevision: current.revision, result },
     }
     session.setState({ worldResults })
-    // All required worlds passed with this program: the level is completed (same as "Alle Welten testen").
+    // All required worlds passed with this program: the level is completed (same as "Alle Gärten testen").
     if (allPassed(current, automaton, worldResults, startAutomaton))
       progress.getState().markCompleted(levelId, current.revision)
   }
