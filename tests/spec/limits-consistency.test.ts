@@ -59,6 +59,14 @@ describe('PD-007 limits match fixtures/schemas', () => {
     expect(ID_PATTERN.test('-leading-dash')).toBe(false)
   })
 
+  it('rejects names of Object.prototype, which would shadow inherited members in id-keyed records', () => {
+    for (const name of Object.getOwnPropertyNames(Object.prototype)) {
+      expect(ID_PATTERN.test(name), name).toBe(false)
+    }
+    expect(ID_PATTERN.test('constructor-2')).toBe(true)
+    expect(ID_PATTERN.test('Constructor')).toBe(true)
+  })
+
   it('keeps editor defaults within the allowed step range', () => {
     for (const value of [LIMITS.defaultTestCaseMaxSteps, LIMITS.defaultSandboxMaxSteps]) {
       expect(value).toBeGreaterThanOrEqual(LIMITS.maxStepsMin)

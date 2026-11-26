@@ -81,6 +81,13 @@ describe('readDocument – malicious and broken files (security-and-recovery.md)
     expect(codes(readDocument(JSON.stringify({ ...L01, script: 'alert(1)' })))).toEqual(['SCHEMA_VIOLATION'])
   })
 
+  it('rejects ids that are names of Object.prototype (they once blanked the level lists)', () => {
+    for (const id of ['constructor', 'toString', 'valueOf', 'hasOwnProperty']) {
+      expect(codes(readDocument(JSON.stringify({ ...L01, id }))), id).toEqual(['SCHEMA_VIOLATION'])
+      expect(readValue({ ...L01, id }, { mode: 'stored' }).ok, id).toBe(false)
+    }
+  })
+
   it('keeps script-like texts as plain data (rendering is text-only)', () => {
     const tricky = { ...L01, metadata: { ...L01.metadata, title: '<img src=x onerror=alert(1)>' } }
     const result = readDocument(JSON.stringify(tricky))

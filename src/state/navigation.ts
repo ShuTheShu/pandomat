@@ -1,5 +1,6 @@
 // Typed navigation synchronised with location.hash (ADR-024). Only areas that exist are routable.
 import { createStore } from 'zustand/vanilla'
+import { ID_PATTERN } from '../core/limits'
 
 /** Sandbox views; on narrow screens each is a page of its own, the table comes first (ADR-010). */
 export const SANDBOX_VIEWS = ['world', 'table', 'graph', 'debugger'] as const
@@ -23,7 +24,7 @@ export type Route =
   | { readonly area: 'projects' }
   | { readonly area: 'settings' }
 
-const ID = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/
+const ID = ID_PATTERN
 
 export interface NavigationState {
   readonly route: Route

@@ -59,7 +59,8 @@ export type Solvability = 'reference' | 'confirmed' | 'unconfirmed'
 export function solvability(s: LevelLibraryState, levelId: string): Solvability {
   const entry = findLevel(s, levelId)
   if (entry?.builtIn === true) return 'reference'
-  const reference = s.references[levelId]
+  // Own keys only: an id must never resolve to an inherited member such as `constructor`.
+  const reference = Object.hasOwn(s.references, levelId) ? s.references[levelId] : undefined
   if (entry === undefined || reference === undefined) return 'unconfirmed'
   // Levels and automata are immutable: the result is cached per (level, reference) pair.
   let perLevel = solvabilityCache.get(entry.level)

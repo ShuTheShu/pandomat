@@ -43,7 +43,8 @@ export const LIMITS = {
 } as const
 
 /** Identifier pattern for levels, test cases, states, transitions, projects and packs. */
-export const ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/
+export const ID_PATTERN =
+  /^(?!(?:constructor|hasOwnProperty|isPrototypeOf|propertyIsEnumerable|toLocaleString|toString|valueOf)$)[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/
 
 /** Reserved id of the built-in terminal stop state (PD-006). */
 export const STOP_STATE_ID = 'STOP'
