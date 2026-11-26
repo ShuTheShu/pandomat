@@ -81,4 +81,4 @@
 
 ## 11. Definition of done per change
 
-Typecheck, lint, tests green; new diagnostic codes cataloged and translated; glossary followed; affected specification/ADR updated; license documentation for new dependencies; `docs/development/progress.md` after every milestone with date, commit, and executed commands.
+Typecheck, lint, tests green; new diagnostic codes cataloged and translated; glossary followed; affected specification/ADR updated; license documentation for new dependencies; `docs/development/progress.md` after every milestone with date, commit, and executed commands. Every document named for the change in [`documentation.md`](documentation.md) is updated in the same commit, including `docs/architecture/` diagrams, the user guide and the release notes.

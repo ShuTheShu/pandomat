@@ -13,10 +13,10 @@ This file applies to every task in the repository. The app (UI texts and learnin
 ## Architecture and semantics
 
 - `core` and `simulation` are independent of React, PixiJS, Capacitor and React Flow; module boundaries per ADR-019.
-- A simulated step is deterministic and atomic. Sensors are read **before** the action; a rule has at most **one** action (PD-011).
+- A simulated step is deterministic and atomic. Sensors are read **before** the actions; a rule's actions (0–20) run as **one** step. A level may allow only one action per rule (`maxActionsPerRule`, PD-011).
 - The world is toroidal; a bonsai can be pushed, rocks are fixed; blossoms can lie under the panda or a bonsai.
 - No inventory. `placeBlossom` consumes no resources.
-- Sensors are selected **per state**, not globally; up to five active sensors.
+- Sensors are selected **per state**, not globally; „Auf Blüte“ and „Blüte?“ never together (PD-033), so at most five of the six sensors.
 - Acceptors (PD-012, ADR-040) are restricted automata of the same engine; beds are generated from the word. The four help stages are defined only in `acceptorRules(stage)` – never query the stage directly anywhere.
 - Step-by-step guides (PD-013, ADR-041) check the program to see whether a step is done; new controls that a guide points to need a `data-guide`.
 - The stop state and error/manual stop/step limit are different outcomes.
@@ -43,6 +43,15 @@ This file applies to every task in the repository. The app (UI texts and learnin
 - Run the relevant checks before commits; before the final hand-off, document typecheck/lint/tests/web build/E2E as well as the Android build or a transparent blocker.
 - Do not commit secrets, generated artifacts, `node_modules`, `dist`, signing keys or third-party unlicensed assets.
 - Update `docs/development/progress.md` after every milestone; claim "done" only with verification evidence.
+
+## Documentation
+
+- [`docs/development/documentation.md`](docs/development/documentation.md) is binding: it says which document to update for which change. Documentation is part of the change and goes into the same commit.
+- All documentation is English; German UI labels are quoted exactly and glossed on first use.
+- One decision per record: product decisions as PD in `accepted-product-decisions.md`, architecture decisions as ADR in `docs/decisions/` (rules in `docs/decisions/README.md`). Superseded records stay and are marked; feedback rounds are not records.
+- Architecture changes update `docs/architecture/` and its Mermaid diagrams in the same commit.
+- User-visible changes update `docs/user-guide.md` and the "Unreleased" section of `docs/release-notes.md`.
+- `python tools/validate_bundle.py` checks ADR numbering, the diagnostic catalog and relative links; do not leave it red.
 
 ## Dependencies and licenses
 

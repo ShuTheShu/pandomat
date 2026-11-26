@@ -4,6 +4,7 @@ The first state is a specification repository. Contributions must follow the [bi
 
 - Code follows the [coding guidelines](docs/development/coding-guidelines.md) and the [glossary](docs/development/glossary.md).
 - Changes to domain semantics require test cases and a documented ADR decision beforehand (template: `docs/decisions/_TEMPLATE.md`).
+- Documentation follows the [documentation guide](docs/development/documentation.md): English, updated in the same commit as the behavior, one decision per ADR/PD, architecture diagrams as Mermaid in `docs/architecture/`.
 - New dependencies only with documented licenses (`docs/legal/`).
 - Never copy graphics from the original Kara or KaraWeb. Do not use historical AI references as sprite files.
 - Commit type and test changes together; use Conventional Commits.
