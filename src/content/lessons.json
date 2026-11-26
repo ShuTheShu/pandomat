@@ -125,9 +125,18 @@
     },
     {
       "levelId": "L48-anleitung-bis-zum-felsen",
-      "title": "Sensoren, Bedingungen und Schleifen",
-      "lead": "Bisher hat der Panda blind seine Aktionen gemacht. Mit Sensoren schaut er sich um und entscheidet selbst, welche Regel passt.",
+      "title": "Testwelten und Sensoren",
+      "lead": "Bisher hatte jedes Level nur eine Welt. Jetzt soll dein Programm in mehreren Welten klappen. Dafür schaut sich der Panda mit Sensoren um und entscheidet selbst, welche Regel passt.",
       "sections": [
+        {
+          "heading": "Ein Programm für viele Welten",
+          "terms": ["testwelt"],
+          "paragraphs": [
+            "Ab jetzt hat ein Level oft mehrere Testwelten. Über der Welt wählst du, welche du gerade siehst und testest.",
+            "„Alle Welten testen“ prüft dein Programm in allen Welten nacheinander. Erst wenn alle klappen, ist das Level geschafft.",
+            "In jeder Welt steht der Felsen anders weit weg. Abzählen hilft also nicht. Dafür gibt es Sensoren."
+          ]
+        },
         {
           "heading": "Der Panda schaut sich um",
           "terms": ["sensor", "sensor-felsen-vorne"],
@@ -141,6 +150,7 @@
           "terms": ["bedingung"],
           "paragraphs": [
             "In der Spalte des Sensors steht, wann eine Regel gilt: bei „ja“ oder bei „nein“.",
+            "Es gibt auch noch „egal“. Was das heißt, lernst du später.",
             "Im Beispiel dreht sich der Panda nach rechts, solange vorne kein Felsen steht. Schaut er auf einen Felsen, hält er an."
           ],
           "example": {
@@ -183,22 +193,6 @@
           "paragraphs": [
             "Die erste Regel im Beispiel führt zurück zu „Umschauen“. Darum schaut der Panda nach jeder Drehung wieder nach vorn und dreht sich weiter, bis der Felsen kommt.",
             "So kann dasselbe kleine Programm verschieden lange laufen. Das brauchst du gleich: Der Felsen ist in jeder Welt anders weit weg."
-          ]
-        }
-      ]
-    },
-    {
-      "levelId": "L01-vor-dem-felsen",
-      "title": "Ein Programm für viele Welten",
-      "lead": "Ab jetzt hat ein Level oft mehrere Testwelten. Dein Programm soll alle schaffen, nicht nur eine.",
-      "sections": [
-        {
-          "heading": "Testwelten",
-          "terms": ["testwelt"],
-          "paragraphs": [
-            "Über der Welt wählst du, welche Testwelt du gerade siehst und testest.",
-            "„Alle Welten testen“ prüft dein Programm in allen Welten nacheinander. Erst wenn alle klappen, ist das Level geschafft.",
-            "Darum hilft Abzählen nicht. Nutze Sensoren, dann passt dein Programm zu jeder Welt."
           ]
         }
       ]

@@ -3,7 +3,9 @@
 // and turning comes back between „Kehrtwende“ and „Um den Felsen herum“. Each check replays a
 // program a learner could plausibly try with the real engine.
 import { describe, expect, it } from 'vitest'
+import { pathEntries } from '../../src/content/learn-path'
 import { BUILTIN_LEVELS } from '../../src/content/levels'
+import { testCasesOf } from '../../src/core/level'
 import type { Automaton, Level } from '../../src/core/types'
 import { checkLevel } from '../../src/simulation/level-checker'
 import { referenceSolutions } from './fixtures'
@@ -63,5 +65,32 @@ describe('#20 „Die versteckte Blüte“ needs „Bonsai vorne“', () => {
     }
     expect(startErrors('L20-versteckte-bluete', copy)).toEqual(['SENSOR_NOT_AVAILABLE'])
     expect(solves('L20-versteckte-bluete', reference('L20-versteckte-bluete'))).toBe(true)
+  })
+})
+
+describe('#14 several test worlds only after „Testwelt“ is introduced', () => {
+  const order = pathEntries()
+  const intro = order.findIndex((e) => e.concepts?.includes('testwelt'))
+
+  it('every level before the introduction shows one world; the introducing level needs several', () => {
+    expect(intro).toBeGreaterThan(0)
+    for (const entry of order.slice(0, intro))
+      expect(testCasesOf(level(entry.levelId)), entry.levelId).toHaveLength(1)
+    const introducing = level(order[intro]?.levelId ?? '')
+    expect(introducing.testCases.length).toBeGreaterThan(1)
+    expect(introducing.guide?.mode).toBe('tutorial')
+  })
+
+  it('the worlds of the introducing level differ where it matters: counting steps does not pass', () => {
+    const id = order[intro]?.levelId ?? ''
+    // Walk exactly as far as the main world needs, without a sensor.
+    const counted = (moves: number): Automaton => ({
+      startStateId: 'S0',
+      states: [{ id: 'S0', name: 'Zählen', selectedSensors: [] }],
+      transitions: [{ id: 't1', from: 'S0', to: 'STOP', conditions: {}, actions: Array(moves).fill('move') }],
+    })
+    for (let moves = 0; moves <= 10; moves++)
+      expect(solves(id, counted(moves)), `${String(moves)} moves`).toBe(false)
+    expect(solves(id, reference(id))).toBe(true)
   })
 })

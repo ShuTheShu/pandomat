@@ -395,7 +395,7 @@
     },
     {
       "levelId": "L04-bluete-ablegen",
-      "revision": 1,
+      "revision": 2,
       "automaton": {
         "startStateId": "S0",
         "states": [
@@ -420,7 +420,7 @@
     },
     {
       "levelId": "L05-bonsai-schieben",
-      "revision": 1,
+      "revision": 2,
       "automaton": {
         "startStateId": "S0",
         "states": [
@@ -445,7 +445,7 @@
     },
     {
       "levelId": "L15-drei-schritte",
-      "revision": 1,
+      "revision": 2,
       "automaton": {
         "startStateId": "S0",
         "states": [
@@ -472,7 +472,7 @@
     },
     {
       "levelId": "L16-kehrtwende",
-      "revision": 1,
+      "revision": 2,
       "automaton": {
         "startStateId": "S0",
         "states": [
@@ -3262,7 +3262,7 @@
     },
     {
       "levelId": "L47-anleitung-zwei-schritte",
-      "revision": 1,
+      "revision": 2,
       "automaton": {
         "startStateId": "s1",
         "states": [

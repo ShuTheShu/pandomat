@@ -319,10 +319,10 @@
       "format": "panda-garden-level",
       "schemaVersion": 1,
       "id": "L04-bluete-ablegen",
-      "revision": 1,
+      "revision": 2,
       "metadata": {
         "title": "Blüte ablegen",
-        "description": "Du stehst auf einem leeren Feld, in jeder Testwelt mit einer anderen Blickrichtung. Lege genau auf deinem Startfeld eine Blüte ab und halte an. Blüten hast du immer dabei – du musst vorher keine aufheben.",
+        "description": "Du stehst auf einem leeren Feld. Lege genau auf deinem Startfeld eine Blüte ab und halte an. Blüten hast du immer dabei – du musst vorher keine aufheben.",
         "difficulty": 1,
         "story": "Ich möchte eine Blüte genau hier, wo ich stehe.",
         "author": "Panda Garden",
@@ -356,39 +356,6 @@
               {
                 "type": "blossomAt",
                 "x": 2,
-                "y": 1
-              }
-            ]
-          },
-          "maxSteps": 80
-        },
-        {
-          "id": "variant-1",
-          "name": "Testwelt 2",
-          "role": "additional",
-          "required": true,
-          "visibility": "visible",
-          "world": {
-            "width": 5,
-            "height": 3,
-            "topology": "torus",
-            "panda": {
-              "x": 3,
-              "y": 1,
-              "direction": "north"
-            },
-            "rocks": [],
-            "bonsais": [],
-            "blossoms": []
-          },
-          "successCriteria": {
-            "all": [
-              {
-                "type": "haltedNormally"
-              },
-              {
-                "type": "blossomAt",
-                "x": 3,
                 "y": 1
               }
             ]
@@ -459,7 +426,7 @@
       "format": "panda-garden-level",
       "schemaVersion": 1,
       "id": "L05-bonsai-schieben",
-      "revision": 1,
+      "revision": 2,
       "metadata": {
         "title": "Bonsai schieben",
         "description": "Direkt vor dir steht ein Bonsai im Kübel. Schiebe ihn genau ein Feld weiter, indem du einmal vorwärts gehst, und halte dann an.",
@@ -501,44 +468,6 @@
               {
                 "type": "bonsaiAt",
                 "x": 2,
-                "y": 1
-              }
-            ]
-          },
-          "maxSteps": 80
-        },
-        {
-          "id": "variant-1",
-          "name": "Testwelt 2",
-          "role": "additional",
-          "required": true,
-          "visibility": "visible",
-          "world": {
-            "width": 5,
-            "height": 3,
-            "topology": "torus",
-            "panda": {
-              "x": 1,
-              "y": 1,
-              "direction": "east"
-            },
-            "rocks": [],
-            "bonsais": [
-              {
-                "x": 2,
-                "y": 1
-              }
-            ],
-            "blossoms": []
-          },
-          "successCriteria": {
-            "all": [
-              {
-                "type": "haltedNormally"
-              },
-              {
-                "type": "bonsaiAt",
-                "x": 3,
                 "y": 1
               }
             ]
@@ -609,7 +538,7 @@
       "format": "panda-garden-level",
       "schemaVersion": 1,
       "id": "L47-anleitung-zwei-schritte",
-      "revision": 1,
+      "revision": 2,
       "metadata": {
         "title": "Anleitung: Zwei Schritte",
         "difficulty": 1,
@@ -647,39 +576,6 @@
                 "type": "pandaAt",
                 "x": 3,
                 "y": 1
-              }
-            ]
-          },
-          "maxSteps": 60
-        },
-        {
-          "id": "w2",
-          "name": "Blick nach unten",
-          "role": "additional",
-          "required": true,
-          "visibility": "visible",
-          "world": {
-            "width": 4,
-            "height": 5,
-            "topology": "torus",
-            "panda": {
-              "x": 1,
-              "y": 0,
-              "direction": "south"
-            },
-            "rocks": [],
-            "bonsais": [],
-            "blossoms": []
-          },
-          "successCriteria": {
-            "all": [
-              {
-                "type": "haltedNormally"
-              },
-              {
-                "type": "pandaAt",
-                "x": 1,
-                "y": 2
               }
             ]
           },
@@ -776,10 +672,10 @@
       "format": "panda-garden-level",
       "schemaVersion": 1,
       "id": "L15-drei-schritte",
-      "revision": 1,
+      "revision": 2,
       "metadata": {
         "title": "Drei Schritte",
-        "description": "Gehe genau drei Felder geradeaus und halte dann an. Die drei Felder vor dir sind frei. Eine Regel kann mehrere Aktionen nacheinander ausführen. In den Testwelten schaust du in verschiedene Richtungen.",
+        "description": "Gehe genau drei Felder geradeaus und halte dann an. Die drei Felder vor dir sind frei. Eine Regel kann mehrere Aktionen nacheinander ausführen.",
         "difficulty": 1,
         "story": "Drei Schritte, dann eine Pause. So mag ich das.",
         "author": "Panda Garden",
@@ -813,39 +709,6 @@
               {
                 "type": "pandaAt",
                 "x": 4,
-                "y": 1
-              }
-            ]
-          },
-          "maxSteps": 20
-        },
-        {
-          "id": "variant-1",
-          "name": "Testwelt 2",
-          "role": "additional",
-          "required": true,
-          "visibility": "visible",
-          "world": {
-            "width": 5,
-            "height": 5,
-            "topology": "torus",
-            "panda": {
-              "x": 2,
-              "y": 4,
-              "direction": "north"
-            },
-            "rocks": [],
-            "bonsais": [],
-            "blossoms": []
-          },
-          "successCriteria": {
-            "all": [
-              {
-                "type": "haltedNormally"
-              },
-              {
-                "type": "pandaAt",
-                "x": 2,
                 "y": 1
               }
             ]
@@ -950,7 +813,7 @@
       "format": "panda-garden-level",
       "schemaVersion": 1,
       "id": "L16-kehrtwende",
-      "revision": 1,
+      "revision": 2,
       "metadata": {
         "title": "Kehrtwende",
         "description": "Direkt vor dir steht ein Felsen. Zwei Felder hinter dir liegt eine Blüte. Drehe dich um, gehe zur Blüte, hebe sie auf und halte an. Alle Aktionen passen nacheinander in eine Regel.",
@@ -986,47 +849,6 @@
               {
                 "x": 1,
                 "y": 1
-              }
-            ]
-          },
-          "successCriteria": {
-            "all": [
-              {
-                "type": "haltedNormally"
-              },
-              {
-                "type": "noBlossomsRemaining"
-              }
-            ]
-          },
-          "maxSteps": 20
-        },
-        {
-          "id": "variant-1",
-          "name": "Testwelt 2",
-          "role": "additional",
-          "required": true,
-          "visibility": "visible",
-          "world": {
-            "width": 5,
-            "height": 5,
-            "topology": "torus",
-            "panda": {
-              "x": 2,
-              "y": 2,
-              "direction": "south"
-            },
-            "rocks": [
-              {
-                "x": 2,
-                "y": 3
-              }
-            ],
-            "bonsais": [],
-            "blossoms": [
-              {
-                "x": 2,
-                "y": 0
               }
             ]
           },
@@ -1168,152 +990,6 @@
           }
         ]
       }
-    },
-    {
-      "format": "panda-garden-level",
-      "schemaVersion": 1,
-      "id": "L54-was-passiert",
-      "revision": 1,
-      "metadata": {
-        "title": "Was passiert?",
-        "description": "Hier ist schon ein Programm. Es hat nur eine Regel mit sechs Aktionen. Lies es, bevor der Panda losläuft. Sag vorher: Wo steht er am Ende, und wohin schaut er? Und wie endet der Lauf, wenn ein Felsen im Weg steht?",
-        "difficulty": 1,
-        "story": "Ich habe einen Plan. Weißt du schon, wo ich lande?",
-        "author": "Panda Garden",
-        "tags": ["vorhersage"]
-      },
-      "testCases": [
-        {
-          "id": "main",
-          "name": "Hauptwelt",
-          "role": "main",
-          "required": true,
-          "visibility": "visible",
-          "world": {
-            "width": 6,
-            "height": 3,
-            "topology": "torus",
-            "panda": {
-              "x": 3,
-              "y": 1,
-              "direction": "east"
-            },
-            "rocks": [
-              {
-                "x": 4,
-                "y": 1
-              }
-            ],
-            "bonsais": [],
-            "blossoms": [
-              {
-                "x": 1,
-                "y": 1
-              }
-            ]
-          },
-          "successCriteria": {
-            "all": [
-              {
-                "type": "haltedNormally"
-              },
-              {
-                "type": "noBlossomsRemaining"
-              }
-            ]
-          },
-          "maxSteps": 20
-        },
-        {
-          "id": "felsen-im-weg",
-          "name": "Felsen im Weg",
-          "role": "additional",
-          "required": true,
-          "visibility": "visible",
-          "world": {
-            "width": 6,
-            "height": 3,
-            "topology": "torus",
-            "panda": {
-              "x": 3,
-              "y": 1,
-              "direction": "east"
-            },
-            "rocks": [
-              {
-                "x": 2,
-                "y": 1
-              },
-              {
-                "x": 4,
-                "y": 1
-              }
-            ],
-            "bonsais": [],
-            "blossoms": [
-              {
-                "x": 1,
-                "y": 1
-              }
-            ]
-          },
-          "successCriteria": {
-            "all": [
-              {
-                "type": "haltedNormally"
-              },
-              {
-                "type": "noBlossomsRemaining"
-              }
-            ]
-          },
-          "maxSteps": 20
-        }
-      ],
-      "task": {
-        "type": "predict",
-        "program": {
-          "startStateId": "S0",
-          "states": [
-            {
-              "id": "S0",
-              "name": "Plan",
-              "selectedSensors": []
-            }
-          ],
-          "transitions": [
-            {
-              "id": "t1",
-              "from": "S0",
-              "to": "STOP",
-              "conditions": {},
-              "actions": ["turnLeft", "turnLeft", "move", "move", "pickBlossom", "turnLeft"]
-            }
-          ]
-        },
-        "questions": [
-          {
-            "id": "q1",
-            "kind": "endCell",
-            "testCaseId": "main"
-          },
-          {
-            "id": "q2",
-            "kind": "endFacing",
-            "testCaseId": "main"
-          },
-          {
-            "id": "q3",
-            "kind": "outcome",
-            "testCaseId": "felsen-im-weg"
-          }
-        ]
-      },
-      "hints": [
-        "Geh die Aktionen der Reihe nach durch. Zeig dabei mit dem Finger auf die Welt.",
-        "Zweimal links drehen ist eine halbe Drehung. Danach schaut der Panda zur Blüte hin.",
-        "Steht ein Felsen im Weg, kann der Panda nicht vorwärts. Das ist ein Fehler, und der Lauf endet."
-      ]
     },
     {
       "format": "panda-garden-level",
@@ -1794,6 +1470,152 @@
           }
         ]
       }
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L54-was-passiert",
+      "revision": 1,
+      "metadata": {
+        "title": "Was passiert?",
+        "description": "Hier ist schon ein Programm. Es hat nur eine Regel mit sechs Aktionen. Lies es, bevor der Panda losläuft. Sag vorher: Wo steht er am Ende, und wohin schaut er? Und wie endet der Lauf, wenn ein Felsen im Weg steht?",
+        "difficulty": 1,
+        "story": "Ich habe einen Plan. Weißt du schon, wo ich lande?",
+        "author": "Panda Garden",
+        "tags": ["vorhersage"]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 6,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 3,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 4,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 1,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              }
+            ]
+          },
+          "maxSteps": 20
+        },
+        {
+          "id": "felsen-im-weg",
+          "name": "Felsen im Weg",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 6,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 3,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 2,
+                "y": 1
+              },
+              {
+                "x": 4,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 1,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              }
+            ]
+          },
+          "maxSteps": 20
+        }
+      ],
+      "task": {
+        "type": "predict",
+        "program": {
+          "startStateId": "S0",
+          "states": [
+            {
+              "id": "S0",
+              "name": "Plan",
+              "selectedSensors": []
+            }
+          ],
+          "transitions": [
+            {
+              "id": "t1",
+              "from": "S0",
+              "to": "STOP",
+              "conditions": {},
+              "actions": ["turnLeft", "turnLeft", "move", "move", "pickBlossom", "turnLeft"]
+            }
+          ]
+        },
+        "questions": [
+          {
+            "id": "q1",
+            "kind": "endCell",
+            "testCaseId": "main"
+          },
+          {
+            "id": "q2",
+            "kind": "endFacing",
+            "testCaseId": "main"
+          },
+          {
+            "id": "q3",
+            "kind": "outcome",
+            "testCaseId": "felsen-im-weg"
+          }
+        ]
+      },
+      "hints": [
+        "Geh die Aktionen der Reihe nach durch. Zeig dabei mit dem Finger auf die Welt.",
+        "Zweimal links drehen ist eine halbe Drehung. Danach schaut der Panda zur Blüte hin.",
+        "Steht ein Felsen im Weg, kann der Panda nicht vorwärts. Das ist ein Fehler, und der Lauf endet."
+      ]
     },
     {
       "format": "panda-garden-level",

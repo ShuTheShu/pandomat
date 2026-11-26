@@ -30,10 +30,9 @@ test('keyboard only: load a level, write the program, run, debug and see the res
   await page.goto('/#/learn')
   await press(page, page.getByRole('button', { name: 'Hinweis ausblenden' }))
 
-  // From the path map: the book station of the introduction, then the level (ADR-046, ADR-048).
-  await press(page, page.getByRole('link', { name: /^Einführung: Ein Programm für viele Welten/ }))
-  await expect(page.getByRole('heading', { level: 1, name: 'Ein Programm für viele Welten' })).toBeVisible()
-  await press(page, page.getByRole('link', { name: 'Ich probiere es gleich selbst' }))
+  // From the path map: the station of the level. Its test worlds and sensor were introduced in the
+  // tutorial before it (tester feedback #14), so it has no introduction of its own and opens at once.
+  await press(page, page.getByRole('link', { name: /^Level \d+: Vor dem Felsen anhalten/ }))
   await expect(page.getByRole('heading', { level: 1, name: 'Vor dem Felsen anhalten' })).toBeVisible()
 
   // Program: sensor "Felsen vorne", rule 1 -> Stopp, rule 2 -> Vorwärts.

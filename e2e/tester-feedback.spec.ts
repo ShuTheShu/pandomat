@@ -57,7 +57,7 @@ test('"Super, geschafft!" leads to the next level', async ({ page }) => {
   await page.locator('.level-stage').getByLabel('Tempo').selectOption('max')
   await page.getByRole('button', { name: '„Hauptwelt“ testen' }).click()
   await expect(page.locator('.result-banner')).toContainText('Bestanden!', { timeout: 20_000 })
-  await page.getByRole('button', { name: /Alle Welten testen/ }).click()
+  // „Blüte ablegen“ has one world (tester feedback #14): passing it completes the level.
   const dialog = page.getByRole('dialog', { name: 'Super, geschafft!' })
   const next = dialog.getByRole('link', { name: 'Weiter mit „Bonsai schieben“' })
   await expect(next).toBeFocused()

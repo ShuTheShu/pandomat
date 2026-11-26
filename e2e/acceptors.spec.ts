@@ -128,14 +128,11 @@ test('a tutorial leads click by click; the next level offers the next step in "H
   await expect(guide.getByText('Schritt 6 von 6')).toBeVisible()
   if (narrow(page)) await guide.getByRole('button', { name: 'Zur Aufgabe' }).click()
   await page.getByRole('button', { name: '„Hauptwelt“ testen' }).click()
-  // One world passed: the guide now asks for all worlds (ADR-043), then celebrates.
-  await expect(guide.locator('.guide-text')).toContainText('Klicke jetzt auf „Alle Welten testen“', {
-    timeout: 15_000,
-  })
-  await page.getByRole('button', { name: /Alle Welten testen/ }).click()
-  await expect(guide.getByText(/Geschafft!/)).toBeVisible()
+  // The tutorial has one world (tester feedback #14): passing it completes the level, and the guide
+  // celebrates; "Alle Welten testen" comes with the test worlds in L48 (e2e/guides.spec.ts).
+  await expect(guide.getByText(/Geschafft!/)).toBeVisible({ timeout: 15_000 })
   await stayAfterCompletion(page)
-  // "Alle Welten testen" scrolled the page; on phones the sticky view tabs would then cover the
+  // The run scrolled the page; on phones the sticky view tabs would then cover the
   // world details, which axe counts as a too small target. Check the page from its top.
   await page.evaluate(() => {
     window.scrollTo(0, 0)

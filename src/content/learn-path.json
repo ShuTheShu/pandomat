@@ -52,16 +52,15 @@
           "levelId": "L16-kehrtwende"
         },
         {
+          "levelId": "L48-anleitung-bis-zum-felsen",
+          "concepts": ["testwelt", "sensor", "sensor-felsen-vorne", "bedingung", "schleife"]
+        },
+        {
+          "levelId": "L01-vor-dem-felsen"
+        },
+        {
           "levelId": "L54-was-passiert",
           "concepts": ["vorhersage"]
-        },
-        {
-          "levelId": "L48-anleitung-bis-zum-felsen",
-          "concepts": ["sensor", "sensor-felsen-vorne", "bedingung", "schleife"]
-        },
-        {
-          "levelId": "L01-vor-dem-felsen",
-          "concepts": ["testwelt"]
         },
         {
           "levelId": "L55-hoert-er-auf",

@@ -155,7 +155,7 @@ test('"Ich komme gar nicht weiter" also writes the step next to the element, on 
 test('the introduction ends with three ways into the level and says that help stays at hand', async ({
   page,
 }) => {
-  await page.goto('/#/learn/L01-vor-dem-felsen/intro')
+  await page.goto('/#/learn/L02-eine-bluete/intro')
   const ways = page.getByRole('contentinfo').or(page.locator('.lesson-actions'))
   await expect(page.getByRole('heading', { name: 'Wie möchtest du anfangen?' })).toBeVisible()
   await expect(ways.getByRole('button', { name: 'Erst zuschauen: Vorführung' })).toBeVisible()
@@ -168,7 +168,7 @@ test('the introduction ends with three ways into the level and says that help st
     'aria-pressed',
     'true',
   )
-  await expect(help.locator('.guide-text')).toContainText('Setze bei Zustand 1 den Haken bei „Felsen vorne“')
+  await expect(help.locator('.guide-text')).toContainText('Setze bei Zustand 1 den Haken bei „Auf Blüte“')
   // A level without a guide offers only to try it alone.
   await page.goto('/#/learn/L03-zwei-blueten/intro')
   await expect(page.getByRole('link', { name: 'Ich probiere es gleich selbst' })).toBeVisible()
@@ -231,11 +231,11 @@ test('"Lernbuch" lists every introduction; an introduction shows its levels and 
     await page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“').selectOption('STOP')
     if ((page.viewportSize()?.width ?? 0) < 1024) await page.goto(`/#/learn/${id}/task`)
     await page.locator('.level-stage').getByLabel('Tempo').selectOption('max')
-    await page.getByRole('button', { name: /Alle Welten testen/ }).waitFor()
     await page.getByRole('button', { name: '„Hauptwelt“ testen' }).click()
     await expect(page.locator('.result-banner')).toContainText('Bestanden!', { timeout: 20_000 })
-    await page.getByRole('button', { name: /Alle Welten testen/ }).click()
+    // One world (tester feedback #14): passing it completes the level, without "Alle Welten testen".
     await expect(page.getByText('Level geschafft!')).toBeVisible()
+    await expect(page.getByRole('button', { name: /Alle Welten testen/ })).toHaveCount(0)
   }
   await page.goto('/#/book')
   await expect(entry).toHaveClass(/is-done/)
@@ -272,7 +272,6 @@ test('after much help, solving the level suggests trying it again alone', async 
   await page.locator('.level-stage').getByLabel('Tempo').selectOption('max')
   await page.getByRole('button', { name: '„Hauptwelt“ testen' }).click()
   await expect(page.locator('.result-banner')).toContainText('Bestanden!', { timeout: 20_000 })
-  await page.getByRole('button', { name: /Alle Welten testen/ }).click()
   const dialog = page.getByRole('dialog', { name: 'Super, geschafft!' })
   await expect(dialog).toContainText('Du hattest viel Hilfe')
   // Optional and below the way on, which keeps the focus (ADR-102).

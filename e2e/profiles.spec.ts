@@ -12,7 +12,7 @@ async function solveFirstProgramLevel(page: Page): Promise<void> {
   if (narrow(page)) await page.goto('/#/learn/L04-bluete-ablegen/task')
   await page.locator('.test-button').click()
   await expect(page.locator('.result-banner')).toContainText('Bestanden!', { timeout: 20_000 })
-  await page.getByRole('button', { name: /Welten testen/ }).click()
+  // One world (tester feedback #14): passing it completes the level.
   await expect(page.getByText('Level geschafft!')).toBeVisible()
 }
 

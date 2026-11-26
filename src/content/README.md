@@ -8,8 +8,8 @@ Most levels ask the learner to build a program from an empty table. The first wa
 
 | Level | Task type | Chapter | Path |
 |---|---|---|---|
-| `L54-was-passiert` „Was passiert?“ | predict: end cell, facing, outcome „Fehler“ (error) | 2 „Erste Programme“, after L16 | main |
-| `L55-hoert-er-auf` „Hört der Panda auf?“ | predict: end cells, outcome „hört nie auf“ (never stops, a proven cycle) | 2, after L01 | main |
+| `L54-was-passiert` „Was passiert?“ | predict: end cell, facing, outcome „Fehler“ (error) | 2 „Erste Programme“, after L01 (moved from after L16 so that no level before L48 shows two worlds) | main |
+| `L55-hoert-er-auf` „Hört der Panda auf?“ | predict: end cells, outcome „hört nie auf“ (never stops, a proven cycle) | 2, after L54 | main |
 | `L56-loch-in-der-reihe` „Das Loch in der Reihe“ | fix (`start.purpose: 'fix'`) | 3 „Blüten sammeln und pflanzen“, after L17 | main |
 | `L57-ergaenze-bonsai` „Ergänze: Bonsai suchen“ | complete, the first state locked | 4 „Bonsai im Kübel“, directly before L08 | main |
 | `L09-spiegelbild` „Spiegelbild“ (revision 2) | continue from L07; only sensors, conditions and actions may change | 5 „Wege finden“ | main |
@@ -32,3 +32,10 @@ Content rules for these levels:
 - **Difficulty** (ADR-074 scale): predict levels rate the given program one lower, because reading is easier than writing (at least 1); complete and continue levels rate the reference one lower, because its structure is given; fix levels and the distinguish level rate the full program. This also moved L09 and L50 from 3 to 2.
 - **Coverage rules of PD-008** count only build levels.
 - **The distinguish answer** is stored next to the reference automata as `{levelId, revision, answer}` (`fixtures/levels/README.md`).
+
+## Content rules from tester feedback (2026-11-26)
+
+Each new concept is needed by the task that introduces it, explained before, and practised after. Checked in `tests/golden/content-feedback.test.ts`.
+
+- **One world until „Testwelt“** (#14): every level before L48 „Anleitung: Bis zum Felsen“ has exactly one test world (L04, L05, L47, L15 and L16 lost their second, direction-only world in revision 2). L48 introduces test worlds and the first sensor together, because the different rock distances are what make the sensor necessary; counting steps passes no sensorless program there. A program level with one world shows no „Alle Welten testen“.
+

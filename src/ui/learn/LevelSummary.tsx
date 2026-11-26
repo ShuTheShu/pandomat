@@ -83,6 +83,8 @@ export function LevelSummary({ level, builtIn, session, program, simulation, onR
   const allPassed = passedRequired === total
   const openItems = build ? levelRequirements(level, automaton, start) : []
   const direct = levelMode(level) === 'direct'
+  // One test world: testing it already tests all, so "Alle Welten testen" would only repeat it.
+  const single = context === undefined && testCases.length === 1
   const steered = useSimulation(simulation, (s) => s.practiceLog)
   const nextId = builtIn ? nextMainLevel(level.id) : undefined
   const next = nextId === undefined ? undefined : findLevel(library, nextId)?.level
@@ -111,7 +113,7 @@ export function LevelSummary({ level, builtIn, session, program, simulation, onR
               ? t('learn.passedCount', { passed: passedRequired, total })
               : t('acceptor.summary.passedCount', { passed: passedRequired, total })}
       </p>
-      {!direct && build && (
+      {!direct && build && !single && (
         <div className="test-all-row">
           <button
             type="button"
