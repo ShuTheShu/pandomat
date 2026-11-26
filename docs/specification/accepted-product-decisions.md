@@ -158,7 +158,7 @@ Die Dateigröße wird **vor** `JSON.parse` geprüft, Tiefe und Anzahlen vor jede
 
 - Drei **Anleitungs-Level** führen Klick für Klick durch ein Programm: zwei Zustände nacheinander, ein Sensor mit Schleife, ein Zustandswechsel. Direkt danach folgt jeweils eine ähnliche Aufgabe zum selbst Lösen.
 - Die ersten Programm-Level bieten **„Was muss ich jetzt tun?“**: Der Knopf zeigt nur den nächsten Schritt.
-- Ein Schritt nennt die Handlung in Worten und markiert das Bedienelement mit Rahmen und „Hier!“. Er gilt als erledigt, sobald das Programm (oder der Lauf) ihn zeigt. Die Anleitung bewertet nichts und beeinflusst `completed` nicht (PD-009).
+- Ein Schritt nennt die Handlung in Worten und markiert das Bedienelement mit Rahmen und „Hier!“ (seit PD-016: mit dem Text des Schritts statt „Hier!“). Er gilt als erledigt, sobald das Programm (oder der Lauf) ihn zeigt. Die Anleitung bewertet nichts und beeinflusst `completed` nicht (PD-009).
 - **Testen und Debuggen** (ADR-043, Rückmeldung vom 26.11.2026): Beim Testschritt folgt die Hilfe dem Lauf: zuschauen, „Fortsetzen“, nach einem Fehlschlag „… debuggen“ und „Einzelschritt“, zuletzt „Alle Welten testen“.
 - **Level neu beginnen** (ADR-043, Wunsch vom 26.11.2026): Jedes Level lässt sich nach Rückfrage zurücksetzen – Programm, Ergebnisse, aufgedeckte Tipps, Hilfe und Fortschritt dieses Levels. Alles andere bleibt.
 
@@ -190,7 +190,8 @@ Die Dateigröße wird **vor** `JSON.parse` geprüft, Tiefe und Anzahlen vor jede
 - **Eigene Seite:** Neue Begriffe und neue Bedienelemente werden vor dem Rätsel auf einer eigenen Seite mit eigenem Layout eingeführt, nicht im Rätsel selbst. Beim ersten Besuch eines neuen Levels erscheint sie zuerst; danach ist sie über die Aufgabe erreichbar.
 - **Auch Bedienung:** Eingeführt werden auch Bedienelemente, etwa „Zustände umbenennen“ und die Graph-Ansicht.
 - **Ausprobieren:** Beispiele auf der Seite lassen sich ausprobieren und verändern das eigene Programm nicht.
-- **Vorführung bleibt:** Die Vorführung (PD-015) bleibt zusätzlich bestehen. Am Element steht, was gerade passiert, nicht nur „Hier!“.
+- **Vorführung bleibt:** Die Vorführung (PD-015) bleibt zusätzlich bestehen.
+- **Schritt am Element:** In Vorführung, Anleitung und „Was muss ich jetzt tun?“ steht am markierten Element, was zu tun ist, nicht nur „Hier!“.
 
 ## Nicht-Ziele für Version 1
 

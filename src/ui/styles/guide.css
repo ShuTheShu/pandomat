@@ -1,4 +1,4 @@
-/* Step-by-step guide (PD-013): the card with the current step and the ring with "Hier!" above the
+/* Step-by-step guide (PD-013): the card with the current step and the ring with the step above the
    element to use. Ring and pointer are decorative; the step text says the same in words. */
 .guide-panel {
   display: flex;
@@ -227,7 +227,7 @@
   transform: none;
 }
 
-/* Demo on wide screens: the step beside the element instead of "Hier!" (ADR-046). */
+/* Wide screens: the step beside the element instead of "Hier!" (ADR-046). */
 .guide-pointer.is-text.is-anchored {
   right: auto;
   width: max-content;

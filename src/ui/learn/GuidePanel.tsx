@@ -1,6 +1,6 @@
 // Step-by-step guide (PD-013, ADR-041, ADR-043). "Anleitung" levels show the current step all the
-// time; the first levels after them show it on "Was muss ich jetzt tun?". A ring and a "Hier!"
-// pointer lie over the element to use; they are drawn above the page and never change the controls.
+// time; the first levels after them show it on "Was muss ich jetzt tun?". A ring and the step itself
+// lie over the element to use; they are drawn above the page and never change the controls.
 // While testing, the guide follows the run (watch, resume, debug step by step, test all worlds). In
 // the first program level it opens by itself once and explains how it works (the introduction).
 import { useEffect, useState } from 'react'
@@ -110,13 +110,13 @@ function findTarget(key: string): HTMLElement | null {
   return document.querySelector<HTMLElement>(`[data-guide="${CSS.escape(key)}"]`)
 }
 
-/** Width of the step text beside the element on wide screens (demo). */
+/** Width of the step text beside the element on wide screens. */
 const ANCHORED_WIDTH = 360
 
 /**
- * Ring and pointer over the element of the current step; follows scrolling and layout changes. With
- * a label the pointer carries the step itself: on phones across the screen, on wide screens (demo,
- * owner feedback) beside the element.
+ * Ring over the element of the current step and the step itself next to it, never only "Hier!"
+ * (owner feedback, ADR-046): on phones across the screen, on wide screens beside the element. Follows
+ * scrolling and layout changes.
  */
 function GuideHighlight({
   targetKey,
@@ -124,7 +124,7 @@ function GuideHighlight({
   anchored = false,
 }: {
   readonly targetKey: string
-  readonly label?: string
+  readonly label: string
   readonly anchored?: boolean
 }) {
   const [box, setBox] = useState<Box | undefined>(undefined)
@@ -157,27 +157,17 @@ function GuideHighlight({
         className="guide-ring"
         style={{ top: box.top - 6, left: box.left - 6, width: box.width + 12, height: box.height + 12 }}
       />
-      {label === undefined ? (
-        <div
-          className="guide-pointer"
-          style={{ top: Math.max(4, box.top - 40), left: Math.max(4, box.left) }}
-        >
-          <Icon name="pointer" />
-          {t('guide.here')}
-        </div>
-      ) : (
-        // The step itself next to the element, above it or (near the top) below it.
-        <div
-          className={`guide-pointer is-text${box.top < 160 ? ' is-below' : ''}${anchored ? ' is-anchored' : ''}`}
-          style={{
-            top: box.top < 160 ? box.top + box.height + 10 : box.top - 10,
-            left: anchored ? Math.max(8, Math.min(box.left, window.innerWidth - ANCHORED_WIDTH - 8)) : 8,
-          }}
-        >
-          <Icon name="pointer" />
-          <span>{label}</span>
-        </div>
-      )}
+      {/* The step next to the element, above it or (near the top) below it. */}
+      <div
+        className={`guide-pointer is-text${box.top < 160 ? ' is-below' : ''}${anchored ? ' is-anchored' : ''}`}
+        style={{
+          top: box.top < 160 ? box.top + box.height + 10 : box.top - 10,
+          left: anchored ? Math.max(8, Math.min(box.left, window.innerWidth - ANCHORED_WIDTH - 8)) : 8,
+        }}
+      >
+        <Icon name="pointer" />
+        <span>{label}</span>
+      </div>
     </div>
   )
 }
@@ -446,8 +436,7 @@ export function GuidePanel(props: Props) {
             <GuideHighlight
               key={`${String(index)}-${hint ?? ''}-${view}`}
               targetKey={targetKey}
-              // The demo says what happens right there, not only "Hier!" (owner feedback).
-              {...(wide && !demo ? {} : { label: text })}
+              label={text}
               anchored={wide}
             />
           )}

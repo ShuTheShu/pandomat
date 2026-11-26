@@ -48,7 +48,7 @@ Später kam dazu: axe in Firefox ganz abschalten.
    - Pfadkarte, „Weiter mit …“ und die Knobel-Abzweige führen beim ersten Besuch eines neuen Levels zur Einführung.
    - Die Aufgabe hat statt „Neu in diesem Level“ den Knopf „Einführung noch einmal ansehen“.
    - „Level neu beginnen“ und „Lernpfad zurücksetzen“ zeigen die Einführung wieder.
-3. **Vorführung:** Der Zeiger trägt den Text des Schritts, auf breiten Bildschirmen neben dem Element.
+3. **Schritt am Element:** Der Zeiger trägt den Text des Schritts, auf breiten Bildschirmen neben dem Element. Das gilt in der Vorführung, in den Anleitungen und bei „Was muss ich jetzt tun?“; „Hier!“ gibt es nicht mehr (Nachtrag nach Rückmeldung zu „Blüte ablegen“, Schritt 2).
 4. **axe in Firefox:** Der gemeinsame Helfer `axeViolations` (`e2e/support.ts`) lässt axe in Firefox aus; Chromium und WebKit prüfen weiter (Entscheidung des Projektinhabers, `docs/testing/accessibility-audit.md`).
 
 **Unterwegs gefunden:**
@@ -62,7 +62,7 @@ Später kam dazu: axe in Firefox ganz abschalten.
 | Befehl | Ergebnis |
 |---|---|
 | `pnpm check` | OK – 623 Tests, Lizenzen OK |
-| `pnpm build` + E2E (alle sechs Projekte, ohne Wiederholungen) | 432 bestanden, 120 übersprungen, 0 fehlgeschlagen |
+| `pnpm build` + E2E (alle sechs Projekte, ohne Wiederholungen) | 438 bestanden, 120 übersprungen, 0 fehlgeschlagen (nach dem Nachtrag „Schritt am Element“) |
 | Sichtprüfung (Desktop 1366 px, Pixel 7) | Einführungen L04, L47, L49, L10, L37; Vorführung mit Schritttext am Zeiger |
 
 **Offen:**

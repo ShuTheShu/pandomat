@@ -110,7 +110,8 @@ test('a tutorial leads click by click; the next level offers "Was muss ich jetzt
   const guide = page.getByRole('region', { name: 'Anleitung: Schritt für Schritt' })
   await expect(guide.getByText('Schritt 1 von 9')).toBeVisible()
   await guide.getByRole('button', { name: 'Weiter' }).click()
-  await expect(guide.getByText(/Klicke auf „Zustand hinzufügen“/)).toBeVisible()
+  // The step stands in the help and, next to the element, beside the ring (ADR-046).
+  await expect(guide.locator('.guide-text')).toContainText('Klicke auf „Zustand hinzufügen“')
   if (narrow(page)) await guide.getByRole('button', { name: 'Zur Tabelle' }).click()
   await expect(page.locator('.guide-ring')).toBeVisible()
   await page.getByRole('button', { name: 'Zustand hinzufügen' }).first().click()
@@ -139,7 +140,7 @@ test('a tutorial leads click by click; the next level offers "Was muss ich jetzt
 
   await openLevel(page, 'L15-drei-schritte')
   await page.getByRole('button', { name: 'Was muss ich jetzt tun?' }).click()
-  await expect(page.getByText('Für drei Schritte brauchst du drei Zustände.', { exact: false })).toBeVisible()
+  await expect(page.locator('.guide-text')).toContainText('Für drei Schritte brauchst du drei Zustände.')
 })
 
 test('the sandbox has acceptors with a word, alphabet and help stage', async ({ page }) => {

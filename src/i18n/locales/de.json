@@ -990,7 +990,6 @@
     "graphStepEdit": "Klicke auf einen Zustand. Rechts wählst du für jedes Zeichen den nächsten Zustand und das Wortende."
   },
   "guide": {
-    "here": "Hier!",
     "newState": "Zustand {n}",
     "whatNow": "Was muss ich jetzt tun?",
     "close": "Hilfe schließen",
@@ -1005,7 +1004,7 @@
     },
     "next": "Weiter",
     "requestHint": "Weißt du nicht weiter? Dann zeige ich dir den nächsten Schritt.",
-    "intro": "So hilft dir „Was muss ich jetzt tun?“: Hier steht immer der nächste Schritt. Der gelbe Rahmen mit „Hier!“ zeigt dir, wo du klicken musst. Hast du den Schritt erledigt, kommt von selbst der nächste – bis zum Testen.",
+    "intro": "So hilft dir „Was muss ich jetzt tun?“: Hier steht immer der nächste Schritt. Der gelbe Rahmen zeigt dir, wo du klicken musst, und daneben steht noch einmal, was du tun sollst. Hast du den Schritt erledigt, kommt von selbst der nächste – bis zum Testen.",
     "introClose": "Mit dem X oben rechts schließt du die Hilfe. Der Knopf „Was muss ich jetzt tun?“ holt sie jederzeit zurück, auch in den nächsten Leveln.",
     "run": {
       "watch": "Der Panda läuft gerade. Schau ihm zu, bis er fertig ist. Mit „Pause“ hältst du ihn an.",

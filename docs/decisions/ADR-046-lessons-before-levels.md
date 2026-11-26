@@ -51,10 +51,11 @@ Bisher standen neue Begriffe eingeklappt unter „Neu in diesem Level“ in der 
 - Die Aufgabe des Levels zeigt statt „Neu in diesem Level“ den Knopf „Einführung noch einmal ansehen“ und, bei Leveln mit Anleitung, „Vorführung ansehen“.
 - „Level neu beginnen“ und „Lernpfad zurücksetzen“ zeigen die Einführung wieder zuerst.
 
-### 4. Vorführung sagt, was passiert
+### 4. Am Element steht der Schritt, nicht „Hier!“
 
-- In der Vorführung trägt der Zeiger am Element den Text des Schritts, auch auf breiten Bildschirmen. Dort steht er neben dem Element, höchstens 360 px breit.
-- Die normale Hilfe zeigt auf breiten Bildschirmen weiter „Hier!“, weil der Text direkt daneben in der Hilfe steht.
+- Der Zeiger am Element trägt den Text des Schritts, in der Vorführung wie in „Was muss ich jetzt tun?“ und den Anleitungen.
+- Auf Telefonen reicht er über die Breite des Bildschirms. Auf breiten Bildschirmen steht er neben dem Element, höchstens 360 px breit.
+- Zuerst galt das nur für die Vorführung. Der Projektinhaber fand dann in „Blüte ablegen“ (Schritt 2 von 4) noch „Hier!“; seitdem gibt es „Hier!“ nicht mehr. Der Text `guide.here` ist entfernt, und die Erklärung der Hilfe (`guide.intro`) beschreibt den Text am Rahmen.
 
 ## Alternativen
 

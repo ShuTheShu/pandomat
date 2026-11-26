@@ -4,7 +4,7 @@
 
 - **Einführung vor neuen Leveln** (PD-016, ADR-046): Bringt ein Level neue Begriffe oder Bedienelemente, erklärt sie vorher eine eigene Seite. Dort stehen Beispiele zum Ausprobieren und kleine Aufgaben „Probier es aus“. Danach geht es mit „Los geht's“ ins Rätsel.
 - **Neu eingeführt:** Zustände anlegen und umbenennen, Rückgängig, die Graph-Ansicht, Testwelten, „egal“ und der Debugger.
-- **Vorführung:** Der Zeiger sagt jetzt, was gerade passiert, statt nur „Hier!“.
+- **Schritt am Element:** In Vorführung, Anleitung und „Was muss ich jetzt tun?“ steht am gelben Rahmen jetzt, was zu tun ist, statt nur „Hier!“.
 
 ## Nach 1.0.0-rc.1 – Rückmeldungen aus einem Test mit einem Kind (26.11.2026)
 

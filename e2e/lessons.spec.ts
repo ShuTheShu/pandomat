@@ -100,3 +100,16 @@ test('from the introduction to the demo, which says what it does instead of "Hie
   await expect(pointer).toContainText('Regel … hinzufügen')
   await expect(pointer).not.toContainText('Hier!')
 })
+
+test('"Was muss ich jetzt tun?" also writes the step next to the element, on every screen', async ({
+  page,
+}) => {
+  // Owner feedback: in "Blüte ablegen", step 2 of 4 still said only "Hier!" on wide screens.
+  await page.goto('/#/learn/L04-bluete-ablegen/table')
+  const help = page.getByRole('button', { name: 'Was muss ich jetzt tun?' })
+  if (await help.isVisible()) await help.click()
+  await page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' }).click()
+  const pointer = page.locator('.guide-pointer')
+  await expect(pointer).toContainText('Wähle bei „Aktion“ den Eintrag „Blüte ablegen“.')
+  await expect(pointer).not.toContainText('Hier!')
+})
