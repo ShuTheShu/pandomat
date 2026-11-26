@@ -26,9 +26,36 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | Introductions on the map, learning book | Done (2026-11-26) for the web version | Log "Introductions on the path map, learning book"; branch `feat/lessons`; PD-018, ADR-048 |
 | Detailed introductions, actions one by one | Done (2026-11-26) for the web version | Log "Detailed introductions"; branch `feat/lessons`; PD-019, ADR-049 |
 | Review fixes, action sequences, English documentation | Done (2026-11-26) for the web version | Log "Review fixes, action sequences and English documentation"; branches `fix/review-findings`, `feat/action-sequences`, `docs/*`; PD-011 (rewritten), PD-032, PD-033, ADR-091–ADR-095 |
+| Tester feedback #1–#27 | Done (2026-11-27) for the web version | Log "Tester feedback #1–#27"; branches `fb/*`; PD-035–PD-038, ADR-102–ADR-106 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-11-27 – Tester feedback #1–#27 (PD-035–PD-038, ADR-102–ADR-106)
+
+**Reason:** The project owner relayed 27 items of tester feedback and asked to fix them ("Bitte fixe diese Probleme … triff sinnvolle Entscheidungen ohne mein Feedback"). Owner answers up front: „Welt“ becomes „Garten“ (#1); all prediction questions on one card, first all answers, then the run (#11); both kinds of repetition become optional and clearly said (#15); unknown whether the iPad was in dark mode, so both causes are fixed (#23).
+
+**Done (five branches, cherry-picked onto `main`, commits `326e349`–`0bb5500`):**
+
+- **Learn flow** (`fb/learn-flow`, PD-035, ADR-102; #2, #3, #4, #5, #8, #13, #15, #16, #21): page-kind chips („Einführung“, „Aufgabe · Level n“, „Knobel-Aufgabe“) and a key on the path map; control pictures no longer look like buttons; every new page starts at the top (`pageKey`); the task stands above the garden everywhere; every introduction offers „Ich probiere es gleich selbst“, the guide can be hidden and shown again and stands beside the control from 600 px; the demo says that the learner builds the program afterwards and ends below the garden; the completion dialog shows the main path first, the bonus branch as optional and harder, and „Nochmal allein versuchen“ as optional.
+- **Program editor and debugger** (`fb/editor-sim`, ADR-103; #6, #7, #17, #18, #23, #27): root cause of #7 – the add choice was an empty `select` reset after each change, so the touched element turned grey and choosing the same action again fired no change; now „+ weitere Aktion“ opens action buttons (`appendAction`). The next state is aligned with the last action. App and graph stay light (`color-scheme: light`, React Flow variables). `INCOMPLETE_COVERAGE` names one missing case. A change of program, garden or bed discards the run (`discardRun`, no more stale runs; PD-006 amended). The actions of a step are animated one after another.
+- **Predictions and directions** (`fb/predict-directions`, PD-036, ADR-104; #9–#12): one question card, one „Prüfen“ for all, the run only afterwards; end cells by tapping the garden (keyboard: „Feld im Garten wählen“, arrow keys, Enter); screen directions „nach oben/rechts/unten/links“ instead of compass points.
+- **Content** (`fb/content`, PD-037, ADR-105; #14, #19, #20, #22, #24, #25, #26): level field `allowedSensors` (`SENSOR_NOT_AVAILABLE`); one garden per level until test gardens are introduced in L48; L19 harder with a U-turn; L20 without „Auf Blüte“; L03 „Die Blüte am Felsen“ as a fix level with „egal“; L49 and L57 really need their second state; L08 checks the pick-up. 11 levels have a new revision.
+- **„Garten“** (`fb/garden`, PD-038, ADR-106; #1): „Welt“ → „Garten“ in UI, content, glossary and test-garden names; test-garden names no longer belong to `levelSemantics`, so the rename bumps no revision.
+- Integration: the learn-flow and retry-alone e2e tests follow the reworked L03 and wait for the saved retry (`c502e73`).
+
+**Checks actually run (on `main` after all merges):**
+
+| Command | Result |
+|---|---|
+| `pnpm check` | OK – 1007 tests; `validate_bundle.py` OK (106 ADRs, 66 diagnostic codes, 76 task cases, 63 seed levels, 250 reference checks) |
+| E2E, all six projects (Chromium desktop/phone/tablets, Firefox, WebKit) | 588 passed, 120 skipped (project guards), 0 failed |
+| Screenshots after the merge (L55 phone, L04 iPad WebKit in dark mode, L03 desktop, L10 introduction) | checked by eye |
+
+**Open:**
+
+- Each branch reported minor points: the self-loop curve of the graph can cross its own label; the paw trail of a multi-action step is drawn at the start of the step; the open action palette closes when a tablet rotates; the turn icons of the direct-control buttons in L12 look small on phones; panda sprite SVG titles and `assets-manifest.json` still say „Osten“/„Welt“ (never shown); own levels made earlier keep their „Hauptwelt“ names (no migration, by design).
+- From before: see the previous entry (L61 help-stage card, L50 guide, „Denk nach“ sections, screen-reader pass, trial with children, license, hosting, Android).
 
 ### 2026-11-26 – Further task types (PD-034, ADR-096–ADR-101)
 
