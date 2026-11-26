@@ -46,6 +46,22 @@ pnpm exec playwright install chromium firefox webkit
 | `pnpm exec playwright test e2e/visual.spec.ts --update-snapshots` | Pixel-Baselines neu erzeugen – nur nach Sichtprüfung der Änderung |
 | `python tools/update_asset_manifest.py` | Hashes/Abmessungen der Produktionsgrafiken im `assets-manifest.json` nachführen |
 
+### Auf einem Tablet oder Telefon im lokalen Netz ausprobieren
+
+```sh
+pnpm build
+pnpm preview --host 192.168.x.y   # eigene IP-Adresse; oder --host für alle Netzwerkschnittstellen
+```
+
+Auf dem Gerät dann `http://192.168.x.y:4173` öffnen.
+
+- **Kein sicherer Kontext:** Über `http` mit einer IP-Adresse ist die Seite kein „sicherer Kontext“ (das sind nur `https` und `localhost`). Deshalb gilt:
+  - Der Service Worker registriert sich nicht. Offline-Betrieb und „Neue Version verfügbar“ lassen sich so nicht prüfen.
+  - `crypto.randomUUID` fehlt. Ids entstehen deshalb über `platform/ids.ts` (`randomId`), das auf `crypto.getRandomValues` ausweicht. Neuer Code darf `crypto.randomUUID` und `crypto.subtle` nicht direkt in der App verwenden.
+- **Eigene Daten:** IndexedDB und Einstellungen gehören zur Adresse (Origin). Auf dem Tablet beginnt man also mit einem leeren Lernpfad.
+- **Firewall:** Ist das Netzwerkprofil in Windows „Öffentlich“ und die Firewall dort aktiv, muss Node.js eingehende Verbindungen annehmen dürfen.
+- **Port belegt:** `pnpm preview` nutzt fest Port 4173 (`strictPort`). Läuft dort noch eine alte Vorschau, bricht der Befehl mit „Port 4173 is already in use“ ab. Dann die alte Vorschau beenden oder `--port 4174` angeben.
+
 Die E2E-Tests bauen die App mit `PANDA_RENDER_LAB=1`, damit die Testseite `render-lab.html` enthalten ist. Für eine Auslieferung immer `pnpm build` (ohne diese Variable) verwenden.
 
 Vor einem Merge zusätzlich `pnpm build` und `pnpm test:e2e` (siehe Coding Guidelines §10).

@@ -19,9 +19,36 @@ Meilensteine gemäß [`roadmap.md`](roadmap.md) (M0–M7). Der Coding-Agent aktu
 | Profile und Neustart | Fertig (26.11.2026) für die Web-Version | Protokoll „Profile, Lernpfad zurücksetzen, Akzeptor-Karten“; Branch `feat/profiles`; PD-014, ADR-042 |
 | Hilfe beim Testen, Level neu beginnen | Fertig (26.11.2026) für die Web-Version | Protokoll „Hilfe beim Testen und Debuggen, Level neu beginnen“; Branch `feat/guide-testing`, Commit `bc34007`; ADR-043 |
 | Programmhilfe einmalig, unten, mit X | Fertig (26.11.2026) für die Web-Version | Protokoll „Programmhilfe nur beim ersten Mal offen“; Branch `feat/program-help-close`; ADR-044 |
+| Tablet im lokalen Netz | Behoben (26.11.2026) | Protokoll „App über http im lokalen Netz“; Branch `fix/insecure-context-lan` |
 | M8 Android | Verschoben (Entscheidung des Projektinhabers, 25.11.2026) | – |
 
 ## Protokoll
+
+### 26.11.2026 – App über http im lokalen Netz (Tablet)
+
+**Anlass:** Der Projektinhaber wollte die App mit `pnpm preview --host 192.168.178.67` auf einem Tablet ausprobieren. Das funktionierte nicht.
+
+**Ursache:**
+
+- Der Server lief und antwortete im Netz. Die Windows-Firewall war für das aktive Profil „Öffentlich“ ausgeschaltet.
+- Die Seite ist über `http://192.168.…` aber kein sicherer Kontext. `crypto.randomUUID` fehlt dort, und die App brach beim Start mit `crypto.randomUUID is not a function` ab: Die Seite blieb weiß. Nachgestellt in Chromium über die LAN-Adresse.
+
+**Behoben:**
+
+- `platform/ids.ts` (`randomId`) nutzt `crypto.randomUUID`, wo vorhanden, sonst eine UUID v4 aus `crypto.getRandomValues`.
+- Alle fünf Stellen (Projekte, eigene Level, Import, Pakete, Profile) verwenden `randomId`.
+- `crypto.subtle` wird nur in `persistence/hash.ts` benutzt, und das nur von Tests.
+- Hinweise zum Ausprobieren im lokalen Netz stehen in `environment.md`.
+
+**Tatsächlich ausgeführte Prüfungen:**
+
+| Befehl | Ergebnis |
+|---|---|
+| `pnpm check` | OK – 575 Tests (neu: `src/state/ids.test.ts`), Lizenzen OK |
+| Chromium über `http://192.168.178.67:4173` (`isSecureContext` = false) | Start, Regel bauen, Test „Bestanden!“, Profil anlegen, Speichern über Neuladen: ohne Fehler |
+| `pnpm build` + E2E (alle sechs Projekte) | 376 bestanden, 116 übersprungen, 0 fehlgeschlagen |
+
+**Umgebung:** Ein `vite preview` aus einer eigenen Probe lief weiter, nachdem `timeout` nur `pnpm` beendet hatte, und belegte Port 4173. Dieser eine Prozess (PID geprüft) wurde beendet. Vermutlich war das auch die Ursache der früher als „fremd“ notierten Belegung.
 
 ### 26.11.2026 – Programmhilfe nur beim ersten Mal offen, unter dem Programm, mit X (ADR-044)
 
