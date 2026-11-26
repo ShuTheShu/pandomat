@@ -25,7 +25,7 @@ const condition = (page: Page, sensor: string, rule: number, state: string) =>
 const target = (page: Page, rule: number, state: string) =>
   page.getByLabel(`Folgezustand für Regel ${String(rule)} in „${state}“`)
 const addAction = (page: Page, rule: number, state: string) =>
-  page.getByLabel(`Aktion zu Regel ${String(rule)} in „${state}“ hinzufügen`)
+  page.getByLabel(`Aktion von Regel ${String(rule)} in „${state}“`)
 
 async function testWorld(page: Page, world: string): Promise<string> {
   await view(page, 'Aufgabe')

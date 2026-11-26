@@ -13,7 +13,7 @@ Diese Datei gilt für alle Aufgaben im Repository. Die Sprache der Anwendung und
 ## Architektur und Semantik
 
 - `core` und `simulation` sind unabhängig von React, PixiJS, Capacitor und React Flow; Modulgrenzen gemäß ADR-019.
-- Ein simulierter Schritt ist deterministisch und atomar. Sensoren werden **vor** einer geordneten Aktionsfolge gelesen.
+- Ein simulierter Schritt ist deterministisch und atomar. Sensoren werden **vor** der Aktion gelesen; eine Regel hat höchstens **eine** Aktion (PD-011).
 - Die Welt ist toroidal; Bonsai schiebbar, Felsen starr; Blüten können unter Panda/Bonsai liegen.
 - Kein Inventar. `placeBlossom` verbraucht keine Ressourcen.
 - Sensoren werden **pro Zustand** ausgewählt, nicht global; bis zu fünf aktive Sensoren.

@@ -40,3 +40,4 @@ Alle ADRs sind **Accepted** als geplante Produkt-/Architekturentscheidungen. Sie
 | 034 | Lernablauf, Zustandsdiagramm und Panda nach den Rückmeldungen zu M5 |
 | 035 | Lernpfad, Inhalte und Spielgefühl (M6.5) |
 | 036 | Release-QA der Web-Version: CI, Hosting-Anforderungen und Versionsnummer |
+| 037 | Eine Aktion pro Regel und eindeutige Aufgaben |

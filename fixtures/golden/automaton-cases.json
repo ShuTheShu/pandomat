@@ -1529,9 +1529,42 @@
       }
     },
     {
+      "id": "VAL-MULTIPLE-ACTIONS",
+      "category": "validation",
+      "description": "Eine Transition mit zwei Aktionen ist ein Fehler (PD-011); Dateien dürfen bis zu 20 enthalten",
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "S0",
+            "selectedSensors": []
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {},
+            "actions": [
+              "move",
+              "turnLeft"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "errors": [
+          "MULTIPLE_ACTIONS"
+        ],
+        "warnings": []
+      }
+    },
+    {
       "id": "RUN-HALT-WITH-ACTIONS",
       "category": "run",
-      "description": "Aktionen der Transition nach STOP werden ausgeführt; zählt als ein Schritt",
+      "description": "Die Aktion der Transition nach STOP wird ausgeführt; zählt als ein Schritt",
       "world": {
         "width": 4,
         "height": 3,
@@ -1561,8 +1594,7 @@
             "to": "STOP",
             "conditions": {},
             "actions": [
-              "placeBlossom",
-              "move"
+              "placeBlossom"
             ]
           }
         ]
@@ -1577,7 +1609,7 @@
           "height": 3,
           "topology": "torus",
           "panda": {
-            "x": 2,
+            "x": 1,
             "y": 1,
             "direction": "east"
           },
@@ -1867,7 +1899,7 @@
     {
       "id": "RUN-ACTION-ERROR-ROLLBACK",
       "category": "run",
-      "description": "dritte Aktion schlägt fehl: ganzer Schritt verworfen",
+      "description": "dritter Schritt schlägt fehl: nur dieser Schritt wird verworfen, die ersten beiden bleiben",
       "world": {
         "width": 5,
         "height": 3,
@@ -1893,6 +1925,11 @@
             "id": "S1",
             "name": "S1",
             "selectedSensors": []
+          },
+          {
+            "id": "S2",
+            "name": "S2",
+            "selectedSensors": []
           }
         ],
         "transitions": [
@@ -1902,34 +1939,43 @@
             "to": "S1",
             "conditions": {},
             "actions": [
-              "move",
-              "move",
-              "pickBlossom"
+              "move"
             ]
           },
           {
             "id": "t2",
             "from": "S1",
+            "to": "S2",
+            "conditions": {},
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t3",
+            "from": "S2",
             "to": "STOP",
             "conditions": {},
-            "actions": []
+            "actions": [
+              "pickBlossom"
+            ]
           }
         ]
       },
       "maxSteps": 10,
       "expected": {
         "status": "error",
-        "steps": 0,
-        "stateId": "S0",
+        "steps": 2,
+        "stateId": "S2",
         "errorCode": "NO_BLOSSOM_HERE",
-        "errorStep": 1,
-        "errorActionIndex": 2,
+        "errorStep": 3,
+        "errorActionIndex": 0,
         "world": {
           "width": 5,
           "height": 3,
           "topology": "torus",
           "panda": {
-            "x": 0,
+            "x": 2,
             "y": 1,
             "direction": "east"
           },
@@ -1940,9 +1986,9 @@
       }
     },
     {
-      "id": "RUN-NO-RESENSE",
+      "id": "RUN-SENSE-EACH-STEP",
       "category": "run",
-      "description": "Sensoren werden nicht zwischen Aktionen neu gelesen",
+      "description": "Sensoren werden vor jedem Schritt neu gelesen und sehen die Wirkung des vorigen Schritts",
       "world": {
         "width": 5,
         "height": 3,
@@ -1952,12 +1998,7 @@
           "y": 1,
           "direction": "east"
         },
-        "rocks": [
-          {
-            "x": 2,
-            "y": 1
-          }
-        ],
+        "rocks": [],
         "bonsais": [],
         "blossoms": []
       },
@@ -1968,7 +2009,7 @@
             "id": "S0",
             "name": "S0",
             "selectedSensors": [
-              "rockFront"
+              "onBlossom"
             ]
           }
         ],
@@ -1976,13 +2017,12 @@
           {
             "id": "t1",
             "from": "S0",
-            "to": "STOP",
+            "to": "S0",
             "conditions": {
-              "rockFront": false
+              "onBlossom": false
             },
             "actions": [
-              "move",
-              "move"
+              "placeBlossom"
             ]
           },
           {
@@ -1990,20 +2030,19 @@
             "from": "S0",
             "to": "STOP",
             "conditions": {
-              "rockFront": true
+              "onBlossom": true
             },
-            "actions": []
+            "actions": [
+              "pickBlossom"
+            ]
           }
         ]
       },
       "maxSteps": 10,
       "expected": {
-        "status": "error",
-        "steps": 0,
-        "stateId": "S0",
-        "errorCode": "BLOCKED_BY_ROCK",
-        "errorStep": 1,
-        "errorActionIndex": 1,
+        "status": "haltedNormally",
+        "steps": 2,
+        "stateId": "STOP",
         "world": {
           "width": 5,
           "height": 3,
@@ -2013,12 +2052,7 @@
             "y": 1,
             "direction": "east"
           },
-          "rocks": [
-            {
-              "x": 2,
-              "y": 1
-            }
-          ],
+          "rocks": [],
           "bonsais": [],
           "blossoms": []
         }
@@ -2130,6 +2164,11 @@
             "selectedSensors": [
               "rockFront"
             ]
+          },
+          {
+            "id": "S2",
+            "name": "Umdrehen",
+            "selectedSensors": []
           }
         ],
         "transitions": [
@@ -2147,12 +2186,11 @@
           {
             "id": "t2",
             "from": "S0",
-            "to": "S1",
+            "to": "S2",
             "conditions": {
               "rockFront": true
             },
             "actions": [
-              "turnLeft",
               "turnLeft"
             ]
           },
@@ -2175,13 +2213,22 @@
               "rockFront": true
             },
             "actions": []
+          },
+          {
+            "id": "t5",
+            "from": "S2",
+            "to": "S1",
+            "conditions": {},
+            "actions": [
+              "turnLeft"
+            ]
           }
         ]
       },
       "maxSteps": 20,
       "expected": {
         "status": "haltedNormally",
-        "steps": 5,
+        "steps": 6,
         "stateId": "STOP",
         "world": {
           "width": 4,

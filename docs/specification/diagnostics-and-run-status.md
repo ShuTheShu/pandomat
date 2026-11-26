@@ -48,6 +48,7 @@ Die Validierung läuft in **zwei Phasen**. Phase 2 läuft nur, wenn Phase 1 kein
 | Code | Schwere | Bedeutung |
 |---|---|---|
 | `OVERLAPPING_TRANSITIONS` | Fehler | Zwei Transitionen desselben Zustands sind gleichzeitig anwendbar (Definition: `game-semantics.md` §5). Eine Diagnose je Paar, `transitionIds` lexikografisch sortiert. |
+| `MULTIPLE_ACTIONS` | Fehler | Eine Transition hat mehr als eine Aktion (`count`, `max`; PD-011). Dateien dürfen bis zu 20 Aktionen je Transition enthalten (Format-Grenze, Phase 1); ausführbar ist nur höchstens eine. Der Editor bietet „In Einzelschritte aufteilen“ an (`splitActions`). |
 | `INCOMPLETE_COVERAGE` | Warnung | Mindestens eine der `2^k` Sensorbelegungen eines Zustands hat keine Transition (`stateId`, `missingCount`) |
 | `UNREACHABLE_STATE` | Warnung | Zustand ist vom Startzustand über Transitionen nicht erreichbar |
 | `STOP_UNREACHABLE` | Warnung | Vom Startzustand aus führt keine Transition nach `STOP`; das Programm kann nie normal enden |

@@ -191,40 +191,60 @@ export function setCondition(
   return ok(mapTransition(a, id, (x) => ({ ...x, conditions: { ...x.conditions, [sensor]: value } })))
 }
 
-export function setActions(a: Automaton, id: string, actions: readonly ActionId[]): AutomatonEdit {
+/** Sets the one action of a rule (PD-011); `undefined` means "no action". */
+export function setAction(a: Automaton, id: string, action: ActionId | undefined): AutomatonEdit {
   if (!hasTransition(a, id)) return unknownTransition(id)
-  if (actions.length > LIMITS.actionsPerTransitionMax) {
-    return limit('actionsPerTransitionMax', LIMITS.actionsPerTransitionMax, { kind: 'transition', id })
+  return ok(mapTransition(a, id, (t) => ({ ...t, actions: action === undefined ? [] : [action] })))
+}
+
+/** Ids and names for the helper states and rules `splitActions` creates (supplied by the caller). */
+export interface SplitIds {
+  readonly stateIds: readonly string[]
+  readonly stateNames: readonly string[]
+  readonly transitionIds: readonly string[]
+}
+
+/** Number of helper states (and rules) `splitActions` needs for a rule. */
+export function splitCount(a: Automaton, id: string): number {
+  const t = a.transitions.find((x) => x.id === id)
+  return t === undefined ? 0 : Math.max(0, t.actions.length - 1)
+}
+
+/**
+ * Splits a rule with several actions (older files, PD-011) into a chain of single-action steps: the
+ * rule keeps its conditions and its first action and leads to a new helper state; each helper state
+ * has no sensors and one unconditional rule with the next action; the last one leads to the original
+ * target. The panda does the same, but each action is now a step of its own.
+ */
+export function splitActions(a: Automaton, id: string, ids: SplitIds): AutomatonEdit {
+  const t = a.transitions.find((x) => x.id === id)
+  if (t === undefined) return unknownTransition(id)
+  const count = splitCount(a, id)
+  if (count === 0) return ok(a)
+  if (ids.stateIds.length < count || ids.stateNames.length < count || ids.transitionIds.length < count) {
+    throw new Error(`splitActions: ${String(count)} ids needed`)
   }
-  return ok(mapTransition(a, id, (t) => ({ ...t, actions: [...actions] })))
-}
-
-function currentActions(a: Automaton, id: string): readonly ActionId[] | undefined {
-  return a.transitions.find((t) => t.id === id)?.actions
-}
-
-export function appendAction(a: Automaton, id: string, action: ActionId): AutomatonEdit {
-  const actions = currentActions(a, id)
-  return actions === undefined ? unknownTransition(id) : setActions(a, id, [...actions, action])
-}
-
-export function removeAction(a: Automaton, id: string, index: number): AutomatonEdit {
-  const actions = currentActions(a, id)
-  if (actions === undefined) return unknownTransition(id)
-  return setActions(
-    a,
-    id,
-    actions.filter((_, i) => i !== index),
-  )
-}
-
-/** Moves the action at `from` to position `to` (both clamped to the list). */
-export function moveAction(a: Automaton, id: string, from: number, to: number): AutomatonEdit {
-  const actions = currentActions(a, id)
-  if (actions === undefined) return unknownTransition(id)
-  const moved = actions[from]
-  if (moved === undefined) return ok(a)
-  const rest = actions.filter((_, i) => i !== from)
-  const target = Math.max(0, Math.min(rest.length, to))
-  return setActions(a, id, [...rest.slice(0, target), moved, ...rest.slice(target)])
+  if (a.states.length + count > LIMITS.statesMax) {
+    return limit('statesMax', LIMITS.statesMax, { kind: 'automaton' })
+  }
+  const stateIds = ids.stateIds.slice(0, count)
+  const helpers: AutomatonState[] = stateIds.map((sid, i) => ({
+    id: sid,
+    name: ids.stateNames[i] ?? sid,
+    selectedSensors: [],
+  }))
+  const chain: Transition[] = stateIds.map((sid, i) => ({
+    id: ids.transitionIds[i] ?? sid,
+    from: sid,
+    to: stateIds[i + 1] ?? t.to,
+    conditions: {},
+    actions: t.actions.slice(i + 1, i + 2),
+  }))
+  const first: Transition = { ...t, to: stateIds[0] ?? t.to, actions: t.actions.slice(0, 1) }
+  const index = a.transitions.indexOf(t)
+  return ok({
+    ...a,
+    states: [...a.states, ...helpers],
+    transitions: [...a.transitions.slice(0, index), first, ...a.transitions.slice(index + 1), ...chain],
+  })
 }

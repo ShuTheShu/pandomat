@@ -4,7 +4,7 @@ import { t } from '../../i18n'
 import type { ProgramEditorStoreApi } from '../../state/hooks'
 import type { Selection } from '../../state/program-editor'
 import { Icon } from '../icons'
-import { ActionListEditor, ConditionSelect, SensorPicker, StateNameInput, TargetSelect } from './controls'
+import { ActionSelect, ConditionSelect, SensorPicker, StateNameInput, TargetSelect } from './controls'
 import { ruleNumber, sensorLabel, stateName } from './labels'
 
 interface Props {
@@ -109,7 +109,7 @@ export function SelectionDetails({ store, automaton, selection }: Props) {
       </div>
       <div className="field">
         <span>{t('program.columnActions')}</span>
-        <ActionListEditor store={store} automaton={automaton} transitionId={rule.id} />
+        <ActionSelect store={store} automaton={automaton} transitionId={rule.id} />
       </div>
       <label className="field">
         <span>{t('program.columnTarget')}</span>

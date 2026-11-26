@@ -18,7 +18,7 @@ Unter **Lernen** führt ein Gartenweg durch 32 Level in 7 Kapiteln.
 | Kapitel | Inhalt |
 |---|---|
 | 1 Den Panda kennenlernen | Steuern mit Knöpfen, ganz ohne Programm (Schwierigkeit 0) |
-| 2 Erste Programme | eine Regel, Aktionsfolgen, der erste Sensor |
+| 2 Erste Programme | eine Regel, Zustandsketten (eine Aktion pro Regel), der erste Sensor |
 | 3 Blüten sammeln und pflanzen | mehrere Sensoren, „egal“ in Bedingungen |
 | 4 Bonsai im Kübel | Schieben, versteckte Blüten, zwei Zustände |
 | 5 Wege finden | Umwege, Lücken, Hin und her, Runden über den Rand |

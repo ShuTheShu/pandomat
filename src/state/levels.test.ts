@@ -38,7 +38,7 @@ function writeWalker(session: ReturnType<typeof createLevelSession>) {
   p().toggleSensor('s1', 'rockFront')
   p().addTransition('s1', 'STOP')
   p().addTransition('s1', 's1')
-  p().appendAction('t2', 'move')
+  p().setAction('t2', 'move')
 }
 
 describe('progress (PD-004)', () => {
@@ -151,7 +151,7 @@ describe('level session', () => {
     s().testAll()
     expect(s().results?.check.results.map((r) => r.outcome)).toEqual(['pass', 'pass'])
     expect(statusOf(progress.getState(), 'L01-vor-dem-felsen', 1)).toBe('completed')
-    session.program.getState().appendAction('t1', 'turnLeft')
+    session.program.getState().setAction('t1', 'turnLeft')
     expect(statusOf(progress.getState(), 'L01-vor-dem-felsen', 1)).toBe('completed')
   })
 
@@ -425,12 +425,10 @@ describe('reference solutions of direct-control levels (ADR-035)', () => {
     const result = checkLevel(level, actionSequenceAutomaton(steps))
     expect(result.ok && result.check.completed).toBe(true)
     const long = actionSequenceAutomaton(Array.from({ length: 45 }, () => 'turnLeft' as const))
-    expect(long.states).toHaveLength(3)
-    expect(long.transitions.map((t) => [t.actions.length, t.to])).toEqual([
-      [20, 'S2'],
-      [20, 'S3'],
-      [5, 'STOP'],
-    ])
+    // One state per action (PD-011): each rule does exactly one action.
+    expect(long.states).toHaveLength(45)
+    expect(long.transitions.every((t) => t.actions.length === 1)).toBe(true)
+    expect(long.transitions.map((t) => t.to).slice(-2)).toEqual(['S45', 'STOP'])
     expect(actionSequenceAutomaton([]).transitions[0]?.actions).toEqual([])
   })
 })

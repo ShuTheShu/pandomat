@@ -26,7 +26,7 @@ function walkerSandbox() {
   p().toggleSensor('s1', 'rockFront')
   p().addTransition('s1', 'STOP') // first uncovered: rockFront = true
   p().addTransition('s1', 's1') // rockFront = false
-  p().appendAction('t2', 'move')
+  p().setAction('t2', 'move')
   return createSandbox(world, program)
 }
 
@@ -50,13 +50,12 @@ describe('program editor store', () => {
     const store = createProgramEditorStore()
     const s = () => store.getState()
     s().addTransition('s1', 'STOP')
-    s().appendAction('t1', 'move')
-    s().appendAction('t1', 'turnLeft')
-    s().moveAction('t1', 1, 0)
+    s().setAction('t1', 'move')
+    s().setAction('t1', 'turnLeft')
     s().setTarget('t1', 's1')
     s().renameState('s1', 'Laufen')
-    expect(currentAutomaton(s()).transitions[0]).toMatchObject({ to: 's1', actions: ['turnLeft', 'move'] })
-    s().removeAction('t1', 0)
+    expect(currentAutomaton(s()).transitions[0]).toMatchObject({ to: 's1', actions: ['turnLeft'] })
+    s().setAction('t1', undefined)
     s().removeState('s1')
     expect(s().rejection?.code).toBe('CANNOT_REMOVE_LAST_STATE')
     s().dismissRejection()
@@ -71,6 +70,44 @@ describe('program editor store', () => {
     s().redo()
     expect(currentProgram(s()).layout.s1).toEqual({ x: 30, y: 40 })
     expect(programUndoAvailable(s())).toBe(true)
+  })
+
+  it('splits a rule with several actions from an older file into single steps, undoably (PD-011)', () => {
+    const store = createProgramEditorStore()
+    const s = () => store.getState()
+    s().addTransition('s1', 'STOP')
+    // An older file: three actions in one rule. It loads, but cannot run.
+    const legacy = currentAutomaton(s())
+    store.setState({
+      history: {
+        ...s().history,
+        present: {
+          ...currentProgram(s()),
+          automaton: {
+            ...legacy,
+            transitions: legacy.transitions.map((t) => ({ ...t, actions: ['move', 'turnLeft', 'move'] })),
+          },
+        },
+      },
+    })
+    expect(programReport(s()).errors.map((e) => e.code)).toEqual(['MULTIPLE_ACTIONS'])
+    s().splitActions('t1')
+    const split = currentAutomaton(s())
+    expect(programReport(s()).errors).toEqual([])
+    expect(split.states.map((st) => st.name)).toEqual([
+      'Zustand 1',
+      'Zustand 1 · Schritt 2',
+      'Zustand 1 · Schritt 3',
+    ])
+    expect(split.transitions.map((t) => [t.from, t.actions, t.to])).toEqual([
+      ['s1', ['move'], 's2'],
+      ['s2', ['turnLeft'], 's3'],
+      ['s3', ['move'], 'STOP'],
+    ])
+    // The helper states get positions between source and target.
+    expect(currentProgram(s()).layout.s2).toBeDefined()
+    s().undo()
+    expect(currentAutomaton(s()).transitions[0]?.actions).toHaveLength(3)
   })
 
   it('reports validation once per automaton and gives default positions to new nodes', () => {
@@ -177,7 +214,7 @@ describe('simulation controller', () => {
     sim().stepForward()
     sb.program.getState().moveNode('s1', { x: 5, y: 5 })
     expect(sim().run?.stale).toBe(false)
-    sb.program.getState().appendAction('t2', 'turnLeft')
+    sb.program.getState().setAction('t2', 'turnLeft')
     expect(sim().run?.stale).toBe(true)
     sim().reset()
     sim().stepForward()

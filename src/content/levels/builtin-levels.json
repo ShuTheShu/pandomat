@@ -66,7 +66,7 @@
       "revision": 1,
       "metadata": {
         "title": "Blüten pflanzen",
-        "description": "Hinter dir und zwei Felder vor dir steht je ein Felsen. Dazwischen liegen drei leere Felder, auf dem ersten stehst du. Lege auf jedes dieser drei Felder eine Blüte. Blüten hast du immer genug. Drücke danach „Fertig“.",
+        "description": "Hinter dir steht ein Felsen. Vor dir liegen zwei freie Felder, dahinter steht wieder ein Felsen. Lege auf dein Startfeld und auf die beiden freien Felder je eine Blüte. Blüten hast du immer genug. Drücke danach „Fertig“.",
         "difficulty": 0,
         "story": "Zwischen den beiden Felsen ist es so leer. Lass uns Blüten pflanzen!",
         "author": "Panda Garden",
@@ -504,7 +504,7 @@
       "revision": 1,
       "metadata": {
         "title": "Drei Schritte",
-        "description": "Gehe genau drei Felder geradeaus und halte dann an. Die drei Felder vor dir sind frei. Eine Regel darf mehrere Aktionen nacheinander ausführen. In den Testwelten schaust du in verschiedene Richtungen.",
+        "description": "Gehe genau drei Felder geradeaus und halte dann an. Die drei Felder vor dir sind frei. Jede Regel führt höchstens eine Aktion aus. Für drei Schritte brauchst du deshalb drei Zustände, die nacheinander drankommen. In den Testwelten schaust du in verschiedene Richtungen.",
         "difficulty": 1,
         "story": "Drei Schritte, dann eine Pause. So mag ich das.",
         "author": "Panda Garden",
@@ -580,7 +580,8 @@
       ],
       "hints": [
         "Du brauchst keinen Sensor.",
-        "Lege eine Regel an und füge dreimal die Aktion „Vorwärts“ hinzu. Der Folgezustand ist „Stopp“."
+        "Lege drei Zustände an. Jeder hat eine Regel mit „Vorwärts“ und führt in den nächsten Zustand.",
+        "Die Regel des dritten Zustands führt nach „Stopp“."
       ]
     },
     {
@@ -590,7 +591,7 @@
       "revision": 1,
       "metadata": {
         "title": "Kehrtwende",
-        "description": "Direkt vor dir steht ein Felsen. Zwei Felder hinter dir liegt eine Blüte. Drehe dich um, gehe zur Blüte, hebe sie auf und halte an. Eine Regel mit mehreren Aktionen schafft das in einem einzigen Schritt.",
+        "description": "Direkt vor dir steht ein Felsen. Zwei Felder hinter dir liegt eine Blüte. Drehe dich um, gehe zur Blüte, hebe sie auf und halte an. Jede Aktion braucht eine eigene Regel, und jede Regel führt in den nächsten Zustand.",
         "difficulty": 1,
         "story": "Huch, ich bin an der Blüte vorbeigelaufen!",
         "author": "Panda Garden",
@@ -682,7 +683,8 @@
       ],
       "hints": [
         "Zweimal „Links drehen“ ist eine halbe Drehung.",
-        "Die Regel: Links drehen, Links drehen, Vorwärts, Vorwärts, Blüte aufheben. Der Folgezustand ist „Stopp“."
+        "Du brauchst fünf Zustände: Links drehen, Links drehen, Vorwärts, Vorwärts, Blüte aufheben.",
+        "Die Regel des letzten Zustands hebt die Blüte auf und führt nach „Stopp“."
       ]
     },
     {
@@ -881,7 +883,7 @@
       "revision": 1,
       "metadata": {
         "title": "Eine Blüte vor dem Felsen",
-        "description": "In gerader Linie vor dir steht ein Felsen. Gehe bis direkt vor den Felsen und lege dort eine Blüte ab.",
+        "description": "In gerader Linie vor dir steht ein Felsen. Gehe bis direkt vor den Felsen. Lege dort, auf dem Feld direkt vor dem Felsen, eine Blüte ab und halte an.",
         "difficulty": 1,
         "story": "An den grauen Felsen fehlt etwas Farbe.",
         "author": "Panda Garden",
@@ -1102,18 +1104,19 @@
         }
       ],
       "hints": [
-        "Eine Regel darf zwei Aktionen haben: erst ablegen, dann vorwärts.",
-        "Kein Felsen vorne: Blüte ablegen und Vorwärts. Felsen vorne: Blüte ablegen und Stopp."
+        "Ablegen und weitergehen sind zwei Aktionen. Dafür brauchst du zwei Zustände.",
+        "Zustand „Ablegen“ prüft „Felsen vorne“. Kein Felsen: Blüte ablegen, weiter mit „Gehen“. Felsen vorne: Blüte ablegen und Stopp.",
+        "Zustand „Gehen“ braucht keinen Sensor: Vorwärts und zurück zu „Ablegen“."
       ]
     },
     {
       "format": "panda-garden-level",
       "schemaVersion": 1,
       "id": "L03-zwei-blueten",
-      "revision": 1,
+      "revision": 2,
       "metadata": {
         "title": "Mehrere Blüten",
-        "description": "In gerader Linie vor dir liegen zwei Blüten, dahinter steht ein Felsen. Sammle unterwegs alle Blüten ein und halte vor dem Felsen an. Die Abstände sind in jeder Testwelt anders.",
+        "description": "In gerader Linie vor dir liegen zwei Blüten, dahinter steht ein Felsen. Sammle unterwegs alle Blüten ein und halte direkt vor dem Felsen an. Die Abstände sind in jeder Testwelt anders.",
         "difficulty": 2,
         "story": "Zwei Blüten auf einmal? Ich nehme beide!",
         "author": "Panda Garden",
@@ -1160,6 +1163,11 @@
               },
               {
                 "type": "noBlossomsRemaining"
+              },
+              {
+                "type": "pandaAt",
+                "x": 4,
+                "y": 1
               }
             ]
           },
@@ -1205,6 +1213,11 @@
               },
               {
                 "type": "noBlossomsRemaining"
+              },
+              {
+                "type": "pandaAt",
+                "x": 4,
+                "y": 1
               }
             ]
           },
@@ -1616,7 +1629,8 @@
       ],
       "hints": [
         "Der Sensor „Bonsai vorne“ meldet, wenn der Bonsai direkt vor dir steht.",
-        "Bonsai vorne: Vorwärts (das schiebt ihn), Blüte aufheben, Stopp. Sonst: Vorwärts."
+        "Bonsai vorne: Vorwärts (das schiebt ihn) und weiter in einen zweiten Zustand. Sonst: Vorwärts.",
+        "Der zweite Zustand hebt die Blüte auf und führt nach „Stopp“."
       ]
     },
     {
@@ -1626,7 +1640,7 @@
       "revision": 1,
       "metadata": {
         "title": "Blüte zum Bonsai bringen",
-        "description": "In gerader Linie vor dir liegt eine Blüte. In derselben Richtung steht weiter hinten ein Bonsai. Hebe die Blüte auf und gehe weiter, bis der Bonsai direkt vor dir steht. Lege die Blüte dort ab und bleib stehen. Achtung: Der Garten hat keinen Rand. In einer Testwelt geht der Weg zum Bonsai über die Kante hinaus und auf der anderen Seite weiter.",
+        "description": "In gerader Linie vor dir liegt eine Blüte. In derselben Richtung steht weiter hinten ein Bonsai. Hebe die Blüte auf und gehe weiter, bis der Bonsai direkt vor dir steht. Lege die Blüte dort ab, wo du stehst, und bleib stehen. Achtung: Der Garten hat keinen Rand. In einer Testwelt geht der Weg zum Bonsai über die Kante hinaus und auf der anderen Seite weiter.",
         "difficulty": 3,
         "story": "Ich bringe dem Bonsai eine Blüte als Geschenk.",
         "author": "Panda Garden",
@@ -1834,9 +1848,9 @@
         }
       ],
       "hints": [
-        "Eine Regel darf viele Aktionen haben – auch einen ganzen Umweg.",
-        "Der Umweg links herum: Links drehen, Vorwärts, Rechts drehen, Vorwärts, Vorwärts, Rechts drehen, Vorwärts, Links drehen.",
-        "Prüfe zuerst „Auf Blüte“. Ist der Felsen dabei egal, wähle für ihn „egal“."
+        "Ein Umweg besteht aus vielen Aktionen. Jede Aktion bekommt einen eigenen Zustand.",
+        "Der Umweg links herum: Links drehen, Vorwärts, Rechts drehen, Vorwärts, Vorwärts, Rechts drehen, Vorwärts, Links drehen. Danach geht es zurück in den ersten Zustand.",
+        "Prüfe im ersten Zustand zuerst „Auf Blüte“. Ist der Felsen dabei egal, wähle für ihn „egal“."
       ]
     },
     {
@@ -1950,7 +1964,7 @@
       ],
       "hints": [
         "Probiere dein Programm aus „Um den Felsen herum“. Funktioniert es auch hier?",
-        "Nach dem Umweg bleibst du im selben Zustand. So findest du auch den nächsten Felsen."
+        "Nach dem Umweg kehrst du in den ersten Zustand zurück. So findest du auch den nächsten Felsen."
       ]
     },
     {
@@ -2087,7 +2101,7 @@
       "hints": [
         "Du brauchst zwei Zustände: einen für das Gehen an der Reihe entlang und einen nach der Lücke.",
         "Der Garten hat keine Mauer: Wer oben hinausgeht, kommt unten wieder herein.",
-        "Zustand „Entlang“: Felsen links bedeutet Vorwärts. Kein Felsen links bedeutet: links drehen, vorwärts und weiter im Zustand „Hindurch“."
+        "Zustand „Entlang“: Felsen links bedeutet Vorwärts. Kein Felsen links bedeutet: links drehen und weiter im Zustand „Hindurch“. Dort gehst du vorwärts, bis ein Felsen vor dir steht."
       ]
     },
     {
@@ -2231,10 +2245,10 @@
       "format": "panda-garden-level",
       "schemaVersion": 1,
       "id": "L23-hin-und-her",
-      "revision": 1,
+      "revision": 2,
       "metadata": {
         "title": "Hin und her",
-        "description": "Du stehst in einem Gang zwischen zwei Felsen und schaust zu einem davon. Gehe bis zum Felsen vor dir. Drehe dich dort um und gehe zurück bis zum anderen Felsen. Halte dort an. Mit nur einem Zustand würdest du ewig hin und her laufen.",
+        "description": "Du stehst in einem Gang. Oben und unten ist er von Felsen begrenzt, links und rechts steht je ein Felsen. Du schaust zu einem der beiden Felsen. Gehe bis zum Felsen vor dir. Drehe dich dort um und gehe zurück bis zum anderen Felsen. Halte dort an. Mit nur einem Zustand würdest du ewig hin und her laufen.",
         "difficulty": 3,
         "story": "Ich laufe gern hin und her. Aber nur einmal!",
         "author": "Panda Garden",
@@ -2259,11 +2273,75 @@
             "rocks": [
               {
                 "x": 0,
+                "y": 0
+              },
+              {
+                "x": 1,
+                "y": 0
+              },
+              {
+                "x": 2,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 0
+              },
+              {
+                "x": 4,
+                "y": 0
+              },
+              {
+                "x": 5,
+                "y": 0
+              },
+              {
+                "x": 6,
+                "y": 0
+              },
+              {
+                "x": 7,
+                "y": 0
+              },
+              {
+                "x": 0,
                 "y": 1
               },
               {
                 "x": 6,
                 "y": 1
+              },
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 1,
+                "y": 2
+              },
+              {
+                "x": 2,
+                "y": 2
+              },
+              {
+                "x": 3,
+                "y": 2
+              },
+              {
+                "x": 4,
+                "y": 2
+              },
+              {
+                "x": 5,
+                "y": 2
+              },
+              {
+                "x": 6,
+                "y": 2
+              },
+              {
+                "x": 7,
+                "y": 2
               }
             ],
             "bonsais": [],
@@ -2304,12 +2382,84 @@
             },
             "rocks": [
               {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 1,
+                "y": 0
+              },
+              {
+                "x": 2,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 0
+              },
+              {
+                "x": 4,
+                "y": 0
+              },
+              {
+                "x": 5,
+                "y": 0
+              },
+              {
+                "x": 6,
+                "y": 0
+              },
+              {
+                "x": 7,
+                "y": 0
+              },
+              {
+                "x": 8,
+                "y": 0
+              },
+              {
                 "x": 1,
                 "y": 1
               },
               {
                 "x": 8,
                 "y": 1
+              },
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 1,
+                "y": 2
+              },
+              {
+                "x": 2,
+                "y": 2
+              },
+              {
+                "x": 3,
+                "y": 2
+              },
+              {
+                "x": 4,
+                "y": 2
+              },
+              {
+                "x": 5,
+                "y": 2
+              },
+              {
+                "x": 6,
+                "y": 2
+              },
+              {
+                "x": 7,
+                "y": 2
+              },
+              {
+                "x": 8,
+                "y": 2
               }
             ],
             "bonsais": [],
@@ -2335,18 +2485,19 @@
         }
       ],
       "hints": [
-        "Du brauchst zwei Zustände: einen für „hin“ und einen für „zurück“.",
-        "Am ersten Felsen drehst du dich zweimal und wechselst in den Zustand „zurück“. Am zweiten Felsen hältst du an."
+        "Du brauchst drei Zustände: „hin“, „umdrehen“ und „zurück“.",
+        "Jede Regel macht nur eine Aktion. Am ersten Felsen drehst du dich einmal und wechselst nach „umdrehen“. Dort drehst du dich ein zweites Mal und wechselst nach „zurück“.",
+        "Im Zustand „zurück“ hältst du am zweiten Felsen an."
       ]
     },
     {
       "format": "panda-garden-level",
       "schemaVersion": 1,
       "id": "L24-einmal-rundherum",
-      "revision": 1,
+      "revision": 2,
       "metadata": {
         "title": "Einmal rundherum",
-        "description": "In deiner Reihe liegen keine Felsen und keine Blüten. Weil der Garten keine Mauer hat, kommst du nach einer Runde wieder an deinem Startfeld an. Lauf einmal rundherum und halte auf dem Startfeld an. Am Ende soll keine Blüte im Garten liegen. Die Testwelten sind verschieden breit.",
+        "description": "Du stehst in einem Gang zwischen zwei Felsenreihen. Irgendwo im Gang liegt eine Blüte. Der Garten hat keine Mauer: Wer rechts hinausgeht, kommt links wieder herein. So führt der Gang einmal rundherum. Lauf einmal rundherum, sammle die Blüte ein und halte wieder auf deinem Startfeld an. Am Ende soll keine Blüte im Garten liegen. Die Testwelten sind verschieden breit.",
         "difficulty": 3,
         "story": "Ich will einmal um den ganzen Garten laufen. Aber wo habe ich angefangen?",
         "author": "Panda Garden",
@@ -2368,9 +2519,63 @@
               "y": 1,
               "direction": "east"
             },
-            "rocks": [],
+            "rocks": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 1,
+                "y": 0
+              },
+              {
+                "x": 2,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 0
+              },
+              {
+                "x": 4,
+                "y": 0
+              },
+              {
+                "x": 5,
+                "y": 0
+              },
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 1,
+                "y": 2
+              },
+              {
+                "x": 2,
+                "y": 2
+              },
+              {
+                "x": 3,
+                "y": 2
+              },
+              {
+                "x": 4,
+                "y": 2
+              },
+              {
+                "x": 5,
+                "y": 2
+              }
+            ],
             "bonsais": [],
-            "blossoms": []
+            "blossoms": [
+              {
+                "x": 4,
+                "y": 1
+              }
+            ]
           },
           "successCriteria": {
             "all": [
@@ -2404,9 +2609,87 @@
               "y": 1,
               "direction": "east"
             },
-            "rocks": [],
+            "rocks": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 1,
+                "y": 0
+              },
+              {
+                "x": 2,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 0
+              },
+              {
+                "x": 4,
+                "y": 0
+              },
+              {
+                "x": 5,
+                "y": 0
+              },
+              {
+                "x": 6,
+                "y": 0
+              },
+              {
+                "x": 7,
+                "y": 0
+              },
+              {
+                "x": 8,
+                "y": 0
+              },
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 1,
+                "y": 2
+              },
+              {
+                "x": 2,
+                "y": 2
+              },
+              {
+                "x": 3,
+                "y": 2
+              },
+              {
+                "x": 4,
+                "y": 2
+              },
+              {
+                "x": 5,
+                "y": 2
+              },
+              {
+                "x": 6,
+                "y": 2
+              },
+              {
+                "x": 7,
+                "y": 2
+              },
+              {
+                "x": 8,
+                "y": 2
+              }
+            ],
             "bonsais": [],
-            "blossoms": []
+            "blossoms": [
+              {
+                "x": 8,
+                "y": 1
+              }
+            ]
           },
           "successCriteria": {
             "all": [
@@ -2424,12 +2707,86 @@
             ]
           },
           "maxSteps": 40
+        },
+        {
+          "id": "variant-2",
+          "name": "Testwelt 3",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 4,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 1,
+                "y": 0
+              },
+              {
+                "x": 2,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 0
+              },
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 1,
+                "y": 2
+              },
+              {
+                "x": 2,
+                "y": 2
+              },
+              {
+                "x": 3,
+                "y": 2
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 2,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "type": "noBlossomsRemaining"
+              }
+            ]
+          },
+          "maxSteps": 40
         }
       ],
       "hints": [
-        "Woran erkennst du dein Startfeld wieder? Lege dort eine Blüte als Merkzeichen ab.",
-        "Zustand 1 legt die Blüte ab und geht los. Zustand 2 geht weiter, bis du wieder auf der Blüte stehst.",
-        "Hebe das Merkzeichen am Ende wieder auf."
+        "Woran erkennst du dein Startfeld wieder? Lege dort zuerst eine Blüte als Merkzeichen ab.",
+        "Dann liegen zwei Blüten im Gang. Ein Zustand sucht die Blüte im Gang, ein anderer danach dein Merkzeichen.",
+        "Vier Zustände: „Merkzeichen ablegen“, „losgehen“, „Blüte suchen“ und „heimgehen“."
       ]
     },
     {
@@ -2914,7 +3271,7 @@
       "hints": [
         "Wie findest du dein Startfeld wieder? Ein Merkzeichen hilft.",
         "Lege am Start eine Blüte ab. Auf dem Rückweg hältst du auf ihr an und hebst sie wieder auf.",
-        "Drei Zustände: „Merkzeichen ablegen“, „hin“ und „zurück“."
+        "Vier Zustände: „Merkzeichen ablegen“, „hin“, „umdrehen“ und „zurück“."
       ]
     },
     {
@@ -3609,7 +3966,7 @@
       ],
       "hints": [
         "Stell dir vor, deine rechte Pfote berührt immer die Felsenwand.",
-        "Ist rechts frei: rechts drehen und vorwärts. Ist rechts ein Felsen und vorne frei: vorwärts. Sonst: links drehen.",
+        "Ist rechts frei: rechts drehen und in den Zustand „Schritt“ wechseln. Er geht nur vorwärts und wechselt zurück. Ist rechts ein Felsen und vorne frei: vorwärts. Sonst: links drehen.",
         "Prüfe zuerst „Auf Blüte“. Dann bist du am Ziel."
       ]
     },
@@ -4760,7 +5117,7 @@
       "hints": [
         "Gehe Reihe für Reihe: nach rechts, eine Reihe tiefer, nach links, wieder tiefer und so weiter.",
         "Am Ende einer Reihe brauchst du einen Zustand, der prüft: Geht es noch eine Reihe tiefer?",
-        "Vier Zustände: „nach rechts“, „rechts wenden“, „nach links“ und „links wenden“."
+        "Eine Wende besteht aus mehreren Aktionen: drehen, vorwärts, drehen. Jede davon bekommt einen eigenen Zustand. Prüfe vor dem Vorwärtsgehen, ob unten ein Felsen ist."
       ]
     },
     {

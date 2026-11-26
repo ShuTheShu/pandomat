@@ -83,15 +83,15 @@ export function automatonStructureErrors(a: Automaton): Diagnostic[] {
     }
   }
   for (const t of a.transitions) {
-    if (t.actions.length > LIMITS.actionsPerTransitionMax) {
+    if (t.actions.length > LIMITS.actionsPerTransitionFileMax) {
       errors.push(
         error(
           'LIMIT_EXCEEDED',
           { kind: 'transition', id: t.id },
           {
-            limit: 'actionsPerTransitionMax',
+            limit: 'actionsPerTransitionFileMax',
             actual: t.actions.length,
-            max: LIMITS.actionsPerTransitionMax,
+            max: LIMITS.actionsPerTransitionFileMax,
           },
         ),
       )
@@ -181,6 +181,18 @@ function semanticDiagnostics(a: Automaton): ValidationReport {
     if (missing > 0) {
       warnings.push(
         warning('INCOMPLETE_COVERAGE', { kind: 'state', id: state.id }, { missingCount: missing }),
+      )
+    }
+  }
+  // One action per rule (PD-011). Older files may hold more; they load, but cannot run until split.
+  for (const t of a.transitions) {
+    if (t.actions.length > LIMITS.actionsPerTransitionMax) {
+      errors.push(
+        error(
+          'MULTIPLE_ACTIONS',
+          { kind: 'transition', id: t.id },
+          { count: t.actions.length, max: LIMITS.actionsPerTransitionMax },
+        ),
       )
     }
   }

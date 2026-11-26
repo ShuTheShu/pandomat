@@ -41,7 +41,7 @@ Ein Bonsai gilt für `rockFront` **nicht** als Felsen. Die Belegung einer Blüte
 
 ## 5. Automaten
 
-Ein Mealy-Automat besitzt eindeutige Zustand-IDs, genau einen Startzustand, genau einen eingebauten terminalen Stop-Zustand mit der reservierten ID `STOP` (PD-006), für jeden normalen Zustand eine **Teilmenge** der fünf Sensoren und Transitionen mit Bedingungsvektor, geordneter Aktionsfolge und Folgezustand. Sensorbedingungen sind für die **ausgewählten** Sensoren `true|false|any`; jede Transition nennt jeden ausgewählten Sensor ihres Quellzustands genau einmal.
+Ein Mealy-Automat besitzt eindeutige Zustand-IDs, genau einen Startzustand, genau einen eingebauten terminalen Stop-Zustand mit der reservierten ID `STOP` (PD-006), für jeden normalen Zustand eine **Teilmenge** der fünf Sensoren und Transitionen mit Bedingungsvektor, **höchstens einer** Aktion (PD-011; das Format speichert sie als Liste) und Folgezustand. Sensorbedingungen sind für die **ausgewählten** Sensoren `true|false|any`; jede Transition nennt jeden ausgewählten Sensor ihres Quellzustands genau einmal.
 
 Nicht ausgewählte Sensoren dürfen auf Transitionen nicht entscheidungswirksam sein. Die gewählten Sensoren sind **pro Zustand** konfigurierbar. 0 ausgewählte Sensoren → maximal eine widerspruchsfreie bedingungslose Regel, 5 → maximal 32 vollständig spezifische Kombinationen. Regeln mit `any` können mehrere Kombinationen repräsentieren, dürfen aber nicht mit anderen anwendbaren Regeln überlappen.
 
@@ -54,7 +54,7 @@ Unerreichbare Zustände sind eine **Warnung**, keine automatische Umstrukturieru
 1. Prüfe, ob Status `running` bzw. ein Schritt explizit angefordert wurde und aktueller Zustand normal ist.
 2. Lese alle ausgewählten Sensoren einmal aus dem Welt-Snapshot.
 3. Ermittle genau eine passende Transition. Keine → Laufzeitfehler `NO_MATCHING_TRANSITION`. Mehr als eine ist bereits vor dem Start ein Validierungsfehler `OVERLAPPING_TRANSITIONS` (PD-006); ein solches Programm wird nicht gestartet. `AMBIGUOUS_TRANSITION` existiert nur als defensiver Code der Engine-API für unvalidierte Eingaben.
-4. Erzeuge **eine Arbeitskopie** der Welt. Wende geordnete Aktionsliste nacheinander auf der Arbeitskopie an. Aktionen können den Weltzustand ändern; Sensoren werden **innerhalb desselben Übergangs nicht erneut** gemessen.
+4. Erzeuge **eine Arbeitskopie** der Welt. Wende die Aktion der Transition (höchstens eine, PD-011; die Engine-API akzeptiert für unvalidierte Eingaben eine geordnete Liste) auf der Arbeitskopie an. Aktionen können den Weltzustand ändern; Sensoren werden **innerhalb desselben Übergangs nicht erneut** gemessen.
 5. Schlägt eine Aktion fehl, verwirf die Arbeitskopie **vollständig**; aktueller Zustand/Welt bleiben wie vor dem Schritt, Laufstatus `error`, Fehler bezieht sich auf Aktion/Transition und Schrittindex.
 6. Gelingt alles, setze Folgezustand; erfasse vollständigen Snapshot (inkl. Schrittzähler, relevante Engine-Statusdaten). Eine Transition zählt als **ein** logischer Schritt, auch mit mehreren Aktionen.
 7. Wird Stop erreicht, Status `haltedNormally` und keine weitere Aktion; wenn unter Schrittlimit, kann der Levelchecker Erfolgskriterien prüfen.

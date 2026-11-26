@@ -25,7 +25,7 @@ async function buildWalker(page: Page): Promise<void> {
   await addRule.click()
   await page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“').selectOption('STOP')
   await addRule.click()
-  await page.getByLabel('Aktion zu Regel 2 in „Zustand 1“ hinzufügen').selectOption('move')
+  await page.getByLabel('Aktion von Regel 2 in „Zustand 1“').selectOption('move')
   await expect(page.getByLabel('Felsen vorne für Regel 1 in „Zustand 1“')).toHaveValue('true')
   await expect(page.getByLabel('Felsen vorne für Regel 2 in „Zustand 1“')).toHaveValue('false')
 }
@@ -119,7 +119,7 @@ test('graph and table edit the same automaton in both directions (ADR-009)', asy
   await page.locator('.edge-label', { hasText: 'Regel 2' }).click()
   const details = page.getByRole('region', { name: 'Regel bearbeiten' })
   await details.getByLabel('Folgezustand für Regel 2 in „Zustand 1“').selectOption({ label: 'Zustand 2' })
-  await details.getByLabel('Aktion zu Regel 2 in „Zustand 1“ hinzufügen').selectOption('turnLeft')
+  await details.getByLabel('Aktion von Regel 2 in „Zustand 1“').selectOption('turnLeft')
   await goTo(page, 'Tabelle')
   await expect(page.getByLabel('Folgezustand für Regel 2 in „Zustand 1“')).toHaveValue('s2')
   await expect(page.locator('tr[data-rule-id="t2"]')).toContainText('Links drehen')

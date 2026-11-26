@@ -87,7 +87,7 @@ Die Grenzen gelten für Editor, Import und Engine-API gleichermaßen; Überschre
 | Dekorationselemente je Welt | ≤ 400 |
 | Normale Zustände je Automat | 1–50 |
 | Transitionen je Zustand | ≤ 32 |
-| Aktionen je Transition | 0–20 |
+| Aktionen je Transition | 0–1 ausführbar (PD-011); Dateiformat bis 20 |
 | Zustandsname | 1–40 Zeichen; doppelte Namen sind eine Warnung |
 | Testwelten je Level | 1–10 |
 | Level je Paket | 1–100 |
@@ -128,6 +128,15 @@ Die Dateigröße wird **vor** `JSON.parse` geprüft, Tiefe und Anzahlen vor jede
 - **Browser:** jeweils aktuelle und vorherige Hauptversion von Chrome, Edge, Firefox und Safari (macOS/iPadOS) zum Releasezeitpunkt; Playwright-Projekte Chromium, Firefox und WebKit.
 - **Android:** `minSdk` entspricht der Vorgabe der gewählten Capacitor-Version und wird nicht abgesenkt. Emulatortests mindestens auf dem neuesten stabilen API-Level sowie, falls als Systemimage verfügbar, auf `minSdk`; je ein Telefon- (≈ 360 × 800 dp) und Tablet-Profil (≈ 800 × 1280 dp).
 - **E2E-Viewports:** 360 × 800 (Telefon), 768 × 1024 (Tablet hoch), 1024 × 768 (Tablet quer), 1440 × 900 (Desktop).
+
+## PD-011 – Höchstens eine Aktion pro Regel
+
+*Entschieden am 26.11.2026 vom Projektinhaber („an jeder Kante nur genau eine Aktion“); Umsetzung in ADR-037.*
+
+- Eine Transition hat **höchstens eine Aktion**; „keine Aktion“ ist erlaubt. Mehrere Aktionen nacheinander werden als Kette von Zuständen programmiert.
+- Das Dateiformat bleibt (`actions` als Liste, bis 20 Einträge, Schemaversion unverändert), damit ältere Dateien importierbar bleiben. Mehr als eine Aktion ist der Validierungsfehler `MULTIPLE_ACTIONS`; das Programm startet nicht.
+- Der Editor bietet für solche Regeln „In Einzelschritte aufteilen“ an (Hilfszustände ohne Sensoren, rückgängig zu machen). Eine stille Umstrukturierung beim Import findet nicht statt.
+- PD-005 gilt unverändert: Ein Schritt ist eine ausgeführte Transition, auch ohne Aktion.
 
 ## Nicht-Ziele für Version 1
 

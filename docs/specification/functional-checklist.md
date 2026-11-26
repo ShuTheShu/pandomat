@@ -5,7 +5,7 @@
 - [ ] Einzige Core-Engine mit definierter Welt-Semantik und Torus-Rändern
 - [ ] Genau fünf Sensoren und fünf Aktionen, richtiges Bonsai-Schieben
 - [ ] 0–5 aktivierte Sensoren pro normalem Zustand und `any`-Validierung
-- [ ] Mealy-Automat: Start-, normaler und Stop-Zustand, atomare Aktionsfolgen
+- [ ] Mealy-Automat: Start-, normaler und Stop-Zustand, atomare Schritte mit höchstens einer Aktion je Regel (PD-011)
 - [ ] Headless Runner mit Status und Schrittlimit
 - [ ] Spielfeld-Grafik inkl. Panda in 4 Richtungen, Blüten mit konstanter Größe
 - [ ] Welteditor inkl. Objektpalette, Pan/Zoom, Undo/Redo und Validierung

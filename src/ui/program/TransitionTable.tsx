@@ -3,7 +3,7 @@ import type { Automaton, AutomatonState } from '../../core/types'
 import { t } from '../../i18n'
 import type { ProgramEditorStoreApi } from '../../state/hooks'
 import { Icon } from '../icons'
-import { ActionListEditor, ConditionSelect, SensorPicker, StateNameInput, TargetSelect } from './controls'
+import { ActionSelect, ConditionSelect, SensorPicker, StateNameInput, TargetSelect } from './controls'
 import { describeDiagnostic, diagnosticsFor, overlappingRules, ruleNumber, sensorLabel } from './labels'
 import type { Diagnostic } from '../../core/diagnostics'
 
@@ -107,7 +107,7 @@ function StateSection({ store, automaton, diagnostics, active, state }: Props & 
                     </td>
                   ))}
                   <td>
-                    <ActionListEditor store={store} automaton={automaton} transitionId={rule.id} />
+                    <ActionSelect store={store} automaton={automaton} transitionId={rule.id} />
                   </td>
                   <td>
                     <TargetSelect store={store} automaton={automaton} transitionId={rule.id} />

@@ -4,19 +4,18 @@ import { validateAutomaton } from './automaton'
 import {
   addState,
   addTransition,
-  appendAction,
   createAutomaton,
-  moveAction,
   nextId,
-  removeAction,
   removeState,
   removeTransition,
   renameState,
-  setActions,
+  setAction,
   setCondition,
   setSelectedSensors,
   setStartState,
   setTransitionTarget,
+  splitActions,
+  splitCount,
   suggestedConditions,
   toggleSensor,
   type AutomatonEdit,
@@ -114,41 +113,76 @@ describe('sensor selection (PD-006)', () => {
   })
 })
 
-describe('transitions and action lists', () => {
-  it('edits target, actions and order', () => {
+describe('transitions and their one action (PD-011)', () => {
+  it('edits target and the single action', () => {
     let a = take(addTransition(base, 't1', 's1', 's1'))
+    expect(a.transitions[0]?.actions).toEqual([])
     a = take(setTransitionTarget(a, 't1', 'STOP'))
-    a = take(appendAction(a, 't1', 'move'))
-    a = take(appendAction(a, 't1', 'turnLeft'))
-    a = take(appendAction(a, 't1', 'pickBlossom'))
-    a = take(moveAction(a, 't1', 2, 0))
-    expect(a.transitions[0]).toMatchObject({ to: 'STOP', actions: ['pickBlossom', 'move', 'turnLeft'] })
-    a = take(moveAction(a, 't1', 0, 99))
-    expect(a.transitions[0]?.actions).toEqual(['move', 'turnLeft', 'pickBlossom'])
-    expect(take(moveAction(a, 't1', 7, 0))).toBe(a)
-    a = take(removeAction(a, 't1', 1))
-    expect(a.transitions[0]?.actions).toEqual(['move', 'pickBlossom'])
+    a = take(setAction(a, 't1', 'move'))
+    a = take(setAction(a, 't1', 'turnLeft'))
+    expect(a.transitions[0]).toMatchObject({ to: 'STOP', actions: ['turnLeft'] })
+    a = take(setAction(a, 't1', undefined))
+    expect(a.transitions[0]?.actions).toEqual([])
     a = take(removeTransition(a, 't1'))
     expect(a.transitions).toEqual([])
     expect(() => setTransitionTarget(base, 't1', 'STOP')).toThrow()
-    expect(() => appendAction(base, 't1', 'move')).toThrow()
-    expect(() => removeAction(base, 't1', 0)).toThrow()
-    expect(() => moveAction(base, 't1', 0, 1)).toThrow()
+    expect(() => setAction(base, 't1', 'move')).toThrow()
   })
 
-  it('enforces 20 actions per rule and 32 rules per state', () => {
-    let a = take(addTransition(base, 't1', 's1', 'STOP'))
-    a = take(
-      setActions(
-        a,
-        't1',
-        Array.from({ length: 20 }, () => 'move' as const),
-      ),
-    )
-    expect(appendAction(a, 't1', 'move')).toMatchObject({
+  it('splits a rule with several actions into a chain with the same behaviour', () => {
+    const legacy: Automaton = {
+      startStateId: 's1',
+      states: [{ id: 's1', name: 'Start', selectedSensors: ['rockFront'] }],
+      transitions: [
+        { id: 't1', from: 's1', to: 'STOP', conditions: { rockFront: true }, actions: [] },
+        {
+          id: 't2',
+          from: 's1',
+          to: 's1',
+          conditions: { rockFront: false },
+          actions: ['move', 'turnLeft', 'move'],
+        },
+      ],
+    }
+    expect(codesOf(validateAutomaton(legacy).errors)).toEqual(['MULTIPLE_ACTIONS'])
+    expect(splitCount(legacy, 't2')).toBe(2)
+    const ids = { stateIds: ['s2', 's3'], stateNames: ['A', 'B'], transitionIds: ['t3', 't4'] }
+    const a = take(splitActions(legacy, 't2', ids))
+    expect(validateAutomaton(a).errors).toEqual([])
+    expect(a.transitions).toEqual([
+      legacy.transitions[0],
+      { id: 't2', from: 's1', to: 's2', conditions: { rockFront: false }, actions: ['move'] },
+      { id: 't3', from: 's2', to: 's3', conditions: {}, actions: ['turnLeft'] },
+      { id: 't4', from: 's3', to: 's1', conditions: {}, actions: ['move'] },
+    ])
+    expect(a.states.slice(1)).toEqual([
+      { id: 's2', name: 'A', selectedSensors: [] },
+      { id: 's3', name: 'B', selectedSensors: [] },
+    ])
+    expect(take(splitActions(a, 't3', ids))).toBe(a)
+    expect(() => splitActions(legacy, 't2', { ...ids, stateIds: ['s2'] })).toThrow()
+    expect(() => splitActions(legacy, 'nope', ids)).toThrow()
+  })
+
+  it('refuses a split beyond the state limit', () => {
+    const states = Array.from({ length: 49 }, (_, i) => ({
+      id: `s${String(i + 1)}`,
+      name: 'Z',
+      selectedSensors: [],
+    }))
+    const full: Automaton = {
+      startStateId: 's1',
+      states,
+      transitions: [{ id: 't1', from: 's1', to: 'STOP', conditions: {}, actions: ['move', 'move', 'move'] }],
+    }
+    const ids = { stateIds: ['x1', 'x2'], stateNames: ['A', 'B'], transitionIds: ['u1', 'u2'] }
+    expect(splitActions(full, 't1', ids)).toMatchObject({
       ok: false,
-      diagnostic: { params: { limit: 'actionsPerTransitionMax' } },
+      diagnostic: { params: { limit: 'statesMax' } },
     })
+  })
+
+  it('enforces 32 rules per state', () => {
     let b = base
     for (let i = 1; i <= 32; i++) b = take(addTransition(b, `t${String(i)}`, 's1', 'STOP'))
     expect(addTransition(b, 't33', 's1', 'STOP')).toMatchObject({
@@ -182,11 +216,11 @@ describe('property: editing keeps the automaton structurally valid (200 seeds ×
                     : op === 4
                       ? removeTransition(a, r.pick(transitions))
                       : op === 5
-                        ? appendAction(a, r.pick(transitions), r.pick(ACTIONS))
+                        ? setAction(a, r.pick(transitions), r.pick(ACTIONS))
                         : op === 6
                           ? setTransitionTarget(a, r.pick(transitions), r.bool() ? 'STOP' : anyState())
                           : op === 7
-                            ? moveAction(a, r.pick(transitions), r.int(3), r.int(3))
+                            ? setAction(a, r.pick(transitions), undefined)
                             : setStartState(a, anyState())
         if (result.ok) a = result.automaton
       }

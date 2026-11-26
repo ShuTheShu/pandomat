@@ -33,7 +33,7 @@ async function buildWalker(page: Page): Promise<void> {
   await addRule.click()
   await page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“').selectOption('STOP')
   await addRule.click()
-  await page.getByLabel('Aktion zu Regel 2 in „Zustand 1“ hinzufügen').selectOption('move')
+  await page.getByLabel('Aktion von Regel 2 in „Zustand 1“').selectOption('move')
 }
 
 /** PD-010: no serious/critical WCAG 2.2 AA violations and no horizontal overflow. */

@@ -86,6 +86,10 @@
       "title": "Regeln überschneiden sich",
       "detail": "Die Regeln {first} und {second} können gleichzeitig zutreffen. In jeder Situation darf nur eine Regel passen."
     },
+    "MULTIPLE_ACTIONS": {
+      "title": "Mehr als eine Aktion",
+      "detail": "Diese Regel hat {count} Aktionen; erlaubt ist höchstens eine. Teile sie in einzelne Schritte auf: Jede Aktion bekommt dann einen eigenen Zustand."
+    },
     "INCOMPLETE_COVERAGE": {
       "title": "Nicht alle Situationen abgedeckt",
       "detail": "Für einige Kombinationen der Sensorwerte gibt es keine Regel (fehlend: {missingCount}). Tritt eine davon ein, stoppt der Lauf mit einem Fehler."
@@ -284,17 +288,17 @@
     "ruleIn": "Regel {n} in „{state}“",
     "rulesCaption": "Regeln von „{state}“",
     "columnRule": "Regel",
-    "columnActions": "Aktionen",
+    "columnActions": "Aktion",
     "columnTarget": "Folgezustand",
     "columnDelete": "Löschen",
     "conditionFor": "{sensor} für {rule}",
     "targetFor": "Folgezustand für {rule}",
     "noActions": "keine Aktion",
-    "addActionFor": "Aktion zu {rule} hinzufügen",
-    "addActionPlaceholder": "+ Aktion …",
-    "moveActionUp": "{action} nach vorn",
-    "moveActionDown": "{action} nach hinten",
-    "removeAction": "{action} entfernen",
+    "actionFor": "Aktion von {rule}",
+    "legacyActions": "Mehrere Aktionen aus einer älteren Version: {actions}. Erlaubt ist jetzt eine Aktion pro Regel.",
+    "splitActions": "In Einzelschritte aufteilen",
+    "splitActionsFor": "{rule} in Einzelschritte aufteilen",
+    "splitStateName": "{state} · Schritt {n}",
     "deleteRule": "{rule} löschen",
     "stop": "Stopp",
     "noRules": "Noch keine Regeln. Ohne passende Regel stoppt die Simulation mit einem Fehler.",

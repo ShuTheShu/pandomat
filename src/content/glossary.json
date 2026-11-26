@@ -33,7 +33,7 @@
     {
       "id": "regel",
       "term": "Regel (Übergang)",
-      "text": "Eine Regel sagt: Wenn die Sensoren das melden, dann führe diese Aktionen aus und wechsle in diesen Zustand. Fachleute sagen auch Übergang oder Transition."
+      "text": "Eine Regel sagt: Wenn die Sensoren das melden, dann führe diese eine Aktion aus und wechsle in diesen Zustand. Eine Regel darf auch keine Aktion haben. Fachleute sagen auch Übergang oder Transition."
     },
     {
       "id": "stopp",
@@ -43,7 +43,7 @@
     {
       "id": "aktionsfolge",
       "term": "Aktionsfolge",
-      "text": "Eine Regel kann mehrere Aktionen nacheinander ausführen. Alle zusammen zählen als ein einziger Schritt."
+      "text": "Jede Regel führt höchstens eine Aktion aus und zählt als ein Schritt. Für mehrere Aktionen nacheinander brauchst du mehrere Zustände. Jeder erledigt eine Aktion und gibt dann an den nächsten weiter."
     },
     {
       "id": "sensor",

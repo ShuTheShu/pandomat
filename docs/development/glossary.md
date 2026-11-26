@@ -25,7 +25,7 @@ Verbindliche Zuordnung von deutschen Begriffen (UI, Dokumentation) zu englischen
 | Startzustand | `startStateId` | |
 | Stopp (Stop-Zustand) | `STOP` | reservierte ID, kein Eintrag in `states[]` |
 | Aktive Sensoren eines Zustands | `selectedSensors` | 0–5 |
-| Übergang, Regel, Transition | `transition` | Bedingung + Aktionsfolge + Folgezustand |
+| Übergang, Regel, Transition | `transition` | Bedingung + höchstens eine Aktion (PD-011) + Folgezustand |
 | Bedingung (ja / nein / egal) | `conditions` (`true` / `false` / `'any'`) | |
 | Folgezustand | `to` | |
 | Übergangstabelle | `transitionTable` | Ansicht, kein eigenes Modell |

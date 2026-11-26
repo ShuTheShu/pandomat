@@ -23,16 +23,14 @@ const world: World = {
 /** Toggles the blossom under the panda and walks on – changes the blossom layer every step, forever. */
 const toggler: Automaton = {
   startStateId: 'S0',
-  states: [{ id: 'S0', name: 'Umschalten', selectedSensors: ['onBlossom'] }],
+  states: [
+    { id: 'S0', name: 'Umschalten', selectedSensors: ['onBlossom'] },
+    { id: 'S1', name: 'Weitergehen', selectedSensors: [] },
+  ],
   transitions: [
-    { id: 'pick', from: 'S0', to: 'S0', conditions: { onBlossom: true }, actions: ['pickBlossom', 'move'] },
-    {
-      id: 'place',
-      from: 'S0',
-      to: 'S0',
-      conditions: { onBlossom: false },
-      actions: ['placeBlossom', 'move'],
-    },
+    { id: 'pick', from: 'S0', to: 'S1', conditions: { onBlossom: true }, actions: ['pickBlossom'] },
+    { id: 'place', from: 'S0', to: 'S1', conditions: { onBlossom: false }, actions: ['placeBlossom'] },
+    { id: 'walk', from: 'S1', to: 'S0', conditions: {}, actions: ['move'] },
   ],
 }
 

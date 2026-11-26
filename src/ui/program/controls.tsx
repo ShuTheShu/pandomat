@@ -1,5 +1,5 @@
 // Form controls shared by the transition table and the graph details panel (one model, ADR-009).
-import { useId, useState } from 'react'
+import { useState } from 'react'
 import { STOP_STATE_ID } from '../../core/limits'
 import {
   ACTIONS,
@@ -146,7 +146,11 @@ export function TargetSelect({
   )
 }
 
-export function ActionListEditor({
+/**
+ * The one action of a rule (PD-011): a single choice including "keine Aktion". Rules with several
+ * actions from older files show them with a one-click split into single steps.
+ */
+export function ActionSelect({
   store,
   automaton,
   transitionId,
@@ -156,77 +160,46 @@ export function ActionListEditor({
   transitionId: string
 }) {
   const transition = automaton.transitions.find((x) => x.id === transitionId)
-  const addId = useId()
   if (transition === undefined) return null
   const rule = ruleLabel(automaton, transitionId)
   const s = () => store.getState()
+  const legacy = transition.actions.length > 1
+  const current = transition.actions[0]
   return (
-    <div className="action-list">
-      {transition.actions.length === 0 ? (
-        <p className="muted">{t('program.noActions')}</p>
+    <div className="action-cell">
+      {legacy ? (
+        <div className="legacy-actions">
+          <p>{t('program.legacyActions', { actions: transition.actions.map(actionLabel).join(', ') })}</p>
+          <button
+            type="button"
+            className="tool-button"
+            aria-label={t('program.splitActionsFor', { rule })}
+            onClick={() => {
+              s().splitActions(transitionId)
+            }}
+          >
+            <Icon name="split" />
+            <span>{t('program.splitActions')}</span>
+          </button>
+        </div>
       ) : (
-        <ol>
-          {transition.actions.map((action, index) => (
-            <li key={`${String(index)}-${action}`} className="action-item">
-              <span>{actionLabel(action)}</span>
-              <span className="action-buttons">
-                <button
-                  type="button"
-                  className="mini-button"
-                  disabled={index === 0}
-                  aria-label={t('program.moveActionUp', { action: actionLabel(action) })}
-                  title={t('program.moveActionUp', { action: actionLabel(action) })}
-                  onClick={() => {
-                    s().moveAction(transitionId, index, index - 1)
-                  }}
-                >
-                  <Icon name="arrowUp" />
-                </button>
-                <button
-                  type="button"
-                  className="mini-button"
-                  disabled={index === transition.actions.length - 1}
-                  aria-label={t('program.moveActionDown', { action: actionLabel(action) })}
-                  title={t('program.moveActionDown', { action: actionLabel(action) })}
-                  onClick={() => {
-                    s().moveAction(transitionId, index, index + 1)
-                  }}
-                >
-                  <Icon name="arrowDown" />
-                </button>
-                <button
-                  type="button"
-                  className="mini-button"
-                  aria-label={t('program.removeAction', { action: actionLabel(action) })}
-                  title={t('program.removeAction', { action: actionLabel(action) })}
-                  onClick={() => {
-                    s().removeAction(transitionId, index)
-                  }}
-                >
-                  <Icon name="close" />
-                </button>
-              </span>
-            </li>
+        <select
+          className={`action-select${current === undefined ? ' is-empty' : ''}`}
+          value={current ?? ''}
+          aria-label={t('program.actionFor', { rule })}
+          onChange={(e) => {
+            const action = ACTIONS.find((a) => a === e.target.value)
+            s().setAction(transitionId, action satisfies ActionId | undefined)
+          }}
+        >
+          <option value="">{t('program.noActions')}</option>
+          {ACTIONS.map((a) => (
+            <option key={a} value={a}>
+              {actionLabel(a)}
+            </option>
           ))}
-        </ol>
+        </select>
       )}
-      <select
-        id={addId}
-        className="add-action"
-        value=""
-        aria-label={t('program.addActionFor', { rule })}
-        onChange={(e) => {
-          const action = ACTIONS.find((a) => a === e.target.value)
-          if (action !== undefined) s().appendAction(transitionId, action satisfies ActionId)
-        }}
-      >
-        <option value="">{t('program.addActionPlaceholder')}</option>
-        {ACTIONS.map((a) => (
-          <option key={a} value={a}>
-            {actionLabel(a)}
-          </option>
-        ))}
-      </select>
     </div>
   )
 }

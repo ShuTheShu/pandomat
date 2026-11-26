@@ -80,10 +80,14 @@ describe('task texts match every test world of the built-in levels', () => {
     expect(new Set(distances).size).toBe(distances.length)
   })
 
-  it('L03: two blossoms ahead, then a rock', () => {
+  it('L03: two blossoms ahead, then a rock; halting directly before the rock is checked', () => {
     expect(description('L03-zwei-blueten')).toContain('zwei Blüten, dahinter steht ein Felsen')
-    for (const w of worlds('L03-zwei-blueten'))
-      expect(objectsAhead(w)).toEqual(['blossom', 'blossom', 'rock'])
+    expect(description('L03-zwei-blueten')).toContain('halte direkt vor dem Felsen an')
+    for (const tc of level('L03-zwei-blueten').testCases) {
+      expect(objectsAhead(tc.world)).toEqual(['blossom', 'blossom', 'rock'])
+      const rock = tc.world.rocks[0]
+      expect(tc.successCriteria.all).toContainEqual({ type: 'pandaAt', x: (rock?.x ?? 0) - 1, y: rock?.y })
+    }
   })
 
   it('L04: the panda starts on an empty field; directions differ', () => {
@@ -146,9 +150,8 @@ describe('task texts of the M6.5 levels match every test world', () => {
   })
 
   it('L11: a rock behind and two fields ahead, three empty fields from the start', () => {
-    expect(description('L11-blueten-pflanzen')).toContain(
-      'Hinter dir und zwei Felder vor dir steht je ein Felsen',
-    )
+    expect(description('L11-blueten-pflanzen')).toContain('Hinter dir steht ein Felsen')
+    expect(description('L11-blueten-pflanzen')).toContain('Vor dir liegen zwei freie Felder')
     for (const w of worlds('L11-blueten-pflanzen')) {
       expect(thingAt(w, w.panda)).toBe('empty')
       expect(lineAhead(w).slice(0, 3)).toEqual(['empty', 'empty', 'rock'])
@@ -257,20 +260,30 @@ describe('task texts of the M6.5 levels match every test world', () => {
     expect(distinct(counts)).toBeGreaterThan(1)
   })
 
-  it('L23: in a corridor between two rocks, looking at one of them', () => {
+  it('L23: in a corridor walled above and below, between two rocks, looking at one of them', () => {
+    expect(description('L23-hin-und-her')).toContain('Oben und unten ist er von Felsen begrenzt')
     for (const w of worlds('L23-hin-und-her')) {
       expect(objectsAhead(w)[0]).toBe('rock')
       expect(objectsAhead(w, opposite(w.panda.direction))[0]).toBe('rock')
+      for (const side of ['left', 'right'] as const)
+        expect(besideRow(w, side).every((t) => t === 'rock')).toBe(true)
     }
   })
 
-  it('L24: an empty row; the worlds have different widths', () => {
+  it('L24: a corridor between two rock rows with one blossom; the worlds have different widths', () => {
+    expect(description('L24-einmal-rundherum')).toContain('Gang zwischen zwei Felsenreihen')
     const ws = worlds('L24-einmal-rundherum')
     for (const w of ws) {
-      expect(objectsAhead(w)).toEqual([])
-      expect(w.blossoms).toEqual([])
+      // Only the row is walkable: the round is unambiguous (owner feedback).
+      for (const side of ['left', 'right'] as const)
+        expect(besideRow(w, side).every((t) => t === 'rock')).toBe(true)
+      expect(objectsAhead(w)).toEqual(['blossom'])
+      expect(thingAt(w, w.panda)).toBe('empty')
     }
     expect(distinct(ws.map((w) => w.width))).toBe(ws.length)
+    // Halting at once must not pass: every world has a blossom to collect.
+    for (const tc of level('L24-einmal-rundherum').testCases)
+      expect(tc.successCriteria.all.map((c) => c.type)).toContain('noBlossomsRemaining')
   })
 
   it('L25: at least three blossoms ahead, sometimes side by side, placed differently', () => {

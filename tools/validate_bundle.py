@@ -210,6 +210,8 @@ def validate_automaton(a):
         for t1, t2 in itertools.combinations(outgoing, 2):
             if overlaps(t1, t2, sel):
                 errors.add('OVERLAPPING_TRANSITIONS')
+        if any(len(t['actions']) > 1 for t in outgoing):  # PD-011: one action per rule
+            errors.add('MULTIPLE_ACTIONS')
         for combo in itertools.product([True, False], repeat=len(sel)):
             if not any(matches(t, sel, dict(zip(sel, combo))) for t in outgoing):
                 warnings_.add('INCOMPLETE_COVERAGE')

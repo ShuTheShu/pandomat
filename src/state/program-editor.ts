@@ -4,16 +4,16 @@ import { validateAutomaton } from '../core/automaton'
 import {
   addState,
   addTransition,
-  appendAction,
   createAutomaton,
-  moveAction,
   nextId,
-  removeAction,
   removeState,
   removeTransition,
   renameState,
+  setAction,
   setCondition,
   setStartState,
+  splitActions,
+  splitCount,
   setTransitionTarget,
   toggleSensor,
   type AutomatonEdit,
@@ -70,6 +70,18 @@ export function layoutOf(doc: ProgramDocument): Record<string, NodePosition> {
     }
   })
   return result
+}
+
+/** `count` free ids of the form `${prefix}${n}`. */
+function freeIds(prefix: string, existing: readonly string[], count: number): string[] {
+  const used = [...existing]
+  const ids: string[] = []
+  for (let i = 0; i < count; i++) {
+    const id = nextId(prefix, used)
+    ids.push(id)
+    used.push(id)
+  }
+  return ids
 }
 
 export function defaultStateName(id: string): string {
@@ -138,9 +150,10 @@ export interface ProgramEditorActions {
   removeTransition(id: string): void
   setTarget(id: string, to: string): void
   setCondition(id: string, sensor: SensorId, value: ConditionValue): void
-  appendAction(id: string, action: ActionId): void
-  removeAction(id: string, index: number): void
-  moveAction(id: string, from: number, to: number): void
+  /** Sets the one action of a rule (PD-011); `undefined` means "no action". */
+  setAction(id: string, action: ActionId | undefined): void
+  /** Splits a rule with several actions (older files) into a chain of single-action steps. */
+  splitActions(id: string): void
   moveNode(id: string, position: NodePosition, gesture?: string): void
   select(selection: Selection): void
   undo(): void
@@ -211,14 +224,49 @@ export function createProgramEditorStore(initial: ProgramEditorState = initialPr
       setCondition: (id, sensor, value) => {
         update((s) => edit(s, (a) => setCondition(a, id, sensor, value)))
       },
-      appendAction: (id, action) => {
-        update((s) => edit(s, (a) => appendAction(a, id, action)))
+      setAction: (id, action) => {
+        update((s) => edit(s, (a) => setAction(a, id, action)))
       },
-      removeAction: (id, index) => {
-        update((s) => edit(s, (a) => removeAction(a, id, index)))
-      },
-      moveAction: (id, from, to) => {
-        update((s) => edit(s, (a) => moveAction(a, id, from, to)))
+      splitActions: (id) => {
+        update((s) => {
+          const a = currentAutomaton(s)
+          const rule = a.transitions.find((x) => x.id === id)
+          const count = splitCount(a, id)
+          if (rule === undefined || count === 0) return s
+          const stateIds = freeIds(
+            's',
+            a.states.map((st) => st.id),
+            count,
+          )
+          const transitionIds = freeIds(
+            't',
+            a.transitions.map((tr) => tr.id),
+            count,
+          )
+          const source = a.states.find((st) => st.id === rule.from)?.name ?? rule.from
+          const short = source.length > 24 ? `${source.slice(0, 23)}…` : source
+          const stateNames = stateIds.map((_, i) => t('program.splitStateName', { state: short, n: i + 2 }))
+          return edit(
+            s,
+            (x) => splitActions(x, id, { stateIds, stateNames, transitionIds }),
+            (doc, next) => {
+              // Helper states sit on the way from the rule's source to its target, a little below.
+              const before = layoutOf(doc)
+              const from = before[rule.from] ?? { x: 0, y: 0 }
+              const to = before[rule.to] ?? { x: from.x + GRID_X, y: from.y }
+              const placed: Record<string, NodePosition> = { ...doc.layout }
+              stateIds.forEach((sid, i) => {
+                const f = (i + 1) / (count + 1)
+                placed[sid] = {
+                  x: Math.round(from.x + (to.x - from.x) * f),
+                  y: Math.round(from.y + (to.y - from.y) * f + GRID_Y / 2),
+                }
+              })
+              for (const st of next.states) placed[st.id] ??= before[st.id] ?? { x: 0, y: 0 }
+              return placed
+            },
+          )
+        })
       },
       moveNode: (id, position, gesture) => {
         update((s) => {

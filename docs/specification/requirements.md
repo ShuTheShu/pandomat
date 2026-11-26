@@ -28,7 +28,7 @@ Die formalen Regeln stehen in [`game-semantics.md`](game-semantics.md). Es gilt:
 
 ## D. Mealy-Programmiermodell
 
-Ein Programm besitzt endlich viele benannte normale Zustände, genau einen Startzustand und einen vordefinierten terminalen Stop-Zustand. **Jeder normale Zustand hat seine eigene Auswahl von 0–5 aktiven Sensoren.** Jede Transition umfasst eine Bedingung über diese Sensoren mit Werten `true`, `false`, `any`, eine **geordnete Aktionsliste** (auch leer) und einen Folgezustand. Nicht ausgewählte Sensoren beeinflussen Übergänge nicht.
+Ein Programm besitzt endlich viele benannte normale Zustände, genau einen Startzustand und einen vordefinierten terminalen Stop-Zustand. **Jeder normale Zustand hat seine eigene Auswahl von 0–5 aktiven Sensoren.** Jede Transition umfasst eine Bedingung über diese Sensoren mit Werten `true`, `false`, `any`, **höchstens eine Aktion** (auch keine, PD-011) und einen Folgezustand. Nicht ausgewählte Sensoren beeinflussen Übergänge nicht.
 
 - Pro Zustand/Eingabesituation darf höchstens eine Transition passen; `any`-Überlappung ist ein Validierungsfehler.
 - Fehlende Transitionen bleiben im Editor zulässig, stoppen die Ausführung bei Eintritt aber mit klarer Diagnose.
@@ -40,9 +40,9 @@ Ein Programm besitzt endlich viele benannte normale Zustände, genau einen Start
 
 ## E. Programmeditoren
 
-**Grapheneditor (React Flow):** Zustände und Transitionen per Mausklick, Touch oder Tastatur erzeugen und bearbeiten; Knoten verschieben, Start/Stop markieren, Selbstkanten, Bedingungen und Aktionslisten editieren, Auswahlzustände/Fehler visualisieren, Pan/Zoom, Undo/Redo. Der Stop-Zustand hat keine ausgehenden Transitionen.
+**Grapheneditor (React Flow):** Zustände und Transitionen per Mausklick, Touch oder Tastatur erzeugen und bearbeiten; Knoten verschieben, Start/Stop markieren, Selbstkanten, Bedingungen und die Aktion editieren, Auswahlzustände/Fehler visualisieren, Pan/Zoom, Undo/Redo. Der Stop-Zustand hat keine ausgehenden Transitionen.
 
-**Übergangstabelle:** denselben Automaten als strukturierte, zugängliche, editierbare Tabelle präsentieren. Zustandsweise Aktivierung der Sensoren, Bedingungen je Transition, Aktionsfolge inklusive Umsortieren, Folgezustand. Editor und Tabelle sind **zwei Ansichten desselben serialisierbaren Fachmodells**, keine gegenseitigen Datei-Konverter. Warnungen und Fehler sind an beiden Stellen konsistent.
+**Übergangstabelle:** denselben Automaten als strukturierte, zugängliche, editierbare Tabelle präsentieren. Zustandsweise Aktivierung der Sensoren, Bedingungen je Transition, eine Aktion je Transition (Auswahlfeld), Folgezustand. Editor und Tabelle sind **zwei Ansichten desselben serialisierbaren Fachmodells**, keine gegenseitigen Datei-Konverter. Warnungen und Fehler sind an beiden Stellen konsistent.
 
 Auf Smartphones ist die Tabelle **primär**, Graph alternativ. Kein eigener Blockly-Editor in v1, auch wenn ein historisches Motivbild solche Blöcke zeigt.
 

@@ -144,7 +144,7 @@
     {
       "id": "labyrinthe",
       "title": "Labyrinthe",
-      "intro": "Mit einer einzigen klugen Regel findest du durch jedes dieser Labyrinthe.",
+      "intro": "Mit wenigen klugen Regeln findest du durch jedes dieser Labyrinthe.",
       "levels": [
         {
           "levelId": "L29-an-der-wand-entlang",

@@ -43,7 +43,7 @@ test('keyboard only: load a level, write the program, run, debug and see the res
   await tabTo(page, page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“'))
   await page.keyboard.press('s')
   await expect(page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“')).toHaveValue('STOP')
-  await tabTo(page, page.getByLabel('Aktion zu Regel 2 in „Zustand 1“ hinzufügen'))
+  await tabTo(page, page.getByLabel('Aktion von Regel 2 in „Zustand 1“'))
   await page.keyboard.press('v')
   await expect(page.locator('tr[data-rule-id="t2"]')).toContainText('Vorwärts')
 

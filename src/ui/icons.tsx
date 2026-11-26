@@ -37,6 +37,8 @@ export type IconName =
   | 'flag'
   | 'puzzle'
   | 'book'
+  | 'split'
+  | 'help'
 
 const PATHS: Readonly<Record<IconName, ReactNode>> = {
   erase: <path d="M4 15l8-8 7 7-6 6H8zM9 20h11M7.5 11.5l7 7" />,
@@ -75,6 +77,8 @@ const PATHS: Readonly<Record<IconName, ReactNode>> = {
   place: <path d="M12 3v10M8 9l4 4 4-4M12 15.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM7 18h2.5M14.5 18H17" />,
   flag: <path d="M5 21V4M5 4h11l-2 4 2 4H5" />,
   puzzle: <path d="M4 8h4a2 2 0 114 0h4v4a2 2 0 110 4v4h-4a2 2 0 10-4 0H4v-4a2 2 0 100-4z" />,
+  split: <path d="M4 12h5M15 6h5M15 18h5M9 12l6-6M9 12l6 6M6 9.5L8.5 12 6 14.5" />,
+  help: <path d="M12 3a9 9 0 110 18 9 9 0 010-18zM9.5 9.5a2.5 2.5 0 114 2c-1 .7-1.5 1.2-1.5 2.5M12 17h.01" />,
   book: <path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 21V5M8 7h7M8 11h7" />,
 }
 

@@ -9,7 +9,10 @@ export const LIMITS = {
   decorationMax: 400,
   statesMax: 50,
   transitionsPerStateMax: 32,
-  actionsPerTransitionMax: 20,
+  /** One action per rule (PD-011); validation reports more as MULTIPLE_ACTIONS. */
+  actionsPerTransitionMax: 1,
+  /** Upper bound of the file format (schema, import): older files may hold up to 20 actions per rule. */
+  actionsPerTransitionFileMax: 20,
   stateNameMaxLength: 40,
   testCasesMax: 10,
   levelsPerPackMax: 100,

@@ -79,7 +79,7 @@ export function randomAutomaton(r: Prng, stateCount = 3): Automaton {
       from: s.id,
       to: r.next() < 0.05 ? 'STOP' : r.pick(ids),
       conditions,
-      actions: [...Array(r.int(3)).keys()].map((): ActionId => r.pick(ACTIONS)),
+      actions: [...Array(r.int(2)).keys()].map((): ActionId => r.pick(ACTIONS)),
     }))
   })
   return { startStateId: 'S0', states, transitions }

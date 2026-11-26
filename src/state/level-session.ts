@@ -82,8 +82,9 @@ export function automatonKey(automaton: Automaton): string {
 }
 
 /**
- * A steered action sequence as a program without sensors (ADR-035): one state per 20 actions (the
- * per-rule limit, PD-007), each with one unconditional rule. Used as the reference solution of a
+ * A steered action sequence as a program without sensors (ADR-035): one state per action (one
+ * action per rule, PD-011), each with one unconditional rule. Sequences longer than the state limit
+ * (50, PD-007) give an invalid program, so solvability then stays unconfirmed. Used as the reference solution of a
  * custom direct-control level, so solvability is checked by the same engine as every other level.
  */
 export function actionSequenceAutomaton(actions: readonly ActionId[]): Automaton {

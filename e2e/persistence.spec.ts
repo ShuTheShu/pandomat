@@ -17,7 +17,7 @@ async function solveL01(page: Page): Promise<void> {
   await add.click()
   await page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“').selectOption('STOP')
   await add.click()
-  await page.getByLabel('Aktion zu Regel 2 in „Zustand 1“ hinzufügen').selectOption('move')
+  await page.getByLabel('Aktion von Regel 2 in „Zustand 1“').selectOption('move')
   if (narrow(page)) await page.getByRole('link', { name: 'Aufgabe', exact: true }).click()
   const stage = page.locator('.level-stage')
   await stage.getByLabel('Tempo').selectOption('max')
