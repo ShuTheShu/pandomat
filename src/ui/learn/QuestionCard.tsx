@@ -13,7 +13,7 @@ import {
 } from '../../state/hooks'
 import { questionsOf } from '../../state/level-session'
 import { currentAutomaton } from '../../state/program-editor'
-import { parseCellAnswer } from '../../simulation/prediction'
+import { parseCellAnswer } from '../../core/answers'
 import { Icon } from '../icons'
 import { verdictLabel, wordText } from '../program/acceptor-labels'
 import { stateName } from '../program/labels'
@@ -37,6 +37,12 @@ const OUTCOME_TEXT = {
   error: 'question.outcome.error',
   neverStops: 'question.outcome.neverStops',
 } as const satisfies Record<(typeof RUN_OUTCOMES)[number], MessageKey>
+
+const STATUS_TEXT = {
+  correct: 'question.status.correct',
+  open: 'question.status.open',
+  wrong: 'question.status.wrong',
+} as const satisfies Record<string, MessageKey>
 
 /** The question as a sentence, with the name of its world or its word. */
 export function questionText(level: Level, q: Question): string {
@@ -129,7 +135,7 @@ export function QuestionCard({ level, session, program, onDebug }: Props) {
                   </span>
                   <span className="visually-hidden">
                     {t('question.heading', { n: i + 1, total: questions.length })}:{' '}
-                    {t(`question.status.${statusOf(x)}`)}
+                    {t(STATUS_TEXT[statusOf(x)])}
                   </span>
                 </button>
               </li>

@@ -27,7 +27,7 @@ import { actionsAvailableAt } from '../../state/learn-path'
 import { WordList } from './WordList'
 import { QuestionCard } from './QuestionCard'
 import { DistinguishPane } from './DistinguishPane'
-import { cellAnswer, parseCellAnswer } from '../../simulation/prediction'
+import { cellAnswer, parseCellAnswer } from '../../core/answers'
 import { questionsOf } from '../../state/level-session'
 
 interface Props {

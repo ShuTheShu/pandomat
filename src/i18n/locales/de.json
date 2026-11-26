@@ -1285,8 +1285,7 @@
     "restartExampleConfirm": "Dein Programm in diesem Level geht dabei verloren. Wirklich mit dem Beispielprogramm neu beginnen?",
     "restartExampleYes": "Ja, neu beginnen",
     "cancel": "Abbrechen",
-    "openItemsTitle": "Alle Welten bestanden. Noch offen:",
-    "typeLabel": "Aufgabe: {type}"
+    "openItemsTitle": "Alle Welten bestanden. Noch offen:"
   },
   "question": {
     "heading": "Frage {n} von {total}",
@@ -1309,7 +1308,6 @@
     "pickHint": "Du kannst auch auf ein Feld der Welt tippen.",
     "cell": "Feld ({x} | {y})",
     "number": "Anzahl",
-    "state": "Zustand",
     "outcome": {
       "halts": "Er hält an.",
       "error": "Er bleibt mit einem Fehler stehen.",
@@ -1322,7 +1320,6 @@
     "incorrect": "Nicht ganz. Richtig ist: {answer}.",
     "revealed": "Schau dem Panda zu. Dann gib deine Antwort.",
     "debug": "Im Debugger ansehen",
-    "previous": "Vorige Frage",
     "next": "Nächste Frage",
     "status": {
       "correct": "richtig",

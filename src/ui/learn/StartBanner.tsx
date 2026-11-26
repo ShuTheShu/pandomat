@@ -27,11 +27,20 @@ const EDIT_KIND_TEXT = {
   accepting: 'task.editKind.accepting',
 } as const satisfies Record<string, MessageKey>
 
+const TYPE_TEXT = {
+  build: 'task.type.build',
+  predict: 'task.type.predict',
+  fix: 'task.type.fix',
+  complete: 'task.type.complete',
+  continue: 'task.type.continue',
+  distinguish: 'task.type.distinguish',
+} as const satisfies Record<string, MessageKey>
+
 /** The kind of task as a label (path map, book, level page). */
 export function taskTypeLabel(level: Level): string {
   const purpose = level.start?.purpose
-  if (taskType(level) === 'build' && purpose !== undefined) return t(`task.type.${purpose}`)
-  return t(`task.type.${taskType(level)}`)
+  if (taskType(level) === 'build' && purpose !== undefined) return t(TYPE_TEXT[purpose])
+  return t(TYPE_TEXT[taskType(level)])
 }
 
 /** Icon per kind of task (concept §5.4); undefined for plain build levels. */

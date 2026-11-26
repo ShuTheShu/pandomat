@@ -2,23 +2,18 @@
 // stored; it is computed here by running the given program with the same engine as every level.
 // Answers are short strings so that the UI, the session and files share one simple form.
 import { wordWorld } from '../core/acceptor'
+import { cellAnswer, parseCellAnswer } from '../core/answers'
 import { error, type Diagnostic } from '../core/diagnostics'
 import { acceptorContextOf, testCasesOf } from '../core/level'
 import { STOP_STATE_ID } from '../core/limits'
-import type { Automaton, Cell, Level, Question, RunOutcome } from '../core/types'
+import type { Automaton, Level, Question, RunOutcome } from '../core/types'
 import { runToCompletion } from './headless'
 import { ACCEPTOR_MAX_STEPS, checkTestCase } from './level-checker'
 
 export type ExpectedAnswer =
   { readonly ok: true; readonly answer: string } | { readonly ok: false; readonly diagnostic: Diagnostic }
 
-/** Answer form of a cell: „x,y“ in world coordinates. */
-export const cellAnswer = (cell: Cell): string => `${String(cell.x)},${String(cell.y)}`
-
-export function parseCellAnswer(answer: string): Cell | undefined {
-  const match = /^(\d+),(\d+)$/.exec(answer)
-  return match === null ? undefined : { x: Number(match[1]), y: Number(match[2]) }
-}
+export { cellAnswer, parseCellAnswer }
 
 /** Answer form of a set of test worlds: their ids in level order, joined by commas. */
 export function worldsAnswer(level: Level, ids: Iterable<string>): string {

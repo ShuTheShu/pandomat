@@ -21,7 +21,16 @@ import {
   type TestCase,
   type Word,
 } from '../core/types'
-import { checkDistinguish, type DistinguishAnswer, type DistinguishResult } from '../simulation/distinguish'
+import {
+  checkDistinguish,
+  distinguishPrograms,
+  verdictOn,
+  type DistinguishAnswer,
+  type DistinguishResult,
+} from '../simulation/distinguish'
+
+/** For the UI, which must not import the simulation layer (ADR-019). */
+export { distinguishPrograms, verdictOn }
 import { checkQuestion, type QuestionResult } from '../simulation/prediction'
 import {
   checkDirectAttempt,
