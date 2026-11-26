@@ -793,6 +793,80 @@
             "„Felsen rechts“ ist das Spiegelbild von „Felsen links“.",
             "Hast du „Durch die Lücke“ gelöst, kennst du den Trick schon. Du musst ihn nur umdrehen."
           ]
+        },
+        {
+          "heading": "Weiterbauen",
+          "paragraphs": [
+            "Hier fängst du nicht bei null an. Du startest mit deinem Programm aus „Durch die Lücke“.",
+            "Fehlt es noch? Dann bekommst du ein Beispielprogramm.",
+            "Neue Zustände brauchst du nicht. Du änderst nur Sensoren, Bedingungen und Aktionen."
+          ],
+          "example": {
+            "views": ["table", "graph"],
+            "automaton": {
+              "startStateId": "g1",
+              "states": [
+                {
+                  "id": "g1",
+                  "name": "Entlang",
+                  "selectedSensors": ["rockLeft"]
+                },
+                {
+                  "id": "g2",
+                  "name": "Hindurch",
+                  "selectedSensors": ["rockFront"]
+                }
+              ],
+              "transitions": [
+                {
+                  "id": "gt1",
+                  "from": "g1",
+                  "to": "g1",
+                  "conditions": {
+                    "rockLeft": true
+                  },
+                  "actions": ["move"]
+                },
+                {
+                  "id": "gt2",
+                  "from": "g1",
+                  "to": "g2",
+                  "conditions": {
+                    "rockLeft": false
+                  },
+                  "actions": ["turnLeft", "move"]
+                },
+                {
+                  "id": "gt3",
+                  "from": "g2",
+                  "to": "g2",
+                  "conditions": {
+                    "rockFront": false
+                  },
+                  "actions": ["move"]
+                },
+                {
+                  "id": "gt4",
+                  "from": "g2",
+                  "to": "STOP",
+                  "conditions": {
+                    "rockFront": true
+                  },
+                  "actions": []
+                }
+              ]
+            }
+          },
+          "task": {
+            "text": "Ändere in der zweiten Regel von „Entlang“ die erste Aktion auf „Rechts drehen“.",
+            "done": {
+              "type": "action",
+              "state": 0,
+              "rule": 1,
+              "index": 0,
+              "action": "turnRight"
+            }
+          }
         }
       ]
     },
@@ -855,7 +929,8 @@
           "paragraphs": [
             "In diesem Kapitel darf jede Regel nur eine Aktion haben. Eine Aktionsfolge musst du deshalb aufteilen.",
             "Das geht so: Die Regel macht die erste Aktion und wechselt in einen neuen Zustand. Der neue Zustand macht die zweite Aktion, und so weiter.",
-            "Im Beispiel hat die Regel noch drei Aktionen. Der Knopf „In Einzelschritte aufteilen“ baut die Kette für dich."
+            "Im Beispiel hat die Regel noch drei Aktionen. Der Knopf „In Einzelschritte aufteilen“ baut die Kette für dich.",
+            "Im ersten Level baust du die Kette aber selbst. Den Knopf gibt es dort nicht."
           ],
           "example": {
             "views": ["table", "graph"],
@@ -1090,6 +1165,332 @@
           "paragraphs": [
             "Wie bei „Nur Blüten“ darf eine Regel fehlen. Dann heißt es still Nein.",
             "Überleg zuerst: Was muss sich der Panda merken? Für jede Sache, die er sich merkt, brauchst du einen Zustand."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L54-was-passiert",
+      "title": "Erst denken, dann testen",
+      "lead": "Bisher hast du Programme gebaut und dann getestet. Jetzt liest du ein fertiges Programm. Kannst du vorher sagen, was der Panda tut?",
+      "sections": [
+        {
+          "heading": "Ein Programm lesen",
+          "terms": ["vorhersage"],
+          "paragraphs": [
+            "Ein Programm verrät genau, was der Panda tun wird. Du musst es nur Schritt für Schritt lesen.",
+            "Fang im Startzustand an. Such die Regel, die passt. Mach ihre Aktionen im Kopf nach.",
+            "Zeig dabei mit dem Finger auf die Welt. So verlierst du den Weg nicht."
+          ]
+        },
+        {
+          "heading": "Einen Lauf nachspielen",
+          "paragraphs": [
+            "Ein Programm hat eine Regel mit drei Aktionen: Links drehen, Vorwärts, Vorwärts.",
+            "Wo steht der Panda danach? Spiel es im kleinen Garten mit den Knöpfen nach."
+          ],
+          "play": {
+            "world": {
+              "width": 5,
+              "height": 3,
+              "topology": "torus",
+              "panda": {
+                "x": 2,
+                "y": 2,
+                "direction": "east"
+              },
+              "rocks": [],
+              "bonsais": [],
+              "blossoms": []
+            },
+            "actions": ["move", "turnLeft", "turnRight"]
+          },
+          "task": {
+            "text": "Mach mit den Knöpfen genau, was die Regel sagt: Links drehen, Vorwärts, Vorwärts.",
+            "done": {
+              "type": "world",
+              "all": [
+                {
+                  "type": "pandaAt",
+                  "x": 2,
+                  "y": 0
+                },
+                {
+                  "type": "pandaFacing",
+                  "direction": "north"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "heading": "Fragen beantworten",
+          "paragraphs": [
+            "Im Level stellt dir eine Karte Fragen. Wo steht der Panda am Ende? Wohin schaut er? Wie endet der Lauf?",
+            "Gib zuerst deine Antwort. Dann zeigt „Prüfen“ den Lauf, und du siehst, ob es stimmt.",
+            "Stimmt etwas nicht, ist das kein Problem. Schau dir den Lauf an und versuch es noch einmal."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L55-hoert-er-auf",
+      "title": "Immer im Kreis",
+      "lead": "Manche Programme halten nie an. Der Panda läuft dann Runde um Runde. Das kannst du vorhersagen, ohne ewig zu warten.",
+      "sections": [
+        {
+          "heading": "Immer wieder dasselbe",
+          "terms": ["endlosschleife"],
+          "paragraphs": [
+            "Der Garten hat keinen Rand. Ohne Felsen läuft der Panda immer weiter geradeaus.",
+            "Irgendwann steht er wieder auf seinem Startfeld. Er schaut in dieselbe Richtung und ist im selben Zustand.",
+            "Ab dann wiederholt sich alles. Das ist eine Endlosschleife."
+          ],
+          "play": {
+            "world": {
+              "width": 5,
+              "height": 3,
+              "topology": "torus",
+              "panda": {
+                "x": 0,
+                "y": 1,
+                "direction": "east"
+              },
+              "rocks": [],
+              "bonsais": [],
+              "blossoms": []
+            },
+            "actions": ["move", "placeBlossom"]
+          },
+          "task": {
+            "text": "Leg auf dein Startfeld eine Blüte als Zeichen. Geh dann vorwärts, bis du wieder auf ihr stehst.",
+            "done": {
+              "type": "world",
+              "all": [
+                {
+                  "type": "blossomAt",
+                  "x": 0,
+                  "y": 1
+                },
+                {
+                  "type": "pandaAt",
+                  "x": 0,
+                  "y": 1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "heading": "Woran du sie erkennst",
+          "paragraphs": [
+            "Frag dich: Kann die Regel mit „Stopp“ jemals passen?",
+            "Ohne Felsen meldet „Felsen vorne“ immer nein. Dann passt die Stopp-Regel nie.",
+            "Wie endet der Lauf? Die Antwort heißt dann „hört nie auf“."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L56-loch-in-der-reihe",
+      "title": "Fehler finden und reparieren",
+      "lead": "Hier bekommst du ein Programm, das fast stimmt. Irgendwo steckt ein Fehler. Du bist der Detektiv!",
+      "sections": [
+        {
+          "heading": "Ein Fehler hat eine Stelle",
+          "terms": ["fehler-im-programm"],
+          "paragraphs": [
+            "Oft ist nur eine einzige Regel falsch. Eine Aktion fehlt, oder ein Folgezustand stimmt nicht.",
+            "Teste zuerst alle Welten. Wo geht es schief?",
+            "Dann hilft dir der Debugger. Geh Schritt für Schritt und vergleiche mit der Aufgabe."
+          ]
+        },
+        {
+          "heading": "Eine Regel reparieren",
+          "paragraphs": [
+            "Dieser Panda soll vor dem Felsen anhalten und sich nach rechts drehen. Er dreht sich aber nach links."
+          ],
+          "example": {
+            "views": ["table", "graph"],
+            "automaton": {
+              "startStateId": "f1",
+              "states": [
+                {
+                  "id": "f1",
+                  "name": "Laufen",
+                  "selectedSensors": ["rockFront"]
+                }
+              ],
+              "transitions": [
+                {
+                  "id": "ft1",
+                  "from": "f1",
+                  "to": "f1",
+                  "conditions": {
+                    "rockFront": false
+                  },
+                  "actions": ["move"]
+                },
+                {
+                  "id": "ft2",
+                  "from": "f1",
+                  "to": "STOP",
+                  "conditions": {
+                    "rockFront": true
+                  },
+                  "actions": ["turnLeft"]
+                }
+              ]
+            }
+          },
+          "task": {
+            "text": "Repariere die zweite Regel: Ändere ihre Aktion auf „Rechts drehen“.",
+            "done": {
+              "type": "action",
+              "state": 0,
+              "rule": 1,
+              "action": "turnRight"
+            }
+          }
+        },
+        {
+          "heading": "Was du ändern darfst",
+          "paragraphs": [
+            "Du darfst das ganze Programm ändern. Meistens reicht aber eine kleine Änderung.",
+            "Hast du dich verrannt? Mit „Level neu beginnen“ kommt das Programm vom Anfang zurück."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L57-ergaenze-bonsai",
+      "title": "Ein halbes Programm",
+      "lead": "Diesmal ist schon die Hälfte fertig. Du baust nur den Rest. So wird aus einer großen Aufgabe eine kleine.",
+      "sections": [
+        {
+          "heading": "Gesperrte Teile",
+          "terms": ["gesperrt"],
+          "paragraphs": [
+            "Ein Teil des Programms hat ein Schloss. Er ist gesperrt.",
+            "Du kannst ihn lesen, aber nicht ändern. Er stimmt schon.",
+            "Lies ihn trotzdem genau. Dann weißt du, wo dein Teil anfängt."
+          ]
+        },
+        {
+          "heading": "Die offene Stelle",
+          "paragraphs": [
+            "Im Beispiel ist „Blüte suchen“ schon fertig. In „Felsen suchen“ fehlt noch eine Aktion.",
+            "Ohne Aktion bleibt der Panda stehen und kommt nie zum Felsen."
+          ],
+          "example": {
+            "views": ["table", "graph"],
+            "automaton": {
+              "startStateId": "h1",
+              "states": [
+                {
+                  "id": "h1",
+                  "name": "Blüte suchen",
+                  "selectedSensors": ["onBlossom"]
+                },
+                {
+                  "id": "h2",
+                  "name": "Felsen suchen",
+                  "selectedSensors": ["rockFront"]
+                }
+              ],
+              "transitions": [
+                {
+                  "id": "ht1",
+                  "from": "h1",
+                  "to": "h1",
+                  "conditions": {
+                    "onBlossom": false
+                  },
+                  "actions": ["move"]
+                },
+                {
+                  "id": "ht2",
+                  "from": "h1",
+                  "to": "h2",
+                  "conditions": {
+                    "onBlossom": true
+                  },
+                  "actions": ["pickBlossom"]
+                },
+                {
+                  "id": "ht3",
+                  "from": "h2",
+                  "to": "h2",
+                  "conditions": {
+                    "rockFront": false
+                  },
+                  "actions": []
+                },
+                {
+                  "id": "ht4",
+                  "from": "h2",
+                  "to": "STOP",
+                  "conditions": {
+                    "rockFront": true
+                  },
+                  "actions": []
+                }
+              ]
+            }
+          },
+          "task": {
+            "text": "Gib der ersten Regel von „Felsen suchen“ die Aktion „Vorwärts“.",
+            "done": {
+              "type": "action",
+              "state": 1,
+              "rule": 0,
+              "action": "move"
+            }
+          }
+        },
+        {
+          "heading": "Was offen ist",
+          "paragraphs": [
+            "Die Aufgabe sagt dir, was noch fehlt.",
+            "Im nächsten Level hat der zweite Zustand schon seinen Sensor. Er braucht nur noch Regeln."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L61-von-hand",
+      "title": "Gehört das Wort dazu?",
+      "lead": "Bevor du einen Automaten baust, entscheidest du selbst. Gehört ein Wort dazu oder nicht?",
+      "sections": [
+        {
+          "heading": "Von Hand entscheiden",
+          "paragraphs": [
+            "Die Aufgabe beschreibt, welche Wörter dazugehören.",
+            "Schau dir jedes Wort an und sag Ja oder Nein. Erst danach zeigt „Prüfen“, ob du richtig liegst.",
+            "Im nächsten Level baust du einen Automaten. Er soll genau so entscheiden wie du."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L63-gleich-oder-verschieden",
+      "title": "Zwei Automaten vergleichen",
+      "lead": "Mia und Ben haben je einen Automaten gebaut. Die Automaten sehen verschieden aus. Sagen sie trotzdem immer dasselbe?",
+      "sections": [
+        {
+          "heading": "Gleichwertig",
+          "terms": ["gleichwertig"],
+          "paragraphs": [
+            "Zwei Automaten sind gleichwertig, wenn sie bei jedem Wort dieselbe Antwort geben.",
+            "Die beiden dürfen ganz verschieden aussehen. Einer hat vielleicht eine Falle, der andere ein stilles Nein."
+          ]
+        },
+        {
+          "heading": "Ein Wort mit Unterschied",
+          "paragraphs": [
+            "Sagt bei einem Wort einer Ja und der andere Nein? Dann sind sie nicht gleichwertig.",
+            "So ein Wort ist ein Gegenbeispiel. Ein einziges genügt.",
+            "Probier zuerst kurze Wörter, dann längere. Findest du keins? Dann sagen die beiden vielleicht immer dasselbe."
           ]
         }
       ]

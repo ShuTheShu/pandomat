@@ -80,12 +80,12 @@ test('the learning path is a garden path map with chapters, branches and a sugge
   // The section is located by its heading, not getByRole('region'): in Playwright's Firefox build a
   // region role query followed by axe on this page crashed the content process (progress.md, M5).
   const path = page.locator('section', { has: page.getByRole('heading', { level: 2, name: 'Lernpfad' }) })
-  await expect(path.locator('.station:not(.is-lesson)')).toHaveCount(53)
+  await expect(path.locator('.station:not(.is-lesson)')).toHaveCount(63)
   // Every introduction is a book station of its own (ADR-048).
-  await expect(path.locator('.station.is-lesson')).toHaveCount(30)
+  await expect(path.locator('.station.is-lesson')).toHaveCount(36)
   await expect(path.getByRole('heading', { level: 3 })).toHaveCount(10)
   await expect(path.getByRole('heading', { level: 3 }).first()).toHaveText('Kapitel 1 Den Panda kennenlernen')
-  await expect(path).toContainText('0 von 53 Leveln abgeschlossen')
+  await expect(path).toContainText('0 von 63 Leveln abgeschlossen')
   // Main levels are numbered; optional "Knobel" levels branch off without a number.
   await expect(station(page, 'Erste Schritte')).toHaveAccessibleName(
     /^Level 1: Erste Schritte\s*, Noch nicht begonnen, Schwierigkeit 0 von 5$/,
@@ -95,7 +95,7 @@ test('the learning path is a garden path map with chapters, branches and a sugge
     /^Einführung: Willkommen im Garten\s*, noch nicht gelesen, als Nächstes empfohlen$/,
   )
   await expect(station(page, 'Lücken füllen')).toHaveAccessibleName(/^Knobel Lücken füllen\s*, /)
-  await expect(path.locator('.station.is-optional:not(.is-lesson)')).toHaveCount(9)
+  await expect(path.locator('.station.is-optional:not(.is-lesson)')).toHaveCount(10)
   await expect(page.getByText('automatisch in diesem Browser gespeichert')).toBeVisible()
   await expectAccessible(page, 'learn list')
 })
@@ -205,7 +205,7 @@ test('"Alle Welten testen" unlocks after the selected world passed; passing all 
   await expect(summary(page)).toContainText('2 von 2 Pflichtwelten bestanden.')
   await expect(summary(page).getByRole('status')).toContainText('Level geschafft!')
   await expect(page.locator('.level-header')).toContainText('Abgeschlossen ✓')
-  await expect(summary(page).getByRole('link', { name: 'Weiter mit „Eine Blüte aufnehmen“' })).toBeVisible()
+  await expect(summary(page).getByRole('link', { name: 'Weiter mit „Hört der Panda auf?“' })).toBeVisible()
   await stayAfterCompletion(page)
 
   // Changing the program makes the results outdated instead of silently keeping them.

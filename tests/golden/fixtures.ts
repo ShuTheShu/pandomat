@@ -10,6 +10,7 @@ import type {
   WordSymbol,
   World,
 } from '../../src/core/types'
+import type { DistinguishAnswer } from '../../src/simulation/distinguish'
 
 const load = (path: string): unknown => JSON.parse(readFileSync(path, 'utf8'))
 
@@ -56,6 +57,18 @@ export interface ReferenceSolution {
   readonly automaton: Automaton
 }
 
+/** The reference answer of a „Gleich oder verschieden?“ level (PD-034, ADR-099). */
+export interface ReferenceAnswer {
+  readonly levelId: string
+  readonly revision: number
+  readonly answer: DistinguishAnswer
+}
+
+type ReferenceEntry = ReferenceSolution | ReferenceAnswer
+
+const referenceEntries = (): readonly ReferenceEntry[] =>
+  (load('fixtures/levels/seed-reference-automata.json') as { solutions: ReferenceEntry[] }).solutions
+
 export const engineCases = (): readonly EngineCase[] =>
   (load('fixtures/golden/engine-cases.json') as { cases: EngineCase[] }).cases
 
@@ -65,8 +78,12 @@ export const automatonCases = (): readonly AutomatonCase[] =>
 export const seedLevels = (): readonly Level[] =>
   (load('src/content/levels/builtin-levels.json') as { levels: Level[] }).levels
 
+/** Reference automata of build levels (PD-003); predict levels need none, distinguish levels store an answer. */
 export const referenceSolutions = (): readonly ReferenceSolution[] =>
-  (load('fixtures/levels/seed-reference-automata.json') as { solutions: ReferenceSolution[] }).solutions
+  referenceEntries().filter((e): e is ReferenceSolution => 'automaton' in e)
+
+export const referenceAnswers = (): readonly ReferenceAnswer[] =>
+  referenceEntries().filter((e): e is ReferenceAnswer => 'answer' in e)
 
 export interface AcceptorCase {
   readonly id: string

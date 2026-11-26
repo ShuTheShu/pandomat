@@ -6,8 +6,9 @@ JSON change plus tests; no component knows a level id. This keeps content review
 programmers, lets the same engine check every level in CI, and keeps the path map and the book free
 of hand-made graphics.
 
-Current size: 53 built-in levels (5 direct-control, 36 program, 12 acceptor) in 10 chapters, 9 of
-them optional, 30 introductions and 42 glossary terms.
+Current size: 63 built-in levels (5 direct-control, 43 program, 15 acceptor) in 10 chapters, 10 of
+them optional, 36 introductions and 47 glossary terms. By task type (PD-034): 57 build levels (two of
+them fix, one complete, three continue), 5 predict levels and 1 distinguish level.
 
 ## Where content lives
 
@@ -57,7 +58,7 @@ validation, because it ships with the app and is fully checked in CI.
 | [`lessons.json`](../../src/content/lessons.json) | `{ lessons: Lesson[] }` (type in [`core/lesson.ts`](../../src/core/lesson.ts)) | „Einführung“ pages: title, lead, sections with paragraphs, example automata (optionally with `maxActionsPerRule` to show the split into single steps), figures, small worlds and „Probier es aus“ tasks ([ADR-046](../decisions/ADR-046-lessons-before-levels.md)). |
 | [`glossary.json`](../../src/content/glossary.json) | `{ terms: [{ id, term, text, sensor? }] }` | The „Lexikon“ (glossary) in the help. A term with `sensor` unlocks that sensor in the program editor from the level that introduces it ([ADR-045](../decisions/ADR-045-tester-feedback-sensors-demo-table-touch.md)). |
 | [`task-retell.json`](../../src/content/task-retell.json) | `{ retell: { [levelId]: string } }` | „Was muss ich nochmal tun?“ (what do I have to do again?) in the help: the task in simpler words ([ADR-047](../decisions/ADR-047-one-help-and-three-ways-in.md)). |
-| [`fixtures/levels/seed-reference-automata.json`](../../fixtures/levels/seed-reference-automata.json) | `{ solutions: [{ levelId, revision, automaton }] }` | One reference automaton per built-in level and revision. Used only by tests and the Python validator; never shipped, so solutions are not part of the bundle (PD-003, [ADR-017](../decisions/ADR-017-bundled-level-reference-solutions.md)). |
+| [`fixtures/levels/seed-reference-automata.json`](../../fixtures/levels/seed-reference-automata.json) | `{ solutions: [{ levelId, revision, automaton \| answer }] }` | One reference automaton per built-in build level and revision, one reference answer per distinguish level; predict levels have none (PD-034). Used only by tests and the Python validator; never shipped, so solutions are not part of the bundle (PD-003, [ADR-017](../decisions/ADR-017-bundled-level-reference-solutions.md)). |
 
 Derived behaviour that depends only on this data:
 
@@ -76,7 +77,7 @@ Derived behaviour that depends only on this data:
 
 | Test | Checks |
 |---|---|
-| [`tests/golden/reference-levels.test.ts`](../../tests/golden/reference-levels.test.ts) | Every built-in level has a reference automaton for its revision that passes all required test worlds with `checkLevel`; broken solutions fail and name level and world. |
+| [`tests/golden/reference-levels.test.ts`](../../tests/golden/reference-levels.test.ts) | Every built-in level is valid; every build level has a reference automaton for its revision that passes all required test worlds with `checkLevel` and respects its locks; start programs of fix and complete levels fail; continue levels start with the predecessor's reference; every predict question is defined and traceable (at most 30 steps); stored distinguish answers are the computed ones; the PD-008 coverage rules hold for build levels; broken solutions fail and name level and world. |
 | [`tests/golden/acceptor-levels.test.ts`](../../tests/golden/acceptor-levels.test.ts) | Each acceptor reference decides exactly the language of its description, compared with a hand-written predicate (`LANGUAGES`) on all short words; trivial automata never pass; every help stage occurs; the stage never goes down within a chapter. |
 | [`tests/golden/learn-path.test.ts`](../../tests/golden/learn-path.test.ts) | The path lists every built-in level exactly once, in the order of `builtin-levels.json`; chapters start with a main level; concepts exist and are introduced once; difficulty 0 means direct control and comes first; references use only offered actions; every level has a story and at least two hints; sentences stay short enough for children from 10. |
 | [`tests/golden/lessons.test.ts`](../../tests/golden/lessons.test.ts) | Introductions exist where the path needs them, use glossary terms only, have valid examples with the level's sensors that do not solve the level, and tasks that are open at the start and can be done. |
@@ -97,7 +98,10 @@ Derived behaviour that depends only on this data:
 2. **Add the reference automaton** for `(levelId, revision)` to
    `fixtures/levels/seed-reference-automata.json`. For direct-control levels it is a plain action
    sequence within the step limit; program references may use action sequences unless the level
-   sets `maxActionsPerRule`.
+   sets `maxActionsPerRule`. A level with a start program (`start`, PD-034) needs a reference that
+   keeps the start program's ids and respects its `locks`. A predict level (`task.type: 'predict'`)
+   needs no entry; a distinguish level stores `{ levelId, revision, answer }` instead
+   ([`src/content/README.md`](../../src/content/README.md)).
 3. **Place it on the path** in `src/content/learn-path.json`: chapter, `optional` if it is a side
    level, `concepts` for new glossary terms, `actions` if it unlocks actions.
 4. **New terms** go into `src/content/glossary.json` (with `sensor` if the term is a sensor).

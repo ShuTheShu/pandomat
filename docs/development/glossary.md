@@ -31,6 +31,13 @@ Binding mapping between the English terms used in the documentation, the German 
 | one action per rule | Eine Aktion pro Regel | `maxActionsPerRule`, `ProgramRules`, `programRulesOf(level)` | level rule of program levels (PD-011, ADR-091) |
 | split into single steps | In Einzelschritte aufteilen | `splitActions` | turns an action sequence into a chain of helper states |
 | equally powerful | Gleich mächtig | – | glossary term of the one-action chapter (PD-032) |
+| prediction | Vorhersage | `task.type: 'predict'`, `expectedAnswer` | „Was passiert?“ levels (PD-034, ADR-098) |
+| question | Frage | `Question` (`task.questions[]`) | the answer is computed, never stored |
+| start program | Startprogramm | `start` (`LevelStart`, `start.automaton`) | `purpose`: `fix` / `complete` / `continue` (ADR-096, ADR-097) |
+| bug in the program | Fehler im Programm | `start.purpose: 'fix'` | glossary term of the first fix level |
+| locked | gesperrt | `locks` (`EditLocks`: `editable`, `lockedStates`, `lockedRules`) | blocks completion, never a run (`LOCKED_PART_CHANGED`) |
+| infinite loop | Endlosschleife | `cycle` (`runToCompletion(…, { detectCycles: true })`) | the outcome `neverStops` needs a proven cycle |
+| equivalent | gleichwertig | `equivalent` (`acceptorsEquivalent`) | two acceptors with the same verdict on every word (ADR-099) |
 | condition (yes / no / any) | Bedingung (ja / nein / egal) | `conditions` (`true` / `false` / `'any'`) | |
 | next state | Folgezustand | `to` | |
 | transition table | Übergangstabelle | `transitionTable` | a view, not a separate model |

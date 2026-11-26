@@ -6,7 +6,7 @@ Panda Garden is a German-language, offline-capable learning environment for dete
 
 **What the app does:**
 
-- **Learning path:** 53 levels in 10 chapters, laid out as a garden path with optional puzzle branches, with hints, a glossary and animated test runs.
+- **Learning path:** 63 levels in 10 chapters, laid out as a garden path with optional puzzle branches, with hints, a glossary and animated test runs.
 - **Sandbox:** world editor, table, graph and debugger.
 - **Custom levels:** create them and share them as a file or a pack.
 - **Storage:** automatic, on the device, with backup. No account, no cloud, no telemetry.

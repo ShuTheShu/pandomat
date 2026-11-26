@@ -52,12 +52,20 @@
           "levelId": "L16-kehrtwende"
         },
         {
+          "levelId": "L54-was-passiert",
+          "concepts": ["vorhersage"]
+        },
+        {
           "levelId": "L48-anleitung-bis-zum-felsen",
           "concepts": ["sensor", "sensor-felsen-vorne", "bedingung", "schleife"]
         },
         {
           "levelId": "L01-vor-dem-felsen",
           "concepts": ["testwelt"]
+        },
+        {
+          "levelId": "L55-hoert-er-auf",
+          "concepts": ["endlosschleife"]
         }
       ]
     },
@@ -75,6 +83,10 @@
         },
         {
           "levelId": "L17-bluetenreihe"
+        },
+        {
+          "levelId": "L56-loch-in-der-reihe",
+          "concepts": ["fehler-im-programm"]
         },
         {
           "levelId": "L03-zwei-blueten",
@@ -101,6 +113,10 @@
         {
           "levelId": "L49-anleitung-erst-bluete-dann-felsen",
           "concepts": ["zustandswechsel"]
+        },
+        {
+          "levelId": "L57-ergaenze-bonsai",
+          "concepts": ["gesperrt"]
         },
         {
           "levelId": "L08-bluete-zum-bonsai"
@@ -150,10 +166,16 @@
           "optional": true
         },
         {
+          "levelId": "L58-die-verflixte-dritte"
+        },
+        {
           "levelId": "L27-hin-und-zurueck"
         },
         {
           "levelId": "L28-gerade-oder-ungerade"
+        },
+        {
+          "levelId": "L59-spur-lesen"
         }
       ]
     },
@@ -189,6 +211,9 @@
           "concepts": ["eine-aktion", "gleich-maechtig"]
         },
         {
+          "levelId": "L60-wie-viele-schritte"
+        },
+        {
           "levelId": "L51-bluetenreihe-einzeln"
         },
         {
@@ -210,6 +235,9 @@
           "concepts": ["wort", "zeichen"]
         },
         {
+          "levelId": "L61-von-hand"
+        },
+        {
           "levelId": "L34-das-erste-zeichen",
           "concepts": ["akzeptor", "wortende-regel"]
         },
@@ -226,6 +254,9 @@
           "concepts": ["akzeptierender-zustand", "leeres-wort"]
         },
         {
+          "levelId": "L62-ungerade-viele"
+        },
+        {
           "levelId": "L38-keine-zwei-luecken",
           "concepts": ["fangzustand"]
         },
@@ -237,6 +268,11 @@
           "levelId": "L40-genau-zwei-blueten",
           "optional": true,
           "concepts": ["gegenbeispiel"]
+        },
+        {
+          "levelId": "L63-gleich-oder-verschieden",
+          "optional": true,
+          "concepts": ["gleichwertig"]
         },
         {
           "levelId": "L41-abwechselnd",

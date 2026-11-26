@@ -1119,7 +1119,7 @@
     },
     {
       "levelId": "L09-spiegelbild",
-      "revision": 1,
+      "revision": 2,
       "automaton": {
         "startStateId": "S0",
         "states": [
@@ -3376,7 +3376,7 @@
     },
     {
       "levelId": "L50-kehrtwende-einzeln",
-      "revision": 1,
+      "revision": 2,
       "automaton": {
         "startStateId": "S0",
         "states": [
@@ -3740,6 +3740,296 @@
               "move"
             ]
           }
+        ]
+      }
+    },
+    {
+      "levelId": "L56-loch-in-der-reihe",
+      "revision": 1,
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "Pflanzen",
+            "selectedSensors": [
+              "rockFront"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "S0",
+            "conditions": {
+              "rockFront": false
+            },
+            "actions": [
+              "placeBlossom",
+              "move"
+            ]
+          },
+          {
+            "id": "t2",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true
+            },
+            "actions": [
+              "placeBlossom"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L57-ergaenze-bonsai",
+      "revision": 1,
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "Blüte suchen",
+            "selectedSensors": [
+              "onBlossom"
+            ]
+          },
+          {
+            "id": "S1",
+            "name": "Bonsai suchen",
+            "selectedSensors": [
+              "bonsaiFront"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "S0",
+            "conditions": {
+              "onBlossom": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t2",
+            "from": "S0",
+            "to": "S1",
+            "conditions": {
+              "onBlossom": true
+            },
+            "actions": [
+              "pickBlossom"
+            ]
+          },
+          {
+            "id": "t3",
+            "from": "S1",
+            "to": "S1",
+            "conditions": {
+              "bonsaiFront": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t4",
+            "from": "S1",
+            "to": "STOP",
+            "conditions": {
+              "bonsaiFront": true
+            },
+            "actions": [
+              "placeBlossom"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L58-die-verflixte-dritte",
+      "revision": 1,
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "Noch keine",
+            "selectedSensors": [
+              "onBlossom"
+            ]
+          },
+          {
+            "id": "S1",
+            "name": "Eine gesehen",
+            "selectedSensors": [
+              "onBlossom"
+            ]
+          },
+          {
+            "id": "S2",
+            "name": "Zwei gesehen",
+            "selectedSensors": [
+              "onBlossom"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "S0",
+            "conditions": {
+              "onBlossom": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t2",
+            "from": "S0",
+            "to": "S1",
+            "conditions": {
+              "onBlossom": true
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t3",
+            "from": "S1",
+            "to": "S1",
+            "conditions": {
+              "onBlossom": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t4",
+            "from": "S1",
+            "to": "S2",
+            "conditions": {
+              "onBlossom": true
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t5",
+            "from": "S2",
+            "to": "S2",
+            "conditions": {
+              "onBlossom": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t6",
+            "from": "S2",
+            "to": "STOP",
+            "conditions": {
+              "onBlossom": true
+            },
+            "actions": []
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L62-ungerade-viele",
+      "revision": 1,
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "g",
+        "states": [
+          {
+            "id": "g",
+            "name": "gerade",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          },
+          {
+            "id": "u",
+            "name": "ungerade",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          }
+        ],
+        "transitions": [
+          {
+            "id": "g1",
+            "from": "g",
+            "to": "u",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "g0",
+            "from": "g",
+            "to": "g",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "u1",
+            "from": "u",
+            "to": "g",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "u0",
+            "from": "u",
+            "to": "u",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L63-gleich-oder-verschieden",
+      "revision": 1,
+      "answer": {
+        "kind": "word",
+        "word": [
+          "pink",
+          "pink",
+          "pink"
         ]
       }
     }

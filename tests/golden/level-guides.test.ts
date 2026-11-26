@@ -1,5 +1,6 @@
 // Step-by-step guides (PD-013): following every guide with the real editor commands leads, step by
-// step, to a program that completes the level; each step is done exactly by what it asks for.
+// step, to a program that completes the level; each step is done exactly by what it asks for. A level
+// with a start program (PD-034) is followed from its start program, as the learner sees it.
 import { describe, expect, it } from 'vitest'
 import { BUILTIN_LEVELS } from '../../src/content/levels'
 import { currentGuideStep, guideTargetKey, type GuideStep } from '../../src/core/guide'
@@ -12,6 +13,7 @@ import {
 } from '../../src/state/program-editor'
 import { checkLevel, checkTestCase } from '../../src/simulation/level-checker'
 import { followGuideStep } from '../../src/state/guide-demo'
+import { programEditorStateFrom } from '../../src/state/projects'
 
 const guided = BUILTIN_LEVELS.filter((l) => l.guide !== undefined)
 
@@ -40,7 +42,12 @@ describe('level guides', () => {
     (_id, level) => {
       const guide = level.guide
       if (guide === undefined) throw new Error('no guide')
-      const store = createProgramEditorStore(initialProgramEditorState())
+      const start = level.start?.automaton
+      const store = createProgramEditorStore(
+        start === undefined
+          ? initialProgramEditorState()
+          : programEditorStateFrom({ automaton: start, layout: {} }),
+      )
       const confirmed = new Set<number>()
       const run = () => ({ ran: false, passed: passedMain(level, store) })
       guide.steps.forEach((step, i) => {

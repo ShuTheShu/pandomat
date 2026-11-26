@@ -66,9 +66,24 @@
       "text": "Ein Level hat oft mehrere Testwelten. Dein Programm muss in allen Pflichtwelten funktionieren. Deshalb hilft es nicht, Schritte abzuzählen."
     },
     {
+      "id": "vorhersage",
+      "term": "Vorhersage",
+      "text": "Du sagst vorher, was ein Programm tun wird. Erst danach lässt du es laufen. So merkst du, ob du das Programm wirklich verstehst."
+    },
+    {
+      "id": "endlosschleife",
+      "term": "Endlosschleife",
+      "text": "Ein Programm, das nie anhält. Der Panda kommt immer wieder in dieselbe Lage und macht alles noch einmal. Das kann man vorhersagen, ohne ewig zu warten."
+    },
+    {
       "id": "schrittlimit",
       "term": "Schrittlimit",
       "text": "Jede Testwelt erlaubt nur eine bestimmte Zahl von Schritten. Hält der Panda bis dahin nicht an, ist der Test nicht bestanden. So bleibt kein Programm ewig hängen."
+    },
+    {
+      "id": "fehler-im-programm",
+      "term": "Fehler im Programm",
+      "text": "Das Programm tut etwas anderes, als es soll. Oft steckt der Fehler in einer einzigen Regel. Eine gute Testwelt macht ihn sichtbar."
     },
     {
       "id": "egal",
@@ -84,6 +99,11 @@
       "id": "zustandswechsel",
       "term": "Zustandswechsel",
       "text": "Eine Regel kann in einen anderen Zustand führen. Ab dann gelten dessen Regeln. So erledigt der Panda mehrere Aufgaben nacheinander."
+    },
+    {
+      "id": "gesperrt",
+      "term": "gesperrt",
+      "text": "Ein gesperrter Teil des Programms ist schon fertig. Du kannst ihn lesen, aber nicht ändern. Ein Schloss zeigt ihn an."
     },
     {
       "id": "merkzeichen",
@@ -164,6 +184,11 @@
       "id": "gegenbeispiel",
       "term": "Gegenbeispiel",
       "text": "Ein Wort, bei dem ein Automat falsch antwortet. Ein einziges Gegenbeispiel zeigt, dass er die Sprache nicht erkennt."
+    },
+    {
+      "id": "gleichwertig",
+      "term": "gleichwertig",
+      "text": "Zwei Automaten sind gleichwertig, wenn sie bei jedem Wort dasselbe sagen. Dabei dürfen die beiden ganz verschieden aussehen."
     },
     {
       "id": "bluetensorte",

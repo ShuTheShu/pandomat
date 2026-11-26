@@ -15,19 +15,19 @@ The garden has no wall: whoever walks out on the right comes back in on the left
 - There is **no account**. Everything is stored only in this browser on this device.
 
 ## Learning
-Under **„Lernen“ (Learn)**, a garden path leads through 53 levels in 10 chapters; 9 of them are optional puzzle levels.
+Under **„Lernen“ (Learn)**, a garden path leads through 63 levels in 10 chapters; 10 of them are optional puzzle levels.
 
 | Chapter | Levels | Content |
 |---|---|---|
 | 1 „Den Panda kennenlernen“ (Meet the panda) | 5 | Steering with buttons, without any program (difficulty 0) |
-| 2 „Erste Programme“ (First programs) | 7 | one rule, several actions in one rule, the first sensor; with two **guide levels** |
-| 3 „Blüten sammeln und pflanzen“ (Collecting and planting blossoms) | 5 (1 puzzle) | several sensors, „egal“ (any) in conditions |
-| 4 „Bonsai im Kübel“ (Bonsai in a pot) | 4 | pushing, hidden blossoms, adding states and changing between them (with a guide) |
-| 5 „Wege finden“ (Finding paths) | 6 (1 puzzle) | detours, gaps, back and forth, laps across the edge |
-| 6 „Zählen und merken“ (Counting and remembering) | 4 (1 puzzle) | states as memory: counting, even/odd |
+| 2 „Erste Programme“ (First programs) | 9 | one rule, several actions in one rule, the first sensor; with two **guide levels**; „Was passiert?“ (What happens?): predict a given program, also one that never stops |
+| 3 „Blüten sammeln und pflanzen“ (Collecting and planting blossoms) | 6 (1 puzzle) | several sensors, „egal“ (any) in conditions; find the bug in a given program |
+| 4 „Bonsai im Kübel“ (Bonsai in a pot) | 5 | pushing, hidden blossoms, adding states and changing between them (with a guide); complete a half-given program |
+| 5 „Wege finden“ (Finding paths) | 6 (1 puzzle) | detours, gaps, back and forth, laps across the edge; „Spiegelbild“ (Mirror image) builds on the program of „Durch die Lücke“ (Through the gap) |
+| 6 „Zählen und merken“ (Counting and remembering) | 6 (1 puzzle) | states as memory: counting, even/odd; a counting bug to find, reading a run step by step |
 | 7 „Labyrinthe“ (Mazes) | 4 (2 puzzles) | the right-hand rule |
-| 8 „Eine Aktion pro Regel“ (One action per rule) | 4 (1 puzzle) | known tasks again, but each rule may do only one action: action sequences become chains of states; both kinds of automata are equally powerful |
-| 9 „Wörter und Sprachen“ (Words and languages) | 9 (2 puzzles) | acceptors: read a bed and say yes or no, in four help stages |
+| 8 „Eine Aktion pro Regel“ (One action per rule) | 5 (1 puzzle) | known tasks again, but each rule may do only one action: action sequences become chains of states (the first one by hand, from the own program of „Kehrtwende“ (U-turn)); both kinds of automata are equally powerful, the chains need more steps |
+| 9 „Wörter und Sprachen“ (Words and languages) | 12 (3 puzzles) | acceptors: read a bed and say yes or no, in four help stages; first by hand, then with an automaton; the complement by changing only the yes states; comparing two acceptors |
 | 10 „Bunte Beete“ (Colorful beds) | 5 (1 puzzle) | pink and white blossoms, the sensor „Blüte?“ (Blossom?), three symbols |
 
 - Branches marked with a **puzzle piece** are optional puzzle levels. All levels are open at any time; the path is a recommendation.

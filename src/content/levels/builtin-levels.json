@@ -1172,6 +1172,152 @@
     {
       "format": "panda-garden-level",
       "schemaVersion": 1,
+      "id": "L54-was-passiert",
+      "revision": 1,
+      "metadata": {
+        "title": "Was passiert?",
+        "description": "Hier ist schon ein Programm. Es hat nur eine Regel mit sechs Aktionen. Lies es, bevor der Panda losläuft. Sag vorher: Wo steht er am Ende, und wohin schaut er? Und wie endet der Lauf, wenn ein Felsen im Weg steht?",
+        "difficulty": 1,
+        "story": "Ich habe einen Plan. Weißt du schon, wo ich lande?",
+        "author": "Panda Garden",
+        "tags": ["vorhersage"]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 6,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 3,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 4,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 1,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              }
+            ]
+          },
+          "maxSteps": 20
+        },
+        {
+          "id": "felsen-im-weg",
+          "name": "Felsen im Weg",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 6,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 3,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 2,
+                "y": 1
+              },
+              {
+                "x": 4,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 1,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              }
+            ]
+          },
+          "maxSteps": 20
+        }
+      ],
+      "task": {
+        "type": "predict",
+        "program": {
+          "startStateId": "S0",
+          "states": [
+            {
+              "id": "S0",
+              "name": "Plan",
+              "selectedSensors": []
+            }
+          ],
+          "transitions": [
+            {
+              "id": "t1",
+              "from": "S0",
+              "to": "STOP",
+              "conditions": {},
+              "actions": ["turnLeft", "turnLeft", "move", "move", "pickBlossom", "turnLeft"]
+            }
+          ]
+        },
+        "questions": [
+          {
+            "id": "q1",
+            "kind": "endCell",
+            "testCaseId": "main"
+          },
+          {
+            "id": "q2",
+            "kind": "endFacing",
+            "testCaseId": "main"
+          },
+          {
+            "id": "q3",
+            "kind": "outcome",
+            "testCaseId": "felsen-im-weg"
+          }
+        ]
+      },
+      "hints": [
+        "Geh die Aktionen der Reihe nach durch. Zeig dabei mit dem Finger auf die Welt.",
+        "Zweimal links drehen ist eine halbe Drehung. Danach schaut der Panda zur Blüte hin.",
+        "Steht ein Felsen im Weg, kann der Panda nicht vorwärts. Das ist ein Fehler, und der Lauf endet."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
       "id": "L48-anleitung-bis-zum-felsen",
       "revision": 1,
       "metadata": {
@@ -1652,6 +1798,181 @@
     {
       "format": "panda-garden-level",
       "schemaVersion": 1,
+      "id": "L55-hoert-er-auf",
+      "revision": 1,
+      "metadata": {
+        "title": "Hört der Panda auf?",
+        "description": "Das Programm kennst du aus „Vor dem Felsen anhalten“. Sag vorher, wo der Panda in den ersten beiden Welten anhält. In der dritten Welt fehlt der Felsen. Hört der Panda dort jemals auf?",
+        "difficulty": 1,
+        "story": "Ohne Felsen laufe ich und laufe ich und laufe ich …",
+        "author": "Panda Garden",
+        "tags": ["vorhersage"]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 5,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 3,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 2,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 80
+        },
+        {
+          "id": "variant-1",
+          "name": "Testwelt 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 5,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 4,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 3,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 80
+        },
+        {
+          "id": "ohne-felsen",
+          "name": "Ohne Felsen",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 5,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [],
+            "bonsais": [],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              }
+            ]
+          },
+          "maxSteps": 80
+        }
+      ],
+      "task": {
+        "type": "predict",
+        "program": {
+          "startStateId": "S0",
+          "states": [
+            {
+              "id": "S0",
+              "name": "Start",
+              "selectedSensors": ["rockFront"]
+            }
+          ],
+          "transitions": [
+            {
+              "id": "t1",
+              "from": "S0",
+              "to": "STOP",
+              "conditions": {
+                "rockFront": true
+              },
+              "actions": []
+            },
+            {
+              "id": "t2",
+              "from": "S0",
+              "to": "S0",
+              "conditions": {
+                "rockFront": false
+              },
+              "actions": ["move"]
+            }
+          ]
+        },
+        "questions": [
+          {
+            "id": "q1",
+            "kind": "endCell",
+            "testCaseId": "main"
+          },
+          {
+            "id": "q2",
+            "kind": "endCell",
+            "testCaseId": "variant-1"
+          },
+          {
+            "id": "q3",
+            "kind": "outcome",
+            "testCaseId": "ohne-felsen"
+          }
+        ]
+      },
+      "hints": [
+        "Die Regel mit „Stopp“ passt nur, wenn direkt vor dem Panda ein Felsen steht.",
+        "In der dritten Welt gibt es keinen Felsen. Und der Garten hat keinen Rand.",
+        "Der Panda kommt immer wieder an seinem Startfeld vorbei. Das ist eine Endlosschleife."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
       "id": "L02-eine-bluete",
       "revision": 1,
       "metadata": {
@@ -2112,6 +2433,206 @@
         "Kein Felsen vorne: Blüte ablegen, dann Vorwärts. Felsen vorne: Blüte ablegen und Stopp.",
         "Ein Zustand mit dem Sensor „Felsen vorne“ genügt."
       ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L56-loch-in-der-reihe",
+      "revision": 1,
+      "metadata": {
+        "title": "Das Loch in der Reihe",
+        "description": "Wie in „Blütenreihe“ soll auf deinem Startfeld und auf jedem Feld bis zum Felsen eine Blüte liegen. Auch das Feld direkt vor dem Felsen bekommt eine. Das Programm hier hat einen Fehler. Teste es, finde den Fehler und repariere ihn.",
+        "difficulty": 1,
+        "story": "Meine Blütenreihe hat ein Loch. Wo nur?",
+        "author": "Panda Garden",
+        "tags": ["fehler-finden"]
+      },
+      "start": {
+        "purpose": "fix",
+        "automaton": {
+          "startStateId": "S0",
+          "states": [
+            {
+              "id": "S0",
+              "name": "Pflanzen",
+              "selectedSensors": ["rockFront"]
+            }
+          ],
+          "transitions": [
+            {
+              "id": "t1",
+              "from": "S0",
+              "to": "S0",
+              "conditions": {
+                "rockFront": false
+              },
+              "actions": ["placeBlossom", "move"]
+            },
+            {
+              "id": "t2",
+              "from": "S0",
+              "to": "STOP",
+              "conditions": {
+                "rockFront": true
+              },
+              "actions": []
+            }
+          ]
+        }
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 7,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 4,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "blossomAt",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 2,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 3,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 40
+        },
+        {
+          "id": "variant-1",
+          "name": "Testwelt 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 8,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 7,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "blossomAt",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 2,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 3,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 4,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 5,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 6,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 40
+        }
+      ],
+      "hints": [
+        "Teste das Programm und schau genau hin: Welches Feld bleibt leer?",
+        "Das leere Feld liegt direkt vor dem Felsen. Welche Regel passt dort?",
+        "Die Regel für „Felsen vorne: ja“ braucht noch die Aktion „Blüte ablegen“."
+      ],
+      "guide": {
+        "mode": "onRequest",
+        "steps": [
+          {
+            "text": "Das Loch ist direkt vor dem Felsen. Dort passt die zweite Regel von {state0}. Wähle bei ihrer „Aktion“ den Eintrag „Blüte ablegen“.",
+            "target": {
+              "kind": "action",
+              "state": 0,
+              "rule": 1,
+              "index": 0
+            },
+            "done": {
+              "type": "action",
+              "state": 0,
+              "rule": 1,
+              "index": 0,
+              "action": "placeBlossom"
+            }
+          },
+          {
+            "text": "Repariert? Klicke auf den grünen Knopf „… testen“ und schau dem Panda zu.",
+            "target": {
+              "kind": "testWorld"
+            },
+            "done": {
+              "type": "passed"
+            }
+          }
+        ]
+      }
     },
     {
       "format": "panda-garden-level",
@@ -3044,6 +3565,291 @@
     {
       "format": "panda-garden-level",
       "schemaVersion": 1,
+      "id": "L57-ergaenze-bonsai",
+      "revision": 1,
+      "metadata": {
+        "title": "Ergänze: Bonsai suchen",
+        "description": "In gerader Linie vor dir liegt eine Blüte. In derselben Richtung steht weiter hinten ein Bonsai. Hebe die Blüte auf und gehe weiter, bis der Bonsai direkt vor dir steht. Lege die Blüte dort ab und bleib stehen. Der Zustand „Blüte suchen“ ist schon fertig und gesperrt. Ergänze die Regeln von „Bonsai suchen“.",
+        "difficulty": 2,
+        "story": "Die Blüte habe ich schon. Hilfst du mir zum Bonsai?",
+        "author": "Panda Garden",
+        "tags": ["ergaenzen"]
+      },
+      "start": {
+        "purpose": "complete",
+        "automaton": {
+          "startStateId": "S0",
+          "states": [
+            {
+              "id": "S0",
+              "name": "Blüte suchen",
+              "selectedSensors": ["onBlossom"]
+            },
+            {
+              "id": "S1",
+              "name": "Bonsai suchen",
+              "selectedSensors": ["bonsaiFront"]
+            }
+          ],
+          "transitions": [
+            {
+              "id": "t1",
+              "from": "S0",
+              "to": "S0",
+              "conditions": {
+                "onBlossom": false
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "t2",
+              "from": "S0",
+              "to": "S1",
+              "conditions": {
+                "onBlossom": true
+              },
+              "actions": ["pickBlossom"]
+            }
+          ]
+        }
+      },
+      "locks": {
+        "editable": ["addRules", "removeRules", "conditions", "actions", "targets"],
+        "lockedStates": ["S0"]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 7,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [],
+            "bonsais": [
+              {
+                "x": 6,
+                "y": 1
+              }
+            ],
+            "blossoms": [
+              {
+                "x": 2,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "blossomAt",
+                "x": 5,
+                "y": 1
+              },
+              {
+                "type": "pandaAt",
+                "x": 5,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 80
+        },
+        {
+          "id": "variant-1",
+          "name": "Testwelt 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 7,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 3,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [],
+            "bonsais": [
+              {
+                "x": 2,
+                "y": 1
+              }
+            ],
+            "blossoms": [
+              {
+                "x": 6,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "blossomAt",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "type": "pandaAt",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 80
+        }
+      ],
+      "hints": [
+        "„Blüte suchen“ ist fertig. Nach dem Aufheben geht es in „Bonsai suchen“ weiter.",
+        "„Bonsai suchen“ braucht zwei Regeln: eine für „Bonsai vorne: nein“ und eine für „ja“.",
+        "Kein Bonsai vorne: Vorwärts und in „Bonsai suchen“ bleiben. Bonsai vorne: Blüte ablegen, dann „Stopp“."
+      ],
+      "guide": {
+        "mode": "onRequest",
+        "steps": [
+          {
+            "text": "{state0} ist schon fertig. Jetzt bekommt {state1} eine Regel. Klicke unter {state1} auf „Regel … hinzufügen“.",
+            "target": {
+              "kind": "addRule",
+              "state": 1
+            },
+            "done": {
+              "type": "ruleCount",
+              "state": 1,
+              "min": 1
+            }
+          },
+          {
+            "text": "Stelle „Bonsai vorne“ auf „nein“.",
+            "target": {
+              "kind": "condition",
+              "state": 1,
+              "rule": 0,
+              "sensor": "bonsaiFront"
+            },
+            "done": {
+              "type": "condition",
+              "state": 1,
+              "rule": 0,
+              "sensor": "bonsaiFront",
+              "value": false
+            }
+          },
+          {
+            "text": "Wähle bei „Aktion“ den Eintrag „Vorwärts“.",
+            "target": {
+              "kind": "action",
+              "state": 1,
+              "rule": 0
+            },
+            "done": {
+              "type": "action",
+              "state": 1,
+              "rule": 0,
+              "action": "move"
+            }
+          },
+          {
+            "text": "Wähle als Folgezustand {state1}.",
+            "target": {
+              "kind": "target",
+              "state": 1,
+              "rule": 0
+            },
+            "done": {
+              "type": "target",
+              "state": 1,
+              "rule": 0,
+              "to": 1
+            }
+          },
+          {
+            "text": "Jetzt die Regel für den Bonsai: Klicke noch einmal auf „Regel … hinzufügen“.",
+            "target": {
+              "kind": "addRule",
+              "state": 1
+            },
+            "done": {
+              "type": "ruleCount",
+              "state": 1,
+              "min": 2
+            }
+          },
+          {
+            "text": "Stelle „Bonsai vorne“ auf „ja“.",
+            "target": {
+              "kind": "condition",
+              "state": 1,
+              "rule": 1,
+              "sensor": "bonsaiFront"
+            },
+            "done": {
+              "type": "condition",
+              "state": 1,
+              "rule": 1,
+              "sensor": "bonsaiFront",
+              "value": true
+            }
+          },
+          {
+            "text": "Wähle bei „Aktion“ den Eintrag „Blüte ablegen“.",
+            "target": {
+              "kind": "action",
+              "state": 1,
+              "rule": 1
+            },
+            "done": {
+              "type": "action",
+              "state": 1,
+              "rule": 1,
+              "action": "placeBlossom"
+            }
+          },
+          {
+            "text": "Wähle als Folgezustand „Stopp“.",
+            "target": {
+              "kind": "target",
+              "state": 1,
+              "rule": 1
+            },
+            "done": {
+              "type": "target",
+              "state": 1,
+              "rule": 1,
+              "to": -1
+            }
+          },
+          {
+            "text": "Dein Programm ist fertig. Klicke auf den grünen Knopf „… testen“ und schau dem Panda zu.",
+            "target": {
+              "kind": "testWorld"
+            },
+            "done": {
+              "type": "passed"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
       "id": "L08-bluete-zum-bonsai",
       "revision": 1,
       "metadata": {
@@ -3790,14 +4596,14 @@
       "format": "panda-garden-level",
       "schemaVersion": 1,
       "id": "L09-spiegelbild",
-      "revision": 1,
+      "revision": 2,
       "metadata": {
         "title": "Spiegelbild",
-        "description": "Diesmal verläuft die Felsenreihe rechts neben dir, wieder mit genau einer Lücke. Gehe an ihr entlang und drehe dich an der Lücke nach rechts. Gehe hindurch und halte an, sobald direkt vor dir ein Felsen steht. Die Lücke liegt in den Testwelten an verschiedenen Stellen im Garten.",
-        "difficulty": 3,
+        "description": "Diesmal verläuft die Felsenreihe rechts neben dir, wieder mit genau einer Lücke. Du startest mit deinem Programm aus „Durch die Lücke“. Gehe an der Reihe entlang und drehe dich an der Lücke nach rechts. Gehe hindurch und halte an, sobald direkt vor dir ein Felsen steht. Die Lücke liegt in den Testwelten an verschiedenen Stellen im Garten. Neue Zustände brauchst du nicht.",
+        "difficulty": 2,
         "story": "Und jetzt alles andersherum!",
         "author": "Panda Garden",
-        "tags": ["zustaende", "torus", "transfer"]
+        "tags": ["zustaende", "torus", "transfer", "weiterbauen"]
       },
       "testCases": [
         {
@@ -3919,9 +4725,69 @@
       ],
       "hints": [
         "Vergleiche mit „Durch die Lücke“: Welcher Sensor und welche Drehung ändern sich?",
-        "Statt „Felsen links“ brauchst du „Felsen rechts“.",
+        "Statt „Felsen links“ brauchst du „Felsen rechts“. Die Zustände bleiben, wie sie sind.",
         "An der Lücke drehst du dich nach rechts."
-      ]
+      ],
+      "start": {
+        "purpose": "continue",
+        "automaton": {
+          "startStateId": "S0",
+          "states": [
+            {
+              "id": "S0",
+              "name": "Entlang",
+              "selectedSensors": ["rockLeft"]
+            },
+            {
+              "id": "S1",
+              "name": "Hindurch",
+              "selectedSensors": ["rockFront"]
+            }
+          ],
+          "transitions": [
+            {
+              "id": "t1",
+              "from": "S0",
+              "to": "S0",
+              "conditions": {
+                "rockLeft": true
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "t2",
+              "from": "S0",
+              "to": "S1",
+              "conditions": {
+                "rockLeft": false
+              },
+              "actions": ["turnLeft", "move"]
+            },
+            {
+              "id": "t3",
+              "from": "S1",
+              "to": "S1",
+              "conditions": {
+                "rockFront": false
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "t4",
+              "from": "S1",
+              "to": "STOP",
+              "conditions": {
+                "rockFront": true
+              },
+              "actions": []
+            }
+          ]
+        },
+        "fromLevel": "L07-durch-die-luecke"
+      },
+      "locks": {
+        "editable": ["sensors", "conditions", "actions"]
+      }
     },
     {
       "format": "panda-garden-level",
@@ -4848,6 +5714,307 @@
     {
       "format": "panda-garden-level",
       "schemaVersion": 1,
+      "id": "L58-die-verflixte-dritte",
+      "revision": 1,
+      "metadata": {
+        "title": "Die verflixte dritte Blüte",
+        "description": "Wie in „Die dritte Blüte“ soll der Panda auf der dritten Blüte anhalten. Er hebt keine Blüte auf. Dieses Programm klappt in der Hauptwelt. Teste auch die anderen Welten. Finde den Fehler und repariere ihn.",
+        "difficulty": 4,
+        "story": "In der Hauptwelt klappt es doch! Warum nicht überall?",
+        "author": "Panda Garden",
+        "tags": ["fehler-finden"]
+      },
+      "start": {
+        "purpose": "fix",
+        "automaton": {
+          "startStateId": "S0",
+          "states": [
+            {
+              "id": "S0",
+              "name": "Noch keine",
+              "selectedSensors": ["onBlossom"]
+            },
+            {
+              "id": "S1",
+              "name": "Eine gesehen",
+              "selectedSensors": ["onBlossom"]
+            },
+            {
+              "id": "S2",
+              "name": "Zwei gesehen",
+              "selectedSensors": ["onBlossom"]
+            }
+          ],
+          "transitions": [
+            {
+              "id": "t1",
+              "from": "S0",
+              "to": "S0",
+              "conditions": {
+                "onBlossom": false
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "t2",
+              "from": "S0",
+              "to": "S1",
+              "conditions": {
+                "onBlossom": true
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "t3",
+              "from": "S1",
+              "to": "S1",
+              "conditions": {
+                "onBlossom": false
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "t4",
+              "from": "S1",
+              "to": "S2",
+              "conditions": {
+                "onBlossom": true
+              },
+              "actions": ["move", "move"]
+            },
+            {
+              "id": "t5",
+              "from": "S2",
+              "to": "S2",
+              "conditions": {
+                "onBlossom": false
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "t6",
+              "from": "S2",
+              "to": "STOP",
+              "conditions": {
+                "onBlossom": true
+              },
+              "actions": []
+            }
+          ]
+        }
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 10,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 2,
+                "y": 1
+              },
+              {
+                "x": 3,
+                "y": 1
+              },
+              {
+                "x": 6,
+                "y": 1
+              },
+              {
+                "x": 8,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 6,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 2,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 3,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 6,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 8,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 40
+        },
+        {
+          "id": "variant-1",
+          "name": "Testwelt 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 10,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 1,
+                "y": 1
+              },
+              {
+                "x": 4,
+                "y": 1
+              },
+              {
+                "x": 5,
+                "y": 1
+              },
+              {
+                "x": 7,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 5,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 4,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 5,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 7,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 40
+        },
+        {
+          "id": "variant-2",
+          "name": "Testwelt 3",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 8,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 3,
+                "y": 1
+              },
+              {
+                "x": 4,
+                "y": 1
+              },
+              {
+                "x": 5,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 5,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 3,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 4,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 5,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 40
+        }
+      ],
+      "hints": [
+        "Teste jede Welt. Wo hält der Panda an der falschen Stelle an?",
+        "Schau dir die Welten an, in denen es schiefgeht. Dort liegt die dritte Blüte direkt neben der zweiten.",
+        "Im Zustand „Eine gesehen“ geht der Panda auf einer Blüte zwei Felder weit. So springt er über die nächste Blüte."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
       "id": "L27-hin-und-zurueck",
       "revision": 1,
       "metadata": {
@@ -5199,6 +6366,184 @@
         "Du musst nicht zählen. Es reicht, dir zu merken: gerade oder ungerade?",
         "Zwei Zustände: „gerade“ und „ungerade“. Jede Blüte, die du aufhebst, wechselt den Zustand.",
         "Am Felsen drehst du dich im Zustand „gerade“ nach links und im Zustand „ungerade“ nach rechts."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L59-spur-lesen",
+      "revision": 1,
+      "metadata": {
+        "title": "Spur lesen",
+        "description": "Hier ist ein Programm wie in „Gerade oder ungerade?“. Lies es und verfolge den Weg des Pandas. In welchem Zustand ist er nach Schritt 3? In welchem nach Schritt 6? Und wohin schaut er am Ende?",
+        "difficulty": 3,
+        "story": "Ich hinterlasse eine Spur. Kannst du sie lesen?",
+        "author": "Panda Garden",
+        "tags": ["vorhersage"]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 10,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 7,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 1,
+                "y": 1
+              },
+              {
+                "x": 3,
+                "y": 1
+              },
+              {
+                "x": 4,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              },
+              {
+                "type": "pandaAt",
+                "x": 6,
+                "y": 1
+              },
+              {
+                "type": "pandaFacing",
+                "direction": "south"
+              }
+            ]
+          },
+          "maxSteps": 60
+        }
+      ],
+      "task": {
+        "type": "predict",
+        "program": {
+          "startStateId": "S0",
+          "states": [
+            {
+              "id": "S0",
+              "name": "Gerade",
+              "selectedSensors": ["onBlossom", "rockFront"]
+            },
+            {
+              "id": "S1",
+              "name": "Ungerade",
+              "selectedSensors": ["onBlossom", "rockFront"]
+            }
+          ],
+          "transitions": [
+            {
+              "id": "t1",
+              "from": "S0",
+              "to": "S1",
+              "conditions": {
+                "onBlossom": true,
+                "rockFront": "any"
+              },
+              "actions": ["pickBlossom"]
+            },
+            {
+              "id": "t2",
+              "from": "S0",
+              "to": "S0",
+              "conditions": {
+                "onBlossom": false,
+                "rockFront": false
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "t3",
+              "from": "S0",
+              "to": "STOP",
+              "conditions": {
+                "onBlossom": false,
+                "rockFront": true
+              },
+              "actions": ["turnLeft"]
+            },
+            {
+              "id": "t4",
+              "from": "S1",
+              "to": "S0",
+              "conditions": {
+                "onBlossom": true,
+                "rockFront": "any"
+              },
+              "actions": ["pickBlossom"]
+            },
+            {
+              "id": "t5",
+              "from": "S1",
+              "to": "S1",
+              "conditions": {
+                "onBlossom": false,
+                "rockFront": false
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "t6",
+              "from": "S1",
+              "to": "STOP",
+              "conditions": {
+                "onBlossom": false,
+                "rockFront": true
+              },
+              "actions": ["turnRight"]
+            }
+          ]
+        },
+        "questions": [
+          {
+            "id": "q1",
+            "kind": "stateAfter",
+            "testCaseId": "main",
+            "step": 3
+          },
+          {
+            "id": "q2",
+            "kind": "stateAfter",
+            "testCaseId": "main",
+            "step": 6
+          },
+          {
+            "id": "q3",
+            "kind": "endFacing",
+            "testCaseId": "main"
+          }
+        ]
+      },
+      "hints": [
+        "Jede Regel, die passt, ist ein Schritt. Zähle beim Lesen mit.",
+        "Auch das Aufheben einer Blüte ist ein Schritt. Danach wechselt der Zustand.",
+        "Am Felsen dreht sich der Panda im Zustand „Gerade“ nach links. Im Zustand „Ungerade“ dreht er sich nach rechts."
       ]
     },
     {
@@ -7804,14 +9149,14 @@
       "format": "panda-garden-level",
       "schemaVersion": 1,
       "id": "L50-kehrtwende-einzeln",
-      "revision": 1,
+      "revision": 2,
       "metadata": {
         "title": "Kehrtwende in Einzelschritten",
-        "description": "Wie in „Kehrtwende“: Direkt vor dir steht ein Felsen. Zwei Felder hinter dir liegt eine Blüte. Drehe dich um, gehe zur Blüte, hebe sie auf und halte an. Neu: Jede Regel darf hier nur eine Aktion haben.",
-        "difficulty": 3,
+        "description": "Wie in „Kehrtwende“: Direkt vor dir steht ein Felsen. Zwei Felder hinter dir liegt eine Blüte. Drehe dich um, gehe zur Blüte, hebe sie auf und halte an. Du startest mit deinem Programm aus „Kehrtwende“. Neu: Jede Regel darf hier nur eine Aktion haben. Teile die Aktionsfolge von Hand in eine Kette von Zuständen auf.",
+        "difficulty": 2,
         "story": "Heute mache ich alles der Reihe nach. Eins nach dem anderen!",
         "author": "Panda Garden",
-        "tags": ["eine-aktion"]
+        "tags": ["eine-aktion", "weiterbauen"]
       },
       "maxActionsPerRule": 1,
       "testCases": [
@@ -7901,13 +9246,13 @@
       "hints": [
         "Jede Aktion bekommt einen eigenen Zustand. Jeder Zustand gibt an den nächsten weiter.",
         "Du brauchst fünf Zustände: Links drehen, Links drehen, Vorwärts, Vorwärts, Blüte aufheben.",
-        "Schreib zuerst alle Aktionen in eine Regel. Dann hilft dir „In Einzelschritte aufteilen“."
+        "Die erste Regel behält nur „Links drehen“ und führt in den zweiten Zustand. Die letzte Regel führt nach „Stopp“."
       ],
       "guide": {
         "mode": "onRequest",
         "steps": [
           {
-            "text": "Jede Regel darf hier nur eine Aktion haben. Fünf Aktionen brauchen fünf Zustände: links, links, vorwärts, vorwärts, aufheben. Klicke auf „Zustand hinzufügen“, bis es fünf sind.",
+            "text": "Die Regel von {state0} hat fünf Aktionen. Hier darf jede Regel nur eine haben. Klicke auf „Zustand hinzufügen“, bis es fünf Zustände sind.",
             "target": {
               "kind": "addState"
             },
@@ -7917,29 +9262,19 @@
             }
           },
           {
-            "text": "Jetzt bekommt {state0} eine Regel. Klicke unter {state0} auf „Regel … hinzufügen“.",
-            "target": {
-              "kind": "addRule",
-              "state": 0
-            },
-            "done": {
-              "type": "ruleCount",
-              "state": 0,
-              "min": 1
-            }
-          },
-          {
-            "text": "Wähle bei „Aktion“ den Eintrag „Links drehen“.",
+            "text": "{state0} behält nur das erste „Links drehen“. Wähle bei der zweiten Aktion „– entfernen –“, bis keine Aktion mehr folgt.",
             "target": {
               "kind": "action",
               "state": 0,
-              "rule": 0
+              "rule": 0,
+              "index": 1
             },
             "done": {
               "type": "action",
               "state": 0,
               "rule": 0,
-              "action": "turnLeft"
+              "index": 1,
+              "action": null
             }
           },
           {
@@ -7969,7 +9304,7 @@
             }
           },
           {
-            "text": "Wähle bei „Aktion“ den Eintrag „Links drehen“. Zweimal links drehen ist eine halbe Drehung.",
+            "text": "Wähle bei „Aktion“ den Eintrag „Links drehen“.",
             "target": {
               "kind": "action",
               "state": 1,
@@ -8126,7 +9461,175 @@
             }
           }
         ]
+      },
+      "offerSplit": false,
+      "start": {
+        "purpose": "continue",
+        "automaton": {
+          "startStateId": "S0",
+          "states": [
+            {
+              "id": "S0",
+              "name": "Los",
+              "selectedSensors": []
+            }
+          ],
+          "transitions": [
+            {
+              "id": "t1",
+              "from": "S0",
+              "to": "STOP",
+              "conditions": {},
+              "actions": ["turnLeft", "turnLeft", "move", "move", "pickBlossom"]
+            }
+          ]
+        },
+        "fromLevel": "L16-kehrtwende"
       }
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L60-wie-viele-schritte",
+      "revision": 1,
+      "metadata": {
+        "title": "Wie viele Schritte?",
+        "description": "In „Kehrtwende“ hat eine einzige Regel alle fünf Aktionen gemacht. Das war ein Schritt. In diesem Programm macht jede Regel nur eine Aktion. Wo landet der Panda? Und wie viele Schritte braucht er jetzt?",
+        "difficulty": 2,
+        "story": "Gleiche Wirkung, mehr Schritte. Stimmt das?",
+        "author": "Panda Garden",
+        "tags": ["eine-aktion", "vorhersage"]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 6,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 3,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 4,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 1,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              }
+            ]
+          },
+          "maxSteps": 20
+        }
+      ],
+      "task": {
+        "type": "predict",
+        "program": {
+          "startStateId": "S0",
+          "states": [
+            {
+              "id": "S0",
+              "name": "Links 1",
+              "selectedSensors": []
+            },
+            {
+              "id": "t1-2",
+              "name": "Links 2",
+              "selectedSensors": []
+            },
+            {
+              "id": "t1-3",
+              "name": "Vorwärts 1",
+              "selectedSensors": []
+            },
+            {
+              "id": "t1-4",
+              "name": "Vorwärts 2",
+              "selectedSensors": []
+            },
+            {
+              "id": "t1-5",
+              "name": "Aufheben",
+              "selectedSensors": []
+            }
+          ],
+          "transitions": [
+            {
+              "id": "t1",
+              "from": "S0",
+              "to": "t1-2",
+              "conditions": {},
+              "actions": ["turnLeft"]
+            },
+            {
+              "id": "t1-2",
+              "from": "t1-2",
+              "to": "t1-3",
+              "conditions": {},
+              "actions": ["turnLeft"]
+            },
+            {
+              "id": "t1-3",
+              "from": "t1-3",
+              "to": "t1-4",
+              "conditions": {},
+              "actions": ["move"]
+            },
+            {
+              "id": "t1-4",
+              "from": "t1-4",
+              "to": "t1-5",
+              "conditions": {},
+              "actions": ["move"]
+            },
+            {
+              "id": "t1-5",
+              "from": "t1-5",
+              "to": "STOP",
+              "conditions": {},
+              "actions": ["pickBlossom"]
+            }
+          ]
+        },
+        "questions": [
+          {
+            "id": "q1",
+            "kind": "endCell",
+            "testCaseId": "main"
+          },
+          {
+            "id": "q2",
+            "kind": "steps",
+            "testCaseId": "main"
+          }
+        ]
+      },
+      "hints": [
+        "Der Panda tut dasselbe wie in „Kehrtwende“. Er landet also auf demselben Feld.",
+        "Jede Regel ist ein Schritt, auch wenn sie nur eine Aktion hat.",
+        "Fünf Aktionen in fünf Regeln sind fünf Schritte. Mit der Aktionsfolge war es nur einer."
+      ]
     },
     {
       "format": "panda-garden-level",
@@ -8873,6 +10376,118 @@
     {
       "format": "panda-garden-level",
       "schemaVersion": 1,
+      "id": "L61-von-hand",
+      "revision": 1,
+      "metadata": {
+        "title": "Ja oder Nein? Von Hand",
+        "description": "Hier gibt es noch keinen Automaten. Du entscheidest selbst. Ein Wort gehört zur Sprache, wenn sein erstes Feld eine Blüte hat. Das leere Wort gehört nicht dazu. Sag bei jedem Wort: Ja oder Nein?",
+        "difficulty": 2,
+        "story": "Erst denke ich selbst nach. Dann baue ich den Automaten.",
+        "author": "Panda Garden",
+        "tags": ["vorhersage", "akzeptor"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "explicit",
+        "words": [
+          {
+            "id": "w1",
+            "word": [],
+            "expected": "reject"
+          },
+          {
+            "id": "w2",
+            "word": ["pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w3",
+            "word": ["none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w4",
+            "word": ["pink", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w5",
+            "word": ["none", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w6",
+            "word": ["pink", "none", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w7",
+            "word": ["none", "pink", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w8",
+            "word": ["pink", "pink", "pink", "none"],
+            "expected": "accept"
+          }
+        ]
+      },
+      "task": {
+        "type": "predict",
+        "questions": [
+          {
+            "id": "q1",
+            "kind": "belongs",
+            "testCaseId": "w1"
+          },
+          {
+            "id": "q2",
+            "kind": "belongs",
+            "testCaseId": "w2"
+          },
+          {
+            "id": "q3",
+            "kind": "belongs",
+            "testCaseId": "w3"
+          },
+          {
+            "id": "q4",
+            "kind": "belongs",
+            "testCaseId": "w4"
+          },
+          {
+            "id": "q5",
+            "kind": "belongs",
+            "testCaseId": "w5"
+          },
+          {
+            "id": "q6",
+            "kind": "belongs",
+            "testCaseId": "w6"
+          },
+          {
+            "id": "q7",
+            "kind": "belongs",
+            "testCaseId": "w7"
+          },
+          {
+            "id": "q8",
+            "kind": "belongs",
+            "testCaseId": "w8"
+          }
+        ]
+      },
+      "hints": [
+        "Schau nur auf das erste Feld des Wortes. Der Rest ist egal.",
+        "Liegt auf dem ersten Feld eine Blüte, heißt es Ja. Ist es leer, heißt es Nein.",
+        "Das leere Wort hat gar kein erstes Feld. Darum heißt es dort Nein."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
       "id": "L34-das-erste-zeichen",
       "revision": 1,
       "metadata": {
@@ -9233,6 +10848,161 @@
     {
       "format": "panda-garden-level",
       "schemaVersion": 1,
+      "id": "L62-ungerade-viele",
+      "revision": 1,
+      "metadata": {
+        "title": "Ungerade viele Blüten",
+        "description": "Jetzt andersherum: Dein Automat sagt Ja, wenn eine ungerade Anzahl Blüten im Beet liegt. Du startest mit deinem Automaten aus „Gerade viele Blüten“. Du darfst nur ändern, welche Zustände Ja-Zustände sind.",
+        "difficulty": 3,
+        "story": "Aus gerade wird ungerade. Wie viel muss ich ändern?",
+        "author": "Panda Garden",
+        "tags": ["akzeptor", "weiterbauen"]
+      },
+      "mode": "acceptor",
+      "start": {
+        "purpose": "continue",
+        "automaton": {
+          "kind": "acceptor",
+          "startStateId": "g",
+          "states": [
+            {
+              "id": "g",
+              "name": "gerade",
+              "selectedSensors": ["blossomKind"],
+              "accepting": true
+            },
+            {
+              "id": "u",
+              "name": "ungerade",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            }
+          ],
+          "transitions": [
+            {
+              "id": "g1",
+              "from": "g",
+              "to": "u",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "g0",
+              "from": "g",
+              "to": "g",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "u1",
+              "from": "u",
+              "to": "g",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "u0",
+              "from": "u",
+              "to": "u",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            }
+          ]
+        },
+        "fromLevel": "L37-gerade-bluetenzahl"
+      },
+      "locks": {
+        "editable": ["accepting"]
+      },
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "acceptingStates",
+        "words": [
+          {
+            "id": "w1",
+            "word": [],
+            "expected": "reject"
+          },
+          {
+            "id": "w2",
+            "word": ["pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w3",
+            "word": ["none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w4",
+            "word": ["pink", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w5",
+            "word": ["pink", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w6",
+            "word": ["none", "pink", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w7",
+            "word": ["pink", "none", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w8",
+            "word": ["pink", "pink", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w9",
+            "word": ["none", "pink", "pink", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w10",
+            "word": ["pink", "none", "pink", "none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w11",
+            "word": ["pink", "pink", "pink", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w12",
+            "word": ["pink", "none", "none", "none", "none", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w13",
+            "word": ["none", "none", "pink", "none", "none"],
+            "expected": "accept"
+          }
+        ]
+      },
+      "hints": [
+        "Die Zustände „gerade“ und „ungerade“ zählen schon richtig. Nur die Antwort am Ende ändert sich.",
+        "Ein Wort mit ungerade vielen Blüten endet im Zustand „ungerade“.",
+        "Mach „ungerade“ zum Ja-Zustand und „gerade“ zu einem normalen Zustand."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
       "id": "L38-keine-zwei-luecken",
       "revision": 1,
       "metadata": {
@@ -9479,6 +11249,189 @@
         "Zähle mit Zuständen: keine, eine, zwei.",
         "Was passiert in „zwei“, wenn noch eine Blüte kommt? Du darfst die Regel weglassen.",
         "Suche ein Gegenbeispiel: Gibt es ein Wort, bei dem dein Automat falsch antwortet?"
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L63-gleich-oder-verschieden",
+      "revision": 1,
+      "metadata": {
+        "title": "Gleich oder verschieden?",
+        "description": "Mia und Ben haben einen Automaten für „Genau zwei Blüten“ gebaut. Die beiden sehen fast gleich aus. Sagen sie bei jedem Wort dasselbe? Finde ein Wort, bei dem sie verschieden antworten. Oder sag, dass die beiden immer dasselbe sagen.",
+        "difficulty": 4,
+        "story": "Zwei Automaten, ein Unterschied? Ich suche ihn!",
+        "author": "Panda Garden",
+        "tags": ["akzeptor", "vergleichen"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "words": []
+      },
+      "task": {
+        "type": "distinguish",
+        "programs": [
+          {
+            "kind": "acceptor",
+            "startStateId": "z0",
+            "states": [
+              {
+                "id": "z0",
+                "name": "keine",
+                "selectedSensors": ["blossomKind"],
+                "accepting": false
+              },
+              {
+                "id": "z1",
+                "name": "eine",
+                "selectedSensors": ["blossomKind"],
+                "accepting": false
+              },
+              {
+                "id": "z2",
+                "name": "zwei",
+                "selectedSensors": ["blossomKind"],
+                "accepting": true
+              }
+            ],
+            "transitions": [
+              {
+                "id": "a0",
+                "from": "z0",
+                "to": "z0",
+                "conditions": {
+                  "blossomKind": "none"
+                },
+                "actions": ["move"]
+              },
+              {
+                "id": "a1",
+                "from": "z0",
+                "to": "z1",
+                "conditions": {
+                  "blossomKind": "pink"
+                },
+                "actions": ["move"]
+              },
+              {
+                "id": "b0",
+                "from": "z1",
+                "to": "z1",
+                "conditions": {
+                  "blossomKind": "none"
+                },
+                "actions": ["move"]
+              },
+              {
+                "id": "b1",
+                "from": "z1",
+                "to": "z2",
+                "conditions": {
+                  "blossomKind": "pink"
+                },
+                "actions": ["move"]
+              },
+              {
+                "id": "c0",
+                "from": "z2",
+                "to": "z2",
+                "conditions": {
+                  "blossomKind": "none"
+                },
+                "actions": ["move"]
+              }
+            ]
+          },
+          {
+            "kind": "acceptor",
+            "startStateId": "z0",
+            "states": [
+              {
+                "id": "z0",
+                "name": "keine",
+                "selectedSensors": ["blossomKind"],
+                "accepting": false
+              },
+              {
+                "id": "z1",
+                "name": "eine",
+                "selectedSensors": ["blossomKind"],
+                "accepting": false
+              },
+              {
+                "id": "z2",
+                "name": "zwei oder mehr",
+                "selectedSensors": ["blossomKind"],
+                "accepting": true
+              }
+            ],
+            "transitions": [
+              {
+                "id": "a0",
+                "from": "z0",
+                "to": "z0",
+                "conditions": {
+                  "blossomKind": "none"
+                },
+                "actions": ["move"]
+              },
+              {
+                "id": "a1",
+                "from": "z0",
+                "to": "z1",
+                "conditions": {
+                  "blossomKind": "pink"
+                },
+                "actions": ["move"]
+              },
+              {
+                "id": "b0",
+                "from": "z1",
+                "to": "z1",
+                "conditions": {
+                  "blossomKind": "none"
+                },
+                "actions": ["move"]
+              },
+              {
+                "id": "b1",
+                "from": "z1",
+                "to": "z2",
+                "conditions": {
+                  "blossomKind": "pink"
+                },
+                "actions": ["move"]
+              },
+              {
+                "id": "c0",
+                "from": "z2",
+                "to": "z2",
+                "conditions": {
+                  "blossomKind": "none"
+                },
+                "actions": ["move"]
+              },
+              {
+                "id": "c1",
+                "from": "z2",
+                "to": "z2",
+                "conditions": {
+                  "blossomKind": "pink"
+                },
+                "actions": ["move"]
+              }
+            ]
+          }
+        ],
+        "names": ["Mia", "Ben"]
+      },
+      "hints": [
+        "Vergleiche die beiden Automaten Zustand für Zustand. Wo sind sie verschieden?",
+        "Bei Ben hat der letzte Zustand eine Regel für eine Blüte. Bei Mia fehlt sie.",
+        "Probier ein Wort mit drei Blüten."
       ]
     },
     {

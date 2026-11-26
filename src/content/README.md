@@ -1,3 +1,34 @@
 # `src/content` – shipped content
 
 Built-in levels of the learning path (`levels/builtin-levels.json`, PD-008). The learning path is in `learn-path.json`, the glossary in `glossary.json`. The introduction pages before levels with something new come from `lessons.json` (PD-016, ADR-046): title, introduction and sections with example programs and „Probier es aus“ (Try it out) tasks. `tests/golden/lessons.test.ts` checks them. Read-only; solvability is checked in CI with the unshipped reference automata from `fixtures/levels/` (PD-003). May import only types from `core/` (ADR-019).
+
+## Task types (PD-034)
+
+Most levels ask the learner to build a program from an empty table. The first wave of the further task types (ADR-096 to ADR-101) adds:
+
+| Level | Task type | Chapter | Path |
+|---|---|---|---|
+| `L54-was-passiert` „Was passiert?“ | predict: end cell, facing, outcome „Fehler“ (error) | 2 „Erste Programme“, after L16 | main |
+| `L55-hoert-er-auf` „Hört der Panda auf?“ | predict: end cells, outcome „hört nie auf“ (never stops, a proven cycle) | 2, after L01 | main |
+| `L56-loch-in-der-reihe` „Das Loch in der Reihe“ | fix (`start.purpose: 'fix'`) | 3 „Blüten sammeln und pflanzen“, after L17 | main |
+| `L57-ergaenze-bonsai` „Ergänze: Bonsai suchen“ | complete, the first state locked | 4 „Bonsai im Kübel“, directly before L08 | main |
+| `L09-spiegelbild` „Spiegelbild“ (revision 2) | continue from L07; only sensors, conditions and actions may change | 5 „Wege finden“ | main |
+| `L58-die-verflixte-dritte` „Die verflixte dritte Blüte“ | fix; the bug shows only where the third blossom lies next to the second | 6 „Zählen und merken“, after L25 and its puzzle L26 | main |
+| `L59-spur-lesen` „Spur lesen“ | predict: state after steps 3 and 6, facing | 6, after L28 | main |
+| `L50-kehrtwende-einzeln` „Kehrtwende in Einzelschritten“ (revision 2) | continue from L16 with `maxActionsPerRule: 1` and `offerSplit: false` (split by hand) | 8 „Eine Aktion pro Regel“ | main |
+| `L60-wie-viele-schritte` „Wie viele Schritte?“ | predict: end cell and step count of a one-action chain | 8, after L50 | main |
+| `L61-von-hand` „Ja oder Nein? Von Hand“ | predict without a program: only „Gehört das Wort dazu?“ (`belongs`) | 9 „Wörter und Sprachen“, right before L34 | main |
+| `L62-ungerade-viele` „Ungerade viele Blüten“ | continue from L37; only the Ja-Zustände (yes states) may change | 9, after L37 | main |
+| `L63-gleich-oder-verschieden` „Gleich oder verschieden?“ | distinguish L40's reference from „at least two“ | 9, after L40 | puzzle |
+
+Content rules for these levels:
+
+- **Before the first level of each type** there is an introduction: L54 (predict), L56 (fix), L57 (complete), L09 (continue, a new section in its existing introduction), L63 (distinguish). L55 introduces „Endlosschleife“ (infinite loop); L61 has a short page of its own.
+- **Answers are never stored** for predict levels; `expectedAnswer` computes them from the given program. Question runs have at most 30 steps, except „Wie endet der Lauf?“ (How does the run end?).
+- **Fix and complete start programs fail** at least one required world. A fix level's bug lies in one cell: in L56 the rule at the rock lacks „Blüte ablegen“ (put down blossom); in L58 the rule on the second blossom moves two fields and jumps over a third blossom right next to it.
+- **Continue levels start with the predecessor's reference** (`start.automaton`), and their references keep the state and rule ids of that program, so the locks compare by id.
+- **Guides:** L56, L57 and the rewritten guide of L50 start from the level's start program; `tests/golden/level-guides.test.ts` follows them from there. The tutorial L49 is followed by L57 (with a guide on request), then by L08.
+- **L60 has one program,** because a predict level shows exactly one: it asks for end cell and step count of the one-action chain of „Kehrtwende“ (U-turn). The task text names the step count of the sequence program („Das war ein Schritt“), so the learner compares „gleiche Wirkung, mehr Schritte“ (same effect, more steps) without a second program.
+- **Difficulty** (ADR-074 scale): predict levels rate the given program one lower, because reading is easier than writing (at least 1); complete and continue levels rate the reference one lower, because its structure is given; fix levels and the distinguish level rate the full program. This also moved L09 and L50 from 3 to 2.
+- **Coverage rules of PD-008** count only build levels.
+- **The distinguish answer** is stored next to the reference automata as `{levelId, revision, answer}` (`fixtures/levels/README.md`).

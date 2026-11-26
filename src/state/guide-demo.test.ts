@@ -37,8 +37,10 @@ describe('Vorführung', () => {
     expect(currentWorldResult(state.worldResults, state.selectedTestCaseId, automaton, level)?.outcome).toBe(
       'pass',
     )
-    // Nothing reached the learner: own program empty, no progress.
-    expect(currentAutomaton(own.program.getState()).transitions).toEqual([])
+    // Nothing reached the learner: own program still empty or the level's start program, no progress.
+    expect(currentAutomaton(own.program.getState()).transitions).toEqual(
+      level.start?.automaton.transitions ?? [],
+    )
     expect(statusOf(progress.getState(), level.id, level.revision)).toBe('notStarted')
     demos.getState().stop()
     expect(demos.getState().session).toBeUndefined()

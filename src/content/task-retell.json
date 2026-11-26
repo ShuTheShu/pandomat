@@ -24,7 +24,7 @@
     "L21-um-den-felsen": "Ein Felsen steht im Weg. Lauf in einem Bogen um ihn herum, dann weiter zur Blüte. Heb sie auf und bleib stehen.",
     "L22-felsen-slalom": "Diesmal stehen mehrere Felsen im Weg. Lauf um jeden herum und heb am Ende die Blüte auf.",
     "L07-durch-die-luecke": "Lauf an den Felsen links entlang. An der Lücke biegst du links ab. Danach läufst du bis zum nächsten Felsen.",
-    "L09-spiegelbild": "Wie bei der Lücke links, nur andersherum: Die Felsen sind rechts, also biegst du rechts ab.",
+    "L09-spiegelbild": "Nimm dein Programm von der linken Felsenreihe. Tausche links gegen rechts, beim Sensor und bei der Drehung.",
     "L23-hin-und-her": "Lauf bis zum Felsen vor dir. Dreh um und lauf zum anderen Felsen. Dort bleibst du stehen.",
     "L24-einmal-rundherum": "Lauf einmal ganz um den Garten, bis du wieder an deinem Start bist. Die Blüte unterwegs nimmst du mit.",
     "L25-die-dritte-bluete": "Zähl die Blüten, über die du läufst. Auf der dritten bleibst du stehen. Aufheben darfst du keine.",
@@ -49,9 +49,19 @@
     "L44-nach-weiss-kein-rosa": "Kommt nach einer weißen Blüte noch irgendwo eine rosa, ist die Antwort Nein. Sonst Ja.",
     "L45-keine-gleichen-nachbarn": "Liegen irgendwo zwei rosa oder zwei weiße Blüten direkt nebeneinander, ist die Antwort Nein. Sonst Ja.",
     "L46-zwei-mal-gerade": "Zähl rosa und weiße Blüten getrennt. Sind beide Zahlen gerade, ist die Antwort Ja. Sonst Nein.",
-    "L50-kehrtwende-einzeln": "Umdrehen, zwei Felder laufen, Blüte aufheben, stehen bleiben. Jede Regel macht nur eine Aktion.",
+    "L50-kehrtwende-einzeln": "Nimm dein Programm aus „Kehrtwende“. Mach aus der langen Regel eine Kette mit einer Aktion pro Regel.",
     "L51-bluetenreihe-einzeln": "Bis zum Felsen auf jedes Feld eine Blüte, auch auf dein Startfeld. Eine Aktion pro Regel.",
     "L52-hin-und-her-einzeln": "Zum Felsen, umdrehen, zum anderen Felsen. Dort stehen bleiben. Eine Aktion pro Regel.",
-    "L53-umweg-einzeln": "Außen um den Felsen herum, dann die Blüte holen und stehen bleiben. Eine Aktion pro Regel."
+    "L53-umweg-einzeln": "Außen um den Felsen herum, dann die Blüte holen und stehen bleiben. Eine Aktion pro Regel.",
+    "L54-was-passiert": "Lies die eine Regel. Sag vorher, wo der Panda landet und wohin er schaut.",
+    "L55-hoert-er-auf": "Wo hält der Panda an? Und hält er ohne Felsen überhaupt an?",
+    "L56-loch-in-der-reihe": "Das Programm vergisst ein Feld. Finde die Regel, der eine Aktion fehlt.",
+    "L57-ergaenze-bonsai": "Der erste Zustand ist fertig. Gib dem zweiten seine Regeln, damit die Blüte vor dem Bonsai landet.",
+    "L58-die-verflixte-dritte": "Das Programm zählt falsch, wenn Blüten nebeneinander liegen. Finde die Stelle und repariere sie.",
+    "L59-spur-lesen": "Zähl die Schritte mit. Merk dir, in welchem Zustand der Panda gerade ist.",
+    "L60-wie-viele-schritte": "Wo kommt der Panda an? Zähl die Regeln, die er nacheinander benutzt.",
+    "L61-von-hand": "Schau bei jedem Wort auf das erste Feld. Blüte heißt Ja, sonst Nein.",
+    "L62-ungerade-viele": "Behalte die Zustände. Tausche nur, welcher Zustand Ja sagt.",
+    "L63-gleich-oder-verschieden": "Such ein Wort, bei dem Mia und Ben verschieden antworten. Oder sag, dass es keins gibt."
   }
 }

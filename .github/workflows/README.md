@@ -14,7 +14,7 @@
 
 - the specification check (`tools/validate_bundle.py`)
 - type check, lint, format check
-- all unit, architecture and golden tests, including all 53 reference solutions with the real engine and the negative test (REF-01/02)
+- all unit, architecture and golden tests, including all 57 reference automata and the reference answer of the built-in levels with the real engine and the negative test (REF-01/02)
 - the license check (ADR-027)
 
 A missing or failing reference level turns CI red.

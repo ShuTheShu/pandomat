@@ -276,7 +276,7 @@ test('after much help, solving the level suggests trying it again alone', async 
   await page.goto('/#/learn/L04-bluete-ablegen/table')
   await expect(page.getByText('Noch keine Regel.')).toBeVisible()
   await page.goto('/#/learn')
-  await expect(page.getByText(/von 53 Leveln abgeschlossen/)).toHaveText(/^1 von 53/)
+  await expect(page.getByText(/von 63 Leveln abgeschlossen/)).toHaveText(/^1 von 63/)
 })
 
 test('the first introduction shows the garden and lets the learner steer in a small world', async ({
