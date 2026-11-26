@@ -2933,12 +2933,12 @@
       "format": "panda-garden-level",
       "schemaVersion": 1,
       "id": "L19-bis-zur-bluete-schieben",
-      "revision": 1,
+      "revision": 2,
       "metadata": {
         "title": "Bis zur Blüte schieben",
-        "description": "Direkt vor dir steht ein Bonsai. Weiter vorne in gerader Linie liegt eine Blüte. Schiebe den Bonsai vor dir her, bis du selbst auf der Blüte stehst, und halte dort an. Schiebst du den Bonsai über die Blüte, bleibt sie einfach liegen. Die Abstände sind in jeder Testwelt anders.",
-        "difficulty": 1,
-        "story": "Mein Bonsai soll hinter der Blüte stehen.",
+        "description": "Direkt vor dir steht ein Bonsai, hinter dir steht ein Felsen. Weiter vorne in gerader Linie liegt eine Blüte. Schiebe den Bonsai vor dir her, bis du selbst auf der Blüte stehst. Schiebst du den Bonsai über die Blüte, bleibt sie einfach liegen. Hebe die Blüte auf und drehe dich um. Gehe dann zurück, bis der Felsen direkt vor dir steht, und halte an. Die Abstände sind in jeder Testwelt anders.",
+        "difficulty": 2,
+        "story": "Die Blüte hole ich mir. Und dann schnell zurück!",
         "author": "Panda Garden",
         "tags": ["bonsai"]
       },
@@ -2950,54 +2950,6 @@
           "required": true,
           "visibility": "visible",
           "world": {
-            "width": 7,
-            "height": 3,
-            "topology": "torus",
-            "panda": {
-              "x": 0,
-              "y": 1,
-              "direction": "east"
-            },
-            "rocks": [],
-            "bonsais": [
-              {
-                "x": 1,
-                "y": 1
-              }
-            ],
-            "blossoms": [
-              {
-                "x": 4,
-                "y": 1
-              }
-            ]
-          },
-          "successCriteria": {
-            "all": [
-              {
-                "type": "haltedNormally"
-              },
-              {
-                "type": "pandaAt",
-                "x": 4,
-                "y": 1
-              },
-              {
-                "type": "bonsaiAt",
-                "x": 5,
-                "y": 1
-              }
-            ]
-          },
-          "maxSteps": 30
-        },
-        {
-          "id": "variant-1",
-          "name": "Testwelt 2",
-          "role": "additional",
-          "required": true,
-          "visibility": "visible",
-          "world": {
             "width": 8,
             "height": 3,
             "topology": "torus",
@@ -3006,7 +2958,12 @@
               "y": 1,
               "direction": "east"
             },
-            "rocks": [],
+            "rocks": [
+              {
+                "x": 0,
+                "y": 1
+              }
+            ],
             "bonsais": [
               {
                 "x": 2,
@@ -3015,7 +2972,7 @@
             ],
             "blossoms": [
               {
-                "x": 3,
+                "x": 5,
                 "y": 1
               }
             ]
@@ -3026,38 +2983,107 @@
                 "type": "haltedNormally"
               },
               {
-                "type": "pandaAt",
-                "x": 3,
-                "y": 1
+                "type": "noBlossomsRemaining"
               },
               {
                 "type": "bonsaiAt",
+                "x": 6,
+                "y": 1
+              },
+              {
+                "type": "pandaAt",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "type": "pandaFacing",
+                "direction": "west"
+              }
+            ]
+          },
+          "maxSteps": 40
+        },
+        {
+          "id": "variant-1",
+          "name": "Testwelt 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 9,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 3,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 1,
+                "y": 1
+              }
+            ],
+            "bonsais": [
+              {
                 "x": 4,
+                "y": 1
+              }
+            ],
+            "blossoms": [
+              {
+                "x": 6,
                 "y": 1
               }
             ]
           },
-          "maxSteps": 30
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              },
+              {
+                "type": "bonsaiAt",
+                "x": 7,
+                "y": 1
+              },
+              {
+                "type": "pandaAt",
+                "x": 2,
+                "y": 1
+              },
+              {
+                "type": "pandaFacing",
+                "direction": "west"
+              }
+            ]
+          },
+          "maxSteps": 40
         }
       ],
       "hints": [
-        "Der Sensor „Auf Blüte“ prüft dein eigenes Feld, nicht das Feld des Bonsais.",
-        "Nicht auf Blüte: Vorwärts. Auf Blüte: Stopp."
+        "Du brauchst zwei Sensoren: „Auf Blüte“ und „Felsen vorne“.",
+        "Auf der Blüte machst du in einer Regel drei Aktionen: Blüte aufheben, Links drehen, Links drehen. Der Felsen ist dabei egal.",
+        "Keine Blüte und kein Felsen: Vorwärts. Keine Blüte, aber Felsen vorne: Stopp."
       ]
     },
     {
       "format": "panda-garden-level",
       "schemaVersion": 1,
       "id": "L20-versteckte-bluete",
-      "revision": 1,
+      "revision": 2,
       "metadata": {
         "title": "Die versteckte Blüte",
-        "description": "In gerader Linie vor dir steht ein Bonsai. Unter ihm liegt eine Blüte versteckt. Gehe zum Bonsai und schiebe ihn ein Feld weiter. Dann stehst du auf der Blüte. Hebe sie auf und halte an. Der Bonsai steht in jeder Testwelt woanders.",
+        "description": "In gerader Linie vor dir steht ein Bonsai. Unter ihm liegt eine Blüte versteckt. Gehe zum Bonsai und schiebe ihn ein Feld weiter. Dann stehst du auf der Blüte. Hebe sie auf und halte an. Der Bonsai steht in jeder Testwelt woanders. Den Sensor „Auf Blüte“ hat der Panda hier nicht. Nutze den neuen Sensor „Bonsai vorne“.",
         "difficulty": 1,
         "story": "Ich glaube, unter dem Bonsai liegt eine Blüte versteckt.",
         "author": "Panda Garden",
         "tags": ["bonsai"]
       },
+      "allowedSensors": ["rockFront", "bonsaiFront"],
       "testCases": [
         {
           "id": "main",

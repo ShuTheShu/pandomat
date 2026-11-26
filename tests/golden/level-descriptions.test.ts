@@ -221,13 +221,23 @@ describe('task texts of the M6.5 levels match every test world', () => {
     }
   })
 
-  it('L19: a bonsai directly ahead, a blossom further on; distances differ', () => {
+  it('L19: a bonsai directly ahead, a blossom further on, a rock behind; distances differ', () => {
+    expect(description('L19-bis-zur-bluete-schieben')).toContain('hinter dir steht ein Felsen')
     const ds = worlds('L19-bis-zur-bluete-schieben').map((w) => {
       expect(lineAhead(w)[0]).toBe('bonsai')
-      expect(objectsAhead(w)).toEqual(['bonsai', 'blossom'])
-      return lineAhead(w).indexOf('blossom')
+      // Around the torus the line ahead ends at the rock behind the panda.
+      expect(objectsAhead(w)).toEqual(['bonsai', 'blossom', 'rock'])
+      expect(objectsAhead(w, opposite(w.panda.direction))[0]).toBe('rock')
+      return [lineAhead(w).indexOf('blossom'), lineAhead(w, opposite(w.panda.direction)).indexOf('rock')]
     })
-    expect(distinct(ds)).toBe(ds.length)
+    expect(distinct(ds.map(([blossom]) => blossom))).toBe(ds.length)
+    expect(distinct(ds.map(([, rock]) => rock))).toBe(ds.length)
+  })
+
+  it('L20: the task says that „Auf Blüte“ is not offered, and the level withholds it', () => {
+    expect(description('L20-versteckte-bluete')).toContain('Den Sensor „Auf Blüte“ hat der Panda hier nicht')
+    expect(level('L20-versteckte-bluete').allowedSensors).not.toContain('onBlossom')
+    expect(level('L20-versteckte-bluete').allowedSensors).toContain('bonsaiFront')
   })
 
   it('L20: a bonsai in line ahead with a blossom underneath, at different places', () => {

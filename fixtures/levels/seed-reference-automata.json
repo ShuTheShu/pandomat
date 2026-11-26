@@ -779,15 +779,16 @@
     },
     {
       "levelId": "L19-bis-zur-bluete-schieben",
-      "revision": 1,
+      "revision": 2,
       "automaton": {
         "startStateId": "S0",
         "states": [
           {
             "id": "S0",
-            "name": "Schieben",
+            "name": "Schieben und zurück",
             "selectedSensors": [
-              "onBlossom"
+              "onBlossom",
+              "rockFront"
             ]
           }
         ],
@@ -797,18 +798,34 @@
             "from": "S0",
             "to": "S0",
             "conditions": {
-              "onBlossom": false
+              "onBlossom": true,
+              "rockFront": "any"
+            },
+            "actions": [
+              "pickBlossom",
+              "turnLeft",
+              "turnLeft"
+            ]
+          },
+          {
+            "id": "t2",
+            "from": "S0",
+            "to": "S0",
+            "conditions": {
+              "onBlossom": false,
+              "rockFront": false
             },
             "actions": [
               "move"
             ]
           },
           {
-            "id": "t2",
+            "id": "t3",
             "from": "S0",
             "to": "STOP",
             "conditions": {
-              "onBlossom": true
+              "onBlossom": false,
+              "rockFront": true
             },
             "actions": []
           }
@@ -817,7 +834,7 @@
     },
     {
       "levelId": "L20-versteckte-bluete",
-      "revision": 1,
+      "revision": 2,
       "automaton": {
         "startStateId": "S0",
         "states": [
