@@ -1,20 +1,20 @@
-# Level-Editor und Testwelt-Konzept
+# Level editor and test world concept
 
-**Zugriff:** Eigener Modus `Level erstellen`, für alle Nutzer ohne Login. Hauptnavigation trennt Lernen, Sandbox und Level erstellen. Eingebaute Level schreibgeschützt; `Als eigenes Level kopieren` mit neuer ID.
+**Access:** a separate mode „Level erstellen“ (Create level), for all users without login. The main navigation separates learning, sandbox and creating levels. Built-in levels are read-only; „Als eigenes Level kopieren“ (Copy as custom level) creates a copy with a new ID.
 
-## Bereiche
+## Areas
 
-1. **Welt:** Raster und Grundobjekte/ Dekoration, Position/Blickrichtung, Undo/Redo.
-2. **Aufgabe:** Titel, Beschreibung, Schwierigkeit, Hinweise, maxSteps, vordefinierte Zielbedingungen.
-3. **Testwelten:** dieselben Regeln wie Hauptwelt; neue Welt anlegen/duplizieren; jede sichtbar, selektierbar, voll debuggbar.
-4. **Playtest:** Ein gemeinsamer Automat wird gegen jede Welt ausgeführt; Warnung für eigene Level ohne Referenzlösung.
+1. **World:** grid and basic objects/decoration, position/facing direction, undo/redo.
+2. **Task:** title, description, difficulty, hints, maxSteps, predefined goal conditions.
+3. **Test worlds:** the same rules as the main world; create/duplicate a world; each one visible, selectable and fully debuggable.
+4. **Playtest:** one shared automaton runs against every world; a warning for custom levels without a reference solution.
 
-Ein Level ist kein UI-Screenshot und kein ausführbares Skript. Verfügbare Erfolgskriterien sind enum-basiert und serialisierbar, kein `eval` und keine importierten Funktionen.
+A level is neither a UI screenshot nor an executable script. The available success criteria are enum-based and serializable; no `eval` and no imported functions.
 
-## Test- und Debugger-Lauf
+## Test and debugger run
 
-`Alle Welten testen` führt jede Pflichtwelt unabhängig in einem eigenen World-Snapshot mit dem unveränderten Automaten aus. Ergebnis zeigt `pass|fail|error|stepLimitExceeded|cancelled` (Definition: `specification/diagnostics-and-run-status.md` §8), Schritte und die spezifische fehlgeschlagene Bedingung. `Debuggen` öffnet die richtige Welt mit Snapshot/Automat und Einzelschritt-/Rückwärtssteuerung. Simulation ändert nie die Autorendaten.
+„Alle Welten testen“ (Test all worlds) runs every required world independently in its own world snapshot with the unchanged automaton. The result shows `pass|fail|error|stepLimitExceeded|cancelled` (definition: `specification/diagnostics-and-run-status.md` §8), the steps and the specific failed condition. „Debuggen“ (Debug) opens the correct world with snapshot/automaton and single-step/backward controls. Simulation never changes the author's data.
 
-## Export und Referenzlösung
+## Export and reference solution
 
-`.pglevel.json` speichert Aufgaben/Tests. `.pgpack.json` fasst Level zusammen. Lernfortschritt und Schülerprogramme sind *nicht* in Levelpaketen. Eingebaute Level müssen im Repo per Referenzautomat in CI validiert sein; eigene ohne Referenz zeigen transparent `Lösbarkeit nicht bestätigt`.
+`.pglevel.json` stores tasks/tests. `.pgpack.json` bundles levels. Learning progress and student programs are *not* in level packs. Built-in levels must be validated in the repo by a reference automaton in CI; custom levels without a reference transparently show „Lösbarkeit nicht bestätigt“ (Solvability not confirmed).

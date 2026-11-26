@@ -1,42 +1,42 @@
-# Sicherheit, Datenschutz und Wiederherstellung
+# Security, privacy and recovery
 
-**Status: Normativ** (erfüllt `requirements.md` §M). Grundlage: PD-004, PD-007, ADR-011, ADR-021, ADR-025, ADR-026.
+**Status: normative** (fulfills `requirements.md` §M). Basis: PD-004, PD-007, ADR-011, ADR-021, ADR-025, ADR-026.
 
-## Bedrohungsmodell
+## Threat model
 
-Panda Garden hat kein Backend, keine Konten und keine Netzwerkkommunikation außer dem Laden der App selbst. Relevante Risiken sind daher **manipulierte Austauschdateien** (Level, Pakete, Projekte, Backups von Dritten), **Datenverlust** auf dem Gerät und **versehentliches Überschreiben** beim Import.
+Panda Garden has no backend, no accounts and no network communication apart from loading the app itself. The relevant risks are therefore **manipulated exchange files** (levels, packs, projects, backups from third parties), **data loss** on the device and **accidental overwriting** during import.
 
-## Importierte Dateien
+## Imported files
 
-1. Dateigröße vor dem Lesen prüfen (PD-007), danach `JSON.parse` – nie `eval`, `new Function`, dynamisches `import()` oder HTML-Interpretation.
-2. Verschachtelungstiefe und Anzahlen prüfen, dann Schema (Ajv-Standalone), Migration, semantische Validierung.
-3. Alle Texte aus Dateien (Titel, Beschreibungen, Hinweise, Namen) werden ausschließlich als Text gerendert; kein `dangerouslySetInnerHTML`, kein Markdown-/HTML-Rendering in v1.
-4. Konflikte (gleiche ID) werden nie still aufgelöst: Behalten, als Kopie importieren oder nach ausdrücklicher Bestätigung ersetzen. Eingebaute Level können nicht ersetzt werden (PD-008).
-5. Fehlerhafte Dateien werden vollständig abgelehnt; es gibt keinen Teilimport innerhalb eines Dokuments. Bei Paketen und Backups zeigt die Vorschau je Element den Status.
+1. Check the file size before reading (PD-007), then `JSON.parse` – never `eval`, `new Function`, dynamic `import()` or HTML interpretation.
+2. Check nesting depth and counts, then schema (Ajv standalone), migration, semantic validation.
+3. All texts from files (titles, descriptions, hints, names) are rendered only as text; no `dangerouslySetInnerHTML`, no Markdown/HTML rendering in v1.
+4. Conflicts (same ID) are never resolved silently: keep, import as a copy, or replace after explicit confirmation. Built-in levels cannot be replaced (PD-008).
+5. Faulty files are rejected completely; there is no partial import within a document. For packs and backups, the preview shows the status of each item.
 
-Bösartige Fixtures (zu groß, zu tief, falsches Format, unbekannte Version, Skript-ähnliche Texte) gehören in die Testsuite (ADR-012).
+Malicious fixtures (too large, too deep, wrong format, unknown version, script-like texts) belong in the test suite (ADR-012).
 
 ## Content Security Policy
 
-Ziel für den Web-Build: `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'` – **ohne `unsafe-eval`**. Umgesetzt in M6 (ADR-033) als `<meta>`-Tag (zusätzlich `manifest-src 'self'`, `form-action 'none'`); `frame-ancestors` wirkt nur als HTTP-Header und wird beim Hosting gesetzt (Header-Werte in `docs/development/deployment.md`, ADR-036). Benötigt eine Bibliothek trotzdem `unsafe-eval` (z. B. ein PixiJS-Codepfad), wird zuerst deren CSP-sicherer Modus genutzt (bei PixiJS `pixi.js/unsafe-eval`-Import); andernfalls wird die Ausnahme hier dokumentiert.
+Target for the web build: `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'` – **without `unsafe-eval`**. Implemented in M6 (ADR-033) as a `<meta>` tag (additionally `manifest-src 'self'`, `form-action 'none'`); `frame-ancestors` only works as an HTTP header and is set at hosting time (header values in `docs/development/deployment.md`, ADR-036). If a library still needs `unsafe-eval` (e.g. a PixiJS code path), its CSP-safe mode is used first (for PixiJS the `pixi.js/unsafe-eval` import); otherwise the exception is documented here.
 
-## Datenschutz
+## Privacy
 
-Keine Analytik, keine Telemetrie, keine Drittanbieter-SDKs, keine externen Fonts oder CDNs. Alle Daten bleiben in IndexedDB auf dem Gerät. Exporte erzeugt die Nutzerin oder der Nutzer bewusst; Levelpakete enthalten keine Lernergebnisse (PROG-08).
+No analytics, no telemetry, no third-party SDKs, no external fonts or CDNs. All data stays in IndexedDB on the device. Users create exports deliberately; level packs contain no learning results (PROG-08).
 
-## Profile (PD-014, ADR-042)
+## Profiles (PD-014, ADR-042)
 
-Profile trennen die Daten mehrerer Kinder an einem Gerät. Sie sind **kein Zugriffsschutz**: kein Passwort, jede Person am Gerät kann jedes Profil öffnen. Jedes Profil hat eine eigene IndexedDB-Datenbank (`panda-garden` für das erste Profil, `panda-garden-profile-<id>` für weitere). Liste und aktives Profil stehen in `localStorage`. Geht die Liste verloren, findet die App vorhandene Profil-Datenbanken beim Start wieder (`indexedDB.databases()`, wo verfügbar). Ein Profil zu löschen löscht seine Datenbank; ist sie in einem anderen Tab offen, meldet die App das und löscht nichts.
+Profiles separate the data of several children on one device. They are **not access protection**: no password, anyone at the device can open any profile. Each profile has its own IndexedDB database (`panda-garden` for the first profile, `panda-garden-profile-<id>` for further ones). The list and the active profile are stored in `localStorage`. If the list is lost, the app finds existing profile databases again at startup (`indexedDB.databases()`, where available). Deleting a profile deletes its database; if it is open in another tab, the app reports this and deletes nothing.
 
-## Datenverlust und Wiederherstellung
+## Data loss and recovery
 
-- **Autosave:** gültige Dokumente werden nach 1 s Inaktivität (Debounce) und sofort bei `visibilitychange`/App-Pause gespeichert. Speichern erfolgt transaktional je Dokument; ein abgebrochener Schreibvorgang lässt die vorige Version intakt.
-- **Letzte Versionen:** je Projekt und eigenem Level werden die letzten 5 gespeicherten Versionen aufbewahrt (eine neue Version höchstens alle 2 Minuten, ADR-032); „Frühere Version wiederherstellen“ in der Projektbibliothek.
-- **Beschädigte Einträge:** Datensätze, die beim Laden die Validierung nicht bestehen, werden in einen Quarantänebereich verschoben, nicht gelöscht; die App startet trotzdem und bietet Export der Quarantäne als Datei an.
-- **Persistenter Speicher:** `navigator.storage.persist()` wird angefragt (ADR-026); das Ergebnis und ein Hinweis zu Browserdaten-Löschung, Deinstallation und Gerätewechsel stehen in den Einstellungen und vor dem ersten Speichern.
-- **Backup:** Vollständige Sicherung (`.pgbackup.json`) jederzeit über Einstellungen; die App erinnert nicht aufdringlich, zeigt aber das Datum der letzten Sicherung.
-- **Migration und Downgrade:** Migrationen laufen vor dem Start der Arbeitsbereiche; vorher wird automatisch eine interne Sicherung der alten Datenbankversion angelegt. Eine neuere Datenbank als die App führt zu schreibgeschütztem Modus (ADR-026).
+- **Autosave:** valid documents are saved after 1 s of inactivity (debounce) and immediately on `visibilitychange`/app pause. Saving is transactional per document; an aborted write leaves the previous version intact.
+- **Recent versions:** for each project and custom level, the last 5 saved versions are kept (a new version at most every 2 minutes, ADR-032); „Frühere Version wiederherstellen“ (Restore earlier version) in the project library.
+- **Damaged entries:** records that fail validation when loaded are moved to a quarantine area, not deleted; the app still starts and offers to export the quarantine as a file.
+- **Persistent storage:** `navigator.storage.persist()` is requested (ADR-026); the result and a note on clearing browser data, uninstalling and switching devices are shown in the settings and before the first save.
+- **Backup:** a full backup (`.pgbackup.json`) is available at any time via the settings; the app does not nag, but shows the date of the last backup.
+- **Migration and downgrade:** migrations run before the workspaces start; beforehand, an internal backup of the old database version is created automatically. A database newer than the app leads to read-only mode (ADR-026).
 
 ## Android
 
-Keine Signaturschlüssel, Keystores oder `local.properties` in Git (`.gitignore`). Keine Speicherberechtigungen; Export über Teilen-Menü (ADR-025). Debug-Builds sind nicht zur Verteilung bestimmt.
+No signing keys, keystores or `local.properties` in Git (`.gitignore`). No storage permissions; export via the share menu (ADR-025). Debug builds are not intended for distribution.

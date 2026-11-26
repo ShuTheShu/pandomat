@@ -1,21 +1,21 @@
-# Teststrategie
+# Test strategy
 
 ## Engine
 
-Vitest Unit- und Integrationstests gegen pure Core; mindestens 90 % Statements/Branches. `fixtures/golden/engine-cases.json` (Aktionen/Sensoren) und `fixtures/golden/automaton-cases.json` (Validierung/Läufe) als maschinenlesbare Soll-Daten für Logik; weitere zufallsbasierte Tests für Wrap, Undo und Serialisierung. Die Golden-Datei wird in diesem Paket nur auf Struktur geprüft, **nicht** gegen eine noch nicht vorhandene Engine.
+Vitest unit and integration tests against the pure core; at least 90 % statements/branches. `fixtures/golden/engine-cases.json` (actions/sensors) and `fixtures/golden/automaton-cases.json` (validation/runs) as machine-readable expected data for the logic; additional randomized tests for wrap, undo and serialization. In this bundle the golden file is checked only for structure, **not** against an engine that does not exist yet.
 
-## Level-Referenztests
+## Level reference tests
 
-Jedes eingebaute Level benötigt einen referenzierten Mealy-Automaten pro Revision. CI führt dieselbe Engine wie die Anwendung **headless** für jede required-Testwelt mit Schrittlimit aus. Ergebnis muss `haltedNormally` und alle Erfolgskriterien erfüllen. Mutations-Negativtests müssen belegen, dass eine absichtlich kaputte Lösung den CI-Lauf scheitern lässt.
+Every built-in level needs a referenced Mealy automaton per revision. CI runs the same engine as the application **headless** for every required test world with a step limit. The result must be `haltedNormally` and meet all success criteria. Mutation negative tests must show that a deliberately broken solution makes the CI run fail.
 
 ## Integration
 
-Graph + Tabelle Sync, Welteditor + Core, Save/Load Roundtrips, Import-Migrationen, Level Duplikat/Readonly, Testwelt-Auswahl und snapshot-basierte Debugger-Positionierung, `(levelId,revision)`-Fortschritt.
+Graph + table sync, world editor + core, save/load round trips, import migrations, level duplicate/read-only, test world selection and snapshot-based debugger positioning, `(levelId,revision)` progress.
 
 ## Browser/Android
 
-Playwright E2E auf Desktop und mobilen Viewports (mindestens kleine Android-Handygröße, Tablet, breiter Desktop), echte Interaktion statt statischer Screenshot-Snapshots. Android-Emulator-Smoke inklusive Datenpersistenz/App-Restart. Visuelle Regression für alle vier Panda-Richtungen, konstante Blütengröße, Bonsai/Blüten-Überlagerung, Weltgrößen 8×8/12×12/20×20 und Editor bei vielen Transitionen.
+Playwright E2E on desktop and mobile viewports (at least a small Android phone size, tablet, wide desktop), real interaction instead of static screenshot snapshots. Android emulator smoke test including data persistence/app restart. Visual regression for all four panda directions, constant blossom size, bonsai/blossom overlay, world sizes 8×8/12×12/20×20 and the editor with many transitions.
 
-## Qualitätsregeln
+## Quality rules
 
-Kein Test darf wegen Instabilität stillschweigend deaktiviert werden; zu erwartende Fehlerfälle gehören in Negativtests. Messwerte und genaue Befehle in `docs/development/progress.md` festhalten. Vollständige 28-Punkte-Matrix: `docs/testing/acceptance-matrix.md`.
+No test may be silently disabled because of instability; expected failure cases belong in negative tests. Record measurements and exact commands in `docs/development/progress.md`. Complete 28-point matrix: `docs/testing/acceptance-matrix.md`.

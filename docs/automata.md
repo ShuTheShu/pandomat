@@ -1,22 +1,22 @@
-# Automatenmodell für Lernende und Entwickler
+# Automaton model for learners and developers
 
-Ein **Mealy-Automat** wählt aus aktuellem Zustand und Sensorbelegung genau einen Übergang. Dieser Übergang enthält eine geordnete Folge von Aktionen und einen Folgezustand. Die Ausgabe liegt hier an der **Transition**, nicht am Zustand.
+A **Mealy automaton** selects exactly one transition from the current state and the sensor values. This transition contains an ordered sequence of actions and a next state. Here the output belongs to the **transition**, not to the state.
 
-## Beispiel
+## Example
 
-Zustand `S0` aktiviert nur `onBlossom`:
+State `S0` activates only `onBlossom`:
 
-| Bedingung | Aktionen | Folgezustand |
+| Condition | Actions | Next state |
 |---|---|---|
 | `onBlossom=true` | `pickBlossom` | `S0` |
 | `onBlossom=false` | `move` | `S0` |
 
-Beide Regeln sind überschneidungsfrei, aber auf einer Torus-Welt ohne zusätzliche Stopp-Logik läuft dieses Beispiel möglicherweise unbegrenzt; deshalb muss die Aufgabe Endebedingungen/Schrittlimits enthalten. **Nicht** als vollständige Referenzlösung verwenden.
+The two rules do not overlap, but on a torus world without additional stop logic this example may run forever; the task must therefore include end conditions or step limits. Do **not** use it as a complete reference solution.
 
-## Sensoren je Zustand
+## Sensors per state
 
-Der Lernende kann 0–5 der fünf Sensoren aktivieren. Bei `k` Sensoren gibt es `2^k` mögliche boolesche Belegungen (von 1 bis 32). `any` deckt mehrere Kombinationen ab, ohne deterministische Eindeutigkeit aufzugeben. Der Editor muss Überlappungen erkennen; eine unvollständige Übergangstabelle ist bearbeitbar, erzeugt beim tatsächlich nicht abgedeckten Zustand aber `NO_MATCHING_TRANSITION`.
+The learner can activate 0–5 of the five sensors. With `k` sensors there are `2^k` possible Boolean assignments (from 1 to 32). `any` covers several combinations without giving up deterministic uniqueness. The editor must detect overlaps; an incomplete transition table can be edited, but produces `NO_MATCHING_TRANSITION` when a case that is actually not covered occurs.
 
-## Stop und Status
+## Stop and status
 
-`Stop` ist ein reservierter terminaler Zustand. Er beendet den Lauf normal. Der separate manuelle Stop zählt nicht als Levelerfolg; Fehler und Schrittlimit auch nicht. Alle Aktionen innerhalb einer Transition sind ein logischer Schritt.
+`Stop` is a reserved terminal state. It ends the run normally. The separate manual stop does not count as level success; neither do errors and the step limit. All actions within one transition are one logical step.

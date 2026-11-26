@@ -1,17 +1,17 @@
-# Agent-Übergabecheckliste
+# Agent hand-off checklist
 
-- [ ] `tools/validate_bundle.py` besteht auf dem Starter-Paket
-- [ ] Fachliche Regeln in Core modelliert und Golden-Fixtures integriert
-- [ ] Echte Laufzeit-/Dev-Pakete installiert und Lockfile in Git
-- [ ] Alle ADRs (derzeit 28) weiterhin konsistent zu Code und Doku
-- [ ] React-/PixiJS-/Flow-Komponenten funktionsfähig, keine statischen Prototypflächen
-- [ ] Mealy-Graph und Tabelle manipulieren dieselben Daten
-- [ ] Lern-/Sandbox-/Leveleditor-Modi nutzbar
-- [ ] Referenzlösungen für **alle** eingebauten Level in CI
-- [ ] Alle Testwelten einzeln debugbar, Ergebnisse versionsgebunden
-- [ ] Lokaler Fortschritt, Backup und Konfliktbehandlung
-- [ ] Screenshots für Desktop/Tablet/Handy und 20×20-Welt geprüft
-- [ ] Android Debug APK und Emulator-E2E belegt
-- [ ] Drittanbieter-/Asset-Lizenzen aus echten Abhängigkeiten dokumentiert
-- [ ] Git enthält während der Entwicklung erstellte sinnvolle Commits
-- [ ] Abschlussbericht dokumentiert alle nicht erfüllten Punkte korrekt
+- [ ] `tools/validate_bundle.py` passes on the starter bundle
+- [ ] Domain rules modeled in core and golden fixtures integrated
+- [ ] Real runtime/dev packages installed and lockfile in Git
+- [ ] All ADRs (currently 28) still consistent with code and docs
+- [ ] React/PixiJS/Flow components functional, no static prototype surfaces
+- [ ] Mealy graph and table manipulate the same data
+- [ ] Learning, sandbox and level editor modes usable
+- [ ] Reference solutions for **all** built-in levels in CI
+- [ ] All test worlds individually debuggable, results bound to the version
+- [ ] Local progress, backup and conflict handling
+- [ ] Screenshots for desktop/tablet/phone and the 20×20 world checked
+- [ ] Android debug APK and emulator E2E demonstrated
+- [ ] Third-party and asset licenses documented from the real dependencies
+- [ ] Git contains meaningful commits created during development
+- [ ] Final report correctly documents all unmet items

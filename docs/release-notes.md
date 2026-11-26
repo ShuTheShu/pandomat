@@ -1,128 +1,130 @@
-# Versionshinweise
+# Release notes
 
-## Nach 1.0.0-rc.1 – Ausführliche Einführungen (26.11.2026)
+The app is in German. UI labels are quoted exactly as they appear in the app, with an English translation in parentheses on first use.
 
-- **Willkommen im Garten** (PD-019, ADR-049): Die erste Einführung stellt den Panda, den Garten, Blüten, Felsen und Bonsais vor und erklärt jeden Knopf.
-- **Mini-Welten:** In den ersten Einführungen steuerst du den Panda in einem kleinen Garten selbst.
-- **Aktionen nach und nach:** Im ersten Level gibt es nur „Vorwärts“ und „Blüte aufheben“. Ablegen und Drehen kommen später dazu.
-- **Jede Einführung motiviert:** Alle Einführungen haben jetzt eigene Texte, nicht nur Begriffe.
+## After 1.0.0-rc.1 – Detailed introductions (2026-11-26)
 
-## Nach 1.0.0-rc.1 – Lernbuch (26.11.2026)
+- **Willkommen im Garten (Welcome to the garden)** (PD-019, ADR-049): the first introduction presents the panda, the garden, blossoms, rocks and bonsais, and explains every button.
+- **Mini worlds:** in the first introductions you steer the panda yourself in a small garden.
+- **Actions one at a time:** the first level has only „Vorwärts“ (Forward) and „Blüte aufheben“ (Pick up blossom). Putting down and turning are added later.
+- **Every introduction motivates:** all introductions now have their own texts, not just terms.
 
-- **Einführungen auf der Pfadkarte** (PD-018, ADR-048): Vor jedem Level mit Neuem liegt eine Buch-Station. Sie wird blau, wenn du sie gelesen hast, und golden, wenn alle Aufgaben dazu geschafft sind. Die Level-Station führt direkt ins Level.
-- **Lernbuch:** Ein neuer Menüpunkt zeigt alle Einführungen zum Nachlesen. Unter jeder Einführung stehen ihre Aufgaben mit Stand.
-- **„Wie baue ich ein Programm?“** ist jetzt eine Frage in „Hilfe“.
-- **Nochmal allein versuchen:** Hattest du viel Hilfe, schlägt die App nach dem Lösen vor, das Level noch einmal allein zu probieren. Das Level bleibt geschafft.
-- „Einführung starten“ heißt jetzt „Rundgang: So funktioniert die Hilfe“.
+## After 1.0.0-rc.1 – Learning book (2026-11-26)
 
-## Nach 1.0.0-rc.1 – Eine Hilfe (26.11.2026)
+- **Introductions on the path map** (PD-018, ADR-048): before every level with something new there is a book station. It turns blue once you have read it, and golden once all of its tasks are done. The level station leads straight into the level.
+- **Learning book:** a new menu item shows all introductions for rereading. Below each introduction are its tasks with their status.
+- **„Wie baue ich ein Programm?“ (How do I build a program?)** is now a question in „Hilfe“ (Help).
+- **Trying again alone:** if you had a lot of help, the app suggests after solving that you try the level once more alone. The level stays solved.
+- „Einführung starten“ (Start introduction) is now called „Rundgang: So funktioniert die Hilfe“ (Tour: How the help works).
 
-- **Ein Knopf „Hilfe“** (PD-017, ADR-047) statt „Tipp anzeigen“ und „Was muss ich jetzt tun?“. Er fragt, wobei du Hilfe brauchst:
-  - „Was muss ich nochmal tun?“ (die Aufgabe in anderen Worten)
-  - „Gib mir einen Tipp“
-  - „Ich komme gar nicht weiter“
-  - nach einem Fehlschlag „Warum klappt es nicht?“, bei einem Fehler „Erkläre den Fehler“
-- **Einführung:** Am Ende wählst du zwischen Vorführung, Schritt für Schritt mit Anleitung und gleich selbst probieren.
+## After 1.0.0-rc.1 – One help (2026-11-26)
 
-## Nach 1.0.0-rc.1 – Einführungsseiten (26.11.2026)
+- **One „Hilfe“ button** (PD-017, ADR-047) instead of „Tipp anzeigen“ (Show hint) and „Was muss ich jetzt tun?“ (What do I have to do now?). It asks what you need help with:
+  - „Was muss ich nochmal tun?“ (What do I have to do again?) (the task in other words)
+  - „Gib mir einen Tipp“ (Give me a hint)
+  - „Ich komme gar nicht weiter“ (I'm completely stuck)
+  - after a failure „Warum klappt es nicht?“ (Why doesn't it work?), after an error „Erkläre den Fehler“ (Explain the error)
+- **Introduction:** at the end you choose between the demo, step by step with a guide, and trying it yourself right away.
 
-- **Einführung vor neuen Leveln** (PD-016, ADR-046): Bringt ein Level neue Begriffe oder Bedienelemente, erklärt sie vorher eine eigene Seite. Dort stehen Beispiele zum Ausprobieren und kleine Aufgaben „Probier es aus“. Danach geht es mit „Los geht's“ ins Rätsel.
-- **Neu eingeführt:** Zustände anlegen und umbenennen, Rückgängig, die Graph-Ansicht, Testwelten, „egal“ und der Debugger.
-- **Schritt am Element:** In Vorführung, Anleitung und „Was muss ich jetzt tun?“ steht am gelben Rahmen jetzt, was zu tun ist, statt nur „Hier!“.
+## After 1.0.0-rc.1 – Introduction pages (2026-11-26)
 
-## Nach 1.0.0-rc.1 – Rückmeldungen aus einem Test mit einem Kind (26.11.2026)
+- **Introduction before new levels** (PD-016, ADR-046): if a level brings new terms or controls, a separate page explains them beforehand. It contains examples to try out and small tasks „Probier es aus“ (Try it out). Then „Los geht's“ (Let's go) leads into the puzzle.
+- **Newly introduced:** creating and renaming states, undo, the graph view, test worlds, „egal“ (any) and the debugger.
+- **Step at the element:** in the demo, the guide and „Was muss ich jetzt tun?“, the yellow frame now says what to do instead of just „Hier!“ (Here!).
 
-- **Sensoren nach und nach** (PD-015, ADR-045): Die ersten Programm-Level zeigen keine Sensoren. Danach kommt jeder Sensor in dem Level dazu, das ihn unter „Neu in diesem Level“ einführt.
-- **Vorführung ansehen:** Wo neue Begriffe mit einer Anleitung kommen, baut und testet der Panda das Programm erst selbst vor. Danach übt man.
-- **„Super, geschafft!“:** Nach dem Lösen führt ein Dialog direkt zum nächsten Level.
-- **Ruhigere Hilfe:** „Was muss ich jetzt tun?“ ist ab dem dritten Programm-Level ein kleiner Knopf.
-- **Tabelle:** weniger Text. „Zustand hinzufügen“ steht unter den Zuständen, und beim Folgezustand gibt es „+ Neuer Zustand“.
-- **Touch:** Ein Finger auf Welt oder Diagramm scrollt die Seite; zwei Finger verschieben und zoomen.
+## After 1.0.0-rc.1 – Feedback from a test with a child (2026-11-26)
 
-## Nach 1.0.0-rc.1 – Hilfe beim Testen und Level neu beginnen (26.11.2026)
+- **Sensors one at a time** (PD-015, ADR-045): the first program levels show no sensors. After that, each sensor is added in the level that introduces it under „Neu in diesem Level“ (New in this level).
+- **Watching a demo:** where new terms come with a guide, the panda first builds and tests the program itself. Then you practice.
+- **„Super, geschafft!“ (Great, you did it!):** after solving, a dialog leads straight to the next level.
+- **Calmer help:** „Was muss ich jetzt tun?“ is a small button from the third program level on.
+- **Table:** less text. „Zustand hinzufügen“ (Add state) is below the states, and for the next state there is „+ Neuer Zustand“ (+ New state).
+- **Touch:** one finger on the world or the diagram scrolls the page; two fingers pan and zoom.
 
-- **Einführung:** Im ersten Programm-Level öffnet sich „Was muss ich jetzt tun?“ von selbst und erklärt sich; die eigene Einführungskarte entfällt (ADR-043).
-- **Hilfe beim Testen und Debuggen:** Die Hilfe sagt, was bei einem laufenden, angehaltenen oder gescheiterten Test zu tun ist, und führt zu „Einzelschritt“ und „Alle Welten testen“.
-- **Fehler behoben:** Wurde das Programm während eines Tests geändert, stand unter der Welt ein wirkungsloses „Fortsetzen“. Jetzt erscheint wieder „… testen“.
-- **Level neu beginnen:** setzt Programm, Ergebnisse, Tipps, Hilfe und Fortschritt eines einzelnen Levels zurück.
-- **Fehler behoben:** Über `http` im lokalen Netz (zum Beispiel `pnpm preview --host` auf einem Tablet) blieb die Seite weiß, weil `crypto.randomUUID` dort fehlt. Ids entstehen jetzt auch ohne sicheren Kontext.
-- **Programmhilfe** „So baust du ein Programm“: steht jetzt unter Tabelle und Graph, ist nur beim ersten Mal aufgeklappt und hat ein X zum Zuklappen (ADR-044).
+## After 1.0.0-rc.1 – Help while testing and restarting a level (2026-11-26)
 
-## Nach 1.0.0-rc.1 – Profile und Neustart (26.11.2026)
+- **Introduction:** in the first program level, „Was muss ich jetzt tun?“ opens by itself and explains itself; the separate introduction card is dropped (ADR-043).
+- **Help while testing and debugging:** the help says what to do during a running, paused or failed test, and leads to „Einzelschritt“ (Single step) and „Alle Welten testen“ (Test all worlds).
+- **Bug fixed:** if the program was changed during a test, an ineffective „Fortsetzen“ (Continue) was shown below the world. Now „… testen“ (Test …) appears again.
+- **Restarting a level:** resets the program, results, hints, help and progress of a single level.
+- **Bug fixed:** over `http` on the local network (for example `pnpm preview --host` on a tablet) the page stayed white, because `crypto.randomUUID` is missing there. IDs are now created without a secure context as well.
+- **Program help** „So baust du ein Programm“ (How to build a program): now below the table and the graph, expanded only the first time, and with an X to collapse it (ADR-044).
 
-- **Profile** (PD-014, ADR-042): mehrere Kinder an einem Gerät, jedes mit eigenem Lernpfad, eigenen Programmen, Projekten und Leveln. Die bisherigen Daten bilden das erste Profil „Mein Profil“. Profile haben kein Passwort.
-- **Lernpfad zurücksetzen** in den Einstellungen: Fortschritt und Level-Programme des aktiven Profils werden gelöscht, Sandbox-Projekte und eigene Level bleiben.
+## After 1.0.0-rc.1 – Profiles and starting over (2026-11-26)
 
-## Nach 1.0.0-rc.1 – Akzeptoren und Anleitungen (26.11.2026)
+- **Profiles** (PD-014, ADR-042): several children on one device, each with their own learning path, programs, projects and levels. The existing data forms the first profile „Mein Profil“ (My profile). Profiles have no password.
+- **Resetting the learning path** in the settings: progress and level programs of the active profile are deleted; sandbox projects and custom levels are kept.
 
-- **Akzeptoren, Wörter und Sprachen** (PD-012, ADR-040):
-  - Kapitel 8 „Wörter und Sprachen“ mit 9 Leveln, Kapitel 9 „Bunte Beete“ mit 5 Leveln
-  - Der Panda liest ein Beet und sagt am Ende Ja oder Nein.
-  - Vier Hilfestufen führen von „alles sichtbar“ bis zum klassischen DEA mit stillem Nein.
-  - Neu sind Beispielwörter, Wortleiste, „Eigenes Wort testen“, „Mehr Hilfe anzeigen“ und „Fangzustand ergänzen“.
-  - Leveleditor und Sandbox können Akzeptoren.
-- **Weiße Blüten und der Sensor „Blüte?“** mit den Antworten keine, rosa oder weiß.
-- **Anleitungen** (PD-013, ADR-041):
-  - drei Anleitungs-Level, die jeden Klick zeigen, jeweils gefolgt von einer ähnlichen Aufgabe
-  - „Was muss ich jetzt tun?“ in den ersten Programm-Leveln
-- Ältere Dateien bleiben gültig; neue Felder sind optional (Schemaversion 1).
+## After 1.0.0-rc.1 – Acceptors and guides (2026-11-26)
 
-## Nach 1.0.0-rc.1 – Rückmeldungen des Projektinhabers (26.11.2026)
+- **Acceptors, words and languages** (PD-012, ADR-040):
+  - chapter 8 „Wörter und Sprachen“ (Words and languages) with 9 levels, chapter 9 „Bunte Beete“ (Colorful beds) with 5 levels
+  - The panda reads a bed and says yes or no at the end.
+  - Four help stages lead from „alles sichtbar“ (everything visible) to the classic DFA with a silent no.
+  - New: example words, the word bar, „Eigenes Wort testen“ (Test your own word), „Mehr Hilfe anzeigen“ (Show more help) and „Fangzustand ergänzen“ (Add trap state).
+  - The level editor and the sandbox support acceptors.
+- **White blossoms and the sensor „Blüte?“ (Blossom?)** with the answers none, pink or white.
+- **Step-by-step guides** (PD-013, ADR-041):
+  - three guide levels that show every click, each followed by a similar task
+  - „Was muss ich jetzt tun?“ in the first program levels
+- Older files stay valid; new fields are optional (schema version 1).
 
-- **Eine Aktion pro Regel** (PD-011, ADR-037): Mehrere Aktionen nacheinander werden mit mehreren Zuständen gebaut. Ältere Programme mit mehreren Aktionen lassen sich weiter öffnen; „In Einzelschritte aufteilen“ wandelt sie mit einem Klick um.
-- **Eindeutige Aufgaben:** Alle 32 Level geprüft. „Einmal rundherum“ (neue Version) ist jetzt ein Gang zwischen Felsenreihen mit einer Blüte zum Einsammeln; „Hin und her“ (neue Version) hat Felsenwände oben und unten; „Mehrere Blüten“ (neue Version) prüft das Anhalten vor dem Felsen; klarere Texte in „Blüten pflanzen“, „Eine Blüte vor dem Felsen“ und „Blüte zum Bonsai bringen“.
-- **Mausrad** scrollt die Seite auch über Welt und Zustandsdiagramm; Zoom mit Strg (⌘) + Mausrad, Pinch oder Lupen (ADR-038).
-- **Debugger-Leiste** am unteren Rand: Welt, Programm und Debugger sind gleichzeitig bedienbar; die Programmspalte folgt der benutzten Regel.
-- **Lernpfad** als Gartenweg mit Trittsteinen, grün gefärbten gegangenen Abschnitten, Pflanzen und dem Panda an der nächsten Station.
-- **Hilfe „So baust du ein Programm“** und erklärende Texte in der Übergangstabelle.
-- **Konzept** für Akzeptoren, Wörter und Sprachen: `docs/concepts/akzeptoren-und-sprachen.md` (nur Dokument, nicht umgesetzt).
+## After 1.0.0-rc.1 – Feedback from the project owner (2026-11-26)
 
-## 1.0.0-rc.1 – Web/PWA (26.11.2026)
+- **One action per rule** (PD-011, ADR-037): several actions in a row are built with several states. Older programs with several actions can still be opened; „In Einzelschritte aufteilen“ (Split into single steps) converts them with one click.
+- **Unambiguous tasks:** all 32 levels checked. „Einmal rundherum“ (Once around) (new version) is now a corridor between rows of rocks with one blossom to collect; „Hin und her“ (Back and forth) (new version) has rock walls at the top and bottom; „Mehrere Blüten“ (Several blossoms) (new version) checks stopping in front of the rock; clearer texts in „Blüten pflanzen“ (Planting blossoms), „Eine Blüte vor dem Felsen“ (A blossom in front of the rock) and „Blüte zum Bonsai bringen“ (Bring a blossom to the bonsai).
+- **The mouse wheel** scrolls the page also over the world and the state diagram; zoom with Ctrl (⌘) + mouse wheel, pinch or the magnifier buttons (ADR-038).
+- **Debugger bar** at the bottom edge: world, program and debugger can be used at the same time; the program column follows the rule in use.
+- **Learning path** as a garden path with stepping stones, sections already walked colored green, plants, and the panda at the next station.
+- **Help „So baust du ein Programm“** and explanatory texts in the transition table.
+- **Concept** for acceptors, words and languages: `docs/concepts/acceptors-and-languages.md` (document only, not implemented).
 
-Erster Release-Kandidat der Web-Version. Was noch bis 1.0.0 fehlt: ADR-036 und der Abschlussbericht (`docs/development/release-report-web.md`).
+## 1.0.0-rc.1 – Web/PWA (2026-11-26)
 
-### Lernen
-- **32 eingebaute Level in 7 Kapiteln**, als Gartenweg mit Knobel-Abzweigungen. Schwierigkeit 0 bis 5: von Direktsteuerung ohne Programm bis zu Labyrinthen.
-- Jedes Level hat:
-  - einen Satz vom Panda
-  - eine genaue Aufgabe
-  - gestufte Tipps
-  - neue Fachbegriffe mit kindgerechter Erklärung („Neu: …“); alle Begriffe stehen im Lexikon in der Hilfe
-- **Testen:**
-  - Welt für Welt mit animiertem Lauf, einstellbarem Tempo, Pause und Stopp
-  - danach „Alle Welten testen“
-  - großes Ergebnisbanner und Abschluss mit Blütenkonfetti
-- **Kindgerechte Rückmeldungen:**
-  - „Autsch!“ mit Ursache bei Fehlern, „Puh, das dauert zu lange!“ am Schrittlimit
-  - Reaktionen über dem Panda
-  - Pfotenspur des gelaufenen Wegs
-- **Geführte Einführung** im ersten Programm-Level; Fortschritt pro Level-Revision.
+First release candidate of the web version. Still missing until 1.0.0: ADR-036 and the final report (`docs/development/release-report-web.md`).
 
-### Programmieren
-- Mealy-Automaten mit bis zu fünf Sensoren pro Zustand, bearbeitbar als **Übergangstabelle** oder **Zustandsdiagramm** (ein gemeinsames Modell, Undo/Redo).
-- **Debugger** mit Einzelschritt vorwärts und zurück, Verlauf, Sensorwerten und letzter Regel.
-- **Sandbox** mit Welteditor (3 × 3 bis 20 × 20, Torus) und „Panda direkt steuern“.
+### Learning
+- **32 built-in levels in 7 chapters**, as a garden path with optional puzzle branches. Difficulty 0 to 5: from direct control without a program up to mazes.
+- Every level has:
+  - a sentence from the panda
+  - an exact task
+  - graded hints
+  - new technical terms with a child-friendly explanation („Neu: …“ (New: …)); all terms are in the glossary in the help
+- **Testing:**
+  - world by world with an animated run, adjustable speed, pause and stop
+  - then „Alle Welten testen“
+  - a large result banner and a finish with blossom confetti
+- **Child-friendly feedback:**
+  - „Autsch!“ (Ouch!) with the cause on errors, „Puh, das dauert zu lange!“ (Phew, this is taking too long!) at the step limit
+  - reactions above the panda
+  - a paw trail of the path walked
+- **Guided introduction** in the first program level; progress per level revision.
 
-### Eigene Level und Austausch
-- **„Level erstellen“** für alle, ohne Anmeldung:
-  - mehrere Testwelten, Ziele, Schrittlimits, Tipps
-  - Lösungsweg Programm oder Direktsteuerung
-  - Referenzlösung bestätigt die Lösbarkeit
-- **Export/Import** von Welten, Leveln, Levelpaketen und Projekten; **Backup** von allem. Vorher zeigt eine Prüfübersicht jeden Eintrag; nichts wird still überschrieben.
+### Programming
+- Mealy automata with up to five sensors per state, editable as a **transition table** or a **state diagram** (one shared model, undo/redo).
+- **Debugger** with single step forward and backward, history, sensor values and the last rule.
+- **Sandbox** with a world editor (3 × 3 to 20 × 20, torus) and „Panda direkt steuern“ (Steer the panda directly).
 
-### Speicherung, Offline, Sicherheit
-- Automatische Speicherung im Browser (IndexedDB) mit den letzten fünf Versionen je Projekt und Level. Beschädigte Einträge kommen in eine Quarantäne statt verloren zu gehen.
-- Nach dem ersten Laden **offline** nutzbar (PWA). Neue Versionen werden angeboten, nie erzwungen.
-- Strenge Content Security Policy ohne `unsafe-eval`; Importe werden in Größe, Tiefe, Schema und Semantik geprüft.
-- Kein Konto, keine Cloud, keine Telemetrie.
+### Custom levels and sharing
+- **„Level erstellen“ (Create level)** for everyone, without signing in:
+  - several test worlds, goals, step limits, hints
+  - solution type program or direct control
+  - a reference solution confirms solvability
+- **Export/import** of worlds, levels, level packs and projects; **backup** of everything. Beforehand, a review overview shows every entry; nothing is silently overwritten.
 
-### Barrierefreiheit
-- Tastaturbedienung, Textbeschreibung der Welt, „Bewegung reduzieren“.
-- axe ohne ernste oder kritische Verstöße in Chromium, Firefox und WebKit, auf Desktop, Tablet und Telefon.
+### Storage, offline, security
+- Automatic saving in the browser (IndexedDB) with the last five versions per project and level. Damaged entries go into a quarantine instead of being lost.
+- Usable **offline** after the first load (PWA). New versions are offered, never forced.
+- Strict Content Security Policy without `unsafe-eval`; imports are checked for size, depth, schema and semantics.
+- No account, no cloud, no telemetry.
 
-### Bekannte Grenzen
-- **Android** folgt mit M8; es gibt noch keinen Android-Build.
-- Ein **manueller Durchgang** mit Screenreader und nur mit Tastatur steht aus.
-- **Dekorationen** (Laternen, Teiche …) werden gespeichert, aber noch nicht gezeichnet.
-- **Mehrere offene Tabs** gleichen sich nicht ab; je Dokument gewinnt die letzte Speicherung.
-- In Playwrights Firefox stürzt das Prüfwerkzeug axe bei einer Levelseite nach Bedienung von Auswahlfeldern ab. Diese eine Prüfung ist dort ausgelassen (Entscheidung des Projektinhabers).
+### Accessibility
+- Keyboard operation, text description of the world, „Bewegung reduzieren“ (Reduce motion).
+- axe without serious or critical violations in Chromium, Firefox and WebKit, on desktop, tablet and phone.
+
+### Known limitations
+- **Android** follows with M8; there is no Android build yet.
+- A **manual pass** with a screen reader and keyboard only is pending.
+- **Decorations** (lanterns, ponds …) are saved but not drawn yet.
+- **Several open tabs** do not synchronize; per document, the last save wins.
+- In Playwright's Firefox, the axe checking tool crashes on a level page after using select fields. This one check is skipped there (decision of the project owner).

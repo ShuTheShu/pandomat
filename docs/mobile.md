@@ -1,18 +1,18 @@
-# Android-/Mobile-Plan
+# Android/mobile plan
 
-Die Web-App wird mit Capacitor in einer Android-WebView ausgeführt. Kein zweites UI-Projekt; keine Android-Store-Publikation in v1.
+The web app runs with Capacitor in an Android WebView. No second UI project; no Android store publication in v1.
 
-## Ergonomie
+## Ergonomics
 
-Smartphone: Tabelle bevorzugt, Welt/Automat/Debugger als eigene Tabs oder klar umschaltbare Ansichten. Tablet im Querformat bevorzugt Welt + Editor nebeneinander. Pinch/Pan mit bewusster Gestenführung. Layouts für Bildschirmtastatur, Safe Areas, Status-/Navigationsleiste, Hoch-/Querformat testen. 20×20-Raster muss per Zoom lesbar bleiben.
+Smartphone: table preferred; world/automaton/debugger as separate tabs or clearly switchable views. A tablet in landscape prefers world + editor side by side. Pinch/pan with deliberate gesture handling. Test layouts for the on-screen keyboard, safe areas, status/navigation bar, portrait/landscape. The 20×20 grid must stay readable via zoom.
 
-## Emulator-Abnahme
+## Emulator acceptance
 
-- App installieren und starten
-- Welt bearbeiten, Mealy-Automat anlegen, ausführen und schrittweise debuggen
-- Level erstellen ohne Login, zusätzliche Testwelt debuggen
-- Projekt speichern, App stoppen und neu starten; Daten bleiben
-- JSON-Import/Export testen (Storage Access Framework / Capacitor File API nach tatsächlicher Entscheidung)
-- Offlinetest, Orientierung wechseln, Android Back und App-Hintergrund/Resume
+- Install and start the app
+- Edit a world, create a Mealy automaton, run it and debug it step by step
+- Create a level without login, debug an additional test world
+- Save a project, stop and restart the app; data persists
+- Test JSON import/export (Storage Access Framework / Capacitor File API, according to the actual decision)
+- Offline test, change orientation, Android Back, and app background/resume
 
-SDK/JDK/Gradle/Capacitor-Mindestversionen zur Installationszeit überprüfen, nicht aus historischen Guides blind kopieren. Emulatorergebnisse mit AVD/Image-Version dokumentieren. Keystore niemals in Git committen.
+Check the minimum SDK/JDK/Gradle/Capacitor versions at installation time; do not copy them blindly from historical guides. Document emulator results with the AVD/image version. Never commit a keystore to Git.

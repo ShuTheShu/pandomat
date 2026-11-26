@@ -1,18 +1,18 @@
-# Installations- und Bootstrap-Hinweise für Agenten
+# Installation and bootstrap notes for agents
 
-**Nicht als funktionierende App behandeln:** `package.template.json` enthält absichtlich nicht installierbare Platzhalter `&lt;RESOLVE_COMPATIBLE_VERSION&gt;` und ist nur ein Installationsplan. Es gibt noch keine App-Sources, kein Lockfile und kein `android/`-Projekt.
+**Do not treat this as a working app:** `package.template.json` deliberately contains the uninstallable placeholders `&lt;RESOLVE_COMPATIBLE_VERSION&gt;` and is only an installation plan. There are no app sources yet, no lockfile and no `android/` project.
 
-## Kontrollierter Ablauf
+## Controlled procedure
 
-1. Git-Status prüfen und bestehende M0-Dokumentation bewahren.
-2. Offizielle Kompatibilitätstabellen von React, PixiJS, React Flow, Vite, Capacitor/Gradle/Android sowie Node.js prüfen.
-3. Im Root das echte `package.json` aus einem aktuellen React/Vite/TypeScript-Scaffold erstellen, **nicht** die Template-Platzhalter kopieren. Templates ggf. in temporärem Verzeichnis erzeugen und Quellen in dieses bestehende Repo integrieren.
-4. Benötigte Pakete aus `bootstrap/dependencies.json` mit pnpm installieren, exakte Versionsstände und Lockfile committen. Optional-Pakete nur nach begründetem Bedarf.
-5. `pnpm dev`, `pnpm build`, `pnpm test`, `pnpm test:e2e` als echte Scripts implementieren, nicht nur leer eintragen.
-6. `npx cap init` und `npx cap add android` gemäß aktueller offizieller Dokumentation ausführen, Capacitor-Konfiguration und `android/`-Projekt committen. `assembleDebug`/Emulatorlauf tatsächlich überprüfen.
-7. Eine echte Lizenzprüf-Pipeline wählen, die npm-/Gradle-Reports aus dem installierten Graph erzeugt. Unbekannte Lizenzen als Blocker behandeln.
+1. Check the Git status and preserve the existing M0 documentation.
+2. Check the official compatibility tables of React, PixiJS, React Flow, Vite, Capacitor/Gradle/Android and Node.js.
+3. Create the real `package.json` in the root from a current React/Vite/TypeScript scaffold; do **not** copy the template placeholders. If needed, generate templates in a temporary directory and integrate the sources into this existing repo.
+4. Install the required packages from `bootstrap/dependencies.json` with pnpm; commit exact versions and the lockfile. Optional packages only when there is a justified need.
+5. Implement `pnpm dev`, `pnpm build`, `pnpm test`, `pnpm test:e2e` as real scripts, not just empty entries.
+6. Run `npx cap init` and `npx cap add android` according to the current official documentation; commit the Capacitor configuration and the `android/` project. Actually verify `assembleDebug` and an emulator run.
+7. Choose a real license-check pipeline that generates npm and Gradle reports from the installed graph. Treat unknown licenses as blockers.
 
-## Empfohlene Reihenfolge der Kernpakete (Namen, **keine** Versionsgarantie)
+## Recommended order of the core packages (names, **no** version guarantee)
 
 ```text
 Runtime:      react react-dom pixi.js @xyflow/react zustand @capacitor/core ajv idb
@@ -22,7 +22,7 @@ Build/Tests:  vite @vitejs/plugin-react typescript vitest @vitest/coverage-v8 @p
               @testing-library/user-event @axe-core/playwright
 Android:      @capacitor/cli @capacitor/android
 Quality:      eslint @eslint/js typescript-eslint eslint-plugin-react-hooks globals prettier
-Nicht nutzen: zod, i18n- und Router-Bibliotheken (ADR-021, ADR-023, ADR-024)
+Do not use:   zod, i18n and router libraries (ADR-021, ADR-023, ADR-024)
 ```
 
-Android: dokumentiere AVD/API, genaue Gradle/JDK/SDK-Kombination und Testergebnisse. Vor einem öffentlichen Release Root-Lizenz, Drittanbieter-Notices, Signierung und Store-Regeln klären.
+Android: document the AVD/API, the exact Gradle/JDK/SDK combination and the test results. Before a public release, settle the root license, third-party notices, signing and store rules.

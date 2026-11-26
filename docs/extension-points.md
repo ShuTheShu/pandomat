@@ -1,12 +1,12 @@
-# Erweiterbarkeit ohne Scope Creep
+# Extensibility without scope creep
 
-- **Sensoren:** pure registrierte Sensorfunktion `(world,panda)->boolean`, ID, UI-Label (i18n). In v1 genau fünf; keine dynamische Plugin-Laufzeit erforderlich.
-- **Aktionen:** pure State-Transition `(world)->newWorld|error`; atomare Transitions-Hülle. v1 genau fünf.
-- **Weltobjekte:** Trennung aus semantischen Belegungsregeln und renderingseitigen Assets; künftige neue Klassen benötigen ADR und Golden Tests.
-- **Topologie:** kleines Interface für Koordinaten-Nachbarschaft; nur `torus` in v1 öffentlich verfügbar.
-- **Programmiermodelle:** Fachmodell und Ausführung nicht unbedacht an React Flow binden; spätere Moore-/DEA-/NEA-Ansichten sollen separate Adapter nutzen, nicht halbfertig mitimplementieren.
-- **Persistenz:** versionierte Schemas und Migrationsfunktionen, IndexedDB-Adapter.
-- **i18n:** stabile Keys und reine deutsche v1-Wörterbücher.
-- **Plattform:** Capacitor-Adapter hinter Core-freier Schnittstelle.
+- **Sensors:** pure registered sensor function `(world,panda)->boolean`, ID, UI label (i18n). Exactly five in v1; no dynamic plugin runtime required.
+- **Actions:** pure state transition `(world)->newWorld|error`; atomic transition wrapper. Exactly five in v1.
+- **World objects:** separation of semantic occupancy rules from rendering assets; future new classes require an ADR and golden tests.
+- **Topology:** small interface for coordinate neighborhoods; only `torus` is publicly available in v1.
+- **Programming models:** do not tie the domain model and execution to React Flow carelessly; later Moore/DFA/NFA views should use separate adapters, not be implemented halfway now.
+- **Persistence:** versioned schemas and migration functions, IndexedDB adapter.
+- **i18n:** stable keys and pure German v1 dictionaries.
+- **Platform:** Capacitor adapter behind a core-free interface.
 
-**Grundsatz:** klarer, kleiner Erweiterungspunkt statt großem generischem Plugin-Framework.
+**Principle:** a clear, small extension point instead of a large generic plugin framework.
