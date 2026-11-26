@@ -54,6 +54,12 @@ export interface Run {
   readonly history: History
   /** Set when the program changed during the run (PD-006): only history viewing and reset remain. */
   readonly stale: boolean
+  /**
+   * The snapshot that ended the recorded run (halted, error, step limit). Jumping back to its step
+   * restores it, so the debugger never offers another step after the end (no step from STOP, no
+   * step beyond `maxSteps`, the diagnostic or verdict stays visible).
+   */
+  readonly end?: Snapshot
 }
 
 export type CreateRunResult =
@@ -104,6 +110,12 @@ export function createRun(config: RunConfig): CreateRunResult {
 
 const withStatus = (run: Run, status: RunStatus): Run => ({ ...run, snapshot: { ...run.snapshot, status } })
 
+/** Sets the new current snapshot after a step; remembers it as the end when it ends the run. */
+function advanced(run: Run, history: History, snapshot: Snapshot): Run {
+  const next = { config: run.config, stale: run.stale, history, snapshot }
+  return isTerminal(snapshot.status) ? { ...next, end: snapshot } : next
+}
+
 /** ready/paused -> running. The external clock then calls `stepForward` repeatedly. */
 export function start(run: Run): Run {
   if (run.stale || (run.snapshot.status !== 'ready' && run.snapshot.status !== 'paused')) return run
@@ -122,7 +134,12 @@ export function stop(run: Run): Run {
 
 /** Back to the defined initial snapshot, not to the last edited world. */
 export function reset(run: Run): Run {
-  return { ...run, snapshot: initialSnapshot(run.config), history: createHistory(run.config.initialWorld) }
+  return {
+    config: run.config,
+    stale: run.stale,
+    snapshot: initialSnapshot(run.config),
+    history: createHistory(run.config.initialWorld),
+  }
 }
 
 export function markStale(run: Run): Run {
@@ -136,7 +153,8 @@ export function markStale(run: Run): Run {
  */
 export function stepForward(run: Run): Run {
   const { snapshot, config } = run
-  if (run.stale || isTerminal(snapshot.status)) return run
+  // Defensive: no step from a terminal snapshot or from STOP (game-semantics §6.1).
+  if (run.stale || isTerminal(snapshot.status) || snapshot.stateId === STOP_STATE_ID) return run
   const acceptor = isAcceptor(config.automaton) ? (config.acceptor ?? DEFAULT_ACCEPTOR_CONTEXT) : undefined
   const ended = (base: Snapshot, end: AcceptorEnd): Snapshot =>
     end.status === 'error'
@@ -146,7 +164,7 @@ export function stepForward(run: Run): Run {
   if (acceptor !== undefined) {
     const end = endOfWordOutcome(config.automaton, acceptor, snapshot.stateId, snapshot.world, snapshot.step)
     if (end !== undefined) {
-      return { ...run, history: truncateHistory(run.history, snapshot.step), snapshot: ended(snapshot, end) }
+      return advanced(run, truncateHistory(run.history, snapshot.step), ended(snapshot, end))
     }
   }
   const nextStep = snapshot.step + 1
@@ -154,9 +172,14 @@ export function stepForward(run: Run): Run {
   if (!outcome.ok) {
     if (acceptor !== undefined) {
       const end = missingRuleOutcome(acceptor, outcome.diagnostic)
-      return { ...run, history: truncateHistory(run.history, snapshot.step), snapshot: ended(snapshot, end) }
+      return advanced(run, truncateHistory(run.history, snapshot.step), ended(snapshot, end))
     }
-    return { ...run, snapshot: { ...snapshot, status: 'error', diagnostic: outcome.diagnostic } }
+    // The failed step is not recorded (PD-005); the history ends with the last successful step.
+    return advanced(run, truncateHistory(run.history, snapshot.step), {
+      ...snapshot,
+      status: 'error',
+      diagnostic: outcome.diagnostic,
+    })
   }
   const { record, world } = outcome
   const history = appendStep(truncateHistory(run.history, snapshot.step), record, world)
@@ -172,13 +195,14 @@ export function stepForward(run: Run): Run {
   // An acceptor answers as soon as the last symbol is read, without waiting for another step.
   if (acceptor !== undefined) {
     const end = endOfWordOutcome(config.automaton, acceptor, next.stateId, next.world, nextStep)
-    if (end !== undefined) return { ...run, history, snapshot: ended(next, end) }
+    if (end !== undefined) return advanced(run, history, ended(next, end))
   }
-  return { ...run, history, snapshot: next }
+  return advanced(run, history, next)
 }
 
 /** Read-only view of any recorded step (0..history length). */
 export function snapshotAt(run: Run, step: number): Snapshot {
+  if (run.end?.step === step) return run.end
   const world = worldAt(run.history, step)
   const lastStep = recordAt(run.history, step)
   const stateId = lastStep?.toStateId ?? run.config.automaton.startStateId

@@ -169,6 +169,43 @@ describe('history and stepping back (game-semantics §7, ADR-028)', () => {
     expect(jumpTo(jumped, -3).snapshot.step).toBe(0)
   })
 
+  it('returning to the last step restores how the run ended; no step follows the end', () => {
+    // Halted at STOP after 4 steps: back and forward again must not offer a step from STOP.
+    let halted = created({ automaton: walker, initialWorld: world, maxSteps: 10 })
+    while (!isTerminal(halted.snapshot.status)) halted = stepForward(halted)
+    const end = halted.snapshot
+    expect(end).toMatchObject({ step: 4, stateId: 'STOP', status: 'haltedNormally' })
+    const back = jumpTo(jumpTo(halted, 2), 4)
+    expect(back.snapshot).toBe(end)
+    expect(stepForward(back)).toBe(back)
+    expect(stepForward(start(back))).toEqual(back)
+    expect(jumpTo(stepBack(halted), 99).snapshot).toBe(end)
+
+    // Step limit: never a step maxSteps + 1 (PD-005).
+    let limited = created({ automaton: walker, initialWorld: world, maxSteps: 2 })
+    while (!isTerminal(limited.snapshot.status)) limited = stepForward(limited)
+    expect(limited.snapshot).toMatchObject({ step: 2, status: 'stepLimitExceeded' })
+    const again = jumpTo(jumpTo(limited, 0), 2)
+    expect(again.snapshot.status).toBe('stepLimitExceeded')
+    expect(stepForward(again).snapshot.step).toBe(2)
+
+    // Error: the diagnostic stays visible at the last step.
+    const crash: Automaton = {
+      ...walker,
+      transitions: [{ id: 'go', from: 'S0', to: 'S0', conditions: { rockFront: 'any' }, actions: ['move'] }],
+    }
+    let failed = created({ automaton: crash, initialWorld: world, maxSteps: 10 })
+    while (!isTerminal(failed.snapshot.status)) failed = stepForward(failed)
+    expect(failed.snapshot).toMatchObject({ step: 3, status: 'error' })
+    const revisited = jumpTo(jumpTo(failed, 1), 3)
+    expect(revisited.snapshot.diagnostic?.code).toBe('BLOCKED_BY_ROCK')
+
+    // A new step from the middle replaces the recorded future and its end.
+    const replayed = stepForward(jumpTo(halted, 3))
+    expect(replayed.snapshot).toMatchObject({ step: 4, status: 'haltedNormally' })
+    expect(reset(replayed).end).toBeUndefined()
+  })
+
   it('snapshotAt exposes recorded steps read-only', () => {
     let run = created({ automaton: walker, initialWorld: world, maxSteps: 10 })
     run = stepForward(stepForward(run))
