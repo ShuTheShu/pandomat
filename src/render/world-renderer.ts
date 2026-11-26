@@ -21,6 +21,8 @@ const easeInOut = (k: number): number => (k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2)
 
 /** Logical cell edge in board units. */
 export const TILE = 64
+/** Smallest cell size on screen before a long bed follows the panda instead of showing everything. */
+const FOLLOW_CELL_PX = 40
 /** SVGs are rasterised at this multiple of their intrinsic size (sharp up to ~4× zoom). */
 const SVG_RESOLUTION = 3
 const GHOST_ALPHA = 0.35
@@ -271,10 +273,26 @@ export class WorldRenderer {
       (this.app.screen.height - 2 * padding) / board.height,
     )
     const safeZoom = Math.max(0.05, Math.min(ZOOM_MAX, zoom))
+    const { width, height } = this.app.screen
+    const world = this.state.world
+    // Long beds of acceptors (PD-012): instead of tiny cells, keep a readable cell size and follow
+    // the panda along the row.
+    if (TILE * safeZoom < FOLLOW_CELL_PX && world.width > 3 * world.height) {
+      const followZoom = Math.min(FOLLOW_CELL_PX / TILE, (height - 2 * padding) / board.height)
+      const pandaCentre = (world.panda.x + 1.5) * TILE * followZoom
+      const minX = width - board.width * followZoom - padding
+      this.applyCamera({
+        zoom: followZoom,
+        x: Math.max(minX, Math.min(padding, width / 2 - pandaCentre)),
+        y: (height - board.height * followZoom) / 2,
+      })
+      this.userMovedCamera = false
+      return
+    }
     this.applyCamera({
       zoom: safeZoom,
-      x: (this.app.screen.width - board.width * safeZoom) / 2,
-      y: (this.app.screen.height - board.height * safeZoom) / 2,
+      x: (width - board.width * safeZoom) / 2,
+      y: (height - board.height * safeZoom) / 2,
     })
     this.userMovedCamera = false
   }

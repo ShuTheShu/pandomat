@@ -40,6 +40,10 @@ export type IconName =
   | 'split'
   | 'help'
   | 'arrange'
+  | 'lock'
+  | 'arrowRight'
+  | 'pointer'
+  | 'word'
 
 const PATHS: Readonly<Record<IconName, ReactNode>> = {
   erase: <path d="M4 15l8-8 7 7-6 6H8zM9 20h11M7.5 11.5l7 7" />,
@@ -82,6 +86,10 @@ const PATHS: Readonly<Record<IconName, ReactNode>> = {
   arrange: <path d="M3 5h6v4H3zM15 3h6v4h-6zM15 11h6v4h-6zM15 19h6v2h-6M9 7h3v13h3M12 13h3M12 5h3" />,
   help: <path d="M12 3a9 9 0 110 18 9 9 0 010-18zM9.5 9.5a2.5 2.5 0 114 2c-1 .7-1.5 1.2-1.5 2.5M12 17h.01" />,
   book: <path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 21V5M8 7h7M8 11h7" />,
+  lock: <path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 017 0v3" />,
+  arrowRight: <path d="M5 12h14M13 6l6 6-6 6" />,
+  pointer: <path d="M9 3v11l2.5-2.5L14 17l2-1-2.5-5H17z" />,
+  word: <path d="M3 8h4v8H3zM10 8h4v8h-4zM17 8h4v8h-4z" />,
 }
 
 export function Icon({ name }: { readonly name: IconName }) {

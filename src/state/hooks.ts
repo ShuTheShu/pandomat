@@ -3,6 +3,7 @@
 // app renders (bootstrap.ts), or lazily and empty (tests, render lab).
 import { useStore, type StoreApi } from 'zustand'
 import type { Automaton } from '../core/types'
+import { createAcceptorHelpStore, type AcceptorHelpStore } from './acceptor-help'
 import { appUpdateStore, type AppUpdateState } from './app-update'
 import type { LoadedData, Repository } from '../persistence/database'
 import type { LevelSession, LevelSessionStore } from './level-session'
@@ -56,6 +57,7 @@ let app: AppState | undefined
 let navigation: StoreApi<NavigationStore> | undefined
 let onboardingInstance: StoreApi<OnboardingStore> | undefined
 let motionInstance: StoreApi<MotionStore> | undefined
+let acceptorHelpInstance: StoreApi<AcceptorHelpStore> | undefined
 const testWorldEditors = new Map<string, WorldEditorStoreApi>()
 
 const metaString = (data: LoadedData | undefined, key: string): string | undefined => {
@@ -214,6 +216,15 @@ export function useMotion<T>(selector: (s: MotionStore) => T): T {
 
 export function useAppUpdate<T>(selector: (s: AppUpdateState) => T): T {
   return useStore(appUpdateStore, selector)
+}
+
+export function acceptorHelp(): StoreApi<AcceptorHelpStore> {
+  acceptorHelpInstance ??= createAcceptorHelpStore()
+  return acceptorHelpInstance
+}
+
+export function useAcceptorHelp<T>(selector: (s: AcceptorHelpStore) => T): T {
+  return useStore(acceptorHelp(), selector)
 }
 
 export function useOnboarding<T>(selector: (s: OnboardingStore) => T): T {

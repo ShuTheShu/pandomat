@@ -295,3 +295,11 @@ export function validateAutomaton(
   if (structural.length > 0) return { errors: structural, warnings: [] }
   return semanticDiagnostics(automaton, context)
 }
+
+/** Missing rules and undecided ends that block completion in help stages 1-3 (concept §3.3). */
+export function openCasesOf(automaton: Automaton, context: AcceptorContext): Diagnostic[] {
+  if (!acceptorRules(context.stage).completeToFinish) return []
+  return validateAutomaton(automaton, context).warnings.filter(
+    (d) => d.code === 'ACCEPTOR_INCOMPLETE' || d.code === 'END_OF_WORD_UNDECIDED',
+  )
+}

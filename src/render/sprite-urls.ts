@@ -1,5 +1,6 @@
 // URLs of the sprite files (bundled by Vite). Separate from the PixiJS renderer so the UI can show
 // sprites as tool icons without loading PixiJS.
+import blossomWhiteUrl from '../assets/sprites/blossom-white.svg?url'
 import blossomUrl from '../assets/sprites/blossom.svg?url'
 import bonsaiUrl from '../assets/sprites/bonsai.svg?url'
 import pandaEastBendUrl from '../assets/sprites/panda-east-bend.svg?url'
@@ -37,6 +38,7 @@ export const SPRITE_URLS: Readonly<Record<SpriteId, string>> = {
   'panda-south-bend': pandaSouthBendUrl,
   'panda-south-happy': pandaSouthHappyUrl,
   blossom: blossomUrl,
+  'blossom-white': blossomWhiteUrl,
   rock: rockUrl,
   bonsai: bonsaiUrl,
 }

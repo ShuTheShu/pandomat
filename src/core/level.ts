@@ -1,5 +1,5 @@
 // Level validation and success criteria (level-and-project-model.md §2, PD-005, diagnostics §5).
-import { normalizeAlphabet, wordKey, type AcceptorContext } from './acceptor'
+import { normalizeAlphabet, wordKey, wordWorld, type AcceptorContext } from './acceptor'
 import { error, warning, type Diagnostic, type ValidationReport } from './diagnostics'
 import { LIMITS } from './limits'
 import {
@@ -8,6 +8,7 @@ import {
   type Level,
   type SuccessCriterion,
   type TestCase,
+  type Word,
   type World,
 } from './types'
 import { containsCell, sameCell, validateWorld } from './world'
@@ -22,7 +23,9 @@ export function evaluateCriterion(
     case 'haltedNormally':
       return haltedNormally
     case 'noBlossomsRemaining':
-      return world.blossoms.length === 0
+      return !world.blossoms.some(
+        (b) => criterion.kind === undefined || (b.kind ?? 'pink') === criterion.kind,
+      )
     case 'pandaAt':
       return sameCell(world.panda, criterion)
     case 'pandaFacing':
@@ -69,6 +72,32 @@ function testCaseDiagnostics(tc: TestCase): ValidationReport {
     if (keys.size > 1) warnings.push(warning('CONFLICTING_CRITERIA', target, { type }))
   }
   return { errors, warnings }
+}
+
+/** Step limit of a bed: one step per symbol, never reached (concept §3.3). */
+export const BED_MAX_STEPS = LIMITS.wordLengthMax + 1
+
+/** A word as a test world: its generated bed, judged by the verdict instead of criteria. */
+export function wordTestCase(id: string, word: Word, main: boolean): TestCase {
+  return {
+    id,
+    name: id,
+    role: main ? 'main' : 'additional',
+    required: true,
+    visibility: 'visible',
+    world: wordWorld(word),
+    successCriteria: { all: [{ type: 'haltedNormally' }] },
+    maxSteps: BED_MAX_STEPS,
+  }
+}
+
+/**
+ * The test worlds of a level. Acceptor levels have none in their file; their example words become
+ * test worlds with generated beds, so selection, debugger and results work the same way.
+ */
+export function testCasesOf(level: Level): readonly TestCase[] {
+  if (level.acceptor === undefined) return level.testCases
+  return level.acceptor.words.map((w, i) => wordTestCase(w.id, w.word, i === 0))
 }
 
 /** Alphabet and help stage of an acceptor level; undefined for other levels. */

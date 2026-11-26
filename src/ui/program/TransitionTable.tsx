@@ -1,6 +1,6 @@
 // Transition table (requirements §E): the same automaton as the graph, fully keyboard accessible.
 import { useEffect, useRef } from 'react'
-import type { Automaton, AutomatonState } from '../../core/types'
+import type { Automaton, AutomatonState, WordSymbol } from '../../core/types'
 import { t } from '../../i18n'
 import type { ProgramEditorStoreApi } from '../../state/hooks'
 import { Icon } from '../icons'
@@ -11,6 +11,9 @@ import type { Diagnostic } from '../../core/diagnostics'
 export interface ActiveMarks {
   readonly stateId: string | undefined
   readonly transitionId: string | undefined
+  /** Acceptors: the symbol read in the last step, and whether the end of the word decided. */
+  readonly symbol?: WordSymbol | undefined
+  readonly endOfWord?: boolean | undefined
 }
 
 interface Props {

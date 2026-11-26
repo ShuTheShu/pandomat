@@ -1,6 +1,7 @@
 // Project library (level-and-project-model.md §1): sandbox projects with their own world and level
 // projects holding the learner's program for one level. Projects never change built-in levels.
 import { createStore } from 'zustand/vanilla'
+import type { AcceptorContext } from '../core/acceptor'
 import type { Automaton, World } from '../core/types'
 import type { LevelRef, ProjectDocument } from '../persistence/documents'
 import { createDocumentHistory } from './document-history'
@@ -83,8 +84,16 @@ export function programFromProject(project: ProjectDocument): ProgramDocument {
   return { automaton: project.automaton, layout: project.editor?.graph?.nodes ?? {} }
 }
 
-export function programEditorStateFrom(program: ProgramDocument): ProgramEditorState {
-  return { history: createDocumentHistory(program), selection: undefined, rejection: undefined }
+export function programEditorStateFrom(
+  program: ProgramDocument,
+  acceptor?: AcceptorContext,
+): ProgramEditorState {
+  return {
+    history: createDocumentHistory(program),
+    selection: undefined,
+    rejection: undefined,
+    ...(acceptor === undefined ? {} : { acceptor }),
+  }
 }
 
 export function projectDocument(fields: {

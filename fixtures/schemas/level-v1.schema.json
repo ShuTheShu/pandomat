@@ -166,6 +166,9 @@
                       "properties": {
                         "type": {
                           "const": "noBlossomsRemaining"
+                        },
+                        "kind": {
+                          "$ref": "common-v1.schema.json#/$defs/blossomKind"
                         }
                       },
                       "additionalProperties": false

@@ -18,8 +18,12 @@ import { Icon } from '../icons'
 import { describeDiagnostic } from '../program/labels'
 import { SimulationWorldPane } from '../simulation/SimulationWorldPane'
 import { SpeedSelect } from '../simulation/SpeedSelect'
+import { readWord } from '../../core/acceptor'
+import { verdictLabel, wordText } from '../program/acceptor-labels'
+import { stateName } from '../program/labels'
 import { criterionText } from './criteria'
 import { DirectPlay } from './DirectPlay'
+import { WordList } from './WordList'
 
 interface Props {
   readonly level: Level
@@ -108,6 +112,17 @@ function WorldTabs({
   )
 }
 
+/** Result of an example word: expected and actual verdict, always as text (concept §4.1). */
+function verdictDetail(result: TestCaseResult): string | undefined {
+  if (result.expectedVerdict === undefined) return undefined
+  const expected =
+    result.expectedVerdict === 'accept' ? t('acceptor.result.belongs') : t('acceptor.result.notBelongs')
+  if (result.verdict === undefined) return expected
+  const says = t('acceptor.result.says', { verdict: verdictLabel(result.verdict) })
+  const silent = result.haltReason === 'noRule' ? ` ${t('acceptor.result.silentNo')}` : ''
+  return `${expected} ${says}${silent}`
+}
+
 function ResultBanner({
   testCase,
   result,
@@ -126,7 +141,9 @@ function ResultBanner({
 }) {
   const passed = result.outcome === 'pass'
   const steps = tPlural('learn.steps', result.steps)
+  const verdict = verdictDetail(result)
   const detail = (() => {
+    if (verdict !== undefined && (result.outcome === 'pass' || result.outcome === 'fail')) return verdict
     switch (result.outcome) {
       case 'pass':
         return direct
@@ -178,7 +195,11 @@ function ResultBanner({
         {!passed && !direct && (
           <button type="button" className="tool-button" onClick={onDebug}>
             <Icon name="stepForward" />
-            <span>{t('learn.debug', { world: testCase.name })}</span>
+            <span>
+              {result.expectedVerdict === undefined
+                ? t('learn.debug', { world: testCase.name })
+                : t('acceptor.debugWord')}
+            </span>
           </button>
         )}
       </div>
@@ -196,7 +217,10 @@ export function LevelStage({ level, session, program, simulation, onDebug }: Pro
   const speed = useSimulation(simulation, (s) => s.speed)
   const practicing = useSimulation(simulation, (s) => s.practice !== undefined)
   const practiceWorld = useSimulation(simulation, (s) => s.practice)
-  const testCase = selectedTestCase(level, selectedId)
+  const customWord = useLevelSession(session, (s) => s.customWord)
+  const testCase = selectedTestCase(level, selectedId, customWord)
+  const spec = level.acceptor
+  const bed = spec === undefined ? undefined : readWord(testCase.world)
   const { result } = useWorldStatus(level, session, program)(testCase)
   const direct = levelMode(level) === 'direct'
   const running = status === 'running'
@@ -214,13 +238,30 @@ export function LevelStage({ level, session, program, simulation, onDebug }: Pro
       <h2 id={`${panelId}-heading`} className="visually-hidden">
         {t('learn.worldsHeading')}
       </h2>
-      <WorldTabs level={level} session={session} program={program} panelId={panelId} />
-      <div id={panelId} role="tabpanel" aria-labelledby={`world-tab-${testCase.id}`} className="world-panel">
+      {spec === undefined ? (
+        <WorldTabs level={level} session={session} program={program} panelId={panelId} />
+      ) : (
+        <WordList level={level} session={session} program={program} />
+      )}
+      <div
+        id={panelId}
+        {...(spec === undefined
+          ? { role: 'tabpanel', 'aria-labelledby': `world-tab-${testCase.id}` }
+          : { role: 'region', 'aria-label': t('acceptor.bedRegion') })}
+        className="world-panel"
+      >
         <SimulationWorldPane
           simulation={simulation}
           baseWorld={testCase.world}
-          heading={t('level.worldHeading', { world: testCase.name })}
+          heading={
+            spec !== undefined && bed !== undefined
+              ? t('acceptor.bedHeading', { word: wordText(bed, spec.alphabet) })
+              : t('level.worldHeading', { world: testCase.name })
+          }
           compact
+          {...(spec === undefined
+            ? {}
+            : { acceptor: { alphabet: spec.alphabet, stateName: (id: string) => stateName(automaton, id) } })}
         />
         {direct && <DirectPlay testCase={testCase} session={session} simulation={simulation} />}
         {!direct && (
@@ -253,7 +294,10 @@ export function LevelStage({ level, session, program, simulation, onDebug }: Pro
                   session.getState().testSelected()
                 }}
               >
-                <Icon name="play" /> {t('learn.testThisWorld', { world: testCase.name })}
+                <Icon name="play" />{' '}
+                {spec === undefined
+                  ? t('learn.testThisWorld', { world: testCase.name })
+                  : t('acceptor.testWord')}
               </button>
             )}
             {(running || paused) && (

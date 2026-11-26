@@ -7,6 +7,7 @@
 //   than three layers continue below as a snake.
 // - `placeMissing`: keeps the positions the learner chose and puts states without a position next
 //   to a neighbour, on a free spot.
+import { isAcceptor } from '../core/automaton'
 import { STOP_STATE_ID } from '../core/limits'
 import type { Automaton } from '../core/types'
 
@@ -31,8 +32,14 @@ function predecessors(automaton: Automaton, id: string): string[] {
 }
 
 /** Layer of every node: breadth-first from the start, then from states the start cannot reach. */
+/** Nodes of the diagram: every state, and "Stopp" unless it is an acceptor (PD-012). */
+function nodeIds(automaton: Automaton): string[] {
+  const states = automaton.states.map((s) => s.id)
+  return isAcceptor(automaton) ? states : [...states, STOP_STATE_ID]
+}
+
 function layers(automaton: Automaton): Map<string, number> {
-  const ids = [...automaton.states.map((s) => s.id), STOP_STATE_ID]
+  const ids = nodeIds(automaton)
   const layer = new Map<string, number>()
   const roots = [automaton.startStateId, ...automaton.states.map((s) => s.id)]
   let offset = 0
@@ -50,7 +57,7 @@ function layers(automaton: Automaton): Map<string, number> {
     }
     offset = Math.max(...layer.values()) + 1
   }
-  if (!layer.has(STOP_STATE_ID)) layer.set(STOP_STATE_ID, offset)
+  if (!layer.has(STOP_STATE_ID) && ids.includes(STOP_STATE_ID)) layer.set(STOP_STATE_ID, offset)
   return layer
 }
 
@@ -132,7 +139,7 @@ export function placeMissing(
   automaton: Automaton,
   stored: Readonly<Record<string, NodePosition>>,
 ): Record<string, NodePosition> {
-  const ids = [...automaton.states.map((s) => s.id), STOP_STATE_ID]
+  const ids = nodeIds(automaton)
   const result: Record<string, NodePosition> = {}
   for (const id of ids) {
     const p = stored[id]

@@ -9,7 +9,7 @@ export const PANDA_POSES = ['idle', 'stepA', 'stepB', 'bend', 'happy'] as const
 export type PandaPose = (typeof PANDA_POSES)[number]
 export type PandaSpriteId = `panda-${PandaView}` | `panda-${PandaView}-${Exclude<PandaPose, 'idle'>}`
 
-export type SpriteId = PandaSpriteId | 'blossom' | 'rock' | 'bonsai'
+export type SpriteId = PandaSpriteId | 'blossom' | 'blossom-white' | 'rock' | 'bonsai'
 
 export function pandaSpriteId(view: PandaView, pose: PandaPose): PandaSpriteId {
   return pose === 'idle' ? `panda-${view}` : `panda-${view}-${pose}`
@@ -34,6 +34,8 @@ export const SPRITE_METRICS: Readonly<Record<SpriteId, SpriteMetrics>> = {
   // All directions and poses share one box: identical size on rotation and animation (visual guidelines).
   ...(Object.fromEntries(PANDA_IDS.map((id) => [id, PANDA])) as Record<PandaSpriteId, SpriteMetrics>),
   blossom: { widthOfCell: 0.38, aspect: 1, guideline: [0.34, 0.42] },
+  // Same box as the pink blossom: one blossom size everywhere (AGENTS.md, PD-012).
+  'blossom-white': { widthOfCell: 0.38, aspect: 1, guideline: [0.34, 0.42] },
   rock: { widthOfCell: 0.66, aspect: 78 / 84, guideline: [0.6, 0.72] },
   bonsai: { widthOfCell: 0.8, aspect: 94 / 80, guideline: [0.72, 0.88] },
 }
@@ -42,6 +44,7 @@ export const SPRITE_METRICS: Readonly<Record<SpriteId, SpriteMetrics>> = {
 export const SPRITE_FILES: Readonly<Record<SpriteId, string>> = {
   ...(Object.fromEntries(PANDA_IDS.map((id) => [id, id])) as Record<PandaSpriteId, string>),
   blossom: 'blossom',
+  'blossom-white': 'blossom-white',
   rock: 'rock',
   bonsai: 'bonsai',
 }

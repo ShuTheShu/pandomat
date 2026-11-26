@@ -1,10 +1,17 @@
 // Program editor: one document (automaton + graph layout) shared by table and graph (ADR-009, ADR-022).
 import { createStore } from 'zustand/vanilla'
+import { acceptorRules, type AcceptorContext } from '../core/acceptor'
 import { validateAutomaton } from '../core/automaton'
 import {
   addState,
   addTransition,
+  addTrapState,
+  createAcceptor,
   createAutomaton,
+  missingCases,
+  setAccepting,
+  setSymbolTarget,
+  symbolTargetIdCount,
   nextId,
   removeState,
   removeTransition,
@@ -19,7 +26,7 @@ import {
   type AutomatonEdit,
 } from '../core/automaton-commands'
 import type { Diagnostic, ValidationReport } from '../core/diagnostics'
-import type { ActionId, Automaton, ConditionValue, SensorId } from '../core/types'
+import type { ActionId, Automaton, ConditionValue, SensorId, WordSymbol } from '../core/types'
 import { t } from '../i18n'
 import { autoLayout, placeMissing, type NodePosition } from './graph-layout'
 import {
@@ -49,7 +56,13 @@ export interface ProgramEditorState {
   readonly history: DocumentHistory<ProgramDocument>
   readonly selection: Selection
   readonly rejection: Diagnostic | undefined
+  /** Acceptors: alphabet and help stage of the level or sandbox project (PD-012). */
+  readonly acceptor?: AcceptorContext
 }
+
+/** In help stages 3-4 a new state's end of word is already "no"; in stages 1-2 it stays open. */
+export const decidedByDefault = (context: AcceptorContext): boolean =>
+  acceptorRules(context.stage).endOfWord === 'defaultReject'
 
 /**
  * Positions of all nodes (ADR-039). Without stored positions the diagram arranges itself and
@@ -81,27 +94,34 @@ export function defaultStateName(id: string): string {
   return t('program.defaultStateName', { n: Number(id.replace(/\D/g, '')) || 1 })
 }
 
-export function initialProgramEditorState(): ProgramEditorState {
-  const automaton = createAutomaton('s1', defaultStateName('s1'))
+/** "Zustand 1" without rules; an acceptor when a context is given. */
+export function initialProgramEditorState(acceptor?: AcceptorContext): ProgramEditorState {
+  const automaton =
+    acceptor === undefined
+      ? createAutomaton('s1', defaultStateName('s1'))
+      : createAcceptor('s1', defaultStateName('s1'), decidedByDefault(acceptor))
   return {
     history: createDocumentHistory({ automaton, layout: {} }),
     selection: undefined,
     rejection: undefined,
+    ...(acceptor === undefined ? {} : { acceptor }),
   }
 }
 
 export const currentProgram = (s: ProgramEditorState): ProgramDocument => s.history.present
 export const currentAutomaton = (s: ProgramEditorState): Automaton => s.history.present.automaton
 
-const reports = new WeakMap<Automaton, ValidationReport>()
+const reports = new WeakMap<
+  Automaton,
+  { readonly context: AcceptorContext | undefined; readonly report: ValidationReport }
+>()
 /** Memoised validation of the current automaton (graph and table show the same diagnostics). */
 export function programReport(s: ProgramEditorState): ValidationReport {
   const automaton = currentAutomaton(s)
-  let report = reports.get(automaton)
-  if (report === undefined) {
-    report = validateAutomaton(automaton)
-    reports.set(automaton, report)
-  }
+  const cached = reports.get(automaton)
+  if (cached?.context === s.acceptor && cached !== undefined) return cached.report
+  const report = validateAutomaton(automaton, s.acceptor)
+  reports.set(automaton, { context: s.acceptor, report })
   return report
 }
 
@@ -150,6 +170,14 @@ export interface ProgramEditorActions {
   moveNode(id: string, position: NodePosition, gesture?: string): void
   /** Arranges the diagram automatically again; it then follows every change (ADR-039). */
   arrange(): void
+  /** Acceptors: Ja (`true`), Nein (`false`) or open (`undefined`) at the end of the word. */
+  setAccepting(id: string, accepting: boolean | undefined): void
+  /** Acceptors: table cell "bei ‹Zeichen›" (target state, or no rule). */
+  setSymbolTarget(stateId: string, symbol: WordSymbol, to: string | undefined): void
+  /** Acceptors: "Fangzustand ergänzen" for every missing rule. */
+  addTrapState(): void
+  /** Sandbox acceptors: another alphabet or help stage; the automaton stays as it is. */
+  setAcceptorContext(context: AcceptorContext): void
   select(selection: Selection): void
   undo(): void
   redo(): void
@@ -175,7 +203,11 @@ export function createProgramEditorStore(initial: ProgramEditorState = initialPr
             's',
             a.states.map((st) => st.id),
           )
-          return edit(s, (x) => addState(x, id, defaultStateName(id)), undefined, { kind: 'state', id })
+          const decided = s.acceptor !== undefined && decidedByDefault(s.acceptor)
+          return edit(s, (x) => addState(x, id, defaultStateName(id), decided), undefined, {
+            kind: 'state',
+            id,
+          })
         })
       },
       renameState: (id, name) => {
@@ -204,7 +236,10 @@ export function createProgramEditorStore(initial: ProgramEditorState = initialPr
             't',
             a.transitions.map((tr) => tr.id),
           )
-          return edit(s, (x) => addTransition(x, id, from, to ?? from), undefined, { kind: 'transition', id })
+          return edit(s, (x) => addTransition(x, id, from, to ?? from, s.acceptor?.alphabet), undefined, {
+            kind: 'transition',
+            id,
+          })
         })
       },
       removeTransition: (id) => {
@@ -270,6 +305,48 @@ export function createProgramEditorStore(initial: ProgramEditorState = initialPr
           if (isAutoLayout(doc)) return s
           return { ...s, history: commit(s.history, { ...doc, layout: {} }) }
         })
+      },
+      setAccepting: (id, accepting) => {
+        update((s) => edit(s, (a) => setAccepting(a, id, accepting)))
+      },
+      setSymbolTarget: (stateId, symbol, to) => {
+        update((s) => {
+          const alphabet = s.acceptor?.alphabet ?? ['none', 'pink']
+          const a = currentAutomaton(s)
+          const ids = freeIds(
+            't',
+            a.transitions.map((tr) => tr.id),
+            symbolTargetIdCount(alphabet),
+          )
+          return edit(s, (x) => setSymbolTarget(x, stateId, symbol, to, alphabet, ids))
+        })
+      },
+      addTrapState: () => {
+        update((s) => {
+          const alphabet = s.acceptor?.alphabet ?? ['none', 'pink']
+          const a = currentAutomaton(s)
+          const missing = missingCases(a, alphabet).length
+          if (missing === 0) return s
+          const stateId = nextId(
+            's',
+            a.states.map((st) => st.id),
+          )
+          const transitionIds = freeIds(
+            't',
+            a.transitions.map((tr) => tr.id),
+            missing + 1,
+          )
+          return edit(
+            s,
+            (x) =>
+              addTrapState(x, alphabet, { stateId, stateName: t('program.trapStateName'), transitionIds }),
+            (doc, next) => (isAutoLayout(doc) ? {} : placeMissing(next, layoutOf(doc))),
+            { kind: 'state', id: stateId },
+          )
+        })
+      },
+      setAcceptorContext: (context) => {
+        update((s) => ({ ...s, acceptor: context }))
       },
       select: (selection) => {
         update((s) => ({ ...s, selection: validSelection(selection, currentAutomaton(s)) }))

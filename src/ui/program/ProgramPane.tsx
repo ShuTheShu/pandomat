@@ -2,7 +2,11 @@
 import { lazy, Suspense, useMemo, type KeyboardEvent } from 'react'
 import type { Diagnostic } from '../../core/diagnostics'
 import { t, tPlural } from '../../i18n'
+import { WORD_SYMBOLS } from '../../core/acceptor'
+import { acceptorView } from '../../state/acceptor-help'
 import {
+  acceptorHelp,
+  useAcceptorHelp,
   useProgramEditor,
   useSimulation,
   type ProgramEditorStoreApi,
@@ -19,7 +23,8 @@ import {
 } from '../../state/program-editor'
 import { Icon } from '../icons'
 import { describeDiagnostic } from './labels'
-import { ProgramHelp } from './ProgramHelp'
+import { AcceptorDetails, AcceptorTable } from './AcceptorTable'
+import { AcceptorHelp, ProgramHelp } from './ProgramHelp'
 import { SelectionDetails } from './SelectionDetails'
 import { TransitionTable, type ActiveMarks } from './TransitionTable'
 
@@ -48,7 +53,17 @@ export function ProgramPane({ store, simulation, view }: Props) {
   const canRedo = useProgramEditor(store, programRedoAvailable)
   const activeStateId = useSimulation(simulation, (s) => s.run?.snapshot.stateId)
   const activeTransitionId = useSimulation(simulation, (s) => s.run?.snapshot.lastStep?.transitionId)
-  const active: ActiveMarks = { stateId: activeStateId, transitionId: activeTransitionId }
+  const readSymbol = useSimulation(simulation, (s) => s.run?.snapshot.lastStep?.sensorValues.blossomKind)
+  const endOfWord = useSimulation(simulation, (s) => s.run?.snapshot.haltReason === 'endOfWord')
+  const acceptor = useProgramEditor(store, (s) => s.acceptor)
+  const moreHelp = useAcceptorHelp((s) => s.moreHelp)
+  const view_ = acceptor === undefined ? undefined : acceptorView(acceptor, moreHelp)
+  const active: ActiveMarks = {
+    stateId: activeStateId,
+    transitionId: activeTransitionId,
+    symbol: WORD_SYMBOLS.find((x) => x === readSymbol),
+    endOfWord,
+  }
   const diagnostics = useMemo(() => [...report.errors, ...report.warnings], [report])
   // Stable layout object: the graph keeps a drag in progress across unrelated re-renders.
   const layout = useMemo(() => layoutOf(doc), [doc])
@@ -94,6 +109,18 @@ export function ProgramPane({ store, simulation, view }: Props) {
             <span>{t('program.arrange')}</span>
           </button>
         )}
+        {acceptor !== undefined && acceptor.stage !== 'explicit' && (
+          <label className="check-chip more-help">
+            <input
+              type="checkbox"
+              checked={moreHelp}
+              onChange={(e) => {
+                acceptorHelp().getState().setMoreHelp(e.target.checked)
+              }}
+            />
+            <span>{t('acceptor.moreHelp')}</span>
+          </label>
+        )}
         <button
           type="button"
           className="tool-button"
@@ -119,7 +146,11 @@ export function ProgramPane({ store, simulation, view }: Props) {
           <span>{t('worldEditor.redo')}</span>
         </button>
       </div>
-      <ProgramHelp view={view} openAtStart={automaton.transitions.length === 0} />
+      {acceptor === undefined ? (
+        <ProgramHelp view={view} openAtStart={automaton.transitions.length === 0} />
+      ) : (
+        <AcceptorHelp view={view} stage={acceptor.stage} openAtStart={automaton.transitions.length === 0} />
+      )}
       {rejection !== undefined && (
         <div className="rejection" role="alert">
           <p>
@@ -177,7 +208,9 @@ export function ProgramPane({ store, simulation, view }: Props) {
           </ul>
         )}
       </details>
-      {view === 'table' ? (
+      {view === 'table' && acceptor !== undefined && view_ !== undefined ? (
+        <AcceptorTable store={store} automaton={automaton} context={acceptor} view={view_} active={active} />
+      ) : view === 'table' ? (
         <TransitionTable store={store} automaton={automaton} diagnostics={diagnostics} active={active} />
       ) : (
         <div className="graph-layout">
@@ -189,9 +222,22 @@ export function ProgramPane({ store, simulation, view }: Props) {
               diagnostics={diagnostics}
               active={active}
               selection={selection}
+              {...(acceptor === undefined || view_ === undefined
+                ? {}
+                : { acceptor: { context: acceptor, view: view_ } })}
             />
           </Suspense>
-          <SelectionDetails store={store} automaton={automaton} selection={selection} />
+          {acceptor !== undefined && view_ !== undefined ? (
+            <AcceptorDetails
+              store={store}
+              automaton={automaton}
+              context={acceptor}
+              view={view_}
+              selection={selection}
+            />
+          ) : (
+            <SelectionDetails store={store} automaton={automaton} selection={selection} />
+          )}
         </div>
       )}
     </div>

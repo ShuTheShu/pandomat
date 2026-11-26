@@ -1,6 +1,15 @@
 // Typed loaders for the normative fixtures. Fixtures are never adapted to the implementation.
 import { readFileSync } from 'node:fs'
-import type { ActionId, Automaton, Level, SensorId, World } from '../../src/core/types'
+import type {
+  AcceptorStage,
+  ActionId,
+  Automaton,
+  Level,
+  SensorId,
+  Word,
+  WordSymbol,
+  World,
+} from '../../src/core/types'
 
 const load = (path: string): unknown => JSON.parse(readFileSync(path, 'utf8'))
 
@@ -56,3 +65,24 @@ export const seedLevels = (): readonly Level[] =>
 
 export const referenceSolutions = (): readonly ReferenceSolution[] =>
   (load('fixtures/levels/seed-reference-automata.json') as { solutions: ReferenceSolution[] }).solutions
+
+export interface AcceptorCase {
+  readonly id: string
+  readonly category: 'validation' | 'run'
+  readonly automaton: Automaton
+  readonly alphabet: readonly WordSymbol[]
+  readonly stage: AcceptorStage
+  readonly word?: Word
+  readonly expected: {
+    readonly errors?: readonly string[]
+    readonly warnings?: readonly string[]
+    readonly verdict?: 'accept' | 'reject'
+    readonly haltReason?: string
+    readonly steps?: number
+    readonly errorCode?: string
+  }
+}
+
+/** fixtures/golden/acceptor-cases.json (PD-012). */
+export const acceptorCases = (): readonly AcceptorCase[] =>
+  (load('fixtures/golden/acceptor-cases.json') as { cases: AcceptorCase[] }).cases

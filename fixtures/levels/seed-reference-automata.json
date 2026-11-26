@@ -2568,6 +2568,1187 @@
           }
         ]
       }
+    },
+    {
+      "levelId": "L33-ja-oder-nein",
+      "revision": 1,
+      "automaton": {
+        "startStateId": "k",
+        "states": [
+          {
+            "id": "k",
+            "name": "Keine Blüte",
+            "selectedSensors": [
+              "rockFront",
+              "onBlossom"
+            ]
+          },
+          {
+            "id": "g",
+            "name": "Blüte gesehen",
+            "selectedSensors": [
+              "rockFront"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "k1",
+            "from": "k",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "onBlossom": "any"
+            },
+            "actions": [
+              "turnRight"
+            ]
+          },
+          {
+            "id": "k2",
+            "from": "k",
+            "to": "g",
+            "conditions": {
+              "rockFront": false,
+              "onBlossom": true
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "k3",
+            "from": "k",
+            "to": "k",
+            "conditions": {
+              "rockFront": false,
+              "onBlossom": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "g1",
+            "from": "g",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true
+            },
+            "actions": [
+              "turnLeft"
+            ]
+          },
+          {
+            "id": "g2",
+            "from": "g",
+            "to": "g",
+            "conditions": {
+              "rockFront": false
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L34-das-erste-zeichen",
+      "revision": 1,
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "s",
+        "states": [
+          {
+            "id": "s",
+            "name": "Start",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          },
+          {
+            "id": "j",
+            "name": "Ja-Falle",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          },
+          {
+            "id": "n",
+            "name": "Nein-Falle",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          }
+        ],
+        "transitions": [
+          {
+            "id": "s1",
+            "from": "s",
+            "to": "j",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "s0",
+            "from": "s",
+            "to": "n",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "j1",
+            "from": "j",
+            "to": "j",
+            "conditions": {
+              "blossomKind": "any"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "n1",
+            "from": "n",
+            "to": "n",
+            "conditions": {
+              "blossomKind": "any"
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L35-irgendwo-eine-bluete",
+      "revision": 1,
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "s",
+        "states": [
+          {
+            "id": "s",
+            "name": "Suchen",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          },
+          {
+            "id": "g",
+            "name": "Gefunden",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          }
+        ],
+        "transitions": [
+          {
+            "id": "s0",
+            "from": "s",
+            "to": "s",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "s1",
+            "from": "s",
+            "to": "g",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "g1",
+            "from": "g",
+            "to": "g",
+            "conditions": {
+              "blossomKind": "any"
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L36-das-letzte-zeichen",
+      "revision": 1,
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "l",
+        "states": [
+          {
+            "id": "l",
+            "name": "Zuletzt leer",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          },
+          {
+            "id": "b",
+            "name": "Zuletzt Blüte",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          }
+        ],
+        "transitions": [
+          {
+            "id": "l0",
+            "from": "l",
+            "to": "l",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "l1",
+            "from": "l",
+            "to": "b",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "b1",
+            "from": "b",
+            "to": "b",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "b0",
+            "from": "b",
+            "to": "l",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L37-gerade-bluetenzahl",
+      "revision": 1,
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "g",
+        "states": [
+          {
+            "id": "g",
+            "name": "gerade",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          },
+          {
+            "id": "u",
+            "name": "ungerade",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          }
+        ],
+        "transitions": [
+          {
+            "id": "g1",
+            "from": "g",
+            "to": "u",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "g0",
+            "from": "g",
+            "to": "g",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "u1",
+            "from": "u",
+            "to": "g",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "u0",
+            "from": "u",
+            "to": "u",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L38-keine-zwei-luecken",
+      "revision": 1,
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "o",
+        "states": [
+          {
+            "id": "o",
+            "name": "Gut",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          },
+          {
+            "id": "e",
+            "name": "Eine Lücke",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          },
+          {
+            "id": "f",
+            "name": "Falle",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          }
+        ],
+        "transitions": [
+          {
+            "id": "o1",
+            "from": "o",
+            "to": "o",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "o0",
+            "from": "o",
+            "to": "e",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "e1",
+            "from": "e",
+            "to": "o",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "e0",
+            "from": "e",
+            "to": "f",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "f1",
+            "from": "f",
+            "to": "f",
+            "conditions": {
+              "blossomKind": "any"
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L39-nur-blueten",
+      "revision": 1,
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "a",
+        "states": [
+          {
+            "id": "a",
+            "name": "Nur Blüten",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          }
+        ],
+        "transitions": [
+          {
+            "id": "a1",
+            "from": "a",
+            "to": "a",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L40-genau-zwei-blueten",
+      "revision": 1,
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "z0",
+        "states": [
+          {
+            "id": "z0",
+            "name": "keine",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          },
+          {
+            "id": "z1",
+            "name": "eine",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          },
+          {
+            "id": "z2",
+            "name": "zwei",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          }
+        ],
+        "transitions": [
+          {
+            "id": "a0",
+            "from": "z0",
+            "to": "z0",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "a1",
+            "from": "z0",
+            "to": "z1",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "b0",
+            "from": "z1",
+            "to": "z1",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "b1",
+            "from": "z1",
+            "to": "z2",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "c0",
+            "from": "z2",
+            "to": "z2",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L41-abwechselnd",
+      "revision": 1,
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "s",
+        "states": [
+          {
+            "id": "s",
+            "name": "Anfang",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          },
+          {
+            "id": "b",
+            "name": "nach Blüte",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          },
+          {
+            "id": "l",
+            "name": "nach Lücke",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          }
+        ],
+        "transitions": [
+          {
+            "id": "s1",
+            "from": "s",
+            "to": "b",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "s0",
+            "from": "s",
+            "to": "l",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "b0",
+            "from": "b",
+            "to": "l",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "l1",
+            "from": "l",
+            "to": "b",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L42-nur-die-weissen",
+      "revision": 1,
+      "automaton": {
+        "startStateId": "p",
+        "states": [
+          {
+            "id": "p",
+            "name": "Pflücken",
+            "selectedSensors": [
+              "rockFront",
+              "blossomKind"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "p1",
+            "from": "p",
+            "to": "p",
+            "conditions": {
+              "rockFront": "any",
+              "blossomKind": "white"
+            },
+            "actions": [
+              "pickBlossom"
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "p",
+            "to": "p",
+            "conditions": {
+              "rockFront": false,
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "p",
+            "to": "p",
+            "conditions": {
+              "rockFront": false,
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "p4",
+            "from": "p",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "blossomKind": "none"
+            },
+            "actions": []
+          },
+          {
+            "id": "p5",
+            "from": "p",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "blossomKind": "pink"
+            },
+            "actions": []
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L43-eine-weisse-dabei",
+      "revision": 1,
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "s",
+        "states": [
+          {
+            "id": "s",
+            "name": "Suchen",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          },
+          {
+            "id": "g",
+            "name": "Gefunden",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          }
+        ],
+        "transitions": [
+          {
+            "id": "s0",
+            "from": "s",
+            "to": "s",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "s1",
+            "from": "s",
+            "to": "s",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "s2",
+            "from": "s",
+            "to": "g",
+            "conditions": {
+              "blossomKind": "white"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "g1",
+            "from": "g",
+            "to": "g",
+            "conditions": {
+              "blossomKind": "any"
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L44-nach-weiss-kein-rosa",
+      "revision": 1,
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "v",
+        "states": [
+          {
+            "id": "v",
+            "name": "vor Weiß",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          },
+          {
+            "id": "n",
+            "name": "nach Weiß",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          }
+        ],
+        "transitions": [
+          {
+            "id": "v0",
+            "from": "v",
+            "to": "v",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "v1",
+            "from": "v",
+            "to": "v",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "v2",
+            "from": "v",
+            "to": "n",
+            "conditions": {
+              "blossomKind": "white"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "n0",
+            "from": "n",
+            "to": "n",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "n2",
+            "from": "n",
+            "to": "n",
+            "conditions": {
+              "blossomKind": "white"
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L45-keine-gleichen-nachbarn",
+      "revision": 1,
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "f",
+        "states": [
+          {
+            "id": "f",
+            "name": "frei",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          },
+          {
+            "id": "p",
+            "name": "nach rosa",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          },
+          {
+            "id": "w",
+            "name": "nach weiß",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          }
+        ],
+        "transitions": [
+          {
+            "id": "f0",
+            "from": "f",
+            "to": "f",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "f1",
+            "from": "f",
+            "to": "p",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "f2",
+            "from": "f",
+            "to": "w",
+            "conditions": {
+              "blossomKind": "white"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "p0",
+            "from": "p",
+            "to": "f",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "p",
+            "to": "w",
+            "conditions": {
+              "blossomKind": "white"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "w0",
+            "from": "w",
+            "to": "f",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "w1",
+            "from": "w",
+            "to": "p",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L46-zwei-mal-gerade",
+      "revision": 1,
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "gg",
+        "states": [
+          {
+            "id": "gg",
+            "name": "rosa gerade, weiß gerade",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          },
+          {
+            "id": "ug",
+            "name": "rosa ungerade, weiß gerade",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          },
+          {
+            "id": "gu",
+            "name": "rosa gerade, weiß ungerade",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          },
+          {
+            "id": "uu",
+            "name": "rosa ungerade, weiß ungerade",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          }
+        ],
+        "transitions": [
+          {
+            "id": "gg0",
+            "from": "gg",
+            "to": "gg",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "gg1",
+            "from": "gg",
+            "to": "ug",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "gg2",
+            "from": "gg",
+            "to": "gu",
+            "conditions": {
+              "blossomKind": "white"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "ug0",
+            "from": "ug",
+            "to": "ug",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "ug1",
+            "from": "ug",
+            "to": "gg",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "ug2",
+            "from": "ug",
+            "to": "uu",
+            "conditions": {
+              "blossomKind": "white"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "gu0",
+            "from": "gu",
+            "to": "gu",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "gu1",
+            "from": "gu",
+            "to": "uu",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "gu2",
+            "from": "gu",
+            "to": "gg",
+            "conditions": {
+              "blossomKind": "white"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "uu0",
+            "from": "uu",
+            "to": "uu",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "uu1",
+            "from": "uu",
+            "to": "gu",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "uu2",
+            "from": "uu",
+            "to": "ug",
+            "conditions": {
+              "blossomKind": "white"
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      }
     }
   ],
   "note": "Verified with the real core engine by tests/golden/reference-levels.test.ts (REF-01)."

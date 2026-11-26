@@ -20,7 +20,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DIRS = ('docs/specification', 'docs/decisions', 'docs/design/references', 'fixtures/schemas',
         'fixtures/golden', 'fixtures/levels', 'docs/legal', 'bootstrap')
-SENSORS = ('rockFront', 'rockLeft', 'rockRight', 'bonsaiFront', 'onBlossom')
+SENSORS = ('rockFront', 'rockLeft', 'rockRight', 'bonsaiFront', 'onBlossom', 'blossomKind')
+# Answers per sensor; "Blüte?" (blossomKind) has three (PD-012).
+DOMAINS = {s: (True, False) for s in SENSORS}
+DOMAINS['blossomKind'] = ('none', 'pink', 'white')
+# Help stages of acceptors (PD-012): open end allowed / missing rule = silent no / complete to finish.
+STAGES = {
+    'explicit': {'decide': True, 'silent': False},
+    'readsForward': {'decide': True, 'silent': False},
+    'acceptingStates': {'decide': False, 'silent': False},
+    'classic': {'decide': False, 'silent': True},
+}
 ACTIONS = ('move', 'turnLeft', 'turnRight', 'pickBlossom', 'placeBlossom')
 DIRECTIONS = ('north', 'east', 'south', 'west')
 VECTORS = {'north': (0, -1), 'east': (1, 0), 'south': (0, 1), 'west': (-1, 0)}
@@ -88,6 +98,9 @@ def sense(w, k):
     rocks = set(map(at, w['rocks']))
     if k == 'onBlossom':
         return pos in set(map(at, w['blossoms']))
+    if k == 'blossomKind':
+        here = [b for b in w['blossoms'] if at(b) == pos]
+        return here[0].get('kind', 'pink') if here else 'none'
     if k == 'rockFront':
         return neigh(w, pos, direction) in rocks
     if k == 'rockLeft':
@@ -169,9 +182,21 @@ def matches(t, sensors, values):
     return all(t['conditions'].get(k, 'any') in ('any', values[k]) for k in sensors)
 
 
-def validate_automaton(a):
+def validate_automaton(a, alphabet=('none', 'pink'), stage='explicit'):
     """Two-phase validation per diagnostics-and-run-status.md §3. Returns (errors, warnings) as sorted code sets."""
     errors, warnings_ = set(), set()
+    acceptor = a.get('kind') == 'acceptor'
+    if acceptor:
+        for s in a['states']:
+            if s['selectedSensors'] != ['blossomKind']:
+                errors.add('ACCEPTOR_SENSOR_NOT_ALLOWED')
+        for t in a['transitions']:
+            if t['to'] == STOP:
+                errors.add('ACCEPTOR_STOP_NOT_ALLOWED')
+            if t['actions'] != ['move']:
+                errors.add('ACCEPTOR_ACTION_NOT_ALLOWED')
+    elif any('accepting' in s for s in a['states']):
+        errors.add('ACCEPTING_ON_MEALY')
     ids = [s['id'] for s in a['states']]
     states = {s['id']: s for s in a['states']}
     per_state = [t['from'] for t in a['transitions']]
@@ -212,10 +237,16 @@ def validate_automaton(a):
                 errors.add('OVERLAPPING_TRANSITIONS')
         if any(len(t['actions']) > 1 for t in outgoing):  # PD-011: one action per rule
             errors.add('MULTIPLE_ACTIONS')
-        for combo in itertools.product([True, False], repeat=len(sel)):
+        domains = [alphabet if acceptor and k == 'blossomKind' else DOMAINS[k] for k in sel]
+        for combo in itertools.product(*domains):
             if not any(matches(t, sel, dict(zip(sel, combo))) for t in outgoing):
-                warnings_.add('INCOMPLETE_COVERAGE')
+                if not acceptor:
+                    warnings_.add('INCOMPLETE_COVERAGE')
+                elif not STAGES[stage]['silent']:
+                    warnings_.add('ACCEPTOR_INCOMPLETE')
                 break
+        if acceptor and STAGES[stage]['decide'] and 'accepting' not in s:
+            warnings_.add('END_OF_WORD_UNDECIDED')
     reachable, todo = {a['startStateId']}, [a['startStateId']]
     while todo:
         cur = todo.pop()
@@ -226,7 +257,10 @@ def validate_automaton(a):
                     todo.append(t['to'])
     if set(states) - reachable:
         warnings_.add('UNREACHABLE_STATE')
-    if STOP not in reachable:
+    if acceptor:
+        if not any(s.get('accepting') is True for s in a['states'] if s['id'] in reachable):
+            warnings_.add('NO_ACCEPTING_STATE')
+    elif STOP not in reachable:
         warnings_.add('STOP_UNREACHABLE')
     names = [s['name'].strip().casefold() for s in a['states']]
     if len(set(names)) != len(names):
@@ -260,6 +294,35 @@ def run(world, program, max_steps):
         curr, state, steps = nextw, chosen['to'], steps + 1
 
 
+def word_world(word):
+    """The bed of a word (concept §2.2): word in row 1, end-of-word cell, rock."""
+    n = len(word)
+    blossoms = [dict({'x': x, 'y': 1}, **({'kind': 'white'} if s == 'white' else {}))
+                for x, s in enumerate(word) if s != 'none']
+    return {'width': max(3, n + 2), 'height': 3, 'topology': 'torus',
+            'panda': {'x': 0, 'y': 1, 'direction': 'east'}, 'rocks': [{'x': n + 1, 'y': 1}],
+            'bonsais': [], 'blossoms': blossoms}
+
+
+def run_acceptor(word, a, stage):
+    """Verdict of an acceptor on a word: 'accept', 'reject' or an error code (concept §3.3)."""
+    states = {s['id']: s for s in a['states']}
+    state, curr = a['startStateId'], word_world(word)
+    for _ in range(len(word) + 1):
+        if sense(curr, 'rockFront'):
+            acc = states[state].get('accepting')
+            if acc is None:
+                return 'reject' if not STAGES[stage]['decide'] else 'UNDECIDED_AT_END_OF_WORD'
+            return 'accept' if acc else 'reject'
+        symbol = sense(curr, 'blossomKind')
+        matched = [t for t in a['transitions'] if t['from'] == state and matches(t, ['blossomKind'], {'blossomKind': symbol})]
+        if not matched:
+            return 'reject' if STAGES[stage]['silent'] else 'NO_MATCHING_TRANSITION'
+        action(curr, 'move')
+        state = matched[0]['to']
+    raise AssertionError('acceptor read beyond the end of the word')
+
+
 def check_criterion(result, c):
     w = result['world']
     p = w['panda']
@@ -267,13 +330,14 @@ def check_criterion(result, c):
     if typ == 'haltedNormally':
         return result['status'] == 'haltedNormally'
     if typ == 'noBlossomsRemaining':
-        return not w['blossoms']
+        return not [b for b in w['blossoms'] if 'kind' not in c or b.get('kind', 'pink') == c['kind']]
     if typ == 'pandaAt':
         return (p['x'], p['y']) == (c['x'], c['y'])
     if typ == 'pandaFacing':
         return p['direction'] == c['direction']
     if typ == 'blossomAt':
-        return (c['x'], c['y']) in set(map(at, w['blossoms']))
+        return any(at(b) == (c['x'], c['y']) and ('kind' not in c or b.get('kind', 'pink') == c['kind'])
+                   for b in w['blossoms'])
     if typ == 'bonsaiAt':
         return (c['x'], c['y']) in set(map(at, w['bonsais']))
     raise ValueError('unknown criterion ' + typ)
@@ -281,6 +345,16 @@ def check_criterion(result, c):
 
 def level_errors(lvl):
     errors = []
+    if lvl.get('mode') == 'acceptor':
+        spec = lvl['acceptor']
+        keys = [','.join(w['word']) for w in spec['words']]
+        if len(set(keys)) != len(keys):
+            errors.append('DUPLICATE_WORD')
+        if any(s not in spec['alphabet'] for w in spec['words'] for s in w['word']):
+            errors.append('WORD_SYMBOL_NOT_IN_ALPHABET')
+        if lvl['testCases']:
+            errors.append('ACCEPTOR_SPEC_MISMATCH')
+        return errors
     tcs = lvl['testCases']
     mains = [t for t in tcs if t['role'] == 'main']
     if not mains:
@@ -393,6 +467,22 @@ def main():
             assert_true(normalize(res['world']) == normalize(exp['world']), f'{c["id"]}: world mismatch')
             n_runs += 1
 
+    # Acceptor golden cases (PD-012): runs per help stage and validation
+    acc = read('fixtures/golden/acceptor-cases.json')
+    assert_true(acc['format'] == 'panda-garden-golden-acceptor-cases', 'acceptor cases format')
+    for c in acc['cases']:
+        if validate:
+            validate('automaton-v1.schema.json', c['automaton'], c['id'])
+        errors, warns = validate_automaton(c['automaton'], c['alphabet'], c['stage'])
+        exp = c['expected']
+        if c['category'] == 'validation':
+            assert_true(errors == exp['errors'], f'{c["id"]}: errors {errors}')
+            assert_true(warns == exp['warnings'], f'{c["id"]}: warnings {warns}')
+        else:
+            assert_true(not errors, f'{c["id"]}: run case needs a valid acceptor, got {errors}')
+            verdict = run_acceptor(c['word'], c['automaton'], c['stage'])
+            assert_true(verdict == exp.get('errorCode', exp.get('verdict')), f'{c["id"]}: {verdict}')
+
     # Seed levels and reference automata (PD-003, PD-005, PD-008)
     seed = read('src/content/levels/builtin-levels.json')['levels']
     refs = read('fixtures/levels/seed-reference-automata.json')['solutions']
@@ -400,6 +490,7 @@ def main():
     assert_true(len(seed) >= 6, 'expected at least six seed levels')
     assert_true(len({lvl['id'] for lvl in seed}) == len(seed), 'duplicate seed level id')
     total = 0
+    n_acceptor = 0
     multi_state = 0
     used_sensors, used_actions, wraps = set(), set(), False
     for lvl in seed:
@@ -411,6 +502,18 @@ def main():
         a = index[(lvl['id'], lvl['revision'])]
         if validate:
             validate('automaton-v1.schema.json', a, lvl['id'] + ' reference')
+        if lvl.get('mode') == 'acceptor':
+            spec = lvl['acceptor']
+            errors, warns = validate_automaton(a, spec['alphabet'], spec['stage'])
+            assert_true(not errors, f'{lvl["id"]}: reference acceptor invalid {errors}')
+            open_cases = {'ACCEPTOR_INCOMPLETE', 'END_OF_WORD_UNDECIDED'} & set(warns)
+            assert_true(not open_cases, f'{lvl["id"]}: reference leaves cases open {open_cases}')
+            for w in spec['words']:
+                verdict = run_acceptor(w['word'], a, spec['stage'])
+                assert_true(verdict == w['expected'], f'{lvl["id"]}/{w["id"]}: {verdict} != {w["expected"]}')
+                total += 1
+            n_acceptor += 1
+            continue
         errors, _ = validate_automaton(a)
         assert_true(not errors, f'{lvl["id"]}: reference automaton invalid {errors}')
         multi_state += len(a['states']) >= 2
@@ -431,7 +534,9 @@ def main():
 
     print(f'OK: {len(adr)} ADRs, {len(images)} referenced graphics, {len(store)} schemas, '
           f'{len(g["cases"])} engine golden cases, {n_validation} automaton validation cases, '
-          f'{n_runs} automaton run cases, {len(seed)} seed levels, {total} seed-world reference checks')
+          f'{n_runs} automaton run cases, {len(acc["cases"])} acceptor cases, '
+          f'{len(seed)} seed levels ({n_acceptor} acceptor levels), '
+          f'{total} seed-world and example-word reference checks')
     if validate:
         print('OK: fixtures validated against JSON schemas (jsonschema, Draft-7 keyword subset)')
     else:

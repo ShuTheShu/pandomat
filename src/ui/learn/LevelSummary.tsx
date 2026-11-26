@@ -1,7 +1,9 @@
 // Overview of all test worlds: "Alle Welten testen" is unlocked once the selected world passed,
 // completion is celebrated clearly and leads to the next main level of the path, offering the
 // optional levels that branch off here (owner feedback on M5: 2 and 4; ADR-035).
+import { acceptorContextOf, testCasesOf } from '../../core/level'
 import { levelMode, type Level } from '../../core/types'
+import { openCasesOf } from '../../core/automaton'
 import { t, tPlural } from '../../i18n'
 import {
   levelLibrary,
@@ -21,6 +23,7 @@ import { formatRoute } from '../../state/navigation'
 import { statusOf } from '../../state/progress'
 import { currentAutomaton } from '../../state/program-editor'
 import { Icon } from '../icons'
+import { describeDiagnostic } from '../program/labels'
 
 interface Props {
   readonly level: Level
@@ -44,7 +47,10 @@ export function LevelSummary({ level, builtIn, session, program, simulation }: P
   const unlocked = useLevelSession(session, (s) => canTestAll(s, automaton, level))
   const completed = useProgress((s) => statusOf(s, level.id, level.revision) === 'completed')
   const library = useLevelLibrary((s) => s)
-  const results = level.testCases.map((tc) => ({
+  const testCases = testCasesOf(level)
+  const context = acceptorContextOf(level)
+  const openCases = context === undefined ? [] : openCasesOf(automaton, context)
+  const results = testCases.map((tc) => ({
     tc,
     result: currentWorldResult(worldResults, tc.id, automaton, level),
   }))
@@ -74,13 +80,27 @@ export function LevelSummary({ level, builtIn, session, program, simulation }: P
               session.getState().testAll()
             }}
           >
-            {tPlural('learn.testAll', level.testCases.length)}
+            {context === undefined
+              ? tPlural('learn.testAll', testCases.length)
+              : tPlural('acceptor.testAllWords', testCases.length)}
           </button>
           {!unlocked && (
             <p className="muted" id="test-all-locked">
               {t('learn.testAllLocked')}
             </p>
           )}
+        </div>
+      )}
+      {allPassed && openCases.length > 0 && (
+        <div className="notice open-cases" role="status">
+          <p>
+            <strong>{t('acceptor.openCases.title')}</strong>
+          </p>
+          <ul>
+            {openCases.map((d, i) => (
+              <li key={`${d.code}-${String(i)}`}>{describeDiagnostic(automaton, d).detail}</li>
+            ))}
+          </ul>
         </div>
       )}
       {allPassed && completed && (

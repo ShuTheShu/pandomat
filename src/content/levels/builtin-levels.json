@@ -6117,6 +6117,1648 @@
         "Mit der Rechte-Hand-Regel findest du in jedem dieser Labyrinthe zur Blüte.",
         "Teste mit hohem Tempo – der Weg ist lang."
       ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L33-ja-oder-nein",
+      "revision": 1,
+      "metadata": {
+        "title": "Ja oder Nein?",
+        "difficulty": 3,
+        "author": "Panda Garden",
+        "tags": ["woerter", "bruecke"],
+        "story": "Ich lese das Beet und gebe dir eine Antwort.",
+        "description": "Vor dir liegt ein Beet. Jedes Feld ist leer oder hat eine Blüte. Dahinter steht ein Felsen. Geh bis direkt vor den Felsen, ohne etwas aufzuheben. Lag unterwegs mindestens eine Blüte, schaust du am Ende nach oben. Lag keine Blüte im Beet, schaust du nach unten."
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 6,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 5,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 2,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 4,
+                "y": 1
+              },
+              {
+                "type": "pandaFacing",
+                "direction": "north"
+              }
+            ]
+          },
+          "maxSteps": 60
+        },
+        {
+          "id": "w2",
+          "name": "Beet 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 6,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 5,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 4,
+                "y": 1
+              },
+              {
+                "type": "pandaFacing",
+                "direction": "south"
+              }
+            ]
+          },
+          "maxSteps": 60
+        },
+        {
+          "id": "w3",
+          "name": "Beet 3",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 3,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 2,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 0,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "type": "pandaFacing",
+                "direction": "north"
+              }
+            ]
+          },
+          "maxSteps": 60
+        },
+        {
+          "id": "w4",
+          "name": "Beet 4",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 8,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 7,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 1,
+                "y": 1
+              },
+              {
+                "x": 3,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 6,
+                "y": 1
+              },
+              {
+                "type": "pandaFacing",
+                "direction": "north"
+              }
+            ]
+          },
+          "maxSteps": 60
+        },
+        {
+          "id": "w5",
+          "name": "Beet 5",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 5,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 4,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 3,
+                "y": 1
+              },
+              {
+                "type": "pandaFacing",
+                "direction": "south"
+              }
+            ]
+          },
+          "maxSteps": 60
+        }
+      ],
+      "hints": [
+        "Du brauchst dir nur zu merken: Habe ich schon eine Blüte gesehen?",
+        "Zwei Zustände: „Keine Blüte“ und „Blüte gesehen“. Auf einer Blüte wechselst du zu „Blüte gesehen“.",
+        "Vor dem Felsen drehst du dich: in „Blüte gesehen“ nach links, in „Keine Blüte“ nach rechts. Dann Stopp."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L34-das-erste-zeichen",
+      "revision": 1,
+      "metadata": {
+        "title": "Das erste Zeichen",
+        "description": "Dein Automat liest jetzt ein Wort im Beet. Er sagt Ja, wenn das erste Feld eine Blüte hat. Sonst sagt er Nein. Auch das leere Wort bekommt ein Nein. Lege für jeden Zustand fest, was am Wortende gilt.",
+        "difficulty": 3,
+        "story": "Jetzt antwortet mein Zustand für mich.",
+        "author": "Panda Garden",
+        "tags": ["woerter", "akzeptor"],
+        "languageNotation": "{ w | w beginnt mit B }"
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "explicit",
+        "words": [
+          {
+            "id": "w1",
+            "word": [],
+            "expected": "reject"
+          },
+          {
+            "id": "w2",
+            "word": ["pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w3",
+            "word": ["none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w4",
+            "word": ["pink", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w5",
+            "word": ["pink", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w6",
+            "word": ["none", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w7",
+            "word": ["none", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w8",
+            "word": ["pink", "none", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w9",
+            "word": ["none", "pink", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w10",
+            "word": ["pink", "none", "pink", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w11",
+            "word": ["none", "none", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w12",
+            "word": ["pink", "pink", "pink", "none"],
+            "expected": "accept"
+          }
+        ]
+      },
+      "hints": [
+        "Nach dem ersten Zeichen steht die Antwort schon fest. Danach liest der Panda nur noch weiter.",
+        "Drei Zustände: „Start“, „Ja-Falle“ und „Nein-Falle“. Aus einer Falle kommst du nie mehr heraus.",
+        "Im Start gilt am Wortende Nein, denn dann war das Wort leer."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L35-irgendwo-eine-bluete",
+      "revision": 1,
+      "metadata": {
+        "title": "Irgendwo eine Blüte",
+        "description": "Dein Automat sagt Ja, wenn irgendwo im Beet mindestens eine Blüte liegt. Liegt keine Blüte im Beet, sagt er Nein. Alle Wörter mit Ja zusammen bilden eine Sprache.",
+        "difficulty": 3,
+        "story": "Ich suche im ganzen Beet nach einer Blüte.",
+        "author": "Panda Garden",
+        "tags": ["woerter", "sprache"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "explicit",
+        "words": [
+          {
+            "id": "w1",
+            "word": [],
+            "expected": "reject"
+          },
+          {
+            "id": "w2",
+            "word": ["none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w3",
+            "word": ["pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w4",
+            "word": ["none", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w5",
+            "word": ["none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w6",
+            "word": ["pink", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w7",
+            "word": ["none", "none", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w8",
+            "word": ["none", "none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w9",
+            "word": ["none", "pink", "none", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w10",
+            "word": ["none", "none", "none", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w11",
+            "word": ["pink", "none", "none", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w12",
+            "word": ["none", "none", "none", "none", "pink"],
+            "expected": "accept"
+          }
+        ]
+      },
+      "hints": [
+        "Hast du einmal eine Blüte gesehen, bleibt die Antwort Ja.",
+        "Zwei Zustände reichen: „Suchen“ und „Gefunden“.",
+        "In „Suchen“ gilt am Wortende Nein, in „Gefunden“ gilt Ja."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L36-das-letzte-zeichen",
+      "revision": 1,
+      "metadata": {
+        "title": "Das letzte Zeichen",
+        "description": "Dein Automat sagt Ja, wenn das letzte Feld des Beets eine Blüte hat. Sonst sagt er Nein. Beim Lesen geht der Panda immer vorwärts. Darum steht „vorwärts“ nicht mehr bei den Regeln.",
+        "difficulty": 3,
+        "story": "Erst am Ende weiß ich die Antwort.",
+        "author": "Panda Garden",
+        "tags": ["woerter"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "readsForward",
+        "words": [
+          {
+            "id": "w1",
+            "word": [],
+            "expected": "reject"
+          },
+          {
+            "id": "w2",
+            "word": ["pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w3",
+            "word": ["none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w4",
+            "word": ["pink", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w5",
+            "word": ["none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w6",
+            "word": ["pink", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w7",
+            "word": ["none", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w8",
+            "word": ["pink", "none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w9",
+            "word": ["pink", "pink", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w10",
+            "word": ["none", "none", "pink", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w11",
+            "word": ["none", "pink", "none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w12",
+            "word": ["pink", "none", "none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w13",
+            "word": ["none", "none", "none"],
+            "expected": "reject"
+          }
+        ]
+      },
+      "hints": [
+        "Eine frühe Blüte hilft nicht. Wichtig ist nur das letzte Zeichen.",
+        "Merke dir immer nur: War das letzte Zeichen eine Blüte?",
+        "Zwei Zustände: „Zuletzt leer“ und „Zuletzt Blüte“. Jedes Zeichen bestimmt den nächsten Zustand."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L37-gerade-bluetenzahl",
+      "revision": 1,
+      "metadata": {
+        "title": "Gerade viele Blüten",
+        "description": "Dein Automat sagt Ja, wenn im Beet eine gerade Anzahl Blüten liegt. Null ist auch gerade. Neu: Statt „Ende: Ja“ markierst du Ja-Zustände. Endet das Wort in einem anderen Zustand, heißt es Nein.",
+        "difficulty": 4,
+        "story": "Gerade oder ungerade? Mein Zustand weiß es.",
+        "author": "Panda Garden",
+        "tags": ["woerter", "zaehlen"],
+        "languageNotation": "{ w | Anzahl B in w ist gerade }"
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "acceptingStates",
+        "words": [
+          {
+            "id": "w1",
+            "word": [],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": ["pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w3",
+            "word": ["none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w4",
+            "word": ["pink", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w5",
+            "word": ["pink", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w6",
+            "word": ["none", "pink", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w7",
+            "word": ["pink", "none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w8",
+            "word": ["pink", "pink", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w9",
+            "word": ["none", "pink", "pink", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w10",
+            "word": ["pink", "none", "pink", "none", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w11",
+            "word": ["pink", "pink", "pink", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w12",
+            "word": ["pink", "none", "none", "none", "none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w13",
+            "word": ["none", "none", "pink", "none", "none"],
+            "expected": "reject"
+          }
+        ]
+      },
+      "hints": [
+        "Du musst nicht zählen. Merke dir nur: gerade oder ungerade?",
+        "Zwei Zustände: „gerade“ und „ungerade“. Jede Blüte wechselt den Zustand, ein leeres Feld nicht.",
+        "Das leere Wort hat null Blüten. Darum ist der Start „gerade“ und ein Ja-Zustand."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L38-keine-zwei-luecken",
+      "revision": 1,
+      "metadata": {
+        "title": "Keine zwei Lücken",
+        "description": "Dein Automat sagt Ja, wenn nirgends zwei leere Felder direkt nebeneinander liegen. Sobald zwei Lücken hintereinander kommen, steht das Nein fest.",
+        "difficulty": 4,
+        "story": "Zwei Lücken nebeneinander? Dann ist alles verloren.",
+        "author": "Panda Garden",
+        "tags": ["woerter"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "acceptingStates",
+        "words": [
+          {
+            "id": "w1",
+            "word": [],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": ["none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w3",
+            "word": ["pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w4",
+            "word": ["none", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w5",
+            "word": ["pink", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w6",
+            "word": ["none", "pink", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w7",
+            "word": ["pink", "none", "none", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w8",
+            "word": ["none", "pink", "none", "pink", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w9",
+            "word": ["pink", "pink", "none", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w10",
+            "word": ["none", "none", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w11",
+            "word": ["pink", "none", "pink", "none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w12",
+            "word": ["none", "pink", "pink", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w13",
+            "word": ["pink", "none", "none", "none"],
+            "expected": "reject"
+          }
+        ]
+      },
+      "hints": [
+        "Merke dir: War das letzte Feld leer?",
+        "Nach zwei Lücken hilft nichts mehr. Baue eine Falle: einen Zustand, aus dem du nie mehr herauskommst.",
+        "Drei Zustände: „Gut“, „Eine Lücke“ und „Falle“. Nur die Falle ist kein Ja-Zustand."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L39-nur-blueten",
+      "revision": 1,
+      "metadata": {
+        "title": "Nur Blüten",
+        "description": "Dein Automat sagt Ja, wenn im Beet keine einzige Lücke ist. Auch das leere Wort bekommt ein Ja. Neu: Fehlt eine Regel, heißt das still Nein. Eine Falle brauchst du dann nicht mehr.",
+        "difficulty": 4,
+        "story": "Eine Lücke, und ich sage sofort Nein.",
+        "author": "Panda Garden",
+        "tags": ["woerter"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "words": [
+          {
+            "id": "w1",
+            "word": [],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": ["pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w3",
+            "word": ["none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w4",
+            "word": ["pink", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w5",
+            "word": ["pink", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w6",
+            "word": ["none", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w7",
+            "word": ["pink", "pink", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w8",
+            "word": ["pink", "pink", "none", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w9",
+            "word": ["pink", "pink", "pink", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w10",
+            "word": ["none", "none"],
+            "expected": "reject"
+          }
+        ]
+      },
+      "hints": [
+        "Welche Regel brauchst du überhaupt, wenn eine Lücke sofort Nein bedeutet?",
+        "Ein einziger Zustand reicht. Er ist ein Ja-Zustand.",
+        "Gib dem Zustand nur eine Regel: bei Blüte bleibt er, wo er ist. Für „leer“ gibt es keine Regel."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L40-genau-zwei-blueten",
+      "revision": 1,
+      "metadata": {
+        "title": "Genau zwei Blüten",
+        "description": "Dein Automat sagt Ja, wenn genau zwei Blüten im Beet liegen. Bei weniger oder mehr Blüten sagt er Nein.",
+        "difficulty": 5,
+        "story": "Zwei Blüten, nicht mehr und nicht weniger.",
+        "author": "Panda Garden",
+        "tags": ["woerter", "zaehlen"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "words": [
+          {
+            "id": "w1",
+            "word": [],
+            "expected": "reject"
+          },
+          {
+            "id": "w2",
+            "word": ["pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w3",
+            "word": ["pink", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w4",
+            "word": ["none", "pink", "none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w5",
+            "word": ["pink", "pink", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w6",
+            "word": ["pink", "none", "none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w7",
+            "word": ["none", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w8",
+            "word": ["pink", "none", "pink", "none", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w9",
+            "word": ["none", "none", "pink", "pink", "none", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w10",
+            "word": ["none", "pink", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w11",
+            "word": ["pink", "pink", "none", "pink"],
+            "expected": "reject"
+          }
+        ]
+      },
+      "hints": [
+        "Zähle mit Zuständen: keine, eine, zwei.",
+        "Was passiert in „zwei“, wenn noch eine Blüte kommt? Du darfst die Regel weglassen.",
+        "Suche ein Gegenbeispiel: Gibt es ein Wort, bei dem dein Automat falsch antwortet?"
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L41-abwechselnd",
+      "revision": 1,
+      "metadata": {
+        "title": "Immer abwechselnd",
+        "description": "Dein Automat sagt Ja, wenn sich Blüte und leeres Feld immer abwechseln. Zwei gleiche Zeichen nebeneinander ergeben ein Nein.",
+        "difficulty": 5,
+        "story": "Blüte, leer, Blüte, leer – immer im Wechsel.",
+        "author": "Panda Garden",
+        "tags": ["woerter"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "words": [
+          {
+            "id": "w1",
+            "word": [],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": ["pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w3",
+            "word": ["none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w4",
+            "word": ["pink", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w5",
+            "word": ["none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w6",
+            "word": ["pink", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w7",
+            "word": ["none", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w8",
+            "word": ["pink", "none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w9",
+            "word": ["none", "pink", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w10",
+            "word": ["pink", "none", "pink", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w11",
+            "word": ["pink", "pink", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w12",
+            "word": ["pink", "none", "none", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w13",
+            "word": ["none", "pink", "none", "pink", "none", "pink"],
+            "expected": "accept"
+          }
+        ]
+      },
+      "hints": [
+        "Merke dir das letzte Zeichen.",
+        "Drei Zustände: „Anfang“, „nach Blüte“ und „nach Lücke“. Alle drei sind Ja-Zustände.",
+        "Das gleiche Zeichen noch einmal? Dafür gibt es keine Regel, also Nein."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L42-nur-die-weissen",
+      "revision": 1,
+      "metadata": {
+        "title": "Nur die weißen",
+        "difficulty": 3,
+        "author": "Panda Garden",
+        "tags": ["bluetensorten"],
+        "story": "Heute pflücke ich nur die weißen Blüten.",
+        "description": "Im Beet wachsen rosa und weiße Blüten. Dahinter steht ein Felsen. Pflücke alle weißen Blüten. Die rosa Blüten bleiben stehen. Halte direkt vor dem Felsen an. Der neue Sensor „Blüte?“ sagt dir, was unter dir liegt: keine, rosa oder weiß."
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 7,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 6,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 1,
+                "y": 1,
+                "kind": "white"
+              },
+              {
+                "x": 2,
+                "y": 1
+              },
+              {
+                "x": 4,
+                "y": 1,
+                "kind": "white"
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 5,
+                "y": 1
+              },
+              {
+                "type": "noBlossomsRemaining",
+                "kind": "white"
+              },
+              {
+                "type": "blossomAt",
+                "x": 2,
+                "y": 1,
+                "kind": "pink"
+              }
+            ]
+          },
+          "maxSteps": 60
+        },
+        {
+          "id": "w2",
+          "name": "Reihe 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 5,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 4,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 0,
+                "y": 1
+              },
+              {
+                "x": 1,
+                "y": 1
+              },
+              {
+                "x": 2,
+                "y": 1,
+                "kind": "white"
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 3,
+                "y": 1
+              },
+              {
+                "type": "noBlossomsRemaining",
+                "kind": "white"
+              },
+              {
+                "type": "blossomAt",
+                "x": 0,
+                "y": 1,
+                "kind": "pink"
+              },
+              {
+                "type": "blossomAt",
+                "x": 1,
+                "y": 1,
+                "kind": "pink"
+              }
+            ]
+          },
+          "maxSteps": 60
+        },
+        {
+          "id": "w3",
+          "name": "Reihe 3",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 5,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 4,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 0,
+                "y": 1,
+                "kind": "white"
+              },
+              {
+                "x": 2,
+                "y": 1,
+                "kind": "white"
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 3,
+                "y": 1
+              },
+              {
+                "type": "noBlossomsRemaining",
+                "kind": "white"
+              }
+            ]
+          },
+          "maxSteps": 60
+        },
+        {
+          "id": "w4",
+          "name": "Reihe 4",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 5,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 4,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 1,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 3,
+                "y": 1
+              },
+              {
+                "type": "noBlossomsRemaining",
+                "kind": "white"
+              },
+              {
+                "type": "blossomAt",
+                "x": 1,
+                "y": 1,
+                "kind": "pink"
+              }
+            ]
+          },
+          "maxSteps": 60
+        },
+        {
+          "id": "w5",
+          "name": "Reihe 5",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 8,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 7,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 0,
+                "y": 1,
+                "kind": "white"
+              },
+              {
+                "x": 1,
+                "y": 1,
+                "kind": "white"
+              },
+              {
+                "x": 2,
+                "y": 1
+              },
+              {
+                "x": 3,
+                "y": 1,
+                "kind": "white"
+              },
+              {
+                "x": 5,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 6,
+                "y": 1
+              },
+              {
+                "type": "noBlossomsRemaining",
+                "kind": "white"
+              },
+              {
+                "type": "blossomAt",
+                "x": 2,
+                "y": 1,
+                "kind": "pink"
+              },
+              {
+                "type": "blossomAt",
+                "x": 5,
+                "y": 1,
+                "kind": "pink"
+              }
+            ]
+          },
+          "maxSteps": 60
+        }
+      ],
+      "hints": [
+        "Wähle für deinen Zustand den Sensor „Blüte?“ und dazu „Felsen vorne“.",
+        "Bei „weiß“ pflückst du. Danach liegt dort keine Blüte mehr, und du gehst weiter.",
+        "Bei „keine“ oder „rosa“ gehst du vorwärts. Steht vorne ein Felsen, hältst du an."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L43-eine-weisse-dabei",
+      "revision": 1,
+      "metadata": {
+        "title": "Eine weiße dabei",
+        "description": "Jetzt hat das Alphabet drei Zeichen: leer, rosa und weiß. Dein Automat sagt Ja, wenn mindestens eine weiße Blüte im Beet liegt. Die Tabelle hat dafür eine Spalte mehr.",
+        "difficulty": 4,
+        "story": "Drei Zeichen! Jetzt wird das Lesen bunter.",
+        "author": "Panda Garden",
+        "tags": ["bluetensorten"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink", "white"],
+        "stage": "acceptingStates",
+        "words": [
+          {
+            "id": "w1",
+            "word": [],
+            "expected": "reject"
+          },
+          {
+            "id": "w2",
+            "word": ["pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w3",
+            "word": ["white"],
+            "expected": "accept"
+          },
+          {
+            "id": "w4",
+            "word": ["none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w5",
+            "word": ["pink", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w6",
+            "word": ["pink", "none", "white"],
+            "expected": "accept"
+          },
+          {
+            "id": "w7",
+            "word": ["white", "none", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w8",
+            "word": ["none", "none", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w9",
+            "word": ["none", "pink", "none", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w10",
+            "word": ["pink", "white", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w11",
+            "word": ["pink", "pink", "pink", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w12",
+            "word": ["none", "none", "none", "none", "white"],
+            "expected": "accept"
+          }
+        ]
+      },
+      "hints": [
+        "Rosa Blüten zählen hier nicht. Achte nur auf weiße.",
+        "Zwei Zustände: „Suchen“ und „Gefunden“. Nur „Gefunden“ ist ein Ja-Zustand.",
+        "In „Suchen“ bleibst du bei leer und rosa. Bei weiß geht es zu „Gefunden“."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L44-nach-weiss-kein-rosa",
+      "revision": 1,
+      "metadata": {
+        "title": "Nach Weiß kein Rosa",
+        "description": "Dein Automat sagt Ja, wenn nach einer weißen Blüte keine rosa Blüte mehr kommt. Leere Felder dürfen überall liegen.",
+        "difficulty": 4,
+        "story": "Nach einer weißen Blüte will ich kein Rosa mehr sehen.",
+        "author": "Panda Garden",
+        "tags": ["bluetensorten"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink", "white"],
+        "stage": "classic",
+        "words": [
+          {
+            "id": "w1",
+            "word": [],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": ["pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w3",
+            "word": ["white"],
+            "expected": "accept"
+          },
+          {
+            "id": "w4",
+            "word": ["pink", "white"],
+            "expected": "accept"
+          },
+          {
+            "id": "w5",
+            "word": ["white", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w6",
+            "word": ["pink", "none", "white", "none", "white"],
+            "expected": "accept"
+          },
+          {
+            "id": "w7",
+            "word": ["white", "none", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w8",
+            "word": ["pink", "pink", "white", "white"],
+            "expected": "accept"
+          },
+          {
+            "id": "w9",
+            "word": ["none", "white", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w10",
+            "word": ["white", "white", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w11",
+            "word": ["pink", "none", "none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w12",
+            "word": ["pink", "white", "pink", "white"],
+            "expected": "reject"
+          }
+        ]
+      },
+      "hints": [
+        "Merke dir: Habe ich schon eine weiße Blüte gesehen?",
+        "Zwei Ja-Zustände: „vor Weiß“ und „nach Weiß“.",
+        "In „nach Weiß“ gibt es keine Regel für rosa. Das bedeutet still Nein."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L45-keine-gleichen-nachbarn",
+      "revision": 1,
+      "metadata": {
+        "title": "Keine gleichen Nachbarn",
+        "description": "Dein Automat sagt Ja, wenn nirgends zwei gleiche Blüten direkt nebeneinander liegen. Zwei leere Felder nebeneinander sind erlaubt.",
+        "difficulty": 5,
+        "story": "Zwei gleiche Blüten nebeneinander mag ich nicht.",
+        "author": "Panda Garden",
+        "tags": ["bluetensorten"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink", "white"],
+        "stage": "classic",
+        "words": [
+          {
+            "id": "w1",
+            "word": [],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": ["pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w3",
+            "word": ["pink", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w4",
+            "word": ["pink", "white"],
+            "expected": "accept"
+          },
+          {
+            "id": "w5",
+            "word": ["white", "white"],
+            "expected": "reject"
+          },
+          {
+            "id": "w6",
+            "word": ["pink", "none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w7",
+            "word": ["white", "none", "white"],
+            "expected": "accept"
+          },
+          {
+            "id": "w8",
+            "word": ["pink", "white", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w9",
+            "word": ["pink", "white", "white"],
+            "expected": "reject"
+          },
+          {
+            "id": "w10",
+            "word": ["none", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w11",
+            "word": ["white", "pink", "white", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w12",
+            "word": ["pink", "none", "none", "pink", "pink"],
+            "expected": "reject"
+          }
+        ]
+      },
+      "hints": [
+        "Merke dir die Sorte der letzten Blüte. Ein leeres Feld trennt.",
+        "Drei Zustände: „frei“, „nach rosa“ und „nach weiß“. Alle sind Ja-Zustände.",
+        "In „nach rosa“ fehlt die Regel für rosa, in „nach weiß“ die für weiß."
+      ]
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L46-zwei-mal-gerade",
+      "revision": 1,
+      "metadata": {
+        "title": "Zweimal gerade",
+        "description": "Dein Automat sagt Ja, wenn die Zahl der rosa Blüten gerade ist und auch die Zahl der weißen Blüten. Null ist gerade.",
+        "difficulty": 5,
+        "story": "Ich merke mir zwei Dinge auf einmal.",
+        "author": "Panda Garden",
+        "tags": ["bluetensorten", "zaehlen"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink", "white"],
+        "stage": "classic",
+        "words": [
+          {
+            "id": "w1",
+            "word": [],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": ["pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w3",
+            "word": ["white"],
+            "expected": "reject"
+          },
+          {
+            "id": "w4",
+            "word": ["pink", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w5",
+            "word": ["white", "white"],
+            "expected": "accept"
+          },
+          {
+            "id": "w6",
+            "word": ["pink", "white"],
+            "expected": "reject"
+          },
+          {
+            "id": "w7",
+            "word": ["pink", "white", "pink", "white"],
+            "expected": "accept"
+          },
+          {
+            "id": "w8",
+            "word": ["pink", "none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w9",
+            "word": ["white", "none", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w10",
+            "word": ["pink", "pink", "white"],
+            "expected": "reject"
+          },
+          {
+            "id": "w11",
+            "word": ["white", "pink", "pink", "white"],
+            "expected": "accept"
+          },
+          {
+            "id": "w12",
+            "word": ["pink", "white", "white", "pink", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w13",
+            "word": ["none", "none", "none", "white"],
+            "expected": "reject"
+          }
+        ]
+      },
+      "hints": [
+        "Du musst dir zwei Dinge merken: rosa gerade oder ungerade, und weiß gerade oder ungerade.",
+        "Das ergibt vier Zustände, zum Beispiel „rosa gerade, weiß gerade“.",
+        "Rosa wechselt nur das erste, weiß nur das zweite. Leere Felder ändern nichts."
+      ]
     }
   ]
 }

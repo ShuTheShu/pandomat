@@ -55,6 +55,8 @@ function pandaSprite(
 }
 
 const key = (c: Cell) => `${c.x},${c.y}`
+/** Pink and white blossoms behave the same in animations (PD-012). */
+const isBlossom = (p: SpritePlacement): boolean => p.sprite === 'blossom' || p.sprite === 'blossom-white'
 
 export interface LayoutOptions {
   /** Draw the wrapped neighbour cells in a one-cell margin around the board. */
@@ -114,7 +116,8 @@ export function layoutWorld(
     const context: BlossomContext =
       key(c) === pandaKey ? 'underPanda' : bonsais.has(key(c)) ? 'underBonsai' : 'alone'
     // Covered blossoms are drawn in front of their cover (overlay) so they stay visible.
-    place('blossom', context === 'alone' ? 'blossoms' : 'overlay', c, BLOSSOM_ANCHORS[context], {
+    const sprite = c.kind === 'white' ? 'blossom-white' : 'blossom'
+    place(sprite, context === 'alone' ? 'blossoms' : 'overlay', c, BLOSSOM_ANCHORS[context], {
       blossomContext: context,
     })
   }
@@ -262,8 +265,8 @@ export function interpolateFrame(prev: World, next: World, k: number, tile: numb
   const keysB = new Set(bonsaisB.map(bonsaiKey))
   const pushedFrom = bonsaisA.find((p) => !keysB.has(bonsaiKey(p)))
   const pushedTo = bonsaisB.find((p) => !keysA.has(bonsaiKey(p)))
-  const blossomCountA = a.filter((p) => p.sprite === 'blossom').length
-  const blossomCountB = b.filter((p) => p.sprite === 'blossom').length
+  const blossomCountA = a.filter(isBlossom).length
+  const blossomCountB = b.filter(isBlossom).length
   const action: PandaAction =
     pushedFrom !== undefined
       ? 'push'
@@ -285,8 +288,8 @@ export function interpolateFrame(prev: World, next: World, k: number, tile: numb
     }
   }
 
-  const blossomsA = new Map(a.filter((p) => p.sprite === 'blossom').map((p) => [key(p.cell), p]))
-  const blossomsB = new Map(b.filter((p) => p.sprite === 'blossom').map((p) => [key(p.cell), p]))
+  const blossomsA = new Map(a.filter(isBlossom).map((p) => [key(p.cell), p]))
+  const blossomsB = new Map(b.filter(isBlossom).map((p) => [key(p.cell), p]))
   for (const [cellKey, p] of blossomsB) {
     const before = blossomsA.get(cellKey)
     if (before !== undefined) {

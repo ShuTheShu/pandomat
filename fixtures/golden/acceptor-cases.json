@@ -1,0 +1,970 @@
+{
+  "format": "panda-garden-golden-acceptor-cases",
+  "schemaVersion": 1,
+  "note": "Acceptor runs and validation (PD-012). Beds are generated from the word; checked by the TypeScript engine and tools/validate_bundle.py.",
+  "cases": [
+    {
+      "id": "ACC-RUN-EMPTY-WORD",
+      "category": "run",
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "g",
+        "states": [
+          {
+            "id": "g",
+            "name": "g",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          },
+          {
+            "id": "u",
+            "name": "u",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          }
+        ],
+        "transitions": [
+          {
+            "id": "g1",
+            "from": "g",
+            "to": "u",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "g0",
+            "from": "g",
+            "to": "g",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "u1",
+            "from": "u",
+            "to": "g",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "u0",
+            "from": "u",
+            "to": "u",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      },
+      "alphabet": [
+        "none",
+        "pink"
+      ],
+      "stage": "explicit",
+      "word": [],
+      "expected": {
+        "verdict": "accept",
+        "haltReason": "endOfWord",
+        "steps": 0
+      }
+    },
+    {
+      "id": "ACC-RUN-ONE-STEP-PER-SYMBOL",
+      "category": "run",
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "g",
+        "states": [
+          {
+            "id": "g",
+            "name": "g",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          },
+          {
+            "id": "u",
+            "name": "u",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          }
+        ],
+        "transitions": [
+          {
+            "id": "g1",
+            "from": "g",
+            "to": "u",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "g0",
+            "from": "g",
+            "to": "g",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "u1",
+            "from": "u",
+            "to": "g",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "u0",
+            "from": "u",
+            "to": "u",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      },
+      "alphabet": [
+        "none",
+        "pink"
+      ],
+      "stage": "explicit",
+      "word": [
+        "pink",
+        "none",
+        "pink"
+      ],
+      "expected": {
+        "verdict": "accept",
+        "haltReason": "endOfWord",
+        "steps": 3
+      }
+    },
+    {
+      "id": "ACC-RUN-REJECT",
+      "category": "run",
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "g",
+        "states": [
+          {
+            "id": "g",
+            "name": "g",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          },
+          {
+            "id": "u",
+            "name": "u",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          }
+        ],
+        "transitions": [
+          {
+            "id": "g1",
+            "from": "g",
+            "to": "u",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "g0",
+            "from": "g",
+            "to": "g",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "u1",
+            "from": "u",
+            "to": "g",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "u0",
+            "from": "u",
+            "to": "u",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      },
+      "alphabet": [
+        "none",
+        "pink"
+      ],
+      "stage": "acceptingStates",
+      "word": [
+        "pink",
+        "none",
+        "none"
+      ],
+      "expected": {
+        "verdict": "reject",
+        "haltReason": "endOfWord",
+        "steps": 3
+      }
+    },
+    {
+      "id": "ACC-RUN-LONG-WORD",
+      "category": "run",
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "g",
+        "states": [
+          {
+            "id": "g",
+            "name": "g",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          },
+          {
+            "id": "u",
+            "name": "u",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          }
+        ],
+        "transitions": [
+          {
+            "id": "g1",
+            "from": "g",
+            "to": "u",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "g0",
+            "from": "g",
+            "to": "g",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "u1",
+            "from": "u",
+            "to": "g",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "u0",
+            "from": "u",
+            "to": "u",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      },
+      "alphabet": [
+        "none",
+        "pink"
+      ],
+      "stage": "classic",
+      "word": [
+        "pink",
+        "pink",
+        "pink",
+        "pink",
+        "pink",
+        "pink",
+        "pink",
+        "pink",
+        "pink",
+        "pink",
+        "pink",
+        "pink",
+        "pink",
+        "pink",
+        "pink",
+        "pink",
+        "pink",
+        "pink",
+        "pink",
+        "pink",
+        "pink",
+        "pink",
+        "pink",
+        "pink",
+        "pink",
+        "pink",
+        "pink",
+        "pink",
+        "pink",
+        "pink",
+        "pink",
+        "pink",
+        "pink",
+        "pink",
+        "pink",
+        "pink",
+        "pink",
+        "pink",
+        "pink",
+        "pink"
+      ],
+      "expected": {
+        "verdict": "accept",
+        "haltReason": "endOfWord",
+        "steps": 40
+      }
+    },
+    {
+      "id": "ACC-RUN-UNDECIDED-STAGE-2",
+      "category": "run",
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "g",
+        "states": [
+          {
+            "id": "g",
+            "name": "g",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          },
+          {
+            "id": "u",
+            "name": "u",
+            "selectedSensors": [
+              "blossomKind"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "g1",
+            "from": "g",
+            "to": "u",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "g0",
+            "from": "g",
+            "to": "g",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "u1",
+            "from": "u",
+            "to": "g",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "u0",
+            "from": "u",
+            "to": "u",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      },
+      "alphabet": [
+        "none",
+        "pink"
+      ],
+      "stage": "readsForward",
+      "word": [
+        "pink"
+      ],
+      "expected": {
+        "errorCode": "UNDECIDED_AT_END_OF_WORD",
+        "steps": 1
+      }
+    },
+    {
+      "id": "ACC-RUN-UNDECIDED-IS-NO-STAGE-3",
+      "category": "run",
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "g",
+        "states": [
+          {
+            "id": "g",
+            "name": "g",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          },
+          {
+            "id": "u",
+            "name": "u",
+            "selectedSensors": [
+              "blossomKind"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "g1",
+            "from": "g",
+            "to": "u",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "g0",
+            "from": "g",
+            "to": "g",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "u1",
+            "from": "u",
+            "to": "g",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "u0",
+            "from": "u",
+            "to": "u",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      },
+      "alphabet": [
+        "none",
+        "pink"
+      ],
+      "stage": "acceptingStates",
+      "word": [
+        "pink"
+      ],
+      "expected": {
+        "verdict": "reject",
+        "haltReason": "endOfWord",
+        "steps": 1
+      }
+    },
+    {
+      "id": "ACC-RUN-MISSING-RULE-ERROR",
+      "category": "run",
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "a",
+        "states": [
+          {
+            "id": "a",
+            "name": "a",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          }
+        ],
+        "transitions": [
+          {
+            "id": "a1",
+            "from": "a",
+            "to": "a",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      },
+      "alphabet": [
+        "none",
+        "pink"
+      ],
+      "stage": "acceptingStates",
+      "word": [
+        "pink",
+        "none",
+        "pink"
+      ],
+      "expected": {
+        "errorCode": "NO_MATCHING_TRANSITION",
+        "steps": 1
+      }
+    },
+    {
+      "id": "ACC-RUN-SILENT-NO",
+      "category": "run",
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "a",
+        "states": [
+          {
+            "id": "a",
+            "name": "a",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          }
+        ],
+        "transitions": [
+          {
+            "id": "a1",
+            "from": "a",
+            "to": "a",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      },
+      "alphabet": [
+        "none",
+        "pink"
+      ],
+      "stage": "classic",
+      "word": [
+        "pink",
+        "none",
+        "pink"
+      ],
+      "expected": {
+        "verdict": "reject",
+        "haltReason": "noRule",
+        "steps": 1
+      }
+    },
+    {
+      "id": "ACC-RUN-WHITE-BLOSSOM",
+      "category": "run",
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "s",
+        "states": [
+          {
+            "id": "s",
+            "name": "s",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          },
+          {
+            "id": "w",
+            "name": "w",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          }
+        ],
+        "transitions": [
+          {
+            "id": "s0",
+            "from": "s",
+            "to": "s",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "s1",
+            "from": "s",
+            "to": "s",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "s2",
+            "from": "s",
+            "to": "w",
+            "conditions": {
+              "blossomKind": "white"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "w1",
+            "from": "w",
+            "to": "w",
+            "conditions": {
+              "blossomKind": "any"
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      },
+      "alphabet": [
+        "none",
+        "pink",
+        "white"
+      ],
+      "stage": "acceptingStates",
+      "word": [
+        "pink",
+        "none",
+        "white",
+        "pink"
+      ],
+      "expected": {
+        "verdict": "accept",
+        "haltReason": "endOfWord",
+        "steps": 4
+      }
+    },
+    {
+      "id": "ACC-VAL-COMPLETE",
+      "category": "validation",
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "g",
+        "states": [
+          {
+            "id": "g",
+            "name": "g",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          },
+          {
+            "id": "u",
+            "name": "u",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          }
+        ],
+        "transitions": [
+          {
+            "id": "g1",
+            "from": "g",
+            "to": "u",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "g0",
+            "from": "g",
+            "to": "g",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "u1",
+            "from": "u",
+            "to": "g",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "u0",
+            "from": "u",
+            "to": "u",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      },
+      "alphabet": [
+        "none",
+        "pink"
+      ],
+      "stage": "explicit",
+      "expected": {
+        "errors": [],
+        "warnings": []
+      }
+    },
+    {
+      "id": "ACC-VAL-OPEN-CASES-STAGE-1",
+      "category": "validation",
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "a",
+        "states": [
+          {
+            "id": "a",
+            "name": "a",
+            "selectedSensors": [
+              "blossomKind"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "a1",
+            "from": "a",
+            "to": "a",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      },
+      "alphabet": [
+        "none",
+        "pink"
+      ],
+      "stage": "explicit",
+      "expected": {
+        "errors": [],
+        "warnings": [
+          "ACCEPTOR_INCOMPLETE",
+          "END_OF_WORD_UNDECIDED",
+          "NO_ACCEPTING_STATE"
+        ]
+      }
+    },
+    {
+      "id": "ACC-VAL-SILENT-NO-ALLOWED-STAGE-4",
+      "category": "validation",
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "a",
+        "states": [
+          {
+            "id": "a",
+            "name": "a",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          }
+        ],
+        "transitions": [
+          {
+            "id": "a1",
+            "from": "a",
+            "to": "a",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      },
+      "alphabet": [
+        "none",
+        "pink"
+      ],
+      "stage": "classic",
+      "expected": {
+        "errors": [],
+        "warnings": []
+      }
+    },
+    {
+      "id": "ACC-VAL-RESTRICTIONS",
+      "category": "validation",
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "a",
+        "states": [
+          {
+            "id": "a",
+            "name": "a",
+            "selectedSensors": [
+              "onBlossom"
+            ],
+            "accepting": true
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t",
+            "from": "a",
+            "to": "STOP",
+            "conditions": {
+              "onBlossom": true
+            },
+            "actions": [
+              "turnLeft"
+            ]
+          }
+        ]
+      },
+      "alphabet": [
+        "none",
+        "pink"
+      ],
+      "stage": "explicit",
+      "expected": {
+        "errors": [
+          "ACCEPTOR_ACTION_NOT_ALLOWED",
+          "ACCEPTOR_SENSOR_NOT_ALLOWED",
+          "ACCEPTOR_STOP_NOT_ALLOWED"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "id": "ACC-VAL-ACCEPTING-ON-MEALY",
+      "category": "validation",
+      "automaton": {
+        "startStateId": "a",
+        "states": [
+          {
+            "id": "a",
+            "name": "a",
+            "selectedSensors": [],
+            "accepting": true
+          }
+        ],
+        "transitions": []
+      },
+      "alphabet": [
+        "none",
+        "pink"
+      ],
+      "stage": "explicit",
+      "expected": {
+        "errors": [
+          "ACCEPTING_ON_MEALY"
+        ],
+        "warnings": []
+      }
+    }
+  ]
+}

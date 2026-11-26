@@ -162,6 +162,75 @@
           "optional": true
         }
       ]
+    },
+    {
+      "id": "woerter",
+      "title": "Wörter und Sprachen",
+      "intro": "Der Panda liest ein Beet und sagt am Ende Ja oder Nein.",
+      "levels": [
+        {
+          "levelId": "L33-ja-oder-nein",
+          "concepts": ["wort", "zeichen"]
+        },
+        {
+          "levelId": "L34-das-erste-zeichen",
+          "concepts": ["akzeptor", "wortende-regel"]
+        },
+        {
+          "levelId": "L35-irgendwo-eine-bluete",
+          "concepts": ["sprache"]
+        },
+        {
+          "levelId": "L36-das-letzte-zeichen",
+          "concepts": ["lesen-vorwaerts"]
+        },
+        {
+          "levelId": "L37-gerade-bluetenzahl",
+          "concepts": ["akzeptierender-zustand", "leeres-wort"]
+        },
+        {
+          "levelId": "L38-keine-zwei-luecken",
+          "concepts": ["fangzustand"]
+        },
+        {
+          "levelId": "L39-nur-blueten",
+          "concepts": ["stilles-nein"]
+        },
+        {
+          "levelId": "L40-genau-zwei-blueten",
+          "optional": true,
+          "concepts": ["gegenbeispiel"]
+        },
+        {
+          "levelId": "L41-abwechselnd",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "bunte-beete",
+      "title": "Bunte Beete",
+      "intro": "Rosa oder weiß? Mit mehr Sorten gibt es mehr Zeichen.",
+      "levels": [
+        {
+          "levelId": "L42-nur-die-weissen",
+          "concepts": ["bluetensorte"]
+        },
+        {
+          "levelId": "L43-eine-weisse-dabei",
+          "concepts": ["alphabet"]
+        },
+        {
+          "levelId": "L44-nach-weiss-kein-rosa"
+        },
+        {
+          "levelId": "L45-keine-gleichen-nachbarn"
+        },
+        {
+          "levelId": "L46-zwei-mal-gerade",
+          "optional": true
+        }
+      ]
     }
   ]
 }

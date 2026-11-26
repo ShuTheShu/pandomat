@@ -593,6 +593,22 @@
       "description": "maskable-512",
       "sha256": "4b1c09fe49c852a77f6227cb3d20808ef9e4e47428064d808bd679ebebfbd0f6",
       "sizeBytes": 27605
+    },
+    {
+      "path": "src/assets/sprites/blossom-white.svg",
+      "origin": "hand-authored-svg-in-repository",
+      "role": "production",
+      "usage": "game-sprite",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Panda Garden",
+      "created": "2026-11-26",
+      "rightsNote": "Eigenes Werk dieses Repositorys, ohne fremde Vorlagen oder Bilddaten; Lizenz folgt der noch offenen Projektlizenz (docs/legal/project-license.md).",
+      "description": "blossom-white",
+      "sha256": "b951cfb1d9b5c68459f61bf33e646cdccf24981e05d4373905b662d9516d03ce",
+      "sizeBytes": 1211,
+      "dimensionsViewBox": [
+        88.0,
+        88.0
+      ]
     }
   ]
 }

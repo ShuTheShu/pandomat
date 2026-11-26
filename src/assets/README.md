@@ -11,7 +11,8 @@ Handgeschriebene SVG-Dateien (Soft Flat Cartoon, Konturfarbe `#3b2f2a`), ohne ex
 | `panda-north.svg` | Rückenansicht, ohne Augen, Schulterband und Schwanz |
 | `panda-east.svg` | Seitenansicht nach rechts; **Westen = gespiegelte Ostansicht** im Renderer |
 | `panda-south.svg` | Vorderansicht mit beiden Augen |
-| `blossom.svg` | Kirschblüte mit fünf Blütenblättern |
+| `blossom.svg` | Kirschblüte mit fünf Blütenblättern (Standardsorte „rosa“) |
+| `blossom-white.svg` | Weiße Margerite mit zwölf schmalen Blättern, gleiche Größe wie die Kirschblüte (PD-012) |
 | `rock.svg` | Felsen mit Moos, passt in eine Zelle |
 | `bonsai.svg` | Bonsai im Terrakotta-Kübel |
 

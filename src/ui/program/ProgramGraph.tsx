@@ -23,9 +23,12 @@ import {
 } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
 import { useEffect, useMemo, useState } from 'react'
+import type { AcceptorContext } from '../../core/acceptor'
+import { missingCases } from '../../core/automaton-commands'
 import type { Diagnostic } from '../../core/diagnostics'
 import { STOP_STATE_ID } from '../../core/limits'
-import type { Automaton } from '../../core/types'
+import type { Automaton, Transition, WordSymbol } from '../../core/types'
+import type { AcceptorView } from '../../state/acceptor-help'
 import { t, tPlural } from '../../i18n'
 import type { ProgramEditorStoreApi } from '../../state/hooks'
 import type { NodePosition, Selection } from '../../state/program-editor'
@@ -38,6 +41,8 @@ import {
   ruleNumber,
   sensorLabel,
 } from './labels'
+import { Icon } from '../icons'
+import { symbolLabel } from './acceptor-labels'
 import { edgeLanes, floatingGeometry, selfLoopGeometry, type Box } from './edge-geometry'
 import type { ActiveMarks } from './TransitionTable'
 
@@ -49,6 +54,15 @@ type StateNodeData = {
   errors: number
   warnings: number
   active: boolean
+  /** Acceptors: Ja-Zustand shown as a double border (help stages 3-4). */
+  accepting?: boolean
+  /** Acceptors: end-of-word flag (help stages 1-2 or more help). */
+  endFlag?: 'yes' | 'no' | 'open'
+  /** Acceptors: the end of the word decided in this state just now. */
+  endUsed?: boolean
+  /** Acceptors, help stage 4 with more help: symbols without a rule (silent "no"). */
+  silentNo?: string
+  onEndToggle?: () => void
 }
 // eslint-disable-next-line @typescript-eslint/consistent-type-definitions -- React Flow data needs a type alias (index signature)
 type StopNodeData = {
@@ -78,11 +92,12 @@ type RuleEdge = Edge<RuleEdgeData, 'rule'>
 function StateNodeView({ data, selected }: NodeProps<StateNode>) {
   return (
     <div
-      className={`graph-node${data.active ? ' is-active' : ''}${selected ? ' is-selected' : ''}${data.errors > 0 ? ' has-error' : ''}`}
+      className={`graph-node${data.active ? ' is-active' : ''}${selected ? ' is-selected' : ''}${data.errors > 0 ? ' has-error' : ''}${data.accepting === true ? ' is-accepting' : ''}`}
     >
       <Handle type="target" position={Position.Left} />
       <div className="graph-node-badges">
         {data.isStart && <span className="badge start-badge">{t('program.start')}</span>}
+        {data.accepting === true && <span className="badge accepting-badge">{t('acceptor.yesBadge')}</span>}
         {data.active && <span className="badge active-badge">{t('program.active')}</span>}
         {data.errors > 0 && (
           <span className="badge error-badge">{tPlural('program.errors', data.errors)}</span>
@@ -93,10 +108,34 @@ function StateNodeView({ data, selected }: NodeProps<StateNode>) {
       </div>
       <strong className="graph-node-name">{data.name}</strong>
       {data.sensors !== '' && <span className="graph-node-sensors">{data.sensors}</span>}
+      {data.silentNo !== undefined && <span className="graph-node-silent">{data.silentNo}</span>}
+      {data.endFlag !== undefined && (
+        <button
+          type="button"
+          className={`end-flag nodrag value-${data.endFlag}${data.endUsed === true ? ' is-last' : ''}`}
+          aria-label={t('acceptor.graph.endToggle', {
+            state: data.name,
+            value: t(END_FLAG_TEXT[data.endFlag]),
+          })}
+          onClick={(e) => {
+            e.stopPropagation()
+            data.onEndToggle?.()
+          }}
+        >
+          <Icon name="flag" />
+          <span>{t(END_FLAG_TEXT[data.endFlag])}</span>
+        </button>
+      )}
       <Handle type="source" position={Position.Right} />
     </div>
   )
 }
+
+const END_FLAG_TEXT = {
+  yes: 'acceptor.end.yes',
+  no: 'acceptor.end.no',
+  open: 'acceptor.end.open',
+} as const
 
 function StopNodeView({ data, selected }: NodeProps<StopNode>) {
   return (
@@ -152,7 +191,7 @@ function RuleEdgeView(props: EdgeProps<RuleEdge>) {
             {data.error && <span className="badge error-badge">{t('program.error')}</span>}
             {data.last && <span className="badge active-badge">{t('program.lastRule')}</span>}
           </span>
-          <span className="edge-summary">{data.summary}</span>
+          {data.summary !== '' && <span className="edge-summary">{data.summary}</span>}
         </button>
       </EdgeLabelRenderer>
     </>
@@ -185,11 +224,20 @@ interface Props {
   readonly diagnostics: readonly Diagnostic[]
   readonly active: ActiveMarks
   readonly selection: Selection
+  /** Acceptors (PD-012): alphabet, help stage and what the view shows. */
+  readonly acceptor?: { readonly context: AcceptorContext; readonly view: AcceptorView }
+}
+
+function endFlagOf(accepting: boolean | undefined, view: AcceptorView): 'yes' | 'no' | 'open' {
+  if (accepting === true) return 'yes'
+  if (accepting === false || !view.endOpenAllowed) return 'no'
+  return 'open'
 }
 
 function buildNodes(props: Props): GraphNode[] {
-  const { automaton, layout, diagnostics, active, selection } = props
+  const { automaton, layout, diagnostics, active, selection, acceptor, store } = props
   const position = (id: string) => layout[id] ?? { x: 0, y: 0 }
+  const missing = acceptor === undefined ? [] : missingCases(automaton, acceptor.context.alphabet)
   const states: StateNode[] = automaton.states.map((s) => {
     const own = diagnosticsFor(automaton, diagnostics, s.id)
     return {
@@ -205,9 +253,17 @@ function buildNodes(props: Props): GraphNode[] {
         errors: own.filter((d) => d.severity === 'error').length,
         warnings: own.filter((d) => d.severity === 'warning').length,
         active: active.stateId === s.id,
+        ...(acceptor === undefined
+          ? {}
+          : acceptorNodeData(s.id, s.accepting, acceptor, missing, active, () => {
+              const next = endFlagOf(s.accepting, acceptor.view) !== 'yes'
+              store.getState().setAccepting(s.id, next)
+            })),
+        ...(acceptor === undefined ? {} : { sensors: '' }),
       },
     }
   })
+  if (acceptor !== undefined) return states
   const stop: StopNode = {
     id: STOP_STATE_ID,
     type: 'stop',
@@ -219,8 +275,81 @@ function buildNodes(props: Props): GraphNode[] {
   return [...states, stop]
 }
 
+function acceptorNodeData(
+  stateId: string,
+  accepting: boolean | undefined,
+  acceptor: NonNullable<Props['acceptor']>,
+  missing: readonly { readonly stateId: string; readonly symbol: WordSymbol }[],
+  active: ActiveMarks,
+  onEndToggle: () => void,
+): Partial<StateNodeData> {
+  const { context, view } = acceptor
+  const silent = missing
+    .filter((m) => m.stateId === stateId)
+    .map((m) => symbolLabel(m.symbol, context.alphabet))
+  return {
+    ...(view.endAsRule
+      ? { endFlag: endFlagOf(accepting, view), onEndToggle }
+      : { accepting: accepting === true }),
+    endUsed: active.endOfWord === true && active.stateId === stateId,
+    ...(view.showSilentNo && silent.length > 0
+      ? { silentNo: t('acceptor.graph.silentNo', { symbols: silent.join(', ') }) }
+      : {}),
+  }
+}
+
+/** Acceptors: all rules between the same two states become one arrow "Blüte, leer". */
+function acceptorEdges(props: Props, acceptor: NonNullable<Props['acceptor']>): RuleEdge[] {
+  const { automaton, active, selection, store } = props
+  const groups = new Map<string, Transition[]>()
+  for (const tr of automaton.transitions) {
+    const key = `${tr.from}\u0000${tr.to}`
+    groups.set(key, [...(groups.get(key) ?? []), tr])
+  }
+  const representatives = [...groups.values()]
+    .map((g) => g[0])
+    .filter((x): x is Transition => x !== undefined)
+  const lanes = edgeLanes(representatives)
+  return [...groups.values()].flatMap((group) => {
+    const first = group[0]
+    if (first === undefined) return []
+    const symbols = group.flatMap((tr) => {
+      const c = tr.conditions.blossomKind
+      return c === undefined || c === 'any' ? acceptor.context.alphabet : [c as WordSymbol]
+    })
+    const title = acceptor.context.alphabet
+      .filter((s) => symbols.includes(s))
+      .map((s) => symbolLabel(s, acceptor.context.alphabet))
+      .join(', ')
+    const ids = group.map((tr) => tr.id)
+    return [
+      {
+        id: first.id,
+        type: 'rule' as const,
+        source: first.from,
+        target: first.to,
+        selected: selection?.kind === 'transition' && ids.includes(selection.id),
+        markerEnd: { type: MarkerType.ArrowClosed, width: 18, height: 18 },
+        ariaLabel: t('acceptor.graph.edge', { symbols: title }),
+        data: {
+          title,
+          summary: acceptor.view.showReadMove ? t('acceptor.graph.readMove') : '',
+          error: false,
+          last: active.transitionId !== undefined && ids.includes(active.transitionId),
+          ...(lanes.get(first.id) ?? { lane: 0, flip: false, loop: 0 }),
+          selfLoop: first.from === first.to,
+          onSelect: () => {
+            store.getState().select({ kind: 'transition', id: first.id })
+          },
+        },
+      },
+    ]
+  })
+}
+
 function buildEdges(props: Props): RuleEdge[] {
   const { automaton, diagnostics, active, selection, store } = props
+  if (props.acceptor !== undefined) return acceptorEdges(props, props.acceptor)
   const overlaps = overlappingRules(diagnostics)
   const lanes = edgeLanes(automaton.transitions)
   return automaton.transitions.map((tr) => {
@@ -250,16 +379,34 @@ function buildEdges(props: Props): RuleEdge[] {
 }
 
 export function ProgramGraph(props: Props) {
-  const { store, automaton, layout, diagnostics, selection } = props
-  const { stateId, transitionId } = props.active
+  const { store, automaton, layout, diagnostics, selection, acceptor } = props
+  const { stateId, transitionId, endOfWord } = props.active
   // Rebuild only when the displayed data changes, so a drag in progress is not reset by unrelated renders.
   const derivedNodes = useMemo(
-    () => buildNodes({ store, automaton, layout, diagnostics, selection, active: { stateId, transitionId } }),
-    [store, automaton, layout, diagnostics, selection, stateId, transitionId],
+    () =>
+      buildNodes({
+        store,
+        automaton,
+        layout,
+        diagnostics,
+        selection,
+        active: { stateId, transitionId, endOfWord },
+        ...(acceptor === undefined ? {} : { acceptor }),
+      }),
+    [store, automaton, layout, diagnostics, selection, stateId, transitionId, endOfWord, acceptor],
   )
   const edges = useMemo(
-    () => buildEdges({ store, automaton, layout, diagnostics, selection, active: { stateId, transitionId } }),
-    [store, automaton, layout, diagnostics, selection, stateId, transitionId],
+    () =>
+      buildEdges({
+        store,
+        automaton,
+        layout,
+        diagnostics,
+        selection,
+        active: { stateId, transitionId },
+        ...(acceptor === undefined ? {} : { acceptor }),
+      }),
+    [store, automaton, layout, diagnostics, selection, stateId, transitionId, acceptor],
   )
   // Local copy for smooth dragging; replaced whenever the derived nodes change (reset during render).
   const [local, setLocal] = useState({ nodes: derivedNodes, source: derivedNodes })

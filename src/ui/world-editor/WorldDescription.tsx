@@ -13,6 +13,7 @@ function Group({ label, count, cells }: { label: PluralKey; count: number; cells
 
 /** Complete textual alternative of the world (PD-010). */
 export function WorldDescription({ world }: { readonly world: World }) {
+  const white = world.blossoms.filter((b) => b.kind === 'white')
   return (
     <section className="world-description" aria-labelledby="world-objects-heading">
       <h3 id="world-objects-heading">{t('worldEditor.objectsHeading')}</h3>
@@ -28,6 +29,9 @@ export function WorldDescription({ world }: { readonly world: World }) {
         <Group label="worldEditor.objectsRocks" count={world.rocks.length} cells={world.rocks} />
         <Group label="worldEditor.objectsBonsais" count={world.bonsais.length} cells={world.bonsais} />
         <Group label="worldEditor.objectsBlossoms" count={world.blossoms.length} cells={world.blossoms} />
+        {white.length > 0 && (
+          <Group label="worldEditor.objectsWhiteBlossoms" count={white.length} cells={white} />
+        )}
       </ul>
     </section>
   )

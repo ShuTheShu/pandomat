@@ -5,6 +5,7 @@ import { applyAction } from '../core/actions'
 import { error } from '../core/diagnostics'
 import type { Diagnostic } from '../core/diagnostics'
 import { LIMITS } from '../core/limits'
+import type { AcceptorContext } from '../core/acceptor'
 import type { ActionId, Automaton, World } from '../core/types'
 import { runTrail, trailOf, type TrailMark } from '../simulation/trail'
 import {
@@ -65,6 +66,8 @@ export interface SimulationSources {
   readonly maxSteps?: () => number
   /** Maximum number of direct actions (direct-control levels, ADR-035); unlimited when omitted. */
   readonly practiceLimit?: () => number | undefined
+  /** Alphabet and help stage when the program is an acceptor (PD-012). */
+  readonly acceptor?: () => AcceptorContext | undefined
 }
 
 export interface SimulationActions {
@@ -112,10 +115,12 @@ export function createSimulationStore(sources: SimulationSources): StoreApi<Simu
     const ensureRun = (): Run | undefined => {
       const existing = get().run
       if (existing !== undefined) return existing
+      const acceptor = sources.acceptor?.()
       const created = createRun({
         automaton: sources.automaton(),
         initialWorld: sources.world(),
         maxSteps: sources.maxSteps?.() ?? get().maxSteps,
+        ...(acceptor === undefined ? {} : { acceptor }),
       })
       if (!created.ok) {
         set({ startErrors: created.errors })
@@ -286,7 +291,7 @@ export function runFinished(s: SimulationState): boolean {
 }
 
 // Re-exported for the UI, which may not import simulation/ directly (ADR-019).
-export { isTerminal, type RunStatus } from '../simulation/run'
+export { isTerminal, type Run, type RunStatus } from '../simulation/run'
 
 const EMPTY_TRAIL: readonly TrailMark[] = []
 const runTrails = new WeakMap<object, readonly TrailMark[]>()

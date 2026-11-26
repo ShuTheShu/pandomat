@@ -91,7 +91,8 @@ export interface Automaton {
 
 export type SuccessCriterion =
   | { readonly type: 'haltedNormally' }
-  | { readonly type: 'noBlossomsRemaining' }
+  /** With `kind`: no blossom of that kind remains (PD-012). */
+  | { readonly type: 'noBlossomsRemaining'; readonly kind?: BlossomKind }
   | { readonly type: 'pandaAt' | 'bonsaiAt'; readonly x: number; readonly y: number }
   | { readonly type: 'blossomAt'; readonly x: number; readonly y: number; readonly kind?: BlossomKind }
   | { readonly type: 'pandaFacing'; readonly direction: Direction }

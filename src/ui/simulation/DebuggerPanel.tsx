@@ -1,17 +1,22 @@
 // Simulation controls and debugger information (requirements §F, diagnostics §7). Every status is
 // stated in words; colour only supports it.
 import { useEffect, useId, useRef } from 'react'
+import { readWord } from '../../core/acceptor'
+import { isAcceptor } from '../../core/automaton'
 import { LIMITS, STOP_STATE_ID } from '../../core/limits'
+import { readSensor } from '../../core/sensors'
+import { acceptorView } from '../../state/acceptor-help'
 import type { Automaton } from '../../core/types'
 import { t, type MessageKey } from '../../i18n'
 import {
+  useAcceptorHelp,
   useProgramEditor,
   useSimulation,
   type ProgramEditorStoreApi,
   type SimulationStoreApi,
 } from '../../state/hooks'
 import { currentAutomaton } from '../../state/program-editor'
-import { isTerminal, type RunStatus } from '../../state/simulation'
+import { isTerminal, type Run, type RunStatus } from '../../state/simulation'
 import { SpeedSelect } from './SpeedSelect'
 import { Icon, type IconName } from '../icons'
 import {
@@ -23,6 +28,28 @@ import {
   stateName,
 } from '../program/labels'
 import { DIRECTION_KEYS } from '../world-editor/describe'
+import { symbolLabel, verdictLabel } from '../program/acceptor-labels'
+
+/** The verdict of an acceptor run in words (concept §3.4): per help stage, with the reason. */
+function verdictText(run: Run, moreHelp: boolean): string | undefined {
+  const { snapshot, config } = run
+  if (snapshot.verdict === undefined || config.acceptor === undefined) return undefined
+  const name = stateName(config.automaton, snapshot.stateId)
+  const verdict = verdictLabel(snapshot.verdict)
+  if (snapshot.haltReason === 'noRule') {
+    const symbol = readSensor(snapshot.world, 'blossomKind')
+    const label = symbol === 'none' || symbol === 'pink' || symbol === 'white' ? symbol : 'none'
+    return t('acceptor.debugger.noRule', {
+      state: name,
+      symbol: symbolLabel(label, config.acceptor.alphabet),
+    })
+  }
+  if (acceptorView(config.acceptor, moreHelp).endAsRule)
+    return t('acceptor.debugger.endRule', { state: name, verdict })
+  return snapshot.verdict === 'accept'
+    ? t('acceptor.debugger.acceptingState', { state: name })
+    : t('acceptor.debugger.notAccepting', { state: name })
+}
 
 const STATUS_LABELS = {
   ready: 'simulation.status.ready',
@@ -115,6 +142,13 @@ export function DebuggerPanel({
   const stale = run?.stale === true
   const runAutomaton = run?.config.automaton ?? automaton
   const last = snapshot?.lastStep
+  const moreHelp = useAcceptorHelp((s) => s.moreHelp)
+  const verdict = run === undefined ? undefined : verdictText(run, moreHelp)
+  // An acceptor reads one symbol per step: its step limit is the length of the word.
+  const stepMax =
+    run !== undefined && isAcceptor(run.config.automaton)
+      ? (readWord(run.config.initialWorld)?.length ?? run.config.maxSteps)
+      : run?.config.maxSteps
 
   return (
     <section ref={dockRef} className={`debugger${dock ? ' is-dock' : ''}`} aria-labelledby="debugger-heading">
@@ -227,7 +261,9 @@ export function DebuggerPanel({
           <>
             <div>
               <dt>{t('simulation.stepLabel')}</dt>
-              <dd>{t('simulation.stepValue', { step: snapshot.step, max: run.config.maxSteps })}</dd>
+              <dd>
+                {t('simulation.stepValue', { step: snapshot.step, max: stepMax ?? run.config.maxSteps })}
+              </dd>
             </div>
             <div>
               <dt>{t('simulation.stateLabel')}</dt>
@@ -280,6 +316,11 @@ export function DebuggerPanel({
         )}
       </dl>
 
+      {verdict !== undefined && (
+        <p className={`verdict-notice is-${snapshot?.verdict ?? 'reject'}`} role="status">
+          <strong>{verdict}</strong>
+        </p>
+      )}
       {snapshot?.diagnostic !== undefined && (
         <div className="rejection run-error" role="alert">
           <p>

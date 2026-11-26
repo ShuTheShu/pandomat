@@ -10,10 +10,15 @@ import {
   useLevelLibrary,
   useLevelSession,
   useOnboarding,
+  useProgramEditor,
   useProgress,
 } from '../../state/hooks'
 import { findLevel } from '../../state/level-library'
+import { readWord } from '../../core/acceptor'
 import { selectedTestCase } from '../../state/level-session'
+import { currentAutomaton } from '../../state/program-editor'
+import { wordText } from '../program/acceptor-labels'
+import { stateName } from '../program/labels'
 import { formatRoute, LEVEL_VIEWS, type LevelView } from '../../state/navigation'
 import { newVersionAvailable, statusOf, type ProgressStatus } from '../../state/progress'
 import { ProgramPane } from '../program/ProgramPane'
@@ -126,9 +131,17 @@ function LevelWorkspace({
   const { program, simulation, session } = levelSession(levelId)
   const level = useLevelLibrary((s) => findLevel(s, levelId)?.level)
   const selectedId = useLevelSession(session, (s) => s.selectedTestCaseId)
+  const customWord = useLevelSession(session, (s) => s.customWord)
+  const automaton = useProgramEditor(program, currentAutomaton)
   useScrollTopOnViewChange(view, !wide)
   if (level === undefined) return null
-  const testCase = selectedTestCase(level, selectedId)
+  const testCase = selectedTestCase(level, selectedId, customWord)
+  const spec = level.acceptor
+  const bed = spec === undefined ? undefined : readWord(testCase.world)
+  const worldHeading =
+    spec !== undefined && bed !== undefined
+      ? t('acceptor.bedHeading', { word: wordText(bed, spec.alphabet) })
+      : t('level.worldHeading', { world: testCase.name })
   const direct = levelMode(level) === 'direct'
   const programView = view === 'graph' ? 'graph' : 'table'
   const goTo = (target: LevelView) => {
@@ -246,8 +259,13 @@ function LevelWorkspace({
           <SimulationWorldPane
             simulation={simulation}
             baseWorld={testCase.world}
-            heading={t('level.worldHeading', { world: testCase.name })}
+            heading={worldHeading}
             foldDetails
+            {...(spec === undefined
+              ? {}
+              : {
+                  acceptor: { alphabet: spec.alphabet, stateName: (id: string) => stateName(automaton, id) },
+                })}
           />
           <DebuggerPanel simulation={simulation} program={program} limitEditable={false} dock />
           <section className="debugger-program" aria-labelledby="debugger-program-heading">

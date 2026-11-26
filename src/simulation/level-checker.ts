@@ -1,6 +1,8 @@
 // Checks one automaton against all test worlds of a level (PD-002, PD-003, PD-004, diagnostics §8).
-import { acceptorRules, wordsUpTo, wordWorld, type AcceptorContext } from '../core/acceptor'
-import { isAcceptor, validateAutomaton } from '../core/automaton'
+import { wordsUpTo, wordWorld, type AcceptorContext } from '../core/acceptor'
+import { isAcceptor, openCasesOf, validateAutomaton } from '../core/automaton'
+
+export { openCasesOf }
 import { error, type Diagnostic } from '../core/diagnostics'
 import { acceptorContextOf, evaluateCriterion, validateLevel } from '../core/level'
 import { LIMITS } from '../core/limits'
@@ -136,14 +138,6 @@ export function languageSample(
       ? { word, verdict: run.verdict }
       : { word }
   })
-}
-
-/** Missing rules and undecided ends that block completion in help stages 1-3. */
-export function openCasesOf(automaton: Automaton, context: AcceptorContext): Diagnostic[] {
-  if (!acceptorRules(context.stage).completeToFinish) return []
-  return validateAutomaton(automaton, context).warnings.filter(
-    (d) => d.code === 'ACCEPTOR_INCOMPLETE' || d.code === 'END_OF_WORD_UNDECIDED',
-  )
 }
 
 /** Validates level and automaton, then checks all test worlds in their defined order. */

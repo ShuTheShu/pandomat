@@ -99,6 +99,71 @@
       "id": "rechte-hand",
       "term": "Rechte-Hand-Regel",
       "text": "Lass in einem Labyrinth immer die rechte Hand an der Wand. Dann kommst du ans Ziel, wenn das Labyrinth keine Rundwege hat."
+    },
+    {
+      "id": "wort",
+      "term": "Wort",
+      "text": "Eine Reihe von Zeichen im Beet, zum Beispiel Blüte, leer, Blüte. Der Panda liest sie von links nach rechts."
+    },
+    {
+      "id": "zeichen",
+      "term": "Zeichen",
+      "text": "Ein Feld des Beets. Es ist leer oder hat eine Blüte."
+    },
+    {
+      "id": "akzeptor",
+      "term": "Akzeptor",
+      "text": "Ein Automat, der ein Wort liest und am Ende nur Ja oder Nein sagt. Unterwegs tut er nichts anderes als lesen."
+    },
+    {
+      "id": "wortende-regel",
+      "term": "Wortende-Regel",
+      "text": "Jeder Zustand hat eine. Die Regel sagt, was gilt, wenn das Wort in diesem Zustand endet: Ja oder Nein."
+    },
+    {
+      "id": "sprache",
+      "term": "Sprache",
+      "text": "Alle Wörter, zu denen der Automat Ja sagt. Das können unendlich viele sein."
+    },
+    {
+      "id": "lesen-vorwaerts",
+      "term": "Lesen heißt vorwärts",
+      "text": "Beim Lesen geht der Panda nach jedem Zeichen ein Feld weiter. Das passiert von selbst, darum steht es nicht mehr dabei."
+    },
+    {
+      "id": "akzeptierender-zustand",
+      "term": "Ja-Zustand (akzeptierender Zustand)",
+      "text": "Endet das Lesen in einem Ja-Zustand, sagt der Automat Ja. Im Graph hat er einen doppelten Rand."
+    },
+    {
+      "id": "leeres-wort",
+      "term": "Leeres Wort",
+      "text": "Ein Beet ohne ein einziges Feld. Auch das ist ein Wort. Der Startzustand entscheidet darüber."
+    },
+    {
+      "id": "fangzustand",
+      "term": "Fangzustand (Falle)",
+      "text": "Ein Zustand, aus dem man nie wieder herauskommt. Ist er kein Ja-Zustand, steht das Nein fest."
+    },
+    {
+      "id": "stilles-nein",
+      "term": "Stilles Nein",
+      "text": "Fehlt eine Regel, steht die Antwort sofort fest: Nein. So sparst du dir die Falle."
+    },
+    {
+      "id": "gegenbeispiel",
+      "term": "Gegenbeispiel",
+      "text": "Ein Wort, bei dem ein Automat falsch antwortet. Ein einziges Gegenbeispiel zeigt, dass er die Sprache nicht erkennt."
+    },
+    {
+      "id": "bluetensorte",
+      "term": "Blütensorte",
+      "text": "Blüten gibt es in Rosa und in Weiß. Der Sensor „Blüte?“ sagt dir: keine, rosa oder weiß."
+    },
+    {
+      "id": "alphabet",
+      "term": "Alphabet",
+      "text": "Alle Zeichen, die in einem Wort vorkommen dürfen. Mit Blütensorten sind es drei: leer, rosa und weiß."
     }
   ]
 }

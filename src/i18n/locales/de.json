@@ -308,7 +308,8 @@
       "panda": "Panda mit Blick nach {direction}",
       "rock": "Felsen",
       "bonsai": "Bonsai",
-      "blossom": "Blüte"
+      "blossom": "Blüte",
+      "whiteBlossom": "weiße Blüte"
     },
     "dismiss": "Hinweis schließen",
     "objectsHeading": "Objekte in der Welt",
@@ -335,7 +336,9 @@
     },
     "exportWorld": "Welt exportieren",
     "exportFileTitle": "meine-welt",
-    "importWorld": "Welt importieren"
+    "importWorld": "Welt importieren",
+    "objectsWhiteBlossoms_one": "davon {count} weiße Blüte",
+    "objectsWhiteBlossoms_other": "davon {count} weiße Blüten"
   },
   "help": {
     "summary": "Hilfe: So baust du ein Programm",
@@ -418,7 +421,8 @@
     "stateDetails": "Zustand bearbeiten",
     "ruleDetails": "Regel bearbeiten",
     "ruleFrom": "{rule}, von „{state}“",
-    "closeDetails": "Auswahl aufheben"
+    "closeDetails": "Auswahl aufheben",
+    "trapStateName": "Falle"
   },
   "sandbox": {
     "heading": "Sandbox",
@@ -816,5 +820,113 @@
     "reload": "Neu laden",
     "offlineReady": "Panda Garden funktioniert auf diesem Gerät jetzt auch ohne Internet.",
     "offlineNotYet": "Die Offline-Nutzung wird vorbereitet, sobald die App einmal vollständig geladen wurde."
+  },
+  "acceptor": {
+    "symbol": {
+      "none": "leer",
+      "blossom": "Blüte",
+      "pink": "rosa",
+      "white": "weiß"
+    },
+    "emptyWord": "leeres Wort",
+    "verdict": {
+      "accept": "Ja",
+      "reject": "Nein"
+    },
+    "readMove": "vorwärts,",
+    "readMoveHint": "Beim Lesen geht der Panda immer ein Feld weiter. Das passiert von selbst.",
+    "acceptingState": "Ja-Zustand",
+    "yesBadge": "Ja",
+    "selectHint": "Wähle einen Zustand oder einen Pfeil, um seine Regeln zu bearbeiten.",
+    "end": {
+      "open": "? noch offen",
+      "yes": "Ende: Ja",
+      "no": "Ende: Nein"
+    },
+    "table": {
+      "caption": "Regeln deines Akzeptors",
+      "state": "Zustand",
+      "onSymbol": "bei {symbol}",
+      "atEnd": "bei Wortende",
+      "cellFor": "Bei „{symbol}“ in „{state}“",
+      "endFor": "Am Wortende in „{state}“",
+      "startFor": "„{state}“ ist der Start",
+      "goTo": "weiter mit {state}",
+      "missing": "– fehlt noch",
+      "noRule": "– keine Regel",
+      "silentNo": "→ Nein (keine Regel)",
+      "readRuleEnd": "So liest du eine Zeile: Steht der Panda in diesem Zustand auf diesem Zeichen, geht er weiter mit dem gewählten Zustand. Ist das Wort zu Ende, gilt die letzte Spalte.",
+      "readRuleMark": "So liest du eine Zeile: Steht der Panda in diesem Zustand auf diesem Zeichen, geht er weiter mit dem gewählten Zustand. Endet das Wort in einem Ja-Zustand, sagt der Automat Ja."
+    },
+    "trap": {
+      "needed": "Noch ohne Regel: {n}. Eine Falle fängt alle diese Fälle auf.",
+      "optional": "Ohne Regel: {n}. Hier heißt das still Nein. Eine Falle macht es sichtbar.",
+      "add": "Fangzustand ergänzen"
+    },
+    "moreHelp": "Mehr Hilfe anzeigen",
+    "graph": {
+      "endToggle": "Wortende in „{state}“: {value}. Umschalten",
+      "silentNo": "ohne Regel: {symbols} → Nein",
+      "edge": "Pfeil bei {symbols}",
+      "readMove": "vorwärts"
+    },
+    "emptyWordShort": "(leer)",
+    "wordBar": {
+      "label": "Wort im Beet",
+      "end": "Ende",
+      "status": "Wort: {word}. Gelesen: {read} von {total} Zeichen. Zustand: {state}."
+    },
+    "words": {
+      "heading": "Beispielwörter",
+      "expected": "soll: {verdict}"
+    },
+    "ownWord": {
+      "summary": "Eigenes Wort testen",
+      "intro": "Lege ein Wort mit bis zu {max} Zeichen. So suchst du selbst nach einem Gegenbeispiel. Es zählt nicht für das Level.",
+      "symbols": "Zeichen anhängen",
+      "add": "{symbol} anhängen",
+      "remove": "Letztes Zeichen löschen",
+      "use": "Dieses Wort ins Beet legen"
+    },
+    "bedRegion": "Beet des gewählten Worts",
+    "bedHeading": "Beet: {word}",
+    "testWord": "Dieses Wort testen",
+    "debugWord": "Dieses Wort Schritt für Schritt ansehen",
+    "result": {
+      "belongs": "Dieses Wort gehört zur Sprache.",
+      "notBelongs": "Dieses Wort gehört nicht zur Sprache.",
+      "says": "Dein Automat sagt: {verdict}.",
+      "silentNo": "Für ein Zeichen fehlte die Regel, darum stand das Nein fest."
+    },
+    "debugger": {
+      "endRule": "Wort zu Ende. In „{state}“ gilt: {verdict}.",
+      "acceptingState": "Wort zu Ende. „{state}“ ist ein Ja-Zustand, also: Ja.",
+      "notAccepting": "Wort zu Ende. „{state}“ ist kein Ja-Zustand, also: Nein.",
+      "noRule": "In „{state}“ gibt es keine Regel für „{symbol}“. Also: Nein."
+    },
+    "testAllWords_one": "Das Wort testen",
+    "testAllWords_other": "Alle {count} Wörter testen",
+    "openCases": {
+      "title": "Alle Wörter richtig. Es fehlt noch etwas:"
+    }
+  },
+  "acceptorHelp": {
+    "summary": "Hilfe: So baust du einen Akzeptor",
+    "intro": "Ein Akzeptor liest ein Wort im Beet, Feld für Feld. Am Ende sagt er Ja oder Nein: Gehört das Wort zur Sprache?",
+    "readHeading": "Lesen – ein Zeichen pro Schritt",
+    "readWhat": "In jedem Schritt liest der Panda das Zeichen unter sich und geht ein Feld weiter. Sein Zustand merkt sich, was er bisher gelesen hat.",
+    "stageHeading": "Das zeigt dir diese Aufgabe",
+    "stage": {
+      "explicit": "Jede Regel zeigt „vorwärts“, denn beim Lesen geht der Panda immer weiter. Überlege für jeden Zustand: Was gilt, wenn das Wort jetzt endet? Wähle Ende: Ja oder Ende: Nein.",
+      "readsForward": "„Vorwärts“ steht nicht mehr da, es passiert trotzdem bei jedem Schritt. Jeder Zustand braucht weiter eine Wortende-Regel: Ja oder Nein.",
+      "acceptingStates": "Statt „Ende: Ja“ markierst du Ja-Zustände. Im Graph haben sie einen doppelten Rand. Endet das Wort in einem anderen Zustand, heißt es Nein.",
+      "classic": "Du darfst Regeln weglassen. Fehlt eine Regel, steht die Antwort sofort fest: Nein. Eine Falle musst du dann nicht mehr bauen."
+    },
+    "stepState": "Lege mit „Zustand hinzufügen“ einen Zustand für jede Sache an, die sich der Panda merken muss.",
+    "stepCells": "Wähle in jeder Zeile für jedes Zeichen, mit welchem Zustand es weitergeht.",
+    "stepEnd": "Lege in der letzten Spalte fest, was am Wortende gilt.",
+    "stepTest": "Teste ein Beispielwort und gehe mit „Einzelschritt“ Zeichen für Zeichen durch.",
+    "graphStepConnect": "Ziehe vom Punkt am Rand eines Zustands zu einem anderen Zustand. So entsteht ein Pfeil für ein Zeichen.",
+    "graphStepEdit": "Klicke auf einen Zustand. Rechts wählst du für jedes Zeichen den nächsten Zustand und das Wortende."
   }
 }

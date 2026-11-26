@@ -19,7 +19,11 @@ export function describeCell(world: World, cell: Cell): string {
   }
   if (has(world.rocks, cell)) parts.push(t('worldEditor.content.rock'))
   if (has(world.bonsais, cell)) parts.push(t('worldEditor.content.bonsai'))
-  if (has(world.blossoms, cell)) parts.push(t('worldEditor.content.blossom'))
+  const blossom = world.blossoms.find((b) => b.x === cell.x && b.y === cell.y)
+  if (blossom !== undefined)
+    parts.push(
+      t(blossom.kind === 'white' ? 'worldEditor.content.whiteBlossom' : 'worldEditor.content.blossom'),
+    )
   const content = parts.length === 0 ? t('worldEditor.cellEmpty') : parts.join(', ')
   return t('worldEditor.cellDescription', { x: cell.x, y: cell.y, content })
 }

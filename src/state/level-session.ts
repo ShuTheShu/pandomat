@@ -3,12 +3,15 @@
 import { createStore, type StoreApi } from 'zustand/vanilla'
 import { canonicalAutomaton, canonicalJson } from '../core/canonical'
 import type { Diagnostic } from '../core/diagnostics'
+import { acceptorContextOf, testCasesOf, wordTestCase } from '../core/level'
 import { LIMITS } from '../core/limits'
-import { levelMode, type ActionId, type Automaton, type Level, type TestCase } from '../core/types'
+import { levelMode, type ActionId, type Automaton, type Level, type TestCase, type Word } from '../core/types'
 import {
   checkDirectAttempt,
   checkLevel,
   checkTestCase,
+  checkWord,
+  openCasesOf,
   type LevelCheckResult,
   type TestCaseResult,
 } from '../simulation/level-checker'
@@ -17,6 +20,7 @@ import { findLevel, type LevelLibraryStore } from './level-library'
 import {
   createProgramEditorStore,
   currentAutomaton,
+  initialProgramEditorState,
   currentProgram,
   type ProgramDocument,
   type ProgramEditorStore,
@@ -49,7 +53,12 @@ export interface LevelSessionState {
   /** Validation errors that prevented "Alle Welten testen". */
   readonly testErrors: readonly Diagnostic[]
   readonly hintsShown: number
+  /** Acceptor levels: the learner's own word ("Eigenes Wort testen"); never counts for completion. */
+  readonly customWord: Word | undefined
 }
+
+/** Id of the learner's own word among the test worlds of an acceptor level. */
+export const CUSTOM_WORD_ID = 'eigenes-wort'
 
 export interface LevelSessionActions {
   selectTestCase(id: string): void
@@ -59,6 +68,8 @@ export interface LevelSessionActions {
   /** Direct-control levels (ADR-035): "Fertig" ends the attempt on the selected world. */
   finishDirect(): void
   revealHint(): void
+  /** Acceptor levels: selects the learner's own word for the debugger. */
+  tryWord(word: Word): void
 }
 
 export type LevelSessionStore = LevelSessionState & LevelSessionActions
@@ -133,13 +144,27 @@ export function resultsCurrent(results: TestRun | undefined, automaton: Automato
   return results?.automatonKey === automatonKey(automaton) && results.levelRevision === level.revision
 }
 
-export function selectedTestCase(level: Level, id: string): TestCase {
-  const tc =
-    level.testCases.find((x) => x.id === id) ??
-    level.testCases.find((x) => x.role === 'main') ??
-    level.testCases[0]
+export function selectedTestCase(level: Level, id: string, customWord?: Word): TestCase {
+  if (id === CUSTOM_WORD_ID && customWord !== undefined && level.acceptor !== undefined) {
+    return wordTestCase(CUSTOM_WORD_ID, customWord, false)
+  }
+  const testCases = testCasesOf(level)
+  const tc = testCases.find((x) => x.id === id) ?? testCases.find((x) => x.role === 'main') ?? testCases[0]
   if (tc === undefined) throw new Error(`level ${level.id} has no test worlds`)
   return tc
+}
+
+/** Every required test world passed with this program, and (acceptors) no case is open. */
+function allPassed(
+  level: Level,
+  automaton: Automaton,
+  worldResults: LevelSessionState['worldResults'],
+): boolean {
+  const passed = testCasesOf(level)
+    .filter((x) => x.required)
+    .every((x) => currentWorldResult(worldResults, x.id, automaton, level)?.outcome === 'pass')
+  const context = acceptorContextOf(level)
+  return passed && (context === undefined || openCasesOf(automaton, context).length === 0)
 }
 
 export interface LevelSessionOptions {
@@ -160,8 +185,11 @@ export function createLevelSession(
     if (entry === undefined) throw new Error(`level session: unknown level ${levelId}`)
     return entry.level
   }
+  const acceptor = acceptorContextOf(level())
   const program = createProgramEditorStore(
-    options.initialProgram === undefined ? undefined : programEditorStateFrom(options.initialProgram),
+    options.initialProgram === undefined
+      ? initialProgramEditorState(acceptor)
+      : programEditorStateFrom(options.initialProgram, acceptor),
   )
   const started = () => {
     progress.getState().markStarted(levelId, level().revision)
@@ -173,9 +201,14 @@ export function createLevelSession(
     worldResults: {},
     testErrors: [],
     hintsShown: 0,
+    customWord: undefined,
     selectTestCase: (id) => {
       if (id === get().selectedTestCaseId) return
-      set({ selectedTestCaseId: selectedTestCase(level(), id).id })
+      set({ selectedTestCaseId: selectedTestCase(level(), id, get().customWord).id })
+      simulation.getState().reset()
+    },
+    tryWord: (word) => {
+      set({ customWord: word.slice(0, LIMITS.wordLengthMax), selectedTestCaseId: CUSTOM_WORD_ID })
       simulation.getState().reset()
     },
     testSelected: () => {
@@ -216,12 +249,14 @@ export function createLevelSession(
     },
   }))
 
-  const testCase = () => selectedTestCase(level(), session.getState().selectedTestCaseId)
+  const testCase = () =>
+    selectedTestCase(level(), session.getState().selectedTestCaseId, session.getState().customWord)
   const simulation = createSimulationStore({
     world: () => testCase().world,
     automaton: () => currentAutomaton(program.getState()),
     maxSteps: () => testCase().maxSteps,
     practiceLimit: () => (levelMode(level()) === 'direct' ? testCase().maxSteps : undefined),
+    acceptor: () => acceptorContextOf(level()),
   })
 
   program.subscribe((state, previous) => {
@@ -250,7 +285,17 @@ export function createLevelSession(
     // Only a new snapshot counts (speed changes or animation frames do not end a run again).
     if (previous.run?.snapshot === run.snapshot) return
     const tc = testCase()
-    record(tc, checkTestCase(currentAutomaton(program.getState()), tc))
+    // The learner's own word is only for trying out: it has no expected verdict.
+    if (tc.id === CUSTOM_WORD_ID) return
+    const automaton = currentAutomaton(program.getState())
+    const context = acceptorContextOf(level())
+    const entry = level().acceptor?.words.find((w) => w.id === tc.id)
+    record(
+      tc,
+      context !== undefined && entry !== undefined
+        ? checkWord(automaton, entry, context)
+        : checkTestCase(automaton, tc),
+    )
   }
 
   /**
@@ -267,13 +312,8 @@ export function createLevelSession(
     }
     session.setState({ worldResults })
     // All required worlds passed with this program: the level is completed (same as "Alle Welten testen").
-    const all = current.testCases
-      .filter((x) => x.required)
-      .every(
-        (x) =>
-          currentWorldResult(session.getState().worldResults, x.id, automaton, current)?.outcome === 'pass',
-      )
-    if (all) progress.getState().markCompleted(levelId, current.revision)
+    if (allPassed(current, automaton, worldResults))
+      progress.getState().markCompleted(levelId, current.revision)
   }
   // A changed custom level (new revision or edited test worlds) invalidates a running simulation.
   library.subscribe((state, previous) => {

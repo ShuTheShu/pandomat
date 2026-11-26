@@ -1,0 +1,77 @@
+// Word bar above a bed (PD-012, concept §5.6): the read part dimmed, the current symbol marked as the
+// read head, the rest normal, wrapped for long words. A live region tells the reading position.
+import type { Word, WordSymbol } from '../../core/types'
+import { t } from '../../i18n'
+import { SPRITE_URLS } from '../../render/sprite-urls'
+import { symbolLabel, wordText } from '../program/acceptor-labels'
+
+export function SymbolGlyph({ symbol }: { readonly symbol: WordSymbol }) {
+  if (symbol === 'none') return <span className="symbol-glyph is-empty" aria-hidden="true" />
+  return (
+    <img
+      className="symbol-glyph"
+      src={symbol === 'white' ? SPRITE_URLS['blossom-white'] : SPRITE_URLS.blossom}
+      alt=""
+      aria-hidden="true"
+      width={22}
+      height={22}
+    />
+  )
+}
+
+/** A word as a row of small symbols (word list, word editor). */
+export function WordGlyphs({
+  word,
+  alphabet,
+}: {
+  readonly word: Word
+  readonly alphabet: readonly WordSymbol[]
+}) {
+  return (
+    <span className="word-glyphs" title={wordText(word, alphabet)}>
+      {word.length === 0 ? (
+        <span className="word-empty">{t('acceptor.emptyWordShort')}</span>
+      ) : (
+        word.map((s, i) => <SymbolGlyph key={i} symbol={s} />)
+      )}
+      <span className="visually-hidden">{wordText(word, alphabet)}</span>
+    </span>
+  )
+}
+
+interface Props {
+  readonly word: Word
+  readonly alphabet: readonly WordSymbol[]
+  /** Number of symbols read so far (the panda's column on the bed). */
+  readonly read: number
+  readonly stateName?: string | undefined
+}
+
+export function WordBar({ word, alphabet, read, stateName }: Props) {
+  const done = read >= word.length
+  return (
+    <div className="word-bar">
+      <p className="word-bar-label">{t('acceptor.wordBar.label')}</p>
+      <ol className="word-symbols" aria-hidden="true">
+        {word.map((symbol, i) => (
+          <li
+            key={i}
+            className={`word-symbol${i < read ? ' is-read' : ''}${i === read ? ' is-head' : ''}`}
+            title={symbolLabel(symbol, alphabet)}
+          >
+            <SymbolGlyph symbol={symbol} />
+          </li>
+        ))}
+        <li className={`word-symbol word-end${done ? ' is-head' : ''}`}>{t('acceptor.wordBar.end')}</li>
+      </ol>
+      <p className="visually-hidden" aria-live="polite">
+        {t('acceptor.wordBar.status', {
+          word: wordText(word, alphabet),
+          read: Math.min(read, word.length),
+          total: word.length,
+          state: stateName ?? '',
+        })}
+      </p>
+    </div>
+  )
+}
