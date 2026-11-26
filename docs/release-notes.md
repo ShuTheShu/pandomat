@@ -1,5 +1,14 @@
 # Versionshinweise
 
+## Nach 1.0.0-rc.1 – Eine Hilfe (26.11.2026)
+
+- **Ein Knopf „Hilfe“** (PD-017, ADR-047) statt „Tipp anzeigen“ und „Was muss ich jetzt tun?“. Er fragt, wobei du Hilfe brauchst:
+  - „Was muss ich nochmal tun?“ (die Aufgabe in anderen Worten)
+  - „Gib mir einen Tipp“
+  - „Ich komme gar nicht weiter“
+  - nach einem Fehlschlag „Warum klappt es nicht?“, bei einem Fehler „Erkläre den Fehler“
+- **Einführung:** Am Ende wählst du zwischen Vorführung, Schritt für Schritt mit Anleitung und gleich selbst probieren.
+
 ## Nach 1.0.0-rc.1 – Einführungsseiten (26.11.2026)
 
 - **Einführung vor neuen Leveln** (PD-016, ADR-046): Bringt ein Level neue Begriffe oder Bedienelemente, erklärt sie vorher eine eigene Seite. Dort stehen Beispiele zum Ausprobieren und kleine Aufgaben „Probier es aus“. Danach geht es mit „Los geht's“ ins Rätsel.

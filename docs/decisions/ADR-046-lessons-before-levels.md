@@ -33,7 +33,7 @@ Bisher standen neue Begriffe eingeklappt unter „Neu in diesem Level“ in der 
 - **Aufbau als Lesespalte:**
   - ein Kopf mit „Einführung vor Level n · Kapitel“, Titel, dem folgenden Level und dem Panda
   - nummerierte Abschnitte; Begriffe darin als Definitionskasten wie in einem Buch
-  - am Ende „Los geht's: ‹Level›“ und, wo das Level eine Anleitung hat, „Erst die Vorführung ansehen“
+  - am Ende „Los geht's: ‹Level›“ und, wo das Level eine Anleitung hat, „Erst die Vorführung ansehen“ (seit ADR-047: drei Wege und der Hinweis auf „Hilfe“; die Zeile „Danach kommt das Level …“ entfällt)
 - **Beispiele:** Sie sind der echte Editor (`ProgramPane` mit `example`, ohne Hinweisliste und Programmhilfe) in einem eigenen, nie gespeicherten Speicher (`createLessonExample`).
   - Sie bieten dieselben Sensoren wie das Level.
   - Mehrere Ansichten schaltet „Tabelle“/„Graph“ um.

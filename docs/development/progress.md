@@ -22,9 +22,52 @@ Meilensteine gemäß [`roadmap.md`](roadmap.md) (M0–M7). Der Coding-Agent aktu
 | Tablet im lokalen Netz | Behoben (26.11.2026) | Protokoll „App über http im lokalen Netz“; Branch `fix/insecure-context-lan` |
 | Rückmeldungen aus dem Kindertest | Fertig (26.11.2026) für die Web-Version | Protokoll „Rückmeldungen aus dem Test mit einem Kind“; Branch `feat/tester-feedback`; PD-015, ADR-045 |
 | Einführungsseiten vor Leveln | Fertig (26.11.2026) für die Web-Version | Protokoll „Einführungsseiten vor neuen Funktionen“; Branch `feat/lessons`; PD-016, ADR-046 |
+| Eine Hilfe im Level | Fertig (26.11.2026) für die Web-Version | Protokoll „Eine Hilfe statt zwei Tipp-Systemen“; Branch `feat/lessons`; PD-017, ADR-047 |
 | M8 Android | Verschoben (Entscheidung des Projektinhabers, 25.11.2026) | – |
 
 ## Protokoll
+
+### 26.11.2026 – Eine Hilfe statt zwei Tipp-Systemen (PD-017, ADR-047)
+
+**Anlass:** Der Projektinhaber fand die zwei Tipp-Systeme („Tipp anzeigen“, „Was muss ich jetzt tun?“) für Lernende nicht unterscheidbar. Er wünschte einen Knopf, der fragt, was man braucht. Außerdem sollte die Einführung mit drei Wegen enden und keinen nutzlosen Text enthalten.
+
+Auf Rückfrage entschied er:
+
+- **„Ich komme gar nicht weiter“** zeigt ohne Anleitung den konkretesten Tipp.
+- **„Was muss ich nochmal tun?“** bekommt einen eigenen Text je Level.
+- **Weitere Fragen:** „Warum klappt es nicht?“ und „Erkläre den Fehler“.
+
+**Umgesetzt:**
+
+1. **Ein Knopf „Hilfe“** in jedem Level, mit Fragen:
+   - „Was muss ich nochmal tun?“ mit 49 neuen Umschreibungen
+   - „Gib mir einen Tipp“, Tipps einzeln
+   - „Ich komme gar nicht weiter“: der nächste Schritt der Anleitung samt Lauf-Hinweisen, sonst der genaueste Tipp
+   - „Warum klappt es nicht?“ nach einem Fehlschlag
+   - „Erkläre den Fehler“ bei Fehlern
+
+   Die Fragen zur Lage stehen vorn und erscheinen bei geschlossener Hilfe als eigener Knopf. Groß ist die Hilfe in den ersten zwei Leveln des Pfads und den ersten zwei Programm-Leveln.
+2. **Aufgabe:** Die Tipp-Knöpfe der Aufgabe entfallen.
+3. **Einführung:** Sie endet mit „Wie möchtest du anfangen?“: Vorführung, Schritt für Schritt mit Anleitung, gleich selbst probieren, und dem Hinweis auf „Hilfe“. „Danach kommt das Level …“ und die Ersatz-Einleitung entfallen.
+4. **Vorher, als eigener Commit:** Der Schritt steht auch in „Was muss ich jetzt tun?“ und den Anleitungen am Element, nicht mehr „Hier!“.
+
+**Unterwegs gefunden:**
+
+- Der neue Test für „Warum klappt es nicht?“ ließ den Panda zuerst gegen einen Felsen laufen. Das ist ein Laufzeitfehler, also „Erkläre den Fehler“. Der Test dreht den Panda jetzt endlos und landet so beim Schrittlimit.
+- Der Schritttext steht jetzt doppelt auf der Seite, in der Hilfe und am Zeiger. Tests lesen ihn deshalb aus `.guide-text`.
+
+**Tatsächlich ausgeführte Prüfungen:**
+
+| Befehl | Ergebnis |
+|---|---|
+| `pnpm check` | OK – 635 Tests, 47 ADRs, Lizenzen OK |
+| `pnpm build` + E2E (alle sechs Projekte, ohne Wiederholungen) | 450 bestanden, 120 übersprungen, 0 fehlgeschlagen |
+| Sichtprüfung (Desktop 1366 px, Pixel 7) | große Hilfe (L05), Hilfe mit Tipp (L06), drei Wege aus der Einführung (L01) |
+
+**Offen:**
+
+- „Hilfe: So baust du ein Programm“ unter dem Programm bleibt als Bedienhilfe eigenständig. Zu prüfen ist, ob sie als weitere Frage in „Hilfe“ gehört.
+- Die Anleitungs-Level zeigen nur ihre Schritte, ohne die anderen Fragen.
 
 ### 26.11.2026 – Einführungsseiten vor neuen Funktionen (PD-016, ADR-046)
 

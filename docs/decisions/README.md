@@ -50,3 +50,4 @@ Alle ADRs sind **Accepted** als geplante Produkt-/Architekturentscheidungen. Sie
 | 044 | Programmhilfe nur beim ersten Mal offen, unter dem Programm, mit X |
 | 045 | Rückmeldungen eines Testers: Sensoren nach und nach, Vorführung, schlankere Tabelle, Abschluss-Dialog, Touch |
 | 046 | Einführungsseiten vor Leveln mit neuen Begriffen und Bedienelementen |
+| 047 | Eine Hilfe im Level und drei Wege aus der Einführung |

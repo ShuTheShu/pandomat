@@ -193,6 +193,18 @@ Die Dateigröße wird **vor** `JSON.parse` geprüft, Tiefe und Anzahlen vor jede
 - **Vorführung bleibt:** Die Vorführung (PD-015) bleibt zusätzlich bestehen.
 - **Schritt am Element:** In Vorführung, Anleitung und „Was muss ich jetzt tun?“ steht am markierten Element, was zu tun ist, nicht nur „Hier!“.
 
+## PD-017 – Eine Hilfe im Level
+
+*Entschieden am 26.11.2026 vom Projektinhaber (zwei Tipp-Systeme waren für Lernende nicht unterscheidbar); Umsetzung in ADR-047.*
+
+- **Ein Knopf „Hilfe“** ersetzt „Tipp anzeigen“ und „Was muss ich jetzt tun?“. Er fragt, wobei man Hilfe braucht:
+  - „Was muss ich nochmal tun?“: die Aufgabe in anderen Worten, eigener Text je Level
+  - „Gib mir einen Tipp“: die gestuften Tipps
+  - „Ich komme gar nicht weiter“: der nächste Schritt der Anleitung, ohne Anleitung der konkreteste Tipp
+  - nach einem fehlgeschlagenen Test „Warum klappt es nicht?“
+  - bei einem Fehler „Erkläre den Fehler“
+- **Einführung:** Sie endet mit drei Wegen: Vorführung, Schritt für Schritt mit Anleitung, gleich selbst probieren, soweit das Level eine Anleitung hat. Dazu der Hinweis, dass im Level jederzeit die Hilfe bereitsteht. Text ohne Nutzen für Lernende, etwa „Danach kommt das Level …“, entfällt.
+
 ## Nicht-Ziele für Version 1
 
 Keine Cloud-Synchronisierung, kein Mehrbenutzerkonto (lokale Profile ohne Anmeldung nach PD-014 sind keine Konten), keine Rollenverwaltung, keine versteckten Prüfungstests, keine automatische Lösbarkeitssuche für eigene Level, keine begrenzten Spielfeldränder.
