@@ -1,57 +1,57 @@
-# AGENTS.md – Regeln für Coding-Agenten
+# AGENTS.md – Rules for coding agents
 
-Diese Datei gilt für alle Aufgaben im Repository. Die Sprache der Anwendung und ihrer Dokumentation ist **Deutsch**; interne Codekennungen sind englisch.
+This file applies to every task in the repository. The app (UI texts and learning content) is German. All documentation, code, comments, test names and commit messages are English.
 
-## Vor jeder Implementierung
+## Before every implementation
 
-1. `README.md`, `BOOTSTRAP_AGENT_PROMPT.md`, `docs/specification/accepted-product-decisions.md`, `docs/specification/game-semantics.md`, `docs/specification/diagnostics-and-run-status.md` und relevante ADRs lesen.
-2. Für Code: [`docs/development/coding-guidelines.md`](docs/development/coding-guidelines.md) und [`docs/development/glossary.md`](docs/development/glossary.md) sind verbindlich.
-3. Unterschiede zu Referenzbildern erkennen: **Text-Spezifikation schlägt Bilder**.
-4. Prüfen, ob die Änderung v1-Scope betrifft; Erweiterungen benötigen eine bewusste Produktentscheidung.
-5. Erst vorhandene Dateien, Tests und `docs/development/progress.md` prüfen, bevor neue Strukturen angelegt werden.
+1. Read `README.md`, `BOOTSTRAP_AGENT_PROMPT.md`, `docs/specification/accepted-product-decisions.md`, `docs/specification/game-semantics.md`, `docs/specification/diagnostics-and-run-status.md` and the relevant ADRs.
+2. For code: [`docs/development/coding-guidelines.md`](docs/development/coding-guidelines.md) and [`docs/development/glossary.md`](docs/development/glossary.md) are binding.
+3. Recognize differences from the reference images: **the text specification beats the images**.
+4. Check whether the change affects the v1 scope; extensions require a deliberate product decision.
+5. Check existing files, tests and `docs/development/progress.md` first, before creating new structures.
 
-## Architektur und Semantik
+## Architecture and semantics
 
-- `core` und `simulation` sind unabhängig von React, PixiJS, Capacitor und React Flow; Modulgrenzen gemäß ADR-019.
-- Ein simulierter Schritt ist deterministisch und atomar. Sensoren werden **vor** der Aktion gelesen; eine Regel hat höchstens **eine** Aktion (PD-011).
-- Die Welt ist toroidal; Bonsai schiebbar, Felsen starr; Blüten können unter Panda/Bonsai liegen.
-- Kein Inventar. `placeBlossom` verbraucht keine Ressourcen.
-- Sensoren werden **pro Zustand** ausgewählt, nicht global; bis zu fünf aktive Sensoren.
-- Akzeptoren (PD-012, ADR-040) sind eingeschränkte Automaten derselben Engine; Beete entstehen aus dem Wort. Die vier Hilfestufen sind nur in `acceptorRules(stage)` definiert – nirgends die Stufe direkt abfragen.
-- Schritt-für-Schritt-Anleitungen (PD-013, ADR-041) prüfen am Programm, ob ein Schritt erledigt ist; neue Bedienelemente, auf die eine Anleitung zeigt, brauchen ein `data-guide`.
-- Der Stop-Zustand und Fehler/Manuell-Stopp/Schrittlimit sind verschiedene Ergebnisse.
-- Der laufende Debugger verwendet immutable Snapshots, nicht editierbare Quelldaten.
-- Der gleiche Automat wird für alle verpflichtenden Testwelten eines Levels geprüft.
-- Eigene Level entstehen ohne Konten/Rollen; eingebaute Level sind schreibgeschützt und können dupliziert werden.
+- `core` and `simulation` are independent of React, PixiJS, Capacitor and React Flow; module boundaries per ADR-019.
+- A simulated step is deterministic and atomic. Sensors are read **before** the action; a rule has at most **one** action (PD-011).
+- The world is toroidal; a bonsai can be pushed, rocks are fixed; blossoms can lie under the panda or a bonsai.
+- No inventory. `placeBlossom` consumes no resources.
+- Sensors are selected **per state**, not globally; up to five active sensors.
+- Acceptors (PD-012, ADR-040) are restricted automata of the same engine; beds are generated from the word. The four help stages are defined only in `acceptorRules(stage)` – never query the stage directly anywhere.
+- Step-by-step guides (PD-013, ADR-041) check the program to see whether a step is done; new controls that a guide points to need a `data-guide`.
+- The stop state and error/manual stop/step limit are different outcomes.
+- The running debugger uses immutable snapshots, not editable source data.
+- The same automaton is checked against all required test worlds of a level.
+- Custom levels are created without accounts/roles; built-in levels are read-only and can be duplicated.
 
-## UI und Design
+## UI and design
 
-- Der grafische Mealy-Editor und die Übergangstabelle bearbeiten **ein gemeinsames Modell**.
-- Auf Telefonen ist die Tabelle der Haupteditor; der Graph bleibt zugänglich.
-- Nur die vier v1-Objekte sind interaktiv. Hütten, Brücken, Teiche, Laternen etc. nur Dekoration.
-- Panda in vier konsistenten Blickrichtungen; **Süden mit Augen**.
-- Blüte immer gleiche logische/renderseitige Größe, auch bei Aufnahme, Ablage und Überlagerung.
-- Felsen passen in ein Feld; Bonsai im **Kübel**, nicht unbestimmter Strauch.
-- Kein Blockly-Befehlseditor im ersten Release, auch wenn historische Bilder ihn zeigen.
+- The graphical Mealy editor and the transition table edit **one shared model**.
+- On phones the table is the main editor; the graph stays accessible.
+- Only the four v1 objects are interactive. Huts, bridges, ponds, lanterns etc. are decoration only.
+- Panda in four consistent facing directions; **south with eyes**.
+- A blossom always has the same logical and rendered size, also when picked up, placed and overlaid.
+- Rocks fit into one cell; the bonsai is **in a pot**, not an undefined shrub.
+- No Blockly command editor in the first release, even if historical images show one.
 
-## Entwicklung und Git
+## Development and Git
 
-- In vertikalen, ausführbaren Meilensteinen M1–M8 (`docs/development/roadmap.md`) arbeiten: erst Engine+Tests, dann Welt/UI, Editor, Aufgaben, Speicherung, Inhalte und Spielgefühl (M6.5), Release-QA, zuletzt Android (M8, vom Projektinhaber verschoben).
-- Branch-, Commit- und Scope-Regeln: `docs/development/coding-guidelines.md` §10.
-- Sinnvolle `feat:`, `fix:`, `test:`, `docs:`, `chore:` Conventional Commits **während** der tatsächlichen Arbeit erstellen.
-- Tests mit jedem fachlichen Feature; Fehler nicht mit `skip`/Abschaltung kaschieren.
-- Vor Commits relevante Checks ausführen; vor finaler Abgabe Typecheck/Lint/Tests/Web-Build/E2E sowie Android-Build oder transparenten Blocker dokumentieren.
-- Keine Secrets, generierte Artefakte, `node_modules`, `dist`, signing keys oder fremde unlizenzierte Assets committen.
-- `docs/development/progress.md` nach jedem Meilenstein aktualisieren; Behauptungen von 'fertig' nur mit Prüfnachweis.
+- Work in vertical, runnable milestones M1–M8 (`docs/development/roadmap.md`): first engine + tests, then world/UI, editor, tasks, storage, content and game feel (M6.5), release QA, and Android last (M8, postponed by the project owner).
+- Branch, commit and scope rules: `docs/development/coding-guidelines.md` §10.
+- Create meaningful `feat:`, `fix:`, `test:`, `docs:`, `chore:` Conventional Commits **during** the actual work.
+- Tests with every functional feature; do not hide failures with `skip` or by disabling tests.
+- Run the relevant checks before commits; before the final hand-off, document typecheck/lint/tests/web build/E2E as well as the Android build or a transparent blocker.
+- Do not commit secrets, generated artifacts, `node_modules`, `dist`, signing keys or third-party unlicensed assets.
+- Update `docs/development/progress.md` after every milestone; claim "done" only with verification evidence.
 
-## Abhängigkeiten und Lizenzen
+## Dependencies and licenses
 
-- **Keine neue Lizenz für unseren eigenen Code festlegen.** `docs/legal/project-license.md` beachten.
-- Für jede neue Runtime-/Dev-/Android-Abhängigkeit Version, SPDX-Lizenz, Quelle und Notice-Pflichten in Git dokumentieren.
-- Keine kostenpflichtigen Pro-Templates, proprietären oder NC-Abhängigkeiten ohne dokumentierte Entscheidung.
-- `docs/legal/third-party-licenses.md` und `THIRD_PARTY_NOTICES.md` aus der realen Dependency-Auflösung fortschreiben.
-- Die momentan genannten Lizenzen sind **Vorprüfung**, keine auditierten transitive Dependencies.
+- **Do not choose a new license for our own code.** Observe `docs/legal/project-license.md`.
+- For every new runtime/dev/Android dependency, document version, SPDX license, source and notice obligations in Git.
+- No paid Pro templates, proprietary or NC dependencies without a documented decision.
+- Keep `docs/legal/third-party-licenses.md` and `THIRD_PARTY_NOTICES.md` up to date from the real dependency resolution.
+- The licenses named so far are a **preliminary check**, not audited transitive dependencies.
 
-## Qualitätsgrenzen
+## Quality limits
 
-Keine tote UI, keine Schein-Tests, keine verdichteten Fehler, kein heimlicher Scope Creep, keine 'Android getestet'-Behauptung ohne Emulator-/Gerätetest. Ungeklärte Details als Entscheidung mit Begründung dokumentieren, nicht übergehen.
+No dead UI, no sham tests, no condensed errors, no hidden scope creep, no "Android tested" claim without an emulator or device test. Document unresolved details as a decision with a rationale; do not skip them.

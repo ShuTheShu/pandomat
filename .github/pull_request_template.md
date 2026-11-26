@@ -1,21 +1,21 @@
-## Was und warum
+## What and why
 
-<!-- Kurzbeschreibung; betroffene PD/ADR/Spezifikationsabschnitte nennen. -->
+<!-- Short description; name the affected PD/ADR/specification sections. -->
 
-## Prüfungen (tatsächlich ausgeführt)
+## Checks (actually run)
 
 - [ ] `pnpm typecheck`
 - [ ] `pnpm lint`
-- [ ] `pnpm test` (Coverage core/simulation ≥ 90 %, falls betroffen)
+- [ ] `pnpm test` (coverage core/simulation ≥ 90 %, if affected)
 - [ ] `pnpm build`
 - [ ] `pnpm test:e2e`
 - [ ] `python3 tools/validate_bundle.py`
-- [ ] Android (`assembleDebug` / Emulator), falls betroffen – sonst „nicht betroffen“
+- [ ] Android (`assembleDebug` / emulator), if affected – otherwise "not affected"
 
-## Checkliste
+## Checklist
 
-- [ ] Keine Änderung fachlicher Entscheidungen ohne neue PD/ADR
-- [ ] Neue Diagnosecodes im Katalog und in `de.json`
-- [ ] Neue Abhängigkeiten mit Lizenz in `docs/legal/third-party-licenses.md` (ADR-027)
-- [ ] Sichtbare Texte nur über i18n, Barrierefreiheit beachtet (PD-010)
-- [ ] `docs/development/progress.md` aktualisiert (bei Meilenstein)
+- [ ] No change to domain decisions without a new PD/ADR
+- [ ] New diagnostic codes in the catalog and in `de.json`
+- [ ] New dependencies with license in `docs/legal/third-party-licenses.md` (ADR-027)
+- [ ] Visible texts only via i18n, accessibility considered (PD-010)
+- [ ] `docs/development/progress.md` updated (for a milestone)

@@ -1,14 +1,14 @@
 # Contributing
 
-Der erste Stand ist ein Spezifikations-Repository. Contributions müssen die [verbindlichen Produktentscheidungen](docs/specification/accepted-product-decisions.md) und [Semantik](docs/specification/game-semantics.md) einhalten.
+The first state is a specification repository. Contributions must follow the [binding product decisions](docs/specification/accepted-product-decisions.md) and [semantics](docs/specification/game-semantics.md).
 
-- Code folgt den [Coding Guidelines](docs/development/coding-guidelines.md) und dem [Glossar](docs/development/glossary.md).
-- Änderungen an fachlicher Semantik benötigen vorher Testfälle und eine dokumentierte ADR-Entscheidung (Vorlage: `docs/decisions/_TEMPLATE.md`).
-- Neue Abhängigkeiten nur mit dokumentierten Lizenzen (`docs/legal/`).
-- Grafiken niemals aus dem Original-Kara oder KaraWeb kopieren. Historische KI-Referenzen nicht als Sprite-Dateien verwenden.
-- Typ- und Teständerungen gemeinsam committen, Conventional Commits verwenden.
-- Für `docs/design` Änderung an Referenzquelle, Lizenzstatus und Beschreibung dokumentieren.
-- Bei Änderung des JSON-Formats `schemaVersion`, Validierung und Migrationsprüfung anpassen.
-- Keine Commit-Signatur, Tokens, persönlichen Daten oder APK-Schlüssel veröffentlichen.
+- Code follows the [coding guidelines](docs/development/coding-guidelines.md) and the [glossary](docs/development/glossary.md).
+- Changes to domain semantics require test cases and a documented ADR decision beforehand (template: `docs/decisions/_TEMPLATE.md`).
+- New dependencies only with documented licenses (`docs/legal/`).
+- Never copy graphics from the original Kara or KaraWeb. Do not use historical AI references as sprite files.
+- Commit type and test changes together; use Conventional Commits.
+- For `docs/design`, document changes to the reference source, license status and description.
+- When the JSON format changes, update `schemaVersion`, validation and migration checks.
+- Do not publish commit signatures, tokens, personal data or APK keys.
 
-Die Veröffentlichungslizenz des eigenen Projekts ist **noch offen**. Vor externen Beiträgen oder öffentlicher Verbreitung Rechte und Contributor-Regeln verbindlich klären.
+The publication license of our own project is **still open**. Before external contributions or public distribution, rights and contributor rules must be settled bindingly.

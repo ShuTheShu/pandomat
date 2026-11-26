@@ -1,76 +1,76 @@
-# Vollständiger Bootstrap-Auftrag für einen Coding-Agenten
+# Complete bootstrap assignment for a coding agent
 
-**Arbeite in diesem Repository; nicht in einem neuen, leeren Verzeichnis.** Es enthält die verbindlichen Spezifikationen, UI-Referenzen, Testfälle, Datenformate und Architekturentscheidungen. Ziel ist, das Repository von einem reinen Spezifikationsstand in eine vollständig funktionsfähige Anwendung umzuwandeln.
+**Work in this repository, not in a new, empty directory.** It contains the binding specifications, UI references, test cases, data formats and architecture decisions. The goal is to turn the repository from a pure specification state into a fully functional application.
 
-## Rolle
+## Role
 
-Du bist Senior TypeScript/React-Entwickler, Architektur- und Testverantwortlicher sowie UI-Implementierer. Du hast Terminal-, Datei-, Git- und idealerweise Browser-/Android-Emulator-Zugriff. Lies alle genannten lokalen Dokumente vor Änderungen.
+You are a senior TypeScript/React developer, responsible for architecture and testing, and the UI implementer. You have terminal, file and Git access, and ideally browser and Android emulator access. Read all local documents listed here before making changes.
 
-## Verbindliche Dokumente
+## Binding documents
 
-- `AGENTS.md` (Arbeitsweise), `docs/development/coding-guidelines.md`, `docs/development/glossary.md`
-- `docs/specification/requirements.md` (voller Produktscope)
-- `docs/specification/accepted-product-decisions.md` (Entscheidungen)
-- `docs/specification/game-semantics.md` (formale Regeln)
-- `docs/specification/diagnostics-and-run-status.md` (Fehlercodes, Laufstatus)
-- `docs/specification/level-and-project-model.md` (Persistenz/Tests)
-- `docs/specification/ui-and-interactions.md` (Desktop/Tablet/Smartphone)
-- `docs/testing/acceptance-matrix.md`, `fixtures/golden/` (Testfälle)
+- `AGENTS.md` (way of working), `docs/development/coding-guidelines.md`, `docs/development/glossary.md`
+- `docs/specification/requirements.md` (full product scope)
+- `docs/specification/accepted-product-decisions.md` (decisions)
+- `docs/specification/game-semantics.md` (formal rules)
+- `docs/specification/diagnostics-and-run-status.md` (error codes, run status)
+- `docs/specification/level-and-project-model.md` (persistence/tests)
+- `docs/specification/ui-and-interactions.md` (desktop/tablet/smartphone)
+- `docs/testing/acceptance-matrix.md`, `fixtures/golden/` (test cases)
 - `docs/decisions/` (ADRs)
-- `docs/design/` (Bilder und Regelhierarchie)
-- `docs/legal/`, `docs/development/dependencies.md` (Lizenzierung)
-- `docs/security-and-recovery.md` (Import-Sicherheit, Datensicherung)
+- `docs/design/` (images and rule hierarchy)
+- `docs/legal/`, `docs/development/dependencies.md` (licensing)
+- `docs/security-and-recovery.md` (import security, data backup)
 
-## Ergebnis
+## Result
 
-Implementiere Panda Garden: Web/PWA und Android über React/TypeScript + Vite + Capacitor, PixiJS-Welt, React-Flow-Mealy-Editor, synchronisierte Tabelle, deterministic Core Engine, Level- und Welteditor, sichtbare debuggare Zusatzwelten, lokale Bibliothek und Fortschritt, Dateiimport/Export, mindestens sechs verifizierte eingebaute Level, hochwertige eigenständige Grafik und eine nachvollziehbare Git-Historie.
+Implement Panda Garden: web/PWA and Android via React/TypeScript + Vite + Capacitor, a PixiJS world, a React Flow Mealy editor, a synchronized table, a deterministic core engine, level and world editors, visible debuggable additional worlds, a local library and progress, file import/export, at least six verified built-in levels, high-quality original graphics and a traceable Git history.
 
-### Funktionale Muss-Kriterien
+### Functional must-haves
 
-- Ein Panda auf quadratischem toroidal gekoppeltem Raster (mindestens 3×3) mit vier Blickrichtungen.
-- Grundobjekte Kirschblüte (sammelbar), Felsen (fest), Bonsai im Kübel (einzeln schiebbar); rein dekorative Ebenen getrennt.
-- Fünf Aktionen: `move`, `turnLeft`, `turnRight`, `pickBlossom`, `placeBlossom`.
-- Fünf boolesche Sensoren: `rockFront`, `rockLeft`, `rockRight`, `bonsaiFront`, `onBlossom` (ein Alias `potFront` darf nur im Importformat dokumentiert werden, nicht als sechster Sensor).
-- Frei wählbare Teilmenge (0 bis 5) aktiver Sensoren pro Automatenzustand; 3-wertige Bedingungen (`true`/`false`/`any`) und Erkennung von Überschneidungen.
-- Deterministische Mealy-Automaten mit genau einem Start- und speziellem Stop-Zustand; höchstens eine Aktion pro Transition (PD-011, seit 26.11.2026; vorher mehrere geordnete Aktionen).
-- Atomare Schritte, klare Fehlermeldungen, vorwärts/rückwärts Debugger, Verlauf, Tempo, Start/Pause/Stopp/Reset.
-- Grafischer Editor und Übergangstabelle konsistent; mobile Tabelle als Hauptzugang.
-- Editor für Welten und für Level (eigener frei zugänglicher Modus), einschl. Aufgabenprüfung und mehrerer debuggbarer Testwelten.
-- Alle eingebauten Level haben maschinenlesbare Referenzautomaten; CI führt dieselben Automaten unverändert gegen alle Pflichtwelten aus.
-- Lokale IndexedDB-Projekte und Revision-gebundener Lernfortschritt; Backup und konfliktbewusster Restore.
-- Deutsch komplett, Lokalisierbarkeit vorbereitet, Tastatur/Touch und Barrierefreiheit berücksichtigt.
-- Kein Konto, Backend, Telemetrie, Blockly, Inventar, Tore, Druckplatten, Portale oder alter Kara-Import.
+- A panda on a square, toroidally connected grid (at least 3×3) with four facing directions.
+- Basic objects cherry blossom (collectible), rock (fixed), bonsai in a pot (pushable one at a time); purely decorative layers kept separate.
+- Five actions: `move`, `turnLeft`, `turnRight`, `pickBlossom`, `placeBlossom`.
+- Five Boolean sensors: `rockFront`, `rockLeft`, `rockRight`, `bonsaiFront`, `onBlossom` (an alias `potFront` may be documented only in the import format, not as a sixth sensor).
+- A freely selectable subset (0 to 5) of active sensors per automaton state; three-valued conditions (`true`/`false`/`any`) and overlap detection.
+- Deterministic Mealy automata with exactly one start state and a special stop state; at most one action per transition (PD-011, since 2026-11-26; previously several ordered actions).
+- Atomic steps, clear error messages, forward/backward debugger, history, speed, start/pause/stop/reset.
+- Graphical editor and transition table consistent; mobile table as the main access.
+- Editors for worlds and for levels (a separate, freely accessible mode), including task checking and several debuggable test worlds.
+- All built-in levels have machine-readable reference automata; CI runs the same automata unchanged against all required worlds.
+- Local IndexedDB projects and revision-bound learning progress; backup and conflict-aware restore.
+- Complete German, localizability prepared, keyboard/touch and accessibility taken into account.
+- No account, backend, telemetry, Blockly, inventory, gates, pressure plates, portals or legacy Kara import.
 
 ### Visuals
 
-Lies `docs/design/visual-guidelines.md`. Erstelle echte spielgeeignete Sprites; die Bildtafeln in `docs/design/references/` sind inspirierende Konzeptbilder, deren Größen, Richtungen, Texte und sogar Logik teilweise falsch sind. **Verbindlich sind Spiel- und Grafikregeln, nicht der Bildinhalt.** Blüten sind immer gleich groß, auch bei Bonsai/Panda-Belegung oder beim Aufheben/Ablegen; Panda mit Augen, wenn er nach Süden schaut; Felsen deutlich kleiner als ein Rasterfeld.
+Read `docs/design/visual-guidelines.md`. Create real game-ready sprites; the image sheets in `docs/design/references/` are inspirational concept images whose sizes, directions, texts and even logic are partly wrong. **The game and graphics rules are binding, not the image content.** Blossoms always have the same size, also when a bonsai or the panda occupies the cell, and when picked up or placed; the panda has eyes when facing south; rocks are clearly smaller than a grid cell.
 
-### Tech und Lizenzprüfung
+### Tech and license check
 
-Installationsplan: `bootstrap/dependencies.json` und `bootstrap/commands.md`. Verifiziere zum Installationszeitpunkt stabile, kompatible Versionen; generiere Lockfile und echte Lizenzinventare. Keine unbekannten eingeschränkten Pakete ohne Entscheidung. Die Lizenz für den **eigenen** Code ist offen: keine Root-`LICENSE` anlegen.
+Installation plan: `bootstrap/dependencies.json` and `bootstrap/commands.md`. At installation time, verify stable, compatible versions; generate the lockfile and real license inventories. No unknown restricted packages without a decision. The license for our **own** code is open: do not create a root `LICENSE`.
 
-### Meilensteine
+### Milestones
 
-Verbindlich ist die Zählung M0–M8 in [`docs/development/roadmap.md`](docs/development/roadmap.md):
+The numbering M0–M8 in [`docs/development/roadmap.md`](docs/development/roadmap.md) is binding:
 
-1. **M1** Arbeitsumgebung, echte Paketverwaltung, Buildskripte, Lizenzinventar, Architekturtests, i18n-Grundgerüst; Core-Weltregeln mit Engine-Golden-Tests.
-2. **M2** Automatenmodell, Validierung, headless Simulation, Historie und Level-Checker mit Automaten-Golden-Tests und mindestens 90 % Branch-/Statement-Coverage.
-3. **M3** Raster-Renderer und Welteditor mit originalen, konsistenten Grafiken, visuelle Regression.
-4. **M4** Mealy-Editor + Tabelle, Synchronisation, Undo/Redo, Debugger-UI und responsive Navigation.
-5. **M5** Levelsystem mit sichtbaren Testwelten, Referenzlösungen, Levelbearbeitung, lokalem Fortschritt und Onboarding.
-6. **M6** Speicherung, Austauschformate, Backups, PWA/Offline und Accessibility-Audit.
-   **M6.5** Inhalte und Spielgefühl: Lernpfad als Karte, 32 Level ab Schwierigkeit 0, Tipps, Lexikon, kindgerechte Rückmeldungen (ADR-035).
-7. **M7** CI, Dokumentation und Abschlusssicherung der Web-/PWA-Version.
-8. **M8** Android/Emulator – am 25.11.2026 vom Projektinhaber nach hinten verschoben.
+1. **M1** Working environment, real package management, build scripts, license inventory, architecture tests, i18n skeleton; core world rules with engine golden tests.
+2. **M2** Automaton model, validation, headless simulation, history and level checker with automaton golden tests and at least 90 % branch/statement coverage.
+3. **M3** Grid renderer and world editor with original, consistent graphics, visual regression.
+4. **M4** Mealy editor + table, synchronization, undo/redo, debugger UI and responsive navigation.
+5. **M5** Level system with visible test worlds, reference solutions, level editing, local progress and onboarding.
+6. **M6** Storage, exchange formats, backups, PWA/offline and accessibility audit.
+   **M6.5** Content and game feel: learning path as a map, 32 levels from difficulty 0, hints, glossary, child-friendly feedback (ADR-035).
+7. **M7** CI, documentation and final hardening of the web/PWA version.
+8. **M8** Android/emulator – postponed by the project owner on 2026-11-25.
 
-Nach jedem Meilenstein: Checks ausführen, Fortschritt aktualisieren, relevanten ADR ergänzen, sinnvollen Git-Commit erstellen. Keine künstlich rückdatierte oder simulierte Historie.
+After every milestone: run the checks, update the progress, add the relevant ADR, create a meaningful Git commit. No artificially backdated or simulated history.
 
-### Definition of Done
+### Definition of done
 
-`docs/specification/acceptance-criteria.md` und `docs/testing/acceptance-matrix.md` gelten vollständig. Nachweislich erfolgreiche Web- und Android-Emulator-Hauptabläufe. Nicht verifizierte Teile ehrlich benennen, statt sie als fertig auszugeben.
+`docs/specification/acceptance-criteria.md` and `docs/testing/acceptance-matrix.md` apply in full. Demonstrably successful main flows on the web and on the Android emulator. Name unverified parts honestly instead of presenting them as done.
 
-### Abschlussbericht
+### Final report
 
-Gib alle tatsächlich verwendeten Versionsnummern, exakte Start-/Build-/Testbefehle, ausführbare Artefakt-Pfade, Android-Build-/Emulatorergebnisse, E2E-Ergebnisse, Coverage, Lizenzwarnungen, Git-Commit-Übersicht und offene Einschränkungen an.
+Report all version numbers actually used, exact start/build/test commands, paths of runnable artifacts, Android build/emulator results, E2E results, coverage, license warnings, an overview of Git commits and open limitations.
 
-**Starte jetzt mit dem Preflight der bereitgestellten Dateien und der Implementierung; liefere nicht nur einen Plan.**
+**Start now with the preflight of the provided files and the implementation; do not deliver just a plan.**

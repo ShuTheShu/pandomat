@@ -1,77 +1,77 @@
 # Panda Garden
 
-**Status: Web-Version `1.0.0-rc.1` (Release-Kandidat), Meilensteine M1–M7 abgeschlossen.** Stand: 26. November 2026. Android folgt mit M8 (vom Projektinhaber verschoben). Offene Punkte und alle Prüfnachweise: [`docs/development/release-report-web.md`](docs/development/release-report-web.md) und [`docs/development/progress.md`](docs/development/progress.md).
+**Status: web version `1.0.0-rc.1` (release candidate), milestones M1–M7 complete.** As of November 26, 2026. Android follows with M8 (postponed by the project owner). Open items and all verification evidence: [`docs/development/release-report-web.md`](docs/development/release-report-web.md) and [`docs/development/progress.md`](docs/development/progress.md).
 
-Panda Garden ist eine deutschsprachige, offlinefähige Lernumgebung für deterministische Mealy-Automaten, gedacht für Kinder ab 10 Jahren und den Informatikunterricht. Ein Panda bewegt sich durch einen Garten. Zuerst steuern die Kinder ihn selbst, dann schreiben sie Programme aus Zuständen und Regeln, als Übergangstabelle oder Zustandsdiagramm.
+Panda Garden is a German-language, offline-capable learning environment for deterministic Mealy automata, intended for children aged 10 and up and for computer science lessons. A panda moves through a garden. At first the children steer it themselves; then they write programs made of states and rules, as a transition table or a state diagram.
 
-**Was die App kann:**
+**What the app does:**
 
-- **Lernpfad:** 32 Level in 7 Kapiteln, als Gartenweg mit Knobel-Abzweigungen, mit Tipps, Lexikon und animierten Testläufen.
-- **Sandbox:** Welteditor, Tabelle, Graph und Debugger.
-- **Eigene Level:** erstellen, als Datei oder Paket teilen.
-- **Speicherung:** automatisch auf dem Gerät, mit Backup. Kein Konto, keine Cloud, keine Telemetrie.
-- **Offline:** nach dem ersten Laden ohne Internet nutzbar (PWA).
+- **Learning path:** 49 levels in 9 chapters, laid out as a garden path with optional puzzle branches, with hints, a glossary and animated test runs.
+- **Sandbox:** world editor, table, graph and debugger.
+- **Custom levels:** create them and share them as a file or a pack.
+- **Storage:** automatic, on the device, with backup. No account, no cloud, no telemetry.
+- **Offline:** usable without internet after the first load (PWA).
 
-## Ausprobieren
+## Try it out
 
 ```sh
 pnpm install
-pnpm dev        # Entwicklung: http://localhost:5173
-pnpm build      # Produktions-Build nach dist/
-pnpm preview    # Build lokal: http://localhost:4173
+pnpm dev        # development: http://localhost:5173
+pnpm build      # production build to dist/
+pnpm preview    # local build: http://localhost:4173
 ```
 
-Voraussetzungen und alle Befehle: [`docs/development/environment.md`](docs/development/environment.md).
+Prerequisites and all commands: [`docs/development/environment.md`](docs/development/environment.md).
 
-**Bedienung** für Lehrkräfte, Eltern und Kinder: [`docs/user-guide.md`](docs/user-guide.md).
-**Veröffentlichen** auf einem Webserver: [`docs/development/deployment.md`](docs/development/deployment.md).
-**Änderungen** dieser Version: [`docs/release-notes.md`](docs/release-notes.md).
+**Using the app** for teachers, parents and children: [`docs/user-guide.md`](docs/user-guide.md).
+**Publishing** on a web server: [`docs/development/deployment.md`](docs/development/deployment.md).
+**Changes** in this version: [`docs/release-notes.md`](docs/release-notes.md).
 
-## Für Coding-Agenten
+## For coding agents
 
-1. Lies [`AGENTS.md`](AGENTS.md), dann [`BOOTSTRAP_AGENT_PROMPT.md`](BOOTSTRAP_AGENT_PROMPT.md) und [`docs/development/progress.md`](docs/development/progress.md).
-2. Lies die verbindlichen [Produktentscheidungen](docs/specification/accepted-product-decisions.md), [Engine-Semantik](docs/specification/game-semantics.md) und [Definition of Done](docs/specification/acceptance-criteria.md).
-3. Verstehe die visuelle [Referenzhierarchie](docs/design/README.md), bevor du Assets änderst.
-4. Neue Abhängigkeiten nur mit Lizenzprüfung ([Lizenzvorgaben](docs/legal/license-policy.md), `pnpm licenses:check`).
-5. Arbeite nach den [Meilensteinen](docs/development/roadmap.md); vor jedem Commit `pnpm check`, vor einer Abgabe zusätzlich `pnpm build` und `pnpm test:e2e`.
+1. Read [`AGENTS.md`](AGENTS.md), then [`BOOTSTRAP_AGENT_PROMPT.md`](BOOTSTRAP_AGENT_PROMPT.md) and [`docs/development/progress.md`](docs/development/progress.md).
+2. Read the binding [product decisions](docs/specification/accepted-product-decisions.md), [engine semantics](docs/specification/game-semantics.md) and [definition of done](docs/specification/acceptance-criteria.md).
+3. Understand the visual [reference hierarchy](docs/design/README.md) before you change assets.
+4. New dependencies only after a license check ([license policy](docs/legal/license-policy.md), `pnpm licenses:check`).
+5. Work along the [milestones](docs/development/roadmap.md); run `pnpm check` before every commit, and additionally `pnpm build` and `pnpm test:e2e` before a hand-off.
 
-## Was bereits feststeht
+## What is already settled
 
-- Zielgruppe: Informatikunterricht ab Klasse 7; Kinder ab 10 Jahren sollen den Lernpfad allein schaffen (Projektinhaber, 26.11.2026). Sandbox **und** Aufgabenmodus.
-- Fünf Sensoren pro Zustand **wählbar** (0–5), fünf Aktionen; ausschließlich deterministische Mealy-Automaten in v1.
-- Spielfeld: Rechteck ab 3 × 3, **toroidale Ränder** auch bei Sensoren und Bonsai-Schieben.
-- Objekte: Panda, Kirschblüte, Felsen, **Bonsai im Kübel**; Blüten unter Panda und Bonsai erlaubt. Blüten haben visuell stets dieselbe Größe.
-- `placeBlossom` erzeugt ohne Inventar eine Blüte; `pickBlossom` entfernt sie. Kein begrenzter Vorrat.
-- Frei nutzbarer Leveleditor als eigener Modus; alle Testwelten sichtbar, einzeln debugbar und mit gemeinsamem Automaten.
-- Referenz-Mealy-Automat für **jedes mitgelieferte** Level Pflicht; CI muss Referenztests ausführen.
-- Lokaler Fortschritt (IndexedDB, levelId + Revision), Backup/Import ohne stilles Überschreiben.
-- Web/PWA und Android (Capacitor) aus einer Codebasis; zuerst Android-Emulator, keine Store-Publikation in v1.
-- Deutsch zuerst, Übersetzbarkeit strukturell vorbereiten. Keine Konten, Cloud, Telemetrie.
-- Ausschließlich eigene Spielgrafiken; keine KaraWeb-Dateien; **Projektlizenz noch nicht entschieden**.
+- Target audience: computer science lessons from grade 7; children aged 10 and up should be able to complete the learning path on their own (project owner, 2026-11-26). Sandbox **and** task mode.
+- Six sensors (`rockFront`, `rockLeft`, `rockRight`, `bonsaiFront`, `onBlossom`, and `blossomKind`, shown as „Blüte?“ (Blossom?)), of which each state **selects** up to five; five actions; only deterministic Mealy automata in v1.
+- Board: rectangle from 3 × 3, **toroidal edges**, also for sensors and pushing a bonsai.
+- Objects: panda, cherry blossom, rock, **bonsai in a pot**; blossoms under the panda and under a bonsai are allowed. Blossoms always have the same visual size.
+- `placeBlossom` creates a blossom without an inventory; `pickBlossom` removes it. No limited supply.
+- Freely usable level editor as a separate mode; all test worlds visible, individually debuggable and run with one shared automaton.
+- A reference Mealy automaton is mandatory for **every bundled** level; CI must run the reference tests.
+- Local progress (IndexedDB, levelId + revision), backup/import without silent overwriting.
+- Web/PWA and Android (Capacitor) from one code base; Android emulator first, no store publication in v1.
+- German first, translatability prepared structurally. No accounts, cloud or telemetry.
+- Only our own game graphics; no KaraWeb files; **project license not yet decided**.
 
-## Wegweiser
+## Signposts
 
-| Thema | Datei |
+| Topic | File |
 |---|---|
-| Gesamtspezifikation | [`docs/specification/requirements.md`](docs/specification/requirements.md) |
-| Formale Engine-Semantik | [`docs/specification/game-semantics.md`](docs/specification/game-semantics.md) |
-| Fehlercodes und Laufstatus | [`docs/specification/diagnostics-and-run-status.md`](docs/specification/diagnostics-and-run-status.md) |
-| Coding Guidelines und Glossar | [`docs/development/coding-guidelines.md`](docs/development/coding-guidelines.md), [`docs/development/glossary.md`](docs/development/glossary.md) |
-| Sicherheit und Wiederherstellung | [`docs/security-and-recovery.md`](docs/security-and-recovery.md) |
-| Level-, Testwelt-, Fortschrittsmodell | [`docs/specification/level-and-project-model.md`](docs/specification/level-and-project-model.md) |
-| Responsive UI / Editoren | [`docs/specification/ui-and-interactions.md`](docs/specification/ui-and-interactions.md) |
-| ADRs (001–036) | [`docs/decisions/`](docs/decisions/) |
-| Golden Tests und Abnahmematrix | [`fixtures/`](fixtures/) / [`docs/testing/`](docs/testing/) |
-| Grafische Referenzen und Provenienz | [`docs/design/`](docs/design/) |
-| Abhängigkeiten und Lizenzen | [`docs/development/dependencies.md`](docs/development/dependencies.md), [`docs/legal/`](docs/legal/) |
-| Technischer Start- und Installationsplan | [`bootstrap/`](bootstrap/) |
+| Overall specification | [`docs/specification/requirements.md`](docs/specification/requirements.md) |
+| Formal engine semantics | [`docs/specification/game-semantics.md`](docs/specification/game-semantics.md) |
+| Error codes and run status | [`docs/specification/diagnostics-and-run-status.md`](docs/specification/diagnostics-and-run-status.md) |
+| Coding guidelines and glossary | [`docs/development/coding-guidelines.md`](docs/development/coding-guidelines.md), [`docs/development/glossary.md`](docs/development/glossary.md) |
+| Security and recovery | [`docs/security-and-recovery.md`](docs/security-and-recovery.md) |
+| Level, test world and progress model | [`docs/specification/level-and-project-model.md`](docs/specification/level-and-project-model.md) |
+| Responsive UI / editors | [`docs/specification/ui-and-interactions.md`](docs/specification/ui-and-interactions.md) |
+| ADR index | [`docs/decisions/`](docs/decisions/) |
+| Golden tests and acceptance matrix | [`fixtures/`](fixtures/) / [`docs/testing/`](docs/testing/) |
+| Visual references and provenance | [`docs/design/`](docs/design/) |
+| Dependencies and licenses | [`docs/development/dependencies.md`](docs/development/dependencies.md), [`docs/legal/`](docs/legal/) |
+| Technical bootstrap and installation plan | [`bootstrap/`](bootstrap/) |
 | CI | [`.github/workflows/`](.github/workflows/) |
-| Abschlussbericht Web | [`docs/development/release-report-web.md`](docs/development/release-report-web.md) |
+| Final web report | [`docs/development/release-report-web.md`](docs/development/release-report-web.md) |
 
-## Rechtliche Hinweise
+## Legal notes
 
-Eine Lizenz für **den eigenen Projektinhalt** ist noch offen. Es gibt absichtlich keine Root-`LICENSE`. Eine freie Wiederverwendung des Inhalts folgt daraus **nicht**. Für die später installierten Bibliotheken gelten deren eigene Lizenzen; siehe [`docs/legal/`](docs/legal/). Die Referenzbilder hat der Projektinhaber selbst erzeugt und zur Nutzung freigegeben; die Spielgrafiken sind eigene, im Repository erzeugte Vektorgrafiken (Provenienz in [`docs/legal/asset-licenses.md`](docs/legal/asset-licenses.md)).
+A license for **the project's own content** is still open. There is deliberately no root `LICENSE`. This does **not** grant any free reuse of the content. The libraries installed later are covered by their own licenses; see [`docs/legal/`](docs/legal/). The project owner created the reference images and released them for use; the game graphics are original vector graphics generated in this repository (provenance in [`docs/legal/asset-licenses.md`](docs/legal/asset-licenses.md)).
 
-## Qualitätshierarchie
+## Quality hierarchy
 
-Verbindliche Produktentscheidungen → formale Spielregeln, Diagnosekatalog und Abnahmekriterien → ADRs → Produktspezifikation (`requirements.md`) und weitere Spezifikationen → UI-Spezifikation → Coding Guidelines → Referenzbilder → historische Ideen. Bei Widersprüchen ist die höherstehende Ebene maßgeblich. Insbesondere **kein Blockly** in v1 und **keine zufälligen Zusatzmechaniken** aus Illustrationen übernehmen.
+Binding product decisions → formal game rules, diagnostics catalog and acceptance criteria → ADRs → product specification (`requirements.md`) and further specifications → UI specification → coding guidelines → reference images → historical ideas. In case of conflict, the higher level prevails. In particular, **no Blockly** in v1, and **no random extra mechanics** taken from illustrations.
