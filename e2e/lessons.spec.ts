@@ -29,7 +29,8 @@ test('a new level shows its introduction first, the puzzle afterwards', async ({
   await page.goto('/#/learn')
   await station(page, 'Blüte ablegen').click()
   await expect(page.getByRole('heading', { level: 1, name: 'Dein erstes Programm' })).toBeVisible()
-  await expect(page.getByText('Danach kommt das Level „Blüte ablegen“.')).toBeVisible()
+  // No line about the next level: it did not help (owner feedback, ADR-047).
+  await expect(page.getByText(/Danach kommt das Level/)).toHaveCount(0)
   // The terms of the level are explained in the sections.
   await expect(page.getByText('Ein Programm aus Zuständen und Regeln.')).toBeVisible()
   await expectAccessible(page, 'introduction L04')
@@ -42,7 +43,7 @@ test('a new level shows its introduction first, the puzzle afterwards', async ({
     .selectOption('turnRight')
   await expect(tryIt).toContainText('Geschafft!')
 
-  await page.getByRole('link', { name: "Los geht's: „Blüte ablegen“" }).click()
+  await page.getByRole('link', { name: 'Ich probiere es gleich selbst' }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Blüte ablegen' })).toBeVisible()
   // The example never reached the learner's program.
   await page.goto('/#/learn/L04-bluete-ablegen/table')
@@ -94,22 +95,73 @@ test('the graph view is introduced: the example switches between table and graph
 
 test('from the introduction to the demo, which says what it does instead of "Hier!"', async ({ page }) => {
   await page.goto('/#/learn/L04-bluete-ablegen/intro')
-  await page.getByRole('button', { name: 'Erst die Vorführung ansehen' }).click()
+  await page.getByRole('button', { name: 'Erst zuschauen: Vorführung' }).click()
   await expect(page.getByRole('heading', { name: 'Vorführung: So geht es' })).toBeVisible()
   const pointer = page.locator('.guide-pointer')
   await expect(pointer).toContainText('Regel … hinzufügen')
   await expect(pointer).not.toContainText('Hier!')
 })
 
-test('"Was muss ich jetzt tun?" also writes the step next to the element, on every screen', async ({
+test('"Ich komme gar nicht weiter" also writes the step next to the element, on every screen', async ({
   page,
 }) => {
   // Owner feedback: in "Blüte ablegen", step 2 of 4 still said only "Hier!" on wide screens.
   await page.goto('/#/learn/L04-bluete-ablegen/table')
-  const help = page.getByRole('button', { name: 'Was muss ich jetzt tun?' })
+  // The first program level opens "Hilfe" by itself the first time (introduction, ADR-043).
+  const help = page.getByRole('button', { name: 'Hilfe', exact: true })
   if (await help.isVisible()) await help.click()
+  const stuck = page.getByRole('button', { name: 'Ich komme gar nicht weiter' })
+  if ((await stuck.getAttribute('aria-pressed')) !== 'true') await stuck.click()
   await page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' }).click()
   const pointer = page.locator('.guide-pointer')
   await expect(pointer).toContainText('Wähle bei „Aktion“ den Eintrag „Blüte ablegen“.')
   await expect(pointer).not.toContainText('Hier!')
+})
+
+test('the introduction ends with three ways into the level and says that help stays at hand', async ({
+  page,
+}) => {
+  await page.goto('/#/learn/L01-vor-dem-felsen/intro')
+  const ways = page.getByRole('contentinfo').or(page.locator('.lesson-actions'))
+  await expect(page.getByRole('heading', { name: 'Wie möchtest du anfangen?' })).toBeVisible()
+  await expect(ways.getByRole('button', { name: 'Erst zuschauen: Vorführung' })).toBeVisible()
+  await expect(ways.getByRole('link', { name: 'Ich probiere es gleich selbst' })).toBeVisible()
+  await expect(page.getByText(/Im Level hilft dir jederzeit der Knopf „Hilfe“/)).toBeVisible()
+  // Step by step: the level opens with "Ich komme gar nicht weiter".
+  await ways.getByRole('button', { name: 'Schritt für Schritt mit Anleitung' }).click()
+  const help = page.getByRole('region', { name: 'Hilfe', exact: true })
+  await expect(help.getByRole('button', { name: 'Ich komme gar nicht weiter' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await expect(help.locator('.guide-text')).toContainText('Setze bei Zustand 1 den Haken bei „Felsen vorne“')
+  // A level without a guide offers only to try it alone.
+  await page.goto('/#/learn/L03-zwei-blueten/intro')
+  await expect(page.getByRole('link', { name: 'Ich probiere es gleich selbst' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Schritt für Schritt mit Anleitung' })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Erst zuschauen: Vorführung' })).toHaveCount(0)
+})
+
+test('"Hilfe" explains why a test failed and what an error means', async ({ page }) => {
+  const narrow = (page.viewportSize()?.width ?? 0) < 1024
+  // A program that turns forever: the step limit ends the test (walking would hit the rock, an error).
+  await page.goto('/#/learn/L06-bluete-vor-felsen/table')
+  await page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' }).click()
+  await page.getByLabel('Aktion von Regel 1 in „Zustand 1“').selectOption('turnLeft')
+  await page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“').selectOption({ label: 'Zustand 1' })
+  if (narrow) await page.goto('/#/learn/L06-bluete-vor-felsen/task')
+  await page.locator('.level-stage').getByLabel('Tempo').selectOption('max')
+  await page.getByRole('button', { name: '„Hauptwelt“ testen' }).click()
+  await expect(page.locator('.result-banner')).toBeVisible({ timeout: 20_000 })
+  // Next to the closed help, the question about the failed test is offered at once.
+  await page.getByRole('button', { name: 'Warum klappt es nicht?' }).click()
+  const help = page.getByRole('region', { name: 'Hilfe', exact: true })
+  await expect(help).toContainText('Schrittlimit')
+  await expect(help.locator('.help-question').first()).toHaveText('Warum klappt es nicht?')
+  // Two rules for the same case: the program has an error, and the help explains it.
+  if (narrow) await page.goto('/#/learn/L06-bluete-vor-felsen/table')
+  await page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' }).click()
+  await help.getByRole('button', { name: 'Erkläre den Fehler' }).click()
+  await expect(help).toContainText('Dein Programm hat einen Fehler.')
+  await expect(help.getByRole('button', { name: 'Warum klappt es nicht?' })).toHaveCount(0)
 })

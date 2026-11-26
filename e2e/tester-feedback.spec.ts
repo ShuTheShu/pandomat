@@ -38,19 +38,14 @@ test('the table: "Zustand hinzufügen" below the states, "+ Neuer Zustand" as ta
   await expect(page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“')).toHaveValue('s2')
 })
 
-test('"Was muss ich jetzt tun?" is large in the first two program levels and small later', async ({
-  page,
-}) => {
+test('"Hilfe" is large in the first program levels and small later', async ({ page }) => {
+  const explained = /Weißt du nicht weiter\? Hier bekommst du die Aufgabe in anderen Worten/
   await page.goto('/#/learn/L05-bonsai-schieben/task')
-  await expect(
-    page.getByText('Weißt du nicht weiter? Dann zeige ich dir den nächsten Schritt.'),
-  ).toBeVisible()
+  await expect(page.getByText(explained)).toBeVisible()
   await page.goto('/#/learn/L15-drei-schritte/task')
-  await expect(page.getByRole('button', { name: 'Was muss ich jetzt tun?' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Hilfe', exact: true })).toBeVisible()
   await expect(page.locator('.guide-request.is-compact')).toHaveCount(1)
-  await expect(page.getByText('Weißt du nicht weiter? Dann zeige ich dir den nächsten Schritt.')).toHaveCount(
-    0,
-  )
+  await expect(page.getByText(explained)).toHaveCount(0)
 })
 
 test('"Super, geschafft!" leads to the next level', async ({ page }) => {
@@ -77,7 +72,7 @@ test('"Super, geschafft!" leads to the next level', async ({ page }) => {
 test('the demo builds and tests the program by itself; the own program stays empty', async ({ page }) => {
   test.setTimeout(90_000)
   await page.goto(`/#/learn/${L04}/task`)
-  const guide = page.getByRole('region', { name: /Was muss ich jetzt tun\?|Vorführung: So geht es/ })
+  const guide = page.getByRole('region', { name: /^(Hilfe|Vorführung: So geht es)$/ })
   await guide.getByRole('button', { name: 'Vorführung ansehen' }).click()
   await expect(page.getByRole('heading', { name: 'Vorführung: So geht es' })).toBeVisible()
   await expect(page.getByText('Fertig! So baut man das Programm. Jetzt bist du dran.')).toBeVisible({

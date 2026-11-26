@@ -104,7 +104,7 @@ test('"Eigenes Wort testen" lays a long word into the bed', async ({ page }) => 
   await expect(page.locator('.word-bar .word-symbol')).toHaveCount(26)
 })
 
-test('a tutorial leads click by click; the next level offers "Was muss ich jetzt tun?"', async ({ page }) => {
+test('a tutorial leads click by click; the next level offers the next step in "Hilfe"', async ({ page }) => {
   const id = 'L47-anleitung-zwei-schritte'
   await openLevel(page, id)
   const guide = page.getByRole('region', { name: 'Anleitung: Schritt für Schritt' })
@@ -139,7 +139,8 @@ test('a tutorial leads click by click; the next level offers "Was muss ich jetzt
   await expectAccessible(page, 'tutorial')
 
   await openLevel(page, 'L15-drei-schritte')
-  await page.getByRole('button', { name: 'Was muss ich jetzt tun?' }).click()
+  await page.getByRole('button', { name: 'Hilfe', exact: true }).click()
+  await page.getByRole('button', { name: 'Ich komme gar nicht weiter' }).click()
   await expect(page.locator('.guide-text')).toContainText('Für drei Schritte brauchst du drei Zustände.')
 })
 

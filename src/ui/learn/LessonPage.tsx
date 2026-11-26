@@ -4,7 +4,7 @@
 import { useEffect, useState } from 'react'
 import { lessonTaskDone, type LessonExample, type LessonSection, type LessonView } from '../../core/lesson'
 import { t, type MessageKey } from '../../i18n'
-import { demo, navigationStore, useLevelLibrary, useProgramEditor } from '../../state/hooks'
+import { demo, levelSession, navigationStore, useLevelLibrary, useProgramEditor } from '../../state/hooks'
 import { LEARN_PATH, pathEntry } from '../../state/learn-path'
 import { createLessonExample, lessonFor, markLessonSeen } from '../../state/lessons'
 import { findLevel } from '../../state/level-library'
@@ -160,10 +160,19 @@ export function LessonPage({ levelId }: { readonly levelId: string }) {
   }
   const entry = pathEntry(levelId)
   const chapter = LEARN_PATH.find((c) => c.id === entry?.chapterId)
-  const startDemo = () => {
-    demo().getState().start(levelId)
+  const toLevel = () => {
     navigationStore().getState().navigate({ area: 'level', levelId, view: 'task' })
   }
+  const startDemo = () => {
+    demo().getState().start(levelId)
+    toLevel()
+  }
+  // "Schritt für Schritt": the level opens with "Ich komme gar nicht weiter" (ADR-047).
+  const startGuided = () => {
+    levelSession(levelId).session.getState().askHelp('stuck')
+    toLevel()
+  }
+  const tutorial = level.guide?.mode === 'tutorial'
   return (
     <main className="lesson-page" id="main">
       <p className="muted lesson-back">
@@ -178,8 +187,7 @@ export function LessonPage({ levelId }: { readonly levelId: string }) {
             {chapter !== undefined && ` · ${chapter.title}`}
           </p>
           <h1>{lesson.title ?? t('lesson.defaultTitle')}</h1>
-          <p className="lesson-for">{t('lesson.forLevel', { level: level.metadata.title })}</p>
-          <p className="lesson-lead">{lesson.lead ?? t('lesson.defaultLead')}</p>
+          {lesson.lead !== undefined && <p className="lesson-lead">{lesson.lead}</p>}
         </div>
         <img src={SPRITE_URLS['panda-south-happy']} alt="" width="96" height="96" />
       </header>
@@ -202,20 +210,40 @@ export function LessonPage({ levelId }: { readonly levelId: string }) {
       {lesson.sections.map((section, i) => (
         <Section key={section.heading} section={section} index={i} levelId={levelId} />
       ))}
-      <footer className="lesson-actions">
-        <p>{t('lesson.ready')}</p>
+      {/* Three ways into the level (owner feedback, ADR-047): watch, step by step, alone. */}
+      <footer className="lesson-actions" aria-labelledby="lesson-ready">
+        <h2 id="lesson-ready">{t('lesson.ready')}</h2>
         <div className="lesson-action-buttons">
-          <a className="button primary lesson-start" href={levelRoute}>
-            <Icon name="arrowRight" />
-            <span>{t('lesson.start', { level: level.metadata.title })}</span>
-          </a>
           {level.guide !== undefined && (
-            <button type="button" className="button" onClick={startDemo}>
+            <button type="button" className="button lesson-choice" onClick={startDemo}>
               <Icon name="play" />
-              <span>{t('lesson.watchDemo')}</span>
+              <span>{t('lesson.exit.demo')}</span>
             </button>
           )}
+          {tutorial ? (
+            <a className="button primary lesson-choice" href={levelRoute}>
+              <Icon name="arrowRight" />
+              <span>{t('lesson.exit.tutorial')}</span>
+            </a>
+          ) : (
+            <>
+              {level.guide !== undefined && (
+                <button type="button" className="button lesson-choice" onClick={startGuided}>
+                  <Icon name="stepForward" />
+                  <span>{t('lesson.exit.guide')}</span>
+                </button>
+              )}
+              <a className="button primary lesson-choice" href={levelRoute}>
+                <Icon name="arrowRight" />
+                <span>{t('lesson.exit.self')}</span>
+              </a>
+            </>
+          )}
         </div>
+        <p className="lesson-help-note">
+          <Icon name="help" />
+          <span>{t('lesson.helpNote')}</span>
+        </p>
       </footer>
     </main>
   )

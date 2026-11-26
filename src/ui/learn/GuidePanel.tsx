@@ -1,8 +1,7 @@
 // Step-by-step guide (PD-013, ADR-041, ADR-043). "Anleitung" levels show the current step all the
-// time; the first levels after them show it on "Was muss ich jetzt tun?". A ring and the step itself
+// time; other levels with a guide show it in "Hilfe" under "Ich komme gar nicht weiter" (ADR-047). A ring and the step itself
 // lie over the element to use; they are drawn above the page and never change the controls.
-// While testing, the guide follows the run (watch, resume, debug step by step, test all worlds). In
-// the first program level it opens by itself once and explains how it works (the introduction).
+// While testing, the guide follows the run (watch, resume, debug step by step, test all worlds).
 import { useEffect, useState } from 'react'
 import {
   currentGuideStep,
@@ -21,7 +20,6 @@ import { demoTick } from '../../state/guide-demo'
 import {
   demo as demoStore,
   navigationStore,
-  onboarding,
   useDemo,
   useLevelSession,
   useProgramEditor,
@@ -48,10 +46,8 @@ interface Props {
   readonly view: 'task' | 'table' | 'graph' | 'debugger'
   /** Wide screens show table and task side by side. */
   readonly wide: boolean
-  /** The introduction (PD-009, ADR-043): open at once and explain how the help works. */
-  readonly introduce?: boolean
-  /** The first program levels show the closed help large and explained; later levels small (ADR-045). */
-  readonly prominent?: boolean
+  /** Inside "Hilfe" (ADR-047): the steps only, the help has the heading and the close button. */
+  readonly embedded?: boolean
   /** New concepts with a guide: offer "Vorführung ansehen" while the program is still empty (ADR-045). */
   readonly offerDemo?: boolean
   /** This panel shows the demo: its session is the demo's, the steps happen by themselves. */
@@ -118,7 +114,7 @@ const ANCHORED_WIDTH = 360
  * (owner feedback, ADR-046): on phones across the screen, on wide screens beside the element. Follows
  * scrolling and layout changes.
  */
-function GuideHighlight({
+export function GuideHighlight({
   targetKey,
   label,
   anchored = false,
@@ -177,12 +173,12 @@ function needsTable(step: GuideStep): boolean {
 }
 
 export function GuidePanel(props: Props) {
-  const { level, guide, session, program, simulation, view, wide, introduce } = props
+  const { level, guide, session, program, simulation, view, wide } = props
   const demo = props.demo === true
+  const embedded = props.embedded === true
   const demoPlaying = useDemo((s) => s.playing)
   const automaton = useProgramEditor(program, currentAutomaton)
   const confirmed = useLevelSession(session, (s) => s.guideConfirmed)
-  const open = useLevelSession(session, (s) => s.guideOpen)
   const selected = useLevelSession(session, (s) => s.selectedTestCaseId)
   const worldResults = useLevelSession(session, (s) => s.worldResults)
   const ran = useSimulation(
@@ -207,7 +203,6 @@ export function GuidePanel(props: Props) {
   // The demo only watches its own test; it ends when every step is done.
   const hint = demo ? (rawHint === 'watch' ? rawHint : undefined) : rawHint
   const tutorial = guide.mode === 'tutorial'
-  const shown = demo || tutorial || open || introduce === true
   // The demo plays the guide: read the step, then it happens.
   useEffect(() => {
     if (!demo || !demoPlaying) return
@@ -220,13 +215,6 @@ export function GuidePanel(props: Props) {
       clearInterval(timer)
     }
   }, [demo, demoPlaying, level, guide])
-  // The introduction ends with the level: the help stays open in this visit, but not the next.
-  useEffect(() => {
-    if (introduce === true && levelDone) {
-      session.getState().setGuideOpen(true)
-      onboarding().getState().finish()
-    }
-  }, [introduce, levelDone, session])
   const missingName = (n: number) => t('guide.newState', { n: n + 1 })
   // Rule controls exist only in the table; the single step only in the debugger.
   const elsewhere =
@@ -248,45 +236,6 @@ export function GuidePanel(props: Props) {
     demoStore().getState().start(level.id)
   }
 
-  if (!shown && props.prominent !== true) {
-    // Later levels: a small button that does not draw attention (tester feedback, ADR-045).
-    return (
-      <div className="guide-request is-compact">
-        <button
-          type="button"
-          className="tool-button guide-button"
-          onClick={() => {
-            session.getState().setGuideOpen(true)
-          }}
-        >
-          <Icon name="help" />
-          <span>{t('guide.whatNow')}</span>
-        </button>
-      </div>
-    )
-  }
-
-  if (!shown) {
-    return (
-      <div className="guide-request">
-        <button
-          type="button"
-          className="button guide-button"
-          aria-describedby={`guide-request-${level.id}`}
-          onClick={() => {
-            session.getState().setGuideOpen(true)
-          }}
-        >
-          <Icon name="help" />
-          <span>{t('guide.whatNow')}</span>
-        </button>
-        <span className="muted" id={`guide-request-${level.id}`}>
-          {t('guide.requestHint')}
-        </span>
-      </div>
-    )
-  }
-
   const hintTexts = level.acceptor === undefined ? RUN_HINT_TEXT : RUN_HINT_TEXT_WORDS
   const text =
     hint !== undefined
@@ -304,66 +253,51 @@ export function GuidePanel(props: Props) {
         ? undefined
         : guideTargetKey(step.target)
 
-  return (
-    <section
-      className={`guide-panel${tutorial ? ' is-tutorial' : ''}${demo ? ' is-demo' : ''}`}
-      aria-labelledby="guide-heading"
-    >
+  const body = (
+    <>
       <DemoNavigation demo={demo} where={where} levelId={level.id} />
-      <header className="guide-header">
-        <h2 id="guide-heading">
-          {demo ? t('demo.heading') : tutorial ? t('guide.tutorialHeading') : t('guide.whatNow')}
-        </h2>
-        {demo && !demoDone && (
-          <span className="guide-header-actions">
-            <button
-              type="button"
-              className="tool-button"
-              onClick={() => {
-                demoStore().getState().setPlaying(!demoPlaying)
-              }}
-            >
-              <Icon name={demoPlaying ? 'pause' : 'play'} />
-              <span>{demoPlaying ? t('demo.pause') : t('demo.resume')}</span>
+      {!embedded && (
+        <header className="guide-header">
+          <h2 id="guide-heading">{demo ? t('demo.heading') : t('guide.tutorialHeading')}</h2>
+          {demo && !demoDone && (
+            <span className="guide-header-actions">
+              <button
+                type="button"
+                className="tool-button"
+                onClick={() => {
+                  demoStore().getState().setPlaying(!demoPlaying)
+                }}
+              >
+                <Icon name={demoPlaying ? 'pause' : 'play'} />
+                <span>{demoPlaying ? t('demo.pause') : t('demo.resume')}</span>
+              </button>
+              <button
+                type="button"
+                className="tool-button"
+                onClick={() => {
+                  demoStore().getState().stop()
+                }}
+              >
+                <Icon name="close" />
+                <span>{t('demo.stop')}</span>
+              </button>
+            </span>
+          )}
+          {!demo && !offer && props.offerDemo === true && (
+            <button type="button" className="tool-button" onClick={startDemo}>
+              <Icon name="play" />
+              <span>{t('demo.watchShort')}</span>
             </button>
-            <button
-              type="button"
-              className="tool-button"
-              onClick={() => {
-                demoStore().getState().stop()
-              }}
-            >
-              <Icon name="close" />
-              <span>{t('demo.stop')}</span>
-            </button>
-          </span>
-        )}
-        {!demo && !offer && props.offerDemo === true && (
+          )}
+        </header>
+      )}
+      {embedded && !offer && props.offerDemo === true && (
+        <p className="guide-demo-link">
           <button type="button" className="tool-button" onClick={startDemo}>
             <Icon name="play" />
             <span>{t('demo.watchShort')}</span>
           </button>
-        )}
-        {!demo && !tutorial && (
-          <button
-            type="button"
-            className="mini-button"
-            aria-label={t('guide.close')}
-            title={t('guide.close')}
-            onClick={() => {
-              session.getState().setGuideOpen(false)
-              if (introduce === true) onboarding().getState().finish()
-            }}
-          >
-            <Icon name="close" />
-          </button>
-        )}
-      </header>
-      {introduce === true && !demo && (
-        <div className="guide-intro">
-          <p>{t('guide.intro')}</p>
-          <p>{t('guide.introClose')}</p>
-        </div>
+        </p>
       )}
       {demo && !demoDone && <p className="guide-demo-note">{t('demo.note')}</p>}
       {offer && (
@@ -442,6 +376,15 @@ export function GuidePanel(props: Props) {
           )}
         </>
       )}
+    </>
+  )
+  if (embedded) return <div className="guide-steps">{body}</div>
+  return (
+    <section
+      className={`guide-panel${tutorial ? ' is-tutorial' : ''}${demo ? ' is-demo' : ''}`}
+      aria-labelledby="guide-heading"
+    >
+      {body}
     </section>
   )
 }

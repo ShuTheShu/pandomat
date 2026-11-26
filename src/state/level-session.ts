@@ -16,6 +16,7 @@ import {
   type TestCaseResult,
 } from '../simulation/level-checker'
 import { isTerminal } from '../simulation/run'
+import { stuckHelp, type HelpTopic } from '../core/help'
 import { sensorsAvailableAt } from './learn-path'
 import { findLevel, type LevelLibraryStore } from './level-library'
 import {
@@ -56,9 +57,11 @@ export interface LevelSessionState {
   readonly hintsShown: number
   /** Acceptor levels: the learner's own word ("Eigenes Wort testen"); never counts for completion. */
   readonly customWord: Word | undefined
-  /** Step-by-step guide (PD-013): confirmed info steps and whether "Was muss ich jetzt tun?" is open. */
+  /** Step-by-step guide (PD-013): confirmed info steps. */
   readonly guideConfirmed: readonly number[]
-  readonly guideOpen: boolean
+  /** "Hilfe" (ADR-047): open or closed, and the question chosen in it. */
+  readonly helpOpen: boolean
+  readonly helpTopic: HelpTopic | undefined
 }
 
 /** Id of the learner's own word among the test worlds of an acceptor level. */
@@ -75,7 +78,12 @@ export interface LevelSessionActions {
   /** Acceptor levels: selects the learner's own word for the debugger. */
   tryWord(word: Word): void
   confirmGuideStep(index: number): void
-  setGuideOpen(open: boolean): void
+  /**
+   * Opens "Hilfe", with a question when given. The first "Gib mir einen Tipp" reveals the first hint;
+   * "Ich komme gar nicht weiter" without a guide reveals every hint up to the most concrete one.
+   */
+  askHelp(topic?: HelpTopic): void
+  closeHelp(): void
 }
 
 export type LevelSessionStore = LevelSessionState & LevelSessionActions
@@ -222,12 +230,23 @@ export function createLevelSession(
     hintsShown: 0,
     customWord: undefined,
     guideConfirmed: [],
-    guideOpen: false,
+    helpOpen: false,
+    helpTopic: undefined,
     confirmGuideStep: (index) => {
       if (!get().guideConfirmed.includes(index)) set({ guideConfirmed: [...get().guideConfirmed, index] })
     },
-    setGuideOpen: (open) => {
-      set({ guideOpen: open })
+    askHelp: (topic) => {
+      const hints = level().hints?.length ?? 0
+      const hintsShown =
+        topic === 'hint' && get().hintsShown === 0
+          ? Math.min(1, hints)
+          : topic === 'stuck' && stuckHelp({ guide: level().guide !== undefined, hints }) === 'lastHint'
+            ? hints
+            : get().hintsShown
+      set({ helpOpen: true, helpTopic: topic ?? get().helpTopic, hintsShown })
+    },
+    closeHelp: () => {
+      set({ helpOpen: false })
     },
     selectTestCase: (id) => {
       if (id === get().selectedTestCaseId) return

@@ -33,7 +33,7 @@ test('keyboard only: load a level, write the program, run, debug and see the res
   // Load the level from the path map; a new level shows its introduction first (ADR-046).
   await press(page, page.getByRole('link', { name: /^Level \d+: Vor dem Felsen anhalten/ }))
   await expect(page.getByRole('heading', { level: 1, name: 'Ein Programm für viele Welten' })).toBeVisible()
-  await press(page, page.getByRole('link', { name: "Los geht's: „Vor dem Felsen anhalten“" }))
+  await press(page, page.getByRole('link', { name: 'Ich probiere es gleich selbst' }))
   await expect(page.getByRole('heading', { level: 1, name: 'Vor dem Felsen anhalten' })).toBeVisible()
 
   // Program: sensor "Felsen vorne", rule 1 -> Stopp, rule 2 -> Vorwärts.

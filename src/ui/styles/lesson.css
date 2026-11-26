@@ -50,11 +50,6 @@
   text-transform: uppercase;
 }
 
-.lesson-for {
-  margin: var(--space-1) 0 0;
-  color: var(--color-ink-muted);
-}
-
 .lesson-lead {
   margin: var(--space-3) 0 0;
   font-size: 1.15rem;
@@ -204,8 +199,24 @@
   gap: var(--space-2);
 }
 
-.lesson-start {
-  font-size: 1.1rem;
+.lesson-actions h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.lesson-choice {
+  font-size: 1.05rem;
+}
+
+.lesson-help-note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  color: var(--color-ink-muted);
+}
+
+.lesson-help-note .icon {
+  flex: none;
 }
 
 @media (max-width: 640px) {

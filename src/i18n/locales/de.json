@@ -591,7 +591,6 @@
     "unknownLevel": "Dieses Level gibt es nicht (mehr).",
     "backToList": "Zur Levelübersicht",
     "taskHeading": "Aufgabe",
-    "showHint": "Nächsten Tipp anzeigen ({n} von {total})",
     "worldsHeading": "Testwelten",
     "mainWorld": "Hauptwelt",
     "optionalWorld": "freiwillige Zusatzwelt",
@@ -602,9 +601,6 @@
     "completed": "Dein Programm besteht alle Pflichtwelten. Der Fortschritt ist gespeichert.",
     "useAsReference": "Als Referenzlösung übernehmen",
     "hintLabel": "Tipp {n}:",
-    "showFirstHint_one": "Tipp anzeigen ({count} Tipp verfügbar)",
-    "showFirstHint_other": "Tipp anzeigen ({count} Tipps verfügbar)",
-    "allHintsShown": "Alle Tipps sind aufgedeckt.",
     "testControls": "Testwelt prüfen",
     "testThisWorld": "„{world}“ testen",
     "stepCounter_one": "Schritt {count}",
@@ -991,7 +987,6 @@
   },
   "guide": {
     "newState": "Zustand {n}",
-    "whatNow": "Was muss ich jetzt tun?",
     "close": "Hilfe schließen",
     "tutorialHeading": "Anleitung: Schritt für Schritt",
     "tutorialDone": "Geschafft! Du hast das Programm Schritt für Schritt gebaut. Im nächsten Level baust du ein ähnliches Programm allein.",
@@ -1003,9 +998,6 @@
       "task": "Zur Aufgabe"
     },
     "next": "Weiter",
-    "requestHint": "Weißt du nicht weiter? Dann zeige ich dir den nächsten Schritt.",
-    "intro": "So hilft dir „Was muss ich jetzt tun?“: Hier steht immer der nächste Schritt. Der gelbe Rahmen zeigt dir, wo du klicken musst, und daneben steht noch einmal, was du tun sollst. Hast du den Schritt erledigt, kommt von selbst der nächste – bis zum Testen.",
-    "introClose": "Mit dem X oben rechts schließt du die Hilfe. Der Knopf „Was muss ich jetzt tun?“ holt sie jederzeit zurück, auch in den nächsten Leveln.",
     "run": {
       "watch": "Der Panda läuft gerade. Schau ihm zu, bis er fertig ist. Mit „Pause“ hältst du ihn an.",
       "resume": "Der Test ist angehalten. Klicke auf „Fortsetzen“, dann läuft der Panda weiter. Mit „Einzelschritt“ im Debugger siehst du jeden Schritt einzeln.",
@@ -1077,8 +1069,6 @@
     "eyebrow": "Einführung vor Level {n}",
     "eyebrowOptional": "Einführung vor einem Knobel-Level",
     "defaultTitle": "Neu in diesem Level",
-    "forLevel": "Danach kommt das Level „{level}“.",
-    "defaultLead": "Bevor es losgeht: Das ist neu.",
     "termsHeading": "Neue Begriffe",
     "example": "Beispiel zum Ausprobieren",
     "exampleLabel": "Beispielprogramm: {heading}",
@@ -1086,9 +1076,44 @@
     "resetExample": "Beispiel zurücksetzen",
     "task": "Probier es aus:",
     "taskDone": "Geschafft!",
-    "ready": "Alles klar? Dann probier es jetzt selbst.",
-    "start": "Los geht's: „{level}“",
-    "watchDemo": "Erst die Vorführung ansehen",
-    "again": "Einführung noch einmal ansehen"
+    "ready": "Wie möchtest du anfangen?",
+    "again": "Einführung noch einmal ansehen",
+    "exit": {
+      "demo": "Erst zuschauen: Vorführung",
+      "guide": "Schritt für Schritt mit Anleitung",
+      "self": "Ich probiere es gleich selbst",
+      "tutorial": "Los geht's mit der Anleitung"
+    },
+    "helpNote": "Kommst du nicht weiter? Im Level hilft dir jederzeit der Knopf „Hilfe“: mit der Aufgabe in anderen Worten, mit Tipps oder mit dem nächsten Schritt."
+  },
+  "levelHelp": {
+    "button": "Hilfe",
+    "requestHint": "Weißt du nicht weiter? Hier bekommst du die Aufgabe in anderen Worten, einen Tipp oder den nächsten Schritt.",
+    "heading": "Hilfe",
+    "question": "Wobei brauchst du Hilfe?",
+    "choose": "Wähle eine Frage. Die Antwort erscheint hier.",
+    "intro": "So hilft dir „Hilfe“: Wähle, wobei du Hilfe brauchst. „Ich komme gar nicht weiter“ zeigt dir immer den nächsten Schritt. Der gelbe Rahmen zeigt, wo du klicken musst, und daneben steht, was du tun sollst.",
+    "introClose": "Mit dem X oben rechts schließt du die Hilfe. Der Knopf „Hilfe“ holt sie jederzeit zurück, auch in den nächsten Leveln.",
+    "topic": {
+      "task": "Was muss ich nochmal tun?",
+      "hint": "Gib mir einen Tipp",
+      "stuck": "Ich komme gar nicht weiter",
+      "why": "Warum klappt es nicht?",
+      "error": "Erkläre den Fehler"
+    },
+    "moreHint": "Noch ein Tipp ({n} von {total})",
+    "lastHint": "Das war der letzte Tipp.",
+    "lastHintStuck": "Das war der letzte Tipp. Kommst du trotzdem nicht weiter? Dann wähle „Ich komme gar nicht weiter“.",
+    "mostConcrete": "Der genaueste Tipp:",
+    "why": {
+      "limit": "Der Panda hat nicht von selbst angehalten. Nach {max} Schritten hat das Schrittlimit den Lauf abgebrochen. Gibt es eine Regel, die zu „Stopp“ führt? Und passt ihre Bedingung irgendwann?",
+      "fail": "Der Panda hat angehalten, aber das Ziel ist noch nicht erreicht. Noch nicht erfüllt:",
+      "word": "Dein Automat hat dieses Wort falsch beurteilt.",
+      "direct": "Schau dir die Welt noch einmal genau an und probier es dann noch einmal."
+    },
+    "error": {
+      "program": "Dein Programm hat einen Fehler. Solange er da ist, kann der Panda nicht loslaufen.",
+      "run": "Beim letzten Test ist der Panda auf einen Fehler gestoßen:"
+    }
   }
 }

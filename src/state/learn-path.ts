@@ -11,6 +11,7 @@ export {
   type PathLevel,
 } from '../content/learn-path'
 export { GLOSSARY, glossaryTerm, type GlossaryTerm } from '../content/glossary'
+export { taskRetell } from '../content/task-retell'
 
 import { glossaryTerm } from '../content/glossary'
 import { pathEntries as entries } from '../content/learn-path'

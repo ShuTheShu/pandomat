@@ -24,7 +24,7 @@ describe('Level neu beginnen', () => {
       const { program, session } = workspace.levelSession(id)
       program.getState().addTransition('s1', 'STOP')
       session.getState().revealHint()
-      session.getState().setGuideOpen(true)
+      session.getState().askHelp('stuck')
       session.getState().confirmGuideStep(0)
       progress.getState().markCompleted(id, 1)
     }
@@ -34,7 +34,12 @@ describe('Level neu beginnen', () => {
 
     const fresh = workspace.levelSession(L04)
     expect(currentAutomaton(fresh.program.getState()).transitions).toEqual([])
-    expect(fresh.session.getState()).toMatchObject({ hintsShown: 0, guideOpen: false, guideConfirmed: [] })
+    expect(fresh.session.getState()).toMatchObject({
+      hintsShown: 0,
+      helpOpen: false,
+      helpTopic: undefined,
+      guideConfirmed: [],
+    })
     expect(levelProjectFor(projects.getState(), L04)).toBeUndefined()
     expect(statusOf(progress.getState(), L04, 1)).toBe('notStarted')
     // The other level is untouched.

@@ -233,3 +233,75 @@
   width: max-content;
   max-width: min(360px, calc(100vw - 16px));
 }
+
+/* "Hilfe" (ADR-047): one help with questions; the answer appears below them. */
+.help-question-label {
+  margin: 0;
+  font-weight: 700;
+}
+
+.help-questions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.help-question {
+  min-height: var(--touch-target);
+  padding: var(--space-1) var(--space-3);
+  border: 2px solid #1f4f9c;
+  border-radius: 999px;
+  background: #fff;
+  color: #1f4f9c;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.help-question[aria-pressed='true'] {
+  background: #1f4f9c;
+  color: #fff;
+}
+
+/* Questions about the current situation (failed test, error) stand out. */
+.help-question.is-situational {
+  border-color: #9c3d58;
+  color: #9c3d58;
+}
+
+.help-question.is-situational[aria-pressed='true'] {
+  background: #9c3d58;
+  color: #fff;
+}
+
+.help-answer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.help-answer p,
+.help-answer ul,
+.help-answer ol {
+  margin: 0;
+}
+
+.help-list {
+  padding-left: 1.25rem;
+}
+
+.guide-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.guide-demo-link {
+  margin: 0;
+}
+
+.help-urgent {
+  border-color: #9c3d58;
+  color: #9c3d58;
+  font-weight: 600;
+}

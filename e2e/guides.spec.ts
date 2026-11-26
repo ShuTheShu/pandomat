@@ -1,11 +1,12 @@
-// "Was muss ich jetzt tun?" while testing and debugging, and "Level neu beginnen" (ADR-043), in
+// "Hilfe" – "Ich komme gar nicht weiter" – while testing and debugging, and "Level neu beginnen"
+// (ADR-043, ADR-047), in
 // every browser/viewport project. The first program level "Blüte ablegen" has two test worlds.
 import { expect, test, type Page } from '@playwright/test'
 import { stayAfterCompletion } from './support'
 
 const L04 = 'L04-bluete-ablegen'
 const narrow = (page: Page) => (page.viewportSize()?.width ?? 0) < 1024
-const guide = (page: Page) => page.getByRole('region', { name: 'Was muss ich jetzt tun?' })
+const guide = (page: Page) => page.getByRole('region', { name: 'Hilfe', exact: true })
 const stage = (page: Page) => page.locator('.level-stage')
 
 /** Phones show one view at a time; wide screens show everything together. */
@@ -74,7 +75,7 @@ test('after a failed test the help leads into the debugger, step by step', async
 test('"Level neu beginnen" resets program, hints, guide and progress of this level', async ({ page }) => {
   await buildSolution(page)
   await view(page, 'task')
-  await page.getByRole('button', { name: /^Tipp anzeigen/ }).click()
+  await guide(page).getByRole('button', { name: 'Gib mir einen Tipp' }).click()
   await expect(page.getByText('Tipp 1:')).toBeVisible()
   await stage(page).getByLabel('Tempo').selectOption('max')
   await stage(page).getByRole('button', { name: '„Hauptwelt“ testen' }).click()
@@ -91,7 +92,8 @@ test('"Level neu beginnen" resets program, hints, guide and progress of this lev
   await page.goto(`/#/learn/${L04}/table`)
   await expect(page.getByLabel('Aktion von Regel 1 in „Zustand 1“')).toHaveCount(0)
   // The introduction ended with the completed level; the help starts again at its first step.
-  await page.getByRole('button', { name: 'Was muss ich jetzt tun?' }).click()
+  await page.getByRole('button', { name: 'Hilfe', exact: true }).click()
+  await guide(page).getByRole('button', { name: 'Ich komme gar nicht weiter' }).click()
   await expect(guide(page)).toContainText('Klicke unter Zustand 1 auf „Regel … hinzufügen“')
   // Saved at once: a reload shows the level as not started.
   await page.reload()

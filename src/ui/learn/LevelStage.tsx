@@ -113,7 +113,7 @@ function WorldTabs({
 }
 
 /** Result of an example word: expected and actual verdict, always as text (concept §4.1). */
-function verdictDetail(result: TestCaseResult): string | undefined {
+export function verdictDetail(result: TestCaseResult): string | undefined {
   if (result.expectedVerdict === undefined) return undefined
   const expected =
     result.expectedVerdict === 'accept' ? t('acceptor.result.belongs') : t('acceptor.result.notBelongs')

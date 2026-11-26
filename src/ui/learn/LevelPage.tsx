@@ -30,7 +30,7 @@ import { DebuggerPanel } from '../simulation/DebuggerPanel'
 import { SimulationWorldPane } from '../simulation/SimulationWorldPane'
 import { useMediaQuery } from '../useMediaQuery'
 import { useScrollTopOnViewChange } from '../useScrollTopOnViewChange'
-import { GuidePanel } from './GuidePanel'
+import { HelpPanel } from './HelpPanel'
 import { LevelCompleteDialog } from './LevelCompleteDialog'
 import { LevelReset } from './LevelReset'
 import { LevelStage } from './LevelStage'
@@ -90,13 +90,15 @@ export function LevelPage({ levelId, view }: { readonly levelId: string; readonl
   // The guided introduction belongs to the first program level; direct control comes before it.
   const firstProgramLevel = useLevelLibrary((s) => s.builtIn.find((l) => levelMode(l) === 'program')?.id)
   const builtInLevels = useLevelLibrary((s) => s.builtIn)
-  // "Was muss ich jetzt tun?" is large and explained only in the first two program levels of the
-  // path; later it is a small button (tester feedback, ADR-045).
-  const earlyProgramLevels = pathEntries()
+  // "Hilfe" is large and explained only in the first two levels of the path and the first two
+  // program levels; later it is a small button (tester feedback, ADR-045, ADR-047).
+  const pathLevels = pathEntries()
     .map((e) => builtInLevels.find((l) => l.id === e.levelId))
-    .filter((l) => l !== undefined && levelMode(l) === 'program')
-    .slice(0, 2)
-    .map((l) => l?.id)
+    .filter((l) => l !== undefined)
+  const earlyProgramLevels = [
+    ...pathLevels.slice(0, 2),
+    ...pathLevels.filter((l) => levelMode(l) === 'program').slice(0, 2),
+  ].map((l) => l.id)
   const onboardingActive = useOnboarding((s) => s.active)
   const progress = useProgress((s) => s)
   const wide = useMediaQuery('(min-width: 1024px)')
@@ -218,29 +220,29 @@ function LevelWorkspace({
     </header>
   )
   const tutorial = level.guide?.mode === 'tutorial'
-  // Step-by-step guide (PD-013): on wide screens above the program, on phones above every view.
-  const stepGuide =
-    level.guide === undefined ? null : (
-      <GuidePanel
-        key={`${levelId}${demoSession === undefined ? '' : '-demo'}`}
-        level={level}
-        guide={level.guide}
-        session={session}
-        program={program}
-        simulation={simulation}
-        view={view}
-        wide={wide}
-        introduce={showOnboarding}
-        prominent={guideProminent}
-        offerDemo={(pathEntry(levelId)?.concepts?.length ?? 0) > 0}
-        demo={demoSession !== undefined}
-      />
-    )
+  // "Hilfe" (ADR-047) with the step-by-step guide (PD-013): on wide screens above the program, on
+  // phones above every view, in direct-control levels below the task.
+  const stepGuide = (
+    <HelpPanel
+      key={`${levelId}${demoSession === undefined ? '' : '-demo'}`}
+      level={level}
+      session={session}
+      program={program}
+      simulation={simulation}
+      view={view}
+      wide={wide}
+      introduce={showOnboarding}
+      prominent={guideProminent}
+      offerDemo={(pathEntry(levelId)?.concepts?.length ?? 0) > 0}
+      demo={demoSession !== undefined}
+    />
+  )
   // Wide: task above the world. Narrow: the panda's line, then the world, then the task, so the
   // world is visible at once despite the detailed task texts (owner feedback on M5, ADR-035).
   const stage = (
     <>
-      {wide ? <TaskCard level={level} session={session} /> : <PandaSays level={level} />}
+      {wide ? <TaskCard level={level} /> : <PandaSays level={level} />}
+      {direct && wide && stepGuide}
       <LevelStage
         level={level}
         session={session}
@@ -252,7 +254,8 @@ function LevelWorkspace({
           else document.querySelector<HTMLButtonElement>('.debugger.is-dock .step-button')?.focus()
         }}
       />
-      {!wide && <TaskCard level={level} session={session} withStory={false} />}
+      {!wide && <TaskCard level={level} withStory={false} />}
+      {direct && !wide && stepGuide}
       <LevelSummary
         level={level}
         builtIn={builtIn}

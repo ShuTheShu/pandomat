@@ -23,7 +23,9 @@ async function openLevel(page: Page, title: string): Promise<void> {
   await page.goto('/#/learn')
   await station(page, title).click()
   const heading = page.getByRole('heading', { level: 1, name: title })
-  const start = page.getByRole('link', { name: `Los geht's: „${title}“` })
+  const start = page.getByRole('link', {
+    name: /^(Ich probiere es gleich selbst|Los geht's mit der Anleitung)$/,
+  })
   await expect(heading.or(start)).toBeVisible()
   if (await start.isVisible()) await start.click()
   await expect(heading).toBeVisible()
@@ -260,32 +262,36 @@ test('a failing world names the missed goal and opens in the debugger with a fix
   await expect(page.locator('.debugger-info .status')).toHaveText('Normal beendet – Stopp erreicht')
 })
 
-test('hints are a clearly visible button and are revealed one at a time', async ({ page }) => {
+test('"Hilfe" gives tips one at a time, the task in other words and the most concrete tip', async ({
+  page,
+}) => {
   await openLevel(page, 'Durch die Lücke')
-  await levelView(page, 'Aufgabe')
-  const hints = page.locator('.hints')
-  const reveal = hints.getByRole('button', { name: 'Tipp anzeigen (3 Tipps verfügbar)' })
-  await expect(reveal).toBeVisible()
-  await expect(hints.getByRole('listitem')).toHaveCount(0)
-  await reveal.click()
-  await expect(hints.getByRole('listitem')).toHaveCount(1)
-  await expect(hints.getByRole('listitem').first()).toContainText('Tipp 1:')
-  await hints.getByRole('button', { name: 'Nächsten Tipp anzeigen (2 von 3)' }).click()
-  await expect(hints.getByRole('listitem')).toHaveCount(2)
-  await hints.getByRole('button', { name: 'Nächsten Tipp anzeigen (3 von 3)' }).click()
-  await expect(hints.getByRole('listitem')).toHaveCount(3)
-  await expect(hints.getByRole('button')).toHaveCount(0)
-  await expect(hints).toContainText('Alle Tipps sind aufgedeckt.')
+  const help = page.getByRole('region', { name: 'Hilfe', exact: true })
+  await page.getByRole('button', { name: 'Hilfe', exact: true }).click()
+  await help.getByRole('button', { name: 'Gib mir einen Tipp' }).click()
+  const tips = help.locator('.hint-list > li')
+  await expect(tips).toHaveCount(1)
+  await expect(tips.first()).toContainText('Tipp 1:')
+  await help.getByRole('button', { name: 'Noch ein Tipp (2 von 3)' }).click()
+  await expect(tips).toHaveCount(2)
+  await help.getByRole('button', { name: 'Noch ein Tipp (3 von 3)' }).click()
+  await expect(tips).toHaveCount(3)
+  await expect(help).toContainText('Das war der letzte Tipp.')
+  await help.getByRole('button', { name: 'Was muss ich nochmal tun?' }).click()
+  await expect(help).toContainText('Lauf an den Felsen links entlang.')
+  // Without a guide, "Ich komme gar nicht weiter" gives the most concrete tip (owner decision).
+  await help.getByRole('button', { name: 'Ich komme gar nicht weiter' }).click()
+  await expect(help).toContainText('Der genaueste Tipp:')
 })
 
-test('the introduction opens "Was muss ich jetzt tun?" in the first program level (ADR-043)', async ({
+test('the introduction opens "Hilfe" with the next step in the first program level (ADR-043)', async ({
   page,
 }) => {
   await page.goto('/#/learn')
   await page.getByRole('button', { name: 'Einführung starten' }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Blüte ablegen' })).toBeVisible()
-  const guide = page.getByRole('region', { name: 'Was muss ich jetzt tun?' })
-  await expect(guide.getByText(/So hilft dir „Was muss ich jetzt tun\?“/)).toBeVisible()
+  const guide = page.getByRole('region', { name: 'Hilfe', exact: true })
+  await expect(guide.getByText(/So hilft dir „Hilfe“/)).toBeVisible()
   await expect(guide.locator('.guide-text')).toContainText('Klicke unter Zustand 1 auf „Regel … hinzufügen“')
   await levelView(page, 'Aufgabe')
   await expect(page.getByRole('link', { name: 'Einführung noch einmal ansehen' })).toBeVisible()
@@ -296,13 +302,14 @@ test('the introduction opens "Was muss ich jetzt tun?" in the first program leve
   await guide.getByRole('button', { name: 'Hilfe schließen' }).click()
   await expect(guide).toHaveCount(0)
   await page.reload()
-  const request = page.getByRole('button', { name: 'Was muss ich jetzt tun?' })
+  const request = page.getByRole('button', { name: 'Hilfe', exact: true })
   await expect(request).toBeVisible()
   await expect(
-    page.getByText('Weißt du nicht weiter? Dann zeige ich dir den nächsten Schritt.'),
+    page.getByText(/Weißt du nicht weiter\? Hier bekommst du die Aufgabe in anderen Worten/),
   ).toBeVisible()
   await request.click()
   await expect(guide.getByText(/So hilft dir/)).toHaveCount(0)
+  await guide.getByRole('button', { name: 'Ich komme gar nicht weiter' }).click()
   await levelView(page, 'Tabelle')
   await page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' }).click()
   await expect(guide.locator('.guide-text')).toContainText('Wähle bei „Aktion“ den Eintrag „Blüte ablegen“')
