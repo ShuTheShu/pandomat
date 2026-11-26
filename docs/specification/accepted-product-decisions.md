@@ -1,234 +1,339 @@
-# Panda Garden – verbindliche Produktentscheidungen
+# Panda Garden – accepted product decisions
 
-Status: **Verbindlich / Accepted**  
-Gültig für: **Version 1 (MVP)**  
-Priorität: Bei Widersprüchen mit älteren Konzepten oder Mockups gilt dieses Dokument.
+Status: **Binding / Accepted**  
+Applies to: **Version 1 (MVP)**  
+Priority: Where this document contradicts older concepts or mockups, this document applies.
 
-## PD-001 – Toroidale Spielfeldränder
+*Restructured on 2026-11-26: one decision per PD; split-out decisions have numbers from PD-020; each PD names the ADRs that implement it.*
 
-- Die Spielfeldkoordinaten sind ganzzahlig mit Ursprung `(0,0)` oben links. `x` wächst nach rechts, `y` nach unten.
-- Bewegungen und richtungsabhängige Sensorabfragen benutzen die gleiche Wrap-Funktion:
-  `wrap(x, width) = ((x % width) + width) % width` (analog für `y`).
-- Beim Verlassen des rechten Randes erscheint der Panda links; links nach rechts, oben nach unten, unten nach oben.
-- Das gilt auch für Felsen- und Bonsai-Erkennung und das Schieben eines Bonsais über eine Kante hinweg.
-- Die MVP-Welt ist mindestens **3 × 3 Felder** groß, um uneindeutige Selbstüberlappung beim Schieben zu vermeiden. Größere Größen sind zulässig und valide.
-- Ein Bonsai kann nur auf ein unbesetztes, begehbares Zielfeld geschoben werden; eine dort liegende Blüte blockiert ihn nicht. Bonsais können nicht als Kette geschoben werden.
-- Der Welteditor und die Spielansicht müssen das Wrap-Verhalten erklären. Eine optisch sichtbare Umrandung darf **keine** physische Wand suggerieren. Ein optionaler Kanten-Indikator ist erlaubt.
-- Eine Randüberschreitung erzeugt genau **einen** logischen Simulationsschritt. Animation und Pfadvisualisierung dürfen diese Semantik nicht verändern.
-- Die Topologie wird als `"topology": "torus"` in der Weltdatei gespeichert; andere Topologien dürfen im MVP nicht angeboten werden.
+## PD-001 – Toroidal world edges
 
-## PD-002 – Leveleditor für alle
+*Implemented in ADR-005 and ADR-050.*
 
-- Jede Person kann über einen **separaten Modus „Level erstellen“** eigene Level erstellen, bearbeiten, ausprobieren, speichern, duplizieren, importieren und exportieren. Kein Login, keine Lehrkraftrolle, keine Freischaltung nötig.
-- Der Leveleditor umfasst Weltgestaltung, Aufgabenbeschreibung, Erfolgskriterien, mehrere Testwelten und eine spielbare Vorschau.
-- Im normalen Lernmodus liegt der Fokus auf Aufgaben und Programmierung; Leveleditor-Werkzeuge werden dort nicht eingeblendet.
-- Mitgelieferte Level sind schreibgeschützt. „Als eigenes Level kopieren“ erzeugt eine editierbare Kopie mit neuer ID; das Original bleibt unverändert.
-- Testwelten sind in Version 1 vollständig sichtbar, einzeln ausführbar und mit denselben Werkzeugen wie die Hauptwelt debuggbar.
-- Alle Testwelten verwenden denselben Automaten; pro Testlauf wird mit einer unveränderten Kopie von Levelwelt und Automaten gestartet.
-- Im Debugger dürfen Testwelten nicht versehentlich überschrieben werden. Der Leveleditor bearbeitet Definitionsdaten, der Debugger simuliert auf Snapshots.
-- Level- und Projektdateien bleiben getrennt. Die Lösung des Lernenden gehört ins Projekt, nicht ins Level.
-- Eigene und importierte Level müssen durch dieselbe Schema- und Konsistenzvalidierung laufen wie mitgelieferte Level.
+- World coordinates are integers with the origin `(0,0)` at the top left. `x` grows to the right, `y` downward.
+- Movement and direction-dependent sensor queries use the same wrap function:
+  `wrap(x, width) = ((x % width) + width) % width` (likewise for `y`).
+- When the panda leaves the right edge, it appears on the left; left to right, top to bottom, bottom to top.
+- This also applies to rock and bonsai detection and to pushing a bonsai across an edge.
+- The MVP world is at least **3 × 3 cells**, to avoid ambiguous self-overlap when pushing. Larger sizes are allowed and valid.
+- A bonsai can only be pushed onto an unoccupied, walkable target cell; a blossom lying there does not block it. Bonsais cannot be pushed as a chain.
+- The world editor and the game view must explain the wrap behavior. A visible border must **not** suggest a physical wall. An optional edge indicator is allowed.
+- Crossing an edge produces exactly **one** logical simulation step. Animation and path visualization must not change these semantics.
+- The topology is stored as `"topology": "torus"` in the world file; other topologies must not be offered in the MVP.
 
-## PD-003 – Referenzlösungen für mitgelieferte Level
+## PD-002 – Level editor for everyone
 
-- **Jedes** ausgelieferte Level muss einen maschinenlesbaren, zur jeweiligen Levelrevision passenden Referenz-Mealy-Automaten besitzen.
-- Der Referenzautomat muss ohne Änderungen sämtliche verpflichtenden Testwelten des Levels erfolgreich bestehen.
-- Die CI führt diese Referenzautomaten **headless mit derselben Core Engine** aus wie die Anwendung.
-- Erfolg benötigt reguläres Ende im Stop-Zustand **und** sämtliche Erfolgskriterien. Simulationsfehler, Timeouts und Schrittlimitverletzungen gelten als Misserfolg.
-- Jedes Level definiert ein endliches, dokumentiertes Schrittlimit; CI-Läufe dürfen nicht hängen bleiben.
-- Referenzlösungen dürfen in einem getrennten Fixture-Ordner liegen und müssen nicht in der Lernoberfläche angezeigt oder im ausgelieferten Levelpaket enthalten sein.
-- Eine Änderung an Level, Testwelt, Engine oder Erfolgskriterium darf nicht übernommen werden, wenn sie die Referenztests beschädigt.
-- Für **eigene** Level ist eine Referenzlösung optional. Der Editor zeigt dann ausdrücklich „Lösbarkeit nicht bestätigt“ an und darf keinen Nachweis behaupten.
-- Die Existenz einer Referenzlösung beweist, dass mindestens eine Lösung existiert; sie beweist **nicht**, dass jede mögliche Lösung korrekt oder das Level didaktisch gut ist.
+*Implemented in ADR-016.*
 
-## PD-004 – Lokaler Lernfortschritt
+- Anyone can create, edit, try out, save, duplicate, import and export their own levels in a **separate mode „Level erstellen“ (Create level)**. No login, no teacher role, no unlocking required.
+- The level editor covers world design, task description, success criteria, several test worlds and a playable preview.
+- In the normal learn mode the focus is on tasks and programming; level editor tools are not shown there.
+- Bundled levels are read-only. „Als eigenes Level kopieren“ (Copy as own level) creates an editable copy with a new ID; the original stays unchanged.
+- In version 1, test worlds are fully visible, can be run individually and can be debugged with the same tools as the main world.
+- All test worlds use the same automaton; each test run starts with an unchanged copy of the level world and the automaton.
+- In the debugger, test worlds must not be overwritten by accident. The level editor edits definition data; the debugger simulates on snapshots.
+- Level and project files stay separate. The learner's solution belongs in the project, not in the level.
+- Custom and imported levels must pass the same schema and consistency validation as bundled levels.
 
-- Der Fortschritt wird **ausschließlich lokal**, bevorzugt in IndexedDB, gespeichert. Keine Anmeldung, kein Cloud-Dienst, keine Telemetrie.
-- Ein Fortschrittseintrag ist mindestens an `levelId` **und** `levelRevision` gebunden; eigene Kopien haben eigene Level-IDs.
-- Statuswerte: `notStarted`, `inProgress`, `completed`.
-- `completed` wird nur nach einem erfolgreichen Lauf über **alle erforderlichen Testwelten** vergeben. Eine manuelle Markierung als abgeschlossen ist im MVP nicht erforderlich.
-- Erhalte den letzten Arbeitsstand im Projekt getrennt vom Level-Fortschritt. Ein wiederholter Lauf darf einen bereits bestätigten Abschluss derselben Revision nicht zurücksetzen.
-- Bei neuer Levelrevision bleibt der alte Abschluss nachvollziehbar, wird aber nicht stillschweigend auf die neue Revision übertragen. Anzeige etwa: „Neue Version verfügbar – erneut lösen“.
-- Bei Neuinstallation, Löschen von App-Daten oder Gerätewechsel ist lokaler Fortschritt ohne Backup nicht garantiert. Die UI muss diese Grenze klar benennen.
-- Biete einen bewussten Export/Import als Backup für Projekte, eigene Level **und Fortschritt** an. Beim Import keine stillschweigende Überschreibung bestehender Daten; Konflikte anzeigen und auflösen.
-- Fortschrittsdaten sind vom Levelpaket getrennt, damit Lehrkräfte keine Lernergebnisse unbeabsichtigt verteilen.
-- Datenformate werden versioniert, validiert und bei Schemaänderungen migriert; Migrationen haben automatisierte Tests.
+## PD-003 – Reference solutions for bundled levels
 
-## PD-005 – Schrittlimits und Endebedingungen
+*Implemented in ADR-017 and ADR-057.*
 
-*Entschieden am 25.11.2026 im Rahmen der Konsistenzprüfung; vom Projektinhaber delegiert und freigegeben. Gilt ebenso für PD-006 bis PD-010.*
+- **Every** shipped level must have a machine-readable reference Mealy automaton that matches its level revision.
+- The reference automaton must pass all required test worlds of the level without changes.
+- CI runs these reference automata **headless with the same core engine** as the app.
+- Success requires a regular end in the stop state **and** all success criteria. Simulation errors, timeouts and step limit violations count as failure.
+- Every level defines a finite, documented step limit; CI runs must not hang.
+- Reference solutions may live in a separate fixture folder; they need not be shown in the learning UI or included in the shipped level pack.
+- A change to a level, test world, engine or success criterion must not be accepted if it breaks the reference tests.
+- For **custom** levels a reference solution is optional. The editor then explicitly shows „Lösbarkeit nicht bestätigt“ (Solvability not confirmed) and must not claim any proof.
+- A reference solution proves that at least one solution exists; it does **not** prove that every possible solution is correct or that the level is didactically good.
 
-- Das Schrittlimit wird **pro Testwelt** als Pflichtfeld `maxSteps` (1–100 000) gespeichert. Die Formulierung „Schrittlimit pro Level“ in PD-003 und `requirements.md` ist damit erfüllt: Der Leveleditor schlägt für neue Testwelten 500 vor und bietet „Für alle Testwelten übernehmen“ an. Ein separates Level-Feld gibt es nicht.
-- **Ein Schritt = eine ausgeführte Transition**, unabhängig von der Anzahl ihrer Aktionen (auch bei leerer Aktionsliste). Eine Transition in den Stop-Zustand ist ebenfalls ein Schritt; ihre Aktionen werden ausgeführt.
-- Ist nach Schritt `n ≤ maxSteps` der Stop-Zustand erreicht, endet der Lauf mit `haltedNormally`. Ist nach `maxSteps` Schritten Stop nicht erreicht, endet er mit `stepLimitExceeded`, **bevor** Schritt `maxSteps + 1` ausgeführt wird.
-- Ein fehlgeschlagener Schritt erhöht den Schrittzähler nicht; die Diagnose nennt den versuchten Schritt `n + 1`.
-- Sandbox-Läufe ohne Level verwenden ein Standardlimit von 10 000 Schritten, einstellbar von 1 bis 100 000.
-- `haltedNormally` muss in **jeder** Testwelt explizit in `successCriteria.all` stehen (Schema-Pflicht); der Leveleditor zeigt es als nicht entfernbares Kriterium. Weitere Kriterien werden auf der Endwelt nach normalem Halt geprüft; ihre Koordinaten müssen innerhalb der Welt liegen.
-- Jedes Level hat genau eine Testwelt mit `role: main`; sie ist immer `required: true`. Testwelten werden in der Reihenfolge von `testCases` geprüft und angezeigt.
+## PD-004 – Local learning progress
 
-## PD-006 – Programmvalidierung und Ausführbarkeit
+*Implemented in ADR-018, ADR-031 and ADR-055.*
 
-- Diagnosen sind **Fehler** (blockieren Start und Einzelschritt) oder **Warnungen** (Start erlaubt). Der vollständige Katalog steht in [`diagnostics-and-run-status.md`](diagnostics-and-run-status.md). Graph und Tabelle zeigen dieselben Diagnosen an denselben Elementen.
-- Überlappende Transitionen sind **ausschließlich ein Validierungsfehler** (`OVERLAPPING_TRANSITIONS`); ein Programm mit Überlappung ist nicht startbar. `AMBIGUOUS_TRANSITION` bleibt nur als defensiver Laufzeitcode der Engine-API für unvalidierte Eingaben bestehen und darf in der App nicht erreichbar sein (Test).
-- Fehlende Transitionen sind erlaubt; nicht abgedeckte Sensorkombinationen erscheinen als Warnung `INCOMPLETE_COVERAGE`. Tritt eine solche Kombination zur Laufzeit ein, endet der Lauf mit `error` / `NO_MATCHING_TRANSITION`.
-- Jede Transition nennt **jeden** ausgewählten Sensor ihres Quellzustands genau einmal (`true`, `false` oder `any`) und keine anderen Sensoren.
-- Wird einem Zustand ein Sensor hinzugefügt, erhalten alle bestehenden Transitionen dieses Zustands dafür `any` – die Semantik bleibt unverändert. Wird ein Sensor entfernt, entfällt seine Bedingung; dadurch entstehende Überlappungen werden als Fehler angezeigt, nicht automatisch aufgelöst. Beides ist per Undo rückgängig zu machen.
-- Der Stop-Zustand hat die **reservierte ID `STOP`**, steht nicht in `states[]`, hat keine ausgehenden Transitionen und wird über einen i18n-Key als „Stopp“ angezeigt. Ein Automat hat mindestens einen normalen Zustand; der Startzustand ist ein normaler Zustand.
-- Transitionen haben **keine Priorität**. Ihre Reihenfolge in Datei und Tabelle ist reine Darstellung.
-- Wird das Programm während eines Laufs geändert, wird der Lauf angehalten und als **veraltet** markiert. Er kann nicht fortgesetzt werden; seine Historie bleibt bis zum Reset ansehbar. Testergebnisse werden ungültig (siehe `level-and-project-model.md` §3).
+- Progress is stored **only locally**, preferably in IndexedDB. No login, no cloud service, no telemetry.
+- A progress entry is bound at least to `levelId` **and** `levelRevision`; custom copies have their own level IDs.
+- Status values: `notStarted`, `inProgress`, `completed`.
+- `completed` is only given after a successful run over **all required test worlds**. Manually marking a level as completed is not required in the MVP.
+- Keep the latest work in the project, separate from level progress. A repeated run must not reset an already confirmed completion of the same revision.
+- With a new level revision, the old completion stays traceable but is not silently carried over to the new revision. Shown, for example, as „Neue Version verfügbar – erneut lösen“ (New version available – solve again).
+- After reinstalling, clearing app data or changing devices, local progress is not guaranteed without a backup. The UI must state this limit clearly.
+- Offer a deliberate export/import as a backup for projects, custom levels **and progress**. An import never silently overwrites existing data; conflicts are shown and resolved.
+- Progress data is separate from the level pack, so teachers do not distribute learning results by accident.
+- Data formats are versioned, validated and migrated on schema changes; migrations have automated tests.
 
-## PD-007 – Mengen- und Importgrenzen
+## PD-005 – Step limits and end conditions
 
-Die Grenzen gelten für Editor, Import und Engine-API gleichermaßen; Überschreitungen ergeben die Diagnose `LIMIT_EXCEEDED` mit der betroffenen Größe.
+*Decided on 2026-11-25 during the consistency review; delegated to the coding agent and approved by the project owner. This also applies to PD-006 to PD-010.*
 
-| Größe | Grenze v1 |
+- The step limit is stored **per test world** as the required field `maxSteps` (1–100 000). This satisfies the wording "step limit per level" in PD-003 and `requirements.md`: the level editor suggests 500 for new test worlds and offers „Für alle Testwelten übernehmen“ (Apply to all test worlds). There is no separate level field.
+- **One step = one executed transition**, regardless of how many actions it has (also with an empty action list). A transition into the stop state is also a step; its actions are executed.
+- If the stop state is reached after step `n ≤ maxSteps`, the run ends with `haltedNormally`. If stop has not been reached after `maxSteps` steps, it ends with `stepLimitExceeded` **before** step `maxSteps + 1` is executed.
+- A failed step does not increase the step counter; the diagnostic names the attempted step `n + 1`.
+- Sandbox runs without a level use a default limit of 10 000 steps, adjustable from 1 to 100 000.
+- `haltedNormally` must be listed explicitly in `successCriteria.all` of **every** test world (required by the schema); the level editor shows it as a criterion that cannot be removed. Further criteria are checked on the final world after a normal halt; their coordinates must lie inside the world.
+- Every level has exactly one test world with `role: main`; it is always `required: true`. Test worlds are checked and shown in the order of `testCases`.
+
+## PD-006 – Program validation and runnability
+
+- Diagnostics are **errors** (block start and single step) or **warnings** (start allowed). The full catalog is in [`diagnostics-and-run-status.md`](diagnostics-and-run-status.md). Graph and table show the same diagnostics on the same elements.
+- Overlapping transitions are **only a validation error** (`OVERLAPPING_TRANSITIONS`); a program with an overlap cannot be started. `AMBIGUOUS_TRANSITION` remains only as a defensive runtime code of the engine API for unvalidated input and must not be reachable in the app (test).
+- Missing transitions are allowed; uncovered sensor combinations appear as the warning `INCOMPLETE_COVERAGE`. If such a combination occurs at runtime, the run ends with `error` / `NO_MATCHING_TRANSITION`.
+- Every transition names **each** selected sensor of its source state exactly once (`true`, `false` or `any`) and no other sensors.
+- When a sensor is added to a state, all existing transitions of that state get `any` for it – the semantics stay unchanged. When a sensor is removed, its condition is dropped; overlaps that arise are shown as errors, not resolved automatically. Both can be undone.
+- The stop state has the **reserved ID `STOP`**, is not in `states[]`, has no outgoing transitions and is shown as „Stopp“ (Stop) via an i18n key. An automaton has at least one normal state; the start state is a normal state.
+- Transitions have **no priority**. Their order in the file and the table is presentation only.
+- If the program is changed during a run, the run is paused and marked **stale**. It cannot be resumed; its history can be viewed until reset. Test results become invalid (see `level-and-project-model.md` §3).
+
+## PD-007 – Size and import limits
+
+The limits apply equally to the editor, import and the engine API; exceeding them produces the diagnostic `LIMIT_EXCEEDED` with the affected size.
+
+| Size | Limit in v1 |
 |---|---|
-| Weltbreite und -höhe | 3–20 Felder (Leistungs- und Grafiktests decken 20×20 ab; größere Welten erfordern eine neue PD) |
-| Dekorationselemente je Welt | ≤ 400 |
-| Normale Zustände je Automat | 1–50 |
-| Transitionen je Zustand | ≤ 32 |
-| Aktionen je Transition | 0–1 ausführbar (PD-011); Dateiformat bis 20 |
-| Zustandsname | 1–40 Zeichen; doppelte Namen sind eine Warnung |
-| Testwelten je Level | 1–10 (Akzeptor-Level: keine) |
-| Beispielwörter je Akzeptor-Level | 1–63, je Wort 0–40 Zeichen (PD-012) |
-| Level je Paket | 1–100 |
-| Hinweise je Level | 0–10, je ≤ 500 Zeichen |
-| Leveltitel / Beschreibung | 1–80 / ≤ 2000 Zeichen; Tags ≤ 10 zu je ≤ 30 Zeichen |
-| IDs (Level, Testwelt, Zustand, Transition, Projekt, Paket) | `^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$`; `STOP` ist als Zustands-ID reserviert |
+| World width and height | 3–20 cells (performance and graphics tests cover 20×20; larger worlds require a new PD) |
+| Decoration elements per world | ≤ 400 |
+| Normal states per automaton | 1–50 |
+| Transitions per state | ≤ 32 |
+| Actions per transition | 0–1 executable (PD-011); file format up to 20 |
+| State name | 1–40 characters; duplicate names are a warning |
+| Test worlds per level | 1–10 (acceptor levels: none) |
+| Example words per acceptor level | 1–63, each word 0–40 characters (PD-012) |
+| Levels per pack | 1–100 |
+| Hints per level | 0–10, each ≤ 500 characters |
+| Level title / description | 1–80 / ≤ 2000 characters; tags ≤ 10 of ≤ 30 characters each |
+| IDs (level, test world, state, transition, project, pack) | `^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$`; `STOP` is reserved as a state ID |
 | `maxSteps` | 1–100 000 |
-| Importdatei | ≤ 5 MiB (Welt, Level, Projekt, Paket); ≤ 50 MiB (Backup) |
-| JSON-Verschachtelungstiefe | ≤ 32 |
-| Backup-Inhalt | ≤ 1000 Projekte, ≤ 1000 eigene Level, ≤ 10 000 Fortschrittseinträge |
-| Undo-Historie | 100 Einträge je geöffnetem Dokument |
-| Debugger-Historie | vollständig bis `maxSteps`, exakt rückwärts bis Schritt 0 (ADR-028) |
+| Import file | ≤ 5 MiB (world, level, project, pack); ≤ 50 MiB (backup) |
+| JSON nesting depth | ≤ 32 |
+| Backup content | ≤ 1000 projects, ≤ 1000 custom levels, ≤ 10 000 progress entries |
+| Undo history | 100 entries per open document |
+| Debugger history | complete up to `maxSteps`, exactly backward to step 0 (ADR-028) |
 
-Die Dateigröße wird **vor** `JSON.parse` geprüft, Tiefe und Anzahlen vor jeder weiteren Verarbeitung.
+The file size is checked **before** `JSON.parse`, depth and counts before any further processing.
 
-## PD-008 – Eingebaute Level und Lernpfad
+## PD-008 – Built-in levels and learning path
 
-- v1 liefert einen geordneten Lernpfad aus mindestens sechs Leveln. Ausgeliefert werden die Level aus `src/content/levels/builtin-levels.json` (seit M6.5: 32 Level in 7 Kapiteln mit Knobel-Abzweigungen, ADR-035; seit 26.11.2026: 49 Level in 9 Kapiteln mit drei Anleitungs-Leveln, PD-012, PD-013; Reihenfolge und Kapitel in `src/content/learn-path.json`); sie bestehen die echte Core Engine mit ihren Referenzautomaten aus `fixtures/levels/seed-reference-automata.json` (CI-Test `tests/golden/reference-levels.test.ts`).
-- Über den Lernpfad hinweg gilt, jeweils nachgewiesen durch die Referenzautomaten:
-  - mindestens **zwei** Level benötigen einen Referenzautomaten mit **≥ 2 normalen Zuständen**,
-  - jede der fünf Aktionen und jeder der sechs Sensoren kommt in mindestens einem Mealy-Referenzautomaten vor; Akzeptor-Level zählen dafür nicht,
-  - mindestens ein Referenzlauf überquert einen Torus-Rand.
-- Alle eingebauten Level sind sofort zugänglich; die Reihenfolge ist eine Empfehlung, keine Freischaltung.
-- Eingebaute Level-IDs sind sprechende Slugs (`L01-…`); eigene Level erhalten `custom-<UUID v4>`. Ob ein Level eingebaut und damit schreibgeschützt ist, ergibt sich ausschließlich aus seiner Herkunft im App-Bundle, **nie** aus einem Feld der Datei. Ein Import mit der ID eines eingebauten Levels wird als Kopie mit neuer ID angeboten.
+*Implemented in ADR-035, ADR-054 and ADR-074.*
 
-## PD-009 – Einstieg und Hilfen
+- v1 ships an ordered learning path of at least six levels. The shipped levels come from `src/content/levels/builtin-levels.json` (since M6.5: 32 levels in 7 chapters with optional puzzle branches, ADR-035; since 2026-11-26: 49 levels in 9 chapters with three guide levels, PD-012, PD-013; order and chapters in `src/content/learn-path.json`); they pass the real core engine with their reference automata from `fixtures/levels/seed-reference-automata.json` (CI test `tests/golden/reference-levels.test.ts`).
+- Across the learning path, each proven by the reference automata:
+  - at least **two** levels need a reference automaton with **≥ 2 normal states**,
+  - each of the five actions and each of the six sensors occurs in at least one Mealy reference automaton; acceptor levels do not count for this,
+  - at least one reference run crosses a torus edge.
+- All built-in levels are accessible immediately; the order is a recommendation, not an unlock.
+- Built-in level IDs are descriptive slugs (`L01-…`); custom levels get `custom-<UUID v4>`. Whether a level is built in, and therefore read-only, follows only from its origin in the app bundle, **never** from a field in the file. An import with the ID of a built-in level is offered as a copy with a new ID.
 
-- Beim ersten Start bietet die App einen kurzen, jederzeit überspringbaren geführten Einstieg an: (1) **Direktsteuerung** – Aktionsschaltflächen wirken einzeln auf eine Übungskopie der Welt, ohne Programm; (2) erste Regel in der Übergangstabelle; (3) Ausführen und Einzelschritt. Seit M6.5 (Entscheidung des Projektinhabers vom 26.11.2026, ADR-035) übernehmen die Direkt-Level von Kapitel 1 (Schwierigkeit 0) Schritt 1; der geführte Einstieg mit den Schritten 2 und 3 läuft im ersten Programm-Level, und der Sensor folgt mit „Neu in diesem Level“ im ersten Level mit Sensor. Der Einstieg ist über „Hilfe“ erneut startbar; „bereits gesehen“ wird lokal gespeichert.
-- **Seit ADR-043** (Rückmeldung des Projektinhabers vom 26.11.2026: „Ich denke nicht, dass wir beides brauchen“) ist der geführte Einstieg die Hilfe „Was muss ich jetzt tun?“ (PD-013). Im ersten Programm-Level öffnet sie sich von selbst und erklärt kurz, wie sie funktioniert. Eine eigene Einführungskarte gibt es nicht mehr. Der Einstieg endet, wenn man die Hilfe schließt oder das Level schafft.
-- Die Direktsteuerung bleibt in der Sandbox als „Panda direkt steuern“ verfügbar. Sie nutzt dieselbe Core-Funktion wie Transitionen, arbeitet auf dem Simulations-Snapshot und verändert nie die bearbeitete Welt; Reset stellt den Ausgangszustand her.
-- Levelhinweise werden nacheinander aufgedeckt. Das Aufdecken wird nicht bewertet und beeinflusst `completed` nicht.
-- Keine Punkte, Sterne, Zeitmessung oder Ranglisten.
+## PD-009 – Getting started: the first-run tour
 
-## PD-010 – Barrierefreiheit und Plattformziele
+*Decided on 2026-11-25 (see PD-005); changed by the project owner on 2026-11-26. Implemented in ADR-059.*
 
-- **Ziel: WCAG 2.2 Stufe AA** für alle Bedienabläufe. Der Grapheneditor darf für Feinmanipulation Zeigereingaben voraussetzen, weil die Übergangstabelle dieselben Funktionen vollständig per Tastatur und Screenreader bietet. Die Weltansicht erhält eine textuelle Alternative (Objektliste mit Koordinaten und Pandastatus).
-- Mindestgröße für Touch-Ziele: 44 × 44 CSS-Pixel. `prefers-reduced-motion` wird befolgt und ist zusätzlich in den Einstellungen schaltbar.
-- Automatisierte Prüfung mit axe-core in Playwright für jede Hauptansicht: keine Verstöße der Stufen `serious` oder `critical`. Ergänzend eine dokumentierte manuelle Prüfung (nur Tastatur; NVDA oder vergleichbar im Browser; TalkBack-Smoke im Emulator).
-- **Browser:** jeweils aktuelle und vorherige Hauptversion von Chrome, Edge, Firefox und Safari (macOS/iPadOS) zum Releasezeitpunkt; Playwright-Projekte Chromium, Firefox und WebKit.
-- **Android:** `minSdk` entspricht der Vorgabe der gewählten Capacitor-Version und wird nicht abgesenkt. Emulatortests mindestens auf dem neuesten stabilen API-Level sowie, falls als Systemimage verfügbar, auf `minSdk`; je ein Telefon- (≈ 360 × 800 dp) und Tablet-Profil (≈ 800 × 1280 dp).
-- **E2E-Viewports:** 360 × 800 (Telefon), 768 × 1024 (Tablet hoch), 1024 × 768 (Tablet quer), 1440 × 900 (Desktop).
+- On first start, the app offers a short guided start that can be skipped at any time: (1) **direct control** – action buttons act one at a time on a practice copy of the world, without a program; (2) a first rule in the transition table; (3) run and single step. The tour can be restarted from „Hilfe“ (Help); "already seen" is stored locally.
+- Since M6.5 (owner decision of 2026-11-26, ADR-035), the direct levels of chapter 1 (difficulty 0) take over step 1; the guided start with steps 2 and 3 runs in the first program level, and the sensor follows with „Neu in diesem Level“ (New in this level) in the first level with a sensor.
+- **Since ADR-043** (owner feedback of 2026-11-26: "I don't think we need both"), the guided start is the help „Was muss ich jetzt tun?“ (What do I do now?, PD-013; today the „Hilfe“ button, PD-017). In the first program level it opens by itself and briefly explains how it works. There is no separate introduction card any more. The tour ends when the help is closed or the level is solved.
+- The entry „Einführung starten“ (Start introduction) is now called **„Rundgang: So funktioniert die Hilfe“** (Tour: how the help works), so it cannot be confused with the introduction pages (PD-016).
+- Direct control in the sandbox („Panda direkt steuern“): see PD-020.
+- Hints revealed one by one, not graded; no points, stars, timing or leaderboards: see PD-021.
 
-## PD-011 – Höchstens eine Aktion pro Regel
+*Split out on 2026-11-26: direct control → PD-020; hints and no rewards → PD-021.*  
+*Merged in on 2026-11-26 from PD-018: the new name of the tour.*
 
-*Entschieden am 26.11.2026 vom Projektinhaber („an jeder Kante nur genau eine Aktion“); Umsetzung in ADR-037.*
+## PD-010 – Accessibility and platform targets
 
-- Eine Transition hat **höchstens eine Aktion**; „keine Aktion“ ist erlaubt. Mehrere Aktionen nacheinander werden als Kette von Zuständen programmiert.
-- Das Dateiformat bleibt (`actions` als Liste, bis 20 Einträge, Schemaversion unverändert), damit ältere Dateien importierbar bleiben. Mehr als eine Aktion ist der Validierungsfehler `MULTIPLE_ACTIONS`; das Programm startet nicht.
-- Der Editor bietet für solche Regeln „In Einzelschritte aufteilen“ an (Hilfszustände ohne Sensoren, rückgängig zu machen). Eine stille Umstrukturierung beim Import findet nicht statt.
-- PD-005 gilt unverändert: Ein Schritt ist eine ausgeführte Transition, auch ohne Aktion.
+- **Target: WCAG 2.2 level AA** for all workflows. The graph editor may require pointer input for fine manipulation, because the transition table offers the same functions fully by keyboard and screen reader. The world view gets a text alternative (object list with coordinates and panda status).
+- Minimum size of touch targets: 44 × 44 CSS pixels. `prefers-reduced-motion` is respected and can also be switched in the settings.
+- Automated checks with axe-core in Playwright for every main view: no violations of level `serious` or `critical`. In addition, a documented manual check (keyboard only; NVDA or comparable in the browser; TalkBack smoke test in the emulator).
+- **Browsers:** the current and previous major version of Chrome, Edge, Firefox and Safari (macOS/iPadOS) at release time; Playwright projects Chromium, Firefox and WebKit.
+- **Android:** `minSdk` follows the requirement of the chosen Capacitor version and is not lowered. Emulator tests at least on the newest stable API level and, if available as a system image, on `minSdk`; one phone profile (≈ 360 × 800 dp) and one tablet profile (≈ 800 × 1280 dp).
+- **E2E viewports:** 360 × 800 (phone), 768 × 1024 (tablet portrait), 1024 × 768 (tablet landscape), 1440 × 900 (desktop).
 
-## PD-012 – Akzeptoren, Wörter und Sprachen
+## PD-011 – At most one action per rule
 
-*Entschieden am 26.11.2026 vom Projektinhaber (Konzept `docs/concepts/akzeptoren-und-sprachen.md` mit seinen Ergänzungen, „Das sieht alles gut aus. Bitte setze das entsprechend um.“); Umsetzung in ADR-040.*
+*Decided on 2026-11-26 by the project owner ("only exactly one action on each edge"); implemented in ADR-037.*
 
-- Neben dem Mealy-Automaten gibt es den **Akzeptor** (DEA, `kind: "acceptor"`). Er liest ein **Wort** in einem erzeugten **Beet** (Zeile mit Wortende-Feld und Felsen) und sagt am Ende **Ja** oder **Nein**. Er ist ein eingeschränkter Automat derselben Engine: jeder Zustand liest genau den Sensor „Blüte?“, jede Regel hat genau die Aktion `move`, `STOP` ist nicht erlaubt.
-- Ein Akzeptor-Level (`mode: "acceptor"`) beschreibt eine **Sprache** durch bis zu 63 **Beispielwörter** mit erwartetem Urteil; es hat keine Testwelten. Erfolg = jedes Wort richtig beurteilt. „Alle Beispielwörter richtig beurteilt“ beweist die Sprache nicht.
-- **Vier Hilfestufen** bauen das Gerüst ab (`acceptor.stage`): 1 Alles sichtbar (Vorwärts an jeder Kante, Wortende-Regel je Zustand), 2 Lesen heißt vorwärts, 3 Ja-Zustände (ohne Markierung gilt Nein), 4 Klassischer DEA (stilles Nein bei fehlender Regel). In Stufe 1–3 ist ein Level erst ohne offenen Fall abgeschlossen. Lernende können Hilfen dazuschalten („Mehr Hilfe anzeigen“), nie unter die Stufe des Levels.
-- **Blütensorten:** Die Kirschblüte ist die Standardsorte „rosa“, neu ist die „weiße“ Blüte. Der Sensor „Blüte?“ (`blossomKind`) antwortet „keine“, „rosa“ oder „weiß“; `placeBlossom` pflanzt rosa. Er erscheint in der Sensorauswahl nur, wo weiße Blüten im Spiel sind.
-- **Grenzen:** Wörter bis 40 Zeichen (Beete sind erzeugt und nicht an die Weltgröße 20 gebunden), bis 63 Beispielwörter je Level.
-- **Format:** Die Felder kommen **optional in Schemaversion 1** hinzu. Abweichend von der Empfehlung im Konzept (Schemaversion 2) gilt der Präzedenzfall von ADR-035: Version 1.0 ist noch nicht veröffentlicht, es gibt nur den lokalen Release-Kandidaten. Vorhandene Dateien und Hashes bleiben unverändert gültig.
-- Ausgeschlossen bleiben NEA, reguläre Ausdrücke, Minimierung und Kellerautomaten (Konzept §6).
+- A transition has **at most one action**; "no action" is allowed. Several actions in a row are programmed as a chain of states.
+- The file format stays the same (`actions` as a list, up to 20 entries, schema version unchanged), so older files can still be imported. More than one action is the validation error `MULTIPLE_ACTIONS`; the program does not start.
+- For such rules the editor offers „In Einzelschritte aufteilen“ (Split into single steps) (helper states without sensors, can be undone). There is no silent restructuring on import.
+- PD-005 applies unchanged: one step is one executed transition, also without an action.
 
-## PD-013 – Schritt-für-Schritt-Anleitungen
+## PD-012 – Acceptors, words and languages
 
-*Entschieden am 26.11.2026 vom Projektinhaber („Die ersten Aufgaben mit Zuständen sind für Kinder immer noch schwierig … Schritt für Schritt Anleitung … Danach dann eine ähnliche Aufgabe zum selber lösen. Ein Button ‚Was muss ich jetzt tun?‘ …“); Umsetzung in ADR-041.*
+*Decided on 2026-11-26 by the project owner (concept `docs/concepts/akzeptoren-und-sprachen.md` with his additions: "That all looks good. Please implement it accordingly."); implemented in ADR-040, ADR-083 and ADR-073.*
 
-- Drei **Anleitungs-Level** führen Klick für Klick durch ein Programm: zwei Zustände nacheinander, ein Sensor mit Schleife, ein Zustandswechsel. Direkt danach folgt jeweils eine ähnliche Aufgabe zum selbst Lösen.
-- Die ersten Programm-Level bieten **„Was muss ich jetzt tun?“**: Der Knopf zeigt nur den nächsten Schritt.
-- Ein Schritt nennt die Handlung in Worten und markiert das Bedienelement mit Rahmen und „Hier!“ (seit PD-016: mit dem Text des Schritts statt „Hier!“). Er gilt als erledigt, sobald das Programm (oder der Lauf) ihn zeigt. Die Anleitung bewertet nichts und beeinflusst `completed` nicht (PD-009).
-- **Testen und Debuggen** (ADR-043, Rückmeldung vom 26.11.2026): Beim Testschritt folgt die Hilfe dem Lauf: zuschauen, „Fortsetzen“, nach einem Fehlschlag „… debuggen“ und „Einzelschritt“, zuletzt „Alle Welten testen“.
-- **Level neu beginnen** (ADR-043, Wunsch vom 26.11.2026): Jedes Level lässt sich nach Rückfrage zurücksetzen – Programm, Ergebnisse, aufgedeckte Tipps, Hilfe und Fortschritt dieses Levels. Alles andere bleibt.
+- Besides the Mealy automaton there is the **acceptor** (DFA, `kind: "acceptor"`). It reads a **word** in a generated **bed** (a row with an end-of-word cell and a rock) and says **yes** or **no** at the end. It is a restricted automaton of the same engine: each state reads exactly the sensor „Blüte?“ (Blossom?), each rule has exactly the action `move`, `STOP` is not allowed.
+- An acceptor level (`mode: "acceptor"`) describes a **language** by up to 63 **example words** with the expected verdict; it has no test worlds. Success = every word judged correctly. "All example words judged correctly" does not prove the language.
+- **Limits:** words up to 40 characters (beds are generated and not bound to the world size 20), up to 63 example words per level.
+- **Format:** the fields are added **optionally in schema version 1**. Deviating from the concept's recommendation (schema version 2), the precedent of ADR-035 applies: version 1.0 is not yet released; there is only the local release candidate. Existing files and hashes stay valid unchanged.
+- NFAs, regular expressions, minimization and pushdown automata remain excluded (concept §6).
 
-## PD-014 – Lokale Profile und Zurücksetzen des Lernpfads
+*Split out on 2026-11-26: the four help stages → PD-022; blossom kinds and the sensor „Blüte?“ → PD-023.*
 
-*Entschieden am 26.11.2026 vom Projektinhaber („Ich würde gerne den Lernpfad zurücksetzen können. Am gleichen PC sollten mehrere Profile gespeichert werden können.“); Umsetzung in ADR-042.*
+## PD-013 – Step-by-step guides
 
-- **Profile:** An einem Gerät können bis zu 20 Profile angelegt werden. Jedes Profil hat seinen eigenen Lernfortschritt, eigene Programme und Projekte, eigene Level, eigene Versionen sowie eigene Lern-Einstellungen („Einführung gesehen“, „Mehr Hilfe anzeigen“). „Bewegung reduzieren“ gilt für das ganze Gerät.
-- Profile sind **keine Konten**: kein Passwort, keine Rollen, keine Synchronisierung. Jede Person am Gerät kann jedes Profil öffnen; die Einstellungen sagen das. Das ändert das Nicht-Ziel „kein Mehrbenutzerkonto“ nicht.
-- Das erste Profil („Mein Profil“) enthält die bisherigen Daten und lässt sich umbenennen, aber nicht löschen. Andere Profile lassen sich löschen, außer dem aktiven; vorher wird nachgefragt.
-- Ein Backup sichert und ein Import füllt immer das **aktive** Profil.
-- **Lernpfad zurücksetzen** (im aktiven Profil, nach Rückfrage): Gelöscht werden der Fortschritt aller Level und die Programme in den Leveln; die Einführung erscheint wieder. Sandbox-Projekte, eigene Level, Referenzlösungen und andere Profile bleiben.
+*Decided on 2026-11-26 by the project owner ("The first tasks with states are still hard for children … step-by-step guide … After that a similar task to solve on your own. A button ‚Was muss ich jetzt tun?‘ …"); implemented in ADR-041.*
 
-## PD-015 – Rückmeldungen aus dem Test mit einem Kind
+- Three **guide levels** lead click by click through a program: two states in a row, a sensor with a loop, a change of state. Each is directly followed by a similar task to solve alone.
+- A step names the action in words and marks the control with a frame. The marker shows the **text of the step** at the element, not just „Hier!“ (Here!) – in the demo, the guide and the level help alike. A step counts as done as soon as the program (or the run) shows it. The guide grades nothing and does not affect `completed` (PD-021).
+- **Testing and debugging** (ADR-043, feedback of 2026-11-26; now ADR-041): during the test step the guide follows the run: watch, „Fortsetzen“ (Resume), after a failure „… debuggen“ (Debug …) and „Einzelschritt“ (Single step), finally „Alle Welten testen“ (Test all worlds).
 
-*Entschieden am 26.11.2026 vom Projektinhaber (Notizen aus einem Test: Sensoren, Hilfe, nächstes Level, Vorführung, Text in der Tabelle, Zustände anlegen, Touch); Umsetzung in ADR-045.*
+*Merged in on 2026-11-26 from PD-016: the step text at the marked element.*  
+*Merged out on 2026-11-26: the button „Was muss ich jetzt tun?“ in the first program levels → PD-017. Split out: „Level neu beginnen“ (Restart level) → PD-024.*
 
-- **Sensoren nach und nach:** Die ersten Programm-Level bieten keinen Sensor an. Jeder Sensor erscheint ab dem Level des Lernpfads, das ihn unter „Neu in diesem Level“ einführt. Eigene Level und die Sandbox bieten alle Sensoren an.
-- **„Was muss ich jetzt tun?“** ist nur in den ersten beiden Programm-Leveln groß und erklärt, danach ein kleiner Knopf.
-- **Abschluss:** Wird ein Level des Lernpfads geschafft, erscheint der Dialog „Super, geschafft!“ mit „Weiter mit ‹nächstes Level›“.
-- **Vorführung:** Wo ein Level neue Begriffe mit einer Anleitung einführt, kann man erst zuschauen, wie das Programm Schritt für Schritt entsteht und getestet wird, und danach selbst üben. Die Vorführung verändert weder das eigene Programm noch den Fortschritt.
-- **Tabelle:** wenig erklärender Text. „Zustand hinzufügen“ steht unter den Zuständen, der Folgezustand bietet „+ Neuer Zustand“.
-- **Touch:** Ein Finger auf Welt oder Diagramm scrollt die Seite; zwei Finger verschieben und zoomen.
+## PD-014 – Local profiles
 
-## PD-016 – Einführungsseiten vor neuen Funktionen
+*Decided on 2026-11-26 by the project owner ("I would like to be able to reset the learning path. Several profiles should be storable on the same PC."); implemented in ADR-042.*
 
-*Entschieden am 26.11.2026 vom Projektinhaber („Das ist ein Lernprogramm und kein Spiel, ein bisschen Theorie tut nicht weh.“); Umsetzung in ADR-046.*
+- **Profiles:** up to 20 profiles can be created on one device. Each profile has its own learning progress, its own programs and projects, its own levels, its own versions and its own learning settings („Einführung gesehen“ (Introduction seen), „Mehr Hilfe anzeigen“ (Show more help)). „Bewegung reduzieren“ (Reduce motion) applies to the whole device.
+- Profiles are **not accounts**: no password, no roles, no synchronization. Anyone at the device can open any profile; the settings say so. This does not change the non-goal "no multi-user account".
+- The first profile („Mein Profil“, My profile) contains the existing data and can be renamed but not deleted. Other profiles can be deleted, except the active one; the app asks first.
+- A backup always saves, and an import always fills, the **active** profile.
 
-- **Eigene Seite:** Neue Begriffe und neue Bedienelemente werden vor dem Rätsel auf einer eigenen Seite mit eigenem Layout eingeführt, nicht im Rätsel selbst. Beim ersten Besuch eines neuen Levels erscheint sie zuerst; danach ist sie über die Aufgabe erreichbar.
-- **Auch Bedienung:** Eingeführt werden auch Bedienelemente, etwa „Zustände umbenennen“ und die Graph-Ansicht.
-- **Ausprobieren:** Beispiele auf der Seite lassen sich ausprobieren und verändern das eigene Programm nicht.
-- **Vorführung bleibt:** Die Vorführung (PD-015) bleibt zusätzlich bestehen.
-- **Schritt am Element:** In Vorführung, Anleitung und „Was muss ich jetzt tun?“ steht am markierten Element, was zu tun ist, nicht nur „Hier!“.
+*Split out on 2026-11-26: resetting the learning path → PD-025.*
 
-## PD-017 – Eine Hilfe im Level
+## PD-015 – Sensors and actions step by step
 
-*Entschieden am 26.11.2026 vom Projektinhaber (zwei Tipp-Systeme waren für Lernende nicht unterscheidbar); Umsetzung in ADR-047.*
+*Decided on 2026-11-26 by the project owner (notes from a test with a child: sensors, help, next level, demo, text in the table, adding states, touch; later: "What is not there yet does not confuse."); implemented in ADR-045.*
 
-- **Ein Knopf „Hilfe“** ersetzt „Tipp anzeigen“ und „Was muss ich jetzt tun?“. Er fragt, wobei man Hilfe braucht:
-  - „Was muss ich nochmal tun?“: die Aufgabe in anderen Worten, eigener Text je Level
-  - „Gib mir einen Tipp“: die gestuften Tipps
-  - „Ich komme gar nicht weiter“: der nächste Schritt der Anleitung, ohne Anleitung der konkreteste Tipp
-  - nach einem fehlgeschlagenen Test „Warum klappt es nicht?“
-  - bei einem Fehler „Erkläre den Fehler“
-- **Einführung:** Sie endet mit drei Wegen: Vorführung, Schritt für Schritt mit Anleitung, gleich selbst probieren, soweit das Level eine Anleitung hat. Dazu der Hinweis, dass im Level jederzeit die Hilfe bereitsteht. Text ohne Nutzen für Lernende, etwa „Danach kommt das Level …“, entfällt.
+- **Sensors step by step:** the first program levels offer no sensor. Each sensor appears from the level of the learning path that introduces it under „Neu in diesem Level“ (New in this level). Custom levels and the sandbox offer all sensors.
+- **Actions step by step:** like the sensors, the actions are added one by one. In the first mission there are only „Vorwärts“ (Forward) and „Blüte aufheben“ (Pick up blossom).
 
-## PD-018 – Einführungen auf der Karte, Lernbuch, allein versuchen
+*Merged in on 2026-11-26 from PD-019: actions step by step.*  
+*Split out on 2026-11-26 from the test notes: size of the help button and little text in the table → PD-017; completion dialog → PD-026; demo → PD-027; touch → PD-028. „Zustand hinzufügen“ (Add state) below the states and „+ Neuer Zustand“ (+ New state) in the target selection are UI details, now in [`ui-and-interactions.md`](ui-and-interactions.md).*
 
-*Entschieden am 26.11.2026 vom Projektinhaber; Umsetzung in ADR-048.*
+## PD-016 – Introduction pages before new features
 
-- **Allein versuchen:** Wer ein Level mit viel Hilfe geschafft hat, wird ermuntert, es noch einmal allein zu versuchen. Viel Hilfe heißt: Vorführung, „Schritt für Schritt“ oder „Ich komme gar nicht weiter“ mehr als einmal; alle Tipps zählen wie einmal. Das Level bleibt dabei geschafft.
-- **„Wie baue ich ein Programm?“:** Die Hilfe zum Bauen eines Programms ist in Leveln eine Frage in „Hilfe“.
-- **Rundgang:** „Einführung starten“ heißt „Rundgang: So funktioniert die Hilfe“.
-- **Pfadkarte:** Einführungen sind eigene Stationen mit Buch-Symbol vor ihrem Level. Man kann sie direkt anspringen oder über die Level-Station überspringen.
-- **Lernbuch:** Ein eigener Menüpunkt zeigt alle Einführungen wie ein Buch. Jede Einführung zeigt unten ihre Aufgaben mit Status.
-- **Golden:** Sind alle Pflicht-Aufgaben einer Einführung geschafft, wird sie golden. Knobel-Aufgaben erscheinen, zählen aber nicht.
+*Decided on 2026-11-26 by the project owner ("This is a learning program, not a game; a bit of theory does not hurt."); implemented in ADR-046.*
 
-## PD-019 – Ausführliche Einführungen, Aktionen nach und nach
+- **Own page:** new terms and new controls are introduced before the puzzle on a page of their own with its own layout, not in the puzzle itself. On the first visit to a new level it appears first; afterwards it can be reached from the task.
+- **Controls too:** controls are introduced as well, for example renaming states and the graph view.
+- **Trying out:** examples on the page can be tried out and do not change the learner's own program.
+- **The demo stays:** the demo (PD-027) remains available in addition.
+- **Three ways in:** the introduction ends with three ways: demo, step by step with the guide, try it right away – as far as the level has a guide. It adds the note that the help is available in the level at any time. Text without value for learners, such as „Danach kommt das Level …“ (Next comes the level …), is dropped.
 
-*Entschieden am 26.11.2026 vom Projektinhaber; Umsetzung in ADR-049.*
+*Merged in on 2026-11-26 from PD-017: the three ways out of the introduction and the removal of useless text.*  
+*Merged out on 2026-11-26: the step text at the marked element → PD-013.*
 
-- **Nicht zu viel voraussetzen:** Die erste Einführung erklärt den Panda, den Garten und seine Dinge sowie die Knöpfe, die man am Anfang braucht. Jede weitere Aktion wird erklärt, wenn sie dazukommt.
-- **Motivieren:** Jede Einführung hat eine motivierende Einleitung und erklärt mehr als Begriffe.
-- **Beispiele von Anfang an:** Schon die ersten Einführungen haben kleine Beispiele. In Mini-Welten steuert man den Panda selbst.
-- **Nur, was schon da ist:** Wie die Sensoren kommen auch die Aktionen nach und nach. In der ersten Mission gibt es nur „Vorwärts“ und „Blüte aufheben“.
+## PD-017 – One help in the level
 
-## Nicht-Ziele für Version 1
+*Decided on 2026-11-26 by the project owner (two hint systems could not be told apart by learners); implemented in ADR-047.*
 
-Keine Cloud-Synchronisierung, kein Mehrbenutzerkonto (lokale Profile ohne Anmeldung nach PD-014 sind keine Konten), keine Rollenverwaltung, keine versteckten Prüfungstests, keine automatische Lösbarkeitssuche für eigene Level, keine begrenzten Spielfeldränder.
+- **One button „Hilfe“ (Help)** replaces „Tipp anzeigen“ (Show hint) and „Was muss ich jetzt tun?“ (What do I do now?). It asks what you need help with:
+  - „Was muss ich nochmal tun?“ (What do I have to do again?): the task in other words, a separate text per level
+  - „Gib mir einen Tipp“ (Give me a hint): the graded hints
+  - „Ich komme gar nicht weiter“ (I'm completely stuck): the next step of the guide; without a guide, the most concrete hint
+  - after a failed test, „Warum klappt es nicht?“ (Why doesn't it work?)
+  - with an error, „Erkläre den Fehler“ (Explain the error)
+  - „Wie baue ich ein Programm?“ (How do I build a program?): the help on building a program is a question in „Hilfe“ in levels.
+- **Prominent only at the start:** the help is large and explained only in the first two program levels (ADR-047 also includes the first two levels of the path); after that it is a small button.
+- **Little text in the table:** the table shows little explanatory text; explanations live in the help.
 
-## Abnahme
+*Merged in on 2026-11-26: the button „Was muss ich jetzt tun?“ from PD-013; the size rule and the table-text rule from PD-015; the question „Wie baue ich ein Programm?“ from PD-018.*  
+*Merged out on 2026-11-26: the three ways out of the introduction → PD-016.*
 
-Details und konkrete Fälle: [`../testing/acceptance-matrix.md`](../testing/acceptance-matrix.md) und `fixtures/golden/`. Architekturbegründungen: ADR-005 und ADR-016 bis ADR-018 für PD-001 bis PD-004; ADR-019 bis ADR-028 für die technische Umsetzung von PD-005 bis PD-010.
+## PD-018 – Introductions as book stations on the path map
+
+*Decided on 2026-11-26 by the project owner; implemented in ADR-048.*
+
+- **Path map:** introductions are stations of their own with a book symbol, placed before their level. You can jump to them directly or skip them via the level station.
+
+*Split out on 2026-11-26: trying again alone → PD-029; the question „Wie baue ich ein Programm?“ → PD-017; the name of the tour → PD-009; the learning book → PD-030; golden introductions → PD-031.*
+
+## PD-019 – Rich introductions
+
+*Decided on 2026-11-26 by the project owner; implemented in ADR-049 and ADR-090.*
+
+- **Don't assume too much:** the first introduction explains the panda, the garden and its things, and the buttons you need at the start. Every further action is explained when it is added.
+- **Motivate:** every introduction has a motivating opening and explains more than terms.
+- **Examples from the start:** even the first introductions have small examples. In mini-worlds you control the panda yourself.
+
+*Merged out on 2026-11-26: actions step by step ("only what is already there") → PD-015.*
+
+## PD-020 – Direct control
+
+*Decided on 2026-11-25 (see PD-005) as part of PD-009; split from PD-009 on 2026-11-26; implemented in ADR-058 and ADR-072.*
+
+- Direct control remains available in the sandbox as „Panda direkt steuern“ (Control the panda directly). It uses the same core function as transitions, works on the simulation snapshot and never changes the edited world; reset restores the initial state.
+
+## PD-021 – No scoring or rewards
+
+*Decided on 2026-11-25 (see PD-005) as part of PD-009; split from PD-009 on 2026-11-26; implemented in ADR-077.*
+
+- Level hints are revealed one by one. Revealing them is not graded and does not affect `completed`.
+- No points, stars, timing or leaderboards.
+
+## PD-022 – Four help stages for acceptors
+
+*Decided on 2026-11-26 by the project owner as part of PD-012; split from PD-012 on 2026-11-26; implemented in ADR-081.*
+
+- **Four help stages** remove the scaffolding step by step (`acceptor.stage`): 1 everything visible (forward on every edge, an end-of-word rule per state), 2 reading means forward, 3 yes states (without a mark, no applies), 4 classic DFA (silent no on a missing rule).
+- In stages 1–3 a level is only completed without an open case.
+- Learners can switch on more help („Mehr Hilfe anzeigen“, Show more help), never below the stage of the level.
+
+## PD-023 – Blossom kinds and the sensor „Blüte?“
+
+*Decided on 2026-11-26 by the project owner as part of PD-012; split from PD-012 on 2026-11-26; implemented in ADR-082.*
+
+- The cherry blossom is the default kind "pink"; the new kind is the "white" blossom.
+- The sensor „Blüte?“ (Blossom?, `blossomKind`) answers „keine“ (none), „rosa“ (pink) or „weiß“ (white); `placeBlossom` plants pink.
+- It appears in the sensor selection only where white blossoms are in play.
+
+## PD-024 – Restart a level
+
+*Wish of the project owner of 2026-11-26 as part of PD-013; split from PD-013 on 2026-11-26; implemented in ADR-043.*
+
+- Each level can be reset after confirmation with „Level neu beginnen“ (Restart level): program, results, revealed hints, help and progress of this level. Everything else stays.
+
+## PD-025 – Reset the learning path
+
+*Decided on 2026-11-26 by the project owner as part of PD-014; split from PD-014 on 2026-11-26; implemented in ADR-084.*
+
+- **Reset the learning path** (in the active profile, after confirmation): the progress of all levels and the programs in the levels are deleted; the introduction appears again. Sandbox projects, custom levels, reference solutions and other profiles stay.
+
+## PD-026 – Completion dialog
+
+*Decided on 2026-11-26 by the project owner (the tester overlooked the button to the next level); split from PD-015 on 2026-11-26; implemented in ADR-085.*
+
+- When a level of the learning path is solved, the dialog „Super, geschafft!“ (Great, done!) appears with „Weiter mit ‹nächstes Level›“ (Continue with ‹next level›).
+
+## PD-027 – Demo
+
+*Decided on 2026-11-26 by the project owner (introduce new concepts with something to watch first, then practice); split from PD-015 on 2026-11-26; implemented in ADR-086.*
+
+- Where a level introduces new terms with a guide, you can first watch how the program is built and tested step by step, and practice yourself afterwards.
+- The demo changes neither the learner's own program nor the progress.
+
+## PD-028 – One finger scrolls the page on touch devices
+
+*Decided on 2026-11-26 by the project owner (on touch devices one often moved the world or the diagram instead of scrolling the page); split from PD-015 on 2026-11-26; implemented in ADR-038.*
+
+- One finger on the world or the diagram scrolls the page; two fingers pan and zoom.
+
+## PD-029 – Try again alone
+
+*Decided on 2026-11-26 by the project owner as part of PD-018; split from PD-018 on 2026-11-26; implemented in ADR-087.*
+
+- Whoever solved a level with a lot of help is encouraged to try it again alone. A lot of help means: the demo, „Schritt für Schritt“ (Step by step) or „Ich komme gar nicht weiter“ (I'm completely stuck) more than once; all hints count as once.
+- The level stays solved.
+
+## PD-030 – Learning book
+
+*Decided on 2026-11-26 by the project owner as part of PD-018; split from PD-018 on 2026-11-26; implemented in ADR-088.*
+
+- A separate menu entry shows all introductions like a book.
+- Each introduction shows its tasks with their status at the bottom.
+
+## PD-031 – Golden introductions
+
+*Decided on 2026-11-26 by the project owner as part of PD-018; split from PD-018 on 2026-11-26; implemented in ADR-089.*
+
+- When all required tasks of an introduction are solved, it turns golden. Optional puzzle tasks appear but do not count.
+
+## Non-goals for version 1
+
+No cloud synchronization, no multi-user account (local profiles without login per PD-014 are not accounts), no role management, no hidden exam tests, no automatic solvability search for custom levels, no bounded world edges.
+
+## Acceptance
+
+Details and concrete cases: [`../testing/acceptance-matrix.md`](../testing/acceptance-matrix.md) and `fixtures/golden/`. Architecture rationale: ADR-005 and ADR-016 to ADR-018 for PD-001 to PD-004; ADR-019 to ADR-028 for the technical implementation of PD-005 to PD-010; later PDs name their ADRs.
