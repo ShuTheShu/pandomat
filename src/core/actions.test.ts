@@ -41,6 +41,24 @@ describe('move and bonsai pushing (game-semantics §4)', () => {
     expect(blockedByBonsai).toMatchObject({ ok: false, failure: { params: { blockedBy: 'bonsai' } } })
   })
 
+  it('TOR-07/TOR-08: pushing across the edge wraps; a blocked target on the other side changes nothing', () => {
+    const atEdge = world({ panda: { x: 3, y: 1, direction: 'east' }, bonsais: [{ x: 4, y: 1 }] })
+    const wrapped = applyAction(atEdge, 'move')
+    if (!wrapped.ok) throw new Error(wrapped.failure.code)
+    expect(wrapped.world.panda).toMatchObject({ x: 4, y: 1 })
+    expect(wrapped.world.bonsais).toEqual([{ x: 0, y: 1 }])
+
+    const blocked = { ...atEdge, rocks: [{ x: 0, y: 1 }] }
+    const result = applyActions(blocked, ['turnLeft', 'turnRight', 'move'])
+    expect(result).toMatchObject({
+      ok: false,
+      failure: { code: 'CANNOT_PUSH_BONSAI', params: { x: 0, y: 1, blockedBy: 'rock' } },
+    })
+    // Atomic: the input world is untouched, including the turns before the failing move.
+    expect(blocked.panda).toEqual({ x: 3, y: 1, direction: 'east' })
+    expect(blocked.bonsais).toEqual([{ x: 4, y: 1 }])
+  })
+
   it('cannot push a bonsai onto the panda itself (only possible below the 3-cell minimum)', () => {
     const tiny: World = world({
       width: 2,

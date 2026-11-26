@@ -13,10 +13,53 @@ Meilensteine gemäß [`roadmap.md`](roadmap.md) (M0–M7). Der Coding-Agent aktu
 | M5 Aufgaben & Leveleditor | Fertig (25.11.2026) ohne dauerhafte Speicherung: Fortschritt und eigene Level leben bis M6 im Speicher, Export/Import (EDIT-05, PROG-05/06/08) folgt in M6 (ADR-031) | Protokoll „Phase 5“; Commits `cc0cb94`–`42c431f` |
 | M6 Speicherung, PWA & Politur | Fertig (26.11.2026) bis auf zwei offene Punkte (siehe Protokoll Phase 6: Screenreader-Durchgang, Dekorationen); ein Firefox-axe-Test nach Entscheidung des Projektinhabers ausgelassen | Protokoll „Phase 6“; Commits `7cfdf28`–`bf1dfd6` und Doku-Commit; ADR-032–034 |
 | M6.5 Inhalte und Spielgefühl | Fertig (26.11.2026); Dekorationen weiter offen (aus M6) | Protokoll „Phase 6.5“; Commits `6df379e`, `7a08910` und Abschluss-Commit; ADR-035 |
-| M7 Release-QA (Web) | Offen | – |
+| M7 Release-QA (Web) | Fertig (26.11.2026) als Release-Kandidat `1.0.0-rc.1`; bis 1.0.0 offen: manueller Barrierefreiheitsdurchgang, erster CI-Lauf auf GitHub, Veröffentlichung | Protokoll „Phase 7“; `docs/development/release-report-web.md`; ADR-036 |
 | M8 Android | Verschoben (Entscheidung des Projektinhabers, 25.11.2026) | – |
 
 ## Protokoll
+
+### 26.11.2026 – Phase 7: Release-QA der Web-Version (M7)
+
+**Umgesetzt:**
+
+- **CI** `.github/workflows/web.yml` (ADR-036):
+  - Job `check`: Spezifikation, Typprüfung, Lint, Format, alle Unit- und Golden-Tests inklusive aller Referenzlevel, Lizenzen, Coverage-Gate, Build.
+  - Job `e2e`: Linux, ohne Pixelvergleiche.
+  - Job `e2e-windows`: nur Pixelvergleiche, markiert mit `@pixels`.
+  - Noch nie auf GitHub gelaufen (kein Remote); alle Befehle lokal ausgeführt.
+- **Durchgehender Abnahmelauf** aus `acceptance-criteria.md` als E2E-Test (`e2e/acceptance-run.spec.ts`), in allen sechs Projekten.
+- **Gate 5 nur mit Tastatur** als E2E-Test (`e2e/keyboard-only.spec.ts`) in den vier Chromium-Projekten.
+- **Abnahmematrix:** TOR-07/08 jetzt mit eigenem Test; vorher war das Schieben über den Rand nur ohne Blockade abgedeckt.
+- **Hosting-Anleitung** `docs/development/deployment.md`: HTTPS, CSP als HTTP-Header mit `frame-ancestors`, Caching. Ein Test hält die CSP gleich mit dem Build. Ein Anbieter wird bewusst nicht gewählt (Entscheidung des Projektinhabers).
+- **Version** `1.0.0-rc.1`. Dokumentation:
+  - Anleitung für Lehrkräfte und Eltern (`docs/user-guide.md`)
+  - Versionshinweise (`docs/release-notes.md`)
+  - README auf den tatsächlichen Stand gebracht (es beschrieb noch ein reines Spezifikations-Repository)
+- **Messungen:**
+  - Abdeckung core 98,2/95,3 %, simulation 98,1/95,3 %
+  - Bundle 1,6 MiB, gzip 542 KiB
+  - Leistung 20 × 20 mit 220 Objekten bei laufender Animation: Median 16,7 ms je Bild auf diesem Rechner
+
+**Tatsächlich ausgeführte Prüfungen:** siehe Tabelle der Gates in `docs/development/release-report-web.md`. Zusammengefasst:
+
+| Befehl | Ergebnis |
+|---|---|
+| `pnpm install --frozen-lockfile` | OK (Exit 0) |
+| `pnpm check` | OK – 438 Tests, Lizenzen (622 Pakete, 51 ausgeliefert) |
+| `pnpm test:coverage` | OK – Schwellen für core und simulation erfüllt |
+| `pnpm build` | OK – 68 Dateien im Vorab-Cache |
+| `pnpm test:e2e --grep-invert "@pixels"` (frischer Build) | 267 bestanden, 3 übersprungen, 0 fehlgeschlagen |
+| `pnpm test:e2e --project chromium-desktop --project chromium-tablet-portrait --project chromium-phone --grep "@pixels"` | 24 bestanden |
+
+**Unterwegs gefunden und behoben:**
+
+- README und Startseite beschrieben einen veralteten Stand.
+- Der Generator der Drittanbieter-Hinweise nannte für Android noch M7.
+
+**Offen:**
+
+- Bis 1.0.0: manueller Barrierefreiheitsdurchgang (Tastatur, Screenreader), erster CI-Lauf auf GitHub, Veröffentlichung.
+- Danach: Android (M8), Dekorationen, Abgleich mehrerer Tabs, Geräusche.
 
 ### 26.11.2026 – Phase 6.5: Inhalte und Spielgefühl (M6.5)
 

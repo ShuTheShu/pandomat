@@ -28,6 +28,7 @@ Viewports nach PD-010: 1440 × 900, 1024 × 768, 768 × 1024, 360 × 800.
 - Unter Last kommen seltene Abstürze bei anderen axe-Läufen hinzu. Dagegen helfen ein Firefox-Worker und eine Wiederholung; wiederholte Tests erscheinen im Bericht als „flaky“.
 
 ## Tastatur und Fokus (automatisiert)
+- **Gate 5 nur mit Tastatur** (`e2e/keyboard-only.spec.ts`, M7): Level im Lernpfad laden, Programm in der Tabelle schreiben, Welt testen, im Debugger Einzelschritt vor und zurück, alle Welten testen. Der Fokus wandert dabei nur mit Tab, ausgelöst wird mit Enter/Leertaste, Auswahlfelder per Buchstabe. Das läuft in den vier Chromium-Projekten (Desktop, Tablet quer und hoch, Telefon). Firefox und WebKit sind ausgenommen, weil geschlossene Auswahlfelder dort in den Playwright-Builds anders auf Buchstaben reagieren.
 - Welteditor vollständig per Tastatur: Cursor, Setzen, Ablehnung, Undo/Redo (`world-editor.spec.ts`).
 - Programm vollständig über die Übergangstabelle; der Graph darf Zeiger voraussetzen (PD-010).
 - Testwelt-Reiter nach dem WAI-ARIA-Reitermuster: Pfeiltasten wechseln Auswahl und Fokus (`levels.spec.ts`).

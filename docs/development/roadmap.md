@@ -18,7 +18,7 @@
 
 **M6.5 Inhalte und Spielgefühl (vom Projektinhaber am 26.11.2026 eingefügt, ADR-035):** Lernpfad als datengetriebene Gartenkarte mit Kapiteln und Knobel-Abzweigungen, 32 eingebaute Level (Schwierigkeit 0–5, darunter Direkt-Level ohne Automat), gestufte Tipps und Panda-Satz für jedes Level, Lexikon der Fachbegriffe, kindgerechte Rückmeldungen, Pfotenspur, Blütenkonfetti. Keine Belohnungen (PD-009), noch keine Geräusche.
 
-**M7 Release-QA (Web):** CI-Workflows, versionsgenaue Drittanbieter-Lizenzen, Dokumentation und Abschlussbericht für die Web-/PWA-Version.
+**M7 Release-QA (Web) (fertig 26.11.2026, Release-Kandidat 1.0.0-rc.1, Bericht `docs/development/release-report-web.md`):** CI-Workflows, versionsgenaue Drittanbieter-Lizenzen, Dokumentation und Abschlussbericht für die Web-/PWA-Version.
 
 **M8 Android (verschoben):** Capacitor Android in Git, `assembleDebug`, Emulator-Smoke, Android-Lizenzen und Plattformadapter (Teilen-Menü, App-Pause). Am 25.11.2026 vom Projektinhaber nach hinten verschoben; bis dahin gilt keine Aussage zu Android als geprüft. Die Android-bezogenen Abnahmefälle (z. B. „E2E Web/Android“, Emulator-Test der Definition of Done) bleiben offen, bis M8 umgesetzt ist.
 
