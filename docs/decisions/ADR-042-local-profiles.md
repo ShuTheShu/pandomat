@@ -50,7 +50,7 @@ Sandbox-Projekte, eigene Level und Referenzlösungen bleiben. Die Oberfläche fr
 - **Profil-ID in jedem Datensatz einer gemeinsamen Datenbank:** verworfen. Jede Abfrage, jeder Import und jedes Backup müsste filtern, und ein Fehler mischte die Daten zweier Kinder. Getrennte Datenbanken trennen sicher und brauchen keine Migration.
 - **Wechsel ohne Neuladen:** verworfen. Alle Stores, Sitzungen und Editoren müssten neu aufgebaut werden. Ein Neuladen ist einfach, schnell und sicher.
 - **Passwortschutz:** verworfen (Nicht-Ziel „kein Mehrbenutzerkonto“, Zielgruppe Kinder an einem Familien- oder Schulgerät). Die Einstellungen sagen ausdrücklich, dass Profile kein Schutz sind.
-- **Fortschritt einzelner Level zurücksetzen:** nicht verlangt, zurückgestellt.
+- **Fortschritt einzelner Level zurücksetzen:** hier nicht verlangt und zurückgestellt; später als „Level neu beginnen“ umgesetzt (ADR-043).
 
 ## Konsequenzen
 

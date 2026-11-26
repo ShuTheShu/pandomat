@@ -46,3 +46,4 @@ Alle ADRs sind **Accepted** als geplante Produkt-/Architekturentscheidungen. Sie
 | 040 | Akzeptoren, Hilfestufen und Blütensorten |
 | 041 | Schritt-für-Schritt-Anleitungen und „Was muss ich jetzt tun?“ |
 | 042 | Lokale Profile und Zurücksetzen des Lernpfads |
+| 043 | Einführung über „Was muss ich jetzt tun?“, Hilfe beim Testen und „Level neu beginnen“ |

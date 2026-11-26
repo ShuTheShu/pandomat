@@ -117,6 +117,7 @@ Die Dateigröße wird **vor** `JSON.parse` geprüft, Tiefe und Anzahlen vor jede
 ## PD-009 – Einstieg und Hilfen
 
 - Beim ersten Start bietet die App einen kurzen, jederzeit überspringbaren geführten Einstieg an: (1) **Direktsteuerung** – Aktionsschaltflächen wirken einzeln auf eine Übungskopie der Welt, ohne Programm; (2) erste Regel in der Übergangstabelle; (3) Ausführen und Einzelschritt. Seit M6.5 (Entscheidung des Projektinhabers vom 26.11.2026, ADR-035) übernehmen die Direkt-Level von Kapitel 1 (Schwierigkeit 0) Schritt 1; der geführte Einstieg mit den Schritten 2 und 3 läuft im ersten Programm-Level, und der Sensor folgt mit „Neu in diesem Level“ im ersten Level mit Sensor. Der Einstieg ist über „Hilfe“ erneut startbar; „bereits gesehen“ wird lokal gespeichert.
+- **Seit ADR-043** (Rückmeldung des Projektinhabers vom 26.11.2026: „Ich denke nicht, dass wir beides brauchen“) ist der geführte Einstieg die Hilfe „Was muss ich jetzt tun?“ (PD-013). Im ersten Programm-Level öffnet sie sich von selbst und erklärt kurz, wie sie funktioniert. Eine eigene Einführungskarte gibt es nicht mehr. Der Einstieg endet, wenn man die Hilfe schließt oder das Level schafft.
 - Die Direktsteuerung bleibt in der Sandbox als „Panda direkt steuern“ verfügbar. Sie nutzt dieselbe Core-Funktion wie Transitionen, arbeitet auf dem Simulations-Snapshot und verändert nie die bearbeitete Welt; Reset stellt den Ausgangszustand her.
 - Levelhinweise werden nacheinander aufgedeckt. Das Aufdecken wird nicht bewertet und beeinflusst `completed` nicht.
 - Keine Punkte, Sterne, Zeitmessung oder Ranglisten.
@@ -158,6 +159,8 @@ Die Dateigröße wird **vor** `JSON.parse` geprüft, Tiefe und Anzahlen vor jede
 - Drei **Anleitungs-Level** führen Klick für Klick durch ein Programm: zwei Zustände nacheinander, ein Sensor mit Schleife, ein Zustandswechsel. Direkt danach folgt jeweils eine ähnliche Aufgabe zum selbst Lösen.
 - Die ersten Programm-Level bieten **„Was muss ich jetzt tun?“**: Der Knopf zeigt nur den nächsten Schritt.
 - Ein Schritt nennt die Handlung in Worten und markiert das Bedienelement mit Rahmen und „Hier!“. Er gilt als erledigt, sobald das Programm (oder der Lauf) ihn zeigt. Die Anleitung bewertet nichts und beeinflusst `completed` nicht (PD-009).
+- **Testen und Debuggen** (ADR-043, Rückmeldung vom 26.11.2026): Beim Testschritt folgt die Hilfe dem Lauf: zuschauen, „Fortsetzen“, nach einem Fehlschlag „… debuggen“ und „Einzelschritt“, zuletzt „Alle Welten testen“.
+- **Level neu beginnen** (ADR-043, Wunsch vom 26.11.2026): Jedes Level lässt sich nach Rückfrage zurücksetzen – Programm, Ergebnisse, aufgedeckte Tipps, Hilfe und Fortschritt dieses Levels. Alles andere bleibt.
 
 ## PD-014 – Lokale Profile und Zurücksetzen des Lernpfads
 

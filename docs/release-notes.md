@@ -1,5 +1,12 @@
 # Versionshinweise
 
+## Nach 1.0.0-rc.1 – Hilfe beim Testen und Level neu beginnen (26.11.2026)
+
+- **Einführung:** Im ersten Programm-Level öffnet sich „Was muss ich jetzt tun?“ von selbst und erklärt sich; die eigene Einführungskarte entfällt (ADR-043).
+- **Hilfe beim Testen und Debuggen:** Die Hilfe sagt, was bei einem laufenden, angehaltenen oder gescheiterten Test zu tun ist, und führt zu „Einzelschritt“ und „Alle Welten testen“.
+- **Fehler behoben:** Wurde das Programm während eines Tests geändert, stand unter der Welt ein wirkungsloses „Fortsetzen“. Jetzt erscheint wieder „… testen“.
+- **Level neu beginnen:** setzt Programm, Ergebnisse, Tipps, Hilfe und Fortschritt eines einzelnen Levels zurück.
+
 ## Nach 1.0.0-rc.1 – Profile und Neustart (26.11.2026)
 
 - **Profile** (PD-014, ADR-042): mehrere Kinder an einem Gerät, jedes mit eigenem Lernpfad, eigenen Programmen, Projekten und Leveln. Die bisherigen Daten bilden das erste Profil „Mein Profil“. Profile haben kein Passwort.

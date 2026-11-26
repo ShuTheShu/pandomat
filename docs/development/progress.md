@@ -17,9 +17,49 @@ Meilensteine gemäß [`roadmap.md`](roadmap.md) (M0–M7). Der Coding-Agent aktu
 | Rückmeldungen zu rc.1 | Fertig (26.11.2026) für die Web-Version; Konzept Akzeptoren nur als Dokument | Protokoll „Rückmeldungen zu 1.0.0-rc.1“; Branch `feat/owner-feedback-rc1`; PD-011, ADR-037, ADR-038 |
 | Akzeptoren und Anleitungen | Fertig (26.11.2026) für die Web-Version | Protokoll „Akzeptoren, Hilfestufen und Anleitungen“; Branch `feat/acceptors`; PD-012, PD-013, ADR-040, ADR-041 |
 | Profile und Neustart | Fertig (26.11.2026) für die Web-Version | Protokoll „Profile, Lernpfad zurücksetzen, Akzeptor-Karten“; Branch `feat/profiles`; PD-014, ADR-042 |
+| Hilfe beim Testen, Level neu beginnen | Fertig (26.11.2026) für die Web-Version | Protokoll „Hilfe beim Testen und Debuggen, Level neu beginnen“; Branch `feat/guide-testing`, Commit `bc34007`; ADR-043 |
 | M8 Android | Verschoben (Entscheidung des Projektinhabers, 25.11.2026) | – |
 
 ## Protokoll
+
+### 26.11.2026 – Hilfe beim Testen und Debuggen, Level neu beginnen (ADR-043)
+
+**Anlass:** Rückmeldung des Projektinhabers zu L04:
+
+- Die Einführung hilft nur begrenzt, „Was muss ich jetzt tun?“ dagegen sehr. Beides braucht es nicht, man muss aber deutlich sehen, wie die Hilfe funktioniert.
+- Die Hilfe soll zeigen, wie man testet, auch während eines laufenden Tests (das ging nicht), und wenn möglich, wie man debuggt.
+- Außerdem: das aktuelle Level und seine Hilfen zurücksetzen können.
+
+**Umgesetzt:**
+
+- **Einführung:** Die Einführungskarte entfällt. Im ersten Programm-Level öffnet sich „Was muss ich jetzt tun?“ von selbst und erklärt, wie sie funktioniert. Schließen oder Schaffen des Levels beendet die Einführung. Neben dem geschlossenen Knopf steht, wozu er da ist.
+- **Hilfe beim Testen** (`runHint`): Am Testschritt folgt die Hilfe dem Lauf:
+  - zuschauen
+  - „Fortsetzen“
+  - nach einem Fehlschlag „… debuggen“, dann „Einzelschritt“
+  - zuletzt „Alle Welten testen“
+
+  Bauschritte bleiben vorrangig.
+- **Fehler behoben:** Ein durch Programmänderung veralteter Lauf zeigte unter der Welt ein wirkungsloses „Fortsetzen“, und „… testen“ fehlte. Das war die Ursache für „funktioniert nicht, wenn schon ein Testlauf läuft“.
+- **Level neu beginnen:** Der Knopf steht im Levelkopf, mit Rückfrage. Er löscht Programm samt Versionen, Fortschritt, Ergebnisse, aufgedeckte Tipps und den Zustand der Hilfe dieses Levels und speichert sofort.
+
+**Tatsächlich ausgeführte Prüfungen:**
+
+| Befehl | Ergebnis |
+|---|---|
+| `pnpm check` | OK – 572 Tests, Lizenzen OK |
+| `pnpm test:coverage` | OK – core 96,4/92,0 %, simulation 97,7/92,9 % |
+| `pnpm build` + E2E (alle sechs Projekte, Port 4173) | 370 bestanden, 116 übersprungen, 0 fehlgeschlagen |
+
+**Unterwegs angepasst:**
+
+- Das Anleitungs-Level L47 zeigt nach der ersten bestandenen Welt jetzt „Alle Welten testen“ statt sofort „Geschafft!“; der E2E-Test folgt dem.
+- Auf Telefonen liegt nach „Alle Welten testen“ der Aufklapper „Objekte in dieser Welt“ unter der klebenden Ansichtsleiste, was axe als zu kleines Ziel meldet. Der Test prüft die Seite deshalb von oben (Kommentar im Test). Die Oberfläche ist unverändert.
+
+**Offen:**
+
+- Mehrstufige Aufgaben (nächstes Thema des Projektinhabers).
+- Manueller Barrierefreiheitsdurchgang, erster CI-Lauf auf GitHub, Veröffentlichung (aus M7).
 
 ### 26.11.2026 – Profile, Lernpfad zurücksetzen, Akzeptor-Karten (PD-014, ADR-042)
 
