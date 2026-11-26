@@ -4,9 +4,15 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import type { Automaton } from '../../core/types'
 import { createDocumentHistory } from '../../state/document-history'
 import { useProgramEditor, type ProgramEditorStoreApi } from '../../state/hooks'
-import { createProgramEditorStore, currentAutomaton, programReport } from '../../state/program-editor'
+import {
+  createProgramEditorStore,
+  currentAutomaton,
+  initialProgramEditorState,
+  programReport,
+} from '../../state/program-editor'
 import { AcceptorHelp, ProgramHelp } from './ProgramHelp'
 import { programHelpSeen, resetProgramHelpSeen } from '../../state/program-help'
+import { NEW_STATE } from './controls'
 import { TransitionTable } from './TransitionTable'
 
 const legacy: Automaton = {
@@ -57,6 +63,40 @@ describe('transition table: one action per rule', () => {
     expect(split.transitions.map((t) => t.actions)).toEqual([['move'], ['turnLeft']])
     expect(screen.getByRole('textbox', { name: 'Name von „Start · Schritt 2“' })).toBeVisible()
     expect(programReport(store.getState()).errors).toEqual([])
+  })
+})
+
+describe('transition table: tester feedback (ADR-045)', () => {
+  it('offers only the sensors introduced so far, and none at all before the first one', () => {
+    const none = createProgramEditorStore({ ...initialProgramEditorState(), availableSensors: [] })
+    const { unmount } = render(<Table store={none} />)
+    expect(screen.queryByRole('group', { name: 'Aktive Sensoren von „Zustand 1“' })).toBeNull()
+    unmount()
+    const one = createProgramEditorStore({ ...initialProgramEditorState(), availableSensors: ['rockFront'] })
+    render(<Table store={one} />)
+    const picker = screen.getByRole('group', { name: 'Aktive Sensoren von „Zustand 1“' })
+    expect(picker.querySelectorAll('input')).toHaveLength(1)
+    expect(screen.getByRole('checkbox', { name: 'Felsen vorne' })).toBeInTheDocument()
+  })
+
+  it('"+ Neuer Zustand" in the target creates a state and leads there, one undo step', () => {
+    const store = createProgramEditorStore()
+    store.getState().addTransition('s1')
+    render(<Table store={store} />)
+    fireEvent.change(screen.getByLabelText('Folgezustand für Regel 1 in „Zustand 1“'), {
+      target: { value: NEW_STATE },
+    })
+    const a = currentAutomaton(store.getState())
+    expect(a.states.map((s) => s.name)).toEqual(['Zustand 1', 'Zustand 2'])
+    expect(a.transitions[0]?.to).toBe(a.states[1]?.id)
+    store.getState().undo()
+    expect(currentAutomaton(store.getState()).states).toHaveLength(1)
+  })
+
+  it('a state without rules only says so', () => {
+    render(<Table store={createProgramEditorStore()} />)
+    expect(screen.getByText('Noch keine Regel.')).toBeVisible()
+    expect(screen.queryByText(/Warnung/)).toBeNull()
   })
 })
 

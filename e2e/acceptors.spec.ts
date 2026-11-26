@@ -1,6 +1,7 @@
 // Acceptors, help stages and step-by-step guides (PD-012, PD-013) in every browser/viewport project.
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
+import { stayAfterCompletion } from './support'
 
 const narrow = (page: Page) => (page.viewportSize()?.width ?? 0) < 1024
 
@@ -64,6 +65,7 @@ test('an acceptor level is solved in the DEA table and all example words are jud
   })
   await page.getByRole('button', { name: /Wörter testen/ }).click()
   await expect(page.getByText('Level geschafft!')).toBeVisible()
+  await stayAfterCompletion(page)
   await expectAccessible(page, 'acceptor level')
 })
 
@@ -127,6 +129,7 @@ test('a tutorial leads click by click; the next level offers "Was muss ich jetzt
   })
   await page.getByRole('button', { name: /Alle Welten testen/ }).click()
   await expect(guide.getByText(/Geschafft!/)).toBeVisible()
+  await stayAfterCompletion(page)
   // "Alle Welten testen" scrolled the page; on phones the sticky view tabs would then cover the
   // world details, which axe counts as a too small target. Check the page from its top.
   await page.evaluate(() => {

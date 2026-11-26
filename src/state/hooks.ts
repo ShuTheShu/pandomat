@@ -13,6 +13,7 @@ import type { LevelSession, LevelSessionStore } from './level-session'
 import { createLevelLibrary, type LevelLibraryStore } from './level-library'
 import { createNavigationStore, syncWithHash, type NavigationStore } from './navigation'
 import { createMotionStore, type MotionStore } from './motion'
+import { createDemoStore, type DemoStore } from './guide-demo'
 import { createOnboardingStore, type OnboardingStore } from './onboarding'
 import { resetProgramHelpSeen } from './program-help'
 import { connectPersistence, META_KEYS } from './persistence-sync'
@@ -144,6 +145,17 @@ export const repository = (): Repository | undefined => appState().repository
 export function onboarding(): StoreApi<OnboardingStore> {
   onboardingInstance ??= createOnboardingStore()
   return onboardingInstance
+}
+
+let demoInstance: StoreApi<DemoStore> | undefined
+/** "Vorführung" of a level's guide (ADR-045): one at a time, in a session of its own. */
+export function demo(): StoreApi<DemoStore> {
+  demoInstance ??= createDemoStore(levelLibrary())
+  return demoInstance
+}
+
+export function useDemo<T>(selector: (s: DemoStore) => T): T {
+  return useStore(demo(), selector)
 }
 
 /** The sandbox of the active sandbox project (non-reactive; use `useSandbox` in components). */

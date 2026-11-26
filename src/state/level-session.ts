@@ -16,6 +16,7 @@ import {
   type TestCaseResult,
 } from '../simulation/level-checker'
 import { isTerminal } from '../simulation/run'
+import { sensorsAvailableAt } from './learn-path'
 import { findLevel, type LevelLibraryStore } from './level-library'
 import {
   createProgramEditorStore,
@@ -203,7 +204,12 @@ export function createLevelSession(
     options.initialProgram === undefined
       ? initialProgramEditorState(acceptor)
       : programEditorStateFrom(options.initialProgram, acceptor)
-  const program = createProgramEditorStore({ ...initial, hideBlossomKind: !usesWhiteBlossoms(level()) })
+  const sensors = sensorsAvailableAt(levelId)
+  const program = createProgramEditorStore({
+    ...initial,
+    hideBlossomKind: !usesWhiteBlossoms(level()),
+    ...(sensors === undefined ? {} : { availableSensors: sensors }),
+  })
   const started = () => {
     progress.getState().markStarted(levelId, level().revision)
   }

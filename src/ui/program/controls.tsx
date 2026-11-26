@@ -15,6 +15,9 @@ import { useProgramEditor, type ProgramEditorStoreApi } from '../../state/hooks'
 import { Icon } from '../icons'
 import { actionLabel, conditionLabel, ruleGuideKey, ruleLabel, sensorLabel, stateName } from './labels'
 
+/** Value of the choice "+ Neuer Zustand" in target selects (never a state id: ids are s1, s2 …). */
+export const NEW_STATE = '__new_state__'
+
 const conditionValues = (sensor: SensorId): readonly ConditionValue[] => [...sensorDomain(sensor), 'any']
 
 export function StateNameInput({
@@ -68,14 +71,23 @@ export function SensorPicker({
 }) {
   const state = automaton.states.find((s) => s.id === stateId)
   const hideBlossomKind = useProgramEditor(store, (s) => s.hideBlossomKind === true)
+  const available = useProgramEditor(store, (s) => s.availableSensors)
   if (state === undefined) return null
-  // "Blüte?" only where white blossoms are in play, or where a state already uses it.
+  // Only the sensors introduced so far on the learning path (ADR-045); "Blüte?" only where white
+  // blossoms are in play. A sensor a state already uses always stays, so it can be switched off.
   const sensors = SENSORS.filter(
-    (s) => s !== 'blossomKind' || !hideBlossomKind || state.selectedSensors.includes(s),
+    (s) =>
+      state.selectedSensors.includes(s) ||
+      ((available === undefined || available.includes(s)) && (s !== 'blossomKind' || !hideBlossomKind)),
   )
+  // No sensor yet in this level: no sensor section at all.
+  if (sensors.length === 0) return null
   return (
     <fieldset className="sensor-picker">
-      <legend>{t('program.sensorsOf', { state: state.name })}</legend>
+      <legend>
+        <span aria-hidden="true">{t('program.sensors')}</span>
+        <span className="visually-hidden">{t('program.sensorsOf', { state: state.name })}</span>
+      </legend>
       {sensors.map((sensor) => (
         <label
           key={sensor}
@@ -144,7 +156,8 @@ export function TargetSelect({
       value={transition.to}
       aria-label={t('program.targetFor', { rule: ruleLabel(automaton, transitionId) })}
       onChange={(e) => {
-        store.getState().setTarget(transitionId, e.target.value)
+        if (e.target.value === NEW_STATE) store.getState().setTargetToNewState(transitionId)
+        else store.getState().setTarget(transitionId, e.target.value)
       }}
     >
       {automaton.states.map((s) => (
@@ -153,6 +166,7 @@ export function TargetSelect({
         </option>
       ))}
       <option value={STOP_STATE_ID}>{t('program.stop')}</option>
+      <option value={NEW_STATE}>{t('program.newStateTarget')}</option>
     </select>
   )
 }

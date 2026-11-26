@@ -2,7 +2,7 @@
 // hints. Hints are an obvious button ("Tipp anzeigen"), revealed one at a time so learners can try
 // on their own first (owner feedback on M5); every built-in level has staged hints (ADR-035).
 import { t, tPlural } from '../../i18n'
-import { useLevelSession, type LevelSessionStoreApi } from '../../state/hooks'
+import { demo, useLevelSession, type LevelSessionStoreApi } from '../../state/hooks'
 import { glossaryTerm, pathEntry } from '../../state/learn-path'
 import { SPRITE_URLS } from '../../render/sprite-urls'
 import { Icon } from '../icons'
@@ -54,6 +54,19 @@ export function TaskCard({
             </span>
           </summary>
           <ConceptList ids={concepts} />
+          {level.guide !== undefined && (
+            // New concepts are shown once before learners try them (tester feedback, ADR-045).
+            <button
+              type="button"
+              className="button primary"
+              onClick={() => {
+                demo().getState().start(level.id)
+              }}
+            >
+              <Icon name="play" />
+              <span>{t('demo.watch')}</span>
+            </button>
+          )}
         </details>
       )}
       {hints.length > 0 && (

@@ -50,7 +50,7 @@
         },
         {
           "levelId": "L48-anleitung-bis-zum-felsen",
-          "concepts": ["sensor", "bedingung", "schleife"]
+          "concepts": ["sensor", "sensor-felsen-vorne", "bedingung", "schleife"]
         },
         {
           "levelId": "L01-vor-dem-felsen",
@@ -65,7 +65,7 @@
       "levels": [
         {
           "levelId": "L02-eine-bluete",
-          "concepts": ["schrittlimit"]
+          "concepts": ["sensor-auf-bluete", "schrittlimit"]
         },
         {
           "levelId": "L06-bluete-vor-felsen"
@@ -92,7 +92,8 @@
           "levelId": "L19-bis-zur-bluete-schieben"
         },
         {
-          "levelId": "L20-versteckte-bluete"
+          "levelId": "L20-versteckte-bluete",
+          "concepts": ["sensor-bonsai-vorne"]
         },
         {
           "levelId": "L49-anleitung-erst-bluete-dann-felsen",
@@ -116,10 +117,12 @@
           "optional": true
         },
         {
-          "levelId": "L07-durch-die-luecke"
+          "levelId": "L07-durch-die-luecke",
+          "concepts": ["sensor-felsen-links"]
         },
         {
-          "levelId": "L09-spiegelbild"
+          "levelId": "L09-spiegelbild",
+          "concepts": ["sensor-felsen-rechts"]
         },
         {
           "levelId": "L23-hin-und-her"
@@ -224,7 +227,7 @@
       "levels": [
         {
           "levelId": "L42-nur-die-weissen",
-          "concepts": ["bluetensorte"]
+          "concepts": ["bluetensorte", "sensor-bluete-welche"]
         },
         {
           "levelId": "L43-eine-weisse-dabei",

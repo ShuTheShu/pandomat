@@ -1,10 +1,11 @@
 // Learn mode for one level (PD-002, PD-004, ADR-010/030/035): task and test worlds, program (table
 // and graph), debugger on the selected test world. Direct-control levels (difficulty 0) have no
 // program: the learner steers the panda below the world. Level worlds are read-only here.
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { levelMode } from '../../core/types'
 import { t, type MessageKey } from '../../i18n'
 import {
+  demo,
   levelLibrary,
   levelSession,
   navigationStore,
@@ -12,8 +13,10 @@ import {
   useLevelSession,
   useOnboarding,
   useProgramEditor,
+  useDemo,
   useProgress,
 } from '../../state/hooks'
+import { pathEntries, pathEntry } from '../../state/learn-path'
 import { findLevel } from '../../state/level-library'
 import { readWord } from '../../core/acceptor'
 import { selectedTestCase } from '../../state/level-session'
@@ -28,6 +31,7 @@ import { SimulationWorldPane } from '../simulation/SimulationWorldPane'
 import { useMediaQuery } from '../useMediaQuery'
 import { useScrollTopOnViewChange } from '../useScrollTopOnViewChange'
 import { GuidePanel } from './GuidePanel'
+import { LevelCompleteDialog } from './LevelCompleteDialog'
 import { LevelReset } from './LevelReset'
 import { LevelStage } from './LevelStage'
 import { LevelSummary } from './LevelSummary'
@@ -85,6 +89,14 @@ export function LevelPage({ levelId, view }: { readonly levelId: string; readonl
   const entry = level === undefined ? undefined : { level, builtIn }
   // The guided introduction belongs to the first program level; direct control comes before it.
   const firstProgramLevel = useLevelLibrary((s) => s.builtIn.find((l) => levelMode(l) === 'program')?.id)
+  const builtInLevels = useLevelLibrary((s) => s.builtIn)
+  // "Was muss ich jetzt tun?" is large and explained only in the first two program levels of the
+  // path; later it is a small button (tester feedback, ADR-045).
+  const earlyProgramLevels = pathEntries()
+    .map((e) => builtInLevels.find((l) => l.id === e.levelId))
+    .filter((l) => l !== undefined && levelMode(l) === 'program')
+    .slice(0, 2)
+    .map((l) => l?.id)
   const onboardingActive = useOnboarding((s) => s.active)
   const progress = useProgress((s) => s)
   const wide = useMediaQuery('(min-width: 1024px)')
@@ -102,7 +114,8 @@ export function LevelPage({ levelId, view }: { readonly levelId: string; readonl
   }
   return (
     <LevelWorkspace
-      key={resets}
+      // A new level or "Level neu beginnen" mounts a fresh workspace (dialog, guide, demo).
+      key={`${levelId}-${String(resets)}`}
       onReset={() => {
         setResets((n) => n + 1)
       }}
@@ -111,6 +124,7 @@ export function LevelPage({ levelId, view }: { readonly levelId: string; readonl
       wide={wide}
       builtIn={entry.builtIn}
       showOnboarding={onboardingActive && levelId === firstProgramLevel}
+      guideProminent={earlyProgramLevels.includes(levelId)}
       status={t(STATUS_LABELS[statusOf(progress, levelId, entry.level.revision)])}
       newVersion={newVersionAvailable(progress, levelId, entry.level.revision)}
     />
@@ -125,6 +139,7 @@ interface WorkspaceProps {
   readonly showOnboarding: boolean
   readonly status: string
   readonly newVersion: boolean
+  readonly guideProminent: boolean
   /** After "Level neu beginnen": shows the level with its new, empty session. */
   readonly onReset: () => void
 }
@@ -137,9 +152,19 @@ function LevelWorkspace({
   showOnboarding,
   status,
   newVersion,
+  guideProminent,
   onReset,
 }: WorkspaceProps) {
-  const { program, simulation, session } = levelSession(levelId)
+  // While the demo of this level plays, every part of the page shows the demo's own session; the
+  // learner's program stays untouched (ADR-045).
+  const demoSession = useDemo((s) => (s.levelId === levelId ? s.session : undefined))
+  const { program, simulation, session } = demoSession ?? levelSession(levelId)
+  useEffect(
+    () => () => {
+      if (demo().getState().levelId === levelId) demo().getState().stop()
+    },
+    [levelId],
+  )
   const level = useLevelLibrary((s) => findLevel(s, levelId)?.level)
   const selectedId = useLevelSession(session, (s) => s.selectedTestCaseId)
   const customWord = useLevelSession(session, (s) => s.customWord)
@@ -189,6 +214,7 @@ function LevelWorkspace({
         )}
         <LevelReset levelId={levelId} title={level.metadata.title} onReset={onReset} />
       </div>
+      <LevelCompleteDialog level={level} builtIn={builtIn} />
     </header>
   )
   const tutorial = level.guide?.mode === 'tutorial'
@@ -196,7 +222,7 @@ function LevelWorkspace({
   const stepGuide =
     level.guide === undefined ? null : (
       <GuidePanel
-        key={levelId}
+        key={`${levelId}${demoSession === undefined ? '' : '-demo'}`}
         level={level}
         guide={level.guide}
         session={session}
@@ -205,6 +231,9 @@ function LevelWorkspace({
         view={view}
         wide={wide}
         introduce={showOnboarding}
+        prominent={guideProminent}
+        offerDemo={(pathEntry(levelId)?.concepts?.length ?? 0) > 0}
+        demo={demoSession !== undefined}
       />
     )
   // Wide: task above the world. Narrow: the panda's line, then the world, then the task, so the

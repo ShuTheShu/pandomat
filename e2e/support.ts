@@ -1,4 +1,4 @@
-import type { Locator, Page } from '@playwright/test'
+import { expect, type Locator, type Page } from '@playwright/test'
 
 /** Opens the sandbox world editor and waits until the PixiJS scene is ready. */
 export async function openWorldEditor(page: Page, navigate = true): Promise<Locator> {
@@ -31,4 +31,11 @@ export function objectList(page: Page): Locator {
 /** The editable world section of the sandbox. */
 export function worldSection(page: Page): Locator {
   return page.getByRole('region', { name: 'Welt gestalten' })
+}
+
+/** "Super, geschafft!" opens when a built-in level is completed (ADR-045); "Hier bleiben" closes it. */
+export async function stayAfterCompletion(page: Page): Promise<void> {
+  const dialog = page.getByRole('dialog', { name: 'Super, geschafft!' })
+  await dialog.getByRole('button', { name: 'Hier bleiben' }).click()
+  await expect(dialog).toBeHidden()
 }

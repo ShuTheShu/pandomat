@@ -386,7 +386,6 @@
     "rule": "Regel {n}",
     "ruleIn": "Regel {n} in „{state}“",
     "rulesCaption": "Regeln von „{state}“",
-    "readRule": "Lies jede Zeile als Satz: Wenn die Sensoren so stehen, dann mache die Aktion und mach im Folgezustand weiter.",
     "arrange": "Automatisch anordnen",
     "arrangeHint": "Ordnet das Diagramm neu: Der Startzustand steht links, Regeln führen nach rechts, keine Kante läuft durch einen Zustand. Bis du einen Zustand verschiebst, ordnet es sich nach jeder Änderung selbst.",
     "addStateHint": "Ein neuer Zustand hilft, wenn sich der Panda etwas merken oder mehrere Aktionen nacheinander machen soll.",
@@ -404,8 +403,7 @@
     "splitStateName": "{state} · Schritt {n}",
     "deleteRule": "{rule} löschen",
     "stop": "Stopp",
-    "noRules": "Noch keine Regeln. Eine Regel sagt: Wenn die Sensoren das melden, dann mache diese Aktion und mach mit diesem Zustand weiter. Ohne passende Regel stoppt der Lauf mit einem Fehler.",
-    "noSensors": "Keine Sensoren gewählt: Eine Regel gilt dann immer. Wähle Sensoren, wenn der Panda in diesem Zustand auf etwas reagieren soll.",
+    "noRules": "Noch keine Regel.",
     "always": "immer",
     "active": "aktiv",
     "lastRule": "zuletzt ausgeführt",
@@ -424,7 +422,9 @@
     "ruleDetails": "Regel bearbeiten",
     "ruleFrom": "{rule}, von „{state}“",
     "closeDetails": "Auswahl aufheben",
-    "trapStateName": "Falle"
+    "trapStateName": "Falle",
+    "sensors": "Sensoren",
+    "newStateTarget": "+ Neuer Zustand"
   },
   "sandbox": {
     "heading": "Sandbox",
@@ -651,7 +651,12 @@
     "suggested": "als Nächstes empfohlen",
     "newVersionShort": "neue Version",
     "chapter": "Kapitel {n}",
-    "chapterProgress": "{done} von {total} geschafft"
+    "chapterProgress": "{done} von {total} geschafft",
+    "completeDialog": {
+      "title": "Super, geschafft!",
+      "text": "Du hast „{title}“ gelöst. Der Panda freut sich auf das nächste Level.",
+      "stay": "Hier bleiben"
+    }
   },
   "level": {
     "views": "Ansichten des Levels",
@@ -1011,6 +1016,18 @@
       "testAll": "Diese Welt klappt! Klicke jetzt auf „Alle Welten testen“. Erst wenn der Panda alle Welten schafft, ist das Level gelöst.",
       "testAllWords": "Dieses Wort klappt! Klicke jetzt auf „Alle Wörter testen“. Erst wenn alle Urteile stimmen, ist das Level gelöst."
     }
+  },
+  "demo": {
+    "heading": "Vorführung: So geht es",
+    "note": "Schau zu: Der Panda baut das Programm Schritt für Schritt. Dein eigenes Programm bleibt, wie es ist.",
+    "offer": "Neu hier? Schau erst zu, wie es geht – danach baust du es selbst.",
+    "watch": "Vorführung ansehen",
+    "watchShort": "Vorführen",
+    "pause": "Anhalten",
+    "resume": "Weiter",
+    "stop": "Beenden",
+    "done": "Fertig! So baut man das Programm. Jetzt bist du dran.",
+    "yourTurn": "Jetzt selbst probieren"
   },
   "profiles": {
     "heading": "Profile",

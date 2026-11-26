@@ -28,7 +28,11 @@ function StateSection({ store, automaton, diagnostics, active, state }: Props & 
   const rules = automaton.transitions.filter((x) => x.from === state.id)
   const isStart = automaton.startStateId === state.id
   const overlaps = overlappingRules(diagnostics)
-  const own = diagnosticsFor(automaton, diagnostics, state.id)
+  // Fewer words in the table (tester feedback, ADR-045): a state without rules only says so; its
+  // warnings ("cases without a rule") stay in the list of notes below the program.
+  const own = diagnosticsFor(automaton, diagnostics, state.id).filter(
+    (d) => rules.length > 0 || d.severity === 'error',
+  )
   const captionId = `rules-${state.id}`
   return (
     <section
@@ -63,8 +67,6 @@ function StateSection({ store, automaton, diagnostics, active, state }: Props & 
         </button>
       </header>
       <SensorPicker store={store} automaton={automaton} stateId={state.id} />
-      {state.selectedSensors.length === 0 && <p className="muted">{t('program.noSensors')}</p>}
-      {rules.length > 0 && <p className="muted read-rule">{t('program.readRule')}</p>}
       <div className="table-scroll">
         <table className="rules-table">
           <caption id={captionId}>{t('program.rulesCaption', { state: state.name })}</caption>

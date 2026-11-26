@@ -11,41 +11,13 @@ import {
   initialProgramEditorState,
 } from '../../src/state/program-editor'
 import { checkLevel, checkTestCase } from '../../src/simulation/level-checker'
+import { followGuideStep } from '../../src/state/guide-demo'
 
 const guided = BUILTIN_LEVELS.filter((l) => l.guide !== undefined)
 
-/** Does what a step asks for, like a learner who follows the guide. */
+/** Does what a step asks for, like a learner who follows the guide (the same code plays the demo). */
 function follow(step: GuideStep, store: ReturnType<typeof createProgramEditorStore>): void {
-  const s = store.getState()
-  const a = currentAutomaton(s)
-  const stateId = (i: number) => a.states[i]?.id ?? ''
-  const ruleId = (state: number, rule: number) =>
-    a.transitions.filter((t) => t.from === stateId(state))[rule]?.id ?? ''
-  const d = step.done
-  switch (d.type) {
-    case 'stateCount':
-      for (let n = a.states.length; n < d.min; n++) store.getState().addState()
-      return
-    case 'sensors':
-      for (const sensor of d.sensors) s.toggleSensor(stateId(d.state), sensor)
-      return
-    case 'ruleCount':
-      s.addTransition(stateId(d.state))
-      return
-    case 'condition':
-      s.setCondition(ruleId(d.state, d.rule), d.sensor, d.value)
-      return
-    case 'action':
-      s.setAction(ruleId(d.state, d.rule), d.action ?? undefined)
-      return
-    case 'target':
-      s.setTarget(ruleId(d.state, d.rule), d.to < 0 ? 'STOP' : stateId(d.to))
-      return
-    case 'confirm':
-    case 'ran':
-    case 'passed':
-      return
-  }
+  followGuideStep(step, store)
 }
 
 function passedMain(level: Level, store: ReturnType<typeof createProgramEditorStore>): boolean {

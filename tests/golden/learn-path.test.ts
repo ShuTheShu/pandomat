@@ -13,6 +13,7 @@ import {
 } from '../../src/content/learn-path'
 import { BUILTIN_LEVELS } from '../../src/content/levels'
 import { levelMode } from '../../src/core/types'
+import { sensorsAvailableAt } from '../../src/state/learn-path'
 import { referenceSolutions } from './fixtures'
 
 const entries = pathEntries()
@@ -121,5 +122,49 @@ describe('readability for children from 10 years', () => {
   it('addresses the learner with "du", never with "Sie"', () => {
     const formal = texts.filter(([, text]) => /\b(Sie|Ihr|Ihre|Ihnen)\b/.test(text)).map(([where]) => where)
     expect(formal).toEqual([])
+  })
+})
+
+describe('sensors one after the other (ADR-045)', () => {
+  const solutions = referenceSolutions()
+  const sensorTerms = GLOSSARY.filter((t) => t.sensor !== undefined)
+
+  it('every sensor has a term, introduced exactly once on the path', () => {
+    expect(sensorTerms.map((t) => t.sensor).sort()).toEqual(
+      ['blossomKind', 'bonsaiFront', 'onBlossom', 'rockFront', 'rockLeft', 'rockRight'].sort(),
+    )
+    for (const term of sensorTerms)
+      expect(
+        entries.filter((e) => e.concepts?.includes(term.id)),
+        term.id,
+      ).toHaveLength(1)
+  })
+
+  it('the first program levels offer no sensor; each level offers what its reference solution needs', () => {
+    expect(sensorsAvailableAt('L04-bluete-ablegen')).toEqual([])
+    expect(sensorsAvailableAt('L16-kehrtwende')).toEqual([])
+    expect(sensorsAvailableAt('L48-anleitung-bis-zum-felsen')).toEqual(['rockFront'])
+    expect(sensorsAvailableAt('L02-eine-bluete')).toEqual(['rockFront', 'onBlossom'])
+    expect(sensorsAvailableAt('eigenes-level')).toBeUndefined()
+    for (const level of BUILTIN_LEVELS.filter((l) => levelMode(l) === 'program')) {
+      const used = new Set(
+        solutions.find((s) => s.levelId === level.id)?.automaton.states.flatMap((s) => s.selectedSensors) ??
+          [],
+      )
+      const available = sensorsAvailableAt(level.id) ?? []
+      for (const sensor of used) expect(available, `${level.id} needs ${sensor}`).toContain(sensor)
+    }
+  })
+
+  it('a sensor is introduced in a level whose reference solution uses it', () => {
+    for (const term of sensorTerms) {
+      const entry = entries.find((e) => e.concepts?.includes(term.id))
+      const level = BUILTIN_LEVELS.find((l) => l.id === entry?.levelId)
+      if (level?.acceptor !== undefined) continue
+      const used = solutions
+        .find((s) => s.levelId === entry?.levelId)
+        ?.automaton.states.flatMap((s) => s.selectedSensors)
+      expect(used, term.id).toContain(term.sensor)
+    }
   })
 })

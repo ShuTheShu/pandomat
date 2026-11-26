@@ -60,6 +60,11 @@ export interface ProgramEditorState {
   readonly acceptor?: AcceptorContext
   /** Levels without white blossoms do not offer the sensor "Blüte?" (PD-012, concept §2.4). */
   readonly hideBlossomKind?: boolean
+  /**
+   * Levels of the learning path offer only the sensors introduced so far (ADR-045); undefined means
+   * every sensor (sandbox, own levels). Sensors a state already uses always stay visible.
+   */
+  readonly availableSensors?: readonly SensorId[]
 }
 
 /** In help stages 3-4 a new state's end of word is already "no"; in stages 1-2 it stays open. */
@@ -148,6 +153,22 @@ function edit(
   }
 }
 
+/** Adds a state named like "Zustand hinzufügen" would and applies `then` with its id, as one edit. */
+function withNewState(
+  s: ProgramEditorState,
+  then: (a: Automaton, stateId: string) => AutomatonEdit,
+): ProgramEditorState {
+  const id = nextId(
+    's',
+    currentAutomaton(s).states.map((st) => st.id),
+  )
+  const decided = s.acceptor !== undefined && decidedByDefault(s.acceptor)
+  return edit(s, (a) => {
+    const added = addState(a, id, defaultStateName(id), decided)
+    return added.ok ? then(added.automaton, id) : added
+  })
+}
+
 /** Keeps a selection only while its element exists. */
 function validSelection(selection: Selection, a: Automaton): Selection {
   if (selection === undefined) return undefined
@@ -164,6 +185,8 @@ export interface ProgramEditorActions {
   addTransition(from: string, to?: string): void
   removeTransition(id: string): void
   setTarget(id: string, to: string): void
+  /** "Neuer Zustand …" in the target choice (ADR-045): adds a state and makes it the target, one undo step. */
+  setTargetToNewState(id: string): void
   setCondition(id: string, sensor: SensorId, value: ConditionValue): void
   /** Sets the one action of a rule (PD-011); `undefined` means "no action". */
   setAction(id: string, action: ActionId | undefined): void
@@ -176,6 +199,8 @@ export interface ProgramEditorActions {
   setAccepting(id: string, accepting: boolean | undefined): void
   /** Acceptors: table cell "bei ‹Zeichen›" (target state, or no rule). */
   setSymbolTarget(stateId: string, symbol: WordSymbol, to: string | undefined): void
+  /** Acceptors: "Neuer Zustand …" in a table cell, like `setTargetToNewState`. */
+  setSymbolTargetToNewState(stateId: string, symbol: WordSymbol): void
   /** Acceptors: "Fangzustand ergänzen" for every missing rule. */
   addTrapState(): void
   /** Sandbox acceptors: another alphabet or help stage; the automaton stays as it is. */
@@ -253,6 +278,9 @@ export function createProgramEditorStore(initial: ProgramEditorState = initialPr
       setTarget: (id, to) => {
         update((s) => edit(s, (a) => setTransitionTarget(a, id, to)))
       },
+      setTargetToNewState: (id) => {
+        update((s) => withNewState(s, (a, stateId) => setTransitionTarget(a, id, stateId)))
+      },
       setCondition: (id, sensor, value) => {
         update((s) => edit(s, (a) => setCondition(a, id, sensor, value)))
       },
@@ -321,6 +349,17 @@ export function createProgramEditorStore(initial: ProgramEditorState = initialPr
             symbolTargetIdCount(alphabet),
           )
           return edit(s, (x) => setSymbolTarget(x, stateId, symbol, to, alphabet, ids))
+        })
+      },
+      setSymbolTargetToNewState: (stateId, symbol) => {
+        update((s) => {
+          const alphabet = s.acceptor?.alphabet ?? ['none', 'pink']
+          const ids = freeIds(
+            't',
+            currentAutomaton(s).transitions.map((tr) => tr.id),
+            symbolTargetIdCount(alphabet),
+          )
+          return withNewState(s, (a, to) => setSymbolTarget(a, stateId, symbol, to, alphabet, ids))
         })
       },
       addTrapState: () => {

@@ -1,6 +1,7 @@
 // "Was muss ich jetzt tun?" while testing and debugging, and "Level neu beginnen" (ADR-043), in
 // every browser/viewport project. The first program level "Blüte ablegen" has two test worlds.
 import { expect, test, type Page } from '@playwright/test'
+import { stayAfterCompletion } from './support'
 
 const L04 = 'L04-bluete-ablegen'
 const narrow = (page: Page) => (page.viewportSize()?.width ?? 0) < 1024
@@ -51,6 +52,7 @@ test('the help follows a running, paused and outdated test up to "Alle Welten te
   await expect(guide(page)).toContainText('Klicke jetzt auf „Alle Welten testen“')
   await page.getByRole('button', { name: /Alle Welten testen/ }).click()
   await expect(page.getByText('Level geschafft!')).toBeVisible()
+  await stayAfterCompletion(page)
   await expect(guide(page)).toContainText('Geschafft! Du hast alles erledigt')
 })
 
@@ -79,6 +81,7 @@ test('"Level neu beginnen" resets program, hints, guide and progress of this lev
   await expect(stage(page).locator('.result-banner')).toContainText('Bestanden!', { timeout: 20_000 })
   await page.getByRole('button', { name: /Alle Welten testen/ }).click()
   await expect(page.getByText('Level geschafft!')).toBeVisible()
+  await stayAfterCompletion(page)
 
   await page.getByRole('button', { name: 'Level neu beginnen' }).click()
   await expect(page.getByText(/„Blüte ablegen“ wirklich neu beginnen\?/)).toBeVisible()

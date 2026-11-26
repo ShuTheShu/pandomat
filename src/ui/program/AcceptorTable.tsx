@@ -13,7 +13,7 @@ import type { ProgramEditorStoreApi } from '../../state/hooks'
 import { Icon } from '../icons'
 import { symbolLabel } from './acceptor-labels'
 import { SymbolGlyph } from '../simulation/WordBar'
-import { StateNameInput } from './controls'
+import { NEW_STATE, StateNameInput } from './controls'
 import type { ActiveMarks } from './TransitionTable'
 
 interface Props {
@@ -61,6 +61,10 @@ export function SymbolTargetSelect({
         value={rule?.to ?? ''}
         aria-label={t('acceptor.table.cellFor', { symbol: label, state: state.name })}
         onChange={(e) => {
+          if (e.target.value === NEW_STATE) {
+            store.getState().setSymbolTargetToNewState(state.id, symbol)
+            return
+          }
           const to = e.target.value === '' ? undefined : e.target.value
           store.getState().setSymbolTarget(state.id, symbol, to)
         }}
@@ -71,6 +75,7 @@ export function SymbolTargetSelect({
             {t('acceptor.table.goTo', { state: s.name })}
           </option>
         ))}
+        <option value={NEW_STATE}>{t('program.newStateTarget')}</option>
       </select>
     </div>
   )

@@ -2,7 +2,7 @@
 // acceptance EDIT-01..04, PROG-01..04, REF-05; owner feedback on M5) in every browser/viewport project.
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { openWorldEditor } from './support'
+import { openWorldEditor, stayAfterCompletion } from './support'
 
 const narrow = (page: Page) => (page.viewportSize()?.width ?? 0) < 1024
 const L01 = 'Vor dem Felsen anhalten'
@@ -134,7 +134,12 @@ test('a direct-control level: steer the panda, take back, finish and continue', 
   // content process (tool limit, docs/testing/accessibility-audit.md).
   await expectAccessible(page, 'direct level')
   await expect(page.locator('.level-summary').getByRole('status')).toContainText('Level geschafft!')
-  await page.locator('.level-summary').getByRole('link', { name: 'Weiter mit „Blüten pflanzen“' }).click()
+  // The dialog "Super, geschafft!" leads on (ADR-045); the link in the summary says the same.
+  await expect(page.locator('.level-summary')).toContainText('Weiter mit „Blüten pflanzen“')
+  await page
+    .getByRole('dialog', { name: 'Super, geschafft!' })
+    .getByRole('link', { name: 'Weiter mit „Blüten pflanzen“' })
+    .click()
   await expect(page.getByRole('heading', { level: 1, name: 'Blüten pflanzen' })).toBeVisible()
 })
 
@@ -194,6 +199,7 @@ test('"Alle Welten testen" unlocks after the selected world passed; passing all 
   await expect(summary(page).getByRole('status')).toContainText('Level geschafft!')
   await expect(page.locator('.level-header')).toContainText('Abgeschlossen ✓')
   await expect(summary(page).getByRole('link', { name: 'Weiter mit „Eine Blüte aufnehmen“' })).toBeVisible()
+  await stayAfterCompletion(page)
 
   // Changing the program makes the results outdated instead of silently keeping them.
   await levelView(page, 'Tabelle')

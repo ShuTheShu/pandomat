@@ -92,7 +92,6 @@ export function SelectionDetails({ store, automaton, selection }: Props) {
         <h3>{title}</h3>
         {close}
       </header>
-      {(source?.selectedSensors.length ?? 0) === 0 && <p className="muted">{t('program.noSensors')}</p>}
       <div className="condition-grid">
         {source?.selectedSensors.map((sensor) => (
           <label key={sensor} className="field">

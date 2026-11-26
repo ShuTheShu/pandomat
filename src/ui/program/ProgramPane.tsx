@@ -84,21 +84,26 @@ export function ProgramPane({ store, simulation, view, helpAtStart = true }: Pro
     }
   }
 
+  const addStateButton = (
+    <button
+      type="button"
+      className="tool-button add-state-button"
+      data-guide="addState"
+      title={t('program.addStateHint')}
+      onClick={() => {
+        s().addState()
+      }}
+    >
+      <Icon name="plus" />
+      <span>{t('program.addState')}</span>
+    </button>
+  )
+
   return (
     <div className="program-pane" onKeyDown={onKeyDown}>
       <div className="program-toolbar">
-        <button
-          type="button"
-          className="tool-button"
-          data-guide="addState"
-          title={t('program.addStateHint')}
-          onClick={() => {
-            s().addState()
-          }}
-        >
-          <Icon name="plus" />
-          <span>{t('program.addState')}</span>
-        </button>
+        {/* In the table "Zustand hinzufügen" sits below the states, where the next one appears. */}
+        {view === 'graph' && addStateButton}
         {view === 'graph' && (
           <button
             type="button"
@@ -169,6 +174,39 @@ export function ProgramPane({ store, simulation, view, helpAtStart = true }: Pro
           </button>
         </div>
       )}
+      {view === 'table' && acceptor !== undefined && view_ !== undefined ? (
+        <AcceptorTable store={store} automaton={automaton} context={acceptor} view={view_} active={active} />
+      ) : view === 'table' ? (
+        <TransitionTable store={store} automaton={automaton} diagnostics={diagnostics} active={active} />
+      ) : (
+        <div className="graph-layout">
+          <Suspense fallback={<p className="loading">{t('worldEditor.loading')}</p>}>
+            <ProgramGraph
+              store={store}
+              automaton={automaton}
+              layout={layout}
+              diagnostics={diagnostics}
+              active={active}
+              selection={selection}
+              {...(acceptor === undefined || view_ === undefined
+                ? {}
+                : { acceptor: { context: acceptor, view: view_ } })}
+            />
+          </Suspense>
+          {acceptor !== undefined && view_ !== undefined ? (
+            <AcceptorDetails
+              store={store}
+              automaton={automaton}
+              context={acceptor}
+              view={view_}
+              selection={selection}
+            />
+          ) : (
+            <SelectionDetails store={store} automaton={automaton} selection={selection} />
+          )}
+        </div>
+      )}
+      {view === 'table' && addStateButton}
       <details className="diagnostics-summary" open={report.errors.length > 0}>
         <summary>
           {t('program.diagnosticsHeading')}: {tPlural('program.errors', report.errors.length)},{' '}
@@ -207,38 +245,6 @@ export function ProgramPane({ store, simulation, view, helpAtStart = true }: Pro
           </ul>
         )}
       </details>
-      {view === 'table' && acceptor !== undefined && view_ !== undefined ? (
-        <AcceptorTable store={store} automaton={automaton} context={acceptor} view={view_} active={active} />
-      ) : view === 'table' ? (
-        <TransitionTable store={store} automaton={automaton} diagnostics={diagnostics} active={active} />
-      ) : (
-        <div className="graph-layout">
-          <Suspense fallback={<p className="loading">{t('worldEditor.loading')}</p>}>
-            <ProgramGraph
-              store={store}
-              automaton={automaton}
-              layout={layout}
-              diagnostics={diagnostics}
-              active={active}
-              selection={selection}
-              {...(acceptor === undefined || view_ === undefined
-                ? {}
-                : { acceptor: { context: acceptor, view: view_ } })}
-            />
-          </Suspense>
-          {acceptor !== undefined && view_ !== undefined ? (
-            <AcceptorDetails
-              store={store}
-              automaton={automaton}
-              context={acceptor}
-              view={view_}
-              selection={selection}
-            />
-          ) : (
-            <SelectionDetails store={store} automaton={automaton} selection={selection} />
-          )}
-        </div>
-      )}
       {/* Below the program (owner feedback, ADR-044): the table or graph comes first. */}
       {acceptor === undefined ? (
         <ProgramHelp view={view} openAtStart={helpAtStart && automaton.transitions.length === 0} />
