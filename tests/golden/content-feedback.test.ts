@@ -94,3 +94,33 @@ describe('#14 several test worlds only after „Testwelt“ is introduced', () =
     expect(solves(id, reference(id))).toBe(true)
   })
 })
+
+describe('#24 „egal“ and the debugger are needed in „Die Blüte am Felsen“', () => {
+  const id = 'L03-zwei-blueten'
+
+  it('the given program passes the main world but finds no rule on the blossom before the rock', () => {
+    const start = level(id).start
+    expect(start?.purpose).toBe('fix')
+    if (start === undefined) throw new Error('no start program')
+    const result = checkLevel(level(id), start.automaton)
+    if (!result.ok) throw new Error('the start program must run')
+    const byWorld = new Map(result.check.results.map((r) => [r.testCaseId, r]))
+    expect(byWorld.get('main')?.outcome).toBe('pass')
+    const failing = result.check.results.find((r) => r.outcome !== 'pass')
+    expect(failing?.testCaseId).toBe('variant-1')
+    expect(failing?.diagnostic?.code).toBe('NO_MATCHING_TRANSITION')
+  })
+
+  it('setting one condition to „egal“ repairs it; the reference does exactly that', () => {
+    const start = level(id).start?.automaton
+    if (start === undefined) throw new Error('no start program')
+    const fixed: Automaton = {
+      ...start,
+      transitions: start.transitions.map((t, i) =>
+        i === 0 ? { ...t, conditions: { ...t.conditions, rockFront: 'any' } } : t,
+      ),
+    }
+    expect(solves(id, fixed)).toBe(true)
+    expect(reference(id).transitions.some((t) => Object.values(t.conditions).includes('any'))).toBe(true)
+  })
+})

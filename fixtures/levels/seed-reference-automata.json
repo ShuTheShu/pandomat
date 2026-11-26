@@ -660,16 +660,16 @@
     },
     {
       "levelId": "L03-zwei-blueten",
-      "revision": 2,
+      "revision": 3,
       "automaton": {
         "startStateId": "S0",
         "states": [
           {
             "id": "S0",
-            "name": "Start",
+            "name": "Sammeln",
             "selectedSensors": [
-              "rockFront",
-              "onBlossom"
+              "onBlossom",
+              "rockFront"
             ]
           }
         ],
@@ -679,8 +679,8 @@
             "from": "S0",
             "to": "S0",
             "conditions": {
-              "rockFront": "any",
-              "onBlossom": true
+              "onBlossom": true,
+              "rockFront": "any"
             },
             "actions": [
               "pickBlossom"
@@ -689,24 +689,24 @@
           {
             "id": "t2",
             "from": "S0",
-            "to": "STOP",
-            "conditions": {
-              "rockFront": true,
-              "onBlossom": false
-            },
-            "actions": []
-          },
-          {
-            "id": "t3",
-            "from": "S0",
             "to": "S0",
             "conditions": {
-              "rockFront": false,
-              "onBlossom": false
+              "onBlossom": false,
+              "rockFront": false
             },
             "actions": [
               "move"
             ]
+          },
+          {
+            "id": "t3",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "onBlossom": false,
+              "rockFront": true
+            },
+            "actions": []
           }
         ]
       }

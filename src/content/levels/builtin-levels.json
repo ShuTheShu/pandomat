@@ -2460,14 +2460,59 @@
       "format": "panda-garden-level",
       "schemaVersion": 1,
       "id": "L03-zwei-blueten",
-      "revision": 2,
+      "revision": 3,
       "metadata": {
-        "title": "Mehrere Blüten",
-        "description": "In gerader Linie vor dir liegen zwei Blüten, dahinter steht ein Felsen. Sammle unterwegs alle Blüten ein und halte direkt vor dem Felsen an. Die Abstände sind in jeder Testwelt anders.",
+        "title": "Die Blüte am Felsen",
+        "description": "In gerader Linie vor dir liegen zwei Blüten, dahinter steht ein Felsen. Das Programm hier soll unterwegs alle Blüten einsammeln und direkt vor dem Felsen anhalten. In der Hauptwelt klappt das. In „Blüte am Felsen“ liegt eine Blüte direkt vor dem Felsen. Dort geht etwas schief. Finde den Fehler mit dem Debugger und repariere ihn. Eine Änderung genügt.",
         "difficulty": 2,
-        "story": "Zwei Blüten auf einmal? Ich nehme beide!",
+        "story": "Vor dem Felsen liegt noch eine Blüte. Warum bleibe ich da hängen?",
         "author": "Panda Garden",
         "tags": ["grundlagen"]
+      },
+      "start": {
+        "purpose": "fix",
+        "automaton": {
+          "startStateId": "S0",
+          "states": [
+            {
+              "id": "S0",
+              "name": "Sammeln",
+              "selectedSensors": ["onBlossom", "rockFront"]
+            }
+          ],
+          "transitions": [
+            {
+              "id": "t1",
+              "from": "S0",
+              "to": "S0",
+              "conditions": {
+                "onBlossom": true,
+                "rockFront": false
+              },
+              "actions": ["pickBlossom"]
+            },
+            {
+              "id": "t2",
+              "from": "S0",
+              "to": "S0",
+              "conditions": {
+                "onBlossom": false,
+                "rockFront": false
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "t3",
+              "from": "S0",
+              "to": "STOP",
+              "conditions": {
+                "onBlossom": false,
+                "rockFront": true
+              },
+              "actions": []
+            }
+          ]
+        }
       },
       "testCases": [
         {
@@ -2522,7 +2567,7 @@
         },
         {
           "id": "variant-1",
-          "name": "Testwelt 2",
+          "name": "Blüte am Felsen",
           "role": "additional",
           "required": true,
           "visibility": "visible",
@@ -2572,10 +2617,40 @@
         }
       ],
       "hints": [
-        "Hier brauchst du zwei Sensoren: „Auf Blüte“ und „Felsen vorne“.",
-        "Auf Blüte: aufheben und im Zustand bleiben. Der Felsen ist dabei egal.",
-        "Keine Blüte und kein Felsen: Vorwärts. Keine Blüte, aber Felsen vorne: Stopp."
-      ]
+        "Teste „Blüte am Felsen“. Klicke dann auf „… debuggen“ und gehe mit „Einzelschritt“ bis zur letzten Blüte.",
+        "Auf der letzten Blüte steht vorne der Felsen. Für „Auf Blüte: ja“ und „Felsen vorne: ja“ gibt es keine Regel.",
+        "Die Regel mit „Blüte aufheben“ soll immer gelten, wenn du auf einer Blüte stehst. Stelle bei ihr „Felsen vorne“ auf „egal“."
+      ],
+      "guide": {
+        "mode": "onRequest",
+        "steps": [
+          {
+            "text": "Auf der Blüte direkt vor dem Felsen passt keine Regel. Die erste Regel von {state0} hebt Blüten auf, aber nur ohne Felsen. Stelle bei ihr „Felsen vorne“ auf „egal“.",
+            "target": {
+              "kind": "condition",
+              "state": 0,
+              "rule": 0,
+              "sensor": "rockFront"
+            },
+            "done": {
+              "type": "condition",
+              "state": 0,
+              "rule": 0,
+              "sensor": "rockFront",
+              "value": "any"
+            }
+          },
+          {
+            "text": "Repariert? Klicke auf den grünen Knopf „… testen“ und schau dem Panda zu.",
+            "target": {
+              "kind": "testWorld"
+            },
+            "done": {
+              "type": "passed"
+            }
+          }
+        ]
+      }
     },
     {
       "format": "panda-garden-level",

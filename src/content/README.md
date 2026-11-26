@@ -11,6 +11,7 @@ Most levels ask the learner to build a program from an empty table. The first wa
 | `L54-was-passiert` „Was passiert?“ | predict: end cell, facing, outcome „Fehler“ (error) | 2 „Erste Programme“, after L01 (moved from after L16 so that no level before L48 shows two worlds) | main |
 | `L55-hoert-er-auf` „Hört der Panda auf?“ | predict: end cells, outcome „hört nie auf“ (never stops, a proven cycle) | 2, after L54 | main |
 | `L56-loch-in-der-reihe` „Das Loch in der Reihe“ | fix (`start.purpose: 'fix'`) | 3 „Blüten sammeln und pflanzen“, after L17 | main |
+| `L03-zwei-blueten` „Die Blüte am Felsen“ (revision 3) | fix: the bug shows only where a blossom lies right before the rock; the debugger finds it, „egal“ repairs it | 3, after L56 | main |
 | `L57-ergaenze-bonsai` „Ergänze: Bonsai suchen“ | complete, the first state locked | 4 „Bonsai im Kübel“, directly before L08 | main |
 | `L09-spiegelbild` „Spiegelbild“ (revision 2) | continue from L07; only sensors, conditions and actions may change | 5 „Wege finden“ | main |
 | `L58-die-verflixte-dritte` „Die verflixte dritte Blüte“ | fix; the bug shows only where the third blossom lies next to the second | 6 „Zählen und merken“, after L25 and its puzzle L26 | main |
@@ -25,7 +26,7 @@ Content rules for these levels:
 
 - **Before the first level of each type** there is an introduction: L54 (predict), L56 (fix), L57 (complete), L09 (continue, a new section in its existing introduction), L63 (distinguish). L55 introduces „Endlosschleife“ (infinite loop); L61 has a short page of its own.
 - **Answers are never stored** for predict levels; `expectedAnswer` computes them from the given program. Question runs have at most 30 steps, except „Wie endet der Lauf?“ (How does the run end?).
-- **Fix and complete start programs fail** at least one required world. A fix level's bug lies in one cell: in L56 the rule at the rock lacks „Blüte ablegen“ (put down blossom); in L58 the rule on the second blossom moves two fields and jumps over a third blossom right next to it.
+- **Fix and complete start programs fail** at least one required world. A fix level's bug lies in one cell: in L56 the rule at the rock lacks „Blüte ablegen“ (put down blossom); in L03 the rule that picks blossoms up requires „Felsen vorne: nein“ instead of „egal“, so no rule fits on the blossom before the rock; in L58 the rule on the second blossom moves two fields and jumps over a third blossom right next to it.
 - **Continue levels start with the predecessor's reference** (`start.automaton`), and their references keep the state and rule ids of that program, so the locks compare by id.
 - **Guides:** L56, L57 and the rewritten guide of L50 start from the level's start program; `tests/golden/level-guides.test.ts` follows them from there. The tutorial L49 is followed by L57 (with a guide on request), then by L08.
 - **L60 has one program,** because a predict level shows exactly one: it asks for end cell and step count of the one-action chain of „Kehrtwende“ (U-turn). The task text names the step count of the sequence program („Das war ein Schritt“), so the learner compares „gleiche Wirkung, mehr Schritte“ (same effect, more steps) without a second program.
@@ -38,4 +39,4 @@ Content rules for these levels:
 Each new concept is needed by the task that introduces it, explained before, and practised after. Checked in `tests/golden/content-feedback.test.ts`.
 
 - **One world until „Testwelt“** (#14): every level before L48 „Anleitung: Bis zum Felsen“ has exactly one test world (L04, L05, L47, L15 and L16 lost their second, direction-only world in revision 2). L48 introduces test worlds and the first sensor together, because the different rock distances are what make the sensor necessary; counting steps passes no sensorless program there. A program level with one world shows no „Alle Welten testen“.
-
+- **„egal“ and the debugger are needed where they are introduced** (#24): L03 became a „Finde den Fehler“ level. Its given program passes the main world and stops with „Keine passende Regel“ (no matching rule) in „Blüte am Felsen“; the debugger shows the panda on the blossom with the rock ahead, and setting one condition to „egal“ repairs it. The introduction lets the learner set „egal“ in its example („Probier es aus“), and the introduction of L48 already says that „egal“ in the condition list comes later.

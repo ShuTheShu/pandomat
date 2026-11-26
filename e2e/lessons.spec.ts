@@ -88,6 +88,16 @@ test('renaming states and adding states are introduced with examples to try', as
   await expectAccessible(page, 'introduction L49 states')
 })
 
+test('„egal“ is introduced with an example to try (tester feedback #24)', async ({ page }) => {
+  await page.goto('/#/learn/L03-zwei-blueten/intro')
+  await expect(page.getByRole('heading', { level: 1, name: '„egal“ und der Debugger' })).toBeVisible()
+  const any = example(page, '„egal“')
+  await expect(task(page, '„egal“')).not.toContainText('Geschafft!')
+  await any.getByLabel('Auf Blüte für Regel 1 in „Umschauen“').selectOption('any')
+  await expect(task(page, '„egal“')).toContainText('Geschafft!')
+  await expectAccessible(page, 'introduction L03')
+})
+
 test('several actions in one rule are introduced with an example to try (PD-011)', async ({ page }) => {
   await page.goto('/#/learn/L47-anleitung-zwei-schritte/intro')
   await expect(page.getByRole('heading', { level: 1, name: 'Mehrere Schritte nacheinander' })).toBeVisible()
@@ -170,7 +180,7 @@ test('the introduction ends with three ways into the level and says that help st
   )
   await expect(help.locator('.guide-text')).toContainText('Setze bei Zustand 1 den Haken bei „Auf Blüte“')
   // A level without a guide offers only to try it alone.
-  await page.goto('/#/learn/L03-zwei-blueten/intro')
+  await page.goto('/#/learn/L20-versteckte-bluete/intro')
   await expect(page.getByRole('link', { name: 'Ich probiere es gleich selbst' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Schritt für Schritt mit Anleitung' })).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Erst zuschauen: Vorführung' })).toHaveCount(0)

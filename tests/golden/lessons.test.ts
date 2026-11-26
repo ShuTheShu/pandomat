@@ -158,6 +158,16 @@ function solved(check: LessonCheck, a: Automaton): Automaton {
         }),
       }
     }
+    case 'condition': {
+      const rule = a.transitions.filter((t) => t.from === a.states[check.state]?.id)[check.rule]
+      expect(rule).toBeDefined()
+      return {
+        ...a,
+        transitions: a.transitions.map((t) =>
+          t === rule ? { ...t, conditions: { ...t.conditions, [check.sensor]: check.value } } : t,
+        ),
+      }
+    }
     case 'view':
       return a
     default:

@@ -16,6 +16,11 @@ test('the first program levels offer no sensor; sensors come one after the other
   await expect(picker.getByRole('checkbox', { name: 'Felsen vorne' })).toBeVisible()
   await page.goto('/#/learn/L02-eine-bluete/table')
   await expect(picker.getByRole('checkbox')).toHaveCount(2)
+  // „Die versteckte Blüte“ withholds „Auf Blüte“ (tester feedback #20, ADR-105).
+  await page.goto('/#/learn/L20-versteckte-bluete/table')
+  await expect(picker.getByRole('checkbox')).toHaveCount(2)
+  await expect(picker.getByRole('checkbox', { name: 'Bonsai vorne' })).toBeVisible()
+  await expect(picker.getByRole('checkbox', { name: 'Auf Blüte' })).toHaveCount(0)
   // The sandbox keeps every sensor.
   await page.goto('/#/sandbox/table')
   await expect(picker.getByRole('checkbox', { name: 'Felsen rechts' })).toBeVisible()

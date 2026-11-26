@@ -221,8 +221,8 @@
           "heading": "„egal“",
           "terms": ["egal"],
           "paragraphs": [
-            "Manchmal ist ein Sensor für eine Regel unwichtig. Dann stellst du ihn auf „egal“, und die Regel gilt bei „ja“ und bei „nein“.",
-            "Im Beispiel dreht sich der Panda, solange vorne frei ist – ob er auf einer Blüte steht, ist dabei egal."
+            "Eine Bedingung hat drei Werte: „ja“, „nein“ und „egal“. Bei „egal“ gilt die Regel bei „ja“ und bei „nein“.",
+            "Im Beispiel dreht sich der Panda, solange vorne frei ist. Die erste Regel gilt aber nur ohne Blüte. Steht der Panda auf einer Blüte, passt keine Regel."
           ],
           "example": {
             "views": ["table"],
@@ -242,7 +242,7 @@
                   "to": "f1",
                   "conditions": {
                     "rockFront": false,
-                    "onBlossom": "any"
+                    "onBlossom": false
                   },
                   "actions": ["turnRight"]
                 },
@@ -268,6 +268,16 @@
                 }
               ]
             }
+          },
+          "task": {
+            "text": "Stelle bei der ersten Regel „Auf Blüte“ auf „egal“. Jetzt dreht sich der Panda auch auf einer Blüte.",
+            "done": {
+              "type": "condition",
+              "state": 0,
+              "rule": 0,
+              "sensor": "onBlossom",
+              "value": "any"
+            }
           }
         },
         {
@@ -275,7 +285,8 @@
           "terms": ["debugger"],
           "paragraphs": [
             "Klappt eine Welt nicht, klicke unter der Meldung auf „… debuggen“. Mit „Einzelschritt“ macht der Panda dann genau einen Schritt pro Klick.",
-            "In der Tabelle ist die Regel markiert, die gerade gilt. So siehst du, wo dein Programm etwas anderes tut, als du denkst."
+            "In der Tabelle ist die Regel markiert, die gerade gilt. So siehst du, wo dein Programm etwas anderes tut, als du denkst.",
+            "Gleich brauchst du beides: Der Debugger zeigt dir die Stelle, und „egal“ repariert sie."
           ]
         }
       ]

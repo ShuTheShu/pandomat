@@ -82,7 +82,16 @@ describe('task texts match every test world of the built-in levels', () => {
 
   it('L03: two blossoms ahead, then a rock; halting directly before the rock is checked', () => {
     expect(description('L03-zwei-blueten')).toContain('zwei Blüten, dahinter steht ein Felsen')
-    expect(description('L03-zwei-blueten')).toContain('halte direkt vor dem Felsen an')
+    expect(description('L03-zwei-blueten')).toContain('direkt vor dem Felsen anhalten')
+    // The task names the world with the blossom right before the rock; that world exists.
+    expect(description('L03-zwei-blueten')).toContain(
+      'In „Blüte am Felsen“ liegt eine Blüte direkt vor dem Felsen',
+    )
+    const named = level('L03-zwei-blueten').testCases.find((tc) => tc.name === 'Blüte am Felsen')
+    const w = named?.world
+    expect(w !== undefined && w.rocks.some((r) => containsCell(w.blossoms, { x: r.x - 1, y: r.y }))).toBe(
+      true,
+    )
     for (const tc of level('L03-zwei-blueten').testCases) {
       expect(objectsAhead(tc.world)).toEqual(['blossom', 'blossom', 'rock'])
       const rock = tc.world.rocks[0]

@@ -15,7 +15,7 @@
     "L02-eine-bluete": "Lauf nach vorn, bis du auf der Blüte stehst. Heb sie auf und hör auf.",
     "L06-bluete-vor-felsen": "Lauf bis kurz vor den Felsen. Leg dort eine Blüte ab und hör auf.",
     "L17-bluetenreihe": "Jedes Feld von dir bis zum Felsen soll eine Blüte bekommen. Fang bei dir selbst an.",
-    "L03-zwei-blueten": "Lauf bis zum Felsen und heb unterwegs jede Blüte auf. Vor dem Felsen bleibst du stehen.",
+    "L03-zwei-blueten": "Das Programm bleibt an der Blüte vor dem Felsen hängen. Schau mit dem Debugger nach und repariere eine Regel.",
     "L18-luecken-fuellen": "In der Reihe fehlen Blüten. Leg nur dort eine hin, wo noch keine liegt. Am Felsen ist Schluss.",
     "L19-bis-zur-bluete-schieben": "Schieb den Bonsai bis zur Blüte. Heb sie auf, dreh dich um und lauf zurück bis zum Felsen.",
     "L20-versteckte-bluete": "Die Blüte liegt unter dem Bonsai. Ohne „Auf Blüte“ hilft dir „Bonsai vorne“: schieb ihn ein Feld, heb die Blüte auf, fertig.",

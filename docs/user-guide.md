@@ -21,7 +21,7 @@ Under **„Lernen“ (Learn)**, a garden path leads through 63 levels in 10 chap
 |---|---|---|
 | 1 „Den Panda kennenlernen“ (Meet the panda) | 5 | Steering with buttons, without any program (difficulty 0) |
 | 2 „Erste Programme“ (First programs) | 9 | one rule, several actions in one rule; test worlds and the first sensor; with two **guide levels**; „Was passiert?“ (What happens?): predict a given program, also one that never stops |
-| 3 „Blüten sammeln und pflanzen“ (Collecting and planting blossoms) | 6 (1 puzzle) | several sensors, „egal“ (any) in conditions; find the bug in a given program |
+| 3 „Blüten sammeln und pflanzen“ (Collecting and planting blossoms) | 6 (1 puzzle) | several sensors; find the bug in a given program, the second time with the debugger and „egal“ (any) in conditions |
 | 4 „Bonsai im Kübel“ (Bonsai in a pot) | 5 | pushing and turning back, hidden blossoms (without „Auf Blüte“), adding states and changing between them (with a guide); complete a half-given program |
 | 5 „Wege finden“ (Finding paths) | 6 (1 puzzle) | detours, gaps, back and forth, laps across the edge; „Spiegelbild“ (Mirror image) builds on the program of „Durch die Lücke“ (Through the gap) |
 | 6 „Zählen und merken“ (Counting and remembering) | 6 (1 puzzle) | states as memory: counting, even/odd; a counting bug to find, reading a run step by step |
