@@ -1,41 +1,123 @@
-# UI- und Interaktionsspezifikation
+# UI and interaction specification
 
-## Informationsarchitektur
+This document describes layouts, controls and interaction details. Decisions with real alternatives are in the ADRs (`docs/decisions/`); the sections below name the ADR a detail belongs to. German UI labels are quoted as they appear in the app, with an English gloss on first use.
 
-Navigation: **Lernen** (eingebaute/eigene Level), **Sandbox** (freie Welt + Automat), **Level erstellen** (für alle), **Projekte**, **Einstellungen/Hilfe**. Beim Lernen haben `Welt`, `Automat (Grafisch)`, `Übergangstabelle`, `Simulation & Debugger` klar erreichbare Ansichten. Kein Blockly-Modus.
+## Information architecture
 
-## Desktop (breit)
+Navigation: **„Lernen“** (Learn – built-in and custom levels), **„Lernbuch“** (Learning book – all introductions, ADR-088), **„Sandbox“** (free world + automaton), **„Level erstellen“** (Create level – for everyone), **„Projekte“** (Projects), **„Einstellungen und Hilfe“** (Settings and help). The main navigation has seven entries since ADR-048. In learn mode, world, graphical automaton, transition table and simulation & debugger are clearly reachable views. No Blockly mode.
 
-Obere Leiste: Projekt/Level, Aktionen Speichern/Import/Export/Hilfe. Links: Projekt-/Levelnavigation und ggf. Objektpalette. Mitte: Spielwelt mit Zoom-/Pan-Optionen. Rechts: Grapheneditor; darunter oder umschaltbar Übergangstabelle. Unten: Debugger als am unteren Rand haftende Leiste mit Transportsteuerung, Schrittinformationen, aktuellem Zustand und Sensorwerten; Welt, Automat und Debugger sind gleichzeitig bedienbar, ohne zu scrollen (ADR-038). Das Mausrad scrollt die Seite auch über Welt und Graph; Zoom mit Strg/⌘ + Mausrad, Pinch oder Schaltflächen. Aufteilung darf verändert werden, aber keine essentielle Funktion hinter Hover verbergen.
+## Desktop (wide)
+
+Top bar: project/level, actions save/import/export/help. Left: project/level navigation and, if needed, the object palette. Middle: game world with zoom/pan options. Right: graph editor; below it or switchable, the transition table. Bottom: the debugger as a dock sticking to the bottom edge with transport controls, step information, current state and sensor values; world, automaton and debugger can be operated at the same time without scrolling (ADR-080). The mouse wheel scrolls the page also over world and graph; zoom with Ctrl/⌘ + mouse wheel, pinch or buttons (ADR-038). The split may change, but no essential function may be hidden behind hover.
 
 ## Tablet
 
-Querformat: Welt links, Automateneditor rechts, Debugger als aufklappbarer Bereich. Hochformat: klare Tabs und Split-Panels bei ausreichender Breite. Touchgesten dürfen nicht mit Scrollen/Drag-and-drop kollidieren. Orientierung wechseln ohne Datenverlust.
+Landscape: world on the left, automaton editor on the right, debugger as a collapsible area. Portrait: clear tabs and split panels where the width allows. Touch gestures must not collide with scrolling or drag and drop; one finger scrolls the page over world and diagram, two fingers pan and zoom (ADR-038). Changing orientation must not lose data.
 
-## Smartphone
+## Phone
 
-Welt/Programm/Debugger als eigenständige Hauptansichten; **Übergangstabelle zuerst**. Zustandsgraph erreichbar mit Pinch-Zoom und Pan, aber keine Pflicht zur feinen Kantenmanipulation. Dialoge und Eingaben müssen bei Bildschirmtastatur nutzbar bleiben. Das 20×20-Feld kann skaliert und verschoben werden; Zoom-Reset und Gesamtansicht über explizite Steuerung. Touchflächen gemäß barrierearmen Mobile-Prinzipien ausreichend groß dimensionieren.
+World, program and debugger are separate main views; **transition table first**. The state graph is reachable with pinch zoom and pan, but fine edge manipulation is never required. Dialogs and inputs must stay usable with the on-screen keyboard. The 20×20 field can be scaled and moved; zoom reset and fit-to-view via explicit controls. Touch targets are large enough according to accessible mobile principles (at least 44 × 44 CSS pixels, PD-010).
 
-## Zustandsmodell für UI
+## Layout breakpoints
 
-- Editor-Änderungen und automatisches Speichern erst auf validierbaren Modelldaten.
-- Aktive Simulation mit immutable Welt-/Automatensnapshot; Editieraktionen beenden/invalidieren den Lauf transparent.
-- Wechsel zwischen Testwelten verwirft nicht das Programm, aber startet einen neuen World-Snapshot.
-- Ergebnisse aller Welten zeigen Status und `Debuggen`-Einstieg. Keine versteckten Tests in v1.
-- Fehlerstatus getrennt von manuellem Stopp und normalem Programmende.
-- Undo/Redo im Editor getrennt vom Rückwärts-Debugging.
+- **Sandbox (ADR-030):** from 1024 px width, world and debugger are on the left and the program with the tabs „Tabelle“ (Table) and „Graph“ on the right. Below that (phone, tablet portrait) every view – world, table, graph, debugger – is a page of its own with tab navigation; `#/sandbox` opens the table (ADR-010).
+- **Learn mode (ADR-031, ADR-034, ADR-035):** from 1024 px, task, world, debugger and direct control are on the left, the program on the right. Narrower devices have the tabs „Aufgabe“ (Task), „Tabelle“, „Graph“ and „Debugger“; `#/learn/<id>` opens „Aufgabe“. Since ADR-034 „Aufgabe“ also shows the world, and the former tab „Welt“ (World) is gone. Under 1024 px the panda's sentence stands above the world and the task with terms and hints below it, so the world stays in the first screen despite longer texts. On phones status and „Kopieren“ (Copy) share one row.
+- **Narrow debugger view (ADR-080):** a smaller world, below it the dock, below that the transition table of the same program. When the view changes, the page starts at the top.
+- Header, navigation (on phones a horizontally scrollable row) and level header are compact (ADR-034). Under sticky tabs `scroll-padding-top` keeps focused elements visible; `scroll-padding-bottom: var(--dock-height)` does the same for the debugger dock (WCAG 2.4.11).
 
-## Interaktive Grundabläufe
+## World view
 
-1. Level starten → Welt ansehen → Grafischen Automaten oder Tabelle öffnen → Sensoren je Zustand wählen → Transition bearbeiten → Testlauf → Weltdebugger → mehrere Testwelten → Erfolg lokal speichern.
-2. Sandbox → Welt editieren → Automat erstellen → Pause/Einzelschritt/Rückwärts → Projekt lokal speichern/exportieren.
-3. Level erstellen → Welt gestalten → Aufgabe/Erfolgskriterien definieren → weitere Testwelten anlegen → mit derselben Automatenlösung ausprobieren → speichern/exportieren → Wiedereinstieg ohne Rollenprüfung.
-4. Mitgeliefertes Level öffnen → `Als eigenes Level kopieren` → Original bleibt unverändert.
+- **Sprite sizes** as a fraction of the cell edge T (ADR-029): panda 0.74 · blossom 0.38 · rock 0.66 · bonsai 0.80 – all within the style guide, checked in `src/render/layout.test.ts`.
+- **Covered blossoms** (overlay, unchanged size): under the panda bottom right (0.74 T | 0.74 T), under the bonsai at the pot rim bottom left (0.25 T | 0.76 T).
+- **Edge strip** explaining the torus: ADR-050.
+- **Camera:** zoom 0.05–4. Zoom with Ctrl/⌘ + mouse wheel, pinch or the magnifier buttons (ADR-038; until then the plain wheel zoomed, ADR-029). Pan with the tool „Verschieben“ (Move), the middle mouse button or two fingers. „Gesamtansicht“ (Fit to view) shows world and edge strip.
+- **Animations** (pure, tested function, ADR-068): walking – step change, hop, sway; pushing – leaning against the bonsai, mirrored for west; picking up/placing – bending, the blossom keeps its size; turning – a small hop. After a normal halt the panda jumps twice for joy. With reduced motion animations are omitted.
+- **Reactions and trail** (ADR-077): a star with "!" above the panda on an error, a "Zz" bubble at the step limit, both drawn statically; paw prints on the cells the panda left, at most 300, older ones fade.
+- In introductions the world area is lower (20 rem) and has no object list (ADR-090).
 
-## Stil, Animation und Verbindlichkeit
+## World editor
 
-Soft-Flat-/Storybook-UI mit klarem Kontrast, zentralen Design-Tokens und eigenen Assets. Aktive Transition **nicht nur farblich** markieren. Deutsche Fehlermeldungen erklären betroffene Aktion/Koordinaten. Bewegungen und Drehungen dürfen weich animiert sein, aber Schritte sind logisch diskret. Blüten bleiben konstant groß; Panda-Süd-Sprite hat erkennbare Augen. Siehe [`../design/visual-guidelines.md`](../design/visual-guidelines.md).
+- New worlds are 8 × 8; the panda stands in the middle and faces south (ADR-029).
+- A drag gesture is **one** undo step (multiple placement).
+- Rejected edits show the diagnostic and change nothing.
+- Shrinking a world: ADR-051.
+- „Reset“ (requirements §C) is fulfilled in v1 by „Neue Welt …“ (New world …) plus undo; resetting to a *saved* state was planned to follow with persistence (M6).
+- Tools include „Weiße Blüte“ (White blossom, ADR-082).
+- **Keyboard and text alternative (PD-010):** the game world is focusable. Arrow keys move the marker (with torus wrap-around), Enter or Space apply the tool, `+`, `-` and `0` zoom, Ctrl+Z and Ctrl+Y undo and redo. A live region describes the marked cell; a complete object list stands next to the world. On phones the tools are icon buttons whose names remain for screen readers and as tooltips.
 
-## Barrierefreiheit
+## Program editor (table and graph)
 
-Keyboard-Bedienung aller Tabellen-Aktionen und kontextueller Eingaben. Graphalternativen über Tabelle. Sichtbare Fokus-Indikatoren, gute Kontraste, reduzierte Animation, Screenreader-Texte für Weltkoordinaten und Status, kein reines Rot/Grün als Statusunterscheidung. Vollständige App-Nutzung ohne präzise Drag-Geste durch entsprechende Schaltflächen und Tabellenbedienung ermöglichen.
+- **New elements (ADR-030):** states are called „Zustand N“ (State N) with the IDs `s1, s2, …`; rules have the IDs `t1, t2, …`. IDs never appear in the UI; rules are called „Regel N in „Zustand““ (Rule N in „state“). A new rule points to its own state and gets the first sensor assignment not yet covered, so by default no overlap arises. The last state cannot be deleted (editor code `CANNOT_REMOVE_LAST_STATE`).
+- **Adding states (ADR-045):** in the table „Zustand hinzufügen“ (Add state) sits below the last state; in the graph it stays in the toolbar. The target-state selection (and the cells of the acceptor table) offers „+ Neuer Zustand“ (+ New state); the commands `setTargetToNewState` and `setSymbolTargetToNewState` create the state and set it as the target in one undo step.
+- **Action:** table and the graph's detail panel have one select field („keine Aktion“ – no action – or one of the five actions); graph edges show "condition → action" (ADR-037).
+- **Sensors:** the selection is visibly labeled „Sensoren“ (Sensors) and shows only the sensors offered so far (ADR-045); explanations live in the help, not in the table (ADR-047).
+- **Acceptor table:** one card per state instead of a wide matrix, so one does not have to scroll sideways (owner feedback on „Das erste Zeichen“ – The first symbol, ADR-040).
+- **Graph (ADR-030):** React Flow (MIT) with visible attribution, without Pro features. The view fits itself once the nodes are measured and when the number of nodes changes. Deleting only via buttons; React Flow's Delete key is disabled to avoid accidental deletion. Dragging a handle onto another state creates a rule. A detail panel uses the same controls as the table. Layout: ADR-039; edges: ADR-070.
+- **Markers only with text or line style (PD-010):** „→ Start“, „▶ aktiv“ (active), „▶ zuletzt ausgeführt“ (last executed), „⚠ Fehler“ (error, plus a dashed line), „! Warnung“ (warning). The run status is written out, e.g. „Normal beendet – Stopp erreicht“ (Ended normally – stop reached) or „Schrittlimit erreicht – kein normales Ende“ (Step limit reached – no normal end).
+- **Program help in the sandbox (ADR-047):** the opened help has a close button with an X at the top right („Hilfe zuklappen“ – Collapse help, 44 × 44 px). It sits next to the heading (`summary`), not inside it, so there are no nested controls. The open state is controlled by React and synchronized with the `details` element via `onToggle`.
+
+## Simulation and debugger
+
+- A single step while a run is running pauses it (ADR-030).
+- The sandbox step limit (default 10 000) can be set before the start.
+- A history slider jumps to every recorded step (`jumpTo`).
+- **Speeds:** „langsam / normal / schnell / sehr schnell“ (slow / normal / fast / very fast) = 1000 / 500 / 200 / 60 ms per step; „maximal“ (maximum) = up to 500 steps per 16 ms without animation. An animation lasts 80 % of the step interval and is omitted with `prefers-reduced-motion`. A step with several actions was animated action by action (before ADR-037).
+- **Stale run (ADR-043):** if the run is stale, the test bar below the world shows „… testen“ (test …) again instead of „Fortsetzen“ (Resume) / „Stopp“ (Stop); a new test starts with the current program. The debugger keeps showing its notice „Veraltet …“ (Stale …). Rejected: letting „Fortsetzen“ restart stale runs, because it would then do something other than it says.
+- **Debugger dock:** ADR-080.
+
+## Learn mode
+
+- Level worlds are read-only in learn mode; the step limit comes fixed from the selected test world (ADR-031).
+- **Test worlds** are compact tabs following WAI-ARIA (arrow keys) with a status symbol: ✓ passed, ✗ not passed, ○ open (ADR-034). The world of the selected test world stands directly below the task.
+- „‹Welt› debuggen“ (Debug ‹world›) selects the test world, resets the simulation and, on narrow devices, switches to the debugger.
+- **Result** as a large banner with symbol, title and text, after the animation of the last step. Missed goals appear only on failure, together with „‹Welt› debuggen“ (resets). A completion panel leads to the next level; the dialog „Super, geschafft!“ (Great, done!) is ADR-085.
+- **Result texts (ADR-077):**
+
+  | Result | Title | Text |
+  |---|---|---|
+  | Error | „Autsch!“ (Ouch!) | the concrete cause (e.g. rock in the way) and a pointer to "debug" |
+  | Step limit | „Puh, das dauert zu lange!“ (Phew, this takes too long!) | „schläft vor Müdigkeit ein“ (falls asleep from tiredness) and the question about the rule to the stop state |
+  | Goal missed | „Fast!“ (Almost!) | as before |
+
+- **Hints:** until ADR-047 a button „Tipp anzeigen (n Tipps verfügbar)“ (Show hint (n hints available)) with numbered hint boxes; since ADR-047 all help is in „Hilfe“ (Help).
+- The save status in the header stays in one line of fixed height; a changing text must not shift the layout (on phones taps otherwise hit other controls, ADR-062).
+
+## Level editor
+
+- `#/create` and `#/create/<id>` are reachable without an account (ADR-016). Built-in levels open there only a notice with „Als eigenes Level kopieren“ (Copy as own level).
+- Test worlds are edited with the same world editor as in the sandbox, each with its own undo history.
+- The criterion „Programm endet normal“ (Program ends normally) is fixed and cannot be removed. The main world is always required and cannot be deleted. New test worlds are called „Testwelt N“ (Test world N) and are 8 × 8.
+- Fields „Lösungsweg“ (Solution path) for direct-control levels and „Satz des Pandas“ (Panda's sentence) (ADR-072, ADR-074); acceptor mode as in ADR-083.
+
+## Learning path map
+
+Computed from `learn-path.json` (ADR-071); book stations: ADR-048. Garden-path styling (ADR-071):
+- **Path:** gravel path with border and stepping stones. Walked sections – those whose start station is completed – turn green with blossom stones. Bonus branches are narrow trails.
+- **Stations:** round stepping stones; completed stations are moss green with a check mark.
+- **Titles** stand on a light sign so the path does not cross them.
+- **Next station:** the panda waits there.
+- **Decoration:** lawn background. Plants (bush, flower, bamboo) stand deterministically only on free cells of the side lane. They are `aria-hidden`; the semantics stay an ordered list of links.
+
+## UI state model
+
+- Editor changes and autosave work only on validatable model data.
+- An active simulation uses an immutable world/automaton snapshot; editing actions end or invalidate the run transparently (ADR-053).
+- Switching between test worlds does not discard the program but starts a new world snapshot.
+- Results of all worlds show status and a „Debuggen“ (Debug) entry. No hidden tests in v1.
+- Error status is separate from manual stop and normal program end.
+- Undo/redo in the editor is separate from backward debugging.
+
+## Basic interaction flows
+
+1. Start a level → look at the world → open the graphical automaton or the table → choose sensors per state → edit transitions → test run → world debugger → several test worlds → save success locally.
+2. Sandbox → edit the world → create an automaton → pause/single step/backward → save the project locally/export it.
+3. Create a level → design the world → define task/success criteria → add further test worlds → try with the same automaton solution → save/export → come back without a role check.
+4. Open a bundled level → „Als eigenes Level kopieren“ → the original stays unchanged.
+
+## Style, animation and binding rules
+
+Soft flat / storybook UI with clear contrast, central design tokens and own assets. The active transition is marked **not only by color**. German error messages explain the affected action and coordinates. Movements and turns may be animated smoothly, but steps are logically discrete. Blossoms always keep the same size; the panda's south sprite has recognizable eyes. See [`../design/visual-guidelines.md`](../design/visual-guidelines.md).
+
+## Accessibility
+
+Keyboard operation of all table actions and contextual inputs. Graph alternatives via the table. Visible focus indicators, good contrast, reduced animation, screen-reader texts for world coordinates and status, no pure red/green as status distinction. Full use of the app without precise drag gestures, thanks to buttons and table operation.
