@@ -1,3 +1,3 @@
-# `src/platform` – Plattformadapter
+# `src/platform` – platform adapters
 
-Web- und Capacitor-Adapter (Dateien, Teilen, Lebenszyklus, Zurück-Taste) hinter Interfaces (ADR-024, ADR-025). Darf nur Typen aus `core/` und `@capacitor/*` importieren. Umsetzung in M6/M7.
+Web and Capacitor adapters (files, sharing, lifecycle, back button) behind interfaces (ADR-024, ADR-025). May import only types from `core/` and `@capacitor/*`. Implementation in M6/M7.

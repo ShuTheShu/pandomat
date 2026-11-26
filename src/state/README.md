@@ -1,3 +1,3 @@
-# `src/state` – Anwendungszustand
+# `src/state` – application state
 
-Zustand-Stores, Anwendungsfälle, Undo/Redo (ADR-022), Navigation (ADR-024). Verbindet `core`, `simulation`, `persistence`, `platform` und `i18n`. Umsetzung ab M4.
+Zustand stores, use cases, undo/redo (ADR-022), navigation (ADR-024). Connects `core`, `simulation`, `persistence`, `platform` and `i18n`. Implementation from M4.

@@ -1,3 +1,3 @@
-# `src/content` – ausgelieferte Inhalte
+# `src/content` – shipped content
 
-Eingebaute Level des Lernpfads (`levels/builtin-levels.json`, PD-008). Der Lernpfad steht in `learn-path.json`, das Lexikon in `glossary.json`. Die Einführungsseiten vor Leveln mit Neuem kommen aus `lessons.json` (PD-016, ADR-046): Titel, Einleitung und Abschnitte mit Beispielprogrammen und Aufgaben „Probier es aus“. `tests/golden/lessons.test.ts` prüft sie. Schreibgeschützt; Lösbarkeit wird in CI mit den nicht ausgelieferten Referenzautomaten aus `fixtures/levels/` geprüft (PD-003). Darf nur Typen aus `core/` importieren (ADR-019).
+Built-in levels of the learning path (`levels/builtin-levels.json`, PD-008). The learning path is in `learn-path.json`, the glossary in `glossary.json`. The introduction pages before levels with something new come from `lessons.json` (PD-016, ADR-046): title, introduction and sections with example programs and „Probier es aus“ (Try it out) tasks. `tests/golden/lessons.test.ts` checks them. Read-only; solvability is checked in CI with the unshipped reference automata from `fixtures/levels/` (PD-003). May import only types from `core/` (ADR-019).

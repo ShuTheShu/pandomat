@@ -1,21 +1,21 @@
-# `src/assets` – Produktionsgrafiken
+# `src/assets` – production graphics
 
-Eigene Sprites und Icons; jede Datei mit Provenienzeintrag in `assets-manifest.json` (ADR-014, `docs/legal/asset-licenses.md`). Referenzbilder aus `docs/design/references/` werden nicht als Assets verwendet.
+Original sprites and icons; every file has a provenance entry in `assets-manifest.json` (ADR-014, `docs/legal/asset-licenses.md`). Reference images from `docs/design/references/` are not used as assets.
 
 ## Sprites (`sprites/`)
 
-Handgeschriebene SVG-Dateien (Soft Flat Cartoon, Konturfarbe `#3b2f2a`), ohne externe Verweise, Skripte oder eingebettete Rasterbilder. Jede Datei hat eine enge `viewBox`, sodass die Breite der sichtbaren Breite entspricht; die Normgrößen je Zelle stehen in `src/render/sprites.ts` und werden in `src/render/layout.test.ts` gegen den Styleguide geprüft.
+Hand-written SVG files (soft flat cartoon, outline color `#3b2f2a`), without external references, scripts or embedded raster images. Each file has a tight `viewBox`, so that the width equals the visible width; the standard sizes per cell are in `src/render/sprites.ts` and are checked against the style guide in `src/render/layout.test.ts`.
 
-| Datei | Inhalt |
+| File | Content |
 |---|---|
-| `panda-north.svg` | Rückenansicht, ohne Augen, Schulterband und Schwanz |
-| `panda-east.svg` | Seitenansicht nach rechts; **Westen = gespiegelte Ostansicht** im Renderer |
-| `panda-south.svg` | Vorderansicht mit beiden Augen |
-| `blossom.svg` | Kirschblüte mit fünf Blütenblättern (Standardsorte „rosa“) |
-| `blossom-white.svg` | Weiße Margerite mit zwölf schmalen Blättern, gleiche Größe wie die Kirschblüte (PD-012) |
-| `rock.svg` | Felsen mit Moos, passt in eine Zelle |
-| `bonsai.svg` | Bonsai im Terrakotta-Kübel |
+| `panda-north.svg` | Back view, without eyes, shoulder band and tail |
+| `panda-east.svg` | Side view facing right; **west = mirrored east view** in the renderer |
+| `panda-south.svg` | Front view with both eyes |
+| `blossom.svg` | Cherry blossom with five petals (default kind "pink") |
+| `blossom-white.svg` | White daisy with twelve narrow petals, same size as the cherry blossom (PD-012) |
+| `rock.svg` | Rock with moss, fits into one cell |
+| `bonsai.svg` | Bonsai in a terracotta pot |
 
-Alle Panda-Richtungen teilen dieselbe `viewBox` (identische Größe bei Drehung).
+All panda directions share the same `viewBox` (identical size when rotating).
 
-**Nach jeder Änderung oder neuen Datei:** `python tools/update_asset_manifest.py` ausführen (aktualisiert SHA-256, Größe, viewBox) und das Ergebnis mitcommitten; `tools/validate_bundle.py` prüft die Hashes.
+**After every change or new file:** run `python tools/update_asset_manifest.py` (updates SHA-256, size, viewBox) and commit the result; `tools/validate_bundle.py` checks the hashes.

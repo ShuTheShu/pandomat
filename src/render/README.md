@@ -1,3 +1,3 @@
-# `src/render` – PixiJS-Weltrenderer
+# `src/render` – PixiJS world renderer
 
-Liest ausschließlich Snapshots und animiert sie; schreibt nie in Fach- oder Store-Zustand (ADR-008). Darf Typen aus `core/`, `assets/` und `pixi.js` importieren. Umsetzung in M3.
+Reads only snapshots and animates them; never writes to domain or store state (ADR-008). May import types from `core/`, `assets/` and `pixi.js`. Implementation in M3.

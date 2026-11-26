@@ -1,3 +1,3 @@
-# `src/simulation` – headless Simulation
+# `src/simulation` – headless simulation
 
-Atomarer Mealy-Schritt (`step.ts`), Lauf bis zum Ende ohne Historie (`headless.ts`), interaktiver Lauf mit Statusmodell und Rückwärtsschritt (`run.ts`, `diagnostics-and-run-status.md` §7), Historie mit Checkpoints und Replay (`history.ts`, ADR-028), Level-Checker (`level-checker.ts`). Darf nur `core/` importieren; gleiche Reinheitsregeln wie `core/`. Der Takt für `running` liegt außerhalb (M4).
+Atomic Mealy step (`step.ts`), run to completion without history (`headless.ts`), interactive run with a status model and backward step (`run.ts`, `diagnostics-and-run-status.md` §7), history with checkpoints and replay (`history.ts`, ADR-028), level checker (`level-checker.ts`). May import only `core/`; the same purity rules as `core/`. The clock for `running` lives outside (M4).

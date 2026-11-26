@@ -1,11 +1,11 @@
-# `src/persistence` – Daten und Austausch
+# `src/persistence` – data and exchange
 
-- `hash.ts`: Inhalts-Hashes über kanonische Formen (ADR-020).
-- `generated/validators.js`: Ajv-Standalone-Validatoren aus `fixtures/schemas`, erzeugt mit `pnpm schemas:build` (ADR-021). Nicht in Git; `typecheck`, `lint`, `test`, `dev` und der E2E-Build erzeugen sie vorher.
-- `documents.ts`: Austausch- und Speicherdokumente (Welt, Level, Projekt, Paket, Backup).
-- `import.ts`: Prüfkette für Dateien und gespeicherte Datensätze: Größe → Tiefe → `JSON.parse` → Format → Version/Migration → Schema → Semantik. Kein `eval`, kein Teilimport.
-- `migrations.ts`: Migrationsschritte je Format (derzeit alle Formate in Version 1).
-- `export.ts`: kanonisch sortierte, eingerückte Dateien und Dateinamen `<slug>.<typ>.json`.
-- `database.ts`: IndexedDB-Repository (`idb`) mit Versionen, Quarantäne und schreibgeschütztem Modus (ADR-032).
+- `hash.ts`: content hashes over canonical forms (ADR-020).
+- `generated/validators.js`: Ajv standalone validators from `fixtures/schemas`, generated with `pnpm schemas:build` (ADR-021). Not in Git; `typecheck`, `lint`, `test`, `dev` and the E2E build generate them beforehand.
+- `documents.ts`: exchange and storage documents (world, level, project, pack, backup).
+- `import.ts`: check chain for files and stored records: size → depth → `JSON.parse` → format → version/migration → schema → semantics. No `eval`, no partial import.
+- `migrations.ts`: migration steps per format (currently all formats are at version 1).
+- `export.ts`: canonically sorted, indented files and file names `<slug>.<type>.json`.
+- `database.ts`: IndexedDB repository (`idb`) with versions, quarantine and read-only mode (ADR-032).
 
-Darf `core/` und Typen aus `simulation/` importieren.
+May import `core/` and types from `simulation/`.
