@@ -1,7 +1,8 @@
-// One action per rule in the table (PD-011, ADR-037) and the program help (ADR-038).
-import { fireEvent, render, screen } from '@testing-library/react'
+// One action per rule in the table (PD-011, ADR-037), read-only and locked programs (PD-034,
+// ADR-096, ADR-101) and the program help (ADR-038).
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { beforeEach, describe, expect, it } from 'vitest'
-import type { Automaton } from '../../core/types'
+import type { Automaton, EditLocks } from '../../core/types'
 import { createDocumentHistory } from '../../state/document-history'
 import { useProgramEditor, type ProgramEditorStoreApi } from '../../state/hooks'
 import {
@@ -13,6 +14,7 @@ import {
 import { AcceptorHelp, ProgramHelp } from './ProgramHelp'
 import { programHelpSeen, resetProgramHelpSeen } from '../../state/program-help'
 import { NEW_STATE } from './controls'
+import { SelectionDetails } from './SelectionDetails'
 import { TransitionTable } from './TransitionTable'
 
 const legacy: Automaton = {
@@ -100,6 +102,171 @@ describe('transition table: tester feedback (ADR-045)', () => {
     render(<Table store={createProgramEditorStore()} />)
     expect(screen.getByText('Noch keine Regel.')).toBeVisible()
     expect(screen.queryByText(/Warnung/)).toBeNull()
+  })
+})
+
+/** Two states: „Entlang“ follows the wall, „Hindurch“ steps forward and stops. */
+const given: Automaton = {
+  startStateId: 's1',
+  states: [
+    { id: 's1', name: 'Entlang', selectedSensors: ['rockLeft'] },
+    { id: 's2', name: 'Hindurch', selectedSensors: [] },
+  ],
+  transitions: [
+    { id: 't1', from: 's1', to: 's1', conditions: { rockLeft: true }, actions: ['move'] },
+    { id: 't2', from: 's1', to: 's2', conditions: { rockLeft: false }, actions: ['turnLeft'] },
+    { id: 't3', from: 's2', to: 'STOP', conditions: {}, actions: ['move'] },
+  ],
+}
+
+function storeWith(extra: { readOnly?: boolean; locks?: EditLocks; offerSplit?: false }, automaton = given) {
+  const { locks, ...flags } = extra
+  return createProgramEditorStore({
+    ...initialProgramEditorState(),
+    history: createDocumentHistory({ automaton, layout: {} }),
+    ...flags,
+    ...(extra.readOnly === true ? {} : { start: { automaton, ...(locks === undefined ? {} : { locks }) } }),
+  })
+}
+
+const section = (container: HTMLElement, stateId: string): HTMLElement => {
+  const element = container.querySelector<HTMLElement>(`[data-state-id="${stateId}"]`)
+  if (element === null) throw new Error(`no section for ${stateId}`)
+  return element
+}
+
+const controls = (element: HTMLElement) => element.querySelectorAll('input, select, textarea, button')
+
+describe('transition table: read-only and locked programs (PD-034, ADR-096)', () => {
+  it('a read-only program renders text in the same layout, without any control', () => {
+    const { container } = render(<Table store={storeWith({ readOnly: true })} />)
+    expect(controls(container)).toHaveLength(0)
+    expect(container.querySelectorAll('table.rules-table')).toHaveLength(2)
+    expect(section(container, 's1').querySelector('.state-name-text')).toHaveTextContent('Entlang')
+    expect(screen.getByText('Sensoren: Felsen links')).toBeVisible()
+    // Each rule is one sentence for screen readers; read-only cells need no lock mark.
+    expect(
+      screen.getByText(
+        'Regel 2 von „Entlang“: wenn Felsen links nein, dann Links drehen, weiter mit „Hindurch“',
+      ),
+    ).toBeInTheDocument()
+    expect(screen.getByText('Regel 1 von „Hindurch“: immer Vorwärts, weiter mit „Stopp“')).toBeInTheDocument()
+    expect(screen.queryByText('gesperrt')).toBeNull()
+  })
+
+  it('a read-only program still marks the active state and the rule just used', () => {
+    const store = storeWith({ readOnly: true })
+    const { container } = render(
+      <TransitionTable
+        store={store}
+        automaton={given}
+        diagnostics={[]}
+        active={{ stateId: 's1', transitionId: 't2' }}
+      />,
+    )
+    expect(section(container, 's1')).toHaveClass('is-active')
+    expect(container.querySelector('tr[data-rule-id="t2"]')).toHaveClass('is-last-rule')
+    expect(screen.getByText('zuletzt ausgeführt')).toBeVisible()
+  })
+
+  it('a locked state says „gesperrt“ and offers no control but its name', () => {
+    const { container } = render(<Table store={storeWith({ locks: { lockedStates: ['s1'] } })} />)
+    const locked = section(container, 's1')
+    expect(within(locked).getByText('gesperrt')).toBeVisible()
+    expect(locked.querySelectorAll('select')).toHaveLength(0)
+    expect(within(locked).queryByRole('checkbox')).toBeNull()
+    expect(within(locked).queryByRole('button', { name: /löschen|hinzufügen/ })).toBeNull()
+    // Renaming is always allowed (ADR-096); the rules are folded on phones until expanded.
+    expect(within(locked).getByRole('textbox', { name: 'Name von „Entlang“' })).toBeInTheDocument()
+    const toggle = within(locked).getByRole('button', { name: 'Regeln zeigen' })
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    expect(locked).toHaveClass('is-collapsed')
+    fireEvent.click(toggle)
+    expect(within(locked).getByRole('button', { name: 'Regeln verbergen' })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    )
+    expect(
+      within(locked).getByText(
+        'Regel 2 von „Entlang“: wenn Felsen links nein, dann Links drehen, weiter mit „Hindurch“, gesperrt',
+      ),
+    ).toBeInTheDocument()
+    const free = section(container, 's2')
+    expect(within(free).queryByText('gesperrt')).toBeNull()
+    expect(free.querySelectorAll('select').length).toBeGreaterThan(0)
+    expect(within(free).getByRole('button', { name: 'Regel zu „Hindurch“ hinzufügen' })).toBeInTheDocument()
+  })
+
+  it('only the allowed kinds of change keep their control', () => {
+    const { container } = render(<Table store={storeWith({ locks: { editable: ['actions'] } })} />)
+    expect(screen.getByLabelText('Aktion von Regel 2 in „Entlang“')).toHaveValue('turnLeft')
+    expect(screen.queryByLabelText('Felsen links für Regel 2 in „Entlang“')).toBeNull()
+    expect(screen.queryByLabelText('Folgezustand für Regel 2 in „Entlang“')).toBeNull()
+    expect(screen.queryByRole('button', { name: /hinzufügen|löschen/ })).toBeNull()
+    expect(screen.queryByRole('checkbox')).toBeNull()
+    expect(screen.queryByRole('radio')).toBeNull()
+    // Locked cells are text with a lock icon and „gesperrt“ for screen readers.
+    const row = container.querySelector<HTMLElement>('tr[data-rule-id="t2"]')
+    if (row === null) throw new Error('no row t2')
+    expect(within(row).getByText('nein')).toBeVisible()
+    expect(within(row).getByText('Hindurch')).toBeVisible()
+    expect(within(row).getAllByText('gesperrt').length).toBeGreaterThanOrEqual(2)
+  })
+
+  it('shows „geändert“ on a rule once it differs from the start program, and not before', () => {
+    const store = storeWith({ locks: { editable: ['conditions'] } })
+    const { container } = render(<Table store={store} />)
+    expect(screen.queryByText('geändert')).toBeNull()
+    fireEvent.change(screen.getByLabelText('Felsen links für Regel 1 in „Entlang“'), {
+      target: { value: 'any' },
+    })
+    const row = container.querySelector<HTMLElement>('tr[data-rule-id="t1"]')
+    if (row === null) throw new Error('no row t1')
+    expect(within(row).getByText('geändert')).toBeVisible()
+    expect(screen.getAllByText('geändert')).toHaveLength(1)
+    act(() => {
+      store.getState().undo()
+    })
+    expect(screen.queryByText('geändert')).toBeNull()
+  })
+
+  it('offerSplit: false hides „In Einzelschritte aufteilen“ but keeps the hint (ADR-101)', () => {
+    const store = createProgramEditorStore({
+      ...initialProgramEditorState(),
+      history: createDocumentHistory({ automaton: legacy, layout: {} }),
+      rules: { maxActionsPerRule: 1 },
+      offerSplit: false,
+    })
+    render(<Table store={store} />)
+    expect(screen.getAllByText(/Diese Regel hat 2 Aktionen/).length).toBeGreaterThan(0)
+    expect(screen.queryByRole('button', { name: /in Einzelschritte aufteilen/ })).toBeNull()
+  })
+
+  it('without flags every control is there, without lock or change marks', () => {
+    const { container } = render(
+      <Table
+        store={createProgramEditorStore({
+          ...initialProgramEditorState(),
+          history: createDocumentHistory({ automaton: given, layout: {} }),
+        })}
+      />,
+    )
+    // Per rule: one select per condition, the action and the empty „+ weitere Aktion“, the target.
+    expect(container.querySelectorAll('select').length).toBe(11)
+    expect(screen.queryByText('gesperrt')).toBeNull()
+    expect(screen.queryByText('geändert')).toBeNull()
+    expect(screen.queryByRole('button', { name: /Regeln (zeigen|verbergen)/ })).toBeNull()
+  })
+
+  it('the details panel of the graph shows a read-only rule as text', () => {
+    const store = storeWith({ readOnly: true })
+    const { container } = render(
+      <SelectionDetails store={store} automaton={given} selection={{ kind: 'transition', id: 't2' }} />,
+    )
+    expect(screen.getByRole('heading', { name: 'Regel 2, von „Entlang“' })).toBeVisible()
+    expect(screen.getByText('Links drehen')).toBeVisible()
+    // Only „Auswahl aufheben“: selecting stays possible in a read-only program.
+    expect([...controls(container)].map((c) => c.getAttribute('aria-label'))).toEqual(['Auswahl aufheben'])
   })
 })
 

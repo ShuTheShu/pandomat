@@ -13,21 +13,113 @@ import { exclusiveSensorOf, sensorDomain } from '../../core/sensors'
 import { t } from '../../i18n'
 import { useProgramEditor, type ProgramEditorStoreApi } from '../../state/hooks'
 import { Icon } from '../icons'
-import { actionLabel, conditionLabel, ruleGuideKey, ruleLabel, sensorLabel, stateName } from './labels'
+import {
+  actionLabel,
+  actionSummary,
+  conditionLabel,
+  ruleGuideKey,
+  ruleLabel,
+  sensorLabel,
+  stateName,
+} from './labels'
 
 /** Value of the choice "+ Neuer Zustand" in target selects (never a state id: ids are s1, s2 …). */
 export const NEW_STATE = '__new_state__'
 
 const conditionValues = (sensor: SensorId): readonly ConditionValue[] => [...sensorDomain(sensor), 'any']
 
+/** Lock icon with the text „gesperrt“ for screen readers (icon and text, never colour only). */
+export function LockMark() {
+  return (
+    <span className="lock-mark">
+      <Icon name="lock" />
+      <span className="visually-hidden">{t('programLocks.locked')}</span>
+    </span>
+  )
+}
+
+/** A state or rule locked as a whole (ADR-096); `hidden` where a sentence already says „gesperrt“. */
+export function LockedBadge({ hidden = false }: { readonly hidden?: boolean }) {
+  return (
+    <span className="badge locked-badge" aria-hidden={hidden ? true : undefined}>
+      <Icon name="lock" />
+      {t('programLocks.locked')}
+    </span>
+  )
+}
+
+/** Differs from the start program; derived, never stored, no score (concept §2.2). */
+export function ChangedBadge() {
+  return <span className="badge changed-badge">{t('programLocks.changed')}</span>
+}
+
+/**
+ * A value shown as text instead of a control: read-only program, or locked (`marked`). With
+ * `label`, screen readers hear one sentence („Bei „Blüte“ in „A“: weiter mit B, gesperrt“), as a
+ * cell without table headers has no other name (concept §6.1).
+ */
+export function ValueText({
+  text,
+  marked,
+  label,
+}: {
+  readonly text: string
+  readonly marked: boolean
+  readonly label?: string
+}) {
+  const className = `value-text${marked ? ' is-locked' : ''}`
+  if (label === undefined) {
+    return (
+      <span className={className}>
+        {text}
+        {marked && <LockMark />}
+      </span>
+    )
+  }
+  const sentence = t('programLocks.cellText', { cell: label, value: text })
+  return (
+    <span className={className}>
+      <span className="visually-hidden">
+        {marked ? t('programLocks.withLocked', { text: sentence }) : sentence}
+      </span>
+      <span aria-hidden="true">
+        {text}
+        {marked && (
+          <span className="lock-mark">
+            <Icon name="lock" />
+          </span>
+        )}
+      </span>
+    </span>
+  )
+}
+
+/** The actions of a rule as text, e.g. „Vorwärts, Links drehen“. */
+export function ActionText({
+  automaton,
+  transitionId,
+  marked,
+}: {
+  automaton: Automaton
+  transitionId: string
+  marked: boolean
+}) {
+  const transition = automaton.transitions.find((x) => x.id === transitionId)
+  if (transition === undefined) return null
+  return <ValueText text={actionSummary(transition)} marked={marked} />
+}
+
 export function StateNameInput({
   store,
   automaton,
   stateId,
+  readOnly = false,
 }: {
   store: ProgramEditorStoreApi
   automaton: Automaton
   stateId: string
+  /** Given program: the name as text. Renaming is otherwise always allowed (ADR-096). */
+  readOnly?: boolean
 }) {
   const current = stateName(automaton, stateId)
   // Draft follows external renames (undo, other view) without an effect: reset during render.
@@ -41,6 +133,7 @@ export function StateNameInput({
     if (value.trim() !== current) store.getState().renameState(stateId, value)
     else setValue(current)
   }
+  if (readOnly) return <strong className="state-name-text">{current}</strong>
   return (
     <input
       className="state-name-input"
@@ -64,16 +157,32 @@ export function SensorPicker({
   store,
   automaton,
   stateId,
+  editable = true,
+  marked = false,
 }: {
   store: ProgramEditorStoreApi
   automaton: Automaton
   stateId: string
+  /** `false`: the selected sensors as text (read-only program or locked, ADR-096). */
+  editable?: boolean
+  marked?: boolean
 }) {
   const state = automaton.states.find((s) => s.id === stateId)
   const hideBlossomKind = useProgramEditor(store, (s) => s.hideBlossomKind === true)
   const available = useProgramEditor(store, (s) => s.availableSensors)
   const hintId = useId()
   if (state === undefined) return null
+  if (!editable) {
+    if (state.selectedSensors.length === 0) return null
+    return (
+      <p className="sensor-list">
+        <ValueText
+          text={t('programLocks.sensorList', { sensors: state.selectedSensors.map(sensorLabel).join(', ') })}
+          marked={marked}
+        />
+      </p>
+    )
+  }
   // Only the sensors introduced so far on the learning path (ADR-045); "Blüte?" only where white
   // blossoms are in play. A sensor a state already uses always stays, so it can be switched off.
   const sensors = SENSORS.filter(
@@ -167,10 +276,13 @@ export function TargetSelect({
   store,
   automaton,
   transitionId,
+  allowNewState = true,
 }: {
   store: ProgramEditorStoreApi
   automaton: Automaton
   transitionId: string
+  /** `false` where new states are locked (ADR-096): no „+ Neuer Zustand“. */
+  allowNewState?: boolean
 }) {
   const transition = automaton.transitions.find((x) => x.id === transitionId)
   if (transition === undefined) return null
@@ -191,7 +303,7 @@ export function TargetSelect({
         </option>
       ))}
       <option value={STOP_STATE_ID}>{t('program.stop')}</option>
-      <option value={NEW_STATE}>{t('program.newStateTarget')}</option>
+      {allowNewState && <option value={NEW_STATE}>{t('program.newStateTarget')}</option>}
     </select>
   )
 }
@@ -206,10 +318,13 @@ export function ActionSelect({
   store,
   automaton,
   transitionId,
+  splittable = true,
 }: {
   store: ProgramEditorStoreApi
   automaton: Automaton
   transitionId: string
+  /** `false`: no „In Einzelschritte aufteilen“ (`offerSplit: false`, ADR-101, or locks). */
+  splittable?: boolean
 }) {
   const max = useProgramEditor(store, (s) => s.rules?.maxActionsPerRule) ?? LIMITS.actionsPerTransitionMax
   const transition = automaton.transitions.find((x) => x.id === transitionId)
@@ -271,17 +386,19 @@ export function ActionSelect({
       {actions.length > max && (
         <div className="split-actions">
           <p>{t('program.tooManyActions', { count: actions.length })}</p>
-          <button
-            type="button"
-            className="tool-button"
-            aria-label={t('program.splitActionsFor', { rule })}
-            onClick={() => {
-              s().splitActions(transitionId)
-            }}
-          >
-            <Icon name="split" />
-            <span>{t('program.splitActions')}</span>
-          </button>
+          {splittable && (
+            <button
+              type="button"
+              className="tool-button"
+              aria-label={t('program.splitActionsFor', { rule })}
+              onClick={() => {
+                s().splitActions(transitionId)
+              }}
+            >
+              <Icon name="split" />
+              <span>{t('program.splitActions')}</span>
+            </button>
+          )}
         </div>
       )}
     </div>

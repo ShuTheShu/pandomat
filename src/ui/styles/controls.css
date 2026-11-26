@@ -376,3 +376,42 @@
   display: inline-block;
   min-height: 24px;
 }
+
+/* Start programs and read-only programs (PD-034, ADR-096): lock and change marks are icon or symbol
+   plus text, never colour alone. */
+.badge .icon,
+.lock-mark .icon {
+  width: 0.95em;
+  height: 0.95em;
+  vertical-align: -0.12em;
+}
+
+.locked-badge {
+  color: var(--color-ink-muted);
+  background: var(--color-sand);
+}
+
+.locked-badge .icon {
+  margin-right: 0.2rem;
+}
+
+.changed-badge {
+  color: var(--color-blossom-dark);
+  background: #fdf0f3;
+}
+
+.changed-badge::before {
+  content: '✎';
+}
+
+.lock-mark {
+  display: inline-flex;
+  margin-left: var(--space-1);
+  color: var(--color-ink-muted);
+}
+
+.value-text {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+}

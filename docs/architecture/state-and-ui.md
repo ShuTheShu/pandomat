@@ -102,8 +102,12 @@ flowchart LR
   store["program editor store<br/>DocumentHistory of ProgramDocument"]
   commands["core/automaton-commands.ts"]
   report["programReport()<br/>memoised validateAutomaton"]
+  access["edit-access.ts<br/>readOnly, locks, „geändert“"]
   table --> controls
   graph --> controls
+  table --> access
+  graph --> access
+  access -->|"readOnly, start, offerSplit"| store
   controls -->|"setCondition, setActionAt, splitActions, setTarget, ..."| store
   graph -->|"moveNode, arrange"| store
   store --> commands
@@ -136,6 +140,21 @@ flowchart LR
 - Learning-path levels offer only the sensors introduced so far (`availableSensors`, from
   `sensorsAvailableAt` in [`learn-path.ts`](../../src/state/learn-path.ts)) and hide „Blüte?“ where
   no white blossoms occur.
+- **Read-only and locked programs** (PD-034, [ADR-096](../decisions/ADR-096-start-programs-and-edit-locks.md),
+  [ADR-101](../decisions/ADR-101-state-limit-and-split-tool-as-level-options.md)). All program views
+  ask one derived object, `useEditAccess` in [`edit-access.ts`](../../src/ui/program/edit-access.ts),
+  which reads `readOnly`, `start` and `offerSplit` from the store and wraps `kindEditable`,
+  `stateLocked`, `ruleLocked` and `changedTargets` from [`locks.ts`](../../src/core/locks.ts). A
+  control is rendered only where the edit is allowed; otherwise the value is text in the same layout
+  (`ValueText`, not a disabled control), and a row with text cells carries the whole rule as one
+  sentence for screen readers. A read-only program (predict, distinguish) has no editing tools at
+  all: no undo/redo, no „Zustand hinzufügen“, no dragging or connecting in the graph; selection and
+  the run marks still work. Locks show a lock icon with „gesperrt“ (a badge for a locked state or
+  rule, an icon with visually hidden text in a cell locked by kind); locked states fold on phones.
+  „geändert“ badges are derived from `changedTargets` on every render and never stored.
+  `offerSplit: false` hides „In Einzelschritte aufteilen“. The store still refuses every forbidden
+  edit itself; the views only avoid offering it. Without these flags the views render exactly as
+  before.
 
 ## The debugger works on immutable snapshots
 

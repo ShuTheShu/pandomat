@@ -1,11 +1,32 @@
 // Transition table (requirements §E): the same automaton as the graph, fully keyboard accessible.
-import { useEffect, useId, useRef } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import type { Automaton, AutomatonState, WordSymbol } from '../../core/types'
 import { t } from '../../i18n'
 import type { ProgramEditorStoreApi } from '../../state/hooks'
 import { Icon } from '../icons'
-import { ActionSelect, ConditionSelect, SensorPicker, StateNameInput, TargetSelect } from './controls'
-import { describeDiagnostic, diagnosticsFor, overlappingRules, ruleNumber, sensorLabel } from './labels'
+import {
+  ActionSelect,
+  ActionText,
+  ChangedBadge,
+  ConditionSelect,
+  LockedBadge,
+  LockMark,
+  SensorPicker,
+  StateNameInput,
+  TargetSelect,
+  ValueText,
+} from './controls'
+import { useEditAccess, type EditAccess } from './edit-access'
+import {
+  conditionLabel,
+  describeDiagnostic,
+  diagnosticsFor,
+  overlappingRules,
+  ruleNumber,
+  ruleSentence,
+  sensorLabel,
+  stateName,
+} from './labels'
 import type { Diagnostic } from '../../core/diagnostics'
 
 export interface ActiveMarks {
@@ -30,8 +51,10 @@ function StateSection({
   active,
   state,
   tableId,
-}: Props & { state: AutomatonState; tableId: string }) {
+  access,
+}: Props & { state: AutomatonState; tableId: string; access: EditAccess }) {
   const s = () => store.getState()
+  const [expanded, setExpanded] = useState(false)
   const rules = automaton.transitions.filter((x) => x.from === state.id)
   const isStart = automaton.startStateId === state.id
   const overlaps = overlappingRules(diagnostics)
@@ -43,39 +66,78 @@ function StateSection({
   // Several tables on one page (examples of an introduction, ADR-046): ids and the start radio group
   // belong to this table.
   const captionId = `${tableId}-rules-${state.id}`
+  const locked = access.stateLocked(state.id)
+  // Phones (concept §6.2): a locked state is folded until expanded, or while the run is in it.
+  const collapsible = locked && !access.readOnly
+  const collapsed = collapsible && !expanded && active.stateId !== state.id
+  const canStart = access.kind('targets')
+  const sensorsEditable = access.state(state.id, 'sensors')
+  const deleteColumn = access.state(state.id, 'removeRules')
   return (
     <section
-      className={`state-section${active.stateId === state.id ? ' is-active' : ''}`}
+      className={`state-section${active.stateId === state.id ? ' is-active' : ''}${collapsible ? ' is-collapsible' : ''}${collapsed ? ' is-collapsed' : ''}`}
       aria-labelledby={captionId}
       data-state-id={state.id}
     >
       <header className="state-header">
-        <StateNameInput store={store} automaton={automaton} stateId={state.id} />
+        <StateNameInput store={store} automaton={automaton} stateId={state.id} readOnly={access.readOnly} />
         {active.stateId === state.id && <span className="badge active-badge">{t('program.active')}</span>}
-        <label className="check-chip">
-          <input
-            type="radio"
-            name={`${tableId}-start-state`}
-            checked={isStart}
-            onChange={() => {
-              s().setStart(state.id)
+        {locked && <LockedBadge />}
+        {access.stateChanged(state.id) && <ChangedBadge />}
+        {canStart ? (
+          <label className="check-chip">
+            <input
+              type="radio"
+              name={`${tableId}-start-state`}
+              checked={isStart}
+              onChange={() => {
+                s().setStart(state.id)
+              }}
+            />
+            <span>{t('program.isStart')}</span>
+          </label>
+        ) : (
+          isStart && (
+            <span className="badge start-badge">
+              {t('program.isStart')}
+              {access.marked(canStart) && <LockMark />}
+            </span>
+          )
+        )}
+        {isStart && access.startChanged() && <ChangedBadge />}
+        {access.state(state.id, 'removeStates') && (
+          <button
+            type="button"
+            className="tool-button danger"
+            aria-label={t('program.deleteStateLabel', { state: state.name })}
+            title={t('program.deleteStateLabel', { state: state.name })}
+            onClick={() => {
+              s().removeState(state.id)
             }}
-          />
-          <span>{t('program.isStart')}</span>
-        </label>
-        <button
-          type="button"
-          className="tool-button danger"
-          aria-label={t('program.deleteStateLabel', { state: state.name })}
-          title={t('program.deleteStateLabel', { state: state.name })}
-          onClick={() => {
-            s().removeState(state.id)
-          }}
-        >
-          <Icon name="trash" />
-        </button>
+          >
+            <Icon name="trash" />
+          </button>
+        )}
+        {collapsible && (
+          <button
+            type="button"
+            className="tool-button collapse-toggle"
+            aria-expanded={!collapsed}
+            onClick={() => {
+              setExpanded(collapsed)
+            }}
+          >
+            <span>{collapsed ? t('programLocks.showRules') : t('programLocks.hideRules')}</span>
+          </button>
+        )}
       </header>
-      <SensorPicker store={store} automaton={automaton} stateId={state.id} />
+      <SensorPicker
+        store={store}
+        automaton={automaton}
+        stateId={state.id}
+        editable={sensorsEditable}
+        marked={access.marked(sensorsEditable, { stateId: state.id })}
+      />
       <div className="table-scroll">
         <table className="rules-table">
           <caption id={captionId}>{t('program.rulesCaption', { state: state.name })}</caption>
@@ -89,9 +151,11 @@ function StateSection({
               ))}
               <th scope="col">{t('program.columnActions')}</th>
               <th scope="col">{t('program.columnTarget')}</th>
-              <th scope="col">
-                <span className="visually-hidden">{t('program.columnDelete')}</span>
-              </th>
+              {deleteColumn && (
+                <th scope="col">
+                  <span className="visually-hidden">{t('program.columnDelete')}</span>
+                </th>
+              )}
             </tr>
           </thead>
           <tbody>
@@ -100,6 +164,14 @@ function StateSection({
               const label = t('program.rule', { n })
               const isLast = active.transitionId === rule.id
               const overlap = overlaps.has(rule.id)
+              const ruleIsLocked = access.ruleLocked(rule)
+              const can = {
+                conditions: access.rule(rule, 'conditions'),
+                actions: access.rule(rule, 'actions'),
+                targets: access.rule(rule, 'targets'),
+              }
+              // A row with text cells is announced as one sentence (concept §6.1).
+              const asText = !can.conditions || !can.actions || !can.targets
               return (
                 <tr
                   key={rule.id}
@@ -107,40 +179,85 @@ function StateSection({
                   data-rule-id={rule.id}
                 >
                   <th scope="row">
-                    {label}
+                    {asText ? (
+                      <>
+                        <span aria-hidden="true">{label}</span>
+                        <span className="visually-hidden">{ruleSentence(automaton, rule, ruleIsLocked)}</span>
+                      </>
+                    ) : (
+                      label
+                    )}
                     {overlap && <span className="badge error-badge">{t('program.error')}</span>}
                     {isLast && <span className="badge active-badge">{t('program.lastRule')}</span>}
+                    {ruleIsLocked && !locked && <LockedBadge hidden={asText} />}
+                    {access.ruleChanged(rule.id) && <ChangedBadge />}
                   </th>
                   {state.selectedSensors.map((sensor) => (
                     <td key={sensor}>
-                      <ConditionSelect
-                        store={store}
-                        automaton={automaton}
-                        transitionId={rule.id}
-                        sensor={sensor}
-                        value={rule.conditions[sensor] ?? 'any'}
-                      />
+                      {can.conditions ? (
+                        <ConditionSelect
+                          store={store}
+                          automaton={automaton}
+                          transitionId={rule.id}
+                          sensor={sensor}
+                          value={rule.conditions[sensor] ?? 'any'}
+                        />
+                      ) : (
+                        <ValueText
+                          text={conditionLabel(rule.conditions[sensor] ?? 'any')}
+                          marked={access.marked(false, { rule })}
+                        />
+                      )}
                     </td>
                   ))}
                   <td>
-                    <ActionSelect store={store} automaton={automaton} transitionId={rule.id} />
+                    {can.actions ? (
+                      <ActionSelect
+                        store={store}
+                        automaton={automaton}
+                        transitionId={rule.id}
+                        splittable={access.split(rule)}
+                      />
+                    ) : (
+                      <ActionText
+                        automaton={automaton}
+                        transitionId={rule.id}
+                        marked={access.marked(false, { rule })}
+                      />
+                    )}
                   </td>
                   <td>
-                    <TargetSelect store={store} automaton={automaton} transitionId={rule.id} />
+                    {can.targets ? (
+                      <TargetSelect
+                        store={store}
+                        automaton={automaton}
+                        transitionId={rule.id}
+                        allowNewState={access.kind('addStates')}
+                      />
+                    ) : (
+                      <ValueText
+                        text={stateName(automaton, rule.to)}
+                        marked={access.marked(false, { rule })}
+                      />
+                    )}
                   </td>
-                  <td>
-                    <button
-                      type="button"
-                      className="mini-button"
-                      aria-label={t('program.deleteRule', { rule: label })}
-                      title={t('program.deleteRule', { rule: label })}
-                      onClick={() => {
-                        s().removeTransition(rule.id)
-                      }}
-                    >
-                      <Icon name="trash" />
-                    </button>
-                  </td>
+                  {deleteColumn && (
+                    <td>
+                      {access.rule(rule, 'removeRules') && (
+                        <button
+                          type="button"
+                          className="mini-button"
+                          aria-label={t('program.deleteRule', { rule: label })}
+                          title={t('program.deleteRule', { rule: label })}
+                          onClick={() => {
+                            s().removeTransition(rule.id)
+                          }}
+                        >
+                          <Icon name="trash" />
+                        </button>
+                      )}
+                    </td>
+                  )}
                 </tr>
               )
             })}
@@ -164,17 +281,19 @@ function StateSection({
           })}
         </ul>
       )}
-      <button
-        type="button"
-        className="tool-button"
-        data-guide={`addRule-${String(automaton.states.indexOf(state))}`}
-        onClick={() => {
-          s().addTransition(state.id)
-        }}
-      >
-        <Icon name="plus" />
-        <span>{t('program.addRuleTo', { state: state.name })}</span>
-      </button>
+      {access.state(state.id, 'addRules') && (
+        <button
+          type="button"
+          className="tool-button"
+          data-guide={`addRule-${String(automaton.states.indexOf(state))}`}
+          onClick={() => {
+            s().addTransition(state.id)
+          }}
+        >
+          <Icon name="plus" />
+          <span>{t('program.addRuleTo', { state: state.name })}</span>
+        </button>
+      )}
     </section>
   )
 }
@@ -203,10 +322,11 @@ function useFollowLastRule(transitionId: string | undefined) {
 export function TransitionTable(props: Props) {
   const ref = useFollowLastRule(props.active.transitionId)
   const tableId = useId()
+  const access = useEditAccess(props.store, props.automaton)
   return (
     <div className="transition-table" ref={ref}>
       {props.automaton.states.map((state) => (
-        <StateSection key={state.id} {...props} state={state} tableId={tableId} />
+        <StateSection key={state.id} {...props} state={state} tableId={tableId} access={access} />
       ))}
     </div>
   )

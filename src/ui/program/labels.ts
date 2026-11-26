@@ -84,6 +84,29 @@ export function actionSummary(transition: Transition): string {
     : transition.actions.map(actionLabel).join(', ')
 }
 
+/**
+ * A whole rule as one sentence, the accessible name of a rule shown as text (concept §6.1):
+ * „Regel 2 von „Entlang“: wenn Felsen links nein, dann Links drehen, weiter mit „Hindurch“, gesperrt“.
+ */
+export function ruleSentence(a: Automaton, transition: Transition, locked: boolean): string {
+  const state = a.states.find((s) => s.id === transition.from)
+  const conditions = (state?.selectedSensors ?? [])
+    .map((s) => ({ s, v: transition.conditions[s] ?? 'any' }))
+    .filter(({ v }) => v !== 'any')
+    .map(({ s, v }) => t('programLocks.conditionPart', { sensor: sensorLabel(s), value: conditionLabel(v) }))
+  const params = {
+    n: ruleNumber(a, transition),
+    state: stateName(a, transition.from),
+    actions: actionSummary(transition),
+    target: stateName(a, transition.to),
+  }
+  const text =
+    conditions.length === 0
+      ? t('programLocks.ruleSentenceAlways', params)
+      : t('programLocks.ruleSentence', { ...params, conditions: conditions.join(t('programLocks.and')) })
+  return locked ? t('programLocks.withLocked', { text }) : text
+}
+
 /** Diagnostic text with names instead of ids (state names, "Regel 2 in „Start“"). */
 export function describeDiagnostic(a: Automaton, d: Diagnostic): DiagnosticText {
   const extra: Record<string, string> = {}

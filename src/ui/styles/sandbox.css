@@ -856,3 +856,43 @@ html:has(.sandbox-narrow) {
 .program-graph .react-flow__pane {
   touch-action: pan-x pan-y;
 }
+
+/* Read-only and locked programs (PD-034, ADR-096): values as text in the same layout. */
+.state-name-text {
+  flex: 1 1 10rem;
+  font-size: 1.05rem;
+}
+
+.sensor-list {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: 0.92rem;
+}
+
+.sensor-list .value-text {
+  min-height: 0;
+}
+
+.read-only-note {
+  align-self: center;
+}
+
+.collapse-toggle {
+  display: none;
+}
+
+.program-graph.is-read-only .react-flow__handle {
+  visibility: hidden;
+}
+
+/* Phones (concept §6.2): a locked state is folded until it is expanded. */
+@media (max-width: 600px) {
+  .collapse-toggle {
+    display: inline-flex;
+  }
+
+  .state-section.is-collapsed > :not(.state-header),
+  .acceptor-state.is-collapsed > :not(.acceptor-state-header) {
+    display: none;
+  }
+}

@@ -22,6 +22,7 @@ import {
   programUndoAvailable,
 } from '../../state/program-editor'
 import { Icon } from '../icons'
+import { useEditAccess } from './edit-access'
 import { describeDiagnostic } from './labels'
 import { AcceptorDetails, AcceptorTable } from './AcceptorTable'
 import { AcceptorHelp, ProgramHelp } from './ProgramHelp'
@@ -70,6 +71,8 @@ export function ProgramPane({
   const readSymbol = useSimulation(simulation, (s) => s.run?.snapshot.lastStep?.sensorValues.blossomKind)
   const endOfWord = useSimulation(simulation, (s) => s.run?.snapshot.haltReason === 'endOfWord')
   const acceptor = useProgramEditor(store, (s) => s.acceptor)
+  const access = useEditAccess(store, automaton)
+  const editable = !access.readOnly
   const moreHelp = useAcceptorHelp((s) => s.moreHelp)
   const view_ = acceptor === undefined ? undefined : acceptorView(acceptor, moreHelp)
   const active: ActiveMarks = {
@@ -85,6 +88,7 @@ export function ProgramPane({
 
   const onKeyDown = (e: KeyboardEvent<HTMLElement>) => {
     if (!(e.ctrlKey || e.metaKey) || (e.target as HTMLElement).tagName === 'INPUT') return
+    if (access.readOnly) return
     const key = e.key.toLowerCase()
     if (key === 'z' && !e.shiftKey) {
       e.preventDefault()
@@ -114,8 +118,9 @@ export function ProgramPane({
     <div className="program-pane" onKeyDown={onKeyDown}>
       <div className="program-toolbar">
         {/* In the table "Zustand hinzufügen" sits below the states, where the next one appears. */}
-        {view === 'graph' && addStateButton}
-        {view === 'graph' && (
+        {access.readOnly && <p className="muted read-only-note">{t('programLocks.readOnlyNote')}</p>}
+        {view === 'graph' && access.kind('addStates') && addStateButton}
+        {view === 'graph' && editable && (
           <button
             type="button"
             className="tool-button"
@@ -129,30 +134,34 @@ export function ProgramPane({
             <span>{t('program.arrange')}</span>
           </button>
         )}
-        <button
-          type="button"
-          className="tool-button"
-          disabled={!canUndo}
-          title={t('worldEditor.undo')}
-          onClick={() => {
-            s().undo()
-          }}
-        >
-          <Icon name="undo" />
-          <span>{t('worldEditor.undo')}</span>
-        </button>
-        <button
-          type="button"
-          className="tool-button"
-          disabled={!canRedo}
-          title={t('worldEditor.redo')}
-          onClick={() => {
-            s().redo()
-          }}
-        >
-          <Icon name="redo" />
-          <span>{t('worldEditor.redo')}</span>
-        </button>
+        {editable && (
+          <button
+            type="button"
+            className="tool-button"
+            disabled={!canUndo}
+            title={t('worldEditor.undo')}
+            onClick={() => {
+              s().undo()
+            }}
+          >
+            <Icon name="undo" />
+            <span>{t('worldEditor.undo')}</span>
+          </button>
+        )}
+        {editable && (
+          <button
+            type="button"
+            className="tool-button"
+            disabled={!canRedo}
+            title={t('worldEditor.redo')}
+            onClick={() => {
+              s().redo()
+            }}
+          >
+            <Icon name="redo" />
+            <span>{t('worldEditor.redo')}</span>
+          </button>
+        )}
         {acceptor !== undefined && acceptor.stage !== 'explicit' && (
           <label className="check-chip more-help">
             <input
@@ -217,7 +226,7 @@ export function ProgramPane({
           )}
         </div>
       )}
-      {view === 'table' && addStateButton}
+      {view === 'table' && access.kind('addStates') && addStateButton}
       {!example && (
         <details className="diagnostics-summary" open={report.errors.length > 0}>
           <summary>

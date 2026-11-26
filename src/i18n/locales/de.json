@@ -485,6 +485,24 @@
     "sensors": "Sensoren",
     "newStateTarget": "+ Neuer Zustand"
   },
+  "programLocks": {
+    "locked": "gesperrt",
+    "changed": "geändert",
+    "readOnlyNote": "Nur zum Ansehen: Dieses Programm ist vorgegeben.",
+    "withLocked": "{text}, gesperrt",
+    "ruleSentence": "Regel {n} von „{state}“: wenn {conditions}, dann {actions}, weiter mit „{target}“",
+    "ruleSentenceAlways": "Regel {n} von „{state}“: immer {actions}, weiter mit „{target}“",
+    "conditionPart": "{sensor} {value}",
+    "and": " und ",
+    "sensorList": "Sensoren: {sensors}",
+    "showRules": "Regeln zeigen",
+    "hideRules": "Regeln verbergen",
+    "stateDetails": "Zustand ansehen",
+    "ruleDetails": "Regel ansehen",
+    "selectHint": "Wähle einen Zustand oder eine Regel aus, um sie genauer anzusehen.",
+    "cellText": "{cell}: {value}",
+    "notAccepting": "kein Ja-Zustand"
+  },
   "sandbox": {
     "heading": "Sandbox",
     "views": "Ansichten der Sandbox",
