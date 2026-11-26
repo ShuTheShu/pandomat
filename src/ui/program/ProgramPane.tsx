@@ -150,15 +150,6 @@ export function ProgramPane({ store, simulation, view, helpAtStart = true }: Pro
           </label>
         )}
       </div>
-      {acceptor === undefined ? (
-        <ProgramHelp view={view} openAtStart={helpAtStart && automaton.transitions.length === 0} />
-      ) : (
-        <AcceptorHelp
-          view={view}
-          stage={acceptor.stage}
-          openAtStart={helpAtStart && automaton.transitions.length === 0}
-        />
-      )}
       {rejection !== undefined && (
         <div className="rejection" role="alert">
           <p>
@@ -247,6 +238,16 @@ export function ProgramPane({ store, simulation, view, helpAtStart = true }: Pro
             <SelectionDetails store={store} automaton={automaton} selection={selection} />
           )}
         </div>
+      )}
+      {/* Below the program (owner feedback, ADR-044): the table or graph comes first. */}
+      {acceptor === undefined ? (
+        <ProgramHelp view={view} openAtStart={helpAtStart && automaton.transitions.length === 0} />
+      ) : (
+        <AcceptorHelp
+          view={view}
+          stage={acceptor.stage}
+          openAtStart={helpAtStart && automaton.transitions.length === 0}
+        />
       )}
     </div>
   )

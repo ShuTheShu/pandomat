@@ -1,11 +1,12 @@
 // One action per rule in the table (PD-011, ADR-037) and the program help (ADR-038).
 import { fireEvent, render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it } from 'vitest'
 import type { Automaton } from '../../core/types'
 import { createDocumentHistory } from '../../state/document-history'
 import { useProgramEditor, type ProgramEditorStoreApi } from '../../state/hooks'
 import { createProgramEditorStore, currentAutomaton, programReport } from '../../state/program-editor'
-import { ProgramHelp } from './ProgramHelp'
+import { AcceptorHelp, ProgramHelp } from './ProgramHelp'
+import { programHelpSeen, resetProgramHelpSeen } from '../../state/program-help'
 import { TransitionTable } from './TransitionTable'
 
 const legacy: Automaton = {
@@ -60,6 +61,10 @@ describe('transition table: one action per rule', () => {
 })
 
 describe('program help', () => {
+  beforeEach(() => {
+    localStorage.clear()
+  })
+
   it('opens while there is no rule and explains states, rules and the table steps', () => {
     const { container } = render(<ProgramHelp view="table" openAtStart />)
     expect(container.querySelector('details')).toHaveAttribute('open')
@@ -74,5 +79,23 @@ describe('program help', () => {
     const { container } = render(<ProgramHelp view="graph" openAtStart={false} />)
     expect(container.querySelector('details')).not.toHaveAttribute('open')
     expect(screen.getByText(/Ziehe vom Punkt am Rand eines Zustands/)).toBeInTheDocument()
+  })
+
+  it('opens by itself only the first time and closes with the X (ADR-044)', () => {
+    const first = render(<ProgramHelp view="table" openAtStart />)
+    expect(first.container.querySelector('details')).toHaveAttribute('open')
+    fireEvent.click(screen.getByRole('button', { name: 'Hilfe zuklappen' }))
+    expect(first.container.querySelector('details')).not.toHaveAttribute('open')
+    first.unmount()
+    expect(programHelpSeen('program')).toBe(true)
+    const again = render(<ProgramHelp view="table" openAtStart />)
+    expect(again.container.querySelector('details')).not.toHaveAttribute('open')
+    again.unmount()
+    // The acceptor help is new content: it opens once on its own as well.
+    const acceptor = render(<AcceptorHelp view="table" stage="explicit" openAtStart />)
+    expect(acceptor.container.querySelector('details')).toHaveAttribute('open')
+    acceptor.unmount()
+    resetProgramHelpSeen()
+    expect(programHelpSeen('program') || programHelpSeen('acceptor')).toBe(false)
   })
 })

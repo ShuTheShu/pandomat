@@ -14,6 +14,7 @@ import { createLevelLibrary, type LevelLibraryStore } from './level-library'
 import { createNavigationStore, syncWithHash, type NavigationStore } from './navigation'
 import { createMotionStore, type MotionStore } from './motion'
 import { createOnboardingStore, type OnboardingStore } from './onboarding'
+import { resetProgramHelpSeen } from './program-help'
 import { connectPersistence, META_KEYS } from './persistence-sync'
 import type { ProgramEditorStore } from './program-editor'
 import { createProgressStore, type ProgressEntry, type ProgressStore } from './progress'
@@ -253,6 +254,7 @@ export async function resetLearningPath(): Promise<void> {
   progress().getState().reset()
   workspace().dropAllLevelSessions()
   onboarding().getState().reset()
+  resetProgramHelpSeen()
   // Written at once, so a reload right afterwards cannot bring the old progress back.
   await storageController().flush()
 }

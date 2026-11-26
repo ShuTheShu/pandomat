@@ -734,9 +734,21 @@ html:has(.sandbox-narrow) {
 
 /* "So baust du ein Programm" (ADR-038) */
 .program-help {
+  position: relative;
   border: 2px solid var(--color-moss);
   border-radius: 12px;
   background: #f6f9ef;
+}
+
+/* The X in the top right corner while the help is open (ADR-044); the summary keeps room for it. */
+.program-help-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.program-help[open] > summary {
+  padding-right: calc(var(--touch-target) + var(--space-2));
 }
 
 .program-help > summary {

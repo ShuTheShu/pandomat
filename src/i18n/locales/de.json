@@ -370,7 +370,8 @@
     "graphStepSelect": "Jeder Kreis ist ein Zustand, jeder Pfeil eine Regel. Klicke darauf, um ihn rechts zu bearbeiten.",
     "graphStepConnect": "Ziehe vom Punkt am Rand eines Zustands zu einem anderen Zustand (oder zu sich selbst). So entsteht eine neue Regel.",
     "graphStepEdit": "Lege im Bearbeitungsbereich Bedingungen, Aktion und Folgezustand fest.",
-    "glossaryLink": "Alle Fachwörter erklärt das Lexikon unter „Einstellungen und Hilfe“."
+    "glossaryLink": "Alle Fachwörter erklärt das Lexikon unter „Einstellungen und Hilfe“.",
+    "close": "Hilfe zuklappen"
   },
   "program": {
     "defaultStateName": "Zustand {n}",
@@ -1041,7 +1042,7 @@
   "reset": {
     "heading": "Lernpfad zurücksetzen",
     "intro": "Fang im Profil „{name}“ noch einmal von vorn an.",
-    "removes": "Gelöscht werden: der Fortschritt aller Level und deine Programme in den Leveln. Die Einführung erscheint wieder.",
+    "removes": "Gelöscht werden: der Fortschritt aller Level und deine Programme in den Leveln. Die Einführung und die Programmhilfe erscheinen wieder.",
     "keeps": "Erhalten bleiben: Sandbox-Projekte, eigene Level und ihre Referenzlösungen, die anderen Profile.",
     "button": "Lernpfad zurücksetzen",
     "confirm": "Wirklich zurücksetzen? Das lässt sich nicht rückgängig machen. Ein Backup vorher sichert den jetzigen Stand von „{name}“.",

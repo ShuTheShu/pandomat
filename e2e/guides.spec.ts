@@ -95,3 +95,23 @@ test('"Level neu beginnen" resets program, hints, guide and progress of this lev
   await page.goto('/#/learn')
   await expect(page.getByText(/von 49 Leveln abgeschlossen/)).toHaveText(/^0 von 49/)
 })
+
+test('"Hilfe: So baust du ein Programm" opens only the first time, below the program, with an X', async ({
+  page,
+}) => {
+  await page.goto(`/#/learn/${L04}/table`)
+  const help = page.locator('details.program-help')
+  await expect(help).toHaveAttribute('open', '')
+  // Below the table: the rules come first.
+  const tableBottom = await page.locator('.transition-table, .state-section').last().boundingBox()
+  const helpTop = await help.boundingBox()
+  expect(helpTop?.y ?? 0).toBeGreaterThan(tableBottom?.y ?? Infinity)
+  await page.getByRole('button', { name: 'Hilfe zuklappen' }).click()
+  await expect(help).not.toHaveAttribute('open', '')
+  // The next program level starts with the help folded; it opens on request.
+  await page.goto('/#/learn/L05-bonsai-schieben/table')
+  await expect(page.getByText('Hilfe: So baust du ein Programm')).toBeVisible()
+  await expect(help).not.toHaveAttribute('open', '')
+  await page.getByText('Hilfe: So baust du ein Programm').click()
+  await expect(help).toHaveAttribute('open', '')
+})
