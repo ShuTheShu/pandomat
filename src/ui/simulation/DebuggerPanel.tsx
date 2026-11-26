@@ -1,7 +1,7 @@
 // Simulation controls and debugger information (requirements §F, diagnostics §7). Every status is
 // stated in words; colour only supports it.
 import { useEffect, useId, useRef } from 'react'
-import { readWord } from '../../core/acceptor'
+import { readWord, WORD_SYMBOLS } from '../../core/acceptor'
 import { isAcceptor } from '../../core/automaton'
 import { LIMITS, STOP_STATE_ID } from '../../core/limits'
 import { readSensor } from '../../core/sensors'
@@ -296,14 +296,21 @@ export function DebuggerPanel({
               <dd>
                 {last === undefined || Object.keys(last.sensorValues).length === 0
                   ? t('simulation.none')
-                  : Object.entries(last.sensorValues)
-                      .map(([sensor, value]) =>
-                        t('simulation.sensorValue', {
-                          sensor: sensorLabel(sensor as keyof typeof last.sensorValues),
-                          value: conditionLabel(value),
-                        }),
-                      )
-                      .join(', ')}
+                  : run?.config.acceptor !== undefined && isAcceptor(run.config.automaton)
+                    ? t('acceptor.debugger.symbol', {
+                        symbol: symbolLabel(
+                          WORD_SYMBOLS.find((s) => s === last.sensorValues.blossomKind) ?? 'none',
+                          run.config.acceptor.alphabet,
+                        ),
+                      })
+                    : Object.entries(last.sensorValues)
+                        .map(([sensor, value]) =>
+                          t('simulation.sensorValue', {
+                            sensor: sensorLabel(sensor as keyof typeof last.sensorValues),
+                            value: conditionLabel(value),
+                          }),
+                        )
+                        .join(', ')}
               </dd>
             </div>
             <div>

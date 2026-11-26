@@ -279,9 +279,10 @@
       "panda": "Panda setzen",
       "rock": "Felsen",
       "bonsai": "Bonsai",
-      "blossom": "Blüte",
+      "blossom": "Rosa Blüte",
       "erase": "Entfernen",
-      "pan": "Verschieben"
+      "pan": "Verschieben",
+      "whiteBlossom": "Weiße Blüte"
     },
     "pandaGroup": "Panda drehen",
     "rotateLeft": "Links drehen",
@@ -564,7 +565,9 @@
     "mode": "Lösungsweg",
     "modeProgram": "Programm schreiben",
     "modeDirect": "Panda direkt steuern (Schwierigkeit 0)",
-    "modeAcceptor": "Sprache erkennen (Akzeptor)"
+    "modeAcceptor": "Sprache erkennen (Akzeptor)",
+    "blossomKind": "Sorte",
+    "anyBlossom": "jede Sorte"
   },
   "learn": {
     "heading": "Lernen",
@@ -675,6 +678,12 @@
       "pandaFacing": "Blickrichtung des Pandas",
       "blossomAt": "Blüte auf Feld",
       "bonsaiAt": "Bonsai auf Feld"
+    },
+    "noBlossomsOfKind": "Keine {kind} Blüte mehr im Garten",
+    "blossomOfKindAt": "Eine {kind} Blüte liegt auf Feld ({x} | {y})",
+    "kind": {
+      "pink": "rosa",
+      "white": "weiße"
     }
   },
   "onboarding": {
@@ -903,7 +912,8 @@
       "endRule": "Wort zu Ende. In „{state}“ gilt: {verdict}.",
       "acceptingState": "Wort zu Ende. „{state}“ ist ein Ja-Zustand, also: Ja.",
       "notAccepting": "Wort zu Ende. „{state}“ ist kein Ja-Zustand, also: Nein.",
-      "noRule": "In „{state}“ gibt es keine Regel für „{symbol}“. Also: Nein."
+      "noRule": "In „{state}“ gibt es keine Regel für „{symbol}“. Also: Nein.",
+      "symbol": "Zeichen: {symbol}"
     },
     "testAllWords_one": "Das Wort testen",
     "testAllWords_other": "Alle {count} Wörter testen",
@@ -954,6 +964,13 @@
       "generateHint": "Neue Wörter bekommen zuerst „soll: Nein“. Stelle das Urteil danach für jedes Wort ein.",
       "wordName": "Wort {n}",
       "confirmKind": "Beim Wechsel zwischen Testwelten und Beispielwörtern gehen die bisherigen Testwelten oder Wörter verloren. Über „Versionen“ kannst du sie zurückholen. Trotzdem wechseln?"
+    },
+    "sandbox": {
+      "heading": "Wort zum Ausprobieren",
+      "clear": "Wort leeren",
+      "bed": "Beet",
+      "newMealy": "Neues Programm mit Welt",
+      "newAcceptor": "Neuer Akzeptor mit Wort"
     }
   },
   "acceptorHelp": {

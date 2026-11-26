@@ -5,9 +5,11 @@ import type { Level } from '../core/types'
 import { t } from '../i18n'
 import { createLevelSession, type LevelSession } from './level-session'
 import type { LevelLibraryStore } from './level-library'
-import { createProgramEditorStore, currentProgram } from './program-editor'
+import { bedContext, createBedStore, DEFAULT_BED } from './bed'
+import { createProgramEditorStore, currentProgram, initialProgramEditorState } from './program-editor'
 import type { ProgressStore } from './progress'
 import {
+  isSandboxProject,
   levelProjectFor,
   newProjectId,
   programEditorStateFrom,
@@ -28,7 +30,7 @@ export interface Workspace {
   readonly sandbox: StoreApi<SandboxWorkspace>
   openSandboxProject(id: string): void
   /** Starts an empty sandbox project (saved on its first change); returns its id. */
-  newSandboxProject(): string
+  newSandboxProject(kind?: 'mealy' | 'acceptor'): string
   levelSession(levelId: string): LevelSession
   dropLevelSession(levelId: string): void
   /** Re-reads a project after it was replaced (restore, import) so no stale editor writes it back. */
@@ -49,33 +51,50 @@ export function createWorkspace(deps: WorkspaceDeps): Workspace {
   let disconnectSandbox: () => void = () => undefined
 
   function sandboxTitle(): string {
-    const count = Object.values(projects.getState().projects).filter((p) => p.world !== undefined).length
+    const count = Object.values(projects.getState().projects).filter(isSandboxProject).length
     return t('projects.newSandboxTitle', { n: count + 1 })
   }
 
   /** Builds a sandbox for a project id (stored or new) and saves it on every change. */
-  function buildSandbox(id: string): SandboxWorkspace {
+  function buildSandbox(id: string, kind: 'mealy' | 'acceptor' = 'mealy'): SandboxWorkspace {
     disconnectSandbox()
     const stored = projects.getState().projects[id]
+    const bedState =
+      stored?.acceptor ?? (stored === undefined && kind === 'acceptor' ? DEFAULT_BED : undefined)
+    const bed = bedState === undefined ? undefined : createBedStore(bedState)
     const sandbox =
-      stored?.world === undefined
-        ? createSandbox()
-        : createSandbox(
-            createWorldEditorStore(initialWorldEditorState(stored.world)),
-            createProgramEditorStore(programEditorStateFrom(programFromProject(stored))),
+      bed !== undefined
+        ? createSandbox(
+            createWorldEditorStore(),
+            createProgramEditorStore(
+              stored === undefined
+                ? initialProgramEditorState(bedContext(bed.getState()))
+                : programEditorStateFrom(programFromProject(stored), bedContext(bed.getState())),
+            ),
+            bed,
           )
+        : stored?.world === undefined
+          ? createSandbox()
+          : createSandbox(
+              createWorldEditorStore(initialWorldEditorState(stored.world)),
+              createProgramEditorStore(programEditorStateFrom(programFromProject(stored))),
+            )
     const save = () => {
       const existing = projects.getState().projects[id]
+      const b = bed?.getState()
       projects.getState().upsert(
         projectDocument({
           id,
           title: existing?.title ?? sandboxTitle(),
           program: currentProgram(sandbox.program.getState()),
-          world: currentWorld(sandbox.world.getState()),
+          ...(b === undefined
+            ? { world: currentWorld(sandbox.world.getState()) }
+            : { acceptor: { alphabet: b.alphabet, stage: b.stage, word: b.word } }),
         }),
       )
       if (projects.getState().activeSandboxId !== id) projects.getState().setActiveSandbox(id)
     }
+    const offBed = bed?.subscribe(save) ?? (() => undefined)
     const offProgram = sandbox.program.subscribe((s, p) => {
       if (currentProgram(s) !== currentProgram(p)) save()
     })
@@ -85,6 +104,7 @@ export function createWorkspace(deps: WorkspaceDeps): Workspace {
     disconnectSandbox = () => {
       offProgram()
       offWorld()
+      offBed()
       sandbox.simulation.getState().reset()
     }
     return { projectId: id, sandbox }
@@ -113,14 +133,13 @@ export function createWorkspace(deps: WorkspaceDeps): Workspace {
   const workspace: Workspace = {
     sandbox: sandboxStore,
     openSandboxProject: (id) => {
-      if (projects.getState().projects[id]?.world === undefined)
-        throw new Error(`not a sandbox project: ${id}`)
+      if (!isSandboxProject(projects.getState().projects[id])) throw new Error(`not a sandbox project: ${id}`)
       projects.getState().setActiveSandbox(id)
       sandboxStore.setState(buildSandbox(id), true)
     },
-    newSandboxProject: () => {
+    newSandboxProject: (kind = 'mealy') => {
       const id = newProjectId()
-      sandboxStore.setState(buildSandbox(id), true)
+      sandboxStore.setState(buildSandbox(id, kind), true)
       return id
     },
     levelSession: (levelId) => {
@@ -143,7 +162,7 @@ export function createWorkspace(deps: WorkspaceDeps): Workspace {
     },
     reloadProject: (id) => {
       if (sandboxStore.getState().projectId === id) {
-        if (projects.getState().projects[id]?.world === undefined) workspace.newSandboxProject()
+        if (!isSandboxProject(projects.getState().projects[id])) workspace.newSandboxProject()
         else sandboxStore.setState(buildSandbox(id), true)
       }
       for (const [levelId, projectId] of [...sessionProjects])

@@ -4,6 +4,7 @@
 import { useStore, type StoreApi } from 'zustand'
 import type { Automaton } from '../core/types'
 import { createAcceptorHelpStore, type AcceptorHelpStore } from './acceptor-help'
+import type { BedStore } from './bed'
 import { appUpdateStore, type AppUpdateState } from './app-update'
 import type { LoadedData, Repository } from '../persistence/database'
 import type { LevelSession, LevelSessionStore } from './level-session'
@@ -229,6 +230,12 @@ export function useAcceptorHelp<T>(selector: (s: AcceptorHelpStore) => T): T {
 
 export function useOnboarding<T>(selector: (s: OnboardingStore) => T): T {
   return useStore(onboarding(), selector)
+}
+
+export type BedStoreApi = StoreApi<BedStore>
+
+export function useBed<T>(store: BedStoreApi, selector: (s: BedStore) => T): T {
+  return useStore(store, selector)
 }
 
 export function useLevelSession<T>(store: LevelSessionStoreApi, selector: (s: LevelSessionStore) => T): T {

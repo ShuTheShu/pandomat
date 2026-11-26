@@ -24,7 +24,7 @@ import {
   type DocumentHistory,
 } from './document-history'
 
-export const WORLD_TOOLS = ['panda', 'rock', 'bonsai', 'blossom', 'erase', 'pan'] as const
+export const WORLD_TOOLS = ['panda', 'rock', 'bonsai', 'blossom', 'whiteBlossom', 'erase', 'pan'] as const
 export type WorldTool = (typeof WORLD_TOOLS)[number]
 
 export const DEFAULT_WORLD_SIZE = 8
@@ -68,6 +68,8 @@ export function applyTool(state: WorldEditorState, cell: Cell, gesture?: string)
     case 'bonsai':
     case 'blossom':
       return withEdit(moved, placeObject(world, state.tool, cell), gesture)
+    case 'whiteBlossom':
+      return withEdit(moved, placeObject(world, 'blossom', cell, 'white'), gesture)
     case 'erase':
       return withEdit(moved, clearCell(world, cell), gesture)
     case 'pan':

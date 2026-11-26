@@ -53,7 +53,7 @@ test('the continuous acceptance run of the web version', async ({ page }) => {
 
   // 2. Main world: rock south of the panda, blossom to the east of the turn, a bonsai aside.
   await place(page, 'Felsen', 3, 6)
-  await place(page, 'Blüte', 6, 5)
+  await place(page, 'Rosa Blüte', 6, 5)
   await place(page, 'Bonsai', 0, 0)
   await expect(objects).toContainText('1 Felsen')
   await expect(objects).toContainText('1 Bonsai')
@@ -67,7 +67,7 @@ test('the continuous acceptance run of the web version', async ({ page }) => {
   await page.getByRole('button', { name: '„Hauptwelt“ duplizieren' }).click()
   await page.getByRole('radio', { name: '„Kopie von Hauptwelt“ bearbeiten' }).check()
   await place(page, 'Entfernen', 6, 5)
-  await place(page, 'Blüte', 3, 4)
+  await place(page, 'Rosa Blüte', 3, 4)
   await expect(page.getByRole('region', { name: 'Prüfung des Levels' })).toContainText(
     'Das Level ist gültig.',
   )

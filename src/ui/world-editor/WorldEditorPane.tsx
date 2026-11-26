@@ -24,6 +24,7 @@ const TOOL_LABELS = {
   rock: 'worldEditor.tool.rock',
   bonsai: 'worldEditor.tool.bonsai',
   blossom: 'worldEditor.tool.blossom',
+  whiteBlossom: 'worldEditor.tool.whiteBlossom',
   erase: 'worldEditor.tool.erase',
   pan: 'worldEditor.tool.pan',
 } as const satisfies Record<WorldTool, MessageKey>
@@ -33,6 +34,7 @@ const TOOL_IMAGES: Partial<Record<WorldTool, string>> = {
   rock: SPRITE_URLS.rock,
   bonsai: SPRITE_URLS.bonsai,
   blossom: SPRITE_URLS.blossom,
+  whiteBlossom: SPRITE_URLS['blossom-white'],
 }
 
 const TOOL_ICONS: Partial<Record<WorldTool, IconName>> = { erase: 'erase', pan: 'pan' }

@@ -37,7 +37,7 @@ export function createProjectLibrary(
   const active = initial.activeSandboxId
   return createStore<ProjectLibraryStore>()((set, get) => ({
     projects,
-    activeSandboxId: active !== undefined && projects[active]?.world !== undefined ? active : undefined,
+    activeSandboxId: active !== undefined && isSandboxProject(projects[active]) ? active : undefined,
     upsert: (project) => {
       set({ projects: { ...get().projects, [project.id]: { ...project, updatedAt: now() } } })
     },
@@ -58,6 +58,11 @@ export function createProjectLibrary(
       set({ activeSandboxId: id })
     },
   }))
+}
+
+/** Sandbox projects have a world, or (acceptors, PD-012) a word to try; level projects have neither. */
+export function isSandboxProject(project: ProjectDocument | undefined): boolean {
+  return project !== undefined && (project.world !== undefined || project.acceptor !== undefined)
 }
 
 const byUpdate = (a: ProjectDocument, b: ProjectDocument): number =>
@@ -102,6 +107,7 @@ export function projectDocument(fields: {
   readonly program: ProgramDocument
   readonly world?: World
   readonly level?: LevelRef
+  readonly acceptor?: ProjectDocument['acceptor']
 }): ProjectDocument {
   const automaton: Automaton = fields.program.automaton
   const nodes = fields.program.layout
@@ -112,6 +118,7 @@ export function projectDocument(fields: {
     title: fields.title,
     ...(fields.level === undefined ? {} : { level: fields.level }),
     ...(fields.world === undefined ? {} : { world: fields.world }),
+    ...(fields.acceptor === undefined ? {} : { acceptor: fields.acceptor }),
     automaton,
     ...(Object.keys(nodes).length === 0 ? {} : { editor: { graph: { nodes } } }),
   }

@@ -3,7 +3,7 @@
 // Panda/Blossom and Bonsai/Blossom may. A rejected edit returns a diagnostic and no new world.
 import { error, type Diagnostic, type DiagnosticCode } from './diagnostics'
 import { LIMITS } from './limits'
-import type { Cell, Direction, World } from './types'
+import type { Blossom, BlossomKind, Cell, Direction, World } from './types'
 import { containsCell, sameCell, turnLeft, turnRight } from './world'
 
 export type WorldObjectKind = 'rock' | 'bonsai' | 'blossom'
@@ -57,10 +57,21 @@ export function createWorld(width: number, height: number): World {
 }
 
 /** Places an object; placing onto the same kind is a no-op (useful for drag painting). */
-export function placeObject(world: World, kind: WorldObjectKind, cell: Cell): EditResult {
+export function placeObject(
+  world: World,
+  kind: WorldObjectKind,
+  cell: Cell,
+  blossomKind: BlossomKind = 'pink',
+): EditResult {
   if (!inside(world, cell)) return reject('OBJECT_OUT_OF_BOUNDS', cell)
   const has = (layer: 'rocks' | 'bonsais' | 'blossoms') => containsCell(world[layer], cell)
   const onPanda = sameCell(world.panda, cell)
+  if (kind === 'blossom' && has('blossoms')) {
+    // Another kind of blossom on the cell changes its kind (PD-012); the same kind is a no-op.
+    const changed = world.blossoms.map((b) => (sameCell(b, cell) ? blossomAt(cell, blossomKind) : b))
+    const same = world.blossoms.some((b) => sameCell(b, cell) && (b.kind ?? 'pink') === blossomKind)
+    return { ok: true, world: same ? world : { ...world, blossoms: changed } }
+  }
   if (has(LAYER[kind])) return { ok: true, world }
   switch (kind) {
     case 'rock':
@@ -76,8 +87,15 @@ export function placeObject(world: World, kind: WorldObjectKind, cell: Cell): Ed
       if (has('rocks')) return reject('OVERLAP_ROCK_BLOSSOM', cell)
       break
   }
+  if (kind === 'blossom')
+    return { ok: true, world: { ...world, blossoms: [...world.blossoms, blossomAt(cell, blossomKind)] } }
   const layer = LAYER[kind]
   return { ok: true, world: { ...world, [layer]: [...world[layer], { x: cell.x, y: cell.y }] } }
+}
+
+/** A blossom without `kind` for the standard kind, so worlds keep their form (ADR-020). */
+function blossomAt(cell: Cell, kind: BlossomKind): Blossom {
+  return kind === 'pink' ? { x: cell.x, y: cell.y } : { x: cell.x, y: cell.y, kind }
 }
 
 /** Removes rock, bonsai and blossom on a cell (the panda always stays). Empty cells are a no-op. */

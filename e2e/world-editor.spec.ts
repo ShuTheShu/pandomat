@@ -25,7 +25,7 @@ test('keyboard only: move the cursor, place, get a rejection, undo and redo', as
   await expect(list).toContainText('(1 | 1)')
   await expect(page.getByText('Feld (1 | 1): Felsen')).toBeAttached()
 
-  await page.getByRole('radio', { name: 'Blüte' }).check({ force: true })
+  await page.getByRole('radio', { name: 'Rosa Blüte' }).check({ force: true })
   await canvas.focus()
   await page.keyboard.press('Enter')
   await expect(page.getByRole('alert')).toContainText('Blüte auf einem Felsen')
@@ -64,7 +64,7 @@ test('panda: rotate and move; blossoms may lie under the panda', async ({ page }
   await expect(list).toContainText('Panda auf Feld (3 | 3), Blick nach Süden')
   await worldSection(page).getByRole('button', { name: 'Rechts drehen', exact: true }).click()
   await expect(list).toContainText('Blick nach Westen')
-  await page.getByRole('radio', { name: 'Blüte' }).check({ force: true })
+  await page.getByRole('radio', { name: 'Rosa Blüte' }).check({ force: true })
   await clickCell(page, canvas, 5, 5)
   await page.getByRole('radio', { name: 'Panda setzen' }).check({ force: true })
   await clickCell(page, canvas, 5, 5)

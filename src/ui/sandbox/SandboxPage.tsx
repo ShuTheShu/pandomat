@@ -1,7 +1,7 @@
 // Sandbox workspace (ui-and-interactions.md, ADR-010, ADR-024): on wide screens world, debugger and
 // program side by side; on narrow screens one view per page with the transition table first.
 import { t, type MessageKey } from '../../i18n'
-import { useSandbox, useSimulation, useWorldEditor } from '../../state/hooks'
+import { useSandbox, useSimulation, useWorldEditor, workspace } from '../../state/hooks'
 import { currentWorld } from '../../state/world-editor'
 import { formatRoute, SANDBOX_VIEWS, type SandboxView } from '../../state/navigation'
 import { ProgramPane } from '../program/ProgramPane'
@@ -11,6 +11,7 @@ import { SimulationWorldPane } from '../simulation/SimulationWorldPane'
 import { useMediaQuery } from '../useMediaQuery'
 import { useScrollTopOnViewChange } from '../useScrollTopOnViewChange'
 import { WorldEditorPane } from '../world-editor/WorldEditorPane'
+import { BedPanel, NewSandboxButtons } from './BedPanel'
 import '../styles/world-editor.css'
 import '../styles/sandbox.css'
 
@@ -49,14 +50,24 @@ function ViewTabs({
 }
 
 export function SandboxPage({ view }: { readonly view: SandboxView }) {
-  const { world, program, simulation } = useSandbox((s) => s.sandbox)
+  const { world, program, simulation, bed } = useSandbox((s) => s.sandbox)
   const wide = useMediaQuery('(min-width: 1024px)')
   useScrollTopOnViewChange(view, !wide)
   const simulating = useSimulation(simulation, (s) => s.run !== undefined || s.practice !== undefined)
-  const worldPane = simulating ? (
-    <SimulationWorldPane simulation={simulation} />
-  ) : (
-    <WorldEditorPane store={world} />
+  const worldPane =
+    bed !== undefined ? (
+      <BedPanel bed={bed} program={program} simulation={simulation} />
+    ) : simulating ? (
+      <SimulationWorldPane simulation={simulation} />
+    ) : (
+      <WorldEditorPane store={world} />
+    )
+  const newButtons = (
+    <NewSandboxButtons
+      onNew={(kind) => {
+        workspace().newSandboxProject(kind)
+      }}
+    />
   )
   const programView = view === 'graph' ? 'graph' : 'table'
   const baseWorld = useWorldEditor(world, currentWorld)
@@ -65,10 +76,11 @@ export function SandboxPage({ view }: { readonly view: SandboxView }) {
     return (
       <main className="sandbox sandbox-wide" id="main">
         <h1>{t('sandbox.heading')}</h1>
+        {newButtons}
         <div className="sandbox-grid">
           <div className="sandbox-column">
             {worldPane}
-            <DirectControl simulation={simulation} />
+            {bed === undefined && <DirectControl simulation={simulation} />}
           </div>
           <section className="sandbox-program" aria-labelledby="program-heading">
             <h2 id="program-heading">{t('sandbox.programHeading')}</h2>
@@ -76,7 +88,7 @@ export function SandboxPage({ view }: { readonly view: SandboxView }) {
             <ProgramPane store={program} simulation={simulation} view={programView} />
           </section>
         </div>
-        <DebuggerPanel simulation={simulation} program={program} dock />
+        <DebuggerPanel simulation={simulation} program={program} limitEditable={bed === undefined} dock />
       </main>
     )
   }
@@ -84,6 +96,7 @@ export function SandboxPage({ view }: { readonly view: SandboxView }) {
   return (
     <main className="sandbox sandbox-narrow" id="main">
       <h1>{t('sandbox.heading')}</h1>
+      {newButtons}
       <ViewTabs views={SANDBOX_VIEWS} current={view} label="sandbox.views" />
       {view === 'world' && worldPane}
       {(view === 'table' || view === 'graph') && (
@@ -94,13 +107,17 @@ export function SandboxPage({ view }: { readonly view: SandboxView }) {
       )}
       {view === 'debugger' && (
         <div className="debugger-view">
-          <SimulationWorldPane simulation={simulation} baseWorld={baseWorld} foldDetails />
-          <DebuggerPanel simulation={simulation} program={program} dock />
+          {bed === undefined ? (
+            <SimulationWorldPane simulation={simulation} baseWorld={baseWorld} foldDetails />
+          ) : (
+            <BedPanel bed={bed} program={program} simulation={simulation} foldDetails />
+          )}
+          <DebuggerPanel simulation={simulation} program={program} limitEditable={bed === undefined} dock />
           <section className="debugger-program" aria-labelledby="debugger-program-heading">
             <h2 id="debugger-program-heading">{t('sandbox.programHeading')}</h2>
             <ProgramPane store={program} simulation={simulation} view="table" />
           </section>
-          <DirectControl simulation={simulation} />
+          {bed === undefined && <DirectControl simulation={simulation} />}
         </div>
       )}
     </main>

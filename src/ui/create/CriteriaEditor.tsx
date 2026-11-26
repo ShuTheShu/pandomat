@@ -1,7 +1,7 @@
 // Success criteria of one test world; "Programm endet normal" is fixed (PD-005).
 import { useId } from 'react'
 import { addCriterion, removeCriterion, updateCriterion } from '../../core/level-commands'
-import { DIRECTIONS, type SuccessCriterion, type TestCase } from '../../core/types'
+import { BLOSSOM_KINDS, DIRECTIONS, type SuccessCriterion, type TestCase } from '../../core/types'
 import { t } from '../../i18n'
 import { levelLibrary } from '../../state/hooks'
 import { Icon } from '../icons'
@@ -77,6 +77,26 @@ function CriterionRow({ levelId, testCase, index }: { levelId: string; testCase:
       </select>
       {coordinate('x', testCase.world.width)}
       {coordinate('y', testCase.world.height)}
+      {(c.type === 'blossomAt' || c.type === 'noBlossomsRemaining') && (
+        <label className="field inline-field">
+          <span>{t('levelEditor.blossomKind')}</span>
+          <select
+            value={c.kind ?? 'any'}
+            onChange={(e) => {
+              const kind = BLOSSOM_KINDS.find((k) => k === e.target.value)
+              const base: SuccessCriterion =
+                c.type === 'blossomAt'
+                  ? { type: 'blossomAt', x: c.x, y: c.y }
+                  : { type: 'noBlossomsRemaining' }
+              edit(kind === undefined ? base : { ...base, kind })
+            }}
+          >
+            <option value="any">{t('levelEditor.anyBlossom')}</option>
+            <option value="pink">{t('condition.pink')}</option>
+            <option value="white">{t('condition.white')}</option>
+          </select>
+        </label>
+      )}
       {c.type === 'pandaFacing' && (
         <label className="field inline-field">
           <span>{t('levelEditor.direction')}</span>
