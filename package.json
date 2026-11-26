@@ -1,7 +1,7 @@
 {
   "name": "panda-garden",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0-rc.1",
   "type": "module",
   "description": "Panda Garden – offline learning environment for deterministic Mealy automata",
   "packageManager": "pnpm@12.23.0",

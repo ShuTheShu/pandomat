@@ -26,7 +26,7 @@ interface SceneSprite {
   ghost: boolean
 }
 
-test.describe('render lab', () => {
+test.describe('render lab', { tag: '@pixels' }, () => {
   test.beforeEach(() => {
     test.skip(
       test.info().project.name !== 'chromium-desktop',
@@ -69,7 +69,7 @@ test.describe('render lab', () => {
   })
 })
 
-test.describe('animation frames (case 3)', () => {
+test.describe('animation frames (case 3)', { tag: '@pixels' }, () => {
   test.beforeEach(() => {
     test.skip(
       test.info().project.name !== 'chromium-desktop',
@@ -105,7 +105,7 @@ test.describe('animation frames (case 3)', () => {
   })
 })
 
-test.describe('program editor screenshots (cases 7 and 8)', () => {
+test.describe('program editor screenshots (cases 7 and 8)', { tag: '@pixels' }, () => {
   test.beforeEach(() => {
     test.skip(
       test.info().project.name !== 'chromium-desktop',
@@ -160,7 +160,7 @@ test.describe('program editor screenshots (cases 7 and 8)', () => {
   })
 })
 
-test.describe('world editor screenshots', () => {
+test.describe('world editor screenshots', { tag: '@pixels' }, () => {
   test('20 × 20 world is shown completely and stays readable', async ({ page }, info) => {
     test.skip(
       !['chromium-desktop', 'chromium-tablet-portrait', 'chromium-phone'].includes(info.project.name),
@@ -179,7 +179,7 @@ test.describe('world editor screenshots', () => {
   })
 })
 
-test.describe('learning path and reactions (ADR-035)', () => {
+test.describe('learning path and reactions (ADR-035)', { tag: '@pixels' }, () => {
   test.beforeEach(() => {
     test.skip(
       test.info().project.name !== 'chromium-desktop',

@@ -1,23 +1,43 @@
-# Panda Garden – agentenbereites Spezifikations-Repository
+# Panda Garden
 
-**Status: M1–M6 abgeschlossen** (zwei offene Punkte in [`progress.md`](docs/development/progress.md)). Stand: 26. November 2026. Nutzbar sind der Lernpfad mit neun eingebauten Leveln, animierten Testläufen, Fortschritt und geführter Einführung, die Sandbox mit Welteditor, Übergangstabelle, Zustandsdiagramm und Debugger, „Level erstellen“, Projekte, Import/Export und Backup – alles automatisch lokal gespeichert und nach dem ersten Laden offline nutzbar (PWA). Getestet in Chromium, Firefox und WebKit auf Desktop, Tablet und Telefon. Android ist auf Wunsch des Projektinhabers auf Meilenstein M8 verschoben. Befehle: [`docs/development/environment.md`](docs/development/environment.md).
+**Status: Web-Version `1.0.0-rc.1` (Release-Kandidat), Meilensteine M1–M7 abgeschlossen.** Stand: 26. November 2026. Android folgt mit M8 (vom Projektinhaber verschoben). Offene Punkte und alle Prüfnachweise: [`docs/development/release-report-web.md`](docs/development/release-report-web.md) und [`docs/development/progress.md`](docs/development/progress.md).
 
-Panda Garden ist eine eigenständige, deutschsprachige, offlinefähige Lernumgebung für deterministische Mealy-Automaten. Ein Panda bewegt sich durch einen Zen-inspirierten Garten; Lernende erstellen Programme als Zustandsdiagramm oder Übergangstabelle. Ein Web-/PWA-Build und eine Android-App auf Basis derselben React/TypeScript-Codebasis sind das Entwicklungsziel.
+Panda Garden ist eine deutschsprachige, offlinefähige Lernumgebung für deterministische Mealy-Automaten, gedacht für Kinder ab 10 Jahren und den Informatikunterricht. Ein Panda bewegt sich durch einen Garten. Zuerst steuern die Kinder ihn selbst, dann schreiben sie Programme aus Zuständen und Regeln, als Übergangstabelle oder Zustandsdiagramm.
 
-Dieses Repository liefert **den vollständigen Entwicklungsauftrag**, konsolidierte Produktentscheidungen (PD-001–PD-010), 28 Architecture Decision Records, Coding Guidelines, UI-/Grafikreferenzen, formale Spielregeln, Level-/Projektformate, QA-Vorgaben, Golden-Fixtures, Lizenz- und Dependency-Recherchen. Level, Leveleditor, Speicherung, Android-App und CI sind noch **nicht implementiert**. Die npm-Abhängigkeiten sind installiert und in `pnpm-lock.yaml` fixiert.
+**Was die App kann:**
 
-## Sofortiger Einstieg für einen Coding-Agenten
+- **Lernpfad:** 32 Level in 7 Kapiteln, als Gartenweg mit Knobel-Abzweigungen, mit Tipps, Lexikon und animierten Testläufen.
+- **Sandbox:** Welteditor, Tabelle, Graph und Debugger.
+- **Eigene Level:** erstellen, als Datei oder Paket teilen.
+- **Speicherung:** automatisch auf dem Gerät, mit Backup. Kein Konto, keine Cloud, keine Telemetrie.
+- **Offline:** nach dem ersten Laden ohne Internet nutzbar (PWA).
 
-1. Lies [`AGENTS.md`](AGENTS.md), dann [`BOOTSTRAP_AGENT_PROMPT.md`](BOOTSTRAP_AGENT_PROMPT.md).
+## Ausprobieren
+
+```sh
+pnpm install
+pnpm dev        # Entwicklung: http://localhost:5173
+pnpm build      # Produktions-Build nach dist/
+pnpm preview    # Build lokal: http://localhost:4173
+```
+
+Voraussetzungen und alle Befehle: [`docs/development/environment.md`](docs/development/environment.md).
+
+**Bedienung** für Lehrkräfte, Eltern und Kinder: [`docs/user-guide.md`](docs/user-guide.md).
+**Veröffentlichen** auf einem Webserver: [`docs/development/deployment.md`](docs/development/deployment.md).
+**Änderungen** dieser Version: [`docs/release-notes.md`](docs/release-notes.md).
+
+## Für Coding-Agenten
+
+1. Lies [`AGENTS.md`](AGENTS.md), dann [`BOOTSTRAP_AGENT_PROMPT.md`](BOOTSTRAP_AGENT_PROMPT.md) und [`docs/development/progress.md`](docs/development/progress.md).
 2. Lies die verbindlichen [Produktentscheidungen](docs/specification/accepted-product-decisions.md), [Engine-Semantik](docs/specification/game-semantics.md) und [Definition of Done](docs/specification/acceptance-criteria.md).
-3. Verstehe die visuelle [Referenzhierarchie](docs/design/README.md), bevor du Assets implementierst.
-4. Prüfe [`bootstrap/dependencies.json`](bootstrap/dependencies.json) und [Lizenzvorgaben](docs/legal/license-policy.md), wähle kompatible **konkrete Versionen**, erstelle und committe erst dann ein Lockfile.
-5. Implementiere gemäß [Meilensteinen](docs/development/roadmap.md) und führe Tests und Git-Commits nach fachlich abgeschlossenen Schritten aus.
-6. Führe vor dem Start `python3 tools/validate_bundle.py` (unter Windows `python tools/validate_bundle.py`) aus; dieses Kommando prüft ausschließlich die **Spezifikationslieferung**, nicht die zukünftige Anwendung.
+3. Verstehe die visuelle [Referenzhierarchie](docs/design/README.md), bevor du Assets änderst.
+4. Neue Abhängigkeiten nur mit Lizenzprüfung ([Lizenzvorgaben](docs/legal/license-policy.md), `pnpm licenses:check`).
+5. Arbeite nach den [Meilensteinen](docs/development/roadmap.md); vor jedem Commit `pnpm check`, vor einer Abgabe zusätzlich `pnpm build` und `pnpm test:e2e`.
 
 ## Was bereits feststeht
 
-- Zielgruppe: Informatikunterricht ab Klasse 7; Sandbox **und** Aufgabenmodus.
+- Zielgruppe: Informatikunterricht ab Klasse 7; Kinder ab 10 Jahren sollen den Lernpfad allein schaffen (Projektinhaber, 26.11.2026). Sandbox **und** Aufgabenmodus.
 - Fünf Sensoren pro Zustand **wählbar** (0–5), fünf Aktionen; ausschließlich deterministische Mealy-Automaten in v1.
 - Spielfeld: Rechteck ab 3 × 3, **toroidale Ränder** auch bei Sensoren und Bonsai-Schieben.
 - Objekte: Panda, Kirschblüte, Felsen, **Bonsai im Kübel**; Blüten unter Panda und Bonsai erlaubt. Blüten haben visuell stets dieselbe Größe.
@@ -40,15 +60,17 @@ Dieses Repository liefert **den vollständigen Entwicklungsauftrag**, konsolidie
 | Sicherheit und Wiederherstellung | [`docs/security-and-recovery.md`](docs/security-and-recovery.md) |
 | Level-, Testwelt-, Fortschrittsmodell | [`docs/specification/level-and-project-model.md`](docs/specification/level-and-project-model.md) |
 | Responsive UI / Editoren | [`docs/specification/ui-and-interactions.md`](docs/specification/ui-and-interactions.md) |
-| ADRs (001–028) | [`docs/decisions/`](docs/decisions/) |
+| ADRs (001–036) | [`docs/decisions/`](docs/decisions/) |
 | Golden Tests und Abnahmematrix | [`fixtures/`](fixtures/) / [`docs/testing/`](docs/testing/) |
 | Grafische Referenzen und Provenienz | [`docs/design/`](docs/design/) |
 | Abhängigkeiten und Lizenzen | [`docs/development/dependencies.md`](docs/development/dependencies.md), [`docs/legal/`](docs/legal/) |
 | Technischer Start- und Installationsplan | [`bootstrap/`](bootstrap/) |
+| CI | [`.github/workflows/`](.github/workflows/) |
+| Abschlussbericht Web | [`docs/development/release-report-web.md`](docs/development/release-report-web.md) |
 
 ## Rechtliche Hinweise
 
-Eine Lizenz für **den eigenen Projektinhalt** ist noch offen. Es gibt absichtlich keine Root-`LICENSE`. Eine freie Wiederverwendung des Inhalts folgt daraus **nicht**. Für die später installierten Bibliotheken gelten deren eigene Lizenzen; siehe [`docs/legal/`](docs/legal/). KI-generierte Bilder im Referenzordner sind **Mood-/Designreferenzen, keine fertigen Produktions-Assets**; die Asset-Rechte sind vor Veröffentlichung getrennt zu prüfen und zu dokumentieren.
+Eine Lizenz für **den eigenen Projektinhalt** ist noch offen. Es gibt absichtlich keine Root-`LICENSE`. Eine freie Wiederverwendung des Inhalts folgt daraus **nicht**. Für die später installierten Bibliotheken gelten deren eigene Lizenzen; siehe [`docs/legal/`](docs/legal/). Die Referenzbilder hat der Projektinhaber selbst erzeugt und zur Nutzung freigegeben; die Spielgrafiken sind eigene, im Repository erzeugte Vektorgrafiken (Provenienz in [`docs/legal/asset-licenses.md`](docs/legal/asset-licenses.md)).
 
 ## Qualitätshierarchie
 

@@ -39,3 +39,4 @@ Alle ADRs sind **Accepted** als geplante Produkt-/Architekturentscheidungen. Sie
 | 033 | PWA, Offline-Betrieb und Content Security Policy |
 | 034 | Lernablauf, Zustandsdiagramm und Panda nach den Rückmeldungen zu M5 |
 | 035 | Lernpfad, Inhalte und Spielgefühl (M6.5) |
+| 036 | Release-QA der Web-Version: CI, Hosting-Anforderungen und Versionsnummer |

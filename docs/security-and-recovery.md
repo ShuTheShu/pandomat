@@ -18,7 +18,7 @@ Bösartige Fixtures (zu groß, zu tief, falsches Format, unbekannte Version, Skr
 
 ## Content Security Policy
 
-Ziel für den Web-Build: `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'` – **ohne `unsafe-eval`**. Umgesetzt in M6 (ADR-033) als `<meta>`-Tag (zusätzlich `manifest-src 'self'`, `form-action 'none'`); `frame-ancestors` wirkt nur als HTTP-Header und wird beim Hosting gesetzt. Benötigt eine Bibliothek trotzdem `unsafe-eval` (z. B. ein PixiJS-Codepfad), wird zuerst deren CSP-sicherer Modus genutzt (bei PixiJS `pixi.js/unsafe-eval`-Import); andernfalls wird die Ausnahme hier dokumentiert.
+Ziel für den Web-Build: `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'` – **ohne `unsafe-eval`**. Umgesetzt in M6 (ADR-033) als `<meta>`-Tag (zusätzlich `manifest-src 'self'`, `form-action 'none'`); `frame-ancestors` wirkt nur als HTTP-Header und wird beim Hosting gesetzt (Header-Werte in `docs/development/deployment.md`, ADR-036). Benötigt eine Bibliothek trotzdem `unsafe-eval` (z. B. ein PixiJS-Codepfad), wird zuerst deren CSP-sicherer Modus genutzt (bei PixiJS `pixi.js/unsafe-eval`-Import); andernfalls wird die Ausnahme hier dokumentiert.
 
 ## Datenschutz
 
