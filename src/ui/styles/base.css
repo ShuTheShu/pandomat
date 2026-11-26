@@ -233,3 +233,35 @@ body {
     padding: 0 var(--space-2);
   }
 }
+
+/* Short hint over the world and the state diagram: the wheel scrolls, Ctrl/⌘ + wheel zooms (ADR-038). */
+.wheel-hint {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 5;
+  max-width: min(22rem, 80%);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: 12px;
+  background: rgb(43 38 32 / 0.85);
+  color: #fff;
+  font-size: 0.95rem;
+  text-align: center;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.wheel-hint.is-visible {
+  opacity: 1;
+}
+
+/*
+ * WCAG 2.4.11: the sticky debugger dock (ADR-038) never hides a focused or scrolled-to element;
+ * the dock publishes its height while it is shown.
+ */
+html {
+  scroll-padding-bottom: var(--dock-height, 0px);
+}

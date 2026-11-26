@@ -20,6 +20,16 @@ export interface Connector {
   readonly from: { readonly x: number; readonly y: number }
   readonly to: { readonly x: number; readonly y: number }
   readonly kind: 'main' | 'branch'
+  /** Levels at both ends (undefined where the way enters or leaves the chapter). */
+  readonly fromLevelId?: string | undefined
+  readonly toLevelId?: string | undefined
+}
+
+/** Garden decoration beside the way (ADR-038): purely visual, placed on free cells. */
+export interface Decoration {
+  readonly row: number
+  readonly column: number
+  readonly kind: 'bush' | 'flower' | 'bamboo'
 }
 
 export interface ChapterLayout {
@@ -27,6 +37,24 @@ export interface ChapterLayout {
   readonly rows: number
   readonly nodes: readonly NodePlacement[]
   readonly connectors: readonly Connector[]
+  readonly decorations: readonly Decoration[]
+}
+
+const DECORATION_KINDS = ['bush', 'flower', 'bamboo'] as const
+
+/**
+ * One decoration in the side lane of every row that the way does not use there (no branch). The
+ * kind rotates deterministically, so the map looks the same on every device.
+ */
+function decorate(nodes: readonly NodePlacement[], rows: number, chapterIndex: number): Decoration[] {
+  const used = new Set(nodes.filter((n) => n.column === BRANCH_LANE).map((n) => n.row))
+  const result: Decoration[] = []
+  for (let row = 0; row < rows; row++) {
+    if (used.has(row)) continue
+    const kind = DECORATION_KINDS[(row + chapterIndex) % DECORATION_KINDS.length] ?? 'bush'
+    result.push({ row, column: BRANCH_LANE, kind })
+  }
+  return result
 }
 
 const MAIN_LANES = [0, 1] as const
@@ -58,6 +86,8 @@ export function layoutPath(path: readonly Chapter[]): ChapterLayout[] {
           from: center(from.column, from.row),
           to: center(node.column, node.row),
           kind: 'branch',
+          fromLevelId: from.levelId,
+          toLevelId: node.levelId,
         })
         nodes.push(node)
         lastBranch = node
@@ -81,6 +111,8 @@ export function layoutPath(path: readonly Chapter[]): ChapterLayout[] {
           from: lastMain === undefined ? { x: to.x, y: 0 } : center(lastMain.column, lastMain.row),
           to,
           kind: 'main',
+          fromLevelId: lastMain?.levelId,
+          toLevelId: node.levelId,
         })
       nodes.push(node)
       lastMain = node
@@ -95,9 +127,10 @@ export function layoutPath(path: readonly Chapter[]): ChapterLayout[] {
         from: center(lastMain.column, lastMain.row),
         to: { x: nextColumn + 0.5, y: rows },
         kind: 'main',
+        fromLevelId: lastMain.levelId,
       })
     }
-    return { chapter, rows, nodes, connectors }
+    return { chapter, rows, nodes, connectors, decorations: decorate(nodes, rows, chapterIndex) }
   })
 }
 

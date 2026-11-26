@@ -1,5 +1,15 @@
 # Versionshinweise
 
+## Nach 1.0.0-rc.1 – Rückmeldungen des Projektinhabers (26.11.2026)
+
+- **Eine Aktion pro Regel** (PD-011, ADR-037): Mehrere Aktionen nacheinander werden mit mehreren Zuständen gebaut. Ältere Programme mit mehreren Aktionen lassen sich weiter öffnen; „In Einzelschritte aufteilen“ wandelt sie mit einem Klick um.
+- **Eindeutige Aufgaben:** Alle 32 Level geprüft. „Einmal rundherum“ (neue Version) ist jetzt ein Gang zwischen Felsenreihen mit einer Blüte zum Einsammeln; „Hin und her“ (neue Version) hat Felsenwände oben und unten; „Mehrere Blüten“ (neue Version) prüft das Anhalten vor dem Felsen; klarere Texte in „Blüten pflanzen“, „Eine Blüte vor dem Felsen“ und „Blüte zum Bonsai bringen“.
+- **Mausrad** scrollt die Seite auch über Welt und Zustandsdiagramm; Zoom mit Strg (⌘) + Mausrad, Pinch oder Lupen (ADR-038).
+- **Debugger-Leiste** am unteren Rand: Welt, Programm und Debugger sind gleichzeitig bedienbar; die Programmspalte folgt der benutzten Regel.
+- **Lernpfad** als Gartenweg mit Trittsteinen, grün gefärbten gegangenen Abschnitten, Pflanzen und dem Panda an der nächsten Station.
+- **Hilfe „So baust du ein Programm“** und erklärende Texte in der Übergangstabelle.
+- **Konzept** für Akzeptoren, Wörter und Sprachen: `docs/concepts/akzeptoren-und-sprachen.md` (nur Dokument, nicht umgesetzt).
+
 ## 1.0.0-rc.1 – Web/PWA (26.11.2026)
 
 Erster Release-Kandidat der Web-Version. Was noch bis 1.0.0 fehlt: ADR-036 und der Abschlussbericht (`docs/development/release-report-web.md`).

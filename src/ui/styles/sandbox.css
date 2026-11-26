@@ -335,6 +335,7 @@ html:has(.sandbox-narrow) {
 }
 
 .program-graph {
+  position: relative;
   height: min(60vh, 34rem);
   min-height: 20rem;
   border-radius: 12px;
@@ -512,6 +513,13 @@ html:has(.sandbox-narrow) {
   box-shadow: var(--shadow-card);
 }
 
+.debugger-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  align-items: center;
+}
+
 .debugger-controls,
 .debugger-settings {
   display: flex;
@@ -627,4 +635,197 @@ html:has(.sandbox-narrow) {
   .rules-table td {
     padding: var(--space-1);
   }
+}
+
+/*
+ * Debugger dock (ADR-038): a compact bar at the bottom of the screen. World (left) and program
+ * (right, sticky with its own scrolling) stay visible above it, so stepping needs no scrolling.
+ */
+.debugger.is-dock {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-top: 3px solid var(--color-moss);
+  border-radius: 12px 12px 0 0;
+  box-shadow: 0 -6px 18px rgb(43 38 32 / 0.18);
+  max-height: 45vh;
+  overflow-y: auto;
+}
+
+.debugger.is-dock h2 {
+  font-size: 1rem;
+}
+
+.debugger.is-dock .debugger-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  font-size: 0.92rem;
+}
+
+.debugger.is-dock .debugger-info > div {
+  display: flex;
+  gap: var(--space-1);
+  align-items: baseline;
+}
+
+.debugger.is-dock .debugger-info dt {
+  font-size: 0.8rem;
+}
+
+.debugger.is-dock .debugger-info dt::after {
+  content: ':';
+}
+
+.debugger.is-dock .history-slider {
+  gap: var(--space-1) var(--space-2);
+}
+
+.debugger.is-dock .rejection,
+.debugger.is-dock .notice {
+  margin: 0;
+}
+
+/* The program column stays in view next to the world while the page scrolls (wide screens). */
+.sandbox-wide .sandbox-program {
+  position: sticky;
+  top: var(--space-2);
+  max-height: calc(100vh - var(--dock-height, 10rem) - 2 * var(--space-2));
+  overflow-y: auto;
+  padding-right: var(--space-1);
+}
+
+/* Narrow debugger view: world, dock and the table of the running program on one page. */
+.debugger-program {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* Narrow screens: a smaller world in the debugger view leaves room for dock and program. */
+.debugger-view {
+  display: contents;
+}
+
+.debugger-view .simulation-world .world-canvas {
+  height: min(38vh, 22rem);
+}
+
+.debugger.is-dock .debugger-controls .tool-button {
+  padding-inline: var(--space-2);
+}
+
+@media (max-width: 1023px) {
+  .debugger.is-dock h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .debugger.is-dock {
+    margin-inline: calc(-1 * var(--space-2));
+  }
+}
+
+/* "So baust du ein Programm" (ADR-038) */
+.program-help {
+  border: 2px solid var(--color-moss);
+  border-radius: 12px;
+  background: #f6f9ef;
+}
+
+.program-help > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+  padding: 0 var(--space-3);
+  color: var(--color-moss-dark);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.program-help-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 0 var(--space-3) var(--space-3);
+}
+
+.program-help-body p,
+.program-help-body ol {
+  margin: 0;
+}
+
+.help-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--space-2);
+}
+
+.help-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.sandbox .help-card h3,
+.sandbox .help-steps-heading {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--color-moss-dark);
+}
+
+.rule-sentence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+.rule-part {
+  padding: 0.15em 0.6em;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  font-size: 0.92rem;
+}
+
+.rule-word {
+  font-weight: 700;
+}
+
+.rule-part.is-if {
+  border-color: #8fab69;
+  background: #eef4e2;
+}
+
+.rule-part.is-then {
+  border-color: var(--color-blossom);
+  background: #fdf0f3;
+}
+
+.rule-part.is-next {
+  border-color: #d6c29b;
+  background: #faf3e4;
+}
+
+.help-steps {
+  padding-left: 1.4rem;
+}
+
+.help-steps li + li {
+  margin-top: var(--space-1);
+}
+
+.read-rule {
+  margin: 0;
+  font-size: 0.9rem;
 }

@@ -156,6 +156,13 @@ test.describe('program editor screenshots (cases 7 and 8)', { tag: '@pixels' }, 
       page.getByRole('table', { name: 'Regeln von „Zustand 3“' }).getByRole('columnheader'),
     ).toHaveCount(9)
     await page.mouse.move(0, 0)
+    // The whole table in one picture: on screen the program column scrolls by itself next to the
+    // world and the debugger dock sticks to the bottom (ADR-038); both would cut the capture.
+    await page.addStyleTag({
+      content:
+        '.sandbox-wide .sandbox-program { position: static; max-height: none; overflow: visible }' +
+        ' .debugger.is-dock { position: static }',
+    })
     await expect(page.locator('.transition-table')).toHaveScreenshot('table-0-1-5-sensors.png')
   })
 })

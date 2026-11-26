@@ -41,3 +41,4 @@ Alle ADRs sind **Accepted** als geplante Produkt-/Architekturentscheidungen. Sie
 | 035 | Lernpfad, Inhalte und Spielgefühl (M6.5) |
 | 036 | Release-QA der Web-Version: CI, Hosting-Anforderungen und Versionsnummer |
 | 037 | Eine Aktion pro Regel und eindeutige Aufgaben |
+| 038 | Mausrad, Debugger-Leiste, Gartenweg und Programmhilfe |

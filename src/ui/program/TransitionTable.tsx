@@ -1,4 +1,5 @@
 // Transition table (requirements §E): the same automaton as the graph, fully keyboard accessible.
+import { useEffect, useRef } from 'react'
 import type { Automaton, AutomatonState } from '../../core/types'
 import { t } from '../../i18n'
 import type { ProgramEditorStoreApi } from '../../state/hooks'
@@ -60,6 +61,7 @@ function StateSection({ store, automaton, diagnostics, active, state }: Props & 
       </header>
       <SensorPicker store={store} automaton={automaton} stateId={state.id} />
       {state.selectedSensors.length === 0 && <p className="muted">{t('program.noSensors')}</p>}
+      {rules.length > 0 && <p className="muted read-rule">{t('program.readRule')}</p>}
       <div className="table-scroll">
         <table className="rules-table">
           <caption id={captionId}>{t('program.rulesCaption', { state: state.name })}</caption>
@@ -162,9 +164,31 @@ function StateSection({ store, automaton, diagnostics, active, state }: Props & 
   )
 }
 
+/**
+ * While debugging, keeps the rule just used visible inside the scrolling program column (wide
+ * screens, ADR-038). Only that column scrolls; the page and the world stay where they are.
+ */
+function useFollowLastRule(transitionId: string | undefined) {
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (transitionId === undefined) return
+    const rows = ref.current?.querySelectorAll<HTMLElement>('tr[data-rule-id]') ?? []
+    const row = [...rows].find((r) => r.dataset.ruleId === transitionId)
+    const column = row?.closest<HTMLElement>('.sandbox-program')
+    if (row === undefined || column === null || column === undefined) return
+    if (column.scrollHeight <= column.clientHeight) return
+    const r = row.getBoundingClientRect()
+    const c = column.getBoundingClientRect()
+    if (r.top < c.top) column.scrollTop -= c.top - r.top + 8
+    else if (r.bottom > c.bottom) column.scrollTop += r.bottom - c.bottom + 8
+  }, [transitionId])
+  return ref
+}
+
 export function TransitionTable(props: Props) {
+  const ref = useFollowLastRule(props.active.transitionId)
   return (
-    <div className="transition-table">
+    <div className="transition-table" ref={ref}>
       {props.automaton.states.map((state) => (
         <StateSection key={state.id} {...props} state={state} />
       ))}

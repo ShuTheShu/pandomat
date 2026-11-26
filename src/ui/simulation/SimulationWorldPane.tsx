@@ -16,9 +16,17 @@ interface Props {
   readonly heading?: string
   /** Level stage: heading only for screen readers, object list folded away below the world. */
   readonly compact?: boolean
+  /** Object list folded away below the world (narrow debugger view, ADR-038). */
+  readonly foldDetails?: boolean
 }
 
-export function SimulationWorldPane({ simulation, baseWorld, heading, compact = false }: Props) {
+export function SimulationWorldPane({
+  simulation,
+  baseWorld,
+  heading,
+  compact = false,
+  foldDetails = compact,
+}: Props) {
   const snapshot = useSimulation(simulation, (s) => s.run?.snapshot)
   const practice = useSimulation(simulation, (s) => s.practice)
   const animation = useSimulation(simulation, (s) => s.animation)
@@ -81,7 +89,7 @@ export function SimulationWorldPane({ simulation, baseWorld, heading, compact = 
                 : undefined
           }
         />
-        {compact ? (
+        {foldDetails ? (
           <details className="world-details">
             <summary>{t('level.worldDetails')}</summary>
             <WorldDescription world={world} />

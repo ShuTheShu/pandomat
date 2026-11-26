@@ -20,6 +20,7 @@ import { ProgramPane } from '../program/ProgramPane'
 import { DebuggerPanel } from '../simulation/DebuggerPanel'
 import { SimulationWorldPane } from '../simulation/SimulationWorldPane'
 import { useMediaQuery } from '../useMediaQuery'
+import { useScrollTopOnViewChange } from '../useScrollTopOnViewChange'
 import { OnboardingGuide } from './OnboardingGuide'
 import { LevelStage } from './LevelStage'
 import { LevelSummary } from './LevelSummary'
@@ -125,6 +126,7 @@ function LevelWorkspace({
   const { program, simulation, session } = levelSession(levelId)
   const level = useLevelLibrary((s) => findLevel(s, levelId)?.level)
   const selectedId = useLevelSession(session, (s) => s.selectedTestCaseId)
+  useScrollTopOnViewChange(view, !wide)
   if (level === undefined) return null
   const testCase = selectedTestCase(level, selectedId)
   const direct = levelMode(level) === 'direct'
@@ -176,8 +178,9 @@ function LevelWorkspace({
         program={program}
         simulation={simulation}
         onDebug={() => {
+          // Wide: the debugger dock is always on screen; focus its single step.
           if (!wide) goTo('debugger')
-          else document.getElementById('debugger-heading')?.scrollIntoView({ block: 'start' })
+          else document.querySelector<HTMLButtonElement>('.debugger.is-dock .step-button')?.focus()
         }}
       />
       {!wide && <TaskCard level={level} session={session} withStory={false} />}
@@ -205,15 +208,7 @@ function LevelWorkspace({
       <main className="sandbox sandbox-wide level-page" id="main">
         {header}
         <div className="sandbox-grid">
-          <div className="sandbox-column">
-            {stage}
-            <DebuggerPanel
-              simulation={simulation}
-              program={program}
-              limitEditable={false}
-              showSpeed={false}
-            />
-          </div>
+          <div className="sandbox-column">{stage}</div>
           <section className="sandbox-program" aria-labelledby="program-heading">
             <h2 id="program-heading">{t('sandbox.programHeading')}</h2>
             <Tabs
@@ -225,6 +220,13 @@ function LevelWorkspace({
             <ProgramPane store={program} simulation={simulation} view={programView} />
           </section>
         </div>
+        <DebuggerPanel
+          simulation={simulation}
+          program={program}
+          limitEditable={false}
+          showSpeed={false}
+          dock
+        />
       </main>
     )
   }
@@ -240,14 +242,19 @@ function LevelWorkspace({
         </section>
       )}
       {view === 'debugger' && (
-        <>
+        <div className="debugger-view">
           <SimulationWorldPane
             simulation={simulation}
             baseWorld={testCase.world}
             heading={t('level.worldHeading', { world: testCase.name })}
+            foldDetails
           />
-          <DebuggerPanel simulation={simulation} program={program} limitEditable={false} />
-        </>
+          <DebuggerPanel simulation={simulation} program={program} limitEditable={false} dock />
+          <section className="debugger-program" aria-labelledby="debugger-program-heading">
+            <h2 id="debugger-program-heading">{t('sandbox.programHeading')}</h2>
+            <ProgramPane store={program} simulation={simulation} view="table" />
+          </section>
+        </div>
       )}
       {guide}
     </main>

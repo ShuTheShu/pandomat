@@ -118,3 +118,30 @@ test('unknown routes fall back to the start page with a hint', async ({ page }) 
   await expect(page.getByRole('main').getByRole('status')).toContainText('Diese Seite gibt es nicht')
   await expect(page.getByRole('link', { name: 'Start' })).toHaveAttribute('aria-current', 'page')
 })
+
+test('the mouse wheel scrolls the page over the world; Ctrl + wheel zooms (ADR-038)', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'no mouse wheel on phones')
+  const canvas = await openWorldEditor(page)
+  const initial = Number(await canvas.getAttribute('data-cell-size'))
+  await canvas.scrollIntoViewIfNeeded()
+  const box = await canvas.boundingBox()
+  if (box === null) throw new Error('world canvas not visible')
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+  // The hint shows only briefly: watch for it from the first wheel event on.
+  const hintShown = page.locator('.world-view .wheel-hint.is-visible').waitFor({ state: 'attached' })
+  const before = await page.evaluate(() => window.scrollY)
+  await page.mouse.wheel(0, 300)
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(before)
+  expect(Number(await canvas.getAttribute('data-cell-size'))).toBeCloseTo(initial, 3)
+  await hintShown
+  const again = await canvas.boundingBox()
+  if (again === null) throw new Error('world canvas not visible')
+  await page.mouse.move(again.x + again.width / 2, again.y + again.height / 2)
+  await page.keyboard.down('Control')
+  await page.mouse.wheel(0, -200)
+  await page.keyboard.up('Control')
+  await expect.poll(async () => Number(await canvas.getAttribute('data-cell-size'))).toBeGreaterThan(initial)
+})

@@ -6,7 +6,7 @@ Navigation: **Lernen** (eingebaute/eigene Level), **Sandbox** (freie Welt + Auto
 
 ## Desktop (breit)
 
-Obere Leiste: Projekt/Level, Aktionen Speichern/Import/Export/Hilfe. Links: Projekt-/Levelnavigation und ggf. Objektpalette. Mitte: Spielwelt mit Zoom-/Pan-Optionen. Rechts: Grapheneditor; darunter oder umschaltbar Übergangstabelle. Unten: Debugger mit Transportsteuerung, Schrittinformationen, aktuellem Zustand und Sensorwerten. Aufteilung darf verändert werden, aber keine essentielle Funktion hinter Hover verbergen.
+Obere Leiste: Projekt/Level, Aktionen Speichern/Import/Export/Hilfe. Links: Projekt-/Levelnavigation und ggf. Objektpalette. Mitte: Spielwelt mit Zoom-/Pan-Optionen. Rechts: Grapheneditor; darunter oder umschaltbar Übergangstabelle. Unten: Debugger als am unteren Rand haftende Leiste mit Transportsteuerung, Schrittinformationen, aktuellem Zustand und Sensorwerten; Welt, Automat und Debugger sind gleichzeitig bedienbar, ohne zu scrollen (ADR-038). Das Mausrad scrollt die Seite auch über Welt und Graph; Zoom mit Strg/⌘ + Mausrad, Pinch oder Schaltflächen. Aufteilung darf verändert werden, aber keine essentielle Funktion hinter Hover verbergen.
 
 ## Tablet
 

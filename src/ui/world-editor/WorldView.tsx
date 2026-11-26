@@ -9,6 +9,7 @@ import type { PawMark } from '../../render/layout'
 import { TILE, WorldRenderer, type Camera, type PandaEmote } from '../../render/world-renderer'
 import { Icon } from '../icons'
 import { describeCell } from './describe'
+import { isZoomWheel, useWheelHint, WheelHint } from '../wheel-hint'
 
 interface PointerInfo {
   x: number
@@ -71,6 +72,7 @@ export function WorldView(props: WorldViewProps) {
   const [focused, setFocused] = useState(false)
   const [camera, setCamera] = useState<Camera | undefined>(undefined)
   const descriptionId = useId()
+  const [wheelHint, showWheelHint] = useWheelHint()
 
   useEffect(() => {
     const host = hostRef.current
@@ -123,13 +125,18 @@ export function WorldView(props: WorldViewProps) {
     if (!prefersReducedMotion()) renderer.celebrate(CELEBRATION_MS)
   }, [ready, celebrate])
 
-  // Wheel zoom needs a non-passive listener to prevent page scrolling.
+  // A plain wheel scrolls the page; Ctrl/⌘ + wheel or a pinch zooms (ADR-038). Zooming needs a
+  // non-passive listener to prevent the browser's own page zoom.
   useEffect(() => {
     const host = hostRef.current
     if (host === null) return
     const onWheel = (e: WheelEvent) => {
       const renderer = rendererRef.current
       if (renderer === undefined) return
+      if (!isZoomWheel(e)) {
+        showWheelHint()
+        return
+      }
       e.preventDefault()
       const rect = host.getBoundingClientRect()
       renderer.zoomAt(Math.exp(-e.deltaY / 500), e.clientX - rect.left, e.clientY - rect.top)
@@ -138,7 +145,7 @@ export function WorldView(props: WorldViewProps) {
     return () => {
       host.removeEventListener('wheel', onWheel)
     }
-  }, [])
+  }, [showWheelHint])
 
   const local = (e: PointerEvent): PointerInfo => {
     const rect = e.currentTarget.getBoundingClientRect()
@@ -257,6 +264,7 @@ export function WorldView(props: WorldViewProps) {
           </p>
         )}
       </div>
+      <WheelHint visible={wheelHint} />
       <p id={descriptionId} className="visually-hidden" aria-live="polite">
         {describeCell(world, cursor)}
       </p>

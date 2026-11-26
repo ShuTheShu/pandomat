@@ -18,6 +18,7 @@ import {
 } from '../../state/program-editor'
 import { Icon } from '../icons'
 import { describeDiagnostic } from './labels'
+import { ProgramHelp } from './ProgramHelp'
 import { SelectionDetails } from './SelectionDetails'
 import { TransitionTable, type ActiveMarks } from './TransitionTable'
 
@@ -70,6 +71,7 @@ export function ProgramPane({ store, simulation, view }: Props) {
         <button
           type="button"
           className="tool-button"
+          title={t('program.addStateHint')}
           onClick={() => {
             s().addState()
           }}
@@ -102,6 +104,7 @@ export function ProgramPane({ store, simulation, view }: Props) {
           <span>{t('worldEditor.redo')}</span>
         </button>
       </div>
+      <ProgramHelp view={view} openAtStart={automaton.transitions.length === 0} />
       {rejection !== undefined && (
         <div className="rejection" role="alert">
           <p>

@@ -1,6 +1,6 @@
 // Simulation controls and debugger information (requirements §F, diagnostics §7). Every status is
 // stated in words; colour only supports it.
-import { useId } from 'react'
+import { useEffect, useId, useRef } from 'react'
 import { LIMITS, STOP_STATE_ID } from '../../core/limits'
 import type { Automaton } from '../../core/types'
 import { t, type MessageKey } from '../../i18n'
@@ -40,11 +40,12 @@ function ControlButton(props: {
   onClick: () => void
   disabled?: boolean
   primary?: boolean
+  className?: string
 }) {
   return (
     <button
       type="button"
-      className={`tool-button${props.primary === true ? ' primary' : ''}`}
+      className={`tool-button${props.primary === true ? ' primary' : ''}${props.className === undefined ? '' : ` ${props.className}`}`}
       disabled={props.disabled}
       title={t(props.label)}
       onClick={props.onClick}
@@ -62,9 +63,43 @@ interface Props {
   readonly limitEditable?: boolean
   /** The level page shows the speed next to its test controls instead. */
   readonly showSpeed?: boolean
+  /**
+   * Compact bar that sticks to the bottom of the screen, so world, program and debugger are
+   * usable together without scrolling (owner feedback on 1.0.0-rc.1, ADR-038).
+   */
+  readonly dock?: boolean
 }
 
-export function DebuggerPanel({ simulation, program, limitEditable = true, showSpeed = true }: Props) {
+/** Publishes the dock height as `--dock-height`, so sticky columns above can leave room for it. */
+function useDockHeight(enabled: boolean) {
+  const ref = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const element = ref.current
+    const root = document.documentElement
+    if (!enabled || element === null) return
+    const update = () => {
+      root.style.setProperty('--dock-height', `${String(Math.ceil(element.offsetHeight))}px`)
+    }
+    update()
+    if (typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(update)
+    observer.observe(element)
+    return () => {
+      observer.disconnect()
+      root.style.removeProperty('--dock-height')
+    }
+  }, [enabled])
+  return ref
+}
+
+export function DebuggerPanel({
+  simulation,
+  program,
+  limitEditable = true,
+  showSpeed = true,
+  dock = false,
+}: Props) {
+  const dockRef = useDockHeight(dock)
   const run = useSimulation(simulation, (s) => s.run)
   const maxSteps = useSimulation(simulation, (s) => s.maxSteps)
   const startErrors = useSimulation(simulation, (s) => s.startErrors)
@@ -82,80 +117,83 @@ export function DebuggerPanel({ simulation, program, limitEditable = true, showS
   const last = snapshot?.lastStep
 
   return (
-    <section className="debugger" aria-labelledby="debugger-heading">
-      <h2 id="debugger-heading">{t('simulation.heading')}</h2>
-      <div className="debugger-controls" role="group" aria-label={t('simulation.controls')}>
-        {running ? (
-          <ControlButton
-            icon="pause"
-            label="simulation.pause"
-            primary
-            onClick={() => {
-              sim().pause()
-            }}
-          />
-        ) : (
-          <ControlButton
-            icon="play"
-            label={status === 'paused' ? 'simulation.resume' : 'simulation.play'}
-            primary
-            disabled={finished || stale}
-            onClick={() => {
-              sim().play()
-            }}
-          />
-        )}
-        <ControlButton
-          icon="stepForward"
-          label="simulation.step"
-          disabled={finished || stale}
-          onClick={() => {
-            sim().stepForward()
-          }}
-        />
-        <ControlButton
-          icon="stepBack"
-          label="simulation.stepBack"
-          disabled={snapshot === undefined || snapshot.step === 0}
-          onClick={() => {
-            sim().stepBack()
-          }}
-        />
-        <ControlButton
-          icon="stop"
-          label="simulation.stop"
-          disabled={!(running || status === 'paused')}
-          onClick={() => {
-            sim().stop()
-          }}
-        />
-        <ControlButton
-          icon="reset"
-          label="simulation.reset"
-          disabled={run === undefined}
-          onClick={() => {
-            sim().reset()
-          }}
-        />
-      </div>
-      <div className="debugger-settings">
-        {showSpeed && <SpeedSelect simulation={simulation} />}
-        {limitEditable && (
-          <>
-            <label htmlFor={limitId}>{t('simulation.maxSteps')}</label>
-            <input
-              id={limitId}
-              type="number"
-              min={LIMITS.maxStepsMin}
-              max={LIMITS.maxStepsMax}
-              value={maxSteps}
-              disabled={run !== undefined}
-              onChange={(e) => {
-                sim().setMaxSteps(Number(e.target.value))
+    <section ref={dockRef} className={`debugger${dock ? ' is-dock' : ''}`} aria-labelledby="debugger-heading">
+      <div className="debugger-bar">
+        <h2 id="debugger-heading">{t('simulation.heading')}</h2>
+        <div className="debugger-controls" role="group" aria-label={t('simulation.controls')}>
+          {running ? (
+            <ControlButton
+              icon="pause"
+              label="simulation.pause"
+              primary
+              onClick={() => {
+                sim().pause()
               }}
             />
-          </>
-        )}
+          ) : (
+            <ControlButton
+              icon="play"
+              label={status === 'paused' ? 'simulation.resume' : 'simulation.play'}
+              primary
+              disabled={finished || stale}
+              onClick={() => {
+                sim().play()
+              }}
+            />
+          )}
+          <ControlButton
+            icon="stepForward"
+            className="step-button"
+            label="simulation.step"
+            disabled={finished || stale}
+            onClick={() => {
+              sim().stepForward()
+            }}
+          />
+          <ControlButton
+            icon="stepBack"
+            label="simulation.stepBack"
+            disabled={snapshot === undefined || snapshot.step === 0}
+            onClick={() => {
+              sim().stepBack()
+            }}
+          />
+          <ControlButton
+            icon="stop"
+            label="simulation.stop"
+            disabled={!(running || status === 'paused')}
+            onClick={() => {
+              sim().stop()
+            }}
+          />
+          <ControlButton
+            icon="reset"
+            label="simulation.reset"
+            disabled={run === undefined}
+            onClick={() => {
+              sim().reset()
+            }}
+          />
+        </div>
+        <div className="debugger-settings">
+          {showSpeed && <SpeedSelect simulation={simulation} />}
+          {limitEditable && (
+            <>
+              <label htmlFor={limitId}>{t('simulation.maxSteps')}</label>
+              <input
+                id={limitId}
+                type="number"
+                min={LIMITS.maxStepsMin}
+                max={LIMITS.maxStepsMax}
+                value={maxSteps}
+                disabled={run !== undefined}
+                onChange={(e) => {
+                  sim().setMaxSteps(Number(e.target.value))
+                }}
+              />
+            </>
+          )}
+        </div>
       </div>
 
       {stale && (

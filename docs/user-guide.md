@@ -3,7 +3,7 @@
 Diese Anleitung ist für Lehrkräfte und Eltern. Kinder brauchen sie nicht: Die App erklärt sich im Lernpfad selbst, mit Tipps und einem Lexikon. Stand: Version 1.0.0-rc.1 (Web).
 
 ## Worum es geht
-Ein Panda läuft durch einen Garten. Er kann vorwärts gehen, sich drehen und Blüten aufheben oder ablegen. Sensoren sagen ihm, ob vor, links oder rechts von ihm ein Felsen steht, ob ein Bonsai vor ihm steht und ob er auf einer Blüte steht. Kinder bringen ihm Aufgaben bei, indem sie einen **Automaten** bauen: Zustände und Regeln der Form „Wenn die Sensoren das melden, dann tu das und wechsle in diesen Zustand“. Genau so funktionieren Mealy-Automaten.
+Ein Panda läuft durch einen Garten. Er kann vorwärts gehen, sich drehen und Blüten aufheben oder ablegen. Sensoren sagen ihm, ob vor, links oder rechts von ihm ein Felsen steht, ob ein Bonsai vor ihm steht und ob er auf einer Blüte steht. Kinder bringen ihm Aufgaben bei, indem sie einen **Automaten** bauen: Zustände und Regeln der Form „Wenn die Sensoren das melden, dann tu das und wechsle in diesen Zustand“. Jede Regel führt höchstens **eine** Aktion aus; für mehrere Aktionen nacheinander braucht man mehrere Zustände. Genau so funktionieren Mealy-Automaten: ein Ausgabesymbol pro Übergang.
 
 Der Garten hat keine Mauer: Wer rechts hinausgeht, kommt links wieder herein (Torus).
 
@@ -29,6 +29,8 @@ Unter **Lernen** führt ein Gartenweg durch 32 Level in 7 Kapiteln.
 - In jedem Level sagt der Panda einen Satz, darunter steht die genaue Aufgabe. „Neu: …“ erklärt neue Fachbegriffe, und **Tipps** lassen sich einzeln aufdecken (ohne Wertung).
 - **„‹Welt› testen“** spielt den Lauf animiert ab; Tempo, Pause und Stopp sind einstellbar. Erst wenn die gewählte Welt bestanden ist, lässt sich „Alle Welten testen“ drücken. Das Programm muss in **allen Testwelten** funktionieren, deshalb hilft Abzählen nicht.
 - Bei einem Fehler zeigt der Panda einen Stern, die Meldung nennt die Ursache, und **„debuggen“** führt Schritt für Schritt durch den Lauf. Die Pfotenspur zeigt den gelaufenen Weg.
+- Über Tabelle und Graph erklärt **„Hilfe: So baust du ein Programm“**, was Zustände und Regeln sind und wann man neue braucht. Solange ein Programm noch keine Regel hat, ist die Hilfe aufgeklappt.
+- Auf großen Bildschirmen haftet der **Debugger als Leiste** am unteren Rand: Welt, Programm und Debugger sind zugleich sichtbar. Das Mausrad scrollt die Seite; **gezoomt** wird mit Strg (⌘) + Mausrad, mit zwei Fingern oder mit den Lupen.
 - Es gibt bewusst **keine Punkte, Sterne, Zeiten oder Ranglisten**. Ein geschafftes Level wird gefeiert und auf dem Weg abgehakt.
 
 ## Sandbox

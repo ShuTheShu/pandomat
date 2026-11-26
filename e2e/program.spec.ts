@@ -188,3 +188,78 @@ test('direct control acts on a practice copy and never changes the edited world 
     'Panda auf Feld (3 | 3), Blick nach Süden',
   )
 })
+
+test('the mouse wheel over the graph scrolls the page and does not zoom (ADR-038)', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'no mouse wheel on phones')
+  await openView(page, 'graph')
+  const graph = page.locator('.program-graph')
+  const viewport = graph.locator('.react-flow__viewport')
+  await expect(viewport).toBeVisible()
+  // Wait until the initial "fit view" has settled before comparing.
+  let transform = await viewport.getAttribute('style')
+  await expect
+    .poll(async () => {
+      const previous = transform
+      await page.waitForTimeout(300)
+      transform = await viewport.getAttribute('style')
+      return transform === previous
+    })
+    .toBe(true)
+  await graph.scrollIntoViewIfNeeded()
+  const box = await graph.boundingBox()
+  if (box === null) throw new Error('graph not visible')
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 3)
+  const hintShown = graph.locator('.wheel-hint.is-visible').waitFor({ state: 'attached' })
+  // The page or, on wide screens, the program column around the graph scrolls.
+  const scrolled = () =>
+    page.evaluate(() => window.scrollY + (document.querySelector('.sandbox-program')?.scrollTop ?? 0))
+  const before = await scrolled()
+  // Scroll towards the side with room left (narrow pages may already be at the bottom).
+  const atBottom = await page.evaluate(
+    () => window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2,
+  )
+  await page.mouse.wheel(0, atBottom ? -300 : 300)
+  await expect.poll(async () => Math.abs((await scrolled()) - before)).toBeGreaterThan(0)
+  expect(await viewport.getAttribute('style')).toBe(transform)
+  await hintShown
+})
+
+test('wide screens: world, program and debugger are usable together without scrolling (ADR-038)', async ({
+  page,
+}) => {
+  test.skip(narrow(page), 'one view per page on narrow screens')
+  await buildWalker(page)
+  const step = page.getByRole('button', { name: 'Einzelschritt' })
+  await step.click()
+  // Scroll the world into view once; from then on stepping needs no scrolling.
+  await page.locator('.world-canvas').scrollIntoViewIfNeeded()
+  const scrollY = await page.evaluate(() => window.scrollY)
+  const inView = async (selector: string) =>
+    page
+      .locator(selector)
+      .first()
+      .evaluate((e) => {
+        const r = e.getBoundingClientRect()
+        // One pixel of tolerance for sub-pixel layout (Firefox).
+        return r.top >= -1 && r.bottom <= window.innerHeight + 1
+      })
+  for (let i = 0; i < 2; i++) {
+    await page.keyboard.press('Escape')
+    await step.evaluate((b: HTMLButtonElement) => {
+      b.click()
+    })
+    await expect(page.locator('tr.is-last-rule')).toHaveCount(1)
+    expect(await inView('.world-canvas')).toBe(true)
+    expect(await inView('.debugger.is-dock')).toBe(true)
+    // The column follows the rule just used.
+    expect(await inView('tr.is-last-rule')).toBe(true)
+  }
+  expect(await page.evaluate(() => window.scrollY)).toBe(scrollY)
+  // The dock never covers the world.
+  const dockTop = await page.locator('.debugger.is-dock').evaluate((e) => e.getBoundingClientRect().top)
+  const worldBottom = await page.locator('.world-canvas').evaluate((e) => e.getBoundingClientRect().bottom)
+  expect(worldBottom).toBeLessThanOrEqual(dockTop)
+})

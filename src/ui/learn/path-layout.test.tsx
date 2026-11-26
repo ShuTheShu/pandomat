@@ -39,6 +39,33 @@ describe('learning path map layout (ADR-035)', () => {
     }
   })
 
+  it('names the levels at both ends of each way and decorates only free side cells (ADR-038)', () => {
+    const [a, b] = layoutPath([
+      chapter('a', [
+        { levelId: 'm1' },
+        { levelId: 'm2' },
+        { levelId: 'o1', optional: true },
+        { levelId: 'm3' },
+      ]),
+      chapter('b', [{ levelId: 'm4' }]),
+    ])
+    expect(a?.connectors.map((c) => [c.fromLevelId, c.toLevelId])).toEqual([
+      ['m1', 'm2'],
+      ['m2', 'o1'],
+      ['m2', 'm3'],
+      ['m3', undefined],
+    ])
+    expect(b?.connectors[0]).toMatchObject({ fromLevelId: undefined, toLevelId: 'm4' })
+    // Row 1 holds the branch o1 in the side lane: no plant there.
+    expect(a?.decorations.map((d) => [d.row, d.column])).toEqual([
+      [0, 2],
+      [2, 2],
+    ])
+    const occupied = new Set(a?.nodes.map((n) => `${String(n.row)}/${String(n.column)}`))
+    for (const d of a?.decorations ?? [])
+      expect(occupied.has(`${String(d.row)}/${String(d.column)}`)).toBe(false)
+  })
+
   it('draws straight lines within a row and curves between rows', () => {
     expect(connectorPath({ from: { x: 1.5, y: 0.3 }, to: { x: 2.5, y: 0.3 }, kind: 'branch' })).toBe(
       'M 1.5 0.3 L 2.5 0.3',

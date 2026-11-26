@@ -9,8 +9,17 @@ import { LEARN_PATH } from '../../state/learn-path'
 import { findLevel } from '../../state/level-library'
 import { formatRoute } from '../../state/navigation'
 import { newVersionAvailable, statusOf, type ProgressState, type ProgressStatus } from '../../state/progress'
+import { SPRITE_URLS } from '../../render/sprite-urls'
 import { Icon } from '../icons'
-import { connectorPath, layoutPath, NODE_Y, PATH_COLUMNS, type NodePlacement } from './path-layout'
+import {
+  connectorPath,
+  layoutPath,
+  NODE_Y,
+  PATH_COLUMNS,
+  type Connector,
+  type Decoration,
+  type NodePlacement,
+} from './path-layout'
 
 const STATUS_LABELS = {
   notStarted: 'learn.status.notStarted',
@@ -19,6 +28,59 @@ const STATUS_LABELS = {
 } as const satisfies Record<ProgressStatus, MessageKey>
 
 const LAYOUT = layoutPath(LEARN_PATH)
+
+/** Small garden plants beside the way (decoration only, ADR-038). */
+function Plant({ kind }: { readonly kind: Decoration['kind'] }) {
+  switch (kind) {
+    case 'bush':
+      return (
+        <svg viewBox="0 0 40 28" width="40" height="28" focusable="false">
+          <ellipse cx="20" cy="26" rx="16" ry="2.5" fill="#d9cbb0" />
+          <circle cx="12" cy="17" r="8" fill="#7f9b5c" />
+          <circle cx="28" cy="17" r="8" fill="#6d8a4c" />
+          <circle cx="20" cy="12" r="9" fill="#8fab69" />
+          <circle cx="17" cy="9" r="2" fill="#a9c286" />
+        </svg>
+      )
+    case 'flower':
+      return (
+        <svg viewBox="0 0 32 32" width="32" height="32" focusable="false">
+          <path
+            d="M16 30V17M16 24c-4-1-6-4-6-6 3 0 5 2 6 6zM16 26c3-2 6-2 7-1-2 2-4 2-7 1z"
+            fill="#6d8a4c"
+            stroke="#6d8a4c"
+            strokeWidth="1.5"
+          />
+          <g fill="#e8a3b5">
+            <circle cx="16" cy="7" r="4" />
+            <circle cx="21" cy="11" r="4" />
+            <circle cx="19" cy="16.5" r="4" />
+            <circle cx="13" cy="16.5" r="4" />
+            <circle cx="11" cy="11" r="4" />
+          </g>
+          <circle cx="16" cy="12" r="2.6" fill="#f4d27a" />
+        </svg>
+      )
+    case 'bamboo':
+      return (
+        <svg viewBox="0 0 30 40" width="30" height="40" focusable="false">
+          <g stroke="#7f9b5c" strokeWidth="4" strokeLinecap="round">
+            <path d="M11 38V6M19 38V12" />
+          </g>
+          <g stroke="#5d7a40" strokeWidth="1.5">
+            <path d="M9 16h4M9 27h4M17 22h4M17 31h4" />
+          </g>
+          <path d="M11 10c-5-1-8-4-9-7 4 0 7 2 9 7zM19 17c4-3 8-3 10-2-3 3-6 3-10 2z" fill="#8fab69" />
+        </svg>
+      )
+  }
+}
+
+/** A part of the way is walked once the station it starts from is done (ADR-038). */
+function walked(c: Connector, statusById: (id: string) => ProgressStatus | undefined): boolean {
+  if (c.fromLevelId !== undefined) return statusById(c.fromLevelId) === 'completed'
+  return c.toLevelId !== undefined && (statusById(c.toLevelId) ?? 'notStarted') !== 'notStarted'
+}
 
 /** The first main level not completed yet: the suggested next station. */
 function suggestedLevel(levels: readonly Level[], progress: ProgressState): string | undefined {
@@ -48,6 +110,15 @@ function Station({
       style={{ gridRow: node.row + 1, gridColumn: node.column + 1 }}
     >
       <a href={formatRoute({ area: 'level', levelId: level.id, view: 'task' })} className="station-link">
+        {suggested && (
+          <img
+            className="station-panda"
+            src={SPRITE_URLS['panda-south-happy']}
+            alt=""
+            width="40"
+            height="40"
+          />
+        )}
         <span className="station-mark" aria-hidden="true">
           {status === 'completed' ? (
             <Icon name="check" />
@@ -91,7 +162,11 @@ export function PathMap() {
   return (
     <div className="path-map">
       {LAYOUT.map((chapterLayout, index) => {
-        const { chapter, rows, nodes, connectors } = chapterLayout
+        const { chapter, rows, nodes, connectors, decorations } = chapterLayout
+        const statusById = (id: string): ProgressStatus | undefined => {
+          const level = findLevel(library, id)?.level
+          return level === undefined ? undefined : statusOf(progress, level.id, level.revision)
+        }
         const headingId = `chapter-${chapter.id}`
         const done = nodes.filter((n) => {
           const level = findLevel(library, n.levelId)?.level
@@ -114,15 +189,33 @@ export function PathMap() {
                 aria-hidden="true"
                 focusable="false"
               >
-                {connectors.map((c, i) => (
-                  <path
-                    key={i}
-                    d={connectorPath(c)}
-                    className={c.kind === 'branch' ? 'way-branch' : 'way-main'}
-                    vectorEffect="non-scaling-stroke"
-                  />
-                ))}
+                {/* Layers: border, gravel, stepping stones; walked parts turn green. */}
+                {(['edge', 'fill', 'stones'] as const).map((layer) =>
+                  connectors.map((c, i) => (
+                    <path
+                      key={`${layer}-${String(i)}`}
+                      d={connectorPath(c)}
+                      className={`way-${c.kind} way-${layer}${walked(c, statusById) ? ' is-walked' : ''}`}
+                      vectorEffect="non-scaling-stroke"
+                    />
+                  )),
+                )}
               </svg>
+              <div
+                className="path-decor"
+                aria-hidden="true"
+                style={{ gridTemplateRows: `repeat(${String(rows)}, var(--path-row))` }}
+              >
+                {decorations.map((d) => (
+                  <span
+                    key={`${String(d.row)}-${String(d.column)}`}
+                    className={`plant plant-${d.kind}`}
+                    style={{ gridRow: d.row + 1, gridColumn: d.column + 1 }}
+                  >
+                    <Plant kind={d.kind} />
+                  </span>
+                ))}
+              </div>
               <ol
                 className="path-stations"
                 style={{

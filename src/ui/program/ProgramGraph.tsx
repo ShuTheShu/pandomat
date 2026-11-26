@@ -28,6 +28,7 @@ import type { Automaton } from '../../core/types'
 import { t, tPlural } from '../../i18n'
 import type { ProgramEditorStoreApi } from '../../state/hooks'
 import type { NodePosition, Selection } from '../../state/program-editor'
+import { isZoomWheel, useWheelHint, WheelHint } from '../wheel-hint'
 import {
   actionSummary,
   conditionSummary,
@@ -257,12 +258,20 @@ export function ProgramGraph(props: Props) {
   const [local, setLocal] = useState({ nodes: derivedNodes, source: derivedNodes })
   if (local.source !== derivedNodes) setLocal({ nodes: derivedNodes, source: derivedNodes })
   const nodes = local.nodes
+  const [wheelHint, showWheelHint] = useWheelHint()
   const setNodes = (update: (current: GraphNode[]) => GraphNode[]) => {
     setLocal((s) => ({ nodes: update(s.nodes), source: s.source }))
   }
 
   return (
-    <div className="program-graph" aria-label={t('program.graphLabel')} role="region">
+    <div
+      className="program-graph"
+      aria-label={t('program.graphLabel')}
+      role="region"
+      onWheel={(e) => {
+        if (!isZoomWheel(e)) showWheelHint()
+      }}
+    >
       <ReactFlow<GraphNode, RuleEdge>
         nodes={nodes}
         edges={edges}
@@ -270,6 +279,11 @@ export function ProgramGraph(props: Props) {
         edgeTypes={edgeTypes}
         minZoom={0.2}
         maxZoom={2}
+        // A plain wheel scrolls the page; Ctrl/⌘ + wheel or a pinch zooms (ADR-038).
+        zoomOnScroll={false}
+        panOnScroll={false}
+        preventScrolling={false}
+        zoomActivationKeyCode={['Control', 'Meta']}
         deleteKeyCode={null}
         nodesFocusable
         edgesFocusable
@@ -308,6 +322,7 @@ export function ProgramGraph(props: Props) {
         <Background gap={24} size={1.5} />
         <Controls showInteractive={false} />
       </ReactFlow>
+      <WheelHint visible={wheelHint} />
     </div>
   )
 }

@@ -697,7 +697,11 @@
 .path-chapter {
   padding: var(--space-3);
   border-radius: var(--radius-card);
-  background: linear-gradient(180deg, #f3f7ea 0%, #fff 60%);
+  /* A lawn: soft green with a few lighter dots, drawn in CSS only. */
+  background:
+    radial-gradient(ellipse 3px 5px at 30% 40%, rgb(127 155 92 / 0.16) 0 99%, transparent) 0 0 / 53px 47px,
+    radial-gradient(ellipse 3px 5px at 75% 70%, rgb(127 155 92 / 0.12) 0 99%, transparent) 0 0 / 71px 61px,
+    linear-gradient(180deg, #eef4e2 0%, #f7faf0 55%, #fff 100%);
   box-shadow: var(--shadow-card);
 }
 
@@ -711,8 +715,13 @@
 }
 
 .chapter-number {
-  color: var(--color-moss);
-  font-size: 0.95rem;
+  display: inline-block;
+  margin-right: var(--space-1);
+  padding: 0.05em 0.6em;
+  border-radius: 999px;
+  background: var(--color-moss);
+  color: #fff;
+  font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
@@ -735,17 +744,88 @@
 .path-way path {
   fill: none;
   stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.way-main {
-  stroke: var(--color-sand);
-  stroke-width: 14;
+/* The main way: a gravel path with a border and stepping stones (ADR-038). */
+.way-main.way-edge {
+  stroke: #d6c29b;
+  stroke-width: 26;
 }
 
-.way-branch {
-  stroke: #d9cbb0;
+.way-main.way-fill {
+  stroke: #f3e8d2;
+  stroke-width: 18;
+}
+
+.way-main.way-stones {
+  stroke: #fffaf0;
+  stroke-width: 7;
+  stroke-dasharray: 0.01 22;
+}
+
+.way-main.way-edge.is-walked {
+  stroke: #9fb97f;
+}
+
+.way-main.way-fill.is-walked {
+  stroke: #dfead0;
+}
+
+.way-main.way-stones.is-walked {
+  stroke: var(--color-blossom);
+}
+
+/* Branches to the Knobel levels: a narrow trodden track. */
+.way-branch.way-edge {
+  stroke: #e3d4b6;
+  stroke-width: 12;
+}
+
+.way-branch.way-fill {
+  stroke: #faf3e4;
   stroke-width: 6;
-  stroke-dasharray: 2 12;
+}
+
+.way-branch.way-stones {
+  stroke: #c9b48d;
+  stroke-width: 4;
+  stroke-dasharray: 0.01 12;
+}
+
+.way-branch.way-edge.is-walked {
+  stroke: #c4d6ad;
+}
+
+.path-decor {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  pointer-events: none;
+}
+
+.plant {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.9;
+}
+
+.plant svg {
+  display: block;
+  width: auto;
+  height: 2.6rem;
+}
+
+.plant-bush {
+  justify-content: flex-start;
+  padding-left: 18%;
+}
+
+.plant-bamboo {
+  justify-content: flex-end;
+  padding-right: 20%;
 }
 
 .path-stations {
@@ -780,19 +860,43 @@
   text-decoration: underline;
 }
 
+.station-link {
+  position: relative;
+}
+
 .station-mark {
   display: grid;
   place-items: center;
-  width: 3rem;
-  height: 3rem;
-  margin-top: calc(var(--path-row) * var(--node-y) - 1.5rem);
+  width: 3.2rem;
+  height: 3.2rem;
+  margin-top: calc(var(--path-row) * var(--node-y) - 1.6rem);
   border: 3px solid var(--color-moss);
   border-radius: 50%;
-  background: #fff;
+  /* A round stepping stone with a little light from above. */
+  background: radial-gradient(circle at 35% 30%, #fff 0 45%, #f4efe4 100%);
   color: var(--color-moss-dark);
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   font-weight: 700;
-  box-shadow: 0 2px 4px rgb(43 38 32 / 18%);
+  box-shadow:
+    0 3px 0 #d6c29b,
+    0 5px 10px rgb(43 38 32 / 18%);
+  transition: transform 0.15s ease;
+}
+
+.station-link:hover .station-mark,
+.station-link:focus-visible .station-mark {
+  transform: translateY(-2px) scale(1.05);
+}
+
+/* The panda waits at the suggested station. */
+.station-panda {
+  position: absolute;
+  top: calc(var(--path-row) * var(--node-y) - 2.6rem);
+  left: calc(50% + 1.1rem);
+  width: 2.5rem;
+  height: 2.5rem;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 2px rgb(43 38 32 / 25%));
 }
 
 .station.is-optional .station-mark {
@@ -809,9 +913,12 @@
 }
 
 .station.status-completed .station-mark {
-  border-color: var(--color-moss);
-  background: var(--color-moss);
+  border-color: var(--color-moss-dark);
+  background: radial-gradient(circle at 35% 30%, #7f9b5c 0 40%, var(--color-moss) 100%);
   color: #fff;
+  box-shadow:
+    0 3px 0 var(--color-moss-dark),
+    0 5px 10px rgb(43 38 32 / 18%);
 }
 
 .station.is-suggested .station-mark {
@@ -827,6 +934,12 @@
 }
 
 .station-title {
+  position: relative;
+  z-index: 1;
+  padding: 0.05em 0.45em;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.88);
+  box-shadow: 0 1px 2px rgb(43 38 32 / 12%);
   display: -webkit-box;
   overflow: hidden;
   font-size: 0.92rem;
