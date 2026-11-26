@@ -46,7 +46,7 @@ Die Karte wird weiter vollständig aus `learn-path.json` berechnet, ohne gezeich
 
 ### Hilfe zum Programmieren
 
-- Über Tabelle und Graph steht ein aufklappbarer Bereich **„Hilfe: So baust du ein Programm“**. Er erklärt:
+- Über Tabelle und Graph steht ein aufklappbarer Bereich **„Hilfe: So baust du ein Programm“** (seit ADR-044 darunter, nur beim ersten Mal offen, mit X). Er erklärt:
   - **Zustand:** was er ist und wann man einen neuen braucht (sich etwas merken; mehrere Aktionen nacheinander, PD-011).
   - **Regel:** als Satz „Wenn … dann … weiter mit …“ mit farbigem Beispiel, und wann man eine neue Regel braucht (jede Lage, die die gewählten Sensoren unterscheiden).
   - **Schritte:** für die Tabelle bzw. den Graphen, mit Verweis auf das Lexikon.

@@ -18,9 +18,30 @@ Meilensteine gemäß [`roadmap.md`](roadmap.md) (M0–M7). Der Coding-Agent aktu
 | Akzeptoren und Anleitungen | Fertig (26.11.2026) für die Web-Version | Protokoll „Akzeptoren, Hilfestufen und Anleitungen“; Branch `feat/acceptors`; PD-012, PD-013, ADR-040, ADR-041 |
 | Profile und Neustart | Fertig (26.11.2026) für die Web-Version | Protokoll „Profile, Lernpfad zurücksetzen, Akzeptor-Karten“; Branch `feat/profiles`; PD-014, ADR-042 |
 | Hilfe beim Testen, Level neu beginnen | Fertig (26.11.2026) für die Web-Version | Protokoll „Hilfe beim Testen und Debuggen, Level neu beginnen“; Branch `feat/guide-testing`, Commit `bc34007`; ADR-043 |
+| Programmhilfe einmalig, unten, mit X | Fertig (26.11.2026) für die Web-Version | Protokoll „Programmhilfe nur beim ersten Mal offen“; Branch `feat/program-help-close`; ADR-044 |
 | M8 Android | Verschoben (Entscheidung des Projektinhabers, 25.11.2026) | – |
 
 ## Protokoll
+
+### 26.11.2026 – Programmhilfe nur beim ersten Mal offen, unter dem Programm, mit X (ADR-044)
+
+**Anlass:** Der Projektinhaber wünscht bei „Hilfe: So baust du ein Programm“ ein X, damit man sieht, dass man sie schließen kann. Sie soll nur beim ersten Mal aufgeklappt sein und weiter unten stehen.
+
+**Umgesetzt:**
+
+- Die Hilfe steht unter Tabelle bzw. Graph.
+- Sie öffnet sich nur, bis sie einmal offen zu sehen war. Das wird pro Profil gemerkt, für die Akzeptor-Hilfe getrennt. „Lernpfad zurücksetzen“ zeigt sie wieder.
+- Ein X oben rechts („Hilfe zuklappen“) klappt sie zu.
+
+**Tatsächlich ausgeführte Prüfungen:**
+
+| Befehl | Ergebnis |
+|---|---|
+| `pnpm check` | OK – 573 Tests, Lizenzen OK |
+| `pnpm build` + E2E (alle sechs Projekte) | 374 bestanden, 116 übersprungen, 2 erst im zweiten Versuch (Firefox) |
+| die beiden Firefox-Tests 8-fach wiederholt, ohne Wiederholungsversuch | 16 bestanden |
+
+**Anmerkung:** Die zwei Ausreißer betrafen einen bekannten Absturz von axe in Firefox („Page crashed“, Einstellungsseite) und den Leveleditor. Ohne die Änderung traten sie in der Wiederholung nicht auf, mit ihr ebenfalls nicht (16/16). Mit der Programmhilfe hängen sie nicht zusammen, denn die Einstellungsseite zeigt sie nicht.
 
 ### 26.11.2026 – Hilfe beim Testen und Debuggen, Level neu beginnen (ADR-043)
 

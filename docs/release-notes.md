@@ -6,6 +6,7 @@
 - **Hilfe beim Testen und Debuggen:** Die Hilfe sagt, was bei einem laufenden, angehaltenen oder gescheiterten Test zu tun ist, und führt zu „Einzelschritt“ und „Alle Welten testen“.
 - **Fehler behoben:** Wurde das Programm während eines Tests geändert, stand unter der Welt ein wirkungsloses „Fortsetzen“. Jetzt erscheint wieder „… testen“.
 - **Level neu beginnen:** setzt Programm, Ergebnisse, Tipps, Hilfe und Fortschritt eines einzelnen Levels zurück.
+- **Programmhilfe** „So baust du ein Programm“: steht jetzt unter Tabelle und Graph, ist nur beim ersten Mal aufgeklappt und hat ein X zum Zuklappen (ADR-044).
 
 ## Nach 1.0.0-rc.1 – Profile und Neustart (26.11.2026)
 
