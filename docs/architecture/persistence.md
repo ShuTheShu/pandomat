@@ -71,11 +71,19 @@ sequenceDiagram
   Boot->>Hooks: initializeAppState(mode, data, repository)
   Hooks->>Hooks: create stores, connectPersistence()
   Boot->>Boot: onAppHidden(flush)
-  Boot-->>Main: resolved
-  Main->>SW: registerServiceWorker()
-  Main->>Main: createRoot().render(App)
+  alt bootstrap resolved
+    Boot-->>Main: resolved
+    Main->>SW: registerServiceWorker()
+    Main->>Main: render ErrorBoundary around App
+  else bootstrap rejected
+    Boot-->>Main: error
+    Main->>Main: console.error, render ErrorScreen (reload only)
+  end
 ```
 
+- **Start-up failure.** A rejected bootstrap (a programming error or a broken browser store) shows
+  a screen with „Seite neu laden“ instead of a blank page; there is no backup button, because the
+  stores were never created ([ADR-093](../decisions/ADR-093-error-boundary-and-start-failure-screen.md)).
 - **Orphaned profiles.** If localStorage was cleared but `panda-garden-profile-*` databases still
   exist, `findOrphanedProfileIds` lists them again instead of losing them silently.
 - **Storage modes** (`StorageMode` in [`state/storage.ts`](../../src/state/storage.ts)):
@@ -104,7 +112,10 @@ flowchart LR
   ok -->|"no"| q --> ui
 ```
 
-Records that fail are moved, never deleted, so nothing is lost because of a bug in a validator. The
+Records that fail are moved, never deleted, so nothing is lost because of a bug in a validator.
+This includes records whose id names an `Object.prototype` member (`constructor`, `toString`, …):
+the shared id pattern rejects them, because id-keyed lookups would otherwise return inherited
+functions ([ADR-095](../decisions/ADR-095-ids-never-name-object-prototype-members.md)). The
 *stored* mode is more lenient than *exchange*: custom levels may have level errors and automata may
 have semantic errors (overlaps, missing rules), because both are work in progress; structure and
 worlds must still be valid.
@@ -188,7 +199,7 @@ sequenceDiagram
   Imp-->>Files: document or diagnostics
   Files-->>Flow: typed document
   Flow->>Plan: planImport(source, stores)
-  Plan-->>Flow: items with status new, identical, conflict, builtIn
+  Plan-->>Flow: items with status new, identical, conflict, builtIn, levelProgram
   Flow-->>User: list with default choices
   User->>Flow: adjust choices, confirm Importieren
   Flow->>Plan: applyImport(plan, choices)
@@ -199,6 +210,11 @@ sequenceDiagram
 - Item status is decided by comparing canonical forms. Defaults never overwrite: `new` → add,
   `identical` → skip, `conflict` → keep the local version (copy or replace on request), `builtIn` →
   copy, because built-in levels are read-only (PD-008).
+- `levelProgram`: a project with a new id for a level that already has a program in this profile
+  (`levelProjectFor`; the newest project of a level is its program). Choices are only „Vorhandenes
+  behalten“ (skip, the default) and „Vorhandenes ersetzen“, which removes the current program before
+  adding the imported one; a copy would become the program as well. If the canonical automata are
+  equal, the item is `identical` instead. Sandbox projects never get this status.
 - Replacing a custom level whose success rules differ never reuses a revision; copies get new ids,
   and level projects in the same file are remapped to the copied level ids.
 - Progress from a backup is merged with `mergeProgress`, which never loses a completion.

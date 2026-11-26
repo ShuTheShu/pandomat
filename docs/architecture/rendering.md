@@ -90,7 +90,8 @@ sequenceDiagram
 ```
 
 - `stepFrames` in [`state/simulation.ts`](../../src/state/simulation.ts) re-applies the step's actions
-  to build one frame per action. Direct control produces a two-frame animation per action.
+  to build one frame per action, so a rule with an action sequence is animated action by action
+  within one step interval. Direct control produces a two-frame animation per action.
 - `interpolateFrame` moves the panda between cells, lets picked blossoms travel to the panda and
   fade, lets placed ones appear and travel to their anchor, and switches the panda view halfway
   through a turn. `pandaMotion` adds walking, pushing and bending poses.
@@ -122,7 +123,10 @@ dialog, undo/redo, export and the shared [`WorldView.tsx`](../../src/ui/world-ed
   cursor in words.
 - The same editor edits test worlds of custom levels through `createTestWorldEditor`
   ([`test-world-editor.ts`](../../src/state/test-world-editor.ts)), which writes every change back
-  into the level and so goes through the revision rule.
+  into the level and so goes through the revision rule. `testWorldEditor` in
+  [`state/hooks.ts`](../../src/state/hooks.ts) keeps one per test world for undo and creates it again
+  when the level holds a world that editor did not write, so it never shows or writes back an
+  outdated world.
 
 ## State diagram
 
@@ -135,7 +139,7 @@ licensed `@xyflow/react` core; no Pro templates are used
   Acceptor nodes show the accepting double border or the end-of-word flag, depending on the help stage.
 - **Edges** use custom floating geometry ([`edge-geometry.ts`](../../src/ui/program/edge-geometry.ts)):
   they run between node centres and are clipped at node borders; parallel and opposite edges get
-  separate lanes; self-loops are stacked above their node. Labels summarise conditions and actions
+  separate lanes; self-loops are stacked above their node. Labels summarise conditions and the action sequence, comma-separated
   ([`labels.ts`](../../src/ui/program/labels.ts)).
 - **Editing.** Selecting a node or edge opens `SelectionDetails`, which uses the same controls as the
   table. Dragging a node calls `moveNode` on drag stop.

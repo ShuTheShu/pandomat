@@ -3,7 +3,7 @@
 - [ ] `tools/validate_bundle.py` passes on the starter bundle
 - [ ] Domain rules modeled in core and golden fixtures integrated
 - [ ] Real runtime/dev packages installed and lockfile in Git
-- [ ] All ADRs (currently 28) still consistent with code and docs
+- [ ] All ADRs (index: `docs/decisions/README.md`) still consistent with code and docs
 - [ ] React/PixiJS/Flow components functional, no static prototype surfaces
 - [ ] Mealy graph and table manipulate the same data
 - [ ] Learning, sandbox and level editor modes usable

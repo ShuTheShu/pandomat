@@ -14,12 +14,12 @@
 
 - the specification check (`tools/validate_bundle.py`)
 - type check, lint, format check
-- all unit, architecture and golden tests, including all 32 reference solutions with the real engine and the negative test (REF-01/02)
+- all unit, architecture and golden tests, including all 53 reference solutions with the real engine and the negative test (REF-01/02)
 - the license check (ADR-027)
 
 A missing or failing reference level turns CI red.
 
-**Why a separate Windows job:** the pixel baselines were recorded on Windows (`*-win32.png`, ADR-036). On Linux, Playwright would need its own `*-linux.png`. If the rendering on the GitHub Windows runner still differs (fonts, GPU), the baselines are recorded there once more and reviewed; that is then a deliberate commit.
+**Why a separate Windows job:** the pixel baselines were recorded on Windows (`*-win32.png`, ADR-052). On Linux, Playwright would need its own `*-linux.png`. If the rendering on the GitHub Windows runner still differs (fonts, GPU), the baselines are recorded there once more and reviewed; that is then a deliberate commit.
 
 ## `android.yml` – follows with M8
 

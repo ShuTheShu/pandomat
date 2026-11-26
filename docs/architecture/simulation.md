@@ -49,18 +49,22 @@ Why it is shaped this way:
   function returns the failure and the caller still holds the untouched original. Commit means
   "use the last world", rollback means "drop it"
   ([ADR-007](../decisions/ADR-007-atomic-steps.md)).
-- **A rule's action list is executed atomically.** The engine runs any list length.
-  How many actions a rule may hold is decided by validation (`LIMITS.actionsPerTransitionMax`,
-  diagnostic `MULTIPLE_ACTIONS`), so a level or the editor can restrict it without engine changes.
+- **A rule's action sequence is executed atomically.** The engine runs any list length. How many
+  actions a rule may hold is decided by validation: the format limit `LIMITS.actionsPerTransitionMax`
+  (20, `LIMIT_EXCEEDED`) and, for levels with `maxActionsPerRule`, the program rules passed in as
+  `RunConfig.rules` (`MULTIPLE_ACTIONS`). A level restricts it without engine changes
+  ([ADR-091](../decisions/ADR-091-action-sequences-and-one-action-level-rule.md)).
 - **Diagnostics carry the step context** (`step`, `stateId`, `transitionId`, `actionIndex`) so the
   debugger can explain exactly where a run failed.
 
 ## Run status
 
-A `Run` ([`run.ts`](../../src/simulation/run.ts)) is `{ config, snapshot, history, stale }`.
-`createRun` refuses automata or worlds with errors and returns the diagnostics instead (PD-006). It
-then deep-copies the config, so later edits of the source documents cannot reach a running
-simulation.
+A `Run` ([`run.ts`](../../src/simulation/run.ts)) is `{ config, snapshot, history, stale, end? }`.
+`RunConfig` holds the automaton, the initial world, `maxSteps`, the acceptor context and the
+level's program rules (`rules`). `createRun` validates with
+`validateAutomaton(automaton, acceptor, rules)`, refuses automata or worlds with errors and returns
+the diagnostics instead (PD-006). It then deep-copies the config, so later edits of the source
+documents cannot reach a running simulation.
 
 ```mermaid
 stateDiagram-v2
@@ -83,11 +87,21 @@ stateDiagram-v2
   error --> paused : stepBack or jumpTo
   stepLimitExceeded --> paused : stepBack or jumpTo
   stoppedByUser --> paused : stepBack or jumpTo
+  paused --> haltedNormally : jumpTo end step (run.end)
+  paused --> error : jumpTo end step (run.end)
+  paused --> stepLimitExceeded : jumpTo end step (run.end)
 ```
 
 - `reset` returns from any status to `ready` with a fresh history; it is omitted above for clarity.
   The status names are those of the specification; `notStarted` exists only as a *progress* status
   of a level, never as a run status.
+- **The end is remembered.** A step that ends the run (`haltedNormally`, `error`,
+  `stepLimitExceeded`) stores its snapshot as `run.end`. `snapshotAt` returns it for that step, so
+  scrubbing the history back to the last step restores the end status with its diagnostic or
+  verdict instead of `paused`; the debugger then offers no step from STOP and no step `maxSteps + 1`.
+  A non-terminal step from an earlier snapshot drops `end`. `stepForward` also refuses to step from
+  STOP. After an `error` the failed step is not recorded; the history ends with the last successful
+  step, where `end` sits.
 - **Four different endings.** `haltedNormally` (the program reached STOP, or an acceptor gave its
   verdict), `error`, `stepLimitExceeded` and `stoppedByUser` are distinct results. Only
   `haltedNormally` can satisfy the mandatory success criterion; a manual stop never counts.
@@ -127,8 +141,8 @@ flowchart LR
 
 Replay uses only the recorded actions, not the automaton, because the record already says what
 happened; a replay failure would be a bug and throws. `stepBack` and `jumpTo` move the snapshot
-within the recorded steps (status becomes `paused`); the future stays available until a new step is
-executed, which truncates it. Internally, versions that extend each other share one append-only
+within the recorded steps (status becomes `paused`, except on the step of `run.end`, see above); the
+future stays available until a new step is executed, which truncates it. Internally, versions that extend each other share one append-only
 branch; truncation forks a new branch, so older `History` values stay valid. The 100 000-step load
 test is [`tests/integration/long-run.test.ts`](../../tests/integration/long-run.test.ts).
 
@@ -143,7 +157,7 @@ on every test world of a level, headless and in the level's order:
 ```mermaid
 flowchart TD
   start(["checkLevel(level, automaton)"])
-  validate["validateLevel(level)<br/>kind of level vs. kind of automaton<br/>validateAutomaton(automaton, acceptor context)"]
+  validate["validateLevel(level)<br/>kind of level vs. kind of automaton<br/>validateAutomaton(automaton, acceptor context,<br/>programRulesOf(level))"]
   errs{"errors?"}
   refuse["ok: false, errors"]
   kind{"acceptor level?"}
@@ -211,7 +225,7 @@ The check before the first step handles the empty word; the check after each ste
 the last symbol is read. The help stage changes only rules, never the engine. All four stages are
 defined in one table, `acceptorRules(stage)`, and every caller (validation, run, checker, UI) asks
 that function instead of testing the stage
-([ADR-040](../decisions/ADR-040-acceptors-help-stages-and-blossom-kinds.md)):
+([ADR-081](../decisions/ADR-081-acceptor-help-stages.md)):
 
 | Stage | `showReadMove` | `endOfWord` | `missingRule` | `completeToFinish` |
 |---|---|---|---|---|
@@ -233,7 +247,7 @@ that function instead of testing the stage
 ## Direct-control levels
 
 Direct-control levels (`mode: 'direct'`, difficulty 0,
-[ADR-035](../decisions/ADR-035-learning-path-content-and-engagement.md)) have no program. The learner
+[ADR-072](../decisions/ADR-072-direct-control-levels.md)) have no program. The learner
 presses action buttons; `directAction` in [`state/simulation.ts`](../../src/state/simulation.ts)
 applies one `applyAction` to a *practice copy* of the selected test world, never to the world itself.
 It keeps the worlds before each action ("Schritt zurück", step back) and the action log; the
@@ -242,7 +256,8 @@ treats the attempt as a normal halt and evaluates the criteria on the steered wo
 
 For custom direct-control levels, the recorded action log becomes the reference solution:
 `actionSequenceAutomaton(actions)` in [`level-session.ts`](../../src/state/level-session.ts) turns it
-into a sensorless chain of states, packing `LIMITS.actionsPerTransitionMax` actions into each rule.
+into a sensorless chain of states, packing up to `LIMITS.actionsPerTransitionMax` (20) actions into
+each rule, so up to 1000 actions fit into the 50-state limit.
 Solvability is then checked by the same level checker as every other level.
 
 Lesson pages use the same mechanism for their small worlds to steer (`createLessonPlay` in

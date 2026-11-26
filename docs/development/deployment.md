@@ -1,9 +1,9 @@
 # Hosting the web/PWA version
 
-**Status:** Normative for every publication of the web version (ADR-033, ADR-036). Where and with which provider Panda Garden will be published is **not decided yet**; this guide applies to any static web server.
+**Status:** Normative for every publication of the web version (ADR-033, ADR-078). Where and with which provider Panda Garden will be published is **not decided yet**; this guide applies to any static web server.
 
 ## What is served
-`pnpm build` produces `dist/`: purely static files (HTML, JS, CSS, SVG, PNG, web app manifest, service worker `sw.js`). There is no backend, no database on the server, and no runtime configuration. The app runs under any path (`start_url` and `scope` are relative), for example under `https://example.org/panda-garden/`.
+`pnpm build` produces `dist/`: purely static files (HTML, JS, CSS, SVG, PNG, web app manifest, service worker `sw.js`). There is no backend, no database on the server, and no runtime configuration. The app runs under any path, for example under `https://example.org/panda-garden/`: the build uses relative URLs (Vite `base: './'`, ADR-094), so scripts, styles, icons, the manifest and the service worker load relative to the page, and the manifest's `start_url` and `scope` are relative (`.`). The service worker's scope is the directory of the page. Verified by serving `dist/` under `/panda-garden/`.
 
 ## Required
 1. **HTTPS.** Service worker, persistent storage, and installation as an app only work over HTTPS (or `localhost`).

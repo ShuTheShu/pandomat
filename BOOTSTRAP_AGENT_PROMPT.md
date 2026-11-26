@@ -32,7 +32,7 @@ Implement Panda Garden: web/PWA and Android via React/TypeScript + Vite + Capaci
 - Five actions: `move`, `turnLeft`, `turnRight`, `pickBlossom`, `placeBlossom`.
 - Five Boolean sensors: `rockFront`, `rockLeft`, `rockRight`, `bonsaiFront`, `onBlossom` (an alias `potFront` may be documented only in the import format, not as a sixth sensor).
 - A freely selectable subset (0 to 5) of active sensors per automaton state; three-valued conditions (`true`/`false`/`any`) and overlap detection.
-- Deterministic Mealy automata with exactly one start state and a special stop state; at most one action per transition (PD-011, since 2026-11-26; previously several ordered actions).
+- Deterministic Mealy automata with exactly one start state and a special stop state; a transition carries an ordered sequence of 0–20 actions, run as one step; a level may allow only one action per rule (PD-011, ADR-091).
 - Atomic steps, clear error messages, forward/backward debugger, history, speed, start/pause/stop/reset.
 - Graphical editor and transition table consistent; mobile table as the main access.
 - Editors for worlds and for levels (a separate, freely accessible mode), including task checking and several debuggable test worlds.

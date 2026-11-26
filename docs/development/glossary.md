@@ -17,6 +17,7 @@ Binding mapping between the English terms used in the documentation, the German 
 | rock ahead / left / right | Felsen vorne / links / rechts | `rockFront` / `rockLeft` / `rockRight` | |
 | bonsai ahead | Bonsai vorne | `bonsaiFront` | |
 | on blossom | Auf Blüte | `onBlossom` | |
+| blossom? (which kind) | Blüte? | `blossomKind` | `none` / `pink` / `white` |
 | action | Aktion | `action` | `move`, `turnLeft`, `turnRight`, `pickBlossom`, `placeBlossom` |
 | forward, turn left, turn right | Vorwärts, links drehen, rechts drehen | `move`, `turnLeft`, `turnRight` | |
 | pick up / place blossom | Blüte aufheben / ablegen | `pickBlossom` / `placeBlossom` | |
@@ -24,8 +25,12 @@ Binding mapping between the English terms used in the documentation, the German 
 | state | Zustand | `state` | normal state |
 | start state | Startzustand | `startStateId` | |
 | stop (stop state) | Stopp (Stop-Zustand) | `STOP` | reserved ID, no entry in `states[]` |
-| active sensors of a state | Aktive Sensoren eines Zustands | `selectedSensors` | 0–5 |
-| rule (transition) | Übergang, Regel, Transition | `transition` | condition + at most one action (PD-011) + next state |
+| active sensors of a state | Aktive Sensoren eines Zustands | `selectedSensors` | 0–5; never `onBlossom` with `blossomKind` (`exclusiveSensorOf`, PD-033) |
+| rule (transition) | Übergang, Regel, Transition | `transition` | condition + 0–20 actions (PD-011) + next state |
+| action sequence | Aktionsfolge | `actions[]` | runs in order as one step |
+| one action per rule | Eine Aktion pro Regel | `maxActionsPerRule`, `ProgramRules`, `programRulesOf(level)` | level rule of program levels (PD-011, ADR-091) |
+| split into single steps | In Einzelschritte aufteilen | `splitActions` | turns an action sequence into a chain of helper states |
+| equally powerful | Gleich mächtig | – | glossary term of the one-action chapter (PD-032) |
 | condition (yes / no / any) | Bedingung (ja / nein / egal) | `conditions` (`true` / `false` / `'any'`) | |
 | next state | Folgezustand | `to` | |
 | transition table | Übergangstabelle | `transitionTable` | a view, not a separate model |
@@ -74,10 +79,11 @@ Binding mapping between the English terms used in the documentation, the German 
 | help stage | Hilfestufe | `acceptor.stage`, `acceptorRules(stage)` | `explicit`, `readsForward`, `acceptingStates`, `classic` |
 | trap state | Fangzustand | `addTrapState` | command only, no field |
 | show more help | Mehr Hilfe anzeigen | `acceptorHelp.moreHelp` | device setting, presentation only |
-| step-by-step guide / "What do I do now?" | Anleitung / Was muss ich jetzt tun? | `guide.mode: 'tutorial'` / `'onRequest'` | PD-013, ADR-041 |
+| step-by-step guide / next step on request | Anleitung / Ich komme gar nicht weiter | `guide.mode: 'tutorial'` / `'onRequest'` | PD-013, ADR-041, ADR-047 |
 | guide step | Anleitungsschritt | `GuideStep` (`text`, `target`, `done`) | done as soon as the program shows it |
 | learning path | Lernpfad | `LEARN_PATH` (`src/content/learn-path.ts`) | |
 | introduction (lesson page) | Einführung | `Lesson` (`src/core/lesson.ts`, `src/content/lessons.json`) | |
 | demo | Vorführung | `DemoState` (`src/state/guide-demo.ts`) | |
 | level editor | Level erstellen | `create` | navigation area |
 | profile | Profil | `ProfileInfo` (`src/platform/profiles.ts`) | |
+| rescue screen | Hoppla, hier ist etwas schiefgegangen | `ErrorBoundary`, `ErrorScreen` (`src/ui/ErrorBoundary.tsx`) | ADR-093 |

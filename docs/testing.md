@@ -2,11 +2,11 @@
 
 ## Engine
 
-Vitest unit and integration tests against the pure core; at least 90 % statements/branches. `fixtures/golden/engine-cases.json` (actions/sensors) and `fixtures/golden/automaton-cases.json` (validation/runs) as machine-readable expected data for the logic; additional randomized tests for wrap, undo and serialization. In this bundle the golden file is checked only for structure, **not** against an engine that does not exist yet.
+Vitest unit and integration tests against the pure core; at least 90 % statements/branches. `fixtures/golden/engine-cases.json` (actions/sensors) and `fixtures/golden/automaton-cases.json` (validation/runs) as machine-readable expected data for the logic; additional randomized tests for wrap, undo and serialization. The TypeScript engine runs every golden case (`tests/golden/engine-cases.test.ts`, `automaton-cases.test.ts`, `acceptor-cases.test.ts`); `tools/validate_bundle.py` recomputes them with an independent Python implementation of the rules.
 
 ## Level reference tests
 
-Every built-in level needs a referenced Mealy automaton per revision. CI runs the same engine as the application **headless** for every required test world with a step limit. The result must be `haltedNormally` and meet all success criteria. Mutation negative tests must show that a deliberately broken solution makes the CI run fail.
+Every built-in level (currently 53) needs a referenced automaton per revision in `fixtures/levels/seed-reference-automata.json`. CI (`tests/golden/reference-levels.test.ts`) runs the same engine as the application **headless** for every required test world with a step limit. The result must be `haltedNormally` and meet all success criteria. Mutation negative tests must show that a deliberately broken solution makes the CI run fail.
 
 ## Integration
 

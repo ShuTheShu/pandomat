@@ -58,7 +58,7 @@ classDiagram
   blossoms. Blossoms are an independent layer and may lie under the panda or a bonsai. Decoration
   is never checked for occupancy and has no effect on the rules.
 - `Blossom.kind` is `pink` (the default, omitted in files) or `white`
-  ([ADR-040](../decisions/ADR-040-acceptors-help-stages-and-blossom-kinds.md)).
+  ([ADR-082](../decisions/ADR-082-blossom-kinds.md)).
 - There is no inventory: `placeBlossom` always places a pink blossom and consumes nothing
   ([ADR-006](../decisions/ADR-006-unlimited-blossoms.md)).
 - `validateWorld` reports size, out-of-bounds, duplicate and overlap errors as diagnostics.
@@ -71,6 +71,10 @@ classDiagram
 | `bonsaiFront` | bonsai ahead | yes, no |
 | `onBlossom` | standing on a blossom | yes, no |
 | `blossomKind` | „Blüte?“ (which blossom is here) | `none`, `pink`, `white` |
+
+`onBlossom` and `blossomKind` ask the same question and are never selected in the same state
+(`exclusiveSensorOf` in [`sensors.ts`](../../src/core/sensors.ts), PD-033,
+[ADR-092](../decisions/ADR-092-exclusive-blossom-sensors.md)).
 
 Actions are `move`, `turnLeft`, `turnRight`, `pickBlossom`, `placeBlossom`
 ([`actions.ts`](../../src/core/actions.ts)). `move` fails into a rock and pushes a bonsai one cell if the cell
@@ -114,25 +118,28 @@ classDiagram
   Transition ..> STOP : to
 ```
 
-- **Sensors per state.** Each state selects up to five sensors; a rule's conditions name exactly
-  the selected sensors, each with a value or `any`
+- **Sensors per state.** Each state selects up to five of the six sensors, never `onBlossom`
+  together with `blossomKind` (structure errors `EXCLUSIVE_SENSORS`, `DUPLICATE_SENSOR`); a rule's
+  conditions name exactly the selected sensors, each with a value or `any`
   ([ADR-004](../decisions/ADR-004-state-specific-sensors.md)).
 - **Determinism.** In every state, rules must not overlap. Missing coverage is a warning in the
   editor and a runtime error (`NO_MATCHING_TRANSITION`) when it happens
   ([ADR-003](../decisions/ADR-003-deterministic-mealy.md)).
 - **STOP** is the built-in terminal state (`STOP_STATE_ID = 'STOP'`). It is never stored in
   `states`; rules point to it with `to: 'STOP'`. Reaching it is a normal halt.
-- **Actions.** A rule carries an action list that is executed atomically. The list length is a
-  validation rule, not a structural one: files may hold up to `LIMITS.actionsPerTransitionFileMax`
-  actions, and `validateAutomaton` reports lists longer than `LIMITS.actionsPerTransitionMax` as
-  `MULTIPLE_ACTIONS` ([ADR-037](../decisions/ADR-037-one-action-per-rule-and-unambiguous-tasks.md)).
+- **Actions.** A rule carries an action sequence of 0 to `LIMITS.actionsPerTransitionMax` (20)
+  actions that is executed atomically as one step; longer lists are the structure error
+  `LIMIT_EXCEEDED`. A program level may allow fewer: `Level.maxActionsPerRule` (usually 1) becomes
+  `ProgramRules` through `programRulesOf(level)`, and `validateAutomaton` then reports longer rules
+  as `MULTIPLE_ACTIONS` ([ADR-091](../decisions/ADR-091-action-sequences-and-one-action-level-rule.md)).
 - **Acceptor** (`kind: 'acceptor'`) is the same structure with restrictions checked in
   `kindStructureErrors` ([`automaton.ts`](../../src/core/automaton.ts)): every state selects only
   `blossomKind`, every rule's actions are exactly `['move']`, no rule goes to STOP, and `accepting`
   marks the „Ja-Zustände“ (accepting states). `accepting` on a Mealy state is an error.
-- **Two-phase validation.** `validateAutomaton(automaton, context)` first checks structure,
-  references, conditions and limits; only if that is clean does it check overlap, coverage,
-  reachability, duplicate names and the acceptor rules of the help stage. Errors block running,
+- **Two-phase validation.** `validateAutomaton(automaton, context, rules)` first checks structure,
+  references, conditions, sensor selection and limits; only if that is clean does it check overlap,
+  coverage, reachability, duplicate names, the acceptor rules of the help stage and the level's
+  program rules. Errors block running,
   warnings do not (PD-006).
 
 ## Level, test worlds and success criteria
@@ -146,6 +153,7 @@ classDiagram
     +number revision
     +LevelMetadata metadata
     +LevelMode mode = program
+    +number maxActionsPerRule
     +LevelRef sourceLevel
     +TestCase[] testCases
     +AcceptorSpec acceptor
@@ -200,8 +208,10 @@ classDiagram
 ```
 
 - **Mode** (`levelMode(level)`): `program` (default), `direct` (steer the panda by buttons,
-  difficulty 0, [ADR-035](../decisions/ADR-035-learning-path-content-and-engagement.md)) or
-  `acceptor`.
+  difficulty 0, [ADR-072](../decisions/ADR-072-direct-control-levels.md)) or `acceptor`.
+- **One action per rule** (`maxActionsPerRule`, 1–20, program levels only): a rule of the level's
+  programs may hold at most this many actions. `setMode` drops the field for `direct` and `acceptor`
+  levels; it belongs to the level semantics.
 - **Test worlds.** A program level has one `main` test case and optional `additional` ones; each is
   `required` or not. The same automaton must pass every required world
   ([ADR-017](../decisions/ADR-017-bundled-level-reference-solutions.md), PD-004).
@@ -219,7 +229,9 @@ classDiagram
 - **Guides** ([`guide.ts`](../../src/core/guide.ts), [ADR-041](../decisions/ADR-041-step-by-step-guides.md)):
   `tutorial` guides are always shown, `onRequest` guides answer „Ich komme gar nicht weiter“ (I am
   stuck). A step's `done` check is evaluated against the current program and run, so the guide never
-  stores progress except confirmed info steps.
+  stores progress except confirmed info steps. Targets and checks of kind `action` carry an optional
+  `index` into the rule's action sequence (default 0; the index after the last action adds one;
+  `guideTargetKey` gives `action-<state>-<rule>-<index>`).
 
 ## Lessons and help
 
@@ -305,7 +317,7 @@ classDiagram
 
 | Item | Rule | Where |
 |---|---|---|
-| Domain ids (levels, test cases, states, rules, projects, packs) | `ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/`; `STOP` is reserved. | [`limits.ts`](../../src/core/limits.ts), schemas |
+| Domain ids (levels, test cases, states, rules, projects, packs) | `ID_PATTERN`: `^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$`, but never a member name of `Object.prototype` (`constructor`, `toString`, …), because stores key records by id ([ADR-095](../decisions/ADR-095-ids-never-name-object-prototype-members.md)); `STOP` is reserved. | [`limits.ts`](../../src/core/limits.ts), `common-v1` schema `$defs.id`, [`navigation.ts`](../../src/state/navigation.ts), `validate_bundle.py` |
 | New custom level | `custom-<uuid>` | [`level-library.ts`](../../src/state/level-library.ts) |
 | New project | `project-<uuid>` | [`projects.ts`](../../src/state/projects.ts) |
 | New state or rule | next free `s<n>` / `t<n>` via `nextId` | [`automaton-commands.ts`](../../src/core/automaton-commands.ts) |
@@ -314,7 +326,8 @@ classDiagram
 **Revisions.** A level's `revision` changes when the rules of success change, so progress of an old
 revision never silently counts for new rules (PD-004). `levelSemantics(level)` in
 [`level-commands.ts`](../../src/core/level-commands.ts) is the canonical form of everything that
-decides success (mode, test worlds, criteria, limits, roles, acceptor spec; not metadata or hints).
+decides success (mode, test worlds, criteria, limits, roles, acceptor spec, `maxActionsPerRule`; not
+metadata or hints).
 `editCustom` in [`level-library.ts`](../../src/state/level-library.ts) bumps the revision when that
 form changes and progress for the current revision exists; replacing a level on import does the
 same. Copies start at revision 1 and record `sourceLevel`.
@@ -332,7 +345,8 @@ older documents keep their form. The *semantic* automaton form also drops state 
   canonical JSON of the automaton; renaming a state or moving a node keeps results valid, changing a
   rule invalidates them.
 - *Import comparison.* [`import-plan.ts`](../../src/state/import-plan.ts) compares canonical forms to
-  tell `identical` from `conflict`.
+  tell `identical` from `conflict`, and canonical automata to recognise a level program that already
+  exists under another project id ([persistence.md](persistence.md#import)).
 - *Exported files* are canonical, indented JSON ([`export.ts`](../../src/persistence/export.ts)).
 - *Content hashes* (`sha256:<hex>`) are computed in [`hash.ts`](../../src/persistence/hash.ts) with
   Web Crypto (`automatonHash`, `levelHash`, `worldHash`). They are tested but currently not used by

@@ -49,8 +49,8 @@ World, program and debugger are separate main views; **transition table first**.
 
 - **New elements (ADR-030):** states are called „Zustand N“ (State N) with the IDs `s1, s2, …`; rules have the IDs `t1, t2, …`. IDs never appear in the UI; rules are called „Regel N in „Zustand““ (Rule N in „state“). A new rule points to its own state and gets the first sensor assignment not yet covered, so by default no overlap arises. The last state cannot be deleted (editor code `CANNOT_REMOVE_LAST_STATE`).
 - **Adding states (ADR-045):** in the table „Zustand hinzufügen“ (Add state) sits below the last state; in the graph it stays in the toolbar. The target-state selection (and the cells of the acceptor table) offers „+ Neuer Zustand“ (+ New state); the commands `setTargetToNewState` and `setSymbolTargetToNewState` create the state and set it as the target in one undo step.
-- **Action:** table and the graph's detail panel have one select field („keine Aktion“ – no action – or one of the five actions); graph edges show "condition → action" (ADR-037).
-- **Sensors:** the selection is visibly labeled „Sensoren“ (Sensors) and shows only the sensors offered so far (ADR-045); explanations live in the help, not in the table (ADR-047).
+- **Actions (ADR-091):** table and the graph's detail panel edit the rule's action sequence: one select field per action, in execution order, and after them an empty select that adds the next action („keine Aktion“ – no action – while the rule is empty, then „+ weitere Aktion“ – + another action). Choosing „– entfernen –“ (– remove –; „keine Aktion“ in the first field) removes that action. In levels with one action per rule the add select is hidden once the rule has an action; a longer rule shows „Diese Regel hat N Aktionen. Hier ist nur eine Aktion pro Regel erlaubt.“ (This rule has N actions. Only one action per rule is allowed here.) and the button „In Einzelschritte aufteilen“ (Split into single steps). Graph edges show "condition → action, action, …". Each select has its own `data-guide` key `action-<state>-<rule>-<index>`.
+- **Sensors:** the selection is visibly labeled „Sensoren“ (Sensors) and shows only the sensors offered so far (ADR-045); explanations live in the help, not in the table (ADR-047). While „Auf Blüte“ (On blossom) is selected, the chip „Blüte?“ is locked, and vice versa. Below the chips stands „„Auf Blüte“ oder „Blüte?“: Ein Zustand nimmt nur einen von beiden.“ (… or …: a state takes only one of them); the locked chip tells screen readers „Nicht zusammen mit „…“ wählbar.“ (Cannot be selected together with „…“, ADR-092).
 - **Acceptor table:** one card per state instead of a wide matrix, so one does not have to scroll sideways (owner feedback on „Das erste Zeichen“ – The first symbol, ADR-040).
 - **Graph (ADR-030):** React Flow (MIT) with visible attribution, without Pro features. The view fits itself once the nodes are measured and when the number of nodes changes. Deleting only via buttons; React Flow's Delete key is disabled to avoid accidental deletion. Dragging a handle onto another state creates a rule. A detail panel uses the same controls as the table. Layout: ADR-039; edges: ADR-070.
 - **Markers only with text or line style (PD-010):** „→ Start“, „▶ aktiv“ (active), „▶ zuletzt ausgeführt“ (last executed), „⚠ Fehler“ (error, plus a dashed line), „! Warnung“ (warning). The run status is written out, e.g. „Normal beendet – Stopp erreicht“ (Ended normally – stop reached) or „Schrittlimit erreicht – kein normales Ende“ (Step limit reached – no normal end).
@@ -60,8 +60,8 @@ World, program and debugger are separate main views; **transition table first**.
 
 - A single step while a run is running pauses it (ADR-030).
 - The sandbox step limit (default 10 000) can be set before the start.
-- A history slider jumps to every recorded step (`jumpTo`).
-- **Speeds:** „langsam / normal / schnell / sehr schnell“ (slow / normal / fast / very fast) = 1000 / 500 / 200 / 60 ms per step; „maximal“ (maximum) = up to 500 steps per 16 ms without animation. An animation lasts 80 % of the step interval and is omitted with `prefers-reduced-motion`. A step with several actions was animated action by action (before ADR-037).
+- A history slider jumps to every recorded step (`jumpTo`). Back on the last step of a finished run, the debugger shows how the run ended (normal end, error or step limit, with the message) and offers no further step (`Run.end`, `diagnostics-and-run-status.md` §7).
+- **Speeds:** „langsam / normal / schnell / sehr schnell“ (slow / normal / fast / very fast) = 1000 / 500 / 200 / 60 ms per step; „maximal“ (maximum) = up to 500 steps per 16 ms without animation. An animation lasts 80 % of the step interval and is omitted with `prefers-reduced-motion`. A step with several actions is animated action by action within its step interval (ADR-091).
 - **Stale run (ADR-043):** if the run is stale, the test bar below the world shows „… testen“ (test …) again instead of „Fortsetzen“ (Resume) / „Stopp“ (Stop); a new test starts with the current program. The debugger keeps showing its notice „Veraltet …“ (Stale …). Rejected: letting „Fortsetzen“ restart stale runs, because it would then do something other than it says.
 - **Debugger dock:** ADR-080.
 
@@ -70,7 +70,7 @@ World, program and debugger are separate main views; **transition table first**.
 - Level worlds are read-only in learn mode; the step limit comes fixed from the selected test world (ADR-031).
 - **Test worlds** are compact tabs following WAI-ARIA (arrow keys) with a status symbol: ✓ passed, ✗ not passed, ○ open (ADR-034). The world of the selected test world stands directly below the task.
 - „‹Welt› debuggen“ (Debug ‹world›) selects the test world, resets the simulation and, on narrow devices, switches to the debugger.
-- **Result** as a large banner with symbol, title and text, after the animation of the last step. Missed goals appear only on failure, together with „‹Welt› debuggen“ (resets). A completion panel leads to the next level; the dialog „Super, geschafft!“ (Great, done!) is ADR-085.
+- **Result** as a large banner with symbol, title and text, after the animation of the last step. Missed goals appear only on failure, together with „‹Welt› debuggen“ (resets). A completion panel leads to the next level; the dialog „Super, geschafft!“ (Great, done!) is ADR-085. When it opens, focus goes explicitly to „Weiter mit …“ (Continue with …) or, without a next level, to the level list, never to „Nochmal allein versuchen“ (Try again alone), which would clear the program.
 - **Result texts (ADR-077):**
 
   | Result | Title | Text |
@@ -88,6 +88,13 @@ World, program and debugger are separate main views; **transition table first**.
 - Test worlds are edited with the same world editor as in the sandbox, each with its own undo history.
 - The criterion „Programm endet normal“ (Program ends normally) is fixed and cannot be removed. The main world is always required and cannot be deleted. New test worlds are called „Testwelt N“ (Test world N) and are 8 × 8.
 - Fields „Lösungsweg“ (Solution path) for direct-control levels and „Satz des Pandas“ (Panda's sentence) (ADR-072, ADR-074); acceptor mode as in ADR-083.
+- Program levels have the checkbox „Nur eine Aktion pro Regel (Aktionsfolgen werden zu Zustandsketten)“ (Only one action per rule (action sequences become chains of states)); it sets `maxActionsPerRule: 1` (ADR-091).
+- A test world editor is created again when the level holds a world it did not write itself (after „Frühere Version wiederherstellen“ (Restore earlier version), an import that replaced the level, a mode switch, or deleting and re-adding a test world), so it never shows or writes back an outdated world.
+
+## Error screens (ADR-093)
+
+- An error while rendering a page shows „Hoppla, hier ist etwas schiefgegangen“ (Oops, something went wrong) in place of the page; header and navigation stay usable. Buttons: „Zur Startseite“ (To the start page), „Seite neu laden“ (Reload page) and „Backup exportieren“ (Export backup); „Technische Angaben“ (Technical details) shows the message. Navigating to another page clears the error.
+- If the start-up itself fails, a screen says that Panda Garden could not start and offers only „Seite neu laden“.
 
 ## Learning path map
 

@@ -6,7 +6,7 @@ Panda Garden is a German-language, offline-capable learning environment for dete
 
 **What the app does:**
 
-- **Learning path:** 49 levels in 9 chapters, laid out as a garden path with optional puzzle branches, with hints, a glossary and animated test runs.
+- **Learning path:** 53 levels in 10 chapters, laid out as a garden path with optional puzzle branches, with hints, a glossary and animated test runs.
 - **Sandbox:** world editor, table, graph and debugger.
 - **Custom levels:** create them and share them as a file or a pack.
 - **Storage:** automatic, on the device, with backup. No account, no cloud, no telemetry.
@@ -38,7 +38,7 @@ Prerequisites and all commands: [`docs/development/environment.md`](docs/develop
 ## What is already settled
 
 - Target audience: computer science lessons from grade 7; children aged 10 and up should be able to complete the learning path on their own (project owner, 2026-11-26). Sandbox **and** task mode.
-- Six sensors (`rockFront`, `rockLeft`, `rockRight`, `bonsaiFront`, `onBlossom`, and `blossomKind`, shown as „Blüte?“ (Blossom?)), of which each state **selects** up to five; five actions; only deterministic Mealy automata in v1.
+- Six sensors (`rockFront`, `rockLeft`, `rockRight`, `bonsaiFront`, `onBlossom`, and `blossomKind`, shown as „Blüte?“ (Blossom?)), of which each state **selects** up to five (never `onBlossom` together with `blossomKind`, PD-033); five actions; a rule runs a sequence of 0–20 actions as one step, and a level may allow only one (PD-011); deterministic Mealy automata and, as their restricted form, acceptors (PD-012).
 - Board: rectangle from 3 × 3, **toroidal edges**, also for sensors and pushing a bonsai.
 - Objects: panda, cherry blossom, rock, **bonsai in a pot**; blossoms under the panda and under a bonsai are allowed. Blossoms always have the same visual size.
 - `placeBlossom` creates a blossom without an inventory; `pickBlossom` removes it. No limited supply.

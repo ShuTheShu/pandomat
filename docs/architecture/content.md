@@ -6,6 +6,9 @@ JSON change plus tests; no component knows a level id. This keeps content review
 programmers, lets the same engine check every level in CI, and keeps the path map and the book free
 of hand-made graphics.
 
+Current size: 53 built-in levels (5 direct-control, 36 program, 12 acceptor) in 10 chapters, 9 of
+them optional, 30 introductions and 42 glossary terms.
+
 ## Where content lives
 
 ```mermaid
@@ -50,8 +53,8 @@ validation, because it ships with the app and is fully checked in CI.
 | File | Shape | Used for |
 |---|---|---|
 | [`levels/builtin-levels.json`](../../src/content/levels/builtin-levels.json) | `{ format, schemaVersion, levels: Level[] }`, in path order | The built-in levels: metadata, story, hints, test worlds or acceptor words, optional guide. Read-only in the app; "Als eigenes Level kopieren" (copy as own level) makes an editable copy ([ADR-016](../decisions/ADR-016-level-editor-access.md)). |
-| [`learn-path.json`](../../src/content/learn-path.json) | `{ chapters: [{ id, title, intro, levels: [{ levelId, optional?, concepts?, actions? }] }] }` | Chapter order, main and optional („Knobel“, puzzle) levels, the glossary terms a level introduces („Neu in diesem Level“, new in this level), and the actions offered from a level on ([ADR-035](../decisions/ADR-035-learning-path-content-and-engagement.md), [ADR-049](../decisions/ADR-049-rich-lessons-and-actions-step-by-step.md)). |
-| [`lessons.json`](../../src/content/lessons.json) | `{ lessons: Lesson[] }` (type in [`core/lesson.ts`](../../src/core/lesson.ts)) | „Einführung“ pages: title, lead, sections with paragraphs, example automata, figures, small worlds and „Probier es aus“ tasks ([ADR-046](../decisions/ADR-046-lessons-before-levels.md)). |
+| [`learn-path.json`](../../src/content/learn-path.json) | `{ chapters: [{ id, title, intro, levels: [{ levelId, optional?, concepts?, actions? }] }] }` | Chapter order, main and optional („Knobel“, puzzle) levels, the glossary terms a level introduces („Neu in diesem Level“, new in this level), and the actions offered from a level on ([ADR-035](../decisions/ADR-035-learning-path-content-and-engagement.md), [ADR-045](../decisions/ADR-045-tester-feedback-sensors-demo-table-touch.md)). |
+| [`lessons.json`](../../src/content/lessons.json) | `{ lessons: Lesson[] }` (type in [`core/lesson.ts`](../../src/core/lesson.ts)) | „Einführung“ pages: title, lead, sections with paragraphs, example automata (optionally with `maxActionsPerRule` to show the split into single steps), figures, small worlds and „Probier es aus“ tasks ([ADR-046](../decisions/ADR-046-lessons-before-levels.md)). |
 | [`glossary.json`](../../src/content/glossary.json) | `{ terms: [{ id, term, text, sensor? }] }` | The „Lexikon“ (glossary) in the help. A term with `sensor` unlocks that sensor in the program editor from the level that introduces it ([ADR-045](../decisions/ADR-045-tester-feedback-sensors-demo-table-touch.md)). |
 | [`task-retell.json`](../../src/content/task-retell.json) | `{ retell: { [levelId]: string } }` | „Was muss ich nochmal tun?“ (what do I have to do again?) in the help: the task in simpler words ([ADR-047](../decisions/ADR-047-one-help-and-three-ways-in.md)). |
 | [`fixtures/levels/seed-reference-automata.json`](../../fixtures/levels/seed-reference-automata.json) | `{ solutions: [{ levelId, revision, automaton }] }` | One reference automaton per built-in level and revision. Used only by tests and the Python validator; never shipped, so solutions are not part of the bundle (PD-003, [ADR-017](../decisions/ADR-017-bundled-level-reference-solutions.md)). |
@@ -89,10 +92,12 @@ Derived behaviour that depends only on this data:
    difficulty, `story`), at least two `hints`, and either `testCases` (one `main`, optional
    `additional`, each with `haltedNormally` among its criteria and a `maxSteps`) or, for
    `mode: 'acceptor'`, an `acceptor` spec with alphabet, stage and words. Direct-control levels use
-   `mode: 'direct'` and difficulty 0.
+   `mode: 'direct'` and difficulty 0. A program level that allows only one action per rule sets
+   `maxActionsPerRule: 1` (the levels of chapter 8 do).
 2. **Add the reference automaton** for `(levelId, revision)` to
    `fixtures/levels/seed-reference-automata.json`. For direct-control levels it is a plain action
-   sequence within the step limit.
+   sequence within the step limit; program references may use action sequences unless the level
+   sets `maxActionsPerRule`.
 3. **Place it on the path** in `src/content/learn-path.json`: chapter, `optional` if it is a side
    level, `concepts` for new glossary terms, `actions` if it unlocks actions.
 4. **New terms** go into `src/content/glossary.json` (with `sensor` if the term is a sensor).
@@ -100,7 +105,8 @@ Derived behaviour that depends only on this data:
 6. **Introduction**, if the level brings new terms, controls or a new help stage: add an entry to
    `src/content/lessons.json` (title different from the level, lead, sections, tasks).
 7. **Guide**, if it is a tutorial or should answer „Ich komme gar nicht weiter“: add `guide` to the
-   level. Any new control a step points at needs a `data-guide` attribute in the UI.
+   level. Any new control a step points at needs a `data-guide` attribute in the UI. Action steps
+   name the position in the rule's action sequence with `index`.
 8. **Acceptor levels:** add the language predicate to `LANGUAGES` in
    `tests/golden/acceptor-levels.test.ts`.
 9. **Task text claims** about every world (for example "the blossom is straight ahead"): add a check
@@ -108,6 +114,7 @@ Derived behaviour that depends only on this data:
 10. **Run** `pnpm spec:check` and `pnpm test` (both are part of `pnpm check`), then check the level in
     the app: path map, introduction, help, completion dialog.
 
-Changing the success rules of an existing built-in level (worlds, criteria, step limits, words)
+Changing the success rules of an existing built-in level (worlds, criteria, step limits, words,
+`maxActionsPerRule`)
 requires a new `revision` and a reference automaton for it, so stored progress of the old revision is
 not counted for the new rules (PD-004).

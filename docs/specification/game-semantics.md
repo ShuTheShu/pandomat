@@ -23,6 +23,8 @@ Every world state has the panda's position/direction, a set of rocks, a set of b
 
 The five other sensors answer yes/no.
 
+`onBlossom` and `blossomKind` ask the same question (is there a blossom under the panda?), so a state never selects both (PD-033, ADR-092; structure error `EXCLUSIVE_SENSORS`). A state therefore selects at most five of the six sensors.
+
 A bonsai does **not** count as a rock for `rockFront`. A blossom lying under a bonsai cannot be detected by an additional sensor before the bonsai has been moved. All sensors look at the same snapshot **before** actions. No sensor returns numbers or inventory contents.
 
 ## 4. Actions
@@ -44,9 +46,11 @@ A bonsai does **not** count as a rock for `rockFront`. A blossom lying under a b
 
 ## 5. Automata
 
-A Mealy automaton has unique state IDs, exactly one start state, exactly one built-in terminal stop state with the reserved ID `STOP` (PD-006), for each normal state a **subset** of the five sensors, and transitions with a condition vector, **at most one** action (PD-011; the format stores it as a list), and a next state. Sensor conditions for the **selected** sensors are `true|false|any`; every transition names each selected sensor of its source state exactly once.
+A Mealy automaton has unique state IDs, exactly one start state, exactly one built-in terminal stop state with the reserved ID `STOP` (PD-006), for each normal state a **subset** of the six sensors (never `onBlossom` together with `blossomKind`, §3), and transitions with a condition vector, an ordered **sequence of 0–20 actions** (PD-011, ADR-091), and a next state. Sensor conditions for the **selected** sensors are `true|false|any` (for `blossomKind`: `none|pink|white|any`); every transition names each selected sensor of its source state exactly once.
 
-Unselected sensors must not influence decisions on transitions. The selected sensors are configurable **per state**. 0 selected sensors → at most one consistent unconditional rule; 5 → at most 32 fully specific combinations. Rules with `any` can represent several combinations but must not overlap with other applicable rules.
+**One action per rule as a level rule.** A program level may set `maxActionsPerRule` (integer 1–20, usually 1). A rule with more actions is then the validation error `MULTIPLE_ACTIONS`, and the program does not start in that level until the rule is split into a chain of states („In Einzelschritte aufteilen“, split into single steps). The engine itself runs any sequence length; the sandbox and levels without the field allow up to 20 actions.
+
+Unselected sensors must not influence decisions on transitions. The selected sensors are configurable **per state**. The number of fully specific combinations is the product of the value ranges: 0 selected sensors → at most one consistent unconditional rule; five yes/no sensors → 32; four yes/no sensors and `blossomKind` → 48. Rules with `any` can represent several combinations but must not overlap with other applicable rules.
 
 Overlap test for two rules of the same state: if, for every activated sensor, both values are equal **or** at least one rule contains `any`, the rules overlap. This is an **error in the program definition**.
 
@@ -68,7 +72,7 @@ A word of length `n` needs at most `n` steps; every run is guaranteed to end.
 1. Check that the status is `running` or a step was explicitly requested, and that the current state is normal.
 2. Read all selected sensors once from the world snapshot.
 3. Determine exactly one matching transition. None → runtime error `NO_MATCHING_TRANSITION`. More than one is already a validation error `OVERLAPPING_TRANSITIONS` before the start (PD-006); such a program is not started. `AMBIGUOUS_TRANSITION` exists only as a defensive code of the engine API for unvalidated input.
-4. Create **one working copy** of the world. Apply the transition's action (at most one, PD-011; for unvalidated input the engine API accepts an ordered list) to the working copy. Actions can change the world state; sensors are **not measured again within the same transition**.
+4. Create **one working copy** of the world. Apply the transition's actions (0–20, PD-011) in order to the working copy, each on the result of the previous one. Actions can change the world state; sensors are **not measured again within the same transition**.
 5. If an action fails, discard the working copy **completely**; the current state/world stay as before the step, run status `error`, and the error refers to the action/transition and the step index.
 6. If everything succeeds, set the next state; record a complete snapshot (including the step counter and relevant engine status data). A transition counts as **one** logical step, even with several actions.
 7. When stop is reached, status `haltedNormally` and no further action; if under the step limit, the level checker can check the success criteria.
@@ -77,7 +81,7 @@ A `paused` run can be resumed; `stoppedByUser` is not the same as `haltedNormall
 
 ## 7. History and determinism
 
-Every snapshot contains at least the world, state ID, step index, execution status, and the associated transition/sensor metadata. A step backward restores the previous snapshot **exactly** and discards the future path, if any, as soon as a new step is executed. v1 has no random world mechanics. The engine can also be tested without canvas or animation.
+Every snapshot contains at least the world, state ID, step index, execution status, and the associated transition/sensor metadata. A step backward restores the previous snapshot **exactly** and discards the future path, if any, as soon as a new step is executed. A run remembers its end snapshot: jumping back to the last recorded step of a finished run restores how it ended (`haltedNormally`, `error` or `stepLimitExceeded`, with diagnostic or verdict) instead of a paused state, so no step is ever executed from `STOP` or beyond `maxSteps`. v1 has no random world mechanics. The engine can also be tested without canvas or animation.
 
 ## 8. World editor validation
 
@@ -85,4 +89,4 @@ The editor must prevent invalid overlaps: panda/rock; panda/bonsai; rock/blossom
 
 ## 9. Golden test requirements
 
-`fixtures/golden/engine-cases.json` provides cases for edges, all directions, sensors, plant pot/bonsai collision, blossom underneath, error rollback, and several actions. `fixtures/golden/automaton-cases.json` provides cases for automaton validation (overlap, coverage, reachability, 0/1/5 sensors) and complete runs (halt, missing transition, step limit, rollback, torus). This data consists of **acceptance fixtures**, not tests already executed in the TypeScript engine to be developed.
+`fixtures/golden/engine-cases.json` provides cases for edges, all directions, sensors, plant pot/bonsai collision, blossom underneath, error rollback, and several actions. `fixtures/golden/automaton-cases.json` provides cases for automaton validation (overlap, coverage, reachability, 0/1/5 sensors, exclusive blossom sensors, action sequences with and without the one-action level rule) and complete runs (halt, missing transition, step limit, rollback, torus). These **acceptance fixtures** are run against the TypeScript engine (`tests/golden/engine-cases.test.ts`, `tests/golden/automaton-cases.test.ts`) and recomputed by the independent Python reference in `tools/validate_bundle.py`; the fixtures are never adapted to the code.

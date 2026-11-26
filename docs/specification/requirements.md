@@ -10,11 +10,11 @@ The app offers two equal paths of use: (1) **learning mode** with existing level
 
 ## B. Strictly limited release 1 scope
 
-In terms of game mechanics, there are **exactly**: panda, cherry blossom, rock, bonsai in a pot, ground. No gates, pressure plates, portals, ice, real inventories, additional sensors, actions, further kinds of automata, or Blockly/Python programming editors. Visual decorations such as cherry tree, stone lantern, pond, wooden bridge, or flower hedge are **not game mechanics** and must not block any grid cell. A target cell may occur as an invisible task condition with coordinates, but not as a new interactive object type.
+In terms of game mechanics, there are **exactly**: panda, cherry blossom, rock, bonsai in a pot, ground. No gates, pressure plates, portals, ice, real inventories, additional sensors, actions, further kinds of automata (the acceptor of PD-012 is a restricted automaton of the same engine), or Blockly/Python programming editors. Visual decorations such as cherry tree, stone lantern, pond, wooden bridge, or flower hedge are **not game mechanics** and must not block any grid cell. A target cell may occur as an invisible task condition with coordinates, but not as a new interactive object type.
 
 **Actions (exactly five):** `move`, `turnLeft`, `turnRight`, `pickBlossom`, `placeBlossom`.
 
-**Sensors (exactly five):** `rockFront`, `rockLeft`, `rockRight`, `bonsaiFront`, `onBlossom`. The name `potFront` used in older material denotes the same bonsai sensor and may at most be treated as an explicitly versioned import alias; it is not a sixth ability.
+**Sensors (exactly six):** `rockFront`, `rockLeft`, `rockRight`, `bonsaiFront`, `onBlossom`, and `blossomKind` („Blüte?“ (Blossom?), PD-012). A state selects at most five of them, because `onBlossom` and `blossomKind` are never selected together (PD-033). The name `potFront` used in older material denotes the same bonsai sensor and may at most be treated as an explicitly versioned import alias; it is not an additional ability.
 
 The formal rules are in [`game-semantics.md`](game-semantics.md). In short: unlimited placing of blossoms without inventory, at most one blossom per cell, blossoms can overlap with panda and bonsai, bonsai pushable, rocks not; torus edges.
 
@@ -28,7 +28,7 @@ The formal rules are in [`game-semantics.md`](game-semantics.md). In short: unli
 
 ## D. Mealy programming model
 
-A program has finitely many named normal states, exactly one start state, and one predefined terminal stop state. **Every normal state has its own selection of 0–5 active sensors.** Every transition comprises a condition over these sensors with the values `true`, `false`, `any`, **at most one action** (also none, PD-011), and a next state. Unselected sensors do not influence transitions.
+A program has finitely many named normal states, exactly one start state, and one predefined terminal stop state. **Every normal state has its own selection of 0–5 active sensors.** Every transition comprises a condition over these sensors with the values `true`, `false`, `any` (for `blossomKind`: `none`, `pink`, `white`, `any`), a **sequence of 0–20 actions** executed as one step (PD-011), and a next state. A program level may allow only one action per rule (`maxActionsPerRule`); longer rules then have to be split into chains of states. Unselected sensors do not influence transitions.
 
 - Per state/input situation, at most one transition may match; `any` overlap is a validation error.
 - Missing transitions remain allowed in the editor, but stop execution with a clear diagnostic when they occur.
@@ -40,9 +40,9 @@ A program has finitely many named normal states, exactly one start state, and on
 
 ## E. Program editors
 
-**Graph editor (React Flow):** create and edit states and transitions by mouse click, touch, or keyboard; move nodes, mark start/stop, self-loops, edit conditions and the action, visualize selection states/errors, pan/zoom, undo/redo. The stop state has no outgoing transitions.
+**Graph editor (React Flow):** create and edit states and transitions by mouse click, touch, or keyboard; move nodes, mark start/stop, self-loops, edit conditions and the actions, visualize selection states/errors, pan/zoom, undo/redo. The stop state has no outgoing transitions.
 
-**Transition table:** presents the same automaton as a structured, accessible, editable table. Per-state activation of sensors, conditions per transition, one action per transition (select field), next state. Editor and table are **two views of the same serializable domain model**, not file converters between each other. Warnings and errors are consistent in both places.
+**Transition table:** presents the same automaton as a structured, accessible, editable table. Per-state activation of sensors, conditions per transition, the action sequence per transition (one select field per action plus an empty one that adds the next), next state. Editor and table are **two views of the same serializable domain model**, not file converters between each other. Warnings and errors are consistent in both places.
 
 On smartphones, the table is **primary**, the graph an alternative. No separate Blockly editor in v1, even if a historical motif image shows such blocks.
 

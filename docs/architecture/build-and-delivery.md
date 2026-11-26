@@ -6,7 +6,10 @@ update flow, CI and the test pyramid. Decisions:
 [ADR-026](../decisions/ADR-026-pwa-update-strategy.md),
 [ADR-027](../decisions/ADR-027-license-allowlist-and-tooling.md),
 [ADR-033](../decisions/ADR-033-pwa-and-content-security-policy.md),
-[ADR-036](../decisions/ADR-036-release-qa-ci-hosting-and-versioning.md). Hosting requirements are in
+[ADR-036](../decisions/ADR-036-release-qa-ci-hosting-and-versioning.md),
+[ADR-067](../decisions/ADR-067-service-worker-precache-and-update.md),
+[ADR-078](../decisions/ADR-078-hosting-requirements.md),
+[ADR-094](../decisions/ADR-094-relative-base-path.md). Hosting requirements are in
 [`docs/development/deployment.md`](../development/deployment.md).
 
 ## Build pipeline
@@ -32,6 +35,7 @@ flowchart LR
    (`core` and `simulation` without DOM types), `tsconfig.app.json` (all of `src`),
    `tsconfig.test.json` and `tsconfig.node.json` (configs and `e2e`).
 3. **Vite build** ([`vite.config.ts`](../../vite.config.ts)):
+   - sets `base: './'`, so every asset URL in the build is relative to the page;
    - defines `__APP_VERSION__` (from `package.json`) and `__APP_TARGET__` (`web` or `android`, from
      `VITE_TARGET`);
    - injects the CSP `<meta>` tag (build only);
@@ -43,8 +47,12 @@ flowchart LR
    so the home page loads without PixiJS or React Flow. Every chunk is precached, so lazily loaded
    workspaces also work offline.
 
-The manifest uses relative `start_url` and `scope` (`.`), and navigation uses the URL hash, so the
-shell needs no server-side routes; asset URLs follow Vite's `base` option.
+The build runs under any path: with `base: './'` scripts, styles, icons (also the links in
+`index.html`), the manifest and the service worker resolve relative to the page, the manifest uses
+relative `start_url` and `scope` (`.`), and the service worker's scope is the page's directory.
+Navigation uses the URL hash, so the document URL never changes below the base and the shell needs
+no server-side routes. This was verified by serving `dist/` under `/panda-garden/`; before, the
+build loaded `/assets/…` and `/sw.js` from the server root and stayed blank under a sub-path.
 
 ## Content Security Policy
 

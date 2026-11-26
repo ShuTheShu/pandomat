@@ -2,6 +2,32 @@
 
 The app is in German. UI labels are quoted exactly as they appear in the app, with an English translation in parentheses on first use.
 
+## Unreleased
+
+### Programming
+- **Several actions in one rule** (PD-011, ADR-091): a rule can again do up to 20 actions in a row; together they count as one step. In the table and in the graph's detail panel every action has its own choice, and an empty choice after them adds the next one („+ weitere Aktion“ (+ another action)); „– entfernen –“ (– remove –) takes one out. Programs get shorter: „Kehrtwende“ (U-turn) now needs one state instead of five, „Um den Felsen herum“ (Around the rock) one instead of eight.
+- **„Auf Blüte“ (On blossom) and „Blüte?“ (Blossom?) exclude each other** (PD-033, ADR-092): both ask about the blossom under the panda, so a state uses only one of them. The other one is locked, with a short note. Before, a state with both could be saved, but was moved to the quarantine on the next start.
+
+### Learning
+- **New chapter 8 „Eine Aktion pro Regel“ (One action per rule)** (PD-032) before „Wörter und Sprachen“ (Words and languages): „Kehrtwende“, „Blütenreihe“ (Row of blossoms), „Hin und her“ (Back and forth) and, as a puzzle, „Um den Felsen herum“ again, but each rule may do only one action. The introduction „Ein Schritt, eine Aktion“ (One step, one action) shows how „In Einzelschritte aufteilen“ (Split into single steps) turns an action sequence into a chain of states, and that both kinds of automata are equally powerful. New glossary terms „Eine Aktion pro Regel“ and „Gleich mächtig“ (Equally powerful).
+- The learning path now has **53 levels in 10 chapters** and 30 introductions. The guide level „Anleitung: Zwei Schritte“ (Guide: Two steps) builds one rule with two actions; adding and renaming states is now introduced with the change of state in „Anleitung: Erst Blüte, dann Felsen“ (Guide: First blossom, then rock).
+- Difficulties follow the scale again (ADR-074): „Bonsai schieben“ (Pushing a bonsai) 1, „Kehrtwende“ 2, „Blütenreihe“ 1, „Einmal rundherum“ (Once around) 4, „Nur die weißen“ (Only the white ones) 2.
+- The first program introduction and the help text name the „Hilfe“ (Help) button instead of the former „Was muss ich jetzt tun?“; guide tips no longer say the guide is at the top.
+- **Completion dialog:** „Weiter mit …“ (Continue with …) has the focus, so pressing Enter no longer triggers „Nochmal allein versuchen“ (Try again alone), which clears the program.
+
+### Creating levels
+- **„Nur eine Aktion pro Regel (Aktionsfolgen werden zu Zustandsketten)“** (Only one action per rule (action sequences become chains of states)): a checkbox for program levels. The rule travels with the level file (new optional field `maxActionsPerRule`, schema version 1).
+- **Bug fixed:** after „Frühere Version wiederherstellen“ (Restore earlier version), an import that replaced the level, a change of the solution type, or deleting and re-adding a test world, the test world editor could show the old world and write it back on the next edit.
+
+### Debugger
+- **Bug fixed:** going back in the history to the last step of a finished run showed it as paused and offered „Einzelschritt“ (Single step) and „Start“; that caused errors after the stop, an extra step beyond the step limit, and lost the error message or verdict. The end of the run is now shown again as it was.
+
+### Storage and safety
+- **Rescue screen instead of a blank page** (ADR-093): if a page fails, „Hoppla, hier ist etwas schiefgegangen“ (Oops, something went wrong) appears with „Zur Startseite“ (To the start page), „Seite neu laden“ (Reload page) and „Backup exportieren“ (Export backup). If the app cannot start, a screen offers reloading.
+- **Backup import never swaps a level program silently:** a program for a level that already has one in this profile is marked; „Vorhandenes behalten“ (Keep existing) is preselected, „Vorhandenes ersetzen“ (Replace existing) swaps it. Before, a backup from another device replaced the learner's program by default.
+- **Bug fixed:** a level with the id `constructor` (or another name of a built-in JavaScript object property) made „Lernen“ and „Level erstellen“ blank and could not be deleted. Such files are now rejected on import, and stored records are moved to the quarantine (ADR-095).
+- **Hosting under any path** (ADR-094): the build uses relative paths, so it also runs below a sub-path such as `/panda-garden/` (checked by serving `dist/` there). Before, such a page stayed blank.
+
 ## After 1.0.0-rc.1 – Detailed introductions (2026-11-26)
 
 - **Willkommen im Garten (Welcome to the garden)** (PD-019, ADR-049): the first introduction presents the panda, the garden, blossoms, rocks and bonsais, and explains every button.
@@ -43,7 +69,7 @@ The app is in German. UI labels are quoted exactly as they appear in the app, wi
 
 ## After 1.0.0-rc.1 – Help while testing and restarting a level (2026-11-26)
 
-- **Introduction:** in the first program level, „Was muss ich jetzt tun?“ opens by itself and explains itself; the separate introduction card is dropped (ADR-043).
+- **Introduction:** in the first program level, „Was muss ich jetzt tun?“ opens by itself and explains itself; the separate introduction card is dropped (ADR-059).
 - **Help while testing and debugging:** the help says what to do during a running, paused or failed test, and leads to „Einzelschritt“ (Single step) and „Alle Welten testen“ (Test all worlds).
 - **Bug fixed:** if the program was changed during a test, an ineffective „Fortsetzen“ (Continue) was shown below the world. Now „… testen“ (Test …) appears again.
 - **Restarting a level:** resets the program, results, hints, help and progress of a single level.
@@ -71,7 +97,7 @@ The app is in German. UI labels are quoted exactly as they appear in the app, wi
 
 ## After 1.0.0-rc.1 – Feedback from the project owner (2026-11-26)
 
-- **One action per rule** (PD-011, ADR-037): several actions in a row are built with several states. Older programs with several actions can still be opened; „In Einzelschritte aufteilen“ (Split into single steps) converts them with one click.
+- **One action per rule** (PD-011, ADR-037): several actions in a row are built with several states. Older programs with several actions can still be opened; „In Einzelschritte aufteilen“ (Split into single steps) converts them with one click. *Reversed in „Unreleased“: rules may hold action sequences again; one action per rule is now a level rule (ADR-091).*
 - **Unambiguous tasks:** all 32 levels checked. „Einmal rundherum“ (Once around) (new version) is now a corridor between rows of rocks with one blossom to collect; „Hin und her“ (Back and forth) (new version) has rock walls at the top and bottom; „Mehrere Blüten“ (Several blossoms) (new version) checks stopping in front of the rock; clearer texts in „Blüten pflanzen“ (Planting blossoms), „Eine Blüte vor dem Felsen“ (A blossom in front of the rock) and „Blüte zum Bonsai bringen“ (Bring a blossom to the bonsai).
 - **The mouse wheel** scrolls the page also over the world and the state diagram; zoom with Ctrl (⌘) + mouse wheel, pinch or the magnifier buttons (ADR-038).
 - **Debugger bar** at the bottom edge: world, program and debugger can be used at the same time; the program column follows the rule in use.

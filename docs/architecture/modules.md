@@ -108,11 +108,11 @@ Pure functions over immutable data. No imports outside `core`.
 |---|---|
 | [`types.ts`](../../src/core/types.ts) | World, panda, automaton, transition, level, test case, success criteria, acceptor spec (see [domain-model.md](domain-model.md)). |
 | [`world.ts`](../../src/core/world.ts) | Torus wrap, neighbours, turning, `validateWorld`. |
-| [`sensors.ts`](../../src/core/sensors.ts) | `readSensor`, `readSensors`, sensor domains. |
-| [`actions.ts`](../../src/core/actions.ts) | `applyAction`, atomic `applyActions` with rollback. |
-| [`automaton.ts`](../../src/core/automaton.ts) | Rule matching, overlap, two-phase `validateAutomaton`, `openCasesOf`. |
+| [`sensors.ts`](../../src/core/sensors.ts) | `readSensor`, `readSensors`, sensor domains, the exclusive pair `onBlossom`/`blossomKind` (`exclusiveSensorOf`, `hasExclusiveSensors`). |
+| [`actions.ts`](../../src/core/actions.ts) | `applyAction`, atomic `applyActions` (a rule's action sequence) with rollback. |
+| [`automaton.ts`](../../src/core/automaton.ts) | Rule matching, overlap, two-phase `validateAutomaton(automaton, acceptorContext, programRules)`, `ProgramRules`, `openCasesOf`. |
 | [`acceptor.ts`](../../src/core/acceptor.ts) | `acceptorRules(stage)`, beds (`wordWorld`), end-of-word verdicts. |
-| [`level.ts`](../../src/core/level.ts) | `validateLevel`, `evaluateCriterion`, `testCasesOf`. |
+| [`level.ts`](../../src/core/level.ts) | `validateLevel`, `evaluateCriterion`, `testCasesOf`, `acceptorContextOf`, `programRulesOf`. |
 | [`automaton-commands.ts`](../../src/core/automaton-commands.ts), [`world-commands.ts`](../../src/core/world-commands.ts), [`level-commands.ts`](../../src/core/level-commands.ts) | Editor commands `(document, args) => result` used by all editors ([ADR-022](../decisions/ADR-022-editor-undo-and-layout.md)). |
 | [`diagnostics.ts`](../../src/core/diagnostics.ts) | Diagnostic codes, severity, targets. |
 | [`limits.ts`](../../src/core/limits.ts) | All size and import limits (PD-007), id pattern, `STOP_STATE_ID`. |
@@ -180,7 +180,10 @@ describe the sprites. It reads worlds and never writes domain or store state. De
 
 Pages and components grouped by area: `learn/`, `program/`, `simulation/`, `world-editor/`,
 `sandbox/`, `create/`, `files/`, `projects/`, `settings/`, plus [`App.tsx`](../../src/ui/App.tsx)
-(shell and page switch) and CSS in `styles/`.
+(shell and page switch), [`ErrorBoundary.tsx`](../../src/ui/ErrorBoundary.tsx) (rescue screen for
+rendering errors and the start-up failure screen, [ADR-093](../decisions/ADR-093-error-boundary-and-start-failure-screen.md)),
+[`backup-export.ts`](../../src/ui/backup-export.ts) (backup download shared by the settings and the
+rescue screen) and CSS in `styles/`.
 
 ### `assets` – production graphics
 
@@ -189,8 +192,10 @@ SVG sprites in [`src/assets/sprites/`](../../src/assets/sprites/) with provenanc
 
 ### `app` – entry point
 
-[`main.tsx`](../../src/app/main.tsx) runs the bootstrap, registers the service worker
-([`pwa.ts`](../../src/app/pwa.ts)) and renders `<App />`.
+[`main.tsx`](../../src/app/main.tsx) runs the bootstrap; when it succeeds, it registers the service
+worker ([`pwa.ts`](../../src/app/pwa.ts)) and renders `<App />` inside an `ErrorBoundary`; when it
+fails, it logs the error and renders `ErrorScreen` with only „Seite neu laden“ (reload page),
+because no store exists to export from.
 [`render-lab.ts`](../../src/app/render-lab.ts) is a test-only page for visual regression, built only
 with `PANDA_RENDER_LAB=1`.
 

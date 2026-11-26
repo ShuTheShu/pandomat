@@ -2,7 +2,7 @@
 
 This folder describes how Panda Garden is built: which parts exist, how data flows between them and
 why the code is shaped the way it is. It documents the code as it is, with links to the source files
-and to the decisions in [`docs/decisions/`](../decisions/README.md) (ADRs, written in German).
+and to the decisions in [`docs/decisions/`](../decisions/README.md) (ADRs).
 
 Panda Garden is an offline-first progressive web app (PWA) that teaches children deterministic Mealy
 automata and, later on the learning path, finite acceptors. A panda walks on a small toroidal garden
@@ -59,10 +59,11 @@ flowchart LR
 |---|---|---|
 | Correct, deterministic semantics | The same program on the same world always gives the same steps, results and diagnostics, in the debugger, in the level checker and in CI. | Pure `core`/`simulation` without clock, randomness or DOM ([modules.md](modules.md)); atomic steps; golden fixtures checked by TypeScript and by an independent Python reference ([simulation.md](simulation.md)). |
 | No lost work | Children close tabs, tablets run out of battery, browsers evict data. | Autosave with debounce and flush on hide, versions, quarantine instead of deletion, backups, read-only mode for newer databases ([persistence.md](persistence.md)). |
+| No blank screen | A programming error must not take the learner's work or the whole app with it. | Error boundary around every page and the app, start-up failure screen, backup export from the rescue screen ([state-and-ui.md](state-and-ui.md#error-boundary), [ADR-093](../decisions/ADR-093-error-boundary-and-start-failure-screen.md)). |
 | Works offline | The app is used in classrooms with poor networks. | Precached app shell and lazily loaded workspaces, no external runtime resources ([build-and-delivery.md](build-and-delivery.md)). |
 | Child-friendly and accessible | Learners from about 10 years, keyboard, touch and screen readers. | German i18n layer, table editor first on phones, text alternative for the world, axe checks in E2E, reduced motion ([state-and-ui.md](state-and-ui.md), [rendering.md](rendering.md)). |
 | Privacy | No personal data leaves the device. | No backend, no analytics, local profiles without passwords. |
-| Secure input handling | Imported files are untrusted. | Size and depth limits before parsing, standalone schema validators (no `eval`), CSP without `unsafe-eval` ([persistence.md](persistence.md)). |
+| Secure input handling | Imported files are untrusted. | Size and depth limits before parsing, standalone schema validators (no `eval`), ids that never name `Object.prototype` members, CSP without `unsafe-eval` ([persistence.md](persistence.md)). |
 | Changeable | New levels, lessons and help texts without code changes; engine changes without UI changes. | Content as data ([content.md](content.md)), enforced module boundaries, one shared automaton model for table and graph. |
 
 ## Documents
@@ -97,6 +98,8 @@ German UI and code identifiers:
 |---|---|---|
 | „Zustand“ | state | `AutomatonState` |
 | „Regel“ | rule | `Transition` |
+| „Aktionsfolge“ | action sequence of a rule | `Transition.actions` |
+| „Eine Aktion pro Regel“ | one action per rule (level rule) | `Level.maxActionsPerRule`, `ProgramRules` |
 | „Stopp“ | stop | `STOP_STATE_ID` (`'STOP'`) |
 | „Testwelt“ | test world | `TestCase` |
 | „Beet“ | bed (generated world of a word) | `wordWorld(word)` |

@@ -53,8 +53,8 @@ flowchart TD
 | Workspace | [`workspace.ts`](../../src/state/workspace.ts) | The active sandbox and one level session per level; reset and retry of a level. | through projects |
 | Sandbox | [`sandbox.ts`](../../src/state/sandbox.ts), [`bed.ts`](../../src/state/bed.ts) | World editor, program editor, simulation and, for acceptor projects, the word, alphabet and stage. | through projects |
 | Level session | [`level-session.ts`](../../src/state/level-session.ts) | Program editor, simulation and session state of one level: selected world, results per world, hints shown, help topic, confirmed guide steps, own word. | program through projects; rest in memory |
-| Program editor | [`program-editor.ts`](../../src/state/program-editor.ts) | Undo history of the program document (automaton plus layout), selection, last rejection, acceptor context, offered sensors. | through the owner |
-| World editor | [`world-editor.ts`](../../src/state/world-editor.ts), [`test-world-editor.ts`](../../src/state/test-world-editor.ts) | Undo history of a world, tool, cursor, grid. The test-world variant writes back into a custom level. | through the owner |
+| Program editor | [`program-editor.ts`](../../src/state/program-editor.ts) | Undo history of the program document (automaton plus layout), selection, last rejection, acceptor context, the level's program rules (`rules`, e.g. one action per rule), offered sensors. | through the owner |
+| World editor | [`world-editor.ts`](../../src/state/world-editor.ts), [`test-world-editor.ts`](../../src/state/test-world-editor.ts) | Undo history of a world, tool, cursor, grid. The test-world variant writes back into a custom level; `testWorldEditor` in `hooks.ts` caches one per test world and creates it again when the level holds a world the editor did not write (restored version, replacing import, mode switch, re-added test world). | through the owner |
 | Simulation | [`simulation.ts`](../../src/state/simulation.ts) | The current `Run`, speed, clock, step animation frames, direct-control practice copy. | no |
 | Navigation | [`navigation.ts`](../../src/state/navigation.ts) | Current route, synchronised with `location.hash`. | URL |
 | Profiles | [`profiles.ts`](../../src/state/profiles.ts) | Profile list, active profile, create, rename, delete, switch. | localStorage |
@@ -104,7 +104,7 @@ flowchart LR
   report["programReport()<br/>memoised validateAutomaton"]
   table --> controls
   graph --> controls
-  controls -->|"setCondition, setAction, setTarget, ..."| store
+  controls -->|"setCondition, setActionAt, splitActions, setTarget, ..."| store
   graph -->|"moveNode, arrange"| store
   store --> commands
   store --> report
@@ -114,7 +114,15 @@ flowchart LR
 
 - A `ProgramDocument` is `{ automaton, layout }`. Every edit calls a pure command from
   [`automaton-commands.ts`](../../src/core/automaton-commands.ts); a rejected command (for example
-  removing the last state) is kept as `rejection` and shown, without changing the document.
+  removing the last state, or selecting „Auf Blüte“ together with „Blüte?“) is kept as `rejection`
+  and shown, without changing the document.
+- **Action sequences.** `ActionSelect` in [`controls.tsx`](../../src/ui/program/controls.tsx) shows
+  one select per action and an empty select that appends the next (`setActionAt(rule, index,
+  action)`). It reads `rules.maxActionsPerRule` from the store: in one-action levels the add select
+  disappears once the rule has an action, and a longer rule offers `splitActions`
+  ([ADR-091](../decisions/ADR-091-action-sequences-and-one-action-level-rule.md)). The sensor
+  picker locks the chip of the exclusive partner sensor
+  ([ADR-092](../decisions/ADR-092-exclusive-blossom-sensors.md)).
 - **Undo/redo** ([`document-history.ts`](../../src/state/document-history.ts),
   [ADR-022](../decisions/ADR-022-editor-undo-and-layout.md)) stores whole immutable versions, at most
   `LIMITS.undoHistoryMax` (100). Commits with the same `gesture` key (one drag, one painted stroke)
@@ -137,8 +145,10 @@ flowchart LR
 `createRun`). The world pane shows the running snapshot if a run exists, otherwise the practice copy
 of direct control, otherwise the read-only base world. Editing the program while a run exists marks
 the run stale instead of changing it, so what the debugger shows always belongs to the program that
-produced it ([ADR-030](../decisions/ADR-030-sandbox-program-editors-and-debugger.md)). The active rule
-is highlighted in table and graph from `snapshot.lastStep`.
+produced it ([ADR-053](../decisions/ADR-053-world-read-only-during-a-run.md)). The active rule
+is highlighted in table and graph from `snapshot.lastStep`. The history slider calls `jumpTo`; on the
+last step of a finished run it gets `run.end` back, so the dock shows the end status and disables
+„Einzelschritt“ and „Start“ ([simulation.md](simulation.md#run-status)).
 
 ## Navigation
 
@@ -161,7 +171,26 @@ routing needs no server rewrite rules, which keeps static hosting and the offlin
 An unknown hash shows the home page with a hint (`unknownRoute`). Views are separate routes so that
 on narrow screens each view is a page of its own. [`App.tsx`](../../src/ui/App.tsx) maps routes to
 pages and loads every page except the home page with `React.lazy`, so PixiJS and React Flow are
-fetched only when a workspace opens. An app-level React error boundary is planned.
+fetched only when a workspace opens.
+
+## Error boundary
+
+[`ErrorBoundary.tsx`](../../src/ui/ErrorBoundary.tsx) catches exceptions while rendering
+([ADR-093](../decisions/ADR-093-error-boundary-and-start-failure-screen.md)):
+
+- `App.tsx` wraps the page (inside `Suspense`) in an `ErrorBoundary` whose `resetKey` is the
+  formatted route. The boundary remembers on which route it failed; navigating elsewhere clears the
+  error, so header, navigation and the other pages keep working.
+- `main.tsx` wraps the whole `<App />` in a second boundary, for errors in the shell itself.
+- The rescue screen (`ErrorScreen`) offers „Zur Startseite“ (`#/`), „Seite neu laden“ and „Backup
+  exportieren“ ([`backup-export.ts`](../../src/ui/backup-export.ts), which flushes and exports
+  like the settings page), and shows the message under „Technische Angaben“. `componentDidCatch`
+  logs the error and component stack to the console.
+- If `bootstrapAppState()` rejects, `main.tsx` renders `ErrorScreen` with `canExport={false}`: no
+  stores exist yet, so only reloading is offered.
+
+Boundaries do not catch errors in event handlers or timers; those reach the console and leave the
+page as it is.
 
 ## Learning flow
 
@@ -211,14 +240,16 @@ flowchart TD
 - **Guides** ([`GuidePanel.tsx`](../../src/ui/learn/GuidePanel.tsx)) point at elements marked with
   `data-guide` attributes (`guideTargetKey`). The current step is computed from the program
   (`currentGuideStep`); while testing, `runHint` replaces it with "watch", "resume", "debug",
-  "step" or "test all" ([ADR-041](../decisions/ADR-041-step-by-step-guides.md),
-  [ADR-043](../decisions/ADR-043-help-while-testing-and-level-restart.md)).
+  "step" or "test all" ([ADR-041](../decisions/ADR-041-step-by-step-guides.md)). Action steps
+  address one position of a rule's action sequence (`action-<state>-<rule>-<index>`).
 - **Demo** (`watchDemo` → [`guide-demo.ts`](../../src/state/guide-demo.ts)) creates a separate
   level session with a throwaway progress store and drives it with the real editor commands
   (`followGuideStep`). While it plays, the level page shows the demo's session; the learner's own
-  session is untouched ([ADR-045](../decisions/ADR-045-tester-feedback-sensors-demo-table-touch.md)).
+  session is untouched ([ADR-086](../decisions/ADR-086-demo.md)).
 - **Completion.** [`LevelCompleteDialog.tsx`](../../src/ui/learn/LevelCompleteDialog.tsx) opens only
-  when a built-in level becomes completed during the visit, and links to `nextMainLevel`.
+  when a built-in level becomes completed during the visit, and links to `nextMainLevel`. On open it
+  focuses „Weiter mit …“ (or the level list) explicitly, because React ignores `autoFocus` on links
+  and `showModal()` would otherwise focus the first control.
   [`TryAlone.tsx`](../../src/ui/learn/TryAlone.tsx) suggests solving again alone when
   `neededMuchHelp()` says the learner used strong help at least twice.
 
