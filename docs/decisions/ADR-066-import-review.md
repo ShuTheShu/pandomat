@@ -25,3 +25,4 @@ An import always goes into the active profile (ADR-042).
 
 ## History
 - Split from ADR-032 on 2026-11-26.
+- 2026-11-26: status `levelProgram` added. The program of a level is its newest project; a project for a level that already has a program (from another profile or device) is no longer "new" but offers „Vorhandenes behalten“ (default) or „Vorhandenes ersetzen“, which removes the current program first. The same program under another id counts as identical (`src/state/import-plan.test.ts`).

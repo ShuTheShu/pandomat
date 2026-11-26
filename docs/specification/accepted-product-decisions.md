@@ -97,7 +97,7 @@ The limits apply equally to the editor, import and the engine API; exceeding the
 | Decoration elements per world | ≤ 400 |
 | Normal states per automaton | 1–50 |
 | Transitions per state | ≤ 32 |
-| Actions per transition | 0–1 executable (PD-011); file format up to 20 |
+| Actions per transition | 0–20, run as one step; a program level may allow fewer (`maxActionsPerRule`, PD-011) |
 | State name | 1–40 characters; duplicate names are a warning |
 | Test worlds per level | 1–10 (acceptor levels: none) |
 | Example words per acceptor level | 1–63, each word 0–40 characters (PD-012) |
@@ -118,7 +118,7 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 
 *Implemented in ADR-035, ADR-054 and ADR-074.*
 
-- v1 ships an ordered learning path of at least six levels. The shipped levels come from `src/content/levels/builtin-levels.json` (since M6.5: 32 levels in 7 chapters with optional puzzle branches, ADR-035; since 2026-11-26: 49 levels in 9 chapters with three guide levels, PD-012, PD-013; order and chapters in `src/content/learn-path.json`); they pass the real core engine with their reference automata from `fixtures/levels/seed-reference-automata.json` (CI test `tests/golden/reference-levels.test.ts`).
+- v1 ships an ordered learning path of at least six levels. The shipped levels come from `src/content/levels/builtin-levels.json` (since M6.5: 32 levels in 7 chapters with optional puzzle branches, ADR-035; since 2026-11-26: 49 levels in 9 chapters; since the one-action chapter (PD-032): 53 levels in 10 chapters with three guide levels, PD-012, PD-013; order and chapters in `src/content/learn-path.json`); they pass the real core engine with their reference automata from `fixtures/levels/seed-reference-automata.json` (CI test `tests/golden/reference-levels.test.ts`).
 - Across the learning path, each proven by the reference automata:
   - at least **two** levels need a reference automaton with **≥ 2 normal states**,
   - each of the five actions and each of the six sensors occurs in at least one Mealy reference automaton; acceptor levels do not count for this,
@@ -149,18 +149,18 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 - **Android:** `minSdk` follows the requirement of the chosen Capacitor version and is not lowered. Emulator tests at least on the newest stable API level and, if available as a system image, on `minSdk`; one phone profile (≈ 360 × 800 dp) and one tablet profile (≈ 800 × 1280 dp).
 - **E2E viewports:** 360 × 800 (phone), 768 × 1024 (tablet portrait), 1024 × 768 (tablet landscape), 1440 × 900 (desktop).
 
-## PD-011 – At most one action per rule
+## PD-011 – Action sequences in a rule; one action per rule as a level rule
 
-*Decided on 2026-11-26 by the project owner ("only exactly one action on each edge"); implemented in ADR-037.*
+*Decided on 2026-11-26 by the project owner: "Wir lassen doch mehrere Aktionen pro Regel zu (wie in Kara). Allerdings sollte es vor den DEA's ein paar Aufgaben geben, bei denen das nicht mehr erlaubt ist." (We do allow several actions per rule after all, as in Kara. But before the DFAs there should be a few tasks where this is no longer allowed.) Implemented in ADR-091. This replaces the earlier rule of the same day "at most one action per rule" (ADR-037).*
 
-- A transition has **at most one action**; "no action" is allowed. Several actions in a row are programmed as a chain of states.
-- The file format stays the same (`actions` as a list, up to 20 entries, schema version unchanged), so older files can still be imported. More than one action is the validation error `MULTIPLE_ACTIONS`; the program does not start.
-- For such rules the editor offers „In Einzelschritte aufteilen“ (Split into single steps) (helper states without sensors, can be undone). There is no silent restructuring on import.
-- PD-005 applies unchanged: one step is one executed transition, also without an action.
+- A transition holds a **sequence of 0–20 actions**. They run in order and atomically as **one** step (PD-005, ADR-007): if one fails, the whole transition is discarded.
+- A program level may allow fewer actions per rule with the optional field `maxActionsPerRule` (usually 1). More actions are then the validation error `MULTIPLE_ACTIONS`; the program does not start in that level. The editor offers „In Einzelschritte aufteilen“ (Split into single steps): helper states without sensors, can be undone. There is no silent restructuring on import.
+- Sandbox, custom levels without the field and all other built-in levels allow sequences.
+- Purpose: learners first write compact programs; before the acceptors they see that automata with one action per transition are as powerful as automata with action sequences (PD-032).
 
 ## PD-012 – Acceptors, words and languages
 
-*Decided on 2026-11-26 by the project owner (concept `docs/concepts/akzeptoren-und-sprachen.md` with his additions: "That all looks good. Please implement it accordingly."); implemented in ADR-040, ADR-083 and ADR-073.*
+*Decided on 2026-11-26 by the project owner (concept `docs/concepts/acceptors-and-languages.md` with the owner's additions: "That all looks good. Please implement it accordingly."); implemented in ADR-040, ADR-083 and ADR-073.*
 
 - Besides the Mealy automaton there is the **acceptor** (DFA, `kind: "acceptor"`). It reads a **word** in a generated **bed** (a row with an end-of-word cell and a rock) and says **yes** or **no** at the end. It is a restricted automaton of the same engine: each state reads exactly the sensor „Blüte?“ (Blossom?), each rule has exactly the action `move`, `STOP` is not allowed.
 - An acceptor level (`mode: "acceptor"`) describes a **language** by up to 63 **example words** with the expected verdict; it has no test worlds. Success = every word judged correctly. "All example words judged correctly" does not prove the language.
@@ -329,6 +329,22 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 *Decided on 2026-11-26 by the project owner as part of PD-018; split from PD-018 on 2026-11-26; implemented in ADR-089.*
 
 - When all required tasks of an introduction are solved, it turns golden. Optional puzzle tasks appear but do not count.
+
+## PD-032 – One-action chapter before the acceptors
+
+*Decided on 2026-11-26 by the project owner (see PD-011); implemented in ADR-091.*
+
+- Chapter 8 „Eine Aktion pro Regel“ (One action per rule) comes directly before „Wörter und Sprachen“ (Words and languages). Its levels repeat known tasks („Kehrtwende“, „Blütenreihe“, „Hin und her“, optionally „Um den Felsen herum“) with `maxActionsPerRule: 1`.
+- Its introduction shows „In Einzelschritte aufteilen“ on an example and names the result: automata with action sequences and automata with one action per rule are **equally powerful** (glossary „Gleich mächtig“); the chains only need more steps and states.
+- The rest of the learning path teaches action sequences in one rule (tutorial L47); states are introduced where a task needs memory (L49).
+- Difficulty follows the scale of ADR-074 for the solutions with action sequences; guided levels count one level lower.
+
+## PD-033 – „Auf Blüte“ and „Blüte?“ never in the same state
+
+*Decided on 2026-11-26 by the project owner ("Wir brauchen nie „Blüte?“ und „Auf Blüte“ gleichzeitig." – We never need both at once); implemented in ADR-092.*
+
+- A state selects at most one of the sensors „Auf Blüte“ (`onBlossom`) and „Blüte?“ (`blossomKind`); both ask for the blossom under the panda. A state therefore selects at most five of the six sensors (PD-007, schema).
+- Both together are the structure error `EXCLUSIVE_SENSORS`; a sensor selected twice is `DUPLICATE_SENSOR`. The editor locks the other sensor and says why.
 
 ## Non-goals for version 1
 

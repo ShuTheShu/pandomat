@@ -10,6 +10,7 @@ The debugger must step back exactly to step 0 (game-semantics §7); runs can las
 - For **every** step a small entry is stored: step index, state before/after, transition ID, sensor values read, actions executed.
 - Full immutable snapshots (world, state, step, status) are kept as checkpoints at step 0 and then every 100 steps, plus an LRU cache of the 256 most recently visited snapshots.
 - Step back / jump: load the nearest checkpoint ≤ target and recompute deterministically to the target with the unchanged automaton snapshot.
+- The snapshot that ended a run (halted, error, step limit, acceptor verdict) is kept as `Run.end`. Jumping back to the last step restores it instead of a "paused" snapshot, so no step follows the end; a new step from an earlier position replaces the recorded future and its end.
 - History, checkpoints and cache live in `simulation/` and are framework-free.
 
 ## Alternatives
@@ -24,3 +25,4 @@ Property test: for random programs and worlds, the reconstructed snapshot of eve
 
 ## History
 - Translated to English on 2026-11-26.
+- 2026-11-26: end snapshot added after the review found that the history slider allowed a step from STOP and a step beyond `maxSteps` (`src/simulation/run.test.ts`).

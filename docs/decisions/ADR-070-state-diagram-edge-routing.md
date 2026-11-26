@@ -5,7 +5,7 @@
 
 ## Context
 - After M5 the owner reported that edge labels in the graph overlapped.
-- On 2026-11-26 he sent two screenshots in which the edge „Zustand 1 → Stopp“ (State 1 → Stop) ran right through the state „Drehen“ (Turn). Edges ran as gentle curves between node centers and did not avoid other states.
+- On 2026-11-26 the project owner sent two screenshots in which the edge „Zustand 1 → Stopp“ (State 1 → Stop) ran right through the state „Drehen“ (Turn). Edges ran as gentle curves between node centers and did not avoid other states.
 
 ## Decision
 - **Floating edges:** edges run from node border to node border instead of from fixed handles; the handles remain for dragging new rules.

@@ -40,7 +40,7 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 034 | [Test the selected world first, as an animated run](ADR-034-learn-flow-graph-and-panda-after-owner-feedback.md) | Accepted |
 | 035 | [The learning path is data, with optional branches](ADR-035-learning-path-content-and-engagement.md) | Accepted |
 | 036 | [CI workflow for the web version](ADR-036-release-qa-ci-hosting-and-versioning.md) | Accepted |
-| 037 | [At most one action per rule](ADR-037-one-action-per-rule-and-unambiguous-tasks.md) | Accepted |
+| 037 | [At most one action per rule](ADR-037-one-action-per-rule-and-unambiguous-tasks.md) | Superseded by ADR-091 |
 | 038 | [Scrolling the page takes precedence over zooming world and diagram](ADR-038-scroll-zoom-debugger-dock-path-and-help.md) | Accepted |
 | 039 | [Automatic layout of the state diagram](ADR-039-automatic-graph-layout.md) | Accepted |
 | 040 | [The acceptor is a restricted automaton of the same engine](ADR-040-acceptors-help-stages-and-blossom-kinds.md) | Accepted |
@@ -94,6 +94,11 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 088 | [The learning book lists all introductions](ADR-088-learning-book.md) | Accepted |
 | 089 | [Tasks of an introduction and golden introductions](ADR-089-lesson-missions-and-golden.md) | Accepted |
 | 090 | [Mini-worlds in introductions](ADR-090-mini-worlds-in-introductions.md) | Accepted |
+| 091 | [Action sequences in a rule; one action per rule as a level rule](ADR-091-action-sequences-and-one-action-level-rule.md) | Accepted |
+| 092 | [„Auf Blüte“ and „Blüte?“ exclude each other](ADR-092-exclusive-blossom-sensors.md) | Accepted |
+| 093 | [Error boundary and start-up failure screen](ADR-093-error-boundary-and-start-failure-screen.md) | Accepted |
+| 094 | [Relative base path for the web build](ADR-094-relative-base-path.md) | Accepted |
+| 095 | [Identifiers never name members of `Object.prototype`](ADR-095-ids-never-name-object-prototype-members.md) | Accepted |
 
 ## How to write an ADR
 

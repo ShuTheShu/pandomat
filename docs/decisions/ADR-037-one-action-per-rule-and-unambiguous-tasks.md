@@ -1,6 +1,8 @@
 # ADR-037: At most one action per rule
 
-**Status:** Accepted (2026-11-26; requirement of the project owner on 2026-11-26, implementation details by the coding agent; extends ADR-003, ADR-007 and ADR-035, introduces PD-011)  
+**Status:** Superseded by [ADR-091](ADR-091-action-sequences-and-one-action-level-rule.md) (2026-11-26). Originally accepted 2026-11-26 (requirement of the project owner, implementation details by the coding agent; extended ADR-003, ADR-007 and ADR-035, introduced PD-011).
+
+> The project owner reversed the general rule the same day: rules hold action sequences again; one action per rule is now a rule a level can set (`maxActionsPerRule`). The split command and the diagnostic `MULTIPLE_ACTIONS` described below remain in use for such levels.  
 **Applies to:** Panda Garden v1
 
 ## Context
@@ -51,3 +53,4 @@ Feedback of the project owner on the release candidate `1.0.0-rc.1`: „Es wäre
 ## History
 - Recorded 2026-11-26 as "One action per rule and unambiguous tasks".
 - Split on 2026-11-26: review of all levels for unambiguous tasks → ADR-069; revision rule for built-in levels → ADR-055.
+- Superseded by ADR-091 on 2026-11-26.

@@ -11,16 +11,16 @@ M6.5 brief: about **25 levels or more**, including more levels from difficulty 3
   - Chapters: „Den Panda kennenlernen“ (Meet the panda), „Erste Programme“ (First programs), „Blüten sammeln und pflanzen“ (Collect and plant blossoms), „Bonsai im Kübel“ (Bonsai in a pot), „Wege finden“ (Find paths), „Zählen und merken“ (Count and remember), „Labyrinthe“ (Mazes).
   - New techniques: action sequences, detours in one rule, blossom as a marker, counting and parity with states, right-hand rule, bed in serpentines.
   - Only v1 mechanics, no new objects or sensors.
-- **Difficulty is a guideline, not computed:** 0 direct control · 1 one state, at most one sensor · 2 one state with several sensors or long action sequences · 3 two states · 4 three states, counting or wall following · 5 large combinations (mazes with dead ends, four states). Adjusted accordingly: L03 from 3 to 2 and L06 from 2 to 1 – metadata only, the revisions stay.
+- **Difficulty is a guideline, not computed:** 0 direct control · 1 one state, at most one sensor · 2 one state with several sensors or long action sequences · 3 two states · 4 three states, counting or wall following · 5 large combinations (mazes with dead ends, four states). Adjusted accordingly: L03 from 3 to 2 and L06 from 2 to 1 – metadata only, the revisions stay. The scale is applied to the reference solution with action sequences (ADR-091); guided levels („Anleitung“) count one level lower, because every click is shown.
 - **Every built-in level** has one line from the panda (`metadata.story`, at most 300 characters, never a success rule) and at least two graded hints: a nudge, a concrete hint, almost the solution.
-- Later content: acceptor chapters 8 and 9 (ADR-083) and guide levels L47–L49 (ADR-041); since then 49 levels in 9 chapters (PD-008).
+- Later content: acceptor chapters (ADR-083), guide levels L47–L49 (ADR-041) and the one-action chapter L50–L53 (PD-032, ADR-091); now 53 levels in 10 chapters (PD-008).
 
 ## Alternatives
 No alternatives were recorded.
 
 ## Consequences
 - Level editor: field „Satz des Pandas“ (Panda's sentence).
-- Since ADR-037 the texts and hints of L15, L16, L17, L20, L21, L22, L07, L23, L24, L27, L29 and L31, the glossary (action sequence, rule) and the introduction of chapter 7 were rewritten for one action per rule.
+- Since ADR-091 the texts, hints and guides teach action sequences again. Re-rating on 2026-11-26 with the scale: L05 2 → 1, L16 1 → 2, L17 2 → 1, L24 3 → 4, L42 3 → 2; L50 3, L51 3, L52 4, L53 4 (chains count by their states).
 
 ## Evidence
 - `tests/golden/reference-levels.test.ts`: all 32 references with the real engine.
@@ -30,3 +30,4 @@ No alternatives were recorded.
 
 ## History
 - Split from ADR-035 on 2026-11-26.
+- 2026-11-26: re-rated after ADR-091.

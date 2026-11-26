@@ -13,7 +13,7 @@ ADR-012 and ADR-021 version every format with an integer `schemaVersion` and req
 - A later incompatible change gets a real migration (ADR-021, ADR-032).
 
 ## Alternatives
-- **New schema version 2 (with identity migration):** unnecessary effort before the first publication. The acceptor concept (`docs/concepts/akzeptoren-und-sprachen.md`) had recommended version 2 because it assumed an implementation after 1.0.
+- **New schema version 2 (with identity migration):** unnecessary effort before the first publication. The acceptor concept (`docs/concepts/acceptors-and-languages.md`) had recommended version 2 because it assumed an implementation after 1.0.
 
 ## Consequences
 Applied to: `mode`, `metadata.story`, `difficulty` from 0 (ADR-072); acceptor fields and `blossoms[].kind` (ADR-083, ADR-082); `guide` (ADR-041); limits in `src/core/limits.ts` (`storyMaxLength`, `difficultyMin`/`difficultyMax`). `fixtures/schemas/level-v1.schema.json` was extended accordingly.

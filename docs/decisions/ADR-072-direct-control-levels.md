@@ -14,7 +14,7 @@ M6.5 brief: some levels with **difficulty 0** – no automaton, only direct cont
   - The level is completed when all required worlds have passed this way.
 - Direct-control levels have no program, table, graph or debugger and no „Alle Welten testen“ (Test all worlds).
 - **Reference solutions:** for built-in direct-control levels the reference is an automaton without sensors whose rules carry out the action sequence, so the same engine CI checks all levels. Custom direct-control levels adopt the steered sequence as their reference (`actionSequenceAutomaton`).
-- Since ADR-037 (one action per rule) `actionSequenceAutomaton` creates one state per action; steps therefore equal actions, and a direct-control level's action limit is also its step limit. Sequences of more than 50 actions (state limit, PD-007) do not confirm the solvability of a custom level.
+- Since ADR-091 `actionSequenceAutomaton` packs up to 20 steered actions into the rule of one state (one state per 20 actions). Sequences of more than 1000 actions (50 states × 20, PD-007) do not confirm the solvability of a custom level.
 
 ## Alternatives
 - **Direct-control levels as program levels with a hidden editor:** the child would still have needed an automaton; „Fertig“ as the halt is more honest and simpler.
@@ -31,4 +31,5 @@ M6.5 brief: some levels with **difficulty 0** – no automaton, only direct cont
 - E2E `e2e/levels.spec.ts`: a direct-control level end to end, action limit.
 
 ## History
+- 2026-11-26: back to 20 actions per state with ADR-091 (between ADR-037 and ADR-091 it was one state per action).
 - Split from ADR-035 on 2026-11-26. Before ADR-037 a built-in reference had a single rule carrying the whole action sequence, and the reference of a custom direct-control level had one state per 20 actions.
