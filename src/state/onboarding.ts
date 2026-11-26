@@ -1,23 +1,10 @@
-// Guided introduction in the first program level (PD-009, ADR-035): first rule -> run and single
-// step. Direct control is learnt before, in the direct-control levels of chapter 1. Skippable and
-// restartable; "seen" is stored locally.
+// Introduction in the first program level (PD-009, ADR-043): while it is active, the help "Was muss
+// ich jetzt tun?" of that level opens by itself and explains how it works. It ends when the learner
+// closes the help or completes the level. Restartable; "seen" is stored per profile.
 import { createStore } from 'zustand/vanilla'
-import type { Automaton } from '../core/types'
 import { readFlag, writeFlag } from '../platform/preferences'
 
 export const ONBOARDING_FLAG = 'onboarding-seen'
-export const ONBOARDING_STEPS = ['rule', 'run'] as const
-export type OnboardingStep = (typeof ONBOARDING_STEPS)[number]
-
-export interface OnboardingProgressInput {
-  readonly automaton: Automaton
-  readonly stepsExecuted: number
-}
-
-/** Which steps are done, derived from what the learner actually did. */
-export function completedSteps(input: OnboardingProgressInput): Record<OnboardingStep, boolean> {
-  return { rule: input.automaton.transitions.length > 0, run: input.stepsExecuted > 0 }
-}
 
 export interface OnboardingStore {
   readonly active: boolean

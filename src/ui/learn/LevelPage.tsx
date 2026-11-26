@@ -1,6 +1,7 @@
 // Learn mode for one level (PD-002, PD-004, ADR-010/030/035): task and test worlds, program (table
 // and graph), debugger on the selected test world. Direct-control levels (difficulty 0) have no
 // program: the learner steers the panda below the world. Level worlds are read-only here.
+import { useState } from 'react'
 import { levelMode } from '../../core/types'
 import { t, type MessageKey } from '../../i18n'
 import {
@@ -27,7 +28,7 @@ import { SimulationWorldPane } from '../simulation/SimulationWorldPane'
 import { useMediaQuery } from '../useMediaQuery'
 import { useScrollTopOnViewChange } from '../useScrollTopOnViewChange'
 import { GuidePanel } from './GuidePanel'
-import { OnboardingGuide } from './OnboardingGuide'
+import { LevelReset } from './LevelReset'
 import { LevelStage } from './LevelStage'
 import { LevelSummary } from './LevelSummary'
 import { PandaSays, TaskCard } from './TaskCard'
@@ -87,6 +88,8 @@ export function LevelPage({ levelId, view }: { readonly levelId: string; readonl
   const onboardingActive = useOnboarding((s) => s.active)
   const progress = useProgress((s) => s)
   const wide = useMediaQuery('(min-width: 1024px)')
+  // "Level neu beginnen" replaces the session: a new key mounts the workspace with the new one.
+  const [resets, setResets] = useState(0)
   if (entry === undefined) {
     return (
       <main className="levels-page" id="main">
@@ -99,6 +102,10 @@ export function LevelPage({ levelId, view }: { readonly levelId: string; readonl
   }
   return (
     <LevelWorkspace
+      key={resets}
+      onReset={() => {
+        setResets((n) => n + 1)
+      }}
       levelId={levelId}
       view={view}
       wide={wide}
@@ -118,6 +125,8 @@ interface WorkspaceProps {
   readonly showOnboarding: boolean
   readonly status: string
   readonly newVersion: boolean
+  /** After "Level neu beginnen": shows the level with its new, empty session. */
+  readonly onReset: () => void
 }
 
 function LevelWorkspace({
@@ -128,6 +137,7 @@ function LevelWorkspace({
   showOnboarding,
   status,
   newVersion,
+  onReset,
 }: WorkspaceProps) {
   const { program, simulation, session } = levelSession(levelId)
   const level = useLevelLibrary((s) => findLevel(s, levelId)?.level)
@@ -177,11 +187,11 @@ function LevelWorkspace({
             {t('level.edit')}
           </a>
         )}
+        <LevelReset levelId={levelId} title={level.metadata.title} onReset={onReset} />
       </div>
     </header>
   )
   const tutorial = level.guide?.mode === 'tutorial'
-  const guide = showOnboarding ? <OnboardingGuide program={program} simulation={simulation} /> : null
   // Step-by-step guide (PD-013): on wide screens above the program, on phones above every view.
   const stepGuide =
     level.guide === undefined ? null : (
@@ -194,6 +204,7 @@ function LevelWorkspace({
         simulation={simulation}
         view={view}
         wide={wide}
+        introduce={showOnboarding}
       />
     )
   // Wide: task above the world. Narrow: the panda's line, then the world, then the task, so the
@@ -213,7 +224,6 @@ function LevelWorkspace({
         }}
       />
       {!wide && <TaskCard level={level} session={session} withStory={false} />}
-      {wide && guide}
       <LevelSummary
         level={level}
         builtIn={builtIn}
@@ -292,7 +302,6 @@ function LevelWorkspace({
           </section>
         </div>
       )}
-      {guide}
     </main>
   )
 }

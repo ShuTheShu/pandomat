@@ -12,7 +12,7 @@ import {
   selectedTestCase,
 } from './level-session'
 import { formatRoute, parseHash } from './navigation'
-import { completedSteps, createOnboardingStore, ONBOARDING_FLAG } from './onboarding'
+import { createOnboardingStore, ONBOARDING_FLAG } from './onboarding'
 import { createProgressStore, newVersionAvailable, statusOf } from './progress'
 
 /** Reference solution of L01 (walk until a rock is ahead). */
@@ -219,16 +219,6 @@ describe('onboarding (PD-009)', () => {
   afterEach(() => {
     localStorage.clear()
     vi.restoreAllMocks()
-  })
-
-  it('derives step completion from actual actions', () => {
-    const empty: Automaton = {
-      startStateId: 's1',
-      states: [{ id: 's1', name: 'a', selectedSensors: [] }],
-      transitions: [],
-    }
-    expect(completedSteps({ automaton: empty, stepsExecuted: 0 })).toEqual({ rule: false, run: false })
-    expect(completedSteps({ automaton: walker, stepsExecuted: 2 })).toEqual({ rule: true, run: true })
   })
 
   it('is active until finished; "seen" is stored locally and it can be restarted', () => {

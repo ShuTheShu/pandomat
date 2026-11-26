@@ -305,6 +305,11 @@
   margin: 0 0 var(--space-2);
 }
 
+/* Inline confirmation in a row of buttons ("Level neu beginnen"): on a line of its own. */
+.level-actions > .confirm-box {
+  flex-basis: 100%;
+}
+
 .profile-list {
   display: flex;
   flex-direction: column;

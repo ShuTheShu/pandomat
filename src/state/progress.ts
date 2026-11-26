@@ -50,6 +50,8 @@ export interface ProgressActions {
   merge(entry: ProgressEntry): boolean
   /** "Lernpfad zurücksetzen" (PD-014): forgets every entry of this profile. */
   reset(): void
+  /** "Level neu beginnen" (ADR-043): forgets the entries of one level, every revision. */
+  forget(levelId: string): void
 }
 
 export type ProgressStore = ProgressState & ProgressActions
@@ -81,6 +83,10 @@ export function createProgressStore(
     },
     reset: () => {
       set({ entries: {} })
+    },
+    forget: (levelId) => {
+      const kept = Object.entries(get().entries).filter(([, e]) => e.levelId !== levelId)
+      if (kept.length !== Object.keys(get().entries).length) set({ entries: Object.fromEntries(kept) })
     },
     markCompleted: (levelId, revision) => {
       if (statusOf(get(), levelId, revision) === 'completed') return

@@ -54,12 +54,62 @@ export interface LevelGuide {
   readonly steps: readonly GuideStep[]
 }
 
+/** Where the run under the world stands: no run, before the first step, animated, halted, ended. */
+export type GuideRunPhase = 'none' | 'ready' | 'running' | 'paused' | 'ended'
+
 /** What the guide may know about runs of the current program. */
 export interface GuideRunInfo {
   /** At least one step was executed with the current program. */
   readonly ran: boolean
   /** The selected test world passed with the current program. */
   readonly passed: boolean
+  /** Run of the current program on the selected world; a run of an older program counts as `none`. */
+  readonly phase?: GuideRunPhase
+  /** The selected test world did not pass with the current program. */
+  readonly failed?: boolean
+  /** The level counts as completed. */
+  readonly levelDone?: boolean
+}
+
+/**
+ * Help while testing (ADR-043). Steps of a level only say "test"; what to click then depends on
+ * the run: watch a running test, resume a paused one, debug a failed one step by step, finally test
+ * all worlds.
+ */
+export type RunHint = 'watch' | 'resume' | 'debug' | 'step' | 'testAll'
+
+/** The element a run hint points at (`watch` at the world, the others at their button). */
+export const RUN_HINT_TARGETS = {
+  watch: 'world',
+  resume: 'resume',
+  debug: 'debug',
+  step: 'step',
+  testAll: 'testAll',
+} as const satisfies Record<RunHint, string>
+
+function isRunStep(step: GuideStep): boolean {
+  return (
+    step.target.kind === 'testWorld' ||
+    step.target.kind === 'step' ||
+    step.done.type === 'ran' ||
+    step.done.type === 'passed'
+  )
+}
+
+/**
+ * The run hint replacing the current step, if any. Building steps stay as they are: a test started
+ * too early does not hide what is still missing in the program.
+ */
+export function runHint(guide: LevelGuide, index: number, run: GuideRunInfo): RunHint | undefined {
+  const step = guide.steps[index]
+  if (step !== undefined && !isRunStep(step)) return undefined
+  const phase = run.phase ?? 'none'
+  if (phase === 'running') return 'watch'
+  // The banner of a failed run offers "… debuggen"; that resets the run, then step through it.
+  if (run.failed === true) return phase === 'ended' ? 'debug' : 'step'
+  if (phase === 'paused') return 'resume'
+  if (step === undefined && run.levelDone !== true) return 'testAll'
+  return undefined
 }
 
 function ruleOf(a: Automaton, state: number, rule: number): Transition | undefined {

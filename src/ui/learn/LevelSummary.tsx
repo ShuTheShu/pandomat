@@ -80,6 +80,7 @@ export function LevelSummary({ level, builtIn, session, program, simulation }: P
           <button
             type="button"
             className="button"
+            data-guide="testAll"
             disabled={!unlocked}
             aria-describedby={unlocked ? undefined : 'test-all-locked'}
             onClick={() => {

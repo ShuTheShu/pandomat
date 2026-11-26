@@ -686,15 +686,6 @@
       "white": "weiße"
     }
   },
-  "onboarding": {
-    "heading": "Einführung in zwei Schritten",
-    "rule": "Lege in der Tabelle für „Zustand 1“ eine Regel an. Die Begriffe erklärt „Neu in diesem Level“.",
-    "run": "Teste dein Programm mit „… testen“ unter der Welt oder im Debugger mit „Einzelschritt“.",
-    "done": "✓ erledigt:",
-    "open": "○ offen:",
-    "skip": "Einführung überspringen",
-    "finish": "Einführung abschließen"
-  },
   "create": {
     "heading": "Level erstellen",
     "intro": "Hier kann jede und jeder eigene Aufgaben bauen: Welten gestalten, Ziele festlegen, Testwelten anlegen und alles sofort ausprobieren.",
@@ -794,7 +785,7 @@
     "clearQuarantine": "Beiseitegelegte Einträge löschen",
     "confirmClearQuarantine": "Beiseitegelegte Einträge endgültig löschen?",
     "helpHeading": "Hilfe",
-    "helpText": "Panda Garden bringt dir bei, den Panda mit einem Automaten zu programmieren. Im Lernpfad steuerst du ihn zuerst selbst, dann schreibst du Programme aus Zuständen und Regeln. Die Einführung zeigt dir im ersten Programm-Level die ersten Schritte.",
+    "helpText": "Panda Garden bringt dir bei, den Panda mit einem Automaten zu programmieren. Im Lernpfad steuerst du ihn zuerst selbst, dann schreibst du Programme aus Zuständen und Regeln. Die Einführung öffnet im ersten Programm-Level die Hilfe „Was muss ich jetzt tun?“ und zeigt dir dort Schritt für Schritt, wo du klicken musst.",
     "version": "Version {version}",
     "displayHeading": "Darstellung",
     "reduceMotion": "Bewegung reduzieren",
@@ -998,15 +989,27 @@
     "whatNow": "Was muss ich jetzt tun?",
     "close": "Hilfe schließen",
     "tutorialHeading": "Anleitung: Schritt für Schritt",
-    "tutorialDone": "Geschafft! Du hast das Programm Schritt für Schritt gebaut. Teste jetzt alle Welten. Im nächsten Level baust du ein ähnliches Programm allein.",
-    "allDone": "Alles erledigt. Teste jetzt alle Welten.",
+    "tutorialDone": "Geschafft! Du hast das Programm Schritt für Schritt gebaut. Im nächsten Level baust du ein ähnliches Programm allein.",
+    "allDone": "Geschafft! Du hast alles erledigt, und das Level ist gelöst.",
     "progress": "Schritt {n} von {total}",
     "goTo": {
       "table": "Zur Tabelle",
       "debugger": "Zum Debugger",
       "task": "Zur Aufgabe"
     },
-    "next": "Weiter"
+    "next": "Weiter",
+    "requestHint": "Weißt du nicht weiter? Dann zeige ich dir den nächsten Schritt.",
+    "intro": "So hilft dir „Was muss ich jetzt tun?“: Hier steht immer der nächste Schritt. Der gelbe Rahmen mit „Hier!“ zeigt dir, wo du klicken musst. Hast du den Schritt erledigt, kommt von selbst der nächste – bis zum Testen.",
+    "introClose": "Mit dem X oben rechts schließt du die Hilfe. Der Knopf „Was muss ich jetzt tun?“ holt sie jederzeit zurück, auch in den nächsten Leveln.",
+    "run": {
+      "watch": "Der Panda läuft gerade. Schau ihm zu, bis er fertig ist. Mit „Pause“ hältst du ihn an.",
+      "resume": "Der Test ist angehalten. Klicke auf „Fortsetzen“, dann läuft der Panda weiter. Mit „Einzelschritt“ im Debugger siehst du jeden Schritt einzeln.",
+      "debug": "Das hat noch nicht geklappt. Klicke unter der Meldung auf „… debuggen“. Dann siehst du dem Panda Schritt für Schritt zu und findest die Regel, die nicht passt.",
+      "debugWord": "Das hat noch nicht geklappt. Klicke unter der Meldung auf „Dieses Wort Schritt für Schritt ansehen“. Dann siehst du, in welchem Zustand der Panda welches Zeichen liest.",
+      "step": "Klicke auf „Einzelschritt“. Bei jedem Klick macht der Panda genau einen Schritt, und in der Tabelle ist die Regel markiert, die gerade gilt. Passt eine Regel nicht? Ändere sie und teste noch einmal.",
+      "testAll": "Diese Welt klappt! Klicke jetzt auf „Alle Welten testen“. Erst wenn der Panda alle Welten schafft, ist das Level gelöst.",
+      "testAllWords": "Dieses Wort klappt! Klicke jetzt auf „Alle Wörter testen“. Erst wenn alle Urteile stimmen, ist das Level gelöst."
+    }
   },
   "profiles": {
     "heading": "Profile",
@@ -1044,5 +1047,10 @@
     "confirm": "Wirklich zurücksetzen? Das lässt sich nicht rückgängig machen. Ein Backup vorher sichert den jetzigen Stand von „{name}“.",
     "yes": "Ja, Lernpfad zurücksetzen",
     "done": "Der Lernpfad ist zurückgesetzt. Viel Spaß beim neuen Start!"
+  },
+  "levelReset": {
+    "button": "Level neu beginnen",
+    "confirm": "„{title}“ wirklich neu beginnen? Dein Programm, die Testergebnisse, die aufgedeckten Tipps und die Hilfe dieses Levels werden zurückgesetzt. Das Level gilt dann wieder als nicht begonnen, auch wenn du es schon geschafft hattest.",
+    "yes": "Ja, neu beginnen"
   }
 }

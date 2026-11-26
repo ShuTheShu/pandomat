@@ -69,6 +69,8 @@ function ControlButton(props: {
   disabled?: boolean
   primary?: boolean
   className?: string
+  /** `data-guide` key (PD-013), when a guide may point at this button. */
+  guide?: string
 }) {
   return (
     <button
@@ -76,7 +78,7 @@ function ControlButton(props: {
       className={`tool-button${props.primary === true ? ' primary' : ''}${props.className === undefined ? '' : ` ${props.className}`}`}
       disabled={props.disabled}
       title={t(props.label)}
-      data-guide={props.className === 'step-button' ? 'step' : undefined}
+      data-guide={props.guide}
       onClick={props.onClick}
     >
       <Icon name={props.icon} />
@@ -171,6 +173,7 @@ export function DebuggerPanel({
               icon="play"
               label={status === 'paused' ? 'simulation.resume' : 'simulation.play'}
               primary
+              {...(status === 'paused' && !stale ? { guide: 'resume' } : {})}
               disabled={finished || stale}
               onClick={() => {
                 sim().play()
@@ -180,6 +183,7 @@ export function DebuggerPanel({
           <ControlButton
             icon="stepForward"
             className="step-button"
+            guide="step"
             label="simulation.step"
             disabled={finished || stale}
             onClick={() => {

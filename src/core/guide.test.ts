@@ -4,6 +4,8 @@ import {
   currentGuideStep,
   guideTargetKey,
   guideText,
+  RUN_HINT_TARGETS,
+  runHint,
   stepDone,
   type GuideTarget,
   type LevelGuide,
@@ -80,5 +82,39 @@ describe('guide checks', () => {
     expect(guideText('Von {state0} nach {state2}', a, (n) => `Zustand ${String(n + 1)}`)).toBe(
       'Von Laufen nach Zustand 3',
     )
+  })
+})
+
+describe('run hints while testing (ADR-043)', () => {
+  const guide: LevelGuide = {
+    mode: 'onRequest',
+    steps: [
+      { text: 'Regel', target: { kind: 'addRule', state: 0 }, done: { type: 'ruleCount', state: 0, min: 1 } },
+      { text: 'Testen', target: { kind: 'testWorld' }, done: { type: 'passed' } },
+    ],
+  }
+
+  it('leaves building steps alone, also while a test runs', () => {
+    expect(runHint(guide, 0, { ...idle, phase: 'running' })).toBeUndefined()
+  })
+
+  it('follows the run at the test step', () => {
+    expect(runHint(guide, 1, idle)).toBeUndefined()
+    expect(runHint(guide, 1, { ...idle, phase: 'ready' })).toBeUndefined()
+    expect(runHint(guide, 1, { ...idle, phase: 'running' })).toBe('watch')
+    expect(runHint(guide, 1, { ...idle, phase: 'paused' })).toBe('resume')
+    expect(runHint(guide, 1, { ...idle, phase: 'ended', failed: true })).toBe('debug')
+    // After "… debuggen" there is no run any more: now step through it.
+    expect(runHint(guide, 1, { ...idle, phase: 'none', failed: true })).toBe('step')
+    expect(runHint(guide, 1, { ...idle, phase: 'ready', failed: true })).toBe('step')
+    expect(runHint(guide, 1, { ...idle, phase: 'paused', failed: true })).toBe('step')
+    expect(runHint(guide, 1, { ...idle, phase: 'running', failed: true })).toBe('watch')
+  })
+
+  it('asks for all worlds once the steps are done, until the level is completed', () => {
+    const passed = { ran: true, passed: true, phase: 'ended' as const }
+    expect(runHint(guide, 2, passed)).toBe('testAll')
+    expect(runHint(guide, 2, { ...passed, levelDone: true })).toBeUndefined()
+    expect(RUN_HINT_TARGETS.watch).toBe('world')
   })
 })

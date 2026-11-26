@@ -257,6 +257,12 @@ export async function resetLearningPath(): Promise<void> {
   await storageController().flush()
 }
 
+/** "Level neu beginnen" (ADR-043), saved at once like "Lernpfad zurücksetzen". */
+export async function resetLevel(levelId: string): Promise<void> {
+  workspace().resetLevel(levelId)
+  await storageController().flush()
+}
+
 export function acceptorHelp(): StoreApi<AcceptorHelpStore> {
   acceptorHelpInstance ??= createAcceptorHelpStore()
   return acceptorHelpInstance

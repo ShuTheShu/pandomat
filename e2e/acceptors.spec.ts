@@ -121,7 +121,17 @@ test('a tutorial leads click by click; the next level offers "Was muss ich jetzt
   await expect(guide.getByText('Schritt 9 von 9')).toBeVisible()
   if (narrow(page)) await guide.getByRole('button', { name: 'Zur Aufgabe' }).click()
   await page.getByRole('button', { name: '„Hauptwelt“ testen' }).click()
-  await expect(guide.getByText(/Geschafft!/)).toBeVisible({ timeout: 15_000 })
+  // One world passed: the guide now asks for all worlds (ADR-043), then celebrates.
+  await expect(guide.locator('.guide-text')).toContainText('Klicke jetzt auf „Alle Welten testen“', {
+    timeout: 15_000,
+  })
+  await page.getByRole('button', { name: /Alle Welten testen/ }).click()
+  await expect(guide.getByText(/Geschafft!/)).toBeVisible()
+  // "Alle Welten testen" scrolled the page; on phones the sticky view tabs would then cover the
+  // world details, which axe counts as a too small target. Check the page from its top.
+  await page.evaluate(() => {
+    window.scrollTo(0, 0)
+  })
   await expectAccessible(page, 'tutorial')
 
   await openLevel(page, 'L15-drei-schritte')

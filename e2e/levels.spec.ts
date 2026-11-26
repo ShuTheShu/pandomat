@@ -1,4 +1,4 @@
-// Learn mode, progress, onboarding and the level editor (M5: PD-002, PD-004, PD-009, ADR-016,
+// Learn mode, progress, introduction and the level editor (M5: PD-002, PD-004, PD-009, ADR-016,
 // acceptance EDIT-01..04, PROG-01..04, REF-05; owner feedback on M5) in every browser/viewport project.
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
@@ -277,25 +277,34 @@ test('hints are a clearly visible button and are revealed one at a time', async 
   await expect(hints).toContainText('Alle Tipps sind aufgedeckt.')
 })
 
-test('the guided introduction runs in the first program level: first rule, then a run', async ({ page }) => {
+test('the introduction opens "Was muss ich jetzt tun?" in the first program level (ADR-043)', async ({
+  page,
+}) => {
   await page.goto('/#/learn')
   await page.getByRole('button', { name: 'Einführung starten' }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Blüte ablegen' })).toBeVisible()
-  const guide = page.getByRole('region', { name: 'Einführung in zwei Schritten' })
-  await expect(guide.getByText('○ offen:')).toHaveCount(2)
+  const guide = page.getByRole('region', { name: 'Was muss ich jetzt tun?' })
+  await expect(guide.getByText(/So hilft dir „Was muss ich jetzt tun\?“/)).toBeVisible()
+  await expect(guide.locator('.guide-text')).toContainText('Klicke unter Zustand 1 auf „Regel … hinzufügen“')
   await levelView(page, 'Aufgabe')
   await expect(page.locator('.concepts')).toContainText('Automat')
   // Direct control was learnt in chapter 1; program levels do not offer it any more.
   await expect(page.getByRole('group', { name: 'Panda direkt steuern' })).toHaveCount(0)
 
+  // Closing ends the introduction; the button brings the help back, also after a reload.
+  await guide.getByRole('button', { name: 'Hilfe schließen' }).click()
+  await expect(guide).toHaveCount(0)
+  await page.reload()
+  const request = page.getByRole('button', { name: 'Was muss ich jetzt tun?' })
+  await expect(request).toBeVisible()
+  await expect(
+    page.getByText('Weißt du nicht weiter? Dann zeige ich dir den nächsten Schritt.'),
+  ).toBeVisible()
+  await request.click()
+  await expect(guide.getByText(/So hilft dir/)).toHaveCount(0)
   await levelView(page, 'Tabelle')
   await page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' }).click()
-  await expect(guide.getByText('✓ erledigt:')).toHaveCount(1)
-  await levelView(page, 'Debugger')
-  await page.getByRole('button', { name: 'Einzelschritt' }).click()
-  await expect(guide.getByText('✓ erledigt:')).toHaveCount(2)
-  await guide.getByRole('button', { name: 'Einführung abschließen' }).click()
-  await expect(guide).toHaveCount(0)
+  await expect(guide.locator('.guide-text')).toContainText('Wähle bei „Aktion“ den Eintrag „Blüte ablegen“')
 })
 
 test('copying a built-in level leaves the original unchanged (EDIT-01, EDIT-02)', async ({ page }) => {

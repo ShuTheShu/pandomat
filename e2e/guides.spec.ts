@@ -1,0 +1,97 @@
+// "Was muss ich jetzt tun?" while testing and debugging, and "Level neu beginnen" (ADR-043), in
+// every browser/viewport project. The first program level "Blüte ablegen" has two test worlds.
+import { expect, test, type Page } from '@playwright/test'
+
+const L04 = 'L04-bluete-ablegen'
+const narrow = (page: Page) => (page.viewportSize()?.width ?? 0) < 1024
+const guide = (page: Page) => page.getByRole('region', { name: 'Was muss ich jetzt tun?' })
+const stage = (page: Page) => page.locator('.level-stage')
+
+/** Phones show one view at a time; wide screens show everything together. */
+async function view(page: Page, name: 'task' | 'table' | 'debugger'): Promise<void> {
+  if (narrow(page)) await page.goto(`/#/learn/${L04}/${name}`)
+}
+
+/** The rule the guide asks for: "Zustand 1" places a blossom and stops. */
+async function buildSolution(page: Page): Promise<void> {
+  await page.goto(`/#/learn/${L04}/table`)
+  await page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' }).click()
+  await page.getByLabel('Aktion von Regel 1 in „Zustand 1“').selectOption('placeBlossom')
+  await page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“').selectOption('STOP')
+}
+
+/** A second start state that walks forever: the steps of the guide are done, the test fails. */
+async function startInWalker(page: Page): Promise<void> {
+  await page.getByRole('button', { name: 'Zustand hinzufügen' }).first().click()
+  await page.getByRole('button', { name: 'Regel zu „Zustand 2“ hinzufügen' }).click()
+  await page.getByLabel('Aktion von Regel 1 in „Zustand 2“').selectOption('move')
+  await page.getByLabel('Folgezustand für Regel 1 in „Zustand 2“').selectOption({ label: 'Zustand 2' })
+  await page.getByRole('radio', { name: 'Startzustand' }).nth(1).check()
+}
+
+test('the help follows a running, paused and outdated test up to "Alle Welten testen"', async ({ page }) => {
+  await buildSolution(page)
+  await startInWalker(page)
+  await view(page, 'task')
+  await stage(page).getByLabel('Tempo').selectOption('slow')
+  await stage(page).getByRole('button', { name: '„Hauptwelt“ testen' }).click()
+  await expect(guide(page)).toContainText('Der Panda läuft gerade.')
+  await expect(page.locator('.guide-ring')).toBeVisible()
+  await stage(page).getByRole('button', { name: 'Pause' }).click()
+  await expect(guide(page)).toContainText('Der Test ist angehalten. Klicke auf „Fortsetzen“')
+  // Changing the program makes the paused run outdated: a new test starts instead of "Fortsetzen".
+  await view(page, 'table')
+  await page.getByRole('radio', { name: 'Startzustand' }).first().check()
+  await view(page, 'task')
+  await expect(stage(page).getByRole('button', { name: 'Fortsetzen' })).toHaveCount(0)
+  await expect(guide(page)).toContainText('Klicke auf den grünen Knopf „… testen“')
+  await stage(page).getByLabel('Tempo').selectOption('max')
+  await stage(page).getByRole('button', { name: '„Hauptwelt“ testen' }).click()
+  await expect(stage(page).locator('.result-banner')).toContainText('Bestanden!', { timeout: 20_000 })
+  await expect(guide(page)).toContainText('Klicke jetzt auf „Alle Welten testen“')
+  await page.getByRole('button', { name: /Alle Welten testen/ }).click()
+  await expect(page.getByText('Level geschafft!')).toBeVisible()
+  await expect(guide(page)).toContainText('Geschafft! Du hast alles erledigt')
+})
+
+test('after a failed test the help leads into the debugger, step by step', async ({ page }) => {
+  await buildSolution(page)
+  await startInWalker(page)
+  await view(page, 'task')
+  await stage(page).getByLabel('Tempo').selectOption('max')
+  await stage(page).getByRole('button', { name: '„Hauptwelt“ testen' }).click()
+  await expect(stage(page).locator('.result-banner')).toBeVisible({ timeout: 20_000 })
+  await expect(guide(page)).toContainText('Das hat noch nicht geklappt.')
+  await page.getByRole('button', { name: '„Hauptwelt“ debuggen' }).click()
+  await expect(guide(page)).toContainText('Klicke auf „Einzelschritt“.')
+  await expect(page.locator('.guide-ring')).toBeVisible()
+  await page.getByRole('button', { name: 'Einzelschritt' }).first().click()
+  await expect(guide(page)).toContainText('Klicke auf „Einzelschritt“.')
+})
+
+test('"Level neu beginnen" resets program, hints, guide and progress of this level', async ({ page }) => {
+  await buildSolution(page)
+  await view(page, 'task')
+  await page.getByRole('button', { name: /^Tipp anzeigen/ }).click()
+  await expect(page.getByText('Tipp 1:')).toBeVisible()
+  await stage(page).getByLabel('Tempo').selectOption('max')
+  await stage(page).getByRole('button', { name: '„Hauptwelt“ testen' }).click()
+  await expect(stage(page).locator('.result-banner')).toContainText('Bestanden!', { timeout: 20_000 })
+  await page.getByRole('button', { name: /Alle Welten testen/ }).click()
+  await expect(page.getByText('Level geschafft!')).toBeVisible()
+
+  await page.getByRole('button', { name: 'Level neu beginnen' }).click()
+  await expect(page.getByText(/„Blüte ablegen“ wirklich neu beginnen\?/)).toBeVisible()
+  await page.getByRole('button', { name: 'Ja, neu beginnen' }).click()
+  await expect(page.getByText('Level geschafft!')).toHaveCount(0)
+  await expect(page.getByText('Tipp 1:')).toHaveCount(0)
+  await page.goto(`/#/learn/${L04}/table`)
+  await expect(page.getByLabel('Aktion von Regel 1 in „Zustand 1“')).toHaveCount(0)
+  // The introduction ended with the completed level; the help starts again at its first step.
+  await page.getByRole('button', { name: 'Was muss ich jetzt tun?' }).click()
+  await expect(guide(page)).toContainText('Klicke unter Zustand 1 auf „Regel … hinzufügen“')
+  // Saved at once: a reload shows the level as not started.
+  await page.reload()
+  await page.goto('/#/learn')
+  await expect(page.getByText(/von 49 Leveln abgeschlossen/)).toHaveText(/^0 von 49/)
+})

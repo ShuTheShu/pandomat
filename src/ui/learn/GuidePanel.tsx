@@ -1,26 +1,36 @@
-// Step-by-step guide (PD-013, ADR-041). "Anleitung" levels show the current step all the time;
-// the first levels after them show it on "Was muss ich jetzt tun?". A ring and a "Hier!" pointer
-// lie over the element to use; they are drawn above the page and never change the controls.
+// Step-by-step guide (PD-013, ADR-041, ADR-043). "Anleitung" levels show the current step all the
+// time; the first levels after them show it on "Was muss ich jetzt tun?". A ring and a "Hier!"
+// pointer lie over the element to use; they are drawn above the page and never change the controls.
+// While testing, the guide follows the run (watch, resume, debug step by step, test all worlds). In
+// the first program level it opens by itself once and explains how it works (the introduction).
 import { useEffect, useState } from 'react'
 import {
   currentGuideStep,
   guideTargetKey,
   guideText,
+  RUN_HINT_TARGETS,
+  runHint,
+  type GuideRunPhase,
   type GuideStep,
   type LevelGuide,
+  type RunHint,
 } from '../../core/guide'
 import type { Level } from '../../core/types'
-import { t } from '../../i18n'
+import { t, type MessageKey } from '../../i18n'
 import {
   navigationStore,
+  onboarding,
   useLevelSession,
   useProgramEditor,
+  useProgress,
   useSimulation,
   type LevelSessionStoreApi,
   type ProgramEditorStoreApi,
   type SimulationStoreApi,
 } from '../../state/hooks'
 import { currentWorldResult } from '../../state/level-session'
+import { statusOf } from '../../state/progress'
+import { isTerminal } from '../../state/simulation'
 import { currentAutomaton } from '../../state/program-editor'
 import { Icon } from '../icons'
 import '../styles/guide.css'
@@ -35,6 +45,37 @@ interface Props {
   readonly view: 'task' | 'table' | 'graph' | 'debugger'
   /** Wide screens show table and task side by side. */
   readonly wide: boolean
+  /** The introduction (PD-009, ADR-043): open at once and explain how the help works. */
+  readonly introduce?: boolean
+}
+
+const RUN_HINT_TEXT = {
+  watch: 'guide.run.watch',
+  resume: 'guide.run.resume',
+  debug: 'guide.run.debug',
+  step: 'guide.run.step',
+  testAll: 'guide.run.testAll',
+} as const satisfies Record<RunHint, MessageKey>
+
+const RUN_HINT_TEXT_WORDS = {
+  ...RUN_HINT_TEXT,
+  debug: 'guide.run.debugWord',
+  testAll: 'guide.run.testAllWords',
+} as const satisfies Record<RunHint, MessageKey>
+
+/** Where a run hint's element is on phones: the single step only in the debugger. */
+function hintView(hint: RunHint, view: Props['view']): 'debugger' | 'task' | undefined {
+  switch (hint) {
+    case 'watch':
+      return undefined
+    case 'step':
+      return view === 'debugger' ? undefined : 'debugger'
+    case 'resume':
+      return view === 'debugger' || view === 'task' ? undefined : 'task'
+    case 'debug':
+    case 'testAll':
+      return view === 'task' ? undefined : 'task'
+  }
 }
 
 const GO_TO = {
@@ -115,7 +156,7 @@ function needsTable(step: GuideStep): boolean {
   return ['stateName', 'sensor', 'addRule', 'condition', 'action', 'target'].includes(step.target.kind)
 }
 
-export function GuidePanel({ level, guide, session, program, simulation, view, wide }: Props) {
+export function GuidePanel({ level, guide, session, program, simulation, view, wide, introduce }: Props) {
   const automaton = useProgramEditor(program, currentAutomaton)
   const confirmed = useLevelSession(session, (s) => s.guideConfirmed)
   const open = useLevelSession(session, (s) => s.guideOpen)
@@ -125,11 +166,30 @@ export function GuidePanel({ level, guide, session, program, simulation, view, w
     simulation,
     (s) => s.run !== undefined && !s.run.stale && s.run.history.length > 0,
   )
-  const passed = currentWorldResult(worldResults, selected, automaton, level)?.outcome === 'pass'
-  const index = currentGuideStep(guide, automaton, { ran, passed }, new Set(confirmed))
+  // A stale run belongs to an older program: for the guide there is no run then.
+  const phase = useSimulation(simulation, (s): GuideRunPhase => {
+    const run = s.run
+    if (run === undefined || run.stale) return 'none'
+    const status = run.snapshot.status
+    if (status === 'ready' || status === 'running' || status === 'paused') return status
+    return isTerminal(status) ? 'ended' : 'none'
+  })
+  const levelDone = useProgress((s) => statusOf(s, level.id, level.revision) === 'completed')
+  const outcome = currentWorldResult(worldResults, selected, automaton, level)?.outcome
+  const passed = outcome === 'pass'
+  const runInfo = { ran, passed, phase, failed: outcome !== undefined && !passed, levelDone }
+  const index = currentGuideStep(guide, automaton, runInfo, new Set(confirmed))
   const step = guide.steps[index]
+  const hint = runHint(guide, index, runInfo)
   const tutorial = guide.mode === 'tutorial'
-  const shown = tutorial || open
+  const shown = tutorial || open || introduce === true
+  // The introduction ends with the level: the help stays open in this visit, but not the next.
+  useEffect(() => {
+    if (introduce === true && levelDone) {
+      session.getState().setGuideOpen(true)
+      onboarding().getState().finish()
+    }
+  }, [introduce, levelDone, session])
   const missingName = (n: number) => t('guide.newState', { n: n + 1 })
   // Rule controls exist only in the table; the single step only in the debugger.
   const elsewhere =
@@ -154,6 +214,7 @@ export function GuidePanel({ level, guide, session, program, simulation, view, w
         <button
           type="button"
           className="button guide-button"
+          aria-describedby={`guide-request-${level.id}`}
           onClick={() => {
             session.getState().setGuideOpen(true)
           }}
@@ -161,9 +222,27 @@ export function GuidePanel({ level, guide, session, program, simulation, view, w
           <Icon name="help" />
           <span>{t('guide.whatNow')}</span>
         </button>
+        <span className="muted" id={`guide-request-${level.id}`}>
+          {t('guide.requestHint')}
+        </span>
       </div>
     )
   }
+
+  const hintTexts = level.acceptor === undefined ? RUN_HINT_TEXT : RUN_HINT_TEXT_WORDS
+  const text =
+    hint !== undefined
+      ? t(hintTexts[hint])
+      : step === undefined
+        ? undefined
+        : guideText(step.text, automaton, missingName)
+  const where = hint === undefined ? elsewhere : wide ? undefined : hintView(hint, view)
+  const targetKey =
+    hint !== undefined
+      ? RUN_HINT_TARGETS[hint]
+      : step === undefined || step.target.kind === 'none'
+        ? undefined
+        : guideTargetKey(step.target)
 
   return (
     <section className={`guide-panel${tutorial ? ' is-tutorial' : ''}`} aria-labelledby="guide-heading">
@@ -177,19 +256,26 @@ export function GuidePanel({ level, guide, session, program, simulation, view, w
             title={t('guide.close')}
             onClick={() => {
               session.getState().setGuideOpen(false)
+              if (introduce === true) onboarding().getState().finish()
             }}
           >
             <Icon name="close" />
           </button>
         )}
       </header>
-      {step === undefined ? (
+      {introduce === true && (
+        <div className="guide-intro">
+          <p>{t('guide.intro')}</p>
+          <p>{t('guide.introClose')}</p>
+        </div>
+      )}
+      {text === undefined ? (
         <p className="guide-done" role="status">
           <Icon name="check" /> {tutorial ? t('guide.tutorialDone') : t('guide.allDone')}
         </p>
       ) : (
         <>
-          {tutorial && (
+          {tutorial && step !== undefined && (
             <p className="guide-progress">
               {t('guide.progress', { n: index + 1, total: guide.steps.length })}
             </p>
@@ -200,21 +286,21 @@ export function GuidePanel({ level, guide, session, program, simulation, view, w
             ))}
           </ol>
           <p className="guide-text" role="status" aria-live="polite">
-            {guideText(step.text, automaton, missingName)}
+            {text}
           </p>
-          {elsewhere !== undefined && (
+          {where !== undefined && (
             <button
               type="button"
               className="button"
               onClick={() => {
-                goTo(elsewhere)
+                goTo(where)
               }}
             >
               <Icon name="arrowRight" />
-              <span>{t(GO_TO[elsewhere])}</span>
+              <span>{t(GO_TO[where])}</span>
             </button>
           )}
-          {step.done.type === 'confirm' && (
+          {hint === undefined && step?.done.type === 'confirm' && (
             <button
               type="button"
               className="button primary"
@@ -225,11 +311,11 @@ export function GuidePanel({ level, guide, session, program, simulation, view, w
               {t('guide.next')}
             </button>
           )}
-          {step.target.kind !== 'none' && elsewhere === undefined && (
+          {targetKey !== undefined && where === undefined && (
             <GuideHighlight
-              key={`${String(index)}-${view}`}
-              targetKey={guideTargetKey(step.target)}
-              {...(wide ? {} : { label: guideText(step.text, automaton, missingName) })}
+              key={`${String(index)}-${hint ?? ''}-${view}`}
+              targetKey={targetKey}
+              {...(wide ? {} : { label: text })}
             />
           )}
         </>

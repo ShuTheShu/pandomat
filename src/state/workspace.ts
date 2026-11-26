@@ -37,6 +37,11 @@ export interface Workspace {
   dropAllLevelSessions(): void
   /** Re-reads a project after it was replaced (restore, import) so no stale editor writes it back. */
   reloadProject(id: string): void
+  /**
+   * "Level neu beginnen" (ADR-043): one level as if it was never opened. Its program (with
+   * versions), its progress and its session (results, revealed hints, guide) are gone.
+   */
+  resetLevel(levelId: string): void
 }
 
 export interface WorkspaceDeps {
@@ -164,6 +169,12 @@ export function createWorkspace(deps: WorkspaceDeps): Workspace {
       sessions.get(levelId)?.simulation.getState().reset()
       sessions.delete(levelId)
       sessionProjects.delete(levelId)
+    },
+    resetLevel: (levelId) => {
+      for (const project of Object.values(projects.getState().projects))
+        if (project.level?.id === levelId) projects.getState().remove(project.id)
+      progress.getState().forget(levelId)
+      workspace.dropLevelSession(levelId)
     },
     reloadProject: (id) => {
       if (sandboxStore.getState().projectId === id) {
