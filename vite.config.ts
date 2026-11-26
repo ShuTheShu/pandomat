@@ -46,6 +46,9 @@ function contentSecurityPolicy(): Plugin {
 }
 
 export default defineConfig({
+  // Relative asset paths: the static build runs under any path, e.g. https://example.org/panda-garden/
+  // (deployment.md). Routes live in the hash, so the document URL never changes below the base.
+  base: './',
   plugins: [
     react(),
     contentSecurityPolicy(),
