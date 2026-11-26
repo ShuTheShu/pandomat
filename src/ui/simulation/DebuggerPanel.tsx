@@ -296,7 +296,7 @@ export function DebuggerPanel({
               <dd>
                 {last === undefined || Object.keys(last.sensorValues).length === 0
                   ? t('simulation.none')
-                  : run?.config.acceptor !== undefined && isAcceptor(run.config.automaton)
+                  : run.config.acceptor !== undefined && isAcceptor(run.config.automaton)
                     ? t('acceptor.debugger.symbol', {
                         symbol: symbolLabel(
                           WORD_SYMBOLS.find((s) => s === last.sensorValues.blossomKind) ?? 'none',
