@@ -1,84 +1,84 @@
-# Coding Guidelines – Panda Garden v1
+# Coding guidelines – Panda Garden v1
 
-**Verbindlich** für allen Code, alle Tests und alle Commits. Ergänzt `AGENTS.md` (Arbeitsweise) und die ADRs (Architektur). Bei Widerspruch gelten Produktentscheidungen und ADRs; dieses Dokument wird dann angepasst. Regeln, die ein Werkzeug prüfen kann, werden durch ESLint, TypeScript oder Tests erzwungen – nicht nur hier beschrieben.
+**Binding** for all code, all tests, and all commits. Complements `AGENTS.md` (way of working) and the ADRs (architecture). In case of conflict, product decisions and ADRs apply; this document is then adjusted. Rules that a tool can check are enforced by ESLint, TypeScript, or tests – not only described here.
 
-## 1. Sprache und Benennung
+## 1. Language and naming
 
-- **Code, Bezeichner, Code-Kommentare, Testnamen und Commit-Nachrichten: Englisch.** Dokumentation in `docs/` und alle sichtbaren Texte: Deutsch (über i18n, ADR-023).
-- Fachbegriffe folgen dem [Glossar](glossary.md); keine Synonyme im Code (`blossom`, nie `flower`; `bonsai`, nie `pot`; `testCase`, nie `testWorld`).
-- `camelCase` für Variablen/Funktionen, `PascalCase` für Typen und React-Komponenten, `SCREAMING_SNAKE_CASE` nur für Diagnosecodes und echte Konstanten.
-- Dateien: `kebab-case.ts`; React-Komponenten `PascalCase.tsx`; Tests `<name>.test.ts(x)` neben der getesteten Datei.
-- Boolesche Namen als Aussage (`isRunning`, `hasBlossom`); Funktionen als Verb (`applyAction`, `validateAutomaton`).
+- **Code, identifiers, comments, test names, commit messages, and all documentation: English. Visible app texts and learning content: German, through i18n (ADR-023) and `src/content`.**
+- Domain terms follow the [glossary](glossary.md); no synonyms in code (`blossom`, never `flower`; `bonsai`, never `pot`; `testCase`, never `testWorld`).
+- `camelCase` for variables/functions, `PascalCase` for types and React components, `SCREAMING_SNAKE_CASE` only for diagnostic codes and real constants.
+- Files: `kebab-case.ts`; React components `PascalCase.tsx`; tests `<name>.test.ts(x)` next to the tested file.
+- Boolean names as statements (`isRunning`, `hasBlossom`); functions as verbs (`applyAction`, `validateAutomaton`).
 
 ## 2. TypeScript
 
-- `strict: true`, zusätzlich `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitOverride`, `noFallthroughCasesInSwitch`, `verbatimModuleSyntax`.
-- Kein `any`; `unknown` an Systemgrenzen (Import, IndexedDB) und danach validieren. Kein `as` zur Umgehung von Typfehlern; erlaubt sind `as const` und eng begründete Ausnahmen mit Kommentar.
-- Kein `!` (Non-Null-Assertion) außer in Tests.
-- Diskriminierte Unions statt optionaler Felder-Kombinationen (`{ status: 'error'; diagnostic } | { status: 'haltedNormally' }`); `switch` über Unions endet mit einer `assertNever`-Prüfung.
-- Fachdaten sind `readonly` (`ReadonlyArray`, `Readonly<…>`); Mutation nur in lokalen Arbeitskopien innerhalb einer Funktion.
-- `import type` für reine Typimporte. Keine Default-Exporte außer wo ein Werkzeug sie verlangt (z. B. Konfigurationsdateien).
-- Keine `enum`s; stattdessen String-Literal-Unions und `as const`-Arrays (`SENSORS`, `ACTIONS`).
+- `strict: true`, plus `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitOverride`, `noFallthroughCasesInSwitch`, `verbatimModuleSyntax`.
+- No `any`; `unknown` at system boundaries (import, IndexedDB), validated afterward. No `as` to work around type errors; `as const` and narrowly justified exceptions with a comment are allowed.
+- No `!` (non-null assertion) except in tests.
+- Discriminated unions instead of combinations of optional fields (`{ status: 'error'; diagnostic } | { status: 'haltedNormally' }`); a `switch` over unions ends with an `assertNever` check.
+- Domain data is `readonly` (`ReadonlyArray`, `Readonly<…>`); mutation only in local working copies inside a function.
+- `import type` for pure type imports. No default exports except where a tool requires them (e.g., configuration files).
+- No `enum`s; use string literal unions and `as const` arrays (`SENSORS`, `ACTIONS`) instead.
 
-## 3. Modulgrenzen (ADR-019)
+## 3. Module boundaries (ADR-019)
 
-- Importe nur entlang der Tabelle in ADR-019; ESLint und `tests/architecture/` prüfen das.
-- `core/` und `simulation/` sind **rein**: keine DOM-, Node-, Browser- oder Framework-APIs, keine Zeit (`Date.now`), kein Zufall (`Math.random`), keine globalen veränderlichen Zustände, keine Ein-/Ausgabe.
-- Jede Fachregel existiert genau einmal in `core/`. UI, Renderer und Tests berechnen Spielregeln nie selbst nach.
-- Plattformzugriffe (Capacitor, Dateien, Lebenszyklus) nur über Interfaces in `platform/`.
+- Imports only along the table in ADR-019; ESLint and `tests/architecture/` check this.
+- `core/` and `simulation/` are **pure**: no DOM, Node, browser, or framework APIs, no time (`Date.now`), no randomness (`Math.random`), no global mutable state, no input/output.
+- Every domain rule exists exactly once in `core/`. UI, renderer, and tests never recompute game rules themselves.
+- Platform access (Capacitor, files, lifecycle) only through interfaces in `platform/`.
 
-## 4. Fehlerbehandlung
+## 4. Error handling
 
-- Erwartbare Fehler (Validierung, Aktionsfehler, Import) sind Werte: `Result<T, Diagnostic[]>` bzw. Diagnosen nach [`diagnostics-and-run-status.md`](../specification/diagnostics-and-run-status.md). Keine Exceptions für Fachfehler.
-- Exceptions nur für Programmierfehler (verletzte Invarianten); sie werden an der App-Grenze gefangen, mit Hinweis angezeigt und nie still geschluckt.
-- Neue Fehlerfälle bekommen einen neuen Code im Katalog, i18n-Keys und einen Test – keine freien Fehlertexte.
+- Expected errors (validation, action errors, import) are values: `Result<T, Diagnostic[]>` or diagnostics according to [`diagnostics-and-run-status.md`](../specification/diagnostics-and-run-status.md). No exceptions for domain errors.
+- Exceptions only for programming errors (violated invariants); they are caught at the app boundary, shown with a notice, and never silently swallowed.
+- New error cases get a new code in the catalog, i18n keys, and a test – no free-form error texts.
 
-## 5. Determinismus und Daten
+## 5. Determinism and data
 
-- Iterationsreihenfolge darf Ergebnisse nicht beeinflussen; Mengen werden vor Ausgabe/Vergleich kanonisch sortiert (ADR-020).
-- Gleichheit von Fachdaten über `canonicalize`, nicht über Objektidentität oder `JSON.stringify`.
-- IDs für neue Objekte erzeugt `state/` (z. B. `crypto.randomUUID()`) und übergibt sie an `core/`-Befehle; `core/` erzeugt keine IDs.
-- Alle Grenzen aus PD-007 kommen aus einer zentralen Konstante in `core/limits.ts`.
-- Importierte Daten: Größe → `JSON.parse` → Schema (Ajv-Standalone, ADR-021) → Migration → semantische Validierung. Nie `eval`, `new Function` oder dynamisches `import()` mit Daten.
+- Iteration order must not influence results; sets are sorted canonically before output/comparison (ADR-020).
+- Equality of domain data via `canonicalize`, not via object identity or `JSON.stringify`.
+- `state/` creates IDs for new objects (e.g., `crypto.randomUUID()`) and passes them to `core/` commands; `core/` creates no IDs.
+- All limits from PD-007 come from a central constant in `core/limits.ts`.
+- Imported data: size → `JSON.parse` → schema (Ajv standalone, ADR-021) → migration → semantic validation. Never `eval`, `new Function`, or dynamic `import()` with data.
 
-## 6. React, Zustand und PixiJS
+## 6. React, Zustand, and PixiJS
 
-- Funktionskomponenten und Hooks; keine Fachlogik in Komponenten – sie rufen Befehle/Anwendungsfälle aus `state/` auf und lesen über Selektoren.
-- Zustand-Stores halten unveränderliche Dokumente; Aktualisierung durch Ersetzen, nicht durch Mutation. Selektoren sind rein und memoisiert, wo nötig.
-- Undo/Redo nur über die Dokumenthistorie (ADR-022), nie über Komponentenzustand.
-- Der PixiJS-Renderer liest Snapshots und erzeugt Animationen daraus; er schreibt nie in Fach- oder Store-Zustand. Pixi-Objekte werden beim Unmount zerstört (`destroy`).
-- Sichtbare Texte nur über `t()`; keine Textliterale in JSX (Test, ADR-023). `aria-*`-Texte ebenso.
-- Barrierefreiheit (PD-010): native Elemente vor ARIA (`<button>` statt `div` mit `onClick`), jede Aktion per Tastatur erreichbar, sichtbarer Fokus, Status nie nur über Farbe, Touch-Ziele ≥ 44 × 44 px, `prefers-reduced-motion` beachten.
-- Styling über zentrale Design-Tokens (CSS Custom Properties); keine hartkodierten Farben in Komponenten.
+- Function components and hooks; no domain logic in components – they call commands/use cases from `state/` and read through selectors.
+- Zustand stores hold immutable documents; updates by replacement, not by mutation. Selectors are pure and memoized where needed.
+- Undo/redo only through the document history (ADR-022), never through component state.
+- The PixiJS renderer reads snapshots and creates animations from them; it never writes to domain or store state. Pixi objects are destroyed on unmount (`destroy`).
+- Visible texts only through `t()`; no text literals in JSX (test, ADR-023). The same applies to `aria-*` texts.
+- Accessibility (PD-010): native elements before ARIA (`<button>` instead of a `div` with `onClick`), every action reachable by keyboard, visible focus, status never only through color, touch targets ≥ 44 × 44 px, respect `prefers-reduced-motion`.
+- Styling through central design tokens (CSS custom properties); no hard-coded colors in components.
 
 ## 7. Tests
 
-- Jede fachliche Änderung bringt Tests mit (`AGENTS.md`). Core/Simulation: ≥ 90 % Statements und Branches.
-- Golden-Fixtures in `fixtures/golden/` werden über Adapter in `tests/golden/` **unverändert** ausgeführt; Fixtures werden nie an die Implementierung angepasst, sondern nur bei einer dokumentierten Spezifikationsänderung.
-- Testnamen beginnen mit der Abnahme-ID, wenn eine existiert: `it('TOR-01 wraps east to west', …)`.
-- Keine Tests, die nur Mocks prüfen; gemockt werden nur Plattformgrenzen (`platform/`). Kein `skip`/`only` im Hauptzweig; instabile Tests werden repariert, nicht deaktiviert.
-- Snapshot-Tests nur für kanonische Fachdaten oder bewusste visuelle Baselines, nicht für ganze Komponentenbäume.
-- E2E (Playwright) interagiert wie Nutzer über Rollen und Labels (`getByRole`), nicht über CSS-Klassen.
+- Every domain change comes with tests (`AGENTS.md`). Core/simulation: ≥ 90% statements and branches.
+- Golden fixtures in `fixtures/golden/` are run **unchanged** through adapters in `tests/golden/`; fixtures are never adapted to the implementation, only on a documented specification change.
+- Test names start with the acceptance ID if one exists: `it('TOR-01 wraps east to west', …)`.
+- No tests that only check mocks; only platform boundaries (`platform/`) are mocked. No `skip`/`only` on the main branch; flaky tests are fixed, not disabled.
+- Snapshot tests only for canonical domain data or deliberate visual baselines, not for whole component trees.
+- E2E (Playwright) interacts like users through roles and labels (`getByRole`), not through CSS classes.
 
-## 8. Formatierung und Lint
+## 8. Formatting and lint
 
-- Prettier ist maßgeblich (Konfiguration im Repo); keine manuellen Formatdiskussionen. `.editorconfig` gilt für alle anderen Dateien.
-- ESLint ohne Warnungen (`--max-warnings 0`). Regelabschaltungen nur zeilenweise mit Begründung: `// eslint-disable-next-line <regel> -- <Grund>`.
-- Kommentare erklären das *Warum*; Verweise auf Spezifikation als `// PD-005`, `// game-semantics §6`.
+- Prettier is authoritative (configuration in the repo); no manual formatting discussions. `.editorconfig` applies to all other files.
+- ESLint without warnings (`--max-warnings 0`). Rules are disabled only per line with a reason: `// eslint-disable-next-line <rule> -- <reason>`.
+- Comments explain the *why*; references to the specification as `// PD-005`, `// game-semantics §6`.
 
-## 9. Abhängigkeiten
+## 9. Dependencies
 
-- Nur Pakete aus `bootstrap/dependencies.json`; jede neue Abhängigkeit braucht Begründung, Lizenzprüfung (ADR-027) und Einträge in `docs/legal/third-party-licenses.md` im selben Commit.
-- Exakte Versionen über `pnpm-lock.yaml`; kein `latest`, keine Git-Abhängigkeiten.
+- Only packages from `bootstrap/dependencies.json`; every new dependency needs a justification, a license check (ADR-027), and entries in `docs/legal/third-party-licenses.md` in the same commit.
+- Exact versions through `pnpm-lock.yaml`; no `latest`, no Git dependencies.
 
 ## 10. Git
 
-- **Branches:** `main` bleibt grün. Arbeit auf kurzlebigen Branches `<type>/<thema>` (z. B. `feat/core-world-rules`), Übernahme per Fast-Forward oder Rebase, kein Squash (die Historie soll die echten Arbeitsschritte zeigen), kein Force-Push auf `main`.
-- **Conventional Commits** auf Englisch: `<type>(<scope>): <summary>`, Summary im Imperativ, ≤ 72 Zeichen. Typen: `feat`, `fix`, `test`, `docs`, `chore`, `refactor`, `perf`, `build`, `ci`.
+- **Branches:** `main` stays green. Work on short-lived branches `<type>/<topic>` (e.g., `feat/core-world-rules`), merged by fast-forward or rebase, no squash (the history should show the real work steps), no force push to `main`.
+- **Conventional Commits** in English: `<type>(<scope>): <summary>`, summary in the imperative, ≤ 72 characters. Types: `feat`, `fix`, `test`, `docs`, `chore`, `refactor`, `perf`, `build`, `ci`.
 - **Scopes:** `core`, `automata`, `sim`, `world`, `render`, `editor`, `table`, `graph`, `debugger`, `level`, `persistence`, `i18n`, `a11y`, `pwa`, `android`, `platform`, `deps`, `ci`, `spec`, `adr`, `design`, `legal`, `fixtures`, `tools`.
-- Vor jedem Commit: `pnpm typecheck`, `pnpm lint`, `pnpm test` und `python3 tools/validate_bundle.py`; vor Merge zusätzlich `pnpm build` und `pnpm test:e2e`. Fehlgeschlagene Prüfungen nicht übergehen; Hooks nie mit `--no-verify` umgehen.
-- Ein Commit ist eine fachliche Einheit inklusive Tests und Doku-Anpassung.
+- Before every commit: `pnpm typecheck`, `pnpm lint`, `pnpm test`, and `python3 tools/validate_bundle.py`; before a merge also `pnpm build` and `pnpm test:e2e`. Do not skip failed checks; never bypass hooks with `--no-verify`.
+- A commit is one domain unit including tests and documentation updates.
 
-## 11. Definition of Done je Änderung
+## 11. Definition of done per change
 
-Typecheck, Lint, Tests grün; neue Diagnosecodes katalogisiert und übersetzt; Glossar beachtet; betroffene Spezifikation/ADR aktualisiert; Lizenzdoku bei neuen Abhängigkeiten; `docs/development/progress.md` nach jedem Meilenstein mit Datum, Commit und ausgeführten Befehlen.
+Typecheck, lint, tests green; new diagnostic codes cataloged and translated; glossary followed; affected specification/ADR updated; license documentation for new dependencies; `docs/development/progress.md` after every milestone with date, commit, and executed commands.
