@@ -3,7 +3,7 @@
 import { createStore, type StoreApi } from 'zustand/vanilla'
 import { canonicalAutomaton, canonicalJson } from '../core/canonical'
 import type { Diagnostic } from '../core/diagnostics'
-import { acceptorContextOf, testCasesOf, wordTestCase } from '../core/level'
+import { acceptorContextOf, programRulesOf, testCasesOf, wordTestCase } from '../core/level'
 import { LIMITS } from '../core/limits'
 import { levelMode, type ActionId, type Automaton, type Level, type TestCase, type Word } from '../core/types'
 import {
@@ -111,10 +111,11 @@ export function automatonKey(automaton: Automaton): string {
 }
 
 /**
- * A steered action sequence as a program without sensors (ADR-035): one state per action (one
- * action per rule, PD-011), each with one unconditional rule. Sequences longer than the state limit
- * (50, PD-007) give an invalid program, so solvability then stays unconfirmed. Used as the reference solution of a
- * custom direct-control level, so solvability is checked by the same engine as every other level.
+ * A steered action sequence as a program without sensors (ADR-035): one state per 20 actions (the
+ * format limit per rule, PD-011), each with one unconditional rule. Used as the reference solution
+ * of a custom direct-control level, so solvability is checked by the same engine as every other
+ * level. Sequences longer than 1000 actions (50 states × 20) give an invalid program; solvability
+ * then stays unconfirmed.
  */
 export function actionSequenceAutomaton(actions: readonly ActionId[]): Automaton {
   const size = LIMITS.actionsPerTransitionMax
@@ -219,6 +220,7 @@ export function createLevelSession(
   const sensors = sensorsAvailableAt(levelId)
   const program = createProgramEditorStore({
     ...initial,
+    rules: programRulesOf(level()),
     hideBlossomKind: !usesWhiteBlossoms(level()),
     ...(sensors === undefined ? {} : { availableSensors: sensors }),
   })
@@ -315,6 +317,7 @@ export function createLevelSession(
     maxSteps: () => testCase().maxSteps,
     practiceLimit: () => (levelMode(level()) === 'direct' ? testCase().maxSteps : undefined),
     acceptor: () => acceptorContextOf(level()),
+    rules: () => programRulesOf(level()),
   })
 
   program.subscribe((state, previous) => {

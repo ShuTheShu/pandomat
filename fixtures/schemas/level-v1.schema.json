@@ -80,6 +80,12 @@
         "acceptor"
       ]
     },
+    "maxActionsPerRule": {
+      "description": "Program levels: at most this many actions per rule (PD-011), usually 1, so that action sequences become chains of states. Missing: the format limit of 20.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20
+    },
     "sourceLevel": {
       "$ref": "common-v1.schema.json#/$defs/levelRef",
       "description": "Original level of a copy (PD-002, PD-008)."

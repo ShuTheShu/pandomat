@@ -10,6 +10,7 @@ import {
   removeTransition,
   renameState,
   setAction,
+  setActionAt,
   setCondition,
   setSelectedSensors,
   setStartState,
@@ -132,7 +133,7 @@ describe('sensor selection (PD-006)', () => {
   })
 })
 
-describe('transitions and their one action (PD-011)', () => {
+describe('transitions and their action sequence (PD-011)', () => {
   it('edits target and the single action', () => {
     let a = take(addTransition(base, 't1', 's1', 's1'))
     expect(a.transitions[0]?.actions).toEqual([])
@@ -146,6 +147,27 @@ describe('transitions and their one action (PD-011)', () => {
     expect(a.transitions).toEqual([])
     expect(() => setTransitionTarget(base, 't1', 'STOP')).toThrow()
     expect(() => setAction(base, 't1', 'move')).toThrow()
+  })
+
+  it('edits a sequence of actions: set, append, remove, up to the format limit', () => {
+    let a = take(addTransition(base, 't1', 's1', 'STOP'))
+    a = take(setActionAt(a, 't1', 0, 'turnLeft'))
+    a = take(setActionAt(a, 't1', 1, 'turnLeft'))
+    a = take(setActionAt(a, 't1', 2, 'move'))
+    expect(a.transitions[0]?.actions).toEqual(['turnLeft', 'turnLeft', 'move'])
+    a = take(setActionAt(a, 't1', 1, 'pickBlossom'))
+    a = take(setActionAt(a, 't1', 0, undefined))
+    expect(a.transitions[0]?.actions).toEqual(['pickBlossom', 'move'])
+    expect(take(setActionAt(a, 't1', 2, undefined))).toBe(a)
+    expect(() => setActionAt(a, 't1', 3, 'move')).toThrow()
+    expect(validateAutomaton(a).errors).toEqual([])
+    expect(codesOf(validateAutomaton(a, undefined, { maxActionsPerRule: 1 }).errors)).toEqual([
+      'MULTIPLE_ACTIONS',
+    ])
+    let full = a
+    for (let i = 2; i < 20; i++) full = take(setActionAt(full, 't1', i, 'move'))
+    const refused = setActionAt(full, 't1', 20, 'move')
+    expect(refused.ok).toBe(false)
   })
 
   it('splits a rule with several actions into a chain with the same behaviour', () => {
@@ -163,11 +185,13 @@ describe('transitions and their one action (PD-011)', () => {
         },
       ],
     }
-    expect(codesOf(validateAutomaton(legacy).errors)).toEqual(['MULTIPLE_ACTIONS'])
+    const one = { maxActionsPerRule: 1 }
+    expect(validateAutomaton(legacy).errors).toEqual([])
+    expect(codesOf(validateAutomaton(legacy, undefined, one).errors)).toEqual(['MULTIPLE_ACTIONS'])
     expect(splitCount(legacy, 't2')).toBe(2)
     const ids = { stateIds: ['s2', 's3'], stateNames: ['A', 'B'], transitionIds: ['t3', 't4'] }
     const a = take(splitActions(legacy, 't2', ids))
-    expect(validateAutomaton(a).errors).toEqual([])
+    expect(validateAutomaton(a, undefined, one).errors).toEqual([])
     expect(a.transitions).toEqual([
       legacy.transitions[0],
       { id: 't2', from: 's1', to: 's2', conditions: { rockFront: false }, actions: ['move'] },

@@ -195,3 +195,20 @@ describe('acceptor levels (PD-012)', () => {
     expect(validateLevel(filled).errors).toEqual([])
   })
 })
+
+describe('one action per rule as a level rule (PD-011)', () => {
+  it('is set and cleared in the level, belongs to its semantics and leaves with another mode', async () => {
+    const { setMaxActionsPerRule, levelSemantics, setMode } = await import('./level-commands')
+    const { BUILTIN_LEVELS } = await import('../content/levels')
+    const level = BUILTIN_LEVELS.find((l) => l.id === 'L16-kehrtwende')
+    if (level === undefined) throw new Error('missing level')
+    const one = setMaxActionsPerRule(level, 1)
+    if (!one.ok) throw new Error('refused')
+    expect(one.level.maxActionsPerRule).toBe(1)
+    expect(levelSemantics(one.level)).not.toBe(levelSemantics(level))
+    expect(setMode(one.level, 'direct').maxActionsPerRule).toBeUndefined()
+    const cleared = setMaxActionsPerRule(one.level, undefined)
+    expect(cleared.ok && cleared.level.maxActionsPerRule).toBeUndefined()
+    expect(setMaxActionsPerRule(level, 0).ok).toBe(false)
+  })
+})

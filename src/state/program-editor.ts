@@ -1,7 +1,7 @@
 // Program editor: one document (automaton + graph layout) shared by table and graph (ADR-009, ADR-022).
 import { createStore } from 'zustand/vanilla'
 import { acceptorRules, type AcceptorContext } from '../core/acceptor'
-import { validateAutomaton } from '../core/automaton'
+import { validateAutomaton, type ProgramRules } from '../core/automaton'
 import {
   addState,
   addTransition,
@@ -17,6 +17,7 @@ import {
   removeTransition,
   renameState,
   setAction,
+  setActionAt,
   setCondition,
   setStartState,
   splitActions,
@@ -60,6 +61,8 @@ export interface ProgramEditorState {
   readonly acceptor?: AcceptorContext
   /** Levels without white blossoms do not offer the sensor "Blüte?" (PD-012, concept §2.4). */
   readonly hideBlossomKind?: boolean
+  /** Rules of the level, e.g. one action per rule (PD-011); none in the sandbox. */
+  readonly rules?: ProgramRules
   /**
    * Levels of the learning path offer only the sensors introduced so far (ADR-045); undefined means
    * every sensor (sandbox, own levels). Sensors a state already uses always stay visible.
@@ -120,15 +123,19 @@ export const currentAutomaton = (s: ProgramEditorState): Automaton => s.history.
 
 const reports = new WeakMap<
   Automaton,
-  { readonly context: AcceptorContext | undefined; readonly report: ValidationReport }
+  {
+    readonly context: AcceptorContext | undefined
+    readonly rules: ProgramRules | undefined
+    readonly report: ValidationReport
+  }
 >()
 /** Memoised validation of the current automaton (graph and table show the same diagnostics). */
 export function programReport(s: ProgramEditorState): ValidationReport {
   const automaton = currentAutomaton(s)
   const cached = reports.get(automaton)
-  if (cached?.context === s.acceptor && cached !== undefined) return cached.report
-  const report = validateAutomaton(automaton, s.acceptor)
-  reports.set(automaton, { context: s.acceptor, report })
+  if (cached !== undefined && cached.context === s.acceptor && cached.rules === s.rules) return cached.report
+  const report = validateAutomaton(automaton, s.acceptor, s.rules)
+  reports.set(automaton, { context: s.acceptor, rules: s.rules, report })
   return report
 }
 
@@ -188,9 +195,11 @@ export interface ProgramEditorActions {
   /** "Neuer Zustand …" in the target choice (ADR-045): adds a state and makes it the target, one undo step. */
   setTargetToNewState(id: string): void
   setCondition(id: string, sensor: SensorId, value: ConditionValue): void
-  /** Sets the one action of a rule (PD-011); `undefined` means "no action". */
+  /** Replaces the actions of a rule by one action; `undefined` means "no action". */
   setAction(id: string, action: ActionId | undefined): void
-  /** Splits a rule with several actions (older files) into a chain of single-action steps. */
+  /** Sets, appends (index = length) or removes (`undefined`) one action of a rule's sequence. */
+  setActionAt(id: string, index: number, action: ActionId | undefined): void
+  /** Splits a rule with several actions into a chain of single-action steps (PD-011). */
   splitActions(id: string): void
   moveNode(id: string, position: NodePosition, gesture?: string): void
   /** Arranges the diagram automatically again; it then follows every change (ADR-039). */
@@ -286,6 +295,9 @@ export function createProgramEditorStore(initial: ProgramEditorState = initialPr
       },
       setAction: (id, action) => {
         update((s) => edit(s, (a) => setAction(a, id, action)))
+      },
+      setActionAt: (id, index, action) => {
+        update((s) => edit(s, (a) => setActionAt(a, id, index, action)))
       },
       splitActions: (id) => {
         update((s) => {

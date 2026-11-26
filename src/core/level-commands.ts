@@ -105,8 +105,22 @@ export function setMetadata(level: Level, patch: Partial<LevelMetadata>): LevelE
 export function setMode(level: Level, mode: LevelMode): Level {
   const next: { -readonly [K in keyof Level]: Level[K] } = { ...level }
   if (mode === 'program') delete next.mode
-  else next.mode = mode
+  else {
+    next.mode = mode
+    // Only programs have rules; direct control and acceptors do not (PD-011).
+    delete next.maxActionsPerRule
+  }
   return next
+}
+
+/** "Nur eine Aktion pro Regel" (PD-011): `undefined` allows action sequences again. */
+export function setMaxActionsPerRule(level: Level, max: number | undefined): LevelEdit {
+  const next: { -readonly [K in keyof Level]: Level[K] } = { ...level }
+  if (max === undefined) delete next.maxActionsPerRule
+  else if (!Number.isInteger(max) || max < 1 || max > LIMITS.actionsPerTransitionMax) {
+    return limit('actionsPerTransitionMax', LIMITS.actionsPerTransitionMax, { kind: 'level', id: level.id })
+  } else next.maxActionsPerRule = max
+  return ok(next)
 }
 
 export function setHints(level: Level, hints: readonly string[]): LevelEdit {
@@ -247,6 +261,8 @@ export function levelSemantics(level: Level): string {
         .testCases,
       // Words, expected verdicts, alphabet and help stage decide success of acceptor levels (PD-012).
       ...(level.acceptor === undefined ? [] : [level.acceptor]),
+      // Allowing fewer actions per rule changes which programs pass (PD-011).
+      ...(level.maxActionsPerRule === undefined ? [] : [{ maxActionsPerRule: level.maxActionsPerRule }]),
     ],
   )
 }

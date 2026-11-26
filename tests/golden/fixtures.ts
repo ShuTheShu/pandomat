@@ -33,6 +33,8 @@ export interface AutomatonCase {
   readonly category: 'validation' | 'run'
   readonly description: string
   readonly automaton: Automaton
+  /** Rules of a level, e.g. one action per rule (PD-011). */
+  readonly rules?: { readonly maxActionsPerRule?: number }
   readonly world?: World
   readonly maxSteps?: number
   readonly expected: {

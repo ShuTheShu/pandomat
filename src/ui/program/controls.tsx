@@ -1,6 +1,6 @@
 // Form controls shared by the transition table and the graph details panel (one model, ADR-009).
 import { useId, useState } from 'react'
-import { STOP_STATE_ID } from '../../core/limits'
+import { LIMITS, STOP_STATE_ID } from '../../core/limits'
 import {
   ACTIONS,
   SENSORS,
@@ -197,8 +197,10 @@ export function TargetSelect({
 }
 
 /**
- * The one action of a rule (PD-011): a single choice including "keine Aktion". Rules with several
- * actions from older files show them with a one-click split into single steps.
+ * The actions of a rule (PD-011): one choice per action, run in this order as one step, and an
+ * empty choice that adds the next one ("keine Aktion" while the rule has none). Choosing "keine
+ * Aktion" or "entfernen" removes an action. Levels that allow one action per rule hide the extra
+ * choice; rules with more actions than allowed offer a one-click split into single steps.
  */
 export function ActionSelect({
   store,
@@ -209,17 +211,66 @@ export function ActionSelect({
   automaton: Automaton
   transitionId: string
 }) {
+  const max = useProgramEditor(store, (s) => s.rules?.maxActionsPerRule) ?? LIMITS.actionsPerTransitionMax
   const transition = automaton.transitions.find((x) => x.id === transitionId)
   if (transition === undefined) return null
   const rule = ruleLabel(automaton, transitionId)
   const s = () => store.getState()
-  const legacy = transition.actions.length > 1
-  const current = transition.actions[0]
+  const { actions } = transition
+  const key = (index: number) => {
+    const base = ruleGuideKey(automaton, transitionId, 'action')
+    return base === undefined ? undefined : `${base}-${String(index)}`
+  }
+  const choose = (index: number, value: string) => {
+    s().setActionAt(transitionId, index, ACTIONS.find((a) => a === value) satisfies ActionId | undefined)
+  }
   return (
     <div className="action-cell">
-      {legacy ? (
-        <div className="legacy-actions">
-          <p>{t('program.legacyActions', { actions: transition.actions.map(actionLabel).join(', ') })}</p>
+      {actions.map((action, index) => (
+        <select
+          // Position and value: a removed action never hands its select to the next one.
+          key={`${String(index)}-${action}`}
+          className="action-select"
+          data-guide={key(index)}
+          value={action}
+          aria-label={
+            index === 0 ? t('program.actionFor', { rule }) : t('program.actionNFor', { n: index + 1, rule })
+          }
+          onChange={(e) => {
+            choose(index, e.target.value)
+          }}
+        >
+          <option value="">{index === 0 ? t('program.noActions') : t('program.removeAction')}</option>
+          {ACTIONS.map((a) => (
+            <option key={a} value={a}>
+              {actionLabel(a)}
+            </option>
+          ))}
+        </select>
+      ))}
+      {actions.length < max && (
+        <select
+          className={`action-select is-empty${actions.length > 0 ? ' is-add' : ''}`}
+          data-guide={key(actions.length)}
+          value=""
+          aria-label={
+            actions.length === 0 ? t('program.actionFor', { rule }) : t('program.addActionFor', { rule })
+          }
+          onChange={(e) => {
+            choose(actions.length, e.target.value)
+          }}
+        >
+          <option value="">{actions.length === 0 ? t('program.noActions') : t('program.addAction')}</option>
+          {ACTIONS.map((a) => (
+            <option key={a} value={a}>
+              {actionLabel(a)}
+            </option>
+          ))}
+        </select>
+      )}
+      {actions.length > max && (
+        <div className="split-actions">
+          <p>{t('program.tooManyActions', { count: actions.length })}</p>
           <button
             type="button"
             className="tool-button"
@@ -232,24 +283,6 @@ export function ActionSelect({
             <span>{t('program.splitActions')}</span>
           </button>
         </div>
-      ) : (
-        <select
-          className={`action-select${current === undefined ? ' is-empty' : ''}`}
-          data-guide={ruleGuideKey(automaton, transitionId, 'action')}
-          value={current ?? ''}
-          aria-label={t('program.actionFor', { rule })}
-          onChange={(e) => {
-            const action = ACTIONS.find((a) => a === e.target.value)
-            s().setAction(transitionId, action satisfies ActionId | undefined)
-          }}
-        >
-          <option value="">{t('program.noActions')}</option>
-          {ACTIONS.map((a) => (
-            <option key={a} value={a}>
-              {actionLabel(a)}
-            </option>
-          ))}
-        </select>
       )}
     </div>
   )

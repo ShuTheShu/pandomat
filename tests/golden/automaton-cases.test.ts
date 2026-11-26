@@ -14,7 +14,7 @@ const runs = cases.filter((c) => c.category === 'run')
 
 describe('automaton golden cases – validation', () => {
   it.each(validation.map((c) => [c.id, c] as const))('%s', (_id, c) => {
-    const report = validateAutomaton(c.automaton)
+    const report = validateAutomaton(c.automaton, undefined, c.rules)
     expect(codesOf(report.errors)).toEqual([...(c.expected.errors ?? [])].sort())
     expect(codesOf(report.warnings)).toEqual([...(c.expected.warnings ?? [])].sort())
   })

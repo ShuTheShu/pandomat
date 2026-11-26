@@ -1,5 +1,6 @@
 // Level validation and success criteria (level-and-project-model.md §2, PD-005, diagnostics §5).
 import { normalizeAlphabet, wordKey, wordWorld, type AcceptorContext } from './acceptor'
+import { NO_PROGRAM_RULES, type ProgramRules } from './automaton'
 import { error, warning, type Diagnostic, type ValidationReport } from './diagnostics'
 import { LIMITS } from './limits'
 import {
@@ -101,6 +102,13 @@ export function testCasesOf(level: Level): readonly TestCase[] {
 }
 
 /** Alphabet and help stage of an acceptor level; undefined for other levels. */
+/** The rules a level sets for its programs (PD-011). */
+export function programRulesOf(level: Pick<Level, 'maxActionsPerRule'>): ProgramRules {
+  return level.maxActionsPerRule === undefined
+    ? NO_PROGRAM_RULES
+    : { maxActionsPerRule: level.maxActionsPerRule }
+}
+
 export function acceptorContextOf(level: Pick<Level, 'acceptor'>): AcceptorContext | undefined {
   const spec = level.acceptor
   return spec === undefined ? undefined : { alphabet: spec.alphabet, stage: spec.stage }

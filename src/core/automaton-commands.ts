@@ -368,10 +368,37 @@ export function setCondition(
   return ok(mapTransition(a, id, (x) => ({ ...x, conditions: { ...x.conditions, [sensor]: value } })))
 }
 
-/** Sets the one action of a rule (PD-011); `undefined` means "no action". */
+/** Replaces all actions of a rule by one action; `undefined` means "no action". */
 export function setAction(a: Automaton, id: string, action: ActionId | undefined): AutomatonEdit {
   if (!hasTransition(a, id)) return unknownTransition(id)
   return ok(mapTransition(a, id, (t) => ({ ...t, actions: action === undefined ? [] : [action] })))
+}
+
+/**
+ * Sets the action at `index` of a rule's action sequence (PD-011); `index` equal to the length
+ * appends, `undefined` removes the action there. The sequence runs atomically as one step.
+ */
+export function setActionAt(
+  a: Automaton,
+  id: string,
+  index: number,
+  action: ActionId | undefined,
+): AutomatonEdit {
+  const t = a.transitions.find((x) => x.id === id)
+  if (t === undefined) return unknownTransition(id)
+  if (!Number.isInteger(index) || index < 0 || index > t.actions.length) {
+    throw new Error(`setActionAt: index ${String(index)} outside 0..${String(t.actions.length)}`)
+  }
+  if (action === undefined) {
+    if (index === t.actions.length) return ok(a)
+    return ok(mapTransition(a, id, (x) => ({ ...x, actions: x.actions.filter((_, i) => i !== index) })))
+  }
+  if (index === t.actions.length && t.actions.length >= LIMITS.actionsPerTransitionMax) {
+    return limit('actionsPerTransitionMax', LIMITS.actionsPerTransitionMax, { kind: 'transition', id })
+  }
+  const actions = [...t.actions]
+  actions[index] = action
+  return ok(mapTransition(a, id, (x) => ({ ...x, actions })))
 }
 
 /** Ids and names for the helper states and rules `splitActions` creates (supplied by the caller). */

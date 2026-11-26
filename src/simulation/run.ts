@@ -2,7 +2,7 @@
 // (diagnostics-and-run-status.md §7, PD-005, PD-006, ADR-028). The clock that drives `running`
 // lives outside core/simulation; here every operation is a pure function Run -> Run.
 import { DEFAULT_ACCEPTOR_CONTEXT, type AcceptorContext } from '../core/acceptor'
-import { isAcceptor, validateAutomaton } from '../core/automaton'
+import { isAcceptor, validateAutomaton, type ProgramRules } from '../core/automaton'
 import { error, type Diagnostic } from '../core/diagnostics'
 import { LIMITS, STOP_STATE_ID } from '../core/limits'
 import type { Automaton, Verdict, World } from '../core/types'
@@ -46,6 +46,8 @@ export interface RunConfig {
   readonly maxSteps: number
   /** Alphabet and help stage of an acceptor; ignored for Mealy automata. */
   readonly acceptor?: AcceptorContext
+  /** Rules of the level, e.g. one action per rule (PD-011). */
+  readonly rules?: ProgramRules
 }
 
 export interface Run {
@@ -80,7 +82,7 @@ export function createRun(config: RunConfig): CreateRunResult {
   const worldErrors = validateWorld(config.initialWorld).filter(
     (d) => !(bed && d.code === 'WORLD_SIZE_OUT_OF_RANGE'),
   )
-  const errors = [...validateAutomaton(config.automaton, acceptor).errors, ...worldErrors]
+  const errors = [...validateAutomaton(config.automaton, acceptor, config.rules).errors, ...worldErrors]
   if (
     !Number.isInteger(config.maxSteps) ||
     config.maxSteps < LIMITS.maxStepsMin ||

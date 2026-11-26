@@ -34,30 +34,33 @@ function Table({ store }: { store: ProgramEditorStoreApi }) {
   )
 }
 
-describe('transition table: one action per rule', () => {
-  it('edits the action with one select that offers "keine Aktion"', () => {
+describe('transition table: action sequences (PD-011)', () => {
+  it('builds a sequence of actions in one rule and removes them again', () => {
     const store = createProgramEditorStore()
     store.getState().addTransition('s1', 'STOP')
     render(<Table store={store} />)
-    const select = screen.getByLabelText('Aktion von Regel 1 in „Zustand 1“')
-    expect(select).toHaveValue('')
-    fireEvent.change(select, { target: { value: 'move' } })
-    expect(currentAutomaton(store.getState()).transitions[0]?.actions).toEqual(['move'])
-    fireEvent.change(select, { target: { value: '' } })
+    const first = screen.getByLabelText('Aktion von Regel 1 in „Zustand 1“')
+    expect(first).toHaveValue('')
+    fireEvent.change(first, { target: { value: 'turnLeft' } })
+    fireEvent.change(screen.getByLabelText('Weitere Aktion für Regel 1 in „Zustand 1“'), {
+      target: { value: 'move' },
+    })
+    expect(currentAutomaton(store.getState()).transitions[0]?.actions).toEqual(['turnLeft', 'move'])
+    fireEvent.change(screen.getByLabelText('Aktion 2 von Regel 1 in „Zustand 1“'), { target: { value: '' } })
+    fireEvent.change(screen.getByLabelText('Aktion von Regel 1 in „Zustand 1“'), { target: { value: '' } })
     expect(currentAutomaton(store.getState()).transitions[0]?.actions).toEqual([])
   })
 
-  it('shows several actions of an older file with the error and splits them on click', () => {
+  it('offers one action where the level allows one, and splits longer rules on click', () => {
     const store = createProgramEditorStore({
       history: createDocumentHistory({ automaton: legacy, layout: {} }),
       selection: undefined,
       rejection: undefined,
+      rules: { maxActionsPerRule: 1 },
     })
     render(<Table store={store} />)
-    expect(
-      screen.getByText(/Mehrere Aktionen aus einer älteren Version: Vorwärts, Links drehen/),
-    ).toBeVisible()
-    expect(screen.getByText(/Diese Regel hat 2 Aktionen/)).toBeVisible()
+    expect(screen.queryByLabelText(/Weitere Aktion für/)).toBeNull()
+    expect(screen.getAllByText(/Diese Regel hat 2 Aktionen/).length).toBeGreaterThan(0)
     fireEvent.click(screen.getByRole('button', { name: 'Regel 1 in „Start“ in Einzelschritte aufteilen' }))
     const split = currentAutomaton(store.getState())
     expect(split.transitions.map((t) => t.actions)).toEqual([['move'], ['turnLeft']])

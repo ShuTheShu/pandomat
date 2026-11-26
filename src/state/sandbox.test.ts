@@ -5,6 +5,7 @@ import {
   createProgramEditorStore,
   currentAutomaton,
   currentProgram,
+  initialProgramEditorState,
   layoutOf,
   programRedoAvailable,
   programReport,
@@ -72,11 +73,14 @@ describe('program editor store', () => {
     expect(programUndoAvailable(s())).toBe(true)
   })
 
-  it('splits a rule with several actions from an older file into single steps, undoably (PD-011)', () => {
-    const store = createProgramEditorStore()
+  it('splits a rule with several actions into single steps where a level allows one action, undoably (PD-011)', () => {
+    const store = createProgramEditorStore({
+      ...initialProgramEditorState(),
+      rules: { maxActionsPerRule: 1 },
+    })
     const s = () => store.getState()
     s().addTransition('s1', 'STOP')
-    // An older file: three actions in one rule. It loads, but cannot run.
+    // Three actions in one rule: in a level with one action per rule it loads, but cannot run.
     const legacy = currentAutomaton(s())
     store.setState({
       history: {

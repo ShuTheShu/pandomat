@@ -12,6 +12,7 @@ import {
   setMaxSteps,
   setMetadata,
   setLevelKind,
+  setMaxActionsPerRule,
   setMode,
   setRequired,
 } from '../../core/level-commands'
@@ -207,6 +208,19 @@ export function LevelEditorPage({ levelId }: { readonly levelId: string }) {
             <option value="acceptor">{t('levelEditor.modeAcceptor')}</option>
           </select>
         </label>
+        {levelMode(level) === 'program' && (
+          <label className="check-chip">
+            <input
+              type="checkbox"
+              checked={level.maxActionsPerRule === 1}
+              onChange={(e) => {
+                const one = e.target.checked
+                edit((l) => setMaxActionsPerRule(l, one ? 1 : undefined))
+              }}
+            />
+            <span>{t('levelEditor.oneActionPerRule')}</span>
+          </label>
+        )}
         <label className="field">
           <span>{t('levelEditor.difficulty')}</span>
           <select

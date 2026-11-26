@@ -9,10 +9,11 @@ export const LIMITS = {
   decorationMax: 400,
   statesMax: 50,
   transitionsPerStateMax: 32,
-  /** One action per rule (PD-011); validation reports more as MULTIPLE_ACTIONS. */
-  actionsPerTransitionMax: 1,
-  /** Upper bound of the file format (schema, import): older files may hold up to 20 actions per rule. */
-  actionsPerTransitionFileMax: 20,
+  /**
+   * Actions in one rule, executed atomically as one step (PD-011). A level may allow fewer
+   * (`maxActionsPerRule`, usually 1); validation then reports MULTIPLE_ACTIONS.
+   */
+  actionsPerTransitionMax: 20,
   stateNameMaxLength: 40,
   testCasesMax: 10,
   /** Acceptor levels (PD-012): example words and their length; beds are not bound to worldMaxSize. */

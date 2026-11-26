@@ -4,7 +4,7 @@ import { isAcceptor, openCasesOf, validateAutomaton } from '../core/automaton'
 
 export { openCasesOf }
 import { error, type Diagnostic } from '../core/diagnostics'
-import { acceptorContextOf, evaluateCriterion, validateLevel } from '../core/level'
+import { acceptorContextOf, evaluateCriterion, programRulesOf, validateLevel } from '../core/level'
 import { LIMITS } from '../core/limits'
 import {
   levelMode,
@@ -147,7 +147,7 @@ export function checkLevel(level: Level, automaton: Automaton): LevelCheck {
   const errors = [
     ...validateLevel(level).errors,
     ...(kindMismatch ? [error('AUTOMATON_KIND_MISMATCH', { kind: 'automaton' })] : []),
-    ...validateAutomaton(automaton, context).errors,
+    ...validateAutomaton(automaton, context, programRulesOf(level)).errors,
   ]
   if (errors.length > 0) return { ok: false, errors }
   if (context !== undefined && level.acceptor !== undefined) {

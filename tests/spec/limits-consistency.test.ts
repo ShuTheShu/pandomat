@@ -30,7 +30,7 @@ describe('PD-007 limits match fixtures/schemas', () => {
     [
       automaton,
       'properties.transitions.items.properties.actions.maxItems',
-      LIMITS.actionsPerTransitionFileMax,
+      LIMITS.actionsPerTransitionMax,
     ],
     [level, 'properties.testCases.maxItems', LIMITS.testCasesMax],
     [level, 'properties.acceptor.properties.words.maxItems', LIMITS.wordsMax],

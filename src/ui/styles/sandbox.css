@@ -288,14 +288,23 @@ html:has(.sandbox-narrow) {
   color: var(--color-ink-muted);
 }
 
-.legacy-actions {
+/* A rule's action sequence (PD-011): one choice per action, wrapping on narrow screens. */
+.action-cell {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+.split-actions {
+  flex-basis: 100%;
   max-width: 22rem;
   padding: var(--space-1) var(--space-2);
   border-left: 4px solid var(--color-terracotta);
   background: #fff5f3;
 }
 
-.legacy-actions p {
+.split-actions p {
   margin: 0 0 var(--space-1);
   font-size: 0.9rem;
 }

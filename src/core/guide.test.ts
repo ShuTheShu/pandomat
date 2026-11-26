@@ -67,6 +67,7 @@ describe('guide checks', () => {
       { kind: 'sensor', state: 0, sensor: 'onBlossom' },
       { kind: 'condition', state: 0, rule: 1, sensor: 'rockFront' },
       { kind: 'action', state: 1, rule: 0 },
+      { kind: 'action', state: 1, rule: 0, index: 2 },
       { kind: 'target', state: 0, rule: 2 },
     ]
     expect(targets.map(guideTargetKey)).toEqual([
@@ -76,7 +77,8 @@ describe('guide checks', () => {
       'addRule-0',
       'sensor-0-onBlossom',
       'condition-0-1-rockFront',
-      'action-1-0',
+      'action-1-0-0',
+      'action-1-0-2',
       'target-0-2',
     ])
     expect(guideText('Von {state0} nach {state2}', a, (n) => `Zustand ${String(n + 1)}`)).toBe(

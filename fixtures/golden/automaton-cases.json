@@ -1531,7 +1531,38 @@
     {
       "id": "VAL-MULTIPLE-ACTIONS",
       "category": "validation",
-      "description": "Eine Transition mit zwei Aktionen ist ein Fehler (PD-011); Dateien dürfen bis zu 20 enthalten",
+      "description": "Eine Transition mit zwei Aktionen ist gültig (PD-011, Aktionsfolgen wie in Kara); bis zu 20 Aktionen je Regel",
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "S0",
+            "selectedSensors": []
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {},
+            "actions": [
+              "move",
+              "turnLeft"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "errors": [],
+        "warnings": []
+      }
+    },
+    {
+      "id": "VAL-ONE-ACTION-PER-RULE",
+      "category": "validation",
+      "description": "Erlaubt ein Level nur eine Aktion pro Regel (maxActionsPerRule = 1), sind zwei Aktionen der Fehler MULTIPLE_ACTIONS (PD-011)",
       "automaton": {
         "startStateId": "S0",
         "states": [
@@ -1559,6 +1590,9 @@
           "MULTIPLE_ACTIONS"
         ],
         "warnings": []
+      },
+      "rules": {
+        "maxActionsPerRule": 1
       }
     },
     {

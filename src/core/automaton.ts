@@ -100,15 +100,15 @@ export function automatonStructureErrors(a: Automaton): Diagnostic[] {
     }
   }
   for (const t of a.transitions) {
-    if (t.actions.length > LIMITS.actionsPerTransitionFileMax) {
+    if (t.actions.length > LIMITS.actionsPerTransitionMax) {
       errors.push(
         error(
           'LIMIT_EXCEEDED',
           { kind: 'transition', id: t.id },
           {
-            limit: 'actionsPerTransitionFileMax',
+            limit: 'actionsPerTransitionMax',
             actual: t.actions.length,
-            max: LIMITS.actionsPerTransitionFileMax,
+            max: LIMITS.actionsPerTransitionMax,
           },
         ),
       )
@@ -206,7 +206,11 @@ function reachableStates(a: Automaton): Set<string> {
   return reachable
 }
 
-function semanticDiagnostics(a: Automaton, context: AcceptorContext): ValidationReport {
+function semanticDiagnostics(
+  a: Automaton,
+  context: AcceptorContext,
+  programRules: ProgramRules,
+): ValidationReport {
   const errors: Diagnostic[] = []
   const warnings: Diagnostic[] = []
   const acceptor = isAcceptor(a)
@@ -255,16 +259,16 @@ function semanticDiagnostics(a: Automaton, context: AcceptorContext): Validation
       )
     }
   }
-  // One action per rule (PD-011). Older files may hold more; they load, but cannot run until split.
-  for (const t of a.transitions) {
-    if (t.actions.length > LIMITS.actionsPerTransitionMax) {
-      errors.push(
-        error(
-          'MULTIPLE_ACTIONS',
-          { kind: 'transition', id: t.id },
-          { count: t.actions.length, max: LIMITS.actionsPerTransitionMax },
-        ),
-      )
+  // A level may allow fewer actions per rule, usually one (PD-011): such programs load, but run
+  // only after the rule is split into single steps.
+  const max = programRules.maxActionsPerRule
+  if (max !== undefined) {
+    for (const t of a.transitions) {
+      if (t.actions.length > max) {
+        errors.push(
+          error('MULTIPLE_ACTIONS', { kind: 'transition', id: t.id }, { count: t.actions.length, max }),
+        )
+      }
     }
   }
   const reachable = reachableStates(a)
@@ -290,18 +294,27 @@ function semanticDiagnostics(a: Automaton, context: AcceptorContext): Validation
   return { errors, warnings }
 }
 
+/** Rules a level sets for the programs that solve it (PD-011). Empty: everything the format allows. */
+export interface ProgramRules {
+  /** At most this many actions per rule; a chain of states replaces longer action sequences. */
+  readonly maxActionsPerRule?: number
+}
+
+export const NO_PROGRAM_RULES: ProgramRules = {}
+
 /**
- * Validates an automaton in two phases. Phase 2 (overlap, coverage, reachability, names) only runs
- * when phase 1 (structure, references, conditions, limits) found no errors. Acceptors are checked
- * against the alphabet and help stage of their level or project (PD-012).
+ * Validates an automaton in two phases. Phase 2 (overlap, coverage, reachability, names, the rules
+ * of the level) only runs when phase 1 (structure, references, conditions, limits) found no errors.
+ * Acceptors are checked against the alphabet and help stage of their level or project (PD-012).
  */
 export function validateAutomaton(
   automaton: Automaton,
   context: AcceptorContext = DEFAULT_ACCEPTOR_CONTEXT,
+  rules: ProgramRules = NO_PROGRAM_RULES,
 ): ValidationReport {
   const structural = automatonStructureErrors(automaton)
   if (structural.length > 0) return { errors: structural, warnings: [] }
-  return semanticDiagnostics(automaton, context)
+  return semanticDiagnostics(automaton, context, rules)
 }
 
 /** Missing rules and undecided ends that block completion in help stages 1-3 (concept §3.3). */

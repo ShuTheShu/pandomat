@@ -6,6 +6,7 @@ import { error } from '../core/diagnostics'
 import type { Diagnostic } from '../core/diagnostics'
 import { LIMITS } from '../core/limits'
 import type { AcceptorContext } from '../core/acceptor'
+import type { ProgramRules } from '../core/automaton'
 import type { ActionId, Automaton, World } from '../core/types'
 import { runTrail, trailOf, type TrailMark } from '../simulation/trail'
 import {
@@ -68,6 +69,8 @@ export interface SimulationSources {
   readonly practiceLimit?: () => number | undefined
   /** Alphabet and help stage when the program is an acceptor (PD-012). */
   readonly acceptor?: () => AcceptorContext | undefined
+  /** Rules of the level for its programs, e.g. one action per rule (PD-011). */
+  readonly rules?: () => ProgramRules
 }
 
 export interface SimulationActions {
@@ -116,11 +119,13 @@ export function createSimulationStore(sources: SimulationSources): StoreApi<Simu
       const existing = get().run
       if (existing !== undefined) return existing
       const acceptor = sources.acceptor?.()
+      const rules = sources.rules?.()
       const created = createRun({
         automaton: sources.automaton(),
         initialWorld: sources.world(),
         maxSteps: sources.maxSteps?.() ?? get().maxSteps,
         ...(acceptor === undefined ? {} : { acceptor }),
+        ...(rules === undefined ? {} : { rules }),
       })
       if (!created.ok) {
         set({ startErrors: created.errors })

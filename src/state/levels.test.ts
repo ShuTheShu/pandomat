@@ -414,11 +414,11 @@ describe('reference solutions of direct-control levels (ADR-035)', () => {
     const steps = ['move', 'turnRight', 'move', 'move', 'turnLeft', 'move', 'move', 'pickBlossom'] as const
     const result = checkLevel(level, actionSequenceAutomaton(steps))
     expect(result.ok && result.check.completed).toBe(true)
-    const long = actionSequenceAutomaton(Array.from({ length: 45 }, () => 'turnLeft' as const))
-    // One state per action (PD-011): each rule does exactly one action.
-    expect(long.states).toHaveLength(45)
-    expect(long.transitions.every((t) => t.actions.length === 1)).toBe(true)
-    expect(long.transitions.map((t) => t.to).slice(-2)).toEqual(['S45', 'STOP'])
+    // 20 actions per rule (PD-011): 60 steered actions fit in three states, far below 50 states.
+    const long = actionSequenceAutomaton(Array.from({ length: 60 }, () => 'turnLeft' as const))
+    expect(long.states).toHaveLength(3)
+    expect(long.transitions.map((t) => t.actions.length)).toEqual([20, 20, 20])
+    expect(long.transitions.map((t) => t.to)).toEqual(['S2', 'S3', 'STOP'])
     expect(actionSequenceAutomaton([]).transitions[0]?.actions).toEqual([])
   })
 })

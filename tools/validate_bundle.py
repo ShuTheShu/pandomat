@@ -182,7 +182,7 @@ def matches(t, sensors, values):
     return all(t['conditions'].get(k, 'any') in ('any', values[k]) for k in sensors)
 
 
-def validate_automaton(a, alphabet=('none', 'pink'), stage='explicit'):
+def validate_automaton(a, alphabet=('none', 'pink'), stage='explicit', max_actions=None):
     """Two-phase validation per diagnostics-and-run-status.md §3. Returns (errors, warnings) as sorted code sets."""
     errors, warnings_ = set(), set()
     acceptor = a.get('kind') == 'acceptor'
@@ -241,7 +241,8 @@ def validate_automaton(a, alphabet=('none', 'pink'), stage='explicit'):
         for t1, t2 in itertools.combinations(outgoing, 2):
             if overlaps(t1, t2, sel):
                 errors.add('OVERLAPPING_TRANSITIONS')
-        if any(len(t['actions']) > 1 for t in outgoing):  # PD-011: one action per rule
+        # PD-011: a level may allow fewer actions per rule (maxActionsPerRule), usually one
+        if max_actions is not None and any(len(t['actions']) > max_actions for t in outgoing):
             errors.add('MULTIPLE_ACTIONS')
         domains = [alphabet if acceptor and k == 'blossomKind' else DOMAINS[k] for k in sel]
         for combo in itertools.product(*domains):
@@ -457,7 +458,8 @@ def main():
     for c in ac['cases']:
         if validate:
             validate('automaton-v1.schema.json', c['automaton'], c['id'])
-        errors, warns = validate_automaton(c['automaton'])
+        errors, warns = validate_automaton(c['automaton'],
+                                           max_actions=c.get('rules', {}).get('maxActionsPerRule'))
         if c['category'] == 'validation':
             assert_true(errors == sorted(c['expected']['errors']), f'{c["id"]}: errors {errors}')
             assert_true(warns == sorted(c['expected']['warnings']), f'{c["id"]}: warnings {warns}')
@@ -520,7 +522,7 @@ def main():
                 total += 1
             n_acceptor += 1
             continue
-        errors, _ = validate_automaton(a)
+        errors, _ = validate_automaton(a, max_actions=lvl.get('maxActionsPerRule'))
         assert_true(not errors, f'{lvl["id"]}: reference automaton invalid {errors}')
         multi_state += len(a['states']) >= 2
         for s in a['states']:

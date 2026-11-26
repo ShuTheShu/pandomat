@@ -12,7 +12,8 @@ export type GuideTarget =
   | { readonly kind: 'sensor'; readonly state: number; readonly sensor: SensorId }
   | { readonly kind: 'addRule'; readonly state: number }
   | { readonly kind: 'condition'; readonly state: number; readonly rule: number; readonly sensor: SensorId }
-  | { readonly kind: 'action'; readonly state: number; readonly rule: number }
+  /** The action at `index` of the rule (default 0); the index after the last one adds an action. */
+  | { readonly kind: 'action'; readonly state: number; readonly rule: number; readonly index?: number }
   | { readonly kind: 'target'; readonly state: number; readonly rule: number }
   | { readonly kind: 'testWorld' }
   | { readonly kind: 'step' }
@@ -35,6 +36,9 @@ export type GuideCheck =
       readonly type: 'action'
       readonly state: number
       readonly rule: number
+      /** Position in the rule's action sequence (default 0). */
+      readonly index?: number
+      /** `null`: no action at this position (and none after it). */
       readonly action: ActionId | null
     }
   | { readonly type: 'target'; readonly state: number; readonly rule: number; readonly to: number }
@@ -136,7 +140,9 @@ export function stepDone(check: GuideCheck, a: Automaton, run: GuideRunInfo, con
       return (ruleOf(a, check.state, check.rule)?.conditions[check.sensor] ?? 'any') === check.value
     case 'action': {
       const t = ruleOf(a, check.state, check.rule)
-      return t !== undefined && (t.actions[0] ?? null) === check.action && t.actions.length <= 1
+      const index = check.index ?? 0
+      if (t === undefined) return false
+      return check.action === null ? t.actions.length <= index : t.actions[index] === check.action
     }
     case 'target': {
       const t = ruleOf(a, check.state, check.rule)
@@ -180,6 +186,7 @@ export function guideTargetKey(target: GuideTarget): string {
     case 'condition':
       return `condition-${String(target.state)}-${String(target.rule)}-${target.sensor}`
     case 'action':
+      return `action-${String(target.state)}-${String(target.rule)}-${String(target.index ?? 0)}`
     case 'target':
       return `${target.kind}-${String(target.state)}-${String(target.rule)}`
   }

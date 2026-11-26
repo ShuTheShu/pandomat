@@ -79,7 +79,7 @@ describe('validateAutomaton phase 1', () => {
     for (const [automaton, limit] of [
       [manyStates, 'statesMax'],
       [manyTransitions, 'transitionsPerStateMax'],
-      [manyActions, 'actionsPerTransitionFileMax'],
+      [manyActions, 'actionsPerTransitionMax'],
     ] as const) {
       const { errors } = validateAutomaton(automaton)
       expect(errors.map((e) => [e.code, e.params.limit])).toEqual([['LIMIT_EXCEEDED', limit]])

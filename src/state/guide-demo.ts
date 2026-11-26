@@ -40,9 +40,17 @@ export function followGuideStep(step: GuideStep, program: StoreApi<ProgramEditor
     case 'condition':
       s.setCondition(ruleId(d.state, d.rule), d.sensor, d.value)
       return true
-    case 'action':
-      s.setAction(ruleId(d.state, d.rule), d.action ?? undefined)
+    case 'action': {
+      const id = ruleId(d.state, d.rule)
+      const index = d.index ?? 0
+      const rule = a.transitions.find((t) => t.id === id)
+      if (d.action === null) {
+        // No action from here on: remove the rest of the sequence.
+        for (let i = (rule?.actions.length ?? 0) - 1; i >= index; i--)
+          program.getState().setActionAt(id, i, undefined)
+      } else program.getState().setActionAt(id, Math.min(index, rule?.actions.length ?? 0), d.action)
       return true
+    }
     case 'target':
       s.setTarget(ruleId(d.state, d.rule), d.to < 0 ? STOP_STATE_ID : stateId(d.to))
       return true

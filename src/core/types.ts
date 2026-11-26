@@ -158,6 +158,11 @@ export interface Level {
   readonly metadata: LevelMetadata
   /** Solved by a program (default) or by steering the panda directly, one action at a time. */
   readonly mode?: LevelMode
+  /**
+   * Program levels only: at most this many actions per rule (PD-011), usually 1, so that action
+   * sequences become chains of states. Missing: up to `LIMITS.actionsPerTransitionMax`.
+   */
+  readonly maxActionsPerRule?: number
   readonly sourceLevel?: { readonly id: string; readonly revision: number }
   /** Empty for acceptor levels: their beds are generated from `acceptor.words`. */
   readonly testCases: readonly TestCase[]
