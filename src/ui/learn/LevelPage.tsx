@@ -26,6 +26,7 @@ import { DebuggerPanel } from '../simulation/DebuggerPanel'
 import { SimulationWorldPane } from '../simulation/SimulationWorldPane'
 import { useMediaQuery } from '../useMediaQuery'
 import { useScrollTopOnViewChange } from '../useScrollTopOnViewChange'
+import { GuidePanel } from './GuidePanel'
 import { OnboardingGuide } from './OnboardingGuide'
 import { LevelStage } from './LevelStage'
 import { LevelSummary } from './LevelSummary'
@@ -179,7 +180,22 @@ function LevelWorkspace({
       </div>
     </header>
   )
+  const tutorial = level.guide?.mode === 'tutorial'
   const guide = showOnboarding ? <OnboardingGuide program={program} simulation={simulation} /> : null
+  // Step-by-step guide (PD-013): on wide screens above the program, on phones above every view.
+  const stepGuide =
+    level.guide === undefined ? null : (
+      <GuidePanel
+        key={levelId}
+        level={level}
+        guide={level.guide}
+        session={session}
+        program={program}
+        simulation={simulation}
+        view={view}
+        wide={wide}
+      />
+    )
   // Wide: task above the world. Narrow: the panda's line, then the world, then the task, so the
   // world is visible at once despite the detailed task texts (owner feedback on M5, ADR-035).
   const stage = (
@@ -224,13 +240,14 @@ function LevelWorkspace({
           <div className="sandbox-column">{stage}</div>
           <section className="sandbox-program" aria-labelledby="program-heading">
             <h2 id="program-heading">{t('sandbox.programHeading')}</h2>
+            {stepGuide}
             <Tabs
               levelId={levelId}
               views={['table', 'graph']}
               current={programView}
               label="sandbox.programViews"
             />
-            <ProgramPane store={program} simulation={simulation} view={programView} />
+            <ProgramPane store={program} simulation={simulation} helpAtStart={!tutorial} view={programView} />
           </section>
         </div>
         <DebuggerPanel
@@ -247,11 +264,12 @@ function LevelWorkspace({
     <main className="sandbox sandbox-narrow level-page" id="main">
       {header}
       <Tabs levelId={levelId} views={LEVEL_VIEWS} current={view} label="level.views" />
+      {stepGuide}
       {view === 'task' && stage}
       {(view === 'table' || view === 'graph') && (
         <section className="sandbox-program" aria-labelledby="program-heading">
           <h2 id="program-heading">{t(VIEW_LABELS[view])}</h2>
-          <ProgramPane store={program} simulation={simulation} view={view} />
+          <ProgramPane store={program} simulation={simulation} helpAtStart={!tutorial} view={view} />
         </section>
       )}
       {view === 'debugger' && (
@@ -270,7 +288,7 @@ function LevelWorkspace({
           <DebuggerPanel simulation={simulation} program={program} limitEditable={false} dock />
           <section className="debugger-program" aria-labelledby="debugger-program-heading">
             <h2 id="debugger-program-heading">{t('sandbox.programHeading')}</h2>
-            <ProgramPane store={program} simulation={simulation} view="table" />
+            <ProgramPane store={program} simulation={simulation} helpAtStart={!tutorial} view="table" />
           </section>
         </div>
       )}

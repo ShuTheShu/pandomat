@@ -17,6 +17,7 @@ import { currentAutomaton } from '../../state/program-editor'
 import { Icon } from '../icons'
 import { symbolLabel, verdictLabel, wordText } from '../program/acceptor-labels'
 import { SymbolGlyph, WordGlyphs } from '../simulation/WordBar'
+import '../styles/acceptor.css'
 
 const STATUS_TEXT = {
   pass: 'learn.tabStatus.pass',

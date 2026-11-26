@@ -908,6 +908,11 @@
     "testAllWords_other": "Alle {count} Wörter testen",
     "openCases": {
       "title": "Alle Wörter richtig. Es fehlt noch etwas:"
+    },
+    "summary": {
+      "heading": "Alle Beispielwörter",
+      "passedCount": "{passed} von {total} Wörtern richtig beurteilt.",
+      "locked": "Teste zuerst das gewählte Wort erfolgreich – dann kannst du alle Wörter auf einmal prüfen."
     }
   },
   "acceptorHelp": {
@@ -928,5 +933,21 @@
     "stepTest": "Teste ein Beispielwort und gehe mit „Einzelschritt“ Zeichen für Zeichen durch.",
     "graphStepConnect": "Ziehe vom Punkt am Rand eines Zustands zu einem anderen Zustand. So entsteht ein Pfeil für ein Zeichen.",
     "graphStepEdit": "Klicke auf einen Zustand. Rechts wählst du für jedes Zeichen den nächsten Zustand und das Wortende."
+  },
+  "guide": {
+    "here": "Hier!",
+    "newState": "Zustand {n}",
+    "whatNow": "Was muss ich jetzt tun?",
+    "close": "Hilfe schließen",
+    "tutorialHeading": "Anleitung: Schritt für Schritt",
+    "tutorialDone": "Geschafft! Du hast das Programm Schritt für Schritt gebaut. Teste jetzt alle Welten. Im nächsten Level baust du ein ähnliches Programm allein.",
+    "allDone": "Alles erledigt. Teste jetzt alle Welten.",
+    "progress": "Schritt {n} von {total}",
+    "goTo": {
+      "table": "Zur Tabelle",
+      "debugger": "Zum Debugger",
+      "task": "Zur Aufgabe"
+    },
+    "next": "Weiter"
   }
 }

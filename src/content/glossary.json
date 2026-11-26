@@ -164,6 +164,11 @@
       "id": "alphabet",
       "term": "Alphabet",
       "text": "Alle Zeichen, die in einem Wort vorkommen dürfen. Mit Blütensorten sind es drei: leer, rosa und weiß."
+    },
+    {
+      "id": "anleitung",
+      "term": "Anleitung",
+      "text": "Ein Level, das dir jeden Klick zeigt. Danach kommt eine ähnliche Aufgabe, die du allein löst. In den ersten Aufgaben hilft dir der Knopf „Was muss ich jetzt tun?“."
     }
   ]
 }

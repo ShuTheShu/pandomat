@@ -399,7 +399,61 @@
       "hints": [
         "Du brauchst keinen Sensor. Eine einzige Regel genügt.",
         "Die Regel führt „Blüte ablegen“ aus. Als Folgezustand wählst du „Stopp“."
-      ]
+      ],
+      "guide": {
+        "mode": "onRequest",
+        "steps": [
+          {
+            "text": "Jetzt bekommt {state0} eine Regel. Klicke unter {state0} auf „Regel … hinzufügen“.",
+            "target": {
+              "kind": "addRule",
+              "state": 0
+            },
+            "done": {
+              "type": "ruleCount",
+              "state": 0,
+              "min": 1
+            }
+          },
+          {
+            "text": "Wähle bei „Aktion“ den Eintrag „Blüte ablegen“.",
+            "target": {
+              "kind": "action",
+              "state": 0,
+              "rule": 0
+            },
+            "done": {
+              "type": "action",
+              "state": 0,
+              "rule": 0,
+              "action": "placeBlossom"
+            }
+          },
+          {
+            "text": "Wähle als Folgezustand „Stopp“.",
+            "target": {
+              "kind": "target",
+              "state": 0,
+              "rule": 0
+            },
+            "done": {
+              "type": "target",
+              "state": 0,
+              "rule": 0,
+              "to": -1
+            }
+          },
+          {
+            "text": "Dein Programm ist fertig. Klicke auf den grünen Knopf „… testen“ und schau dem Panda zu.",
+            "target": {
+              "kind": "testWorld"
+            },
+            "done": {
+              "type": "passed"
+            }
+          }
+        ]
+      }
     },
     {
       "format": "panda-garden-level",
@@ -495,7 +549,260 @@
       "hints": [
         "Gehst du gegen den Bonsai, schiebst du ihn ein Feld weiter.",
         "Eine Regel ohne Sensor: „Vorwärts“, dann Stopp."
-      ]
+      ],
+      "guide": {
+        "mode": "onRequest",
+        "steps": [
+          {
+            "text": "Jetzt bekommt {state0} eine Regel. Klicke unter {state0} auf „Regel … hinzufügen“.",
+            "target": {
+              "kind": "addRule",
+              "state": 0
+            },
+            "done": {
+              "type": "ruleCount",
+              "state": 0,
+              "min": 1
+            }
+          },
+          {
+            "text": "Wähle bei „Aktion“ den Eintrag „Vorwärts“. Gehst du gegen den Bonsai, schiebst du ihn.",
+            "target": {
+              "kind": "action",
+              "state": 0,
+              "rule": 0
+            },
+            "done": {
+              "type": "action",
+              "state": 0,
+              "rule": 0,
+              "action": "move"
+            }
+          },
+          {
+            "text": "Wähle als Folgezustand „Stopp“.",
+            "target": {
+              "kind": "target",
+              "state": 0,
+              "rule": 0
+            },
+            "done": {
+              "type": "target",
+              "state": 0,
+              "rule": 0,
+              "to": -1
+            }
+          },
+          {
+            "text": "Dein Programm ist fertig. Klicke auf den grünen Knopf „… testen“ und schau dem Panda zu.",
+            "target": {
+              "kind": "testWorld"
+            },
+            "done": {
+              "type": "passed"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L47-anleitung-zwei-schritte",
+      "revision": 1,
+      "metadata": {
+        "title": "Anleitung: Zwei Schritte",
+        "difficulty": 1,
+        "author": "Panda Garden",
+        "tags": ["anleitung", "zustaende"],
+        "story": "Zeig mir, wie man zwei Schritte programmiert!",
+        "description": "Gehe genau zwei Felder geradeaus und halte dann an. Jede Regel macht nur eine Aktion. Darum brauchst du zwei Zustände. Die Anleitung zeigt dir jeden Klick."
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 6,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [],
+            "bonsais": [],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 3,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 60
+        },
+        {
+          "id": "w2",
+          "name": "Nach Süden",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 4,
+            "height": 5,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 0,
+              "direction": "south"
+            },
+            "rocks": [],
+            "bonsais": [],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 1,
+                "y": 2
+              }
+            ]
+          },
+          "maxSteps": 60
+        }
+      ],
+      "hints": [
+        "Die Anleitung oben zeigt dir immer den nächsten Klick.",
+        "Zustand 1 geht vorwärts und dann zu Zustand 2. Zustand 2 geht vorwärts und dann zu „Stopp“."
+      ],
+      "guide": {
+        "mode": "tutorial",
+        "steps": [
+          {
+            "text": "Hier baust du dein Programm Schritt für Schritt. Lies jeden Schritt und tu, was dort steht. Der gelbe Rahmen zeigt dir, wo du klicken musst.",
+            "target": {
+              "kind": "none"
+            },
+            "done": {
+              "type": "confirm"
+            }
+          },
+          {
+            "text": "Jede Regel macht nur eine Aktion. Für zwei Schritte brauchst du deshalb zwei Zustände. Klicke auf „Zustand hinzufügen“.",
+            "target": {
+              "kind": "addState"
+            },
+            "done": {
+              "type": "stateCount",
+              "min": 2
+            }
+          },
+          {
+            "text": "Jetzt bekommt {state0} eine Regel. Klicke unter {state0} auf „Regel … hinzufügen“.",
+            "target": {
+              "kind": "addRule",
+              "state": 0
+            },
+            "done": {
+              "type": "ruleCount",
+              "state": 0,
+              "min": 1
+            }
+          },
+          {
+            "text": "Wähle bei „Aktion“ den Eintrag „Vorwärts“. So geht der Panda ein Feld weiter.",
+            "target": {
+              "kind": "action",
+              "state": 0,
+              "rule": 0
+            },
+            "done": {
+              "type": "action",
+              "state": 0,
+              "rule": 0,
+              "action": "move"
+            }
+          },
+          {
+            "text": "Wähle als Folgezustand {state1}. Dort macht der Panda im nächsten Schritt weiter.",
+            "target": {
+              "kind": "target",
+              "state": 0,
+              "rule": 0
+            },
+            "done": {
+              "type": "target",
+              "state": 0,
+              "rule": 0,
+              "to": 1
+            }
+          },
+          {
+            "text": "Auch {state1} braucht eine Regel. Klicke unter {state1} auf „Regel … hinzufügen“.",
+            "target": {
+              "kind": "addRule",
+              "state": 1
+            },
+            "done": {
+              "type": "ruleCount",
+              "state": 1,
+              "min": 1
+            }
+          },
+          {
+            "text": "Wähle bei „Aktion“ den Eintrag „Vorwärts“. Das ist der zweite Schritt.",
+            "target": {
+              "kind": "action",
+              "state": 1,
+              "rule": 0
+            },
+            "done": {
+              "type": "action",
+              "state": 1,
+              "rule": 0,
+              "action": "move"
+            }
+          },
+          {
+            "text": "Wähle als Folgezustand „Stopp“. Danach hört das Programm auf.",
+            "target": {
+              "kind": "target",
+              "state": 1,
+              "rule": 0
+            },
+            "done": {
+              "type": "target",
+              "state": 1,
+              "rule": 0,
+              "to": -1
+            }
+          },
+          {
+            "text": "Dein Programm ist fertig. Klicke auf den grünen Knopf „… testen“ und schau dem Panda zu.",
+            "target": {
+              "kind": "testWorld"
+            },
+            "done": {
+              "type": "passed"
+            }
+          }
+        ]
+      }
     },
     {
       "format": "panda-garden-level",
@@ -582,7 +889,161 @@
         "Du brauchst keinen Sensor.",
         "Lege drei Zustände an. Jeder hat eine Regel mit „Vorwärts“ und führt in den nächsten Zustand.",
         "Die Regel des dritten Zustands führt nach „Stopp“."
-      ]
+      ],
+      "guide": {
+        "mode": "onRequest",
+        "steps": [
+          {
+            "text": "Für drei Schritte brauchst du drei Zustände. Klicke auf „Zustand hinzufügen“.",
+            "target": {
+              "kind": "addState"
+            },
+            "done": {
+              "type": "stateCount",
+              "min": 2
+            }
+          },
+          {
+            "text": "Noch ein Zustand fehlt. Klicke auf „Zustand hinzufügen“.",
+            "target": {
+              "kind": "addState"
+            },
+            "done": {
+              "type": "stateCount",
+              "min": 3
+            }
+          },
+          {
+            "text": "Jetzt bekommt {state0} eine Regel. Klicke unter {state0} auf „Regel … hinzufügen“.",
+            "target": {
+              "kind": "addRule",
+              "state": 0
+            },
+            "done": {
+              "type": "ruleCount",
+              "state": 0,
+              "min": 1
+            }
+          },
+          {
+            "text": "Wähle bei „Aktion“ den Eintrag „Vorwärts“.",
+            "target": {
+              "kind": "action",
+              "state": 0,
+              "rule": 0
+            },
+            "done": {
+              "type": "action",
+              "state": 0,
+              "rule": 0,
+              "action": "move"
+            }
+          },
+          {
+            "text": "Wähle als Folgezustand {state1}.",
+            "target": {
+              "kind": "target",
+              "state": 0,
+              "rule": 0
+            },
+            "done": {
+              "type": "target",
+              "state": 0,
+              "rule": 0,
+              "to": 1
+            }
+          },
+          {
+            "text": "Jetzt bekommt {state1} eine Regel. Klicke unter {state1} auf „Regel … hinzufügen“.",
+            "target": {
+              "kind": "addRule",
+              "state": 1
+            },
+            "done": {
+              "type": "ruleCount",
+              "state": 1,
+              "min": 1
+            }
+          },
+          {
+            "text": "Wähle bei „Aktion“ den Eintrag „Vorwärts“.",
+            "target": {
+              "kind": "action",
+              "state": 1,
+              "rule": 0
+            },
+            "done": {
+              "type": "action",
+              "state": 1,
+              "rule": 0,
+              "action": "move"
+            }
+          },
+          {
+            "text": "Wähle als Folgezustand {state2}.",
+            "target": {
+              "kind": "target",
+              "state": 1,
+              "rule": 0
+            },
+            "done": {
+              "type": "target",
+              "state": 1,
+              "rule": 0,
+              "to": 2
+            }
+          },
+          {
+            "text": "Jetzt bekommt {state2} eine Regel. Klicke unter {state2} auf „Regel … hinzufügen“.",
+            "target": {
+              "kind": "addRule",
+              "state": 2
+            },
+            "done": {
+              "type": "ruleCount",
+              "state": 2,
+              "min": 1
+            }
+          },
+          {
+            "text": "Wähle bei „Aktion“ den Eintrag „Vorwärts“.",
+            "target": {
+              "kind": "action",
+              "state": 2,
+              "rule": 0
+            },
+            "done": {
+              "type": "action",
+              "state": 2,
+              "rule": 0,
+              "action": "move"
+            }
+          },
+          {
+            "text": "Wähle als Folgezustand „Stopp“.",
+            "target": {
+              "kind": "target",
+              "state": 2,
+              "rule": 0
+            },
+            "done": {
+              "type": "target",
+              "state": 2,
+              "rule": 0,
+              "to": -1
+            }
+          },
+          {
+            "text": "Dein Programm ist fertig. Klicke auf den grünen Knopf „… testen“ und schau dem Panda zu.",
+            "target": {
+              "kind": "testWorld"
+            },
+            "done": {
+              "type": "passed"
+            }
+          }
+        ]
+      }
     },
     {
       "format": "panda-garden-level",
@@ -685,7 +1146,475 @@
         "Zweimal „Links drehen“ ist eine halbe Drehung.",
         "Du brauchst fünf Zustände: Links drehen, Links drehen, Vorwärts, Vorwärts, Blüte aufheben.",
         "Die Regel des letzten Zustands hebt die Blüte auf und führt nach „Stopp“."
-      ]
+      ],
+      "guide": {
+        "mode": "onRequest",
+        "steps": [
+          {
+            "text": "Fünf Aktionen brauchen fünf Zustände: links, links, vorwärts, vorwärts, aufheben. Lege so viele an. Klicke auf „Zustand hinzufügen“.",
+            "target": {
+              "kind": "addState"
+            },
+            "done": {
+              "type": "stateCount",
+              "min": 5
+            }
+          },
+          {
+            "text": "Jetzt bekommt {state0} eine Regel. Klicke unter {state0} auf „Regel … hinzufügen“.",
+            "target": {
+              "kind": "addRule",
+              "state": 0
+            },
+            "done": {
+              "type": "ruleCount",
+              "state": 0,
+              "min": 1
+            }
+          },
+          {
+            "text": "Wähle bei „Aktion“ den Eintrag „Links drehen“.",
+            "target": {
+              "kind": "action",
+              "state": 0,
+              "rule": 0
+            },
+            "done": {
+              "type": "action",
+              "state": 0,
+              "rule": 0,
+              "action": "turnLeft"
+            }
+          },
+          {
+            "text": "Wähle als Folgezustand {state1}.",
+            "target": {
+              "kind": "target",
+              "state": 0,
+              "rule": 0
+            },
+            "done": {
+              "type": "target",
+              "state": 0,
+              "rule": 0,
+              "to": 1
+            }
+          },
+          {
+            "text": "Jetzt bekommt {state1} eine Regel. Klicke unter {state1} auf „Regel … hinzufügen“.",
+            "target": {
+              "kind": "addRule",
+              "state": 1
+            },
+            "done": {
+              "type": "ruleCount",
+              "state": 1,
+              "min": 1
+            }
+          },
+          {
+            "text": "Wähle bei „Aktion“ den Eintrag „Links drehen“. Zweimal links drehen ist eine halbe Drehung.",
+            "target": {
+              "kind": "action",
+              "state": 1,
+              "rule": 0
+            },
+            "done": {
+              "type": "action",
+              "state": 1,
+              "rule": 0,
+              "action": "turnLeft"
+            }
+          },
+          {
+            "text": "Wähle als Folgezustand {state2}.",
+            "target": {
+              "kind": "target",
+              "state": 1,
+              "rule": 0
+            },
+            "done": {
+              "type": "target",
+              "state": 1,
+              "rule": 0,
+              "to": 2
+            }
+          },
+          {
+            "text": "Jetzt bekommt {state2} eine Regel. Klicke unter {state2} auf „Regel … hinzufügen“.",
+            "target": {
+              "kind": "addRule",
+              "state": 2
+            },
+            "done": {
+              "type": "ruleCount",
+              "state": 2,
+              "min": 1
+            }
+          },
+          {
+            "text": "Wähle bei „Aktion“ den Eintrag „Vorwärts“.",
+            "target": {
+              "kind": "action",
+              "state": 2,
+              "rule": 0
+            },
+            "done": {
+              "type": "action",
+              "state": 2,
+              "rule": 0,
+              "action": "move"
+            }
+          },
+          {
+            "text": "Wähle als Folgezustand {state3}.",
+            "target": {
+              "kind": "target",
+              "state": 2,
+              "rule": 0
+            },
+            "done": {
+              "type": "target",
+              "state": 2,
+              "rule": 0,
+              "to": 3
+            }
+          },
+          {
+            "text": "Jetzt bekommt {state3} eine Regel. Klicke unter {state3} auf „Regel … hinzufügen“.",
+            "target": {
+              "kind": "addRule",
+              "state": 3
+            },
+            "done": {
+              "type": "ruleCount",
+              "state": 3,
+              "min": 1
+            }
+          },
+          {
+            "text": "Wähle bei „Aktion“ den Eintrag „Vorwärts“.",
+            "target": {
+              "kind": "action",
+              "state": 3,
+              "rule": 0
+            },
+            "done": {
+              "type": "action",
+              "state": 3,
+              "rule": 0,
+              "action": "move"
+            }
+          },
+          {
+            "text": "Wähle als Folgezustand {state4}.",
+            "target": {
+              "kind": "target",
+              "state": 3,
+              "rule": 0
+            },
+            "done": {
+              "type": "target",
+              "state": 3,
+              "rule": 0,
+              "to": 4
+            }
+          },
+          {
+            "text": "Jetzt bekommt {state4} eine Regel. Klicke unter {state4} auf „Regel … hinzufügen“.",
+            "target": {
+              "kind": "addRule",
+              "state": 4
+            },
+            "done": {
+              "type": "ruleCount",
+              "state": 4,
+              "min": 1
+            }
+          },
+          {
+            "text": "Wähle bei „Aktion“ den Eintrag „Blüte aufheben“.",
+            "target": {
+              "kind": "action",
+              "state": 4,
+              "rule": 0
+            },
+            "done": {
+              "type": "action",
+              "state": 4,
+              "rule": 0,
+              "action": "pickBlossom"
+            }
+          },
+          {
+            "text": "Wähle als Folgezustand „Stopp“.",
+            "target": {
+              "kind": "target",
+              "state": 4,
+              "rule": 0
+            },
+            "done": {
+              "type": "target",
+              "state": 4,
+              "rule": 0,
+              "to": -1
+            }
+          },
+          {
+            "text": "Dein Programm ist fertig. Klicke auf den grünen Knopf „… testen“ und schau dem Panda zu.",
+            "target": {
+              "kind": "testWorld"
+            },
+            "done": {
+              "type": "passed"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L48-anleitung-bis-zum-felsen",
+      "revision": 1,
+      "metadata": {
+        "title": "Anleitung: Bis zum Felsen",
+        "difficulty": 1,
+        "author": "Panda Garden",
+        "tags": ["anleitung", "sensoren"],
+        "story": "Ich schaue nach vorn, bevor ich gehe.",
+        "description": "Vor dir steht ein Felsen, in jeder Welt anders weit weg. Gehe vorwärts, bis der Felsen direkt vor dir steht. Dann halte an. Die Anleitung zeigt dir, wie ein Sensor hilft."
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 7,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 4,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 3,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 60
+        },
+        {
+          "id": "w2",
+          "name": "Nah",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 5,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 3,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 2,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 60
+        }
+      ],
+      "hints": [
+        "Die Anleitung oben zeigt dir immer den nächsten Klick.",
+        "Zwei Regeln: Kein Felsen vorne heißt vorwärts. Felsen vorne heißt Stopp."
+      ],
+      "guide": {
+        "mode": "tutorial",
+        "steps": [
+          {
+            "text": "Hier baust du dein Programm Schritt für Schritt. Lies jeden Schritt und tu, was dort steht. Der gelbe Rahmen zeigt dir, wo du klicken musst.",
+            "target": {
+              "kind": "none"
+            },
+            "done": {
+              "type": "confirm"
+            }
+          },
+          {
+            "text": "Der Felsen ist in jeder Welt anders weit weg. Darum soll der Panda nach vorn schauen. Setze bei {state0} den Haken bei „Felsen vorne“.",
+            "target": {
+              "kind": "sensor",
+              "state": 0,
+              "sensor": "rockFront"
+            },
+            "done": {
+              "type": "sensors",
+              "state": 0,
+              "sensors": ["rockFront"]
+            }
+          },
+          {
+            "text": "Die erste Regel ist für freien Weg. Klicke unter {state0} auf „Regel … hinzufügen“.",
+            "target": {
+              "kind": "addRule",
+              "state": 0
+            },
+            "done": {
+              "type": "ruleCount",
+              "state": 0,
+              "min": 1
+            }
+          },
+          {
+            "text": "Stelle bei „Felsen vorne“ den Wert „nein“ ein. Die Regel gilt also, wenn vorne frei ist.",
+            "target": {
+              "kind": "condition",
+              "state": 0,
+              "rule": 0,
+              "sensor": "rockFront"
+            },
+            "done": {
+              "type": "condition",
+              "state": 0,
+              "rule": 0,
+              "sensor": "rockFront",
+              "value": false
+            }
+          },
+          {
+            "text": "Wähle bei „Aktion“ den Eintrag „Vorwärts“.",
+            "target": {
+              "kind": "action",
+              "state": 0,
+              "rule": 0
+            },
+            "done": {
+              "type": "action",
+              "state": 0,
+              "rule": 0,
+              "action": "move"
+            }
+          },
+          {
+            "text": "Wähle als Folgezustand {state0}. So bleibt der Panda im selben Zustand und schaut beim nächsten Schritt wieder nach vorn.",
+            "target": {
+              "kind": "target",
+              "state": 0,
+              "rule": 0
+            },
+            "done": {
+              "type": "target",
+              "state": 0,
+              "rule": 0,
+              "to": 0
+            }
+          },
+          {
+            "text": "Die zweite Regel ist für den Felsen. Klicke noch einmal auf „Regel … hinzufügen“.",
+            "target": {
+              "kind": "addRule",
+              "state": 0
+            },
+            "done": {
+              "type": "ruleCount",
+              "state": 0,
+              "min": 2
+            }
+          },
+          {
+            "text": "Stelle bei der neuen Regel „Felsen vorne“ auf „ja“.",
+            "target": {
+              "kind": "condition",
+              "state": 0,
+              "rule": 1,
+              "sensor": "rockFront"
+            },
+            "done": {
+              "type": "condition",
+              "state": 0,
+              "rule": 1,
+              "sensor": "rockFront",
+              "value": true
+            }
+          },
+          {
+            "text": "Wähle bei „Aktion“ den Eintrag „keine Aktion“. Vor dem Felsen soll der Panda nichts mehr tun.",
+            "target": {
+              "kind": "action",
+              "state": 0,
+              "rule": 1
+            },
+            "done": {
+              "type": "action",
+              "state": 0,
+              "rule": 1,
+              "action": null
+            }
+          },
+          {
+            "text": "Wähle als Folgezustand „Stopp“. Jetzt hält der Panda vor dem Felsen an.",
+            "target": {
+              "kind": "target",
+              "state": 0,
+              "rule": 1
+            },
+            "done": {
+              "type": "target",
+              "state": 0,
+              "rule": 1,
+              "to": -1
+            }
+          },
+          {
+            "text": "Dein Programm ist fertig. Klicke auf den grünen Knopf „… testen“ und schau dem Panda zu.",
+            "target": {
+              "kind": "testWorld"
+            },
+            "done": {
+              "type": "passed"
+            }
+          }
+        ]
+      }
     },
     {
       "format": "panda-garden-level",
@@ -782,7 +1711,146 @@
         "Der Sensor „Felsen vorne“ sagt dir, ob direkt vor dir ein Felsen steht.",
         "Du brauchst zwei Regeln. Kein Felsen vorne: Vorwärts und im selben Zustand bleiben.",
         "Felsen vorne: keine Aktion, Folgezustand „Stopp“."
-      ]
+      ],
+      "guide": {
+        "mode": "onRequest",
+        "steps": [
+          {
+            "text": "Der Felsen ist in jeder Welt anders weit weg. Setze bei {state0} den Haken bei „Felsen vorne“.",
+            "target": {
+              "kind": "sensor",
+              "state": 0,
+              "sensor": "rockFront"
+            },
+            "done": {
+              "type": "sensors",
+              "state": 0,
+              "sensors": ["rockFront"]
+            }
+          },
+          {
+            "text": "Jetzt bekommt {state0} eine Regel. Klicke unter {state0} auf „Regel … hinzufügen“.",
+            "target": {
+              "kind": "addRule",
+              "state": 0
+            },
+            "done": {
+              "type": "ruleCount",
+              "state": 0,
+              "min": 1
+            }
+          },
+          {
+            "text": "Stelle „Felsen vorne“ auf „nein“.",
+            "target": {
+              "kind": "condition",
+              "state": 0,
+              "rule": 0,
+              "sensor": "rockFront"
+            },
+            "done": {
+              "type": "condition",
+              "state": 0,
+              "rule": 0,
+              "sensor": "rockFront",
+              "value": false
+            }
+          },
+          {
+            "text": "Wähle bei „Aktion“ den Eintrag „Vorwärts“.",
+            "target": {
+              "kind": "action",
+              "state": 0,
+              "rule": 0
+            },
+            "done": {
+              "type": "action",
+              "state": 0,
+              "rule": 0,
+              "action": "move"
+            }
+          },
+          {
+            "text": "Wähle als Folgezustand {state0}.",
+            "target": {
+              "kind": "target",
+              "state": 0,
+              "rule": 0
+            },
+            "done": {
+              "type": "target",
+              "state": 0,
+              "rule": 0,
+              "to": 0
+            }
+          },
+          {
+            "text": "Jetzt die Regel für den Felsen: Klicke noch einmal auf „Regel … hinzufügen“.",
+            "target": {
+              "kind": "addRule",
+              "state": 0
+            },
+            "done": {
+              "type": "ruleCount",
+              "state": 0,
+              "min": 2
+            }
+          },
+          {
+            "text": "Stelle „Felsen vorne“ auf „ja“.",
+            "target": {
+              "kind": "condition",
+              "state": 0,
+              "rule": 1,
+              "sensor": "rockFront"
+            },
+            "done": {
+              "type": "condition",
+              "state": 0,
+              "rule": 1,
+              "sensor": "rockFront",
+              "value": true
+            }
+          },
+          {
+            "text": "Wähle bei „Aktion“ den Eintrag „keine Aktion“.",
+            "target": {
+              "kind": "action",
+              "state": 0,
+              "rule": 1
+            },
+            "done": {
+              "type": "action",
+              "state": 0,
+              "rule": 1,
+              "action": null
+            }
+          },
+          {
+            "text": "Wähle als Folgezustand „Stopp“.",
+            "target": {
+              "kind": "target",
+              "state": 0,
+              "rule": 1
+            },
+            "done": {
+              "type": "target",
+              "state": 0,
+              "rule": 1,
+              "to": -1
+            }
+          },
+          {
+            "text": "Dein Programm ist fertig. Klicke auf den grünen Knopf „… testen“ und schau dem Panda zu.",
+            "target": {
+              "kind": "testWorld"
+            },
+            "done": {
+              "type": "passed"
+            }
+          }
+        ]
+      }
     },
     {
       "format": "panda-garden-level",
@@ -874,7 +1942,146 @@
       "hints": [
         "Der Sensor „Auf Blüte“ sagt dir, ob du gerade auf einer Blüte stehst.",
         "Nicht auf Blüte: Vorwärts. Auf Blüte: Blüte aufheben und Stopp."
-      ]
+      ],
+      "guide": {
+        "mode": "onRequest",
+        "steps": [
+          {
+            "text": "Der Panda soll merken, wann er auf der Blüte steht. Setze bei {state0} den Haken bei „Auf Blüte“.",
+            "target": {
+              "kind": "sensor",
+              "state": 0,
+              "sensor": "onBlossom"
+            },
+            "done": {
+              "type": "sensors",
+              "state": 0,
+              "sensors": ["onBlossom"]
+            }
+          },
+          {
+            "text": "Jetzt bekommt {state0} eine Regel. Klicke unter {state0} auf „Regel … hinzufügen“.",
+            "target": {
+              "kind": "addRule",
+              "state": 0
+            },
+            "done": {
+              "type": "ruleCount",
+              "state": 0,
+              "min": 1
+            }
+          },
+          {
+            "text": "Stelle „Auf Blüte“ auf „nein“.",
+            "target": {
+              "kind": "condition",
+              "state": 0,
+              "rule": 0,
+              "sensor": "onBlossom"
+            },
+            "done": {
+              "type": "condition",
+              "state": 0,
+              "rule": 0,
+              "sensor": "onBlossom",
+              "value": false
+            }
+          },
+          {
+            "text": "Wähle bei „Aktion“ den Eintrag „Vorwärts“.",
+            "target": {
+              "kind": "action",
+              "state": 0,
+              "rule": 0
+            },
+            "done": {
+              "type": "action",
+              "state": 0,
+              "rule": 0,
+              "action": "move"
+            }
+          },
+          {
+            "text": "Wähle als Folgezustand {state0}.",
+            "target": {
+              "kind": "target",
+              "state": 0,
+              "rule": 0
+            },
+            "done": {
+              "type": "target",
+              "state": 0,
+              "rule": 0,
+              "to": 0
+            }
+          },
+          {
+            "text": "Jetzt die Regel für die Blüte: Klicke noch einmal auf „Regel … hinzufügen“.",
+            "target": {
+              "kind": "addRule",
+              "state": 0
+            },
+            "done": {
+              "type": "ruleCount",
+              "state": 0,
+              "min": 2
+            }
+          },
+          {
+            "text": "Stelle „Auf Blüte“ auf „ja“.",
+            "target": {
+              "kind": "condition",
+              "state": 0,
+              "rule": 1,
+              "sensor": "onBlossom"
+            },
+            "done": {
+              "type": "condition",
+              "state": 0,
+              "rule": 1,
+              "sensor": "onBlossom",
+              "value": true
+            }
+          },
+          {
+            "text": "Wähle bei „Aktion“ den Eintrag „Blüte aufheben“.",
+            "target": {
+              "kind": "action",
+              "state": 0,
+              "rule": 1
+            },
+            "done": {
+              "type": "action",
+              "state": 0,
+              "rule": 1,
+              "action": "pickBlossom"
+            }
+          },
+          {
+            "text": "Wähle als Folgezustand „Stopp“.",
+            "target": {
+              "kind": "target",
+              "state": 0,
+              "rule": 1
+            },
+            "done": {
+              "type": "target",
+              "state": 0,
+              "rule": 1,
+              "to": -1
+            }
+          },
+          {
+            "text": "Dein Programm ist fertig. Klicke auf den grünen Knopf „… testen“ und schau dem Panda zu.",
+            "target": {
+              "kind": "testWorld"
+            },
+            "done": {
+              "type": "passed"
+            }
+          }
+        ]
+      }
     },
     {
       "format": "panda-garden-level",
@@ -1636,6 +2843,410 @@
     {
       "format": "panda-garden-level",
       "schemaVersion": 1,
+      "id": "L49-anleitung-erst-bluete-dann-felsen",
+      "revision": 1,
+      "metadata": {
+        "title": "Anleitung: Erst Blüte, dann Felsen",
+        "difficulty": 2,
+        "author": "Panda Garden",
+        "tags": ["anleitung", "zustaende"],
+        "story": "Erst die Blüte, dann der Felsen – ich merke mir, was schon geschafft ist.",
+        "description": "Vor dir liegt eine Blüte, dahinter steht ein Felsen. Gehe zur Blüte und hebe sie auf. Gehe dann weiter, bis der Felsen direkt vor dir steht, und halte an. Ein zweiter Zustand merkt sich: Die Blüte habe ich schon."
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 8,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 6,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 2,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              },
+              {
+                "type": "pandaAt",
+                "x": 5,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 60
+        },
+        {
+          "id": "w2",
+          "name": "Blüte am Felsen",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 6,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 4,
+                "y": 1
+              }
+            ],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 3,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              },
+              {
+                "type": "pandaAt",
+                "x": 3,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 60
+        }
+      ],
+      "hints": [
+        "Die Anleitung oben zeigt dir immer den nächsten Klick.",
+        "Zustand 1 sucht die Blüte. Nach dem Aufheben geht es in Zustand 2. Zustand 2 sucht den Felsen."
+      ],
+      "guide": {
+        "mode": "tutorial",
+        "steps": [
+          {
+            "text": "Hier baust du dein Programm Schritt für Schritt. Lies jeden Schritt und tu, was dort steht. Der gelbe Rahmen zeigt dir, wo du klicken musst.",
+            "target": {
+              "kind": "none"
+            },
+            "done": {
+              "type": "confirm"
+            }
+          },
+          {
+            "text": "Die Aufgabe hat zwei Teile: erst die Blüte suchen, dann den Felsen. Jeder Teil bekommt einen eigenen Zustand.",
+            "target": {
+              "kind": "none"
+            },
+            "done": {
+              "type": "confirm"
+            }
+          },
+          {
+            "text": "Für den zweiten Teil brauchst du einen zweiten Zustand. Klicke auf „Zustand hinzufügen“.",
+            "target": {
+              "kind": "addState"
+            },
+            "done": {
+              "type": "stateCount",
+              "min": 2
+            }
+          },
+          {
+            "text": "In {state0} sucht der Panda die Blüte. Setze bei {state0} den Haken bei „Auf Blüte“.",
+            "target": {
+              "kind": "sensor",
+              "state": 0,
+              "sensor": "onBlossom"
+            },
+            "done": {
+              "type": "sensors",
+              "state": 0,
+              "sensors": ["onBlossom"]
+            }
+          },
+          {
+            "text": "Erste Regel: noch keine Blüte. Klicke unter {state0} auf „Regel … hinzufügen“.",
+            "target": {
+              "kind": "addRule",
+              "state": 0
+            },
+            "done": {
+              "type": "ruleCount",
+              "state": 0,
+              "min": 1
+            }
+          },
+          {
+            "text": "Stelle „Auf Blüte“ auf „nein“.",
+            "target": {
+              "kind": "condition",
+              "state": 0,
+              "rule": 0,
+              "sensor": "onBlossom"
+            },
+            "done": {
+              "type": "condition",
+              "state": 0,
+              "rule": 0,
+              "sensor": "onBlossom",
+              "value": false
+            }
+          },
+          {
+            "text": "Wähle bei „Aktion“ den Eintrag „Vorwärts“.",
+            "target": {
+              "kind": "action",
+              "state": 0,
+              "rule": 0
+            },
+            "done": {
+              "type": "action",
+              "state": 0,
+              "rule": 0,
+              "action": "move"
+            }
+          },
+          {
+            "text": "Wähle als Folgezustand {state0}. Der Panda sucht weiter.",
+            "target": {
+              "kind": "target",
+              "state": 0,
+              "rule": 0
+            },
+            "done": {
+              "type": "target",
+              "state": 0,
+              "rule": 0,
+              "to": 0
+            }
+          },
+          {
+            "text": "Zweite Regel: Der Panda steht auf der Blüte. Klicke noch einmal auf „Regel … hinzufügen“.",
+            "target": {
+              "kind": "addRule",
+              "state": 0
+            },
+            "done": {
+              "type": "ruleCount",
+              "state": 0,
+              "min": 2
+            }
+          },
+          {
+            "text": "Stelle bei der neuen Regel „Auf Blüte“ auf „ja“.",
+            "target": {
+              "kind": "condition",
+              "state": 0,
+              "rule": 1,
+              "sensor": "onBlossom"
+            },
+            "done": {
+              "type": "condition",
+              "state": 0,
+              "rule": 1,
+              "sensor": "onBlossom",
+              "value": true
+            }
+          },
+          {
+            "text": "Wähle bei „Aktion“ den Eintrag „Blüte aufheben“.",
+            "target": {
+              "kind": "action",
+              "state": 0,
+              "rule": 1
+            },
+            "done": {
+              "type": "action",
+              "state": 0,
+              "rule": 1,
+              "action": "pickBlossom"
+            }
+          },
+          {
+            "text": "Wähle als Folgezustand {state1}. Das ist der Zustandswechsel: Ab jetzt weiß das Programm, dass die Blüte aufgehoben ist.",
+            "target": {
+              "kind": "target",
+              "state": 0,
+              "rule": 1
+            },
+            "done": {
+              "type": "target",
+              "state": 0,
+              "rule": 1,
+              "to": 1
+            }
+          },
+          {
+            "text": "In {state1} sucht der Panda den Felsen. Setze bei {state1} den Haken bei „Felsen vorne“.",
+            "target": {
+              "kind": "sensor",
+              "state": 1,
+              "sensor": "rockFront"
+            },
+            "done": {
+              "type": "sensors",
+              "state": 1,
+              "sensors": ["rockFront"]
+            }
+          },
+          {
+            "text": "Klicke unter {state1} auf „Regel … hinzufügen“.",
+            "target": {
+              "kind": "addRule",
+              "state": 1
+            },
+            "done": {
+              "type": "ruleCount",
+              "state": 1,
+              "min": 1
+            }
+          },
+          {
+            "text": "Stelle „Felsen vorne“ auf „nein“.",
+            "target": {
+              "kind": "condition",
+              "state": 1,
+              "rule": 0,
+              "sensor": "rockFront"
+            },
+            "done": {
+              "type": "condition",
+              "state": 1,
+              "rule": 0,
+              "sensor": "rockFront",
+              "value": false
+            }
+          },
+          {
+            "text": "Wähle bei „Aktion“ den Eintrag „Vorwärts“.",
+            "target": {
+              "kind": "action",
+              "state": 1,
+              "rule": 0
+            },
+            "done": {
+              "type": "action",
+              "state": 1,
+              "rule": 0,
+              "action": "move"
+            }
+          },
+          {
+            "text": "Wähle als Folgezustand {state1}.",
+            "target": {
+              "kind": "target",
+              "state": 1,
+              "rule": 0
+            },
+            "done": {
+              "type": "target",
+              "state": 1,
+              "rule": 0,
+              "to": 1
+            }
+          },
+          {
+            "text": "Noch eine Regel für den Felsen. Klicke wieder auf „Regel … hinzufügen“.",
+            "target": {
+              "kind": "addRule",
+              "state": 1
+            },
+            "done": {
+              "type": "ruleCount",
+              "state": 1,
+              "min": 2
+            }
+          },
+          {
+            "text": "Stelle „Felsen vorne“ auf „ja“.",
+            "target": {
+              "kind": "condition",
+              "state": 1,
+              "rule": 1,
+              "sensor": "rockFront"
+            },
+            "done": {
+              "type": "condition",
+              "state": 1,
+              "rule": 1,
+              "sensor": "rockFront",
+              "value": true
+            }
+          },
+          {
+            "text": "Wähle bei „Aktion“ den Eintrag „keine Aktion“.",
+            "target": {
+              "kind": "action",
+              "state": 1,
+              "rule": 1
+            },
+            "done": {
+              "type": "action",
+              "state": 1,
+              "rule": 1,
+              "action": null
+            }
+          },
+          {
+            "text": "Wähle als Folgezustand „Stopp“.",
+            "target": {
+              "kind": "target",
+              "state": 1,
+              "rule": 1
+            },
+            "done": {
+              "type": "target",
+              "state": 1,
+              "rule": 1,
+              "to": -1
+            }
+          },
+          {
+            "text": "Dein Programm ist fertig. Klicke auf den grünen Knopf „… testen“ und schau dem Panda zu.",
+            "target": {
+              "kind": "testWorld"
+            },
+            "done": {
+              "type": "passed"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
       "id": "L08-bluete-zum-bonsai",
       "revision": 1,
       "metadata": {
@@ -1748,7 +3359,281 @@
         "Ein Zustand sucht die Blüte, ein zweiter sucht den Bonsai.",
         "Der Sensor „Bonsai vorne“ hilft dir beim Anhalten.",
         "Der zweite Zustand beginnt, sobald du die Blüte aufgehoben hast."
-      ]
+      ],
+      "guide": {
+        "mode": "onRequest",
+        "steps": [
+          {
+            "text": "Ein Zustand sucht die Blüte, ein zweiter den Bonsai. Klicke auf „Zustand hinzufügen“.",
+            "target": {
+              "kind": "addState"
+            },
+            "done": {
+              "type": "stateCount",
+              "min": 2
+            }
+          },
+          {
+            "text": "In {state0} sucht der Panda die Blüte. Setze bei {state0} den Haken bei „Auf Blüte“.",
+            "target": {
+              "kind": "sensor",
+              "state": 0,
+              "sensor": "onBlossom"
+            },
+            "done": {
+              "type": "sensors",
+              "state": 0,
+              "sensors": ["onBlossom"]
+            }
+          },
+          {
+            "text": "Jetzt bekommt {state0} eine Regel. Klicke unter {state0} auf „Regel … hinzufügen“.",
+            "target": {
+              "kind": "addRule",
+              "state": 0
+            },
+            "done": {
+              "type": "ruleCount",
+              "state": 0,
+              "min": 1
+            }
+          },
+          {
+            "text": "Stelle „Auf Blüte“ auf „nein“.",
+            "target": {
+              "kind": "condition",
+              "state": 0,
+              "rule": 0,
+              "sensor": "onBlossom"
+            },
+            "done": {
+              "type": "condition",
+              "state": 0,
+              "rule": 0,
+              "sensor": "onBlossom",
+              "value": false
+            }
+          },
+          {
+            "text": "Wähle bei „Aktion“ den Eintrag „Vorwärts“.",
+            "target": {
+              "kind": "action",
+              "state": 0,
+              "rule": 0
+            },
+            "done": {
+              "type": "action",
+              "state": 0,
+              "rule": 0,
+              "action": "move"
+            }
+          },
+          {
+            "text": "Wähle als Folgezustand {state0}.",
+            "target": {
+              "kind": "target",
+              "state": 0,
+              "rule": 0
+            },
+            "done": {
+              "type": "target",
+              "state": 0,
+              "rule": 0,
+              "to": 0
+            }
+          },
+          {
+            "text": "Noch eine Regel für die Blüte: Klicke wieder auf „Regel … hinzufügen“.",
+            "target": {
+              "kind": "addRule",
+              "state": 0
+            },
+            "done": {
+              "type": "ruleCount",
+              "state": 0,
+              "min": 2
+            }
+          },
+          {
+            "text": "Stelle „Auf Blüte“ auf „ja“.",
+            "target": {
+              "kind": "condition",
+              "state": 0,
+              "rule": 1,
+              "sensor": "onBlossom"
+            },
+            "done": {
+              "type": "condition",
+              "state": 0,
+              "rule": 1,
+              "sensor": "onBlossom",
+              "value": true
+            }
+          },
+          {
+            "text": "Wähle bei „Aktion“ den Eintrag „Blüte aufheben“.",
+            "target": {
+              "kind": "action",
+              "state": 0,
+              "rule": 1
+            },
+            "done": {
+              "type": "action",
+              "state": 0,
+              "rule": 1,
+              "action": "pickBlossom"
+            }
+          },
+          {
+            "text": "Wähle als Folgezustand {state1}. Jetzt wechselt der Panda in den Zustand, der den Bonsai sucht.",
+            "target": {
+              "kind": "target",
+              "state": 0,
+              "rule": 1
+            },
+            "done": {
+              "type": "target",
+              "state": 0,
+              "rule": 1,
+              "to": 1
+            }
+          },
+          {
+            "text": "In {state1} sucht der Panda den Bonsai. Setze bei {state1} den Haken bei „Bonsai vorne“.",
+            "target": {
+              "kind": "sensor",
+              "state": 1,
+              "sensor": "bonsaiFront"
+            },
+            "done": {
+              "type": "sensors",
+              "state": 1,
+              "sensors": ["bonsaiFront"]
+            }
+          },
+          {
+            "text": "Jetzt bekommt {state1} eine Regel. Klicke unter {state1} auf „Regel … hinzufügen“.",
+            "target": {
+              "kind": "addRule",
+              "state": 1
+            },
+            "done": {
+              "type": "ruleCount",
+              "state": 1,
+              "min": 1
+            }
+          },
+          {
+            "text": "Stelle „Bonsai vorne“ auf „nein“.",
+            "target": {
+              "kind": "condition",
+              "state": 1,
+              "rule": 0,
+              "sensor": "bonsaiFront"
+            },
+            "done": {
+              "type": "condition",
+              "state": 1,
+              "rule": 0,
+              "sensor": "bonsaiFront",
+              "value": false
+            }
+          },
+          {
+            "text": "Wähle bei „Aktion“ den Eintrag „Vorwärts“.",
+            "target": {
+              "kind": "action",
+              "state": 1,
+              "rule": 0
+            },
+            "done": {
+              "type": "action",
+              "state": 1,
+              "rule": 0,
+              "action": "move"
+            }
+          },
+          {
+            "text": "Wähle als Folgezustand {state1}.",
+            "target": {
+              "kind": "target",
+              "state": 1,
+              "rule": 0
+            },
+            "done": {
+              "type": "target",
+              "state": 1,
+              "rule": 0,
+              "to": 1
+            }
+          },
+          {
+            "text": "Noch eine Regel für den Bonsai: Klicke wieder auf „Regel … hinzufügen“.",
+            "target": {
+              "kind": "addRule",
+              "state": 1
+            },
+            "done": {
+              "type": "ruleCount",
+              "state": 1,
+              "min": 2
+            }
+          },
+          {
+            "text": "Stelle „Bonsai vorne“ auf „ja“.",
+            "target": {
+              "kind": "condition",
+              "state": 1,
+              "rule": 1,
+              "sensor": "bonsaiFront"
+            },
+            "done": {
+              "type": "condition",
+              "state": 1,
+              "rule": 1,
+              "sensor": "bonsaiFront",
+              "value": true
+            }
+          },
+          {
+            "text": "Wähle bei „Aktion“ den Eintrag „Blüte ablegen“.",
+            "target": {
+              "kind": "action",
+              "state": 1,
+              "rule": 1
+            },
+            "done": {
+              "type": "action",
+              "state": 1,
+              "rule": 1,
+              "action": "placeBlossom"
+            }
+          },
+          {
+            "text": "Wähle als Folgezustand „Stopp“.",
+            "target": {
+              "kind": "target",
+              "state": 1,
+              "rule": 1
+            },
+            "done": {
+              "type": "target",
+              "state": 1,
+              "rule": 1,
+              "to": -1
+            }
+          },
+          {
+            "text": "Dein Programm ist fertig. Klicke auf den grünen Knopf „… testen“ und schau dem Panda zu.",
+            "target": {
+              "kind": "testWorld"
+            },
+            "done": {
+              "type": "passed"
+            }
+          }
+        ]
+      }
     },
     {
       "format": "panda-garden-level",

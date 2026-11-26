@@ -156,6 +156,7 @@ function StateSection({ store, automaton, diagnostics, active, state }: Props & 
       <button
         type="button"
         className="tool-button"
+        data-guide={`addRule-${String(automaton.states.indexOf(state))}`}
         onClick={() => {
           s().addTransition(state.id)
         }}

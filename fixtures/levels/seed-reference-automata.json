@@ -3749,6 +3749,150 @@
           }
         ]
       }
+    },
+    {
+      "levelId": "L47-anleitung-zwei-schritte",
+      "revision": 1,
+      "automaton": {
+        "startStateId": "s1",
+        "states": [
+          {
+            "id": "s1",
+            "name": "Zustand 1",
+            "selectedSensors": []
+          },
+          {
+            "id": "s2",
+            "name": "Zustand 2",
+            "selectedSensors": []
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "s1",
+            "to": "s2",
+            "conditions": {},
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t2",
+            "from": "s2",
+            "to": "STOP",
+            "conditions": {},
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L48-anleitung-bis-zum-felsen",
+      "revision": 1,
+      "automaton": {
+        "startStateId": "s1",
+        "states": [
+          {
+            "id": "s1",
+            "name": "Zustand 1",
+            "selectedSensors": [
+              "rockFront"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "s1",
+            "to": "s1",
+            "conditions": {
+              "rockFront": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t2",
+            "from": "s1",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true
+            },
+            "actions": []
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L49-anleitung-erst-bluete-dann-felsen",
+      "revision": 1,
+      "automaton": {
+        "startStateId": "s1",
+        "states": [
+          {
+            "id": "s1",
+            "name": "Zustand 1",
+            "selectedSensors": [
+              "onBlossom"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "Zustand 2",
+            "selectedSensors": [
+              "rockFront"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "s1",
+            "to": "s1",
+            "conditions": {
+              "onBlossom": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t2",
+            "from": "s1",
+            "to": "s2",
+            "conditions": {
+              "onBlossom": true
+            },
+            "actions": [
+              "pickBlossom"
+            ]
+          },
+          {
+            "id": "t3",
+            "from": "s2",
+            "to": "s2",
+            "conditions": {
+              "rockFront": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t4",
+            "from": "s2",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true
+            },
+            "actions": []
+          }
+        ]
+      }
     }
   ],
   "note": "Verified with the real core engine by tests/golden/reference-levels.test.ts (REF-01)."

@@ -29,6 +29,7 @@ import {
 } from '../program/labels'
 import { DIRECTION_KEYS } from '../world-editor/describe'
 import { symbolLabel, verdictLabel } from '../program/acceptor-labels'
+import '../styles/acceptor.css'
 
 /** The verdict of an acceptor run in words (concept §3.4): per help stage, with the reason. */
 function verdictText(run: Run, moreHelp: boolean): string | undefined {
@@ -75,6 +76,7 @@ function ControlButton(props: {
       className={`tool-button${props.primary === true ? ' primary' : ''}${props.className === undefined ? '' : ` ${props.className}`}`}
       disabled={props.disabled}
       title={t(props.label)}
+      data-guide={props.className === 'step-button' ? 'step' : undefined}
       onClick={props.onClick}
     >
       <Icon name={props.icon} />

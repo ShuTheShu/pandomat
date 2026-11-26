@@ -40,6 +40,23 @@ export function stateName(a: Automaton, id: string): string {
   return a.states.find((s) => s.id === id)?.name ?? id
 }
 
+/**
+ * `data-guide` key of a rule control (PD-013): state and rule by position, as the level guides
+ * address them.
+ */
+export function ruleGuideKey(
+  a: Automaton,
+  transitionId: string,
+  kind: 'condition' | 'action' | 'target',
+  sensor?: SensorId,
+): string | undefined {
+  const transition = a.transitions.find((x) => x.id === transitionId)
+  if (transition === undefined) return undefined
+  const state = a.states.findIndex((s) => s.id === transition.from)
+  const rule = ruleNumber(a, transition) - 1
+  return `${kind}-${String(state)}-${String(rule)}${sensor === undefined ? '' : `-${sensor}`}`
+}
+
 /** 1-based number of a rule within its source state, in table order. */
 export function ruleNumber(a: Automaton, transition: Transition): number {
   return a.transitions.filter((x) => x.from === transition.from).indexOf(transition) + 1

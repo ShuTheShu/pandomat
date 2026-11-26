@@ -58,6 +58,8 @@ export interface ProgramEditorState {
   readonly rejection: Diagnostic | undefined
   /** Acceptors: alphabet and help stage of the level or sandbox project (PD-012). */
   readonly acceptor?: AcceptorContext
+  /** Levels without white blossoms do not offer the sensor "Blüte?" (PD-012, concept §2.4). */
+  readonly hideBlossomKind?: boolean
 }
 
 /** In help stages 3-4 a new state's end of word is already "no"; in stages 1-2 it stays open. */

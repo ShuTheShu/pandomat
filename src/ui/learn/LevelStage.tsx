@@ -290,6 +290,7 @@ export function LevelStage({ level, session, program, simulation, onDebug }: Pro
               <button
                 type="button"
                 className="button primary test-button"
+                data-guide="testWorld"
                 onClick={() => {
                   session.getState().testSelected()
                 }}

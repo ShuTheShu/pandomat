@@ -67,8 +67,14 @@ export function LevelSummary({ level, builtIn, session, program, simulation }: P
 
   return (
     <section className="level-summary" aria-labelledby="summary-heading">
-      <h2 id="summary-heading">{t('learn.summaryHeading')}</h2>
-      <p>{t('learn.passedCount', { passed: passedRequired, total: required.length })}</p>
+      <h2 id="summary-heading">
+        {context === undefined ? t('learn.summaryHeading') : t('acceptor.summary.heading')}
+      </h2>
+      <p>
+        {context === undefined
+          ? t('learn.passedCount', { passed: passedRequired, total: required.length })
+          : t('acceptor.summary.passedCount', { passed: passedRequired, total: required.length })}
+      </p>
       {!direct && (
         <div className="test-all-row">
           <button
@@ -86,7 +92,7 @@ export function LevelSummary({ level, builtIn, session, program, simulation }: P
           </button>
           {!unlocked && (
             <p className="muted" id="test-all-locked">
-              {t('learn.testAllLocked')}
+              {context === undefined ? t('learn.testAllLocked') : t('acceptor.summary.locked')}
             </p>
           )}
         </div>

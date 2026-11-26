@@ -39,15 +39,22 @@
           "levelId": "L05-bonsai-schieben"
         },
         {
-          "levelId": "L15-drei-schritte",
-          "concepts": ["aktionsfolge"]
+          "levelId": "L47-anleitung-zwei-schritte",
+          "concepts": ["aktionsfolge", "anleitung"]
+        },
+        {
+          "levelId": "L15-drei-schritte"
         },
         {
           "levelId": "L16-kehrtwende"
         },
         {
+          "levelId": "L48-anleitung-bis-zum-felsen",
+          "concepts": ["sensor", "bedingung", "schleife"]
+        },
+        {
           "levelId": "L01-vor-dem-felsen",
-          "concepts": ["sensor", "bedingung", "schleife", "testwelt"]
+          "concepts": ["testwelt"]
         }
       ]
     },
@@ -88,8 +95,11 @@
           "levelId": "L20-versteckte-bluete"
         },
         {
-          "levelId": "L08-bluete-zum-bonsai",
+          "levelId": "L49-anleitung-erst-bluete-dann-felsen",
           "concepts": ["zustandswechsel"]
+        },
+        {
+          "levelId": "L08-bluete-zum-bonsai"
         }
       ]
     },

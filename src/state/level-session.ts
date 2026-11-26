@@ -55,6 +55,9 @@ export interface LevelSessionState {
   readonly hintsShown: number
   /** Acceptor levels: the learner's own word ("Eigenes Wort testen"); never counts for completion. */
   readonly customWord: Word | undefined
+  /** Step-by-step guide (PD-013): confirmed info steps and whether "Was muss ich jetzt tun?" is open. */
+  readonly guideConfirmed: readonly number[]
+  readonly guideOpen: boolean
 }
 
 /** Id of the learner's own word among the test worlds of an acceptor level. */
@@ -70,6 +73,8 @@ export interface LevelSessionActions {
   revealHint(): void
   /** Acceptor levels: selects the learner's own word for the debugger. */
   tryWord(word: Word): void
+  confirmGuideStep(index: number): void
+  setGuideOpen(open: boolean): void
 }
 
 export type LevelSessionStore = LevelSessionState & LevelSessionActions
@@ -144,6 +149,14 @@ export function resultsCurrent(results: TestRun | undefined, automaton: Automato
   return results?.automatonKey === automatonKey(automaton) && results.levelRevision === level.revision
 }
 
+/** The sensor "Blüte?" is offered once white blossoms are in play (PD-012, concept §2.4). */
+export function usesWhiteBlossoms(level: Level): boolean {
+  return (
+    level.acceptor?.alphabet.includes('white') === true ||
+    level.testCases.some((tc) => tc.world.blossoms.some((b) => b.kind === 'white'))
+  )
+}
+
 export function selectedTestCase(level: Level, id: string, customWord?: Word): TestCase {
   if (id === CUSTOM_WORD_ID && customWord !== undefined && level.acceptor !== undefined) {
     return wordTestCase(CUSTOM_WORD_ID, customWord, false)
@@ -186,11 +199,11 @@ export function createLevelSession(
     return entry.level
   }
   const acceptor = acceptorContextOf(level())
-  const program = createProgramEditorStore(
+  const initial =
     options.initialProgram === undefined
       ? initialProgramEditorState(acceptor)
-      : programEditorStateFrom(options.initialProgram, acceptor),
-  )
+      : programEditorStateFrom(options.initialProgram, acceptor)
+  const program = createProgramEditorStore({ ...initial, hideBlossomKind: !usesWhiteBlossoms(level()) })
   const started = () => {
     progress.getState().markStarted(levelId, level().revision)
   }
@@ -202,6 +215,14 @@ export function createLevelSession(
     testErrors: [],
     hintsShown: 0,
     customWord: undefined,
+    guideConfirmed: [],
+    guideOpen: false,
+    confirmGuideStep: (index) => {
+      if (!get().guideConfirmed.includes(index)) set({ guideConfirmed: [...get().guideConfirmed, index] })
+    },
+    setGuideOpen: (open) => {
+      set({ guideOpen: open })
+    },
     selectTestCase: (id) => {
       if (id === get().selectedTestCaseId) return
       set({ selectedTestCaseId: selectedTestCase(level(), id, get().customWord).id })

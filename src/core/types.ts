@@ -1,3 +1,5 @@
+import type { LevelGuide } from './guide'
+
 // Domain types of the v1 model (game-semantics.md, level-and-project-model.md, fixtures/schemas).
 // The serialized JSON form and the in-memory form are identical; all data is immutable.
 
@@ -160,5 +162,7 @@ export interface Level {
   /** Empty for acceptor levels: their beds are generated from `acceptor.words`. */
   readonly testCases: readonly TestCase[]
   readonly acceptor?: AcceptorSpec
+  /** Step-by-step guide: an "Anleitung" level or "Was muss ich jetzt tun?" (PD-013). */
+  readonly guide?: LevelGuide
   readonly hints?: readonly string[]
 }

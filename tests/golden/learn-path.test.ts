@@ -98,6 +98,7 @@ describe('readability for children from 10 years', () => {
       [`${l.id} description`, l.metadata.description],
       [`${l.id} story`, l.metadata.story ?? ''],
       ...(l.hints ?? []).map((h, i): [string, string] => [`${l.id} hint ${String(i + 1)}`, h]),
+      ...(l.guide?.steps ?? []).map((s, i): [string, string] => [`${l.id} guide ${String(i + 1)}`, s.text]),
     ]),
     ...GLOSSARY.map((g): [string, string] => [`glossary ${g.id}`, g.text]),
     ...LEARN_PATH.map((c): [string, string] => [`chapter ${c.id}`, c.intro]),

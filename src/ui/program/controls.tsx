@@ -11,9 +11,9 @@ import {
 } from '../../core/types'
 import { sensorDomain } from '../../core/sensors'
 import { t } from '../../i18n'
-import type { ProgramEditorStoreApi } from '../../state/hooks'
+import { useProgramEditor, type ProgramEditorStoreApi } from '../../state/hooks'
 import { Icon } from '../icons'
-import { actionLabel, conditionLabel, ruleLabel, sensorLabel, stateName } from './labels'
+import { actionLabel, conditionLabel, ruleGuideKey, ruleLabel, sensorLabel, stateName } from './labels'
 
 const conditionValues = (sensor: SensorId): readonly ConditionValue[] => [...sensorDomain(sensor), 'any']
 
@@ -41,6 +41,7 @@ export function StateNameInput({
   return (
     <input
       className="state-name-input"
+      data-guide={`stateName-${String(automaton.states.findIndex((s) => s.id === stateId))}`}
       value={value}
       maxLength={40}
       aria-label={t('program.stateNameFor', { state: current })}
@@ -66,12 +67,21 @@ export function SensorPicker({
   stateId: string
 }) {
   const state = automaton.states.find((s) => s.id === stateId)
+  const hideBlossomKind = useProgramEditor(store, (s) => s.hideBlossomKind === true)
   if (state === undefined) return null
+  // "Blüte?" only where white blossoms are in play, or where a state already uses it.
+  const sensors = SENSORS.filter(
+    (s) => s !== 'blossomKind' || !hideBlossomKind || state.selectedSensors.includes(s),
+  )
   return (
     <fieldset className="sensor-picker">
       <legend>{t('program.sensorsOf', { state: state.name })}</legend>
-      {SENSORS.map((sensor) => (
-        <label key={sensor} className="check-chip">
+      {sensors.map((sensor) => (
+        <label
+          key={sensor}
+          className="check-chip"
+          data-guide={`sensor-${String(automaton.states.indexOf(state))}-${sensor}`}
+        >
           <input
             type="checkbox"
             checked={state.selectedSensors.includes(sensor)}
@@ -96,6 +106,7 @@ export function ConditionSelect(props: {
   return (
     <select
       className={`condition-select value-${String(props.value)}`}
+      data-guide={ruleGuideKey(props.automaton, props.transitionId, 'condition', props.sensor)}
       value={String(props.value)}
       aria-label={t('program.conditionFor', {
         sensor: sensorLabel(props.sensor),
@@ -129,6 +140,7 @@ export function TargetSelect({
   return (
     <select
       className="target-select"
+      data-guide={ruleGuideKey(automaton, transitionId, 'target')}
       value={transition.to}
       aria-label={t('program.targetFor', { rule: ruleLabel(automaton, transitionId) })}
       onChange={(e) => {
@@ -184,6 +196,7 @@ export function ActionSelect({
       ) : (
         <select
           className={`action-select${current === undefined ? ' is-empty' : ''}`}
+          data-guide={ruleGuideKey(automaton, transitionId, 'action')}
           value={current ?? ''}
           aria-label={t('program.actionFor', { rule })}
           onChange={(e) => {

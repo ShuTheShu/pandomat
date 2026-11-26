@@ -27,6 +27,7 @@ import { AcceptorDetails, AcceptorTable } from './AcceptorTable'
 import { AcceptorHelp, ProgramHelp } from './ProgramHelp'
 import { SelectionDetails } from './SelectionDetails'
 import { TransitionTable, type ActiveMarks } from './TransitionTable'
+import '../styles/acceptor.css'
 
 const ProgramGraph = lazy(() => import('./ProgramGraph').then((m) => ({ default: m.ProgramGraph })))
 
@@ -34,6 +35,8 @@ interface Props {
   readonly store: ProgramEditorStoreApi
   readonly simulation: SimulationStoreApi
   readonly view: 'table' | 'graph'
+  /** The help opens by itself on an empty program, except where a tutorial leads (PD-013). */
+  readonly helpAtStart?: boolean
 }
 
 function targetOf(d: Diagnostic): { kind: 'state' | 'transition'; id: string } | undefined {
@@ -43,7 +46,7 @@ function targetOf(d: Diagnostic): { kind: 'state' | 'transition'; id: string } |
   return undefined
 }
 
-export function ProgramPane({ store, simulation, view }: Props) {
+export function ProgramPane({ store, simulation, view, helpAtStart = true }: Props) {
   const doc = useProgramEditor(store, currentProgram)
   const automaton = useProgramEditor(store, currentAutomaton)
   const report = useProgramEditor(store, programReport)
@@ -87,6 +90,7 @@ export function ProgramPane({ store, simulation, view }: Props) {
         <button
           type="button"
           className="tool-button"
+          data-guide="addState"
           title={t('program.addStateHint')}
           onClick={() => {
             s().addState()
@@ -108,18 +112,6 @@ export function ProgramPane({ store, simulation, view }: Props) {
             <Icon name="arrange" />
             <span>{t('program.arrange')}</span>
           </button>
-        )}
-        {acceptor !== undefined && acceptor.stage !== 'explicit' && (
-          <label className="check-chip more-help">
-            <input
-              type="checkbox"
-              checked={moreHelp}
-              onChange={(e) => {
-                acceptorHelp().getState().setMoreHelp(e.target.checked)
-              }}
-            />
-            <span>{t('acceptor.moreHelp')}</span>
-          </label>
         )}
         <button
           type="button"
@@ -145,11 +137,27 @@ export function ProgramPane({ store, simulation, view }: Props) {
           <Icon name="redo" />
           <span>{t('worldEditor.redo')}</span>
         </button>
+        {acceptor !== undefined && acceptor.stage !== 'explicit' && (
+          <label className="check-chip more-help">
+            <input
+              type="checkbox"
+              checked={moreHelp}
+              onChange={(e) => {
+                acceptorHelp().getState().setMoreHelp(e.target.checked)
+              }}
+            />
+            <span>{t('acceptor.moreHelp')}</span>
+          </label>
+        )}
       </div>
       {acceptor === undefined ? (
-        <ProgramHelp view={view} openAtStart={automaton.transitions.length === 0} />
+        <ProgramHelp view={view} openAtStart={helpAtStart && automaton.transitions.length === 0} />
       ) : (
-        <AcceptorHelp view={view} stage={acceptor.stage} openAtStart={automaton.transitions.length === 0} />
+        <AcceptorHelp
+          view={view}
+          stage={acceptor.stage}
+          openAtStart={helpAtStart && automaton.transitions.length === 0}
+        />
       )}
       {rejection !== undefined && (
         <div className="rejection" role="alert">

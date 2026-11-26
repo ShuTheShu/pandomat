@@ -10,6 +10,7 @@ import { Icon } from '../icons'
 import { WorldDescription } from '../world-editor/WorldDescription'
 import { WorldView } from '../world-editor/WorldView'
 import { WordBar } from './WordBar'
+import '../styles/acceptor.css'
 
 interface Props {
   readonly simulation: SimulationStoreApi
