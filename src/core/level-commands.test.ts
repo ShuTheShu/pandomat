@@ -153,6 +153,11 @@ describe('level commands', () => {
     expect(levelSemantics(take(setMaxSteps(base, 'main', 81)))).not.toBe(before)
     expect(levelSemantics(take(setTestCaseWorld(base, 'main', createWorld(6, 5))))).not.toBe(before)
     expect(levelSemantics(take(setMetadata(base, { title: 'x', story: 'Neu' })))).toBe(before)
+    // A test world's name is display text, so renaming it needs no new revision (ADR-106).
+    expect(levelSemantics(take(renameTestCase(base, 'main', 'Anderer Garten')))).toBe(before)
+    const two = take(addTestCase(base, 'w2', 'Testgarten 2', createWorld(4, 4)))
+    expect(levelSemantics(take(renameTestCase(two, 'w2', 'Am Felsen')))).toBe(levelSemantics(two))
+    expect(levelSemantics(two)).not.toBe(before)
     // How the level is solved decides success, so the mode is part of the semantics (ADR-035).
     expect(levelSemantics(setMode(base, 'direct'))).not.toBe(before)
     expect(setMode(setMode(base, 'direct'), 'program')).toEqual(base)

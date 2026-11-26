@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { addCriterion, addTestCase, setHints, setMetadata } from '../core/level-commands'
+import { addCriterion, addTestCase, renameTestCase, setHints, setMetadata } from '../core/level-commands'
 import type { Automaton } from '../core/types'
 import { createWorld } from '../core/world-commands'
 import { BUILTIN_LEVELS } from '../content/levels'
@@ -123,6 +123,9 @@ describe('level library (PD-002, PD-003, PD-008)', () => {
     expect(rev()).toBe(1)
     progress.getState().markStarted(id, 1)
     library.getState().editCustom(id, (l) => setHints(l, ['Tipp']))
+    expect(rev()).toBe(1)
+    // A test world's name is display text, like the title (ADR-106).
+    library.getState().editCustom(id, (l) => renameTestCase(l, 'w2', 'Am Felsen'))
     expect(rev()).toBe(1)
     library.getState().editCustom(id, (l) => addCriterion(l, 'w2', { type: 'noBlossomsRemaining' }))
     expect(rev()).toBe(2)

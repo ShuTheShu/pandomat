@@ -401,7 +401,7 @@ classDiagram
 revision never silently counts for new rules (PD-004). `levelSemantics(level)` in
 [`level-commands.ts`](../../src/core/level-commands.ts) is the canonical form of everything that
 decides success (mode, test worlds, criteria, limits, roles, acceptor spec, `maxActionsPerRule`, `allowedSensors`; not
-metadata or hints).
+metadata, hints or test-world names, ADR-106).
 `editCustom` in [`level-library.ts`](../../src/state/level-library.ts) bumps the revision when that
 form changes and progress for the current revision exists; replacing a level on import does the
 same. Copies start at revision 1 and record `sourceLevel`.

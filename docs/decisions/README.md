@@ -58,7 +58,7 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 052 | [Visual regression with reviewed, platform-specific pixel baselines](ADR-052-visual-regression-baselines.md) | Accepted |
 | 053 | [The world is read-only while a run exists](ADR-053-world-read-only-during-a-run.md) | Accepted |
 | 054 | [Built-in levels live in the module `content`](ADR-054-builtin-levels-in-content-module.md) | Accepted |
-| 055 | [When a level revision increases](ADR-055-level-revision-rule.md) | Accepted |
+| 055 | [When a level revision increases](ADR-055-level-revision-rule.md) | Accepted (amended by ADR-106) |
 | 056 | [Test results are bound to the automaton's semantic form and the level revision](ADR-056-test-result-binding.md) | Accepted |
 | 057 | [Reference solutions of custom levels are kept beside the level](ADR-057-custom-level-reference-solutions.md) | Accepted |
 | 058 | [Direct control acts on a practice copy](ADR-058-direct-control-on-a-practice-copy.md) | Accepted |
@@ -109,6 +109,7 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 103 | [Program editor and debugger after the tester feedback of 2026-11-26](ADR-103-editor-and-debugger-after-tester-feedback.md) | Accepted |
 | 104 | [One question card, „Erst alle, dann Lauf“, and cells chosen on the world](ADR-104-one-question-card-and-cells-on-the-world.md) | Accepted |
 | 105 | [Sensors a level withholds (`allowedSensors`)](ADR-105-sensors-a-level-withholds.md) | Accepted |
+| 106 | [Test-world names are not part of the level semantics](ADR-106-test-world-names-outside-level-semantics.md) | Accepted |
 
 ## How to write an ADR
 

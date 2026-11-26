@@ -1,13 +1,13 @@
 # ADR-055: When a level revision increases
 
-**Status:** Accepted (2026-11-25 for custom levels, 2026-11-26 for built-in levels; delegated to the coding agent and approved by the project owner – detailed decision within PD-004)  
+**Status:** Accepted (2026-11-25 for custom levels, 2026-11-26 for built-in levels; delegated to the coding agent and approved by the project owner – detailed decision within PD-004); amended by ADR-106 (2026-11-26)  
 **Applies to:** Panda Garden v1
 
 ## Context
 PD-004 binds a completion to a level revision and forbids silently transferring an old completion to a changed level. It did not say which changes count, and when the number increases.
 
 ## Decision
-- **Success-relevant content** of a level is: test worlds, roles, required flags, criteria, step limits and, since ADR-072, the mode. It is compared canonically (`levelSemantics`). Title, description, difficulty, hints, story and other texts do not count.
+- **Success-relevant content** of a level is: test worlds, roles, required flags, criteria, step limits and, since ADR-072, the mode. It is compared canonically (`levelSemantics`). Title, description, difficulty, hints, story, test-world names (ADR-106) and other texts do not count.
 - **Custom levels:** if success-relevant content changes after a progress entry exists for the current revision, the revision increases by 1. Without such an entry the revision stays, because nobody has worked on it.
 - **Restoring an earlier version** of a custom level (ADR-063) keeps the current revision number; if the restored version differs in its success rules and progress exists, the revision increases by the same rule.
 - **Import:** if an imported level replaces an existing one with different rules, its revision is raised above the existing one (PD-004, ADR-066).
@@ -26,3 +26,4 @@ PD-004 binds a completion to a level revision and forbids silently transferring 
 
 ## History
 - Custom-level rule from ADR-031 (2026-11-25), restore and import from ADR-032 (2026-11-25), built-in rule from ADR-037 (2026-11-26). Merged into this record on 2026-11-26.
+- 2026-11-26: amended by ADR-106 – test-world names are display text and not part of `levelSemantics`.

@@ -441,16 +441,21 @@ export function removeCriterion(level: Level, id: string, index: number): LevelE
 }
 
 /**
- * Canonical form of everything that decides success (test worlds, criteria, limits, roles); metadata
- * and hints excluded. A change here requires a new revision once progress exists (PD-004).
+ * Canonical form of everything that decides success (test worlds, criteria, limits, roles); metadata,
+ * hints and test-world names excluded. A change here requires a new revision once progress exists
+ * (PD-004).
  */
 export function levelSemantics(level: Level): string {
   return canonicalJson(
     // The mode decides how success is reached, so it belongs to the semantics (ADR-035).
     [
       levelMode(level),
-      canonicalLevel({ ...level, metadata: { title: '', description: '', difficulty: 1 }, hints: [] })
-        .testCases,
+      // A test world's name is display text like the title; questions and results use its id (ADR-106).
+      canonicalLevel({
+        ...level,
+        metadata: { title: '', description: '', difficulty: 1 },
+        hints: [],
+      }).testCases.map((tc) => ({ ...tc, name: '' })),
       // Words, expected verdicts, alphabet and help stage decide success of acceptor levels (PD-012).
       ...(level.acceptor === undefined ? [] : [level.acceptor]),
       // Allowing fewer actions per rule changes which programs pass (PD-011).
