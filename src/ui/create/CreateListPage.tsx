@@ -9,6 +9,7 @@ import { formatRoute } from '../../state/navigation'
 import { ImportFlow } from '../files/ImportFlow'
 import { Icon } from '../icons'
 import { DraftField } from './DraftField'
+import { randomId } from '../../state/projects'
 import '../styles/levels.css'
 
 export function CreateListPage() {
@@ -119,7 +120,7 @@ export function CreateListPage() {
               className="button"
               disabled={packLevels.length === 0 || packInvalid}
               onClick={() => {
-                const id = `pack-${crypto.randomUUID()}`
+                const id = `pack-${randomId()}`
                 void exportDocument({ kind: 'pack', document: packOf(id, packTitle, packLevels) }, packTitle)
               }}
             >

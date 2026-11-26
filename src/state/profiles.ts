@@ -14,6 +14,7 @@ import {
   type DeleteOutcome,
   type ProfileInfo,
 } from '../platform/profiles'
+import { randomId } from '../platform/ids'
 
 export { PROFILE_NAME_MAX, type ProfileInfo } from '../platform/profiles'
 
@@ -63,7 +64,7 @@ export function normalizedName(
 }
 
 export function createProfilesStore(deps: ProfilesDeps): StoreApi<ProfilesStore> {
-  const newId = deps.newId ?? (() => crypto.randomUUID())
+  const newId = deps.newId ?? (() => randomId())
   const now = deps.now ?? (() => new Date().toISOString())
   const remove = deps.deleteDatabase ?? deleteProfileDatabase
   return createStore<ProfilesStore>()((set, get) => {

@@ -11,6 +11,7 @@ import type { LevelLibraryStore } from './level-library'
 import { mergeProgress, progressKey, type ProgressEntry, type ProgressStore } from './progress'
 import { newProjectId, type ProjectLibraryStore } from './projects'
 import type { Workspace } from './workspace'
+import { randomId } from '../platform/ids'
 
 export type ItemStatus = 'new' | 'identical' | 'conflict' | 'builtIn'
 export type Choice = 'add' | 'skip' | 'copy' | 'replace'
@@ -144,7 +145,7 @@ export function applyImport(
   choices: Readonly<Record<string, Choice>>,
   targets: ImportTargets,
 ): ImportOutcome {
-  const newLevelId = targets.newLevelId ?? (() => `custom-${crypto.randomUUID()}`)
+  const newLevelId = targets.newLevelId ?? (() => `custom-${randomId()}`)
   const nextProjectId = targets.newProjectId ?? newProjectId
   const choice = (key: string): Choice => choices[key] ?? 'skip'
   const counts = { added: 0, replaced: 0, copied: 0, skipped: 0, progressChanged: 0 }

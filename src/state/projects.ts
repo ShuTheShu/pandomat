@@ -11,6 +11,10 @@ import {
   type ProgramDocument,
   type ProgramEditorState,
 } from './program-editor'
+import { randomId } from '../platform/ids'
+
+/** Random id for new documents (also outside secure contexts, see platform/ids.ts). */
+export { randomId }
 
 export interface ProjectLibraryState {
   readonly projects: Readonly<Record<string, ProjectDocument>>
@@ -27,7 +31,7 @@ export interface ProjectLibraryActions {
 
 export type ProjectLibraryStore = ProjectLibraryState & ProjectLibraryActions
 
-export const newProjectId = (): string => `project-${crypto.randomUUID()}`
+export const newProjectId = (): string => `project-${randomId()}`
 
 export function createProjectLibrary(
   initial: { readonly projects?: readonly ProjectDocument[]; readonly activeSandboxId?: string } = {},

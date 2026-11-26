@@ -9,6 +9,7 @@ import { checkLevel } from '../simulation/level-checker'
 import { BUILTIN_LEVELS } from '../content/levels'
 import { t } from '../i18n'
 import { hasRecord, type ProgressStore } from './progress'
+import { randomId } from '../platform/ids'
 
 export interface LevelEntry {
   readonly level: Level
@@ -87,7 +88,7 @@ export interface LevelLibraryOptions {
 }
 
 export function createLevelLibrary(options: LevelLibraryOptions): StoreApi<LevelLibraryStore> {
-  const newId = options.newId ?? (() => `custom-${crypto.randomUUID()}`)
+  const newId = options.newId ?? (() => `custom-${randomId()}`)
   return createStore<LevelLibraryStore>()((set, get) => ({
     builtIn: options.builtIn ?? BUILTIN_LEVELS,
     custom: options.custom ?? [],
