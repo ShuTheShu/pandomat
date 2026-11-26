@@ -87,7 +87,7 @@ Priority: Where this document contradicts older concepts or mockups, this docume
 - When a sensor is added to a state, all existing transitions of that state get `any` for it – the semantics stay unchanged. When a sensor is removed, its condition is dropped; overlaps that arise are shown as errors, not resolved automatically. Both can be undone.
 - The stop state has the **reserved ID `STOP`**, is not in `states[]`, has no outgoing transitions and is shown as „Stopp“ (Stop) via an i18n key. An automaton has at least one normal state; the start state is a normal state.
 - Transitions have **no priority**. Their order in the file and the table is presentation only.
-- If the program is changed during a run, the run is paused and marked **stale**. It cannot be resumed; its history can be viewed until reset. Test results become invalid (see `level-and-project-model.md` §3).
+- If the program, the world or the flower bed is changed during a run, the debugger is **reset automatically**: the run is discarded, a short notice says why, and the next single step or test starts fresh with the current program. Test results become invalid (see `level-and-project-model.md` §3). *Amended on 2026-11-26 by the project owner (tester feedback #17, „Wenn der Automat geändert wird, sollte der Debugger automatisch zurückgesetzt werden“ – when the automaton changes, the debugger should reset itself); before, the run was paused and marked „stale“ and its history stayed viewable until reset. Implemented in ADR-103.*
 
 ## PD-007 – Size and import limits
 
