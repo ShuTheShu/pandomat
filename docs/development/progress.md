@@ -21,9 +21,56 @@ Meilensteine gemäß [`roadmap.md`](roadmap.md) (M0–M7). Der Coding-Agent aktu
 | Programmhilfe einmalig, unten, mit X | Fertig (26.11.2026) für die Web-Version | Protokoll „Programmhilfe nur beim ersten Mal offen“; Branch `feat/program-help-close`; ADR-044 |
 | Tablet im lokalen Netz | Behoben (26.11.2026) | Protokoll „App über http im lokalen Netz“; Branch `fix/insecure-context-lan` |
 | Rückmeldungen aus dem Kindertest | Fertig (26.11.2026) für die Web-Version | Protokoll „Rückmeldungen aus dem Test mit einem Kind“; Branch `feat/tester-feedback`; PD-015, ADR-045 |
+| Einführungsseiten vor Leveln | Fertig (26.11.2026) für die Web-Version | Protokoll „Einführungsseiten vor neuen Funktionen“; Branch `feat/lessons`; PD-016, ADR-046 |
 | M8 Android | Verschoben (Entscheidung des Projektinhabers, 25.11.2026) | – |
 
 ## Protokoll
+
+### 26.11.2026 – Einführungsseiten vor neuen Funktionen (PD-016, ADR-046)
+
+**Anlass:** Wünsche des Projektinhabers:
+
+1. Die Vorführung soll am Element sagen, was passiert, statt „Hier!“.
+2. Neue Funktionen sollen auf einer eigenen Seite eingeführt werden, nicht im Rätsel („ein bisschen Theorie tut nicht weh“).
+3. Die Vorführung bleibt zusätzlich.
+4. Auch Bedienelemente wie „Zustände umbenennen“ und die Graph-Ansicht sollen eingeführt werden.
+
+Später kam dazu: axe in Firefox ganz abschalten.
+
+**Umgesetzt:**
+
+1. **Einführungsseite** `#/learn/<id>/intro` für jedes Level mit neuen Begriffen oder neuer Akzeptor-Hilfestufe, insgesamt 28 Seiten.
+   - Lesespalte mit nummerierten Abschnitten und Begriffen als Definitionskasten.
+   - Beispiele mit dem echten Editor, die nie gespeichert werden; „Probier es aus“ mit „Geschafft!“.
+   - Am Ende „Los geht's“ und „Erst die Vorführung ansehen“.
+   - Ausführliche Inhalte gibt es für L04, L47, L48, L01, L02, L03 und L49. Dort werden auch Zustände anlegen und umbenennen, Rückgängig und die Graph-Ansicht eingeführt.
+2. **Einstieg:**
+   - Pfadkarte, „Weiter mit …“ und die Knobel-Abzweige führen beim ersten Besuch eines neuen Levels zur Einführung.
+   - Die Aufgabe hat statt „Neu in diesem Level“ den Knopf „Einführung noch einmal ansehen“.
+   - „Level neu beginnen“ und „Lernpfad zurücksetzen“ zeigen die Einführung wieder.
+3. **Vorführung:** Der Zeiger trägt den Text des Schritts, auf breiten Bildschirmen neben dem Element.
+4. **axe in Firefox:** Der gemeinsame Helfer `axeViolations` (`e2e/support.ts`) lässt axe in Firefox aus; Chromium und WebKit prüfen weiter (Entscheidung des Projektinhabers, `docs/testing/accessibility-audit.md`).
+
+**Unterwegs gefunden:**
+
+- Ein Beispiel war ungültig: „egal“ war nicht ausdrücklich gesetzt. Der neue Golden-Test hat es gefunden.
+- Auf Telefonen machte das Beispiel die Seite breiter als den Bildschirm. Die Überlaufprüfung im neuen E2E-Test misst deshalb an `clientWidth`; `innerWidth` wächst in der Telefon-Emulation mit und hätte den Fehler verdeckt. Die älteren Specs messen weiter an `innerWidth`.
+- Mehrere Tabellen auf einer Seite teilten sich IDs und die Startzustand-Gruppe. Beides hat jetzt einen Präfix pro Tabelle.
+
+**Tatsächlich ausgeführte Prüfungen:**
+
+| Befehl | Ergebnis |
+|---|---|
+| `pnpm check` | OK – 623 Tests, Lizenzen OK |
+| `pnpm build` + E2E (alle sechs Projekte, ohne Wiederholungen) | 432 bestanden, 120 übersprungen, 0 fehlgeschlagen |
+| Sichtprüfung (Desktop 1366 px, Pixel 7) | Einführungen L04, L47, L49, L10, L37; Vorführung mit Schritttext am Zeiger |
+
+**Offen:**
+
+- Weitere Einführungen haben nur Begriffe aus dem Lexikon (z. B. L24, L25, L29); dort könnten Beispiele folgen.
+- Mehrstufige Aufgaben.
+- Test auf echten Touch-Geräten.
+- axe in Firefox erneut prüfen, sobald Playwright oder axe-core aktualisiert wird.
 
 ### 26.11.2026 – Rückmeldungen aus dem Test mit einem Kind (PD-015, ADR-045)
 

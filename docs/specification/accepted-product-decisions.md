@@ -183,6 +183,15 @@ Die Dateigröße wird **vor** `JSON.parse` geprüft, Tiefe und Anzahlen vor jede
 - **Tabelle:** wenig erklärender Text. „Zustand hinzufügen“ steht unter den Zuständen, der Folgezustand bietet „+ Neuer Zustand“.
 - **Touch:** Ein Finger auf Welt oder Diagramm scrollt die Seite; zwei Finger verschieben und zoomen.
 
+## PD-016 – Einführungsseiten vor neuen Funktionen
+
+*Entschieden am 26.11.2026 vom Projektinhaber („Das ist ein Lernprogramm und kein Spiel, ein bisschen Theorie tut nicht weh.“); Umsetzung in ADR-046.*
+
+- **Eigene Seite:** Neue Begriffe und neue Bedienelemente werden vor dem Rätsel auf einer eigenen Seite mit eigenem Layout eingeführt, nicht im Rätsel selbst. Beim ersten Besuch eines neuen Levels erscheint sie zuerst; danach ist sie über die Aufgabe erreichbar.
+- **Auch Bedienung:** Eingeführt werden auch Bedienelemente, etwa „Zustände umbenennen“ und die Graph-Ansicht.
+- **Ausprobieren:** Beispiele auf der Seite lassen sich ausprobieren und verändern das eigene Programm nicht.
+- **Vorführung bleibt:** Die Vorführung (PD-015) bleibt zusätzlich bestehen. Am Element steht, was gerade passiert, nicht nur „Hier!“.
+
 ## Nicht-Ziele für Version 1
 
 Keine Cloud-Synchronisierung, kein Mehrbenutzerkonto (lokale Profile ohne Anmeldung nach PD-014 sind keine Konten), keine Rollenverwaltung, keine versteckten Prüfungstests, keine automatische Lösbarkeitssuche für eigene Level, keine begrenzten Spielfeldränder.

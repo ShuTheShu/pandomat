@@ -1,5 +1,11 @@
 # Versionshinweise
 
+## Nach 1.0.0-rc.1 – Einführungsseiten (26.11.2026)
+
+- **Einführung vor neuen Leveln** (PD-016, ADR-046): Bringt ein Level neue Begriffe oder Bedienelemente, erklärt sie vorher eine eigene Seite. Dort stehen Beispiele zum Ausprobieren und kleine Aufgaben „Probier es aus“. Danach geht es mit „Los geht's“ ins Rätsel.
+- **Neu eingeführt:** Zustände anlegen und umbenennen, Rückgängig, die Graph-Ansicht, Testwelten, „egal“ und der Debugger.
+- **Vorführung:** Der Zeiger sagt jetzt, was gerade passiert, statt nur „Hier!“.
+
 ## Nach 1.0.0-rc.1 – Rückmeldungen aus einem Test mit einem Kind (26.11.2026)
 
 - **Sensoren nach und nach** (PD-015, ADR-045): Die ersten Programm-Level zeigen keine Sensoren. Danach kommt jeder Sensor in dem Level dazu, das ihn unter „Neu in diesem Level“ einführt.
