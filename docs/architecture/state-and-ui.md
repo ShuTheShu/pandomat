@@ -78,9 +78,9 @@ the project library, so autosave sees only document changes.
   the state module (for example `programReport` and `simulationTrail` use `WeakMap` caches).
 - **Accessors** for non-reactive use in event handlers: `levelSession(levelId)`, `sandbox()`,
   `levelLibrary()`, `progress()`, `navigationStore()`, `storageController()`.
-- **Use cases** that touch several stores and must be saved at once: `resetLearningPath()`,
-  `resetLevel(levelId)`, `retryLevelAlone(levelId)`, `watchDemo(levelId)`. Each ends with
-  `storageController().flush()` where a reload right afterwards must not bring old data back.
+- **Use cases** that touch several stores: `resetLearningPath()`, `resetLevel(levelId)`,
+  `retryLevelAlone(levelId)` and `watchDemo(levelId)`. The three resets end with
+  `storageController().flush()`, so a reload right afterwards cannot bring old data back.
 
 Components receive store handles as props where several instances exist (a level page passes its
 session's program and simulation stores to `ProgramPane` and `DebuggerPanel`), so the same
@@ -132,7 +132,7 @@ flowchart LR
 ## The debugger works on immutable snapshots
 
 [`DebuggerPanel.tsx`](../../src/ui/simulation/DebuggerPanel.tsx) and
-[`SimulationWorldPane.tsx`](../../src/ui/simulation/SimulationWorldPane.tsx) render only
+[`SimulationWorldPane.tsx`](../../src/ui/simulation/SimulationWorldPane.tsx) show a run only through
 `run.snapshot`, `run.history` and `run.config` (the frozen copy of automaton and world made by
 `createRun`). The world pane shows the running snapshot if a run exists, otherwise the practice copy
 of direct control, otherwise the read-only base world. Editing the program while a run exists marks
@@ -167,7 +167,7 @@ fetched only when a workspace opens. An app-level React error boundary is planne
 
 ```mermaid
 flowchart TD
-  map["PathMap on #/learn<br/>chapters, level stations, book stations"]
+  map["PathMap (learn area)<br/>chapters, level stations, book stations"]
   entry{"levelEntryRoute:<br/>not started and<br/>introduction not seen?"}
   lesson["LessonPage<br/>theory, examples, Probier es aus"]
   demo["Vorführung (demo)<br/>guide played in its own session"]
@@ -232,7 +232,7 @@ sequenceDiagram
   participant Run as simulation/run.ts
   participant LC as level checker
   participant P as progress store
-  participant AS as autosave
+  participant Save as autosave
   UI->>LS: testSelected()
   LS->>P: markStarted(levelId, revision)
   LS->>Sim: reset() then play()
@@ -246,7 +246,7 @@ sequenceDiagram
   LC-->>LS: TestCaseResult
   LS->>LS: store result keyed by automatonKey and revision
   LS->>P: markCompleted if every required world passed
-  P-->>AS: diff schedules a progress write
+  P-->>Save: diff schedules a progress write
 ```
 
 ## Profiles and preferences
