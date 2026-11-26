@@ -88,10 +88,9 @@ describe('task texts match every test world of the built-in levels', () => {
       'In „Blüte am Felsen“ liegt eine Blüte direkt vor dem Felsen',
     )
     const named = level('L03-zwei-blueten').testCases.find((tc) => tc.name === 'Blüte am Felsen')
-    const w = named?.world
-    expect(w !== undefined && w.rocks.some((r) => containsCell(w.blossoms, { x: r.x - 1, y: r.y }))).toBe(
-      true,
-    )
+    if (named === undefined) throw new Error('no world „Blüte am Felsen“')
+    const { rocks, blossoms } = named.world
+    expect(rocks.some((r) => containsCell(blossoms, { x: r.x - 1, y: r.y }))).toBe(true)
     for (const tc of level('L03-zwei-blueten').testCases) {
       expect(objectsAhead(tc.world)).toEqual(['blossom', 'blossom', 'rock'])
       const rock = tc.world.rocks[0]
