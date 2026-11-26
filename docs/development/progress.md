@@ -1,856 +1,855 @@
-# Entwicklungsfortschritt
+# Development progress
 
-Meilensteine gemäß [`roadmap.md`](roadmap.md) (M0–M7). Der Coding-Agent aktualisiert diese Tabelle nach jeder wirklichen Umsetzung mit Datum, Commit-Hash, ausgeführten Prüfungen und ggf. Blockern. „Fertig“ nur mit Prüfnachweis.
+Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actual implementation, the coding agent updates this table with the date, commit hash, executed checks, and any blockers. "Done" only with evidence.
 
-| Meilenstein | Status | Nachweis |
+| Milestone | Status | Evidence |
 |---|---|---|
-| M0 Spezifikationspaket | Fertig | Git-Historie bis `4952e30`, `python tools/validate_bundle.py` |
-| M0.1 Konsistenzprüfung und Entscheidungen | Fertig (25.11.2026) | PD-005–PD-010, ADR-019–028, Diagnosekatalog, Coding Guidelines, Glossar, Automaten-Golden-Fälle, Seed-Level L07–L09; `python tools/validate_bundle.py` grün inkl. Schema-Validierung der Fixtures; Mutationsproben (4/4 erkannt) |
-| M1 Toolchain & Core | Fertig (25.11.2026) | Protokoll „M1 Teil 1“ und „Phase 2“; Commits `9def0bf`–`e33c9d4`, `12d887c` |
-| M2 Automaten & headless Simulation | Fertig (25.11.2026), headless; CI-Workflow folgt in M7 | Protokoll „Phase 2“; Commits `c0af576`–`e643ca2` |
-| M3 Welt & Grafik | Fertig (25.11.2026); Animationen für Aufheben/Ablegen folgen mit der Simulationsanzeige in M4 (ADR-029) | Protokoll „Phase 3“; Commits `2f27b90`–`72e2eee` |
-| M4 Programmeditor & Debugger | Fertig (25.11.2026) für die Sandbox; Lernmodus/Leveleditor nutzen dieselben Bereiche in M5 (ADR-030) | Protokoll „Phase 4“; Commits `f61efba`–`1343b02` |
-| M5 Aufgaben & Leveleditor | Fertig (25.11.2026) ohne dauerhafte Speicherung: Fortschritt und eigene Level leben bis M6 im Speicher, Export/Import (EDIT-05, PROG-05/06/08) folgt in M6 (ADR-031) | Protokoll „Phase 5“; Commits `cc0cb94`–`42c431f` |
-| M6 Speicherung, PWA & Politur | Fertig (26.11.2026) bis auf zwei offene Punkte (siehe Protokoll Phase 6: Screenreader-Durchgang, Dekorationen); ein Firefox-axe-Test nach Entscheidung des Projektinhabers ausgelassen | Protokoll „Phase 6“; Commits `7cfdf28`–`bf1dfd6` und Doku-Commit; ADR-032–034 |
-| M6.5 Inhalte und Spielgefühl | Fertig (26.11.2026); Dekorationen weiter offen (aus M6) | Protokoll „Phase 6.5“; Commits `6df379e`, `7a08910` und Abschluss-Commit; ADR-035 |
-| M7 Release-QA (Web) | Fertig (26.11.2026) als Release-Kandidat `1.0.0-rc.1`; bis 1.0.0 offen: manueller Barrierefreiheitsdurchgang, erster CI-Lauf auf GitHub, Veröffentlichung | Protokoll „Phase 7“; `docs/development/release-report-web.md`; ADR-036 |
-| Rückmeldungen zu rc.1 | Fertig (26.11.2026) für die Web-Version; Konzept Akzeptoren nur als Dokument | Protokoll „Rückmeldungen zu 1.0.0-rc.1“; Branch `feat/owner-feedback-rc1`; PD-011, ADR-037, ADR-038 |
-| Akzeptoren und Anleitungen | Fertig (26.11.2026) für die Web-Version | Protokoll „Akzeptoren, Hilfestufen und Anleitungen“; Branch `feat/acceptors`; PD-012, PD-013, ADR-040, ADR-041 |
-| Profile und Neustart | Fertig (26.11.2026) für die Web-Version | Protokoll „Profile, Lernpfad zurücksetzen, Akzeptor-Karten“; Branch `feat/profiles`; PD-014, ADR-042 |
-| Hilfe beim Testen, Level neu beginnen | Fertig (26.11.2026) für die Web-Version | Protokoll „Hilfe beim Testen und Debuggen, Level neu beginnen“; Branch `feat/guide-testing`, Commit `bc34007`; ADR-043 |
-| Programmhilfe einmalig, unten, mit X | Fertig (26.11.2026) für die Web-Version | Protokoll „Programmhilfe nur beim ersten Mal offen“; Branch `feat/program-help-close`; ADR-044 |
-| Tablet im lokalen Netz | Behoben (26.11.2026) | Protokoll „App über http im lokalen Netz“; Branch `fix/insecure-context-lan` |
-| Rückmeldungen aus dem Kindertest | Fertig (26.11.2026) für die Web-Version | Protokoll „Rückmeldungen aus dem Test mit einem Kind“; Branch `feat/tester-feedback`; PD-015, ADR-045 |
-| Einführungsseiten vor Leveln | Fertig (26.11.2026) für die Web-Version | Protokoll „Einführungsseiten vor neuen Funktionen“; Branch `feat/lessons`; PD-016, ADR-046 |
-| Eine Hilfe im Level | Fertig (26.11.2026) für die Web-Version | Protokoll „Eine Hilfe statt zwei Tipp-Systemen“; Branch `feat/lessons`; PD-017, ADR-047 |
-| Einführungen auf der Karte, Lernbuch | Fertig (26.11.2026) für die Web-Version | Protokoll „Einführungen auf der Pfadkarte, Lernbuch“; Branch `feat/lessons`; PD-018, ADR-048 |
-| Ausführliche Einführungen, Aktionen nach und nach | Fertig (26.11.2026) für die Web-Version | Protokoll „Ausführliche Einführungen“; Branch `feat/lessons`; PD-019, ADR-049 |
-| M8 Android | Verschoben (Entscheidung des Projektinhabers, 25.11.2026) | – |
+| M0 Specification bundle | Done | Git history up to `4952e30`, `python tools/validate_bundle.py` |
+| M0.1 Consistency review and decisions | Done (2026-11-25) | PD-005–PD-010, ADR-019–028, diagnostic catalog, coding guidelines, glossary, automaton golden cases, seed levels L07–L09; `python tools/validate_bundle.py` green including schema validation of the fixtures; mutation probes (4/4 detected) |
+| M1 Toolchain & core | Done (2026-11-25) | Log "M1 part 1" and "Phase 2"; commits `9def0bf`–`e33c9d4`, `12d887c` |
+| M2 Automata & headless simulation | Done (2026-11-25), headless; CI workflow follows in M7 | Log "Phase 2"; commits `c0af576`–`e643ca2` |
+| M3 World & graphics | Done (2026-11-25); animations for picking up/placing follow with the simulation view in M4 (ADR-029) | Log "Phase 3"; commits `2f27b90`–`72e2eee` |
+| M4 Program editor & debugger | Done (2026-11-25) for the sandbox; learning mode and level editor use the same areas in M5 (ADR-030) | Log "Phase 4"; commits `f61efba`–`1343b02` |
+| M5 Tasks & level editor | Done (2026-11-25) without persistent storage: progress and custom levels live in memory until M6, export/import (EDIT-05, PROG-05/06/08) follows in M6 (ADR-031) | Log "Phase 5"; commits `cc0cb94`–`42c431f` |
+| M6 Storage, PWA & polish | Done (2026-11-26) except for two open items (see log Phase 6: screen reader pass, decorations); one Firefox axe test omitted by decision of the project owner | Log "Phase 6"; commits `7cfdf28`–`bf1dfd6` and docs commit; ADR-032–034 |
+| M6.5 Content and game feel | Done (2026-11-26); decorations still open (from M6) | Log "Phase 6.5"; commits `6df379e`, `7a08910` and closing commit; ADR-035 |
+| M7 Release QA (web) | Done (2026-11-26) as release candidate `1.0.0-rc.1`; open until 1.0.0: manual accessibility pass, first CI run on GitHub, publication | Log "Phase 7"; `docs/development/release-report-web.md`; ADR-036 |
+| Feedback on rc.1 | Done (2026-11-26) for the web version; acceptor concept only as a document | Log "Feedback on 1.0.0-rc.1"; branch `feat/owner-feedback-rc1`; PD-011, ADR-037, ADR-038 |
+| Acceptors and guides | Done (2026-11-26) for the web version | Log "Acceptors, help stages, and step-by-step guides"; branch `feat/acceptors`; PD-012, PD-013, ADR-040, ADR-041 |
+| Profiles and restart | Done (2026-11-26) for the web version | Log "Profiles, resetting the learning path, acceptor cards"; branch `feat/profiles`; PD-014, ADR-042 |
+| Help while testing, restart level | Done (2026-11-26) for the web version | Log "Help while testing and debugging, restart level"; branch `feat/guide-testing`, commit `bc34007`; ADR-043 |
+| Program help once, at the bottom, with X | Done (2026-11-26) for the web version | Log "Program help open only the first time"; branch `feat/program-help-close`; ADR-044 |
+| Tablet on the local network | Fixed (2026-11-26) | Log "App over http on the local network"; branch `fix/insecure-context-lan` |
+| Feedback from the test with a child | Done (2026-11-26) for the web version | Log "Feedback from the test with a child"; branch `feat/tester-feedback`; PD-015, ADR-045 |
+| Introduction pages before levels | Done (2026-11-26) for the web version | Log "Introduction pages before new features"; branch `feat/lessons`; PD-016, ADR-046 |
+| One help in the level | Done (2026-11-26) for the web version | Log "One help instead of two hint systems"; branch `feat/lessons`; PD-017, ADR-047 |
+| Introductions on the map, learning book | Done (2026-11-26) for the web version | Log "Introductions on the path map, learning book"; branch `feat/lessons`; PD-018, ADR-048 |
+| Detailed introductions, actions one by one | Done (2026-11-26) for the web version | Log "Detailed introductions"; branch `feat/lessons`; PD-019, ADR-049 |
+| M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
-## Protokoll
+## Log
 
-### 26.11.2026 – Ausführliche Einführungen, Aktionen nach und nach (PD-019, ADR-049)
+### 2026-11-26 – Detailed introductions, actions one by one (PD-019, ADR-049)
 
-**Anlass:** Der Projektinhaber fand die erste Einführung zu knapp.
+**Reason:** The project owner found the first introduction too brief.
 
-- Die Aktionen und die Welt (Panda, Garten, Blüten) sollen erklärt werden.
-- Die Einführungen sollen nicht zu viel voraussetzen.
-- Schon die ersten Einführungen sollen Beispiele haben.
-- In der ersten Mission soll es noch kein Drehen geben.
-- Jede Einführung soll motivieren, nicht nur Begriffe erklären.
+- The actions and the world (panda, garden, blossoms) should be explained.
+- The introductions should not assume too much.
+- Even the first introductions should have examples.
+- The first mission should not include turning yet.
+- Every introduction should motivate, not just explain terms.
 
-**Umgesetzt:**
+**Implemented:**
 
-1. **Aktionen nach und nach:** L10 bietet „Vorwärts“ und „Blüte aufheben“, L11 dazu „Blüte ablegen“, ab L12 alle (`actionsAvailableAt`).
-2. **Eigene Texte für alle 29 Einführungen,** jede mit motivierender Einleitung. Neu ist die Einführung zu L11. Die Titel unterscheiden sich von den Level-Titeln.
-3. **Bilder:** die Dinge des Gartens mit den echten Grafiken, die Knöpfe, wie sie unter der Welt aussehen, die vier Blickrichtungen.
-4. **Mini-Welten** in L10–L14: Den Panda mit den Knöpfen des Levels steuern, mit einer Aufgabe „Probier es aus“.
-5. **Lexikon:** „Anleitung“ verweist auf „Hilfe“.
+1. **Actions one by one:** L10 offers „Vorwärts“ (forward) and „Blüte aufheben“ (pick up blossom), L11 adds „Blüte ablegen“ (place blossom), from L12 on all of them (`actionsAvailableAt`).
+2. **Dedicated texts for all 29 introductions,** each with a motivating opening. The introduction for L11 is new. The titles differ from the level titles.
+3. **Pictures:** the things in the garden with the real graphics, the buttons as they look below the world, the four facing directions.
+4. **Mini worlds** in L10–L14: steer the panda with the level's buttons, with a task „Probier es aus“ (try it out).
+5. **Glossary (in-app):** „Anleitung“ (step-by-step guide) refers to „Hilfe“ (Help).
 
-**Unterwegs gefunden:**
+**Found along the way:**
 
-- Die Mini-Welt war zuerst winzig, weil der Einführungsseite die Styles der Weltansicht fehlten.
-- Auf Telefonen brachen die Blickrichtungen unschön um; sie stehen jetzt zu zweit.
+- The mini world was tiny at first because the introduction page lacked the world view's styles.
+- On phones the facing directions wrapped badly; they now stand in pairs.
 
-### 26.11.2026 – Einführungen auf der Pfadkarte, Lernbuch (PD-018, ADR-048)
+### 2026-11-26 – Introductions on the path map, learning book (PD-018, ADR-048)
 
-**Anlass:** Wünsche des Projektinhabers:
+**Reason:** Requests from the project owner:
 
-1. Ermunterung, es nach viel Hilfe allein zu versuchen.
-2. Programmhilfe als Frage in „Hilfe“.
-3. „Einführung starten“ umbenennen.
-4. Einführungen als eigene Stationen auf der Karte.
-5. Ein Lernbuch als eigener Menüpunkt.
-6. Aufgaben einer Einführung mit Status.
-7. Golden, wenn alle Pflicht-Aufgaben geschafft sind.
+1. Encouragement to try it alone after a lot of help.
+2. Program help as a question in „Hilfe“ (Help).
+3. Rename „Einführung starten“ (start introduction).
+4. Introductions as their own stations on the map.
+5. A learning book as its own menu item.
+6. Tasks of an introduction with status.
+7. Golden when all required tasks are done.
 
-**Umgesetzt:**
+**Implemented:**
 
-- **„Nochmal allein versuchen“:** Bei zweimal starker Hilfe (Vorführung, „Ich komme gar nicht weiter“; alle Tipps zählen einmal) kommt nach dem Lösen das Angebot. Es leert das Programm, das Level bleibt geschafft.
-- **Programmhilfe:** „Wie baue ich ein Programm?“ bzw. „… einen Akzeptor?“ ist eine Frage in „Hilfe“. Unter dem Programm steht die Hilfe nur noch in der Sandbox.
-- **Rundgang:** „Einführung starten“ heißt jetzt „Rundgang: So funktioniert die Hilfe“.
-- **Pfadkarte:**
-  - Buch-Stationen vor ihren Leveln; ungelesen hell, gelesen blau, golden, wenn geschafft.
-  - Die Level-Station führt direkt ins Level und überspringt so die Einführung.
-  - Vorgeschlagen wird die ungelesene Einführung.
-- **Lernbuch** (`#/book`): alle Einführungen nach Kapiteln, mit Fortschritt und golden. Die Kapitel-Überschrift sagt „Alles geschafft!“.
-- **Einführungsseite:** unten die Aufgaben mit Status; Knobel-Level sind markiert und zählen nicht.
+- **„Nochmal allein versuchen“ (try again alone):** After strong help twice (demo, „Ich komme gar nicht weiter“ (I'm completely stuck); all hints count once), the offer appears after solving. It clears the program; the level stays completed.
+- **Program help:** „Wie baue ich ein Programm?“ (how do I build a program?) or „… einen Akzeptor?“ (… an acceptor?) is a question in „Hilfe“. Below the program, the help now appears only in the sandbox.
+- **Tour:** „Einführung starten“ is now called „Rundgang: So funktioniert die Hilfe“ (tour: how the help works).
+- **Path map:**
+  - Book stations before their levels; unread light, read blue, golden when completed.
+  - The level station leads directly into the level and thus skips the introduction.
+  - The unread introduction is suggested.
+- **Learning book** (`#/book`): all introductions by chapter, with progress and golden. The chapter heading says „Alles geschafft!“ (all done!).
+- **Introduction page:** the tasks with status at the bottom; puzzle levels are marked and do not count.
 
-**Unterwegs gefunden:** Die Hilfe über dem Programm war „sticky“. Mit Fragen und Antworten verdeckte sie auf Tablets im Querformat die Tabelle dauerhaft; die E2E-Suite hat das in zehn Tests gezeigt. Jetzt scrollt sie mit.
+**Found along the way:** The help above the program was "sticky". With questions and answers it permanently covered the table on tablets in landscape; the E2E suite showed this in ten tests. Now it scrolls along.
 
-**Tatsächlich ausgeführte Prüfungen (beide Einträge):**
+**Checks actually executed (both entries):**
 
-| Befehl | Ergebnis |
+| Command | Result |
 |---|---|
-| `pnpm check` | OK – 659 Tests, 49 ADRs, Lizenzen OK |
-| `pnpm build` + E2E (alle sechs Projekte, ohne Wiederholungen) | 473 bestanden, 120 übersprungen, 1 fehlgeschlagen: Pixel-Referenz der Pfadkarte (neue Buch-Stationen und Titel), nach Sichtprüfung erneuert |
-| E2E nach dem Umbenennen der Einführungen (`levels`, `lessons`, `acceptors`, `keyboard-only`, alle sechs Projekte) | 190 bestanden, 2 übersprungen, 0 fehlgeschlagen |
-| Sichtprüfung (Desktop 1366 px, Pixel 7) | Pfadkarte mit Buch-Stationen, Lernbuch, Aufgaben unter der Einführung, L10 mit Bildern und Mini-Welt, Blickrichtungen, Mini-Welt auf dem Telefon |
+| `pnpm check` | OK – 659 tests, 49 ADRs, licenses OK |
+| `pnpm build` + E2E (all six projects, without retries) | 473 passed, 120 skipped, 1 failed: pixel reference of the path map (new book stations and titles), renewed after visual review |
+| E2E after renaming the introductions (`levels`, `lessons`, `acceptors`, `keyboard-only`, all six projects) | 190 passed, 2 skipped, 0 failed |
+| Visual review (desktop 1366 px, Pixel 7) | path map with book stations, learning book, tasks below the introduction, L10 with pictures and mini world, facing directions, mini world on the phone |
 
-**Offen:**
+**Open:**
 
-- Mehrstufige Aufgaben.
-- Test auf echten Touch-Geräten.
-- Programmbeispiele in Akzeptor-Einführungen; die Beispiel-Editoren können noch keine Akzeptoren.
+- Multi-stage tasks.
+- Test on real touch devices.
+- Program examples in acceptor introductions; the example editors cannot handle acceptors yet.
 
-### 26.11.2026 – Eine Hilfe statt zwei Tipp-Systemen (PD-017, ADR-047)
+### 2026-11-26 – One help instead of two hint systems (PD-017, ADR-047)
 
-**Anlass:** Der Projektinhaber fand die zwei Tipp-Systeme („Tipp anzeigen“, „Was muss ich jetzt tun?“) für Lernende nicht unterscheidbar. Er wünschte einen Knopf, der fragt, was man braucht. Außerdem sollte die Einführung mit drei Wegen enden und keinen nutzlosen Text enthalten.
+**Reason:** The project owner found the two hint systems („Tipp anzeigen“ (show hint), „Was muss ich jetzt tun?“ (what do I do now?)) indistinguishable for learners. He asked for one button that asks what you need. In addition, the introduction should end with three ways forward and contain no useless text.
 
-Auf Rückfrage entschied er:
+When asked, he decided:
 
-- **„Ich komme gar nicht weiter“** zeigt ohne Anleitung den konkretesten Tipp.
-- **„Was muss ich nochmal tun?“** bekommt einen eigenen Text je Level.
-- **Weitere Fragen:** „Warum klappt es nicht?“ und „Erkläre den Fehler“.
+- **„Ich komme gar nicht weiter“ (I'm completely stuck)** shows the most concrete hint when there is no step-by-step guide.
+- **„Was muss ich nochmal tun?“ (what do I have to do again?)** gets its own text per level.
+- **Further questions:** „Warum klappt es nicht?“ (why doesn't it work?) and „Erkläre den Fehler“ (explain the error).
 
-**Umgesetzt:**
+**Implemented:**
 
-1. **Ein Knopf „Hilfe“** in jedem Level, mit Fragen:
-   - „Was muss ich nochmal tun?“ mit 49 neuen Umschreibungen
-   - „Gib mir einen Tipp“, Tipps einzeln
-   - „Ich komme gar nicht weiter“: der nächste Schritt der Anleitung samt Lauf-Hinweisen, sonst der genaueste Tipp
-   - „Warum klappt es nicht?“ nach einem Fehlschlag
-   - „Erkläre den Fehler“ bei Fehlern
+1. **One button „Hilfe“ (Help)** in every level, with questions:
+   - „Was muss ich nochmal tun?“ with 49 new rephrasings
+   - „Gib mir einen Tipp“ (give me a hint), hints one at a time
+   - „Ich komme gar nicht weiter“: the next step of the step-by-step guide including run hints, otherwise the most precise hint
+   - „Warum klappt es nicht?“ after a failure
+   - „Erkläre den Fehler“ on errors
 
-   Die Fragen zur Lage stehen vorn und erscheinen bei geschlossener Hilfe als eigener Knopf. Groß ist die Hilfe in den ersten zwei Leveln des Pfads und den ersten zwei Programm-Leveln.
-2. **Aufgabe:** Die Tipp-Knöpfe der Aufgabe entfallen.
-3. **Einführung:** Sie endet mit „Wie möchtest du anfangen?“: Vorführung, Schritt für Schritt mit Anleitung, gleich selbst probieren, und dem Hinweis auf „Hilfe“. „Danach kommt das Level …“ und die Ersatz-Einleitung entfallen.
-4. **Vorher, als eigener Commit:** Der Schritt steht auch in „Was muss ich jetzt tun?“ und den Anleitungen am Element, nicht mehr „Hier!“.
+   The situational questions come first and appear as their own button when the help is closed. The help is large in the first two levels of the path and the first two program levels.
+2. **Task:** The task's hint buttons are removed.
+3. **Introduction:** It ends with „Wie möchtest du anfangen?“ (how do you want to start?): demo, step by step with the guide, try it yourself right away, and the pointer to „Hilfe“. „Danach kommt das Level …“ (then comes the level …) and the substitute opening are removed.
+4. **Beforehand, as a separate commit:** The step is also shown in „Was muss ich jetzt tun?“ and in the step-by-step guides at the element, no longer „Hier!“ (here!).
 
-**Unterwegs gefunden:**
+**Found along the way:**
 
-- Der neue Test für „Warum klappt es nicht?“ ließ den Panda zuerst gegen einen Felsen laufen. Das ist ein Laufzeitfehler, also „Erkläre den Fehler“. Der Test dreht den Panda jetzt endlos und landet so beim Schrittlimit.
-- Der Schritttext steht jetzt doppelt auf der Seite, in der Hilfe und am Zeiger. Tests lesen ihn deshalb aus `.guide-text`.
+- The new test for „Warum klappt es nicht?“ first made the panda walk into a rock. That is a runtime error, so „Erkläre den Fehler“. The test now turns the panda endlessly and so reaches the step limit.
+- The step text now appears twice on the page, in the help and at the pointer. Tests therefore read it from `.guide-text`.
 
-**Tatsächlich ausgeführte Prüfungen:**
+**Checks actually executed:**
 
-| Befehl | Ergebnis |
+| Command | Result |
 |---|---|
-| `pnpm check` | OK – 635 Tests, 47 ADRs, Lizenzen OK |
-| `pnpm build` + E2E (alle sechs Projekte, ohne Wiederholungen) | 450 bestanden, 120 übersprungen, 0 fehlgeschlagen |
-| Sichtprüfung (Desktop 1366 px, Pixel 7) | große Hilfe (L05), Hilfe mit Tipp (L06), drei Wege aus der Einführung (L01) |
+| `pnpm check` | OK – 635 tests, 47 ADRs, licenses OK |
+| `pnpm build` + E2E (all six projects, without retries) | 450 passed, 120 skipped, 0 failed |
+| Visual review (desktop 1366 px, Pixel 7) | large help (L05), help with hint (L06), three ways out of the introduction (L01) |
 
-**Offen:**
+**Open:**
 
-- „Hilfe: So baust du ein Programm“ unter dem Programm bleibt als Bedienhilfe eigenständig. Zu prüfen ist, ob sie als weitere Frage in „Hilfe“ gehört.
-- Die Anleitungs-Level zeigen nur ihre Schritte, ohne die anderen Fragen.
+- „Hilfe: So baust du ein Programm“ (help: how to build a program) below the program remains a separate usage help. To be checked whether it belongs in „Hilfe“ as another question.
+- The guide levels show only their steps, without the other questions.
 
-### 26.11.2026 – Einführungsseiten vor neuen Funktionen (PD-016, ADR-046)
+### 2026-11-26 – Introduction pages before new features (PD-016, ADR-046)
 
-**Anlass:** Wünsche des Projektinhabers:
+**Reason:** Requests from the project owner:
 
-1. Die Vorführung soll am Element sagen, was passiert, statt „Hier!“.
-2. Neue Funktionen sollen auf einer eigenen Seite eingeführt werden, nicht im Rätsel („ein bisschen Theorie tut nicht weh“).
-3. Die Vorführung bleibt zusätzlich.
-4. Auch Bedienelemente wie „Zustände umbenennen“ und die Graph-Ansicht sollen eingeführt werden.
+1. The demo should say at the element what happens, instead of „Hier!“ (here!).
+2. New features should be introduced on a page of their own, not in the puzzle ("a little theory doesn't hurt").
+3. The demo stays in addition.
+4. Controls such as „Zustände umbenennen“ (rename states) and the graph view should also be introduced.
 
-Später kam dazu: axe in Firefox ganz abschalten.
+Added later: turn off axe in Firefox completely.
 
-**Umgesetzt:**
+**Implemented:**
 
-1. **Einführungsseite** `#/learn/<id>/intro` für jedes Level mit neuen Begriffen oder neuer Akzeptor-Hilfestufe, insgesamt 28 Seiten.
-   - Lesespalte mit nummerierten Abschnitten und Begriffen als Definitionskasten.
-   - Beispiele mit dem echten Editor, die nie gespeichert werden; „Probier es aus“ mit „Geschafft!“.
-   - Am Ende „Los geht's“ und „Erst die Vorführung ansehen“.
-   - Ausführliche Inhalte gibt es für L04, L47, L48, L01, L02, L03 und L49. Dort werden auch Zustände anlegen und umbenennen, Rückgängig und die Graph-Ansicht eingeführt.
-2. **Einstieg:**
-   - Pfadkarte, „Weiter mit …“ und die Knobel-Abzweige führen beim ersten Besuch eines neuen Levels zur Einführung.
-   - Die Aufgabe hat statt „Neu in diesem Level“ den Knopf „Einführung noch einmal ansehen“.
-   - „Level neu beginnen“ und „Lernpfad zurücksetzen“ zeigen die Einführung wieder.
-3. **Schritt am Element:** Der Zeiger trägt den Text des Schritts, auf breiten Bildschirmen neben dem Element. Das gilt in der Vorführung, in den Anleitungen und bei „Was muss ich jetzt tun?“; „Hier!“ gibt es nicht mehr (Nachtrag nach Rückmeldung zu „Blüte ablegen“, Schritt 2).
-4. **axe in Firefox:** Der gemeinsame Helfer `axeViolations` (`e2e/support.ts`) lässt axe in Firefox aus; Chromium und WebKit prüfen weiter (Entscheidung des Projektinhabers, `docs/testing/accessibility-audit.md`).
+1. **Introduction page** `#/learn/<id>/intro` for every level with new terms or a new acceptor help stage, 28 pages in total.
+   - Reading column with numbered sections and terms as definition boxes.
+   - Examples with the real editor that are never saved; „Probier es aus“ (try it out) with „Geschafft!“ (done!).
+   - At the end „Los geht's“ (let's go) and „Erst die Vorführung ansehen“ (watch the demo first).
+   - Detailed content exists for L04, L47, L48, L01, L02, L03, and L49. There, creating and renaming states, undo, and the graph view are introduced as well.
+2. **Entry:**
+   - The path map, „Weiter mit …“ (continue with …), and the puzzle branches lead to the introduction on the first visit of a new level.
+   - Instead of „Neu in diesem Level“ (new in this level), the task has the button „Einführung noch einmal ansehen“ (view the introduction again).
+   - „Level neu beginnen“ (restart level) and „Lernpfad zurücksetzen“ (reset learning path) show the introduction again.
+3. **Step at the element:** The pointer carries the step's text, on wide screens next to the element. This applies in the demo, in the step-by-step guides, and in „Was muss ich jetzt tun?“ (what do I do now?); „Hier!“ no longer exists (addendum after feedback on „Blüte ablegen“ (place blossom), step 2).
+4. **axe in Firefox:** The shared helper `axeViolations` (`e2e/support.ts`) skips axe in Firefox; Chromium and WebKit continue to check (decision of the project owner, `docs/testing/accessibility-audit.md`).
 
-**Unterwegs gefunden:**
+**Found along the way:**
 
-- Ein Beispiel war ungültig: „egal“ war nicht ausdrücklich gesetzt. Der neue Golden-Test hat es gefunden.
-- Auf Telefonen machte das Beispiel die Seite breiter als den Bildschirm. Die Überlaufprüfung im neuen E2E-Test misst deshalb an `clientWidth`; `innerWidth` wächst in der Telefon-Emulation mit und hätte den Fehler verdeckt. Die älteren Specs messen weiter an `innerWidth`.
-- Mehrere Tabellen auf einer Seite teilten sich IDs und die Startzustand-Gruppe. Beides hat jetzt einen Präfix pro Tabelle.
+- One example was invalid: „egal“ (any) was not set explicitly. The new golden test found it.
+- On phones the example made the page wider than the screen. The overflow check in the new E2E test therefore measures against `clientWidth`; `innerWidth` grows along in phone emulation and would have hidden the bug. The older specs continue to measure against `innerWidth`.
+- Several tables on one page shared IDs and the start state group. Both now have a prefix per table.
 
-**Tatsächlich ausgeführte Prüfungen:**
+**Checks actually executed:**
 
-| Befehl | Ergebnis |
+| Command | Result |
 |---|---|
-| `pnpm check` | OK – 623 Tests, Lizenzen OK |
-| `pnpm build` + E2E (alle sechs Projekte, ohne Wiederholungen) | 438 bestanden, 120 übersprungen, 0 fehlgeschlagen (nach dem Nachtrag „Schritt am Element“) |
-| Sichtprüfung (Desktop 1366 px, Pixel 7) | Einführungen L04, L47, L49, L10, L37; Vorführung mit Schritttext am Zeiger |
+| `pnpm check` | OK – 623 tests, licenses OK |
+| `pnpm build` + E2E (all six projects, without retries) | 438 passed, 120 skipped, 0 failed (after the "step at the element" addendum) |
+| Visual review (desktop 1366 px, Pixel 7) | introductions L04, L47, L49, L10, L37; demo with step text at the pointer |
 
-**Offen:**
+**Open:**
 
-- Weitere Einführungen haben nur Begriffe aus dem Lexikon (z. B. L24, L25, L29); dort könnten Beispiele folgen.
-- Mehrstufige Aufgaben.
-- Test auf echten Touch-Geräten.
-- axe in Firefox erneut prüfen, sobald Playwright oder axe-core aktualisiert wird.
+- Further introductions have only terms from the in-app glossary (e.g. L24, L25, L29); examples could follow there.
+- Multi-stage tasks.
+- Test on real touch devices.
+- Recheck axe in Firefox as soon as Playwright or axe-core is updated.
 
-### 26.11.2026 – Rückmeldungen aus dem Test mit einem Kind (PD-015, ADR-045)
+### 2026-11-26 – Feedback from the test with a child (PD-015, ADR-045)
 
-**Anlass:** Notizen des Projektinhabers aus einem Test:
+**Reason:** The project owner's notes from a test:
 
-1. Sensoren verwirren am Anfang.
-2. Die Hilfe ist zu aufdringlich.
-3. Der Knopf zum nächsten Level wird übersehen.
-4. Die Tabelle wird zu wenig eingeführt.
-5. Die Tabelle hat zu viel Text.
-6. „Zustand hinzufügen“ wird unten erwartet.
-7. Beim Folgezustand fehlt „neuer Zustand“.
-8. Auf Touch-Geräten verschiebt man Welt und Diagramm statt zu scrollen.
+1. Sensors are confusing at the beginning.
+2. The help is too intrusive.
+3. The button to the next level is overlooked.
+4. The table is not introduced enough.
+5. The table has too much text.
+6. „Zustand hinzufügen“ (add state) is expected at the bottom.
+7. The next state selection lacks „neuer Zustand“ (new state).
+8. On touch devices you pan the world and diagram instead of scrolling.
 
-**Umgesetzt:**
+**Implemented:**
 
-1. **Sensoren nach und nach:** Lexikon-Begriffe mit `sensor` werden in `learn-path.json` eingeführt, `sensorsAvailableAt` sammelt sie. L04–L16 zeigen keine Sensorauswahl.
-2. **Hilfe:** nur in L04 und L05 groß, danach ein kleiner Knopf.
-3. **Abschluss:** Dialog „Super, geschafft!“ mit Fokus auf „Weiter mit …“, nur für eingebaute Level.
-4. **Vorführung:** spielt die Anleitung in einer eigenen Sitzung ab, angeboten in Leveln mit Anleitung und neuen Begriffen.
-5. **Weniger Text:** Hinweise ohne Regeln, Sensor- und Lesehinweis entfallen. Die Hinweisliste steht unter dem Programm.
-6. **„Zustand hinzufügen“** steht unter den Zuständen.
-7. **„+ Neuer Zustand“** in der Auswahl des Folgezustands und in der Akzeptor-Tabelle, mit einem Rückgängig-Schritt.
-8. **Touch:** Ein Finger scrollt, zwei Finger verschieben und zoomen, in Welt und Diagramm.
+1. **Sensors one by one:** In-app glossary terms with `sensor` are introduced in `learn-path.json`; `sensorsAvailableAt` collects them. L04–L16 show no sensor selection.
+2. **Help:** large only in L04 and L05, afterwards a small button.
+3. **Completion:** dialog „Super, geschafft!“ (great, done!) with focus on „Weiter mit …“ (continue with …), only for built-in levels.
+4. **Demo:** plays the step-by-step guide in a session of its own, offered in levels with a guide and new terms.
+5. **Less text:** hints without rules; the sensor hint and the reading hint are removed. The hint list is below the program.
+6. **„Zustand hinzufügen“** is below the states.
+7. **„+ Neuer Zustand“** (+ new state) in the next state selection and in the acceptor table, with a single undo step.
+8. **Touch:** one finger scrolls, two fingers pan and zoom, in the world and the diagram.
 
-**Unterwegs gefunden:** Beim Wechsel zum nächsten Level blieb der Arbeitsbereich derselbe React-Baum. Der Dialog blieb dadurch offen. Jedes Level bekommt jetzt einen eigenen Arbeitsbereich (Schlüssel mit der Level-ID).
+**Found along the way:** When switching to the next level, the workspace remained the same React tree. As a result the dialog stayed open. Each level now gets its own workspace (key with the level ID).
 
-**Tatsächlich ausgeführte Prüfungen:**
+**Checks actually executed:**
 
-| Befehl | Ergebnis |
+| Command | Result |
 |---|---|
-| `pnpm check` | OK – 591 Tests, Lizenzen OK |
-| `pnpm build` + E2E (alle sechs Projekte, ohne Wiederholungen) | 407 bestanden, 121 übersprungen, 0 fehlgeschlagen |
-| Touch über CDP (Chromium, Pixel 7) | Welt: 1 Finger scrollt 135 px, Welt unverändert; Diagramm: 1 Finger scrollt, 2 Finger verschieben |
-| Sichtprüfung (Desktop, Telefon) | Vorführung, Dialog, kleiner Hilfe-Knopf; Pixel-Referenz der Tabelle erneuert |
+| `pnpm check` | OK – 591 tests, licenses OK |
+| `pnpm build` + E2E (all six projects, without retries) | 407 passed, 121 skipped, 0 failed |
+| Touch via CDP (Chromium, Pixel 7) | world: 1 finger scrolls 135 px, world unchanged; diagram: 1 finger scrolls, 2 fingers pan |
+| Visual review (desktop, phone) | demo, dialog, small help button; pixel reference of the table renewed |
 
-**Offen:** Mehrstufige Aufgaben; manueller Barrierefreiheitsdurchgang, CI auf GitHub, Veröffentlichung (aus M7). Ein Test mit echten Touch-Geräten steht aus; die Gesten sind nur über das DevTools-Protokoll geprüft.
+**Open:** Multi-stage tasks; manual accessibility pass, CI on GitHub, publication (from M7). A test with real touch devices is pending; the gestures have only been checked through the DevTools protocol.
 
-### 26.11.2026 – App über http im lokalen Netz (Tablet)
+### 2026-11-26 – App over http on the local network (tablet)
 
-**Anlass:** Der Projektinhaber wollte die App mit `pnpm preview --host 192.168.178.67` auf einem Tablet ausprobieren. Das funktionierte nicht.
+**Reason:** The project owner wanted to try the app on a tablet with `pnpm preview --host 192.168.178.67`. It did not work.
 
-**Ursache:**
+**Cause:**
 
-- Der Server lief und antwortete im Netz. Die Windows-Firewall war für das aktive Profil „Öffentlich“ ausgeschaltet.
-- Die Seite ist über `http://192.168.…` aber kein sicherer Kontext. `crypto.randomUUID` fehlt dort, und die App brach beim Start mit `crypto.randomUUID is not a function` ab: Die Seite blieb weiß. Nachgestellt in Chromium über die LAN-Adresse.
+- The server was running and responded on the network. The Windows firewall was turned off for the active profile „Öffentlich“ (public).
+- Over `http://192.168.…`, however, the page is not a secure context. `crypto.randomUUID` is missing there, and the app aborted at startup with `crypto.randomUUID is not a function`: the page stayed white. Reproduced in Chromium via the LAN address.
 
-**Behoben:**
+**Fixed:**
 
-- `platform/ids.ts` (`randomId`) nutzt `crypto.randomUUID`, wo vorhanden, sonst eine UUID v4 aus `crypto.getRandomValues`.
-- Alle fünf Stellen (Projekte, eigene Level, Import, Pakete, Profile) verwenden `randomId`.
-- `crypto.subtle` wird nur in `persistence/hash.ts` benutzt, und das nur von Tests.
-- Hinweise zum Ausprobieren im lokalen Netz stehen in `environment.md`.
+- `platform/ids.ts` (`randomId`) uses `crypto.randomUUID` where available, otherwise a UUID v4 from `crypto.getRandomValues`.
+- All five call sites (projects, custom levels, import, packs, profiles) use `randomId`.
+- `crypto.subtle` is used only in `persistence/hash.ts`, and that only by tests.
+- Notes on trying the app on the local network are in `environment.md`.
 
-**Tatsächlich ausgeführte Prüfungen:**
+**Checks actually executed:**
 
-| Befehl | Ergebnis |
+| Command | Result |
 |---|---|
-| `pnpm check` | OK – 575 Tests (neu: `src/state/ids.test.ts`), Lizenzen OK |
-| Chromium über `http://192.168.178.67:4173` (`isSecureContext` = false) | Start, Regel bauen, Test „Bestanden!“, Profil anlegen, Speichern über Neuladen: ohne Fehler |
-| `pnpm build` + E2E (alle sechs Projekte) | 376 bestanden, 116 übersprungen, 0 fehlgeschlagen |
+| `pnpm check` | OK – 575 tests (new: `src/state/ids.test.ts`), licenses OK |
+| Chromium via `http://192.168.178.67:4173` (`isSecureContext` = false) | start, build a rule, test „Bestanden!“ (passed!), create a profile, saving across reload: no errors |
+| `pnpm build` + E2E (all six projects) | 376 passed, 116 skipped, 0 failed |
 
-**Umgebung:** Ein `vite preview` aus einer eigenen Probe lief weiter, nachdem `timeout` nur `pnpm` beendet hatte, und belegte Port 4173. Dieser eine Prozess (PID geprüft) wurde beendet. Vermutlich war das auch die Ursache der früher als „fremd“ notierten Belegung.
+**Environment:** A `vite preview` from a separate probe kept running after `timeout` had terminated only `pnpm`, and occupied port 4173. This one process (PID checked) was terminated. This was probably also the cause of the occupation previously noted as "foreign".
 
-### 26.11.2026 – Programmhilfe nur beim ersten Mal offen, unter dem Programm, mit X (ADR-044)
+### 2026-11-26 – Program help open only the first time, below the program, with X (ADR-044)
 
-**Anlass:** Der Projektinhaber wünscht bei „Hilfe: So baust du ein Programm“ ein X, damit man sieht, dass man sie schließen kann. Sie soll nur beim ersten Mal aufgeklappt sein und weiter unten stehen.
+**Reason:** For „Hilfe: So baust du ein Programm“ (help: how to build a program), the project owner wants an X so that you can see it can be closed. It should be expanded only the first time and placed further down.
 
-**Umgesetzt:**
+**Implemented:**
 
-- Die Hilfe steht unter Tabelle bzw. Graph.
-- Sie öffnet sich nur, bis sie einmal offen zu sehen war. Das wird pro Profil gemerkt, für die Akzeptor-Hilfe getrennt. „Lernpfad zurücksetzen“ zeigt sie wieder.
-- Ein X oben rechts („Hilfe zuklappen“) klappt sie zu.
+- The help is below the table or graph.
+- It opens only until it has been seen open once. This is remembered per profile, separately for the acceptor help. „Lernpfad zurücksetzen“ (reset learning path) shows it again.
+- An X at the top right („Hilfe zuklappen“, collapse help) collapses it.
 
-**Tatsächlich ausgeführte Prüfungen:**
+**Checks actually executed:**
 
-| Befehl | Ergebnis |
+| Command | Result |
 |---|---|
-| `pnpm check` | OK – 573 Tests, Lizenzen OK |
-| `pnpm build` + E2E (alle sechs Projekte) | 374 bestanden, 116 übersprungen, 2 erst im zweiten Versuch (Firefox) |
-| die beiden Firefox-Tests 8-fach wiederholt, ohne Wiederholungsversuch | 16 bestanden |
+| `pnpm check` | OK – 573 tests, licenses OK |
+| `pnpm build` + E2E (all six projects) | 374 passed, 116 skipped, 2 only on the second attempt (Firefox) |
+| the two Firefox tests repeated 8 times, without retries | 16 passed |
 
-**Anmerkung:** Die zwei Ausreißer betrafen einen bekannten Absturz von axe in Firefox („Page crashed“, Einstellungsseite) und den Leveleditor. Ohne die Änderung traten sie in der Wiederholung nicht auf, mit ihr ebenfalls nicht (16/16). Mit der Programmhilfe hängen sie nicht zusammen, denn die Einstellungsseite zeigt sie nicht.
+**Note:** The two outliers concerned a known crash of axe in Firefox ("Page crashed", settings page) and the level editor. Without the change they did not occur in the repetition, and with it neither (16/16). They are not related to the program help, because the settings page does not show it.
 
-### 26.11.2026 – Hilfe beim Testen und Debuggen, Level neu beginnen (ADR-043)
+### 2026-11-26 – Help while testing and debugging, restart level (ADR-043)
 
-**Anlass:** Rückmeldung des Projektinhabers zu L04:
+**Reason:** The project owner's feedback on L04:
 
-- Die Einführung hilft nur begrenzt, „Was muss ich jetzt tun?“ dagegen sehr. Beides braucht es nicht, man muss aber deutlich sehen, wie die Hilfe funktioniert.
-- Die Hilfe soll zeigen, wie man testet, auch während eines laufenden Tests (das ging nicht), und wenn möglich, wie man debuggt.
-- Außerdem: das aktuelle Level und seine Hilfen zurücksetzen können.
+- The introduction helps only to a limited extent, whereas „Was muss ich jetzt tun?“ (what do I do now?) helps a lot. Both are not needed, but you must clearly see how the help works.
+- The help should show how to test, also while a test is running (that did not work), and if possible how to debug.
+- In addition: being able to reset the current level and its help.
 
-**Umgesetzt:**
+**Implemented:**
 
-- **Einführung:** Die Einführungskarte entfällt. Im ersten Programm-Level öffnet sich „Was muss ich jetzt tun?“ von selbst und erklärt, wie sie funktioniert. Schließen oder Schaffen des Levels beendet die Einführung. Neben dem geschlossenen Knopf steht, wozu er da ist.
-- **Hilfe beim Testen** (`runHint`): Am Testschritt folgt die Hilfe dem Lauf:
-  - zuschauen
-  - „Fortsetzen“
-  - nach einem Fehlschlag „… debuggen“, dann „Einzelschritt“
-  - zuletzt „Alle Welten testen“
+- **Introduction:** The introduction card is removed. In the first program level, „Was muss ich jetzt tun?“ opens by itself and explains how it works. Closing it or completing the level ends the introduction. Next to the closed button it says what it is for.
+- **Help while testing** (`runHint`): at the test step, the help follows the run:
+  - watch
+  - „Fortsetzen“ (resume)
+  - after a failure „… debuggen“ (debug …), then „Einzelschritt“ (single step)
+  - finally „Alle Welten testen“ (test all worlds)
 
-  Bauschritte bleiben vorrangig.
-- **Fehler behoben:** Ein durch Programmänderung veralteter Lauf zeigte unter der Welt ein wirkungsloses „Fortsetzen“, und „… testen“ fehlte. Das war die Ursache für „funktioniert nicht, wenn schon ein Testlauf läuft“.
-- **Level neu beginnen:** Der Knopf steht im Levelkopf, mit Rückfrage. Er löscht Programm samt Versionen, Fortschritt, Ergebnisse, aufgedeckte Tipps und den Zustand der Hilfe dieses Levels und speichert sofort.
+  Build steps keep priority.
+- **Bug fixed:** A run made stale by a program change showed an ineffective „Fortsetzen“ below the world, and „… testen“ (test …) was missing. That was the cause of "does not work when a test run is already running".
+- **Restart level:** The button is in the level header, with a confirmation prompt. It deletes this level's program including versions, progress, results, revealed hints, and help state, and saves immediately.
 
-**Tatsächlich ausgeführte Prüfungen:**
+**Checks actually executed:**
 
-| Befehl | Ergebnis |
+| Command | Result |
 |---|---|
-| `pnpm check` | OK – 572 Tests, Lizenzen OK |
-| `pnpm test:coverage` | OK – core 96,4/92,0 %, simulation 97,7/92,9 % |
-| `pnpm build` + E2E (alle sechs Projekte, Port 4173) | 370 bestanden, 116 übersprungen, 0 fehlgeschlagen |
+| `pnpm check` | OK – 572 tests, licenses OK |
+| `pnpm test:coverage` | OK – core 96.4/92.0%, simulation 97.7/92.9% |
+| `pnpm build` + E2E (all six projects, port 4173) | 370 passed, 116 skipped, 0 failed |
 
-**Unterwegs angepasst:**
+**Adjusted along the way:**
 
-- Das Anleitungs-Level L47 zeigt nach der ersten bestandenen Welt jetzt „Alle Welten testen“ statt sofort „Geschafft!“; der E2E-Test folgt dem.
-- Auf Telefonen liegt nach „Alle Welten testen“ der Aufklapper „Objekte in dieser Welt“ unter der klebenden Ansichtsleiste, was axe als zu kleines Ziel meldet. Der Test prüft die Seite deshalb von oben (Kommentar im Test). Die Oberfläche ist unverändert.
+- The guide level L47 now shows „Alle Welten testen“ after the first passed world instead of „Geschafft!“ (done!) right away; the E2E test follows suit.
+- On phones, after „Alle Welten testen“ the disclosure „Objekte in dieser Welt“ (objects in this world) lies under the sticky view bar, which axe reports as a too-small target. The test therefore checks the page from the top (comment in the test). The interface is unchanged.
 
-**Offen:**
+**Open:**
 
-- Mehrstufige Aufgaben (nächstes Thema des Projektinhabers).
-- Manueller Barrierefreiheitsdurchgang, erster CI-Lauf auf GitHub, Veröffentlichung (aus M7).
+- Multi-stage tasks (the project owner's next topic).
+- Manual accessibility pass, first CI run on GitHub, publication (from M7).
 
-### 26.11.2026 – Profile, Lernpfad zurücksetzen, Akzeptor-Karten (PD-014, ADR-042)
+### 2026-11-26 – Profiles, resetting the learning path, acceptor cards (PD-014, ADR-042)
 
-**Anlass:** Der Projektinhaber möchte den Lernpfad zurücksetzen können und mehrere Profile am gleichen PC. Dazu kam eine Rückmeldung zu „Das erste Zeichen“: Für die Regeln musste man horizontal scrollen.
+**Reason:** The project owner wants to be able to reset the learning path and to have several profiles on the same PC. In addition there was feedback on „Das erste Zeichen“ (the first symbol): you had to scroll horizontally for the rules.
 
-**Umgesetzt:**
+**Implemented:**
 
-- **Profile:** eine IndexedDB-Datenbank je Profil. Das erste Profil behält `panda-garden`, also ohne Migration.
-  - Liste und aktives Profil stehen in `localStorage`. Lern-Einstellungen gelten pro Profil, „Bewegung reduzieren“ für das Gerät.
-  - Beim Wechseln wird erst gespeichert, dann lädt die App neu.
-  - Profile ohne Listeneintrag werden wiedergefunden. Ein Profil, das in einem anderen Tab offen ist, wird nicht gelöscht.
-  - In den Einstellungen: anlegen, umbenennen, wechseln, löschen mit Rückfrage. Ab zwei Profilen zeigt der Kopf „Profil: … – wechseln“.
-- **Lernpfad zurücksetzen** (aktives Profil, mit Rückfrage):
-  - löscht den Fortschritt (jetzt auch in der Datenbank, `deleteProgress`) und die Level-Programme
-  - zeigt die Einführung wieder
-  - Sandbox-Projekte und eigene Level bleiben.
-- **Akzeptor-Tabelle:** eine Karte je Zustand statt einer breiten Matrix. Die Felder brechen nach Breite um, es gibt kein horizontales Scrollen mehr (Desktop und Telefon gemessen: 0 px Überlauf).
+- **Profiles:** one IndexedDB database per profile. The first profile keeps `panda-garden`, so no migration.
+  - The list and the active profile are stored in `localStorage`. Learning settings apply per profile, „Bewegung reduzieren“ (reduce motion) per device.
+  - When switching, the app saves first and then reloads.
+  - Profiles without a list entry are recovered. A profile that is open in another tab is not deleted.
+  - In the settings: create, rename, switch, delete with confirmation. From two profiles on, the header shows „Profil: … – wechseln“ (profile: … – switch).
+- **Reset learning path** (active profile, with confirmation):
+  - deletes the progress (now also in the database, `deleteProgress`) and the level programs
+  - shows the introduction again
+  - sandbox projects and custom levels remain.
+- **Acceptor table:** one card per state instead of a wide matrix. The fields wrap according to width; there is no more horizontal scrolling (measured on desktop and phone: 0 px overflow).
 
-**Tatsächlich ausgeführte Prüfungen:**
+**Checks actually executed:**
 
-| Befehl | Ergebnis |
+| Command | Result |
 |---|---|
-| `pnpm check` | OK – 568 Tests, Lizenzen OK |
-| `pnpm test:coverage` | OK – core 96,4/91,7 %, simulation 97,7/92,9 % |
-| E2E (alle sechs Projekte inkl. Pixel, Port 4174, siehe unten) | 352 bestanden, 116 übersprungen, 0 fehlgeschlagen |
-| `e2e/profiles.spec.ts` dreifach wiederholt (Chromium Desktop, Tablet quer, Telefon) | 18 bestanden |
+| `pnpm check` | OK – 568 tests, licenses OK |
+| `pnpm test:coverage` | OK – core 96.4/91.7%, simulation 97.7/92.9% |
+| E2E (all six projects including Pixel, port 4174, see below) | 352 passed, 116 skipped, 0 failed |
+| `e2e/profiles.spec.ts` repeated three times (Chromium desktop, tablet landscape, phone) | 18 passed |
 
-**Unterwegs gefunden und behoben:**
+**Found and fixed along the way:**
 
-- „Lernpfad zurücksetzen“ und direkt danach Neuladen: Gelegentlich war der alte Fortschritt wieder da, weil das Löschen verzögert gespeichert wurde. Das Zurücksetzen schreibt jetzt sofort und meldet erst danach „zurückgesetzt“.
-- **Umgebung:** Port 4173 war erneut von einem fremden Node-Prozess belegt. Er wurde nicht beendet. Die E2E-Läufe nutzten eine temporäre, nicht eingecheckte Konfiguration auf Port 4174.
+- „Lernpfad zurücksetzen“ (reset learning path) followed directly by a reload: occasionally the old progress was back, because the deletion was saved with a delay. The reset now writes immediately and only then reports „zurückgesetzt“ (reset).
+- **Environment:** Port 4173 was again occupied by a foreign Node process. It was not terminated. The E2E runs used a temporary configuration on port 4174 that was not checked in.
 
-**Offen:**
+**Open:**
 
-- Mehrstufige Aufgaben (nächstes Thema des Projektinhabers).
-- Manueller Barrierefreiheitsdurchgang, erster CI-Lauf auf GitHub, Veröffentlichung (aus M7).
+- Multi-stage tasks (the project owner's next topic).
+- Manual accessibility pass, first CI run on GitHub, publication (from M7).
 
-### 26.11.2026 – Akzeptoren, Hilfestufen und Anleitungen (PD-012, PD-013)
+### 2026-11-26 – Acceptors, help stages, and step-by-step guides (PD-012, PD-013)
 
-**Anlass:** Der Projektinhaber hat das Akzeptor-Konzept angenommen („Bitte setze das entsprechend um“). Dazu kam die Rückmeldung, die ersten Aufgaben mit Zuständen seien für Kinder noch schwer: gewünscht sind eine Schritt-für-Schritt-Anleitung, danach eine ähnliche Aufgabe und ein Knopf „Was muss ich jetzt tun?“.
+**Reason:** The project owner accepted the acceptor concept ("Bitte setze das entsprechend um" – please implement it accordingly). In addition there was feedback that the first tasks with states were still hard for children: requested were a step-by-step guide, then a similar task, and a button „Was muss ich jetzt tun?“ (what do I do now?).
 
-**Umgesetzt:**
+**Implemented:**
 
-- **Akzeptoren (ADR-040):** `kind: "acceptor"`, erzeugte Beete bis 40 Zeichen, Endprüfung vor und nach jedem Schritt, Urteil mit Grund.
-  - Vier Hilfestufen, nur in `acceptorRules`. Offene Fälle blockieren in Stufe 1–3 den Abschluss.
-  - „Mehr Hilfe anzeigen“, „Fangzustand ergänzen“, „Eigenes Wort testen“.
-  - DEA-Tabelle, Graph mit Doppelrand und Wortende-Fähnchen, Wortleiste, Urteil im Debugger.
-- **Blütensorten:** weiße Margerite, Sensor „Blüte?“ (`blossomKind`), Werkzeug „Weiße Blüte“, Ziele mit Sorte. Der Sensor erscheint nur, wo weiße Blüten vorkommen.
-- **Inhalte:** Kapitel 8 (9 Level), Kapitel 9 (5 Level). „Neu in diesem Level“ erscheint, wenn die Hilfestufe wechselt.
-- **Leveleditor und Sandbox:** Modus „Sprache erkennen (Akzeptor)“ mit Wort-Editor; Sandbox-Projekt „Neuer Akzeptor mit Wort“.
-- **Anleitungen (ADR-041):**
-  - drei Anleitungs-Level (L47, L48, L49), jeweils vor einer ähnlichen Aufgabe
-  - „Was muss ich jetzt tun?“ in L04, L05, L15, L16, L01, L02 und L08
-  - Rahmen mit „Hier!“ am Bedienelement; auf Telefonen steht der Schritt in der Sprechblase.
-- **Format:** Alle Felder sind optional in Schemaversion 1, keine Migration (Abweichung vom Konzept, Begründung in ADR-040 und PD-012).
+- **Acceptors (ADR-040):** `kind: "acceptor"`, generated flower beds up to 40 symbols, end check before and after every step, verdict with reason.
+  - Four help stages, defined only in `acceptorRules`. Open cases block completion in stages 1–3.
+  - „Mehr Hilfe anzeigen“ (show more help), „Fangzustand ergänzen“ (add trap state), „Eigenes Wort testen“ (test your own word).
+  - DFA table, graph with double border and end-of-word flags, word bar, verdict in the debugger.
+- **Blossom kinds:** white daisy, sensor „Blüte?“ (blossom?) (`blossomKind`), tool „Weiße Blüte“ (white blossom), goals with kind. The sensor appears only where white blossoms occur.
+- **Content:** chapter 8 (9 levels), chapter 9 (5 levels). „Neu in diesem Level“ (new in this level) appears when the help stage changes.
+- **Level editor and sandbox:** mode „Sprache erkennen (Akzeptor)“ (recognize a language (acceptor)) with word editor; sandbox project „Neuer Akzeptor mit Wort“ (new acceptor with word).
+- **Step-by-step guides (ADR-041):**
+  - three guide levels (L47, L48, L49), each before a similar task
+  - „Was muss ich jetzt tun?“ in L04, L05, L15, L16, L01, L02, and L08
+  - frame with „Hier!“ (here!) at the control; on phones the step is shown in the speech bubble.
+- **Format:** All fields are optional in schema version 1, no migration (deviation from the concept, rationale in ADR-040 and PD-012).
 
-**Tatsächlich ausgeführte Prüfungen:**
+**Checks actually executed:**
 
-| Befehl | Ergebnis |
+| Command | Result |
 |---|---|
-| `pnpm check` | OK – 560 Tests (Golden-Fälle Akzeptoren, Sprachprüfung aller Akzeptor-Level bis Länge 6 bzw. 4, jede Anleitung mit echten Editor-Befehlen), Lizenzen OK |
-| `python tools/validate_bundle.py` | OK – 41 ADRs, 14 Akzeptor-Golden-Fälle, 49 Level (12 Akzeptor-Level), 226 Referenzprüfungen; unabhängige Python-Implementierung der Akzeptoren |
-| `pnpm test:coverage` | OK – core 96,4/91,7 %, simulation 97,7/92,9 % |
-| E2E (alle sechs Projekte inkl. Pixel) | 340 bestanden, 116 übersprungen, 0 fehlgeschlagen |
-| Sichtprüfung (Screenshots Chromium) | Akzeptor-Level in Tabelle, weiße Blüten, Anleitung auf Desktop und Telefon, Sandbox-Akzeptor |
+| `pnpm check` | OK – 560 tests (acceptor golden cases, language check of all acceptor levels up to length 6 or 4, every step-by-step guide with real editor commands), licenses OK |
+| `python tools/validate_bundle.py` | OK – 41 ADRs, 14 acceptor golden cases, 49 levels (12 acceptor levels), 226 reference checks; independent Python implementation of the acceptors |
+| `pnpm test:coverage` | OK – core 96.4/91.7%, simulation 97.7/92.9% |
+| E2E (all six projects including Pixel) | 340 passed, 116 skipped, 0 failed |
+| Visual review (Chromium screenshots) | acceptor level in table, white blossoms, step-by-step guide on desktop and phone, sandbox acceptor |
 
-**Unterwegs gefunden und behoben:**
+**Found and fixed along the way:**
 
-- Auf Telefonen verdeckte die haftende Anleitungskarte die Welt-Reiter (axe `target-size`, Tablet hochkant). Die Karte haftet dort jetzt nicht mehr; der Schritt steht in der Sprechblase am Bedienelement.
-- Die Auswahlfelder der Akzeptor-Editoren waren kleiner als 44 px. Sie sind jetzt auf 44 px vergrößert.
-- **Firefox:** axe bringt den Inhaltsprozess von Playwrights Firefox-Build auf den neuen Seiten in jedem Lauf zum Absturz (bekannt seit M5). In `e2e/acceptors.spec.ts` läuft axe deshalb nur in Chromium (vier Viewports) und WebKit. Die Funktionsprüfungen laufen auch in Firefox.
+- On phones the sticky guide card covered the world tabs (axe `target-size`, tablet portrait). The card no longer sticks there; the step is shown in the speech bubble at the control.
+- The select fields of the acceptor editors were smaller than 44 px. They are now enlarged to 44 px.
+- **Firefox:** On the new pages, axe crashes the content process of Playwright's Firefox build in every run (known since M5). In `e2e/acceptors.spec.ts` axe therefore runs only in Chromium (four viewports) and WebKit. The functional checks also run in Firefox.
 
-**Offen:**
+**Open:**
 
-- Mehrstufige Aufgaben (Wunsch des Projektinhabers als nächstes Thema): Ein Level übernimmt den Automaten eines vorigen Levels, und nur die Ja-Zustände ändern sich. Das Format lässt dafür ein optionales Feld zu.
-- Der Projektinhaber nennt in seinem Beispiel „rote und rosa Blüten“. Umgesetzt sind rosa und weiß (Empfehlung F10 im Konzept). Eine rote Sorte ginge ohne Formatwechsel (dritte Sorte im Sensor).
-- Weiter offen aus M7: manueller Barrierefreiheitsdurchgang (jetzt einschließlich Akzeptor-Ansichten und Anleitung), erster CI-Lauf auf GitHub, Veröffentlichung.
+- Multi-stage tasks (requested by the project owner as the next topic): a level takes over the automaton of a previous level, and only the yes states change. The format allows an optional field for this.
+- In his example the project owner mentions "red and pink blossoms". Implemented are pink and white (recommendation F10 in the concept). A red kind would be possible without a format change (a third kind in the sensor).
+- Still open from M7: manual accessibility pass (now including acceptor views and step-by-step guide), first CI run on GitHub, publication.
 
-### 26.11.2026 – Automatisches Layout des Zustandsdiagramms (ADR-039)
+### 2026-11-26 – Automatic layout of the state diagram (ADR-039)
 
-**Anlass:** Zwei Bildschirmfotos des Projektinhabers. Ohne gespeicherte Positionen standen „Zustand 1“, „Drehen“ und „Stopp“ in einer Reihe, und die Kante „Zustand 1 → Stopp“ lief durch „Drehen“.
+**Reason:** Two screenshots from the project owner. Without stored positions, „Zustand 1“ (state 1), „Drehen“ (turn), and „Stopp“ (stop) stood in one row, and the edge „Zustand 1 → Stopp“ ran through „Drehen“.
 
-**Umgesetzt:**
+**Implemented:**
 
-- **Layout:** schichtweise vom Startzustand aus statt eines festen Rasters. „Stopp“ steht hinter seinem ersten Vorgänger. Mehr als drei Schichten laufen als Schlange in die nächste Zeile weiter.
-- **Automatik:** Solange nichts verschoben wurde, ordnet sich das Diagramm selbst. Beim ersten Verschieben bleiben alle gezeigten Positionen erhalten, und neue Zustände kommen auf einen freien Platz neben einen Nachbarn.
-- **„Automatisch anordnen“** in der Graph-Ansicht, rückgängig zu machen.
-- **Kanten** biegen um fremde Zustände herum.
+- **Layout:** layered from the start state instead of a fixed grid. „Stopp“ stands after its first predecessor. More than three layers continue as a snake into the next row.
+- **Automatic:** As long as nothing has been moved, the diagram arranges itself. On the first move, all shown positions are kept, and new states are placed in a free spot next to a neighbor.
+- **„Automatisch anordnen“** (arrange automatically) in the graph view, undoable.
+- **Edges** bend around other states.
 
-**Tatsächlich ausgeführte Prüfungen:**
+**Checks actually executed:**
 
-| Befehl | Ergebnis |
+| Command | Result |
 |---|---|
-| `pnpm check` | OK – 456 Tests, Lizenzen OK |
-| E2E, alle sechs Projekte inkl. Pixel (frischer Build, Port 4174 wie zuvor) | 310 bestanden, 116 übersprungen, 0 fehlgeschlagen |
-| Pixel-Baseline Zustandsdiagramm | bewusst erneuert und gesichtet |
+| `pnpm check` | OK – 456 tests, licenses OK |
+| E2E, all six projects including Pixel (fresh build, port 4174 as before) | 310 passed, 116 skipped, 0 failed |
+| Pixel baseline of the state diagram | deliberately renewed and reviewed |
 
+### 2026-11-26 – Project owner feedback on 1.0.0-rc.1
 
-### 26.11.2026 – Rückmeldungen des Projektinhabers zu 1.0.0-rc.1
+**Assignment (seven points, "no follow-up questions, make sensible decisions"):**
 
-**Auftrag (sieben Punkte, „ohne Rückfrage, sinnvolle Entscheidungen treffen“):**
+1. Unambiguous task wording, prompted by „Einmal rundherum“ (Once around); check all levels.
+2. Only one action per edge.
+3. Mouse wheel over world and automaton zooms instead of scrolling.
+4. Debugger usable while world and automaton are visible, without scrolling.
+5. A more visually appealing „Pfad“ (path).
+6. Concept (document only) for "accepting a word / a language".
+7. More help: how and why to add states and rules.
 
-1. Eindeutige Aufgabenstellung, Anlass „Einmal rundherum“; alle Level prüfen.
-2. Nur eine Aktion pro Kante.
-3. Mausrad über Welt und Automat zoomt, statt zu scrollen.
-4. Debugger bedienbar, während Welt und Automat sichtbar sind, ohne Scrollen.
-5. Der „Pfad“ optisch ansprechender.
-6. Konzept (nur Dokument) für „Akzeptieren eines Wortes / einer Sprache“.
-7. Mehr Hilfe: wie und warum Zustände und Regeln hinzufügen.
+**Implemented:**
 
-**Umgesetzt:**
+- **Point 2 (PD-011, ADR-037):**
+  - At most one action per rule; "no action" remains allowed.
+  - New error `MULTIPLE_ACTIONS`. The file format stays (up to 20 entries) so old files remain importable.
+  - „In Einzelschritte aufteilen“ (split into single steps) converts old rules into a chain of states (undoable).
+  - Table and graph details have a select field instead of the sortable list.
+  - Rewritten: reference automata, golden cases, direct-level references, level texts, hints, and lexicon.
+- **Point 1 (ADR-037):** all 32 levels proofread for text, worlds, and goals.
+  - L24: corridor between rows of rocks with a blossom. Previously, halting immediately passed.
+  - L23: corridor walls added.
+  - L03: now checks "stop in front of the rock".
+  - L06, L08, L11: clearer location descriptions.
+  - New revisions of L03, L23, and L24; rule for revisions recorded.
+- **Point 3 (ADR-038):** The mouse wheel scrolls. Zoom with Ctrl/⌘ + wheel, pinch, or magnifier buttons; a short hint explains this.
+- **Point 4 (ADR-038):**
+  - The debugger is a bar at the bottom edge.
+  - The program column sticks to the top and follows the rule used during single-stepping.
+  - Phone/tablet: debugger view with world, bar, and table; every view starts at the top.
+  - `scroll-padding-bottom` for WCAG 2.4.11.
+- **Point 5 (ADR-038):** learning path as a garden path with border, stepping stones, green completed sections, plants, and the panda at the next station; still computed entirely from `learn-path.json`.
+- **Point 6:** `docs/concepts/akzeptoren-und-sprachen.md`. It recommends an acceptor mode with accepting states, words as a "flower bed" („Beet“), and example words as test worlds, plus chapter 8 with eight levels and open questions. Not implemented.
+- **Point 7 (ADR-038):** „Hilfe: So baust du ein Programm“ (Help: how to build a program) above table and graph. Context texts in the table.
 
-- **Punkt 2 (PD-011, ADR-037):**
-  - Höchstens eine Aktion pro Regel; „keine Aktion“ bleibt erlaubt.
-  - Neuer Fehler `MULTIPLE_ACTIONS`. Das Dateiformat bleibt (bis 20 Einträge), damit alte Dateien importierbar bleiben.
-  - „In Einzelschritte aufteilen“ wandelt alte Regeln in eine Zustandskette um (rückgängig machbar).
-  - Tabelle und Graph-Details haben ein Auswahlfeld statt der sortierbaren Liste.
-  - Neu geschrieben: Referenzautomaten, Golden-Fälle, Direkt-Level-Referenzen, Level-Texte, Tipps und Lexikon.
-- **Punkt 1 (ADR-037):** alle 32 Level mit Text, Welten und Zielen gegengelesen.
-  - L24: Gang zwischen Felsenreihen mit Blüte. Vorher bestand sofortiges Anhalten.
-  - L23: Gangwände ergänzt.
-  - L03: prüft jetzt „vor dem Felsen anhalten“.
-  - L06, L08, L11: klarere Ortsangaben.
-  - Neue Revisionen L03, L23 und L24; Regel für Revisionen festgehalten.
-- **Punkt 3 (ADR-038):** Das Mausrad scrollt. Zoom mit Strg/⌘ + Rad, Pinch oder Lupen; ein kurzer Hinweis erklärt das.
-- **Punkt 4 (ADR-038):**
-  - Der Debugger ist eine Leiste am unteren Rand.
-  - Die Programmspalte haftet oben und folgt beim Einzelschritt der benutzten Regel.
-  - Telefon/Tablet: Debugger-Ansicht mit Welt, Leiste und Tabelle; jede Ansicht beginnt oben.
-  - `scroll-padding-bottom` für WCAG 2.4.11.
-- **Punkt 5 (ADR-038):** Lernpfad als Gartenweg mit Rand, Trittsteinen, grünen gegangenen Abschnitten, Pflanzen und dem Panda an der nächsten Station; weiterhin vollständig aus `learn-path.json` berechnet.
-- **Punkt 6:** `docs/concepts/akzeptoren-und-sprachen.md`. Es empfiehlt einen Akzeptor-Modus mit akzeptierenden Zuständen, Wörtern als „Beet“ und Beispielwörtern als Testwelten, dazu Kapitel 8 mit acht Leveln und offene Fragen. Nicht umgesetzt.
-- **Punkt 7 (ADR-038):** „Hilfe: So baust du ein Programm“ über Tabelle und Graph. Kontexttexte in der Tabelle.
+**Checks actually executed:**
 
-**Tatsächlich ausgeführte Prüfungen:**
-
-| Befehl | Ergebnis |
+| Command | Result |
 |---|---|
-| `pnpm check` | OK – 447 Tests (alle 32 Referenzlösungen mit der echten Engine), Lizenzen OK (622 Pakete) |
-| `python tools/validate_bundle.py` | OK (Teil von `spec:check`) |
-| `pnpm test:coverage` | OK – core 98,4/94,5 %, simulation 98,1/95,3 % |
-| `pnpm build` | OK – 69 Dateien im Vorab-Cache |
-| E2E (alle sechs Projekte inkl. Pixel, frischer Build) | 305 bestanden, 115 übersprungen (Pixel-Baselines nur Chromium Desktop; ohne Mausrad auf Telefonen; bekannter Firefox-axe-Fall), 0 fehlgeschlagen |
-| Neue E2E-Tests (Mausrad, Debugger-Leiste) | 5 Wiederholungen in Chromium, Firefox und WebKit ohne Fehlschlag |
-| Pixelvergleiche | 3 Baselines bewusst erneuert und gesichtet (Lernpfad, Graph, Tabelle), danach 3 × 24 stabil |
+| `pnpm check` | OK – 447 tests (all 32 reference solutions with the real engine), licenses OK (622 packages) |
+| `python tools/validate_bundle.py` | OK (part of `spec:check`) |
+| `pnpm test:coverage` | OK – core 98.4/94.5%, simulation 98.1/95.3% |
+| `pnpm build` | OK – 69 files in the precache |
+| E2E (all six projects incl. pixels, fresh build) | 305 passed, 115 skipped (pixel baselines only Chromium desktop; no mouse wheel on phones; known Firefox axe case), 0 failed |
+| New E2E tests (mouse wheel, debugger bar) | 5 repetitions in Chromium, Firefox, and WebKit without failure |
+| Pixel comparisons | 3 baselines deliberately renewed and reviewed (learning path, graph, table), then 3 × 24 stable |
 
-**Unterwegs gefunden und behoben:**
+**Found and fixed along the way:**
 
-- **Telefon, axe:** Nach dem Wechsel aus der (jetzt längeren) Tabellenansicht blieb die Scrollposition erhalten. Die Welt-Reiter lagen dadurch teilweise unter den haftenden Ansichtsreitern. Jetzt beginnt jede Ansicht oben.
-- **Sandbox, Desktop:** Die neue Leiste konnte beim Hineinscrollen die untere Weltreihe verdecken; gefunden durch E2E. Behoben mit `scroll-padding-bottom`.
-- **Hinweis zur Umgebung:** Port 4173 war durch einen älteren `vite preview` belegt, der nicht aus dieser Sitzung stammt. Er wurde nicht beendet; die E2E-Läufe liefen mit einer temporären, nicht eingecheckten Konfiguration auf Port 4174.
+- **Phone, axe:** After switching from the (now longer) table view, the scroll position was kept. The world tabs were therefore partly hidden under the sticky view tabs. Now every view starts at the top.
+- **Sandbox, desktop:** The new bar could cover the bottom world row when scrolling into view; found by E2E. Fixed with `scroll-padding-bottom`.
+- **Environment note:** Port 4173 was occupied by an older `vite preview` not started in this session. It was not terminated; the E2E runs used a temporary, uncommitted configuration on port 4174.
 
-**Offen:**
+**Open:**
 
-- Weiter offen aus M7: manueller Barrierefreiheitsdurchgang (jetzt einschließlich Debugger-Leiste und Hilfe), erster CI-Lauf auf GitHub, Veröffentlichung.
-- Akzeptor-Konzept: umgesetzt (siehe Protokoll „Akzeptoren, Hilfestufen und Anleitungen“).
+- Still open from M7: manual accessibility pass (now including debugger bar and help), first CI run on GitHub, publication.
+- Acceptor concept: implemented (see log entry "Acceptors, help stages, and step-by-step guides").
 
 
-### 26.11.2026 – Phase 7: Release-QA der Web-Version (M7)
+### 2026-11-26 – Phase 7: Release QA of the web version (M7)
 
-**Umgesetzt:**
+**Implemented:**
 
 - **CI** `.github/workflows/web.yml` (ADR-036):
-  - Job `check`: Spezifikation, Typprüfung, Lint, Format, alle Unit- und Golden-Tests inklusive aller Referenzlevel, Lizenzen, Coverage-Gate, Build.
-  - Job `e2e`: Linux, ohne Pixelvergleiche.
-  - Job `e2e-windows`: nur Pixelvergleiche, markiert mit `@pixels`.
-  - Noch nie auf GitHub gelaufen (kein Remote); alle Befehle lokal ausgeführt.
-- **Durchgehender Abnahmelauf** aus `acceptance-criteria.md` als E2E-Test (`e2e/acceptance-run.spec.ts`), in allen sechs Projekten.
-- **Gate 5 nur mit Tastatur** als E2E-Test (`e2e/keyboard-only.spec.ts`) in den vier Chromium-Projekten.
-- **Abnahmematrix:** TOR-07/08 jetzt mit eigenem Test; vorher war das Schieben über den Rand nur ohne Blockade abgedeckt.
-- **Hosting-Anleitung** `docs/development/deployment.md`: HTTPS, CSP als HTTP-Header mit `frame-ancestors`, Caching. Ein Test hält die CSP gleich mit dem Build. Ein Anbieter wird bewusst nicht gewählt (Entscheidung des Projektinhabers).
-- **Version** `1.0.0-rc.1`. Dokumentation:
-  - Anleitung für Lehrkräfte und Eltern (`docs/user-guide.md`)
-  - Versionshinweise (`docs/release-notes.md`)
-  - README auf den tatsächlichen Stand gebracht (es beschrieb noch ein reines Spezifikations-Repository)
-- **Messungen:**
-  - Abdeckung core 98,2/95,3 %, simulation 98,1/95,3 %
-  - Bundle 1,6 MiB, gzip 542 KiB
-  - Leistung 20 × 20 mit 220 Objekten bei laufender Animation: Median 16,7 ms je Bild auf diesem Rechner
+  - Job `check`: specification, type check, lint, format, all unit and golden tests including all reference levels, licenses, coverage gate, build.
+  - Job `e2e`: Linux, without pixel comparisons.
+  - Job `e2e-windows`: pixel comparisons only, tagged `@pixels`.
+  - Never run on GitHub yet (no remote); all commands executed locally.
+- **Continuous acceptance run** from `acceptance-criteria.md` as an E2E test (`e2e/acceptance-run.spec.ts`), in all six projects.
+- **Gate 5 keyboard only** as an E2E test (`e2e/keyboard-only.spec.ts`) in the four Chromium projects.
+- **Acceptance matrix:** TOR-07/08 now have their own test; previously pushing across the edge was covered only without blocking.
+- **Hosting guide** `docs/development/deployment.md`: HTTPS, CSP as HTTP header with `frame-ancestors`, caching. A test keeps the CSP identical to the build. A provider is deliberately not chosen (project owner's decision).
+- **Version** `1.0.0-rc.1`. Documentation:
+  - Guide for teachers and parents (`docs/user-guide.md`)
+  - Release notes (`docs/release-notes.md`)
+  - README brought up to the actual state (it still described a specification-only repository)
+- **Measurements:**
+  - Coverage core 98.2/95.3%, simulation 98.1/95.3%
+  - Bundle 1.6 MiB, gzip 542 KiB
+  - Performance 20 × 20 with 220 objects during animation: median 16.7 ms per frame on this machine
 
-**Tatsächlich ausgeführte Prüfungen:** siehe Tabelle der Gates in `docs/development/release-report-web.md`. Zusammengefasst:
+**Checks actually executed:** see the gate table in `docs/development/release-report-web.md`. In summary:
 
-| Befehl | Ergebnis |
+| Command | Result |
 |---|---|
-| `pnpm install --frozen-lockfile` | OK (Exit 0) |
-| `pnpm check` | OK – 438 Tests, Lizenzen (622 Pakete, 51 ausgeliefert) |
-| `pnpm test:coverage` | OK – Schwellen für core und simulation erfüllt |
-| `pnpm build` | OK – 68 Dateien im Vorab-Cache |
-| `pnpm test:e2e --grep-invert "@pixels"` (frischer Build) | 267 bestanden, 3 übersprungen, 0 fehlgeschlagen |
-| `pnpm test:e2e --project chromium-desktop --project chromium-tablet-portrait --project chromium-phone --grep "@pixels"` | 24 bestanden |
+| `pnpm install --frozen-lockfile` | OK (exit 0) |
+| `pnpm check` | OK – 438 tests, licenses (622 packages, 51 shipped) |
+| `pnpm test:coverage` | OK – thresholds for core and simulation met |
+| `pnpm build` | OK – 68 files in the precache |
+| `pnpm test:e2e --grep-invert "@pixels"` (fresh build) | 267 passed, 3 skipped, 0 failed |
+| `pnpm test:e2e --project chromium-desktop --project chromium-tablet-portrait --project chromium-phone --grep "@pixels"` | 24 passed |
 
-**Unterwegs gefunden und behoben:**
+**Found and fixed along the way:**
 
-- README und Startseite beschrieben einen veralteten Stand.
-- Der Generator der Drittanbieter-Hinweise nannte für Android noch M7.
+- README and start page described an outdated state.
+- The third-party notice generator still named M7 for Android.
 
-**Offen:**
+**Open:**
 
-- Bis 1.0.0: manueller Barrierefreiheitsdurchgang (Tastatur, Screenreader), erster CI-Lauf auf GitHub, Veröffentlichung.
-- Danach: Android (M8), Dekorationen, Abgleich mehrerer Tabs, Geräusche.
+- Until 1.0.0: manual accessibility pass (keyboard, screen reader), first CI run on GitHub, publication.
+- Afterwards: Android (M8), decorations, synchronization of multiple tabs, sounds.
 
-### 26.11.2026 – Phase 6.5: Inhalte und Spielgefühl (M6.5)
+### 2026-11-26 – Phase 6.5: Content and game feel (M6.5)
 
-**Auftrag des Projektinhabers:**
+**Project owner's assignment:**
 
-- Eigener Meilenstein.
-- Keine Belohnungen, noch keine Geräusche.
-- Kinder sollen den Lernpfad allein schaffen; deshalb mehr Tipps.
-- Lernpfad als Pfad, erweiterbar ohne Grafikarbeit, mit abzweigenden schwereren Leveln.
-- 25 oder mehr Level, darunter Schwierigkeit 0 nur mit Direktsteuerung.
-- Fachwörter beibehalten und erklären.
-- Details entscheidet der Agent (ADR-035).
+- A milestone of its own.
+- No rewards, no sounds yet.
+- Children should complete the learning path on their own; hence more hints.
+- Learning path as a path, extensible without graphics work, with harder levels branching off.
+- 25 or more levels, including difficulty 0 with direct control only.
+- Keep technical terms and explain them.
+- The agent decides the details (ADR-035).
 
-**Umgesetzt:**
+**Implemented:**
 
-- **Lernpfad als Gartenkarte:**
-  - Berechnet aus `src/content/learn-path.json`, ohne gezeichnete Grafiken.
-  - 7 Kapitel; Hauptweg im Zickzack, Knobel-Level als gestrichelte Abzweigung.
-  - Empfohlene nächste Station; alle Level bleiben offen.
-- **32 eingebaute Level** (vorher 9):
-  - 5 Direkt-Level (Schwierigkeit 0) und 27 Programm-Level (1–5), davon 5 Knobel-Level.
-  - Neue Techniken: Aktionsfolgen, Umwege, Merkzeichen, Zählen, gerade/ungerade, Rechte-Hand-Regel, Beet in Schlangenlinien.
-  - Jedes Level hat einen Panda-Satz und 2–3 gestufte Tipps.
-  - Die neun bisherigen Level behalten ID, Welten und Revision.
-- **Direkt-Level:**
-  - Steuern mit großen Knöpfen, „Schritt zurück“, Aktionslimit.
-  - „Fertig – Panda hält an“ prüft die Ziele.
-  - Ohne Programmeditor und Debugger.
-  - Im Leveleditor als Lösungsweg wählbar; die gesteuerte Folge wird als Referenz übernommen.
+- **Learning path as a garden map:**
+  - Computed from `src/content/learn-path.json`, without drawn graphics.
+  - 7 chapters; main path in a zigzag, puzzle levels as a dashed branch.
+  - Recommended next station; all levels stay open.
+- **32 built-in levels** (previously 9):
+  - 5 direct levels (difficulty 0) and 27 program levels (1–5), 5 of them puzzle levels.
+  - New techniques: action sequences, detours, markers, counting, even/odd, right-hand rule, flower bed in serpentines.
+  - Every level has a panda sentence and 2–3 graded hints.
+  - The nine existing levels keep their ID, worlds, and revision.
+- **Direct levels:**
+  - Control with large buttons, „Schritt zurück“ (step back), action limit.
+  - „Fertig – Panda hält an“ (Done – panda stops) checks the goals.
+  - Without program editor and debugger.
+  - Selectable as solution approach in the level editor; the controlled sequence is adopted as the reference.
 - **Format:**
-  - `difficulty` 0–5, optionales `mode` (`program`/`direct`) und `metadata.story`.
-  - Schemaversion 1, weil alle Felder optional und rückwärtskompatibel sind.
-- **Einführung:** jetzt im ersten Programm-Level (erste Regel, Ausführen). Programm-Level im Lernmodus zeigen keine Direktsteuerung mehr; die Sandbox behält sie.
-- **Lexikon:** 20 Begriffe, kindgerecht erklärt, als aufklappbare Zeile „Neu: …“ im Level und vollständig in der Hilfe.
-- **Rückmeldungen:**
-  - „Autsch!“ mit konkreter Ursache, „Puh, das dauert zu lange!“ am Schrittlimit, „Fast!“ bei verfehlten Zielen.
-  - Reaktionen über dem Panda: Stern bei Fehler, „Zz“ am Limit.
-  - Pfotenspur des aktuellen Laufs; Blütenkonfetti beim Abschluss, entfällt bei reduzierter Bewegung.
-- **Kleine Bildschirme:** Panda-Satz, dann Welt, dann Aufgabe. So bleibt die Welt trotz längerer Texte im ersten Bild. Kompakter Levelkopf.
-- **Tablets:** größere Anfasser im Zustandsdiagramm mit 44-px-Trefferfläche bei Fingerbedienung.
-- **Startseite und Hilfe:** Texte für Kinder neu, veraltete Statuskarte ersetzt.
+  - `difficulty` 0–5, optional `mode` (`program`/`direct`) and `metadata.story`.
+  - Schema version 1, because all fields are optional and backward compatible.
+- **Introduction:** now in the first program level (first rule, run). Program levels in learning mode no longer show direct control; the sandbox keeps it.
+- **Lexicon:** 20 terms, explained for children, as an expandable line „Neu: …“ (New: …) in the level and in full in the help.
+- **Feedback:**
+  - „Autsch!“ (Ouch!) with the concrete cause, „Puh, das dauert zu lange!“ (Phew, this takes too long!) at the step limit, „Fast!“ (Almost!) for missed goals.
+  - Reactions above the panda: star on error, "Zz" at the limit.
+  - Paw trail of the current run; blossom confetti on completion, omitted with reduced motion.
+- **Small screens:** panda sentence, then world, then task. This keeps the world on the first screen despite longer texts. Compact level header.
+- **Tablets:** larger handles in the state diagram with a 44 px hit area for touch input.
+- **Start page and help:** texts rewritten for children, outdated status card replaced.
 
-**Tatsächlich ausgeführte Prüfungen:**
+**Checks actually executed:**
 
-| Befehl | Ergebnis |
+| Command | Result |
 |---|---|
-| `pnpm check` | OK – 434 Tests, darunter die echte Engine mit allen 32 Referenzlösungen, Lernpfad-Struktur, Lesbarkeit und die Ortsangaben aller Aufgabentexte gegen alle Testwelten |
-| `pnpm test:e2e` (frischer Build) | 280 bestanden, 109 übersprungen (Pixel-Baselines nur Chromium Desktop; ein Firefox-axe-Test nach Entscheidung des Projektinhabers), 0 fehlgeschlagen; 1 „flaky“ (Firefox-axe auf der Startseite, bekannte Werkzeuggrenze, bestand in der Wiederholung) |
-| Visuelle Regression | 2 neue Baselines (erstes Kapitel der Karte, Pfotenspur mit Reaktion), gesichtet und dreimal stabil wiederholt |
+| `pnpm check` | OK – 434 tests, including the real engine with all 32 reference solutions, learning path structure, readability, and the location descriptions of all task texts against all test worlds |
+| `pnpm test:e2e` (fresh build) | 280 passed, 109 skipped (pixel baselines only Chromium desktop; one Firefox axe test by project owner's decision), 0 failed; 1 "flaky" (Firefox axe on the start page, known tool limitation, passed on retry) |
+| Visual regression | 2 new baselines (first chapter of the map, paw trail with reaction), reviewed and repeated stably three times |
 
-**Unterwegs gefunden und behoben:**
+**Found and fixed along the way:**
 
-- **„Garten bepflanzen“:** zu viele Ziele für das Format (über 20). Das Beet wurde verkleinert; gefunden durch den Rundlauf-Test von Export und Import.
-- **Lesbarkeitstest:** drei zu lange Sätze in bestehenden Aufgaben und ein „Ihr“ in einem Tipp; umformuliert.
-- **Telefon:** Der neue Begriffe-Kasten schob die Welt aus dem ersten Bild (E2E). Jetzt zugeklappt und umsortiert.
-- **axe, WCAG 2.5.3:** Ein eigenes `aria-label` der Stationen enthielt den sichtbaren Text nicht wörtlich. Der Name entsteht jetzt aus dem Inhalt.
-- **Firefox:** Der bekannte Absturz von axe nach einer Region-Abfrage trat im neuen Direkt-Level-Test auf (eingegrenzt mit Proben: ohne Region-Abfrage stabil). Der Test fragt die Abschluss-Box deshalb über ihre Klasse ab; die Prüfung selbst läuft in Firefox.
+- **„Garten bepflanzen“ (Plant the garden):** too many goals for the format (over 20). The flower bed was made smaller; found by the export/import round-trip test.
+- **Readability test:** three overly long sentences in existing tasks and an „Ihr“ (plural "you") in a hint; reworded.
+- **Phone:** The new terms box pushed the world off the first screen (E2E). Now collapsed and reordered.
+- **axe, WCAG 2.5.3:** A custom `aria-label` on the stations did not contain the visible text verbatim. The name is now derived from the content.
+- **Firefox:** The known axe crash after a region query occurred in the new direct-level test (narrowed down with probes: stable without the region query). The test therefore queries the completion box by its class; the check itself runs in Firefox.
 
-**Offen / bewusst nicht in dieser Phase:**
+**Open / deliberately not in this phase:**
 
-- Geräusche (vom Projektinhaber zurückgestellt).
-- Dekorationen (Gestaltungsentscheidung, aus M6).
-- Manuelle Prüfung mit Screenreader (aus M6).
+- Sounds (deferred by the project owner).
+- Decorations (design decision, carried over from M6).
+- Manual check with a screen reader (carried over from M6).
 
-### 26.11.2026 – Phase 6: Speicherung, PWA & Politur (M6) mit den Rückmeldungen zu M5
+### 2026-11-26 – Phase 6: Storage, PWA & polish (M6) with the feedback on M5
 
-**Umgesetzt:**
+**Implemented:**
 
-- **Speicherung (ADR-032):**
-  - Ajv-Standalone-Validatoren, erzeugt zur Build-Zeit.
-  - Import-Prüfkette: Größe, Tiefe, JSON, Format, Version/Migration, Schema, Semantik.
-  - Kanonischer Export `<slug>.<typ>.json`.
-  - IndexedDB mit Autosave: 1 s Debounce, sofort beim Verlassen, Wiederholung bei Fehlern.
-  - Je Projekt und eigenem Level die letzten 5 Versionen; Quarantäne für ungültige Einträge.
-  - Schreibgeschützter Modus bei neuerer Datenbank; Modus ohne Speicher, wenn IndexedDB fehlt.
-- **Projekte und Austausch:**
-  - Seite „Projekte“: Sandbox-Projekte und Level-Arbeitsstände öffnen, umbenennen, exportieren, importieren und wiederherstellen; Welt als neues Projekt importieren.
-  - Level- und Paket-Export/-Import; Welt-Export/-Import in jedem Welteditor.
-  - Backup mit Importprüfung: Konflikte stehen auf „behalten“, Ersetzen nur ausdrücklich, eingebaute Level nur als Kopie, Fortschritt ohne Verlust von Abschlüssen.
-- **Einstellungen und Hilfe:**
-  - Speicherstatus, persistenter Speicher, Datensicherungshinweis, Offline-Status.
-  - Backup, Quarantäne, „Bewegung reduzieren“ (PD-010), Einführung, Version.
-  - Speicherstatus in der Kopfzeile und einmaliger Datenhinweis.
-- **PWA und CSP (ADR-033):**
-  - Service Worker mit Update-Hinweis; neu geladen wird erst nach dem Speichern.
-  - Vollständiger Vorab-Cache; Icons aus dem Panda.
-  - CSP ohne `unsafe-eval` (PixiJS über `pixi.js/unsafe-eval`, keine eingebetteten Assets); kein Service Worker im Android-Build.
-- **Rückmeldungen des Projektinhabers zu M5 (ADR-034):**
-  - Tipps als deutlicher Knopf.
-  - Testwelten als Reiter; die Welt ist sofort sichtbar.
-  - „‹Welt› testen“ läuft animiert mit Tempo, Pause und Stopp; danach wird „Alle Welten testen“ freigegeben.
-  - Großes Ergebnisbanner; Ziele nur bei Misserfolg; Abschluss mit „Weiter mit …“.
-  - Ausführlichere Aufgabentexte, gegen alle Welten getestet.
-  - Kanten im Graphen auf getrennten Spuren ohne Überlappung.
-  - Neuer Panda mit Posen und Animationen (Laufen, Schieben, Bücken, Freude nach dem Stopp).
-- **Android** auf den neuen Meilenstein M8 verschoben (Entscheidung des Projektinhabers); Roadmap, Bootstrap-Prompt und AGENTS.md angepasst.
+- **Storage (ADR-032):**
+  - Ajv standalone validators, generated at build time.
+  - Import check chain: size, depth, JSON, format, version/migration, schema, semantics.
+  - Canonical export `<slug>.<type>.json`.
+  - IndexedDB with autosave: 1 s debounce, immediately on leaving, retry on errors.
+  - The last 5 versions per project and custom level; quarantine for invalid entries.
+  - Read-only mode for a newer database; no-storage mode if IndexedDB is missing.
+- **Projects and exchange:**
+  - „Projekte“ (Projects) page: open, rename, export, import, and restore sandbox projects and level drafts; import a world as a new project.
+  - Level and pack export/import; world export/import in every world editor.
+  - Backup with import check: conflicts default to "keep", replacing only explicitly, built-in levels only as a copy, progress without losing completions.
+- **Settings and help:**
+  - Storage status, persistent storage, data backup notice, offline status.
+  - Backup, quarantine, „Bewegung reduzieren“ (reduce motion, PD-010), introduction, version.
+  - Storage status in the header and a one-time data notice.
+- **PWA and CSP (ADR-033):**
+  - Service worker with update notice; reloading happens only after saving.
+  - Complete precache; icons from the panda.
+  - CSP without `unsafe-eval` (PixiJS via `pixi.js/unsafe-eval`, no inlined assets); no service worker in the Android build.
+- **Project owner's feedback on M5 (ADR-034):**
+  - Hints as a clear button.
+  - Test worlds as tabs; the world is visible immediately.
+  - „‹Welt› testen“ (test ‹world›) runs animated with speed, pause, and stop; afterwards „Alle Welten testen“ (test all worlds) is enabled.
+  - Large result banner; goals only on failure; completion with „Weiter mit …“ (Continue with …).
+  - More detailed task texts, tested against all worlds.
+  - Edges in the graph on separate tracks without overlap.
+  - New panda with poses and animations (walking, pushing, bending down, joy after stopping).
+- **Android** moved to the new milestone M8 (project owner's decision); roadmap, bootstrap prompt, and AGENTS.md adjusted.
 
-**Tatsächlich ausgeführte Prüfungen:**
+**Checks actually executed:**
 
-| Befehl | Ergebnis |
+| Command | Result |
 |---|---|
-| `pnpm check` | OK – 368 Unit-/Architektur-/Golden-Tests, Typecheck, Lint, Format, Lizenzen (622 Pakete, 51 ausgeliefert), Spezifikationsprüfung (34 ADRs) |
-| `pnpm test:e2e` (frischer Build, kein wiederverwendeter Server) | 261 bestanden, 99 übersprungen (98 Pixel-Baselines nur Chromium Desktop; 1 Firefox-axe-Test nach Entscheidung des Projektinhabers, siehe unten), 0 fehlgeschlagen |
-| Visuelle Regression | 20 Baselines; Panda, Animationen, Graph und Tabelle erneuert und gesichtet; Panda-/Animationsbilder jetzt mit 60-Pixel-Budget (die alte 1-%-Grenze bemerkte die neue Grafik nicht; Gegenprobe: 13 von 20 schlagen gegen die alten Baselines an) |
-| `pnpm build` | OK – PWA mit 49 Dateien im Vorab-Cache, CSP-Meta-Tag gesetzt |
-| Zwischen-Commits | `7cfdf28` und `47b28bf` einzeln geprüft (typecheck, lint, test); alle weiteren Commits mit vollständigem `pnpm check` vor dem Commit |
+| `pnpm check` | OK – 368 unit/architecture/golden tests, typecheck, lint, format, licenses (622 packages, 51 shipped), specification check (34 ADRs) |
+| `pnpm test:e2e` (fresh build, no reused server) | 261 passed, 99 skipped (98 pixel baselines only Chromium desktop; 1 Firefox axe test by project owner's decision, see below), 0 failed |
+| Visual regression | 20 baselines; panda, animations, graph, and table renewed and reviewed; panda/animation images now with a 60-pixel budget (the old 1% threshold did not notice the new graphics; counter-check: 13 of 20 fail against the old baselines) |
+| `pnpm build` | OK – PWA with 49 files in the precache, CSP meta tag set |
+| Intermediate commits | `7cfdf28` and `47b28bf` checked individually (typecheck, lint, test); all other commits with a full `pnpm check` before committing |
 
-**Abnahmefälle:**
+**Acceptance cases:**
 
-| Fall | Nachweis |
+| Case | Evidence |
 |---|---|
-| PROG-05 Persistenz | E2E: Abschluss und Programm überstehen ein Neuladen; Unit: Neustart mit IndexedDB |
-| PROG-06 Backup | E2E: Backup im frischen Browser vollständig wiederhergestellt; erneuter Import findet nur identische Einträge; Unit: Konflikte, Zusammenführung |
-| PROG-08 Trennung | Unit: Paket ohne Fortschritt |
-| EDIT-05 Datei | E2E: Level exportieren, löschen, importieren, erneut importieren (identisch) |
-| Kriterium 7 Offline | E2E in allen sechs Projekten: nach dem ersten Besuch ohne Netz nutzbar |
-| Kriterium 8 Roundtrip | Unit: alle eingebauten Level semantisch identisch; Projekte, Pakete, Backups |
+| PROG-05 Persistence | E2E: completion and program survive a reload; unit: restart with IndexedDB |
+| PROG-06 Backup | E2E: backup fully restored in a fresh browser; re-import finds only identical entries; unit: conflicts, merging |
+| PROG-08 Separation | Unit: pack without progress |
+| EDIT-05 File | E2E: export, delete, import, re-import a level (identical) |
+| Criterion 7 Offline | E2E in all six projects: usable without network after the first visit |
+| Criterion 8 Round trip | Unit: all built-in levels semantically identical; projects, packs, backups |
 | PD-010 | `docs/testing/accessibility-audit.md` |
 
-**Unterwegs gefunden und behoben:**
+**Found and fixed along the way:**
 
-- **Firefox, Speichern blockiert:** Eine unbeantwortete Firefox-Abfrage zu dauerhaftem Speicher blockierte jedes weitere Speichern und den Export. Die Anfrage wird jetzt nicht mehr abgewartet; gefunden durch den Backup-E2E-Test.
-- **Endlosschleifen beim Rendern (React #185):** Projektseite (sortierte Liste im Selektor) und Levelseite. Ein Render-Test aller Seiten ohne PixiJS fängt das jetzt in den Unit-Tests ab.
-- **Datei- und Plattformzugriff:** Die UI griff direkt auf `persistence`/`platform` zu; der Architekturtest meldete es. Jetzt über `state/files.ts`.
-- **Seitensprung auf Telefonen:** Der wechselnde Speicherstatus verschob die Seite, und Tipps trafen andere Elemente. Er hat jetzt eine feste Höhe.
-- **Verdeckte Werkzeugleiste:** Fixierte Reiter verdeckten angesteuerte Elemente; behoben mit `scroll-padding-top`.
-- **Allgemeine Styles:** Bedienelement-Styles lagen in Stylesheets einzelner Arbeitsbereiche; Seiten sahen je nach zuvor geöffneter Ansicht anders aus. Jetzt global in `controls.css`.
-- **CSP:** Sie blockierte eingebettete Sprite-`data:`-URLs (PixiJS lädt per `fetch`); Assets werden nicht mehr eingebettet.
-- **Ajv:** erzeugte `require` in ESM-Code; der Generator ersetzt die Laufzeithilfen und prüft das Ergebnis.
-- **Aufgabentexte:** Zwei falsche Aussagen in den neuen Texten (gleiche Abstände in L06, gleiche Lückenposition in L09) fand der Text-Welt-Test.
-- **„debuggen“:** setzte die Simulation nach dem Umbau nicht mehr zurück.
-- **Verwaister Preview-Server:** Ein übrig gebliebener Server wurde von Playwright wiederverwendet; ein Lauf testete dadurch einen veralteten Build. Wiederverwendung ist jetzt abgeschaltet.
+- **Firefox, saving blocked:** An unanswered Firefox prompt for persistent storage blocked all further saving and export. The request is no longer awaited; found by the backup E2E test.
+- **Infinite render loops (React #185):** projects page (sorted list in the selector) and level page. A render test of all pages without PixiJS now catches this in the unit tests.
+- **File and platform access:** The UI accessed `persistence`/`platform` directly; the architecture test reported it. Now via `state/files.ts`.
+- **Page jump on phones:** The changing storage status shifted the page, and taps hit other elements. It now has a fixed height.
+- **Hidden toolbar:** Fixed tabs covered focused elements; fixed with `scroll-padding-top`.
+- **Shared styles:** Control styles lived in stylesheets of individual workspaces; pages looked different depending on the previously opened view. Now global in `controls.css`.
+- **CSP:** It blocked inlined sprite `data:` URLs (PixiJS loads via `fetch`); assets are no longer inlined.
+- **Ajv:** generated `require` in ESM code; the generator replaces the runtime helpers and checks the result.
+- **Task texts:** The text-world test found two false statements in the new texts (equal spacing in L06, same gap position in L09).
+- **„debuggen“ (debug):** no longer reset the simulation after the refactoring.
+- **Orphaned preview server:** Playwright reused a leftover server; one run therefore tested an outdated build. Reuse is now disabled.
 
-**Firefox und axe (Werkzeuggrenze, ungelöst):**
+**Firefox and axe (tool limitation, unresolved):**
 
-- In Playwrights Firefox-Build stürzt `axe.run` ab, sobald in der App ein `<select>` fokussiert oder geändert wurde.
-- Eingegrenzt bis auf: Der Absturz tritt ohne PixiJS und ohne Stylesheets auf, bei direktem `axe.run` und nur in der laufenden App, nicht bei einer statischen DOM-Kopie.
-- Der funktionale Ablauf besteht in Firefox; dieselbe Prüfung besteht in Chromium und WebKit.
-- Zunächst blieb der Test rot (Projektregel „Fehler nicht mit skip kaschieren“). Der Projektinhaber hat am 26.11.2026 entschieden, ihn in Firefox mit dokumentierter Begründung auszulassen (`docs/testing/accessibility-audit.md`). Erneut prüfen bei einem Update von Playwright oder axe-core.
-- Seltene Abstürze bei anderen axe-Läufen in Firefox: ein Worker und eine Wiederholung; als „flaky“ sichtbar.
+- In Playwright's Firefox build, `axe.run` crashes as soon as a `<select>` in the app has been focused or changed.
+- Narrowed down to: the crash occurs without PixiJS and without stylesheets, with a direct `axe.run`, and only in the running app, not with a static DOM copy.
+- The functional flow passes in Firefox; the same check passes in Chromium and WebKit.
+- At first the test stayed red (project rule "do not hide failures with skip"). On 2026-11-26 the project owner decided to skip it in Firefox with a documented rationale (`docs/testing/accessibility-audit.md`). Recheck on an update of Playwright or axe-core.
+- Rare crashes in other axe runs in Firefox: one worker and one retry; visible as "flaky".
 
-**Offen / bewusst nicht in dieser Phase:**
+**Open / deliberately not in this phase:**
 
-- Manuelle Screenreader- und Tastaturprüfung durch einen Menschen (PD-010) – nicht durchgeführt.
-- Dekorationen (Hütten, Laternen, Teiche …) werden validiert und gespeichert, aber weiterhin nicht gezeichnet. Ein Katalog der Arten und ihre Gestaltung brauchen eine Gestaltungsentscheidung. Eingebaute Level enthalten keine Dekoration; im Editor kann man keine setzen.
-- Mehrere Tabs synchronisieren sich nicht; je Dokument gewinnt die letzte Speicherung (ADR-032).
-- Die Datenbankmigration mit vorheriger Sicherung wird erst mit Datenbankversion 2 nötig.
-- `frame-ancestors` braucht einen HTTP-Header beim Hosting (M7).
-- Android (M8): Teilen-Menü-Export, App-Pause, Emulator – nicht gebaut, nicht getestet.
+- Manual screen reader and keyboard check by a human (PD-010) – not performed.
+- Decorations (huts, lanterns, ponds …) are validated and saved but still not drawn. A catalog of kinds and their design need a design decision. Built-in levels contain no decoration; the editor cannot place any.
+- Multiple tabs do not synchronize; per document, the last save wins (ADR-032).
+- Database migration with a prior backup becomes necessary only with database version 2.
+- `frame-ancestors` needs an HTTP header when hosting (M7).
+- Android (M8): share-menu export, app pause, emulator – not built, not tested.
 
-### 25.11.2026 – Phase 5: Aufgaben & Leveleditor (M5)
+### 2026-11-25 – Phase 5: Tasks & level editor (M5)
 
-**Umgesetzt:**
+**Implemented:**
 
-- **Inhalte:** Eingebaute Level als Modul `content` (ADR-019 ergänzt). Die Datei ist zugleich Golden-Fixture der Referenzläufe.
+- **Content:** built-in levels as module `content` (ADR-019 extended). The file is also the golden fixture of the reference runs.
 - **Core:**
-  - Reine Level-Editierbefehle: Metadaten, Hinweise, Testwelten anlegen/duplizieren/löschen/umbenennen, Hauptwelt, Pflicht, Schrittlimit, Welt, Kriterien.
-  - Geschützte Regeln mit Diagnosen: keine Hauptwelt, Hauptwelt nicht Pflicht, „Programm endet normal“ fehlt.
+  - Pure level editing commands: metadata, hints, create/duplicate/delete/rename test worlds, main world, required flag, step limit, world, criteria.
+  - Protected rules with diagnostics: no main world, main world not required, "program halts normally" missing.
 - **State:**
-  - Levelbibliothek: eingebaute Level schreibgeschützt; Kopien und eigene Level; Revisionsregel; Referenzlösungen außerhalb der Datei; Lösbarkeitsstatus.
-  - Fortschritt pro Level-ID und Revision.
-  - Level-Sitzung: Testwelt wählen, „Alle Welten testen“, veraltete Ergebnisse, festes Schrittlimit, Hinweise.
-  - Direktsteuerung auf einer Übungskopie; Einführung in drei Schritten; Routen `#/learn…` und `#/create…`.
+  - Level library: built-in levels read-only; copies and custom levels; revision rule; reference solutions outside the file; solvability status.
+  - Progress per level ID and revision.
+  - Level session: select test world, „Alle Welten testen“ (test all worlds), stale results, fixed step limit, hints.
+  - Direct control on a practice copy; introduction in three steps; routes `#/learn…` and `#/create…`.
 - **UI:**
-  - Lernpfad mit Status, Schwierigkeit und „Neue Version verfügbar“.
-  - Level-Arbeitsfläche (breit nebeneinander, schmal mit fünf Reitern); „‹Welt› debuggen“.
-  - „Level erstellen“ ohne Konto, mit Welteditor je Testwelt, Zielen, Prüfung, „Ausprobieren“ und Referenzlösung.
-  - Startseite mit „Lernen“ und „Level erstellen“.
-- Detailentscheidungen in ADR-031.
+  - Learning path with status, difficulty, and „Neue Version verfügbar“ (new version available).
+  - Level workspace (wide: side by side; narrow: five tabs); „‹Welt› debuggen“ (debug ‹world›).
+  - „Level erstellen“ (Create level) without an account, with a world editor per test world, goals, check, „Ausprobieren“ (try it out), and reference solution.
+  - Start page with „Lernen“ (Learn) and „Level erstellen“.
+- Detailed decisions in ADR-031.
 
-**Tatsächlich ausgeführte Prüfungen (alle erfolgreich):**
+**Checks actually executed (all successful):**
 
-| Befehl | Ergebnis |
+| Command | Result |
 |---|---|
-| `pnpm check` | OK – 293 Unit-/Architektur-/Golden-Tests (neu: 8 Level-Befehle, 35 State-Tests), Typecheck, Lint, Format, Lizenzen, Spezifikationsprüfung (31 ADRs) |
-| `pnpm test:e2e` (zweimal) | jeweils 190 bestanden, 98 übersprungen (Pixel-Baselines nur Chromium Desktop); neu `e2e/levels.spec.ts` (9 Abläufe × 6 Projekte) und Direktsteuerung in der Sandbox |
-| `pnpm build` | OK – Start-Chunk 295 kB (gzip 92 kB; enthält nun Levelbibliothek, eingebaute Level und Level-Checker), Sandbox 275 kB (gzip 80 kB), Graph 253 kB (gzip 87 kB) |
-| Sichtprüfung | Lernpfad, Levelseite (1440 px und 360 px), Leveleditor per Screenshot geprüft |
-| Zwischen-Commit | `f16c81f` einzeln grün (typecheck, lint, format, test) |
+| `pnpm check` | OK – 293 unit/architecture/golden tests (new: 8 level commands, 35 state tests), typecheck, lint, format, licenses, specification check (31 ADRs) |
+| `pnpm test:e2e` (twice) | 190 passed, 98 skipped each time (pixel baselines only Chromium desktop); new `e2e/levels.spec.ts` (9 flows × 6 projects) and direct control in the sandbox |
+| `pnpm build` | OK – start chunk 295 kB (gzip 92 kB; now contains level library, built-in levels, and level checker), sandbox 275 kB (gzip 80 kB), graph 253 kB (gzip 87 kB) |
+| Visual inspection | Learning path, level page (1440 px and 360 px), level editor checked via screenshot |
+| Intermediate commit | `f16c81f` green on its own (typecheck, lint, format, test) |
 
-**Abnahmefälle (Abdeckung in dieser Phase):**
+**Acceptance cases (coverage in this phase):**
 
-| Fall | Nachweis |
+| Case | Evidence |
 |---|---|
-| EDIT-01 | E2E: „Level erstellen“ ohne Konto erreichbar, neues Level angelegt |
-| EDIT-02 | Unit `levels.test.ts`; E2E Kopie ändern, Original im Lernpfad unverändert, `#/create/<eingebaut>` nur Hinweis |
-| EDIT-03 | Unit (neue ID, Revision 1, Herkunft); E2E Kopie im Editor |
-| EDIT-04 | E2E: zweite Testwelt anlegen, einzeln debuggen, alle Welten mit demselben Automaten testen |
-| REF-05 | Unit und E2E: „Lösbarkeit nicht bestätigt“ → nach Referenzlösung „Lösbarkeit bestätigt“ |
-| PROG-01..04, PROG-07 | Unit `levels.test.ts`; E2E Status in Kopfzeile und Lernpfad |
-| EDIT-05, PROG-05, PROG-06, PROG-08 | **Offen** – erfordern Speicherung/Export (M6) |
+| EDIT-01 | E2E: „Level erstellen“ reachable without an account, new level created |
+| EDIT-02 | Unit `levels.test.ts`; E2E change a copy, original unchanged in the learning path, `#/create/<built-in>` only a notice |
+| EDIT-03 | Unit (new ID, revision 1, origin); E2E copy in the editor |
+| EDIT-04 | E2E: create a second test world, debug it individually, test all worlds with the same automaton |
+| REF-05 | Unit and E2E: „Lösbarkeit nicht bestätigt“ (solvability not confirmed) → after a reference solution „Lösbarkeit bestätigt“ (solvability confirmed) |
+| PROG-01..04, PROG-07 | Unit `levels.test.ts`; E2E status in header and learning path |
+| EDIT-05, PROG-05, PROG-06, PROG-08 | **Open** – require storage/export (M6) |
 
-**Unterwegs gefunden und behoben:**
+**Found and fixed along the way:**
 
-- Endlosschleife beim Rendern (React-Fehler #185): Ein Zustand-Selektor lieferte bei jedem Aufruf ein neues Objekt. Jetzt werden nur stabile Werte ausgewählt.
-- Die Knöpfe der Direktsteuerung hießen genauso wie die Dreh-Werkzeuge des Welteditors. Für Screenreader waren sie dadurch nicht unterscheidbar; ein bestehender E2E-Test fand die Doppelung.
-- „Hauptwelt Hauptwelt“ in der Testweltliste; die Rolle wird jetzt als Pflicht-/Zusatzwelt angezeigt.
-- Zurück-Links in Browser-Standardblau statt in der Gartenpalette.
+- Infinite render loop (React error #185): a zustand selector returned a new object on every call. Now only stable values are selected.
+- The direct-control buttons had the same names as the world editor's turn tools. Screen readers therefore could not tell them apart; an existing E2E test found the duplication.
+- „Hauptwelt Hauptwelt“ (main world main world) in the test world list; the role is now shown as required/additional world.
+- Back links in browser default blue instead of the garden palette.
 
-**Beobachtung Firefox (Testwerkzeug, keine App-Funktion):**
+**Firefox observation (test tool, not an app feature):**
 
-- Mit acht parallelen Firefox-Instanzen stürzte der Inhaltsprozess bei axe-Läufen zufällig ab, auch auf der unveränderten Sandbox-Seite. Mit einem einzelnen Firefox-Worker liefen alle Läufe stabil; `playwright.config.ts` setzt deshalb `workers: 1` für `firefox-desktop`.
-- Auf der Lernliste brachte zusätzlich die Folge `getByRole('region', …)` → axe den Inhaltsprozess reproduzierbar zum Absturz. Andere Rollenabfragen, axe allein und dieselbe Folge auf anderen Seiten liefen fehlerfrei.
-- Der Test sucht den Abschnitt deshalb über seine Überschrift. Keine Prüfung wurde übersprungen.
+- With eight parallel Firefox instances, the content process crashed randomly during axe runs, even on the unchanged sandbox page. With a single Firefox worker, all runs were stable; `playwright.config.ts` therefore sets `workers: 1` for `firefox-desktop`.
+- On the learning list, additionally the sequence `getByRole('region', …)` → axe reproducibly crashed the content process. Other role queries, axe alone, and the same sequence on other pages ran without errors.
+- The test therefore finds the section by its heading. No check was skipped.
 
-**Offen / bewusst nicht in dieser Phase:**
+**Open / deliberately not in this phase:**
 
-- Fortschritt, eigene Level und Referenzlösungen gehen beim Neuladen verloren; die Oberfläche weist darauf hin. IndexedDB, Export/Import und Backup folgen in M6 (ADR-018, ADR-025).
-- Ergebnisbindung über Objektidentität und Revision statt über Inhalts-Hashes (M6). Die Lösbarkeit wird bei jeder Anzeige neu berechnet und erst mit den Hashes zwischengespeichert.
-- Keine Pixel-Baselines für Lernmodus und Leveleditor; die Darstellung nutzt dieselben Bausteine wie die Sandbox, deren Baselines bestehen.
-- Dekorationen werden weiterhin validiert, aber nicht gezeichnet (M6, siehe Phase 3).
+- Progress, custom levels, and reference solutions are lost on reload; the UI points this out. IndexedDB, export/import, and backup follow in M6 (ADR-018, ADR-025).
+- Results are bound by object identity and revision instead of content hashes (M6). Solvability is recomputed on every display and cached only once hashes exist.
+- No pixel baselines for learning mode and level editor; the rendering uses the same building blocks as the sandbox, whose baselines exist.
+- Decorations are still validated but not drawn (M6, see phase 3).
 
-### 25.11.2026 – Phase 4: Programmeditor & Debugger (M4)
+### 2026-11-25 – Phase 4: Program editor & debugger (M4)
 
-**Umgesetzt:**
+**Implemented:**
 
-- Reine Automaten-Editierbefehle im Core (Zustände, Sensorauswahl nach PD-006, Regeln mit erster freier Bedingung, Aktionslisten mit Reihenfolge, Grenzen nach PD-007; neuer Editor-Code `CANNOT_REMOVE_LAST_STATE`), `jumpTo` für den Verlauf.
-- Programm-Dokument (Automat + Graph-Layout) mit Undo/Redo, Simulations-Controller mit Takt, Geschwindigkeiten, Schrittlimit, Animations-Frames, Veraltet-Erkennung, Sandbox-Routen (Tabelle zuerst).
-- Übergangstabelle, React-Flow-Zustandsdiagramm und Detailbereich auf demselben Modell; Diagnosen mit Namen statt IDs an beiden Stellen; Debugger mit Textstatus, Schritt, Zustand, Panda, letzter Regel, gelesenen Sensoren, Aktionen, Fehlern, Verlaufsregler.
-- Schrittanimationen je Aktion (Bewegen über den Torus-Rand, Drehen, Aufheben/Ablegen in gleicher Blütengröße, Schieben); `prefers-reduced-motion` wird beachtet.
-- Responsive Sandbox: ab 1024 px nebeneinander, sonst eine Ansicht je Seite. Detailentscheidungen in ADR-030.
+- Pure automaton editing commands in core (states, sensor selection per PD-006, rules with the first free condition, ordered action lists, limits per PD-007; new editor code `CANNOT_REMOVE_LAST_STATE`), `jumpTo` for the history.
+- Program document (automaton + graph layout) with undo/redo, simulation controller with clock, speeds, step limit, animation frames, stale detection, sandbox routes (table first).
+- Transition table, React Flow state diagram, and detail panel on the same model; diagnostics with names instead of IDs in both places; debugger with text status, step, state, panda, last rule, sensors read, actions, errors, history slider.
+- Step animations per action (moving across the torus edge, turning, picking up/placing with the same blossom size, pushing); `prefers-reduced-motion` is respected.
+- Responsive sandbox: side by side from 1024 px, otherwise one view per page. Detailed decisions in ADR-030.
 
-**Tatsächlich ausgeführte Prüfungen (alle erfolgreich):**
+**Checks actually executed (all successful):**
 
-| Befehl | Ergebnis |
+| Command | Result |
 |---|---|
-| `pnpm check` | OK – 270 Unit-/Architektur-/Golden-Tests, Typecheck, Lint, Format, Lizenzen, Spezifikationsprüfung |
-| `pnpm test:e2e` (zweimal) | jeweils 130 bestanden, 98 übersprungen (Pixel-Baselines nur Chromium Desktop): Programm- und Debugger-Abläufe, Welteditor, Startseite in Chromium Desktop/Tablet quer/Tablet hoch/Telefon, Firefox, WebKit inkl. axe und Überlaufprüfung |
-| Visuelle Regression | 19 Baselines; neu: Animationsbilder (Aufheben, Ablegen, Randübertritt, Schieben), Graph mit drei Zuständen/Selbstschleife/Start/Stopp/letzter Regel, Tabelle mit 0/1/5 Sensoren; Editor 20×20 an das Sandbox-Layout angepasst |
-| `pnpm build` | OK – Start-Chunk 265 kB (gzip 84 kB), Sandbox 306 kB (gzip 88 kB), Graph 253 kB (gzip 87 kB), jeweils nachgeladen |
-| Sichtprüfung | Programm über die Tabelle gebaut, Einzelschritte, Fortsetzen bis zum normalen Halt, Graph mit aktivem Stopp und letzter Regel geprüft; keine Konsolenfehler |
-| Zwischen-Commits | `f61efba`, `fa82fcb`, `ffc53e1`, `e3d2654` einzeln grün (typecheck, lint, test) |
+| `pnpm check` | OK – 270 unit/architecture/golden tests, typecheck, lint, format, licenses, specification check |
+| `pnpm test:e2e` (twice) | 130 passed, 98 skipped each time (pixel baselines only Chromium desktop): program and debugger flows, world editor, start page in Chromium desktop/tablet landscape/tablet portrait/phone, Firefox, WebKit incl. axe and overflow check |
+| Visual regression | 19 baselines; new: animation frames (pick up, place, edge crossing, push), graph with three states/self-loop/start/stop/last rule, table with 0/1/5 sensors; editor 20×20 adapted to the sandbox layout |
+| `pnpm build` | OK – start chunk 265 kB (gzip 84 kB), sandbox 306 kB (gzip 88 kB), graph 253 kB (gzip 87 kB), each lazy-loaded |
+| Visual inspection | Program built via the table, single steps, resuming until normal halt, graph with active stop and last rule checked; no console errors |
+| Intermediate commits | `f61efba`, `fa82fcb`, `ffc53e1`, `e3d2654` green on their own (typecheck, lint, test) |
 
-**Unterwegs gefunden und behoben:**
+**Found and fixed along the way:**
 
-- Horizontaler Überlauf auf Telefonen durch eine nur für Screenreader sichtbare Tabellenüberschrift: Mobile Browser zoomten heraus, Tipps trafen falsche Elemente.
-- `role="status"` auf `<dd>` (axe).
-- Der Graph passte sich nicht an; React Flow 13 erwartet Abstände mit Einheit.
-- Vite lud beim ersten Öffnen des Graphen die Seite neu und verlor dabei den Sandbox-Zustand (nur Entwicklungsserver).
-- Fehlerhafte Animationserkennung über Objektidentität.
-- Unbekannte IDs wurden fälschlich als Fachdiagnosen gemeldet.
-- Ein State-Commit enthielt versehentlich eine vorgemerkte Umbenennung; die drei lokalen Commits wurden neu aufgeteilt.
+- Horizontal overflow on phones caused by a table heading visible only to screen readers: mobile browsers zoomed out, taps hit the wrong elements.
+- `role="status"` on `<dd>` (axe).
+- The graph did not resize; React Flow 13 expects spacing values with a unit.
+- On first opening the graph, Vite reloaded the page and lost the sandbox state (development server only).
+- Faulty animation detection via object identity.
+- Unknown IDs were wrongly reported as domain diagnostics.
+- A state commit accidentally contained a staged rename; the three local commits were split anew.
 
-**Offen / bewusst nicht in dieser Phase:**
+**Open / deliberately not in this phase:**
 
-- Sandbox-Zustand wird noch nicht gespeichert (M6).
-- Lernmodus, Level und Testwelten im Debugger folgen in M5.
-- Unter Windows bleibt nach dem Beenden von `pnpm dev` aus Werkzeugen heraus gelegentlich ein Vite-Prozess bestehen (Port 5173); vor E2E-Läufen prüfen.
+- Sandbox state is not saved yet (M6).
+- Learning mode, levels, and test worlds in the debugger follow in M5.
+- On Windows, after `pnpm dev` is ended from tools, a Vite process occasionally remains (port 5173); check before E2E runs.
 
-### 25.11.2026 – Phase 3: Welt & Grafik (M3)
+### 2026-11-25 – Phase 3: World & graphics (M3)
 
-**Umgesetzt:**
+**Implemented:**
 
-- Reine Editierbefehle im Core (`world-commands.ts`): Welt anlegen, Objekte setzen/entfernen, Panda setzen/drehen, Größe ändern mit Vorschau; ein Property-Test zeigt, dass keine Folge von Bearbeitungen eine ungültige Welt erzeugt.
-- Eigene SVG-Sprites (Panda Nord/Ost/Süd, West gespiegelt; Blüte, Felsen, Bonsai im Kübel) mit Provenienz im `assets-manifest.json`.
-- Reines Layout-Modul (Größen nach Styleguide, Blüten-Overlay unter Panda/Bonsai in gleicher Größe, Torus-Randstreifen) und PixiJS-Renderer mit Zeichnen bei Bedarf, Zoom, Verschieben, Gesamtansicht.
-- Undo/Redo-Historie (ADR-022), Welteditor-Store, Hash-Navigation (ADR-024) für Start und Welteditor.
-- Welteditor-UI: Werkzeuge, Drehen, Rückgängig/Wiederholen (auch Strg+Z/Y), Raster, Größe ändern, Neue Welt, Maus/Touch/Pinch/Mausrad, Tastaturmarkierung mit Live-Region, Objektliste als Textalternative, Hinweis zum Torus, kompakte Werkzeugleiste auf Telefonen.
-- Render-Labor (nur Testbuild) und visuelle Regression; Detailentscheidungen in ADR-029.
+- Pure editing commands in core (`world-commands.ts`): create a world, set/remove objects, set/turn the panda, resize with preview; a property test shows that no sequence of edits produces an invalid world.
+- Own SVG sprites (panda north/east/south, west mirrored; blossom, rock, bonsai in a pot) with provenance in `assets-manifest.json`.
+- Pure layout module (sizes per style guide, blossom overlay under panda/bonsai at the same size, torus edge strips) and PixiJS renderer with on-demand drawing, zoom, pan, fit-to-view.
+- Undo/redo history (ADR-022), world editor store, hash navigation (ADR-024) for start page and world editor.
+- World editor UI: tools, turning, undo/redo (also Ctrl+Z/Y), grid, resize, new world, mouse/touch/pinch/mouse wheel, keyboard selection with live region, object list as a text alternative, torus notice, compact toolbar on phones.
+- Render lab (test build only) and visual regression; detailed decisions in ADR-029.
 
-**Tatsächlich ausgeführte Prüfungen (alle erfolgreich):**
+**Checks actually executed (all successful):**
 
-| Befehl | Ergebnis |
+| Command | Result |
 |---|---|
-| `pnpm check` | OK – 239 Unit-/Architektur-/Golden-Tests, Typecheck, Lint, Format, Lizenzen, Spezifikationsprüfung (22 Grafiken inkl. 6 Produktions-Sprites mit Hash) |
-| `pnpm build` | OK – Start-Chunk 242 kB (gzip 77 kB), Welteditor inkl. PixiJS als nachgeladener Chunk 279 kB (gzip 81 kB) |
-| `pnpm test:e2e` | 81 bestanden, 63 übersprungen (Pixel-Baselines nur Chromium): Welteditor-Abläufe in Chromium Desktop/Tablet quer/Tablet hoch/Telefon, Firefox und WebKit inkl. axe |
-| Visuelle Regression | 13 Baselines (`e2e/visual.spec.ts-snapshots/`, win32), zweimal hintereinander stabil; gezeichnete Blüten in allen Kontexten und Pandas in allen Richtungen gleich groß |
-| Sichtprüfung | Screenshots Desktop 1440×900 und Telefon 360×800 mit Bearbeitungen geprüft, keine Konsolenfehler |
-| Zwischen-Commits | `2f27b90`, `8428f57`, `ba26a01`, `ad5a193`, `3bbca7d` einzeln grün (typecheck, lint, test) |
+| `pnpm check` | OK – 239 unit/architecture/golden tests, typecheck, lint, format, licenses, specification check (22 graphics incl. 6 production sprites with hash) |
+| `pnpm build` | OK – start chunk 242 kB (gzip 77 kB), world editor incl. PixiJS as a lazy-loaded chunk 279 kB (gzip 81 kB) |
+| `pnpm test:e2e` | 81 passed, 63 skipped (pixel baselines only Chromium): world editor flows in Chromium desktop/tablet landscape/tablet portrait/phone, Firefox, and WebKit incl. axe |
+| Visual regression | 13 baselines (`e2e/visual.spec.ts-snapshots/`, win32), stable twice in a row; drawn blossoms the same size in all contexts and pandas the same size in all directions |
+| Visual inspection | Screenshots desktop 1440×900 and phone 360×800 with edits checked, no console errors |
+| Intermediate commits | `2f27b90`, `8428f57`, `ba26a01`, `ad5a193`, `3bbca7d` green on their own (typecheck, lint, test) |
 
-**Unterwegs gefunden und behoben:** zu große Werkzeugleiste auf Telefonen; Dreh-Symbole verwechselbar mit Rückgängig/Wiederholen; ungültige Muster-Fixtures für 12×12/20×20 (vom Render-Labor korrekt abgelehnt, jetzt zusätzlich per Unit-Test geprüft); verwaister Dev-Server aus Phase 1 auf Port 5173.
+**Found and fixed along the way:** toolbar too large on phones; turn icons could be confused with undo/redo; invalid sample fixtures for 12×12/20×20 (correctly rejected by the render lab, now also checked by a unit test); orphaned dev server from phase 1 on port 5173.
 
-**Offen / bewusst nicht in dieser Phase:**
+**Open / deliberately not in this phase:**
 
-- Animationen (Bewegen, Aufheben, Ablegen; visuelle Regression Fall 3) mit der Simulationsanzeige in M4.
-- Dekorationen werden validiert, aber noch nicht gezeichnet; Katalog der Dekorationsarten und Gestaltung folgen spätestens in M6.
-- Welten werden noch nicht gespeichert (M6); „Reset“ auf einen gespeicherten Stand folgt damit.
-- Pixel-Baselines existieren nur für Windows; eine Linux-CI braucht eigene Baselines (M7).
-- Tastaturkürzel zum Wechseln des Werkzeugs gibt es nicht; Werkzeuge sind per Tab und Pfeiltasten in der Werkzeuggruppe erreichbar.
+- Animations (move, pick up, place; visual regression case 3) with the simulation display in M4.
+- Decorations are validated but not drawn yet; the catalog of decoration kinds and their design follow in M6 at the latest.
+- Worlds are not saved yet (M6); "reset" to a saved state follows with that.
+- Pixel baselines exist only for Windows; a Linux CI needs its own baselines (M7).
+- There are no keyboard shortcuts for switching tools; tools are reachable with Tab and arrow keys in the tool group.
 
-### 25.11.2026 – Phase 2: frameworkunabhängige Core Engine (Rest M1 + M2)
+### 2026-11-25 – Phase 2: framework-independent core engine (rest of M1 + M2)
 
-**Umgesetzt (`src/core`, `src/simulation`, `src/persistence/hash.ts`):**
+**Implemented (`src/core`, `src/simulation`, `src/persistence/hash.ts`):**
 
-- Domänentypen, Diagnosecodes (41, vollständig nach `diagnostics-and-run-status.md`), Torus-Geometrie, Weltvalidierung, fünf Sensoren, fünf Aktionen inkl. Bonsai-Schieben, atomare Aktionsfolgen auf unveränderlichen Welten.
-- Zweiphasige Automatenvalidierung (Struktur → Überlappung/Abdeckung/Erreichbarkeit/Namen), Levelvalidierung und Erfolgskriterien (PD-005, PD-006, PD-007).
-- Schrittfunktion mit Schrittkontext in Laufzeitdiagnosen; headless Lauf; interaktiver Lauf mit Statusmodell (`ready`, `running`, `paused`, `haltedNormally`, `stoppedByUser`, `error`, `stepLimitExceeded`, Merkmal `stale`), exaktem Rückwärtsschritt und Historie mit Checkpoints alle 100 Schritte, Replay und LRU-Cache (ADR-028).
-- Level-Checker (`pass`/`fail`/`error`/`stepLimitExceeded`, `completed` nur bei allen Pflichtwelten).
-- Kanonische Serialisierung und semantische Inhalts-Hashes über Web Crypto (ADR-020).
-- Deutsche Texte für alle Diagnosecodes; fehlende Texte sind Typfehler (ADR-023).
+- Domain types, diagnostic codes (41, complete per `diagnostics-and-run-status.md`), torus geometry, world validation, five sensors, five actions incl. bonsai pushing, atomic action sequences on immutable worlds.
+- Two-phase automaton validation (structure → overlap/coverage/reachability/names), level validation, and success criteria (PD-005, PD-006, PD-007).
+- Step function with step context in runtime diagnostics; headless run; interactive run with status model (`ready`, `running`, `paused`, `haltedNormally`, `stoppedByUser`, `error`, `stepLimitExceeded`, property `stale`), exact step back, and history with checkpoints every 100 steps, replay, and LRU cache (ADR-028).
+- Level checker (`pass`/`fail`/`error`/`stepLimitExceeded`, `completed` only when all required worlds pass).
+- Canonical serialization and semantic content hashes via Web Crypto (ADR-020).
+- German texts for all diagnostic codes; missing texts are type errors (ADR-023).
 
-**Tatsächlich ausgeführte Prüfungen (alle erfolgreich):**
+**Checks actually executed (all successful):**
 
-| Befehl | Ergebnis |
+| Command | Result |
 |---|---|
-| `pnpm test:coverage` | 21 Dateien, 190 Tests; Coverage `core` 99,7 % Statements / 96,1 % Branches, `simulation` 98,5 % / 96,8 %, `persistence` 100 % (Gate ≥ 90 %) |
-| Golden-Adapter | 31/31 Engine-Fälle, 18/18 Validierungsfälle, 9/9 Laufälle (headless und interaktiv) – Fixtures unverändert |
-| Referenzlevel (REF-01..04) | 9/9 Seed-Level bestehen alle Pflichtwelten; zerstörte Lösung scheitert mit Level/Testwelt; Endlosprogramm endet mit `stepLimitExceeded` |
-| Property-Tests | 60 zufällige Programme × 250 Schritte: rekonstruierte Snapshots = Vorwärtslauf = headless Lauf; 200 Welten: kanonische Form unabhängig von Reihenfolge |
-| Lasttest | 100 000 Schritte auf 20×20 mit Blütenänderung in jedem Schritt, danach exakter Rückwärtsschritt (unter 1 s lokal) |
-| `pnpm check` | OK (spec:check, typecheck inkl. `tsconfig.core.json` ohne DOM, lint, format, test, licenses) |
+| `pnpm test:coverage` | 21 files, 190 tests; coverage `core` 99.7% statements / 96.1% branches, `simulation` 98.5% / 96.8%, `persistence` 100% (gate ≥ 90%) |
+| Golden adapters | 31/31 engine cases, 18/18 validation cases, 9/9 run cases (headless and interactive) – fixtures unchanged |
+| Reference levels (REF-01..04) | 9/9 seed levels pass all required worlds; a broken solution fails with level/test world; an endless program ends with `stepLimitExceeded` |
+| Property tests | 60 random programs × 250 steps: reconstructed snapshots = forward run = headless run; 200 worlds: canonical form independent of order |
+| Load test | 100,000 steps on 20×20 with a blossom change in every step, then exact step back (under 1 s locally) |
+| `pnpm check` | OK (spec:check, typecheck incl. `tsconfig.core.json` without DOM, lint, format, test, licenses) |
 | `pnpm build`, `pnpm test:e2e` | OK, 18/18 |
-| Zwischen-Commits | `12d887c`, `c0af576`, `4e082af`, `a8a45c4` einzeln geprüft: typecheck, lint, test grün |
+| Intermediate commits | `12d887c`, `c0af576`, `4e082af`, `a8a45c4` checked individually: typecheck, lint, test green |
 
-**Gegenprobe:** Entfernen eines Diagnosetextes aus `de.json` lässt den Typecheck scheitern.
+**Counter-check:** removing a diagnostic text from `de.json` makes the typecheck fail.
 
-**Offen / bewusst nicht in dieser Phase:**
+**Open / deliberately not in this phase:**
 
-- Editor-Befehle des Automaten (z. B. Sensorauswahl mit `any`-Ergänzung nach PD-006, ADR-022) – gehören zu M4.
-- Kein CI-Workflow; Referenzläufe laufen lokal über `pnpm test` (M7).
-- Hashes werden noch nicht an Testergebnisse gebunden; das geschieht mit der Persistenz/Ergebnisanzeige (M5/M6).
-- `AMBIGUOUS_TRANSITION` ist nur über die unvalidierte Engine-API erreichbar und dort getestet; die App-Unerreichbarkeit wird mit der UI (M4) geprüft.
+- Automaton editor commands (e.g. sensor selection with `any` completion per PD-006, ADR-022) – belong to M4.
+- No CI workflow; reference runs run locally via `pnpm test` (M7).
+- Hashes are not yet bound to test results; that happens with persistence/result display (M5/M6).
+- `AMBIGUOUS_TRANSITION` is reachable only via the unvalidated engine API and tested there; its unreachability in the app is checked with the UI (M4).
 
-### 25.11.2026 – M1 Teil 1: Entwicklungsumgebung und Projektfundament
+### 2026-11-25 – M1 part 1: Development environment and project foundation
 
-Umgebung und Versionsentscheidungen: [`environment.md`](environment.md); Lizenzen: [`../legal/third-party-licenses.md`](../legal/third-party-licenses.md).
+Environment and version decisions: [`environment.md`](environment.md); licenses: [`../legal/third-party-licenses.md`](../legal/third-party-licenses.md).
 
-**Umgesetzt:** pnpm-Projekt mit exakt fixierten Abhängigkeiten; tsconfig-Aufteilung (core ohne DOM-/Node-Typen, app, test, node); ESLint (typbasiert, Modulrestriktionen), Prettier, Vite, Vitest (Projekte node/jsdom, Coverage-Gate 90 % für core/simulation), Playwright (6 Projekte nach PD-010, axe); typisierte i18n-Schicht (ADR-023); deutsche Start-Shell; `src/core/limits.ts` (PD-007); Modulstruktur nach ADR-019 mit README je Modul; Architekturtests (Modulgrenzen, JSX-Literale, i18n-Vollständigkeit, Schema-Grenzen); Lizenzprüfung, Bericht und Notices (ADR-027).
+**Implemented:** pnpm project with exactly pinned dependencies; tsconfig split (core without DOM/Node types, app, test, node); ESLint (type-aware, module restrictions), Prettier, Vite, Vitest (projects node/jsdom, coverage gate 90% for core/simulation), Playwright (6 projects per PD-010, axe); typed i18n layer (ADR-023); German start shell; `src/core/limits.ts` (PD-007); module structure per ADR-019 with a README per module; architecture tests (module boundaries, JSX literals, i18n completeness, schema boundaries); license check, report, and notices (ADR-027).
 
-**Tatsächlich ausgeführte Prüfungen (alle erfolgreich):**
+**Checks actually executed (all successful):**
 
-| Befehl | Ergebnis |
+| Command | Result |
 |---|---|
-| `pnpm spec:check` | OK – 28 ADRs, 8 Schemas, 31 + 27 Golden-Fälle, 9 Seed-Level, 18 Referenzläufe, Fixtures gegen Schemas validiert |
-| `pnpm typecheck` | OK (`tsc -b`, 4 Projekte) |
-| `pnpm lint` | OK, 0 Warnungen |
+| `pnpm spec:check` | OK – 28 ADRs, 8 schemas, 31 + 27 golden cases, 9 seed levels, 18 reference runs, fixtures validated against schemas |
+| `pnpm typecheck` | OK (`tsc -b`, 4 projects) |
+| `pnpm lint` | OK, 0 warnings |
 | `pnpm format:check` | OK |
-| `pnpm test:coverage` | 7 Dateien, 42 Tests bestanden; Coverage gesamt 97,6 % Statements / 89,3 % Branches |
-| `pnpm build` | OK – `dist/` (JS 221,8 kB, gzip 69,5 kB) |
-| `pnpm test:e2e` | 18/18 bestanden (Chromium Desktop/Tablet quer/Tablet hoch/Telefon, Firefox, WebKit; inkl. axe ohne serious/critical) |
-| `pnpm licenses:check` | OK – 621 Pakete, 48 ausgeliefert, keine Ausnahmen |
-| `pnpm dev` + Browser | Start-Shell auf 1440×900 und 360×800 per Playwright-Screenshot geprüft, keine Konsolenfehler |
+| `pnpm test:coverage` | 7 files, 42 tests passed; overall coverage 97.6% statements / 89.3% branches |
+| `pnpm build` | OK – `dist/` (JS 221.8 kB, gzip 69.5 kB) |
+| `pnpm test:e2e` | 18/18 passed (Chromium desktop/tablet landscape/tablet portrait/phone, Firefox, WebKit; incl. axe without serious/critical) |
+| `pnpm licenses:check` | OK – 621 packages, 48 shipped, no exceptions |
+| `pnpm dev` + browser | Start shell at 1440×900 and 360×800 checked via Playwright screenshot, no console errors |
 
-**Gegenproben:** DOM-Zugriff in `src/core` scheitert am Typecheck (`tsconfig.core.json`); eine ungetestete Funktion in `src/core` lässt den 90-%-Coverage-Gate scheitern; Lizenzrichtlinie mit GPL/unknown/MPL-in-Auslieferung negativ getestet.
+**Counter-checks:** DOM access in `src/core` fails the typecheck (`tsconfig.core.json`); an untested function in `src/core` makes the 90% coverage gate fail; license policy tested negatively with GPL/unknown/MPL-in-shipped-code.
 
-**Offen / Hinweise:**
+**Open / notes:**
 
-- Core-Weltregeln, Engine-Golden-Tests (zweiter Teil von M1) – nächster Schritt.
-- Kein CI-Workflow (`.github/workflows/*.yml`) – geplant für M7; die lokale Prüfkette `pnpm check` entspricht dem geplanten `web.yml`.
-- PWA (`vite-plugin-pwa`) und Capacitor (`cap init`/`cap add android`) sind installiert, aber bewusst noch nicht konfiguriert (M6/M7). Android SDK, JDK und Emulator sind auf dem Rechner nicht eingerichtet; **kein Android-Build, kein Emulatortest**.
-- Content Security Policy (docs/security-and-recovery.md) noch nicht im Build gesetzt (M6).
-- pnpm meldet „Packages awaiting approval: pixi.js skills“; bewusst nicht freigegeben (siehe environment.md).
-- `glob@11.1.0` (transitiv über `workbox-build`) ist als veraltet markiert; kein Handlungsbedarf, bis `vite-plugin-pwa` aktualisiert.
-- Die Schema-Validierung der Fixtures im Python-Preflight nutzt `jsonschema` 3.2 (Draft-7-Schlüsselwortmenge); vollständige 2020-12-Validierung erfolgt später mit Ajv (ADR-021).
+- Core world rules, engine golden tests (second part of M1) – next step.
+- No CI workflow (`.github/workflows/*.yml`) – planned for M7; the local check chain `pnpm check` matches the planned `web.yml`.
+- PWA (`vite-plugin-pwa`) and Capacitor (`cap init`/`cap add android`) are installed but deliberately not configured yet (M6/M7). Android SDK, JDK, and emulator are not set up on the machine; **no Android build, no emulator test**.
+- Content Security Policy (docs/security-and-recovery.md) not yet set in the build (M6).
+- pnpm reports "Packages awaiting approval: pixi.js skills"; deliberately not approved (see environment.md).
+- `glob@11.1.0` (transitive via `workbox-build`) is marked as deprecated; no action needed until `vite-plugin-pwa` is updated.
+- The schema validation of the fixtures in the Python preflight uses `jsonschema` 3.2 (Draft 7 keyword set); full 2020-12 validation happens later with Ajv (ADR-021).
 
-### 25.11.2026 – M0.1 Konsistenzprüfung
+### 2026-11-25 – M0.1 Consistency check
 
-- Behobene Widersprüche: `potFront` in TOR-06, „vier ADRs“, Feldname `success`/`successCriteria`, Referenzlösungspfad, drei verschiedene Meilensteinzählungen, nicht auflösbare Schema-`$id`/`$ref`, fehlende Schemafelder (`sourceLevel`, Graph-Layout), uneinheitliches ADR-Format.
-- Getroffene Entscheidungen (vom Projektinhaber delegiert und freigegeben): PD-005 bis PD-010, ADR-019 bis ADR-028.
-- Prüfung: `python tools/validate_bundle.py` → OK (28 ADRs, 8 Schemas, 31 Engine- und 27 Automaten-Golden-Fälle, 9 Seed-Level, 18 Referenzläufe). Schema-Validierung mit lokal vorhandenem `jsonschema` 3.2 (Draft-7-Schlüsselwortmenge, die Schemas nutzen keine 2020-12-spezifischen Schlüsselwörter).
-- Nicht geprüft: keine TypeScript-Engine, keine App, kein Android.
+- Contradictions fixed: `potFront` in TOR-06, "four ADRs", field name `success`/`successCriteria`, reference solution path, three different milestone numberings, unresolvable schema `$id`/`$ref`, missing schema fields (`sourceLevel`, graph layout), inconsistent ADR format.
+- Decisions made (delegated and approved by the project owner): PD-005 to PD-010, ADR-019 to ADR-028.
+- Check: `python tools/validate_bundle.py` → OK (28 ADRs, 8 schemas, 31 engine and 27 automaton golden cases, 9 seed levels, 18 reference runs). Schema validation with the locally available `jsonschema` 3.2 (Draft 7 keyword set; the schemas use no 2020-12-specific keywords).
+- Not checked: no TypeScript engine, no app, no Android.
