@@ -3,7 +3,7 @@
 import { acceptorRules, DEFAULT_ACCEPTOR_CONTEXT, type AcceptorContext } from './acceptor'
 import { error, warning, type Diagnostic, type ValidationReport } from './diagnostics'
 import { LIMITS, STOP_STATE_ID } from './limits'
-import { sensorDomain } from './sensors'
+import { hasExclusiveSensors, sensorDomain } from './sensors'
 import type {
   Automaton,
   AutomatonState,
@@ -127,6 +127,14 @@ export function automatonStructureErrors(a: Automaton): Diagnostic[] {
   }
   for (const id of duplicates(a.transitions.map((t) => t.id))) {
     errors.push(error('DUPLICATE_TRANSITION_ID', { kind: 'transition', id }))
+  }
+  for (const s of a.states) {
+    if (hasExclusiveSensors(s.selectedSensors)) {
+      errors.push(error('EXCLUSIVE_SENSORS', { kind: 'state', id: s.id }))
+    }
+    for (const sensor of duplicates(s.selectedSensors)) {
+      errors.push(error('DUPLICATE_SENSOR', { kind: 'state', id: s.id }, { sensor }))
+    }
   }
   for (const t of a.transitions) {
     const target = { kind: 'transition', id: t.id } as const

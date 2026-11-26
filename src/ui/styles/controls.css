@@ -168,6 +168,18 @@
   font-weight: 700;
 }
 
+.check-chip.is-locked {
+  border-style: dashed;
+  color: var(--color-ink-muted);
+  cursor: not-allowed;
+}
+
+.sensor-hint {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.92rem;
+}
+
 .field {
   display: flex;
   flex-direction: column;

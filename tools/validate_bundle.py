@@ -36,7 +36,7 @@ DIRECTIONS = ('north', 'east', 'south', 'west')
 VECTORS = {'north': (0, -1), 'east': (1, 0), 'south': (0, 1), 'west': (-1, 0)}
 STOP = 'STOP'
 SCHEMA_BASE = 'https://panda-garden.invalid/schemas/'
-ID_PATTERN = re.compile(r'^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$')
+ID_PATTERN = re.compile(r'^(?!(?:constructor|hasOwnProperty|isPrototypeOf|propertyIsEnumerable|toLocaleString|toString|valueOf)$)[A-Za-z0-9][A-Za-z0-9._-]{0,63}$')
 
 
 def read(name):
@@ -212,6 +212,12 @@ def validate_automaton(a, alphabet=('none', 'pink'), stage='explicit'):
     tids = [t['id'] for t in a['transitions']]
     if len(set(tids)) != len(tids):
         errors.add('DUPLICATE_TRANSITION_ID')
+    for s in a['states']:
+        sel = s['selectedSensors']
+        if 'onBlossom' in sel and 'blossomKind' in sel:  # never together (owner decision 2026-11-26)
+            errors.add('EXCLUSIVE_SENSORS')
+        if len(set(sel)) != len(sel):
+            errors.add('DUPLICATE_SENSOR')
     for t in a['transitions']:
         if t['from'] == STOP:
             errors.add('TRANSITION_FROM_STOP')

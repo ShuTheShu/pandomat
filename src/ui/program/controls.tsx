@@ -1,5 +1,5 @@
 // Form controls shared by the transition table and the graph details panel (one model, ADR-009).
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { STOP_STATE_ID } from '../../core/limits'
 import {
   ACTIONS,
@@ -9,7 +9,7 @@ import {
   type ConditionValue,
   type SensorId,
 } from '../../core/types'
-import { sensorDomain } from '../../core/sensors'
+import { exclusiveSensorOf, sensorDomain } from '../../core/sensors'
 import { t } from '../../i18n'
 import { useProgramEditor, type ProgramEditorStoreApi } from '../../state/hooks'
 import { Icon } from '../icons'
@@ -72,6 +72,7 @@ export function SensorPicker({
   const state = automaton.states.find((s) => s.id === stateId)
   const hideBlossomKind = useProgramEditor(store, (s) => s.hideBlossomKind === true)
   const available = useProgramEditor(store, (s) => s.availableSensors)
+  const hintId = useId()
   if (state === undefined) return null
   // Only the sensors introduced so far on the learning path (ADR-045); "Blüte?" only where white
   // blossoms are in play. A sensor a state already uses always stays, so it can be switched off.
@@ -82,28 +83,52 @@ export function SensorPicker({
   )
   // No sensor yet in this level: no sensor section at all.
   if (sensors.length === 0) return null
+  const lockedSensor = sensors.find((s) => {
+    const other = exclusiveSensorOf(s)
+    return other !== undefined && state.selectedSensors.includes(other)
+  })
+  const lockedHint =
+    lockedSensor === undefined
+      ? undefined
+      : t('program.exclusiveSensorHint', {
+          first: sensorLabel('onBlossom'),
+          second: sensorLabel('blossomKind'),
+        })
   return (
     <fieldset className="sensor-picker">
       <legend>
         <span aria-hidden="true">{t('program.sensors')}</span>
         <span className="visually-hidden">{t('program.sensorsOf', { state: state.name })}</span>
       </legend>
-      {sensors.map((sensor) => (
-        <label
-          key={sensor}
-          className="check-chip"
-          data-guide={`sensor-${String(automaton.states.indexOf(state))}-${sensor}`}
-        >
-          <input
-            type="checkbox"
-            checked={state.selectedSensors.includes(sensor)}
-            onChange={() => {
-              store.getState().toggleSensor(stateId, sensor)
-            }}
-          />
-          <span>{sensorLabel(sensor)}</span>
-        </label>
-      ))}
+      {sensors.map((sensor) => {
+        // "Auf Blüte" and "Blüte?" exclude each other; the chip of the other one is locked.
+        const other = exclusiveSensorOf(sensor)
+        const locked = other !== undefined && state.selectedSensors.includes(other)
+        return (
+          <label
+            key={sensor}
+            className={`check-chip${locked ? ' is-locked' : ''}`}
+            data-guide={`sensor-${String(automaton.states.indexOf(state))}-${sensor}`}
+          >
+            <input
+              type="checkbox"
+              checked={state.selectedSensors.includes(sensor)}
+              disabled={locked}
+              aria-describedby={locked ? `${hintId}-${sensor}` : undefined}
+              onChange={() => {
+                store.getState().toggleSensor(stateId, sensor)
+              }}
+            />
+            <span>{sensorLabel(sensor)}</span>
+            {locked && (
+              <span id={`${hintId}-${sensor}`} className="visually-hidden">
+                {t('program.exclusiveSensor', { other: sensorLabel(other) })}
+              </span>
+            )}
+          </label>
+        )
+      })}
+      {lockedHint !== undefined && <p className="sensor-hint muted">{lockedHint}</p>}
     </fieldset>
   )
 }

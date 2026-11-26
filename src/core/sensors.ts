@@ -16,6 +16,30 @@ export function sensorDomain(sensor: SensorId): readonly SensorValue[] {
   return SENSOR_DOMAINS[sensor]
 }
 
+/**
+ * Sensors a state never selects together: "Auf Blüte" (`onBlossom`) and "Blüte?" (`blossomKind`)
+ * ask the same question, one with two and one with three answers (owner decision 2026-11-26).
+ * Without this rule a state could select all six sensors, and coverage would count impossible
+ * combinations such as "no blossom, but a white one".
+ */
+const EXCLUSIVE_SENSORS: Readonly<Partial<Record<SensorId, SensorId>>> = {
+  onBlossom: 'blossomKind',
+  blossomKind: 'onBlossom',
+}
+
+/** The sensor that may not be selected together with `sensor`, if any. */
+export function exclusiveSensorOf(sensor: SensorId): SensorId | undefined {
+  return EXCLUSIVE_SENSORS[sensor]
+}
+
+/** True if a selection contains a pair of mutually exclusive sensors. */
+export function hasExclusiveSensors(selected: readonly SensorId[]): boolean {
+  return selected.some((s) => {
+    const other = exclusiveSensorOf(s)
+    return other !== undefined && selected.includes(other)
+  })
+}
+
 export function readSensor(world: World, sensor: SensorId): SensorValue {
   const { panda } = world
   switch (sensor) {

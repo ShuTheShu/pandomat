@@ -86,6 +86,14 @@
       "title": "Bedingung unvollständig",
       "detail": "Die Regel legt nicht für jeden ausgewählten Sensor „ja“, „nein“ oder „egal“ fest."
     },
+    "EXCLUSIVE_SENSORS": {
+      "title": "„Auf Blüte“ und „Blüte?“ zusammen",
+      "detail": "Ein Zustand wählt entweder „Auf Blüte“ oder „Blüte?“. Beide fragen nach der Blüte unter dem Panda. Wähle einen davon ab."
+    },
+    "DUPLICATE_SENSOR": {
+      "title": "Sensor doppelt ausgewählt",
+      "detail": "Der Zustand wählt einen Sensor mehrmals aus."
+    },
     "OVERLAPPING_TRANSITIONS": {
       "title": "Regeln überschneiden sich",
       "detail": "Die Regeln {first} und {second} können gleichzeitig zutreffen. In jeder Situation darf nur eine Regel passen."
@@ -382,6 +390,8 @@
     "start": "Start",
     "isStart": "Startzustand",
     "sensorsOf": "Aktive Sensoren von „{state}“",
+    "exclusiveSensor": "Nicht zusammen mit „{other}“ wählbar.",
+    "exclusiveSensorHint": "„{first}“ oder „{second}“: Ein Zustand nimmt nur einen von beiden.",
     "deleteStateLabel": "„{state}“ löschen",
     "addRuleTo": "Regel zu „{state}“ hinzufügen",
     "rule": "Regel {n}",

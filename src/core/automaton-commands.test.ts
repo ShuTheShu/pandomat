@@ -103,6 +103,25 @@ describe('sensor selection (PD-006)', () => {
     expect(() => setCondition(a, 't1', 'onBlossom', true)).toThrow('not selected')
   })
 
+  it('never selects "Auf Blüte" and "Blüte?" together, so a state has at most five sensors', () => {
+    const a = take(setSelectedSensors(base, 's1', ['onBlossom', 'rockFront']))
+    const refused = toggleSensor(a, 's1', 'blossomKind')
+    expect(refused.ok).toBe(false)
+    if (!refused.ok) expect(refused.diagnostic.code).toBe('EXCLUSIVE_SENSORS')
+    expect(setSelectedSensors(base, 's1', [...SENSORS]).ok).toBe(false)
+    const swapped = take(toggleSensor(take(toggleSensor(a, 's1', 'onBlossom')), 's1', 'blossomKind'))
+    expect(swapped.states[0]?.selectedSensors).toEqual(['rockFront', 'blossomKind'])
+    const imported: Automaton = {
+      ...base,
+      states: [
+        { id: 's1', name: 'Start', selectedSensors: ['onBlossom', 'blossomKind', 'rockFront', 'rockFront'] },
+      ],
+    }
+    expect(codesOf(validateAutomaton(imported).errors)).toEqual(
+      expect.arrayContaining(['EXCLUSIVE_SENSORS', 'DUPLICATE_SENSOR']),
+    )
+  })
+
   it('suggests the first uncovered assignment, or all `any` when everything is covered', () => {
     let a = take(setSelectedSensors(base, 's1', ['rockFront']))
     a = take(addTransition(a, 't1', 's1', 'STOP'))

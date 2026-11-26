@@ -1562,6 +1562,42 @@
       }
     },
     {
+      "id": "VAL-EXCLUSIVE-BLOSSOM-SENSORS",
+      "category": "validation",
+      "description": "„Auf Blüte“ und „Blüte?“ in einem Zustand sind ein Strukturfehler (Entscheidung vom 26.11.2026)",
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "S0",
+            "selectedSensors": [
+              "onBlossom",
+              "blossomKind"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "STOP",
+            "conditions": {
+              "onBlossom": "any",
+              "blossomKind": "any"
+            },
+            "actions": []
+          }
+        ]
+      },
+      "expected": {
+        "errors": [
+          "EXCLUSIVE_SENSORS"
+        ],
+        "warnings": []
+      }
+    },
+    {
       "id": "RUN-HALT-WITH-ACTIONS",
       "category": "run",
       "description": "Die Aktion der Transition nach STOP wird ausgeführt; zählt als ein Schritt",

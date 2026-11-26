@@ -66,9 +66,10 @@ export function randomAutomaton(r: Prng, stateCount = 3): Automaton {
   const ids = [...Array(stateCount).keys()].map((i) => `S${i}`)
   const states = ids.map((id) => {
     const picked: SensorId[] = SENSORS.filter(() => r.next() < 0.4)
-    // At most 32 rules per state: with "Blüte?" (3 answers) at most three yes/no sensors.
+    // "Auf Blüte" and "Blüte?" never together; with "Blüte?" (3 answers) at most three yes/no
+    // sensors, so a state never needs more than 32 rules.
     const selectedSensors = picked.includes('blossomKind')
-      ? [...picked.slice(0, 3), 'blossomKind' as const]
+      ? [...picked.filter((s) => s !== 'onBlossom').slice(0, 3), 'blossomKind' as const]
       : picked
     return { id, name: id, selectedSensors: [...new Set(selectedSensors)] }
   })
