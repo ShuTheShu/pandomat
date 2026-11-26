@@ -15,6 +15,10 @@ export const LIMITS = {
   actionsPerTransitionFileMax: 20,
   stateNameMaxLength: 40,
   testCasesMax: 10,
+  /** Acceptor levels (PD-012): example words and their length; beds are not bound to worldMaxSize. */
+  wordsMax: 63,
+  wordLengthMax: 40,
+  languageNotationMaxLength: 120,
   levelsPerPackMax: 100,
   hintsMax: 10,
   hintMaxLength: 500,

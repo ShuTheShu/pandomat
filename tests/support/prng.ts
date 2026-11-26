@@ -1,6 +1,7 @@
 // Seeded pseudo-random generator for reproducible property tests (never used in production code).
 import type { ActionId, Automaton, Direction, SensorId, World } from '../../src/core/types'
 import { ACTIONS, DIRECTIONS, SENSORS } from '../../src/core/types'
+import { sensorAssignments } from '../../src/core/automaton'
 
 export interface Prng {
   next(): number
@@ -53,7 +54,9 @@ export function randomWorld(r: Prng, maxSize = 8): World {
   const bonsais = take(r.int(Math.floor(cells.length / 6) + 1))
   // Blossoms may lie under panda or bonsais, never under rocks.
   const blossomCandidates = [panda, ...bonsais, ...rest]
-  const blossoms = blossomCandidates.filter(() => r.next() < 0.3)
+  const blossoms = blossomCandidates
+    .filter(() => r.next() < 0.3)
+    .map((b) => (r.next() < 0.3 ? { ...b, kind: 'white' as const } : b))
   const direction: Direction = r.pick(DIRECTIONS)
   return { width, height, topology: 'torus', panda: { ...panda, direction }, rocks, bonsais, blossoms }
 }
@@ -62,18 +65,15 @@ export function randomWorld(r: Prng, maxSize = 8): World {
 export function randomAutomaton(r: Prng, stateCount = 3): Automaton {
   const ids = [...Array(stateCount).keys()].map((i) => `S${i}`)
   const states = ids.map((id) => {
-    const selectedSensors: SensorId[] = SENSORS.filter(() => r.next() < 0.4)
-    return { id, name: id, selectedSensors }
+    const picked: SensorId[] = SENSORS.filter(() => r.next() < 0.4)
+    // At most 32 rules per state: with "Blüte?" (3 answers) at most three yes/no sensors.
+    const selectedSensors = picked.includes('blossomKind')
+      ? [...picked.slice(0, 3), 'blossomKind' as const]
+      : picked
+    return { id, name: id, selectedSensors: [...new Set(selectedSensors)] }
   })
   const transitions = states.flatMap((s) => {
-    const combos = s.selectedSensors.reduce<Record<string, boolean>[]>(
-      (acc, sensor) =>
-        acc.flatMap((c) => [
-          { ...c, [sensor]: true },
-          { ...c, [sensor]: false },
-        ]),
-      [{}],
-    )
+    const combos = sensorAssignments(s.selectedSensors)
     return combos.map((conditions, i) => ({
       id: `${s.id}-t${i}`,
       from: s.id,

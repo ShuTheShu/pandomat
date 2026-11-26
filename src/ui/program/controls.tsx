@@ -9,12 +9,13 @@ import {
   type ConditionValue,
   type SensorId,
 } from '../../core/types'
+import { sensorDomain } from '../../core/sensors'
 import { t } from '../../i18n'
 import type { ProgramEditorStoreApi } from '../../state/hooks'
 import { Icon } from '../icons'
 import { actionLabel, conditionLabel, ruleLabel, sensorLabel, stateName } from './labels'
 
-const CONDITION_VALUES: readonly ConditionValue[] = [true, false, 'any']
+const conditionValues = (sensor: SensorId): readonly ConditionValue[] => [...sensorDomain(sensor), 'any']
 
 export function StateNameInput({
   store,
@@ -101,13 +102,11 @@ export function ConditionSelect(props: {
         rule: ruleLabel(props.automaton, props.transitionId),
       })}
       onChange={(e) => {
-        const raw = e.target.value
-        props.store
-          .getState()
-          .setCondition(props.transitionId, props.sensor, raw === 'any' ? 'any' : raw === 'true')
+        const value = conditionValues(props.sensor).find((v) => String(v) === e.target.value)
+        if (value !== undefined) props.store.getState().setCondition(props.transitionId, props.sensor, value)
       }}
     >
-      {CONDITION_VALUES.map((v) => (
+      {conditionValues(props.sensor).map((v) => (
         <option key={String(v)} value={String(v)}>
           {conditionLabel(v)}
         </option>

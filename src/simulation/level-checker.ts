@@ -1,8 +1,21 @@
 // Checks one automaton against all test worlds of a level (PD-002, PD-003, PD-004, diagnostics §8).
-import { validateAutomaton } from '../core/automaton'
-import type { Diagnostic } from '../core/diagnostics'
-import { evaluateCriterion, validateLevel } from '../core/level'
-import type { Automaton, Level, SuccessCriterion, TestCase, World } from '../core/types'
+import { acceptorRules, wordsUpTo, wordWorld, type AcceptorContext } from '../core/acceptor'
+import { isAcceptor, validateAutomaton } from '../core/automaton'
+import { error, type Diagnostic } from '../core/diagnostics'
+import { acceptorContextOf, evaluateCriterion, validateLevel } from '../core/level'
+import { LIMITS } from '../core/limits'
+import {
+  levelMode,
+  type Automaton,
+  type Level,
+  type SuccessCriterion,
+  type TestCase,
+  type Verdict,
+  type Word,
+  type WordEntry,
+  type World,
+} from '../core/types'
+import type { HaltReason } from './acceptor-run'
 import { runToCompletion } from './headless'
 
 export type TestCaseOutcome = 'pass' | 'fail' | 'error' | 'stepLimitExceeded' | 'cancelled'
@@ -21,14 +34,23 @@ export interface TestCaseResult {
   readonly finalWorld: World
   readonly failedCriteria: readonly FailedCriterion[]
   readonly diagnostic?: Diagnostic
+  /** Acceptor levels: expected and actual verdict of an example word (PD-012). */
+  readonly expectedVerdict?: Verdict
+  readonly verdict?: Verdict
+  readonly haltReason?: HaltReason
 }
 
 export interface LevelCheckResult {
   readonly levelId: string
   readonly levelRevision: number
   readonly results: readonly TestCaseResult[]
-  /** True only if every required test world passed (PD-004). */
+  /**
+   * True only if every required test world passed (PD-004); for acceptor levels in help stages 1-3
+   * additionally no case may be open (`openCases`).
+   */
   readonly completed: boolean
+  /** Acceptors: missing rules and undecided ends of word that still block completion. */
+  readonly openCases?: readonly Diagnostic[]
 }
 
 export type LevelCheck =
@@ -75,10 +97,79 @@ export function checkDirectAttempt(testCase: TestCase, world: World, steps: numb
   }
 }
 
+/** Highest step count of an acceptor run: one step per symbol. */
+export const ACCEPTOR_MAX_STEPS = LIMITS.wordLengthMax + 1
+
+/** Runs one example word on its generated bed and compares the verdict (concept §4.1). */
+export function checkWord(automaton: Automaton, entry: WordEntry, context: AcceptorContext): TestCaseResult {
+  const run = runToCompletion(automaton, wordWorld(entry.word), ACCEPTOR_MAX_STEPS, context)
+  const base = {
+    testCaseId: entry.id,
+    required: true,
+    steps: run.steps,
+    finalStateId: run.stateId,
+    finalWorld: run.world,
+    failedCriteria: [],
+    expectedVerdict: entry.expected,
+  }
+  if (run.status === 'error') return { ...base, outcome: 'error', diagnostic: run.diagnostic }
+  if (run.status === 'stepLimitExceeded' || run.verdict === undefined) {
+    return { ...base, outcome: 'stepLimitExceeded' }
+  }
+  return {
+    ...base,
+    outcome: run.verdict === entry.expected ? 'pass' : 'fail',
+    verdict: run.verdict,
+    ...(run.haltReason === undefined ? {} : { haltReason: run.haltReason }),
+  }
+}
+
+/** Verdict of the automaton for every short word ("Was dein Automat sagt", concept §4.3). */
+export function languageSample(
+  automaton: Automaton,
+  context: AcceptorContext,
+  maxLength: number,
+): { readonly word: Word; readonly verdict?: Verdict }[] {
+  return wordsUpTo(context.alphabet, maxLength).map((word) => {
+    const run = runToCompletion(automaton, wordWorld(word), ACCEPTOR_MAX_STEPS, context)
+    return run.status === 'haltedNormally' && run.verdict !== undefined
+      ? { word, verdict: run.verdict }
+      : { word }
+  })
+}
+
+/** Missing rules and undecided ends that block completion in help stages 1-3. */
+export function openCasesOf(automaton: Automaton, context: AcceptorContext): Diagnostic[] {
+  if (!acceptorRules(context.stage).completeToFinish) return []
+  return validateAutomaton(automaton, context).warnings.filter(
+    (d) => d.code === 'ACCEPTOR_INCOMPLETE' || d.code === 'END_OF_WORD_UNDECIDED',
+  )
+}
+
 /** Validates level and automaton, then checks all test worlds in their defined order. */
 export function checkLevel(level: Level, automaton: Automaton): LevelCheck {
-  const errors = [...validateLevel(level).errors, ...validateAutomaton(automaton).errors]
+  const context = acceptorContextOf(level)
+  const kindMismatch = (levelMode(level) === 'acceptor') !== isAcceptor(automaton)
+  const errors = [
+    ...validateLevel(level).errors,
+    ...(kindMismatch ? [error('AUTOMATON_KIND_MISMATCH', { kind: 'automaton' })] : []),
+    ...validateAutomaton(automaton, context).errors,
+  ]
   if (errors.length > 0) return { ok: false, errors }
+  if (context !== undefined && level.acceptor !== undefined) {
+    const results = level.acceptor.words.map((w) => checkWord(automaton, w, context))
+    const openCases = openCasesOf(automaton, context)
+    return {
+      ok: true,
+      check: {
+        levelId: level.id,
+        levelRevision: level.revision,
+        results,
+        completed: results.every((r) => r.outcome === 'pass') && openCases.length === 0,
+        openCases,
+      },
+    }
+  }
   const results = level.testCases.map((tc) => checkTestCase(automaton, tc))
   return {
     ok: true,

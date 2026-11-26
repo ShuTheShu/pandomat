@@ -5,7 +5,14 @@ export const DIRECTIONS = ['north', 'east', 'south', 'west'] as const
 export type Direction = (typeof DIRECTIONS)[number]
 
 /** Canonical sensor order (ADR-020). */
-export const SENSORS = ['rockFront', 'rockLeft', 'rockRight', 'bonsaiFront', 'onBlossom'] as const
+export const SENSORS = [
+  'rockFront',
+  'rockLeft',
+  'rockRight',
+  'bonsaiFront',
+  'onBlossom',
+  'blossomKind',
+] as const
 export type SensorId = (typeof SENSORS)[number]
 
 export const ACTIONS = ['move', 'turnLeft', 'turnRight', 'pickBlossom', 'placeBlossom'] as const
@@ -27,6 +34,15 @@ export interface DecorationItem {
   readonly variant?: string
 }
 
+/** Kinds of blossom (PD-012). `pink` is the standard cherry blossom and is omitted in files. */
+export const BLOSSOM_KINDS = ['pink', 'white'] as const
+export type BlossomKind = (typeof BLOSSOM_KINDS)[number]
+
+export interface Blossom extends Cell {
+  /** Missing = `pink`. */
+  readonly kind?: BlossomKind
+}
+
 export interface World {
   readonly width: number
   readonly height: number
@@ -34,18 +50,24 @@ export interface World {
   readonly panda: Panda
   readonly rocks: readonly Cell[]
   readonly bonsais: readonly Cell[]
-  readonly blossoms: readonly Cell[]
+  readonly blossoms: readonly Blossom[]
   readonly decoration?: readonly DecorationItem[]
 }
 
-export type ConditionValue = boolean | 'any'
+/** Answer of the sensor "Blüte?" (`blossomKind`): no blossom or the kind under the panda. */
+export type BlossomReading = 'none' | BlossomKind
+/** Five sensors answer yes/no; `blossomKind` answers `none`, `pink` or `white` (PD-012). */
+export type SensorValue = boolean | BlossomReading
+export type ConditionValue = SensorValue | 'any'
 export type Conditions = Readonly<Partial<Record<SensorId, ConditionValue>>>
-export type SensorValues = Readonly<Partial<Record<SensorId, boolean>>>
+export type SensorValues = Readonly<Partial<Record<SensorId, SensorValue>>>
 
 export interface AutomatonState {
   readonly id: string
   readonly name: string
   readonly selectedSensors: readonly SensorId[]
+  /** Acceptors only (PD-012): Ja-Zustand; missing = not decided yet (help stages 1-2) or no. */
+  readonly accepting?: boolean
 }
 
 export interface Transition {
@@ -56,7 +78,12 @@ export interface Transition {
   readonly actions: readonly ActionId[]
 }
 
+/** Mealy automaton (default) or acceptor (DEA, PD-012). */
+export type AutomatonKind = 'mealy' | 'acceptor'
+
 export interface Automaton {
+  /** Missing = `mealy`. */
+  readonly kind?: AutomatonKind
   readonly startStateId: string
   readonly states: readonly AutomatonState[]
   readonly transitions: readonly Transition[]
@@ -65,7 +92,8 @@ export interface Automaton {
 export type SuccessCriterion =
   | { readonly type: 'haltedNormally' }
   | { readonly type: 'noBlossomsRemaining' }
-  | { readonly type: 'pandaAt' | 'blossomAt' | 'bonsaiAt'; readonly x: number; readonly y: number }
+  | { readonly type: 'pandaAt' | 'bonsaiAt'; readonly x: number; readonly y: number }
+  | { readonly type: 'blossomAt'; readonly x: number; readonly y: number; readonly kind?: BlossomKind }
   | { readonly type: 'pandaFacing'; readonly direction: Direction }
 
 export interface TestCase {
@@ -79,7 +107,29 @@ export interface TestCase {
   readonly maxSteps: number
 }
 
-export type LevelMode = 'program' | 'direct'
+export type LevelMode = 'program' | 'direct' | 'acceptor'
+
+/** Help stages of the acceptor mode (PD-012): each one removes one piece of scaffolding. */
+export const ACCEPTOR_STAGES = ['explicit', 'readsForward', 'acceptingStates', 'classic'] as const
+export type AcceptorStage = (typeof ACCEPTOR_STAGES)[number]
+/** A symbol of a word: an empty bed cell or a blossom of one kind. */
+export type WordSymbol = BlossomReading
+export type Word = readonly WordSymbol[]
+export type Verdict = 'accept' | 'reject'
+
+export interface WordEntry {
+  readonly id: string
+  readonly word: Word
+  readonly expected: Verdict
+}
+
+/** Language, help stage and example words of an acceptor level; the first word is the main word. */
+export interface AcceptorSpec {
+  /** Always `none` plus at least one blossom kind, in canonical order. */
+  readonly alphabet: readonly WordSymbol[]
+  readonly stage: AcceptorStage
+  readonly words: readonly WordEntry[]
+}
 
 /** A level without `mode` is solved by a program. */
 export const levelMode = (level: { readonly mode?: LevelMode }): LevelMode => level.mode ?? 'program'
@@ -91,6 +141,8 @@ export interface LevelMetadata {
   readonly difficulty: number
   /** One short line from the panda above the task; never a success rule. */
   readonly story?: string
+  /** Acceptor levels: display-only notation of the language for older learners; never evaluated. */
+  readonly languageNotation?: string
   readonly author?: string
   readonly tags?: readonly string[]
 }
@@ -104,6 +156,8 @@ export interface Level {
   /** Solved by a program (default) or by steering the panda directly, one action at a time. */
   readonly mode?: LevelMode
   readonly sourceLevel?: { readonly id: string; readonly revision: number }
+  /** Empty for acceptor levels: their beds are generated from `acceptor.words`. */
   readonly testCases: readonly TestCase[]
+  readonly acceptor?: AcceptorSpec
   readonly hints?: readonly string[]
 }

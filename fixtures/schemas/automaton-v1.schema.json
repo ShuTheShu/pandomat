@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://panda-garden.invalid/schemas/automaton-v1.schema.json",
-  "title": "Panda Garden Mealy automaton v1 (stop state is the reserved id STOP)",
+  "title": "Panda Garden automaton v1: Mealy automaton (stop state is the reserved id STOP) or acceptor (PD-012)",
   "type": "object",
   "required": [
     "startStateId",
@@ -9,6 +9,13 @@
     "transitions"
   ],
   "properties": {
+    "kind": {
+      "description": "Missing = mealy.",
+      "enum": [
+        "mealy",
+        "acceptor"
+      ]
+    },
     "startStateId": {
       "$ref": "common-v1.schema.json#/$defs/stateId"
     },
@@ -39,6 +46,10 @@
             "items": {
               "$ref": "common-v1.schema.json#/$defs/sensor"
             }
+          },
+          "accepting": {
+            "description": "Acceptors only: Ja-Zustand; missing = not decided yet.",
+            "type": "boolean"
           }
         },
         "additionalProperties": false
@@ -69,15 +80,51 @@
           "conditions": {
             "type": "object",
             "maxProperties": 5,
-            "propertyNames": {
-              "$ref": "common-v1.schema.json#/$defs/sensor"
-            },
-            "additionalProperties": {
-              "enum": [
-                true,
-                false,
-                "any"
-              ]
+            "additionalProperties": false,
+            "properties": {
+              "rockFront": {
+                "enum": [
+                  true,
+                  false,
+                  "any"
+                ]
+              },
+              "rockLeft": {
+                "enum": [
+                  true,
+                  false,
+                  "any"
+                ]
+              },
+              "rockRight": {
+                "enum": [
+                  true,
+                  false,
+                  "any"
+                ]
+              },
+              "bonsaiFront": {
+                "enum": [
+                  true,
+                  false,
+                  "any"
+                ]
+              },
+              "onBlossom": {
+                "enum": [
+                  true,
+                  false,
+                  "any"
+                ]
+              },
+              "blossomKind": {
+                "enum": [
+                  "none",
+                  "pink",
+                  "white",
+                  "any"
+                ]
+              }
             }
           },
           "actions": {

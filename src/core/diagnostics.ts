@@ -7,6 +7,7 @@ export const RUNTIME_CODES = [
   'BLOSSOM_ALREADY_PRESENT',
   'NO_MATCHING_TRANSITION',
   'AMBIGUOUS_TRANSITION',
+  'UNDECIDED_AT_END_OF_WORD',
 ] as const
 
 export const AUTOMATON_CODES = [
@@ -26,6 +27,14 @@ export const AUTOMATON_CODES = [
   'UNREACHABLE_STATE',
   'STOP_UNREACHABLE',
   'DUPLICATE_STATE_NAME',
+  'ACCEPTOR_SENSOR_NOT_ALLOWED',
+  'ACCEPTOR_ACTION_NOT_ALLOWED',
+  'ACCEPTOR_STOP_NOT_ALLOWED',
+  'ACCEPTING_ON_MEALY',
+  'SYMBOL_NOT_IN_ALPHABET',
+  'ACCEPTOR_INCOMPLETE',
+  'END_OF_WORD_UNDECIDED',
+  'NO_ACCEPTING_STATE',
 ] as const
 
 export const WORLD_CODES = [
@@ -46,6 +55,12 @@ export const LEVEL_CODES = [
   'MISSING_HALTED_NORMALLY',
   'CRITERION_OUT_OF_BOUNDS',
   'CONFLICTING_CRITERIA',
+  'AUTOMATON_KIND_MISMATCH',
+  'ACCEPTOR_SPEC_MISMATCH',
+  'DUPLICATE_WORD',
+  'WORD_SYMBOL_NOT_IN_ALPHABET',
+  'NO_POSITIVE_EXAMPLE',
+  'NO_NEGATIVE_EXAMPLE',
 ] as const
 
 /** Rejected editor operations (diagnostics-and-run-status.md §3a). */
@@ -71,7 +86,8 @@ export const DIAGNOSTIC_CODES = [
 
 export type DiagnosticCode = (typeof DIAGNOSTIC_CODES)[number]
 export type Severity = 'error' | 'warning'
-export type TargetKind = 'file' | 'world' | 'automaton' | 'state' | 'transition' | 'level' | 'testCase'
+export type TargetKind =
+  'file' | 'world' | 'automaton' | 'state' | 'transition' | 'level' | 'testCase' | 'word'
 export type DiagnosticParams = Readonly<Record<string, string | number | boolean>>
 
 export interface DiagnosticTarget {

@@ -1,7 +1,15 @@
 // Level validation and success criteria (level-and-project-model.md §2, PD-005, diagnostics §5).
+import { normalizeAlphabet, wordKey, type AcceptorContext } from './acceptor'
 import { error, warning, type Diagnostic, type ValidationReport } from './diagnostics'
 import { LIMITS } from './limits'
-import type { Level, SuccessCriterion, TestCase, World } from './types'
+import {
+  levelMode,
+  type AcceptorSpec,
+  type Level,
+  type SuccessCriterion,
+  type TestCase,
+  type World,
+} from './types'
 import { containsCell, sameCell, validateWorld } from './world'
 
 /** Evaluates one criterion on the final world. `haltedNormally` depends only on the run status. */
@@ -20,7 +28,10 @@ export function evaluateCriterion(
     case 'pandaFacing':
       return world.panda.direction === criterion.direction
     case 'blossomAt':
-      return containsCell(world.blossoms, criterion)
+      return world.blossoms.some(
+        (b) =>
+          sameCell(b, criterion) && (criterion.kind === undefined || (b.kind ?? 'pink') === criterion.kind),
+      )
     case 'bonsaiAt':
       return containsCell(world.bonsais, criterion)
   }
@@ -60,8 +71,71 @@ function testCaseDiagnostics(tc: TestCase): ValidationReport {
   return { errors, warnings }
 }
 
+/** Alphabet and help stage of an acceptor level; undefined for other levels. */
+export function acceptorContextOf(level: Pick<Level, 'acceptor'>): AcceptorContext | undefined {
+  const spec = level.acceptor
+  return spec === undefined ? undefined : { alphabet: spec.alphabet, stage: spec.stage }
+}
+
+/** Example words of an acceptor level (PD-012, concept §4.1). */
+function acceptorLevelDiagnostics(level: Level, spec: AcceptorSpec): ValidationReport {
+  const levelTarget = { kind: 'level', id: level.id } as const
+  const errors: Diagnostic[] = []
+  const warnings: Diagnostic[] = []
+  const alphabet = normalizeAlphabet(spec.alphabet)
+  if (
+    level.testCases.length > 0 ||
+    !alphabet.includes('none') ||
+    alphabet.length < 2 ||
+    alphabet.length !== spec.alphabet.length
+  ) {
+    errors.push(error('ACCEPTOR_SPEC_MISMATCH', levelTarget))
+  }
+  if (spec.words.length > LIMITS.wordsMax) {
+    errors.push(
+      error('LIMIT_EXCEEDED', levelTarget, {
+        limit: 'wordsMax',
+        actual: spec.words.length,
+        max: LIMITS.wordsMax,
+      }),
+    )
+  }
+  if (spec.words.length === 0) errors.push(error('NO_MAIN_TEST_CASE', levelTarget))
+  const ids = new Set<string>()
+  const words = new Set<string>()
+  for (const entry of spec.words) {
+    const target = { kind: 'word', id: entry.id } as const
+    if (ids.has(entry.id)) errors.push(error('DUPLICATE_TEST_CASE_ID', target))
+    ids.add(entry.id)
+    const key = wordKey(entry.word)
+    if (words.has(key)) errors.push(error('DUPLICATE_WORD', target))
+    words.add(key)
+    if (entry.word.length > LIMITS.wordLengthMax) {
+      errors.push(
+        error('LIMIT_EXCEEDED', target, {
+          limit: 'wordLengthMax',
+          actual: entry.word.length,
+          max: LIMITS.wordLengthMax,
+        }),
+      )
+    }
+    if (entry.word.some((s) => !alphabet.includes(s)))
+      errors.push(error('WORD_SYMBOL_NOT_IN_ALPHABET', target))
+  }
+  if (spec.words.length > 0 && !spec.words.some((w) => w.expected === 'accept'))
+    warnings.push(warning('NO_POSITIVE_EXAMPLE', levelTarget))
+  if (spec.words.length > 0 && !spec.words.some((w) => w.expected === 'reject'))
+    warnings.push(warning('NO_NEGATIVE_EXAMPLE', levelTarget))
+  return { errors, warnings }
+}
+
 export function validateLevel(level: Level): ValidationReport {
   const levelTarget = { kind: 'level', id: level.id } as const
+  const acceptor = levelMode(level) === 'acceptor'
+  if (acceptor !== (level.acceptor !== undefined)) {
+    return { errors: [error('ACCEPTOR_SPEC_MISMATCH', levelTarget)], warnings: [] }
+  }
+  if (level.acceptor !== undefined) return acceptorLevelDiagnostics(level, level.acceptor)
   const errors: Diagnostic[] = []
   const warnings: Diagnostic[] = []
   const tcs = level.testCases

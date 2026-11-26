@@ -32,7 +32,10 @@ export function canonicalWorld(world: World): World {
     ...world,
     rocks: [...world.rocks].sort(byRowThenColumn),
     bonsais: [...world.bonsais].sort(byRowThenColumn),
-    blossoms: [...world.blossoms].sort(byRowThenColumn),
+    // The standard kind is omitted, so worlds without white blossoms keep their hashes (PD-012).
+    blossoms: [...world.blossoms]
+      .sort(byRowThenColumn)
+      .map((b) => (b.kind === 'pink' ? { x: b.x, y: b.y } : b)),
   }
 }
 
@@ -41,12 +44,16 @@ export function canonicalWorld(world: World): World {
  * are dropped so that renaming does not invalidate results (ADR-020).
  */
 export function canonicalAutomaton(automaton: Automaton, options: { semantic?: boolean } = {}): Automaton {
+  // `kind: 'mealy'` is the default and omitted; `accepting: false` is kept, because in an acceptor it
+  // means "decided: no" (PD-012). Mealy automata without the new fields keep their hashes.
   return {
+    ...(automaton.kind === 'acceptor' ? { kind: 'acceptor' as const } : {}),
     startStateId: automaton.startStateId,
     states: [...automaton.states].sort(byId).map((s) => ({
       id: s.id,
       name: options.semantic === true ? '' : s.name,
       selectedSensors: SENSORS.filter((sensor) => s.selectedSensors.includes(sensor)),
+      ...(s.accepting === undefined ? {} : { accepting: s.accepting }),
     })),
     transitions: [...automaton.transitions].sort(byId),
   }

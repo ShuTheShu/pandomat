@@ -1,11 +1,13 @@
 // Interactive run with status model, history and immutable snapshots
 // (diagnostics-and-run-status.md §7, PD-005, PD-006, ADR-028). The clock that drives `running`
 // lives outside core/simulation; here every operation is a pure function Run -> Run.
-import { validateAutomaton } from '../core/automaton'
+import { DEFAULT_ACCEPTOR_CONTEXT, type AcceptorContext } from '../core/acceptor'
+import { isAcceptor, validateAutomaton } from '../core/automaton'
 import { error, type Diagnostic } from '../core/diagnostics'
 import { LIMITS, STOP_STATE_ID } from '../core/limits'
-import type { Automaton, World } from '../core/types'
+import type { Automaton, Verdict, World } from '../core/types'
 import { validateWorld } from '../core/world'
+import { endOfWordOutcome, missingRuleOutcome, type AcceptorEnd, type HaltReason } from './acceptor-run'
 import { appendStep, createHistory, recordAt, truncateHistory, worldAt, type History } from './history'
 import { executeStep, type StepRecord } from './step'
 
@@ -33,12 +35,17 @@ export interface Snapshot {
   readonly lastStep?: StepRecord
   /** Runtime diagnostic when `status` is `error`. */
   readonly diagnostic?: Diagnostic
+  /** Acceptors: verdict and reason when the run halted normally (PD-012). */
+  readonly verdict?: Verdict
+  readonly haltReason?: HaltReason
 }
 
 export interface RunConfig {
   readonly automaton: Automaton
   readonly initialWorld: World
   readonly maxSteps: number
+  /** Alphabet and help stage of an acceptor; ignored for Mealy automata. */
+  readonly acceptor?: AcceptorContext
 }
 
 export interface Run {
@@ -58,7 +65,16 @@ function initialSnapshot(config: RunConfig): Snapshot {
 
 /** Creates a run on immutable copies; automata or worlds with errors are not startable (PD-006). */
 export function createRun(config: RunConfig): CreateRunResult {
-  const errors = [...validateAutomaton(config.automaton).errors, ...validateWorld(config.initialWorld)]
+  const acceptor = config.acceptor ?? DEFAULT_ACCEPTOR_CONTEXT
+  // Beds of acceptors are generated and may be wider than stored worlds (PD-012).
+  const bed =
+    isAcceptor(config.automaton) &&
+    config.initialWorld.height === 3 &&
+    config.initialWorld.width <= LIMITS.wordLengthMax + 2
+  const worldErrors = validateWorld(config.initialWorld).filter(
+    (d) => !(bed && d.code === 'WORLD_SIZE_OUT_OF_RANGE'),
+  )
+  const errors = [...validateAutomaton(config.automaton, acceptor).errors, ...worldErrors]
   if (
     !Number.isInteger(config.maxSteps) ||
     config.maxSteps < LIMITS.maxStepsMin ||
@@ -121,9 +137,25 @@ export function markStale(run: Run): Run {
 export function stepForward(run: Run): Run {
   const { snapshot, config } = run
   if (run.stale || isTerminal(snapshot.status)) return run
+  const acceptor = isAcceptor(config.automaton) ? (config.acceptor ?? DEFAULT_ACCEPTOR_CONTEXT) : undefined
+  const ended = (base: Snapshot, end: AcceptorEnd): Snapshot =>
+    end.status === 'error'
+      ? { ...base, status: 'error', diagnostic: end.diagnostic }
+      : { ...base, status: 'haltedNormally', verdict: end.verdict, haltReason: end.haltReason }
+  // The empty word ends the run before any step; so does a word read to the end.
+  if (acceptor !== undefined) {
+    const end = endOfWordOutcome(config.automaton, acceptor, snapshot.stateId, snapshot.world, snapshot.step)
+    if (end !== undefined) {
+      return { ...run, history: truncateHistory(run.history, snapshot.step), snapshot: ended(snapshot, end) }
+    }
+  }
   const nextStep = snapshot.step + 1
   const outcome = executeStep(config.automaton, snapshot.stateId, snapshot.world, nextStep)
   if (!outcome.ok) {
+    if (acceptor !== undefined) {
+      const end = missingRuleOutcome(acceptor, outcome.diagnostic)
+      return { ...run, history: truncateHistory(run.history, snapshot.step), snapshot: ended(snapshot, end) }
+    }
     return { ...run, snapshot: { ...snapshot, status: 'error', diagnostic: outcome.diagnostic } }
   }
   const { record, world } = outcome
@@ -136,11 +168,13 @@ export function stepForward(run: Run): Run {
         : snapshot.status === 'running'
           ? 'running'
           : 'paused'
-  return {
-    ...run,
-    history,
-    snapshot: { step: nextStep, stateId: record.toStateId, world, status, lastStep: record },
+  const next: Snapshot = { step: nextStep, stateId: record.toStateId, world, status, lastStep: record }
+  // An acceptor answers as soon as the last symbol is read, without waiting for another step.
+  if (acceptor !== undefined) {
+    const end = endOfWordOutcome(config.automaton, acceptor, next.stateId, next.world, nextStep)
+    if (end !== undefined) return { ...run, history, snapshot: ended(next, end) }
   }
+  return { ...run, history, snapshot: next }
 }
 
 /** Read-only view of any recorded step (0..history length). */

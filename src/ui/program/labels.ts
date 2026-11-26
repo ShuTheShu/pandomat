@@ -10,6 +10,7 @@ export const SENSOR_LABELS = {
   rockRight: 'sensor.rockRight',
   bonsaiFront: 'sensor.bonsaiFront',
   onBlossom: 'sensor.onBlossom',
+  blossomKind: 'sensor.blossomKind',
 } as const satisfies Record<SensorId, MessageKey>
 
 export const ACTION_LABELS = {
@@ -24,12 +25,15 @@ export const CONDITION_LABELS = {
   true: 'condition.true',
   false: 'condition.false',
   any: 'condition.any',
-} as const satisfies Record<'true' | 'false' | 'any', MessageKey>
+  none: 'condition.none',
+  pink: 'condition.pink',
+  white: 'condition.white',
+} as const satisfies Record<Exclude<ConditionValue, boolean> | 'true' | 'false', MessageKey>
 
 export const sensorLabel = (s: SensorId): string => t(SENSOR_LABELS[s])
 export const actionLabel = (a: ActionId): string => t(ACTION_LABELS[a])
 export const conditionLabel = (v: ConditionValue): string =>
-  t(CONDITION_LABELS[String(v) as 'true' | 'false' | 'any'])
+  t(CONDITION_LABELS[String(v) as keyof typeof CONDITION_LABELS])
 
 export function stateName(a: Automaton, id: string): string {
   if (id === STOP_STATE_ID) return t('program.stop')

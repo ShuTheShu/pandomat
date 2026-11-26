@@ -63,15 +63,21 @@
             "minLength": 1,
             "maxLength": 30
           }
+        },
+        "languageNotation": {
+          "description": "Acceptor levels: display-only notation of the language; never evaluated (PD-012).",
+          "type": "string",
+          "maxLength": 120
         }
       },
       "additionalProperties": false
     },
     "mode": {
-      "description": "How the level is solved: by a program (default) or by steering the panda directly (ADR-035).",
+      "description": "How the level is solved: by a program (default), by steering the panda directly (ADR-035) or by an acceptor that recognises a language (PD-012).",
       "enum": [
         "program",
-        "direct"
+        "direct",
+        "acceptor"
       ]
     },
     "sourceLevel": {
@@ -80,7 +86,6 @@
     },
     "testCases": {
       "type": "array",
-      "minItems": 1,
       "maxItems": 10,
       "items": {
         "type": "object",
@@ -176,7 +181,6 @@
                         "type": {
                           "enum": [
                             "pandaAt",
-                            "blossomAt",
                             "bonsaiAt"
                           ]
                         },
@@ -185,6 +189,29 @@
                         },
                         "y": {
                           "$ref": "common-v1.schema.json#/$defs/coordinate"
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "type",
+                        "x",
+                        "y"
+                      ],
+                      "properties": {
+                        "type": {
+                          "const": "blossomAt"
+                        },
+                        "x": {
+                          "$ref": "common-v1.schema.json#/$defs/coordinate"
+                        },
+                        "y": {
+                          "$ref": "common-v1.schema.json#/$defs/coordinate"
+                        },
+                        "kind": {
+                          "$ref": "common-v1.schema.json#/$defs/blossomKind"
                         }
                       },
                       "additionalProperties": false
@@ -218,7 +245,8 @@
           }
         },
         "additionalProperties": false
-      }
+      },
+      "description": "At least one test world; empty for acceptor levels, whose beds are generated from acceptor.words."
     },
     "hints": {
       "type": "array",
@@ -228,7 +256,84 @@
         "minLength": 1,
         "maxLength": 500
       }
+    },
+    "acceptor": {
+      "description": "Acceptor levels (PD-012): alphabet, help stage and example words; the first word is the main word.",
+      "type": "object",
+      "required": [
+        "alphabet",
+        "stage",
+        "words"
+      ],
+      "properties": {
+        "alphabet": {
+          "$ref": "common-v1.schema.json#/$defs/alphabet"
+        },
+        "stage": {
+          "$ref": "common-v1.schema.json#/$defs/acceptorStage"
+        },
+        "words": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 63,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "word",
+              "expected"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "common-v1.schema.json#/$defs/id"
+              },
+              "word": {
+                "$ref": "common-v1.schema.json#/$defs/word"
+              },
+              "expected": {
+                "enum": [
+                  "accept",
+                  "reject"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
     }
   },
-  "additionalProperties": false
+  "additionalProperties": false,
+  "if": {
+    "required": [
+      "mode"
+    ],
+    "properties": {
+      "mode": {
+        "const": "acceptor"
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "acceptor"
+    ],
+    "properties": {
+      "acceptor": true,
+      "testCases": {
+        "type": "array",
+        "maxItems": 0
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "acceptor": false,
+      "testCases": {
+        "type": "array",
+        "minItems": 1
+      }
+    }
+  }
 }

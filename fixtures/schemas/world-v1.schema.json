@@ -64,7 +64,7 @@
       "type": "array",
       "maxItems": 400,
       "items": {
-        "$ref": "common-v1.schema.json#/$defs/cell"
+        "$ref": "common-v1.schema.json#/$defs/blossom"
       }
     },
     "decoration": {

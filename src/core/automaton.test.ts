@@ -21,7 +21,8 @@ describe('sensor assignments (ADR-004)', () => {
   it('has 2^k assignments for k selected sensors', () => {
     expect(sensorAssignments([])).toEqual([{}])
     expect(sensorAssignments(['rockFront'])).toHaveLength(2)
-    expect(sensorAssignments(SENSORS)).toHaveLength(32)
+    expect(sensorAssignments(SENSORS)).toHaveLength(96)
+    expect(sensorAssignments(['blossomKind'], { blossomKind: ['none', 'pink'] })).toHaveLength(2)
   })
 
   it('overlap: equal values or any on every selected sensor', () => {

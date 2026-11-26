@@ -192,6 +192,66 @@
     "CANNOT_REMOVE_LAST_STATE": {
       "title": "Letzter Zustand",
       "detail": "Ein Programm braucht mindestens einen Zustand. Lege zuerst einen weiteren Zustand an."
+    },
+    "ACCEPTOR_SENSOR_NOT_ALLOWED": {
+      "title": "Ein Akzeptor liest nur das Zeichen",
+      "detail": "Jeder Zustand eines Akzeptors liest genau einen Sensor: das Zeichen unter dem Panda."
+    },
+    "ACCEPTOR_ACTION_NOT_ALLOWED": {
+      "title": "Lesen heißt vorwärts",
+      "detail": "Jede Regel eines Akzeptors hat genau die Aktion „Vorwärts“. Andere Aktionen gibt es hier nicht."
+    },
+    "ACCEPTOR_STOP_NOT_ALLOWED": {
+      "title": "Kein Stopp im Akzeptor",
+      "detail": "Ein Akzeptor hält nicht mit „Stopp“ an. Er liest das Wort bis zum Ende."
+    },
+    "ACCEPTING_ON_MEALY": {
+      "title": "Ja-Zustand nur im Akzeptor",
+      "detail": "Nur Akzeptoren haben Ja-Zustände. Dieser Zustand gehört zu einem gewöhnlichen Programm."
+    },
+    "SYMBOL_NOT_IN_ALPHABET": {
+      "title": "Dieses Zeichen kommt nicht vor",
+      "detail": "Das Zeichen „{symbol}“ gibt es in diesem Level nicht. Diese Regel wird deshalb nie benutzt."
+    },
+    "ACCEPTOR_INCOMPLETE": {
+      "title": "Eine Regel fehlt",
+      "detail": "In {stateId} fehlt eine Regel für das Zeichen „{symbol}“. Was soll dann passieren?"
+    },
+    "END_OF_WORD_UNDECIDED": {
+      "title": "Wortende noch offen",
+      "detail": "In {stateId} ist noch offen, ob am Wortende Ja oder Nein gilt."
+    },
+    "NO_ACCEPTING_STATE": {
+      "title": "Kein Ja-Zustand",
+      "detail": "Kein erreichbarer Zustand sagt Ja. Dein Automat sagt deshalb immer Nein."
+    },
+    "AUTOMATON_KIND_MISMATCH": {
+      "title": "Programm passt nicht zum Level",
+      "detail": "Akzeptor und gewöhnliches Programm sind verschiedene Arten. Dieses Level braucht die andere Art."
+    },
+    "ACCEPTOR_SPEC_MISMATCH": {
+      "title": "Angaben zur Sprache passen nicht",
+      "detail": "Ein Akzeptor-Level braucht Alphabet, Hilfestufe und Beispielwörter. Andere Level haben das nicht."
+    },
+    "DUPLICATE_WORD": {
+      "title": "Wort doppelt",
+      "detail": "Dieses Beispielwort steht schon in der Liste."
+    },
+    "WORD_SYMBOL_NOT_IN_ALPHABET": {
+      "title": "Zeichen nicht im Alphabet",
+      "detail": "Das Beispielwort enthält ein Zeichen, das nicht zum Alphabet des Levels gehört."
+    },
+    "NO_POSITIVE_EXAMPLE": {
+      "title": "Kein Ja-Beispiel",
+      "detail": "Kein Beispielwort gehört zur Sprache. Ergänze ein Wort mit dem erwarteten Urteil Ja."
+    },
+    "NO_NEGATIVE_EXAMPLE": {
+      "title": "Kein Nein-Beispiel",
+      "detail": "Jedes Beispielwort gehört zur Sprache. Ergänze ein Wort mit dem erwarteten Urteil Nein."
+    },
+    "UNDECIDED_AT_END_OF_WORD": {
+      "title": "Wort zu Ende, Antwort offen",
+      "detail": "Schritt {step}: Das Wort ist zu Ende. In {stateId} ist noch offen, ob dann Ja oder Nein gilt."
     }
   },
   "home": {
@@ -377,7 +437,8 @@
     "rockLeft": "Felsen links",
     "rockRight": "Felsen rechts",
     "bonsaiFront": "Bonsai vorne",
-    "onBlossom": "Auf Blüte"
+    "onBlossom": "Auf Blüte",
+    "blossomKind": "Blüte?"
   },
   "action": {
     "move": "Vorwärts",
@@ -389,7 +450,10 @@
   "condition": {
     "true": "ja",
     "false": "nein",
-    "any": "egal"
+    "any": "egal",
+    "none": "keine",
+    "pink": "rosa",
+    "white": "weiß"
   },
   "simulation": {
     "heading": "Simulation und Debugger",

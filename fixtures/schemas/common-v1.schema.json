@@ -54,7 +54,8 @@
         "rockLeft",
         "rockRight",
         "bonsaiFront",
-        "onBlossom"
+        "onBlossom",
+        "blossomKind"
       ]
     },
     "action": {
@@ -92,6 +93,68 @@
       "type": "string",
       "format": "date-time",
       "maxLength": 40
+    },
+    "blossomKind": {
+      "description": "Kind of blossom (PD-012); missing in a blossom = pink.",
+      "enum": [
+        "pink",
+        "white"
+      ]
+    },
+    "blossom": {
+      "type": "object",
+      "required": [
+        "x",
+        "y"
+      ],
+      "properties": {
+        "x": {
+          "$ref": "#/$defs/coordinate"
+        },
+        "y": {
+          "$ref": "#/$defs/coordinate"
+        },
+        "kind": {
+          "$ref": "#/$defs/blossomKind"
+        }
+      },
+      "additionalProperties": false
+    },
+    "wordSymbol": {
+      "description": "Symbol of a word: empty cell or blossom kind (PD-012).",
+      "enum": [
+        "none",
+        "pink",
+        "white"
+      ]
+    },
+    "acceptorStage": {
+      "description": "Help stage of the acceptor mode (PD-012): explicit, readsForward, acceptingStates, classic.",
+      "enum": [
+        "explicit",
+        "readsForward",
+        "acceptingStates",
+        "classic"
+      ]
+    },
+    "alphabet": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "contains": {
+        "const": "none"
+      },
+      "items": {
+        "$ref": "#/$defs/wordSymbol"
+      }
+    },
+    "word": {
+      "type": "array",
+      "maxItems": 40,
+      "items": {
+        "$ref": "#/$defs/wordSymbol"
+      }
     }
   }
 }

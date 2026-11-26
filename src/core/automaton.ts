@@ -1,8 +1,20 @@
 // Mealy automaton: transition matching and two-phase validation
 // (game-semantics §5, PD-006, diagnostics-and-run-status.md §3).
+import { acceptorRules, DEFAULT_ACCEPTOR_CONTEXT, type AcceptorContext } from './acceptor'
 import { error, warning, type Diagnostic, type ValidationReport } from './diagnostics'
 import { LIMITS, STOP_STATE_ID } from './limits'
-import type { Automaton, AutomatonState, ConditionValue, SensorId, SensorValues, Transition } from './types'
+import { sensorDomain } from './sensors'
+import type {
+  Automaton,
+  AutomatonState,
+  ConditionValue,
+  SensorId,
+  SensorValue,
+  SensorValues,
+  Transition,
+} from './types'
+
+export const isAcceptor = (a: Pick<Automaton, 'kind'>): boolean => a.kind === 'acceptor'
 
 function condition(t: Transition, sensor: SensorId): ConditionValue {
   return t.conditions[sensor] ?? 'any'
@@ -37,14 +49,19 @@ export function findState(automaton: Automaton, stateId: string): AutomatonState
   return automaton.states.find((s) => s.id === stateId)
 }
 
-/** All 2^k assignments of the given sensors, in a fixed order. */
-export function sensorAssignments(sensors: readonly SensorId[]): SensorValues[] {
+/**
+ * All assignments of the given sensors (2^k for yes/no sensors, times 3 with "Blüte?"), in a fixed
+ * order. `domains` may narrow a sensor, e.g. `blossomKind` to the alphabet of an acceptor level.
+ */
+export function sensorAssignments(
+  sensors: readonly SensorId[],
+  domains: Partial<Record<SensorId, readonly SensorValue[]>> = {},
+): SensorValues[] {
   return sensors.reduce<SensorValues[]>(
     (acc, sensor) =>
-      acc.flatMap((values) => [
-        { ...values, [sensor]: true },
-        { ...values, [sensor]: false },
-      ]),
+      acc.flatMap((values) =>
+        (domains[sensor] ?? sensorDomain(sensor)).map((v) => ({ ...values, [sensor]: v })),
+      ),
     [{}],
   )
 }
@@ -133,6 +150,31 @@ export function automatonStructureErrors(a: Automaton): Diagnostic[] {
       if (!(sensor in t.conditions)) errors.push(error('CONDITION_MISSING_SENSOR', target, { sensor }))
     }
   }
+  errors.push(...kindStructureErrors(a))
+  return errors
+}
+
+/** Restrictions of an acceptor (PD-012) and the Mealy counterpart (`accepting` is acceptor-only). */
+function kindStructureErrors(a: Automaton): Diagnostic[] {
+  const errors: Diagnostic[] = []
+  if (!isAcceptor(a)) {
+    for (const s of a.states) {
+      if (s.accepting !== undefined) errors.push(error('ACCEPTING_ON_MEALY', { kind: 'state', id: s.id }))
+    }
+    return errors
+  }
+  for (const s of a.states) {
+    if (s.selectedSensors.length !== 1 || s.selectedSensors[0] !== 'blossomKind') {
+      errors.push(error('ACCEPTOR_SENSOR_NOT_ALLOWED', { kind: 'state', id: s.id }))
+    }
+  }
+  for (const t of a.transitions) {
+    const target = { kind: 'transition', id: t.id } as const
+    if (t.to === STOP_STATE_ID) errors.push(error('ACCEPTOR_STOP_NOT_ALLOWED', target))
+    if (t.actions.length !== 1 || t.actions[0] !== 'move') {
+      errors.push(error('ACCEPTOR_ACTION_NOT_ALLOWED', target))
+    }
+  }
   return errors
 }
 
@@ -156,9 +198,11 @@ function reachableStates(a: Automaton): Set<string> {
   return reachable
 }
 
-function semanticDiagnostics(a: Automaton): ValidationReport {
+function semanticDiagnostics(a: Automaton, context: AcceptorContext): ValidationReport {
   const errors: Diagnostic[] = []
   const warnings: Diagnostic[] = []
+  const acceptor = isAcceptor(a)
+  const rules = acceptorRules(context.stage)
   for (const state of a.states) {
     const outgoing = outgoingTransitions(a, state.id)
     for (const [i, first] of outgoing.entries()) {
@@ -175,12 +219,31 @@ function semanticDiagnostics(a: Automaton): ValidationReport {
         }
       }
     }
-    const missing = sensorAssignments(state.selectedSensors).filter(
-      (values) => !outgoing.some((t) => transitionMatches(t, state.selectedSensors, values)),
-    ).length
-    if (missing > 0) {
+    const uncovered = sensorAssignments(
+      state.selectedSensors,
+      acceptor ? { blossomKind: context.alphabet } : {},
+    ).filter((values) => !outgoing.some((t) => transitionMatches(t, state.selectedSensors, values)))
+    if (acceptor) {
+      const target = { kind: 'state', id: state.id } as const
+      if (rules.missingRule === 'error') {
+        for (const values of uncovered) {
+          warnings.push(warning('ACCEPTOR_INCOMPLETE', target, { symbol: String(values.blossomKind) }))
+        }
+      }
+      if (rules.endOfWord === 'decide' && state.accepting === undefined) {
+        warnings.push(warning('END_OF_WORD_UNDECIDED', target, { stateId: state.id }))
+      }
+      for (const t of outgoing) {
+        const symbol = t.conditions.blossomKind
+        if (symbol !== undefined && symbol !== 'any' && !context.alphabet.some((s) => s === symbol)) {
+          warnings.push(
+            warning('SYMBOL_NOT_IN_ALPHABET', { kind: 'transition', id: t.id }, { symbol: String(symbol) }),
+          )
+        }
+      }
+    } else if (uncovered.length > 0) {
       warnings.push(
-        warning('INCOMPLETE_COVERAGE', { kind: 'state', id: state.id }, { missingCount: missing }),
+        warning('INCOMPLETE_COVERAGE', { kind: 'state', id: state.id }, { missingCount: uncovered.length }),
       )
     }
   }
@@ -200,7 +263,12 @@ function semanticDiagnostics(a: Automaton): ValidationReport {
   for (const state of a.states) {
     if (!reachable.has(state.id)) warnings.push(warning('UNREACHABLE_STATE', { kind: 'state', id: state.id }))
   }
-  if (!reachable.has(STOP_STATE_ID)) warnings.push(warning('STOP_UNREACHABLE', { kind: 'automaton' }))
+  if (acceptor) {
+    const yes = a.states.some((s) => reachable.has(s.id) && s.accepting === true)
+    if (!yes) warnings.push(warning('NO_ACCEPTING_STATE', { kind: 'automaton' }))
+  } else if (!reachable.has(STOP_STATE_ID)) {
+    warnings.push(warning('STOP_UNREACHABLE', { kind: 'automaton' }))
+  }
   const names = new Map<string, string>()
   for (const state of a.states) {
     const key = state.name.trim().toLocaleLowerCase('de-DE')
@@ -216,10 +284,14 @@ function semanticDiagnostics(a: Automaton): ValidationReport {
 
 /**
  * Validates an automaton in two phases. Phase 2 (overlap, coverage, reachability, names) only runs
- * when phase 1 (structure, references, conditions, limits) found no errors.
+ * when phase 1 (structure, references, conditions, limits) found no errors. Acceptors are checked
+ * against the alphabet and help stage of their level or project (PD-012).
  */
-export function validateAutomaton(automaton: Automaton): ValidationReport {
+export function validateAutomaton(
+  automaton: Automaton,
+  context: AcceptorContext = DEFAULT_ACCEPTOR_CONTEXT,
+): ValidationReport {
   const structural = automatonStructureErrors(automaton)
   if (structural.length > 0) return { errors: structural, warnings: [] }
-  return semanticDiagnostics(automaton)
+  return semanticDiagnostics(automaton, context)
 }
