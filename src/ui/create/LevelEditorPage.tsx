@@ -37,6 +37,7 @@ import { formatRoute } from '../../state/navigation'
 import { Icon } from '../icons'
 import { WorldEditorPane } from '../world-editor/WorldEditorPane'
 import { VersionList } from '../files/VersionList'
+import { AllowedSensorsField } from './AllowedSensorsField'
 import { CriteriaEditor } from './CriteriaEditor'
 import { DraftField } from './DraftField'
 import { WordsEditor } from './WordsEditor'
@@ -251,6 +252,7 @@ export function LevelEditorPage({ levelId }: { readonly levelId: string }) {
             <span>{t('levelEditor.oneActionPerRule')}</span>
           </label>
         )}
+        {levelMode(level) === 'program' && <AllowedSensorsField level={level} edit={edit} />}
         <label className="field">
           <span>{t('levelEditor.difficulty')}</span>
           <select

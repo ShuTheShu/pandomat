@@ -5,7 +5,7 @@
 ## Areas
 
 1. **World:** grid and basic objects/decoration, position/facing direction, undo/redo.
-2. **Task:** title, description, difficulty, hints, maxSteps, predefined goal conditions, solution type (program, direct control or acceptor) and, for program levels, „Nur eine Aktion pro Regel“ (only one action per rule, `maxActionsPerRule: 1`, ADR-091).
+2. **Task:** title, description, difficulty, hints, maxSteps, predefined goal conditions, solution type (program, direct control or acceptor) and, for program levels, „Nur eine Aktion pro Regel“ (only one action per rule, `maxActionsPerRule: 1`, ADR-091) and „Sensoren in diesem Level“ (sensors in this level, `allowedSensors`, ADR-105).
 3. **Test worlds:** the same rules as the main world; create/duplicate a world; each one visible, selectable and fully debuggable.
 4. **Playtest:** one shared automaton runs against every world; a warning for custom levels without a reference solution.
 

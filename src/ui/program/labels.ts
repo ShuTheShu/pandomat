@@ -2,7 +2,14 @@
 import { decodeCase } from '../../core/automaton'
 import type { Diagnostic } from '../../core/diagnostics'
 import { STOP_STATE_ID } from '../../core/limits'
-import type { ActionId, Automaton, ConditionValue, SensorId, Transition } from '../../core/types'
+import {
+  SENSORS,
+  type ActionId,
+  type Automaton,
+  type ConditionValue,
+  type SensorId,
+  type Transition,
+} from '../../core/types'
 import { formatDiagnostic, t, tPlural, type DiagnosticText, type MessageKey } from '../../i18n'
 
 export const SENSOR_LABELS = {
@@ -32,6 +39,7 @@ export const CONDITION_LABELS = {
 } as const satisfies Record<Exclude<ConditionValue, boolean> | 'true' | 'false', MessageKey>
 
 export const sensorLabel = (s: SensorId): string => t(SENSOR_LABELS[s])
+const isSensorId = (s: string): s is SensorId => SENSORS.some((x) => x === s)
 export const actionLabel = (a: ActionId): string => t(ACTION_LABELS[a])
 export const conditionLabel = (v: ConditionValue): string =>
   t(CONDITION_LABELS[String(v) as keyof typeof CONDITION_LABELS])
@@ -137,6 +145,7 @@ export function describeDiagnostic(a: Automaton, d: Diagnostic): DiagnosticText 
   if (typeof p.stateId === 'string') extra.stateId = `„${stateName(a, p.stateId)}“`
   if (typeof p.first === 'string') extra.first = ruleLabel(a, p.first)
   if (typeof p.second === 'string') extra.second = ruleLabel(a, p.second)
+  if (typeof p.sensor === 'string' && isSensorId(p.sensor)) extra.sensor = `„${sensorLabel(p.sensor)}“`
   if (typeof p.transitionIds === 'string') {
     extra.transitionIds = p.transitionIds
       .split(',')

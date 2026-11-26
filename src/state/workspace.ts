@@ -65,7 +65,14 @@ export interface WorkspaceDeps {
 
 /** Everything about a level that shapes its session: kind of task, given programs, locks, limits. */
 function taskShape(level: Level): string {
-  return JSON.stringify([level.task, level.start, level.locks, level.maxStates, level.offerSplit])
+  return JSON.stringify([
+    level.task,
+    level.start,
+    level.locks,
+    level.maxStates,
+    level.offerSplit,
+    level.allowedSensors,
+  ])
 }
 
 export function createWorkspace(deps: WorkspaceDeps): Workspace {

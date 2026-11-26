@@ -18,6 +18,7 @@ import {
   type Automaton,
   type Level,
   type Question,
+  type SensorId,
   type TestCase,
   type Word,
 } from '../core/types'
@@ -346,7 +347,7 @@ export function createLevelSession(
     initialDoc === undefined
       ? initialProgramEditorState(acceptor)
       : programEditorStateFrom(initialDoc, acceptor)
-  const sensors = sensorsAvailableAt(levelId)
+  const sensors = offeredSensors(sensorsAvailableAt(levelId), level().allowedSensors)
   const locks = level().locks
   const editorExtras = {
     rules: programRulesOf(level()),
@@ -604,4 +605,16 @@ export function createLevelSession(
       simulation.getState().discardRun()
   })
   return { levelId, program, simulation, session, ...(secondProgram === undefined ? {} : { secondProgram }) }
+}
+
+/**
+ * Sensors the editor offers in a level: those of the learning path so far (ADR-045), and of those
+ * only the ones the level allows (`allowedSensors`, PD-037, ADR-105). Undefined: every sensor.
+ */
+export function offeredSensors(
+  path: readonly SensorId[] | undefined,
+  allowed: readonly SensorId[] | undefined,
+): readonly SensorId[] | undefined {
+  if (allowed === undefined) return path
+  return path === undefined ? allowed : path.filter((s) => allowed.includes(s))
 }

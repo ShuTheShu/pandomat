@@ -7,6 +7,7 @@ import { error, type Diagnostic, type DiagnosticCode } from './diagnostics'
 import { LIMITS } from './limits'
 import {
   levelMode,
+  SENSORS,
   type AcceptorSpec,
   type AcceptorStage,
   type Automaton,
@@ -16,6 +17,7 @@ import {
   type LevelTask,
   type Question,
   type LevelMetadata,
+  type SensorId,
   type LevelMode,
   type SuccessCriterion,
   type TestCase,
@@ -112,8 +114,9 @@ export function setMode(level: Level, mode: LevelMode): Level {
   if (mode === 'program') delete next.mode
   else {
     next.mode = mode
-    // Only programs have rules; direct control and acceptors do not (PD-011).
+    // Only programs have rules; direct control and acceptors do not (PD-011, ADR-105).
     delete next.maxActionsPerRule
+    delete next.allowedSensors
     delete next.offerSplit
   }
   // Direct control has no program: no start program, locks, state limit or task (PD-034).
@@ -300,6 +303,18 @@ export function setMaxActionsPerRule(level: Level, max: number | undefined): Lev
   return ok(next)
 }
 
+/**
+ * „Sensoren in diesem Level“ (PD-037, ADR-105): the sensors a program level offers, in the order
+ * of `SENSORS`. All of them (or `undefined`) removes the field.
+ */
+export function setAllowedSensors(level: Level, sensors: readonly SensorId[] | undefined): LevelEdit {
+  const next: Mutable<Level> = { ...level }
+  const chosen = sensors === undefined ? SENSORS : SENSORS.filter((s) => sensors.includes(s))
+  if (chosen.length === SENSORS.length) delete next.allowedSensors
+  else next.allowedSensors = chosen
+  return ok(next)
+}
+
 export function setHints(level: Level, hints: readonly string[]): LevelEdit {
   const target = { kind: 'level', id: level.id } as const
   if (hints.length > LIMITS.hintsMax) return limit('hintsMax', LIMITS.hintsMax, target)
@@ -440,6 +455,8 @@ export function levelSemantics(level: Level): string {
       ...(level.acceptor === undefined ? [] : [level.acceptor]),
       // Allowing fewer actions per rule changes which programs pass (PD-011).
       ...(level.maxActionsPerRule === undefined ? [] : [{ maxActionsPerRule: level.maxActionsPerRule }]),
+      // Withholding a sensor changes which programs run (ADR-105).
+      ...(level.allowedSensors === undefined ? [] : [{ allowedSensors: level.allowedSensors }]),
       // Task type, start program, locks, questions and the state limit decide success too (ADR-100).
       ...(level.task === undefined ? [] : [{ task: level.task }]),
       ...(level.start === undefined ? [] : [{ start: level.start }]),

@@ -113,10 +113,13 @@ export function testCasesOf(level: Level): readonly TestCase[] {
 }
 
 /** The rules a level sets for its programs (PD-011). */
-export function programRulesOf(level: Pick<Level, 'maxActionsPerRule'>): ProgramRules {
-  return level.maxActionsPerRule === undefined
-    ? NO_PROGRAM_RULES
-    : { maxActionsPerRule: level.maxActionsPerRule }
+export function programRulesOf(level: Pick<Level, 'maxActionsPerRule' | 'allowedSensors'>): ProgramRules {
+  if (level.maxActionsPerRule === undefined && level.allowedSensors === undefined) return NO_PROGRAM_RULES
+  return {
+    ...(level.maxActionsPerRule === undefined ? {} : { maxActionsPerRule: level.maxActionsPerRule }),
+    // The sensors a level offers (PD-037, ADR-105).
+    ...(level.allowedSensors === undefined ? {} : { sensors: level.allowedSensors }),
+  }
 }
 
 /** Alphabet and help stage of an acceptor level; undefined for other levels. */
@@ -239,6 +242,10 @@ function taskDiagnostics(level: Level): Diagnostic[] {
   )
     errors.push(mismatch('buildOnly'))
   if (level.locks !== undefined && level.start === undefined) errors.push(mismatch('locks'))
+  // Only program levels choose sensors per state; acceptors always read „Blüte?“ (ADR-105).
+  const sensors = level.allowedSensors
+  if (sensors !== undefined && (levelMode(level) !== 'program' || new Set(sensors).size !== sensors.length))
+    errors.push(mismatch('allowedSensors'))
   if (
     level.maxStates !== undefined &&
     !(Number.isInteger(level.maxStates) && level.maxStates >= 1 && level.maxStates <= LIMITS.statesMax)

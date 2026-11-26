@@ -145,7 +145,9 @@ flowchart LR
   ([ADR-010](../decisions/ADR-010-mobile-table-first.md)).
 - Learning-path levels offer only the sensors introduced so far (`availableSensors`, from
   `sensorsAvailableAt` in [`learn-path.ts`](../../src/state/learn-path.ts)) and hide „Blüte?“ where
-  no white blossoms occur.
+  no white blossoms occur. A level's `allowedSensors` takes further sensors away (`offeredSensors`
+  in [`level-session.ts`](../../src/state/level-session.ts),
+  [ADR-105](../decisions/ADR-105-sensors-a-level-withholds.md)).
 - **Read-only and locked programs** (PD-034, [ADR-096](../decisions/ADR-096-start-programs-and-edit-locks.md),
   [ADR-101](../decisions/ADR-101-state-limit-and-split-tool-as-level-options.md)). All program views
   ask one derived object, `useEditAccess` in [`edit-access.ts`](../../src/ui/program/edit-access.ts),

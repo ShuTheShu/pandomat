@@ -20,18 +20,20 @@ import { ACTIONS, type AcceptorStage, type ActionId, type SensorId } from '../co
 
 /**
  * Sensors offered in a level of the path (tester feedback, ADR-045): one after the other, each from
- * the level that introduces it ("Neu in diesem Level", a glossary term with `sensor`). Undefined for
- * levels outside the path (own levels, copies): there every sensor is offered.
+ * the level that introduces it ("Neu in diesem Level", a glossary term with `sensor`), without those
+ * the level withholds (`allowedSensors`, PD-037, ADR-105). Undefined for levels outside the path
+ * (own levels, copies): there the level alone decides.
  */
 export function sensorsAvailableAt(levelId: string): readonly SensorId[] | undefined {
   const order = entries()
   const index = order.findIndex((e) => e.levelId === levelId)
   if (index < 0) return undefined
+  const allowed = BUILTIN_LEVELS.find((l) => l.id === levelId)?.allowedSensors
   return order
     .slice(0, index + 1)
     .flatMap((e) => e.concepts ?? [])
     .map((id) => glossaryTerm(id)?.sensor)
-    .filter((s): s is SensorId => s !== undefined)
+    .filter((s): s is SensorId => s !== undefined && (allowed === undefined || allowed.includes(s)))
 }
 
 /**

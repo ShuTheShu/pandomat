@@ -243,6 +243,11 @@ export interface Level {
    * sequences become chains of states. Missing: up to `LIMITS.actionsPerTransitionMax`.
    */
   readonly maxActionsPerRule?: number
+  /**
+   * Program levels only: the sensors this level offers (PD-037, ADR-105). A program that selects
+   * another one does not start (`SENSOR_NOT_AVAILABLE`). Missing: every sensor.
+   */
+  readonly allowedSensors?: readonly SensorId[]
   /** At most this many states (a requirement, never a bonus, PD-034): blocks completion, not runs. */
   readonly maxStates?: number
   /** `false`: „In Einzelschritte aufteilen“ is not offered (the learner converts by hand, PD-034). */

@@ -302,3 +302,22 @@ describe('„Gleich oder verschieden?“', () => {
     expect(statusOf(progress.getState(), 'distinguish', 1)).toBe('completed')
   })
 })
+
+describe('sensors a level withholds (PD-037, ADR-105)', () => {
+  const level = base('withheld', { allowedSensors: ['bonsaiFront'] })
+
+  it('the editor offers only the allowed sensors', () => {
+    const { workspace } = setup([level])
+    expect(workspace.levelSession('withheld').program.getState().availableSensors).toEqual(['bonsaiFront'])
+  })
+
+  it('a program with a withheld sensor does not start and does not complete the level', () => {
+    const { workspace, projects, progress } = setup([level])
+    saveProgram(projects, 'withheld', walker)
+    const { session, program } = workspace.levelSession('withheld')
+    expect(currentAutomaton(program.getState())).toEqual(walker)
+    session.getState().testAll()
+    expect(session.getState().testErrors.map((d) => d.code)).toEqual(['SENSOR_NOT_AVAILABLE'])
+    expect(statusOf(progress.getState(), 'withheld', 1)).not.toBe('completed')
+  })
+})

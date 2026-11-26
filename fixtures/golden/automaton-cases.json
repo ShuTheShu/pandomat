@@ -1596,6 +1596,77 @@
       }
     },
     {
+      "id": "VAL-SENSOR-NOT-AVAILABLE",
+      "category": "validation",
+      "description": "Bietet ein Level den Sensor „Auf Blüte“ nicht an (allowedSensors ohne onBlossom), ist ein Zustand mit diesem Sensor der Fehler SENSOR_NOT_AVAILABLE (ADR-105); ein erlaubter Sensor bleibt gültig",
+      "automaton": {
+        "startStateId": "S0",
+        "states": [
+          {
+            "id": "S0",
+            "name": "S0",
+            "selectedSensors": [
+              "bonsaiFront"
+            ]
+          },
+          {
+            "id": "S1",
+            "name": "S1",
+            "selectedSensors": [
+              "onBlossom"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "S0",
+            "to": "S0",
+            "conditions": {
+              "bonsaiFront": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t2",
+            "from": "S0",
+            "to": "S1",
+            "conditions": {
+              "bonsaiFront": true
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t3",
+            "from": "S1",
+            "to": "STOP",
+            "conditions": {
+              "onBlossom": "any"
+            },
+            "actions": [
+              "pickBlossom"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "errors": [
+          "SENSOR_NOT_AVAILABLE"
+        ],
+        "warnings": []
+      },
+      "rules": {
+        "sensors": [
+          "rockFront",
+          "bonsaiFront"
+        ]
+      }
+    },
+    {
       "id": "VAL-EXCLUSIVE-BLOSSOM-SENSORS",
       "category": "validation",
       "description": "„Auf Blüte“ und „Blüte?“ in einem Zustand sind ein Strukturfehler (Entscheidung vom 26.11.2026)",

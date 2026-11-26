@@ -183,9 +183,11 @@ def matches(t, sensors, values):
     return all(t['conditions'].get(k, 'any') in ('any', values[k]) for k in sensors)
 
 
-def validate_automaton(a, alphabet=('none', 'pink'), stage='explicit', max_actions=None, structure_only=False):
+def validate_automaton(a, alphabet=('none', 'pink'), stage='explicit', max_actions=None, structure_only=False,
+                       allowed_sensors=None):
     """Two-phase validation per diagnostics-and-run-status.md §3. Returns (errors, warnings) as sorted code sets.
-    With structure_only, only phase 1 runs (structure, references, conditions, limits)."""
+    With structure_only, only phase 1 runs (structure, references, conditions, limits). allowed_sensors: the
+    sensors a level offers (allowedSensors, ADR-105); None means every sensor."""
     errors, warnings_ = set(), set()
     acceptor = a.get('kind') == 'acceptor'
     if acceptor:
@@ -246,6 +248,9 @@ def validate_automaton(a, alphabet=('none', 'pink'), stage='explicit', max_actio
         # PD-011: a level may allow fewer actions per rule (maxActionsPerRule), usually one
         if max_actions is not None and any(len(t['actions']) > max_actions for t in outgoing):
             errors.add('MULTIPLE_ACTIONS')
+        # ADR-105: a level may withhold sensors (allowedSensors)
+        if allowed_sensors is not None and set(sel) - set(allowed_sensors):
+            errors.add('SENSOR_NOT_AVAILABLE')
         domains = [alphabet if acceptor and k == 'blossomKind' else DOMAINS[k] for k in sel]
         for combo in itertools.product(*domains):
             if not any(matches(t, sel, dict(zip(sel, combo))) for t in outgoing):
@@ -459,7 +464,7 @@ def given_program_errors(lvl, program, must_run):
         return ['START_KIND_MISMATCH']
     alphabet, stage = context_of(lvl)
     errors, _ = validate_automaton(program, alphabet, stage, lvl.get('maxActionsPerRule'),
-                                   structure_only=not must_run)
+                                   structure_only=not must_run, allowed_sensors=lvl.get('allowedSensors'))
     return ['TASK_SPEC_MISMATCH'] if errors else []
 
 
@@ -509,6 +514,10 @@ def task_errors(lvl):
     if not build and any(k in lvl for k in ('start', 'maxStates', 'offerSplit')):
         errors.append('TASK_SPEC_MISMATCH')
     if 'locks' in lvl and 'start' not in lvl:
+        errors.append('TASK_SPEC_MISMATCH')
+    # ADR-105: only program levels withhold sensors; acceptors always read „Blüte?“
+    sensors = lvl.get('allowedSensors')
+    if sensors is not None and (level_mode(lvl) != 'program' or len(set(sensors)) != len(sensors)):
         errors.append('TASK_SPEC_MISMATCH')
     if 'maxStates' in lvl and not (isinstance(lvl['maxStates'], int) and 1 <= lvl['maxStates'] <= STATES_MAX):
         errors.append('TASK_SPEC_MISMATCH')
@@ -830,7 +839,8 @@ def solves(lvl, a):
     """True if `a` passes every required test world (or judges every example word) of the level,
     without looking at requirements (diagnostics §8)."""
     alphabet, stage = context_of(lvl)
-    errors, warns = validate_automaton(a, alphabet, stage, lvl.get('maxActionsPerRule'))
+    errors, warns = validate_automaton(a, alphabet, stage, lvl.get('maxActionsPerRule'),
+                                       allowed_sensors=lvl.get('allowedSensors'))
     if errors or (level_mode(lvl) == 'acceptor') != is_acceptor(a):
         return False
     if level_mode(lvl) == 'acceptor':
@@ -926,7 +936,8 @@ def check_builtin_levels(seed, solutions, validate):
                 stats['checks'] += 1
             stats['acceptor'] += 1
             continue
-        errors, _ = validate_automaton(a, max_actions=lvl.get('maxActionsPerRule'))
+        errors, _ = validate_automaton(a, max_actions=lvl.get('maxActionsPerRule'),
+                                       allowed_sensors=lvl.get('allowedSensors'))
         assert_true(not errors, f'{where}: reference automaton invalid {errors}')
         multi_state += len(a['states']) >= 2
         for s in a['states']:
@@ -1063,7 +1074,8 @@ def main():
         if validate:
             validate('automaton-v1.schema.json', c['automaton'], c['id'])
         errors, warns = validate_automaton(c['automaton'],
-                                           max_actions=c.get('rules', {}).get('maxActionsPerRule'))
+                                           max_actions=c.get('rules', {}).get('maxActionsPerRule'),
+                                           allowed_sensors=c.get('rules', {}).get('sensors'))
         if c['category'] == 'validation':
             assert_true(errors == sorted(c['expected']['errors']), f'{c["id"]}: errors {errors}')
             assert_true(warns == sorted(c['expected']['warnings']), f'{c["id"]}: warnings {warns}')

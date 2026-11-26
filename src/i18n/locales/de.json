@@ -110,6 +110,10 @@
       "title": "Mehr als eine Aktion",
       "detail": "Diese Regel hat {count} Aktionen; erlaubt ist höchstens eine. Teile sie in einzelne Schritte auf: Jede Aktion bekommt dann einen eigenen Zustand."
     },
+    "SENSOR_NOT_AVAILABLE": {
+      "title": "Diesen Sensor gibt es hier nicht",
+      "detail": "In diesem Level hat der Panda den Sensor {sensor} nicht. Nimm bei diesem Zustand den Haken bei {sensor} weg."
+    },
     "INCOMPLETE_COVERAGE": {
       "title": "Eine Regel fehlt",
       "detail": "Für manche Fälle gibt es keine Regel."
@@ -649,6 +653,7 @@
     "story": "Satz des Pandas (optional, erscheint über der Aufgabe)",
     "mode": "Lösungsweg",
     "oneActionPerRule": "Nur eine Aktion pro Regel (Aktionsfolgen werden zu Zustandsketten)",
+    "allowedSensors": "Sensoren in diesem Level (ohne Haken bietet das Level den Sensor nicht an)",
     "modeProgram": "Programm schreiben",
     "modeDirect": "Panda direkt steuern (Schwierigkeit 0)",
     "modeAcceptor": "Sprache erkennen (Akzeptor)",

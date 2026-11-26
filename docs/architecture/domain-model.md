@@ -133,6 +133,9 @@ classDiagram
   `LIMIT_EXCEEDED`. A program level may allow fewer: `Level.maxActionsPerRule` (usually 1) becomes
   `ProgramRules` through `programRulesOf(level)`, and `validateAutomaton` then reports longer rules
   as `MULTIPLE_ACTIONS` ([ADR-091](../decisions/ADR-091-action-sequences-and-one-action-level-rule.md)).
+- **Sensors a level offers.** `Level.allowedSensors` becomes `ProgramRules.sensors`; a state that
+  selects another sensor is the error `SENSOR_NOT_AVAILABLE`
+  ([ADR-105](../decisions/ADR-105-sensors-a-level-withholds.md)).
 - **Acceptor** (`kind: 'acceptor'`) is the same structure with restrictions checked in
   `kindStructureErrors` ([`automaton.ts`](../../src/core/automaton.ts)): every state selects only
   `blossomKind`, every rule's actions are exactly `['move']`, no rule goes to STOP, and `accepting`
@@ -155,6 +158,7 @@ classDiagram
     +LevelMetadata metadata
     +LevelMode mode = program
     +number maxActionsPerRule
+    +SensorId[] allowedSensors
     +LevelRef sourceLevel
     +TestCase[] testCases
     +AcceptorSpec acceptor
@@ -213,6 +217,9 @@ classDiagram
 - **One action per rule** (`maxActionsPerRule`, 1–20, program levels only): a rule of the level's
   programs may hold at most this many actions. `setMode` drops the field for `direct` and `acceptor`
   levels; it belongs to the level semantics.
+- **Sensors in this level** (`allowedSensors`, program levels only): the sensors a program may select
+  (PD-037). `setAllowedSensors` keeps the order of `SENSORS` and drops the field when all six are
+  chosen; `setMode` drops it for `direct` and `acceptor` levels; it belongs to the level semantics.
 - **Test worlds.** A program level has one `main` test case and optional `additional` ones; each is
   `required` or not. The same automaton must pass every required world
   ([ADR-017](../decisions/ADR-017-bundled-level-reference-solutions.md), PD-004).
@@ -393,7 +400,7 @@ classDiagram
 **Revisions.** A level's `revision` changes when the rules of success change, so progress of an old
 revision never silently counts for new rules (PD-004). `levelSemantics(level)` in
 [`level-commands.ts`](../../src/core/level-commands.ts) is the canonical form of everything that
-decides success (mode, test worlds, criteria, limits, roles, acceptor spec, `maxActionsPerRule`; not
+decides success (mode, test worlds, criteria, limits, roles, acceptor spec, `maxActionsPerRule`, `allowedSensors`; not
 metadata or hints).
 `editCustom` in [`level-library.ts`](../../src/state/level-library.ts) bumps the revision when that
 form changes and progress for the current revision exists; replacing a level on import does the

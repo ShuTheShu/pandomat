@@ -53,7 +53,9 @@ Why it is shaped this way:
   actions a rule may hold is decided by validation: the format limit `LIMITS.actionsPerTransitionMax`
   (20, `LIMIT_EXCEEDED`) and, for levels with `maxActionsPerRule`, the program rules passed in as
   `RunConfig.rules` (`MULTIPLE_ACTIONS`). A level restricts it without engine changes
-  ([ADR-091](../decisions/ADR-091-action-sequences-and-one-action-level-rule.md)).
+  ([ADR-091](../decisions/ADR-091-action-sequences-and-one-action-level-rule.md)). The same rules
+  carry the sensors a level offers (`SENSOR_NOT_AVAILABLE`,
+  [ADR-105](../decisions/ADR-105-sensors-a-level-withholds.md)).
 - **Diagnostics carry the step context** (`step`, `stateId`, `transitionId`, `actionIndex`) so the
   debugger can explain exactly where a run failed.
 

@@ -100,6 +100,7 @@ German UI and code identifiers:
 | „Regel“ | rule | `Transition` |
 | „Aktionsfolge“ | action sequence of a rule | `Transition.actions` |
 | „Eine Aktion pro Regel“ | one action per rule (level rule) | `Level.maxActionsPerRule`, `ProgramRules` |
+| „Sensoren in diesem Level“ | sensors a level offers (level rule) | `Level.allowedSensors`, `ProgramRules.sensors` |
 | „Stopp“ | stop | `STOP_STATE_ID` (`'STOP'`) |
 | „Testwelt“ | test world | `TestCase` |
 | „Beet“ | bed (generated world of a word) | `wordWorld(word)` |

@@ -1,7 +1,7 @@
 {
   "format": "panda-garden-golden-task-cases",
   "schemaVersion": 1,
-  "note": "Further task types (PD-034, ADR-096 to ADR-101): computed answers of predict questions, cycle proofs, edit locks and the state limit, acceptor equivalence and the validation of the new level fields. A string in place of an automaton names an entry of 'automata'. A 'level' is a fragment: format, schemaVersion, id (the case id), revision 1, metadata and an empty testCases list are added. Checked by the TypeScript engine (tests/golden/task-cases.test.ts) and tools/validate_bundle.py.",
+  "note": "Further task types (PD-034, ADR-096 to ADR-101): computed answers of predict questions, cycle proofs, edit locks and the state limit, acceptor equivalence and the validation of the new level fields (since ADR-105 also allowedSensors). A string in place of an automaton names an entry of 'automata'. A 'level' is a fragment: format, schemaVersion, id (the case id), revision 1, metadata and an empty testCases list are added. Checked by the TypeScript engine (tests/golden/task-cases.test.ts) and tools/validate_bundle.py.",
   "automata": {
     "walker": {
       "startStateId": "S0",
@@ -1256,6 +1256,46 @@
         "task": { "type": "predict", "questions": [{ "id": "q1", "kind": "belongs", "testCaseId": "w1" }] }
       },
       "expected": { "errors": [] }
+    },
+    {
+      "id": "LVL-ALLOWED-SENSORS-OK",
+      "category": "levelValidation",
+      "description": "A program level that withholds sensors (allowedSensors, ADR-105)",
+      "level": {
+        "allowedSensors": ["rockFront", "bonsaiFront"],
+        "testCases": [
+          { "id": "a", "name": "Welt", "role": "main", "required": true, "visibility": "visible", "maxSteps": 20,
+            "world": { "width": 6, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [{ "x": 5, "y": 1 }], "bonsais": [], "blossoms": [] },
+            "successCriteria": { "all": [{ "type": "haltedNormally" }] } }
+        ]
+      },
+      "expected": { "errors": [] }
+    },
+    {
+      "id": "LVL-ALLOWED-SENSORS-PREDICT",
+      "category": "levelValidation",
+      "description": "A given program must only use the sensors the level offers (ADR-105)",
+      "level": {
+        "allowedSensors": ["onBlossom"],
+        "task": { "type": "predict", "program": "walker", "questions": [{ "id": "q1", "kind": "endCell", "testCaseId": "a" }] },
+        "testCases": [
+          { "id": "a", "name": "Welt", "role": "main", "required": true, "visibility": "visible", "maxSteps": 20,
+            "world": { "width": 6, "height": 3, "topology": "torus", "panda": { "x": 0, "y": 1, "direction": "east" }, "rocks": [{ "x": 5, "y": 1 }], "bonsais": [], "blossoms": [] },
+            "successCriteria": { "all": [{ "type": "haltedNormally" }] } }
+        ]
+      },
+      "expected": { "errors": ["TASK_SPEC_MISMATCH"] }
+    },
+    {
+      "id": "LVL-ALLOWED-SENSORS-ACCEPTOR",
+      "category": "levelValidation",
+      "description": "Acceptors always read „Blüte?“; only program levels withhold sensors (ADR-105)",
+      "level": {
+        "mode": "acceptor",
+        "allowedSensors": ["blossomKind"],
+        "acceptor": { "alphabet": ["none", "pink"], "stage": "classic", "words": [{ "id": "w1", "word": ["pink"], "expected": "accept" }, { "id": "w2", "word": [], "expected": "reject" }] }
+      },
+      "expected": { "errors": ["TASK_SPEC_MISMATCH"] }
     },
     {
       "id": "LVL-QUESTION-TARGETS",

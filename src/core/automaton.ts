@@ -336,6 +336,16 @@ function semanticDiagnostics(
       }
     }
   }
+  // A level may withhold sensors (PD-037, ADR-105): the panda has no such sensor there.
+  const allowed = programRules.sensors
+  if (allowed !== undefined) {
+    for (const state of a.states) {
+      for (const sensor of state.selectedSensors) {
+        if (!allowed.includes(sensor))
+          errors.push(error('SENSOR_NOT_AVAILABLE', { kind: 'state', id: state.id }, { sensor }))
+      }
+    }
+  }
   const reachable = reachableStates(a)
   for (const state of a.states) {
     if (!reachable.has(state.id)) warnings.push(warning('UNREACHABLE_STATE', { kind: 'state', id: state.id }))
@@ -363,6 +373,8 @@ function semanticDiagnostics(
 export interface ProgramRules {
   /** At most this many actions per rule; a chain of states replaces longer action sequences. */
   readonly maxActionsPerRule?: number
+  /** Only these sensors may be selected (PD-037, ADR-105); missing: every sensor. */
+  readonly sensors?: readonly SensorId[]
 }
 
 export const NO_PROGRAM_RULES: ProgramRules = {}

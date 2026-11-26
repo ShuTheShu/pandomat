@@ -97,6 +97,7 @@ World, program and debugger are separate main views; **transition table first**.
 - The criterion „Programm endet normal“ (Program ends normally) is fixed and cannot be removed. The main world is always required and cannot be deleted. New test worlds are called „Testwelt N“ (Test world N) and are 8 × 8.
 - Fields „Lösungsweg“ (Solution path) for direct-control levels and „Satz des Pandas“ (Panda's sentence) (ADR-072, ADR-074); acceptor mode as in ADR-083.
 - Program levels have the checkbox „Nur eine Aktion pro Regel (Aktionsfolgen werden zu Zustandsketten)“ (Only one action per rule (action sequences become chains of states)); it sets `maxActionsPerRule: 1` (ADR-091).
+- Program levels also have „Sensoren in diesem Level (ohne Haken bietet das Level den Sensor nicht an)“ (Sensors in this level (without a check the level does not offer the sensor)): one checkbox per sensor, all checked for a new level; it sets `allowedSensors` (ADR-105). In the level the sensor picker then leaves the unchecked sensors out; a sensor a state already selects stays, with the error `SENSOR_NOT_AVAILABLE`.
 - A test world editor is created again when the level holds a world it did not write itself (after „Frühere Version wiederherstellen“ (Restore earlier version), an import that replaced the level, a mode switch, or deleting and re-adding a test world), so it never shows or writes back an outdated world.
 
 ## Error screens (ADR-093)

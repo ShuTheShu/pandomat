@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest'
+import { validateAutomaton } from './automaton'
 import { codesOf } from './diagnostics'
-import { validateLevel } from './level'
+import { programRulesOf, validateLevel } from './level'
 import {
   addQuestion,
   createLevel,
   levelSemantics,
   removeQuestion,
+  setAllowedSensors,
   setDistinguishName,
   setFromLevel,
   setLevelKind,
@@ -19,7 +21,7 @@ import {
   updateQuestion,
   type LevelEdit,
 } from './level-commands'
-import type { Automaton, Level } from './types'
+import { SENSORS, type Automaton, type Level } from './types'
 import { createWorld } from './world-commands'
 
 const take = (r: LevelEdit): Level => {
@@ -125,5 +127,38 @@ describe('task commands (PD-034)', () => {
     expect([direct.start, direct.maxStates]).toEqual([undefined, undefined])
     const acceptor = setLevelKind(fix, 'acceptor', 'Hauptwelt', createWorld(5, 5))
     expect(acceptor.start).toBeUndefined()
+  })
+})
+
+describe('sensors a level offers (PD-037, ADR-105)', () => {
+  it('stores the chosen sensors in canonical order; all of them remove the field', () => {
+    const level = take(setAllowedSensors(base, ['bonsaiFront', 'rockFront']))
+    expect(level.allowedSensors).toEqual(['rockFront', 'bonsaiFront'])
+    expect(validateLevel(level).errors).toEqual([])
+    expect(take(setAllowedSensors(level, undefined)).allowedSensors).toBeUndefined()
+    expect(take(setAllowedSensors(level, [...SENSORS])).allowedSensors).toBeUndefined()
+  })
+
+  it('belongs to the level semantics and only to program levels', () => {
+    const level = take(setAllowedSensors(base, ['rockFront']))
+    expect(levelSemantics(level)).not.toBe(levelSemantics(base))
+    expect(setMode(level, 'direct').allowedSensors).toBeUndefined()
+    expect(codesOf(validateLevel({ ...level, mode: 'direct' }).errors)).toContain('TASK_SPEC_MISMATCH')
+  })
+
+  it('a program selecting a withheld sensor is the error SENSOR_NOT_AVAILABLE', () => {
+    const walker: Automaton = {
+      startStateId: 'S0',
+      states: [{ id: 'S0', name: 'Laufen', selectedSensors: ['rockFront', 'onBlossom'] }],
+      transitions: [
+        { id: 't1', from: 'S0', to: 'STOP', conditions: { rockFront: 'any', onBlossom: 'any' }, actions: [] },
+      ],
+    }
+    const rules = programRulesOf(take(setAllowedSensors(base, ['rockFront'])))
+    const errors = validateAutomaton(walker, undefined, rules).errors
+    expect(errors.map((d) => [d.code, d.target, d.params])).toEqual([
+      ['SENSOR_NOT_AVAILABLE', { kind: 'state', id: 'S0' }, { sensor: 'onBlossom' }],
+    ])
+    expect(validateAutomaton(walker).errors).toEqual([])
   })
 })

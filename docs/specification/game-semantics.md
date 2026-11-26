@@ -50,6 +50,8 @@ A Mealy automaton has unique state IDs, exactly one start state, exactly one bui
 
 **One action per rule as a level rule.** A program level may set `maxActionsPerRule` (integer 1–20, usually 1). A rule with more actions is then the validation error `MULTIPLE_ACTIONS`, and the program does not start in that level until the rule is split into a chain of states („In Einzelschritte aufteilen“, split into single steps). The engine itself runs any sequence length; the sandbox and levels without the field allow up to 20 actions.
 
+**Sensors a level withholds.** A program level may name the sensors it offers (`allowedSensors`, PD-037, ADR-105). A state that selects another sensor is then the validation error `SENSOR_NOT_AVAILABLE`, and the program does not start in that level. Sensing itself is unchanged: the engine reads every selected sensor as in §3.
+
 Unselected sensors must not influence decisions on transitions. The selected sensors are configurable **per state**. The number of fully specific combinations is the product of the value ranges: 0 selected sensors → at most one consistent unconditional rule; five yes/no sensors → 32; four yes/no sensors and `blossomKind` → 48. Rules with `any` can represent several combinations but must not overlap with other applicable rules.
 
 Overlap test for two rules of the same state: if, for every activated sensor, both values are equal **or** at least one rule contains `any`, the rules overlap. This is an **error in the program definition**.

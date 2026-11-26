@@ -398,6 +398,16 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 - **Screen directions (#12):** the panda's facing is named as on the screen – „nach oben“, „nach rechts“, „nach unten“, „nach links“ – everywhere in the app and the content, never „Norden/Osten/Süden/Westen“. Where a facing is chosen, an arrow stands beside it. Turns („Links drehen“, „Rechts drehen“) and the sensors „Felsen links/rechts“ stay relative to the panda, and lessons and glossary say so („zu seiner linken Seite“). Internal ids (`north` …) and the file format are unchanged.
 - New UI texts say „Garten“ (garden) instead of „Welt“ (world), ahead of the planned global rename.
 
+## PD-037 – A level may withhold sensors
+
+*Decided on 2026-11-26 by the coding agent, delegated by the project owner ("make sensible decisions yourself"), after tester feedback #20: „In „Die versteckte Blüte“ sollte der Sensor „Auf Blüte“ gesperrt sein, sonst kann man einfach die Lösung von vorher kopieren.“ (In „Die versteckte Blüte“ the sensor „Auf Blüte“ should be locked, otherwise you can just copy the previous solution.) Implemented in ADR-105.*
+
+- A program level can name the sensors it offers (`allowedSensors`). Missing means every sensor; on the learning path, sensors still appear one after the other (PD-015), and a level only takes some of them away.
+- In such a level the panda has no other sensor: the editor does not offer it, and a program that selects one does not start (`SENSOR_NOT_AVAILABLE`, naming the sensor). A sensor a state already selects stays visible, so it can be switched off.
+- The task text says which sensor is missing. The level editor offers „Sensoren in diesem Level“ (sensors in this level) for own levels.
+- Purpose: a task that introduces a sensor really needs it; a copied solution of an earlier level does not solve it.
+- L20 „Die versteckte Blüte“ is the first built-in level that withholds a sensor („Auf Blüte“).
+
 ## Non-goals for version 1
 
 No cloud synchronization, no multi-user account (local profiles without login per PD-014 are not accounts), no role management, no hidden exam tests, no automatic solvability search for custom levels, no bounded world edges.

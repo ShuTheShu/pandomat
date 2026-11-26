@@ -35,7 +35,7 @@ export interface AutomatonCase {
   readonly description: string
   readonly automaton: Automaton
   /** Rules of a level, e.g. one action per rule (PD-011). */
-  readonly rules?: { readonly maxActionsPerRule?: number }
+  readonly rules?: { readonly maxActionsPerRule?: number; readonly sensors?: readonly SensorId[] }
   readonly world?: World
   readonly maxSteps?: number
   readonly expected: {

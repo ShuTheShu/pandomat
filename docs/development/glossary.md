@@ -29,6 +29,7 @@ Binding mapping between the English terms used in the documentation, the German 
 | rule (transition) | Übergang, Regel, Transition | `transition` | condition + 0–20 actions (PD-011) + next state |
 | action sequence | Aktionsfolge | `actions[]` | runs in order as one step |
 | one action per rule | Eine Aktion pro Regel | `maxActionsPerRule`, `ProgramRules`, `programRulesOf(level)` | level rule of program levels (PD-011, ADR-091) |
+| sensors a level offers | Sensoren in diesem Level | `allowedSensors`, `ProgramRules.sensors` | level rule of program levels; another sensor is `SENSOR_NOT_AVAILABLE` (PD-037, ADR-105) |
 | split into single steps | In Einzelschritte aufteilen | `splitActions` | turns an action sequence into a chain of helper states |
 | equally powerful | Gleich mächtig | – | glossary term of the one-action chapter (PD-032) |
 | prediction | Vorhersage | `task.type: 'predict'`, `expectedAnswer` | „Was passiert?“ levels (PD-034, ADR-098) |

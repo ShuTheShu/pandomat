@@ -108,6 +108,7 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 102 | [Learn flow after tester feedback – page kinds, scroll position, optional guides and demo, task on top](ADR-102-learn-flow-after-tester-feedback.md) | Accepted |
 | 103 | [Program editor and debugger after the tester feedback of 2026-11-26](ADR-103-editor-and-debugger-after-tester-feedback.md) | Accepted |
 | 104 | [One question card, „Erst alle, dann Lauf“, and cells chosen on the world](ADR-104-one-question-card-and-cells-on-the-world.md) | Accepted |
+| 105 | [Sensors a level withholds (`allowedSensors`)](ADR-105-sensors-a-level-withholds.md) | Accepted |
 
 ## How to write an ADR
 
