@@ -1,51 +1,51 @@
-# Level-, Testwelt-, Projekt- und Fortschrittsmodell
+# Level, test world, project, and progress model
 
-## 1. Vier getrennte Dokumenttypen
+## 1. Four separate document types
 
-**World:** Rastergröße/Topologie/Panda/Blüten/Felsen/Bonsais/dekorative Ebenen. Kein Automat, keine Lernresultate.
+**World:** grid size/topology/panda/blossoms/rocks/bonsais/decorative layers. No automaton, no learning results.
 
-**Level:** ID/Revision/Metadaten/Haupttestwelt/weitere sichtbare Testwelten, Prüfbedingungen/Schrittlimit/Hinweise; kein Schüler-Automat. Eine Testwelt ist vollständig debuggbar. Mitgelieferte Level haben gesonderte maschinenlesbare Referenzlösungen.
+**Level:** ID/revision/metadata/main test world/further visible test worlds, check conditions/step limit/hints; no learner automaton. A test world is fully debuggable. Shipped levels have separate machine-readable reference solutions.
 
-**Project:** Eigener Automat, bearbeitbarer Arbeitsstand (Welt im Sandbox-Modus; bei Sandbox-Akzeptoren stattdessen `acceptor: {alphabet, stage, word}`, PD-012), zugeordnetes Level (`id`, `revision`) und editierbare UI-Informationen im Abschnitt `editor` (Knotenpositionen des Graphen, ADR-022). Das Layout gehört nicht zum Automaten und geht nicht in den Automaten-Hash ein. Projektänderungen dürfen eingebautes Level nie verändern.
+**Project:** own automaton, editable work state (world in sandbox mode; for sandbox acceptors instead `acceptor: {alphabet, stage, word}`, PD-012), associated level (`id`, `revision`), and editable UI information in the `editor` section (node positions of the graph, ADR-022). The layout does not belong to the automaton and is not part of the automaton hash. Project changes must never change a built-in level.
 
-**Progress/Backup:** lokal gespeicherte Statuswerte und Artefakte; Fortschritt wird nicht durch Projekt- oder Levelexport offengelegt.
+**Progress/Backup:** locally stored status values and artifacts; progress is not disclosed by a project or level export.
 
-## 2. Levelstruktur
+## 2. Level structure
 
-Hauptfelder: `format`, `schemaVersion`, `id`, `revision`, `metadata` (`title`, `description`, `author`, `difficulty` 0–5, optional `story`, `tags`), optional `mode` (`program` | `direct` | `acceptor`, fehlt = `program`; `direct` = Lösung durch Direktsteuerung, „Fertig“ gilt als normaler Halt, ADR-035; `acceptor` = Sprache erkennen, PD-012), optional `sourceLevel` (`{id, revision}` des kopierten Originals), `testCases[]`, `hints[]`, optional `guide` (Schritt-für-Schritt-Anleitung oder „Was muss ich jetzt tun?“, PD-013, ADR-041).
+Main fields: `format`, `schemaVersion`, `id`, `revision`, `metadata` (`title`, `description`, `author`, `difficulty` 0–5, optional `story`, `tags`), optional `mode` (`program` | `direct` | `acceptor`, missing = `program`; `direct` = solution by direct control, „Fertig“ (Done) counts as a normal halt, ADR-035; `acceptor` = recognize a language, PD-012), optional `sourceLevel` (`{id, revision}` of the copied original), `testCases[]`, `hints[]`, optional `guide` (step-by-step guide or „Was muss ich jetzt tun?“ (What do I do now?), PD-013, ADR-041).
 
-**Akzeptor-Level** (PD-012, ADR-040): `testCases` ist leer; `acceptor` enthält `alphabet` (`none` und eine oder zwei Blütensorten), `stage` (Hilfestufe `explicit` | `readsForward` | `acceptingStates` | `classic`) und `words[]` (1–63 Einträge `{id, word, expected: accept|reject}`, je Wort höchstens 40 Zeichen). Das erste Wort ist das Hauptwort. Optional `metadata.languageNotation` als reiner Anzeigetext. Erfolg: Jedes Wort wird richtig beurteilt, und in Hilfestufe 1–3 ist kein Fall offen. Ein Wechsel von Wörtern, Urteilen, Alphabet oder Stufe ändert die Level-Semantik (neue Revision). Verbindlich ist `fixtures/schemas/level-v1.schema.json`. Ein Testfall hat `id`, `name`, `role: main|additional`, `required: boolean`, `world`, `successCriteria: {all:[...]}`, `maxSteps` und `visibility: visible` (v1 einzig erlaubt). Mindestens ein Hauptfall; eindeutige IDs. Ein Level ist **kein beliebiges Script**.
+**Acceptor level** (PD-012, ADR-040): `testCases` is empty; `acceptor` contains `alphabet` (`none` and one or two blossom kinds), `stage` (help stage `explicit` | `readsForward` | `acceptingStates` | `classic`), and `words[]` (1–63 entries `{id, word, expected: accept|reject}`, at most 40 symbols per word). The first word is the main word. Optional `metadata.languageNotation` as pure display text. Success: every word is judged correctly, and in help stage 1–3 no case is open. Changing words, verdicts, alphabet, or stage changes the level semantics (new revision). `fixtures/schemas/level-v1.schema.json` is binding. A test case has `id`, `name`, `role: main|additional`, `required: boolean`, `world`, `successCriteria: {all:[...]}`, `maxSteps`, and `visibility: visible` (the only value allowed in v1). At least one main case; unique IDs. A level is **not an arbitrary script**.
 
-Kriterien in v1: `haltedNormally`, `noBlossomsRemaining`, `pandaAt`, `pandaFacing`, `blossomAt`, `bonsaiAt`; `noBlossomsRemaining` und `blossomAt` haben ein optionales Feld `kind` (Blütensorte, PD-012). Das Schrittlimit ist kein Kriterium, sondern das Pflichtfeld `maxSteps` der Testwelt (PD-005). Kombinierbarkeit über `all`, nicht beliebiges JS. `haltedNormally` steht in jeder Testwelt explizit in `successCriteria.all`. Genau eine Testwelt hat `role: main` und ist `required: true`. `required=false` ist informativ und darf nicht fälschlich `completed` verhindern.
+Criteria in v1: `haltedNormally`, `noBlossomsRemaining`, `pandaAt`, `pandaFacing`, `blossomAt`, `bonsaiAt`; `noBlossomsRemaining` and `blossomAt` have an optional field `kind` (blossom kind, PD-012). The step limit is not a criterion but the mandatory field `maxSteps` of the test world (PD-005). Combined through `all`, not arbitrary JS. `haltedNormally` appears explicitly in `successCriteria.all` of every test world. Exactly one test world has `role: main` and is `required: true`. `required=false` is informative and must not wrongly prevent `completed`.
 
-## 3. Testwelten und Debugger
+## 3. Test worlds and debugger
 
-Jeder Lauf startet mit **identischem Automatensnapshot**, aber unabhängigem Welt-Snapshot. Beim Test aller Welten werden sie in deterministischer Reihenfolge mit definiertem Schrittlimit bewertet. Im Ergebnis für jede Welt: Status, Schrittanzahl, Kriterienergebnis, Fehlerdiagnose, zugehörige Hashes/Revisionen von Level und Automat. Ein Klick auf `Debuggen` öffnet exakt diese Welt und ermöglicht Einzelschritte, Rücksprung, Zustands-/Sensorinspektion. Das Ändern des Automaten macht alte Testergebnisse ungültig; neue Durchläufe setzen jede Testwelt zurück.
+Every run starts with an **identical automaton snapshot** but an independent world snapshot. When testing all worlds, they are evaluated in a deterministic order with a defined step limit. The result for each world: status, step count, criteria result, error diagnostic, and the associated hashes/revisions of level and automaton. Clicking `Debuggen` (Debug) opens exactly this world and allows single steps, jumping back, and inspecting states/sensors. Changing the automaton invalidates old test results; new runs reset every test world.
 
-## 4. Referenzlösungen
+## 4. Reference solutions
 
-Jedes **mitgelieferte** Level hat einen gespeicherten Referenz-Mealy-Automaten in `fixtures/levels/` (Datei `seed-reference-automata.json`, Format `panda-garden-seed-reference-automata`; später gleichwertig `fixtures/levels/reference/<levelId>.r<revision>.json`), getrennt von den Leveldateien. Der vollständige Runner muss ihn ohne Änderung gegen **alle required-Welten** ausführen und die Ziele nach normalem Halt erfüllen. Diese Fixtures sind Teil der CI-Suite und müssen mit Levelrevision und Engine-Schema versioniert sein.
+Every **shipped** level has a stored reference Mealy automaton in `fixtures/levels/` (file `seed-reference-automata.json`, format `panda-garden-seed-reference-automata`; later equivalently `fixtures/levels/reference/<levelId>.r<revision>.json`), separate from the level files. The full runner must run it unchanged against **all required worlds** and meet the goals after a normal halt. These fixtures are part of the CI suite and must be versioned with the level revision and engine schema.
 
-Für selbst erstellte Level ist eine Referenzlösung optional; wenn keine validierte Referenzlösung existiert, steht im Editor **„Lösbarkeit nicht bestätigt“**. Eine allgemeine automatische Suche nach Lösungen ist nicht verlangt. Referenzlösungen sind nicht Teil von Endnutzer-Levelpaketen, sofern man sie nicht ausdrücklich exportiert.
+For self-made levels, a reference solution is optional; if no validated reference solution exists, the editor shows **„Lösbarkeit nicht bestätigt“** (solvability not confirmed). A general automatic search for solutions is not required. Reference solutions are not part of end-user level packs unless explicitly exported.
 
-## 5. Schreibschutz und Levelbearbeitung
+## 5. Write protection and level editing
 
-Eingebaute Level sind unveränderlich; ob ein Level eingebaut ist, ergibt sich nur aus seiner Herkunft im App-Bundle (PD-008). `Als eigenes Level kopieren` erstellt eine neue stabile ID `custom-<UUID>` mit `sourceLevel: {id, revision}`; die Kopie gehört der lokalen Bibliothek. Leveleditor ist allen Nutzern ohne Anmeldung zugänglich. Vorschau und Editieren sind getrennte Modi. Testwelten im Lernmodus sind read-only, aber dürfen in Sandbox kopiert werden.
+Built-in levels are immutable; whether a level is built in follows only from its origin in the app bundle (PD-008). `Als eigenes Level kopieren` (copy as custom level) creates a new stable ID `custom-<UUID>` with `sourceLevel: {id, revision}`; the copy belongs to the local library. The level editor is accessible to all users without sign-in. Preview and editing are separate modes. Test worlds in learning mode are read-only but may be copied into the sandbox.
 
-## 6. Lokaler Fortschritt
+## 6. Local progress
 
-Schlüssel `(levelId, levelRevision)`, Status `notStarted`, `inProgress`, `completed`; `completed` ausschließlich nach Erfolg auf allen verpflichtenden Welten. Nicht bestandene Wiederholung setzt bestätigtes `completed` derselben Revision nicht zurück. Neue Revision gilt nicht automatisch als abgeschlossen, alter Verlauf bleibt sichtbar. Projektdatei des Lernenden ist separat; ein löschbares Projekt muss nicht automatisch den historischen Levelerfolg löschen.
+Key `(levelId, levelRevision)`, status `notStarted`, `inProgress`, `completed`; `completed` only after success on all required worlds. A failed repetition does not reset a confirmed `completed` of the same revision. A new revision does not automatically count as completed; the old history stays visible. The learner's project file is separate; a deletable project need not automatically delete the historical level success.
 
-## 7. Persistenz, Backup und Migration
+## 7. Persistence, backup, and migration
 
-IndexedDB lokal, versionierte Schemata, zuverlässiges Autosave und regelmäßiges Debounce, auch bei App-Pause. Backup enthält explizit eigene Projekte, eigene Level und Fortschritt; Import zeigt Merge-/Umbenennungs-/Überschreibkonflikte, überschreibt nie stillschweigend. Kein Austausch fremder JavaScript-Funktionen oder dynamischer Auswertung. Unbekannte JSON-Formatversionen mit klarer Diagnose ablehnen. Datenbankmigrationen mit Fixtures und E2E-Tests prüfen. Ein Datenschutz-/Datensicherungs-Hinweis macht Risiken gelöschter Browserdaten deutlich.
+IndexedDB locally, versioned schemas, reliable autosave and regular debouncing, also when the app is paused. A backup explicitly contains custom projects, custom levels, and progress; import shows merge/rename/overwrite conflicts and never overwrites silently. No exchange of foreign JavaScript functions or dynamic evaluation. Reject unknown JSON format versions with a clear diagnostic. Check database migrations with fixtures and E2E tests. A privacy/data backup notice makes the risks of deleted browser data clear.
 
-## 8. Dateiendungen
+## 8. File extensions
 
-- `.pgworld.json` – Welt
-- `.pglevel.json` – Leveldefinition
-- `.pgproject.json` – Arbeitsstand
-- `.pgpack.json` – geordnete Sammlung von Leveln
-- `.pgbackup.json` – lokales Backup inklusive Fortschritt
+- `.pgworld.json` – world
+- `.pglevel.json` – level definition
+- `.pgproject.json` – work state
+- `.pgpack.json` – ordered collection of levels
+- `.pgbackup.json` – local backup including progress
 
-JSONs enthalten `format` und `schemaVersion`; JSON-Schemata liegen in `fixtures/schemas/`. Ein Back-up ist kein Levelpaket.
+JSON files contain `format` and `schemaVersion`; JSON schemas are in `fixtures/schemas/`. A backup is not a level pack.

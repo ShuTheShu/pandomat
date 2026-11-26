@@ -1,93 +1,93 @@
-# Vollständige Produktspezifikation – Panda Garden v1
+# Complete product specification – Panda Garden v1
 
-**Status: Normativ.** Gültigkeit: erster vollständiger Funktionsstand (Web/PWA und Android-Emulator). Bei Konflikten gelten [`accepted-product-decisions.md`](accepted-product-decisions.md), [`game-semantics.md`](game-semantics.md) und [`diagnostics-and-run-status.md`](diagnostics-and-run-status.md) vor diesem Dokument und vor älteren Illustrationen oder Beispieltexten.
+**Status: Normative.** Scope: the first complete feature set (web/PWA and Android emulator). In case of conflict, [`accepted-product-decisions.md`](accepted-product-decisions.md), [`game-semantics.md`](game-semantics.md), and [`diagnostics-and-run-status.md`](diagnostics-and-run-status.md) take precedence over this document and over older illustrations or sample texts.
 
-## A. Ziel, Zielgruppen und Produktumfang
+## A. Goal, target groups, and product scope
 
-Panda Garden ist eine deutschsprachige, eigenständig entwickelte, offlinefähige Lernplattform für den Informatikunterricht ab Klasse 7. Die Anwendung soll die Entwicklung und das Verständnis **deterministischer Mealy-Automaten** ermöglichen, indem eine Spielfigur im Rastergarten durch boolesche Sensorbedingungen gesteuert wird. Nutzer können eigene Welten/Level entwerfen, Programme ausführen und nachvollziehbar debuggen. Die Bedienung soll für Lernende verständlich und für Lehrkräfte im Unterricht praktikabel sein.
+Panda Garden is an independently developed, offline-capable learning platform in German for computer science lessons from grade 7 on. The application lets learners develop and understand **deterministic Mealy automata** by controlling a character in a grid garden through Boolean sensor conditions. Users can design their own worlds/levels, run programs, and debug them traceably. Operation should be understandable for learners and practical for teachers in class.
 
-Die App bietet zwei gleichberechtigte Nutzungspfade: (1) **Lernmodus** mit vorhandenen Leveln, Lernfortschritt und mehreren verpflichtenden Testwelten; (2) **Sandbox** mit frei bearbeitbarer Welt und eigenem Automaten. Der **Leveleditor** ist ein eigener dritter Arbeitsmodus für *alle* Anwender, ohne Login oder Rollen. Keine Online-Konten, Telemetrie, Cloud-Synchronisation oder Werbung.
+The app offers two equal paths of use: (1) **learning mode** with existing levels, learning progress, and several required test worlds; (2) **sandbox** with a freely editable world and an own automaton. The **level editor** is a separate third working mode for *all* users, without login or roles. No online accounts, telemetry, cloud sync, or advertising.
 
-## B. Streng begrenzter Release-1-Scope
+## B. Strictly limited release 1 scope
 
-Spielmechanisch existieren **exakt**: Panda, Kirschblüte, Felsen, Bonsai im Kübel, Boden. Keine Tore, Druckplatten, Portale, Eisflächen, echte Inventare, zusätzlichen Sensoren, Aktionen, weiteren Automatenarten oder Blockly-/Python-Programmiereditoren. Visuelle Dekorationen wie Kirschbaum, Steinlaterne, Teich, Holzbrücke, Blumenhecke sind **nicht spielmechanisch** und dürfen kein Rasterfeld blockieren. Ein Zielfeld darf als unsichtbare Aufgabenbedingung mit Koordinaten vorkommen, aber nicht als neuer interaktiver Objekttyp.
+In terms of game mechanics, there are **exactly**: panda, cherry blossom, rock, bonsai in a pot, ground. No gates, pressure plates, portals, ice, real inventories, additional sensors, actions, further kinds of automata, or Blockly/Python programming editors. Visual decorations such as cherry tree, stone lantern, pond, wooden bridge, or flower hedge are **not game mechanics** and must not block any grid cell. A target cell may occur as an invisible task condition with coordinates, but not as a new interactive object type.
 
-**Aktionen (genau fünf):** `move`, `turnLeft`, `turnRight`, `pickBlossom`, `placeBlossom`.
+**Actions (exactly five):** `move`, `turnLeft`, `turnRight`, `pickBlossom`, `placeBlossom`.
 
-**Sensoren (genau fünf):** `rockFront`, `rockLeft`, `rockRight`, `bonsaiFront`, `onBlossom`. Der in älteren Unterlagen verwendete Name `potFront` bezeichnet denselben Bonsai-Sensor und ist höchstens als ausdrücklich versionierter Import-Alias zu behandeln; keine sechste Fähigkeit.
+**Sensors (exactly five):** `rockFront`, `rockLeft`, `rockRight`, `bonsaiFront`, `onBlossom`. The name `potFront` used in older material denotes the same bonsai sensor and may at most be treated as an explicitly versioned import alias; it is not a sixth ability.
 
-Die formalen Regeln stehen in [`game-semantics.md`](game-semantics.md). Es gilt: unbegrenztes Ablegen von Blüten ohne Inventar, höchstens eine Blüte je Feld, Blüten sind mit Panda und Bonsai überlagerbar, Bonsai schiebbar, Felsen nicht; Torus-Ränder.
+The formal rules are in [`game-semantics.md`](game-semantics.md). In short: unlimited placing of blossoms without inventory, at most one blossom per cell, blossoms can overlap with panda and bonsai, bonsai pushable, rocks not; torus edges.
 
-## C. Spielfeld und Welteditor
+## C. Playing field and world editor
 
-- Raster mindestens 3 × 3; integer Positionen und vier Blickrichtungen, Koordinaten `(0,0)` oben links.
-- Weltbegehbarkeit und Blicke folgen in v1 ausschließlich der Topologie `torus`, einschließlich Bonsai-Schieben über Ränder.
-- Welteditor: Welt neu, Größe wählen, Raster ein/aus, Panda setzen/drehen, Blüte/Felsen/Bonsai platzieren, entfernen, Mehrfachplatzierung, Drag/Pan/Zoom, Undo/Redo, Reset, Validierung aller Belegungsregeln.
-- Dekorationen liegen auf getrennten Ebenen, dürfen Spiellogik nicht ändern und bleiben bei großen Welten performant.
-- Beim Wechsel von Weltdefinition zu Simulation wird ein Snapshot genommen, kein Objekt der editierbaren Ursprungswelt live verändert.
+- Grid at least 3 × 3; integer positions and four facing directions, coordinates `(0,0)` top left.
+- In v1, walking and looking follow only the `torus` topology, including pushing a bonsai across edges.
+- World editor: new world, choose size, grid on/off, set/turn panda, place blossom/rock/bonsai, remove, multiple placement, drag/pan/zoom, undo/redo, reset, validation of all occupancy rules.
+- Decorations lie on separate layers, must not change game logic, and stay performant in large worlds.
+- When switching from the world definition to the simulation, a snapshot is taken; no object of the editable source world is changed live.
 
-## D. Mealy-Programmiermodell
+## D. Mealy programming model
 
-Ein Programm besitzt endlich viele benannte normale Zustände, genau einen Startzustand und einen vordefinierten terminalen Stop-Zustand. **Jeder normale Zustand hat seine eigene Auswahl von 0–5 aktiven Sensoren.** Jede Transition umfasst eine Bedingung über diese Sensoren mit Werten `true`, `false`, `any`, **höchstens eine Aktion** (auch keine, PD-011) und einen Folgezustand. Nicht ausgewählte Sensoren beeinflussen Übergänge nicht.
+A program has finitely many named normal states, exactly one start state, and one predefined terminal stop state. **Every normal state has its own selection of 0–5 active sensors.** Every transition comprises a condition over these sensors with the values `true`, `false`, `any`, **at most one action** (also none, PD-011), and a next state. Unselected sensors do not influence transitions.
 
-- Pro Zustand/Eingabesituation darf höchstens eine Transition passen; `any`-Überlappung ist ein Validierungsfehler.
-- Fehlende Transitionen bleiben im Editor zulässig, stoppen die Ausführung bei Eintritt aber mit klarer Diagnose.
-- In einem Zustand ohne aktive Sensoren ist maximal eine bedingungslose Regel widerspruchsfrei.
-- Ein logischer Simulationsschritt: Sensoren lesen → Transition ermitteln → alle Aktionen atomar anwenden → Folgezustand aktualisieren → Snapshot in Historie schreiben.
-- Fehler in einer beliebigen Teilaktion: vollständiger Rollback des Schrittes, `error` als Ergebnisstatus; kein partiell veränderter Weltzustand.
-- `haltedNormally` (Stop erreicht), `paused`, `stoppedByUser`, `error`, `stepLimitExceeded` und `running` klar unterscheiden.
-- Schrittlimit im Level je Testwelt konfigurierbar, in der Sandbox über die Einstellungen (PD-005); kein unbegrenzter synchroner Run-to-Completion auf dem UI-Thread.
+- Per state/input situation, at most one transition may match; `any` overlap is a validation error.
+- Missing transitions remain allowed in the editor, but stop execution with a clear diagnostic when they occur.
+- In a state without active sensors, at most one unconditional rule is consistent.
+- One logical simulation step: read sensors → determine transition → apply all actions atomically → update next state → write snapshot to the history.
+- Error in any partial action: complete rollback of the step, `error` as result status; no partially changed world state.
+- Clearly distinguish `haltedNormally` (stop reached), `paused`, `stoppedByUser`, `error`, `stepLimitExceeded`, and `running`.
+- Step limit configurable per test world in a level, in the sandbox through the settings (PD-005); no unbounded synchronous run-to-completion on the UI thread.
 
-## E. Programmeditoren
+## E. Program editors
 
-**Grapheneditor (React Flow):** Zustände und Transitionen per Mausklick, Touch oder Tastatur erzeugen und bearbeiten; Knoten verschieben, Start/Stop markieren, Selbstkanten, Bedingungen und die Aktion editieren, Auswahlzustände/Fehler visualisieren, Pan/Zoom, Undo/Redo. Der Stop-Zustand hat keine ausgehenden Transitionen.
+**Graph editor (React Flow):** create and edit states and transitions by mouse click, touch, or keyboard; move nodes, mark start/stop, self-loops, edit conditions and the action, visualize selection states/errors, pan/zoom, undo/redo. The stop state has no outgoing transitions.
 
-**Übergangstabelle:** denselben Automaten als strukturierte, zugängliche, editierbare Tabelle präsentieren. Zustandsweise Aktivierung der Sensoren, Bedingungen je Transition, eine Aktion je Transition (Auswahlfeld), Folgezustand. Editor und Tabelle sind **zwei Ansichten desselben serialisierbaren Fachmodells**, keine gegenseitigen Datei-Konverter. Warnungen und Fehler sind an beiden Stellen konsistent.
+**Transition table:** presents the same automaton as a structured, accessible, editable table. Per-state activation of sensors, conditions per transition, one action per transition (select field), next state. Editor and table are **two views of the same serializable domain model**, not file converters between each other. Warnings and errors are consistent in both places.
 
-Auf Smartphones ist die Tabelle **primär**, Graph alternativ. Kein eigener Blockly-Editor in v1, auch wenn ein historisches Motivbild solche Blöcke zeigt.
+On smartphones, the table is **primary**, the graph an alternative. No separate Blockly editor in v1, even if a historical motif image shows such blocks.
 
-## F. Simulation und Debugger
+## F. Simulation and debugger
 
-Start, Pause/Fortsetzen, Stopp, Reset, Einzelschritt vorwärts/rückwärts, Geschwindigkeitsregler und optional Breakpoints erst nach stabiler Basisausführung. Der Debugger zeigt aktiven Zustand und Übergang, aktivierte Sensoren samt Wahrheitswerten, ausgeführte Aktionen, Koordinaten, Ausrichtung, Schrittzähler und fachlich genaue Fehlermeldungen. Historie speichert vollständige reproduzierbare Zustände und kann auf vorherige Snapshots zurückspringen. Größe/Limit der Historie dokumentieren.
+Start, pause/resume, stop, reset, single step forward/backward, speed control, and optionally breakpoints only after the basic execution is stable. The debugger shows the active state and transition, activated sensors with their truth values, executed actions, coordinates, orientation, step counter, and precise domain error messages. The history stores complete reproducible states and can jump back to previous snapshots. Document the size/limit of the history.
 
-Simulation läuft auf unveränderlichen Snapshots von Welt und Automat; Programmänderungen invalidieren oder beenden aktive Läufe, anstatt sie stillschweigend rückwirkend anzupassen. Rendering/Animationen sind nachgelagert und verändern nie den Kernzustand. Die vollständige Ausführung muss headless möglich sein.
+The simulation runs on immutable snapshots of world and automaton; program changes invalidate or end active runs instead of silently adjusting them retroactively. Rendering/animations come afterward and never change the core state. Complete execution must be possible headless.
 
-## G. Aufgaben-/Leveleditor
+## G. Task/level editor
 
-**Level = Metadaten + Hauptwelt + Erfolgskriterien + 0..N zusätzliche Testwelten + Schrittlimit + optionale Hinweise.** Jede Testwelt ist sichtbar, einzeln ausführbar und vollständig debuggbar; alle verwenden **denselben** Automaten, starten aber auf separaten Snapshots. Alle Pflichtwelten müssen erfolgreich und **regulär im Stop-Zustand** beendet werden. Verdeckte Prüfungstests sind explizit kein Release-1-Feature.
+**Level = metadata + main world + success criteria + 0..N additional test worlds + step limit + optional hints.** Every test world is visible, can be run on its own, and is fully debuggable; all use the **same** automaton but start on separate snapshots. All required worlds must end successfully and **regularly in the stop state**. Hidden exam tests are explicitly not a release 1 feature.
 
-Leveleditor für **alle**, als eigenständiger Modus: Welt bearbeiten, Metadaten, Ziele, Testwelten, Vorschau, Validierung, Duplizieren, Dateiimport/-export. Eingebaute Level nicht direkt editierbar; als neues eigenes Level kopierbar. Eigene Level mit fehlender Referenzlösung: `Lösbarkeit nicht bestätigt`.
+Level editor for **everyone**, as a separate mode: edit world, metadata, goals, test worlds, preview, validation, duplicating, file import/export. Built-in levels cannot be edited directly; they can be copied as a new custom level. Custom levels without a reference solution: `Lösbarkeit nicht bestätigt` (solvability not confirmed).
 
-**Eingebaute Level**: mindestens sechs, jedes mit maschinenlesbarem Referenz-Mealy-Automaten passend zur Levelrevision. Referenzautomat muss alle verpflichtenden Testwelten mit der **echten Core Engine in CI** bestehen, sonst Release-Blocker. Referenzautomat darf aus Lernansicht ausgeblendet und nur in Entwickler-Fixtures liegen. Einen allgemeinen Solver braucht v1 nicht.
+**Built-in levels**: at least six, each with a machine-readable reference Mealy automaton matching the level revision. The reference automaton must pass all required test worlds with the **real core engine in CI**, otherwise it is a release blocker. The reference automaton may be hidden from the learning view and kept only in developer fixtures. v1 does not need a general solver.
 
-## H. Lokale Daten und Austausch
+## H. Local data and exchange
 
-IndexedDB: Projektbibliothek, eigene Level, Level-Revisionen, Arbeitsstand und Fortschritt. Fortschrittsschlüssel mindestens `(levelId, levelRevision)` mit `notStarted/inProgress/completed`; nur alle bestandenen Pflichtwelten führen zu `completed`. Alte Revisionen behalten ihren Abschluss, neue nicht automatisch. Dateiimport/-export: `.pgworld.json`, `.pglevel.json`, `.pgproject.json`, `.pgpack.json` sowie ein umfassendes lokales Backup mit Fortschritt. Der Import ist schema-validiert, darf keine Codes ausführen und überschreibt nicht stillschweigend.
+IndexedDB: project library, custom levels, level revisions, work state, and progress. Progress key at least `(levelId, levelRevision)` with `notStarted/inProgress/completed`; only passing all required worlds leads to `completed`. Old revisions keep their completion; new ones do not get it automatically. File import/export: `.pgworld.json`, `.pglevel.json`, `.pgproject.json`, `.pgpack.json`, and a comprehensive local backup with progress. Import is schema-validated, must not execute any code, and never overwrites silently.
 
-Die Anwendung läuft nach Initialinstallation/erstem vollständigem Laden offline. Nutzer werden auf das Risiko von Browserdaten-Löschung/Deinstallation ohne Backup hingewiesen. Eine lokale Auto-Sicherung, Recovery-Strategie und Migrationspfade sind vorzusehen.
+After the initial installation/first complete load, the application runs offline. Users are warned about the risk of browser data deletion/uninstallation without a backup. A local auto-save, a recovery strategy, and migration paths are to be provided.
 
-## I. Plattformen und UX
+## I. Platforms and UX
 
-Gemeinsame React-/TypeScript-Codebasis, PixiJS-2D-Raster, React Flow, Vite/PWA, Capacitor für Android. Desktop: Welt/Automat/Debugger parallel sichtbar. Tablet: angepasste Zwei-Spalten- oder umschaltbare Ansichten. Smartphone: Welt, Tabelle, Graph, Debugger als klar erreichbare Arbeitsbereiche; Tabelle zuerst. Touch-Ziele groß, kein Hover-Zwang, sichtbare Fokuszustände, Tastaturnavigation, reduzierte Bewegung, Screenreader-Beschriftung und farbunabhängige Warnhinweise. 20×20-Felder müssen per Zoom/Pan plus Überblick zugänglich sein; kleine Sprites dürfen nicht unlesbar zusammengedrückt werden.
+Shared React/TypeScript code base, PixiJS 2D grid, React Flow, Vite/PWA, Capacitor for Android. Desktop: world/automaton/debugger visible side by side. Tablet: adapted two-column or switchable views. Smartphone: world, table, graph, debugger as clearly reachable work areas; table first. Large touch targets, no hover requirement, visible focus states, keyboard navigation, reduced motion, screen reader labels, and warnings that do not depend on color. 20×20 cells must be accessible through zoom/pan plus an overview; small sprites must not be squeezed until unreadable.
 
-Android v1: **Emulator** als verbindliches Testziel, keine echte Store-Veröffentlichung oder Signaturschlüssel in Git. Build und Installationsprozess dokumentieren. PWA-Offline-Verhalten und Android-Pause/Wiederaufnahme prüfen.
+Android v1: the **emulator** is the binding test target; no real store publication or signing keys in Git. Document the build and installation process. Check PWA offline behavior and Android pause/resume.
 
-## J. Grafikregeln
+## J. Graphics rules
 
-Soft Flat Cartoon (ca. 80 %) + warmer Storybook-Einfluss (ca. 20 %). Eigenständige Assets, konsistente Panda-Proportionen in Nord/Ost/Süd/West (Süd mit sichtbaren Augen), sanfte nachvollziehbare Animationen. **Blüte behält an jeder Stelle und in jedem Animationsstadium dieselbe Spielfeldgröße**; ein Sammeleffekt darf durch Position/Opacity entstehen, nicht Schrumpfen. Auf kleiner Kachel: Blüte deutlich kleiner als Panda; ein Felsen klar innerhalb einer Kachel; Bonsai ein eigenständiges Kübelobjekt. Bei Blüte + Panda oder Blüte + Bonsai wird die Blüte in verständlicher Überlagerung oder mit einer separaten unveränderten Größenanzeige sichtbar gehalten. Kein Boni-/Figurenüberdecken, das eine völlig falsche Belegung suggeriert. Bildreferenzen sind nicht spieltechnisch maßstabsgetreu.
+Soft flat cartoon (about 80%) + warm storybook influence (about 20%). Original assets, consistent panda proportions facing north/east/south/west (south with visible eyes), gentle, comprehensible animations. **A blossom keeps the same board size in every place and in every animation phase**; a collect effect may come from position/opacity, not shrinking. On a small tile: blossom clearly smaller than the panda; a rock clearly within one tile; bonsai a separate pot object. With blossom + panda or blossom + bonsai, the blossom stays visible in an understandable overlap or with a separate indicator at unchanged size. No covering of bonuses/figures that suggests a completely wrong occupancy. Reference images are not to scale for the game.
 
-## K. Lernfortschritt und Hilfen
+## K. Learning progress and help
 
-Interaktiver Einstieg vom manuellen Bewegen zum ersten Sensor-Transition-Automaten. Kein überfordernder Ersteinstieg mit allen Funktionen. In Aufgabenmodus Fortschrittsanzeige lokal, wiederholbare Level, optionale abgestufte Hinweise. Keine verpflichtenden Scores, Ranglisten oder künstlichen Gamification-Belohnungen.
+Interactive introduction from moving manually to the first sensor-transition automaton. No overwhelming first start with all features. In task mode, local progress display, repeatable levels, optional graded hints. No mandatory scores, leaderboards, or artificial gamification rewards.
 
-## L. Teststrategie und Abnahme
+## L. Test strategy and acceptance
 
-Vollständige Testabnahme: [`docs/testing/acceptance-matrix.md`](../testing/acceptance-matrix.md), [`docs/specification/acceptance-criteria.md`](acceptance-criteria.md). Core Engine mindestens 90 % Statement-/Branch-Coverage; Golden Tests inkl. Torus-Sensoren, Bonsai + Blüte, atomare Rollbacks; mehrere Testwelten und Reference-Automaton-CI; Browser E2E + visuelle Regression, Android-Emulator-Tests für Editor, Ausführung, Persistenz. Tests dürfen keine Funktion vortäuschen, die nur mocked ist.
+Complete test acceptance: [`docs/testing/acceptance-matrix.md`](../testing/acceptance-matrix.md), [`docs/specification/acceptance-criteria.md`](acceptance-criteria.md). Core engine at least 90% statement/branch coverage; golden tests including torus sensors, bonsai + blossom, atomic rollbacks; several test worlds and reference automaton CI; browser E2E + visual regression, Android emulator tests for editor, execution, persistence. Tests must not fake a function that is only mocked.
 
-## M. Versionierung, Sicherheit, Lizenzen
+## M. Versioning, security, licenses
 
-Semantisch versionierte JSON-Schemas und Migrationsprüfungen. JSON-Importgrenzen (Größe, Tiefe, Anzahl Knoten/Transitions/Welten) festlegen und testen. Keine Ausführung fremden Codes aus Leveldateien. Sicherheits- und Recovery-Dokumentation. Drittanbieter-Lizenzen für npm und Android inklusive Notice-Dateien prüfen und Git-versionieren. **Eigenes Projekt hat noch keine beschlossene Lizenz**, keine Root-`LICENSE` erzeugen. Keine fremden Kara- oder KaraWeb-Dateien verwenden.
+Semantically versioned JSON schemas and migration checks. Define and test JSON import limits (size, depth, number of nodes/transitions/worlds). No execution of foreign code from level files. Security and recovery documentation. Check third-party licenses for npm and Android including notice files and version them in Git. **Our own project has no license decided yet**; do not create a root `LICENSE`. Do not use any third-party Kara or KaraWeb files.
 
-## N. Explizite Nicht-Ziele v1
+## N. Explicit non-goals for v1
 
-Keine Multiuser-Funktion, Cloud, Prüfungsgeheimhaltung, Editor für andere Automatenarten, Inventar, kommerzielles Businessmodell, In-App-Purchases, Echtzeit-Multiplayer, alte Kara-Dateiimporte, Store-Release-Keys, native iOS-App oder Hintergrund-Sync.
+No multi-user function, cloud, exam secrecy, editor for other kinds of automata, inventory, commercial business model, in-app purchases, real-time multiplayer, import of old Kara files, store release keys, native iOS app, or background sync.

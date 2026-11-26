@@ -1,25 +1,25 @@
-# Funktionale Checkliste für die Implementierung
+# Functional checklist for the implementation
 
-**Nicht abhaken, bevor implementiert und überprüft.**
+**Do not tick off before it is implemented and verified.**
 
-- [ ] Einzige Core-Engine mit definierter Welt-Semantik und Torus-Rändern
-- [ ] Genau fünf Sensoren und fünf Aktionen, richtiges Bonsai-Schieben
-- [ ] 0–5 aktivierte Sensoren pro normalem Zustand und `any`-Validierung
-- [ ] Mealy-Automat: Start-, normaler und Stop-Zustand, atomare Schritte mit höchstens einer Aktion je Regel (PD-011)
-- [ ] Headless Runner mit Status und Schrittlimit
-- [ ] Spielfeld-Grafik inkl. Panda in 4 Richtungen, Blüten mit konstanter Größe
-- [ ] Welteditor inkl. Objektpalette, Pan/Zoom, Undo/Redo und Validierung
-- [ ] Grafischer Automateneditor inkl. Kanten/Loops/Start/Stop
-- [ ] Vollständig synchronisierte Übergangstabelle
-- [ ] Start/Pause/Stop/Reset/Einzelschritt vor/zurück und Debugger
-- [ ] Aufgabenmodus, sechs mitgelieferte Level und referenzierte CI-Lösungen
-- [ ] Öffentlich zugänglicher Leveleditor als eigenständiger Modus
-- [ ] Zusätzliche Testwelten offen, getrennt, einzeln vollständig debugbar
-- [ ] Ergebnisübersicht für alle Pflichtwelten; `completed` nur bei Gesamterfolg
-- [ ] Lokale Projekt- und Levelbibliothek, Fortschritt pro Revision
-- [ ] JSON-Export/Import und konfliktbewusstes vollständiges Backup
-- [ ] Responsive Desktop-/Tablet-/Smartphone-Layouts mit Table-first auf Telefonen
-- [ ] Deutsche UI mit i18n-Schlüsseln, Barrierefreiheits-Grundlagen
-- [ ] PWA offline sowie Android-Projekt mit dokumentiertem Emulator-Test
-- [ ] Lizenzbericht und Notices für tatsächliche installierte Abhängigkeiten
-- [ ] Reproduzierbares Lockfile, CI, Dokumentation, ADRs und echte Git-Commits
+- [ ] A single core engine with defined world semantics and torus edges
+- [ ] Exactly five sensors and five actions, correct bonsai pushing
+- [ ] 0–5 activated sensors per normal state and `any` validation
+- [ ] Mealy automaton: start, normal, and stop state, atomic steps with at most one action per rule (PD-011)
+- [ ] Headless runner with status and step limit
+- [ ] Board graphics including panda in 4 directions, blossoms with constant size
+- [ ] World editor including object palette, pan/zoom, undo/redo, and validation
+- [ ] Graphical automaton editor including edges/loops/start/stop
+- [ ] Fully synchronized transition table
+- [ ] Start/pause/stop/reset/single step forward/back and debugger
+- [ ] Task mode, six shipped levels, and referenced CI solutions
+- [ ] Publicly accessible level editor as a separate mode
+- [ ] Additional test worlds open, separate, each fully debuggable
+- [ ] Result overview for all required worlds; `completed` only on overall success
+- [ ] Local project and level library, progress per revision
+- [ ] JSON export/import and conflict-aware complete backup
+- [ ] Responsive desktop/tablet/smartphone layouts with table-first on phones
+- [ ] German UI with i18n keys, accessibility basics
+- [ ] PWA offline and Android project with documented emulator test
+- [ ] License report and notices for the dependencies actually installed
+- [ ] Reproducible lockfile, CI, documentation, ADRs, and real Git commits

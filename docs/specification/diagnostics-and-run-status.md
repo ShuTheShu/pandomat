@@ -1,8 +1,8 @@
-# Diagnosen, Fehlercodes und Laufstatus (v1)
+# Diagnostics, error codes, and run status (v1)
 
-**Status: Normativ** (konkretisiert PD-005 bis PD-007 und `game-semantics.md`). Codes sind stabile englische Bezeichner in `SCREAMING_SNAKE_CASE`. Sie erscheinen in Engine-Ergebnissen, Testergebnissen und Golden-Fixtures und werden nie umbenannt, nur ergänzt. Jeder Code hat die i18n-Keys `diagnostic.<CODE>.title` und `diagnostic.<CODE>.detail` (ADR-023); ein Test stellt sicher, dass für jeden Code beide Keys existieren.
+**Status: Normative** (refines PD-005 to PD-007 and `game-semantics.md`). Codes are stable English identifiers in `SCREAMING_SNAKE_CASE`. They appear in engine results, test results, and golden fixtures, and are never renamed, only added. Every code has the i18n keys `diagnostic.<CODE>.title` and `diagnostic.<CODE>.detail` (ADR-023); a test ensures that both keys exist for every code.
 
-## 1. Form einer Diagnose
+## 1. Shape of a diagnostic
 
 ```ts
 type Diagnostic = {
@@ -13,118 +13,118 @@ type Diagnostic = {
 };
 ```
 
-Laufzeitfehler tragen zusätzlich den Schrittkontext `{ step, stateId, transitionId, actionIndex? }`. `step` ist der **versuchte** Schritt (1-basiert); der Schrittzähler des Laufs bleibt beim letzten erfolgreichen Schritt (PD-005). Koordinaten werden in Parametern immer als `x`, `y` (0-basiert wie in den Dateien) übergeben; die UI zeigt sie als „(x | y)“ und beschriftet die Rasterachsen entsprechend.
+Runtime errors also carry the step context `{ step, stateId, transitionId, actionIndex? }`. `step` is the **attempted** step (1-based); the run's step counter stays at the last successful step (PD-005). Coordinates are always passed in parameters as `x`, `y` (0-based as in the files); the UI shows them as „(x | y)“ and labels the grid axes accordingly.
 
-## 2. Laufzeitfehler
+## 2. Runtime errors
 
-| Code | Auslöser | Parameter |
+| Code | Trigger | Parameters |
 |---|---|---|
-| `BLOCKED_BY_ROCK` | `move` auf ein Feld mit Felsen | `x`, `y`, `direction` |
-| `CANNOT_PUSH_BONSAI` | Feld hinter dem Bonsai ist durch Felsen, Bonsai oder Panda belegt | `x`, `y` (Zielfeld des Bonsais), `blockedBy: rock \| bonsai \| panda` |
-| `NO_BLOSSOM_HERE` | `pickBlossom` ohne Blüte auf dem Pandafeld | `x`, `y` |
-| `BLOSSOM_ALREADY_PRESENT` | `placeBlossom` auf einem Feld mit Blüte | `x`, `y` |
-| `NO_MATCHING_TRANSITION` | Keine Transition des aktuellen Zustands passt | `stateId`, Sensorwerte |
-| `AMBIGUOUS_TRANSITION` | Mehr als eine Transition passt – nur bei unvalidiertem Automaten über die Engine-API erreichbar (PD-006) | `transitionIds` |
-| `UNDECIDED_AT_END_OF_WORD` | Akzeptor, Hilfestufe 1–2: Das Wort endet in einem Zustand ohne Wortende-Entscheidung (PD-012) | `step`, `stateId` |
+| `BLOCKED_BY_ROCK` | `move` onto a cell with a rock | `x`, `y`, `direction` |
+| `CANNOT_PUSH_BONSAI` | The cell behind the bonsai is occupied by a rock, bonsai, or panda | `x`, `y` (target cell of the bonsai), `blockedBy: rock \| bonsai \| panda` |
+| `NO_BLOSSOM_HERE` | `pickBlossom` without a blossom on the panda's cell | `x`, `y` |
+| `BLOSSOM_ALREADY_PRESENT` | `placeBlossom` on a cell with a blossom | `x`, `y` |
+| `NO_MATCHING_TRANSITION` | No transition of the current state matches | `stateId`, sensor values |
+| `AMBIGUOUS_TRANSITION` | More than one transition matches – reachable only with an unvalidated automaton through the engine API (PD-006) | `transitionIds` |
+| `UNDECIDED_AT_END_OF_WORD` | Acceptor, help stage 1–2: the word ends in a state without an end-of-word decision (PD-012) | `step`, `stateId` |
 
-## 3. Automatenvalidierung
+## 3. Automaton validation
 
-Die Validierung läuft in **zwei Phasen**. Phase 2 läuft nur, wenn Phase 1 keine Fehler ergibt; so bleiben Überlappungs- und Erreichbarkeitsaussagen eindeutig.
+Validation runs in **two phases**. Phase 2 runs only if phase 1 yields no errors; this keeps statements about overlap and reachability unambiguous.
 
-**Phase 1 – Struktur (Fehler):**
+**Phase 1 – structure (errors):**
 
-| Code | Bedeutung |
+| Code | Meaning |
 |---|---|
-| `LIMIT_EXCEEDED` | Eine Grenze aus PD-007 ist überschritten (`limit`, `actual`, `max`) |
-| `START_STATE_UNKNOWN` | `startStateId` verweist auf keinen normalen Zustand |
-| `RESERVED_STATE_ID` | Ein normaler Zustand verwendet die ID `STOP` |
-| `DUPLICATE_STATE_ID` / `DUPLICATE_TRANSITION_ID` | ID mehrfach vergeben |
-| `TRANSITION_FROM_STOP` | Transition mit `from: "STOP"` |
-| `TRANSITION_FROM_UNKNOWN` / `TRANSITION_TO_UNKNOWN` | Quelle bzw. Ziel ist weder ein normaler Zustand noch (beim Ziel) `STOP` |
-| `CONDITION_ON_UNSELECTED_SENSOR` | Bedingung auf einem Sensor, den der Quellzustand nicht ausgewählt hat |
-| `CONDITION_MISSING_SENSOR` | Ein ausgewählter Sensor fehlt in der Bedingung (PD-006: jeder ausgewählte Sensor genau einmal) |
-| `ACCEPTOR_SENSOR_NOT_ALLOWED` | Akzeptor: Ein Zustand wählt andere Sensoren als genau `blossomKind` (PD-012) |
-| `ACCEPTOR_ACTION_NOT_ALLOWED` | Akzeptor: Die Aktion einer Transition ist nicht genau `move` |
-| `ACCEPTOR_STOP_NOT_ALLOWED` | Akzeptor: Transition nach `STOP` |
-| `ACCEPTING_ON_MEALY` | `accepting` an einem Zustand eines Mealy-Automaten |
+| `LIMIT_EXCEEDED` | A limit from PD-007 is exceeded (`limit`, `actual`, `max`) |
+| `START_STATE_UNKNOWN` | `startStateId` does not refer to a normal state |
+| `RESERVED_STATE_ID` | A normal state uses the ID `STOP` |
+| `DUPLICATE_STATE_ID` / `DUPLICATE_TRANSITION_ID` | ID assigned more than once |
+| `TRANSITION_FROM_STOP` | Transition with `from: "STOP"` |
+| `TRANSITION_FROM_UNKNOWN` / `TRANSITION_TO_UNKNOWN` | Source or target is neither a normal state nor (for the target) `STOP` |
+| `CONDITION_ON_UNSELECTED_SENSOR` | Condition on a sensor that the source state has not selected |
+| `CONDITION_MISSING_SENSOR` | A selected sensor is missing from the condition (PD-006: every selected sensor exactly once) |
+| `ACCEPTOR_SENSOR_NOT_ALLOWED` | Acceptor: a state selects sensors other than exactly `blossomKind` (PD-012) |
+| `ACCEPTOR_ACTION_NOT_ALLOWED` | Acceptor: the action of a transition is not exactly `move` |
+| `ACCEPTOR_STOP_NOT_ALLOWED` | Acceptor: transition to `STOP` |
+| `ACCEPTING_ON_MEALY` | `accepting` on a state of a Mealy automaton |
 
-**Phase 2 – Semantik:**
+**Phase 2 – semantics:**
 
-| Code | Schwere | Bedeutung |
+| Code | Severity | Meaning |
 |---|---|---|
-| `OVERLAPPING_TRANSITIONS` | Fehler | Zwei Transitionen desselben Zustands sind gleichzeitig anwendbar (Definition: `game-semantics.md` §5). Eine Diagnose je Paar, `transitionIds` lexikografisch sortiert. |
-| `MULTIPLE_ACTIONS` | Fehler | Eine Transition hat mehr als eine Aktion (`count`, `max`; PD-011). Dateien dürfen bis zu 20 Aktionen je Transition enthalten (Format-Grenze, Phase 1); ausführbar ist nur höchstens eine. Der Editor bietet „In Einzelschritte aufteilen“ an (`splitActions`). |
-| `INCOMPLETE_COVERAGE` | Warnung | Mindestens eine der `2^k` Sensorbelegungen eines Zustands hat keine Transition (`stateId`, `missingCount`) |
-| `UNREACHABLE_STATE` | Warnung | Zustand ist vom Startzustand über Transitionen nicht erreichbar |
-| `STOP_UNREACHABLE` | Warnung | Vom Startzustand aus führt keine Transition nach `STOP`; das Programm kann nie normal enden |
-| `DUPLICATE_STATE_NAME` | Warnung | Zwei Zustände haben nach Trimmen und ohne Groß-/Kleinschreibung denselben Namen |
+| `OVERLAPPING_TRANSITIONS` | Error | Two transitions of the same state are applicable at the same time (definition: `game-semantics.md` §5). One diagnostic per pair, `transitionIds` sorted lexicographically. |
+| `MULTIPLE_ACTIONS` | Error | A transition has more than one action (`count`, `max`; PD-011). Files may contain up to 20 actions per transition (format limit, phase 1); at most one is executable. The editor offers „In Einzelschritte aufteilen“ (split into single steps) (`splitActions`). |
+| `INCOMPLETE_COVERAGE` | Warning | At least one of the `2^k` sensor assignments of a state has no transition (`stateId`, `missingCount`) |
+| `UNREACHABLE_STATE` | Warning | The state cannot be reached from the start state via transitions |
+| `STOP_UNREACHABLE` | Warning | No transition leads from the start state to `STOP`; the program can never end normally |
+| `DUPLICATE_STATE_NAME` | Warning | Two states have the same name after trimming and ignoring case |
 
-Akzeptoren werden mit Alphabet und Hilfestufe ihres Levels oder Projekts geprüft (PD-012). Statt `INCOMPLETE_COVERAGE` und `STOP_UNREACHABLE` gilt:
+Acceptors are checked with the alphabet and help stage of their level or project (PD-012). Instead of `INCOMPLETE_COVERAGE` and `STOP_UNREACHABLE`, the following applies:
 
-| Code | Schwere | Bedeutung |
+| Code | Severity | Meaning |
 |---|---|---|
-| `ACCEPTOR_INCOMPLETE` | Warnung | Nur Hilfestufe 1–3: Für ein Zeichen des Alphabets fehlt in einem Zustand die Regel (`symbol`). Verhindert in diesen Stufen den Abschluss des Levels. |
-| `END_OF_WORD_UNDECIDED` | Warnung | Nur Hilfestufe 1–2: Ein Zustand hat noch keine Wortende-Entscheidung (`stateId`). Verhindert den Abschluss. |
-| `SYMBOL_NOT_IN_ALPHABET` | Warnung | Eine Regel nennt ein Zeichen, das im Alphabet nicht vorkommt (`symbol`) |
-| `NO_ACCEPTING_STATE` | Warnung | Kein erreichbarer Zustand ist ein Ja-Zustand; der Automat sagt immer Nein |
+| `ACCEPTOR_INCOMPLETE` | Warning | Help stage 1–3 only: a state lacks the rule for a symbol of the alphabet (`symbol`). In these stages it prevents completing the level. |
+| `END_OF_WORD_UNDECIDED` | Warning | Help stage 1–2 only: a state has no end-of-word decision yet (`stateId`). Prevents completion. |
+| `SYMBOL_NOT_IN_ALPHABET` | Warning | A rule names a symbol that does not occur in the alphabet (`symbol`) |
+| `NO_ACCEPTING_STATE` | Warning | No reachable state is a yes state; the automaton always says no |
 
-Die Schwere ist je Code fest; die Hilfestufe entscheidet nur, ob ein Code gemeldet wird.
+The severity is fixed per code; the help stage only decides whether a code is reported.
 
-## 3a. Abgelehnte Editor-Aktionen
+## 3a. Rejected editor actions
 
-`CANNOT_REMOVE_LAST_STATE` – der einzige normale Zustand kann nicht gelöscht werden (ein Automat hat mindestens einen Zustand, PD-006). Grenzen aus PD-007 beim Bearbeiten melden `LIMIT_EXCEEDED`. Unbekannte IDs in Editorbefehlen sind Programmierfehler und keine Diagnosen.
+`CANNOT_REMOVE_LAST_STATE` – the only normal state cannot be deleted (an automaton has at least one state, PD-006). Limits from PD-007 while editing report `LIMIT_EXCEEDED`. Unknown IDs in editor commands are programming errors, not diagnostics.
 
-## 4. Weltvalidierung (Fehler)
+## 4. World validation (errors)
 
-`WORLD_SIZE_OUT_OF_RANGE` (Breite/Höhe außerhalb 3–20), `OBJECT_OUT_OF_BOUNDS`, `DUPLICATE_OBJECT` (gleiche Koordinate in derselben Ebene), `OVERLAP_PANDA_ROCK`, `OVERLAP_PANDA_BONSAI`, `OVERLAP_ROCK_BONSAI`, `OVERLAP_ROCK_BLOSSOM`. Panda/Blüte und Bonsai/Blüte sind zulässig. Dekorationen werden nicht auf Belegung geprüft.
+`WORLD_SIZE_OUT_OF_RANGE` (width/height outside 3–20), `OBJECT_OUT_OF_BOUNDS`, `DUPLICATE_OBJECT` (same coordinate in the same layer), `OVERLAP_PANDA_ROCK`, `OVERLAP_PANDA_BONSAI`, `OVERLAP_ROCK_BONSAI`, `OVERLAP_ROCK_BLOSSOM`. Panda/blossom and bonsai/blossom are allowed. Decorations are not checked for occupancy.
 
-## 5. Levelvalidierung
+## 5. Level validation
 
-Akzeptor-Level (PD-012): Fehler `ACCEPTOR_SPEC_MISMATCH` (Modus und Angaben passen nicht zusammen, ungültiges Alphabet, Testwelten vorhanden), `DUPLICATE_WORD`, `WORD_SYMBOL_NOT_IN_ALPHABET`, `NO_MAIN_TEST_CASE` (keine Wörter), `LIMIT_EXCEEDED` (`wordsMax`, `wordLengthMax`); Warnungen `NO_POSITIVE_EXAMPLE`, `NO_NEGATIVE_EXAMPLE`. Der Level-Checker meldet `AUTOMATON_KIND_MISMATCH`, wenn die Art des Automaten nicht zum Modus passt.
+Acceptor levels (PD-012): errors `ACCEPTOR_SPEC_MISMATCH` (mode and data do not match, invalid alphabet, test worlds present), `DUPLICATE_WORD`, `WORD_SYMBOL_NOT_IN_ALPHABET`, `NO_MAIN_TEST_CASE` (no words), `LIMIT_EXCEEDED` (`wordsMax`, `wordLengthMax`); warnings `NO_POSITIVE_EXAMPLE`, `NO_NEGATIVE_EXAMPLE`. The level checker reports `AUTOMATON_KIND_MISMATCH` if the kind of automaton does not match the mode.
 
-Fehler (andere Level): `NO_MAIN_TEST_CASE`, `MULTIPLE_MAIN_TEST_CASES`, `MAIN_TEST_CASE_NOT_REQUIRED`, `DUPLICATE_TEST_CASE_ID`, `MISSING_HALTED_NORMALLY`, `CRITERION_OUT_OF_BOUNDS` sowie alle Weltfehler je Testwelt (`target.kind = testCase`). Warnung: `CONFLICTING_CRITERIA` (z. B. zwei verschiedene `pandaAt` oder `pandaFacing` in derselben Testwelt).
+Errors (other levels): `NO_MAIN_TEST_CASE`, `MULTIPLE_MAIN_TEST_CASES`, `MAIN_TEST_CASE_NOT_REQUIRED`, `DUPLICATE_TEST_CASE_ID`, `MISSING_HALTED_NORMALLY`, `CRITERION_OUT_OF_BOUNDS`, and all world errors per test world (`target.kind = testCase`). Warning: `CONFLICTING_CRITERIA` (e.g., two different `pandaAt` or `pandaFacing` in the same test world).
 
-„Lösbarkeit nicht bestätigt“ ist **keine** Diagnose, sondern ein Levelstatus (PD-003).
+„Lösbarkeit nicht bestätigt“ (solvability not confirmed) is **not** a diagnostic but a level status (PD-003).
 
 ## 6. Import
 
-`FILE_TOO_LARGE`, `INVALID_JSON`, `JSON_TOO_DEEP`, `UNKNOWN_FORMAT`, `UNSUPPORTED_SCHEMA_VERSION` (höher als bekannt → ablehnen; niedriger → migrieren), `SCHEMA_VIOLATION` (`path` als JSON Pointer), `LIMIT_EXCEEDED`. ID-Konflikte sind keine Fehler, sondern führen in den Konfliktdialog (Behalten / Umbenennen / Ersetzen nach ausdrücklicher Bestätigung).
+`FILE_TOO_LARGE`, `INVALID_JSON`, `JSON_TOO_DEEP`, `UNKNOWN_FORMAT`, `UNSUPPORTED_SCHEMA_VERSION` (higher than known → reject; lower → migrate), `SCHEMA_VIOLATION` (`path` as a JSON Pointer), `LIMIT_EXCEEDED`. ID conflicts are not errors; they lead to the conflict dialog (keep / rename / replace after explicit confirmation).
 
-## 7. Laufstatus der Simulation
+## 7. Run status of the simulation
 
-| Status | Terminal | Bedeutung |
+| Status | Terminal | Meaning |
 |---|---|---|
-| `ready` | nein | Initialer Snapshot, Schritt 0 |
-| `running` | nein | Automatische Schrittfolge aktiv (Takt liegt außerhalb von `core`/`simulation`) |
-| `paused` | nein | Angehalten, fortsetzbar |
-| `haltedNormally` | ja | Stop-Zustand erreicht |
-| `stoppedByUser` | ja | Manuell beendet; erfüllt nie `haltedNormally` |
-| `error` | ja | Laufzeitfehler (Abschnitt 2), Welt/Zustand wie vor dem fehlgeschlagenen Schritt |
-| `stepLimitExceeded` | ja | `maxSteps` erreicht ohne Stop (PD-005) |
+| `ready` | no | Initial snapshot, step 0 |
+| `running` | no | Automatic stepping active (the clock lies outside `core`/`simulation`) |
+| `paused` | no | Paused, can be resumed |
+| `haltedNormally` | yes | Stop state reached |
+| `stoppedByUser` | yes | Ended manually; never satisfies `haltedNormally` |
+| `error` | yes | Runtime error (section 2), world/state as before the failed step |
+| `stepLimitExceeded` | yes | `maxSteps` reached without stop (PD-005) |
 
-Übergänge:
+Transitions:
 
-- `ready` → `running` (Start) oder → `paused` / terminal (Einzelschritt).
-- `running` → `paused` (Pause) oder → terminal (Ergebnis eines Schritts).
-- `paused` → `running` (Fortsetzen) oder → `paused` / terminal (Einzelschritt).
-- `running` / `paused` → `stoppedByUser` (Stopp).
-- jeder Status → `ready` (Reset auf den initialen Snapshot).
-- jeder Status mit Schritt > 0 → `paused` beim vorherigen Snapshot (Rückwärtsschritt, auch aus terminalen Status). Der zukünftige Pfad wird erst verworfen, wenn danach ein neuer Schritt ausgeführt wird (`game-semantics.md` §7).
+- `ready` → `running` (start) or → `paused` / terminal (single step).
+- `running` → `paused` (pause) or → terminal (result of a step).
+- `paused` → `running` (resume) or → `paused` / terminal (single step).
+- `running` / `paused` → `stoppedByUser` (stop).
+- any status → `ready` (reset to the initial snapshot).
+- any status with step > 0 → `paused` at the previous snapshot (step backward, also from terminal statuses). The future path is discarded only when a new step is executed afterward (`game-semantics.md` §7).
 
-„Veraltet“ (PD-006) ist ein zusätzliches Merkmal eines Laufs, kein eigener Status: Ein veralteter Lauf erlaubt nur noch Ansehen der Historie und Reset.
+„Veraltet“ (stale, PD-006) is an additional property of a run, not a status of its own: a stale run only allows viewing the history and resetting.
 
-## 8. Ergebnis einer Testwelt
+## 8. Result of a test world
 
-| Ergebnis | Bedingung |
+| Result | Condition |
 |---|---|
-| `pass` | `haltedNormally` und alle Kriterien erfüllt |
-| `fail` | `haltedNormally`, aber mindestens ein Kriterium verfehlt (`failedCriteria` mit Index und Typ) |
-| `error` | Laufstatus `error` (mit Diagnose) |
-| `stepLimitExceeded` | Laufstatus `stepLimitExceeded` |
-| `cancelled` | „Alle Welten testen“ vom Benutzer abgebrochen |
+| `pass` | `haltedNormally` and all criteria met |
+| `fail` | `haltedNormally`, but at least one criterion missed (`failedCriteria` with index and type) |
+| `error` | Run status `error` (with diagnostic) |
+| `stepLimitExceeded` | Run status `stepLimitExceeded` |
+| `cancelled` | „Alle Welten testen“ (test all worlds) cancelled by the user |
 
-Ein Ergebnisdatensatz enthält `levelId`, `levelRevision`, `levelHash`, `automatonHash` (ADR-020), `testCaseId`, Ergebnis, Schrittanzahl und ggf. Diagnose. Stimmt einer der Hashes nicht mehr mit dem aktuellen Stand überein, gilt das Ergebnis als ungültig. `completed` (PD-004) setzt `pass` für **alle** Testwelten mit `required: true` voraus.
+A result record contains `levelId`, `levelRevision`, `levelHash`, `automatonHash` (ADR-020), `testCaseId`, the result, the step count, and a diagnostic if any. If one of the hashes no longer matches the current state, the result is invalid. `completed` (PD-004) requires `pass` for **all** test worlds with `required: true`.
 
-## 9. Golden-Fixtures
+## 9. Golden fixtures
 
-`fixtures/golden/automaton-cases.json` enthält normative Fälle zu Abschnitt 3 und 7. Fehlercodes werden dort als sortierte Menge verglichen. Codes, die nur bei schemawidrigen Eingaben auftreten können (`RESERVED_STATE_ID`, `TRANSITION_FROM_STOP`, `AMBIGUOUS_TRANSITION`), werden als TypeScript-Unit-Tests über die Engine-API abgedeckt.
+`fixtures/golden/automaton-cases.json` contains normative cases for sections 3 and 7. Error codes are compared there as a sorted set. Codes that can only occur with input that violates the schema (`RESERVED_STATE_ID`, `TRANSITION_FROM_STOP`, `AMBIGUOUS_TRANSITION`) are covered as TypeScript unit tests through the engine API.

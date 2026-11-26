@@ -1,14 +1,14 @@
-# Nichtfunktionale Anforderungen
+# Nonfunctional requirements
 
-- **Determinismus:** identischer Welt-/Automatensnapshot plus identischer Schritt-Input ergibt bitweise gleichwertigen serialisierbaren Nachfolgezustand.
-- **Mobilität:** Desktopbrowser, Android-Handy und -Tablet über dieselbe Codebasis; dokumentierter Emulator-Smoke-Test.
-- **Offline:** Nach erfolgreichem erstmaligem Laden bzw. Android-Installation volle Spiel- und Editorfunktion ohne Netz; lokale Projekte verfügbar.
-- **Leistung:** 20×20 Welt wird auf typischen aktuellen Geräten flüssig dargestellt, auch mit Dekoration und sichtbarem Debugger; bei Performanceproblemen gezielt messen statt willkürliche FPS versprechen.
-- **Eingabesicherheit:** JSON-Import nie `eval`/dynamische Codeausführung; Größenlimits, Schema, eindeutige IDs, integer Koordinaten und Versionsprüfung. Endlosläufe durch Schrittkontingent/Stop begrenzen.
-- **Datenschutz:** kein Nutzerkonto, keine Analytik, keine Cloud, keine Drittanbieter-Tracking-SDKs; lokaler Fortschritt und Export möglich.
-- **Zuverlässigkeit:** atomare Aktionen, Undo/Redo, Recovery, keine stillen Speicherkonflikte.
-- **Wartbarkeit:** strenge TypeScript-Typen, Fachlogik frameworkfrei, klare Module, ADRs, Unit-/Integrations-/E2E-Tests.
-- **Testabdeckung:** Core >=90 % Statement/Branch; breite Golden-/Property-basierte Tests; visuelle Regression einschließlich Sprite-Skalierung.
-- **Lokalisierbarkeit:** deutsche UI vollständig über Key-basierte Übersetzungsdateien; keine fest kodierten UI-Texte in Komponenten.
-- **Lizenzcompliance:** exakte Versionen, Abhängigkeiten, korrekte Notices für npm und Android im Repo; Projektlizenz offen.
-- **Barrierefreiheit:** Fokus, Tastatur, alternative Tabellenbedienung, Kontraste, Reduced Motion und dynamische Statuslabels.
+- **Determinism:** an identical world/automaton snapshot plus identical step input yields a bitwise equivalent serializable successor state.
+- **Mobility:** desktop browser, Android phone, and Android tablet from the same code base; documented emulator smoke test.
+- **Offline:** after a successful first load or Android installation, full game and editor functionality without a network; local projects available.
+- **Performance:** a 20×20 world renders smoothly on typical current devices, also with decoration and a visible debugger; if there are performance problems, measure specifically instead of promising arbitrary FPS.
+- **Input security:** JSON import never uses `eval`/dynamic code execution; size limits, schema, unique IDs, integer coordinates, and version check. Endless runs are limited by a step quota/stop.
+- **Privacy:** no user account, no analytics, no cloud, no third-party tracking SDKs; local progress and export possible.
+- **Reliability:** atomic actions, undo/redo, recovery, no silent storage conflicts.
+- **Maintainability:** strict TypeScript types, framework-free domain logic, clear modules, ADRs, unit/integration/E2E tests.
+- **Test coverage:** core >=90% statement/branch; broad golden/property-based tests; visual regression including sprite scaling.
+- **Localizability:** German UI entirely through key-based translation files; no hard-coded UI texts in components.
+- **License compliance:** exact versions, dependencies, correct notices for npm and Android in the repo; project license open.
+- **Accessibility:** focus, keyboard, alternative table operation, contrasts, reduced motion, and dynamic status labels.

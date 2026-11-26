@@ -1,88 +1,88 @@
-# Normative Semantik der Panda-Garden-Engine (v1)
+# Normative semantics of the Panda Garden engine (v1)
 
-**Verbindliches Fachmodell.** Dieses Dokument definiert Logik unabhängig von UI, Grafik, Framework, Geschwindigkeit und Plattform. Ziel: eindeutige Implementierbarkeit und reproduzierbare Tests.
+**Binding domain model.** This document defines the logic independently of UI, graphics, framework, speed, and platform. Goal: an unambiguous implementation and reproducible tests.
 
-## 1. Koordinaten und Topologie
+## 1. Coordinates and topology
 
-`width >= 3`, `height >= 3`; `(0,0)` oben links; `x` nach rechts, `y` nach unten; Richtungen `north (0,-1)`, `east (1,0)`, `south (0,1)`, `west (-1,0)`; Rotationen im Uhrzeigersinn nach `turnRight`.
+`width >= 3`, `height >= 3`; `(0,0)` top left; `x` to the right, `y` downward; directions `north (0,-1)`, `east (1,0)`, `south (0,1)`, `west (-1,0)`; `turnRight` rotates clockwise.
 
-`wrap(n,m) = ((n % m) + m) % m`, jedes Ergebnis im gültigen Raster. Bewegung, Richtungssensoren und die beiden Zielprüfungen beim Bonsai-Schieben benutzen dieselbe Wrap-Operation. Ein Randübertritt zählt **als ein Schritt**.
+`wrap(n,m) = ((n % m) + m) % m`; every result lies in the valid grid. Movement, direction sensors, and the two target checks when pushing a bonsai use the same wrap operation. Crossing an edge counts **as one step**.
 
-## 2. Weltzustand
+## 2. World state
 
-Jeder Weltzustand besitzt Panda-Position/-Richtung, Menge von Felsen, Menge von Bonsai-Koordinaten, Menge von Blüten-Koordinaten (jede Blüte mit einer **Sorte**: `pink` = Standard-Kirschblüte, im Format weggelassen, oder `white`, PD-012) und dekorative Metadaten getrennt davon. Es gibt **genau einen Panda**, keine doppelten Felsen/Bonsais/Blüten pro Koordinate. Ein Felsen schließt Panda, Bonsai und Blüte auf demselben Feld aus. Panda und Bonsai dürfen nie dasselbe Feld belegen. Eine Blüte darf mit Panda **oder** Bonsai dasselbe Feld belegen (nicht mit Felsen). Dekorationen verändern niemals Kollisionslogik.
+Every world state has the panda's position/direction, a set of rocks, a set of bonsai coordinates, a set of blossom coordinates (each blossom with a **kind**: `pink` = default cherry blossom, omitted in the format, or `white`, PD-012), and, separately, decorative metadata. There is **exactly one panda**, and no duplicate rocks/bonsais/blossoms per coordinate. A rock excludes panda, bonsai, and blossom on the same cell. Panda and bonsai may never occupy the same cell. A blossom may share a cell with the panda **or** a bonsai (not with a rock). Decorations never change collision logic.
 
-## 3. Sensoren
+## 3. Sensors
 
-- `rockFront`: Felsen auf dem unmittelbaren Nachbarfeld in Blickrichtung.
-- `rockLeft`: Felsen auf dem unmittelbaren Nachbarfeld links relativ zur Blickrichtung.
-- `rockRight`: Felsen auf dem unmittelbaren Nachbarfeld rechts relativ zur Blickrichtung.
-- `bonsaiFront`: Bonsai auf dem unmittelbaren Nachbarfeld in Blickrichtung.
-- `onBlossom`: eine Blüte (jeder Sorte) unter dem Panda auf seiner aktuellen Koordinate.
-- `blossomKind` („Blüte?“, PD-012): die Sorte der Blüte unter dem Panda: `none`, `pink` oder `white`. Er ist der einzige Sensor mit drei Antworten; Bedingungen sind ein Wert oder `any`, und Abdeckungen rechnen mit dem Produkt der Wertebereiche.
+- `rockFront`: rock on the immediately adjacent cell in the facing direction.
+- `rockLeft`: rock on the immediately adjacent cell to the left of the facing direction.
+- `rockRight`: rock on the immediately adjacent cell to the right of the facing direction.
+- `bonsaiFront`: bonsai on the immediately adjacent cell in the facing direction.
+- `onBlossom`: a blossom (of any kind) under the panda on its current coordinate.
+- `blossomKind` („Blüte?“ (Blossom?), PD-012): the kind of blossom under the panda: `none`, `pink`, or `white`. It is the only sensor with three answers; conditions are one value or `any`, and coverage counts with the product of the value ranges.
 
-Die fünf anderen Sensoren antworten mit ja/nein.
+The five other sensors answer yes/no.
 
-Ein Bonsai gilt für `rockFront` **nicht** als Felsen. Die Belegung einer Blüte unter einem Bonsai wird nicht durch einen zusätzlichen Sensor erfassbar, bevor der Bonsai verschoben wurde. Alle Sensoren betrachten denselben Snapshot **vor** Aktionen. Kein Sensor liefert Zahlen oder Inventarinhalte.
+A bonsai does **not** count as a rock for `rockFront`. A blossom lying under a bonsai cannot be detected by an additional sensor before the bonsai has been moved. All sensors look at the same snapshot **before** actions. No sensor returns numbers or inventory contents.
 
-## 4. Aktionen
+## 4. Actions
 
-`turnLeft` / `turnRight`: lediglich Richtungsänderung um 90°; keine Positionsänderung.
+`turnLeft` / `turnRight`: only a 90° change of direction; no change of position.
 
 `move`:
-1. Bestimme das Nachbarfeld in Blickrichtung mit Wrap.
-2. Ist dort Felsen → Fehler `BLOCKED_BY_ROCK`.
-3. Ist dort Bonsai → ermittle dahinter das nächste Feld mit Wrap; ist dort Felsen, Bonsai oder Panda → Fehler `CANNOT_PUSH_BONSAI`; andernfalls verschiebe Bonsai auf dieses Feld, anschließend Panda auf das ursprüngliche Bonsai-Feld.
-4. Sonst gehe genau einen Schritt auf das Nachbarfeld.
-5. Blüten liegen als unabhängige Ebene auf ihren Koordinaten und werden durch Bewegung/Schieben weder aufgenommen noch verschoben noch zerstört.
+1. Determine the adjacent cell in the facing direction with wrap.
+2. If there is a rock → error `BLOCKED_BY_ROCK`.
+3. If there is a bonsai → determine the next cell behind it with wrap; if there is a rock, bonsai, or panda → error `CANNOT_PUSH_BONSAI`; otherwise move the bonsai to this cell, then the panda to the bonsai's original cell.
+4. Otherwise move exactly one step to the adjacent cell.
+5. Blossoms are an independent layer on their coordinates; moving/pushing never picks them up, moves them, or destroys them.
 
-`pickBlossom`: Existiert Blüte auf Panda-Koordinate, entferne genau sie. Sonst Fehler `NO_BLOSSOM_HERE`. Kein Inventar wird angelegt oder erhöht.
+`pickBlossom`: if there is a blossom on the panda's coordinate, remove exactly that blossom. Otherwise error `NO_BLOSSOM_HERE`. No inventory is created or increased.
 
-`placeBlossom`: Existiert noch keine Blüte auf Panda-Koordinate, lege genau eine Blüte der Standardsorte `pink` ab. `pickBlossom` hebt jede Sorte auf; es gibt kein Inventar, das sich eine Sorte merkt. Sonst Fehler `BLOSSOM_ALREADY_PRESENT`. Die Aktion benötigt **keinen Vorrat**; beliebig viele verschiedene Felder können mit Blüten belegt werden.
+`placeBlossom`: if there is no blossom on the panda's coordinate yet, place exactly one blossom of the default kind `pink`. `pickBlossom` picks up any kind; there is no inventory that remembers a kind. Otherwise error `BLOSSOM_ALREADY_PRESENT`. The action needs **no supply**; any number of different cells can hold blossoms.
 
-**Besonderer Fall:** Eine Blüte darf unter Bonsai liegen; beim Bonsai-Schieben bleibt sie unverändert liegen. Der Panda kann sie nach Freilegen später aufsammeln. Das Item ist visuell immer in unveränderter Größe vorhanden.
+**Special case:** A blossom may lie under a bonsai; when the bonsai is pushed, the blossom stays where it is. The panda can pick it up later once it is uncovered. The item is always visible at an unchanged size.
 
-## 5. Automaten
+## 5. Automata
 
-Ein Mealy-Automat besitzt eindeutige Zustand-IDs, genau einen Startzustand, genau einen eingebauten terminalen Stop-Zustand mit der reservierten ID `STOP` (PD-006), für jeden normalen Zustand eine **Teilmenge** der fünf Sensoren und Transitionen mit Bedingungsvektor, **höchstens einer** Aktion (PD-011; das Format speichert sie als Liste) und Folgezustand. Sensorbedingungen sind für die **ausgewählten** Sensoren `true|false|any`; jede Transition nennt jeden ausgewählten Sensor ihres Quellzustands genau einmal.
+A Mealy automaton has unique state IDs, exactly one start state, exactly one built-in terminal stop state with the reserved ID `STOP` (PD-006), for each normal state a **subset** of the five sensors, and transitions with a condition vector, **at most one** action (PD-011; the format stores it as a list), and a next state. Sensor conditions for the **selected** sensors are `true|false|any`; every transition names each selected sensor of its source state exactly once.
 
-Nicht ausgewählte Sensoren dürfen auf Transitionen nicht entscheidungswirksam sein. Die gewählten Sensoren sind **pro Zustand** konfigurierbar. 0 ausgewählte Sensoren → maximal eine widerspruchsfreie bedingungslose Regel, 5 → maximal 32 vollständig spezifische Kombinationen. Regeln mit `any` können mehrere Kombinationen repräsentieren, dürfen aber nicht mit anderen anwendbaren Regeln überlappen.
+Unselected sensors must not influence decisions on transitions. The selected sensors are configurable **per state**. 0 selected sensors → at most one consistent unconditional rule; 5 → at most 32 fully specific combinations. Rules with `any` can represent several combinations but must not overlap with other applicable rules.
 
-Überschneidungstest zweier Regeln desselben Zustands: Wenn für jeden aktivierten Sensor beide Werte gleich sind **oder** mindestens eine Regel `any` enthält, sind die Regeln überlappend. Dies ist ein **Fehler in der Programmdefinition**.
+Overlap test for two rules of the same state: if, for every activated sensor, both values are equal **or** at least one rule contains `any`, the rules overlap. This is an **error in the program definition**.
 
-Unerreichbare Zustände sind eine **Warnung**, keine automatische Umstrukturierung.
+Unreachable states are a **warning**, not an automatic restructuring.
 
-### 5a. Akzeptoren (PD-012, ADR-040)
+### 5a. Acceptors (PD-012, ADR-040)
 
-Ein Akzeptor (`kind: "acceptor"`) ist ein eingeschränkter Automat derselben Engine: jeder normale Zustand wählt genau `blossomKind`, jede Transition hat genau die Aktion `move`, `STOP` ist kein Ziel. Zustände haben `accepting` (`true` = Ja-Zustand, `false`, oder fehlt = noch offen). Er läuft auf einem **Beet** `wordWorld(word)`: Wort in Zeile 1 ab `x = 0`, Panda bei `(0,1)` mit Blick nach Osten, Wortende-Feld bei `x = n`, Felsen bei `x = n + 1`, Breite `max(3, n + 2)`, Höhe 3; Beete sind erzeugt und nicht an die Weltgröße 20 gebunden (höchstens 40 Zeichen).
+An acceptor (`kind: "acceptor"`) is a restricted automaton of the same engine: every normal state selects exactly `blossomKind`, every transition has exactly the action `move`, and `STOP` is not a target. States have `accepting` (`true` = yes state, `false`, or missing = still open). It runs on a **flower bed** `wordWorld(word)`: word in row 1 starting at `x = 0`, panda at `(0,1)` facing east, end-of-word cell at `x = n`, rock at `x = n + 1`, width `max(3, n + 2)`, height 3; flower beds are generated and not bound to the world size 20 (at most 40 symbols).
 
-Ablauf, abhängig von der Hilfestufe (`acceptorRules(stage)`):
+Procedure, depending on the help stage (`acceptorRules(stage)`):
 
-1. **Vor und nach jedem Schritt** (kein eigener Schritt): Steht der Panda vor dem Felsen (`rockFront`), ist das Wort zu Ende. `accepting: true` → `haltedNormally`, Urteil `accept`; `false` → Urteil `reject`; fehlt → in Hilfestufe 1–2 Laufzeitfehler `UNDECIDED_AT_END_OF_WORD`, ab Stufe 3 Urteil `reject`.
-2. Sonst ein gewöhnlicher atomarer Schritt nach §6. Passt keine Transition: in Hilfestufe 1–3 `NO_MATCHING_TRANSITION`, in Stufe 4 `haltedNormally` mit Urteil `reject` und Grund `noRule` (stilles Nein).
+1. **Before and after every step** (not a step of its own): if the panda stands in front of the rock (`rockFront`), the word has ended. `accepting: true` → `haltedNormally`, verdict `accept`; `false` → verdict `reject`; missing → in help stage 1–2 runtime error `UNDECIDED_AT_END_OF_WORD`, from stage 3 on verdict `reject`.
+2. Otherwise an ordinary atomic step according to §6. If no transition matches: in help stage 1–3 `NO_MATCHING_TRANSITION`, in stage 4 `haltedNormally` with verdict `reject` and reason `noRule` (silent no).
 
-Ein Wort der Länge `n` braucht höchstens `n` Schritte; jeder Lauf endet sicher.
+A word of length `n` needs at most `n` steps; every run is guaranteed to end.
 
-## 6. Atomare Ausführung eines Übergangs
+## 6. Atomic execution of a transition
 
-1. Prüfe, ob Status `running` bzw. ein Schritt explizit angefordert wurde und aktueller Zustand normal ist.
-2. Lese alle ausgewählten Sensoren einmal aus dem Welt-Snapshot.
-3. Ermittle genau eine passende Transition. Keine → Laufzeitfehler `NO_MATCHING_TRANSITION`. Mehr als eine ist bereits vor dem Start ein Validierungsfehler `OVERLAPPING_TRANSITIONS` (PD-006); ein solches Programm wird nicht gestartet. `AMBIGUOUS_TRANSITION` existiert nur als defensiver Code der Engine-API für unvalidierte Eingaben.
-4. Erzeuge **eine Arbeitskopie** der Welt. Wende die Aktion der Transition (höchstens eine, PD-011; die Engine-API akzeptiert für unvalidierte Eingaben eine geordnete Liste) auf der Arbeitskopie an. Aktionen können den Weltzustand ändern; Sensoren werden **innerhalb desselben Übergangs nicht erneut** gemessen.
-5. Schlägt eine Aktion fehl, verwirf die Arbeitskopie **vollständig**; aktueller Zustand/Welt bleiben wie vor dem Schritt, Laufstatus `error`, Fehler bezieht sich auf Aktion/Transition und Schrittindex.
-6. Gelingt alles, setze Folgezustand; erfasse vollständigen Snapshot (inkl. Schrittzähler, relevante Engine-Statusdaten). Eine Transition zählt als **ein** logischer Schritt, auch mit mehreren Aktionen.
-7. Wird Stop erreicht, Status `haltedNormally` und keine weitere Aktion; wenn unter Schrittlimit, kann der Levelchecker Erfolgskriterien prüfen.
+1. Check that the status is `running` or a step was explicitly requested, and that the current state is normal.
+2. Read all selected sensors once from the world snapshot.
+3. Determine exactly one matching transition. None → runtime error `NO_MATCHING_TRANSITION`. More than one is already a validation error `OVERLAPPING_TRANSITIONS` before the start (PD-006); such a program is not started. `AMBIGUOUS_TRANSITION` exists only as a defensive code of the engine API for unvalidated input.
+4. Create **one working copy** of the world. Apply the transition's action (at most one, PD-011; for unvalidated input the engine API accepts an ordered list) to the working copy. Actions can change the world state; sensors are **not measured again within the same transition**.
+5. If an action fails, discard the working copy **completely**; the current state/world stay as before the step, run status `error`, and the error refers to the action/transition and the step index.
+6. If everything succeeds, set the next state; record a complete snapshot (including the step counter and relevant engine status data). A transition counts as **one** logical step, even with several actions.
+7. When stop is reached, status `haltedNormally` and no further action; if under the step limit, the level checker can check the success criteria.
 
-Ein `paused`-Lauf kann fortgesetzt werden; `stoppedByUser` ist nicht gleich `haltedNormally` und erfüllt kein `haltedNormally`-Kriterium. Ist nach `maxSteps` Schritten Stop nicht erreicht, endet der Lauf vor dem nächsten Schritt mit `stepLimitExceeded`, niemals Erfolg; Stop genau im Schritt `maxSteps` ist ein normales Ende (PD-005). Ein Reset nimmt den definierten initialen Snapshot, nicht die zuletzt editierte Welt. Vollständiges Statusmodell und alle Codes: [`diagnostics-and-run-status.md`](diagnostics-and-run-status.md).
+A `paused` run can be resumed; `stoppedByUser` is not the same as `haltedNormally` and satisfies no `haltedNormally` criterion. If stop has not been reached after `maxSteps` steps, the run ends before the next step with `stepLimitExceeded`, never a success; stop exactly in step `maxSteps` is a normal end (PD-005). A reset takes the defined initial snapshot, not the most recently edited world. Complete status model and all codes: [`diagnostics-and-run-status.md`](diagnostics-and-run-status.md).
 
-## 7. Verlauf und Determinismus
+## 7. History and determinism
 
-Jeder Snapshot umfasst mindestens Welt, Zustand-ID, Schrittindex, Ausführungsstatus und die zugeordneten Übergangs-/Sensormetadaten. Rückwärtsschritt stellt den vorherigen Snapshot **exakt** wieder her und verwirft danach gegebenenfalls den zukünftigen Pfad, sobald ein neuer Schritt ausgeführt wird. Eine zufallsabhängige Weltmechanik existiert in v1 nicht. Engine darf auch ohne Canvas oder Animation getestet werden.
+Every snapshot contains at least the world, state ID, step index, execution status, and the associated transition/sensor metadata. A step backward restores the previous snapshot **exactly** and discards the future path, if any, as soon as a new step is executed. v1 has no random world mechanics. The engine can also be tested without canvas or animation.
 
-## 8. Welteditorvalidierung
+## 8. World editor validation
 
-Der Editor muss ungültige Überlagerungen verhindern: Panda/Felsen; Panda/Bonsai; Felsen/Blüte; Felsen/Bonsai. Zulässig: Panda/Blüte, Bonsai/Blüte. Änderungen an Größe, Topologie oder Position müssen validiert und optional mit Vorschau auf die betroffenen Objekte bestätigt werden.
+The editor must prevent invalid overlaps: panda/rock; panda/bonsai; rock/blossom; rock/bonsai. Allowed: panda/blossom, bonsai/blossom. Changes to size, topology, or position must be validated and optionally confirmed with a preview of the affected objects.
 
-## 9. Golden-Testanforderungen
+## 9. Golden test requirements
 
-`fixtures/golden/engine-cases.json` liefert Fälle für Ränder, alle Richtungen, Sensoren, Pflanzkübel/Bonsai-Kollision, Blüte darunter, Fehler-Rollback und mehrere Aktionen. `fixtures/golden/automaton-cases.json` liefert Fälle für Automatenvalidierung (Überlappung, Abdeckung, Erreichbarkeit, 0/1/5 Sensoren) und komplette Läufe (Halt, fehlende Transition, Schrittlimit, Rollback, Torus). Diese Daten sind **Akzeptanz-Fixtures**, kein bereits ausgeführter Test in der zu entwickelnden TypeScript-Engine.
+`fixtures/golden/engine-cases.json` provides cases for edges, all directions, sensors, plant pot/bonsai collision, blossom underneath, error rollback, and several actions. `fixtures/golden/automaton-cases.json` provides cases for automaton validation (overlap, coverage, reachability, 0/1/5 sensors) and complete runs (halt, missing transition, step limit, rollback, torus). This data consists of **acceptance fixtures**, not tests already executed in the TypeScript engine to be developed.
