@@ -5,6 +5,8 @@
 }
 
 html {
+  /* Light only, also on devices in dark mode (tester feedback #23, ADR-103). */
+  color-scheme: light;
   color: var(--color-ink);
   background: var(--color-cream);
   font-family: var(--font-body);

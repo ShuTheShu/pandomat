@@ -1,6 +1,6 @@
 // Program editing (table + graph on one model, ADR-009/010) and the debugger (requirements §E/§F,
 // PD-005, PD-006) in every browser/viewport project.
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
 import { axeViolations, openWorldEditor } from './support'
 
 const narrow = (page: Page) => (page.viewportSize()?.width ?? 0) < 1024
@@ -129,6 +129,61 @@ test('graph and table edit the same automaton in both directions (ADR-009)', asy
   await expect(page.getByLabel('Name von „Drehen“')).toBeVisible()
   await goTo(page, 'Graph')
   await expect(page.locator('.graph-node', { hasText: 'Drehen' })).toBeVisible()
+})
+
+test('#7 the same action is appended several times, by touch too, also in the graph details', async ({
+  page,
+}, testInfo) => {
+  const press = async (target: Locator) => {
+    if (testInfo.project.use.hasTouch === true) await target.tap()
+    else await target.click()
+  }
+  await buildWalker(page)
+  // With a second state, the self-loop „Regel 2“ does not run across its own label.
+  await page.getByRole('button', { name: 'Zustand hinzufügen' }).click()
+  await goTo(page, 'Graph')
+  await page.locator('.edge-label', { hasText: 'Regel 2' }).click()
+  const details = page.getByRole('region', { name: 'Regel bearbeiten' })
+  await press(details.getByRole('button', { name: 'Weitere Aktion für Regel 2 in „Zustand 1“' }))
+  const forward = details
+    .getByRole('group', { name: 'Aktion anhängen an Regel 2 in „Zustand 1“' })
+    .getByRole('button', { name: 'Vorwärts', exact: true })
+  await press(forward)
+  await press(forward)
+  await goTo(page, 'Tabelle')
+  await expect(page.getByLabel('Aktion von Regel 2 in „Zustand 1“')).toHaveValue('move')
+  await expect(page.getByLabel('Aktion 2 von Regel 2 in „Zustand 1“')).toHaveValue('move')
+  await expect(page.getByLabel('Aktion 3 von Regel 2 in „Zustand 1“')).toHaveValue('move')
+  // #6: the next state stands on the line of the last action.
+  const last = await page.getByLabel('Aktion 3 von Regel 2 in „Zustand 1“').boundingBox()
+  const target = await page.getByLabel('Folgezustand für Regel 2 in „Zustand 1“').boundingBox()
+  expect(
+    Math.abs((last?.y ?? 0) + (last?.height ?? 0) - (target?.y ?? 0) - (target?.height ?? 0)),
+  ).toBeLessThan(2)
+})
+
+test('#23 the page and the graph stay light on a device in dark mode', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await buildWalker(page)
+  await goTo(page, 'Graph')
+  await expect(page.locator('.graph-node')).toHaveCount(2)
+  const colors = await page.evaluate(() => {
+    const flow = document.querySelector('.program-graph .react-flow')
+    const button = document.querySelector('.program-graph .react-flow__controls-button')
+    if (flow === null || button === null) throw new Error('graph not rendered')
+    return {
+      scheme: getComputedStyle(document.documentElement).colorScheme,
+      flow: getComputedStyle(flow).colorScheme,
+      pane: getComputedStyle(flow).backgroundColor,
+      button: getComputedStyle(button).backgroundColor,
+    }
+  })
+  expect(colors).toEqual({
+    scheme: 'light',
+    flow: 'light',
+    pane: 'rgba(0, 0, 0, 0)',
+    button: 'rgb(254, 254, 254)',
+  })
 })
 
 test('editing the program during a run makes the run stale; undo restores the rule', async ({ page }) => {

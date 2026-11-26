@@ -407,6 +407,25 @@ html:has(.sandbox-narrow) {
   gap: var(--space-3);
 }
 
+/* React Flow 13 colours itself with light-dark() and `color-scheme: light dark`: on a device in dark
+   mode its pane turned black (tester feedback #23, iPad). The graph is always light, and the colours
+   it uses are set without light-dark(), which older Safari versions do not know (ADR-103). */
+.program-graph .react-flow {
+  color-scheme: light;
+  --xy-background-color: transparent;
+  --xy-background-pattern-color: #91919a;
+  --xy-edge-stroke: #b1b1b7;
+  --xy-edge-stroke-selected: #555;
+  --xy-attribution-background-color: rgb(255 255 255 / 0.5);
+  --xy-controls-button-background-color: #fefefe;
+  --xy-controls-button-background-color-hover: #f4f4f4;
+  --xy-controls-button-color: var(--color-ink);
+  --xy-controls-button-color-hover: var(--color-ink);
+  --xy-controls-button-border-color: #eee;
+  --xy-selection-background-color: rgb(0 89 220 / 0.08);
+  --xy-selection-border: 1px dotted rgb(0 89 220 / 0.8);
+}
+
 .program-graph {
   position: relative;
   height: min(60vh, 34rem);

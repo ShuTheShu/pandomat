@@ -44,6 +44,7 @@ The scales are **normative design targets**; on small displays the agent may cha
 
 - Immediately recognizable actions, status and error texts, also without color.
 - Touch-friendly controls, visible focus states and a reduced-motion mode.
+- Light only: the app declares `color-scheme: light`, so a device in dark mode changes neither the pages nor the state diagram (ADR-103).
 - Desktop: world + Mealy automaton + table + debugger. Smartphone: table first; graph separate.
 - Vector graphics for UI icons where possible, self-drawn sprites for game objects. Use third-party fonts only after documenting their license.
 

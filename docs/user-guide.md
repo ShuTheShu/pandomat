@@ -97,6 +97,7 @@ Under **„Level erstellen“ (Create level)** you create your own tasks, withou
 ## Accessibility
 - Everything can be operated with the **keyboard**. The transition table fully replaces the state diagram, and the world has a text description („Objekte in dieser Welt“ (Objects in this world)).
 - **„Bewegung reduzieren“ (Reduce motion)** in the settings turns off animations; the device's system setting is respected anyway.
+- The app is always light. A tablet or phone in dark mode shows it the same way, including the state diagram.
 - The app is checked automatically with axe against WCAG 2.2 AA. A manual pass with a screen reader is still pending (see the final report).
 
 ## Privacy

@@ -24,10 +24,19 @@ Tester: the next state should line up with the last action, so it is clear that 
 
 The table shows a rule's actions as a vertical list; the cell „Folgezustand“ (next state) is aligned to the bottom (`vertical-align: bottom`) and therefore sits on the line of the last action. „+ weitere Aktion“ (or the split hint of ADR-091) gets a table row of its own below the rule (`tr.rule-extras`); the rule header, the conditions and the delete button span both rows (`rowspan`). Read-only rules list their actions the same way. The graph's detail panel keeps its order (actions, then next state).
 
+### 3. The app is light only, also in dark mode (#23)
+Tester: „Die Graphenanzeige war auf dem Tablet (iPad) defekt, der Hintergrund war schwarz.“ (The graph was broken on the iPad; its background was black.) Whether the iPad was in dark mode is unknown.
+
+**Cause.** React Flow 13 (`@xyflow/react`) colours itself with `color-scheme: light dark` and `light-dark()` (pane `#141414`, controls `#2b2b2b` in dark mode). The app declared no colour scheme, so on a device in dark mode the diagram pane turned black while the rest of the app stayed light. Reproduced with Playwright WebKit and Chromium and an emulated dark colour scheme (pane `rgb(20, 20, 20)`). A second, WebKit-specific risk: Safari before 17.5 does not know `light-dark()`, so every React Flow colour built from it becomes invalid there.
+
+**Decision.** The app is explicitly light: `<meta name="color-scheme" content="light">` in `index.html` and `color-scheme: light` on `html` (native controls stay light too). The graph sets `color-scheme: light` on `.react-flow` and gives the React Flow variables it uses (`--xy-background-color`, pattern, edge, controls, attribution, selection) plain light values without `light-dark()`, so older Safari versions draw the same colours. A dark theme is not part of v1.
+
 ## Alternatives
 - **#7 – keep the add select and reset it more carefully** (blur, remount with a new key): still depends on how each platform's native picker reports a choice; a button has no state to get out of sync.
 - **#7 – a dialog for adding actions:** one more layer for children and more taps; the inline group keeps the result visible right above it.
 - **#7 – a permanent row of five action buttons in every rule:** too much clutter in tables with many rules, above all on phones.
+- **#23 – a dark theme for the whole app:** a product extension (contrast checks, sprites, world colours); not in the v1 scope.
+- **#23 – only React Flow's light class:** would leave native form controls and older Safari versions without `light-dark()` to chance.
 - **#6 – keep the add control inside the action cell and align the next state with CSS arithmetic** (padding per action): breaks with larger fonts and while the action buttons are open; a separate row is robust.
 
 ## Consequences
@@ -35,9 +44,13 @@ The table shows a rule's actions as a vertical list; the cell „Folgezustand“
 - The rule just executed is marked by tinted cells and a bar at the row header (both rows) plus the badge „zuletzt ausgeführt“, instead of a dashed outline around one row.
 - Guide texts of L15, L16 and L47 and the introduction „Mehrere Aktionen in einer Regel“ say „Klicke … auf „+ weitere Aktion“ und dann auf „Vorwärts““; text-only changes keep the level revisions (ADR-055).
 
+- Light only (#23): `index.html`, `src/ui/styles/base.css`, `.program-graph .react-flow` in `src/ui/styles/sandbox.css`.
+
 ## Evidence
 - `src/ui/program/TransitionTable.test.tsx`: `#7 the select the learner used keeps the chosen action and stays the same element` (failed before the fix), `#7 adds the same action several times with one tap each`, `#7 the details panel of the graph appends equal actions the same way`, `#7 the add buttons disappear when the level limit is reached`, `#6 shows the actions top to bottom and the next state beside the last one`.
-- E2E: `e2e/acceptors.spec.ts` (tutorial L47), `e2e/lessons.spec.ts` (sequence example).
+- E2E: `e2e/acceptors.spec.ts` (tutorial L47), `e2e/lessons.spec.ts` (sequence example), `e2e/program.spec.ts` `#7 the same action is appended several times, by touch too, also in the graph details` (taps on touch projects; also checks #6 alignment).
+- E2E `e2e/program.spec.ts` `#23 the page and the graph stay light on a device in dark mode` (emulated dark colour scheme; failed before the fix with pane `rgb(20, 20, 20)` in WebKit).
 
 ## History
 - 2026-11-26: recorded for tester feedback #6 and #7; amends the editing bullet of ADR-091.
+- 2026-11-26: section 3 (light only, #23) added.
