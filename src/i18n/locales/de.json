@@ -855,7 +855,6 @@
     },
     "table": {
       "caption": "Regeln deines Akzeptors",
-      "state": "Zustand",
       "onSymbol": "bei {symbol}",
       "atEnd": "bei Wortende",
       "cellFor": "Bei „{symbol}“ in „{state}“",
@@ -865,8 +864,8 @@
       "missing": "– fehlt noch",
       "noRule": "– keine Regel",
       "silentNo": "→ Nein (keine Regel)",
-      "readRuleEnd": "So liest du eine Zeile: Steht der Panda in diesem Zustand auf diesem Zeichen, geht er weiter mit dem gewählten Zustand. Ist das Wort zu Ende, gilt die letzte Spalte.",
-      "readRuleMark": "So liest du eine Zeile: Steht der Panda in diesem Zustand auf diesem Zeichen, geht er weiter mit dem gewählten Zustand. Endet das Wort in einem Ja-Zustand, sagt der Automat Ja.",
+      "readRuleEnd": "So liest du einen Zustand: Steht der Panda in diesem Zustand auf einem Zeichen, geht er weiter mit dem gewählten Zustand. Ist das Wort zu Ende, gilt „bei Wortende“.",
+      "readRuleMark": "So liest du einen Zustand: Steht der Panda in diesem Zustand auf einem Zeichen, geht er weiter mit dem gewählten Zustand. Endet das Wort in einem Ja-Zustand, sagt der Automat Ja.",
       "acceptingFor": "„{state}“ ist ein Ja-Zustand"
     },
     "trap": {
@@ -987,8 +986,8 @@
       "classic": "Du darfst Regeln weglassen. Fehlt eine Regel, steht die Antwort sofort fest: Nein. Eine Falle musst du dann nicht mehr bauen."
     },
     "stepState": "Lege mit „Zustand hinzufügen“ einen Zustand für jede Sache an, die sich der Panda merken muss.",
-    "stepCells": "Wähle in jeder Zeile für jedes Zeichen, mit welchem Zustand es weitergeht.",
-    "stepEnd": "Lege in der letzten Spalte fest, was am Wortende gilt.",
+    "stepCells": "Wähle in jedem Zustand für jedes Zeichen, mit welchem Zustand es weitergeht.",
+    "stepEnd": "Lege bei „bei Wortende“ fest, was gilt, wenn das Wort in diesem Zustand endet.",
     "stepTest": "Teste ein Beispielwort und gehe mit „Einzelschritt“ Zeichen für Zeichen durch.",
     "graphStepConnect": "Ziehe vom Punkt am Rand eines Zustands zu einem anderen Zustand. So entsteht ein Pfeil für ein Zeichen.",
     "graphStepEdit": "Klicke auf einen Zustand. Rechts wählst du für jedes Zeichen den nächsten Zustand und das Wortende."

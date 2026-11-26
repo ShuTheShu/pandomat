@@ -34,7 +34,7 @@ Unter **Lernen** führt ein Gartenweg durch 49 Level in 9 Kapiteln.
 - Über Tabelle und Graph erklärt **„Hilfe: So baust du ein Programm“**, was Zustände und Regeln sind und wann man neue braucht. Solange ein Programm noch keine Regel hat, ist die Hilfe aufgeklappt.
 - Auf großen Bildschirmen haftet der **Debugger als Leiste** am unteren Rand: Welt, Programm und Debugger sind zugleich sichtbar. Das Mausrad scrollt die Seite; **gezoomt** wird mit Strg (⌘) + Mausrad, mit zwei Fingern oder mit den Lupen.
 - **Anleitungen:** Drei Level zeigen Klick für Klick, wie man ein Programm baut. Ein gelber Rahmen mit „Hier!“ markiert das Bedienelement, und der Schritt ist erledigt, sobald das Programm ihn zeigt. Im Level danach baut man ein ähnliches Programm allein. In den ersten Programm-Leveln zeigt **„Was muss ich jetzt tun?“** den nächsten Schritt.
-- **Akzeptoren (Kapitel 8 und 9):** Statt Testwelten gibt es **Beispielwörter** mit dem erwarteten Urteil („soll: Ja“). Die **Wortleiste** über dem Beet zeigt, welches Zeichen der Panda gerade liest. In der Tabelle hat jeder Zustand eine Spalte je Zeichen und eine fürs Wortende. Die **Hilfestufe** des Levels bestimmt, was zu sehen ist:
+- **Akzeptoren (Kapitel 8 und 9):** Statt Testwelten gibt es **Beispielwörter** mit dem erwarteten Urteil („soll: Ja“). Die **Wortleiste** über dem Beet zeigt, welches Zeichen der Panda gerade liest. In der Tabelle hat jeder Zustand eine Karte mit einem Feld je Zeichen und einem fürs Wortende; die Felder brechen je nach Breite um, sodass man nie seitlich scrollen muss. Die **Hilfestufe** des Levels bestimmt, was zu sehen ist:
   1. Alles sichtbar: „vorwärts“ an jeder Regel, „Ende: Ja / Nein“ in jedem Zustand
   2. „vorwärts“ fällt weg
   3. Ja-Zustände mit doppeltem Rand statt „Ende: Ja“
@@ -57,6 +57,11 @@ Unter **Level erstellen** entstehen eigene Aufgaben, ohne Anmeldung:
 ## Teilen in der Klasse
 - **Level exportieren** erzeugt eine Datei `name.pglevel.json`, **Levelpaket exportieren** mehrere Level in einer Datei. Lernstände sind darin nie enthalten.
 - Die Kinder importieren die Datei unter Level erstellen → **„Level oder Paket importieren“**. Vor dem Import zeigt eine Übersicht jeden Eintrag. Vorhandenes wird nie still überschrieben.
+
+## Profile und Neustart
+- **Profile:** Lernen mehrere Kinder am selben Gerät, legt jedes unter **Einstellungen und Hilfe → Profile** ein eigenes Profil an. Jedes Profil hat seinen eigenen Lernpfad, eigene Programme, Projekte und Level. Gewechselt wird dort oder über „Profil: … – wechseln“ oben im Kopf; die App lädt dann kurz neu. Profile haben **kein Passwort** – jede Person am Gerät kann jedes Profil öffnen.
+- Ein Backup sichert nur das gerade aktive Profil.
+- **Lernpfad zurücksetzen** (ebenfalls in den Einstellungen) fängt im aktiven Profil von vorn an: Fortschritt und Programme der Level werden gelöscht, die Einführung erscheint wieder. Sandbox-Projekte und eigene Level bleiben. Vorher fragt die App nach; wer den alten Stand behalten möchte, sichert ihn mit einem Backup.
 
 ## Sichern und wiederherstellen
 - **Einstellungen und Hilfe → Backup exportieren** sichert Projekte, eigene Level und den Fortschritt in einer Datei `.pgbackup.json`.

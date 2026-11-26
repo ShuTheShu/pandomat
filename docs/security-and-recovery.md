@@ -24,6 +24,10 @@ Ziel für den Web-Build: `default-src 'self'; script-src 'self'; style-src 'self
 
 Keine Analytik, keine Telemetrie, keine Drittanbieter-SDKs, keine externen Fonts oder CDNs. Alle Daten bleiben in IndexedDB auf dem Gerät. Exporte erzeugt die Nutzerin oder der Nutzer bewusst; Levelpakete enthalten keine Lernergebnisse (PROG-08).
 
+## Profile (PD-014, ADR-042)
+
+Profile trennen die Daten mehrerer Kinder an einem Gerät. Sie sind **kein Zugriffsschutz**: kein Passwort, jede Person am Gerät kann jedes Profil öffnen. Jedes Profil hat eine eigene IndexedDB-Datenbank (`panda-garden` für das erste Profil, `panda-garden-profile-<id>` für weitere). Liste und aktives Profil stehen in `localStorage`. Geht die Liste verloren, findet die App vorhandene Profil-Datenbanken beim Start wieder (`indexedDB.databases()`, wo verfügbar). Ein Profil zu löschen löscht seine Datenbank; ist sie in einem anderen Tab offen, meldet die App das und löscht nichts.
+
 ## Datenverlust und Wiederherstellung
 
 - **Autosave:** gültige Dokumente werden nach 1 s Inaktivität (Debounce) und sofort bei `visibilitychange`/App-Pause gespeichert. Speichern erfolgt transaktional je Dokument; ein abgebrochener Schreibvorgang lässt die vorige Version intakt.

@@ -159,9 +159,19 @@ Die Dateigröße wird **vor** `JSON.parse` geprüft, Tiefe und Anzahlen vor jede
 - Die ersten Programm-Level bieten **„Was muss ich jetzt tun?“**: Der Knopf zeigt nur den nächsten Schritt.
 - Ein Schritt nennt die Handlung in Worten und markiert das Bedienelement mit Rahmen und „Hier!“. Er gilt als erledigt, sobald das Programm (oder der Lauf) ihn zeigt. Die Anleitung bewertet nichts und beeinflusst `completed` nicht (PD-009).
 
+## PD-014 – Lokale Profile und Zurücksetzen des Lernpfads
+
+*Entschieden am 26.11.2026 vom Projektinhaber („Ich würde gerne den Lernpfad zurücksetzen können. Am gleichen PC sollten mehrere Profile gespeichert werden können.“); Umsetzung in ADR-042.*
+
+- **Profile:** An einem Gerät können bis zu 20 Profile angelegt werden. Jedes Profil hat seinen eigenen Lernfortschritt, eigene Programme und Projekte, eigene Level, eigene Versionen sowie eigene Lern-Einstellungen („Einführung gesehen“, „Mehr Hilfe anzeigen“). „Bewegung reduzieren“ gilt für das ganze Gerät.
+- Profile sind **keine Konten**: kein Passwort, keine Rollen, keine Synchronisierung. Jede Person am Gerät kann jedes Profil öffnen; die Einstellungen sagen das. Das ändert das Nicht-Ziel „kein Mehrbenutzerkonto“ nicht.
+- Das erste Profil („Mein Profil“) enthält die bisherigen Daten und lässt sich umbenennen, aber nicht löschen. Andere Profile lassen sich löschen, außer dem aktiven; vorher wird nachgefragt.
+- Ein Backup sichert und ein Import füllt immer das **aktive** Profil.
+- **Lernpfad zurücksetzen** (im aktiven Profil, nach Rückfrage): Gelöscht werden der Fortschritt aller Level und die Programme in den Leveln; die Einführung erscheint wieder. Sandbox-Projekte, eigene Level, Referenzlösungen und andere Profile bleiben.
+
 ## Nicht-Ziele für Version 1
 
-Keine Cloud-Synchronisierung, kein Mehrbenutzerkonto, keine Rollenverwaltung, keine versteckten Prüfungstests, keine automatische Lösbarkeitssuche für eigene Level, keine begrenzten Spielfeldränder.
+Keine Cloud-Synchronisierung, kein Mehrbenutzerkonto (lokale Profile ohne Anmeldung nach PD-014 sind keine Konten), keine Rollenverwaltung, keine versteckten Prüfungstests, keine automatische Lösbarkeitssuche für eigene Level, keine begrenzten Spielfeldränder.
 
 ## Abnahme
 

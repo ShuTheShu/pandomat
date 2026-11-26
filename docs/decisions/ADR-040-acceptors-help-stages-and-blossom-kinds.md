@@ -103,6 +103,7 @@ Alle neuen Felder sind **optional in Schemaversion 1**. Das Konzept hatte Schema
   - `ui/create/WordsEditor.tsx`
   - `ui/sandbox/BedPanel.tsx`
 - Neue Diagnosecodes nach `diagnostics-and-run-status.md`.
+- Die Tabelle eines Akzeptors zeigt eine Karte je Zustand statt einer breiten Matrix, damit man nicht seitlich scrollen muss (Rückmeldung des Projektinhabers zu „Das erste Zeichen“).
 - `tools/validate_bundle.py` prüft Akzeptoren unabhängig, mit eigener Implementierung.
 
 ## Test-/Compliance-Nachweis

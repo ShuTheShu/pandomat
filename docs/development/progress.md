@@ -16,9 +16,46 @@ Meilensteine gemäß [`roadmap.md`](roadmap.md) (M0–M7). Der Coding-Agent aktu
 | M7 Release-QA (Web) | Fertig (26.11.2026) als Release-Kandidat `1.0.0-rc.1`; bis 1.0.0 offen: manueller Barrierefreiheitsdurchgang, erster CI-Lauf auf GitHub, Veröffentlichung | Protokoll „Phase 7“; `docs/development/release-report-web.md`; ADR-036 |
 | Rückmeldungen zu rc.1 | Fertig (26.11.2026) für die Web-Version; Konzept Akzeptoren nur als Dokument | Protokoll „Rückmeldungen zu 1.0.0-rc.1“; Branch `feat/owner-feedback-rc1`; PD-011, ADR-037, ADR-038 |
 | Akzeptoren und Anleitungen | Fertig (26.11.2026) für die Web-Version | Protokoll „Akzeptoren, Hilfestufen und Anleitungen“; Branch `feat/acceptors`; PD-012, PD-013, ADR-040, ADR-041 |
+| Profile und Neustart | Fertig (26.11.2026) für die Web-Version | Protokoll „Profile, Lernpfad zurücksetzen, Akzeptor-Karten“; Branch `feat/profiles`; PD-014, ADR-042 |
 | M8 Android | Verschoben (Entscheidung des Projektinhabers, 25.11.2026) | – |
 
 ## Protokoll
+
+### 26.11.2026 – Profile, Lernpfad zurücksetzen, Akzeptor-Karten (PD-014, ADR-042)
+
+**Anlass:** Der Projektinhaber möchte den Lernpfad zurücksetzen können und mehrere Profile am gleichen PC. Dazu kam eine Rückmeldung zu „Das erste Zeichen“: Für die Regeln musste man horizontal scrollen.
+
+**Umgesetzt:**
+
+- **Profile:** eine IndexedDB-Datenbank je Profil. Das erste Profil behält `panda-garden`, also ohne Migration.
+  - Liste und aktives Profil stehen in `localStorage`. Lern-Einstellungen gelten pro Profil, „Bewegung reduzieren“ für das Gerät.
+  - Beim Wechseln wird erst gespeichert, dann lädt die App neu.
+  - Profile ohne Listeneintrag werden wiedergefunden. Ein Profil, das in einem anderen Tab offen ist, wird nicht gelöscht.
+  - In den Einstellungen: anlegen, umbenennen, wechseln, löschen mit Rückfrage. Ab zwei Profilen zeigt der Kopf „Profil: … – wechseln“.
+- **Lernpfad zurücksetzen** (aktives Profil, mit Rückfrage):
+  - löscht den Fortschritt (jetzt auch in der Datenbank, `deleteProgress`) und die Level-Programme
+  - zeigt die Einführung wieder
+  - Sandbox-Projekte und eigene Level bleiben.
+- **Akzeptor-Tabelle:** eine Karte je Zustand statt einer breiten Matrix. Die Felder brechen nach Breite um, es gibt kein horizontales Scrollen mehr (Desktop und Telefon gemessen: 0 px Überlauf).
+
+**Tatsächlich ausgeführte Prüfungen:**
+
+| Befehl | Ergebnis |
+|---|---|
+| `pnpm check` | OK – 568 Tests, Lizenzen OK |
+| `pnpm test:coverage` | OK – core 96,4/91,7 %, simulation 97,7/92,9 % |
+| E2E (alle sechs Projekte inkl. Pixel, Port 4174, siehe unten) | 352 bestanden, 116 übersprungen, 0 fehlgeschlagen |
+| `e2e/profiles.spec.ts` dreifach wiederholt (Chromium Desktop, Tablet quer, Telefon) | 18 bestanden |
+
+**Unterwegs gefunden und behoben:**
+
+- „Lernpfad zurücksetzen“ und direkt danach Neuladen: Gelegentlich war der alte Fortschritt wieder da, weil das Löschen verzögert gespeichert wurde. Das Zurücksetzen schreibt jetzt sofort und meldet erst danach „zurückgesetzt“.
+- **Umgebung:** Port 4173 war erneut von einem fremden Node-Prozess belegt. Er wurde nicht beendet. Die E2E-Läufe nutzten eine temporäre, nicht eingecheckte Konfiguration auf Port 4174.
+
+**Offen:**
+
+- Mehrstufige Aufgaben (nächstes Thema des Projektinhabers).
+- Manueller Barrierefreiheitsdurchgang, erster CI-Lauf auf GitHub, Veröffentlichung (aus M7).
 
 ### 26.11.2026 – Akzeptoren, Hilfestufen und Anleitungen (PD-012, PD-013)
 

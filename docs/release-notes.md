@@ -1,5 +1,10 @@
 # Versionshinweise
 
+## Nach 1.0.0-rc.1 – Profile und Neustart (26.11.2026)
+
+- **Profile** (PD-014, ADR-042): mehrere Kinder an einem Gerät, jedes mit eigenem Lernpfad, eigenen Programmen, Projekten und Leveln. Die bisherigen Daten bilden das erste Profil „Mein Profil“. Profile haben kein Passwort.
+- **Lernpfad zurücksetzen** in den Einstellungen: Fortschritt und Level-Programme des aktiven Profils werden gelöscht, Sandbox-Projekte und eigene Level bleiben.
+
 ## Nach 1.0.0-rc.1 – Akzeptoren und Anleitungen (26.11.2026)
 
 - **Akzeptoren, Wörter und Sprachen** (PD-012, ADR-040):

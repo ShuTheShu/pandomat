@@ -245,7 +245,7 @@ export function useProfiles<T>(selector: (s: ProfilesStore) => T): T {
  * active profile and shows the introduction again. Sandbox projects, own levels and their reference
  * solutions stay.
  */
-export function resetLearningPath(): void {
+export async function resetLearningPath(): Promise<void> {
   const library = projectLibrary().getState()
   for (const project of Object.values(library.projects)) {
     if (project.level !== undefined) projectLibrary().getState().remove(project.id)
@@ -253,6 +253,8 @@ export function resetLearningPath(): void {
   progress().getState().reset()
   workspace().dropAllLevelSessions()
   onboarding().getState().reset()
+  // Written at once, so a reload right afterwards cannot bring the old progress back.
+  await storageController().flush()
 }
 
 export function acceptorHelp(): StoreApi<AcceptorHelpStore> {

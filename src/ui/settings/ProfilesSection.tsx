@@ -204,9 +204,10 @@ export function ResetSection({ activeName }: { readonly activeName: string }) {
               type="button"
               className="button danger"
               onClick={() => {
-                resetLearningPath()
                 setConfirming(false)
-                setDone(true)
+                void resetLearningPath().then(() => {
+                  setDone(true)
+                })
               }}
             >
               {t('reset.yes')}

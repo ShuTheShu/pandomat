@@ -45,3 +45,4 @@ Alle ADRs sind **Accepted** als geplante Produkt-/Architekturentscheidungen. Sie
 | 039 | Automatisches Layout des Zustandsdiagramms |
 | 040 | Akzeptoren, Hilfestufen und Blütensorten |
 | 041 | Schritt-für-Schritt-Anleitungen und „Was muss ich jetzt tun?“ |
+| 042 | Lokale Profile und Zurücksetzen des Lernpfads |
