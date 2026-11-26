@@ -23,6 +23,8 @@ export interface OnboardingStore {
   readonly active: boolean
   start(): void
   finish(): void
+  /** "Lernpfad zurücksetzen": the introduction counts as not seen again. */
+  reset(): void
 }
 
 export function createOnboardingStore() {
@@ -34,6 +36,10 @@ export function createOnboardingStore() {
     finish: () => {
       writeFlag(ONBOARDING_FLAG, true)
       set({ active: false })
+    },
+    reset: () => {
+      writeFlag(ONBOARDING_FLAG, false)
+      set({ active: true })
     },
   }))
 }

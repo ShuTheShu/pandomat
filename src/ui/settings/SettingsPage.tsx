@@ -16,11 +16,13 @@ import {
   useAppUpdate,
   useLevelLibrary,
   useMotion,
+  useProfiles,
   useStorage,
 } from '../../state/hooks'
 import type { StorageMode } from '../../state/storage'
 import { APP_VERSION } from '../app-version'
 import { ImportFlow } from '../files/ImportFlow'
+import { profileName, ProfilesSection, ResetSection } from './ProfilesSection'
 import { Icon } from '../icons'
 import '../styles/levels.css'
 
@@ -38,6 +40,11 @@ export function SettingsPage() {
   const quarantine = useStorage((s) => s.quarantine)
   const offlineReady = useAppUpdate((s) => s.offlineReady)
   const reduceMotion = useMotion((s) => s.reduceMotion)
+  const activeName = useProfiles((s) => {
+    const index = s.profiles.findIndex((p) => p.id === s.activeId)
+    const active = s.profiles[index]
+    return active === undefined ? '' : profileName(active, index)
+  })
   // The introduction is shown in the first program level (ADR-035).
   const firstLevel = useLevelLibrary((s) => s.builtIn.find((l) => levelMode(l) === 'program')?.id)
 
@@ -62,6 +69,8 @@ export function SettingsPage() {
   return (
     <main className="levels-page" id="main">
       <h1>{t('settings.heading')}</h1>
+
+      <ProfilesSection />
 
       <section className="editor-card" aria-labelledby="storage-heading">
         <h2 id="storage-heading">{t('settings.storageHeading')}</h2>
@@ -133,6 +142,8 @@ export function SettingsPage() {
           </div>
         </section>
       )}
+
+      <ResetSection activeName={activeName} />
 
       <section className="editor-card" aria-labelledby="display-heading">
         <h2 id="display-heading">{t('settings.displayHeading')}</h2>

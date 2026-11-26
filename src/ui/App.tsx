@@ -4,6 +4,7 @@ import { useMotion, useNavigation } from '../state/hooks'
 import { formatRoute, type Route } from '../state/navigation'
 import { HomePage } from './HomePage'
 import { SaveIndicator, StorageNotices, UpdateNotice } from './StorageStatus'
+import { ProfileChip } from './settings/ProfileChip'
 
 // PixiJS and React Flow are only loaded with the workspaces that need them.
 const SandboxPage = lazy(() => import('./sandbox/SandboxPage').then((m) => ({ default: m.SandboxPage })))
@@ -84,6 +85,7 @@ export function App() {
             <p className="app-title">{t('app.title')}</p>
             <p className="app-tagline">{t('app.tagline')}</p>
             <SaveIndicator />
+            <ProfileChip />
           </div>
           <nav aria-label={t('app.mainNavigation')}>
             <ul className="main-nav">

@@ -1008,5 +1008,42 @@
       "task": "Zur Aufgabe"
     },
     "next": "Weiter"
+  },
+  "profiles": {
+    "heading": "Profile",
+    "intro": "Lernen mehrere Kinder an diesem Gerät, bekommt jedes ein eigenes Profil. Jedes Profil hat seinen eigenen Lernpfad, eigene Programme, Projekte und Level.",
+    "defaultName": "Mein Profil",
+    "unnamed": "Profil {n}",
+    "active": "aktiv",
+    "switchTo": "Zu „{name}“ wechseln",
+    "rename": "„{name}“ umbenennen",
+    "nameFor": "Neuer Name für „{name}“",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "delete": "„{name}“ löschen",
+    "deleteConfirm": "Wirklich löschen? Lernpfad, Programme, Projekte und eigene Level von „{name}“ sind danach weg. Sichere sie vorher mit einem Backup aus diesem Profil.",
+    "deleteYes": "Ja, „{name}“ löschen",
+    "newName": "Name für ein neues Profil",
+    "create": "Profil anlegen",
+    "privacy": "Profile haben kein Passwort. Jede Person an diesem Gerät kann jedes Profil öffnen. Ein Backup sichert nur das aktive Profil.",
+    "problem": {
+      "limit": "Mehr als 20 Profile sind nicht möglich.",
+      "name": "Der Name braucht 1 bis 30 Zeichen und darf noch nicht vergeben sein.",
+      "active": "Das aktive Profil und das erste Profil lassen sich nicht löschen.",
+      "blocked": "Das Profil ist noch in einem anderen Tab geöffnet. Schließe den Tab und versuche es noch einmal.",
+      "failed": "Das Profil ließ sich nicht löschen."
+    },
+    "chip": "Profil: {name}",
+    "chipSwitch": "wechseln"
+  },
+  "reset": {
+    "heading": "Lernpfad zurücksetzen",
+    "intro": "Fang im Profil „{name}“ noch einmal von vorn an.",
+    "removes": "Gelöscht werden: der Fortschritt aller Level und deine Programme in den Leveln. Die Einführung erscheint wieder.",
+    "keeps": "Erhalten bleiben: Sandbox-Projekte, eigene Level und ihre Referenzlösungen, die anderen Profile.",
+    "button": "Lernpfad zurücksetzen",
+    "confirm": "Wirklich zurücksetzen? Das lässt sich nicht rückgängig machen. Ein Backup vorher sichert den jetzigen Stand von „{name}“.",
+    "yes": "Ja, Lernpfad zurücksetzen",
+    "done": "Der Lernpfad ist zurückgesetzt. Viel Spaß beim neuen Start!"
   }
 }

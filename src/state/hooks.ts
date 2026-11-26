@@ -5,6 +5,8 @@ import { useStore, type StoreApi } from 'zustand'
 import type { Automaton } from '../core/types'
 import { createAcceptorHelpStore, type AcceptorHelpStore } from './acceptor-help'
 import type { BedStore } from './bed'
+import { readActiveProfileId, readProfiles, reloadApp } from '../platform/profiles'
+import { createProfilesStore, type ProfilesStore } from './profiles'
 import { appUpdateStore, type AppUpdateState } from './app-update'
 import type { LoadedData, Repository } from '../persistence/database'
 import type { LevelSession, LevelSessionStore } from './level-session'
@@ -59,6 +61,7 @@ let navigation: StoreApi<NavigationStore> | undefined
 let onboardingInstance: StoreApi<OnboardingStore> | undefined
 let motionInstance: StoreApi<MotionStore> | undefined
 let acceptorHelpInstance: StoreApi<AcceptorHelpStore> | undefined
+let profilesInstance: StoreApi<ProfilesStore> | undefined
 const testWorldEditors = new Map<string, WorldEditorStoreApi>()
 
 const metaString = (data: LoadedData | undefined, key: string): string | undefined => {
@@ -217,6 +220,39 @@ export function useMotion<T>(selector: (s: MotionStore) => T): T {
 
 export function useAppUpdate<T>(selector: (s: AppUpdateState) => T): T {
   return useStore(appUpdateStore, selector)
+}
+
+/** Local profiles of this device (PD-014); switching reloads the app with the other database. */
+export function profiles(): StoreApi<ProfilesStore> {
+  if (profilesInstance === undefined) {
+    const list = readProfiles()
+    profilesInstance = createProfilesStore({
+      profiles: list,
+      activeId: readActiveProfileId(list),
+      flush: () => storageController().flush(),
+      reload: reloadApp,
+    })
+  }
+  return profilesInstance
+}
+
+export function useProfiles<T>(selector: (s: ProfilesStore) => T): T {
+  return useStore(profiles(), selector)
+}
+
+/**
+ * "Lernpfad zurücksetzen" (PD-014): forgets the progress and the programs of all levels of the
+ * active profile and shows the introduction again. Sandbox projects, own levels and their reference
+ * solutions stay.
+ */
+export function resetLearningPath(): void {
+  const library = projectLibrary().getState()
+  for (const project of Object.values(library.projects)) {
+    if (project.level !== undefined) projectLibrary().getState().remove(project.id)
+  }
+  progress().getState().reset()
+  workspace().dropAllLevelSessions()
+  onboarding().getState().reset()
 }
 
 export function acceptorHelp(): StoreApi<AcceptorHelpStore> {

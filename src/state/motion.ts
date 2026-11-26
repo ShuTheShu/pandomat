@@ -12,9 +12,9 @@ export interface MotionStore {
 
 export function createMotionStore() {
   return createStore<MotionStore>()((set) => ({
-    reduceMotion: readFlag(REDUCE_MOTION_FLAG),
+    reduceMotion: readFlag(REDUCE_MOTION_FLAG, 'device'),
     setReduceMotion: (value) => {
-      writeFlag(REDUCE_MOTION_FLAG, value)
+      writeFlag(REDUCE_MOTION_FLAG, value, 'device')
       set({ reduceMotion: value })
     },
   }))

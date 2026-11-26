@@ -285,3 +285,77 @@
   align-items: center;
   gap: var(--space-2);
 }
+
+/* Profiles and "Lernpfad zurücksetzen" (PD-014). */
+.button.danger {
+  border-color: #9c2f2f;
+  background: #9c2f2f;
+  color: #fff;
+}
+
+.confirm-box {
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-left: 5px solid #9c2f2f;
+  border-radius: 10px;
+  background: #fde9e7;
+}
+
+.confirm-box p {
+  margin: 0 0 var(--space-2);
+}
+
+.profile-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.profile-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--color-sand);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.profile-row.is-active {
+  border-color: var(--color-moss-dark);
+  background: #eef4e6;
+}
+
+.profile-name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-weight: 700;
+}
+
+.profile-rename {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.profile-rename input,
+#profiles input {
+  min-height: var(--touch-target);
+}
+
+.profile-chip {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.profile-chip a {
+  display: inline-block;
+  min-height: 24px;
+}

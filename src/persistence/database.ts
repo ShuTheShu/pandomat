@@ -64,6 +64,7 @@ export interface Repository {
   putReference(reference: ReferenceSolution): Promise<void>
   deleteReference(levelId: string): Promise<void>
   putProgress(record: ProgressRecord): Promise<void>
+  deleteProgress(levelId: string, levelRevision: number): Promise<void>
   setMeta(key: string, value: unknown): Promise<void>
   versions(kind: VersionedKind, id: string): Promise<StoredVersion[]>
   /** Moves a record that cannot be used into the quarantine (e.g. a custom level with a built-in id). */
@@ -197,6 +198,7 @@ function createRepository(db: AnyDB, now: () => string): Repository {
     putProgress: async (record) => {
       await db.put('progress', record)
     },
+    deleteProgress: (levelId, levelRevision) => db.delete('progress', [levelId, levelRevision]),
     setMeta: async (key, value) => {
       await db.put('meta', value, key)
     },

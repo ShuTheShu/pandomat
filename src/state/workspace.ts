@@ -33,6 +33,8 @@ export interface Workspace {
   newSandboxProject(kind?: 'mealy' | 'acceptor'): string
   levelSession(levelId: string): LevelSession
   dropLevelSession(levelId: string): void
+  /** Forgets every level session (programs, results, debugger), e.g. after "Lernpfad zurücksetzen". */
+  dropAllLevelSessions(): void
   /** Re-reads a project after it was replaced (restore, import) so no stale editor writes it back. */
   reloadProject(id: string): void
 }
@@ -154,6 +156,9 @@ export function createWorkspace(deps: WorkspaceDeps): Workspace {
         sessions.set(levelId, session)
       }
       return session
+    },
+    dropAllLevelSessions: () => {
+      for (const levelId of [...sessions.keys()]) workspace.dropLevelSession(levelId)
     },
     dropLevelSession: (levelId) => {
       sessions.get(levelId)?.simulation.getState().reset()

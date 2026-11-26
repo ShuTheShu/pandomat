@@ -48,6 +48,8 @@ export interface ProgressActions {
   markCompleted(levelId: string, revision: number): void
   /** Merges an imported record (never loses a completion); returns whether anything changed. */
   merge(entry: ProgressEntry): boolean
+  /** "Lernpfad zurücksetzen" (PD-014): forgets every entry of this profile. */
+  reset(): void
 }
 
 export type ProgressStore = ProgressState & ProgressActions
@@ -76,6 +78,9 @@ export function createProgressStore(
       if (merged === local) return false
       set({ entries: { ...get().entries, [key]: merged } })
       return true
+    },
+    reset: () => {
+      set({ entries: {} })
     },
     markCompleted: (levelId, revision) => {
       if (statusOf(get(), levelId, revision) === 'completed') return

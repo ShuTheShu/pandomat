@@ -52,7 +52,14 @@ export function connectPersistence(
           const record: ProgressRecord = { ...entry }
           storage.schedule(`progress:${key}`, () => repository.putProgress(record))
         },
-        () => undefined, // progress entries are never removed
+        // Only "Lernpfad zurücksetzen" removes progress entries (PD-014).
+        (key) => {
+          const old = previous.entries[key]
+          if (old !== undefined)
+            storage.schedule(`progress:${key}`, () =>
+              repository.deleteProgress(old.levelId, old.levelRevision),
+            )
+        },
       )
     }),
     stores.library.subscribe((state, previous) => {

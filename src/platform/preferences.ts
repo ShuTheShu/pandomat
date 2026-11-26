@@ -1,19 +1,48 @@
 // Small local preferences (e.g. "onboarding seen", PD-009). Uses localStorage where available;
-// moves to the IndexedDB settings store with persistence (M6). Failures never break the app.
+// failures never break the app. Learning preferences belong to the active profile (PD-014); device
+// preferences such as "Bewegung reduzieren" hold for everyone at this device.
 const PREFIX = 'panda-garden:'
 
-export function readFlag(name: string): boolean {
+let profileScope = ''
+
+/** Called once at start-up with the active profile; the first profile keeps the unscoped keys. */
+export function setPreferenceScope(scope: string): void {
+  profileScope = scope
+}
+
+export type PreferenceScope = 'profile' | 'device'
+
+const key = (name: string, scope: PreferenceScope): string =>
+  PREFIX + (scope === 'profile' ? profileScope : '') + name
+
+export function readFlag(name: string, scope: PreferenceScope = 'profile'): boolean {
   try {
-    return globalThis.localStorage.getItem(PREFIX + name) === 'true'
+    return globalThis.localStorage.getItem(key(name, scope)) === 'true'
   } catch {
     return false
   }
 }
 
-export function writeFlag(name: string, value: boolean): void {
+export function writeFlag(name: string, value: boolean, scope: PreferenceScope = 'profile'): void {
   try {
-    globalThis.localStorage.setItem(PREFIX + name, String(value))
+    globalThis.localStorage.setItem(key(name, scope), String(value))
   } catch {
     // Storage unavailable (private mode, disabled): the flag only lasts for this session.
+  }
+}
+
+/** Removes every preference of a profile scope (profile deleted). */
+export function clearPreferenceScope(scope: string): void {
+  if (scope === '') return
+  try {
+    const storage = globalThis.localStorage
+    const doomed: string[] = []
+    for (let i = 0; i < storage.length; i++) {
+      const k = storage.key(i)
+      if (k?.startsWith(PREFIX + scope) === true) doomed.push(k)
+    }
+    for (const k of doomed) storage.removeItem(k)
+  } catch {
+    // Nothing to clean up without storage.
   }
 }
