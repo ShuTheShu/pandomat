@@ -19,15 +19,15 @@ Under **„Lernen“ (Learn)**, a garden path leads through 49 levels in 9 chapt
 
 | Chapter | Content |
 |---|---|
-| 1 Den Panda kennenlernen (Meet the panda) | Steering with buttons, without any program (difficulty 0) |
-| 2 Erste Programme (First programs) | one rule, chains of states (one action per rule), the first sensor; with two **guide levels** |
-| 3 Blüten sammeln und pflanzen (Collecting and planting blossoms) | several sensors, „egal“ (any) in conditions |
-| 4 Bonsai im Kübel (Bonsai in a pot) | pushing, hidden blossoms, two states (with a guide) |
-| 5 Wege finden (Finding paths) | detours, gaps, back and forth, laps across the edge |
-| 6 Zählen und merken (Counting and remembering) | states as memory: counting, even/odd |
-| 7 Labyrinthe (Mazes) | the right-hand rule |
-| 8 Wörter und Sprachen (Words and languages) | acceptors: read a bed and say yes or no, in four help stages |
-| 9 Bunte Beete (Colorful beds) | pink and white blossoms, the sensor „Blüte?“ (Blossom?), three symbols |
+| 1 „Den Panda kennenlernen“ (Meet the panda) | Steering with buttons, without any program (difficulty 0) |
+| 2 „Erste Programme“ (First programs) | one rule, chains of states (one action per rule), the first sensor; with two **guide levels** |
+| 3 „Blüten sammeln und pflanzen“ (Collecting and planting blossoms) | several sensors, „egal“ (any) in conditions |
+| 4 „Bonsai im Kübel“ (Bonsai in a pot) | pushing, hidden blossoms, two states (with a guide) |
+| 5 „Wege finden“ (Finding paths) | detours, gaps, back and forth, laps across the edge |
+| 6 „Zählen und merken“ (Counting and remembering) | states as memory: counting, even/odd |
+| 7 „Labyrinthe“ (Mazes) | the right-hand rule |
+| 8 „Wörter und Sprachen“ (Words and languages) | acceptors: read a bed and say yes or no, in four help stages |
+| 9 „Bunte Beete“ (Colorful beds) | pink and white blossoms, the sensor „Blüte?“ (Blossom?), three symbols |
 
 - Branches marked with a **puzzle piece** are optional puzzle levels. All levels are open at any time; the path is a recommendation.
 - In every level the panda says one sentence, and the exact task is shown below it. New technical terms are explained beforehand in the introduction. Help is available via the **„Hilfe“ (Help)** button (without any scoring).
