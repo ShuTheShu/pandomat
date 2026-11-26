@@ -14,7 +14,15 @@
 
 Main fields: `format`, `schemaVersion`, `id`, `revision`, `metadata` (`title`, `description`, `author`, `difficulty` 0–5, optional `story`, `tags`), optional `mode` (`program` | `direct` | `acceptor`, missing = `program`; `direct` = solution by direct control, „Fertig“ (Done) counts as a normal halt, ADR-072; `acceptor` = recognize a language, PD-012), optional `maxActionsPerRule` (program levels only, integer 1–20, usually 1: longer rules are the error `MULTIPLE_ACTIONS`, PD-011, ADR-091; dropped when the mode becomes `direct` or `acceptor`), optional `sourceLevel` (`{id, revision}` of the copied original), `testCases[]`, `hints[]`, optional `guide` (`mode: tutorial` = step-by-step guide, `onRequest` = next step on „Ich komme gar nicht weiter“ (I'm completely stuck); PD-013, ADR-041, ADR-047). Guide targets and checks of kind `action` have an optional `index`, the position in the rule's action sequence (default 0).
 
-`mode`, the test worlds and their criteria and limits, the acceptor specification and `maxActionsPerRule` form the level semantics; changing them after progress exists creates a new revision (PD-004, ADR-055).
+**Further task types** (PD-034, ADR-096 to ADR-101), all optional:
+- `task`: missing = build a program; `{type: 'predict', program?, questions[]}` = „Was passiert?“ (What happens?) with 1–10 questions `{id, kind, testCaseId?, step?}` whose answers the app computes from `program`; `{type: 'distinguish', programs: [A, B], names: [a, b]}` = „Gleich oder verschieden?“ (Same or different?), only in acceptor levels with empty `acceptor.words`.
+- `start: {purpose: 'fix' | 'complete' | 'continue', automaton, fromLevel?}`: a build level begins with this program; `continue` takes over the learner's passing program of `fromLevel` and falls back to `automaton`.
+- `locks: {editable?, lockedStates?, lockedRules?}` (only with `start`): the kinds of change allowed against the start program and the states and rules that stay as given.
+- `maxStates` (1–50) and `offerSplit: false` (build levels).
+
+A level project may additionally hold `start` (the start snapshot of a „Baue weiter“ level) and `answers` (the answers of a predict level by question id).
+
+`mode`, the test worlds and their criteria and limits, the acceptor specification, `maxActionsPerRule` and the fields of the further task types form the level semantics; changing them after progress exists creates a new revision (PD-004, ADR-055).
 
 **Acceptor level** (PD-012, ADR-040): `testCases` is empty; `acceptor` contains `alphabet` (`none` and one or two blossom kinds), `stage` (help stage `explicit` | `readsForward` | `acceptingStates` | `classic`), and `words[]` (1–63 entries `{id, word, expected: accept|reject}`, at most 40 symbols per word). The first word is the main word. Optional `metadata.languageNotation` as pure display text. Success: every word is judged correctly, and in help stage 1–3 no case is open. Changing words, verdicts, alphabet, or stage changes the level semantics (new revision). `fixtures/schemas/level-v1.schema.json` is binding. A test case has `id`, `name`, `role: main|additional`, `required: boolean`, `world`, `successCriteria: {all:[...]}`, `maxSteps`, and `visibility: visible` (the only value allowed in v1). At least one main case; unique IDs. A level is **not an arbitrary script**.
 
@@ -28,7 +36,9 @@ Every run starts with an **identical automaton snapshot** but an independent wor
 
 Every **shipped** level has a stored reference Mealy automaton in `fixtures/levels/` (file `seed-reference-automata.json`, format `panda-garden-seed-reference-automata`; later equivalently `fixtures/levels/reference/<levelId>.r<revision>.json`), separate from the level files. The full runner must run it unchanged against **all required worlds** and meet the goals after a normal halt. These fixtures are part of the CI suite and must be versioned with the level revision and engine schema.
 
-For self-made levels, a reference solution is optional; if no validated reference solution exists, the editor shows **„Lösbarkeit nicht bestätigt“** (solvability not confirmed). A general automatic search for solutions is not required. Reference solutions are not part of end-user level packs unless explicitly exported.
+Predict levels need no reference automaton (their given program is checked to answer every question); distinguish levels store a reference answer (`{levelId, revision, answer}`) instead of an automaton (PD-003 as amended by PD-034).
+
+For self-made levels, a reference solution is optional; predict and distinguish levels count as solvable once they are valid and every question has an answer; if no validated reference solution exists, the editor shows **„Lösbarkeit nicht bestätigt“** (solvability not confirmed). A general automatic search for solutions is not required. Reference solutions are not part of end-user level packs unless explicitly exported.
 
 ## 5. Write protection and level editing
 
