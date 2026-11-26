@@ -54,7 +54,7 @@ test('a new page starts at the top; the views of a level keep the scroll positio
   await self.scrollIntoViewIfNeeded()
   expect(await scrollY(page)).toBeGreaterThan(300)
   await self.click()
-  await expect(page.getByRole('heading', { level: 1, name: 'Mehrere Blüten' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Die Blüte am Felsen' })).toBeVisible()
   await expect.poll(() => scrollY(page)).toBe(0)
 
   if (!narrow(page)) {
@@ -137,25 +137,8 @@ test('completing a level with a bonus branch: the main path first, the bonus lev
   test.setTimeout(60_000)
   const id = 'L03-zwei-blueten'
   await page.goto(`/#/learn/${id}/table`)
-  const sensors = page.getByRole('group', { name: 'Aktive Sensoren von „Zustand 1“' })
-  await sensors.getByRole('checkbox', { name: 'Felsen vorne' }).check()
-  await sensors.getByRole('checkbox', { name: 'Auf Blüte' }).check()
-  const add = page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' })
-  const condition = (sensor: string, rule: number) =>
-    page.getByLabel(`${sensor} für Regel ${String(rule)} in „Zustand 1“`)
-  // On a blossom: pick it up. Rock ahead without a blossom: stop. Otherwise: forward.
-  await add.click()
-  await condition('Felsen vorne', 1).selectOption('any')
-  await condition('Auf Blüte', 1).selectOption('true')
-  await page.getByLabel('Aktion von Regel 1 in „Zustand 1“').selectOption('pickBlossom')
-  await add.click()
-  await condition('Felsen vorne', 2).selectOption('true')
-  await condition('Auf Blüte', 2).selectOption('false')
-  await page.getByLabel('Folgezustand für Regel 2 in „Zustand 1“').selectOption('STOP')
-  await add.click()
-  await condition('Felsen vorne', 3).selectOption('false')
-  await condition('Auf Blüte', 3).selectOption('false')
-  await page.getByLabel('Aktion von Regel 3 in „Zustand 1“').selectOption('move')
+  // „Finde den Fehler“ (#24): picking up must not depend on the rock, so rule 1 gets „egal“.
+  await page.getByLabel('Felsen vorne für Regel 1 in „Sammeln“').selectOption('any')
 
   if (narrow(page)) await page.goto(`/#/learn/${id}/task`)
   await page.locator('.level-stage').getByLabel('Tempo').selectOption('max')

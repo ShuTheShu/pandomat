@@ -291,6 +291,8 @@ test('after much help, solving the level suggests trying it again alone', async 
   await expect(next).toBeFocused()
   expect((await next.boundingBox())?.y ?? Infinity).toBeLessThan((await retry.boundingBox())?.y ?? 0)
   await retry.click()
+  // The level opens again with its new session once the empty program is saved.
+  await expect(dialog).toBeHidden()
   // An empty program, but the level stays completed.
   await page.goto('/#/learn/L04-bluete-ablegen/table')
   await expect(page.getByText('Noch keine Regel.')).toBeVisible()
