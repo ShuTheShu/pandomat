@@ -1,22 +1,22 @@
-# ADR-006: Kirschblüten ohne Inventar
+# ADR-006: Cherry blossoms without inventory
 
-**Status:** Accepted (Produkt-/Architekturentscheidung, nicht Implementierungsnachweis)  
-**Gültig für:** Panda Garden v1
+**Status:** Accepted (product/architecture decision, not proof of implementation)  
+**Applies to:** Panda Garden v1
 
-## Kontext
-Das Lernmodell soll ohne verdeckte Ressourcenbedingungen die fünf klassischen Handlungen vermitteln.
+## Context
+The learning model should teach the five classic actions without hidden resource conditions.
 
-## Entscheidung
-`placeBlossom` erzeugt eine Blüte ohne Inventarkosten; `pickBlossom` entfernt vorhandene Blüte ohne Bestand; höchstens eine Blüte pro Feld.
+## Decision
+`placeBlossom` creates a blossom without inventory cost; `pickBlossom` removes an existing blossom without keeping a stock; at most one blossom per cell.
 
-## Alternativen
-Begrenztes oder Ein-Objekt-Inventar: realistischer, aber weicht vom gewählten v1-Modell ab.
+## Alternatives
+Limited or single-object inventory: more realistic, but deviates from the chosen v1 model.
 
-## Konsequenzen
-Keine Inventaranzeige, kein Inventarsensor; später optional modellierbar. Aufnehmen/Ablegen auf ungültigen Feldern meldet klaren Fehler.
+## Consequences
+No inventory display, no inventory sensor; can optionally be modeled later. Picking or placing on invalid cells reports a clear error.
 
-## Test-/Compliance-Nachweis
-Wiederholtes Ablegen auf unterschiedlichen Feldern, Double-place-Fehler, Pick-ohne-Blüte und Rollback.
+## Evidence
+Repeated placing on different cells, double-place error, pick without blossom, and rollback.
 
-## Ablösung
-Änderungen an dieser Entscheidung erfordern eine neue dokumentierte ADR und Anpassung der normativen Spezifikationen und Akzeptanztests.
+## History
+- Translated to English on 2026-11-26.

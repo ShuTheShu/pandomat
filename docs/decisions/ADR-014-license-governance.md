@@ -1,22 +1,22 @@
-# ADR-014: Lizenz- und Asset-Governance
+# ADR-014: License and asset governance
 
-**Status:** Accepted (Produkt-/Architekturentscheidung, nicht Implementierungsnachweis)  
-**Gültig für:** Panda Garden v1
+**Status:** Accepted (product/architecture decision, not proof of implementation)  
+**Applies to:** Panda Garden v1
 
-## Kontext
-Quellcode und Assets sollen eigenständig entstehen; viele Bibliotheken/Android-Tools bringen separate Lizenzpflichten.
+## Context
+Source code and assets should be created independently; many libraries and Android tools bring separate license obligations.
 
-## Entscheidung
-Keine Root-LICENSE, bis Projektlizenz explizit gewählt. Jede installierte npm-/Android-Abhängigkeit mit Version, SPDX, Quelle, Notices und Runtime/Dev-Klassifikation dokumentieren; Asset-Provenienz pro Datei.
+## Decision
+No root LICENSE until a project license is explicitly chosen. Document every installed npm/Android dependency with version, SPDX identifier, source, notices and runtime/dev classification; asset provenance per file.
 
-## Alternativen
-Ungeprüfte Abhängigkeiten oder pauschal MIT für alles: rechts-/compliance-riskant.
+## Alternatives
+Unchecked dependencies, or blanket MIT for everything: legal and compliance risk.
 
-## Konsequenzen
-Lizenzaudit in CI, Transitive-Lizenzen und Android-Gradle-Abhängigkeiten nach Lockfile-Auswahl überprüfen, React Flow Pro vermeiden.
+## Consequences
+License audit in CI; check transitive licenses and Android Gradle dependencies after the lockfile is chosen; avoid React Flow Pro.
 
-## Test-/Compliance-Nachweis
-CI-Lizenzbericht und Notice-Abgleich, unknown/restricted dependency führt zu dokumentiertem Blocker.
+## Evidence
+CI license report and notice reconciliation; an unknown/restricted dependency leads to a documented blocker.
 
-## Ablösung
-Änderungen an dieser Entscheidung erfordern eine neue dokumentierte ADR und Anpassung der normativen Spezifikationen und Akzeptanztests.
+## History
+- Translated to English on 2026-11-26.

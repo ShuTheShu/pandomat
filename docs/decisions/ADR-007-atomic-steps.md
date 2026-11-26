@@ -1,22 +1,23 @@
-# ADR-007: Atomare Simulationsschritte und Fehlermodelle
+# ADR-007: Atomic simulation steps and error model
 
-**Status:** Accepted (Produkt-/Architekturentscheidung, nicht Implementierungsnachweis)  
-**Gültig für:** Panda Garden v1
+**Status:** Accepted (product/architecture decision, not proof of implementation)  
+**Applies to:** Panda Garden v1
 
-## Kontext
-Eine Transition kann mehrere Aktionen enthalten. Partielle Ausführung bei einem Fehler wäre schwer nachzuvollziehen und rückgängig zu machen.
+## Context
+A transition can contain several actions. Partial execution on an error would be hard to follow and to undo.
 
-## Entscheidung
-Sensoren aus Snapshot lesen; Aktionen in Arbeitskopie sequentiell ausführen; bei Fehler komplette Transition zurückrollen. Erfolg übernimmt Welt/Folgezustand als einen logischen Schritt. Fehler, Stop, manuelles Stoppen und Schrittlimit sind getrennte Status.
+## Decision
+Read sensors from a snapshot; execute actions sequentially on a working copy; on an error, roll back the whole transition. On success, the world and next state are committed as one logical step. Error, stop, manual stop and step limit are separate statuses.
 
-## Alternativen
-Partielle Transition: fehleranfällige UI; Sensoren zwischen Aktionen erneut lesen: untergräbt Mealy-Regelmodell.
+## Alternatives
+- Partial transition: error-prone UI.
+- Re-reading sensors between actions: undermines the Mealy rule model.
 
-## Konsequenzen
-Snapshot-Historie und atomare Testläufe; Renderer und Animationen besitzen keinen Einfluss auf Core.
+## Consequences
+Snapshot history and atomic test runs; the renderer and animations have no influence on the core.
 
-## Test-/Compliance-Nachweis
-Dritte Aktion schlägt fehl → Welt/Zustand unverändert; fehlender Übergang/Limit/Stop differenzieren.
+## Evidence
+Third action fails → world/state unchanged; distinguish missing transition, limit and stop.
 
-## Ablösung
-Änderungen an dieser Entscheidung erfordern eine neue dokumentierte ADR und Anpassung der normativen Spezifikationen und Akzeptanztests.
+## History
+- Translated to English on 2026-11-26.

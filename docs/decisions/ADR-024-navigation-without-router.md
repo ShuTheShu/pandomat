@@ -1,24 +1,25 @@
-# ADR-024: Navigation ohne Router-Bibliothek
+# ADR-024: Navigation without a router library
 
-**Status:** Accepted (25.11.2026; vom Projektinhaber delegiert und freigegeben – Produkt-/Architekturentscheidung, nicht Implementierungsnachweis)  
-**Gültig für:** Panda Garden v1
+**Status:** Accepted (2026-11-25; delegated to the coding agent and approved by the project owner – product/architecture decision, not proof of implementation)  
+**Applies to:** Panda Garden v1
 
-## Kontext
-Die App hat fünf Bereiche (Lernen, Sandbox, Level erstellen, Projekte, Einstellungen/Hilfe) und auf Telefonen Unteransichten (Welt, Tabelle, Graph, Debugger). Sie läuft als PWA ohne Server-Rewrites und in der Capacitor-WebView; Android benötigt die Zurück-Taste.
+## Context
+The app has five areas („Lernen“ (Learn), „Sandbox“, „Level erstellen“ (Create level), „Projekte“ (Projects), „Einstellungen/Hilfe“ (Settings/Help)) and, on phones, subviews (world, table, graph, debugger). It runs as a PWA without server rewrites and in the Capacitor WebView; Android needs the back button.
 
-## Entscheidung
-- Die Navigation ist ein typisierter Zustand im Store (diskriminierte Union je Bereich), synchronisiert mit `location.hash` (z. B. `#/learn/L01-vor-dem-felsen/table`). Pfadsegmente sind stabile englische Bezeichner; sichtbare Bezeichnungen kommen aus i18n.
-- Browser-Zurück/Vor und Neuladen stellen die Ansicht wieder her; ungültige Hashes führen zur Startansicht mit Hinweis.
-- Android-Zurück über `@capacitor/app` (`backButton`): offenen Dialog schließen → vorherige Ansicht → in der Startansicht Rückfrage vor dem Beenden. Ungespeicherte Änderungen gibt es dank Autosave nicht; laufende Simulationen werden pausiert.
+## Decision
+- Navigation is a typed state in the store (a discriminated union per area), synchronized with `location.hash` (e.g. `#/learn/L01-vor-dem-felsen/table`). Path segments are stable English identifiers; visible labels come from i18n.
+- Browser back/forward and reload restore the view; invalid hashes lead to the start view with a notice.
+- Android back via `@capacitor/app` (`backButton`): close an open dialog → previous view → in the start view, confirm before exiting. Thanks to autosave there are no unsaved changes; running simulations are paused.
 
-## Alternativen
-React Router o. ä.: zusätzliche Abhängigkeit für wenige Routen. History-API-Pfade: erfordern Server-Fallback, problematisch offline.
+## Alternatives
+- React Router or similar: an extra dependency for a few routes.
+- History API paths: require a server fallback, problematic offline.
 
-## Konsequenzen
-Neue Abhängigkeit `@capacitor/app` (ADR-027). Deep Links auf Level funktionieren im Web.
+## Consequences
+New dependency `@capacitor/app` (ADR-027). Deep links to levels work on the web.
 
-## Test-/Compliance-Nachweis
-E2E: Neuladen erhält Ansicht, Zurück-Navigation; Emulator: Zurück-Taste schließt Dialog, wechselt Ansicht und fragt vor dem Beenden.
+## Evidence
+E2E: reload keeps the view, back navigation; emulator: the back button closes a dialog, switches the view and asks before exiting.
 
-## Ablösung
-Änderungen an dieser Entscheidung erfordern eine neue dokumentierte ADR und Anpassung der normativen Spezifikationen und Akzeptanztests.
+## History
+- Translated to English on 2026-11-26.

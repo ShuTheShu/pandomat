@@ -1,22 +1,23 @@
-# ADR-015: Gezielte Erweiterungspunkte ohne Overengineering
+# ADR-015: Targeted extension points without overengineering
 
-**Status:** Accepted (Produkt-/Architekturentscheidung, nicht Implementierungsnachweis)  
-**Gültig für:** Panda Garden v1
+**Status:** Accepted (product/architecture decision, not proof of implementation)  
+**Applies to:** Panda Garden v1
 
-## Kontext
-Sensoren, Weltobjekte oder weitere Automatenarten könnten später folgen, dürfen v1 jedoch nicht verzögern.
+## Context
+Sensors, world objects or further automaton kinds may follow later, but must not delay v1.
 
-## Entscheidung
-Kleine registrierbare Interfaces für Sensoren/Aktionen/Topologie und klare Persistenz-Schemata; ausschließlich v1-Funktionen implementieren.
+## Decision
+Small registrable interfaces for sensors, actions and topology, and clear persistence schemas; implement only v1 functionality.
 
-## Alternativen
-Vollständige Plugin-Architektur: zu früh; alles fest verdrahten: kostspieliger Umbau.
+## Alternatives
+- Full plugin architecture: too early.
+- Hard-wiring everything: costly rework.
 
-## Konsequenzen
-Änderung einer neuen Sensor-ID erfordert Tests/Schema/i18n, aber nicht Umbau der Rendering-Pipeline.
+## Consequences
+Adding a new sensor ID requires tests, schema and i18n, but no rework of the rendering pipeline.
 
-## Test-/Compliance-Nachweis
-Architekturimport-Checks, Golden-Tests und eine ADR bei echter Scope-Erweiterung.
+## Evidence
+Architecture import checks, golden tests, and an ADR for any real scope extension.
 
-## Ablösung
-Änderungen an dieser Entscheidung erfordern eine neue dokumentierte ADR und Anpassung der normativen Spezifikationen und Akzeptanztests.
+## History
+- Translated to English on 2026-11-26.

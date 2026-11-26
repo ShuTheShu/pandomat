@@ -1,22 +1,23 @@
-# ADR-013: Deutsch zuerst, Lokalisierbarkeit strukturell
+# ADR-013: German first, localizable by structure
 
-**Status:** Accepted (Produkt-/Architekturentscheidung, nicht Implementierungsnachweis)  
-**Gültig für:** Panda Garden v1
+**Status:** Accepted (product/architecture decision, not proof of implementation)  
+**Applies to:** Panda Garden v1
 
-## Kontext
-Die erste Nutzergruppe ist deutschsprachiger Unterricht; künftige Übersetzungen sollen keine UI-Umbauten erfordern.
+## Context
+The first user group is German-language teaching; future translations should not require UI rework.
 
-## Entscheidung
-Alle sichtbaren Strings/Fehler/Hilfetexte über stabile i18n-Keys; ausschließlich deutsche Übersetzungsdatei v1. Interne Kennungen englisch.
+## Decision
+All visible strings, errors and help texts go through stable i18n keys; only a German translation file in v1. Internal identifiers are English.
 
-## Alternativen
-Hardcoded deutsche Komponenten: spätere umfangreiche Änderung; sofort 10 Sprachen: hoher Zusatzaufwand.
+## Alternatives
+- Hard-coded German components: extensive changes later.
+- Ten languages right away: high extra effort.
 
-## Konsequenzen
-Fehlende Keys als CI-Fehler; Formatierung von Zahlen/Pluralen an einer Stelle.
+## Consequences
+Missing keys are CI errors; number and plural formatting in one place.
 
-## Test-/Compliance-Nachweis
-Test für fehlende Schlüssel, deutsche E2E-Fehlermeldungen, l10n-Smoke.
+## Evidence
+Test for missing keys, German E2E error messages, l10n smoke test.
 
-## Ablösung
-Änderungen an dieser Entscheidung erfordern eine neue dokumentierte ADR und Anpassung der normativen Spezifikationen und Akzeptanztests.
+## History
+- Translated to English on 2026-11-26.

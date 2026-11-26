@@ -1,25 +1,27 @@
-# ADR-022: Editor-Dokumente, Undo/Redo und Graph-Layout
+# ADR-022: Editor documents, undo/redo and graph layout
 
-**Status:** Accepted (25.11.2026; vom Projektinhaber delegiert und freigegeben – Produkt-/Architekturentscheidung, nicht Implementierungsnachweis)  
-**Gültig für:** Panda Garden v1
+**Status:** Accepted (2026-11-25; delegated to the coding agent and approved by the project owner – product/architecture decision, not proof of implementation)  
+**Applies to:** Panda Garden v1
 
-## Kontext
-Graph und Tabelle bearbeiten ein Modell (ADR-009), Undo/Redo ist für Welt-, Automaten- und Leveleditor gefordert und muss vom Rückwärts-Debugging getrennt sein. Das Schema bot keinen Platz für Knotenpositionen.
+## Context
+Graph and table edit one model (ADR-009); undo/redo is required for the world, automaton and level editors and must be separate from backward debugging. The schema had no place for node positions.
 
-## Entscheidung
-- Bearbeitbare Daten sind unveränderliche Dokumente (Welt, Automat, Level, Projekt). Änderungen erfolgen über reine Befehlsfunktionen in `core` (`(doc, args) => Result<doc, Diagnostic[]>`); Graph und Tabelle rufen dieselben Befehle auf.
-- Undo/Redo speichert frühere Dokumentversionen je geöffnetem Dokument (strukturelles Teilen), höchstens 100 Einträge (PD-007). Fortlaufende Gesten (Ziehen, Tippen) werden zu einem Eintrag zusammengefasst. Die Historie wird nicht persistiert und ist unabhängig von der Simulationshistorie.
-- Knotenpositionen liegen im Projekt unter `editor.graph.nodes` (ganzzahlige `x`, `y` je Zustands-ID und für `STOP`). Layoutänderungen sind undo-fähig, ändern aber nicht den `automatonHash` (ADR-020). Fehlen Positionen, berechnet der Editor ein deterministisches Layout ohne Layout-Bibliothek (seit ADR-039 schichtweise vom Startzustand aus statt eines festen Rasters).
-- Referenzautomaten und Leveldateien enthalten kein Layout.
+## Decision
+- Editable data are immutable documents (world, automaton, level, project). Changes go through pure command functions in `core` (`(doc, args) => Result<doc, Diagnostic[]>`); graph and table call the same commands.
+- Undo/redo stores earlier document versions per open document (structural sharing), at most 100 entries (PD-007). Continuous gestures (dragging, typing) are merged into one entry. The history is not persisted and is independent of the simulation history.
+- Node positions are stored in the project under `editor.graph.nodes` (integer `x`, `y` per state ID and for `STOP`). Layout changes can be undone but do not change the `automatonHash` (ADR-020). If positions are missing, the editor computes a deterministic layout without a layout library (since ADR-039 layered from the start state instead of a fixed grid).
+- Reference automata and level files contain no layout.
 
-## Alternativen
-Command-Pattern mit inversen Operationen: fehleranfällig. Layout im Automaten: jede Knotenverschiebung würde Testergebnisse invalidieren.
+## Alternatives
+- Command pattern with inverse operations: error-prone.
+- Layout inside the automaton: every node move would invalidate test results.
 
-## Konsequenzen
-Projektschema erhält den optionalen Abschnitt `editor`. Autosave speichert nur validierbare Dokumente (UI-Spezifikation).
+## Consequences
+The project schema gets the optional section `editor`. Autosave stores only documents that can be validated (UI specification).
 
-## Test-/Compliance-Nachweis
-Gleiche Befehlsfolge über Graph und Tabelle ergibt identische kanonische Dokumente; Undo/Redo-Roundtrip; Layoutänderung lässt Testergebnisse gültig.
+## Evidence
+The same command sequence via graph and table yields identical canonical documents; undo/redo roundtrip; a layout change keeps test results valid.
 
-## Ablösung
-Änderungen an dieser Entscheidung erfordern eine neue dokumentierte ADR und Anpassung der normativen Spezifikationen und Akzeptanztests.
+## History
+- Translated to English on 2026-11-26.
+- Automatic layout: ADR-039.

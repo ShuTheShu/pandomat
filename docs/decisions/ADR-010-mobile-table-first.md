@@ -1,22 +1,23 @@
-# ADR-010: Mobile-first mit Tabelle als primärem Programmiereditor
+# ADR-010: Mobile-first with the table as primary program editor
 
-**Status:** Accepted (Produkt-/Architekturentscheidung, nicht Implementierungsnachweis)  
-**Gültig für:** Panda Garden v1
+**Status:** Accepted (product/architecture decision, not proof of implementation)  
+**Applies to:** Panda Garden v1
 
-## Kontext
-Auf Handys sind Knoten-/Kantenbearbeitungen mit Präzisionsgesten fehleranfällig.
+## Context
+On phones, node and edge editing with precision gestures is error-prone.
 
-## Entscheidung
-Telefon: Tabelle primär, Graph als alternative zoom-/pan-fähige Ansicht; Welt und Debugger als eigene Bereiche. Tablet quer: Splitscreen; Desktop: parallel.
+## Decision
+Phone: table first, graph as an alternative view with zoom/pan; world and debugger as separate areas. Tablet landscape: split screen; desktop: side by side.
 
-## Alternativen
-Desktop-UI skalieren: unbedienbar; Mobile nur Querformat: unnötige Hürde.
+## Alternatives
+- Scaling the desktop UI: unusable.
+- Mobile in landscape only: an unnecessary hurdle.
 
-## Konsequenzen
-Touch-Ziele, Tastatur, Safe Area, Reduced Motion, 20×20-Pan/Zoom und Screenreader von Beginn an testen.
+## Consequences
+Test touch targets, keyboard, safe area, reduced motion, 20×20 pan/zoom and screen readers from the start.
 
-## Test-/Compliance-Nachweis
-E2E in Handysize und Tablet, Android Emulator Rotation/Keyboard/Back.
+## Evidence
+E2E at phone and tablet sizes; Android emulator rotation/keyboard/back.
 
-## Ablösung
-Änderungen an dieser Entscheidung erfordern eine neue dokumentierte ADR und Anpassung der normativen Spezifikationen und Akzeptanztests.
+## History
+- Translated to English on 2026-11-26.

@@ -1,25 +1,26 @@
-# ADR-025: Dateiimport und -export auf Web und Android
+# ADR-025: File import and export on web and Android
 
-**Status:** Accepted (25.11.2026; vom Projektinhaber delegiert und freigegeben – Produkt-/Architekturentscheidung, nicht Implementierungsnachweis)  
-**Gültig für:** Panda Garden v1
+**Status:** Accepted (2026-11-25; delegated to the coding agent and approved by the project owner – product/architecture decision, not proof of implementation)  
+**Applies to:** Panda Garden v1
 
-## Kontext
-`.pgworld.json`, `.pglevel.json`, `.pgproject.json`, `.pgpack.json` und `.pgbackup.json` sollen auf allen Plattformen importiert und exportiert werden; `mobile.md` ließ die Android-Umsetzung offen.
+## Context
+`.pgworld.json`, `.pglevel.json`, `.pgproject.json`, `.pgpack.json` and `.pgbackup.json` should be importable and exportable on all platforms; `mobile.md` left the Android implementation open.
 
-## Entscheidung
-- **Import** überall über `<input type="file" accept=".json,application/json">`; in der Capacitor-WebView öffnet das den System-Dateiauswahldialog. Danach Größenprüfung vor `JSON.parse` (PD-007), Schema, Migration, Semantik, Konfliktdialog.
-- **Export Web:** `Blob` + Download-Link mit Dateinamen `<slug>.<typ>.json` (Slug: ASCII, Kleinbuchstaben, `-`).
-- **Export Android:** `@capacitor/filesystem` schreibt in `Directory.Cache`, `@capacitor/share` öffnet das Teilen-Menü (Speichern in Dateien, Drive, E-Mail). Keine Speicherberechtigungen.
-- Öffnen von Dateien aus anderen Apps (Intent-Filter) ist nicht Teil von v1.
+## Decision
+- **Import** everywhere via `<input type="file" accept=".json,application/json">`; in the Capacitor WebView this opens the system file picker. Then the size check before `JSON.parse` (PD-007), schema, migration, semantics, conflict dialog.
+- **Export on the web:** `Blob` + download link with the file name `<slug>.<type>.json` (slug: ASCII, lowercase, `-`).
+- **Export on Android:** `@capacitor/filesystem` writes to `Directory.Cache`, `@capacitor/share` opens the share sheet (save to Files, Drive, email). No storage permissions.
+- Opening files from other apps (intent filter) is not part of v1.
 
-## Alternativen
-Storage Access Framework direkt per eigenem Plugin: mehr nativer Code. Web Share API im Browser: uneinheitliche Unterstützung.
+## Alternatives
+- Storage Access Framework directly via an own plugin: more native code.
+- Web Share API in the browser: inconsistent support.
 
-## Konsequenzen
-`@capacitor/filesystem` und `@capacitor/share` werden von „optional“ zu benötigten Abhängigkeiten (ADR-027). Der Plattformadapter kapselt beide Wege hinter einem Interface in `platform/`.
+## Consequences
+`@capacitor/filesystem` and `@capacitor/share` change from "optional" to required dependencies (ADR-027). The platform adapter encapsulates both paths behind an interface in `platform/`.
 
-## Test-/Compliance-Nachweis
-E2E-Roundtrip im Browser; Emulator-Test Export über Teilen-Menü und Import über Dateiauswahl.
+## Evidence
+E2E roundtrip in the browser; emulator test of export via the share sheet and import via the file picker.
 
-## Ablösung
-Änderungen an dieser Entscheidung erfordern eine neue dokumentierte ADR und Anpassung der normativen Spezifikationen und Akzeptanztests.
+## History
+- Translated to English on 2026-11-26.

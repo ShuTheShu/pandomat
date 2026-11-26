@@ -1,22 +1,23 @@
-# ADR-008: PixiJS für die Weltansicht
+# ADR-008: PixiJS for the world view
 
-**Status:** Accepted (Produkt-/Architekturentscheidung, nicht Implementierungsnachweis)  
-**Gültig für:** Panda Garden v1
+**Status:** Accepted (product/architecture decision, not proof of implementation)  
+**Applies to:** Panda Garden v1
 
-## Kontext
-Kleine zweidimensionale Rasterwelten sollen sanfte Animationen und eine eigene hochwertige Illustration haben.
+## Context
+Small two-dimensional grid worlds should have smooth animations and their own high-quality illustration.
 
-## Entscheidung
-PixiJS als reinen Renderer für Welt, Objekte und Animationszustand einsetzen. Engine/Editor-Semantik bleiben unabhängig.
+## Decision
+Use PixiJS as a pure renderer for the world, objects and animation state. Engine and editor semantics stay independent.
 
-## Alternativen
-SVG-only: für Prototyp möglich, für aufwendigere Sprite-Welt weniger attraktiv; Phaser: unnötige weitere Game-Engine-Logik.
+## Alternatives
+- SVG only: possible for a prototype, less attractive for a richer sprite world.
+- Phaser: unnecessary additional game-engine logic.
 
-## Konsequenzen
-WebGL-/Fallback-Verhalten auf mobilen WebViews testen; Produktions-Assets als eigene Dateien; 20×20 Zoom/Pan.
+## Consequences
+Test WebGL/fallback behavior on mobile WebViews; production assets as separate files; 20×20 zoom/pan.
 
-## Test-/Compliance-Nachweis
-Visuelle Regression in 4 Richtungen/20×20, Android-Emulator-Rendering, gleicher Core ohne PixiJS.
+## Evidence
+Visual regression in 4 directions/20×20, Android emulator rendering, the same core without PixiJS.
 
-## Ablösung
-Änderungen an dieser Entscheidung erfordern eine neue dokumentierte ADR und Anpassung der normativen Spezifikationen und Akzeptanztests.
+## History
+- Translated to English on 2026-11-26.

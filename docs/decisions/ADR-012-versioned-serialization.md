@@ -1,22 +1,23 @@
-# ADR-012: Versionierte JSON-Austauschformate
+# ADR-012: Versioned JSON exchange formats
 
-**Status:** Accepted (Produkt-/Architekturentscheidung, nicht Implementierungsnachweis)  
-**Gültig für:** Panda Garden v1
+**Status:** Accepted (product/architecture decision, not proof of implementation)  
+**Applies to:** Panda Garden v1
 
-## Kontext
-Welten, Level und Projekte werden offline geteilt; spätere Schemaänderungen sind absehbar.
+## Context
+Worlds, levels and projects are shared offline; later schema changes are foreseeable.
 
-## Entscheidung
-Getrennte, explizite `format`-Kennungen und `schemaVersion` für World/Level/Project/Pack/Backup, Schema-Validierung und Migrationspfade.
+## Decision
+Separate, explicit `format` identifiers and `schemaVersion` for World/Level/Project/Pack/Backup, schema validation and migration paths.
 
-## Alternativen
-Unversionierte JSONs: Migrationsbrüche; ausführbare JS-Leveldefinition: Sicherheitsrisiko.
+## Alternatives
+- Unversioned JSON: migration breaks.
+- Executable JS level definitions: security risk.
 
-## Konsequenzen
-Stabile IDs, Levelrevisionen, Importgröße begrenzen, keine dynamische Codeausführung.
+## Consequences
+Stable IDs, level revisions, limited import size, no dynamic code execution.
 
-## Test-/Compliance-Nachweis
-Roundtrips, Version-Fehler, Migrations- und bösartige Import-Fixtures.
+## Evidence
+Roundtrips, version errors, migration and malicious import fixtures.
 
-## Ablösung
-Änderungen an dieser Entscheidung erfordern eine neue dokumentierte ADR und Anpassung der normativen Spezifikationen und Akzeptanztests.
+## History
+- Translated to English on 2026-11-26.

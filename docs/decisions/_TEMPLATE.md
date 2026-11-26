@@ -1,24 +1,24 @@
-# ADR-NNN: Titel der Entscheidung
+# ADR-NNN: Title of the decision
 
-<!-- Vorlage. Datei kopieren als docs/decisions/ADR-NNN-kurzer-englischer-slug.md (fortlaufende Nummer, keine Lücken), Index in README.md ergänzen. -->
+<!-- Template. Copy as docs/decisions/ADR-NNN-short-english-slug.md (next contiguous number, no gaps) and add a row to README.md. One decision per ADR. -->
 
-**Status:** Proposed | Accepted (Datum) | Superseded by ADR-MMM  
-**Gültig für:** Panda Garden v1
+**Status:** Proposed | Accepted (YYYY-MM-DD; who decided) | Superseded by ADR-MMM (YYYY-MM-DD)  
+**Applies to:** Panda Garden v1
 
-## Kontext
-Welches Problem, welche Anforderung (PD, Spezifikation, ADR) führt zur Entscheidung?
+## Context
+Which problem or requirement (PD, specification, ADR) leads to the decision?
 
-## Entscheidung
-Was genau gilt – konkret genug, dass Code und Tests daran gemessen werden können.
+## Decision
+Exactly what applies – concrete enough to measure code and tests against.
 
-## Alternativen
-Verworfene Optionen jeweils mit Grund.
+## Alternatives
+Rejected options, each with the reason.
 
-## Konsequenzen
-Folgen für Code, Abhängigkeiten (Lizenz gemäß ADR-027), Daten, UI und Tests.
+## Consequences
+Effects on code, dependencies (license per ADR-027), data, UI and tests.
 
-## Test-/Compliance-Nachweis
-Welche Tests, CI-Schritte oder Prüfungen belegen die Umsetzung?
+## Evidence
+Which tests, CI steps or checks prove the implementation?
 
-## Ablösung
-Änderungen an dieser Entscheidung erfordern eine neue dokumentierte ADR und Anpassung der normativen Spezifikationen und Akzeptanztests.
+## History
+Dated lines on how the record came about, e.g. "Split from ADR-045 on 2026-11-26."

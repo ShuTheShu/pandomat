@@ -1,22 +1,23 @@
-# ADR-011: Offline-first mit IndexedDB
+# ADR-011: Offline-first with IndexedDB
 
-**Status:** Accepted (Produkt-/Architekturentscheidung, nicht Implementierungsnachweis)  
-**Gültig für:** Panda Garden v1
+**Status:** Accepted (product/architecture decision, not proof of implementation)  
+**Applies to:** Panda Garden v1
 
-## Kontext
-Die Lernumgebung soll in Klassenzimmern unabhängig von Netz und Nutzerkonten verwendbar sein.
+## Context
+The learning environment should be usable in classrooms independently of network and user accounts.
 
-## Entscheidung
-IndexedDB für lokale Bibliothek/Arbeitsstand/Fortschritt; PWA-Cache für App-Shell; Capacitor für Android. Daten-Backup und transparente Speicherrisiken.
+## Decision
+IndexedDB for the local library, work state and progress; PWA cache for the app shell; Capacitor for Android. Data backup and transparent storage risks.
 
-## Alternativen
-Cloud-Konten: Datenschutz/Komplexität; nur File-Export ohne Autosave: Datenverlustrisiko.
+## Alternatives
+- Cloud accounts: privacy and complexity.
+- File export only, without autosave: risk of data loss.
 
-## Konsequenzen
-Service-Worker-Update-Strategie, Datenmigrationen, Restore und App-Lifecycle berücksichtigen.
+## Consequences
+Consider the service worker update strategy, data migrations, restore and the app lifecycle.
 
-## Test-/Compliance-Nachweis
-Offline-Neustart, Project Roundtrip, Android-Resume und Konflikt-Backup.
+## Evidence
+Offline restart, project roundtrip, Android resume and conflict backup.
 
-## Ablösung
-Änderungen an dieser Entscheidung erfordern eine neue dokumentierte ADR und Anpassung der normativen Spezifikationen und Akzeptanztests.
+## History
+- Translated to English on 2026-11-26.

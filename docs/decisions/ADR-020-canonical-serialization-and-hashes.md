@@ -1,26 +1,27 @@
-# ADR-020: Kanonische Serialisierung und Inhalts-Hashes
+# ADR-020: Canonical serialization and content hashes
 
-**Status:** Accepted (25.11.2026; vom Projektinhaber delegiert und freigegeben – Produkt-/Architekturentscheidung, nicht Implementierungsnachweis)  
-**Gültig für:** Panda Garden v1
+**Status:** Accepted (2026-11-25; delegated to the coding agent and approved by the project owner – product/architecture decision, not proof of implementation)  
+**Applies to:** Panda Garden v1
 
-## Kontext
-`nonfunctional.md` verlangt bitweise gleichwertige Nachfolgezustände, `architecture.md` und das Levelmodell verlangen Inhalts-Hashes, um Testergebnisse an Level- und Automatenstand zu binden. Ein Verfahren war nicht festgelegt.
+## Context
+`nonfunctional.md` requires bitwise-equivalent successor states; `architecture.md` and the level model require content hashes to bind test results to the level and automaton version. No procedure had been defined.
 
-## Entscheidung
-- `core` stellt `canonicalize(value): string` bereit: UTF-8-JSON ohne unnötige Leerzeichen, Objektschlüssel nach Unicode-Codepunkten sortiert, nur ganze Zahlen (alle v1-Formate sind ganzzahlig). Für diese Teilmenge entspricht das RFC 8785 (JCS).
-- Mengen werden vor dem Serialisieren sortiert: `rocks`, `bonsais`, `blossoms` nach `(y, x)`; `states` und `transitions` nach `id`; `selectedSensors` in der kanonischen Reihenfolge `rockFront, rockLeft, rockRight, bonsaiFront, onBlossom`. Reihenfolgen mit Bedeutung bleiben erhalten: `actions`, `testCases`, `hints`, `decoration`.
-- Hash = `sha256:` + Hex (Kleinbuchstaben) des SHA-256 über die kanonischen Bytes, berechnet in `persistence` über die Web Crypto API (`crypto.subtle`, verfügbar in Browser, Android-WebView und Node ≥ 20).
-- `automatonHash` wird über die **semantische** Form berechnet: ohne Zustandsnamen und ohne Editor-Layout. Umbenennen oder Verschieben von Knoten macht Testergebnisse daher nicht ungültig. `levelHash` umfasst das gesamte Leveldokument.
-- Determinismustests vergleichen kanonische Strings, nicht Objektidentität.
+## Decision
+- `core` provides `canonicalize(value): string`: UTF-8 JSON without unnecessary whitespace, object keys sorted by Unicode code point, integers only (all v1 formats are integer). For this subset this matches RFC 8785 (JCS).
+- Sets are sorted before serializing: `rocks`, `bonsais`, `blossoms` by `(y, x)`; `states` and `transitions` by `id`; `selectedSensors` in the canonical order `rockFront, rockLeft, rockRight, bonsaiFront, onBlossom`. Orders that carry meaning are kept: `actions`, `testCases`, `hints`, `decoration`.
+- Hash = `sha256:` + lowercase hex of the SHA-256 over the canonical bytes, computed in `persistence` via the Web Crypto API (`crypto.subtle`, available in browsers, the Android WebView and Node ≥ 20).
+- `automatonHash` is computed over the **semantic** form: without state names and without editor layout. Renaming or moving nodes therefore does not invalidate test results. `levelHash` covers the whole level document.
+- Determinism tests compare canonical strings, not object identity.
 
-## Alternativen
-Hash über rohe Dateien: abhängig von Formatierung und Reihenfolge. Eigene SHA-256-Implementierung im Core: unnötig, Web Crypto ist überall verfügbar.
+## Alternatives
+- Hash over raw files: depends on formatting and order.
+- Own SHA-256 implementation in the core: unnecessary, Web Crypto is available everywhere.
 
-## Konsequenzen
-Exportierte Dateien werden kanonisch sortiert, aber lesbar eingerückt geschrieben (Einrückung beeinflusst den Hash nicht, da er über die kanonische Form läuft).
+## Consequences
+Exported files are sorted canonically but written with readable indentation (indentation does not affect the hash, since it is computed over the canonical form).
 
-## Test-/Compliance-Nachweis
-Property-Tests: Permutationen von Mengen ergeben denselben Hash; Umbenennen eines Zustands ändert `automatonHash` nicht, Ändern einer Bedingung schon; Roundtrip Export → Import ergibt identische kanonische Form.
+## Evidence
+Property tests: permutations of sets yield the same hash; renaming a state does not change `automatonHash`, changing a condition does; roundtrip export → import yields an identical canonical form.
 
-## Ablösung
-Änderungen an dieser Entscheidung erfordern eine neue dokumentierte ADR und Anpassung der normativen Spezifikationen und Akzeptanztests.
+## History
+- Translated to English on 2026-11-26.

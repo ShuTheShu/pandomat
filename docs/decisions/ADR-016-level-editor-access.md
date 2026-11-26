@@ -1,25 +1,25 @@
-# ADR-016: Frei zugänglicher Leveleditor als eigener Modus
+# ADR-016: Level editor open to everyone as a separate mode
 
-**Status:** Accepted (Produkt-/Architekturentscheidung, nicht Implementierungsnachweis)  
-**Gültig für:** Panda Garden v1
+**Status:** Accepted (product/architecture decision, not proof of implementation)  
+**Applies to:** Panda Garden v1
 
-## Kontext
-Panda Garden dient sowohl dem eigenständigen Lernen als auch dem Erstellen von Unterrichtsaufgaben. Eine Rollen- oder Kontenverwaltung wäre für die Offline-first-Anwendung unnötig komplex.
+## Context
+Panda Garden serves both self-directed learning and creating classroom tasks. Role or account management would be needlessly complex for the offline-first application.
 
-## Entscheidung
-Alle Nutzer können den separaten Modus „Level erstellen“ ohne Freischaltung verwenden. Er umfasst Welt, Metadaten, Erfolgskriterien, Testwelten, Vorschau, Validierung und Dateiimport/-export. Ausgelieferte Level sind schreibgeschützt und nur über „Als eigenes Level kopieren“ bearbeitbar. In normalen Lernansichten bleiben Autorenwerkzeuge verborgen.
+## Decision
+Everyone can use the separate mode „Level erstellen“ (Create level) without unlocking. It covers the world, metadata, success criteria, test worlds, preview, validation and file import/export. Bundled levels are read-only and can be edited only via „Als eigenes Level kopieren“ (Copy as own level). Authoring tools stay hidden in the normal learning views.
 
-## Alternativen
-- Nur Lehrkräfte: erfordert Rollenverwaltung und erschwert freies Experimentieren.
-- Leveleditor immer sichtbar: überlädt die Lernoberfläche.
+## Alternatives
+- Teachers only: requires role management and hinders free experimentation.
+- Level editor always visible: overloads the learning interface.
 
-## Konsequenzen
-- Separate Navigation, Schreibschutzprüfung und Kopierfunktion.
-- Gemeinsames Datenmodell für eingebauten und eigenen Inhalt; Herkunft und Revision bleiben nachvollziehbar.
-- Alle sichtbaren Testwelten sind im gleichen Debugger ausführbar; Definition und Simulations-Snapshot bleiben getrennt.
+## Consequences
+- Separate navigation, write-protection check and copy function.
+- One data model for built-in and custom content; origin and revision remain traceable.
+- All visible test worlds can run in the same debugger; definition and simulation snapshot stay separate.
 
-## Test-/Compliance-Nachweis
-Abnahmefälle EDIT-01 bis EDIT-05 (Web und Android-Emulator).
+## Evidence
+Acceptance cases EDIT-01 to EDIT-05 (web and Android emulator).
 
-## Ablösung
-Änderungen an dieser Entscheidung erfordern eine neue dokumentierte ADR und Anpassung der normativen Spezifikationen und Akzeptanztests.
+## History
+- Translated to English on 2026-11-26.

@@ -1,26 +1,28 @@
-# ADR-021: JSON-Schema als einzige Strukturquelle, Validierung und Migrationen
+# ADR-021: JSON Schema as the only structure source, validation and migrations
 
-**Status:** Accepted (25.11.2026; vom Projektinhaber delegiert und freigegeben – Produkt-/Architekturentscheidung, nicht Implementierungsnachweis)  
-**Gültig für:** Panda Garden v1
+**Status:** Accepted (2026-11-25; delegated to the coding agent and approved by the project owner – product/architecture decision, not proof of implementation)  
+**Applies to:** Panda Garden v1
 
-## Kontext
-`fixtures/schemas/` enthält JSON-Schemas; `dependencies.json` nannte zusätzlich `zod`. Zwei Strukturquellen würden auseinanderlaufen. Die `$id`-Werte passten nicht zu den Dateinamen, sodass `$ref`s nicht aufgelöst werden konnten.
+## Context
+`fixtures/schemas/` contains JSON Schemas; `dependencies.json` also listed `zod`. Two structure sources would drift apart. The `$id` values did not match the file names, so `$ref`s could not be resolved.
 
-## Entscheidung
-- Die JSON-Schemas (Draft 2020-12) in `fixtures/schemas/` sind die **einzige** normative Strukturbeschreibung. `$id` lautet `https://panda-garden.invalid/schemas/<dateiname>`; Verweise sind relative Dateinamen; Schemas werden referenziert, nie kopiert.
-- Die App validiert mit **Ajv** (MIT). Die Validatoren werden zur Build-Zeit als Standalone-Code erzeugt (`pnpm schemas:build`), damit zur Laufzeit kein `new Function`/`eval` nötig ist und eine Content Security Policy ohne `unsafe-eval` möglich bleibt. Der generierte Code wird nicht committet.
-- Semantische Regeln (Belegung, Überlappung, Erreichbarkeit, Grenzen) prüft `core` gemäß `diagnostics-and-run-status.md`.
-- `zod` wird nicht verwendet.
-- `schemaVersion` ist je Format eine ganze Zahl. Migrationen sind reine Funktionen `migrate<Format>V<n>ToV<n+1>` in `persistence/migrations/` mit Vorher-/Nachher-Fixtures in `fixtures/migrations/`. Höhere unbekannte Versionen werden mit `UNSUPPORTED_SCHEMA_VERSION` abgelehnt.
+## Decision
+- The JSON Schemas (draft 2020-12) in `fixtures/schemas/` are the **only** normative structure description. `$id` is `https://panda-garden.invalid/schemas/<file name>`; references are relative file names; schemas are referenced, never copied.
+- The app validates with **Ajv** (MIT). The validators are generated at build time as standalone code (`pnpm schemas:build`), so no `new Function`/`eval` is needed at runtime and a Content Security Policy without `unsafe-eval` stays possible. The generated code is not committed.
+- Semantic rules (occupancy, overlap, reachability, limits) are checked by `core` according to `diagnostics-and-run-status.md`.
+- `zod` is not used.
+- `schemaVersion` is an integer per format. Migrations are pure functions `migrate<Format>V<n>ToV<n+1>` in `persistence/migrations/` with before/after fixtures in `fixtures/migrations/`. Higher unknown versions are rejected with `UNSUPPORTED_SCHEMA_VERSION`.
 
-## Alternativen
-zod als Quelle und daraus JSON-Schema erzeugen: zusätzliche Abhängigkeit, Fixtures wären nicht mehr unabhängig. Ajv zur Laufzeit kompilieren: benötigt `unsafe-eval`.
+## Alternatives
+- zod as the source, generating JSON Schema from it: an extra dependency, and the fixtures would no longer be independent.
+- Compiling Ajv at runtime: requires `unsafe-eval`.
 
-## Konsequenzen
-Neue Abhängigkeit `ajv` (Laufzeit-Hilfsmodule werden gebündelt); Lizenz gemäß ADR-027 dokumentieren. Der Python-Preflight prüft `$id`/`$ref`-Konsistenz und validiert Fixtures, sofern `jsonschema` verfügbar ist.
+## Consequences
+New dependency `ajv` (runtime helper modules are bundled); document its license per ADR-027. The Python preflight checks `$id`/`$ref` consistency and validates fixtures if `jsonschema` is available.
 
-## Test-/Compliance-Nachweis
-Alle Fixtures bestehen die Schemas; bösartige und zu große Import-Fixtures werden abgelehnt; jede Migration hat einen Fixture-Test.
+## Evidence
+All fixtures pass the schemas; malicious and oversized import fixtures are rejected; every migration has a fixture test.
 
-## Ablösung
-Änderungen an dieser Entscheidung erfordern eine neue dokumentierte ADR und Anpassung der normativen Spezifikationen und Akzeptanztests.
+## History
+- Translated to English on 2026-11-26.
+- New optional fields in schema version 1 before 1.0: ADR-073.

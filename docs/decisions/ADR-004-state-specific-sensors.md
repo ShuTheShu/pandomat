@@ -1,22 +1,23 @@
-# ADR-004: Sensorauswahl pro Zustand
+# ADR-004: Sensor selection per state
 
-**Status:** Accepted (Produkt-/Architekturentscheidung, nicht Implementierungsnachweis)  
-**Gültig für:** Panda Garden v1
+**Status:** Accepted (product/architecture decision, not proof of implementation)  
+**Applies to:** Panda Garden v1
 
-## Kontext
-Ein globaler Fünf-Sensor-Truth-Table würde 32 Zeilen erzwingen, selbst wenn eine Aufgabe nur einen Sensor benötigt.
+## Context
+A global five-sensor truth table would force 32 rows even when a task needs only one sensor.
 
-## Entscheidung
-Jeder normale Zustand aktiviert 0–5 der fünf booleschen Sensoren. Nicht aktive Sensoren werden ignoriert; ausgewählte Bedingungen `true|false|any` und Überlappungsvalidierung.
+## Decision
+Each normal state activates 0–5 of the five boolean sensors. Inactive sensors are ignored; selected conditions are `true|false|any`, with overlap validation.
 
-## Alternativen
-Alle Sensoren global: unübersichtlich. Frei zusammengesetzte JS-Bedingungen: höhere Komplexität/Sicherheitsproblem.
+## Alternatives
+- All sensors global: hard to read.
+- Freely composed JS conditions: higher complexity and a security problem.
 
-## Konsequenzen
-Tabelleneditor zeigt nur relevante Sensoren; Umkonfiguration erfordert Revalidierung bestehender Transitionen.
+## Consequences
+The table editor shows only relevant sensors; reconfiguring requires revalidating existing transitions.
 
-## Test-/Compliance-Nachweis
-Pro Zustand 0/1/5 Sensoren, 1/2/32 Kombinationen, any-Überlappung und fehlende Transition testen.
+## Evidence
+Test 0/1/5 sensors per state, 1/2/32 combinations, `any` overlap and missing transition.
 
-## Ablösung
-Änderungen an dieser Entscheidung erfordern eine neue dokumentierte ADR und Anpassung der normativen Spezifikationen und Akzeptanztests.
+## History
+- Translated to English on 2026-11-26.

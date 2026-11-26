@@ -1,24 +1,24 @@
-# ADR-023: Schlanke typisierte i18n-Schicht ohne Bibliothek
+# ADR-023: Lightweight typed i18n layer without a library
 
-**Status:** Accepted (25.11.2026; vom Projektinhaber delegiert und freigegeben – Produkt-/Architekturentscheidung, nicht Implementierungsnachweis)  
-**Gültig für:** Panda Garden v1
+**Status:** Accepted (2026-11-25; delegated to the coding agent and approved by the project owner – product/architecture decision, not proof of implementation)  
+**Applies to:** Panda Garden v1
 
-## Kontext
-ADR-013 verlangt stabile Keys, fehlende Keys als CI-Fehler und zentrale Plural-/Zahlenformatierung; v1 hat nur Deutsch. Eine i18n-Bibliothek war nicht ausgewählt.
+## Context
+ADR-013 requires stable keys, missing keys as CI errors, and central plural and number formatting; v1 has German only. No i18n library had been chosen.
 
-## Entscheidung
-- Eigenes Modul `src/i18n/`: Wörterbuch `locales/de.json` (verschachtelte Keys, z. B. `editor.table.addTransition`), daraus abgeleiteter Typ `MessageKey`, Funktion `t(key, params)`.
-- Platzhalter `{name}`; Plural über Schlüssel-Suffixe `_one` / `_other`, ausgewählt mit `Intl.PluralRules('de')`; Zahlen über `Intl.NumberFormat('de-DE')`. Kein ICU-Parser.
-- `<html lang="de">`; Diagnosetexte über `diagnostic.<CODE>.title|detail` (siehe Diagnosekatalog).
+## Decision
+- Own module `src/i18n/`: dictionary `locales/de.json` (nested keys, e.g. `editor.table.addTransition`), a type `MessageKey` derived from it, and a function `t(key, params)`.
+- Placeholders `{name}`; plurals via key suffixes `_one` / `_other`, selected with `Intl.PluralRules('de')`; numbers via `Intl.NumberFormat('de-DE')`. No ICU parser.
+- `<html lang="de">`; diagnostic texts via `diagnostic.<CODE>.title|detail` (see the diagnostics catalog).
 
-## Alternativen
-i18next/react-i18next oder FormatJS: ausgereift, aber für eine Sprache überdimensioniert und zusätzliche Lizenz-/Updatepflege.
+## Alternatives
+i18next/react-i18next or FormatJS: mature, but oversized for one language and extra license and update maintenance.
 
-## Konsequenzen
-Fehlende Keys scheitern bereits beim Typecheck. Ein Test prüft ungenutzte Keys, Diagnose-Keys für jeden Code und – per TypeScript-Compiler-API – dass `src/ui/` keine sichtbaren Textliterale in JSX enthält. Eine spätere zweite Sprache ergänzt nur eine Datei und eine Locale-Auswahl.
+## Consequences
+Missing keys already fail the typecheck. A test checks unused keys, diagnostic keys for every code and – via the TypeScript compiler API – that `src/ui/` contains no visible text literals in JSX. A later second language adds only one file and a locale selection.
 
-## Test-/Compliance-Nachweis
-Typecheck, i18n-Vollständigkeitstest, JSX-Literal-Test, deutsche E2E-Fehlermeldungen.
+## Evidence
+Typecheck, i18n completeness test, JSX literal test, German E2E error messages.
 
-## Ablösung
-Änderungen an dieser Entscheidung erfordern eine neue dokumentierte ADR und Anpassung der normativen Spezifikationen und Akzeptanztests.
+## History
+- Translated to English on 2026-11-26.

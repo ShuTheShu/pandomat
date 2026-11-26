@@ -1,22 +1,23 @@
-# ADR-002: Frameworkunabhängige Core Engine
+# ADR-002: Framework-independent core engine
 
-**Status:** Accepted (Produkt-/Architekturentscheidung, nicht Implementierungsnachweis)  
-**Gültig für:** Panda Garden v1
+**Status:** Accepted (product/architecture decision, not proof of implementation)  
+**Applies to:** Panda Garden v1
 
-## Kontext
-Render- und Editor-Frameworks wechseln schneller als formale Spielregeln. Referenztests brauchen eine identische Headless-Engine.
+## Context
+Rendering and editor frameworks change faster than formal game rules. Reference tests need an identical headless engine.
 
-## Entscheidung
-Core enthält nur TypeScript-Datentypen und pure Simulations-/Validierungsfunktionen; keine React-, PixiJS-, Flow- oder Capacitor-Imports. UI verbindet sich über typisierte Commands/Selectors.
+## Decision
+The core contains only TypeScript data types and pure simulation/validation functions; no React, PixiJS, Flow or Capacitor imports. The UI connects through typed commands/selectors.
 
-## Alternativen
-Spielregeln in React-Komponenten: schnelle Anfangsentwicklung, schwer testbar; Doppelimplementierung Runner/UI: Inkonsistenz.
+## Alternatives
+- Game rules in React components: fast initial development, hard to test.
+- Duplicate implementation for runner and UI: inconsistency.
 
-## Konsequenzen
-Klare Dependency-Richtung; Geschwindigkeits- und Animationsregler ändern nicht die Semantik.
+## Consequences
+Clear dependency direction; speed and animation controls do not change the semantics.
 
-## Test-/Compliance-Nachweis
-Import-Verbot per Lint/Architekturtest und identische Golden-Ergebnisse im Headless- und UI-Lauf.
+## Evidence
+Import ban via lint/architecture test, and identical golden results in headless and UI runs.
 
-## Ablösung
-Änderungen an dieser Entscheidung erfordern eine neue dokumentierte ADR und Anpassung der normativen Spezifikationen und Akzeptanztests.
+## History
+- Translated to English on 2026-11-26.

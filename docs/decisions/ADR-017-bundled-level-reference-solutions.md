@@ -1,25 +1,26 @@
-# ADR-017: Verpflichtende Referenzlösungen für mitgelieferte Level
+# ADR-017: Mandatory reference solutions for bundled levels
 
-**Status:** Accepted (Produkt-/Architekturentscheidung, nicht Implementierungsnachweis)  
-**Gültig für:** Panda Garden v1
+**Status:** Accepted (product/architecture decision, not proof of implementation)  
+**Applies to:** Panda Garden v1
 
-## Kontext
-Aufgaben können unbemerkt unlösbar werden, insbesondere wenn mehrere Testwelten oder Engine-Änderungen hinzukommen. Ein textueller Lösbarkeitshinweis genügt nicht.
+## Context
+Tasks can become unsolvable unnoticed, especially when test worlds are added or the engine changes. A textual note on solvability is not enough.
 
-## Entscheidung
-Jedes mit der App ausgelieferte Level hat einen versionierten Referenz-Mealy-Automaten als Test-Fixture. Derselbe Automat muss alle erforderlichen Testwelten in der echten Core Engine erfolgreich abschließen. Die CI führt diese Fälle headless mit Schrittlimit aus und bricht bei Fehlschlägen ab. Referenzlösungen eigener Level sind optional; fehlen sie, kennzeichnet die UI die Lösbarkeit als unbestätigt.
+## Decision
+Every level shipped with the app has a versioned reference Mealy automaton as a test fixture. The same automaton must complete all required test worlds in the real core engine. CI runs these cases headless with a step limit and fails on any failure. Reference solutions for custom levels are optional; if missing, the UI marks solvability as unconfirmed.
 
-## Alternativen
-- Keine Referenzlösungen: günstigere Pflege, kein zuverlässiger Lösbarkeitsnachweis.
-- Allgemeiner Solver: komplexer, derzeit unverhältnismäßig und nicht für alle didaktischen Fragen geeignet.
+## Alternatives
+- No reference solutions: cheaper maintenance, no reliable proof of solvability.
+- General solver: more complex, currently disproportionate and not suited to every didactic question.
 
-## Konsequenzen
-- Fixtures pro Levelrevision, reproduzierbare Testdaten und klare CI-Fehlerberichte.
-- Referenzlösungen müssen nicht in Endnutzer-Leveldateien enthalten sein.
-- Ein bestandener Referenztest beweist Existenz mindestens einer Lösung, nicht ihre pädagogische Qualität.
+## Consequences
+- Fixtures per level revision, reproducible test data and clear CI error reports.
+- Reference solutions need not be contained in end-user level files.
+- A passing reference test proves that at least one solution exists, not its pedagogical quality.
 
-## Test-/Compliance-Nachweis
-Abnahmefälle REF-01 bis REF-05; CI-Referenzlauf aller eingebauten Level inklusive Negativtest.
+## Evidence
+Acceptance cases REF-01 to REF-05; CI reference run of all built-in levels, including a negative test.
 
-## Ablösung
-Änderungen an dieser Entscheidung erfordern eine neue dokumentierte ADR und Anpassung der normativen Spezifikationen und Akzeptanztests.
+## History
+- Translated to English on 2026-11-26.
+- Reference solutions of custom levels: ADR-057.

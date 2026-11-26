@@ -1,22 +1,23 @@
-# ADR-001: Gemeinsame Web-/Android-Codebasis
+# ADR-001: Shared web/Android codebase
 
-**Status:** Accepted (Produkt-/Architekturentscheidung, nicht Implementierungsnachweis)  
-**Gültig für:** Panda Garden v1
+**Status:** Accepted (product/architecture decision, not proof of implementation)  
+**Applies to:** Panda Garden v1
 
-## Kontext
-Panda Garden muss Desktopbrowser, PWA und Android-Handys/Tablets aus einer fachlich identischen Anwendung bedienen.
+## Context
+Panda Garden must serve desktop browsers, the PWA and Android phones/tablets from one functionally identical application.
 
-## Entscheidung
-React/TypeScript/Vite als gemeinsame UI/Engine, Capacitor als Android-Hülle. Keine separate native Kotlin- oder Flutter-Neuimplementierung.
+## Decision
+React/TypeScript/Vite as the shared UI and engine, Capacitor as the Android shell. No separate native Kotlin or Flutter reimplementation.
 
-## Alternativen
-Separates Android-Frontend: doppelte Wartung. Unity/Godot: überdimensioniert für die kombinierte Lern- und Automatenoberfläche.
+## Alternatives
+- Separate Android frontend: double maintenance.
+- Unity/Godot: oversized for the combined learning and automaton interface.
 
-## Konsequenzen
-Einheitliche Logik und Datenformate; Android-WebView-Limits, Dateiaustausch und Touch-Bedienung gesondert behandeln.
+## Consequences
+Uniform logic and data formats; Android WebView limits, file exchange and touch operation must be handled separately.
 
-## Test-/Compliance-Nachweis
-CI-Web-Build, Android assembleDebug, Emulator-Smoke mit Speichern und Debugger.
+## Evidence
+CI web build, Android `assembleDebug`, emulator smoke test with saving and the debugger.
 
-## Ablösung
-Änderungen an dieser Entscheidung erfordern eine neue dokumentierte ADR und Anpassung der normativen Spezifikationen und Akzeptanztests.
+## History
+- Translated to English on 2026-11-26.

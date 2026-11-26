@@ -1,38 +1,39 @@
-# ADR-019: Projektstruktur und Modulgrenzen
+# ADR-019: Project structure and module boundaries
 
-**Status:** Accepted (25.11.2026; vom Projektinhaber delegiert und freigegeben – Produkt-/Architekturentscheidung, nicht Implementierungsnachweis)  
-**Gültig für:** Panda Garden v1
+**Status:** Accepted (2026-11-25; delegated to the coding agent and approved by the project owner – product/architecture decision, not proof of implementation)  
+**Applies to:** Panda Garden v1
 
-## Kontext
-ADR-002 verlangt eine frameworkfreie Core Engine, `AGENTS.md` nennt `core` und `simulation`, `architecture.md` nur Schichten. Ohne festgelegte Verzeichnisse lassen sich weder Modulgrenzen prüfen noch Coding Guidelines formulieren.
+## Context
+ADR-002 requires a framework-free core engine, `AGENTS.md` names `core` and `simulation`, and `architecture.md` only names layers. Without fixed directories, module boundaries cannot be checked and coding guidelines cannot be written.
 
-## Entscheidung
-Ein einzelnes pnpm-Paket (kein Monorepo) mit folgenden Modulen unter `src/`:
+## Decision
+A single pnpm package (no monorepo) with the following modules under `src/`:
 
-| Modul | Inhalt | Darf importieren |
+| Module | Content | May import |
 |---|---|---|
-| `core/` | Welt, Sensoren, Aktionen, Automatenmodell und -befehle, Validierung, Diagnosen, Grenzen, kanonische Serialisierung | nichts außer `core/` |
-| `simulation/` | Schrittfunktion, Laufzustandsautomat, Historie, Level-Checker | `core/` |
-| `persistence/` | generierte Schema-Validatoren, Import/Export, Migrationen, Hashing, IndexedDB-Repositories | `core/`, `simulation/` (nur Typen) |
-| `platform/` | Web- und Capacitor-Adapter (Dateien, Teilen, Lebenszyklus, Zurück-Taste) hinter Interfaces | `core/` (nur Typen) |
-| `i18n/` | Wörterbuch `de.json`, `t()`, Formatierung | `core/` (nur Typen) |
-| `state/` | Zustand-Stores, Anwendungsfälle, Undo/Redo, Navigation | `core/`, `simulation/`, `persistence/`, `platform/`, `i18n/`, `content/` |
-| `render/` | PixiJS-Weltrenderer, liest nur Snapshots | `core/` (nur Typen), `assets/` |
-| `ui/` | React-Komponenten | `state/`, `render/`, `i18n/`, `core/` |
-| `assets/` | eigene Produktionsgrafiken mit Provenienz | – |
-| `content/` | ausgelieferte Inhalte (eingebaute Level, ab M5) als validierte JSON-Daten | `core/` (nur Typen) |
-| `app/` | Einstiegspunkt und Komposition | alles |
+| `core/` | World, sensors, actions, automaton model and commands, validation, diagnostics, limits, canonical serialization | nothing except `core/` |
+| `simulation/` | Step function, run state machine, history, level checker | `core/` |
+| `persistence/` | Generated schema validators, import/export, migrations, hashing, IndexedDB repositories | `core/`, `simulation/` (types only) |
+| `platform/` | Web and Capacitor adapters (files, sharing, lifecycle, back button) behind interfaces | `core/` (types only) |
+| `i18n/` | Dictionary `de.json`, `t()`, formatting | `core/` (types only) |
+| `state/` | Zustand stores, use cases, undo/redo, navigation | `core/`, `simulation/`, `persistence/`, `platform/`, `i18n/`, `content/` |
+| `render/` | PixiJS world renderer, reads snapshots only | `core/` (types only), `assets/` |
+| `ui/` | React components | `state/`, `render/`, `i18n/`, `core/` |
+| `assets/` | Own production graphics with provenance | – |
+| `content/` | Shipped content (built-in levels, from M5) as validated JSON data | `core/` (types only) |
+| `app/` | Entry point and composition | everything |
 
-`core/` und `simulation/` werden mit einer eigenen `tsconfig.core.json` (`lib: ["ES2022"]`, `types: []`) geprüft, sodass DOM-, Node- und Framework-APIs dort nicht kompilieren. Tests: Unit-Tests als `*.test.ts` neben dem Code, Golden-Adapter in `tests/golden/`, Integration in `tests/integration/`, Architekturtests in `tests/architecture/`, E2E in `e2e/`.
+`core/` and `simulation/` are checked with a separate `tsconfig.core.json` (`lib: ["ES2022"]`, `types: []`), so DOM, Node and framework APIs do not compile there. Tests: unit tests as `*.test.ts` next to the code, golden adapters in `tests/golden/`, integration in `tests/integration/`, architecture tests in `tests/architecture/`, E2E in `e2e/`.
 
-## Alternativen
-pnpm-Workspace mit Paketen je Schicht: harte Grenzen, aber mehr Build-Konfiguration ohne Nutzen für ein Ein-App-Projekt. Ungeregelte Ordner: Grenzen erodieren unbemerkt.
+## Alternatives
+- pnpm workspace with one package per layer: hard boundaries, but more build configuration without benefit for a single-app project.
+- Unregulated folders: boundaries erode unnoticed.
 
-## Konsequenzen
-Grenzen werden doppelt durchgesetzt: ESLint `no-restricted-imports` je Verzeichnis und ein Architekturtest, der Importe mit der TypeScript-Compiler-API auswertet (keine Zusatzabhängigkeit). Neue Module erfordern eine Ergänzung dieser Tabelle.
+## Consequences
+Boundaries are enforced twice: ESLint `no-restricted-imports` per directory, and an architecture test that evaluates imports with the TypeScript compiler API (no extra dependency). New modules require an addition to this table.
 
-## Test-/Compliance-Nachweis
-Architekturtest schlägt bei jeder unerlaubten Kante fehl; `tsc -p tsconfig.core.json` läuft in CI.
+## Evidence
+The architecture test fails on every forbidden edge; `tsc -p tsconfig.core.json` runs in CI.
 
-## Ablösung
-Änderungen an dieser Entscheidung erfordern eine neue dokumentierte ADR und Anpassung der normativen Spezifikationen und Akzeptanztests.
+## History
+- Translated to English on 2026-11-26.
