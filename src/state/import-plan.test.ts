@@ -159,6 +159,34 @@ describe('import without silent overwrites (PROG-06, security-and-recovery.md §
   })
 })
 
+describe('level programs from another profile or device', () => {
+  it('never silently replace the program a learner has for the same level', () => {
+    const app = setup()
+    app.workspace.levelSession(L01.id).program.getState().addState()
+    const local = levelProjectFor(app.projects.getState(), L01.id)
+    if (local === undefined) throw new Error('missing project')
+    const other: ProjectDocument = { ...local, id: 'project-from-elsewhere', automaton: walker }
+
+    const plan = planImport({ projects: [other] }, app)
+    expect(plan.items[0]?.status).toBe('levelProgram')
+    expect(choicesFor('levelProgram')).toEqual(['skip', 'replace'])
+    applyImport(plan, defaultChoices(plan), app)
+    expect(levelProjectFor(app.projects.getState(), L01.id)?.id).toBe(local.id)
+
+    applyImport(plan, { 'project:project-from-elsewhere': 'replace' }, app)
+    expect(levelProjectFor(app.projects.getState(), L01.id)?.automaton).toBe(walker)
+  })
+
+  it('treat the same program under another id as identical', () => {
+    const app = setup()
+    app.workspace.levelSession(L01.id).program.getState().addState()
+    const local = levelProjectFor(app.projects.getState(), L01.id)
+    if (local === undefined) throw new Error('missing project')
+    const plan = planImport({ projects: [{ ...local, id: 'project-twin' }] }, app)
+    expect(plan.items[0]?.status).toBe('identical')
+  })
+})
+
 describe('backup round trip (PROG-06)', () => {
   it('a backup restored into an empty app reproduces projects, levels, references and progress', async () => {
     const { createBackup } = await import('./backup')

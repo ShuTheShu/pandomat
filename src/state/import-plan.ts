@@ -9,11 +9,15 @@ import type { ProgressRecord, ProjectDocument, ReferenceSolution } from '../pers
 import { t } from '../i18n'
 import type { LevelLibraryStore } from './level-library'
 import { mergeProgress, progressKey, type ProgressEntry, type ProgressStore } from './progress'
-import { newProjectId, type ProjectLibraryStore } from './projects'
+import { isSandboxProject, levelProjectFor, newProjectId, type ProjectLibraryStore } from './projects'
 import type { Workspace } from './workspace'
 import { randomId } from '../platform/ids'
 
-export type ItemStatus = 'new' | 'identical' | 'conflict' | 'builtIn'
+/**
+ * `levelProgram`: a project for a level that already has a program in this profile. The newest
+ * project of a level is its program, so importing it would silently swap the learner's work.
+ */
+export type ItemStatus = 'new' | 'identical' | 'conflict' | 'builtIn' | 'levelProgram'
 export type Choice = 'add' | 'skip' | 'copy' | 'replace'
 
 export interface PlanItem {
@@ -55,6 +59,7 @@ export interface ImportOutcome {
 }
 
 const levelKey = (level: Level): string => canonicalJson(canonicalLevel(level))
+const automatonKey = (a: Automaton): string => canonicalJson(canonicalAutomaton(a))
 const projectKey = (p: ProjectDocument): string =>
   canonicalJson({
     ...p,
@@ -74,6 +79,9 @@ export function choicesFor(status: ItemStatus): readonly Choice[] {
       return ['skip', 'copy', 'replace']
     case 'builtIn':
       return ['copy', 'skip']
+    case 'levelProgram':
+      // A copy would become the level's program as well (newest wins): keep or replace only.
+      return ['skip', 'replace']
   }
 }
 
@@ -114,8 +122,20 @@ export function planImport(
   }
   for (const project of source.projects ?? []) {
     const existing = projects[project.id]
+    const program =
+      project.level === undefined || isSandboxProject(project)
+        ? undefined
+        : levelProjectFor(targets.projects.getState(), project.level.id)
     const status: ItemStatus =
-      existing === undefined ? 'new' : projectKey(existing) === projectKey(project) ? 'identical' : 'conflict'
+      existing !== undefined
+        ? projectKey(existing) === projectKey(project)
+          ? 'identical'
+          : 'conflict'
+        : program === undefined
+          ? 'new'
+          : automatonKey(program.automaton) === automatonKey(project.automaton)
+            ? 'identical'
+            : 'levelProgram'
     items.push({
       key: `project:${project.id}`,
       kind: 'project',
@@ -208,6 +228,12 @@ export function applyImport(
     if (c === 'skip') {
       counts.skipped++
       continue
+    }
+    const status = plan.items.find((item) => item.key === `project:${project.id}`)?.status
+    if (status === 'levelProgram' && c === 'replace' && remapped.level !== undefined) {
+      // Replace means replace: the level's current program leaves, the imported one takes its place.
+      const current = levelProjectFor(targets.projects.getState(), remapped.level.id)
+      if (current !== undefined) targets.projects.getState().remove(current.id)
     }
     const target =
       c === 'copy'

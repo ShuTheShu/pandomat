@@ -771,7 +771,8 @@
       "new": "neu",
       "identical": "bereits vorhanden (identisch)",
       "conflict": "vorhanden, aber anders",
-      "builtIn": "eingebautes Level – nur als Kopie möglich"
+      "builtIn": "eingebautes Level – nur als Kopie möglich",
+      "levelProgram": "Programm für ein Level, in dem du schon ein Programm hast – „Vorhandenes ersetzen“ tauscht dein Programm aus"
     },
     "choice": {
       "add": "Hinzufügen",

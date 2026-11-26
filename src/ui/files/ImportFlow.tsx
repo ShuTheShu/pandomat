@@ -23,6 +23,7 @@ const STATUS_LABELS = {
   identical: 'import.status.identical',
   conflict: 'import.status.conflict',
   builtIn: 'import.status.builtIn',
+  levelProgram: 'import.status.levelProgram',
 } as const satisfies Record<ItemStatus, MessageKey>
 
 const CHOICE_LABELS = {
