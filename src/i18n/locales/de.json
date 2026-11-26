@@ -4,6 +4,14 @@
     "tagline": "Lernumgebung für deterministische Mealy-Automaten",
     "mainNavigation": "Hauptnavigation"
   },
+  "errorScreen": {
+    "title": "Hoppla, hier ist etwas schiefgegangen",
+    "text": "Diese Seite konnte nicht angezeigt werden. Deine gespeicherte Arbeit ist nicht verloren. Geh zur Startseite oder lade die Seite neu. Zur Sicherheit kannst du ein Backup exportieren.",
+    "startText": "Panda Garden konnte nicht starten. Lade die Seite neu. Hilft das nicht, frag eine Lehrkraft oder deine Eltern.",
+    "home": "Zur Startseite",
+    "reload": "Seite neu laden",
+    "details": "Technische Angaben"
+  },
   "ui": {
     "wheelHint": "Zum Zoomen Strg (⌘) gedrückt halten und das Mausrad drehen – oder die Lupen benutzen."
   },

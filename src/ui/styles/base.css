@@ -212,6 +212,32 @@ body {
   text-align: center;
 }
 
+/* Rescue screen of the error boundary (ErrorBoundary.tsx). */
+.error-screen {
+  max-width: 44rem;
+  margin: var(--space-5) auto;
+  padding: 0 var(--space-3);
+}
+
+.error-card {
+  padding: var(--space-4);
+  border-left: 6px solid var(--color-terracotta);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+}
+
+.error-detail {
+  white-space: pre-wrap;
+  font-size: 0.9rem;
+}
+
 /* Phones and narrow tablets: one scrollable row of navigation instead of three wrapped rows;
    the tagline is dropped to keep the workspace in view. */
 @media (max-width: 767px) {

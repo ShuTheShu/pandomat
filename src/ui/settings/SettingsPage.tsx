@@ -3,16 +3,13 @@
 import { levelMode } from '../../core/types'
 import { formatDateTime, t, tPlural } from '../../i18n'
 import { GLOSSARY } from '../../state/learn-path'
-import { exportDocument, saveRawJson, clearQuarantine, canKeepVersions } from '../../state/files'
-import { createBackup } from '../../state/backup'
+import { saveRawJson, clearQuarantine, canKeepVersions } from '../../state/files'
+import { exportBackup } from '../backup-export'
+import { APP_VERSION } from '../app-version'
 import {
-  levelLibrary,
   motion,
   navigationStore,
   onboarding,
-  progress,
-  projectLibrary,
-  storageController,
   useAppUpdate,
   useLevelLibrary,
   useMotion,
@@ -20,7 +17,6 @@ import {
   useStorage,
 } from '../../state/hooks'
 import type { StorageMode } from '../../state/storage'
-import { APP_VERSION } from '../app-version'
 import { ImportFlow } from '../files/ImportFlow'
 import { profileName, ProfilesSection, ResetSection } from './ProfilesSection'
 import { Icon } from '../icons'
@@ -47,24 +43,6 @@ export function SettingsPage() {
   })
   // The introduction is shown in the first program level (ADR-035).
   const firstLevel = useLevelLibrary((s) => s.builtIn.find((l) => levelMode(l) === 'program')?.id)
-
-  const exportBackup = async () => {
-    const createdAt = new Date().toISOString()
-    const backup = createBackup(
-      {
-        library: levelLibrary().getState(),
-        projects: projectLibrary().getState(),
-        progress: progress().getState(),
-      },
-      createdAt,
-      APP_VERSION,
-    )
-    await exportDocument(
-      { kind: 'backup', document: backup },
-      t('settings.backupFileTitle', { date: createdAt.slice(0, 10) }),
-    )
-    storageController().store.setState({ lastBackupAt: createdAt })
-  }
 
   return (
     <main className="levels-page" id="main">

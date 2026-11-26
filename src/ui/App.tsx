@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from 'react'
 import { t, type MessageKey } from '../i18n'
 import { useMotion, useNavigation } from '../state/hooks'
 import { formatRoute, type Route } from '../state/navigation'
+import { ErrorBoundary } from './ErrorBoundary'
 import { HomePage } from './HomePage'
 import { SaveIndicator, StorageNotices, UpdateNotice } from './StorageStatus'
 import { ProfileChip } from './settings/ProfileChip'
@@ -110,9 +111,11 @@ export function App() {
       </header>
       <UpdateNotice />
       <StorageNotices />
-      <Suspense fallback={<p className="loading">{t('worldEditor.loading')}</p>}>
-        <Page route={route} unknownRoute={unknownRoute} />
-      </Suspense>
+      <ErrorBoundary resetKey={formatRoute(route)}>
+        <Suspense fallback={<p className="loading">{t('worldEditor.loading')}</p>}>
+          <Page route={route} unknownRoute={unknownRoute} />
+        </Suspense>
+      </ErrorBoundary>
       <footer className="app-footer">
         <p>{t('foundation.privacyNote')}</p>
       </footer>
