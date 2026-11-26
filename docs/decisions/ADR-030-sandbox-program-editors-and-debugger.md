@@ -1,56 +1,29 @@
-# ADR-030: Sandbox-Arbeitsfläche, Programmeditoren und Debugger-Bedienung
+# ADR-030: Separate world and program documents with their own undo histories
 
-**Status:** Accepted (25.11.2026; vom Projektinhaber delegiert und freigegeben – Detailentscheidungen innerhalb von PD-005, PD-006, PD-010, ADR-009, ADR-010, ADR-022, ADR-024, ADR-028, nicht Implementierungsnachweis)  
-**Gültig für:** Panda Garden v1
+**Status:** Accepted (2026-11-25; delegated to the coding agent and approved by the project owner – detailed decision within ADR-009, ADR-020 and ADR-022, not proof of implementation)  
+**Applies to:** Panda Garden v1
 
-## Kontext
-`requirements.md` §E/§F, `ui-and-interactions.md` und die ADRs legen fest, *dass* Graph und Tabelle ein Modell bearbeiten, die Tabelle auf Telefonen zuerst kommt und der Debugger auf Snapshots läuft. Offen waren Layout-Grenzen, Standardwerte neuer Elemente, Verhalten der Welt während einer Simulation, Takt und Animation sowie die Graph-Bedienung.
+## Context
+The sandbox combines a world editor and a program editor (table and graph, ADR-009) on one screen. ADR-022 requires undo/redo per open document but did not say how world and program relate.
 
-## Entscheidung
-- **Layout:**
-  - Ab 1024 px Breite stehen links Welt und Debugger, rechts das Programm mit den Reitern „Tabelle“ und „Graph“.
-  - Darunter (Telefon, Tablet hoch) ist jede Ansicht – Welt, Tabelle, Graph, Debugger – eine eigene Seite mit Reiter-Navigation; `#/sandbox` öffnet die Tabelle (ADR-010).
-- **Dokumente und Undo:**
-  - Welt und Programm sind getrennte Dokumente mit je eigener Undo-Historie.
-  - Das Programm-Dokument umfasst Automat und Graph-Layout. Knotenverschiebungen sind rückgängig machbar, machen aber keinen Lauf veraltet und ändern den Automaten-Hash nicht.
-  - Strg+Z und Strg+Y wirken im jeweils fokussierten Bereich.
-- **Neue Elemente:**
-  - Zustände heißen „Zustand N“ und haben die IDs `s1, s2, …`; Regeln haben die IDs `t1, t2, …`. IDs erscheinen nie in der Oberfläche, Regeln heißen „Regel N in „Zustand““.
-  - Eine neue Regel zeigt auf ihren eigenen Zustand und erhält die erste noch nicht abgedeckte Sensorbelegung; dadurch entsteht standardmäßig keine Überschneidung.
-  - Der letzte Zustand kann nicht gelöscht werden (neuer Editor-Code `CANNOT_REMOVE_LAST_STATE`).
-- **Graph:**
-  - React Flow (MIT) mit sichtbarer Attribution, ohne Pro-Funktionen.
-  - Standardlayout: ein Raster mit drei Spalten (320 × 220), STOP nach den Zuständen. *Abgelöst durch ADR-034 (25.11.2026): 400 × 260 und frei schwebende Kanten auf getrennten Spuren.*
-  - Die Ansicht passt sich an, sobald die Knoten vermessen sind und wenn sich die Zahl der Knoten ändert.
-  - Löschen nur über Schaltflächen; die Entf-Taste von React Flow ist abgeschaltet, um versehentliches Löschen zu vermeiden.
-  - Wird ein Verbindungspunkt auf einen anderen Zustand gezogen, entsteht eine Regel. Ein Detailbereich nutzt dieselben Steuerelemente wie die Tabelle.
-- **Markierungen nur mit Text oder Linienart (PD-010):** „→ Start“, „▶ aktiv“, „▶ zuletzt ausgeführt“, „⚠ Fehler“ (zusätzlich gestrichelte Linie), „! Warnung“. Der Laufstatus wird ausgeschrieben, z. B. „Normal beendet – Stopp erreicht“ oder „Schrittlimit erreicht – kein normales Ende“.
-- **Simulation:**
-  - Der erste Start bzw. Einzelschritt erzeugt den Lauf aus der aktuellen Welt und dem aktuellen Programm.
-  - Solange ein Lauf existiert, zeigt der Weltbereich den Snapshot schreibgeschützt (mit Hinweis). Zum Bearbeiten der Welt wird die Simulation zurückgesetzt.
-  - Änderungen am Programm (nicht am Layout) oder an der Welt machen einen Lauf veraltet (PD-006).
-  - Ein Einzelschritt während eines laufenden Laufs pausiert ihn.
-  - Das Schrittlimit der Sandbox (Standard 10 000) ist vor dem Start einstellbar.
-  - Ein Verlaufsregler springt zu jedem aufgezeichneten Schritt (`jumpTo`).
-- **Takt und Animation:**
-  - Tempo „langsam / normal / schnell / sehr schnell“ = 1000 / 500 / 200 / 60 ms je Schritt; „maximal“ = bis zu 500 Schritte je 16 ms ohne Animation.
-  - Eine Animation dauert 80 % des Schrittabstands und entfällt bei `prefers-reduced-motion`.
-  - Ein Schritt mit mehreren Aktionen wird Aktion für Aktion animiert.
-- **Entwicklungsserver:** PixiJS und React Flow werden vorgebündelt (`optimizeDeps`). Andernfalls lädt Vite beim ersten Öffnen des Graphen die Seite neu, und der noch nicht gespeicherte Sandbox-Zustand geht verloren.
+## Decision
+- World and program are separate documents, each with its own undo history.
+- The program document comprises the automaton and the graph layout. Node moves can be undone but never make a run stale and do not change the automaton hash (ADR-020).
+- Ctrl+Z and Ctrl+Y act on the area that has focus.
 
-## Alternativen
-- Ein gemeinsames Undo für Welt und Programm: verwirrend, wenn ein Rückgängig die Welt ändert, während man am Programm arbeitet.
-- Die Welt während einer Simulation bearbeitbar lassen: widerspricht den Snapshots aus `requirements.md` §C.
-- Automatisches Graph-Layout per Bibliothek (z. B. dagre): eine zusätzliche Abhängigkeit für wenig Nutzen bei kleinen Automaten.
+## Alternatives
+- One shared undo for world and program: confusing when an undo changes the world while one is working on the program.
 
-## Konsequenzen
-- Die Sandbox ist bis zur Persistenz (M6) nur bis zum Neuladen erhalten.
-- Lernmodus und Leveleditor (M5) verwenden dieselben Bereiche: Programm, Debugger und Weltansicht.
+## Consequences
+- Learn mode and the level editor (M5) reuse the same areas: program, debugger and world view; in the level editor each test world has its own undo history.
+- Until persistence (M6, ADR-032) the sandbox survived only until a reload.
+- Development server: PixiJS and React Flow are pre-bundled (`optimizeDeps`). Otherwise Vite reloads the page the first time the graph opens, and the unsaved sandbox state is lost.
 
-## Test-/Compliance-Nachweis
-- Unit-Tests der Automatenbefehle (inklusive Property-Test), des Programm-Stores und des Simulations-Controllers mit Fake-Timern sowie der Animationsinterpolation.
-- `e2e/program.spec.ts` in allen sechs Projekten inklusive axe.
-- Visuelle Baselines für Graph, Tabelle (0/1/5 Sensoren) und Animationsbilder.
+## Evidence
+- Unit tests of the automaton commands (including a property test), the program store and the simulation controller with fake timers, and of the animation interpolation.
+- `e2e/program.spec.ts` in all six projects including axe.
+- Visual baselines for graph, table (0/1/5 sensors) and animation frames.
 
-## Ablösung
-Änderungen an dieser Entscheidung erfordern eine neue dokumentierte ADR und Anpassung der normativen Spezifikationen und Akzeptanztests.
+## History
+- Recorded 2026-11-25 as "Sandbox workspace, program editors and debugger operation", which bundled several decisions.
+- Split on 2026-11-26: world read-only while a run exists → ADR-053; default graph layout → ADR-039 (the three-column grid of 320 × 220 was replaced by ADR-034 and ADR-039); layout breakpoints, defaults of new states and rules, graph operation, markers, simulation controls, speeds and animation → `ui-and-interactions.md`.

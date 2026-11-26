@@ -1,97 +1,70 @@
-# ADR-046: Einführungsseiten vor Leveln mit neuen Begriffen und Bedienelementen
+# ADR-046: Introduction pages before levels with new terms and controls
 
-**Status:** Accepted (26.11.2026; Wunsch des Projektinhabers, Umsetzungsdetails vom Coding-Agenten; setzt PD-016 um, ergänzt ADR-035, ADR-041 und ADR-045)  
-**Gültig für:** Panda Garden v1
+**Status:** Accepted (2026-11-26, changed twice on 2026-11-26; wishes of the project owner, implementation details by the coding agent – implements PD-016)  
+**Applies to:** Panda Garden v1
 
-## Kontext
+## Context
+Feedback of the project owner after ADR-045:
+- New features should be introduced on a separate page with its own layout, not directly in the puzzle. „Das ist ein Lernprogramm und kein Spiel, ein bisschen Theorie tut nicht weh.“ (This is a learning program, not a game; a bit of theory doesn't hurt.)
+- The demo stays in addition.
+- Controls like „Zustände umbenennen“ (Rename states) or the graph view should be introduced too.
 
-Rückmeldung des Projektinhabers nach ADR-045:
+Until then new terms sat collapsed under „Neu in diesem Level“ (New in this level) in the task, and controls were not introduced at all. In the next round the owner found text on these pages that does not help (e.g. „Danach kommt das Level …“ – Then comes the level …) and asked for the page to end with three ways: demo, step-by-step guide, trying right away – and for it to be clear that help is available in the level.
 
-1. In der Vorführung soll am Element stehen, was gerade passiert, nicht nur „Hier!“.
-2. Neue Funktionen sollen auf einer eigenen Seite mit eigenem Layout eingeführt werden, nicht direkt im Rätsel. „Das ist ein Lernprogramm und kein Spiel, ein bisschen Theorie tut nicht weh.“
-3. Die Vorführung bleibt zusätzlich bestehen.
-4. Auch Bedienelemente wie „Zustände umbenennen“ oder die Graph-Ansicht sollen eingeführt werden.
+## Decision
+### Which levels get an introduction
+- Every level of the learning path that introduces new terms (`concepts` in `learn-path.json`) or whose acceptor help stage changes (ADR-081), plus every level with an entry in `src/content/lessons.json`.
+- `lessonFor(levelId)` (`state/lessons.ts`) assembles the page:
+  - title and lead from `lessons.json`;
+  - sections from `lessons.json`. A section has a heading, paragraphs, the terms it explains, and optionally an example and a task „Probier es aus“ (Try it out);
+  - terms of the level that no section explains appear first under „Neue Begriffe“ (New terms);
+  - the before/after of a new acceptor help stage moved from the task to the introduction.
+- Since ADR-049 every built-in introduction has its own text.
 
-Bisher standen neue Begriffe eingeklappt unter „Neu in diesem Level“ in der Aufgabe. Bedienelemente wurden gar nicht eingeführt.
+### Own page with its own layout
+- **Route:** `#/learn/<levelId>/intro` (`area: 'lesson'`), component `ui/learn/LessonPage.tsx`.
+- **Reading column:** a header with „Einführung vor Level n · Kapitel“ (Introduction before level n · chapter), title, the following level and the panda; numbered sections, terms in them as definition boxes like in a book.
+- **Examples** are the real editor (`ProgramPane` with `example`, without notice list and program help) in their own store that is never saved (`createLessonExample`). They offer the same sensors as the level; several views are switched with „Tabelle“/„Graph“ (Table/Graph); „Beispiel zurücksetzen“ (Reset example) restores the example.
+- **„Probier es aus“** checks on the example whether the task is done (`core/lesson.ts`, `lessonTaskDone`) and then shows „Geschafft!“ (Done!). The checks of the guides (PD-013) apply here too; new are `renamed` (a state has a different name) and `view` (the example shows this view). Since ADR-049 a task can also check goals in a mini-world (ADR-090).
+- To allow several tables on one page, table IDs and the start-state group have a prefix per table (`useId`).
 
-## Entscheidung
+### How the page ends
+- „Wie möchtest du anfangen?“ (How do you want to start?):
+  - „Erst zuschauen: Vorführung“ (First watch: demo) – where the level has a guide (ADR-086);
+  - „Schritt für Schritt mit Anleitung“ (Step by step with a guide) – opens the level with „Ich komme gar nicht weiter“ (I'm completely stuck, ADR-047); only for on-request guides;
+  - „Ich probiere es gleich selbst“ (I'll try it right away).
+- Guide levels offer „Los geht's mit der Anleitung“ (Let's go with the guide) instead of the last two. Levels without a guide offer only „Ich probiere es gleich selbst“.
+- Below: in the level the button „Hilfe“ (Help) helps at any time.
 
-### 1. Eine Einführung pro Level mit Neuem
+### When the introduction appears
+- Links into a level lead to the introduction as long as it has not been seen and the level has not been started (`levelEntryRoute`, hook `useLevelEntryHref`): „Weiter mit …“ (Continue with …) in the dialog „Super, geschafft!“ (ADR-085) and in the summary, and the bonus-level branches.
+- On the path map the introduction is its own book station; the level station leads directly into the level (ADR-048).
+- It counts as seen as soon as it was opened; this is stored per profile like the other help flags (PD-014).
+- A direct address of a level opens the level itself.
+- The level's task shows „Einführung noch einmal ansehen“ (View introduction again) and, for levels with a guide, „Vorführung ansehen“ (Watch demo).
+- „Level neu beginnen“ (Restart level) and „Lernpfad zurücksetzen“ (Reset learning path) show the introduction first again.
 
-- Eine Einführung bekommt jedes Level des Lernpfads, das neue Begriffe einführt (`concepts` in `learn-path.json`) oder dessen Akzeptor-Hilfestufe wechselt (PD-012).
-- Dazu kommt jedes Level mit einem Eintrag in `src/content/lessons.json`.
-- `lessonFor(levelId)` (`state/lessons.ts`) setzt die Seite zusammen:
-  - Titel und Einleitung aus `lessons.json`; ohne Eintrag heißt die Seite „Neu in diesem Level“.
-  - Abschnitte aus `lessons.json`. Ein Abschnitt hat eine Überschrift, Absätze, die Begriffe, die er erklärt, und optional ein Beispiel und eine Aufgabe „Probier es aus“.
-  - Begriffe des Levels, die kein Abschnitt erklärt, stehen vorn unter „Neue Begriffe“.
-  - Das Vorher/Nachher einer neuen Akzeptor-Hilfestufe zieht aus der Aufgabe auf die Einführung um.
-- Ausführliche Abschnitte gibt es für L04 (erstes Programm), L47 (mehrere Schritte, Zustände anlegen, **Zustände umbenennen**, Rückgängig), L48 (Sensoren, Bedingungen, Schleifen), L01 (Testwelten), L02 (Schrittlimit), L03 („egal“, Debugger) und L49 (Zustandswechsel, **Graph-Ansicht**). Die übrigen Level zeigen ihre Begriffe aus dem Lexikon.
+## Alternatives
+- **Introduction as a dialog or collapsed area in the level:** rejected. The owner explicitly wants a page of its own; a dialog leaves no room for examples.
+- **Pictures or rebuilt tables instead of real examples:** rejected. Rebuilds go stale with every UI change, and one could not try anything.
+- **Redirect when opening the level instead of changed links:** rejected. Direct addresses, the back button and existing tests would be redirected surprisingly.
+- **Introduction as its own station on the path map:** rejected on this date because the map would become twice as long and progress counts levels, not pages; ADR-048 later added book stations without numbers that do not count as levels.
 
-### 2. Eigene Seite mit eigenem Layout
+## Consequences
+- New: `core/lesson.ts`, `content/lessons.json`/`.ts`, `state/lessons.ts`, `ui/learn/LessonPage.tsx`, `ui/styles/lesson.css`, the route `lesson`, texts `lesson.*` and `lesson.exit.*`; with ADR-048 the texts `lesson.newTerms` and `lesson.newStage` (text `lesson.defaultTitle` removed).
+- Removed: the collapsed area „Neu in diesem Level“ in the task and the text `learn.newConcepts`; with the three ways also „Danach kommt das Level …“, the fallback lead „Bevor es losgeht: Das ist neu.“ (Before we start: this is new.) and the texts `lesson.forLevel`, `lesson.defaultLead`, `lesson.start`, `lesson.watchDemo`.
+- Golden test `tests/golden/lessons.test.ts`: every term of a level appears exactly once on its introduction; examples are valid, use only offered sensors and do not solve the level; every task is open at the start and solvable in the example; renaming and graph view are introduced.
+- The introduction texts are part of the readability check of the learning path (ADR-075).
+- E2E: `levels.spec.ts` goes through the introduction via the path map when it appears. Since this change axe no longer runs in Firefox (decision of the project owner, `docs/testing/accessibility-audit.md`); the shared helper is `axeViolations` in `e2e/support.ts`.
 
-- **Route:** `#/learn/<levelId>/intro` (`area: 'lesson'`), Komponente `ui/learn/LessonPage.tsx`.
-- **Aufbau als Lesespalte:**
-  - ein Kopf mit „Einführung vor Level n · Kapitel“, Titel, dem folgenden Level und dem Panda
-  - nummerierte Abschnitte; Begriffe darin als Definitionskasten wie in einem Buch
-  - am Ende „Los geht's: ‹Level›“ und, wo das Level eine Anleitung hat, „Erst die Vorführung ansehen“ (seit ADR-047: drei Wege und der Hinweis auf „Hilfe“; die Zeile „Danach kommt das Level …“ entfällt)
-- **Beispiele:** Sie sind der echte Editor (`ProgramPane` mit `example`, ohne Hinweisliste und Programmhilfe) in einem eigenen, nie gespeicherten Speicher (`createLessonExample`).
-  - Sie bieten dieselben Sensoren wie das Level.
-  - Mehrere Ansichten schaltet „Tabelle“/„Graph“ um.
-  - „Beispiel zurücksetzen“ stellt das Beispiel wieder her.
-- **„Probier es aus“** prüft am Beispiel, ob die Aufgabe erledigt ist (`core/lesson.ts`, `lessonTaskDone`), und zeigt dann „Geschafft!“.
-  - Die Prüfungen der Anleitungen (PD-013) gelten hier ebenso.
-  - Neu sind `renamed` (ein Zustand hat einen anderen Namen) und `view` (das Beispiel zeigt diese Ansicht).
-- Damit mehrere Tabellen auf einer Seite stehen können, haben Tabellen-IDs und die Startzustand-Gruppe jetzt einen Präfix pro Tabelle (`useId`).
+## Evidence
+- `src/core/lesson.test.ts`: `renamed`, `view` and the adopted program checks.
+- `src/state/lessons.test.ts`: introduction first, then directly; started levels directly; both resets; route; example with „Beispiel zurücksetzen“ and the level's sensors.
+- `tests/golden/lessons.test.ts`, `tests/golden/learn-path.test.ts` (readability).
+- `e2e/lessons.spec.ts` in all six projects: introduction first, task „Probier es aus“, then the level; the second time directly into the level, the way back via the task; renaming, adding a state, resetting the example; switching to the graph; demo with step text at the pointer; three ways out of the introduction; axe (except Firefox) and no horizontal overflow, measured at the visible width.
 
-### 3. Wann die Einführung erscheint
-
-- Links in ein Level führen zur Einführung, solange sie nicht gesehen wurde und das Level noch nicht begonnen ist (`levelEntryRoute`, Hook `useLevelEntryHref`). Das gilt für die Pfadkarte, „Weiter mit …“ im Dialog „Super, geschafft!“ und in der Zusammenfassung sowie für die Knobel-Abzweige.
-- Gesehen ist sie, sobald sie geöffnet wurde. Das wird pro Profil gespeichert wie die anderen Hilfe-Merker (PD-014).
-- Eine direkte Adresse eines Levels öffnet das Level selbst.
-- Die Aufgabe des Levels zeigt statt „Neu in diesem Level“ den Knopf „Einführung noch einmal ansehen“ und, bei Leveln mit Anleitung, „Vorführung ansehen“.
-- „Level neu beginnen“ und „Lernpfad zurücksetzen“ zeigen die Einführung wieder zuerst.
-
-### 4. Am Element steht der Schritt, nicht „Hier!“
-
-- Der Zeiger am Element trägt den Text des Schritts, in der Vorführung wie in „Was muss ich jetzt tun?“ und den Anleitungen.
-- Auf Telefonen reicht er über die Breite des Bildschirms. Auf breiten Bildschirmen steht er neben dem Element, höchstens 360 px breit.
-- Zuerst galt das nur für die Vorführung. Der Projektinhaber fand dann in „Blüte ablegen“ (Schritt 2 von 4) noch „Hier!“; seitdem gibt es „Hier!“ nicht mehr. Der Text `guide.here` ist entfernt, und die Erklärung der Hilfe (`guide.intro`) beschreibt den Text am Rahmen.
-
-## Alternativen
-
-- **Einführung als Dialog oder eingeklappter Bereich im Level:** verworfen. Der Projektinhaber wünscht ausdrücklich eine eigene Seite. Ein Dialog lässt keinen Platz für Beispiele.
-- **Bilder oder nachgebaute Tabellen statt echter Beispiele:** verworfen. Nachbauten veralten mit jeder Änderung der Oberfläche, und man könnte nichts ausprobieren.
-- **Weiterleitung beim Öffnen des Levels statt geänderter Links:** verworfen. Direkte Adressen, Zurück-Knopf und vorhandene Tests würden überraschend umgeleitet.
-- **Einführung als eigene Station auf der Pfadkarte:** verworfen. Die Karte würde doppelt so lang, und der Fortschritt zählt Level, keine Seiten.
-
-## Konsequenzen
-
-- **Neu:**
-  - `core/lesson.ts`, `content/lessons.json`/`.ts`, `state/lessons.ts`
-  - `ui/learn/LessonPage.tsx`, `ui/styles/lesson.css`
-  - die Route `lesson` und die Texte `lesson.*`
-- **Entfernt:** der eingeklappte Bereich „Neu in diesem Level“ in der Aufgabe und der Text `learn.newConcepts`.
-- **Golden-Test `tests/golden/lessons.test.ts`:**
-  - Jeder Begriff eines Levels erscheint genau einmal auf seiner Einführung.
-  - Beispiele sind gültig, nutzen nur angebotene Sensoren und lösen das Level nicht.
-  - Jede Aufgabe ist am Anfang offen und im Beispiel lösbar.
-  - Umbenennen und Graph-Ansicht werden eingeführt.
-- Die Texte der Einführungen gehören zur Lesbarkeitsprüfung des Lernpfads.
-- **E2E:** `levels.spec.ts` geht über die Pfadkarte durch die Einführung, wenn sie erscheint. axe läuft in Firefox nicht mehr (Entscheidung des Projektinhabers, `docs/testing/accessibility-audit.md`). Der gemeinsame Helfer ist `axeViolations` in `e2e/support.ts`.
-
-## Test-/Compliance-Nachweis
-
-- `src/core/lesson.test.ts`: `renamed`, `view` und die übernommenen Programmprüfungen.
-- `src/state/lessons.test.ts`: Einführung zuerst, danach direkt; begonnene Level direkt; beide Zurücksetzen; Route; Beispiel mit „Beispiel zurücksetzen“ und den Sensoren des Levels.
-- `tests/golden/lessons.test.ts`, `tests/golden/learn-path.test.ts` (Lesbarkeit).
-- `e2e/lessons.spec.ts` in allen sechs Projekten:
-  - Einführung zuerst, Aufgabe „Probier es aus“, danach das Level
-  - beim zweiten Mal direkt ins Level; der Weg zurück über die Aufgabe
-  - Umbenennen, Zustand anlegen, Beispiel zurücksetzen
-  - Graph umschalten
-  - Vorführung mit Schritttext am Zeiger
-  - axe (außer Firefox) und kein waagerechter Überlauf, gemessen an der sichtbaren Breite
-
-## Ablösung
-
-Änderungen an dieser Entscheidung erfordern eine neue dokumentierte ADR und Anpassung der normativen Spezifikationen und Akzeptanztests.
+## History
+- **2026-11-26 (this record):** page ended with „Los geht's: ‹Level›“ (Let's go: ‹level›) and, where the level had a guide, „Erst die Vorführung ansehen“ (Watch the demo first), plus the line „Danach kommt das Level …“. Without an entry in `lessons.json` the page was titled „Neu in diesem Level“.
+- **2026-11-26 (ADR-047):** three ways out and the hint to „Hilfe“; useless text removed.
+- **2026-11-26 (ADR-048):** introductions become book stations on the map; the level station leads directly into the level; fallback titles „Neu: ‹Begriffe›“ (New: ‹terms›) or „Neue Hilfestufe“ (New help stage) instead of „Neu in diesem Level“.
+- Merged on 2026-11-26: three ways from ADR-047, routing and titles from ADR-048. Split out on 2026-11-26: step text at the control instead of „Hier!“ (Here!) → ADR-041.

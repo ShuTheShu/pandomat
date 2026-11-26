@@ -1,77 +1,29 @@
-# ADR-031: Lernmodus, Fortschritt und Leveleditor in M5
+# ADR-031: Learning progress – when a level is in progress and when it is completed
 
-**Status:** Accepted (25.11.2026; Speicherung bis M6, Ergebnisbindung und Lernablauf abgelöst durch ADR-032 und ADR-034; vom Projektinhaber delegiert und freigegeben – Detailentscheidungen innerhalb von PD-002, PD-003, PD-004, PD-008, PD-009, ADR-016, ADR-017, ADR-018, ADR-019, ADR-030, nicht Implementierungsnachweis)  
-**Gültig für:** Panda Garden v1
+**Status:** Accepted (2026-11-25; delegated to the coding agent and approved by the project owner – detailed decision within PD-004 and ADR-018, not proof of implementation)  
+**Applies to:** Panda Garden v1
 
-## Kontext
-PD-002 bis PD-004, PD-008 und PD-009 legen fest, *was* der Lernmodus, der Fortschritt und „Level erstellen“ leisten. Offen waren:
+## Context
+PD-004 and ADR-018 define the progress statuses `notStarted`, `inProgress` and `completed` per level ID and revision, but not which events set them.
 
-- woher die eingebauten Level im Code kommen;
-- wann eine Revision steigt;
-- wie Ergebnisse an Programm und Level gebunden sind;
-- wo die Referenzlösungen eigener Level liegen;
-- wie Einführung und Direktsteuerung aussehen;
-- wie sich M5 verhält, solange es noch keine Speicherung gibt (M6).
+## Decision
+- Status per level ID and revision: `notStarted`, `inProgress`, `completed`.
+- `inProgress` is set by the first program change, the first simulation run or „Alle Welten testen“ (Test all worlds).
+- `completed` is set only when all required worlds have passed with the same program – via „Alle Welten testen“ or, since ADR-034, by passing all required worlds one after another.
+- A later failed attempt never downgrades a completion (PROG-07).
+- A completion always applies to exactly one revision (PD-004). For older completions the level list shows „Neue Version verfügbar“ (New version available); when a revision increases is decided in ADR-055.
 
-## Entscheidung
-- **Modul `content/`:**
-  - Die eingebauten Level liegen als `src/content/levels/builtin-levels.json` im neuen Modul `content` (ADR-019 ergänzt). `content` darf nur Typen aus `core` importieren; `state` darf `content` importieren, `ui` nicht.
-  - Dieselbe Datei ist Golden-Fixture der Referenzläufe; es gibt keine zweite Kopie unter `fixtures/`.
-  - Eingebaut ist ein Level allein durch seine Herkunft. Ein Kennzeichen in der Datei bestimmt das nicht (PD-008).
-- **Revisionen eigener Level:**
-  - Fachliche Inhalte sind Testwelten, Rollen, Pflichtkennzeichen, Kriterien und Schrittlimits; sie werden kanonisch verglichen (`levelSemantics`). Titel, Beschreibung, Schwierigkeit und Hinweise zählen nicht dazu.
-  - Ändert sich ein fachlicher Inhalt, nachdem für die aktuelle Revision ein Fortschrittseintrag existiert, steigt die Revision um 1. Ohne Eintrag bleibt die Revision gleich, weil niemand an ihr gearbeitet hat.
-  - Ein Abschluss gilt immer nur für genau eine Revision (PD-004). Für ältere Abschlüsse zeigt die Liste „Neue Version verfügbar“.
-- **Fortschritt:**
-  - Status pro Level-ID und Revision: `notStarted`, `inProgress`, `completed`.
-  - `inProgress` entsteht bei der ersten Programmänderung, beim ersten Simulationslauf oder bei „Alle Welten testen“. `completed` entsteht nur, wenn „Alle Welten testen“ alle Pflichtwelten bestanden hat.
-  - Ein späterer Fehlversuch stuft einen Abschluss nie herab (PROG-07).
-- **Testergebnisse:**
-  - Ergebnisse von „Alle Welten testen“ gelten nur, solange Programm und Levelrevision unverändert sind. Andernfalls erscheinen sie als veraltet: „teste erneut“.
-  - Bis zu den Inhalts-Hashes der Persistenz (M6, ADR-020) erfolgt die Bindung über die Objektidentität des unveränderlichen Automaten und über die Revisionsnummer.
-- **Referenzlösungen eigener Level:**
-  - Eine Referenzlösung wird *außerhalb* der Leveldatei neben dem Level geführt (PD-003, ADR-017).
-  - „Lösbarkeit bestätigt“ wird jedes Mal neu berechnet und gilt nur, solange die Lösung alle Pflichtwelten der aktuellen Revision besteht. Fehlt sie oder scheitert sie, steht dort „Lösbarkeit nicht bestätigt“ (REF-05).
-  - Übernehmen lässt sich eine Lösung erst, nachdem sie im Lernmodus alle Pflichtwelten bestanden hat.
-- **Speicherung bis M6:**
-  - Fortschritt, eigene Level und Referenzlösungen leben bis M6 nur im Speicher. Die Oberfläche sagt das ausdrücklich, statt Dauerhaftigkeit vorzutäuschen.
-  - IndexedDB nach ADR-018 folgt in M6.
-- **Lernmodus-Layout:**
-  - Ab 1024 px stehen links Aufgabe, Welt, Debugger und Direktsteuerung, rechts das Programm (wie in ADR-030).
-  - Schmalere Geräte haben die Reiter „Aufgabe“, „Welt“, „Tabelle“, „Graph“ und „Debugger“; `#/learn/<id>` öffnet „Aufgabe“.
-  - Die Levelwelten sind im Lernmodus schreibgeschützt. Das Schrittlimit kommt fest aus der gewählten Testwelt.
-  - „‹Welt› debuggen“ wählt die Testwelt, setzt die Simulation zurück und wechselt auf schmalen Geräten in den Debugger.
-- **Leveleditor:**
-  - `#/create` und `#/create/<id>` sind ohne Konto erreichbar (ADR-016). Eingebaute Level öffnen dort nur einen Hinweis mit „Als eigenes Level kopieren“.
-  - Testwelten werden mit demselben Welteditor bearbeitet wie in der Sandbox (ADR-029), jede mit eigener Undo-Historie.
-  - Das Kriterium „Programm endet normal“ ist fest und kann nicht entfernt werden.
-  - Die Hauptwelt ist immer eine Pflichtwelt und kann nicht gelöscht werden.
-  - Neue Testwelten heißen „Testwelt N“ und sind 8 × 8 groß.
-- **Einführung (PD-009):**
-  - Drei Schritte erscheinen im ersten Level des Lernpfads: Direktsteuerung, erste Regel mit Sensor, Lauf/Einzelschritt. Der Fortschritt wird aus dem tatsächlichen Zustand abgeleitet, nicht abgehakt.
-  - Ein Merker `panda-garden:onboarding-seen` in `localStorage` steuert, ob die Einführung automatisch startet. Er ist eine Geräteeinstellung, kein Lernfortschritt nach ADR-018. Ist der Speicher nicht verfügbar, bleibt die Einführung sichtbar.
-  - „Einführung starten“ in der Levelliste startet sie erneut.
-- **Direktsteuerung (PD-009):**
-  - Die fünf Aktionen wirken auf eine Übungskopie der Welt und nutzen dieselben Core-Aktionen wie Übergänge. Die bearbeitete Welt bzw. Testwelt bleibt unverändert.
-  - Während eines Laufs ist die Direktsteuerung gesperrt. „Zurücksetzen“ verwirft die Übungskopie.
-  - Die Knöpfe heißen für Screenreader „‹Aktion› – direkt ausführen“. Sonst wären sie mit den gleichnamigen Werkzeugen des Welteditors verwechselbar (WCAG 2.5.3: der sichtbare Text steht am Anfang des Namens).
+## Alternatives
+No alternatives were recorded for this part (a manual "completed" mark is not required in the MVP, PD-004).
 
-## Alternativen
-- **Revision bei jeder Änderung erhöhen:** Das erzeugt Revisionssprünge beim Tippen des Titels und unnötige „neue Version“-Hinweise.
-- **Revision nie automatisch erhöhen:** Dann würde ein alter Abschluss still auf geänderte Erfolgsregeln übertragen (Verstoß gegen PD-004).
-- **Referenzlösung in der Leveldatei:** Das widerspricht PD-003; Lernende würden die Lösung mit dem Level erhalten.
-- **Fortschritt schon in M5 in IndexedDB:** Das wäre Scope Creep gegenüber der Roadmap, weil Migrationen, Backup und Konfliktbehandlung zu M6 gehören.
-- **Einführung als modaler Assistent:** Er blockiert die Bedienung und ist auf Telefonen schwer zugänglich. Die Checkliste bleibt sichtbar und lässt sich überspringen.
+## Consequences
+Progress is stored per profile in IndexedDB (ADR-032, ADR-042); only „Level neu beginnen“ (Restart level, ADR-043) and „Lernpfad zurücksetzen“ (Reset learning path, ADR-084) remove it.
 
-## Konsequenzen
-- Neues Modul `content`; Architekturtest und ESLint-Regeln wurden erweitert.
-- Neue reine Level-Editierbefehle im Core (`level-commands.ts`); unbekannte IDs sind Programmierfehler, Fachverstöße werden Diagnosen.
-- Nach einem Neuladen sind eigene Level und Fortschritt bis M6 verloren. Darauf weisen Lern- und Erstellen-Seite hin.
-- Die Lösbarkeit wird bei jeder Anzeige neu geprüft. Bei sehr großen Schrittlimits kann das spürbar werden; mit den Hashes aus M6 wird das Ergebnis zwischengespeichert.
+## Evidence
+- Unit: `src/core/level-commands.test.ts`, `src/state/levels.test.ts` (PROG-01..04, PROG-07, EDIT-02, EDIT-03, REF-05, revision rule, fixed step limit, hints, direct control, introduction, routes).
+- E2E: `e2e/levels.spec.ts` and `e2e/program.spec.ts` (direct control in the sandbox) in all six Playwright projects, with axe and overflow checks.
 
-## Test-/Compliance-Nachweis
-- Unit: `src/core/level-commands.test.ts`, `src/state/levels.test.ts` (PROG-01..04, PROG-07, EDIT-02, EDIT-03, REF-05, Revisionsregel, festes Schrittlimit, Hinweise, Direktsteuerung, Einführung, Routen).
-- E2E: `e2e/levels.spec.ts` und `e2e/program.spec.ts` (Direktsteuerung in der Sandbox) in allen sechs Playwright-Projekten, mit axe- und Überlaufprüfung.
-
-## Ablösung
-Änderungen an dieser Entscheidung erfordern eine neue dokumentierte ADR und Anpassung der normativen Spezifikationen und Akzeptanztests.
+## History
+- Recorded 2026-11-25 as "Learn mode, progress and level editor in M5", which bundled several decisions. Its storage-until-M6 part was superseded by ADR-032 and its learn flow by ADR-034.
+- Split on 2026-11-26: built-in levels as module `content` → ADR-054; revision rule → ADR-055; binding of test results → ADR-056; reference solutions of custom levels → ADR-057; direct control → ADR-058; the guided introduction → ADR-059; learn-mode layout and level-editor details → `ui-and-interactions.md`.
+- Storage until M6 (superseded by ADR-032): progress, custom levels and reference solutions lived only in memory until M6, and the UI said so explicitly instead of pretending durability. Storing progress in IndexedDB already in M5 was rejected as scope creep, because migrations, backup and conflict handling belong to M6.

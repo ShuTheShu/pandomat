@@ -1,74 +1,29 @@
-# ADR-034: Lernablauf, Zustandsdiagramm und Panda nach den Rückmeldungen zu M5
+# ADR-034: Test the selected world first, as an animated run
 
-**Status:** Accepted (25.11.2026; Rückmeldungen und Entscheidung des Projektinhabers vom 25.11.2026, Umsetzungsdetails vom Coding-Agenten; ergänzt ADR-030 und ADR-031, löst deren genannte Details ab)  
-**Gültig für:** Panda Garden v1
+**Status:** Accepted (2026-11-25; feedback and decision of the project owner on 2026-11-25, implementation details by the coding agent; replaces the learn flow of ADR-031)  
+**Applies to:** Panda Garden v1
 
-## Kontext
-Der Projektinhaber hat M5 ausprobiert und zurückgemeldet:
+## Context
+The project owner tried M5 and reported, among other things: the current world should be tested first and „Alle Welten testen“ (Test all worlds) only afterwards; tests should run animated; the speed should be adjustable. In M5 „Alle Welten testen“ ran headless and was always available.
 
-1. Hinweise sahen wie normaler Text aus.
-2. „Bestanden“ war zu unauffällig.
-3. Die Testweltauswahl nahm so viel Platz ein, dass die Welt erst nach dem Scrollen sichtbar war.
-4. Zuerst soll die aktuelle Welt getestet werden; „Alle Welten testen“ erst danach.
-5. Der Panda braucht Animationen und könnte niedlicher sein.
-6. Tests sollen animiert ablaufen.
-7. Das Tempo soll einstellbar sein.
-8. Die Kantenbeschriftungen im Graphen überschneiden sich.
+## Decision
+- „‹Welt› testen“ (Test ‹world›) resets the debugger and plays the run at the chosen speed, with pause, resume, stop and speed changes during the run.
+- Every run that ends normally, with an error or at the step limit counts as the result of its world. The simulation is deterministic, so the result equals the headless test. A manual stop and a stale run do not count.
+- „Alle Welten testen“ is disabled until the selected world has passed with the current program; a hint names the reason.
+- If all required worlds pass one after another with the same program, the level is completed as well (equivalent to „Alle Welten testen“, ADR-031).
 
-Außerdem:
+## Alternatives
+- **„Alle Welten testen“ always available:** contradicts the feedback to proceed step by step.
 
-- Aufgabentexte sollen ausführlicher sein und nennen, was in allen Welten gilt.
-- Die genauen Ziele sollen nur bei Misserfolg erscheinen.
-- Android wird nach hinten verschoben (neuer Meilenstein M8).
-- Die Referenzbilder hat der Projektinhaber selbst erzeugt; sie dürfen verwendet werden.
+## Consequences
+- Results are bound to program and revision (ADR-056); a run that becomes stale stops counting.
+- How the result appears (banner, missed goals only on failure, „‹Welt› debuggen“ (Debug ‹world›), completion panel, test-world tabs) is described in `ui-and-interactions.md`.
 
-## Entscheidung
-- **Lernablauf:**
-  - Die Welt der gewählten Testwelt steht direkt unter der Aufgabe. Testwelten sind kompakte Reiter nach WAI-ARIA (Pfeiltasten) mit Statussymbol: ✓ bestanden, ✗ nicht bestanden, ○ offen.
-  - „‹Welt› testen“ setzt den Debugger zurück und spielt den Lauf im gewählten Tempo ab, mit Pause, Fortsetzen, Stopp und Tempowechsel während des Laufs.
-  - Jeder Lauf, der normal, mit Fehler oder am Schrittlimit endet, gilt als Ergebnis seiner Welt. Die Simulation ist deterministisch, daher gleicht das Ergebnis dem kopflosen Test. Ein manueller Stopp und ein veralteter Lauf zählen nicht.
-  - „Alle Welten testen“ ist gesperrt, bis die gewählte Welt mit dem aktuellen Programm bestanden ist; ein Hinweis nennt den Grund.
-  - Bestehen alle Pflichtwelten nacheinander mit demselben Programm, ist das Level ebenfalls abgeschlossen (gleichwertig zu „Alle Welten testen“).
-  - Das Ergebnis erscheint als großes Banner mit Symbol, Titel und Text, nach der Animation des letzten Schritts. Verfehlte Ziele stehen nur bei Misserfolg da, zusammen mit „‹Welt› debuggen“ (setzt zurück).
-  - Ein Abschluss-Panel führt zum nächsten Level.
-  - Hinweise sind ein Knopf „Tipp anzeigen (n Tipps verfügbar)“ und erscheinen als nummerierte Hinweiskästen.
-  - Auf schmalen Geräten zeigt „Aufgabe“ auch die Welt; der Reiter „Welt“ entfällt.
-  - Kopfzeile, Navigation (auf Telefonen eine waagerecht scrollbare Zeile) und Level-Kopf sind kompakt.
-  - Unter fixierten Reitern sorgt `scroll-padding-top` dafür, dass fokussierte Elemente nicht verdeckt werden (WCAG 2.4.11).
-- **Aufgabentexte:**
-  - Sie nennen Anordnung, das, was sich zwischen den Welten unterscheidet, und den hilfreichen Sensor.
-  - Jede Ortsangabe wird in `tests/golden/level-descriptions.test.ts` gegen alle Testwelten geprüft.
-  - Texte sind keine Erfolgsregel; die Revision bleibt gleich (PD-004).
-- **Zustandsdiagramm:**
-  - Kanten laufen „schwebend“ von Knotenrand zu Knotenrand statt von festen Anschlüssen; die Anschlüsse bleiben zum Ziehen neuer Regeln.
-  - Alle Kanten eines Zustandspaars bilden unabhängig von der Richtung eine Gruppe auf getrennten, zentrierten Spuren. Der Spurabstand ist die Ausdehnung der Beschriftung entlang der Normalen.
-  - Selbstschleifen werden über dem Zustand gestapelt.
-  - Das Standardraster wird 400 × 260 statt 320 × 220 (löst dieses Detail aus ADR-030 ab), damit eine Beschriftung zwischen benachbarte Zustände passt.
-- **Panda:**
-  - Neu gezeichnet in der Formensprache der Referenzbilder: runder großer Kopf, kleiner Körper, schräge Augenflecken mit Glanzpunkt, Wangen.
-  - 3 Ansichten × 5 Posen (Ruhe, zwei Schritte, Bücken, Freude), erzeugt mit `tools/generate-panda-sprites.mjs` aus gemeinsamen Formen in einer gemeinsamen Box. Nur die Süd-Ansicht hat Augen.
-  - Animationen als reine, getestete Funktion:
-    - Laufen: Schrittwechsel, Hüpfer, Wiegen.
-    - Schieben: gegen den Bonsai gelehnt, für West gespiegelt.
-    - Aufheben/Ablegen: Bücken; die Blüte behält ihre Größe.
-    - Drehen: kleiner Hüpfer.
-  - Nach einem normalen Halt springt der Panda zweimal vor Freude. Bei reduzierter Bewegung entfällt das.
-- **Prüfung von Pixelbildern:** Render-Labor- und Animationsbilder nutzen ein festes Budget von 60 Pixeln statt 1 % der Bildfläche, weil der alte Wert die neue Panda-Grafik nicht bemerkt hatte.
+## Evidence
+- Unit: `src/state/levels.test.ts` (single-world test, lock, completion via single tests, manual stop).
+- E2E: `e2e/levels.spec.ts` (world immediately visible, tabs with arrow keys, animated test with pause/speed/stop, lock, result banner, hints).
 
-## Alternativen
-- **Testwelten als Liste (M5-Stand):** verdeckte die Welt.
-- **„Alle Welten testen“ immer frei:** widerspricht der Rückmeldung, schrittweise vorzugehen.
-- **Kanten über React-Flow-Bézierkurven an festen Anschlüssen:** Überschneidungen bei gegenläufigen Kanten und lange Linien quer durch das Diagramm.
-- **Panda-Frames aus den Referenzbildern ausschneiden:** Raster mit Größen- und Richtungswidersprüchen (`ASSET_PROVENANCE.md`); Vektorformen bleiben bei jedem Zoom scharf.
-
-## Konsequenzen
-- 15 Panda-Sprites statt 3; alle teilen Box und Metriken, Größen springen nicht.
-- Ein gespeichertes Graph-Layout bleibt erhalten; nur Knoten ohne gespeicherte Position nutzen das neue Raster.
-
-## Test-/Compliance-Nachweis
-- Unit: `src/state/levels.test.ts` (Einzelwelt-Test, Sperre, Abschluss über Einzeltests, manueller Stopp), `src/ui/program/edge-geometry.test.tsx` (keine Überlappung bei jedem Winkel, Kanten am Knotenrand), `src/render/layout.test.ts` (Posen, Bewegungen, Freude), `tests/spec/sprites.test.ts` (gemeinsame Box, Augen nur im Süden), `tests/golden/level-descriptions.test.ts`.
-- E2E: `e2e/levels.spec.ts` (Welt sofort sichtbar, Reiter mit Pfeiltasten, animierter Test mit Pause/Tempo/Stopp, Sperre, Ergebnisbanner, Tipps).
-- Visuelle Regression: neue Baselines für Graph, Panda und Animationen.
-
-## Ablösung
-Änderungen an dieser Entscheidung erfordern eine neue dokumentierte ADR und Anpassung der normativen Spezifikationen und Akzeptanztests.
+## History
+- Recorded 2026-11-25 as "Learn flow, state diagram and panda after the M5 feedback", which bundled the whole feedback round.
+- Split on 2026-11-26: task texts → ADR-069; edge routing → ADR-070; default grid 400 × 260 → ADR-039; panda sprites and animations → ADR-068; pixel budget → ADR-052; test-world tabs, result banner, hints button, compact header and narrow layout → `ui-and-interactions.md`.
+- The same feedback round also recorded two owner decisions that are documented elsewhere: Android moves to the later milestone M8 (`docs/development/roadmap.md`), and the reference images were generated by the owner and may be used (`docs/legal/asset-licenses.md`).

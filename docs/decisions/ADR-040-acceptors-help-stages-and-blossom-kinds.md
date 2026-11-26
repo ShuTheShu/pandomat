@@ -1,128 +1,35 @@
-# ADR-040: Akzeptoren, Hilfestufen und Blütensorten
+# ADR-040: The acceptor is a restricted automaton of the same engine
 
-**Status:** Accepted (26.11.2026; Konzept `docs/concepts/akzeptoren-und-sprachen.md`, vom Projektinhaber angenommen, Umsetzungsdetails vom Coding-Agenten; ergänzt ADR-003, ADR-004, ADR-015 und ADR-035, setzt PD-012 um)  
-**Gültig für:** Panda Garden v1
+**Status:** Accepted (2026-11-26; concept `docs/concepts/akzeptoren-und-sprachen.md` accepted by the project owner, implementation details by the coding agent; extends ADR-003, ADR-004 and ADR-015, implements PD-012)  
+**Applies to:** Panda Garden v1
 
-## Kontext
+## Context
+The project owner accepted the concept for acceptors, words and languages with its recommendations and added: longer words; a sensor „Blüte?“ (Blossom?) with more than two answers; at first an explicit end-of-word rule in every state, later implicit; later a silent no; at first the implicit action "forward" visible; a concept for switching easily. Then came the order: „Bitte setze das entsprechend um.“ (Please implement it accordingly.)
 
-Der Projektinhaber hat das Konzept für Akzeptoren, Wörter und Sprachen samt Empfehlungen angenommen und ergänzt:
+## Decision
+- `Automaton.kind: "acceptor"`; states have `accepting` (true, false, or missing = still open).
+- Phase 1 of validation enforces the restrictions:
+  - every state selects exactly `blossomKind` (`ACCEPTOR_SENSOR_NOT_ALLOWED`);
+  - every rule has exactly the action `move` (`ACCEPTOR_ACTION_NOT_ALLOWED`);
+  - no rule leads to `STOP` (`ACCEPTOR_STOP_NOT_ALLOWED`);
+  - `accepting` exists only on acceptors (`ACCEPTING_ON_MEALY`).
+- `step.ts` stays unchanged. New are only the **end check before and after every step** (`simulation/acceptor-run.ts`) and the run result `verdict` and `haltReason` (`endOfWord`, `noRule`). The end check is not a step; a word of length `n` needs at most `n` steps.
+- **Beds** are created by `wordWorld(word)`: the word in row 1, then an end-of-word cell and a rock; width `max(3, n + 2)`, height 3. Only the word is stored. Beds are therefore exempt from the world size 20; their limit is `wordLengthMax` = 40.
+- Validation and run receive the **context** `{ alphabet, stage }` from the level or the sandbox project.
+- The `accepting` flag stays in the canonical form of acceptors even as `false`, because it means "decided: no".
 
-- längere Wörter
-- ein Sensor „Blüte?“ mit mehr als zwei Antworten
-- am Anfang eine ausdrückliche Wortende-Regel in jedem Zustand, später implizit
-- später ein stilles Nein
-- am Anfang die implizite Aktion „vorwärts“ sichtbar
-- ein Konzept zum einfachen Umstellen
+## Alternatives
+No alternatives were recorded for the engine part.
 
-Danach kam der Auftrag: „Bitte setze das entsprechend um.“
+## Consequences
+- New modules `core/acceptor.ts` and `simulation/acceptor-run.ts`.
+- New diagnostic codes as in `diagnostics-and-run-status.md`.
+- `tools/validate_bundle.py` checks acceptors independently, with its own implementation.
 
-## Entscheidung
+## Evidence
+- `fixtures/golden/acceptor-cases.json`: 14 cases, checked by TypeScript and Python.
+- `src/simulation/acceptor.test.ts`: beds, stages, runs, debugger, editing, property test trap state = silent no.
 
-### Akzeptor als eingeschränkter Automat derselben Engine
-
-- `Automaton.kind: "acceptor"`, Zustände mit `accepting` (true, false oder fehlend = noch offen).
-- Phase 1 der Validierung erzwingt die Einschränkungen:
-  - jeder Zustand wählt genau `blossomKind` (`ACCEPTOR_SENSOR_NOT_ALLOWED`)
-  - jede Regel hat genau die Aktion `move` (`ACCEPTOR_ACTION_NOT_ALLOWED`)
-  - keine Regel führt nach `STOP` (`ACCEPTOR_STOP_NOT_ALLOWED`)
-  - `accepting` gibt es nur bei Akzeptoren (`ACCEPTING_ON_MEALY`)
-- `step.ts` bleibt unverändert. Neu sind nur die **Endprüfung vor und nach jedem Schritt** (`simulation/acceptor-run.ts`) und das Laufergebnis `verdict` und `haltReason` (`endOfWord`, `noRule`).
-  - Die Endprüfung ist kein Schritt.
-  - Ein Wort der Länge `n` braucht höchstens `n` Schritte.
-- **Beete** erzeugt `wordWorld(word)`:
-  - das Wort in Zeile 1, danach ein Wortende-Feld und ein Felsen
-  - Breite `max(3, n + 2)`, Höhe 3
-  - Gespeichert wird nur das Wort. Beete sind deshalb von der Weltgröße 20 ausgenommen, ihre Grenze ist `wordLengthMax` = 40.
-- Validierung und Lauf erhalten den **Kontext** `{ alphabet, stage }` aus dem Level oder dem Sandbox-Projekt.
-
-### Hilfestufen
-
-`acceptorRules(stage)` in `core/acceptor.ts` ist die **einzige Definition** der vier Stufen:
-
-| Stufe | `showReadMove` | `endOfWord` | `missingRule` | `completeToFinish` |
-|---|---|---|---|---|
-| `explicit` | ja | `decide` | `error` | ja |
-| `readsForward` | nein | `decide` | `error` | ja |
-| `acceptingStates` | nein | `defaultReject` | `error` | ja |
-| `classic` | nein | `defaultReject` | `reject` | nein |
-
-- Engine, Checker, Diagnosen und UI fragen nur diese Funktion, nie die Stufe selbst.
-- Eingebaute Level verschiebt man, indem man `acceptor.stage` in `builtin-levels.json` ändert.
-- Diagnosen:
-  - `END_OF_WORD_UNDECIDED` und `ACCEPTOR_INCOMPLETE` sind **Warnungen**. Ein halb fertiger Automat lässt sich so schon an einzelnen Wörtern ausprobieren.
-  - Zur Laufzeit beenden ein offenes Wortende (`UNDECIDED_AT_END_OF_WORD`) oder eine fehlende Regel (`NO_MATCHING_TRANSITION`) den Lauf mit Fehler. In Stufe 4 endet eine fehlende Regel dagegen mit `reject`, Grund `noRule`.
-  - In Stufe 1 bis 3 verhindern offene Fälle den Abschluss (`openCasesOf`).
-- „Mehr Hilfe anzeigen“ ist eine Geräteeinstellung. Sie ändert nur die Darstellung (`acceptorView`), nie ein Ergebnis.
-- „Fangzustand ergänzen“ (`addTrapState`) führt alle fehlenden Fälle in einen Zustand „Falle“. Ein Eigenschaftstest zeigt: Die Sprache bleibt dieselbe wie mit stillem Nein.
-- Das Merkmal `accepting` bleibt bei Akzeptoren auch als `false` in der kanonischen Form, denn es bedeutet „entschieden: Nein“.
-
-### Blütensorten und Sensor „Blüte?“
-
-- Welt: `blossoms[].kind` mit dem Wert `white`. Fehlt das Feld, ist es die Standardsorte `pink` (Kirschblüte). Die kanonische Form lässt `pink` weg, deshalb bleiben Welt- und Level-Hashes gleich.
-- Sensor `blossomKind` mit `SENSOR_DOMAINS` (`none`, `pink`, `white`). Abdeckung, Überschneidung und Bedingungsauswahl rechnen mit dem Produkt der Wertebereiche.
-- `blossomKind` steht in der kanonischen Sensorreihenfolge am Ende. Vorhandene Automaten behalten so ihre Hashes.
-- `placeBlossom` pflanzt rosa. `pickBlossom` und `noBlossomsRemaining` gelten für jede Sorte. `blossomAt` und `noBlossomsRemaining` haben ein optionales Feld `kind`.
-- Eigene Grafik `blossom-white.svg`: eine Margerite in gleicher Größe wie die Kirschblüte, in Form und Farbe verschieden.
-- Der Welteditor hat das Werkzeug „Weiße Blüte“.
-
-### Level, Lernpfad, Editor und Sandbox
-
-- Ein Akzeptor-Level ist `mode: "acceptor"` mit `acceptor: { alphabet, stage, words[] }` und leerem `testCases`. Das erste Wort ist das Hauptwort.
-  - `testCasesOf(level)` macht aus den Wörtern Testwelten.
-  - Auswahl, Debugger und Ergebnisse funktionieren dadurch wie bei Welten.
-  - Die Lernseite zeigt eine Wortliste, die Wortleiste mit Lesekopf und „Eigenes Wort testen“.
-- Kapitel 8 „Wörter und Sprachen“ (L33 bis L41) und Kapitel 9 „Bunte Beete“ (L42 bis L46), jeweils mit Referenzautomaten.
-  - Die Hilfestufe steigt innerhalb eines Kapitels nie ab.
-  - Wechselt sie, zeigt die Aufgabe „Neu in diesem Level“.
-- Leveleditor: Modus „Sprache erkennen (Akzeptor)“ mit Wort-Editor, Alphabet, Hilfestufe und „Wörter bis Länge n ergänzen“. Das Urteil neuer Wörter setzt die Autorin.
-- Sandbox: „Neuer Akzeptor mit Wort“. Das Projekt speichert `acceptor: { alphabet, stage, word }` statt einer Welt. Die Hilfestufe lässt sich jederzeit umstellen, der Automat bleibt dabei erhalten.
-
-### Format
-
-Alle neuen Felder sind **optional in Schemaversion 1**. Das Konzept hatte Schemaversion 2 empfohlen, weil es von einer Umsetzung nach 1.0 ausging. Version 1.0 ist aber noch nicht veröffentlicht, es gibt nur den lokalen Release-Kandidaten. Deshalb gilt der Präzedenzfall von ADR-035:
-
-- Ältere Dateien bleiben gültig, eine Migration entfällt.
-- Nur `1.0.0-rc.1` würde neue Akzeptor-Dateien mit `SCHEMA_VIOLATION` ablehnen.
-
-## Alternativen
-
-- **Schemaversion 2 mit Identitätsmigration:** zurückgestellt, siehe oben. Vor der ersten Veröffentlichung bringt sie nur Aufwand.
-- **Eigenes Feld `words` statt leerem `testCases`:** Das Feld `testCases` bleibt Pflicht und ist bei Akzeptor-Leveln leer. So bleibt der Typ `Level` für alle vorhandenen Stellen gleich. Das Schema verlangt mit `if`/`then`: Akzeptor-Level haben keine Testwelten, andere Level haben keine Wörter.
-- **Stufe als Zahl im Code abfragen:** verworfen. Verstreute Abfragen machten die Stufen schwer verschiebbar.
-
-## Konsequenzen
-
-- Neue Module:
-  - `core/acceptor.ts`
-  - `simulation/acceptor-run.ts`
-  - `state/acceptor-help.ts`
-  - `state/bed.ts`
-  - `ui/program/AcceptorTable.tsx`
-  - `ui/simulation/WordBar.tsx`
-  - `ui/learn/WordList.tsx`, `ui/learn/StageIntro.tsx`
-  - `ui/create/WordsEditor.tsx`
-  - `ui/sandbox/BedPanel.tsx`
-- Neue Diagnosecodes nach `diagnostics-and-run-status.md`.
-- Die Tabelle eines Akzeptors zeigt eine Karte je Zustand statt einer breiten Matrix, damit man nicht seitlich scrollen muss (Rückmeldung des Projektinhabers zu „Das erste Zeichen“).
-- `tools/validate_bundle.py` prüft Akzeptoren unabhängig, mit eigener Implementierung.
-
-## Test-/Compliance-Nachweis
-
-- `fixtures/golden/acceptor-cases.json`: 14 Fälle, geprüft von TypeScript und Python.
-- `src/simulation/acceptor.test.ts`:
-  - Beete
-  - Stufen
-  - Läufe
-  - Debugger
-  - Bearbeiten
-  - Eigenschaftstest Fangzustand = stilles Nein
-- `tests/golden/acceptor-levels.test.ts`:
-  - „immer Ja“ und „immer Nein“ bestehen kein Level
-  - die Referenzen trennen die beschriebene Sprache auf allen Wörtern bis Länge 6 (bei drei Zeichen bis Länge 4)
-  - die Stufe steigt innerhalb eines Kapitels nur an
-- `src/state/sandbox-acceptor.test.ts`, `src/core/level-commands.test.ts`.
-- E2E `e2e/acceptors.spec.ts`: Lösen in der Tabelle, offenes Wortende, langes eigenes Wort, Sandbox, axe.
-
-## Ablösung
-
-Änderungen an dieser Entscheidung erfordern eine neue dokumentierte ADR und Anpassung der normativen Spezifikationen und Akzeptanztests.
+## History
+- Recorded 2026-11-26 as "Acceptors, help stages and blossom kinds".
+- Split on 2026-11-26: help stages → ADR-081; blossom kinds and sensor „Blüte?“ → ADR-082; acceptor levels, learning path, editor and sandbox → ADR-083; format in schema version 1 → ADR-073; acceptor table as one card per state → `ui-and-interactions.md`.

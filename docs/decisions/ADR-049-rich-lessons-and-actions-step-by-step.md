@@ -1,103 +1,47 @@
-# ADR-049: Ausführliche Einführungen mit Bildern und Mini-Welten, Aktionen nach und nach
+# ADR-049: Every introduction has its own motivating text and figures from the real game graphics
 
-**Status:** Accepted (26.11.2026; Wünsche des Projektinhabers, Umsetzungsdetails vom Coding-Agenten; setzt PD-019 um, ergänzt ADR-045, ADR-046 und ADR-048)
-**Gültig für:** Panda Garden v1
+**Status:** Accepted (2026-11-26; wishes of the project owner, implementation details by the coding agent – implements PD-019)  
+**Applies to:** Panda Garden v1
 
-## Kontext
+## Context
+Feedback of the project owner on the introductions:
+- The first introduction should be more detailed: the actions needed at the start, and later every further action; and the world itself – we steer a panda, it walks in a garden, there are blossoms.
+- The other introductions should not assume too much.
+- The first introductions should have small examples too.
+- Introductions should not only explain terms but always motivate.
 
-Rückmeldungen des Projektinhabers zu den Einführungen:
+## Decision
+### Own text for every introduction
+- All 29 introductions have a title, a motivating lead and at least one section in `lessons.json`; the terms are in the sections.
+- New is an introduction to L11 („Blüten pflanzen“ – Plant blossoms): it brings no new term, but the new button „Blüte ablegen“ (Place blossom).
+- The fallback title „Neu: ‹Begriffe›“ (New: ‹terms›) still exists but is no longer needed by any built-in introduction.
+- „Anleitung“ (guide) in the glossary now refers to „Hilfe“ (Help) instead of „Was muss ich jetzt tun?“ (What do I do now?).
 
-- Die erste Einführung soll ausführlicher sein.
-  - Erklärt werden die Aktionen, die man am Anfang braucht, und später jede weitere Aktion.
-  - Dazu die Welt selbst: Wir steuern einen Panda, er läuft in einem Garten, dort gibt es Blüten.
-- Die übrigen Einführungen sollen nicht zu viel voraussetzen.
-- Auch die ersten Einführungen sollen kleine Beispiele haben.
-- In der ersten Mission braucht man kein Drehen: „Was noch nicht da ist, verwirrt nicht.“
-- Einführungen sollen nicht nur Begriffe erklären, sondern immer auch motivieren.
+### Figures
+- A section can have a figure (`figure`):
+  - **`objects`:** panda, blossom, rock and bonsai with the real game graphics and one sentence each;
+  - **`controls`:** the buttons of direct control as they look below the world, with explanation, including „Fertig“ (Done), „Schritt zurück“ (Step back) and „Neu beginnen“ (Start over);
+  - **`facing`:** the panda in the four viewing directions.
+- Figures explain only buttons the level offers (ADR-045).
 
-## Entscheidung
+### Content in brief
+- **L10 „Willkommen im Garten“ (Welcome to the garden):** garden and things, the first two actions with a mini-world (ADR-090), „Fertig“/„Schritt zurück“/„Neu beginnen“, where the task is and that „Hilfe“ helps.
+- **L11 to L14:** placing, turning and viewing direction, pushing a bonsai, the edge. Each with a figure and a mini-world.
+- **Later:** sensors to the side and for the bonsai; markers („wie bei Hänsel und Gretel“ – like Hansel and Gretel); counting with states; right-hand rule; beds as words; acceptor and end-of-word rule with operating the table; language, yes-states, empty word, trap, silent no, counterexample, blossom colors, alphabet; the last help stage.
 
-### 1. Aktionen nach und nach
+## Alternatives
+- **Figures as image files or screenshots:** rejected. They go stale with every change; the real graphics and buttons stay right by themselves.
 
-- `learn-path.json` führt Aktionen ein (`actions`):
-  - L10: „Vorwärts“, „Blüte aufheben“
-  - L11: „Blüte ablegen“
-  - L12: „Links drehen“, „Rechts drehen“
-- `actionsAvailableAt(levelId)` sammelt sie. Sind alle fünf eingeführt, gibt es alle.
-- Die Direktsteuerung zeigt nur die angebotenen Knöpfe. Programm-Level (ab L04) bieten ohnehin alle.
-- Level außerhalb des Pfads bieten alle Aktionen.
-- Ein Golden-Test prüft, dass jede Referenzlösung nur angebotene Aktionen braucht.
+## Consequences
+- New: `ui/learn/LessonFigures.tsx`, the type `LessonFigure`, texts `lesson.figure.*`.
+- The path map has 29 book stations (ADR-048).
 
-### 2. Jede Einführung mit eigenem Text
+## Evidence
+- `tests/golden/lessons.test.ts`: own text for every introduction; figures only with offered buttons.
+- `tests/golden/learn-path.test.ts`: readability of all new texts.
+- `src/state/lessons.test.ts`: own titles, including L11.
+- E2E `e2e/lessons.spec.ts`: first introduction with garden, buttons and mini-world; 29 book stations.
 
-- Alle 29 Einführungen haben Titel, eine motivierende Einleitung und mindestens einen Abschnitt in `lessons.json`. Die Begriffe stehen in den Abschnitten.
-- Neu ist eine Einführung zu L11 („Blüten pflanzen“): Sie bringt keinen neuen Begriff, aber den neuen Knopf „Blüte ablegen“.
-- Den Titel „Neu: ‹Begriffe›“ als Ersatz gibt es weiter, braucht aber keine eingebaute Einführung mehr.
-- Ein Golden-Test verlangt eigenen Text für jede Einführung.
-- „Anleitung“ im Lexikon verweist jetzt auf „Hilfe“ statt auf „Was muss ich jetzt tun?“.
-
-### 3. Bilder
-
-- Ein Abschnitt kann ein Bild haben (`figure`):
-  - **`objects`:** Panda, Blüte, Felsen, Bonsai mit den echten Spielgrafiken und je einem Satz.
-  - **`controls`:** die Knöpfe der Direktsteuerung, wie sie unter der Welt aussehen, mit Erklärung. Dazu gehören „Fertig“, „Schritt zurück“ und „Neu beginnen“.
-  - **`facing`:** der Panda in den vier Blickrichtungen.
-- Bilder erklären nur Knöpfe, die das Level anbietet. Das prüft ein Golden-Test.
-
-### 4. Mini-Welten zum Ausprobieren
-
-- Ein Abschnitt kann eine kleine Welt haben (`play`). Darin steuert man den Panda mit genau den Knöpfen des Levels. Es wird nichts gespeichert und es gibt kein Aktionslimit.
-- Die Aufgabe „Probier es aus“ prüft Ziele in dieser Welt (`{ type: 'world', all: [...] }`, `worldTaskDone`). Die Ziele sind dieselben Erfolgskriterien wie in Leveln.
-- **Golden-Test:**
-  - Jede Mini-Welt ist gültig und nutzt nur angebotene Knöpfe.
-  - Ihre Aufgabe ist am Anfang offen.
-  - Sie ist mit höchstens acht Aktionen lösbar (Breitensuche).
-- Mini-Welten gibt es in L10 bis L14. Sie sind bewusst kleiner als das Level und nicht seine Lösung.
-- Die Weltfläche ist in Einführungen niedriger (20 rem) und ohne Objektliste.
-
-### 5. Inhalt in Kürze
-
-- **L10 „Willkommen im Garten“:** Garten und Dinge, die zwei ersten Aktionen mit Mini-Welt, „Fertig“/„Schritt zurück“/„Neu beginnen“, wo die Aufgabe steht und dass „Hilfe“ hilft.
-- **L11 bis L14:** Ablegen, Drehen und Blickrichtung, Bonsai schieben, Rand. Jede mit Bild und Mini-Welt.
-- **Später:**
-  - Sensoren zur Seite und zum Bonsai
-  - Merkzeichen („wie bei Hänsel und Gretel“)
-  - Zählen mit Zuständen
-  - Rechte-Hand-Regel
-  - Beete als Wörter
-  - Akzeptor und Wortende-Regel mit Bedienung der Tabelle
-  - Sprache, Ja-Zustände, leeres Wort, Falle, stilles Nein, Gegenbeispiel, Blütenfarben, Alphabet
-  - die letzte Hilfestufe
-
-## Alternativen
-
-- **Abbildungen als Bilddateien oder Bildschirmfotos:** verworfen. Sie veralten mit jeder Änderung. Die echten Grafiken und Knöpfe bleiben von selbst richtig.
-- **Mini-Welt als Programmbeispiel:** verworfen. In den ersten Leveln gibt es noch kein Programm.
-- **Alle Aktionen von Anfang an, nur erklärt:** vom Projektinhaber verworfen.
-
-## Konsequenzen
-
-- **Neu:**
-  - `ui/learn/LessonFigures.tsx`
-  - `actionsAvailableAt`, `createLessonPlay`, `worldTaskDone`
-  - die Typen `LessonFigure`, `LessonPlay`
-  - die Texte `lesson.figure.*`, `lesson.playLabel`, `lesson.playRegion`
-- `DirectPlay` bekommt `actions` und gibt `ACTION_ICONS` frei.
-- Die Pfadkarte hat 29 Buch-Stationen.
-
-## Test-/Compliance-Nachweis
-
-- `tests/golden/learn-path.test.ts`: Aktionen nach und nach, Referenzlösungen nur mit angebotenen Aktionen, Lesbarkeit aller neuen Texte.
-- `tests/golden/lessons.test.ts`:
-  - eigener Text je Einführung
-  - Mini-Welten gültig und lösbar
-  - Bilder nur mit angebotenen Knöpfen
-- `src/state/lessons.test.ts`: eigene Titel, auch L11.
-- **E2E:**
-  - L10 zeigt nur zwei Aktionsknöpfe (`levels.spec.ts`)
-  - erste Einführung mit Garten, Knöpfen und Mini-Welt, die nichts ins Level überträgt (`lessons.spec.ts`)
-  - 29 Buch-Stationen
-
-## Ablösung
-
-Änderungen an dieser Entscheidung erfordern eine neue dokumentierte ADR und Anpassung der normativen Spezifikationen und Akzeptanztests.
+## History
+- Recorded 2026-11-26 as "Rich introductions with figures and mini-worlds, actions step by step".
+- Split on 2026-11-26: actions step by step → ADR-045; mini-worlds → ADR-090.

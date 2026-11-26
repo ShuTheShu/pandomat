@@ -1,48 +1,31 @@
-# ADR-029: Weltdarstellung und Bedienung des Welteditors
+# ADR-029: World rendering with SVG sprites and a pure layout function
 
-**Status:** Accepted (25.11.2026; vom Projektinhaber delegiert und freigegeben – Detailentscheidungen innerhalb von PD-001, PD-010, ADR-005, ADR-008, ADR-022, nicht Implementierungsnachweis)  
-**Gültig für:** Panda Garden v1
+**Status:** Accepted (2026-11-25; delegated to the coding agent and approved by the project owner – detailed decision within PD-001, PD-010, ADR-005, ADR-008 and ADR-022, not proof of implementation)  
+**Applies to:** Panda Garden v1
 
-## Kontext
-`visual-guidelines.md`, `requirements.md` §C und ADR-008 legen Regeln fest (Größen, Blüten-Overlay, Torus-Hinweis, Welteditor-Funktionen), lassen aber Details offen: Sprite-Format, konkrete Größen und Overlay-Anker, die Form der Torus-Erklärung, Verhalten beim Verkleinern, Bedeutung von „Reset“, Tastaturbedienung und die Erzeugung von Bild-Baselines.
+## Context
+`visual-guidelines.md`, `requirements.md` §C and ADR-008 set rules (sizes, blossom overlay, torus hint) but left open the sprite format, concrete sizes and overlay anchors, and how drawing is organized.
 
-## Entscheidung
-- **Sprites:** handgeschriebene SVGs in `src/assets/sprites/` mit enger `viewBox`; PixiJS rastert sie mit 3-facher Auflösung. Westen = gespiegelte Ostansicht; alle Panda-Richtungen teilen eine `viewBox`.
-- **Größen (Anteil der Zellkante T):** Panda 0,74 · Blüte 0,38 · Felsen 0,66 · Bonsai 0,80 – alle innerhalb des Styleguides, geprüft in `src/render/layout.test.ts`.
-- **Layout:** reine Funktion `layoutWorld` (ohne PixiJS). Ebenenfolge: Felsen, Bonsais, freie Blüten, Panda, Overlay. Verdeckte Blüten liegen im Overlay vor ihrem Objekt, in **unveränderter Größe**: unter dem Panda unten rechts (0,74 T | 0,74 T), unter dem Bonsai am Topfrand unten links (0,25 T | 0,76 T).
-- **Torus-Erklärung:** ein Randstreifen von einer Zelle Breite zeigt die gegenüberliegenden Felder blass (35 % Deckkraft), dazu eine gestrichelte grüne Linie statt einer Mauer und ein Hinweistext im Editor. Klicks in den Randstreifen bewirken nichts.
-- **Rendering:** nur bei Änderungen (kein Dauer-Ticker); Kamera mit Zoom 0,05–4, Mausrad und Zwei-Finger-Geste zoomen, Werkzeug „Verschieben“, mittlere Maustaste und zwei Finger verschieben; „Gesamtansicht“ zeigt Welt und Randstreifen.
-- **Welteditor:**
-  - Neue Welten sind 8 × 8 groß; der Panda steht in der Mitte und blickt nach Süden.
-  - Eine Ziehgeste ist **ein** Undo-Schritt (Mehrfachplatzierung).
-  - Abgelehnte Bearbeitungen zeigen die Diagnose und ändern nichts.
-  - Beim Verkleinern werden Objekte außerhalb der neuen Größe entfernt. Ein Panda außerhalb wird auf die nächste Zelle innerhalb gesetzt; ein Felsen oder Bonsai dort wird entfernt. Der Dialog zeigt diese Folgen vorher an.
-- **„Reset“ (requirements §C)** wird in v1 durch „Neue Welt …“ plus Rückgängig erfüllt. Ein Zurücksetzen auf einen *gespeicherten* Stand folgt mit der Persistenz (M6).
-- **Tastatur und Textalternative (PD-010):**
-  - Die Spielwelt ist fokussierbar. Pfeiltasten bewegen die Markierung (mit Torus-Umlauf), Eingabe oder Leertaste wenden das Werkzeug an, `+`, `-` und `0` zoomen, Strg+Z und Strg+Y machen rückgängig bzw. wiederholen.
-  - Eine Live-Region beschreibt das markierte Feld; eine vollständige Objektliste steht neben der Welt.
-  - Auf Telefonen sind die Werkzeuge Symbol-Schaltflächen, deren Namen für Screenreader und als Tooltip erhalten bleiben.
-- **Visuelle Regression:**
-  - Eine reine Testseite `render-lab.html` wird nur mit `PANDA_RENDER_LAB=1` gebaut und ist nie Teil des ausgelieferten Builds.
-  - Pixel-Baselines: Fixture-Welten nur in Chromium Desktop, Editor-Screenshots in Chromium Desktop, Tablet und Telefon.
-  - Baselines sind plattformspezifisch (Dateinamen mit `win32`); eine CI unter Linux braucht eigene Baselines (M7).
-  - Zusätzlich prüft der Test die tatsächlich gezeichneten Sprite-Größen (Blüte gleich groß in allen Kontexten, Panda in allen Richtungen gleich groß).
-- **Nicht in M3:** Animationen für Bewegen, Aufheben und Ablegen gehören zur Simulationsanzeige (M4, visuelle Regression Fall 3). Dekorationen werden validiert, aber noch nicht gezeichnet, weil es noch keinen Katalog der Dekorationsarten gibt; Gestaltung und Bearbeitung folgen spätestens mit der Grafik-Politur (M6).
+## Decision
+- **Sprites:** hand-written SVGs in `src/assets/sprites/` with a tight `viewBox`; PixiJS rasterizes them at 3× resolution. West is the mirrored east view; all panda directions share one `viewBox`.
+- **Layout:** a pure function `layoutWorld` (no PixiJS) computes every sprite position and size. Layer order: rocks, bonsais, free blossoms, panda, overlay. Covered blossoms sit in the overlay in front of their object at **unchanged size**. Sizes and anchors are listed in [`ui-and-interactions.md`](../specification/ui-and-interactions.md) ("World view").
+- **Rendering** happens only on changes (no permanent ticker).
 
-## Alternativen
-- PNG-Sprites oder ein Sprite-Atlas: weniger scharf beim Zoomen, schwerer zu prüfen.
-- Pixi-Graphics im Code: kein eigenständiges, prüfbares Asset.
-- Pfeil-Markierungen am Rand statt Randstreifen: erklären weniger anschaulich, *was* hinter dem Rand liegt.
-- Verkleinern ablehnen, solange Objekte außerhalb liegen: zwingt zu mühsamem Aufräumen ohne Mehrwert.
+## Alternatives
+- PNG sprites or a sprite atlas: less sharp when zooming, harder to check.
+- Pixi Graphics in code: no standalone, checkable asset.
 
-## Konsequenzen
-- PixiJS (WebGL) wird erst mit dem Welteditor geladen (Code-Splitting).
-- Neue Sprites erfordern einen Eintrag in `src/render/sprites.ts`, `python tools/update_asset_manifest.py` und neue Baselines (`pnpm exec playwright test e2e/visual.spec.ts --update-snapshots` nach Sichtprüfung).
+## Consequences
+- PixiJS (WebGL) is loaded only with the world editor (code splitting).
+- New sprites need an entry in `src/render/sprites.ts`, `python tools/update_asset_manifest.py` and new baselines (`pnpm exec playwright test e2e/visual.spec.ts --update-snapshots` after visual review, ADR-052).
+- Not in M3: animations for moving, picking up and placing belong to the simulation view (M4, visual regression case 3). Decorations are validated but not drawn yet because there is no catalog of decoration kinds; design and editing follow with the graphics polish (M6) at the latest.
 
-## Test-/Compliance-Nachweis
-- Unit-Tests: Layout, Sprite-Metadaten, Editierbefehle (Property-Test), Store, Navigation.
-- `e2e/world-editor.spec.ts` in allen sechs Projekten (Chromium, Firefox, WebKit; Desktop, Tablet, Telefon) inklusive axe.
-- `e2e/visual.spec.ts` mit 13 Baselines.
+## Evidence
+- Unit tests of layout and sprite metadata (`src/render/layout.test.ts`), editing commands (property test), store and navigation.
+- `e2e/world-editor.spec.ts` in all six projects (Chromium, Firefox, WebKit; desktop, tablet, phone) including axe.
+- `e2e/visual.spec.ts` with 13 baselines (M3), including a check of the drawn sprite sizes.
 
-## Ablösung
-Änderungen an dieser Entscheidung erfordern eine neue dokumentierte ADR und Anpassung der normativen Spezifikationen und Akzeptanztests.
+## History
+- Recorded 2026-11-25 as "World rendering and world-editor interaction", which bundled several decisions.
+- Split on 2026-11-26: torus edge strip → ADR-050; shrinking a world → ADR-051; visual regression → ADR-052; keyboard operation, new-world defaults, camera, „Reset“ and other world-editor details → `ui-and-interactions.md`. The camera rule "mouse wheel zooms" was changed by ADR-038.
+- Panda sprites have been generated from shared shapes since ADR-068.
