@@ -83,7 +83,7 @@ Derived behaviour that depends only on this data:
 | [`tests/golden/level-guides.test.ts`](../../tests/golden/level-guides.test.ts) | Following each guide with the real editor commands leads to a program that completes the level; each step is done exactly by what it asks for. |
 | [`tests/golden/level-descriptions.test.ts`](../../tests/golden/level-descriptions.test.ts) | Statements in task texts ("a rock straight ahead") are true for every test world. |
 | [`tests/golden/task-retell.test.ts`](../../tests/golden/task-retell.test.ts) | Every built-in level, and no other id, has a retold task that is shorter than and different from the task. |
-| [`tools/validate_bundle.py`](../../tools/validate_bundle.py) | Validates built-in levels and references against the JSON schemas and re-runs every reference with an independent implementation; requires that the references together use every sensor and action and cross a torus edge (PD-008). |
+| [`tools/validate_bundle.py`](../../tools/validate_bundle.py) | Validates built-in levels and references against the JSON schemas and re-runs every reference with an independent implementation; requires that the references together use every sensor and action and cross a torus edge (PD-008). Per task type (PD-034): build references respect locks and `maxStates`; start programs of fix and complete levels do not pass every required world; the example program of a continue level passes its `fromLevel`; every question of a predict level has a defined answer; the stored answer of a distinguish level equals the shortest distinguishing word or `same`. |
 
 ## Adding a level, end to end
 

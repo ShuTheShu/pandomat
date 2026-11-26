@@ -34,7 +34,7 @@
 
 ## Checks
 
-- `python tools/validate_bundle.py` (part of `pnpm check`): ADR numbering and index, diagnostic catalog against `src/core/diagnostics.ts`, relative links in all Markdown files, fixtures and reference levels.
+- `python tools/validate_bundle.py` (part of `pnpm check`): ADR numbering and index, diagnostic catalog against `src/core/diagnostics.ts`, relative links in all Markdown files, fixtures (including the task-type golden cases) and reference levels per task type.
 - `tests/spec/deployment.test.ts`: the CSP in `deployment.md` equals the build.
 - `tests/spec/limits-consistency.test.ts`: limits in code and schemas.
 - Review: the pull request template lists the documentation items; reviewers check them like code.

@@ -13,6 +13,7 @@ import json
 import re
 import sys
 import warnings
+from collections import deque
 from copy import deepcopy
 from hashlib import sha256
 from pathlib import Path
@@ -182,8 +183,9 @@ def matches(t, sensors, values):
     return all(t['conditions'].get(k, 'any') in ('any', values[k]) for k in sensors)
 
 
-def validate_automaton(a, alphabet=('none', 'pink'), stage='explicit', max_actions=None):
-    """Two-phase validation per diagnostics-and-run-status.md §3. Returns (errors, warnings) as sorted code sets."""
+def validate_automaton(a, alphabet=('none', 'pink'), stage='explicit', max_actions=None, structure_only=False):
+    """Two-phase validation per diagnostics-and-run-status.md §3. Returns (errors, warnings) as sorted code sets.
+    With structure_only, only phase 1 runs (structure, references, conditions, limits)."""
     errors, warnings_ = set(), set()
     acceptor = a.get('kind') == 'acceptor'
     if acceptor:
@@ -232,7 +234,7 @@ def validate_automaton(a, alphabet=('none', 'pink'), stage='explicit', max_actio
             errors.add('CONDITION_ON_UNSELECTED_SENSOR')
         if selected - set(t['conditions']):
             errors.add('CONDITION_MISSING_SENSOR')
-    if errors:
+    if errors or structure_only:
         return sorted(errors), []
     # Phase 2
     for sid, s in states.items():
@@ -275,15 +277,32 @@ def validate_automaton(a, alphabet=('none', 'pink'), stage='explicit', max_actio
     return sorted(errors), sorted(warnings_)
 
 
-def run(world, program, max_steps):
-    """Runs a validated automaton per PD-005. Returns a result dict."""
+def configuration(state, w):
+    """State plus world without decoration, independent of list order and of the default kind (ADR-098)."""
+    p = w['panda']
+    cells = lambda layer: tuple(sorted(at(c) for c in w[layer]))  # noqa: E731
+    blossoms = tuple(sorted((b['x'], b['y'], b.get('kind', 'pink')) for b in w['blossoms']))
+    return state, (p['x'], p['y'], p['direction']), cells('rocks'), cells('bonsais'), blossoms
+
+
+def run(world, program, max_steps, detect_cycles=False):
+    """Runs a validated automaton per PD-005. Returns a result dict.
+    detect_cycles: a repeated configuration proves an endless run; it ends there with
+    stepLimitExceeded and 'cycle' {from, length} (ADR-098)."""
     states = {s['id']: s for s in program['states']}
     state = program['startStateId']
     curr = deepcopy(world)
     steps = 0
+    seen = {} if detect_cycles else None
     while True:
         if state == STOP:
             return {'status': 'haltedNormally', 'world': curr, 'steps': steps, 'stateId': STOP}
+        if seen is not None:
+            key = configuration(state, curr)
+            if key in seen:
+                return {'status': 'stepLimitExceeded', 'world': curr, 'steps': steps, 'stateId': state,
+                        'cycle': {'from': seen[key], 'length': steps - seen[key]}}
+            seen[key] = steps
         if steps == max_steps:
             return {'status': 'stepLimitExceeded', 'world': curr, 'steps': steps, 'stateId': state}
         sel = states[state]['selectedSensors']
@@ -350,19 +369,52 @@ def check_criterion(result, c):
     raise ValueError('unknown criterion ' + typ)
 
 
+WORD_SYMBOLS = ('none', 'pink', 'white')
+STATES_MAX, TEST_CASES_MAX, WORDS_MAX, WORD_LENGTH_MAX, MAX_STEPS_MAX = 50, 10, 63, 40, 100_000
+
+
+def level_mode(lvl):
+    return lvl.get('mode', 'program')
+
+
+def task_type(lvl):
+    return lvl.get('task', {}).get('type', 'build')
+
+
 def level_errors(lvl):
+    """Error codes of level validation (diagnostics §5), including the task-type fields (PD-034)."""
+    return sorted(set(base_level_errors(lvl) + task_errors(lvl)))
+
+
+def base_level_errors(lvl):
     errors = []
-    if lvl.get('mode') == 'acceptor':
-        spec = lvl['acceptor']
-        keys = [','.join(w['word']) for w in spec['words']]
+    spec = lvl.get('acceptor')
+    if (level_mode(lvl) == 'acceptor') != (spec is not None):
+        return ['ACCEPTOR_SPEC_MISMATCH']
+    if spec is not None:
+        alphabet = [s for s in WORD_SYMBOLS if s in spec['alphabet']]
+        if (lvl['testCases'] or 'none' not in alphabet or len(alphabet) < 2
+                or len(alphabet) != len(spec['alphabet'])):
+            errors.append('ACCEPTOR_SPEC_MISMATCH')
+        words = spec['words']
+        if len(words) > WORDS_MAX:
+            errors.append('LIMIT_EXCEEDED')
+        # A distinguish level has no example words: the learner finds the word (ADR-099).
+        if not words and task_type(lvl) != 'distinguish':
+            errors.append('NO_MAIN_TEST_CASE')
+        if len({w['id'] for w in words}) != len(words):
+            errors.append('DUPLICATE_TEST_CASE_ID')
+        keys = [','.join(w['word']) for w in words]
         if len(set(keys)) != len(keys):
             errors.append('DUPLICATE_WORD')
-        if any(s not in spec['alphabet'] for w in spec['words'] for s in w['word']):
+        if any(len(w['word']) > WORD_LENGTH_MAX for w in words):
+            errors.append('LIMIT_EXCEEDED')
+        if any(s not in alphabet for w in words for s in w['word']):
             errors.append('WORD_SYMBOL_NOT_IN_ALPHABET')
-        if lvl['testCases']:
-            errors.append('ACCEPTOR_SPEC_MISMATCH')
         return errors
     tcs = lvl['testCases']
+    if len(tcs) > TEST_CASES_MAX:
+        errors.append('LIMIT_EXCEEDED')
     mains = [t for t in tcs if t['role'] == 'main']
     if not mains:
         errors.append('NO_MAIN_TEST_CASE')
@@ -379,8 +431,510 @@ def level_errors(lvl):
         w = t['world']
         if any('x' in c and not (0 <= c['x'] < w['width'] and 0 <= c['y'] < w['height']) for c in crit):
             errors.append('CRITERION_OUT_OF_BOUNDS')
+        if not (isinstance(t['maxSteps'], int) and 1 <= t['maxSteps'] <= MAX_STEPS_MAX):
+            errors.append('LIMIT_EXCEEDED')
         errors += world_errors(w)
-    return sorted(set(errors))
+    return errors
+
+
+# ------------------------------------------------------------- task types (PD-034)
+
+QUESTION_STEP_MAX, QUESTIONS_MAX = 30, 10
+ACCEPTOR_QUESTIONS = ('verdict', 'belongs')
+
+
+def context_of(lvl):
+    """(alphabet, stage) an automaton of this level is validated and run with."""
+    spec = lvl.get('acceptor')
+    return (spec['alphabet'], spec['stage']) if spec else (('none', 'pink'), 'explicit')
+
+
+def is_acceptor(a):
+    return a.get('kind') == 'acceptor'
+
+
+def given_program_errors(lvl, program, must_run):
+    """A given program must run (predict, distinguish); a start program only needs a valid structure."""
+    if (level_mode(lvl) == 'acceptor') != is_acceptor(program):
+        return ['START_KIND_MISMATCH']
+    alphabet, stage = context_of(lvl)
+    errors, _ = validate_automaton(program, alphabet, stage, lvl.get('maxActionsPerRule'),
+                                   structure_only=not must_run)
+    return ['TASK_SPEC_MISMATCH'] if errors else []
+
+
+def world_ids(lvl):
+    """Ids a question may name: the test worlds, or the example words of an acceptor level."""
+    spec = lvl.get('acceptor')
+    return [w['id'] for w in spec['words']] if spec else [t['id'] for t in lvl['testCases']]
+
+
+def question_errors(lvl, questions):
+    errors = []
+    acceptor = level_mode(lvl) == 'acceptor'
+    ids = set(world_ids(lvl))
+    if not 1 <= len(questions) <= QUESTIONS_MAX:
+        errors.append('TASK_SPEC_MISMATCH')
+    if len({q['id'] for q in questions}) != len(questions):
+        errors.append('TASK_SPEC_MISMATCH')
+    for q in questions:
+        if (q['kind'] in ACCEPTOR_QUESTIONS) != acceptor:
+            errors.append('TASK_SPEC_MISMATCH')
+        if q['kind'] == 'failingWorld':
+            world_ok = 'testCaseId' not in q
+        else:
+            world_ok = q.get('testCaseId') in ids
+        step = q.get('step')
+        if q['kind'] == 'stateAfter':
+            step_ok = isinstance(step, int) and 1 <= step <= QUESTION_STEP_MAX
+        else:
+            step_ok = step is None
+        if not (world_ok and step_ok):
+            errors.append('QUESTION_TARGET_MISSING')
+    return errors
+
+
+def missing_lock_targets(start, locks):
+    states = {s['id'] for s in start['states']}
+    rules = {t['id'] for t in start['transitions']}
+    return ([i for i in locks.get('lockedStates', []) if i not in states]
+            + [i for i in locks.get('lockedRules', []) if i not in rules])
+
+
+def task_errors(lvl):
+    """Start program, locks and state limit only in build levels; questions only in predict levels;
+    two acceptors only in distinguish levels (ADR-100)."""
+    errors = []
+    build = task_type(lvl) == 'build' and level_mode(lvl) != 'direct'
+    if not build and any(k in lvl for k in ('start', 'maxStates', 'offerSplit')):
+        errors.append('TASK_SPEC_MISMATCH')
+    if 'locks' in lvl and 'start' not in lvl:
+        errors.append('TASK_SPEC_MISMATCH')
+    if 'maxStates' in lvl and not (isinstance(lvl['maxStates'], int) and 1 <= lvl['maxStates'] <= STATES_MAX):
+        errors.append('TASK_SPEC_MISMATCH')
+    start = lvl.get('start')
+    if start is not None:
+        errors += given_program_errors(lvl, start['automaton'], must_run=False)
+        if (start['purpose'] == 'continue') != ('fromLevel' in start) or start.get('fromLevel') == lvl['id']:
+            errors.append('TASK_SPEC_MISMATCH')
+        if 'locks' in lvl and missing_lock_targets(start['automaton'], lvl['locks']):
+            errors.append('LOCK_TARGET_MISSING')
+    task = lvl.get('task')
+    if task is not None and task['type'] == 'predict':
+        if level_mode(lvl) == 'direct':
+            errors.append('TASK_SPEC_MISMATCH')
+        if 'program' in task:
+            errors += given_program_errors(lvl, task['program'], must_run=True)
+        elif any(q['kind'] != 'belongs' for q in task['questions']):
+            errors.append('TASK_SPEC_MISMATCH')
+        errors += question_errors(lvl, task['questions'])
+    if task is not None and task['type'] == 'distinguish':
+        if level_mode(lvl) != 'acceptor' or lvl.get('acceptor', {}).get('words'):
+            errors.append('TASK_SPEC_MISMATCH')
+        for program in task['programs']:
+            errors += given_program_errors(lvl, program, must_run=True)
+        if any(not n.strip() or len(n) > 40 for n in task['names']):
+            errors.append('TASK_SPEC_MISMATCH')
+    return errors
+
+
+def sorted_sensors(state):
+    return [s for s in SENSORS if s in state['selectedSensors']]
+
+
+def same_conditions(a, b, sensors=None):
+    """Same conditions on `sensors`; by default on every sensor either rule mentions."""
+    if sensors is None:
+        sensors = [k for k in SENSORS if k in a['conditions'] or k in b['conditions']]
+    return all(a['conditions'].get(k) == b['conditions'].get(k) for k in sensors)
+
+
+def program_changes(start, current):
+    """Every change from start to current as 'kind target', compared by state and rule id (ADR-096)."""
+    out = []
+    before = {s['id']: s for s in start['states']}
+    now = {s['id']: s for s in current['states']}
+    out += [f'addStates state:{i}' for i in now if i not in before]
+    for i, s in before.items():
+        if i not in now:
+            out.append(f'removeStates state:{i}')
+            continue
+        if sorted_sensors(s) != sorted_sensors(now[i]):
+            out.append(f'sensors state:{i}')
+        if s.get('accepting') != now[i].get('accepting'):
+            out.append(f'accepting state:{i}')
+    # A new start state changes where every run begins: a change of targets.
+    if start['startStateId'] != current['startStateId']:
+        out.append('targets automaton')
+    rules_before = {t['id']: t for t in start['transitions']}
+    rules_now = {t['id']: t for t in current['transitions']}
+    out += [f'addRules transition:{i}' for i in rules_now if i not in rules_before]
+    for i, t in rules_before.items():
+        n = rules_now.get(i)
+        if n is None:
+            out.append(f'removeRules transition:{i}')
+            continue
+        if n['from'] != t['from']:
+            out.append(f'removeRules transition:{i}')
+        # Conditions on a sensor that was added or removed belong to the change of sensors.
+        selected_before = before[t['from']]['selectedSensors'] if t['from'] in before else []
+        selected_now = now[t['from']]['selectedSensors'] if t['from'] in now else []
+        common = [k for k in SENSORS if k in selected_before and k in selected_now]
+        if not same_conditions(t, n, common):
+            out.append(f'conditions transition:{i}')
+        if t['actions'] != n['actions']:
+            out.append(f'actions transition:{i}')
+        if t['to'] != n['to']:
+            out.append(f'targets transition:{i}')
+    return out
+
+
+def same_rule(a, b):
+    return (b is not None and a['from'] == b['from'] and a['to'] == b['to'] and a['actions'] == b['actions']
+            and same_conditions(a, b))
+
+
+def locks_respected(start, current, locks):
+    """Every broken lock as 'LOCKED_PART_CHANGED <target> lock=<kind|state|rule>' (ADR-096)."""
+    if locks is None:
+        return []
+    out = []
+    editable = locks.get('editable')
+    if editable is not None:
+        for change in program_changes(start, current):
+            kind, target = change.split(' ')
+            if kind not in editable:
+                out.append(f'LOCKED_PART_CHANGED {target} lock={kind}')
+    states_now = {s['id']: s for s in current['states']}
+    for i in locks.get('lockedStates', []):
+        before = next((s for s in start['states'] if s['id'] == i), None)
+        if before is None:
+            continue
+        now = states_now.get(i)
+        rules_before = [t for t in start['transitions'] if t['from'] == i]
+        rules_now = [t for t in current['transitions'] if t['from'] == i]
+        by_id = {t['id']: t for t in rules_now}
+        same = (now is not None and sorted_sensors(before) == sorted_sensors(now)
+                and before.get('accepting') == now.get('accepting') and len(rules_before) == len(rules_now)
+                and all(same_rule(t, by_id.get(t['id'])) for t in rules_before))
+        if not same:
+            out.append(f'LOCKED_PART_CHANGED state:{i} lock=state')
+    rules_now = {t['id']: t for t in current['transitions']}
+    for i in locks.get('lockedRules', []):
+        before = next((t for t in start['transitions'] if t['id'] == i), None)
+        if before is not None and not same_rule(before, rules_now.get(i)):
+            out.append(f'LOCKED_PART_CHANGED transition:{i} lock=rule')
+    return out
+
+
+def level_requirements(lvl, automaton, start=None):
+    """Requirements that block completion but not runs (diagnostics §5a): locks and the state limit."""
+    base = start or lvl.get('start', {}).get('automaton')
+    out = locks_respected(base, automaton, lvl.get('locks')) if base is not None else []
+    if 'maxStates' in lvl and len(automaton['states']) > lvl['maxStates']:
+        out.append(f'TOO_MANY_STATES automaton actual={len(automaton["states"])} max={lvl["maxStates"]}')
+    return out
+
+
+def test_outcome(program, tc):
+    """Result of one test world (diagnostics §8) without cycle detection."""
+    res = run(tc['world'], program, tc['maxSteps'])
+    if res['status'] != 'haltedNormally':
+        return res['status']
+    return 'pass' if all(check_criterion(res, c) for c in tc['successCriteria']['all']) else 'fail'
+
+
+def expected_answer(lvl, q):
+    """('ok', answer) or ('undefined', reason) of a predict question (ADR-098); answers are never stored."""
+    spec = lvl.get('acceptor')
+    entry = next((w for w in spec['words'] if w['id'] == q.get('testCaseId')), None) if spec else None
+    if q['kind'] == 'belongs':
+        return ('ok', entry['expected']) if entry else ('undefined', 'world')
+    program = lvl['task'].get('program') if task_type(lvl) == 'predict' else None
+    if program is None:
+        return 'undefined', 'program'
+    if q['kind'] == 'failingWorld':
+        return 'ok', ','.join(t['id'] for t in lvl['testCases'] if test_outcome(program, t) != 'pass')
+    if q['kind'] == 'verdict':
+        if entry is None:
+            return 'undefined', 'world'
+        verdict = run_acceptor(entry['word'], program, spec['stage'])
+        return ('ok', verdict) if verdict in ('accept', 'reject') else ('undefined', 'noVerdict')
+    tc = next((t for t in lvl['testCases'] if t['id'] == q.get('testCaseId')), None)
+    if tc is None:
+        return 'undefined', 'world'
+    if q['kind'] == 'stateAfter':
+        k = q.get('step', 0)
+        res = run(tc['world'], program, k)
+        if res['steps'] == k and res['status'] != 'error':
+            return 'ok', res['stateId']
+        return 'undefined', 'tooShort'
+    res = run(tc['world'], program, tc['maxSteps'], detect_cycles=True)
+    ended = res['status'] in ('haltedNormally', 'error')
+    halted = res['status'] == 'haltedNormally'
+    p = res['world']['panda']
+    if q['kind'] == 'outcome':
+        if ended:
+            return 'ok', 'halts' if halted else 'error'
+        # "Never stops" only with a proven cycle; reaching the step limit proves nothing.
+        return ('ok', 'neverStops') if 'cycle' in res else ('undefined', 'stepLimit')
+    answers = {
+        'endCell': (ended, 'neverEnds', lambda: f'{p["x"]},{p["y"]}'),
+        'endFacing': (ended, 'neverEnds', lambda: p['direction']),
+        'endState': (ended, 'neverEnds', lambda: res['stateId']),
+        'steps': (halted, 'notHalting', lambda: str(res['steps'])),
+        'blossomsLeft': (halted, 'notHalting', lambda: str(len(res['world']['blossoms']))),
+    }
+    defined, reason, value = answers[q['kind']]
+    return ('ok', value()) if defined else ('undefined', reason)
+
+
+def acceptors_equivalent(a, b, alphabet, stage):
+    """None if both acceptors give the same outcome on every word, else the shortest word with different
+    outcomes, the first in alphabet order among those (ADR-099). A position is ('state', id),
+    ('sink', 'reject') for the silent no of stage 4 or ('sink', 'error') for a failed run; the search is
+    breadth-first over pairs of positions."""
+    symbols = [s for s in WORD_SYMBOLS if s in alphabet]
+
+    def step(m, pos, symbol):
+        if pos[0] == 'sink':
+            return pos
+        for t in m['transitions']:
+            if t['from'] == pos[1] and matches(t, ['blossomKind'], {'blossomKind': symbol}):
+                return 'state', t['to']
+        return 'sink', 'reject' if STAGES[stage]['silent'] else 'error'
+
+    def end(m, pos):
+        if pos[0] == 'sink':
+            return pos[1]
+        acc = next((s for s in m['states'] if s['id'] == pos[1]), {}).get('accepting')
+        if acc is None:
+            return 'error' if STAGES[stage]['decide'] else 'reject'
+        return 'accept' if acc else 'reject'
+
+    first = (('state', a['startStateId']), ('state', b['startStateId']))
+    seen, queue = {first}, deque([(first, [])])
+    while queue:
+        (pa, pb), word = queue.popleft()
+        if end(a, pa) != end(b, pb):
+            return word
+        for symbol in symbols:
+            pair = (step(a, pa, symbol), step(b, pb, symbol))
+            if pair not in seen:
+                seen.add(pair)
+                queue.append((pair, word + [symbol]))
+    return None
+
+
+# ------------------------------------------------------------- task golden cases
+
+LEVEL_HEADER = {'format': 'panda-garden-level', 'schemaVersion': 1, 'revision': 1,
+                'metadata': {'title': 'Golden case', 'description': '', 'difficulty': 1}, 'testCases': []}
+
+
+def golden_level(case, automata):
+    """A level from a case fragment; strings in place of automata name entries of 'automata'."""
+    lvl = deepcopy({**LEVEL_HEADER, 'id': case['id'], **case['level']})
+    named = lambda x: deepcopy(automata[x]) if isinstance(x, str) else x  # noqa: E731
+    if 'start' in lvl:
+        lvl['start']['automaton'] = named(lvl['start']['automaton'])
+    task = lvl.get('task')
+    if task is not None and 'program' in task:
+        task['program'] = named(task['program'])
+    if task is not None and 'programs' in task:
+        task['programs'] = [named(p) for p in task['programs']]
+    return lvl
+
+
+def check_task_cases(validate):
+    """fixtures/golden/task-cases.json (PD-034). Returns the number of cases per category."""
+    g = read('fixtures/golden/task-cases.json')
+    assert_true(g['format'] == 'panda-garden-golden-task-cases', 'task cases format')
+    automata = g['automata']
+    for name, a in automata.items():
+        if validate:
+            validate('automaton-v1.schema.json', a, f'task-cases automaton {name}')
+        errors, _ = validate_automaton(a, structure_only=True)
+        assert_true(not errors, f'task-cases automaton {name}: structure errors {errors}')
+    named = lambda x: automata[x] if isinstance(x, str) else x  # noqa: E731
+    counts = {'predict': 0, 'questions': 0, 'cycle': 0, 'requirements': 0, 'equivalence': 0,
+              'levelValidation': 0}
+    assert_true(len({c['id'] for c in g['cases']}) == len(g['cases']), 'duplicate task case id')
+    for c in g['cases']:
+        where, cat, exp = c['id'], c['category'], c['expected']
+        counts[cat] += 1
+        lvl = golden_level(c, automata) if 'level' in c else None
+        # Requirement cases carry only the fields levelRequirements reads, not a complete level.
+        if lvl is not None and validate and cat != 'requirements':
+            validate('level-v1.schema.json', lvl, where)
+        for key in ('automaton', 'snapshot'):
+            if validate and isinstance(c.get(key), dict):
+                validate('automaton-v1.schema.json', c[key], f'{where} {key}')
+        if cat == 'predict':
+            questions = lvl['task']['questions']
+            assert_true(set(exp) == {q['id'] for q in questions}, f'{where}: one expectation per question')
+            for q in questions:
+                want = ('ok', exp[q['id']]['answer']) if 'answer' in exp[q['id']] \
+                    else ('undefined', exp[q['id']]['undefined'])
+                got = expected_answer(lvl, q)
+                assert_true(got == want, f'{where}/{q["id"]}: {got} != {want}')
+                counts['questions'] += 1
+        elif cat == 'cycle':
+            a = named(c['automaton'])
+            errors, _ = validate_automaton(a)
+            assert_true(not errors, f'{where}: cycle case needs a valid automaton, got {errors}')
+            valid_world(c['world'], where)
+            res = run(c['world'], a, c['maxSteps'], detect_cycles=True)
+            got = {'status': res['status'], 'steps': res['steps'], 'stateId': res['stateId'],
+                   'panda': res['world']['panda'], 'cycle': res.get('cycle')}
+            assert_true(got == exp, f'{where}: {got} != {exp}')
+        elif cat == 'requirements':
+            a, snapshot = named(c['automaton']), c.get('snapshot')
+            base = snapshot or lvl.get('start', {}).get('automaton')
+            if 'changes' in exp:
+                got = sorted(program_changes(base, a))
+                assert_true(got == sorted(exp['changes']), f'{where}: changes {got}')
+            got = sorted(level_requirements(lvl, a, snapshot))
+            assert_true(got == sorted(exp['requirements']), f'{where}: requirements {got}')
+        elif cat == 'equivalence':
+            a, b = named(c['a']), named(c['b'])
+            for m in (a, b):
+                errors, _ = validate_automaton(m, c['alphabet'], c['stage'])
+                assert_true(not errors, f'{where}: equivalence needs valid acceptors, got {errors}')
+            want = None if exp['equivalent'] else exp['shortest']
+            for x, y in ((a, b), (b, a)):  # the search is symmetric
+                got = acceptors_equivalent(x, y, c['alphabet'], c['stage'])
+                assert_true(got == want, f'{where}: shortest word {got} != {want}')
+        elif cat == 'levelValidation':
+            got = level_errors(lvl)
+            assert_true(got == sorted(exp['errors']), f'{where}: level errors {got}')
+        else:
+            raise AssertionError(f'{where}: unknown category {cat}')
+    return counts
+
+
+# ------------------------------------------------------------- built-in levels
+
+def solves(lvl, a):
+    """True if `a` passes every required test world (or judges every example word) of the level,
+    without looking at requirements (diagnostics §8)."""
+    alphabet, stage = context_of(lvl)
+    errors, warns = validate_automaton(a, alphabet, stage, lvl.get('maxActionsPerRule'))
+    if errors or (level_mode(lvl) == 'acceptor') != is_acceptor(a):
+        return False
+    if level_mode(lvl) == 'acceptor':
+        if {'ACCEPTOR_INCOMPLETE', 'END_OF_WORD_UNDECIDED'} & set(warns):
+            return False
+        return all(run_acceptor(w['word'], a, stage) == w['expected'] for w in lvl['acceptor']['words'])
+    return all(test_outcome(a, t) == 'pass' for t in lvl['testCases'] if t['required'])
+
+
+def check_start(lvl, by_id):
+    """Start programs (ADR-096, ADR-097): fix and complete must not solve the level already; the example
+    program of continue is a passing program of the predecessor."""
+    start, where = lvl['start'], lvl['id']
+    if start['purpose'] in ('fix', 'complete'):
+        assert_true(not solves(lvl, start['automaton']),
+                    f'{where}: the start program already passes every required world (START_ALREADY_SOLVES)')
+        return
+    source = by_id.get(start['fromLevel'])
+    assert_true(source is not None, f'{where}: fromLevel {start["fromLevel"]} is not a built-in level')
+    assert_true(level_mode(source) == level_mode(lvl), f'{where}: fromLevel {source["id"]} has another mode')
+    assert_true(solves(source, start['automaton']) and not level_requirements(source, start['automaton']),
+                f'{where}: the example program does not pass its predecessor {source["id"]}')
+
+
+def check_predict(lvl):
+    """Every question of a predict level has a defined answer (ADR-098). Returns the number of questions."""
+    for q in lvl['task']['questions']:
+        status, value = expected_answer(lvl, q)
+        assert_true(status == 'ok', f'{lvl["id"]}/{q["id"]}: QUESTION_UNDEFINED (reason {value})')
+    return len(lvl['task']['questions'])
+
+
+def check_distinguish(lvl, ref):
+    """The stored answer equals the shortest distinguishing word or 'same' (ADR-099), and a word answer is
+    one on which both acceptors give different verdicts."""
+    where = lvl['id']
+    assert_true(ref is not None and 'answer' in ref, f'{where}: no stored answer for revision {lvl["revision"]}')
+    a, b = lvl['task']['programs']
+    alphabet, stage = context_of(lvl)
+    word = acceptors_equivalent(a, b, alphabet, stage)
+    want = {'kind': 'same'} if word is None else {'kind': 'word', 'word': word}
+    assert_true(ref['answer'] == want, f'{where}: stored answer {ref["answer"]} != computed {want}')
+    if word is not None:
+        verdicts = (run_acceptor(word, a, stage), run_acceptor(word, b, stage))
+        assert_true(all(v in ('accept', 'reject') for v in verdicts) and verdicts[0] != verdicts[1],
+                    f'{where}: the shortest distinguishing word {word} gives {verdicts}, not two verdicts')
+
+
+def check_builtin_levels(seed, solutions, validate):
+    """Built-in levels and their reference data (PD-003, PD-005, PD-008, PD-034). Returns statistics."""
+    index = {(r['levelId'], r['revision']): r for r in solutions}
+    assert_true(len(index) == len(solutions), 'duplicate reference entry')
+    assert_true(len({lvl['id'] for lvl in seed}) == len(seed), 'duplicate seed level id')
+    by_id = {lvl['id']: lvl for lvl in seed}
+    stats = {'checks': 0, 'acceptor': 0, 'start': 0, 'predict': 0, 'questions': 0, 'distinguish': 0}
+    multi_state = 0
+    used_sensors, used_actions, wraps = set(), set(), False
+    for lvl in seed:
+        where = lvl['id']
+        assert_true(ID_PATTERN.match(where), f'bad level id {where}')
+        if validate:
+            validate('level-v1.schema.json', lvl, where)
+        errs = level_errors(lvl)
+        assert_true(not errs, f'{where}: level errors {errs}')
+        ref = index.get((where, lvl['revision']))
+        if task_type(lvl) == 'predict':
+            stats['questions'] += check_predict(lvl)
+            stats['predict'] += 1
+            continue
+        if task_type(lvl) == 'distinguish':
+            check_distinguish(lvl, ref)
+            stats['distinguish'] += 1
+            continue
+        assert_true(ref is not None and 'automaton' in ref, f'{where}: no reference automaton for '
+                                                            f'revision {lvl["revision"]}')
+        a = ref['automaton']
+        if validate:
+            validate('automaton-v1.schema.json', a, where + ' reference')
+        if 'start' in lvl:
+            check_start(lvl, by_id)
+            stats['start'] += 1
+        open_items = level_requirements(lvl, a)
+        assert_true(not open_items, f'{where}: reference breaks requirements {open_items}')
+        if level_mode(lvl) == 'acceptor':
+            spec = lvl['acceptor']
+            errors, warns = validate_automaton(a, spec['alphabet'], spec['stage'])
+            assert_true(not errors, f'{where}: reference acceptor invalid {errors}')
+            open_cases = {'ACCEPTOR_INCOMPLETE', 'END_OF_WORD_UNDECIDED'} & set(warns)
+            assert_true(not open_cases, f'{where}: reference leaves cases open {open_cases}')
+            for w in spec['words']:
+                verdict = run_acceptor(w['word'], a, spec['stage'])
+                assert_true(verdict == w['expected'], f'{where}/{w["id"]}: {verdict} != {w["expected"]}')
+                stats['checks'] += 1
+            stats['acceptor'] += 1
+            continue
+        errors, _ = validate_automaton(a, max_actions=lvl.get('maxActionsPerRule'))
+        assert_true(not errors, f'{where}: reference automaton invalid {errors}')
+        multi_state += len(a['states']) >= 2
+        for s in a['states']:
+            used_sensors.update(s['selectedSensors'])
+        for t in a['transitions']:
+            used_actions.update(t['actions'])
+        for test in lvl['testCases']:
+            res = run(test['world'], a, test['maxSteps'])
+            ok = all(check_criterion(res, c) for c in test['successCriteria']['all'])
+            assert_true(ok, f'seed reference does not pass: {where}/{test["id"]}: {res["status"]}')
+            wraps = wraps or crosses_edge(test['world'], a, test['maxSteps'])
+            stats['checks'] += 1
+    for r in solutions:
+        if 'answer' in r:
+            ans = r['answer']
+            ok = ans == {'kind': 'same'} or (set(ans) == {'kind', 'word'} and ans['kind'] == 'word'
+                                              and all(s in WORD_SYMBOLS for s in ans['word']))
+            assert_true(ok, f'{r["levelId"]}: malformed stored answer {ans}')
+    return stats, multi_state, used_sensors, used_actions, wraps
 
 
 # ------------------------------------------------------------------------- schemas
@@ -530,50 +1084,13 @@ def main():
             verdict = run_acceptor(c['word'], c['automaton'], c['stage'])
             assert_true(verdict == exp.get('errorCode', exp.get('verdict')), f'{c["id"]}: {verdict}')
 
-    # Seed levels and reference automata (PD-003, PD-005, PD-008)
+    task_counts = check_task_cases(validate)
+
+    # Built-in levels and reference data (PD-003, PD-005, PD-008, PD-034)
     seed = read('src/content/levels/builtin-levels.json')['levels']
     refs = read('fixtures/levels/seed-reference-automata.json')['solutions']
-    index = {(r['levelId'], r['revision']): r['automaton'] for r in refs}
     assert_true(len(seed) >= 6, 'expected at least six seed levels')
-    assert_true(len({lvl['id'] for lvl in seed}) == len(seed), 'duplicate seed level id')
-    total = 0
-    n_acceptor = 0
-    multi_state = 0
-    used_sensors, used_actions, wraps = set(), set(), False
-    for lvl in seed:
-        assert_true(ID_PATTERN.match(lvl['id']), f'bad level id {lvl["id"]}')
-        if validate:
-            validate('level-v1.schema.json', lvl, lvl['id'])
-        errs = level_errors(lvl)
-        assert_true(not errs, f'{lvl["id"]}: level errors {errs}')
-        a = index[(lvl['id'], lvl['revision'])]
-        if validate:
-            validate('automaton-v1.schema.json', a, lvl['id'] + ' reference')
-        if lvl.get('mode') == 'acceptor':
-            spec = lvl['acceptor']
-            errors, warns = validate_automaton(a, spec['alphabet'], spec['stage'])
-            assert_true(not errors, f'{lvl["id"]}: reference acceptor invalid {errors}')
-            open_cases = {'ACCEPTOR_INCOMPLETE', 'END_OF_WORD_UNDECIDED'} & set(warns)
-            assert_true(not open_cases, f'{lvl["id"]}: reference leaves cases open {open_cases}')
-            for w in spec['words']:
-                verdict = run_acceptor(w['word'], a, spec['stage'])
-                assert_true(verdict == w['expected'], f'{lvl["id"]}/{w["id"]}: {verdict} != {w["expected"]}')
-                total += 1
-            n_acceptor += 1
-            continue
-        errors, _ = validate_automaton(a, max_actions=lvl.get('maxActionsPerRule'))
-        assert_true(not errors, f'{lvl["id"]}: reference automaton invalid {errors}')
-        multi_state += len(a['states']) >= 2
-        for s in a['states']:
-            used_sensors.update(s['selectedSensors'])
-        for t in a['transitions']:
-            used_actions.update(t['actions'])
-        for test in lvl['testCases']:
-            res = run(test['world'], a, test['maxSteps'])
-            ok = all(check_criterion(res, c) for c in test['successCriteria']['all'])
-            assert_true(ok, f'seed reference does not pass: {lvl["id"]}/{test["id"]}: {res["status"]}')
-            wraps = wraps or crosses_edge(test['world'], a, test['maxSteps'])
-            total += 1
+    stats, multi_state, used_sensors, used_actions, wraps = check_builtin_levels(seed, refs, validate)
     assert_true(multi_state >= 2, 'PD-008: at least two levels need a reference automaton with >= 2 states')
     assert_true(used_sensors == set(SENSORS), f'PD-008: sensors unused {set(SENSORS) - used_sensors}')
     assert_true(used_actions == set(ACTIONS), f'PD-008: actions unused {set(ACTIONS) - used_actions}')
@@ -583,8 +1100,13 @@ def main():
           f'{len(images)} referenced graphics, {len(store)} schemas, '
           f'{len(g["cases"])} engine golden cases, {n_validation} automaton validation cases, '
           f'{n_runs} automaton run cases, {len(acc["cases"])} acceptor cases, '
-          f'{len(seed)} seed levels ({n_acceptor} acceptor levels), '
-          f'{total} seed-world and example-word reference checks')
+          f'{sum(v for k, v in task_counts.items() if k != "questions")} task cases '
+          f'({task_counts["predict"]} predict with {task_counts["questions"]} questions, '
+          f'{task_counts["cycle"]} cycle, {task_counts["requirements"]} requirements, '
+          f'{task_counts["equivalence"]} equivalence, {task_counts["levelValidation"]} level validation), '
+          f'{len(seed)} seed levels ({stats["acceptor"]} acceptor build levels, {stats["start"]} with a start '
+          f'program, {stats["predict"]} predict with {stats["questions"]} questions, {stats["distinguish"]} '
+          f'distinguish), {stats["checks"]} seed-world and example-word reference checks')
     if validate:
         print('OK: fixtures validated against JSON schemas (jsonschema, Draft-7 keyword subset)')
     else:
