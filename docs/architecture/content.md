@@ -7,7 +7,7 @@ programmers, lets the same engine check every level in CI, and keeps the path ma
 of hand-made graphics.
 
 Current size: 63 built-in levels (5 direct-control, 43 program, 15 acceptor) in 10 chapters, 10 of
-them optional, 36 introductions and 47 glossary terms. By task type (PD-034): 57 build levels (two of
+them optional, 35 introductions and 47 glossary terms. By task type (PD-034): 57 build levels (three of
 them fix, one complete, three continue), 5 predict levels and 1 distinguish level.
 
 ## Where content lives
