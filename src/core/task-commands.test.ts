@@ -101,6 +101,19 @@ describe('task commands (PD-034)', () => {
     expect(validateLevel(level).errors).toEqual([])
   })
 
+  it('needs complete acceptors in help stages 1-3, so every word gets two verdicts', () => {
+    const acceptor = setLevelKind(base, 'acceptor', 'Hauptwelt', createWorld(5, 5))
+    const partial: Automaton = {
+      kind: 'acceptor',
+      startStateId: 's',
+      states: [{ id: 's', name: 's', selectedSensors: ['blossomKind'], accepting: true }],
+      transitions: [{ id: 't', from: 's', to: 's', conditions: { blossomKind: 'none' }, actions: ['move'] }],
+    }
+    const level = setTaskChoice(acceptor, 'distinguish', partial)
+    expect(level.acceptor?.stage).toBe('explicit')
+    expect(codesOf(validateLevel(level).errors)).toEqual(['TASK_SPEC_MISMATCH'])
+  })
+
   it('belongs to the level semantics, so a change needs a new revision', () => {
     expect(levelSemantics(setTaskChoice(base, 'fix', program))).not.toBe(levelSemantics(base))
     expect(levelSemantics(take(setMaxStates(base, 3)))).not.toBe(levelSemantics(base))

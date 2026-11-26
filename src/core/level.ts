@@ -4,6 +4,7 @@ import {
   automatonStructureErrors,
   isAcceptor,
   NO_PROGRAM_RULES,
+  openCasesOf,
   validateAutomaton,
   type ProgramRules,
 } from './automaton'
@@ -266,8 +267,14 @@ function taskDiagnostics(level: Level): Diagnostic[] {
   if (task?.type === 'distinguish') {
     if (levelMode(level) !== 'acceptor' || (level.acceptor?.words.length ?? 0) > 0)
       errors.push(mismatch('mode'))
-    for (const [i, program] of task.programs.entries())
+    const context = acceptorContextOf(level)
+    for (const [i, program] of task.programs.entries()) {
       errors.push(...givenProgramErrors(level, `programs.${String(i)}`, program, true))
+      // Help stages 1-3: a missing rule or undecided end gives no verdict, so a shortest
+      // distinguishing word could have only one; both acceptors must be complete (ADR-099).
+      if (context !== undefined && isAcceptor(program) && openCasesOf(program, context).length > 0)
+        errors.push(mismatch(`programs.${String(i)}.incomplete`))
+    }
     if (task.names.some((n) => n.trim() === '' || n.length > 40)) errors.push(mismatch('names'))
   }
   return errors

@@ -70,7 +70,11 @@ export function programChanges(start: Automaton, current: Automaton): ProgramCha
       changes.push({ kind: 'removeRules', target })
       continue
     }
-    if (now.from !== t.from) changes.push({ kind: 'removeRules', target })
+    // A rule that moved to another state is a different rule: one change, nothing more.
+    if (now.from !== t.from) {
+      changes.push({ kind: 'removeRules', target })
+      continue
+    }
     if (!sameConditions(t, now, commonSensors(start, current, t.from)))
       changes.push({ kind: 'conditions', target })
     if (!sameList(t.actions, now.actions)) changes.push({ kind: 'actions', target })

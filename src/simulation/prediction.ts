@@ -81,6 +81,8 @@ export function expectedAnswer(level: Level, q: Question): ExpectedAnswer {
   if (tc === undefined) return undefinedAnswer(level, q, 'world')
   if (q.kind === 'stateAfter') {
     const k = q.step ?? 0
+    // The learner's run stops at the world's step limit: later steps are never shown.
+    if (k > tc.maxSteps) return undefinedAnswer(level, q, 'stepLimit')
     const run = runToCompletion(program, tc.world, k)
     return run.steps === k && run.status !== 'error' ? ok(run.stateId) : undefinedAnswer(level, q, 'tooShort')
   }

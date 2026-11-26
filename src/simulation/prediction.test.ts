@@ -76,6 +76,15 @@ describe('expectedAnswer', () => {
     expect(answer(level, q('failingWorld'))).toBe('ohne-felsen')
   })
 
+  it('asks about no step after the step limit of the world', () => {
+    const short = predictLevel(
+      [q('stateAfter', 'loop', 12)],
+      [testCase('main', row({ rocks: [{ x: 4, y: 1 }] }), true), testCase('loop', row(), false, 10)],
+    )
+    expect(answer(short, q('stateAfter', 'loop', 12))).toBe('stepLimit')
+    expect(answer(short, q('stateAfter', 'loop', 10))).toBe('S0')
+  })
+
   it('says „hört nie auf“ only for a proven cycle', () => {
     expect(answer(level, q('outcome', 'ohne-felsen'))).toBe('neverStops')
     expect(answer(level, q('steps', 'ohne-felsen'))).toBe('notHalting')

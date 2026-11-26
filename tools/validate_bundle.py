@@ -533,6 +533,12 @@ def task_errors(lvl):
             errors.append('TASK_SPEC_MISMATCH')
         for program in task['programs']:
             errors += given_program_errors(lvl, program, must_run=True)
+            # Help stages 1-3: no open case, so every word gets two verdicts (ADR-099).
+            spec = lvl.get('acceptor')
+            if spec is not None and spec['stage'] != 'classic' and is_acceptor(program):
+                _, warns = validate_automaton(program, spec['alphabet'], spec['stage'])
+                if {'ACCEPTOR_INCOMPLETE', 'END_OF_WORD_UNDECIDED'} & set(warns):
+                    errors.append('TASK_SPEC_MISMATCH')
         if any(not n.strip() or len(n) > 40 for n in task['names']):
             errors.append('TASK_SPEC_MISMATCH')
     return errors
@@ -575,7 +581,9 @@ def program_changes(start, current):
             out.append(f'removeRules transition:{i}')
             continue
         if n['from'] != t['from']:
+            # A rule that moved to another state is a different rule: one change, nothing more.
             out.append(f'removeRules transition:{i}')
+            continue
         # Conditions on a sensor that was added or removed belong to the change of sensors.
         selected_before = before[t['from']]['selectedSensors'] if t['from'] in before else []
         selected_now = now[t['from']]['selectedSensors'] if t['from'] in now else []
@@ -665,6 +673,9 @@ def expected_answer(lvl, q):
         return 'undefined', 'world'
     if q['kind'] == 'stateAfter':
         k = q.get('step', 0)
+        # The learner's run stops at the world's step limit: later steps are never shown.
+        if k > tc['maxSteps']:
+            return 'undefined', 'stepLimit'
         res = run(tc['world'], program, k)
         if res['steps'] == k and res['status'] != 'error':
             return 'ok', res['stateId']
