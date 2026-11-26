@@ -11,6 +11,7 @@ import {
   Position,
   ReactFlow,
   useInternalNode,
+  useNodes,
   useNodesInitialized,
   useReactFlow,
   type Edge,
@@ -119,10 +120,16 @@ function RuleEdgeView(props: EdgeProps<RuleEdge>) {
   const { id, source, target, data, markerEnd, selected } = props
   const sourceBox = nodeBox(useInternalNode(source))
   const targetBox = nodeBox(useInternalNode(target))
+  // The other states: edges bend around them instead of running through (ADR-039).
+  const obstacles = useNodes<GraphNode>().flatMap((n): Box[] =>
+    n.id === source || n.id === target || n.measured?.width === undefined
+      ? []
+      : [{ x: n.position.x, y: n.position.y, width: n.measured.width, height: n.measured.height ?? 0 }],
+  )
   if (data === undefined || sourceBox === undefined || targetBox === undefined) return null
   const { path, labelX, labelY } = data.selfLoop
     ? selfLoopGeometry(sourceBox, data.loop)
-    : floatingGeometry(sourceBox, targetBox, data.lane, data.flip)
+    : floatingGeometry(sourceBox, targetBox, data.lane, data.flip, obstacles)
   const className = `rule-edge${data.error ? ' has-error' : ''}${data.last ? ' is-last' : ''}${selected ? ' is-selected' : ''}`
   return (
     <>

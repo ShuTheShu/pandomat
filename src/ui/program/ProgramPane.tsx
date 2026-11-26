@@ -11,6 +11,7 @@ import {
 import {
   currentAutomaton,
   currentProgram,
+  isAutoLayout,
   layoutOf,
   programRedoAvailable,
   programReport,
@@ -79,6 +80,20 @@ export function ProgramPane({ store, simulation, view }: Props) {
           <Icon name="plus" />
           <span>{t('program.addState')}</span>
         </button>
+        {view === 'graph' && (
+          <button
+            type="button"
+            className="tool-button"
+            disabled={isAutoLayout(doc)}
+            title={t('program.arrangeHint')}
+            onClick={() => {
+              s().arrange()
+            }}
+          >
+            <Icon name="arrange" />
+            <span>{t('program.arrange')}</span>
+          </button>
+        )}
         <button
           type="button"
           className="tool-button"

@@ -9,7 +9,7 @@ Graph und Tabelle bearbeiten ein Modell (ADR-009), Undo/Redo ist für Welt-, Aut
 ## Entscheidung
 - Bearbeitbare Daten sind unveränderliche Dokumente (Welt, Automat, Level, Projekt). Änderungen erfolgen über reine Befehlsfunktionen in `core` (`(doc, args) => Result<doc, Diagnostic[]>`); Graph und Tabelle rufen dieselben Befehle auf.
 - Undo/Redo speichert frühere Dokumentversionen je geöffnetem Dokument (strukturelles Teilen), höchstens 100 Einträge (PD-007). Fortlaufende Gesten (Ziehen, Tippen) werden zu einem Eintrag zusammengefasst. Die Historie wird nicht persistiert und ist unabhängig von der Simulationshistorie.
-- Knotenpositionen liegen im Projekt unter `editor.graph.nodes` (ganzzahlige `x`, `y` je Zustands-ID und für `STOP`). Layoutänderungen sind undo-fähig, ändern aber nicht den `automatonHash` (ADR-020). Fehlen Positionen, berechnet der Editor ein einfaches deterministisches Raster-Layout; keine Layout-Bibliothek.
+- Knotenpositionen liegen im Projekt unter `editor.graph.nodes` (ganzzahlige `x`, `y` je Zustands-ID und für `STOP`). Layoutänderungen sind undo-fähig, ändern aber nicht den `automatonHash` (ADR-020). Fehlen Positionen, berechnet der Editor ein deterministisches Layout ohne Layout-Bibliothek (seit ADR-039 schichtweise vom Startzustand aus statt eines festen Rasters).
 - Referenzautomaten und Leveldateien enthalten kein Layout.
 
 ## Alternativen

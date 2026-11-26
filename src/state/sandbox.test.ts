@@ -104,10 +104,33 @@ describe('program editor store', () => {
       ['s2', ['turnLeft'], 's3'],
       ['s3', ['move'], 'STOP'],
     ])
-    // The helper states get positions between source and target.
-    expect(currentProgram(s()).layout.s2).toBeDefined()
+    // An auto-arranged diagram stays auto-arranged and shows the chain from left to right.
+    expect(currentProgram(s()).layout).toEqual({})
+    const layout = layoutOf(currentProgram(s()))
+    expect([layout.s1?.x, layout.s2?.x, layout.s3?.x, layout.STOP?.x]).toEqual([0, 480, 960, 960])
+    expect(layout.STOP?.y).toBeGreaterThan(layout.s3?.y ?? 0)
     s().undo()
     expect(currentAutomaton(s()).transitions[0]?.actions).toHaveLength(3)
+  })
+
+  it('keeps every shown position on the first move and arranges again on request (ADR-039)', () => {
+    const store = createProgramEditorStore()
+    const s = () => store.getState()
+    s().addState()
+    s().addTransition('s1', 's2')
+    const shown = layoutOf(currentProgram(s()))
+    s().moveNode('s2', { x: 900, y: 300 })
+    expect(currentProgram(s()).layout).toEqual({ ...shown, s2: { x: 900, y: 300 } })
+    // A new state goes next to its neighbour, the others stay where they are.
+    s().addState()
+    s().addTransition('s2', 's3')
+    const after = layoutOf(currentProgram(s()))
+    expect(after.s1).toEqual(shown.s1)
+    expect(after.s3).toEqual({ x: 1380, y: 300 })
+    s().arrange()
+    expect(currentProgram(s()).layout).toEqual({})
+    s().undo()
+    expect(currentProgram(s()).layout.s2).toEqual({ x: 900, y: 300 })
   })
 
   it('reports validation once per automaton and gives default positions to new nodes', () => {
@@ -121,13 +144,12 @@ describe('program editor store', () => {
     s().addState()
     s().addState()
     s().addState()
-    expect(layoutOf(currentProgram(s()))).toEqual({
-      s1: { x: 0, y: 0 },
-      s2: { x: 400, y: 0 },
-      s3: { x: 800, y: 0 },
-      s4: { x: 0, y: 260 },
-      STOP: { x: 400, y: 260 },
-    })
+    // Without stored positions the diagram arranges itself (ADR-039): nothing is stored, and no
+    // two nodes share a spot.
+    expect(currentProgram(s()).layout).toEqual({})
+    const spots = Object.values(layoutOf(currentProgram(s()))).map((p) => `${String(p.x)}/${String(p.y)}`)
+    expect(spots).toHaveLength(5)
+    expect(new Set(spots).size).toBe(5)
     s().select({ kind: 'transition', id: 'nope' })
     expect(s().selection).toBeUndefined()
     s().select({ kind: 'state', id: 's3' })

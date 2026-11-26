@@ -263,3 +263,40 @@ test('wide screens: world, program and debugger are usable together without scro
   const worldBottom = await page.locator('.world-canvas').evaluate((e) => e.getBoundingClientRect().bottom)
   expect(worldBottom).toBeLessThanOrEqual(dockTop)
 })
+
+test('the diagram arranges itself; after moving a state "Automatisch anordnen" restores it (ADR-039)', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'fine pointer dragging is not required on phones (PD-010)')
+  await buildWalker(page)
+  await page.getByRole('button', { name: 'Zustand hinzufügen' }).click()
+  await goTo(page, 'Graph')
+  const arrange = page.getByRole('button', { name: 'Automatisch anordnen' })
+  await expect(arrange).toBeDisabled()
+  // No state lies on another one.
+  const boxes = await page
+    .locator('.react-flow__node')
+    .evaluateAll((nodes) =>
+      nodes.map((n) => n.getBoundingClientRect()).map((r) => ({ x: r.x, y: r.y, w: r.width, h: r.height })),
+    )
+  for (const [i, a] of boxes.entries())
+    for (const b of boxes.slice(i + 1))
+      expect(a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y).toBe(true)
+  const node = page.locator('.react-flow__node', { hasText: 'Zustand 2' })
+  await node.scrollIntoViewIfNeeded()
+  // Position in diagram coordinates (independent of page scrolling and zoom).
+  const position = () => node.evaluate((e) => (e as HTMLElement).style.transform)
+  const arranged = await position()
+  const before = await node.boundingBox()
+  if (before === null) throw new Error('node not visible')
+  await page.mouse.move(before.x + before.width / 2, before.y + before.height / 2)
+  await page.mouse.down()
+  await page.mouse.move(before.x + before.width / 2 + 60, before.y + before.height / 2 + 80, { steps: 5 })
+  await page.mouse.up()
+  await expect(arrange).toBeEnabled()
+  expect(await position()).not.toBe(arranged)
+  await arrange.click()
+  await expect(arrange).toBeDisabled()
+  await expect.poll(position).toBe(arranged)
+})

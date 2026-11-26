@@ -19,6 +19,26 @@ Meilensteine gemäß [`roadmap.md`](roadmap.md) (M0–M7). Der Coding-Agent aktu
 
 ## Protokoll
 
+### 26.11.2026 – Automatisches Layout des Zustandsdiagramms (ADR-039)
+
+**Anlass:** Zwei Bildschirmfotos des Projektinhabers. Ohne gespeicherte Positionen standen „Zustand 1“, „Drehen“ und „Stopp“ in einer Reihe, und die Kante „Zustand 1 → Stopp“ lief durch „Drehen“.
+
+**Umgesetzt:**
+
+- **Layout:** schichtweise vom Startzustand aus statt eines festen Rasters. „Stopp“ steht hinter seinem ersten Vorgänger. Mehr als drei Schichten laufen als Schlange in die nächste Zeile weiter.
+- **Automatik:** Solange nichts verschoben wurde, ordnet sich das Diagramm selbst. Beim ersten Verschieben bleiben alle gezeigten Positionen erhalten, und neue Zustände kommen auf einen freien Platz neben einen Nachbarn.
+- **„Automatisch anordnen“** in der Graph-Ansicht, rückgängig zu machen.
+- **Kanten** biegen um fremde Zustände herum.
+
+**Tatsächlich ausgeführte Prüfungen:**
+
+| Befehl | Ergebnis |
+|---|---|
+| `pnpm check` | OK – 456 Tests, Lizenzen OK |
+| E2E, alle sechs Projekte inkl. Pixel (frischer Build, Port 4174 wie zuvor) | 310 bestanden, 116 übersprungen, 0 fehlgeschlagen |
+| Pixel-Baseline Zustandsdiagramm | bewusst erneuert und gesichtet |
+
+
 ### 26.11.2026 – Rückmeldungen des Projektinhabers zu 1.0.0-rc.1
 
 **Auftrag (sieben Punkte, „ohne Rückfrage, sinnvolle Entscheidungen treffen“):**

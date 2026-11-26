@@ -82,3 +82,23 @@ describe('edge geometry (owner feedback: labels of parallel edges must not overl
     expect(first.labelY - second.labelY).toBeGreaterThanOrEqual(LABEL_HEIGHT)
   })
 })
+
+describe('edges bend around other states (ADR-039)', () => {
+  const box = (x: number, y: number) => ({ x, y, width: 200, height: 100 })
+  it('a straight edge through a third state bends until it is clear', () => {
+    const source = box(0, 0)
+    const target = box(800, 0)
+    const middle = box(400, 0)
+    const straight = floatingGeometry(source, target, 0, false)
+    expect(straight.labelY).toBe(50)
+    const bent = floatingGeometry(source, target, 0, false, [middle])
+    // The label (and with it the curve) moved off the middle state.
+    expect(Math.abs(bent.labelY - 50)).toBeGreaterThanOrEqual(100)
+  })
+
+  it('leaves edges without obstacles exactly as before', () => {
+    const a = floatingGeometry(box(0, 0), box(400, 300), 0.5, false)
+    const b = floatingGeometry(box(0, 0), box(400, 300), 0.5, false, [box(2000, 2000)])
+    expect(b).toEqual(a)
+  })
+})

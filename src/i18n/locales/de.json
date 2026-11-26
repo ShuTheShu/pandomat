@@ -322,6 +322,8 @@
     "ruleIn": "Regel {n} in „{state}“",
     "rulesCaption": "Regeln von „{state}“",
     "readRule": "Lies jede Zeile als Satz: Wenn die Sensoren so stehen, dann mache die Aktion und mach im Folgezustand weiter.",
+    "arrange": "Automatisch anordnen",
+    "arrangeHint": "Ordnet das Diagramm neu: Der Startzustand steht links, Regeln führen nach rechts, keine Kante läuft durch einen Zustand. Bis du einen Zustand verschiebst, ordnet es sich nach jeder Änderung selbst.",
     "addStateHint": "Ein neuer Zustand hilft, wenn sich der Panda etwas merken oder mehrere Aktionen nacheinander machen soll.",
     "columnRule": "Regel",
     "columnActions": "Aktion",

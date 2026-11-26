@@ -19,9 +19,9 @@ import {
   type AutomatonEdit,
 } from '../core/automaton-commands'
 import type { Diagnostic, ValidationReport } from '../core/diagnostics'
-import { STOP_STATE_ID } from '../core/limits'
 import type { ActionId, Automaton, ConditionValue, SensorId } from '../core/types'
 import { t } from '../i18n'
+import { autoLayout, placeMissing, type NodePosition } from './graph-layout'
 import {
   canRedo,
   canUndo,
@@ -32,10 +32,7 @@ import {
   type DocumentHistory,
 } from './document-history'
 
-export interface NodePosition {
-  readonly x: number
-  readonly y: number
-}
+export type { NodePosition } from './graph-layout'
 
 /** Graph layout lives beside the automaton and never affects its semantics or hash (ADR-020/022). */
 export interface ProgramDocument {
@@ -54,22 +51,18 @@ export interface ProgramEditorState {
   readonly rejection: Diagnostic | undefined
 }
 
-// Room for an edge label (about 200 px) between neighbouring states (owner feedback on M5).
-const GRID_X = 400
-const GRID_Y = 260
-const COLUMNS = 3
-
-/** Deterministic default positions for nodes without a stored position (STOP after the states). */
+/**
+ * Positions of all nodes (ADR-039). Without stored positions the diagram arranges itself and
+ * follows every change; once the learner moves a node, all positions are kept and new states are
+ * placed next to a neighbour on a free spot.
+ */
 export function layoutOf(doc: ProgramDocument): Record<string, NodePosition> {
-  const ids = [...doc.automaton.states.map((s) => s.id), STOP_STATE_ID]
-  const result: Record<string, NodePosition> = {}
-  ids.forEach((id, index) => {
-    result[id] = doc.layout[id] ?? {
-      x: (index % COLUMNS) * GRID_X,
-      y: Math.floor(index / COLUMNS) * GRID_Y,
-    }
-  })
-  return result
+  return isAutoLayout(doc) ? autoLayout(doc.automaton) : placeMissing(doc.automaton, doc.layout)
+}
+
+/** True while the diagram arranges itself (no stored position). */
+export function isAutoLayout(doc: ProgramDocument): boolean {
+  return Object.keys(doc.layout).length === 0
 }
 
 /** `count` free ids of the form `${prefix}${n}`. */
@@ -155,6 +148,8 @@ export interface ProgramEditorActions {
   /** Splits a rule with several actions (older files) into a chain of single-action steps. */
   splitActions(id: string): void
   moveNode(id: string, position: NodePosition, gesture?: string): void
+  /** Arranges the diagram automatically again; it then follows every change (ADR-039). */
+  arrange(): void
   select(selection: Selection): void
   undo(): void
   redo(): void
@@ -249,22 +244,9 @@ export function createProgramEditorStore(initial: ProgramEditorState = initialPr
           return edit(
             s,
             (x) => splitActions(x, id, { stateIds, stateNames, transitionIds }),
-            (doc, next) => {
-              // Helper states sit on the way from the rule's source to its target, a little below.
-              const before = layoutOf(doc)
-              const from = before[rule.from] ?? { x: 0, y: 0 }
-              const to = before[rule.to] ?? { x: from.x + GRID_X, y: from.y }
-              const placed: Record<string, NodePosition> = { ...doc.layout }
-              stateIds.forEach((sid, i) => {
-                const f = (i + 1) / (count + 1)
-                placed[sid] = {
-                  x: Math.round(from.x + (to.x - from.x) * f),
-                  y: Math.round(from.y + (to.y - from.y) * f + GRID_Y / 2),
-                }
-              })
-              for (const st of next.states) placed[st.id] ??= before[st.id] ?? { x: 0, y: 0 }
-              return placed
-            },
+            // An arranged diagram keeps arranging itself; a hand-made one keeps its positions and
+            // gets the helper states next to their neighbours.
+            (doc, next) => (isAutoLayout(doc) ? {} : placeMissing(next, layoutOf(doc))),
           )
         })
       },
@@ -272,12 +254,21 @@ export function createProgramEditorStore(initial: ProgramEditorState = initialPr
         update((s) => {
           const doc = currentProgram(s)
           const rounded = { x: Math.round(position.x), y: Math.round(position.y) }
-          const old = doc.layout[id]
+          const current = layoutOf(doc)
+          const old = current[id]
           if (old?.x === rounded.x && old.y === rounded.y) return s
+          // The first move keeps every position as shown, so no other state jumps (ADR-039).
           return {
             ...s,
-            history: commit(s.history, { ...doc, layout: { ...doc.layout, [id]: rounded } }, gesture),
+            history: commit(s.history, { ...doc, layout: { ...current, [id]: rounded } }, gesture),
           }
+        })
+      },
+      arrange: () => {
+        update((s) => {
+          const doc = currentProgram(s)
+          if (isAutoLayout(doc)) return s
+          return { ...s, history: commit(s.history, { ...doc, layout: {} }) }
         })
       },
       select: (selection) => {
