@@ -14,6 +14,7 @@
   },
   "navigation": {
     "learn": "Lernen",
+    "book": "Lernbuch",
     "create": "Level erstellen",
     "projects": "Projekte",
     "settings": "Einstellungen und Hilfe",
@@ -573,7 +574,7 @@
   "learn": {
     "heading": "Lernen",
     "intro": "Folge dem Gartenweg: Jede Station ist ein Level. Am Anfang steuerst du den Panda selbst, danach schreibst du Programme für ihn. Abzweigungen mit Puzzleteil sind freiwillige Knobel-Level. Alle Level sind jederzeit offen.",
-    "restartIntro": "Einführung starten",
+    "restartIntro": "Rundgang: So funktioniert die Hilfe",
     "pathHeading": "Lernpfad",
     "pathProgress": "{done} von {total} Leveln abgeschlossen",
     "customHeading": "Eigene Level",
@@ -651,7 +652,16 @@
       "title": "Super, geschafft!",
       "text": "Du hast „{title}“ gelöst. Der Panda freut sich auf das nächste Level.",
       "stay": "Hier bleiben"
-    }
+    },
+    "tryAlone": {
+      "text": "Du hattest viel Hilfe – das ist völlig in Ordnung! Jetzt kennst du den Weg. Probier das Level gleich noch einmal ganz allein, dann merkst du es dir am besten.",
+      "note": "Dein Programm wird dabei geleert. Das Level bleibt geschafft.",
+      "button": "Nochmal allein versuchen"
+    },
+    "lessonStation": "Einführung:",
+    "lessonSeen": "gelesen",
+    "lessonUnseen": "noch nicht gelesen",
+    "lessonDone": "alle Aufgaben dazu geschafft"
   },
   "level": {
     "views": "Ansichten des Levels",
@@ -1068,7 +1078,6 @@
     "toLevel": "Zum Level",
     "eyebrow": "Einführung vor Level {n}",
     "eyebrowOptional": "Einführung vor einem Knobel-Level",
-    "defaultTitle": "Neu in diesem Level",
     "termsHeading": "Neue Begriffe",
     "example": "Beispiel zum Ausprobieren",
     "exampleLabel": "Beispielprogramm: {heading}",
@@ -1084,7 +1093,41 @@
       "self": "Ich probiere es gleich selbst",
       "tutorial": "Los geht's mit der Anleitung"
     },
-    "helpNote": "Kommst du nicht weiter? Im Level hilft dir jederzeit der Knopf „Hilfe“: mit der Aufgabe in anderen Worten, mit Tipps oder mit dem nächsten Schritt."
+    "helpNote": "Kommst du nicht weiter? Im Level hilft dir jederzeit der Knopf „Hilfe“: mit der Aufgabe in anderen Worten, mit Tipps oder mit dem nächsten Schritt.",
+    "newTerms": "Neu: {terms}",
+    "newStage": "Neue Hilfestufe",
+    "missions": "Aufgaben zu dieser Einführung",
+    "missionsDone": "Alle Aufgaben geschafft – diese Einführung ist im Lernbuch jetzt golden.",
+    "playLabel": "Probier es aus: Steuere den Panda",
+    "playRegion": "Kleiner Garten: {heading}",
+    "figure": {
+      "object": {
+        "panda": "Der Panda",
+        "pandaText": "Er steht immer auf einem Feld und schaut in eine Richtung. Du sagst ihm, was er tun soll.",
+        "blossom": "Blüte",
+        "blossomText": "Blüten liegen auf dem Boden. Der Panda kann sie aufheben und wieder ablegen.",
+        "rock": "Felsen",
+        "rockText": "Felsen sind schwer und bleiben, wo sie sind. Der Panda kann nicht auf ein Feld mit Felsen gehen.",
+        "bonsai": "Bonsai im Kübel",
+        "bonsaiText": "Ein kleiner Baum in einem Topf. Läuft der Panda dagegen, schiebt er ihn ein Feld weiter."
+      },
+      "control": {
+        "move": "Der Panda geht ein Feld nach vorn – in die Richtung, in die er schaut.",
+        "turnLeft": "Der Panda dreht sich auf seinem Feld eine Vierteldrehung nach links.",
+        "turnRight": "Der Panda dreht sich auf seinem Feld eine Vierteldrehung nach rechts.",
+        "pickBlossom": "Der Panda hebt die Blüte auf, auf der er steht.",
+        "placeBlossom": "Der Panda legt eine Blüte auf sein Feld. Blüten hat er immer genug dabei.",
+        "finish": "Damit sagst du: Ich bin fertig. Dann wird geprüft, ob die Aufgabe geschafft ist.",
+        "undo": "Nimmt die letzte Aktion zurück, falls du dich vertan hast.",
+        "restart": "Stellt alles wieder auf den Anfang."
+      },
+      "facing": {
+        "north": "schaut nach oben",
+        "east": "schaut nach rechts",
+        "south": "schaut nach unten",
+        "west": "schaut nach links"
+      }
+    }
   },
   "levelHelp": {
     "button": "Hilfe",
@@ -1099,7 +1142,9 @@
       "hint": "Gib mir einen Tipp",
       "stuck": "Ich komme gar nicht weiter",
       "why": "Warum klappt es nicht?",
-      "error": "Erkläre den Fehler"
+      "error": "Erkläre den Fehler",
+      "howto": "Wie baue ich ein Programm?",
+      "howtoAcceptor": "Wie baue ich einen Akzeptor?"
     },
     "moreHint": "Noch ein Tipp ({n} von {total})",
     "lastHint": "Das war der letzte Tipp.",
@@ -1115,5 +1160,11 @@
       "program": "Dein Programm hat einen Fehler. Solange er da ist, kann der Panda nicht loslaufen.",
       "run": "Beim letzten Test ist der Panda auf einen Fehler gestoßen:"
     }
+  },
+  "book": {
+    "heading": "Lernbuch",
+    "intro": "Alle Einführungen zum Nachlesen, geordnet nach den Kapiteln des Lernpfads. Hast du alle Aufgaben zu einer Einführung geschafft, wird sie golden. Knobel-Level zählen nicht mit.",
+    "progress": "{done} von {total} Aufgaben geschafft",
+    "chapterDone": "Alles geschafft!"
   }
 }

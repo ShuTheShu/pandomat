@@ -6,11 +6,19 @@ import { glossaryTerm } from '../../src/content/glossary'
 import { pathEntries, pathEntry } from '../../src/content/learn-path'
 import { LESSONS } from '../../src/content/lessons'
 import { BUILTIN_LEVELS } from '../../src/content/levels'
+import { applyAction } from '../../src/core/actions'
 import { validateAutomaton } from '../../src/core/automaton'
-import { lessonTaskDone, type LessonCheck, type LessonExample, type LessonView } from '../../src/core/lesson'
-import type { Automaton } from '../../src/core/types'
+import {
+  lessonTaskDone,
+  worldTaskDone,
+  type LessonCheck,
+  type LessonExample,
+  type LessonView,
+} from '../../src/core/lesson'
+import type { ActionId, Automaton, World } from '../../src/core/types'
+import { validateWorld } from '../../src/core/world'
 import { checkLevel } from '../../src/simulation/level-checker'
-import { sensorsAvailableAt } from '../../src/state/learn-path'
+import { actionsAvailableAt, sensorsAvailableAt } from '../../src/state/learn-path'
 import { lessonFor, levelsWithLesson } from '../../src/state/lessons'
 
 const examples = LESSONS.flatMap((l) =>
@@ -55,6 +63,22 @@ describe('introductions', () => {
     // The before/after of a new help stage moved from the task to the introduction.
     expect(lessonFor('L44-nach-weiss-kein-rosa')?.stageIntro).toBe(true)
     expect(lessonFor('L05-bonsai-schieben')).toBeUndefined()
+  })
+
+  it('every introduction has a title, a lead and sections of its own, not only terms (ADR-049)', () => {
+    for (const id of levelsWithLesson()) {
+      const content = LESSONS.find((l) => l.levelId === id)
+      expect(content, id).toBeDefined()
+      expect(content?.lead.length ?? 0, id).toBeGreaterThan(20)
+      expect(content?.sections.length ?? 0, id).toBeGreaterThan(0)
+    }
+  })
+
+  it('are named differently from their level, so the path map does not say the same twice', () => {
+    for (const lesson of LESSONS) {
+      const level = BUILTIN_LEVELS.find((l) => l.id === lesson.levelId)
+      expect(lesson.title, lesson.levelId).not.toBe(level?.metadata.title)
+    }
   })
 
   it('only use terms of the glossary', () => {
@@ -135,3 +159,59 @@ function solved(check: LessonCheck, a: Automaton): Automaton {
       throw new Error(`task kind ${check.type} not covered by this test`)
   }
 }
+
+const plays = LESSONS.flatMap((l) =>
+  l.sections.flatMap((s) =>
+    s.play === undefined ? [] : [{ levelId: l.levelId, heading: s.heading, play: s.play, task: s.task }],
+  ),
+)
+
+/** Fewest actions from `world` until `done` holds, or undefined within `max` actions. */
+function shortest(world: World, actions: readonly ActionId[], done: (w: World) => boolean, max = 8) {
+  let frontier: World[] = [world]
+  const seen = new Set([JSON.stringify(world)])
+  for (let depth = 0; depth <= max; depth++) {
+    if (frontier.some(done)) return depth
+    const next: World[] = []
+    for (const w of frontier)
+      for (const action of actions) {
+        const result = applyAction(w, action)
+        if (!result.ok) continue
+        const key = JSON.stringify(result.world)
+        if (seen.has(key)) continue
+        seen.add(key)
+        next.push(result.world)
+      }
+    frontier = next
+  }
+  return undefined
+}
+
+describe.each(plays.map((p) => [`${p.levelId} – ${p.heading}`, p] as const))('small world %s', (_name, p) => {
+  it('is a valid world with only the buttons the level offers', () => {
+    expect(validateWorld(p.play.world)).toEqual([])
+    const offered = actionsAvailableAt(p.levelId)
+    for (const action of p.play.actions) expect(offered).toContain(action)
+  })
+
+  const task = p.task
+  if (task !== undefined) {
+    it('has a task about the world that is open at the start and can be done with its buttons', () => {
+      expect(task.done.type).toBe('world')
+      expect(worldTaskDone(task.done, p.play.world)).toBe(false)
+      const steps = shortest(p.play.world, p.play.actions, (w) => worldTaskDone(task.done, w))
+      expect(steps, 'reachable within 8 actions').toBeDefined()
+    })
+  }
+})
+
+describe('pictures of buttons', () => {
+  it('explain only buttons the level offers', () => {
+    for (const lesson of LESSONS)
+      for (const section of lesson.sections)
+        if (section.figure?.kind === 'controls')
+          for (const c of section.figure.controls)
+            if (!['finish', 'undo', 'restart'].includes(c))
+              expect(actionsAvailableAt(lesson.levelId), `${lesson.levelId}: ${c}`).toContain(c)
+  })
+})

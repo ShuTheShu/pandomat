@@ -4,9 +4,23 @@
 import { useEffect, useState } from 'react'
 import { lessonTaskDone, type LessonExample, type LessonSection, type LessonView } from '../../core/lesson'
 import { t, type MessageKey } from '../../i18n'
-import { demo, levelSession, navigationStore, useLevelLibrary, useProgramEditor } from '../../state/hooks'
+import {
+  levelSession,
+  navigationStore,
+  useLevelLibrary,
+  useProgramEditor,
+  useProgress,
+  watchDemo,
+} from '../../state/hooks'
 import { LEARN_PATH, pathEntry } from '../../state/learn-path'
-import { createLessonExample, lessonFor, markLessonSeen } from '../../state/lessons'
+import {
+  createLessonExample,
+  lessonDone,
+  lessonFor,
+  lessonMissions,
+  markLessonSeen,
+} from '../../state/lessons'
+import { statusOf, type ProgressStatus } from '../../state/progress'
 import { findLevel } from '../../state/level-library'
 import { formatRoute } from '../../state/navigation'
 import { currentAutomaton } from '../../state/program-editor'
@@ -14,10 +28,57 @@ import { SPRITE_URLS } from '../../render/sprite-urls'
 import { Icon } from '../icons'
 import { ProgramPane } from '../program/ProgramPane'
 import { ConceptList } from './ConceptList'
+import { Figure, Play } from './LessonFigures'
 import { StageIntro } from './StageIntro'
 import '../styles/sandbox.css'
 import '../styles/levels.css'
 import '../styles/lesson.css'
+
+const STATUS_LABELS = {
+  notStarted: 'learn.status.notStarted',
+  inProgress: 'learn.status.inProgress',
+  completed: 'learn.status.completed',
+} as const satisfies Record<ProgressStatus, MessageKey>
+
+/** The levels this introduction leads to and how far the learner got (ADR-048). */
+function Missions({ levelId }: { readonly levelId: string }) {
+  const levels = useLevelLibrary((s) => s.builtIn)
+  const progress = useProgress((s) => s)
+  const status = (id: string): ProgressStatus => {
+    const level = levels.find((l) => l.id === id)
+    return level === undefined ? 'notStarted' : statusOf(progress, id, level.revision)
+  }
+  const done = lessonDone(levelId, (id) => status(id) === 'completed')
+  return (
+    <section className={`lesson-missions${done ? ' is-done' : ''}`} aria-labelledby="lesson-missions-heading">
+      <h2 id="lesson-missions-heading">{t('lesson.missions')}</h2>
+      <ul>
+        {lessonMissions(levelId).map((m) => {
+          const level = levels.find((l) => l.id === m.levelId)
+          if (level === undefined) return null
+          const s = status(m.levelId)
+          return (
+            <li key={m.levelId} className={`lesson-mission status-${s}`}>
+              <span className="lesson-mission-mark" aria-hidden="true">
+                {s === 'completed' ? (
+                  <Icon name="check" />
+                ) : m.optional === true ? (
+                  <Icon name="puzzle" />
+                ) : null}
+              </span>
+              <a href={formatRoute({ area: 'level', levelId: m.levelId, view: 'task' })}>
+                {level.metadata.title}
+              </a>
+              {m.optional === true && <span className="station-badge">{t('learn.optionalBadge')}</span>}
+              <span className={`progress-status status-${s}`}>{t(STATUS_LABELS[s])}</span>
+            </li>
+          )
+        })}
+      </ul>
+      {done && <p className="lesson-missions-done">{t('lesson.missionsDone')}</p>}
+    </section>
+  )
+}
 
 const VIEW_LABELS = {
   table: 'sandbox.view.table',
@@ -125,6 +186,14 @@ function Section({
       {section.paragraphs.map((p) => (
         <p key={p}>{p}</p>
       ))}
+      {section.figure !== undefined && <Figure figure={section.figure} />}
+      {section.play !== undefined && (
+        <Play
+          play={section.play}
+          task={section.task}
+          label={t('lesson.playRegion', { heading: section.heading })}
+        />
+      )}
       {section.example !== undefined && (
         <Example
           example={section.example}
@@ -164,7 +233,7 @@ export function LessonPage({ levelId }: { readonly levelId: string }) {
     navigationStore().getState().navigate({ area: 'level', levelId, view: 'task' })
   }
   const startDemo = () => {
-    demo().getState().start(levelId)
+    watchDemo(levelId)
     toLevel()
   }
   // "Schritt für Schritt": the level opens with "Ich komme gar nicht weiter" (ADR-047).
@@ -186,7 +255,7 @@ export function LessonPage({ levelId }: { readonly levelId: string }) {
               : t('lesson.eyebrow', { n: entry.number })}
             {chapter !== undefined && ` · ${chapter.title}`}
           </p>
-          <h1>{lesson.title ?? t('lesson.defaultTitle')}</h1>
+          <h1>{lesson.title}</h1>
           {lesson.lead !== undefined && <p className="lesson-lead">{lesson.lead}</p>}
         </div>
         <img src={SPRITE_URLS['panda-south-happy']} alt="" width="96" height="96" />
@@ -245,6 +314,7 @@ export function LessonPage({ levelId }: { readonly levelId: string }) {
           <span>{t('lesson.helpNote')}</span>
         </p>
       </footer>
+      <Missions levelId={levelId} />
     </main>
   )
 }

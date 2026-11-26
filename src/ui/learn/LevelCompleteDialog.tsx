@@ -5,12 +5,13 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import type { Level } from '../../core/types'
 import { t } from '../../i18n'
-import { useLevelEntryHref, useLevelLibrary, useProgress } from '../../state/hooks'
+import { useLevelEntryHref, useLevelLibrary, useProgress, type LevelSessionStoreApi } from '../../state/hooks'
 import { nextMainLevel } from '../../state/learn-path'
 import { findLevel } from '../../state/level-library'
 import { formatRoute } from '../../state/navigation'
 import { statusOf } from '../../state/progress'
 import { Icon } from '../icons'
+import { TryAlone } from './TryAlone'
 
 /** Time for the panda's last step before the dialog covers the world. */
 const OPEN_DELAY_MS = 900
@@ -18,9 +19,14 @@ const OPEN_DELAY_MS = 900
 export function LevelCompleteDialog({
   level,
   builtIn,
+  session,
+  onRetry,
 }: {
   readonly level: Level
   readonly builtIn: boolean
+  readonly session: LevelSessionStoreApi
+  /** "Nochmal allein versuchen" (ADR-048): the level with a new, empty session. */
+  readonly onRetry: () => void
 }) {
   const id = useId()
   const ref = useRef<HTMLDialogElement>(null)
@@ -65,6 +71,7 @@ export function LevelCompleteDialog({
           </span>
           <h2 id={`${id}-title`}>{t('learn.completeDialog.title')}</h2>
           <p>{t('learn.completeDialog.text', { title: level.metadata.title })}</p>
+          <TryAlone level={level} session={session} onRetry={onRetry} />
           <div className="complete-dialog-actions">
             {next !== undefined ? (
               <a className="button primary big-button" href={entryHref(next)} autoFocus>

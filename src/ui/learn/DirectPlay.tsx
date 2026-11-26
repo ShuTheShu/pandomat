@@ -7,7 +7,7 @@ import { useSimulation, type LevelSessionStoreApi, type SimulationStoreApi } fro
 import { Icon, type IconName } from '../icons'
 import { actionLabel } from '../program/labels'
 
-const ACTION_ICONS = {
+export const ACTION_ICONS = {
   move: 'arrowUp',
   turnLeft: 'rotateLeft',
   turnRight: 'rotateRight',
@@ -19,10 +19,13 @@ export function DirectPlay({
   testCase,
   session,
   simulation,
+  actions,
 }: {
   readonly testCase: TestCase
   readonly session: LevelSessionStoreApi
   readonly simulation: SimulationStoreApi
+  /** Actions offered in this level (ADR-049): the first levels show only what they need. */
+  readonly actions?: readonly ActionId[]
 }) {
   const count = useSimulation(simulation, (s) => s.practiceActions)
   const error = useSimulation(simulation, (s) => s.practiceError)
@@ -31,7 +34,7 @@ export function DirectPlay({
   return (
     <div className="direct-play" role="group" aria-label={t('learn.direct.controls')}>
       <div className="direct-play-actions">
-        {ACTIONS.map((action) => (
+        {(actions ?? ACTIONS).map((action) => (
           <button
             key={action}
             type="button"

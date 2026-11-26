@@ -1,11 +1,14 @@
 // The learning path as a garden path (owner decision 26.11.2026, ADR-035): chapters with a winding
 // way of level stations; optional "Knobel" levels branch off beside their main level. Everything is
 // computed from learn-path.json. Semantically it is an ordered list of links per chapter; the way
-// itself is decoration (aria-hidden).
+// itself is decoration (aria-hidden). Introductions are book stations right before their level
+// (ADR-048): read them, or skip them by going to the level station directly.
 import type { Level } from '../../core/types'
 import { t, type MessageKey } from '../../i18n'
-import { useLevelEntryHref, useLevelLibrary, useProgress } from '../../state/hooks'
+import { useLevelLibrary, useProgress } from '../../state/hooks'
 import { LEARN_PATH } from '../../state/learn-path'
+import { lessonDone, lessonFor, lessonSeen, levelsWithLesson } from '../../state/lessons'
+import { formatRoute } from '../../state/navigation'
 import { findLevel } from '../../state/level-library'
 import { newVersionAvailable, statusOf, type ProgressState, type ProgressStatus } from '../../state/progress'
 import { SPRITE_URLS } from '../../render/sprite-urls'
@@ -26,7 +29,7 @@ const STATUS_LABELS = {
   completed: 'learn.status.completed',
 } as const satisfies Record<ProgressStatus, MessageKey>
 
-const LAYOUT = layoutPath(LEARN_PATH)
+const LAYOUT = layoutPath(LEARN_PATH, new Set(levelsWithLesson()))
 
 /** Small garden plants beside the way (decoration only, ADR-038). */
 function Plant({ kind }: { readonly kind: Decoration['kind'] }) {
@@ -81,13 +84,75 @@ function walked(c: Connector, statusById: (id: string) => ProgressStatus | undef
   return c.toLevelId !== undefined && (statusById(c.toLevelId) ?? 'notStarted') !== 'notStarted'
 }
 
-/** The first main level not completed yet: the suggested next station. */
-function suggestedLevel(levels: readonly Level[], progress: ProgressState): string | undefined {
+/**
+ * The suggested next station: the first main level not completed yet – or its introduction while
+ * that is unread and the level not started (ADR-048). Stations are keyed `kind:levelId`.
+ */
+function suggestedStation(levels: readonly Level[], progress: ProgressState): string | undefined {
   const main = LEARN_PATH.flatMap((c) => c.levels).filter((l) => l.optional !== true)
-  return main.find((entry) => {
-    const level = levels.find((l) => l.id === entry.levelId)
-    return level !== undefined && statusOf(progress, level.id, level.revision) !== 'completed'
-  })?.levelId
+  const next = main
+    .map((entry) => levels.find((l) => l.id === entry.levelId))
+    .find((level) => level !== undefined && statusOf(progress, level.id, level.revision) !== 'completed')
+  if (next === undefined) return undefined
+  const unread =
+    lessonFor(next.id) !== undefined &&
+    !lessonSeen(next.id) &&
+    statusOf(progress, next.id, next.revision) === 'notStarted'
+  return `${unread ? 'lesson' : 'level'}:${next.id}`
+}
+
+/** A book station: the introduction before a level (ADR-046, ADR-048). */
+function LessonStation({
+  node,
+  progress,
+  levels,
+  suggested,
+}: {
+  node: NodePlacement
+  progress: ProgressState
+  levels: readonly Level[]
+  suggested: boolean
+}) {
+  const lesson = lessonFor(node.levelId)
+  if (lesson === undefined) return null
+  const seen = lessonSeen(node.levelId)
+  const done = lessonDone(node.levelId, (id) => {
+    const level = levels.find((l) => l.id === id)
+    return level !== undefined && statusOf(progress, id, level.revision) === 'completed'
+  })
+  return (
+    <li
+      className={`station is-lesson${node.optional ? ' is-optional' : ''}${seen ? ' is-seen' : ''}${done ? ' is-done' : ''}${suggested ? ' is-suggested' : ''}`}
+      style={{ gridRow: node.row + 1, gridColumn: node.column + 1 }}
+    >
+      <a href={formatRoute({ area: 'lesson', levelId: node.levelId })} className="station-link">
+        {suggested && (
+          <img
+            className="station-panda"
+            src={SPRITE_URLS['panda-south-happy']}
+            alt=""
+            width="40"
+            height="40"
+          />
+        )}
+        <span className="station-mark" aria-hidden="true">
+          <Icon name="book" />
+        </span>
+        <span className="station-title">
+          <span className="visually-hidden">{t('learn.lessonStation')} </span>
+          {lesson.title}
+          <span className="visually-hidden">
+            {[
+              '',
+              t(seen ? 'learn.lessonSeen' : 'learn.lessonUnseen'),
+              ...(done ? [t('learn.lessonDone')] : []),
+              ...(suggested ? [t('learn.suggested')] : []),
+            ].join(', ')}
+          </span>
+        </span>
+      </a>
+    </li>
+  )
 }
 
 function Station({
@@ -103,13 +168,12 @@ function Station({
 }) {
   const status = statusOf(progress, level.id, level.revision)
   const updated = newVersionAvailable(progress, level.id, level.revision)
-  const entryHref = useLevelEntryHref()
   return (
     <li
       className={`station status-${status}${node.optional ? ' is-optional' : ''}${suggested ? ' is-suggested' : ''}`}
       style={{ gridRow: node.row + 1, gridColumn: node.column + 1 }}
     >
-      <a href={entryHref(level)} className="station-link">
+      <a href={formatRoute({ area: 'level', levelId: level.id, view: 'task' })} className="station-link">
         {suggested && (
           <img
             className="station-panda"
@@ -158,7 +222,7 @@ function Station({
 export function PathMap() {
   const library = useLevelLibrary((s) => s)
   const progress = useProgress((s) => s)
-  const suggested = suggestedLevel(library.builtIn, progress)
+  const suggested = suggestedStation(library.builtIn, progress)
   return (
     <div className="path-map">
       {LAYOUT.map((chapterLayout, index) => {
@@ -168,7 +232,8 @@ export function PathMap() {
           return level === undefined ? undefined : statusOf(progress, level.id, level.revision)
         }
         const headingId = `chapter-${chapter.id}`
-        const done = nodes.filter((n) => {
+        const levelNodes = nodes.filter((n) => n.kind === 'level')
+        const done = levelNodes.filter((n) => {
           const level = findLevel(library, n.levelId)?.level
           return level !== undefined && statusOf(progress, level.id, level.revision) === 'completed'
         }).length
@@ -179,7 +244,7 @@ export function PathMap() {
                 <span className="chapter-number">{t('learn.chapter', { n: index + 1 })}</span> {chapter.title}
               </h3>
               <p>{chapter.intro}</p>
-              <p className="muted">{t('learn.chapterProgress', { done, total: nodes.length })}</p>
+              <p className="muted">{t('learn.chapterProgress', { done, total: levelNodes.length })}</p>
             </div>
             <div className="path-grid">
               <svg
@@ -224,15 +289,26 @@ export function PathMap() {
                 }}
               >
                 {nodes.map((node) => {
+                  const key = `${node.kind}:${node.levelId}`
+                  if (node.kind === 'lesson')
+                    return (
+                      <LessonStation
+                        key={key}
+                        node={node}
+                        progress={progress}
+                        levels={library.builtIn}
+                        suggested={key === suggested}
+                      />
+                    )
                   const level = findLevel(library, node.levelId)?.level
                   if (level === undefined) return null
                   return (
                     <Station
-                      key={node.levelId}
+                      key={key}
                       node={node}
                       level={level}
                       progress={progress}
-                      suggested={node.levelId === suggested}
+                      suggested={key === suggested}
                     />
                   )
                 })}

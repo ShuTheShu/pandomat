@@ -42,6 +42,11 @@ export interface Workspace {
    * versions), its progress and its session (results, revealed hints, guide) are gone.
    */
   resetLevel(levelId: string): void
+  /**
+   * "Nochmal allein versuchen" (ADR-048): an empty program and a fresh session for the level, but
+   * the level stays completed.
+   */
+  retryLevel(levelId: string): void
 }
 
 export interface WorkspaceDeps {
@@ -174,6 +179,11 @@ export function createWorkspace(deps: WorkspaceDeps): Workspace {
       for (const project of Object.values(projects.getState().projects))
         if (project.level?.id === levelId) projects.getState().remove(project.id)
       progress.getState().forget(levelId)
+      workspace.dropLevelSession(levelId)
+    },
+    retryLevel: (levelId) => {
+      for (const project of Object.values(projects.getState().projects))
+        if (project.level?.id === levelId) projects.getState().remove(project.id)
       workspace.dropLevelSession(levelId)
     },
     reloadProject: (id) => {

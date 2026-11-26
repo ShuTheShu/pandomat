@@ -23,6 +23,7 @@ import { verdictLabel, wordText } from '../program/acceptor-labels'
 import { stateName } from '../program/labels'
 import { criterionText } from './criteria'
 import { DirectPlay } from './DirectPlay'
+import { actionsAvailableAt } from '../../state/learn-path'
 import { WordList } from './WordList'
 
 interface Props {
@@ -266,7 +267,14 @@ export function LevelStage({ level, session, program, simulation, onDebug }: Pro
             ? {}
             : { acceptor: { alphabet: spec.alphabet, stateName: (id: string) => stateName(automaton, id) } })}
         />
-        {direct && <DirectPlay testCase={testCase} session={session} simulation={simulation} />}
+        {direct && (
+          <DirectPlay
+            testCase={testCase}
+            session={session}
+            simulation={simulation}
+            actions={actionsAvailableAt(level.id)}
+          />
+        )}
         {!direct && (
           <div className="test-bar" role="group" aria-label={t('learn.testControls')}>
             {running ? (

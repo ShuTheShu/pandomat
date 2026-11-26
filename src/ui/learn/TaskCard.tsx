@@ -1,7 +1,7 @@
 // The task of a level: a line from the panda, the exact task and the way back to the introduction of
 // the level (ADR-046). Tips moved into "Hilfe" (ADR-047).
 import { t } from '../../i18n'
-import { demo } from '../../state/hooks'
+import { watchDemo } from '../../state/hooks'
 import { lessonFor } from '../../state/lessons'
 import { formatRoute } from '../../state/navigation'
 import { SPRITE_URLS } from '../../render/sprite-urls'
@@ -53,7 +53,7 @@ export function TaskCard({
               type="button"
               className="button"
               onClick={() => {
-                demo().getState().start(level.id)
+                watchDemo(level.id)
               }}
             >
               <Icon name="play" />

@@ -25,6 +25,7 @@ import {
   useProgramEditor,
   useProgress,
   useSimulation,
+  watchDemo,
   type LevelSessionStoreApi,
   type ProgramEditorStoreApi,
   type SimulationStoreApi,
@@ -233,7 +234,7 @@ export function GuidePanel(props: Props) {
     navigationStore().getState().navigate({ area: 'level', levelId: level.id, view: target })
   }
   const startDemo = () => {
-    demoStore().getState().start(level.id)
+    watchDemo(level.id)
   }
 
   const hintTexts = level.acceptor === undefined ? RUN_HINT_TEXT : RUN_HINT_TEXT_WORDS

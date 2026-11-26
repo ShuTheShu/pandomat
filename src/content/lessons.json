@@ -24,15 +24,32 @@
             "views": ["table"],
             "automaton": {
               "startStateId": "a1",
-              "states": [{ "id": "a1", "name": "Zustand 1", "selectedSensors": [] }],
+              "states": [
+                {
+                  "id": "a1",
+                  "name": "Zustand 1",
+                  "selectedSensors": []
+                }
+              ],
               "transitions": [
-                { "id": "at1", "from": "a1", "to": "STOP", "conditions": {}, "actions": ["turnLeft"] }
+                {
+                  "id": "at1",
+                  "from": "a1",
+                  "to": "STOP",
+                  "conditions": {},
+                  "actions": ["turnLeft"]
+                }
               ]
             }
           },
           "task": {
             "text": "Ändere bei „Aktion“ den Eintrag auf „Rechts drehen“. Jetzt dreht sich der Panda andersherum.",
-            "done": { "type": "action", "state": 0, "rule": 0, "action": "turnRight" }
+            "done": {
+              "type": "action",
+              "state": 0,
+              "rule": 0,
+              "action": "turnRight"
+            }
           }
         },
         {
@@ -60,12 +77,32 @@
             "automaton": {
               "startStateId": "b1",
               "states": [
-                { "id": "b1", "name": "Drehen", "selectedSensors": [] },
-                { "id": "b2", "name": "Gehen", "selectedSensors": [] }
+                {
+                  "id": "b1",
+                  "name": "Drehen",
+                  "selectedSensors": []
+                },
+                {
+                  "id": "b2",
+                  "name": "Gehen",
+                  "selectedSensors": []
+                }
               ],
               "transitions": [
-                { "id": "bt1", "from": "b1", "to": "b2", "conditions": {}, "actions": ["turnRight"] },
-                { "id": "bt2", "from": "b2", "to": "STOP", "conditions": {}, "actions": ["move"] }
+                {
+                  "id": "bt1",
+                  "from": "b1",
+                  "to": "b2",
+                  "conditions": {},
+                  "actions": ["turnRight"]
+                },
+                {
+                  "id": "bt2",
+                  "from": "b2",
+                  "to": "STOP",
+                  "conditions": {},
+                  "actions": ["move"]
+                }
               ]
             }
           }
@@ -80,15 +117,30 @@
             "views": ["table"],
             "automaton": {
               "startStateId": "c1",
-              "states": [{ "id": "c1", "name": "Zustand 1", "selectedSensors": [] }],
+              "states": [
+                {
+                  "id": "c1",
+                  "name": "Zustand 1",
+                  "selectedSensors": []
+                }
+              ],
               "transitions": [
-                { "id": "ct1", "from": "c1", "to": "STOP", "conditions": {}, "actions": ["move"] }
+                {
+                  "id": "ct1",
+                  "from": "c1",
+                  "to": "STOP",
+                  "conditions": {},
+                  "actions": ["move"]
+                }
               ]
             }
           },
           "task": {
             "text": "Lege einen zweiten Zustand an – mit „Zustand hinzufügen“ oder mit „+ Neuer Zustand“ beim Folgezustand.",
-            "done": { "type": "stateCount", "min": 2 }
+            "done": {
+              "type": "stateCount",
+              "min": 2
+            }
           }
         },
         {
@@ -103,18 +155,41 @@
             "automaton": {
               "startStateId": "d1",
               "states": [
-                { "id": "d1", "name": "Zustand 1", "selectedSensors": [] },
-                { "id": "d2", "name": "Zustand 2", "selectedSensors": [] }
+                {
+                  "id": "d1",
+                  "name": "Zustand 1",
+                  "selectedSensors": []
+                },
+                {
+                  "id": "d2",
+                  "name": "Zustand 2",
+                  "selectedSensors": []
+                }
               ],
               "transitions": [
-                { "id": "dt1", "from": "d1", "to": "d2", "conditions": {}, "actions": ["turnLeft"] },
-                { "id": "dt2", "from": "d2", "to": "STOP", "conditions": {}, "actions": ["turnLeft"] }
+                {
+                  "id": "dt1",
+                  "from": "d1",
+                  "to": "d2",
+                  "conditions": {},
+                  "actions": ["turnLeft"]
+                },
+                {
+                  "id": "dt2",
+                  "from": "d2",
+                  "to": "STOP",
+                  "conditions": {},
+                  "actions": ["turnLeft"]
+                }
               ]
             }
           },
           "task": {
             "text": "Gib „Zustand 1“ einen eigenen Namen.",
-            "done": { "type": "renamed", "state": 0 }
+            "done": {
+              "type": "renamed",
+              "state": 0
+            }
           }
         },
         {
@@ -150,20 +225,30 @@
             "views": ["table"],
             "automaton": {
               "startStateId": "e1",
-              "states": [{ "id": "e1", "name": "Umschauen", "selectedSensors": ["rockFront"] }],
+              "states": [
+                {
+                  "id": "e1",
+                  "name": "Umschauen",
+                  "selectedSensors": ["rockFront"]
+                }
+              ],
               "transitions": [
                 {
                   "id": "et1",
                   "from": "e1",
                   "to": "e1",
-                  "conditions": { "rockFront": false },
+                  "conditions": {
+                    "rockFront": false
+                  },
                   "actions": ["turnRight"]
                 },
                 {
                   "id": "et2",
                   "from": "e1",
                   "to": "STOP",
-                  "conditions": { "rockFront": true },
+                  "conditions": {
+                    "rockFront": true
+                  },
                   "actions": []
                 }
               ]
@@ -227,27 +312,42 @@
             "views": ["table"],
             "automaton": {
               "startStateId": "f1",
-              "states": [{ "id": "f1", "name": "Umschauen", "selectedSensors": ["rockFront", "onBlossom"] }],
+              "states": [
+                {
+                  "id": "f1",
+                  "name": "Umschauen",
+                  "selectedSensors": ["rockFront", "onBlossom"]
+                }
+              ],
               "transitions": [
                 {
                   "id": "ft1",
                   "from": "f1",
                   "to": "f1",
-                  "conditions": { "rockFront": false, "onBlossom": "any" },
+                  "conditions": {
+                    "rockFront": false,
+                    "onBlossom": "any"
+                  },
                   "actions": ["turnRight"]
                 },
                 {
                   "id": "ft2",
                   "from": "f1",
                   "to": "STOP",
-                  "conditions": { "rockFront": true, "onBlossom": true },
+                  "conditions": {
+                    "rockFront": true,
+                    "onBlossom": true
+                  },
                   "actions": ["pickBlossom"]
                 },
                 {
                   "id": "ft3",
                   "from": "f1",
                   "to": "STOP",
-                  "conditions": { "rockFront": true, "onBlossom": false },
+                  "conditions": {
+                    "rockFront": true,
+                    "onBlossom": false
+                  },
                   "actions": []
                 }
               ]
@@ -289,23 +389,41 @@
             "automaton": {
               "startStateId": "g1",
               "states": [
-                { "id": "g1", "name": "Drehen", "selectedSensors": [] },
-                { "id": "g2", "name": "Laufen", "selectedSensors": ["rockFront"] }
+                {
+                  "id": "g1",
+                  "name": "Drehen",
+                  "selectedSensors": []
+                },
+                {
+                  "id": "g2",
+                  "name": "Laufen",
+                  "selectedSensors": ["rockFront"]
+                }
               ],
               "transitions": [
-                { "id": "gt1", "from": "g1", "to": "g2", "conditions": {}, "actions": ["turnLeft"] },
+                {
+                  "id": "gt1",
+                  "from": "g1",
+                  "to": "g2",
+                  "conditions": {},
+                  "actions": ["turnLeft"]
+                },
                 {
                   "id": "gt2",
                   "from": "g2",
                   "to": "g2",
-                  "conditions": { "rockFront": false },
+                  "conditions": {
+                    "rockFront": false
+                  },
                   "actions": ["move"]
                 },
                 {
                   "id": "gt3",
                   "from": "g2",
                   "to": "STOP",
-                  "conditions": { "rockFront": true },
+                  "conditions": {
+                    "rockFront": true
+                  },
                   "actions": []
                 }
               ]
@@ -313,8 +431,595 @@
           },
           "task": {
             "text": "Schalte das Beispiel auf „Graph“ um und finde die Schleife.",
-            "done": { "type": "view", "view": "graph" }
+            "done": {
+              "type": "view",
+              "view": "graph"
+            }
           }
+        }
+      ]
+    },
+    {
+      "levelId": "L10-erste-schritte",
+      "title": "Willkommen im Garten",
+      "lead": "Hier lernst du den Panda kennen. Er wohnt in einem Garten, und du hilfst ihm bei seinen Aufgaben.",
+      "sections": [
+        {
+          "heading": "Der Garten",
+          "paragraphs": [
+            "Der Garten ist in Felder eingeteilt, wie ein Schachbrett.",
+            "Auf den Feldern stehen Dinge: Blüten, Felsen und Bonsais. Am Anfang brauchst du nur die Blüten."
+          ],
+          "figure": {
+            "kind": "objects",
+            "objects": ["panda", "blossom", "rock", "bonsai"]
+          }
+        },
+        {
+          "heading": "Was der Panda tun kann",
+          "terms": ["aktion"],
+          "paragraphs": [
+            "Unter der Welt gibt es Knöpfe. Jeder Knopf ist eine Aktion.",
+            "Drückst du einen Knopf, macht der Panda genau das – einmal.",
+            "Am Anfang gibt es nur zwei Knöpfe. Weitere lernst du in den nächsten Leveln kennen."
+          ],
+          "figure": {
+            "kind": "controls",
+            "controls": ["move", "pickBlossom"]
+          },
+          "play": {
+            "world": {
+              "width": 5,
+              "height": 3,
+              "topology": "torus",
+              "panda": {
+                "x": 0,
+                "y": 1,
+                "direction": "east"
+              },
+              "rocks": [],
+              "bonsais": [],
+              "blossoms": [
+                {
+                  "x": 2,
+                  "y": 1
+                }
+              ]
+            },
+            "actions": ["move", "pickBlossom"]
+          },
+          "task": {
+            "text": "Lauf zur Blüte und heb sie auf.",
+            "done": {
+              "type": "world",
+              "all": [
+                {
+                  "type": "noBlossomsRemaining"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "heading": "Fertig!",
+          "paragraphs": [
+            "Ist der Panda am Ziel, drückst du „Fertig – Panda hält an“. Dann wird geprüft, ob die Aufgabe geschafft ist.",
+            "Vertan? Kein Problem: Du kannst jederzeit zurück oder neu anfangen."
+          ],
+          "figure": {
+            "kind": "controls",
+            "controls": ["finish", "undo", "restart"]
+          }
+        },
+        {
+          "heading": "Wenn du nicht weiterweißt",
+          "paragraphs": [
+            "Über der Welt sagt dir der Panda, was er möchte. Darunter steht die genaue Aufgabe.",
+            "Der Knopf „Hilfe“ erklärt dir die Aufgabe noch einmal oder gibt dir einen Tipp.",
+            "Probier ruhig alles aus. Kaputt gehen kann nichts."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L11-blueten-pflanzen",
+      "title": "Der Panda als Gärtner",
+      "lead": "Der Panda ist auch ein Gärtner. Heute pflanzt er Blüten – und dafür bekommt er einen neuen Knopf.",
+      "sections": [
+        {
+          "heading": "Eine Blüte ablegen",
+          "paragraphs": [
+            "„Blüte ablegen“ legt eine Blüte genau auf das Feld, auf dem der Panda steht.",
+            "Blüten hat der Panda immer genug dabei. Er muss vorher keine aufheben.",
+            "Auf einem Feld hat nur eine Blüte Platz. Liegt dort schon eine, geht Ablegen nicht."
+          ],
+          "figure": {
+            "kind": "controls",
+            "controls": ["placeBlossom"]
+          },
+          "play": {
+            "world": {
+              "width": 5,
+              "height": 3,
+              "topology": "torus",
+              "panda": {
+                "x": 0,
+                "y": 1,
+                "direction": "east"
+              },
+              "rocks": [],
+              "bonsais": [],
+              "blossoms": []
+            },
+            "actions": ["move", "pickBlossom", "placeBlossom"]
+          },
+          "task": {
+            "text": "Leg auf dein Feld und auf das Feld vor dir je eine Blüte.",
+            "done": {
+              "type": "world",
+              "all": [
+                {
+                  "type": "blossomAt",
+                  "x": 0,
+                  "y": 1
+                },
+                {
+                  "type": "blossomAt",
+                  "x": 1,
+                  "y": 1
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "levelId": "L12-um-die-ecke",
+      "title": "Drehen und Blickrichtung",
+      "lead": "Bisher ging es immer nur geradeaus. Jetzt kann sich der Panda drehen – und kommt überall hin.",
+      "sections": [
+        {
+          "heading": "Wohin schaut der Panda?",
+          "terms": ["blickrichtung"],
+          "paragraphs": [
+            "Der Panda schaut immer in eine von vier Richtungen. Du erkennst sie an seinem Bild.",
+            "„Vorwärts“ geht immer dorthin, wohin er gerade schaut."
+          ],
+          "figure": {
+            "kind": "facing"
+          }
+        },
+        {
+          "heading": "Links und rechts drehen",
+          "paragraphs": [
+            "Eine Drehung ist eine Vierteldrehung. Der Panda bleibt dabei auf seinem Feld.",
+            "Links und rechts gelten vom Panda aus. Schaut er nach unten zu dir, ist sein Links für dich rechts.",
+            "Zweimal drehen, und er schaut in die andere Richtung."
+          ],
+          "figure": {
+            "kind": "controls",
+            "controls": ["turnLeft", "turnRight"]
+          },
+          "play": {
+            "world": {
+              "width": 5,
+              "height": 3,
+              "topology": "torus",
+              "panda": {
+                "x": 2,
+                "y": 1,
+                "direction": "north"
+              },
+              "rocks": [],
+              "bonsais": [],
+              "blossoms": [
+                {
+                  "x": 3,
+                  "y": 1
+                }
+              ]
+            },
+            "actions": ["move", "turnLeft", "turnRight", "pickBlossom", "placeBlossom"]
+          },
+          "task": {
+            "text": "Dreh den Panda zur Blüte, geh hin und heb sie auf.",
+            "done": {
+              "type": "world",
+              "all": [
+                {
+                  "type": "noBlossomsRemaining"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "levelId": "L13-bonsai-schubsen",
+      "title": "Bäume im Kübel",
+      "lead": "Im Garten stehen kleine Bäume in Kübeln. Der Panda ist stark genug, um sie zu schieben.",
+      "sections": [
+        {
+          "heading": "Bonsais schieben",
+          "terms": ["bonsai"],
+          "paragraphs": [
+            "Läuft der Panda gegen einen Bonsai, rutscht der Bonsai ein Feld weiter. Der Panda geht mit.",
+            "Das klappt nur, wenn hinter dem Bonsai Platz ist. Steht dort ein Felsen, geht es nicht.",
+            "Felsen lassen sich nie schieben."
+          ],
+          "figure": {
+            "kind": "objects",
+            "objects": ["bonsai", "rock"]
+          },
+          "play": {
+            "world": {
+              "width": 5,
+              "height": 3,
+              "topology": "torus",
+              "panda": {
+                "x": 0,
+                "y": 1,
+                "direction": "east"
+              },
+              "rocks": [
+                {
+                  "x": 4,
+                  "y": 1
+                }
+              ],
+              "bonsais": [
+                {
+                  "x": 1,
+                  "y": 1
+                }
+              ],
+              "blossoms": []
+            },
+            "actions": ["move", "turnLeft", "turnRight", "pickBlossom", "placeBlossom"]
+          },
+          "task": {
+            "text": "Schieb den Bonsai genau ein Feld weiter.",
+            "done": {
+              "type": "world",
+              "all": [
+                {
+                  "type": "bonsaiAt",
+                  "x": 2,
+                  "y": 1
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "levelId": "L14-ueber-den-rand",
+      "title": "Ein Garten ohne Ende",
+      "lead": "Der Garten hat ein Geheimnis: Er hört nirgends auf.",
+      "sections": [
+        {
+          "heading": "Ein Garten ohne Mauer",
+          "terms": ["rand"],
+          "paragraphs": [
+            "Geht der Panda rechts aus dem Garten hinaus, kommt er links wieder herein.",
+            "Oben und unten ist es genauso. So eine Welt heißt Torus. Ein Torus hat die Form eines Donuts.",
+            "Manchmal ist der Weg über den Rand sogar der kürzeste."
+          ],
+          "play": {
+            "world": {
+              "width": 5,
+              "height": 3,
+              "topology": "torus",
+              "panda": {
+                "x": 4,
+                "y": 1,
+                "direction": "east"
+              },
+              "rocks": [],
+              "bonsais": [],
+              "blossoms": [
+                {
+                  "x": 0,
+                  "y": 1
+                }
+              ]
+            },
+            "actions": ["move", "turnLeft", "turnRight", "pickBlossom", "placeBlossom"]
+          },
+          "task": {
+            "text": "Geh rechts aus dem Garten hinaus und heb die Blüte auf.",
+            "done": {
+              "type": "world",
+              "all": [
+                {
+                  "type": "noBlossomsRemaining"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "levelId": "L20-versteckte-bluete",
+      "title": "Was steht vor dem Panda?",
+      "lead": "Bonsais haben manchmal ein Geheimnis. Mit einem neuen Sensor kommt der Panda ihm auf die Spur.",
+      "sections": [
+        {
+          "heading": "Der Sensor „Bonsai vorne“",
+          "terms": ["sensor-bonsai-vorne"],
+          "paragraphs": [
+            "Wie „Felsen vorne“ schaut dieser Sensor auf das Feld vor dem Panda.",
+            "So weiß der Panda, ob er gleich schieben wird.",
+            "Denk daran: Welche Sensoren ein Zustand benutzt, wählst du bei jedem Zustand selbst."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L07-durch-die-luecke",
+      "title": "Der Blick zur Seite",
+      "lead": "Bisher hat der Panda nur nach vorn geschaut. Jetzt schaut er auch zur Seite und findet so Lücken in einer Felsenwand.",
+      "sections": [
+        {
+          "heading": "Der Sensor „Felsen links“",
+          "terms": ["sensor-felsen-links"],
+          "paragraphs": [
+            "Links ist wieder vom Panda aus gemeint, nicht von dir aus.",
+            "Läuft der Panda an einer Wand entlang, meldet der Sensor immer „ja“. An einer Lücke meldet er plötzlich „nein“."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L09-spiegelbild",
+      "title": "Rechts wie links",
+      "lead": "Was links klappt, klappt auch rechts – nur gespiegelt.",
+      "sections": [
+        {
+          "heading": "Der Sensor „Felsen rechts“",
+          "terms": ["sensor-felsen-rechts"],
+          "paragraphs": [
+            "„Felsen rechts“ ist das Spiegelbild von „Felsen links“.",
+            "Hast du „Durch die Lücke“ gelöst, kennst du den Trick schon. Du musst ihn nur umdrehen."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L24-einmal-rundherum",
+      "title": "Ein Zeichen setzen",
+      "lead": "Wie findet man seinen Startplatz wieder, wenn alles gleich aussieht? Mit einem Trick wie bei Hänsel und Gretel.",
+      "sections": [
+        {
+          "heading": "Eine Blüte als Merkzeichen",
+          "terms": ["merkzeichen"],
+          "paragraphs": [
+            "Der Panda kann sich keine Orte merken. Aber er kann eine Blüte als Zeichen hinlegen.",
+            "Kommt er später wieder vorbei, meldet „Auf Blüte“: Hier war ich schon.",
+            "Hänsel und Gretel haben Brotkrumen gestreut. Blüten haben einen Vorteil: Vögel fressen sie nicht."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L25-die-dritte-bluete",
+      "title": "Zählen ohne Zahlen",
+      "lead": "Kann ein Programm zählen, obwohl es keine Zahlen kennt? Ja – mit Zuständen!",
+      "sections": [
+        {
+          "heading": "Ein Zustand für jede Zahl",
+          "terms": ["zaehlen"],
+          "paragraphs": [
+            "Ein Sensor meldet nur, was gerade da ist. Wie viele Blüten schon kamen, weiß er nicht.",
+            "Dafür gibt es Zustände: „noch keine“, „eine“, „zwei“. Jede Blüte schickt den Panda in den nächsten.",
+            "Der Zustand ist also das Gedächtnis des Programms. Gib den Zuständen Namen, dann behältst du den Überblick."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L29-an-der-wand-entlang",
+      "title": "Der Weg durchs Labyrinth",
+      "lead": "Wie kommt man aus einem Labyrinth heraus? Mit einer einfachen Regel, die Menschen schon lange kennen.",
+      "sections": [
+        {
+          "heading": "Die rechte Hand an der Wand",
+          "terms": ["rechte-hand"],
+          "paragraphs": [
+            "Stell dir vor, du gehst durch ein Labyrinth und lässt die rechte Hand immer an der Wand.",
+            "Biegt die Wand ab, gehst du mit. So läufst du nie im Kreis, solange es keine Rundwege gibt.",
+            "In diesem Level übt der Panda das erst in einem Gang. Später geht es in echte Labyrinthe."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L33-ja-oder-nein",
+      "title": "Der Panda lernt lesen",
+      "lead": "Ab jetzt wird der Panda zum Leser! Er liest Beete wie Wörter und gibt am Ende eine Antwort.",
+      "sections": [
+        {
+          "heading": "Beete sind Wörter",
+          "terms": ["wort", "zeichen"],
+          "paragraphs": [
+            "Ein Beet ist eine Reihe von Feldern. Jedes Feld ist leer oder hat eine Blüte.",
+            "Wir nennen jedes Feld ein Zeichen und die ganze Reihe ein Wort. So wie Buchstaben ein Wort bilden.",
+            "In diesem Level antwortet der Panda noch mit seiner Blickrichtung: nach oben heißt Ja, nach unten heißt Nein."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L34-das-erste-zeichen",
+      "title": "Ein Automat, der nur liest",
+      "lead": "Jetzt baust du einen echten Akzeptor. Er macht nur zwei Dinge: lesen und am Ende Ja oder Nein sagen.",
+      "sections": [
+        {
+          "heading": "Lesen statt laufen",
+          "terms": ["akzeptor"],
+          "paragraphs": [
+            "Ein Akzeptor geht das Wort Zeichen für Zeichen durch. Unterwegs dreht er sich nicht und hebt nichts auf.",
+            "Die Tabelle hat für jedes Zeichen eine Spalte. In die Zelle schreibst du, in welchen Zustand es bei diesem Zeichen weitergeht."
+          ]
+        },
+        {
+          "heading": "Was gilt am Ende?",
+          "terms": ["wortende-regel"],
+          "paragraphs": [
+            "Ist das Wort zu Ende, zählt der Zustand, in dem der Panda gerade ist.",
+            "Darum legst du für jeden Zustand fest: Endet das Wort hier, heißt es Ja oder Nein.",
+            "Mit „Dieses Wort testen“ prüfst du ein Beispielwort. Du kannst auch eigene Wörter ausprobieren."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L35-irgendwo-eine-bluete",
+      "title": "Unendlich viele Wörter",
+      "lead": "Ein Akzeptor sagt nicht nur zu einem Wort Ja – sondern oft zu unendlich vielen.",
+      "sections": [
+        {
+          "heading": "Die Sprache eines Automaten",
+          "terms": ["sprache"],
+          "paragraphs": [
+            "Alle Wörter, zu denen dein Automat Ja sagt, bilden zusammen eine Sprache.",
+            "Hier sind es alle Beete mit mindestens einer Blüte. Das sind unendlich viele.",
+            "Und doch schafft dein Automat sie alle mit nur wenigen Zuständen. Ist das nicht erstaunlich?"
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L36-das-letzte-zeichen",
+      "title": "Weniger schreiben",
+      "lead": "Die Tabelle wird kürzer: Was immer gleich ist, musst du nicht mehr hinschreiben.",
+      "sections": [
+        {
+          "heading": "Vorwärts geht es von selbst",
+          "terms": ["lesen-vorwaerts"],
+          "paragraphs": [
+            "Beim Lesen geht der Panda nach jedem Zeichen ein Feld weiter. Das stand bisher in jeder Regel.",
+            "Jetzt passiert es von selbst. Du kümmerst dich nur noch um das Wichtige: In welchen Zustand geht es weiter?"
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L37-gerade-bluetenzahl",
+      "title": "Ja-Zustände",
+      "lead": "Zählen ohne Zahlen kennst du schon. Jetzt markierst du dabei die Zustände, die Ja bedeuten.",
+      "sections": [
+        {
+          "heading": "Ja-Zustände markieren",
+          "terms": ["akzeptierender-zustand"],
+          "paragraphs": [
+            "Statt bei jedem Zustand „Ende: Ja“ oder „Ende: Nein“ einzustellen, markierst du nur die Ja-Zustände.",
+            "Endet das Wort in einem anderen Zustand, heißt die Antwort Nein."
+          ]
+        },
+        {
+          "heading": "Das leere Wort",
+          "terms": ["leeres-wort"],
+          "paragraphs": [
+            "Auch ein Beet ganz ohne Felder ist ein Wort. Dann liest der Panda gar nichts.",
+            "Die Antwort hängt dann nur vom Startzustand ab. Übrigens: Null ist eine gerade Zahl!"
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L38-keine-zwei-luecken",
+      "title": "Die Falle",
+      "lead": "Manchmal steht die Antwort schon fest, bevor das Wort zu Ende ist.",
+      "sections": [
+        {
+          "heading": "Ein Zustand ohne Ausweg",
+          "terms": ["fangzustand"],
+          "paragraphs": [
+            "Kommen zwei Lücken hintereinander, ist die Antwort Nein – egal, was danach noch kommt.",
+            "Dafür gibt es eine Falle: Jedes Zeichen führt von dort wieder in die Falle.",
+            "Wer einmal drin ist, kommt nie mehr heraus. Ist die Falle kein Ja-Zustand, steht das Nein fest."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L39-nur-blueten",
+      "title": "Das stille Nein",
+      "lead": "Noch weniger schreiben: Jetzt darf eine Regel auch einfach fehlen.",
+      "sections": [
+        {
+          "heading": "Fehlende Regeln",
+          "terms": ["stilles-nein"],
+          "paragraphs": [
+            "Fehlt für ein Zeichen die Regel, hört der Panda sofort auf zu lesen. Die Antwort ist dann Nein.",
+            "So brauchst du keine Falle mehr. Das spart Zustände und Klicks."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L40-genau-zwei-blueten",
+      "title": "Auf Fehlersuche",
+      "lead": "Ein Knobel-Level für Detektive: Findest du das Wort, bei dem ein Automat irrt?",
+      "sections": [
+        {
+          "heading": "Ein Gegenbeispiel genügt",
+          "terms": ["gegenbeispiel"],
+          "paragraphs": [
+            "Ein Automat kann bei vielen Wörtern richtig liegen und trotzdem falsch sein.",
+            "Ein einziges Wort mit falscher Antwort reicht als Beweis. So ein Wort heißt Gegenbeispiel.",
+            "Probier eigene Wörter aus: Bei welchem Beet könnte dein Automat irren?"
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L42-nur-die-weissen",
+      "title": "Zwei Farben",
+      "lead": "Im Garten blüht es jetzt in zwei Farben. Der Panda lernt, sie zu unterscheiden.",
+      "sections": [
+        {
+          "heading": "Rosa und Weiß",
+          "terms": ["bluetensorte", "sensor-bluete-welche"],
+          "paragraphs": [
+            "Neben rosa Blüten gibt es jetzt auch weiße.",
+            "Der Sensor „Blüte?“ antwortet nicht nur mit ja oder nein. Er sagt: keine, rosa oder weiß.",
+            "In der Tabelle wählst du darum zwischen drei Werten."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L43-eine-weisse-dabei",
+      "title": "Ein größeres Alphabet",
+      "lead": "Mit zwei Blütenfarben bekommen auch die Wörter mehr Zeichen.",
+      "sections": [
+        {
+          "heading": "Drei Zeichen",
+          "terms": ["alphabet"],
+          "paragraphs": [
+            "Bisher gab es zwei Zeichen: leer und Blüte. Jetzt sind es drei: leer, rosa und weiß.",
+            "Alle Zeichen zusammen heißen Alphabet. Die Tabelle bekommt für jedes Zeichen eine Spalte."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L44-nach-weiss-kein-rosa",
+      "title": "Wie die Profis",
+      "lead": "Du kennst jetzt alle Werkzeuge. Ab hier schreibst du Akzeptoren so knapp wie die Profis.",
+      "sections": [
+        {
+          "heading": "Nur noch das Nötigste",
+          "paragraphs": [
+            "Wie bei „Nur Blüten“ darf eine Regel fehlen. Dann heißt es still Nein.",
+            "Überleg zuerst: Was muss sich der Panda merken? Für jede Sache, die er sich merkt, brauchst du einen Zustand."
+          ]
         }
       ]
     }

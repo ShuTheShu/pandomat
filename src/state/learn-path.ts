@@ -16,7 +16,7 @@ export { taskRetell } from '../content/task-retell'
 import { glossaryTerm } from '../content/glossary'
 import { pathEntries as entries } from '../content/learn-path'
 import { BUILTIN_LEVELS } from '../content/levels'
-import type { AcceptorStage, SensorId } from '../core/types'
+import { ACTIONS, type AcceptorStage, type ActionId, type SensorId } from '../core/types'
 
 /**
  * Sensors offered in a level of the path (tester feedback, ADR-045): one after the other, each from
@@ -46,4 +46,20 @@ export function previousAcceptorStage(levelId: string): AcceptorStage | undefine
     if (stage !== undefined) return stage
   }
   return undefined
+}
+
+/**
+ * Actions offered in a level of the path (owner feedback, ADR-049): the first direct-control level
+ * only needs "Vorwärts" and "Blüte aufheben"; "Blüte ablegen" and the turns follow when a level
+ * needs them. Levels without an `actions` list before them offer every action, so do levels off
+ * the path.
+ */
+export function actionsAvailableAt(levelId: string): readonly ActionId[] {
+  const order = entries()
+  const index = order.findIndex((e) => e.levelId === levelId)
+  if (index < 0) return ACTIONS
+  const introduced = order.slice(0, index + 1).flatMap((e) => e.actions ?? [])
+  // Every action has been introduced once the last list is done: from then on all of them.
+  const all = ACTIONS.every((a) => introduced.includes(a))
+  return all ? ACTIONS : ACTIONS.filter((a) => introduced.includes(a))
 }

@@ -23,6 +23,7 @@ import { currentAutomaton, programReport } from '../../state/program-editor'
 import { statusOf } from '../../state/progress'
 import { Icon } from '../icons'
 import { describeDiagnostic } from '../program/labels'
+import { AcceptorHelpBody, ProgramHelpBody } from '../program/ProgramHelp'
 import { criterionText } from './criteria'
 import { GuideHighlight, GuidePanel } from './GuidePanel'
 import { verdictDetail } from './LevelStage'
@@ -51,7 +52,11 @@ const TOPIC_LABELS = {
   stuck: 'levelHelp.topic.stuck',
   why: 'levelHelp.topic.why',
   error: 'levelHelp.topic.error',
+  howto: 'levelHelp.topic.howto',
 } as const satisfies Record<HelpTopic, MessageKey>
+
+const topicLabel = (topic: HelpTopic, level: Level): string =>
+  t(topic === 'howto' && level.acceptor !== undefined ? 'levelHelp.topic.howtoAcceptor' : TOPIC_LABELS[topic])
 
 /** The current situation of the level for the help: failed test and errors of the current program. */
 function useSituation(level: Level, session: LevelSessionStoreApi, program: ProgramEditorStoreApi) {
@@ -69,6 +74,7 @@ function useSituation(level: Level, session: LevelSessionStoreApi, program: Prog
     guide: level.guide !== undefined,
     failed,
     error,
+    program: !direct,
   })
   return { automaton, result, programErrors, topics, direct }
 }
@@ -106,7 +112,8 @@ function Help(props: Props) {
   // The introduction starts with the next step and ends with the level (ADR-043).
   useEffect(() => {
     if (introduce !== true) return
-    if (session.getState().helpTopic === undefined) session.getState().askHelp('stuck')
+    // Opened by the app, not asked for: it does not count as help the learner needed (ADR-048).
+    if (session.getState().helpTopic === undefined) session.getState().askHelp('stuck', { count: false })
     if (levelDone) {
       session.getState().askHelp()
       onboarding().getState().finish()
@@ -129,7 +136,7 @@ function Help(props: Props) {
             }}
           >
             <Icon name="hint" />
-            <span>{t(TOPIC_LABELS[urgent])}</span>
+            <span>{topicLabel(urgent, level)}</span>
           </button>
         )}
         <button
@@ -189,7 +196,7 @@ function Help(props: Props) {
               ask(x)
             }}
           >
-            {t(TOPIC_LABELS[x])}
+            {topicLabel(x, level)}
           </button>
         ))}
       </div>
@@ -273,6 +280,19 @@ function Answer({
       )
     case 'error':
       return <ErrorAnswer {...props} situation={situation} />
+    case 'howto': {
+      // The help that stood below the program (ADR-044), now one of the questions (ADR-048).
+      const view = props.view === 'graph' ? 'graph' : 'table'
+      return (
+        <div className="help-howto">
+          {level.acceptor === undefined ? (
+            <ProgramHelpBody view={view} />
+          ) : (
+            <AcceptorHelpBody view={view} stage={level.acceptor.stage} />
+          )}
+        </div>
+      )
+    }
   }
 }
 

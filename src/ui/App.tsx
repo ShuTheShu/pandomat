@@ -11,6 +11,7 @@ const SandboxPage = lazy(() => import('./sandbox/SandboxPage').then((m) => ({ de
 const LevelListPage = lazy(() => import('./learn/LevelListPage').then((m) => ({ default: m.LevelListPage })))
 const LevelPage = lazy(() => import('./learn/LevelPage').then((m) => ({ default: m.LevelPage })))
 const LessonPage = lazy(() => import('./learn/LessonPage').then((m) => ({ default: m.LessonPage })))
+const BookPage = lazy(() => import('./learn/BookPage').then((m) => ({ default: m.BookPage })))
 const CreateListPage = lazy(() =>
   import('./create/CreateListPage').then((m) => ({ default: m.CreateListPage })),
 )
@@ -20,11 +21,12 @@ const LevelEditorPage = lazy(() =>
 const ProjectsPage = lazy(() => import('./projects/ProjectsPage').then((m) => ({ default: m.ProjectsPage })))
 const SettingsPage = lazy(() => import('./settings/SettingsPage').then((m) => ({ default: m.SettingsPage })))
 
-type Area = 'home' | 'learn' | 'sandbox' | 'create' | 'projects' | 'settings'
+type Area = 'home' | 'learn' | 'book' | 'sandbox' | 'create' | 'projects' | 'settings'
 
 const NAV: readonly { area: Area; route: Route; label: MessageKey }[] = [
   { area: 'home', route: { area: 'home' }, label: 'navigation.home' },
   { area: 'learn', route: { area: 'learn' }, label: 'navigation.learn' },
+  { area: 'book', route: { area: 'book' }, label: 'navigation.book' },
   { area: 'sandbox', route: { area: 'sandbox', view: 'table' }, label: 'navigation.sandboxWorld' },
   { area: 'create', route: { area: 'create' }, label: 'navigation.create' },
   { area: 'projects', route: { area: 'projects' }, label: 'navigation.projects' },
@@ -40,6 +42,7 @@ function areaOf(route: Route): Area {
 const TITLES = {
   home: 'app.title',
   learn: 'navigation.learn',
+  book: 'navigation.book',
   sandbox: 'sandbox.heading',
   create: 'navigation.create',
   projects: 'navigation.projects',
@@ -58,6 +61,8 @@ function Page({ route, unknownRoute }: { route: Route; unknownRoute: boolean }) 
       return <LevelPage levelId={route.levelId} view={route.view} />
     case 'lesson':
       return <LessonPage levelId={route.levelId} />
+    case 'book':
+      return <BookPage />
     case 'create':
       return <CreateListPage />
     case 'editLevel':

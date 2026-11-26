@@ -2,15 +2,20 @@
 // up to the most concrete one when stuck in a level without a guide.
 import { describe, expect, it } from 'vitest'
 import { createLevelLibrary } from './level-library'
-import { createProgressStore } from './progress'
+import { currentAutomaton } from './program-editor'
+import { createProgressStore, statusOf } from './progress'
 import { createProjectLibrary } from './projects'
 import { createWorkspace } from './workspace'
 
-function session(levelId: string) {
+function setup() {
   const progress = createProgressStore(() => '2026-11-26T10:00:00.000Z')
   const library = createLevelLibrary({ progress })
   const workspace = createWorkspace({ library, progress, projects: createProjectLibrary() })
-  return workspace.levelSession(levelId).session
+  return { progress, workspace }
+}
+
+function session(levelId: string) {
+  return setup().workspace.levelSession(levelId).session
 }
 
 describe('Hilfe in a level', () => {
@@ -43,5 +48,33 @@ describe('Hilfe in a level', () => {
     const s = session('L04-bluete-ablegen')
     s.getState().askHelp('stuck')
     expect(s.getState()).toMatchObject({ helpTopic: 'stuck', hintsShown: 0 })
+  })
+})
+
+describe('much help and "Nochmal allein versuchen" (ADR-048)', () => {
+  it('counts the demo and each new "Ich komme gar nicht weiter", not the help the app opened itself', () => {
+    const s = session('L04-bluete-ablegen')
+    s.getState().askHelp('stuck', { count: false })
+    expect(s.getState().strongHelp).toBe(0)
+    s.getState().askHelp('task')
+    s.getState().askHelp('stuck')
+    s.getState().askHelp('stuck')
+    expect(s.getState().strongHelp).toBe(1)
+    s.getState().noteDemo()
+    expect(s.getState().strongHelp).toBe(2)
+  })
+
+  it('empties the program and the session but keeps the level completed', () => {
+    const { progress, workspace } = setup()
+    const id = 'L04-bluete-ablegen'
+    const first = workspace.levelSession(id)
+    first.program.getState().addTransition('s1', 'STOP')
+    first.session.getState().noteDemo()
+    progress.getState().markCompleted(id, 1)
+    workspace.retryLevel(id)
+    const fresh = workspace.levelSession(id)
+    expect(currentAutomaton(fresh.program.getState()).transitions).toEqual([])
+    expect(fresh.session.getState().strongHelp).toBe(0)
+    expect(statusOf(progress.getState(), id, 1)).toBe('completed')
   })
 })

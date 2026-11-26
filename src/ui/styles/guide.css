@@ -208,8 +208,15 @@
   z-index: 5;
 }
 
-.sandbox-program:has(.guide-panel) {
+.sandbox-program:has(.guide-panel:not(.help-panel)) {
   scroll-padding-top: 13rem;
+}
+
+/* "Hilfe" (ADR-047) is not sticky: with its questions and answers it can be taller than a tablet in
+   landscape and would cover the table for good (found in E2E, ADR-048). The step itself stands next
+   to the element anyway. */
+.sandbox-program .guide-panel.help-panel {
+  position: static;
 }
 
 .guide-pointer.is-text {

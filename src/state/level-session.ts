@@ -62,6 +62,8 @@ export interface LevelSessionState {
   /** "Hilfe" (ADR-047): open or closed, and the question chosen in it. */
   readonly helpOpen: boolean
   readonly helpTopic: HelpTopic | undefined
+  /** Demo or "Ich komme gar nicht weiter" in this visit (ADR-048): much help encourages trying alone. */
+  readonly strongHelp: number
 }
 
 /** Id of the learner's own word among the test worlds of an acceptor level. */
@@ -82,8 +84,10 @@ export interface LevelSessionActions {
    * Opens "Hilfe", with a question when given. The first "Gib mir einen Tipp" reveals the first hint;
    * "Ich komme gar nicht weiter" without a guide reveals every hint up to the most concrete one.
    */
-  askHelp(topic?: HelpTopic): void
+  askHelp(topic?: HelpTopic, options?: { readonly count?: boolean }): void
   closeHelp(): void
+  /** The demo of this level started (it runs in a session of its own). */
+  noteDemo(): void
 }
 
 export type LevelSessionStore = LevelSessionState & LevelSessionActions
@@ -232,10 +236,11 @@ export function createLevelSession(
     guideConfirmed: [],
     helpOpen: false,
     helpTopic: undefined,
+    strongHelp: 0,
     confirmGuideStep: (index) => {
       if (!get().guideConfirmed.includes(index)) set({ guideConfirmed: [...get().guideConfirmed, index] })
     },
-    askHelp: (topic) => {
+    askHelp: (topic, options) => {
       const hints = level().hints?.length ?? 0
       const hintsShown =
         topic === 'hint' && get().hintsShown === 0
@@ -243,7 +248,14 @@ export function createLevelSession(
           : topic === 'stuck' && stuckHelp({ guide: level().guide !== undefined, hints }) === 'lastHint'
             ? hints
             : get().hintsShown
-      set({ helpOpen: true, helpTopic: topic ?? get().helpTopic, hintsShown })
+      // Asking for the next step counts once per question, not per click on the same answer.
+      const again = get().helpOpen && get().helpTopic === 'stuck'
+      const counted = options?.count !== false && topic === 'stuck' && !again
+      const strongHelp = get().strongHelp + (counted ? 1 : 0)
+      set({ helpOpen: true, helpTopic: topic ?? get().helpTopic, hintsShown, strongHelp })
+    },
+    noteDemo: () => {
+      set({ strongHelp: get().strongHelp + 1 })
     },
     closeHelp: () => {
       set({ helpOpen: false })

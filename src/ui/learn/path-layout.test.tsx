@@ -66,6 +66,38 @@ describe('learning path map layout (ADR-035)', () => {
       expect(occupied.has(`${String(d.row)}/${String(d.column)}`)).toBe(false)
   })
 
+  it('puts an introduction as a book station right before its level, also before a branch (ADR-048)', () => {
+    const [a] = layoutPath(
+      [chapter('a', [{ levelId: 'm1' }, { levelId: 'm2' }, { levelId: 'o1', optional: true }])],
+      new Set(['m2', 'o1']),
+    )
+    expect(a?.nodes.map((n) => [n.kind, n.levelId, n.row, n.column, n.number])).toEqual([
+      ['level', 'm1', 0, 0, 1],
+      ['lesson', 'm2', 1, 1, undefined],
+      ['level', 'm2', 2, 0, 2],
+      ['lesson', 'o1', 2, 2, undefined],
+      ['level', 'o1', 3, 2, undefined],
+    ])
+    // The way into a level from its book is walked once the level is started (no level before it).
+    expect(a?.connectors.map((c) => [c.kind, c.fromLevelId, c.toLevelId])).toEqual([
+      ['main', 'm1', 'm2'],
+      ['main', undefined, 'm2'],
+      ['branch', 'm2', 'o1'],
+      ['branch', undefined, 'o1'],
+    ])
+  })
+
+  it('places a book station before every level with an introduction of the real path', () => {
+    const lessons = new Set(['L04-bluete-ablegen', 'L40-genau-zwei-blueten'])
+    const layout = layoutPath(LEARN_PATH, lessons)
+    const books = layout.flatMap((c) => c.nodes.filter((n) => n.kind === 'lesson').map((n) => n.levelId))
+    expect(books).toEqual([...lessons])
+    for (const c of layout) {
+      const spots = c.nodes.map((n) => `${String(n.row)}/${String(n.column)}`)
+      expect(new Set(spots).size).toBe(spots.length)
+    }
+  })
+
   it('draws straight lines within a row and curves between rows', () => {
     expect(connectorPath({ from: { x: 1.5, y: 0.3 }, to: { x: 2.5, y: 0.3 }, kind: 'branch' })).toBe(
       'M 1.5 0.3 L 2.5 0.3',

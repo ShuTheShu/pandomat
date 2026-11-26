@@ -1,0 +1,214 @@
+// Pictures and small worlds of the introductions (owner feedback 26.11.2026, ADR-049): the garden,
+// its things and the buttons are shown with the real pictures and icons of the game, and a small
+// world lets learners steer the panda before the level – with exactly the buttons of the level.
+import { useState } from 'react'
+import {
+  worldTaskDone,
+  type LessonControl,
+  type LessonFigure,
+  type LessonObject,
+  type LessonPlay,
+  type LessonTask,
+} from '../../core/lesson'
+import type { ActionId } from '../../core/types'
+import { formatDiagnostic, t, type MessageKey } from '../../i18n'
+import { useSimulation } from '../../state/hooks'
+import { createLessonPlay } from '../../state/lessons'
+import { SPRITE_URLS } from '../../render/sprite-urls'
+import { Icon, type IconName } from '../icons'
+import { actionLabel } from '../program/labels'
+import { SimulationWorldPane } from '../simulation/SimulationWorldPane'
+import { ACTION_ICONS } from './DirectPlay'
+import '../styles/world-editor.css'
+
+const OBJECT_SPRITES = {
+  panda: SPRITE_URLS['panda-south'],
+  blossom: SPRITE_URLS.blossom,
+  rock: SPRITE_URLS.rock,
+  bonsai: SPRITE_URLS.bonsai,
+} as const satisfies Record<LessonObject, string>
+
+const OBJECT_TEXT = {
+  panda: { name: 'lesson.figure.object.panda', text: 'lesson.figure.object.pandaText' },
+  blossom: { name: 'lesson.figure.object.blossom', text: 'lesson.figure.object.blossomText' },
+  rock: { name: 'lesson.figure.object.rock', text: 'lesson.figure.object.rockText' },
+  bonsai: { name: 'lesson.figure.object.bonsai', text: 'lesson.figure.object.bonsaiText' },
+} as const satisfies Record<LessonObject, { name: MessageKey; text: MessageKey }>
+
+const CONTROL_TEXT = {
+  move: 'lesson.figure.control.move',
+  turnLeft: 'lesson.figure.control.turnLeft',
+  turnRight: 'lesson.figure.control.turnRight',
+  pickBlossom: 'lesson.figure.control.pickBlossom',
+  placeBlossom: 'lesson.figure.control.placeBlossom',
+  finish: 'lesson.figure.control.finish',
+  undo: 'lesson.figure.control.undo',
+  restart: 'lesson.figure.control.restart',
+} as const satisfies Record<LessonControl, MessageKey>
+
+const isAction = (c: LessonControl): c is ActionId => !['finish', 'undo', 'restart'].includes(c)
+
+function controlIcon(c: LessonControl): IconName {
+  if (isAction(c)) return ACTION_ICONS[c]
+  return c === 'finish' ? 'flag' : c === 'undo' ? 'undo' : 'reset'
+}
+
+function controlLabel(c: LessonControl): string {
+  if (isAction(c)) return actionLabel(c)
+  return t(
+    c === 'finish' ? 'learn.direct.finish' : c === 'undo' ? 'learn.direct.undo' : 'learn.direct.restart',
+  )
+}
+
+/** The panda in its four directions; west is the east picture mirrored, as in the game. */
+const FACING = [
+  { sprite: SPRITE_URLS['panda-north'], label: 'lesson.figure.facing.north', mirror: false },
+  { sprite: SPRITE_URLS['panda-east'], label: 'lesson.figure.facing.east', mirror: false },
+  { sprite: SPRITE_URLS['panda-south'], label: 'lesson.figure.facing.south', mirror: false },
+  { sprite: SPRITE_URLS['panda-east'], label: 'lesson.figure.facing.west', mirror: true },
+] as const satisfies readonly { sprite: string; label: MessageKey; mirror: boolean }[]
+
+export function Figure({ figure }: { readonly figure: LessonFigure }) {
+  switch (figure.kind) {
+    case 'objects':
+      return (
+        <dl className="lesson-figure lesson-objects">
+          {figure.objects.map((o) => (
+            <div key={o} className="lesson-figure-item">
+              <dt>
+                <img src={OBJECT_SPRITES[o]} alt="" width="56" height="56" />
+                <span>{t(OBJECT_TEXT[o].name)}</span>
+              </dt>
+              <dd>{t(OBJECT_TEXT[o].text)}</dd>
+            </div>
+          ))}
+        </dl>
+      )
+    case 'controls':
+      return (
+        <dl className="lesson-figure lesson-controls">
+          {figure.controls.map((c) => (
+            <div key={c} className="lesson-figure-item">
+              <dt>
+                {/* Looks like the button below the world, but is only a picture of it. */}
+                <span className={`lesson-button-look${c === 'finish' ? ' is-primary' : ''}`}>
+                  <Icon name={controlIcon(c)} />
+                  <span>{controlLabel(c)}</span>
+                </span>
+              </dt>
+              <dd>{t(CONTROL_TEXT[c])}</dd>
+            </div>
+          ))}
+        </dl>
+      )
+    case 'facing':
+      return (
+        <ul className="lesson-figure lesson-facing">
+          {FACING.map((f) => (
+            <li key={f.label}>
+              <img
+                src={f.sprite}
+                alt=""
+                width="56"
+                height="56"
+                style={f.mirror ? { transform: 'scaleX(-1)' } : undefined}
+              />
+              <span>{t(f.label)}</span>
+            </li>
+          ))}
+        </ul>
+      )
+  }
+}
+
+/** A small world to steer with the buttons of the level; nothing is saved (ADR-049). */
+export function Play({
+  play,
+  task,
+  label,
+}: {
+  readonly play: LessonPlay
+  readonly task: LessonTask | undefined
+  readonly label: string
+}) {
+  const [simulation] = useState(() => createLessonPlay(play))
+  const practice = useSimulation(simulation, (s) => s.practice)
+  const steps = useSimulation(simulation, (s) => s.practiceActions)
+  const error = useSimulation(simulation, (s) => s.practiceError)
+  const world = practice ?? play.world
+  const done = task !== undefined && worldTaskDone(task.done, world)
+  const sim = () => simulation.getState()
+  return (
+    <>
+      <figure className="lesson-example lesson-play">
+        <figcaption>
+          <span className="lesson-example-label">
+            <Icon name="puzzle" />
+            {t('lesson.playLabel')}
+          </span>
+          <button
+            type="button"
+            className="tool-button lesson-reset"
+            disabled={steps === 0}
+            onClick={() => {
+              sim().reset()
+            }}
+          >
+            <Icon name="reset" />
+            <span>{t('learn.direct.restart')}</span>
+          </button>
+        </figcaption>
+        <div className="lesson-example-body" role="region" aria-label={label}>
+          <SimulationWorldPane simulation={simulation} baseWorld={play.world} heading={label} compact />
+          <div className="direct-play" role="group" aria-label={t('learn.direct.controls')}>
+            <div className="direct-play-actions">
+              {play.actions.map((action) => (
+                <button
+                  key={action}
+                  type="button"
+                  className="button direct-action"
+                  onClick={() => {
+                    sim().directAction(action)
+                  }}
+                >
+                  <Icon name={ACTION_ICONS[action]} />
+                  <span>{actionLabel(action)}</span>
+                </button>
+              ))}
+              <button
+                type="button"
+                className="tool-button"
+                disabled={steps === 0}
+                onClick={() => {
+                  sim().undoDirectAction()
+                }}
+              >
+                <Icon name="undo" />
+                <span>{t('learn.direct.undo')}</span>
+              </button>
+            </div>
+            {error !== undefined && (
+              <p className="error-text" role="alert">
+                {formatDiagnostic(error).title}: {formatDiagnostic(error).detail}
+              </p>
+            )}
+          </div>
+        </div>
+      </figure>
+      {task !== undefined && (
+        <div className={`lesson-task${done ? ' is-done' : ''}`}>
+          <p>
+            <strong>{t('lesson.task')}</strong> {task.text}
+          </p>
+          <p className="lesson-task-status" role="status">
+            {done && (
+              <>
+                <Icon name="check" /> {t('lesson.taskDone')}
+              </>
+            )}
+          </p>
+        </div>
+      )}
+    </>
+  )
+}

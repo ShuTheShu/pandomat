@@ -24,6 +24,7 @@ import { formatRoute } from '../../state/navigation'
 import { statusOf } from '../../state/progress'
 import { currentAutomaton } from '../../state/program-editor'
 import { Icon } from '../icons'
+import { TryAlone } from './TryAlone'
 import { describeDiagnostic } from '../program/labels'
 
 interface Props {
@@ -32,6 +33,8 @@ interface Props {
   readonly session: LevelSessionStoreApi
   readonly program: ProgramEditorStoreApi
   readonly simulation: SimulationStoreApi
+  /** "Nochmal allein versuchen" (ADR-048): the level with a new, empty session. */
+  readonly onRetry: () => void
 }
 
 /** Blossom petals falling once when a level is completed (ADR-035); none with reduced motion. */
@@ -42,7 +45,7 @@ const PETALS = Array.from({ length: 18 }, (_, i) => ({
   turn: 180 + ((i * 71) % 360),
 }))
 
-export function LevelSummary({ level, builtIn, session, program, simulation }: Props) {
+export function LevelSummary({ level, builtIn, session, program, simulation, onRetry }: Props) {
   const automaton = useProgramEditor(program, currentAutomaton)
   const worldResults = useLevelSession(session, (s) => s.worldResults)
   const unlocked = useLevelSession(session, (s) => canTestAll(s, automaton, level))
@@ -133,6 +136,7 @@ export function LevelSummary({ level, builtIn, session, program, simulation }: P
           <div>
             <p className="result-title">{t('learn.completedTitle')}</p>
             <p>{t('learn.completed')}</p>
+            <TryAlone level={level} session={session} onRetry={onRetry} />
             <div className="level-actions">
               {next !== undefined && (
                 <a className="button primary" href={entryHref(next)}>

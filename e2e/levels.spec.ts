@@ -80,16 +80,22 @@ test('the learning path is a garden path map with chapters, branches and a sugge
   // The section is located by its heading, not getByRole('region'): in Playwright's Firefox build a
   // region role query followed by axe on this page crashed the content process (progress.md, M5).
   const path = page.locator('section', { has: page.getByRole('heading', { level: 2, name: 'Lernpfad' }) })
-  await expect(path.locator('.station')).toHaveCount(49)
+  await expect(path.locator('.station:not(.is-lesson)')).toHaveCount(49)
+  // Every introduction is a book station of its own (ADR-048).
+  await expect(path.locator('.station.is-lesson')).toHaveCount(29)
   await expect(path.getByRole('heading', { level: 3 })).toHaveCount(9)
   await expect(path.getByRole('heading', { level: 3 }).first()).toHaveText('Kapitel 1 Den Panda kennenlernen')
   await expect(path).toContainText('0 von 49 Leveln abgeschlossen')
   // Main levels are numbered; optional "Knobel" levels branch off without a number.
   await expect(station(page, 'Erste Schritte')).toHaveAccessibleName(
-    /^Level 1: Erste Schritte\s*, Noch nicht begonnen, Schwierigkeit 0 von 5, als Nächstes empfohlen$/,
+    /^Level 1: Erste Schritte\s*, Noch nicht begonnen, Schwierigkeit 0 von 5$/,
+  )
+  // Introductions are book stations before their level; the first one is suggested (ADR-048).
+  await expect(page.getByRole('link', { name: /^Einführung: Willkommen im Garten/ })).toHaveAccessibleName(
+    /^Einführung: Willkommen im Garten\s*, noch nicht gelesen, als Nächstes empfohlen$/,
   )
   await expect(station(page, 'Lücken füllen')).toHaveAccessibleName(/^Knobel Lücken füllen\s*, /)
-  await expect(path.locator('.station.is-optional')).toHaveCount(8)
+  await expect(path.locator('.station.is-optional:not(.is-lesson)')).toHaveCount(8)
   await expect(page.getByText('automatisch in diesem Browser gespeichert')).toBeVisible()
   await expectAccessible(page, 'learn list')
 })
@@ -97,8 +103,8 @@ test('the learning path is a garden path map with chapters, branches and a sugge
 test('a direct-control level: steer the panda, take back, finish and continue', async ({ page }) => {
   // New terms are explained on a page of their own before the level (ADR-046).
   await page.goto('/#/learn')
-  await station(page, 'Erste Schritte').click()
-  await expect(page.getByRole('heading', { level: 1, name: 'Neu in diesem Level' })).toBeVisible()
+  await page.getByRole('link', { name: /^Einführung: Willkommen im Garten/ }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Willkommen im Garten' })).toBeVisible()
   await expect(page.getByText('Etwas, das der Panda tut')).toBeVisible()
   await openLevel(page, 'Erste Schritte')
   await expect(page.locator('.panda-says')).toContainText('Hallo, ich bin der Panda!')
@@ -117,7 +123,10 @@ test('a direct-control level: steer the panda, take back, finish and continue', 
   await controls.getByRole('button', { name: 'Blüte aufheben' }).click()
   await expect(controls.getByRole('alert')).toContainText('Keine Blüte hier')
   await expect(controls).toContainText('Aktionen: 0 von höchstens 20')
-  await controls.getByRole('button', { name: 'Links drehen' }).click()
+  // Only what the first level needs (ADR-049): no turning, no placing yet.
+  await expect(controls.getByRole('button', { name: 'Links drehen' })).toHaveCount(0)
+  await expect(controls.getByRole('button', { name: 'Blüte ablegen' })).toHaveCount(0)
+  await controls.getByRole('button', { name: 'Vorwärts' }).click()
   await controls.getByRole('button', { name: 'Schritt zurück' }).click()
   await expect(controls).toContainText('Aktionen: 0 von höchstens 20')
   for (let i = 0; i < 3; i++) await controls.getByRole('button', { name: 'Vorwärts' }).click()
@@ -137,7 +146,8 @@ test('a direct-control level: steer the panda, take back, finish and continue', 
     .getByRole('dialog', { name: 'Super, geschafft!' })
     .getByRole('link', { name: 'Weiter mit „Blüten pflanzen“' })
     .click()
-  await expect(page.getByRole('heading', { level: 1, name: 'Blüten pflanzen' })).toBeVisible()
+  // The next level brings a new button: its introduction comes first (ADR-046, ADR-049).
+  await expect(page.getByRole('heading', { level: 1, name: 'Der Panda als Gärtner' })).toBeVisible()
 })
 
 test('a direct-control level caps the actions at the step limit', async ({ page }) => {
@@ -288,7 +298,7 @@ test('the introduction opens "Hilfe" with the next step in the first program lev
   page,
 }) => {
   await page.goto('/#/learn')
-  await page.getByRole('button', { name: 'Einführung starten' }).click()
+  await page.getByRole('button', { name: 'Rundgang: So funktioniert die Hilfe' }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Blüte ablegen' })).toBeVisible()
   const guide = page.getByRole('region', { name: 'Hilfe', exact: true })
   await expect(guide.getByText(/So hilft dir „Hilfe“/)).toBeVisible()

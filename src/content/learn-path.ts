@@ -1,6 +1,7 @@
 // The learning path of the built-in levels (ADR-035): chapters with main levels and optional
 // "Knobel" levels that branch off the main level before them. The path map is drawn from this data
 // alone, so adding, moving or removing a level means editing learn-path.json – no graphics.
+import type { ActionId } from '../core/types'
 import data from './learn-path.json'
 
 export interface PathLevel {
@@ -9,6 +10,8 @@ export interface PathLevel {
   readonly optional?: boolean
   /** Glossary keys introduced in this level ("Neu in diesem Level"). */
   readonly concepts?: readonly string[]
+  /** Actions offered from this level on (ADR-049); the first levels offer only what they need. */
+  readonly actions?: readonly ActionId[]
 }
 
 export interface Chapter {

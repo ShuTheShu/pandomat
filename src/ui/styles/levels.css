@@ -1142,3 +1142,47 @@
   gap: var(--space-2);
   margin: var(--space-2) 0 0;
 }
+
+/* "Nochmal allein versuchen" after much help (ADR-048) */
+.try-alone {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: var(--space-2) 0;
+  padding: var(--space-2) var(--space-3);
+  border-left: 4px solid #f4a300;
+  border-radius: 8px;
+  background: #fff8e6;
+  text-align: left;
+}
+
+.try-alone p {
+  margin: 0;
+}
+
+/* Book stations: the introduction before a level (ADR-048). Square like a book, not a stepping
+   stone; blue once read, golden once every required level of the introduction is completed. */
+.station.is-lesson .station-mark {
+  border-color: #1f4f9c;
+  border-radius: 10px;
+  background: radial-gradient(circle at 35% 30%, #fff 0 45%, #eef4ff 100%);
+  color: #1f4f9c;
+}
+
+.station.is-lesson.is-optional .station-mark {
+  border-style: dashed;
+}
+
+.station.is-lesson.is-seen .station-mark {
+  background: radial-gradient(circle at 35% 30%, #dbe6fb 0 40%, #c4d5f5 100%);
+}
+
+.station.is-lesson.is-done .station-mark {
+  border-color: #8a6500;
+  background: radial-gradient(circle at 35% 30%, #fff1b8 0 35%, #e8b923 100%);
+  color: #4d3800;
+  box-shadow:
+    0 3px 0 #b08a1e,
+    0 5px 10px rgb(43 38 32 / 18%);
+}

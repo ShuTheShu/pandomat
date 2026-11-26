@@ -4,6 +4,10 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import {
   createLessonExample,
   forgetLessonSeen,
+  lessonBook,
+  lessonDone,
+  lessonFor,
+  lessonMissions,
   lessonSeen,
   levelEntryRoute,
   markLessonSeen,
@@ -69,5 +73,40 @@ describe('example of an introduction', () => {
   it('offers only the sensors of its level', () => {
     const { program } = createLessonExample(example, L04)
     expect(program.getState().availableSensors).toEqual([])
+  })
+})
+
+describe('introductions and their levels (ADR-048)', () => {
+  it('lead to their level and the following ones up to the next introduction', () => {
+    expect(lessonMissions(L04).map((m) => m.levelId)).toEqual([L04, 'L05-bonsai-schieben'])
+    // Optional levels belong to it too, but are not required.
+    const l03 = lessonMissions('L03-zwei-blueten')
+    expect(l03.map((m) => [m.levelId, m.optional === true])).toEqual([
+      ['L03-zwei-blueten', false],
+      ['L18-luecken-fuellen', true],
+      ['L19-bis-zur-bluete-schieben', false],
+    ])
+    expect(lessonMissions('L05-bonsai-schieben')).toEqual([])
+  })
+
+  it('are done once every required level is completed', () => {
+    const done = new Set(['L03-zwei-blueten'])
+    expect(lessonDone('L03-zwei-blueten', (id) => done.has(id))).toBe(false)
+    done.add('L19-bis-zur-bluete-schieben')
+    expect(lessonDone('L03-zwei-blueten', (id) => done.has(id))).toBe(true)
+  })
+
+  it('make up the book in path order, every introduction exactly once', () => {
+    const ids = lessonBook().flatMap((part) => part.lessons)
+    expect(ids[0]).toBe('L10-erste-schritte')
+    expect(new Set(ids).size).toBe(ids.length)
+    expect(ids).toContain(L04)
+  })
+
+  it('have a title of their own (owner feedback, ADR-049)', () => {
+    expect(lessonFor('L10-erste-schritte')?.title).toBe('Willkommen im Garten')
+    expect(lessonFor(L04)?.title).toBe('Dein erstes Programm')
+    // L11 brings no new term, but the new button "Blüte ablegen".
+    expect(lessonFor('L11-blueten-pflanzen')?.title).toBe('Der Panda als Gärtner')
   })
 })

@@ -30,8 +30,8 @@ test('keyboard only: load a level, write the program, run, debug and see the res
   await page.goto('/#/learn')
   await press(page, page.getByRole('button', { name: 'Hinweis ausblenden' }))
 
-  // Load the level from the path map; a new level shows its introduction first (ADR-046).
-  await press(page, page.getByRole('link', { name: /^Level \d+: Vor dem Felsen anhalten/ }))
+  // From the path map: the book station of the introduction, then the level (ADR-046, ADR-048).
+  await press(page, page.getByRole('link', { name: /^Einführung: Ein Programm für viele Welten/ }))
   await expect(page.getByRole('heading', { level: 1, name: 'Ein Programm für viele Welten' })).toBeVisible()
   await press(page, page.getByRole('link', { name: 'Ich probiere es gleich selbst' }))
   await expect(page.getByRole('heading', { level: 1, name: 'Vor dem Felsen anhalten' })).toBeVisible()

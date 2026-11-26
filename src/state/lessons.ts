@@ -5,10 +5,21 @@
 // links back to the page.
 import { lessonContent } from '../content/lessons'
 import { BUILTIN_LEVELS } from '../content/levels'
-import type { LessonExample, LessonSection } from '../core/lesson'
+import type { LessonExample, LessonPlay, LessonSection } from '../core/lesson'
+import { createAutomaton } from '../core/automaton-commands'
 import { createWorld } from '../core/world-commands'
 import { readFlag, writeFlag } from '../platform/preferences'
-import { pathEntries, pathEntry, previousAcceptorStage, sensorsAvailableAt } from './learn-path'
+import { t } from '../i18n'
+import {
+  glossaryTerm,
+  LEARN_PATH,
+  pathEntries,
+  pathEntry,
+  previousAcceptorStage,
+  sensorsAvailableAt,
+  type Chapter,
+  type PathEntry,
+} from './learn-path'
 import type { Route } from './navigation'
 import { createProgramEditorStore, currentAutomaton, type ProgramEditorState } from './program-editor'
 import type { ProgressStatus } from './progress'
@@ -17,8 +28,8 @@ import { createSimulationStore } from './simulation'
 
 export interface LessonPageContent {
   readonly levelId: string
-  /** Undefined: no text of its own, the page is called "Neu in diesem Level". */
-  readonly title: string | undefined
+  /** From lessons.json, otherwise "Neu: ‹terms›" or, for a new help stage only, "Neue Hilfestufe". */
+  readonly title: string
   readonly lead: string | undefined
   /** Terms of the level that no section explains; shown first. */
   readonly terms: readonly string[]
@@ -43,9 +54,13 @@ export function lessonFor(levelId: string): LessonPageContent | undefined {
   if (concepts.length === 0 && content === undefined && !stageIntro) return undefined
   const sections = content?.sections ?? []
   const explained = new Set(sections.flatMap((s) => s.terms ?? []))
+  const names = concepts.map((c) => glossaryTerm(c)?.term ?? c)
+  const title =
+    content?.title ??
+    (names.length > 0 ? t('lesson.newTerms', { terms: names.join(', ') }) : t('lesson.newStage'))
   return {
     levelId,
-    title: content?.title,
+    title,
     lead: content?.lead,
     terms: concepts.filter((c) => !explained.has(c)),
     sections,
@@ -114,4 +129,44 @@ export function createLessonExample(example: LessonExample, levelId: string) {
       program.setState(initial)
     },
   }
+}
+
+/**
+ * The levels an introduction leads to (ADR-048): its own level and the following ones up to the
+ * next introduction, in path order. Optional ("Knobel") levels are listed but not required.
+ */
+export function lessonMissions(levelId: string): PathEntry[] {
+  const order = pathEntries()
+  const start = order.findIndex((e) => e.levelId === levelId)
+  if (start < 0 || lessonFor(levelId) === undefined) return []
+  const missions: PathEntry[] = []
+  for (const entry of order.slice(start)) {
+    if (missions.length > 0 && lessonFor(entry.levelId) !== undefined) break
+    missions.push(entry)
+  }
+  return missions
+}
+
+/** Every required level of the introduction is completed: its chapter in the book turns golden. */
+export function lessonDone(levelId: string, completed: (levelId: string) => boolean): boolean {
+  const required = lessonMissions(levelId).filter((m) => m.optional !== true)
+  return required.length > 0 && required.every((m) => completed(m.levelId))
+}
+
+/** "Lernbuch" (ADR-048): the introductions of every chapter of the path, in path order. */
+export function lessonBook(): { readonly chapter: Chapter; readonly lessons: readonly string[] }[] {
+  const withLesson = new Set(levelsWithLesson())
+  return LEARN_PATH.map((chapter) => ({
+    chapter,
+    lessons: chapter.levels.map((l) => l.levelId).filter((id) => withLesson.has(id)),
+  })).filter((part) => part.lessons.length > 0)
+}
+
+/**
+ * A small world of an introduction to steer with the buttons (ADR-049): direct control as in the
+ * first levels, never saved, without a limit of actions.
+ */
+export function createLessonPlay(play: LessonPlay) {
+  const idle = createAutomaton('s1', '')
+  return createSimulationStore({ world: () => play.world, automaton: () => idle })
 }

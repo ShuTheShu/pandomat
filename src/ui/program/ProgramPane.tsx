@@ -39,6 +39,8 @@ interface Props {
   readonly helpAtStart?: boolean
   /** Example of an introduction (ADR-046): the editor only, without notes and help. */
   readonly example?: boolean
+  /** Levels answer "Wie baue ich ein Programm?" in "Hilfe" instead (ADR-048). */
+  readonly showHelp?: boolean
 }
 
 function targetOf(d: Diagnostic): { kind: 'state' | 'transition'; id: string } | undefined {
@@ -48,7 +50,14 @@ function targetOf(d: Diagnostic): { kind: 'state' | 'transition'; id: string } |
   return undefined
 }
 
-export function ProgramPane({ store, simulation, view, helpAtStart = true, example = false }: Props) {
+export function ProgramPane({
+  store,
+  simulation,
+  view,
+  helpAtStart = true,
+  example = false,
+  showHelp = true,
+}: Props) {
   const doc = useProgramEditor(store, currentProgram)
   const automaton = useProgramEditor(store, currentAutomaton)
   const report = useProgramEditor(store, programReport)
@@ -250,7 +259,7 @@ export function ProgramPane({ store, simulation, view, helpAtStart = true, examp
         </details>
       )}
       {/* Below the program (owner feedback, ADR-044): the table or graph comes first. */}
-      {example ? null : acceptor === undefined ? (
+      {example || !showHelp ? null : acceptor === undefined ? (
         <ProgramHelp view={view} openAtStart={helpAtStart && automaton.transitions.length === 0} />
       ) : (
         <AcceptorHelp

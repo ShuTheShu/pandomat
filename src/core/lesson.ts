@@ -3,7 +3,8 @@
 // content; this module holds their shape and the check whether a "Probier es aus" task is done. It
 // knows nothing of React or the editor store.
 import { stepDone, type GuideCheck } from './guide'
-import type { Automaton } from './types'
+import { evaluateCriterion } from './level'
+import type { ActionId, Automaton, SuccessCriterion, World } from './types'
 
 /** Program views an example can show. */
 export type LessonView = 'table' | 'graph'
@@ -16,6 +17,26 @@ export type LessonCheck =
   | Exclude<GuideCheck, { readonly type: 'confirm' } | { readonly type: 'ran' } | { readonly type: 'passed' }>
   | { readonly type: 'renamed'; readonly state: number }
   | { readonly type: 'view'; readonly view: LessonView }
+  /** A small world to steer (`play`): every goal holds in the world as the learner left it. */
+  | { readonly type: 'world'; readonly all: readonly SuccessCriterion[] }
+
+/** Things of the garden shown with their real pictures (ADR-049). */
+export type LessonObject = 'panda' | 'blossom' | 'rock' | 'bonsai'
+
+/** Buttons of direct control that a figure can explain: the actions and the bar below them. */
+export type LessonControl = ActionId | 'finish' | 'undo' | 'restart'
+
+/** A picture in a section (ADR-049): things of the garden, buttons, or the four directions. */
+export type LessonFigure =
+  | { readonly kind: 'objects'; readonly objects: readonly LessonObject[] }
+  | { readonly kind: 'controls'; readonly controls: readonly LessonControl[] }
+  | { readonly kind: 'facing' }
+
+/** A small world in which the learner steers the panda with the buttons of the level (ADR-049). */
+export interface LessonPlay {
+  readonly world: World
+  readonly actions: readonly ActionId[]
+}
 
 export interface LessonTask {
   /** What to try, e.g. "Gib dem Zustand einen eigenen Namen." */
@@ -35,6 +56,9 @@ export interface LessonSection {
   /** Glossary terms explained in this section (the rest of the level's terms come first). */
   readonly terms?: readonly string[]
   readonly example?: LessonExample
+  readonly figure?: LessonFigure
+  readonly play?: LessonPlay
+  /** Checked on `example` (program) or on `play` (world). */
   readonly task?: LessonTask
 }
 
@@ -61,7 +85,14 @@ export function lessonTaskDone(
     }
     case 'view':
       return view === check.view
+    case 'world':
+      return false
     default:
       return stepDone(check, current, { ran: false, passed: false }, false)
   }
+}
+
+/** True when the world the learner steered shows every goal of a `world` task. */
+export function worldTaskDone(check: LessonCheck, world: World): boolean {
+  return check.type === 'world' && check.all.every((c) => evaluateCriterion(c, world, false))
 }

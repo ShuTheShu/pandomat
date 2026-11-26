@@ -242,3 +242,249 @@
   min-width: 0;
   max-width: 100%;
 }
+
+/* The levels of an introduction (ADR-048) */
+.lesson-missions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.lesson-missions h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.lesson-missions ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson-mission {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+  padding: var(--space-1) var(--space-3);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+.lesson-mission .progress-status {
+  margin-left: auto;
+}
+
+.lesson-mission-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  color: var(--color-moss-dark);
+}
+
+.lesson-missions-done {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: 10px;
+  background: #fff1b8;
+  color: #4d3800;
+  font-weight: 700;
+}
+
+/* "Lernbuch" (ADR-048): the introductions like the contents of a book; golden when done. */
+.book-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-3) var(--space-5);
+}
+
+.book-icon .icon {
+  width: 4rem;
+  height: 4rem;
+  color: #1f4f9c;
+}
+
+.book-part {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.book-part h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.book-gold {
+  padding: 0.1em 0.7em;
+  border-radius: 999px;
+  background: #e8b923;
+  color: #4d3800;
+  font-size: 0.85rem;
+}
+
+.book-entries {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.book-entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid transparent;
+  border-radius: var(--radius-card);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+.book-entry a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+  font-weight: 700;
+}
+
+.book-number {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 8px;
+  background: #eef4ff;
+  color: #1f4f9c;
+}
+
+.book-meta {
+  margin-left: auto;
+  color: var(--color-ink-muted);
+  font-size: 0.9rem;
+}
+
+.book-entry.is-done {
+  border-color: #b08a1e;
+  background: linear-gradient(135deg, #fff8dc, #fff1b8);
+}
+
+.book-entry.is-done .book-number {
+  background: #e8b923;
+  color: #4d3800;
+}
+
+.book-entry.is-done .book-meta {
+  color: #4d3800;
+}
+
+.book-entry a {
+  text-decoration: none;
+}
+
+.book-entry a .book-title {
+  text-decoration: underline;
+}
+
+/* Pictures of the introductions (ADR-049): the things of the garden, the buttons, the directions. */
+.lesson-figure {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson-figure-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-card);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+.lesson-figure-item dt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 700;
+}
+
+.lesson-figure-item dd {
+  margin: 0;
+}
+
+.lesson-button-look {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 2.5rem;
+  padding: 0 var(--space-3);
+  border: 2px solid var(--color-moss);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--color-moss-dark);
+}
+
+.lesson-button-look.is-primary {
+  background: var(--color-moss);
+  color: #fff;
+}
+
+.lesson-facing {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.lesson-facing li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  border-radius: var(--radius-card);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.lesson-play .direct-play {
+  margin-top: var(--space-2);
+}
+
+@media (max-width: 640px) {
+  .lesson-facing {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Small worlds of the introductions: a few fields need no full-height stage. */
+.lesson-play .world-canvas {
+  height: 20rem;
+  min-height: 0;
+}
+
+.lesson-play .world-details {
+  display: none;
+}

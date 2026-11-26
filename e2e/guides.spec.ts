@@ -101,10 +101,13 @@ test('"Level neu beginnen" resets program, hints, guide and progress of this lev
   await expect(page.getByText(/von 49 Leveln abgeschlossen/)).toHaveText(/^0 von 49/)
 })
 
-test('"Hilfe: So baust du ein Programm" opens only the first time, below the program, with an X', async ({
+test('"Hilfe: So baust du ein Programm" in the sandbox opens only the first time, below the program, with an X', async ({
   page,
 }) => {
+  // In levels the same text answers "Wie baue ich ein Programm?" in "Hilfe" (ADR-048).
   await page.goto(`/#/learn/${L04}/table`)
+  await expect(page.locator('details.program-help')).toHaveCount(0)
+  await page.goto('/#/sandbox/table')
   const help = page.locator('details.program-help')
   await expect(help).toHaveAttribute('open', '')
   // Below the table: the rules come first.
@@ -113,8 +116,8 @@ test('"Hilfe: So baust du ein Programm" opens only the first time, below the pro
   expect(helpTop?.y ?? 0).toBeGreaterThan(tableBottom?.y ?? Infinity)
   await page.getByRole('button', { name: 'Hilfe zuklappen' }).click()
   await expect(help).not.toHaveAttribute('open', '')
-  // The next program level starts with the help folded; it opens on request.
-  await page.goto('/#/learn/L05-bonsai-schieben/table')
+  // After a reload the help starts folded; it opens on request.
+  await page.reload()
   await expect(page.getByText('Hilfe: So baust du ein Programm')).toBeVisible()
   await expect(help).not.toHaveAttribute('open', '')
   await page.getByText('Hilfe: So baust du ein Programm').click()

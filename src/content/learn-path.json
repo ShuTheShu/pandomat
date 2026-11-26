@@ -7,14 +7,17 @@
       "levels": [
         {
           "levelId": "L10-erste-schritte",
-          "concepts": ["aktion"]
+          "concepts": ["aktion"],
+          "actions": ["move", "pickBlossom"]
         },
         {
-          "levelId": "L11-blueten-pflanzen"
+          "levelId": "L11-blueten-pflanzen",
+          "actions": ["placeBlossom"]
         },
         {
           "levelId": "L12-um-die-ecke",
-          "concepts": ["blickrichtung"]
+          "concepts": ["blickrichtung"],
+          "actions": ["turnLeft", "turnRight"]
         },
         {
           "levelId": "L13-bonsai-schubsen",

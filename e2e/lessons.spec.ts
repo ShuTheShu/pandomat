@@ -25,9 +25,11 @@ async function expectAccessible(page: Page, label: string): Promise<void> {
   expect(await axeViolations(page, label)).toEqual([])
 }
 
-test('a new level shows its introduction first, the puzzle afterwards', async ({ page }) => {
+test('the book station before a level opens its introduction, the level station skips it', async ({
+  page,
+}) => {
   await page.goto('/#/learn')
-  await station(page, 'Blüte ablegen').click()
+  await page.getByRole('link', { name: /^Einführung: Dein erstes Programm/ }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Dein erstes Programm' })).toBeVisible()
   // No line about the next level: it did not help (owner feedback, ADR-047).
   await expect(page.getByText(/Danach kommt das Level/)).toHaveCount(0)
@@ -49,8 +51,11 @@ test('a new level shows its introduction first, the puzzle afterwards', async ({
   await page.goto('/#/learn/L04-bluete-ablegen/table')
   await expect(page.getByText('Noch keine Regel.')).toBeVisible()
 
-  // Seen once: the path map opens the puzzle directly; the task links back to the introduction.
+  // The book station now says it was read; the level station opens the puzzle directly.
   await page.goto('/#/learn')
+  await expect(page.getByRole('link', { name: /^Einführung: Dein erstes Programm/ })).toHaveAccessibleName(
+    /, gelesen/,
+  )
   await station(page, 'Blüte ablegen').click()
   await expect(page.getByRole('heading', { level: 1, name: 'Blüte ablegen' })).toBeVisible()
   await page.getByRole('link', { name: 'Einführung noch einmal ansehen' }).click()
@@ -164,4 +169,111 @@ test('"Hilfe" explains why a test failed and what an error means', async ({ page
   await help.getByRole('button', { name: 'Erkläre den Fehler' }).click()
   await expect(help).toContainText('Dein Programm hat einen Fehler.')
   await expect(help.getByRole('button', { name: 'Warum klappt es nicht?' })).toHaveCount(0)
+})
+
+test('"Lernbuch" lists every introduction; an introduction shows its levels and turns golden', async ({
+  page,
+}) => {
+  await page.goto('/#/learn')
+  await page
+    .getByRole('navigation', { name: 'Hauptnavigation' })
+    .getByRole('link', { name: 'Lernbuch' })
+    .click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Lernbuch' })).toBeVisible()
+  const entry = page.locator('.book-entry', { hasText: 'Dein erstes Programm' })
+  await expect(entry).toContainText('0 von 2 Aufgaben geschafft')
+  await expect(entry).not.toHaveClass(/is-done/)
+  await expectAccessible(page, 'book')
+  await entry.getByRole('link').click()
+  // Below the introduction: its levels and how far the learner got.
+  const missions = page.getByRole('region', { name: 'Aufgaben zu dieser Einführung' })
+  await expect(missions.getByRole('listitem')).toHaveCount(2)
+  await expect(missions).toContainText('Blüte ablegen')
+  await expect(missions).toContainText('Bonsai schieben')
+
+  // Solve both levels: the entry turns golden.
+  for (const [id, action] of [
+    ['L04-bluete-ablegen', 'placeBlossom'],
+    ['L05-bonsai-schieben', 'move'],
+  ] as const) {
+    await page.goto(`/#/learn/${id}/table`)
+    await page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' }).click()
+    await page.getByLabel('Aktion von Regel 1 in „Zustand 1“').selectOption(action)
+    await page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“').selectOption('STOP')
+    if ((page.viewportSize()?.width ?? 0) < 1024) await page.goto(`/#/learn/${id}/task`)
+    await page.locator('.level-stage').getByLabel('Tempo').selectOption('max')
+    await page.getByRole('button', { name: /Alle Welten testen/ }).waitFor()
+    await page.getByRole('button', { name: '„Hauptwelt“ testen' }).click()
+    await expect(page.locator('.result-banner')).toContainText('Bestanden!', { timeout: 20_000 })
+    await page.getByRole('button', { name: /Alle Welten testen/ }).click()
+    await expect(page.getByText('Level geschafft!')).toBeVisible()
+  }
+  await page.goto('/#/book')
+  await expect(entry).toHaveClass(/is-done/)
+  await expect(entry).toContainText('2 von 2 Aufgaben geschafft')
+  await page.goto('/#/learn/L04-bluete-ablegen/intro')
+  await expect(page.getByText(/Alle Aufgaben geschafft/)).toBeVisible()
+})
+
+test('"Wie baue ich ein Programm?" is a question in "Hilfe", no longer below the program', async ({
+  page,
+}) => {
+  await page.goto('/#/learn/L06-bluete-vor-felsen/table')
+  await expect(page.locator('.program-help')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Hilfe', exact: true }).click()
+  await page.getByRole('button', { name: 'Wie baue ich ein Programm?' }).click()
+  await expect(page.getByRole('region', { name: 'Hilfe', exact: true })).toContainText('Zustand')
+})
+
+test('after much help, solving the level suggests trying it again alone', async ({ page }) => {
+  await page.goto('/#/learn/L04-bluete-ablegen/table')
+  const help = page.getByRole('button', { name: 'Hilfe', exact: true })
+  if (await help.isVisible()) await help.click()
+  const stuck = page.getByRole('button', { name: 'Ich komme gar nicht weiter' })
+  const task = page.getByRole('button', { name: 'Was muss ich nochmal tun?' })
+  // "Ich komme gar nicht weiter" twice (switching to another question in between).
+  await task.click()
+  await stuck.click()
+  await task.click()
+  await stuck.click()
+  await page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' }).click()
+  await page.getByLabel('Aktion von Regel 1 in „Zustand 1“').selectOption('placeBlossom')
+  await page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“').selectOption('STOP')
+  if ((page.viewportSize()?.width ?? 0) < 1024) await page.goto('/#/learn/L04-bluete-ablegen/task')
+  await page.locator('.level-stage').getByLabel('Tempo').selectOption('max')
+  await page.getByRole('button', { name: '„Hauptwelt“ testen' }).click()
+  await expect(page.locator('.result-banner')).toContainText('Bestanden!', { timeout: 20_000 })
+  await page.getByRole('button', { name: /Alle Welten testen/ }).click()
+  const dialog = page.getByRole('dialog', { name: 'Super, geschafft!' })
+  await expect(dialog).toContainText('Du hattest viel Hilfe')
+  await dialog.getByRole('button', { name: 'Nochmal allein versuchen' }).click()
+  // An empty program, but the level stays completed.
+  await page.goto('/#/learn/L04-bluete-ablegen/table')
+  await expect(page.getByText('Noch keine Regel.')).toBeVisible()
+  await page.goto('/#/learn')
+  await expect(page.getByText(/von 49 Leveln abgeschlossen/)).toHaveText(/^1 von 49/)
+})
+
+test('the first introduction shows the garden and lets the learner steer in a small world', async ({
+  page,
+}) => {
+  await page.goto('/#/learn/L10-erste-schritte/intro')
+  await expect(page.getByRole('heading', { level: 1, name: 'Willkommen im Garten' })).toBeVisible()
+  // The things of the garden and the buttons, with their real pictures.
+  await expect(page.getByText('Bonsai im Kübel')).toBeVisible()
+  await expect(page.getByText('Der Panda hebt die Blüte auf, auf der er steht.')).toBeVisible()
+  // A small world with only the buttons of the first level.
+  const world = page.getByRole('region', { name: 'Kleiner Garten: Was der Panda tun kann' })
+  const controls = world.getByRole('group', { name: 'Panda steuern' })
+  await expect(controls.getByRole('button', { name: 'Links drehen' })).toHaveCount(0)
+  const tryIt = task(page, 'Was der Panda tun kann')
+  await expect(tryIt).not.toContainText('Geschafft!')
+  await controls.getByRole('button', { name: 'Vorwärts' }).click()
+  await controls.getByRole('button', { name: 'Vorwärts' }).click()
+  await controls.getByRole('button', { name: 'Blüte aufheben' }).click()
+  await expect(tryIt).toContainText('Geschafft!')
+  await expectAccessible(page, 'introduction L10')
+  // Nothing of it reached the level.
+  await page.goto('/#/learn/L10-erste-schritte/task')
+  await expect(page.getByRole('group', { name: 'Panda steuern' })).toContainText('Aktionen: 0 von höchstens')
 })

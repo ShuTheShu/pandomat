@@ -9,8 +9,10 @@
  * - `stuck`: "Ich komme gar nicht weiter" – the next step of the guide, or the most concrete hint.
  * - `why`: "Warum klappt es nicht?" – after a test of the current program failed.
  * - `error`: "Erkläre den Fehler" – the program has errors, or its run ended with one.
+ * - `howto`: "Wie baue ich ein Programm?" – how the editor works (formerly the help below the
+ *   program, ADR-044; owner decision 26.11.2026, ADR-048).
  */
-export type HelpTopic = 'task' | 'hint' | 'stuck' | 'why' | 'error'
+export type HelpTopic = 'task' | 'hint' | 'stuck' | 'why' | 'error' | 'howto'
 
 export interface HelpSituation {
   /** Number of staged hints of the level. */
@@ -21,6 +23,8 @@ export interface HelpSituation {
   readonly failed: boolean
   /** The program has errors, or the run of the current program ended with an error. */
   readonly error: boolean
+  /** The level has a program to build (not direct control): "Wie baue ich …?" is offered. */
+  readonly program?: boolean
 }
 
 /** The questions offered now; the ones about the current situation come first. */
@@ -31,6 +35,7 @@ export function helpTopics(s: HelpSituation): HelpTopic[] {
   topics.push('task')
   if (s.hints > 0) topics.push('hint')
   if (stuckHelp(s) !== undefined) topics.push('stuck')
+  if (s.program === true) topics.push('howto')
   return topics
 }
 
@@ -46,4 +51,21 @@ export function situational(topic: HelpTopic): boolean {
 export function stuckHelp(s: Pick<HelpSituation, 'guide' | 'hints'>): 'guide' | 'lastHint' | undefined {
   if (s.guide) return 'guide'
   return s.hints > 0 ? 'lastHint' : undefined
+}
+
+/** Help that does the work for the learner: the demo, "Schritt für Schritt", "Ich komme gar nicht weiter". */
+export interface HelpUsed {
+  /** How often the learner watched the demo or asked for the next step. */
+  readonly strong: number
+  readonly hintsShown: number
+  readonly hints: number
+}
+
+/**
+ * The learner needed much help (owner feedback, ADR-048): strong help more than once – all tips of
+ * the level count as one more. After solving such a level, the app encourages trying it alone.
+ */
+export function neededMuchHelp(h: HelpUsed): boolean {
+  const allTips = h.hints > 0 && h.hintsShown >= h.hints ? 1 : 0
+  return h.strong + allTips >= 2
 }

@@ -15,7 +15,7 @@ import { BUILTIN_LEVELS } from '../../src/content/levels'
 import { LESSONS } from '../../src/content/lessons'
 import { TASK_RETELLS } from '../../src/content/task-retell'
 import { levelMode } from '../../src/core/types'
-import { sensorsAvailableAt } from '../../src/state/learn-path'
+import { actionsAvailableAt, sensorsAvailableAt } from '../../src/state/learn-path'
 import { referenceSolutions } from './fixtures'
 
 const entries = pathEntries()
@@ -82,6 +82,19 @@ describe('built-in level content', () => {
       ).toBe(true)
       const actions = automaton?.transitions.flatMap((t) => t.actions) ?? []
       for (const tc of level.testCases) expect(actions.length).toBeLessThanOrEqual(tc.maxSteps)
+    }
+  })
+
+  it('offers actions one after the other; every reference uses only offered actions (ADR-049)', () => {
+    expect(actionsAvailableAt('L10-erste-schritte')).toEqual(['move', 'pickBlossom'])
+    expect(actionsAvailableAt('L11-blueten-pflanzen')).toEqual(['move', 'pickBlossom', 'placeBlossom'])
+    expect(actionsAvailableAt('L12-um-die-ecke')).toHaveLength(5)
+    expect(actionsAvailableAt('own-level')).toHaveLength(5)
+    for (const level of BUILTIN_LEVELS) {
+      const automaton = solutions.find((s) => s.levelId === level.id)?.automaton
+      const offered = actionsAvailableAt(level.id)
+      for (const action of automaton?.transitions.flatMap((t) => t.actions) ?? [])
+        expect(offered, `${level.id}: ${action}`).toContain(action)
     }
   })
 

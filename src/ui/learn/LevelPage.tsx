@@ -216,10 +216,9 @@ function LevelWorkspace({
         )}
         <LevelReset levelId={levelId} title={level.metadata.title} onReset={onReset} />
       </div>
-      <LevelCompleteDialog level={level} builtIn={builtIn} />
+      <LevelCompleteDialog level={level} builtIn={builtIn} session={session} onRetry={onReset} />
     </header>
   )
-  const tutorial = level.guide?.mode === 'tutorial'
   // "Hilfe" (ADR-047) with the step-by-step guide (PD-013): on wide screens above the program, on
   // phones above every view, in direct-control levels below the task.
   const stepGuide = (
@@ -262,6 +261,7 @@ function LevelWorkspace({
         session={session}
         program={program}
         simulation={simulation}
+        onRetry={onReset}
       />
     </>
   )
@@ -289,7 +289,7 @@ function LevelWorkspace({
               current={programView}
               label="sandbox.programViews"
             />
-            <ProgramPane store={program} simulation={simulation} helpAtStart={!tutorial} view={programView} />
+            <ProgramPane store={program} simulation={simulation} showHelp={false} view={programView} />
           </section>
         </div>
         <DebuggerPanel
@@ -311,7 +311,7 @@ function LevelWorkspace({
       {(view === 'table' || view === 'graph') && (
         <section className="sandbox-program" aria-labelledby="program-heading">
           <h2 id="program-heading">{t(VIEW_LABELS[view])}</h2>
-          <ProgramPane store={program} simulation={simulation} helpAtStart={!tutorial} view={view} />
+          <ProgramPane store={program} simulation={simulation} showHelp={false} view={view} />
         </section>
       )}
       {view === 'debugger' && (
@@ -330,7 +330,7 @@ function LevelWorkspace({
           <DebuggerPanel simulation={simulation} program={program} limitEditable={false} dock />
           <section className="debugger-program" aria-labelledby="debugger-program-heading">
             <h2 id="debugger-program-heading">{t('sandbox.programHeading')}</h2>
-            <ProgramPane store={program} simulation={simulation} helpAtStart={!tutorial} view="table" />
+            <ProgramPane store={program} simulation={simulation} showHelp={false} view="table" />
           </section>
         </div>
       )}

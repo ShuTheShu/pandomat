@@ -1,6 +1,7 @@
 // "So baust du ein Programm": what states and rules are, why and when to add them, and the steps
 // in table and graph (owner feedback on 1.0.0-rc.1, ADR-038). Opens by itself only the first time,
-// while the program has no rule yet; afterwards it starts folded (ADR-044). An X closes it.
+// while the program has no rule yet; afterwards it starts folded (ADR-044). An X closes it. In
+// levels the same text is the answer to "Wie baue ich ein Programm?" in "Hilfe" (ADR-048).
 import { useEffect, useId, useState, type ReactNode } from 'react'
 import type { AcceptorStage } from '../../core/types'
 import { t, type MessageKey } from '../../i18n'
@@ -56,6 +57,15 @@ function HelpFrame(props: {
 }
 
 export function ProgramHelp({ view, openAtStart }: Props) {
+  return (
+    <HelpFrame kind="program" openAtStart={openAtStart} summary={t('help.summary')}>
+      <ProgramHelpBody view={view} />
+    </HelpFrame>
+  )
+}
+
+/** The text of "So baust du ein Programm", without the folding frame. */
+export function ProgramHelpBody({ view }: { readonly view: 'table' | 'graph' }) {
   const id = useId()
   const steps =
     view === 'table'
@@ -69,7 +79,7 @@ export function ProgramHelp({ view, openAtStart }: Props) {
         ] as const)
       : (['help.graphStepSelect', 'help.graphStepConnect', 'help.graphStepEdit', 'help.stepTest'] as const)
   return (
-    <HelpFrame kind="program" openAtStart={openAtStart} summary={t('help.summary')}>
+    <>
       <p>{t('help.intro')}</p>
       <div className="help-cards">
         <section className="help-card" aria-labelledby={`${id}-state`}>
@@ -107,7 +117,7 @@ export function ProgramHelp({ view, openAtStart }: Props) {
         ))}
       </ol>
       <p className="muted">{t('help.glossaryLink')}</p>
-    </HelpFrame>
+    </>
   )
 }
 
@@ -120,6 +130,21 @@ const STAGE_HELP = {
 
 /** "So baust du einen Akzeptor" (PD-012): what the acceptor does and what this help stage shows. */
 export function AcceptorHelp({ view, stage, openAtStart }: Props & { readonly stage: AcceptorStage }) {
+  return (
+    <HelpFrame kind="acceptor" openAtStart={openAtStart} summary={t('acceptorHelp.summary')}>
+      <AcceptorHelpBody view={view} stage={stage} />
+    </HelpFrame>
+  )
+}
+
+/** The text of "So baust du einen Akzeptor", without the folding frame. */
+export function AcceptorHelpBody({
+  view,
+  stage,
+}: {
+  readonly view: 'table' | 'graph'
+  readonly stage: AcceptorStage
+}) {
   const id = useId()
   const steps =
     view === 'table'
@@ -131,7 +156,7 @@ export function AcceptorHelp({ view, stage, openAtStart }: Props & { readonly st
         ] as const)
       : (['acceptorHelp.graphStepConnect', 'acceptorHelp.graphStepEdit', 'acceptorHelp.stepTest'] as const)
   return (
-    <HelpFrame kind="acceptor" openAtStart={openAtStart} summary={t('acceptorHelp.summary')}>
+    <>
       <p>{t('acceptorHelp.intro')}</p>
       <div className="help-cards">
         <section className="help-card" aria-labelledby={`${id}-read`}>
@@ -150,6 +175,6 @@ export function AcceptorHelp({ view, stage, openAtStart }: Props & { readonly st
         ))}
       </ol>
       <p className="muted">{t('help.glossaryLink')}</p>
-    </HelpFrame>
+    </>
   )
 }

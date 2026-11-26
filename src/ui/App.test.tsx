@@ -16,7 +16,15 @@ describe('App shell', () => {
       within(nav)
         .getAllByRole('link')
         .map((a) => a.textContent),
-    ).toEqual(['Start', 'Lernen', 'Sandbox', 'Level erstellen', 'Projekte', 'Einstellungen und Hilfe'])
+    ).toEqual([
+      'Start',
+      'Lernen',
+      'Lernbuch',
+      'Sandbox',
+      'Level erstellen',
+      'Projekte',
+      'Einstellungen und Hilfe',
+    ])
     expect(within(nav).getByRole('link', { name: 'Projekte' })).toHaveAttribute('href', '#/projects')
     expect(within(nav).getByRole('link', { name: 'Einstellungen und Hilfe' })).toHaveAttribute(
       'href',
@@ -24,6 +32,7 @@ describe('App shell', () => {
     )
     expect(within(nav).getByRole('link', { name: 'Lernen' })).toHaveAttribute('href', '#/learn')
     expect(within(nav).getByRole('link', { name: 'Level erstellen' })).toHaveAttribute('href', '#/create')
+    expect(within(nav).getByRole('link', { name: 'Lernbuch' })).toHaveAttribute('href', '#/book')
     expect(screen.getByRole('link', { name: 'Lernpfad öffnen' })).toHaveAttribute('href', '#/learn')
     expect(document.title).toBe('Panda Garden')
   })

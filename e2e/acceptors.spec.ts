@@ -39,7 +39,7 @@ const L37 = 'L37-gerade-bluetenzahl'
 test('an acceptor level is solved in the DEA table and all example words are judged', async ({ page }) => {
   // The before/after of the new help stage is on the introduction of the level (ADR-046).
   await page.goto(`/#/learn/${L37}/intro`)
-  await expect(page.getByRole('heading', { level: 1, name: 'Neu in diesem Level' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Ja-Zustände' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Neue Hilfestufe in der Tabelle' })).toBeVisible()
   await openLevel(page, L37)
   await expect(page.getByRole('list', { name: 'Beispielwörter' })).toBeVisible()

@@ -1,6 +1,7 @@
 // Layout of the learning path map (ADR-035), computed from the path data alone: main levels zigzag
 // between two lanes, optional levels branch off to the third lane beside their main level. Adding
-// or removing a level in learn-path.json changes the map without any hand-made graphics.
+// or removing a level in learn-path.json changes the map without any hand-made graphics. An
+// introduction (ADR-046) is a station of its own on the way, right before its level (ADR-048).
 import type { Chapter } from '../../state/learn-path'
 
 export const PATH_COLUMNS = 3
@@ -8,6 +9,8 @@ export const PATH_COLUMNS = 3
 export const NODE_Y = 0.32
 
 export interface NodePlacement {
+  /** A level, or the introduction before the level `levelId` (book station, ADR-048). */
+  readonly kind: 'level' | 'lesson'
   readonly levelId: string
   readonly optional: boolean
   /** Number along the main path; undefined for optional levels. */
@@ -61,8 +64,14 @@ const MAIN_LANES = [0, 1] as const
 const BRANCH_LANE = 2
 const center = (column: number, row: number) => ({ x: column + 0.5, y: row + NODE_Y })
 
-/** Places every chapter; main lanes continue across chapters so the path reads as one way. */
-export function layoutPath(path: readonly Chapter[]): ChapterLayout[] {
+/**
+ * Places every chapter; main lanes continue across chapters so the path reads as one way. Levels in
+ * `lessons` get their introduction as a station right before them, on the same way.
+ */
+export function layoutPath(
+  path: readonly Chapter[],
+  lessons: ReadonlySet<string> = new Set(),
+): ChapterLayout[] {
   let mainIndex = 0
   let number = 0
   return path.map((chapter, chapterIndex) => {
@@ -73,20 +82,41 @@ export function layoutPath(path: readonly Chapter[]): ChapterLayout[] {
     let lastBranch: NodePlacement | undefined
     for (const level of chapter.levels) {
       if (level.optional === true && lastMain !== undefined) {
-        const branchRow = lastBranch === undefined ? lastMain.row : lastBranch.row + 1
+        let branchRow = lastBranch === undefined ? lastMain.row : lastBranch.row + 1
+        let from: NodePlacement = lastBranch ?? lastMain
+        if (lessons.has(level.levelId)) {
+          const book: NodePlacement = {
+            kind: 'lesson',
+            levelId: level.levelId,
+            optional: true,
+            number: undefined,
+            row: branchRow,
+            column: BRANCH_LANE,
+          }
+          connectors.push({
+            from: center(from.column, from.row),
+            to: center(book.column, book.row),
+            kind: 'branch',
+            fromLevelId: from.kind === 'level' ? from.levelId : undefined,
+            toLevelId: level.levelId,
+          })
+          nodes.push(book)
+          from = book
+          branchRow++
+        }
         const node: NodePlacement = {
+          kind: 'level',
           levelId: level.levelId,
           optional: true,
           number: undefined,
           row: branchRow,
           column: BRANCH_LANE,
         }
-        const from = lastBranch ?? lastMain
         connectors.push({
           from: center(from.column, from.row),
           to: center(node.column, node.row),
           kind: 'branch',
-          fromLevelId: from.levelId,
+          fromLevelId: from.kind === 'level' ? from.levelId : undefined,
           toLevelId: node.levelId,
         })
         nodes.push(node)
@@ -95,8 +125,33 @@ export function layoutPath(path: readonly Chapter[]): ChapterLayout[] {
         continue
       }
       row = Math.max(row + 1, lastBranch === undefined ? row + 1 : lastBranch.row + 1)
+      if (lessons.has(level.levelId)) {
+        const book: NodePlacement = {
+          kind: 'lesson',
+          levelId: level.levelId,
+          optional: false,
+          number: undefined,
+          row,
+          column: MAIN_LANES[mainIndex % 2] ?? 0,
+        }
+        mainIndex++
+        const to = center(book.column, book.row)
+        if (lastMain !== undefined || chapterIndex > 0)
+          connectors.push({
+            from: lastMain === undefined ? { x: to.x, y: 0 } : center(lastMain.column, lastMain.row),
+            to,
+            kind: 'main',
+            fromLevelId: lastMain?.levelId,
+            toLevelId: level.levelId,
+          })
+        nodes.push(book)
+        // The level follows on the next row; the way into it is walked once the level is started.
+        lastMain = book
+        row++
+      }
       number++
       const node: NodePlacement = {
+        kind: 'level',
         levelId: level.levelId,
         optional: false,
         number,
@@ -111,7 +166,7 @@ export function layoutPath(path: readonly Chapter[]): ChapterLayout[] {
           from: lastMain === undefined ? { x: to.x, y: 0 } : center(lastMain.column, lastMain.row),
           to,
           kind: 'main',
-          fromLevelId: lastMain?.levelId,
+          fromLevelId: lastMain?.kind === 'level' ? lastMain.levelId : undefined,
           toLevelId: node.levelId,
         })
       nodes.push(node)

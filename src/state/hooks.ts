@@ -279,6 +279,18 @@ export async function resetLearningPath(): Promise<void> {
   await storageController().flush()
 }
 
+/** "Nochmal allein versuchen" (ADR-048): empty program, the level stays completed; saved at once. */
+export async function retryLevelAlone(levelId: string): Promise<void> {
+  workspace().retryLevel(levelId)
+  await storageController().flush()
+}
+
+/** Starts the demo of a level and counts it as strong help of the learner's session (ADR-048). */
+export function watchDemo(levelId: string): void {
+  levelSession(levelId).session.getState().noteDemo()
+  demo().getState().start(levelId)
+}
+
 /** "Level neu beginnen" (ADR-043), saved at once like "Lernpfad zurücksetzen"; the introduction comes first again (ADR-046). */
 export async function resetLevel(levelId: string): Promise<void> {
   workspace().resetLevel(levelId)
