@@ -366,6 +366,7 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
   - **„Gleich oder verschieden?“** (Same or different?, distinguish): two visible acceptors; the learner finds a word on which they answer differently, or says „Sie sagen immer dasselbe“ (they always agree).
 - Ground rules: every check is deterministic and uses only visible data; no scores, stars, timers or attempt counters (PD-021); a wrong answer gives feedback and another try; the same engine computes every answer; table and keyboard first.
 - Predict levels run the given program only after an answer is entered, or with „Ich weiß es nicht – zeig es mir“ (I don't know – show me), which counts as strong help (ADR-048). „Hört nie auf“ is only correct when the run provably repeats a configuration.
+  - *Amended by PD-036:* all questions of a predict level stand on one card; the run is shown only after one „Prüfen“ (check) of all answers, or after „Ich weiß es nicht – zeig es mir“.
 - Locks and the state limit are requirements: they block completion, never a run. A state limit is never an optional bonus goal (PD-021).
 - „Baue weiter“ without a passing program of the previous level starts with the level's example program and says so; „Mit dem Beispielprogramm neu beginnen“ (restart with the example program) is always offered.
 - In the first level that splits action sequences by hand, „In Einzelschritte aufteilen“ is not offered (`offerSplit: false`); later levels offer it.
@@ -385,6 +386,17 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 - **Guide and demo are optional:** every introduction offers trying it right away; the guide of a guide level can be hidden and shown again in the level. The demo says before and at its end that the learner then builds the same program alone. Its end and the way on appear below the world, where the learner watched it.
 - **Main path first:** after a level, the way on along the main path is the primary choice. A bonus level that branches off is suggested as optional and harder; trying again alone after much help (PD-029) is shown as optional, below the way on.
 - New UI texts in this change say „Garten“ (garden) instead of „Welt“ (world); the global rename follows separately (owner decision, 2026-11-26).
+
+## PD-036 – Predictions without coordinates, all answers before the run, screen directions
+
+*Decided on 2026-11-26 by the project owner after tester feedback #9–#12 („Erst alle, dann Lauf“ – first all, then the run; screen directions instead of compass points; the details left to the coding agent); amends PD-034; implemented in ADR-104.*
+
+- **One card, „Erst alle, dann Lauf“:** a „Was passiert?“ level shows all questions on one card. The learner answers every question, one „Prüfen“ checks them all together, and only then does the run play. Before that, no run and no debugger are shown. There is no „Nächste Frage“ (next question) any more (#10, #11).
+- „Prüfen“ is enabled only when every question has an answer. Each question then says right or not yet right; the card does not reveal the right answer, the run does. Wrong answers can be changed and checked again. The help still names the right answer on request.
+- „Ich weiß es nicht – zeig es mir“ is one button for the whole card: it plays the run before any answer and counts once as strong help. Answers given afterwards still count.
+- **Cells without coordinates (#9):** an end cell is answered by tapping or clicking the cell in the world; the chosen cell is marked. The world shows the world of the question being worked on, and a tap there answers that world's cell question. There are no „Spalte“/„Zeile“ selects and no numbers on screen. Keyboard and screen readers use the focusable world (arrow keys, Enter); its description counts cells from 1 and names the edges („Feld 3 von links in Reihe 2 von oben“).
+- **Screen directions (#12):** the panda's facing is named as on the screen – „nach oben“, „nach rechts“, „nach unten“, „nach links“ – everywhere in the app and the content, never „Norden/Osten/Süden/Westen“. Where a facing is chosen, an arrow stands beside it. Turns („Links drehen“, „Rechts drehen“) and the sensors „Felsen links/rechts“ stay relative to the panda, and lessons and glossary say so („zu seiner linken Seite“). Internal ids (`north` …) and the file format are unchanged.
+- New UI texts say „Garten“ (garden) instead of „Welt“ (world), ahead of the planned global rename.
 
 ## Non-goals for version 1
 

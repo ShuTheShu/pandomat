@@ -654,7 +654,7 @@
         },
         {
           "id": "w2",
-          "name": "Nach Süden",
+          "name": "Blick nach unten",
           "role": "additional",
           "required": true,
           "visibility": "visible",

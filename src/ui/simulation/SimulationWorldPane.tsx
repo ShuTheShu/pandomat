@@ -7,6 +7,7 @@ import { t } from '../../i18n'
 import { useSimulation, type SimulationStoreApi } from '../../state/hooks'
 import { SPEED_INTERVAL, simulationTrail } from '../../state/simulation'
 import { Icon } from '../icons'
+import { describePickCell } from '../world-editor/describe'
 import { WorldDescription } from '../world-editor/WorldDescription'
 import { WorldView } from '../world-editor/WorldView'
 import { WordBar } from './WordBar'
@@ -26,8 +27,15 @@ interface Props {
     readonly alphabet: readonly WordSymbol[]
     readonly stateName: (id: string) => string
   }
-  /** „Was passiert?“ (ADR-098): a tap, a click or Enter on a cell picks it as the answer. */
-  readonly pick?: { readonly cell: Cell | undefined; readonly onPick: (cell: Cell) => void }
+  /**
+   * „Was passiert?“ (ADR-098, ADR-104): a tap, a click or Enter on a cell picks it as the answer;
+   * the chosen cell stays marked. `label` names the question the pick answers.
+   */
+  readonly pick?: {
+    readonly cell: Cell | undefined
+    readonly label: string
+    readonly onPick: (cell: Cell) => void
+  }
 }
 
 export function SimulationWorldPane({
@@ -45,8 +53,8 @@ export function SimulationWorldPane({
   const speed = useSimulation(simulation, (s) => s.speed)
   const trail = useSimulation(simulation, simulationTrail)
   const practiceFailed = useSimulation(simulation, (s) => s.practiceError !== undefined)
-  const [ownCursor, setCursor] = useState<Cell>({ x: 0, y: 0 })
-  const cursor = pick?.cell ?? ownCursor
+  // The keyboard cursor starts on the chosen cell; arrow keys move it freely from there.
+  const [cursor, setCursor] = useState<Cell>(pick?.cell ?? { x: 0, y: 0 })
   const world = snapshot?.world ?? practice ?? baseWorld
   if (world === undefined) return null
   const word = acceptor === undefined || baseWorld === undefined ? undefined : readWord(baseWorld)
@@ -97,11 +105,17 @@ export function SimulationWorldPane({
           world={world}
           gridVisible
           cursor={{ x: Math.min(cursor.x, world.width - 1), y: Math.min(cursor.y, world.height - 1) }}
-          label={t('simulation.worldLabel', { width: world.width, height: world.height })}
+          label={
+            pick === undefined
+              ? t('simulation.worldLabel', { width: world.width, height: world.height })
+              : pick.label
+          }
           onCursorChange={setCursor}
           {...(pick === undefined
             ? {}
             : {
+                mark: pick.cell,
+                describe: (w: World, cell: Cell) => describePickCell(w, cell, pick.cell),
                 editing: {
                   panTool: false,
                   apply: (cell: Cell) => {

@@ -36,6 +36,10 @@ export interface WorldViewProps {
   readonly trail?: readonly PawMark[]
   /** Reaction above the panda: bumped into something or fell asleep at the step limit. */
   readonly emote?: PandaEmote | undefined
+  /** „Was passiert?“ (ADR-104): the chosen answer cell, marked also while the world has no focus. */
+  readonly mark?: Cell | undefined
+  /** Text alternative of the cell under the keyboard cursor; default: `describeCell`. */
+  readonly describe?: (world: World, cell: Cell) => string
 }
 
 let gestureCounter = 0
@@ -61,6 +65,8 @@ export function WorldView(props: WorldViewProps) {
     onCursorChange,
     trail,
     emote,
+    mark,
+    describe = describeCell,
   } = props
   const hostRef = useRef<HTMLDivElement>(null)
   const rendererRef = useRef<WorldRenderer | undefined>(undefined)
@@ -99,6 +105,9 @@ export function WorldView(props: WorldViewProps) {
     }
   }, [])
 
+  // By value: a new object with the same cell must not restart the scene (and cancel an animation).
+  const markX = mark?.x
+  const markY = mark?.y
   useEffect(() => {
     const renderer = rendererRef.current
     if (!ready || renderer === undefined) return
@@ -107,6 +116,7 @@ export function WorldView(props: WorldViewProps) {
       ...(focused ? { cursor } : {}),
       ...(trail === undefined ? {} : { trail }),
       ...(emote === undefined ? {} : { emote }),
+      ...(markX === undefined || markY === undefined ? {} : { mark: { x: markX, y: markY } }),
     }
     // The caller passes an animation only while it belongs to the snapshot shown.
     const isNewAnimation = animation !== undefined && animation.id !== lastAnimation.current
@@ -116,7 +126,7 @@ export function WorldView(props: WorldViewProps) {
     } else {
       renderer.setState({ ...base, world })
     }
-  }, [ready, world, gridVisible, cursor, focused, animation, animationMs, trail, emote])
+  }, [ready, world, gridVisible, cursor, focused, animation, animationMs, trail, emote, markX, markY])
 
   // After the step effect above, so the jump waits for the last step's animation.
   useEffect(() => {
@@ -272,7 +282,7 @@ export function WorldView(props: WorldViewProps) {
       </div>
       <WheelHint visible={wheelHint} />
       <p id={descriptionId} className="visually-hidden" aria-live="polite">
-        {describeCell(world, cursor)}
+        {describe(world, cursor)}
       </p>
       <div className="zoom-controls" role="group" aria-label={t('worldEditor.zoomGroup')}>
         <button

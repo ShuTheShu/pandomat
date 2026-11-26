@@ -42,6 +42,7 @@ export type IconName =
   | 'arrange'
   | 'lock'
   | 'arrowRight'
+  | 'arrowLeft'
   | 'pointer'
   | 'word'
   | 'magnifier'
@@ -92,6 +93,7 @@ const PATHS: Readonly<Record<IconName, ReactNode>> = {
   book: <path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 21V5M8 7h7M8 11h7" />,
   lock: <path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 017 0v3" />,
   arrowRight: <path d="M5 12h14M13 6l6 6-6 6" />,
+  arrowLeft: <path d="M19 12H5M11 6l-6 6 6 6" />,
   pointer: <path d="M9 3v11l2.5-2.5L14 17l2-1-2.5-5H17z" />,
   word: <path d="M3 8h4v8H3zM10 8h4v8h-4zM17 8h4v8h-4z" />,
   magnifier: <path d="M10.5 4a6.5 6.5 0 110 13 6.5 6.5 0 010-13zM15.5 15.5L21 21" />,

@@ -52,7 +52,7 @@ test('build a program in the table, run it to a normal halt and step back', asyn
   await expect(page.locator('.debugger-info')).toContainText('Felsen vorne: nein')
   await page.getByRole('button', { name: 'Fortsetzen' }).click()
   await expect(status(page)).toHaveText('Normal beendet – Stopp erreicht', { timeout: 15_000 })
-  await expect(page.locator('.debugger-info')).toContainText('Feld (3 | 5), Blick nach Süden')
+  await expect(page.locator('.debugger-info')).toContainText('Feld (3 | 5), Blick nach unten')
   await expect(page.locator('.debugger-info')).toContainText('Regel 1 in „Zustand 1“')
   await page.getByRole('button', { name: 'Schritt zurück' }).click()
   await expect(status(page)).toHaveText('Angehalten')
@@ -178,7 +178,7 @@ test('direct control acts on a practice copy and never changes the edited world 
   await expect(banner).toHaveCount(0)
   await goTo(page, 'Welt')
   await expect(page.getByRole('region', { name: 'Objekte in der Welt' })).toContainText(
-    'Panda auf Feld (3 | 3), Blick nach Süden',
+    'Panda auf Feld (3 | 3), Blick nach unten',
   )
 })
 

@@ -28,7 +28,7 @@ import { WordList } from './WordList'
 import { QuestionCard } from './QuestionCard'
 import { DistinguishPane } from './DistinguishPane'
 import { cellAnswer, parseCellAnswer } from '../../core/answers'
-import { questionsOf } from '../../state/level-session'
+import { pickQuestion, questionsOf, runUnlocked } from '../../state/level-session'
 
 interface Props {
   readonly level: Level
@@ -234,17 +234,23 @@ export function LevelStage({ level, session, program, simulation, onDebug }: Pro
   const build = type === 'build'
   const questionId = useLevelSession(session, (s) => s.questionId)
   const answers = useLevelSession(session, (s) => s.answers)
-  const question = questionsOf(level).find((q) => q.id === questionId)
-  // „Auf welchem Feld …?“: a tap on the world of the question picks the answer (ADR-098).
+  const unlocked = useLevelSession(session, runUnlocked)
+  // „Auf welchem Feld …?“: a tap on the shown world answers its cell question (ADR-104).
+  const question = pickQuestion(level, questionId, testCase.id)
+  const questionNumber = questionsOf(level).findIndex((q) => q.id === question?.id) + 1
   const pick =
-    question?.kind === 'endCell' && question.testCaseId === testCase.id
-      ? {
+    question === undefined
+      ? undefined
+      : {
           cell: parseCellAnswer(answers[question.id] ?? ''),
+          label: t('question.pickLabel', { n: questionNumber }),
           onPick: (cell: { x: number; y: number }) => {
+            session.getState().selectQuestion(question.id)
             session.getState().setAnswer(question.id, cellAnswer(cell))
           },
         }
-      : undefined
+  const playable =
+    type === 'predict' && unlocked && level.task?.type === 'predict' && level.task.program !== undefined
   const running = status === 'running' && !stale
   const paused = status === 'paused' && !stale
   // Show the result once the run of this world has ended (after the last step's animation).
@@ -269,6 +275,10 @@ export function LevelStage({ level, session, program, simulation, onDebug }: Pro
             sim().reset()
             onDebug()
           }}
+          onChooseCell={() => {
+            // Keyboard way to the same answer as a tap: arrow keys and Enter on the world (ADR-104).
+            document.getElementById(panelId)?.querySelector<HTMLElement>('.world-canvas')?.focus()
+          }}
         />
       )}
       {type === 'distinguish' ? (
@@ -286,6 +296,11 @@ export function LevelStage({ level, session, program, simulation, onDebug }: Pro
         className="world-panel"
         data-guide="world"
       >
+        {pick !== undefined && (
+          <p className="pick-target">
+            <Icon name="pointer" /> {t('question.pickTarget', { n: questionNumber })}
+          </p>
+        )}
         <SimulationWorldPane
           simulation={simulation}
           baseWorld={testCase.world}
@@ -330,6 +345,17 @@ export function LevelStage({ level, session, program, simulation, onDebug }: Pro
                 }}
               >
                 <Icon name="play" /> {t('simulation.resume')}
+              </button>
+            ) : playable ? (
+              <button
+                type="button"
+                className="button"
+                data-guide="playRun"
+                onClick={() => {
+                  session.getState().testSelected()
+                }}
+              >
+                <Icon name="play" /> {t('question.playRun')}
               </button>
             ) : !build ? null : (
               <button

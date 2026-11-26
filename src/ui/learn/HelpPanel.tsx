@@ -73,10 +73,10 @@ function useSituation(level: Level, session: LevelSessionStoreApi, program: Prog
   const report = useProgramEditor(program, programReport)
   const selected = useLevelSession(session, (s) => s.selectedTestCaseId)
   const worldResults = useLevelSession(session, (s) => s.worldResults)
-  const wrongAnswer = useLevelSession(session, (s) => {
-    const checked = s.questionId === undefined ? undefined : s.checked[s.questionId]
-    return (checked !== undefined && !checked.correct) || s.distinguishResult?.result.correct === false
-  })
+  const wrongAnswer = useLevelSession(
+    session,
+    (s) => Object.values(s.checked).some((r) => !r.correct) || s.distinguishResult?.result.correct === false,
+  )
   const build = taskType(level) === 'build'
   const result = build ? currentWorldResult(worldResults, selected, automaton, level) : undefined
   const direct = levelMode(level) === 'direct'
@@ -375,14 +375,14 @@ function ReadOrCompare({ level }: { readonly level: Level }) {
   )
 }
 
-/** „Warum stimmt meine Antwort nicht?“: the answer given, the right one, and the way to the debugger. */
+/**
+ * „Warum stimmt meine Antwort nicht?“: for each wrong answer of the last „Prüfen“ the answer given
+ * and the right one (ADR-104), and the way to the debugger.
+ */
 function WhyAnswer(props: Props) {
   const { level, session } = props
   const automaton = useProgramEditor(props.program, currentAutomaton)
-  const questionId = useLevelSession(session, (s) => s.questionId)
-  const checked = useLevelSession(session, (s) =>
-    s.questionId === undefined ? undefined : s.checked[s.questionId],
-  )
+  const checked = useLevelSession(session, (s) => s.checked)
   const distinguish = useLevelSession(session, (s) => s.distinguishResult)
   if (distinguish !== undefined && !distinguish.result.correct) {
     return (
@@ -393,18 +393,29 @@ function WhyAnswer(props: Props) {
       </p>
     )
   }
-  const q = questionsOf(level).find((x) => x.id === questionId)
-  if (q === undefined || checked === undefined || checked.correct || !checked.expected.ok) return null
+  const questions = questionsOf(level)
+  const wrong = questions.flatMap((q, i) => {
+    const r = checked[q.id]
+    return r === undefined || r.correct || !r.expected.ok
+      ? []
+      : [{ q, n: i + 1, r, expected: r.expected.answer }]
+  })
+  if (wrong.length === 0) return null
   const debugText = t('levelHelp.whyPredictDebug')
   return (
     <>
-      <p className="help-text">
-        {t('levelHelp.whyPredict', {
-          given: answerText(level, automaton, q, checked.answer ?? ''),
-          expected: answerText(level, automaton, q, checked.expected.answer),
-        })}
-      </p>
-      {q.kind !== 'belongs' && q.kind !== 'failingWorld' && (
+      <ul className="help-list">
+        {wrong.map(({ q, n, r, expected }) => (
+          <li key={q.id}>
+            {t('levelHelp.whyPredict', {
+              n,
+              given: answerText(level, automaton, q, r.answer ?? ''),
+              expected: answerText(level, automaton, q, expected),
+            })}
+          </li>
+        ))}
+      </ul>
+      {wrong.some(({ q }) => q.kind !== 'belongs' && q.kind !== 'failingWorld') && (
         <>
           <p className="help-text">{debugText}</p>
           <DebugPointer {...props} text={debugText} />

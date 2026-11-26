@@ -21,50 +21,78 @@
   font-size: 1.1rem;
 }
 
-.question-head {
+/* PD-036: every question on one card, numbered; the question being answered has a frame (and its
+   world is shown), results carry an icon and text, never only colour. */
+.question-list {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
   gap: var(--space-2);
-}
-
-.question-steps {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.question-step {
-  min-width: var(--touch-target);
-  min-height: var(--touch-target);
+.question-item {
+  padding: var(--space-2);
   border: 2px solid var(--color-sand);
-  border-radius: 999px;
-  background: #fff;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
+  border-radius: var(--radius-card);
 }
 
-.question-step[aria-current='step'] {
+.question-badge {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 1.6em;
+  min-width: 0;
+  height: 1.6em;
+  padding: 0;
+  line-height: 1.6em;
+  text-align: center;
+  vertical-align: middle;
+  margin-right: var(--space-1);
+  border-radius: 999px;
+  background: var(--color-moss-dark);
+  color: #fff;
+  font-size: 0.9em;
+}
+
+.question-item.is-active {
   border-color: var(--color-moss-dark);
   background: #eef4e6;
 }
 
-.question-step.is-correct {
+.question-item-result {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: var(--space-1) 0 0;
+  font-weight: 700;
+}
+
+.question-item-result.is-pass {
   color: var(--color-moss-dark);
 }
 
-.question-step.is-wrong {
+.question-item-result.is-fail {
   color: #9c2f2f;
 }
 
-.question-step:focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 2px;
+.question-cell-state {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+}
+
+.question-cell-state.is-chosen {
+  font-weight: 700;
+}
+
+.pick-target {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0 0 var(--space-1);
+  font-weight: 700;
 }
 
 .question-options {
@@ -92,20 +120,6 @@
 
 .question-number {
   width: 7rem;
-}
-
-.question-cell {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: var(--space-2);
-}
-
-.question-cell-value {
-  min-height: var(--touch-target);
-  display: inline-flex;
-  align-items: center;
-  font-weight: 700;
 }
 
 .question-actions {

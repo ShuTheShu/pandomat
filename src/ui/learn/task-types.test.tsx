@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import type { Automaton, Level, TestCase, World } from '../../core/types'
 import { createLevelLibrary } from '../../state/level-library'
@@ -65,30 +65,98 @@ describe('QuestionCard', () => {
     },
   })
 
-  it('enables „Prüfen“ only with an answer and says whether it was right', () => {
+  const card = (
+    session: ReturnType<typeof sessionFor>['session'],
+    program: ReturnType<typeof sessionFor>['program'],
+  ) => {
+    const chosen: string[] = []
+    render(
+      <QuestionCard
+        level={predict}
+        session={session}
+        program={program}
+        onDebug={() => undefined}
+        onChooseCell={() => chosen.push('world')}
+      />,
+    )
+    return chosen
+  }
+
+  it('PD-036 shows every question on one card and enables „Prüfen“ only when all are answered', () => {
     const { session, program } = sessionFor([predict], 'predict')
-    render(<QuestionCard level={predict} session={session} program={program} onDebug={() => undefined} />)
-    expect(screen.getByRole('heading', { name: 'Frage 1 von 2' })).toBeInTheDocument()
+    card(session, program)
+    expect(screen.getByRole('heading', { name: 'Deine Vorhersage' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('group', { name: 'Auf welchem Feld steht der Panda am Ende in „Hauptwelt“?' }),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('group', { name: 'Wie endet der Lauf in „Hauptwelt“?' })).toBeInTheDocument()
     const check = screen.getByRole('button', { name: 'Prüfen' })
     expect(check).toBeDisabled()
-    fireEvent.change(screen.getByRole('combobox', { name: 'Spalte' }), { target: { value: '2' } })
+    expect(screen.getByText('Noch 2 Fragen ohne Antwort.')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('radio', { name: 'Er hält an.' }))
     expect(check).toBeDisabled()
-    fireEvent.change(screen.getByRole('combobox', { name: 'Zeile' }), { target: { value: '1' } })
+    // The cell comes from a tap on the world (LevelStage); here the session gets it directly.
+    act(() => {
+      session.getState().setAnswer('q1', '2,1')
+    })
+    expect(screen.getByText('Gewählt. Das Feld ist im Garten markiert.')).toBeInTheDocument()
     expect(check).toBeEnabled()
     fireEvent.click(check)
-    expect(screen.getByRole('status')).toHaveTextContent('Nicht ganz. Richtig ist: Feld (3 | 1).')
-    fireEvent.change(screen.getByRole('combobox', { name: 'Spalte' }), { target: { value: '3' } })
+    expect(screen.getByRole('status')).toHaveTextContent('1 von 2 Antworten richtig.')
+    expect(screen.getByText('Noch nicht richtig.')).toBeInTheDocument()
+    expect(screen.getByText('Richtig!')).toBeInTheDocument()
+    // The card never names the right cell: the run shows it.
+    expect(screen.queryByText(/Richtig ist/)).toBeNull()
+    act(() => {
+      session.getState().setAnswer('q1', '3,1')
+    })
     fireEvent.click(check)
-    expect(screen.getByRole('status')).toHaveTextContent('Richtig!')
+    expect(screen.getByRole('status')).toHaveTextContent('Alles richtig!')
   })
 
-  it('offers radio buttons for the outcome', () => {
+  it('PD-036 has no column and row selects; the cell button leads to the world', () => {
     const { session, program } = sessionFor([predict], 'predict')
-    session.getState().selectQuestion('q2')
-    render(<QuestionCard level={predict} session={session} program={program} onDebug={() => undefined} />)
-    fireEvent.click(screen.getByRole('radio', { name: 'Er hält an.' }))
+    const chosen = card(session, program)
+    expect(screen.queryByRole('combobox', { name: 'Spalte' })).toBeNull()
+    expect(screen.queryByRole('combobox', { name: 'Zeile' })).toBeNull()
+    expect(screen.getByText('Tippe im Garten auf das Feld.')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Feld im Garten wählen' }))
+    expect(chosen).toEqual(['world'])
+    expect(session.getState().questionId).toBe('q1')
+  })
+
+  it('offers „zeig es mir“ only while the run is still hidden', () => {
+    const { session, program } = sessionFor([predict], 'predict')
+    card(session, program)
+    fireEvent.click(screen.getByRole('button', { name: 'Ich weiß es nicht – zeig es mir' }))
+    expect(screen.getByRole('status')).toHaveTextContent('Schau dem Panda zu. Dann gib deine Antworten.')
+    expect(screen.queryByRole('button', { name: 'Ich weiß es nicht – zeig es mir' })).toBeNull()
+  })
+
+  it('PD-036 offers screen directions with arrows for the facing', () => {
+    const facing = level('facing', {
+      task: {
+        type: 'predict',
+        program: walker,
+        questions: [{ id: 'f', kind: 'endFacing', testCaseId: 'main' }],
+      },
+    })
+    const { session, program } = sessionFor([facing], 'facing')
+    render(
+      <QuestionCard
+        level={facing}
+        session={session}
+        program={program}
+        onDebug={() => undefined}
+        onChooseCell={() => undefined}
+      />,
+    )
+    for (const name of ['nach oben', 'nach rechts', 'nach unten', 'nach links'])
+      expect(screen.getByRole('radio', { name })).toBeInTheDocument()
+    expect(screen.queryByText(/Norden|Osten|Süden|Westen/)).toBeNull()
+    fireEvent.click(screen.getByRole('radio', { name: 'nach rechts' }))
     fireEvent.click(screen.getByRole('button', { name: 'Prüfen' }))
-    expect(screen.getByRole('status')).toHaveTextContent('Richtig!')
+    expect(screen.getByRole('status')).toHaveTextContent('Alles richtig!')
   })
 })
 

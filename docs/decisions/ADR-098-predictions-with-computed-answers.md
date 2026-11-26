@@ -1,6 +1,6 @@
 # ADR-098: Predictions with computed answers and proven cycles
 
-**Status:** Accepted (2026-11-26; decision of the project owner in PD-034, implementation details by the coding agent)  
+**Status:** Accepted (2026-11-26; decision of the project owner in PD-034, implementation details by the coding agent); completion and UI amended by ADR-104 (2026-11-26)  
 **Applies to:** Panda Garden v1
 
 ## Context
@@ -12,9 +12,9 @@
 - **Answer form:** a short string per kind (`x,y`; a direction; `halts`/`error`/`neverStops`; a state id or `STOP`; a number; test world ids in level order joined by commas; `accept`/`reject`). `normalizeAnswer` makes „ 04 “ equal to „4“ and ignores the order of a set.
 - **Cycle proof:** `runToCompletion(…, { detectCycles: true })` remembers each configuration (state id plus canonical world without decoration, ADR-020). A repetition ends the run with `stepLimitExceeded` and `cycle: { from, length }`. Only then is the outcome `neverStops`. Hitting the step limit without a repetition leaves the outcome undefined. Cycle detection is off for level checks, so their results and goldens are unchanged.
 - **Definedness:** end cell, facing and state need a run that halts or errs (after an error, the world as it was before the failing step); steps and blossoms left need a halting run; `stateAfter k` needs at least k steps and k at most the world's step limit (the learner's run never shows a later step).
-- **Completion:** every question answered correctly with „Prüfen“ (check). „Prüfen“ is only enabled with an answer; it shows the result and plays the run of the question's world with the debugger available. „Ich weiß es nicht – zeig es mir“ (I don't know – show me) plays the run without an answer and counts once per question as strong help (ADR-048). An answer given after that still counts.
+- **Completion:** every question answered correctly with „Prüfen“ (check). *Amended by ADR-104:* one „Prüfen“ checks all questions together and is enabled only once each has an answer; the run plays after that check, and „zeig es mir“ is one button for the card that counts once. „Prüfen“ is only enabled with an answer; it shows the result and plays the run of the question's world with the debugger available. „Ich weiß es nicht – zeig es mir“ (I don't know – show me) plays the run without an answer and counts once per question as strong help (ADR-048). An answer given after that still counts.
 - **Persistence:** the answers are stored in the level project (`project.answers`, ADR-100); „Nochmal allein versuchen“ removes them.
-- **UI:** the given program is read-only (`ProgramEditorState.readOnly`; every edit is refused with `READ_ONLY_PROGRAM`); end cells are chosen on the world or with two selects „Spalte“ (column) and „Zeile“ (row).
+- **UI:** the given program is read-only (`ProgramEditorState.readOnly`; every edit is refused with `READ_ONLY_PROGRAM`); end cells are chosen on the world or with two selects „Spalte“ (column) and „Zeile“ (row). *Amended by ADR-104 (PD-036):* end cells are chosen only on the world (tap, click, or arrow keys and Enter), without coordinates; the answer form `x,y` stays.
 
 ## Alternatives
 - **Stored answer keys:** rejected; they go stale and need their own consistency check.
@@ -32,3 +32,4 @@
 
 ## History
 - 2026-11-26: recorded with PD-034.
+- 2026-11-26: completion and UI amended by ADR-104 after tester feedback (PD-036).

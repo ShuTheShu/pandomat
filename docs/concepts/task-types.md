@@ -167,8 +167,8 @@ export interface Question {
 
 | Kind | German question (sketch) | Answer domain | Defined when |
 |---|---|---|---|
-| `endCell` | „Auf welchem Feld steht der Panda am Ende?“ ("On which cell does the panda end?") | a cell of the world | run halts or ends with an error; after an error, the world as rolled back (`game-semantics.md` §6 step 5), so a blocked action sequence leaves the panda where the step began |
-| `endFacing` | „Wohin schaut er am Ende?“ ("Where does it face at the end?") | north, east, south, west | as `endCell` |
+| `endCell` | „Auf welchem Feld steht der Panda am Ende?“ ("On which cell does the panda end?") | a cell of the world (chosen on the world, PD-036) | run halts or ends with an error; after an error, the world as rolled back (`game-semantics.md` §6 step 5), so a blocked action sequence leaves the panda where the step began |
+| `endFacing` | „Wohin schaut er am Ende?“ ("Where does it face at the end?") | north, east, south, west (shown as up, right, down, left, PD-036) | as `endCell` |
 | `outcome` | „Wie endet der Lauf?“ ("How does the run end?") | „hält an“ (halts), „Fehler“ (error), „hört nie auf“ (never stops) | always, see below |
 | `endState` | „In welchem Zustand hält er an?“ ("In which state does it stop?") | normal states and „Stopp“ | run halts or errs |
 | `stateAfter` | „In welchem Zustand ist er nach Schritt 4?“ ("Which state after step 4?") | normal states and „Stopp“ | run has at least k steps |
@@ -228,7 +228,7 @@ Each entry lists: learning goal, what the child does, the check, data, engine an
 ### T1 „Was passiert?“ – predict a run (recommended: R1)
 
 - **Goal:** G1, G6; tracing as the basis of debugging.
-- **The child:** sees a given program (read-only table and graph) and a world. A question card above the world asks, for example, „Auf welchem Feld steht der Panda am Ende?“. The child taps a cell, or picks column and row („Spalte 4, Zeile 2“). Then it presses „Prüfen“. The run plays, and the card says: „Richtig: Feld (4 | 1).“ or „Der Panda steht auf (5 | 1). Schau im Debugger, wo es anders lief.“
+- **The child:** sees a given program (read-only table and graph) and a world. A question card above the world asks, for example, „Auf welchem Feld steht der Panda am Ende?“. The child taps a cell, or picks column and row („Spalte 4, Zeile 2“). Then it presses „Prüfen“. *(Superseded after the tester round by PD-036 / ADR-104: all questions on one card, cells only on the world, no coordinates, one „Prüfen“ for all.)* The run plays, and the card says: „Richtig: Feld (4 | 1).“ or „Der Panda steht auf (5 | 1). Schau im Debugger, wo es anders lief.“
 - **Check:** 2.4. Answers are computed from the given program; „hört nie auf“ needs a proven cycle.
 - **Data:** `task: { type: 'predict', program, questions[] }`; worlds as `testCases` (Mealy) or words in `acceptor.words` (acceptor). Example:
 
@@ -486,7 +486,7 @@ All changes respect ADR-019. `core` and `simulation` stay framework-free (`tscon
 |---|---|
 | `TransitionTable`, `AcceptorTable`, `ProgramGraph` | `readOnly` prop (no editing controls, same layout); locked cells as text with lock icon and „gesperrt“; open cells „?“; „geändert“ badge |
 | new `learn/QuestionCard.tsx` | question text, answer input per kind, „Prüfen“, „Ich weiß es nicht – zeig es mir“, result text; one card per question with a stepper „Frage 2 von 3“ |
-| new `simulation/CellPicker` | tap on the world (pointer) and a keyboard alternative (2 selects „Spalte“, „Zeile“, or arrow keys on a focusable grid overlay) |
+| new `simulation/CellPicker` | tap on the world (pointer) and a keyboard alternative (2 selects „Spalte“, „Zeile“, or arrow keys on a focusable grid overlay); since PD-036 only the tap and the arrow keys on the focusable world |
 | new `learn/DistinguishPane.tsx` | two read-only acceptors, word builder from `WordList.tsx`, both verdicts side by side, the two answer buttons |
 | `TaskCard`, `LevelPage` | banner per `start.purpose`, origin link for R4, „Mit dem Beispielprogramm neu beginnen“ |
 | `HelpPanel` | type-specific `howto`; „Warum stimmt meine Antwort nicht?“ ("why is my answer wrong?") after a wrong prediction, leading into the debugger like „Warum klappt es nicht?“ |

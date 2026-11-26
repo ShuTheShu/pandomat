@@ -8,7 +8,7 @@
     {
       "id": "blickrichtung",
       "term": "Blickrichtung",
-      "text": "Die Richtung, in die der Panda schaut. „Links“ und „rechts“ meinen immer links und rechts vom Panda aus gesehen."
+      "text": "Die Richtung, in die der Panda schaut. Wir sagen sie so, wie du sie auf dem Bildschirm siehst: nach oben, nach unten, nach links oder nach rechts. Beim Drehen und bei den Sensoren ist es anders. Dort meinen „links“ und „rechts“ die Seite des Pandas."
     },
     {
       "id": "bonsai",
@@ -226,13 +226,13 @@
     {
       "id": "sensor-felsen-links",
       "term": "Sensor „Felsen links“",
-      "text": "Meldet, ob links neben dem Panda ein Felsen steht. So findet er Lücken in einer Felsenwand.",
+      "text": "Meldet, ob an der linken Seite des Pandas ein Felsen steht, vom Panda aus gesehen. So findet er Lücken in einer Felsenwand.",
       "sensor": "rockLeft"
     },
     {
       "id": "sensor-felsen-rechts",
       "term": "Sensor „Felsen rechts“",
-      "text": "Meldet, ob rechts neben dem Panda ein Felsen steht. So kann er an einer Wand entlanggehen.",
+      "text": "Meldet, ob an der rechten Seite des Pandas ein Felsen steht, vom Panda aus gesehen. So kann er an einer Wand entlanggehen.",
       "sensor": "rockRight"
     },
     {

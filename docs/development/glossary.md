@@ -11,7 +11,7 @@ Binding mapping between the English terms used in the documentation, the German 
 | decoration | Dekoration | `decoration` | purely visual |
 | world | Welt | `world` | grid with objects, file type `.pgworld.json` |
 | cell | Feld, Zelle | `cell` | coordinate `{x, y}`, 0-based, (0,0) top left |
-| facing direction (north/east/south/west) | Blickrichtung (Nord/Ost/Süd/West) | `direction` (`north`/`east`/`south`/`west`) | |
+| facing direction (up/right/down/left on the screen) | Blickrichtung („nach oben“ / „nach rechts“ / „nach unten“ / „nach links“) | `direction` (`north`/`east`/`south`/`west`) | the UI names screen directions, never compass points (PD-036); turns and side sensors stay relative to the panda |
 | torus, edge wrap | Torus, Randübergang | `topology: 'torus'`, `wrap` | |
 | sensor | Sensor | `sensor` | `rockFront`, `rockLeft`, `rockRight`, `bonsaiFront`, `onBlossom`, `blossomKind` („Blüte?“, PD-012) |
 | rock ahead / left / right | Felsen vorne / links / rechts | `rockFront` / `rockLeft` / `rockRight` | |
@@ -32,7 +32,9 @@ Binding mapping between the English terms used in the documentation, the German 
 | split into single steps | In Einzelschritte aufteilen | `splitActions` | turns an action sequence into a chain of helper states |
 | equally powerful | Gleich mächtig | – | glossary term of the one-action chapter (PD-032) |
 | prediction | Vorhersage | `task.type: 'predict'`, `expectedAnswer` | „Was passiert?“ levels (PD-034, ADR-098) |
-| question | Frage | `Question` (`task.questions[]`) | the answer is computed, never stored |
+| question | Frage | `Question` (`task.questions[]`) | the answer is computed, never stored; all questions on one card (ADR-104) |
+| question being answered | – | `questionId` (`selectQuestion`, `pickQuestion`) | its world is shown; a tap on that world answers its cell question (ADR-104) |
+| cell position (for children) | Feld N von links in Reihe M von oben | `cellPosition` | counted from 1; replaces coordinates in predict levels (PD-036) |
 | start program | Startprogramm | `start` (`LevelStart`, `start.automaton`) | `purpose`: `fix` / `complete` / `continue` (ADR-096, ADR-097) |
 | bug in the program | Fehler im Programm | `start.purpose: 'fix'` | glossary term of the first fix level |
 | locked | gesperrt | `locks` (`EditLocks`: `editable`, `lockedStates`, `lockedRules`) | blocks completion, never a run (`LOCKED_PART_CHANGED`) |

@@ -5,6 +5,7 @@ import { createLevelLibrary } from './level-library'
 import { createProgressStore, statusOf } from './progress'
 import { createProjectLibrary, levelProjectFor, projectDocument } from './projects'
 import { createWorkspace } from './workspace'
+import { allAnswered, pickQuestion, runUnlocked } from './level-session'
 
 const world: World = {
   width: 5,
@@ -178,25 +179,88 @@ describe('„Was passiert?“', () => {
     program.getState().addState()
     expect(program.getState().rejection?.code).toBe('READ_ONLY_PROGRAM')
     const s = () => session.getState()
-    s().setAnswer('q1', '2,1')
-    s().checkAnswer('q1')
-    expect(s().checked.q1?.correct).toBe(false)
     s().setAnswer('q1', '3,1')
-    s().checkAnswer('q1')
     s().setAnswer('q2', 'neverStops')
-    s().checkAnswer('q2')
+    s().checkAnswers()
+    expect(s().checked.q1?.correct).toBe(true)
     expect(s().checked.q2?.correct).toBe(true)
     expect(statusOf(progress.getState(), 'predict', 1)).toBe('completed')
     expect(levelProjectFor(projects.getState(), 'predict')?.answers).toEqual({ q1: '3,1', q2: 'neverStops' })
   })
 
-  it('counts „zeig es mir“ as strong help', () => {
+  it('ADR-104 checks only once every question has an answer, and then all of them together', () => {
+    const { workspace, progress } = setup([predict])
+    const { session, simulation } = workspace.levelSession('predict')
+    const s = () => session.getState()
+    s().setAnswer('q1', '3,1')
+    s().checkAnswers()
+    expect(s().checked).toEqual({})
+    expect(s().answersChecked).toBe(false)
+    expect(simulation.getState().run).toBeUndefined()
+    s().setAnswer('q2', 'halts')
+    s().checkAnswers()
+    expect(s().checked.q1?.correct).toBe(true)
+    expect(s().checked.q2?.correct).toBe(false)
+    expect(s().answersChecked).toBe(true)
+    // Only now does the run of the shown world play.
+    expect(simulation.getState().run).toBeDefined()
+    expect(statusOf(progress.getState(), 'predict', 1)).toBe('inProgress')
+    // Changing a wrong answer removes its old result; the right one keeps its result.
+    s().setAnswer('q2', 'neverStops')
+    expect(s().checked.q2).toBeUndefined()
+    expect(s().checked.q1?.correct).toBe(true)
+    s().checkAnswers()
+    expect(statusOf(progress.getState(), 'predict', 1)).toBe('completed')
+  })
+
+  it('ADR-104 keeps the run locked until „Prüfen“ or „zeig es mir“', () => {
     const { workspace } = setup([predict])
     const { session } = workspace.levelSession('predict')
-    session.getState().revealAnswer('q1')
-    session.getState().revealAnswer('q1')
+    expect(runUnlocked(session.getState())).toBe(false)
+    session.getState().setAnswer('q1', '3,1')
+    expect(runUnlocked(session.getState())).toBe(false)
+    session.getState().revealRun()
+    expect(runUnlocked(session.getState())).toBe(true)
+  })
+
+  it('counts „zeig es mir“ once as strong help and plays the run', () => {
+    const { workspace } = setup([predict])
+    const { session, simulation } = workspace.levelSession('predict')
+    session.getState().revealRun()
+    session.getState().revealRun()
     expect(session.getState().strongHelp).toBe(1)
-    expect(session.getState().revealed).toEqual(['q1'])
+    expect(session.getState().revealed).toBe(true)
+    expect(simulation.getState().run).toBeDefined()
+  })
+
+  it('ADR-104 a tap on a world answers the cell question about that world', () => {
+    const twoWorlds = base('two', {
+      testCases: [tc('main'), tc('second', world, false)],
+      task: {
+        type: 'predict',
+        program: walker,
+        questions: [
+          { id: 'a', kind: 'endCell', testCaseId: 'main' },
+          { id: 'b', kind: 'outcome', testCaseId: 'main' },
+          { id: 'c', kind: 'endCell', testCaseId: 'second' },
+        ],
+      },
+    })
+    // The question being answered wins if it asks for a cell of the shown world …
+    expect(pickQuestion(twoWorlds, 'c', 'second')?.id).toBe('c')
+    // … otherwise the cell question about the shown world.
+    expect(pickQuestion(twoWorlds, 'b', 'main')?.id).toBe('a')
+    expect(pickQuestion(twoWorlds, 'a', 'second')?.id).toBe('c')
+    expect(pickQuestion(predict, 'q2', 'loop')).toBeUndefined()
+  })
+
+  it('shows the world of the question being answered', () => {
+    const { workspace } = setup([predict])
+    const { session } = workspace.levelSession('predict')
+    expect(session.getState().selectedTestCaseId).toBe('main')
+    session.getState().selectQuestion('q2')
+    expect(session.getState().selectedTestCaseId).toBe('loop')
+    expect(allAnswered(predict, session.getState().answers)).toBe(false)
   })
 })
 

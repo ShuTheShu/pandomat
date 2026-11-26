@@ -101,11 +101,12 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 095 | [Identifiers never name members of `Object.prototype`](ADR-095-ids-never-name-object-prototype-members.md) | Accepted |
 | 096 | [Start programs and edit locks](ADR-096-start-programs-and-edit-locks.md) | Accepted |
 | 097 | [Start from the program of a previous level](ADR-097-start-from-a-previous-level.md) | Accepted |
-| 098 | [Predictions with computed answers and proven cycles](ADR-098-predictions-with-computed-answers.md) | Accepted |
+| 098 | [Predictions with computed answers and proven cycles](ADR-098-predictions-with-computed-answers.md) | Accepted (amended by ADR-104) |
 | 099 | [Equivalence check for two acceptors](ADR-099-acceptor-equivalence-check.md) | Accepted |
 | 100 | [Task type separate from the level mode; optional fields in schema v1](ADR-100-task-type-separate-from-mode.md) | Accepted |
 | 101 | [State limit and split tool as level options](ADR-101-state-limit-and-split-tool-as-level-options.md) | Accepted |
 | 102 | [Learn flow after tester feedback – page kinds, scroll position, optional guides and demo, task on top](ADR-102-learn-flow-after-tester-feedback.md) | Accepted |
+| 104 | [One question card, „Erst alle, dann Lauf“, and cells chosen on the world](ADR-104-one-question-card-and-cells-on-the-world.md) | Accepted |
 
 ## How to write an ADR
 

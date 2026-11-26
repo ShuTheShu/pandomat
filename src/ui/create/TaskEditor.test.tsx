@@ -41,7 +41,7 @@ describe('TaskEditor', () => {
 
   it('shows the computed answer of a question live', () => {
     renderEditor(setTaskChoice(base, 'predict', walker))
-    expect(screen.getByText('Antwort: Feld (3 | 0)')).toBeInTheDocument()
+    expect(screen.getByText('Antwort: Feld 4 von links in Reihe 1 von oben')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Frage hinzufügen' })).toBeEnabled()
   })
 

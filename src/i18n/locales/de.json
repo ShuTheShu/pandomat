@@ -320,10 +320,10 @@
     "createLink": "Level erstellen"
   },
   "direction": {
-    "north": "Norden",
-    "east": "Osten",
-    "south": "Süden",
-    "west": "Westen"
+    "north": "nach oben",
+    "east": "nach rechts",
+    "south": "nach unten",
+    "west": "nach links"
   },
   "worldEditor": {
     "heading": "Welt gestalten",
@@ -359,7 +359,7 @@
     "cellDescription": "Feld ({x} | {y}): {content}",
     "cellEmpty": "leer",
     "content": {
-      "panda": "Panda mit Blick nach {direction}",
+      "panda": "Panda mit Blick {direction}",
       "rock": "Felsen",
       "bonsai": "Bonsai",
       "blossom": "Blüte",
@@ -367,7 +367,7 @@
     },
     "dismiss": "Hinweis schließen",
     "objectsHeading": "Objekte in der Welt",
-    "objectsPanda": "Panda auf Feld ({x} | {y}), Blick nach {direction}",
+    "objectsPanda": "Panda auf Feld ({x} | {y}), Blick {direction}",
     "objectsRocks_one": "{count} Felsen",
     "objectsRocks_other": "{count} Felsen",
     "objectsBonsais_one": "{count} Bonsai",
@@ -574,7 +574,7 @@
     "stepValue": "{step} von höchstens {max}",
     "stateLabel": "Zustand",
     "pandaLabel": "Panda",
-    "pandaValue": "Feld ({x} | {y}), Blick nach {direction}",
+    "pandaValue": "Feld ({x} | {y}), Blick {direction}",
     "lastRule": "Letzte Regel",
     "none": "noch keine",
     "sensorsRead": "Gelesene Sensoren",
@@ -821,7 +821,7 @@
     "haltedNormally": "Programm endet normal (Stopp erreicht)",
     "noBlossomsRemaining": "Keine Blüte mehr in der Welt",
     "pandaAt": "Panda steht auf Feld ({x} | {y})",
-    "pandaFacing": "Panda blickt nach {direction}",
+    "pandaFacing": "Panda schaut {direction}",
     "blossomAt": "Blüte liegt auf Feld ({x} | {y})",
     "bonsaiAt": "Bonsai steht auf Feld ({x} | {y})",
     "type": {
@@ -1263,8 +1263,8 @@
       "controlName": "„{name}“",
       "control": {
         "move": "Der Panda geht ein Feld nach vorn – in die Richtung, in die er schaut.",
-        "turnLeft": "Der Panda dreht sich auf seinem Feld eine Vierteldrehung nach links.",
-        "turnRight": "Der Panda dreht sich auf seinem Feld eine Vierteldrehung nach rechts.",
+        "turnLeft": "Der Panda dreht sich auf seinem Feld eine Vierteldrehung zu seiner linken Seite.",
+        "turnRight": "Der Panda dreht sich auf seinem Feld eine Vierteldrehung zu seiner rechten Seite.",
         "pickBlossom": "Der Panda hebt die Blüte auf, auf der er steht.",
         "placeBlossom": "Der Panda legt eine Blüte auf sein Feld. Blüten hat er immer genug dabei.",
         "finish": "Damit sagst du: Ich bin fertig. Dann wird geprüft, ob die Aufgabe geschafft ist.",
@@ -1327,7 +1327,7 @@
     },
     "locks": "Gesperrte Teile tragen ein Schloss. Sie bleiben, wie sie sind. Alles andere darfst du ändern.",
     "takeover": "Das Programm kommt aus einem früheren Level. Du baust darauf weiter, statt neu anzufangen.",
-    "whyPredict": "Deine Antwort war: {given}. Richtig ist: {expected}.",
+    "whyPredict": "Frage {n}: Deine Antwort war: {given}. Richtig ist: {expected}.",
     "whyPredictDebug": "Geh im Debugger Schritt für Schritt durch. Dann siehst du, wo es anders lief.",
     "whyDistinguishWord": "Bei diesem Wort sagen beide dasselbe. Probiere ein anderes Wort.",
     "whyDistinguishSame": "Es gibt ein Wort, bei dem die beiden verschieden antworten. Es hat {n} Zeichen."
@@ -1378,8 +1378,9 @@
     "openItemsTitle": "Alle Welten bestanden. Noch offen:"
   },
   "question": {
-    "heading": "Frage {n} von {total}",
-    "list": "Fragen",
+    "cardHeading": "Deine Vorhersage",
+    "intro_one": "Beantworte die Frage. Dann drück auf „Prüfen“. Erst danach läuft der Panda los.",
+    "intro_other": "Beantworte alle {count} Fragen. Dann prüfst du sie zusammen. Erst danach läuft der Panda los.",
     "kind": {
       "endCell": "Auf welchem Feld steht der Panda am Ende in „{world}“?",
       "endFacing": "Wohin schaut der Panda am Ende in „{world}“?",
@@ -1392,11 +1393,13 @@
       "verdict": "Was sagt der Automat zum Wort „{word}“?",
       "belongs": "Gehört das Wort „{word}“ zur Sprache?"
     },
-    "column": "Spalte",
-    "row": "Zeile",
     "choose": "– wählen –",
-    "pickHint": "Du kannst auch auf ein Feld der Welt tippen.",
-    "cell": "Feld ({x} | {y})",
+    "pickHint": "Tippe im Garten auf das Feld.",
+    "pickOnWorld": "Feld im Garten wählen",
+    "pickTarget": "Tippe auf ein Feld. Das ist deine Antwort auf Frage {n}.",
+    "pickLabel": "Garten für Frage {n}. Wähle mit den Pfeiltasten ein Feld und drück die Eingabetaste.",
+    "cellChosen": "Gewählt. Das Feld ist im Garten markiert.",
+    "cellPosition": "Feld {column} von links in Reihe {row} von oben",
     "number": "Anzahl",
     "outcome": {
       "halts": "Er hält an.",
@@ -1404,21 +1407,21 @@
       "neverStops": "Er hört nie auf."
     },
     "check": "Prüfen",
-    "checkHint": "Gib zuerst eine Antwort.",
+    "openHint_one": "Noch {count} Frage ohne Antwort.",
+    "openHint_other": "Noch {count} Fragen ohne Antwort.",
     "reveal": "Ich weiß es nicht – zeig es mir",
     "correct": "Richtig!",
-    "incorrect": "Nicht ganz. Richtig ist: {answer}.",
-    "revealed": "Schau dem Panda zu. Dann gib deine Antwort.",
+    "notYet": "Noch nicht richtig.",
+    "allCorrect": "Alles richtig!",
+    "someWrong": "{right} von {total} Antworten richtig.",
+    "tryAgain": "Schau dir den Lauf an. Dann ändere die anderen Antworten und prüfe noch einmal.",
+    "tryAgainNoRun": "Ändere die anderen Antworten und prüfe noch einmal.",
+    "revealed": "Schau dem Panda zu. Dann gib deine Antworten.",
+    "playRun": "Lauf ansehen",
     "debug": "Im Debugger ansehen",
-    "next": "Nächste Frage",
-    "status": {
-      "correct": "richtig",
-      "open": "offen",
-      "wrong": "noch nicht richtig"
-    },
     "summary": "{passed} von {total} Fragen richtig",
     "summaryHeading": "Deine Antworten",
-    "runLocked": "Erst überlegen, dann zuschauen: Gib eine Antwort und drücke „Prüfen“. Oder wähle „Ich weiß es nicht – zeig es mir“."
+    "runLocked": "Erst überlegen, dann zuschauen: Beantworte alle Fragen und drück „Prüfen“. Oder wähle „Ich weiß es nicht – zeig es mir“."
   },
   "distinguish": {
     "heading": "Zwei Automaten vergleichen",

@@ -148,7 +148,7 @@ Transitions:
 | `stepLimitExceeded` | Run status `stepLimitExceeded` |
 | `cancelled` | „Alle Welten testen“ (test all worlds) cancelled by the user |
 
-Predict and distinguish levels have no test world results of the learner: their runs show the given program. A predict level is completed when every question was answered correctly with „Prüfen“ (check); a distinguish level when the learner named a word on which the two acceptors give different verdicts, or claimed „Sie sagen immer dasselbe“ (they always agree) for two equivalent acceptors (PD-034).
+Predict and distinguish levels have no test world results of the learner: their runs show the given program. A predict level is completed when one „Prüfen“ (check), which checks all questions together (ADR-104), finds every answer correct; a distinguish level when the learner named a word on which the two acceptors give different verdicts, or claimed „Sie sagen immer dasselbe“ (they always agree) for two equivalent acceptors (PD-034).
 
 A result record contains `levelId`, `levelRevision`, `levelHash`, `automatonHash` (ADR-020), `testCaseId`, the result, the step count, and a diagnostic if any. If one of the hashes no longer matches the current state, the result is invalid. `completed` (PD-004) requires `pass` for **all** test worlds with `required: true` and no open requirement (section 5a).
 

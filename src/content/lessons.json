@@ -591,6 +591,7 @@
           "terms": ["blickrichtung"],
           "paragraphs": [
             "Der Panda schaut immer in eine von vier Richtungen. Du erkennst sie an seinem Bild.",
+            "Wir sagen sie so, wie du sie auf dem Bildschirm siehst: nach oben, nach unten, nach links oder nach rechts.",
             "„Vorwärts“ geht immer dorthin, wohin er gerade schaut."
           ],
           "figure": {
@@ -601,7 +602,8 @@
           "heading": "Links und rechts drehen",
           "paragraphs": [
             "Eine Drehung ist eine Vierteldrehung. Der Panda bleibt dabei auf seinem Feld.",
-            "Links und rechts gelten vom Panda aus. Schaut er nach unten zu dir, ist sein Links für dich rechts.",
+            "Beim Drehen ist es anders: „Links drehen“ dreht ihn zu seiner linken Seite. Das gilt vom Panda aus, nicht vom Bildschirm.",
+            "Schaut er nach unten zu dir, ist seine linke Seite für dich rechts. Nach „Links drehen“ schaut er dann nach rechts.",
             "Zweimal drehen, und er schaut in die andere Richtung."
           ],
           "figure": {
@@ -1226,8 +1228,9 @@
         {
           "heading": "Fragen beantworten",
           "paragraphs": [
-            "Im Level stellt dir eine Karte Fragen. Wo steht der Panda am Ende? Wohin schaut er? Wie endet der Lauf?",
-            "Gib zuerst deine Antwort. Dann zeigt „Prüfen“ den Lauf, und du siehst, ob es stimmt.",
+            "Im Level stehen alle Fragen auf einer Karte. Wo steht der Panda am Ende? Wohin schaut er? Wie endet der Lauf?",
+            "Ein Feld wählst du, indem du im Garten darauf tippst. Beantworte zuerst alle Fragen.",
+            "Dann prüft „Prüfen“ alle Antworten auf einmal. Erst danach läuft der Panda los, und du siehst, was stimmt.",
             "Stimmt etwas nicht, ist das kein Problem. Schau dir den Lauf an und versuch es noch einmal."
           ]
         }

@@ -327,7 +327,7 @@ flowchart TD
   snap["resolveStart: saved snapshot,<br/>else passing program of fromLevel (saved at once),<br/>else start.automaton"]
   type{"taskType(level)"}
   buildS["program editor: saved program or start program;<br/>start + locks gate every edit; offerSplit"]
-  predS["program editor read-only with task.program;<br/>answers, checked, revealed; QuestionCard"]
+  predS["program editor read-only with task.program;<br/>answers, checked, revealed, answersChecked; QuestionCard"]
   distS["two read-only editors (program, secondProgram);<br/>word in customWord; DistinguishPane"]
   done["markCompleted: all worlds pass and no openItems /<br/>all questions right / correct comparison"]
 
@@ -342,14 +342,20 @@ flowchart TD
 - [`workspace.ts`](../../src/state/workspace.ts) resolves the start of a „Baue weiter“ level
   ([ADR-097](../decisions/ADR-097-start-from-a-previous-level.md)), saves answers with the level
   project, offers `restartWithExample`, and drops an open session when the level's task fields change.
-- [`level-session.ts`](../../src/state/level-session.ts) keeps answers, checked results and revealed
-  questions; „Prüfen“ (`checkAnswer`) and „Ich weiß es nicht – zeig es mir“ (`revealAnswer`) select the
-  question's world and play the given program. Runs of a given program are never recorded as results.
+- [`level-session.ts`](../../src/state/level-session.ts) keeps answers, the results of the last check,
+  `revealed` and `answersChecked` ([ADR-104](../decisions/ADR-104-one-question-card-and-cells-on-the-world.md)).
+  `selectQuestion` makes a question the one being answered and shows its world. „Prüfen“
+  (`checkAnswers`) runs only when `allAnswered`, checks every question and then plays the shown world;
+  „Ich weiß es nicht – zeig es mir“ (`revealRun`) plays it once, as strong help. `runUnlocked` gates the
+  debugger and „Lauf ansehen“; `pickQuestion` says which cell question a tap on the shown world answers.
+  Changing an answer drops its old result. Runs of a given program are never recorded as results.
 - [`task-authoring.ts`](../../src/state/task-authoring.ts) gives the level editor the checks that need
   runs (`QUESTION_UNDEFINED`, `START_ALREADY_SOLVES`), live answers and the programs to take over; the
   UI must not import `simulation` itself.
-- UI: [`QuestionCard.tsx`](../../src/ui/learn/QuestionCard.tsx) (one card per question; cells by two
-  selects or a tap on the world via `SimulationWorldPane`'s `pick`),
+- UI: [`QuestionCard.tsx`](../../src/ui/learn/QuestionCard.tsx) (one card with every question; a cell
+  question shows only whether a cell is chosen and „Feld im Garten wählen“, which focuses the world),
+  [`LevelStage.tsx`](../../src/ui/learn/LevelStage.tsx) (passes `pick` to `SimulationWorldPane`: the
+  renderer's `mark` shows the chosen cell, `describePickCell` describes cells without coordinates),
   [`DistinguishPane.tsx`](../../src/ui/learn/DistinguishPane.tsx),
   [`StartBanner.tsx`](../../src/ui/learn/StartBanner.tsx) (kind of task, what may change, origin and
   restart) and [`TaskEditor.tsx`](../../src/ui/create/TaskEditor.tsx) („Art der Aufgabe“ in „Level

@@ -19,7 +19,7 @@ import {
 import { pathEntries, pathEntry } from '../../state/learn-path'
 import { findLevel } from '../../state/level-library'
 import { readWord } from '../../core/acceptor'
-import { selectedTestCase } from '../../state/level-session'
+import { runUnlocked, selectedTestCase } from '../../state/level-session'
 import { currentAutomaton } from '../../state/program-editor'
 import { wordText } from '../program/acceptor-labels'
 import { stateName } from '../program/labels'
@@ -196,14 +196,8 @@ function LevelWorkspace({
   const selectedId = useLevelSession(session, (s) => s.selectedTestCaseId)
   const customWord = useLevelSession(session, (s) => s.customWord)
   const side = useLevelSession(session, (s) => s.distinguishSide)
-  // „Was passiert?“: the run of a question is shown only after an answer or „zeig es mir“ (PD-034).
-  const runLocked = useLevelSession(
-    session,
-    (s) =>
-      s.questionId !== undefined &&
-      s.checked[s.questionId] === undefined &&
-      !s.revealed.includes(s.questionId),
-  )
+  // „Was passiert?“: runs are shown only after „Prüfen“ of all answers or „zeig es mir“ (ADR-104).
+  const runLocked = useLevelSession(session, (s) => s.questionId !== undefined && !runUnlocked(s))
   // Distinguish levels: the debugger follows the acceptor whose run the world shows.
   const shownProgram = side === 1 && secondProgram !== undefined ? secondProgram : program
   const automaton = useProgramEditor(shownProgram, currentAutomaton)

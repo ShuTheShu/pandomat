@@ -95,13 +95,19 @@ export interface LevelSessionState {
   readonly guideHidden: boolean
   /** Demo or "Ich komme gar nicht weiter" in this visit (ADR-048): much help encourages trying alone. */
   readonly strongHelp: number
-  /** „Was passiert?“ (ADR-098): the learner's answers by question id, and the question in view. */
+  /** „Was passiert?“ (ADR-098): the learner's answers by question id. */
   readonly answers: Readonly<Record<string, string>>
+  /**
+   * The question being answered (ADR-104): its world is shown, and a tap on that world answers it
+   * when it asks for a cell.
+   */
   readonly questionId: string | undefined
-  /** Result of „Prüfen“ per question, for exactly the answer that was checked. */
+  /** Results of the last „Prüfen“; a result disappears as soon as its answer changes. */
   readonly checked: Readonly<Record<string, QuestionResult>>
-  /** Questions whose run was shown before an answer („Ich weiß es nicht – zeig es mir“). */
-  readonly revealed: readonly string[]
+  /** „Ich weiß es nicht – zeig es mir“ was used in this visit (ADR-104: once for the whole card). */
+  readonly revealed: boolean
+  /** „Prüfen“ was pressed once in this visit: from then on the runs of the given program are shown. */
+  readonly answersChecked: boolean
   /** „Gleich oder verschieden?“ (ADR-099): which acceptor the world shows, and the last answer. */
   readonly distinguishSide: 0 | 1
   readonly distinguishResult:
@@ -140,10 +146,13 @@ export interface LevelSessionActions {
   noteDemo(): void
   setAnswer(questionId: string, answer: string): void
   selectQuestion(questionId: string): void
-  /** „Prüfen“: compares the answer and plays the run of the question's world. */
-  checkAnswer(questionId: string): void
-  /** „Ich weiß es nicht – zeig es mir“: plays the run without an answer; counts as strong help. */
-  revealAnswer(questionId: string): void
+  /**
+   * „Prüfen“ (ADR-104): checks every answer at once, but only once every question has one; then
+   * plays the run of the shown world.
+   */
+  checkAnswers(): void
+  /** „Ich weiß es nicht – zeig es mir“: plays the run without answers; counts once as strong help. */
+  revealRun(): void
   /** Distinguish levels: shows the run of the first or second acceptor on the current word. */
   showSide(side: 0 | 1): void
   answerDistinguish(kind: DistinguishAnswer['kind']): void
@@ -268,6 +277,29 @@ export function questionsOf(level: Level): readonly Question[] {
   return level.task?.type === 'predict' ? level.task.questions : []
 }
 
+/** Every question of a predict level has an answer: only then is „Prüfen“ possible (ADR-104). */
+export function allAnswered(level: Level, answers: LevelSessionState['answers']): boolean {
+  return questionsOf(level).every((q) => (answers[q.id] ?? '').trim() !== '')
+}
+
+/** „Erst alle, dann Lauf“ (ADR-104): runs of the given program appear after „Prüfen“ or „zeig es mir“. */
+export function runUnlocked(s: Pick<LevelSessionState, 'revealed' | 'answersChecked'>): boolean {
+  return s.revealed || s.answersChecked
+}
+
+/**
+ * The question a tap on the shown world answers (ADR-104): the question being answered if it asks
+ * for a cell of this world, otherwise the first cell question about this world.
+ */
+export function pickQuestion(
+  level: Level,
+  questionId: string | undefined,
+  testCaseId: string,
+): Question | undefined {
+  const cellQuestions = questionsOf(level).filter((q) => q.kind === 'endCell' && q.testCaseId === testCaseId)
+  return cellQuestions.find((q) => q.id === questionId) ?? cellQuestions[0]
+}
+
 /** The program a session shows when the learner has none saved (PD-034). */
 function givenProgram(level: Level, start: Automaton | undefined): Automaton | undefined {
   const task = level.task
@@ -359,7 +391,8 @@ export function createLevelSession(
     answers: options.initialAnswers ?? {},
     questionId: firstQuestion?.id,
     checked: {},
-    revealed: [],
+    revealed: false,
+    answersChecked: false,
     distinguishSide: 0,
     distinguishResult: undefined,
     startSource:
@@ -367,7 +400,9 @@ export function createLevelSession(
     setAnswer: (questionId, answer) => {
       if (get().answers[questionId] === answer) return
       const answers = { ...get().answers, [questionId]: answer }
-      set({ answers })
+      // A result belongs to exactly the answer that was checked.
+      const checked = Object.fromEntries(Object.entries(get().checked).filter(([id]) => id !== questionId))
+      set({ answers, checked })
       options.onAnswersChange?.(answers, level())
     },
     selectQuestion: (questionId) => {
@@ -376,28 +411,20 @@ export function createLevelSession(
       set({ questionId })
       if (q.testCaseId !== undefined) get().selectTestCase(q.testCaseId)
     },
-    checkAnswer: (questionId) => {
-      const q = questionsOf(level()).find((x) => x.id === questionId)
-      const answer = get().answers[questionId]
-      if (q === undefined || answer === undefined || answer.trim() === '') return
+    checkAnswers: () => {
+      const current = level()
+      if (!allAnswered(current, get().answers)) return
       started()
-      const result = checkQuestion(level(), q, answer)
-      set({ checked: { ...get().checked, [questionId]: result }, questionId })
-      playQuestion(q)
-      const all = questionsOf(level()).every((x) => get().checked[x.id]?.correct === true)
-      if (all) progress.getState().markCompleted(levelId, level().revision)
+      const results = questionsOf(current).map((q) => checkQuestion(current, q, get().answers[q.id]))
+      set({ checked: Object.fromEntries(results.map((r) => [r.questionId, r])), answersChecked: true })
+      playShownWorld()
+      if (results.every((r) => r.correct)) progress.getState().markCompleted(levelId, current.revision)
     },
-    revealAnswer: (questionId) => {
-      const q = questionsOf(level()).find((x) => x.id === questionId)
-      if (q === undefined) return
+    revealRun: () => {
+      if (get().revealed) return
       started()
-      const first = !get().revealed.includes(questionId)
-      set({
-        revealed: first ? [...get().revealed, questionId] : get().revealed,
-        strongHelp: get().strongHelp + (first ? 1 : 0),
-        questionId,
-      })
-      playQuestion(q)
+      set({ revealed: true, strongHelp: get().strongHelp + 1 })
+      playShownWorld()
     },
     showSide: (side) => {
       if (side === get().distinguishSide) return
@@ -494,11 +521,10 @@ export function createLevelSession(
 
   const testCase = () =>
     selectedTestCase(level(), session.getState().selectedTestCaseId, session.getState().customWord)
-  /** Selects the question's world and plays the given program there (predict levels). */
-  function playQuestion(q: Question): void {
-    if (q.testCaseId !== undefined) session.getState().selectTestCase(q.testCaseId)
-    // „Gehört das Wort dazu?“ without a program and „In welcher Testwelt …“ have no single run.
-    if (given === undefined || q.kind === 'failingWorld') return
+  /** Plays the given program on the shown world: the world of the question being answered. */
+  function playShownWorld(): void {
+    // „Gehört das Wort dazu?“ levels have no program and so no run.
+    if (given === undefined) return
     session.getState().testSelected()
   }
   const runAutomaton = (): Automaton =>

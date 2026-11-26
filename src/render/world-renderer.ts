@@ -38,6 +38,7 @@ const COLORS = {
   edge: 0x5b7a3a,
   cursor: 0x1f5fbf,
   cursorHalo: 0xffffff,
+  mark: 0xd9480f,
   paw: 0x8a6a45,
   bump: 0xf2c230,
   ink: 0x2b2620,
@@ -58,6 +59,8 @@ export interface RendererState {
   readonly world: World
   readonly gridVisible: boolean
   readonly cursor?: Cell
+  /** „Was passiert?“ (ADR-104): the cell the learner chose as the answer, shown under the objects. */
+  readonly mark?: Cell
   /** Paw prints of the way walked so far (ADR-035). */
   readonly trail?: readonly PawMark[]
   readonly emote?: PandaEmote
@@ -81,6 +84,7 @@ export class WorldRenderer {
   private readonly ground = new Graphics()
   private readonly grid = new Graphics()
   private readonly cursorGraphic = new Graphics()
+  private readonly markGraphic = new Graphics()
   private readonly trailGraphic = new Graphics()
   private readonly emoteGraphic = new Graphics()
   private readonly layers = new Map<LayerId, Container>()
@@ -101,7 +105,7 @@ export class WorldRenderer {
     this.app = app
     this.host = host
     this.textures = textures
-    this.root.addChild(this.ground, this.grid, this.trailGraphic)
+    this.root.addChild(this.ground, this.grid, this.markGraphic, this.trailGraphic)
     for (const id of LAYER_ORDER) {
       const layer = new Container()
       this.layers.set(id, layer)
@@ -158,6 +162,7 @@ export class WorldRenderer {
       previous?.world.width !== next.world.width || previous.world.height !== next.world.height
     if (sizeChanged) this.userMovedCamera = false
     this.drawGround()
+    this.drawMark()
     this.drawTrail()
     this.drawPlacements(layoutWorld(next.world, TILE))
     this.drawCursor()
@@ -181,6 +186,7 @@ export class WorldRenderer {
     this.cancelAnimation()
     this.state = { ...base, world: last }
     this.drawGround()
+    this.drawMark()
     this.drawTrail()
     this.drawCursor()
     // The reaction appears once the step has been played.
@@ -502,6 +508,18 @@ export class WorldRenderer {
         .lineTo(left + size, top + size)
         .stroke({ width: 2.5, color: COLORS.ink })
     }
+  }
+
+  /** A filled cell with a thick frame: different from the thin keyboard cursor, also without colour. */
+  private drawMark(): void {
+    const g = this.markGraphic.clear()
+    const mark = this.state?.mark
+    if (mark === undefined) return
+    const x = (mark.x + 1) * TILE
+    const y = (mark.y + 1) * TILE
+    g.roundRect(x + 4, y + 4, TILE - 8, TILE - 8, 10)
+      .fill({ color: COLORS.mark, alpha: 0.28 })
+      .stroke({ width: 6, color: COLORS.mark })
   }
 
   private drawCursor(): void {

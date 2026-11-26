@@ -60,14 +60,14 @@ test('pointer: place a bonsai, paint rocks in one drag and undo the drag at once
 test('panda: rotate and move; blossoms may lie under the panda', async ({ page }) => {
   const canvas = await openWorldEditor(page)
   const list = objectList(page)
-  await expect(list).toContainText('Panda auf Feld (3 | 3), Blick nach Süden')
+  await expect(list).toContainText('Panda auf Feld (3 | 3), Blick nach unten')
   await worldSection(page).getByRole('button', { name: 'Rechts drehen', exact: true }).click()
-  await expect(list).toContainText('Blick nach Westen')
+  await expect(list).toContainText('Blick nach links')
   await page.getByRole('radio', { name: 'Rosa Blüte' }).check({ force: true })
   await clickCell(page, canvas, 5, 5)
   await page.getByRole('radio', { name: 'Panda setzen' }).check({ force: true })
   await clickCell(page, canvas, 5, 5)
-  await expect(list).toContainText('Panda auf Feld (5 | 5), Blick nach Westen')
+  await expect(list).toContainText('Panda auf Feld (5 | 5), Blick nach links')
   await expect(list).toContainText('1 Blüte')
 })
 

@@ -1,7 +1,7 @@
 // Further task types (PD-034): predict, fix, complete, build on it and compare, in every browser and
 // viewport project, with axe on every new view.
 import { expect, test, type Page } from '@playwright/test'
-import { axeViolations, stayAfterCompletion } from './support'
+import { axeViolations, cellCenter, clickCell, stayAfterCompletion } from './support'
 
 const narrow = (page: Page) => (page.viewportSize()?.width ?? 0) < 1024
 
@@ -23,33 +23,72 @@ async function expectAccessible(page: Page, label: string): Promise<void> {
   expect(await axeViolations(page, label)).toEqual([])
 }
 
-test('„Was passiert?“: answers by keyboard, checked with „Prüfen“, complete the level', async ({ page }) => {
+test('„Was passiert?“: all answers first, one „Prüfen“, then the run (PD-036)', async ({ page }) => {
   await openLevel(page, 'L55-hoert-er-auf')
-  const card = page.getByRole('region', { name: /^Frage 1 von 3/ })
+  const card = page.getByRole('region', { name: 'Deine Vorhersage' })
   await expect(card).toBeVisible()
-  const check = page.getByRole('button', { name: 'Prüfen' })
+  const check = card.getByRole('button', { name: 'Prüfen' })
   await expect(check).toBeDisabled()
-  // A wrong cell first: feedback with the right answer, another try allowed.
-  await page.getByRole('combobox', { name: 'Spalte' }).selectOption('0')
-  await page.getByRole('combobox', { name: 'Zeile' }).selectOption('1')
-  await check.click()
-  await expect(page.getByText('Nicht ganz. Richtig ist: Feld (2 | 1).')).toBeVisible()
-  await page.getByRole('combobox', { name: 'Spalte' }).selectOption('2')
-  await check.click()
-  await expect(page.getByText('Richtig!')).toBeVisible()
-  await expectAccessible(page, 'predict question')
+  await expect(card.getByText('Noch 3 Fragen ohne Antwort.')).toBeVisible()
+  // No coordinates: neither selects nor numbers on the card.
+  await expect(card.getByRole('combobox')).toHaveCount(0)
+  // Before „Prüfen“ there is no run and no debugger.
+  if (!narrow(page)) await expect(page.locator('.debugger.is-dock')).toHaveCount(0)
+  await expectAccessible(page, 'predict card')
 
-  await page.getByRole('button', { name: 'Nächste Frage' }).click()
-  await page.getByRole('combobox', { name: 'Spalte' }).selectOption('3')
-  await page.getByRole('combobox', { name: 'Zeile' }).selectOption('1')
-  await check.click()
-  await expect(page.getByText('Richtig!')).toBeVisible()
+  const canvas = page.getByRole('application', { name: /^Garten für Frage 1/ })
+  await canvas.and(page.locator('[data-ready="true"]')).waitFor({ timeout: 30_000 })
+  await expect(page.getByText('Tippe auf ein Feld. Das ist deine Antwort auf Frage 1.')).toBeVisible()
 
-  await page.getByRole('button', { name: 'Nächste Frage' }).click()
-  await page.getByRole('radio', { name: 'Er hört nie auf.' }).check()
+  // Question 1 by keyboard: the button moves the focus to the world, arrows and Enter choose.
+  const q1 = card.getByRole('group', { name: 'Auf welchem Feld steht der Panda am Ende in „Hauptwelt“?' })
+  await q1.getByRole('button', { name: 'Feld im Garten wählen' }).click()
+  await expect(canvas).toBeFocused()
+  await page.keyboard.press('ArrowDown')
+  await page.keyboard.press('Enter')
+  await expect(q1.getByText('Gewählt. Das Feld ist im Garten markiert.')).toBeVisible()
+
+  // Question 2 is about another world: working on it shows that world, a tap there answers it.
+  const q2 = card.getByRole('group', { name: 'Auf welchem Feld steht der Panda am Ende in „Testwelt 2“?' })
+  await q2.getByRole('button', { name: 'Feld im Garten wählen' }).click()
+  await expect(page.getByRole('tab', { name: /Testwelt 2/ })).toHaveAttribute('aria-selected', 'true')
+  const canvas2 = page.getByRole('application', { name: /^Garten für Frage 2/ })
+  const target = await cellCenter(canvas2, 3, 1)
+  if (narrow(page)) await page.touchscreen.tap(target.x, target.y)
+  else await page.mouse.click(target.x, target.y)
+  await expect(q2.getByText('Gewählt. Das Feld ist im Garten markiert.')).toBeVisible()
+  await expect(q1.getByText('Gewählt. Das Feld ist im Garten markiert.')).toBeVisible()
+
+  await card.getByRole('radio', { name: 'Er hört nie auf.' }).check()
+  await expect(check).toBeEnabled()
+  await check.click()
+  // One answer is wrong: the card says which, but not the right cell; the run is shown now.
+  await expect(card.getByRole('status')).toContainText('2 von 3 Antworten richtig.')
+  await expect(q1.locator('xpath=..').getByText('Noch nicht richtig.')).toBeVisible()
+  await expect(card.getByText(/Richtig ist/)).toHaveCount(0)
+  if (!narrow(page)) await expect(page.locator('.debugger.is-dock')).toHaveCount(1)
+  // The run of the shown world plays; stopped, it can be watched again.
+  const bar = page.getByRole('group', { name: 'Testwelt prüfen' })
+  await bar.getByRole('button', { name: 'Stopp' }).click()
+  await bar.getByRole('button', { name: 'Zurücksetzen' }).click()
+  await expect(bar.getByRole('button', { name: 'Lauf ansehen' })).toBeVisible()
+  await expectAccessible(page, 'predict card checked')
+
+  // Retry the wrong one with a click on the world, check again: everything right.
+  await q1.getByRole('button', { name: 'Feld im Garten wählen' }).click()
+  await clickCell(page, page.getByRole('application', { name: /^Garten für Frage 1/ }), 2, 1)
   await check.click()
   await stayAfterCompletion(page)
+  await expect(card.getByRole('status')).toContainText('Alles richtig!')
   await expect(page.getByText('3 von 3 Fragen richtig')).toBeVisible()
+})
+
+test('„Was passiert?“: the facing is a screen direction with an arrow (PD-036)', async ({ page }) => {
+  await openLevel(page, 'L54-was-passiert')
+  const facing = page.getByRole('group', { name: /^Wohin schaut der Panda am Ende/ })
+  for (const name of ['nach oben', 'nach rechts', 'nach unten', 'nach links'])
+    await expect(facing.getByRole('radio', { name })).toBeVisible()
+  await expect(page.getByText(/Norden|Osten|Süden|Westen/)).toHaveCount(0)
 })
 
 test('„Was passiert?“: „Ich weiß es nicht – zeig es mir“ plays the run without an answer', async ({
@@ -57,7 +96,8 @@ test('„Was passiert?“: „Ich weiß es nicht – zeig es mir“ plays the ru
 }) => {
   await openLevel(page, 'L54-was-passiert')
   await page.getByRole('button', { name: 'Ich weiß es nicht – zeig es mir' }).click()
-  await expect(page.getByText('Schau dem Panda zu. Dann gib deine Antwort.')).toBeVisible()
+  await expect(page.getByText('Schau dem Panda zu. Dann gib deine Antworten.')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Ich weiß es nicht – zeig es mir' })).toHaveCount(0)
 })
 
 test('„Finde den Fehler“ and „Ergänze das Programm“ start with a given program', async ({ page }) => {
