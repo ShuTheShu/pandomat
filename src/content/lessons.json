@@ -301,6 +301,7 @@
           "terms": ["zustandswechsel"],
           "paragraphs": [
             "Der Panda hat kein Gedächtnis. Aber der Zustand, in dem er gerade ist, verrät, was schon passiert ist.",
+            "Das brauchst du, wenn der Panda zweimal dasselbe sieht, aber etwas anderes tun soll. Auf zwei Blüten sagt „Auf Blüte“ zweimal „ja“. Nur der Zustand weiß, ob es schon die zweite ist.",
             "Im Beispiel dreht sich der Panda zuerst einmal. Dann wechselt er zu „Laufen“ und geht bis zum Felsen. In „Laufen“ weiß das Programm: Gedreht habe ich mich schon."
           ]
         },

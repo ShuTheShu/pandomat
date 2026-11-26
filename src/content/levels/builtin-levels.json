@@ -3085,14 +3085,14 @@
       "format": "panda-garden-level",
       "schemaVersion": 1,
       "id": "L49-anleitung-erst-bluete-dann-felsen",
-      "revision": 1,
+      "revision": 2,
       "metadata": {
-        "title": "Anleitung: Erst Blüte, dann Felsen",
+        "title": "Anleitung: Die zweite Blüte",
         "difficulty": 2,
         "author": "Panda Garden",
         "tags": ["anleitung", "zustaende"],
-        "story": "Erst die Blüte, dann der Felsen – ich merke mir, was schon geschafft ist.",
-        "description": "Vor dir liegt eine Blüte, dahinter steht ein Felsen. Gehe zur Blüte und hebe sie auf. Gehe dann weiter, bis der Felsen direkt vor dir steht, und halte an. Ein zweiter Zustand merkt sich: Die Blüte habe ich schon."
+        "story": "Die erste Blüte lasse ich stehen. Auf der zweiten mache ich Pause.",
+        "description": "Vor dir liegen zwei Blüten in gerader Linie. Gehe über die erste Blüte hinweg und halte auf der zweiten an. Hebe keine Blüte auf. Der Sensor „Auf Blüte“ sagt bei beiden Blüten „ja“. Darum merkt sich ein zweiter Zustand: Die erste Blüte habe ich schon gesehen. Die Anleitung zeigt dir jeden Klick."
       },
       "testCases": [
         {
@@ -3110,16 +3110,15 @@
               "y": 1,
               "direction": "east"
             },
-            "rocks": [
-              {
-                "x": 6,
-                "y": 1
-              }
-            ],
+            "rocks": [],
             "bonsais": [],
             "blossoms": [
               {
                 "x": 2,
+                "y": 1
+              },
+              {
+                "x": 5,
                 "y": 1
               }
             ]
@@ -3130,10 +3129,17 @@
                 "type": "haltedNormally"
               },
               {
-                "type": "noBlossomsRemaining"
+                "type": "pandaAt",
+                "x": 5,
+                "y": 1
               },
               {
-                "type": "pandaAt",
+                "type": "blossomAt",
+                "x": 2,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
                 "x": 5,
                 "y": 1
               }
@@ -3143,7 +3149,7 @@
         },
         {
           "id": "w2",
-          "name": "Blüte am Felsen",
+          "name": "Blüten nebeneinander",
           "role": "additional",
           "required": true,
           "visibility": "visible",
@@ -3156,16 +3162,15 @@
               "y": 1,
               "direction": "east"
             },
-            "rocks": [
-              {
-                "x": 4,
-                "y": 1
-              }
-            ],
+            "rocks": [],
             "bonsais": [],
             "blossoms": [
               {
                 "x": 3,
+                "y": 1
+              },
+              {
+                "x": 4,
                 "y": 1
               }
             ]
@@ -3176,11 +3181,18 @@
                 "type": "haltedNormally"
               },
               {
-                "type": "noBlossomsRemaining"
+                "type": "pandaAt",
+                "x": 4,
+                "y": 1
               },
               {
-                "type": "pandaAt",
+                "type": "blossomAt",
                 "x": 3,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 4,
                 "y": 1
               }
             ]
@@ -3190,7 +3202,7 @@
       ],
       "hints": [
         "Die Anleitung zeigt dir am gelben Rahmen immer den nächsten Klick.",
-        "Zustand 1 sucht die Blüte. Nach dem Aufheben geht es in Zustand 2. Zustand 2 sucht den Felsen."
+        "Zustand 1 geht über die erste Blüte hinweg und wechselt dabei in Zustand 2. Zustand 2 hält auf der nächsten Blüte an."
       ],
       "guide": {
         "mode": "tutorial",
@@ -3205,7 +3217,7 @@
             }
           },
           {
-            "text": "Die Aufgabe hat zwei Teile: erst die Blüte suchen, dann den Felsen. Jeder Teil bekommt einen eigenen Zustand.",
+            "text": "Der Panda soll erst auf der zweiten Blüte anhalten. „Auf Blüte“ sagt aber bei beiden Blüten „ja“. Darum bekommt jeder Teil einen eigenen Zustand: einer vor der ersten Blüte, einer danach.",
             "target": {
               "kind": "none"
             },
@@ -3224,7 +3236,7 @@
             }
           },
           {
-            "text": "In {state0} sucht der Panda die Blüte. Setze bei {state0} den Haken bei „Auf Blüte“.",
+            "text": "In {state0} sucht der Panda die erste Blüte. Setze bei {state0} den Haken bei „Auf Blüte“.",
             "target": {
               "kind": "sensor",
               "state": 0,
@@ -3293,7 +3305,7 @@
             }
           },
           {
-            "text": "Zweite Regel: Der Panda steht auf der Blüte. Klicke noch einmal auf „Regel … hinzufügen“.",
+            "text": "Zweite Regel: Der Panda steht auf der ersten Blüte. Klicke noch einmal auf „Regel … hinzufügen“.",
             "target": {
               "kind": "addRule",
               "state": 0
@@ -3321,7 +3333,7 @@
             }
           },
           {
-            "text": "Wähle bei „Aktion“ den Eintrag „Blüte aufheben“.",
+            "text": "Wähle bei „Aktion“ den Eintrag „Vorwärts“. Über die erste Blüte geht der Panda einfach hinweg.",
             "target": {
               "kind": "action",
               "state": 0,
@@ -3331,11 +3343,11 @@
               "type": "action",
               "state": 0,
               "rule": 1,
-              "action": "pickBlossom"
+              "action": "move"
             }
           },
           {
-            "text": "Wähle als Folgezustand {state1}. Das ist der Zustandswechsel: Ab jetzt weiß das Programm, dass die Blüte aufgehoben ist.",
+            "text": "Wähle als Folgezustand {state1}. Das ist der Zustandswechsel: Ab jetzt weiß das Programm, dass die erste Blüte schon da war.",
             "target": {
               "kind": "target",
               "state": 0,
@@ -3349,16 +3361,16 @@
             }
           },
           {
-            "text": "In {state1} sucht der Panda den Felsen. Setze bei {state1} den Haken bei „Felsen vorne“.",
+            "text": "In {state1} sucht der Panda die zweite Blüte. Setze bei {state1} den Haken bei „Auf Blüte“.",
             "target": {
               "kind": "sensor",
               "state": 1,
-              "sensor": "rockFront"
+              "sensor": "onBlossom"
             },
             "done": {
               "type": "sensors",
               "state": 1,
-              "sensors": ["rockFront"]
+              "sensors": ["onBlossom"]
             }
           },
           {
@@ -3374,18 +3386,18 @@
             }
           },
           {
-            "text": "Stelle „Felsen vorne“ auf „nein“.",
+            "text": "Stelle „Auf Blüte“ auf „nein“.",
             "target": {
               "kind": "condition",
               "state": 1,
               "rule": 0,
-              "sensor": "rockFront"
+              "sensor": "onBlossom"
             },
             "done": {
               "type": "condition",
               "state": 1,
               "rule": 0,
-              "sensor": "rockFront",
+              "sensor": "onBlossom",
               "value": false
             }
           },
@@ -3418,7 +3430,7 @@
             }
           },
           {
-            "text": "Noch eine Regel für den Felsen. Klicke wieder auf „Regel … hinzufügen“.",
+            "text": "Noch eine Regel für die zweite Blüte. Klicke wieder auf „Regel … hinzufügen“.",
             "target": {
               "kind": "addRule",
               "state": 1
@@ -3430,23 +3442,326 @@
             }
           },
           {
-            "text": "Stelle „Felsen vorne“ auf „ja“.",
+            "text": "Stelle „Auf Blüte“ auf „ja“.",
             "target": {
               "kind": "condition",
               "state": 1,
               "rule": 1,
-              "sensor": "rockFront"
+              "sensor": "onBlossom"
             },
             "done": {
               "type": "condition",
               "state": 1,
               "rule": 1,
-              "sensor": "rockFront",
+              "sensor": "onBlossom",
               "value": true
             }
           },
           {
-            "text": "Wähle bei „Aktion“ den Eintrag „keine Aktion“.",
+            "text": "Wähle bei „Aktion“ den Eintrag „keine Aktion“. Die Blüte bleibt liegen.",
+            "target": {
+              "kind": "action",
+              "state": 1,
+              "rule": 1
+            },
+            "done": {
+              "type": "action",
+              "state": 1,
+              "rule": 1,
+              "action": null
+            }
+          },
+          {
+            "text": "Wähle als Folgezustand „Stopp“. Jetzt hält der Panda auf der zweiten Blüte an.",
+            "target": {
+              "kind": "target",
+              "state": 1,
+              "rule": 1
+            },
+            "done": {
+              "type": "target",
+              "state": 1,
+              "rule": 1,
+              "to": -1
+            }
+          },
+          {
+            "text": "Dein Programm ist fertig. Klicke auf den grünen Knopf „… testen“ und schau dem Panda zu.",
+            "target": {
+              "kind": "testWorld"
+            },
+            "done": {
+              "type": "passed"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "format": "panda-garden-level",
+      "schemaVersion": 1,
+      "id": "L57-ergaenze-bonsai",
+      "revision": 2,
+      "metadata": {
+        "title": "Ergänze: Zurück zur Blüte",
+        "description": "Du stehst auf einer Blüte. In gerader Linie vor dir steht ein Bonsai. Gehe bis direkt vor den Bonsai, ohne ihn zu schieben. Drehe dich um und gehe zurück, bis du wieder auf deiner Blüte stehst. Halte dort an und lass die Blüte liegen. Am Anfang und am Ende sagt „Auf Blüte“ „ja“. Darum gibt es zwei Zustände. „Zum Bonsai“ ist schon fertig und gesperrt. Ergänze die Regeln von „Zurück zur Blüte“.",
+        "difficulty": 2,
+        "story": "Ich besuche kurz den Bonsai. Dann gehe ich zurück zu meiner Blüte.",
+        "author": "Panda Garden",
+        "tags": ["ergaenzen"]
+      },
+      "start": {
+        "purpose": "complete",
+        "automaton": {
+          "startStateId": "S0",
+          "states": [
+            {
+              "id": "S0",
+              "name": "Zum Bonsai",
+              "selectedSensors": ["bonsaiFront"]
+            },
+            {
+              "id": "S1",
+              "name": "Zurück zur Blüte",
+              "selectedSensors": ["onBlossom"]
+            }
+          ],
+          "transitions": [
+            {
+              "id": "t1",
+              "from": "S0",
+              "to": "S0",
+              "conditions": {
+                "bonsaiFront": false
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "t2",
+              "from": "S0",
+              "to": "S1",
+              "conditions": {
+                "bonsaiFront": true
+              },
+              "actions": ["turnLeft", "turnLeft"]
+            }
+          ]
+        }
+      },
+      "locks": {
+        "editable": ["addRules", "removeRules", "conditions", "actions", "targets"],
+        "lockedStates": ["S0"]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptwelt",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 8,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [],
+            "bonsais": [
+              {
+                "x": 6,
+                "y": 1
+              }
+            ],
+            "blossoms": [
+              {
+                "x": 1,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "type": "pandaFacing",
+                "direction": "west"
+              },
+              {
+                "type": "blossomAt",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "type": "bonsaiAt",
+                "x": 6,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 60
+        },
+        {
+          "id": "variant-1",
+          "name": "Über den Rand",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 8,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 2,
+              "y": 1,
+              "direction": "west"
+            },
+            "rocks": [],
+            "bonsais": [
+              {
+                "x": 5,
+                "y": 1
+              }
+            ],
+            "blossoms": [
+              {
+                "x": 2,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 2,
+                "y": 1
+              },
+              {
+                "type": "pandaFacing",
+                "direction": "east"
+              },
+              {
+                "type": "blossomAt",
+                "x": 2,
+                "y": 1
+              },
+              {
+                "type": "bonsaiAt",
+                "x": 5,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 60
+        }
+      ],
+      "hints": [
+        "„Zum Bonsai“ ist fertig. Vor dem Bonsai dreht sich der Panda um und wechselt nach „Zurück zur Blüte“.",
+        "„Zurück zur Blüte“ braucht zwei Regeln: eine für „Auf Blüte: nein“ und eine für „ja“.",
+        "Keine Blüte: Vorwärts und in „Zurück zur Blüte“ bleiben. Auf der Blüte: keine Aktion, dann „Stopp“."
+      ],
+      "guide": {
+        "mode": "onRequest",
+        "steps": [
+          {
+            "text": "{state0} ist schon fertig. Jetzt bekommt {state1} eine Regel. Klicke unter {state1} auf „Regel … hinzufügen“.",
+            "target": {
+              "kind": "addRule",
+              "state": 1
+            },
+            "done": {
+              "type": "ruleCount",
+              "state": 1,
+              "min": 1
+            }
+          },
+          {
+            "text": "Stelle „Auf Blüte“ auf „nein“.",
+            "target": {
+              "kind": "condition",
+              "state": 1,
+              "rule": 0,
+              "sensor": "onBlossom"
+            },
+            "done": {
+              "type": "condition",
+              "state": 1,
+              "rule": 0,
+              "sensor": "onBlossom",
+              "value": false
+            }
+          },
+          {
+            "text": "Wähle bei „Aktion“ den Eintrag „Vorwärts“.",
+            "target": {
+              "kind": "action",
+              "state": 1,
+              "rule": 0
+            },
+            "done": {
+              "type": "action",
+              "state": 1,
+              "rule": 0,
+              "action": "move"
+            }
+          },
+          {
+            "text": "Wähle als Folgezustand {state1}.",
+            "target": {
+              "kind": "target",
+              "state": 1,
+              "rule": 0
+            },
+            "done": {
+              "type": "target",
+              "state": 1,
+              "rule": 0,
+              "to": 1
+            }
+          },
+          {
+            "text": "Jetzt die Regel für deine Blüte: Klicke noch einmal auf „Regel … hinzufügen“.",
+            "target": {
+              "kind": "addRule",
+              "state": 1
+            },
+            "done": {
+              "type": "ruleCount",
+              "state": 1,
+              "min": 2
+            }
+          },
+          {
+            "text": "Stelle „Auf Blüte“ auf „ja“.",
+            "target": {
+              "kind": "condition",
+              "state": 1,
+              "rule": 1,
+              "sensor": "onBlossom"
+            },
+            "done": {
+              "type": "condition",
+              "state": 1,
+              "rule": 1,
+              "sensor": "onBlossom",
+              "value": true
+            }
+          },
+          {
+            "text": "Wähle bei „Aktion“ den Eintrag „keine Aktion“. Die Blüte bleibt liegen.",
             "target": {
               "kind": "action",
               "state": 1,
@@ -3488,296 +3803,11 @@
     {
       "format": "panda-garden-level",
       "schemaVersion": 1,
-      "id": "L57-ergaenze-bonsai",
-      "revision": 1,
-      "metadata": {
-        "title": "Ergänze: Bonsai suchen",
-        "description": "In gerader Linie vor dir liegt eine Blüte. In derselben Richtung steht weiter hinten ein Bonsai. Hebe die Blüte auf und gehe weiter, bis der Bonsai direkt vor dir steht. Lege die Blüte dort ab und bleib stehen. Der Zustand „Blüte suchen“ ist schon fertig und gesperrt. Ergänze die Regeln von „Bonsai suchen“.",
-        "difficulty": 2,
-        "story": "Die Blüte habe ich schon. Hilfst du mir zum Bonsai?",
-        "author": "Panda Garden",
-        "tags": ["ergaenzen"]
-      },
-      "start": {
-        "purpose": "complete",
-        "automaton": {
-          "startStateId": "S0",
-          "states": [
-            {
-              "id": "S0",
-              "name": "Blüte suchen",
-              "selectedSensors": ["onBlossom"]
-            },
-            {
-              "id": "S1",
-              "name": "Bonsai suchen",
-              "selectedSensors": ["bonsaiFront"]
-            }
-          ],
-          "transitions": [
-            {
-              "id": "t1",
-              "from": "S0",
-              "to": "S0",
-              "conditions": {
-                "onBlossom": false
-              },
-              "actions": ["move"]
-            },
-            {
-              "id": "t2",
-              "from": "S0",
-              "to": "S1",
-              "conditions": {
-                "onBlossom": true
-              },
-              "actions": ["pickBlossom"]
-            }
-          ]
-        }
-      },
-      "locks": {
-        "editable": ["addRules", "removeRules", "conditions", "actions", "targets"],
-        "lockedStates": ["S0"]
-      },
-      "testCases": [
-        {
-          "id": "main",
-          "name": "Hauptwelt",
-          "role": "main",
-          "required": true,
-          "visibility": "visible",
-          "world": {
-            "width": 7,
-            "height": 3,
-            "topology": "torus",
-            "panda": {
-              "x": 0,
-              "y": 1,
-              "direction": "east"
-            },
-            "rocks": [],
-            "bonsais": [
-              {
-                "x": 6,
-                "y": 1
-              }
-            ],
-            "blossoms": [
-              {
-                "x": 2,
-                "y": 1
-              }
-            ]
-          },
-          "successCriteria": {
-            "all": [
-              {
-                "type": "haltedNormally"
-              },
-              {
-                "type": "blossomAt",
-                "x": 5,
-                "y": 1
-              },
-              {
-                "type": "pandaAt",
-                "x": 5,
-                "y": 1
-              }
-            ]
-          },
-          "maxSteps": 80
-        },
-        {
-          "id": "variant-1",
-          "name": "Testwelt 2",
-          "role": "additional",
-          "required": true,
-          "visibility": "visible",
-          "world": {
-            "width": 7,
-            "height": 3,
-            "topology": "torus",
-            "panda": {
-              "x": 3,
-              "y": 1,
-              "direction": "east"
-            },
-            "rocks": [],
-            "bonsais": [
-              {
-                "x": 2,
-                "y": 1
-              }
-            ],
-            "blossoms": [
-              {
-                "x": 6,
-                "y": 1
-              }
-            ]
-          },
-          "successCriteria": {
-            "all": [
-              {
-                "type": "haltedNormally"
-              },
-              {
-                "type": "blossomAt",
-                "x": 1,
-                "y": 1
-              },
-              {
-                "type": "pandaAt",
-                "x": 1,
-                "y": 1
-              }
-            ]
-          },
-          "maxSteps": 80
-        }
-      ],
-      "hints": [
-        "„Blüte suchen“ ist fertig. Nach dem Aufheben geht es in „Bonsai suchen“ weiter.",
-        "„Bonsai suchen“ braucht zwei Regeln: eine für „Bonsai vorne: nein“ und eine für „ja“.",
-        "Kein Bonsai vorne: Vorwärts und in „Bonsai suchen“ bleiben. Bonsai vorne: Blüte ablegen, dann „Stopp“."
-      ],
-      "guide": {
-        "mode": "onRequest",
-        "steps": [
-          {
-            "text": "{state0} ist schon fertig. Jetzt bekommt {state1} eine Regel. Klicke unter {state1} auf „Regel … hinzufügen“.",
-            "target": {
-              "kind": "addRule",
-              "state": 1
-            },
-            "done": {
-              "type": "ruleCount",
-              "state": 1,
-              "min": 1
-            }
-          },
-          {
-            "text": "Stelle „Bonsai vorne“ auf „nein“.",
-            "target": {
-              "kind": "condition",
-              "state": 1,
-              "rule": 0,
-              "sensor": "bonsaiFront"
-            },
-            "done": {
-              "type": "condition",
-              "state": 1,
-              "rule": 0,
-              "sensor": "bonsaiFront",
-              "value": false
-            }
-          },
-          {
-            "text": "Wähle bei „Aktion“ den Eintrag „Vorwärts“.",
-            "target": {
-              "kind": "action",
-              "state": 1,
-              "rule": 0
-            },
-            "done": {
-              "type": "action",
-              "state": 1,
-              "rule": 0,
-              "action": "move"
-            }
-          },
-          {
-            "text": "Wähle als Folgezustand {state1}.",
-            "target": {
-              "kind": "target",
-              "state": 1,
-              "rule": 0
-            },
-            "done": {
-              "type": "target",
-              "state": 1,
-              "rule": 0,
-              "to": 1
-            }
-          },
-          {
-            "text": "Jetzt die Regel für den Bonsai: Klicke noch einmal auf „Regel … hinzufügen“.",
-            "target": {
-              "kind": "addRule",
-              "state": 1
-            },
-            "done": {
-              "type": "ruleCount",
-              "state": 1,
-              "min": 2
-            }
-          },
-          {
-            "text": "Stelle „Bonsai vorne“ auf „ja“.",
-            "target": {
-              "kind": "condition",
-              "state": 1,
-              "rule": 1,
-              "sensor": "bonsaiFront"
-            },
-            "done": {
-              "type": "condition",
-              "state": 1,
-              "rule": 1,
-              "sensor": "bonsaiFront",
-              "value": true
-            }
-          },
-          {
-            "text": "Wähle bei „Aktion“ den Eintrag „Blüte ablegen“.",
-            "target": {
-              "kind": "action",
-              "state": 1,
-              "rule": 1
-            },
-            "done": {
-              "type": "action",
-              "state": 1,
-              "rule": 1,
-              "action": "placeBlossom"
-            }
-          },
-          {
-            "text": "Wähle als Folgezustand „Stopp“.",
-            "target": {
-              "kind": "target",
-              "state": 1,
-              "rule": 1
-            },
-            "done": {
-              "type": "target",
-              "state": 1,
-              "rule": 1,
-              "to": -1
-            }
-          },
-          {
-            "text": "Dein Programm ist fertig. Klicke auf den grünen Knopf „… testen“ und schau dem Panda zu.",
-            "target": {
-              "kind": "testWorld"
-            },
-            "done": {
-              "type": "passed"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "format": "panda-garden-level",
-      "schemaVersion": 1,
       "id": "L08-bluete-zum-bonsai",
-      "revision": 1,
+      "revision": 2,
       "metadata": {
         "title": "Blüte zum Bonsai bringen",
-        "description": "In gerader Linie vor dir liegt eine Blüte. In derselben Richtung steht weiter hinten ein Bonsai. Hebe die Blüte auf und gehe weiter, bis der Bonsai direkt vor dir steht. Lege die Blüte dort ab, wo du stehst, und bleib stehen. Achtung: Der Garten hat keinen Rand. In einer Testwelt geht der Weg zum Bonsai über die Kante hinaus und auf der anderen Seite weiter.",
+        "description": "In gerader Linie vor dir liegt eine Blüte. In derselben Richtung steht weiter hinten ein Bonsai. Hebe die Blüte auf und gehe weiter, bis der Bonsai direkt vor dir steht. Lege die Blüte dort ab, wo du stehst, und bleib stehen. In einer Testwelt liegt die Blüte schon direkt vor dem Bonsai. Achtung: Der Garten hat keinen Rand. In einer Testwelt geht der Weg zum Bonsai über die Kante hinaus und auf der anderen Seite weiter.",
         "difficulty": 3,
         "story": "Ich bringe dem Bonsai eine Blüte als Geschenk.",
         "author": "Panda Garden",
@@ -3879,12 +3909,60 @@
             ]
           },
           "maxSteps": 80
+        },
+        {
+          "id": "variant-2",
+          "name": "Blüte am Bonsai",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 6,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [],
+            "bonsais": [
+              {
+                "x": 4,
+                "y": 1
+              }
+            ],
+            "blossoms": [
+              {
+                "x": 3,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "blossomAt",
+                "x": 3,
+                "y": 1
+              },
+              {
+                "type": "pandaAt",
+                "x": 3,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 80
         }
       ],
       "hints": [
-        "Ein Zustand sucht die Blüte, ein zweiter sucht den Bonsai.",
+        "Teile die Aufgabe auf: Ein Zustand sucht die Blüte, ein zweiter sucht danach den Bonsai.",
         "Der Sensor „Bonsai vorne“ hilft dir beim Anhalten.",
-        "Der zweite Zustand beginnt, sobald du die Blüte aufgehoben hast."
+        "Der zweite Zustand beginnt, sobald du die Blüte aufgehoben hast. Liegt die Blüte direkt vor dem Bonsai, legst du sie gleich wieder ab."
       ],
       "guide": {
         "mode": "onRequest",

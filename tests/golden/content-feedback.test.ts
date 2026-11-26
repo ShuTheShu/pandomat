@@ -6,8 +6,10 @@ import { describe, expect, it } from 'vitest'
 import { pathEntries } from '../../src/content/learn-path'
 import { BUILTIN_LEVELS } from '../../src/content/levels'
 import { testCasesOf } from '../../src/core/level'
-import type { Automaton, Level } from '../../src/core/types'
+import { readSensors } from '../../src/core/sensors'
+import { SENSORS, type Automaton, type Level } from '../../src/core/types'
 import { checkLevel } from '../../src/simulation/level-checker'
+import { sensorsAvailableAt } from '../../src/state/learn-path'
 import { referenceSolutions } from './fixtures'
 
 function level(id: string): Level {
@@ -122,5 +124,78 @@ describe('#24 „egal“ and the debugger are needed in „Die Blüte am Felsen�
     }
     expect(solves(id, fixed)).toBe(true)
     expect(reference(id).transitions.some((t) => Object.values(t.conditions).includes('any'))).toBe(true)
+  })
+})
+
+describe('#22 „Anleitung: Die zweite Blüte“ needs its second state', () => {
+  const id = 'L49-anleitung-erst-bluete-dann-felsen'
+
+  it('the panda senses the same on both blossoms, so one state cannot move on the first and stop on the second', () => {
+    const offered = sensorsAvailableAt(id) ?? SENSORS
+    for (const tc of level(id).testCases) {
+      const [first, second] = [...tc.world.blossoms].sort((a, b) => a.x - b.x)
+      if (first === undefined || second === undefined) throw new Error(`${tc.id}: two blossoms expected`)
+      const at = (cell: { x: number; y: number }) =>
+        readSensors({ ...tc.world, panda: { ...tc.world.panda, ...cell } }, offered)
+      expect(at(first), tc.id).toEqual(at(second))
+      expect(tc.successCriteria.all).toContainEqual({ type: 'pandaAt', x: second.x, y: second.y })
+    }
+    expect(reference(id).states).toHaveLength(2)
+  })
+
+  it('the task text says why: „Auf Blüte“ says „ja“ on both blossoms', () => {
+    expect(level(id).metadata.description).toContain('„Auf Blüte“ sagt bei beiden Blüten „ja“')
+    expect(
+      level(id)
+        .guide?.steps.map((s) => s.text)
+        .join(' '),
+    ).toContain('bei beiden Blüten „ja“')
+  })
+})
+
+describe('#25 „Ergänze …“ and „Blüte zum Bonsai bringen“ are different problems', () => {
+  const complete = 'L57-ergaenze-bonsai'
+  const build = 'L08-bluete-zum-bonsai'
+
+  it('neither reference solves the other level', () => {
+    expect(solves(complete, reference(build))).toBe(false)
+    expect(solves(build, reference(complete))).toBe(false)
+  })
+
+  it('the completed program needs its second state: the panda stands on the blossom at start and end', () => {
+    for (const tc of level(complete).testCases) {
+      const { panda } = tc.world
+      expect(tc.world.blossoms).toContainEqual({ x: panda.x, y: panda.y })
+      expect(tc.successCriteria.all).toContainEqual({ type: 'pandaAt', x: panda.x, y: panda.y })
+    }
+  })
+
+  it('carrying the blossom is checked: walking to the bonsai and putting one down is not enough', () => {
+    const putDown: Automaton = {
+      startStateId: 'S0',
+      states: [{ id: 'S0', name: 'Zum Bonsai', selectedSensors: ['bonsaiFront'] }],
+      transitions: [
+        { id: 't1', from: 'S0', to: 'S0', conditions: { bonsaiFront: false }, actions: ['move'] },
+        { id: 't2', from: 'S0', to: 'STOP', conditions: { bonsaiFront: true }, actions: ['placeBlossom'] },
+      ],
+    }
+    expect(solves(build, putDown)).toBe(false)
+    expect(solves(build, reference(build))).toBe(true)
+  })
+})
+
+describe('#26 turning comes back between „Kehrtwende“ and „Um den Felsen herum“', () => {
+  it('at least two main build levels in between turn the panda in their reference', () => {
+    const order = pathEntries().map((e) => e.levelId)
+    const between = order.slice(order.indexOf('L16-kehrtwende') + 1, order.indexOf('L21-um-den-felsen'))
+    const turning = between.filter((lid) => {
+      const l = level(lid)
+      if (l.task !== undefined || pathEntries().find((e) => e.levelId === lid)?.optional === true)
+        return false
+      return reference(lid).transitions.some((t) =>
+        t.actions.some((a) => a === 'turnLeft' || a === 'turnRight'),
+      )
+    })
+    expect(turning).toEqual(expect.arrayContaining(['L19-bis-zur-bluete-schieben', 'L57-ergaenze-bonsai']))
   })
 })

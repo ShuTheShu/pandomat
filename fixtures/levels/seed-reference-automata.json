@@ -875,7 +875,7 @@
     },
     {
       "levelId": "L08-bluete-zum-bonsai",
-      "revision": 1,
+      "revision": 2,
       "automaton": {
         "startStateId": "S0",
         "states": [
@@ -3326,7 +3326,7 @@
     },
     {
       "levelId": "L49-anleitung-erst-bluete-dann-felsen",
-      "revision": 1,
+      "revision": 2,
       "automaton": {
         "startStateId": "s1",
         "states": [
@@ -3341,7 +3341,7 @@
             "id": "s2",
             "name": "Zustand 2",
             "selectedSensors": [
-              "rockFront"
+              "onBlossom"
             ]
           }
         ],
@@ -3365,7 +3365,7 @@
               "onBlossom": true
             },
             "actions": [
-              "pickBlossom"
+              "move"
             ]
           },
           {
@@ -3373,7 +3373,7 @@
             "from": "s2",
             "to": "s2",
             "conditions": {
-              "rockFront": false
+              "onBlossom": false
             },
             "actions": [
               "move"
@@ -3384,7 +3384,7 @@
             "from": "s2",
             "to": "STOP",
             "conditions": {
-              "rockFront": true
+              "onBlossom": true
             },
             "actions": []
           }
@@ -3803,22 +3803,22 @@
     },
     {
       "levelId": "L57-ergaenze-bonsai",
-      "revision": 1,
+      "revision": 2,
       "automaton": {
         "startStateId": "S0",
         "states": [
           {
             "id": "S0",
-            "name": "Blüte suchen",
+            "name": "Zum Bonsai",
             "selectedSensors": [
-              "onBlossom"
+              "bonsaiFront"
             ]
           },
           {
             "id": "S1",
-            "name": "Bonsai suchen",
+            "name": "Zurück zur Blüte",
             "selectedSensors": [
-              "bonsaiFront"
+              "onBlossom"
             ]
           }
         ],
@@ -3828,7 +3828,7 @@
             "from": "S0",
             "to": "S0",
             "conditions": {
-              "onBlossom": false
+              "bonsaiFront": false
             },
             "actions": [
               "move"
@@ -3839,10 +3839,11 @@
             "from": "S0",
             "to": "S1",
             "conditions": {
-              "onBlossom": true
+              "bonsaiFront": true
             },
             "actions": [
-              "pickBlossom"
+              "turnLeft",
+              "turnLeft"
             ]
           },
           {
@@ -3850,7 +3851,7 @@
             "from": "S1",
             "to": "S1",
             "conditions": {
-              "bonsaiFront": false
+              "onBlossom": false
             },
             "actions": [
               "move"
@@ -3861,11 +3862,9 @@
             "from": "S1",
             "to": "STOP",
             "conditions": {
-              "bonsaiFront": true
+              "onBlossom": true
             },
-            "actions": [
-              "placeBlossom"
-            ]
+            "actions": []
           }
         ]
       }
