@@ -97,8 +97,10 @@ function useSituation(level: Level, session: LevelSessionStoreApi, program: Prog
 export function HelpPanel(props: Props) {
   const { level, session, program, simulation, view, wide } = props
   const guide = level.guide
-  // The demo and "Anleitung" levels show their steps all the time (PD-013, ADR-045).
-  if (guide !== undefined && (props.demo === true || guide.mode === 'tutorial'))
+  const guideHidden = useLevelSession(session, (s) => s.guideHidden)
+  // The demo and "Anleitung" levels show their steps all the time (PD-013, ADR-045), unless the
+  // learner hid the guide to try alone (ADR-102); then the level has the usual „Hilfe“.
+  if (guide !== undefined && (props.demo === true || (guide.mode === 'tutorial' && !guideHidden)))
     return (
       <GuidePanel
         level={level}
@@ -165,6 +167,19 @@ function Help(props: Props) {
           <Icon name="help" />
           <span>{t('levelHelp.button')}</span>
         </button>
+        {/* A hidden guide comes back with one click (ADR-102). */}
+        {level.guide?.mode === 'tutorial' && (
+          <button
+            type="button"
+            className="tool-button guide-button"
+            onClick={() => {
+              session.getState().showGuide()
+            }}
+          >
+            <Icon name="stepForward" />
+            <span>{t('guide.show')}</span>
+          </button>
+        )}
         {props.prominent === true && (
           <span className="muted" id={`help-request-${level.id}`}>
             {t('levelHelp.requestHint')}

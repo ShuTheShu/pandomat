@@ -142,6 +142,35 @@
   background: #f3f8ec;
 }
 
+/* The end of the demo below the world (ADR-102), where the learner watched the test run. */
+.demo-done {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 3px solid var(--color-moss-dark);
+  border-radius: var(--radius-card);
+  background: #f3f8ec;
+  box-shadow: var(--shadow-card);
+}
+
+.demo-done h2 {
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+
+.demo-done h2 .icon {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.demo-done .big-button {
+  min-height: 3.25rem;
+  font-size: 1.1rem;
+}
+
 .guide-done-demo {
   display: flex;
   flex-direction: column;

@@ -1,6 +1,6 @@
 # ADR-041: Step-by-step guides that check the program and follow the run
 
-**Status:** Accepted (2026-11-26, extended twice on 2026-11-26; feedback of the project owner, implementation details by the coding agent – implements PD-013)  
+**Status:** Accepted (2026-11-26, extended twice on 2026-11-26; feedback of the project owner, implementation details by the coding agent – implements PD-013; amended by ADR-102 on 2026-11-26)  
 **Applies to:** Panda Garden v1
 
 ## Context
@@ -13,7 +13,7 @@ Feedback of the project owner (2026-11-26): the first tasks with states are stil
   - a check (`done`), e.g. `stateCount`, `sensors`, `condition`, `action`, `target`, `passed`, or `confirm` for pure info steps.
 - **Progress:** the current step is the first one not yet done (`currentGuideStep`). The guide thus follows what learners really do; if someone undoes something, it goes back. Only confirmed info steps are stored, and only for the session.
 - **Modes:**
-  - `tutorial`: the card „Anleitung: Schritt für Schritt“ (Guide: step by step) is always visible, with progress and „Weiter“ (Next) for info steps;
+  - `tutorial`: the card „Anleitung: Schritt für Schritt“ (Guide: step by step) is always visible, with progress and „Weiter“ (Next) for info steps; *amended by ADR-102:* „Anleitung ausblenden“ (Hide guide) hides it for the visit and „Anleitung zeigen“ (Show guide) brings it back;
   - `onRequest`: only the next step is shown when asked – originally via the button „Was muss ich jetzt tun?“, since ADR-047 via „Ich komme gar nicht weiter“ (I'm completely stuck) in „Hilfe“ (Help).
 - **Marker:** controls carry `data-guide` keys. A frame lies as its own layer over the control and follows when scrolling; it does not change the controls. The frame is decorative (`aria-hidden`), because the step is present as text with `aria-live`. With reduced motion it does not pulse.
   - The pointer at the control carries the **text of the step** – in the demo, in the help and in guides. On phones it spans the screen width; on wide screens it sits next to the control, at most 360 px wide.
@@ -59,3 +59,4 @@ Feedback of the project owner (2026-11-26): the first tasks with states are stil
 - Recorded 2026-11-26 as "Step-by-step guides and „Was muss ich jetzt tun?“".
 - Merged in on 2026-11-26: run hints from ADR-043 ("help while testing and debugging"); step text at the control instead of „Hier!“ from ADR-046 (first only for the demo; after the owner still found „Hier!“ in „Blüte ablegen“ (Place blossom), step 2 of 4, it was removed everywhere).
 - Moved on 2026-11-26: the button „Was muss ich jetzt tun?“ and its size → ADR-047.
+- **2026-11-26 (ADR-102):** the tutorial card can be hidden and shown again; the step text beside the control applies from 600 px viewport width, the full-width bubble only on phones (tester feedback #13).

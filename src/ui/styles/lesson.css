@@ -208,6 +208,11 @@
   font-size: 1.05rem;
 }
 
+.lesson-actions .lesson-optional-note {
+  color: var(--color-ink-muted);
+  font-size: 1rem;
+}
+
 .lesson-help-note {
   display: flex;
   align-items: flex-start;
@@ -436,21 +441,36 @@
   margin: 0;
 }
 
-.lesson-button-look {
+/* Pictures of buttons (ADR-102): a round icon tile like the pictures of the garden's things and the
+   name as text – nothing that looks pressable (no frame, no fill, no button shape). */
+.lesson-controls-figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.lesson-controls-caption {
+  color: var(--color-ink-muted);
+  font-size: 0.95rem;
+  font-style: italic;
+}
+
+.lesson-control-picture {
   display: inline-flex;
+  flex: none;
   align-items: center;
-  gap: var(--space-1);
-  min-height: 2.5rem;
-  padding: 0 var(--space-3);
-  border: 2px solid var(--color-moss);
-  border-radius: 10px;
-  background: #fff;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--color-sand);
   color: var(--color-moss-dark);
 }
 
-.lesson-button-look.is-primary {
-  background: var(--color-moss);
-  color: #fff;
+.lesson-control-picture .icon {
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
 .lesson-facing {

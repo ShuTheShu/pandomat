@@ -85,21 +85,26 @@ export function Figure({ figure }: { readonly figure: LessonFigure }) {
         </dl>
       )
     case 'controls':
+      // Pictures of the buttons, not buttons (tester feedback, ADR-102): a green "Fertig" that
+      // looked pressable but did nothing confused. The icon sits on a round tile like the pictures
+      // of the things in the garden, the name is plain text, and the caption says they are pictures.
       return (
-        <dl className="lesson-figure lesson-controls">
-          {figure.controls.map((c) => (
-            <div key={c} className="lesson-figure-item">
-              <dt>
-                {/* Looks like the button below the world, but is only a picture of it. */}
-                <span className={`lesson-button-look${c === 'finish' ? ' is-primary' : ''}`}>
-                  <Icon name={controlIcon(c)} />
-                  <span>{controlLabel(c)}</span>
-                </span>
-              </dt>
-              <dd>{t(CONTROL_TEXT[c])}</dd>
-            </div>
-          ))}
-        </dl>
+        <figure className="lesson-controls-figure">
+          <figcaption className="lesson-controls-caption">{t('lesson.figure.controlsCaption')}</figcaption>
+          <dl className="lesson-figure lesson-controls">
+            {figure.controls.map((c) => (
+              <div key={c} className="lesson-figure-item">
+                <dt>
+                  <span className="lesson-control-picture" aria-hidden="true">
+                    <Icon name={controlIcon(c)} />
+                  </span>
+                  <span>{t('lesson.figure.controlName', { name: controlLabel(c) })}</span>
+                </dt>
+                <dd>{t(CONTROL_TEXT[c])}</dd>
+              </div>
+            ))}
+          </dl>
+        </figure>
       )
     case 'facing':
       return (

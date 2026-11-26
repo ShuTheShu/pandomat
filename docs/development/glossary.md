@@ -87,10 +87,14 @@ Binding mapping between the English terms used in the documentation, the German 
 | trap state | Fangzustand | `addTrapState` | command only, no field |
 | show more help | Mehr Hilfe anzeigen | `acceptorHelp.moreHelp` | device setting, presentation only |
 | step-by-step guide / next step on request | Anleitung / Ich komme gar nicht weiter | `guide.mode: 'tutorial'` / `'onRequest'` | PD-013, ADR-041, ADR-047 |
+| hide / show the guide | Anleitung ausblenden / Anleitung zeigen | `guideHidden`, `hideGuide` / `showGuide` | guide levels only, for the visit (PD-035, ADR-102) |
 | guide step | Anleitungsschritt | `GuideStep` (`text`, `target`, `done`) | done as soon as the program shows it |
 | learning path | Lernpfad | `LEARN_PATH` (`src/content/learn-path.ts`) | |
+| main path | Hauptweg | `nextMainLevel` | the numbered levels of the path (ADR-035) |
+| bonus level, branch | Knobel-Level, Abzweigung | `optional: true` (`PathLevel`), `branchesOf` | optional and harder; branches off the main level before it |
+| page kind | Einführung / Aufgabe | `PageKind` (`LevelPage.tsx`) | chip naming an introduction or a task (PD-035, ADR-102) |
 | introduction (lesson page) | Einführung | `Lesson` (`src/core/lesson.ts`, `src/content/lessons.json`) | |
-| demo | Vorführung | `DemoState` (`src/state/guide-demo.ts`) | |
+| demo | Vorführung | `DemoState` (`src/state/guide-demo.ts`) | `finished` once every step is done (ADR-102) |
 | level editor | Level erstellen | `create` | navigation area |
 | profile | Profil | `ProfileInfo` (`src/platform/profiles.ts`) | |
 | rescue screen | Hoppla, hier ist etwas schiefgegangen | `ErrorBoundary`, `ErrorScreen` (`src/ui/ErrorBoundary.tsx`) | ADR-093 |

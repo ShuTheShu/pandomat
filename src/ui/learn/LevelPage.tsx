@@ -35,7 +35,9 @@ import { LevelCompleteDialog } from './LevelCompleteDialog'
 import { LevelReset } from './LevelReset'
 import { LevelStage } from './LevelStage'
 import { LevelSummary } from './LevelSummary'
-import { PandaSays, TaskCard } from './TaskCard'
+import { TaskCard } from './TaskCard'
+import { DemoDone } from './DemoDone'
+import { Icon } from '../icons'
 import { StartBanner } from './StartBanner'
 import { distinguishNames } from './DistinguishPane'
 import '../styles/world-editor.css'
@@ -135,6 +137,27 @@ export function LevelPage({ levelId, view }: { readonly levelId: string; readonl
   )
 }
 
+/**
+ * What kind of page this is (tester feedback, ADR-102): a task that is checked, unlike an
+ * introduction. Named like the stations of the path map: „Aufgabe · Level n“ or a „Knobel-Aufgabe“.
+ */
+function PageKind({ levelId, builtIn }: { readonly levelId: string; readonly builtIn: boolean }) {
+  const entry = builtIn ? pathEntry(levelId) : undefined
+  const optional = entry?.optional === true
+  return (
+    <p className={`page-kind ${optional ? 'is-optional' : 'is-level'}`}>
+      <span className="page-kind-chip">
+        <Icon name={optional ? 'puzzle' : 'flag'} />
+        {entry?.number !== undefined
+          ? t('learn.kind.level', { n: entry.number })
+          : optional
+            ? t('learn.kind.optional')
+            : t('learn.kind.custom')}
+      </span>
+    </p>
+  )
+}
+
 interface WorkspaceProps {
   readonly levelId: string
   readonly view: LevelView
@@ -227,6 +250,7 @@ function LevelWorkspace({
       <p className="muted">
         <a href={formatRoute({ area: 'learn' })}>{t('learn.backToList')}</a>
       </p>
+      <PageKind levelId={levelId} builtIn={builtIn} />
       <h1>{level.metadata.title}</h1>
       <p className="level-meta">
         <span className="progress-status">{status}</span>
@@ -272,13 +296,13 @@ function LevelWorkspace({
       demo={demoSession !== undefined}
     />
   )
-  // Wide: task above the world. Narrow: the panda's line, then the world, then the task, so the
-  // world is visible at once despite the detailed task texts (owner feedback on M5, ADR-035).
+  // The task always stands above the world (tester feedback, ADR-102; until then narrow screens
+  // showed only the panda's line above the world and the task below it, ADR-035).
   const stage = (
     <>
-      {wide ? <TaskCard level={level} /> : <PandaSays level={level} />}
-      {wide && <StartBanner level={level} session={session} onRestart={onReset} />}
-      {direct && wide && stepGuide}
+      <TaskCard level={level} />
+      <StartBanner level={level} session={session} onRestart={onReset} />
+      {direct && stepGuide}
       <LevelStage
         level={level}
         session={session}
@@ -290,9 +314,8 @@ function LevelWorkspace({
           else document.querySelector<HTMLButtonElement>('.debugger.is-dock .step-button')?.focus()
         }}
       />
-      {!wide && <TaskCard level={level} withStory={false} />}
-      {!wide && <StartBanner level={level} session={session} onRestart={onReset} />}
-      {direct && !wide && stepGuide}
+      {/* The end of the demo where the learner watched it: below the world (ADR-102). */}
+      {demoSession !== undefined && <DemoDone levelId={levelId} wide={wide} />}
       <LevelSummary
         level={level}
         builtIn={builtIn}

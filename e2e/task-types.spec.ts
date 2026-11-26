@@ -14,6 +14,12 @@ async function expectAccessible(page: Page, label: string): Promise<void> {
   await page.waitForLoadState('networkidle')
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
   expect(overflow, `${label}: horizontal overflow`).toBeLessThanOrEqual(1)
+  // At the top of the page: axe's target-size rule counts a control that scrolled under the sticky
+  // view tabs as overlapping them. Since the task stands above the world (ADR-102), its buttons are
+  // the ones that end up there after working further down.
+  await page.evaluate(() => {
+    window.scrollTo(0, 0)
+  })
   expect(await axeViolations(page, label)).toEqual([])
 }
 

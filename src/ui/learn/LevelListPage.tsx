@@ -6,6 +6,7 @@ import { navigationStore, onboarding, useLevelLibrary, useProgress } from '../..
 import { solvability } from '../../state/level-library'
 import { formatRoute } from '../../state/navigation'
 import { newVersionAvailable, statusOf, type ProgressState, type ProgressStatus } from '../../state/progress'
+import { Icon } from '../icons'
 import { PathMap } from './PathMap'
 import '../styles/levels.css'
 
@@ -67,6 +68,27 @@ export function LevelListPage() {
       <section aria-labelledby="path-heading">
         <h2 id="path-heading">{t('learn.pathHeading')}</h2>
         <p className="muted">{t('learn.pathProgress', { done, total: builtIn.length })}</p>
+        {/* Introductions and levels are different kinds of pages (tester feedback, ADR-102). */}
+        <ul className="path-legend" aria-label={t('learn.legend.label')}>
+          <li>
+            <span className="path-legend-mark is-lesson" aria-hidden="true">
+              <Icon name="book" />
+            </span>
+            {t('learn.legend.lesson')}
+          </li>
+          <li>
+            <span className="path-legend-mark" aria-hidden="true">
+              1
+            </span>
+            {t('learn.legend.level')}
+          </li>
+          <li>
+            <span className="path-legend-mark is-optional" aria-hidden="true">
+              <Icon name="puzzle" />
+            </span>
+            {t('learn.legend.optional')}
+          </li>
+        </ul>
         <PathMap />
       </section>
       <section aria-labelledby="custom-heading">

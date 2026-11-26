@@ -105,6 +105,7 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 099 | [Equivalence check for two acceptors](ADR-099-acceptor-equivalence-check.md) | Accepted |
 | 100 | [Task type separate from the level mode; optional fields in schema v1](ADR-100-task-type-separate-from-mode.md) | Accepted |
 | 101 | [State limit and split tool as level options](ADR-101-state-limit-and-split-tool-as-level-options.md) | Accepted |
+| 102 | [Learn flow after tester feedback – page kinds, scroll position, optional guides and demo, task on top](ADR-102-learn-flow-after-tester-feedback.md) | Accepted |
 
 ## How to write an ADR
 

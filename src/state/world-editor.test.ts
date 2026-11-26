@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { createWorld } from '../core/world-commands'
 import { canRedo, commit, createDocumentHistory, redo, undo } from './document-history'
-import { formatRoute, parseHash, createNavigationStore } from './navigation'
+import { formatRoute, pageKey, parseHash, createNavigationStore } from './navigation'
 import {
   applyTool,
   createWorldEditorStore,
@@ -146,5 +146,18 @@ describe('navigation (ADR-024)', () => {
     store.getState().navigate({ area: 'sandbox', view: 'world' })
     expect(location.hash).toBe('#/sandbox/world')
     expect(store.getState()).toMatchObject({ route: { area: 'sandbox' }, unknownRoute: false })
+  })
+
+  it('a new page is a new level, introduction or area; views of one page are not (ADR-102)', () => {
+    const level = (levelId: string, view: 'task' | 'table' | 'graph' | 'debugger') =>
+      pageKey({ area: 'level', levelId, view })
+    expect(level('L01', 'table')).toBe(level('L01', 'graph'))
+    expect(level('L01', 'task')).not.toBe(level('L02', 'task'))
+    expect(pageKey({ area: 'lesson', levelId: 'L01' })).not.toBe(level('L01', 'task'))
+    expect(pageKey({ area: 'sandbox', view: 'table' })).toBe(pageKey({ area: 'sandbox', view: 'graph' }))
+    expect(pageKey({ area: 'learn' })).not.toBe(pageKey({ area: 'book' }))
+    expect(pageKey({ area: 'editLevel', levelId: 'a' })).not.toBe(
+      pageKey({ area: 'editLevel', levelId: 'b' }),
+    )
   })
 })

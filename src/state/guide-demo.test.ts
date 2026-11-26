@@ -45,4 +45,23 @@ describe('Vorführung', () => {
     demos.getState().stop()
     expect(demos.getState().session).toBeUndefined()
   })
+
+  it('a finished demo stays on screen until it is ended; a new start is not finished (ADR-102)', () => {
+    const progress = createProgressStore(() => '2026-11-26T10:00:00.000Z')
+    const library = createLevelLibrary({ progress })
+    const demos = createDemoStore(library)
+    // Without a demo there is nothing to finish.
+    demos.getState().finish()
+    expect(demos.getState().finished).toBe(false)
+    const level = guided[0]
+    if (level === undefined) throw new Error('no guided level')
+    demos.getState().start(level.id)
+    expect(demos.getState()).toMatchObject({ playing: true, finished: false })
+    demos.getState().finish()
+    expect(demos.getState()).toMatchObject({ levelId: level.id, playing: false, finished: true })
+    demos.getState().start(level.id)
+    expect(demos.getState().finished).toBe(false)
+    demos.getState().stop()
+    expect(demos.getState()).toMatchObject({ levelId: undefined, finished: false })
+  })
 })

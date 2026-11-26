@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { t, type MessageKey } from '../i18n'
 import { useMotion, useNavigation } from '../state/hooks'
-import { formatRoute, type Route } from '../state/navigation'
+import { formatRoute, pageKey, type Route } from '../state/navigation'
 import { ErrorBoundary } from './ErrorBoundary'
 import { HomePage } from './HomePage'
 import { SaveIndicator, StorageNotices, UpdateNotice } from './StorageStatus'
@@ -86,6 +86,13 @@ export function App() {
   useEffect(() => {
     document.title = area === 'home' ? t('app.title') : `${t(TITLES[area])} – ${t('app.title')}`
   }, [area])
+  // A new page starts at the top (tester feedback, ADR-102): links on the path map, „Weiter mit …“
+  // or the way from an introduction into its level otherwise kept the scroll position of the
+  // previous, often longer page. Views of the same page keep it (see `pageKey`).
+  const page = pageKey(route)
+  useEffect(() => {
+    document.documentElement.scrollTop = 0
+  }, [page])
   return (
     <div className="app-shell">
       <header className="app-header">

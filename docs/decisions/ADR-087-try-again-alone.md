@@ -1,6 +1,6 @@
 # ADR-087: Encourage trying a level again alone after much help
 
-**Status:** Accepted (2026-11-26; wish of the project owner, implementation details by the coding agent – implements PD-029)  
+**Status:** Accepted (2026-11-26; wish of the project owner, implementation details by the coding agent – implements PD-029; amended by ADR-102 on 2026-11-26)  
 **Applies to:** Panda Garden v1
 
 ## Context
@@ -10,7 +10,7 @@ Wish of the project owner after ADR-047: whoever needs a lot of help should be e
 - **What counts:** the session of a level counts strong help (`strongHelp`): every start of the demo (`watchDemo`) and every new „Ich komme gar nicht weiter“, also via „Schritt für Schritt mit Anleitung“. Several clicks on the same answer count once.
 - **Not counted** is the help the app opens by itself on the first visit of L04 (first-run tour, ADR-059).
 - **Threshold:** much help means `neededMuchHelp`: strong help at least twice; all hints of the level count as one more.
-- **What appears then:** if a level is solved with much help, the dialog „Super, geschafft!“ (ADR-085) and the summary encourage trying it again alone.
+- **What appears then:** if a level is solved with much help, the dialog „Super, geschafft!“ (ADR-085) and the summary encourage trying it again alone. *Amended by ADR-102:* marked „Freiwillig“ (Optional), with a quiet button, below the way to the next level.
 - **„Nochmal allein versuchen“** (Try again alone, `retryLevel`) empties the program including versions and the session. The level stays solved.
 
 ## Alternatives
@@ -27,3 +27,4 @@ New: `ui/learn/TryAlone.tsx`, `neededMuchHelp`, `workspace.retryLevel`, `retryLe
 
 ## History
 - Split from ADR-048 on 2026-11-26.
+- **2026-11-26 (ADR-102):** the offer is labeled optional and placed below the way on (tester feedback #15).

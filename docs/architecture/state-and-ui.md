@@ -192,6 +192,11 @@ on narrow screens each view is a page of its own. [`App.tsx`](../../src/ui/App.t
 pages and loads every page except the home page with `React.lazy`, so PixiJS and React Flow are
 fetched only when a workspace opens.
 
+`pageKey(route)` is the route without its view. `App` scrolls to the top whenever it changes, so a
+new level, introduction or area starts at the top, while table and graph of one level stay one page
+on wide screens ([ADR-102](../decisions/ADR-102-learn-flow-after-tester-feedback.md)). Narrow
+layouts additionally reset on every view change (`useScrollTopOnViewChange`).
+
 ## Error boundary
 
 [`ErrorBoundary.tsx`](../../src/ui/ErrorBoundary.tsx) catches exceptions while rendering
@@ -224,7 +229,9 @@ flowchart TD
   guide["GuidePanel<br/>tutorial steps or next step"]
   test["Diese Welt testen /<br/>Alle Welten testen"]
   done{"level completed<br/>during this visit?"}
-  dialog["LevelCompleteDialog (Geschafft!)<br/>next main level or stay"]
+  dialog["LevelCompleteDialog (Geschafft!)<br/>main path first, then bonus branch"]
+  branch["bonus level<br/>branchesOf(), optional"]
+  demoDone["DemoDone below the world<br/>Jetzt selbst probieren"]
   alone["TryAlone<br/>if neededMuchHelp()"]
 
   map --> entry
@@ -232,13 +239,16 @@ flowchart TD
   entry -->|"no"| level
   lesson -->|"to the level"| level
   lesson -->|"watch first"| demo
-  demo --> level
+  demo -->|"finished"| demoDone
+  demoDone -->|"build it yourself"| level
   level --> help
   help -->|"Ich komme gar nicht weiter"| guide
-  level --> guide
+  level -->|"tutorial, unless guideHidden"| guide
+  guide -->|"Anleitung ausblenden"| help
   level --> test --> done
   done -->|"yes"| dialog
-  dialog --> alone
+  dialog -.->|"optional"| branch
+  dialog -.->|"optional"| alone
   dialog -->|"Weiter mit"| map
   done -->|"no"| level
 ```
@@ -264,9 +274,16 @@ flowchart TD
 - **Demo** (`watchDemo` → [`guide-demo.ts`](../../src/state/guide-demo.ts)) creates a separate
   level session with a throwaway progress store and drives it with the real editor commands
   (`followGuideStep`). While it plays, the level page shows the demo's session; the learner's own
-  session is untouched ([ADR-086](../decisions/ADR-086-demo.md)).
+  session is untouched ([ADR-086](../decisions/ADR-086-demo.md)). When no step is left the demo store
+  is `finished`; [`DemoDone.tsx`](../../src/ui/learn/DemoDone.tsx) then shows „Jetzt selbst
+  probieren“ below the world, where the learner watched the test
+  ([ADR-102](../decisions/ADR-102-learn-flow-after-tester-feedback.md)).
+- **Guide levels** show the tutorial card unless the learner hid it: the level session's
+  `guideHidden` (`hideGuide`, `showGuide`) switches [`HelpPanel.tsx`](../../src/ui/learn/HelpPanel.tsx)
+  back to the usual „Hilfe“ with „Anleitung zeigen“ ([ADR-102](../decisions/ADR-102-learn-flow-after-tester-feedback.md)).
 - **Completion.** [`LevelCompleteDialog.tsx`](../../src/ui/learn/LevelCompleteDialog.tsx) opens only
-  when a built-in level becomes completed during the visit, and links to `nextMainLevel`. On open it
+  when a built-in level becomes completed during the visit, and links to `nextMainLevel`; unsolved
+  bonus levels from `branchesOf` follow as an optional box, then `TryAlone` (ADR-102). On open it
   focuses „Weiter mit …“ (or the level list) explicitly, because React ignores `autoFocus` on links
   and `showModal()` would otherwise focus the first control.
   [`TryAlone.tsx`](../../src/ui/learn/TryAlone.tsx) suggests solving again alone when

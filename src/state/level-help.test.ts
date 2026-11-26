@@ -49,6 +49,15 @@ describe('Hilfe in a level', () => {
     s.getState().askHelp('stuck')
     expect(s.getState()).toMatchObject({ helpTopic: 'stuck', hintsShown: 0 })
   })
+
+  it('a guide level can hide its step-by-step card and show it again; hiding is no help (ADR-102)', () => {
+    const s = session('L47-anleitung-zwei-schritte')
+    expect(s.getState().guideHidden).toBe(false)
+    s.getState().hideGuide()
+    expect(s.getState()).toMatchObject({ guideHidden: true, strongHelp: 0, helpOpen: false })
+    s.getState().showGuide()
+    expect(s.getState()).toMatchObject({ guideHidden: false, strongHelp: 0 })
+  })
 })
 
 describe('much help and "Nochmal allein versuchen" (ADR-048)', () => {

@@ -10,7 +10,7 @@ import type { Level } from '../../core/types'
 import { StageIntro } from './StageIntro'
 
 /** The panda's line above the task (ADR-035). */
-export function PandaSays({ level }: { readonly level: Level }) {
+function PandaSays({ level }: { readonly level: Level }) {
   if (level.metadata.story === undefined) return null
   return (
     <p className="panda-says">
@@ -23,18 +23,12 @@ export function PandaSays({ level }: { readonly level: Level }) {
   )
 }
 
-export function TaskCard({
-  level,
-  withStory = true,
-}: {
-  readonly level: Level
-  /** Narrow screens show the panda's line above the world instead (world visible at once). */
-  readonly withStory?: boolean
-}) {
+/** Above the world on every screen (ADR-102). */
+export function TaskCard({ level }: { readonly level: Level }) {
   const lesson = lessonFor(level.id)
   return (
     <section className="task-card" aria-labelledby="task-heading">
-      {withStory && <PandaSays level={level} />}
+      <PandaSays level={level} />
       <h2 id="task-heading">{t('learn.taskHeading')}</h2>
       <p className="task-description">{level.metadata.description}</p>
       {lesson === undefined ? (

@@ -106,11 +106,15 @@ export interface DemoState {
   readonly levelId: string | undefined
   readonly session: LevelSession | undefined
   readonly playing: boolean
+  /** Every step is done (ADR-102): the page says where the learner's own turn begins. */
+  readonly finished: boolean
 }
 
 export interface DemoActions {
   start(levelId: string): void
   setPlaying(playing: boolean): void
+  /** The demo has nothing left to do; it stays on screen until the learner ends it. */
+  finish(): void
   stop(): void
 }
 
@@ -121,18 +125,22 @@ export function createDemoStore(library: StoreApi<LevelLibraryStore>) {
     levelId: undefined,
     session: undefined,
     playing: false,
+    finished: false,
     start: (levelId) => {
       get().session?.simulation.getState().reset()
       // Its own progress store: a passed demo test never completes the level.
       const session = createLevelSession(levelId, library, createProgressStore())
-      set({ levelId, session, playing: true })
+      set({ levelId, session, playing: true, finished: false })
     },
     setPlaying: (playing) => {
       set({ playing })
     },
+    finish: () => {
+      if (get().session !== undefined) set({ playing: false, finished: true })
+    },
     stop: () => {
       get().session?.simulation.getState().reset()
-      set({ levelId: undefined, session: undefined, playing: false })
+      set({ levelId: undefined, session: undefined, playing: false, finished: false })
     },
   }))
 }

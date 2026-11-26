@@ -1,6 +1,6 @@
 # ADR-046: Introduction pages before levels with new terms and controls
 
-**Status:** Accepted (2026-11-26, changed twice on 2026-11-26; wishes of the project owner, implementation details by the coding agent – implements PD-016)  
+**Status:** Accepted (2026-11-26, changed twice on 2026-11-26; wishes of the project owner, implementation details by the coding agent – implements PD-016; amended by ADR-102 on 2026-11-26)  
 **Applies to:** Panda Garden v1
 
 ## Context
@@ -34,6 +34,7 @@ Until then new terms sat collapsed under „Neu in diesem Level“ (New in this 
   - „Schritt für Schritt mit Anleitung“ (Step by step with a guide) – opens the level with „Ich komme gar nicht weiter“ (I'm completely stuck, ADR-047); only for on-request guides;
   - „Ich probiere es gleich selbst“ (I'll try it right away).
 - Guide levels offer „Los geht's mit der Anleitung“ (Let's go with the guide) instead of the last two. Levels without a guide offer only „Ich probiere es gleich selbst“.
+- *Amended by ADR-102:* guide levels offer „Ich probiere es gleich selbst“ as well (it opens the level with the guide hidden), and a note says that demo and guide are optional and that one builds the program oneself after the demo.
 - Below: in the level the button „Hilfe“ (Help) helps at any time.
 
 ### When the introduction appears
@@ -68,3 +69,4 @@ Until then new terms sat collapsed under „Neu in diesem Level“ (New in this 
 - **2026-11-26 (ADR-047):** three ways out and the hint to „Hilfe“; useless text removed.
 - **2026-11-26 (ADR-048):** introductions become book stations on the map; the level station leads directly into the level; fallback titles „Neu: ‹Begriffe›“ (New: ‹terms›) or „Neue Hilfestufe“ (New help stage) instead of „Neu in diesem Level“.
 - Merged on 2026-11-26: three ways from ADR-047, routing and titles from ADR-048. Split out on 2026-11-26: step text at the control instead of „Hier!“ (Here!) → ADR-041.
+- **2026-11-26 (ADR-102):** „Ich probiere es gleich selbst“ in every introduction, also before guide levels; note that demo and guide are optional (tester feedback #5, #15).

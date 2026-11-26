@@ -179,7 +179,6 @@ export function LevelSummary({ level, builtIn, session, program, simulation, onR
           <div>
             <p className="result-title">{t('learn.completedTitle')}</p>
             <p>{t('learn.completed')}</p>
-            <TryAlone level={level} session={session} onRetry={onRetry} />
             <div className="level-actions">
               {next !== undefined && (
                 <a className="button primary" href={entryHref(next)}>
@@ -209,6 +208,8 @@ export function LevelSummary({ level, builtIn, session, program, simulation, onR
                 </button>
               )}
             </div>
+            {/* Optional, below the way on (ADR-102). */}
+            <TryAlone level={level} session={session} onRetry={onRetry} />
           </div>
         </div>
       )}

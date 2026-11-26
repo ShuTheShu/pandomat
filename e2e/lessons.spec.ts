@@ -271,7 +271,13 @@ test('after much help, solving the level suggests trying it again alone', async 
   await page.getByRole('button', { name: /Alle Welten testen/ }).click()
   const dialog = page.getByRole('dialog', { name: 'Super, geschafft!' })
   await expect(dialog).toContainText('Du hattest viel Hilfe')
-  await dialog.getByRole('button', { name: 'Nochmal allein versuchen' }).click()
+  // Optional and below the way on, which keeps the focus (ADR-102).
+  await expect(dialog.getByText('Freiwillig', { exact: true })).toBeVisible()
+  const next = dialog.getByRole('link', { name: /^Weiter mit „/ })
+  const retry = dialog.getByRole('button', { name: 'Nochmal allein versuchen' })
+  await expect(next).toBeFocused()
+  expect((await next.boundingBox())?.y ?? Infinity).toBeLessThan((await retry.boundingBox())?.y ?? 0)
+  await retry.click()
   // An empty program, but the level stays completed.
   await page.goto('/#/learn/L04-bluete-ablegen/table')
   await expect(page.getByText('Noch keine Regel.')).toBeVisible()

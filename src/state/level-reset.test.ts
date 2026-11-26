@@ -26,6 +26,7 @@ describe('Level neu beginnen', () => {
       session.getState().revealHint()
       session.getState().askHelp('stuck')
       session.getState().confirmGuideStep(0)
+      session.getState().hideGuide()
       progress.getState().markCompleted(id, 1)
     }
     expect(levelProjectFor(projects.getState(), L04)).toBeDefined()
@@ -39,6 +40,7 @@ describe('Level neu beginnen', () => {
       helpOpen: false,
       helpTopic: undefined,
       guideConfirmed: [],
+      guideHidden: false,
     })
     expect(levelProjectFor(projects.getState(), L04)).toBeUndefined()
     expect(statusOf(progress.getState(), L04, 1)).toBe('notStarted')

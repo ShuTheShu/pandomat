@@ -697,9 +697,15 @@
   },
   "learn": {
     "heading": "Lernen",
-    "intro": "Folge dem Gartenweg: Jede Station ist ein Level. Am Anfang steuerst du den Panda selbst, danach schreibst du Programme für ihn. Abzweigungen mit Puzzleteil sind freiwillige Knobel-Level. Alle Level sind jederzeit offen.",
+    "intro": "Folge dem Gartenweg: Vor neuen Dingen steht eine Einführung mit Buch-Symbol, danach kommt das Level mit der Aufgabe. Am Anfang steuerst du den Panda selbst, danach schreibst du Programme für ihn. Abzweigungen mit Puzzleteil sind freiwillige Knobel-Level. Alle Level sind jederzeit offen.",
     "restartIntro": "Rundgang: So funktioniert die Hilfe",
     "pathHeading": "Lernpfad",
+    "legend": {
+      "label": "Zeichenerklärung",
+      "lesson": "Einführung: lesen und ausprobieren, nichts wird geprüft",
+      "level": "Level: eine Aufgabe lösen und prüfen lassen",
+      "optional": "Knobel-Level: freiwillig und schwerer"
+    },
     "pathProgress": "{done} von {total} Leveln abgeschlossen",
     "customHeading": "Eigene Level",
     "noCustom": "Du hast noch keine eigenen Level.",
@@ -775,12 +781,24 @@
     "completeDialog": {
       "title": "Super, geschafft!",
       "text": "Du hast „{title}“ gelöst. Der Panda freut sich auf das nächste Level.",
-      "stay": "Hier bleiben"
+      "stay": "Hier bleiben",
+      "mainPath": "Hauptweg",
+      "branchTitle": "Abzweigung zum Knobeln",
+      "branchText": "Hier zweigt ein Knobel-Level ab. Es ist freiwillig und schwerer als der Hauptweg. Du kannst es jetzt ausprobieren oder später auf dem Lernpfad.",
+      "branchTextMany": "Hier zweigen Knobel-Level ab. Sie sind freiwillig und schwerer als der Hauptweg. Du kannst sie jetzt ausprobieren oder später auf dem Lernpfad."
     },
     "tryAlone": {
-      "text": "Du hattest viel Hilfe – das ist völlig in Ordnung! Jetzt kennst du den Weg. Probier das Level gleich noch einmal ganz allein, dann merkst du es dir am besten.",
+      "optional": "Freiwillig",
+      "text": "Du hattest viel Hilfe – das ist völlig in Ordnung! Wenn du magst, löst du das Level noch einmal ganz allein. So merkst du es dir am besten.",
       "note": "Dein Programm wird dabei geleert. Das Level bleibt geschafft.",
       "button": "Nochmal allein versuchen"
+    },
+    "kind": {
+      "lesson": "Einführung",
+      "lessonText": "Lesen und ausprobieren – hier wird nichts geprüft.",
+      "level": "Aufgabe · Level {n}",
+      "optional": "Knobel-Aufgabe · freiwillig und schwerer",
+      "custom": "Aufgabe · eigenes Level"
     },
     "lessonStation": "Einführung:",
     "lessonSeen": "gelesen",
@@ -1124,6 +1142,8 @@
     "newState": "Zustand {n}",
     "close": "Hilfe schließen",
     "tutorialHeading": "Anleitung: Schritt für Schritt",
+    "hide": "Anleitung ausblenden",
+    "show": "Anleitung zeigen",
     "tutorialDone": "Geschafft! Du hast das Programm Schritt für Schritt gebaut. Im nächsten Level baust du ein ähnliches Programm allein.",
     "allDone": "Geschafft! Du hast alles erledigt, und das Level ist gelöst.",
     "progress": "Schritt {n} von {total}",
@@ -1145,14 +1165,15 @@
   },
   "demo": {
     "heading": "Vorführung: So geht es",
-    "note": "Schau zu: Der Panda baut das Programm Schritt für Schritt. Dein eigenes Programm bleibt, wie es ist.",
+    "note": "Schau zu: Der Panda baut das Programm Schritt für Schritt. Danach baust du dasselbe Programm selbst. Dein eigenes Programm bleibt bis dahin, wie es ist.",
     "offer": "Neu hier? Schau erst zu, wie es geht – danach baust du es selbst.",
     "watch": "Vorführung ansehen",
     "watchShort": "Vorführen",
     "pause": "Anhalten",
     "resume": "Weiter",
     "stop": "Beenden",
-    "done": "Fertig! So baut man das Programm. Jetzt bist du dran.",
+    "done": "Fertig! So baut man das Programm. Jetzt bist du dran: Bau dasselbe Programm selbst.",
+    "doneShort": "Die Vorführung ist fertig. Unter dem Garten geht es für dich weiter.",
     "yourTurn": "Jetzt selbst probieren"
   },
   "profiles": {
@@ -1218,6 +1239,8 @@
       "self": "Ich probiere es gleich selbst",
       "tutorial": "Los geht's mit der Anleitung"
     },
+    "optionalNote": "Die Vorführung und die Anleitung sind freiwillig. Die Vorführung zeigt dir einmal, wie das Programm entsteht – danach baust du es selbst.",
+    "optionalNoteTutorial": "Die Vorführung und die Anleitung sind freiwillig. Die Vorführung zeigt dir einmal, wie das Programm entsteht – danach baust du es selbst. Die Anleitung kannst du im Level jederzeit ausblenden und wieder zeigen.",
     "helpNote": "Kommst du nicht weiter? Im Level hilft dir jederzeit der Knopf „Hilfe“: mit der Aufgabe in anderen Worten, mit Tipps oder mit dem nächsten Schritt.",
     "newTerms": "Neu: {terms}",
     "newStage": "Neue Hilfestufe",
@@ -1236,6 +1259,8 @@
         "bonsai": "Bonsai im Kübel",
         "bonsaiText": "Ein kleiner Baum in einem Topf. Läuft der Panda dagegen, schiebt er ihn ein Feld weiter."
       },
+      "controlsCaption": "So sehen die Knöpfe aus. Hier sind es nur Bilder.",
+      "controlName": "„{name}“",
       "control": {
         "move": "Der Panda geht ein Feld nach vorn – in die Richtung, in die er schaut.",
         "turnLeft": "Der Panda dreht sich auf seinem Feld eine Vierteldrehung nach links.",

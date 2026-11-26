@@ -23,9 +23,10 @@ async function openLevel(page: Page, title: string): Promise<void> {
   await page.goto('/#/learn')
   await station(page, title).click()
   const heading = page.getByRole('heading', { level: 1, name: title })
-  const start = page.getByRole('link', {
-    name: /^(Ich probiere es gleich selbst|Los geht's mit der Anleitung)$/,
-  })
+  // Guide levels offer both since ADR-102; the guide comes first there, as before.
+  const start = page
+    .getByRole('link', { name: /^(Ich probiere es gleich selbst|Los geht's mit der Anleitung)$/ })
+    .first()
   await expect(heading.or(start)).toBeVisible()
   if (await start.isVisible()) await start.click()
   await expect(heading).toBeVisible()
@@ -164,13 +165,16 @@ test('a direct-control level caps the actions at the step limit', async ({ page 
   await expect(stage(page).locator('.result-banner')).toContainText('Bestanden!')
 })
 
-test('the world is visible at once; test worlds are compact tabs with arrow-key navigation', async ({
+test('the task comes first, the world right below it; test worlds are compact tabs with arrow keys', async ({
   page,
 }) => {
   await openLevel(page, L01)
   // The data notice is shown once; a learner dismisses it like this.
   await page.getByRole('button', { name: 'Hinweis ausblenden' }).click()
+  // The task stands above the world on every screen (ADR-102); on phones the world follows on scrolling.
+  await expect(page.getByRole('region', { name: 'Aufgabe', exact: true })).toBeInViewport()
   const world = stage(page).getByRole('application')
+  await world.scrollIntoViewIfNeeded()
   await expect(world).toBeInViewport()
   await expect(worldTab(page, 'Hauptwelt')).toHaveAttribute('aria-selected', 'true')
   await expect(worldTab(page, 'Hauptwelt')).toHaveAccessibleName('Hauptwelt – noch nicht getestet')

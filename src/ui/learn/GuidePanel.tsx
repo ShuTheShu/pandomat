@@ -35,6 +35,7 @@ import { statusOf } from '../../state/progress'
 import { isTerminal } from '../../state/simulation'
 import { currentAutomaton } from '../../state/program-editor'
 import { Icon } from '../icons'
+import { useMediaQuery } from '../useMediaQuery'
 import '../styles/guide.css'
 
 interface Props {
@@ -111,6 +112,12 @@ function findTarget(key: string): HTMLElement | null {
 const ANCHORED_WIDTH = 360
 
 /**
+ * From this width the step text stands beside the element, not across the screen (ADR-102): on
+ * tablets a bar over the whole width covered the table the learner was working in.
+ */
+const ANCHOR_MIN_WIDTH = '(min-width: 600px)'
+
+/**
  * Ring over the element of the current step and the step itself next to it, never only "Hier!"
  * (owner feedback, ADR-046): on phones across the screen, on wide screens beside the element. Follows
  * scrolling and layout changes.
@@ -125,6 +132,8 @@ export function GuideHighlight({
   readonly anchored?: boolean
 }) {
   const [box, setBox] = useState<Box | undefined>(undefined)
+  const roomy = useMediaQuery(ANCHOR_MIN_WIDTH)
+  const beside = anchored || roomy
   useEffect(() => {
     const update = () => {
       const el = findTarget(targetKey)
@@ -156,10 +165,10 @@ export function GuideHighlight({
       />
       {/* The step next to the element, above it or (near the top) below it. */}
       <div
-        className={`guide-pointer is-text${box.top < 160 ? ' is-below' : ''}${anchored ? ' is-anchored' : ''}`}
+        className={`guide-pointer is-text${box.top < 160 ? ' is-below' : ''}${beside ? ' is-anchored' : ''}`}
         style={{
           top: box.top < 160 ? box.top + box.height + 10 : box.top - 10,
-          left: anchored ? Math.max(8, Math.min(box.left, window.innerWidth - ANCHORED_WIDTH - 8)) : 8,
+          left: beside ? Math.max(8, Math.min(box.left, window.innerWidth - ANCHORED_WIDTH - 8)) : 8,
         }}
       >
         <Icon name="pointer" />
@@ -178,6 +187,7 @@ export function GuidePanel(props: Props) {
   const demo = props.demo === true
   const embedded = props.embedded === true
   const demoPlaying = useDemo((s) => s.playing)
+  const demoFinished = useDemo((s) => s.finished)
   const automaton = useProgramEditor(program, currentAutomaton)
   const confirmed = useLevelSession(session, (s) => s.guideConfirmed)
   const selected = useLevelSession(session, (s) => s.selectedTestCaseId)
@@ -210,7 +220,7 @@ export function GuidePanel(props: Props) {
     const timer = setInterval(() => {
       const current = demoStore().getState().session
       if (current === undefined) return
-      if (demoTick(level, guide, current, 'normal') === 'finished') demoStore().getState().setPlaying(false)
+      if (demoTick(level, guide, current, 'normal') === 'finished') demoStore().getState().finish()
     }, DEMO_STEP_MS)
     return () => {
       clearInterval(timer)
@@ -245,8 +255,17 @@ export function GuidePanel(props: Props) {
         ? undefined
         : guideText(step.text, automaton, missingName)
   const where = hint === undefined ? elsewhere : wide ? undefined : hintView(hint, view)
-  const demoDone = demo && step === undefined
+  const demoDone = demo && (step === undefined || demoFinished)
+  // Every step done: the page shows the end below the world at once (DemoDone, ADR-102).
+  useEffect(() => {
+    if (demoDone) demoStore().getState().finish()
+  }, [demoDone])
+  // Where the learner watched the demo's test: the world is on screen unless a phone shows another view.
+  const stageVisible = wide || view === 'task'
   const offer = !demo && props.offerDemo === true && automaton.transitions.length === 0
+  const demoInHeader = !demo && !offer && props.offerDemo === true
+  // Guide levels can be tried alone (tester feedback, ADR-102); "Hilfe" shows the card again.
+  const hideable = tutorial && !demo && !embedded
   const targetKey =
     hint !== undefined
       ? RUN_HINT_TARGETS[hint]
@@ -284,11 +303,27 @@ export function GuidePanel(props: Props) {
               </button>
             </span>
           )}
-          {!demo && !offer && props.offerDemo === true && (
-            <button type="button" className="tool-button" onClick={startDemo}>
-              <Icon name="play" />
-              <span>{t('demo.watchShort')}</span>
-            </button>
+          {(demoInHeader || hideable) && (
+            <span className="guide-header-actions">
+              {demoInHeader && (
+                <button type="button" className="tool-button" onClick={startDemo}>
+                  <Icon name="play" />
+                  <span>{t('demo.watchShort')}</span>
+                </button>
+              )}
+              {hideable && (
+                <button
+                  type="button"
+                  className="tool-button"
+                  onClick={() => {
+                    session.getState().hideGuide()
+                  }}
+                >
+                  <Icon name="close" />
+                  <span>{t('guide.hide')}</span>
+                </button>
+              )}
+            </span>
           )}
         </header>
       )}
@@ -310,7 +345,12 @@ export function GuidePanel(props: Props) {
           </button>
         </div>
       )}
-      {demoDone ? (
+      {demoDone && stageVisible ? (
+        // The way on is below the world, where the learner watched (DemoDone).
+        <p className="guide-done" role="status">
+          <Icon name="check" /> {t('demo.doneShort')}
+        </p>
+      ) : demoDone ? (
         <div className="guide-done-demo" role="status">
           <p className="guide-done">
             <Icon name="check" /> {t('demo.done')}

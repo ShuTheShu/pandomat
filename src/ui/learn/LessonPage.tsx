@@ -242,6 +242,13 @@ export function LessonPage({ levelId }: { readonly levelId: string }) {
     toLevel()
   }
   const tutorial = level.guide?.mode === 'tutorial'
+  // Guide levels can be tried alone too (tester feedback, ADR-102): the level then opens with its
+  // step-by-step card hidden; „Los geht's mit der Anleitung“ brings it back if it was hidden.
+  const setGuideHidden = (hidden: boolean) => {
+    const session = levelSession(levelId).session.getState()
+    if (hidden) session.hideGuide()
+    else session.showGuide()
+  }
   return (
     <main className="lesson-page" id="main">
       <p className="muted lesson-back">
@@ -249,6 +256,14 @@ export function LessonPage({ levelId }: { readonly levelId: string }) {
       </p>
       <header className="lesson-hero">
         <div>
+          {/* What kind of page this is, named the same way as on the path map (ADR-102). */}
+          <p className="page-kind is-lesson">
+            <span className="page-kind-chip">
+              <Icon name="book" />
+              {t('learn.kind.lesson')}
+            </span>
+            <span className="page-kind-text">{t('learn.kind.lessonText')}</span>
+          </p>
           <p className="lesson-eyebrow">
             {entry?.number === undefined
               ? t('lesson.eyebrowOptional')
@@ -279,7 +294,8 @@ export function LessonPage({ levelId }: { readonly levelId: string }) {
       {lesson.sections.map((section, i) => (
         <Section key={section.heading} section={section} index={i} levelId={levelId} />
       ))}
-      {/* Three ways into the level (owner feedback, ADR-047): watch, step by step, alone. */}
+      {/* Three ways into the level (owner feedback, ADR-047): watch, step by step, alone. Watching and
+          the guide are optional, so trying alone is always offered (tester feedback, ADR-102). */}
       <footer className="lesson-actions" aria-labelledby="lesson-ready">
         <h2 id="lesson-ready">{t('lesson.ready')}</h2>
         <div className="lesson-action-buttons">
@@ -290,25 +306,40 @@ export function LessonPage({ levelId }: { readonly levelId: string }) {
             </button>
           )}
           {tutorial ? (
-            <a className="button primary lesson-choice" href={levelRoute}>
-              <Icon name="arrowRight" />
+            <a
+              className="button primary lesson-choice"
+              href={levelRoute}
+              onClick={() => {
+                setGuideHidden(false)
+              }}
+            >
+              <Icon name="stepForward" />
               <span>{t('lesson.exit.tutorial')}</span>
             </a>
           ) : (
-            <>
-              {level.guide !== undefined && (
-                <button type="button" className="button lesson-choice" onClick={startGuided}>
-                  <Icon name="stepForward" />
-                  <span>{t('lesson.exit.guide')}</span>
-                </button>
-              )}
-              <a className="button primary lesson-choice" href={levelRoute}>
-                <Icon name="arrowRight" />
-                <span>{t('lesson.exit.self')}</span>
-              </a>
-            </>
+            level.guide !== undefined && (
+              <button type="button" className="button lesson-choice" onClick={startGuided}>
+                <Icon name="stepForward" />
+                <span>{t('lesson.exit.guide')}</span>
+              </button>
+            )
           )}
+          <a
+            className={`button lesson-choice${tutorial ? '' : ' primary'}`}
+            href={levelRoute}
+            onClick={() => {
+              if (tutorial) setGuideHidden(true)
+            }}
+          >
+            <Icon name="arrowRight" />
+            <span>{t('lesson.exit.self')}</span>
+          </a>
         </div>
+        {level.guide !== undefined && (
+          <p className="lesson-optional-note">
+            {t(tutorial ? 'lesson.optionalNoteTutorial' : 'lesson.optionalNote')}
+          </p>
+        )}
         <p className="lesson-help-note">
           <Icon name="help" />
           <span>{t('lesson.helpNote')}</span>

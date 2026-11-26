@@ -21,7 +21,8 @@ World, program and debugger are separate main views; **transition table first**.
 ## Layout breakpoints
 
 - **Sandbox (ADR-030):** from 1024 px width, world and debugger are on the left and the program with the tabs „Tabelle“ (Table) and „Graph“ on the right. Below that (phone, tablet portrait) every view – world, table, graph, debugger – is a page of its own with tab navigation; `#/sandbox` opens the table (ADR-010).
-- **Learn mode (ADR-031, ADR-034, ADR-035):** from 1024 px, task, world, debugger and direct control are on the left, the program on the right. Narrower devices have the tabs „Aufgabe“ (Task), „Tabelle“, „Graph“ and „Debugger“; `#/learn/<id>` opens „Aufgabe“. Since ADR-034 „Aufgabe“ also shows the world, and the former tab „Welt“ (World) is gone. Under 1024 px the panda's sentence stands above the world and the task with terms and hints below it, so the world stays in the first screen despite longer texts. On phones status and „Kopieren“ (Copy) share one row.
+- **Learn mode (ADR-031, ADR-034, ADR-035):** from 1024 px, task, world, debugger and direct control are on the left, the program on the right. Narrower devices have the tabs „Aufgabe“ (Task), „Tabelle“, „Graph“ and „Debugger“; `#/learn/<id>` opens „Aufgabe“. Since ADR-034 „Aufgabe“ also shows the world, and the former tab „Welt“ (World) is gone. Since ADR-102 the task card (with the panda's sentence) stands above the world on every width and in every level, also in direct-control levels; until then narrow screens showed only the panda's sentence above the world and the task below it. On phones status and „Kopieren“ (Copy) share one row.
+- **Scroll position (ADR-102):** a new page – another level, an introduction, the map, another area – starts at the top (`pageKey`). Switching between views of the same page (table and graph on wide screens) keeps the position.
 - **Narrow debugger view (ADR-080):** a smaller world, below it the dock, below that the transition table of the same program. When the view changes, the page starts at the top.
 - Header, navigation (on phones a horizontally scrollable row) and level header are compact (ADR-034). Under sticky tabs `scroll-padding-top` keeps focused elements visible; `scroll-padding-bottom: var(--dock-height)` does the same for the debugger dock (WCAG 2.4.11).
 
@@ -34,6 +35,7 @@ World, program and debugger are separate main views; **transition table first**.
 - **Animations** (pure, tested function, ADR-068): walking – step change, hop, sway; pushing – leaning against the bonsai, mirrored for west; picking up/placing – bending, the blossom keeps its size; turning – a small hop. After a normal halt the panda jumps twice for joy. With reduced motion animations are omitted.
 - **Reactions and trail** (ADR-077): a star with "!" above the panda on an error, a "Zz" bubble at the step limit, both drawn statically; paw prints on the cells the panda left, at most 300, older ones fade.
 - In introductions the world area is lower (20 rem) and has no object list (ADR-090).
+- **Pictures of controls in introductions (ADR-102):** a round icon tile and the quoted name, inside a figure captioned „So sehen die Knöpfe aus. Hier sind es nur Bilder.“; never a button shape or a filled button color.
 
 ## World editor
 
@@ -80,6 +82,10 @@ World, program and debugger are separate main views; **transition table first**.
   | Goal missed | „Fast!“ (Almost!) | as before |
 
 - **Hints:** until ADR-047 a button „Tipp anzeigen (n Tipps verfügbar)“ (Show hint (n hints available)) with numbered hint boxes; since ADR-047 all help is in „Hilfe“ (Help).
+- **Page kind (ADR-102):** the level header carries a chip „Aufgabe · Level n“ (flag icon), „Knobel-Aufgabe · freiwillig und schwerer“ (puzzle) or „Aufgabe · eigenes Level“; an introduction carries „Einführung“ (book icon) with „Lesen und ausprobieren – hier wird nichts geprüft.“
+- **Completion dialog order (ADR-102):** „Weiter mit …“ (primary, labeled „Hauptweg“ when a bonus level branches off), the dashed box „Abzweigung zum Knobeln“ with one button „Knobel-Level: ‹Titel›“ per unsolved bonus level, the optional „Nochmal allein versuchen“ (label „Freiwillig“, quiet button), „Hier bleiben“. The summary shows „Nochmal allein versuchen“ below its links too.
+- **Guide levels (ADR-102):** the card „Anleitung: Schritt für Schritt“ has „Anleitung ausblenden“ (Hide guide); while hidden, the help row shows „Anleitung zeigen“ (Show guide) next to „Hilfe“. The step text at the control stands beside it from 600 px viewport width (at most 360 px wide) and spans the screen only on phones.
+- **End of the demo (ADR-102):** below the world, a card with „Fertig! … Bau dasselbe Programm selbst.“ and „Jetzt selbst probieren“ (scrolled into view and focused once; on phones it continues in the table). The demo card at the top then says only „Die Vorführung ist fertig. Unter dem Garten geht es für dich weiter.“
 - The save status in the header stays in one line of fixed height; a changing text must not shift the layout (on phones taps otherwise hit other controls, ADR-062).
 
 ## Level editor
@@ -103,6 +109,7 @@ Computed from `learn-path.json` (ADR-071); book stations: ADR-048. Garden-path s
 - **Stations:** round stepping stones; completed stations are moss green with a check mark.
 - **Titles** stand on a light sign so the path does not cross them.
 - **Next station:** the panda waits there.
+- **Key (ADR-102):** above the map a list „Zeichenerklärung“ (Legend) explains the book station (introduction: read and try, nothing is checked), the numbered stone (level: solve a task and have it checked) and the dashed puzzle (bonus level: optional and harder).
 - **Decoration:** lawn background. Plants (bush, flower, bamboo) stand deterministically only on free cells of the side lane. They are `aria-hidden`; the semantics stay an ordered list of links.
 
 ## UI state model

@@ -88,6 +88,11 @@ export interface LevelSessionState {
   /** "Hilfe" (ADR-047): open or closed, and the question chosen in it. */
   readonly helpOpen: boolean
   readonly helpTopic: HelpTopic | undefined
+  /**
+   * „Anleitung ausblenden“ (ADR-102): the learner hid the step-by-step card of a guide level and
+   * tries alone; „Anleitung zeigen“ brings it back. Only for this visit, like `helpOpen`.
+   */
+  readonly guideHidden: boolean
   /** Demo or "Ich komme gar nicht weiter" in this visit (ADR-048): much help encourages trying alone. */
   readonly strongHelp: number
   /** „Was passiert?“ (ADR-098): the learner's answers by question id, and the question in view. */
@@ -128,6 +133,9 @@ export interface LevelSessionActions {
    */
   askHelp(topic?: HelpTopic, options?: { readonly count?: boolean }): void
   closeHelp(): void
+  /** Guide levels (ADR-102): hides or shows the step-by-step card; the guide stays in „Hilfe“. */
+  hideGuide(): void
+  showGuide(): void
   /** The demo of this level started (it runs in a session of its own). */
   noteDemo(): void
   setAnswer(questionId: string, answer: string): void
@@ -346,6 +354,7 @@ export function createLevelSession(
     guideConfirmed: [],
     helpOpen: false,
     helpTopic: undefined,
+    guideHidden: false,
     strongHelp: 0,
     answers: options.initialAnswers ?? {},
     questionId: firstQuestion?.id,
@@ -424,6 +433,12 @@ export function createLevelSession(
     },
     closeHelp: () => {
       set({ helpOpen: false })
+    },
+    hideGuide: () => {
+      set({ guideHidden: true })
+    },
+    showGuide: () => {
+      set({ guideHidden: false })
     },
     selectTestCase: (id) => {
       if (id === get().selectedTestCaseId) return

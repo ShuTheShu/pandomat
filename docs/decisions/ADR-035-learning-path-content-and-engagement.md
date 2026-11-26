@@ -1,6 +1,6 @@
 # ADR-035: The learning path is data, with optional branches
 
-**Status:** Accepted (2026-11-26; requirements of the project owner on 2026-11-26, implementation details by the coding agent; extends PD-008 and ADR-031)  
+**Status:** Accepted (2026-11-26; requirements of the project owner on 2026-11-26, implementation details by the coding agent; extends PD-008 and ADR-031; amended by ADR-102 on 2026-11-26)  
 **Applies to:** Panda Garden v1
 
 ## Context
@@ -13,6 +13,7 @@ The app targets children aged 10 and up. For milestone M6.5 the project owner re
 - The order in `builtin-levels.json` equals the learning path (test).
 - Main levels are numbered consecutively; bonus levels have no number.
 - „Weiter mit …“ (Continue with …) leads to the next main level. After a main level with a branch, the completion also offers „Knobel-Level: …“ (Bonus level: …).
+- *Amended by ADR-102:* the dialog „Super, geschafft!“ offers the branch too, as an optional box „Abzweigung zum Knobeln“ below the main path; and the task stands above the world on every screen (the narrow order „panda's line, world, task“ recorded in `ui-and-interactions.md` is reversed).
 - All levels stay open at all times (PD-008); one station is marked "recommended next", namely the first main level that is not completed.
 
 ## Alternatives
@@ -29,3 +30,4 @@ No alternatives were recorded for the data format; the hand-drawn map was reject
 ## History
 - Recorded 2026-11-26 as "Learning path, content and game feel", which bundled the whole M6.5 brief.
 - Split on 2026-11-26: map → ADR-071; direct-control levels → ADR-072; optional fields in schema version 1 → ADR-073; content of the learning path and difficulty scale → ADR-074; readability rules → ADR-075; technical terms and glossary → ADR-076; game feel without rewards → ADR-077; the tour moving to the first program level → ADR-059; direct control hidden in program levels → ADR-058; small-screen layout → `ui-and-interactions.md`.
+- **2026-11-26 (ADR-102):** the completion dialog suggests branching bonus levels as optional and harder, below the main path; the task card stands above the world on narrow screens too (tester feedback #16, #21).

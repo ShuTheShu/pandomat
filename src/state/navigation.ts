@@ -87,6 +87,23 @@ export function formatRoute(route: Route): string {
   }
 }
 
+/**
+ * The page a route shows, without its view (ADR-102): a new page starts at the top. Views of the
+ * same level or of the sandbox are one page on wide screens (table and graph side by side), so
+ * switching between them keeps the scroll position; narrow layouts handle views on their own
+ * (`useScrollTopOnViewChange`).
+ */
+export function pageKey(route: Route): string {
+  switch (route.area) {
+    case 'level':
+    case 'lesson':
+    case 'editLevel':
+      return `${route.area}/${route.levelId}`
+    default:
+      return route.area
+  }
+}
+
 export interface NavigationStore extends NavigationState {
   navigate(route: Route): void
 }

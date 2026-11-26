@@ -180,6 +180,8 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 - A step names the action in words and marks the control with a frame. The marker shows the **text of the step** at the element, not just „Hier!“ (Here!) – in the demo, the guide and the level help alike. A step counts as done as soon as the program (or the run) shows it. The guide grades nothing and does not affect `completed` (PD-021).
 - **Testing and debugging** (ADR-043, feedback of 2026-11-26; now ADR-041): during the test step the guide follows the run: watch, „Fortsetzen“ (Resume), after a failure „… debuggen“ (Debug …) and „Einzelschritt“ (Single step), finally „Alle Welten testen“ (Test all worlds).
 
+- *Amended by PD-035:* the guide of a guide level is optional; it can be hidden and shown again in the level, and the level can be started with it hidden.
+
 *Merged in on 2026-11-26 from PD-016: the step text at the marked element.*  
 *Merged out on 2026-11-26: the button „Was muss ich jetzt tun?“ in the first program levels → PD-017. Split out: „Level neu beginnen“ (Restart level) → PD-024.*
 
@@ -213,6 +215,7 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 - **Trying out:** examples on the page can be tried out and do not change the learner's own program.
 - **The demo stays:** the demo (PD-027) remains available in addition.
 - **Three ways in:** the introduction ends with three ways: demo, step by step with the guide, try it right away – as far as the level has a guide. It adds the note that the help is available in the level at any time. Text without value for learners, such as „Danach kommt das Level …“ (Next comes the level …), is dropped.
+- *Amended by PD-035:* trying it right away is offered in every introduction, also before guide levels; demo and guide are marked as optional.
 
 *Merged in on 2026-11-26 from PD-017: the three ways out of the introduction and the removal of useless text.*  
 *Merged out on 2026-11-26: the step text at the marked element → PD-013.*
@@ -298,6 +301,7 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 *Decided on 2026-11-26 by the project owner (the tester overlooked the button to the next level); split from PD-015 on 2026-11-26; implemented in ADR-085.*
 
 - When a level of the learning path is solved, the dialog „Super, geschafft!“ (Great, done!) appears with „Weiter mit ‹nächstes Level›“ (Continue with ‹next level›).
+- *Amended by PD-035:* the way on along the main path is the primary choice; a bonus level that branches off is suggested in the dialog as optional and harder.
 
 ## PD-027 – Demo
 
@@ -305,6 +309,7 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 
 - Where a level introduces new terms with a guide, you can first watch how the program is built and tested step by step, and practice yourself afterwards.
 - The demo changes neither the learner's own program nor the progress.
+- *Amended by PD-035:* the demo is optional and says before and at its end that the learner then builds the same program alone; its end appears where the learner watched it.
 
 ## PD-028 – One finger scrolls the page on touch devices
 
@@ -318,6 +323,7 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 
 - Whoever solved a level with a lot of help is encouraged to try it again alone. A lot of help means: the demo, „Schritt für Schritt“ (Step by step) or „Ich komme gar nicht weiter“ (I'm completely stuck) more than once; all hints count as once.
 - The level stays solved.
+- *Amended by PD-035:* trying again alone is an optional offer, shown below the way to the next level.
 
 ## PD-030 – Learning book
 
@@ -367,6 +373,18 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 - Lesson sections „Denk nach“ (think about it) with „Antwort zeigen“ (show answer) are allowed sparingly; they are not checked, stored or counted.
 - Format: optional fields in schema version 1 (before 1.0.0 is published).
 - The first wave adds one main level per type and chapter and converts L09 „Spiegelbild“ and L50 „Kehrtwende – einzeln“ into „Baue weiter“ levels; whether some existing puzzle levels are replaced is decided after a test with children. Matching programs, counterexample worlds and a judge oracle come later, each with its own decision.
+
+## PD-035 – A clear learn flow: page kinds, optional help, task on top
+
+*Decided on 2026-11-26: feedback of a tester relayed by the project owner ("make sensible decisions yourself"); the owner clarified item #15 (both trying again alone and building the level oneself after the demo). Implemented in ADR-102.*
+
+- **Page kinds are named:** an introduction and a level (task) look different and say what they are – an introduction is read and tried, nothing is checked; a level is a task that is checked. The path map explains its three kinds of station (introduction, level, bonus level).
+- **Pictures are not buttons:** pictures of controls in an introduction never look pressable.
+- **A new page starts at the top**, for example when opening a level, an introduction or the map. Switching between views of the same page does not count as a new page.
+- **The task always stands above the world**, on every screen and in every level.
+- **Guide and demo are optional:** every introduction offers trying it right away; the guide of a guide level can be hidden and shown again in the level. The demo says before and at its end that the learner then builds the same program alone. Its end and the way on appear below the world, where the learner watched it.
+- **Main path first:** after a level, the way on along the main path is the primary choice. A bonus level that branches off is suggested as optional and harder; trying again alone after much help (PD-029) is shown as optional, below the way on.
+- New UI texts in this change say „Garten“ (garden) instead of „Welt“ (world); the global rename follows separately (owner decision, 2026-11-26).
 
 ## Non-goals for version 1
 
