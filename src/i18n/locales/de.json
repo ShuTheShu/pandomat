@@ -111,8 +111,8 @@
       "detail": "Diese Regel hat {count} Aktionen; erlaubt ist höchstens eine. Teile sie in einzelne Schritte auf: Jede Aktion bekommt dann einen eigenen Zustand."
     },
     "INCOMPLETE_COVERAGE": {
-      "title": "Nicht alle Situationen abgedeckt",
-      "detail": "Für einige Kombinationen der Sensorwerte gibt es keine Regel (fehlend: {missingCount}). Tritt eine davon ein, stoppt der Lauf mit einem Fehler."
+      "title": "Eine Regel fehlt",
+      "detail": "Für manche Fälle gibt es keine Regel."
     },
     "UNREACHABLE_STATE": {
       "title": "Zustand nicht erreichbar",
@@ -454,6 +454,10 @@
     "actionFor": "Aktion von {rule}",
     "actionNFor": "Aktion {n} von {rule}",
     "addActionFor": "Weitere Aktion für {rule}",
+    "missingCase": "Was soll der Panda in „{state}“ tun bei „{case}“? Dafür fehlt eine Regel.",
+    "missingCaseMore_one": "Was soll der Panda in „{state}“ tun bei „{case}“? Dafür fehlt eine Regel – und für einen weiteren Fall.",
+    "missingCaseMore_other": "Was soll der Panda in „{state}“ tun bei „{case}“? Dafür fehlt eine Regel – und für {count} weitere Fälle.",
+    "missingAllRules": "„{state}“ hat noch keine Regel.",
     "addAction": "+ weitere Aktion",
     "appendActionTo": "Aktion anhängen an {rule}",
     "appendDone": "Fertig",

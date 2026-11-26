@@ -56,7 +56,7 @@ Validation runs in **two phases**. Phase 2 runs only if phase 1 yields no errors
 |---|---|---|
 | `OVERLAPPING_TRANSITIONS` | Error | Two transitions of the same state are applicable at the same time (definition: `game-semantics.md` §5). One diagnostic per pair, `transitionIds` sorted lexicographically. |
 | `MULTIPLE_ACTIONS` | Error | Only under a level rule: the level sets `maxActionsPerRule` and a transition has more actions (`count`, `max`; PD-011, ADR-091). Without that rule, up to 20 actions per transition are valid (format limit, phase 1 `LIMIT_EXCEEDED` above). The editor offers „In Einzelschritte aufteilen“ (split into single steps) (`splitActions`). |
-| `INCOMPLETE_COVERAGE` | Warning | At least one of the `2^k` sensor assignments of a state has no transition (`stateId`, `missingCount`) |
+| `INCOMPLETE_COVERAGE` | Warning | At least one of the `2^k` sensor assignments of a state has no transition (target: the state; `missingCount`; `missing`: one missing case as short as possible, e.g. `rockFront=true,onBlossom=false`, empty when the state has no rule; `moreCount`: missing assignments the case does not stand for; ADR-103). The editor names the case in words: „Was soll der Panda in „Zustand 1“ tun bei „Felsen vorne: ja“? Dafür fehlt eine Regel.“ |
 | `UNREACHABLE_STATE` | Warning | The state cannot be reached from the start state via transitions |
 | `STOP_UNREACHABLE` | Warning | No transition leads from the start state to `STOP`; the program can never end normally |
 | `DUPLICATE_STATE_NAME` | Warning | Two states have the same name after trimming and ignoring case |

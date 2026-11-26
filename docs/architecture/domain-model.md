@@ -123,7 +123,8 @@ classDiagram
   conditions name exactly the selected sensors, each with a value or `any`
   ([ADR-004](../decisions/ADR-004-state-specific-sensors.md)).
 - **Determinism.** In every state, rules must not overlap. Missing coverage is a warning in the
-  editor and a runtime error (`NO_MATCHING_TRANSITION`) when it happens
+  editor, which names one missing case as briefly as possible (`missingCase`, ADR-103), and a
+  runtime error (`NO_MATCHING_TRANSITION`) when it happens
   ([ADR-003](../decisions/ADR-003-deterministic-mealy.md)).
 - **STOP** is the built-in terminal state (`STOP_STATE_ID = 'STOP'`). It is never stored in
   `states`; rules point to it with `to: 'STOP'`. Reaching it is a normal halt.

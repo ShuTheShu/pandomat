@@ -4,14 +4,15 @@ import { acceptorRules, DEFAULT_ACCEPTOR_CONTEXT, type AcceptorContext } from '.
 import { error, warning, type Diagnostic, type ValidationReport } from './diagnostics'
 import { LIMITS, STOP_STATE_ID } from './limits'
 import { hasExclusiveSensors, sensorDomain } from './sensors'
-import type {
-  Automaton,
-  AutomatonState,
-  ConditionValue,
-  SensorId,
-  SensorValue,
-  SensorValues,
-  Transition,
+import {
+  SENSORS,
+  type Automaton,
+  type AutomatonState,
+  type ConditionValue,
+  type SensorId,
+  type SensorValue,
+  type SensorValues,
+  type Transition,
 } from './types'
 
 export const isAcceptor = (a: Pick<Automaton, 'kind'>): boolean => a.kind === 'acceptor'
@@ -64,6 +65,58 @@ export function sensorAssignments(
       ),
     [{}],
   )
+}
+
+/** One sensor condition of a missing case, e.g. `['rockFront', true]` („Felsen vorne: ja“). */
+export type CasePart = readonly [SensorId, SensorValue]
+
+/**
+ * The first uncovered sensor assignment of a state, made as short as possible: a sensor is left out
+ * (any value) when every assignment it then stands for is uncovered too, in the state's sensor order
+ * (tester feedback #18, ADR-103). An empty result means that no assignment is covered at all.
+ * Returns the parts and how many uncovered assignments the case stands for.
+ */
+export function missingCase(
+  selected: readonly SensorId[],
+  uncovered: readonly SensorValues[],
+  domains: Partial<Record<SensorId, readonly SensorValue[]>> = {},
+): { readonly parts: readonly CasePart[]; readonly covers: number } | undefined {
+  const first = uncovered[0]
+  if (first === undefined) return undefined
+  const key = (values: SensorValues) => selected.map((s) => String(values[s])).join('|')
+  const open = new Set(uncovered.map(key))
+  const all = sensorAssignments(selected, domains)
+  const kept = new Set(selected)
+  const matches = (values: SensorValues) => selected.every((s) => !kept.has(s) || values[s] === first[s])
+  for (const sensor of selected) {
+    kept.delete(sensor)
+    if (!all.filter(matches).every((values) => open.has(key(values)))) kept.add(sensor)
+  }
+  const parts = selected.flatMap((s): CasePart[] => {
+    const value = first[s]
+    return kept.has(s) && value !== undefined ? [[s, value]] : []
+  })
+  return { parts, covers: all.filter(matches).length }
+}
+
+/** `missing` parameter of `INCOMPLETE_COVERAGE`: „rockFront=true,onBlossom=false“; empty for „no rule“. */
+export function encodeCase(parts: readonly CasePart[]): string {
+  return parts.map(([sensor, value]) => `${sensor}=${String(value)}`).join(',')
+}
+
+/** Reads the `missing` parameter back; `undefined` for anything that is not such a case. */
+export function decodeCase(text: string): CasePart[] | undefined {
+  if (text === '') return []
+  const parts: CasePart[] = []
+  for (const item of text.split(',')) {
+    const [name, raw] = item.split('=')
+    const sensor = SENSORS.find((s) => s === name)
+    if (sensor === undefined) return undefined
+    const value = sensorDomain(sensor).find((v) => String(v) === raw)
+    if (value === undefined) return undefined
+    parts.push([sensor, value])
+  }
+  return parts
 }
 
 function duplicates(values: readonly string[]): string[] {
@@ -253,10 +306,22 @@ function semanticDiagnostics(
           )
         }
       }
-    } else if (uncovered.length > 0) {
-      warnings.push(
-        warning('INCOMPLETE_COVERAGE', { kind: 'state', id: state.id }, { missingCount: uncovered.length }),
-      )
+    } else {
+      // Name one missing case in words instead of a count of "combinations" (#18, ADR-103).
+      const missing = missingCase(state.selectedSensors, uncovered)
+      if (missing !== undefined) {
+        warnings.push(
+          warning(
+            'INCOMPLETE_COVERAGE',
+            { kind: 'state', id: state.id },
+            {
+              missingCount: uncovered.length,
+              missing: encodeCase(missing.parts),
+              moreCount: uncovered.length - missing.covers,
+            },
+          ),
+        )
+      }
     }
   }
   // A level may allow fewer actions per rule, usually one (PD-011): such programs load, but run

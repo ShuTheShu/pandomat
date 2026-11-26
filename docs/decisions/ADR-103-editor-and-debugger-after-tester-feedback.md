@@ -31,12 +31,19 @@ Tester: „Die Graphenanzeige war auf dem Tablet (iPad) defekt, der Hintergrund 
 
 **Decision.** The app is explicitly light: `<meta name="color-scheme" content="light">` in `index.html` and `color-scheme: light` on `html` (native controls stay light too). The graph sets `color-scheme: light` on `.react-flow` and gives the React Flow variables it uses (`--xy-background-color`, pattern, edge, controls, attribution, selection) plain light values without `light-dark()`, so older Safari versions draw the same colours. A dark theme is not part of v1.
 
+### 4. The missing-rule warning names the missing case (#18)
+Tester: „Die Warnung vor unvollständigen Kombinationen war verwirrend. Es war unklar, was mit „Kombination“ gemeint ist. Außerdem ist das zu viel Text.“ (The warning about incomplete combinations was confusing; „combination“ was unclear, and it was too much text.)
+
+`INCOMPLETE_COVERAGE` keeps its code and severity and gets two parameters: `missing`, one missing case, and `moreCount`. `missingCase` (`src/core/automaton.ts`) starts from the first uncovered assignment and leaves out every sensor, in the state's sensor order, for which all assignments then stand uncovered too; so a state that never handles „Felsen vorne: ja“ gets exactly that case, not two cases with „Auf Blüte“. The editor turns it into one question: „Was soll der Panda in „Zustand 1“ tun bei „Felsen vorne: ja · Auf Blüte: nein“? Dafür fehlt eine Regel.“, plus „– und für 2 weitere Fälle“ when more is missing, or „„Zustand 1“ hat noch keine Regel.“ for a state without rules. The title is „Eine Regel fehlt“ (A rule is missing). The words „Kombination“ and „Sensorwerte“ and the consequence sentence are gone; the runtime error explains itself when it happens.
+
 ## Alternatives
 - **#7 – keep the add select and reset it more carefully** (blur, remount with a new key): still depends on how each platform's native picker reports a choice; a button has no state to get out of sync.
 - **#7 – a dialog for adding actions:** one more layer for children and more taps; the inline group keeps the result visible right above it.
 - **#7 – a permanent row of five action buttons in every rule:** too much clutter in tables with many rules, above all on phones.
 - **#23 – a dark theme for the whole app:** a product extension (contrast checks, sprites, world colours); not in the v1 scope.
 - **#23 – only React Flow's light class:** would leave native form controls and older Safari versions without `light-dark()` to chance.
+- **#18 – list every missing case:** five sensors give up to 32 lines; one concrete case plus a count is enough to act on.
+- **#18 – compute the case in the UI:** the rule of which case to name belongs to the domain (coding guidelines §3); the diagnostic carries it, the UI only words it.
 - **#6 – keep the add control inside the action cell and align the next state with CSS arithmetic** (padding per action): breaks with larger fonts and while the action buttons are open; a separate row is robust.
 
 ## Consequences
@@ -46,11 +53,15 @@ Tester: „Die Graphenanzeige war auf dem Tablet (iPad) defekt, der Hintergrund 
 
 - Light only (#23): `index.html`, `src/ui/styles/base.css`, `.program-graph .react-flow` in `src/ui/styles/sandbox.css`.
 
+- `INCOMPLETE_COVERAGE` (#18): parameters `missing` and `moreCount` (`missingCase`, `encodeCase`, `decodeCase` in `src/core/automaton.ts`), texts `program.missingCase*` and `program.missingAllRules`; the generic detail text stays as a fallback.
+
 ## Evidence
 - `src/ui/program/TransitionTable.test.tsx`: `#7 the select the learner used keeps the chosen action and stays the same element` (failed before the fix), `#7 adds the same action several times with one tap each`, `#7 the details panel of the graph appends equal actions the same way`, `#7 the add buttons disappear when the level limit is reached`, `#6 shows the actions top to bottom and the next state beside the last one`.
 - E2E: `e2e/acceptors.spec.ts` (tutorial L47), `e2e/lessons.spec.ts` (sequence example), `e2e/program.spec.ts` `#7 the same action is appended several times, by touch too, also in the graph details` (taps on touch projects; also checks #6 alignment).
+- `src/core/automaton.test.ts` (`#18 names the missing case …`, `#18 missingCase widens in sensor order …`), `src/ui/program/TransitionTable.test.tsx` (`#18 …`).
 - E2E `e2e/program.spec.ts` `#23 the page and the graph stay light on a device in dark mode` (emulated dark colour scheme; failed before the fix with pane `rgb(20, 20, 20)` in WebKit).
 
 ## History
 - 2026-11-26: recorded for tester feedback #6 and #7; amends the editing bullet of ADR-091.
 - 2026-11-26: section 3 (light only, #23) added.
+- 2026-11-26: section 4 (missing-rule warning, #18) added.

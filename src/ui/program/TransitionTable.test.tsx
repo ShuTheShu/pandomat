@@ -16,6 +16,7 @@ import { programHelpSeen, resetProgramHelpSeen } from '../../state/program-help'
 import { NEW_STATE } from './controls'
 import { SelectionDetails } from './SelectionDetails'
 import { TransitionTable } from './TransitionTable'
+import { describeDiagnostic } from './labels'
 
 const legacy: Automaton = {
   startStateId: 's1',
@@ -220,6 +221,50 @@ describe('transition table: tester feedback (ADR-045)', () => {
     expect(a.transitions[0]?.to).toBe(a.states[1]?.id)
     store.getState().undo()
     expect(currentAutomaton(store.getState()).states).toHaveLength(1)
+  })
+
+  it('#18 the missing-rule warning names the case in words, short', () => {
+    const store = createProgramEditorStore()
+    store.getState().toggleSensor('s1', 'rockFront')
+    store.getState().addTransition('s1', 'STOP')
+    render(<Table store={store} />)
+    // The new rule covers „Felsen vorne: ja“; „nein“ is missing.
+    expect(
+      screen.getByText(
+        'Was soll der Panda in „Zustand 1“ tun bei „Felsen vorne: nein“? Dafür fehlt eine Regel.',
+      ),
+    ).toBeVisible()
+    expect(screen.queryByText(/Kombination/)).toBeNull()
+  })
+
+  it('#18 counts further missing cases and names a state without any rule', () => {
+    const automaton: Automaton = {
+      startStateId: 's1',
+      states: [
+        { id: 's1', name: 'Suchen', selectedSensors: ['rockFront', 'onBlossom'] },
+        { id: 's2', name: 'Leer', selectedSensors: ['rockLeft'] },
+      ],
+      transitions: [
+        { id: 't1', from: 's1', to: 's2', conditions: { rockFront: true, onBlossom: true }, actions: [] },
+      ],
+    }
+    const { warnings } = programReport(
+      createProgramEditorStore({
+        ...initialProgramEditorState(),
+        history: createDocumentHistory({ automaton, layout: {} }),
+      }).getState(),
+    )
+    const texts = warnings
+      .filter((w) => w.code === 'INCOMPLETE_COVERAGE')
+      .map((w) => describeDiagnostic(automaton, w))
+    expect(texts).toEqual([
+      {
+        title: 'Eine Regel fehlt',
+        detail:
+          'Was soll der Panda in „Suchen“ tun bei „Auf Blüte: nein“? Dafür fehlt eine Regel – und für einen weiteren Fall.',
+      },
+      { title: 'Eine Regel fehlt', detail: '„Leer“ hat noch keine Regel.' },
+    ])
   })
 
   it('a state without rules only says so', () => {

@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { sensorAssignments, transitionsOverlap, validateAutomaton } from './automaton'
+import {
+  decodeCase,
+  encodeCase,
+  missingCase,
+  sensorAssignments,
+  transitionsOverlap,
+  validateAutomaton,
+} from './automaton'
 import { codesOf } from './diagnostics'
 import { SENSORS, type Automaton, type Transition } from './types'
 
@@ -114,6 +121,74 @@ describe('validateAutomaton phase 2', () => {
     }
     const { warnings } = validateAutomaton(automaton)
     expect(warnings.map((w) => [w.code, w.params.missingCount])).toEqual([['INCOMPLETE_COVERAGE', 3]])
+  })
+
+  // Tester feedback #18 (ADR-103): the warning names one missing case, as short as possible.
+  it('#18 names the missing case and how many other cases miss a rule', () => {
+    const state = (selectedSensors: Automaton['states'][number]['selectedSensors']) => ({
+      id: 'S0',
+      name: 'Start',
+      selectedSensors,
+    })
+    const coverage = (a: Automaton) =>
+      validateAutomaton(a).warnings.find((w) => w.code === 'INCOMPLETE_COVERAGE')
+    // Rock ahead is not handled at all: one short case, „Felsen vorne: ja“, covers both blossom values.
+    const half = coverage({
+      startStateId: 'S0',
+      states: [state(['rockFront', 'onBlossom'])],
+      transitions: [t('t1', 'S0', 'STOP', { rockFront: false, onBlossom: 'any' })],
+    })
+    expect(half?.params).toEqual({ missingCount: 2, missing: 'rockFront=true', moreCount: 0 })
+    // Three cases are missing: „Auf Blüte: nein“ stands for two of them, one more is counted.
+    const one = coverage({
+      startStateId: 'S0',
+      states: [state(['rockFront', 'onBlossom'])],
+      transitions: [t('t1', 'S0', 'STOP', { rockFront: true, onBlossom: true })],
+    })
+    expect(one?.params).toEqual({ missingCount: 3, missing: 'onBlossom=false', moreCount: 1 })
+    // Only one single case is missing: both sensors are named.
+    const single = coverage({
+      startStateId: 'S0',
+      states: [state(['rockFront', 'onBlossom'])],
+      transitions: [
+        t('t1', 'S0', 'STOP', { rockFront: true, onBlossom: true }),
+        t('t2', 'S0', 'STOP', { rockFront: false, onBlossom: 'any' }),
+      ],
+    })
+    expect(single?.params).toEqual({
+      missingCount: 1,
+      missing: 'rockFront=true,onBlossom=false',
+      moreCount: 0,
+    })
+    // No rule at all: the empty case.
+    const none = coverage({ startStateId: 'S0', states: [state(['rockFront'])], transitions: [] })
+    expect(none?.params).toEqual({ missingCount: 2, missing: '', moreCount: 0 })
+  })
+
+  it('#18 missingCase widens in sensor order and handles three-valued sensors', () => {
+    const uncovered = [
+      { blossomKind: 'white', rockFront: true },
+      { blossomKind: 'white', rockFront: false },
+    ] as const
+    expect(missingCase(['blossomKind', 'rockFront'], uncovered)).toEqual({
+      parts: [['blossomKind', 'white']],
+      covers: 2,
+    })
+    expect(missingCase(['rockFront'], [])).toBeUndefined()
+    expect(
+      decodeCase(
+        encodeCase([
+          ['blossomKind', 'none'],
+          ['rockLeft', false],
+        ]),
+      ),
+    ).toEqual([
+      ['blossomKind', 'none'],
+      ['rockLeft', false],
+    ])
+    expect(decodeCase('')).toEqual([])
+    expect(decodeCase('flower=true')).toBeUndefined()
+    expect(decodeCase('rockFront=maybe')).toBeUndefined()
   })
 
   it('a valid program with all states reachable has no diagnostics', () => {

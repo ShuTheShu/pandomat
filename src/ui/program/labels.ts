@@ -1,8 +1,9 @@
 // German labels for program elements; ids never appear in the UI.
+import { decodeCase } from '../../core/automaton'
 import type { Diagnostic } from '../../core/diagnostics'
 import { STOP_STATE_ID } from '../../core/limits'
 import type { ActionId, Automaton, ConditionValue, SensorId, Transition } from '../../core/types'
-import { formatDiagnostic, t, type DiagnosticText, type MessageKey } from '../../i18n'
+import { formatDiagnostic, t, tPlural, type DiagnosticText, type MessageKey } from '../../i18n'
 
 export const SENSOR_LABELS = {
   rockFront: 'sensor.rockFront',
@@ -108,7 +109,29 @@ export function ruleSentence(a: Automaton, transition: Transition, locked: boole
 }
 
 /** Diagnostic text with names instead of ids (state names, "Regel 2 in „Start“"). */
+/**
+ * The missing case of `INCOMPLETE_COVERAGE` in words a child understands (tester feedback #18,
+ * ADR-103): „Was soll der Panda tun bei „Felsen vorne: ja“? Dafür fehlt eine Regel.“
+ */
+function missingCaseText(a: Automaton, d: Diagnostic): string | undefined {
+  const { missing, moreCount } = d.params
+  if (typeof missing !== 'string') return undefined
+  const parts = decodeCase(missing)
+  if (parts === undefined) return undefined
+  const state = stateName(a, d.target.id ?? '')
+  if (parts.length === 0) return t('program.missingAllRules', { state })
+  const text = parts.map(([sensor, value]) => `${sensorLabel(sensor)}: ${conditionLabel(value)}`).join(' · ')
+  const more = typeof moreCount === 'number' ? moreCount : 0
+  return more > 0
+    ? tPlural('program.missingCaseMore', more, { state, case: text })
+    : t('program.missingCase', { state, case: text })
+}
+
 export function describeDiagnostic(a: Automaton, d: Diagnostic): DiagnosticText {
+  if (d.code === 'INCOMPLETE_COVERAGE') {
+    const text = formatDiagnostic(d)
+    return { title: text.title, detail: missingCaseText(a, d) ?? text.detail }
+  }
   const extra: Record<string, string> = {}
   const p = d.params
   if (typeof p.stateId === 'string') extra.stateId = `„${stateName(a, p.stateId)}“`
