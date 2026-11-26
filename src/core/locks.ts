@@ -97,7 +97,10 @@ function lockedElementChanged(start: Automaton, current: Automaton, locks: EditL
     const rulesSame =
       rulesBefore.length === rulesNow.length &&
       rulesBefore.every((t) => {
-        return sameRule(t, rulesNow.find((x) => x.id === t.id))
+        return sameRule(
+          t,
+          rulesNow.find((x) => x.id === t.id),
+        )
       })
     const same =
       now !== undefined &&
@@ -110,7 +113,8 @@ function lockedElementChanged(start: Automaton, current: Automaton, locks: EditL
     const before = start.transitions.find((t) => t.id === id)
     const now = current.transitions.find((t) => t.id === id)
     if (before === undefined) continue
-    if (!sameRule(before, now)) out.push(error('LOCKED_PART_CHANGED', { kind: 'transition', id }, { lock: 'rule' }))
+    if (!sameRule(before, now))
+      out.push(error('LOCKED_PART_CHANGED', { kind: 'transition', id }, { lock: 'rule' }))
   }
   return out
 }
