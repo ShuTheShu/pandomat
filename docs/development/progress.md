@@ -15,9 +15,51 @@ Meilensteine gemäß [`roadmap.md`](roadmap.md) (M0–M7). Der Coding-Agent aktu
 | M6.5 Inhalte und Spielgefühl | Fertig (26.11.2026); Dekorationen weiter offen (aus M6) | Protokoll „Phase 6.5“; Commits `6df379e`, `7a08910` und Abschluss-Commit; ADR-035 |
 | M7 Release-QA (Web) | Fertig (26.11.2026) als Release-Kandidat `1.0.0-rc.1`; bis 1.0.0 offen: manueller Barrierefreiheitsdurchgang, erster CI-Lauf auf GitHub, Veröffentlichung | Protokoll „Phase 7“; `docs/development/release-report-web.md`; ADR-036 |
 | Rückmeldungen zu rc.1 | Fertig (26.11.2026) für die Web-Version; Konzept Akzeptoren nur als Dokument | Protokoll „Rückmeldungen zu 1.0.0-rc.1“; Branch `feat/owner-feedback-rc1`; PD-011, ADR-037, ADR-038 |
+| Akzeptoren und Anleitungen | Fertig (26.11.2026) für die Web-Version | Protokoll „Akzeptoren, Hilfestufen und Anleitungen“; Branch `feat/acceptors`; PD-012, PD-013, ADR-040, ADR-041 |
 | M8 Android | Verschoben (Entscheidung des Projektinhabers, 25.11.2026) | – |
 
 ## Protokoll
+
+### 26.11.2026 – Akzeptoren, Hilfestufen und Anleitungen (PD-012, PD-013)
+
+**Anlass:** Der Projektinhaber hat das Akzeptor-Konzept angenommen („Bitte setze das entsprechend um“). Dazu kam die Rückmeldung, die ersten Aufgaben mit Zuständen seien für Kinder noch schwer: gewünscht sind eine Schritt-für-Schritt-Anleitung, danach eine ähnliche Aufgabe und ein Knopf „Was muss ich jetzt tun?“.
+
+**Umgesetzt:**
+
+- **Akzeptoren (ADR-040):** `kind: "acceptor"`, erzeugte Beete bis 40 Zeichen, Endprüfung vor und nach jedem Schritt, Urteil mit Grund.
+  - Vier Hilfestufen, nur in `acceptorRules`. Offene Fälle blockieren in Stufe 1–3 den Abschluss.
+  - „Mehr Hilfe anzeigen“, „Fangzustand ergänzen“, „Eigenes Wort testen“.
+  - DEA-Tabelle, Graph mit Doppelrand und Wortende-Fähnchen, Wortleiste, Urteil im Debugger.
+- **Blütensorten:** weiße Margerite, Sensor „Blüte?“ (`blossomKind`), Werkzeug „Weiße Blüte“, Ziele mit Sorte. Der Sensor erscheint nur, wo weiße Blüten vorkommen.
+- **Inhalte:** Kapitel 8 (9 Level), Kapitel 9 (5 Level). „Neu in diesem Level“ erscheint, wenn die Hilfestufe wechselt.
+- **Leveleditor und Sandbox:** Modus „Sprache erkennen (Akzeptor)“ mit Wort-Editor; Sandbox-Projekt „Neuer Akzeptor mit Wort“.
+- **Anleitungen (ADR-041):**
+  - drei Anleitungs-Level (L47, L48, L49), jeweils vor einer ähnlichen Aufgabe
+  - „Was muss ich jetzt tun?“ in L04, L05, L15, L16, L01, L02 und L08
+  - Rahmen mit „Hier!“ am Bedienelement; auf Telefonen steht der Schritt in der Sprechblase.
+- **Format:** Alle Felder sind optional in Schemaversion 1, keine Migration (Abweichung vom Konzept, Begründung in ADR-040 und PD-012).
+
+**Tatsächlich ausgeführte Prüfungen:**
+
+| Befehl | Ergebnis |
+|---|---|
+| `pnpm check` | OK – 560 Tests (Golden-Fälle Akzeptoren, Sprachprüfung aller Akzeptor-Level bis Länge 6 bzw. 4, jede Anleitung mit echten Editor-Befehlen), Lizenzen OK |
+| `python tools/validate_bundle.py` | OK – 41 ADRs, 14 Akzeptor-Golden-Fälle, 49 Level (12 Akzeptor-Level), 226 Referenzprüfungen; unabhängige Python-Implementierung der Akzeptoren |
+| `pnpm test:coverage` | OK – core 96,4/91,7 %, simulation 97,7/92,9 % |
+| E2E (alle sechs Projekte inkl. Pixel) | 340 bestanden, 116 übersprungen, 0 fehlgeschlagen |
+| Sichtprüfung (Screenshots Chromium) | Akzeptor-Level in Tabelle, weiße Blüten, Anleitung auf Desktop und Telefon, Sandbox-Akzeptor |
+
+**Unterwegs gefunden und behoben:**
+
+- Auf Telefonen verdeckte die haftende Anleitungskarte die Welt-Reiter (axe `target-size`, Tablet hochkant). Die Karte haftet dort jetzt nicht mehr; der Schritt steht in der Sprechblase am Bedienelement.
+- Die Auswahlfelder der Akzeptor-Editoren waren kleiner als 44 px. Sie sind jetzt auf 44 px vergrößert.
+- **Firefox:** axe bringt den Inhaltsprozess von Playwrights Firefox-Build auf den neuen Seiten in jedem Lauf zum Absturz (bekannt seit M5). In `e2e/acceptors.spec.ts` läuft axe deshalb nur in Chromium (vier Viewports) und WebKit. Die Funktionsprüfungen laufen auch in Firefox.
+
+**Offen:**
+
+- Mehrstufige Aufgaben (Wunsch des Projektinhabers als nächstes Thema): Ein Level übernimmt den Automaten eines vorigen Levels, und nur die Ja-Zustände ändern sich. Das Format lässt dafür ein optionales Feld zu.
+- Der Projektinhaber nennt in seinem Beispiel „rote und rosa Blüten“. Umgesetzt sind rosa und weiß (Empfehlung F10 im Konzept). Eine rote Sorte ginge ohne Formatwechsel (dritte Sorte im Sensor).
+- Weiter offen aus M7: manueller Barrierefreiheitsdurchgang (jetzt einschließlich Akzeptor-Ansichten und Anleitung), erster CI-Lauf auf GitHub, Veröffentlichung.
 
 ### 26.11.2026 – Automatisches Layout des Zustandsdiagramms (ADR-039)
 
@@ -96,7 +138,7 @@ Meilensteine gemäß [`roadmap.md`](roadmap.md) (M0–M7). Der Coding-Agent aktu
 **Offen:**
 
 - Weiter offen aus M7: manueller Barrierefreiheitsdurchgang (jetzt einschließlich Debugger-Leiste und Hilfe), erster CI-Lauf auf GitHub, Veröffentlichung.
-- Akzeptor-Konzept: Der Projektinhaber hat F1–F9 angenommen und ergänzt (Hilfestufen vom ausführlichen Automaten zum klassischen DEA, Sensor „Blüte?“ mit Blütensorten, Wörter bis 40 Zeichen). Das Dokument ist überarbeitet; offen sind F10–F15, danach PD und ADR.
+- Akzeptor-Konzept: umgesetzt (siehe Protokoll „Akzeptoren, Hilfestufen und Anleitungen“).
 
 
 ### 26.11.2026 – Phase 7: Release-QA der Web-Version (M7)

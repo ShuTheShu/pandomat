@@ -378,3 +378,10 @@
   font-size: 1.3rem;
   font-weight: 700;
 }
+
+/* Touch targets of at least 44 px (PD-010) for the selects of the acceptor editors. */
+.bed-settings select,
+.words-editor select,
+.acceptor-table select {
+  min-height: var(--touch-target);
+}

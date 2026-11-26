@@ -58,7 +58,7 @@ function findTarget(key: string): HTMLElement | null {
 }
 
 /** Ring and pointer over the element of the current step; follows scrolling and layout changes. */
-function GuideHighlight({ targetKey }: { readonly targetKey: string }) {
+function GuideHighlight({ targetKey, label }: { readonly targetKey: string; readonly label?: string }) {
   const [box, setBox] = useState<Box | undefined>(undefined)
   useEffect(() => {
     const update = () => {
@@ -89,10 +89,24 @@ function GuideHighlight({ targetKey }: { readonly targetKey: string }) {
         className="guide-ring"
         style={{ top: box.top - 6, left: box.left - 6, width: box.width + 12, height: box.height + 12 }}
       />
-      <div className="guide-pointer" style={{ top: Math.max(4, box.top - 40), left: Math.max(4, box.left) }}>
-        <Icon name="pointer" />
-        {t('guide.here')}
-      </div>
+      {label === undefined ? (
+        <div
+          className="guide-pointer"
+          style={{ top: Math.max(4, box.top - 40), left: Math.max(4, box.left) }}
+        >
+          <Icon name="pointer" />
+          {t('guide.here')}
+        </div>
+      ) : (
+        // Phones: the step itself next to the element, above it or (near the top) below it.
+        <div
+          className={`guide-pointer is-text${box.top < 160 ? ' is-below' : ''}`}
+          style={{ top: box.top < 160 ? box.top + box.height + 10 : box.top - 10, left: 8 }}
+        >
+          <Icon name="pointer" />
+          <span>{label}</span>
+        </div>
+      )}
     </div>
   )
 }
@@ -212,7 +226,11 @@ export function GuidePanel({ level, guide, session, program, simulation, view, w
             </button>
           )}
           {step.target.kind !== 'none' && elsewhere === undefined && (
-            <GuideHighlight key={`${String(index)}-${view}`} targetKey={guideTargetKey(step.target)} />
+            <GuideHighlight
+              key={`${String(index)}-${view}`}
+              targetKey={guideTargetKey(step.target)}
+              {...(wide ? {} : { label: guideText(step.text, automaton, missingName) })}
+            />
           )}
         </>
       )}

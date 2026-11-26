@@ -89,7 +89,8 @@ Die Grenzen gelten für Editor, Import und Engine-API gleichermaßen; Überschre
 | Transitionen je Zustand | ≤ 32 |
 | Aktionen je Transition | 0–1 ausführbar (PD-011); Dateiformat bis 20 |
 | Zustandsname | 1–40 Zeichen; doppelte Namen sind eine Warnung |
-| Testwelten je Level | 1–10 |
+| Testwelten je Level | 1–10 (Akzeptor-Level: keine) |
+| Beispielwörter je Akzeptor-Level | 1–63, je Wort 0–40 Zeichen (PD-012) |
 | Level je Paket | 1–100 |
 | Hinweise je Level | 0–10, je ≤ 500 Zeichen |
 | Leveltitel / Beschreibung | 1–80 / ≤ 2000 Zeichen; Tags ≤ 10 zu je ≤ 30 Zeichen |
@@ -105,10 +106,10 @@ Die Dateigröße wird **vor** `JSON.parse` geprüft, Tiefe und Anzahlen vor jede
 
 ## PD-008 – Eingebaute Level und Lernpfad
 
-- v1 liefert einen geordneten Lernpfad aus mindestens sechs Leveln. Ausgeliefert werden die Level aus `src/content/levels/builtin-levels.json` (seit M6.5: 32 Level in 7 Kapiteln mit Knobel-Abzweigungen, Reihenfolge und Kapitel in `src/content/learn-path.json`, ADR-035); sie bestehen die echte Core Engine mit ihren Referenzautomaten aus `fixtures/levels/seed-reference-automata.json` (CI-Test `tests/golden/reference-levels.test.ts`).
+- v1 liefert einen geordneten Lernpfad aus mindestens sechs Leveln. Ausgeliefert werden die Level aus `src/content/levels/builtin-levels.json` (seit M6.5: 32 Level in 7 Kapiteln mit Knobel-Abzweigungen, ADR-035; seit 26.11.2026: 49 Level in 9 Kapiteln mit drei Anleitungs-Leveln, PD-012, PD-013; Reihenfolge und Kapitel in `src/content/learn-path.json`); sie bestehen die echte Core Engine mit ihren Referenzautomaten aus `fixtures/levels/seed-reference-automata.json` (CI-Test `tests/golden/reference-levels.test.ts`).
 - Über den Lernpfad hinweg gilt, jeweils nachgewiesen durch die Referenzautomaten:
   - mindestens **zwei** Level benötigen einen Referenzautomaten mit **≥ 2 normalen Zuständen**,
-  - jede der fünf Aktionen und jeder der fünf Sensoren kommt in mindestens einem Referenzautomaten vor,
+  - jede der fünf Aktionen und jeder der sechs Sensoren kommt in mindestens einem Mealy-Referenzautomaten vor; Akzeptor-Level zählen dafür nicht,
   - mindestens ein Referenzlauf überquert einen Torus-Rand.
 - Alle eingebauten Level sind sofort zugänglich; die Reihenfolge ist eine Empfehlung, keine Freischaltung.
 - Eingebaute Level-IDs sind sprechende Slugs (`L01-…`); eigene Level erhalten `custom-<UUID v4>`. Ob ein Level eingebaut und damit schreibgeschützt ist, ergibt sich ausschließlich aus seiner Herkunft im App-Bundle, **nie** aus einem Feld der Datei. Ein Import mit der ID eines eingebauten Levels wird als Kopie mit neuer ID angeboten.
@@ -137,6 +138,26 @@ Die Dateigröße wird **vor** `JSON.parse` geprüft, Tiefe und Anzahlen vor jede
 - Das Dateiformat bleibt (`actions` als Liste, bis 20 Einträge, Schemaversion unverändert), damit ältere Dateien importierbar bleiben. Mehr als eine Aktion ist der Validierungsfehler `MULTIPLE_ACTIONS`; das Programm startet nicht.
 - Der Editor bietet für solche Regeln „In Einzelschritte aufteilen“ an (Hilfszustände ohne Sensoren, rückgängig zu machen). Eine stille Umstrukturierung beim Import findet nicht statt.
 - PD-005 gilt unverändert: Ein Schritt ist eine ausgeführte Transition, auch ohne Aktion.
+
+## PD-012 – Akzeptoren, Wörter und Sprachen
+
+*Entschieden am 26.11.2026 vom Projektinhaber (Konzept `docs/concepts/akzeptoren-und-sprachen.md` mit seinen Ergänzungen, „Das sieht alles gut aus. Bitte setze das entsprechend um.“); Umsetzung in ADR-040.*
+
+- Neben dem Mealy-Automaten gibt es den **Akzeptor** (DEA, `kind: "acceptor"`). Er liest ein **Wort** in einem erzeugten **Beet** (Zeile mit Wortende-Feld und Felsen) und sagt am Ende **Ja** oder **Nein**. Er ist ein eingeschränkter Automat derselben Engine: jeder Zustand liest genau den Sensor „Blüte?“, jede Regel hat genau die Aktion `move`, `STOP` ist nicht erlaubt.
+- Ein Akzeptor-Level (`mode: "acceptor"`) beschreibt eine **Sprache** durch bis zu 63 **Beispielwörter** mit erwartetem Urteil; es hat keine Testwelten. Erfolg = jedes Wort richtig beurteilt. „Alle Beispielwörter richtig beurteilt“ beweist die Sprache nicht.
+- **Vier Hilfestufen** bauen das Gerüst ab (`acceptor.stage`): 1 Alles sichtbar (Vorwärts an jeder Kante, Wortende-Regel je Zustand), 2 Lesen heißt vorwärts, 3 Ja-Zustände (ohne Markierung gilt Nein), 4 Klassischer DEA (stilles Nein bei fehlender Regel). In Stufe 1–3 ist ein Level erst ohne offenen Fall abgeschlossen. Lernende können Hilfen dazuschalten („Mehr Hilfe anzeigen“), nie unter die Stufe des Levels.
+- **Blütensorten:** Die Kirschblüte ist die Standardsorte „rosa“, neu ist die „weiße“ Blüte. Der Sensor „Blüte?“ (`blossomKind`) antwortet „keine“, „rosa“ oder „weiß“; `placeBlossom` pflanzt rosa. Er erscheint in der Sensorauswahl nur, wo weiße Blüten im Spiel sind.
+- **Grenzen:** Wörter bis 40 Zeichen (Beete sind erzeugt und nicht an die Weltgröße 20 gebunden), bis 63 Beispielwörter je Level.
+- **Format:** Die Felder kommen **optional in Schemaversion 1** hinzu. Abweichend von der Empfehlung im Konzept (Schemaversion 2) gilt der Präzedenzfall von ADR-035: Version 1.0 ist noch nicht veröffentlicht, es gibt nur den lokalen Release-Kandidaten. Vorhandene Dateien und Hashes bleiben unverändert gültig.
+- Ausgeschlossen bleiben NEA, reguläre Ausdrücke, Minimierung und Kellerautomaten (Konzept §6).
+
+## PD-013 – Schritt-für-Schritt-Anleitungen
+
+*Entschieden am 26.11.2026 vom Projektinhaber („Die ersten Aufgaben mit Zuständen sind für Kinder immer noch schwierig … Schritt für Schritt Anleitung … Danach dann eine ähnliche Aufgabe zum selber lösen. Ein Button ‚Was muss ich jetzt tun?‘ …“); Umsetzung in ADR-041.*
+
+- Drei **Anleitungs-Level** führen Klick für Klick durch ein Programm: zwei Zustände nacheinander, ein Sensor mit Schleife, ein Zustandswechsel. Direkt danach folgt jeweils eine ähnliche Aufgabe zum selbst Lösen.
+- Die ersten Programm-Level bieten **„Was muss ich jetzt tun?“**: Der Knopf zeigt nur den nächsten Schritt.
+- Ein Schritt nennt die Handlung in Worten und markiert das Bedienelement mit Rahmen und „Hier!“. Er gilt als erledigt, sobald das Programm (oder der Lauf) ihn zeigt. Die Anleitung bewertet nichts und beeinflusst `completed` nicht (PD-009).
 
 ## Nicht-Ziele für Version 1
 

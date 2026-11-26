@@ -866,7 +866,8 @@
       "noRule": "– keine Regel",
       "silentNo": "→ Nein (keine Regel)",
       "readRuleEnd": "So liest du eine Zeile: Steht der Panda in diesem Zustand auf diesem Zeichen, geht er weiter mit dem gewählten Zustand. Ist das Wort zu Ende, gilt die letzte Spalte.",
-      "readRuleMark": "So liest du eine Zeile: Steht der Panda in diesem Zustand auf diesem Zeichen, geht er weiter mit dem gewählten Zustand. Endet das Wort in einem Ja-Zustand, sagt der Automat Ja."
+      "readRuleMark": "So liest du eine Zeile: Steht der Panda in diesem Zustand auf diesem Zeichen, geht er weiter mit dem gewählten Zustand. Endet das Wort in einem Ja-Zustand, sagt der Automat Ja.",
+      "acceptingFor": "„{state}“ ist ein Ja-Zustand"
     },
     "trap": {
       "needed": "Noch ohne Regel: {n}. Eine Falle fängt alle diese Fälle auf.",

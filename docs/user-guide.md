@@ -13,17 +13,19 @@ Der Garten hat keine Mauer: Wer rechts hinausgeht, kommt links wieder herein (To
 - Es gibt **kein Konto**. Alles wird nur in diesem Browser auf diesem Gerät gespeichert.
 
 ## Lernen
-Unter **Lernen** führt ein Gartenweg durch 32 Level in 7 Kapiteln.
+Unter **Lernen** führt ein Gartenweg durch 49 Level in 9 Kapiteln.
 
 | Kapitel | Inhalt |
 |---|---|
 | 1 Den Panda kennenlernen | Steuern mit Knöpfen, ganz ohne Programm (Schwierigkeit 0) |
-| 2 Erste Programme | eine Regel, Zustandsketten (eine Aktion pro Regel), der erste Sensor |
+| 2 Erste Programme | eine Regel, Zustandsketten (eine Aktion pro Regel), der erste Sensor; mit zwei **Anleitungs-Leveln** |
 | 3 Blüten sammeln und pflanzen | mehrere Sensoren, „egal“ in Bedingungen |
-| 4 Bonsai im Kübel | Schieben, versteckte Blüten, zwei Zustände |
+| 4 Bonsai im Kübel | Schieben, versteckte Blüten, zwei Zustände (mit Anleitung) |
 | 5 Wege finden | Umwege, Lücken, Hin und her, Runden über den Rand |
 | 6 Zählen und merken | Zustände als Gedächtnis: zählen, gerade/ungerade |
 | 7 Labyrinthe | die Rechte-Hand-Regel |
+| 8 Wörter und Sprachen | Akzeptoren: ein Beet lesen und Ja oder Nein sagen, in vier Hilfestufen |
+| 9 Bunte Beete | rosa und weiße Blüten, der Sensor „Blüte?“, drei Zeichen |
 
 - Abzweigungen mit **Puzzleteil** sind freiwillige Knobel-Level. Alle Level sind jederzeit offen; der Weg ist eine Empfehlung.
 - In jedem Level sagt der Panda einen Satz, darunter steht die genaue Aufgabe. „Neu: …“ erklärt neue Fachbegriffe, und **Tipps** lassen sich einzeln aufdecken (ohne Wertung).
@@ -31,15 +33,23 @@ Unter **Lernen** führt ein Gartenweg durch 32 Level in 7 Kapiteln.
 - Bei einem Fehler zeigt der Panda einen Stern, die Meldung nennt die Ursache, und **„debuggen“** führt Schritt für Schritt durch den Lauf. Die Pfotenspur zeigt den gelaufenen Weg.
 - Über Tabelle und Graph erklärt **„Hilfe: So baust du ein Programm“**, was Zustände und Regeln sind und wann man neue braucht. Solange ein Programm noch keine Regel hat, ist die Hilfe aufgeklappt.
 - Auf großen Bildschirmen haftet der **Debugger als Leiste** am unteren Rand: Welt, Programm und Debugger sind zugleich sichtbar. Das Mausrad scrollt die Seite; **gezoomt** wird mit Strg (⌘) + Mausrad, mit zwei Fingern oder mit den Lupen.
+- **Anleitungen:** Drei Level zeigen Klick für Klick, wie man ein Programm baut. Ein gelber Rahmen mit „Hier!“ markiert das Bedienelement, und der Schritt ist erledigt, sobald das Programm ihn zeigt. Im Level danach baut man ein ähnliches Programm allein. In den ersten Programm-Leveln zeigt **„Was muss ich jetzt tun?“** den nächsten Schritt.
+- **Akzeptoren (Kapitel 8 und 9):** Statt Testwelten gibt es **Beispielwörter** mit dem erwarteten Urteil („soll: Ja“). Die **Wortleiste** über dem Beet zeigt, welches Zeichen der Panda gerade liest. In der Tabelle hat jeder Zustand eine Spalte je Zeichen und eine fürs Wortende. Die **Hilfestufe** des Levels bestimmt, was zu sehen ist:
+  1. Alles sichtbar: „vorwärts“ an jeder Regel, „Ende: Ja / Nein“ in jedem Zustand
+  2. „vorwärts“ fällt weg
+  3. Ja-Zustände mit doppeltem Rand statt „Ende: Ja“
+  4. fehlende Regeln bedeuten still Nein
+
+  **„Mehr Hilfe anzeigen“** blendet die früheren Hilfen wieder ein. **„Fangzustand ergänzen“** füllt alle fehlenden Regeln mit einer Falle. **„Eigenes Wort testen“** probiert Wörter bis 40 Zeichen aus, auch auf der Suche nach Gegenbeispielen. Alle Beispielwörter richtig zu beurteilen heißt noch nicht, dass die ganze Sprache erkannt ist.
 - Es gibt bewusst **keine Punkte, Sterne, Zeiten oder Ranglisten**. Ein geschafftes Level wird gefeiert und auf dem Weg abgehakt.
 
 ## Sandbox
-In der **Sandbox** gestalten Kinder eigene Welten (Panda, Felsen, Bonsai, Blüten; 3 × 3 bis 20 × 20 Felder) und probieren Programme frei aus, auch mit „Panda direkt steuern“. Projekte lassen sich unter **Projekte** speichern, umbenennen, exportieren und frühere Versionen wiederherstellen.
+In der **Sandbox** gestalten Kinder eigene Welten (Panda, Felsen, Bonsai, rosa und weiße Blüten; 3 × 3 bis 20 × 20 Felder) und probieren Programme frei aus, auch mit „Panda direkt steuern“. Mit **„Neuer Akzeptor mit Wort“** entsteht stattdessen ein Akzeptor: Man legt ein Wort, wählt die Zeichen (Blüte oder rosa und weiß) und die Hilfestufe. Die Hilfestufe lässt sich jederzeit umstellen; der Automat bleibt dabei erhalten. Projekte lassen sich unter **Projekte** speichern, umbenennen, exportieren und frühere Versionen wiederherstellen.
 
 ## Eigene Level erstellen
 Unter **Level erstellen** entstehen eigene Aufgaben, ohne Anmeldung:
 - **Titel, Satz des Pandas, Aufgabentext und Tipps.** Der Aufgabentext sollte genau sagen, was in allen Testwelten gilt.
-- **Lösungsweg:** „Programm schreiben“ oder „Panda direkt steuern“ (Schwierigkeit 0).
+- **Lösungsweg:** „Programm schreiben“, „Panda direkt steuern“ (Schwierigkeit 0) oder „Sprache erkennen (Akzeptor)“. Ein Akzeptor-Level hat statt Testwelten **Beispielwörter**: Zeichen, Hilfestufe und für jedes Wort „soll: Ja“ oder „soll: Nein“. „Fehlende Wörter ergänzen“ legt alle Wörter bis zu einer Länge an.
 - **Testwelten** mit **Zielen**, zum Beispiel „Keine Blüte übrig“ oder „Panda auf Feld (3 | 5)“, und einem Schrittlimit. Am besten mehrere Testwelten, damit nur allgemeine Lösungen bestehen.
 - **„Ausprobieren“** öffnet das Level im Lernmodus. Wer es löst, kann die Lösung als **Referenzlösung** übernehmen. Dann gilt das Level als „lösbar bestätigt“.
 - Eingebaute Level sind schreibgeschützt; **„Als eigenes Level kopieren“** erzeugt eine bearbeitbare Kopie.

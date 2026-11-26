@@ -84,16 +84,16 @@ test('the learning path is a garden path map with chapters, branches and a sugge
   // The section is located by its heading, not getByRole('region'): in Playwright's Firefox build a
   // region role query followed by axe on this page crashed the content process (progress.md, M5).
   const path = page.locator('section', { has: page.getByRole('heading', { level: 2, name: 'Lernpfad' }) })
-  await expect(path.locator('.station')).toHaveCount(32)
-  await expect(path.getByRole('heading', { level: 3 })).toHaveCount(7)
+  await expect(path.locator('.station')).toHaveCount(49)
+  await expect(path.getByRole('heading', { level: 3 })).toHaveCount(9)
   await expect(path.getByRole('heading', { level: 3 }).first()).toHaveText('Kapitel 1 Den Panda kennenlernen')
-  await expect(path).toContainText('0 von 32 Leveln abgeschlossen')
+  await expect(path).toContainText('0 von 49 Leveln abgeschlossen')
   // Main levels are numbered; optional "Knobel" levels branch off without a number.
   await expect(station(page, 'Erste Schritte')).toHaveAccessibleName(
     /^Level 1: Erste Schritte\s*, Noch nicht begonnen, Schwierigkeit 0 von 5, als Nächstes empfohlen$/,
   )
   await expect(station(page, 'Lücken füllen')).toHaveAccessibleName(/^Knobel Lücken füllen\s*, /)
-  await expect(path.locator('.station.is-optional')).toHaveCount(5)
+  await expect(path.locator('.station.is-optional')).toHaveCount(8)
   await expect(page.getByText('automatisch in diesem Browser gespeichert')).toBeVisible()
   await expectAccessible(page, 'learn list')
 })

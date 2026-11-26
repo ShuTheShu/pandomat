@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { codesOf } from './diagnostics'
-import { evaluateCriterion, validateLevel } from './level'
-import type { Level, TestCase, World } from './types'
+import { acceptorContextOf, evaluateCriterion, testCasesOf, validateLevel } from './level'
+import { wordsUpTo } from './acceptor'
+import type { Level, TestCase, WordEntry, World } from './types'
 
 const world: World = {
   width: 5,
@@ -106,5 +107,97 @@ describe('validateLevel (diagnostics §5)', () => {
       ...Array.from({ length: 10 }, (_, i) => testCase({ id: `extra-${i}`, role: 'additional' })),
     ]
     expect(codesOf(validateLevel(level(many)).errors)).toEqual(['LIMIT_EXCEEDED'])
+  })
+})
+
+describe('acceptor levels and blossom kinds (PD-012)', () => {
+  const acceptorLevel = (words: readonly WordEntry[]): Level => ({
+    format: 'panda-garden-level',
+    schemaVersion: 1,
+    id: 'acc',
+    revision: 1,
+    mode: 'acceptor',
+    metadata: { title: 'A', description: '', difficulty: 3 },
+    testCases: [],
+    acceptor: { alphabet: ['none', 'pink'], stage: 'explicit', words },
+  })
+  const codes = (level: Level) => {
+    const r = validateLevel(level)
+    return [...r.errors, ...r.warnings].map((d) => d.code).sort()
+  }
+
+  it('checks example words', () => {
+    expect(codes(acceptorLevel([{ id: 'w1', word: [], expected: 'accept' }]))).toEqual([
+      'NO_NEGATIVE_EXAMPLE',
+    ])
+    expect(codes(acceptorLevel([{ id: 'w1', word: [], expected: 'reject' }]))).toEqual([
+      'NO_POSITIVE_EXAMPLE',
+    ])
+    expect(codes(acceptorLevel([]))).toEqual(['NO_MAIN_TEST_CASE'])
+    expect(
+      codes(
+        acceptorLevel([
+          { id: 'w1', word: ['white'], expected: 'accept' },
+          { id: 'w1', word: ['white'], expected: 'reject' },
+          { id: 'w3', word: Array<'none'>(41).fill('none'), expected: 'reject' },
+        ]),
+      ),
+    ).toEqual([
+      'DUPLICATE_TEST_CASE_ID',
+      'DUPLICATE_WORD',
+      'LIMIT_EXCEEDED',
+      'WORD_SYMBOL_NOT_IN_ALPHABET',
+      'WORD_SYMBOL_NOT_IN_ALPHABET',
+    ])
+    const many = wordsUpTo(['none', 'pink'], 6)
+      .slice(0, 64)
+      .map((word, i) => ({
+        id: `w${String(i)}`,
+        word,
+        expected: i % 2 === 0 ? ('accept' as const) : ('reject' as const),
+      }))
+    expect(codes(acceptorLevel(many))).toEqual(['LIMIT_EXCEEDED'])
+  })
+
+  it('needs mode and specification together and a valid alphabet', () => {
+    const level = acceptorLevel([
+      { id: 'w1', word: [], expected: 'accept' },
+      { id: 'w2', word: ['pink'], expected: 'reject' },
+    ])
+    expect(codes({ ...level, mode: 'program' })).toEqual(['ACCEPTOR_SPEC_MISMATCH'])
+    const spec = level.acceptor
+    if (spec === undefined) throw new Error('no spec')
+    expect(codes({ ...level, acceptor: { ...spec, alphabet: ['pink'] } })).toContain('ACCEPTOR_SPEC_MISMATCH')
+    expect(acceptorContextOf(level)).toEqual({ alphabet: ['none', 'pink'], stage: 'explicit' })
+    expect(acceptorContextOf({})).toBeUndefined()
+    const tcs = testCasesOf(level)
+    expect(tcs.map((tc) => [tc.id, tc.role, tc.world.width])).toEqual([
+      ['w1', 'main', 3],
+      ['w2', 'additional', 3],
+    ])
+  })
+
+  it('evaluates blossom criteria with and without a kind', () => {
+    const w = {
+      ...world,
+      blossoms: [
+        { x: 1, y: 1 },
+        { x: 2, y: 1, kind: 'white' as const },
+      ],
+    }
+    expect(evaluateCriterion({ type: 'blossomAt', x: 2, y: 1, kind: 'white' }, w, true)).toBe(true)
+    expect(evaluateCriterion({ type: 'blossomAt', x: 2, y: 1, kind: 'pink' }, w, true)).toBe(false)
+    expect(evaluateCriterion({ type: 'blossomAt', x: 1, y: 1 }, w, true)).toBe(true)
+    expect(evaluateCriterion({ type: 'noBlossomsRemaining', kind: 'white' }, w, true)).toBe(false)
+    expect(
+      evaluateCriterion(
+        { type: 'noBlossomsRemaining', kind: 'white' },
+        { ...w, blossoms: [{ x: 1, y: 1 }] },
+        true,
+      ),
+    ).toBe(true)
+    expect(
+      evaluateCriterion({ type: 'noBlossomsRemaining' }, { ...w, blossoms: [{ x: 1, y: 1 }] }, true),
+    ).toBe(false)
   })
 })

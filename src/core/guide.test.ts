@@ -1,0 +1,84 @@
+// Step-by-step guides (PD-013): every check, the current step and the texts.
+import { describe, expect, it } from 'vitest'
+import {
+  currentGuideStep,
+  guideTargetKey,
+  guideText,
+  stepDone,
+  type GuideTarget,
+  type LevelGuide,
+} from './guide'
+import type { Automaton } from './types'
+
+const a: Automaton = {
+  startStateId: 's1',
+  states: [
+    { id: 's1', name: 'Laufen', selectedSensors: ['rockFront'] },
+    { id: 's2', name: 'Halten', selectedSensors: [] },
+  ],
+  transitions: [
+    { id: 't1', from: 's1', to: 's1', conditions: { rockFront: false }, actions: ['move'] },
+    { id: 't2', from: 's1', to: 'STOP', conditions: { rockFront: true }, actions: [] },
+  ],
+}
+const idle = { ran: false, passed: false }
+
+describe('guide checks', () => {
+  it('checks the program and the run', () => {
+    expect(stepDone({ type: 'stateCount', min: 2 }, a, idle, false)).toBe(true)
+    expect(stepDone({ type: 'sensors', state: 0, sensors: ['rockFront'] }, a, idle, false)).toBe(true)
+    expect(stepDone({ type: 'sensors', state: 1, sensors: ['rockFront'] }, a, idle, false)).toBe(false)
+    expect(stepDone({ type: 'ruleCount', state: 0, min: 2 }, a, idle, false)).toBe(true)
+    expect(stepDone({ type: 'ruleCount', state: 5, min: 1 }, a, idle, false)).toBe(false)
+    expect(
+      stepDone({ type: 'condition', state: 0, rule: 1, sensor: 'rockFront', value: true }, a, idle, false),
+    ).toBe(true)
+    expect(stepDone({ type: 'action', state: 0, rule: 1, action: null }, a, idle, false)).toBe(true)
+    expect(stepDone({ type: 'action', state: 1, rule: 0, action: 'move' }, a, idle, false)).toBe(false)
+    expect(stepDone({ type: 'target', state: 0, rule: 1, to: -1 }, a, idle, false)).toBe(true)
+    expect(stepDone({ type: 'target', state: 0, rule: 0, to: 0 }, a, idle, false)).toBe(true)
+    expect(stepDone({ type: 'target', state: 0, rule: 0, to: 7 }, a, idle, false)).toBe(false)
+    expect(stepDone({ type: 'confirm' }, a, idle, true)).toBe(true)
+    expect(stepDone({ type: 'ran' }, a, { ran: true, passed: false }, false)).toBe(true)
+    expect(stepDone({ type: 'passed' }, a, idle, false)).toBe(false)
+  })
+
+  it('the current step is the first open one; finished guides point behind the last step', () => {
+    const guide: LevelGuide = {
+      mode: 'tutorial',
+      steps: [
+        { text: 'Info', target: { kind: 'none' }, done: { type: 'confirm' } },
+        { text: 'Teste', target: { kind: 'testWorld' }, done: { type: 'passed' } },
+      ],
+    }
+    expect(currentGuideStep(guide, a, idle, new Set())).toBe(0)
+    expect(currentGuideStep(guide, a, idle, new Set([0]))).toBe(1)
+    expect(currentGuideStep(guide, a, { ran: true, passed: true }, new Set([0]))).toBe(2)
+  })
+
+  it('names targets and fills in state names', () => {
+    const targets: GuideTarget[] = [
+      { kind: 'addState' },
+      { kind: 'step' },
+      { kind: 'stateName', state: 1 },
+      { kind: 'addRule', state: 0 },
+      { kind: 'sensor', state: 0, sensor: 'onBlossom' },
+      { kind: 'condition', state: 0, rule: 1, sensor: 'rockFront' },
+      { kind: 'action', state: 1, rule: 0 },
+      { kind: 'target', state: 0, rule: 2 },
+    ]
+    expect(targets.map(guideTargetKey)).toEqual([
+      'addState',
+      'step',
+      'stateName-1',
+      'addRule-0',
+      'sensor-0-onBlossom',
+      'condition-0-1-rockFront',
+      'action-1-0',
+      'target-0-2',
+    ])
+    expect(guideText('Von {state0} nach {state2}', a, (n) => `Zustand ${String(n + 1)}`)).toBe(
+      'Von Laufen nach Zustand 3',
+    )
+  })
+})

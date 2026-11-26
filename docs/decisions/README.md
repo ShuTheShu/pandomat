@@ -43,3 +43,5 @@ Alle ADRs sind **Accepted** als geplante Produkt-/Architekturentscheidungen. Sie
 | 037 | Eine Aktion pro Regel und eindeutige Aufgaben |
 | 038 | Mausrad, Debugger-Leiste, Gartenweg und Programmhilfe |
 | 039 | Automatisches Layout des Zustandsdiagramms |
+| 040 | Akzeptoren, Hilfestufen und Blütensorten |
+| 041 | Schritt-für-Schritt-Anleitungen und „Was muss ich jetzt tun?“ |

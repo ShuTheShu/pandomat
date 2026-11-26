@@ -31,7 +31,7 @@ test('keyboard only: load a level, write the program, run, debug and see the res
   await press(page, page.getByRole('button', { name: 'Hinweis ausblenden' }))
 
   // Load the level from the path map.
-  await press(page, page.getByRole('link', { name: /^Level 10: Vor dem Felsen anhalten/ }))
+  await press(page, page.getByRole('link', { name: /^Level \d+: Vor dem Felsen anhalten/ }))
   await expect(page.getByRole('heading', { level: 1, name: 'Vor dem Felsen anhalten' })).toBeVisible()
 
   // Program: sensor "Felsen vorne", rule 1 -> Stopp, rule 2 -> Vorwärts.

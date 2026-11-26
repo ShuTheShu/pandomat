@@ -1,0 +1,141 @@
+// Acceptors, help stages and step-by-step guides (PD-012, PD-013) in every browser/viewport project.
+import AxeBuilder from '@axe-core/playwright'
+import { expect, test, type Page } from '@playwright/test'
+
+const narrow = (page: Page) => (page.viewportSize()?.width ?? 0) < 1024
+
+async function openLevel(
+  page: Page,
+  id: string,
+  view: 'task' | 'table' | 'debugger' = 'task',
+): Promise<void> {
+  await page.goto(`/#/learn/${id}/${view}`)
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+}
+
+/** The program table: on narrow screens a view of its own. */
+async function table(page: Page, id: string): Promise<void> {
+  if (narrow(page)) await openLevel(page, id, 'table')
+}
+
+async function task(page: Page, id: string): Promise<void> {
+  if (narrow(page)) await openLevel(page, id, 'task')
+}
+
+async function expectAccessible(page: Page, label: string): Promise<void> {
+  await page.waitForLoadState('networkidle')
+  await page.waitForFunction(() =>
+    document
+      .getAnimations()
+      .every((a) => a.playState !== 'running' || a.effect?.getTiming().iterations === Infinity),
+  )
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+  expect(overflow, `${label}: horizontal overflow`).toBeLessThanOrEqual(1)
+  // axe crashes the content process of Playwright's Firefox build on these pages in every run (known
+  // since M5, progress.md); the same pages are checked by axe in Chromium (four viewports) and WebKit.
+  if (page.context().browser()?.browserType().name() === 'firefox') return
+  const builder = new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+  const results = await builder.analyze()
+  const blocking = results.violations
+    .filter((v) => v.impact === 'serious' || v.impact === 'critical')
+    .map((v) => `${label}: ${v.id}: ${v.help} (${v.nodes.map((n) => n.target.join(' ')).join(', ')})`)
+  expect(blocking).toEqual([])
+}
+
+const L37 = 'L37-gerade-bluetenzahl'
+
+test('an acceptor level is solved in the DEA table and all example words are judged', async ({ page }) => {
+  await openLevel(page, L37)
+  await expect(page.getByRole('list', { name: 'Beispielwörter' })).toBeVisible()
+  await expect(page.getByText('Neu in diesem Level')).toBeVisible()
+  await table(page, L37)
+  await page.getByRole('button', { name: 'Zustand hinzufügen' }).first().click()
+  const cell = (symbol: string, state: string) => page.getByLabel(`Bei „${symbol}“ in „${state}“`)
+  await cell('Blüte', 'Zustand 1').selectOption({ label: 'weiter mit Zustand 2' })
+  await cell('leer', 'Zustand 1').selectOption({ label: 'weiter mit Zustand 1' })
+  await cell('Blüte', 'Zustand 2').selectOption({ label: 'weiter mit Zustand 1' })
+  await cell('leer', 'Zustand 2').selectOption({ label: 'weiter mit Zustand 2' })
+  // Help stage 3: Ja-Zustände instead of end-of-word rules.
+  await page.getByRole('checkbox', { name: '„Zustand 1“ ist ein Ja-Zustand' }).check()
+  await task(page, L37)
+  await page.getByRole('button', { name: 'Dieses Wort testen' }).click()
+  await expect(page.getByText('Dieses Wort gehört zur Sprache. Dein Automat sagt: Ja.')).toBeVisible({
+    timeout: 15_000,
+  })
+  await page.getByRole('button', { name: /Wörter testen/ }).click()
+  await expect(page.getByText('Level geschafft!')).toBeVisible()
+  await expectAccessible(page, 'acceptor level')
+})
+
+test('help stage 1: an open end of word stops the run, the debugger states the verdict', async ({ page }) => {
+  const id = 'L35-irgendwo-eine-bluete'
+  await openLevel(page, id)
+  await table(page, id)
+  // Without a rule for "Blüte" and without an end-of-word decision, the table shows the open cases.
+  await expect(page.getByLabel('Am Wortende in „Zustand 1“')).toHaveValue('open')
+  await page.getByLabel('Bei „leer“ in „Zustand 1“').selectOption({ label: 'weiter mit Zustand 1' })
+  await page.getByLabel('Bei „Blüte“ in „Zustand 1“').selectOption({ label: 'weiter mit Zustand 1' })
+  await expect(page.getByText('vorwärts,').first()).toBeVisible()
+  await page.getByRole('button', { name: 'Fangzustand ergänzen' }).waitFor({ state: 'detached' })
+  await task(page, id)
+  await page.getByRole('button', { name: 'Dieses Wort testen' }).click()
+  await expect(page.getByText(/Das Wort ist zu Ende\. In „Zustand 1“ ist noch offen/).first()).toBeVisible({
+    timeout: 15_000,
+  })
+  await table(page, id)
+  await page.getByLabel('Am Wortende in „Zustand 1“').selectOption('no')
+  if (narrow(page)) await openLevel(page, id, 'debugger')
+  // The program changed after the run ended: start again from the beginning (PD-006).
+  await page.getByRole('button', { name: 'Zurücksetzen' }).first().click()
+  await page.getByRole('button', { name: 'Einzelschritt' }).first().click()
+  await expect(page.getByText('Wort zu Ende. In „Zustand 1“ gilt: Nein.')).toBeVisible()
+})
+
+test('"Eigenes Wort testen" lays a long word into the bed', async ({ page }) => {
+  const id = 'L39-nur-blueten'
+  await openLevel(page, id)
+  await page.getByText('Eigenes Wort testen').click()
+  const add = page.getByRole('button', { name: 'Blüte anhängen' })
+  for (let i = 0; i < 25; i++) await add.click()
+  await page.getByRole('button', { name: 'Dieses Wort ins Beet legen' }).click()
+  await expect(page.getByRole('heading', { name: /^Beet: Blüte, Blüte/ })).toBeAttached()
+  await expect(page.locator('.word-bar .word-symbol')).toHaveCount(26)
+})
+
+test('a tutorial leads click by click; the next level offers "Was muss ich jetzt tun?"', async ({ page }) => {
+  const id = 'L47-anleitung-zwei-schritte'
+  await openLevel(page, id)
+  const guide = page.getByRole('region', { name: 'Anleitung: Schritt für Schritt' })
+  await expect(guide.getByText('Schritt 1 von 9')).toBeVisible()
+  await guide.getByRole('button', { name: 'Weiter' }).click()
+  await expect(guide.getByText(/Klicke auf „Zustand hinzufügen“/)).toBeVisible()
+  if (narrow(page)) await guide.getByRole('button', { name: 'Zur Tabelle' }).click()
+  await expect(page.locator('.guide-ring')).toBeVisible()
+  await page.getByRole('button', { name: 'Zustand hinzufügen' }).first().click()
+  await page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' }).click()
+  await page.getByLabel('Aktion von Regel 1 in „Zustand 1“').selectOption('move')
+  await page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“').selectOption({ label: 'Zustand 2' })
+  await page.getByRole('button', { name: 'Regel zu „Zustand 2“ hinzufügen' }).click()
+  await page.getByLabel('Aktion von Regel 1 in „Zustand 2“').selectOption('move')
+  await page.getByLabel('Folgezustand für Regel 1 in „Zustand 2“').selectOption('STOP')
+  await expect(guide.getByText('Schritt 9 von 9')).toBeVisible()
+  if (narrow(page)) await guide.getByRole('button', { name: 'Zur Aufgabe' }).click()
+  await page.getByRole('button', { name: '„Hauptwelt“ testen' }).click()
+  await expect(guide.getByText(/Geschafft!/)).toBeVisible({ timeout: 15_000 })
+  await expectAccessible(page, 'tutorial')
+
+  await openLevel(page, 'L15-drei-schritte')
+  await page.getByRole('button', { name: 'Was muss ich jetzt tun?' }).click()
+  await expect(page.getByText('Für drei Schritte brauchst du drei Zustände.', { exact: false })).toBeVisible()
+})
+
+test('the sandbox has acceptors with a word, alphabet and help stage', async ({ page }) => {
+  await page.goto('/#/sandbox/world')
+  await page.getByRole('button', { name: 'Neuer Akzeptor mit Wort' }).click()
+  await expect(page.getByRole('heading', { name: 'Wort zum Ausprobieren' })).toBeVisible()
+  await page.getByLabel('Hilfestufe').selectOption('classic')
+  await page.getByLabel('Zeichen im Beet').selectOption('colours')
+  await page.getByRole('button', { name: 'weiß anhängen' }).click()
+  await expect(page.locator('.word-bar .word-symbol')).toHaveCount(5)
+  await expectAccessible(page, 'sandbox acceptor')
+})

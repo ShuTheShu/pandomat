@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { prng, randomAutomaton, randomWorld } from '../../tests/support/prng'
 import { canonicalAutomaton, canonicalJson, canonicalWorld, worldsEqual } from './canonical'
-import type { Automaton } from './types'
+import type { Automaton, World } from './types'
 
 describe('canonicalJson (ADR-020)', () => {
   it('sorts keys, omits undefined and has no whitespace', () => {
@@ -52,5 +52,34 @@ describe('canonical forms', () => {
     const semantic = (a: Automaton) => canonicalJson(canonicalAutomaton(a, { semantic: true }))
     expect(semantic(permuted)).toBe(semantic(automaton))
     expect(canonicalJson(canonicalAutomaton(permuted))).not.toBe(canonicalJson(canonicalAutomaton(automaton)))
+  })
+})
+
+describe('canonical form of the PD-012 fields', () => {
+  it('omits the standard blossom kind and the Mealy kind, keeps accepting: false', () => {
+    const world: World = {
+      width: 3,
+      height: 3,
+      topology: 'torus',
+      panda: { x: 0, y: 0, direction: 'east' },
+      rocks: [],
+      bonsais: [],
+      blossoms: [
+        { x: 2, y: 0, kind: 'white' },
+        { x: 1, y: 0, kind: 'pink' },
+      ],
+    }
+    expect(canonicalWorld(world).blossoms).toEqual([
+      { x: 1, y: 0 },
+      { x: 2, y: 0, kind: 'white' },
+    ])
+    const acceptor: Automaton = {
+      kind: 'acceptor',
+      startStateId: 'a',
+      states: [{ id: 'a', name: 'A', selectedSensors: ['blossomKind'], accepting: false }],
+      transitions: [],
+    }
+    expect(canonicalAutomaton(acceptor)).toMatchObject({ kind: 'acceptor', states: [{ accepting: false }] })
+    expect('kind' in canonicalAutomaton({ ...acceptor, kind: 'mealy', states: [] })).toBe(false)
   })
 })

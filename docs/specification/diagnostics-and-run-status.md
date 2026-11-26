@@ -25,6 +25,7 @@ Laufzeitfehler tragen zusätzlich den Schrittkontext `{ step, stateId, transitio
 | `BLOSSOM_ALREADY_PRESENT` | `placeBlossom` auf einem Feld mit Blüte | `x`, `y` |
 | `NO_MATCHING_TRANSITION` | Keine Transition des aktuellen Zustands passt | `stateId`, Sensorwerte |
 | `AMBIGUOUS_TRANSITION` | Mehr als eine Transition passt – nur bei unvalidiertem Automaten über die Engine-API erreichbar (PD-006) | `transitionIds` |
+| `UNDECIDED_AT_END_OF_WORD` | Akzeptor, Hilfestufe 1–2: Das Wort endet in einem Zustand ohne Wortende-Entscheidung (PD-012) | `step`, `stateId` |
 
 ## 3. Automatenvalidierung
 
@@ -42,6 +43,10 @@ Die Validierung läuft in **zwei Phasen**. Phase 2 läuft nur, wenn Phase 1 kein
 | `TRANSITION_FROM_UNKNOWN` / `TRANSITION_TO_UNKNOWN` | Quelle bzw. Ziel ist weder ein normaler Zustand noch (beim Ziel) `STOP` |
 | `CONDITION_ON_UNSELECTED_SENSOR` | Bedingung auf einem Sensor, den der Quellzustand nicht ausgewählt hat |
 | `CONDITION_MISSING_SENSOR` | Ein ausgewählter Sensor fehlt in der Bedingung (PD-006: jeder ausgewählte Sensor genau einmal) |
+| `ACCEPTOR_SENSOR_NOT_ALLOWED` | Akzeptor: Ein Zustand wählt andere Sensoren als genau `blossomKind` (PD-012) |
+| `ACCEPTOR_ACTION_NOT_ALLOWED` | Akzeptor: Die Aktion einer Transition ist nicht genau `move` |
+| `ACCEPTOR_STOP_NOT_ALLOWED` | Akzeptor: Transition nach `STOP` |
+| `ACCEPTING_ON_MEALY` | `accepting` an einem Zustand eines Mealy-Automaten |
 
 **Phase 2 – Semantik:**
 
@@ -54,6 +59,17 @@ Die Validierung läuft in **zwei Phasen**. Phase 2 läuft nur, wenn Phase 1 kein
 | `STOP_UNREACHABLE` | Warnung | Vom Startzustand aus führt keine Transition nach `STOP`; das Programm kann nie normal enden |
 | `DUPLICATE_STATE_NAME` | Warnung | Zwei Zustände haben nach Trimmen und ohne Groß-/Kleinschreibung denselben Namen |
 
+Akzeptoren werden mit Alphabet und Hilfestufe ihres Levels oder Projekts geprüft (PD-012). Statt `INCOMPLETE_COVERAGE` und `STOP_UNREACHABLE` gilt:
+
+| Code | Schwere | Bedeutung |
+|---|---|---|
+| `ACCEPTOR_INCOMPLETE` | Warnung | Nur Hilfestufe 1–3: Für ein Zeichen des Alphabets fehlt in einem Zustand die Regel (`symbol`). Verhindert in diesen Stufen den Abschluss des Levels. |
+| `END_OF_WORD_UNDECIDED` | Warnung | Nur Hilfestufe 1–2: Ein Zustand hat noch keine Wortende-Entscheidung (`stateId`). Verhindert den Abschluss. |
+| `SYMBOL_NOT_IN_ALPHABET` | Warnung | Eine Regel nennt ein Zeichen, das im Alphabet nicht vorkommt (`symbol`) |
+| `NO_ACCEPTING_STATE` | Warnung | Kein erreichbarer Zustand ist ein Ja-Zustand; der Automat sagt immer Nein |
+
+Die Schwere ist je Code fest; die Hilfestufe entscheidet nur, ob ein Code gemeldet wird.
+
 ## 3a. Abgelehnte Editor-Aktionen
 
 `CANNOT_REMOVE_LAST_STATE` – der einzige normale Zustand kann nicht gelöscht werden (ein Automat hat mindestens einen Zustand, PD-006). Grenzen aus PD-007 beim Bearbeiten melden `LIMIT_EXCEEDED`. Unbekannte IDs in Editorbefehlen sind Programmierfehler und keine Diagnosen.
@@ -64,7 +80,9 @@ Die Validierung läuft in **zwei Phasen**. Phase 2 läuft nur, wenn Phase 1 kein
 
 ## 5. Levelvalidierung
 
-Fehler: `NO_MAIN_TEST_CASE`, `MULTIPLE_MAIN_TEST_CASES`, `MAIN_TEST_CASE_NOT_REQUIRED`, `DUPLICATE_TEST_CASE_ID`, `MISSING_HALTED_NORMALLY`, `CRITERION_OUT_OF_BOUNDS` sowie alle Weltfehler je Testwelt (`target.kind = testCase`). Warnung: `CONFLICTING_CRITERIA` (z. B. zwei verschiedene `pandaAt` oder `pandaFacing` in derselben Testwelt).
+Akzeptor-Level (PD-012): Fehler `ACCEPTOR_SPEC_MISMATCH` (Modus und Angaben passen nicht zusammen, ungültiges Alphabet, Testwelten vorhanden), `DUPLICATE_WORD`, `WORD_SYMBOL_NOT_IN_ALPHABET`, `NO_MAIN_TEST_CASE` (keine Wörter), `LIMIT_EXCEEDED` (`wordsMax`, `wordLengthMax`); Warnungen `NO_POSITIVE_EXAMPLE`, `NO_NEGATIVE_EXAMPLE`. Der Level-Checker meldet `AUTOMATON_KIND_MISMATCH`, wenn die Art des Automaten nicht zum Modus passt.
+
+Fehler (andere Level): `NO_MAIN_TEST_CASE`, `MULTIPLE_MAIN_TEST_CASES`, `MAIN_TEST_CASE_NOT_REQUIRED`, `DUPLICATE_TEST_CASE_ID`, `MISSING_HALTED_NORMALLY`, `CRITERION_OUT_OF_BOUNDS` sowie alle Weltfehler je Testwelt (`target.kind = testCase`). Warnung: `CONFLICTING_CRITERIA` (z. B. zwei verschiedene `pandaAt` oder `pandaFacing` in derselben Testwelt).
 
 „Lösbarkeit nicht bestätigt“ ist **keine** Diagnose, sondern ein Levelstatus (PD-003).
 

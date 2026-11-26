@@ -1,6 +1,6 @@
 # Konzept: Akzeptoren, Wörter und Sprachen in Panda Garden
 
-**Status:** Konzept. Der Projektinhaber hat Konzept und Empfehlungen am 26.11.2026 grundsätzlich angenommen und ergänzt (Abschnitt 0). Es gibt noch keine PD und keine ADR, nichts ist umgesetzt.
+**Status:** Angenommen und umgesetzt am 26.11.2026 (PD-012, ADR-040). Abweichung bei der Umsetzung: Die neuen Felder sind optional in Schemaversion 1 statt Schemaversion 2 (Begründung in ADR-040).
 **Zielgruppe:** Projektinhaber (Entscheidung), künftige Entwickler und Coding-Agenten (Umsetzung).
 **Scope:** Erweiterung **über den v1-Scope hinaus**. ADR-003 lässt in v1 nur deterministische Mealy-Automaten zu. `docs/extension-points.md` verlangt für DEA-Ansichten einen eigenen Adapter. Vor jeder Umsetzung braucht es deshalb eine neue Produktentscheidung (PD) und eine ADR, die ADR-003 ergänzt (Abschnitt 8).
 

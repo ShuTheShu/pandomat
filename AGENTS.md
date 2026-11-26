@@ -17,6 +17,8 @@ Diese Datei gilt für alle Aufgaben im Repository. Die Sprache der Anwendung und
 - Die Welt ist toroidal; Bonsai schiebbar, Felsen starr; Blüten können unter Panda/Bonsai liegen.
 - Kein Inventar. `placeBlossom` verbraucht keine Ressourcen.
 - Sensoren werden **pro Zustand** ausgewählt, nicht global; bis zu fünf aktive Sensoren.
+- Akzeptoren (PD-012, ADR-040) sind eingeschränkte Automaten derselben Engine; Beete entstehen aus dem Wort. Die vier Hilfestufen sind nur in `acceptorRules(stage)` definiert – nirgends die Stufe direkt abfragen.
+- Schritt-für-Schritt-Anleitungen (PD-013, ADR-041) prüfen am Programm, ob ein Schritt erledigt ist; neue Bedienelemente, auf die eine Anleitung zeigt, brauchen ein `data-guide`.
 - Der Stop-Zustand und Fehler/Manuell-Stopp/Schrittlimit sind verschiedene Ergebnisse.
 - Der laufende Debugger verwendet immutable Snapshots, nicht editierbare Quelldaten.
 - Der gleiche Automat wird für alle verpflichtenden Testwelten eines Levels geprüft.

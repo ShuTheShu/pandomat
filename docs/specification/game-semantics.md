@@ -10,15 +10,18 @@
 
 ## 2. Weltzustand
 
-Jeder Weltzustand besitzt Panda-Position/-Richtung, Menge von Felsen, Menge von Bonsai-Koordinaten, Menge von Blüten-Koordinaten und dekorative Metadaten getrennt davon. Es gibt **genau einen Panda**, keine doppelten Felsen/Bonsais/Blüten pro Koordinate. Ein Felsen schließt Panda, Bonsai und Blüte auf demselben Feld aus. Panda und Bonsai dürfen nie dasselbe Feld belegen. Eine Blüte darf mit Panda **oder** Bonsai dasselbe Feld belegen (nicht mit Felsen). Dekorationen verändern niemals Kollisionslogik.
+Jeder Weltzustand besitzt Panda-Position/-Richtung, Menge von Felsen, Menge von Bonsai-Koordinaten, Menge von Blüten-Koordinaten (jede Blüte mit einer **Sorte**: `pink` = Standard-Kirschblüte, im Format weggelassen, oder `white`, PD-012) und dekorative Metadaten getrennt davon. Es gibt **genau einen Panda**, keine doppelten Felsen/Bonsais/Blüten pro Koordinate. Ein Felsen schließt Panda, Bonsai und Blüte auf demselben Feld aus. Panda und Bonsai dürfen nie dasselbe Feld belegen. Eine Blüte darf mit Panda **oder** Bonsai dasselbe Feld belegen (nicht mit Felsen). Dekorationen verändern niemals Kollisionslogik.
 
-## 3. Sensoren (alle boolesch)
+## 3. Sensoren
 
 - `rockFront`: Felsen auf dem unmittelbaren Nachbarfeld in Blickrichtung.
 - `rockLeft`: Felsen auf dem unmittelbaren Nachbarfeld links relativ zur Blickrichtung.
 - `rockRight`: Felsen auf dem unmittelbaren Nachbarfeld rechts relativ zur Blickrichtung.
 - `bonsaiFront`: Bonsai auf dem unmittelbaren Nachbarfeld in Blickrichtung.
-- `onBlossom`: eine Blüte unter dem Panda auf seiner aktuellen Koordinate.
+- `onBlossom`: eine Blüte (jeder Sorte) unter dem Panda auf seiner aktuellen Koordinate.
+- `blossomKind` („Blüte?“, PD-012): die Sorte der Blüte unter dem Panda: `none`, `pink` oder `white`. Er ist der einzige Sensor mit drei Antworten; Bedingungen sind ein Wert oder `any`, und Abdeckungen rechnen mit dem Produkt der Wertebereiche.
+
+Die fünf anderen Sensoren antworten mit ja/nein.
 
 Ein Bonsai gilt für `rockFront` **nicht** als Felsen. Die Belegung einer Blüte unter einem Bonsai wird nicht durch einen zusätzlichen Sensor erfassbar, bevor der Bonsai verschoben wurde. Alle Sensoren betrachten denselben Snapshot **vor** Aktionen. Kein Sensor liefert Zahlen oder Inventarinhalte.
 
@@ -35,7 +38,7 @@ Ein Bonsai gilt für `rockFront` **nicht** als Felsen. Die Belegung einer Blüte
 
 `pickBlossom`: Existiert Blüte auf Panda-Koordinate, entferne genau sie. Sonst Fehler `NO_BLOSSOM_HERE`. Kein Inventar wird angelegt oder erhöht.
 
-`placeBlossom`: Existiert noch keine Blüte auf Panda-Koordinate, lege genau eine Blüte ab. Sonst Fehler `BLOSSOM_ALREADY_PRESENT`. Die Aktion benötigt **keinen Vorrat**; beliebig viele verschiedene Felder können mit Blüten belegt werden.
+`placeBlossom`: Existiert noch keine Blüte auf Panda-Koordinate, lege genau eine Blüte der Standardsorte `pink` ab. `pickBlossom` hebt jede Sorte auf; es gibt kein Inventar, das sich eine Sorte merkt. Sonst Fehler `BLOSSOM_ALREADY_PRESENT`. Die Aktion benötigt **keinen Vorrat**; beliebig viele verschiedene Felder können mit Blüten belegt werden.
 
 **Besonderer Fall:** Eine Blüte darf unter Bonsai liegen; beim Bonsai-Schieben bleibt sie unverändert liegen. Der Panda kann sie nach Freilegen später aufsammeln. Das Item ist visuell immer in unveränderter Größe vorhanden.
 
@@ -48,6 +51,17 @@ Nicht ausgewählte Sensoren dürfen auf Transitionen nicht entscheidungswirksam 
 Überschneidungstest zweier Regeln desselben Zustands: Wenn für jeden aktivierten Sensor beide Werte gleich sind **oder** mindestens eine Regel `any` enthält, sind die Regeln überlappend. Dies ist ein **Fehler in der Programmdefinition**.
 
 Unerreichbare Zustände sind eine **Warnung**, keine automatische Umstrukturierung.
+
+### 5a. Akzeptoren (PD-012, ADR-040)
+
+Ein Akzeptor (`kind: "acceptor"`) ist ein eingeschränkter Automat derselben Engine: jeder normale Zustand wählt genau `blossomKind`, jede Transition hat genau die Aktion `move`, `STOP` ist kein Ziel. Zustände haben `accepting` (`true` = Ja-Zustand, `false`, oder fehlt = noch offen). Er läuft auf einem **Beet** `wordWorld(word)`: Wort in Zeile 1 ab `x = 0`, Panda bei `(0,1)` mit Blick nach Osten, Wortende-Feld bei `x = n`, Felsen bei `x = n + 1`, Breite `max(3, n + 2)`, Höhe 3; Beete sind erzeugt und nicht an die Weltgröße 20 gebunden (höchstens 40 Zeichen).
+
+Ablauf, abhängig von der Hilfestufe (`acceptorRules(stage)`):
+
+1. **Vor und nach jedem Schritt** (kein eigener Schritt): Steht der Panda vor dem Felsen (`rockFront`), ist das Wort zu Ende. `accepting: true` → `haltedNormally`, Urteil `accept`; `false` → Urteil `reject`; fehlt → in Hilfestufe 1–2 Laufzeitfehler `UNDECIDED_AT_END_OF_WORD`, ab Stufe 3 Urteil `reject`.
+2. Sonst ein gewöhnlicher atomarer Schritt nach §6. Passt keine Transition: in Hilfestufe 1–3 `NO_MATCHING_TRANSITION`, in Stufe 4 `haltedNormally` mit Urteil `reject` und Grund `noRule` (stilles Nein).
+
+Ein Wort der Länge `n` braucht höchstens `n` Schritte; jeder Lauf endet sicher.
 
 ## 6. Atomare Ausführung eines Übergangs
 

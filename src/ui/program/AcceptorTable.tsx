@@ -94,12 +94,12 @@ export function EndOfWordControl({ store, view, state }: ControlProps) {
         <input
           type="checkbox"
           checked={state.accepting === true}
+          aria-label={t('acceptor.table.acceptingFor', { state: state.name })}
           onChange={(e) => {
             store.getState().setAccepting(state.id, e.target.checked)
           }}
         />
-        <span>{t('acceptor.acceptingState')}</span>
-        <span className="visually-hidden">{state.name}</span>
+        <span aria-hidden="true">{t('acceptor.acceptingState')}</span>
       </label>
     )
   }

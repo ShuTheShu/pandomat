@@ -1,5 +1,19 @@
 # Versionshinweise
 
+## Nach 1.0.0-rc.1 – Akzeptoren und Anleitungen (26.11.2026)
+
+- **Akzeptoren, Wörter und Sprachen** (PD-012, ADR-040):
+  - Kapitel 8 „Wörter und Sprachen“ mit 9 Leveln, Kapitel 9 „Bunte Beete“ mit 5 Leveln
+  - Der Panda liest ein Beet und sagt am Ende Ja oder Nein.
+  - Vier Hilfestufen führen von „alles sichtbar“ bis zum klassischen DEA mit stillem Nein.
+  - Neu sind Beispielwörter, Wortleiste, „Eigenes Wort testen“, „Mehr Hilfe anzeigen“ und „Fangzustand ergänzen“.
+  - Leveleditor und Sandbox können Akzeptoren.
+- **Weiße Blüten und der Sensor „Blüte?“** mit den Antworten keine, rosa oder weiß.
+- **Anleitungen** (PD-013, ADR-041):
+  - drei Anleitungs-Level, die jeden Klick zeigen, jeweils gefolgt von einer ähnlichen Aufgabe
+  - „Was muss ich jetzt tun?“ in den ersten Programm-Leveln
+- Ältere Dateien bleiben gültig; neue Felder sind optional (Schemaversion 1).
+
 ## Nach 1.0.0-rc.1 – Rückmeldungen des Projektinhabers (26.11.2026)
 
 - **Eine Aktion pro Regel** (PD-011, ADR-037): Mehrere Aktionen nacheinander werden mit mehreren Zuständen gebaut. Ältere Programme mit mehreren Aktionen lassen sich weiter öffnen; „In Einzelschritte aufteilen“ wandelt sie mit einem Klick um.

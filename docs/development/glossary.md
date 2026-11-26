@@ -13,7 +13,7 @@ Verbindliche Zuordnung von deutschen Begriffen (UI, Dokumentation) zu englischen
 | Feld, Zelle | `cell` | Koordinate `{x, y}`, 0-basiert, (0,0) oben links |
 | Blickrichtung (Nord/Ost/Süd/West) | `direction` (`north`/`east`/`south`/`west`) | |
 | Torus, Randübergang | `topology: 'torus'`, `wrap` | |
-| Sensor | `sensor` | `rockFront`, `rockLeft`, `rockRight`, `bonsaiFront`, `onBlossom` |
+| Sensor | `sensor` | `rockFront`, `rockLeft`, `rockRight`, `bonsaiFront`, `onBlossom`, `blossomKind` („Blüte?“, PD-012) |
 | Felsen vorne / links / rechts | `rockFront` / `rockLeft` / `rockRight` | |
 | Bonsai vorne | `bonsaiFront` | |
 | Auf Blüte | `onBlossom` | |
@@ -62,3 +62,17 @@ Verbindliche Zuordnung von deutschen Begriffen (UI, Dokumentation) zu englischen
 | Lernfortschritt | `progress` | `notStarted` / `inProgress` / `completed` |
 | Lernen / Sandbox / Level erstellen / Projekte / Einstellungen | `learn` / `sandbox` / `create` / `projects` / `settings` | Navigationsbereiche (ADR-024) |
 | Panda direkt steuern | `directControl` | PD-009 |
+| Blütensorte | `BlossomKind` | `pink` (Standard, im Format weggelassen) / `white` (PD-012) |
+| Akzeptor | `kind: 'acceptor'` | DEA, ADR-040 |
+| Wort / Zeichen / Alphabet | `word` / `WordSymbol` / `alphabet` | Zeichen `none` / `pink` / `white` |
+| Beet | `wordWorld(word)` | erzeugte Welt eines Worts, nie gespeichert |
+| Beispielwort, Hauptwort | `acceptor.words[]`, erstes Wort | statt Testwelten |
+| Ja-Zustand (akzeptierender Zustand) | `accepting: true` | fehlt = noch offen (Hilfestufe 1–2) |
+| Wortende-Regel | Darstellung von `accepting` in Hilfestufe 1–2 | kein eigenes Feld |
+| Urteil | `verdict` | `accept` / `reject` |
+| Wortende / stilles Nein | `haltReason: 'endOfWord'` / `'noRule'` | |
+| Hilfestufe | `acceptor.stage`, `acceptorRules(stage)` | `explicit`, `readsForward`, `acceptingStates`, `classic` |
+| Fangzustand | `addTrapState` | nur Befehl, kein Feld |
+| Mehr Hilfe anzeigen | `acceptorHelp.moreHelp` | Geräteeinstellung, nur Darstellung |
+| Anleitung / Was muss ich jetzt tun? | `guide.mode: 'tutorial'` / `'onRequest'` | PD-013, ADR-041 |
+| Anleitungsschritt | `GuideStep` (`text`, `target`, `done`) | erledigt, sobald das Programm ihn zeigt |

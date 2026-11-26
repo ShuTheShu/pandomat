@@ -134,8 +134,9 @@
   animation: none;
 }
 
-/* The current step stays in sight while the page or the program column scrolls to the element to
-   use; scroll padding keeps that element below the card (WCAG 2.4.11). */
+/* Wide screens: the current step stays in sight while the program column scrolls to the element to
+   use; scroll padding keeps that element below the card (WCAG 2.4.11). Phones show the step in the
+   bubble next to the element instead, so no sticky card covers the page. */
 .sandbox-program .guide-panel {
   position: sticky;
   top: 0;
@@ -146,14 +147,17 @@
   scroll-padding-top: 13rem;
 }
 
-.sandbox-narrow .guide-panel {
-  position: sticky;
-  top: 3.6rem;
-  z-index: 4;
-  max-height: 45vh;
-  overflow-y: auto;
+.guide-pointer.is-text {
+  right: 8px;
+  align-items: flex-start;
+  max-width: calc(100vw - 16px);
+  padding: var(--space-2) var(--space-3);
+  border-radius: 12px;
+  white-space: normal;
+  line-height: 1.35;
+  transform: translateY(-100%);
 }
 
-html:has(.sandbox-narrow .guide-panel) {
-  scroll-padding-top: 16rem;
+.guide-pointer.is-text.is-below {
+  transform: none;
 }
