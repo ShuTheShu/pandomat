@@ -51,3 +51,5 @@ Alle ADRs sind **Accepted** als geplante Produkt-/Architekturentscheidungen. Sie
 | 045 | Rückmeldungen eines Testers: Sensoren nach und nach, Vorführung, schlankere Tabelle, Abschluss-Dialog, Touch |
 | 046 | Einführungsseiten vor Leveln mit neuen Begriffen und Bedienelementen |
 | 047 | Eine Hilfe im Level und drei Wege aus der Einführung |
+| 048 | Einführungen auf der Pfadkarte, Lernbuch, Programmhilfe als Frage, „Nochmal allein versuchen“ |
+| 049 | Ausführliche Einführungen mit Bildern und Mini-Welten, Aktionen nach und nach |

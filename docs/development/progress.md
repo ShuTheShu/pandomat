@@ -23,9 +23,75 @@ Meilensteine gemäß [`roadmap.md`](roadmap.md) (M0–M7). Der Coding-Agent aktu
 | Rückmeldungen aus dem Kindertest | Fertig (26.11.2026) für die Web-Version | Protokoll „Rückmeldungen aus dem Test mit einem Kind“; Branch `feat/tester-feedback`; PD-015, ADR-045 |
 | Einführungsseiten vor Leveln | Fertig (26.11.2026) für die Web-Version | Protokoll „Einführungsseiten vor neuen Funktionen“; Branch `feat/lessons`; PD-016, ADR-046 |
 | Eine Hilfe im Level | Fertig (26.11.2026) für die Web-Version | Protokoll „Eine Hilfe statt zwei Tipp-Systemen“; Branch `feat/lessons`; PD-017, ADR-047 |
+| Einführungen auf der Karte, Lernbuch | Fertig (26.11.2026) für die Web-Version | Protokoll „Einführungen auf der Pfadkarte, Lernbuch“; Branch `feat/lessons`; PD-018, ADR-048 |
+| Ausführliche Einführungen, Aktionen nach und nach | Fertig (26.11.2026) für die Web-Version | Protokoll „Ausführliche Einführungen“; Branch `feat/lessons`; PD-019, ADR-049 |
 | M8 Android | Verschoben (Entscheidung des Projektinhabers, 25.11.2026) | – |
 
 ## Protokoll
+
+### 26.11.2026 – Ausführliche Einführungen, Aktionen nach und nach (PD-019, ADR-049)
+
+**Anlass:** Der Projektinhaber fand die erste Einführung zu knapp.
+
+- Die Aktionen und die Welt (Panda, Garten, Blüten) sollen erklärt werden.
+- Die Einführungen sollen nicht zu viel voraussetzen.
+- Schon die ersten Einführungen sollen Beispiele haben.
+- In der ersten Mission soll es noch kein Drehen geben.
+- Jede Einführung soll motivieren, nicht nur Begriffe erklären.
+
+**Umgesetzt:**
+
+1. **Aktionen nach und nach:** L10 bietet „Vorwärts“ und „Blüte aufheben“, L11 dazu „Blüte ablegen“, ab L12 alle (`actionsAvailableAt`).
+2. **Eigene Texte für alle 29 Einführungen,** jede mit motivierender Einleitung. Neu ist die Einführung zu L11. Die Titel unterscheiden sich von den Level-Titeln.
+3. **Bilder:** die Dinge des Gartens mit den echten Grafiken, die Knöpfe, wie sie unter der Welt aussehen, die vier Blickrichtungen.
+4. **Mini-Welten** in L10–L14: Den Panda mit den Knöpfen des Levels steuern, mit einer Aufgabe „Probier es aus“.
+5. **Lexikon:** „Anleitung“ verweist auf „Hilfe“.
+
+**Unterwegs gefunden:**
+
+- Die Mini-Welt war zuerst winzig, weil der Einführungsseite die Styles der Weltansicht fehlten.
+- Auf Telefonen brachen die Blickrichtungen unschön um; sie stehen jetzt zu zweit.
+
+### 26.11.2026 – Einführungen auf der Pfadkarte, Lernbuch (PD-018, ADR-048)
+
+**Anlass:** Wünsche des Projektinhabers:
+
+1. Ermunterung, es nach viel Hilfe allein zu versuchen.
+2. Programmhilfe als Frage in „Hilfe“.
+3. „Einführung starten“ umbenennen.
+4. Einführungen als eigene Stationen auf der Karte.
+5. Ein Lernbuch als eigener Menüpunkt.
+6. Aufgaben einer Einführung mit Status.
+7. Golden, wenn alle Pflicht-Aufgaben geschafft sind.
+
+**Umgesetzt:**
+
+- **„Nochmal allein versuchen“:** Bei zweimal starker Hilfe (Vorführung, „Ich komme gar nicht weiter“; alle Tipps zählen einmal) kommt nach dem Lösen das Angebot. Es leert das Programm, das Level bleibt geschafft.
+- **Programmhilfe:** „Wie baue ich ein Programm?“ bzw. „… einen Akzeptor?“ ist eine Frage in „Hilfe“. Unter dem Programm steht die Hilfe nur noch in der Sandbox.
+- **Rundgang:** „Einführung starten“ heißt jetzt „Rundgang: So funktioniert die Hilfe“.
+- **Pfadkarte:**
+  - Buch-Stationen vor ihren Leveln; ungelesen hell, gelesen blau, golden, wenn geschafft.
+  - Die Level-Station führt direkt ins Level und überspringt so die Einführung.
+  - Vorgeschlagen wird die ungelesene Einführung.
+- **Lernbuch** (`#/book`): alle Einführungen nach Kapiteln, mit Fortschritt und golden. Die Kapitel-Überschrift sagt „Alles geschafft!“.
+- **Einführungsseite:** unten die Aufgaben mit Status; Knobel-Level sind markiert und zählen nicht.
+
+**Unterwegs gefunden:** Die Hilfe über dem Programm war „sticky“. Mit Fragen und Antworten verdeckte sie auf Tablets im Querformat die Tabelle dauerhaft; die E2E-Suite hat das in zehn Tests gezeigt. Jetzt scrollt sie mit.
+
+**Tatsächlich ausgeführte Prüfungen (beide Einträge):**
+
+| Befehl | Ergebnis |
+|---|---|
+| `pnpm check` | OK – 659 Tests, 49 ADRs, Lizenzen OK |
+| `pnpm build` + E2E (alle sechs Projekte, ohne Wiederholungen) | 473 bestanden, 120 übersprungen, 1 fehlgeschlagen: Pixel-Referenz der Pfadkarte (neue Buch-Stationen und Titel), nach Sichtprüfung erneuert |
+| E2E nach dem Umbenennen der Einführungen (`levels`, `lessons`, `acceptors`, `keyboard-only`, alle sechs Projekte) | 190 bestanden, 2 übersprungen, 0 fehlgeschlagen |
+| Sichtprüfung (Desktop 1366 px, Pixel 7) | Pfadkarte mit Buch-Stationen, Lernbuch, Aufgaben unter der Einführung, L10 mit Bildern und Mini-Welt, Blickrichtungen, Mini-Welt auf dem Telefon |
+
+**Offen:**
+
+- Mehrstufige Aufgaben.
+- Test auf echten Touch-Geräten.
+- Programmbeispiele in Akzeptor-Einführungen; die Beispiel-Editoren können noch keine Akzeptoren.
 
 ### 26.11.2026 – Eine Hilfe statt zwei Tipp-Systemen (PD-017, ADR-047)
 

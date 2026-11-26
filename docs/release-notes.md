@@ -1,5 +1,20 @@
 # Versionshinweise
 
+## Nach 1.0.0-rc.1 – Ausführliche Einführungen (26.11.2026)
+
+- **Willkommen im Garten** (PD-019, ADR-049): Die erste Einführung stellt den Panda, den Garten, Blüten, Felsen und Bonsais vor und erklärt jeden Knopf.
+- **Mini-Welten:** In den ersten Einführungen steuerst du den Panda in einem kleinen Garten selbst.
+- **Aktionen nach und nach:** Im ersten Level gibt es nur „Vorwärts“ und „Blüte aufheben“. Ablegen und Drehen kommen später dazu.
+- **Jede Einführung motiviert:** Alle Einführungen haben jetzt eigene Texte, nicht nur Begriffe.
+
+## Nach 1.0.0-rc.1 – Lernbuch (26.11.2026)
+
+- **Einführungen auf der Pfadkarte** (PD-018, ADR-048): Vor jedem Level mit Neuem liegt eine Buch-Station. Sie wird blau, wenn du sie gelesen hast, und golden, wenn alle Aufgaben dazu geschafft sind. Die Level-Station führt direkt ins Level.
+- **Lernbuch:** Ein neuer Menüpunkt zeigt alle Einführungen zum Nachlesen. Unter jeder Einführung stehen ihre Aufgaben mit Stand.
+- **„Wie baue ich ein Programm?“** ist jetzt eine Frage in „Hilfe“.
+- **Nochmal allein versuchen:** Hattest du viel Hilfe, schlägt die App nach dem Lösen vor, das Level noch einmal allein zu probieren. Das Level bleibt geschafft.
+- „Einführung starten“ heißt jetzt „Rundgang: So funktioniert die Hilfe“.
+
 ## Nach 1.0.0-rc.1 – Eine Hilfe (26.11.2026)
 
 - **Ein Knopf „Hilfe“** (PD-017, ADR-047) statt „Tipp anzeigen“ und „Was muss ich jetzt tun?“. Er fragt, wobei du Hilfe brauchst:

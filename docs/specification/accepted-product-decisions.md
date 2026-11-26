@@ -205,6 +205,26 @@ Die Dateigröße wird **vor** `JSON.parse` geprüft, Tiefe und Anzahlen vor jede
   - bei einem Fehler „Erkläre den Fehler“
 - **Einführung:** Sie endet mit drei Wegen: Vorführung, Schritt für Schritt mit Anleitung, gleich selbst probieren, soweit das Level eine Anleitung hat. Dazu der Hinweis, dass im Level jederzeit die Hilfe bereitsteht. Text ohne Nutzen für Lernende, etwa „Danach kommt das Level …“, entfällt.
 
+## PD-018 – Einführungen auf der Karte, Lernbuch, allein versuchen
+
+*Entschieden am 26.11.2026 vom Projektinhaber; Umsetzung in ADR-048.*
+
+- **Allein versuchen:** Wer ein Level mit viel Hilfe geschafft hat, wird ermuntert, es noch einmal allein zu versuchen. Viel Hilfe heißt: Vorführung, „Schritt für Schritt“ oder „Ich komme gar nicht weiter“ mehr als einmal; alle Tipps zählen wie einmal. Das Level bleibt dabei geschafft.
+- **„Wie baue ich ein Programm?“:** Die Hilfe zum Bauen eines Programms ist in Leveln eine Frage in „Hilfe“.
+- **Rundgang:** „Einführung starten“ heißt „Rundgang: So funktioniert die Hilfe“.
+- **Pfadkarte:** Einführungen sind eigene Stationen mit Buch-Symbol vor ihrem Level. Man kann sie direkt anspringen oder über die Level-Station überspringen.
+- **Lernbuch:** Ein eigener Menüpunkt zeigt alle Einführungen wie ein Buch. Jede Einführung zeigt unten ihre Aufgaben mit Status.
+- **Golden:** Sind alle Pflicht-Aufgaben einer Einführung geschafft, wird sie golden. Knobel-Aufgaben erscheinen, zählen aber nicht.
+
+## PD-019 – Ausführliche Einführungen, Aktionen nach und nach
+
+*Entschieden am 26.11.2026 vom Projektinhaber; Umsetzung in ADR-049.*
+
+- **Nicht zu viel voraussetzen:** Die erste Einführung erklärt den Panda, den Garten und seine Dinge sowie die Knöpfe, die man am Anfang braucht. Jede weitere Aktion wird erklärt, wenn sie dazukommt.
+- **Motivieren:** Jede Einführung hat eine motivierende Einleitung und erklärt mehr als Begriffe.
+- **Beispiele von Anfang an:** Schon die ersten Einführungen haben kleine Beispiele. In Mini-Welten steuert man den Panda selbst.
+- **Nur, was schon da ist:** Wie die Sensoren kommen auch die Aktionen nach und nach. In der ersten Mission gibt es nur „Vorwärts“ und „Blüte aufheben“.
+
 ## Nicht-Ziele für Version 1
 
 Keine Cloud-Synchronisierung, kein Mehrbenutzerkonto (lokale Profile ohne Anmeldung nach PD-014 sind keine Konten), keine Rollenverwaltung, keine versteckten Prüfungstests, keine automatische Lösbarkeitssuche für eigene Level, keine begrenzten Spielfeldränder.
