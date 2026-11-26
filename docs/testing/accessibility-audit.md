@@ -8,24 +8,24 @@ Regelsätze `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa`; Abbruch bei 
 
 | Ansicht | Test | Chromium (4 Viewports) | WebKit | Firefox |
 |---|---|---|---|---|
-| Startseite | `app-shell.spec.ts` | ✓ | ✓ | ✓ (gelegentlich Wiederholung, siehe unten) |
-| Sandbox: Tabelle, Graph, Debugger | `program.spec.ts` | ✓ | ✓ | ✓ |
-| Welteditor | `world-editor.spec.ts` | ✓ | ✓ | ✓ |
-| Lernpfad | `levels.spec.ts` | ✓ | ✓ | ✓ (gelegentlich Wiederholung) |
-| Levelseite (Ausgangszustand) | `levels.spec.ts` | ✓ | ✓ | ✓ |
-| Levelseite mit Ergebnis | `levels.spec.ts` | ✓ | ✓ | – ausgelassen (Werkzeugabsturz, Entscheidung des Projektinhabers, siehe unten) |
-| Leveleditor | `levels.spec.ts` | ✓ | ✓ | ✓ |
-| Projekte | `persistence.spec.ts` | ✓ | ✓ | ✓ |
-| Einstellungen und Hilfe | `persistence.spec.ts` | ✓ | ✓ | ✓ |
+| Startseite | `app-shell.spec.ts` | ✓ | ✓ | – (nur Funktion, siehe unten) |
+| Sandbox: Tabelle, Graph, Debugger | `program.spec.ts` | ✓ | ✓ | – (nur Funktion, siehe unten) |
+| Welteditor | `world-editor.spec.ts` | ✓ | ✓ | – (nur Funktion, siehe unten) |
+| Lernpfad | `levels.spec.ts` | ✓ | ✓ | – (nur Funktion, siehe unten) |
+| Levelseite (Ausgangszustand) | `levels.spec.ts` | ✓ | ✓ | – (nur Funktion, siehe unten) |
+| Levelseite mit Ergebnis | `levels.spec.ts` | ✓ | ✓ | – (nur Funktion, siehe unten) |
+| Leveleditor | `levels.spec.ts` | ✓ | ✓ | – (nur Funktion, siehe unten) |
+| Projekte | `persistence.spec.ts` | ✓ | ✓ | – (nur Funktion, siehe unten) |
+| Einstellungen und Hilfe | `persistence.spec.ts` | ✓ | ✓ | – (nur Funktion, siehe unten) |
+| Einführungen vor Leveln (ADR-046) | `lessons.spec.ts` | ✓ | ✓ | – (nur Funktion, siehe unten) |
 
 Viewports nach PD-010: 1440 × 900, 1024 × 768, 768 × 1024, 360 × 800.
 
-**Bekannte Werkzeuggrenze (Firefox):**
-- In Playwrights Firefox-Build stürzt der Inhaltsprozess bei `axe.run` reproduzierbar ab, sobald in der App ein `<select>` fokussiert oder geändert wurde.
-- Nachgewiesen: Der Absturz tritt auch ohne PixiJS und ohne Stylesheets auf, ebenso bei direktem `axe.run` statt AxeBuilder. Er tritt nicht auf bei einer statischen Kopie desselben DOM und nicht auf einer Minimalseite mit `<select>`.
-- Der funktionale Ablauf derselben Seite besteht in Firefox; dieselbe axe-Prüfung besteht in Chromium und WebKit.
-- **Entscheidung des Projektinhabers (26.11.2026):** Der Test „Levelseite mit Ergebnis“ wird in Firefox mit Begründung ausgelassen (`test.skip` mit Verweis hierher). Für die übrigen Firefox-Läufe bleiben die Regeln `nested-interactive` und `aria-allowed-attr` abgeschaltet, deren Absturz einzeln nachgewiesen ist; beide prüfen Chromium und WebKit weiter.
-- Unter Last kommen seltene Abstürze bei anderen axe-Läufen hinzu. Dagegen helfen ein Firefox-Worker und eine Wiederholung; wiederholte Tests erscheinen im Bericht als „flaky“.
+**Firefox: axe abgeschaltet (Entscheidung des Projektinhabers, 26.11.2026):**
+- In Playwrights Firefox-Build stürzte der Inhaltsprozess bei `axe.run` reproduzierbar ab, sobald in der App ein `<select>` fokussiert oder geändert wurde. Das zeigte sich auf immer mehr Seiten (Levelseite mit Ergebnis, Akzeptoren, zuletzt die Einführungen), unter Last auch auf Seiten ohne Auswahlfelder.
+- Nachgewiesen: Der Absturz tritt auch ohne PixiJS und ohne Stylesheets auf, ebenso bei direktem `axe.run` statt AxeBuilder. Er tritt nicht auf bei einer statischen Kopie desselben DOM und nicht auf einer Minimalseite mit `<select>`. Ohne axe bestehen dieselben Abläufe in Firefox.
+- Darum läuft axe in Firefox gar nicht mehr: Der gemeinsame Helfer `axeViolations` in `e2e/support.ts` meldet dort keine Verstöße. Alle Funktions- und Überlaufprüfungen laufen in Firefox weiter; axe prüft dieselben Seiten in Chromium (vier Viewports) und WebKit.
+- Erneut prüfen, sobald Playwright oder axe-core aktualisiert wird.
 
 ## Tastatur und Fokus (automatisiert)
 - **Gate 5 nur mit Tastatur** (`e2e/keyboard-only.spec.ts`, M7): Level im Lernpfad laden, Programm in der Tabelle schreiben, Welt testen, im Debugger Einzelschritt vor und zurück, alle Welten testen. Der Fokus wandert dabei nur mit Tab, ausgelöst wird mit Enter/Leertaste, Auswahlfelder per Buchstabe. Das läuft in den vier Chromium-Projekten (Desktop, Tablet quer und hoch, Telefon). Firefox und WebKit sind ausgenommen, weil geschlossene Auswahlfelder dort in den Playwright-Builds anders auf Buchstaben reagieren.
@@ -48,4 +48,4 @@ Viewports nach PD-010: 1440 × 900, 1024 × 768, 768 × 1024, 360 × 800.
 - **Manuelle Prüfung mit Screenreader** (NVDA oder vergleichbar): nicht durchgeführt. In dieser Umgebung steht kein Screenreader zur Verfügung.
 - **TalkBack-Smoke im Android-Emulator:** entfällt bis M8 (Android vom Projektinhaber verschoben).
 - **Manueller Durchgang nur mit Tastatur** über alle Seiten durch einen Menschen: nicht durchgeführt; abgedeckt sind nur die automatisierten Tastaturabläufe oben.
-- **Firefox:** axe auf der Levelseite nach Bedienung von Auswahlfeldern (Werkzeuggrenze oben, bewusst ausgelassen). Erneut prüfen, sobald Playwright oder axe-core aktualisiert wird.
+- **Firefox:** axe läuft dort nicht (Werkzeuggrenze oben, Entscheidung des Projektinhabers). Erneut prüfen, sobald Playwright oder axe-core aktualisiert wird.

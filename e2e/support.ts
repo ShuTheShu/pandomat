@@ -1,4 +1,25 @@
+import AxeBuilder from '@axe-core/playwright'
 import { expect, type Locator, type Page } from '@playwright/test'
+
+/**
+ * PD-010: serious and critical WCAG 2.2 AA violations found by axe, as readable lines.
+ *
+ * Not in Firefox (owner decision 26.11.2026): axe crashed the content process of Playwright's
+ * Firefox build again and again, on more and more pages. The same pages are checked by axe in
+ * Chromium (four viewports) and WebKit; Firefox still runs every functional check.
+ */
+export async function axeViolations(page: Page, label = ''): Promise<string[]> {
+  if (page.context().browser()?.browserType().name() === 'firefox') return []
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+    .analyze()
+  return results.violations
+    .filter((v) => v.impact === 'serious' || v.impact === 'critical')
+    .map(
+      (v) =>
+        `${label}${label === '' ? '' : ': '}${v.id}: ${v.help} (${v.nodes.map((n) => n.target.join(' ')).join(', ')})`,
+    )
+}
 
 /** Opens the sandbox world editor and waits until the PixiJS scene is ready. */
 export async function openWorldEditor(page: Page, navigate = true): Promise<Locator> {

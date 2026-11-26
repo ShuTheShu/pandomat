@@ -1,8 +1,7 @@
 // Program editing (table + graph on one model, ADR-009/010) and the debugger (requirements §E/§F,
 // PD-005, PD-006) in every browser/viewport project.
-import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { openWorldEditor } from './support'
+import { axeViolations, openWorldEditor } from './support'
 
 const narrow = (page: Page) => (page.viewportSize()?.width ?? 0) < 1024
 
@@ -158,13 +157,7 @@ test('phones open the table first and every view passes axe (PD-010)', async ({ 
   for (const view of ['table', 'graph', 'debugger'] as const) {
     await openView(page, view)
     await page.waitForLoadState('networkidle')
-    const results = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-      .analyze()
-    const blocking = results.violations
-      .filter((v) => v.impact === 'serious' || v.impact === 'critical')
-      .map((v) => `${view}: ${v.id}: ${v.help} (${v.nodes.map((n) => n.target.join(' ')).join(', ')})`)
-    expect(blocking).toEqual([])
+    expect(await axeViolations(page, view)).toEqual([])
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
     expect(overflow, view).toBeLessThanOrEqual(0)
   }

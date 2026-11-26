@@ -1,7 +1,7 @@
 // Local storage, projects, backup and file exchange (M6: ADR-018, ADR-025, ADR-032; acceptance
 // PROG-05, PROG-06, EDIT-05, criterion 8) in every browser/viewport project.
-import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
+import { axeViolations } from './support'
 
 const narrow = (page: Page) => (page.viewportSize()?.width ?? 0) < 1024
 
@@ -162,13 +162,7 @@ test('broken and foreign files are rejected with a clear message', async ({ page
 async function expectAccessible(page: Page, label: string): Promise<void> {
   await page.waitForLoadState('networkidle')
   await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running'))
-  const results = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-    .analyze()
-  const blocking = results.violations
-    .filter((v) => v.impact === 'serious' || v.impact === 'critical')
-    .map((v) => `${label}: ${v.id}: ${v.help} (${v.nodes.map((n) => n.target.join(' ')).join(', ')})`)
-  expect(blocking).toEqual([])
+  expect(await axeViolations(page, label)).toEqual([])
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
   expect(overflow, label).toBeLessThanOrEqual(0)
 }

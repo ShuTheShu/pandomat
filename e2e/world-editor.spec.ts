@@ -1,7 +1,6 @@
 // World editor (requirements §C, PD-001, PD-010) in every browser/viewport project.
-import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
-import { cellCenter, clickCell, objectList, openWorldEditor, worldSection } from './support'
+import { axeViolations, cellCenter, clickCell, objectList, openWorldEditor, worldSection } from './support'
 
 test('opens the sandbox from the start page; the world view explains the torus', async ({ page }) => {
   await page.goto('/')
@@ -102,13 +101,7 @@ test('PD-010 editor has no serious or critical axe violations and no horizontal 
   page,
 }) => {
   await openWorldEditor(page)
-  const results = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-    .analyze()
-  const blocking = results.violations
-    .filter((v) => v.impact === 'serious' || v.impact === 'critical')
-    .map((v) => `${v.id}: ${v.help}`)
-  expect(blocking).toEqual([])
+  expect(await axeViolations(page)).toEqual([])
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
   expect(overflow).toBeLessThanOrEqual(0)
 })
