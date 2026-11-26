@@ -30,6 +30,7 @@ export function LevelCompleteDialog({
 }) {
   const id = useId()
   const ref = useRef<HTMLDialogElement>(null)
+  const nextRef = useRef<HTMLAnchorElement>(null)
   const completed = useProgress((s) => statusOf(s, level.id, level.revision) === 'completed')
   const [completedAtStart] = useState(completed)
   const [open, setOpen] = useState(false)
@@ -51,7 +52,12 @@ export function LevelCompleteDialog({
   useEffect(() => {
     const dialog = ref.current
     if (dialog === null || typeof dialog.showModal !== 'function') return
-    if (open && !dialog.open) dialog.showModal()
+    if (open && !dialog.open) {
+      dialog.showModal()
+      // React ignores autoFocus on links, and showModal() would focus the first control, which can
+      // be "Nochmal allein versuchen": Enter would empty the solved program. Focus the way on.
+      nextRef.current?.focus()
+    }
     if (!open && dialog.open) dialog.close()
   }, [open])
 
@@ -74,12 +80,12 @@ export function LevelCompleteDialog({
           <TryAlone level={level} session={session} onRetry={onRetry} />
           <div className="complete-dialog-actions">
             {next !== undefined ? (
-              <a className="button primary big-button" href={entryHref(next)} autoFocus>
+              <a ref={nextRef} className="button primary big-button" href={entryHref(next)}>
                 <Icon name="arrowRight" />
                 <span>{t('learn.nextLevel', { title: next.metadata.title })}</span>
               </a>
             ) : (
-              <a className="button primary big-button" href={formatRoute({ area: 'learn' })} autoFocus>
+              <a ref={nextRef} className="button primary big-button" href={formatRoute({ area: 'learn' })}>
                 {t('learn.backToList')}
               </a>
             )}
