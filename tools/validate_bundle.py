@@ -408,6 +408,43 @@ def check_schemas():
     return store, validate
 
 
+# ---------------------------------------------------------------------- documentation
+
+SKIP_PARTS = {'node_modules', '.git', 'dist', 'coverage', 'test-results', 'playwright-report', '.venv', '.vite'}
+
+
+def check_diagnostic_catalog():
+    """Every diagnostic code of the engine is described in the catalog (docs/development/documentation.md)."""
+    source = (ROOT / 'src/core/diagnostics.ts').read_text(encoding='utf-8')
+    codes = set(re.findall(r"^\s+'([A-Z][A-Z_]+)',?$", source, re.M))
+    catalog = (ROOT / 'docs/specification/diagnostics-and-run-status.md').read_text(encoding='utf-8')
+    missing = sorted(c for c in codes if f'`{c}`' not in catalog)
+    assert_true(codes, 'no diagnostic codes found in src/core/diagnostics.ts')
+    assert_true(not missing, f'diagnostic codes missing in diagnostics-and-run-status.md: {missing}')
+    return len(codes)
+
+
+def check_markdown_links():
+    """Relative links in Markdown files point to existing files (renames must fix their links)."""
+    link = re.compile(r'\]\(<?([^)\s>]+)>?(?:\s+"[^"]*")?\)')
+    broken, count = [], 0
+    for md in sorted(ROOT.rglob('*.md')):
+        if SKIP_PARTS & set(md.relative_to(ROOT).parts):
+            continue
+        text = re.sub(r'```.*?```', '', md.read_text(encoding='utf-8'), flags=re.S)
+        text = re.sub(r'`[^`\n]*`', '', text)
+        for m in link.finditer(text):
+            target = m.group(1)
+            if re.match(r'^[a-zA-Z][a-zA-Z+.-]*:', target) or target.startswith('#'):
+                continue
+            path = target.split('#')[0].split('?')[0].replace('%20', ' ')
+            count += 1
+            if path and not (md.parent / path).exists():
+                broken.append(f'{md.relative_to(ROOT).as_posix()} -> {target}')
+    assert_true(not broken, 'broken relative links:\n  ' + '\n  '.join(broken))
+    return count
+
+
 # ---------------------------------------------------------------------------- main
 
 def main():
@@ -425,6 +462,8 @@ def main():
                     f'ADR numbering must be contiguous: missing ADR {i:03d}')
         assert_true(f'| {i:03d} |' in adr_index, f'ADR {i:03d} missing in docs/decisions/README.md')
     assert_true(not (ROOT / 'LICENSE').exists(), 'project license must remain undecided')
+    n_codes = check_diagnostic_catalog()
+    n_links = check_markdown_links()
 
     images = read('assets-manifest.json')['assets']
     for a in images:
@@ -540,7 +579,8 @@ def main():
     assert_true(used_actions == set(ACTIONS), f'PD-008: actions unused {set(ACTIONS) - used_actions}')
     assert_true(wraps, 'PD-008: at least one reference run must cross a torus edge')
 
-    print(f'OK: {len(adr)} ADRs, {len(images)} referenced graphics, {len(store)} schemas, '
+    print(f'OK: {len(adr)} ADRs, {n_codes} diagnostic codes in the catalog, {n_links} relative links, '
+          f'{len(images)} referenced graphics, {len(store)} schemas, '
           f'{len(g["cases"])} engine golden cases, {n_validation} automaton validation cases, '
           f'{n_runs} automaton run cases, {len(acc["cases"])} acceptor cases, '
           f'{len(seed)} seed levels ({n_acceptor} acceptor levels), '
