@@ -102,7 +102,7 @@ The limits apply equally to the editor, import and the engine API; exceeding the
 | Actions per transition | 0–20, run as one step; a program level may allow fewer (`maxActionsPerRule`, PD-011) |
 | State name | 1–40 characters; duplicate names are a warning |
 | Test worlds per level | 1–10 (acceptor levels: none) |
-| Example words per acceptor level | 1–63, each word 0–40 characters (PD-012) |
+| Example words per acceptor level | 1–63, each word 0–40 characters (PD-012); none in a distinguish level (PD-034) |
 | Levels per pack | 1–100 |
 | Hints per level | 0–10, each ≤ 500 characters |
 | Level title / description | 1–80 / ≤ 2000 characters; tags ≤ 10 of ≤ 30 characters each |

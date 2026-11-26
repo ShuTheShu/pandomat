@@ -451,8 +451,8 @@
           "$ref": "common-v1.schema.json#/$defs/acceptorStage"
         },
         "words": {
+          "description": "Empty only in a distinguish level (ADR-099); validateLevel reports NO_MAIN_TEST_CASE otherwise.",
           "type": "array",
-          "minItems": 1,
           "maxItems": 63,
           "items": {
             "type": "object",
