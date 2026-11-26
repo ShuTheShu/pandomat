@@ -87,8 +87,9 @@ test('help stage 1: an open end of word stops the run, the debugger states the v
   await table(page, id)
   await page.getByLabel('Am Wortende in „Zustand 1“').selectOption('no')
   if (narrow(page)) await openLevel(page, id, 'debugger')
-  // The program changed after the run ended: start again from the beginning (PD-006).
-  await page.getByRole('button', { name: 'Zurücksetzen' }).first().click()
+  // The program changed after the run ended: the debugger starts over by itself (#17, ADR-103).
+  await expect(page.getByText('Programm oder Garten geändert').first()).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Zurücksetzen' }).first()).toBeDisabled()
   await page.getByRole('button', { name: 'Einzelschritt' }).first().click()
   await expect(page.getByText('Wort zu Ende. In „Zustand 1“ gilt: Nein.')).toBeVisible()
 })
