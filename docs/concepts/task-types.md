@@ -407,7 +407,7 @@ Cross-cutting: `constraints` (`actionsPerRule`, `maxStates`) as level options (2
 
 ### 4.2 Placement in the learning path
 
-The level ids are proposals (next free numbers after L49). "Main" levels are on the main path; Knobel levels branch off (ADR-035). Existing worlds are reused wherever possible. Every proposal must pass the content tests of section 5.7 before it is built; the bug ideas below are to be verified then.
+The level ids are proposals (next free numbers after L49). **Note (2026-11-26):** since this concept was written, L50–L53 are taken by the chapter „Eine Aktion pro Regel“ (PD-032) and the level option is called `maxActionsPerRule` (ADR-091); the proposed levels get the next free numbers (from L54) when they are built. "Main" levels are on the main path; Knobel levels branch off (ADR-035). Existing worlds are reused wherever possible. Every proposal must pass the content tests of section 5.7 before it is built; the bug ideas below are to be verified then.
 
 | Chapter | After | Proposed level | Type | Content | Main/Knobel |
 |---|---|---|---|---|---|

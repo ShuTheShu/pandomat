@@ -25,9 +25,58 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | One help in the level | Done (2026-11-26) for the web version | Log "One help instead of two hint systems"; branch `feat/lessons`; PD-017, ADR-047 |
 | Introductions on the map, learning book | Done (2026-11-26) for the web version | Log "Introductions on the path map, learning book"; branch `feat/lessons`; PD-018, ADR-048 |
 | Detailed introductions, actions one by one | Done (2026-11-26) for the web version | Log "Detailed introductions"; branch `feat/lessons`; PD-019, ADR-049 |
+| Review fixes, action sequences, English documentation | Done (2026-11-26) for the web version | Log "Review fixes, action sequences and English documentation"; branches `fix/review-findings`, `feat/action-sequences`, `docs/*`; PD-011 (rewritten), PD-032, PD-033, ADR-091–ADR-095 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-11-26 – Review fixes, action sequences and English documentation (PD-011, PD-032, PD-033, ADR-091–ADR-095)
+
+**Reason:** After a review of the repository the project owner asked to (1) fix the critical bugs it found, with the decision that „Auf Blüte“ and „Blüte?“ are never needed together; (2) allow several actions per rule again, as in Kara, with a few one-action tasks before the acceptors so learners see that both kinds of automata are equally powerful, and re-rate the difficulties; (3) bring the documentation up to date, one decision per ADR, all in English (the app stays German); (4) document the architecture with Mermaid diagrams; (5) add rules so future changes are documented; and a concept for further task types.
+
+**Fixed (branch `fix/review-findings`, commits `fcd3aad`–`512f3a6`):**
+
+| Bug | Fix |
+|---|---|
+| A state could select all six sensors; the saved project was quarantined on the next start | „Auf Blüte“ and „Blüte?“ exclude each other (`EXCLUSIVE_SENSORS`, `DUPLICATE_SENSOR`, PD-033, ADR-092) |
+| A level file with the id `constructor` blanked „Lernen“ and „Level erstellen“ permanently | The id pattern excludes `Object.prototype` names (ADR-095) |
+| Scrubbing the debugger back to the last step allowed a step from STOP and beyond `maxSteps` | `Run.end` keeps the end snapshot (ADR-028 history) |
+| Any render or start-up exception gave a blank page | Error boundary and start-up failure screen with backup export (ADR-093) |
+| Hosting under a sub-path gave a blank page | `base: './'` (ADR-094); checked under `/panda-garden/` |
+| The level editor showed and wrote back outdated worlds after restoring a version or re-adding a test world | World editors are recreated when the level holds another world |
+| Enter in the completion dialog could empty the solved program („Nochmal allein versuchen“) | „Weiter mit …“ gets the focus explicitly |
+| A backup import could silently replace the program of a level | Import status `levelProgram` (ADR-066 history) |
+| The first program lesson and the help text named the removed button „Was muss ich jetzt tun?“ | Texts name „Hilfe“ |
+
+**Action sequences (branch `feat/action-sequences`, commits `025914e`, `22c88d1`, `a2d3d83`):**
+
+- A rule holds 0–20 actions run as one step; a program level may set `maxActionsPerRule` (usually 1). Table and graph details edit a list of actions; the level editor has „Nur eine Aktion pro Regel“ (ADR-091).
+- Reference solutions use action sequences (for example „Kehrtwende“ 5 → 1 state, „Um den Felsen herum“ 8 → 1, „Garten bepflanzen“ 10 → 4). The tutorial L47 and the guides of L15 and L16 build one rule with several actions; adding and renaming states is introduced with L49.
+- New chapter 8 „Eine Aktion pro Regel“ before the acceptors (now chapters 9 and 10): L50–L52 and the optional L53 with `maxActionsPerRule: 1`, an introduction that splits a sequence and explains „Gleich mächtig“ (PD-032). Now 53 levels in 10 chapters, 30 introductions.
+- Difficulties re-rated with the ADR-074 scale: L05 1, L16 2, L17 1, L24 4, L42 2; new levels 3, 3, 4, 4.
+
+**Documentation (branches `docs/decisions-en`, `docs/translate-spec-dev`, `docs/translate-rest`, `docs/architecture`, `docs/task-types-concept`):**
+
+- All documentation translated to English; ADRs split into one decision each (ADR-050–ADR-090, mapping in `docs/decisions/README.md`), product decisions split (PD-020–PD-031), UI details moved to `ui-and-interactions.md`.
+- Architecture documentation in `docs/architecture/` with Mermaid diagrams.
+- Documentation rules: `docs/development/documentation.md`, referenced from `AGENTS.md`, `CONTRIBUTING.md`, the coding guidelines and the pull request template; `tools/validate_bundle.py` now also checks the diagnostic catalog against `src/core/diagnostics.ts` and all relative Markdown links.
+- Concept for further task types: `docs/concepts/task-types.md` (not implemented; open questions for the owner).
+
+**Checks actually run:**
+
+| Command | Result |
+|---|---|
+| `pnpm check` (code branch) | OK – 684 tests, 53 levels, licenses OK |
+| `python tools/validate_bundle.py` (with documentation) | OK – 95 ADRs, diagnostic catalog and links checked |
+| `pnpm build` + E2E, five Chromium/WebKit projects | 407 passed, 96 skipped, 2 failed in WebKit (help while testing; level editor flow); both passed 40 of 40 repetitions afterwards (timing under full load) |
+| E2E Firefox | 77 passed (one of them only on the configured retry: sandbox acceptor, known Firefox content-process instability), 24 skipped, 0 failed |
+| Built app under `/panda-garden/` | page, sprites and service worker load, no 404 |
+
+**Open:**
+
+- From the review, not fixed: runs keep going after leaving the page; no scroll/focus reset on route change; the graph cannot select a state by keyboard; „Rundgang“ is empty after the first program level is completed; failed saves do not block a reload; a blocked profile deletion still runs later; the quarantine move is not atomic; quarantined records cannot be restored in the app; a custom level with a built-in id is kept but hidden.
+- Pedagogy: trial with several children and real tablets; the task-types concept needs the owner's answers.
+- Unchanged from before: manual screen-reader pass, first CI run on GitHub, project license, hosting, Android (M8).
 
 ### 2026-11-26 – Detailed introductions, actions one by one (PD-019, ADR-049)
 
@@ -97,7 +146,7 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 
 **Reason:** The project owner found the two hint systems („Tipp anzeigen“ (show hint), „Was muss ich jetzt tun?“ (what do I do now?)) indistinguishable for learners. He asked for one button that asks what you need. In addition, the introduction should end with three ways forward and contain no useless text.
 
-When asked, he decided:
+When asked, the project owner decided:
 
 - **„Ich komme gar nicht weiter“ (I'm completely stuck)** shows the most concrete hint when there is no step-by-step guide.
 - **„Was muss ich nochmal tun?“ (what do I have to do again?)** gets its own text per level.
@@ -377,7 +426,7 @@ Added later: turn off axe in Firefox completely.
 **Open:**
 
 - Multi-stage tasks (requested by the project owner as the next topic): a level takes over the automaton of a previous level, and only the yes states change. The format allows an optional field for this.
-- In his example the project owner mentions "red and pink blossoms". Implemented are pink and white (recommendation F10 in the concept). A red kind would be possible without a format change (a third kind in the sensor).
+- In their example the project owner mentions "red and pink blossoms". Implemented are pink and white (recommendation F10 in the concept). A red kind would be possible without a format change (a third kind in the sensor).
 - Still open from M7: manual accessibility pass (now including acceptor views and step-by-step guide), first CI run on GitHub, publication.
 
 ### 2026-11-26 – Automatic layout of the state diagram (ADR-039)
@@ -432,7 +481,7 @@ Added later: turn off axe in Firefox completely.
   - Phone/tablet: debugger view with world, bar, and table; every view starts at the top.
   - `scroll-padding-bottom` for WCAG 2.4.11.
 - **Point 5 (ADR-038):** learning path as a garden path with border, stepping stones, green completed sections, plants, and the panda at the next station; still computed entirely from `learn-path.json`.
-- **Point 6:** `docs/concepts/akzeptoren-und-sprachen.md`. It recommends an acceptor mode with accepting states, words as a "flower bed" („Beet“), and example words as test worlds, plus chapter 8 with eight levels and open questions. Not implemented.
+- **Point 6:** `docs/concepts/acceptors-and-languages.md`. It recommends an acceptor mode with accepting states, words as a "flower bed" („Beet“), and example words as test worlds, plus chapter 8 with eight levels and open questions. Not implemented.
 - **Point 7 (ADR-038):** „Hilfe: So baust du ein Programm“ (Help: how to build a program) above table and graph. Context texts in the table.
 
 **Checks actually executed:**
