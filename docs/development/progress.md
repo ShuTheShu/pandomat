@@ -96,7 +96,7 @@ Meilensteine gemäß [`roadmap.md`](roadmap.md) (M0–M7). Der Coding-Agent aktu
 **Offen:**
 
 - Weiter offen aus M7: manueller Barrierefreiheitsdurchgang (jetzt einschließlich Debugger-Leiste und Hilfe), erster CI-Lauf auf GitHub, Veröffentlichung.
-- Entscheidung über das Akzeptor-Konzept (offene Fragen F1–F9 im Dokument).
+- Akzeptor-Konzept: Der Projektinhaber hat F1–F9 angenommen und ergänzt (Hilfestufen vom ausführlichen Automaten zum klassischen DEA, Sensor „Blüte?“ mit Blütensorten, Wörter bis 40 Zeichen). Das Dokument ist überarbeitet; offen sind F10–F15, danach PD und ADR.
 
 
 ### 26.11.2026 – Phase 7: Release-QA der Web-Version (M7)
