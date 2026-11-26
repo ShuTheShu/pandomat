@@ -98,7 +98,9 @@ test('several actions in one rule are introduced with an example to try (PD-011)
   await expectAccessible(page, 'introduction L47')
 })
 
-test('one action per rule: the example splits a sequence into a chain of states (PD-011)', async ({ page }) => {
+test('one action per rule: the example splits a sequence into a chain of states (PD-011)', async ({
+  page,
+}) => {
   await page.goto('/#/learn/L50-kehrtwende-einzeln/intro')
   await expect(page.getByRole('heading', { level: 1, name: 'Ein Schritt, eine Aktion' })).toBeVisible()
   const chain = example(page, 'Nur eine Aktion pro Regel')
