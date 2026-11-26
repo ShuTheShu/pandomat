@@ -163,9 +163,15 @@ export function WorldView(props: WorldViewProps) {
   }
 
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
-    e.currentTarget.setPointerCapture(e.pointerId)
     pointers.current.set(e.pointerId, local(e))
     const twoFingers = pointers.current.size >= 2
+    // Touch on a world that is only shown (tester feedback, ADR-045): one finger scrolls the page
+    // (`touch-action: pan-x pan-y`), two fingers zoom and move the world.
+    if (editing === undefined && e.pointerType === 'touch' && !twoFingers) {
+      gesture.current = undefined
+      return
+    }
+    e.currentTarget.setPointerCapture(e.pointerId)
     const panning = editing === undefined || editing.panTool || e.button === 1 || twoFingers
     gestureCounter += 1
     gesture.current = { id: `gesture-${String(gestureCounter)}`, panning }
@@ -236,7 +242,7 @@ export function WorldView(props: WorldViewProps) {
     <div className="world-view">
       <div
         ref={hostRef}
-        className={`world-canvas${editing === undefined || editing.panTool ? ' tool-pan' : ''}`}
+        className={`world-canvas${editing === undefined || editing.panTool ? ' tool-pan' : ''}${editing === undefined ? ' is-view' : ''}`}
         role="application"
         aria-label={props.label}
         aria-describedby={descriptionId}

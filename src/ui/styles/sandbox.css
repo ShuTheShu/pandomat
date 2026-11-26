@@ -841,3 +841,9 @@ html:has(.sandbox-narrow) {
   margin: 0;
   font-size: 0.9rem;
 }
+
+/* Touch on the empty diagram scrolls the page; two fingers zoom and move it (ADR-045). React Flow
+   sets touch-action: none on its pane. */
+.program-graph .react-flow__pane {
+  touch-action: pan-x pan-y;
+}

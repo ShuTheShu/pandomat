@@ -22,7 +22,7 @@ import {
   type NodeProps,
 } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import type { AcceptorContext } from '../../core/acceptor'
 import { missingCases } from '../../core/automaton-commands'
 import type { Diagnostic } from '../../core/diagnostics'
@@ -413,12 +413,15 @@ export function ProgramGraph(props: Props) {
   if (local.source !== derivedNodes) setLocal({ nodes: derivedNodes, source: derivedNodes })
   const nodes = local.nodes
   const [wheelHint, showWheelHint] = useWheelHint()
+  const wrapper = useRef<HTMLDivElement>(null)
+  useOneFingerScroll(wrapper)
   const setNodes = (update: (current: GraphNode[]) => GraphNode[]) => {
     setLocal((s) => ({ nodes: update(s.nodes), source: s.source }))
   }
 
   return (
     <div
+      ref={wrapper}
       className="program-graph"
       aria-label={t('program.graphLabel')}
       role="region"
@@ -479,4 +482,26 @@ export function ProgramGraph(props: Props) {
       <WheelHint visible={wheelHint} />
     </div>
   )
+}
+
+/**
+ * Touch (tester feedback, ADR-045): one finger on the empty diagram scrolls the page instead of
+ * moving the diagram; two fingers still zoom and move it. A single finger never reaches the pan and
+ * zoom handler (stopped while capturing); with the second finger that handler sees both touches,
+ * because it reads all touches of the event. CSS lets the browser scroll the pane
+ * (`touch-action: pan-x pan-y`). Nodes, rules and handles keep their own dragging.
+ */
+function useOneFingerScroll(wrapper: RefObject<HTMLDivElement | null>): void {
+  useEffect(() => {
+    const element = wrapper.current
+    if (element === null) return
+    const onTouchStart = (event: TouchEvent) => {
+      const onPane = event.target instanceof Element && event.target.classList.contains('react-flow__pane')
+      if (onPane && event.touches.length === 1) event.stopPropagation()
+    }
+    element.addEventListener('touchstart', onTouchStart, { capture: true, passive: true })
+    return () => {
+      element.removeEventListener('touchstart', onTouchStart, { capture: true })
+    }
+  }, [wrapper])
 }

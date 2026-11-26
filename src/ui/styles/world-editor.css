@@ -119,6 +119,14 @@
   cursor: grab;
 }
 
+/* A world that is only shown: one finger scrolls the page, two fingers zoom (ADR-045). The world
+   editor keeps touch-action: none, where one finger draws. */
+.world-canvas.is-view,
+.world-canvas.is-view canvas {
+  /* PixiJS sets touch-action: none on its canvas as an inline style. */
+  touch-action: pan-x pan-y !important;
+}
+
 .world-canvas:focus-visible {
   outline: 4px solid var(--color-focus);
   outline-offset: 3px;
