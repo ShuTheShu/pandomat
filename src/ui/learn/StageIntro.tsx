@@ -46,14 +46,23 @@ function BeforeAfter({ stage }: { readonly stage: AcceptorStage }) {
   return null
 }
 
-export function StageIntro({ level }: { readonly level: Level }) {
+export function StageIntro({
+  level,
+  inLesson = false,
+}: {
+  readonly level: Level
+  /** On the introduction page, whose title already says "Neu in diesem Level" (ADR-046). */
+  readonly inLesson?: boolean
+}) {
   const stage = level.acceptor?.stage
   if (stage === undefined) return null
   const previous = previousAcceptorStage(level.id)
   if (previous === stage) return null
   return (
     <section className="stage-intro" aria-labelledby="stage-intro-heading">
-      <h3 id="stage-intro-heading">{t('acceptor.newStage.heading')}</h3>
+      <h3 id="stage-intro-heading">
+        {t(inLesson ? 'acceptor.newStage.lessonHeading' : 'acceptor.newStage.heading')}
+      </h3>
       <p>{t(TEXT[stage])}</p>
       <BeforeAfter stage={stage} />
     </section>

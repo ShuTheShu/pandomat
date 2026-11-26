@@ -10,6 +10,7 @@ import {
   useLevelLibrary,
   useLevelSession,
   useProgramEditor,
+  useLevelEntryHref,
   useProgress,
   type LevelSessionStoreApi,
   type ProgramEditorStoreApi,
@@ -61,6 +62,7 @@ export function LevelSummary({ level, builtIn, session, program, simulation }: P
   const steered = useSimulation(simulation, (s) => s.practiceLog)
   const nextId = builtIn ? nextMainLevel(level.id) : undefined
   const next = nextId === undefined ? undefined : findLevel(library, nextId)?.level
+  const entryHref = useLevelEntryHref()
   const branches = (builtIn ? branchesOf(level.id) : [])
     .map((id) => findLevel(library, id)?.level)
     .filter((l): l is Level => l !== undefined)
@@ -133,19 +135,12 @@ export function LevelSummary({ level, builtIn, session, program, simulation }: P
             <p>{t('learn.completed')}</p>
             <div className="level-actions">
               {next !== undefined && (
-                <a
-                  className="button primary"
-                  href={formatRoute({ area: 'level', levelId: next.id, view: 'task' })}
-                >
+                <a className="button primary" href={entryHref(next)}>
                   {t('learn.nextLevel', { title: next.metadata.title })}
                 </a>
               )}
               {branches.map((b) => (
-                <a
-                  key={b.id}
-                  className="button"
-                  href={formatRoute({ area: 'level', levelId: b.id, view: 'task' })}
-                >
+                <a key={b.id} className="button" href={entryHref(b)}>
                   <Icon name="puzzle" /> {t('learn.tryOptional', { title: b.metadata.title })}
                 </a>
               ))}

@@ -2,7 +2,7 @@
 // The stores are created once: by `initializeAppState` with the data loaded from IndexedDB before the
 // app renders (bootstrap.ts), or lazily and empty (tests, render lab).
 import { useStore, type StoreApi } from 'zustand'
-import type { Automaton } from '../core/types'
+import type { Automaton, Level } from '../core/types'
 import { createAcceptorHelpStore, type AcceptorHelpStore } from './acceptor-help'
 import type { BedStore } from './bed'
 import { readActiveProfileId, readProfiles, reloadApp } from '../platform/profiles'
@@ -11,14 +11,15 @@ import { appUpdateStore, type AppUpdateState } from './app-update'
 import type { LoadedData, Repository } from '../persistence/database'
 import type { LevelSession, LevelSessionStore } from './level-session'
 import { createLevelLibrary, type LevelLibraryStore } from './level-library'
-import { createNavigationStore, syncWithHash, type NavigationStore } from './navigation'
+import { createNavigationStore, formatRoute, syncWithHash, type NavigationStore } from './navigation'
 import { createMotionStore, type MotionStore } from './motion'
 import { createDemoStore, type DemoStore } from './guide-demo'
 import { createOnboardingStore, type OnboardingStore } from './onboarding'
+import { forgetLessonSeen, levelEntryRoute, resetLessonsSeen } from './lessons'
 import { resetProgramHelpSeen } from './program-help'
 import { connectPersistence, META_KEYS } from './persistence-sync'
 import type { ProgramEditorStore } from './program-editor'
-import { createProgressStore, type ProgressEntry, type ProgressStore } from './progress'
+import { createProgressStore, statusOf, type ProgressEntry, type ProgressStore } from './progress'
 import { createProjectLibrary, type ProjectLibraryStore } from './projects'
 import type { Sandbox } from './sandbox'
 import type { SimulationStore } from './simulation'
@@ -214,6 +215,12 @@ export function useProgress<T>(selector: (s: ProgressStore) => T): T {
   return useStore(progress(), selector)
 }
 
+/** Link to a level of the path: a new level shows its introduction first (ADR-046). */
+export function useLevelEntryHref(): (level: Level) => string {
+  const state = useProgress((s) => s)
+  return (level) => formatRoute(levelEntryRoute(level.id, statusOf(state, level.id, level.revision)))
+}
+
 export function useProjects<T>(selector: (s: ProjectLibraryStore) => T): T {
   return useStore(projectLibrary(), selector)
 }
@@ -267,13 +274,15 @@ export async function resetLearningPath(): Promise<void> {
   workspace().dropAllLevelSessions()
   onboarding().getState().reset()
   resetProgramHelpSeen()
+  resetLessonsSeen()
   // Written at once, so a reload right afterwards cannot bring the old progress back.
   await storageController().flush()
 }
 
-/** "Level neu beginnen" (ADR-043), saved at once like "Lernpfad zurücksetzen". */
+/** "Level neu beginnen" (ADR-043), saved at once like "Lernpfad zurücksetzen"; the introduction comes first again (ADR-046). */
 export async function resetLevel(levelId: string): Promise<void> {
   workspace().resetLevel(levelId)
+  forgetLessonSeen(levelId)
   await storageController().flush()
 }
 

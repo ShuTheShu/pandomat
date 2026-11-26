@@ -226,3 +226,10 @@
 .guide-pointer.is-text.is-below {
   transform: none;
 }
+
+/* Demo on wide screens: the step beside the element instead of "Hier!" (ADR-046). */
+.guide-pointer.is-text.is-anchored {
+  right: auto;
+  width: max-content;
+  max-width: min(360px, calc(100vw - 16px));
+}

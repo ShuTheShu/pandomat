@@ -1,5 +1,5 @@
 // Transition table (requirements §E): the same automaton as the graph, fully keyboard accessible.
-import { useEffect, useRef } from 'react'
+import { useEffect, useId, useRef } from 'react'
 import type { Automaton, AutomatonState, WordSymbol } from '../../core/types'
 import { t } from '../../i18n'
 import type { ProgramEditorStoreApi } from '../../state/hooks'
@@ -23,7 +23,14 @@ interface Props {
   readonly active: ActiveMarks
 }
 
-function StateSection({ store, automaton, diagnostics, active, state }: Props & { state: AutomatonState }) {
+function StateSection({
+  store,
+  automaton,
+  diagnostics,
+  active,
+  state,
+  tableId,
+}: Props & { state: AutomatonState; tableId: string }) {
   const s = () => store.getState()
   const rules = automaton.transitions.filter((x) => x.from === state.id)
   const isStart = automaton.startStateId === state.id
@@ -33,7 +40,9 @@ function StateSection({ store, automaton, diagnostics, active, state }: Props & 
   const own = diagnosticsFor(automaton, diagnostics, state.id).filter(
     (d) => rules.length > 0 || d.severity === 'error',
   )
-  const captionId = `rules-${state.id}`
+  // Several tables on one page (examples of an introduction, ADR-046): ids and the start radio group
+  // belong to this table.
+  const captionId = `${tableId}-rules-${state.id}`
   return (
     <section
       className={`state-section${active.stateId === state.id ? ' is-active' : ''}`}
@@ -46,7 +55,7 @@ function StateSection({ store, automaton, diagnostics, active, state }: Props & 
         <label className="check-chip">
           <input
             type="radio"
-            name="start-state"
+            name={`${tableId}-start-state`}
             checked={isStart}
             onChange={() => {
               s().setStart(state.id)
@@ -193,10 +202,11 @@ function useFollowLastRule(transitionId: string | undefined) {
 
 export function TransitionTable(props: Props) {
   const ref = useFollowLastRule(props.active.transitionId)
+  const tableId = useId()
   return (
     <div className="transition-table" ref={ref}>
       {props.automaton.states.map((state) => (
-        <StateSection key={state.id} {...props} state={state} />
+        <StateSection key={state.id} {...props} state={state} tableId={tableId} />
       ))}
     </div>
   )

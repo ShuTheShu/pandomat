@@ -1,0 +1,233 @@
+/* "Einführung" before a level (PD-016, ADR-046): a reading column like a page of a book, with
+   numbered sections, framed examples to try and the way to the puzzle at the end. */
+
+.lesson-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  box-sizing: border-box;
+  /* A flex item with auto margins would otherwise grow to its widest content (the example table). */
+  width: 100%;
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-3) var(--space-5);
+}
+
+.lesson-back {
+  margin: 0;
+}
+
+.lesson-hero {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  background: linear-gradient(135deg, #f3f7ea, var(--color-cream));
+  box-shadow: var(--shadow-card);
+}
+
+.lesson-hero > div {
+  flex: 1;
+}
+
+.lesson-hero h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  line-height: 1.15;
+}
+
+.lesson-hero img {
+  flex: none;
+}
+
+.lesson-eyebrow {
+  margin: 0 0 var(--space-1);
+  color: var(--color-moss-dark);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.lesson-for {
+  margin: var(--space-1) 0 0;
+  color: var(--color-ink-muted);
+}
+
+.lesson-lead {
+  margin: var(--space-3) 0 0;
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+.lesson-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.lesson-section h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.lesson-section > p {
+  margin: 0;
+  max-width: 42rem;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.lesson-number {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--color-moss);
+  color: #fff;
+  font-size: 1rem;
+}
+
+/* Terms look like the definitions in a book: a box with a coloured edge. */
+.lesson-terms {
+  padding: var(--space-2) var(--space-3);
+  border-left: 4px solid var(--color-moss);
+  border-radius: 8px;
+  background: #f3f7ea;
+}
+
+.lesson-terms .concept-list {
+  gap: var(--space-3);
+}
+
+.lesson-terms .concept dt {
+  font-size: 1.05rem;
+}
+
+.lesson-example {
+  margin: var(--space-2) 0 0;
+  border: 2px dashed var(--color-moss);
+  border-radius: var(--radius-card);
+  background: #fff;
+}
+
+.lesson-example figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-sand);
+}
+
+.lesson-example-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-moss-dark);
+  font-weight: 700;
+}
+
+.lesson-views {
+  display: inline-flex;
+  gap: var(--space-1);
+}
+
+.lesson-views [aria-pressed='true'] {
+  border-color: var(--color-moss);
+  background: var(--color-moss);
+  color: #fff;
+}
+
+.lesson-reset {
+  margin-left: auto;
+}
+
+.lesson-example-body {
+  padding: var(--space-3);
+}
+
+.lesson-example-body .graph-layout {
+  min-height: 22rem;
+}
+
+.lesson-task {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: 10px;
+  background: #fff4d6;
+}
+
+.lesson-task p {
+  margin: 0;
+}
+
+.lesson-task.is-done {
+  background: #e6f0da;
+}
+
+.lesson-task-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-moss-dark);
+  font-weight: 700;
+}
+
+.lesson-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  background: var(--color-cream);
+  box-shadow: var(--shadow-card);
+}
+
+.lesson-actions p {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.lesson-action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.lesson-start {
+  font-size: 1.1rem;
+}
+
+@media (max-width: 640px) {
+  .lesson-hero {
+    padding: var(--space-3);
+  }
+
+  .lesson-hero img {
+    width: 64px;
+    height: 64px;
+  }
+
+  .lesson-example-body {
+    padding: var(--space-2);
+  }
+}
+
+/* Wide tables scroll inside the example instead of widening the page on phones. */
+.lesson-page > *,
+.lesson-section > *,
+.lesson-example,
+.lesson-example-body {
+  min-width: 0;
+  max-width: 100%;
+}

@@ -14,6 +14,8 @@ export type Route =
   | { readonly area: 'sandbox'; readonly view: SandboxView }
   | { readonly area: 'learn' }
   | { readonly area: 'level'; readonly levelId: string; readonly view: LevelView }
+  /** "Einführung" before a level (PD-016, ADR-046). */
+  | { readonly area: 'lesson'; readonly levelId: string }
   | { readonly area: 'create' }
   | { readonly area: 'editLevel'; readonly levelId: string }
   | { readonly area: 'projects' }
@@ -41,6 +43,9 @@ export function parseHash(hash: string): NavigationState {
   if (first === 'learn' && id === undefined) return { route: { area: 'learn' }, unknownRoute: false }
   if (first === 'create' && id === undefined) return { route: { area: 'create' }, unknownRoute: false }
   if (id !== undefined && ID.test(id) && rest.length === 0) {
+    if (first === 'learn' && sub === 'intro') {
+      return { route: { area: 'lesson', levelId: id }, unknownRoute: false }
+    }
     if (first === 'learn') {
       const levelView = sub === undefined ? 'task' : LEVEL_VIEWS.find((v) => v === sub)
       if (levelView !== undefined)
@@ -63,6 +68,8 @@ export function formatRoute(route: Route): string {
       return '#/learn'
     case 'level':
       return `#/learn/${route.levelId}/${route.view}`
+    case 'lesson':
+      return `#/learn/${route.levelId}/intro`
     case 'create':
       return '#/create'
     case 'editLevel':

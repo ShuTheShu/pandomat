@@ -1,13 +1,13 @@
-// The task of a level: a line from the panda, the exact task, the terms new in this level and the
-// hints. Hints are an obvious button ("Tipp anzeigen"), revealed one at a time so learners can try
+// The task of a level: a line from the panda, the exact task, the way back to the introduction of
+// the level (ADR-046) and the hints. Hints are an obvious button ("Tipp anzeigen"), revealed one at a time so learners can try
 // on their own first (owner feedback on M5); every built-in level has staged hints (ADR-035).
 import { t, tPlural } from '../../i18n'
 import { demo, useLevelSession, type LevelSessionStoreApi } from '../../state/hooks'
-import { glossaryTerm, pathEntry } from '../../state/learn-path'
+import { lessonFor } from '../../state/lessons'
+import { formatRoute } from '../../state/navigation'
 import { SPRITE_URLS } from '../../render/sprite-urls'
 import { Icon } from '../icons'
 import type { Level } from '../../core/types'
-import { ConceptList } from './ConceptList'
 import { StageIntro } from './StageIntro'
 
 /** The panda's line above the task (ADR-035). */
@@ -36,29 +36,27 @@ export function TaskCard({
 }) {
   const hintsShown = useLevelSession(session, (s) => s.hintsShown)
   const hints = level.hints ?? []
-  const concepts = pathEntry(level.id)?.concepts ?? []
+  const lesson = lessonFor(level.id)
   return (
     <section className="task-card" aria-labelledby="task-heading">
       {withStory && <PandaSays level={level} />}
       <h2 id="task-heading">{t('learn.taskHeading')}</h2>
       <p className="task-description">{level.metadata.description}</p>
-      <StageIntro level={level} />
-      {concepts.length > 0 && (
-        // Folded by default so the world stays visible at once (owner feedback on M5); the summary
-        // names the new terms and looks like a button.
-        <details className="concepts">
-          <summary>
+      {lesson === undefined ? (
+        // Own levels: the before/after of an acceptor stage stays in the task.
+        <StageIntro level={level} />
+      ) : (
+        // New concepts and controls have a page of their own (ADR-046); the demo shows them once
+        // before learners try them (ADR-045).
+        <p className="lesson-links">
+          <a className="button" href={formatRoute({ area: 'lesson', levelId: level.id })}>
             <Icon name="book" />
-            <span>
-              {t('learn.newConcepts')}: {concepts.map((id) => glossaryTerm(id)?.term ?? id).join(', ')}
-            </span>
-          </summary>
-          <ConceptList ids={concepts} />
+            <span>{t('lesson.again')}</span>
+          </a>
           {level.guide !== undefined && (
-            // New concepts are shown once before learners try them (tester feedback, ADR-045).
             <button
               type="button"
-              className="button primary"
+              className="button"
               onClick={() => {
                 demo().getState().start(level.id)
               }}
@@ -67,7 +65,7 @@ export function TaskCard({
               <span>{t('demo.watch')}</span>
             </button>
           )}
-        </details>
+        </p>
       )}
       {hints.length > 0 && (
         <div className="hints" aria-live="polite">

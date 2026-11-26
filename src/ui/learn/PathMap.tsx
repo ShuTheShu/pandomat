@@ -4,10 +4,9 @@
 // itself is decoration (aria-hidden).
 import type { Level } from '../../core/types'
 import { t, type MessageKey } from '../../i18n'
-import { useLevelLibrary, useProgress } from '../../state/hooks'
+import { useLevelEntryHref, useLevelLibrary, useProgress } from '../../state/hooks'
 import { LEARN_PATH } from '../../state/learn-path'
 import { findLevel } from '../../state/level-library'
-import { formatRoute } from '../../state/navigation'
 import { newVersionAvailable, statusOf, type ProgressState, type ProgressStatus } from '../../state/progress'
 import { SPRITE_URLS } from '../../render/sprite-urls'
 import { Icon } from '../icons'
@@ -104,12 +103,13 @@ function Station({
 }) {
   const status = statusOf(progress, level.id, level.revision)
   const updated = newVersionAvailable(progress, level.id, level.revision)
+  const entryHref = useLevelEntryHref()
   return (
     <li
       className={`station status-${status}${node.optional ? ' is-optional' : ''}${suggested ? ' is-suggested' : ''}`}
       style={{ gridRow: node.row + 1, gridColumn: node.column + 1 }}
     >
-      <a href={formatRoute({ area: 'level', levelId: level.id, view: 'task' })} className="station-link">
+      <a href={entryHref(level)} className="station-link">
         {suggested && (
           <img
             className="station-panda"

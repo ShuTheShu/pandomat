@@ -1,8 +1,7 @@
 // Learn mode, progress, introduction and the level editor (M5: PD-002, PD-004, PD-009, ADR-016,
 // acceptance EDIT-01..04, PROG-01..04, REF-05; owner feedback on M5) in every browser/viewport project.
-import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { openWorldEditor, stayAfterCompletion } from './support'
+import { axeViolations, openWorldEditor, stayAfterCompletion } from './support'
 
 const narrow = (page: Page) => (page.viewportSize()?.width ?? 0) < 1024
 const L01 = 'Vor dem Felsen anhalten'
@@ -19,10 +18,15 @@ const escapeRegExp = (text: string) => text.replace(/[?.()[\]\\^$*+{}|]/g, (c) =
 const station = (page: Page, title: string) =>
   page.getByRole('link', { name: new RegExp(`^(Level \\d+: |Knobel )?${escapeRegExp(title)}\\s*,`) })
 
+/** Opens a level from the path map; a new level shows its introduction first (ADR-046). */
 async function openLevel(page: Page, title: string): Promise<void> {
   await page.goto('/#/learn')
   await station(page, title).click()
-  await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible()
+  const heading = page.getByRole('heading', { level: 1, name: title })
+  const start = page.getByRole('link', { name: `Los geht's: „${title}“` })
+  await expect(heading.or(start)).toBeVisible()
+  if (await start.isVisible()) await start.click()
+  await expect(heading).toBeVisible()
 }
 
 /** Walker: stop when a rock is in front, otherwise move. Solves L01 in both test worlds. */
@@ -46,17 +50,7 @@ async function expectAccessible(page: Page, label: string): Promise<void> {
       .getAnimations()
       .every((a) => a.playState !== 'running' || a.effect?.getTiming().iterations === Infinity),
   )
-  const builder = new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-  // In Playwright's Firefox build these two rules crash the content process once any <select> of
-  // the app was focused or changed (reproduced with axe.run directly, without PixiJS and without
-  // stylesheets; a static page with a select does not crash). They run in Chromium and WebKit.
-  if (page.context().browser()?.browserType().name() === 'firefox')
-    builder.disableRules(['nested-interactive', 'aria-allowed-attr'])
-  const results = await builder.analyze()
-  const blocking = results.violations
-    .filter((v) => v.impact === 'serious' || v.impact === 'critical')
-    .map((v) => `${label}: ${v.id}: ${v.help} (${v.nodes.map((n) => n.target.join(' ')).join(', ')})`)
-  expect(blocking).toEqual([])
+  expect(await axeViolations(page, label)).toEqual([])
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
   expect(overflow, label).toBeLessThanOrEqual(0)
 }
@@ -99,12 +93,13 @@ test('the learning path is a garden path map with chapters, branches and a sugge
 })
 
 test('a direct-control level: steer the panda, take back, finish and continue', async ({ page }) => {
+  // New terms are explained on a page of their own before the level (ADR-046).
+  await page.goto('/#/learn')
+  await station(page, 'Erste Schritte').click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Neu in diesem Level' })).toBeVisible()
+  await expect(page.getByText('Etwas, das der Panda tut')).toBeVisible()
   await openLevel(page, 'Erste Schritte')
   await expect(page.locator('.panda-says')).toContainText('Hallo, ich bin der Panda!')
-  // New terms are named in one line and explained when unfolded.
-  await expect(page.locator('.concepts summary')).toContainText('Neu: Aktion')
-  await page.locator('.concepts summary').click()
-  await expect(page.locator('.concepts')).toContainText('Etwas, das der Panda tut')
   // No program in difficulty 0: neither table nor debugger.
   await expect(page.getByRole('link', { name: 'Tabelle', exact: true })).toHaveCount(0)
   await expect(page.getByRole('heading', { name: 'Programm' })).toHaveCount(0)
@@ -293,7 +288,7 @@ test('the introduction opens "Was muss ich jetzt tun?" in the first program leve
   await expect(guide.getByText(/So hilft dir „Was muss ich jetzt tun\?“/)).toBeVisible()
   await expect(guide.locator('.guide-text')).toContainText('Klicke unter Zustand 1 auf „Regel … hinzufügen“')
   await levelView(page, 'Aufgabe')
-  await expect(page.locator('.concepts')).toContainText('Automat')
+  await expect(page.getByRole('link', { name: 'Einführung noch einmal ansehen' })).toBeVisible()
   // Direct control was learnt in chapter 1; program levels do not offer it any more.
   await expect(page.getByRole('group', { name: 'Panda direkt steuern' })).toHaveCount(0)
 
@@ -392,12 +387,8 @@ test('a level page passes axe on every viewport', async ({ page }) => {
   await expectAccessible(page, 'level page')
 })
 
-test('a level page with a result passes axe', async ({ page, browserName }) => {
-  // Owner decision (26.11.2026, docs/testing/accessibility-audit.md): after the selects of the rule
-  // table were used, axe.run crashes Playwright's Firefox content process even with the two rules
-  // above disabled. A tool limit, not an app defect: the same flow passes functionally in Firefox
-  // and this check passes in Chromium and WebKit.
-  test.skip(browserName === 'firefox', 'axe crashes Firefox after <select> interaction (tool limit)')
+test('a level page with a result passes axe', async ({ page }) => {
+  // In Firefox only the flow and the layout are checked; axe runs in Chromium and WebKit (support.ts).
   await openLevel(page, L01)
   await buildWalker(page)
   await testWorld(page, 'Hauptwelt')

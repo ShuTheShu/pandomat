@@ -110,8 +110,23 @@ function findTarget(key: string): HTMLElement | null {
   return document.querySelector<HTMLElement>(`[data-guide="${CSS.escape(key)}"]`)
 }
 
-/** Ring and pointer over the element of the current step; follows scrolling and layout changes. */
-function GuideHighlight({ targetKey, label }: { readonly targetKey: string; readonly label?: string }) {
+/** Width of the step text beside the element on wide screens (demo). */
+const ANCHORED_WIDTH = 360
+
+/**
+ * Ring and pointer over the element of the current step; follows scrolling and layout changes. With
+ * a label the pointer carries the step itself: on phones across the screen, on wide screens (demo,
+ * owner feedback) beside the element.
+ */
+function GuideHighlight({
+  targetKey,
+  label,
+  anchored = false,
+}: {
+  readonly targetKey: string
+  readonly label?: string
+  readonly anchored?: boolean
+}) {
   const [box, setBox] = useState<Box | undefined>(undefined)
   useEffect(() => {
     const update = () => {
@@ -151,10 +166,13 @@ function GuideHighlight({ targetKey, label }: { readonly targetKey: string; read
           {t('guide.here')}
         </div>
       ) : (
-        // Phones: the step itself next to the element, above it or (near the top) below it.
+        // The step itself next to the element, above it or (near the top) below it.
         <div
-          className={`guide-pointer is-text${box.top < 160 ? ' is-below' : ''}`}
-          style={{ top: box.top < 160 ? box.top + box.height + 10 : box.top - 10, left: 8 }}
+          className={`guide-pointer is-text${box.top < 160 ? ' is-below' : ''}${anchored ? ' is-anchored' : ''}`}
+          style={{
+            top: box.top < 160 ? box.top + box.height + 10 : box.top - 10,
+            left: anchored ? Math.max(8, Math.min(box.left, window.innerWidth - ANCHORED_WIDTH - 8)) : 8,
+          }}
         >
           <Icon name="pointer" />
           <span>{label}</span>
@@ -428,7 +446,9 @@ export function GuidePanel(props: Props) {
             <GuideHighlight
               key={`${String(index)}-${hint ?? ''}-${view}`}
               targetKey={targetKey}
-              {...(wide ? {} : { label: text })}
+              // The demo says what happens right there, not only "Hier!" (owner feedback).
+              {...(wide && !demo ? {} : { label: text })}
+              anchored={wide}
             />
           )}
         </>

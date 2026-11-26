@@ -37,6 +37,8 @@ interface Props {
   readonly view: 'table' | 'graph'
   /** The help opens by itself on an empty program, except where a tutorial leads (PD-013). */
   readonly helpAtStart?: boolean
+  /** Example of an introduction (ADR-046): the editor only, without notes and help. */
+  readonly example?: boolean
 }
 
 function targetOf(d: Diagnostic): { kind: 'state' | 'transition'; id: string } | undefined {
@@ -46,7 +48,7 @@ function targetOf(d: Diagnostic): { kind: 'state' | 'transition'; id: string } |
   return undefined
 }
 
-export function ProgramPane({ store, simulation, view, helpAtStart = true }: Props) {
+export function ProgramPane({ store, simulation, view, helpAtStart = true, example = false }: Props) {
   const doc = useProgramEditor(store, currentProgram)
   const automaton = useProgramEditor(store, currentAutomaton)
   const report = useProgramEditor(store, programReport)
@@ -207,46 +209,48 @@ export function ProgramPane({ store, simulation, view, helpAtStart = true }: Pro
         </div>
       )}
       {view === 'table' && addStateButton}
-      <details className="diagnostics-summary" open={report.errors.length > 0}>
-        <summary>
-          {t('program.diagnosticsHeading')}: {tPlural('program.errors', report.errors.length)},{' '}
-          {tPlural('program.warnings', report.warnings.length)}
-        </summary>
-        {diagnostics.length === 0 ? (
-          <p className="muted">{t('program.noDiagnostics')}</p>
-        ) : (
-          <ul>
-            {diagnostics.map((d, i) => {
-              const text = describeDiagnostic(automaton, d)
-              const target = targetOf(d)
-              return (
-                <li
-                  key={`${d.code}-${String(i)}`}
-                  className={d.severity === 'error' ? 'is-error' : 'is-warning'}
-                >
-                  <strong>
-                    {d.severity === 'error' ? t('program.error') : t('program.warning')}: {text.title}
-                  </strong>{' '}
-                  {text.detail}{' '}
-                  {target !== undefined && (
-                    <button
-                      type="button"
-                      className="link-button"
-                      onClick={() => {
-                        s().select(target)
-                      }}
-                    >
-                      {t('program.show')}
-                    </button>
-                  )}
-                </li>
-              )
-            })}
-          </ul>
-        )}
-      </details>
+      {!example && (
+        <details className="diagnostics-summary" open={report.errors.length > 0}>
+          <summary>
+            {t('program.diagnosticsHeading')}: {tPlural('program.errors', report.errors.length)},{' '}
+            {tPlural('program.warnings', report.warnings.length)}
+          </summary>
+          {diagnostics.length === 0 ? (
+            <p className="muted">{t('program.noDiagnostics')}</p>
+          ) : (
+            <ul>
+              {diagnostics.map((d, i) => {
+                const text = describeDiagnostic(automaton, d)
+                const target = targetOf(d)
+                return (
+                  <li
+                    key={`${d.code}-${String(i)}`}
+                    className={d.severity === 'error' ? 'is-error' : 'is-warning'}
+                  >
+                    <strong>
+                      {d.severity === 'error' ? t('program.error') : t('program.warning')}: {text.title}
+                    </strong>{' '}
+                    {text.detail}{' '}
+                    {target !== undefined && (
+                      <button
+                        type="button"
+                        className="link-button"
+                        onClick={() => {
+                          s().select(target)
+                        }}
+                      >
+                        {t('program.show')}
+                      </button>
+                    )}
+                  </li>
+                )
+              })}
+            </ul>
+          )}
+        </details>
+      )}
       {/* Below the program (owner feedback, ADR-044): the table or graph comes first. */}
-      {acceptor === undefined ? (
+      {example ? null : acceptor === undefined ? (
         <ProgramHelp view={view} openAtStart={helpAtStart && automaton.transitions.length === 0} />
       ) : (
         <AcceptorHelp

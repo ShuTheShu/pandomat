@@ -1,0 +1,322 @@
+{
+  "lessons": [
+    {
+      "levelId": "L04-bluete-ablegen",
+      "title": "Dein erstes Programm",
+      "lead": "Bisher hast du jeden Knopf selbst gedrückt. Jetzt schreibst du ein Programm, und der Panda führt es allein aus.",
+      "sections": [
+        {
+          "heading": "Vom Knopf zum Programm",
+          "terms": ["automat"],
+          "paragraphs": [
+            "Ein Programm sagt dem Panda vorher, was er tun soll. Danach drückst du nur noch auf „testen“ und schaust zu."
+          ]
+        },
+        {
+          "heading": "Zustände und Regeln",
+          "terms": ["zustand", "regel", "stopp"],
+          "paragraphs": [
+            "Das Programm steht in einer Tabelle. Jeder Zustand hat einen eigenen Kasten mit seinen Regeln.",
+            "Lies eine Regel von links nach rechts: In diesem Zustand mache diese Aktion und wechsle dann in den Folgezustand.",
+            "Im Beispiel unten dreht sich der Panda einmal nach links und hält dann an."
+          ],
+          "example": {
+            "views": ["table"],
+            "automaton": {
+              "startStateId": "a1",
+              "states": [{ "id": "a1", "name": "Zustand 1", "selectedSensors": [] }],
+              "transitions": [
+                { "id": "at1", "from": "a1", "to": "STOP", "conditions": {}, "actions": ["turnLeft"] }
+              ]
+            }
+          },
+          "task": {
+            "text": "Ändere bei „Aktion“ den Eintrag auf „Rechts drehen“. Jetzt dreht sich der Panda andersherum.",
+            "done": { "type": "action", "state": 0, "rule": 0, "action": "turnRight" }
+          }
+        },
+        {
+          "heading": "Testen",
+          "paragraphs": [
+            "Unter der Welt startest du mit „… testen“ dein Programm. Der Panda führt dann eine Regel nach der anderen aus.",
+            "Weißt du nicht weiter? Der Knopf „Was muss ich jetzt tun?“ zeigt dir immer den nächsten Schritt. Mit „Vorführung ansehen“ baut der Panda das Programm erst einmal selbst."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L47-anleitung-zwei-schritte",
+      "title": "Mehrere Schritte nacheinander",
+      "lead": "Eine Regel macht höchstens eine Aktion. Für mehrere Aktionen brauchst du mehrere Zustände, die sich die Arbeit teilen.",
+      "sections": [
+        {
+          "heading": "Ein Zustand pro Schritt",
+          "terms": ["aktionsfolge"],
+          "paragraphs": [
+            "Im Beispiel dreht sich der Panda zuerst. Danach gibt „Drehen“ an „Gehen“ weiter, und der Panda geht ein Feld vorwärts. Dann hält er an."
+          ],
+          "example": {
+            "views": ["table"],
+            "automaton": {
+              "startStateId": "b1",
+              "states": [
+                { "id": "b1", "name": "Drehen", "selectedSensors": [] },
+                { "id": "b2", "name": "Gehen", "selectedSensors": [] }
+              ],
+              "transitions": [
+                { "id": "bt1", "from": "b1", "to": "b2", "conditions": {}, "actions": ["turnRight"] },
+                { "id": "bt2", "from": "b2", "to": "STOP", "conditions": {}, "actions": ["move"] }
+              ]
+            }
+          }
+        },
+        {
+          "heading": "Neue Zustände anlegen",
+          "paragraphs": [
+            "Unter dem letzten Zustand steht „Zustand hinzufügen“. Der neue Zustand erscheint darunter.",
+            "Noch schneller geht es beim Folgezustand: „+ Neuer Zustand“ legt einen Zustand an und wählt ihn gleich als Ziel."
+          ],
+          "example": {
+            "views": ["table"],
+            "automaton": {
+              "startStateId": "c1",
+              "states": [{ "id": "c1", "name": "Zustand 1", "selectedSensors": [] }],
+              "transitions": [
+                { "id": "ct1", "from": "c1", "to": "STOP", "conditions": {}, "actions": ["move"] }
+              ]
+            }
+          },
+          "task": {
+            "text": "Lege einen zweiten Zustand an – mit „Zustand hinzufügen“ oder mit „+ Neuer Zustand“ beim Folgezustand.",
+            "done": { "type": "stateCount", "min": 2 }
+          }
+        },
+        {
+          "heading": "Zustände umbenennen",
+          "paragraphs": [
+            "„Zustand 1“ und „Zustand 2“ verwechselt man leicht. Gib deinen Zuständen Namen, die sagen, was der Panda gerade tut, zum Beispiel „losgehen“ oder „umdrehen“.",
+            "Klicke dazu auf den Namen über den Regeln, tippe den neuen Namen und drücke die Eingabetaste.",
+            "Vertan? „Rückgängig“ über der Tabelle nimmt die letzte Änderung zurück."
+          ],
+          "example": {
+            "views": ["table"],
+            "automaton": {
+              "startStateId": "d1",
+              "states": [
+                { "id": "d1", "name": "Zustand 1", "selectedSensors": [] },
+                { "id": "d2", "name": "Zustand 2", "selectedSensors": [] }
+              ],
+              "transitions": [
+                { "id": "dt1", "from": "d1", "to": "d2", "conditions": {}, "actions": ["turnLeft"] },
+                { "id": "dt2", "from": "d2", "to": "STOP", "conditions": {}, "actions": ["turnLeft"] }
+              ]
+            }
+          },
+          "task": {
+            "text": "Gib „Zustand 1“ einen eigenen Namen.",
+            "done": { "type": "renamed", "state": 0 }
+          }
+        },
+        {
+          "heading": "Die Anleitung",
+          "terms": ["anleitung"],
+          "paragraphs": [
+            "Im Rätsel gleich zeigt dir eine Anleitung jeden Klick. Der gelbe Rahmen zeigt, wo du klicken musst."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L48-anleitung-bis-zum-felsen",
+      "title": "Sensoren, Bedingungen und Schleifen",
+      "lead": "Bisher hat der Panda blind seine Aktionen gemacht. Mit Sensoren schaut er sich um und entscheidet selbst, welche Regel passt.",
+      "sections": [
+        {
+          "heading": "Der Panda schaut sich um",
+          "terms": ["sensor", "sensor-felsen-vorne"],
+          "paragraphs": [
+            "Über den Regeln eines Zustands stehen die Sensoren. Setze einen Haken, dann bekommt die Tabelle eine Spalte für diesen Sensor.",
+            "Jeder Zustand wählt seine Sensoren selbst. Ein Zustand, der nichts wissen muss, braucht keinen."
+          ]
+        },
+        {
+          "heading": "Bedingungen",
+          "terms": ["bedingung"],
+          "paragraphs": [
+            "In der Spalte des Sensors steht, wann eine Regel gilt: bei „ja“ oder bei „nein“.",
+            "Im Beispiel dreht sich der Panda nach rechts, solange vorne kein Felsen steht. Schaut er auf einen Felsen, hält er an."
+          ],
+          "example": {
+            "views": ["table"],
+            "automaton": {
+              "startStateId": "e1",
+              "states": [{ "id": "e1", "name": "Umschauen", "selectedSensors": ["rockFront"] }],
+              "transitions": [
+                {
+                  "id": "et1",
+                  "from": "e1",
+                  "to": "e1",
+                  "conditions": { "rockFront": false },
+                  "actions": ["turnRight"]
+                },
+                {
+                  "id": "et2",
+                  "from": "e1",
+                  "to": "STOP",
+                  "conditions": { "rockFront": true },
+                  "actions": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "heading": "Schleifen",
+          "terms": ["schleife"],
+          "paragraphs": [
+            "Die erste Regel im Beispiel führt zurück zu „Umschauen“. Darum schaut der Panda nach jeder Drehung wieder nach vorn und dreht sich weiter, bis der Felsen kommt.",
+            "So kann dasselbe kleine Programm verschieden lange laufen. Das brauchst du gleich: Der Felsen ist in jeder Welt anders weit weg."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L01-vor-dem-felsen",
+      "title": "Ein Programm für viele Welten",
+      "lead": "Ab jetzt hat ein Level oft mehrere Testwelten. Dein Programm soll alle schaffen, nicht nur eine.",
+      "sections": [
+        {
+          "heading": "Testwelten",
+          "terms": ["testwelt"],
+          "paragraphs": [
+            "Über der Welt wählst du, welche Testwelt du gerade siehst und testest.",
+            "„Alle Welten testen“ prüft dein Programm in allen Welten nacheinander. Erst wenn alle klappen, ist das Level geschafft.",
+            "Darum hilft Abzählen nicht. Nutze Sensoren, dann passt dein Programm zu jeder Welt."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L02-eine-bluete",
+      "title": "Blüten finden",
+      "lead": "Ein neuer Sensor sagt dem Panda, ob er auf einer Blüte steht.",
+      "sections": [
+        {
+          "heading": "Wenn der Panda nicht anhält",
+          "terms": ["schrittlimit"],
+          "paragraphs": [
+            "Eine Schleife kann ewig laufen, wenn ihre Bedingung immer passt. Dann bricht das Schrittlimit den Lauf ab.",
+            "Passiert dir das? Prüfe, ob es eine Regel gibt, die zu „Stopp“ führt, und ob ihre Bedingung irgendwann passt."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L03-zwei-blueten",
+      "title": "„egal“ und der Debugger",
+      "lead": "Mit zwei Sensoren werden die Tabellen größer. Zwei Werkzeuge helfen dir, den Überblick zu behalten.",
+      "sections": [
+        {
+          "heading": "„egal“",
+          "terms": ["egal"],
+          "paragraphs": [
+            "Manchmal ist ein Sensor für eine Regel unwichtig. Dann stellst du ihn auf „egal“, und die Regel gilt bei „ja“ und bei „nein“.",
+            "Im Beispiel dreht sich der Panda, solange vorne frei ist – ob er auf einer Blüte steht, ist dabei egal."
+          ],
+          "example": {
+            "views": ["table"],
+            "automaton": {
+              "startStateId": "f1",
+              "states": [{ "id": "f1", "name": "Umschauen", "selectedSensors": ["rockFront", "onBlossom"] }],
+              "transitions": [
+                {
+                  "id": "ft1",
+                  "from": "f1",
+                  "to": "f1",
+                  "conditions": { "rockFront": false, "onBlossom": "any" },
+                  "actions": ["turnRight"]
+                },
+                {
+                  "id": "ft2",
+                  "from": "f1",
+                  "to": "STOP",
+                  "conditions": { "rockFront": true, "onBlossom": true },
+                  "actions": ["pickBlossom"]
+                },
+                {
+                  "id": "ft3",
+                  "from": "f1",
+                  "to": "STOP",
+                  "conditions": { "rockFront": true, "onBlossom": false },
+                  "actions": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "heading": "Fehler finden mit dem Debugger",
+          "terms": ["debugger"],
+          "paragraphs": [
+            "Klappt eine Welt nicht, klicke unter der Meldung auf „… debuggen“. Mit „Einzelschritt“ macht der Panda dann genau einen Schritt pro Klick.",
+            "In der Tabelle ist die Regel markiert, die gerade gilt. So siehst du, wo dein Programm etwas anderes tut, als du denkst."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L49-anleitung-erst-bluete-dann-felsen",
+      "title": "Zustandswechsel und der Graph",
+      "lead": "Mit mehreren Zuständen kann sich der Panda merken, was er schon geschafft hat. Der Graph zeigt dir, wie die Zustände zusammenhängen.",
+      "sections": [
+        {
+          "heading": "Ein Zustand merkt sich etwas",
+          "terms": ["zustandswechsel"],
+          "paragraphs": [
+            "Der Panda hat kein Gedächtnis. Aber der Zustand, in dem er gerade ist, verrät, was schon passiert ist.",
+            "Im Beispiel dreht sich der Panda zuerst einmal. Dann wechselt er zu „Laufen“ und geht bis zum Felsen. In „Laufen“ weiß das Programm: Gedreht habe ich mich schon."
+          ]
+        },
+        {
+          "heading": "Die Graph-Ansicht",
+          "paragraphs": [
+            "Neben der Tabelle gibt es den Graph. Jeder Kreis ist ein Zustand, jeder Pfeil eine Regel. Ein Pfeil, der zum selben Kreis zurückführt, ist eine Schleife.",
+            "Tabelle und Graph zeigen dasselbe Programm. Was du in einem änderst, steht sofort auch im anderen.",
+            "Im Graph kannst du Zustände an eine andere Stelle ziehen. „Automatisch anordnen“ räumt wieder auf. Auf dem Tablet verschiebst du den Graph mit zwei Fingern."
+          ],
+          "example": {
+            "views": ["table", "graph"],
+            "automaton": {
+              "startStateId": "g1",
+              "states": [
+                { "id": "g1", "name": "Drehen", "selectedSensors": [] },
+                { "id": "g2", "name": "Laufen", "selectedSensors": ["rockFront"] }
+              ],
+              "transitions": [
+                { "id": "gt1", "from": "g1", "to": "g2", "conditions": {}, "actions": ["turnLeft"] },
+                {
+                  "id": "gt2",
+                  "from": "g2",
+                  "to": "g2",
+                  "conditions": { "rockFront": false },
+                  "actions": ["move"]
+                },
+                {
+                  "id": "gt3",
+                  "from": "g2",
+                  "to": "STOP",
+                  "conditions": { "rockFront": true },
+                  "actions": []
+                }
+              ]
+            }
+          },
+          "task": {
+            "text": "Schalte das Beispiel auf „Graph“ um und finde die Schleife.",
+            "done": { "type": "view", "view": "graph" }
+          }
+        }
+      ]
+    }
+  ]
+}

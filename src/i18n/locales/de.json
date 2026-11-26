@@ -644,7 +644,6 @@
       "limit": "Du hast alle Aktionen verbraucht. Drücke „Fertig“ oder nimm mit „Schritt zurück“ Aktionen zurück."
     },
     "pandaSays": "Der Panda sagt:",
-    "newConcepts": "Neu",
     "tryOptional": "Knobel-Level: „{title}“",
     "stationNumber": "Level {n}:",
     "optionalBadge": "Knobel",
@@ -924,6 +923,7 @@
     },
     "newStage": {
       "heading": "Neu in diesem Level",
+      "lessonHeading": "Neue Hilfestufe in der Tabelle",
       "explicit": "Jetzt antwortet der Automat selbst. Jede Regel zeigt „vorwärts“. Jeder Zustand sagt, was am Wortende gilt: Ja oder Nein.",
       "readsForward": "Beim Lesen geht der Panda immer vorwärts. Darum steht „vorwärts“ nicht mehr bei den Regeln. Es passiert trotzdem.",
       "acceptingStates": "Aus „Ende: Ja“ wird ein Ja-Zustand mit doppeltem Rand. Zustände ohne Markierung sagen am Wortende Nein.",
@@ -1070,5 +1070,26 @@
     "button": "Level neu beginnen",
     "confirm": "„{title}“ wirklich neu beginnen? Dein Programm, die Testergebnisse, die aufgedeckten Tipps und die Hilfe dieses Levels werden zurückgesetzt. Das Level gilt dann wieder als nicht begonnen, auch wenn du es schon geschafft hattest.",
     "yes": "Ja, neu beginnen"
+  },
+  "lesson": {
+    "heading": "Einführung",
+    "none": "Zu diesem Level gibt es keine Einführung.",
+    "toLevel": "Zum Level",
+    "eyebrow": "Einführung vor Level {n}",
+    "eyebrowOptional": "Einführung vor einem Knobel-Level",
+    "defaultTitle": "Neu in diesem Level",
+    "forLevel": "Danach kommt das Level „{level}“.",
+    "defaultLead": "Bevor es losgeht: Das ist neu.",
+    "termsHeading": "Neue Begriffe",
+    "example": "Beispiel zum Ausprobieren",
+    "exampleLabel": "Beispielprogramm: {heading}",
+    "views": "Ansicht des Beispiels",
+    "resetExample": "Beispiel zurücksetzen",
+    "task": "Probier es aus:",
+    "taskDone": "Geschafft!",
+    "ready": "Alles klar? Dann probier es jetzt selbst.",
+    "start": "Los geht's: „{level}“",
+    "watchDemo": "Erst die Vorführung ansehen",
+    "again": "Einführung noch einmal ansehen"
   }
 }

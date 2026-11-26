@@ -5,7 +5,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import type { Level } from '../../core/types'
 import { t } from '../../i18n'
-import { useLevelLibrary, useProgress } from '../../state/hooks'
+import { useLevelEntryHref, useLevelLibrary, useProgress } from '../../state/hooks'
 import { nextMainLevel } from '../../state/learn-path'
 import { findLevel } from '../../state/level-library'
 import { formatRoute } from '../../state/navigation'
@@ -29,6 +29,7 @@ export function LevelCompleteDialog({
   const [open, setOpen] = useState(false)
   const nextId = builtIn ? nextMainLevel(level.id) : undefined
   const next = useLevelLibrary((s) => (nextId === undefined ? undefined : findLevel(s, nextId)?.level))
+  const entryHref = useLevelEntryHref()
 
   useEffect(() => {
     // Only along the learning path: own levels have no next level, and their authors keep working.
@@ -66,11 +67,7 @@ export function LevelCompleteDialog({
           <p>{t('learn.completeDialog.text', { title: level.metadata.title })}</p>
           <div className="complete-dialog-actions">
             {next !== undefined ? (
-              <a
-                className="button primary big-button"
-                href={formatRoute({ area: 'level', levelId: next.id, view: 'task' })}
-                autoFocus
-              >
+              <a className="button primary big-button" href={entryHref(next)} autoFocus>
                 <Icon name="arrowRight" />
                 <span>{t('learn.nextLevel', { title: next.metadata.title })}</span>
               </a>

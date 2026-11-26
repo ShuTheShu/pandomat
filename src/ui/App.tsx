@@ -10,6 +10,7 @@ import { ProfileChip } from './settings/ProfileChip'
 const SandboxPage = lazy(() => import('./sandbox/SandboxPage').then((m) => ({ default: m.SandboxPage })))
 const LevelListPage = lazy(() => import('./learn/LevelListPage').then((m) => ({ default: m.LevelListPage })))
 const LevelPage = lazy(() => import('./learn/LevelPage').then((m) => ({ default: m.LevelPage })))
+const LessonPage = lazy(() => import('./learn/LessonPage').then((m) => ({ default: m.LessonPage })))
 const CreateListPage = lazy(() =>
   import('./create/CreateListPage').then((m) => ({ default: m.CreateListPage })),
 )
@@ -31,7 +32,7 @@ const NAV: readonly { area: Area; route: Route; label: MessageKey }[] = [
 ]
 
 function areaOf(route: Route): Area {
-  if (route.area === 'level') return 'learn'
+  if (route.area === 'level' || route.area === 'lesson') return 'learn'
   if (route.area === 'editLevel') return 'create'
   return route.area
 }
@@ -55,6 +56,8 @@ function Page({ route, unknownRoute }: { route: Route; unknownRoute: boolean }) 
       return <LevelListPage />
     case 'level':
       return <LevelPage levelId={route.levelId} view={route.view} />
+    case 'lesson':
+      return <LessonPage levelId={route.levelId} />
     case 'create':
       return <CreateListPage />
     case 'editLevel':

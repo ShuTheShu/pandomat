@@ -12,6 +12,7 @@ import {
   type Chapter,
 } from '../../src/content/learn-path'
 import { BUILTIN_LEVELS } from '../../src/content/levels'
+import { LESSONS } from '../../src/content/lessons'
 import { levelMode } from '../../src/core/types'
 import { sensorsAvailableAt } from '../../src/state/learn-path'
 import { referenceSolutions } from './fixtures'
@@ -103,6 +104,19 @@ describe('readability for children from 10 years', () => {
     ]),
     ...GLOSSARY.map((g): [string, string] => [`glossary ${g.id}`, g.text]),
     ...LEARN_PATH.map((c): [string, string] => [`chapter ${c.id}`, c.intro]),
+    // Introductions (ADR-046) are read by the same children.
+    ...LESSONS.flatMap((l): [string, string][] => [
+      [`lesson ${l.levelId} lead`, l.lead],
+      ...l.sections.flatMap((s): [string, string][] => [
+        ...s.paragraphs.map((p, i): [string, string] => [
+          `lesson ${l.levelId} ${s.heading} ${String(i + 1)}`,
+          p,
+        ]),
+        ...(s.task === undefined
+          ? []
+          : [[`lesson ${l.levelId} ${s.heading} task`, s.task.text] as [string, string]]),
+      ]),
+    ]),
   ]
 
   it('no sentence is longer than 20 words', () => {

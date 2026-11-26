@@ -1,7 +1,6 @@
 // Acceptors, help stages and step-by-step guides (PD-012, PD-013) in every browser/viewport project.
-import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { stayAfterCompletion } from './support'
+import { axeViolations, stayAfterCompletion } from './support'
 
 const narrow = (page: Page) => (page.viewportSize()?.width ?? 0) < 1024
 
@@ -32,23 +31,19 @@ async function expectAccessible(page: Page, label: string): Promise<void> {
   )
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
   expect(overflow, `${label}: horizontal overflow`).toBeLessThanOrEqual(1)
-  // axe crashes the content process of Playwright's Firefox build on these pages in every run (known
-  // since M5, progress.md); the same pages are checked by axe in Chromium (four viewports) and WebKit.
-  if (page.context().browser()?.browserType().name() === 'firefox') return
-  const builder = new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-  const results = await builder.analyze()
-  const blocking = results.violations
-    .filter((v) => v.impact === 'serious' || v.impact === 'critical')
-    .map((v) => `${label}: ${v.id}: ${v.help} (${v.nodes.map((n) => n.target.join(' ')).join(', ')})`)
-  expect(blocking).toEqual([])
+  expect(await axeViolations(page, label)).toEqual([])
 }
 
 const L37 = 'L37-gerade-bluetenzahl'
 
 test('an acceptor level is solved in the DEA table and all example words are judged', async ({ page }) => {
+  // The before/after of the new help stage is on the introduction of the level (ADR-046).
+  await page.goto(`/#/learn/${L37}/intro`)
+  await expect(page.getByRole('heading', { level: 1, name: 'Neu in diesem Level' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Neue Hilfestufe in der Tabelle' })).toBeVisible()
   await openLevel(page, L37)
   await expect(page.getByRole('list', { name: 'Beispielwörter' })).toBeVisible()
-  await expect(page.getByText('Neu in diesem Level')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Einführung noch einmal ansehen' })).toBeVisible()
   await table(page, L37)
   await page.getByRole('button', { name: 'Zustand hinzufügen' }).first().click()
   const cell = (symbol: string, state: string) => page.getByLabel(`Bei „${symbol}“ in „${state}“`)
@@ -66,6 +61,11 @@ test('an acceptor level is solved in the DEA table and all example words are jud
   await page.getByRole('button', { name: /Wörter testen/ }).click()
   await expect(page.getByText('Level geschafft!')).toBeVisible()
   await stayAfterCompletion(page)
+  // As in the tutorial test below: after testing, the sticky view tabs on phones cover the test bar,
+  // which axe counts as a too small target. Check the page from its top.
+  await page.evaluate(() => {
+    window.scrollTo(0, 0)
+  })
   await expectAccessible(page, 'acceptor level')
 })
 
