@@ -1,5 +1,6 @@
-// Transition table of an acceptor (PD-012, concept §3.4 and §5.6): one row per state, one column per
-// symbol of the alphabet and one for the end of the word. The help stage decides what is shown;
+// Transition table of an acceptor (PD-012, concept §3.4 and §5.6): one card per state with one field
+// per symbol of the alphabet and one for the end of the word; the fields wrap, so no horizontal
+// scrolling is needed (owner feedback). The help stage decides what is shown;
 // "Mehr Hilfe anzeigen" can only add scaffolding. Same model as the graph.
 import type { AcceptorContext } from '../../core/acceptor'
 import { transitionMatches } from '../../core/automaton'
@@ -11,6 +12,7 @@ import type { AcceptorView } from '../../state/acceptor-help'
 import type { ProgramEditorStoreApi } from '../../state/hooks'
 import { Icon } from '../icons'
 import { symbolLabel } from './acceptor-labels'
+import { SymbolGlyph } from '../simulation/WordBar'
 import { StateNameInput } from './controls'
 import type { ActiveMarks } from './TransitionTable'
 
@@ -75,14 +77,20 @@ export function SymbolTargetSelect({
 }
 
 function SymbolCell(props: Props & { state: AutomatonState; symbol: WordSymbol }) {
-  const { automaton, active, state, symbol } = props
+  const { automaton, context, active, state, symbol } = props
   const rule = ruleFor(automaton, state.id, symbol)
   const used =
     active.transitionId !== undefined && rule?.id === active.transitionId && active.symbol === symbol
   return (
-    <td className={`symbol-cell${rule === undefined ? ' is-missing' : ''}${used ? ' is-last-rule' : ''}`}>
+    <div
+      className={`acceptor-rule symbol-cell${rule === undefined ? ' is-missing' : ''}${used ? ' is-last-rule' : ''}`}
+    >
+      <span className="acceptor-rule-label" aria-hidden="true">
+        <SymbolGlyph symbol={symbol} />
+        {t('acceptor.table.onSymbol', { symbol: symbolLabel(symbol, context.alphabet) })}
+      </span>
       <SymbolTargetSelect {...props} />
-    </td>
+    </div>
   )
 }
 
@@ -126,11 +134,17 @@ function EndCell(props: Props & { state: AutomatonState }) {
   const { view, active, state } = props
   const used = active.endOfWord === true && active.stateId === state.id
   return (
-    <td
-      className={`end-cell${state.accepting === undefined && view.endOpenAllowed ? ' is-open' : ''}${used ? ' is-last-rule' : ''}`}
+    <div
+      className={`acceptor-rule end-cell${state.accepting === undefined && view.endOpenAllowed ? ' is-open' : ''}${used ? ' is-last-rule' : ''}`}
     >
+      {view.endAsRule && (
+        <span className="acceptor-rule-label" aria-hidden="true">
+          <Icon name="flag" />
+          {t('acceptor.table.atEnd')}
+        </span>
+      )}
       <EndOfWordControl {...props} />
-    </td>
+    </div>
   )
 }
 
@@ -207,75 +221,56 @@ export function AcceptorTable(props: Props) {
       <p className="muted read-rule">
         {view.endAsRule ? t('acceptor.table.readRuleEnd') : t('acceptor.table.readRuleMark')}
       </p>
-      <div className="table-scroll">
-        <table className="rules-table acceptor-table">
-          <caption>{t('acceptor.table.caption')}</caption>
-          <thead>
-            <tr>
-              <th scope="col">{t('acceptor.table.state')}</th>
-              <th scope="col">{t('program.isStart')}</th>
-              {context.alphabet.map((symbol) => (
-                <th scope="col" key={symbol}>
-                  {t('acceptor.table.onSymbol', { symbol: symbolLabel(symbol, context.alphabet) })}
-                </th>
-              ))}
-              <th scope="col">{view.endAsRule ? t('acceptor.table.atEnd') : t('acceptor.acceptingState')}</th>
-              <th scope="col">
-                <span className="visually-hidden">{t('program.columnDelete')}</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {automaton.states.map((state) => (
-              <tr
-                key={state.id}
-                data-state-id={state.id}
-                className={`${active.stateId === state.id ? 'is-active' : ''}${state.accepting === true ? ' is-accepting' : ''}`}
+      <ul className="acceptor-states" aria-label={t('acceptor.table.caption')}>
+        {automaton.states.map((state) => (
+          <li
+            key={state.id}
+            data-state-id={state.id}
+            className={`acceptor-state${active.stateId === state.id ? ' is-active' : ''}${state.accepting === true ? ' is-accepting' : ''}`}
+          >
+            <div className="acceptor-state-header">
+              <StateNameInput store={store} automaton={automaton} stateId={state.id} />
+              {active.stateId === state.id && (
+                <span className="badge active-badge">{t('program.active')}</span>
+              )}
+              {!view.endAsRule && state.accepting === true && (
+                <span className="badge accepting-badge" aria-hidden="true">
+                  {t('acceptor.yesBadge')}
+                </span>
+              )}
+              <label className="check-chip">
+                <input
+                  type="radio"
+                  name="start-state"
+                  checked={automaton.startStateId === state.id}
+                  aria-label={t('acceptor.table.startFor', { state: state.name })}
+                  onChange={() => {
+                    s().setStart(state.id)
+                  }}
+                />
+                <span aria-hidden="true">{t('program.isStart')}</span>
+              </label>
+              <button
+                type="button"
+                className="mini-button"
+                aria-label={t('program.deleteStateLabel', { state: state.name })}
+                title={t('program.deleteStateLabel', { state: state.name })}
+                onClick={() => {
+                  s().removeState(state.id)
+                }}
               >
-                <th scope="row">
-                  <StateNameInput store={store} automaton={automaton} stateId={state.id} />
-                  {active.stateId === state.id && (
-                    <span className="badge active-badge">{t('program.active')}</span>
-                  )}
-                  {!view.endAsRule && state.accepting === true && (
-                    <span className="badge accepting-badge" aria-hidden="true">
-                      {t('acceptor.yesBadge')}
-                    </span>
-                  )}
-                </th>
-                <td>
-                  <input
-                    type="radio"
-                    name="start-state"
-                    checked={automaton.startStateId === state.id}
-                    aria-label={t('acceptor.table.startFor', { state: state.name })}
-                    onChange={() => {
-                      s().setStart(state.id)
-                    }}
-                  />
-                </td>
-                {context.alphabet.map((symbol) => (
-                  <SymbolCell key={symbol} {...props} state={state} symbol={symbol} />
-                ))}
-                <EndCell {...props} state={state} />
-                <td>
-                  <button
-                    type="button"
-                    className="mini-button"
-                    aria-label={t('program.deleteStateLabel', { state: state.name })}
-                    title={t('program.deleteStateLabel', { state: state.name })}
-                    onClick={() => {
-                      s().removeState(state.id)
-                    }}
-                  >
-                    <Icon name="trash" />
-                  </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+                <Icon name="trash" />
+              </button>
+            </div>
+            <div className="acceptor-rules">
+              {context.alphabet.map((symbol) => (
+                <SymbolCell key={symbol} {...props} state={state} symbol={symbol} />
+              ))}
+              <EndCell {...props} state={state} />
+            </div>
+          </li>
+        ))}
+      </ul>
       {missing > 0 && (
         <div className="trap-hint">
           <p className="muted">

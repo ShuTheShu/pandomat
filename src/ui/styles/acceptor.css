@@ -170,21 +170,6 @@
 }
 
 /* --- DEA table ------------------------------------------------------------------------------------ */
-.acceptor-table td,
-.acceptor-table th {
-  vertical-align: middle;
-}
-
-.acceptor-table tr.is-active th[scope='row'] {
-  border-left: 5px solid #1f4f9c;
-}
-
-.acceptor-table tr.is-accepting th[scope='row'] .state-name-input {
-  box-shadow:
-    0 0 0 3px #fbf8f2,
-    0 0 0 5px var(--color-moss-dark);
-}
-
 .symbol-cell-body {
   display: flex;
   flex-wrap: wrap;
@@ -381,7 +366,80 @@
 
 /* Touch targets of at least 44 px (PD-010) for the selects of the acceptor editors. */
 .bed-settings select,
-.words-editor select,
-.acceptor-table select {
+.words-editor select {
   min-height: var(--touch-target);
+}
+
+/* --- DEA table as one card per state (no horizontal scrolling) ---------------------------------- */
+.acceptor-states {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.acceptor-state {
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--color-sand);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.acceptor-state.is-active {
+  border-color: #1f4f9c;
+  border-left-width: 6px;
+}
+
+.acceptor-state.is-accepting .state-name-input {
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 0 5px var(--color-moss-dark);
+}
+
+.acceptor-state-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.acceptor-state-header .state-name-input {
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+
+.acceptor-rules {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.acceptor-rule {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--space-1) var(--space-2);
+  border-radius: 10px;
+  background: var(--color-cream);
+}
+
+.acceptor-rule-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.acceptor-rule-label .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.acceptor-rule select {
+  width: 100%;
+  min-height: var(--touch-target);
+  font: inherit;
 }
