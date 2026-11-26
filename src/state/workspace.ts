@@ -63,6 +63,11 @@ export interface WorkspaceDeps {
   readonly projects: StoreApi<ProjectLibraryStore>
 }
 
+/** Everything about a level that shapes its session: kind of task, given programs, locks, limits. */
+function taskShape(level: Level): string {
+  return JSON.stringify([level.task, level.start, level.locks, level.maxStates, level.offerSplit])
+}
+
 export function createWorkspace(deps: WorkspaceDeps): Workspace {
   const { library, progress, projects } = deps
   const sessions = new Map<string, LevelSession>()
@@ -280,6 +285,20 @@ export function createWorkspace(deps: WorkspaceDeps): Workspace {
         if (projectId === id) workspace.dropLevelSession(levelId)
     },
   }
+
+  // A new kind of task, start program, locks or questions need a new session (read-only, locks,
+  // start program): an open one is dropped and built again on the next visit (PD-034).
+  library.subscribe((state, previous) => {
+    for (const levelId of [...sessions.keys()]) {
+      const before = findLevel(previous, levelId)?.level
+      const after = findLevel(state, levelId)?.level
+      if (
+        before !== after &&
+        (after === undefined || before === undefined || taskShape(before) !== taskShape(after))
+      )
+        workspace.dropLevelSession(levelId)
+    }
+  })
 
   // A removed project must not be written back by a still-open editor.
   projects.subscribe((state, previous) => {

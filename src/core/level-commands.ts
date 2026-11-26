@@ -9,7 +9,12 @@ import {
   levelMode,
   type AcceptorSpec,
   type AcceptorStage,
+  type Automaton,
+  type EditLocks,
   type Level,
+  type LevelStart,
+  type LevelTask,
+  type Question,
   type LevelMetadata,
   type LevelMode,
   type SuccessCriterion,
@@ -109,8 +114,180 @@ export function setMode(level: Level, mode: LevelMode): Level {
     next.mode = mode
     // Only programs have rules; direct control and acceptors do not (PD-011).
     delete next.maxActionsPerRule
+    delete next.offerSplit
   }
+  // Direct control has no program: no start program, locks, state limit or task (PD-034).
+  if (mode === 'direct') return withoutTaskFields(next)
   return next
+}
+
+type Mutable<T> = { -readonly [K in keyof T]: T[K] }
+
+function withoutTaskFields(level: Level): Level {
+  const next: Mutable<Level> = { ...level }
+  delete next.start
+  delete next.locks
+  delete next.maxStates
+  delete next.offerSplit
+  delete next.task
+  return next
+}
+
+/** The kind of task of an own level (PD-034, ADR-100); `build` with `start` for fix/complete/continue. */
+export type TaskChoice = 'build' | LevelStart['purpose'] | LevelTask['type']
+
+/**
+ * „Lösungsweg“: changes the kind of task. A start program, locks and questions that no longer fit
+ * are removed; `program` is the given program a new start, question or comparison begins with. A
+ * distinguish level has no example words (the learner finds the word).
+ */
+export function setTaskChoice(level: Level, choice: TaskChoice, program: Automaton): Level {
+  const base: Mutable<Level> = { ...withoutTaskFields(level) }
+  if (level.maxActionsPerRule !== undefined) base.maxActionsPerRule = level.maxActionsPerRule
+  switch (choice) {
+    case 'build':
+      return base
+    case 'fix':
+    case 'complete':
+    case 'continue':
+      return {
+        ...base,
+        ...(level.maxStates === undefined ? {} : { maxStates: level.maxStates }),
+        ...(level.offerSplit === undefined ? {} : { offerSplit: level.offerSplit }),
+        start: {
+          purpose: choice,
+          automaton: level.start?.automaton ?? program,
+          ...(choice === 'continue' ? { fromLevel: level.start?.fromLevel ?? '' } : {}),
+        },
+        ...(level.locks === undefined ? {} : { locks: level.locks }),
+      }
+    case 'predict': {
+      const first = testCasesOfLevel(level)[0]
+      const kind: Question['kind'] = levelMode(level) === 'acceptor' ? 'verdict' : 'endCell'
+      const questions =
+        level.task?.type === 'predict'
+          ? level.task.questions
+          : [{ id: 'q1', kind, ...(first === undefined ? {} : { testCaseId: first }) }]
+      return { ...base, task: { type: 'predict', program: predictProgramOf(level) ?? program, questions } }
+    }
+    case 'distinguish': {
+      const programs =
+        level.task?.type === 'distinguish' ? level.task.programs : ([program, program] as const)
+      const names = level.task?.type === 'distinguish' ? level.task.names : (['A', 'B'] as const)
+      const acceptor = base.acceptor === undefined ? undefined : { ...base.acceptor, words: [] }
+      return {
+        ...base,
+        ...(acceptor === undefined ? {} : { acceptor }),
+        task: { type: 'distinguish', programs, names },
+      }
+    }
+  }
+}
+
+const testCasesOfLevel = (level: Level): string[] =>
+  level.acceptor === undefined ? level.testCases.map((tc) => tc.id) : level.acceptor.words.map((w) => w.id)
+
+const predictProgramOf = (level: Level): Automaton | undefined =>
+  level.task?.type === 'predict' ? level.task.program : undefined
+
+/** The start program of a fix, complete or continue level; locks by id that no longer exist are dropped. */
+export function setStartProgram(level: Level, automaton: Automaton): Level {
+  if (level.start === undefined) throw new Error(`setStartProgram: ${level.id} has no start program`)
+  const states = new Set(automaton.states.map((s) => s.id))
+  const rules = new Set(automaton.transitions.map((t) => t.id))
+  const locks = level.locks === undefined ? undefined : pruneLocks(level.locks, states, rules)
+  const next: Mutable<Level> = { ...level, start: { ...level.start, automaton } }
+  if (locks === undefined) delete next.locks
+  else next.locks = locks
+  return next
+}
+
+function pruneLocks(locks: EditLocks, states: Set<string>, rules: Set<string>): EditLocks | undefined {
+  const lockedStates = (locks.lockedStates ?? []).filter((id) => states.has(id))
+  const lockedRules = (locks.lockedRules ?? []).filter((id) => rules.has(id))
+  const next = {
+    ...(locks.editable === undefined ? {} : { editable: locks.editable }),
+    ...(lockedStates.length === 0 ? {} : { lockedStates }),
+    ...(lockedRules.length === 0 ? {} : { lockedRules }),
+  }
+  return Object.keys(next).length === 0 ? undefined : next
+}
+
+/** „Baut auf Level … auf“ (ADR-097). */
+export function setFromLevel(level: Level, fromLevel: string): Level {
+  if (level.start?.purpose !== 'continue')
+    throw new Error(`setFromLevel: ${level.id} is not a continue level`)
+  return { ...level, start: { ...level.start, fromLevel } }
+}
+
+/** What may change and which states stay exactly as given (ADR-096); empty locks are removed. */
+export function setLocks(level: Level, locks: EditLocks): Level {
+  const next: Mutable<Level> = { ...level }
+  const pruned = pruneLocks(locks, new Set(locks.lockedStates), new Set(locks.lockedRules))
+  if (pruned === undefined) delete next.locks
+  else next.locks = pruned
+  return next
+}
+
+/** „Höchstens n Zustände“ (ADR-101); `undefined` removes the limit. */
+export function setMaxStates(level: Level, max: number | undefined): LevelEdit {
+  const next: Mutable<Level> = { ...level }
+  if (max === undefined) delete next.maxStates
+  else if (!Number.isInteger(max) || max < 1 || max > LIMITS.statesMax)
+    return limit('statesMax', LIMITS.statesMax, { kind: 'level', id: level.id })
+  else next.maxStates = max
+  return ok(next)
+}
+
+/** „In Einzelschritte aufteilen“ offered (`true`, the default) or not (ADR-101). */
+export function setOfferSplit(level: Level, offer: boolean): Level {
+  const next: Mutable<Level> = { ...level }
+  if (offer) delete next.offerSplit
+  else next.offerSplit = false
+  return next
+}
+
+/** The given program of a predict level or one of the two acceptors of a distinguish level. */
+export function setTaskProgram(level: Level, automaton: Automaton, index: 0 | 1 = 0): Level {
+  const task = level.task
+  if (task?.type === 'predict') return { ...level, task: { ...task, program: automaton } }
+  if (task?.type === 'distinguish') {
+    const programs =
+      index === 0 ? ([automaton, task.programs[1]] as const) : ([task.programs[0], automaton] as const)
+    return { ...level, task: { ...task, programs } }
+  }
+  throw new Error(`setTaskProgram: ${level.id} has no given program`)
+}
+
+export function setDistinguishName(level: Level, index: 0 | 1, name: string): Level {
+  const task = level.task
+  if (task?.type !== 'distinguish')
+    throw new Error(`setDistinguishName: ${level.id} is not a distinguish level`)
+  const trimmed = name.trim().slice(0, 40)
+  if (trimmed === '') return level
+  const names = index === 0 ? ([trimmed, task.names[1]] as const) : ([task.names[0], trimmed] as const)
+  return { ...level, task: { ...task, names } }
+}
+
+function editQuestions(level: Level, fn: (qs: readonly Question[]) => readonly Question[]): Level {
+  const task = level.task
+  if (task?.type !== 'predict') throw new Error(`level command: ${level.id} is not a predict level`)
+  return { ...level, task: { ...task, questions: fn(task.questions) } }
+}
+
+/** „Frage hinzufügen“: at most 10 questions (ADR-098). */
+export function addQuestion(level: Level, question: Question): LevelEdit {
+  const count = level.task?.type === 'predict' ? level.task.questions.length : 0
+  if (count >= 10) return limit('questionsMax', 10, { kind: 'level', id: level.id })
+  return ok(editQuestions(level, (qs) => [...qs, question]))
+}
+
+export function updateQuestion(level: Level, question: Question): Level {
+  return editQuestions(level, (qs) => qs.map((q) => (q.id === question.id ? question : q)))
+}
+
+export function removeQuestion(level: Level, id: string): Level {
+  return editQuestions(level, (qs) => qs.filter((q) => q.id !== id))
 }
 
 /** "Nur eine Aktion pro Regel" (PD-011): `undefined` allows action sequences again. */
@@ -263,6 +440,12 @@ export function levelSemantics(level: Level): string {
       ...(level.acceptor === undefined ? [] : [level.acceptor]),
       // Allowing fewer actions per rule changes which programs pass (PD-011).
       ...(level.maxActionsPerRule === undefined ? [] : [{ maxActionsPerRule: level.maxActionsPerRule }]),
+      // Task type, start program, locks, questions and the state limit decide success too (ADR-100).
+      ...(level.task === undefined ? [] : [{ task: level.task }]),
+      ...(level.start === undefined ? [] : [{ start: level.start }]),
+      ...(level.locks === undefined ? [] : [{ locks: level.locks }]),
+      ...(level.maxStates === undefined ? [] : [{ maxStates: level.maxStates }]),
+      ...(level.offerSplit === undefined ? [] : [{ offerSplit: level.offerSplit }]),
     ],
   )
 }
@@ -280,6 +463,8 @@ const STARTER_WORDS: readonly WordEntry[] = [
  * worlds; switching back starts with one empty main world. The caller warns before data is lost.
  */
 export function setLevelKind(level: Level, mode: LevelMode, mainName: string, world: World): Level {
+  // Given programs are of the old kind: the task starts again as „Programm bauen“ (PD-034).
+  if ((mode === 'acceptor') !== (level.acceptor !== undefined)) level = withoutTaskFields(level)
   if (mode === 'acceptor') {
     if (level.acceptor !== undefined) return level
     return {

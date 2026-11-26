@@ -21,7 +21,17 @@ import { levelMode, type Level, type LevelMode } from '../../core/types'
 import { createWorld } from '../../core/world-commands'
 import { formatDiagnostic, t } from '../../i18n'
 import { exportDocument } from '../../state/files'
-import { levelLibrary, navigationStore, testWorldEditor, useLevelLibrary } from '../../state/hooks'
+import {
+  levelLibrary,
+  levelSession,
+  navigationStore,
+  testWorldEditor,
+  useLevelLibrary,
+  useProgramEditor,
+} from '../../state/hooks'
+import { currentAutomaton } from '../../state/program-editor'
+import { authoringDiagnostics } from '../../state/task-authoring'
+import { TaskEditor } from './TaskEditor'
 import { findLevel, solvability } from '../../state/level-library'
 import { formatRoute } from '../../state/navigation'
 import { Icon } from '../icons'
@@ -33,6 +43,20 @@ import { WordsEditor } from './WordsEditor'
 import '../styles/world-editor.css'
 import '../styles/sandbox.css'
 import '../styles/levels.css'
+
+/** The task editor with the program of „Ausprobieren“ as the start of new given programs. */
+function TaskEditorFor({
+  levelId,
+  level,
+  edit,
+}: {
+  readonly levelId: string
+  readonly level: Level
+  readonly edit: (fn: (level: Level) => ReturnType<typeof setMetadata>) => void
+}) {
+  const tryOut = useProgramEditor(levelSession(levelId).program, currentAutomaton)
+  return <TaskEditor level={level} edit={edit} tryOutProgram={tryOut} />
+}
 
 function nextTestCaseId(level: Level): string {
   for (let n = 2; ; n++) {
@@ -81,7 +105,13 @@ export function LevelEditorPage({ levelId }: { readonly levelId: string }) {
 
   const { level } = entry
   const testCase = level.testCases.find((tc) => tc.id === selected) ?? level.testCases[0]
-  const report = validateLevel(level)
+  const base = validateLevel(level)
+  // Checks that need runs of the given programs (PD-034): undefined questions, a start that solves.
+  const extra = authoringDiagnostics(level)
+  const report = {
+    errors: [...base.errors, ...extra.filter((d) => d.severity === 'error')],
+    warnings: [...base.warnings, ...extra.filter((d) => d.severity === 'warning')],
+  }
   const worldName = (id: string | undefined) => {
     const word = level.acceptor?.words.findIndex((w) => w.id === id) ?? -1
     if (word >= 0) return t('acceptor.editor.wordName', { n: word + 1 })
@@ -242,7 +272,11 @@ export function LevelEditorPage({ levelId }: { readonly levelId: string }) {
         />
       </section>
 
-      {level.acceptor !== undefined && <WordsEditor level={level} edit={edit} />}
+      {levelMode(level) !== 'direct' && <TaskEditorFor levelId={levelId} level={level} edit={edit} />}
+
+      {level.acceptor !== undefined && level.task?.type !== 'distinguish' && (
+        <WordsEditor level={level} edit={edit} />
+      )}
 
       {level.acceptor === undefined && (
         <section className="editor-card" aria-labelledby="worlds-edit-heading">

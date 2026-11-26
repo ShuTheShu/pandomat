@@ -246,7 +246,11 @@ function taskDiagnostics(level: Level): Diagnostic[] {
   const start = level.start
   if (start !== undefined) {
     errors.push(...givenProgramErrors(level, 'start', start.automaton, false))
-    if ((start.purpose === 'continue') !== (start.fromLevel !== undefined) || start.fromLevel === level.id)
+    if (
+      (start.purpose === 'continue') !== (start.fromLevel !== undefined) ||
+      start.fromLevel === level.id ||
+      start.fromLevel === ''
+    )
       errors.push(mismatch('fromLevel'))
     const missing = level.locks === undefined ? [] : missingLockTargets(start.automaton, level.locks)
     if (missing.length > 0)
