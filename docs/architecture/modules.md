@@ -112,7 +112,10 @@ Pure functions over immutable data. No imports outside `core`.
 | [`actions.ts`](../../src/core/actions.ts) | `applyAction`, atomic `applyActions` (a rule's action sequence) with rollback. |
 | [`automaton.ts`](../../src/core/automaton.ts) | Rule matching, overlap, two-phase `validateAutomaton(automaton, acceptorContext, programRules)`, `ProgramRules`, `openCasesOf`. |
 | [`acceptor.ts`](../../src/core/acceptor.ts) | `acceptorRules(stage)`, beds (`wordWorld`), end-of-word verdicts. |
-| [`level.ts`](../../src/core/level.ts) | `validateLevel`, `evaluateCriterion`, `testCasesOf`, `acceptorContextOf`, `programRulesOf`. |
+| [`level.ts`](../../src/core/level.ts) | `validateLevel` (including the task-type fields), `levelRequirements`, `evaluateCriterion`, `testCasesOf`, `acceptorContextOf`, `programRulesOf`. |
+| [`locks.ts`](../../src/core/locks.ts) | Changes against a start program by kind, lock checks, „geändert“ targets (ADR-096). |
+| [`acceptor-equivalence.ts`](../../src/core/acceptor-equivalence.ts) | Do two acceptors agree on every word? Shortest distinguishing word (ADR-099). |
+| [`answers.ts`](../../src/core/answers.ts) | Shared answer forms of predict questions (ADR-098). |
 | [`automaton-commands.ts`](../../src/core/automaton-commands.ts), [`world-commands.ts`](../../src/core/world-commands.ts), [`level-commands.ts`](../../src/core/level-commands.ts) | Editor commands `(document, args) => result` used by all editors ([ADR-022](../decisions/ADR-022-editor-undo-and-layout.md)). |
 | [`diagnostics.ts`](../../src/core/diagnostics.ts) | Diagnostic codes, severity, targets. |
 | [`limits.ts`](../../src/core/limits.ts) | All size and import limits (PD-007), id pattern, `STOP_STATE_ID`. |
@@ -127,6 +130,8 @@ Imports only `core`; same purity rules. [`step.ts`](../../src/simulation/step.ts
 [`headless.ts`](../../src/simulation/headless.ts) (run to completion),
 [`acceptor-run.ts`](../../src/simulation/acceptor-run.ts) (end of word),
 [`level-checker.ts`](../../src/simulation/level-checker.ts),
+[`prediction.ts`](../../src/simulation/prediction.ts) (computed answers of predict questions),
+[`distinguish.ts`](../../src/simulation/distinguish.ts) (checks of distinguish levels),
 [`trail.ts`](../../src/simulation/trail.ts) (paw trail). The clock that drives a running simulation
 lives in `state`. Details: [simulation.md](simulation.md).
 

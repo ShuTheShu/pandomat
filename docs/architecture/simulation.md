@@ -151,8 +151,10 @@ world and the recorded actions up to the shown step.
 
 ## Level checker
 
-[`checkLevel(level, automaton)`](../../src/simulation/level-checker.ts) runs one unchanged automaton
-on every test world of a level, headless and in the level's order:
+[`checkLevel(level, automaton, { start })`](../../src/simulation/level-checker.ts) runs one unchanged
+automaton on every test world of a level, headless and in the level's order. Broken locks and too many
+states are reported as `openItems` and also block completion (see
+[Further task types](#further-task-types)):
 
 ```mermaid
 flowchart TD
@@ -189,6 +191,38 @@ flowchart TD
 - The same checker decides solvability of custom levels (`solvability()` in
   [`level-library.ts`](../../src/state/level-library.ts)) and, in CI, that every built-in level's
   reference automaton passes ([`tests/golden/reference-levels.test.ts`](../../tests/golden/reference-levels.test.ts)).
+
+## Further task types
+
+Predict and distinguish levels are not checked by `checkLevel` but by their own entry points, which
+use the same `runToCompletion` (PD-034):
+
+```mermaid
+flowchart LR
+  subgraph build["build levels"]
+    cl["checkLevel(level, automaton, { start })"] --> req["levelRequirements:<br/>locks, maxStates → openItems"]
+  end
+  subgraph predict["predict levels"]
+    cp["checkPrediction(level, answers)"] --> ea["expectedAnswer(level, question)"]
+    ea --> rc["runToCompletion(program, world, maxSteps,<br/>…, { detectCycles: true })"]
+  end
+  subgraph distinguish["distinguish levels"]
+    cd["checkDistinguish(level, answer)"] --> word["word: both verdicts by<br/>runToCompletion on the bed"]
+    cd --> same["same: acceptorsEquivalent<br/>(pair search in core)"]
+  end
+```
+
+- **Cycle proof** ([ADR-098](../decisions/ADR-098-predictions-with-computed-answers.md)): with
+  `detectCycles`, the headless runner remembers each configuration (state id and canonical world
+  without decoration). A repetition ends the run with `stepLimitExceeded` and `cycle: { from, length }`;
+  only then is „hört nie auf“ (never stops) the answer. Level checks run without it.
+- **Questions** ([`prediction.ts`](../../src/simulation/prediction.ts)): `expectedAnswer` returns the
+  answer as a short string or `QUESTION_UNDEFINED`; `normalizeAnswer` makes the learner's answer
+  comparable; `undefinedQuestions` is the check of the level editor and CI.
+- **Comparison** ([`distinguish.ts`](../../src/simulation/distinguish.ts)): a word answer is right if
+  both acceptors give verdicts and they differ; „Sie sagen immer dasselbe“ is right if the pair search
+  of [`acceptor-equivalence.ts`](../../src/core/acceptor-equivalence.ts) finds no word with different
+  answers. `distinguishSolution` gives the shortest distinguishing word for CI and the editor.
 
 ## Acceptor runs and help stages
 

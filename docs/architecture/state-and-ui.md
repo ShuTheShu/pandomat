@@ -299,6 +299,45 @@ sequenceDiagram
   P-->>Save: diff schedules a progress write
 ```
 
+### Further task types in the session
+
+The level session is built differently per kind of task (PD-034):
+
+```mermaid
+flowchart TD
+  open["workspace.levelSession(levelId)"]
+  resolve{"start.purpose = continue?"}
+  snap["resolveStart: saved snapshot,<br/>else passing program of fromLevel (saved at once),<br/>else start.automaton"]
+  type{"taskType(level)"}
+  buildS["program editor: saved program or start program;<br/>start + locks gate every edit; offerSplit"]
+  predS["program editor read-only with task.program;<br/>answers, checked, revealed; QuestionCard"]
+  distS["two read-only editors (program, secondProgram);<br/>word in customWord; DistinguishPane"]
+  done["markCompleted: all worlds pass and no openItems /<br/>all questions right / correct comparison"]
+
+  open --> resolve
+  resolve -->|"yes"| snap --> type
+  resolve -->|"no"| type
+  type -->|"build"| buildS --> done
+  type -->|"predict"| predS --> done
+  type -->|"distinguish"| distS --> done
+```
+
+- [`workspace.ts`](../../src/state/workspace.ts) resolves the start of a „Baue weiter“ level
+  ([ADR-097](../decisions/ADR-097-start-from-a-previous-level.md)), saves answers with the level
+  project, offers `restartWithExample`, and drops an open session when the level's task fields change.
+- [`level-session.ts`](../../src/state/level-session.ts) keeps answers, checked results and revealed
+  questions; „Prüfen“ (`checkAnswer`) and „Ich weiß es nicht – zeig es mir“ (`revealAnswer`) select the
+  question's world and play the given program. Runs of a given program are never recorded as results.
+- [`task-authoring.ts`](../../src/state/task-authoring.ts) gives the level editor the checks that need
+  runs (`QUESTION_UNDEFINED`, `START_ALREADY_SOLVES`), live answers and the programs to take over; the
+  UI must not import `simulation` itself.
+- UI: [`QuestionCard.tsx`](../../src/ui/learn/QuestionCard.tsx) (one card per question; cells by two
+  selects or a tap on the world via `SimulationWorldPane`'s `pick`),
+  [`DistinguishPane.tsx`](../../src/ui/learn/DistinguishPane.tsx),
+  [`StartBanner.tsx`](../../src/ui/learn/StartBanner.tsx) (kind of task, what may change, origin and
+  restart) and [`TaskEditor.tsx`](../../src/ui/create/TaskEditor.tsx) („Lösungsweg“ in „Level
+  erstellen“).
+
 ## Profiles and preferences
 
 Profiles ([ADR-042](../decisions/ADR-042-local-profiles.md)) are not accounts. Each has its own

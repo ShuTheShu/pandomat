@@ -233,6 +233,72 @@ classDiagram
   `index` into the rule's action sequence (default 0; the index after the last action adds one;
   `guideTargetKey` gives `action-<state>-<rule>-<index>`).
 
+### Task types
+
+`mode` says which automaton and world a level uses; the optional `task` says what the learner does
+(PD-034, [ADR-100](../decisions/ADR-100-task-type-separate-from-mode.md)). `taskType(level)` is
+`build` (default), `predict` or `distinguish`.
+
+```mermaid
+classDiagram
+  class Level {
+    +LevelStart start
+    +EditLocks locks
+    +number maxStates
+    +boolean offerSplit
+    +LevelTask task
+  }
+  class LevelStart {
+    +string purpose
+    +Automaton automaton
+    +string fromLevel
+  }
+  class EditLocks {
+    +EditKind[] editable
+    +string[] lockedStates
+    +string[] lockedRules
+  }
+  class PredictTask {
+    +string type = predict
+    +Automaton program
+    +Question[] questions
+  }
+  class Question {
+    +string id
+    +QuestionKind kind
+    +string testCaseId
+    +number step
+  }
+  class DistinguishTask {
+    +string type = distinguish
+    +Automaton[2] programs
+    +string[2] names
+  }
+  Level *-- "0..1" LevelStart
+  Level *-- "0..1" EditLocks
+  Level *-- "0..1" PredictTask
+  Level *-- "0..1" DistinguishTask
+  PredictTask *-- "1..10" Question
+```
+
+- **Build levels with a start program** (`start.purpose`: `fix` „Finde den Fehler“, `complete`
+  „Ergänze das Programm“, `continue` „Baue weiter“) begin with `start.automaton` instead of an empty
+  program. `continue` also names `fromLevel`, whose passing learner program is taken over
+  ([ADR-097](../decisions/ADR-097-start-from-a-previous-level.md)).
+- **Locks** ([`locks.ts`](../../src/core/locks.ts), [ADR-096](../decisions/ADR-096-start-programs-and-edit-locks.md))
+  compare the program with the start program by state and rule id. `programChanges` names one
+  `EditKind` per change; `locksRespected` turns forbidden ones into `LOCKED_PART_CHANGED`.
+- **Requirements** (`levelRequirements`): broken locks and more states than `maxStates`
+  ([ADR-101](../decisions/ADR-101-state-limit-and-split-tool-as-level-options.md)) block completion,
+  never a run. `offerSplit: false` hides „In Einzelschritte aufteilen“.
+- **Predict** levels ask questions about `task.program` on their test worlds or example words; the
+  answers are computed, never stored ([ADR-098](../decisions/ADR-098-predictions-with-computed-answers.md)).
+- **Distinguish** levels are acceptor levels without example words; the learner compares the two
+  acceptors ([ADR-099](../decisions/ADR-099-acceptor-equivalence-check.md),
+  [`acceptor-equivalence.ts`](../../src/core/acceptor-equivalence.ts)).
+- Level projects store the start snapshot of a `continue` level (`start`) and the answers of a
+  predict level (`answers`).
+
 ## Lessons and help
 
 A `Lesson` ([`lesson.ts`](../../src/core/lesson.ts)) holds the „Einführung“ (introduction page) of one
