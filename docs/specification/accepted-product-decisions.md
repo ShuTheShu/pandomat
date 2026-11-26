@@ -418,6 +418,7 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 - Identifiers do not change: the file type `.pgworld.json`, code names (`world`, `testCase`), i18n keys, routes and level ids stay, so saved projects, levels and progress stay valid. The glossary entry id becomes `testgarten`; glossary ids are content, not stored data.
 - Renaming the test worlds of the built-in levels („Hauptwelt“ → „Hauptgarten“, „Testwelt N“ → „Testgarten N“) keeps every level revision: a test world's name is display text and not part of the success rules (ADR-106). Learners see no „Neue Version verfügbar“.
 - Own levels created before this change keep the names they were given; new ones start with „Hauptgarten“ and „Testgarten N“.
+- Leftovers of PD-035/PD-036 fixed in the same pass: the introduction before L47 no longer promises that the guide shows every click without saying that it can be hidden („Anleitung ausblenden“ / „Anleitung zeigen“).
 
 ## Non-goals for version 1
 
