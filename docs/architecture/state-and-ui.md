@@ -1,0 +1,259 @@
+# State and UI
+
+Application state lives in Zustand stores in [`src/state/`](../../src/state/); React components in
+[`src/ui/`](../../src/ui/) read them through hooks and change them only through store actions. Every
+store is created with `zustand/vanilla`, so the logic is testable without React (the `dom` Vitest
+project runs `src/state/**/*.test.ts`). This page shows which store owns what, how the editors share
+one model, how navigation works and how a learner moves through a level.
+
+## Store map
+
+The long-lived stores are created once, from the data loaded at start-up, by `initializeAppState` in
+[`hooks.ts`](../../src/state/hooks.ts) (see [persistence.md](persistence.md#start-up)). Working
+stores (editors, simulations, level sessions) are created on demand by the workspace.
+
+```mermaid
+flowchart TD
+  subgraph app["AppState (created once, autosaved)"]
+    progress["progress<br/>progress.ts"]
+    library["level library<br/>level-library.ts"]
+    projects["project library<br/>projects.ts"]
+    storage["storage controller<br/>storage.ts"]
+    workspace["workspace<br/>workspace.ts"]
+  end
+  subgraph sandboxWs["sandbox workspace (active sandbox project)"]
+    sbWorld["world editor"]
+    sbProgram["program editor"]
+    sbSim["simulation"]
+    sbBed["bed (acceptor projects)"]
+  end
+  subgraph session["level session (one per opened level)"]
+    lsProgram["program editor"]
+    lsSim["simulation"]
+    lsSession["session: selected world,<br/>results, help, guide"]
+  end
+  workspace --> sandboxWs
+  workspace --> session
+  sbProgram -->|"save on change"| projects
+  sbWorld -->|"save on change"| projects
+  lsProgram -->|"onProgramChange"| projects
+  lsSession -->|"markStarted, markCompleted"| progress
+  session -->|"reads level"| library
+  progress --> storage
+  library --> storage
+  projects --> storage
+```
+
+| Store | File | Owns | Persisted |
+|---|---|---|---|
+| Progress | [`progress.ts`](../../src/state/progress.ts) | One entry per `(levelId, revision)`; `markStarted`, `markCompleted`, `merge` (never loses a completion), `reset`, `forget`. | IndexedDB `progress` |
+| Level library | [`level-library.ts`](../../src/state/level-library.ts) | Built-in levels (read-only, from `content`), custom levels, reference solutions; revision rule; `solvability`. | IndexedDB `levels`, `references` |
+| Project library | [`projects.ts`](../../src/state/projects.ts) | Sandbox and level projects by id; active sandbox id. | IndexedDB `projects`, `meta` |
+| Storage controller | [`storage.ts`](../../src/state/storage.ts) | Storage mode, save status, write queue, quarantine list, backup time. | `meta` (some fields) |
+| Workspace | [`workspace.ts`](../../src/state/workspace.ts) | The active sandbox and one level session per level; reset and retry of a level. | through projects |
+| Sandbox | [`sandbox.ts`](../../src/state/sandbox.ts), [`bed.ts`](../../src/state/bed.ts) | World editor, program editor, simulation and, for acceptor projects, the word, alphabet and stage. | through projects |
+| Level session | [`level-session.ts`](../../src/state/level-session.ts) | Program editor, simulation and session state of one level: selected world, results per world, hints shown, help topic, confirmed guide steps, own word. | program through projects; rest in memory |
+| Program editor | [`program-editor.ts`](../../src/state/program-editor.ts) | Undo history of the program document (automaton plus layout), selection, last rejection, acceptor context, offered sensors. | through the owner |
+| World editor | [`world-editor.ts`](../../src/state/world-editor.ts), [`test-world-editor.ts`](../../src/state/test-world-editor.ts) | Undo history of a world, tool, cursor, grid. The test-world variant writes back into a custom level. | through the owner |
+| Simulation | [`simulation.ts`](../../src/state/simulation.ts) | The current `Run`, speed, clock, step animation frames, direct-control practice copy. | no |
+| Navigation | [`navigation.ts`](../../src/state/navigation.ts) | Current route, synchronised with `location.hash`. | URL |
+| Profiles | [`profiles.ts`](../../src/state/profiles.ts) | Profile list, active profile, create, rename, delete, switch. | localStorage |
+| Demo | [`guide-demo.ts`](../../src/state/guide-demo.ts) | „Vorführung“ (demo): a throwaway level session that plays a level's guide. | no |
+| Small flags | [`onboarding.ts`](../../src/state/onboarding.ts), [`motion.ts`](../../src/state/motion.ts), [`acceptor-help.ts`](../../src/state/acceptor-help.ts), [`program-help.ts`](../../src/state/program-help.ts), [`lessons.ts`](../../src/state/lessons.ts) | Onboarding active, reduced motion, "Mehr Hilfe anzeigen" (show more help) for acceptors, help and lesson "seen" flags. | localStorage via `platform/preferences` |
+| App update | [`app-update.ts`](../../src/state/app-update.ts) | A waiting service worker version and its `activate` function. | no |
+
+Why a workspace object instead of one big store: sessions must survive page changes (a learner can
+leave a level and come back to the same debugger position), but each level needs its own program,
+simulation and results. The workspace keeps them in a map keyed by level id and wires each one to
+the project library, so autosave sees only document changes.
+
+## How the UI reads state
+
+[`hooks.ts`](../../src/state/hooks.ts) is the only bridge between React and the stores:
+
+- **Hooks with selectors** for reactive reads: `useProgramEditor(store, selector)`,
+  `useSimulation(store, selector)`, `useLevelSession`, `useLevelLibrary`, `useProgress`,
+  `useProjects`, `useStorage`, `useNavigation`, `useProfiles`, `useDemo`, `useAppUpdate` and others.
+  Selectors must return stable references; derived values that build new objects are memoised in
+  the state module (for example `programReport` and `simulationTrail` use `WeakMap` caches).
+- **Accessors** for non-reactive use in event handlers: `levelSession(levelId)`, `sandbox()`,
+  `levelLibrary()`, `progress()`, `navigationStore()`, `storageController()`.
+- **Use cases** that touch several stores and must be saved at once: `resetLearningPath()`,
+  `resetLevel(levelId)`, `retryLevelAlone(levelId)`, `watchDemo(levelId)`. Each ends with
+  `storageController().flush()` where a reload right afterwards must not bring old data back.
+
+Components receive store handles as props where several instances exist (a level page passes its
+session's program and simulation stores to `ProgramPane` and `DebuggerPanel`), so the same
+components serve the sandbox, levels, the demo and lesson examples.
+
+## Table and graph edit one model
+
+The transition table ([`TransitionTable.tsx`](../../src/ui/program/TransitionTable.tsx),
+[`AcceptorTable.tsx`](../../src/ui/program/AcceptorTable.tsx)) and the state diagram
+([`ProgramGraph.tsx`](../../src/ui/program/ProgramGraph.tsx) with
+[`SelectionDetails.tsx`](../../src/ui/program/SelectionDetails.tsx)) are two views of one program
+editor store ([ADR-009](../decisions/ADR-009-flow-and-table.md)).
+
+```mermaid
+flowchart LR
+  table["TransitionTable /<br/>AcceptorTable"]
+  graph["ProgramGraph +<br/>SelectionDetails"]
+  controls["controls.tsx<br/>shared form controls"]
+  store["program editor store<br/>DocumentHistory of ProgramDocument"]
+  commands["core/automaton-commands.ts"]
+  report["programReport()<br/>memoised validateAutomaton"]
+  table --> controls
+  graph --> controls
+  controls -->|"setCondition, setAction, setTarget, ..."| store
+  graph -->|"moveNode, arrange"| store
+  store --> commands
+  store --> report
+  report --> table
+  report --> graph
+```
+
+- A `ProgramDocument` is `{ automaton, layout }`. Every edit calls a pure command from
+  [`automaton-commands.ts`](../../src/core/automaton-commands.ts); a rejected command (for example
+  removing the last state) is kept as `rejection` and shown, without changing the document.
+- **Undo/redo** ([`document-history.ts`](../../src/state/document-history.ts),
+  [ADR-022](../decisions/ADR-022-editor-undo-and-layout.md)) stores whole immutable versions, at most
+  `LIMITS.undoHistoryMax` (100). Commits with the same `gesture` key (one drag, one painted stroke)
+  merge into one entry. Undo history is per document, never persisted, and independent of the
+  simulation history.
+- The layout never changes the automaton or its semantic form, so moving nodes keeps test results
+  valid. While no node was moved, `layoutOf` arranges the diagram automatically
+  ([rendering.md](rendering.md#state-diagram)).
+- On phones the table is the main editor and the graph is one tab further
+  ([ADR-010](../decisions/ADR-010-mobile-table-first.md)).
+- Learning-path levels offer only the sensors introduced so far (`availableSensors`, from
+  `sensorsAvailableAt` in [`learn-path.ts`](../../src/state/learn-path.ts)) and hide „Blüte?“ where
+  no white blossoms occur.
+
+## The debugger works on immutable snapshots
+
+[`DebuggerPanel.tsx`](../../src/ui/simulation/DebuggerPanel.tsx) and
+[`SimulationWorldPane.tsx`](../../src/ui/simulation/SimulationWorldPane.tsx) render only
+`run.snapshot`, `run.history` and `run.config` (the frozen copy of automaton and world made by
+`createRun`). The world pane shows the running snapshot if a run exists, otherwise the practice copy
+of direct control, otherwise the read-only base world. Editing the program while a run exists marks
+the run stale instead of changing it, so what the debugger shows always belongs to the program that
+produced it ([ADR-030](../decisions/ADR-030-sandbox-program-editors-and-debugger.md)). The active rule
+is highlighted in table and graph from `snapshot.lastStep`.
+
+## Navigation
+
+There is no router library ([ADR-024](../decisions/ADR-024-navigation-without-router.md)). The route
+is a typed union in [`navigation.ts`](../../src/state/navigation.ts); `parseHash` and `formatRoute`
+convert between it and `location.hash`, and `syncWithHash` follows browser back and forward. Hash
+routing needs no server rewrite rules, which keeps static hosting and the offline shell simple.
+
+| Hash | Route | Page |
+|---|---|---|
+| `#/` | `home` | `HomePage` |
+| `#/learn` | `learn` | `LevelListPage` (path map and custom levels) |
+| `#/learn/<levelId>/intro` | `lesson` | `LessonPage` |
+| `#/learn/<levelId>/<view>` | `level` (`task`, `table`, `graph`, `debugger`) | `LevelPage` |
+| `#/book` | `book` | `BookPage` („Lernbuch“, the book of all introductions) |
+| `#/sandbox/<view>` | `sandbox` (`world`, `table`, `graph`, `debugger`) | `SandboxPage` |
+| `#/create`, `#/create/<levelId>` | `create`, `editLevel` | `CreateListPage`, `LevelEditorPage` |
+| `#/projects`, `#/settings` | `projects`, `settings` | `ProjectsPage`, `SettingsPage` |
+
+An unknown hash shows the home page with a hint (`unknownRoute`). Views are separate routes so that
+on narrow screens each view is a page of its own. [`App.tsx`](../../src/ui/App.tsx) maps routes to
+pages and loads every page except the home page with `React.lazy`, so PixiJS and React Flow are
+fetched only when a workspace opens. An app-level React error boundary is planned.
+
+## Learning flow
+
+```mermaid
+flowchart TD
+  map["PathMap on #/learn<br/>chapters, level stations, book stations"]
+  entry{"levelEntryRoute:<br/>not started and<br/>introduction not seen?"}
+  lesson["LessonPage<br/>theory, examples, Probier es aus"]
+  demo["Vorführung (demo)<br/>guide played in its own session"]
+  level["LevelPage<br/>TaskCard, LevelStage, program, debugger"]
+  help["HelpPanel (Hilfe)<br/>topics from helpTopics()"]
+  guide["GuidePanel<br/>tutorial steps or next step"]
+  test["Diese Welt testen /<br/>Alle Welten testen"]
+  done{"level completed<br/>during this visit?"}
+  dialog["LevelCompleteDialog (Geschafft!)<br/>next main level or stay"]
+  alone["TryAlone<br/>if neededMuchHelp()"]
+
+  map --> entry
+  entry -->|"yes"| lesson
+  entry -->|"no"| level
+  lesson -->|"to the level"| level
+  lesson -->|"watch first"| demo
+  demo --> level
+  level --> help
+  help -->|"Ich komme gar nicht weiter"| guide
+  level --> guide
+  level --> test --> done
+  done -->|"yes"| dialog
+  dialog --> alone
+  dialog -->|"Weiter mit"| map
+  done -->|"no"| level
+```
+
+- **Path map** ([`PathMap.tsx`](../../src/ui/learn/PathMap.tsx),
+  [`path-layout.ts`](../../src/ui/learn/path-layout.ts)) is computed from `learn-path.json` alone;
+  introductions are book stations right before their level
+  ([ADR-048](../decisions/ADR-048-lessons-on-the-map-book-and-trying-alone.md)).
+- **Introductions** ([`LessonPage.tsx`](../../src/ui/learn/LessonPage.tsx),
+  [`lessons.ts`](../../src/state/lessons.ts)) come before a level that brings new terms, controls or a
+  new help stage ([ADR-046](../decisions/ADR-046-lessons-before-levels.md)). The first visit leads
+  through the page (`levelEntryRoute`); later visits open the level, whose task card links back.
+  Examples are real program editors that are never saved.
+- **„Hilfe“** ([`HelpPanel.tsx`](../../src/ui/learn/HelpPanel.tsx)) offers questions chosen by
+  `helpTopics()` in [`core/help.ts`](../../src/core/help.ts): the task in other words, a tip, the next
+  step, why a test failed, what an error means, how to build a program
+  ([ADR-047](../decisions/ADR-047-one-help-and-three-ways-in.md)).
+- **Guides** ([`GuidePanel.tsx`](../../src/ui/learn/GuidePanel.tsx)) point at elements marked with
+  `data-guide` attributes (`guideTargetKey`). The current step is computed from the program
+  (`currentGuideStep`); while testing, `runHint` replaces it with "watch", "resume", "debug",
+  "step" or "test all" ([ADR-041](../decisions/ADR-041-step-by-step-guides.md),
+  [ADR-043](../decisions/ADR-043-help-while-testing-and-level-restart.md)).
+- **Demo** (`watchDemo` → [`guide-demo.ts`](../../src/state/guide-demo.ts)) creates a separate
+  level session with a throwaway progress store and drives it with the real editor commands
+  (`followGuideStep`). While it plays, the level page shows the demo's session; the learner's own
+  session is untouched ([ADR-045](../decisions/ADR-045-tester-feedback-sensors-demo-table-touch.md)).
+- **Completion.** [`LevelCompleteDialog.tsx`](../../src/ui/learn/LevelCompleteDialog.tsx) opens only
+  when a built-in level becomes completed during the visit, and links to `nextMainLevel`.
+  [`TryAlone.tsx`](../../src/ui/learn/TryAlone.tsx) suggests solving again alone when
+  `neededMuchHelp()` says the learner used strong help at least twice.
+
+### Testing a world, end to end
+
+```mermaid
+sequenceDiagram
+  participant UI as LevelStage
+  participant LS as level session
+  participant Sim as simulation store
+  participant Run as simulation/run.ts
+  participant LC as level checker
+  participant P as progress store
+  participant AS as autosave
+  UI->>LS: testSelected()
+  LS->>P: markStarted(levelId, revision)
+  LS->>Sim: reset() then play()
+  Sim->>Run: createRun(config) then start(run)
+  loop every tick while running
+    Sim->>Run: stepForward(run)
+  end
+  Run-->>Sim: terminal snapshot
+  Sim-->>LS: subscription sees a new terminal snapshot
+  LS->>LC: checkTestCase or checkWord (headless)
+  LC-->>LS: TestCaseResult
+  LS->>LS: store result keyed by automatonKey and revision
+  LS->>P: markCompleted if every required world passed
+  P-->>AS: diff schedules a progress write
+```
+
+## Profiles and preferences
+
+Profiles ([ADR-042](../decisions/ADR-042-local-profiles.md)) are not accounts. Each has its own
+IndexedDB database; switching flushes the write queue, stores the new active id and reloads the page,
+so the stores of two learners never mix ([`profiles.ts`](../../src/state/profiles.ts)). Per-profile
+flags (lesson seen, onboarding, help seen) use a key prefix set once at start-up
+(`setPreferenceScope`); device flags such as reduced motion are shared. Details:
+[persistence.md](persistence.md#profiles).

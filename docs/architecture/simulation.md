@@ -1,0 +1,257 @@
+# Simulation
+
+The simulation turns an automaton and a world into a sequence of immutable snapshots. It lives in
+[`src/simulation/`](../../src/simulation/), imports only `core`, and has no clock: every operation is
+a pure function. The clock that makes a run "play" is in
+[`src/state/simulation.ts`](../../src/state/simulation.ts). The normative rules are in
+[`game-semantics.md`](../specification/game-semantics.md) §6–§7 and
+[`diagnostics-and-run-status.md`](../specification/diagnostics-and-run-status.md) §7.
+
+Three callers share the same engine, which is why its results agree everywhere:
+
+| Caller | Function | Keeps history |
+|---|---|---|
+| Debugger (sandbox, levels, lessons) | `createRun` / `stepForward` in [`run.ts`](../../src/simulation/run.ts) | yes |
+| Level checker ("Alle Welten testen", solvability of custom levels, CI) | `runToCompletion` in [`headless.ts`](../../src/simulation/headless.ts) via [`level-checker.ts`](../../src/simulation/level-checker.ts) | no |
+| Direct control | `applyAction` from [`core/actions.ts`](../../src/core/actions.ts) in the simulation store | practice list only |
+
+## One atomic step
+
+`executeStep(automaton, stateId, world, step)` in [`step.ts`](../../src/simulation/step.ts):
+
+```mermaid
+flowchart TD
+  start(["executeStep(automaton, stateId, world, step)"])
+  read["readSensors(world, state.selectedSensors)<br/>each selected sensor read once"]
+  match["filter outgoing rules with<br/>transitionMatches(rule, selected, values)"]
+  none{"How many<br/>rules match?"}
+  noRule["error NO_MATCHING_TRANSITION"]
+  ambiguous["error AMBIGUOUS_TRANSITION"]
+  apply["applyActions(world, rule.actions)<br/>each action on the result of the previous one"]
+  ok{"All actions<br/>succeeded?"}
+  rollback["error with actionIndex<br/>original world is kept"]
+  commit["ok: new world plus StepRecord<br/>from, to, rule, sensor values, actions"]
+
+  start --> read --> match --> none
+  none -->|"0"| noRule
+  none -->|"more than 1"| ambiguous
+  none -->|"exactly 1"| apply --> ok
+  ok -->|"no"| rollback
+  ok -->|"yes"| commit
+```
+
+Why it is shaped this way:
+
+- **Sensors before actions.** All sensor values are read from the world as it was before the step,
+  so a rule's actions cannot change what the same step "saw" (game semantics §6).
+- **Working copy without copying.** Worlds are immutable. `applyActions` in
+  [`actions.ts`](../../src/core/actions.ts) builds a new world per action; if action *i* fails, the
+  function returns the failure and the caller still holds the untouched original. Commit means
+  "use the last world", rollback means "drop it"
+  ([ADR-007](../decisions/ADR-007-atomic-steps.md)).
+- **A rule's action list is executed atomically.** The engine runs any list length.
+  How many actions a rule may hold is decided by validation (`LIMITS.actionsPerTransitionMax`,
+  diagnostic `MULTIPLE_ACTIONS`), so a level or the editor can restrict it without engine changes.
+- **Diagnostics carry the step context** (`step`, `stateId`, `transitionId`, `actionIndex`) so the
+  debugger can explain exactly where a run failed.
+
+## Run status
+
+A `Run` ([`run.ts`](../../src/simulation/run.ts)) is `{ config, snapshot, history, stale }`.
+`createRun` refuses automata or worlds with errors and returns the diagnostics instead (PD-006). It
+then deep-copies the config, so later edits of the source documents cannot reach a running
+simulation.
+
+```mermaid
+stateDiagram-v2
+  [*] --> ready : createRun
+  ready --> running : start
+  paused --> running : start
+  running --> paused : pause
+  ready --> paused : stepForward
+  running --> running : stepForward (clock)
+  paused --> paused : stepForward
+  running --> haltedNormally : rule to STOP or acceptor verdict
+  paused --> haltedNormally : rule to STOP or acceptor verdict
+  running --> error : runtime diagnostic
+  paused --> error : runtime diagnostic
+  running --> stepLimitExceeded : step reaches maxSteps
+  paused --> stepLimitExceeded : step reaches maxSteps
+  running --> stoppedByUser : stop
+  paused --> stoppedByUser : stop
+  haltedNormally --> paused : stepBack or jumpTo
+  error --> paused : stepBack or jumpTo
+  stepLimitExceeded --> paused : stepBack or jumpTo
+  stoppedByUser --> paused : stepBack or jumpTo
+```
+
+- `reset` returns from any status to `ready` with a fresh history; it is omitted above for clarity.
+  The status names are those of the specification; `notStarted` exists only as a *progress* status
+  of a level, never as a run status.
+- **Four different endings.** `haltedNormally` (the program reached STOP, or an acceptor gave its
+  verdict), `error`, `stepLimitExceeded` and `stoppedByUser` are distinct results. Only
+  `haltedNormally` can satisfy the mandatory success criterion; a manual stop never counts.
+- **Stale.** When the program, the world or a custom level changes during a run, the store calls
+  `markStale(run)`. The run is paused and flagged; `start` and `stepForward` refuse a stale run, and
+  only viewing the recorded history and reset remain. "Stale" is a flag, not a status
+  ([`diagnostics-and-run-status.md`](../specification/diagnostics-and-run-status.md) §7). Who marks
+  runs stale: [`sandbox.ts`](../../src/state/sandbox.ts) (program, world or bed changed) and
+  [`level-session.ts`](../../src/state/level-session.ts) (program or level changed).
+- **The clock.** `createSimulationStore` starts a `setInterval` only while the status is `running`
+  and calls `tick()`, which calls `stepForward`. Speeds range from 1000 ms to 16 ms per step; the
+  fastest speed executes up to 500 steps per tick without animation (`SPEED_INTERVAL`,
+  `MAX_STEPS_PER_TICK`).
+
+## History, checkpoints and replay
+
+Storing a full world for every step would cost memory on long runs (up to 100 000 steps on a 20 × 20
+world, PD-007). [`history.ts`](../../src/simulation/history.ts) therefore keeps
+([ADR-028](../decisions/ADR-028-simulation-history.md)):
+
+- a small `StepRecord` for every step (from, to, rule id, sensor values, actions);
+- a full world as checkpoint at step 0 and every `CHECKPOINT_INTERVAL` (100) steps;
+- an LRU cache of the last `SNAPSHOT_CACHE_SIZE` (256) worlds that were looked at.
+
+```mermaid
+flowchart LR
+  ask(["worldAt(history, step)"])
+  cache{"in cache?"}
+  hit["return cached world"]
+  cp["load checkpoint k = floor(step / 100)"]
+  replay["replay recorded actions<br/>of steps 100k+1 .. step"]
+  store["remember in LRU cache"]
+  ask --> cache
+  cache -->|"yes"| hit
+  cache -->|"no"| cp --> replay --> store
+```
+
+Replay uses only the recorded actions, not the automaton, because the record already says what
+happened; a replay failure would be a bug and throws. `stepBack` and `jumpTo` move the snapshot
+within the recorded steps (status becomes `paused`); the future stays available until a new step is
+executed, which truncates it. Internally, versions that extend each other share one append-only
+branch; truncation forks a new branch, so older `History` values stay valid. The 100 000-step load
+test is [`tests/integration/long-run.test.ts`](../../tests/integration/long-run.test.ts).
+
+The paw trail ([`trail.ts`](../../src/simulation/trail.ts)) is derived the same way: from the initial
+world and the recorded actions up to the shown step.
+
+## Level checker
+
+[`checkLevel(level, automaton)`](../../src/simulation/level-checker.ts) runs one unchanged automaton
+on every test world of a level, headless and in the level's order:
+
+```mermaid
+flowchart TD
+  start(["checkLevel(level, automaton)"])
+  validate["validateLevel(level)<br/>kind of level vs. kind of automaton<br/>validateAutomaton(automaton, acceptor context)"]
+  errs{"errors?"}
+  refuse["ok: false, errors"]
+  kind{"acceptor level?"}
+  worlds["for each test case:<br/>checkTestCase = runToCompletion<br/>then evaluate criteria on final world"]
+  words["for each example word:<br/>checkWord = runToCompletion on wordWorld(word)<br/>then compare verdict"]
+  open["openCasesOf(automaton, context)"]
+  doneP["completed = every required world passed"]
+  doneA["completed = every word passed<br/>and no open case"]
+
+  start --> validate --> errs
+  errs -->|"yes"| refuse
+  errs -->|"no"| kind
+  kind -->|"no"| worlds --> doneP
+  kind -->|"yes"| words --> open --> doneA
+```
+
+- A test world's outcome is `pass`, `fail` (criteria not met, with the failed criteria),
+  `error` (with the runtime diagnostic) or `stepLimitExceeded`.
+- `runToCompletion` treats reaching STOP in step `maxSteps` as a normal end; otherwise the run stops
+  with `stepLimitExceeded` before step `maxSteps + 1` (PD-005).
+- **Same engine as the debugger.** In a level session, every run that ends on its own (not a manual
+  stop, not stale) is recorded as the result of its world by running `checkTestCase` or `checkWord`
+  again headless (`recordFinishedRun` in [`level-session.ts`](../../src/state/level-session.ts)).
+  Because the engine is deterministic, the result equals what the learner just watched.
+- Results are keyed by the semantic automaton form and the level revision
+  ([domain-model.md](domain-model.md#identifiers-revisions-and-hashes)). Once every required world
+  has a current `pass`, the level is completed (`progress.markCompleted`), whether the learner used
+  "Diese Welt testen" (test this world) per world or "Alle Welten testen" (test all worlds).
+- The same checker decides solvability of custom levels (`solvability()` in
+  [`level-library.ts`](../../src/state/level-library.ts)) and, in CI, that every built-in level's
+  reference automaton passes ([`tests/golden/reference-levels.test.ts`](../../tests/golden/reference-levels.test.ts)).
+
+## Acceptor runs and help stages
+
+An acceptor runs on a generated *bed* (`wordWorld(word)` in
+[`acceptor.ts`](../../src/core/acceptor.ts)): the word in row 1, an empty end-of-word cell after it and
+a rock behind that, panda at x = 0 facing east. The rock breaks the torus ring, so the panda never
+wraps. Every acceptor rule moves one cell, so one step reads one symbol.
+
+`run.ts` and `headless.ts` add two checks from [`acceptor-run.ts`](../../src/simulation/acceptor-run.ts)
+around the normal step:
+
+```mermaid
+flowchart TD
+  before["endOfWordOutcome before the step<br/>(panda in front of the rock?)"]
+  endq{"end of word?"}
+  verdict{"endVerdict(state, rules)"}
+  yesno["haltedNormally<br/>verdict accept or reject"]
+  undecided["error UNDECIDED_AT_END_OF_WORD"]
+  step["executeStep"]
+  failed{"step failed?"}
+  missing["missingRuleOutcome:<br/>stage classic: reject (noRule)<br/>otherwise: error"]
+  after["endOfWordOutcome after the step"]
+
+  before --> endq
+  endq -->|"yes"| verdict
+  verdict -->|"decided"| yesno
+  verdict -->|"undecided"| undecided
+  endq -->|"no"| step --> failed
+  failed -->|"yes"| missing
+  failed -->|"no"| after --> endq
+```
+
+The check before the first step handles the empty word; the check after each step answers as soon as
+the last symbol is read. The help stage changes only rules, never the engine. All four stages are
+defined in one table, `acceptorRules(stage)`, and every caller (validation, run, checker, UI) asks
+that function instead of testing the stage
+([ADR-040](../decisions/ADR-040-acceptors-help-stages-and-blossom-kinds.md)):
+
+| Stage | `showReadMove` | `endOfWord` | `missingRule` | `completeToFinish` |
+|---|---|---|---|---|
+| `explicit` | yes | `decide` | `error` | yes |
+| `readsForward` | no | `decide` | `error` | yes |
+| `acceptingStates` | no | `defaultReject` | `error` | yes |
+| `classic` | no | `defaultReject` | `reject` | no |
+
+- `decide`: every state must say yes or no for the end of the word; an undecided end is a runtime
+  error and a warning in the editor (`END_OF_WORD_UNDECIDED`).
+- `defaultReject`: a state without `accepting: true` rejects at the end of the word.
+- `missingRule: 'reject'`: a missing rule ends the run with a silent "no" (`haltReason: 'noRule'`).
+- `completeToFinish`: the level completes only if `openCasesOf` finds no missing rule and no
+  undecided end, even when all example words pass.
+
+`languageSample()` in the checker runs the automaton on all short words of the alphabet for the
+„Was dein Automat sagt“ (what your automaton says) view.
+
+## Direct-control levels
+
+Direct-control levels (`mode: 'direct'`, difficulty 0,
+[ADR-035](../decisions/ADR-035-learning-path-content-and-engagement.md)) have no program. The learner
+presses action buttons; `directAction` in [`state/simulation.ts`](../../src/state/simulation.ts)
+applies one `applyAction` to a *practice copy* of the selected test world, never to the world itself.
+It keeps the worlds before each action ("Schritt zurück", step back) and the action log; the
+test world's `maxSteps` caps the number of actions. „Fertig“ (done) calls `checkDirectAttempt`, which
+treats the attempt as a normal halt and evaluates the criteria on the steered world.
+
+For custom direct-control levels, the recorded action log becomes the reference solution:
+`actionSequenceAutomaton(actions)` in [`level-session.ts`](../../src/state/level-session.ts) turns it
+into a sensorless chain of states, packing `LIMITS.actionsPerTransitionMax` actions into each rule.
+Solvability is then checked by the same level checker as every other level.
+
+Lesson pages use the same mechanism for their small worlds to steer (`createLessonPlay` in
+[`lessons.ts`](../../src/state/lessons.ts)).
+
+## Tests
+
+- Unit tests beside each file in `src/simulation/` and `src/core/` (coverage gate 90 % for both).
+- Golden fixtures in [`fixtures/golden/`](../../fixtures/golden/) (engine, automaton and acceptor
+  cases), run by `tests/golden/*-cases.test.ts` and recomputed independently by
+  [`tools/validate_bundle.py`](../../tools/validate_bundle.py).
+- See [build-and-delivery.md](build-and-delivery.md#test-pyramid).
