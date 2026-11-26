@@ -11,6 +11,7 @@ import {
   setMainTestCase,
   setMaxSteps,
   setMetadata,
+  setLevelKind,
   setMode,
   setRequired,
 } from '../../core/level-commands'
@@ -27,6 +28,7 @@ import { WorldEditorPane } from '../world-editor/WorldEditorPane'
 import { VersionList } from '../files/VersionList'
 import { CriteriaEditor } from './CriteriaEditor'
 import { DraftField } from './DraftField'
+import { WordsEditor } from './WordsEditor'
 import '../styles/world-editor.css'
 import '../styles/sandbox.css'
 import '../styles/levels.css'
@@ -79,7 +81,11 @@ export function LevelEditorPage({ levelId }: { readonly levelId: string }) {
   const { level } = entry
   const testCase = level.testCases.find((tc) => tc.id === selected) ?? level.testCases[0]
   const report = validateLevel(level)
-  const worldName = (id: string | undefined) => level.testCases.find((tc) => tc.id === id)?.name ?? ''
+  const worldName = (id: string | undefined) => {
+    const word = level.acceptor?.words.findIndex((w) => w.id === id) ?? -1
+    if (word >= 0) return t('acceptor.editor.wordName', { n: word + 1 })
+    return level.testCases.find((tc) => tc.id === id)?.name ?? ''
+  }
 
   return (
     <main className="sandbox level-editor" id="main">
@@ -179,16 +185,26 @@ export function LevelEditorPage({ levelId }: { readonly levelId: string }) {
             value={levelMode(level)}
             onChange={(e) => {
               const mode = e.target.value as LevelMode
+              // Test worlds and example words replace each other: ask before one of them is lost.
+              const changesKind = (mode === 'acceptor') !== (level.acceptor !== undefined)
+              if (changesKind && !window.confirm(t('acceptor.editor.confirmKind'))) return
               // Difficulty 0 means direct control (ADR-035); keep both in step.
               edit((l) =>
-                setMetadata(setMode(l, mode), {
-                  difficulty: mode === 'direct' ? 0 : l.metadata.difficulty === 0 ? 1 : l.metadata.difficulty,
-                }),
+                setMetadata(
+                  changesKind
+                    ? setLevelKind(l, mode, t('levelEditor.mainWorldName'), createWorld(8, 8))
+                    : setMode(l, mode),
+                  {
+                    difficulty:
+                      mode === 'direct' ? 0 : l.metadata.difficulty === 0 ? 1 : l.metadata.difficulty,
+                  },
+                ),
               )
             }}
           >
             <option value="program">{t('levelEditor.modeProgram')}</option>
             <option value="direct">{t('levelEditor.modeDirect')}</option>
+            <option value="acceptor">{t('levelEditor.modeAcceptor')}</option>
           </select>
         </label>
         <label className="field">
@@ -212,109 +228,113 @@ export function LevelEditorPage({ levelId }: { readonly levelId: string }) {
         />
       </section>
 
-      <section className="editor-card" aria-labelledby="worlds-edit-heading">
-        <h2 id="worlds-edit-heading">{t('levelEditor.worldsHeading')}</h2>
-        <ul className="test-world-list">
-          {level.testCases.map((tc) => (
-            <li key={tc.id} className={tc.id === testCase?.id ? 'is-selected' : ''}>
-              <label className="check-chip">
-                <input
-                  type="radio"
-                  name="edit-test-world"
-                  checked={tc.id === testCase?.id}
-                  onChange={() => {
-                    setSelected(tc.id)
-                  }}
-                />
-                <span>{t('levelEditor.editWorld', { world: tc.name })}</span>
-              </label>
-              <DraftField
-                label={t('levelEditor.worldName')}
-                value={tc.name}
-                maxLength={LIMITS.titleMaxLength}
-                onCommit={(name) => edit((l) => renameTestCase(l, tc.id, name))}
-              />
-              <label className="check-chip">
-                <input
-                  type="radio"
-                  name="main-test-world"
-                  checked={tc.role === 'main'}
-                  onChange={() => edit((l) => setMainTestCase(l, tc.id))}
-                />
-                <span>{t('learn.mainWorld')}</span>
-              </label>
-              <label className="check-chip">
-                <input
-                  type="checkbox"
-                  checked={tc.required}
-                  disabled={tc.role === 'main'}
-                  onChange={(e) => edit((l) => setRequired(l, tc.id, e.target.checked))}
-                />
-                <span>{t('levelEditor.required')}</span>
-              </label>
-              <label className="field inline-field">
-                <span>{t('simulation.maxSteps')}</span>
-                <input
-                  type="number"
-                  min={LIMITS.maxStepsMin}
-                  max={LIMITS.maxStepsMax}
-                  value={tc.maxSteps}
-                  onChange={(e) => edit((l) => setMaxSteps(l, tc.id, Number(e.target.value)))}
-                />
-              </label>
-              <span className="details-actions">
-                <button
-                  type="button"
-                  className="tool-button"
-                  onClick={() =>
-                    edit((l) =>
-                      duplicateTestCase(
-                        l,
-                        tc.id,
-                        nextTestCaseId(l),
-                        t('levelEditor.copyOf', { world: tc.name }),
-                      ),
-                    )
-                  }
-                >
-                  <span>{t('levelEditor.duplicateWorld', { world: tc.name })}</span>
-                </button>
-                <button
-                  type="button"
-                  className="tool-button danger"
-                  disabled={tc.role === 'main'}
-                  onClick={() => {
-                    edit((l) => removeTestCase(l, tc.id))
-                    if (selected === tc.id) setSelected('main')
-                  }}
-                >
-                  <Icon name="trash" />
-                  <span>{t('levelEditor.removeWorld', { world: tc.name })}</span>
-                </button>
-              </span>
-            </li>
-          ))}
-        </ul>
-        <button
-          type="button"
-          className="tool-button"
-          onClick={() =>
-            edit((l) =>
-              addTestCase(
-                l,
-                nextTestCaseId(l),
-                t('levelEditor.newWorldName', { n: l.testCases.length + 1 }),
-                createWorld(8, 8),
-              ),
-            )
-          }
-        >
-          <Icon name="plus" />
-          <span>{t('levelEditor.addWorld')}</span>
-        </button>
-      </section>
+      {level.acceptor !== undefined && <WordsEditor level={level} edit={edit} />}
 
-      {testCase !== undefined && (
+      {level.acceptor === undefined && (
+        <section className="editor-card" aria-labelledby="worlds-edit-heading">
+          <h2 id="worlds-edit-heading">{t('levelEditor.worldsHeading')}</h2>
+          <ul className="test-world-list">
+            {level.testCases.map((tc) => (
+              <li key={tc.id} className={tc.id === testCase?.id ? 'is-selected' : ''}>
+                <label className="check-chip">
+                  <input
+                    type="radio"
+                    name="edit-test-world"
+                    checked={tc.id === testCase?.id}
+                    onChange={() => {
+                      setSelected(tc.id)
+                    }}
+                  />
+                  <span>{t('levelEditor.editWorld', { world: tc.name })}</span>
+                </label>
+                <DraftField
+                  label={t('levelEditor.worldName')}
+                  value={tc.name}
+                  maxLength={LIMITS.titleMaxLength}
+                  onCommit={(name) => edit((l) => renameTestCase(l, tc.id, name))}
+                />
+                <label className="check-chip">
+                  <input
+                    type="radio"
+                    name="main-test-world"
+                    checked={tc.role === 'main'}
+                    onChange={() => edit((l) => setMainTestCase(l, tc.id))}
+                  />
+                  <span>{t('learn.mainWorld')}</span>
+                </label>
+                <label className="check-chip">
+                  <input
+                    type="checkbox"
+                    checked={tc.required}
+                    disabled={tc.role === 'main'}
+                    onChange={(e) => edit((l) => setRequired(l, tc.id, e.target.checked))}
+                  />
+                  <span>{t('levelEditor.required')}</span>
+                </label>
+                <label className="field inline-field">
+                  <span>{t('simulation.maxSteps')}</span>
+                  <input
+                    type="number"
+                    min={LIMITS.maxStepsMin}
+                    max={LIMITS.maxStepsMax}
+                    value={tc.maxSteps}
+                    onChange={(e) => edit((l) => setMaxSteps(l, tc.id, Number(e.target.value)))}
+                  />
+                </label>
+                <span className="details-actions">
+                  <button
+                    type="button"
+                    className="tool-button"
+                    onClick={() =>
+                      edit((l) =>
+                        duplicateTestCase(
+                          l,
+                          tc.id,
+                          nextTestCaseId(l),
+                          t('levelEditor.copyOf', { world: tc.name }),
+                        ),
+                      )
+                    }
+                  >
+                    <span>{t('levelEditor.duplicateWorld', { world: tc.name })}</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="tool-button danger"
+                    disabled={tc.role === 'main'}
+                    onClick={() => {
+                      edit((l) => removeTestCase(l, tc.id))
+                      if (selected === tc.id) setSelected('main')
+                    }}
+                  >
+                    <Icon name="trash" />
+                    <span>{t('levelEditor.removeWorld', { world: tc.name })}</span>
+                  </button>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <button
+            type="button"
+            className="tool-button"
+            onClick={() =>
+              edit((l) =>
+                addTestCase(
+                  l,
+                  nextTestCaseId(l),
+                  t('levelEditor.newWorldName', { n: l.testCases.length + 1 }),
+                  createWorld(8, 8),
+                ),
+              )
+            }
+          >
+            <Icon name="plus" />
+            <span>{t('levelEditor.addWorld')}</span>
+          </button>
+        </section>
+      )}
+
+      {testCase !== undefined && level.acceptor === undefined && (
         <div className="sandbox-grid level-world-grid">
           <WorldEditorPane key={`${levelId}/${testCase.id}`} store={testWorldEditor(levelId, testCase.id)} />
           <CriteriaEditor levelId={levelId} testCase={testCase} />

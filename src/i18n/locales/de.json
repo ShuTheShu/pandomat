@@ -563,7 +563,8 @@
     "story": "Satz des Pandas (optional, erscheint über der Aufgabe)",
     "mode": "Lösungsweg",
     "modeProgram": "Programm schreiben",
-    "modeDirect": "Panda direkt steuern (Schwierigkeit 0)"
+    "modeDirect": "Panda direkt steuern (Schwierigkeit 0)",
+    "modeAcceptor": "Sprache erkennen (Akzeptor)"
   },
   "learn": {
     "heading": "Lernen",
@@ -913,6 +914,46 @@
       "heading": "Alle Beispielwörter",
       "passedCount": "{passed} von {total} Wörtern richtig beurteilt.",
       "locked": "Teste zuerst das gewählte Wort erfolgreich – dann kannst du alle Wörter auf einmal prüfen."
+    },
+    "newStage": {
+      "heading": "Neu in diesem Level",
+      "explicit": "Jetzt antwortet der Automat selbst. Jede Regel zeigt „vorwärts“. Jeder Zustand sagt, was am Wortende gilt: Ja oder Nein.",
+      "readsForward": "Beim Lesen geht der Panda immer vorwärts. Darum steht „vorwärts“ nicht mehr bei den Regeln. Es passiert trotzdem.",
+      "acceptingStates": "Aus „Ende: Ja“ wird ein Ja-Zustand mit doppeltem Rand. Zustände ohne Markierung sagen am Wortende Nein.",
+      "classic": "Du darfst Regeln weglassen. Fehlt eine Regel, steht das Nein sofort fest. Die Falle brauchst du dann nicht mehr.",
+      "example": {
+        "withMove": "Blüte → vorwärts, weiter mit B",
+        "withoutMove": "Blüte → weiter mit B",
+        "trap": "leer → weiter mit Falle",
+        "state": "gerade"
+      }
+    },
+    "stage": {
+      "explicit": "Hilfestufe 1: Alles sichtbar",
+      "readsForward": "Hilfestufe 2: Lesen heißt vorwärts",
+      "acceptingStates": "Hilfestufe 3: Ja-Zustände",
+      "classic": "Hilfestufe 4: Klassischer DEA"
+    },
+    "editor": {
+      "heading": "Sprache und Beispielwörter",
+      "alphabet": "Zeichen im Beet",
+      "alphabetBlossom": "leer und Blüte",
+      "alphabetColours": "leer, rosa und weiß",
+      "stage": "Hilfestufe",
+      "notation": "Schreibweise der Sprache (nur zur Anzeige)",
+      "wordsHeading": "Beispielwörter ({count} von höchstens {max})",
+      "expectedFor": "Erwartetes Urteil für Wort {n}",
+      "mainWord": "Hauptwort",
+      "makeMain": "Wort {n} als Hauptwort",
+      "remove": "Wort {n} löschen",
+      "newWord": "Neues Wort",
+      "addYes": "Als Ja-Wort hinzufügen",
+      "addNo": "Als Nein-Wort hinzufügen",
+      "upTo": "Alle Wörter bis Länge",
+      "generate": "Fehlende Wörter ergänzen",
+      "generateHint": "Neue Wörter bekommen zuerst „soll: Nein“. Stelle das Urteil danach für jedes Wort ein.",
+      "wordName": "Wort {n}",
+      "confirmKind": "Beim Wechsel zwischen Testwelten und Beispielwörtern gehen die bisherigen Testwelten oder Wörter verloren. Über „Versionen“ kannst du sie zurückholen. Trotzdem wechseln?"
     }
   },
   "acceptorHelp": {

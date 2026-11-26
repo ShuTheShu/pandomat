@@ -1,24 +1,33 @@
 import { describe, expect, it } from 'vitest'
 import { validateLevel } from './level'
+import { LIMITS } from './limits'
 import {
   addCriterion,
   addTestCase,
+  addWord,
+  addWordsUpTo,
   copyLevel,
   createLevel,
   duplicateTestCase,
   levelSemantics,
   removeCriterion,
   removeTestCase,
+  removeWord,
   renameTestCase,
+  setAlphabet,
   setHints,
+  setLevelKind,
   setMainTestCase,
+  setMainWord,
   setMaxSteps,
   setMetadata,
   setMode,
   setRequired,
+  setStage,
   setTestCaseWorld,
-  updateCriterion,
+  setWordExpected,
   type LevelEdit,
+  updateCriterion,
 } from './level-commands'
 import type { Level } from './types'
 import { createWorld } from './world-commands'
@@ -148,5 +157,41 @@ describe('level commands', () => {
     expect(levelSemantics(setMode(base, 'direct'))).not.toBe(before)
     expect(setMode(setMode(base, 'direct'), 'program')).toEqual(base)
     expect(setMode(base, 'direct').mode).toBe('direct')
+  })
+})
+
+describe('acceptor levels (PD-012)', () => {
+  const base = createLevel('own', 'Eigenes', 'Hauptwelt', createWorld(5, 5))
+  const acceptor = setLevelKind(base, 'acceptor', 'Hauptwelt', createWorld(5, 5))
+
+  it('switches between test worlds and example words', () => {
+    expect(acceptor.testCases).toEqual([])
+    expect(acceptor.acceptor?.words.map((w) => w.expected)).toEqual(['accept', 'reject'])
+    expect(validateLevel(acceptor).errors).toEqual([])
+    const back = setLevelKind(acceptor, 'program', 'Hauptwelt', createWorld(5, 5))
+    expect(back.acceptor).toBeUndefined()
+    expect(back.testCases).toHaveLength(1)
+    expect(levelSemantics(back)).not.toBe(levelSemantics(acceptor))
+  })
+
+  it('adds, judges and orders words; rejects duplicates and long words', () => {
+    const added = addWord(acceptor, 'w3', ['pink', 'none'], 'accept')
+    if (!added.ok) throw new Error('add failed')
+    expect(addWord(added.level, 'w4', ['pink', 'none'], 'reject').ok).toBe(false)
+    expect(
+      addWord(added.level, 'w4', Array<'none'>(LIMITS.wordLengthMax + 1).fill('none'), 'reject').ok,
+    ).toBe(false)
+    const main = setMainWord(setWordExpected(added.level, 'w3', 'reject'), 'w3')
+    expect(main.acceptor?.words[0]).toEqual({ id: 'w3', word: ['pink', 'none'], expected: 'reject' })
+    expect(removeWord(main, 'w3').acceptor?.words).toHaveLength(2)
+    expect(levelSemantics(setStage(main, 'classic'))).not.toBe(levelSemantics(main))
+  })
+
+  it('completes all words up to a length without duplicates', () => {
+    let n = 10
+    const filled = addWordsUpTo(setAlphabet(acceptor, ['pink', 'white']), 2, () => `g${String(n++)}`)
+    expect(filled.acceptor?.alphabet).toEqual(['none', 'pink', 'white'])
+    expect(filled.acceptor?.words).toHaveLength(13)
+    expect(validateLevel(filled).errors).toEqual([])
   })
 })

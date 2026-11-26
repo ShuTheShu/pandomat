@@ -1,16 +1,23 @@
 // Pure editing commands for levels (PD-002, PD-005, PD-007, level-and-project-model.md §2/§5).
 // Rules kept by every command: exactly one main test world, always required; `haltedNormally`
 // stays in every test world; limits from PD-007. Unknown ids are programming errors.
+import { normalizeAlphabet, wordKey, wordsUpTo } from './acceptor'
 import { canonicalJson, canonicalLevel } from './canonical'
 import { error, type Diagnostic, type DiagnosticCode } from './diagnostics'
 import { LIMITS } from './limits'
 import {
   levelMode,
+  type AcceptorSpec,
+  type AcceptorStage,
   type Level,
   type LevelMetadata,
   type LevelMode,
   type SuccessCriterion,
   type TestCase,
+  type Verdict,
+  type Word,
+  type WordEntry,
+  type WordSymbol,
   type World,
 } from './types'
 
@@ -238,6 +245,113 @@ export function levelSemantics(level: Level): string {
       levelMode(level),
       canonicalLevel({ ...level, metadata: { title: '', description: '', difficulty: 1 }, hints: [] })
         .testCases,
+      // Words, expected verdicts, alphabet and help stage decide success of acceptor levels (PD-012).
+      ...(level.acceptor === undefined ? [] : [level.acceptor]),
     ],
   )
+}
+
+// --- Acceptor levels (PD-012, concept §5.6) ---------------------------------------------------------
+
+/** First words of a new acceptor level: the empty word (Ja) and one blossom (Nein). */
+const STARTER_WORDS: readonly WordEntry[] = [
+  { id: 'w1', word: [], expected: 'accept' },
+  { id: 'w2', word: ['pink'], expected: 'reject' },
+]
+
+/**
+ * Switches between program/direct and acceptor. An acceptor level has example words instead of test
+ * worlds; switching back starts with one empty main world. The caller warns before data is lost.
+ */
+export function setLevelKind(level: Level, mode: LevelMode, mainName: string, world: World): Level {
+  if (mode === 'acceptor') {
+    if (level.acceptor !== undefined) return level
+    return {
+      ...setMode(level, 'acceptor'),
+      testCases: [],
+      acceptor: { alphabet: ['none', 'pink'], stage: 'explicit', words: STARTER_WORDS },
+    }
+  }
+  const rest: { -readonly [K in keyof Level]: Level[K] } = { ...setMode(level, mode) }
+  delete rest.acceptor
+  if (level.acceptor === undefined) return rest
+  return { ...rest, testCases: createLevel(level.id, '', mainName, world).testCases }
+}
+
+function editSpec(level: Level, fn: (spec: AcceptorSpec) => AcceptorSpec): Level {
+  if (level.acceptor === undefined) throw new Error(`level command: ${level.id} is not an acceptor level`)
+  return { ...level, acceptor: fn(level.acceptor) }
+}
+
+export function setAlphabet(level: Level, alphabet: readonly WordSymbol[]): Level {
+  return editSpec(level, (s) => ({ ...s, alphabet: normalizeAlphabet(['none', ...alphabet]) }))
+}
+
+export function setStage(level: Level, stage: AcceptorStage): Level {
+  return editSpec(level, (s) => ({ ...s, stage }))
+}
+
+export function setLanguageNotation(level: Level, notation: string): LevelEdit {
+  if (notation.length > LIMITS.languageNotationMaxLength) {
+    return limit('languageNotationMaxLength', LIMITS.languageNotationMaxLength, {
+      kind: 'level',
+      id: level.id,
+    })
+  }
+  const metadata: { -readonly [K in keyof LevelMetadata]: LevelMetadata[K] } = { ...level.metadata }
+  if (notation.trim() === '') delete metadata.languageNotation
+  else metadata.languageNotation = notation.trim()
+  return ok({ ...level, metadata })
+}
+
+const wordTarget = (id: string) => ({ kind: 'word', id }) as const
+
+export function addWord(level: Level, id: string, word: Word, expected: Verdict): LevelEdit {
+  const spec = level.acceptor
+  if (spec === undefined) throw new Error(`level command: ${level.id} is not an acceptor level`)
+  if (spec.words.length >= LIMITS.wordsMax)
+    return limit('wordsMax', LIMITS.wordsMax, { kind: 'level', id: level.id })
+  if (word.length > LIMITS.wordLengthMax) return limit('wordLengthMax', LIMITS.wordLengthMax, wordTarget(id))
+  if (spec.words.some((w) => wordKey(w.word) === wordKey(word))) {
+    return { ok: false, diagnostic: error('DUPLICATE_WORD', wordTarget(id)) }
+  }
+  return ok(editSpec(level, (s) => ({ ...s, words: [...s.words, { id, word, expected }] })))
+}
+
+export function removeWord(level: Level, id: string): Level {
+  return editSpec(level, (s) => ({ ...s, words: s.words.filter((w) => w.id !== id) }))
+}
+
+export function setWordExpected(level: Level, id: string, expected: Verdict): Level {
+  return editSpec(level, (s) => ({ ...s, words: s.words.map((w) => (w.id === id ? { ...w, expected } : w)) }))
+}
+
+/** The main word is the first one; it is shown when the level opens. */
+export function setMainWord(level: Level, id: string): Level {
+  return editSpec(level, (s) => {
+    const main = s.words.find((w) => w.id === id)
+    return main === undefined ? s : { ...s, words: [main, ...s.words.filter((w) => w.id !== id)] }
+  })
+}
+
+/**
+ * "Wörter bis Länge n ergänzen" (concept §4.2): adds every missing word up to `maxLength`, in order,
+ * with the verdict "Nein" for the author to set; stops at `wordsMax`.
+ */
+export function addWordsUpTo(
+  level: Level,
+  maxLength: number,
+  nextId: (taken: readonly string[]) => string,
+): Level {
+  return editSpec(level, (s) => {
+    const words = [...s.words]
+    const known = new Set(words.map((w) => wordKey(w.word)))
+    for (const word of wordsUpTo(s.alphabet, maxLength)) {
+      if (words.length >= LIMITS.wordsMax) break
+      if (known.has(wordKey(word))) continue
+      known.add(wordKey(word))
+      words.push({ id: nextId(words.map((w) => w.id)), word, expected: 'reject' })
+    }
+    return { ...s, words }
+  })
 }

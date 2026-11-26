@@ -8,6 +8,7 @@ import { SPRITE_URLS } from '../../render/sprite-urls'
 import { Icon } from '../icons'
 import type { Level } from '../../core/types'
 import { ConceptList } from './ConceptList'
+import { StageIntro } from './StageIntro'
 
 /** The panda's line above the task (ADR-035). */
 export function PandaSays({ level }: { readonly level: Level }) {
@@ -41,6 +42,7 @@ export function TaskCard({
       {withStory && <PandaSays level={level} />}
       <h2 id="task-heading">{t('learn.taskHeading')}</h2>
       <p className="task-description">{level.metadata.description}</p>
+      <StageIntro level={level} />
       {concepts.length > 0 && (
         // Folded by default so the world stays visible at once (owner feedback on M5); the summary
         // names the new terms and looks like a button.
