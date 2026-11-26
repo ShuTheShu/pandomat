@@ -1392,7 +1392,8 @@
       "wrong": "noch nicht richtig"
     },
     "summary": "{passed} von {total} Fragen richtig",
-    "summaryHeading": "Deine Antworten"
+    "summaryHeading": "Deine Antworten",
+    "runLocked": "Erst überlegen, dann zuschauen: Gib eine Antwort und drücke „Prüfen“. Oder wähle „Ich weiß es nicht – zeig es mir“."
   },
   "distinguish": {
     "heading": "Zwei Automaten vergleichen",

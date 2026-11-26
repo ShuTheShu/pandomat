@@ -173,6 +173,14 @@ function LevelWorkspace({
   const selectedId = useLevelSession(session, (s) => s.selectedTestCaseId)
   const customWord = useLevelSession(session, (s) => s.customWord)
   const side = useLevelSession(session, (s) => s.distinguishSide)
+  // „Was passiert?“: the run of a question is shown only after an answer or „zeig es mir“ (PD-034).
+  const runLocked = useLevelSession(
+    session,
+    (s) =>
+      s.questionId !== undefined &&
+      s.checked[s.questionId] === undefined &&
+      !s.revealed.includes(s.questionId),
+  )
   // Distinguish levels: the debugger follows the acceptor whose run the world shows.
   const shownProgram = side === 1 && secondProgram !== undefined ? secondProgram : program
   const automaton = useProgramEditor(shownProgram, currentAutomaton)
@@ -322,13 +330,15 @@ function LevelWorkspace({
             {programs(programView)}
           </section>
         </div>
-        <DebuggerPanel
-          simulation={simulation}
-          program={shownProgram}
-          limitEditable={false}
-          showSpeed={false}
-          dock
-        />
+        {!runLocked && (
+          <DebuggerPanel
+            simulation={simulation}
+            program={shownProgram}
+            limitEditable={false}
+            showSpeed={false}
+            dock
+          />
+        )}
       </main>
     )
   }
@@ -357,7 +367,11 @@ function LevelWorkspace({
                   acceptor: { alphabet: spec.alphabet, stateName: (id: string) => stateName(automaton, id) },
                 })}
           />
-          <DebuggerPanel simulation={simulation} program={shownProgram} limitEditable={false} dock />
+          {runLocked ? (
+            <p className="notice">{t('question.runLocked')}</p>
+          ) : (
+            <DebuggerPanel simulation={simulation} program={shownProgram} limitEditable={false} dock />
+          )}
           <section className="debugger-program" aria-labelledby="debugger-program-heading">
             <h2 id="debugger-program-heading">{t('sandbox.programHeading')}</h2>
             <ProgramPane store={shownProgram} simulation={simulation} showHelp={false} view="table" />

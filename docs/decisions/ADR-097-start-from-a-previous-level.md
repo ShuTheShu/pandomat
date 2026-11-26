@@ -29,7 +29,7 @@
 
 ## Evidence
 - `src/state/task-types.test.ts` (takeover of a passing program with stored snapshot; fallback for a failing program; restart with the example program).
-- `e2e/task-types.spec.ts` (a continue level with and without a predecessor program).
+- `e2e/task-types.spec.ts` (a continue level without a predecessor program, restart with the example program; the takeover itself is covered by the state test above).
 
 ## History
 - 2026-11-26: recorded with PD-034.
