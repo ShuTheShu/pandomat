@@ -27,14 +27,19 @@
   box-shadow: var(--shadow-card);
 }
 
+/* The text may shrink below its longest word, so the panda stays on screen on phones with wide
+   fonts or a larger font size; long words such as „Zustandswechsel“ are hyphenated instead. */
 .lesson-hero > div {
   flex: 1;
+  min-width: 0;
 }
 
 .lesson-hero h1 {
   margin: 0;
   font-size: clamp(1.7rem, 4vw, 2.3rem);
   line-height: 1.15;
+  hyphens: auto;
+  overflow-wrap: break-word;
 }
 
 .lesson-hero img {
