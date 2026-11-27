@@ -2,7 +2,7 @@
 
 **Status: web version `1.0.0-rc.1` (release candidate), milestones M1–M7 complete.** As of November 26, 2026. Android follows with M8 (postponed by the project owner). Open items and all verification evidence: [`docs/development/release-report-web.md`](docs/development/release-report-web.md) and [`docs/development/progress.md`](docs/development/progress.md).
 
-Panda Garden is a German-language, offline-capable learning environment for deterministic Mealy automata, intended for children aged 10 and up and for computer science lessons. A panda moves through a garden. At first the children steer it themselves; then they write programs made of states and rules, as a transition table or a state diagram.
+Panda Garden is a German-language, offline-capable learning environment for deterministic Mealy automata, intended for children aged 10 and up and for computer science lessons. A panda moves through a garden. At first the children steer it themselves; then they write programs made of states and rules, as a transition table or a state diagram. The idea comes from Kara, the ladybug programmed with finite automata ([acknowledgements](#acknowledgements-kara)).
 
 **What the app does:**
 
@@ -24,7 +24,7 @@ pnpm preview    # local build: http://localhost:4173
 Prerequisites and all commands: [`docs/development/environment.md`](docs/development/environment.md).
 
 **Using the app** for teachers, parents and children: [`docs/user-guide.md`](docs/user-guide.md).
-**Publishing** on a web server: [`docs/development/deployment.md`](docs/development/deployment.md).
+**Publishing or hosting it yourself** (any static web server with HTTPS; schools may run their own copy or embed it in a learning platform): [`docs/development/deployment.md`](docs/development/deployment.md).
 **Changes** in this version: [`docs/release-notes.md`](docs/release-notes.md).
 
 ## For coding agents
@@ -48,6 +48,7 @@ Prerequisites and all commands: [`docs/development/environment.md`](docs/develop
 - Web/PWA and Android (Capacitor) from one code base; Android emulator first, no store publication in v1.
 - German first, translatability prepared structurally. No accounts, cloud or telemetry.
 - Only our own game graphics; no KaraWeb files; code under MIT, content and graphics under CC BY 4.0, name and app icon reserved (PD-039).
+- Runs on any static web server with HTTPS, also without own HTTP headers; schools may host an unmodified copy and other pages may embed it (PD-040).
 
 ## Signposts
 
@@ -63,12 +64,14 @@ Prerequisites and all commands: [`docs/development/environment.md`](docs/develop
 | ADR index | [`docs/decisions/`](docs/decisions/) |
 | Golden tests and acceptance matrix | [`fixtures/`](fixtures/) / [`docs/testing/`](docs/testing/) |
 | Visual references and provenance | [`docs/design/`](docs/design/) |
+| Project license | [`docs/legal/project-license.md`](docs/legal/project-license.md), [`REUSE.toml`](REUSE.toml) |
+| Hosting | [`docs/development/deployment.md`](docs/development/deployment.md) |
 | Dependencies and licenses | [`docs/development/dependencies.md`](docs/development/dependencies.md), [`docs/legal/`](docs/legal/) |
 | Technical bootstrap and installation plan | [`bootstrap/`](bootstrap/) |
 | CI | [`.github/workflows/`](.github/workflows/) |
 | Final web report | [`docs/development/release-report-web.md`](docs/development/release-report-web.md) |
 
-## Legal notes
+## License
 
 - **Code:** [MIT](LICENSE).
 - **Learning content, documentation and game graphics:** [CC BY 4.0](LICENSES/CC-BY-4.0.txt) – free to reuse and change, also outside the app, with attribution.
