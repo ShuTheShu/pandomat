@@ -28,9 +28,31 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | Review fixes, action sequences, English documentation | Done (2026-11-26) for the web version | Log "Review fixes, action sequences and English documentation"; branches `fix/review-findings`, `feat/action-sequences`, `docs/*`; PD-011 (rewritten), PD-032, PD-033, ADR-091–ADR-095 |
 | Tester feedback #1–#27 | Done (2026-11-27) for the web version | Log "Tester feedback #1–#27"; branches `fb/*`; PD-035–PD-038, ADR-102–ADR-106 |
 | Self-loop labels, playback paced by actions | Done (2026-11-27) for the web version | Log "Self-loop labels and playback paced by actions"; ADR-107, ADR-108 |
+| Project license, hosting, Kara acknowledgement | Done (2026-11-27) | Log "Project license, hosting rules and Kara acknowledgement"; branch `docs/project-license`; PD-039, PD-040 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-11-27 – Project license, hosting rules and Kara acknowledgement (PD-039, PD-040)
+
+**Reason:** The project owner asked for license and hosting proposals, then for an interview about the license ("ich kenne mich mit den Details nicht aus, aber ich denke ich weiß grundsätzlich, was ich will"). Answers: closed commercial reuse is fine, attribution is required, teachers may reuse the content freely with attribution, modified versions need their own name and logo. On hosting the owner asked whether the binding headers of ADR-078 are really needed, plans to share the source publicly, host a demo and let schools host their own copy, and sees embedding as unproblematic. The owner also asked to acknowledge Kara, from which the idea and the concept come.
+
+**Done (branch `docs/project-license`, commits `8d148f6`, `acf105f`, `ae58a8c`, `2bc147c`):**
+
+- **License** (PD-039): `LICENSE` (MIT), `LICENSES/` (MIT, CC-BY-4.0 from creativecommons.org, `LicenseRef-Brand`), `REUSE.toml` with the assignment per file; `project-license.md`, `asset-licenses.md`, `assets-manifest.json` and its generator, ADR-014 history, CONTRIBUTING (DCO sign-off). `validate_bundle.py` checks that `LICENSE` is MIT and that `LICENSES/` matches the identifiers in `REUSE.toml`, instead of requiring that no `LICENSE` exists.
+- **Hosting** (PD-040, amends ADR-078 and ADR-033): only HTTPS, MIME types and unchanged files are required; headers and cache rules are recommended; no `frame-ancestors`. `deployment.md` gains self-hosting for schools, the storage-per-origin caveat and the partitioned storage of embedded frames; `tests/spec/deployment.test.ts` checks that the guide does not forbid embedding.
+- **Kara:** acknowledgement in the README, `project-license.md` and the user guide (Raimond Reichert, ETH Zürich; the book by Reichert, Nievergelt and Hartmann; SwissEduc).
+
+**Checks actually run (on the branch after rebasing onto `af8d9e0`):**
+
+| Command | Result |
+|---|---|
+| `pnpm check` | OK – 1016 tests; `validate_bundle.py` OK (108 ADRs); licenses OK (622 packages) |
+| `pnpm build` | OK |
+| `pnpm test:e2e`, all six projects | 588 passed, 120 skipped (project guards), 0 failed |
+| `reuse lint` 5.1.1 (temporary virtual environment, not a project dependency) | compliant with REUSE 3.3, 554/554 files with license and copyright; spot checks of code, content, sprites, icons, docs and baselines match |
+
+**Open:** the app inside an `<iframe>` is not tested; the demo host is not chosen; the project name is a working title; no release package (ZIP of `dist/`) for schools yet.
 
 ### 2026-11-27 – Self-loop labels and playback paced by actions (ADR-107, ADR-108)
 
