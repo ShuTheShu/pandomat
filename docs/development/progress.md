@@ -55,7 +55,9 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | `pnpm build` | OK; manifest and page title carry „Pandomat“ |
 | `pnpm test:e2e`, all six projects | 600 passed, 180 skipped (project guards), 0 failed |
 
-**Open:** trademark search for „Pandomat“ (DPMA, EUIPO, WIPO); where the slogan „Wenn … dann … Panda!“ could appear; the local folder and any remote repository are named by the owner; a legal notice (Impressum) before a public demo.
+**Trademark search** done the same day: no conflicting mark for Germany or the EU (`docs/legal/project-license.md`).
+
+**Open:** registering a domain such as `pandomat.de` (owner); where the slogan „Wenn … dann … Panda!“ could appear; the local folder and any remote repository are named by the owner; a legal notice (Impressum) before a public demo.
 
 ### 2026-11-27 – Bamboo instead of blossoms and „Dein Panda“ (PD-041, PD-042, ADR-109)
 
