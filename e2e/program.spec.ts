@@ -252,7 +252,11 @@ test('the mouse wheel over the graph scrolls the page and does not zoom (ADR-038
   const graph = page.locator('.program-graph')
   const viewport = graph.locator('.react-flow__viewport')
   await expect(viewport).toBeVisible()
-  // Wait until the initial "fit view" has settled before comparing.
+  await expect(graph.locator('.react-flow__node').first()).toBeVisible()
+  // Wait until the initial "fit view" has happened and settled before comparing: React Flow starts
+  // at translate(0px) scale(1); a slow browser (WebKit on the Linux CI runner) kept that for over
+  // 300 ms and fitted only after the wheel.
+  await expect(viewport).not.toHaveAttribute('style', /translate\(0px\) scale\(1\)/)
   let transform = await viewport.getAttribute('style')
   await expect
     .poll(async () => {

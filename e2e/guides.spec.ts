@@ -32,7 +32,10 @@ async function startInWalker(page: Page): Promise<void> {
   await page.getByRole('radio', { name: 'Startzustand' }).nth(1).check()
 }
 
-test('the help follows a running, paused and reset test up to the solved level', async ({ page }) => {
+test('the help follows a running, paused and reset test up to the solved level', async ({
+  page,
+  browserName,
+}) => {
   await buildSolution(page)
   await startInWalker(page)
   await view(page, 'task')
@@ -44,7 +47,13 @@ test('the help follows a running, paused and reset test up to the solved level',
   await expect(guide(page)).toContainText('Der Test ist angehalten. Klicke auf „Fortsetzen“')
   // Changing the program resets the paused run (#17, ADR-103): a new test starts instead of "Fortsetzen".
   await view(page, 'table')
-  await page.getByRole('radio', { name: 'Startzustand' }).first().check()
+  // WebKitGTK on the Linux CI runner reports this radio as "not stable" for 30 s although nothing
+  // moves (identical screencast frames, CI run 46026788908); Windows WebKit and the other browsers
+  // pass the actionability checks. The click is still real; the test is about the reset.
+  await page
+    .getByRole('radio', { name: 'Startzustand' })
+    .first()
+    .check({ force: browserName === 'webkit' })
   await view(page, 'task')
   await expect(stage(page).getByRole('button', { name: 'Fortsetzen' })).toHaveCount(0)
   await expect(guide(page)).toContainText('Klicke auf den grünen Knopf „… testen“')
