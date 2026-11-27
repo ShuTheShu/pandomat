@@ -4,20 +4,20 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 
 | Milestone | Status | Evidence |
 |---|---|---|
-| M0 Specification bundle | Done | Git history up to `4952e30`, `python tools/validate_bundle.py` |
+| M0 Specification bundle | Done | Git history up to `54a9447`, `python tools/validate_bundle.py` |
 | M0.1 Consistency review and decisions | Done (2026-11-25) | PD-005–PD-010, ADR-019–028, diagnostic catalog, coding guidelines, glossary, automaton golden cases, seed levels L07–L09; `python tools/validate_bundle.py` green including schema validation of the fixtures; mutation probes (4/4 detected) |
-| M1 Toolchain & core | Done (2026-11-25) | Log "M1 part 1" and "Phase 2"; commits `9def0bf`–`e33c9d4`, `12d887c` |
-| M2 Automata & headless simulation | Done (2026-11-25), headless; CI workflow follows in M7 | Log "Phase 2"; commits `c0af576`–`e643ca2` |
-| M3 World & graphics | Done (2026-11-25); animations for picking up/placing follow with the simulation view in M4 (ADR-029) | Log "Phase 3"; commits `2f27b90`–`72e2eee` |
-| M4 Program editor & debugger | Done (2026-11-25) for the sandbox; learning mode and level editor use the same areas in M5 (ADR-030) | Log "Phase 4"; commits `f61efba`–`1343b02` |
-| M5 Tasks & level editor | Done (2026-11-25) without persistent storage: progress and custom levels live in memory until M6, export/import (EDIT-05, PROG-05/06/08) follows in M6 (ADR-031) | Log "Phase 5"; commits `cc0cb94`–`42c431f` |
-| M6 Storage, PWA & polish | Done (2026-11-26) except for two open items (see log Phase 6: screen reader pass, decorations); one Firefox axe test omitted by decision of the project owner | Log "Phase 6"; commits `7cfdf28`–`bf1dfd6` and docs commit; ADR-032–034 |
-| M6.5 Content and game feel | Done (2026-11-26); decorations still open (from M6) | Log "Phase 6.5"; commits `6df379e`, `7a08910` and closing commit; ADR-035 |
+| M1 Toolchain & core | Done (2026-11-25) | Log "M1 part 1" and "Phase 2"; commits `7e7157b`–`ba84e53`, `acb7f25` |
+| M2 Automata & headless simulation | Done (2026-11-25), headless; CI workflow follows in M7 | Log "Phase 2"; commits `ca98e74`–`646c070` |
+| M3 World & graphics | Done (2026-11-25); animations for picking up/placing follow with the simulation view in M4 (ADR-029) | Log "Phase 3"; commits `5e7d366`–`cfa9adc` |
+| M4 Program editor & debugger | Done (2026-11-25) for the sandbox; learning mode and level editor use the same areas in M5 (ADR-030) | Log "Phase 4"; commits `7c96082`–`87b1fd6` |
+| M5 Tasks & level editor | Done (2026-11-25) without persistent storage: progress and custom levels live in memory until M6, export/import (EDIT-05, PROG-05/06/08) follows in M6 (ADR-031) | Log "Phase 5"; commits `acdde40`–`3737589` |
+| M6 Storage, PWA & polish | Done (2026-11-26) except for two open items (see log Phase 6: screen reader pass, decorations); one Firefox axe test omitted by decision of the project owner | Log "Phase 6"; commits `49bd508`–`20ce718` and docs commit; ADR-032–034 |
+| M6.5 Content and game feel | Done (2026-11-26); decorations still open (from M6) | Log "Phase 6.5"; commits `2dcfae0`, `cffdd42` and closing commit; ADR-035 |
 | M7 Release QA (web) | Done (2026-11-26) as release candidate `1.0.0-rc.1`; open until 1.0.0: manual accessibility pass, first CI run on GitHub, publication | Log "Phase 7"; `docs/development/release-report-web.md`; ADR-036 |
 | Feedback on rc.1 | Done (2026-11-26) for the web version; acceptor concept only as a document | Log "Feedback on 1.0.0-rc.1"; branch `feat/owner-feedback-rc1`; PD-011, ADR-037, ADR-038 |
 | Acceptors and guides | Done (2026-11-26) for the web version | Log "Acceptors, help stages, and step-by-step guides"; branch `feat/acceptors`; PD-012, PD-013, ADR-040, ADR-041 |
 | Profiles and restart | Done (2026-11-26) for the web version | Log "Profiles, resetting the learning path, acceptor cards"; branch `feat/profiles`; PD-014, ADR-042 |
-| Help while testing, restart level | Done (2026-11-26) for the web version | Log "Help while testing and debugging, restart level"; branch `feat/guide-testing`, commit `bc34007`; ADR-043 |
+| Help while testing, restart level | Done (2026-11-26) for the web version | Log "Help while testing and debugging, restart level"; branch `feat/guide-testing`, commit `a2ef8d8`; ADR-043 |
 | Program help once, at the bottom, with X | Done (2026-11-26) for the web version | Log "Program help open only the first time"; branch `feat/program-help-close`; ADR-044 |
 | Tablet on the local network | Fixed (2026-11-26) | Log "App over http on the local network"; branch `fix/insecure-context-lan` |
 | Feedback from the test with a child | Done (2026-11-26) for the web version | Log "Feedback from the test with a child"; branch `feat/tester-feedback`; PD-015, ADR-045 |
@@ -96,13 +96,13 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 
 **Reason:** The project owner asked for license and hosting proposals, then for an interview about the license ("ich kenne mich mit den Details nicht aus, aber ich denke ich weiß grundsätzlich, was ich will"). Answers: closed commercial reuse is fine, attribution is required, teachers may reuse the content freely with attribution, modified versions need their own name and logo. On hosting the owner asked whether the binding headers of ADR-078 are really needed, plans to share the source publicly, host a demo and let schools host their own copy, and sees embedding as unproblematic. The owner also asked to acknowledge Kara, from which the idea and the concept come.
 
-**Done (branch `docs/project-license`, commits `8d148f6`, `acf105f`, `ae58a8c`, `2bc147c`):**
+**Done (branch `docs/project-license`, commits `9690bcc`, `d2d17cf`, `14236b2`, `557f094`):**
 
 - **License** (PD-039): `LICENSE` (MIT), `LICENSES/` (MIT, CC-BY-4.0 from creativecommons.org, `LicenseRef-Brand`), `REUSE.toml` with the assignment per file; `project-license.md`, `asset-licenses.md`, `assets-manifest.json` and its generator, ADR-014 history, CONTRIBUTING (DCO sign-off). `validate_bundle.py` checks that `LICENSE` is MIT and that `LICENSES/` matches the identifiers in `REUSE.toml`, instead of requiring that no `LICENSE` exists.
 - **Hosting** (PD-040, amends ADR-078 and ADR-033): only HTTPS, MIME types and unchanged files are required; headers and cache rules are recommended; no `frame-ancestors`. `deployment.md` gains self-hosting for schools, the storage-per-origin caveat and the partitioned storage of embedded frames; `tests/spec/deployment.test.ts` checks that the guide does not forbid embedding.
 - **Kara:** acknowledgement in the README, `project-license.md` and the user guide (Raimond Reichert, ETH Zürich; the book by Reichert, Nievergelt and Hartmann; SwissEduc).
 
-**Checks actually run (on the branch after rebasing onto `af8d9e0`):**
+**Checks actually run (on the branch after rebasing onto `9b3ea10`):**
 
 | Command | Result |
 |---|---|
@@ -136,14 +136,14 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 
 **Reason:** The project owner relayed 27 items of tester feedback and asked to fix them ("Bitte fixe diese Probleme … triff sinnvolle Entscheidungen ohne mein Feedback"). Owner answers up front: „Welt“ becomes „Garten“ (#1); all prediction questions on one card, first all answers, then the run (#11); both kinds of repetition become optional and clearly said (#15); unknown whether the iPad was in dark mode, so both causes are fixed (#23).
 
-**Done (five branches, cherry-picked onto `main`, commits `326e349`–`0bb5500`):**
+**Done (five branches, cherry-picked onto `main`, commits `0b6aa46`–`07f064e`):**
 
 - **Learn flow** (`fb/learn-flow`, PD-035, ADR-102; #2, #3, #4, #5, #8, #13, #15, #16, #21): page-kind chips („Einführung“, „Aufgabe · Level n“, „Knobel-Aufgabe“) and a key on the path map; control pictures no longer look like buttons; every new page starts at the top (`pageKey`); the task stands above the garden everywhere; every introduction offers „Ich probiere es gleich selbst“, the guide can be hidden and shown again and stands beside the control from 600 px; the demo says that the learner builds the program afterwards and ends below the garden; the completion dialog shows the main path first, the bonus branch as optional and harder, and „Nochmal allein versuchen“ as optional.
 - **Program editor and debugger** (`fb/editor-sim`, ADR-103; #6, #7, #17, #18, #23, #27): root cause of #7 – the add choice was an empty `select` reset after each change, so the touched element turned grey and choosing the same action again fired no change; now „+ weitere Aktion“ opens action buttons (`appendAction`). The next state is aligned with the last action. App and graph stay light (`color-scheme: light`, React Flow variables). `INCOMPLETE_COVERAGE` names one missing case. A change of program, garden or bed discards the run (`discardRun`, no more stale runs; PD-006 amended). The actions of a step are animated one after another.
 - **Predictions and directions** (`fb/predict-directions`, PD-036, ADR-104; #9–#12): one question card, one „Prüfen“ for all, the run only afterwards; end cells by tapping the garden (keyboard: „Feld im Garten wählen“, arrow keys, Enter); screen directions „nach oben/rechts/unten/links“ instead of compass points.
 - **Content** (`fb/content`, PD-037, ADR-105; #14, #19, #20, #22, #24, #25, #26): level field `allowedSensors` (`SENSOR_NOT_AVAILABLE`); one garden per level until test gardens are introduced in L48; L19 harder with a U-turn; L20 without „Auf Blüte“; L03 „Die Blüte am Felsen“ as a fix level with „egal“; L49 and L57 really need their second state; L08 checks the pick-up. 11 levels have a new revision.
 - **„Garten“** (`fb/garden`, PD-038, ADR-106; #1): „Welt“ → „Garten“ in UI, content, glossary and test-garden names; test-garden names no longer belong to `levelSemantics`, so the rename bumps no revision.
-- Integration: the learn-flow and retry-alone e2e tests follow the reworked L03 and wait for the saved retry (`c502e73`).
+- Integration: the learn-flow and retry-alone e2e tests follow the reworked L03 and wait for the saved retry (`c4dcb22`).
 
 **Checks actually run (on `main` after all merges):**
 
@@ -191,7 +191,7 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 
 **Reason:** After a review of the repository the project owner asked to (1) fix the critical bugs it found, with the decision that „Auf Blüte“ and „Blüte?“ are never needed together; (2) allow several actions per rule again, as in Kara, with a few one-action tasks before the acceptors so learners see that both kinds of automata are equally powerful, and re-rate the difficulties; (3) bring the documentation up to date, one decision per ADR, all in English (the app stays German); (4) document the architecture with Mermaid diagrams; (5) add rules so future changes are documented; and a concept for further task types.
 
-**Fixed (branch `fix/review-findings`, commits `fcd3aad`–`512f3a6`):**
+**Fixed (branch `fix/review-findings`, commits `d128590`–`d2d05ab`):**
 
 | Bug | Fix |
 |---|---|
@@ -205,7 +205,7 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | A backup import could silently replace the program of a level | Import status `levelProgram` (ADR-066 history) |
 | The first program lesson and the help text named the removed button „Was muss ich jetzt tun?“ | Texts name „Hilfe“ |
 
-**Action sequences (branch `feat/action-sequences`, commits `025914e`, `22c88d1`, `a2d3d83`):**
+**Action sequences (branch `feat/action-sequences`, commits `b6c2cd5`, `01cba34`, `b7cb51b`):**
 
 - A rule holds 0–20 actions run as one step; a program level may set `maxActionsPerRule` (usually 1). Table and graph details edit a list of actions; the level editor has „Nur eine Aktion pro Regel“ (ADR-091).
 - Reference solutions use action sequences (for example „Kehrtwende“ 5 → 1 state, „Um den Felsen herum“ 8 → 1, „Garten bepflanzen“ 10 → 4). The tutorial L47 and the guides of L15 and L16 build one rule with several actions; adding and renaming states is introduced with L49.
@@ -812,7 +812,7 @@ Added later: turn off axe in Firefox completely.
 | `pnpm test:e2e` (fresh build, no reused server) | 261 passed, 99 skipped (98 pixel baselines only Chromium desktop; 1 Firefox axe test by project owner's decision, see below), 0 failed |
 | Visual regression | 20 baselines; panda, animations, graph, and table renewed and reviewed; panda/animation images now with a 60-pixel budget (the old 1% threshold did not notice the new graphics; counter-check: 13 of 20 fail against the old baselines) |
 | `pnpm build` | OK – PWA with 49 files in the precache, CSP meta tag set |
-| Intermediate commits | `7cfdf28` and `47b28bf` checked individually (typecheck, lint, test); all other commits with a full `pnpm check` before committing |
+| Intermediate commits | `49bd508` and `6270e8c` checked individually (typecheck, lint, test); all other commits with a full `pnpm check` before committing |
 
 **Acceptance cases:**
 
@@ -885,7 +885,7 @@ Added later: turn off axe in Firefox completely.
 | `pnpm test:e2e` (twice) | 190 passed, 98 skipped each time (pixel baselines only Chromium desktop); new `e2e/levels.spec.ts` (9 flows × 6 projects) and direct control in the sandbox |
 | `pnpm build` | OK – start chunk 295 kB (gzip 92 kB; now contains level library, built-in levels, and level checker), sandbox 275 kB (gzip 80 kB), graph 253 kB (gzip 87 kB) |
 | Visual inspection | Learning path, level page (1440 px and 360 px), level editor checked via screenshot |
-| Intermediate commit | `f16c81f` green on its own (typecheck, lint, format, test) |
+| Intermediate commit | `483dbd8` green on its own (typecheck, lint, format, test) |
 
 **Acceptance cases (coverage in this phase):**
 
@@ -938,7 +938,7 @@ Added later: turn off axe in Firefox completely.
 | Visual regression | 19 baselines; new: animation frames (pick up, place, edge crossing, push), graph with three states/self-loop/start/stop/last rule, table with 0/1/5 sensors; editor 20×20 adapted to the sandbox layout |
 | `pnpm build` | OK – start chunk 265 kB (gzip 84 kB), sandbox 306 kB (gzip 88 kB), graph 253 kB (gzip 87 kB), each lazy-loaded |
 | Visual inspection | Program built via the table, single steps, resuming until normal halt, graph with active stop and last rule checked; no console errors |
-| Intermediate commits | `f61efba`, `fa82fcb`, `ffc53e1`, `e3d2654` green on their own (typecheck, lint, test) |
+| Intermediate commits | `7c96082`, `56316eb`, `60c422a`, `2492082` green on their own (typecheck, lint, test) |
 
 **Found and fixed along the way:**
 
@@ -976,7 +976,7 @@ Added later: turn off axe in Firefox completely.
 | `pnpm test:e2e` | 81 passed, 63 skipped (pixel baselines only Chromium): world editor flows in Chromium desktop/tablet landscape/tablet portrait/phone, Firefox, and WebKit incl. axe |
 | Visual regression | 13 baselines (`e2e/visual.spec.ts-snapshots/`, win32), stable twice in a row; drawn blossoms the same size in all contexts and pandas the same size in all directions |
 | Visual inspection | Screenshots desktop 1440×900 and phone 360×800 with edits checked, no console errors |
-| Intermediate commits | `2f27b90`, `8428f57`, `ba26a01`, `ad5a193`, `3bbca7d` green on their own (typecheck, lint, test) |
+| Intermediate commits | `5e7d366`, `458f0e8`, `adc85fc`, `406d838`, `2f309de` green on their own (typecheck, lint, test) |
 
 **Found and fixed along the way:** toolbar too large on phones; turn icons could be confused with undo/redo; invalid sample fixtures for 12×12/20×20 (correctly rejected by the render lab, now also checked by a unit test); orphaned dev server from phase 1 on port 5173.
 
@@ -1010,7 +1010,7 @@ Added later: turn off axe in Firefox completely.
 | Load test | 100,000 steps on 20×20 with a blossom change in every step, then exact step back (under 1 s locally) |
 | `pnpm check` | OK (spec:check, typecheck incl. `tsconfig.core.json` without DOM, lint, format, test, licenses) |
 | `pnpm build`, `pnpm test:e2e` | OK, 18/18 |
-| Intermediate commits | `12d887c`, `c0af576`, `4e082af`, `a8a45c4` checked individually: typecheck, lint, test green |
+| Intermediate commits | `acb7f25`, `ca98e74`, `035d3b3`, `16119ee` checked individually: typecheck, lint, test green |
 
 **Counter-check:** removing a diagnostic text from `de.json` makes the typecheck fail.
 
