@@ -1,0 +1,21 @@
+# One-off, started by hand (ADR-110): creates the empty Cloudflare Pages project „pandomat“ so that
+# Cloudflare Access can protect its hostnames before the first upload. Creates no deployment.
+name: cloudflare-pages-setup
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  create-project:
+    name: Create the Cloudflare Pages project
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages project create pandomat --production-branch=main

@@ -126,9 +126,17 @@ flowchart TD
   subgraph win["job e2e-windows (windows-2025)"]
     w1["Playwright @pixels on three<br/>Chromium projects"]
   end
+  subgraph deploy["job deploy (push to main, DEPLOY_CLOUDFLARE)"]
+    d1["download dist artifact"]
+    d2["wrangler pages deploy<br/>to the closed test"]
+    d1 --> d2
+  end
   trigger --> check
   trigger --> e2e
   trigger --> win
+  check --> deploy
+  e2e --> deploy
+  win --> deploy
 ```
 
 - `spec:check` ([`tools/spec-check.mjs`](../../tools/spec-check.mjs)) finds a Python 3 interpreter and
@@ -138,6 +146,10 @@ flowchart TD
 - Playwright always builds a fresh production bundle and never reuses a running server
   ([`playwright.config.ts`](../../playwright.config.ts)); a leftover preview once made tests check an
   old build.
+- On a push to `main` with the repository variable `DEPLOY_CLOUDFLARE` set to `true`, the `deploy`
+  job uploads the tested `dist/` to Cloudflare Pages behind Cloudflare Access, once all three jobs
+  passed ([ADR-110](../decisions/ADR-110-closed-test-on-cloudflare-pages.md)). The hand-started
+  workflow `cloudflare-pages-setup.yml` only creates the empty project.
 - There is no Android workflow yet; it follows with M8.
 
 ## Test pyramid

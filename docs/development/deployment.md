@@ -43,6 +43,19 @@ Without these rules nothing breaks: browsers check `sw.js` for updates past the 
 ## Embedding in another page
 Allowed (PD-040). Browsers give an embedded app **its own storage per embedding site** (storage partitioning): progress saved in the learning platform's frame is not visible when the app is opened directly, and the other way round. Some browsers, Safari in particular, may also delete such storage sooner. Learners on shared devices should export a backup either way. Running the app inside an `<iframe>` has **not been tested yet**.
 
+## The project's closed test (Cloudflare Pages)
+Invited testers use the app at `https://pandomat.pages.dev/` behind Cloudflare Access (ADR-110): they enter their e-mail address and get a one-time PIN; only addresses on the owner's list get in. After a push to `main`, once every check and E2E job passed, the `deploy` job uploads the tested `dist/`.
+
+Set-up, once and in this order:
+
+1. Repository secret `CLOUDFLARE_API_TOKEN` (custom token, only „Account → Cloudflare Pages → Edit“) and variable `CLOUDFLARE_ACCOUNT_ID`.
+2. Run the workflow `cloudflare-pages-setup` by hand (`gh workflow run cloudflare-pages-setup.yml`). It creates the empty project and uploads nothing.
+3. In Cloudflare Zero Trust, add a self-hosted Access application for `pandomat.pages.dev` and `*.pandomat.pages.dev` with an „Allow“ policy for the testers' e-mail addresses and the one-time PIN login.
+4. Check from outside, without a login, that both a main and a preview address answer with the Access login, not with the app.
+5. Set the repository variable `DEPLOY_CLOUDFLARE` to `true`; the next push to `main` deploys.
+
+Adding a tester means adding the address in the Access policy; nothing changes in the repository.
+
 ## Hosting it yourself (schools)
 1. Get the files: build them with `pnpm build` (prerequisites in [`environment.md`](environment.md)) and take the contents of `dist/`.
 2. Copy them unchanged into a folder of a web server with HTTPS, for example `https://schule.example/pandomat/`. Any static web server works: the school's server, a web hosting package, or GitHub Pages.

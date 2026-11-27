@@ -32,9 +32,32 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | Theme options concept | Decided (2026-11-27): option A, see next row | Log "Concept: two ways to make the theme fit older children"; `docs/concepts/theme-options.md` |
 | Bamboo instead of blossoms, panda outfits | Done (2026-11-27) for the web version | Log "Bamboo instead of blossoms and „Dein Panda“"; PD-041, PD-042, ADR-109 |
 | Name „Pandomat“ | Done (2026-11-27) for the web version | Log "The app is called „Pandomat“"; branch `feat/name-pandomat`; PD-043 |
+| GitHub, CI, closed test | In progress (2026-11-27): code on GitHub, CI fixed, deploy prepared; Access and first deploy open | Log "On GitHub; closed test on Cloudflare Pages"; ADR-110 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-11-27 – On GitHub; closed test on Cloudflare Pages (ADR-110)
+
+**Reason:** The project owner put the code on GitHub (private repository `ShuTheShu/pandomat`) and wants a closed test with access from everywhere, without publishing anything or any private data.
+
+**Done:**
+
+- History rewritten before the first push: every commit uses the owner's GitHub no-reply address; the evidence hashes in this file point to the rewritten commits.
+- First CI run on GitHub: all 1026 unit tests passed on Linux, but `licenses:check` failed, because the report listed only the Windows platform binaries. Fixed with `pnpm-workspace.yaml` (ADR-027 history).
+- GitHub Pages was drafted first and dropped: on the free plan it is public (ADR-110, alternatives).
+- Deploy job to Cloudflare Pages after all gates, switched on by `DEPLOY_CLOUDFLARE`; hand-started workflow `cloudflare-pages-setup` creates the empty project; manifest fetched with credentials so the app can be installed behind Cloudflare Access.
+
+**Checks actually run:**
+
+| Command | Result |
+|---|---|
+| `pnpm check` | OK – 1030 tests; `validate_bundle.py` OK (110 ADRs); licenses OK (644 packages) |
+| `pnpm build` | OK; manifest link carries `crossorigin="use-credentials"` |
+| `pnpm exec playwright test e2e/pwa.spec.ts e2e/app-shell.spec.ts` (Chromium and Firefox desktop) | 10 passed |
+| Full CI on GitHub | open: runs after the push |
+
+**Open:** create the Cloudflare project, set up Access for `pandomat.pages.dev` and `*.pandomat.pages.dev`, check from outside that both answer with the login, then set `DEPLOY_CLOUDFLARE`; installing as an app behind Access is not tested yet.
 
 ### 2026-11-27 – The app is called „Pandomat“ (PD-043)
 

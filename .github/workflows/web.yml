@@ -96,3 +96,28 @@ jobs:
         run: pnpm exec playwright install chromium
       - name: Pixel comparisons
         run: pnpm test:e2e --project chromium-desktop --project chromium-tablet-portrait --project chromium-phone --grep "@pixels"
+
+  # ADR-110: the closed test runs on Cloudflare Pages behind Cloudflare Access. It gets exactly the
+  # dist/ that the check job built and tested, and only after every gate passed. Off until the
+  # repository variable DEPLOY_CLOUDFLARE is 'true' (set only once Access protects every hostname).
+  deploy:
+    name: Closed test on Cloudflare Pages (ADR-110)
+    needs: [check, e2e, e2e-windows]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_CLOUDFLARE == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency:
+      group: cloudflare-pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      # No checkout: wrangler-action would try to install wrangler with pnpm from the lockfile.
+      - name: Upload the tested build
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=pandomat --branch=main --commit-dirty=true

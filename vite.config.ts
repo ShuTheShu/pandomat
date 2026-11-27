@@ -58,6 +58,8 @@ export default defineConfig({
       injectRegister: false,
       disable: target === 'android',
       includeAssets: ['icons/favicon.svg', 'icons/apple-touch-icon.png'],
+      // ADR-110: behind Cloudflare Access the manifest needs the login cookie, or installing fails.
+      useCredentials: true,
       manifest: {
         name: 'Pandomat',
         short_name: 'Pandomat',
