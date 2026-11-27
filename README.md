@@ -76,6 +76,12 @@ Prerequisites and all commands: [`docs/development/environment.md`](docs/develop
 
 Which license applies to which file: [`docs/legal/project-license.md`](docs/legal/project-license.md) and [`REUSE.toml`](REUSE.toml). The libraries are covered by their own licenses; see [`docs/legal/`](docs/legal/). The project owner created the reference images and released them for use; the game graphics are original vector graphics generated in this repository (provenance in [`docs/legal/asset-licenses.md`](docs/legal/asset-licenses.md)).
 
+## Acknowledgements: Kara
+
+The idea and the concept of Panda Garden come from **Kara**, the ladybug that children program with finite automata. Kara was developed by Raimond Reichert at ETH Zürich and is described in the book „Programmieren mit Kara – Ein spielerischer Zugang zur Informatik“ by Raimond Reichert, Jürg Nievergelt and Werner Hartmann (Springer). It is available on [SwissEduc](https://www.swisseduc.ch/informatik/karatojava/kara/). From Kara come the figure in a grid world that is programmed as an automaton, the states that query sensors, and the rules that say what the figure does and which state follows; also the kinds of objects: something to pick up and put down (Kara's clover leaves, our blossoms), something to push (mushrooms, our bonsai) and something fixed (tree stumps, our rocks).
+
+Panda Garden is an independent reimplementation of this idea for the browser. No code, graphics, level data or texts were taken from Kara. Panda Garden is not affiliated with the Kara authors and is not endorsed by them.
+
 ## Quality hierarchy
 
 Binding product decisions → formal game rules, diagnostics catalog and acceptance criteria → ADRs → product specification (`requirements.md`) and further specifications → UI specification → coding guidelines → reference images → historical ideas. In case of conflict, the higher level prevails. In particular, **no Blockly** in v1, and **no random extra mechanics** taken from illustrations.

@@ -9,6 +9,8 @@ A panda walks through a garden. It can move forward, turn, and pick up or put do
 
 The garden has no wall: whoever walks out on the right comes back in on the left (torus). The app calls the playing field a **„Garten“ (garden)**: a level checks the program in its **„Testgärten“ (test gardens)**, the main one is the **„Hauptgarten“ (main garden)**. This guide says "world" for the same thing.
 
+Teachers who know **Kara**, the ladybug from ETH Zürich (Raimond Reichert; [SwissEduc](https://www.swisseduc.ch/informatik/karatojava/kara/)), will recognize the idea: Panda Garden is inspired by it, with a panda instead of the ladybug, blossoms instead of clover leaves, bonsai instead of mushrooms and rocks instead of tree stumps. It is an independent app; nothing was taken from Kara itself.
+
 ## Getting started
 - The app runs in the browser (current Chrome, Edge, Firefox or Safari) on computers, tablets and phones. A school can host it on any static web server, also under a sub-path such as `/panda-garden/` ([`development/deployment.md`](development/deployment.md)).
 - After the first complete load it works **without internet**. It can be installed as an app via the browser menu.
