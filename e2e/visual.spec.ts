@@ -45,7 +45,16 @@ test.describe('render lab', { tag: '@pixels' }, () => {
   }
 
   // „Dein Panda“ (PD-042): every outfit in all four directions.
-  for (const outfit of ['ninja', 'karate', 'girl'] as const) {
+  for (const outfit of [
+    'ninja',
+    'karate',
+    'girl',
+    'ballerina',
+    'farmer',
+    'knight',
+    'football',
+    'longhair',
+  ] as const) {
     for (const direction of ['north', 'east', 'south', 'west'] as const) {
       test(`renders the ${outfit} outfit facing ${direction}`, async ({ page }) => {
         await page.goto(`/render-lab.html?case=panda-${direction}&outfit=${outfit}`)
@@ -71,7 +80,17 @@ test.describe('render lab', { tag: '@pixels' }, () => {
 
   test('all four panda directions are drawn at the same size, in every outfit', async ({ page }) => {
     const sizes: string[] = []
-    for (const outfit of ['classic', 'ninja', 'karate', 'girl'])
+    for (const outfit of [
+      'classic',
+      'ninja',
+      'karate',
+      'girl',
+      'ballerina',
+      'farmer',
+      'knight',
+      'football',
+      'longhair',
+    ])
       for (const direction of ['north', 'east', 'south', 'west']) {
         await page.goto(`/render-lab.html?case=panda-${direction}&outfit=${outfit}`)
         await expect(page.locator('#lab[data-ready="true"]')).toHaveCount(1, { timeout: 30_000 })

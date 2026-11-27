@@ -11,6 +11,11 @@ const OUTFIT_NAMES = {
   ninja: 'settings.outfit.ninja',
   karate: 'settings.outfit.karate',
   girl: 'settings.outfit.girl',
+  ballerina: 'settings.outfit.ballerina',
+  farmer: 'settings.outfit.farmer',
+  knight: 'settings.outfit.knight',
+  football: 'settings.outfit.football',
+  longhair: 'settings.outfit.longhair',
 } as const satisfies Record<PandaOutfit, MessageKey>
 
 export function OutfitPicker() {

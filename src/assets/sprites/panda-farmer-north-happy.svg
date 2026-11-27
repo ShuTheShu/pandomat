@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="96" viewBox="8 4 88 96">
+  <title>Reisbauer-Panda, Blick nach Norden, freut sich</title>
+  <defs><clipPath id="pg-body"><ellipse cx="50" cy="72" rx="25" ry="19" fill="#000"/></clipPath><clipPath id="pg-head"><ellipse cx="50" cy="40" rx="33" ry="28" fill="#000"/></clipPath></defs>
+  <ellipse cx="50" cy="95.5" rx="28" ry="4.5" fill="#3b2f2a" opacity="0.16"/>
+  <g stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round"><ellipse cx="35" cy="88" rx="10" ry="7" fill="#2d2b31"/><ellipse cx="65" cy="88" rx="10" ry="7" fill="#2d2b31"/><ellipse cx="22" cy="50" rx="7.5" ry="12" fill="#2d2b31" transform="rotate(-28 22 50)"/><ellipse cx="78" cy="50" rx="7.5" ry="12" fill="#2d2b31" transform="rotate(28 78 50)"/><ellipse cx="50" cy="72" rx="25" ry="19" fill="#4a73b3"/><circle cx="26" cy="17" r="11" fill="#2d2b31"/><circle cx="74" cy="17" r="11" fill="#2d2b31"/></g>
+  <g clip-path="url(#pg-body)"><path d="M50 68 L50 92" fill="none" stroke="#2d4f86" stroke-width="1.5" stroke-linejoin="round"/></g>
+  <g stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round"><ellipse cx="50" cy="40" rx="33" ry="28" fill="#fbf8f2"/><circle cx="50" cy="85" r="5" fill="#4a73b3"/></g>
+  <ellipse cx="50" cy="46" rx="20" ry="12" fill="#ece5d8" opacity="0.55"/>
+  <path d="M50 4 L90 24 Q50 31 10 24 Z" fill="#dcc07a" stroke="#3b2f2a" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M50 4 L30 26.5 M50 4 L50 28.5 M50 4 L70 26.5 M24 17 Q50 22 76 17 M37 10.5 Q50 13 63 10.5" fill="none" stroke="#a8853f" stroke-width="1.2" stroke-linejoin="round"/>
+  <circle cx="50" cy="4" r="1.8" fill="#a8853f"/>
+</svg>

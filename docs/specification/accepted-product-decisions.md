@@ -464,7 +464,7 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 - Outfits are pictures only: the same size, poses and animations as the classic panda; programs, levels, progress and files do not change, and the south view keeps both eyes.
 - Every outfit is available from the start. Nothing is unlocked by progress (requirements: no artificial rewards).
 - No weapons. No outfit copies a figure of a film or a game; the karate panda wears a karate suit and is not called „Kung-Fu-Panda“.
-- Further outfits (astronaut, football) are welcome later; each one is content (sprites and a name), not a new decision.
+- Further outfits are welcome; each one is content (sprites and a name), not a new decision. Added on 2026-11-27 on the owner's request („Eine Ballarina (mit Tütü), einen Reisbauern (mit Hut, siehe Bild), einen Ritter, einen Fußballspieler und ein Mädchen mit einer langen Haaren“): **Ballerina** (pink leotard, tutu, tiara), **Reisbauer** (rice farmer: wide conical straw hat, blue shirt), **Ritter** (knight: armour with a shield emblem, helmet with nose guard and plume, no weapon), **Fußball** (football: red shirt with the number 10, white shorts) and **Lange Haare** (long hair: brown hair down to the body, with a fringe).
 
 ## PD-043 – The app is called „Pandomat“
 

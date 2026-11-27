@@ -39,6 +39,12 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 
 ## Log
 
+### 2026-11-27 – Five more costumes (PD-042)
+
+Owner: „Können wir noch ein paar Kostüme hinzufügen? Eine Ballarina (mit Tütü), einen Reisbauern (mit Hut, siehe Bild), einen Ritter, einen Fußballspieler und ein Mädchen mit einer langen Haaren“. The generator draws them like the first three (75 new sprite files; the 60 existing ones are byte-identical) and gained a `back` layer for the long hair. Outfit list, picker names, asset manifest and licences, 20 new pixel baselines (chromium-desktop, win32).
+
+**Verification (Windows):** typecheck, lint, unit tests 1051/1051; `e2e/visual.spec.ts` on `chromium-desktop` 54 passed; the picker checked in screenshots on desktop and phone.
+
 ### 2026-11-27 – Actions as tiles (PD-050, ADR-115)
 
 PR #2 was green and fast-forwarded to `main` (2dae9a1). The owner asked for moving and one-click removal of actions. A first version with arrows beside each dropdown changed at once (owner: „Können wir das animieren?“) and got too wide during a test; the owner chose symbol tiles.

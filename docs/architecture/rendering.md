@@ -68,8 +68,10 @@ show sprites as tool icons without loading PixiJS. [`tests/spec/sprites.test.ts`
 checks view boxes, the eyes rule and the manifest.
 
 **Outfits** (PD-042, [ADR-109](../decisions/ADR-109-panda-outfits-as-generated-sprite-sets.md)): the
-generator also writes `panda-ninja-*`, `panda-karate-*` and `panda-girl-*`, the same views and poses with clothes on
-top. Sprite ids stay logical (`panda-south-happy`); `spriteFileFor(id, outfit)` in `sprites.ts` maps
+generator also writes `panda-ninja-*`, `panda-karate-*`, `panda-girl-*`, `panda-ballerina-*`, `panda-farmer-*`,
+`panda-knight-*`, `panda-football-*` and `panda-longhair-*`, the same views and poses with clothes on
+top. An outfit spec has a `body` and a `head` layer on top of the panda and an optional `back` layer
+behind body and head (long hair). Sprite ids stay logical (`panda-south-happy`); `spriteFileFor(id, outfit)` in `sprites.ts` maps
 them to the outfit's file, and `spriteUrl(id, outfit)` to its URL. The outfit list lives in
 [`core/outfits.ts`](../../src/core/outfits.ts) only because `state` (the profile preference
 `panda-outfit`, [`state/outfit.ts`](../../src/state/outfit.ts)) and `render` both need it; no rule of

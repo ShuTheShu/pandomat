@@ -92,7 +92,7 @@ Under **„Level erstellen“ (Create level)** you create your own tasks, withou
 
 ## Profiles and starting over
 - **Profiles:** if several children learn on the same device, each creates their own profile under **„Einstellungen und Hilfe“ (Settings and help) → „Profile“ (Profiles)**. Each profile has its own learning path, programs, projects and levels. You switch there or via „Profil: … – wechseln“ (Profile: … – switch) at the top of the header; the app then briefly reloads. Profiles have **no password** – anyone at the device can open any profile.
-- **„Dein Panda“ (Your panda):** each profile chooses how its panda looks – „Klassisch“ (classic), „Ninja“, „Karate“ or „Panda-Mädchen“ (panda girl, with a blossom at the ear) – right on the start page or in the settings. Only the pictures change; programs, levels and progress stay the same, and every outfit is there from the start (PD-042).
+- **„Dein Panda“ (Your panda):** each profile chooses how its panda looks – „Klassisch“ (classic), „Ninja“, „Karate“, „Panda-Mädchen“ (panda girl, with a blossom at the ear), „Ballerina“, „Reisbauer“ (rice farmer, with a straw hat), „Ritter“ (knight), „Fußball“ (football) or „Lange Haare“ (long hair) – right on the start page or in the settings. Only the pictures change; programs, levels and progress stay the same, and every outfit is there from the start (PD-042).
 - A backup saves only the currently active profile.
 - **Resetting the learning path** (also in the settings) starts over in the active profile: the progress and programs of the levels are deleted, and the introduction appears again. Sandbox projects and custom levels are kept. The app asks first; anyone who wants to keep the old state saves it with a backup.
 

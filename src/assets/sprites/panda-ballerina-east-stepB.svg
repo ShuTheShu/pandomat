@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="96" viewBox="8 4 88 96">
+  <title>Ballerina-Panda, Blick nach Osten, Schritt</title>
+  <defs><clipPath id="pg-body"><ellipse cx="47" cy="72" rx="24" ry="19" fill="#000"/></clipPath><clipPath id="pg-head"><ellipse cx="55" cy="41" rx="31" ry="27" fill="#000"/></clipPath></defs>
+  <ellipse cx="50" cy="95.5" rx="28" ry="4.5" fill="#3b2f2a" opacity="0.16"/>
+  <g stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round"><ellipse cx="38" cy="89" rx="10" ry="7" fill="#2d2b31"/><ellipse cx="40" cy="71" rx="6.5" ry="10" fill="#2d2b31" transform="rotate(20 40 71)"/><circle cx="24" cy="72" r="5.5" fill="#f7c9d8"/><ellipse cx="47" cy="72" rx="24" ry="19" fill="#f7c9d8"/><ellipse cx="64" cy="84" rx="10" ry="7" fill="#2d2b31"/></g>
+  <path d="M17 77 Q47 70 77 77 L81 83 Q76 88 71 85 Q66 90 59 86 Q53 91 47 87 Q41 91 35 86 Q28 90 23 85 Q18 88 13 83 Z" fill="#fde3ec" stroke="#3b2f2a" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M16 80 Q47 86 78 80" fill="none" stroke="#e9a6bf" stroke-width="1.4" stroke-linejoin="round"/>
+  <g stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round"><ellipse cx="55" cy="72" rx="7" ry="11" fill="#2d2b31" transform="rotate(10 55 72)"/></g>
+  <g stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round"><circle cx="62" cy="15" r="9.5" fill="#2d2b31"/><circle cx="42" cy="18" r="11" fill="#2d2b31"/><ellipse cx="55" cy="41" rx="31" ry="27" fill="#fbf8f2"/></g>
+  <circle cx="42" cy="18" r="5" fill="#55505a"/>
+  <ellipse cx="69" cy="43" rx="7.5" ry="10.5" fill="#2d2b31" transform="rotate(-28 69 43)"/>
+  <circle cx="70" cy="41" r="4.4" fill="#ffffff"/>
+  <circle cx="71.2" cy="41.8" r="2.5" fill="#2d2b31"/>
+  <circle cx="70.1" cy="40.5" r="1" fill="#ffffff"/>
+  <ellipse cx="84" cy="50" rx="4" ry="3" fill="#2d2b31"/>
+  <path d="M77 55.5 Q80.5 58.5 84 55" fill="none" stroke="#2d2b31" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="72" cy="54" r="4.2" fill="#f2a1b3" opacity="0.7"/>
+  <path d="M46 16 L48 8.5 L51.5 13 L55 5.5 L58.5 13 L62 8.5 L64 16 Q55 13.5 46 16 Z" fill="#f4c542" stroke="#b88a1c" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="55" cy="10.5" r="1.7" fill="#e85d8a"/>
+</svg>

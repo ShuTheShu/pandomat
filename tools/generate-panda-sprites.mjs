@@ -224,25 +224,204 @@ const GIRL = {
   },
 }
 
+// Five more outfits (owner, 2026-11-27): „Eine Ballarina (mit Tütü), einen Reisbauern (mit Hut, siehe
+// Bild), einen Ritter, einen Fußballspieler und ein Mädchen mit einer langen Haaren“.
+const BALLERINA = {
+  suit: '#f7c9d8',
+  tutu: '#fde3ec',
+  frill: '#e9a6bf',
+  gold: '#f4c542',
+  goldLine: '#b88a1c',
+  gem: '#e85d8a',
+  body(view, f) {
+    const s = f.sq
+    const dx = view === 'east' ? -3 : 0
+    // A wide, scalloped tutu around the waist; it reaches beyond the body, as a tutu does.
+    const skirt =
+      'M20 77 Q50 70 80 77 L84 83 Q79 88 74 85 Q69 90 62 86 Q56 91 50 87 Q44 91 38 86 Q31 90 26 85 Q21 88 16 83 Z'
+    return [
+      path(shift(skirt, dx, s), this.tutu, thin(1.8)),
+      path(shift('M19 80 Q50 86 81 80', dx, s), 'none', thin(1.4, this.frill)),
+    ]
+  },
+  head(view, f) {
+    const h = f.h
+    const dx = view === 'east' ? f.head[0] - 55 + 5 : 0
+    const tiara = 'M41 17 L43 9.5 L46.5 14 L50 6.5 L53.5 14 L57 9.5 L59 17 Q50 14.5 41 17 Z'
+    return [
+      path(shift(tiara, dx, h), this.gold, thin(1.5, this.goldLine)),
+      circle(50 + dx, 11.5 + h, 1.7, this.gem),
+    ]
+  },
+}
+
+const FARMER = {
+  shirt: '#4a73b3',
+  seam: '#2d4f86',
+  button: '#e9eef6',
+  straw: '#dcc07a',
+  weave: '#a8853f',
+  body(view, f) {
+    const s = f.sq
+    if (view === 'north')
+      return [clipped(BODY_CLIP, [path(shift('M50 68 L50 92', 0, s), 'none', thin(1.5, this.seam))])]
+    const x = view === 'east' ? 60 : 50
+    return [
+      clipped(BODY_CLIP, [path(shift(`M${x} 66 L${x} 92`, 0, s), 'none', thin(2, this.seam))]),
+      circle(x, 76 + s, 1.7, this.button, thin(1, this.seam)),
+      circle(x, 84 + s, 1.7, this.button, thin(1, this.seam)),
+    ]
+  },
+  head(view, f) {
+    const h = f.h
+    const dx = view === 'east' ? f.head[0] - 55 + 4 : 0
+    // A wide, flat cone of woven straw; the ears peek out below the brim.
+    const hat = 'M50 6 L90 26 Q50 33 10 26 Z'
+    const lines = 'M50 6 L30 28.5 M50 6 L50 30.5 M50 6 L70 28.5 M24 19 Q50 24 76 19 M37 12.5 Q50 15 63 12.5'
+    return [
+      path(shift(hat, dx, h), this.straw, thin(2)),
+      path(shift(lines, dx, h), 'none', thin(1.2, this.weave)),
+      circle(50 + dx, 6 + h, 1.8, this.weave),
+    ]
+  },
+}
+
+const KNIGHT = {
+  armor: '#c9d1da',
+  helmet: '#b7c0ca',
+  plate: '#7f8b98',
+  shield: '#c8323e',
+  cross: '#f4c542',
+  plume: '#d1394a',
+  body(view, f) {
+    const s = f.sq
+    const plates = clipped(BODY_CLIP, [path(shift('M20 80 Q50 87 80 80', 0, s), 'none', thin(2, this.plate))])
+    if (view !== 'south') return [plates]
+    return [
+      plates,
+      path(shift('M44 72.5 L56 72.5 L56 79.5 Q50 86 44 79.5 Z', 0, s), this.shield, thin(1.5)),
+      path(shift('M50 74 L50 83 M45.5 77 L54.5 77', 0, s), 'none', thin(1.8, this.cross)),
+    ]
+  },
+  head(view, f) {
+    const [cx, cy] = f.head
+    const h = f.h
+    const plume = {
+      south: 'M50 15 C46 6 52 1 60 3 C56 6 54 10 53 15 Z',
+      east: 'M52 16 C51 7 45 3 37 5 C42 8 46 11 48 17 Z',
+      north: 'M50 15 C46 6 52 1 60 3 C56 6 54 10 53 15 Z',
+    }[view]
+    const dx = view === 'east' ? cx - 55 : 0
+    if (view === 'north') return [path(shift(plume, 0, h), this.plume, thin(1.6))]
+    const cap = `M${r(cx - 40)} ${r(cy - 40)} L${r(cx + 40)} ${r(cy - 40)} L${r(cx + 40)} ${r(cy - 13)} Q${r(cx)} ${r(cy - 19)} ${r(cx - 40)} ${r(cy - 13)} Z`
+    const guardX = view === 'east' ? cx + 14 : cx
+    return [
+      clipped(HEAD_CLIP, [
+        path(cap, this.helmet),
+        path(
+          `M${r(cx - 40)} ${r(cy - 13)} Q${r(cx)} ${r(cy - 19)} ${r(cx + 40)} ${r(cy - 13)}`,
+          'none',
+          thin(1.8),
+        ),
+      ]),
+      `<rect x="${r(guardX - 2.2)}" y="${r(cy - 17)}" width="4.4" height="15" rx="1.5" fill="${this.helmet}"${thin(1.4)}/>`,
+      path(shift(plume, dx, h), this.plume, thin(1.6)),
+    ]
+  },
+}
+
+const FOOTBALL = {
+  jersey: '#d63a3a',
+  shorts: '#f4f4f4',
+  number: '#ffffff',
+  body(view, f) {
+    const s = f.sq
+    const shorts = clipped(BODY_CLIP, [
+      `<rect x="0" y="${r(84 + s)}" width="100" height="20" fill="${this.shorts}"/>`,
+      path(shift('M0 84 L100 84', 0, s), 'none', thin(1.5)),
+    ])
+    const text = (x, y, size) =>
+      `<text x="${r(x)}" y="${r(y + s)}" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="${size}" text-anchor="middle" fill="${this.number}" stroke="${C.line}" stroke-width="0.6">10</text>`
+    // The number is small on the chest and big on the back, as on a real shirt.
+    if (view === 'south') return [shorts, text(50, 81.5, 10)]
+    if (view === 'north') return [shorts, text(50, 82.5, 13)]
+    return [shorts, text(40, 81, 7)]
+  },
+  head() {
+    return []
+  },
+}
+
+const LONGHAIR = {
+  hair: '#6e4326',
+  strand: '#4f2f19',
+  back(view) {
+    if (view === 'north') return []
+    // Long hair behind head and body; it shows beside the body down to the feet.
+    const d =
+      view === 'south'
+        ? 'M19 34 C10 50 12 74 16 87 C24 92 31 90 35 85 L65 85 C69 90 76 92 84 87 C88 74 90 50 81 34 Z'
+        : 'M30 28 C18 42 15 68 20 87 C28 92 37 90 41 84 L46 40 Z'
+    const strands =
+      view === 'south' ? 'M20 50 C17 64 18 76 21 85 M80 50 C83 64 82 76 79 85' : 'M27 45 C22 60 22 74 25 86'
+    return [path(d, this.hair, thin(2)), path(strands, 'none', thin(1.3, this.strand))]
+  },
+  body() {
+    return []
+  },
+  head(view, f) {
+    const [cx, cy] = f.head
+    const h = f.h
+    const hang =
+      'M27 50 C25 63 26 74 29 84 Q33 89 37 85 Q41 90 45 86 Q50 91 55 86 Q59 90 63 85 Q67 89 71 84 C74 74 75 63 73 50'
+    if (view === 'north')
+      return [
+        // Filled from inside the head, outlined only at the sides and the wavy end: no line where
+        // the hair leaves the head.
+        path(shift(`${hang} Z`, 0, h / 2), this.hair),
+        path(shift(hang, 0, h / 2), 'none', thin(2)),
+        path(
+          shift('M41 54 C39 66 40 76 41 85 M59 54 C61 66 60 76 59 85 M50 56 L50 86', 0, h / 2),
+          'none',
+          thin(1.3, this.strand),
+        ),
+      ]
+    const fringe =
+      view === 'south'
+        ? `M${r(cx - 40)} ${r(cy - 40)} L${r(cx + 40)} ${r(cy - 40)} L${r(cx + 40)} ${r(cy - 15)} Q${r(cx + 27)} ${r(cy - 10)} ${r(cx + 18)} ${r(cy - 17)} Q${r(cx + 9)} ${r(cy - 10)} ${r(cx)} ${r(cy - 18)} Q${r(cx - 9)} ${r(cy - 10)} ${r(cx - 18)} ${r(cy - 17)} Q${r(cx - 27)} ${r(cy - 10)} ${r(cx - 40)} ${r(cy - 15)} Z`
+        : `M${r(cx - 40)} ${r(cy - 40)} L${r(cx + 40)} ${r(cy - 40)} L${r(cx + 40)} ${r(cy - 15)} Q${r(cx + 24)} ${r(cy - 9)} ${r(cx + 15)} ${r(cy - 17)} Q${r(cx + 4)} ${r(cy - 8)} ${r(cx - 8)} ${r(cy - 6)} L${r(cx - 40)} ${r(cy + 30)} Z`
+    return [
+      clipped(HEAD_CLIP, [path(fringe, this.hair)]),
+      ellipse(cx, cy, f.head[2], f.head[3], 'none', thin(3)),
+    ]
+  },
+}
+
 /** Outfit specs; `classic` draws the panda exactly as before the outfits existed. */
 const OUTFITS = {
   classic: { title: 'Panda' },
   ninja: { title: 'Ninja-Panda', suit: NINJA.suit, ears: NINJA.suit, hood: NINJA.suit, spec: NINJA },
   karate: { title: 'Karate-Panda', suit: KARATE.gi, spec: KARATE },
   girl: { title: 'Panda-Mädchen', spec: GIRL },
+  ballerina: { title: 'Ballerina-Panda', suit: BALLERINA.suit, spec: BALLERINA },
+  farmer: { title: 'Reisbauer-Panda', suit: FARMER.shirt, spec: FARMER },
+  knight: { title: 'Ritter-Panda', suit: KNIGHT.armor, hood: KNIGHT.helmet, spec: KNIGHT },
+  football: { title: 'Fußball-Panda', suit: FOOTBALL.jersey, spec: FOOTBALL },
+  longhair: { title: 'Panda mit langen Haaren', hood: LONGHAIR.hair, spec: LONGHAIR },
 }
 
 /** Clip paths for the outfit shapes and the outfit's layers for one view and pose. */
 function dress(outfit, view, p) {
   const o = OUTFITS[outfit]
-  if (o.spec === undefined) return { defs: '', body: [], head: [] }
+  if (o.spec === undefined) return { defs: '', back: [], body: [], head: [] }
   const f = frame(view, p)
   const defs = `<defs><clipPath id="${BODY_CLIP}">${ellipse(...f.body, '#000')}</clipPath><clipPath id="${HEAD_CLIP}">${ellipse(...f.head, '#000')}</clipPath></defs>`
-  return { defs, body: o.spec.body(view, f), head: o.spec.head(view, f) }
+  // `back` lies behind body and head (long hair); `body` and `head` lie on top.
+  return { defs, back: o.spec.back?.(view, f) ?? [], body: o.spec.body(view, f), head: o.spec.head(view, f) }
 }
 
 /** Front view (south): the only view with a face and eyes. */
-function south(p, o = OUTFITS.classic, extra = { body: [], head: [] }) {
+function south(p, o = OUTFITS.classic, extra = { back: [], body: [], head: [] }) {
   const h = p.head
   const back = []
   if (p.arms === 'up')
@@ -298,6 +477,7 @@ function south(p, o = OUTFITS.classic, extra = { body: [], head: [] }) {
   // Order: body, belly shade, arms, then ears and head on top (arms never cover the face).
   return [
     shadow(),
+    ...extra.back,
     outlined(body),
     ...(o.suit === undefined ? [ellipse(50, 77 + p.squash, 14, 9, C.shade)] : []),
     ...extra.body,
@@ -316,7 +496,7 @@ function south(p, o = OUTFITS.classic, extra = { body: [], head: [] }) {
 }
 
 /** Side view (east; west is the mirrored image): one eye patch towards the walking direction. */
-function east(p, o = OUTFITS.classic, extra = { body: [], head: [] }) {
+function east(p, o = OUTFITS.classic, extra = { back: [], body: [], head: [] }) {
   const h = p.head
   const forward = p.arms === 'reach' ? 4 : 0
   const backArm =
@@ -358,6 +538,7 @@ function east(p, o = OUTFITS.classic, extra = { body: [], head: [] }) {
       : `<path d="M77 ${r(56.5 + h)} Q80.5 ${r(59.5 + h)} 84 ${r(56 + h)}" fill="none" stroke="${C.black}" stroke-width="1.8" stroke-linecap="round"/>`
   return [
     shadow(),
+    ...extra.back,
     outlined(body),
     ...(o.suit === undefined ? [ellipse(48, 77 + p.squash, 13, 8.5, C.shade)] : []),
     ...extra.body,
@@ -374,7 +555,7 @@ function east(p, o = OUTFITS.classic, extra = { body: [], head: [] }) {
 }
 
 /** Back view (north): no face; a small white tail. */
-function north(p, o = OUTFITS.classic, extra = { body: [], head: [] }) {
+function north(p, o = OUTFITS.classic, extra = { back: [], body: [], head: [] }) {
   const h = p.head
   const arms =
     p.arms === 'up'
@@ -403,6 +584,7 @@ function north(p, o = OUTFITS.classic, extra = { body: [], head: [] }) {
               ]
   return [
     shadow(),
+    ...extra.back,
     outlined([
       ellipse(35, 88 + p.footL, 10, 7, C.black),
       ellipse(65, 88 + p.footR, 10, 7, C.black),

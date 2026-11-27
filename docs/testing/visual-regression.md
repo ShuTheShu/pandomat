@@ -1,6 +1,6 @@
 # Visual regression – binding cases
 
-1. Four panda directions at an identical cell scale, in particular **south with eyes** – in every outfit (PD-042: baselines `ninja-panda-*`, `karate-panda-*` and `girl-panda-*`, same size as the classic panda).
+1. Four panda directions at an identical cell scale, in particular **south with eyes** – in every outfit (PD-042: baselines `<outfit>-panda-*` for ninja, karate, girl, ballerina, farmer, knight, football and longhair, same size as the classic panda).
 2. Blossom sprite (drawn as bamboo since PD-041) relative to the grid with an **identical rendered size** in the following contexts: alone, under the panda, under a bonsai, picking up, placing.
 3. Clearly distinguishable animations for picking up/placing; logically, panda and blossom on the same coordinate.
 4. Bonsai in a pot, not a large shrub/flower bush; one cell, not larger than the character ×2.

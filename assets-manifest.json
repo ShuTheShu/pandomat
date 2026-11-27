@@ -1329,6 +1329,1206 @@
         88.0,
         96.0
       ]
+    },
+    {
+      "path": "src/assets/sprites/panda-ballerina-east-bend.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-ballerina-east-bend",
+      "sha256": "6ec6ddc8d223e375ead85a172041ff71d8acd7416b2fc86a90560476dcbc7e21",
+      "sizeBytes": 2227,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-ballerina-east-happy.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-ballerina-east-happy",
+      "sha256": "9027fc35c8fdcc8266cdcfdcac7f2a3be917dcae9011b94a31bfc7db5fcd234a",
+      "sizeBytes": 2024,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-ballerina-east-stepA.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-ballerina-east-stepA",
+      "sha256": "d22e10ee15b0b743b6e64b29090e48e465b692b123d336b99a7e592188e31101",
+      "sizeBytes": 2219,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-ballerina-east-stepB.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-ballerina-east-stepB",
+      "sha256": "d1d6812730ee878c5a36831dd4760472dae9a2aafdb5b359326fddd288efdefb",
+      "sizeBytes": 2218,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-ballerina-east.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-ballerina-east",
+      "sha256": "17fae480dc4d6ba517beb86a159cf190d1a8c286d3c5a0f8a73b93d7d5651141",
+      "sizeBytes": 2210,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-ballerina-north-bend.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-ballerina-north-bend",
+      "sha256": "880d264e18dd45fd0ef84d94b61729b67e1f42bb52b9582830c6d6bcb26abf0c",
+      "sizeBytes": 1696,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-ballerina-north-happy.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-ballerina-north-happy",
+      "sha256": "866f8466dd3a7fa7ef7d8ee7f55d8f148ae7c1b447001d91340ea726035e6cc7",
+      "sizeBytes": 1693,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-ballerina-north-stepA.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-ballerina-north-stepA",
+      "sha256": "36312e5a8cbfb5b2fa4b6061db452062024c6a0c915fdd4d2a26e1b58d53f81d",
+      "sizeBytes": 1691,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-ballerina-north-stepB.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-ballerina-north-stepB",
+      "sha256": "a7c5cb85d21f2dcc542791cc4d6e768c43c7b00d6a6a62a09cfc6c21f342166a",
+      "sizeBytes": 1691,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-ballerina-north.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-ballerina-north",
+      "sha256": "afb07a48250ebd96230a8d992c9f56433060f0ba61ac6c9f146bea53e69c051b",
+      "sizeBytes": 1682,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-ballerina-south-bend.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-ballerina-south-bend",
+      "sha256": "064c35943e0513ddb592038c000c96e29281cc34c5ceda9282b2da6e98c3e05a",
+      "sizeBytes": 2570,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-ballerina-south-happy.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-ballerina-south-happy",
+      "sha256": "96a0b5626f74a09108d7303814a1d24272a05ff0ded6e27e9dd46cea92a9baf6",
+      "sizeBytes": 2384,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-ballerina-south-stepA.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-ballerina-south-stepA",
+      "sha256": "d2e5f607afae6cc94c2a0e9a2aa8835a96714b56fc6c33dd2f0b4864f2f370f2",
+      "sizeBytes": 2569,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-ballerina-south-stepB.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-ballerina-south-stepB",
+      "sha256": "a47fcc0dbc7a327406e66f5b37ee81cb438e43bc124c33fe32f0f3f81ef20efc",
+      "sizeBytes": 2569,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-ballerina-south.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-ballerina-south",
+      "sha256": "ba3b742f0b22d7bd19183f4e75f726ab5a1a6754562bbbe4c07b550ec8be24a5",
+      "sizeBytes": 2560,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-farmer-east-bend.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-farmer-east-bend",
+      "sha256": "757adbe6d903396359d7dfb1102f895feceeadf80baab5b54a608d393ed007de",
+      "sizeBytes": 2401,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-farmer-east-happy.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-farmer-east-happy",
+      "sha256": "201a5a9f2244fc365b356dac57a0a09ccce70f893fc40b7802b5874e5c23f00c",
+      "sizeBytes": 2197,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-farmer-east-stepA.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-farmer-east-stepA",
+      "sha256": "5cc43493ee72f3382c6473b27ad99ccc2d4befbcb5103e2ec3b2a2abd3f9695f",
+      "sizeBytes": 2391,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-farmer-east-stepB.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-farmer-east-stepB",
+      "sha256": "d0ecfad4f9f19989c3c85eea24ea4e59b0ab07b18942683132afdd04ce778985",
+      "sizeBytes": 2390,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-farmer-east.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-farmer-east",
+      "sha256": "8683ef6455d2643a4cc3cbd88dd8cd7745ae894bb24e6b45c4ad468de2a3f393",
+      "sizeBytes": 2382,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-farmer-north-bend.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-farmer-north-bend",
+      "sha256": "aa280e68b12b45d149edf183381e655cc49134dc544eface792167f6dc966b93",
+      "sizeBytes": 1654,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-farmer-north-happy.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-farmer-north-happy",
+      "sha256": "e36133432f36122962d0cba96d5890c4f895740d9da3e0130033c50e564b2a43",
+      "sizeBytes": 1650,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-farmer-north-stepA.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-farmer-north-stepA",
+      "sha256": "bd3a15503b7b16a76cfc87b0d60512586b7f50a337cd28d0556d94c6e9d0c69e",
+      "sizeBytes": 1647,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-farmer-north-stepB.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-farmer-north-stepB",
+      "sha256": "15d4069a20b9cd26f1fb775c98d361c51500cb1028bec4fa0c936801028c8820",
+      "sizeBytes": 1647,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-farmer-north.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-farmer-north",
+      "sha256": "1fabe213385cbd3fa7f5608fe5978b7019bfb01e72b3e73c93d32f12a98ccbd4",
+      "sizeBytes": 1638,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-farmer-south-bend.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-farmer-south-bend",
+      "sha256": "6f5d19cb2ea4eedbc9c35bb9a109a0888953856c6d2c31f13a27f25fb1c5afe7",
+      "sizeBytes": 2744,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-farmer-south-happy.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-farmer-south-happy",
+      "sha256": "c59cf8bd62a19a9c4686468e20c38714f021984d67aee5c842b769625acde974",
+      "sizeBytes": 2557,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-farmer-south-stepA.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-farmer-south-stepA",
+      "sha256": "da2441e3ea69d3d9cd0a31c5c03f1579c1ef20bec242cd956c3aa3af5d7077fa",
+      "sizeBytes": 2741,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-farmer-south-stepB.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-farmer-south-stepB",
+      "sha256": "d4f8f41b9509d26aa50bcc0ec98f21cb7f44657f712e50c2234cb5567445872d",
+      "sizeBytes": 2741,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-farmer-south.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-farmer-south",
+      "sha256": "4cb2e08da0817730b5d4b6da57a2881c6a42404c4d6b507bfeda1a5bd798b589",
+      "sizeBytes": 2732,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-football-east-bend.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-football-east-bend",
+      "sha256": "57ffd294d9398fbbe82ca6a3e1b4eb09eebe531f8ab6b5e5051aaac9d51ffc5d",
+      "sizeBytes": 2077,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-football-east-happy.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-football-east-happy",
+      "sha256": "1ecf036c5aae706e8009c1cc843bbe0919b8a2897cb08c67b5384cbeaaceb62d",
+      "sizeBytes": 1878,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-football-east-stepA.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-football-east-stepA",
+      "sha256": "059bac8049b4494bb865104628e3ed68d6c6a516fdfe5555585065d14a7a0a85",
+      "sizeBytes": 2072,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-football-east-stepB.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-football-east-stepB",
+      "sha256": "bb6a3d295d8de1613c86a01039daacb1d7fd2f8ec8c088c7c714a7d8c0ac4eae",
+      "sizeBytes": 2071,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-football-east.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-football-east",
+      "sha256": "de4a54f111ab31bcc821f089a53cd5ef1497f4167bee4b571732316db481d315",
+      "sizeBytes": 2063,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-football-north-bend.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-football-north-bend",
+      "sha256": "fb711133761f014c10267a6d5f2ebb176634397fa2b291d2275b3ff912e09c61",
+      "sizeBytes": 1549,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-football-north-happy.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-football-north-happy",
+      "sha256": "6a4b5efb699d12db5befe9126970fbf693b704ae744c7502c973accdce37eb6b",
+      "sizeBytes": 1550,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-football-north-stepA.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-football-north-stepA",
+      "sha256": "ad5dbad5d6cc512f0df5f778759d46ad5e84311b64cc8cf55e7ada393ea47793",
+      "sizeBytes": 1547,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-football-north-stepB.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-football-north-stepB",
+      "sha256": "b513d683ac9841427013c338d1e6ddb78908c89379af30667e69c70f3c720518",
+      "sizeBytes": 1547,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-football-north.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-football-north",
+      "sha256": "4b4bb5bb97f07bf11661a262d8d24e243c5533ad0d218c83cd29c68305fbb053",
+      "sizeBytes": 1538,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-football-south-bend.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-football-south-bend",
+      "sha256": "ce11a21407fd52e9955057f66466e19a5b63180c0a9adfb14cb58989cf5130a9",
+      "sizeBytes": 2423,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-football-south-happy.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-football-south-happy",
+      "sha256": "5b8c54cdeba876c7464ae4014e19b8c43c21712d6706b9f24be813471e262930",
+      "sizeBytes": 2241,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-football-south-stepA.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-football-south-stepA",
+      "sha256": "94a30a26c993d8aa6d0993d8ac10d088e43ea2c11067ffa8bee840d93419aade",
+      "sizeBytes": 2425,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-football-south-stepB.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-football-south-stepB",
+      "sha256": "87663e14c86db9230797c635c054b749d45e0fc2d1de62fcf465b2ecf5ab687a",
+      "sizeBytes": 2425,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-football-south.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-football-south",
+      "sha256": "16d248b383772e35a657816f3f1054faa901b2b4629d0db81b8453c250e59042",
+      "sizeBytes": 2416,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-knight-east-bend.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-knight-east-bend",
+      "sha256": "8a977596ebb66a12d9a1984c00d7306c135db96aab6749d96f469ecc6326bc3d",
+      "sizeBytes": 2309,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-knight-east-happy.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-knight-east-happy",
+      "sha256": "7b19b3818beb58a6c74f595ee34eca27c95f6843b98553da37120a62d7f84e36",
+      "sizeBytes": 2106,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-knight-east-stepA.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-knight-east-stepA",
+      "sha256": "e56bd4af06d0969691e718ac769498cc78cb79f4ad4a5a382c8d05357822e0b0",
+      "sizeBytes": 2301,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-knight-east-stepB.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-knight-east-stepB",
+      "sha256": "8e38397f3b89b6fcdce82c9629c22a9e7321da7dcc2c946dcff5fe91e23dc1cf",
+      "sizeBytes": 2300,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-knight-east.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-knight-east",
+      "sha256": "aab46f9747862f008c23e21523cf302e20750bad5608d0ec7a7c864c156fd250",
+      "sizeBytes": 2292,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-knight-north-bend.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-knight-north-bend",
+      "sha256": "6122165768066a6a15dc25f763f81e8532fb1e1a410abbc44b4da9403f7b3a04",
+      "sizeBytes": 1369,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-knight-north-happy.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-knight-north-happy",
+      "sha256": "30ea63e8547d875006e1f1320c016480259d0c3094964add68d2f3d1da193fc5",
+      "sizeBytes": 1368,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-knight-north-stepA.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-knight-north-stepA",
+      "sha256": "e867905b3cb90ce3fb7d62d92c2bf9c82a4e4a06cad7389941cd75c263cd2d88",
+      "sizeBytes": 1364,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-knight-north-stepB.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-knight-north-stepB",
+      "sha256": "832d4b04b099239b2900e461ea484c51462c2063cb6f353a107ed27439cf3a08",
+      "sizeBytes": 1364,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-knight-north.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-knight-north",
+      "sha256": "c556592685e88e686e8e2fa9585a2c0ad1f2b4fe69aa8e910578d106479b7c5e",
+      "sizeBytes": 1356,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-knight-south-bend.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-knight-south-bend",
+      "sha256": "b2bdcd4f4a3acdad962c63e972c079a839ddb901268c3312db36afeadde5386a",
+      "sizeBytes": 2902,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-knight-south-happy.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-knight-south-happy",
+      "sha256": "c8f11ce665540bf6784bdd4dd446004b94fd2f3fcd109a0df71cc58eedef1478",
+      "sizeBytes": 2718,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-knight-south-stepA.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-knight-south-stepA",
+      "sha256": "24061033c24249f690e656942aec670306759b650c9c1b00ddc6db74b76d0af4",
+      "sizeBytes": 2901,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-knight-south-stepB.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-knight-south-stepB",
+      "sha256": "dfa450007927501a410d40a8909077545cad49498f5b5ba93ba36cb432b4bdae",
+      "sizeBytes": 2901,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-knight-south.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-knight-south",
+      "sha256": "c42782d901dcbefbfdc856ca8f18d3971a5ee333e98bd6393896cc8c73d8d5c4",
+      "sizeBytes": 2893,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-longhair-east-bend.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-longhair-east-bend",
+      "sha256": "ac75eb391db7905f21f8e28d1db957f6115e282bdc2d6e8c7807b3de56c6289e",
+      "sizeBytes": 2260,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-longhair-east-happy.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-longhair-east-happy",
+      "sha256": "3986e20678410311866e8b3cfa6836420df965e30d8c24a4eb041a86a8f1e0d1",
+      "sizeBytes": 2061,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-longhair-east-stepA.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-longhair-east-stepA",
+      "sha256": "78a4844455ea0c150540e2854d2919c6e8e97a46d60b25376f5fa676395c89ee",
+      "sizeBytes": 2255,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-longhair-east-stepB.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-longhair-east-stepB",
+      "sha256": "05af65e18884691d6661e035aaeb56015c8f5cd42bb88d233448e0e815d63f69",
+      "sizeBytes": 2254,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-longhair-east.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-longhair-east",
+      "sha256": "e02450ba38e95a4f1d1cf38d7af3c8986af9f8b123f6c9a2841e0f8216e4a4d7",
+      "sizeBytes": 2246,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-longhair-north-bend.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-longhair-north-bend",
+      "sha256": "10a37dee3ca9a1fd40fd6b90255cd01e0ad3c98e2741c6c7c5525761262a23cb",
+      "sizeBytes": 1596,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-longhair-north-happy.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-longhair-north-happy",
+      "sha256": "48bff83e89e7235f537e684c21e4a32d3beb254eb16f453c9343c862eeca83fd",
+      "sizeBytes": 1597,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-longhair-north-stepA.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-longhair-north-stepA",
+      "sha256": "9bf93238137b9f13fba7cdcc8e9c81c7d98840dadf5675b2574b522070b7f972",
+      "sizeBytes": 1682,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-longhair-north-stepB.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-longhair-north-stepB",
+      "sha256": "92809ba6a12c7332d6c9194a408411e1acf35d6111d4f79f71c1a797c68164c9",
+      "sizeBytes": 1682,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-longhair-north.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-longhair-north",
+      "sha256": "f766caaf7f98519f4c2eb2e965f9ba005ff5bcd0d2375451e8c42f6934bfa9c7",
+      "sizeBytes": 1585,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-longhair-south-bend.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-longhair-south-bend",
+      "sha256": "1d6e5ffc12b6b84f4d6492ecea58f195f8672e983576f8a82fc4636f48f5fa5a",
+      "sizeBytes": 2684,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-longhair-south-happy.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-longhair-south-happy",
+      "sha256": "24b3dcdfb1b4092ae0bdc9795e929cb29c67e2ac465f3dcdca513984990cfdb7",
+      "sizeBytes": 2502,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-longhair-south-stepA.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-longhair-south-stepA",
+      "sha256": "fdb38d23593fb39b41888ac293817129ab58500d91253c5e7679aec60c683a66",
+      "sizeBytes": 2686,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-longhair-south-stepB.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-longhair-south-stepB",
+      "sha256": "09e597638dafc683a987d5b8587ba87439738e3917d24b23cd442089cf57db40",
+      "sizeBytes": 2686,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/panda-longhair-south.svg",
+      "origin": "generated-svg-by-tools/generate-panda-sprites.mjs",
+      "role": "production",
+      "usage": "game-sprite (panda outfit view/pose, PD-042)",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-11-27",
+      "rightsNote": "Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "panda-longhair-south",
+      "sha256": "8d725af3212d509a9ea0433ce12ea3ba28264e8d13df52a21b97d9815a3c2587",
+      "sizeBytes": 2677,
+      "dimensionsViewBox": [
+        88.0,
+        96.0
+      ]
     }
   ]
 }

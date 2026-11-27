@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="96" viewBox="8 4 88 96">
+  <title>Panda mit langen Haaren, Blick nach Osten</title>
+  <defs><clipPath id="pg-body"><ellipse cx="47" cy="72" rx="24" ry="19" fill="#000"/></clipPath><clipPath id="pg-head"><ellipse cx="55" cy="42" rx="31" ry="27" fill="#000"/></clipPath></defs>
+  <ellipse cx="50" cy="95.5" rx="28" ry="4.5" fill="#3b2f2a" opacity="0.16"/>
+  <path d="M30 28 C18 42 15 68 20 87 C28 92 37 90 41 84 L46 40 Z" fill="#6e4326" stroke="#3b2f2a" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M27 45 C22 60 22 74 25 86" fill="none" stroke="#4f2f19" stroke-width="1.3" stroke-linejoin="round"/>
+  <g stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round"><ellipse cx="38" cy="88" rx="10" ry="7" fill="#2d2b31"/><ellipse cx="40" cy="71" rx="6.5" ry="10" fill="#2d2b31" transform="rotate(20 40 71)"/><circle cx="24" cy="72" r="5.5" fill="#fbf8f2"/><ellipse cx="47" cy="72" rx="24" ry="19" fill="#fbf8f2"/><ellipse cx="60" cy="88" rx="10" ry="7" fill="#2d2b31"/></g>
+  <ellipse cx="48" cy="77" rx="13" ry="8.5" fill="#ece5d8"/>
+  <g stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round"><ellipse cx="58" cy="72" rx="7" ry="11" fill="#2d2b31" transform="rotate(-15 58 72)"/></g>
+  <g stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round"><circle cx="62" cy="16" r="9.5" fill="#2d2b31"/><circle cx="42" cy="19" r="11" fill="#2d2b31"/><ellipse cx="55" cy="42" rx="31" ry="27" fill="#fbf8f2"/></g>
+  <circle cx="42" cy="19" r="5" fill="#55505a"/>
+  <ellipse cx="69" cy="44" rx="7.5" ry="10.5" fill="#2d2b31" transform="rotate(-28 69 44)"/>
+  <circle cx="70" cy="42" r="4.4" fill="#ffffff"/>
+  <circle cx="71.2" cy="42.8" r="2.5" fill="#2d2b31"/>
+  <circle cx="70.1" cy="41.5" r="1" fill="#ffffff"/>
+  <ellipse cx="84" cy="51" rx="4" ry="3" fill="#2d2b31"/>
+  <path d="M77 56.5 Q80.5 59.5 84 56" fill="none" stroke="#2d2b31" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="72" cy="55" r="4.2" fill="#f2a1b3" opacity="0.7"/>
+  <g clip-path="url(#pg-head)"><path d="M15 2 L95 2 L95 27 Q79 33 70 25 Q59 34 47 36 L15 72 Z" fill="#6e4326"/></g>
+  <ellipse cx="55" cy="42" rx="31" ry="27" fill="none" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round"/>
+</svg>

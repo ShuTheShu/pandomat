@@ -36,3 +36,4 @@ PD-042 lets every learner choose how the panda looks: „Klassisch“, „Ninja�
 
 ## History
 - 2026-11-27: recorded with PD-042.
+- 2026-11-27: five more outfits (ballerina, farmer, knight, football, longhair); outfit specs may draw a `back` layer behind body and head. The 60 existing sprite files are unchanged.
