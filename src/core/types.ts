@@ -56,7 +56,7 @@ export interface World {
   readonly decoration?: readonly DecorationItem[]
 }
 
-/** Answer of the sensor "Blüte?" (`blossomKind`): no blossom or the kind under the panda. */
+/** Answer of the sensor "Bambus?" (`blossomKind`): no blossom or the kind under the panda. */
 export type BlossomReading = 'none' | BlossomKind
 /** Five sensors answer yes/no; `blossomKind` answers `none`, `pink` or `white` (PD-012). */
 export type SensorValue = boolean | BlossomReading

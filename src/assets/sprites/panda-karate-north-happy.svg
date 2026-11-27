@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="96" viewBox="8 4 88 96">
+  <title>Karate-Panda, Blick nach Norden, freut sich</title>
+  <defs><clipPath id="pg-body"><ellipse cx="50" cy="72" rx="25" ry="19" fill="#000"/></clipPath><clipPath id="pg-head"><ellipse cx="50" cy="40" rx="33" ry="28" fill="#000"/></clipPath></defs>
+  <ellipse cx="50" cy="95.5" rx="28" ry="4.5" fill="#3b2f2a" opacity="0.16"/>
+  <g stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round"><ellipse cx="35" cy="88" rx="10" ry="7" fill="#2d2b31"/><ellipse cx="65" cy="88" rx="10" ry="7" fill="#2d2b31"/><ellipse cx="22" cy="50" rx="7.5" ry="12" fill="#2d2b31" transform="rotate(-28 22 50)"/><ellipse cx="78" cy="50" rx="7.5" ry="12" fill="#2d2b31" transform="rotate(28 78 50)"/><ellipse cx="50" cy="72" rx="25" ry="19" fill="#f3f5f7"/><circle cx="26" cy="17" r="11" fill="#2d2b31"/><circle cx="74" cy="17" r="11" fill="#2d2b31"/></g>
+  <g clip-path="url(#pg-body)"><rect x="0" y="76" width="100" height="6" fill="#2d2b31"/></g>
+  
+  <g stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round"><ellipse cx="50" cy="40" rx="33" ry="28" fill="#fbf8f2"/><circle cx="50" cy="85" r="5" fill="#f3f5f7"/></g>
+  <ellipse cx="50" cy="46" rx="20" ry="12" fill="#ece5d8" opacity="0.55"/>
+  <g clip-path="url(#pg-head)"><path d="M10 23 Q50 15 90 23 L90 30 Q50 22 10 30 Z" fill="#d1394a"/><path d="M10 23 Q50 15 90 23" fill="none" stroke="#3b2f2a" stroke-width="1.5" stroke-linejoin="round"/></g>
+  <path d="M50 26 L45 40 L49 41 Z" fill="#d1394a" stroke="#3b2f2a" stroke-width="1.8" stroke-linejoin="round"/><path d="M50 26 L56 39 L52 41 Z" fill="#d1394a" stroke="#3b2f2a" stroke-width="1.8" stroke-linejoin="round"/><circle cx="50" cy="26" r="3.5" fill="#d1394a" stroke="#3b2f2a" stroke-width="1.8" stroke-linejoin="round"/>
+</svg>

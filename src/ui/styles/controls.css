@@ -415,3 +415,53 @@
   align-items: center;
   min-height: var(--touch-target);
 }
+
+/* „Dein Panda“ (PD-042): outfits as picture cards in one radio group, on the start page and in the settings. */
+.outfit-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.outfit-choice legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+}
+
+.outfit-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 7rem;
+  padding: var(--space-2);
+  border: 2px solid var(--color-sand);
+  border-radius: var(--radius-card);
+  background: #fff;
+  cursor: pointer;
+}
+
+.outfit-option.is-chosen {
+  border-color: var(--color-moss);
+  background: var(--color-cream);
+}
+
+.outfit-option input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.outfit-option:has(input:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.outfit-option span {
+  font-weight: 600;
+}

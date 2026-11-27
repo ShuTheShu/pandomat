@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test'
 
 const narrow = (page: Page) => (page.viewportSize()?.width ?? 0) < 1024
 
-/** Completes the first program level ("Blüte ablegen": one rule, place a blossom, stop). */
+/** Completes the first program level ("Bambus pflanzen": one rule, place a blossom, stop). */
 async function solveFirstProgramLevel(page: Page): Promise<void> {
   await page.goto('/#/learn/L04-bluete-ablegen/table')
   await page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' }).click()

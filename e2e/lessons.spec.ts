@@ -46,7 +46,7 @@ test('the book station before a level opens its introduction, the level station 
   await expect(tryIt).toContainText('Geschafft!')
 
   await page.getByRole('link', { name: 'Ich probiere es gleich selbst' }).click()
-  await expect(page.getByRole('heading', { level: 1, name: 'Blüte ablegen' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Bambus pflanzen' })).toBeVisible()
   // The example never reached the learner's program.
   await page.goto('/#/learn/L04-bluete-ablegen/table')
   await expect(page.getByText('Noch keine Regel.')).toBeVisible()
@@ -56,8 +56,8 @@ test('the book station before a level opens its introduction, the level station 
   await expect(page.getByRole('link', { name: /^Einführung: Dein erstes Programm/ })).toHaveAccessibleName(
     /, gelesen/,
   )
-  await station(page, 'Blüte ablegen').click()
-  await expect(page.getByRole('heading', { level: 1, name: 'Blüte ablegen' })).toBeVisible()
+  await station(page, 'Bambus pflanzen').click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Bambus pflanzen' })).toBeVisible()
   await page.getByRole('link', { name: 'Einführung noch einmal ansehen' }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Dein erstes Programm' })).toBeVisible()
 })
@@ -93,7 +93,7 @@ test('„egal“ is introduced with an example to try (tester feedback #24)', as
   await expect(page.getByRole('heading', { level: 1, name: '„egal“ und der Debugger' })).toBeVisible()
   const any = example(page, '„egal“')
   await expect(task(page, '„egal“')).not.toContainText('Geschafft!')
-  await any.getByLabel('Auf Blüte für Regel 1 in „Umschauen“').selectOption('any')
+  await any.getByLabel('Auf Bambus für Regel 1 in „Umschauen“').selectOption('any')
   await expect(task(page, '„egal“')).toContainText('Geschafft!')
   await expectAccessible(page, 'introduction L03')
 })
@@ -149,7 +149,7 @@ test('from the introduction to the demo, which says what it does instead of "Hie
 test('"Ich komme gar nicht weiter" also writes the step next to the element, on every screen', async ({
   page,
 }) => {
-  // Owner feedback: in "Blüte ablegen", step 2 of 4 still said only "Hier!" on wide screens.
+  // Owner feedback: in "Bambus pflanzen", step 2 of 4 still said only "Hier!" on wide screens.
   await page.goto('/#/learn/L04-bluete-ablegen/table')
   // The first program level opens "Hilfe" by itself the first time (introduction, ADR-043).
   const help = page.getByRole('button', { name: 'Hilfe', exact: true })
@@ -158,7 +158,7 @@ test('"Ich komme gar nicht weiter" also writes the step next to the element, on 
   if ((await stuck.getAttribute('aria-pressed')) !== 'true') await stuck.click()
   await page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' }).click()
   const pointer = page.locator('.guide-pointer')
-  await expect(pointer).toContainText('Wähle bei „Aktion“ den Eintrag „Blüte ablegen“.')
+  await expect(pointer).toContainText('Wähle bei „Aktion“ den Eintrag „Bambus pflanzen“.')
   await expect(pointer).not.toContainText('Hier!')
 })
 
@@ -178,7 +178,7 @@ test('the introduction ends with three ways into the level and says that help st
     'aria-pressed',
     'true',
   )
-  await expect(help.locator('.guide-text')).toContainText('Setze bei Zustand 1 den Haken bei „Auf Blüte“')
+  await expect(help.locator('.guide-text')).toContainText('Setze bei Zustand 1 den Haken bei „Auf Bambus“')
   // A level without a guide offers only to try it alone.
   await page.goto('/#/learn/L20-versteckte-bluete/intro')
   await expect(page.getByRole('link', { name: 'Ich probiere es gleich selbst' })).toBeVisible()
@@ -227,7 +227,7 @@ test('"Lernbuch" lists every introduction; an introduction shows its levels and 
   // Below the introduction: its levels and how far the learner got.
   const missions = page.getByRole('region', { name: 'Aufgaben zu dieser Einführung' })
   await expect(missions.getByRole('listitem')).toHaveCount(2)
-  await expect(missions).toContainText('Blüte ablegen')
+  await expect(missions).toContainText('Bambus pflanzen')
   await expect(missions).toContainText('Bonsai schieben')
 
   // Solve both levels: the entry turns golden.
@@ -307,7 +307,7 @@ test('the first introduction shows the garden and lets the learner steer in a sm
   await expect(page.getByRole('heading', { level: 1, name: 'Willkommen im Garten' })).toBeVisible()
   // The things of the garden and the buttons, with their real pictures.
   await expect(page.getByText('Bonsai im Kübel')).toBeVisible()
-  await expect(page.getByText('Der Panda hebt die Blüte auf, auf der er steht.')).toBeVisible()
+  await expect(page.getByText('Der Panda erntet den Bambus, auf dem er steht.')).toBeVisible()
   // A small world with only the buttons of the first level.
   const world = page.getByRole('region', { name: 'Kleiner Garten: Was der Panda tun kann' })
   const controls = world.getByRole('group', { name: 'Panda steuern' })
@@ -316,7 +316,7 @@ test('the first introduction shows the garden and lets the learner steer in a sm
   await expect(tryIt).not.toContainText('Geschafft!')
   await controls.getByRole('button', { name: 'Vorwärts' }).click()
   await controls.getByRole('button', { name: 'Vorwärts' }).click()
-  await controls.getByRole('button', { name: 'Blüte aufheben' }).click()
+  await controls.getByRole('button', { name: 'Bambus ernten' }).click()
   await expect(tryIt).toContainText('Geschafft!')
   await expectAccessible(page, 'introduction L10')
   // Nothing of it reached the level.

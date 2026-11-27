@@ -15,7 +15,7 @@ The two rules do not overlap, but on a torus world without additional stop logic
 
 ## Sensors per state
 
-There are six sensors; a state activates 0–5 of them, because `onBlossom` and `blossomKind` („Blüte?“) ask the same question and are never selected together (PD-033, error `EXCLUSIVE_SENSORS`). The five yes/no sensors give `2^k` assignments for `k` sensors (1 to 32); `blossomKind` has three values (`none`, `pink`, `white`), so it multiplies by 3. `any` covers several combinations without giving up deterministic uniqueness. The editor must detect overlaps; an incomplete transition table can be edited, but produces `NO_MATCHING_TRANSITION` when a case that is actually not covered occurs.
+There are six sensors; a state activates 0–5 of them, because `onBlossom` and `blossomKind` („Bambus?“) ask the same question and are never selected together (PD-033, error `EXCLUSIVE_SENSORS`). The five yes/no sensors give `2^k` assignments for `k` sensors (1 to 32); `blossomKind` has three values (`none`, `pink`, `white`), so it multiplies by 3. `any` covers several combinations without giving up deterministic uniqueness. The editor must detect overlaps; an incomplete transition table can be edited, but produces `NO_MATCHING_TRANSITION` when a case that is actually not covered occurs.
 
 ## Action sequences
 

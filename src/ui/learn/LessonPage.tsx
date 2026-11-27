@@ -24,7 +24,7 @@ import { statusOf, type ProgressStatus } from '../../state/progress'
 import { findLevel } from '../../state/level-library'
 import { formatRoute } from '../../state/navigation'
 import { currentAutomaton } from '../../state/program-editor'
-import { SPRITE_URLS } from '../../render/sprite-urls'
+import { usePandaSprite } from '../panda-sprite'
 import { Icon } from '../icons'
 import { ProgramPane } from '../program/ProgramPane'
 import { ConceptList } from './ConceptList'
@@ -207,6 +207,7 @@ function Section({
 }
 
 export function LessonPage({ levelId }: { readonly levelId: string }) {
+  const pandaSprite = usePandaSprite()
   const level = useLevelLibrary((s) => findLevel(s, levelId)?.level)
   const lesson = lessonFor(levelId)
   // Seen once opened: the next visit of the level opens the puzzle directly.
@@ -273,7 +274,7 @@ export function LessonPage({ levelId }: { readonly levelId: string }) {
           <h1>{lesson.title}</h1>
           {lesson.lead !== undefined && <p className="lesson-lead">{lesson.lead}</p>}
         </div>
-        <img src={SPRITE_URLS['panda-south-happy']} alt="" width="96" height="96" />
+        <img src={pandaSprite('panda-south-happy')} alt="" width="96" height="96" />
       </header>
       {lesson.terms.length > 0 && (
         <section className="lesson-section" aria-labelledby="lesson-terms-heading">

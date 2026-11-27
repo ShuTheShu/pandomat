@@ -271,7 +271,7 @@ export function setSelectedSensors(
 ): AutomatonEdit {
   if (!hasState(a, stateId)) return unknownState(stateId)
   const selected = SENSORS.filter((s) => sensors.includes(s))
-  // "Auf Blüte" and "Blüte?" are never selected together (sensors.ts).
+  // "Auf Bambus" and "Bambus?" are never selected together (sensors.ts).
   if (hasExclusiveSensors(selected)) {
     return { ok: false, diagnostic: error('EXCLUSIVE_SENSORS', { kind: 'state', id: stateId }) }
   }

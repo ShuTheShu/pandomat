@@ -22,15 +22,15 @@ const world: World = {
 
 describe('text alternative of the world (PD-010)', () => {
   it('describes cells with all objects, the panda direction and empty cells', () => {
-    expect(describeCell(world, { x: 2, y: 1 })).toBe('Feld (2 | 1): Panda mit Blick nach links, Blüte')
-    expect(describeCell(world, { x: 3, y: 2 })).toBe('Feld (3 | 2): Bonsai, Blüte')
+    expect(describeCell(world, { x: 2, y: 1 })).toBe('Feld (2 | 1): Panda mit Blick nach links, Bambus')
+    expect(describeCell(world, { x: 3, y: 2 })).toBe('Feld (3 | 2): Bonsai, Bambus')
     expect(describeCell(world, { x: 1, y: 3 })).toBe('Feld (1 | 3): leer')
   })
 
   it('PD-036 names a picked cell from 1, with its starting edges, and says when it is chosen', () => {
     expect(cellPosition({ x: 0, y: 0 })).toBe('Feld 1 von links in Reihe 1 von oben')
     expect(describePickCell(world, { x: 3, y: 2 }, undefined)).toBe(
-      'Feld 4 von links in Reihe 3 von oben: Bonsai, Blüte',
+      'Feld 4 von links in Reihe 3 von oben: Bonsai, Bambus',
     )
     expect(describePickCell(world, { x: 1, y: 3 }, { x: 1, y: 3 })).toBe(
       'Feld 2 von links in Reihe 4 von oben: leer. Gewählt. Das Feld ist im Garten markiert.',
@@ -56,6 +56,6 @@ describe('text alternative of the world (PD-010)', () => {
     expect(region).toHaveTextContent('Panda auf Feld (2 | 1), Blick nach links')
     expect(region).toHaveTextContent('2 FelsenFelder: (0 | 0), (5 | 3)')
     expect(region).toHaveTextContent('1 BonsaiFelder: (3 | 2)')
-    expect(region).toHaveTextContent('2 BlütenFelder: (2 | 1), (3 | 2)')
+    expect(region).toHaveTextContent('2 BambusseFelder: (2 | 1), (3 | 2)')
   })
 })

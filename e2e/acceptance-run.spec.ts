@@ -53,21 +53,21 @@ test('the continuous acceptance run of the web version', async ({ page }) => {
 
   // 2. Main world: rock south of the panda, blossom to the east of the turn, a bonsai aside.
   await place(page, 'Felsen', 3, 6)
-  await place(page, 'Rosa Blüte', 6, 5)
+  await place(page, 'Grüner Bambus', 6, 5)
   await place(page, 'Bonsai', 0, 0)
   await expect(objects).toContainText('1 Felsen')
   await expect(objects).toContainText('1 Bonsai')
-  await expect(objects).toContainText('1 Blüte')
+  await expect(objects).toContainText('1 Bambus')
   const criteria = page.getByRole('region', { name: 'Ziele für „Hauptgarten“' })
   await criteria.getByRole('button', { name: 'Ziel hinzufügen' }).click()
   await criteria.getByLabel('Art des Ziels 1').selectOption('noBlossomsRemaining')
-  await expect(criteria).toContainText('Keine Blüte')
+  await expect(criteria).toContainText('Kein Bambus')
 
   // 3. A second test world: the blossom lies on the way south instead.
   await page.getByRole('button', { name: '„Hauptgarten“ duplizieren' }).click()
   await page.getByRole('radio', { name: '„Kopie von Hauptgarten“ bearbeiten' }).check()
   await place(page, 'Entfernen', 6, 5)
-  await place(page, 'Rosa Blüte', 3, 4)
+  await place(page, 'Grüner Bambus', 3, 4)
   await expect(page.getByRole('region', { name: 'Prüfung des Levels' })).toContainText(
     'Das Level ist gültig.',
   )
@@ -86,11 +86,11 @@ test('the continuous acceptance run of the web version', async ({ page }) => {
   await addAction(page, 1, 'Zustand 1').selectOption('turnLeft')
   await target(page, 1, 'Zustand 1').selectOption({ label: 'Zustand 2' })
   await addAction(page, 2, 'Zustand 1').selectOption('move')
-  await sensors(page, 'Zustand 2').getByRole('checkbox', { name: 'Auf Blüte' }).check()
+  await sensors(page, 'Zustand 2').getByRole('checkbox', { name: 'Auf Bambus' }).check()
   const add2 = page.getByRole('button', { name: 'Regel zu „Zustand 2“ hinzufügen' })
   await add2.click()
   await add2.click()
-  await expect(condition(page, 'Auf Blüte', 1, 'Zustand 2')).toHaveValue('true')
+  await expect(condition(page, 'Auf Bambus', 1, 'Zustand 2')).toHaveValue('true')
   await addAction(page, 1, 'Zustand 2').selectOption('pickBlossom')
   await target(page, 1, 'Zustand 2').selectOption('STOP')
   await addAction(page, 2, 'Zustand 2').selectOption('move')
@@ -113,12 +113,12 @@ test('the continuous acceptance run of the web version', async ({ page }) => {
 
   // 8. Fix: state 1 also looks for blossoms.
   await view(page, 'Tabelle')
-  await sensors(page, 'Zustand 1').getByRole('checkbox', { name: 'Auf Blüte' }).check()
-  await condition(page, 'Auf Blüte', 1, 'Zustand 1').selectOption('false')
-  await condition(page, 'Auf Blüte', 2, 'Zustand 1').selectOption('false')
+  await sensors(page, 'Zustand 1').getByRole('checkbox', { name: 'Auf Bambus' }).check()
+  await condition(page, 'Auf Bambus', 1, 'Zustand 1').selectOption('false')
+  await condition(page, 'Auf Bambus', 2, 'Zustand 1').selectOption('false')
   await add1.click()
   await condition(page, 'Felsen vorne', 3, 'Zustand 1').selectOption('any')
-  await condition(page, 'Auf Blüte', 3, 'Zustand 1').selectOption('true')
+  await condition(page, 'Auf Bambus', 3, 'Zustand 1').selectOption('true')
   await addAction(page, 3, 'Zustand 1').selectOption('pickBlossom')
   await target(page, 3, 'Zustand 1').selectOption('STOP')
 
@@ -134,7 +134,7 @@ test('the continuous acceptance run of the web version', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1, name: 'Abnahmelauf' })).toBeVisible()
   await expect(page.locator('.level-header')).toContainText('Abgeschlossen ✓')
   await view(page, 'Tabelle')
-  await expect(condition(page, 'Auf Blüte', 3, 'Zustand 1')).toHaveValue('true')
+  await expect(condition(page, 'Auf Bambus', 3, 'Zustand 1')).toHaveValue('true')
 
   // 11. Export the level, delete it, import it again and reproduce the solution.
   await page.goto('/#/create')
@@ -153,7 +153,7 @@ test('the continuous acceptance run of the web version', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1, name: 'Abnahmelauf' })).toBeVisible()
   // The program of the level is stored with the learner's work and is reused for the same level.
   await view(page, 'Tabelle')
-  await expect(condition(page, 'Auf Blüte', 3, 'Zustand 1')).toHaveValue('true')
+  await expect(condition(page, 'Auf Bambus', 3, 'Zustand 1')).toHaveValue('true')
   expect(await testWorld(page, 'Hauptgarten')).toContain('Bestanden!')
   await page.getByRole('button', { name: 'Alle Gärten testen (2 Gärten)' }).click()
   await expect(page.locator('.level-summary')).toContainText('Level geschafft!')

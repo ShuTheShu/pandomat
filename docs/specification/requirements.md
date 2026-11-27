@@ -14,7 +14,7 @@ In terms of game mechanics, there are **exactly**: panda, cherry blossom, rock, 
 
 **Actions (exactly five):** `move`, `turnLeft`, `turnRight`, `pickBlossom`, `placeBlossom`.
 
-**Sensors (exactly six):** `rockFront`, `rockLeft`, `rockRight`, `bonsaiFront`, `onBlossom`, and `blossomKind` („Blüte?“ (Blossom?), PD-012). A state selects at most five of them, because `onBlossom` and `blossomKind` are never selected together (PD-033). The name `potFront` used in older material denotes the same bonsai sensor and may at most be treated as an explicitly versioned import alias; it is not an additional ability.
+**Sensors (exactly six):** `rockFront`, `rockLeft`, `rockRight`, `bonsaiFront`, `onBlossom`, and `blossomKind` („Bambus?“ (Bamboo?), PD-012). A state selects at most five of them, because `onBlossom` and `blossomKind` are never selected together (PD-033). The name `potFront` used in older material denotes the same bonsai sensor and may at most be treated as an explicitly versioned import alias; it is not an additional ability.
 
 The formal rules are in [`game-semantics.md`](game-semantics.md). In short: unlimited placing of blossoms without inventory, at most one blossom per cell, blossoms can overlap with panda and bonsai, bonsai pushable, rocks not; torus edges.
 

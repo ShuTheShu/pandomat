@@ -121,17 +121,17 @@ test('a direct-control level: steer the panda, take back, finish and continue', 
   await expect(banner).toContainText('Nicht erfüllt:')
   await expect(banner.getByRole('button', { name: /debuggen/ })).toHaveCount(0)
 
-  await controls.getByRole('button', { name: 'Blüte aufheben' }).click()
-  await expect(controls.getByRole('alert')).toContainText('Keine Blüte hier')
+  await controls.getByRole('button', { name: 'Bambus ernten' }).click()
+  await expect(controls.getByRole('alert')).toContainText('Kein Bambus hier')
   await expect(controls).toContainText('Aktionen: 0 von höchstens 20')
   // Only what the first level needs (ADR-049): no turning, no placing yet.
   await expect(controls.getByRole('button', { name: 'Links drehen' })).toHaveCount(0)
-  await expect(controls.getByRole('button', { name: 'Blüte ablegen' })).toHaveCount(0)
+  await expect(controls.getByRole('button', { name: 'Bambus pflanzen' })).toHaveCount(0)
   await controls.getByRole('button', { name: 'Vorwärts' }).click()
   await controls.getByRole('button', { name: 'Schritt zurück' }).click()
   await expect(controls).toContainText('Aktionen: 0 von höchstens 20')
   for (let i = 0; i < 3; i++) await controls.getByRole('button', { name: 'Vorwärts' }).click()
-  await controls.getByRole('button', { name: 'Blüte aufheben' }).click()
+  await controls.getByRole('button', { name: 'Bambus ernten' }).click()
   await expect(controls).toContainText('Aktionen: 4 von höchstens 20')
   await controls.getByRole('button', { name: 'Fertig – Panda hält an' }).click()
   await expect(banner).toContainText('Bestanden!')
@@ -142,10 +142,10 @@ test('a direct-control level: steer the panda, take back, finish and continue', 
   await expectAccessible(page, 'direct level')
   await expect(page.locator('.level-summary').getByRole('status')).toContainText('Level geschafft!')
   // The dialog "Super, geschafft!" leads on (ADR-045); the link in the summary says the same.
-  await expect(page.locator('.level-summary')).toContainText('Weiter mit „Blüten pflanzen“')
+  await expect(page.locator('.level-summary')).toContainText('Weiter mit „Bambusse pflanzen“')
   await page
     .getByRole('dialog', { name: 'Super, geschafft!' })
-    .getByRole('link', { name: 'Weiter mit „Blüten pflanzen“' })
+    .getByRole('link', { name: 'Weiter mit „Bambusse pflanzen“' })
     .click()
   // The next level brings a new button: its introduction comes first (ADR-046, ADR-049).
   await expect(page.getByRole('heading', { level: 1, name: 'Der Panda als Gärtner' })).toBeVisible()
@@ -160,7 +160,7 @@ test('a direct-control level caps the actions at the step limit', async ({ page 
   await expect(controls.getByRole('status')).toContainText('alle Aktionen verbraucht')
   await controls.getByRole('button', { name: 'Neu beginnen' }).click()
   for (let i = 0; i < 3; i++) await controls.getByRole('button', { name: 'Vorwärts' }).click()
-  await controls.getByRole('button', { name: 'Blüte aufheben' }).click()
+  await controls.getByRole('button', { name: 'Bambus ernten' }).click()
   await controls.getByRole('button', { name: 'Fertig – Panda hält an' }).click()
   await expect(stage(page).locator('.result-banner')).toContainText('Bestanden!')
 })
@@ -312,7 +312,7 @@ test('the introduction opens "Hilfe" with the next step in the first program lev
 }) => {
   await page.goto('/#/learn')
   await page.getByRole('button', { name: 'Rundgang: So funktioniert die Hilfe' }).click()
-  await expect(page.getByRole('heading', { level: 1, name: 'Blüte ablegen' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Bambus pflanzen' })).toBeVisible()
   const guide = page.getByRole('region', { name: 'Hilfe', exact: true })
   await expect(guide.getByText(/So hilft dir „Hilfe“/)).toBeVisible()
   await expect(guide.locator('.guide-text')).toContainText('Klicke unter Zustand 1 auf „Regel … hinzufügen“')
@@ -335,7 +335,7 @@ test('the introduction opens "Hilfe" with the next step in the first program lev
   await guide.getByRole('button', { name: 'Ich komme gar nicht weiter' }).click()
   await levelView(page, 'Tabelle')
   await page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' }).click()
-  await expect(guide.locator('.guide-text')).toContainText('Wähle bei „Aktion“ den Eintrag „Blüte ablegen“')
+  await expect(guide.locator('.guide-text')).toContainText('Wähle bei „Aktion“ den Eintrag „Bambus pflanzen“')
 })
 
 test('copying a built-in level leaves the original unchanged (EDIT-01, EDIT-02)', async ({ page }) => {

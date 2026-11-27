@@ -19,7 +19,7 @@ Every world state has the panda's position/direction, a set of rocks, a set of b
 - `rockRight`: rock on the immediately adjacent cell to the right of the facing direction.
 - `bonsaiFront`: bonsai on the immediately adjacent cell in the facing direction.
 - `onBlossom`: a blossom (of any kind) under the panda on its current coordinate.
-- `blossomKind` („Blüte?“ (Blossom?), PD-012): the kind of blossom under the panda: `none`, `pink`, or `white`. It is the only sensor with three answers; conditions are one value or `any`, and coverage counts with the product of the value ranges.
+- `blossomKind` („Bambus?“ (Bamboo?), PD-012): the kind of blossom under the panda: `none`, `pink`, or `white`. It is the only sensor with three answers; conditions are one value or `any`, and coverage counts with the product of the value ranges.
 
 The five other sensors answer yes/no.
 

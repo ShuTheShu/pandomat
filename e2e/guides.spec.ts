@@ -1,6 +1,6 @@
 // "Hilfe" – "Ich komme gar nicht weiter" – while testing and debugging, and "Level neu beginnen"
 // (ADR-043, ADR-047), in
-// every browser/viewport project. The first program level "Blüte ablegen" has one test world (tester
+// every browser/viewport project. The first program level "Bambus pflanzen" has one test world (tester
 // feedback #14); "Vor dem Felsen anhalten" has two, so the help asks for "Alle Gärten testen" there.
 import { expect, test, type Page } from '@playwright/test'
 import { stayAfterCompletion } from './support'
@@ -111,7 +111,7 @@ test('"Level neu beginnen" resets program, hints, guide and progress of this lev
   await expect(page.getByText('Level geschafft!')).toBeVisible()
 
   await page.getByRole('button', { name: 'Level neu beginnen' }).click()
-  await expect(page.getByText(/„Blüte ablegen“ wirklich neu beginnen\?/)).toBeVisible()
+  await expect(page.getByText(/„Bambus pflanzen“ wirklich neu beginnen\?/)).toBeVisible()
   await page.getByRole('button', { name: 'Ja, neu beginnen' }).click()
   await expect(page.getByText('Level geschafft!')).toHaveCount(0)
   await expect(page.getByText('Tipp 1:')).toHaveCount(0)

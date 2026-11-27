@@ -38,7 +38,7 @@ Prerequisites and all commands: [`docs/development/environment.md`](docs/develop
 ## What is already settled
 
 - Target audience: computer science lessons from grade 7; children aged 10 and up should be able to complete the learning path on their own (project owner, 2026-11-26). Sandbox **and** task mode.
-- Six sensors (`rockFront`, `rockLeft`, `rockRight`, `bonsaiFront`, `onBlossom`, and `blossomKind`, shown as „Blüte?“ (Blossom?)), of which each state **selects** up to five (never `onBlossom` together with `blossomKind`, PD-033); five actions; a rule runs a sequence of 0–20 actions as one step, and a level may allow only one (PD-011); deterministic Mealy automata and, as their restricted form, acceptors (PD-012).
+- Six sensors (`rockFront`, `rockLeft`, `rockRight`, `bonsaiFront`, `onBlossom`, and `blossomKind`, shown as „Bambus?“ (Bamboo?)), of which each state **selects** up to five (never `onBlossom` together with `blossomKind`, PD-033); five actions; a rule runs a sequence of 0–20 actions as one step, and a level may allow only one (PD-011); deterministic Mealy automata and, as their restricted form, acceptors (PD-012).
 - Board: rectangle from 3 × 3, **toroidal edges**, also for sensors and pushing a bonsai.
 - Objects: panda, cherry blossom, rock, **bonsai in a pot**; blossoms under the panda and under a bonsai are allowed. Blossoms always have the same visual size.
 - `placeBlossom` creates a blossom without an inventory; `pickBlossom` removes it. No limited supply.

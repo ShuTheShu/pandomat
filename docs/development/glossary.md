@@ -5,7 +5,8 @@ Binding mapping between the English terms used in the documentation, the German 
 | English term (docs) | German term (app/UI) | Code identifier | Notes |
 |---|---|---|---|
 | panda | Panda | `panda` | exactly one per world |
-| cherry blossom, blossom | Kirschblüte, Blüte | `blossom` / `blossoms` | never `flower` |
+| outfit („Dein Panda“) | Kostüm: „Klassisch“, „Ninja“, „Karate“, „Panda-Mädchen“ | `PandaOutfit` (`classic`/`ninja`/`karate`/`girl`) | pictures only, a preference of the profile (PD-042) |
+| blossom (shown as bamboo) | Bambus (der Bambus, plural „Bambusse“ when counted) | `blossom` / `blossoms` | never `flower`; the app says „Bambus“ since PD-041, before that „Blüte“ |
 | rock | Felsen | `rock` / `rocks` | rigid |
 | bonsai (in a pot) | Bonsai (im Kübel) | `bonsai` / `bonsais` | pushable; legacy alias `potFront` only on import |
 | decoration | Dekoration | `decoration` | purely visual |
@@ -13,14 +14,14 @@ Binding mapping between the English terms used in the documentation, the German 
 | cell | Feld, Zelle | `cell` | coordinate `{x, y}`, 0-based, (0,0) top left |
 | facing direction (up/right/down/left on the screen) | Blickrichtung („nach oben“ / „nach rechts“ / „nach unten“ / „nach links“) | `direction` (`north`/`east`/`south`/`west`) | the UI names screen directions, never compass points (PD-036); turns and side sensors stay relative to the panda |
 | torus, edge wrap | Torus, Randübergang | `topology: 'torus'`, `wrap` | |
-| sensor | Sensor | `sensor` | `rockFront`, `rockLeft`, `rockRight`, `bonsaiFront`, `onBlossom`, `blossomKind` („Blüte?“, PD-012) |
+| sensor | Sensor | `sensor` | `rockFront`, `rockLeft`, `rockRight`, `bonsaiFront`, `onBlossom`, `blossomKind` („Bambus?“, PD-012) |
 | rock ahead / left / right | Felsen vorne / links / rechts | `rockFront` / `rockLeft` / `rockRight` | |
 | bonsai ahead | Bonsai vorne | `bonsaiFront` | |
-| on blossom | Auf Blüte | `onBlossom` | |
-| blossom? (which kind) | Blüte? | `blossomKind` | `none` / `pink` / `white` |
+| on blossom | Auf Bambus | `onBlossom` | |
+| blossom? (which kind) | Bambus? | `blossomKind` | `none` / `pink` / `white`, shown as „keiner“ / „grün“ / „golden“ |
 | action | Aktion | `action` | `move`, `turnLeft`, `turnRight`, `pickBlossom`, `placeBlossom` |
 | forward, turn left, turn right | Vorwärts, links drehen, rechts drehen | `move`, `turnLeft`, `turnRight` | |
-| pick up / place blossom | Blüte aufheben / ablegen | `pickBlossom` / `placeBlossom` | |
+| pick up / place blossom | Bambus ernten / pflanzen | `pickBlossom` / `placeBlossom` | |
 | automaton, program | Automat, Programm | `automaton` | deterministic Mealy automaton |
 | state | Zustand | `state` | normal state |
 | start state | Startzustand | `startStateId` | |
@@ -77,7 +78,7 @@ Binding mapping between the English terms used in the documentation, the German 
 | learning progress | Lernfortschritt | `progress` | `notStarted` / `inProgress` / `completed` |
 | Learn / Sandbox / Create level / Projects / Settings | Lernen / Sandbox / Level erstellen / Projekte / Einstellungen | `learn` / `sandbox` / `create` / `projects` / `settings` | navigation areas (ADR-024) |
 | direct control of the panda | Panda direkt steuern | `directControl` | PD-009 |
-| blossom kind | Blütensorte | `BlossomKind` | `pink` (default, omitted in the format) / `white` (PD-012) |
+| blossom kind | Bambussorte (grün / golden) | `BlossomKind` | `pink` = green (default, omitted in the format) / `white` = golden (PD-012, PD-041) |
 | acceptor | Akzeptor | `kind: 'acceptor'` | DFA, ADR-040 |
 | word / symbol / alphabet | Wort / Zeichen / Alphabet | `word` / `WordSymbol` / `alphabet` | symbols `none` / `pink` / `white` |
 | flower bed | Beet | `wordWorld(word)` | generated world of a word, never stored |

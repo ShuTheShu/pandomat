@@ -1,6 +1,7 @@
 // Sprite catalogue and normative size metrics (visual-guidelines.md "Größen und Anker pro logischer Zelle").
 // Widths are the visible sprite width as a fraction of the cell edge T; each SVG has a tight viewBox,
 // so the box width equals the visible width. Heights follow the viewBox aspect ratio.
+import type { PandaOutfit } from '../core/outfits'
 
 export const PANDA_VIEWS = ['north', 'east', 'south'] as const
 export type PandaView = (typeof PANDA_VIEWS)[number]
@@ -15,9 +16,21 @@ export function pandaSpriteId(view: PandaView, pose: PandaPose): PandaSpriteId {
   return pose === 'idle' ? `panda-${view}` : `panda-${view}-${pose}`
 }
 
-const PANDA_IDS: readonly PandaSpriteId[] = PANDA_VIEWS.flatMap((view) =>
+export const PANDA_IDS: readonly PandaSpriteId[] = PANDA_VIEWS.flatMap((view) =>
   PANDA_POSES.map((pose) => pandaSpriteId(view, pose)),
 )
+
+// Outfits of the panda (PD-042, `core/outfits.ts`): every outfit has the same views, poses and
+// metrics, and the sprite ids above stay the logical ids.
+export function isPandaSpriteId(id: SpriteId): id is PandaSpriteId {
+  return id.startsWith('panda-')
+}
+
+/** File name (without extension) of a sprite in an outfit: `panda-ninja-south-happy` etc. */
+export function spriteFileFor(id: SpriteId, outfit: PandaOutfit): string {
+  const file = SPRITE_FILES[id]
+  return outfit === 'classic' || !isPandaSpriteId(id) ? file : file.replace(/^panda-/, `panda-${outfit}-`)
+}
 
 export interface SpriteMetrics {
   /** Visible width relative to the cell edge T. */
@@ -33,9 +46,11 @@ const PANDA: SpriteMetrics = { widthOfCell: 0.74, aspect: 96 / 88, guideline: [0
 export const SPRITE_METRICS: Readonly<Record<SpriteId, SpriteMetrics>> = {
   // All directions and poses share one box: identical size on rotation and animation (visual guidelines).
   ...(Object.fromEntries(PANDA_IDS.map((id) => [id, PANDA])) as Record<PandaSpriteId, SpriteMetrics>),
-  blossom: { widthOfCell: 0.38, aspect: 1, guideline: [0.34, 0.42] },
+  // Bamboo since PD-041, larger than the old blossom (owner: „größer und auffälliger“), still clearly
+  // smaller than the panda.
+  blossom: { widthOfCell: 0.48, aspect: 1, guideline: [0.44, 0.5] },
   // Same box as the pink blossom: one blossom size everywhere (AGENTS.md, PD-012).
-  'blossom-white': { widthOfCell: 0.38, aspect: 1, guideline: [0.34, 0.42] },
+  'blossom-white': { widthOfCell: 0.48, aspect: 1, guideline: [0.44, 0.5] },
   rock: { widthOfCell: 0.66, aspect: 78 / 84, guideline: [0.6, 0.72] },
   bonsai: { widthOfCell: 0.8, aspect: 94 / 80, guideline: [0.72, 0.88] },
 }

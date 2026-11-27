@@ -17,7 +17,7 @@
   },
   "foundation": {
     "statusHeading": "Wie funktioniert Panda Garden?",
-    "statusText": "Der Panda kann gehen, sich drehen und Blüten aufheben oder ablegen. Mit Sensoren merkt er, was um ihn herum ist. Du schreibst ihm Regeln, und er führt sie Schritt für Schritt aus. Alles bleibt auf diesem Gerät und funktioniert auch ohne Internet.",
+    "statusText": "Der Panda kann gehen, sich drehen und Bambus ernten oder pflanzen. Mit Sensoren merkt er, was um ihn herum ist. Du schreibst ihm Regeln, und er führt sie Schritt für Schritt aus. Alles bleibt auf diesem Gerät und funktioniert auch ohne Internet.",
     "privacyNote": "Panda Garden kommt ohne Konto, Cloud und Telemetrie aus."
   },
   "navigation": {
@@ -39,12 +39,12 @@
       "detail": "Schritt {step}: Der Bonsai kann nicht auf Feld ({x} | {y}) geschoben werden, weil es belegt ist. Der ganze Schritt wurde rückgängig gemacht."
     },
     "NO_BLOSSOM_HERE": {
-      "title": "Keine Blüte hier",
-      "detail": "Schritt {step}: Auf Feld ({x} | {y}) liegt keine Blüte, die der Panda aufheben könnte. Der ganze Schritt wurde rückgängig gemacht."
+      "title": "Kein Bambus hier",
+      "detail": "Schritt {step}: Auf Feld ({x} | {y}) wächst kein Bambus, den der Panda ernten könnte. Der ganze Schritt wurde rückgängig gemacht."
     },
     "BLOSSOM_ALREADY_PRESENT": {
-      "title": "Hier liegt schon eine Blüte",
-      "detail": "Schritt {step}: Auf Feld ({x} | {y}) liegt bereits eine Blüte; auf jedem Feld ist höchstens eine Blüte möglich. Der ganze Schritt wurde rückgängig gemacht."
+      "title": "Hier wächst schon ein Bambus",
+      "detail": "Schritt {step}: Auf Feld ({x} | {y}) wächst bereits ein Bambus; auf jedem Feld ist höchstens ein Bambus möglich. Der ganze Schritt wurde rückgängig gemacht."
     },
     "NO_MATCHING_TRANSITION": {
       "title": "Keine passende Regel",
@@ -95,8 +95,8 @@
       "detail": "Die Regel legt nicht für jeden ausgewählten Sensor „ja“, „nein“ oder „egal“ fest."
     },
     "EXCLUSIVE_SENSORS": {
-      "title": "„Auf Blüte“ und „Blüte?“ zusammen",
-      "detail": "Ein Zustand wählt entweder „Auf Blüte“ oder „Blüte?“. Beide fragen nach der Blüte unter dem Panda. Wähle einen davon ab."
+      "title": "„Auf Bambus“ und „Bambus?“ zusammen",
+      "detail": "Ein Zustand wählt entweder „Auf Bambus“ oder „Bambus?“. Beide fragen nach dem Bambus unter dem Panda. Wähle einen davon ab."
     },
     "DUPLICATE_SENSOR": {
       "title": "Sensor doppelt ausgewählt",
@@ -155,8 +155,8 @@
       "detail": "Felsen und Bonsai können nicht auf demselben Feld ({x} | {y}) stehen."
     },
     "OVERLAP_ROCK_BLOSSOM": {
-      "title": "Blüte auf einem Felsen",
-      "detail": "Unter einem Felsen kann keine Blüte liegen (Feld ({x} | {y}))."
+      "title": "Bambus auf einem Felsen",
+      "detail": "Unter einem Felsen kann kein Bambus wachsen (Feld ({x} | {y}))."
     },
     "NO_MAIN_TEST_CASE": {
       "title": "Hauptgarten fehlt",
@@ -336,10 +336,10 @@
       "panda": "Panda setzen",
       "rock": "Felsen",
       "bonsai": "Bonsai",
-      "blossom": "Rosa Blüte",
+      "blossom": "Grüner Bambus",
       "erase": "Entfernen",
       "pan": "Verschieben",
-      "whiteBlossom": "Weiße Blüte"
+      "whiteBlossom": "Goldener Bambus"
     },
     "pandaGroup": "Panda drehen",
     "rotateLeft": "Links drehen",
@@ -366,8 +366,8 @@
       "panda": "Panda mit Blick {direction}",
       "rock": "Felsen",
       "bonsai": "Bonsai",
-      "blossom": "Blüte",
-      "whiteBlossom": "weiße Blüte"
+      "blossom": "Bambus",
+      "whiteBlossom": "goldener Bambus"
     },
     "dismiss": "Hinweis schließen",
     "objectsHeading": "Objekte im Garten",
@@ -376,8 +376,8 @@
     "objectsRocks_other": "{count} Felsen",
     "objectsBonsais_one": "{count} Bonsai",
     "objectsBonsais_other": "{count} Bonsais",
-    "objectsBlossoms_one": "{count} Blüte",
-    "objectsBlossoms_other": "{count} Blüten",
+    "objectsBlossoms_one": "{count} Bambus",
+    "objectsBlossoms_other": "{count} Bambusse",
     "cellList": "Felder: {cells}",
     "dialog": {
       "resizeTitle": "Gartengröße ändern",
@@ -395,16 +395,16 @@
     "exportWorld": "Garten exportieren",
     "exportFileTitle": "mein-garten",
     "importWorld": "Garten importieren",
-    "objectsWhiteBlossoms_one": "davon {count} weiße Blüte",
-    "objectsWhiteBlossoms_other": "davon {count} weiße Blüten"
+    "objectsWhiteBlossoms_one": "davon {count} goldener Bambus",
+    "objectsWhiteBlossoms_other": "davon {count} goldene Bambusse"
   },
   "help": {
     "summary": "Hilfe: So baust du ein Programm",
     "intro": "Ein Programm sagt dem Panda Schritt für Schritt, was er tun soll. Es besteht aus Zuständen und Regeln. Bei jedem Schritt schaut der Panda in seinem aktuellen Zustand nach, welche Regel passt, und führt sie aus.",
     "stateHeading": "Zustand – was macht der Panda gerade?",
-    "stateWhat": "Ein Zustand ist wie ein Abschnitt der Aufgabe, zum Beispiel „Blüte suchen“ oder „zurückgehen“. Das Programm beginnt im Startzustand und endet im Zustand „Stopp“.",
+    "stateWhat": "Ein Zustand ist wie ein Abschnitt der Aufgabe, zum Beispiel „Bambus suchen“ oder „zurückgehen“. Das Programm beginnt im Startzustand und endet im Zustand „Stopp“.",
     "whenNewState": "Wann brauchst du einen neuen Zustand?",
-    "stateWhy": "Wenn der Panda sich etwas merken muss, zum Beispiel „die erste Blüte habe ich schon“. Oder wenn er mehrere Aktionen nacheinander machen soll: Jede Regel macht nur eine Aktion.",
+    "stateWhy": "Wenn der Panda sich etwas merken muss, zum Beispiel „den ersten Bambus habe ich schon“. Oder wenn er mehrere Aktionen nacheinander machen soll: Jede Regel macht nur eine Aktion.",
     "stateHow": "Mit „Zustand hinzufügen“ legst du einen an. Gib ihm einen Namen, der sagt, was der Panda darin tut.",
     "ruleHeading": "Regel – wenn …, dann …",
     "ruleWhat": "Eine Regel gehört zu einem Zustand. Sie sagt, was der Panda in einer bestimmten Lage tut. Lies sie wie einen Satz:",
@@ -531,23 +531,23 @@
     "rockLeft": "Felsen links",
     "rockRight": "Felsen rechts",
     "bonsaiFront": "Bonsai vorne",
-    "onBlossom": "Auf Blüte",
-    "blossomKind": "Blüte?"
+    "onBlossom": "Auf Bambus",
+    "blossomKind": "Bambus?"
   },
   "action": {
     "move": "Vorwärts",
     "turnLeft": "Links drehen",
     "turnRight": "Rechts drehen",
-    "pickBlossom": "Blüte aufheben",
-    "placeBlossom": "Blüte ablegen"
+    "pickBlossom": "Bambus ernten",
+    "placeBlossom": "Bambus pflanzen"
   },
   "condition": {
     "true": "ja",
     "false": "nein",
     "any": "egal",
-    "none": "keine",
-    "pink": "rosa",
-    "white": "weiß"
+    "none": "keiner",
+    "pink": "grün",
+    "white": "golden"
   },
   "simulation": {
     "heading": "Simulation und Debugger",
@@ -700,7 +700,7 @@
         "endState": "Zustand am Ende",
         "stateAfter": "Zustand nach einem Schritt",
         "steps": "Anzahl der Schritte",
-        "blossomsLeft": "Blüten am Ende",
+        "blossomsLeft": "Bambusse am Ende",
         "failingWorld": "Welche Testgärten scheitern?",
         "verdict": "Was sagt der Automat?",
         "belongs": "Gehört das Wort zur Sprache?"
@@ -831,24 +831,24 @@
   },
   "criterion": {
     "haltedNormally": "Programm endet normal (Stopp erreicht)",
-    "noBlossomsRemaining": "Keine Blüte mehr im Garten",
+    "noBlossomsRemaining": "Kein Bambus mehr im Garten",
     "pandaAt": "Panda steht auf Feld ({x} | {y})",
     "pandaFacing": "Panda schaut {direction}",
-    "blossomAt": "Blüte liegt auf Feld ({x} | {y})",
+    "blossomAt": "Bambus wächst auf Feld ({x} | {y})",
     "bonsaiAt": "Bonsai steht auf Feld ({x} | {y})",
     "type": {
       "haltedNormally": "Programm endet normal",
-      "noBlossomsRemaining": "Keine Blüte übrig",
+      "noBlossomsRemaining": "Kein Bambus übrig",
       "pandaAt": "Panda auf Feld",
       "pandaFacing": "Blickrichtung des Pandas",
-      "blossomAt": "Blüte auf Feld",
+      "blossomAt": "Bambus auf Feld",
       "bonsaiAt": "Bonsai auf Feld"
     },
-    "noBlossomsOfKind": "Keine {kind} Blüte mehr im Garten",
-    "blossomOfKindAt": "Eine {kind} Blüte liegt auf Feld ({x} | {y})",
+    "noBlossomsOfKind": "Kein {kind} Bambus mehr im Garten",
+    "blossomOfKindAt": "Ein {kind} Bambus wächst auf Feld ({x} | {y})",
     "kind": {
-      "pink": "rosa",
-      "white": "weiße"
+      "pink": "grüner",
+      "white": "goldener"
     }
   },
   "create": {
@@ -956,6 +956,15 @@
     "displayHeading": "Darstellung",
     "reduceMotion": "Bewegung reduzieren",
     "reduceMotionHelp": "Schaltet Animationen ab: Der Panda springt dann direkt ins nächste Feld, Hinweise erscheinen ohne Einblenden. Die Systemeinstellung „Bewegung reduzieren“ wird ohnehin beachtet.",
+    "outfit": {
+      "heading": "Dein Panda",
+      "intro": "Such dir aus, wie dein Panda aussieht:",
+      "classic": "Klassisch",
+      "ninja": "Ninja",
+      "karate": "Karate",
+      "girl": "Panda-Mädchen",
+      "note": "Das Kostüm gilt nur für dein Profil. Programme, Level und dein Fortschritt bleiben gleich."
+    },
     "glossaryHeading": "Lexikon",
     "glossaryIntro": "Die wichtigsten Begriffe aus Panda Garden, kurz erklärt. Im Lernpfad erscheinen sie unter „Neu in diesem Level“, sobald du sie brauchst."
   },
@@ -991,9 +1000,9 @@
   "acceptor": {
     "symbol": {
       "none": "leer",
-      "blossom": "Blüte",
-      "pink": "rosa",
-      "white": "weiß"
+      "blossom": "Bambus",
+      "pink": "grün",
+      "white": "golden"
     },
     "emptyWord": "leeres Wort",
     "verdict": {
@@ -1090,8 +1099,8 @@
       "acceptingStates": "Aus „Ende: Ja“ wird ein Ja-Zustand mit doppeltem Rand. Zustände ohne Markierung sagen am Wortende Nein.",
       "classic": "Du darfst Regeln weglassen. Fehlt eine Regel, steht das Nein sofort fest. Die Falle brauchst du dann nicht mehr.",
       "example": {
-        "withMove": "Blüte → vorwärts, weiter mit B",
-        "withoutMove": "Blüte → weiter mit B",
+        "withMove": "Bambus → vorwärts, weiter mit B",
+        "withoutMove": "Bambus → weiter mit B",
         "trap": "leer → weiter mit Falle",
         "state": "gerade"
       }
@@ -1105,8 +1114,8 @@
     "editor": {
       "heading": "Sprache und Beispielwörter",
       "alphabet": "Zeichen im Beet",
-      "alphabetBlossom": "leer und Blüte",
-      "alphabetColours": "leer, rosa und weiß",
+      "alphabetBlossom": "leer und Bambus",
+      "alphabetColours": "leer, grün und golden",
       "stage": "Hilfestufe",
       "notation": "Schreibweise der Sprache (nur zur Anzeige)",
       "wordsHeading": "Beispielwörter ({count} von höchstens {max})",
@@ -1264,8 +1273,8 @@
       "object": {
         "panda": "Der Panda",
         "pandaText": "Er steht immer auf einem Feld und schaut in eine Richtung. Du sagst ihm, was er tun soll.",
-        "blossom": "Blüte",
-        "blossomText": "Blüten liegen auf dem Boden. Der Panda kann sie aufheben und wieder ablegen.",
+        "blossom": "Bambus",
+        "blossomText": "Bambus wächst auf manchen Feldern. Der Panda kann ihn ernten und neu pflanzen.",
         "rock": "Felsen",
         "rockText": "Felsen sind schwer und bleiben, wo sie sind. Der Panda kann nicht auf ein Feld mit Felsen gehen.",
         "bonsai": "Bonsai im Kübel",
@@ -1277,8 +1286,8 @@
         "move": "Der Panda geht ein Feld nach vorn – in die Richtung, in die er schaut.",
         "turnLeft": "Der Panda dreht sich auf seinem Feld eine Vierteldrehung zu seiner linken Seite.",
         "turnRight": "Der Panda dreht sich auf seinem Feld eine Vierteldrehung zu seiner rechten Seite.",
-        "pickBlossom": "Der Panda hebt die Blüte auf, auf der er steht.",
-        "placeBlossom": "Der Panda legt eine Blüte auf sein Feld. Blüten hat er immer genug dabei.",
+        "pickBlossom": "Der Panda erntet den Bambus, auf dem er steht.",
+        "placeBlossom": "Der Panda pflanzt einen Bambus auf sein Feld. Bambus hat er immer genug dabei.",
         "finish": "Damit sagst du: Ich bin fertig. Dann wird geprüft, ob die Aufgabe geschafft ist.",
         "undo": "Nimmt die letzte Aktion zurück, falls du dich vertan hast.",
         "restart": "Stellt alles wieder auf den Anfang."
@@ -1400,7 +1409,7 @@
       "endState": "In welchem Zustand endet der Lauf in „{world}“?",
       "stateAfter": "In welchem Zustand ist der Panda nach Schritt {step} in „{world}“?",
       "steps": "Wie viele Schritte braucht der Panda in „{world}“?",
-      "blossomsLeft": "Wie viele Blüten liegen am Ende in „{world}“?",
+      "blossomsLeft": "Wie viele Bambusse stehen am Ende in „{world}“?",
       "failingWorld": "In welchen Testgärten scheitert das Programm?",
       "verdict": "Was sagt der Automat zum Wort „{word}“?",
       "belongs": "Gehört das Wort „{word}“ zur Sprache?"

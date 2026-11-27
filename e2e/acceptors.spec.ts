@@ -47,9 +47,9 @@ test('an acceptor level is solved in the DEA table and all example words are jud
   await table(page, L37)
   await page.getByRole('button', { name: 'Zustand hinzufügen' }).first().click()
   const cell = (symbol: string, state: string) => page.getByLabel(`Bei „${symbol}“ in „${state}“`)
-  await cell('Blüte', 'Zustand 1').selectOption({ label: 'weiter mit Zustand 2' })
+  await cell('Bambus', 'Zustand 1').selectOption({ label: 'weiter mit Zustand 2' })
   await cell('leer', 'Zustand 1').selectOption({ label: 'weiter mit Zustand 1' })
-  await cell('Blüte', 'Zustand 2').selectOption({ label: 'weiter mit Zustand 1' })
+  await cell('Bambus', 'Zustand 2').selectOption({ label: 'weiter mit Zustand 1' })
   await cell('leer', 'Zustand 2').selectOption({ label: 'weiter mit Zustand 2' })
   // Help stage 3: Ja-Zustände instead of end-of-word rules.
   await page.getByRole('checkbox', { name: '„Zustand 1“ ist ein Ja-Zustand' }).check()
@@ -73,10 +73,10 @@ test('help stage 1: an open end of word stops the run, the debugger states the v
   const id = 'L35-irgendwo-eine-bluete'
   await openLevel(page, id)
   await table(page, id)
-  // Without a rule for "Blüte" and without an end-of-word decision, the table shows the open cases.
+  // Without a rule for "Bambus" and without an end-of-word decision, the table shows the open cases.
   await expect(page.getByLabel('Am Wortende in „Zustand 1“')).toHaveValue('open')
   await page.getByLabel('Bei „leer“ in „Zustand 1“').selectOption({ label: 'weiter mit Zustand 1' })
-  await page.getByLabel('Bei „Blüte“ in „Zustand 1“').selectOption({ label: 'weiter mit Zustand 1' })
+  await page.getByLabel('Bei „Bambus“ in „Zustand 1“').selectOption({ label: 'weiter mit Zustand 1' })
   await expect(page.getByText('vorwärts,').first()).toBeVisible()
   await page.getByRole('button', { name: 'Fangzustand ergänzen' }).waitFor({ state: 'detached' })
   await task(page, id)
@@ -98,10 +98,10 @@ test('"Eigenes Wort testen" lays a long word into the bed', async ({ page }) => 
   const id = 'L39-nur-blueten'
   await openLevel(page, id)
   await page.getByText('Eigenes Wort testen').click()
-  const add = page.getByRole('button', { name: 'Blüte anhängen' })
+  const add = page.getByRole('button', { name: 'Bambus anhängen' })
   for (let i = 0; i < 25; i++) await add.click()
   await page.getByRole('button', { name: 'Dieses Wort ins Beet legen' }).click()
-  await expect(page.getByRole('heading', { name: /^Beet: Blüte, Blüte/ })).toBeAttached()
+  await expect(page.getByRole('heading', { name: /^Beet: Bambus, Bambus/ })).toBeAttached()
   await expect(page.locator('.word-bar .word-symbol')).toHaveCount(26)
 })
 
@@ -151,7 +151,7 @@ test('the sandbox has acceptors with a word, alphabet and help stage', async ({ 
   await expect(page.getByRole('heading', { name: 'Wort zum Ausprobieren' })).toBeVisible()
   await page.getByLabel('Hilfestufe').selectOption('classic')
   await page.getByLabel('Zeichen im Beet').selectOption('colours')
-  await page.getByRole('button', { name: 'weiß anhängen' }).click()
+  await page.getByRole('button', { name: 'golden anhängen' }).click()
   await expect(page.locator('.word-bar .word-symbol')).toHaveCount(5)
   await expectAccessible(page, 'sandbox acceptor')
 })

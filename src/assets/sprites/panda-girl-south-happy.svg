@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="96" viewBox="8 4 88 96">
+  <title>Panda-Mädchen, Blick nach Süden, freut sich</title>
+  <defs><clipPath id="pg-body"><ellipse cx="50" cy="72" rx="25" ry="19" fill="#000"/></clipPath><clipPath id="pg-head"><ellipse cx="50" cy="40" rx="33" ry="28" fill="#000"/></clipPath></defs>
+  <ellipse cx="50" cy="95.5" rx="28" ry="4.5" fill="#3b2f2a" opacity="0.16"/>
+  <g stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round"><ellipse cx="35" cy="88" rx="10" ry="7" fill="#2d2b31"/><ellipse cx="65" cy="88" rx="10" ry="7" fill="#2d2b31"/><ellipse cx="22" cy="50" rx="7.5" ry="12" fill="#2d2b31" transform="rotate(-28 22 50)"/><ellipse cx="78" cy="50" rx="7.5" ry="12" fill="#2d2b31" transform="rotate(28 78 50)"/><ellipse cx="50" cy="72" rx="25" ry="19" fill="#fbf8f2"/></g>
+  <ellipse cx="50" cy="77" rx="14" ry="9" fill="#ece5d8"/>
+  <g stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round"><circle cx="26" cy="17" r="11" fill="#2d2b31"/><circle cx="74" cy="17" r="11" fill="#2d2b31"/><ellipse cx="50" cy="40" rx="33" ry="28" fill="#fbf8f2"/></g>
+  <circle cx="26" cy="17" r="5" fill="#55505a"/>
+  <circle cx="74" cy="17" r="5" fill="#55505a"/>
+  <ellipse cx="37" cy="42" rx="8.5" ry="11" fill="#2d2b31" transform="rotate(30 37 42)"/>
+  <ellipse cx="63" cy="42" rx="8.5" ry="11" fill="#2d2b31" transform="rotate(-30 63 42)"/>
+  <path d="M33.5 43 Q38 37.5 42.5 43" fill="none" stroke="#fbf8f2" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M57.5 43 Q62 37.5 66.5 43" fill="none" stroke="#fbf8f2" stroke-width="2.6" stroke-linecap="round"/>
+  <ellipse cx="50" cy="51" rx="4.3" ry="3.1" fill="#2d2b31"/>
+  <path d="M45 54.5 Q50 62 55 54.5 Z" fill="#e0788f" stroke="#2d2b31" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="29.5" cy="53" r="4.5" fill="#f2a1b3" opacity="0.7"/>
+  <circle cx="70.5" cy="53" r="4.5" fill="#f2a1b3" opacity="0.7"/>
+  <path d="M30 35 L26.5 32.5 M32.5 32.5 L30 29 M35.5 31 L34.5 27" fill="none" stroke="#2d2b31" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M70 35 L73.5 32.5 M67.5 32.5 L70 29 M64.5 31 L65.5 27" fill="none" stroke="#2d2b31" stroke-width="1.8" stroke-linecap="round"/>
+  <g transform="translate(34 19) scale(0.31)" fill="#f7b6c6" stroke="#c4587a" stroke-width="5.8" stroke-linejoin="round"><path d="M0 -7 C-15 -14 -18 -33 -7 -42 L0 -36 L7 -42 C18 -33 15 -14 0 -7 Z" transform="rotate(0)"/><path d="M0 -7 C-15 -14 -18 -33 -7 -42 L0 -36 L7 -42 C18 -33 15 -14 0 -7 Z" transform="rotate(72)"/><path d="M0 -7 C-15 -14 -18 -33 -7 -42 L0 -36 L7 -42 C18 -33 15 -14 0 -7 Z" transform="rotate(144)"/><path d="M0 -7 C-15 -14 -18 -33 -7 -42 L0 -36 L7 -42 C18 -33 15 -14 0 -7 Z" transform="rotate(216)"/><path d="M0 -7 C-15 -14 -18 -33 -7 -42 L0 -36 L7 -42 C18 -33 15 -14 0 -7 Z" transform="rotate(288)"/></g><circle cx="34" cy="19" r="3.1" fill="#fbe08f" stroke="#c98f2a" stroke-width="1.6" stroke-linejoin="round"/>
+</svg>

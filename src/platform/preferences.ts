@@ -31,6 +31,23 @@ export function writeFlag(name: string, value: boolean, scope: PreferenceScope =
   }
 }
 
+/** A short text preference; `undefined` if unset or storage is unavailable. */
+export function readText(name: string, scope: PreferenceScope = 'profile'): string | undefined {
+  try {
+    return globalThis.localStorage.getItem(key(name, scope)) ?? undefined
+  } catch {
+    return undefined
+  }
+}
+
+export function writeText(name: string, value: string, scope: PreferenceScope = 'profile'): void {
+  try {
+    globalThis.localStorage.setItem(key(name, scope), value)
+  } catch {
+    // Storage unavailable: the choice only lasts for this session.
+  }
+}
+
 /** Removes every preference of a profile scope (profile deleted). */
 export function clearPreferenceScope(scope: string): void {
   if (scope === '') return

@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DIRS = ('docs/specification', 'docs/decisions', 'docs/design/references', 'fixtures/schemas',
         'fixtures/golden', 'fixtures/levels', 'docs/legal', 'bootstrap')
 SENSORS = ('rockFront', 'rockLeft', 'rockRight', 'bonsaiFront', 'onBlossom', 'blossomKind')
-# Answers per sensor; "Blüte?" (blossomKind) has three (PD-012).
+# Answers per sensor; "Bambus?" (blossomKind) has three (PD-012).
 DOMAINS = {s: (True, False) for s in SENSORS}
 DOMAINS['blossomKind'] = ('none', 'pink', 'white')
 # Help stages of acceptors (PD-012): open end allowed / missing rule = silent no / complete to finish.
@@ -515,7 +515,7 @@ def task_errors(lvl):
         errors.append('TASK_SPEC_MISMATCH')
     if 'locks' in lvl and 'start' not in lvl:
         errors.append('TASK_SPEC_MISMATCH')
-    # ADR-105: only program levels withhold sensors; acceptors always read „Blüte?“
+    # ADR-105: only program levels withhold sensors; acceptors always read „Bambus?“
     sensors = lvl.get('allowedSensors')
     if sensors is not None and (level_mode(lvl) != 'program' or len(set(sensors)) != len(sensors)):
         errors.append('TASK_SPEC_MISMATCH')

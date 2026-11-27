@@ -1,6 +1,7 @@
 // Test-only page for visual regression: renders one fixture world (?case=…) at a fixed size.
 // Built only with PANDA_RENDER_LAB=1 (see vite.config.ts); never part of the shipped app.
 import { validateWorld } from '../core/world'
+import { DEFAULT_OUTFIT, isPandaOutfit } from '../core/outfits'
 import { WorldRenderer } from '../render/world-renderer'
 import type { World } from '../core/types'
 import { RENDER_LAB_ANIMATIONS, RENDER_LAB_CASES } from './render-lab-cases'
@@ -23,7 +24,10 @@ async function main(): Promise<void> {
   const host = document.getElementById('lab')
   if (host === null) throw new Error('render lab host missing')
   const animation = params.get('anim')
-  const renderer = await WorldRenderer.create(host)
+  // ?outfit=ninja dresses the panda (PD-042); unknown values fail loudly instead of falling back.
+  const outfit = params.get('outfit') ?? DEFAULT_OUTFIT
+  if (!isPandaOutfit(outfit)) throw new Error(`unknown outfit: ${outfit}`)
+  const renderer = await WorldRenderer.create(host, outfit)
   if (animation === null) {
     const name = params.get('case') ?? 'objects'
     renderer.setState({ world: checked(name, RENDER_LAB_CASES[name]), gridVisible: true })

@@ -88,6 +88,11 @@ body {
   }
 }
 
+/* A card across both columns of the start page („Dein Panda“, PD-042). */
+.card.is-wide {
+  grid-column: 1 / -1;
+}
+
 .card {
   padding: var(--space-4);
   background: #fff;

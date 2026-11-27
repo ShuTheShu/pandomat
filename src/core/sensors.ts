@@ -17,7 +17,7 @@ export function sensorDomain(sensor: SensorId): readonly SensorValue[] {
 }
 
 /**
- * Sensors a state never selects together: "Auf Blüte" (`onBlossom`) and "Blüte?" (`blossomKind`)
+ * Sensors a state never selects together: "Auf Bambus" (`onBlossom`) and "Bambus?" (`blossomKind`)
  * ask the same question, one with two and one with three answers (owner decision 2026-11-26).
  * Without this rule a state could select all six sensors, and coverage would count impossible
  * combinations such as "no blossom, but a white one".

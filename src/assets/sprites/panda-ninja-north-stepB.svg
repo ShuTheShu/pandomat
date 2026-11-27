@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="96" viewBox="8 4 88 96">
+  <title>Ninja-Panda, Blick nach Norden, Schritt</title>
+  <defs><clipPath id="pg-body"><ellipse cx="50" cy="72" rx="25" ry="19" fill="#000"/></clipPath><clipPath id="pg-head"><ellipse cx="50" cy="41" rx="33" ry="28" fill="#000"/></clipPath></defs>
+  <ellipse cx="50" cy="95.5" rx="28" ry="4.5" fill="#3b2f2a" opacity="0.16"/>
+  <g stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round"><ellipse cx="35" cy="89" rx="10" ry="7" fill="#2d2b31"/><ellipse cx="65" cy="84" rx="10" ry="7" fill="#2d2b31"/><ellipse cx="28" cy="72" rx="7.5" ry="11" fill="#2d2b31" transform="rotate(15 28 72)"/><ellipse cx="72" cy="68" rx="7.5" ry="11" fill="#2d2b31" transform="rotate(-35 72 68)"/><ellipse cx="50" cy="72" rx="25" ry="19" fill="#2f3a56"/><circle cx="26" cy="18" r="11" fill="#2f3a56"/><circle cx="74" cy="18" r="11" fill="#2f3a56"/></g>
+  <g clip-path="url(#pg-body)"><rect x="0" y="74" width="100" height="7" fill="#d1394a"/></g>
+  <path d="M50 77 L43 90 L47 91 Z" fill="#d1394a" stroke="#3b2f2a" stroke-width="1.8" stroke-linejoin="round"/><path d="M50 77 L57 89 L53 91 Z" fill="#d1394a" stroke="#3b2f2a" stroke-width="1.8" stroke-linejoin="round"/><circle cx="50" cy="77" r="3.5" fill="#d1394a" stroke="#3b2f2a" stroke-width="1.8" stroke-linejoin="round"/>
+  <g stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round"><ellipse cx="50" cy="41" rx="33" ry="28" fill="#2f3a56"/><circle cx="50" cy="85" r="5" fill="#2f3a56"/></g>
+  <path d="M50 23 C59 25 65 31 67 39 L62 40 C59 33 55 29 50 27 Z" fill="#4a5880" stroke="#3b2f2a" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="50" cy="23" r="4" fill="#4a5880" stroke="#3b2f2a" stroke-width="1.8" stroke-linejoin="round"/>
+</svg>

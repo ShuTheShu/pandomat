@@ -424,7 +424,7 @@ function acceptorNodeData(
   }
 }
 
-/** Acceptors: all rules between the same two states become one arrow "Blüte, leer". */
+/** Acceptors: all rules between the same two states become one arrow "Bambus, leer". */
 function acceptorEdges(props: BuildProps, acceptor: NonNullable<Props['acceptor']>): RuleEdge[] {
   const { automaton, active, selection, store, access } = props
   const groups = new Map<string, Transition[]>()

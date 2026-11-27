@@ -11,18 +11,21 @@ import {
   type LessonTask,
 } from '../../core/lesson'
 import type { ActionId } from '../../core/types'
+import type { PandaSpriteId } from '../../render/sprites'
 import { formatDiagnostic, t, type MessageKey } from '../../i18n'
 import { useSimulation } from '../../state/hooks'
 import { createLessonPlay } from '../../state/lessons'
 import { SPRITE_URLS } from '../../render/sprite-urls'
+import { usePandaSprite } from '../panda-sprite'
 import { Icon, type IconName } from '../icons'
 import { actionLabel } from '../program/labels'
 import { SimulationWorldPane } from '../simulation/SimulationWorldPane'
 import { ACTION_ICONS } from './DirectPlay'
 import '../styles/world-editor.css'
 
+/** Objects as pictures; the panda wears the chosen outfit (PD-042) and is filled in by `Figure`. */
 const OBJECT_SPRITES = {
-  panda: SPRITE_URLS['panda-south'],
+  panda: '',
   blossom: SPRITE_URLS.blossom,
   rock: SPRITE_URLS.rock,
   bonsai: SPRITE_URLS.bonsai,
@@ -62,13 +65,14 @@ function controlLabel(c: LessonControl): string {
 
 /** The panda in its four directions; west is the east picture mirrored, as in the game. */
 const FACING = [
-  { sprite: SPRITE_URLS['panda-north'], label: 'lesson.figure.facing.north', mirror: false },
-  { sprite: SPRITE_URLS['panda-east'], label: 'lesson.figure.facing.east', mirror: false },
-  { sprite: SPRITE_URLS['panda-south'], label: 'lesson.figure.facing.south', mirror: false },
-  { sprite: SPRITE_URLS['panda-east'], label: 'lesson.figure.facing.west', mirror: true },
-] as const satisfies readonly { sprite: string; label: MessageKey; mirror: boolean }[]
+  { sprite: 'panda-north', label: 'lesson.figure.facing.north', mirror: false },
+  { sprite: 'panda-east', label: 'lesson.figure.facing.east', mirror: false },
+  { sprite: 'panda-south', label: 'lesson.figure.facing.south', mirror: false },
+  { sprite: 'panda-east', label: 'lesson.figure.facing.west', mirror: true },
+] as const satisfies readonly { sprite: PandaSpriteId; label: MessageKey; mirror: boolean }[]
 
 export function Figure({ figure }: { readonly figure: LessonFigure }) {
+  const pandaSprite = usePandaSprite()
   switch (figure.kind) {
     case 'objects':
       return (
@@ -76,7 +80,12 @@ export function Figure({ figure }: { readonly figure: LessonFigure }) {
           {figure.objects.map((o) => (
             <div key={o} className="lesson-figure-item">
               <dt>
-                <img src={OBJECT_SPRITES[o]} alt="" width="56" height="56" />
+                <img
+                  src={o === 'panda' ? pandaSprite('panda-south') : OBJECT_SPRITES[o]}
+                  alt=""
+                  width="56"
+                  height="56"
+                />
                 <span>{t(OBJECT_TEXT[o].name)}</span>
               </dt>
               <dd>{t(OBJECT_TEXT[o].text)}</dd>
@@ -112,7 +121,7 @@ export function Figure({ figure }: { readonly figure: LessonFigure }) {
           {FACING.map((f) => (
             <li key={f.label}>
               <img
-                src={f.sprite}
+                src={pandaSprite(f.sprite)}
                 alt=""
                 width="56"
                 height="56"

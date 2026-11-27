@@ -11,7 +11,7 @@ export const DIRECTION_KEYS = {
 
 const has = (cells: readonly Cell[], cell: Cell) => cells.some((c) => c.x === cell.x && c.y === cell.y)
 
-/** "Feld (2 | 3): Panda mit Blick nach unten, Blüte" – coordinates 0-based as in files. */
+/** "Feld (2 | 3): Panda mit Blick nach unten, Bambus" – coordinates 0-based as in files. */
 export function describeCell(world: World, cell: Cell): string {
   return t('worldEditor.cellDescription', { x: cell.x, y: cell.y, content: cellContent(world, cell) })
 }

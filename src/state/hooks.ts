@@ -13,6 +13,7 @@ import type { LevelSession, LevelSessionStore } from './level-session'
 import { createLevelLibrary, findLevel, type LevelLibraryStore } from './level-library'
 import { createNavigationStore, formatRoute, syncWithHash, type NavigationStore } from './navigation'
 import { createMotionStore, type MotionStore } from './motion'
+import { createOutfitStore, type OutfitStore } from './outfit'
 import { createDemoStore, type DemoStore } from './guide-demo'
 import { createOnboardingStore, type OnboardingStore } from './onboarding'
 import { forgetLessonSeen, levelEntryRoute, resetLessonsSeen } from './lessons'
@@ -247,6 +248,18 @@ export function motion(): StoreApi<MotionStore> {
 
 export function useMotion<T>(selector: (s: MotionStore) => T): T {
   return useStore(motion(), selector)
+}
+
+let outfitInstance: StoreApi<OutfitStore> | undefined
+
+/** „Dein Panda“ (PD-042): the outfit of the active profile. */
+export function outfit(): StoreApi<OutfitStore> {
+  outfitInstance ??= createOutfitStore()
+  return outfitInstance
+}
+
+export function useOutfit<T>(selector: (s: OutfitStore) => T): T {
+  return useStore(outfit(), selector)
 }
 
 export function useAppUpdate<T>(selector: (s: AppUpdateState) => T): T {

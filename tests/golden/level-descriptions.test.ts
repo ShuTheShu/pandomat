@@ -72,7 +72,7 @@ describe('task texts match every test world of the built-in levels', () => {
   })
 
   it('L02: a blossom in a straight line ahead, at different distances', () => {
-    expect(description('L02-eine-bluete')).toContain('In gerader Linie vor dir liegt eine Blüte')
+    expect(description('L02-eine-bluete')).toContain('In gerader Linie vor dir wächst ein Bambus')
     const distances = worlds('L02-eine-bluete').map((w) => {
       expect(objectsAhead(w)).toEqual(['blossom'])
       return lineAhead(w).indexOf('blossom')
@@ -81,14 +81,14 @@ describe('task texts match every test world of the built-in levels', () => {
   })
 
   it('L03: two blossoms ahead, then a rock; halting directly before the rock is checked', () => {
-    expect(description('L03-zwei-blueten')).toContain('zwei Blüten, dahinter steht ein Felsen')
+    expect(description('L03-zwei-blueten')).toContain('zwei Bambusse, dahinter steht ein Felsen')
     expect(description('L03-zwei-blueten')).toContain('direkt vor dem Felsen anhalten')
     // The task names the world with the blossom right before the rock; that world exists.
     expect(description('L03-zwei-blueten')).toContain(
-      'In „Blüte am Felsen“ liegt eine Blüte direkt vor dem Felsen',
+      'In „Bambus am Felsen“ wächst ein Bambus direkt vor dem Felsen',
     )
-    const named = level('L03-zwei-blueten').testCases.find((tc) => tc.name === 'Blüte am Felsen')
-    if (named === undefined) throw new Error('no world „Blüte am Felsen“')
+    const named = level('L03-zwei-blueten').testCases.find((tc) => tc.name === 'Bambus am Felsen')
+    if (named === undefined) throw new Error('no world „Bambus am Felsen“')
     const { rocks, blossoms } = named.world
     expect(rocks.some((r) => containsCell(blossoms, { x: r.x - 1, y: r.y }))).toBe(true)
     for (const tc of level('L03-zwei-blueten').testCases) {
@@ -151,7 +151,7 @@ const distinct = (values: readonly unknown[]) => new Set(values.map((v) => JSON.
 
 describe('task texts of the M6.5 levels match every test world', () => {
   it('L10: a blossom three fields ahead', () => {
-    expect(description('L10-erste-schritte')).toContain('In gerader Linie vor dir liegt eine Blüte')
+    expect(description('L10-erste-schritte')).toContain('In gerader Linie vor dir wächst ein Bambus')
     for (const w of worlds('L10-erste-schritte'))
       expect(lineAhead(w).slice(0, 3)).toEqual(['empty', 'empty', 'blossom'])
     expect(level('L10-erste-schritte').hints?.[0]).toContain('drei Felder vor dir')
@@ -183,7 +183,7 @@ describe('task texts of the M6.5 levels match every test world', () => {
   })
 
   it('L14: the blossom lies behind; four actions suffice only across the edge', () => {
-    expect(description('L14-ueber-den-rand')).toContain('Hinter dir liegt eine Blüte')
+    expect(description('L14-ueber-den-rand')).toContain('Hinter dir wächst ein Bambus')
     expect(description('L14-ueber-den-rand')).toContain('nur vier Aktionen')
     for (const tc of level('L14-ueber-den-rand').testCases) {
       const w = tc.world
@@ -203,7 +203,7 @@ describe('task texts of the M6.5 levels match every test world', () => {
   })
 
   it('L16: a rock directly ahead and a blossom two fields behind', () => {
-    expect(description('L16-kehrtwende')).toContain('Zwei Felder hinter dir liegt eine Blüte')
+    expect(description('L16-kehrtwende')).toContain('Zwei Felder hinter dir wächst ein Bambus')
     for (const w of worlds('L16-kehrtwende')) {
       expect(lineAhead(w)[0]).toBe('rock')
       expect(lineAhead(w, opposite(w.panda.direction)).slice(0, 2)).toEqual(['empty', 'blossom'])
@@ -242,8 +242,8 @@ describe('task texts of the M6.5 levels match every test world', () => {
     expect(distinct(ds.map(([, rock]) => rock))).toBe(ds.length)
   })
 
-  it('L20: the task says that „Auf Blüte“ is not offered, and the level withholds it', () => {
-    expect(description('L20-versteckte-bluete')).toContain('Den Sensor „Auf Blüte“ hat der Panda hier nicht')
+  it('L20: the task says that „Auf Bambus“ is not offered, and the level withholds it', () => {
+    expect(description('L20-versteckte-bluete')).toContain('Den Sensor „Auf Bambus“ hat der Panda hier nicht')
     expect(level('L20-versteckte-bluete').allowedSensors).not.toContain('onBlossom')
     expect(level('L20-versteckte-bluete').allowedSensors).toContain('bonsaiFront')
   })

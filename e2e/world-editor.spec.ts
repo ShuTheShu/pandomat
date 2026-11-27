@@ -24,11 +24,11 @@ test('keyboard only: move the cursor, place, get a rejection, undo and redo', as
   await expect(list).toContainText('(1 | 1)')
   await expect(page.getByText('Feld (1 | 1): Felsen')).toBeAttached()
 
-  await page.getByRole('radio', { name: 'Rosa Blüte' }).check({ force: true })
+  await page.getByRole('radio', { name: 'Grüner Bambus' }).check({ force: true })
   await canvas.focus()
   await page.keyboard.press('Enter')
-  await expect(page.getByRole('alert')).toContainText('Blüte auf einem Felsen')
-  await expect(list).toContainText('0 Blüten')
+  await expect(page.getByRole('alert')).toContainText('Bambus auf einem Felsen')
+  await expect(list).toContainText('0 Bambusse')
 
   await page.keyboard.press('Control+z')
   await expect(list).toContainText('0 Felsen')
@@ -63,12 +63,12 @@ test('panda: rotate and move; blossoms may lie under the panda', async ({ page }
   await expect(list).toContainText('Panda auf Feld (3 | 3), Blick nach unten')
   await worldSection(page).getByRole('button', { name: 'Rechts drehen', exact: true }).click()
   await expect(list).toContainText('Blick nach links')
-  await page.getByRole('radio', { name: 'Rosa Blüte' }).check({ force: true })
+  await page.getByRole('radio', { name: 'Grüner Bambus' }).check({ force: true })
   await clickCell(page, canvas, 5, 5)
   await page.getByRole('radio', { name: 'Panda setzen' }).check({ force: true })
   await clickCell(page, canvas, 5, 5)
   await expect(list).toContainText('Panda auf Feld (5 | 5), Blick nach links')
-  await expect(list).toContainText('1 Blüte')
+  await expect(list).toContainText('1 Bambus')
 })
 
 test('resize with preview of removed objects; invalid sizes cannot be applied', async ({ page }) => {

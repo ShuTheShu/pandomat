@@ -47,7 +47,7 @@ const walkToBlossom: Automaton = {
   ],
 }
 
-describe('#19 „Bis zur Blüte schieben“ is no longer a copy of „Eine Blüte aufnehmen“', () => {
+describe('#19 „Bis zum Bambus schieben“ is no longer a copy of „Einen Bambus ernten“', () => {
   it('walking to the blossom is not enough; the reference turns around with two sensors', () => {
     expect(solves('L19-bis-zur-bluete-schieben', walkToBlossom)).toBe(false)
     const ref = reference('L19-bis-zur-bluete-schieben')
@@ -57,8 +57,8 @@ describe('#19 „Bis zur Blüte schieben“ is no longer a copy of „Eine Blüt
   })
 })
 
-describe('#20 „Die versteckte Blüte“ needs „Bonsai vorne“', () => {
-  it('the solution with „Auf Blüte“ does not even start', () => {
+describe('#20 „Der versteckte Bambus“ needs „Bonsai vorne“', () => {
+  it('the solution with „Auf Bambus“ does not even start', () => {
     const copy: Automaton = {
       ...walkToBlossom,
       transitions: walkToBlossom.transitions.map((t) =>
@@ -97,7 +97,7 @@ describe('#14 several test worlds only after „Testgarten“ is introduced', ()
   })
 })
 
-describe('#24 „egal“ and the debugger are needed in „Die Blüte am Felsen“', () => {
+describe('#24 „egal“ and the debugger are needed in „Der Bambus am Felsen“', () => {
   const id = 'L03-zwei-blueten'
 
   it('the given program passes the main world but finds no rule on the blossom before the rock', () => {
@@ -127,7 +127,7 @@ describe('#24 „egal“ and the debugger are needed in „Die Blüte am Felsen�
   })
 })
 
-describe('#22 „Anleitung: Die zweite Blüte“ needs its second state', () => {
+describe('#22 „Anleitung: Der zweite Bambus“ needs its second state', () => {
   const id = 'L49-anleitung-erst-bluete-dann-felsen'
 
   it('the panda senses the same on both blossoms, so one state cannot move on the first and stop on the second', () => {
@@ -143,17 +143,17 @@ describe('#22 „Anleitung: Die zweite Blüte“ needs its second state', () => 
     expect(reference(id).states).toHaveLength(2)
   })
 
-  it('the task text says why: „Auf Blüte“ says „ja“ on both blossoms', () => {
-    expect(level(id).metadata.description).toContain('„Auf Blüte“ sagt bei beiden Blüten „ja“')
+  it('the task text says why: „Auf Bambus“ says „ja“ on both bamboos', () => {
+    expect(level(id).metadata.description).toContain('„Auf Bambus“ sagt bei beiden Bambussen „ja“')
     expect(
       level(id)
         .guide?.steps.map((s) => s.text)
         .join(' '),
-    ).toContain('bei beiden Blüten „ja“')
+    ).toContain('bei beiden Bambussen „ja“')
   })
 })
 
-describe('#25 „Ergänze …“ and „Blüte zum Bonsai bringen“ are different problems', () => {
+describe('#25 „Ergänze …“ and „Bambus zum Bonsai bringen“ are different problems', () => {
   const complete = 'L57-ergaenze-bonsai'
   const build = 'L08-bluete-zum-bonsai'
 

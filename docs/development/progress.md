@@ -29,10 +29,34 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | Tester feedback #1–#27 | Done (2026-11-27) for the web version | Log "Tester feedback #1–#27"; branches `fb/*`; PD-035–PD-038, ADR-102–ADR-106 |
 | Self-loop labels, playback paced by actions | Done (2026-11-27) for the web version | Log "Self-loop labels and playback paced by actions"; ADR-107, ADR-108 |
 | Project license, hosting, Kara acknowledgement | Done (2026-11-27) | Log "Project license, hosting rules and Kara acknowledgement"; branch `docs/project-license`; PD-039, PD-040 |
-| Theme options concept | Proposal (2026-11-27), not decided, not implemented | Log "Concept: two ways to make the theme fit older children"; `docs/concepts/theme-options.md` |
+| Theme options concept | Decided (2026-11-27): option A, see next row | Log "Concept: two ways to make the theme fit older children"; `docs/concepts/theme-options.md` |
+| Bamboo instead of blossoms, panda outfits | Done (2026-11-27) for the web version | Log "Bamboo instead of blossoms and „Dein Panda“"; PD-041, PD-042, ADR-109 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-11-27 – Bamboo instead of blossoms and „Dein Panda“ (PD-041, PD-042, ADR-109)
+
+**Reason:** After the theme concept the project owner chose to stay in the garden: „Bambus klingt gut“, with „Pflanze den Bambus“ rather than „Pflanze die (Bambus-)Sprosse“, accepting the grammar work, plus one or two other panda sprites („Einen Ninja und einen Karate-Panda“). Later in the same round: „Der Bambus dürfte ruhig etwas größer und auffälliger sein“, „Ausserdem sollte man den Panda einfacher wechseln können. Vielleicht direkt auf der Startseite?“ and „Und wie wäre ein zusätzliches Panda-Mädchen mit Blüte im Haar?“.
+
+**Done:**
+
+- **Texts** (PD-041): a binding style guide („der Bambus“, „Bambusse“ when counted, ernten/pflanzen, „wächst“, labels and answers keiner/grün/golden), then a sentence-by-sentence pass by two subagents over `de.json`, lessons, glossary, learning path, retell texts (135 strings) and the built-in levels (216 strings), each applied as exact old → new replacements and checked for unchanged ids and structure. Labels quoted in code comments, tests, E2E specs and the current-state docs follow; ADRs and older log entries keep their quotes as records.
+- **Revisions:** L57 (3), L58, L60 and L63 (2 each), because state names of their given programs had blossom grammar; reference solutions and the stored L63 answer follow.
+- **Sprites:** green and golden bamboo in `blossom.svg`/`blossom-white.svg`, 0.48 of a cell (was 0.38) after the owner's feedback; the generator draws the outfits „Ninja“, „Karate“ and „Panda-Mädchen“ (45 files), the classic panda unchanged byte for byte.
+- **„Dein Panda“** (PD-042, ADR-109): outfit list in `core/outfits.ts`, profile preference in `state/outfit.ts`, `spriteFileFor`/`spriteUrl`, `WorldRenderer.create(host, outfit)` and `setOutfit`, `usePandaSprite()` for UI pictures, `OutfitPicker` on the start page (a card across both columns) and in the settings, render lab `?outfit=`.
+
+**Checks actually run:**
+
+| Command | Result |
+|---|---|
+| `pnpm check` | OK – 1026 tests; `validate_bundle.py` OK (109 ADRs); licenses OK (622 packages) |
+| Visual baselines (chromium-desktop) | regenerated and looked at: bamboo in every render-lab case and both animation frames, the path map, the table, 12 new outfit baselines |
+| E2E, all six projects (before the larger bamboo and the girl outfit) | 590 passed, 160 skipped (project guards), 6 failed – the same test in every project still clicked „weiß anhängen“; fixed to „golden anhängen“ |
+| E2E, all six projects (final) | 599 passed, 180 skipped (project guards), 1 failed: `learn-flow.spec.ts` „a guide level can be tried alone …“ in WebKit under full load, a click on „Anleitung zeigen“ timed out (passed in the first run). Repeated alone: 5/5 passed in WebKit; the fixed acceptor test passed in all six projects |
+| Screenshots in Chromium | start page with „Dein Panda“, settings, L42 and L19 with the ninja and the girl outfit |
+
+**Open:** further outfits (astronaut, football) as content later; the decorations of the path map still include a few pink flowers (decoration only).
 
 ### 2026-11-27 – Concept: two ways to make the theme fit older children
 

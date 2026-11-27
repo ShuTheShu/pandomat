@@ -440,6 +440,30 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 - **Embedding is allowed:** other pages, for example a school's learning platform, may show the app in an `<iframe>`. Neither the build nor the recommended header sets `frame-ancestors`. Browsers then keep the app's storage separately per embedding site; the guide says so.
 - Schools and teachers may host an **unmodified** copy themselves under the original name (PD-039). The guide explains how, including a single computer via `localhost`; opening `index.html` as a file does not work.
 
+## PD-041 – „Bambus“ instead of blossoms
+
+*Decided on 2026-11-27 by the project owner after feedback that boys aged 10 to 12 do not want to collect blossoms. Of the two options in [`../concepts/theme-options.md`](../concepts/theme-options.md) the owner chose to stay in the garden („Bambus klingt gut“) and preferred „Pflanze den Bambus“ over „Pflanze die Bambussprosse“, accepting the grammar work; the plural „Bambusse“ and the new revisions were proposed by the coding agent and accepted („alles gut so“).*
+
+- The collectible is **bamboo**: „der Bambus“, masculine. Labels: „Bambus ernten“ (pick up), „Bambus pflanzen“ (put down), sensors „Auf Bambus“ and „Bambus?“ with the answers „keiner“, „grün“ and „golden“. The kinds `pink` and `white` are shown as **green** and **golden** bamboo; acceptor words read „leer“, „Bambus“ or „leer“, „grün“, „golden“.
+- Picking up is „ernten“ (harvest), putting down is „pflanzen“ (plant); bamboo „wächst“ on a cell. Placing still uses nothing up (no inventory).
+- Counted bamboo is „Bambusse“ (Duden plural); where nothing is counted the texts use the mass noun („den ganzen Bambus ernten“). Every text was rewritten sentence by sentence, as for PD-038.
+- The bamboo is drawn larger and bolder than the blossom was: 0.48 of a cell instead of 0.38 (the owner after the first version: „Der Bambus dürfte ruhig etwas größer und auffälliger sein“), still clearly smaller than the panda and the same size in every context.
+- The panda, the garden, bonsais, rocks and beds stay. The panda may sound a little less sweet (it is hungry, it likes bamboo); no points or rewards (requirements).
+- Identifiers do not change: `blossom`, `pickBlossom`, `onBlossom`, `blossomKind`, `pink`/`white`, file and sprite names, level ids and glossary ids. Saved programs, projects and files stay valid.
+- Level texts are display text and keep every revision (ADR-055). **Four levels get a new revision**, because state names of their given programs still had blossom grammar: L57 „Ergänze: Zurück zum Bambus“ (3), L58 „Der verflixte dritte Bambus“ („Noch keinen“, „Einen gesehen“; 2), L60 „Wie viele Schritte?“ („Ernten“; 2) and L63 „Gleich oder verschieden?“ („keiner“, „einer“; 2). Learners who solved them see „Neue Version verfügbar – erneut lösen“.
+- Own levels and projects keep the texts their authors wrote.
+
+## PD-042 – „Dein Panda“: outfits for the panda
+
+*Decided on 2026-11-27 by the project owner („Vielleicht könnten wir zusätzlich einen oder zwei andere Panda-Sprites einbauen? Einen Ninja und einen Karate-Panda“, later „Und wie wäre ein zusätzliches Panda-Mädchen mit Blüte im Haar?“ and „Ausserdem sollte man den Panda einfacher wechseln können. Vielleicht direkt auf der Startseite?“); the drafts, the choice per profile and the limits were proposed by the coding agent and accepted („alles gut so“). Implemented in ADR-109.*
+
+- Under „Dein Panda“ (Your panda) **on the start page** and in „Einstellungen und Hilfe“ (settings and help) every learner chooses how the panda looks: „Klassisch“ (classic), „Ninja“, „Karate“ or „Panda-Mädchen“ (panda girl). The choice belongs to the profile (PD-014) and is shown in the garden, on the path map, on the task card and in the introductions.
+- **Ninja:** dark suit, hood and mask that leave the eyes free, red sash. **Karate:** white suit, black belt, red headband. **Panda-Mädchen:** a pink cherry blossom at the ear and eyelashes – the blossom of the old garden lives on as hair decoration.
+- Outfits are pictures only: the same size, poses and animations as the classic panda; programs, levels, progress and files do not change, and the south view keeps both eyes.
+- Every outfit is available from the start. Nothing is unlocked by progress (requirements: no artificial rewards).
+- No weapons. No outfit copies a figure of a film or a game; the karate panda wears a karate suit and is not called „Kung-Fu-Panda“.
+- Further outfits (astronaut, football) are welcome later; each one is content (sprites and a name), not a new decision.
+
 ## Non-goals for version 1
 
 No cloud synchronization, no multi-user account (local profiles without login per PD-014 are not accounts), no role management, no hidden exam tests, no automatic solvability search for custom levels, no bounded world edges.

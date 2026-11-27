@@ -19,17 +19,19 @@ kept small and stateless with respect to the domain:
   ([`layout.test.ts`](../../src/render/layout.test.ts)) without a canvas.
 - [`world-renderer.ts`](../../src/render/world-renderer.ts) (`WorldRenderer`) draws placements, grid,
   ground, paw prints, cursor and emotes. It never mutates domain or store state.
-- The module may import only `pixi.js`, types from `core` and `assets` (see [modules.md](modules.md)).
+- The module may import only `pixi.js`, types from `core` and `assets` (see [modules.md](modules.md)). The outfit (PD-042) comes from the caller as a value; the renderer never reads the preference.
 
 ```mermaid
 flowchart LR
   store["simulation store or<br/>world editor store"]
   pane["SimulationWorldPane /<br/>WorldEditorPane"]
   view["WorldView.tsx<br/>(React host, input)"]
-  renderer["WorldRenderer<br/>setState, animate, celebrate"]
+  renderer["WorldRenderer<br/>setState, animate, celebrate,<br/>setOutfit"]
   layout["layout.ts<br/>layoutWorld, interpolateFrame,<br/>pawPrints, celebrationFrame"]
   pixi["PixiJS stage<br/>layers of sprites"]
+  outfit["outfit store<br/>(profile preference, PD-042)"]
   store --> pane --> view --> renderer --> layout
+  outfit -->|"outfit"| view
   renderer --> pixi
   view -->|"cell under pointer,<br/>tool gesture"| pane
 ```
@@ -64,6 +66,19 @@ cell (`SPRITE_METRICS`); all panda views share one box, so turning or animating 
 size. [`sprite-urls.ts`](../../src/render/sprite-urls.ts) is separate from the renderer so the UI can
 show sprites as tool icons without loading PixiJS. [`tests/spec/sprites.test.ts`](../../tests/spec/sprites.test.ts)
 checks view boxes, the eyes rule and the manifest.
+
+**Outfits** (PD-042, [ADR-109](../decisions/ADR-109-panda-outfits-as-generated-sprite-sets.md)): the
+generator also writes `panda-ninja-*`, `panda-karate-*` and `panda-girl-*`, the same views and poses with clothes on
+top. Sprite ids stay logical (`panda-south-happy`); `spriteFileFor(id, outfit)` in `sprites.ts` maps
+them to the outfit's file, and `spriteUrl(id, outfit)` to its URL. The outfit list lives in
+[`core/outfits.ts`](../../src/core/outfits.ts) only because `state` (the profile preference
+`panda-outfit`, [`state/outfit.ts`](../../src/state/outfit.ts)) and `render` both need it; no rule of
+the game reads it. `WorldRenderer.create(host, outfit)` loads the objects and that outfit's panda;
+`setOutfit` loads another outfit's panda textures and redraws. UI pictures of the panda use
+`usePandaSprite()` ([`ui/panda-sprite.ts`](../../src/ui/panda-sprite.ts)); the choice itself is `OutfitPicker`, on the start page and in the settings.
+
+The blossom sprites (`blossom.svg`, `blossom-white.svg`) show green and golden bamboo since PD-041;
+the ids and file names stay.
 
 ### Animation derived from snapshots
 

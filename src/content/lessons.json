@@ -199,8 +199,8 @@
     },
     {
       "levelId": "L02-eine-bluete",
-      "title": "Blüten finden",
-      "lead": "Ein neuer Sensor sagt dem Panda, ob er auf einer Blüte steht.",
+      "title": "Bambus finden",
+      "lead": "Ein neuer Sensor sagt dem Panda, ob er auf einem Bambus steht.",
       "sections": [
         {
           "heading": "Wenn der Panda nicht anhält",
@@ -222,7 +222,7 @@
           "terms": ["egal"],
           "paragraphs": [
             "Eine Bedingung hat drei Werte: „ja“, „nein“ und „egal“. Bei „egal“ gilt die Regel bei „ja“ und bei „nein“.",
-            "Im Beispiel dreht sich der Panda, solange vorne frei ist. Die erste Regel gilt aber nur ohne Blüte. Steht der Panda auf einer Blüte, passt keine Regel."
+            "Im Beispiel dreht sich der Panda, solange vorne frei ist. Die erste Regel gilt aber nur ohne Bambus. Steht der Panda auf einem Bambus, passt keine Regel."
           ],
           "example": {
             "views": ["table"],
@@ -270,7 +270,7 @@
             }
           },
           "task": {
-            "text": "Stelle bei der ersten Regel „Auf Blüte“ auf „egal“. Jetzt dreht sich der Panda auch auf einer Blüte.",
+            "text": "Stelle bei der ersten Regel „Auf Bambus“ auf „egal“. Jetzt dreht sich der Panda auch auf einem Bambus.",
             "done": {
               "type": "condition",
               "state": 0,
@@ -301,7 +301,7 @@
           "terms": ["zustandswechsel"],
           "paragraphs": [
             "Der Panda hat kein Gedächtnis. Aber der Zustand, in dem er gerade ist, verrät, was schon passiert ist.",
-            "Das brauchst du, wenn der Panda zweimal dasselbe sieht, aber etwas anderes tun soll. Auf zwei Blüten sagt „Auf Blüte“ zweimal „ja“. Nur der Zustand weiß, ob es schon die zweite ist.",
+            "Das brauchst du, wenn der Panda zweimal dasselbe sieht, aber etwas anderes tun soll. Auf zwei Bambussen sagt „Auf Bambus“ zweimal „ja“. Nur der Zustand weiß, ob es schon der zweite ist.",
             "Im Beispiel dreht sich der Panda zuerst einmal. Dann wechselt er zu „Laufen“ und geht bis zum Felsen. In „Laufen“ weiß das Programm: Gedreht habe ich mich schon."
           ]
         },
@@ -461,7 +461,7 @@
           "heading": "Der Garten",
           "paragraphs": [
             "Der Garten ist in Felder eingeteilt, wie ein Schachbrett.",
-            "Auf den Feldern stehen Dinge: Blüten, Felsen und Bonsais. Am Anfang brauchst du nur die Blüten."
+            "Auf den Feldern stehen Dinge: Bambus, Felsen und Bonsais. Am Anfang brauchst du nur den Bambus."
           ],
           "figure": {
             "kind": "objects",
@@ -502,7 +502,7 @@
             "actions": ["move", "pickBlossom"]
           },
           "task": {
-            "text": "Lauf zur Blüte und heb sie auf.",
+            "text": "Lauf zum Bambus und ernte ihn.",
             "done": {
               "type": "world",
               "all": [
@@ -537,14 +537,14 @@
     {
       "levelId": "L11-blueten-pflanzen",
       "title": "Der Panda als Gärtner",
-      "lead": "Der Panda ist auch ein Gärtner. Heute pflanzt er Blüten – und dafür bekommt er einen neuen Knopf.",
+      "lead": "Der Panda ist auch ein Gärtner. Heute pflanzt er Bambus – und dafür bekommt er einen neuen Knopf.",
       "sections": [
         {
-          "heading": "Eine Blüte ablegen",
+          "heading": "Einen Bambus pflanzen",
           "paragraphs": [
-            "„Blüte ablegen“ legt eine Blüte genau auf das Feld, auf dem der Panda steht.",
-            "Blüten hat der Panda immer genug dabei. Er muss vorher keine aufheben.",
-            "Auf einem Feld hat nur eine Blüte Platz. Liegt dort schon eine, geht Ablegen nicht."
+            "„Bambus pflanzen“ pflanzt einen Bambus genau auf das Feld, auf dem der Panda steht.",
+            "Bambus hat der Panda immer genug dabei. Er muss vorher keinen ernten.",
+            "Auf einem Feld hat nur ein Bambus Platz. Wächst dort schon einer, geht Pflanzen nicht."
           ],
           "figure": {
             "kind": "controls",
@@ -567,7 +567,7 @@
             "actions": ["move", "pickBlossom", "placeBlossom"]
           },
           "task": {
-            "text": "Leg auf dein Feld und auf das Feld vor dir je eine Blüte.",
+            "text": "Pflanze auf dein Feld und auf das Feld vor dir je einen Bambus.",
             "done": {
               "type": "world",
               "all": [
@@ -638,7 +638,7 @@
             "actions": ["move", "turnLeft", "turnRight", "pickBlossom", "placeBlossom"]
           },
           "task": {
-            "text": "Dreh den Panda zur Blüte, geh hin und heb sie auf.",
+            "text": "Dreh den Panda zum Bambus, geh hin und ernte ihn.",
             "done": {
               "type": "world",
               "all": [
@@ -745,7 +745,7 @@
             "actions": ["move", "turnLeft", "turnRight", "pickBlossom", "placeBlossom"]
           },
           "task": {
-            "text": "Geh rechts aus dem Garten hinaus und heb die Blüte auf.",
+            "text": "Geh rechts aus dem Garten hinaus und ernte den Bambus.",
             "done": {
               "type": "world",
               "all": [
@@ -884,12 +884,12 @@
       "lead": "Wie findet man seinen Startplatz wieder, wenn alles gleich aussieht? Mit einem Trick wie bei Hänsel und Gretel.",
       "sections": [
         {
-          "heading": "Eine Blüte als Merkzeichen",
+          "heading": "Ein Bambus als Merkzeichen",
           "terms": ["merkzeichen"],
           "paragraphs": [
-            "Der Panda kann sich keine Orte merken. Aber er kann eine Blüte als Zeichen hinlegen.",
-            "Kommt er später wieder vorbei, meldet „Auf Blüte“: Hier war ich schon.",
-            "Hänsel und Gretel haben Brotkrumen gestreut. Blüten haben einen Vorteil: Vögel fressen sie nicht."
+            "Der Panda kann sich keine Orte merken. Aber er kann einen Bambus als Zeichen pflanzen.",
+            "Kommt er später wieder vorbei, meldet „Auf Bambus“: Hier war ich schon.",
+            "Hänsel und Gretel haben Brotkrumen gestreut. Bambus hat einen Vorteil: Vögel fressen ihn nicht."
           ]
         }
       ]
@@ -903,8 +903,8 @@
           "heading": "Ein Zustand für jede Zahl",
           "terms": ["zaehlen"],
           "paragraphs": [
-            "Ein Sensor meldet nur, was gerade da ist. Wie viele Blüten schon kamen, weiß er nicht.",
-            "Dafür gibt es Zustände: „noch keine“, „eine“, „zwei“. Jede Blüte schickt den Panda in den nächsten.",
+            "Ein Sensor meldet nur, was gerade da ist. Wie viele Bambusse schon kamen, weiß er nicht.",
+            "Dafür gibt es Zustände: „noch keiner“, „einer“, „zwei“. Jeder Bambus schickt den Panda in den nächsten.",
             "Der Zustand ist also das Gedächtnis des Programms. Gib den Zuständen Namen, dann behältst du den Überblick."
           ]
         }
@@ -1000,7 +1000,7 @@
           "heading": "Beete sind Wörter",
           "terms": ["wort", "zeichen"],
           "paragraphs": [
-            "Ein Beet ist eine Reihe von Feldern. Jedes Feld ist leer oder hat eine Blüte.",
+            "Ein Beet ist eine Reihe von Feldern. Jedes Feld ist leer oder hat einen Bambus.",
             "Wir nennen jedes Feld ein Zeichen und die ganze Reihe ein Wort. So wie Buchstaben ein Wort bilden.",
             "In diesem Level antwortet der Panda noch mit seiner Blickrichtung: nach oben heißt Ja, nach unten heißt Nein."
           ]
@@ -1041,7 +1041,7 @@
           "terms": ["sprache"],
           "paragraphs": [
             "Alle Wörter, zu denen dein Automat Ja sagt, bilden zusammen eine Sprache.",
-            "Hier sind es alle Beete mit mindestens einer Blüte. Das sind unendlich viele.",
+            "Hier sind es alle Beete mit mindestens einem Bambus. Das sind unendlich viele.",
             "Und doch schafft dein Automat sie alle mit nur wenigen Zuständen. Ist das nicht erstaunlich?"
           ]
         }
@@ -1135,14 +1135,14 @@
     {
       "levelId": "L42-nur-die-weissen",
       "title": "Zwei Farben",
-      "lead": "Im Garten blüht es jetzt in zwei Farben. Der Panda lernt, sie zu unterscheiden.",
+      "lead": "Im Garten wächst jetzt Bambus in zwei Farben. Der Panda lernt, sie zu unterscheiden.",
       "sections": [
         {
-          "heading": "Rosa und Weiß",
+          "heading": "Grün und Golden",
           "terms": ["bluetensorte", "sensor-bluete-welche"],
           "paragraphs": [
-            "Neben rosa Blüten gibt es jetzt auch weiße.",
-            "Der Sensor „Blüte?“ antwortet nicht nur mit ja oder nein. Er sagt: keine, rosa oder weiß.",
+            "Neben grünem Bambus gibt es jetzt auch goldenen.",
+            "Der Sensor „Bambus?“ antwortet nicht nur mit ja oder nein. Er sagt: keiner, grün oder golden.",
             "In der Tabelle wählst du darum zwischen drei Werten."
           ]
         }
@@ -1151,13 +1151,13 @@
     {
       "levelId": "L43-eine-weisse-dabei",
       "title": "Ein größeres Alphabet",
-      "lead": "Mit zwei Blütenfarben bekommen auch die Wörter mehr Zeichen.",
+      "lead": "Mit zwei Bambusfarben bekommen auch die Wörter mehr Zeichen.",
       "sections": [
         {
           "heading": "Drei Zeichen",
           "terms": ["alphabet"],
           "paragraphs": [
-            "Bisher gab es zwei Zeichen: leer und Blüte. Jetzt sind es drei: leer, rosa und weiß.",
+            "Bisher gab es zwei Zeichen: leer und Bambus. Jetzt sind es drei: leer, grün und golden.",
             "Alle Zeichen zusammen heißen Alphabet. Die Tabelle bekommt für jedes Zeichen eine Spalte."
           ]
         }
@@ -1171,7 +1171,7 @@
         {
           "heading": "Nur noch das Nötigste",
           "paragraphs": [
-            "Wie bei „Nur Blüten“ darf eine Regel fehlen. Dann heißt es still Nein.",
+            "Wie bei „Nur Bambus“ darf eine Regel fehlen. Dann heißt es still Nein.",
             "Überleg zuerst: Was muss sich der Panda merken? Für jede Sache, die er sich merkt, brauchst du einen Zustand."
           ]
         }
@@ -1272,7 +1272,7 @@
             "actions": ["move", "placeBlossom"]
           },
           "task": {
-            "text": "Leg auf dein Startfeld eine Blüte als Zeichen. Geh dann vorwärts, bis du wieder auf ihr stehst.",
+            "text": "Pflanze auf dein Startfeld einen Bambus als Zeichen. Geh dann vorwärts, bis du wieder auf ihm stehst.",
             "done": {
               "type": "world",
               "all": [
@@ -1388,7 +1388,7 @@
         {
           "heading": "Die offene Stelle",
           "paragraphs": [
-            "Im Beispiel ist „Blüte suchen“ schon fertig. In „Felsen suchen“ fehlt noch eine Aktion.",
+            "Im Beispiel ist „Bambus suchen“ schon fertig. In „Felsen suchen“ fehlt noch eine Aktion.",
             "Ohne Aktion bleibt der Panda stehen und kommt nie zum Felsen."
           ],
           "example": {
@@ -1398,7 +1398,7 @@
               "states": [
                 {
                   "id": "h1",
-                  "name": "Blüte suchen",
+                  "name": "Bambus suchen",
                   "selectedSensors": ["onBlossom"]
                 },
                 {

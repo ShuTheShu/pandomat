@@ -54,7 +54,7 @@ test('a new page starts at the top; the views of a level keep the scroll positio
   await self.scrollIntoViewIfNeeded()
   expect(await scrollY(page)).toBeGreaterThan(300)
   await self.click()
-  await expect(page.getByRole('heading', { level: 1, name: 'Die Blüte am Felsen' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Der Bambus am Felsen' })).toBeVisible()
   await expect.poll(() => scrollY(page)).toBe(0)
 
   if (!narrow(page)) {

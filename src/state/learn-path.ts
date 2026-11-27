@@ -52,7 +52,7 @@ export function previousAcceptorStage(levelId: string): AcceptorStage | undefine
 
 /**
  * Actions offered in a level of the path (owner feedback, ADR-049): the first direct-control level
- * only needs "Vorwärts" and "Blüte aufheben"; "Blüte ablegen" and the turns follow when a level
+ * only needs "Vorwärts" and "Bambus ernten"; "Bambus pflanzen" and the turns follow when a level
  * needs them. Levels without an `actions` list before them offer every action, so do levels off
  * the path.
  */

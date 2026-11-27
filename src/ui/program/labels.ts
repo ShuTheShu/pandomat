@@ -77,7 +77,7 @@ export function ruleLabel(a: Automaton, transitionId: string): string {
   return t('program.ruleIn', { n: ruleNumber(a, transition), state: stateName(a, transition.from) })
 }
 
-/** Short condition summary, e.g. "Felsen vorne: ja · Auf Blüte: egal" or "immer". */
+/** Short condition summary, e.g. "Felsen vorne: ja · Auf Bambus: egal" or "immer". */
 export function conditionSummary(a: Automaton, transition: Transition): string {
   const state = a.states.find((s) => s.id === transition.from)
   const parts = (state?.selectedSensors ?? [])

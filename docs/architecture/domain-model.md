@@ -70,7 +70,7 @@ classDiagram
 | `rockFront`, `rockLeft`, `rockRight` | rock ahead / left / right | yes, no |
 | `bonsaiFront` | bonsai ahead | yes, no |
 | `onBlossom` | standing on a blossom | yes, no |
-| `blossomKind` | „Blüte?“ (which blossom is here) | `none`, `pink`, `white` |
+| `blossomKind` | „Bambus?“ (which bamboo grows here) | `none`, `pink`, `white` |
 
 `onBlossom` and `blossomKind` ask the same question and are never selected in the same state
 (`exclusiveSensorOf` in [`sensors.ts`](../../src/core/sensors.ts), PD-033,

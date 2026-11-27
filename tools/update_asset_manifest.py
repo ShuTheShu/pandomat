@@ -52,6 +52,21 @@ def main() -> None:
             }
             manifest['assets'].append(entry)
             by_path[rel] = entry
+        if entry is None and file.stem.startswith('panda-'):
+            # Outfits of the panda (PD-042) come from the same generator as the classic panda.
+            entry = {
+                'path': rel,
+                'origin': 'generated-svg-by-tools/generate-panda-sprites.mjs',
+                'role': 'production',
+                'usage': 'game-sprite (panda outfit view/pose, PD-042)',
+                'author': 'Coding-Agent (Claude) im Auftrag des Projekts, Panda Garden',
+                'created': date.today().isoformat(),
+                'rightsNote': 'Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), '
+                              'keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).',
+                'description': file.stem,
+            }
+            manifest['assets'].append(entry)
+            by_path[rel] = entry
         if entry is None:
             entry = {
                 'path': rel,

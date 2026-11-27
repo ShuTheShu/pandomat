@@ -234,7 +234,7 @@ export function resultsCurrent(results: TestRun | undefined, automaton: Automato
   return results?.automatonKey === automatonKey(automaton) && results.levelRevision === level.revision
 }
 
-/** The sensor "Blüte?" is offered once white blossoms are in play (PD-012, concept §2.4). */
+/** The sensor "Bambus?" is offered once white blossoms are in play (PD-012, concept §2.4). */
 export function usesWhiteBlossoms(level: Level): boolean {
   return (
     level.acceptor?.alphabet.includes('white') === true ||

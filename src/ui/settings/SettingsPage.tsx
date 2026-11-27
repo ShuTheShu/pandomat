@@ -20,6 +20,7 @@ import type { StorageMode } from '../../state/storage'
 import { ImportFlow } from '../files/ImportFlow'
 import { profileName, ProfilesSection, ResetSection } from './ProfilesSection'
 import { Icon } from '../icons'
+import { OutfitSection } from './OutfitSection'
 import '../styles/levels.css'
 
 const MODE_TEXT = {
@@ -122,6 +123,8 @@ export function SettingsPage() {
       )}
 
       <ResetSection activeName={activeName} />
+
+      <OutfitSection />
 
       <section className="editor-card" aria-labelledby="display-heading">
         <h2 id="display-heading">{t('settings.displayHeading')}</h2>

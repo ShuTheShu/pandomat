@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="96" viewBox="8 4 88 96">
+  <title>Ninja-Panda, Blick nach Osten, Schritt</title>
+  <defs><clipPath id="pg-body"><ellipse cx="47" cy="72" rx="24" ry="19" fill="#000"/></clipPath><clipPath id="pg-head"><ellipse cx="55" cy="41" rx="31" ry="27" fill="#000"/></clipPath></defs>
+  <ellipse cx="50" cy="95.5" rx="28" ry="4.5" fill="#3b2f2a" opacity="0.16"/>
+  <g stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round"><ellipse cx="38" cy="89" rx="10" ry="7" fill="#2d2b31"/><ellipse cx="40" cy="71" rx="6.5" ry="10" fill="#2d2b31" transform="rotate(20 40 71)"/><circle cx="24" cy="72" r="5.5" fill="#2f3a56"/><ellipse cx="47" cy="72" rx="24" ry="19" fill="#2f3a56"/><ellipse cx="64" cy="84" rx="10" ry="7" fill="#2d2b31"/></g>
+  <g clip-path="url(#pg-body)"><rect x="0" y="74" width="100" height="7" fill="#d1394a"/></g>
+  <path d="M27 77 L14 85 L20 88 Z" fill="#d1394a" stroke="#3b2f2a" stroke-width="1.8" stroke-linejoin="round"/>
+  <g stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round"><ellipse cx="55" cy="72" rx="7" ry="11" fill="#2d2b31" transform="rotate(10 55 72)"/></g>
+  <g stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round"><circle cx="62" cy="15" r="9.5" fill="#2f3a56"/><circle cx="42" cy="18" r="11" fill="#2f3a56"/><ellipse cx="55" cy="41" rx="31" ry="27" fill="#fbf8f2"/></g>
+  <ellipse cx="69" cy="43" rx="7.5" ry="10.5" fill="#2d2b31" transform="rotate(-28 69 43)"/>
+  <circle cx="70" cy="41" r="4.4" fill="#ffffff"/>
+  <circle cx="71.2" cy="41.8" r="2.5" fill="#2d2b31"/>
+  <circle cx="70.1" cy="40.5" r="1" fill="#ffffff"/>
+  <ellipse cx="84" cy="50" rx="4" ry="3" fill="#2d2b31"/>
+  <path d="M77 55.5 Q80.5 58.5 84 55" fill="none" stroke="#2d2b31" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="72" cy="54" r="4.2" fill="#f2a1b3" opacity="0.7"/>
+  <g clip-path="url(#pg-head)"><path d="M15 1 L95 1 L95 32 Q55 26 15 32 Z" fill="#2f3a56"/><path d="M15 48 Q55 54 95 48 L95 81 L15 81 Z" fill="#2f3a56"/><path d="M15 32 Q55 26 95 32" fill="none" stroke="#1d2438" stroke-width="2" stroke-linejoin="round"/><path d="M15 48 Q55 54 95 48" fill="none" stroke="#1d2438" stroke-width="2" stroke-linejoin="round"/></g>
+  <ellipse cx="55" cy="41" rx="31" ry="27" fill="none" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M27 25 C19 20 14 22 10 18 C12 27 18 30 26 30 Z" fill="#2f3a56" stroke="#3b2f2a" stroke-width="1.8" stroke-linejoin="round"/>
+</svg>

@@ -1,6 +1,6 @@
 # Concept: Two ways to make the theme fit older children
 
-**Status:** Proposal, not decided (2026-11-27). Two options for the project owner; nothing is implemented. A decision becomes a PD (and for option B at least one ADR) before implementation.
+**Status:** Decided on 2026-11-27: option A, with „der Bambus“ instead of „die Bambussprosse“ (PD-041), plus outfits for the panda (PD-042, ADR-109). Option B is not pursued for now. Where the implementation differs from a sketch below (labels, the noun, L57 and three more levels with new revisions), the PDs apply.
 **Audience:** project owner (decision, tester session), future developers and coding agents (implementation).
 **Scope:** Presentation only: pictures, names and texts. The engine, the four object kinds, sensors, actions, file formats, identifiers and success rules stay as they are (AGENTS.md, `game-semantics.md`).
 

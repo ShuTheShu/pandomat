@@ -44,6 +44,19 @@ test.describe('render lab', { tag: '@pixels' }, () => {
     })
   }
 
+  // „Dein Panda“ (PD-042): every outfit in all four directions.
+  for (const outfit of ['ninja', 'karate', 'girl'] as const) {
+    for (const direction of ['north', 'east', 'south', 'west'] as const) {
+      test(`renders the ${outfit} outfit facing ${direction}`, async ({ page }) => {
+        await page.goto(`/render-lab.html?case=panda-${direction}&outfit=${outfit}`)
+        await expect(page.locator('#lab[data-ready="true"]')).toHaveCount(1, { timeout: 30_000 })
+        await expect(page.locator('#lab')).toHaveScreenshot(`${outfit}-panda-${direction}.png`, {
+          maxDiffPixels: 60,
+        })
+      })
+    }
+  }
+
   test('blossoms keep one rendered size alone, under the panda and under a bonsai', async ({ page }) => {
     await page.goto('/render-lab.html?case=blossom-contexts')
     await expect(page.locator('#lab[data-ready="true"]')).toHaveCount(1, { timeout: 30_000 })
@@ -56,15 +69,16 @@ test.describe('render lab', { tag: '@pixels' }, () => {
     expect(blossoms[0]!.width).toBeLessThan(pandas[0]!.width / 1.5)
   })
 
-  test('all four panda directions are drawn at the same size', async ({ page }) => {
+  test('all four panda directions are drawn at the same size, in every outfit', async ({ page }) => {
     const sizes: string[] = []
-    for (const direction of ['north', 'east', 'south', 'west']) {
-      await page.goto(`/render-lab.html?case=panda-${direction}`)
-      await expect(page.locator('#lab[data-ready="true"]')).toHaveCount(1, { timeout: 30_000 })
-      const scene = await page.evaluate(() => (window as LabWindow).pandaRenderLab?.scene ?? [])
-      const panda = scene.find((s) => s.layer === 'panda' && !s.ghost)
-      sizes.push(`${panda?.width.toFixed(3)}x${panda?.height.toFixed(3)}`)
-    }
+    for (const outfit of ['classic', 'ninja', 'karate', 'girl'])
+      for (const direction of ['north', 'east', 'south', 'west']) {
+        await page.goto(`/render-lab.html?case=panda-${direction}&outfit=${outfit}`)
+        await expect(page.locator('#lab[data-ready="true"]')).toHaveCount(1, { timeout: 30_000 })
+        const scene = await page.evaluate(() => (window as LabWindow).pandaRenderLab?.scene ?? [])
+        const panda = scene.find((s) => s.layer === 'panda' && !s.ghost)
+        sizes.push(`${panda?.width.toFixed(3)}x${panda?.height.toFixed(3)}`)
+      }
     expect(new Set(sizes).size).toBe(1)
   })
 })
@@ -141,11 +155,11 @@ test.describe('program editor screenshots (cases 7 and 8)', { tag: '@pixels' }, 
     await page.goto('/#/sandbox/table')
     await page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' }).click()
     await page.getByRole('button', { name: 'Zustand hinzufügen' }).click()
-    await page.getByRole('checkbox', { name: 'Auf Blüte' }).nth(1).check()
+    await page.getByRole('checkbox', { name: 'Auf Bambus' }).nth(1).check()
     await page.getByRole('button', { name: 'Regel zu „Zustand 2“ hinzufügen' }).click()
     await page.getByRole('button', { name: 'Regel zu „Zustand 2“ hinzufügen' }).click()
     await page.getByRole('button', { name: 'Zustand hinzufügen' }).click()
-    for (const sensor of ['Felsen vorne', 'Felsen links', 'Felsen rechts', 'Bonsai vorne', 'Auf Blüte']) {
+    for (const sensor of ['Felsen vorne', 'Felsen links', 'Felsen rechts', 'Bonsai vorne', 'Auf Bambus']) {
       await page
         .getByRole('group', { name: 'Aktive Sensoren von „Zustand 3“' })
         .getByRole('checkbox', { name: sensor })

@@ -60,7 +60,7 @@ export interface ProgramEditorState {
   readonly rejection: Diagnostic | undefined
   /** Acceptors: alphabet and help stage of the level or sandbox project (PD-012). */
   readonly acceptor?: AcceptorContext
-  /** Levels without white blossoms do not offer the sensor "Blüte?" (PD-012, concept §2.4). */
+  /** Levels without white blossoms do not offer the sensor "Bambus?" (PD-012, concept §2.4). */
   readonly hideBlossomKind?: boolean
   /** Rules of the level, e.g. one action per rule (PD-011); none in the sandbox. */
   readonly rules?: ProgramRules

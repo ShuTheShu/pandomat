@@ -14,9 +14,9 @@ This file applies to every task in the repository. The app (UI texts and learnin
 
 - `core` and `simulation` are independent of React, PixiJS, Capacitor and React Flow; module boundaries per ADR-019.
 - A simulated step is deterministic and atomic. Sensors are read **before** the actions; a rule's actions (0–20) run as **one** step. A level may allow only one action per rule (`maxActionsPerRule`, PD-011).
-- The world is toroidal; a bonsai can be pushed, rocks are fixed; blossoms can lie under the panda or a bonsai.
+- The world is toroidal; a bonsai can be pushed, rocks are fixed; blossoms can lie under the panda or a bonsai. In the app the blossom is „Bambus“ (bamboo, PD-041); code, files and these docs keep the name `blossom`.
 - No inventory. `placeBlossom` consumes no resources.
-- Sensors are selected **per state**, not globally; „Auf Blüte“ and „Blüte?“ never together (PD-033), so at most five of the six sensors.
+- Sensors are selected **per state**, not globally; „Auf Bambus“ and „Bambus?“ never together (PD-033), so at most five of the six sensors.
 - Acceptors (PD-012, ADR-040) are restricted automata of the same engine; beds are generated from the word. The four help stages are defined only in `acceptorRules(stage)` – never query the stage directly anywhere.
 - Step-by-step guides (PD-013, ADR-041) check the program to see whether a step is done; new controls that a guide points to need a `data-guide`.
 - The stop state and error/manual stop/step limit are different outcomes.
@@ -29,8 +29,8 @@ This file applies to every task in the repository. The app (UI texts and learnin
 - The graphical Mealy editor and the transition table edit **one shared model**.
 - On phones the table is the main editor; the graph stays accessible.
 - Only the four v1 objects are interactive. Huts, bridges, ponds, lanterns etc. are decoration only.
-- Panda in four consistent facing directions; **south with eyes**.
-- A blossom always has the same logical and rendered size, also when picked up, placed and overlaid.
+- Panda in four consistent facing directions; **south with eyes** – in every outfit (PD-042).
+- A blossom (bamboo) always has the same logical and rendered size, also when picked up, placed and overlaid.
 - Rocks fit into one cell; the bonsai is **in a pot**, not an undefined shrub.
 - No Blockly command editor in the first release, even if historical images show one.
 

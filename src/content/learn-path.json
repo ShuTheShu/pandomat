@@ -70,7 +70,7 @@
     },
     {
       "id": "blueten",
-      "title": "Blüten sammeln und pflanzen",
+      "title": "Bambus ernten und pflanzen",
       "intro": "Mit Sensoren reagiert der Panda auf das, was er vorfindet.",
       "levels": [
         {
@@ -282,7 +282,7 @@
     {
       "id": "bunte-beete",
       "title": "Bunte Beete",
-      "intro": "Rosa oder weiß? Mit mehr Sorten gibt es mehr Zeichen.",
+      "intro": "Grün oder golden? Mit mehr Sorten gibt es mehr Zeichen.",
       "levels": [
         {
           "levelId": "L42-nur-die-weissen",

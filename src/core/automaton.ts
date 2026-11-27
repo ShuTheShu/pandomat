@@ -51,7 +51,7 @@ export function findState(automaton: Automaton, stateId: string): AutomatonState
 }
 
 /**
- * All assignments of the given sensors (2^k for yes/no sensors, times 3 with "Blüte?"), in a fixed
+ * All assignments of the given sensors (2^k for yes/no sensors, times 3 with "Bambus?"), in a fixed
  * order. `domains` may narrow a sensor, e.g. `blossomKind` to the alphabet of an acceptor level.
  */
 export function sensorAssignments(

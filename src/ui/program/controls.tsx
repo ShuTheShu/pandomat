@@ -55,7 +55,7 @@ export function ChangedBadge() {
 
 /**
  * A value shown as text instead of a control: read-only program, or locked (`marked`). With
- * `label`, screen readers hear one sentence („Bei „Blüte“ in „A“: weiter mit B, gesperrt“), as a
+ * `label`, screen readers hear one sentence („Bei „Bambus“ in „A“: weiter mit B, gesperrt“), as a
  * cell without table headers has no other name (concept §6.1).
  */
 export function ValueText({
@@ -195,7 +195,7 @@ export function SensorPicker({
       </p>
     )
   }
-  // Only the sensors introduced so far on the learning path (ADR-045); "Blüte?" only where white
+  // Only the sensors introduced so far on the learning path (ADR-045); "Bambus?" only where white
   // blossoms are in play. A sensor a state already uses always stays, so it can be switched off.
   const sensors = SENSORS.filter(
     (s) =>
@@ -222,7 +222,7 @@ export function SensorPicker({
         <span className="visually-hidden">{t('program.sensorsOf', { state: state.name })}</span>
       </legend>
       {sensors.map((sensor) => {
-        // "Auf Blüte" and "Blüte?" exclude each other; the chip of the other one is locked.
+        // "Auf Bambus" and "Bambus?" exclude each other; the chip of the other one is locked.
         const other = exclusiveSensorOf(sensor)
         const locked = other !== undefined && state.selectedSensors.includes(other)
         return (

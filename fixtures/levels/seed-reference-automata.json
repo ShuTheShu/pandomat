@@ -1362,14 +1362,14 @@
         "states": [
           {
             "id": "S0",
-            "name": "Noch keine",
+            "name": "Noch keinen",
             "selectedSensors": [
               "onBlossom"
             ]
           },
           {
             "id": "S1",
-            "name": "Eine gesehen",
+            "name": "Einen gesehen",
             "selectedSensors": [
               "onBlossom"
             ]
@@ -2579,7 +2579,7 @@
         "states": [
           {
             "id": "z0",
-            "name": "keine",
+            "name": "keiner",
             "selectedSensors": [
               "blossomKind"
             ],
@@ -2587,7 +2587,7 @@
           },
           {
             "id": "z1",
-            "name": "eine",
+            "name": "einer",
             "selectedSensors": [
               "blossomKind"
             ],
@@ -3803,7 +3803,7 @@
     },
     {
       "levelId": "L57-ergaenze-bonsai",
-      "revision": 2,
+      "revision": 3,
       "automaton": {
         "startStateId": "S0",
         "states": [
@@ -3816,7 +3816,7 @@
           },
           {
             "id": "S1",
-            "name": "Zurück zur Blüte",
+            "name": "Zurück zum Bambus",
             "selectedSensors": [
               "onBlossom"
             ]
@@ -3871,20 +3871,20 @@
     },
     {
       "levelId": "L58-die-verflixte-dritte",
-      "revision": 1,
+      "revision": 2,
       "automaton": {
         "startStateId": "S0",
         "states": [
           {
             "id": "S0",
-            "name": "Noch keine",
+            "name": "Noch keinen",
             "selectedSensors": [
               "onBlossom"
             ]
           },
           {
             "id": "S1",
-            "name": "Eine gesehen",
+            "name": "Einen gesehen",
             "selectedSensors": [
               "onBlossom"
             ]
@@ -4039,7 +4039,7 @@
     },
     {
       "levelId": "L63-gleich-oder-verschieden",
-      "revision": 1,
+      "revision": 2,
       "answer": {
         "kind": "word",
         "word": [

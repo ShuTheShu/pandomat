@@ -194,7 +194,7 @@ describe('DistinguishPane', () => {
     expect(screen.getByText('Mia sagt: Ja')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Sie sagen immer dasselbe' }))
     expect(screen.getByRole('status')).toHaveTextContent('Es gibt ein Wort mit 1 Zeichen')
-    fireEvent.click(screen.getByRole('button', { name: /Blüte/ }))
+    fireEvent.click(screen.getByRole('button', { name: /Bambus/ }))
     expect(screen.getByText('Ben sagt: Nein')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Bei diesem Wort sagen sie Verschiedenes' }))
     expect(screen.getByRole('status')).toHaveTextContent('Richtig!')

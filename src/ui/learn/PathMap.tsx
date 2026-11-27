@@ -11,7 +11,7 @@ import { lessonDone, lessonFor, lessonSeen, levelsWithLesson } from '../../state
 import { formatRoute } from '../../state/navigation'
 import { findLevel } from '../../state/level-library'
 import { newVersionAvailable, statusOf, type ProgressState, type ProgressStatus } from '../../state/progress'
-import { SPRITE_URLS } from '../../render/sprite-urls'
+import { usePandaSprite } from '../panda-sprite'
 import { Icon } from '../icons'
 import { taskTypeIcon, taskTypeLabel } from './StartBanner'
 import {
@@ -114,6 +114,7 @@ function LessonStation({
   levels: readonly Level[]
   suggested: boolean
 }) {
+  const pandaSprite = usePandaSprite()
   const lesson = lessonFor(node.levelId)
   if (lesson === undefined) return null
   const seen = lessonSeen(node.levelId)
@@ -130,7 +131,7 @@ function LessonStation({
         {suggested && (
           <img
             className="station-panda"
-            src={SPRITE_URLS['panda-south-happy']}
+            src={pandaSprite('panda-south-happy')}
             alt=""
             width="40"
             height="40"
@@ -167,6 +168,7 @@ function Station({
   progress: ProgressState
   suggested: boolean
 }) {
+  const pandaSprite = usePandaSprite()
   const status = statusOf(progress, level.id, level.revision)
   const updated = newVersionAvailable(progress, level.id, level.revision)
   const typeIcon = taskTypeIcon(level)
@@ -179,7 +181,7 @@ function Station({
         {suggested && (
           <img
             className="station-panda"
-            src={SPRITE_URLS['panda-south-happy']}
+            src={pandaSprite('panda-south-happy')}
             alt=""
             width="40"
             height="40"

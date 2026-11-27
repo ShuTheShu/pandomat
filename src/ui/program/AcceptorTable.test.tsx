@@ -66,7 +66,7 @@ describe('acceptor table: read-only and locked programs (PD-034, ADR-096)', () =
   it('a read-only acceptor is text with a name per cell, without controls or a trap button', () => {
     const { container } = render(<Table store={storeWith({ readOnly: true })} />)
     expect(container.querySelectorAll('input, select, textarea, button')).toHaveLength(0)
-    expect(screen.getByText('Bei „Blüte“ in „A“: weiter mit B')).toBeInTheDocument()
+    expect(screen.getByText('Bei „Bambus“ in „A“: weiter mit B')).toBeInTheDocument()
     expect(screen.getByText('Am Wortende in „B“: Ende: Ja')).toBeInTheDocument()
     expect(screen.queryByText('gesperrt')).toBeNull()
     expect(screen.queryByText(/Eine Falle/)).toBeNull()
@@ -77,11 +77,11 @@ describe('acceptor table: read-only and locked programs (PD-034, ADR-096)', () =
   it('a locked kind is text with „gesperrt“, an allowed kind keeps its control', () => {
     const { container } = render(<Table store={storeWith({ locks: { editable: ['accepting'] } })} />)
     expect(screen.getByLabelText('Am Wortende in „A“')).toHaveValue('no')
-    expect(screen.queryByLabelText('Bei „Blüte“ in „A“')).toBeNull()
-    expect(screen.getByText('Bei „Blüte“ in „A“: weiter mit B, gesperrt')).toBeInTheDocument()
+    expect(screen.queryByLabelText('Bei „Bambus“ in „A“')).toBeNull()
+    expect(screen.getByText('Bei „Bambus“ in „A“: weiter mit B, gesperrt')).toBeInTheDocument()
     // No new states or rules: the open cell stays open and „Fangzustand ergänzen“ is not offered.
     expect(
-      within(card(container, 's2')).getByText('Bei „Blüte“ in „B“: – fehlt noch, gesperrt'),
+      within(card(container, 's2')).getByText('Bei „Bambus“ in „B“: – fehlt noch, gesperrt'),
     ).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Fangzustand ergänzen' })).toBeNull()
     expect(screen.queryByRole('button', { name: /löschen/ })).toBeNull()
@@ -95,7 +95,7 @@ describe('acceptor table: read-only and locked programs (PD-034, ADR-096)', () =
     expect(locked.querySelectorAll('select')).toHaveLength(0)
     const free = card(container, 's2')
     expect(within(free).queryByText('geändert')).toBeNull()
-    fireEvent.change(within(free).getByLabelText('Bei „Blüte“ in „B“'), { target: { value: 's1' } })
+    fireEvent.change(within(free).getByLabelText('Bei „Bambus“ in „B“'), { target: { value: 's1' } })
     expect(currentAutomaton(store.getState()).transitions).toHaveLength(4)
     expect(within(free).getAllByText('geändert').length).toBeGreaterThan(0)
     expect(within(locked).queryByText('geändert')).toBeNull()

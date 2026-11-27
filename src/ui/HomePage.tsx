@@ -1,5 +1,6 @@
 import { t } from '../i18n'
 import { formatRoute } from '../state/navigation'
+import { OutfitPicker } from './OutfitPicker'
 
 export function HomePage({ unknownRoute }: { readonly unknownRoute: boolean }) {
   return (
@@ -10,6 +11,11 @@ export function HomePage({ unknownRoute }: { readonly unknownRoute: boolean }) {
           {t('home.unknownRoute')}
         </p>
       )}
+      {/* „Dein Panda“ (PD-042): the outfit is chosen right here, not only in the settings. */}
+      <section className="card is-wide" aria-labelledby="outfit-home-heading">
+        <h2 id="outfit-home-heading">{t('settings.outfit.heading')}</h2>
+        <OutfitPicker />
+      </section>
       <section className="card" aria-labelledby="learn-heading">
         <h2 id="learn-heading">{t('home.learnHeading')}</h2>
         <p>{t('home.learnText')}</p>

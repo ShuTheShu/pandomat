@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEve
 import type { Cell, World } from '../../core/types'
 import { wrap } from '../../core/world'
 import { t } from '../../i18n'
+import { outfit as outfitStore, useOutfit } from '../../state/hooks'
 import type { StepAnimation } from '../../state/simulation'
 import type { PawMark } from '../../render/layout'
 import { TILE, WorldRenderer, type Camera, type PandaEmote } from '../../render/world-renderer'
@@ -80,12 +81,14 @@ export function WorldView(props: WorldViewProps) {
   const [camera, setCamera] = useState<Camera | undefined>(undefined)
   const descriptionId = useId()
   const [wheelHint, showWheelHint] = useWheelHint()
+  const outfit = useOutfit((s) => s.outfit)
 
   useEffect(() => {
     const host = hostRef.current
     if (host === null) return
     let cancelled = false
-    WorldRenderer.create(host).then(
+    // The outfit at mount time; later changes go through setOutfit below.
+    WorldRenderer.create(host, outfitStore().getState().outfit).then(
       (renderer) => {
         if (cancelled) {
           renderer.destroy()
@@ -105,6 +108,11 @@ export function WorldView(props: WorldViewProps) {
       rendererRef.current = undefined
     }
   }, [])
+
+  // „Dein Panda“ (PD-042): a new outfit redraws the scene shown.
+  useEffect(() => {
+    if (ready) void rendererRef.current?.setOutfit(outfit)
+  }, [ready, outfit])
 
   // By value: a new object with the same cell must not restart the scene (and cancel an animation).
   const markX = mark?.x

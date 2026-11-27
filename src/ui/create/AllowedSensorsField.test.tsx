@@ -20,7 +20,7 @@ function renderField(level: Level) {
 describe('AllowedSensorsField (ADR-105)', () => {
   it('offers every sensor of a new level; unchecking one withholds it', () => {
     const { current } = renderField(base)
-    const onBlossom = screen.getByRole('checkbox', { name: 'Auf Blüte' })
+    const onBlossom = screen.getByRole('checkbox', { name: 'Auf Bambus' })
     expect(onBlossom).toBeChecked()
     expect(screen.getAllByRole('checkbox')).toHaveLength(6)
     fireEvent.click(onBlossom)
@@ -38,8 +38,8 @@ describe('AllowedSensorsField (ADR-105)', () => {
       ...base,
       allowedSensors: ['rockFront', 'rockLeft', 'rockRight', 'bonsaiFront', 'blossomKind'],
     })
-    expect(screen.getByRole('checkbox', { name: 'Auf Blüte' })).not.toBeChecked()
-    fireEvent.click(screen.getByRole('checkbox', { name: 'Auf Blüte' }))
+    expect(screen.getByRole('checkbox', { name: 'Auf Bambus' })).not.toBeChecked()
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Auf Bambus' }))
     expect(current().allowedSensors).toBeUndefined()
   })
 })

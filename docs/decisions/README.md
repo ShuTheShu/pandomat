@@ -112,6 +112,7 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 106 | [Test-world names are not part of the level semantics](ADR-106-test-world-names-outside-level-semantics.md) | Accepted |
 | 107 | [Self-loop labels stand above their loop; further loops arch around them](ADR-107-self-loop-labels-above-their-loop.md) | Accepted |
 | 108 | [Playback paced by actions – steps without an action take no time, the paw trail grows per action](ADR-108-playback-paced-by-actions.md) | Accepted |
+| 109 | [Panda outfits are generated sprite sets behind logical sprite ids](ADR-109-panda-outfits-as-generated-sprite-sets.md) | Accepted |
 
 ## How to write an ADR
 

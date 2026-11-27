@@ -3,7 +3,7 @@
     {
       "id": "aktion",
       "term": "Aktion",
-      "text": "Etwas, das der Panda tut: vorwärts gehen, sich nach links oder rechts drehen, eine Blüte aufheben oder eine Blüte ablegen."
+      "text": "Etwas, das der Panda tut: vorwärts gehen, sich nach links oder rechts drehen, Bambus ernten oder Bambus pflanzen."
     },
     {
       "id": "blickrichtung",
@@ -108,7 +108,7 @@
     {
       "id": "merkzeichen",
       "term": "Merkzeichen",
-      "text": "Eine abgelegte Blüte kann eine Stelle markieren. Später erkennt der Panda die Stelle mit dem Sensor „Auf Blüte“ wieder."
+      "text": "Ein gepflanzter Bambus kann eine Stelle markieren. Später erkennt der Panda die Stelle mit dem Sensor „Auf Bambus“ wieder."
     },
     {
       "id": "zaehlen",
@@ -133,12 +133,12 @@
     {
       "id": "wort",
       "term": "Wort",
-      "text": "Eine Reihe von Zeichen im Beet, zum Beispiel Blüte, leer, Blüte. Der Panda liest sie von links nach rechts."
+      "text": "Eine Reihe von Zeichen im Beet, zum Beispiel Bambus, leer, Bambus. Der Panda liest sie von links nach rechts."
     },
     {
       "id": "zeichen",
       "term": "Zeichen",
-      "text": "Ein Feld des Beets. Es ist leer oder hat eine Blüte."
+      "text": "Ein Feld des Beets. Es ist leer oder hat einen Bambus."
     },
     {
       "id": "akzeptor",
@@ -192,13 +192,13 @@
     },
     {
       "id": "bluetensorte",
-      "term": "Blütensorte",
-      "text": "Blüten gibt es in Rosa und in Weiß. Der Sensor „Blüte?“ sagt dir: keine, rosa oder weiß."
+      "term": "Bambussorte",
+      "text": "Bambus gibt es in Grün und in Gold. Der Sensor „Bambus?“ sagt dir: keiner, grün oder golden."
     },
     {
       "id": "alphabet",
       "term": "Alphabet",
-      "text": "Alle Zeichen, die in einem Wort vorkommen dürfen. Mit Blütensorten sind es drei: leer, rosa und weiß."
+      "text": "Alle Zeichen, die in einem Wort vorkommen dürfen. Mit Bambussorten sind es drei: leer, grün und golden."
     },
     {
       "id": "anleitung",
@@ -213,8 +213,8 @@
     },
     {
       "id": "sensor-auf-bluete",
-      "term": "Sensor „Auf Blüte“",
-      "text": "Meldet, ob auf dem Feld des Pandas eine Blüte liegt – zum Beispiel, damit er sie aufheben kann.",
+      "term": "Sensor „Auf Bambus“",
+      "text": "Meldet, ob auf dem Feld des Pandas ein Bambus wächst – zum Beispiel, damit er ihn ernten kann.",
       "sensor": "onBlossom"
     },
     {
@@ -237,8 +237,8 @@
     },
     {
       "id": "sensor-bluete-welche",
-      "term": "Sensor „Blüte?“",
-      "text": "Meldet, welche Blüte auf dem Feld des Pandas liegt: keine, eine rosa oder eine weiße.",
+      "term": "Sensor „Bambus?“",
+      "text": "Meldet, welcher Bambus auf dem Feld des Pandas wächst: keiner, ein grüner oder ein goldener.",
       "sensor": "blossomKind"
     }
   ]

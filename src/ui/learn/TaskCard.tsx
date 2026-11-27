@@ -4,17 +4,18 @@ import { t } from '../../i18n'
 import { watchDemo } from '../../state/hooks'
 import { lessonFor } from '../../state/lessons'
 import { formatRoute } from '../../state/navigation'
-import { SPRITE_URLS } from '../../render/sprite-urls'
+import { usePandaSprite } from '../panda-sprite'
 import { Icon } from '../icons'
 import type { Level } from '../../core/types'
 import { StageIntro } from './StageIntro'
 
 /** The panda's line above the task (ADR-035). */
 function PandaSays({ level }: { readonly level: Level }) {
+  const pandaSprite = usePandaSprite()
   if (level.metadata.story === undefined) return null
   return (
     <p className="panda-says">
-      <img src={SPRITE_URLS['panda-south']} alt="" width="44" height="44" />
+      <img src={pandaSprite('panda-south')} alt="" width="44" height="44" />
       <span>
         <span className="visually-hidden">{t('learn.pandaSays')} </span>
         {level.metadata.story}

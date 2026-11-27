@@ -242,7 +242,7 @@ function taskDiagnostics(level: Level): Diagnostic[] {
   )
     errors.push(mismatch('buildOnly'))
   if (level.locks !== undefined && level.start === undefined) errors.push(mismatch('locks'))
-  // Only program levels choose sensors per state; acceptors always read „Blüte?“ (ADR-105).
+  // Only program levels choose sensors per state; acceptors always read „Bambus?“ (ADR-105).
   const sensors = level.allowedSensors
   if (sensors !== undefined && (levelMode(level) !== 'program' || new Set(sensors).size !== sensors.length))
     errors.push(mismatch('allowedSensors'))

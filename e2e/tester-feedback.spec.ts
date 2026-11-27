@@ -16,11 +16,11 @@ test('the first program levels offer no sensor; sensors come one after the other
   await expect(picker.getByRole('checkbox', { name: 'Felsen vorne' })).toBeVisible()
   await page.goto('/#/learn/L02-eine-bluete/table')
   await expect(picker.getByRole('checkbox')).toHaveCount(2)
-  // „Die versteckte Blüte“ withholds „Auf Blüte“ (tester feedback #20, ADR-105).
+  // „Der versteckte Bambus“ withholds „Auf Bambus“ (tester feedback #20, ADR-105).
   await page.goto('/#/learn/L20-versteckte-bluete/table')
   await expect(picker.getByRole('checkbox')).toHaveCount(2)
   await expect(picker.getByRole('checkbox', { name: 'Bonsai vorne' })).toBeVisible()
-  await expect(picker.getByRole('checkbox', { name: 'Auf Blüte' })).toHaveCount(0)
+  await expect(picker.getByRole('checkbox', { name: 'Auf Bambus' })).toHaveCount(0)
   // The sandbox keeps every sensor.
   await page.goto('/#/sandbox/table')
   await expect(picker.getByRole('checkbox', { name: 'Felsen rechts' })).toBeVisible()
@@ -62,7 +62,7 @@ test('"Super, geschafft!" leads to the next level', async ({ page }) => {
   await page.locator('.level-stage').getByLabel('Tempo').selectOption('max')
   await page.getByRole('button', { name: '„Hauptgarten“ testen' }).click()
   await expect(page.locator('.result-banner')).toContainText('Bestanden!', { timeout: 20_000 })
-  // „Blüte ablegen“ has one world (tester feedback #14): passing it completes the level.
+  // „Bambus pflanzen“ has one world (tester feedback #14): passing it completes the level.
   const dialog = page.getByRole('dialog', { name: 'Super, geschafft!' })
   const next = dialog.getByRole('link', { name: 'Weiter mit „Bonsai schieben“' })
   await expect(next).toBeFocused()
@@ -70,7 +70,7 @@ test('"Super, geschafft!" leads to the next level', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1, name: 'Bonsai schieben' })).toBeVisible()
   // An already completed level does not celebrate again.
   await page.goto(`/#/learn/${L04}/task`)
-  await expect(page.getByRole('heading', { level: 1, name: 'Blüte ablegen' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Bambus pflanzen' })).toBeVisible()
   await expect(dialog).toHaveCount(0)
 })
 

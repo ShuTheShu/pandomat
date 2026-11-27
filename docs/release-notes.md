@@ -4,6 +4,11 @@ The app is in German. UI labels are quoted exactly as they appear in the app, wi
 
 ## Unreleased
 
+### Bamboo and outfits
+- **The panda harvests bamboo instead of picking blossoms** (PD-041): feedback said boys aged 10 to 12 did not want to collect blossoms. The actions are now „Bambus ernten“ (Harvest bamboo) and „Bambus pflanzen“ (Plant bamboo), the sensors „Auf Bambus“ (On bamboo) and „Bambus?“ (Bamboo?) with the answers „keiner“ (none), „grün“ (green) and „golden“. Pink blossoms became green bamboo, white blossoms golden bamboo; the bamboo is drawn larger and bolder than the blossoms were. Every text – levels, introductions, glossary, help – was rewritten; level titles such as „Bambusreihe“ (Row of bamboo) or „Nur die goldenen“ (Only the golden ones) follow. Saved programs and files keep working.
+- Four levels get a new version, because their given programs had state names in blossom grammar: „Ergänze: Zurück zum Bambus“ (Complete: back to the bamboo), „Der verflixte dritte Bambus“ (The tricky third bamboo), „Wie viele Schritte?“ (How many steps?) and „Gleich oder verschieden?“ (Same or different?). Learners who solved them see „Neue Version verfügbar – erneut lösen“ (New version available – solve again).
+- **„Dein Panda“ (Your panda)** (PD-042): right on the start page (and in the settings) every profile chooses an outfit – „Klassisch“ (classic), „Ninja“, „Karate“ or „Panda-Mädchen“ (panda girl, with a cherry blossom at the ear). The panda wears it in the garden, on the path map, on the task card and in the introductions; nothing else changes, and all outfits are there from the start.
+
 ### Programming
 - **Several actions in one rule** (PD-011, ADR-091): a rule can again do up to 20 actions in a row; together they count as one step. In the table and in the graph's detail panel every action has its own choice, top to bottom; „+ weitere Aktion“ (+ another action) opens buttons, and every tap appends one action – also the same one again – until „Fertig“ (Done); „– entfernen –“ (– remove –) takes one out. The next state („Folgezustand“) stands on the line of the last action, because all actions run before the panda changes state. Programs get shorter: „Kehrtwende“ (U-turn) now needs one state instead of five, „Um den Felsen herum“ (Around the rock) one instead of eight.
 - **„Auf Blüte“ (On blossom) and „Blüte?“ (Blossom?) exclude each other** (PD-033, ADR-092): both ask about the blossom under the panda, so a state uses only one of them. The other one is locked, with a short note. Before, a state with both could be saved, but was moved to the quarantine on the next start.
@@ -52,7 +57,7 @@ The app is in German. UI labels are quoted exactly as they appear in the app, wi
 - **Any web server will do** (PD-040): HTTPS and the unchanged files are enough; the security headers are recommended, not required, so hosts such as GitHub Pages work. Other pages, for example a learning platform, may embed the app. The hosting guide explains how a school hosts its own copy.
 
 ### Documentation
-- **Concept** for adapting the theme to older children – bamboo shoots instead of blossoms, or exchangeable themes such as a robot on Mars – with mock-ups: `docs/concepts/theme-options.md` (document only, not implemented).
+- **Concept** for adapting the theme to older children – bamboo instead of blossoms, or exchangeable themes such as a robot on Mars – with mock-ups: `docs/concepts/theme-options.md`. The owner chose bamboo (see „Bamboo and outfits“).
 
 ## After 1.0.0-rc.1 – Detailed introductions (2026-11-26)
 

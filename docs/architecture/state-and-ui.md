@@ -121,7 +121,7 @@ flowchart LR
 
 - A `ProgramDocument` is `{ automaton, layout }`. Every edit calls a pure command from
   [`automaton-commands.ts`](../../src/core/automaton-commands.ts); a rejected command (for example
-  removing the last state, or selecting „Auf Blüte“ together with „Blüte?“) is kept as `rejection`
+  removing the last state, or selecting „Auf Bambus“ together with „Bambus?“) is kept as `rejection`
   and shown, without changing the document.
 - **Action sequences.** `ActionList` in [`controls.tsx`](../../src/ui/program/controls.tsx) shows
   one select per action, keyed by position (`setActionAt(rule, index, action)`); `ActionExtras`
@@ -144,7 +144,7 @@ flowchart LR
 - On phones the table is the main editor and the graph is one tab further
   ([ADR-010](../decisions/ADR-010-mobile-table-first.md)).
 - Learning-path levels offer only the sensors introduced so far (`availableSensors`, from
-  `sensorsAvailableAt` in [`learn-path.ts`](../../src/state/learn-path.ts)) and hide „Blüte?“ where
+  `sensorsAvailableAt` in [`learn-path.ts`](../../src/state/learn-path.ts)) and hide „Bambus?“ where
   no white blossoms occur. A level's `allowedSensors` takes further sensors away (`offeredSensors`
   in [`level-session.ts`](../../src/state/level-session.ts),
   [ADR-105](../decisions/ADR-105-sensors-a-level-withholds.md)).

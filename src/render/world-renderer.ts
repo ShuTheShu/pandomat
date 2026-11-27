@@ -14,8 +14,9 @@ import {
   type PawMark,
   type SpritePlacement,
 } from './layout'
-import { SPRITE_URLS } from './sprite-urls'
-import type { SpriteId } from './sprites'
+import { spriteUrl } from './sprite-urls'
+import type { PandaOutfit } from '../core/outfits'
+import { PANDA_IDS, SPRITE_FILES, type SpriteId } from './sprites'
 
 const easeInOut = (k: number): number => (k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2)
 
@@ -66,14 +67,25 @@ export interface RendererState {
   readonly emote?: PandaEmote
 }
 
-export async function loadSpriteTextures(): Promise<Record<SpriteId, Texture>> {
+/** Textures of the given sprites in one outfit (PD-042); objects are the same in every outfit. */
+async function loadTextures(
+  ids: readonly SpriteId[],
+  outfit: PandaOutfit,
+): Promise<Partial<Record<SpriteId, Texture>>> {
   const entries = await Promise.all(
-    (Object.entries(SPRITE_URLS) as [SpriteId, string][]).map(async ([id, src]) => {
+    ids.map(async (id) => {
+      const src = spriteUrl(id, outfit)
       const texture = await Assets.load<Texture>({ src, data: { resolution: SVG_RESOLUTION } })
       return [id, texture] as const
     }),
   )
-  return Object.fromEntries(entries) as Record<SpriteId, Texture>
+  return Object.fromEntries(entries)
+}
+
+export async function loadSpriteTextures(
+  outfit: PandaOutfit = 'classic',
+): Promise<Record<SpriteId, Texture>> {
+  return (await loadTextures(Object.keys(SPRITE_FILES) as SpriteId[], outfit)) as Record<SpriteId, Texture>
 }
 
 /** Vertical pivot of the panda sprite (its feet), as a fraction of the sprite height. */
@@ -99,12 +111,20 @@ export class WorldRenderer {
   private drawn: { placement: SpritePlacement; sprite: Sprite }[] = []
   private readonly app: Application
   private readonly host: HTMLElement
-  private readonly textures: Record<SpriteId, Texture>
+  private textures: Record<SpriteId, Texture>
+  private outfit: PandaOutfit
+  private destroyed = false
 
-  private constructor(app: Application, host: HTMLElement, textures: Record<SpriteId, Texture>) {
+  private constructor(
+    app: Application,
+    host: HTMLElement,
+    textures: Record<SpriteId, Texture>,
+    outfit: PandaOutfit,
+  ) {
     this.app = app
     this.host = host
     this.textures = textures
+    this.outfit = outfit
     this.root.addChild(this.ground, this.grid, this.markGraphic, this.trailGraphic)
     for (const id of LAYER_ORDER) {
       const layer = new Container()
@@ -119,7 +139,7 @@ export class WorldRenderer {
     this.observer.observe(host)
   }
 
-  static async create(host: HTMLElement): Promise<WorldRenderer> {
+  static async create(host: HTMLElement, outfit: PandaOutfit = 'classic'): Promise<WorldRenderer> {
     const app = new Application()
     await app.init({
       width: Math.max(1, host.clientWidth),
@@ -135,8 +155,19 @@ export class WorldRenderer {
     app.canvas.setAttribute('aria-hidden', 'true')
     app.canvas.style.display = 'block'
     host.appendChild(app.canvas)
-    const textures = await loadSpriteTextures()
-    return new WorldRenderer(app, host, textures)
+    const textures = await loadSpriteTextures(outfit)
+    return new WorldRenderer(app, host, textures, outfit)
+  }
+
+  /** Dresses the panda in another outfit (PD-042) and redraws the scene shown. */
+  async setOutfit(outfit: PandaOutfit): Promise<void> {
+    if (outfit === this.outfit) return
+    this.outfit = outfit
+    const panda = await loadTextures(PANDA_IDS, outfit)
+    // Another change may have come in while loading; only the latest one wins.
+    if (outfit !== this.outfit || this.destroyed) return
+    this.textures = { ...this.textures, ...panda }
+    if (this.state !== undefined) this.setState(this.state)
   }
 
   get canvas(): HTMLCanvasElement {
@@ -413,6 +444,7 @@ export class WorldRenderer {
   }
 
   destroy(): void {
+    this.destroyed = true
     this.cancelAnimation()
     this.observer.disconnect()
     this.app.destroy({ removeView: true }, { children: true, texture: false })

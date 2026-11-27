@@ -116,11 +116,11 @@ test('„Baue weiter“ without a program of the previous level starts with the 
   page,
 }) => {
   await openLevel(page, 'L62-ungerade-viele')
-  await expect(page.getByText(/Dein Programm aus „Gerade viele Blüten“ fehlt noch/)).toBeVisible()
+  await expect(page.getByText(/Dein Programm aus „Gerade viele Bambusse“ fehlt noch/)).toBeVisible()
   await expect(page.getByText('Ändern darfst du: Ja-Zustände.')).toBeVisible()
   await page.getByRole('button', { name: 'Mit dem Beispielprogramm neu beginnen' }).click()
   await page.getByRole('button', { name: 'Ja, neu beginnen' }).click()
-  await expect(page.getByText(/Dein Programm aus „Gerade viele Blüten“ fehlt noch/)).toBeVisible()
+  await expect(page.getByText(/Dein Programm aus „Gerade viele Bambusse“ fehlt noch/)).toBeVisible()
   await expectAccessible(page, 'continue banner')
 })
 
@@ -132,7 +132,7 @@ test('„Gleich oder verschieden?“: a wrong claim gets a length hint, a word t
   await pane.getByRole('button', { name: 'Sie sagen immer dasselbe' }).click()
   await expect(pane.getByText(/Es gibt ein Wort mit 3 Zeichen/)).toBeVisible()
   const symbols = pane.getByRole('group', { name: 'Zeichen anhängen' })
-  for (let i = 0; i < 3; i++) await symbols.getByRole('button', { name: /Blüte/ }).click()
+  for (let i = 0; i < 3; i++) await symbols.getByRole('button', { name: /Bambus/ }).click()
   await expect(pane.getByText(/^Mia sagt:/)).toBeVisible()
   await expect(pane.getByText(/^Ben sagt:/)).toBeVisible()
   await expectAccessible(page, 'distinguish pane')

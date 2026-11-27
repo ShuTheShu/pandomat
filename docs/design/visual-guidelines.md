@@ -11,7 +11,7 @@ With a logical cell edge length `T` (e.g. 64 px internally, scalable):
 | Object | Suggested visual max width | Anchor / rule |
 |---|---:|---|
 | Panda | 0.65–0.78 × T | In the cell center, body fully readable |
-| **Cherry blossom** | **0.34–0.42 × T** | **Unchanging pixel size relative to T in every phase** |
+| **Blossom** (in the app „Bambus“, bamboo, since PD-041) | **0.44–0.50 × T** (0.34–0.42 before PD-041) | **Unchanging pixel size relative to T in every phase** |
 | Rock | 0.60–0.72 × T | Exactly one cell per rock, no overflow |
 | Bonsai in a pot | 0.72–0.88 × T | Trunk + ceramic pot, at most one cell as a collision object |
 
@@ -24,8 +24,11 @@ The scales are **normative design targets**; on small displays the agent may cha
 - South: face and **both eyes visible**; unmistakable compared with north.
 - West: consistently mirrored east view (without stylistic jumps).
 - Always the same size when rotating; no deformation and no unexpected change of direction.
+- **Outfits** (PD-042, ADR-109): „Ninja“, „Karate“ and „Panda-Mädchen“ (blossom at the ear, eyelashes) dress the same panda. Clothes lie on top of the body and head (clipped to their outlines, plus a few short bands such as the headband ends); the box, anchor, poses and size stay those of the classic panda, and the south view keeps the face with both eyes. No weapons.
 
 ## Blossom / picking up / putting down
+
+Since PD-041 the blossom is drawn as **bamboo**: a small clump of stalks with leaves, green (`pink` in code and files) or golden (`white`). The two kinds differ in colour and lightness. Everything below applies to the bamboo unchanged; „blossom“ stays the technical name.
 
 - A blossom is always **the same sprite with the same logical size**. No shrinking animation, no tiny copy on the ground, no enlarged blossom at the panda.
 - When the panda stands on a blossom, the blossom may appear as a slightly offset foreground overlay with unchanged size; **the domain coordinate stays identical**.

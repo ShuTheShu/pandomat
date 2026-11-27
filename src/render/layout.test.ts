@@ -57,7 +57,7 @@ describe('layoutWorld', () => {
     const blossoms = real(placements).filter((p) => p.sprite === 'blossom')
     expect(blossoms.map((b) => b.blossomContext).sort()).toEqual(['alone', 'underBonsai', 'underPanda'])
     expect(new Set(blossoms.map((b) => `${b.width}x${b.height}`)).size).toBe(1)
-    expect(blossoms[0]?.width).toBeCloseTo(0.38 * T)
+    expect(blossoms[0]?.width).toBeCloseTo(0.48 * T)
   })
 
   it('draws covered blossoms in front of panda and bonsai, at their own logical cell', () => {
@@ -166,7 +166,7 @@ describe('interpolateFrame (step animations)', () => {
     expect(start).toMatchObject({ alpha: 0, cx: 1.5 * T, layer: 'overlay' })
     expect(end?.alpha).toBe(1)
     expect(end?.cx).toBeCloseTo((1 + 0.74) * T)
-    expect(end?.width).toBeCloseTo(0.38 * T)
+    expect(end?.width).toBeCloseTo(0.48 * T)
   })
 
   it('keeps unchanged objects in place', () => {
@@ -221,7 +221,7 @@ describe('panda motion (owner feedback on M5: walk, push, pick, place and stop a
       const middle = interpolateFrame(from, to, 0.5, T)
       expect(panda(middle)?.sprite).toBe('panda-east-bend')
       expect(panda(middle)?.scaleY).toBeLessThan(1)
-      expect(middle.find((p) => p.sprite === 'blossom')?.width).toBeCloseTo(0.38 * T)
+      expect(middle.find((p) => p.sprite === 'blossom')?.width).toBeCloseTo(0.48 * T)
       expect(panda(interpolateFrame(from, to, 0.1, T))?.sprite).toBe('panda-east')
     }
   })
