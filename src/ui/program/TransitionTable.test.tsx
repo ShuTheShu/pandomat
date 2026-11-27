@@ -37,6 +37,10 @@ function Table({ store }: { store: ProgramEditorStoreApi }) {
   )
 }
 
+/** The tile of action `n` in rule 1 of „Zustand 1“ (PD-050). */
+const tile = (n: number, action: string) =>
+  screen.getByRole('button', { name: `Aktion ${String(n)} von Regel 1 in „Zustand 1“: ${action}` })
+
 describe('transition table: action sequences (PD-011)', () => {
   it('builds a sequence of actions in one rule and removes them again', () => {
     const store = createProgramEditorStore()
@@ -50,26 +54,33 @@ describe('transition table: action sequences (PD-011)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Vorwärts' }))
     expect(currentAutomaton(store.getState()).transitions[0]?.actions).toEqual(['turnLeft', 'move'])
     expect(add).toHaveTextContent('+ weitere Aktion')
-    fireEvent.change(screen.getByLabelText('Aktion 2 von Regel 1 in „Zustand 1“'), { target: { value: '' } })
-    fireEvent.change(screen.getByLabelText('Aktion von Regel 1 in „Zustand 1“'), { target: { value: '' } })
+    fireEvent.click(tile(2, 'Vorwärts'))
+    fireEvent.click(screen.getByRole('button', { name: 'entfernen' }))
+    fireEvent.click(tile(1, 'Links drehen'))
+    fireEvent.click(screen.getByRole('button', { name: 'entfernen' }))
     expect(currentAutomaton(store.getState()).transitions[0]?.actions).toEqual([])
   })
 
-  // Tester feedback #7 (ADR-103): the control the learner touched must keep the chosen action. The
-  // old cell turned the touched select into the grey, empty „+ weitere Aktion“ and inserted a new
-  // select before it, or replaced it (key by value); a native picker that still showed the old
-  // choice then fired no change event when the same action was chosen again.
-  it('#7 the select the learner used keeps the chosen action and stays the same element', () => {
+  // Owner feedback after PD-049 (PD-050): the actions are symbol tiles; a chosen tile offers „nach
+  // links“, „nach rechts“, „ändern“ and „entfernen“, each one click and one undo step.
+  it('a tile is chosen with one tap and changed in place', () => {
     const store = createProgramEditorStore()
     store.getState().setActionAt('t1', 0, 'move')
     render(<Table store={store} />)
-    const first = screen.getByLabelText('Aktion von Regel 1 in „Zustand 1“')
-    expect(first).toHaveValue('move')
-    expect(first).toHaveAccessibleName('Aktion von Regel 1 in „Zustand 1“')
-    fireEvent.change(first, { target: { value: 'turnLeft' } })
-    expect(first).toBeInTheDocument()
-    expect(first).toHaveValue('turnLeft')
+    const first = tile(1, 'Vorwärts')
+    expect(first).toHaveAttribute('aria-pressed', 'false')
+    expect(screen.queryByRole('group', { name: /Aktion\) von/ })).toBeNull()
+    fireEvent.click(first)
+    expect(first).toHaveAttribute('aria-pressed', 'true')
+    const tools = screen.getByRole('group', { name: '„Vorwärts“ (1. Aktion) von Regel 1 in „Zustand 1“' })
+    // A single action has nowhere to move.
+    expect(within(tools).queryByRole('button', { name: /nach (links|rechts)/ })).toBeNull()
+    fireEvent.click(within(tools).getByRole('button', { name: 'ändern' }))
+    const choice = screen.getByRole('group', { name: 'Ändern in' })
+    expect(within(choice).getByRole('button', { name: 'Vorwärts' })).toHaveAttribute('aria-pressed', 'true')
+    fireEvent.click(within(choice).getByRole('button', { name: 'Links drehen' }))
     expect(currentAutomaton(store.getState()).transitions[0]?.actions).toEqual(['turnLeft'])
+    expect(tile(1, 'Links drehen')).toHaveAttribute('aria-pressed', 'false')
   })
 
   it('#7 adds the same action several times with one tap each', () => {
@@ -91,34 +102,50 @@ describe('transition table: action sequences (PD-011)', () => {
       'move',
       'turnLeft',
     ])
-    expect(screen.getByLabelText('Aktion 4 von Regel 1 in „Zustand 1“')).toHaveValue('turnLeft')
+    expect(tile(4, 'Links drehen')).toBeInTheDocument()
     // The palette stays open for the next tap until „Fertig“.
     fireEvent.click(within(palette).getByRole('button', { name: 'Fertig' }))
     expect(screen.queryByRole('group', { name: /Aktion anhängen an/ })).toBeNull()
     expect(toggle).toHaveAttribute('aria-expanded', 'false')
   })
 
-  it('#7 removes an action in the middle and keeps the others in order', () => {
+  it('one click moves the chosen action left or right or removes it; the ends have no arrow outwards', () => {
     const store = createProgramEditorStore()
     const id = currentAutomaton(store.getState()).transitions[0]?.id ?? ''
-    for (const [i, action] of (['move', 'turnLeft', 'move'] as const).entries())
+    for (const [i, action] of (['move', 'turnLeft', 'turnRight'] as const).entries())
       store.getState().setActionAt(id, i, action)
     render(<Table store={store} />)
-    fireEvent.change(screen.getByLabelText('Aktion 2 von Regel 1 in „Zustand 1“'), { target: { value: '' } })
-    expect(currentAutomaton(store.getState()).transitions[0]?.actions).toEqual(['move', 'move'])
-    expect(screen.getByLabelText('Aktion 2 von Regel 1 in „Zustand 1“')).toHaveValue('move')
+    const actions = () => currentAutomaton(store.getState()).transitions[0]?.actions
+    fireEvent.click(tile(3, 'Rechts drehen'))
+    expect(screen.queryByRole('button', { name: /nach rechts/ })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: /nach links/ }))
+    expect(actions()).toEqual(['move', 'turnRight', 'turnLeft'])
+    // The choice follows the moved action, so „nach links“ can be pressed again.
+    expect(tile(2, 'Rechts drehen')).toHaveAttribute('aria-pressed', 'true')
+    fireEvent.click(screen.getByRole('button', { name: /nach links/ }))
+    expect(actions()).toEqual(['turnRight', 'move', 'turnLeft'])
+    expect(screen.queryByRole('button', { name: /nach links/ })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: /nach rechts/ }))
+    expect(actions()).toEqual(['move', 'turnRight', 'turnLeft'])
+    fireEvent.click(tile(1, 'Vorwärts'))
+    fireEvent.click(screen.getByRole('button', { name: 'entfernen' }))
+    expect(actions()).toEqual(['turnRight', 'turnLeft'])
+    // One undo step per click.
+    act(() => {
+      store.getState().undo()
+    })
+    expect(actions()).toEqual(['move', 'turnRight', 'turnLeft'])
   })
 
-  it('#6 shows the actions top to bottom and the next state beside the last one', () => {
+  it('shows the actions as tiles from left to right and the next state in the same row', () => {
     const store = createProgramEditorStore()
     const id = currentAutomaton(store.getState()).transitions[0]?.id ?? ''
     store.getState().setActionAt(id, 0, 'move')
     store.getState().setActionAt(id, 1, 'turnLeft')
     const { container } = render(<Table store={store} />)
-    const list = container.querySelector('ol.action-list')
+    const list = container.querySelector('ol.action-tiles')
     expect(list?.querySelectorAll('li')).toHaveLength(2)
-    // The target sits in the same table row as the actions and aligns with the last one (CSS
-    // `vertical-align: bottom`); the add control has its own row below.
+    expect(list?.textContent).toBe('VorwärtsLinks')
     const row = container.querySelector<HTMLElement>(`tr[data-rule-id="${id}"]`)
     const target = screen.getByLabelText('Folgezustand für Regel 1 in „Zustand 1“')
     expect(row?.contains(target)).toBe(true)
@@ -413,7 +440,9 @@ describe('transition table: read-only and locked programs (PD-034, ADR-096)', ()
 
   it('only the allowed kinds of change keep their control', () => {
     const { container } = render(<Table store={storeWith({ locks: { editable: ['actions'] } })} />)
-    expect(screen.getByLabelText('Aktion von Regel 2 in „Entlang“')).toHaveValue('turnLeft')
+    expect(
+      screen.getByRole('button', { name: 'Aktion 1 von Regel 2 in „Entlang“: Links drehen' }),
+    ).toBeVisible()
     expect(screen.queryByLabelText('Felsen links für Regel 2 in „Entlang“')).toBeNull()
     expect(screen.queryByLabelText('Folgezustand für Regel 2 in „Entlang“')).toBeNull()
     expect(screen.queryByRole('button', { name: /hinzufügen|löschen/ })).toBeNull()
@@ -466,8 +495,10 @@ describe('transition table: read-only and locked programs (PD-034, ADR-096)', ()
         })}
       />,
     )
-    // Per rule: one select per condition, the action, the target; „+ weitere Aktion“ is a button.
-    expect(container.querySelectorAll('select').length).toBe(8)
+    // Per rule: one select per condition and the target, a tile per action (PD-050); „+ weitere
+    // Aktion“ is a button.
+    expect(container.querySelectorAll('select').length).toBe(5)
+    expect(container.querySelectorAll('button.action-tile').length).toBe(3)
     expect(screen.getAllByRole('button', { name: /^Weitere Aktion für/ })).toHaveLength(3)
     expect(screen.queryByText('gesperrt')).toBeNull()
     expect(screen.queryByText('geändert')).toBeNull()

@@ -401,6 +401,25 @@ export function setActionAt(
   return ok(mapTransition(a, id, (x) => ({ ...x, actions })))
 }
 
+/**
+ * Moves the action at `from` of a rule's sequence to position `to` (owner feedback after PD-049: a
+ * missing action in the middle had to be appended and then three selects changed one by one).
+ */
+export function moveAction(a: Automaton, id: string, from: number, to: number): AutomatonEdit {
+  const t = a.transitions.find((x) => x.id === id)
+  if (t === undefined) return unknownTransition(id)
+  const inside = (i: number) => Number.isInteger(i) && i >= 0 && i < t.actions.length
+  if (!inside(from) || !inside(to)) {
+    throw new Error(`moveAction: ${String(from)} -> ${String(to)} outside 0..${String(t.actions.length - 1)}`)
+  }
+  if (from === to) return ok(a)
+  const actions = [...t.actions]
+  const [moved] = actions.splice(from, 1)
+  if (moved === undefined) return ok(a)
+  actions.splice(to, 0, moved)
+  return ok(mapTransition(a, id, (x) => ({ ...x, actions })))
+}
+
 /** Ids and names for the helper states and rules `splitActions` creates (supplied by the caller). */
 export interface SplitIds {
   readonly stateIds: readonly string[]

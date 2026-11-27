@@ -96,3 +96,4 @@ The engine is unchanged: a rule's actions are one atomic step (`stepForward`), s
 - 2026-11-26: section 5 (reset on change, #17) added; amends ADR-053.
 - 2026-11-26: section 6 (actions played one after another, #27) added.
 - 2026-11-27: section 6 amended by ADR-108 (steps without an action take no time).
+- 2026-11-27: sections 1 and 2 amended by ADR-115 (action tiles left to right; removing and moving with one click).

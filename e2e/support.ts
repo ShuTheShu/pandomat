@@ -71,6 +71,42 @@ const ACTION_LABELS = {
 
 export type ActionName = keyof typeof ACTION_LABELS
 
+const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+/** The tile of action `n` of a rule (PD-050); with `action`, only if it shows that action. */
+export function actionTile(
+  scope: Page | Locator,
+  rule: number,
+  state: string,
+  n: number,
+  action?: ActionName,
+): Locator {
+  const prefix = `Aktion ${String(n)} von Regel ${String(rule)} in „${state}“: `
+  return scope.getByRole('button', {
+    name: action === undefined ? new RegExp(`^${escape(prefix)}`) : `${prefix}${ACTION_LABELS[action]}`,
+    exact: action !== undefined,
+  })
+}
+
+/** Changes action `n` of a rule like a learner: tap the tile, „ändern“, then the new action (PD-050). */
+export async function changeAction(
+  scope: Page | Locator,
+  rule: number,
+  state: string,
+  n: number,
+  action: ActionName,
+): Promise<void> {
+  await actionTile(scope, rule, state, n).click()
+  const tools = scope.getByRole('group', {
+    name: new RegExp(`\\(${String(n)}\\. Aktion\\) von Regel ${String(rule)} in „${escape(state)}“$`),
+  })
+  await tools.getByRole('button', { name: 'ändern', exact: true }).click()
+  await tools
+    .getByRole('group', { name: 'Ändern in' })
+    .getByRole('button', { name: ACTION_LABELS[action], exact: true })
+    .click()
+}
+
 /**
  * Appends an action to a rule like a learner: „+ Aktion“ (empty rule) or „+ weitere Aktion“, then
  * the action in the row of buttons, then „Fertig“ if the row is still open (tester feedback #5:

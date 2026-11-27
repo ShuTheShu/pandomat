@@ -11,6 +11,7 @@ import {
   renameState,
   setAction,
   setActionAt,
+  moveAction,
   setCondition,
   setSelectedSensors,
   setStartState,
@@ -147,6 +148,19 @@ describe('transitions and their action sequence (PD-011)', () => {
     expect(a.transitions).toEqual([])
     expect(() => setTransitionTarget(base, 't1', 'STOP')).toThrow()
     expect(() => setAction(base, 't1', 'move')).toThrow()
+  })
+
+  it('moves one action of a sequence and keeps the others in order', () => {
+    let a = take(addTransition(base, 't1', 's1', 'STOP'))
+    for (const [i, action] of (['turnLeft', 'move', 'turnRight', 'move'] as const).entries())
+      a = take(setActionAt(a, 't1', i, action))
+    // The owner's case: an appended „Vorwärts“ moves up into the middle.
+    a = take(moveAction(a, 't1', 3, 2))
+    expect(a.transitions[0]?.actions).toEqual(['turnLeft', 'move', 'move', 'turnRight'])
+    a = take(moveAction(a, 't1', 0, 3))
+    expect(a.transitions[0]?.actions).toEqual(['move', 'move', 'turnRight', 'turnLeft'])
+    expect(take(moveAction(a, 't1', 1, 1))).toBe(a)
+    expect(() => moveAction(a, 't1', 0, 4)).toThrow()
   })
 
   it('edits a sequence of actions: set, append, remove, up to the format limit', () => {

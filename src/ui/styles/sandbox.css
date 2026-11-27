@@ -996,15 +996,7 @@ html:has(.sandbox-narrow) {
   box-shadow: inset 5px 0 0 #9c2f2f;
 }
 
-.action-list li.is-failed-action {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-1);
-}
-
-.action-list li.is-failed-action > select,
-.action-list li.is-failed-action > .value-text {
+.action-tiles li.is-failed-action > .action-tile {
   outline: 3px solid #9c2f2f;
   outline-offset: 1px;
 }
@@ -1017,4 +1009,160 @@ html:has(.sandbox-narrow) {
 
 .failed-action-mark::before {
   content: '⚠ ';
+}
+
+/* Actions as symbol tiles, left to right in the order they run (owner feedback after PD-049,
+   PD-050). A chosen tile shows „nach links“, „nach rechts“, „ändern“ and „entfernen“ below. */
+.action-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.action-tiles li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.action-tile {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: 3.45rem;
+  min-height: var(--touch-target);
+  padding: 0.25rem 0.15rem;
+  border: 2px solid var(--color-ink-muted);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--color-ink);
+  font: inherit;
+  line-height: 1.1;
+}
+
+button.action-tile {
+  cursor: pointer;
+}
+
+button.action-tile:hover {
+  border-color: var(--color-moss-dark);
+}
+
+.action-tile.is-chosen {
+  border-color: var(--color-moss-dark);
+  background: #eef4e6;
+  box-shadow: 0 0 0 2px var(--color-moss-dark);
+}
+
+.action-tile.is-locked {
+  border-style: dashed;
+}
+
+.action-tile .icon {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.action-tile-word {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 0.72rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.action-tiles .failed-action-mark {
+  font-size: 0.72rem;
+}
+
+.action-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+}
+
+.action-tools .action-palette {
+  flex-basis: 100%;
+}
+
+.action-tools .action-remove:hover {
+  border-color: #9c2f2f;
+  color: #9c2f2f;
+}
+
+/* The tiles slide to their new place after „nach links“, „nach rechts“ or „entfernen“; the moved
+   one lights up. Only transform and a green ring, so every text keeps its contrast (axe). */
+.action-tiles li.is-moved {
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .action-tiles li.slide-from-right {
+    animation: tile-from-right 0.4s ease-out;
+  }
+
+  .action-tiles li.slide-from-left {
+    animation: tile-from-left 0.4s ease-out;
+  }
+
+  .action-tiles li.is-moved > .action-tile {
+    animation: tile-moved 1.2s ease-out;
+  }
+}
+
+.reduce-motion .action-tiles li,
+.reduce-motion .action-tiles li > .action-tile {
+  animation: none !important;
+}
+
+@keyframes tile-from-right {
+  from {
+    transform: translateX(calc(100% + var(--space-1)));
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@keyframes tile-from-left {
+  from {
+    transform: translateX(calc(-100% - var(--space-1)));
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@keyframes tile-moved {
+  0%,
+  60% {
+    box-shadow: 0 0 0 4px var(--color-moss-dark);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+/* Room for three tiles side by side; the buttons below keep their words on one line. */
+.rules-table td.actions-cell {
+  min-width: min(12rem, 50vw);
+}
+
+.action-tools .tool-button {
+  white-space: nowrap;
+  min-height: 2.25rem;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--color-sand);
+  border-radius: 8px;
+  background: #fff;
 }

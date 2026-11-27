@@ -2,7 +2,7 @@
 // PD-005, PD-006) in every browser/viewport project.
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
-import { appendAction, axeViolations, openWorldEditor } from './support'
+import { appendAction, axeViolations, openWorldEditor, actionTile, changeAction } from './support'
 
 const narrow = (page: Page) => (page.viewportSize()?.width ?? 0) < 1024
 
@@ -88,6 +88,35 @@ test('a failed step shows where the panda got stuck, the rule and the action (PD
   await expect(rule.locator('li.is-failed-action')).toContainText('ging nicht')
   await expect(page.locator('tr.is-last-rule')).toHaveCount(0)
   expect(await axeViolations(page, 'failed step')).toEqual([])
+})
+
+test('a chosen action tile moves left or right, changes or goes with one click (PD-050)', async ({
+  page,
+}) => {
+  // Owner feedback after PD-049: a missing „Vorwärts“ in the middle meant changing three selects.
+  await openView(page, 'table')
+  for (const action of ['turnLeft', 'move', 'turnRight', 'move'] as const)
+    await appendAction(page, 1, 'Zustand 1', action)
+  const tiles = () =>
+    page
+      .locator('ol.action-tiles')
+      .first()
+      .locator('button.action-tile')
+      .evaluateAll((all) => all.map((b) => b.getAttribute('aria-label')?.split(': ')[1]))
+  await actionTile(page, 1, 'Zustand 1', 4, 'move').click()
+  await page.getByRole('button', { name: 'nach links', exact: true }).click()
+  expect(await tiles()).toEqual(['Links drehen', 'Vorwärts', 'Vorwärts', 'Rechts drehen'])
+  // The choice and the focus follow the moved action, so „nach links“ can be pressed again.
+  await expect(page.getByRole('button', { name: 'nach links', exact: true })).toBeFocused()
+  await expect(actionTile(page, 1, 'Zustand 1', 3, 'move')).toHaveAttribute('aria-pressed', 'true')
+  await changeAction(page, 1, 'Zustand 1', 1, 'turnRight')
+  expect(await tiles()).toEqual(['Rechts drehen', 'Vorwärts', 'Vorwärts', 'Rechts drehen'])
+  await actionTile(page, 1, 'Zustand 1', 2, 'move').click()
+  await page.getByRole('button', { name: 'entfernen', exact: true }).click()
+  expect(await tiles()).toEqual(['Rechts drehen', 'Vorwärts', 'Rechts drehen'])
+  await page.locator('.program-toolbar').getByRole('button', { name: 'Rückgängig', exact: true }).click()
+  expect(await tiles()).toEqual(['Rechts drehen', 'Vorwärts', 'Vorwärts', 'Rechts drehen'])
+  expect(await axeViolations(page, 'action tiles')).toEqual([])
 })
 
 test('step limit and manual stop are distinct outcomes', async ({ page }) => {
@@ -183,10 +212,10 @@ test('graph and table edit the same automaton in both directions (ADR-009)', asy
   await page.locator('.edge-label', { hasText: 'Regel 2' }).click()
   const details = page.getByRole('region', { name: 'Regel bearbeiten' })
   await details.getByLabel('Folgezustand für Regel 2 in „Zustand 1“').selectOption({ label: 'Zustand 2' })
-  await details.getByLabel('Aktion von Regel 2 in „Zustand 1“').selectOption('turnLeft')
+  await changeAction(details, 2, 'Zustand 1', 1, 'turnLeft')
   await goTo(page, 'Tabelle')
   await expect(page.getByLabel('Folgezustand für Regel 2 in „Zustand 1“')).toHaveValue('s2')
-  await expect(page.locator('tr[data-rule-id="t2"]')).toContainText('Links drehen')
+  await expect(actionTile(page.locator('tr[data-rule-id="t2"]'), 2, 'Zustand 1', 1, 'turnLeft')).toBeVisible()
   // The label follows the committed name, so keep one locator while typing.
   const nameInput = page.getByLabel('Name von „Zustand 2“')
   await nameInput.fill('Drehen')
@@ -216,15 +245,14 @@ test('#7 the same action is appended several times, by touch too, also in the gr
   await press(forward)
   await press(forward)
   await goTo(page, 'Tabelle')
-  await expect(page.getByLabel('Aktion von Regel 2 in „Zustand 1“')).toHaveValue('move')
-  await expect(page.getByLabel('Aktion 2 von Regel 2 in „Zustand 1“')).toHaveValue('move')
-  await expect(page.getByLabel('Aktion 3 von Regel 2 in „Zustand 1“')).toHaveValue('move')
-  // #6: the next state stands on the line of the last action.
-  const last = await page.getByLabel('Aktion 3 von Regel 2 in „Zustand 1“').boundingBox()
-  const target = await page.getByLabel('Folgezustand für Regel 2 in „Zustand 1“').boundingBox()
-  expect(
-    Math.abs((last?.y ?? 0) + (last?.height ?? 0) - (target?.y ?? 0) - (target?.height ?? 0)),
-  ).toBeLessThan(2)
+  for (const n of [1, 2, 3]) await expect(actionTile(page, 2, 'Zustand 1', n, 'move')).toBeVisible()
+  // The tiles run left to right (PD-050); the next state stands in the same row.
+  const first = await actionTile(page, 2, 'Zustand 1', 1).boundingBox()
+  const second = await actionTile(page, 2, 'Zustand 1', 2).boundingBox()
+  expect(second?.x ?? 0).toBeGreaterThan(first?.x ?? 0)
+  await expect(
+    page.locator('tr[data-rule-id="t2"]').getByLabel('Folgezustand für Regel 2 in „Zustand 1“'),
+  ).toBeVisible()
 })
 
 test('#23 the page and the graph stay light on a device in dark mode', async ({ page }) => {
@@ -259,7 +287,7 @@ test('#17 editing the program during a run resets the debugger; undo restores th
   await expect(debuggerPanel.getByText('Angehalten')).toBeVisible()
   // Rules are changed, not deleted (PD-046): rule 2 turns instead of walking.
   await goTo(page, 'Tabelle')
-  await page.getByLabel('Aktion von Regel 2 in „Zustand 1“').selectOption('turnLeft')
+  await changeAction(page, 2, 'Zustand 1', 1, 'turnLeft')
   await goTo(page, 'Debugger')
   await expect(debuggerPanel.getByText('Noch nicht gestartet')).toBeVisible()
   await expect(
@@ -269,7 +297,7 @@ test('#17 editing the program during a run resets the debugger; undo restores th
   await expect(page.getByRole('button', { name: 'Einzelschritt' })).toBeEnabled()
   await goTo(page, 'Tabelle')
   await page.getByRole('button', { name: 'Rückgängig' }).last().click()
-  await expect(page.getByLabel('Aktion von Regel 2 in „Zustand 1“')).toHaveValue('move')
+  await expect(actionTile(page, 2, 'Zustand 1', 1, 'move')).toBeVisible()
 })
 
 test('phones open the table first and every view passes axe (PD-010)', async ({ page }) => {

@@ -4,7 +4,7 @@
 // in the other world, fix the program, pass all worlds, see the progress, reload, reopen, export and
 // import the level and reproduce the solution. Android follows in M8.
 import { expect, test, type Page } from '@playwright/test'
-import { appendAction, clickCell, openWorldEditor } from './support'
+import { appendAction, clickCell, openWorldEditor, changeAction } from './support'
 
 const narrow = (page: Page) => (page.viewportSize()?.width ?? 0) < 1024
 
@@ -24,8 +24,6 @@ const condition = (page: Page, sensor: string, rule: number, state: string) =>
   page.getByLabel(`${sensor} für Regel ${String(rule)} in „${state}“`)
 const target = (page: Page, rule: number, state: string) =>
   page.getByLabel(`Folgezustand für Regel ${String(rule)} in „${state}“`)
-const action = (page: Page, rule: number, state: string) =>
-  page.getByLabel(`Aktion von Regel ${String(rule)} in „${state}“`)
 
 async function testWorld(page: Page, world: string): Promise<string> {
   await view(page, 'Aufgabe')
@@ -117,7 +115,7 @@ test('the continuous acceptance run of the web version', async ({ page }) => {
   //    „egal“ on rule 1 takes over the case of rule 3, which disappears.
   await condition(page, 'Felsen vorne', 1, 'Zustand 1').selectOption('any')
   await expect(page.getByLabel('Felsen vorne für Regel 4 in „Zustand 1“')).toHaveCount(0)
-  await action(page, 1, 'Zustand 1').selectOption('pickBlossom')
+  await changeAction(page, 1, 'Zustand 1', 1, 'pickBlossom')
   await target(page, 1, 'Zustand 1').selectOption('STOP')
 
   // 9. All required worlds pass; the progress is visible.

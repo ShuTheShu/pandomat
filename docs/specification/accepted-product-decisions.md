@@ -540,6 +540,17 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 - **The status bar shows the failed step:** its number, „Regel mit dem Fehler“ (rule with the error), the sensors it read, and the actions it carried out with „„Vorwärts“ ging nicht“ at the end.
 - The semantics do not change: the step is still rolled back (PD-005), the run ends with an error, results and „Schritt zurück“ (step back) work as before.
 
+## PD-050 – Actions are symbol tiles that move, change and go with one click
+
+*Decided on 2026-11-27 by the project owner. After the debugger fix (PD-049) the owner asked: „Wenn man Aktionen innerhalb einer Regel verschieben könnte (oder ggf sogar in eine andere Regel) und mit einem einzelnen Klick löschen, würde das vielleicht helfen, oder?“ (Would it help if actions could be moved within a rule, or even into another rule, and deleted with one click?) The coding agent proposed one-click removal and moving within a rule, but not into another rule; the owner agreed („ja, mach das so“). The first version (arrows beside each dropdown) changed at once and made the column too wide; the owner asked for an animation („ich bin verwirrt, weil sie das sofort ändert. Können wir das animieren?“) and suggested „vielleicht reicht es nur die Symbole der Aktionen anzuzeigen?“ (maybe showing only the symbols of the actions is enough). Of three options the owner chose „Symbol tiles“. The implementation is ADR-115.*
+
+- The actions of a rule are **tiles with the action's symbol and a short word** („Vorwärts“, „Links“, „Rechts“, „Ernten“, „Pflanzen“), from left to right in the order the panda does them. A tile is a button; screen readers hear „Aktion 2 von Regel 1 in „Zustand 1“: Vorwärts“.
+- **Tapping a tile chooses it.** Below the tiles appear „nach links“ (to the left), „nach rechts“ (to the right), „ändern“ (change, opens the action buttons) and „entfernen“ (remove). Each is one click and one undo step. The chosen tile follows a moved action, so „nach links“ can be pressed again.
+- **Moving and removing are animated:** the tiles slide to their new place and the moved one lights up. With „Bewegung reduzieren“ (reduce motion) nothing slides.
+- Adding stays as it was: „+ Aktion“ / „+ weitere Aktion“ and the row of action buttons.
+- Moving an action into another rule is not offered.
+- Given programs that cannot be changed show the same tiles without buttons.
+
 ## Non-goals for version 1
 
 No cloud synchronization, no multi-user account (local profiles without login per PD-014 are not accounts), no role management, no hidden exam tests, no automatic solvability search for custom levels, no bounded world edges.

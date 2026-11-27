@@ -132,7 +132,8 @@ flowchart LR
   stops (`completeRules`), unless that would break a lock. A new program starts with rule `t1`.
   Acceptors keep their own commands.
 - **Action sequences.** `ActionList` in [`controls.tsx`](../../src/ui/program/controls.tsx) shows
-  one select per action, keyed by position (`setActionAt(rule, index, action)`); `ActionExtras`
+  one tile per action, left to right (ADR-115): a chosen tile offers `moveAction`, a change
+  (`setActionAt`) and removal, and the tiles slide to their new place; `ActionExtras`
   shows „+ Aktion“ (empty rule) or „+ weitere Aktion“, whose buttons append one action per tap (`appendAction`), or the split
   hint. Both read `rules.maxActionsPerRule` from the store: in one-action levels the add button
   disappears once the rule has an action, and a longer rule offers `splitActions`

@@ -39,6 +39,16 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 
 ## Log
 
+### 2026-11-27 – Actions as tiles (PD-050, ADR-115)
+
+PR #2 was green and fast-forwarded to `main` (2dae9a1). The owner asked for moving and one-click removal of actions. A first version with arrows beside each dropdown changed at once (owner: „Können wir das animieren?“) and got too wide during a test; the owner chose symbol tiles.
+
+- `moveAction` in core and store; `ActionList` and `ActionText` render tiles; a chosen tile offers „nach links“, „nach rechts“, „ändern“, „entfernen“; tiles slide (not with reduced motion).
+- Texts: L50 guide step, three lesson tasks and the program help.
+- Tests: unit tests for moving, choosing, changing and removing; E2E helpers `actionTile`/`changeAction`; table pixel baseline renewed.
+
+**Verification (Windows):** typecheck, lint, Prettier, `validate_bundle.py` green; unit tests 1051/1051; full E2E on `chromium-desktop` and `chromium-phone` 228 passed, 38 skipped; `program`, `lessons`, `guides`, `keyboard-only` on `firefox-desktop`, `webkit-desktop`, `chromium-tablet-portrait` 105 passed, 3 skipped.
+
 ### 2026-11-27 – A failed step shows where it got stuck (PD-049, ADR-114); L09 tip
 
 PR #1 was green and fast-forwarded to `main` (9b93eaa). Then the owner sent a screenshot of „Um den Felsen“: the detour of rule 1 turned down too early, but the debugger showed the panda in front of the rock with rule 3 marked, the last step that worked. Replaying the program in the engine confirmed `BLOCKED_BY_ROCK` in rule 1, action 6.

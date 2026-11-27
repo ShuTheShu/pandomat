@@ -18,6 +18,7 @@ import {
   renameState,
   setAction,
   setActionAt,
+  moveAction,
   setCondition,
   setStartState,
   splitActions,
@@ -237,6 +238,8 @@ export interface ProgramEditorActions {
   setActionAt(id: string, index: number, action: ActionId | undefined): void
   /** Appends one action to a rule's current sequence (the add buttons, ADR-103). */
   appendAction(id: string, action: ActionId): void
+  /** Moves one action of a rule's sequence to another position („nach oben“/„nach unten“). */
+  moveAction(id: string, from: number, to: number): void
   /** Splits a rule with several actions into a chain of single-action steps (PD-011). */
   splitActions(id: string): void
   moveNode(id: string, position: NodePosition, gesture?: string): void
@@ -370,6 +373,9 @@ export function createProgramEditorStore(initial: ProgramEditorState = initialPr
       },
       setActionAt: (id, index, action) => {
         update((s) => edit(s, (a) => setActionAt(a, id, index, action)))
+      },
+      moveAction: (id, from, to) => {
+        update((s) => edit(s, (a) => moveAction(a, id, from, to)))
       },
       appendAction: (id, action) => {
         update((s) =>

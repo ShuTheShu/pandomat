@@ -2,7 +2,7 @@
 // the first visit of a new level shows its introduction, examples with the real editor can be
 // tried, renaming states and the graph view are introduced. The demo is turned off (PD-045).
 import { expect, test, type Page } from '@playwright/test'
-import { appendAction, axeViolations } from './support'
+import { appendAction, axeViolations, actionTile, changeAction } from './support'
 
 const escapeRegExp = (text: string) => text.replace(/[?.()[\]\\^$*+{}|]/g, (c) => `\\${c}`)
 const station = (page: Page, title: string) =>
@@ -52,9 +52,7 @@ test('the book station before a level opens its introduction, the level station 
   await expect(tryIt).toHaveCount(0)
   await tryExample(page, 'Zustände und Regeln')
   await expect(tryIt).not.toContainText('Geschafft!')
-  await example(page, 'Zustände und Regeln')
-    .getByLabel('Aktion von Regel 1 in „Zustand 1“')
-    .selectOption('turnRight')
+  await changeAction(example(page, 'Zustände und Regeln'), 1, 'Zustand 1', 1, 'turnRight')
   await expect(tryIt).toContainText('Geschafft!')
 
   await page.getByRole('link', { name: 'Ich probiere es gleich selbst' }).click()
@@ -95,7 +93,7 @@ test('an example plays by itself, marks the rule in use and stays read-only unti
     section(page, 'Eine Regel reparieren').getByRole('button', { name: 'Abspielen' }),
   ).toHaveAttribute('aria-pressed', 'false')
   await tryExample(page, 'Eine Regel reparieren')
-  await repair.getByLabel('Aktion von Regel 2 in „Laufen“').selectOption('turnRight')
+  await changeAction(repair, 2, 'Laufen', 1, 'turnRight')
   await expect(task(page, 'Eine Regel reparieren')).toContainText('Geschafft!')
   await expectAccessible(page, 'introduction L56')
 })
@@ -172,7 +170,7 @@ test('several actions in one rule are introduced with an example to try (PD-011)
     .getByRole('group', { name: 'Aktion anhängen an Regel 1 in „Los“' })
     .getByRole('button', { name: 'Vorwärts', exact: true })
     .click()
-  await expect(rule.getByLabel('Aktion 3 von Regel 1 in „Los“')).toHaveValue('move')
+  await expect(actionTile(rule, 1, 'Los', 3, 'move')).toBeVisible()
   await expect(task(page, 'Mehrere Aktionen in einer Regel')).toContainText('Geschafft!')
   await expectAccessible(page, 'introduction L47')
 })
@@ -261,7 +259,7 @@ test('"Hilfe" explains why a test failed and what an error means', async ({ page
   // Walking into the rock is an error, and the help explains it. (The editor no longer makes two
   // rules for the same case, PD-046, so the error comes from the run.)
   if (narrow) await page.goto('/#/learn/L06-bluete-vor-felsen/table')
-  await page.getByLabel('Aktion von Regel 1 in „Zustand 1“').selectOption('move')
+  await changeAction(page, 1, 'Zustand 1', 1, 'move')
   if (narrow) await page.goto('/#/learn/L06-bluete-vor-felsen/task')
   await page.getByRole('button', { name: '„Hauptgarten“ testen' }).click()
   await expect(page.locator('.result-banner')).toBeVisible({ timeout: 20_000 })

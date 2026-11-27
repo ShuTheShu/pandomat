@@ -8604,7 +8604,7 @@
             }
           },
           {
-            "text": "{state0} behält nur das erste „Links drehen“. Wähle bei der zweiten Aktion „– entfernen –“, bis keine Aktion mehr folgt.",
+            "text": "{state0} behält nur das erste „Links drehen“. Tippe auf die zweite Aktion und dann auf „entfernen“. Mach das, bis keine Aktion mehr folgt.",
             "target": {
               "kind": "action",
               "state": 0,

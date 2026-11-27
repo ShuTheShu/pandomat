@@ -2,6 +2,7 @@
 // edits the program, runs and debugs it and sees the result – on desktop, tablet and phone. Only the
 // keyboard is used: Tab moves the focus (tabTo), Enter/Space activate, letters choose options.
 import { expect, test, type Locator, type Page } from '@playwright/test'
+import { actionTile } from './support'
 
 const narrow = (page: Page) => (page.viewportSize()?.width ?? 0) < 1024
 
@@ -44,7 +45,7 @@ test('keyboard only: load a level, write the program, run, debug and see the res
   const palette = page.getByRole('group', { name: 'Aktion anhängen an Regel 2 in „Zustand 1“' })
   await press(page, palette.getByRole('button', { name: 'Vorwärts', exact: true }))
   await press(page, palette.getByRole('button', { name: 'Fertig', exact: true }))
-  await expect(page.getByLabel('Aktion von Regel 2 in „Zustand 1“')).toHaveValue('move')
+  await expect(actionTile(page, 2, 'Zustand 1', 1, 'move')).toBeVisible()
   await tabTo(page, page.getByLabel('Folgezustand für Regel 2 in „Zustand 1“'))
   await page.keyboard.press('z')
   await expect(page.getByLabel('Folgezustand für Regel 2 in „Zustand 1“')).toHaveValue('s1')

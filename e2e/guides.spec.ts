@@ -3,7 +3,7 @@
 // every browser/viewport project. The first program level "Bambus pflanzen" has one test world (tester
 // feedback #14); "Vor dem Felsen anhalten" has two, so the help asks for "Alle Gärten testen" there.
 import { expect, test, type Page } from '@playwright/test'
-import { appendAction, stayAfterCompletion } from './support'
+import { appendAction, stayAfterCompletion, actionTile } from './support'
 
 const L04 = 'L04-bluete-ablegen'
 const narrow = (page: Page) => (page.viewportSize()?.width ?? 0) < 1024
@@ -121,7 +121,7 @@ test('"Level neu beginnen" resets program, hints, guide and progress of this lev
   await expect(page.getByText('Tipp 1:')).toHaveCount(0)
   await page.goto(`/#/learn/${L04}/table`)
   // A new program again: its one rule has no action yet (PD-046).
-  await expect(page.getByLabel('Aktion von Regel 1 in „Zustand 1“')).toHaveCount(0)
+  await expect(actionTile(page, 1, 'Zustand 1', 1)).toHaveCount(0)
   await expect(
     page.getByRole('button', { name: 'Aktion für Regel 1 in „Zustand 1“', exact: true }),
   ).toBeVisible()

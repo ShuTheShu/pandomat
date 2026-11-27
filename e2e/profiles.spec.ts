@@ -1,6 +1,6 @@
 // Local profiles and "Lernpfad zurücksetzen" (PD-014, ADR-042) in every browser/viewport project.
 import { expect, test, type Page } from '@playwright/test'
-import { appendAction } from './support'
+import { appendAction, actionTile } from './support'
 
 const narrow = (page: Page) => (page.viewportSize()?.width ?? 0) < 1024
 
@@ -30,7 +30,7 @@ test('"Lernpfad zurücksetzen" starts the path again and keeps the sandbox', asy
   await expect(pathProgress(page)).toHaveText(/^0 von 63/)
   // The level program is gone as well: a new one, whose rule has no action yet (PD-046).
   await page.goto('/#/learn/L04-bluete-ablegen/table')
-  await expect(page.getByLabel('Aktion von Regel 1 in „Zustand 1“')).toHaveCount(0)
+  await expect(actionTile(page, 1, 'Zustand 1', 1)).toHaveCount(0)
   await expect(
     page.getByRole('button', { name: 'Aktion für Regel 1 in „Zustand 1“', exact: true }),
   ).toBeVisible()

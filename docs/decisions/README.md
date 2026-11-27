@@ -118,6 +118,7 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 112 | [Complete rule sets are kept by the editor, not by the engine](ADR-112-complete-rule-sets.md) | Accepted |
 | 113 | [Examples of an introduction play themselves in a garden](ADR-113-introduction-examples-play-themselves.md) | Accepted |
 | 114 | [A failed step keeps where the panda got stuck, for showing it](ADR-114-failed-step-shows-where-it-got-stuck.md) | Accepted |
+| 115 | [Action tiles replace the action selects](ADR-115-action-tiles.md) | Accepted |
 
 ## How to write an ADR
 

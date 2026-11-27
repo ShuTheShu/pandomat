@@ -1,9 +1,16 @@
 // Form controls shared by the transition table and the graph details panel (one model, ADR-009).
 import { useId, useRef, useState } from 'react'
 import { LIMITS, STOP_STATE_ID } from '../../core/limits'
-import { ACTIONS, SENSORS, type Automaton, type ConditionValue, type SensorId } from '../../core/types'
+import {
+  ACTIONS,
+  SENSORS,
+  type ActionId,
+  type Automaton,
+  type ConditionValue,
+  type SensorId,
+} from '../../core/types'
 import { exclusiveSensorOf, sensorDomain } from '../../core/sensors'
-import { t } from '../../i18n'
+import { t, type MessageKey } from '../../i18n'
 import { useProgramEditor, type ProgramEditorStoreApi } from '../../state/hooks'
 import { ACTION_ICONS, Icon } from '../icons'
 import {
@@ -87,15 +94,36 @@ export function ValueText({
   )
 }
 
-/**
- * The actions of a rule as text, top to bottom like the editable list (#6, ADR-103); one line
- * „keine Aktion“ for an empty rule.
- */
 /** The action a failed step could not carry out (PD-049): red frame and a word for screen readers. */
 function FailedMark() {
   return <span className="failed-action-mark">{t('program.failedAction')}</span>
 }
 
+/** Symbol and short word of an action tile; screen readers hear the full name. */
+function TileFace({ action }: { action: ActionId }) {
+  return (
+    <>
+      <Icon name={ACTION_ICONS[action]} />
+      <span className="action-tile-word" aria-hidden="true">
+        {t(ACTION_SHORT[action])}
+      </span>
+      <span className="visually-hidden">{actionLabel(action)}</span>
+    </>
+  )
+}
+
+const ACTION_SHORT = {
+  move: 'program.actionShort.move',
+  turnLeft: 'program.actionShort.turnLeft',
+  turnRight: 'program.actionShort.turnRight',
+  pickBlossom: 'program.actionShort.pickBlossom',
+  placeBlossom: 'program.actionShort.placeBlossom',
+} as const satisfies Record<ActionId, MessageKey>
+
+/**
+ * The actions of a rule as tiles from left to right, like the editable list (owner feedback after
+ * PD-049, PD-050); one line „keine Aktion“ for an empty rule.
+ */
 export function ActionText({
   automaton,
   transitionId,
@@ -109,13 +137,14 @@ export function ActionText({
 }) {
   const transition = automaton.transitions.find((x) => x.id === transitionId)
   if (transition === undefined) return null
-  if (transition.actions.length <= 1 && failedIndex === undefined)
-    return <ValueText text={actionSummary(transition)} marked={marked} />
+  if (transition.actions.length === 0) return <ValueText text={actionSummary(transition)} marked={marked} />
   return (
-    <ol className="action-list">
+    <ol className="action-tiles">
       {transition.actions.map((action, index) => (
         <li key={index} className={index === failedIndex ? 'is-failed-action' : undefined}>
-          <ValueText text={actionLabel(action)} marked={marked} />
+          <span className={`action-tile is-static${marked ? ' is-locked' : ''}`}>
+            <TileFace action={action} />
+          </span>
           {index === failedIndex && <FailedMark />}
         </li>
       ))}
@@ -342,10 +371,11 @@ const actionGuideKey = (automaton: Automaton, transitionId: string, index: numbe
 }
 
 /**
- * The actions of a rule (PD-011), top to bottom in the order they run as one step: one choice per
- * action, and „keine Aktion“ while the rule has none. Choosing „keine Aktion“ or „– entfernen –“
- * removes an action. Each select belongs to its position (key = index), so the control the learner
- * just used stays the same element and keeps the chosen action (tester feedback #7, ADR-103).
+ * The actions of a rule (PD-011) as symbol tiles from left to right, in the order they run as one
+ * step (owner feedback after PD-049, PD-050: dropdowns with buttons beside them made the column too
+ * wide). Tapping a tile chooses it; below the tiles „nach links“, „nach rechts“, „ändern“ and
+ * „entfernen“ act on it with one click. The tiles slide to their new place, and the chosen tile
+ * follows its action, so „nach links“ can be pressed again.
  */
 export function ActionList({
   store,
@@ -359,6 +389,13 @@ export function ActionList({
   /** The action a failed step could not carry out (PD-049). */
   failedIndex?: number | undefined
 }) {
+  const [chosen, setChosen] = useState<number | undefined>(undefined)
+  const [changing, setChanging] = useState(false)
+  // The last move or removal, so the tiles can slide to where they are now (owner: „ich bin
+  // verwirrt, weil sie das sofort ändert“). `n` makes a repeated move start its animation again.
+  const [motion, setMotion] = useState<ActionMotion | undefined>(undefined)
+  const toolsId = useId()
+  const listRef = useRef<HTMLDivElement>(null)
   const transition = automaton.transitions.find((x) => x.id === transitionId)
   if (transition === undefined) return null
   const rule = ruleLabel(automaton, transitionId)
@@ -366,34 +403,172 @@ export function ActionList({
   // An empty rule says so; its first action comes from „+ Aktion“ below, exactly like every further
   // one (tester feedback 2026-11-27, #5: the first and the second action looked different).
   if (actions.length === 0) return <p className="action-none">{t('program.noActions')}</p>
+  const current = chosen !== undefined && chosen < actions.length ? chosen : undefined
+  const chosenAction = current === undefined ? undefined : actions[current]
+  const focusLater = (selector: string) => {
+    requestAnimationFrame(() => {
+      listRef.current?.querySelector<HTMLElement>(selector)?.focus()
+    })
+  }
+  const nextMotion = (m: DistributiveOmit<ActionMotion, 'n'>): ActionMotion => ({
+    ...m,
+    n: (motion?.n ?? 0) + 1,
+  })
+  const move = (from: number, to: number, keep: string) => {
+    store.getState().moveAction(transitionId, from, to)
+    setMotion(nextMotion({ kind: 'move', from, to }))
+    setChosen(to)
+    focusLater(keep)
+  }
+  const close = (index: number) => {
+    setChosen(undefined)
+    setChanging(false)
+    focusLater(`[data-tile="${String(index)}"]`)
+  }
   return (
-    <ol className="action-list">
-      {actions.map((action, index) => (
-        <li key={index} className={index === failedIndex ? 'is-failed-action' : undefined}>
-          <select
-            className="action-select"
-            data-guide={actionGuideKey(automaton, transitionId, index)}
-            value={action}
-            aria-label={
-              index === 0 ? t('program.actionFor', { rule }) : t('program.actionNFor', { n: index + 1, rule })
-            }
-            onChange={(e) => {
-              const value = ACTIONS.find((a) => a === e.target.value)
-              store.getState().setActionAt(transitionId, index, value)
+    <div className="action-tiles-box" ref={listRef}>
+      <ol className="action-tiles">
+        {actions.map((action, index) => {
+          const slide = slideOf(motion, index)
+          return (
+            <li
+              key={slide === undefined ? index : `${String(index)}-${String(motion?.n ?? 0)}`}
+              className={`${index === failedIndex ? 'is-failed-action' : ''}${slide === undefined ? '' : ` ${slide}`}`}
+            >
+              <button
+                type="button"
+                className={`action-tile${index === current ? ' is-chosen' : ''}`}
+                data-tile={index}
+                data-guide={actionGuideKey(automaton, transitionId, index)}
+                aria-pressed={index === current}
+                aria-controls={index === current ? toolsId : undefined}
+                aria-label={t('program.actionTile', { n: index + 1, rule, action: actionLabel(action) })}
+                onClick={() => {
+                  setChanging(false)
+                  setChosen(index === current ? undefined : index)
+                }}
+              >
+                <Icon name={ACTION_ICONS[action]} />
+                <span className="action-tile-word" aria-hidden="true">
+                  {t(ACTION_SHORT[action])}
+                </span>
+              </button>
+              {index === failedIndex && <FailedMark />}
+            </li>
+          )
+        })}
+      </ol>
+      {current !== undefined && chosenAction !== undefined && (
+        <div
+          id={toolsId}
+          role="group"
+          className="action-tools"
+          aria-label={t('program.actionTools', { n: current + 1, action: actionLabel(chosenAction), rule })}
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') close(current)
+          }}
+        >
+          {current > 0 && (
+            <button
+              type="button"
+              className="tool-button"
+              data-tool="left"
+              onClick={() => {
+                move(current, current - 1, '[data-tool="left"]')
+              }}
+            >
+              <Icon name="arrowLeft" />
+              <span>{t('program.moveLeft')}</span>
+            </button>
+          )}
+          {current < actions.length - 1 && (
+            <button
+              type="button"
+              className="tool-button"
+              data-tool="right"
+              onClick={() => {
+                move(current, current + 1, '[data-tool="right"]')
+              }}
+            >
+              <span>{t('program.moveRight')}</span>
+              <Icon name="arrowRight" />
+            </button>
+          )}
+          <button
+            type="button"
+            className="tool-button"
+            aria-expanded={changing}
+            onClick={() => {
+              setChanging(!changing)
             }}
           >
-            <option value="">{t('program.removeAction')}</option>
-            {ACTIONS.map((a) => (
-              <option key={a} value={a}>
-                {actionLabel(a)}
-              </option>
-            ))}
-          </select>
-          {index === failedIndex && <FailedMark />}
-        </li>
-      ))}
-    </ol>
+            <Icon name="pencil" />
+            <span>{t('program.changeAction')}</span>
+          </button>
+          <button
+            type="button"
+            className="tool-button action-remove"
+            onClick={() => {
+              store.getState().setActionAt(transitionId, current, undefined)
+              setMotion(nextMotion({ kind: 'remove', at: current }))
+              setChosen(undefined)
+              setChanging(false)
+              const next = Math.min(current, actions.length - 2)
+              requestAnimationFrame(() => {
+                const box = listRef.current
+                const target =
+                  next >= 0
+                    ? box?.querySelector<HTMLElement>(`[data-tile="${String(next)}"]`)
+                    : box?.closest('td, .selection-details')?.querySelector<HTMLElement>('button')
+                target?.focus()
+              })
+            }}
+          >
+            <Icon name="close" />
+            <span>{t('program.removeAction')}</span>
+          </button>
+          {changing && (
+            <div className="action-palette" role="group" aria-label={t('program.changeActionTo')}>
+              {ACTIONS.map((a) => (
+                <button
+                  key={a}
+                  type="button"
+                  className="tool-button palette-action"
+                  aria-pressed={a === chosenAction}
+                  onClick={() => {
+                    store.getState().setActionAt(transitionId, current, a)
+                    close(current)
+                  }}
+                >
+                  <Icon name={ACTION_ICONS[a]} />
+                  <span>{actionLabel(a)}</span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+    </div>
   )
+}
+
+type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never
+
+type ActionMotion =
+  | { readonly kind: 'move'; readonly from: number; readonly to: number; readonly n: number }
+  | { readonly kind: 'remove'; readonly at: number; readonly n: number }
+
+/**
+ * How tile `index` slides after the last change: the moved action comes from its old place and lights
+ * up, the one it swapped with comes from the other side, and after a removal the tiles behind close up.
+ */
+function slideOf(motion: ActionMotion | undefined, index: number): string | undefined {
+  if (motion === undefined) return undefined
+  if (motion.kind === 'remove') return index >= motion.at ? 'slide-from-right' : undefined
+  const left = motion.to < motion.from
+  if (index === motion.to) return `${left ? 'slide-from-right' : 'slide-from-left'} is-moved`
+  if (index === motion.from) return left ? 'slide-from-left' : 'slide-from-right'
+  return undefined
 }
 
 /**

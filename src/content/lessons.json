@@ -60,7 +60,7 @@
             "views": ["table"]
           },
           "task": {
-            "text": "Ändere bei „Aktion“ den Eintrag auf „Rechts drehen“. Jetzt dreht sich der Panda andersherum.",
+            "text": "Tippe auf die Aktion und dann auf „ändern“. Wähle „Rechts drehen“. Jetzt dreht sich der Panda andersherum.",
             "done": {
               "type": "action",
               "state": 0,
@@ -1045,7 +1045,7 @@
             "views": ["table", "graph"]
           },
           "task": {
-            "text": "Ändere in der zweiten Regel von „Entlang“ die erste Aktion auf „Rechts drehen“.",
+            "text": "Tippe in der zweiten Regel von „Entlang“ auf die erste Aktion. Ändere sie mit „ändern“ zu „Rechts drehen“.",
             "done": {
               "type": "action",
               "state": 0,
@@ -1590,7 +1590,7 @@
             "views": ["table", "graph"]
           },
           "task": {
-            "text": "Repariere die zweite Regel: Ändere ihre Aktion auf „Rechts drehen“.",
+            "text": "Repariere die zweite Regel: Tippe auf ihre Aktion und ändere sie zu „Rechts drehen“.",
             "done": {
               "type": "action",
               "state": 0,
