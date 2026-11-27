@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest'
 import { pathEntries } from '../../src/content/learn-path'
 import { BUILTIN_LEVELS } from '../../src/content/levels'
 import { testCasesOf } from '../../src/core/level'
+import { setRuleCondition } from '../../src/core/rule-cases'
 import { readSensors } from '../../src/core/sensors'
 import { SENSORS, type Automaton, type Level } from '../../src/core/types'
 import { checkLevel } from '../../src/simulation/level-checker'
@@ -100,7 +101,7 @@ describe('#14 several test worlds only after „Testgarten“ is introduced', ()
 describe('#24 „egal“ and the debugger are needed in „Der Bambus am Felsen“', () => {
   const id = 'L03-zwei-blueten'
 
-  it('the given program passes the main world but finds no rule on the blossom before the rock', () => {
+  it('the given program passes the main world but stops on the blossom before the rock without picking it', () => {
     const start = level(id).start
     expect(start?.purpose).toBe('fix')
     if (start === undefined) throw new Error('no start program')
@@ -110,19 +111,20 @@ describe('#24 „egal“ and the debugger are needed in „Der Bambus am Felsen�
     expect(byWorld.get('main')?.outcome).toBe('pass')
     const failing = result.check.results.find((r) => r.outcome !== 'pass')
     expect(failing?.testCaseId).toBe('variant-1')
-    expect(failing?.diagnostic?.code).toBe('NO_MATCHING_TRANSITION')
+    // Every case has its rule (PD-046): rule 4 stops in front of the rock and leaves the blossom.
+    expect(failing?.outcome).toBe('fail')
+    expect(failing?.finalStateId).toBe('STOP')
+    expect(failing?.failedCriteria.length).toBeGreaterThan(0)
   })
 
   it('setting one condition to „egal“ repairs it; the reference does exactly that', () => {
     const start = level(id).start?.automaton
     if (start === undefined) throw new Error('no start program')
-    const fixed: Automaton = {
-      ...start,
-      transitions: start.transitions.map((t, i) =>
-        i === 0 ? { ...t, conditions: { ...t.conditions, rockFront: 'any' } } : t,
-      ),
-    }
-    expect(solves(id, fixed)).toBe(true)
+    // As in the editor: „egal“ on rule 1 takes over the case of rule 4, which disappears.
+    const edit = setRuleCondition(start, 't1', 'rockFront', 'any', () => 'new')
+    if (!edit.ok) throw new Error('the edit must work')
+    expect(edit.automaton.transitions.map((t) => t.id)).toEqual(['t1', 't2', 't3'])
+    expect(solves(id, edit.automaton)).toBe(true)
     expect(reference(id).transitions.some((t) => Object.values(t.conditions).includes('any'))).toBe(true)
   })
 })

@@ -411,16 +411,13 @@
             "Der Panda hat kein Gedächtnis. Aber der Zustand, in dem er gerade ist, verrät, was schon passiert ist.",
             "Auf zwei Bambussen sagt „Auf Bambus“ zweimal „ja“. Nur der Zustand weiß, ob es schon der zweite ist."
           ],
-          "more": [
-            "Das brauchst du, wenn der Panda zweimal dasselbe sieht, aber etwas anderes tun soll.",
-            "Im Beispiel dreht sich der Panda zuerst einmal. Dann wechselt er zu „Laufen“ und geht bis zum Felsen. In „Laufen“ weiß das Programm: Gedreht habe ich mich schon."
-          ]
+          "more": ["Das brauchst du, wenn der Panda zweimal dasselbe sieht, aber etwas anderes tun soll."]
         },
         {
           "heading": "Neue Zustände anlegen",
           "paragraphs": [
-            "Unter dem letzten Zustand steht „Zustand hinzufügen“. Der neue Zustand erscheint darunter.",
-            "Noch schneller geht es beim Folgezustand: „+ Neuer Zustand“ legt einen Zustand an und wählt ihn gleich als Ziel."
+            "Im Beispiel hat das Programm zwei Zustände. In „Zustand 1“ dreht sich der Panda einmal. Dann wechselt er zu „Zustand 2“ und läuft bis zum Felsen.",
+            "Einen neuen Zustand legst du mit „Zustand hinzufügen“ unter dem letzten Zustand an."
           ],
           "example": {
             "automaton": {
@@ -430,107 +427,90 @@
                   "id": "c1",
                   "name": "Zustand 1",
                   "selectedSensors": []
+                },
+                {
+                  "id": "c2",
+                  "name": "Zustand 2",
+                  "selectedSensors": ["rockFront"]
                 }
               ],
               "transitions": [
                 {
                   "id": "ct1",
                   "from": "c1",
-                  "to": "STOP",
+                  "to": "c2",
                   "conditions": {},
+                  "actions": ["turnLeft"]
+                },
+                {
+                  "id": "ct2",
+                  "from": "c2",
+                  "to": "c2",
+                  "conditions": {
+                    "rockFront": false
+                  },
                   "actions": ["move"]
-                }
-              ]
-            },
-            "world": {
-              "width": 4,
-              "height": 3,
-              "topology": "torus",
-              "panda": {
-                "x": 0,
-                "y": 1,
-                "direction": "east"
-              },
-              "rocks": [],
-              "bonsais": [],
-              "blossoms": []
-            },
-            "views": ["table"]
-          },
-          "task": {
-            "text": "Lege einen zweiten Zustand an – mit „Zustand hinzufügen“ oder mit „+ Neuer Zustand“ beim Folgezustand.",
-            "done": {
-              "type": "stateCount",
-              "min": 2
-            }
-          }
-        },
-        {
-          "heading": "Zustände umbenennen",
-          "paragraphs": [
-            "„Zustand 1“ und „Zustand 2“ verwechselt man leicht. Gib deinen Zuständen Namen, die sagen, was der Panda gerade tut, zum Beispiel „losgehen“ oder „umdrehen“.",
-            "Klicke dazu auf den Namen über den Regeln, tippe den neuen Namen und drücke die Eingabetaste."
-          ],
-          "example": {
-            "automaton": {
-              "startStateId": "d1",
-              "states": [
-                {
-                  "id": "d1",
-                  "name": "Zustand 1",
-                  "selectedSensors": []
                 },
                 {
-                  "id": "d2",
-                  "name": "Zustand 2",
-                  "selectedSensors": []
-                }
-              ],
-              "transitions": [
-                {
-                  "id": "dt1",
-                  "from": "d1",
-                  "to": "d2",
-                  "conditions": {},
-                  "actions": ["turnLeft"]
-                },
-                {
-                  "id": "dt2",
-                  "from": "d2",
+                  "id": "ct3",
+                  "from": "c2",
                   "to": "STOP",
-                  "conditions": {},
-                  "actions": ["turnLeft"]
+                  "conditions": {
+                    "rockFront": true
+                  },
+                  "actions": []
                 }
               ]
             },
             "world": {
               "width": 3,
-              "height": 3,
+              "height": 4,
               "topology": "torus",
               "panda": {
                 "x": 1,
-                "y": 1,
+                "y": 3,
                 "direction": "east"
               },
-              "rocks": [],
+              "rocks": [
+                {
+                  "x": 1,
+                  "y": 0
+                }
+              ],
               "bonsais": [],
               "blossoms": []
             },
             "views": ["table"]
           },
           "task": {
-            "text": "Gib „Zustand 1“ einen eigenen Namen.",
+            "text": "Lege einen dritten Zustand an – mit „Zustand hinzufügen“ oder mit „+ Neuer Zustand“ beim Folgezustand.",
             "done": {
-              "type": "renamed",
-              "state": 0
+              "type": "stateCount",
+              "min": 3
             }
           },
-          "more": ["Vertan? „Rückgängig“ über der Tabelle nimmt die letzte Änderung zurück."]
+          "more": [
+            "In „Zustand 2“ weiß das Programm: Gedreht habe ich mich schon.",
+            "Noch schneller geht es beim Folgezustand: „+ Neuer Zustand“ legt einen Zustand an und wählt ihn gleich als Ziel."
+          ]
+        },
+        {
+          "heading": "Zustände umbenennen",
+          "paragraphs": [
+            "„Zustand 1“ und „Zustand 2“ verwechselt man leicht. Gib deinen Zuständen Namen, die sagen, was der Panda gerade tut, zum Beispiel „Drehen“ und „Laufen“."
+          ],
+          "more": ["Vertan? „Rückgängig“ über der Tabelle nimmt die letzte Änderung zurück."],
+          "figure": {
+            "kind": "renameState",
+            "from": "Zustand 1",
+            "to": "Drehen"
+          }
         },
         {
           "heading": "Die Graph-Ansicht",
           "paragraphs": [
-            "Neben der Tabelle gibt es den Graph. Jeder Kreis ist ein Zustand, jeder Pfeil eine Regel. Ein Pfeil, der zum selben Kreis zurückführt, ist eine Schleife."
+            "Über dem Programm schaltest du mit „Graph“ und „Tabelle“ um. Das Beispiel schaltet nach jedem Durchlauf von selbst um.",
+            "Im Graph ist jeder Kreis ein Zustand und jeder Pfeil eine Regel. Ein Pfeil, der zum selben Kreis zurückführt, ist eine Schleife."
           ],
           "example": {
             "automaton": {
@@ -1736,7 +1716,7 @@
           "heading": "Was offen ist",
           "paragraphs": ["Die Aufgabe sagt dir, was noch fehlt."],
           "more": [
-            "Im nächsten Level hat der zweite Zustand schon seinen Sensor. Er braucht nur noch Regeln."
+            "Im nächsten Level hat der zweite Zustand schon seinen Sensor und seine zwei Regeln. Sie tun nur noch nichts."
           ]
         }
       ]

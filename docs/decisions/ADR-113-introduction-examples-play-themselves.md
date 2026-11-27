@@ -12,6 +12,7 @@ PD-048 replaces the editable examples of the introductions with examples to watc
 - `loop()` plays the example at speed „langsam“ (slow): after each run ends it waits `EXAMPLE_PAUSE_MS` (2.5 s) and starts again, and after every change of the program it starts again after `EXAMPLE_CHANGE_MS` (0.6 s). It returns the function that pauses it. The state layer owns the timers, so a unit test drives them with fake timers.
 - `Example` in `LessonPage.tsx` shows the garden (`SimulationWorldPane`, compact) above the program and calls `loop()` only while the example is on screen (`IntersectionObserver`) and not paused. „Anhalten“ / „Abspielen“ (pause / play) is a toggle button. With „Bewegung reduzieren“ (reduce motion) or `prefers-reduced-motion` the example starts paused. The task „Probier es aus“ (try it) appears after „Selbst ausprobieren“ (try it yourself).
 - `SimulationWorldPane` takes its heading id from `useId`, because an introduction can show several gardens.
+- An example with table and graph presses the other view by itself before each new run (`loop(onRound)`), until the learner picks a view or clicks „Selbst ausprobieren“; then it starts again in its first view. What cannot be watched in a garden (renaming a state) is a figure instead: `renameState` shows three pictures lit one after the other.
 
 ## Alternatives
 - **A recorded animation (video or SVG) per example:** rejected; it would not follow a change of the program, and eleven recordings would have to be kept in step with the engine.
@@ -28,3 +29,4 @@ PD-048 replaces the editable examples of the introductions with examples to watc
 
 ## History
 - 2026-11-27: written with PD-048.
+- 2026-11-27: the graph example switches by itself, renaming became a figure (owner's note on L49).

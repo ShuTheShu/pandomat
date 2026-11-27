@@ -696,3 +696,145 @@ body:has(.lesson-page) {
 .lesson-play .world-details {
   display: none;
 }
+
+/* Renaming a state (tester feedback on L49): three pictures lit one after the other, two seconds
+   each; the new name is typed from left to right. No fading, so every text keeps its contrast. */
+.rename-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rename-steps li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border: 3px solid transparent;
+  border-radius: var(--radius-card);
+  background: #fff;
+}
+
+.rename-field {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  align-self: flex-start;
+  min-width: 8rem;
+  padding: 0.3rem var(--space-2);
+  border: 2px solid var(--color-sand);
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.rename-field.is-editing {
+  border-color: #1f4f9c;
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 4px #1f4f9c;
+}
+
+.rename-field.is-saved {
+  border-color: var(--color-moss-dark);
+}
+
+.rename-field kbd {
+  padding: 0 0.35rem;
+  border: 2px solid var(--color-ink-muted);
+  border-radius: 6px;
+  font-family: inherit;
+}
+
+.rename-pointer {
+  position: absolute;
+  right: -0.6rem;
+  bottom: -0.9rem;
+  color: var(--color-ink);
+}
+
+.rename-pointer .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.rename-caret {
+  width: 2px;
+  height: 1.1em;
+  background: #1f4f9c;
+}
+
+@media (max-width: 40rem) {
+  .rename-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rename-steps li {
+    animation: rename-step 6s step-end infinite;
+    animation-delay: calc(var(--i, 0) * 2s - 6s);
+  }
+
+  .rename-typed {
+    animation: rename-type 6s steps(6, end) infinite;
+    animation-delay: -4s;
+  }
+}
+
+.reduce-motion .rename-steps li,
+.reduce-motion .rename-typed {
+  animation: none !important;
+}
+
+@keyframes rename-step {
+  0% {
+    border-color: var(--color-moss-dark);
+  }
+
+  33.3% {
+    border-color: transparent;
+  }
+}
+
+@keyframes rename-type {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  25%,
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* The graph example presses its view buttons by itself; the pressed one shows a short push. */
+@media (prefers-reduced-motion: no-preference) {
+  .lesson-views .is-demo-press {
+    animation: demo-press 0.8s ease-out;
+  }
+}
+
+.reduce-motion .lesson-views .is-demo-press {
+  animation: none !important;
+}
+
+@keyframes demo-press {
+  0% {
+    box-shadow: 0 0 0 0 #1f4f9c;
+    transform: scale(1);
+  }
+
+  40% {
+    box-shadow: 0 0 0 4px #1f4f9c;
+    transform: scale(0.94);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 #1f4f9c;
+    transform: scale(1);
+  }
+}

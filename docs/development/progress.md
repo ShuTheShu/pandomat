@@ -34,10 +34,20 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | Name „Pandomat“ | Done (2026-11-27) for the web version | Log "The app is called „Pandomat“"; branch `feat/name-pandomat`; PD-043 |
 | GitHub, CI, closed test | Done (2026-11-27): code on GitHub, CI green, deployed to `pandomat.pages.dev` behind Access; owner logged in and installed it on an iPhone | Log "On GitHub; closed test on Cloudflare Pages"; ADR-110 |
 | Start page and path scenery | Done (2026-11-27) for the web version | Log "A start page with the two-coloured name"; PD-044, ADR-111 |
-| First test by a ten-year-old (#1–#12) | Done (2026-11-27) for the web version, not pushed yet | Log "First test by a ten-year-old" and "Examples to watch, the core first"; PD-045–PD-048, ADR-112, ADR-113 |
+| First test by a ten-year-old (#1–#12) | Done (2026-11-27) for the web version; follow-ups on levels 19 and 24 and on L49 | Log "First test by a ten-year-old" and "Examples to watch, the core first"; PD-045–PD-048, ADR-112, ADR-113 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-11-27 – No given program with an open case; L49 shows what it says
+
+Notes of the owner while CI ran on PR #1: „In Level 19 muss man doch wieder eine Regel hinzufügen. Sonst gibts das gar nicht.“, „L49 zeigt nicht, sollte in Beispiel 1 zwei Zustände zeigen, in Beispiel 2 wie man umbenennt und in Beispiel 3 wie man in die Graph-Ansicht wechselt“ and „Bei L57 muss ich die Regeln selbst anlegen weil der Sensor gesperrt ist. Vermutlich wäre es am einfachsten, den Sensor im Zustand „Zurück zum Bambus“ nicht zu sperren“.
+
+- **Given programs are complete (PD-046):** „Der Bambus am Felsen“ (L03, level 19, revision 4) has a fourth rule „Auf Bambus: ja, Felsen vorne: ja“ that stops without picking; the bug is now a wrong rule instead of a missing one, and „egal“ on rule 1 still repairs it (rule 4 disappears). „Ergänze: Zurück zum Bambus“ (L57, level 24, revision 4) starts with the two rules of its second state, without actions, and may change that state's sensors; its guide lost the „add rule“ step. A unit test checks that no built-in panda start program has an open case.
+- **L49:** example 1 has two states (turn, then walk to the rock); renaming is a new picture strip (`renameState` figure: click the name, type, Enter, lit one after the other); the graph example presses „Graph“ and „Tabelle“ by itself after each run (`loop(onRound)`) until the learner picks a view or tries the example.
+- **CI finding:** on phones a table without controls (example to watch, locked state) could scroll sideways without keyboard access (axe `scrollable-region-focusable`); its scroll area is now focusable.
+
+**Verification (Windows):** typecheck, lint, Prettier, `validate_bundle.py` green; unit tests 1045/1045 (examples changed: one example became a figure); E2E `lessons`, `learn-flow`, `task-types`, `guides`, `keyboard-only`, `tester-feedback`, `levels`, `program` on `chromium-desktop` and `chromium-phone`: 132 passed, 4 skipped.
 
 ### 2026-11-27 – Examples to watch, the core first (PD-048, ADR-113)
 

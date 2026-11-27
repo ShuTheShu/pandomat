@@ -11,8 +11,8 @@ Most levels ask the learner to build a program from an empty table. The first wa
 | `L54-was-passiert` „Was passiert?“ | predict: end cell, facing, outcome „Fehler“ (error) | 2 „Erste Programme“, after L01 (moved from after L16 so that no level before L48 shows two worlds) | main |
 | `L55-hoert-er-auf` „Hört der Panda auf?“ | predict: end cells, outcome „hört nie auf“ (never stops, a proven cycle) | 2, after L54 | main |
 | `L56-loch-in-der-reihe` „Das Loch in der Reihe“ | fix (`start.purpose: 'fix'`) | 3 „Bambus ernten und pflanzen“, after L17 | main |
-| `L03-zwei-blueten` „Der Bambus am Felsen“ (revision 3) | fix: the bug shows only where a blossom lies right before the rock; the debugger finds it, „egal“ repairs it | 3, after L56 | main |
-| `L57-ergaenze-bonsai` „Ergänze: Zurück zum Bambus“ (revision 3) | complete, the first state „Zum Bonsai“ (walk, then turn around) locked | 4 „Bonsai im Kübel“, directly before L08 | main |
+| `L03-zwei-blueten` „Der Bambus am Felsen“ (revision 4) | fix: the bug shows only where a blossom lies right before the rock (rule 4 stops without picking it); the debugger finds it, „egal“ repairs it | 3, after L56 | main |
+| `L57-ergaenze-bonsai` „Ergänze: Zurück zum Bambus“ (revision 4) | complete, the first state „Zum Bonsai“ (walk, then turn around) locked, the second has its two rules without actions | 4 „Bonsai im Kübel“, directly before L08 | main |
 | `L09-spiegelbild` „Spiegelbild“ (revision 2) | continue from L07; only sensors, conditions and actions may change | 5 „Wege finden“ | main |
 | `L58-die-verflixte-dritte` „Der verflixte dritte Bambus“ | fix; the bug shows only where the third blossom lies next to the second | 6 „Zählen und merken“, after L25 and its puzzle L26 | main |
 | `L59-spur-lesen` „Spur lesen“ | predict: state after steps 3 and 6, facing | 6, after L28 | main |

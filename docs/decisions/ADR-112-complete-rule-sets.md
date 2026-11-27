@@ -32,3 +32,4 @@ PD-046 asks that every state of a panda program has one rule for every case of i
 
 ## History
 - 2026-11-27: written with PD-046.
+- 2026-11-27: built-in start programs no longer have open cases (L03 and L57, revision 4); `src/state/levels.test.ts` checks it.

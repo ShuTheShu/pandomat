@@ -158,6 +158,39 @@ export function Figure({ figure }: { readonly figure: LessonFigure }) {
           </div>
         </figure>
       )
+    case 'renameState':
+      // Three pictures, lit one after the other (tester feedback on L49): watching shows how to
+      // rename, without a program to edit. „Bewegung reduzieren“ shows them side by side, unlit.
+      return (
+        <figure className="lesson-rename">
+          <figcaption className="lesson-controls-caption">{t('lesson.figure.renameCaption')}</figcaption>
+          <ol className="rename-steps">
+            <li style={{ '--i': 0 } as CSSProperties}>
+              <span className="rename-field" aria-hidden="true">
+                {figure.from}
+                <span className="rename-pointer">
+                  <Icon name="pointer" />
+                </span>
+              </span>
+              <span>{t('lesson.figure.renameClick', { name: figure.from })}</span>
+            </li>
+            <li style={{ '--i': 1 } as CSSProperties}>
+              <span className="rename-field is-editing" aria-hidden="true">
+                <span className="rename-typed">{figure.to}</span>
+                <span className="rename-caret" />
+              </span>
+              <span>{t('lesson.figure.renameType', { name: figure.to })}</span>
+            </li>
+            <li style={{ '--i': 2 } as CSSProperties}>
+              <span className="rename-field is-saved" aria-hidden="true">
+                {figure.to}
+                <kbd>⏎</kbd>
+              </span>
+              <span>{t('lesson.figure.renameEnter')}</span>
+            </li>
+          </ol>
+        </figure>
+      )
     case 'facing':
       return (
         <ul className="lesson-figure lesson-facing">

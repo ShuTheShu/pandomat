@@ -52,7 +52,11 @@ describe('introductions', () => {
     const checks = LESSONS.flatMap((l) =>
       l.sections.flatMap((s) => (s.task === undefined ? [] : [s.task.done])),
     )
-    expect(checks.some((c) => c.type === 'renamed')).toBe(true)
+    // Renaming is shown in pictures (tester feedback on L49); the graph example switches by itself.
+    const figures = LESSONS.flatMap((l) =>
+      l.sections.flatMap((s) => (s.figure === undefined ? [] : [s.figure])),
+    )
+    expect(figures.some((f) => f.kind === 'renameState')).toBe(true)
     expect(checks.some((c) => c.type === 'view' && c.view === 'graph')).toBe(true)
   })
 

@@ -660,7 +660,7 @@
     },
     {
       "levelId": "L03-zwei-blueten",
-      "revision": 3,
+      "revision": 4,
       "automaton": {
         "startStateId": "S0",
         "states": [
@@ -3803,7 +3803,7 @@
     },
     {
       "levelId": "L57-ergaenze-bonsai",
-      "revision": 3,
+      "revision": 4,
       "automaton": {
         "startStateId": "S0",
         "states": [

@@ -151,14 +151,16 @@ export function createLessonExample(example: LessonExample, levelId: string) {
     },
     /**
      * Plays the example slowly, again and again: after a pause at the end of each run, and soon after
-     * every change of the program. Returns the function that pauses it.
+     * every change of the program. Returns the function that pauses it. `onRound` is called before
+     * each new run after the pause (the graph example switches its view there).
      */
-    loop: (): (() => void) => {
+    loop: (onRound?: () => void): (() => void) => {
       const sim = () => simulation.getState()
       let timer: ReturnType<typeof setTimeout> | undefined
-      const again = (ms: number) => {
+      const again = (ms: number, round = false) => {
         clearTimeout(timer)
         timer = setTimeout(() => {
+          if (round) onRound?.()
           sim().reset()
           sim().play()
         }, ms)
@@ -178,7 +180,7 @@ export function createLessonExample(example: LessonExample, levelId: string) {
       const offSimulation = simulation.subscribe((s, before) => {
         const now = s.run?.snapshot.status
         if (now !== before.run?.snapshot.status && now !== undefined && FINAL_STATUSES.has(now))
-          again(EXAMPLE_PAUSE_MS)
+          again(EXAMPLE_PAUSE_MS, true)
       })
       return () => {
         offProgram()

@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { addCriterion, addTestCase, renameTestCase, setHints, setMetadata } from '../core/level-commands'
+import { isAcceptor } from '../core/automaton'
+import { hasMissingCase } from '../core/rule-cases'
 import type { Automaton } from '../core/types'
 import { createWorld } from '../core/world-commands'
 import { BUILTIN_LEVELS } from '../content/levels'
@@ -81,6 +83,17 @@ describe('level library (PD-002, PD-003, PD-008)', () => {
       library.getState().editCustom('L01-vor-dem-felsen', (l) => ({ ok: true, level: l })),
     ).toThrow()
     expect(solvability(library.getState(), 'L01-vor-dem-felsen')).toBe('reference')
+  })
+
+  it('every given program for the panda has a rule for every case (PD-046, tester feedback on level 19)', () => {
+    // Children never add a rule themselves; a given program with an open case would be the only place
+    // where „+ Regel“ shows up. Acceptors keep their open cells on purpose (PD-012).
+    const open = BUILTIN_LEVELS.flatMap((l) => {
+      const a = l.start?.automaton
+      if (a === undefined || isAcceptor(a)) return []
+      return a.states.filter((s) => hasMissingCase(a, s.id)).map((s) => `${l.id}/${s.name}`)
+    })
+    expect(open).toEqual([])
   })
 
   it('EDIT-02/03: copying creates an editable custom level and leaves the original unchanged', () => {

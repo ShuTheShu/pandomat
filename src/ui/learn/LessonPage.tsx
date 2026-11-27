@@ -134,11 +134,25 @@ function Example({
   const systemReduced = useMediaQuery('(prefers-reduced-motion: reduce)')
   const [paused, setPaused] = useState(reduceMotion || systemReduced)
   const [editing, setEditing] = useState(false)
+  // An example with table and graph shows the switch by itself (tester feedback on L49): after each
+  // run the next view is pressed, until the learner picks a view or edits the example.
+  const [switching, setSwitching] = useState(example.views.length > 1)
+  const autoSwitch = switching && !editing
+  const switchingRef = useRef(autoSwitch)
+  useEffect(() => {
+    switchingRef.current = autoSwitch
+  }, [autoSwitch])
   const figureRef = useRef<HTMLElement>(null)
   const onScreen = useOnScreen(figureRef)
   const automaton = useProgramEditor(stores.program, currentAutomaton)
   const playing = !paused && onScreen
-  useEffect(() => (playing ? stores.loop() : undefined), [playing, stores])
+  useEffect(() => {
+    if (!playing) return undefined
+    return stores.loop(() => {
+      if (!switchingRef.current) return
+      setView((v) => example.views[(example.views.indexOf(v) + 1) % example.views.length] ?? v)
+    })
+  }, [playing, stores, example.views])
   const done = task !== undefined && lessonTaskDone(task.done, automaton, example.automaton, view)
   return (
     <>
@@ -154,9 +168,10 @@ function Example({
                 <button
                   key={v}
                   type="button"
-                  className="tool-button"
+                  className={`tool-button${autoSwitch && view === v ? ' is-demo-press' : ''}`}
                   aria-pressed={view === v}
                   onClick={() => {
+                    setSwitching(false)
                     setView(v)
                   }}
                 >
@@ -195,6 +210,8 @@ function Example({
               onClick={() => {
                 stores.tryIt()
                 setEditing(true)
+                // Now the learner switches: the example starts again in its first view.
+                setView(example.views[0] ?? 'table')
               }}
             >
               <Icon name="pencil" />

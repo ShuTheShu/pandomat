@@ -2112,12 +2112,12 @@
       "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L03-zwei-blueten",
-      "revision": 3,
+      "revision": 4,
       "metadata": {
         "title": "Der Bambus am Felsen",
         "description": "In gerader Linie vor dir wachsen zwei Bambusse, dahinter steht ein Felsen. Das Programm hier soll unterwegs den ganzen Bambus ernten und direkt vor dem Felsen anhalten. Im Hauptgarten klappt das. In „Bambus am Felsen“ wächst ein Bambus direkt vor dem Felsen. Dort geht etwas schief. Finde den Fehler mit dem Debugger und repariere ihn. Eine Änderung genügt.",
         "difficulty": 2,
-        "story": "Vor dem Felsen wächst noch ein Bambus. Warum bleibe ich da hängen?",
+        "story": "Vor dem Felsen wächst noch ein Bambus. Warum lasse ich ihn stehen?",
         "author": "Pandomat",
         "tags": ["grundlagen"]
       },
@@ -2159,6 +2159,16 @@
               "to": "STOP",
               "conditions": {
                 "onBlossom": false,
+                "rockFront": true
+              },
+              "actions": []
+            },
+            {
+              "id": "t4",
+              "from": "S0",
+              "to": "STOP",
+              "conditions": {
+                "onBlossom": true,
                 "rockFront": true
               },
               "actions": []
@@ -2270,14 +2280,14 @@
       ],
       "hints": [
         "Teste „Bambus am Felsen“. Klicke dann auf „… debuggen“ und gehe mit „Einzelschritt“ bis zum letzten Bambus.",
-        "Auf dem letzten Bambus steht vorne der Felsen. Für „Auf Bambus: ja“ und „Felsen vorne: ja“ gibt es keine Regel, die den Bambus erntet.",
+        "Auf dem letzten Bambus steht vorne der Felsen. Dann gilt Regel 4, und der Panda hält an, ohne den Bambus zu ernten.",
         "Die Regel mit „Bambus ernten“ soll immer gelten, wenn du auf einem Bambus stehst. Stelle bei ihr „Felsen vorne“ auf „egal“."
       ],
       "guide": {
         "mode": "onRequest",
         "steps": [
           {
-            "text": "Auf dem Bambus direkt vor dem Felsen passt keine Regel. Die erste Regel von {state0} erntet Bambus, aber nur ohne Felsen. Stelle bei ihr „Felsen vorne“ auf „egal“.",
+            "text": "Auf dem Bambus direkt vor dem Felsen gilt Regel 4 von {state0}. Dort hält der Panda an, ohne zu ernten. Regel 1 erntet Bambus, aber nur ohne Felsen. Stelle bei Regel 1 „Felsen vorne“ auf „egal“. Dann gilt sie auch vor dem Felsen, und Regel 4 fällt weg.",
             "target": {
               "kind": "condition",
               "state": 0,
@@ -3024,10 +3034,10 @@
       "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L57-ergaenze-bonsai",
-      "revision": 3,
+      "revision": 4,
       "metadata": {
         "title": "Ergänze: Zurück zum Bambus",
-        "description": "Du stehst auf einem Bambus. In gerader Linie vor dir steht ein Bonsai. Gehe bis direkt vor den Bonsai, ohne ihn zu schieben. Drehe dich um und gehe zurück, bis du wieder auf deinem Bambus stehst. Halte dort an und lass den Bambus stehen. Am Anfang und am Ende sagt „Auf Bambus“ „ja“. Darum gibt es zwei Zustände. „Zum Bonsai“ ist schon fertig und gesperrt. Ergänze die Regeln von „Zurück zum Bambus“.",
+        "description": "Du stehst auf einem Bambus. In gerader Linie vor dir steht ein Bonsai. Gehe bis direkt vor den Bonsai, ohne ihn zu schieben. Drehe dich um und gehe zurück, bis du wieder auf deinem Bambus stehst. Halte dort an und lass den Bambus stehen. Am Anfang und am Ende sagt „Auf Bambus“ „ja“. Darum gibt es zwei Zustände. „Zum Bonsai“ ist schon fertig und gesperrt. „Zurück zum Bambus“ hat schon seine zwei Regeln, aber sie tun noch nichts. Ergänze sie.",
         "difficulty": 2,
         "story": "Ich besuche kurz den Bonsai. Dann gehe ich zurück zu meinem Bambus.",
         "author": "Pandomat",
@@ -3067,12 +3077,30 @@
                 "bonsaiFront": true
               },
               "actions": ["turnLeft", "turnLeft"]
+            },
+            {
+              "id": "t3",
+              "from": "S1",
+              "to": "STOP",
+              "conditions": {
+                "onBlossom": true
+              },
+              "actions": []
+            },
+            {
+              "id": "t4",
+              "from": "S1",
+              "to": "STOP",
+              "conditions": {
+                "onBlossom": false
+              },
+              "actions": []
             }
           ]
         }
       },
       "locks": {
-        "editable": ["addRules", "removeRules", "conditions", "actions", "targets"],
+        "editable": ["sensors", "addRules", "removeRules", "conditions", "actions", "targets"],
         "lockedStates": ["S0"]
       },
       "testCases": [
@@ -3193,26 +3221,14 @@
       ],
       "hints": [
         "„Zum Bonsai“ ist fertig. Vor dem Bonsai dreht sich der Panda um und wechselt nach „Zurück zum Bambus“.",
-        "„Zurück zum Bambus“ braucht zwei Regeln: eine für „Auf Bambus: nein“ und eine für „ja“.",
+        "„Zurück zum Bambus“ hat zwei Regeln: Regel 1 für „Auf Bambus: ja“ und Regel 2 für „nein“. Beide halten noch an, ohne etwas zu tun.",
         "Kein Bambus: Vorwärts und in „Zurück zum Bambus“ bleiben. Auf dem Bambus: keine Aktion, dann „Stopp“."
       ],
       "guide": {
         "mode": "onRequest",
         "steps": [
           {
-            "text": "{state0} ist schon fertig. {state1} hat noch keine Regel. Klicke unter {state1} auf „Regel … hinzufügen“. Dann bekommt {state1} eine Regel für „Auf Bambus: ja“ und eine für „nein“.",
-            "target": {
-              "kind": "addRule",
-              "state": 1
-            },
-            "done": {
-              "type": "ruleCount",
-              "state": 1,
-              "min": 2
-            }
-          },
-          {
-            "text": "Regel 2 gilt, wenn kein Bambus da ist („Auf Bambus: nein“). Klicke bei Regel 2 auf „+ Aktion“ und dann auf „Vorwärts“.",
+            "text": "{state0} ist schon fertig. {state1} hat zwei Regeln, die noch nichts tun. Regel 2 gilt, wenn kein Bambus da ist („Auf Bambus: nein“). Klicke bei Regel 2 auf „+ Aktion“ und dann auf „Vorwärts“.",
             "target": {
               "kind": "action",
               "state": 1,

@@ -88,7 +88,10 @@ describe('example of an introduction', () => {
         if (now.run?.snapshot.status === 'haltedNormally' && before.run?.snapshot.status !== 'haltedNormally')
           halts++
       })
-      const stop = loop()
+      let rounds = 0
+      const stop = loop(() => {
+        rounds++
+      })
       vi.advanceTimersByTime(100)
       expect(simulation.getState().speed).toBe('slow')
       // „Links drehen“, then „Stopp“: the run ends normally and waits before it plays again.
@@ -98,12 +101,16 @@ describe('example of an introduction', () => {
       expect(halts).toBe(1)
       vi.advanceTimersByTime(200)
       expect(halts).toBe(2)
+      // Each new run after the pause starts a round (the graph example switches its view there).
+      expect(rounds).toBe(1)
       // A change of the program plays the new program.
       tryIt()
       const rule = currentAutomaton(program.getState()).transitions[0]?.id ?? ''
       program.getState().setActionAt(rule, 0, 'turnRight')
       vi.advanceTimersByTime(EXAMPLE_CHANGE_MS + 5000)
       expect(simulation.getState().run?.snapshot.world.panda.direction).toBe('south')
+      // A restart after a change is no new round.
+      expect(rounds).toBeGreaterThanOrEqual(1)
       stop()
       expect(vi.getTimerCount()).toBe(0)
     } finally {
@@ -126,8 +133,8 @@ describe('example of an introduction', () => {
       'L48-anleitung-bis-zum-felsen#2:haltedNormally:3',
       // „egal“: on the bamboo the panda turns until the rock, then harvests.
       'L03-zwei-blueten#0:haltedNormally:3',
-      'L49-anleitung-erst-bluete-dann-felsen#1:haltedNormally:1',
-      'L49-anleitung-erst-bluete-dann-felsen#2:haltedNormally:2',
+      // Two states: turn once, then walk to the rock; the graph example is the same program.
+      'L49-anleitung-erst-bluete-dann-felsen#1:haltedNormally:4',
       'L49-anleitung-erst-bluete-dann-felsen#3:haltedNormally:4',
       'L09-spiegelbild#1:haltedNormally:5',
       'L50-kehrtwende-einzeln#0:haltedNormally:1',

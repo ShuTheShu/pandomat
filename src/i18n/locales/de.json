@@ -1297,6 +1297,10 @@
       "buttonsCaption": "Das sind nur Bilder. Im Level findest du die Knöpfe bei „+ Aktion“.",
       "buttonsBefore": "Bisher: Du drückst die Knöpfe unter dem Garten selbst.",
       "buttonsAfter": "Jetzt: Du schreibst dieselben Knöpfe in eine Regel. Der Panda drückt sie selbst.",
+      "renameCaption": "So gibst du einem Zustand einen Namen. Das sind nur Bilder.",
+      "renameClick": "1. Klicke auf den Namen „{name}“ über den Regeln.",
+      "renameType": "2. Tippe den neuen Namen, zum Beispiel „{name}“.",
+      "renameEnter": "3. Drücke die Eingabetaste. Fertig!",
       "controlName": "„{name}“",
       "control": {
         "move": "Der Panda geht ein Feld nach vorn – in die Richtung, in die er schaut.",

@@ -513,6 +513,7 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 - In the graph, a new arrow redirects the first rule of its state that does nothing yet (no action, „Stopp“) to the arrow's target. If every rule already does something, the arrow is refused with `ALL_CASES_HAVE_RULES`.
 - Acceptors (PD-012) are not affected: their table has one cell per symbol.
 - The built-in guides, introductions and the glossary say so. The level „Spiegelbild“ (mirror image) may now add and remove rules and change next states, because swapping its sensor creates new rules (new revision).
+- **Given programs of built-in levels have a rule for every case** (amended 2026-11-27 after the owner's note „In Level 19 muss man doch wieder eine Regel hinzufügen. Sonst gibts das gar nicht.“ (in level 19 you have to add a rule again; otherwise that never happens)): a bug to find is a wrong rule, not a missing one, and a state to complete starts with its rules without actions. „Ergänze: Zurück zum Bambus“ (complete: back to the bamboo) may change the sensors of its open state.
 
 ## PD-047 – Introductions look like pages of a book; the task stands out
 

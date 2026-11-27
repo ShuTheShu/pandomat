@@ -113,31 +113,39 @@ test('with „Bewegung reduzieren“ an example waits for „Abspielen“', asyn
   })
 })
 
-test('renaming states and adding states are introduced with examples to try', async ({ page }) => {
-  // Since action sequences are allowed again (PD-011), states are introduced with the change of
-  // state in L49; L47 introduces several actions in one rule.
+test('L49 shows two states, renaming in pictures, and an example that switches to the graph by itself', async ({
+  page,
+}) => {
+  // Tester feedback on L49: example 1 shows two states, example 2 how to rename, example 3 how to
+  // switch to the graph – all without touching anything.
   await page.goto('/#/learn/L49-anleitung-erst-bluete-dann-felsen/intro')
   await expect(page.getByRole('heading', { level: 1, name: 'Zustandswechsel und der Graph' })).toBeVisible()
 
-  await tryExample(page, 'Zustände umbenennen')
-  await tryExample(page, 'Neue Zustände anlegen')
-  const rename = example(page, 'Zustände umbenennen')
-  const name = rename.getByRole('textbox', { name: 'Name von „Zustand 1“' })
-  await name.fill('losgehen')
-  await name.press('Enter')
-  await expect(rename.getByRole('textbox', { name: 'Name von „losgehen“' })).toBeVisible()
-  await expect(task(page, 'Zustände umbenennen')).toContainText('Geschafft!')
-
   const add = example(page, 'Neue Zustände anlegen')
+  await expect(add.locator('.state-section')).toHaveCount(2)
+  await tryExample(page, 'Neue Zustände anlegen')
   await add.getByRole('button', { name: 'Zustand hinzufügen' }).click()
   await expect(task(page, 'Neue Zustände anlegen')).toContainText('Geschafft!')
   // "Beispiel zurücksetzen" brings the example back; the task is open again.
-  await page
-    .locator('.lesson-section', { has: page.getByRole('heading', { name: 'Neue Zustände anlegen' }) })
-    .getByRole('button', { name: 'Beispiel zurücksetzen' })
-    .click()
-  await expect(add.locator('.state-section')).toHaveCount(1)
+  await section(page, 'Neue Zustände anlegen').getByRole('button', { name: 'Beispiel zurücksetzen' }).click()
+  await expect(add.locator('.state-section')).toHaveCount(2)
   await expect(task(page, 'Neue Zustände anlegen')).not.toContainText('Geschafft!')
+
+  const rename = section(page, 'Zustände umbenennen')
+  await expect(rename.getByText('1. Klicke auf den Namen „Zustand 1“ über den Regeln.')).toBeVisible()
+  await expect(rename.getByText('2. Tippe den neuen Namen, zum Beispiel „Drehen“.')).toBeVisible()
+  await expect(rename.getByText('3. Drücke die Eingabetaste. Fertig!')).toBeVisible()
+  await expect(rename.locator('.lesson-demo')).toHaveCount(0)
+
+  const graph = section(page, 'Die Graph-Ansicht')
+  await graph.scrollIntoViewIfNeeded()
+  const view = graph.getByRole('group', { name: 'Ansicht des Beispiels' })
+  await expect(view.getByRole('button', { name: 'Tabelle' })).toHaveAttribute('aria-pressed', 'true')
+  // After the first run and its pause the example presses „Graph“ by itself.
+  await expect(view.getByRole('button', { name: 'Graph' })).toHaveAttribute('aria-pressed', 'true', {
+    timeout: 20_000,
+  })
+  await expect(example(page, 'Die Graph-Ansicht').locator('.react-flow')).toBeVisible()
   await expectAccessible(page, 'introduction L49 states')
 })
 

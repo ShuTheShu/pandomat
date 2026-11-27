@@ -27,15 +27,17 @@ export type LessonObject = 'panda' | 'blossom' | 'rock' | 'bonsai'
 export type LessonControl = ActionId | 'finish' | 'undo' | 'restart'
 
 /**
- * A picture in a section (ADR-049): things of the garden, buttons, the four directions, or the
+ * A picture in a section (ADR-049): things of the garden, buttons, the four directions, the
  * buttons of direct control next to the same actions in a rule (tester feedback 2026-11-27, #3:
- * „Warum habe ich denn keine Knöpfe mehr?“).
+ * „Warum habe ich denn keine Knöpfe mehr?“), or the steps of renaming a state.
  */
 export type LessonFigure =
   | { readonly kind: 'objects'; readonly objects: readonly LessonObject[] }
   | { readonly kind: 'controls'; readonly controls: readonly LessonControl[] }
   | { readonly kind: 'facing' }
   | { readonly kind: 'buttonsToRule'; readonly actions: readonly ActionId[] }
+  /** Renaming a state in three pictures: click the name, type a new one, press Enter. */
+  | { readonly kind: 'renameState'; readonly from: string; readonly to: string }
 
 /** A small world in which the learner steers the panda with the buttons of the level (ADR-049). */
 export interface LessonPlay {
