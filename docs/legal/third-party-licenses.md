@@ -46,9 +46,11 @@ License information comes from the package metadata (`pnpm licenses list`), not 
 | `vite` | 8.3.8 | MIT |
 | `vite-plugin-pwa` | 2.0.0 | MIT (transitively Workbox, MIT) |
 
-## Transitive license distribution (all 622 packages)
+## Transitive license distribution (all 644 packages)
 
-MIT 511, ISC 34, Apache-2.0 29, BlueOak-1.0.0 18, BSD-2-Clause 11, BSD-3-Clause 10, MPL-2.0 4, Unlicense 2, 0BSD 1, CC-BY-4.0 1, `(MIT OR CC0-1.0)` 1. All shipped packages (51) use only MIT, ISC, BSD-3-Clause or 0BSD. MPL-2.0, Unlicense, CC-BY-4.0 and BlueOak-1.0.0 occur only in development tools. Exceptions per ADR-027: none.
+The count includes the platform binaries of rolldown, rollup and lightningcss for Windows, Linux and macOS (x64 and arm64): `pnpm-workspace.yaml` installs them everywhere, so the report is the same on every machine and in CI.
+
+MIT 526, ISC 34, Apache-2.0 29, BlueOak-1.0.0 18, BSD-2-Clause 11, BSD-3-Clause 10, MPL-2.0 11, Unlicense 2, 0BSD 1, CC-BY-4.0 1, `(MIT OR CC0-1.0)` 1. All shipped packages (51) use only MIT, ISC, BSD-3-Clause or 0BSD. MPL-2.0, Unlicense, CC-BY-4.0 and BlueOak-1.0.0 occur only in development tools. Exceptions per ADR-027: none.
 
 ## Tools outside npm
 

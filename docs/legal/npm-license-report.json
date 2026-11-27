@@ -11,8 +11,8 @@
     "BlueOak-1.0.0": 18,
     "CC-BY-4.0": 1,
     "ISC": 34,
-    "MIT": 511,
-    "MPL-2.0": 4,
+    "MIT": 526,
+    "MPL-2.0": 11,
     "Unlicense": 2
   },
   "packages": [
@@ -990,6 +990,55 @@
       "homepage": "https://playwright.dev"
     },
     {
+      "name": "@rolldown/binding-darwin-arm64",
+      "version": "1.2.19",
+      "license": "MIT",
+      "scope": "development",
+      "homepage": "https://rolldown.rs/"
+    },
+    {
+      "name": "@rolldown/binding-darwin-x64",
+      "version": "1.2.19",
+      "license": "MIT",
+      "scope": "development",
+      "homepage": "https://rolldown.rs/"
+    },
+    {
+      "name": "@rolldown/binding-linux-arm64-gnu",
+      "version": "1.2.19",
+      "license": "MIT",
+      "scope": "development",
+      "homepage": "https://rolldown.rs/"
+    },
+    {
+      "name": "@rolldown/binding-linux-arm64-musl",
+      "version": "1.2.19",
+      "license": "MIT",
+      "scope": "development",
+      "homepage": "https://rolldown.rs/"
+    },
+    {
+      "name": "@rolldown/binding-linux-x64-gnu",
+      "version": "1.2.19",
+      "license": "MIT",
+      "scope": "development",
+      "homepage": "https://rolldown.rs/"
+    },
+    {
+      "name": "@rolldown/binding-linux-x64-musl",
+      "version": "1.2.19",
+      "license": "MIT",
+      "scope": "development",
+      "homepage": "https://rolldown.rs/"
+    },
+    {
+      "name": "@rolldown/binding-win32-arm64-msvc",
+      "version": "1.2.19",
+      "license": "MIT",
+      "scope": "development",
+      "homepage": "https://rolldown.rs/"
+    },
+    {
       "name": "@rolldown/binding-win32-x64-msvc",
       "version": "1.2.19",
       "license": "MIT",
@@ -1037,6 +1086,55 @@
       "license": "MIT",
       "scope": "development",
       "homepage": "https://github.com/rollup/plugins/tree/master/packages/pluginutils#readme"
+    },
+    {
+      "name": "@rollup/rollup-darwin-arm64",
+      "version": "4.68.8",
+      "license": "MIT",
+      "scope": "development",
+      "homepage": "https://rollupjs.org/"
+    },
+    {
+      "name": "@rollup/rollup-darwin-x64",
+      "version": "4.68.8",
+      "license": "MIT",
+      "scope": "development",
+      "homepage": "https://rollupjs.org/"
+    },
+    {
+      "name": "@rollup/rollup-linux-arm64-gnu",
+      "version": "4.68.8",
+      "license": "MIT",
+      "scope": "development",
+      "homepage": "https://rollupjs.org/"
+    },
+    {
+      "name": "@rollup/rollup-linux-arm64-musl",
+      "version": "4.68.8",
+      "license": "MIT",
+      "scope": "development",
+      "homepage": "https://rollupjs.org/"
+    },
+    {
+      "name": "@rollup/rollup-linux-x64-gnu",
+      "version": "4.68.8",
+      "license": "MIT",
+      "scope": "development",
+      "homepage": "https://rollupjs.org/"
+    },
+    {
+      "name": "@rollup/rollup-linux-x64-musl",
+      "version": "4.68.8",
+      "license": "MIT",
+      "scope": "development",
+      "homepage": "https://rollupjs.org/"
+    },
+    {
+      "name": "@rollup/rollup-win32-arm64-msvc",
+      "version": "4.68.8",
+      "license": "MIT",
+      "scope": "development",
+      "homepage": "https://rollupjs.org/"
     },
     {
       "name": "@rollup/rollup-win32-x64-gnu",
@@ -2285,6 +2383,13 @@
       "homepage": "https://github.com/jprichardson/node-fs-extra"
     },
     {
+      "name": "fsevents",
+      "version": "2.3.3",
+      "license": "MIT",
+      "scope": "development",
+      "homepage": "https://github.com/fsevents/fsevents"
+    },
+    {
       "name": "function-bind",
       "version": "1.1.2",
       "license": "MIT",
@@ -2951,6 +3056,55 @@
     },
     {
       "name": "lightningcss",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "scope": "development",
+      "homepage": "https://github.com/parcel-bundler/lightningcss#readme"
+    },
+    {
+      "name": "lightningcss-darwin-arm64",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "scope": "development",
+      "homepage": "https://github.com/parcel-bundler/lightningcss#readme"
+    },
+    {
+      "name": "lightningcss-darwin-x64",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "scope": "development",
+      "homepage": "https://github.com/parcel-bundler/lightningcss#readme"
+    },
+    {
+      "name": "lightningcss-linux-arm64-gnu",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "scope": "development",
+      "homepage": "https://github.com/parcel-bundler/lightningcss#readme"
+    },
+    {
+      "name": "lightningcss-linux-arm64-musl",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "scope": "development",
+      "homepage": "https://github.com/parcel-bundler/lightningcss#readme"
+    },
+    {
+      "name": "lightningcss-linux-x64-gnu",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "scope": "development",
+      "homepage": "https://github.com/parcel-bundler/lightningcss#readme"
+    },
+    {
+      "name": "lightningcss-linux-x64-musl",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "scope": "development",
+      "homepage": "https://github.com/parcel-bundler/lightningcss#readme"
+    },
+    {
+      "name": "lightningcss-win32-arm64-msvc",
       "version": "1.33.0",
       "license": "MPL-2.0",
       "scope": "development",

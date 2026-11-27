@@ -1,0 +1,7 @@
+# Install the platform binaries (rolldown, rollup, lightningcss, …) for every platform we build on,
+# not only the current one: the license report (ADR-027) then lists the same packages on Windows,
+# Linux CI and macOS, and `pnpm licenses:check` gives the same result everywhere.
+supportedArchitectures:
+  os: [win32, linux, darwin]
+  cpu: [x64, arm64]
+  libc: [glibc]

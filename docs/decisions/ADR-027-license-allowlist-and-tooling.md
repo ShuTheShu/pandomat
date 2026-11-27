@@ -25,3 +25,4 @@ CI license check step for npm and Gradle; negative test with a simulated forbidd
 
 ## History
 - Translated to English on 2026-11-26.
+- 2026-11-27: the first CI run on Linux found the report outdated, because `pnpm licenses list` sees only the installed platform binaries. `pnpm-workspace.yaml` now installs them for Windows, Linux and macOS (`supportedArchitectures`), so the report is the same everywhere (644 packages).
