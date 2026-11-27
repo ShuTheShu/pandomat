@@ -224,10 +224,17 @@ test('"Alle Gärten testen" unlocks after the selected world passed; passing all
 })
 
 test('a test is an animated run with adjustable speed; pause, resume and stop work', async ({ page }) => {
+  // The walker needs one move in the main garden: at „langsam“ its run lasts about a second (ADR-108).
+  // The page clock stands still while the test clicks, so no click can come after the run's end.
+  await page.clock.install()
+  const holdClock = async () => {
+    await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1000)
+  }
   await openLevel(page, L01)
   await buildWalker(page)
   await levelView(page, 'Aufgabe')
   await stage(page).getByLabel('Tempo').selectOption('slow')
+  await holdClock()
   await stage(page).getByRole('button', { name: '„Hauptgarten“ testen' }).click()
   // While the run plays: pause/stop instead of the test button, a step counter, no result yet.
   await expect(stage(page).getByRole('button', { name: 'Pause' })).toBeVisible()
@@ -237,12 +244,14 @@ test('a test is an animated run with adjustable speed; pause, resume and stop wo
   // The speed can be changed during the run.
   await stage(page).getByLabel('Tempo').selectOption('max')
   await stage(page).getByRole('button', { name: 'Fortsetzen' }).click()
+  await page.clock.resume()
   await expect(stage(page).locator('.result-banner')).toContainText('Bestanden!', { timeout: 20_000 })
 
   // A manual stop gives no result.
   await stage(page).getByRole('button', { name: 'Zurücksetzen' }).click()
   await stage(page).getByLabel('Tempo').selectOption('slow')
   await worldTab(page, 'Testgarten 2').click()
+  await holdClock()
   await stage(page).getByRole('button', { name: '„Testgarten 2“ testen' }).click()
   await stage(page).getByRole('button', { name: 'Stopp' }).click()
   await expect(stage(page).locator('.result-banner')).toHaveCount(0)

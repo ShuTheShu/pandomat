@@ -117,8 +117,11 @@ stateDiagram-v2
   of direct control stays.
 - **The clock.** `createSimulationStore` keeps one `setTimeout` only while the status is `running`
   and calls `tick()`, which calls `stepForward`. Each wait lasts one interval per action of the step
-  just made, at least one (`stepInterval(speed, actions)`), so the animation of every action fits
-  (tester feedback #27, [ADR-103](../decisions/ADR-103-editor-and-debugger-after-tester-feedback.md)).
+  just made (`stepInterval(speed, actions)`), so the animation of every action fits (tester feedback
+  #27, [ADR-103](../decisions/ADR-103-editor-and-debugger-after-tester-feedback.md)). Steps without an
+  action take no time: `tick()` runs on through them up to the next step with an action, which is
+  played; the first step follows „Start“ at once
+  ([ADR-108](../decisions/ADR-108-playback-paced-by-actions.md)). Every step is still recorded.
   Intervals range from 1000 ms to 60 ms per action; the fastest speed executes up to 500 steps per
   16 ms tick without animation (`SPEED_INTERVAL`, `MAX_STEPS_PER_TICK`). The engine step stays one
   atomic step; only its presentation takes longer.
@@ -154,7 +157,9 @@ branch; truncation forks a new branch, so older `History` values stay valid. The
 test is [`tests/integration/long-run.test.ts`](../../tests/integration/long-run.test.ts).
 
 The paw trail ([`trail.ts`](../../src/simulation/trail.ts)) is derived the same way: from the initial
-world and the recorded actions up to the shown step.
+world and the recorded actions up to the shown step. `stepTrails` continues the trail before a step
+action by action, so the animation of a step shows each mark when its move is played
+([ADR-108](../decisions/ADR-108-playback-paced-by-actions.md)).
 
 ## Level checker
 

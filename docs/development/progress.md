@@ -27,9 +27,29 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | Detailed introductions, actions one by one | Done (2026-11-26) for the web version | Log "Detailed introductions"; branch `feat/lessons`; PD-019, ADR-049 |
 | Review fixes, action sequences, English documentation | Done (2026-11-26) for the web version | Log "Review fixes, action sequences and English documentation"; branches `fix/review-findings`, `feat/action-sequences`, `docs/*`; PD-011 (rewritten), PD-032, PD-033, ADR-091–ADR-095 |
 | Tester feedback #1–#27 | Done (2026-11-27) for the web version | Log "Tester feedback #1–#27"; branches `fb/*`; PD-035–PD-038, ADR-102–ADR-106 |
+| Self-loop labels, playback paced by actions | Done (2026-11-27) for the web version | Log "Self-loop labels and playback paced by actions"; ADR-107, ADR-108 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-11-27 – Self-loop labels and playback paced by actions (ADR-107, ADR-108)
+
+**Reason:** Two open points of the tester-feedback round, raised again by the project owner: „Die Schleifen-Kante im Graphen kann ihre eigene Beschriftung kreuzen“ (the self-loop edge can cross its own label) and „Die Pfotenspur einer Regel mit mehreren Aktionen erscheint gleich zu Beginn des Schritts“ (the paw trail of a multi-action rule appears at the start of the step). The owner suggested treating several actions like several edges with one action each, and that edges without an action take no time.
+
+**Done:**
+
+- **Self-loops** (ADR-107): the label stands above its loop (anchored at its bottom), further loops of a state are arches around the measured labels inside them; label sizes are measured per diagram. Visual baseline `graph-three-states` updated.
+- **Playback** (ADR-108): one interval per action and none for a step without an action; such steps run on within the same tick, the first step follows „Start“ at once; the animation carries the paw trail after each action (`stepTrails`). Found while checking: the simulation view, mounted with the run, got its first animation before it had drawn anything and jumped to the last frame – `animate` now starts from the first frame.
+
+**Checks actually run:**
+
+| Command | Result |
+|---|---|
+| `pnpm check` | OK – 1015 tests; `validate_bundle.py` OK (108 ADRs) |
+| E2E, all six projects | 587 passed, 120 skipped (project guards), 1 failed: `levels.spec.ts` „a test is an animated run …“ in WebKit under full load – the L01 walker's run now lasts about one second at „langsam“, and the click on „Pause“ came too late. The test now holds the page clock while it clicks (`page.clock`); afterwards 24/24 (four repeats on each of the six projects) |
+| Screenshots in Chromium | a single loop with four actions and „zuletzt ausgeführt“, three stacked loops; a rule with three moves at „langsam“ every 230 ms (marks appear move by move, next step after three intervals) |
+
+**Open:** the fit view of the diagram does not include labels, so many stacked loops can reach beyond the fitted area (as before); the rest as in the next entry.
 
 ### 2026-11-27 – Tester feedback #1–#27 (PD-035–PD-038, ADR-102–ADR-106)
 
@@ -54,7 +74,7 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 
 **Open:**
 
-- Each branch reported minor points: the self-loop curve of the graph can cross its own label; the paw trail of a multi-action step is drawn at the start of the step; the open action palette closes when a tablet rotates; the turn icons of the direct-control buttons in L12 look small on phones; panda sprite SVG titles and `assets-manifest.json` still say „Osten“/„Welt“ (never shown); own levels made earlier keep their „Hauptwelt“ names (no migration, by design).
+- Each branch reported minor points: the self-loop curve of the graph can cross its own label and the paw trail of a multi-action step is drawn at the start of the step (both fixed in the entry above, ADR-107/ADR-108); the open action palette closes when a tablet rotates; the turn icons of the direct-control buttons in L12 look small on phones; panda sprite SVG titles and `assets-manifest.json` still say „Osten“/„Welt“ (never shown); own levels made earlier keep their „Hauptwelt“ names (no migration, by design).
 - From before: see the previous entry (L61 help-stage card, L50 guide, „Denk nach“ sections, screen-reader pass, trial with children, license, hosting, Android).
 
 ### 2026-11-26 – Further task types (PD-034, ADR-096–ADR-101)

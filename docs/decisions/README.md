@@ -73,7 +73,7 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 067 | [The service worker precaches the complete build; updates need one click](ADR-067-service-worker-precache-and-update.md) | Accepted |
 | 068 | [Panda sprites generated from shared vector shapes](ADR-068-generated-panda-sprites.md) | Accepted |
 | 069 | [Task texts are unambiguous and checked against all test worlds](ADR-069-unambiguous-task-texts.md) | Accepted |
-| 070 | [State diagram edges float between node borders and bend around other states](ADR-070-state-diagram-edge-routing.md) | Accepted |
+| 070 | [State diagram edges float between node borders and bend around other states](ADR-070-state-diagram-edge-routing.md) | Accepted (amended by ADR-107) |
 | 071 | [The learning path map is computed from data and drawn as a garden path](ADR-071-learning-path-map.md) | Accepted |
 | 072 | [Direct-control levels with difficulty 0](ADR-072-direct-control-levels.md) | Accepted |
 | 073 | [New optional format fields stay in schema version 1 until 1.0 is published](ADR-073-optional-fields-in-schema-version-1.md) | Accepted |
@@ -106,10 +106,12 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 100 | [Task type separate from the level mode; optional fields in schema v1](ADR-100-task-type-separate-from-mode.md) | Accepted |
 | 101 | [State limit and split tool as level options](ADR-101-state-limit-and-split-tool-as-level-options.md) | Accepted |
 | 102 | [Learn flow after tester feedback – page kinds, scroll position, optional guides and demo, task on top](ADR-102-learn-flow-after-tester-feedback.md) | Accepted |
-| 103 | [Program editor and debugger after the tester feedback of 2026-11-26](ADR-103-editor-and-debugger-after-tester-feedback.md) | Accepted |
+| 103 | [Program editor and debugger after the tester feedback of 2026-11-26](ADR-103-editor-and-debugger-after-tester-feedback.md) | Accepted (amended by ADR-108) |
 | 104 | [One question card, „Erst alle, dann Lauf“, and cells chosen on the world](ADR-104-one-question-card-and-cells-on-the-world.md) | Accepted |
 | 105 | [Sensors a level withholds (`allowedSensors`)](ADR-105-sensors-a-level-withholds.md) | Accepted |
 | 106 | [Test-world names are not part of the level semantics](ADR-106-test-world-names-outside-level-semantics.md) | Accepted |
+| 107 | [Self-loop labels stand above their loop; further loops arch around them](ADR-107-self-loop-labels-above-their-loop.md) | Accepted |
+| 108 | [Playback paced by actions – steps without an action take no time, the paw trail grows per action](ADR-108-playback-paced-by-actions.md) | Accepted |
 
 ## How to write an ADR
 

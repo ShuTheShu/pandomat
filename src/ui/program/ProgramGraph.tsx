@@ -22,7 +22,17 @@ import {
   type NodeProps,
 } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
-import { useEffect, useMemo, useRef, useState, type RefObject } from 'react'
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type RefObject,
+} from 'react'
 import type { AcceptorContext } from '../../core/acceptor'
 import { missingCases } from '../../core/automaton-commands'
 import type { Diagnostic } from '../../core/diagnostics'
@@ -45,7 +55,15 @@ import { Icon } from '../icons'
 import { ChangedBadge, LockedBadge } from './controls'
 import { useEditAccess, type EditAccess } from './edit-access'
 import { symbolLabel } from './acceptor-labels'
-import { edgeLanes, floatingGeometry, selfLoopGeometry, type Box } from './edge-geometry'
+import {
+  edgeLanes,
+  ESTIMATED_LABEL,
+  floatingGeometry,
+  innerLoops,
+  selfLoopGeometry,
+  type Box,
+  type LabelSize,
+} from './edge-geometry'
 import type { ActiveMarks } from './TransitionTable'
 
 // eslint-disable-next-line @typescript-eslint/consistent-type-definitions -- React Flow data needs a type alias (index signature)
@@ -87,6 +105,8 @@ type RuleEdgeData = {
   /** Index among the self-loops of one state. */
   loop: number
   selfLoop: boolean
+  /** Self-loops: ids of the loops of the same state that this loop arches over. */
+  innerLoops: readonly string[]
   onSelect: () => void
   locked?: boolean
   changed?: boolean
@@ -171,6 +191,71 @@ function nodeBox(node: InternalNode | undefined): Box | undefined {
   return { x, y, width: node.measured.width ?? 0, height: node.measured.height ?? 0 }
 }
 
+/**
+ * Measured sizes of the self-loop labels of one diagram: an outer loop arches around the labels of
+ * the inner ones, whose height depends on the text (ADR-107).
+ */
+class LabelSizes {
+  private readonly sizes = new Map<string, LabelSize>()
+  private readonly listeners = new Set<() => void>()
+  get(id: string): LabelSize | undefined {
+    return this.sizes.get(id)
+  }
+  set(id: string, size: LabelSize): void {
+    const old = this.sizes.get(id)
+    if (old?.width === size.width && old.height === size.height) return
+    this.sizes.set(id, size)
+    for (const listener of this.listeners) listener()
+  }
+  readonly subscribe = (listener: () => void): (() => void) => {
+    this.listeners.add(listener)
+    return () => {
+      this.listeners.delete(listener)
+    }
+  }
+}
+
+const LabelSizeContext = createContext<LabelSizes | undefined>(undefined)
+
+/** Sizes of the given labels; re-renders only when one of them changes. */
+function useLabelSizes(ids: readonly string[]): LabelSize[] {
+  const sizes = useContext(LabelSizeContext)
+  // A string snapshot compares by value, so unrelated label changes do not re-render.
+  useSyncExternalStore(sizes?.subscribe ?? NO_SUBSCRIPTION, () =>
+    ids
+      .map((id) => {
+        const s = sizes?.get(id)
+        return s === undefined ? '' : `${String(s.width)}x${String(s.height)}`
+      })
+      .join(';'),
+  )
+  return ids.map((id) => sizes?.get(id) ?? ESTIMATED_LABEL)
+}
+
+const NO_SUBSCRIPTION = () => () => undefined
+const NO_LOOPS: readonly string[] = []
+
+/** Reports the size of a self-loop label (layout size, independent of the diagram zoom). */
+function useMeasuredLabel(id: string, active: boolean): RefObject<HTMLButtonElement | null> {
+  const ref = useRef<HTMLButtonElement>(null)
+  const sizes = useContext(LabelSizeContext)
+  useLayoutEffect(() => {
+    const element = ref.current
+    if (!active || element === null || sizes === undefined) return
+    const report = () => {
+      sizes.set(id, { width: element.offsetWidth, height: element.offsetHeight })
+    }
+    report()
+    if (typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(report)
+    observer.observe(element)
+    return () => {
+      observer.disconnect()
+    }
+  }, [id, active, sizes])
+  return ref
+}
+
 function RuleEdgeView(props: EdgeProps<RuleEdge>) {
   const { id, source, target, data, markerEnd, selected } = props
   const sourceBox = nodeBox(useInternalNode(source))
@@ -181,10 +266,15 @@ function RuleEdgeView(props: EdgeProps<RuleEdge>) {
       ? []
       : [{ x: n.position.x, y: n.position.y, width: n.measured.width, height: n.measured.height ?? 0 }],
   )
+  const selfLoop = data?.selfLoop === true
+  const inner = useLabelSizes(data?.innerLoops ?? NO_LOOPS)
+  const labelRef = useMeasuredLabel(id, selfLoop)
   if (data === undefined || sourceBox === undefined || targetBox === undefined) return null
-  const { path, labelX, labelY } = data.selfLoop
-    ? selfLoopGeometry(sourceBox, data.loop)
+  const { path, labelX, labelY } = selfLoop
+    ? selfLoopGeometry(sourceBox, inner)
     : floatingGeometry(sourceBox, targetBox, data.lane, data.flip, obstacles)
+  // A self-loop's label stands on top of the loop; other labels sit centred on their edge.
+  const anchor = selfLoop ? 'translate(-50%, -100%)' : 'translate(-50%, -50%)'
   const className = `rule-edge${data.error ? ' has-error' : ''}${data.last ? ' is-last' : ''}${selected ? ' is-selected' : ''}`
   return (
     <>
@@ -197,9 +287,10 @@ function RuleEdgeView(props: EdgeProps<RuleEdge>) {
       />
       <EdgeLabelRenderer>
         <button
+          ref={labelRef}
           type="button"
           className={`edge-label nodrag nopan${data.error ? ' has-error' : ''}${data.last ? ' is-last' : ''}${selected ? ' is-selected' : ''}`}
-          style={{ transform: `translate(-50%, -50%) translate(${String(labelX)}px, ${String(labelY)}px)` }}
+          style={{ transform: `${anchor} translate(${String(labelX)}px, ${String(labelY)}px)` }}
           onClick={data.onSelect}
         >
           <span className="edge-title">
@@ -216,10 +307,10 @@ function RuleEdgeView(props: EdgeProps<RuleEdge>) {
   )
 }
 
-// Room for HTML edge labels (not part of the node bounds); self-loop labels sit high above nodes.
+// Room for HTML edge labels (not part of the node bounds); self-loop labels stand above their loop.
 const FIT_OPTIONS = {
   maxZoom: 1,
-  padding: { top: '110px', bottom: '40px', left: '70px', right: '70px' },
+  padding: { top: '140px', bottom: '40px', left: '70px', right: '70px' },
 } as const
 
 /** Fits the diagram once nodes are measured and whenever states are added or removed. */
@@ -345,6 +436,7 @@ function acceptorEdges(props: BuildProps, acceptor: NonNullable<Props['acceptor'
     .map((g) => g[0])
     .filter((x): x is Transition => x !== undefined)
   const lanes = edgeLanes(representatives)
+  const loops = innerLoops(representatives)
   return [...groups.values()].flatMap((group) => {
     const first = group[0]
     if (first === undefined) return []
@@ -373,6 +465,7 @@ function acceptorEdges(props: BuildProps, acceptor: NonNullable<Props['acceptor'
           last: active.transitionId !== undefined && ids.includes(active.transitionId),
           ...(lanes.get(first.id) ?? { lane: 0, flip: false, loop: 0 }),
           selfLoop: first.from === first.to,
+          innerLoops: loops.get(first.id) ?? NO_LOOPS,
           onSelect: () => {
             store.getState().select({ kind: 'transition', id: first.id })
           },
@@ -391,6 +484,7 @@ function buildEdges(props: BuildProps): RuleEdge[] {
   if (props.acceptor !== undefined) return acceptorEdges(props, props.acceptor)
   const overlaps = overlappingRules(diagnostics)
   const lanes = edgeLanes(automaton.transitions)
+  const loops = innerLoops(automaton.transitions)
   return automaton.transitions.map((tr) => {
     const geometry = lanes.get(tr.id) ?? { lane: 0, flip: false, loop: 0 }
     const title = t('program.rule', { n: ruleNumber(automaton, tr) })
@@ -409,6 +503,7 @@ function buildEdges(props: BuildProps): RuleEdge[] {
         last: active.transitionId === tr.id,
         ...geometry,
         selfLoop: tr.from === tr.to,
+        innerLoops: loops.get(tr.id) ?? NO_LOOPS,
         onSelect: () => {
           store.getState().select({ kind: 'transition', id: tr.id })
         },
@@ -457,6 +552,7 @@ export function ProgramGraph(props: Props) {
   const nodes = local.nodes
   const [wheelHint, showWheelHint] = useWheelHint()
   const wrapper = useRef<HTMLDivElement>(null)
+  const [labelSizes] = useState(() => new LabelSizes())
   useOneFingerScroll(wrapper)
   const setNodes = (update: (current: GraphNode[]) => GraphNode[]) => {
     setLocal((s) => ({ nodes: update(s.nodes), source: s.source }))
@@ -472,60 +568,62 @@ export function ProgramGraph(props: Props) {
         if (!isZoomWheel(e)) showWheelHint()
       }}
     >
-      <ReactFlow<GraphNode, RuleEdge>
-        nodes={nodes}
-        edges={edges}
-        nodeTypes={nodeTypes}
-        edgeTypes={edgeTypes}
-        minZoom={0.2}
-        maxZoom={2}
-        // A plain wheel scrolls the page; Ctrl/⌘ + wheel or a pinch zooms (ADR-038).
-        zoomOnScroll={false}
-        panOnScroll={false}
-        preventScrolling={false}
-        zoomActivationKeyCode={['Control', 'Meta']}
-        deleteKeyCode={null}
-        // Read-only programs: nodes stay where they are; rules are drawn only where they may be added.
-        nodesDraggable={!access.readOnly}
-        nodesConnectable={access.kind('addRules')}
-        nodesFocusable
-        edgesFocusable
-        ariaLabelConfig={{
-          'node.a11yDescription.default': t('graph.nodeDescription'),
-          'node.a11yDescription.keyboardDisabled': t('graph.nodeDescriptionKeyboardDisabled'),
-          'node.a11yDescription.ariaLiveMessage': ({ direction }) => t('graph.nodeMoved', { direction }),
-          'edge.a11yDescription.default': t('graph.edgeDescription'),
-          'controls.ariaLabel': t('graph.controls'),
-          'controls.zoomIn.ariaLabel': t('graph.zoomIn'),
-          'controls.zoomOut.ariaLabel': t('graph.zoomOut'),
-          'controls.fitView.ariaLabel': t('graph.fitView'),
-          'controls.interactive.ariaLabel': t('graph.interactive'),
-          'handle.ariaLabel': t('graph.handle'),
-        }}
-        onNodesChange={(changes: NodeChangeset<GraphNode>) => {
-          setNodes((current) => changes.applyTo(current))
-        }}
-        onNodeDragStop={(_event, node) => {
-          store.getState().moveNode(node.id, node.position)
-        }}
-        onNodeClick={(_event, node) => {
-          if (node.type === 'state') store.getState().select({ kind: 'state', id: node.id })
-        }}
-        onEdgeClick={(_event, edge) => {
-          store.getState().select({ kind: 'transition', id: edge.id })
-        }}
-        onPaneClick={() => {
-          store.getState().select(undefined)
-        }}
-        onConnect={(connection) => {
-          if (access.state(connection.source, 'addRules'))
-            store.getState().addTransition(connection.source, connection.target)
-        }}
-      >
-        <AutoFit count={nodes.length} />
-        <Background gap={24} size={1.5} />
-        <Controls showInteractive={false} />
-      </ReactFlow>
+      <LabelSizeContext.Provider value={labelSizes}>
+        <ReactFlow<GraphNode, RuleEdge>
+          nodes={nodes}
+          edges={edges}
+          nodeTypes={nodeTypes}
+          edgeTypes={edgeTypes}
+          minZoom={0.2}
+          maxZoom={2}
+          // A plain wheel scrolls the page; Ctrl/⌘ + wheel or a pinch zooms (ADR-038).
+          zoomOnScroll={false}
+          panOnScroll={false}
+          preventScrolling={false}
+          zoomActivationKeyCode={['Control', 'Meta']}
+          deleteKeyCode={null}
+          // Read-only programs: nodes stay where they are; rules are drawn only where they may be added.
+          nodesDraggable={!access.readOnly}
+          nodesConnectable={access.kind('addRules')}
+          nodesFocusable
+          edgesFocusable
+          ariaLabelConfig={{
+            'node.a11yDescription.default': t('graph.nodeDescription'),
+            'node.a11yDescription.keyboardDisabled': t('graph.nodeDescriptionKeyboardDisabled'),
+            'node.a11yDescription.ariaLiveMessage': ({ direction }) => t('graph.nodeMoved', { direction }),
+            'edge.a11yDescription.default': t('graph.edgeDescription'),
+            'controls.ariaLabel': t('graph.controls'),
+            'controls.zoomIn.ariaLabel': t('graph.zoomIn'),
+            'controls.zoomOut.ariaLabel': t('graph.zoomOut'),
+            'controls.fitView.ariaLabel': t('graph.fitView'),
+            'controls.interactive.ariaLabel': t('graph.interactive'),
+            'handle.ariaLabel': t('graph.handle'),
+          }}
+          onNodesChange={(changes: NodeChangeset<GraphNode>) => {
+            setNodes((current) => changes.applyTo(current))
+          }}
+          onNodeDragStop={(_event, node) => {
+            store.getState().moveNode(node.id, node.position)
+          }}
+          onNodeClick={(_event, node) => {
+            if (node.type === 'state') store.getState().select({ kind: 'state', id: node.id })
+          }}
+          onEdgeClick={(_event, edge) => {
+            store.getState().select({ kind: 'transition', id: edge.id })
+          }}
+          onPaneClick={() => {
+            store.getState().select(undefined)
+          }}
+          onConnect={(connection) => {
+            if (access.state(connection.source, 'addRules'))
+              store.getState().addTransition(connection.source, connection.target)
+          }}
+        >
+          <AutoFit count={nodes.length} />
+          <Background gap={24} size={1.5} />
+          <Controls showInteractive={false} />
+        </ReactFlow>
+      </LabelSizeContext.Provider>
       <WheelHint visible={wheelHint} />
     </div>
   )

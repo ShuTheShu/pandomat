@@ -14,16 +14,25 @@ export interface TrailMark extends Cell {
 /** At most this many marks are kept (the most recent ones); long runs stay cheap to draw. */
 export const TRAIL_MAX = 300
 
-/** Cells the panda walked off, oldest first; a cell visited twice keeps its latest mark. */
-export function trailOf(initial: World, actions: readonly ActionId[]): TrailMark[] {
+const keyOf = (cell: Cell) => `${String(cell.x)},${String(cell.y)}`
+
+/**
+ * Cells the panda walked off, oldest first; a cell visited twice keeps its latest mark. `earlier`
+ * continues a trail that ended in `initial` (the marks of the steps before).
+ */
+export function trailOf(
+  initial: World,
+  actions: readonly ActionId[],
+  earlier: readonly TrailMark[] = [],
+): TrailMark[] {
   let cell: Cell = initial.panda
   let direction = initial.panda.direction
-  const marks = new Map<string, TrailMark>()
+  const marks = new Map<string, TrailMark>(earlier.map((m) => [keyOf(m), m]))
   for (const action of actions) {
     if (action === 'turnLeft') direction = turnLeft(direction)
     else if (action === 'turnRight') direction = turnRight(direction)
     else if (action === 'move') {
-      const key = `${String(cell.x)},${String(cell.y)}`
+      const key = keyOf(cell)
       marks.delete(key)
       marks.set(key, { x: cell.x, y: cell.y, direction })
       cell = neighbor(initial, cell, direction)
@@ -38,4 +47,17 @@ export function runTrail(run: Run): TrailMark[] {
   for (let step = 1; step <= run.snapshot.step; step++)
     actions.push(...(recordAt(run.history, step)?.actions ?? []))
   return trailOf(run.config.initialWorld, actions)
+}
+
+/**
+ * The trail while one step is played action by action (owner feedback 2026-11-27, ADR-108): entry i
+ * is the trail after the first i actions of the step, starting from the trail `before` it in
+ * `world`. The last entry equals the trail after the step.
+ */
+export function stepTrails(
+  before: readonly TrailMark[],
+  world: World,
+  actions: readonly ActionId[],
+): TrailMark[][] {
+  return Array.from({ length: actions.length + 1 }, (_, i) => trailOf(world, actions.slice(0, i), before))
 }

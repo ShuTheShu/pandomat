@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import {
   edgeLanes,
+  ESTIMATED_LABEL,
   floatingGeometry,
+  innerLoops,
   LABEL_HEIGHT,
   LABEL_WIDTH,
   selfLoopGeometry,
@@ -76,10 +78,77 @@ describe('edge geometry (owner feedback: labels of parallel edges must not overl
     expect(end.y).toBeCloseTo(b.y, 0) // enters through the top
   })
 
-  it('stacked self-loop labels keep at least a label height apart', () => {
-    const first = selfLoopGeometry(box(0, 0), 0)
-    const second = selfLoopGeometry(box(0, 0), 1)
-    expect(first.labelY - second.labelY).toBeGreaterThanOrEqual(LABEL_HEIGHT)
+  it('ids of the loops inside each self-loop, per state', () => {
+    const loops = innerLoops([
+      { id: 'a', from: 's1', to: 's1' },
+      { id: 'x', from: 's1', to: 's2' },
+      { id: 'b', from: 's1', to: 's1' },
+      { id: 'c', from: 's2', to: 's2' },
+      { id: 'd', from: 's1', to: 's1' },
+    ])
+    expect(Object.fromEntries(loops)).toEqual({ a: [], b: ['a'], c: [], d: ['a', 'b'] })
+  })
+})
+
+/** Points of a path: every number pair (end and control points). */
+function points(path: string): { x: number; y: number }[] {
+  const n = path.match(/-?\d+(\.\d+)?/g)?.map(Number) ?? []
+  return Array.from({ length: n.length / 2 }, (_, i) => ({ x: n[2 * i] ?? 0, y: n[2 * i + 1] ?? 0 }))
+}
+
+/** Samples the drop-shaped first loop "M s C c1, c2, e". */
+function dropSamples(path: string): { x: number; y: number }[] {
+  const [s, c1, c2, e] = points(path)
+  if (s === undefined || c1 === undefined || c2 === undefined || e === undefined) return []
+  return Array.from({ length: 41 }, (_, i) => {
+    const t = i / 40
+    const u = 1 - t
+    const f = (a: number, b: number, c: number, d: number) =>
+      u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d
+    return { x: f(s.x, c1.x, c2.x, e.x), y: f(s.y, c1.y, c2.y, e.y) }
+  })
+}
+
+describe('self-loops never cross a label (owner feedback 2026-11-27, ADR-107)', () => {
+  const state = box(0, 200)
+  const tall = { width: 180, height: 90 } // a rule with several actions and a badge
+
+  it('the label of the first loop stands above the loop, whatever its height', () => {
+    const loop = selfLoopGeometry(state)
+    const samples = dropSamples(loop.path)
+    // labelY is the bottom of the label (anchored there in the page).
+    expect(Math.min(...samples.map((p) => p.y))).toBeGreaterThan(loop.labelY)
+    expect(loop.apex).toBeCloseTo(Math.min(...samples.map((p) => p.y)), 0)
+    expect(Math.max(...samples.map((p) => Math.abs(p.x - 75)))).toBeLessThanOrEqual(loop.halfWidth)
+    // Both ends on the top border of the state.
+    expect(samples[0]?.y).toBe(200)
+    expect(samples.at(-1)?.y).toBe(200)
+  })
+
+  it('every further loop is an arch around the loops and labels inside it', () => {
+    const sizes = [tall, { width: 120, height: 40 }, ESTIMATED_LABEL]
+    for (let k = 1; k <= sizes.length; k++) {
+      const inner = sizes.slice(0, k)
+      const before = selfLoopGeometry(state, inner.slice(0, -1))
+      const label = inner.at(-1) ?? ESTIMATED_LABEL
+      const arch = selfLoopGeometry(state, inner)
+      const pts = points(arch.path)
+      // Its own label stands on top of it.
+      expect(Math.min(...pts.map((p) => p.y))).toBe(arch.apex)
+      expect(arch.labelY).toBeLessThan(arch.apex)
+      // It passes above and beside the inner loop's label and the inner loop.
+      expect(arch.apex).toBeLessThan(before.labelY - label.height)
+      expect(arch.halfWidth).toBeGreaterThan(Math.max(label.width / 2, before.halfWidth))
+      expect(Math.max(...pts.map((p) => Math.abs(p.x - 75)))).toBe(arch.halfWidth)
+      expect(pts[0]?.y).toBe(200)
+      expect(pts.at(-1)?.y).toBe(200)
+    }
+  })
+
+  it('a taller inner label lifts the arch around it', () => {
+    const low = selfLoopGeometry(state, [{ width: 150, height: 40 }])
+    const high = selfLoopGeometry(state, [{ width: 150, height: 90 }])
+    expect(low.apex - high.apex).toBe(50)
   })
 })
 

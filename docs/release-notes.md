@@ -36,6 +36,9 @@ The app is in German. UI labels are quoted exactly as they appear in the app, wi
 - In „Was passiert?“ (What happens?) levels the debugger appears only after „Prüfen“ (Check) or „Ich weiß es nicht – zeig es mir“ (I don't know – show me).
 - **Changing the program or the garden during a test resets the debugger** (ADR-103): the run is discarded, the debugger says „Programm oder Garten geändert: Der Debugger fängt wieder von vorn an.“ (Program or garden changed: the debugger starts over.), and the next test uses the changed program. The „Veraltet“ (stale) run is gone.
 - **Several actions are played one after another** (ADR-103): a rule with three actions takes as long as three single actions; it is still one step, and „Einzelschritt“ (Single step) runs the whole rule. With „Bewegung reduzieren“ (Reduce motion) the actions appear one by one without gliding.
+- **Steps without an action take no time** (ADR-108): a running test goes straight on to the next rule with an action, and the first step follows „Start“ at once; the debugger still lists every step, and „Einzelschritt“ (Single step) still stops after each one.
+- **Bug fixed – paw trail:** in a rule with several moves all paw prints appeared at the start of the step, ahead of the panda; now each appears with its move (ADR-108).
+- **Bug fixed – self-loops in the graph:** the label of a rule that leads back to its own state covered its loop; now the label stands above the loop, and further loops of the state arch around the labels inside them (ADR-107).
 - **Bug fixed:** going back in the history to the last step of a finished run showed it as paused and offered „Einzelschritt“ (Single step) and „Start“; that caused errors after the stop, an extra step beyond the step limit, and lost the error message or verdict. The end of the run is now shown again as it was.
 
 ### Storage and safety

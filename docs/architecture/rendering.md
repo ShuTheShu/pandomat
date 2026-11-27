@@ -79,10 +79,11 @@ sequenceDiagram
   participant L as layout.ts
   Sim->>Sim: stepForward, then stepFrames(before, run)
   Note over Sim: frames = world before and after each action
-  Sim-->>Pane: run.snapshot and animation (id, step, frames)
+  Sim-->>Pane: run.snapshot and animation (id, step, frames, trails)
   Pane->>View: world, animation if it belongs to the shown step
-  View->>R: animate(frames, actionMs × actions, base, stills)
+  View->>R: animate(frames, actionMs × actions, base, stills, trails)
   loop requestAnimationFrame until duration is over
+    R->>R: paw trail after action i+1 (trails), when segment i begins
     R->>L: interpolateFrame(frame i, frame i+1, k, or 1 for stills)
     L-->>R: placements with panda motion
   end
@@ -93,8 +94,10 @@ sequenceDiagram
   to build one frame per action. `WorldView` gives each action the same time
   (`actionAnimationMs(speed)`, 80 % of the interval), so a step with n actions plays them one after
   another in n times the time of one; the clock waits as long before the next step
-  ([ADR-103](../decisions/ADR-103-editor-and-debugger-after-tester-feedback.md)). Direct control
-  produces a two-frame animation per action.
+  ([ADR-103](../decisions/ADR-103-editor-and-debugger-after-tester-feedback.md)); a step without an
+  action is not played and takes no time ([ADR-108](../decisions/ADR-108-playback-paced-by-actions.md)).
+  A renderer that has drawn nothing yet starts from the first frame. Direct control produces a
+  two-frame animation per action.
 - `interpolateFrame` moves the panda between cells, lets picked blossoms travel to the panda and
   fade, lets placed ones appear and travel to their anchor, and switches the panda view halfway
   through a turn. `pandaMotion` adds walking, pushing and bending poses.
@@ -104,7 +107,9 @@ sequenceDiagram
   the celebration is skipped: a single action shows its last frame directly; a step with several
   actions shows each action's result as a still picture at its time (`animate(…, stills = true)`).
 - Paw prints come from `simulationTrail` (see [simulation.md](simulation.md#history-checkpoints-and-replay)),
-  drawn by `pawPrints` with fading alpha.
+  drawn by `pawPrints` with fading alpha. While a step is played, the animation's `trails` (one per
+  frame) replace it, so each mark appears with its move
+  ([ADR-108](../decisions/ADR-108-playback-paced-by-actions.md)).
 
 ## World editor
 
@@ -143,7 +148,9 @@ licensed `@xyflow/react` core; no Pro templates are used
   Acceptor nodes show the accepting double border or the end-of-word flag, depending on the help stage.
 - **Edges** use custom floating geometry ([`edge-geometry.ts`](../../src/ui/program/edge-geometry.ts)):
   they run between node centres and are clipped at node borders; parallel and opposite edges get
-  separate lanes; self-loops are stacked above their node. Labels summarise conditions and the action sequence, comma-separated
+  separate lanes; self-loops are stacked above their node with the label on top of each loop, and
+  every further loop arches around the measured labels inside it
+  ([ADR-107](../decisions/ADR-107-self-loop-labels-above-their-loop.md)). Labels summarise conditions and the action sequence, comma-separated
   ([`labels.ts`](../../src/ui/program/labels.ts)).
 - **Editing.** Selecting a node or edge opens `SelectionDetails`, which uses the same controls as the
   table. Dragging a node calls `moveNode` on drag stop.

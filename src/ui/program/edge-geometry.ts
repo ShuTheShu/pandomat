@@ -124,19 +124,96 @@ export function floatingGeometry(
   }
 }
 
-/** Self-loops leave and enter the top of their state; stacked ones keep a label height apart. */
-export function selfLoopGeometry(box: Box, loop: number): EdgeGeometry {
+/** Size of a rule label in diagram units (measured in the page, or the estimate above). */
+export interface LabelSize {
+  readonly width: number
+  readonly height: number
+}
+
+export const ESTIMATED_LABEL: LabelSize = { width: LABEL_WIDTH, height: LABEL_HEIGHT }
+
+/** Geometry of a self-loop: its label stands on top of the loop (anchored at its bottom centre). */
+export interface LoopGeometry extends EdgeGeometry {
+  /** Highest point of the loop. */
+  readonly apex: number
+  /** How far the loop reaches to each side of the state's centre. */
+  readonly halfWidth: number
+}
+
+/** Room between the top of a loop and the bottom of its label. */
+export const LOOP_LABEL_GAP = 6
+/** The innermost loop: a small drop shape; both controls at -lift make it peak at 0.75 · lift. */
+const DROP_LIFT = 64
+const DROP_FOOT = 24
+const DROP_SPREAD = 70
+/** The drop reaches about this far to each side (maximum of its cubic). */
+const DROP_HALF_WIDTH = 40
+/** Room between an arch and the loops and labels inside it. */
+const ARCH_MARGIN = 14
+const ARCH_CORNER = 18
+/** Height of the curved foot that leads from the state to the arch's straight side. */
+const ARCH_FOOT_HEIGHT = 24
+
+/**
+ * Self-loops leave and enter the top of their state (owner feedback 2026-11-27, ADR-107: the loop ran
+ * through its own label). The label stands above the loop, so the loop is always visible whatever the label's
+ * height. The first loop of a state is a small drop; every further loop is an arch around the loops
+ * and labels before it (`inner`: their label sizes, innermost first), so no loop crosses any label.
+ */
+export function selfLoopGeometry(box: Box, inner: readonly LabelSize[] = []): LoopGeometry {
   const c = centre(box)
   const top = box.y
-  const lift = 80 + loop * ((LABEL_HEIGHT + LANE_GAP) / 0.75)
-  const sx = c.x + 24
-  const tx = c.x - 24
-  return {
-    path: `M ${fmt(sx)} ${fmt(top)} C ${fmt(sx + 70)} ${fmt(top - lift)}, ${fmt(tx - 70)} ${fmt(top - lift)}, ${fmt(tx)} ${fmt(top)}`,
-    labelX: c.x,
-    // A cubic with both controls at -lift peaks at 0.75 * lift.
-    labelY: top - lift * 0.75,
+  let apex = top - DROP_LIFT * 0.75
+  let halfWidth = DROP_HALF_WIDTH
+  for (const label of inner) {
+    const regionTop = apex - LOOP_LABEL_GAP - label.height
+    apex = regionTop - ARCH_MARGIN
+    halfWidth = Math.max(halfWidth, label.width / 2) + ARCH_MARGIN
   }
+  const label = { labelX: c.x, labelY: apex - LOOP_LABEL_GAP, apex, halfWidth }
+  if (inner.length === 0) {
+    const sx = c.x + DROP_FOOT
+    const tx = c.x - DROP_FOOT
+    const lift = top - DROP_LIFT
+    return {
+      path: `M ${fmt(sx)} ${fmt(top)} C ${fmt(sx + DROP_SPREAD)} ${fmt(lift)}, ${fmt(tx - DROP_SPREAD)} ${fmt(lift)}, ${fmt(tx)} ${fmt(top)}`,
+      ...label,
+    }
+  }
+  // Feet a little apart per loop, so the arrows of stacked loops do not coincide.
+  const foot = Math.max(0, Math.min(DROP_FOOT + 18 * inner.length, box.width / 2 - 6))
+  const right = c.x + halfWidth
+  const left = c.x - halfWidth
+  const shoulder = top - ARCH_FOOT_HEIGHT
+  const p = (x: number, y: number) => `${fmt(x)} ${fmt(y)}`
+  return {
+    path: [
+      `M ${p(c.x + foot, top)}`,
+      `C ${p(c.x + foot, top - 14)}, ${p(right, top - 10)}, ${p(right, shoulder)}`,
+      `L ${p(right, apex + ARCH_CORNER)}`,
+      `Q ${p(right, apex)} ${p(right - ARCH_CORNER, apex)}`,
+      `L ${p(left + ARCH_CORNER, apex)}`,
+      `Q ${p(left, apex)} ${p(left, apex + ARCH_CORNER)}`,
+      `L ${p(left, shoulder)}`,
+      `C ${p(left, top - 10)}, ${p(c.x - foot, top - 14)}, ${p(c.x - foot, top)}`,
+    ].join(' '),
+    ...label,
+  }
+}
+
+/** Per self-loop: the ids of the loops of the same state inside it (innermost first). */
+export function innerLoops(
+  transitions: readonly { readonly id: string; readonly from: string; readonly to: string }[],
+): Map<string, readonly string[]> {
+  const byState = new Map<string, string[]>()
+  const result = new Map<string, readonly string[]>()
+  for (const tr of transitions) {
+    if (tr.from !== tr.to) continue
+    const before = byState.get(tr.from) ?? []
+    result.set(tr.id, [...before])
+    byState.set(tr.from, [...before, tr.id])
+  }
+  return result
 }
 
 /** Lane, orientation and loop index per transition. */

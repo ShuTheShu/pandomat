@@ -126,7 +126,13 @@ export function WorldView(props: WorldViewProps) {
       // One action after another (#27, ADR-103). Reduced motion: no gliding, but the actions of a
       // step still appear one by one as still pictures.
       const actions = Math.max(1, animation.frames.length - 1)
-      renderer.animate(animation.frames, animationMs * actions, base, prefersReducedMotion())
+      renderer.animate(
+        animation.frames,
+        animationMs * actions,
+        base,
+        prefersReducedMotion(),
+        animation.trails,
+      )
     } else {
       renderer.setState({ ...base, world })
     }

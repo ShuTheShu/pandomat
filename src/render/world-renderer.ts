@@ -175,37 +175,59 @@ export class WorldRenderer {
    * Animates one simulation step through its per-action frames, one action after another in equal
    * parts of `durationMs` (visual guidelines: smooth but logically discrete steps; ADR-103). With
    * `stills` (reduced motion) nothing glides: each action's result appears at its time. Ends exactly
-   * on the last frame; a new setState cancels it.
+   * on the last frame; a new setState cancels it. `trails` (one per frame) lets the paw marks appear
+   * action by action, each when its action starts (ADR-108); without it `base.trail` is shown.
    */
   animate(
     frames: readonly World[],
     durationMs: number,
     base: Omit<RendererState, 'world'>,
     stills = false,
+    trails?: readonly (readonly PawMark[])[],
   ): void {
+    const first = frames[0]
     const last = frames.at(-1)
-    if (last === undefined) return
-    const sameSize = this.state?.world.width === last.width && this.state.world.height === last.height
+    if (first === undefined || last === undefined) return
     // A single action under reduced motion has nothing to show in between.
-    if (frames.length < (stills ? 3 : 2) || durationMs <= 0 || !sameSize) {
+    if (
+      frames.length < (stills ? 3 : 2) ||
+      durationMs <= 0 ||
+      first.width !== last.width ||
+      first.height !== last.height
+    ) {
       this.setState({ ...base, world: last })
       return
     }
+    // A scene that has shown nothing yet (the simulation view appears with the first step, which
+    // follows at once, ADR-108) or another size starts from the first frame, with a fitting camera.
+    const shown = this.state?.world
+    if (shown?.width !== first.width || shown.height !== first.height)
+      this.setState({ ...base, world: first })
     this.cancelAnimation()
-    this.state = { ...base, world: last }
+    const final: RendererState = { ...base, world: last }
+    // The trail while action `index` plays: the marks up to and including that action.
+    const showTrail = (index: number) => {
+      const trail = trails?.[index + 1]
+      this.state = trail === undefined ? final : { ...final, trail }
+      this.drawTrail()
+    }
+    this.state = final
     this.drawGround()
     this.drawMark()
-    this.drawTrail()
+    showTrail(0)
     this.drawCursor()
     // The reaction appears once the step has been played.
     this.emoteGraphic.clear()
     const ghosts = layoutWorld(last, TILE).filter((p) => p.ghost)
     const segments = frames.length - 1
+    let shownSegment = 0
     const startTime = performance.now()
     const frame = (now: number) => {
       const elapsed = Math.min(1, (now - startTime) / durationMs)
       if (elapsed >= 1) {
         this.animationHandle = undefined
+        this.state = final
+        this.drawTrail()
         this.drawPlacements(layoutWorld(last, TILE))
         this.drawEmote()
         this.render()
@@ -216,6 +238,10 @@ export class WorldRenderer {
       }
       const position = elapsed * segments
       const index = Math.min(segments - 1, Math.floor(position))
+      if (index !== shownSegment) {
+        shownSegment = index
+        showTrail(index)
+      }
       this.showFrame(frames[index], frames[index + 1], stills ? 1 : easeInOut(position - index), ghosts)
       this.animationHandle = requestAnimationFrame(frame)
     }

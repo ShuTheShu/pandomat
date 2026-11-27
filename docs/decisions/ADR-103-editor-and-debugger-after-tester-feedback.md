@@ -47,7 +47,7 @@ Until now a change during a run kept the run as „Veraltet“ (stale, PD-006): 
 Tester: „Beim „Testen“ werden mehrere Aktionen an einer Kante genauso schnell ausgeführt wie eine einzelne Aktion. Das sieht merkwürdig aus und fühlt sich falsch an.“ (Several actions on an edge run as fast as a single action; that looks odd and feels wrong.)
 
 The engine is unchanged: a rule's actions are one atomic step (`stepForward`), sensors read before the first action. Only the presentation changes:
-- `SPEED_INTERVAL` is the time **per action**. While running, the clock waits `stepInterval(speed, n)` = interval × max(1, n) after a step with n actions (a `setTimeout` per step instead of a fixed `setInterval`); a rule with no action takes one interval. „maximal“ stays 16 ms without animation.
+- `SPEED_INTERVAL` is the time **per action**. While running, the clock waits `stepInterval(speed, n)` = interval × max(1, n) after a step with n actions (a `setTimeout` per step instead of a fixed `setInterval`); a rule with no action takes one interval. „maximal“ stays 16 ms without animation. *Amended by [ADR-108](ADR-108-playback-paced-by-actions.md) on 2026-11-27: no minimum of one interval – a step without an action takes no time, and the paw trail grows action by action.*
 - The renderer plays the step's frames (one per action, `stepFrames`) in equal parts of n × `actionAnimationMs(speed)` (80 % of the interval each), so each action looks like a single action.
 - „Einzelschritt“ is still one step: it executes the whole rule at once (the debugger shows the step's result) and plays its actions the same way.
 - Reduced motion (system setting or „Bewegung reduzieren“): nothing glides, but the actions of a multi-action step appear one by one as still pictures at their times, so the order stays visible; a single action jumps as before.
@@ -95,3 +95,4 @@ The engine is unchanged: a rule's actions are one atomic step (`stepForward`), s
 - 2026-11-26: section 4 (missing-rule warning, #18) added.
 - 2026-11-26: section 5 (reset on change, #17) added; amends ADR-053.
 - 2026-11-26: section 6 (actions played one after another, #27) added.
+- 2026-11-27: section 6 amended by ADR-108 (steps without an action take no time).

@@ -12,7 +12,7 @@ import {
   programUndoAvailable,
 } from './program-editor'
 import { createSandbox } from './sandbox'
-import { actionAnimationMs, stepFrames, stepInterval } from './simulation'
+import { actionAnimationMs, simulationTrail, stepFrames, stepInterval } from './simulation'
 import { createWorldEditorStore, initialWorldEditorState } from './world-editor'
 
 /** Sandbox with a 5×3 world and a walker: move until a rock is ahead, then stop. */
@@ -194,7 +194,10 @@ describe('simulation controller', () => {
     sim().setSpeed('fast')
     sim().play()
     expect(sim().run?.snapshot.status).toBe('running')
-    vi.advanceTimersByTime(200 * 3)
+    // Nothing to play before the first step: it follows at once (ADR-108).
+    vi.advanceTimersByTime(0)
+    expect(sim().run?.snapshot.step).toBe(1)
+    vi.advanceTimersByTime(200 * 2)
     expect(sim().run?.snapshot.step).toBe(3)
     vi.advanceTimersByTime(200 * 10)
     expect(sim().run?.snapshot).toMatchObject({ status: 'haltedNormally', step: 5, stateId: 'STOP' })
@@ -209,7 +212,7 @@ describe('simulation controller', () => {
     const step = () => sim().run?.snapshot.step
     sim().setSpeed('fast')
     sim().play()
-    vi.advanceTimersByTime(200)
+    vi.advanceTimersByTime(0)
     expect(step()).toBe(1)
     // One frame per action: the renderer plays them one after another.
     expect(sim().animation?.frames).toHaveLength(4)
@@ -230,8 +233,64 @@ describe('simulation controller', () => {
     expect(vi.getTimerCount()).toBe(0)
   })
 
+  it('steps without an action take no time; the debugger still records each of them (ADR-108)', () => {
+    // Zustand 1 hands over to Zustand 2 without an action; Zustand 2 walks back or stops at the rock.
+    const sb = walkerSandbox()
+    const p = () => sb.program.getState()
+    p().addState()
+    p().toggleSensor('s2', 'rockFront')
+    p().setTarget('t2', 's2')
+    p().setAction('t2', undefined)
+    p().setTarget('t1', 's2')
+    p().addTransition('s2', 'STOP')
+    p().addTransition('s2', 's1')
+    p().setAction('t4', 'move')
+    const sim = () => sb.simulation.getState()
+    sim().setSpeed('fast')
+    sim().play()
+    vi.advanceTimersByTime(0)
+    // Step 1 (no action) and step 2 (move) in one tick; step 2 is played.
+    expect(sim().run?.snapshot).toMatchObject({ step: 2, stateId: 's1' })
+    expect(sim().animation).toMatchObject({ step: 2 })
+    expect(sim().run?.snapshot.world.panda.x).toBe(1)
+    vi.advanceTimersByTime(199)
+    expect(sim().run?.snapshot.step).toBe(2)
+    vi.advanceTimersByTime(1)
+    expect(sim().run?.snapshot).toMatchObject({ step: 4, stateId: 's1' })
+    vi.advanceTimersByTime(200 * 3)
+    // The last steps (rock ahead → Zustand 2 → Stopp) have no action: the run ends without waiting.
+    expect(sim().run?.snapshot).toMatchObject({ status: 'haltedNormally', step: 10, stateId: 'STOP' })
+    expect(vi.getTimerCount()).toBe(0)
+    // Single steps still stop after every step.
+    sim().reset()
+    sim().stepForward()
+    expect(sim().run?.snapshot).toMatchObject({ step: 1, stateId: 's2', status: 'paused' })
+  })
+
+  it('a loop of steps without an action runs into the step limit without waiting', () => {
+    const sb = walkerSandbox()
+    sb.program.getState().setAction('t2', undefined)
+    const sim = () => sb.simulation.getState()
+    sim().setMaxSteps(50)
+    sim().play()
+    vi.advanceTimersByTime(0)
+    expect(sim().run?.snapshot).toMatchObject({ status: 'stepLimitExceeded' })
+  })
+
+  it('the animation of a step carries the paw trail after each of its actions (ADR-108)', () => {
+    const sb = walkerSandbox()
+    sb.program.getState().appendAction('t2', 'turnLeft')
+    sb.program.getState().appendAction('t2', 'turnRight')
+    sb.program.getState().appendAction('t2', 'move')
+    const sim = () => sb.simulation.getState()
+    sim().stepForward()
+    const animation = sim().animation
+    expect(animation?.trails?.map((t) => t.map((m) => m.x))).toEqual([[], [0], [0], [0], [0, 1]])
+    expect(animation?.trails?.at(-1)).toEqual(simulationTrail(sim()))
+  })
+
   it('#27 stepInterval and actionAnimationMs', () => {
-    expect(stepInterval('normal', 0)).toBe(500)
+    expect(stepInterval('normal', 0)).toBe(0)
     expect(stepInterval('normal', 1)).toBe(500)
     expect(stepInterval('normal', 3)).toBe(1500)
     expect(stepInterval('max', 3)).toBe(16)

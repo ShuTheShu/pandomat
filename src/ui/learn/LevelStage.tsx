@@ -223,7 +223,7 @@ export function LevelStage({ level, session, program, simulation, onDebug }: Pro
   // The result waits until every action of the last step has been played (ADR-103).
   const lastActions = useSimulation(simulation, (s) =>
     s.animation !== undefined && s.animation.step === s.run?.snapshot.step
-      ? Math.max(1, s.animation.frames.length - 1)
+      ? s.animation.frames.length - 1
       : 1,
   )
   const practicing = useSimulation(simulation, (s) => s.practice !== undefined)

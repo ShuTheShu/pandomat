@@ -8,7 +8,7 @@ import { LIMITS } from '../core/limits'
 import type { AcceptorContext } from '../core/acceptor'
 import type { ProgramRules } from '../core/automaton'
 import type { ActionId, Automaton, World } from '../core/types'
-import { runTrail, trailOf, type TrailMark } from '../simulation/trail'
+import { runTrail, stepTrails, trailOf, type TrailMark } from '../simulation/trail'
 import {
   createRun,
   isTerminal,
@@ -41,12 +41,13 @@ const MAX_STEPS_PER_TICK = 500
 const ANIMATION_SHARE = 0.8
 
 /**
- * Time from one step to the next while running: one interval per action, at least one, so a step
- * with three actions plays three actions one after another (tester feedback #27, ADR-103). The step
- * itself stays one atomic step of the engine.
+ * Time from one step to the next while running: one interval per action, so a step with three
+ * actions plays three actions one after another (tester feedback #27, ADR-103), and a step without
+ * an action takes no time (owner feedback 2026-11-27, ADR-108). The step itself stays one atomic
+ * step of the engine.
  */
 export function stepInterval(speed: Speed, actions: number): number {
-  return speed === 'max' ? SPEED_INTERVAL.max : SPEED_INTERVAL[speed] * Math.max(1, actions)
+  return speed === 'max' ? SPEED_INTERVAL.max : SPEED_INTERVAL[speed] * actions
 }
 
 /** Animation time of one action at a speed. */
@@ -60,6 +61,11 @@ export interface StepAnimation {
   /** Step whose snapshot the animation ends in. */
   readonly step: number
   readonly frames: readonly World[]
+  /**
+   * Paw trail per frame (same length as `frames`): a mark appears when its action is played, not at
+   * the start of the step (ADR-108). Missing for direct control, which has one action per frame pair.
+   */
+  readonly trails?: readonly (readonly TrailMark[])[]
 }
 
 export interface SimulationState {
@@ -121,6 +127,10 @@ export type SimulationStore = SimulationState & SimulationActions
 
 let animationCounter = 0
 
+/** Still running after a step without an action. */
+const silent = (run: Run): boolean =>
+  run.snapshot.status === 'running' && run.snapshot.lastStep?.actions.length === 0
+
 /** Frames for animating one step: the world before and after each action. */
 export function stepFrames(before: World, run: Run): readonly World[] | undefined {
   const actions = run.snapshot.lastStep?.actions
@@ -169,18 +179,27 @@ export function createSimulationStore(sources: SimulationSources): StoreApi<Simu
       return created.run
     }
 
-    const advance = (run: Run, animate: boolean): Run => {
+    /** One engine step; with `animate` also its frames (the store update is left to the caller). */
+    const advance = (run: Run, animate: boolean): Pick<SimulationState, 'animation'> & { run: Run } => {
       const before = run.snapshot.world
       const next = stepForward(run)
-      if (animate && next !== run && next.snapshot.status !== 'error') {
-        const frames = stepFrames(before, next)
-        animationCounter += 1
-        set({
-          animation:
-            frames === undefined ? undefined : { id: animationCounter, step: next.snapshot.step, frames },
-        })
+      if (!animate || next === run || next.snapshot.status === 'error')
+        return { run: next, animation: get().animation }
+      const frames = stepFrames(before, next)
+      const actions = next.snapshot.lastStep?.actions ?? []
+      animationCounter += 1
+      return {
+        run: next,
+        animation:
+          frames === undefined
+            ? undefined
+            : {
+                id: animationCounter,
+                step: next.snapshot.step,
+                frames,
+                trails: stepTrails(cachedRunTrail(run), before, actions),
+              },
       }
-      return next
     }
 
     return {
@@ -206,7 +225,7 @@ export function createSimulationStore(sources: SimulationSources): StoreApi<Simu
       stepForward: () => {
         const run = ensureRun()
         if (run === undefined) return
-        set({ run: advance(run.snapshot.status === 'running' ? pause(run) : run, true) })
+        set(advance(run.snapshot.status === 'running' ? pause(run) : run, true))
       },
       stepBack: () => {
         const run = get().run
@@ -284,10 +303,15 @@ export function createSimulationStore(sources: SimulationSources): StoreApi<Simu
         if (run?.snapshot.status !== 'running') return
         if (get().speed === 'max') {
           for (let i = 0; i < MAX_STEPS_PER_TICK && run.snapshot.status === 'running'; i++)
-            run = advance(run, false)
+            run = advance(run, false).run
           set({ run, animation: undefined })
         } else {
-          set({ run: advance(run, true) })
+          // Steps without an action take no time (ADR-108): they run on within the same tick, up to
+          // the next step with an action, which is then played. The debugger still records each one.
+          let update = advance(run, true)
+          for (let i = 0; i < MAX_STEPS_PER_TICK && silent(update.run); i++)
+            update = advance(update.run, true)
+          set(update)
         }
       },
     }
@@ -337,20 +361,23 @@ const EMPTY_TRAIL: readonly TrailMark[] = []
 const runTrails = new WeakMap<object, readonly TrailMark[]>()
 const practiceTrails = new WeakMap<object, readonly TrailMark[]>()
 
+/** Trail of the step a run shows, cached per snapshot. */
+function cachedRunTrail(run: Run): readonly TrailMark[] {
+  let trail = runTrails.get(run.snapshot)
+  if (trail === undefined) {
+    trail = runTrail(run)
+    runTrails.set(run.snapshot, trail)
+  }
+  return trail
+}
+
 /**
  * Paw trail of what the world currently shows (ADR-035): the running snapshot or the practice copy.
  * Cached per snapshot / practice log, so selectors get stable references.
  */
 export function simulationTrail(s: SimulationState): readonly TrailMark[] {
   const run = s.run
-  if (run !== undefined) {
-    let trail = runTrails.get(run.snapshot)
-    if (trail === undefined) {
-      trail = runTrail(run)
-      runTrails.set(run.snapshot, trail)
-    }
-    return trail
-  }
+  if (run !== undefined) return cachedRunTrail(run)
   const start = s.practiceHistory[0]
   if (start === undefined) return EMPTY_TRAIL
   let trail = practiceTrails.get(s.practiceLog)
