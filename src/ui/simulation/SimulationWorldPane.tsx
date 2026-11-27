@@ -1,6 +1,6 @@
 // The world as the simulation sees it: the running snapshot (animated), otherwise the practice copy
 // of direct control, otherwise a read-only base world (e.g. the selected test world of a level).
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { readWord } from '../../core/acceptor'
 import type { Cell, World, WordSymbol } from '../../core/types'
 import { t } from '../../i18n'
@@ -47,6 +47,8 @@ export function SimulationWorldPane({
   acceptor,
   pick,
 }: Props) {
+  // Several worlds on one page (the examples of an introduction): each heading needs its own id.
+  const headingId = useId()
   const snapshot = useSimulation(simulation, (s) => s.run?.snapshot)
   const practice = useSimulation(simulation, (s) => s.practice)
   const animation = useSimulation(simulation, (s) => s.animation)
@@ -73,8 +75,8 @@ export function SimulationWorldPane({
         ? t('simulation.practiceBanner')
         : undefined
   return (
-    <section className="world-editor simulation-world" aria-labelledby="simulation-world-heading">
-      <h2 id="simulation-world-heading" className={compact ? 'visually-hidden' : undefined}>
+    <section className="world-editor simulation-world" aria-labelledby={headingId}>
+      <h2 id={headingId} className={compact ? 'visually-hidden' : undefined}>
         {heading ?? t('sandbox.view.world')}
       </h2>
       {banner !== undefined && !compact && (

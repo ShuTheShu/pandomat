@@ -9,10 +9,17 @@ const station = (page: Page, title: string) =>
   page.getByRole('link', { name: new RegExp(`^(Level \\d+: |Knobel )?${escapeRegExp(title)}\\s*,`) })
 const example = (page: Page, heading: string) =>
   page.getByRole('region', { name: `Beispielprogramm: ${heading}` })
-const task = (page: Page, heading: string) =>
-  page
-    .locator('.lesson-section', { has: page.getByRole('heading', { name: heading }) })
-    .locator('.lesson-task')
+const section = (page: Page, heading: string) =>
+  page.locator('.lesson-section', { has: page.getByRole('heading', { name: heading }) })
+const task = (page: Page, heading: string) => section(page, heading).locator('.lesson-task')
+/** Examples are watched first; „Selbst ausprobieren“ makes them editable (tester feedback #10). */
+async function tryExample(page: Page, heading: string): Promise<void> {
+  await section(page, heading).getByRole('button', { name: 'Selbst ausprobieren' }).click()
+}
+/** Terms and further text wait behind „Mehr lesen“ (tester feedback #11). */
+async function readMore(page: Page, heading: string): Promise<void> {
+  await section(page, heading).getByText('Mehr lesen', { exact: true }).click()
+}
 
 async function expectAccessible(page: Page, label: string): Promise<void> {
   await page.waitForLoadState('networkidle')
@@ -33,12 +40,17 @@ test('the book station before a level opens its introduction, the level station 
   await expect(page.getByRole('heading', { level: 1, name: 'Dein erstes Programm' })).toBeVisible()
   // No line about the next level: it did not help (owner feedback, ADR-047).
   await expect(page.getByText(/Danach kommt das Level/)).toHaveCount(0)
-  // The terms of the level are explained in the sections.
+  // The terms of the level are explained in the sections, behind „Mehr lesen“ (#11).
+  await expect(page.getByText('Ein Programm aus Zuständen und Regeln.')).toBeHidden()
+  await readMore(page, 'Vom Knopf zum Programm')
   await expect(page.getByText('Ein Programm aus Zuständen und Regeln.')).toBeVisible()
   await expectAccessible(page, 'introduction L04')
 
-  // The example is the real editor; the task notices when it is done.
+  // The example is watched first; „Selbst ausprobieren“ makes it the real editor, and the task
+  // notices when it is done.
   const tryIt = task(page, 'Zustände und Regeln')
+  await expect(tryIt).toHaveCount(0)
+  await tryExample(page, 'Zustände und Regeln')
   await expect(tryIt).not.toContainText('Geschafft!')
   await example(page, 'Zustände und Regeln')
     .getByLabel('Aktion von Regel 1 in „Zustand 1“')
@@ -64,12 +76,51 @@ test('the book station before a level opens its introduction, the level station 
   await expect(page.getByRole('heading', { level: 1, name: 'Dein erstes Programm' })).toBeVisible()
 })
 
+test('an example plays by itself, marks the rule in use and stays read-only until „Selbst ausprobieren“', async ({
+  page,
+}) => {
+  // Tester feedback #10 (ADR-113): children skipped the examples to edit; now they watch first.
+  await page.goto('/#/learn/L56-loch-in-der-reihe/intro')
+  const repair = example(page, 'Eine Regel reparieren')
+  await expect(repair.getByText('Nur zum Ansehen: Dieses Programm ist vorgegeben.')).toBeVisible()
+  await expect(repair.getByRole('combobox')).toHaveCount(0)
+  // It plays only on screen (phones show it further down).
+  await repair.scrollIntoViewIfNeeded()
+  // The panda walks to the rock and turns: the table marks the rule just used.
+  await expect(repair.locator('tr.is-last-rule')).toHaveCount(1, { timeout: 10_000 })
+  const pause = section(page, 'Eine Regel reparieren').getByRole('button', { name: 'Anhalten' })
+  await expect(pause).toHaveAttribute('aria-pressed', 'true')
+  await pause.click()
+  await expect(
+    section(page, 'Eine Regel reparieren').getByRole('button', { name: 'Abspielen' }),
+  ).toHaveAttribute('aria-pressed', 'false')
+  await tryExample(page, 'Eine Regel reparieren')
+  await repair.getByLabel('Aktion von Regel 2 in „Laufen“').selectOption('turnRight')
+  await expect(task(page, 'Eine Regel reparieren')).toContainText('Geschafft!')
+  await expectAccessible(page, 'introduction L56')
+})
+
+test('with „Bewegung reduzieren“ an example waits for „Abspielen“', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/#/learn/L56-loch-in-der-reihe/intro')
+  const play = section(page, 'Eine Regel reparieren').getByRole('button', { name: 'Abspielen' })
+  await expect(play).toHaveAttribute('aria-pressed', 'false')
+  await page.waitForTimeout(1500)
+  await expect(example(page, 'Eine Regel reparieren').locator('tr.is-last-rule')).toHaveCount(0)
+  await play.click()
+  await expect(example(page, 'Eine Regel reparieren').locator('tr.is-last-rule')).toHaveCount(1, {
+    timeout: 10_000,
+  })
+})
+
 test('renaming states and adding states are introduced with examples to try', async ({ page }) => {
   // Since action sequences are allowed again (PD-011), states are introduced with the change of
   // state in L49; L47 introduces several actions in one rule.
   await page.goto('/#/learn/L49-anleitung-erst-bluete-dann-felsen/intro')
   await expect(page.getByRole('heading', { level: 1, name: 'Zustandswechsel und der Graph' })).toBeVisible()
 
+  await tryExample(page, 'Zustände umbenennen')
+  await tryExample(page, 'Neue Zustände anlegen')
   const rename = example(page, 'Zustände umbenennen')
   const name = rename.getByRole('textbox', { name: 'Name von „Zustand 1“' })
   await name.fill('losgehen')
@@ -94,6 +145,7 @@ test('„egal“ is introduced with an example to try (tester feedback #24)', as
   await page.goto('/#/learn/L03-zwei-blueten/intro')
   await expect(page.getByRole('heading', { level: 1, name: '„egal“ und der Debugger' })).toBeVisible()
   const any = example(page, '„egal“')
+  await tryExample(page, '„egal“')
   await expect(task(page, '„egal“')).not.toContainText('Geschafft!')
   await any.getByLabel('Auf Bambus für Regel 1 in „Umschauen“').selectOption('any')
   await expect(task(page, '„egal“')).toContainText('Geschafft!')
@@ -106,6 +158,7 @@ test('several actions in one rule are introduced with an example to try (PD-011)
   await page.goto('/#/learn/L47-anleitung-zwei-schritte/intro')
   await expect(page.getByRole('heading', { level: 1, name: 'Mehrere Schritte nacheinander' })).toBeVisible()
   const rule = example(page, 'Mehrere Aktionen in einer Regel')
+  await tryExample(page, 'Mehrere Aktionen in einer Regel')
   await rule.getByRole('button', { name: 'Weitere Aktion für Regel 1 in „Los“' }).click()
   await rule
     .getByRole('group', { name: 'Aktion anhängen an Regel 1 in „Los“' })
@@ -122,6 +175,7 @@ test('one action per rule: the example splits a sequence into a chain of states 
   await page.goto('/#/learn/L50-kehrtwende-einzeln/intro')
   await expect(page.getByRole('heading', { level: 1, name: 'Ein Schritt, eine Aktion' })).toBeVisible()
   const chain = example(page, 'Nur eine Aktion pro Regel')
+  await tryExample(page, 'Nur eine Aktion pro Regel')
   await expect(chain.getByText(/Diese Regel hat 3 Aktionen/).first()).toBeVisible()
   await chain.getByRole('button', { name: 'Regel 1 in „Los“ in Einzelschritte aufteilen' }).click()
   await expect(chain.locator('.state-section')).toHaveCount(3)
@@ -131,6 +185,7 @@ test('one action per rule: the example splits a sequence into a chain of states 
 
 test('the graph view is introduced: the example switches between table and graph', async ({ page }) => {
   await page.goto('/#/learn/L49-anleitung-erst-bluete-dann-felsen/intro')
+  await tryExample(page, 'Die Graph-Ansicht')
   const graphTask = task(page, 'Die Graph-Ansicht')
   await expect(graphTask).not.toContainText('Geschafft!')
   const view = page.getByRole('group', { name: 'Ansicht des Beispiels' })

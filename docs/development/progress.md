@@ -34,10 +34,20 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | Name „Pandomat“ | Done (2026-11-27) for the web version | Log "The app is called „Pandomat“"; branch `feat/name-pandomat`; PD-043 |
 | GitHub, CI, closed test | Done (2026-11-27): code on GitHub, CI green, deployed to `pandomat.pages.dev` behind Access; owner logged in and installed it on an iPhone | Log "On GitHub; closed test on Cloudflare Pages"; ADR-110 |
 | Start page and path scenery | Done (2026-11-27) for the web version | Log "A start page with the two-coloured name"; PD-044, ADR-111 |
-| First test by a ten-year-old (#1–#12) | Done (2026-11-27) for #1–#9 and #12; #10 and #11 (lesson examples and text length) wait for the owner's choice | Log "First test by a ten-year-old"; PD-045, PD-046, PD-047, ADR-112 |
+| First test by a ten-year-old (#1–#12) | Done (2026-11-27) for the web version, not pushed yet | Log "First test by a ten-year-old" and "Examples to watch, the core first"; PD-045–PD-048, ADR-112, ADR-113 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-11-27 – Examples to watch, the core first (PD-048, ADR-113)
+
+The owner chose „Animiert statt interaktiv“ for #10 and „Kernsätze + „Mehr lesen““ for #11, and asked to push only after both.
+
+- **#10** Every lesson example has a small garden (`world`); the eleven gardens were designed to show what the text says, and a unit test pins each outcome. Examples start read-only and play themselves slowly and again and again while on screen (`createLessonExample(…).loop()`), with „Anhalten“/„Abspielen“; „Selbst ausprobieren“ makes them editable, every change plays at once, and the task appears. With „Bewegung reduzieren“ they wait for „Abspielen“.
+- **#11** Every section shows one or two core sentences (109 of 167 paragraphs, some shortened); the rest (`more`) and the term boxes are behind „Mehr lesen“. No text was deleted.
+- Found on the way: `SimulationWorldPane` used a fixed heading id, so several gardens on one page shared it; it now uses `useId`.
+
+**Verification (Windows):** typecheck, lint, Prettier, `validate_bundle.py` green; unit tests 1047/1047 (new: the example loop with fake timers, all example gardens). Full E2E suite on `chromium-desktop` and `chromium-phone`: 224 passed, 38 skipped; `e2e/lessons.spec.ts` (with the new tests for the playing example and reduced motion) also on `firefox-desktop` and `webkit-desktop`: all passed.
 
 ### 2026-11-27 – First test by a ten-year-old: every case has its rule, no demo, book-like introductions (PD-045–PD-047, ADR-112)
 
@@ -55,7 +65,7 @@ The owner's son (10) tested the app for the first time; the owner sent twelve no
 
 **Verification (Windows):** typecheck, lint, Prettier, `validate_bundle.py` green; unit tests 1045/1045 (new: `rule-cases.test.ts` with 400 random edits, guide demos of all 14 guides, numbered gardens). Full E2E suite on `chromium-desktop` and `chromium-phone`: 219 passed, 38 skipped, after regenerating the pixel baseline `table-0-1-5-sensors` (checked by eye: „keine Aktion“ and „+ Aktion“, no delete column). The most affected specs (program, guides, lessons, tester feedback, keyboard only, acceptance run) on `firefox-desktop`, `webkit-desktop` and `chromium-tablet-portrait`: 111 passed, 6 skipped.
 
-**Open:** #10 (interactive examples in introductions) and #11 (shorter introductions) need the owner's choice.
+**Open:** #10 and #11 needed the owner's choice; see the next entry.
 
 ### 2026-11-27 – A start page with the two-coloured name, scenery along the path (PD-044, ADR-111)
 

@@ -521,6 +521,14 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 - **An introduction is a page of the learning book:** a white page with a blue margin on light blue, lined paper; its head, section numbers and term boxes are blue. Levels keep the sand and moss of the garden. The page kind stays written out as well („Einführung“ (introduction) / „Aufgabe“ (task), PD-035), so the difference never depends on color alone.
 - **The task card stands out:** a strong moss frame, a heading band „Aufgabe“ (task) with a flag in the display font, and larger text.
 
+## PD-048 – Introductions: examples to watch, the core first
+
+*Decided on 2026-11-27 by the project owner after a first test by a ten-year-old: „Die Interaktiven Demos in den Lessions hat er nach den ersten beiden immer übersprungen. Vielleicht brauchen wir die gar nicht und ersetzen sie mit einer Animierten Vorführung, ggf kann man sie auch teilweise ganz streichen.“ and „Die Texte in den Lessions sind zu lang. Vielleicht kann man einige Optional machen.“ (He skipped the interactive demos in the lessons after the first two. Maybe we don't need them and replace them with an animated demonstration, or drop some entirely. The texts in the lessons are too long. Maybe some can be made optional.) The coding agent offered options; the owner chose „Animiert statt interaktiv“ (animated instead of interactive) and „Kernsätze + „Mehr lesen““ (core sentences + „read more“). The implementation of the examples is ADR-113.*
+
+- **Examples are watched first.** An example shows a small garden above its program. The panda plays the program slowly, again and again, with a short pause at the end; the table marks the rule in use. „Anhalten“ (pause) stops it. The program is read-only until „Selbst ausprobieren“ (try it yourself); then it can be changed, every change plays at once, and the task „Probier es aus“ (try it) appears. Examples play only while they are on screen. With „Bewegung reduzieren“ (reduce motion) they wait for „Abspielen“ (play).
+- **The core first.** Every section of an introduction shows one or two short core sentences. Further explanation and the boxes with the new terms wait behind „Mehr lesen“ (read more). Of 167 paragraphs, 109 (partly shortened) stay visible; nothing was deleted.
+- The small worlds to steer in the first chapter stay as they are.
+
 ## Non-goals for version 1
 
 No cloud synchronization, no multi-user account (local profiles without login per PD-014 are not accounts), no role management, no hidden exam tests, no automatic solvability search for custom levels, no bounded world edges.

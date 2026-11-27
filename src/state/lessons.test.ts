@@ -1,7 +1,12 @@
 // "Einführung" first (ADR-046): a new level of the path opens its introduction once; started levels,
 // levels without one and a second visit open the puzzle. Both resets bring the introduction back.
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { validateWorld } from '../core/world'
+import { runToCompletion } from '../simulation/headless'
 import {
+  EXAMPLE_CHANGE_MS,
+  EXAMPLE_MAX_STEPS,
+  EXAMPLE_PAUSE_MS,
   createLessonExample,
   forgetLessonSeen,
   lessonBook,
@@ -59,8 +64,12 @@ describe('example of an introduction', () => {
   const example = LESSONS.find((l) => l.levelId === L04)?.sections.find((s) => s.example)?.example
   if (example === undefined) throw new Error('no example')
 
-  it('is a real editor that "Beispiel zurücksetzen" brings back', () => {
-    const { program, reset } = createLessonExample(example, L04)
+  it('is read-only until „Selbst ausprobieren“; „Beispiel zurücksetzen“ brings it back, still editable', () => {
+    const { program, reset, tryIt } = createLessonExample(example, L04)
+    program.getState().addState()
+    expect(currentAutomaton(program.getState()).states).toHaveLength(1)
+    expect(program.getState().rejection?.code).toBe('READ_ONLY_PROGRAM')
+    tryIt()
     program.getState().addState()
     expect(currentAutomaton(program.getState()).states).toHaveLength(2)
     reset()
@@ -68,6 +77,64 @@ describe('example of an introduction', () => {
     // The actions survive the reset.
     program.getState().addState()
     expect(currentAutomaton(program.getState()).states).toHaveLength(2)
+  })
+
+  it('plays in its garden again and again, and soon after every change (#10, ADR-113)', () => {
+    vi.useFakeTimers()
+    try {
+      const { simulation, program, tryIt, loop } = createLessonExample(example, L04)
+      let halts = 0
+      simulation.subscribe((now, before) => {
+        if (now.run?.snapshot.status === 'haltedNormally' && before.run?.snapshot.status !== 'haltedNormally')
+          halts++
+      })
+      const stop = loop()
+      vi.advanceTimersByTime(100)
+      expect(simulation.getState().speed).toBe('slow')
+      // „Links drehen“, then „Stopp“: the run ends normally and waits before it plays again.
+      expect(halts).toBe(1)
+      expect(simulation.getState().run?.snapshot.world.panda.direction).toBe('north')
+      vi.advanceTimersByTime(EXAMPLE_PAUSE_MS - 200)
+      expect(halts).toBe(1)
+      vi.advanceTimersByTime(200)
+      expect(halts).toBe(2)
+      // A change of the program plays the new program.
+      tryIt()
+      const rule = currentAutomaton(program.getState()).transitions[0]?.id ?? ''
+      program.getState().setActionAt(rule, 0, 'turnRight')
+      vi.advanceTimersByTime(EXAMPLE_CHANGE_MS + 5000)
+      expect(simulation.getState().run?.snapshot.world.panda.direction).toBe('south')
+      stop()
+      expect(vi.getTimerCount()).toBe(0)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('every example has a valid garden in which it shows what its text says (#10)', () => {
+    const outcomes = LESSONS.flatMap((l) =>
+      l.sections.flatMap((s, i) => {
+        if (s.example === undefined) return []
+        expect(validateWorld(s.example.world), `${l.levelId} ${String(i)}`).toEqual([])
+        const run = runToCompletion(s.example.automaton, s.example.world, EXAMPLE_MAX_STEPS)
+        return [`${l.levelId}#${String(i)}:${run.status}:${String(run.steps)}`]
+      }),
+    )
+    expect(outcomes).toEqual([
+      'L04-bluete-ablegen#1:haltedNormally:1',
+      'L47-anleitung-zwei-schritte#0:haltedNormally:1',
+      'L48-anleitung-bis-zum-felsen#2:haltedNormally:3',
+      // „egal“: on the bamboo the panda turns until the rock, then harvests.
+      'L03-zwei-blueten#0:haltedNormally:3',
+      'L49-anleitung-erst-bluete-dann-felsen#1:haltedNormally:1',
+      'L49-anleitung-erst-bluete-dann-felsen#2:haltedNormally:2',
+      'L49-anleitung-erst-bluete-dann-felsen#3:haltedNormally:4',
+      'L09-spiegelbild#1:haltedNormally:5',
+      'L50-kehrtwende-einzeln#0:haltedNormally:1',
+      'L56-loch-in-der-reihe#1:haltedNormally:3',
+      // The open spot: without an action the panda stands still until the step limit.
+      'L57-ergaenze-bonsai#1:stepLimitExceeded:12',
+    ])
   })
 
   it('offers only the sensors of its level', () => {

@@ -1,13 +1,14 @@
 // "Einführung" (owner feedback 26.11.2026, PD-016, ADR-046): a page of its own before a level with
 // new concepts or controls. A little theory in a reading column, examples with the real editor to
 // try ("Probier es aus"), then the puzzle – or first the demo, where the level has a guide.
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState, type RefObject } from 'react'
 import { lessonTaskDone, type LessonExample, type LessonSection, type LessonView } from '../../core/lesson'
 import { t, type MessageKey } from '../../i18n'
 import {
   levelSession,
   navigationStore,
   useLevelLibrary,
+  useMotion,
   useProgramEditor,
   useProgress,
   watchDemo,
@@ -28,6 +29,8 @@ import { currentAutomaton } from '../../state/program-editor'
 import { usePandaSprite } from '../panda-sprite'
 import { Icon } from '../icons'
 import { ProgramPane } from '../program/ProgramPane'
+import { SimulationWorldPane } from '../simulation/SimulationWorldPane'
+import { useMediaQuery } from '../useMediaQuery'
 import { ConceptList } from './ConceptList'
 import { Figure, Play } from './LessonFigures'
 import { StageIntro } from './StageIntro'
@@ -86,28 +89,63 @@ const VIEW_LABELS = {
   graph: 'sandbox.view.graph',
 } as const satisfies Record<LessonView, MessageKey>
 
-/** An example program with the real editor: everything can be tried, nothing is saved. */
+/**
+ * True while the element is on screen: examples only play where someone can watch them.
+ * Without IntersectionObserver (older browsers, tests) they count as visible.
+ */
+function useOnScreen(ref: RefObject<HTMLElement | null>): boolean {
+  const [visible, setVisible] = useState(typeof IntersectionObserver === 'undefined')
+  useEffect(() => {
+    const element = ref.current
+    if (element === null || typeof IntersectionObserver === 'undefined') return
+    const observer = new IntersectionObserver((entries) => {
+      setVisible(entries.some((e) => e.isIntersecting))
+    })
+    observer.observe(element)
+    return () => {
+      observer.disconnect()
+    }
+  }, [ref])
+  return visible
+}
+
+/**
+ * An example of an introduction (tester feedback 2026-11-27, #10; ADR-113): the panda plays the
+ * program slowly and over and over in a small garden, and the table marks the rule in use. „Selbst
+ * ausprobieren“ makes it editable; every change plays at once. With „Bewegung reduzieren“ it waits
+ * for „Abspielen“. Nothing is saved.
+ */
 function Example({
   example,
   task,
   levelId,
+  heading,
   label,
 }: {
   readonly example: LessonExample
   readonly task: LessonSection['task']
   readonly levelId: string
+  readonly heading: string
   readonly label: string
 }) {
   const [stores] = useState(() => createLessonExample(example, levelId))
   const [view, setView] = useState<LessonView>(example.views[0] ?? 'table')
+  const reduceMotion = useMotion((s) => s.reduceMotion)
+  const systemReduced = useMediaQuery('(prefers-reduced-motion: reduce)')
+  const [paused, setPaused] = useState(reduceMotion || systemReduced)
+  const [editing, setEditing] = useState(false)
+  const figureRef = useRef<HTMLElement>(null)
+  const onScreen = useOnScreen(figureRef)
   const automaton = useProgramEditor(stores.program, currentAutomaton)
+  const playing = !paused && onScreen
+  useEffect(() => (playing ? stores.loop() : undefined), [playing, stores])
   const done = task !== undefined && lessonTaskDone(task.done, automaton, example.automaton, view)
   return (
     <>
-      <figure className="lesson-example">
+      <figure className="lesson-example lesson-demo" ref={figureRef}>
         <figcaption>
           <span className="lesson-example-label">
-            <Icon name="puzzle" />
+            <Icon name="play" />
             {t('lesson.example')}
           </span>
           {example.views.length > 1 && (
@@ -129,21 +167,52 @@ function Example({
           )}
           <button
             type="button"
-            className="tool-button lesson-reset"
+            className="tool-button"
+            aria-pressed={!paused}
             onClick={() => {
-              stores.reset()
-              setView(example.views[0] ?? 'table')
+              setPaused(!paused)
             }}
           >
-            <Icon name="undo" />
-            <span>{t('lesson.resetExample')}</span>
+            <Icon name={paused ? 'play' : 'pause'} />
+            <span>{t(paused ? 'lesson.examplePlay' : 'lesson.examplePause')}</span>
           </button>
+          {editing ? (
+            <button
+              type="button"
+              className="tool-button lesson-reset"
+              onClick={() => {
+                stores.reset()
+                setView(example.views[0] ?? 'table')
+              }}
+            >
+              <Icon name="undo" />
+              <span>{t('lesson.resetExample')}</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="tool-button lesson-try"
+              onClick={() => {
+                stores.tryIt()
+                setEditing(true)
+              }}
+            >
+              <Icon name="pencil" />
+              <span>{t('lesson.tryIt')}</span>
+            </button>
+          )}
         </figcaption>
-        <div className="lesson-example-body" role="region" aria-label={label}>
+        <div className="lesson-example-body lesson-demo-body" role="region" aria-label={label}>
+          <SimulationWorldPane
+            simulation={stores.simulation}
+            baseWorld={example.world}
+            heading={t('lesson.exampleGarden', { heading })}
+            compact
+          />
           <ProgramPane store={stores.program} simulation={stores.simulation} view={view} example />
         </div>
       </figure>
-      {task !== undefined && (
+      {editing && task !== undefined && (
         <div className={`lesson-task${done ? ' is-done' : ''}`}>
           <p>
             <strong>{t('lesson.task')}</strong> {task.text}
@@ -171,6 +240,8 @@ function Section({
   readonly levelId: string
 }) {
   const id = `lesson-section-${String(index)}`
+  const terms = section.terms ?? []
+  const more = section.more ?? []
   return (
     <section className="lesson-section" aria-labelledby={id}>
       <h2 id={id}>
@@ -179,14 +250,24 @@ function Section({
         </span>
         {section.heading}
       </h2>
-      {section.terms !== undefined && section.terms.length > 0 && (
-        <div className="lesson-terms">
-          <ConceptList ids={section.terms} />
-        </div>
-      )}
       {section.paragraphs.map((p) => (
         <p key={p}>{p}</p>
       ))}
+      {/* Only the core is always shown (tester feedback 2026-11-27, #11): terms and further
+          explanation wait behind „Mehr lesen“. */}
+      {(terms.length > 0 || more.length > 0) && (
+        <details className="lesson-more">
+          <summary>{t('lesson.more')}</summary>
+          {terms.length > 0 && (
+            <div className="lesson-terms">
+              <ConceptList ids={terms} />
+            </div>
+          )}
+          {more.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+        </details>
+      )}
       {section.figure !== undefined && <Figure figure={section.figure} />}
       {section.play !== undefined && (
         <Play
@@ -200,6 +281,7 @@ function Section({
           example={section.example}
           task={section.task}
           levelId={levelId}
+          heading={section.heading}
           label={t('lesson.exampleLabel', { heading: section.heading })}
         />
       )}

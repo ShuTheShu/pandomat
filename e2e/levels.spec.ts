@@ -105,6 +105,10 @@ test('a direct-control level: steer the panda, take back, finish and continue', 
   await page.goto('/#/learn')
   await page.getByRole('link', { name: /^Einführung: Willkommen im Garten/ }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Willkommen im Garten' })).toBeVisible()
+  await page
+    .locator('.lesson-section', { has: page.getByRole('heading', { name: 'Was der Panda tun kann' }) })
+    .getByText('Mehr lesen', { exact: true })
+    .click()
   await expect(page.getByText('Etwas, das der Panda tut')).toBeVisible()
   await openLevel(page, 'Erste Schritte')
   await expect(page.locator('.panda-says')).toContainText('Hallo, ich bin der Panda!')

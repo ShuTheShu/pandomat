@@ -278,7 +278,10 @@ flowchart TD
   [`lessons.ts`](../../src/state/lessons.ts)) come before a level that brings new terms, controls or a
   new help stage ([ADR-046](../decisions/ADR-046-lessons-before-levels.md)). The first visit leads
   through the page (`levelEntryRoute`); later visits open the level, whose task card links back.
-  Examples are real program editors that are never saved.
+  Examples are real program editors that are never saved; they start read-only and play
+  themselves in their own small garden (`createLessonExample(…).loop()`, only while on screen), and
+  „Selbst ausprobieren“ makes them editable ([ADR-113](../decisions/ADR-113-introduction-examples-play-themselves.md)).
+  Each section shows its core sentences; `more` and the terms sit behind „Mehr lesen“ (PD-048).
 - **„Hilfe“** ([`HelpPanel.tsx`](../../src/ui/learn/HelpPanel.tsx)) offers questions chosen by
   `helpTopics()` in [`core/help.ts`](../../src/core/help.ts): the task in other words, a tip, the next
   step, why a test failed, what an error means, how to build a program

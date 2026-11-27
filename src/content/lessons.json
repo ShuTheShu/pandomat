@@ -21,12 +21,10 @@
           "heading": "Zustände und Regeln",
           "terms": ["zustand", "regel", "stopp"],
           "paragraphs": [
-            "Das Programm steht in einer Tabelle. Jeder Zustand hat einen Kasten mit seinen Regeln. Eine Regel ist schon da: am Anfang ohne Aktion, mit dem Folgezustand „Stopp“.",
-            "Lies eine Regel von links nach rechts: Mache diese Aktion und wechsle dann in den Folgezustand.",
+            "Jeder Zustand hat einen Kasten mit seinen Regeln. Lies eine Regel von links nach rechts: Mache diese Aktion und wechsle dann in den Folgezustand.",
             "Im Beispiel unten dreht sich der Panda einmal nach links und hält dann an."
           ],
           "example": {
-            "views": ["table"],
             "automaton": {
               "startStateId": "a1",
               "states": [
@@ -45,7 +43,21 @@
                   "actions": ["turnLeft"]
                 }
               ]
-            }
+            },
+            "world": {
+              "width": 3,
+              "height": 3,
+              "topology": "torus",
+              "panda": {
+                "x": 1,
+                "y": 1,
+                "direction": "east"
+              },
+              "rocks": [],
+              "bonsais": [],
+              "blossoms": []
+            },
+            "views": ["table"]
           },
           "task": {
             "text": "Ändere bei „Aktion“ den Eintrag auf „Rechts drehen“. Jetzt dreht sich der Panda andersherum.",
@@ -55,12 +67,17 @@
               "rule": 0,
               "action": "turnRight"
             }
-          }
+          },
+          "more": [
+            "Das Programm steht in einer Tabelle. Jeder Zustand hat einen Kasten mit seinen Regeln. Eine Regel ist schon da: am Anfang ohne Aktion, mit dem Folgezustand „Stopp“."
+          ]
         },
         {
           "heading": "Testen",
           "paragraphs": [
-            "Unter dem Garten startest du mit „… testen“ dein Programm. Der Panda führt dann eine Regel nach der anderen aus.",
+            "Unter dem Garten startest du mit „… testen“ dein Programm. Der Panda führt dann eine Regel nach der anderen aus."
+          ],
+          "more": [
             "Weißt du nicht weiter? Drück auf „Hilfe“ und dann auf „Ich komme gar nicht weiter“. Dann siehst du den nächsten Schritt."
           ]
         }
@@ -76,11 +93,9 @@
           "terms": ["aktionsfolge"],
           "paragraphs": [
             "Im Beispiel dreht sich der Panda zuerst nach rechts. Danach geht er ein Feld vorwärts. Dann hält er an.",
-            "Beide Aktionen stehen in derselben Regel. Der Panda führt sie von oben nach unten aus, wie bei einem Rezept. Der Folgezustand steht neben der letzten Aktion: Erst kommen alle Aktionen, dann wechselt der Panda in den Folgezustand.",
-            "Unter der letzten Aktion steht „+ weitere Aktion“. Klicke darauf und dann auf eine Aktion. Jeder Klick hängt eine Aktion an, auch dieselbe noch einmal. Mit „– entfernen –“ nimmst du eine wieder weg."
+            "Beide Aktionen stehen in derselben Regel. Der Panda macht sie von oben nach unten."
           ],
           "example": {
-            "views": ["table"],
             "automaton": {
               "startStateId": "b1",
               "states": [
@@ -99,7 +114,21 @@
                   "actions": ["turnRight", "move"]
                 }
               ]
-            }
+            },
+            "world": {
+              "width": 4,
+              "height": 4,
+              "topology": "torus",
+              "panda": {
+                "x": 1,
+                "y": 1,
+                "direction": "east"
+              },
+              "rocks": [],
+              "bonsais": [],
+              "blossoms": []
+            },
+            "views": ["table"]
           },
           "task": {
             "text": "Hänge mit „+ weitere Aktion“ noch ein „Vorwärts“ an.",
@@ -110,12 +139,18 @@
               "index": 2,
               "action": "move"
             }
-          }
+          },
+          "more": [
+            "Beide Aktionen stehen in derselben Regel. Der Panda führt sie von oben nach unten aus, wie bei einem Rezept. Der Folgezustand steht neben der letzten Aktion: Erst kommen alle Aktionen, dann wechselt der Panda in den Folgezustand.",
+            "Unter der letzten Aktion steht „+ weitere Aktion“. Klicke darauf und dann auf eine Aktion. Jeder Klick hängt eine Aktion an, auch dieselbe noch einmal. Mit „– entfernen –“ nimmst du eine wieder weg."
+          ]
         },
         {
           "heading": "Ein Schritt",
           "paragraphs": [
-            "Alle Aktionen einer Regel zählen zusammen als ein Schritt. Im Debugger siehst du sie trotzdem einzeln.",
+            "Alle Aktionen einer Regel zählen zusammen als ein Schritt. Im Debugger siehst du sie trotzdem einzeln."
+          ],
+          "more": [
             "Klappt eine Aktion nicht, etwa weil ein Felsen im Weg steht, dann gilt die ganze Regel nicht. Der Panda bleibt, wo er war."
           ]
         },
@@ -123,7 +158,10 @@
           "heading": "Die Anleitung",
           "terms": ["anleitung"],
           "paragraphs": [
-            "Im Rätsel gleich zeigt dir eine Anleitung jeden Klick. Der gelbe Rahmen zeigt, wo du klicken musst. Willst du es allein schaffen? Mit „Anleitung ausblenden“ verschwindet sie, mit „Anleitung zeigen“ kommt sie zurück."
+            "Im Rätsel gleich zeigt dir eine Anleitung jeden Klick. Der gelbe Rahmen zeigt, wo du klicken musst."
+          ],
+          "more": [
+            "Willst du es allein schaffen? Mit „Anleitung ausblenden“ verschwindet sie, mit „Anleitung zeigen“ kommt sie zurück."
           ]
         }
       ]
@@ -138,8 +176,10 @@
           "terms": ["testgarten"],
           "paragraphs": [
             "Ab jetzt hat ein Level oft mehrere Testgärten. Über dem Garten wählst du, welchen du gerade siehst und testest.",
-            "„Alle Gärten testen“ prüft dein Programm in allen Gärten nacheinander. Erst wenn alle klappen, ist das Level geschafft.",
             "In jedem Garten steht der Felsen anders weit weg. Abzählen hilft also nicht. Dafür gibt es Sensoren."
+          ],
+          "more": [
+            "„Alle Gärten testen“ prüft dein Programm in allen Gärten nacheinander. Erst wenn alle klappen, ist das Level geschafft."
           ]
         },
         {
@@ -147,7 +187,9 @@
           "terms": ["sensor", "sensor-felsen-vorne"],
           "paragraphs": [
             "Über den Regeln eines Zustands stehen die Sensoren. Setze einen Haken, dann bekommt die Tabelle eine Spalte für diesen Sensor.",
-            "Für jede Antwort des Sensors gibt es dann eine eigene Regel: eine für „ja“ und eine für „nein“. Die Tabelle legt sie selbst an.",
+            "Für jede Antwort des Sensors gibt es dann eine eigene Regel: eine für „ja“ und eine für „nein“. Die Tabelle legt sie selbst an."
+          ],
+          "more": [
             "Jeder Zustand wählt seine Sensoren selbst. Ein Zustand, der nichts wissen muss, braucht keinen."
           ]
         },
@@ -156,11 +198,9 @@
           "terms": ["bedingung"],
           "paragraphs": [
             "In der Spalte des Sensors steht, wann eine Regel gilt: bei „ja“ oder bei „nein“.",
-            "Es gibt auch noch „egal“. Was das heißt, lernst du später.",
             "Im Beispiel dreht sich der Panda nach rechts, solange vorne kein Felsen steht. Schaut er auf einen Felsen, hält er an."
           ],
           "example": {
-            "views": ["table"],
             "automaton": {
               "startStateId": "e1",
               "states": [
@@ -190,14 +230,36 @@
                   "actions": []
                 }
               ]
-            }
-          }
+            },
+            "world": {
+              "width": 3,
+              "height": 3,
+              "topology": "torus",
+              "panda": {
+                "x": 1,
+                "y": 1,
+                "direction": "east"
+              },
+              "rocks": [
+                {
+                  "x": 0,
+                  "y": 1
+                }
+              ],
+              "bonsais": [],
+              "blossoms": []
+            },
+            "views": ["table"]
+          },
+          "more": ["Es gibt auch noch „egal“. Was das heißt, lernst du später."]
         },
         {
           "heading": "Schleifen",
           "terms": ["schleife"],
           "paragraphs": [
-            "Die erste Regel im Beispiel führt zurück zu „Umschauen“. Darum schaut der Panda nach jeder Drehung wieder nach vorn und dreht sich weiter, bis der Felsen kommt.",
+            "Die erste Regel im Beispiel führt zurück zu „Umschauen“. Darum schaut der Panda nach jeder Drehung wieder nach vorn und dreht sich weiter, bis der Felsen kommt."
+          ],
+          "more": [
             "So kann dasselbe kleine Programm verschieden lange laufen. Das brauchst du gleich: Der Felsen ist in jedem Garten anders weit weg."
           ]
         }
@@ -212,7 +274,9 @@
           "heading": "Wenn der Panda nicht anhält",
           "terms": ["schrittlimit"],
           "paragraphs": [
-            "Eine Schleife kann ewig laufen, wenn ihre Bedingung immer passt. Dann bricht das Schrittlimit den Lauf ab.",
+            "Eine Schleife kann ewig laufen, wenn ihre Bedingung immer passt. Dann bricht das Schrittlimit den Lauf ab."
+          ],
+          "more": [
             "Passiert dir das? Prüfe, ob es eine Regel gibt, die zu „Stopp“ führt, und ob ihre Bedingung irgendwann passt."
           ]
         }
@@ -228,11 +292,9 @@
           "terms": ["egal"],
           "paragraphs": [
             "Eine Bedingung hat drei Werte: „ja“, „nein“ und „egal“. Bei „egal“ gilt die Regel bei „ja“ und bei „nein“.",
-            "Im Beispiel tun Regel 1 und Regel 2 dasselbe: Solange vorne frei ist, dreht sich der Panda, mit und ohne Bambus. Mit „egal“ wird daraus eine Regel.",
-            "Stellst du „egal“ wieder auf „ja“ oder „nein“, kommt die zweite Regel zurück, mit denselben Aktionen."
+            "Im Beispiel tun Regel 1 und Regel 2 dasselbe: Solange vorne frei ist, dreht sich der Panda, mit und ohne Bambus. Mit „egal“ wird daraus eine Regel."
           ],
           "example": {
-            "views": ["table"],
             "automaton": {
               "startStateId": "f1",
               "states": [
@@ -284,7 +346,31 @@
                   "actions": []
                 }
               ]
-            }
+            },
+            "world": {
+              "width": 3,
+              "height": 3,
+              "topology": "torus",
+              "panda": {
+                "x": 1,
+                "y": 1,
+                "direction": "east"
+              },
+              "rocks": [
+                {
+                  "x": 0,
+                  "y": 1
+                }
+              ],
+              "bonsais": [],
+              "blossoms": [
+                {
+                  "x": 1,
+                  "y": 1
+                }
+              ]
+            },
+            "views": ["table"]
           },
           "task": {
             "text": "Stelle bei Regel 1 „Auf Bambus“ auf „egal“. Dann gilt Regel 1 auch auf einem Bambus, und Regel 2 verschwindet.",
@@ -295,13 +381,18 @@
               "sensor": "onBlossom",
               "value": "any"
             }
-          }
+          },
+          "more": [
+            "Stellst du „egal“ wieder auf „ja“ oder „nein“, kommt die zweite Regel zurück, mit denselben Aktionen."
+          ]
         },
         {
           "heading": "Fehler finden mit dem Debugger",
           "terms": ["debugger"],
           "paragraphs": [
-            "Klappt es in einem Garten nicht, klicke unter der Meldung auf „… debuggen“. Mit „Einzelschritt“ macht der Panda dann genau einen Schritt pro Klick.",
+            "Klappt es in einem Garten nicht, klicke unter der Meldung auf „… debuggen“. Mit „Einzelschritt“ macht der Panda dann genau einen Schritt pro Klick."
+          ],
+          "more": [
             "In der Tabelle ist die Regel markiert, die gerade gilt. So siehst du, wo dein Programm etwas anderes tut, als du denkst.",
             "Gleich brauchst du beides: Der Debugger zeigt dir die Stelle, und „egal“ repariert sie."
           ]
@@ -318,7 +409,10 @@
           "terms": ["zustandswechsel"],
           "paragraphs": [
             "Der Panda hat kein Gedächtnis. Aber der Zustand, in dem er gerade ist, verrät, was schon passiert ist.",
-            "Das brauchst du, wenn der Panda zweimal dasselbe sieht, aber etwas anderes tun soll. Auf zwei Bambussen sagt „Auf Bambus“ zweimal „ja“. Nur der Zustand weiß, ob es schon der zweite ist.",
+            "Auf zwei Bambussen sagt „Auf Bambus“ zweimal „ja“. Nur der Zustand weiß, ob es schon der zweite ist."
+          ],
+          "more": [
+            "Das brauchst du, wenn der Panda zweimal dasselbe sieht, aber etwas anderes tun soll.",
             "Im Beispiel dreht sich der Panda zuerst einmal. Dann wechselt er zu „Laufen“ und geht bis zum Felsen. In „Laufen“ weiß das Programm: Gedreht habe ich mich schon."
           ]
         },
@@ -329,7 +423,6 @@
             "Noch schneller geht es beim Folgezustand: „+ Neuer Zustand“ legt einen Zustand an und wählt ihn gleich als Ziel."
           ],
           "example": {
-            "views": ["table"],
             "automaton": {
               "startStateId": "c1",
               "states": [
@@ -348,7 +441,21 @@
                   "actions": ["move"]
                 }
               ]
-            }
+            },
+            "world": {
+              "width": 4,
+              "height": 3,
+              "topology": "torus",
+              "panda": {
+                "x": 0,
+                "y": 1,
+                "direction": "east"
+              },
+              "rocks": [],
+              "bonsais": [],
+              "blossoms": []
+            },
+            "views": ["table"]
           },
           "task": {
             "text": "Lege einen zweiten Zustand an – mit „Zustand hinzufügen“ oder mit „+ Neuer Zustand“ beim Folgezustand.",
@@ -362,11 +469,9 @@
           "heading": "Zustände umbenennen",
           "paragraphs": [
             "„Zustand 1“ und „Zustand 2“ verwechselt man leicht. Gib deinen Zuständen Namen, die sagen, was der Panda gerade tut, zum Beispiel „losgehen“ oder „umdrehen“.",
-            "Klicke dazu auf den Namen über den Regeln, tippe den neuen Namen und drücke die Eingabetaste.",
-            "Vertan? „Rückgängig“ über der Tabelle nimmt die letzte Änderung zurück."
+            "Klicke dazu auf den Namen über den Regeln, tippe den neuen Namen und drücke die Eingabetaste."
           ],
           "example": {
-            "views": ["table"],
             "automaton": {
               "startStateId": "d1",
               "states": [
@@ -397,7 +502,21 @@
                   "actions": ["turnLeft"]
                 }
               ]
-            }
+            },
+            "world": {
+              "width": 3,
+              "height": 3,
+              "topology": "torus",
+              "panda": {
+                "x": 1,
+                "y": 1,
+                "direction": "east"
+              },
+              "rocks": [],
+              "bonsais": [],
+              "blossoms": []
+            },
+            "views": ["table"]
           },
           "task": {
             "text": "Gib „Zustand 1“ einen eigenen Namen.",
@@ -405,17 +524,15 @@
               "type": "renamed",
               "state": 0
             }
-          }
+          },
+          "more": ["Vertan? „Rückgängig“ über der Tabelle nimmt die letzte Änderung zurück."]
         },
         {
           "heading": "Die Graph-Ansicht",
           "paragraphs": [
-            "Neben der Tabelle gibt es den Graph. Jeder Kreis ist ein Zustand, jeder Pfeil eine Regel. Ein Pfeil, der zum selben Kreis zurückführt, ist eine Schleife.",
-            "Tabelle und Graph zeigen dasselbe Programm. Was du in einem änderst, steht sofort auch im anderen.",
-            "Im Graph kannst du Zustände an eine andere Stelle ziehen. „Automatisch anordnen“ räumt wieder auf. Auf dem Tablet verschiebst du den Graph mit zwei Fingern."
+            "Neben der Tabelle gibt es den Graph. Jeder Kreis ist ein Zustand, jeder Pfeil eine Regel. Ein Pfeil, der zum selben Kreis zurückführt, ist eine Schleife."
           ],
           "example": {
-            "views": ["table", "graph"],
             "automaton": {
               "startStateId": "g1",
               "states": [
@@ -457,7 +574,26 @@
                   "actions": []
                 }
               ]
-            }
+            },
+            "world": {
+              "width": 3,
+              "height": 4,
+              "topology": "torus",
+              "panda": {
+                "x": 1,
+                "y": 3,
+                "direction": "east"
+              },
+              "rocks": [
+                {
+                  "x": 1,
+                  "y": 0
+                }
+              ],
+              "bonsais": [],
+              "blossoms": []
+            },
+            "views": ["table", "graph"]
           },
           "task": {
             "text": "Schalte das Beispiel auf „Graph“ um und finde die Schleife.",
@@ -465,7 +601,11 @@
               "type": "view",
               "view": "graph"
             }
-          }
+          },
+          "more": [
+            "Tabelle und Graph zeigen dasselbe Programm. Was du in einem änderst, steht sofort auch im anderen.",
+            "Im Graph kannst du Zustände an eine andere Stelle ziehen. „Automatisch anordnen“ räumt wieder auf. Auf dem Tablet verschiebst du den Graph mit zwei Fingern."
+          ]
         }
       ]
     },
@@ -490,8 +630,7 @@
           "terms": ["aktion"],
           "paragraphs": [
             "Unter dem Garten gibt es Knöpfe. Jeder Knopf ist eine Aktion.",
-            "Drückst du einen Knopf, macht der Panda genau das – einmal.",
-            "Am Anfang gibt es nur zwei Knöpfe. Weitere lernst du in den nächsten Leveln kennen."
+            "Drückst du einen Knopf, macht der Panda genau das – einmal."
           ],
           "figure": {
             "kind": "controls",
@@ -528,26 +667,27 @@
                 }
               ]
             }
-          }
+          },
+          "more": ["Am Anfang gibt es nur zwei Knöpfe. Weitere lernst du in den nächsten Leveln kennen."]
         },
         {
           "heading": "Fertig!",
           "paragraphs": [
-            "Ist der Panda am Ziel, drückst du „Fertig – Panda hält an“. Dann wird geprüft, ob die Aufgabe geschafft ist.",
-            "Vertan? Kein Problem: Du kannst jederzeit zurück oder neu anfangen."
+            "Ist der Panda am Ziel, drückst du „Fertig – Panda hält an“. Dann wird geprüft, ob die Aufgabe geschafft ist."
           ],
           "figure": {
             "kind": "controls",
             "controls": ["finish", "undo", "restart"]
-          }
+          },
+          "more": ["Vertan? Kein Problem: Du kannst jederzeit zurück oder neu anfangen."]
         },
         {
           "heading": "Wenn du nicht weiterweißt",
           "paragraphs": [
             "Über dem Garten sagt dir der Panda, was er möchte. Darunter steht die genaue Aufgabe.",
-            "Der Knopf „Hilfe“ erklärt dir die Aufgabe noch einmal oder gibt dir einen Tipp.",
-            "Probier ruhig alles aus. Kaputt gehen kann nichts."
-          ]
+            "Der Knopf „Hilfe“ erklärt dir die Aufgabe noch einmal oder gibt dir einen Tipp."
+          ],
+          "more": ["Probier ruhig alles aus. Kaputt gehen kann nichts."]
         }
       ]
     },
@@ -560,8 +700,7 @@
           "heading": "Einen Bambus pflanzen",
           "paragraphs": [
             "„Bambus pflanzen“ pflanzt einen Bambus genau auf das Feld, auf dem der Panda steht.",
-            "Bambus hat der Panda immer genug dabei. Er muss vorher keinen ernten.",
-            "Auf einem Feld hat nur ein Bambus Platz. Wächst dort schon einer, geht Pflanzen nicht."
+            "Bambus hat der Panda immer genug dabei. Er muss vorher keinen ernten."
           ],
           "figure": {
             "kind": "controls",
@@ -600,7 +739,8 @@
                 }
               ]
             }
-          }
+          },
+          "more": ["Auf einem Feld hat nur ein Bambus Platz. Wächst dort schon einer, geht Pflanzen nicht."]
         }
       ]
     },
@@ -614,20 +754,20 @@
           "terms": ["blickrichtung"],
           "paragraphs": [
             "Der Panda schaut immer in eine von vier Richtungen. Du erkennst sie an seinem Bild.",
-            "Wir sagen sie so, wie du sie auf dem Bildschirm siehst: nach oben, nach unten, nach links oder nach rechts.",
             "„Vorwärts“ geht immer dorthin, wohin er gerade schaut."
           ],
           "figure": {
             "kind": "facing"
-          }
+          },
+          "more": [
+            "Wir sagen sie so, wie du sie auf dem Bildschirm siehst: nach oben, nach unten, nach links oder nach rechts."
+          ]
         },
         {
           "heading": "Links und rechts drehen",
           "paragraphs": [
             "Eine Drehung ist eine Vierteldrehung. Der Panda bleibt dabei auf seinem Feld.",
-            "Beim Drehen ist es anders: „Links drehen“ dreht ihn zu seiner linken Seite. Das gilt vom Panda aus, nicht vom Bildschirm.",
-            "Schaut er nach unten zu dir, ist seine linke Seite für dich rechts. Nach „Links drehen“ schaut er dann nach rechts.",
-            "Zweimal drehen, und er schaut in die andere Richtung."
+            "Beim Drehen ist es anders: „Links drehen“ dreht ihn zu seiner linken Seite. Das gilt vom Panda aus, nicht vom Bildschirm."
           ],
           "figure": {
             "kind": "controls",
@@ -664,7 +804,11 @@
                 }
               ]
             }
-          }
+          },
+          "more": [
+            "Schaut er nach unten zu dir, ist seine linke Seite für dich rechts. Nach „Links drehen“ schaut er dann nach rechts.",
+            "Zweimal drehen, und er schaut in die andere Richtung."
+          ]
         }
       ]
     },
@@ -678,8 +822,7 @@
           "terms": ["bonsai"],
           "paragraphs": [
             "Läuft der Panda gegen einen Bonsai, rutscht der Bonsai ein Feld weiter. Der Panda geht mit.",
-            "Das klappt nur, wenn hinter dem Bonsai Platz ist. Steht dort ein Felsen, geht es nicht.",
-            "Felsen lassen sich nie schieben."
+            "Das klappt nur, wenn hinter dem Bonsai Platz ist. Steht dort ein Felsen, geht es nicht."
           ],
           "figure": {
             "kind": "objects",
@@ -723,7 +866,8 @@
                 }
               ]
             }
-          }
+          },
+          "more": ["Felsen lassen sich nie schieben."]
         }
       ]
     },
@@ -737,8 +881,7 @@
           "terms": ["rand"],
           "paragraphs": [
             "Geht der Panda rechts aus dem Garten hinaus, kommt er links wieder herein.",
-            "Oben und unten ist es genauso. So einen Garten nennt man Torus. Ein Torus hat die Form eines Donuts.",
-            "Manchmal ist der Weg über den Rand sogar der kürzeste."
+            "Oben und unten ist es genauso."
           ],
           "play": {
             "world": {
@@ -771,7 +914,11 @@
                 }
               ]
             }
-          }
+          },
+          "more": [
+            "So einen Garten nennt man Torus. Ein Torus hat die Form eines Donuts.",
+            "Manchmal ist der Weg über den Rand sogar der kürzeste."
+          ]
         }
       ]
     },
@@ -785,9 +932,9 @@
           "terms": ["sensor-bonsai-vorne"],
           "paragraphs": [
             "Wie „Felsen vorne“ schaut dieser Sensor auf das Feld vor dem Panda.",
-            "So weiß der Panda, ob er gleich schieben wird.",
-            "Denk daran: Welche Sensoren ein Zustand benutzt, wählst du bei jedem Zustand selbst."
-          ]
+            "So weiß der Panda, ob er gleich schieben wird."
+          ],
+          "more": ["Denk daran: Welche Sensoren ein Zustand benutzt, wählst du bei jedem Zustand selbst."]
         }
       ]
     },
@@ -800,9 +947,9 @@
           "heading": "Der Sensor „Felsen links“",
           "terms": ["sensor-felsen-links"],
           "paragraphs": [
-            "Links ist wieder vom Panda aus gemeint, nicht von dir aus.",
             "Läuft der Panda an einer Wand entlang, meldet der Sensor immer „ja“. An einer Lücke meldet er plötzlich „nein“."
-          ]
+          ],
+          "more": ["Links ist wieder vom Panda aus gemeint, nicht von dir aus."]
         }
       ]
     },
@@ -814,20 +961,16 @@
         {
           "heading": "Der Sensor „Felsen rechts“",
           "terms": ["sensor-felsen-rechts"],
-          "paragraphs": [
-            "„Felsen rechts“ ist das Spiegelbild von „Felsen links“.",
-            "Hast du „Durch die Lücke“ gelöst, kennst du den Trick schon. Du musst ihn nur umdrehen."
-          ]
+          "paragraphs": ["„Felsen rechts“ ist das Spiegelbild von „Felsen links“."],
+          "more": ["Hast du „Durch die Lücke“ gelöst, kennst du den Trick schon. Du musst ihn nur umdrehen."]
         },
         {
           "heading": "Weiterbauen",
           "paragraphs": [
             "Hier fängst du nicht bei null an. Du startest mit deinem Programm aus „Durch die Lücke“.",
-            "Fehlt es noch? Dann bekommst du ein Beispielprogramm.",
             "Neue Zustände brauchst du nicht. Du änderst nur Sensoren, Bedingungen und Aktionen."
           ],
           "example": {
-            "views": ["table", "graph"],
             "automaton": {
               "startStateId": "g1",
               "states": [
@@ -880,7 +1023,46 @@
                   "actions": []
                 }
               ]
-            }
+            },
+            "world": {
+              "width": 6,
+              "height": 3,
+              "topology": "torus",
+              "panda": {
+                "x": 0,
+                "y": 2,
+                "direction": "east"
+              },
+              "rocks": [
+                {
+                  "x": 0,
+                  "y": 1
+                },
+                {
+                  "x": 1,
+                  "y": 1
+                },
+                {
+                  "x": 2,
+                  "y": 1
+                },
+                {
+                  "x": 4,
+                  "y": 1
+                },
+                {
+                  "x": 5,
+                  "y": 1
+                },
+                {
+                  "x": 3,
+                  "y": 0
+                }
+              ],
+              "bonsais": [],
+              "blossoms": []
+            },
+            "views": ["table", "graph"]
           },
           "task": {
             "text": "Ändere in der zweiten Regel von „Entlang“ die erste Aktion auf „Rechts drehen“.",
@@ -891,7 +1073,8 @@
               "index": 0,
               "action": "turnRight"
             }
-          }
+          },
+          "more": ["Fehlt es noch? Dann bekommst du ein Beispielprogramm."]
         }
       ]
     },
@@ -905,7 +1088,9 @@
           "terms": ["merkzeichen"],
           "paragraphs": [
             "Der Panda kann sich keine Orte merken. Aber er kann einen Bambus als Zeichen pflanzen.",
-            "Kommt er später wieder vorbei, meldet „Auf Bambus“: Hier war ich schon.",
+            "Kommt er später wieder vorbei, meldet „Auf Bambus“: Hier war ich schon."
+          ],
+          "more": [
             "Hänsel und Gretel haben Brotkrumen gestreut. Bambus hat einen Vorteil: Vögel fressen ihn nicht."
           ]
         }
@@ -921,7 +1106,9 @@
           "terms": ["zaehlen"],
           "paragraphs": [
             "Ein Sensor meldet nur, was gerade da ist. Wie viele Bambusse schon kamen, weiß er nicht.",
-            "Dafür gibt es Zustände: „noch keiner“, „einer“, „zwei“. Jeder Bambus schickt den Panda in den nächsten.",
+            "Dafür gibt es Zustände: „noch keiner“, „einer“, „zwei“. Jeder Bambus schickt den Panda in den nächsten."
+          ],
+          "more": [
             "Der Zustand ist also das Gedächtnis des Programms. Gib den Zuständen Namen, dann behältst du den Überblick."
           ]
         }
@@ -937,7 +1124,9 @@
           "terms": ["rechte-hand"],
           "paragraphs": [
             "Stell dir vor, du gehst durch ein Labyrinth und lässt die rechte Hand immer an der Wand.",
-            "Biegt die Wand ab, gehst du mit. So läufst du nie im Kreis, solange es keine Rundwege gibt.",
+            "Biegt die Wand ab, gehst du mit. So läufst du nie im Kreis, solange es keine Rundwege gibt."
+          ],
+          "more": [
             "In diesem Level übt der Panda das erst in einem Gang. Später geht es in echte Labyrinthe."
           ]
         }
@@ -953,13 +1142,9 @@
           "terms": ["eine-aktion"],
           "paragraphs": [
             "In diesem Kapitel darf jede Regel nur eine Aktion haben. Eine Aktionsfolge musst du deshalb aufteilen.",
-            "Das geht so: Die Regel macht die erste Aktion und wechselt in einen neuen Zustand. Der neue Zustand macht die zweite Aktion, und so weiter.",
-            "Im Beispiel hat die Regel noch drei Aktionen. Der Knopf „In Einzelschritte aufteilen“ baut die Kette für dich.",
-            "Im ersten Level baust du die Kette aber selbst. Den Knopf gibt es dort nicht."
+            "Im Beispiel hat die Regel noch drei Aktionen. Der Knopf „In Einzelschritte aufteilen“ baut die Kette für dich."
           ],
           "example": {
-            "views": ["table", "graph"],
-            "maxActionsPerRule": 1,
             "automaton": {
               "startStateId": "e1",
               "states": [
@@ -978,7 +1163,22 @@
                   "actions": ["turnLeft", "turnLeft", "move"]
                 }
               ]
-            }
+            },
+            "world": {
+              "width": 4,
+              "height": 3,
+              "topology": "torus",
+              "panda": {
+                "x": 2,
+                "y": 1,
+                "direction": "east"
+              },
+              "rocks": [],
+              "bonsais": [],
+              "blossoms": []
+            },
+            "views": ["table", "graph"],
+            "maxActionsPerRule": 1
           },
           "task": {
             "text": "Klicke auf „In Einzelschritte aufteilen“. Schau dir danach die neuen Zustände an.",
@@ -986,13 +1186,19 @@
               "type": "stateCount",
               "min": 3
             }
-          }
+          },
+          "more": [
+            "Das geht so: Die Regel macht die erste Aktion und wechselt in einen neuen Zustand. Der neue Zustand macht die zweite Aktion, und so weiter.",
+            "Im ersten Level baust du die Kette aber selbst. Den Knopf gibt es dort nicht."
+          ]
         },
         {
           "heading": "Gleich mächtig",
           "terms": ["gleich-maechtig"],
           "paragraphs": [
-            "Jede Aktionsfolge lässt sich so in eine Kette von Zuständen verwandeln. Der Panda macht danach genau dasselbe.",
+            "Jede Aktionsfolge lässt sich so in eine Kette von Zuständen verwandeln. Der Panda macht danach genau dasselbe."
+          ],
+          "more": [
             "Nur zählt jetzt jede Aktion als eigener Schritt. Ein Programm braucht deshalb mehr Schritte und mehr Zustände.",
             "Umgekehrt ist eine Regel mit einer Aktion schon eine kurze Aktionsfolge. Beide Arten von Automaten können also dieselben Aufgaben lösen.",
             "Das ist wichtig für das nächste Kapitel. Dort liest der Panda Wörter, und jede Regel macht genau einen Schritt nach vorn."
@@ -1000,8 +1206,8 @@
         },
         {
           "heading": "Hilfszustände",
-          "paragraphs": [
-            "Die Zustände der Kette brauchen keine Sensoren. Jeder gibt nur weiter.",
+          "paragraphs": ["Die Zustände der Kette brauchen keine Sensoren. Jeder gibt nur weiter."],
+          "more": [
             "Gib ihnen Namen, die sagen, was passiert, zum Beispiel „umdrehen“ oder „zweiter Schritt“.",
             "Achte darauf, wohin die letzte Regel der Kette führt. Dort geht es nach der ganzen Aktionsfolge weiter."
           ]
@@ -1017,10 +1223,10 @@
           "heading": "Beete sind Wörter",
           "terms": ["wort", "zeichen"],
           "paragraphs": [
-            "Ein Beet ist eine Reihe von Feldern. Jedes Feld ist leer oder hat einen Bambus.",
             "Wir nennen jedes Feld ein Zeichen und die ganze Reihe ein Wort. So wie Buchstaben ein Wort bilden.",
             "In diesem Level antwortet der Panda noch mit seiner Blickrichtung: nach oben heißt Ja, nach unten heißt Nein."
-          ]
+          ],
+          "more": ["Ein Beet ist eine Reihe von Feldern. Jedes Feld ist leer oder hat einen Bambus."]
         }
       ]
     },
@@ -1042,7 +1248,9 @@
           "terms": ["wortende-regel"],
           "paragraphs": [
             "Ist das Wort zu Ende, zählt der Zustand, in dem der Panda gerade ist.",
-            "Darum legst du für jeden Zustand fest: Endet das Wort hier, heißt es Ja oder Nein.",
+            "Darum legst du für jeden Zustand fest: Endet das Wort hier, heißt es Ja oder Nein."
+          ],
+          "more": [
             "Mit „Dieses Wort testen“ prüfst du ein Beispielwort. Du kannst auch eigene Wörter ausprobieren."
           ]
         }
@@ -1058,7 +1266,9 @@
           "terms": ["sprache"],
           "paragraphs": [
             "Alle Wörter, zu denen dein Automat Ja sagt, bilden zusammen eine Sprache.",
-            "Hier sind es alle Beete mit mindestens einem Bambus. Das sind unendlich viele.",
+            "Hier sind es alle Beete mit mindestens einem Bambus. Das sind unendlich viele."
+          ],
+          "more": [
             "Und doch schafft dein Automat sie alle mit nur wenigen Zuständen. Ist das nicht erstaunlich?"
           ]
         }
@@ -1112,7 +1322,9 @@
           "terms": ["fangzustand"],
           "paragraphs": [
             "Kommen zwei Lücken hintereinander, ist die Antwort Nein – egal, was danach noch kommt.",
-            "Dafür gibt es eine Falle: Jedes Zeichen führt von dort wieder in die Falle.",
+            "Dafür gibt es eine Falle: Jedes Zeichen führt von dort wieder in die Falle."
+          ],
+          "more": [
             "Wer einmal drin ist, kommt nie mehr heraus. Ist die Falle kein Ja-Zustand, steht das Nein fest."
           ]
         }
@@ -1142,8 +1354,10 @@
           "heading": "Ein Gegenbeispiel genügt",
           "terms": ["gegenbeispiel"],
           "paragraphs": [
+            "Ein einziges Wort mit falscher Antwort reicht als Beweis. So ein Wort heißt Gegenbeispiel."
+          ],
+          "more": [
             "Ein Automat kann bei vielen Wörtern richtig liegen und trotzdem falsch sein.",
-            "Ein einziges Wort mit falscher Antwort reicht als Beweis. So ein Wort heißt Gegenbeispiel.",
             "Probier eigene Wörter aus: Bei welchem Beet könnte dein Automat irren?"
           ]
         }
@@ -1159,9 +1373,9 @@
           "terms": ["bluetensorte", "sensor-bluete-welche"],
           "paragraphs": [
             "Neben grünem Bambus gibt es jetzt auch goldenen.",
-            "Der Sensor „Bambus?“ antwortet nicht nur mit ja oder nein. Er sagt: keiner, grün oder golden.",
-            "In der Tabelle wählst du darum zwischen drei Werten."
-          ]
+            "Der Sensor „Bambus?“ antwortet nicht nur mit ja oder nein. Er sagt: keiner, grün oder golden."
+          ],
+          "more": ["In der Tabelle wählst du darum zwischen drei Werten."]
         }
       ]
     },
@@ -1204,9 +1418,9 @@
           "terms": ["vorhersage"],
           "paragraphs": [
             "Ein Programm verrät genau, was der Panda tun wird. Du musst es nur Schritt für Schritt lesen.",
-            "Fang im Startzustand an. Such die Regel, die passt. Mach ihre Aktionen im Kopf nach.",
-            "Zeig dabei mit dem Finger auf die Felder im Garten. So verlierst du den Weg nicht."
-          ]
+            "Fang im Startzustand an. Such die Regel, die passt. Mach ihre Aktionen im Kopf nach."
+          ],
+          "more": ["Zeig dabei mit dem Finger auf die Felder im Garten. So verlierst du den Weg nicht."]
         },
         {
           "heading": "Einen Lauf nachspielen",
@@ -1252,8 +1466,11 @@
           "heading": "Fragen beantworten",
           "paragraphs": [
             "Im Level stehen alle Fragen auf einer Karte. Wo steht der Panda am Ende? Wohin schaut er? Wie endet der Lauf?",
-            "Ein Feld wählst du, indem du im Garten darauf tippst. Beantworte zuerst alle Fragen.",
-            "Dann prüft „Prüfen“ alle Antworten auf einmal. Erst danach läuft der Panda los, und du siehst, was stimmt.",
+            "Beantworte zuerst alle Fragen. Dann prüft „Prüfen“ alle Antworten auf einmal."
+          ],
+          "more": [
+            "Ein Feld wählst du, indem du im Garten darauf tippst.",
+            "Erst nach „Prüfen“ läuft der Panda los, und du siehst, was stimmt.",
             "Stimmt etwas nicht, ist das kein Problem. Schau dir den Lauf an und versuch es noch einmal."
           ]
         }
@@ -1311,9 +1528,9 @@
           "heading": "Woran du sie erkennst",
           "paragraphs": [
             "Frag dich: Kann die Regel mit „Stopp“ jemals passen?",
-            "Ohne Felsen meldet „Felsen vorne“ immer nein. Dann passt die Stopp-Regel nie.",
-            "Wie endet der Lauf? Die Antwort heißt dann „hört nie auf“."
-          ]
+            "Ohne Felsen meldet „Felsen vorne“ immer nein. Dann passt die Stopp-Regel nie."
+          ],
+          "more": ["Wie endet der Lauf? Die Antwort heißt dann „hört nie auf“."]
         }
       ]
     },
@@ -1326,7 +1543,9 @@
           "heading": "Ein Fehler hat eine Stelle",
           "terms": ["fehler-im-programm"],
           "paragraphs": [
-            "Oft ist nur eine einzige Regel falsch. Eine Aktion fehlt, oder ein Folgezustand stimmt nicht.",
+            "Oft ist nur eine einzige Regel falsch. Eine Aktion fehlt, oder ein Folgezustand stimmt nicht."
+          ],
+          "more": [
             "Teste zuerst alle Gärten. Wo geht es schief?",
             "Dann hilft dir der Debugger. Geh Schritt für Schritt und vergleiche mit der Aufgabe."
           ]
@@ -1337,7 +1556,6 @@
             "Dieser Panda soll vor dem Felsen anhalten und sich nach rechts drehen. Er dreht sich aber nach links."
           ],
           "example": {
-            "views": ["table", "graph"],
             "automaton": {
               "startStateId": "f1",
               "states": [
@@ -1367,7 +1585,26 @@
                   "actions": ["turnLeft"]
                 }
               ]
-            }
+            },
+            "world": {
+              "width": 5,
+              "height": 3,
+              "topology": "torus",
+              "panda": {
+                "x": 0,
+                "y": 1,
+                "direction": "east"
+              },
+              "rocks": [
+                {
+                  "x": 3,
+                  "y": 1
+                }
+              ],
+              "bonsais": [],
+              "blossoms": []
+            },
+            "views": ["table", "graph"]
           },
           "task": {
             "text": "Repariere die zweite Regel: Ändere ihre Aktion auf „Rechts drehen“.",
@@ -1381,10 +1618,8 @@
         },
         {
           "heading": "Was du ändern darfst",
-          "paragraphs": [
-            "Du darfst das ganze Programm ändern. Meistens reicht aber eine kleine Änderung.",
-            "Hast du dich verrannt? Mit „Level neu beginnen“ kommt das Programm vom Anfang zurück."
-          ]
+          "paragraphs": ["Du darfst das ganze Programm ändern. Meistens reicht aber eine kleine Änderung."],
+          "more": ["Hast du dich verrannt? Mit „Level neu beginnen“ kommt das Programm vom Anfang zurück."]
         }
       ]
     },
@@ -1398,9 +1633,9 @@
           "terms": ["gesperrt"],
           "paragraphs": [
             "Ein Teil des Programms hat ein Schloss. Er ist gesperrt.",
-            "Du kannst ihn lesen, aber nicht ändern. Er stimmt schon.",
-            "Lies ihn trotzdem genau. Dann weißt du, wo dein Teil anfängt."
-          ]
+            "Du kannst ihn lesen, aber nicht ändern. Er stimmt schon."
+          ],
+          "more": ["Lies ihn trotzdem genau. Dann weißt du, wo dein Teil anfängt."]
         },
         {
           "heading": "Die offene Stelle",
@@ -1409,7 +1644,6 @@
             "Ohne Aktion bleibt der Panda stehen und kommt nie zum Felsen."
           ],
           "example": {
-            "views": ["table", "graph"],
             "automaton": {
               "startStateId": "h1",
               "states": [
@@ -1462,7 +1696,31 @@
                   "actions": []
                 }
               ]
-            }
+            },
+            "world": {
+              "width": 5,
+              "height": 3,
+              "topology": "torus",
+              "panda": {
+                "x": 0,
+                "y": 1,
+                "direction": "east"
+              },
+              "rocks": [
+                {
+                  "x": 4,
+                  "y": 1
+                }
+              ],
+              "bonsais": [],
+              "blossoms": [
+                {
+                  "x": 2,
+                  "y": 1
+                }
+              ]
+            },
+            "views": ["table", "graph"]
           },
           "task": {
             "text": "Gib der ersten Regel von „Felsen suchen“ die Aktion „Vorwärts“.",
@@ -1476,8 +1734,8 @@
         },
         {
           "heading": "Was offen ist",
-          "paragraphs": [
-            "Die Aufgabe sagt dir, was noch fehlt.",
+          "paragraphs": ["Die Aufgabe sagt dir, was noch fehlt."],
+          "more": [
             "Im nächsten Level hat der zweite Zustand schon seinen Sensor. Er braucht nur noch Regeln."
           ]
         }
@@ -1492,9 +1750,9 @@
           "heading": "Von Hand entscheiden",
           "paragraphs": [
             "Die Aufgabe beschreibt, welche Wörter dazugehören.",
-            "Schau dir jedes Wort an und sag Ja oder Nein. Erst danach zeigt „Prüfen“, ob du richtig liegst.",
-            "Im nächsten Level baust du einen Automaten. Er soll genau so entscheiden wie du."
-          ]
+            "Schau dir jedes Wort an und sag Ja oder Nein. Erst danach zeigt „Prüfen“, ob du richtig liegst."
+          ],
+          "more": ["Im nächsten Level baust du einen Automaten. Er soll genau so entscheiden wie du."]
         }
       ]
     },
@@ -1506,8 +1764,8 @@
         {
           "heading": "Gleichwertig",
           "terms": ["gleichwertig"],
-          "paragraphs": [
-            "Zwei Automaten sind gleichwertig, wenn sie bei jedem Wort dieselbe Antwort geben.",
+          "paragraphs": ["Zwei Automaten sind gleichwertig, wenn sie bei jedem Wort dieselbe Antwort geben."],
+          "more": [
             "Die beiden dürfen ganz verschieden aussehen. Einer hat vielleicht eine Falle, der andere ein stilles Nein."
           ]
         },
@@ -1515,7 +1773,9 @@
           "heading": "Ein Wort mit Unterschied",
           "paragraphs": [
             "Sagt bei einem Wort einer Ja und der andere Nein? Dann sind sie nicht gleichwertig.",
-            "So ein Wort ist ein Gegenbeispiel. Ein einziges genügt.",
+            "So ein Wort ist ein Gegenbeispiel. Ein einziges genügt."
+          ],
+          "more": [
             "Probier zuerst kurze Wörter, dann längere. Findest du keins? Dann sagen die beiden vielleicht immer dasselbe."
           ]
         }

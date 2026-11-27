@@ -51,6 +51,11 @@ export interface LessonTask {
 
 export interface LessonExample {
   readonly automaton: Automaton
+  /**
+   * The small garden in which the panda plays the example over and over (tester feedback 2026-11-27,
+   * #10): the example is watched first and changed only on request.
+   */
+  readonly world: World
   /** The example follows the rule "one action per rule" (PD-011), e.g. to show the split. */
   readonly maxActionsPerRule?: number
   /** Views offered, the first is shown at the start. One view: no switch. */
@@ -59,8 +64,11 @@ export interface LessonExample {
 
 export interface LessonSection {
   readonly heading: string
+  /** The core of the section: one or two short sentences, always shown. */
   readonly paragraphs: readonly string[]
-  /** Glossary terms explained in this section (the rest of the level's terms come first). */
+  /** Further explanation behind „Mehr lesen“ (tester feedback 2026-11-27, #11), with the terms. */
+  readonly more?: readonly string[]
+  /** Glossary terms explained in this section, shown behind „Mehr lesen“ as well. */
   readonly terms?: readonly string[]
   readonly example?: LessonExample
   readonly figure?: LessonFigure

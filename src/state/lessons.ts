@@ -7,7 +7,6 @@ import { lessonContent } from '../content/lessons'
 import { BUILTIN_LEVELS } from '../content/levels'
 import type { LessonExample, LessonPlay, LessonSection } from '../core/lesson'
 import { createAutomaton } from '../core/automaton-commands'
-import { createWorld } from '../core/world-commands'
 import { readFlag, writeFlag } from '../platform/preferences'
 import { t } from '../i18n'
 import {
@@ -106,9 +105,20 @@ export function levelEntryRoute(levelId: string, status: ProgressStatus): Route 
     : { area: 'level', levelId, view: 'task' }
 }
 
+/** Steps an example plays before it starts again (examples that never stop, ADR-113). */
+export const EXAMPLE_MAX_STEPS = 12
+/** Pause after a run of an example before it plays again, so the end can be seen. */
+export const EXAMPLE_PAUSE_MS = 2500
+/** Pause after the learner changed the example before the new program plays. */
+export const EXAMPLE_CHANGE_MS = 600
+
+const FINAL_STATUSES: ReadonlySet<string> = new Set(['haltedNormally', 'error', 'stepLimitExceeded'])
+
 /**
- * A program of an introduction to try: a real editor of its own, never saved. It offers the sensors
- * the level offers; the simulation only exists because the editor shows the active rule of a run.
+ * A program of an introduction (tester feedback 2026-11-27, #10; ADR-113): the panda plays it slowly
+ * and over and over in a small garden, and the table marks the rule in use. It is read-only until
+ * „Selbst ausprobieren“ (try it yourself); then every change plays at once. Never saved. The editor
+ * offers the sensors the level offers.
  */
 export function createLessonExample(example: LessonExample, levelId: string) {
   const sensors = sensorsAvailableAt(levelId)
@@ -118,18 +128,64 @@ export function createLessonExample(example: LessonExample, levelId: string) {
     ...(example.maxActionsPerRule === undefined
       ? {}
       : { rules: { maxActionsPerRule: example.maxActionsPerRule } }),
+    readOnly: true,
   }
   const program = createProgramEditorStore(initial)
   const simulation = createSimulationStore({
-    world: () => createWorld(5, 5),
+    world: () => example.world,
     automaton: () => currentAutomaton(program.getState()),
+    maxSteps: () => EXAMPLE_MAX_STEPS,
   })
+  let editing = false
   return {
     program,
     simulation,
-    /** "Beispiel zurücksetzen". */
+    /** „Selbst ausprobieren“: the program becomes editable. */
+    tryIt: () => {
+      editing = true
+      program.setState({ readOnly: false })
+    },
+    /** "Beispiel zurücksetzen": the program of the introduction again, still editable. */
     reset: () => {
-      program.setState(initial)
+      program.setState({ ...initial, readOnly: !editing })
+    },
+    /**
+     * Plays the example slowly, again and again: after a pause at the end of each run, and soon after
+     * every change of the program. Returns the function that pauses it.
+     */
+    loop: (): (() => void) => {
+      const sim = () => simulation.getState()
+      let timer: ReturnType<typeof setTimeout> | undefined
+      const again = (ms: number) => {
+        clearTimeout(timer)
+        timer = setTimeout(() => {
+          sim().reset()
+          sim().play()
+        }, ms)
+      }
+      sim().setSpeed('slow')
+      const status = sim().run?.snapshot.status
+      if (status === 'paused') sim().play()
+      else if (status === undefined || FINAL_STATUSES.has(status)) again(0)
+      let shown = currentAutomaton(program.getState())
+      const offProgram = program.subscribe((s) => {
+        const automaton = currentAutomaton(s)
+        if (automaton === shown) return
+        shown = automaton
+        sim().reset()
+        again(EXAMPLE_CHANGE_MS)
+      })
+      const offSimulation = simulation.subscribe((s, before) => {
+        const now = s.run?.snapshot.status
+        if (now !== before.run?.snapshot.status && now !== undefined && FINAL_STATUSES.has(now))
+          again(EXAMPLE_PAUSE_MS)
+      })
+      return () => {
+        offProgram()
+        offSimulation()
+        clearTimeout(timer)
+        if (sim().run?.snapshot.status === 'running') sim().pause()
+      }
     },
   }
 }
