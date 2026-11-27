@@ -17,6 +17,7 @@ import {
   useProgress,
 } from '../../state/hooks'
 import { pathEntries, pathEntry } from '../../state/learn-path'
+import { FEATURES } from '../features'
 import { findLevel } from '../../state/level-library'
 import { readWord } from '../../core/acceptor'
 import { runUnlocked, selectedTestCase } from '../../state/level-session'
@@ -286,7 +287,7 @@ function LevelWorkspace({
       wide={wide}
       introduce={showOnboarding}
       prominent={guideProminent}
-      offerDemo={(pathEntry(levelId)?.concepts?.length ?? 0) > 0}
+      offerDemo={FEATURES.guideDemo && (pathEntry(levelId)?.concepts?.length ?? 0) > 0}
       demo={demoSession !== undefined}
     />
   )

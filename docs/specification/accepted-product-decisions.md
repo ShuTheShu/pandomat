@@ -310,6 +310,7 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 - Where a level introduces new terms with a guide, you can first watch how the program is built and tested step by step, and practice yourself afterwards.
 - The demo changes neither the learner's own program nor the progress.
 - *Amended by PD-035:* the demo is optional and says before and at its end that the learner then builds the same program alone; its end appears where the learner watched it.
+- *Amended by PD-045:* the demo is turned off; it stays built and can be turned on again.
 
 ## PD-028 – One finger scrolls the page on touch devices
 
@@ -488,6 +489,14 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 - Every animation stops with „Bewegung reduzieren“ (Reduce motion) or the system setting (PD-010). Animations never move the layout.
 - **Scenery along the learning path:** besides bushes, flowers and bamboo there are stone lanterns, pebbles, small ponds and cherry trees. Scenery stands in the side lane; where the way leaves the left lane free, a small piece stands there too. On wide screens there is also larger scenery in the margins beside the way. The chapter titles use the display font.
 - **Not distracting:** the scenery is muted in colour and partly transparent, never larger than a station, never animated, and never looks like a station or one of the four v1 objects. Its placement follows the path data alone, so every device shows the same map (ADR-035).
+
+## PD-045 – The demo is turned off
+
+*Decided on 2026-11-27 by the project owner after a first test by a ten-year-old: „Die Automatisierte Vorführung verwirrt mehr als dass sie hilft. Sie ist zu schnell und am ende sieht man gar nicht richtig, was passiert ist. Ich denke, wir sollten die Automatische vorführung komplett deaktivieren. Sowohl wenn wir aus der Lession kommen als auch als Option im Hilfe-Menü. Mach das zu einem Konfigurationsparameter, den wir vielleicht später wieder aktivieren können, falls wir das doch brauchen.“ (The automated demo confuses more than it helps. It is too fast, and at the end you cannot really see what happened. Turn it off completely, both after the introduction and as an option in the help menu. Make it a configuration parameter, so that we can turn it on again later if we need it.)*
+
+- The demo of PD-027 is **not offered** anywhere: not as „Erst zuschauen: Vorführung“ (Watch first: demo) at the end of an introduction, not as „Vorführung ansehen“ (Watch the demo) on the task card, and not in „Hilfe“ (help) under „Ich komme gar nicht weiter“ (I'm completely stuck). The introductions no longer mention it.
+- The step-by-step guide (PD-013) and „Ich komme gar nicht weiter“ stay. An introduction before a guide level offers the guide and trying it alone.
+- The demo stays built and tested. The switch `FEATURES.guideDemo` in `src/ui/features.ts` brings back every way into it at once; it is a build-time setting, not a setting in the app.
 
 ## Non-goals for version 1
 

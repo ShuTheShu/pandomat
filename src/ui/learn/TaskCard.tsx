@@ -2,6 +2,7 @@
 // the level (ADR-046). Tips moved into "Hilfe" (ADR-047).
 import { t } from '../../i18n'
 import { watchDemo } from '../../state/hooks'
+import { FEATURES } from '../features'
 import { lessonFor } from '../../state/lessons'
 import { formatRoute } from '../../state/navigation'
 import { usePandaSprite } from '../panda-sprite'
@@ -43,7 +44,7 @@ export function TaskCard({ level }: { readonly level: Level }) {
             <Icon name="book" />
             <span>{t('lesson.again')}</span>
           </a>
-          {level.guide !== undefined && (
+          {FEATURES.guideDemo && level.guide !== undefined && (
             <button
               type="button"
               className="button"

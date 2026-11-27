@@ -83,7 +83,7 @@ function WorldTabs({
   }
   return (
     <div className="world-tabs" role="tablist" aria-label={t('learn.worldsHeading')}>
-      {level.testCases.map((tc) => {
+      {level.testCases.map((tc, index) => {
         const { status } = statusOf(tc)
         const active = tc.id === selected
         return (
@@ -104,6 +104,13 @@ function WorldTabs({
             <span className="world-tab-icon" aria-hidden="true">
               {status === 'pass' ? '✓' : status === 'fail' ? '✗' : '○'}
             </span>
+            {/* Numbered when there are several (tester feedback 2026-11-27, #8): questions and
+                results can then say „Garten 2“ and the learner finds it. */}
+            {level.testCases.length > 1 && (
+              <span className="garden-number" aria-hidden="true">
+                {index + 1}
+              </span>
+            )}
             <span>{tc.name}</span>
             <span className="visually-hidden">
               {' – '}

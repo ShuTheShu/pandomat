@@ -1475,10 +1475,10 @@
       "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L54-was-passiert",
-      "revision": 1,
+      "revision": 2,
       "metadata": {
         "title": "Was passiert?",
-        "description": "Hier ist schon ein Programm. Es hat nur eine Regel mit sechs Aktionen. Lies es, bevor der Panda losläuft. Sag vorher: Wo steht er am Ende, und wohin schaut er? Und wie endet der Lauf, wenn ein Felsen im Weg steht?",
+        "description": "Hier ist schon ein Programm. Es hat nur eine Regel mit vier Aktionen. Lies es, bevor der Panda losläuft. Sag vorher: Wo steht er am Ende, und wohin schaut er? Und wie endet der Lauf in Garten 2, wo ein Felsen im Weg steht?",
         "difficulty": 1,
         "story": "Ich habe einen Plan. Weißt du schon, wo ich lande?",
         "author": "Pandomat",
@@ -1509,7 +1509,7 @@
             "bonsais": [],
             "blossoms": [
               {
-                "x": 1,
+                "x": 2,
                 "y": 1
               }
             ]
@@ -1589,7 +1589,7 @@
               "from": "S0",
               "to": "STOP",
               "conditions": {},
-              "actions": ["turnLeft", "turnLeft", "move", "move", "pickBlossom", "turnLeft"]
+              "actions": ["turnLeft", "turnLeft", "move", "pickBlossom"]
             }
           ]
         },

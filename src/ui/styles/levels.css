@@ -278,6 +278,19 @@
   color: var(--color-ink-muted);
 }
 
+.garden-number {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: var(--color-sand);
+  color: var(--color-ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
 .world-panel {
   display: flex;
   flex-direction: column;
@@ -294,12 +307,6 @@
 
 .level-page .simulation-world .world-editor-body {
   grid-template-columns: minmax(0, 1fr);
-}
-
-.world-details summary {
-  min-height: var(--touch-target);
-  padding: var(--space-2) 0;
-  cursor: pointer;
 }
 
 .test-bar {
@@ -1087,9 +1094,15 @@
 
 .direct-action {
   justify-content: center;
-  white-space: nowrap;
   min-height: 3.25rem;
   font-size: 1.05rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.direct-action .icon {
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
 .direct-play-bar {

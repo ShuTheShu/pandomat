@@ -13,6 +13,7 @@ import {
   watchDemo,
 } from '../../state/hooks'
 import { LEARN_PATH, pathEntry } from '../../state/learn-path'
+import { FEATURES } from '../features'
 import {
   createLessonExample,
   lessonDone,
@@ -300,7 +301,7 @@ export function LessonPage({ levelId }: { readonly levelId: string }) {
       <footer className="lesson-actions" aria-labelledby="lesson-ready">
         <h2 id="lesson-ready">{t('lesson.ready')}</h2>
         <div className="lesson-action-buttons">
-          {level.guide !== undefined && (
+          {FEATURES.guideDemo && level.guide !== undefined && (
             <button type="button" className="button lesson-choice" onClick={startDemo}>
               <Icon name="play" />
               <span>{t('lesson.exit.demo')}</span>
@@ -338,7 +339,9 @@ export function LessonPage({ levelId }: { readonly levelId: string }) {
         </div>
         {level.guide !== undefined && (
           <p className="lesson-optional-note">
-            {t(tutorial ? 'lesson.optionalNoteTutorial' : 'lesson.optionalNote')}
+            {FEATURES.guideDemo
+              ? t(tutorial ? 'lesson.optionalNoteTutorial' : 'lesson.optionalNote')
+              : t(tutorial ? 'lesson.optionalNoteTutorialNoDemo' : 'lesson.optionalNoteNoDemo')}
           </p>
         )}
         <p className="lesson-help-note">

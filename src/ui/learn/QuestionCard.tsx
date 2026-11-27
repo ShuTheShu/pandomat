@@ -123,6 +123,7 @@ export function QuestionCard({ level, session, program, onDebug, onChooseCell }:
   const right = results.filter((x) => x.r.correct).length
   const wrongRun = results.some((x) => !x.r.correct && x.q.kind !== 'belongs' && x.q.kind !== 'failingWorld')
   const given = level.task?.type === 'predict' && level.task.program !== undefined
+  const manyGardens = new Set(questions.map((q) => q.testCaseId)).size > 1
   const select = (id: string) => {
     if (s().questionId !== id) s().selectQuestion(id)
   }
@@ -135,6 +136,11 @@ export function QuestionCard({ level, session, program, onDebug, onChooseCell }:
       <ol className="question-list" role="list">
         {questions.map((q, i) => {
           const result = checked[q.id]
+          // A new garden gets a line of its own, numbered like its tab (tester feedback #8: the
+          // third question of „Was passiert?“ suddenly asked about another garden).
+          const garden = level.testCases.findIndex((tc) => tc.id === q.testCaseId)
+          const gardenChanges =
+            manyGardens && garden >= 0 && (i === 0 || questions[i - 1]?.testCaseId !== q.testCaseId)
           const status = result === undefined ? '' : result.correct ? ' is-correct' : ' is-wrong'
           return (
             <li
@@ -145,6 +151,15 @@ export function QuestionCard({ level, session, program, onDebug, onChooseCell }:
                 select(q.id)
               }}
             >
+              {gardenChanges && (
+                <p className="question-garden">
+                  <Icon name="grid" />
+                  {t('question.garden', {
+                    n: garden + 1,
+                    world: level.testCases[garden]?.name ?? '',
+                  })}
+                </p>
+              )}
               <AnswerInput
                 level={level}
                 automaton={automaton}

@@ -4,6 +4,13 @@ The app is in German. UI labels are quoted exactly as they appear in the app, wi
 
 ## Unreleased
 
+### After the first test with a ten-year-old (2026-11-27)
+- **The demo is turned off** (PD-045): it was too fast, and at its end children could not see what had happened. Introductions, the task card and „Hilfe“ (help) no longer offer it; the step-by-step guide stays.
+- **Clearer buttons when you steer the panda yourself:** every button keeps its full-size icon; before, some icons were squeezed small and „Bambus pflanzen“ (plant bamboo) had none.
+- **No more „Objekte in diesem Garten“ (objects in this garden) below the garden:** children opened the list by accident. Screen readers still read it.
+- **Numbered gardens:** with several gardens, every tab carries a number, and „Deine Vorhersage“ (your prediction) says before a question when it is about another garden, for example „Garten 2: „Felsen im Weg““.
+- **„Was passiert?“ (What happens?) is shorter:** its rule has four actions instead of six. The level gets a new version.
+
 ### Bamboo and outfits
 - **The panda harvests bamboo instead of picking blossoms** (PD-041): feedback said boys aged 10 to 12 did not want to collect blossoms. The actions are now „Bambus ernten“ (Harvest bamboo) and „Bambus pflanzen“ (Plant bamboo), the sensors „Auf Bambus“ (On bamboo) and „Bambus?“ (Bamboo?) with the answers „keiner“ (none), „grün“ (green) and „golden“. Pink blossoms became green bamboo, white blossoms golden bamboo; the bamboo is drawn larger and bolder than the blossoms were. Every text – levels, introductions, glossary, help – was rewritten; level titles such as „Bambusreihe“ (Row of bamboo) or „Nur die goldenen“ (Only the golden ones) follow. Saved programs and files keep working.
 - Four levels get a new version, because their given programs had state names in blossom grammar: „Ergänze: Zurück zum Bambus“ (Complete: back to the bamboo), „Der verflixte dritte Bambus“ (The tricky third bamboo), „Wie viele Schritte?“ (How many steps?) and „Gleich oder verschieden?“ (Same or different?). Learners who solved them see „Neue Version verfügbar – erneut lösen“ (New version available – solve again).

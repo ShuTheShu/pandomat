@@ -1,6 +1,6 @@
 // "Einführung" before a level (owner feedback, PD-016, ADR-046) in every browser/viewport project:
 // the first visit of a new level shows its introduction, examples with the real editor can be
-// tried, renaming states and the graph view are introduced, and the demo says what it does.
+// tried, renaming states and the graph view are introduced. The demo is turned off (PD-045).
 import { expect, test, type Page } from '@playwright/test'
 import { axeViolations } from './support'
 
@@ -137,15 +137,6 @@ test('the graph view is introduced: the example switches between table and graph
   await expectAccessible(page, 'introduction L49 graph')
 })
 
-test('from the introduction to the demo, which says what it does instead of "Hier!"', async ({ page }) => {
-  await page.goto('/#/learn/L04-bluete-ablegen/intro')
-  await page.getByRole('button', { name: 'Erst zuschauen: Vorführung' }).click()
-  await expect(page.getByRole('heading', { name: 'Vorführung: So geht es' })).toBeVisible()
-  const pointer = page.locator('.guide-pointer')
-  await expect(pointer).toContainText('Regel … hinzufügen')
-  await expect(pointer).not.toContainText('Hier!')
-})
-
 test('"Ich komme gar nicht weiter" also writes the step next to the element, on every screen', async ({
   page,
 }) => {
@@ -162,13 +153,12 @@ test('"Ich komme gar nicht weiter" also writes the step next to the element, on 
   await expect(pointer).not.toContainText('Hier!')
 })
 
-test('the introduction ends with three ways into the level and says that help stays at hand', async ({
+test('the introduction ends with the ways into the level and says that help stays at hand', async ({
   page,
 }) => {
   await page.goto('/#/learn/L02-eine-bluete/intro')
   const ways = page.getByRole('contentinfo').or(page.locator('.lesson-actions'))
   await expect(page.getByRole('heading', { name: 'Wie möchtest du anfangen?' })).toBeVisible()
-  await expect(ways.getByRole('button', { name: 'Erst zuschauen: Vorführung' })).toBeVisible()
   await expect(ways.getByRole('link', { name: 'Ich probiere es gleich selbst' })).toBeVisible()
   await expect(page.getByText(/Im Level hilft dir jederzeit der Knopf „Hilfe“/)).toBeVisible()
   // Step by step: the level opens with "Ich komme gar nicht weiter".

@@ -158,6 +158,44 @@ describe('QuestionCard', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Prüfen' }))
     expect(screen.getByRole('status')).toHaveTextContent('Alles richtig!')
   })
+
+  it('names the numbered garden before the first question about it (tester feedback #8)', () => {
+    const twoGardens = level('two', {
+      testCases: [tc('main', 'Hauptgarten'), tc('rock', 'Felsen im Weg')],
+      task: {
+        type: 'predict',
+        program: walker,
+        questions: [
+          { id: 'q1', kind: 'endCell', testCaseId: 'main' },
+          { id: 'q2', kind: 'endFacing', testCaseId: 'main' },
+          { id: 'q3', kind: 'outcome', testCaseId: 'rock' },
+        ],
+      },
+    })
+    const { session, program } = sessionFor([twoGardens], 'two')
+    render(
+      <QuestionCard
+        level={twoGardens}
+        session={session}
+        program={program}
+        onDebug={() => undefined}
+        onChooseCell={() => undefined}
+      />,
+    )
+    const lines = [...document.querySelectorAll('.question-garden')].map((p) => p.textContent)
+    expect(lines).toEqual(['Garten 1: „Hauptgarten“', 'Garten 2: „Felsen im Weg“'])
+    // One garden only: no extra line.
+    render(
+      <QuestionCard
+        level={predict}
+        session={sessionFor([predict], 'predict').session}
+        program={program}
+        onDebug={() => undefined}
+        onChooseCell={() => undefined}
+      />,
+    )
+    expect(document.querySelectorAll('.question-garden')).toHaveLength(2)
+  })
 })
 
 describe('DistinguishPane', () => {

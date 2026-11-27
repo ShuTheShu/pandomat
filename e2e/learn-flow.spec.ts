@@ -92,7 +92,7 @@ test('a guide level can be tried alone; the guide can be hidden and shown again'
   await page.goto('/#/learn/L47-anleitung-zwei-schritte/intro')
   const ways = page.locator('.lesson-actions')
   await expect(ways.getByRole('link', { name: "Los geht's mit der Anleitung" })).toBeVisible()
-  await expect(ways.getByText(/Die Vorführung und die Anleitung sind freiwillig/)).toBeVisible()
+  await expect(ways.getByText(/Die Anleitung ist freiwillig/)).toBeVisible()
   await ways.getByRole('link', { name: 'Ich probiere es gleich selbst' }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Anleitung: Zwei Schritte' })).toBeVisible()
   const guide = page.getByRole('region', { name: 'Anleitung: Schritt für Schritt' })

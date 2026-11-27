@@ -829,8 +829,7 @@
     "custom": "Eigenes Level",
     "copyAsCustom": "Als eigenes Level kopieren",
     "edit": "Level bearbeiten",
-    "worldHeading": "Testgarten „{world}“",
-    "worldDetails": "Objekte in diesem Garten"
+    "worldHeading": "Testgarten „{world}“"
   },
   "criterion": {
     "haltedNormally": "Programm endet normal (Stopp erreicht)",
@@ -1265,6 +1264,8 @@
     },
     "optionalNote": "Die Vorführung und die Anleitung sind freiwillig. Die Vorführung zeigt dir einmal, wie das Programm entsteht – danach baust du es selbst.",
     "optionalNoteTutorial": "Die Vorführung und die Anleitung sind freiwillig. Die Vorführung zeigt dir einmal, wie das Programm entsteht – danach baust du es selbst. Die Anleitung kannst du im Level jederzeit ausblenden und wieder zeigen.",
+    "optionalNoteNoDemo": "Die Anleitung ist freiwillig. Sie zeigt dir jeden Klick, bis das Programm fertig ist.",
+    "optionalNoteTutorialNoDemo": "Die Anleitung ist freiwillig. Du kannst sie im Level jederzeit ausblenden und wieder zeigen.",
     "helpNote": "Kommst du nicht weiter? Im Level hilft dir jederzeit der Knopf „Hilfe“: mit der Aufgabe in anderen Worten, mit Tipps oder mit dem nächsten Schritt.",
     "newTerms": "Neu: {terms}",
     "newStage": "Neue Hilfestufe",
@@ -1403,6 +1404,7 @@
   },
   "question": {
     "cardHeading": "Deine Vorhersage",
+    "garden": "Garten {n}: „{world}“",
     "intro_one": "Beantworte die Frage. Dann drück auf „Prüfen“. Erst danach läuft der Panda los.",
     "intro_other": "Beantworte alle {count} Fragen. Dann prüfst du sie zusammen. Erst danach läuft der Panda los.",
     "kind": {

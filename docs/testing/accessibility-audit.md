@@ -36,7 +36,7 @@ Viewports according to PD-010: 1440 × 900, 1024 × 768, 768 × 1024, 360 × 800
 - Visible focus outlines (3 px `--color-focus`) for all buttons, tabs, file selection, and file buttons.
 
 ## Further criteria
-- **Text alternative of the world:** object list with coordinates and panda status; expandable on the level page under „Objekte in diesem Garten“ (objects in this garden).
+- **Text alternative of the world:** object list with coordinates and panda status; on the level page only for screen readers, under the heading „Objekte im Garten“ (objects in the garden); it is no longer shown as a fold-out below the garden, because children opened it by accident (tester feedback 2026-11-27).
 - **Status not only through color:** results have an icon, title, and text; tabs have ✓/✗/○ and a text for screen readers; errors and warnings have badges with an icon.
 - **Live regions:** save status, result banner, import result, and hints are announced (`role="status"` or `aria-live`).
 - **Motion:** `prefers-reduced-motion` and the switch „Bewegung reduzieren“ (reduce motion) in the settings turn off step, joy, and fade-in animations (E2E: the switch works and survives a reload).

@@ -119,6 +119,12 @@ body {
   text-align: center;
 }
 
+/* Line icons keep their size in every flex button; a long label wraps instead of squeezing the
+   icon (tester feedback 2026-11-27, #1). */
+.icon {
+  flex-shrink: 0;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

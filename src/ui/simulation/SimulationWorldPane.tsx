@@ -18,9 +18,9 @@ interface Props {
   /** Shown read-only while neither a run nor a practice copy exists. */
   readonly baseWorld?: World
   readonly heading?: string
-  /** Level stage: heading only for screen readers, object list folded away below the world. */
+  /** Level stage: heading and object list only for screen readers. */
   readonly compact?: boolean
-  /** Object list folded away below the world (narrow debugger view, ADR-038). */
+  /** Object list only for screen readers (narrow debugger view, ADR-038; tester feedback #2). */
   readonly foldDetails?: boolean
   /** Acceptors (PD-012): the word bar above the bed, with the names of the states. */
   readonly acceptor?: {
@@ -137,10 +137,11 @@ export function SimulationWorldPane({
           }
         />
         {foldDetails ? (
-          <details className="world-details">
-            <summary>{t('level.worldDetails')}</summary>
+          // Only for screen readers (tester feedback 2026-11-27, #2): children opened the list by
+          // accident below the garden and were confused by it. PD-010 needs the text alternative.
+          <div className="world-details visually-hidden">
             <WorldDescription world={world} />
-          </details>
+          </div>
         ) : (
           <aside className="world-side">
             <WorldDescription world={world} />

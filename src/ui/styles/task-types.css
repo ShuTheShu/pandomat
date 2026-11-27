@@ -55,6 +55,15 @@
   font-size: 0.9em;
 }
 
+.question-garden {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0 0 var(--space-1);
+  color: var(--color-moss-dark);
+  font-weight: 700;
+}
+
 .question-item.is-active {
   border-color: var(--color-moss-dark);
   background: #eef4e6;

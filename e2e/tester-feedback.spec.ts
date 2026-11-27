@@ -74,32 +74,20 @@ test('"Super, geschafft!" leads to the next level', async ({ page }) => {
   await expect(dialog).toHaveCount(0)
 })
 
-test('the demo builds and tests the program by itself; the own program stays empty', async ({ page }) => {
-  test.setTimeout(90_000)
+test('the demo is turned off (PD-045): no way into it from the introduction, the task or „Hilfe“', async ({
+  page,
+}) => {
+  await page.goto(`/#/learn/${L04}/intro`)
+  await expect(page.getByRole('heading', { name: 'Wie möchtest du anfangen?' })).toBeVisible()
+  await expect(page.getByRole('button', { name: /Vorführung/ })).toHaveCount(0)
+  await expect(page.getByText(/Vorführung/)).toHaveCount(0)
   await page.goto(`/#/learn/${L04}/task`)
-  const guide = page.getByRole('region', { name: /^(Hilfe|Vorführung: So geht es)$/ })
-  await guide.getByRole('button', { name: 'Vorführung ansehen' }).click()
-  await expect(page.getByRole('heading', { name: 'Vorführung: So geht es' })).toBeVisible()
-  await expect(
-    page.getByText('Fertig! So baut man das Programm. Jetzt bist du dran: Bau dasselbe Programm selbst.'),
-  ).toBeVisible({ timeout: 60_000 })
-  await expect(page.getByLabel('Aktion von Regel 1 in „Zustand 1“')).toHaveCount(narrow(page) ? 0 : 1)
-  // The way on is below the world, where the learner watched the test, and has the focus (ADR-102).
-  const yourTurn = page.getByRole('button', { name: 'Jetzt selbst probieren' })
-  await expect(yourTurn).toBeFocused()
-  await expect(yourTurn).toBeInViewport()
-  const world = await page.locator('.level-stage').boundingBox()
-  expect((await yourTurn.boundingBox())?.y ?? 0).toBeGreaterThan(world?.y ?? Infinity)
-  await expect(
-    page.getByText('Die Vorführung ist fertig. Unter dem Garten geht es für dich weiter.'),
-  ).toBeVisible()
-  await yourTurn.click()
-  // Phones continue in the table, where the program is built.
-  if (narrow(page)) await expect(page).toHaveURL(/\/table$/)
-  await page.goto(`/#/learn/${L04}/table`)
-  await expect(page.getByLabel('Aktion von Regel 1 in „Zustand 1“')).toHaveCount(0)
-  await page.goto('/#/learn')
-  await expect(page.getByText(/von 63 Leveln abgeschlossen/)).toHaveText(/^0 von 63/)
+  await expect(page.getByRole('heading', { level: 1, name: 'Bambus pflanzen' })).toBeVisible()
+  const help = page.getByRole('button', { name: 'Hilfe', exact: true })
+  if (await help.isVisible()) await help.click()
+  await page.getByRole('button', { name: 'Ich komme gar nicht weiter' }).click()
+  await expect(page.locator('.guide-text')).toBeVisible()
+  await expect(page.getByRole('button', { name: /Vorführung/ })).toHaveCount(0)
 })
 
 test('touch: one finger on the world scrolls the page and leaves the world in place', async ({ page }) => {
