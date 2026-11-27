@@ -5,6 +5,7 @@ import type { Automaton } from '../../core/types'
 import { t } from '../../i18n'
 import type { ProgramEditorStoreApi } from '../../state/hooks'
 import type { Selection } from '../../state/program-editor'
+import { hasMissingCase } from '../../core/rule-cases'
 import { Icon } from '../icons'
 import {
   ActionExtras,
@@ -61,7 +62,8 @@ export function SelectionDetails({ store, automaton, selection }: Props) {
     const heading = access.readOnly ? t('programLocks.stateDetails') : t('program.stateDetails')
     const isStart = automaton.startStateId === state.id
     const sensorsEditable = access.state(state.id, 'sensors')
-    const canAddRule = access.state(state.id, 'addRules')
+    // „+ Regel“ only for cases an older file left open (PD-046).
+    const canAddRule = hasMissingCase(automaton, state.id) && access.state(state.id, 'addRules')
     const canRemove = access.state(state.id, 'removeStates')
     return (
       <section className="selection-details" aria-label={heading}>
@@ -201,20 +203,6 @@ export function SelectionDetails({ store, automaton, selection }: Props) {
           <ValueText text={stateName(automaton, rule.to)} marked={access.marked(false, { rule })} />
         )}
       </Field>
-      {access.rule(rule, 'removeRules') && (
-        <button
-          type="button"
-          className="tool-button danger"
-          onClick={() => {
-            s().removeTransition(rule.id)
-          }}
-        >
-          <Icon name="trash" />
-          <span>
-            {t('program.deleteRule', { rule: t('program.rule', { n: ruleNumber(automaton, rule) }) })}
-          </span>
-        </button>
-      )}
     </section>
   )
 }

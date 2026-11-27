@@ -115,6 +115,7 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 109 | [Panda outfits are generated sprite sets behind logical sprite ids](ADR-109-panda-outfits-as-generated-sprite-sets.md) | Accepted |
 | 110 | [A closed test on Cloudflare Pages behind Cloudflare Access, deployed by CI](ADR-110-closed-test-on-cloudflare-pages.md) | Accepted |
 | 111 | [The display font „Fredoka“ is bundled with the app (OFL-1.1)](ADR-111-bundled-display-font-fredoka.md) | Accepted |
+| 112 | [Complete rule sets are kept by the editor, not by the engine](ADR-112-complete-rule-sets.md) | Accepted |
 
 ## How to write an ADR
 

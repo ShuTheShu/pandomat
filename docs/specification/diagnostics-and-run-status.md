@@ -79,6 +79,8 @@ The severity is fixed per code; the help stage only decides whether a code is re
 
 `READ_ONLY_PROGRAM` – the program is given and can only be read: the program of a „Was passiert?“ (what happens?) level and both acceptors of a „Gleich oder verschieden?“ (same or different?) level (PD-034). In levels with a start program, an edit that breaks a lock is refused with `LOCKED_PART_CHANGED` (section 5a, ADR-096); edits that keep existing violations (for example of an imported project) are allowed.
 
+`ALL_CASES_HAVE_RULES` – a new arrow in the graph of a panda program, when every rule of its state already does something (an action or a next state other than „Stopp“). Every case of a state has exactly one rule (PD-046, ADR-112); a new arrow redirects the first rule without action that leads to „Stopp“, and there is none (target: the state).
+
 ## 4. World validation (errors)
 
 `WORLD_SIZE_OUT_OF_RANGE` (width/height outside 3–20), `OBJECT_OUT_OF_BOUNDS`, `DUPLICATE_OBJECT` (same coordinate in the same layer), `OVERLAP_PANDA_ROCK`, `OVERLAP_PANDA_BONSAI`, `OVERLAP_ROCK_BONSAI`, `OVERLAP_ROCK_BLOSSOM`. Panda/blossom and bonsai/blossom are allowed. Decorations are not checked for occupancy.

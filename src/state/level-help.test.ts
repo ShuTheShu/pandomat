@@ -82,7 +82,9 @@ describe('much help and "Nochmal allein versuchen" (ADR-048)', () => {
     progress.getState().markCompleted(id, 1)
     workspace.retryLevel(id)
     const fresh = workspace.levelSession(id)
-    expect(currentAutomaton(fresh.program.getState()).transitions).toEqual([])
+    expect(currentAutomaton(fresh.program.getState()).transitions).toEqual([
+      { id: 't1', from: 's1', to: 'STOP', conditions: {}, actions: [] },
+    ])
     expect(fresh.session.getState().strongHelp).toBe(0)
     expect(statusOf(progress.getState(), id, 1)).toBe('completed')
   })

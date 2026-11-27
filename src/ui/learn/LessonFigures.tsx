@@ -1,7 +1,7 @@
 // Pictures and small worlds of the introductions (owner feedback 26.11.2026, ADR-049): the garden,
 // its things and the buttons are shown with the real pictures and icons of the game, and a small
 // world lets learners steer the panda before the level – with exactly the buttons of the level.
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import {
   worldTaskDone,
   type LessonControl,
@@ -10,17 +10,16 @@ import {
   type LessonPlay,
   type LessonTask,
 } from '../../core/lesson'
-import type { ActionId } from '../../core/types'
+import { ACTIONS, type ActionId } from '../../core/types'
 import type { PandaSpriteId } from '../../render/sprites'
 import { formatDiagnostic, t, type MessageKey } from '../../i18n'
 import { useSimulation } from '../../state/hooks'
 import { createLessonPlay } from '../../state/lessons'
 import { SPRITE_URLS } from '../../render/sprite-urls'
 import { usePandaSprite } from '../panda-sprite'
-import { Icon, type IconName } from '../icons'
+import { ACTION_ICONS, Icon, type IconName } from '../icons'
 import { actionLabel } from '../program/labels'
 import { SimulationWorldPane } from '../simulation/SimulationWorldPane'
-import { ACTION_ICONS } from './DirectPlay'
 import '../styles/world-editor.css'
 
 /** Objects as pictures; the panda wears the chosen outfit (PD-042) and is filled in by `Figure`. */
@@ -113,6 +112,50 @@ export function Figure({ figure }: { readonly figure: LessonFigure }) {
               </div>
             ))}
           </dl>
+        </figure>
+      )
+    case 'buttonsToRule':
+      // The buttons the learner pressed so far, and the same actions written into a rule. The
+      // actions of the rule appear one after the other; „Bewegung reduzieren“ shows them at once.
+      return (
+        <figure className="lesson-buttons-to-rule">
+          <figcaption className="lesson-controls-caption">{t('lesson.figure.buttonsCaption')}</figcaption>
+          <div className="buttons-to-rule">
+            <div className="buttons-before">
+              <p className="buttons-to-rule-label">{t('lesson.figure.buttonsBefore')}</p>
+              <ul className="buttons-before-list">
+                {ACTIONS.map((a) => (
+                  <li key={a}>
+                    <span className="lesson-control-picture" aria-hidden="true">
+                      <Icon name={ACTION_ICONS[a]} />
+                    </span>
+                    <span>{actionLabel(a)}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <span className="buttons-to-rule-arrow" aria-hidden="true">
+              <Icon name="arrowRight" />
+            </span>
+            <div className="buttons-after">
+              <p className="buttons-to-rule-label">{t('lesson.figure.buttonsAfter')}</p>
+              <div className="rule-picture">
+                <p className="rule-picture-head">{t('program.rule', { n: 1 })}</p>
+                <ol className="rule-picture-actions">
+                  {figure.actions.map((a, i) => (
+                    <li key={`${a}-${String(i)}`} style={{ '--i': i } as CSSProperties}>
+                      <Icon name={ACTION_ICONS[a]} />
+                      <span>{actionLabel(a)}</span>
+                    </li>
+                  ))}
+                </ol>
+                <p className="rule-picture-add">{t('program.addAction')}</p>
+                <p className="rule-picture-target">
+                  {t('program.columnTarget')}: {t('program.stop')}
+                </p>
+              </div>
+            </div>
+          </div>
         </figure>
       )
     case 'facing':

@@ -109,23 +109,22 @@ test('a tutorial leads click by click; the next level offers the next step in "H
   const id = 'L47-anleitung-zwei-schritte'
   await openLevel(page, id)
   const guide = page.getByRole('region', { name: 'Anleitung: Schritt für Schritt' })
-  await expect(guide.getByText('Schritt 1 von 6')).toBeVisible()
+  await expect(guide.getByText('Schritt 1 von 4')).toBeVisible()
   await guide.getByRole('button', { name: 'Weiter' }).click()
-  // The step stands in the help and, next to the element, beside the ring (ADR-046).
-  await expect(guide.locator('.guide-text')).toContainText('Klicke unter Zustand 1 auf „Regel … hinzufügen“')
+  // The step stands in the help and, next to the element, beside the ring (ADR-046). Zustand 1
+  // already has its rule (PD-046); the first action comes from „+ Aktion“ (tester feedback #5).
+  await expect(guide.locator('.guide-text')).toContainText('Klicke bei Regel 1 auf „+ Aktion“')
   if (narrow(page)) await guide.getByRole('button', { name: 'Zur Tabelle' }).click()
   await expect(page.locator('.guide-ring')).toBeVisible()
-  await page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' }).click()
-  await page.getByLabel('Aktion von Regel 1 in „Zustand 1“').selectOption('move')
-  // A second action in the same rule (PD-011): the guide points at "+ weitere Aktion".
-  await expect(guide.locator('.guide-text')).toContainText('+ weitere Aktion')
-  await page.getByRole('button', { name: 'Weitere Aktion für Regel 1 in „Zustand 1“' }).click()
-  await page
-    .getByRole('group', { name: 'Aktion anhängen an Regel 1 in „Zustand 1“' })
-    .getByRole('button', { name: 'Vorwärts', exact: true })
-    .click()
-  await page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“').selectOption('STOP')
-  await expect(guide.getByText('Schritt 6 von 6')).toBeVisible()
+  await page.getByRole('button', { name: 'Aktion für Regel 1 in „Zustand 1“', exact: true }).click()
+  const palette = page.getByRole('group', { name: 'Aktion anhängen an Regel 1 in „Zustand 1“' })
+  await palette.getByRole('button', { name: 'Vorwärts', exact: true }).click()
+  // A second action in the same rule (PD-011): the row of buttons stays open for the next tap.
+  await expect(guide.locator('.guide-text')).toContainText('noch einmal auf „Vorwärts“')
+  await palette.getByRole('button', { name: 'Vorwärts', exact: true }).click()
+  // The rule already leads to „Stopp“: no step for the next state is left.
+  await expect(page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“')).toHaveValue('STOP')
+  await expect(guide.getByText('Schritt 4 von 4')).toBeVisible()
   if (narrow(page)) await guide.getByRole('button', { name: 'Zur Aufgabe' }).click()
   await page.getByRole('button', { name: '„Hauptgarten“ testen' }).click()
   // The tutorial has one world (tester feedback #14): passing it completes the level, and the guide
@@ -142,7 +141,7 @@ test('a tutorial leads click by click; the next level offers the next step in "H
   await openLevel(page, 'L15-drei-schritte')
   await page.getByRole('button', { name: 'Hilfe', exact: true }).click()
   await page.getByRole('button', { name: 'Ich komme gar nicht weiter' }).click()
-  await expect(page.locator('.guide-text')).toContainText('Klicke unter Zustand 1 auf „Regel … hinzufügen“')
+  await expect(page.locator('.guide-text')).toContainText('Klicke bei Regel 1 auf „+ Aktion“')
 })
 
 test('the sandbox has acceptors with a word, alphabet and help stage', async ({ page }) => {

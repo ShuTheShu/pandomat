@@ -1,7 +1,7 @@
 // Visual regression (docs/testing/visual-regression.md, cases 1, 2, 4, 5, 6) plus semantic size checks.
 // Pixel baselines are platform-specific; they are generated for chromium only.
 import { expect, test } from '@playwright/test'
-import { openWorldEditor } from './support'
+import { appendAction, openWorldEditor } from './support'
 
 const LAB_CASES = [
   'panda-north',
@@ -129,19 +129,16 @@ test.describe('program editor screenshots (cases 7 and 8)', { tag: '@pixels' }, 
 
   test('graph with three states, self loop, start, stop and the last rule highlighted', async ({ page }) => {
     await page.goto('/#/sandbox/table')
-    const add = (state: string) => page.getByRole('button', { name: `Regel zu „${state}“ hinzufügen` })
+    // Every state has its rules from the start, and they stop (PD-046).
     await page.getByRole('checkbox', { name: 'Felsen vorne' }).check()
-    await add('Zustand 1').click()
-    await add('Zustand 1').click()
-    await page.getByLabel('Aktion von Regel 2 in „Zustand 1“').selectOption('move')
+    await appendAction(page, 2, 'Zustand 1', 'move')
+    await page.getByLabel('Folgezustand für Regel 2 in „Zustand 1“').selectOption({ label: 'Zustand 1' })
     await page.getByRole('button', { name: 'Zustand hinzufügen' }).click()
     await page.getByRole('button', { name: 'Zustand hinzufügen' }).click()
     await page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“').selectOption({ label: 'Zustand 2' })
-    await add('Zustand 2').click()
     await page.getByLabel('Folgezustand für Regel 1 in „Zustand 2“').selectOption({ label: 'Zustand 3' })
-    await page.getByLabel('Aktion von Regel 1 in „Zustand 2“').selectOption('turnLeft')
-    await add('Zustand 3').click()
-    await page.getByLabel('Folgezustand für Regel 1 in „Zustand 3“').selectOption('STOP')
+    await appendAction(page, 1, 'Zustand 2', 'turnLeft')
+    await expect(page.getByLabel('Folgezustand für Regel 1 in „Zustand 3“')).toHaveValue('STOP')
     await page.getByRole('button', { name: 'Einzelschritt' }).click()
     await page.getByRole('link', { name: 'Graph', exact: true }).click()
     const graph = page.locator('.program-graph')
@@ -153,22 +150,24 @@ test.describe('program editor screenshots (cases 7 and 8)', { tag: '@pixels' }, 
 
   test('table with zero, one and five selected sensors', async ({ page }) => {
     await page.goto('/#/sandbox/table')
-    await page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' }).click()
+    // Every state has its rules from the start (PD-046): one sensor brings two rules.
     await page.getByRole('button', { name: 'Zustand hinzufügen' }).click()
     await page.getByRole('checkbox', { name: 'Auf Bambus' }).nth(1).check()
-    await page.getByRole('button', { name: 'Regel zu „Zustand 2“ hinzufügen' }).click()
-    await page.getByRole('button', { name: 'Regel zu „Zustand 2“ hinzufügen' }).click()
     await page.getByRole('button', { name: 'Zustand hinzufügen' }).click()
-    for (const sensor of ['Felsen vorne', 'Felsen links', 'Felsen rechts', 'Bonsai vorne', 'Auf Bambus']) {
+    const sensors = ['Felsen vorne', 'Felsen links', 'Felsen rechts', 'Bonsai vorne', 'Auf Bambus']
+    for (const sensor of sensors) {
       await page
         .getByRole('group', { name: 'Aktive Sensoren von „Zustand 3“' })
         .getByRole('checkbox', { name: sensor })
         .check()
     }
-    await page.getByRole('button', { name: 'Regel zu „Zustand 3“ hinzufügen' }).click()
+    // Five sensors mean 32 rules; „egal“ everywhere in rule 1 merges them into one again.
+    for (const sensor of sensors)
+      await page.getByLabel(`${sensor} für Regel 1 in „Zustand 3“`).selectOption('any')
+    await expect(page.getByLabel('Felsen vorne für Regel 2 in „Zustand 3“')).toHaveCount(0)
     await expect(
       page.getByRole('table', { name: 'Regeln von „Zustand 3“' }).getByRole('columnheader'),
-    ).toHaveCount(9)
+    ).toHaveCount(8) // rule, five sensors, actions, next state; no delete column any more (PD-046)
     await page.mouse.move(0, 0)
     // The whole table in one picture: on screen the program column scrolls by itself next to the
     // world and the debugger dock sticks to the bottom (ADR-038); both would cut the capture.

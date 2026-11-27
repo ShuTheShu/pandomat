@@ -22,7 +22,7 @@ describe('Level neu beginnen', () => {
     const { progress, projects, workspace } = setup()
     for (const id of [L04, L05]) {
       const { program, session } = workspace.levelSession(id)
-      program.getState().addTransition('s1', 'STOP')
+      program.getState().setAction('t1', 'move')
       session.getState().revealHint()
       session.getState().askHelp('stuck')
       session.getState().confirmGuideStep(0)
@@ -34,7 +34,10 @@ describe('Level neu beginnen', () => {
     workspace.resetLevel(L04)
 
     const fresh = workspace.levelSession(L04)
-    expect(currentAutomaton(fresh.program.getState()).transitions).toEqual([])
+    // A fresh program again: one state with its one rule that stops (PD-046).
+    expect(currentAutomaton(fresh.program.getState()).transitions).toEqual([
+      { id: 't1', from: 's1', to: 'STOP', conditions: {}, actions: [] },
+    ])
     expect(fresh.session.getState()).toMatchObject({
       hintsShown: 0,
       helpOpen: false,

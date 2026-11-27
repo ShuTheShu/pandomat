@@ -24,33 +24,53 @@ function walkerSandbox() {
   world.getState().faceDirection('east')
   const program = createProgramEditorStore()
   const p = () => program.getState()
-  p().toggleSensor('s1', 'rockFront')
-  p().addTransition('s1', 'STOP') // first uncovered: rockFront = true
-  p().addTransition('s1', 's1') // rockFront = false
+  p().toggleSensor('s1', 'rockFront') // t1: rockFront = true, t2: rockFront = false (PD-046)
+  p().setTarget('t2', 's1')
   p().setAction('t2', 'move')
   return createSandbox(world, program)
 }
 
 describe('program editor store', () => {
-  it('starts with one state, adds states with generated names and selects new elements', () => {
+  it('starts with one state and its rule; new states get generated names, a rule and the selection', () => {
     const store = createProgramEditorStore()
     const s = () => store.getState()
     expect(currentAutomaton(s()).states).toEqual([{ id: 's1', name: 'Zustand 1', selectedSensors: [] }])
+    const stops = { to: 'STOP', conditions: {}, actions: [] }
+    expect(currentAutomaton(s()).transitions).toEqual([{ id: 't1', from: 's1', ...stops }])
     s().addState()
     expect(currentAutomaton(s()).states[1]).toEqual({ id: 's2', name: 'Zustand 2', selectedSensors: [] })
     expect(s().selection).toEqual({ kind: 'state', id: 's2' })
+    expect(currentAutomaton(s()).transitions[1]).toEqual({ id: 't2', from: 's2', ...stops })
+    // Every case already has its rule: „+ Regel“ adds nothing (PD-046).
     s().addTransition('s2')
-    expect(s().selection).toEqual({ kind: 'transition', id: 't1' })
-    expect(currentAutomaton(s()).transitions[0]).toMatchObject({ from: 's2', to: 's2' })
+    expect(currentAutomaton(s()).transitions).toHaveLength(2)
     s().removeState('s2')
     expect(s().selection).toBeUndefined()
-    expect(currentAutomaton(s()).transitions).toEqual([])
+    expect(currentAutomaton(s()).transitions).toEqual([{ id: 't1', from: 's1', ...stops }])
+  })
+
+  it('a new arrow in the graph redirects the first rule that does nothing yet (PD-046)', () => {
+    const store = createProgramEditorStore()
+    const s = () => store.getState()
+    s().addState()
+    s().toggleSensor('s1', 'rockFront')
+    s().addTransition('s1', 's2')
+    expect(s().selection).toEqual({ kind: 'transition', id: 't1' })
+    s().addTransition('s1', 's1')
+    s().setAction('t1', 'move')
+    s().setAction('t3', 'move')
+    expect(currentAutomaton(s()).transitions.map((t) => [t.id, t.from, t.to])).toEqual([
+      ['t1', 's1', 's2'],
+      ['t3', 's1', 's1'],
+      ['t2', 's2', 'STOP'],
+    ])
+    s().addTransition('s1', 's2')
+    expect(s().rejection?.code).toBe('ALL_CASES_HAVE_RULES')
   })
 
   it('edits rules, keeps rejections, undoes and redoes; layout moves are undoable', () => {
     const store = createProgramEditorStore()
     const s = () => store.getState()
-    s().addTransition('s1', 'STOP')
     s().setAction('t1', 'move')
     s().setAction('t1', 'turnLeft')
     s().setTarget('t1', 's1')
@@ -79,7 +99,6 @@ describe('program editor store', () => {
       rules: { maxActionsPerRule: 1 },
     })
     const s = () => store.getState()
-    s().addTransition('s1', 'STOP')
     // Three actions in one rule: in a level with one action per rule it loads, but cannot run.
     const legacy = currentAutomaton(s())
     store.setState({
@@ -121,13 +140,13 @@ describe('program editor store', () => {
     const store = createProgramEditorStore()
     const s = () => store.getState()
     s().addState()
-    s().addTransition('s1', 's2')
+    s().setTarget('t1', 's2')
     const shown = layoutOf(currentProgram(s()))
     s().moveNode('s2', { x: 900, y: 300 })
     expect(currentProgram(s()).layout).toEqual({ ...shown, s2: { x: 900, y: 300 } })
     // A new state goes next to its neighbour, the others stay where they are.
     s().addState()
-    s().addTransition('s2', 's3')
+    s().setTarget('t2', 's3')
     const after = layoutOf(currentProgram(s()))
     expect(after.s1).toEqual(shown.s1)
     expect(after.s3).toEqual({ x: 1380, y: 300 })
@@ -141,10 +160,7 @@ describe('program editor store', () => {
     const store = createProgramEditorStore()
     const s = () => store.getState()
     expect(programReport(s())).toBe(programReport(s()))
-    expect(programReport(s()).warnings.map((w) => w.code)).toEqual([
-      'INCOMPLETE_COVERAGE',
-      'STOP_UNREACHABLE',
-    ])
+    expect(programReport(s()).warnings).toEqual([])
     s().addState()
     s().addState()
     s().addState()
@@ -159,10 +175,17 @@ describe('program editor store', () => {
     s().select({ kind: 'state', id: 's3' })
     s().setStart('s3')
     s().toggleSensor('s3', 'onBlossom')
-    s().addTransition('s3', 'STOP')
-    s().setCondition('t1', 'onBlossom', 'any')
-    s().removeTransition('t1')
-    expect(currentAutomaton(s())).toMatchObject({ startStateId: 's3', transitions: [] })
+    const rulesOfS3 = () => currentAutomaton(s()).transitions.filter((t) => t.from === 's3')
+    expect(rulesOfS3().map((t) => t.conditions)).toEqual([{ onBlossom: true }, { onBlossom: false }])
+    s().setCondition(rulesOfS3()[0]?.id ?? '', 'onBlossom', 'any')
+    expect(rulesOfS3().map((t) => t.conditions)).toEqual([{ onBlossom: 'any' }])
+    // A removed rule leaves its cases open; they get rules that stop again at once.
+    s().removeTransition(rulesOfS3()[0]?.id ?? '')
+    expect(currentAutomaton(s()).startStateId).toBe('s3')
+    expect(rulesOfS3().map((t) => [t.conditions, t.to])).toEqual([
+      [{ onBlossom: true }, 'STOP'],
+      [{ onBlossom: false }, 'STOP'],
+    ])
   })
 })
 
@@ -238,12 +261,11 @@ describe('simulation controller', () => {
     const sb = walkerSandbox()
     const p = () => sb.program.getState()
     p().addState()
-    p().toggleSensor('s2', 'rockFront')
+    p().toggleSensor('s2', 'rockFront') // t3: rockFront = true, t4: rockFront = false
     p().setTarget('t2', 's2')
     p().setAction('t2', undefined)
     p().setTarget('t1', 's2')
-    p().addTransition('s2', 'STOP')
-    p().addTransition('s2', 's1')
+    p().setTarget('t4', 's1')
     p().setAction('t4', 'move')
     const sim = () => sb.simulation.getState()
     sim().setSpeed('fast')
@@ -317,11 +339,21 @@ describe('simulation controller', () => {
   it('refuses to start invalid programs and enforces the step limit setting', () => {
     const sb = walkerSandbox()
     const sim = () => sb.simulation.getState()
-    sb.program.getState().toggleSensor('s1', 'rockFront') // both rules now overlap
+    // An older file with two rules for the same case; the editor itself never makes one (PD-046).
+    const valid = currentAutomaton(sb.program.getState())
+    const load = (automaton: typeof valid) => {
+      sb.program.setState((s) => ({
+        history: { ...s.history, present: { ...s.history.present, automaton } },
+      }))
+    }
+    load({
+      ...valid,
+      transitions: valid.transitions.map((t) => ({ ...t, conditions: { rockFront: 'any' } })),
+    })
     sim().play()
     expect(sim().run).toBeUndefined()
     expect(sim().startErrors.map((e) => e.code)).toEqual(['OVERLAPPING_TRANSITIONS'])
-    sb.program.getState().undo()
+    load(valid)
     sim().setMaxSteps(0)
     sim().setMaxSteps(2)
     expect(sim().maxSteps).toBe(2)

@@ -1,7 +1,8 @@
 // Program editing (table + graph on one model, ADR-009/010) and the debugger (requirements §E/§F,
 // PD-005, PD-006) in every browser/viewport project.
 import { expect, test, type Locator, type Page } from '@playwright/test'
-import { axeViolations, openWorldEditor } from './support'
+import { readFile } from 'node:fs/promises'
+import { appendAction, axeViolations, openWorldEditor } from './support'
 
 const narrow = (page: Page) => (page.viewportSize()?.width ?? 0) < 1024
 
@@ -19,14 +20,13 @@ async function goTo(page: Page, view: 'Tabelle' | 'Graph' | 'Debugger' | 'Garten
 /** Walker: move until a rock is in front, then stop. */
 async function buildWalker(page: Page): Promise<void> {
   await openView(page, 'table')
+  // The sensor brings one rule per answer (PD-046): rule 1 „ja“ already stops, rule 2 „nein“ walks.
   await page.getByRole('checkbox', { name: 'Felsen vorne' }).check()
-  const addRule = page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' })
-  await addRule.click()
-  await page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“').selectOption('STOP')
-  await addRule.click()
-  await page.getByLabel('Aktion von Regel 2 in „Zustand 1“').selectOption('move')
   await expect(page.getByLabel('Felsen vorne für Regel 1 in „Zustand 1“')).toHaveValue('true')
   await expect(page.getByLabel('Felsen vorne für Regel 2 in „Zustand 1“')).toHaveValue('false')
+  await expect(page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“')).toHaveValue('STOP')
+  await appendAction(page, 2, 'Zustand 1', 'move')
+  await page.getByLabel('Folgezustand für Regel 2 in „Zustand 1“').selectOption({ label: 'Zustand 1' })
 }
 
 /** Rock three cells south of the panda (panda starts at 3|3 facing south), placed by keyboard. */
@@ -61,7 +61,7 @@ test('build a program in the table, run it to a normal halt and step back', asyn
   await expect(status(page)).toHaveText('Noch nicht gestartet')
 })
 
-test('step limit, missing rules and manual stop are distinct outcomes', async ({ page }) => {
+test('step limit and manual stop are distinct outcomes', async ({ page }) => {
   await buildWalker(page)
   await goTo(page, 'Debugger')
   await page.getByLabel('Schrittlimit').fill('3')
@@ -70,9 +70,8 @@ test('step limit, missing rules and manual stop are distinct outcomes', async ({
   await expect(status(page)).toHaveText('Schrittlimit erreicht – kein normales Ende')
   await page.getByRole('button', { name: 'Zurücksetzen' }).first().click()
 
-  await goTo(page, 'Tabelle')
-  await page.getByRole('button', { name: 'Regel 1 löschen' }).click()
-  await goTo(page, 'Debugger')
+  // Without a rock the walker never stops; a larger limit ends it the same way. (Rules can no
+  // longer be deleted, PD-046.)
   await page.getByLabel('Schrittlimit').fill('100')
   await page.getByRole('button', { name: 'Start' }).click()
   await expect(status(page)).toHaveText('Schrittlimit erreicht – kein normales Ende')
@@ -85,19 +84,56 @@ test('step limit, missing rules and manual stop are distinct outcomes', async ({
   await expect(status(page)).toHaveText('Manuell gestoppt')
 })
 
-test('a missing rule stops with a German error naming the state', async ({ page }) => {
+test('every case has its rule: a new sensor brings one rule per answer, none is missing (PD-046)', async ({
+  page,
+}) => {
   await openView(page, 'table')
+  await expect(page.getByText('keine Aktion', { exact: true })).toBeVisible()
   await page.getByRole('checkbox', { name: 'Felsen vorne' }).check()
-  await page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' }).click()
+  await expect(page.getByLabel('Felsen vorne für Regel 1 in „Zustand 1“')).toHaveValue('true')
+  await expect(page.getByLabel('Felsen vorne für Regel 2 in „Zustand 1“')).toHaveValue('false')
+  await expect(page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' })).toHaveCount(0)
+  // „egal“ merges the two rules into one; a value instead of „egal“ brings the second one back.
+  await page.getByLabel('Felsen vorne für Regel 1 in „Zustand 1“').selectOption('any')
+  await expect(page.getByLabel('Felsen vorne für Regel 2 in „Zustand 1“')).toHaveCount(0)
+  await page.getByLabel('Felsen vorne für Regel 1 in „Zustand 1“').selectOption('true')
+  await expect(page.getByLabel('Felsen vorne für Regel 2 in „Zustand 1“')).toHaveValue('false')
   await goTo(page, 'Debugger')
   await page.getByRole('button', { name: 'Einzelschritt' }).click()
-  await expect(status(page)).toHaveText('Fehler')
-  await expect(page.getByRole('alert')).toContainText('Im Zustand „Zustand 1“ passt keine Regel')
+  await expect(status(page)).toHaveText('Normal beendet – Stopp erreicht')
+  await expect(page.getByText(/passt keine Regel/)).toHaveCount(0)
 })
 
-test('overlapping rules are shown in table and graph and block the start (PD-006)', async ({ page }) => {
+test('overlapping rules of an older file are shown in table and graph and block the start (PD-006)', async ({
+  page,
+}) => {
+  // The editor never makes two rules for the same case (PD-046); a file from before can have them.
   await buildWalker(page)
-  await page.getByLabel('Felsen vorne für Regel 1 in „Zustand 1“').selectOption('any')
+  await page.goto('/#/projects')
+  const download = page.waitForEvent('download')
+  await page.getByRole('button', { name: '„Sandbox-Projekt 1“ exportieren' }).click()
+  const project = JSON.parse(await readFile(await (await download).path(), 'utf-8')) as {
+    id: string
+    title: string
+    automaton: { transitions: { conditions: Record<string, unknown> }[] }
+  }
+  project.id = 'older-file'
+  project.title = 'Alte Datei'
+  const first = project.automaton.transitions[0]
+  if (first === undefined) throw new Error('no rule in the export')
+  first.conditions = { ...first.conditions, rockFront: 'any' }
+  await page.getByLabel('Projekt importieren', { exact: true }).setInputFiles({
+    name: 'alte-datei.pmproject.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(project)),
+  })
+  await page
+    .getByRole('region', { name: 'Import prüfen' })
+    .getByRole('button', { name: 'Importieren' })
+    .click()
+  await page.getByRole('button', { name: '„Alte Datei“ öffnen' }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Sandbox' })).toBeVisible()
+  await goTo(page, 'Tabelle')
   await expect(page.locator('.diagnostics-summary summary')).toContainText('1 Fehler')
   await expect(page.locator('tr.has-error')).toHaveCount(2)
   await goTo(page, 'Graph')
@@ -192,8 +228,9 @@ test('#17 editing the program during a run resets the debugger; undo restores th
   const debuggerPanel = page.getByRole('region', { name: 'Simulation und Debugger' })
   await page.getByRole('button', { name: 'Einzelschritt' }).click()
   await expect(debuggerPanel.getByText('Angehalten')).toBeVisible()
+  // Rules are changed, not deleted (PD-046): rule 2 turns instead of walking.
   await goTo(page, 'Tabelle')
-  await page.getByRole('button', { name: 'Regel 2 löschen' }).click()
+  await page.getByLabel('Aktion von Regel 2 in „Zustand 1“').selectOption('turnLeft')
   await goTo(page, 'Debugger')
   await expect(debuggerPanel.getByText('Noch nicht gestartet')).toBeVisible()
   await expect(
@@ -203,7 +240,7 @@ test('#17 editing the program during a run resets the debugger; undo restores th
   await expect(page.getByRole('button', { name: 'Einzelschritt' })).toBeEnabled()
   await goTo(page, 'Tabelle')
   await page.getByRole('button', { name: 'Rückgängig' }).last().click()
-  await expect(page.locator('tr[data-rule-id="t2"]')).toBeVisible()
+  await expect(page.getByLabel('Aktion von Regel 2 in „Zustand 1“')).toHaveValue('move')
 })
 
 test('phones open the table first and every view passes axe (PD-010)', async ({ page }) => {

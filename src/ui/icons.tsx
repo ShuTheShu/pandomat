@@ -1,5 +1,6 @@
 // Own line icons (24×24, currentColor). Always decorative: the button carries the accessible name.
 import type { ReactNode } from 'react'
+import type { ActionId } from '../core/types'
 
 export type IconName =
   | 'erase'
@@ -103,6 +104,15 @@ const PATHS: Readonly<Record<IconName, ReactNode>> = {
   pencil: <path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3" />,
   scales: <path d="M12 4v16M8 20h8M5 7h14M5 7l-3 6a3 3 0 006 0zM19 7l-3 6a3 3 0 006 0z" />,
 }
+
+/** One icon per action, the same on the steering buttons and in the program (tester feedback #1, #5). */
+export const ACTION_ICONS = {
+  move: 'arrowUp',
+  turnLeft: 'rotateLeft',
+  turnRight: 'rotateRight',
+  pickBlossom: 'pick',
+  placeBlossom: 'place',
+} as const satisfies Record<ActionId, IconName>
 
 export function Icon({ name }: { readonly name: IconName }) {
   return (

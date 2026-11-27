@@ -35,18 +35,19 @@ test('keyboard only: load a level, write the program, run, debug and see the res
   await press(page, page.getByRole('link', { name: /^Level \d+: Vor dem Felsen anhalten/ }))
   await expect(page.getByRole('heading', { level: 1, name: 'Vor dem Felsen anhalten' })).toBeVisible()
 
-  // Program: sensor "Felsen vorne", rule 1 -> Stopp, rule 2 -> Vorwärts.
+  // Program: sensor "Felsen vorne" brings rule 1 (rock ahead, already -> Stopp) and rule 2 (free,
+  // PD-046); rule 2 gets "Vorwärts" from „+ Aktion“ and stays in Zustand 1.
   if (narrow(page)) await press(page, page.getByRole('link', { name: 'Tabelle', exact: true }))
   await press(page, page.getByRole('checkbox', { name: 'Felsen vorne' }), 'Space')
-  const addRule = page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' })
-  await press(page, addRule)
-  await press(page, addRule)
-  await tabTo(page, page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“'))
-  await page.keyboard.press('s')
   await expect(page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“')).toHaveValue('STOP')
-  await tabTo(page, page.getByLabel('Aktion von Regel 2 in „Zustand 1“'))
-  await page.keyboard.press('v')
-  await expect(page.locator('tr[data-rule-id="t2"]')).toContainText('Vorwärts')
+  await press(page, page.getByRole('button', { name: 'Aktion für Regel 2 in „Zustand 1“', exact: true }))
+  const palette = page.getByRole('group', { name: 'Aktion anhängen an Regel 2 in „Zustand 1“' })
+  await press(page, palette.getByRole('button', { name: 'Vorwärts', exact: true }))
+  await press(page, palette.getByRole('button', { name: 'Fertig', exact: true }))
+  await expect(page.getByLabel('Aktion von Regel 2 in „Zustand 1“')).toHaveValue('move')
+  await tabTo(page, page.getByLabel('Folgezustand für Regel 2 in „Zustand 1“'))
+  await page.keyboard.press('z')
+  await expect(page.getByLabel('Folgezustand für Regel 2 in „Zustand 1“')).toHaveValue('s1')
 
   // Run the selected world and see the result.
   if (narrow(page)) await press(page, page.getByRole('link', { name: 'Aufgabe', exact: true }))

@@ -40,14 +40,16 @@ function Table({ store }: { store: ProgramEditorStoreApi }) {
 describe('transition table: action sequences (PD-011)', () => {
   it('builds a sequence of actions in one rule and removes them again', () => {
     const store = createProgramEditorStore()
-    store.getState().addTransition('s1', 'STOP')
     render(<Table store={store} />)
-    const first = screen.getByLabelText('Aktion von Regel 1 in „Zustand 1“')
-    expect(first).toHaveValue('')
-    fireEvent.change(first, { target: { value: 'turnLeft' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Weitere Aktion für Regel 1 in „Zustand 1“' }))
+    // Every new rule starts empty; its first action comes from „+ Aktion“ like every further one.
+    expect(screen.getByText('keine Aktion')).toBeInTheDocument()
+    const add = screen.getByRole('button', { name: 'Aktion für Regel 1 in „Zustand 1“' })
+    expect(add).toHaveTextContent('+ Aktion')
+    fireEvent.click(add)
+    fireEvent.click(screen.getByRole('button', { name: 'Links drehen' }))
     fireEvent.click(screen.getByRole('button', { name: 'Vorwärts' }))
     expect(currentAutomaton(store.getState()).transitions[0]?.actions).toEqual(['turnLeft', 'move'])
+    expect(add).toHaveTextContent('+ weitere Aktion')
     fireEvent.change(screen.getByLabelText('Aktion 2 von Regel 1 in „Zustand 1“'), { target: { value: '' } })
     fireEvent.change(screen.getByLabelText('Aktion von Regel 1 in „Zustand 1“'), { target: { value: '' } })
     expect(currentAutomaton(store.getState()).transitions[0]?.actions).toEqual([])
@@ -59,13 +61,10 @@ describe('transition table: action sequences (PD-011)', () => {
   // choice then fired no change event when the same action was chosen again.
   it('#7 the select the learner used keeps the chosen action and stays the same element', () => {
     const store = createProgramEditorStore()
-    store.getState().addTransition('s1', 'STOP')
+    store.getState().setActionAt('t1', 0, 'move')
     render(<Table store={store} />)
     const first = screen.getByLabelText('Aktion von Regel 1 in „Zustand 1“')
-    fireEvent.change(first, { target: { value: 'move' } })
-    expect(first).toBeInTheDocument()
     expect(first).toHaveValue('move')
-    expect(first).not.toHaveClass('is-empty')
     expect(first).toHaveAccessibleName('Aktion von Regel 1 in „Zustand 1“')
     fireEvent.change(first, { target: { value: 'turnLeft' } })
     expect(first).toBeInTheDocument()
@@ -75,11 +74,8 @@ describe('transition table: action sequences (PD-011)', () => {
 
   it('#7 adds the same action several times with one tap each', () => {
     const store = createProgramEditorStore()
-    store.getState().addTransition('s1', 'STOP')
+    store.getState().setActionAt('t1', 0, 'move')
     render(<Table store={store} />)
-    fireEvent.change(screen.getByLabelText('Aktion von Regel 1 in „Zustand 1“'), {
-      target: { value: 'move' },
-    })
     const toggle = screen.getByRole('button', { name: 'Weitere Aktion für Regel 1 in „Zustand 1“' })
     expect(toggle).toHaveAttribute('aria-expanded', 'false')
     fireEvent.click(toggle)
@@ -104,7 +100,6 @@ describe('transition table: action sequences (PD-011)', () => {
 
   it('#7 removes an action in the middle and keeps the others in order', () => {
     const store = createProgramEditorStore()
-    store.getState().addTransition('s1', 'STOP')
     const id = currentAutomaton(store.getState()).transitions[0]?.id ?? ''
     for (const [i, action] of (['move', 'turnLeft', 'move'] as const).entries())
       store.getState().setActionAt(id, i, action)
@@ -116,7 +111,6 @@ describe('transition table: action sequences (PD-011)', () => {
 
   it('#6 shows the actions top to bottom and the next state beside the last one', () => {
     const store = createProgramEditorStore()
-    store.getState().addTransition('s1', 'STOP')
     const id = currentAutomaton(store.getState()).transitions[0]?.id ?? ''
     store.getState().setActionAt(id, 0, 'move')
     store.getState().setActionAt(id, 1, 'turnLeft')
@@ -135,16 +129,13 @@ describe('transition table: action sequences (PD-011)', () => {
 
   it('#7 the details panel of the graph appends equal actions the same way', () => {
     const store = createProgramEditorStore()
-    store.getState().addTransition('s1', 'STOP')
     const id = currentAutomaton(store.getState()).transitions[0]?.id ?? ''
     function Details() {
       const automaton = useProgramEditor(store, currentAutomaton)
       return <SelectionDetails store={store} automaton={automaton} selection={{ kind: 'transition', id }} />
     }
+    store.getState().setActionAt(id, 0, 'turnRight')
     render(<Details />)
-    fireEvent.change(screen.getByLabelText('Aktion von Regel 1 in „Zustand 1“'), {
-      target: { value: 'turnRight' },
-    })
     fireEvent.click(screen.getByRole('button', { name: 'Weitere Aktion für Regel 1 in „Zustand 1“' }))
     const turn = screen.getByRole('button', { name: 'Rechts drehen' })
     fireEvent.click(turn)
@@ -167,11 +158,8 @@ describe('transition table: action sequences (PD-011)', () => {
       ...initialProgramEditorState(),
       rules: { maxActionsPerRule: 2 },
     })
-    store.getState().addTransition('s1', 'STOP')
+    store.getState().setActionAt('t1', 0, 'move')
     render(<Table store={store} />)
-    fireEvent.change(screen.getByLabelText('Aktion von Regel 1 in „Zustand 1“'), {
-      target: { value: 'move' },
-    })
     fireEvent.click(screen.getByRole('button', { name: 'Weitere Aktion für Regel 1 in „Zustand 1“' }))
     fireEvent.click(screen.getByRole('button', { name: 'Vorwärts' }))
     expect(currentAutomaton(store.getState()).transitions[0]?.actions).toEqual(['move', 'move'])
@@ -223,18 +211,31 @@ describe('transition table: tester feedback (ADR-045)', () => {
     expect(currentAutomaton(store.getState()).states).toHaveLength(1)
   })
 
-  it('#18 the missing-rule warning names the case in words, short', () => {
-    const store = createProgramEditorStore()
-    store.getState().toggleSensor('s1', 'rockFront')
-    store.getState().addTransition('s1', 'STOP')
+  it('#18 the missing-rule warning of an older file names the case in words, short', () => {
+    // The editor never leaves a case open (PD-046); an older file may.
+    const automaton: Automaton = {
+      startStateId: 's1',
+      states: [{ id: 's1', name: 'Zustand 1', selectedSensors: ['rockFront'] }],
+      transitions: [{ id: 't1', from: 's1', to: 'STOP', conditions: { rockFront: true }, actions: [] }],
+    }
+    const store = createProgramEditorStore({
+      ...initialProgramEditorState(),
+      history: createDocumentHistory({ automaton, layout: {} }),
+    })
     render(<Table store={store} />)
-    // The new rule covers „Felsen vorne: ja“; „nein“ is missing.
+    // The rule covers „Felsen vorne: ja“; „nein“ is missing, and „+ Regel“ fills it.
     expect(
       screen.getByText(
         'Was soll der Panda in „Zustand 1“ tun bei „Felsen vorne: nein“? Dafür fehlt eine Regel.',
       ),
     ).toBeVisible()
     expect(screen.queryByText(/Kombination/)).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' }))
+    expect(currentAutomaton(store.getState()).transitions.map((t) => t.conditions)).toEqual([
+      { rockFront: true },
+      { rockFront: false },
+    ])
+    expect(screen.queryByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' })).toBeNull()
   })
 
   it('#18 counts further missing cases and names a state without any rule', () => {
@@ -267,8 +268,17 @@ describe('transition table: tester feedback (ADR-045)', () => {
     ])
   })
 
-  it('a state without rules only says so', () => {
-    render(<Table store={createProgramEditorStore()} />)
+  it('a state without rules (an older file) only says so', () => {
+    const automaton: Automaton = {
+      startStateId: 's1',
+      states: [{ id: 's1', name: 'Zustand 1', selectedSensors: [] }],
+      transitions: [],
+    }
+    const store = createProgramEditorStore({
+      ...initialProgramEditorState(),
+      history: createDocumentHistory({ automaton, layout: {} }),
+    })
+    render(<Table store={store} />)
     expect(screen.getByText('Noch keine Regel.')).toBeVisible()
     expect(screen.queryByText(/Warnung/)).toBeNull()
   })
@@ -363,7 +373,8 @@ describe('transition table: read-only and locked programs (PD-034, ADR-096)', ()
     const free = section(container, 's2')
     expect(within(free).queryByText('gesperrt')).toBeNull()
     expect(free.querySelectorAll('select').length).toBeGreaterThan(0)
-    expect(within(free).getByRole('button', { name: 'Regel zu „Hindurch“ hinzufügen' })).toBeInTheDocument()
+    // Every case of „Hindurch“ has its rule (PD-046): there is nothing to add.
+    expect(within(free).queryByRole('button', { name: 'Regel zu „Hindurch“ hinzufügen' })).toBeNull()
   })
 
   it('only the allowed kinds of change keep their control', () => {
@@ -383,7 +394,8 @@ describe('transition table: read-only and locked programs (PD-034, ADR-096)', ()
   })
 
   it('shows „geändert“ on a rule once it differs from the start program, and not before', () => {
-    const store = storeWith({ locks: { editable: ['conditions'] } })
+    // „egal“ takes over the case of rule 2, which disappears (PD-046): that needs `removeRules`.
+    const store = storeWith({ locks: { editable: ['conditions', 'removeRules'] } })
     const { container } = render(<Table store={store} />)
     expect(screen.queryByText('geändert')).toBeNull()
     fireEvent.change(screen.getByLabelText('Felsen links für Regel 1 in „Entlang“'), {
@@ -392,7 +404,7 @@ describe('transition table: read-only and locked programs (PD-034, ADR-096)', ()
     const row = container.querySelector<HTMLElement>('tr[data-rule-id="t1"]')
     if (row === null) throw new Error('no row t1')
     expect(within(row).getByText('geändert')).toBeVisible()
-    expect(screen.getAllByText('geändert')).toHaveLength(1)
+    expect(container.querySelector('tr[data-rule-id="t2"]')).toBeNull()
     act(() => {
       store.getState().undo()
     })

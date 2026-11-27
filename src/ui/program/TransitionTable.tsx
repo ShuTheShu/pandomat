@@ -3,6 +3,7 @@ import { Fragment, useEffect, useId, useRef, useState } from 'react'
 import type { Automaton, AutomatonState, WordSymbol } from '../../core/types'
 import { t } from '../../i18n'
 import type { ProgramEditorStoreApi } from '../../state/hooks'
+import { hasMissingCase } from '../../core/rule-cases'
 import { Icon } from '../icons'
 import {
   ActionExtras,
@@ -75,7 +76,9 @@ function StateSection({
   const collapsed = collapsible && !expanded && active.stateId !== state.id
   const canStart = access.kind('targets')
   const sensorsEditable = access.state(state.id, 'sensors')
-  const deleteColumn = access.state(state.id, 'removeRules')
+  // Every case has exactly one rule (PD-046): no rule is deleted, „egal“ merges rules instead.
+  // „+ Regel“ appears only for cases an older file left open, until the first edit fills them.
+  const missingCase = hasMissingCase(automaton, state.id)
   const maxActions = useMaxActions(store)
   return (
     <section
@@ -155,11 +158,6 @@ function StateSection({
               ))}
               <th scope="col">{t('program.columnActions')}</th>
               <th scope="col">{t('program.columnTarget')}</th>
-              {deleteColumn && (
-                <th scope="col">
-                  <span className="visually-hidden">{t('program.columnDelete')}</span>
-                </th>
-              )}
             </tr>
           </thead>
           <tbody>
@@ -247,23 +245,6 @@ function StateSection({
                         />
                       )}
                     </td>
-                    {deleteColumn && (
-                      <td rowSpan={span}>
-                        {access.rule(rule, 'removeRules') && (
-                          <button
-                            type="button"
-                            className="mini-button"
-                            aria-label={t('program.deleteRule', { rule: label })}
-                            title={t('program.deleteRule', { rule: label })}
-                            onClick={() => {
-                              s().removeTransition(rule.id)
-                            }}
-                          >
-                            <Icon name="trash" />
-                          </button>
-                        )}
-                      </td>
-                    )}
                   </tr>
                   {extras && (
                     <tr className={`rule-extras${isLast ? ' is-last-extras' : ''}`} data-extras-of={rule.id}>
@@ -301,7 +282,7 @@ function StateSection({
           })}
         </ul>
       )}
-      {access.state(state.id, 'addRules') && (
+      {missingCase && access.state(state.id, 'addRules') && (
         <button
           type="button"
           className="tool-button"

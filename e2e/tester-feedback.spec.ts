@@ -2,13 +2,17 @@
 // text in the table, "Zustand hinzufügen" below the states, "+ Neuer Zustand" as target, a smaller
 // help later on, the dialog "Super, geschafft!", the demo, and one finger scrolling on touch.
 import { expect, test, type Page } from '@playwright/test'
+import { appendAction } from './support'
 
 const narrow = (page: Page) => (page.viewportSize()?.width ?? 0) < 1024
 const L04 = 'L04-bluete-ablegen'
 
 test('the first program levels offer no sensor; sensors come one after the other', async ({ page }) => {
   await page.goto(`/#/learn/${L04}/table`)
-  await expect(page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' })).toBeVisible()
+  // Zustand 1 has its one rule from the start (PD-046); its action comes from „+ Aktion“ (#5).
+  await expect(
+    page.getByRole('button', { name: 'Aktion für Regel 1 in „Zustand 1“', exact: true }),
+  ).toBeVisible()
   await expect(page.getByRole('group', { name: 'Aktive Sensoren von „Zustand 1“' })).toHaveCount(0)
   await page.goto('/#/learn/L48-anleitung-bis-zum-felsen/table')
   const picker = page.getByRole('group', { name: 'Aktive Sensoren von „Zustand 1“' })
@@ -30,14 +34,14 @@ test('the table: "Zustand hinzufügen" below the states, "+ Neuer Zustand" as ta
   page,
 }) => {
   await page.goto(`/#/learn/${L04}/table`)
-  await expect(page.getByText('Noch keine Regel.')).toBeVisible()
+  // The one rule of a new program says „keine Aktion“ and nothing more (PD-046, #5).
+  await expect(page.getByText('keine Aktion', { exact: true })).toBeVisible()
   await expect(page.getByText(/Lies jede Zeile als Satz/)).toHaveCount(0)
   const addState = page.getByRole('button', { name: 'Zustand hinzufügen' })
   const lastState = page.locator('.state-section').last()
   expect((await addState.boundingBox())?.y ?? 0).toBeGreaterThan(
     (await lastState.boundingBox())?.y ?? Infinity,
   )
-  await page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' }).click()
   await page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“').selectOption({ label: '+ Neuer Zustand' })
   await expect(page.getByRole('textbox', { name: 'Name von „Zustand 2“' })).toBeVisible()
   await expect(page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“')).toHaveValue('s2')
@@ -55,9 +59,7 @@ test('"Hilfe" is large in the first program levels and small later', async ({ pa
 
 test('"Super, geschafft!" leads to the next level', async ({ page }) => {
   await page.goto(`/#/learn/${L04}/table`)
-  await page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' }).click()
-  await page.getByLabel('Aktion von Regel 1 in „Zustand 1“').selectOption('placeBlossom')
-  await page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“').selectOption('STOP')
+  await appendAction(page, 1, 'Zustand 1', 'placeBlossom')
   if (narrow(page)) await page.goto(`/#/learn/${L04}/task`)
   await page.locator('.level-stage').getByLabel('Tempo').selectOption('max')
   await page.getByRole('button', { name: '„Hauptgarten“ testen' }).click()

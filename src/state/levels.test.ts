@@ -36,9 +36,8 @@ function setup() {
 /** Builds the walker through the program store, like a learner would. */
 function writeWalker(session: ReturnType<typeof createLevelSession>) {
   const p = () => session.program.getState()
-  p().toggleSensor('s1', 'rockFront')
-  p().addTransition('s1', 'STOP')
-  p().addTransition('s1', 's1')
+  p().toggleSensor('s1', 'rockFront') // t1: rock ahead, t2: free (PD-046)
+  p().setTarget('t2', 's1')
   p().setAction('t2', 'move')
 }
 
@@ -181,8 +180,16 @@ describe('level session', () => {
   it('reports validation errors of invalid programs instead of results', () => {
     const { library, progress } = setup()
     const session = createLevelSession('L01-vor-dem-felsen', library, progress)
-    session.program.getState().addTransition('s1', 'STOP')
-    session.program.getState().addTransition('s1', 's1')
+    // An older saved program with two rules for the same case (the editor never makes one, PD-046).
+    session.program.setState((s) => {
+      const doc = s.history.present
+      const rule = { from: 's1', conditions: {}, actions: [] }
+      const transitions = [
+        { id: 't1', to: 'STOP', ...rule },
+        { id: 't2', to: 's1', ...rule },
+      ]
+      return { history: { ...s.history, present: { ...doc, automaton: { ...doc.automaton, transitions } } } }
+    })
     session.session.getState().testAll()
     expect(session.session.getState().testErrors.map((e) => e.code)).toEqual(['OVERLAPPING_TRANSITIONS'])
     expect(session.session.getState().results).toBeUndefined()

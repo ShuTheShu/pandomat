@@ -60,3 +60,36 @@ export async function stayAfterCompletion(page: Page): Promise<void> {
   await dialog.getByRole('button', { name: 'Hier bleiben' }).click()
   await expect(dialog).toBeHidden()
 }
+
+const ACTION_LABELS = {
+  move: 'Vorwärts',
+  turnLeft: 'Links drehen',
+  turnRight: 'Rechts drehen',
+  pickBlossom: 'Bambus ernten',
+  placeBlossom: 'Bambus pflanzen',
+} as const
+
+export type ActionName = keyof typeof ACTION_LABELS
+
+/**
+ * Appends an action to a rule like a learner: „+ Aktion“ (empty rule) or „+ weitere Aktion“, then
+ * the action in the row of buttons, then „Fertig“ if the row is still open (tester feedback #5:
+ * the first action is added exactly like every further one). `scope` may be the details panel.
+ */
+export async function appendAction(
+  scope: Page | Locator,
+  rule: number,
+  state: string,
+  action: ActionName,
+): Promise<void> {
+  const name = `Regel ${String(rule)} in „${state}“`
+  await scope
+    .getByRole('button', { name: `Aktion für ${name}`, exact: true })
+    .or(scope.getByRole('button', { name: `Weitere Aktion für ${name}`, exact: true }))
+    .click()
+  const palette = scope.getByRole('group', { name: `Aktion anhängen an ${name}`, exact: true })
+  await palette.getByRole('button', { name: ACTION_LABELS[action], exact: true }).click()
+  // Levels with one action per rule close the row by themselves after the first action.
+  const done = palette.getByRole('button', { name: 'Fertig', exact: true })
+  if (await done.isVisible()) await done.click()
+}

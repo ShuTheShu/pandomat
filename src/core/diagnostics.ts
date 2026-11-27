@@ -76,7 +76,7 @@ export const LEVEL_CODES = [
 export const REQUIREMENT_CODES = ['LOCKED_PART_CHANGED', 'TOO_MANY_STATES'] as const
 
 /** Rejected editor operations (diagnostics-and-run-status.md §3a). */
-export const EDITOR_CODES = ['CANNOT_REMOVE_LAST_STATE', 'READ_ONLY_PROGRAM'] as const
+export const EDITOR_CODES = ['CANNOT_REMOVE_LAST_STATE', 'READ_ONLY_PROGRAM', 'ALL_CASES_HAVE_RULES'] as const
 
 export const IMPORT_CODES = [
   'FILE_TOO_LARGE',

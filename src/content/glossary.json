@@ -33,7 +33,7 @@
     {
       "id": "regel",
       "term": "Regel (Übergang)",
-      "text": "Eine Regel sagt: Wenn die Sensoren das melden, dann führe diese Aktionen aus und wechsle in diesen Zustand. Eine Regel darf auch keine Aktion haben. Fachleute sagen auch Übergang oder Transition."
+      "text": "Eine Regel sagt: Wenn die Sensoren das melden, dann führe diese Aktionen aus und wechsle in diesen Zustand. Jeder Zustand hat für jeden Fall schon eine Regel; am Anfang hat sie keine Aktion und führt zu „Stopp“. Fachleute sagen auch Übergang oder Transition."
     },
     {
       "id": "stopp",
@@ -53,7 +53,7 @@
     {
       "id": "bedingung",
       "term": "Bedingung",
-      "text": "Die Bedingung einer Regel legt fest, bei welchen Sensorwerten die Regel passt: ja, nein oder egal. In jeder Lage muss genau eine Regel passen."
+      "text": "Die Bedingung einer Regel legt fest, bei welchen Sensorwerten die Regel passt: ja, nein oder egal. In jeder Lage passt genau eine Regel."
     },
     {
       "id": "schleife",
@@ -88,7 +88,7 @@
     {
       "id": "egal",
       "term": "„egal“",
-      "text": "Steht bei einem Sensor „egal“, passt die Regel, ganz gleich, was dieser Sensor meldet."
+      "text": "Steht bei einem Sensor „egal“, passt die Regel, ganz gleich, was dieser Sensor meldet. Die Regel für den anderen Wert braucht es dann nicht mehr."
     },
     {
       "id": "debugger",

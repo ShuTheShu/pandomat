@@ -1,7 +1,7 @@
 // Local storage, projects, backup and file exchange (M6: ADR-018, ADR-025, ADR-032; acceptance
 // PROG-05, PROG-06, EDIT-05, criterion 8) in every browser/viewport project.
 import { expect, test, type Page } from '@playwright/test'
-import { axeViolations } from './support'
+import { appendAction, axeViolations } from './support'
 
 const narrow = (page: Page) => (page.viewportSize()?.width ?? 0) < 1024
 
@@ -12,12 +12,10 @@ async function waitSaved(page: Page): Promise<void> {
 /** Builds the walker that solves L01 and tests both worlds. */
 async function solveL01(page: Page): Promise<void> {
   await page.goto('/#/learn/L01-vor-dem-felsen/table')
+  // Rule 1 (rock ahead) already stops; rule 2 (free) walks on (PD-046).
   await page.getByRole('checkbox', { name: 'Felsen vorne' }).check()
-  const add = page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' })
-  await add.click()
-  await page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“').selectOption('STOP')
-  await add.click()
-  await page.getByLabel('Aktion von Regel 2 in „Zustand 1“').selectOption('move')
+  await appendAction(page, 2, 'Zustand 1', 'move')
+  await page.getByLabel('Folgezustand für Regel 2 in „Zustand 1“').selectOption({ label: 'Zustand 1' })
   if (narrow(page)) await page.getByRole('link', { name: 'Aufgabe', exact: true }).click()
   const stage = page.locator('.level-stage')
   await stage.getByLabel('Tempo').selectOption('max')

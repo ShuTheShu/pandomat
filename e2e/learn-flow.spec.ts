@@ -101,7 +101,7 @@ test('a guide level can be tried alone; the guide can be hidden and shown again'
 
   // „Anleitung zeigen“ brings it back, „Anleitung ausblenden“ hides it again.
   await page.getByRole('button', { name: 'Anleitung zeigen' }).click()
-  await expect(guide.getByText('Schritt 1 von 6')).toBeVisible()
+  await expect(guide.getByText('Schritt 1 von 4')).toBeVisible()
   await guide.getByRole('button', { name: 'Anleitung ausblenden' }).click()
   await expect(guide).toHaveCount(0)
 
@@ -113,7 +113,7 @@ test('a guide level can be tried alone; the guide can be hidden and shown again'
   // „Los geht's mit der Anleitung“ shows the guide again after it was hidden.
   await page.goto('/#/learn/L47-anleitung-zwei-schritte/intro')
   await page.getByRole('link', { name: "Los geht's mit der Anleitung" }).click()
-  await expect(guide.getByText('Schritt 1 von 6')).toBeVisible()
+  await expect(guide.getByText('Schritt 1 von 4')).toBeVisible()
 })
 
 test('from tablet width the step text stands beside the element, not across the screen', async ({ page }) => {
@@ -122,7 +122,7 @@ test('from tablet width the step text stands beside the element, not across the 
   const guide = page.getByRole('region', { name: 'Anleitung: Schritt für Schritt' })
   await guide.getByRole('button', { name: 'Weiter' }).click()
   const pointer = page.locator('.guide-pointer')
-  await expect(pointer).toContainText('Regel … hinzufügen')
+  await expect(pointer).toContainText('„+ Aktion“')
   if (width >= 600) {
     await expect(pointer).toHaveClass(/is-anchored/)
     expect((await pointer.boundingBox())?.width ?? Infinity).toBeLessThanOrEqual(361)

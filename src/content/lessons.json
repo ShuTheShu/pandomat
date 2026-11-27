@@ -3,21 +3,26 @@
     {
       "levelId": "L04-bluete-ablegen",
       "title": "Dein erstes Programm",
-      "lead": "Bisher hast du jeden Knopf selbst gedrückt. Jetzt schreibst du ein Programm, und der Panda führt es allein aus.",
+      "lead": "Bisher hast du jeden Knopf selbst gedrückt. Jetzt schreibst du ein Programm, und der Panda drückt die Knöpfe selbst.",
       "sections": [
         {
           "heading": "Vom Knopf zum Programm",
           "terms": ["automat"],
           "paragraphs": [
-            "Ein Programm sagt dem Panda vorher, was er tun soll. Danach drückst du nur noch auf „testen“ und schaust zu."
-          ]
+            "Die Knöpfe unter dem Garten gibt es ab jetzt nicht mehr. Weg sind sie aber nicht: Du findest sie in deinem Programm, bei „+ Aktion“.",
+            "Du schreibst vorher auf, welche Knöpfe der Panda drücken soll. Dann klickst du auf „… testen“, und der Panda macht alles allein."
+          ],
+          "figure": {
+            "kind": "buttonsToRule",
+            "actions": ["placeBlossom"]
+          }
         },
         {
           "heading": "Zustände und Regeln",
           "terms": ["zustand", "regel", "stopp"],
           "paragraphs": [
-            "Das Programm steht in einer Tabelle. Jeder Zustand hat einen eigenen Kasten mit seinen Regeln.",
-            "Lies eine Regel von links nach rechts: In diesem Zustand mache diese Aktion und wechsle dann in den Folgezustand.",
+            "Das Programm steht in einer Tabelle. Jeder Zustand hat einen Kasten mit seinen Regeln. Eine Regel ist schon da: am Anfang ohne Aktion, mit dem Folgezustand „Stopp“.",
+            "Lies eine Regel von links nach rechts: Mache diese Aktion und wechsle dann in den Folgezustand.",
             "Im Beispiel unten dreht sich der Panda einmal nach links und hält dann an."
           ],
           "example": {
@@ -142,6 +147,7 @@
           "terms": ["sensor", "sensor-felsen-vorne"],
           "paragraphs": [
             "Über den Regeln eines Zustands stehen die Sensoren. Setze einen Haken, dann bekommt die Tabelle eine Spalte für diesen Sensor.",
+            "Für jede Antwort des Sensors gibt es dann eine eigene Regel: eine für „ja“ und eine für „nein“. Die Tabelle legt sie selbst an.",
             "Jeder Zustand wählt seine Sensoren selbst. Ein Zustand, der nichts wissen muss, braucht keinen."
           ]
         },
@@ -222,7 +228,8 @@
           "terms": ["egal"],
           "paragraphs": [
             "Eine Bedingung hat drei Werte: „ja“, „nein“ und „egal“. Bei „egal“ gilt die Regel bei „ja“ und bei „nein“.",
-            "Im Beispiel dreht sich der Panda, solange vorne frei ist. Die erste Regel gilt aber nur ohne Bambus. Steht der Panda auf einem Bambus, passt keine Regel."
+            "Im Beispiel tun Regel 1 und Regel 2 dasselbe: Solange vorne frei ist, dreht sich der Panda, mit und ohne Bambus. Mit „egal“ wird daraus eine Regel.",
+            "Stellst du „egal“ wieder auf „ja“ oder „nein“, kommt die zweite Regel zurück, mit denselben Aktionen."
           ],
           "example": {
             "views": ["table"],
@@ -243,6 +250,16 @@
                   "conditions": {
                     "rockFront": false,
                     "onBlossom": false
+                  },
+                  "actions": ["turnRight"]
+                },
+                {
+                  "id": "ft4",
+                  "from": "f1",
+                  "to": "f1",
+                  "conditions": {
+                    "rockFront": false,
+                    "onBlossom": true
                   },
                   "actions": ["turnRight"]
                 },
@@ -270,7 +287,7 @@
             }
           },
           "task": {
-            "text": "Stelle bei der ersten Regel „Auf Bambus“ auf „egal“. Jetzt dreht sich der Panda auch auf einem Bambus.",
+            "text": "Stelle bei Regel 1 „Auf Bambus“ auf „egal“. Dann gilt Regel 1 auch auf einem Bambus, und Regel 2 verschwindet.",
             "done": {
               "type": "condition",
               "state": 0,

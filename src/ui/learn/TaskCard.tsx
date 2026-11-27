@@ -31,7 +31,10 @@ export function TaskCard({ level }: { readonly level: Level }) {
   return (
     <section className="task-card" aria-labelledby="task-heading">
       <PandaSays level={level} />
-      <h2 id="task-heading">{t('learn.taskHeading')}</h2>
+      <h2 id="task-heading">
+        <Icon name="flag" />
+        {t('learn.taskHeading')}
+      </h2>
       <p className="task-description">{level.metadata.description}</p>
       {lesson === undefined ? (
         // Own levels: the before/after of an acceptor stage stays in the task.

@@ -306,9 +306,14 @@ html:has(.sandbox-narrow) {
   border-style: dashed;
 }
 
-.action-select.is-empty {
-  border-style: dashed;
+/* An empty rule (PD-046: every new rule starts like this); „+ Aktion“ stands right below. */
+.action-none {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  margin: 0;
   color: var(--color-ink-muted);
+  font-style: italic;
 }
 
 /* A rule's action sequence (PD-011): one choice per action, top to bottom in the order they run. */

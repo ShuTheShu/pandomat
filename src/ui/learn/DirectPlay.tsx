@@ -4,16 +4,8 @@
 import { ACTIONS, type ActionId, type TestCase } from '../../core/types'
 import { formatDiagnostic, t } from '../../i18n'
 import { useSimulation, type LevelSessionStoreApi, type SimulationStoreApi } from '../../state/hooks'
-import { Icon, type IconName } from '../icons'
+import { ACTION_ICONS, Icon } from '../icons'
 import { actionLabel } from '../program/labels'
-
-export const ACTION_ICONS = {
-  move: 'arrowUp',
-  turnLeft: 'rotateLeft',
-  turnRight: 'rotateRight',
-  pickBlossom: 'pick',
-  placeBlossom: 'place',
-} as const satisfies Record<ActionId, IconName>
 
 export function DirectPlay({
   testCase,

@@ -34,9 +34,28 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | Name „Pandomat“ | Done (2026-11-27) for the web version | Log "The app is called „Pandomat“"; branch `feat/name-pandomat`; PD-043 |
 | GitHub, CI, closed test | Done (2026-11-27): code on GitHub, CI green, deployed to `pandomat.pages.dev` behind Access; owner logged in and installed it on an iPhone | Log "On GitHub; closed test on Cloudflare Pages"; ADR-110 |
 | Start page and path scenery | Done (2026-11-27) for the web version | Log "A start page with the two-coloured name"; PD-044, ADR-111 |
+| First test by a ten-year-old (#1–#12) | Done (2026-11-27) for #1–#9 and #12; #10 and #11 (lesson examples and text length) wait for the owner's choice | Log "First test by a ten-year-old"; PD-045, PD-046, PD-047, ADR-112 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-11-27 – First test by a ten-year-old: every case has its rule, no demo, book-like introductions (PD-045–PD-047, ADR-112)
+
+The owner's son (10) tested the app for the first time; the owner sent twelve notes. Branch `feat/start-page-and-path-scenery` (not pushed yet).
+
+- **#1** Steering buttons: icons never shrink in flex buttons (`.icon { flex-shrink: 0 }`), labels wrap.
+- **#2** „Objekte in diesem Garten“ is no longer a fold-out below the garden; the object list stays for screen readers (PD-010).
+- **#4** The demo is off everywhere behind `FEATURES.guideDemo` in `src/ui/features.ts` (PD-045); its engine and unit tests stay.
+- **#7/#8** „Was passiert?“ has four actions (revision 2); several gardens are numbered on their tabs, and the prediction card names the garden before the first question about it.
+- **#6** One rule per case (PD-046, ADR-112): `src/core/rule-cases.ts` (complete, split, merge, „egal“, swap); the program editor uses it for panda programs, completes open cases of older files on the first edit, starts new programs with rule `t1`, and turns a new graph arrow into a redirect of a free rule (`ALL_CASES_HAVE_RULES` otherwise). No rule deletion; „+ Regel“ only for open cases. All 14 guides rewritten (shorter: no „add rule“, no prefilled conditions); lessons and glossary explain the automatic rules and the new „egal“. „Spiegelbild“ allows `addRules`, `removeRules`, `targets` (revision 3).
+- **#5** An empty rule shows „keine Aktion“ and „+ Aktion“, which opens the same palette as „+ weitere Aktion“; palette buttons carry the action icons of the steering buttons (`ACTION_ICONS` moved to `icons.tsx`).
+- **#3** „Dein erstes Programm“ shows the steering buttons next to the same action in a rule (lesson figure `buttonsToRule`, the actions are written in one after another, no fading) and says where the buttons went; so does the task of „Bambus pflanzen“.
+- **#9/#12** Introductions are white book pages with a blue margin on blue lined paper; the task card has a moss frame, a heading band with a flag and larger text (PD-047).
+- Found on the way: the sandbox program help no longer opened on the first visit, because it checked for zero rules; it now checks `doesNothingYet`.
+
+**Verification (Windows):** typecheck, lint, Prettier, `validate_bundle.py` green; unit tests 1045/1045 (new: `rule-cases.test.ts` with 400 random edits, guide demos of all 14 guides, numbered gardens). Full E2E suite on `chromium-desktop` and `chromium-phone`: 219 passed, 38 skipped, after regenerating the pixel baseline `table-0-1-5-sensors` (checked by eye: „keine Aktion“ and „+ Aktion“, no delete column). The most affected specs (program, guides, lessons, tester feedback, keyboard only, acceptance run) on `firefox-desktop`, `webkit-desktop` and `chromium-tablet-portrait`: 111 passed, 6 skipped.
+
+**Open:** #10 (interactive examples in introductions) and #11 (shorter introductions) need the owner's choice.
 
 ### 2026-11-27 – A start page with the two-coloured name, scenery along the path (PD-044, ADR-111)
 

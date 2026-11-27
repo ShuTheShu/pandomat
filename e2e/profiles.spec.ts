@@ -1,14 +1,13 @@
 // Local profiles and "Lernpfad zurücksetzen" (PD-014, ADR-042) in every browser/viewport project.
 import { expect, test, type Page } from '@playwright/test'
+import { appendAction } from './support'
 
 const narrow = (page: Page) => (page.viewportSize()?.width ?? 0) < 1024
 
 /** Completes the first program level ("Bambus pflanzen": one rule, place a blossom, stop). */
 async function solveFirstProgramLevel(page: Page): Promise<void> {
   await page.goto('/#/learn/L04-bluete-ablegen/table')
-  await page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' }).click()
-  await page.getByLabel('Aktion von Regel 1 in „Zustand 1“').selectOption('placeBlossom')
-  await page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“').selectOption('STOP')
+  await appendAction(page, 1, 'Zustand 1', 'placeBlossom')
   if (narrow(page)) await page.goto('/#/learn/L04-bluete-ablegen/task')
   await page.locator('.test-button').click()
   await expect(page.locator('.result-banner')).toContainText('Bestanden!', { timeout: 20_000 })
@@ -29,9 +28,12 @@ test('"Lernpfad zurücksetzen" starts the path again and keeps the sandbox', asy
   await expect(page.getByText('Der Lernpfad ist zurückgesetzt.', { exact: false })).toBeVisible()
   await page.goto('/#/learn')
   await expect(pathProgress(page)).toHaveText(/^0 von 63/)
-  // The level program is gone as well.
+  // The level program is gone as well: a new one, whose rule has no action yet (PD-046).
   await page.goto('/#/learn/L04-bluete-ablegen/table')
   await expect(page.getByLabel('Aktion von Regel 1 in „Zustand 1“')).toHaveCount(0)
+  await expect(
+    page.getByRole('button', { name: 'Aktion für Regel 1 in „Zustand 1“', exact: true }),
+  ).toBeVisible()
   // Survives a reload: the records were deleted from the database.
   await page.reload()
   await page.goto('/#/learn')

@@ -2,7 +2,7 @@
 // the first visit of a new level shows its introduction, examples with the real editor can be
 // tried, renaming states and the graph view are introduced. The demo is turned off (PD-045).
 import { expect, test, type Page } from '@playwright/test'
-import { axeViolations } from './support'
+import { appendAction, axeViolations } from './support'
 
 const escapeRegExp = (text: string) => text.replace(/[?.()[\]\\^$*+{}|]/g, (c) => `\\${c}`)
 const station = (page: Page, title: string) =>
@@ -47,9 +47,11 @@ test('the book station before a level opens its introduction, the level station 
 
   await page.getByRole('link', { name: 'Ich probiere es gleich selbst' }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Bambus pflanzen' })).toBeVisible()
-  // The example never reached the learner's program.
+  // The example never reached the learner's program: its one rule still has no action (PD-046).
   await page.goto('/#/learn/L04-bluete-ablegen/table')
-  await expect(page.getByText('Noch keine Regel.')).toBeVisible()
+  await expect(
+    page.getByRole('button', { name: 'Aktion für Regel 1 in „Zustand 1“', exact: true }),
+  ).toBeVisible()
 
   // The book station now says it was read; the level station opens the puzzle directly.
   await page.goto('/#/learn')
@@ -95,6 +97,8 @@ test('„egal“ is introduced with an example to try (tester feedback #24)', as
   await expect(task(page, '„egal“')).not.toContainText('Geschafft!')
   await any.getByLabel('Auf Bambus für Regel 1 in „Umschauen“').selectOption('any')
   await expect(task(page, '„egal“')).toContainText('Geschafft!')
+  // „egal“ takes over the case of rule 2, which disappears (PD-046): three rules are left.
+  await expect(any.getByLabel('Auf Bambus für Regel 4 in „Umschauen“')).toHaveCount(0)
   await expectAccessible(page, 'introduction L03')
 })
 
@@ -140,16 +144,16 @@ test('the graph view is introduced: the example switches between table and graph
 test('"Ich komme gar nicht weiter" also writes the step next to the element, on every screen', async ({
   page,
 }) => {
-  // Owner feedback: in "Bambus pflanzen", step 2 of 4 still said only "Hier!" on wide screens.
+  // Owner feedback: in "Bambus pflanzen", a step said only "Hier!" on wide screens. The first step
+  // now points at „+ Aktion“ of the rule that is already there (PD-046, tester feedback #5).
   await page.goto('/#/learn/L04-bluete-ablegen/table')
   // The first program level opens "Hilfe" by itself the first time (introduction, ADR-043).
   const help = page.getByRole('button', { name: 'Hilfe', exact: true })
   if (await help.isVisible()) await help.click()
   const stuck = page.getByRole('button', { name: 'Ich komme gar nicht weiter' })
   if ((await stuck.getAttribute('aria-pressed')) !== 'true') await stuck.click()
-  await page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' }).click()
   const pointer = page.locator('.guide-pointer')
-  await expect(pointer).toContainText('Wähle bei „Aktion“ den Eintrag „Bambus pflanzen“.')
+  await expect(pointer).toContainText('Klicke bei ihr auf „+ Aktion“ und dann auf „Bambus pflanzen“.')
   await expect(pointer).not.toContainText('Hier!')
 })
 
@@ -180,8 +184,7 @@ test('"Hilfe" explains why a test failed and what an error means', async ({ page
   const narrow = (page.viewportSize()?.width ?? 0) < 1024
   // A program that turns forever: the step limit ends the test (walking would hit the rock, an error).
   await page.goto('/#/learn/L06-bluete-vor-felsen/table')
-  await page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' }).click()
-  await page.getByLabel('Aktion von Regel 1 in „Zustand 1“').selectOption('turnLeft')
+  await appendAction(page, 1, 'Zustand 1', 'turnLeft')
   await page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“').selectOption({ label: 'Zustand 1' })
   if (narrow) await page.goto('/#/learn/L06-bluete-vor-felsen/task')
   await page.locator('.level-stage').getByLabel('Tempo').selectOption('max')
@@ -192,11 +195,15 @@ test('"Hilfe" explains why a test failed and what an error means', async ({ page
   const help = page.getByRole('region', { name: 'Hilfe', exact: true })
   await expect(help).toContainText('Schrittlimit')
   await expect(help.locator('.help-question').first()).toHaveText('Warum klappt es nicht?')
-  // Two rules for the same case: the program has an error, and the help explains it.
+  // Walking into the rock is an error, and the help explains it. (The editor no longer makes two
+  // rules for the same case, PD-046, so the error comes from the run.)
   if (narrow) await page.goto('/#/learn/L06-bluete-vor-felsen/table')
-  await page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' }).click()
+  await page.getByLabel('Aktion von Regel 1 in „Zustand 1“').selectOption('move')
+  if (narrow) await page.goto('/#/learn/L06-bluete-vor-felsen/task')
+  await page.getByRole('button', { name: '„Hauptgarten“ testen' }).click()
+  await expect(page.locator('.result-banner')).toBeVisible({ timeout: 20_000 })
   await help.getByRole('button', { name: 'Erkläre den Fehler' }).click()
-  await expect(help).toContainText('Dein Programm hat einen Fehler.')
+  await expect(help).toContainText('Beim letzten Test ist der Panda auf einen Fehler gestoßen:')
   await expect(help.getByRole('button', { name: 'Warum klappt es nicht?' })).toHaveCount(0)
 })
 
@@ -226,9 +233,7 @@ test('"Lernbuch" lists every introduction; an introduction shows its levels and 
     ['L05-bonsai-schieben', 'move'],
   ] as const) {
     await page.goto(`/#/learn/${id}/table`)
-    await page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' }).click()
-    await page.getByLabel('Aktion von Regel 1 in „Zustand 1“').selectOption(action)
-    await page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“').selectOption('STOP')
+    await appendAction(page, 1, 'Zustand 1', action)
     if ((page.viewportSize()?.width ?? 0) < 1024) await page.goto(`/#/learn/${id}/task`)
     await page.locator('.level-stage').getByLabel('Tempo').selectOption('max')
     await page.getByRole('button', { name: '„Hauptgarten“ testen' }).click()
@@ -265,9 +270,7 @@ test('after much help, solving the level suggests trying it again alone', async 
   await stuck.click()
   await task.click()
   await stuck.click()
-  await page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' }).click()
-  await page.getByLabel('Aktion von Regel 1 in „Zustand 1“').selectOption('placeBlossom')
-  await page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“').selectOption('STOP')
+  await appendAction(page, 1, 'Zustand 1', 'placeBlossom')
   if ((page.viewportSize()?.width ?? 0) < 1024) await page.goto('/#/learn/L04-bluete-ablegen/task')
   await page.locator('.level-stage').getByLabel('Tempo').selectOption('max')
   await page.getByRole('button', { name: '„Hauptgarten“ testen' }).click()
@@ -283,9 +286,11 @@ test('after much help, solving the level suggests trying it again alone', async 
   await retry.click()
   // The level opens again with its new session once the empty program is saved.
   await expect(dialog).toBeHidden()
-  // An empty program, but the level stays completed.
+  // A new program (one rule without action, PD-046), but the level stays completed.
   await page.goto('/#/learn/L04-bluete-ablegen/table')
-  await expect(page.getByText('Noch keine Regel.')).toBeVisible()
+  await expect(
+    page.getByRole('button', { name: 'Aktion für Regel 1 in „Zustand 1“', exact: true }),
+  ).toBeVisible()
   await page.goto('/#/learn')
   await expect(page.getByText(/von 63 Leveln abgeschlossen/)).toHaveText(/^1 von 63/)
 })

@@ -104,6 +104,7 @@ flowchart LR
   controls["controls.tsx<br/>shared form controls"]
   store["program editor store<br/>DocumentHistory of ProgramDocument"]
   commands["core/automaton-commands.ts"]
+  cases["core/rule-cases.ts<br/>one rule per case (PD-046)"]
   report["programReport()<br/>memoised validateAutomaton"]
   access["edit-access.ts<br/>readOnly, locks, „geändert“"]
   table --> controls
@@ -114,6 +115,7 @@ flowchart LR
   controls -->|"setCondition, setActionAt, appendAction, splitActions, setTarget, ..."| store
   graph -->|"moveNode, arrange"| store
   store --> commands
+  store --> cases
   store --> report
   report --> table
   report --> graph
@@ -123,9 +125,15 @@ flowchart LR
   [`automaton-commands.ts`](../../src/core/automaton-commands.ts); a rejected command (for example
   removing the last state, or selecting „Auf Bambus“ together with „Bambus?“) is kept as `rejection`
   and shown, without changing the document.
+- **One rule per case (PD-046, ADR-112).** For panda programs the store uses
+  [`rule-cases.ts`](../../src/core/rule-cases.ts): `toggleSensor` splits the rules of the state
+  (`splitOnSensor`) or merges them (`mergeOverlaps`), `setCondition` keeps every case covered once
+  (`setRuleCondition`), and every successful edit fills open cases of older files with a rule that
+  stops (`completeRules`), unless that would break a lock. A new program starts with rule `t1`.
+  Acceptors keep their own commands.
 - **Action sequences.** `ActionList` in [`controls.tsx`](../../src/ui/program/controls.tsx) shows
   one select per action, keyed by position (`setActionAt(rule, index, action)`); `ActionExtras`
-  shows „+ weitere Aktion“, whose buttons append one action per tap (`appendAction`), or the split
+  shows „+ Aktion“ (empty rule) or „+ weitere Aktion“, whose buttons append one action per tap (`appendAction`), or the split
   hint. Both read `rules.maxActionsPerRule` from the store: in one-action levels the add button
   disappears once the rule has an action, and a longer rule offers `splitActions`
   ([ADR-091](../decisions/ADR-091-action-sequences-and-one-action-level-rule.md),

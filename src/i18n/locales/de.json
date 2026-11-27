@@ -312,6 +312,10 @@
     "READ_ONLY_PROGRAM": {
       "title": "Nur zum Lesen",
       "detail": "Dieses Programm kannst du hier nur lesen, nicht ändern."
+    },
+    "ALL_CASES_HAVE_RULES": {
+      "title": "Jeder Fall hat schon eine Regel",
+      "detail": "Jede Regel dieses Zustands tut schon etwas. Wähle bei einer Regel einen anderen Folgezustand."
     }
   },
   "home": {
@@ -454,18 +458,19 @@
     "columnRule": "Regel",
     "columnActions": "Aktion",
     "columnTarget": "Folgezustand",
-    "columnDelete": "Löschen",
     "conditionFor": "{sensor} für {rule}",
     "targetFor": "Folgezustand für {rule}",
     "noActions": "keine Aktion",
     "actionFor": "Aktion von {rule}",
     "actionNFor": "Aktion {n} von {rule}",
     "addActionFor": "Weitere Aktion für {rule}",
+    "addFirstActionFor": "Aktion für {rule}",
     "missingCase": "Was soll der Panda in „{state}“ tun bei „{case}“? Dafür fehlt eine Regel.",
     "missingCaseMore_one": "Was soll der Panda in „{state}“ tun bei „{case}“? Dafür fehlt eine Regel – und für einen weiteren Fall.",
     "missingCaseMore_other": "Was soll der Panda in „{state}“ tun bei „{case}“? Dafür fehlt eine Regel – und für {count} weitere Fälle.",
     "missingAllRules": "„{state}“ braucht noch eine Regel.",
     "addAction": "+ weitere Aktion",
+    "addFirstAction": "+ Aktion",
     "appendActionTo": "Aktion anhängen an {rule}",
     "appendDone": "Fertig",
     "actionAppended": "{action} angehängt. Jetzt {count} Aktionen.",
@@ -474,7 +479,6 @@
     "splitActions": "In Einzelschritte aufteilen",
     "splitActionsFor": "{rule} in Einzelschritte aufteilen",
     "splitStateName": "{state} · Schritt {n}",
-    "deleteRule": "{rule} löschen",
     "stop": "Stopp",
     "noRules": "Noch keine Regel.",
     "always": "immer",
@@ -1285,6 +1289,9 @@
         "bonsaiText": "Ein kleiner Baum in einem Topf. Läuft der Panda dagegen, schiebt er ihn ein Feld weiter."
       },
       "controlsCaption": "So sehen die Knöpfe aus. Hier sind es nur Bilder.",
+      "buttonsCaption": "Das sind nur Bilder. Im Level findest du die Knöpfe bei „+ Aktion“.",
+      "buttonsBefore": "Bisher: Du drückst die Knöpfe unter dem Garten selbst.",
+      "buttonsAfter": "Jetzt: Du schreibst dieselben Knöpfe in eine Regel. Der Panda drückt sie selbst.",
       "controlName": "„{name}“",
       "control": {
         "move": "Der Panda geht ein Feld nach vorn – in die Richtung, in die er schaut.",

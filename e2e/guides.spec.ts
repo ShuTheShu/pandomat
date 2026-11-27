@@ -3,7 +3,7 @@
 // every browser/viewport project. The first program level "Bambus pflanzen" has one test world (tester
 // feedback #14); "Vor dem Felsen anhalten" has two, so the help asks for "Alle Gärten testen" there.
 import { expect, test, type Page } from '@playwright/test'
-import { stayAfterCompletion } from './support'
+import { appendAction, stayAfterCompletion } from './support'
 
 const L04 = 'L04-bluete-ablegen'
 const narrow = (page: Page) => (page.viewportSize()?.width ?? 0) < 1024
@@ -15,19 +15,17 @@ async function view(page: Page, name: 'task' | 'table' | 'debugger'): Promise<vo
   if (narrow(page)) await page.goto(`/#/learn/${L04}/${name}`)
 }
 
-/** The rule the guide asks for: "Zustand 1" places a blossom and stops. */
+/** The rule the guide asks for: "Zustand 1" places a blossom and stops (its rule already stops, PD-046). */
 async function buildSolution(page: Page): Promise<void> {
   await page.goto(`/#/learn/${L04}/table`)
-  await page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' }).click()
-  await page.getByLabel('Aktion von Regel 1 in „Zustand 1“').selectOption('placeBlossom')
-  await page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“').selectOption('STOP')
+  await appendAction(page, 1, 'Zustand 1', 'placeBlossom')
+  await expect(page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“')).toHaveValue('STOP')
 }
 
 /** A second start state that walks forever: the steps of the guide are done, the test fails. */
 async function startInWalker(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'Zustand hinzufügen' }).first().click()
-  await page.getByRole('button', { name: 'Regel zu „Zustand 2“ hinzufügen' }).click()
-  await page.getByLabel('Aktion von Regel 1 in „Zustand 2“').selectOption('move')
+  await appendAction(page, 1, 'Zustand 2', 'move')
   await page.getByLabel('Folgezustand für Regel 1 in „Zustand 2“').selectOption({ label: 'Zustand 2' })
   await page.getByRole('radio', { name: 'Startzustand' }).nth(1).check()
 }
@@ -71,15 +69,12 @@ test('with several test worlds the help asks for "Alle Gärten testen" after the
 }) => {
   const L01 = 'L01-vor-dem-felsen'
   await page.goto(`/#/learn/${L01}/table`)
-  // The program in the order of the guide: no rock ahead – forward; rock ahead – stop.
+  // The program in the order of the guide: the sensor brings a rule for „ja“ (rock ahead, it already
+  // stops) and one for „nein“ (PD-046), which goes forward and stays in Zustand 1.
   await page.getByRole('checkbox', { name: 'Felsen vorne' }).check()
-  const addRule = page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' })
-  await addRule.click()
-  await page.getByLabel('Felsen vorne für Regel 1 in „Zustand 1“').selectOption('false')
-  await page.getByLabel('Aktion von Regel 1 in „Zustand 1“').selectOption('move')
-  await addRule.click()
-  await page.getByLabel('Felsen vorne für Regel 2 in „Zustand 1“').selectOption('true')
-  await page.getByLabel('Folgezustand für Regel 2 in „Zustand 1“').selectOption('STOP')
+  await expect(page.getByLabel('Felsen vorne für Regel 2 in „Zustand 1“')).toHaveValue('false')
+  await appendAction(page, 2, 'Zustand 1', 'move')
+  await page.getByLabel('Folgezustand für Regel 2 in „Zustand 1“').selectOption({ label: 'Zustand 1' })
   if (narrow(page)) await page.goto(`/#/learn/${L01}/task`)
   await page.getByRole('button', { name: 'Hilfe', exact: true }).click()
   await guide(page).getByRole('button', { name: 'Ich komme gar nicht weiter' }).click()
@@ -125,11 +120,15 @@ test('"Level neu beginnen" resets program, hints, guide and progress of this lev
   await expect(page.getByText('Level geschafft!')).toHaveCount(0)
   await expect(page.getByText('Tipp 1:')).toHaveCount(0)
   await page.goto(`/#/learn/${L04}/table`)
+  // A new program again: its one rule has no action yet (PD-046).
   await expect(page.getByLabel('Aktion von Regel 1 in „Zustand 1“')).toHaveCount(0)
+  await expect(
+    page.getByRole('button', { name: 'Aktion für Regel 1 in „Zustand 1“', exact: true }),
+  ).toBeVisible()
   // The introduction ended with the completed level; the help starts again at its first step.
   await page.getByRole('button', { name: 'Hilfe', exact: true }).click()
   await guide(page).getByRole('button', { name: 'Ich komme gar nicht weiter' }).click()
-  await expect(guide(page)).toContainText('Klicke unter Zustand 1 auf „Regel … hinzufügen“')
+  await expect(guide(page)).toContainText('Klicke bei ihr auf „+ Aktion“ und dann auf „Bambus pflanzen“')
   // Saved at once: a reload shows the level as not started.
   await page.reload()
   await page.goto('/#/learn')

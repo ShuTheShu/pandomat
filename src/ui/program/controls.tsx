@@ -1,18 +1,11 @@
 // Form controls shared by the transition table and the graph details panel (one model, ADR-009).
 import { useId, useRef, useState } from 'react'
 import { LIMITS, STOP_STATE_ID } from '../../core/limits'
-import {
-  ACTIONS,
-  SENSORS,
-  type ActionId,
-  type Automaton,
-  type ConditionValue,
-  type SensorId,
-} from '../../core/types'
+import { ACTIONS, SENSORS, type Automaton, type ConditionValue, type SensorId } from '../../core/types'
 import { exclusiveSensorOf, sensorDomain } from '../../core/sensors'
 import { t } from '../../i18n'
 import { useProgramEditor, type ProgramEditorStoreApi } from '../../state/hooks'
-import { Icon } from '../icons'
+import { ACTION_ICONS, Icon } from '../icons'
 import {
   actionLabel,
   actionSummary,
@@ -329,8 +322,9 @@ export function useMaxActions(store: ProgramEditorStoreApi): number {
  * Whether a rule shows something below its actions: „+ weitere Aktion“ (at least one action and
  * room for more) or the hint to split a rule with more actions than allowed.
  */
+/** „+ Aktion“ below an empty rule, „+ weitere Aktion“ while more are allowed, or the split hint. */
 export function hasActionExtras(count: number, max: number): boolean {
-  return count > max || (count >= 1 && count < max)
+  return count !== max
 }
 
 const actionGuideKey = (automaton: Automaton, transitionId: string, index: number) => {
@@ -357,14 +351,15 @@ export function ActionList({
   if (transition === undefined) return null
   const rule = ruleLabel(automaton, transitionId)
   const { actions } = transition
-  // An empty rule still shows its first choice ("keine Aktion").
-  const slots: readonly (ActionId | '')[] = actions.length === 0 ? [''] : actions
+  // An empty rule says so; its first action comes from „+ Aktion“ below, exactly like every further
+  // one (tester feedback 2026-11-27, #5: the first and the second action looked different).
+  if (actions.length === 0) return <p className="action-none">{t('program.noActions')}</p>
   return (
     <ol className="action-list">
-      {slots.map((action, index) => (
+      {actions.map((action, index) => (
         <li key={index}>
           <select
-            className={`action-select${action === '' ? ' is-empty' : ''}`}
+            className="action-select"
             data-guide={actionGuideKey(automaton, transitionId, index)}
             value={action}
             aria-label={
@@ -375,7 +370,7 @@ export function ActionList({
               store.getState().setActionAt(transitionId, index, value)
             }}
           >
-            <option value="">{index === 0 ? t('program.noActions') : t('program.removeAction')}</option>
+            <option value="">{t('program.removeAction')}</option>
             {ACTIONS.map((a) => (
               <option key={a} value={a}>
                 {actionLabel(a)}
@@ -445,13 +440,13 @@ export function ActionExtras({
         className="tool-button add-action-toggle"
         aria-expanded={open}
         aria-controls={open ? paletteId : undefined}
-        aria-label={t('program.addActionFor', { rule })}
+        aria-label={t(count === 0 ? 'program.addFirstActionFor' : 'program.addActionFor', { rule })}
         onClick={() => {
           setOpen(!open)
           setAnnouncement('')
         }}
       >
-        {t('program.addAction')}
+        {t(count === 0 ? 'program.addFirstAction' : 'program.addAction')}
       </button>
       {open && (
         <div
@@ -470,7 +465,8 @@ export function ActionExtras({
                 setAnnouncement(t('program.actionAppended', { action: actionLabel(a), count: count + 1 }))
               }}
             >
-              {actionLabel(a)}
+              <Icon name={ACTION_ICONS[a]} />
+              <span>{actionLabel(a)}</span>
             </button>
           ))}
           <button

@@ -26,11 +26,16 @@ export type LessonObject = 'panda' | 'blossom' | 'rock' | 'bonsai'
 /** Buttons of direct control that a figure can explain: the actions and the bar below them. */
 export type LessonControl = ActionId | 'finish' | 'undo' | 'restart'
 
-/** A picture in a section (ADR-049): things of the garden, buttons, or the four directions. */
+/**
+ * A picture in a section (ADR-049): things of the garden, buttons, the four directions, or the
+ * buttons of direct control next to the same actions in a rule (tester feedback 2026-11-27, #3:
+ * „Warum habe ich denn keine Knöpfe mehr?“).
+ */
 export type LessonFigure =
   | { readonly kind: 'objects'; readonly objects: readonly LessonObject[] }
   | { readonly kind: 'controls'; readonly controls: readonly LessonControl[] }
   | { readonly kind: 'facing' }
+  | { readonly kind: 'buttonsToRule'; readonly actions: readonly ActionId[] }
 
 /** A small world in which the learner steers the panda with the buttons of the level (ADR-049). */
 export interface LessonPlay {

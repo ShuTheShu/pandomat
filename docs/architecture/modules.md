@@ -117,6 +117,7 @@ Pure functions over immutable data. No imports outside `core`.
 | [`acceptor-equivalence.ts`](../../src/core/acceptor-equivalence.ts) | Do two acceptors agree on every word? Shortest distinguishing word (ADR-099). |
 | [`answers.ts`](../../src/core/answers.ts) | Shared answer forms of predict questions (ADR-098). |
 | [`automaton-commands.ts`](../../src/core/automaton-commands.ts), [`world-commands.ts`](../../src/core/world-commands.ts), [`level-commands.ts`](../../src/core/level-commands.ts) | Editor commands `(document, args) => result` used by all editors ([ADR-022](../decisions/ADR-022-editor-undo-and-layout.md)). |
+| [`rule-cases.ts`](../../src/core/rule-cases.ts) | One rule per case of a state's sensors in panda programs: fill open cases, split on a new sensor, merge after removing one, „egal“ and swapped answers ([ADR-112](../decisions/ADR-112-complete-rule-sets.md)). |
 | [`diagnostics.ts`](../../src/core/diagnostics.ts) | Diagnostic codes, severity, targets. |
 | [`limits.ts`](../../src/core/limits.ts) | All size and import limits (PD-007), id pattern, `STOP_STATE_ID`. |
 | [`canonical.ts`](../../src/core/canonical.ts) | Canonical JSON and canonical forms ([ADR-020](../decisions/ADR-020-canonical-serialization-and-hashes.md)). |

@@ -21,6 +21,7 @@ import {
   programReport,
   programUndoAvailable,
 } from '../../state/program-editor'
+import { doesNothingYet } from '../../core/rule-cases'
 import { Icon } from '../icons'
 import { useEditAccess } from './edit-access'
 import { describeDiagnostic } from './labels'
@@ -269,7 +270,8 @@ export function ProgramPane({
       )}
       {/* Below the program (owner feedback, ADR-044): the table or graph comes first. */}
       {example || !showHelp ? null : acceptor === undefined ? (
-        <ProgramHelp view={view} openAtStart={helpAtStart && automaton.transitions.length === 0} />
+        // A new program already has its rule that stops (PD-046): it still counts as new.
+        <ProgramHelp view={view} openAtStart={helpAtStart && doesNothingYet(automaton)} />
       ) : (
         <AcceptorHelp
           view={view}

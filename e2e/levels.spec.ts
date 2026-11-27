@@ -1,7 +1,7 @@
 // Learn mode, progress, introduction and the level editor (M5: PD-002, PD-004, PD-009, ADR-016,
 // acceptance EDIT-01..04, PROG-01..04, REF-05; owner feedback on M5) in every browser/viewport project.
 import { expect, test, type Page } from '@playwright/test'
-import { axeViolations, openWorldEditor, stayAfterCompletion } from './support'
+import { appendAction, axeViolations, openWorldEditor, stayAfterCompletion } from './support'
 
 const narrow = (page: Page) => (page.viewportSize()?.width ?? 0) < 1024
 const L01 = 'Vor dem Felsen anhalten'
@@ -35,12 +35,11 @@ async function openLevel(page: Page, title: string): Promise<void> {
 /** Walker: stop when a rock is in front, otherwise move. Solves L01 in both test worlds. */
 async function buildWalker(page: Page): Promise<void> {
   await levelView(page, 'Tabelle')
+  // The sensor brings rule 1 (rock ahead, already „Stopp“) and rule 2 (free, PD-046).
   await page.getByRole('checkbox', { name: 'Felsen vorne' }).check()
-  const addRule = page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' })
-  await addRule.click()
-  await page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“').selectOption('STOP')
-  await addRule.click()
-  await page.getByLabel('Aktion von Regel 2 in „Zustand 1“').selectOption('move')
+  await expect(page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“')).toHaveValue('STOP')
+  await appendAction(page, 2, 'Zustand 1', 'move')
+  await page.getByLabel('Folgezustand für Regel 2 in „Zustand 1“').selectOption({ label: 'Zustand 1' })
 }
 
 /** PD-010: no serious/critical WCAG 2.2 AA violations and no horizontal overflow. */
@@ -212,9 +211,10 @@ test('"Alle Gärten testen" unlocks after the selected world passed; passing all
   await expect(summary(page).getByRole('link', { name: 'Weiter mit „Was passiert?“' })).toBeVisible()
   await stayAfterCompletion(page)
 
-  // Changing the program makes the results outdated instead of silently keeping them.
+  // Changing the program makes the results outdated instead of silently keeping them. (Rules are
+  // changed, not deleted, PD-046.)
   await levelView(page, 'Tabelle')
-  await page.getByRole('button', { name: 'Regel 1 löschen' }).click()
+  await page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“').selectOption({ label: 'Zustand 1' })
   await levelView(page, 'Aufgabe')
   await expect(worldTab(page, 'Hauptgarten')).toHaveAccessibleName('Hauptgarten – noch nicht getestet')
   await expect(testAll).toBeDisabled()
@@ -263,9 +263,8 @@ test('a failing world names the missed goal and opens in the debugger with a fix
 }) => {
   await openLevel(page, L01)
   await levelView(page, 'Tabelle')
-  // A program that stops immediately misses the target cell.
-  await page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' }).click()
-  await page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“').selectOption('STOP')
+  // A new program stops immediately (its one rule leads to „Stopp“, PD-046) and misses the target cell.
+  await expect(page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“')).toHaveValue('STOP')
   await testWorld(page, 'Hauptgarten')
   const banner = stage(page).locator('.result-banner')
   await expect(banner).toContainText('Fast!')
@@ -315,7 +314,7 @@ test('the introduction opens "Hilfe" with the next step in the first program lev
   await expect(page.getByRole('heading', { level: 1, name: 'Bambus pflanzen' })).toBeVisible()
   const guide = page.getByRole('region', { name: 'Hilfe', exact: true })
   await expect(guide.getByText(/So hilft dir „Hilfe“/)).toBeVisible()
-  await expect(guide.locator('.guide-text')).toContainText('Klicke unter Zustand 1 auf „Regel … hinzufügen“')
+  await expect(guide.locator('.guide-text')).toContainText('Klicke bei ihr auf „+ Aktion“')
   await levelView(page, 'Aufgabe')
   await expect(page.getByRole('link', { name: 'Einführung noch einmal ansehen' })).toBeVisible()
   // Direct control was learnt in chapter 1; program levels do not offer it any more.
@@ -334,8 +333,8 @@ test('the introduction opens "Hilfe" with the next step in the first program lev
   await expect(guide.getByText(/So hilft dir/)).toHaveCount(0)
   await guide.getByRole('button', { name: 'Ich komme gar nicht weiter' }).click()
   await levelView(page, 'Tabelle')
-  await page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' }).click()
-  await expect(guide.locator('.guide-text')).toContainText('Wähle bei „Aktion“ den Eintrag „Bambus pflanzen“')
+  await appendAction(page, 1, 'Zustand 1', 'placeBlossom')
+  await expect(guide.locator('.guide-text')).toContainText('Als Folgezustand steht schon „Stopp“')
 })
 
 test('copying a built-in level leaves the original unchanged (EDIT-01, EDIT-02)', async ({ page }) => {

@@ -1,7 +1,7 @@
 // Program editor: one document (automaton + graph layout) shared by table and graph (ADR-009, ADR-022).
 import { createStore } from 'zustand/vanilla'
 import { acceptorRules, type AcceptorContext } from '../core/acceptor'
-import { validateAutomaton, type ProgramRules } from '../core/automaton'
+import { isAcceptor, validateAutomaton, type ProgramRules } from '../core/automaton'
 import {
   addState,
   addTransition,
@@ -28,6 +28,15 @@ import {
 } from '../core/automaton-commands'
 import { error, type Diagnostic, type ValidationReport } from '../core/diagnostics'
 import { newLockViolations } from '../core/locks'
+import { STOP_STATE_ID } from '../core/limits'
+import {
+  completeRules,
+  hasMissingCase,
+  mergeOverlaps,
+  setRuleCondition,
+  splitOnSensor,
+  type NewRuleId,
+} from '../core/rule-cases'
 import type { ActionId, Automaton, ConditionValue, EditLocks, SensorId, WordSymbol } from '../core/types'
 import { t } from '../i18n'
 import { autoLayout, placeMissing, type NodePosition } from './graph-layout'
@@ -111,11 +120,11 @@ export function defaultStateName(id: string): string {
   return t('program.defaultStateName', { n: Number(id.replace(/\D/g, '')) || 1 })
 }
 
-/** "Zustand 1" without rules; an acceptor when a context is given. */
+/** "Zustand 1" with its one rule that stops (PD-046); an acceptor without rules when a context is given. */
 export function initialProgramEditorState(acceptor?: AcceptorContext): ProgramEditorState {
   const automaton =
     acceptor === undefined
-      ? createAutomaton('s1', defaultStateName('s1'))
+      ? completeRules(createAutomaton('s1', defaultStateName('s1')), () => 't1')
       : createAcceptor('s1', defaultStateName('s1'), decidedByDefault(acceptor))
   return {
     history: createDocumentHistory({ automaton, layout: {} }),
@@ -146,6 +155,16 @@ export function programReport(s: ProgramEditorState): ValidationReport {
   return report
 }
 
+/** Fresh rule ids for one edit, after the ids the program already uses. */
+function ruleIds(a: Automaton): NewRuleId {
+  const used = a.transitions.map((tr) => tr.id)
+  return () => {
+    const id = nextId('t', used)
+    used.push(id)
+    return id
+  }
+}
+
 function edit(
   s: ProgramEditorState,
   fn: (a: Automaton) => AutomatonEdit,
@@ -156,19 +175,23 @@ function edit(
   if (s.readOnly === true) return { ...s, rejection: error('READ_ONLY_PROGRAM', { kind: 'automaton' }) }
   const result = fn(doc.automaton)
   if (!result.ok) return { ...s, rejection: result.diagnostic }
-  const broken =
-    s.start === undefined
-      ? undefined
-      : newLockViolations(s.start.automaton, doc.automaton, result.automaton, s.start.locks)[0]
+  const violations = (a: Automaton) =>
+    s.start === undefined ? [] : newLockViolations(s.start.automaton, doc.automaton, a, s.start.locks)
+  // Every case of every state keeps a rule (PD-046): cases an older file left open get one with the
+  // first edit, unless that would touch a locked part.
+  const completed = completeRules(result.automaton, ruleIds(result.automaton))
+  const automaton =
+    completed !== result.automaton && violations(completed).length === 0 ? completed : result.automaton
+  const broken = violations(automaton)[0]
   if (broken !== undefined) return { ...s, rejection: broken }
   const next: ProgramDocument = {
-    automaton: result.automaton,
-    layout: layout === undefined ? doc.layout : layout(doc, result.automaton),
+    automaton,
+    layout: layout === undefined ? doc.layout : layout(doc, automaton),
   }
   return {
     ...s,
     rejection: undefined,
-    history: result.automaton === doc.automaton ? s.history : commit(s.history, next),
+    history: automaton === doc.automaton ? s.history : commit(s.history, next),
     selection: selection ?? s.selection,
   }
 }
@@ -278,16 +301,44 @@ export function createProgramEditorStore(initial: ProgramEditorState = initialPr
         update((s) => edit(s, (a) => setStartState(a, id)))
       },
       toggleSensor: (stateId, sensor) => {
-        update((s) => edit(s, (a) => toggleSensor(a, stateId, sensor)))
+        update((s) =>
+          edit(s, (a) => {
+            const toggled = toggleSensor(a, stateId, sensor)
+            if (!toggled.ok || isAcceptor(a)) return toggled
+            // PD-046: one rule per answer when a sensor comes, merged rules when it goes.
+            const selected = toggled.automaton.states.find((st) => st.id === stateId)?.selectedSensors ?? []
+            const ids = ruleIds(toggled.automaton)
+            return selected.includes(sensor)
+              ? splitOnSensor(toggled.automaton, stateId, sensor, ids)
+              : { ok: true, automaton: mergeOverlaps(toggled.automaton, stateId, ids) }
+          }),
+        )
       },
       addTransition: (from, to) => {
         update((s) => {
           const a = currentAutomaton(s)
+          if (!isAcceptor(a) && !hasMissingCase(a, from)) {
+            // Every case has its rule (PD-046). A new arrow in the diagram leads the first rule that
+            // does nothing yet to the target; otherwise the arrow cannot be drawn.
+            const free = a.transitions.find(
+              (tr) => tr.from === from && tr.actions.length === 0 && tr.to === STOP_STATE_ID,
+            )
+            if (to === undefined || to === STOP_STATE_ID) return s
+            if (free === undefined) {
+              return { ...s, rejection: error('ALL_CASES_HAVE_RULES', { kind: 'state', id: from }) }
+            }
+            return edit(s, (x) => setTransitionTarget(x, free.id, to), undefined, {
+              kind: 'transition',
+              id: free.id,
+            })
+          }
           const id = nextId(
             't',
             a.transitions.map((tr) => tr.id),
           )
-          return edit(s, (x) => addTransition(x, id, from, to ?? from, s.acceptor?.alphabet), undefined, {
+          // A rule for a case an older file left open stops by default, like every new rule (PD-046).
+          const target = to ?? (isAcceptor(a) ? from : STOP_STATE_ID)
+          return edit(s, (x) => addTransition(x, id, from, target, s.acceptor?.alphabet), undefined, {
             kind: 'transition',
             id,
           })
@@ -306,7 +357,13 @@ export function createProgramEditorStore(initial: ProgramEditorState = initialPr
         update((s) => withNewState(s, (a, stateId) => setTransitionTarget(a, id, stateId)))
       },
       setCondition: (id, sensor, value) => {
-        update((s) => edit(s, (a) => setCondition(a, id, sensor, value)))
+        update((s) =>
+          edit(s, (a) =>
+            isAcceptor(a)
+              ? setCondition(a, id, sensor, value)
+              : setRuleCondition(a, id, sensor, value, ruleIds(a)),
+          ),
+        )
       },
       setAction: (id, action) => {
         update((s) => edit(s, (a) => setAction(a, id, action)))

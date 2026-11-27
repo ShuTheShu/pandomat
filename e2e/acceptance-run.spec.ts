@@ -4,7 +4,7 @@
 // in the other world, fix the program, pass all worlds, see the progress, reload, reopen, export and
 // import the level and reproduce the solution. Android follows in M8.
 import { expect, test, type Page } from '@playwright/test'
-import { clickCell, openWorldEditor } from './support'
+import { appendAction, clickCell, openWorldEditor } from './support'
 
 const narrow = (page: Page) => (page.viewportSize()?.width ?? 0) < 1024
 
@@ -24,7 +24,7 @@ const condition = (page: Page, sensor: string, rule: number, state: string) =>
   page.getByLabel(`${sensor} für Regel ${String(rule)} in „${state}“`)
 const target = (page: Page, rule: number, state: string) =>
   page.getByLabel(`Folgezustand für Regel ${String(rule)} in „${state}“`)
-const addAction = (page: Page, rule: number, state: string) =>
+const action = (page: Page, rule: number, state: string) =>
   page.getByLabel(`Aktion von Regel ${String(rule)} in „${state}“`)
 
 async function testWorld(page: Page, world: string): Promise<string> {
@@ -78,22 +78,20 @@ test('the continuous acceptance run of the web version', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1, name: 'Abnahmelauf' })).toBeVisible()
   await view(page, 'Tabelle')
   await page.getByRole('button', { name: 'Zustand hinzufügen' }).click()
+  // A sensor brings one rule per answer, „ja“ first (PD-046); new rules stop and do nothing.
   await sensors(page, 'Zustand 1').getByRole('checkbox', { name: 'Felsen vorne' }).check()
-  const add1 = page.getByRole('button', { name: 'Regel zu „Zustand 1“ hinzufügen' })
-  await add1.click()
-  await add1.click()
   await expect(condition(page, 'Felsen vorne', 1, 'Zustand 1')).toHaveValue('true')
-  await addAction(page, 1, 'Zustand 1').selectOption('turnLeft')
+  await expect(condition(page, 'Felsen vorne', 2, 'Zustand 1')).toHaveValue('false')
+  await appendAction(page, 1, 'Zustand 1', 'turnLeft')
   await target(page, 1, 'Zustand 1').selectOption({ label: 'Zustand 2' })
-  await addAction(page, 2, 'Zustand 1').selectOption('move')
+  await appendAction(page, 2, 'Zustand 1', 'move')
+  await target(page, 2, 'Zustand 1').selectOption({ label: 'Zustand 1' })
   await sensors(page, 'Zustand 2').getByRole('checkbox', { name: 'Auf Bambus' }).check()
-  const add2 = page.getByRole('button', { name: 'Regel zu „Zustand 2“ hinzufügen' })
-  await add2.click()
-  await add2.click()
   await expect(condition(page, 'Auf Bambus', 1, 'Zustand 2')).toHaveValue('true')
-  await addAction(page, 1, 'Zustand 2').selectOption('pickBlossom')
-  await target(page, 1, 'Zustand 2').selectOption('STOP')
-  await addAction(page, 2, 'Zustand 2').selectOption('move')
+  await appendAction(page, 1, 'Zustand 2', 'pickBlossom')
+  await expect(target(page, 1, 'Zustand 2')).toHaveValue('STOP')
+  await appendAction(page, 2, 'Zustand 2', 'move')
+  await target(page, 2, 'Zustand 2').selectOption({ label: 'Zustand 2' })
 
   // 5. Main world passes.
   expect(await testWorld(page, 'Hauptgarten')).toContain('Bestanden!')
@@ -113,14 +111,14 @@ test('the continuous acceptance run of the web version', async ({ page }) => {
 
   // 8. Fix: state 1 also looks for blossoms.
   await view(page, 'Tabelle')
+  //    The new sensor splits both rules (PD-046): 1 rock+bamboo, 2 rock, 3 free+bamboo, 4 free.
   await sensors(page, 'Zustand 1').getByRole('checkbox', { name: 'Auf Bambus' }).check()
-  await condition(page, 'Auf Bambus', 1, 'Zustand 1').selectOption('false')
-  await condition(page, 'Auf Bambus', 2, 'Zustand 1').selectOption('false')
-  await add1.click()
-  await condition(page, 'Felsen vorne', 3, 'Zustand 1').selectOption('any')
-  await condition(page, 'Auf Bambus', 3, 'Zustand 1').selectOption('true')
-  await addAction(page, 3, 'Zustand 1').selectOption('pickBlossom')
-  await target(page, 3, 'Zustand 1').selectOption('STOP')
+  await expect(condition(page, 'Auf Bambus', 4, 'Zustand 1')).toHaveValue('false')
+  //    „egal“ on rule 1 takes over the case of rule 3, which disappears.
+  await condition(page, 'Felsen vorne', 1, 'Zustand 1').selectOption('any')
+  await expect(page.getByLabel('Felsen vorne für Regel 4 in „Zustand 1“')).toHaveCount(0)
+  await action(page, 1, 'Zustand 1').selectOption('pickBlossom')
+  await target(page, 1, 'Zustand 1').selectOption('STOP')
 
   // 9. All required worlds pass; the progress is visible.
   expect(await testWorld(page, 'Kopie von Hauptgarten')).toContain('Bestanden!')
@@ -134,7 +132,7 @@ test('the continuous acceptance run of the web version', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1, name: 'Abnahmelauf' })).toBeVisible()
   await expect(page.locator('.level-header')).toContainText('Abgeschlossen ✓')
   await view(page, 'Tabelle')
-  await expect(condition(page, 'Auf Bambus', 3, 'Zustand 1')).toHaveValue('true')
+  await expect(condition(page, 'Felsen vorne', 1, 'Zustand 1')).toHaveValue('any')
 
   // 11. Export the level, delete it, import it again and reproduce the solution.
   await page.goto('/#/create')
@@ -153,7 +151,7 @@ test('the continuous acceptance run of the web version', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1, name: 'Abnahmelauf' })).toBeVisible()
   // The program of the level is stored with the learner's work and is reused for the same level.
   await view(page, 'Tabelle')
-  await expect(condition(page, 'Auf Bambus', 3, 'Zustand 1')).toHaveValue('true')
+  await expect(condition(page, 'Felsen vorne', 1, 'Zustand 1')).toHaveValue('any')
   expect(await testWorld(page, 'Hauptgarten')).toContain('Bestanden!')
   await page.getByRole('button', { name: 'Alle Gärten testen (2 Gärten)' }).click()
   await expect(page.locator('.level-summary')).toContainText('Level geschafft!')

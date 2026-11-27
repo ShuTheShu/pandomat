@@ -85,6 +85,7 @@ Priority: Where this document contradicts older concepts or mockups, this docume
 - Missing transitions are allowed; uncovered sensor combinations appear as the warning `INCOMPLETE_COVERAGE`. If such a combination occurs at runtime, the run ends with `error` / `NO_MATCHING_TRANSITION`.
 - Every transition names **each** selected sensor of its source state exactly once (`true`, `false` or `any`) and no other sensors.
 - When a sensor is added to a state, all existing transitions of that state get `any` for it – the semantics stay unchanged. When a sensor is removed, its condition is dropped; overlaps that arise are shown as errors, not resolved automatically. Both can be undone.
+- *Amended by PD-046:* in the panda's programs every case of a state has exactly one rule. Adding a sensor splits every rule into one rule per answer (same actions and next state); removing one merges the rules that then overlap (the earlier rule wins). Missing transitions and overlaps can only come from older files; their first edit fills open cases.
 - The stop state has the **reserved ID `STOP`**, is not in `states[]`, has no outgoing transitions and is shown as „Stopp“ (Stop) via an i18n key. An automaton has at least one normal state; the start state is a normal state.
 - Transitions have **no priority**. Their order in the file and the table is presentation only.
 - If the program, the world or the flower bed is changed during a run, the debugger is **reset automatically**: the run is discarded, a short notice says why, and the next single step or test starts fresh with the current program. Test results become invalid (see `level-and-project-model.md` §3). *Amended on 2026-11-26 by the project owner (tester feedback #17, „Wenn der Automat geändert wird, sollte der Debugger automatisch zurückgesetzt werden“ – when the automaton changes, the debugger should reset itself); before, the run was paused and marked „stale“ and its history stayed viewable until reset. Implemented in ADR-103.*
@@ -497,6 +498,28 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 - The demo of PD-027 is **not offered** anywhere: not as „Erst zuschauen: Vorführung“ (Watch first: demo) at the end of an introduction, not as „Vorführung ansehen“ (Watch the demo) on the task card, and not in „Hilfe“ (help) under „Ich komme gar nicht weiter“ (I'm completely stuck). The introductions no longer mention it.
 - The step-by-step guide (PD-013) and „Ich komme gar nicht weiter“ stay. An introduction before a guide level offers the guide and trying it alone.
 - The demo stays built and tested. The switch `FEATURES.guideDemo` in `src/ui/features.ts` brings back every way into it at once; it is a build-time setting, not a setting in the app.
+
+## PD-046 – Every case has its rule; „+ Regel“ is gone
+
+*Decided on 2026-11-27 by the project owner after a first test by a ten-year-old: „Der Knopf „+Regel“ ist einfach zu übersehen. Sollten wir vielleicht einfach alle Regeln die man für die Sensoren braucht instanziieren? Also bei 0,1,2 Sensoren 1,2,4 Regeln mit vorausgefüllten Bedingungen. Egal in einer Regel entfernt dann dynamisch Regeln. Wenn man einen Sensor hinzufügt und wieder entfernt, sollte sich das Verhalten des Automatens nicht ändern.“ (The „+ Regel“ button is too easy to miss. Should we create every rule the sensors need, so 1, 2 or 4 rules with prefilled conditions for 0, 1 or 2 sensors? „egal“ in a rule then removes rules. Adding a sensor and removing it again should not change what the automaton does.) The details below were proposed by the coding agent; the implementation is ADR-112.*
+
+- In a program for the panda, **every state has exactly one rule for every combination of the answers of its sensors**: one rule without a sensor, two with one sensor, four with two, eight with three (with „Bambus?“ (bamboo?) three answers instead of two). „Regel … hinzufügen“ (add rule) and deleting a rule are gone.
+- **A new rule has no action and leads to „Stopp“ (stop).** A new program starts with „Zustand 1“ (state 1) and its one rule; every new state comes with its rule. The table shows „keine Aktion“ (no action) and „+ Aktion“ (+ action) below it.
+- **Selecting a sensor** splits every rule of the state into one rule per answer, right after each other, with the same actions and next state („ja“ (yes) first). The program does exactly what it did before.
+- **Removing a sensor** merges the rules that then stand for the same case; the earlier rule in the table wins. Adding a sensor and removing it again gives back the same program, also when „egal“ (any) was set and taken back in between.
+- **„egal“** takes over the cases of the other answers: the rules that had them disappear, or shrink if they cover more. An answer instead of „egal“ gives the other answers to a copy of the rule with the same actions and next state. Changing „ja“ to „nein“ (no) swaps the two cases between the rules.
+- A state that would need more than 32 rules (PD-007) cannot select another sensor (`LIMIT_EXCEEDED`).
+- **Older files** may have cases without a rule or overlapping rules. They load unchanged and keep their warnings and errors (PD-006); „Regel … hinzufügen“ appears only for such open cases. The first edit of the program gives every open case a rule without action that leads to „Stopp“, unless that would change a locked part (PD-034).
+- In the graph, a new arrow redirects the first rule of its state that does nothing yet (no action, „Stopp“) to the arrow's target. If every rule already does something, the arrow is refused with `ALL_CASES_HAVE_RULES`.
+- Acceptors (PD-012) are not affected: their table has one cell per symbol.
+- The built-in guides, introductions and the glossary say so. The level „Spiegelbild“ (mirror image) may now add and remove rules and change next states, because swapping its sensor creates new rules (new revision).
+
+## PD-047 – Introductions look like pages of a book; the task stands out
+
+*Decided on 2026-11-27 by the project owner after a first test by a ten-year-old: „Die Lession-Seiten sind immer noch nicht wirklich von den Aufgabenseiten zu unterscheiden. Ein anderer Hintergrund würde vielleicht helfen, vielleicht hast du noch andere Ideen.“ (The lesson pages still cannot really be told apart from the task pages. A different background might help; maybe you have other ideas.) and „Die Aufgabe könnte auch etwas besser hervorgehoben werden. Bei der ersten Aufgabe ist er da vorbeigescrollt.“ (The task could stand out more. At the first task he scrolled past it.) The details below were proposed by the coding agent.*
+
+- **An introduction is a page of the learning book:** a white page with a blue margin on light blue, lined paper; its head, section numbers and term boxes are blue. Levels keep the sand and moss of the garden. The page kind stays written out as well („Einführung“ (introduction) / „Aufgabe“ (task), PD-035), so the difference never depends on color alone.
+- **The task card stands out:** a strong moss frame, a heading band „Aufgabe“ (task) with a flag in the display font, and larger text.
 
 ## Non-goals for version 1
 

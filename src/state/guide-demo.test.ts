@@ -37,9 +37,12 @@ describe('Vorführung', () => {
     expect(currentWorldResult(state.worldResults, state.selectedTestCaseId, automaton, level)?.outcome).toBe(
       'pass',
     )
-    // Nothing reached the learner: own program still empty or the level's start program, no progress.
+    // Nothing reached the learner: own program still new (one rule that stops, PD-046) or the
+    // level's start program, no progress.
     expect(currentAutomaton(own.program.getState()).transitions).toEqual(
-      level.start?.automaton.transitions ?? [],
+      level.start?.automaton.transitions ?? [
+        { id: 't1', from: 's1', to: 'STOP', conditions: {}, actions: [] },
+      ],
     )
     expect(statusOf(progress.getState(), level.id, level.revision)).toBe('notStarted')
     demos.getState().stop()
