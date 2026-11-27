@@ -24,3 +24,6 @@ __pycache__/
 .vs/
 .idea/
 *.pyc
+
+# Local Claude Code permissions of the owner
+.claude/settings.local.json
