@@ -1,0 +1,35 @@
+# Which license applies to which file (REUSE specification 3.3, https://reuse.software).
+# Human-readable summary and rationale: docs/legal/project-license.md (PD-039).
+# When several annotations match a file, the last one applies.
+version = 1
+SPDX-PackageName = "Panda Garden"
+SPDX-PackageSupplier = "The Pandomat contributors"
+
+# Source code, tests, tools, configuration: MIT.
+[[annotations]]
+path = "**"
+SPDX-FileCopyrightText = "2026 The Pandomat contributors"
+SPDX-License-Identifier = "MIT"
+
+# Learning content, documentation and game graphics: CC BY 4.0.
+[[annotations]]
+path = [
+  "README.md",
+  "CONTRIBUTING.md",
+  "AGENTS.md",
+  "BOOTSTRAP_AGENT_PROMPT.md",
+  "docs/**",
+  "src/content/**/*.json",
+  "src/content/README.md",
+  "src/assets/**",
+  "e2e/**/*-snapshots/**",
+]
+SPDX-FileCopyrightText = "2026 The Pandomat contributors"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Project name and app icon: reserved, see LICENSES/LicenseRef-Brand.txt.
+[[annotations]]
+path = "public/icons/**"
+SPDX-FileCopyrightText = "2026 The Pandomat contributors"
+SPDX-License-Identifier = "LicenseRef-Brand"
+

@@ -47,6 +47,9 @@ The app is in German. UI labels are quoted exactly as they appear in the app, wi
 - **Bug fixed:** a level with the id `constructor` (or another name of a built-in JavaScript object property) made „Lernen“ and „Level erstellen“ blank and could not be deleted. Such files are now rejected on import, and stored records are moved to the quarantine (ADR-095).
 - **Hosting under any path** (ADR-094): the build uses relative paths, so it also runs below a sub-path such as `/panda-garden/` (checked by serving `dist/` there). Before, such a page stayed blank.
 
+### License
+- **Panda Garden now has a license** (PD-039): the code is under MIT; levels, introductions, the learning book, the documentation and the game graphics are under CC BY 4.0 and may be reused and changed with attribution, for example on worksheets. The name and the app icon are reserved for the original; modified versions need their own.
+
 ## After 1.0.0-rc.1 – Detailed introductions (2026-11-26)
 
 - **Willkommen im Garten (Welcome to the garden)** (PD-019, ADR-049): the first introduction presents the panda, the garden, blossoms, rocks and bonsais, and explains every button.

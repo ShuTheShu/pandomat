@@ -11,5 +11,5 @@
 - **Maintainability:** strict TypeScript types, framework-free domain logic, clear modules, ADRs, unit/integration/E2E tests.
 - **Test coverage:** core >=90% statement/branch; broad golden/property-based tests; visual regression including sprite scaling.
 - **Localizability:** German UI entirely through key-based translation files; no hard-coded UI texts in components.
-- **License compliance:** exact versions, dependencies, correct notices for npm and Android in the repo; project license open.
+- **License compliance:** exact versions, dependencies, correct notices for npm and Android in the repo; project license MIT / CC BY 4.0 (PD-039).
 - **Accessibility:** focus, keyboard, alternative table operation, contrasts, reduced motion, and dynamic status labels.

@@ -47,7 +47,7 @@ Prerequisites and all commands: [`docs/development/environment.md`](docs/develop
 - Local progress (IndexedDB, levelId + revision), backup/import without silent overwriting.
 - Web/PWA and Android (Capacitor) from one code base; Android emulator first, no store publication in v1.
 - German first, translatability prepared structurally. No accounts, cloud or telemetry.
-- Only our own game graphics; no KaraWeb files; **project license not yet decided**.
+- Only our own game graphics; no KaraWeb files; code under MIT, content and graphics under CC BY 4.0, name and app icon reserved (PD-039).
 
 ## Signposts
 
@@ -70,7 +70,11 @@ Prerequisites and all commands: [`docs/development/environment.md`](docs/develop
 
 ## Legal notes
 
-A license for **the project's own content** is still open. There is deliberately no root `LICENSE`. This does **not** grant any free reuse of the content. The libraries installed later are covered by their own licenses; see [`docs/legal/`](docs/legal/). The project owner created the reference images and released them for use; the game graphics are original vector graphics generated in this repository (provenance in [`docs/legal/asset-licenses.md`](docs/legal/asset-licenses.md)).
+- **Code:** [MIT](LICENSE).
+- **Learning content, documentation and game graphics:** [CC BY 4.0](LICENSES/CC-BY-4.0.txt) – free to reuse and change, also outside the app, with attribution.
+- **Name and app icon** (working title „Panda Garden“): reserved; unmodified copies may carry them, modified versions need their own ([`LICENSES/LicenseRef-Brand.txt`](LICENSES/LicenseRef-Brand.txt)).
+
+Which license applies to which file: [`docs/legal/project-license.md`](docs/legal/project-license.md) and [`REUSE.toml`](REUSE.toml). The libraries are covered by their own licenses; see [`docs/legal/`](docs/legal/). The project owner created the reference images and released them for use; the game graphics are original vector graphics generated in this repository (provenance in [`docs/legal/asset-licenses.md`](docs/legal/asset-licenses.md)).
 
 ## Quality hierarchy
 

@@ -20,3 +20,4 @@ CI license report and notice reconciliation; an unknown/restricted dependency le
 
 ## History
 - Translated to English on 2026-11-26.
+- 2026-11-27: the project license is chosen (PD-039, [`project-license.md`](../legal/project-license.md)); the root `LICENSE` now exists, and `tools/validate_bundle.py` checks `REUSE.toml` against `LICENSES/` instead of the absence of `LICENSE`.

@@ -1,7 +1,37 @@
-# Project license – not yet decided
+# Project license
 
-**Status: OPEN.** **No publication license** has been chosen yet for the code to be developed independently, the documentation and the production graphics. The repository therefore deliberately contains no root `LICENSE` file. **The MIT license of the frameworks does not mean that our entire project is MIT-licensed.**
+**Status: decided on 2026-11-27 by the project owner (PD-039).** The machine-readable assignment per file is [`REUSE.toml`](../../REUSE.toml) (REUSE specification 3.3); the license texts are in [`LICENSES/`](../../LICENSES/). Copyright holder: The Pandomat contributors.
 
-No code or assets are taken from Kara/KaraWeb. Before public release and before accepting external contributions, a decision on the code/documentation/asset license and, if applicable, contributor terms is necessary. Until then, no reuse rights for third parties are granted through a project license.
+| Part | License | Files |
+|---|---|---|
+| Source code, tests, tools, configuration | **MIT** ([`LICENSE`](../../LICENSE)) | everything not listed below |
+| Learning content, documentation, game graphics | **CC BY 4.0** ([`LICENSES/CC-BY-4.0.txt`](../../LICENSES/CC-BY-4.0.txt)) | `src/content/**/*.json` (levels, learning path, lessons, learning book, glossary), `docs/**` including the reference images, the root Markdown documents, `src/assets/**` (panda, blossoms, rock, bonsai), visual test baselines |
+| Project name and app icon | **reserved** ([`LICENSES/LicenseRef-Brand.txt`](../../LICENSES/LicenseRef-Brand.txt)) | the name (working title „Panda Garden“), `public/icons/**` |
 
-Libraries are to be used separately under their own licenses, and their notice obligations must be observed independently of this decision.
+## What this allows
+
+- **Code:** anyone may use, change and redistribute it, also in closed or commercial products. The copyright notice and the MIT license text must stay in every copy.
+- **Content and graphics:** teachers and others may copy, change and reuse levels, texts and graphics, for example on worksheets or in their own levels, also commercially, as long as they name the source (CC BY 4.0, Section 3). This makes the content Open Educational Resources (OER).
+- **Name and icon:** unmodified copies and unmodified builds may be redistributed and hosted under the original name and icon, for example by a school. A **modified version** must use a different name and icon and must not appear to be the official project.
+
+## Why this combination
+
+The project owner's answers in the interview of 2026-11-27:
+
+| Question | Answer | Consequence |
+|---|---|---|
+| May a company build a closed, commercial product from it? | Yes | permissive licenses, no copyleft |
+| Must redistributors name the project? | Yes | MIT for code (the notice stays), CC BY instead of CC0 for content |
+| What may teachers do with the content outside the app? | Use freely with attribution | CC BY 4.0 instead of CC BY-SA or "app only" |
+| May a modified version keep the name and logo? | No | name and icon excluded from both licenses |
+
+The game panda and the app icon look alike: the icon is rendered from `panda-south.svg`. A modified version may use the game panda in the game (CC BY 4.0), but not as its logo or icon.
+
+## Points to know
+
+- **The name is a working title.** If the project is renamed, only `LicenseRef-Brand.txt`, `REUSE.toml` (`SPDX-PackageName`) and this page change; the licenses of code and content stay.
+- **The name is not a registered trademark.** The reservation states the project owner's terms; without a registration it is harder to enforce. This is not legal advice.
+- **AI-generated parts.** Much of the code and the graphics was written by a coding agent on behalf of the project owner, and the project owner generated the reference images with an AI tool. Whether such output is protected by copyright is legally unclear. The licenses apply to the extent that rights exist; they state the terms clearly either way.
+- **Contributions** are accepted under the same licenses, confirmed with a Developer Certificate of Origin sign-off ([`CONTRIBUTING.md`](../../CONTRIBUTING.md)).
+- **Dependencies** keep their own licenses and notice obligations ([`third-party-licenses.md`](third-party-licenses.md), [`THIRD_PARTY_NOTICES.md`](../../THIRD_PARTY_NOTICES.md)). All shipped dependencies are MIT, ISC, Apache-2.0 or BSD and allow this combination.
+- No code or assets are taken from Kara/KaraWeb.

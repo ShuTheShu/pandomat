@@ -989,6 +989,20 @@ def check_schemas():
 SKIP_PARTS = {'node_modules', '.git', 'dist', 'coverage', 'test-results', 'playwright-report', '.venv', '.vite'}
 
 
+def check_project_license():
+    """PD-039: the root LICENSE is MIT, and every license REUSE.toml names has its text in LICENSES/."""
+    license_text = (ROOT / 'LICENSE').read_text(encoding='utf-8')
+    assert_true(license_text.startswith('MIT License'), 'LICENSE must be the MIT license (PD-039)')
+    reuse = (ROOT / 'REUSE.toml').read_text(encoding='utf-8')
+    ids = set(re.findall(r'^SPDX-License-Identifier = "([^"]+)"', reuse, flags=re.M))
+    assert_true(ids, 'REUSE.toml names no license')
+    for spdx in ids:
+        assert_true((ROOT / 'LICENSES' / f'{spdx}.txt').is_file(), f'LICENSES/{spdx}.txt missing for REUSE.toml')
+    texts = {p.stem for p in (ROOT / 'LICENSES').glob('*.txt')}
+    assert_true(texts == ids, f'LICENSES/ and REUSE.toml differ: {sorted(texts ^ ids)}')
+    return len(ids)
+
+
 def check_diagnostic_catalog():
     """Every diagnostic code of the engine is described in the catalog (docs/development/documentation.md)."""
     source = (ROOT / 'src/core/diagnostics.ts').read_text(encoding='utf-8')
@@ -1037,7 +1051,7 @@ def main():
         assert_true(len(list((ROOT / 'docs/decisions').glob(f'ADR-{i:03d}-*.md'))) == 1,
                     f'ADR numbering must be contiguous: missing ADR {i:03d}')
         assert_true(f'| {i:03d} |' in adr_index, f'ADR {i:03d} missing in docs/decisions/README.md')
-    assert_true(not (ROOT / 'LICENSE').exists(), 'project license must remain undecided')
+    check_project_license()
     n_codes = check_diagnostic_catalog()
     n_links = check_markdown_links()
 

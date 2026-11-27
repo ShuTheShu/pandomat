@@ -10,10 +10,10 @@
 
 | File | Origin | Author | Created | Rights |
 |---|---|---|---|---|
-| `src/assets/sprites/panda-<north|east|south>[-stepA|-stepB|-bend|-happy].svg` (15 files, M6) | generated with `tools/generate-panda-sprites.mjs` from shared vector shapes (replaces the three M3 pandas) | coding agent (Claude) on behalf of the project | 2026-11-25 | own work, project license open; design language based on the project owner's reference images (see below) |
-| `src/assets/sprites/blossom.svg`, `rock.svg`, `bonsai.svg` | hand-written SVG in this repository | coding agent (Claude) on behalf of the project | 2026-11-25 | own work, project license open |
-| `public/icons/favicon.svg`, `icon-192.png`, `icon-512.png`, `maskable-512.png`, `apple-touch-icon.png` (M6) | rendered with `tools/render-icons.mjs` from `panda-south.svg` | coding agent (Claude) on behalf of the project | 2026-11-25 | own work, project license open |
+| `src/assets/sprites/panda-<north|east|south>[-stepA|-stepB|-bend|-happy].svg` (15 files, M6) | generated with `tools/generate-panda-sprites.mjs` from shared vector shapes (replaces the three M3 pandas) | coding agent (Claude) on behalf of the project | 2026-11-25 | own work, CC BY 4.0 (PD-039); design language based on the project owner's reference images (see below) |
+| `src/assets/sprites/blossom.svg`, `rock.svg`, `bonsai.svg` | hand-written SVG in this repository | coding agent (Claude) on behalf of the project | 2026-11-25 | own work, CC BY 4.0 (PD-039) |
+| `public/icons/favicon.svg`, `icon-192.png`, `icon-512.png`, `maskable-512.png`, `apple-touch-icon.png` (M6) | rendered with `tools/render-icons.mjs` from `panda-south.svg` | coding agent (Claude) on behalf of the project | 2026-11-25 | own work, app icon: reserved (`LicenseRef-Brand`, PD-039) |
 
 The sprites are not cut out of or traced from the reference images, but freely designed as vector shapes following the style guide; they contain no third-party image data, fonts or external references. Hashes and dimensions are in `assets-manifest.json` (role `production`), maintained via `python tools/update_asset_manifest.py`. UI font: system fonts, no embedded fonts.
 
-**Project license:** still open for our own assets (`project-license.md`). Before public releases, review rights/asset provenance and the presentation of the "Panda Garden" brand separately.
+**Project license (PD-039, [`project-license.md`](project-license.md)):** the game graphics in `src/assets/` and the reference images in `docs/design/` are licensed under CC BY 4.0. The app icons in `public/icons/` are reserved as the project's logo (`LICENSES/LicenseRef-Brand.txt`): unmodified builds may carry them, modified versions need their own icon. The per-file assignment is in `REUSE.toml`; a new graphic outside these folders needs an entry there.

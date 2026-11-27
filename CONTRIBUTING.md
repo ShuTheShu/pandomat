@@ -12,4 +12,8 @@ The first state is a specification repository. Contributions must follow the [bi
 - When the JSON format changes, update `schemaVersion`, validation and migration checks.
 - Do not publish commit signatures, tokens, personal data or APK keys.
 
-The publication license of our own project is **still open**. Before external contributions or public distribution, rights and contributor rules must be settled bindingly.
+## License of contributions
+
+The project is licensed under MIT (code) and CC BY 4.0 (content, documentation, graphics); the name and the app icon are reserved ([`docs/legal/project-license.md`](docs/legal/project-license.md)). A contribution is accepted under the license of the files it changes, as recorded in [`REUSE.toml`](REUSE.toml).
+
+Every commit carries a sign-off, `git commit -s`, which adds `Signed-off-by: Name <email>`. With it you confirm the [Developer Certificate of Origin 1.1](https://developercertificate.org/): you wrote the change or have the right to submit it under the project's licenses. There is no separate contributor agreement.

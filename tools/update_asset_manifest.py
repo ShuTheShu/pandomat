@@ -47,7 +47,7 @@ def main() -> None:
                 'author': 'Coding-Agent (Claude) im Auftrag des Projekts, Panda Garden',
                 'created': date.today().isoformat(),
                 'rightsNote': 'Aus dem eigenen Panda-Sprite gerendert; keine fremden Bilddaten. '
-                              'Lizenz folgt der noch offenen Projektlizenz (docs/legal/project-license.md).',
+                              'App-Icon: vorbehalten (LicenseRef-Brand, docs/legal/project-license.md).',
                 'description': file.stem,
             }
             manifest['assets'].append(entry)
@@ -61,7 +61,7 @@ def main() -> None:
                 'author': 'Coding-Agent (Claude) im Auftrag des Projekts, Panda Garden',
                 'created': date.today().isoformat(),
                 'rightsNote': 'Eigenes Werk dieses Repositorys, ohne fremde Vorlagen oder Bilddaten; '
-                              'Lizenz folgt der noch offenen Projektlizenz (docs/legal/project-license.md).',
+                              'Lizenz: CC BY 4.0 (docs/legal/project-license.md).',
                 'description': file.stem,
             }
             manifest['assets'].append(entry)

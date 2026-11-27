@@ -107,6 +107,11 @@ Under **„Level erstellen“ (Create level)** you create your own tasks, withou
 ## Privacy
 Panda Garden sends no data: no account, no cloud, no analytics, no advertising, no fonts or libraries from external servers. Files are created only when someone deliberately exports.
 
+## Using the material
+- **Levels, introductions, the learning book and the graphics** (panda, blossoms, rock, bonsai) are under the [CC BY 4.0](../LICENSES/CC-BY-4.0.txt) license: you may copy and change them for worksheets, slides or your own levels, also outside the app, as long as you name the source, for example „Panda Garden, CC BY 4.0“.
+- **The program code** is under the [MIT](../LICENSE) license.
+- **The name and the app icon** belong to the original. A school may run an unchanged copy under this name; a changed version needs its own name and icon. Details: [`legal/project-license.md`](legal/project-license.md).
+
 ## Frequently asked questions
 - **„Hoppla, hier ist etwas schiefgegangen“ (Oops, something went wrong):** a page could not be shown because of a program error. Saved work is not lost. „Zur Startseite“ (To the start page) or „Seite neu laden“ (Reload page) usually helps; „Backup exportieren“ (Export backup) saves everything first. If Panda Garden cannot start at all, a screen offers only „Seite neu laden“; if reloading does not help, report the problem together with the text under „Technische Angaben“ (Technical details).
 - **„Neue Version verfügbar – neu laden“ (New version available – reload):** the app has been updated. It reloads only after a click; your work is saved beforehand.

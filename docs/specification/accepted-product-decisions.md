@@ -420,6 +420,17 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 - Own levels created before this change keep the names they were given; new ones start with „Hauptgarten“ and „Testgarten N“.
 - Leftovers of PD-035/PD-036 fixed in the same pass: the introduction before L47 no longer promises that the guide shows every click without saying that it can be hidden („Anleitung ausblenden“ / „Anleitung zeigen“).
 
+## PD-039 – Project license: MIT for code, CC BY 4.0 for content, name and icon reserved
+
+*Decided on 2026-11-27 by the project owner in an interview about what others may do with the project; the license names and the file assignment were proposed by the coding agent and accepted. Details and rationale: [`../legal/project-license.md`](../legal/project-license.md). Fulfills ADR-014.*
+
+- **Code** (source, tests, tools, configuration) is licensed under **MIT**. Closed and commercial reuse is allowed; the copyright notice and license text stay in every copy.
+- **Learning content, documentation and game graphics** are licensed under **CC BY 4.0**: teachers may reuse and change levels, texts and graphics outside the app, also commercially, with attribution.
+- **The project name and the app icon are reserved.** Unmodified copies and builds may be redistributed and hosted under the original name and icon; a modified version needs its own name and icon.
+- The copyright holder is the project owner, The Pandomat contributors. The name „Panda Garden“ is a **working title**; renaming changes only the reservation, not the licenses.
+- Contributions are accepted under the same licenses with a Developer Certificate of Origin sign-off; there is no contributor license agreement.
+- The assignment per file is machine-readable in `REUSE.toml`; `tools/validate_bundle.py` checks that every license it names has its text in `LICENSES/`.
+
 ## Non-goals for version 1
 
 No cloud synchronization, no multi-user account (local profiles without login per PD-014 are not accounts), no role management, no hidden exam tests, no automatic solvability search for custom levels, no bounded world edges.

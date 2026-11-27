@@ -1,0 +1,27 @@
+Project name and app icon
+
+Copyright (c) 2026 The Pandomat contributors. All rights reserved, except as
+permitted below.
+
+These terms apply to the project name (currently the working title
+"Panda Garden") and to the app icon files that REUSE.toml marks with
+LicenseRef-Brand. Neither the MIT license nor CC BY 4.0 grants any right to
+use them; CC BY 4.0 excludes trademark rights expressly (Section 2(b)(2)).
+
+You may:
+
+1. redistribute unmodified copies of the official source code and of
+   builds made from it without changes, including the icon files they
+   contain;
+2. host such an unmodified build for others, for example for a school,
+   under its original name and icon;
+3. name the project truthfully, for example "based on Panda Garden".
+
+A modified version that you distribute or host for others must:
+
+1. use a different name and a different icon;
+2. not suggest that it is the official project or endorsed by it.
+
+The game graphics (panda, blossoms, rock, bonsai) are not part of these
+terms; they are licensed under CC BY 4.0 and may be used in modified
+versions with attribution.
