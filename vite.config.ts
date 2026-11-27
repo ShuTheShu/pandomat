@@ -15,8 +15,8 @@ const target = process.env.VITE_TARGET === 'android' ? 'android' : 'web'
 /**
  * Content Security Policy of the web build (security-and-recovery.md): no 'unsafe-eval' (PixiJS
  * runs through pixi.js/unsafe-eval, Ajv validators are standalone code). 'unsafe-inline' for
- * styles only (React Flow and PixiJS set element styles). frame-ancestors needs an HTTP header and
- * is documented for hosting. Not applied to the dev server (Vite injects inline scripts there).
+ * styles only (React Flow and PixiJS set element styles). No frame-ancestors: other pages may embed
+ * the app (PD-040). Not applied to the dev server (Vite injects inline scripts there).
  */
 export const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",

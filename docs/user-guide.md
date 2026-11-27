@@ -112,6 +112,12 @@ Panda Garden sends no data: no account, no cloud, no analytics, no advertising, 
 - **The program code** is under the [MIT](../LICENSE) license.
 - **The name and the app icon** belong to the original. A school may run an unchanged copy under this name; a changed version needs its own name and icon. Details: [`legal/project-license.md`](legal/project-license.md).
 
+## Running it at your school
+- Panda Garden is a set of plain files without a server program. Any web server with HTTPS can host it, for example the school's server or a web hosting package; step-by-step: [`development/deployment.md`](development/deployment.md#hosting-it-yourself-schools).
+- On a single computer, a small local web server is enough (`http://localhost`). Opening `index.html` by double-click does not work.
+- **Embedding** in a learning platform is allowed. The browser then keeps the progress separately: what a child saves in the learning platform does not appear when the app is opened directly, and the other way round.
+- **Keep the address.** Progress is stored in the browser per web address; after a move to another address, the children bring their work along only with a backup.
+
 ## Frequently asked questions
 - **„Hoppla, hier ist etwas schiefgegangen“ (Oops, something went wrong):** a page could not be shown because of a program error. Saved work is not lost. „Zur Startseite“ (To the start page) or „Seite neu laden“ (Reload page) usually helps; „Backup exportieren“ (Export backup) saves everything first. If Panda Garden cannot start at all, a screen offers only „Seite neu laden“; if reloading does not help, report the problem together with the text under „Technische Angaben“ (Technical details).
 - **„Neue Version verfügbar – neu laden“ (New version available – reload):** the app has been updated. It reloads only after a click; your work is saved beforehand.

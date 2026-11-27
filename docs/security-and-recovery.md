@@ -18,7 +18,7 @@ Malicious fixtures (too large, too deep, wrong format, unknown version, script-l
 
 ## Content Security Policy
 
-Target for the web build: `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'` – **without `unsafe-eval`**. Implemented in M6 (ADR-033) as a `<meta>` tag (additionally `manifest-src 'self'`, `form-action 'none'`); `frame-ancestors` only works as an HTTP header and is set at hosting time (header values in `docs/development/deployment.md`, ADR-078). If a library still needs `unsafe-eval` (e.g. a PixiJS code path), its CSP-safe mode is used first (for PixiJS the `pixi.js/unsafe-eval` import); otherwise the exception is documented here.
+Target for the web build: `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'` – **without `unsafe-eval`**. Implemented in M6 (ADR-033) as a `<meta>` tag (additionally `manifest-src 'self'`, `form-action 'none'`); there is no `frame-ancestors`, because other pages may embed the app (PD-040); the same policy as an HTTP header is recommended, not required (`docs/development/deployment.md`, ADR-078). If a library still needs `unsafe-eval` (e.g. a PixiJS code path), its CSP-safe mode is used first (for PixiJS the `pixi.js/unsafe-eval` import); otherwise the exception is documented here.
 
 ## Privacy
 

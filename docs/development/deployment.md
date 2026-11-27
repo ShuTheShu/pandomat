@@ -1,28 +1,34 @@
 # Hosting the web/PWA version
 
-**Status:** Normative for every publication of the web version (ADR-033, ADR-078). Where and with which provider Panda Garden will be published is **not decided yet**; this guide applies to any static web server.
+**Status:** Normative for every publication of the web version (ADR-033, ADR-078, PD-040). No provider is required: Panda Garden runs on any static web server with HTTPS, also on one that does not let you set HTTP headers (for example GitHub Pages). Schools may host an unmodified copy themselves (PD-039, PD-040).
 
 ## What is served
 `pnpm build` produces `dist/`: purely static files (HTML, JS, CSS, SVG, PNG, web app manifest, service worker `sw.js`). There is no backend, no database on the server, and no runtime configuration. The app runs under any path, for example under `https://example.org/panda-garden/`: the build uses relative URLs (Vite `base: './'`, ADR-094), so scripts, styles, icons, the manifest and the service worker load relative to the page, and the manifest's `start_url` and `scope` are relative (`.`). The service worker's scope is the directory of the page. Verified by serving `dist/` under `/panda-garden/`.
 
 ## Required
-1. **HTTPS.** Service worker, persistent storage, and installation as an app only work over HTTPS (or `localhost`).
+1. **HTTPS** (or `http://localhost` on the same computer). Service worker, persistent storage, and installation as an app only work in a secure context.
 2. **Serve all files from `dist/` unchanged**, with correct MIME types:
    - `.js` as `text/javascript`
    - `.webmanifest` as `application/manifest+json`
    - `.svg` as `image/svg+xml`
-3. **HTTP headers** for all responses:
+3. **Not from a file:** opening `index.html` by double-click (`file://`) does not work; browsers block module scripts and the service worker there.
+4. **Keep the address.** Progress, programs and own levels are stored in the browser per origin (scheme, host and port). Moving the app to another domain starts with empty storage; learners keep their work only through „Backup exportieren“ (Export backup) and importing it at the new address.
+
+## Recommended
+The app works without the following, because the CSP is already set as a `<meta>` tag in the HTML (ADR-033). The headers add defense in depth; the cache rules make new versions appear sooner.
+
+**HTTP headers** for all responses:
 
 ```text
-Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'
 X-Content-Type-Options: nosniff
 Referrer-Policy: no-referrer
 Permissions-Policy: camera=(), microphone=(), geolocation=()
 ```
 
-The CSP is also included as a `<meta>` tag in the HTML (ADR-033). `frame-ancestors`, however, works **only** as an HTTP header and prevents third-party pages from embedding the app. The test `tests/spec/deployment.test.ts` ensures that this header value matches the CSP of the build.
+The header policy equals the `<meta>` policy of the build; `tests/spec/deployment.test.ts` keeps them the same. It sets **no `frame-ancestors`**: other pages, for example a school's learning platform, may embed the app in an `<iframe>` (PD-040).
 
-4. **Caching:**
+**Caching:**
 
 | File | `Cache-Control` | Reason |
 |---|---|---|
@@ -30,7 +36,20 @@ The CSP is also included as a `<meta>` tag in the HTML (ADR-033). `frame-ancesto
 | `assets/*` (file names with content hash) | `public, max-age=31536000, immutable` | Never change under the same name |
 | `icons/*` | `public, max-age=86400` | Rarely changed, no hash in the name |
 
-5. **No need to redirect all paths to `index.html`:** the app uses hash routes (`#/learn`). The service worker serves `index.html` itself when offline.
+Without these rules nothing breaks: browsers check `sw.js` for updates past the HTTP cache. A host that caches everything for a few minutes (GitHub Pages: 10 minutes) only delays the update notice by that time.
+
+**No need to redirect all paths to `index.html`:** the app uses hash routes (`#/learn`). The service worker serves `index.html` itself when offline.
+
+## Embedding in another page
+Allowed (PD-040). Browsers give an embedded app **its own storage per embedding site** (storage partitioning): progress saved in the learning platform's frame is not visible when the app is opened directly, and the other way round. Some browsers, Safari in particular, may also delete such storage sooner. Learners on shared devices should export a backup either way. Running the app inside an `<iframe>` has **not been tested yet**.
+
+## Hosting it yourself (schools)
+1. Get the files: build them with `pnpm build` (prerequisites in [`environment.md`](environment.md)) and take the contents of `dist/`.
+2. Copy them unchanged into a folder of a web server with HTTPS, for example `https://schule.example/panda-garden/`. Any static web server works: the school's server, a web hosting package, or GitHub Pages.
+3. For a single computer without a server: run a local web server in the `dist/` folder, for example `python -m http.server 8080`, and open `http://localhost:8080/`. `localhost` counts as secure, so offline use works too.
+4. Run the checks below.
+
+An unmodified copy may keep the name and icon; a modified one needs its own (PD-039).
 
 ## Examples
 The examples show the principle; they are **not** tested against a real server.
@@ -39,7 +58,7 @@ The examples show the principle; they are **not** tested against a real server.
 
 ```nginx
 location /panda-garden/ {
-  add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'" always;
+  add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" always;
   add_header X-Content-Type-Options nosniff always;
   add_header Referrer-Policy no-referrer always;
   location ~ (index\.html|sw\.js|registerSW\.js|manifest\.webmanifest)$ { add_header Cache-Control "no-cache"; }
@@ -47,11 +66,11 @@ location /panda-garden/ {
 }
 ```
 
-**Providers with a `_headers` file** (e.g., static hosting services): the file then belongs in `public/_headers` so that it ends up in `dist/`. It is only created once the provider is decided.
+**Providers with a `_headers` file** (e.g., static hosting services): the file then belongs in `public/_headers` so that it ends up in `dist/`. It is only created once a provider is chosen for the demo.
 
 ## Checks after uploading
 1. Open the page; no CSP violation in the console of the developer tools.
-2. Check the response headers of `index.html` (CSP with `frame-ancestors`, `no-cache`).
+2. If headers are set: check the response headers of `index.html` (CSP, `no-cache`).
 3. Load once completely, then go offline and reload: learning path, levels, sandbox, and settings work. Locally, `e2e/pwa.spec.ts` covers this.
 4. „Einstellungen und Hilfe“ (settings and help) shows the expected version.
 5. Upload a new version: the open app offers „Neu laden“ (reload) and reloads only after saving.

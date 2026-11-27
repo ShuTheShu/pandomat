@@ -431,6 +431,15 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 - Contributions are accepted under the same licenses with a Developer Certificate of Origin sign-off; there is no contributor license agreement.
 - The assignment per file is machine-readable in `REUSE.toml`; `tools/validate_bundle.py` checks that every license it names has its text in `LICENSES/`.
 
+## PD-040 – Any static web server; schools host it themselves; embedding allowed
+
+*Decided on 2026-11-27 by the project owner: the source is to be shared publicly, the owner hosts a demo, and schools that want to can host a copy themselves; embedding in other pages is „unproblematisch“ (unproblematic). The question was whether the binding header rules of ADR-078 are really needed. Amends ADR-078 and ADR-033; the guide is [`../development/deployment.md`](../development/deployment.md).*
+
+- The web version must run on **any static web server with HTTPS** (or on `localhost`), also on one that does not let the operator set HTTP headers, such as GitHub Pages. No provider is chosen; where the demo runs is still open.
+- **Required** are only HTTPS, correct MIME types and the unchanged files of `dist/`. The app sends no data to a server, and the CSP already applies as a `<meta>` tag, so the security headers and cache rules are **recommended**, not required.
+- **Embedding is allowed:** other pages, for example a school's learning platform, may show the app in an `<iframe>`. Neither the build nor the recommended header sets `frame-ancestors`. Browsers then keep the app's storage separately per embedding site; the guide says so.
+- Schools and teachers may host an **unmodified** copy themselves under the original name (PD-039). The guide explains how, including a single computer via `localhost`; opening `index.html` as a file does not work.
+
 ## Non-goals for version 1
 
 No cloud synchronization, no multi-user account (local profiles without login per PD-014 are not accounts), no role management, no hidden exam tests, no automatic solvability search for custom levels, no bounded world edges.

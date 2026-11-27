@@ -1,5 +1,5 @@
-// The hosting guide (docs/development/deployment.md, ADR-036) must name exactly the CSP of the build
-// plus frame-ancestors, which only works as an HTTP header (ADR-033).
+// The hosting guide (docs/development/deployment.md, ADR-078, PD-040) must recommend exactly the CSP
+// of the build as HTTP header, without frame-ancestors: other pages may embed the app (PD-040).
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
@@ -13,15 +13,17 @@ function buildPolicy(): string {
 describe('hosting guide', () => {
   const guide = readFileSync('docs/development/deployment.md', 'utf8')
 
-  it('names the build CSP plus frame-ancestors as HTTP header', () => {
-    const header = `Content-Security-Policy: ${buildPolicy()}; frame-ancestors 'none'`
-    expect(guide).toContain(header)
+  it('names the build CSP as HTTP header', () => {
+    expect(guide).toContain(`Content-Security-Policy: ${buildPolicy()}\n`)
   })
 
   it('uses the same policy in the nginx example', () => {
-    expect(guide).toContain(
-      `add_header Content-Security-Policy "${buildPolicy()}; frame-ancestors 'none'" always;`,
-    )
+    expect(guide).toContain(`add_header Content-Security-Policy "${buildPolicy()}" always;`)
+  })
+
+  it('does not forbid embedding', () => {
+    expect(guide).not.toMatch(/frame-ancestors\s+'none'/)
+    expect(buildPolicy()).not.toContain('frame-ancestors')
   })
 
   it('never allows unsafe-eval', () => {

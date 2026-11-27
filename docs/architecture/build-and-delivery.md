@@ -69,7 +69,7 @@ manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'
 | `script-src 'self'`, no `'unsafe-eval'` | Imported files are untrusted; no code may be generated at run time. This is why Ajv validators are standalone and PixiJS runs through `pixi.js/unsafe-eval`. |
 | `style-src 'unsafe-inline'` | React Flow and PixiJS set element styles. |
 | `connect-src 'self'` | No external service is ever contacted; sprites are fetched from the same origin. |
-| `frame-ancestors` | Works only as an HTTP header; the hosting guide requires it. [`tests/spec/deployment.test.ts`](../../tests/spec/deployment.test.ts) keeps the guide and the build policy in sync. |
+| no `frame-ancestors` | Other pages, for example a learning platform, may embed the app (PD-040). The hosting guide recommends the same policy as an HTTP header; [`tests/spec/deployment.test.ts`](../../tests/spec/deployment.test.ts) keeps the guide and the build policy in sync. |
 
 The dev server does not apply the policy, because Vite injects inline scripts there.
 [`e2e/pwa.spec.ts`](../../e2e/pwa.spec.ts) checks that the production build sets it and that no page

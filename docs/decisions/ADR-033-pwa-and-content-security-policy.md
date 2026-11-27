@@ -1,6 +1,6 @@
 # ADR-033: Content Security Policy without `unsafe-eval`
 
-**Status:** Accepted (2026-11-25; delegated to the coding agent and approved by the project owner – detailed decision within ADR-021, ADR-026, ADR-027 and `security-and-recovery.md`, not proof of implementation)  
+**Status:** Accepted (2026-11-25; delegated to the coding agent and approved by the project owner – detailed decision within ADR-021, ADR-026, ADR-027 and `security-and-recovery.md`, not proof of implementation; amended by PD-040 on 2026-11-27)  
 **Applies to:** Panda Garden v1 (web/PWA build)
 
 ## Context
@@ -9,6 +9,7 @@
 ## Decision
 - **CSP** via `<meta>` in the web build: `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'`.
 - `frame-ancestors` works only as an HTTP header and belongs to the hosting configuration (M7, ADR-078).
+- *Amended by PD-040:* no `frame-ancestors` is set at all; other pages may embed the app.
 - Not in the development server, because Vite injects inline scripts there.
 - **Consequences in the build:**
   - PixiJS runs via `pixi.js/unsafe-eval` (polyfills instead of `new Function`).
@@ -28,3 +29,4 @@ Libraries that need `eval` in the future fail visibly; the E2E test reports ever
 ## History
 - Recorded 2026-11-25 as "PWA, offline operation and CSP".
 - Split on 2026-11-26: service worker, update prompt, registration and icons → ADR-067.
+- 2026-11-27: amended by PD-040 (embedding allowed, no `frame-ancestors`).

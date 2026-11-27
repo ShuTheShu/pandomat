@@ -36,7 +36,7 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 030 | [Separate world and program documents with their own undo histories](ADR-030-sandbox-program-editors-and-debugger.md) | Accepted |
 | 031 | [Learning progress – when a level is in progress and when it is completed](ADR-031-learn-mode-and-level-editor.md) | Accepted |
 | 032 | [IndexedDB database layout and projects](ADR-032-storage-exchange-and-recovery.md) | Accepted |
-| 033 | [Content Security Policy without `unsafe-eval`](ADR-033-pwa-and-content-security-policy.md) | Accepted |
+| 033 | [Content Security Policy without `unsafe-eval`](ADR-033-pwa-and-content-security-policy.md) | Accepted (amended by PD-040) |
 | 034 | [Test the selected world first, as an animated run](ADR-034-learn-flow-graph-and-panda-after-owner-feedback.md) | Accepted |
 | 035 | [The learning path is data, with optional branches](ADR-035-learning-path-content-and-engagement.md) | Accepted |
 | 036 | [CI workflow for the web version](ADR-036-release-qa-ci-hosting-and-versioning.md) | Accepted |
@@ -81,7 +81,7 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 075 | [Readability rules for child-facing texts are tested](ADR-075-readability-rules.md) | Accepted |
 | 076 | [Technical terms stay and are explained in a glossary](ADR-076-technical-terms-and-glossary.md) | Accepted |
 | 077 | [Game feel without rewards – reactions, paw trail and confetti, no sounds](ADR-077-game-feel-without-rewards.md) | Accepted |
-| 078 | [Hosting requirements without choosing a provider](ADR-078-hosting-requirements.md) | Accepted |
+| 078 | [Hosting requirements without choosing a provider](ADR-078-hosting-requirements.md) | Accepted (amended by PD-040) |
 | 079 | [The first complete web version is `1.0.0-rc.1`](ADR-079-release-candidate-version.md) | Accepted |
 | 080 | [The debugger is a dock at the bottom edge](ADR-080-debugger-dock.md) | Accepted |
 | 081 | [Four acceptor help stages, defined only in `acceptorRules(stage)`](ADR-081-acceptor-help-stages.md) | Accepted |
