@@ -145,7 +145,12 @@ function StateSection({
         editable={sensorsEditable}
         marked={access.marked(sensorsEditable, { stateId: state.id })}
       />
-      <div className="table-scroll">
+      {/* A table without controls (an example to watch, a locked state) can still scroll sideways
+          on a phone: then the scroll area itself takes the keyboard focus (WCAG 2.1.1). */}
+      <div
+        className="table-scroll"
+        {...(access.readOnly || locked ? { tabIndex: 0, role: 'group', 'aria-labelledby': captionId } : {})}
+      >
         <table className="rules-table">
           <caption id={captionId}>{t('program.rulesCaption', { state: state.name })}</caption>
           <thead>
