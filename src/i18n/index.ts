@@ -107,7 +107,9 @@ export function formatDiagnostic(diagnostic: Diagnostic, extra: MessageParams = 
   for (const [name, value] of Object.entries(diagnostic.params)) {
     params[name] = typeof value === 'boolean' ? String(value) : value
   }
-  const merged = { ...params, ...extra }
+  // Runtime errors start with where they happened; callers that know the rule say more (PD-049).
+  const at = typeof params.step === 'number' ? { at: t('runError.at', { step: params.step }) } : {}
+  const merged = { ...params, ...at, ...extra }
   return {
     title: t(`diagnostic.${diagnostic.code}.title`, merged),
     detail: t(`diagnostic.${diagnostic.code}.detail`, merged),

@@ -131,9 +131,19 @@ let animationCounter = 0
 const silent = (run: Run): boolean =>
   run.snapshot.status === 'running' && run.snapshot.lastStep?.actions.length === 0
 
-/** Frames for animating one step: the world before and after each action. */
+/** The actions a step carried out: all of them, or those before the failing one (PD-049). */
+function stepActions(run: Run): readonly ActionId[] | undefined {
+  const failed = run.snapshot.failedStep
+  if (failed !== undefined) return failed.actions.slice(0, failed.actionIndex)
+  return run.snapshot.lastStep?.actions
+}
+
+/**
+ * Frames for animating one step: the world before and after each action. A failed step plays up to
+ * the place where the panda got stuck.
+ */
 export function stepFrames(before: World, run: Run): readonly World[] | undefined {
-  const actions = run.snapshot.lastStep?.actions
+  const actions = stepActions(run)
   if (actions === undefined) return undefined
   const frames: World[] = [before]
   let current = before
@@ -183,10 +193,14 @@ export function createSimulationStore(sources: SimulationSources): StoreApi<Simu
     const advance = (run: Run, animate: boolean): Pick<SimulationState, 'animation'> & { run: Run } => {
       const before = run.snapshot.world
       const next = stepForward(run)
-      if (!animate || next === run || next.snapshot.status === 'error')
+      if (
+        !animate ||
+        next === run ||
+        (next.snapshot.status === 'error' && next.snapshot.failedStep === undefined)
+      )
         return { run: next, animation: get().animation }
       const frames = stepFrames(before, next)
-      const actions = next.snapshot.lastStep?.actions ?? []
+      const actions = stepActions(next) ?? []
       animationCounter += 1
       return {
         run: next,

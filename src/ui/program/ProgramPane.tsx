@@ -69,6 +69,9 @@ export function ProgramPane({
   const canRedo = useProgramEditor(store, programRedoAvailable)
   const activeStateId = useSimulation(simulation, (s) => s.run?.snapshot.stateId)
   const activeTransitionId = useSimulation(simulation, (s) => s.run?.snapshot.lastStep?.transitionId)
+  // A failed step (PD-049) marks its own rule, not the last one that worked.
+  const failedTransitionId = useSimulation(simulation, (s) => s.run?.snapshot.failedStep?.transitionId)
+  const failedActionIndex = useSimulation(simulation, (s) => s.run?.snapshot.failedStep?.actionIndex)
   const readSymbol = useSimulation(simulation, (s) => s.run?.snapshot.lastStep?.sensorValues.blossomKind)
   const endOfWord = useSimulation(simulation, (s) => s.run?.snapshot.haltReason === 'endOfWord')
   const acceptor = useProgramEditor(store, (s) => s.acceptor)
@@ -78,7 +81,11 @@ export function ProgramPane({
   const view_ = acceptor === undefined ? undefined : acceptorView(acceptor, moreHelp)
   const active: ActiveMarks = {
     stateId: activeStateId,
-    transitionId: activeTransitionId,
+    transitionId: failedTransitionId ?? activeTransitionId,
+    failed:
+      failedTransitionId === undefined || failedActionIndex === undefined
+        ? undefined
+        : { transitionId: failedTransitionId, actionIndex: failedActionIndex },
     symbol: WORD_SYMBOLS.find((x) => x === readSymbol),
     endOfWord,
   }

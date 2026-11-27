@@ -18,9 +18,25 @@ export interface StepRecord {
   readonly actions: readonly ActionId[]
 }
 
+/**
+ * A step whose action failed (PD-049): the rule, the failing action and where the panda got stuck.
+ * Only for showing it; the run itself keeps the world before the step (PD-005).
+ */
+export interface FailedStep {
+  readonly step: number
+  readonly fromStateId: string
+  readonly transitionId: string
+  readonly sensorValues: SensorValues
+  readonly actions: readonly ActionId[]
+  /** Index of the action that failed; the actions before it were carried out. */
+  readonly actionIndex: number
+  /** The world after the actions before the failing one. */
+  readonly world: World
+}
+
 export type StepOutcome =
   | { readonly ok: true; readonly world: World; readonly record: StepRecord }
-  | { readonly ok: false; readonly diagnostic: Diagnostic }
+  | { readonly ok: false; readonly diagnostic: Diagnostic; readonly failed?: FailedStep }
 
 /**
  * Executes step number `step` from `stateId` (a normal state of a structurally valid automaton).
@@ -62,6 +78,15 @@ export function executeStep(automaton: Automaton, stateId: string, world: World,
           actionIndex: result.actionIndex,
         },
       ),
+      failed: {
+        step,
+        fromStateId: stateId,
+        transitionId: transition.id,
+        sensorValues,
+        actions: transition.actions,
+        actionIndex: result.actionIndex,
+        world: result.stuck,
+      },
     }
   }
   return {

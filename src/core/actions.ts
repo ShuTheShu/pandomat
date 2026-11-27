@@ -17,7 +17,13 @@ export type ActionResult =
 
 export type ActionSequenceResult =
   | { readonly ok: true; readonly world: World }
-  | { readonly ok: false; readonly failure: ActionFailure; readonly actionIndex: number }
+  | {
+      readonly ok: false
+      readonly failure: ActionFailure
+      readonly actionIndex: number
+      /** The world after the actions before the failing one: where the panda got stuck (display only). */
+      readonly stuck: World
+    }
 
 const fail = (code: ActionErrorCode, params: DiagnosticParams): ActionResult => ({
   ok: false,
@@ -74,7 +80,7 @@ export function applyActions(world: World, actions: readonly ActionId[]): Action
   let current = world
   for (const [actionIndex, action] of actions.entries()) {
     const result = applyAction(current, action)
-    if (!result.ok) return { ok: false, failure: result.failure, actionIndex }
+    if (!result.ok) return { ok: false, failure: result.failure, actionIndex, stuck: current }
     current = result.world
   }
   return { ok: true, world: current }

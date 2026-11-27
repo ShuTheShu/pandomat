@@ -142,6 +142,17 @@ export function describeDiagnostic(a: Automaton, d: Diagnostic): DiagnosticText 
   }
   const extra: Record<string, string> = {}
   const p = d.params
+  // A failing action (PD-049): „Schritt 3, Regel 1 in „Zustand 1“, 6. Aktion „Vorwärts““.
+  if (typeof p.transitionId === 'string' && typeof p.actionIndex === 'number' && typeof p.step === 'number') {
+    const action = a.transitions.find((x) => x.id === p.transitionId)?.actions[p.actionIndex]
+    if (action !== undefined)
+      extra.at = t('runError.atAction', {
+        step: p.step,
+        rule: ruleLabel(a, p.transitionId),
+        n: p.actionIndex + 1,
+        action: actionLabel(action),
+      })
+  }
   if (typeof p.stateId === 'string') extra.stateId = `„${stateName(a, p.stateId)}“`
   if (typeof p.first === 'string') extra.first = ruleLabel(a, p.first)
   if (typeof p.second === 'string') extra.second = ruleLabel(a, p.second)

@@ -61,6 +61,35 @@ test('build a program in the table, run it to a normal halt and step back', asyn
   await expect(status(page)).toHaveText('Noch nicht gestartet')
 })
 
+test('a failed step shows where the panda got stuck, the rule and the action (PD-049)', async ({ page }) => {
+  // The owner's screenshot: a detour around the rock turns too early, and the debugger used to
+  // show the panda before the step with the last rule that worked, so it looked like the wrong rule.
+  await buildWalker(page)
+  for (const action of ['turnLeft', 'move', 'turnRight', 'move', 'turnRight', 'move'] as const)
+    await appendAction(page, 1, 'Zustand 1', action)
+  await placeRockSouth(page)
+  await goTo(page, 'Debugger')
+  await page.getByLabel('Tempo').selectOption('max')
+  await page.getByRole('button', { name: 'Start' }).click()
+  await expect(status(page)).toHaveText(/Fehler/, { timeout: 15_000 })
+  const info = page.locator('.debugger-info')
+  // Walked to (3 | 5), then rule 1: left, forward, right, forward, right – and forward into the rock.
+  await expect(info).toContainText('Regel mit dem Fehler')
+  await expect(info).toContainText('Regel 1 in „Zustand 1“')
+  await expect(info).toContainText('Felsen vorne: ja')
+  await expect(info).toContainText('Feld (4 | 6), Blick nach links')
+  await expect(info).toContainText('„Vorwärts“ ging nicht')
+  await expect(page.locator('.run-error')).toContainText(
+    'Regel 1 in „Zustand 1“, 6. Aktion „Vorwärts“: Der Panda kann nicht vorwärts gehen, auf Feld (3 | 6) liegt ein Felsen.',
+  )
+  await goTo(page, 'Tabelle')
+  const rule = page.locator('tr.is-failed-rule')
+  await expect(rule).toContainText('hier ging es schief')
+  await expect(rule.locator('li.is-failed-action')).toContainText('ging nicht')
+  await expect(page.locator('tr.is-last-rule')).toHaveCount(0)
+  expect(await axeViolations(page, 'failed step')).toEqual([])
+})
+
 test('step limit and manual stop are distinct outcomes', async ({ page }) => {
   await buildWalker(page)
   await goTo(page, 'Debugger')

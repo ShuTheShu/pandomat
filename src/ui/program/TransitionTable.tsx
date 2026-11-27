@@ -36,6 +36,8 @@ import type { Diagnostic } from '../../core/diagnostics'
 export interface ActiveMarks {
   readonly stateId: string | undefined
   readonly transitionId: string | undefined
+  /** A step that failed (PD-049): its rule and the action that could not be carried out. */
+  readonly failed?: { readonly transitionId: string; readonly actionIndex: number } | undefined
   /** Acceptors: the symbol read in the last step, and whether the end of the word decided. */
   readonly symbol?: WordSymbol | undefined
   readonly endOfWord?: boolean | undefined
@@ -169,7 +171,10 @@ function StateSection({
             {rules.map((rule) => {
               const n = ruleNumber(automaton, rule)
               const label = t('program.rule', { n })
-              const isLast = active.transitionId === rule.id
+              const failedAction =
+                active.failed?.transitionId === rule.id ? active.failed.actionIndex : undefined
+              const isFailed = failedAction !== undefined
+              const isLast = !isFailed && active.transitionId === rule.id
               const overlap = overlaps.has(rule.id)
               const ruleIsLocked = access.ruleLocked(rule)
               const can = {
@@ -187,7 +192,7 @@ function StateSection({
               return (
                 <Fragment key={rule.id}>
                   <tr
-                    className={`${isLast ? 'is-last-rule' : ''}${overlap ? ' has-error' : ''}${extras ? ' has-extras' : ''}`}
+                    className={`${isLast ? 'is-last-rule' : ''}${isFailed ? ' is-failed-rule' : ''}${overlap ? ' has-error' : ''}${extras ? ' has-extras' : ''}`}
                     data-rule-id={rule.id}
                   >
                     <th scope="row" rowSpan={span}>
@@ -203,6 +208,7 @@ function StateSection({
                       )}
                       {overlap && <span className="badge error-badge">{t('program.error')}</span>}
                       {isLast && <span className="badge active-badge">{t('program.lastRule')}</span>}
+                      {isFailed && <span className="badge error-badge">{t('program.failedRule')}</span>}
                       {ruleIsLocked && !locked && <LockedBadge hidden={asText} />}
                       {access.ruleChanged(rule.id) && <ChangedBadge />}
                     </th>
@@ -226,12 +232,18 @@ function StateSection({
                     ))}
                     <td className="actions-cell">
                       {can.actions ? (
-                        <ActionList store={store} automaton={automaton} transitionId={rule.id} />
+                        <ActionList
+                          store={store}
+                          automaton={automaton}
+                          transitionId={rule.id}
+                          failedIndex={failedAction}
+                        />
                       ) : (
                         <ActionText
                           automaton={automaton}
                           transitionId={rule.id}
                           marked={access.marked(false, { rule })}
+                          failedIndex={failedAction}
                         />
                       )}
                     </td>
@@ -252,7 +264,10 @@ function StateSection({
                     </td>
                   </tr>
                   {extras && (
-                    <tr className={`rule-extras${isLast ? ' is-last-extras' : ''}`} data-extras-of={rule.id}>
+                    <tr
+                      className={`rule-extras${isLast ? ' is-last-extras' : ''}${isFailed ? ' is-failed-extras' : ''}`}
+                      data-extras-of={rule.id}
+                    >
                       <td className="extras-cell">
                         <ActionExtras
                           store={store}

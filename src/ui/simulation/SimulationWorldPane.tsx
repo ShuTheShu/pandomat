@@ -2,6 +2,7 @@
 // of direct control, otherwise a read-only base world (e.g. the selected test world of a level).
 import { useId, useState } from 'react'
 import { readWord } from '../../core/acceptor'
+import type { Diagnostic } from '../../core/diagnostics'
 import type { Cell, World, WordSymbol } from '../../core/types'
 import { t } from '../../i18n'
 import { useSimulation, type SimulationStoreApi } from '../../state/hooks'
@@ -38,6 +39,13 @@ interface Props {
   }
 }
 
+/** The cell a failed action ran into (rock, bonsai, missing or present bamboo), if the error names one. */
+function blockedCell(d: Diagnostic | undefined): Cell | undefined {
+  if (d?.params.transitionId === undefined) return undefined
+  const { x, y } = d.params
+  return typeof x === 'number' && typeof y === 'number' ? { x, y } : undefined
+}
+
 export function SimulationWorldPane({
   simulation,
   baseWorld,
@@ -57,7 +65,9 @@ export function SimulationWorldPane({
   const practiceFailed = useSimulation(simulation, (s) => s.practiceError !== undefined)
   // The keyboard cursor starts on the chosen cell; arrow keys move it freely from there.
   const [cursor, setCursor] = useState<Cell>(pick?.cell ?? { x: 0, y: 0 })
-  const world = snapshot?.world ?? practice ?? baseWorld
+  // A failed step (PD-049) shows the panda where it got stuck, not back at the start of the step.
+  const world = snapshot?.failedStep?.world ?? snapshot?.world ?? practice ?? baseWorld
+  const blocked = blockedCell(snapshot?.diagnostic)
   if (world === undefined) return null
   const word = acceptor === undefined || baseWorld === undefined ? undefined : readWord(baseWorld)
   const currentAnimation =
@@ -114,7 +124,9 @@ export function SimulationWorldPane({
           }
           onCursorChange={setCursor}
           {...(pick === undefined
-            ? {}
+            ? blocked === undefined
+              ? {}
+              : { mark: blocked }
             : {
                 mark: pick.cell,
                 describe: (w: World, cell: Cell) => describePickCell(w, cell, pick.cell),

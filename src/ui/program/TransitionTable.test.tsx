@@ -348,6 +348,40 @@ describe('transition table: read-only and locked programs (PD-034, ADR-096)', ()
     expect(screen.getByText('zuletzt ausgeführt')).toBeVisible()
   })
 
+  it('a failed step marks its own rule and the action that did not work, not the last rule (PD-049)', () => {
+    const store = storeWith({})
+    const { container } = render(
+      <TransitionTable
+        store={store}
+        automaton={given}
+        diagnostics={[]}
+        active={{ stateId: 's1', transitionId: 't1', failed: { transitionId: 't1', actionIndex: 0 } }}
+      />,
+    )
+    const row = container.querySelector('tr[data-rule-id="t1"]')
+    expect(row).toHaveClass('is-failed-rule')
+    expect(row).not.toHaveClass('is-last-rule')
+    expect(screen.getByText('hier ging es schief')).toBeVisible()
+    expect(screen.queryByText('zuletzt ausgeführt')).toBeNull()
+    expect(
+      within(row as HTMLElement)
+        .getByText('ging nicht')
+        .closest('li'),
+    ).toHaveClass('is-failed-action')
+  })
+
+  it('a failed step names step, rule and action in its message (PD-049)', () => {
+    const text = describeDiagnostic(given, {
+      code: 'BLOCKED_BY_ROCK',
+      severity: 'error',
+      target: { kind: 'transition', id: 't3' },
+      params: { x: 3, y: 1, step: 3, stateId: 's2', transitionId: 't3', actionIndex: 0 },
+    })
+    expect(text.detail).toBe(
+      'Schritt 3, Regel 1 in „Hindurch“, 1. Aktion „Vorwärts“: Der Panda kann nicht vorwärts gehen, auf Feld (3 | 1) liegt ein Felsen.',
+    )
+  })
+
   it('a locked state says „gesperrt“ and offers no control but its name', () => {
     const { container } = render(<Table store={storeWith({ locks: { lockedStates: ['s1'] } })} />)
     const locked = section(container, 's1')

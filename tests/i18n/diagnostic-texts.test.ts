@@ -49,7 +49,7 @@ describe('formatDiagnostic', () => {
     })
     expect(text.title).toBe('Felsen im Weg')
     expect(text.detail).toBe(
-      'Schritt 1.200: Der Panda kann nicht vorwärts gehen, auf Feld (3 | 1) liegt ein Felsen. Der ganze Schritt wurde rückgängig gemacht.',
+      'Schritt 1.200: Der Panda kann nicht vorwärts gehen, auf Feld (3 | 1) liegt ein Felsen.',
     )
   })
 

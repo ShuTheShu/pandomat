@@ -91,23 +91,32 @@ export function ValueText({
  * The actions of a rule as text, top to bottom like the editable list (#6, ADR-103); one line
  * „keine Aktion“ for an empty rule.
  */
+/** The action a failed step could not carry out (PD-049): red frame and a word for screen readers. */
+function FailedMark() {
+  return <span className="failed-action-mark">{t('program.failedAction')}</span>
+}
+
 export function ActionText({
   automaton,
   transitionId,
   marked,
+  failedIndex,
 }: {
   automaton: Automaton
   transitionId: string
   marked: boolean
+  failedIndex?: number | undefined
 }) {
   const transition = automaton.transitions.find((x) => x.id === transitionId)
   if (transition === undefined) return null
-  if (transition.actions.length <= 1) return <ValueText text={actionSummary(transition)} marked={marked} />
+  if (transition.actions.length <= 1 && failedIndex === undefined)
+    return <ValueText text={actionSummary(transition)} marked={marked} />
   return (
     <ol className="action-list">
       {transition.actions.map((action, index) => (
-        <li key={index}>
+        <li key={index} className={index === failedIndex ? 'is-failed-action' : undefined}>
           <ValueText text={actionLabel(action)} marked={marked} />
+          {index === failedIndex && <FailedMark />}
         </li>
       ))}
     </ol>
@@ -342,10 +351,13 @@ export function ActionList({
   store,
   automaton,
   transitionId,
+  failedIndex,
 }: {
   store: ProgramEditorStoreApi
   automaton: Automaton
   transitionId: string
+  /** The action a failed step could not carry out (PD-049). */
+  failedIndex?: number | undefined
 }) {
   const transition = automaton.transitions.find((x) => x.id === transitionId)
   if (transition === undefined) return null
@@ -357,7 +369,7 @@ export function ActionList({
   return (
     <ol className="action-list">
       {actions.map((action, index) => (
-        <li key={index}>
+        <li key={index} className={index === failedIndex ? 'is-failed-action' : undefined}>
           <select
             className="action-select"
             data-guide={actionGuideKey(automaton, transitionId, index)}
@@ -377,6 +389,7 @@ export function ActionList({
               </option>
             ))}
           </select>
+          {index === failedIndex && <FailedMark />}
         </li>
       ))}
     </ol>

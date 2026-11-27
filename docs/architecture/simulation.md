@@ -29,7 +29,7 @@ flowchart TD
   ambiguous["error AMBIGUOUS_TRANSITION"]
   apply["applyActions(world, rule.actions)<br/>each action on the result of the previous one"]
   ok{"All actions<br/>succeeded?"}
-  rollback["error with actionIndex<br/>original world is kept"]
+  rollback["error with actionIndex<br/>original world is kept;<br/>failed: world where it got stuck (display)"]
   commit["ok: new world plus StepRecord<br/>from, to, rule, sensor values, actions"]
 
   start --> read --> match --> none
@@ -57,7 +57,10 @@ Why it is shaped this way:
   carry the sensors a level offers (`SENSOR_NOT_AVAILABLE`,
   [ADR-105](../decisions/ADR-105-sensors-a-level-withholds.md)).
 - **Diagnostics carry the step context** (`step`, `stateId`, `transitionId`, `actionIndex`) so the
-  debugger can explain exactly where a run failed.
+  debugger can explain exactly where a run failed. A failed action also returns `failed`, the world
+  after the actions before it; the run keeps it as `snapshot.failedStep` only for showing where the
+  panda got stuck, while `snapshot.world` stays the world before the step
+  ([ADR-114](../decisions/ADR-114-failed-step-shows-where-it-got-stuck.md)).
 
 ## Run status
 

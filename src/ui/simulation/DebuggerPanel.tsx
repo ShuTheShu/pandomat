@@ -145,7 +145,10 @@ export function DebuggerPanel({
   const running = status === 'running'
   const finished = status !== undefined && isTerminal(status)
   const runAutomaton = run?.config.automaton ?? automaton
-  const last = snapshot?.lastStep
+  // A failed step (PD-049) is the step to show: its rule, its sensors and how far it got.
+  const failed = snapshot?.failedStep
+  const last = failed ?? snapshot?.lastStep
+  const shownWorld = failed?.world ?? snapshot?.world
   const moreHelp = useAcceptorHelp((s) => s.moreHelp)
   const verdict = run === undefined ? undefined : verdictText(run, moreHelp)
   // An acceptor reads one symbol per step: its step limit is the length of the word.
@@ -268,7 +271,10 @@ export function DebuggerPanel({
             <div>
               <dt>{t('simulation.stepLabel')}</dt>
               <dd>
-                {t('simulation.stepValue', { step: snapshot.step, max: stepMax ?? run.config.maxSteps })}
+                {t('simulation.stepValue', {
+                  step: failed?.step ?? snapshot.step,
+                  max: stepMax ?? run.config.maxSteps,
+                })}
               </dd>
             </div>
             <div>
@@ -276,21 +282,21 @@ export function DebuggerPanel({
               <dd>
                 {snapshot.stateId === STOP_STATE_ID
                   ? t('program.stop')
-                  : stateName(runAutomaton, snapshot.stateId)}
+                  : stateName(runAutomaton, failed?.fromStateId ?? snapshot.stateId)}
               </dd>
             </div>
             <div>
               <dt>{t('simulation.pandaLabel')}</dt>
               <dd>
                 {t('simulation.pandaValue', {
-                  x: snapshot.world.panda.x,
-                  y: snapshot.world.panda.y,
-                  direction: t(DIRECTION_KEYS[snapshot.world.panda.direction]),
+                  x: (shownWorld ?? snapshot.world).panda.x,
+                  y: (shownWorld ?? snapshot.world).panda.y,
+                  direction: t(DIRECTION_KEYS[(shownWorld ?? snapshot.world).panda.direction]),
                 })}
               </dd>
             </div>
             <div>
-              <dt>{t('simulation.lastRule')}</dt>
+              <dt>{t(failed === undefined ? 'simulation.lastRule' : 'simulation.failedRule')}</dt>
               <dd>
                 {last === undefined ? t('simulation.none') : ruleLabel(runAutomaton, last.transitionId)}
               </dd>
@@ -320,9 +326,16 @@ export function DebuggerPanel({
             <div>
               <dt>{t('simulation.actionsExecuted')}</dt>
               <dd>
-                {last === undefined || last.actions.length === 0
-                  ? t('simulation.none')
-                  : last.actions.map(actionLabel).join(', ')}
+                {failed !== undefined
+                  ? [
+                      ...failed.actions.slice(0, failed.actionIndex).map(actionLabel),
+                      t('simulation.failedAction', {
+                        action: actionLabel(failed.actions[failed.actionIndex] ?? 'move'),
+                      }),
+                    ].join(', ')
+                  : last === undefined || last.actions.length === 0
+                    ? t('simulation.none')
+                    : last.actions.map(actionLabel).join(', ')}
               </dd>
             </div>
           </>

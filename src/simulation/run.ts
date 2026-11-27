@@ -9,7 +9,7 @@ import type { Automaton, Verdict, World } from '../core/types'
 import { validateWorld } from '../core/world'
 import { endOfWordOutcome, missingRuleOutcome, type AcceptorEnd, type HaltReason } from './acceptor-run'
 import { appendStep, createHistory, recordAt, truncateHistory, worldAt, type History } from './history'
-import { executeStep, type StepRecord } from './step'
+import { executeStep, type FailedStep, type StepRecord } from './step'
 
 export type RunStatus =
   'ready' | 'running' | 'paused' | 'haltedNormally' | 'stoppedByUser' | 'error' | 'stepLimitExceeded'
@@ -35,6 +35,11 @@ export interface Snapshot {
   readonly lastStep?: StepRecord
   /** Runtime diagnostic when `status` is `error`. */
   readonly diagnostic?: Diagnostic
+  /**
+   * With `error` from a failing action (PD-049): the step that failed, with the world where the
+   * panda got stuck. `world` stays the world before the step (full rollback, PD-005).
+   */
+  readonly failedStep?: FailedStep
   /** Acceptors: verdict and reason when the run halted normally (PD-012). */
   readonly verdict?: Verdict
   readonly haltReason?: HaltReason
@@ -173,6 +178,7 @@ export function stepForward(run: Run): Run {
       ...snapshot,
       status: 'error',
       diagnostic: outcome.diagnostic,
+      ...(outcome.failed === undefined ? {} : { failedStep: outcome.failed }),
     })
   }
   const { record, world } = outcome

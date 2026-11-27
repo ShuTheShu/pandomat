@@ -32,22 +32,26 @@
     "home": "Start",
     "sandboxWorld": "Sandbox"
   },
+  "runError": {
+    "at": "Schritt {step}",
+    "atAction": "Schritt {step}, {rule}, {n}. Aktion „{action}“"
+  },
   "diagnostic": {
     "BLOCKED_BY_ROCK": {
       "title": "Felsen im Weg",
-      "detail": "Schritt {step}: Der Panda kann nicht vorwärts gehen, auf Feld ({x} | {y}) liegt ein Felsen. Der ganze Schritt wurde rückgängig gemacht."
+      "detail": "{at}: Der Panda kann nicht vorwärts gehen, auf Feld ({x} | {y}) liegt ein Felsen."
     },
     "CANNOT_PUSH_BONSAI": {
       "title": "Bonsai lässt sich nicht schieben",
-      "detail": "Schritt {step}: Der Bonsai kann nicht auf Feld ({x} | {y}) geschoben werden, weil es belegt ist. Der ganze Schritt wurde rückgängig gemacht."
+      "detail": "{at}: Der Bonsai kann nicht auf Feld ({x} | {y}) geschoben werden, weil es belegt ist."
     },
     "NO_BLOSSOM_HERE": {
       "title": "Kein Bambus hier",
-      "detail": "Schritt {step}: Auf Feld ({x} | {y}) wächst kein Bambus, den der Panda ernten könnte. Der ganze Schritt wurde rückgängig gemacht."
+      "detail": "{at}: Auf Feld ({x} | {y}) wächst kein Bambus, den der Panda ernten könnte."
     },
     "BLOSSOM_ALREADY_PRESENT": {
       "title": "Hier wächst schon ein Bambus",
-      "detail": "Schritt {step}: Auf Feld ({x} | {y}) wächst bereits ein Bambus; auf jedem Feld ist höchstens ein Bambus möglich. Der ganze Schritt wurde rückgängig gemacht."
+      "detail": "{at}: Auf Feld ({x} | {y}) wächst bereits ein Bambus; auf jedem Feld ist höchstens ein Bambus möglich."
     },
     "NO_MATCHING_TRANSITION": {
       "title": "Keine passende Regel",
@@ -484,6 +488,8 @@
     "always": "immer",
     "active": "aktiv",
     "lastRule": "zuletzt ausgeführt",
+    "failedRule": "hier ging es schief",
+    "failedAction": "ging nicht",
     "diagnosticsHeading": "Hinweise zum Programm",
     "noDiagnostics": "Keine Fehler oder Warnungen.",
     "errors_one": "{count} Fehler",
@@ -595,6 +601,8 @@
     "pandaLabel": "Panda",
     "pandaValue": "Feld ({x} | {y}), Blick {direction}",
     "lastRule": "Letzte Regel",
+    "failedRule": "Regel mit dem Fehler",
+    "failedAction": "„{action}“ ging nicht",
     "none": "noch keine",
     "sensorsRead": "Gelesene Sensoren",
     "sensorValue": "{sensor}: {value}",

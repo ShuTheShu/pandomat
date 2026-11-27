@@ -530,6 +530,16 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 - **The core first.** Every section of an introduction shows one or two short core sentences. Further explanation and the boxes with the new terms wait behind „Mehr lesen“ (read more). Of 167 paragraphs, 109 (partly shortened) stay visible; nothing was deleted.
 - The small worlds to steer in the first chapter stay as they are.
 
+## PD-049 – A failed step shows where it got stuck
+
+*Decided on 2026-11-27 by the project owner, „yes, this is REALLY confusing...“, after a screenshot of „Um den Felsen“ (around the rock): the detour of rule 1 turned down one cell too early and ran into the rock, but the garden showed the panda before the step, in front of the rock, and the table and the status bar showed rule 3, the last step that worked. It looked as if the wrong rule had been used. The coding agent proposed the details below; the implementation is ADR-114.*
+
+- **The garden shows the panda where it got stuck:** after the actions of the failing rule that worked, facing the cell it could not enter. The step plays up to there; the cell that stopped it is marked.
+- **The table marks the rule of the failed step** with „hier ging es schief“ (here it went wrong) and a red bar, and the action that did not work with a red frame and „ging nicht“ (did not work). The rule of the step before is no longer marked.
+- **The message names the place:** „Schritt 3, Regel 1 in „Zustand 1“, 6. Aktion „Vorwärts“: Der Panda kann nicht vorwärts gehen, …“ (step 3, rule 1 in state 1, 6th action „forward“: the panda cannot move forward). The sentence „Der ganze Schritt wurde rückgängig gemacht.“ (the whole step was undone) is gone; it described the engine, not what the learner sees.
+- **The status bar shows the failed step:** its number, „Regel mit dem Fehler“ (rule with the error), the sensors it read, and the actions it carried out with „„Vorwärts“ ging nicht“ at the end.
+- The semantics do not change: the step is still rolled back (PD-005), the run ends with an error, results and „Schritt zurück“ (step back) work as before.
+
 ## Non-goals for version 1
 
 No cloud synchronization, no multi-user account (local profiles without login per PD-014 are not accounts), no role management, no hidden exam tests, no automatic solvability search for custom levels, no bounded world edges.

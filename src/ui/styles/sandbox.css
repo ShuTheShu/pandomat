@@ -984,3 +984,37 @@ html:has(.sandbox-narrow) {
     display: none;
   }
 }
+
+/* A failed step (PD-049): its rule gets a red bar and the badge „hier ging es schief“, the action
+   that could not be carried out a red frame and the words „ging nicht“ – never colour alone. */
+.rules-table tr.is-failed-rule > *,
+.rules-table tr.is-failed-extras > * {
+  background: #fdf1ef;
+}
+
+.rules-table tr.is-failed-rule > th[scope='row'] {
+  box-shadow: inset 5px 0 0 #9c2f2f;
+}
+
+.action-list li.is-failed-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.action-list li.is-failed-action > select,
+.action-list li.is-failed-action > .value-text {
+  outline: 3px solid #9c2f2f;
+  outline-offset: 1px;
+}
+
+.failed-action-mark {
+  color: #9c2f2f;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.failed-action-mark::before {
+  content: '⚠ ';
+}

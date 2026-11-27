@@ -8,7 +8,8 @@ import { listSourceFiles } from '../support/source-files'
 describe('i18n completeness (ADR-023)', () => {
   it('every dictionary entry is referenced as a literal key in src', () => {
     const sources = listSourceFiles('src')
-      .filter((file) => !file.startsWith(join('src', 'i18n')))
+      // The dictionaries themselves do not count; `src/i18n/index.ts` does (it names „runError.at“).
+      .filter((file) => !file.startsWith(join('src', 'i18n', 'locales')) && !file.endsWith('.test.ts'))
       .map((file) => readFileSync(file, 'utf8'))
       .join('\n')
     const unused = allMessageKeys()
