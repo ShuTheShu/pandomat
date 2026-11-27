@@ -664,6 +664,8 @@
 }
 
 .path-chapter {
+  /* The margins with scenery (.path-margins) depend on the width of the chapter, not the page. */
+  container-type: inline-size;
   padding: var(--space-3);
   border-radius: var(--radius-card);
   /* A lawn: soft green with a few lighter dots, drawn in CSS only. */
@@ -676,7 +678,9 @@
 
 .path-chapter-head h3 {
   margin: 0;
-  font-size: 1.2rem;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
 }
 
 .path-chapter-head p {
@@ -778,7 +782,18 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  opacity: 0.9;
+  opacity: 0.85;
+}
+
+/* Not every plant in the middle of its cell: the side lane looks less like a column (PD-044). */
+.plant.is-start {
+  justify-content: flex-start;
+  padding-left: 14%;
+}
+
+.plant.is-end {
+  justify-content: flex-end;
+  padding-right: 14%;
 }
 
 .plant svg {
@@ -787,14 +802,52 @@
   height: 2.6rem;
 }
 
-.plant-bush {
-  justify-content: flex-start;
-  padding-left: 18%;
+/* In the left lane the way curves through the lower part of the cell: stay small and high. */
+.plant.in-left {
+  align-items: flex-start;
+  padding-top: calc(var(--path-row) * var(--node-y) - 0.4rem);
 }
 
-.plant-bamboo {
-  justify-content: flex-end;
-  padding-right: 20%;
+.plant.in-left svg {
+  height: 1.9rem;
+}
+
+.plant.in-left.plant-stones svg {
+  height: 1.4rem;
+}
+
+/* Flat things stay low, so no piece of scenery is larger than a station. */
+.plant-stones svg,
+.plant-pond svg {
+  height: 1.7rem;
+}
+
+/* Scenery in the margins (PD-044): only where the chapter leaves at least 7rem beside the way. */
+.path-margins {
+  display: none;
+}
+
+@container (min-width: 54rem) {
+  .path-margins {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -7rem;
+    right: -7rem;
+    display: grid;
+    grid-template-columns: 6.5rem 6.5rem;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+
+  .path-margins .plant svg {
+    height: 3.2rem;
+  }
+
+  .path-margins .plant-stones svg,
+  .path-margins .plant-pond svg {
+    height: 2rem;
+  }
 }
 
 .path-stations {
@@ -866,6 +919,24 @@
   height: 2.5rem;
   pointer-events: none;
   filter: drop-shadow(0 2px 2px rgb(43 38 32 / 25%));
+}
+
+/* The waiting panda bobs a little, like on the start page (PD-044). */
+@media (prefers-reduced-motion: no-preference) {
+  .station-panda {
+    transform-origin: 50% 100%;
+    animation: panda-bob 2.4s ease-in-out infinite;
+  }
+}
+
+.reduce-motion .station-panda {
+  animation: none !important;
+}
+
+@keyframes panda-bob {
+  50% {
+    transform: translateY(-4px);
+  }
 }
 
 .station.is-optional .station-mark {

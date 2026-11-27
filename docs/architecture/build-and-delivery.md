@@ -45,7 +45,8 @@ flowchart LR
    - adds `render-lab.html` as a second entry only with `PANDA_RENDER_LAB=1`.
 4. **Code splitting.** Pages are `React.lazy` chunks, and React Flow is lazy inside the program pane,
    so the home page loads without PixiJS or React Flow. Every chunk is precached, so lazily loaded
-   workspaces also work offline.
+   workspaces also work offline. The display font (one Latin `woff2` file, ADR-111) is bundled and
+   precached the same way; no font is loaded from another server.
 
 The build runs under any path: with `base: './'` scripts, styles, icons (also the links in
 `index.html`), the manifest and the service worker resolve relative to the page, the manifest uses

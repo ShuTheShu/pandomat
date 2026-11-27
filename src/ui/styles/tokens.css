@@ -13,6 +13,8 @@
   --color-focus: #1f5fbf;
 
   --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+  /* The name and a few headings (PD-044, ADR-111); falls back to the body font. */
+  --font-display: 'Fredoka Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --radius-card: 14px;
   --shadow-card: 0 2px 8px rgb(43 38 32 / 12%);
   --space-1: 0.25rem;

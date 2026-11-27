@@ -9,6 +9,8 @@ export const SHIPPED_ALLOWED = new Set([
   '0BSD',
   'Zlib',
   'CC0-1.0',
+  // Fonts only (ADR-111): the display font may be bundled, its notice ships with the app.
+  'OFL-1.1',
 ])
 
 export const DEV_ALLOWED = new Set([

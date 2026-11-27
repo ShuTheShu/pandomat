@@ -77,8 +77,9 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // App shell, lazily loaded workspaces, sprites and icons: everything works offline.
-        globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'],
+        // App shell, lazily loaded workspaces, sprites, icons and the display font (ADR-111):
+        // everything works offline.
+        globPatterns: ['**/*.{js,css,html,svg,png,webmanifest,woff2}'],
         globIgnores: ['**/render-lab*'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         navigateFallback: 'index.html',

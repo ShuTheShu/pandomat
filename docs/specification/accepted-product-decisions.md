@@ -471,11 +471,23 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 - The app is called **„Pandomat“**: panda + „Automat“ (automaton, also a vending machine). The texts use it like a product name, without an article: „Pandomat funktioniert …“.
 - Why: shorter, easier to say and to remember, and it names what the children do – program a machine. It does not name the garden or what the panda collects, so it fits every outfit (PD-042) and a later theme ([`../concepts/theme-options.md`](../concepts/theme-options.md)). The old working title collided with several existing apps and games.
 - The subtitle under the name in the header is **„Programmieren mit Automaten“** (programming with automata) instead of „Lernumgebung für deterministische Mealy-Automaten“. „Mealy“ stays in the texts for teachers (README, page description, documentation), not in the header children see.
-- The slogan „Wenn … dann … Panda!“ is **not** used in the app yet; where it could go is open.
+- The slogan „Wenn … dann … Panda!“ is **not** used in the app yet; where it could go is open. *Amended by PD-044: the slogan stands on the start page under the name.*
 - PD-039 applies unchanged: the reservation of name and icon covers „Pandomat“. The name is not a registered trademark. The trademark search on 2026-11-27 found no mark for Germany or the EU that conflicts with learning software ([`../legal/project-license.md`](../legal/project-license.md#points-to-know)).
 - **Identifiers carry the new name too:** IndexedDB `pandomat` and `pandomat-profile-<id>`, localStorage keys `pandomat:…`, `format` values `pandomat-world`/`-level`/`-project`/`-pack`/`-backup`, file extensions `.pmworld.json`, `.pmlevel.json`, `.pmproject.json`, `.pmpack.json`, `.pmbackup.json`, schema `$id` `https://pandomat.invalid/schemas/…`, the package name and the `author` of the built-in levels.
 - **No compatibility with the old name.** Nothing was published, so there is no migration: on the first start after the update a tester's device begins with an empty profile, and files exported before cannot be imported. The old name remains in the repository only in this decision, in the release notes and in the original file names of the reference images in `assets-manifest.json` (provenance). The local folder and any remote repository are named by the owner.
 - An installed app shows the new name after its next update; when exactly is up to the browser.
+
+## PD-044 – A start page with the name in two colours, and calm scenery along the learning path
+
+*Decided on 2026-11-27 by the project owner after the name test page of PD-043: „Auf der Testseite von oben hat mir die Startseite wirklich gut gefallen. Insbesondere die kleinen Animationen und der zweifarbige Schriftzug. Können wir sowas einbauen? Außerdem wäre es schön, wenn wir ein paar Dekorationen hätten und der Lernpfad optisch ansprechender wäre. Die Dekorationen sollen nicht ablenken.“ The details below were proposed by the coding agent. The display font is ADR-111.*
+
+- **The name in two colours:** „Pando“ in dark moss, „mat“ in terracotta, in the rounded display font „Fredoka“. It appears in the header of every page and, large, on the start page.
+- **Top of the start page,** above „Dein Panda“ (PD-042): a small garden of 5 × 2 cells with bamboo, golden bamboo, a rock, a bonsai and the panda in the chosen outfit; below it the name, the slogan **„Wenn … dann … Panda!“** and the subtitle „Programmieren mit Automaten“. The garden is a picture only: nothing in it can be clicked, and screen readers hear just the heading „Pandomat“.
+- **Small animations, start page:** when the page opens, the objects appear one after the other and the name settles (under a second). After that the panda bobs gently and the bamboo sways in the wind; nothing else moves.
+- **Small animations, path map:** the panda at the suggested station bobs gently.
+- Every animation stops with „Bewegung reduzieren“ (Reduce motion) or the system setting (PD-010). Animations never move the layout.
+- **Scenery along the learning path:** besides bushes, flowers and bamboo there are stone lanterns, pebbles, small ponds and cherry trees. Scenery stands in the side lane; where the way leaves the left lane free, a small piece stands there too. On wide screens there is also larger scenery in the margins beside the way. The chapter titles use the display font.
+- **Not distracting:** the scenery is muted in colour and partly transparent, never larger than a station, never animated, and never looks like a station or one of the four v1 objects. Its placement follows the path data alone, so every device shows the same map (ADR-035).
 
 ## Non-goals for version 1
 

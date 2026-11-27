@@ -1,0 +1,136 @@
+/* Start page (PD-044): a small garden, the two-coloured name, the slogan and the subtitle. */
+.home-hero {
+  grid-column: 1 / -1;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) 0 var(--space-3);
+  text-align: center;
+}
+
+/* A 5 × 2 piece of raked sand with grid lines, like a small garden in the app. */
+.hero-garden {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  width: min(100%, 24rem);
+  aspect-ratio: 5 / 2;
+  margin-bottom: var(--space-2);
+  border: 2px solid #ddcfb4;
+  border-radius: 12px;
+  background-color: var(--color-sand);
+  background-image:
+    linear-gradient(to right, #ddcfb4 1px, transparent 1px),
+    linear-gradient(to bottom, #ddcfb4 1px, transparent 1px);
+  background-size: 20% 50%;
+  box-shadow: var(--shadow-card);
+}
+
+.hero-cell {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+.hero-thing {
+  display: block;
+  height: auto;
+}
+
+.hero-title {
+  margin: 0;
+  font-size: clamp(2.6rem, 9vw, 4rem);
+  line-height: 1;
+}
+
+.hero-slogan {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 4vw, 1.6rem);
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.hero-subtitle {
+  margin: 0;
+  color: var(--color-ink-muted);
+  letter-spacing: 0.02em;
+}
+
+/* Small animations: the objects appear one after the other, the panda bobs, the bamboo sways in
+   the wind, the name settles. They never move the layout and stop with „Bewegung reduzieren“.
+   The accent of the name stays inline: an inline-block would split the heading's accessible name
+   into „Pando mat“. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-cell:not(:empty) {
+    animation: hero-appear 0.45s cubic-bezier(0.3, 1.5, 0.6, 1) both;
+    animation-delay: calc(var(--hero-i, 0) * 90ms + 100ms);
+  }
+
+  .hero-thing.is-panda {
+    transform-origin: 50% 100%;
+    animation: hero-bob 2.4s ease-in-out infinite;
+  }
+
+  .hero-thing.is-bamboo,
+  .hero-thing.is-golden {
+    transform-origin: 50% 95%;
+    animation: hero-sway 5s ease-in-out infinite;
+  }
+
+  .hero-thing.is-golden {
+    animation-delay: -2.5s;
+  }
+
+  .hero-title,
+  .hero-slogan,
+  .hero-subtitle {
+    animation: hero-rise 0.6s ease-out both;
+  }
+
+  .hero-slogan {
+    animation-delay: 0.15s;
+  }
+
+  .hero-subtitle {
+    animation-delay: 0.3s;
+  }
+}
+
+/* The switch in the settings stops them as well (the global rule would only make them very fast). */
+.reduce-motion .home-hero,
+.reduce-motion .home-hero * {
+  animation: none !important;
+}
+
+@keyframes hero-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes hero-bob {
+  50% {
+    transform: translateY(-6%);
+  }
+}
+
+@keyframes hero-sway {
+  25% {
+    transform: rotate(-2.5deg);
+  }
+
+  75% {
+    transform: rotate(2.5deg);
+  }
+}
+
+/* Text only slides, it never fades: it is readable with full contrast from the first frame. */
+@keyframes hero-rise {
+  from {
+    transform: translateY(8px);
+  }
+}

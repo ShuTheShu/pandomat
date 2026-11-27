@@ -15,9 +15,10 @@ Teachers who know **Kara**, the ladybug from ETH Zürich (Raimond Reichert; [Swi
 - The app runs in the browser (current Chrome, Edge, Firefox or Safari) on computers, tablets and phones. A school can host it on any static web server, also under a sub-path such as `/pandomat/` ([`development/deployment.md`](development/deployment.md)).
 - After the first complete load it works **without internet**. It can be installed as an app via the browser menu.
 - There is **no account**. Everything is stored only in this browser on this device.
+- The **start page** shows a small garden with your panda and the ways into the app; the panda's outfit is chosen right there under „Dein Panda“ (Your panda).
 
 ## Learning
-Under **„Lernen“ (Learn)**, a garden path leads through 63 levels in 10 chapters; 10 of them are optional puzzle levels.
+Under **„Lernen“ (Learn)**, a garden path leads through 63 levels in 10 chapters; 10 of them are optional puzzle levels. Lanterns, ponds, cherry trees and plants beside the way are scenery only.
 
 | Chapter | Levels | Content |
 |---|---|---|

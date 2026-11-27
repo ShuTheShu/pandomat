@@ -34,6 +34,8 @@ describe('ADR-027 license policy', () => {
     expect(violations.map((v) => v.name)).toEqual(['gpl', 'unknown', 'mpl-shipped', 'nc-dev'])
     expect(DEV_ALLOWED.has('MPL-2.0')).toBe(true)
     expect(SHIPPED_ALLOWED.has('MPL-2.0')).toBe(false)
+    // The bundled display font (ADR-111).
+    expect(SHIPPED_ALLOWED.has('OFL-1.1')).toBe(true)
   })
 
   it('honours documented exceptions by exact name and version', () => {

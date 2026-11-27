@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { LEARN_PATH, type Chapter } from '../../state/learn-path'
-import { connectorPath, layoutPath } from './path-layout'
+import { connectorPath, DECORATION_KINDS, layoutPath, PATH_COLUMNS } from './path-layout'
 
 const chapter = (id: string, levels: Chapter['levels']): Chapter => ({ id, title: id, intro: '', levels })
 
@@ -56,14 +56,46 @@ describe('learning path map layout (ADR-035)', () => {
       ['m3', undefined],
     ])
     expect(b?.connectors[0]).toMatchObject({ fromLevelId: undefined, toLevelId: 'm4' })
-    // Row 1 holds the branch o1 in the side lane: no plant there.
+    // Row 1 holds the branch o1 in the side lane: no plant there. Its station m2 stands in the
+    // middle lane, so the left lane gets a small thing instead (PD-044).
     expect(a?.decorations.map((d) => [d.row, d.column])).toEqual([
       [0, 2],
+      [1, 0],
       [2, 2],
     ])
     const occupied = new Set(a?.nodes.map((n) => `${String(n.row)}/${String(n.column)}`))
     for (const d of a?.decorations ?? [])
       expect(occupied.has(`${String(d.row)}/${String(d.column)}`)).toBe(false)
+  })
+
+  it('keeps the scenery off the stations and puts one margin thing per row, alternating sides (PD-044)', () => {
+    const path = [
+      chapter('a', [
+        { levelId: 'm1' },
+        { levelId: 'm2' },
+        { levelId: 'o1', optional: true },
+        { levelId: 'm3' },
+      ]),
+      chapter('b', [{ levelId: 'm4' }, { levelId: 'm5' }]),
+    ]
+    const layouts = layoutPath(path, new Set(['m3']))
+    for (const layout of layouts) {
+      const occupied = new Set(layout.nodes.map((n) => `${String(n.row)}/${String(n.column)}`))
+      for (const d of layout.decorations) {
+        expect(occupied.has(`${String(d.row)}/${String(d.column)}`)).toBe(false)
+        expect(DECORATION_KINDS).toContain(d.kind)
+      }
+      // Left-lane things only beside a station in the middle lane.
+      for (const d of layout.decorations.filter((x) => x.column === 0))
+        expect(layout.nodes.some((n) => !n.optional && n.row === d.row && n.column === 1)).toBe(true)
+      expect(layout.margins.map((m) => m.row)).toEqual([...Array(layout.rows).keys()])
+      for (const [i, m] of layout.margins.entries()) {
+        expect([-1, PATH_COLUMNS]).toContain(m.column)
+        if (i > 0) expect(m.column).not.toBe(layout.margins[i - 1]?.column)
+      }
+    }
+    // The same input gives the same picture on every device.
+    expect(layoutPath(path, new Set(['m3']))).toEqual(layouts)
   })
 
   it('puts an introduction as a book station right before its level, also before a branch (ADR-048)', () => {

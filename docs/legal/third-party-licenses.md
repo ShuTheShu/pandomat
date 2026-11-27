@@ -11,6 +11,7 @@ License information comes from the package metadata (`pnpm licenses list`), not 
 | Package | Version | License | Purpose |
 |---|---|---|---|
 | `@capacitor/android` | 8.6.2 | MIT | Android runtime (ADR-001) |
+| `@fontsource-variable/fredoka` | 5.3.0 | OFL-1.1 | Display font „Fredoka“ for the name and a few headings (ADR-111, PD-044); only the Latin variable file is bundled, unmodified; copyright 2016 The Fredoka Project Authors; source npm/github.com/fontsource/font-files; the OFL text is in `THIRD_PARTY_NOTICES.md` |
 | `@capacitor/app` | 8.1.2 | MIT | Back button/lifecycle (ADR-024) |
 | `@capacitor/core` | 8.6.2 | MIT | Native bridge |
 | `@capacitor/filesystem` | 8.1.5 | MIT | Export on Android (ADR-025) |
@@ -46,11 +47,11 @@ License information comes from the package metadata (`pnpm licenses list`), not 
 | `vite` | 8.3.8 | MIT |
 | `vite-plugin-pwa` | 2.0.0 | MIT (transitively Workbox, MIT) |
 
-## Transitive license distribution (all 644 packages)
+## Transitive license distribution (all 645 packages)
 
 The count includes the platform binaries of rolldown, rollup and lightningcss for Windows, Linux and macOS (x64 and arm64): `pnpm-workspace.yaml` installs them everywhere, so the report is the same on every machine and in CI.
 
-MIT 526, ISC 34, Apache-2.0 29, BlueOak-1.0.0 18, BSD-2-Clause 11, BSD-3-Clause 10, MPL-2.0 11, Unlicense 2, 0BSD 1, CC-BY-4.0 1, `(MIT OR CC0-1.0)` 1. All shipped packages (51) use only MIT, ISC, BSD-3-Clause or 0BSD. MPL-2.0, Unlicense, CC-BY-4.0 and BlueOak-1.0.0 occur only in development tools. Exceptions per ADR-027: none.
+MIT 526, ISC 34, Apache-2.0 29, BlueOak-1.0.0 18, BSD-2-Clause 11, BSD-3-Clause 10, MPL-2.0 11, Unlicense 2, 0BSD 1, CC-BY-4.0 1, OFL-1.1 1, `(MIT OR CC0-1.0)` 1. All shipped packages (52) use only MIT, ISC, BSD-3-Clause, 0BSD or – for the font, ADR-111 – OFL-1.1. MPL-2.0, Unlicense, CC-BY-4.0 and BlueOak-1.0.0 occur only in development tools. Exceptions per ADR-027: none.
 
 ## Tools outside npm
 

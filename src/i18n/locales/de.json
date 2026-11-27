@@ -2,6 +2,9 @@
   "app": {
     "title": "Pandomat",
     "tagline": "Programmieren mit Automaten",
+    "wordmarkStart": "Pando",
+    "wordmarkEnd": "mat",
+    "slogan": "Wenn … dann … Panda!",
     "mainNavigation": "Hauptnavigation"
   },
   "errorScreen": {

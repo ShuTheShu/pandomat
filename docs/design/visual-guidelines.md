@@ -50,6 +50,8 @@ Since PD-041 the blossom is drawn as **bamboo**: a small clump of stalks with le
 - Light only: the app declares `color-scheme: light`, so a device in dark mode changes neither the pages nor the state diagram (ADR-103).
 - Desktop: world + Mealy automaton + table + debugger. Smartphone: table first; graph separate.
 - Vector graphics for UI icons where possible, self-drawn sprites for game objects. Use third-party fonts only after documenting their license.
+- **Typography** (PD-044, ADR-111): the name „Pandomat“ is drawn in two colours – „Pando“ in dark moss (`--color-moss-dark`), „mat“ in terracotta (`--color-terracotta`) – in the display font „Fredoka“ (`--font-display`), always at least 1.4rem bold (terracotta on sand reaches only the large-text contrast). The display font is also used for the slogan and the chapter titles of the path map; everything else uses the system font.
+- **Scenery and motion** (PD-044): scenery beside the learning path (bushes, flowers, bamboo, stone lanterns, pebbles, ponds, cherry trees) is muted, slightly transparent, never larger than a station, never animated and never looks like a station or a v1 object. Idle animations are limited to the panda bobbing and, on the start page, the bamboo swaying; both stop with „Bewegung reduzieren“.
 
 ## Design QA
 

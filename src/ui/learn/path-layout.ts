@@ -28,11 +28,13 @@ export interface Connector {
   readonly toLevelId?: string | undefined
 }
 
-/** Garden decoration beside the way (ADR-038): purely visual, placed on free cells. */
+/** Garden decoration beside the way (ADR-038, PD-044): purely visual, placed on free cells. */
 export interface Decoration {
   readonly row: number
   readonly column: number
-  readonly kind: 'bush' | 'flower' | 'bamboo'
+  readonly kind: DecorationKind
+  /** Where in its cell, so the plants do not stand in one straight line. */
+  readonly align: 'start' | 'center' | 'end'
 }
 
 export interface ChapterLayout {
@@ -41,21 +43,56 @@ export interface ChapterLayout {
   readonly nodes: readonly NodePlacement[]
   readonly connectors: readonly Connector[]
   readonly decorations: readonly Decoration[]
+  /** Larger scenery in the margins left (column -1) and right (column PATH_COLUMNS) of the way. */
+  readonly margins: readonly Decoration[]
 }
 
-const DECORATION_KINDS = ['bush', 'flower', 'bamboo'] as const
+/** Order of the scenery along the way: plants alternate with the quieter things (PD-044). */
+export const DECORATION_KINDS = ['bush', 'lantern', 'flower', 'stones', 'bamboo', 'pond', 'cherry'] as const
+export type DecorationKind = (typeof DECORATION_KINDS)[number]
+const ALIGNS = ['center', 'end', 'start'] as const
+
+/** Small things for the left lane: lower and narrower than the plants on the right. */
+const SMALL_KINDS = ['flower', 'stones', 'lantern', 'bamboo'] as const
 
 /**
- * One decoration in the side lane of every row that the way does not use there (no branch). The
- * kind rotates deterministically, so the map looks the same on every device.
+ * One decoration in the side lane of every row that the way does not use there (no branch), and a
+ * small one in the left lane of every row whose station stands in the middle lane: the way leaves
+ * that cell free between its curves (PD-044). The kind rotates deterministically, so the map looks
+ * the same on every device.
  */
 function decorate(nodes: readonly NodePlacement[], rows: number, chapterIndex: number): Decoration[] {
   const used = new Set(nodes.filter((n) => n.column === BRANCH_LANE).map((n) => n.row))
+  const middle = new Set(nodes.filter((n) => !n.optional && n.column === MAIN_LANES[1]).map((n) => n.row))
   const result: Decoration[] = []
   for (let row = 0; row < rows; row++) {
+    if (middle.has(row)) {
+      const kind = SMALL_KINDS[(row + chapterIndex) % SMALL_KINDS.length] ?? 'flower'
+      result.push({ row, column: MAIN_LANES[0], kind, align: 'start' })
+    }
     if (used.has(row)) continue
-    const kind = DECORATION_KINDS[(row + chapterIndex) % DECORATION_KINDS.length] ?? 'bush'
-    result.push({ row, column: BRANCH_LANE, kind })
+    // Each chapter starts elsewhere in the order, so neighbouring chapters do not repeat.
+    const kind = DECORATION_KINDS[(row + chapterIndex * 3) % DECORATION_KINDS.length] ?? 'bush'
+    const align = ALIGNS[row % ALIGNS.length] ?? 'center'
+    result.push({ row, column: BRANCH_LANE, kind, align })
+  }
+  return result
+}
+
+/** Order of the scenery in the margins: the larger things first. */
+const MARGIN_KINDS = ['cherry', 'bush', 'lantern', 'pond', 'bamboo', 'flower', 'stones'] as const
+
+/**
+ * Scenery in the margins beside the way, shown on wide screens only (PD-044): one thing per row,
+ * alternating between left and right, so each side gets one every second row.
+ */
+function decorateMargins(rows: number, chapterIndex: number): Decoration[] {
+  const result: Decoration[] = []
+  for (let row = 0; row < rows; row++) {
+    const left = (row + chapterIndex) % 2 === 0
+    const kind = MARGIN_KINDS[(row + chapterIndex * 2) % MARGIN_KINDS.length] ?? 'cherry'
+    const align = ALIGNS[(row + 1) % ALIGNS.length] ?? 'center'
+    result.push({ row, column: left ? -1 : PATH_COLUMNS, kind, align })
   }
   return result
 }
@@ -185,7 +222,14 @@ export function layoutPath(
         fromLevelId: lastMain.levelId,
       })
     }
-    return { chapter, rows, nodes, connectors, decorations: decorate(nodes, rows, chapterIndex) }
+    return {
+      chapter,
+      rows,
+      nodes,
+      connectors,
+      decorations: decorate(nodes, rows, chapterIndex),
+      margins: decorateMargins(rows, chapterIndex),
+    }
   })
 }
 

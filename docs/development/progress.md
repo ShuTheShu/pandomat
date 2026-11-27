@@ -32,10 +32,24 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | Theme options concept | Decided (2026-11-27): option A, see next row | Log "Concept: two ways to make the theme fit older children"; `docs/concepts/theme-options.md` |
 | Bamboo instead of blossoms, panda outfits | Done (2026-11-27) for the web version | Log "Bamboo instead of blossoms and „Dein Panda“"; PD-041, PD-042, ADR-109 |
 | Name „Pandomat“ | Done (2026-11-27) for the web version | Log "The app is called „Pandomat“"; branch `feat/name-pandomat`; PD-043 |
-| GitHub, CI, closed test | In progress (2026-11-27): code on GitHub, CI fixed, deploy prepared; Access and first deploy open | Log "On GitHub; closed test on Cloudflare Pages"; ADR-110 |
+| GitHub, CI, closed test | Done (2026-11-27): code on GitHub, CI green, deployed to `pandomat.pages.dev` behind Access; owner logged in and installed it on an iPhone | Log "On GitHub; closed test on Cloudflare Pages"; ADR-110 |
+| Start page and path scenery | Done (2026-11-27) for the web version | Log "A start page with the two-coloured name"; PD-044, ADR-111 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-11-27 – A start page with the two-coloured name, scenery along the path (PD-044, ADR-111)
+
+The owner liked the start page of the name test page – „Insbesondere die kleinen Animationen und der zweifarbige Schriftzug“ – and asked for some decoration and a more attractive learning path that does not distract.
+
+- **Start page:** `HomeHero` above „Dein Panda“: a 5 × 2 garden with bamboo, golden bamboo, rock, bonsai and the panda in the chosen outfit (sizes from `SPRITE_METRICS`), the name in two colours, the slogan „Wenn … dann … Panda!“ (PD-043 amended) and the subtitle. Objects pop in one after the other, text slides up (no fade, so contrast holds from the first frame), the panda bobs, the bamboo sways. The former visually hidden `h1` is now the visible name.
+- **Header:** the name in two colours (`Wordmark`), the same on every page.
+- **Display font** „Fredoka“ (ADR-111): `@fontsource-variable/fredoka` 5.3.0, OFL-1.1, now on the shipped allowlist of ADR-027; only the Latin variable file (30 KB) is bundled and precached (`woff2` in the precache patterns). Used for the name, the slogan and the chapter titles.
+- **Path map:** four new kinds of scenery (stone lantern, pebbles, pond, cherry tree), placed in different spots of the side lane; small pieces in the left lane where the way leaves it free; larger scenery in the margins when the chapter is at least 54rem wide (container query). The panda at the suggested station bobs. All placement comes from `layoutPath`, so every device shows the same map.
+- All new animations stop with „Bewegung reduzieren“ and `prefers-reduced-motion` (explicitly `animation: none`, because the global rule only shortens infinite animations).
+- Found on the way: an `inline-block` accent split the heading's accessible name into „Pando mat“ in Chromium, and axe measured the contrast of fading text; both fixed (accent stays inline, text no longer fades).
+
+**Verification (Windows):** typecheck, lint, Prettier, `validate_bundle.py`, `licenses:check` (645 packages) green; unit tests 1033/1033 (new: `HomeHero.test.tsx`, path layout scenery and margins); web build (only the Latin font file emitted). E2E `app-shell`, `pwa` (offline, CSP), `learn-flow`, `profiles`, `keyboard-only` and the path-map pixel test in all six projects green; pixel baseline `path-chapter-1` regenerated and checked by eye.
 
 ### 2026-11-27 – On GitHub; closed test on Cloudflare Pages (ADR-110)
 
@@ -64,7 +78,9 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 - Linux E2E (one job, 28 minutes): 4 of about 600 tests failed. Two on `chromium-phone`: the introduction before L22 overflowed by 17 px, because the Linux font (DejaVu Sans) is wider and the long title word pushed the panda off screen – a real layout bug for wide fonts or larger font sizes, reproduced on Windows with Verdana (16 px) and fixed in `lesson.css`. Two on `webkit-desktop` (WebKitGTK): the graph's initial fit view came later than the test waited for (test fixed), and a radio button was reported "not stable" for 30 s with identical screencast frames (click forced in WebKit, comment in the test).
 - The Linux E2E job now runs as four parallel shards.
 
-**Open:** first deployment and a login test by the owner; installing as an app behind Access is not tested yet.
+**First deployment:** CI run 46031799561 green (four E2E shards 7–10 minutes each), the deploy job uploaded 118 files. Checked from outside without a login: `https://pandomat.pages.dev/`, `https://main.pandomat.pages.dev/`, `/index.html`, `/manifest.webmanifest`, `/sw.js` and the preview address of the run all answer 302 to the Access login. The owner logged in („Klappt“) and installed the app on an iPhone with „Zum Home-Bildschirm“ (Add to Home Screen): the panda icon shows and the installed app works („sieht gut aus. Inklusive Icon.“).
+
+**Open:** a short guide for testers (log in, install, progress per browser).
 
 ### 2026-11-27 – The app is called „Pandomat“ (PD-043)
 

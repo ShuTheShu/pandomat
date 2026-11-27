@@ -1,16 +1,18 @@
 import { t } from '../i18n'
 import { formatRoute } from '../state/navigation'
+import { HomeHero } from './HomeHero'
 import { OutfitPicker } from './OutfitPicker'
+import './styles/home.css'
 
 export function HomePage({ unknownRoute }: { readonly unknownRoute: boolean }) {
   return (
     <main className="app-main" id="main">
-      <h1 className="visually-hidden">{t('app.title')}</h1>
       {unknownRoute && (
         <p className="notice" role="status">
           {t('home.unknownRoute')}
         </p>
       )}
+      <HomeHero />
       {/* „Dein Panda“ (PD-042): the outfit is chosen right here, not only in the settings. */}
       <section className="card is-wide" aria-labelledby="outfit-home-heading">
         <h2 id="outfit-home-heading">{t('settings.outfit.heading')}</h2>

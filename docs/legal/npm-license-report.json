@@ -13,6 +13,7 @@
     "ISC": 34,
     "MIT": 526,
     "MPL-2.0": 11,
+    "OFL-1.1": 1,
     "Unlicense": 2
   },
   "packages": [
@@ -806,6 +807,13 @@
       "license": "MIT",
       "scope": "development",
       "homepage": "https://github.com/ExodusOSS/bytes"
+    },
+    {
+      "name": "@fontsource-variable/fredoka",
+      "version": "5.3.0",
+      "license": "OFL-1.1",
+      "scope": "shipped",
+      "homepage": "https://fontsource.org/fonts/fredoka"
     },
     {
       "name": "@humanfs/core",

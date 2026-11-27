@@ -148,6 +148,19 @@ body {
   font-weight: 700;
 }
 
+/* The name in two colours (PD-044). Terracotta on sand reaches 3.5:1: enough for large text only,
+   so the name is never smaller than 1.4rem bold. */
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--color-moss-dark);
+}
+
+.wordmark-accent {
+  color: var(--color-terracotta);
+}
+
 .main-nav {
   display: flex;
   flex-wrap: wrap;

@@ -32,7 +32,10 @@ const STATUS_LABELS = {
 
 const LAYOUT = layoutPath(LEARN_PATH, new Set(levelsWithLesson()))
 
-/** Small garden plants beside the way (decoration only, ADR-038). */
+/**
+ * Small garden scenery beside the way (decoration only, ADR-038, PD-044): soft colours, no motion,
+ * nothing that looks like a station or a v1 object.
+ */
 function Plant({ kind }: { readonly kind: Decoration['kind'] }) {
   switch (kind) {
     case 'bush':
@@ -74,6 +77,65 @@ function Plant({ kind }: { readonly kind: Decoration['kind'] }) {
             <path d="M9 16h4M9 27h4M17 22h4M17 31h4" />
           </g>
           <path d="M11 10c-5-1-8-4-9-7 4 0 7 2 9 7zM19 17c4-3 8-3 10-2-3 3-6 3-10 2z" fill="#8fab69" />
+        </svg>
+      )
+    case 'lantern':
+      // A small stone lantern with a warm window.
+      return (
+        <svg viewBox="0 0 32 44" width="32" height="44" focusable="false">
+          <ellipse cx="16" cy="42" rx="11" ry="2" fill="#d9cbb0" />
+          <rect x="9" y="36" width="14" height="5" rx="1.5" fill="#b3aea4" />
+          <rect x="13" y="25" width="6" height="12" fill="#c6c1b7" />
+          <rect x="8" y="15" width="16" height="11" rx="2" fill="#c6c1b7" />
+          <rect x="12" y="18" width="8" height="6" rx="1" fill="#f1d99a" />
+          <path d="M3 16 16 7l13 9z" fill="#a9a49a" />
+          <circle cx="16" cy="6" r="2" fill="#a9a49a" />
+        </svg>
+      )
+    case 'stones':
+      // Two pebbles, one with moss.
+      return (
+        <svg viewBox="0 0 40 24" width="40" height="24" focusable="false">
+          <ellipse cx="20" cy="22" rx="17" ry="2" fill="#d9cbb0" />
+          <path d="M5 21c-1-7 4-12 10-12s9 5 8 12z" fill="#c2bdb3" />
+          <path d="M21 21c0-5 4-8 8-8 5 0 7 4 6 8z" fill="#b1aca2" />
+          <path d="M8 12c3-3 8-3 10-1-3 0-6 1-8 3z" fill="#a9c286" />
+        </svg>
+      )
+    case 'pond':
+      // A little pond with a lily pad.
+      return (
+        <svg viewBox="0 0 52 28" width="52" height="28" focusable="false">
+          <ellipse cx="26" cy="15" rx="24" ry="11" fill="#d3e5de" stroke="#b3cfc5" strokeWidth="2" />
+          <path d="M9 12q6-3 12 0" fill="none" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M34 17m-6 0a6 3.6 0 1 0 12 0 6 3.6 0 1 0-12 0z" fill="#9fb97f" />
+          <path d="M34 17l6-1.6v3.2z" fill="#d3e5de" />
+          <circle cx="32.5" cy="16" r="1.8" fill="#e8a3b5" />
+        </svg>
+      )
+    case 'cherry':
+      // A small cherry tree in bloom.
+      return (
+        <svg viewBox="0 0 44 44" width="44" height="44" focusable="false">
+          <ellipse cx="22" cy="42" rx="14" ry="2.2" fill="#d9cbb0" />
+          <path
+            d="M22 41V26m0 5-7-7m7 5 7-7"
+            fill="none"
+            stroke="#8a6a50"
+            strokeWidth="3"
+            strokeLinecap="round"
+          />
+          <g fill="#f3cdd7">
+            <circle cx="14" cy="18" r="8" />
+            <circle cx="30" cy="17" r="8" />
+            <circle cx="22" cy="12" r="9" />
+          </g>
+          <g fill="#e8a3b5">
+            <circle cx="18" cy="10" r="2" />
+            <circle cx="28" cy="14" r="1.6" />
+            <circle cx="12" cy="19" r="1.6" />
+            <circle cx="24" cy="20" r="1.8" />
+          </g>
         </svg>
       )
   }
@@ -237,7 +299,7 @@ export function PathMap() {
   return (
     <div className="path-map">
       {LAYOUT.map((chapterLayout, index) => {
-        const { chapter, rows, nodes, connectors, decorations } = chapterLayout
+        const { chapter, rows, nodes, connectors, decorations, margins } = chapterLayout
         const statusById = (id: string): ProgressStatus | undefined => {
           const level = findLevel(library, id)?.level
           return level === undefined ? undefined : statusOf(progress, level.id, level.revision)
@@ -280,13 +342,35 @@ export function PathMap() {
               <div
                 className="path-decor"
                 aria-hidden="true"
-                style={{ gridTemplateRows: `repeat(${String(rows)}, var(--path-row))` }}
+                style={{
+                  gridTemplateRows: `repeat(${String(rows)}, var(--path-row))`,
+                  ['--node-y' as string]: String(NODE_Y),
+                }}
               >
                 {decorations.map((d) => (
                   <span
                     key={`${String(d.row)}-${String(d.column)}`}
-                    className={`plant plant-${d.kind}`}
+                    className={`plant plant-${d.kind} is-${d.align}${d.column === 0 ? ' in-left' : ''}`}
                     style={{ gridRow: d.row + 1, gridColumn: d.column + 1 }}
+                  >
+                    <Plant kind={d.kind} />
+                  </span>
+                ))}
+              </div>
+              {/* Wide screens only (CSS container query): scenery in the margins beside the way. */}
+              <div
+                className="path-margins"
+                aria-hidden="true"
+                style={{
+                  gridTemplateRows: `repeat(${String(rows)}, var(--path-row))`,
+                  ['--node-y' as string]: String(NODE_Y),
+                }}
+              >
+                {margins.map((d) => (
+                  <span
+                    key={`${String(d.row)}-${String(d.column)}`}
+                    className={`plant plant-${d.kind} is-${d.align}`}
+                    style={{ gridRow: d.row + 1, gridColumn: d.column < 0 ? 1 : 2 }}
                   >
                     <Plant kind={d.kind} />
                   </span>

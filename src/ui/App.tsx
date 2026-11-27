@@ -6,6 +6,7 @@ import { ErrorBoundary } from './ErrorBoundary'
 import { HomePage } from './HomePage'
 import { SaveIndicator, StorageNotices, UpdateNotice } from './StorageStatus'
 import { ProfileChip } from './settings/ProfileChip'
+import { Wordmark } from './Wordmark'
 
 // PixiJS and React Flow are only loaded with the workspaces that need them.
 const SandboxPage = lazy(() => import('./sandbox/SandboxPage').then((m) => ({ default: m.SandboxPage })))
@@ -98,7 +99,9 @@ export function App() {
       <header className="app-header">
         <div className="app-header-inner">
           <div>
-            <p className="app-title">{t('app.title')}</p>
+            <p className="app-title wordmark">
+              <Wordmark />
+            </p>
             <p className="app-tagline">{t('app.tagline')}</p>
             <SaveIndicator />
             <ProfileChip />

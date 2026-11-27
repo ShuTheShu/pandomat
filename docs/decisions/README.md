@@ -114,6 +114,7 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 108 | [Playback paced by actions – steps without an action take no time, the paw trail grows per action](ADR-108-playback-paced-by-actions.md) | Accepted |
 | 109 | [Panda outfits are generated sprite sets behind logical sprite ids](ADR-109-panda-outfits-as-generated-sprite-sets.md) | Accepted |
 | 110 | [A closed test on Cloudflare Pages behind Cloudflare Access, deployed by CI](ADR-110-closed-test-on-cloudflare-pages.md) | Accepted |
+| 111 | [The display font „Fredoka“ is bundled with the app (OFL-1.1)](ADR-111-bundled-display-font-fredoka.md) | Accepted |
 
 ## How to write an ADR
 
