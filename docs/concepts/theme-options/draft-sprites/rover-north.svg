@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="96" viewBox="8 4 88 96">
+  <title>Roboter, Blick nach Norden</title>
+  <ellipse cx="52" cy="95.5" rx="30" ry="4.5" fill="#3b2f2a" opacity="0.2"/>
+  <rect x="22" y="76" width="22" height="18" rx="6" fill="#3a3d46" stroke="#2b2620" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="60" y="76" width="22" height="18" rx="6" fill="#3a3d46" stroke="#2b2620" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="14" y="56" width="12" height="20" rx="5" fill="#c9ced6" stroke="#2b2620" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="78" y="56" width="12" height="20" rx="5" fill="#c9ced6" stroke="#2b2620" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="45" y="42" width="14" height="10" fill="#8d939e" stroke="#2b2620" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="25" y="50" width="54" height="32" rx="10" fill="#d4702c" stroke="#2b2620" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="36" y="57" width="32" height="18" rx="3" fill="#b85f24" stroke="#2b2620" stroke-width="2"/>
+  <line x1="40" y1="62" x2="64" y2="62" stroke="#2b2620" stroke-width="2"/>
+  <line x1="40" y1="67" x2="64" y2="67" stroke="#2b2620" stroke-width="2"/>
+  <line x1="40" y1="72" x2="64" y2="72" stroke="#2b2620" stroke-width="2"/>
+  <line x1="52" y1="15" x2="52" y2="9" stroke="#2b2620" stroke-width="3"/>
+  <circle cx="52" cy="8.5" r="4" fill="#e0475b" stroke="#2b2620" stroke-width="2"/>
+  <rect x="21" y="14" width="62" height="32" rx="12" fill="#cfd4db" stroke="#2b2620" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="34" y="22" width="36" height="16" rx="5" fill="#aeb4bd" stroke="#2b2620" stroke-width="2"/>
+  <circle cx="40" cy="30" r="2" fill="#2b2620"/><circle cx="64" cy="30" r="2" fill="#2b2620"/>
+</svg>

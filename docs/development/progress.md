@@ -29,9 +29,20 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | Tester feedback #1–#27 | Done (2026-11-27) for the web version | Log "Tester feedback #1–#27"; branches `fb/*`; PD-035–PD-038, ADR-102–ADR-106 |
 | Self-loop labels, playback paced by actions | Done (2026-11-27) for the web version | Log "Self-loop labels and playback paced by actions"; ADR-107, ADR-108 |
 | Project license, hosting, Kara acknowledgement | Done (2026-11-27) | Log "Project license, hosting rules and Kara acknowledgement"; branch `docs/project-license`; PD-039, PD-040 |
+| Theme options concept | Proposal (2026-11-27), not decided, not implemented | Log "Concept: two ways to make the theme fit older children"; `docs/concepts/theme-options.md` |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-11-27 – Concept: two ways to make the theme fit older children
+
+**Reason:** Feedback reached the project owner that boys aged 10 to 12 do not want to collect blossoms. The owner asked for a concept that makes the theme exchangeable, then for both options to be prepared: staying in the garden with small changes, and exchangeable themes.
+
+**Done:** [`../concepts/theme-options.md`](../concepts/theme-options.md) with option A (the panda harvests bamboo shoots instead of picking blossoms) and option B (a theme layer; first second theme a robot on Mars), the inventory of theme-bearing code and texts, effort, risks, a recommendation and questions for a tester session. Mock-ups from the real app in a throwaway worktree (draft sprites, two levels' texts, Mars palette): `docs/concepts/theme-options/` with a comparison image, four screenshots and the draft sprites. Nothing in the app changed.
+
+**Checks actually run:** `python tools/validate_bundle.py` (links of the new document); screenshots looked at for both options.
+
+**Open:** the owner's decision after a tester session (section 6 of the concept); then a PD, and for option B an ADR.
 
 ### 2026-11-27 – Project license, hosting rules and Kara acknowledgement (PD-039, PD-040)
 

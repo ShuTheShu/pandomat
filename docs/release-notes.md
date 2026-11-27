@@ -51,6 +51,9 @@ The app is in German. UI labels are quoted exactly as they appear in the app, wi
 - **Panda Garden now has a license** (PD-039): the code is under MIT; levels, introductions, the learning book, the documentation and the game graphics are under CC BY 4.0 and may be reused and changed with attribution, for example on worksheets. The name and the app icon are reserved for the original; modified versions need their own.
 - **Any web server will do** (PD-040): HTTPS and the unchanged files are enough; the security headers are recommended, not required, so hosts such as GitHub Pages work. Other pages, for example a learning platform, may embed the app. The hosting guide explains how a school hosts its own copy.
 
+### Documentation
+- **Concept** for adapting the theme to older children – bamboo shoots instead of blossoms, or exchangeable themes such as a robot on Mars – with mock-ups: `docs/concepts/theme-options.md` (document only, not implemented).
+
 ## After 1.0.0-rc.1 – Detailed introductions (2026-11-26)
 
 - **Willkommen im Garten (Welcome to the garden)** (PD-019, ADR-049): the first introduction presents the panda, the garden, blossoms, rocks and bonsais, and explains every button.
