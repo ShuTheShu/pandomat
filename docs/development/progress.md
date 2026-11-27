@@ -49,7 +49,7 @@ The owner liked the start page of the name test page – „Insbesondere die kle
 - All new animations stop with „Bewegung reduzieren“ and `prefers-reduced-motion` (explicitly `animation: none`, because the global rule only shortens infinite animations).
 - Found on the way: an `inline-block` accent split the heading's accessible name into „Pando mat“ in Chromium, and axe measured the contrast of fading text; both fixed (accent stays inline, text no longer fades).
 
-**Verification (Windows):** typecheck, lint, Prettier, `validate_bundle.py`, `licenses:check` (645 packages) green; unit tests 1033/1033 (new: `HomeHero.test.tsx`, path layout scenery and margins); web build (only the Latin font file emitted). E2E `app-shell`, `pwa` (offline, CSP), `learn-flow`, `profiles`, `keyboard-only` and the path-map pixel test in all six projects green; pixel baseline `path-chapter-1` regenerated and checked by eye.
+**Verification (Windows):** typecheck, lint, Prettier, `validate_bundle.py`, `licenses:check` (645 packages) green; unit tests 1033/1033 (new: `HomeHero.test.tsx`, path layout scenery and margins); web build (only the Latin font file emitted). E2E `app-shell`, `pwa` (offline, CSP), `learn-flow`, `profiles`, `keyboard-only` and the path-map pixel test in all six projects green; pixel baseline `path-chapter-1` regenerated and checked by eye. Full E2E suite on `chromium-desktop` and `chromium-phone`: 222 passed, 38 skipped (pixel tests outside `chromium-desktop`). Firefox, WebKit and the tablets run the full suite in CI.
 
 ### 2026-11-27 – On GitHub; closed test on Cloudflare Pages (ADR-110)
 
