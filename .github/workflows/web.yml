@@ -50,10 +50,15 @@ jobs:
           path: dist
           retention-days: 7
 
+  # Four shards in parallel: on the 4-core runner one job needed 28 minutes for ~600 tests.
   e2e:
-    name: Browser E2E incl. axe, offline and visual regression
+    name: Browser E2E incl. axe and offline (shard ${{ matrix.shard }}/4)
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -68,12 +73,12 @@ jobs:
       # Pixel baselines are recorded on Windows (e2e/visual.spec.ts-snapshots/*-win32.png); on Linux
       # Playwright looks for *-linux.png and the comparison tests fail until Linux baselines exist.
       # They are therefore excluded here and run on Windows (ADR-036); all other E2E tests run.
-      - name: E2E (fresh production build, six browser/viewport projects)
-        run: pnpm test:e2e --grep-invert "@pixels"
+      - name: E2E (fresh production build, six browser/viewport projects, one shard)
+        run: pnpm test:e2e --grep-invert "@pixels" --shard=${{ matrix.shard }}/4
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.shard }}
           path: |
             playwright-report
             test-results

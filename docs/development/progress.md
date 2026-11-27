@@ -55,9 +55,16 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | `pnpm check` | OK – 1030 tests; `validate_bundle.py` OK (110 ADRs); licenses OK (644 packages) |
 | `pnpm build` | OK; manifest link carries `crossorigin="use-credentials"` |
 | `pnpm exec playwright test e2e/pwa.spec.ts e2e/app-shell.spec.ts` (Chromium and Firefox desktop) | 10 passed |
-| Full CI on GitHub | open: runs after the push |
+| Full CI on GitHub | see below |
 
-**Open:** create the Cloudflare project, set up Access for `pandomat.pages.dev` and `*.pandomat.pages.dev`, check from outside that both answer with the login, then set `DEPLOY_CLOUDFLARE`; installing as an app behind Access is not tested yet.
+**Later the same day:**
+
+- The Cloudflare project exists (workflow `cloudflare-pages-setup`); the owner set up Access with the one-time PIN and the Cloudflare login. Checked from outside without a login: `https://pandomat.pages.dev/`, a preview address, `manifest.webmanifest` and `sw.js` all answer 302 to the Access login. Then `DEPLOY_CLOUDFLARE` was set.
+- Second CI run: `licenses:check` still failed on Linux (musl binaries); fixed, and the check now names differing packages. Check and Windows pixel jobs green.
+- Linux E2E (one job, 28 minutes): 4 of about 600 tests failed. Two on `chromium-phone`: the introduction before L22 overflowed by 17 px, because the Linux font (DejaVu Sans) is wider and the long title word pushed the panda off screen – a real layout bug for wide fonts or larger font sizes, reproduced on Windows with Verdana (16 px) and fixed in `lesson.css`. Two on `webkit-desktop` (WebKitGTK): the graph's initial fit view came later than the test waited for (test fixed), and a radio button was reported "not stable" for 30 s with identical screencast frames (click forced in WebKit, comment in the test).
+- The Linux E2E job now runs as four parallel shards.
+
+**Open:** first deployment and a login test by the owner; installing as an app behind Access is not tested yet.
 
 ### 2026-11-27 – The app is called „Pandomat“ (PD-043)
 

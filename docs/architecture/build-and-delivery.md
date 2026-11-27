@@ -120,7 +120,7 @@ flowchart TD
     c4["upload dist artifact"]
     c1 --> c2 --> c3 --> c4
   end
-  subgraph e2e["job e2e (ubuntu-24.04)"]
+  subgraph e2e["job e2e (ubuntu-24.04, four shards in parallel)"]
     e1["Playwright, six projects,<br/>all tests except @pixels"]
   end
   subgraph win["job e2e-windows (windows-2025)"]
@@ -141,6 +141,8 @@ flowchart TD
 
 - `spec:check` ([`tools/spec-check.mjs`](../../tools/spec-check.mjs)) finds a Python 3 interpreter and
   runs [`tools/validate_bundle.py`](../../tools/validate_bundle.py); CI installs `jsonschema` for it.
+- The Linux E2E job runs as four parallel shards (`--shard=n/4`); in one job the ~600 tests took 28
+  minutes on the 4-core runner.
 - Pixel baselines are recorded on Windows (`*-win32.png`), so the `@pixels` tests run only in the
   Windows job; Linux would look for missing `*-linux.png` baselines.
 - Playwright always builds a fresh production bundle and never reuses a running server
