@@ -3,7 +3,7 @@ import { formatNumber, t, tPlural } from './index'
 
 describe('i18n (ADR-023)', () => {
   it('resolves keys and formats numbers in German', () => {
-    expect(t('app.title')).toBe('Panda Garden')
+    expect(t('app.title')).toBe('Pandomat')
     expect(formatNumber(1234567)).toBe('1.234.567')
   })
 

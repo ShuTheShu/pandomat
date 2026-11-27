@@ -36,7 +36,7 @@ describe('ErrorBoundary (coding guidelines §4)', () => {
 
   it('offers only reloading when the app could not start', () => {
     render(<ErrorScreen error={new Error('IndexedDB kaputt')} canExport={false} />)
-    expect(screen.getByRole('alert')).toHaveTextContent('Panda Garden konnte nicht starten')
+    expect(screen.getByRole('alert')).toHaveTextContent('Pandomat konnte nicht starten')
     expect(screen.getByRole('button', { name: /Seite neu laden/ })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /Backup exportieren/ })).toBeNull()
   })

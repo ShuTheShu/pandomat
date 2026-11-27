@@ -4,7 +4,7 @@
 
 ## Threat model
 
-Panda Garden has no backend, no accounts and no network communication apart from loading the app itself. The relevant risks are therefore **manipulated exchange files** (levels, packs, projects, backups from third parties), **data loss** on the device and **accidental overwriting** during import.
+Pandomat has no backend, no accounts and no network communication apart from loading the app itself. The relevant risks are therefore **manipulated exchange files** (levels, packs, projects, backups from third parties), **data loss** on the device and **accidental overwriting** during import.
 
 ## Imported files
 

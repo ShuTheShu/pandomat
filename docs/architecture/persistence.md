@@ -23,7 +23,8 @@ and backup work. Main decisions: [ADR-011](../decisions/ADR-011-offline-first.md
 The profile list is in localStorage because the app must know which database to open before
 anything else starts. The first profile (`standard`) keeps the original database name
 `panda-garden`, so data from before profiles existed needs no migration; other profiles use
-`panda-garden-profile-<id>`.
+`panda-garden-profile-<id>`. Stored names keep `panda-garden` although the app is now called
+„Pandomat“ (PD-043).
 
 ### IndexedDB layout (database version 1)
 

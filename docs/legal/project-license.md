@@ -6,7 +6,7 @@
 |---|---|---|
 | Source code, tests, tools, configuration | **MIT** ([`LICENSE`](../../LICENSE)) | everything not listed below |
 | Learning content, documentation, game graphics | **CC BY 4.0** ([`LICENSES/CC-BY-4.0.txt`](../../LICENSES/CC-BY-4.0.txt)) | `src/content/**/*.json` (levels, learning path, lessons, learning book, glossary), `docs/**` including the reference images, the root Markdown documents, `src/assets/**` (panda, blossoms, rock, bonsai), visual test baselines |
-| Project name and app icon | **reserved** ([`LICENSES/LicenseRef-Brand.txt`](../../LICENSES/LicenseRef-Brand.txt)) | the name (working title „Panda Garden“), `public/icons/**` |
+| Project name and app icon | **reserved** ([`LICENSES/LicenseRef-Brand.txt`](../../LICENSES/LicenseRef-Brand.txt)) | the name „Pandomat“ (PD-043), `public/icons/**` |
 
 ## What this allows
 
@@ -29,7 +29,7 @@ The game panda and the app icon look alike: the icon is rendered from `panda-sou
 
 ## Points to know
 
-- **The name is a working title.** If the project is renamed, only `LicenseRef-Brand.txt`, `REUSE.toml` (`SPDX-PackageName`) and this page change; the licenses of code and content stay.
+- **The name is „Pandomat“** (PD-043); until 2026-11-27 the working title was „Panda Garden“. The rename changed only `LicenseRef-Brand.txt`, `REUSE.toml` (`SPDX-PackageName`) and this page; the licenses of code and content stayed. Before the project goes public, a trademark search (DPMA, EUIPO) and a domain check for „Pandomat“ are still open.
 - **The name is not a registered trademark.** The reservation states the project owner's terms; without a registration it is harder to enforce. This is not legal advice.
 - **AI-generated parts.** Much of the code and the graphics was written by a coding agent on behalf of the project owner, and the project owner generated the reference images with an AI tool. Whether such output is protected by copyright is legally unclear. The licenses apply to the extent that rights exist; they state the terms clearly either way.
 - **Contributions** are accepted under the same licenses, confirmed with a Developer Certificate of Origin sign-off ([`CONTRIBUTING.md`](../../CONTRIBUTING.md)).

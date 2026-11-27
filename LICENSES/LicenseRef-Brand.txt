@@ -3,8 +3,8 @@ Project name and app icon
 Copyright (c) 2026 The Pandomat contributors. All rights reserved, except as
 permitted below.
 
-These terms apply to the project name (currently the working title
-"Panda Garden") and to the app icon files that REUSE.toml marks with
+These terms apply to the project name "Pandomat" (until 2026-11-27 the
+working title "Panda Garden") and to the app icon files that REUSE.toml marks with
 LicenseRef-Brand. Neither the MIT license nor CC BY 4.0 grants any right to
 use them; CC BY 4.0 excludes trademark rights expressly (Section 2(b)(2)).
 
@@ -15,7 +15,7 @@ You may:
    contain;
 2. host such an unmodified build for others, for example for a school,
    under its original name and icon;
-3. name the project truthfully, for example "based on Panda Garden".
+3. name the project truthfully, for example "based on Pandomat".
 
 A modified version that you distribute or host for others must:
 

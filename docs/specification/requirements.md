@@ -1,10 +1,10 @@
-# Complete product specification – Panda Garden v1
+# Complete product specification – Pandomat v1
 
 **Status: Normative.** Scope: the first complete feature set (web/PWA and Android emulator). In case of conflict, [`accepted-product-decisions.md`](accepted-product-decisions.md), [`game-semantics.md`](game-semantics.md), and [`diagnostics-and-run-status.md`](diagnostics-and-run-status.md) take precedence over this document and over older illustrations or sample texts.
 
 ## A. Goal, target groups, and product scope
 
-Panda Garden is an independently developed, offline-capable learning platform in German for computer science lessons from grade 7 on. The application lets learners develop and understand **deterministic Mealy automata** by controlling a character in a grid garden through Boolean sensor conditions. Users can design their own worlds/levels, run programs, and debug them traceably. Operation should be understandable for learners and practical for teachers in class.
+Pandomat is an independently developed, offline-capable learning platform in German for computer science lessons from grade 7 on. The application lets learners develop and understand **deterministic Mealy automata** by controlling a character in a grid garden through Boolean sensor conditions. Users can design their own worlds/levels, run programs, and debug them traceably. Operation should be understandable for learners and practical for teachers in class.
 
 The app offers two equal paths of use: (1) **learning mode** with existing levels, learning progress, and several required test worlds; (2) **sandbox** with a freely editable world and an own automaton. The **level editor** is a separate third working mode for *all* users, without login or roles. No online accounts, telemetry, cloud sync, or advertising.
 

@@ -23,7 +23,7 @@ You are a senior TypeScript/React developer, responsible for architecture and te
 
 ## Result
 
-Implement Panda Garden: web/PWA and Android via React/TypeScript + Vite + Capacitor, a PixiJS world, a React Flow Mealy editor, a synchronized table, a deterministic core engine, level and world editors, visible debuggable additional worlds, a local library and progress, file import/export, at least six verified built-in levels, high-quality original graphics and a traceable Git history.
+Implement Pandomat: web/PWA and Android via React/TypeScript + Vite + Capacitor, a PixiJS world, a React Flow Mealy editor, a synchronized table, a deterministic core engine, level and world editors, visible debuggable additional worlds, a local library and progress, file import/export, at least six verified built-in levels, high-quality original graphics and a traceable Git history.
 
 ### Functional must-haves
 

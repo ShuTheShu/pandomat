@@ -1,6 +1,6 @@
 # Hosting the web/PWA version
 
-**Status:** Normative for every publication of the web version (ADR-033, ADR-078, PD-040). No provider is required: Panda Garden runs on any static web server with HTTPS, also on one that does not let you set HTTP headers (for example GitHub Pages). Schools may host an unmodified copy themselves (PD-039, PD-040).
+**Status:** Normative for every publication of the web version (ADR-033, ADR-078, PD-040). No provider is required: Pandomat runs on any static web server with HTTPS, also on one that does not let you set HTTP headers (for example GitHub Pages). Schools may host an unmodified copy themselves (PD-039, PD-040).
 
 ## What is served
 `pnpm build` produces `dist/`: purely static files (HTML, JS, CSS, SVG, PNG, web app manifest, service worker `sw.js`). There is no backend, no database on the server, and no runtime configuration. The app runs under any path, for example under `https://example.org/panda-garden/`: the build uses relative URLs (Vite `base: './'`, ADR-094), so scripts, styles, icons, the manifest and the service worker load relative to the page, and the manifest's `start_url` and `scope` are relative (`.`). The service worker's scope is the directory of the page. Verified by serving `dist/` under `/panda-garden/`.

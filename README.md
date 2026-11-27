@@ -1,8 +1,8 @@
-# Panda Garden
+# Pandomat
 
 **Status: web version `1.0.0-rc.1` (release candidate), milestones M1–M7 complete.** As of November 26, 2026. Android follows with M8 (postponed by the project owner). Open items and all verification evidence: [`docs/development/release-report-web.md`](docs/development/release-report-web.md) and [`docs/development/progress.md`](docs/development/progress.md).
 
-Panda Garden is a German-language, offline-capable learning environment for deterministic Mealy automata, intended for children aged 10 and up and for computer science lessons. A panda moves through a garden. At first the children steer it themselves; then they write programs made of states and rules, as a transition table or a state diagram. The idea comes from Kara, the ladybug programmed with finite automata ([acknowledgements](#acknowledgements-kara)).
+Pandomat is a German-language, offline-capable learning environment for deterministic Mealy automata, intended for children aged 10 and up and for computer science lessons. A panda moves through a garden. At first the children steer it themselves; then they write programs made of states and rules, as a transition table or a state diagram. The idea comes from Kara, the ladybug programmed with finite automata ([acknowledgements](#acknowledgements-kara)).
 
 **What the app does:**
 
@@ -49,6 +49,7 @@ Prerequisites and all commands: [`docs/development/environment.md`](docs/develop
 - German first, translatability prepared structurally. No accounts, cloud or telemetry.
 - Only our own game graphics; no KaraWeb files; code under MIT, content and graphics under CC BY 4.0, name and app icon reserved (PD-039).
 - Runs on any static web server with HTTPS, also without own HTTP headers; schools may host an unmodified copy and other pages may embed it (PD-040).
+- The app is called „Pandomat“ (panda + Automat), subtitle „Programmieren mit Automaten“ (programming with automata); until 2026-11-27 its working title was „Panda Garden“. Technical identifiers such as the database name and file formats keep `panda-garden` (PD-043).
 
 ## Signposts
 
@@ -75,15 +76,15 @@ Prerequisites and all commands: [`docs/development/environment.md`](docs/develop
 
 - **Code:** [MIT](LICENSE).
 - **Learning content, documentation and game graphics:** [CC BY 4.0](LICENSES/CC-BY-4.0.txt) – free to reuse and change, also outside the app, with attribution.
-- **Name and app icon** (working title „Panda Garden“): reserved; unmodified copies may carry them, modified versions need their own ([`LICENSES/LicenseRef-Brand.txt`](LICENSES/LicenseRef-Brand.txt)).
+- **Name „Pandomat“ and app icon:** reserved; unmodified copies may carry them, modified versions need their own ([`LICENSES/LicenseRef-Brand.txt`](LICENSES/LicenseRef-Brand.txt)).
 
 Which license applies to which file: [`docs/legal/project-license.md`](docs/legal/project-license.md) and [`REUSE.toml`](REUSE.toml). The libraries are covered by their own licenses; see [`docs/legal/`](docs/legal/). The project owner created the reference images and released them for use; the game graphics are original vector graphics generated in this repository (provenance in [`docs/legal/asset-licenses.md`](docs/legal/asset-licenses.md)).
 
 ## Acknowledgements: Kara
 
-The idea and the concept of Panda Garden come from **Kara**, the ladybug that children program with finite automata. Kara was developed by Raimond Reichert at ETH Zürich and is described in the book „Programmieren mit Kara – Ein spielerischer Zugang zur Informatik“ by Raimond Reichert, Jürg Nievergelt and Werner Hartmann (Springer). It is available on [SwissEduc](https://www.swisseduc.ch/informatik/karatojava/kara/). From Kara come the figure in a grid world that is programmed as an automaton, the states that query sensors, and the rules that say what the figure does and which state follows; also the kinds of objects: something to pick up and put down (Kara's clover leaves, our blossoms), something to push (mushrooms, our bonsai) and something fixed (tree stumps, our rocks).
+The idea and the concept of Pandomat come from **Kara**, the ladybug that children program with finite automata. Kara was developed by Raimond Reichert at ETH Zürich and is described in the book „Programmieren mit Kara – Ein spielerischer Zugang zur Informatik“ by Raimond Reichert, Jürg Nievergelt and Werner Hartmann (Springer). It is available on [SwissEduc](https://www.swisseduc.ch/informatik/karatojava/kara/). From Kara come the figure in a grid world that is programmed as an automaton, the states that query sensors, and the rules that say what the figure does and which state follows; also the kinds of objects: something to pick up and put down (Kara's clover leaves, our blossoms), something to push (mushrooms, our bonsai) and something fixed (tree stumps, our rocks).
 
-Panda Garden is an independent reimplementation of this idea for the browser. No code, graphics, level data or texts were taken from Kara. Panda Garden is not affiliated with the Kara authors and is not endorsed by them.
+Pandomat is an independent reimplementation of this idea for the browser. No code, graphics, level data or texts were taken from Kara. Pandomat is not affiliated with the Kara authors and is not endorsed by them.
 
 ## Quality hierarchy
 

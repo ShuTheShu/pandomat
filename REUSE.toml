@@ -2,7 +2,7 @@
 # Human-readable summary and rationale: docs/legal/project-license.md (PD-039).
 # When several annotations match a file, the last one applies.
 version = 1
-SPDX-PackageName = "Panda Garden"
+SPDX-PackageName = "Pandomat"
 SPDX-PackageSupplier = "The Pandomat contributors"
 
 # Source code, tests, tools, configuration: MIT.

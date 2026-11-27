@@ -6,7 +6,7 @@ describe('App shell', () => {
   it('renders the German start page with navigation, landmarks and all areas', () => {
     window.location.hash = ''
     render(<App />)
-    expect(screen.getByRole('heading', { level: 1, name: 'Panda Garden' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Pandomat' })).toBeInTheDocument()
     expect(screen.getByRole('main')).toBeInTheDocument()
     const nav = screen.getByRole('navigation', { name: 'Hauptnavigation' })
     expect(within(nav).getByRole('link', { name: 'Start' })).toHaveAttribute('aria-current', 'page')
@@ -34,6 +34,6 @@ describe('App shell', () => {
     expect(within(nav).getByRole('link', { name: 'Level erstellen' })).toHaveAttribute('href', '#/create')
     expect(within(nav).getByRole('link', { name: 'Lernbuch' })).toHaveAttribute('href', '#/book')
     expect(screen.getByRole('link', { name: 'Lernpfad öffnen' })).toHaveAttribute('href', '#/learn')
-    expect(document.title).toBe('Panda Garden')
+    expect(document.title).toBe('Pandomat')
   })
 })

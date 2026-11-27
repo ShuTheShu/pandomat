@@ -1,4 +1,4 @@
-# Panda Garden – acceptance matrix for PD-001 to PD-004
+# Pandomat – acceptance matrix for PD-001 to PD-004
 
 These cases are mandatory acceptance tests. In addition, property-based tests for coordinates and series of simulation steps are useful.
 

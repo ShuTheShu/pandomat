@@ -52,8 +52,11 @@ The app is in German. UI labels are quoted exactly as they appear in the app, wi
 - **Bug fixed:** a level with the id `constructor` (or another name of a built-in JavaScript object property) made „Lernen“ and „Level erstellen“ blank and could not be deleted. Such files are now rejected on import, and stored records are moved to the quarantine (ADR-095).
 - **Hosting under any path** (ADR-094): the build uses relative paths, so it also runs below a sub-path such as `/panda-garden/` (checked by serving `dist/` there). Before, such a page stayed blank.
 
+### Name
+- **The app is now called „Pandomat“** (PD-043): panda + „Automat“ (automaton), shorter and easier to remember than the working title „Panda Garden“. The subtitle in the header reads „Programmieren mit Automaten“ (Programming with automata). Saved work, profiles and exported files keep working unchanged; new backups are named `pandomat-backup-<date>.pgbackup.json`. An installed app shows the new name after its next update.
+
 ### License
-- **Panda Garden now has a license** (PD-039): the code is under MIT; levels, introductions, the learning book, the documentation and the game graphics are under CC BY 4.0 and may be reused and changed with attribution, for example on worksheets. The name and the app icon are reserved for the original; modified versions need their own.
+- **Pandomat now has a license** (PD-039): the code is under MIT; levels, introductions, the learning book, the documentation and the game graphics are under CC BY 4.0 and may be reused and changed with attribution, for example on worksheets. The name and the app icon are reserved for the original; modified versions need their own.
 - **Any web server will do** (PD-040): HTTPS and the unchanged files are enough; the security headers are recommended, not required, so hosts such as GitHub Pages work. Other pages, for example a learning platform, may embed the app. The hosting guide explains how a school hosts its own copy.
 
 ### Documentation

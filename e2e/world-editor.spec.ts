@@ -6,7 +6,7 @@ test('opens the sandbox from the start page; the world view explains the torus',
   await page.goto('/')
   await page.getByRole('link', { name: 'Sandbox öffnen' }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Sandbox' })).toBeVisible()
-  await expect(page).toHaveTitle('Sandbox – Panda Garden')
+  await expect(page).toHaveTitle('Sandbox – Pandomat')
   await openWorldEditor(page)
   await expect(page.getByRole('heading', { level: 2, name: 'Garten gestalten' })).toBeVisible()
   await expect(page.getByText('Dieser Garten hat keine Mauern')).toBeVisible()

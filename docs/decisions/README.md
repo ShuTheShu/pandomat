@@ -1,6 +1,6 @@
 # Architecture Decision Records
 
-All ADRs are **accepted** product or architecture decisions unless marked otherwise. They do **not** confirm that an implementation or tests exist; the Evidence section names what proves it. `tools/validate_bundle.py` checks contiguous numbering and this index.
+All ADRs are **accepted** product or architecture decisions unless marked otherwise. They do **not** confirm that an implementation or tests exist; the Evidence section names what proves it. Records written before 2026-11-27 say „Panda Garden“, the working title of the app now called „Pandomat“ (PD-043). `tools/validate_bundle.py` checks contiguous numbering and this index.
 
 | ADR | Title | Status |
 |---|---|---|

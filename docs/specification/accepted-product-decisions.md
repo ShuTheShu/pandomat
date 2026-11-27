@@ -1,4 +1,4 @@
-# Panda Garden – accepted product decisions
+# Pandomat – accepted product decisions
 
 Status: **Binding / Accepted**  
 Applies to: **Version 1 (MVP)**  
@@ -427,7 +427,7 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 - **Code** (source, tests, tools, configuration) is licensed under **MIT**. Closed and commercial reuse is allowed; the copyright notice and license text stay in every copy.
 - **Learning content, documentation and game graphics** are licensed under **CC BY 4.0**: teachers may reuse and change levels, texts and graphics outside the app, also commercially, with attribution.
 - **The project name and the app icon are reserved.** Unmodified copies and builds may be redistributed and hosted under the original name and icon; a modified version needs its own name and icon.
-- The copyright holder is the project owner, The Pandomat contributors. The name „Panda Garden“ is a **working title**; renaming changes only the reservation, not the licenses.
+- The copyright holder is the project owner, The Pandomat contributors. The name „Panda Garden“ is a **working title**; renaming changes only the reservation, not the licenses. *Amended by PD-043: the name is „Pandomat“.*
 - Contributions are accepted under the same licenses with a Developer Certificate of Origin sign-off; there is no contributor license agreement.
 - The assignment per file is machine-readable in `REUSE.toml`; `tools/validate_bundle.py` checks that every license it names has its text in `LICENSES/`.
 
@@ -463,6 +463,21 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 - Every outfit is available from the start. Nothing is unlocked by progress (requirements: no artificial rewards).
 - No weapons. No outfit copies a figure of a film or a game; the karate panda wears a karate suit and is not called „Kung-Fu-Panda“.
 - Further outfits (astronaut, football) are welcome later; each one is content (sprites and a name), not a new decision.
+
+## PD-043 – The app is called „Pandomat“
+
+*Decided on 2026-11-27 by the project owner after a name brainstorm with the coding agent and a test page that showed „Pandomat“ and „Pandomatik“ side by side, each with the slogan „Wenn … dann … Panda!“ (If … then … panda!) and the subtitle „Programmieren mit Automaten“: „Beide Namen sind eng beieinander. Pandomat spricht sich besser aus, ist einfacher zu merken und kürzer.“ Replaces the working title „Panda Garden“ (PD-039). The subtitle in the header and the list of identifiers that keep the old name were proposed by the coding agent.*
+
+- The app is called **„Pandomat“**: panda + „Automat“ (automaton, also a vending machine). The texts use it like a product name, without an article: „Pandomat funktioniert …“.
+- Why: shorter, easier to say and to remember than „Panda Garden“, and it names what the children do – program a machine. It does not name the garden or what the panda collects, so it fits every outfit (PD-042) and a later theme ([`../concepts/theme-options.md`](../concepts/theme-options.md)). „Panda Garden“ collided with several existing apps and games.
+- The subtitle under the name in the header is **„Programmieren mit Automaten“** (programming with automata) instead of „Lernumgebung für deterministische Mealy-Automaten“. „Mealy“ stays in the texts for teachers (README, page description, documentation), not in the header children see.
+- The slogan „Wenn … dann … Panda!“ is **not** used in the app yet; where it could go is open.
+- PD-039 applies unchanged: the reservation of name and icon now covers „Pandomat“. The name is not a registered trademark. A trademark search (DPMA, EUIPO) and a domain check are still open before the project goes public; a quick web search found no app or game of that name.
+- **Technical identifiers keep `panda-garden`**, because saved data and shared files depend on them: the IndexedDB databases `panda-garden` and `panda-garden-profile-<id>`, the localStorage keys `panda-garden:…`, the `format` values `panda-garden-world`/`-level`/`-project`/`-pack`/`-backup`, the file extensions `.pgworld.json`, `.pglevel.json` and so on, the schema `$id` `https://panda-garden.invalid/…`, the package and repository name. Changing them would lose stored work or make existing files unreadable.
+- Built-in levels keep `"author": "Panda Garden"`. The field is not shown, but it is part of the level hash (ADR-020); changing it would give all 63 levels a new revision (ADR-055) and ask learners to solve them again.
+- Exported backups are named `pandomat-backup-<date>.pgbackup.json`, and a title without letters gives the file name `pandomat`. Files exported before import unchanged.
+- An installed app shows the new name after its next update; when exactly is up to the browser.
+- Older records (ADRs, earlier PDs, the progress log) keep „Panda Garden“; they mean the same product.
 
 ## Non-goals for version 1
 

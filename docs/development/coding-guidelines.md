@@ -1,4 +1,4 @@
-# Coding guidelines – Panda Garden v1
+# Coding guidelines – Pandomat v1
 
 **Binding** for all code, all tests, and all commits. Complements `AGENTS.md` (way of working) and the ADRs (architecture). In case of conflict, product decisions and ADRs apply; this document is then adjusted. Rules that a tool can check are enforced by ESLint, TypeScript, or tests – not only described here.
 

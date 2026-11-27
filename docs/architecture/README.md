@@ -1,10 +1,10 @@
-# Panda Garden architecture
+# Pandomat architecture
 
-This folder describes how Panda Garden is built: which parts exist, how data flows between them and
+This folder describes how Pandomat is built: which parts exist, how data flows between them and
 why the code is shaped the way it is. It documents the code as it is, with links to the source files
 and to the decisions in [`docs/decisions/`](../decisions/README.md) (ADRs).
 
-Panda Garden is an offline-first progressive web app (PWA) that teaches children deterministic Mealy
+Pandomat is an offline-first progressive web app (PWA) that teaches children deterministic Mealy
 automata and, later on the learning path, finite acceptors. A panda walks on a small toroidal garden
 grid. The learner programs it with states and rules ("Zustände" and "Regeln"); the same engine runs
 the program step by step in the debugger and headless in the level checker.
@@ -23,7 +23,7 @@ flowchart LR
   host["Static web host<br/>(serves dist/ once)"]
   subgraph device["Browser on the learner's device"]
     sw["Service worker<br/>(precached app shell)"]
-    app["Panda Garden app<br/>(React, PixiJS, React Flow)"]
+    app["Pandomat app<br/>(React, PixiJS, React Flow)"]
     idb[("IndexedDB<br/>one database per profile")]
     ls[("localStorage<br/>profile list, flags")]
   end

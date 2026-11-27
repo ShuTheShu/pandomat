@@ -199,7 +199,7 @@ describe('export and import round trip (acceptance criterion 8, EDIT-05, PROG-08
   it('builds ASCII file names with the type suffix', () => {
     expect(slug('Blüte zum Bonsai bringen!')).toBe('bluete-zum-bonsai-bringen')
     expect(slug('Façade – Größe')).toBe('facade-groesse')
-    expect(slug('🐼🐼')).toBe('panda-garden')
+    expect(slug('🐼🐼')).toBe('pandomat')
     expect(fileName('Vor dem Felsen', 'level')).toBe('vor-dem-felsen.pglevel.json')
     expect(fileName('Sicherung', 'backup')).toBe('sicherung.pgbackup.json')
   })

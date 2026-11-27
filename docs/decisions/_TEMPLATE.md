@@ -3,7 +3,7 @@
 <!-- Template. Copy as docs/decisions/ADR-NNN-short-english-slug.md (next contiguous number, no gaps) and add a row to README.md. One decision per ADR. -->
 
 **Status:** Proposed | Accepted (YYYY-MM-DD; who decided) | Superseded by ADR-MMM (YYYY-MM-DD)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 Which problem or requirement (PD, specification, ADR) leads to the decision?

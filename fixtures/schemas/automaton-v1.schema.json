@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://panda-garden.invalid/schemas/automaton-v1.schema.json",
-  "title": "Panda Garden automaton v1: Mealy automaton (stop state is the reserved id STOP) or acceptor (PD-012)",
+  "title": "Pandomat automaton v1: Mealy automaton (stop state is the reserved id STOP) or acceptor (PD-012)",
   "type": "object",
   "required": [
     "startStateId",

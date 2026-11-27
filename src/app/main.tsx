@@ -29,7 +29,7 @@ bootstrapAppState().then(
     )
   },
   (error: unknown) => {
-    console.error('Panda Garden: start-up failed', error)
+    console.error('Pandomat: start-up failed', error)
     root.render(<ErrorScreen error={error} canExport={false} />)
   },
 )

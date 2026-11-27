@@ -1,4 +1,4 @@
-# Binding visual style guide – Panda Garden v1
+# Binding visual style guide – Pandomat v1
 
 ## Main style
 

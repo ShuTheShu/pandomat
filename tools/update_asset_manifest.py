@@ -44,7 +44,7 @@ def main() -> None:
                 'origin': 'rendered-by-tools/render-icons.mjs-from-src/assets/sprites/panda-south.svg',
                 'role': 'production',
                 'usage': 'pwa-icon',
-                'author': 'Coding-Agent (Claude) im Auftrag des Projekts, Panda Garden',
+                'author': 'Coding-Agent (Claude) im Auftrag des Projekts, Pandomat',
                 'created': date.today().isoformat(),
                 'rightsNote': 'Aus dem eigenen Panda-Sprite gerendert; keine fremden Bilddaten. '
                               'App-Icon: vorbehalten (LicenseRef-Brand, docs/legal/project-license.md).',
@@ -59,7 +59,7 @@ def main() -> None:
                 'origin': 'generated-svg-by-tools/generate-panda-sprites.mjs',
                 'role': 'production',
                 'usage': 'game-sprite (panda outfit view/pose, PD-042)',
-                'author': 'Coding-Agent (Claude) im Auftrag des Projekts, Panda Garden',
+                'author': 'Coding-Agent (Claude) im Auftrag des Projekts, Pandomat',
                 'created': date.today().isoformat(),
                 'rightsNote': 'Eigenes Werk dieses Repositorys (Vektorformen aus tools/generate-panda-sprites.mjs), '
                               'keine fremden Bilddaten. Lizenz: CC BY 4.0 (docs/legal/project-license.md).',
@@ -73,7 +73,7 @@ def main() -> None:
                 'origin': 'hand-authored-svg-in-repository',
                 'role': 'production',
                 'usage': 'game-sprite',
-                'author': 'Coding-Agent (Claude) im Auftrag des Projekts, Panda Garden',
+                'author': 'Coding-Agent (Claude) im Auftrag des Projekts, Pandomat',
                 'created': date.today().isoformat(),
                 'rightsNote': 'Eigenes Werk dieses Repositorys, ohne fremde Vorlagen oder Bilddaten; '
                               'Lizenz: CC BY 4.0 (docs/legal/project-license.md).',

@@ -1,4 +1,4 @@
-# Concept: Further task types in Panda Garden
+# Concept: Further task types in Pandomat
 
 **Status:** Accepted by the project owner with every recommendation of section 7.3 (2026-11-26, PD-034); implemented in ADR-096 to ADR-101. Where the implementation differs from a sketch below, the ADRs apply.
 **Audience:** project owner (decision), future developers and coding agents (implementation).

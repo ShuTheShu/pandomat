@@ -105,7 +105,7 @@ World, program and debugger are separate main views; **transition table first**.
 ## Error screens (ADR-093)
 
 - An error while rendering a page shows „Hoppla, hier ist etwas schiefgegangen“ (Oops, something went wrong) in place of the page; header and navigation stay usable. Buttons: „Zur Startseite“ (To the start page), „Seite neu laden“ (Reload page) and „Backup exportieren“ (Export backup); „Technische Angaben“ (Technical details) shows the message. Navigating to another page clears the error.
-- If the start-up itself fails, a screen says that Panda Garden could not start and offers only „Seite neu laden“.
+- If the start-up itself fails, a screen says that Pandomat could not start and offers only „Seite neu laden“.
 
 ## Learning path map
 

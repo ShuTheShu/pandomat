@@ -1,4 +1,4 @@
-# Concept: acceptors, words and languages in Panda Garden
+# Concept: acceptors, words and languages in Pandomat
 
 **Status:** Accepted and implemented on 2026-11-26 (PD-012, ADR-040). Deviation in the implementation: the new fields are optional in schema version 1 instead of schema version 2 (rationale in ADR-040).
 **Audience:** project owner (decision), future developers and coding agents (implementation).
@@ -29,7 +29,7 @@ Compared with the first version, this changes: the word length (18 → 40), the 
 
 ### 1.1 What the app teaches today
 
-Panda Garden teaches **transducers**. In every step a Mealy automaton reads a sensor assignment and emits an output at the transition, namely an action. In doing so it switches to a next state. Since the single-action rule, exactly the textbook picture applies: **one input symbol, at most one output symbol per transition**. Success means: the automaton reaches `STOP`, and the final world meets the success criteria.
+Pandomat teaches **transducers**. In every step a Mealy automaton reads a sensor assignment and emits an output at the transition, namely an action. In doing so it switches to a next state. Since the single-action rule, exactly the textbook picture applies: **one input symbol, at most one output symbol per transition**. Success means: the automaton reaches `STOP`, and the final world meets the success criteria.
 
 An **acceptor** (DFA, deterministic finite automaton), by contrast, has **no output during the run**. It reads a word completely, symbol by symbol. After that, all that counts is whether it is in an accepting state: **yes** or **no**.
 

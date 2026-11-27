@@ -31,9 +31,31 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | Project license, hosting, Kara acknowledgement | Done (2026-11-27) | Log "Project license, hosting rules and Kara acknowledgement"; branch `docs/project-license`; PD-039, PD-040 |
 | Theme options concept | Decided (2026-11-27): option A, see next row | Log "Concept: two ways to make the theme fit older children"; `docs/concepts/theme-options.md` |
 | Bamboo instead of blossoms, panda outfits | Done (2026-11-27) for the web version | Log "Bamboo instead of blossoms and „Dein Panda“"; PD-041, PD-042, ADR-109 |
+| Name „Pandomat“ | Done (2026-11-27) for the web version | Log "The app is called „Pandomat“"; branch `feat/name-pandomat`; PD-043 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-11-27 – The app is called „Pandomat“ (PD-043)
+
+**Reason:** The working title „Panda Garden“ collided with existing apps and no longer matched bamboo and outfits. After a name brainstorm the project owner compared „Pandomat“ and „Pandomatik“ on a test page (slogan „Wenn … dann … Panda!“, subtitle „Programmieren mit Automaten“) and chose „Pandomat“: easier to say, easier to remember, shorter.
+
+**Changed:**
+
+- App: title, header subtitle „Programmieren mit Automaten“, page title and description, PWA manifest name, every German text that names the app, the backup file name (`pandomat-backup-<date>.pgbackup.json`) and the file name fallback `pandomat`; console messages.
+- Not changed, on purpose (PD-043): database names, localStorage keys, `format` identifiers, file extensions, schema `$id`, package and repository name, and the `author` of the built-in levels (part of the level hash).
+- Legal: `LicenseRef-Brand.txt` reserves „Pandomat“, `REUSE.toml` package name, `project-license.md`.
+- Documentation: README, user guide, release notes, architecture, specifications, schema titles, asset manifest; ADRs and older log entries keep „Panda Garden“ (note in `docs/decisions/README.md`).
+
+**Checks actually run:**
+
+| Command | Result |
+|---|---|
+| `pnpm check` | OK – 1026 tests; `validate_bundle.py` OK (109 ADRs); licenses OK (622 packages) |
+| `pnpm build` | OK; `dist/manifest.webmanifest` and `dist/index.html` carry „Pandomat“ |
+| `pnpm test:e2e`, all six projects | 600 passed, 180 skipped (project guards), 0 failed |
+
+**Open:** trademark search (DPMA, EUIPO) and domain check for „Pandomat“; where the slogan „Wenn … dann … Panda!“ could appear; renaming the repository is up to the owner (the base path examples `/panda-garden/` follow it).
 
 ### 2026-11-27 – Bamboo instead of blossoms and „Dein Panda“ (PD-041, PD-042, ADR-109)
 

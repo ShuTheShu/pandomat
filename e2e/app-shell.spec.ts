@@ -10,9 +10,9 @@ test('M1 shell renders the German start page without console errors', async ({ p
 
   await page.goto('/')
 
-  await expect(page).toHaveTitle('Panda Garden')
+  await expect(page).toHaveTitle('Pandomat')
   await expect(page.locator('html')).toHaveAttribute('lang', 'de')
-  await expect(page.getByRole('heading', { level: 1, name: 'Panda Garden' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Pandomat' })).toBeVisible()
   await expect(page.getByRole('main')).toBeVisible()
   await expect(page.getByRole('navigation', { name: 'Hauptnavigation' }).getByRole('link')).toHaveCount(7)
   expect(errors).toEqual([])

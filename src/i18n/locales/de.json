@@ -1,13 +1,13 @@
 {
   "app": {
-    "title": "Panda Garden",
-    "tagline": "Lernumgebung für deterministische Mealy-Automaten",
+    "title": "Pandomat",
+    "tagline": "Programmieren mit Automaten",
     "mainNavigation": "Hauptnavigation"
   },
   "errorScreen": {
     "title": "Hoppla, hier ist etwas schiefgegangen",
     "text": "Diese Seite konnte nicht angezeigt werden. Deine gespeicherte Arbeit ist nicht verloren. Geh zur Startseite oder lade die Seite neu. Zur Sicherheit kannst du ein Backup exportieren.",
-    "startText": "Panda Garden konnte nicht starten. Lade die Seite neu. Hilft das nicht, frag eine Lehrkraft oder deine Eltern.",
+    "startText": "Pandomat konnte nicht starten. Lade die Seite neu. Hilft das nicht, frag eine Lehrkraft oder deine Eltern.",
     "home": "Zur Startseite",
     "reload": "Seite neu laden",
     "details": "Technische Angaben"
@@ -16,9 +16,9 @@
     "wheelHint": "Zum Zoomen Strg (⌘) gedrückt halten und das Mausrad drehen – oder die Lupen benutzen."
   },
   "foundation": {
-    "statusHeading": "Wie funktioniert Panda Garden?",
+    "statusHeading": "Wie funktioniert Pandomat?",
     "statusText": "Der Panda kann gehen, sich drehen und Bambus ernten oder pflanzen. Mit Sensoren merkt er, was um ihn herum ist. Du schreibst ihm Regeln, und er führt sie Schritt für Schritt aus. Alles bleibt auf diesem Gerät und funktioniert auch ohne Internet.",
-    "privacyNote": "Panda Garden kommt ohne Konto, Cloud und Telemetrie aus."
+    "privacyNote": "Pandomat kommt ohne Konto, Cloud und Telemetrie aus."
   },
   "navigation": {
     "learn": "Lernen",
@@ -200,11 +200,11 @@
     },
     "UNKNOWN_FORMAT": {
       "title": "Unbekanntes Format",
-      "detail": "Die Datei ist keine Panda-Garden-Datei oder hat ein unbekanntes Format."
+      "detail": "Die Datei ist keine Pandomat-Datei oder hat ein unbekanntes Format."
     },
     "UNSUPPORTED_SCHEMA_VERSION": {
       "title": "Zu neue Dateiversion",
-      "detail": "Die Datei stammt aus einer neueren Version von Panda Garden und kann nicht geöffnet werden."
+      "detail": "Die Datei stammt aus einer neueren Version von Pandomat und kann nicht geöffnet werden."
     },
     "SCHEMA_VIOLATION": {
       "title": "Ungültiger Dateiinhalt",
@@ -929,7 +929,7 @@
     "storageHeading": "Speicherung",
     "mode": {
       "writable": "Deine Arbeit wird automatisch in diesem Browser gespeichert (IndexedDB) – ohne Konto und ohne Cloud.",
-      "readOnly": "Die gespeicherten Daten stammen aus einer neueren Version von Panda Garden. Sie werden angezeigt, aber Änderungen werden nicht gespeichert. Exportiere ein Backup oder verwende die neuere Version.",
+      "readOnly": "Die gespeicherten Daten stammen aus einer neueren Version von Pandomat. Sie werden angezeigt, aber Änderungen werden nicht gespeichert. Exportiere ein Backup oder verwende die neuere Version.",
       "unavailable": "Dieser Browser erlaubt kein lokales Speichern (zum Beispiel im privaten Modus). Änderungen gehen beim Schließen verloren – sichere deine Arbeit über Exporte.",
       "memory": "Speichern ist in dieser Umgebung nicht eingerichtet."
     },
@@ -943,7 +943,7 @@
     "lastBackup": "Letztes Backup: {time}",
     "exportBackup": "Backup exportieren",
     "importBackup": "Backup einlesen",
-    "backupFileTitle": "panda-garden-backup-{date}",
+    "backupFileTitle": "pandomat-backup-{date}",
     "quarantineHeading": "Nicht lesbare Einträge",
     "quarantineText_one": "{count} gespeicherter Eintrag war beschädigt oder ungültig. Er wurde beiseitegelegt, nicht gelöscht.",
     "quarantineText_other": "{count} gespeicherte Einträge waren beschädigt oder ungültig. Sie wurden beiseitegelegt, nicht gelöscht.",
@@ -951,7 +951,7 @@
     "clearQuarantine": "Beiseitegelegte Einträge löschen",
     "confirmClearQuarantine": "Beiseitegelegte Einträge endgültig löschen?",
     "helpHeading": "Hilfe",
-    "helpText": "Panda Garden bringt dir bei, den Panda mit einem Automaten zu programmieren. Im Lernpfad steuerst du ihn zuerst selbst, dann schreibst du Programme aus Zuständen und Regeln. Vor neuen Leveln erklärt dir eine Einführung, was neu ist. Im Level hilft dir der Knopf „Hilfe“: „Ich komme gar nicht weiter“ zeigt dir Schritt für Schritt, wo du klicken musst.",
+    "helpText": "Pandomat bringt dir bei, den Panda mit einem Automaten zu programmieren. Im Lernpfad steuerst du ihn zuerst selbst, dann schreibst du Programme aus Zuständen und Regeln. Vor neuen Leveln erklärt dir eine Einführung, was neu ist. Im Level hilft dir der Knopf „Hilfe“: „Ich komme gar nicht weiter“ zeigt dir Schritt für Schritt, wo du klicken musst.",
     "version": "Version {version}",
     "displayHeading": "Darstellung",
     "reduceMotion": "Bewegung reduzieren",
@@ -966,7 +966,7 @@
       "note": "Das Kostüm gilt nur für dein Profil. Programme, Level und dein Fortschritt bleiben gleich."
     },
     "glossaryHeading": "Lexikon",
-    "glossaryIntro": "Die wichtigsten Begriffe aus Panda Garden, kurz erklärt. Im Lernpfad erscheinen sie unter „Neu in diesem Level“, sobald du sie brauchst."
+    "glossaryIntro": "Die wichtigsten Begriffe aus Pandomat, kurz erklärt. Im Lernpfad erscheinen sie unter „Neu in diesem Level“, sobald du sie brauchst."
   },
   "storage": {
     "indicator": {
@@ -978,7 +978,7 @@
       "notSaved": "Nicht gespeichert"
     },
     "dataNotice": "Deine Arbeit wird automatisch in diesem Browser gespeichert. Gelöschte Browserdaten lassen sich nicht wiederherstellen – sichere deshalb ab und zu ein Backup.",
-    "readOnly": "Die gespeicherten Daten stammen aus einer neueren Version von Panda Garden (Datenbankversion {version}). Änderungen werden nicht gespeichert.",
+    "readOnly": "Die gespeicherten Daten stammen aus einer neueren Version von Pandomat (Datenbankversion {version}). Änderungen werden nicht gespeichert.",
     "unavailable": "Dieser Browser erlaubt kein lokales Speichern. Änderungen gehen beim Schließen verloren.",
     "toSettings": "Zu Einstellungen und Backup",
     "dismissNotice": "Hinweis ausblenden"
@@ -992,9 +992,9 @@
     "confirm": "Den Stand vom {time} wiederherstellen? Der aktuelle Stand wird dabei ersetzt."
   },
   "pwa": {
-    "updateAvailable": "Eine neue Version von Panda Garden ist verfügbar. Deine Arbeit wird vor dem Neuladen gespeichert.",
+    "updateAvailable": "Eine neue Version von Pandomat ist verfügbar. Deine Arbeit wird vor dem Neuladen gespeichert.",
     "reload": "Neu laden",
-    "offlineReady": "Panda Garden funktioniert auf diesem Gerät jetzt auch ohne Internet.",
+    "offlineReady": "Pandomat funktioniert auf diesem Gerät jetzt auch ohne Internet.",
     "offlineNotYet": "Die Offline-Nutzung wird vorbereitet, sobald die App einmal vollständig geladen wurde."
   },
   "acceptor": {

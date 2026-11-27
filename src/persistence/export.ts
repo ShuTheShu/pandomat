@@ -51,7 +51,7 @@ export function serializeDocument(doc: AnyDocument): string {
 
 const TRANSLITERATION: Readonly<Record<string, string>> = { ä: 'ae', ö: 'oe', ü: 'ue', ß: 'ss' }
 
-/** ASCII, lower case, words joined by `-` (ADR-025); falls back to `panda-garden`. */
+/** ASCII, lower case, words joined by `-` (ADR-025); falls back to `pandomat`. */
 export function slug(title: string): string {
   const ascii = title
     .toLowerCase()
@@ -62,7 +62,7 @@ export function slug(title: string): string {
     .replace(/^-+|-+$/g, '')
     .slice(0, 60)
     .replace(/-+$/g, '')
-  return ascii === '' ? 'panda-garden' : ascii
+  return ascii === '' ? 'pandomat' : ascii
 }
 
 export function fileName(title: string, kind: AnyDocument['kind']): string {

@@ -38,7 +38,7 @@ test('after the first visit the app works without network (acceptance criterion 
   context,
 }) => {
   await page.goto('/')
-  await expect(page.getByRole('heading', { level: 1, name: 'Panda Garden' })).toBeAttached()
+  await expect(page.getByRole('heading', { level: 1, name: 'Pandomat' })).toBeAttached()
   // The service worker installs, precaches the app and controls the page (clientsClaim).
   await expect
     .poll(() => page.evaluate(() => navigator.serviceWorker.controller !== null), { timeout: 20_000 })

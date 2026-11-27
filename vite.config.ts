@@ -59,8 +59,8 @@ export default defineConfig({
       disable: target === 'android',
       includeAssets: ['icons/favicon.svg', 'icons/apple-touch-icon.png'],
       manifest: {
-        name: 'Panda Garden',
-        short_name: 'Panda Garden',
+        name: 'Pandomat',
+        short_name: 'Pandomat',
         description: 'Lernumgebung für deterministische Mealy-Automaten',
         lang: 'de',
         start_url: '.',

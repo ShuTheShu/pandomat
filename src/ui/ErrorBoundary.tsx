@@ -83,7 +83,7 @@ export class ErrorBoundary extends Component<BoundaryProps, BoundaryState> {
 
   override componentDidCatch(error: unknown, info: ErrorInfo): void {
     // Never swallowed: the console keeps the stack for teachers and developers.
-    console.error('Panda Garden: page failed to render', error, info.componentStack)
+    console.error('Pandomat: page failed to render', error, info.componentStack)
   }
 
   override render(): ReactNode {

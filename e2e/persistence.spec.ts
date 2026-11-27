@@ -78,9 +78,7 @@ test('a backup restores everything in a fresh browser; importing it again finds 
   const download = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Backup exportieren' }).click()
   const file = await (await download).path()
-  expect((await download).suggestedFilename()).toMatch(
-    /^panda-garden-backup-\d{4}-\d{2}-\d{2}\.pgbackup\.json$/,
-  )
+  expect((await download).suggestedFilename()).toMatch(/^pandomat-backup-\d{4}-\d{2}-\d{2}\.pgbackup\.json$/)
   await expect(page.getByText('Letztes Backup:')).toBeVisible()
 
   // Same browser: every item is identical, nothing is overwritten.

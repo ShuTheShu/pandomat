@@ -1,6 +1,6 @@
-# Panda Garden – Guide
+# Pandomat – Guide
 
-This guide is for teachers and parents. Children do not need it: the app explains itself in the learning path, with hints and a glossary. Applies to the web version 1.0.0-rc.1 and the changes listed since then in the [release notes](release-notes.md).
+This guide is for teachers and parents. Until 2026-11-27 the app had the working title „Panda Garden“ (PD-043). Children do not need it: the app explains itself in the learning path, with hints and a glossary. Applies to the web version 1.0.0-rc.1 and the changes listed since then in the [release notes](release-notes.md).
 
 The app is in German. Buttons and menu items are quoted here exactly as they appear in the app, followed by an English translation in parentheses on first use.
 
@@ -9,7 +9,7 @@ A panda walks through a garden. It can move forward, turn, and harvest or plant 
 
 The garden has no wall: whoever walks out on the right comes back in on the left (torus). The app calls the playing field a **„Garten“ (garden)**: a level checks the program in its **„Testgärten“ (test gardens)**, the main one is the **„Hauptgarten“ (main garden)**. This guide says "world" for the same thing.
 
-Teachers who know **Kara**, the ladybug from ETH Zürich (Raimond Reichert; [SwissEduc](https://www.swisseduc.ch/informatik/karatojava/kara/)), will recognize the idea: Panda Garden is inspired by it, with a panda instead of the ladybug, bamboo instead of clover leaves, bonsai instead of mushrooms and rocks instead of tree stumps. It is an independent app; nothing was taken from Kara itself.
+Teachers who know **Kara**, the ladybug from ETH Zürich (Raimond Reichert; [SwissEduc](https://www.swisseduc.ch/informatik/karatojava/kara/)), will recognize the idea: Pandomat is inspired by it, with a panda instead of the ladybug, bamboo instead of clover leaves, bonsai instead of mushrooms and rocks instead of tree stumps. It is an independent app; nothing was taken from Kara itself.
 
 ## Getting started
 - The app runs in the browser (current Chrome, Edge, Firefox or Safari) on computers, tablets and phones. A school can host it on any static web server, also under a sub-path such as `/panda-garden/` ([`development/deployment.md`](development/deployment.md)).
@@ -108,21 +108,21 @@ Under **„Level erstellen“ (Create level)** you create your own tasks, withou
 - The app is checked automatically with axe against WCAG 2.2 AA. A manual pass with a screen reader is still pending (see the final report).
 
 ## Privacy
-Panda Garden sends no data: no account, no cloud, no analytics, no advertising, no fonts or libraries from external servers. Files are created only when someone deliberately exports.
+Pandomat sends no data: no account, no cloud, no analytics, no advertising, no fonts or libraries from external servers. Files are created only when someone deliberately exports.
 
 ## Using the material
-- **Levels, introductions, the learning book and the graphics** (panda, blossoms, rock, bonsai) are under the [CC BY 4.0](../LICENSES/CC-BY-4.0.txt) license: you may copy and change them for worksheets, slides or your own levels, also outside the app, as long as you name the source, for example „Panda Garden, CC BY 4.0“.
+- **Levels, introductions, the learning book and the graphics** (panda, blossoms, rock, bonsai) are under the [CC BY 4.0](../LICENSES/CC-BY-4.0.txt) license: you may copy and change them for worksheets, slides or your own levels, also outside the app, as long as you name the source, for example „Pandomat, CC BY 4.0“.
 - **The program code** is under the [MIT](../LICENSE) license.
 - **The name and the app icon** belong to the original. A school may run an unchanged copy under this name; a changed version needs its own name and icon. Details: [`legal/project-license.md`](legal/project-license.md).
 
 ## Running it at your school
-- Panda Garden is a set of plain files without a server program. Any web server with HTTPS can host it, for example the school's server or a web hosting package; step-by-step: [`development/deployment.md`](development/deployment.md#hosting-it-yourself-schools).
+- Pandomat is a set of plain files without a server program. Any web server with HTTPS can host it, for example the school's server or a web hosting package; step-by-step: [`development/deployment.md`](development/deployment.md#hosting-it-yourself-schools).
 - On a single computer, a small local web server is enough (`http://localhost`). Opening `index.html` by double-click does not work.
 - **Embedding** in a learning platform is allowed. The browser then keeps the progress separately: what a child saves in the learning platform does not appear when the app is opened directly, and the other way round.
 - **Keep the address.** Progress is stored in the browser per web address; after a move to another address, the children bring their work along only with a backup.
 
 ## Frequently asked questions
-- **„Hoppla, hier ist etwas schiefgegangen“ (Oops, something went wrong):** a page could not be shown because of a program error. Saved work is not lost. „Zur Startseite“ (To the start page) or „Seite neu laden“ (Reload page) usually helps; „Backup exportieren“ (Export backup) saves everything first. If Panda Garden cannot start at all, a screen offers only „Seite neu laden“; if reloading does not help, report the problem together with the text under „Technische Angaben“ (Technical details).
+- **„Hoppla, hier ist etwas schiefgegangen“ (Oops, something went wrong):** a page could not be shown because of a program error. Saved work is not lost. „Zur Startseite“ (To the start page) or „Seite neu laden“ (Reload page) usually helps; „Backup exportieren“ (Export backup) saves everything first. If Pandomat cannot start at all, a screen offers only „Seite neu laden“; if reloading does not help, report the problem together with the text under „Technische Angaben“ (Technical details).
 - **„Neue Version verfügbar – neu laden“ (New version available – reload):** the app has been updated. It reloads only after a click; your work is saved beforehand.
 - **„Schreibgeschützt“ (Read-only) in the settings:** the stored data comes from a newer app version. The app then does not change it. Solution: open the newer version or read in a backup.
 - **A level shows „Neue Version verfügbar – erneut lösen“ (New version available – solve again):** the task has been changed. The old completion stays visible; the new version is still open.

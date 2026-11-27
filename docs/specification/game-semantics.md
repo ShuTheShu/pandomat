@@ -1,4 +1,4 @@
-# Normative semantics of the Panda Garden engine (v1)
+# Normative semantics of the Pandomat engine (v1)
 
 **Binding domain model.** This document defines the logic independently of UI, graphics, framework, speed, and platform. Goal: an unambiguous implementation and reproducible tests.
 

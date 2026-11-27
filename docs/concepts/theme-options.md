@@ -91,7 +91,7 @@ A theme is a package with:
 - **a palette** for ground, grid, edge and trail;
 - **a word table** with every form the texts need (section 3.2);
 - **narrative texts** of its own: level titles, stories, the figure's speech bubbles, the narrative parts of lessons;
-- optionally a subtitle. The app name stays (PD-039: „Panda Garden“ is a working title and reserved; renaming is a separate decision).
+- optionally a subtitle. The app name stays: „Pandomat“ (PD-043) does not name the garden, so it fits every theme.
 
 The garden is the default theme. The engine, files and progress do not know about themes: a program written in the garden runs unchanged on Mars, and a shared project file looks the same in either theme.
 
@@ -188,4 +188,4 @@ Suggested questions for children of the target group (without explaining the opt
 1. Which option, after the tester session?
 2. Option A: „Bambussprosse“/„Bambus“, or another collectible from section 2.1?
 3. L57: accept a new revision (re-solve) or keep the state name „Zurück zur Blüte“?
-4. Option B: Mars rover as the first theme? Does the app keep the name „Panda Garden“ in every theme?
+4. Option B: Mars rover as the first theme? (The name question is settled: „Pandomat“ fits every theme, PD-043.)
