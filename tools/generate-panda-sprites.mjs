@@ -330,10 +330,15 @@ const KNIGHT = {
   },
 }
 
+// Owner, 2026-11-28: „Kann der Fussballer ein bisschen mehr aussehen wie Cristiano Ronaldo?“ – a
+// star's trademarks (red shirt, green shorts, the 7, a gelled quiff), not a portrait and no name.
 const FOOTBALL = {
   jersey: '#d63a3a',
-  shorts: '#f4f4f4',
+  shorts: '#1f8a4c',
+  trim: '#1f8a4c',
   number: '#ffffff',
+  hair: '#2a1c14',
+  shine: '#5a4335',
   body(view, f) {
     const s = f.sq
     const shorts = clipped(BODY_CLIP, [
@@ -341,14 +346,45 @@ const FOOTBALL = {
       path(shift('M0 84 L100 84', 0, s), 'none', thin(1.5)),
     ])
     const text = (x, y, size) =>
-      `<text x="${r(x)}" y="${r(y + s)}" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="${size}" text-anchor="middle" fill="${this.number}" stroke="${C.line}" stroke-width="0.6">10</text>`
-    // The number is small on the chest and big on the back, as on a real shirt.
+      `<text x="${r(x)}" y="${r(y + s)}" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="${size}" text-anchor="middle" fill="${this.number}" stroke="${C.line}" stroke-width="0.6">7</text>`
+    // The number sits on the chest and, between head and tail, on the back.
     if (view === 'south') return [shorts, text(50, 81.5, 10)]
-    if (view === 'north') return [shorts, text(50, 82.5, 13)]
-    return [shorts, text(40, 81, 7)]
+    if (view === 'north') return [shorts, text(50, 79.8, 10)]
+    return [shorts, text(40, 81, 8)]
   },
-  head() {
-    return []
+  head(view, f) {
+    const [cx, cy] = f.head
+    const p = (x, y) => `${r(cx + x)} ${r(cy + y)}`
+    // Short dark hair on top of the head, and a quiff swept up at the front.
+    if (view === 'north') {
+      // From behind the head is all hair (`hood`); the quiff peeks over the top.
+      return [
+        path(`M${p(-14, -26)} C${p(-14, -36)} ${p(10, -37)} ${p(16, -27)} Z`, this.hair, thin(2)),
+        path(
+          `M${p(-12, -12)} Q${p(0, -17)} ${p(12, -12)}`,
+          'none',
+          ` stroke="${this.shine}" stroke-width="1.6" stroke-linecap="round"`,
+        ),
+      ]
+    }
+    const cap =
+      view === 'south'
+        ? `M${p(-40, -40)} L${p(40, -40)} L${p(40, -8)} Q${p(30, -16)} ${p(12, -14)} Q${p(-8, -11)} ${p(-22, -17)} Q${p(-32, -14)} ${p(-40, -8)} Z`
+        : `M${p(-40, -40)} L${p(40, -40)} L${p(40, -18)} Q${p(14, -20)} ${p(-4, -12)} Q${p(-20, -4)} ${p(-40, 6)} Z`
+    const quiff =
+      view === 'south'
+        ? `M${p(-20, -18)} C${p(-24, -30)} ${p(-6, -36)} ${p(10, -34)} C${p(20, -33)} ${p(24, -29)} ${p(20, -24)} C${p(12, -27)} ${p(2, -24)} ${p(-4, -17)} Z`
+        : `M${p(-6, -22)} C${p(-4, -31)} ${p(12, -34)} ${p(26, -29)} C${p(22, -26)} ${p(20, -22)} ${p(22, -17)} Z`
+    const shine =
+      view === 'south'
+        ? `M${p(-12, -25)} Q${p(-2, -31)} ${p(10, -29)}`
+        : `M${p(4, -26)} Q${p(12, -30)} ${p(20, -28)}`
+    return [
+      clipped(HEAD_CLIP, [path(cap, this.hair)]),
+      ellipse(cx, cy, f.head[2], f.head[3], 'none', thin(3)),
+      path(quiff, this.hair, thin(2)),
+      path(shine, 'none', ` stroke="${this.shine}" stroke-width="1.6" stroke-linecap="round"`),
+    ]
   },
 }
 
@@ -406,7 +442,7 @@ const OUTFITS = {
   ballerina: { title: 'Ballerina-Panda', suit: BALLERINA.suit, spec: BALLERINA },
   farmer: { title: 'Reisbauer-Panda', suit: FARMER.shirt, spec: FARMER },
   knight: { title: 'Ritter-Panda', suit: KNIGHT.armor, hood: KNIGHT.helmet, spec: KNIGHT },
-  football: { title: 'Fußball-Panda', suit: FOOTBALL.jersey, spec: FOOTBALL },
+  football: { title: 'Fußball-Panda', suit: FOOTBALL.jersey, hood: FOOTBALL.hair, spec: FOOTBALL },
   longhair: { title: 'Panda mit langen Haaren', hood: LONGHAIR.hair, spec: LONGHAIR },
 }
 

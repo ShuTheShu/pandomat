@@ -39,6 +39,10 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 
 ## Log
 
+### 2026-11-28 – The footballer gets a star look (PD-042)
+
+PR #3 was green and fast-forwarded to `main` (54a9b31). Owner: „Kann der Fussballer ein bisschen mehr aussehen wie Cristiano Ronaldo?“ The football outfit now has the number 7, green shorts and dark gelled hair with a quiff (from behind the whole head is hair); no portrait, name or badge. Only the 15 `panda-football-*` sprites, their manifest entries and their 4 pixel baselines change.
+
 ### 2026-11-27 – Five more costumes (PD-042)
 
 Owner: „Können wir noch ein paar Kostüme hinzufügen? Eine Ballarina (mit Tütü), einen Reisbauern (mit Hut, siehe Bild), einen Ritter, einen Fußballspieler und ein Mädchen mit einer langen Haaren“. The generator draws them like the first three (75 new sprite files; the 60 existing ones are byte-identical) and gained a `back` layer for the long hair. Outfit list, picker names, asset manifest and licences, 20 new pixel baselines (chromium-desktop, win32).
