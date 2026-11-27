@@ -1,7 +1,7 @@
 # ADR-063: Last five versions of projects and custom levels
 
 **Status:** Accepted (2026-11-25; delegated to the coding agent and approved by the project owner – detailed decision within ADR-011 and `security-and-recovery.md`)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 Autosave (ADR-062) overwrites the current state. Learners and authors need a way back to an earlier state without a manual backup.

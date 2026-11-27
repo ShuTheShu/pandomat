@@ -1,7 +1,7 @@
 # ADR-099: Equivalence check for two acceptors
 
 **Status:** Accepted (2026-11-26; decision of the project owner in PD-034, implementation details by the coding agent)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 „Gleich oder verschieden?“ (same or different?) levels show two acceptors (PD-034). The learner either names a word on which they answer differently or claims „Sie sagen immer dasselbe“ (they always agree). The second claim must be checked for **all** words, not for a sample. The acceptor concept (§6) excludes the product automaton as a topic for learners; the owner allowed it as an internal method (concept Q7).

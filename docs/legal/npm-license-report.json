@@ -1,5 +1,5 @@
 {
-  "format": "panda-garden-npm-license-report",
+  "format": "pandomat-npm-license-report",
   "schemaVersion": 1,
   "policy": "ADR-027",
   "summary": {

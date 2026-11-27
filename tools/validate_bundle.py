@@ -36,7 +36,7 @@ ACTIONS = ('move', 'turnLeft', 'turnRight', 'pickBlossom', 'placeBlossom')
 DIRECTIONS = ('north', 'east', 'south', 'west')
 VECTORS = {'north': (0, -1), 'east': (1, 0), 'south': (0, 1), 'west': (-1, 0)}
 STOP = 'STOP'
-SCHEMA_BASE = 'https://panda-garden.invalid/schemas/'
+SCHEMA_BASE = 'https://pandomat.invalid/schemas/'
 ID_PATTERN = re.compile(r'^(?!(?:constructor|hasOwnProperty|isPrototypeOf|propertyIsEnumerable|toLocaleString|toString|valueOf)$)[A-Za-z0-9][A-Za-z0-9._-]{0,63}$')
 
 
@@ -748,7 +748,7 @@ def acceptors_equivalent(a, b, alphabet, stage):
 
 # ------------------------------------------------------------- task golden cases
 
-LEVEL_HEADER = {'format': 'panda-garden-level', 'schemaVersion': 1, 'revision': 1,
+LEVEL_HEADER = {'format': 'pandomat-level', 'schemaVersion': 1, 'revision': 1,
                 'metadata': {'title': 'Golden case', 'description': '', 'difficulty': 1}, 'testCases': []}
 
 
@@ -769,7 +769,7 @@ def golden_level(case, automata):
 def check_task_cases(validate):
     """fixtures/golden/task-cases.json (PD-034). Returns the number of cases per category."""
     g = read('fixtures/golden/task-cases.json')
-    assert_true(g['format'] == 'panda-garden-golden-task-cases', 'task cases format')
+    assert_true(g['format'] == 'pandomat-golden-task-cases', 'task cases format')
     automata = g['automata']
     for name, a in automata.items():
         if validate:
@@ -1082,7 +1082,7 @@ def main():
 
     # Automaton golden cases (validation and runs)
     ac = read('fixtures/golden/automaton-cases.json')
-    assert_true(ac['format'] == 'panda-garden-golden-automaton-cases', 'automaton cases format')
+    assert_true(ac['format'] == 'pandomat-golden-automaton-cases', 'automaton cases format')
     n_validation = n_runs = 0
     for c in ac['cases']:
         if validate:
@@ -1107,7 +1107,7 @@ def main():
 
     # Acceptor golden cases (PD-012): runs per help stage and validation
     acc = read('fixtures/golden/acceptor-cases.json')
-    assert_true(acc['format'] == 'panda-garden-golden-acceptor-cases', 'acceptor cases format')
+    assert_true(acc['format'] == 'pandomat-golden-acceptor-cases', 'acceptor cases format')
     for c in acc['cases']:
         if validate:
             validate('automaton-v1.schema.json', c['automaton'], c['id'])

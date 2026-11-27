@@ -26,7 +26,7 @@ No analytics, no telemetry, no third-party SDKs, no external fonts or CDNs. All 
 
 ## Profiles (PD-014, ADR-042)
 
-Profiles separate the data of several children on one device. They are **not access protection**: no password, anyone at the device can open any profile. Each profile has its own IndexedDB database (`panda-garden` for the first profile, `panda-garden-profile-<id>` for further ones). The list and the active profile are stored in `localStorage`. If the list is lost, the app finds existing profile databases again at startup (`indexedDB.databases()`, where available). Deleting a profile deletes its database; if it is open in another tab, the app reports this and deletes nothing.
+Profiles separate the data of several children on one device. They are **not access protection**: no password, anyone at the device can open any profile. Each profile has its own IndexedDB database (`pandomat` for the first profile, `pandomat-profile-<id>` for further ones). The list and the active profile are stored in `localStorage`. If the list is lost, the app finds existing profile databases again at startup (`indexedDB.databases()`, where available). Deleting a profile deletes its database; if it is open in another tab, the app reports this and deletes nothing.
 
 ## Data loss and recovery
 
@@ -35,7 +35,7 @@ Profiles separate the data of several children on one device. They are **not acc
 - **Damaged entries:** records that fail validation when loaded (including records whose ID names an `Object.prototype` member) are moved to a quarantine area, not deleted; the app still starts and offers to export the quarantine as a file (ADR-064).
 - **Programming errors:** an error while rendering a page shows a rescue screen instead of a blank page, with „Zur Startseite“ (To the start page), „Seite neu laden“ (Reload page) and „Backup exportieren“ (Export backup); the error is logged to the console. A failed start-up shows a screen that offers reloading (ADR-093).
 - **Persistent storage:** `navigator.storage.persist()` is requested (ADR-026); the result and a note on clearing browser data, uninstalling and switching devices are shown in the settings and before the first save.
-- **Backup:** a full backup (`.pgbackup.json`) is available at any time via the settings; the app does not nag, but shows the date of the last backup.
+- **Backup:** a full backup (`.pmbackup.json`) is available at any time via the settings; the app does not nag, but shows the date of the last backup.
 - **Migration and downgrade:** migrations run before the workspaces start; beforehand, an internal backup of the old database version is created automatically. A database newer than the app leads to read-only mode (ADR-065).
 
 ## Android

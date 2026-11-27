@@ -1,7 +1,7 @@
 # ADR-034: Test the selected world first, as an animated run
 
 **Status:** Accepted (2026-11-25; feedback and decision of the project owner on 2026-11-25, implementation details by the coding agent; replaces the learn flow of ADR-031)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 The project owner tried M5 and reported, among other things: the current world should be tested first and „Alle Welten testen“ (Test all worlds) only afterwards; tests should run animated; the speed should be adjustable. In M5 „Alle Welten testen“ ran headless and was always available.

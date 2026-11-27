@@ -17,4 +17,4 @@ A level is neither a UI screenshot nor an executable script. The available succe
 
 ## Export and reference solution
 
-`.pglevel.json` stores tasks/tests. `.pgpack.json` bundles levels. Learning progress and student programs are *not* in level packs. Built-in levels must be validated in the repo by a reference automaton in CI; custom levels without a reference transparently show „Lösbarkeit nicht bestätigt“ (Solvability not confirmed).
+`.pmlevel.json` stores tasks/tests. `.pmpack.json` bundles levels. Learning progress and student programs are *not* in level packs. Built-in levels must be validated in the repo by a reference automaton in CI; custom levels without a reference transparently show „Lösbarkeit nicht bestätigt“ (Solvability not confirmed).

@@ -1,7 +1,7 @@
 # ADR-018: Locally stored learning progress
 
 **Status:** Accepted (product/architecture decision, not proof of implementation)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 The application should work without sign-in or server. Learners still need a lasting overview of started and completed tasks.

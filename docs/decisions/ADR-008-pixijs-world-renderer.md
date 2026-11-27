@@ -1,7 +1,7 @@
 # ADR-008: PixiJS for the world view
 
 **Status:** Accepted (product/architecture decision, not proof of implementation)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 Small two-dimensional grid worlds should have smooth animations and their own high-quality illustration.

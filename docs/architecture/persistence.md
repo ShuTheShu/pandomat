@@ -15,16 +15,15 @@ and backup work. Main decisions: [ADR-011](../decisions/ADR-011-offline-first.md
 | Data | Storage | Code |
 |---|---|---|
 | Projects, custom levels, reference solutions, progress, earlier versions, quarantine, meta | IndexedDB, one database per profile | [`persistence/database.ts`](../../src/persistence/database.ts) |
-| Profile list and active profile | localStorage `panda-garden:profiles`, `panda-garden:active-profile` | [`platform/profiles.ts`](../../src/platform/profiles.ts) |
-| Flags (lesson seen, help seen, onboarding, reduced motion, more acceptor help) | localStorage `panda-garden:<profile scope><name>` | [`platform/preferences.ts`](../../src/platform/preferences.ts) |
+| Profile list and active profile | localStorage `pandomat:profiles`, `pandomat:active-profile` | [`platform/profiles.ts`](../../src/platform/profiles.ts) |
+| Flags (lesson seen, help seen, onboarding, reduced motion, more acceptor help) | localStorage `pandomat:<profile scope><name>` | [`platform/preferences.ts`](../../src/platform/preferences.ts) |
 | Built-in levels, path, lessons | shipped in the bundle, read-only | [`src/content/`](../../src/content/) |
 | Undo history, debugger runs, level session state | memory only | [`src/state/`](../../src/state/) |
 
 The profile list is in localStorage because the app must know which database to open before
 anything else starts. The first profile (`standard`) keeps the original database name
-`panda-garden`, so data from before profiles existed needs no migration; other profiles use
-`panda-garden-profile-<id>`. Stored names keep `panda-garden` although the app is now called
-„Pandomat“ (PD-043).
+`pandomat`, so data from before profiles existed needs no migration; other profiles use
+`pandomat-profile-<id>`.
 
 ### IndexedDB layout (database version 1)
 
@@ -85,7 +84,7 @@ sequenceDiagram
 - **Start-up failure.** A rejected bootstrap (a programming error or a broken browser store) shows
   a screen with „Seite neu laden“ instead of a blank page; there is no backup button, because the
   stores were never created ([ADR-093](../decisions/ADR-093-error-boundary-and-start-failure-screen.md)).
-- **Orphaned profiles.** If localStorage was cleared but `panda-garden-profile-*` databases still
+- **Orphaned profiles.** If localStorage was cleared but `pandomat-profile-*` databases still
   exist, `findOrphanedProfileIds` lists them again instead of losing them silently.
 - **Storage modes** (`StorageMode` in [`state/storage.ts`](../../src/state/storage.ts)):
   `writable`; `readOnly` when the database was written by a newer app version (`VersionError`):
@@ -229,7 +228,7 @@ file matches what the user sees, then serializes canonically and offers a downlo
 
 - `serializeDocument` ([`export.ts`](../../src/persistence/export.ts)) writes canonical JSON with
   two-space indentation; `fileName` builds `<slug>.<suffix>` from the title (ASCII, German umlauts
-  transliterated), for example `vor-dem-felsen.pglevel.json`.
+  transliterated), for example `vor-dem-felsen.pmlevel.json`.
 - `saveTextFile` ([`platform/files.ts`](../../src/platform/files.ts)) uses a Blob and a download link.
   The Android variant (Capacitor Filesystem and Share) is **planned**.
 - A full backup (`createBackup` in [`state/backup.ts`](../../src/state/backup.ts)) contains all

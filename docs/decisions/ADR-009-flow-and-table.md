@@ -1,7 +1,7 @@
 # ADR-009: React Flow and a synchronized transition table
 
 **Status:** Accepted (product/architecture decision, not proof of implementation)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 Graphical state diagrams are instructive but hard to edit on small touchscreens.

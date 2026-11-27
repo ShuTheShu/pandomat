@@ -8,7 +8,7 @@ import type { Level } from '../core/types'
 import type { ProgressRecord, ProjectDocument, ReferenceSolution } from './documents'
 import { readValue } from './import'
 
-export const DB_NAME = 'panda-garden'
+export const DB_NAME = 'pandomat'
 /** Version 1 of the database layout; a later version must add a backup before migrating (ADR-032). */
 export const DB_VERSION = 1
 /** Versions kept per project and custom level ("Frühere Version wiederherstellen"). */
@@ -34,7 +34,7 @@ export interface QuarantineEntry {
   readonly quarantinedAt: string
 }
 
-interface PandaGardenDB extends DBSchema {
+interface PandomatDB extends DBSchema {
   projects: { key: string; value: ProjectDocument }
   levels: { key: string; value: Level }
   references: { key: string; value: ReferenceSolution }
@@ -86,7 +86,7 @@ export interface OpenOptions {
 /** Validates one stored record; standalone references and progress use the backup schema. */
 function validateRecord(store: string, value: unknown): readonly Diagnostic[] {
   const backup = (part: Record<string, unknown>) => ({
-    format: 'panda-garden-backup',
+    format: 'pandomat-backup',
     schemaVersion: 1,
     createdAt: '2000-01-01T00:00:00Z',
     projects: [],
@@ -105,7 +105,7 @@ function validateRecord(store: string, value: unknown): readonly Diagnostic[] {
   return result.ok ? [] : result.diagnostics
 }
 
-type AnyDB = IDBPDatabase<PandaGardenDB>
+type AnyDB = IDBPDatabase<PandomatDB>
 
 /** Reads every data store; invalid records are moved to the quarantine (writable) or skipped. */
 async function readAll(db: AnyDB, now: () => string, writable: boolean): Promise<LoadedData> {
@@ -229,7 +229,7 @@ export async function openRepository(options: OpenOptions = {}): Promise<OpenRes
   const now = options.now ?? (() => new Date().toISOString())
   if (typeof indexedDB === 'undefined') return { mode: 'unavailable', reason: 'IndexedDB fehlt' }
   try {
-    const db = await openDB<PandaGardenDB>(name, DB_VERSION, {
+    const db = await openDB<PandomatDB>(name, DB_VERSION, {
       upgrade(database, oldVersion) {
         if (oldVersion < 1) {
           database.createObjectStore('projects', { keyPath: 'id' })

@@ -1,7 +1,7 @@
 # ADR-081: Four acceptor help stages, defined only in `acceptorRules(stage)`
 
 **Status:** Accepted (2026-11-26; concept accepted by the project owner, implementation details by the coding agent – implements PD-022)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 The owner's additions to the acceptor concept: at first an explicit end-of-word rule in every state, later implicit; later a silent no; at first the implicit action "forward" visible; a concept for switching easily (ADR-040).

@@ -1,7 +1,7 @@
 # ADR-014: License and asset governance
 
 **Status:** Accepted (product/architecture decision, not proof of implementation)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 Source code and assets should be created independently; many libraries and Android tools bring separate license obligations.

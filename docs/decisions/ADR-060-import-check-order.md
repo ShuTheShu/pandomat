@@ -1,7 +1,7 @@
 # ADR-060: Fixed check order for imported files
 
 **Status:** Accepted (2026-11-25; delegated to the coding agent and approved by the project owner – detailed decision within PD-007, ADR-021, ADR-025 and `security-and-recovery.md`)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 Imported files are untrusted. PD-007 requires the size check before `JSON.parse` and depth and counts before any further processing; ADR-021 requires standalone validators without `eval`.

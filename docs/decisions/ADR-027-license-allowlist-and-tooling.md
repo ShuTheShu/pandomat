@@ -1,7 +1,7 @@
 # ADR-027: License allowlist and checking tools
 
 **Status:** Accepted (2026-11-25; delegated to the coding agent and approved by the project owner – product/architecture decision, not proof of implementation)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 `license-policy.md` requires an automatic unknown/restricted check without defining the tool or the allowed licenses.

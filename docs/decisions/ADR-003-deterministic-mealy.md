@@ -1,7 +1,7 @@
 # ADR-003: Deterministic Mealy automata as the v1 model
 
 **Status:** Accepted (product/architecture decision, not proof of implementation)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 Learners should see directly how sensor inputs determine actions and next states depending on the state.

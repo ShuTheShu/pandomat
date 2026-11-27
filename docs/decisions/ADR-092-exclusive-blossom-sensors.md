@@ -1,7 +1,7 @@
 # ADR-092: „Auf Blüte“ and „Blüte?“ exclude each other
 
 **Status:** Accepted (2026-11-26; decision of the project owner, implementation by the coding agent; implements PD-033)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 Since the sensor „Blüte?“ (`blossomKind`, ADR-082) there are six sensors, but the schema allows five per state. The editor did not limit the selection: a state with all six sensors ran, was saved, failed the schema on the next start and was quarantined. Coverage also counted impossible combinations such as "no blossom, but a white one". The project owner decided: "Wir brauchen nie „Blüte?“ und „Auf Blüte“ gleichzeitig."

@@ -1,7 +1,7 @@
 # ADR-084: Resetting the learning path
 
 **Status:** Accepted (2026-11-26; wish of the project owner, implementation details by the coding agent – implements PD-025)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 The project owner wants to be able to reset the learning path. Until then progress was never deleted.

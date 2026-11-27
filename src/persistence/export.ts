@@ -70,9 +70,9 @@ export function fileName(title: string, kind: AnyDocument['kind']): string {
 }
 
 export function worldFile(world: WorldFile['world'], title?: string): WorldFile {
-  return { format: 'panda-garden-world', schemaVersion: 1, ...(title === undefined ? {} : { title }), world }
+  return { format: 'pandomat-world', schemaVersion: 1, ...(title === undefined ? {} : { title }), world }
 }
 
 export function packDocument(id: string, title: string, levels: readonly Level[]): PackDocument {
-  return { format: 'panda-garden-pack', schemaVersion: 1, id, title, levels }
+  return { format: 'pandomat-pack', schemaVersion: 1, id, title, levels }
 }

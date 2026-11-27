@@ -1,7 +1,7 @@
 # ADR-064: Quarantine instead of deleting invalid records
 
 **Status:** Accepted (2026-11-25; delegated to the coding agent and approved by the project owner – detailed decision within PD-008 and `security-and-recovery.md`)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 Records can fail validation when loading (damaged data, older bugs, manual edits). Deleting them would be silent data loss; using them would be unsafe.

@@ -27,7 +27,7 @@ const testCase = (overrides: Partial<TestCase> = {}): TestCase => ({
 })
 
 const level = (testCases: TestCase[]): Level => ({
-  format: 'panda-garden-level',
+  format: 'pandomat-level',
   schemaVersion: 1,
   id: 'custom-test',
   revision: 1,
@@ -112,7 +112,7 @@ describe('validateLevel (diagnostics §5)', () => {
 
 describe('acceptor levels and blossom kinds (PD-012)', () => {
   const acceptorLevel = (words: readonly WordEntry[]): Level => ({
-    format: 'panda-garden-level',
+    format: 'pandomat-level',
     schemaVersion: 1,
     id: 'acc',
     revision: 1,

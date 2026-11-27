@@ -1,10 +1,10 @@
 # ADR-025: File import and export on web and Android
 
 **Status:** Accepted (2026-11-25; delegated to the coding agent and approved by the project owner – product/architecture decision, not proof of implementation)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
-`.pgworld.json`, `.pglevel.json`, `.pgproject.json`, `.pgpack.json` and `.pgbackup.json` should be importable and exportable on all platforms; `mobile.md` left the Android implementation open.
+`.pmworld.json`, `.pmlevel.json`, `.pmproject.json`, `.pmpack.json` and `.pmbackup.json` should be importable and exportable on all platforms; `mobile.md` left the Android implementation open.
 
 ## Decision
 - **Import** everywhere via `<input type="file" accept=".json,application/json">`; in the Capacitor WebView this opens the system file picker. Then the size check before `JSON.parse` (PD-007), schema, migration, semantics, conflict dialog.

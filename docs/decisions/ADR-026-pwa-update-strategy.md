@@ -1,7 +1,7 @@
 # ADR-026: PWA, service worker and updates
 
 **Status:** Accepted (2026-11-25; delegated to the coding agent and approved by the project owner – product/architecture decision, not proof of implementation)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 ADR-011 requires a service worker update strategy and data migrations; an automatic reload during editing could interrupt work.

@@ -7,9 +7,9 @@ export interface LevelRef {
   readonly revision: number
 }
 
-/** `.pgworld.json` */
+/** `.pmworld.json` */
 export interface WorldFile {
-  readonly format: 'panda-garden-world'
+  readonly format: 'pandomat-world'
   readonly schemaVersion: 1
   readonly title?: string
   readonly world: World
@@ -21,11 +21,11 @@ export interface GraphNodePosition {
 }
 
 /**
- * `.pgproject.json` and the stored working state: a sandbox project has a world, a level project
+ * `.pmproject.json` and the stored working state: a sandbox project has a world, a level project
  * references its level. The graph layout is UI data and never part of the automaton (ADR-022).
  */
 export interface ProjectDocument {
-  readonly format: 'panda-garden-project'
+  readonly format: 'pandomat-project'
   readonly schemaVersion: 1
   readonly id: string
   readonly title: string
@@ -48,9 +48,9 @@ export interface ProjectDocument {
   }
 }
 
-/** `.pgpack.json` – an ordered collection of levels without learning results (PROG-08). */
+/** `.pmpack.json` – an ordered collection of levels without learning results (PROG-08). */
 export interface PackDocument {
-  readonly format: 'panda-garden-pack'
+  readonly format: 'pandomat-pack'
   readonly schemaVersion: 1
   readonly id: string
   readonly title: string
@@ -71,9 +71,9 @@ export interface ReferenceSolution {
   readonly automaton: Automaton
 }
 
-/** `.pgbackup.json` – projects, custom levels, reference solutions and progress; not a level pack. */
+/** `.pmbackup.json` – projects, custom levels, reference solutions and progress; not a level pack. */
 export interface BackupDocument {
-  readonly format: 'panda-garden-backup'
+  readonly format: 'pandomat-backup'
   readonly schemaVersion: 1
   readonly createdAt: string
   readonly appVersion?: string
@@ -99,11 +99,11 @@ export type AnyDocument = {
 
 /** `format` value per kind; used to detect the kind of an imported file. */
 export const FORMATS = {
-  world: 'panda-garden-world',
-  level: 'panda-garden-level',
-  project: 'panda-garden-project',
-  pack: 'panda-garden-pack',
-  backup: 'panda-garden-backup',
+  world: 'pandomat-world',
+  level: 'pandomat-level',
+  project: 'pandomat-project',
+  pack: 'pandomat-pack',
+  backup: 'pandomat-backup',
 } as const satisfies Record<DocumentKind, string>
 
 /** Highest schema version this app reads per kind; higher versions are rejected (ADR-021). */
@@ -117,9 +117,9 @@ export const SCHEMA_VERSIONS = {
 
 /** File name suffix per kind (level-and-project-model.md §8). */
 export const FILE_SUFFIXES = {
-  world: '.pgworld.json',
-  level: '.pglevel.json',
-  project: '.pgproject.json',
-  pack: '.pgpack.json',
-  backup: '.pgbackup.json',
+  world: '.pmworld.json',
+  level: '.pmlevel.json',
+  project: '.pmproject.json',
+  pack: '.pmpack.json',
+  backup: '.pmbackup.json',
 } as const satisfies Record<DocumentKind, string>

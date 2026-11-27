@@ -1,7 +1,7 @@
 # ADR-097: Start from the program of a previous level
 
 **Status:** Accepted (2026-11-26; decision of the project owner in PD-034, implementation details by the coding agent)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 „Baue weiter“ (build on it) levels continue the learner's own program of a didactic predecessor (PD-034; backlog item „mehrstufige Aufgaben“). The learner may not have solved the predecessor, may have changed it since, or may skip around the path (PD-008: every level is open). The check must stay a pure function of its inputs.

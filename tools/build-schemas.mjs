@@ -10,7 +10,7 @@ import standaloneCode from 'ajv/dist/standalone/index.js'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const schemaDir = join(root, 'fixtures', 'schemas')
 const outDir = join(root, 'src', 'persistence', 'generated')
-const BASE = 'https://panda-garden.invalid/schemas/'
+const BASE = 'https://pandomat.invalid/schemas/'
 
 /** Exported validator name -> schema file; one per exchange format (level-and-project-model.md §8). */
 const ENTRIES = {

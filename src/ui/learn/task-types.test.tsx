@@ -37,7 +37,7 @@ const walker: Automaton = {
   ],
 }
 const level = (id: string, fields: Partial<Level>): Level => ({
-  format: 'panda-garden-level',
+  format: 'pandomat-level',
   schemaVersion: 1,
   id,
   revision: 1,

@@ -1,7 +1,7 @@
 # ADR-035: The learning path is data, with optional branches
 
 **Status:** Accepted (2026-11-26; requirements of the project owner on 2026-11-26, implementation details by the coding agent; extends PD-008 and ADR-031; amended by ADR-102 on 2026-11-26)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 The app targets children aged 10 and up. For milestone M6.5 the project owner required, among other things: children must be able to complete the learning path **alone**; the learning path is shown **as a path**, and levels can later be added or removed without laborious graphics changes; **optional, harder levels** using the learned techniques branch off the main path. All further details were left to the coding agent ("triff sinnvolle Entscheidungen" – make sensible decisions).

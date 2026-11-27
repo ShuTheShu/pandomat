@@ -1,7 +1,7 @@
 # ADR-062: Autosave per document with a short debounce
 
 **Status:** Accepted (2026-11-25; delegated to the coding agent and approved by the project owner – detailed decision within ADR-011, ADR-024 and ADR-026)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 ADR-011 requires autosave to avoid data loss; ADR-024 relies on autosave ("there are no unsaved changes"). When and how often to write was open.

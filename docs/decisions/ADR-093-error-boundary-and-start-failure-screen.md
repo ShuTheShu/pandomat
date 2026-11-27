@@ -1,7 +1,7 @@
 # ADR-093: Error boundary and start-up failure screen
 
 **Status:** Accepted (2026-11-26; coding agent, after the repository review)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 The coding guidelines (§4) require that programming errors are caught at the app boundary, shown with a hint and never swallowed. The app had no React error boundary, and the start-up promise in `src/app/main.tsx` had no rejection handler: any exception while rendering or starting left a blank page. A level imported with the id `constructor` showed that one bad record could blank the learning path on every start.

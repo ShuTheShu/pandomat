@@ -1,7 +1,7 @@
 # ADR-019: Project structure and module boundaries
 
 **Status:** Accepted (2026-11-25; delegated to the coding agent and approved by the project owner – product/architecture decision, not proof of implementation)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 ADR-002 requires a framework-free core engine, `AGENTS.md` names `core` and `simulation`, and `architecture.md` only names layers. Without fixed directories, module boundaries cannot be checked and coding guidelines cannot be written.

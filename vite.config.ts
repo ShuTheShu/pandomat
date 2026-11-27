@@ -33,7 +33,7 @@ export const CONTENT_SECURITY_POLICY = [
 
 function contentSecurityPolicy(): Plugin {
   return {
-    name: 'panda-garden-csp',
+    name: 'pandomat-csp',
     apply: 'build',
     transformIndexHtml: () => [
       {
@@ -46,7 +46,7 @@ function contentSecurityPolicy(): Plugin {
 }
 
 export default defineConfig({
-  // Relative asset paths: the static build runs under any path, e.g. https://example.org/panda-garden/
+  // Relative asset paths: the static build runs under any path, e.g. https://example.org/pandomat/
   // (deployment.md). Routes live in the hash, so the document URL never changes below the base.
   base: './',
   plugins: [

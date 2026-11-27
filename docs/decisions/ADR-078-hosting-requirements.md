@@ -1,7 +1,7 @@
 # ADR-078: Hosting requirements without choosing a provider
 
 **Status:** Accepted (2026-11-26; coding agent on behalf of the project owner, who released M7: „triff sinnvolle Entscheidungen“ – make sensible decisions; amended by PD-040 on 2026-11-27)  
-**Applies to:** Panda Garden v1, web/PWA
+**Applies to:** Pandomat v1, web/PWA
 
 ## Context
 M7 prepares the publication of the web version. ADR-033 leaves `frame-ancestors` and other headers to the hosting configuration. The hosting provider has not been decided.

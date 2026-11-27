@@ -1,7 +1,7 @@
 # ADR-089: Tasks of an introduction and golden introductions
 
 **Status:** Accepted (2026-11-26; wish of the project owner, implementation details by the coding agent – implements PD-031)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 Wishes of the project owner after ADR-047: when an introduction is opened in the learning book, its tasks appear below with their status. When all tasks of an introduction are done, it turns golden in the overview. Bonus tasks are not needed for that, but they appear.

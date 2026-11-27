@@ -1,4 +1,4 @@
-// Full local backup (`.pgbackup.json`, ADR-018): own projects, custom levels with their reference
+// Full local backup (`.pmbackup.json`, ADR-018): own projects, custom levels with their reference
 // solutions and all progress. A backup is not a level pack.
 import type { BackupDocument, ProgressRecord } from '../persistence/documents'
 import type { LevelLibraryStore } from './level-library'
@@ -15,7 +15,7 @@ export function createBackup(sources: BackupSources, createdAt: string, appVersi
   const { library, projects, progress } = sources
   const progressRecords: ProgressRecord[] = Object.values(progress.entries).map((e) => ({ ...e }))
   return {
-    format: 'panda-garden-backup',
+    format: 'pandomat-backup',
     schemaVersion: 1,
     createdAt,
     ...(appVersion === undefined ? {} : { appVersion }),

@@ -1,7 +1,7 @@
 # ADR-088: The learning book lists all introductions
 
 **Status:** Accepted (2026-11-26; wish of the project owner, implementation details by the coding agent – implements PD-030)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 Wish of the project owner after ADR-047: all introductions together should appear like a book under a menu item of their own.

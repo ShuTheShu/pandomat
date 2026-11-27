@@ -78,7 +78,7 @@ test('a backup restores everything in a fresh browser; importing it again finds 
   const download = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Backup exportieren' }).click()
   const file = await (await download).path()
-  expect((await download).suggestedFilename()).toMatch(/^pandomat-backup-\d{4}-\d{2}-\d{2}\.pgbackup\.json$/)
+  expect((await download).suggestedFilename()).toMatch(/^pandomat-backup-\d{4}-\d{2}-\d{2}\.pmbackup\.json$/)
   await expect(page.getByText('Letztes Backup:')).toBeVisible()
 
   // Same browser: every item is identical, nothing is overwritten.
@@ -119,7 +119,7 @@ test('a custom level is exported, deleted and imported again unchanged (EDIT-05)
 
   const download = page.waitForEvent('download')
   await page.getByRole('button', { name: '„Mein Exportlevel“ exportieren' }).click()
-  expect((await download).suggestedFilename()).toBe('mein-exportlevel.pglevel.json')
+  expect((await download).suggestedFilename()).toBe('mein-exportlevel.pmlevel.json')
   const file = await (await download).path()
 
   page.once('dialog', (d) => void d.accept())
@@ -150,7 +150,7 @@ test('broken and foreign files are rejected with a clear message', async ({ page
   await input.setInputFiles({
     name: 'fremd.json',
     mimeType: 'application/json',
-    buffer: Buffer.from(JSON.stringify({ format: 'panda-garden-project', schemaVersion: 1 })),
+    buffer: Buffer.from(JSON.stringify({ format: 'pandomat-project', schemaVersion: 1 })),
   })
   await expect(page.getByRole('alert')).toContainText('Unbekanntes Format')
   await expect(page.getByRole('region', { name: 'Import prüfen' })).toHaveCount(0)

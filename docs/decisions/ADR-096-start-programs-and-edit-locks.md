@@ -1,7 +1,7 @@
 # ADR-096: Start programs and edit locks
 
 **Status:** Accepted (2026-11-26; decision of the project owner in PD-034, implementation details by the coding agent)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 „Finde den Fehler“ (find the bug), „Ergänze das Programm“ (complete the program) and „Baue weiter“ (build on it) give the learner a program to start from (PD-034). Some of them must keep parts of it unchanged: the locked first state of a completion task, or „only the Ja-Zustände may change“ in a complement task. Locks must hold in the editor and also for imported projects.

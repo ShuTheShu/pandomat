@@ -3,7 +3,7 @@
 **Status:** Superseded by [ADR-091](ADR-091-action-sequences-and-one-action-level-rule.md) (2026-11-26). Originally accepted 2026-11-26 (requirement of the project owner, implementation details by the coding agent; extended ADR-003, ADR-007 and ADR-035, introduced PD-011).
 
 > The project owner reversed the general rule the same day: rules hold action sequences again; one action per rule is now a rule a level can set (`maxActionsPerRule`). The split command and the diagnostic `MULTIPLE_ACTIONS` described below remain in use for such levels.  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 Feedback of the project owner on the release candidate `1.0.0-rc.1`: „Es wäre interessanter, wenn an jeder Kante nur genau eine Aktion stehen kann. Das entschlackt auch die UI.“ (It would be more interesting if each edge could carry exactly one action. That also slims down the UI.) Details were left to the coding agent („triff sinnvolle Entscheidungen“ – make sensible decisions).

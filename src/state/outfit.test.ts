@@ -54,7 +54,7 @@ describe('panda outfit (PD-042)', () => {
   })
 
   it('falls back to the classic panda for an unknown stored value', () => {
-    localStorage.setItem(`panda-garden:${OUTFIT_PREFERENCE}`, 'astronaut-from-the-future')
+    localStorage.setItem(`pandomat:${OUTFIT_PREFERENCE}`, 'astronaut-from-the-future')
     expect(createOutfitStore().getState().outfit).toBe('classic')
   })
 })

@@ -1,7 +1,7 @@
 # ADR-076: Technical terms stay and are explained in a glossary
 
 **Status:** Accepted (2026-11-26; decision of the project owner, implementation details by the coding agent)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 Words like „Zustand“ (state), „Sensor“ or „Bedingung“ (condition) are hard for children. The M6.5 brief decided: **technical terms stay** and are explained.

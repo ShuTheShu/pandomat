@@ -1,7 +1,7 @@
 # ADR-038: Scrolling the page takes precedence over zooming world and diagram
 
 **Status:** Accepted (2026-11-26; feedback of the project owner on `1.0.0-rc.1` and notes from a test with a child, implementation details by the coding agent – implements PD-028; changes the camera input of ADR-029)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 - Feedback of the project owner (2026-11-26): when the mouse is over the world or the state diagram, the mouse wheel zooms instead of scrolling the page. That is confusing.

@@ -1,7 +1,7 @@
 # ADR-072: Direct-control levels with difficulty 0
 
 **Status:** Accepted (2026-11-26; requirement of the project owner, implementation details by the coding agent; amended by ADR-037)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 M6.5 brief: some levels with **difficulty 0** – no automaton, only direct control. Later levels no longer need direct control.

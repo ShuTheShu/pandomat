@@ -67,7 +67,7 @@ const packages = all
 const violations = findViolations(packages, exceptions)
 
 const report = {
-  format: 'panda-garden-npm-license-report',
+  format: 'pandomat-npm-license-report',
   schemaVersion: 1,
   policy: 'ADR-027',
   summary: Object.fromEntries(

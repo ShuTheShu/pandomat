@@ -1,7 +1,7 @@
 # ADR-013: German first, localizable by structure
 
 **Status:** Accepted (product/architecture decision, not proof of implementation)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 The first user group is German-language teaching; future translations should not require UI rework.

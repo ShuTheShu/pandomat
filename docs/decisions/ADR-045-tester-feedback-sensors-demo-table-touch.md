@@ -1,7 +1,7 @@
 # ADR-045: Sensors and actions are introduced step by step along the learning path
 
 **Status:** Accepted (2026-11-26, extended 2026-11-26; notes of the project owner from a test with a child and later wishes of the owner, implementation details by the coding agent – implements PD-015)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 - Notes from a test with a child (2026-11-26): the sensors confuse at the beginning. They should be hidden in the first levels and then introduced one after another.

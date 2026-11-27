@@ -35,7 +35,7 @@ const tc = (id: string, overrides: Partial<TestCase> = {}): TestCase => ({
 })
 
 const level = (testCases: TestCase[]): Level => ({
-  format: 'panda-garden-level',
+  format: 'pandomat-level',
   schemaVersion: 1,
   id: 'custom-checker',
   revision: 3,

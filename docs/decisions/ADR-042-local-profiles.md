@@ -1,16 +1,16 @@
 # ADR-042: Local profiles – one IndexedDB database per profile
 
 **Status:** Accepted (2026-11-26; wish of the project owner, implementation details by the coding agent; extends ADR-011, ADR-018, ADR-026 and ADR-032, implements PD-014)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
-The project owner wants several profiles on the same PC. So far the app had exactly one local data set: one IndexedDB database `panda-garden` and flags in `localStorage`.
+The project owner wants several profiles on the same PC. So far the app had exactly one local data set: one IndexedDB database `pandomat` and flags in `localStorage`.
 
 ## Decision
 - Every profile has its own IndexedDB database.
-  - The first profile (`standard`) keeps `panda-garden`. Existing data thus belong to the first profile without migration.
-  - Further profiles are called `panda-garden-profile-<uuid>`.
-- The list and the active profile are stored in `localStorage` (`panda-garden:profiles`, `panda-garden:active-profile`), because the app must know before anything else which database to open (`state/bootstrap.ts`).
+  - The first profile (`standard`) keeps `pandomat`. Existing data thus belong to the first profile without migration.
+  - Further profiles are called `pandomat-profile-<uuid>`.
+- The list and the active profile are stored in `localStorage` (`pandomat:profiles`, `pandomat:active-profile`), because the app must know before anything else which database to open (`state/bootstrap.ts`).
   - Faulty entries are ignored. The first profile always exists.
   - Databases without a list entry are taken up again at start (`findOrphanedProfileIds`).
 - **Switching:** the app writes everything pending (`storageController().flush()`), sets the active profile and reloads. The stores are singletons created once from the loaded data (ADR-026). A reload safely separates the data of two profiles; no component can still hold data of the old profile.

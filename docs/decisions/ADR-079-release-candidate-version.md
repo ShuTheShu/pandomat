@@ -1,7 +1,7 @@
 # ADR-079: The first complete web version is `1.0.0-rc.1`
 
 **Status:** Accepted (2026-11-26; coding agent on behalf of the project owner, who released M7: „triff sinnvolle Entscheidungen“ – make sensible decisions)  
-**Applies to:** Panda Garden v1, web/PWA
+**Applies to:** Pandomat v1, web/PWA
 
 ## Context
 M7 completes the web/PWA version. Not all release conditions can be met in this environment: there is no GitHub remote for a first CI run, and a manual screen-reader pass is not possible.

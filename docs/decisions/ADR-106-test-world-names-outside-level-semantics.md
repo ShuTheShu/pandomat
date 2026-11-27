@@ -1,7 +1,7 @@
 # ADR-106: Test-world names are not part of the level semantics
 
 **Status:** Accepted (2026-11-26; delegated to the coding agent by the project owner, PD-038)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 PD-038 renames „Welt“ (world) to „Garten“ (garden) everywhere in the app, including the names of the test worlds of the built-in levels („Hauptwelt“ → „Hauptgarten“ (main garden), „Testwelt 2“ → „Testgarten 2“ (test garden 2)). `levelSemantics` (ADR-055) compared the whole test case, its `name` included. A rename would therefore count as a change of the success rules: every built-in level would need a new revision, and every learner would see „Neue Version verfügbar – erneut lösen“ (new version available – solve again) for levels whose worlds, goals and limits did not change. Custom levels would get a new revision for a renamed test world in the level editor, too.

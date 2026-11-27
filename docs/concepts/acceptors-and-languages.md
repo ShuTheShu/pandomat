@@ -362,7 +362,7 @@ Proposal for an acceptor level:
 
 ```json
 {
-  "format": "panda-garden-level", "schemaVersion": 2,
+  "format": "pandomat-level", "schemaVersion": 2,
   "id": "L37-gerade-bluetenzahl", "revision": 1, "mode": "acceptor",
   "metadata": { "title": "Gerade viele Blüten", "difficulty": 3,
                 "description": "Sag Ja, wenn im Beet gerade viele Blüten liegen.",

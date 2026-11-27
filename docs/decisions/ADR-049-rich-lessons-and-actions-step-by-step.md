@@ -1,7 +1,7 @@
 # ADR-049: Every introduction has its own motivating text and figures from the real game graphics
 
 **Status:** Accepted (2026-11-26; wishes of the project owner, implementation details by the coding agent – implements PD-019)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 Feedback of the project owner on the introductions:

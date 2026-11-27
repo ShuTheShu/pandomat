@@ -2,12 +2,12 @@
 // IndexedDB database; the list of profiles and the active one live in localStorage, because the app
 // must know which database to open before anything else starts. The first profile keeps the
 // original database name, so existing data needs no migration.
-const LIST_KEY = 'panda-garden:profiles'
-const ACTIVE_KEY = 'panda-garden:active-profile'
-const DATABASE_PREFIX = 'panda-garden-profile-'
+const LIST_KEY = 'pandomat:profiles'
+const ACTIVE_KEY = 'pandomat:active-profile'
+const DATABASE_PREFIX = 'pandomat-profile-'
 
 export const DEFAULT_PROFILE_ID = 'standard'
-export const DEFAULT_DATABASE = 'panda-garden'
+export const DEFAULT_DATABASE = 'pandomat'
 export const PROFILE_NAME_MAX = 30
 export const PROFILES_MAX = 20
 

@@ -1,7 +1,7 @@
 # ADR-103: Program editor and debugger after the tester feedback of 2026-11-26
 
 **Status:** Accepted (2026-11-26; decisions delegated to the coding agent by the project owner – "make sensible decisions yourself")  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 A round of tester feedback (items #6, #7, #17, #18, #23 and #27 of the German feedback list) found six problems in the program editor and the debugger. Each section below records one decision with its reason; the game semantics stay unchanged: a rule's actions still run as **one** atomic step with the sensors read before the first action (`game-semantics.md` §6, PD-011).

@@ -1,7 +1,7 @@
 # ADR-102: Learn flow after tester feedback – page kinds, scroll position, optional guides and demo, task on top
 
 **Status:** Accepted (2026-11-26; tester feedback relayed by the project owner, who asked the coding agent to "make sensible decisions"; implements PD-035)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 A tester went through the learning path and reported, among other things (numbers of the feedback list):

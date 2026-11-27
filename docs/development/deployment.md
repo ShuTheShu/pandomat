@@ -3,7 +3,7 @@
 **Status:** Normative for every publication of the web version (ADR-033, ADR-078, PD-040). No provider is required: Pandomat runs on any static web server with HTTPS, also on one that does not let you set HTTP headers (for example GitHub Pages). Schools may host an unmodified copy themselves (PD-039, PD-040).
 
 ## What is served
-`pnpm build` produces `dist/`: purely static files (HTML, JS, CSS, SVG, PNG, web app manifest, service worker `sw.js`). There is no backend, no database on the server, and no runtime configuration. The app runs under any path, for example under `https://example.org/panda-garden/`: the build uses relative URLs (Vite `base: './'`, ADR-094), so scripts, styles, icons, the manifest and the service worker load relative to the page, and the manifest's `start_url` and `scope` are relative (`.`). The service worker's scope is the directory of the page. Verified by serving `dist/` under `/panda-garden/`.
+`pnpm build` produces `dist/`: purely static files (HTML, JS, CSS, SVG, PNG, web app manifest, service worker `sw.js`). There is no backend, no database on the server, and no runtime configuration. The app runs under any path, for example under `https://example.org/pandomat/`: the build uses relative URLs (Vite `base: './'`, ADR-094), so scripts, styles, icons, the manifest and the service worker load relative to the page, and the manifest's `start_url` and `scope` are relative (`.`). The service worker's scope is the directory of the page. Verified by serving `dist/` under `/pandomat/`.
 
 ## Required
 1. **HTTPS** (or `http://localhost` on the same computer). Service worker, persistent storage, and installation as an app only work in a secure context.
@@ -45,7 +45,7 @@ Allowed (PD-040). Browsers give an embedded app **its own storage per embedding 
 
 ## Hosting it yourself (schools)
 1. Get the files: build them with `pnpm build` (prerequisites in [`environment.md`](environment.md)) and take the contents of `dist/`.
-2. Copy them unchanged into a folder of a web server with HTTPS, for example `https://schule.example/panda-garden/`. Any static web server works: the school's server, a web hosting package, or GitHub Pages.
+2. Copy them unchanged into a folder of a web server with HTTPS, for example `https://schule.example/pandomat/`. Any static web server works: the school's server, a web hosting package, or GitHub Pages.
 3. For a single computer without a server: run a local web server in the `dist/` folder, for example `python -m http.server 8080`, and open `http://localhost:8080/`. `localhost` counts as secure, so offline use works too.
 4. Run the checks below.
 
@@ -57,12 +57,12 @@ The examples show the principle; they are **not** tested against a real server.
 **nginx**
 
 ```nginx
-location /panda-garden/ {
+location /pandomat/ {
   add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" always;
   add_header X-Content-Type-Options nosniff always;
   add_header Referrer-Policy no-referrer always;
   location ~ (index\.html|sw\.js|registerSW\.js|manifest\.webmanifest)$ { add_header Cache-Control "no-cache"; }
-  location /panda-garden/assets/ { add_header Cache-Control "public, max-age=31536000, immutable"; }
+  location /pandomat/assets/ { add_header Cache-Control "public, max-age=31536000, immutable"; }
 }
 ```
 

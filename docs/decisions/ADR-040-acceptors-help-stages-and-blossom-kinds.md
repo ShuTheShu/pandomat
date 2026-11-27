@@ -1,7 +1,7 @@
 # ADR-040: The acceptor is a restricted automaton of the same engine
 
 **Status:** Accepted (2026-11-26; concept `docs/concepts/acceptors-and-languages.md` accepted by the project owner, implementation details by the coding agent; extends ADR-003, ADR-004 and ADR-015, implements PD-012)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 The project owner accepted the concept for acceptors, words and languages with its recommendations and added: longer words; a sensor „Blüte?“ (Blossom?) with more than two answers; at first an explicit end-of-word rule in every state, later implicit; later a silent no; at first the implicit action "forward" visible; a concept for switching easily. Then came the order: „Bitte setze das entsprechend um.“ (Please implement it accordingly.)

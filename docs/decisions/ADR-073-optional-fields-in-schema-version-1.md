@@ -1,7 +1,7 @@
 # ADR-073: New optional format fields stay in schema version 1 until 1.0 is published
 
 **Status:** Accepted (2026-11-26; coding agent within the briefs of the project owner; recorded in PD-012)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 ADR-012 and ADR-021 version every format with an integer `schemaVersion` and require migrations. M6.5 and later rounds added fields (`mode`, `metadata.story`, difficulty 0, acceptor fields, `blossoms[].kind`, `guide`). Version 1.0 has not been published; only the local release candidate `1.0.0-rc.1` exists.

@@ -1,7 +1,7 @@
 // Small local preferences (e.g. "onboarding seen", PD-009). Uses localStorage where available;
 // failures never break the app. Learning preferences belong to the active profile (PD-014); device
 // preferences such as "Bewegung reduzieren" hold for everyone at this device.
-const PREFIX = 'panda-garden:'
+const PREFIX = 'pandomat:'
 
 let profileScope = ''
 

@@ -1,7 +1,7 @@
 # ADR-033: Content Security Policy without `unsafe-eval`
 
 **Status:** Accepted (2026-11-25; delegated to the coding agent and approved by the project owner – detailed decision within ADR-021, ADR-026, ADR-027 and `security-and-recovery.md`, not proof of implementation; amended by PD-040 on 2026-11-27)  
-**Applies to:** Panda Garden v1 (web/PWA build)
+**Applies to:** Pandomat v1 (web/PWA build)
 
 ## Context
 `security-and-recovery.md` names a target CSP without `unsafe-eval`. ADR-021 already generates validators as standalone code for this reason. The practical consequences for the rest of the build were open.

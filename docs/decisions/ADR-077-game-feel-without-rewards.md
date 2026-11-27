@@ -1,7 +1,7 @@
 # ADR-077: Game feel without rewards – reactions, paw trail and confetti, no sounds
 
 **Status:** Accepted (2026-11-26; requirements of the project owner, implementation details by the coding agent – implements PD-021)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 M6.5 brief: **no rewards** (PD-021, formerly PD-009: no points, stars, timing, leaderboards), **no sounds yet**; also wanted: child-friendly feedback, a paw trail, one line of story per level and a clearer celebration on completion.

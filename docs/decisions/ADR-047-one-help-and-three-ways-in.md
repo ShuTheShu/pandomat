@@ -1,7 +1,7 @@
 # ADR-047: One „Hilfe“ (Help) button per level that asks what kind of help is needed
 
 **Status:** Accepted (2026-11-26, after several feedback rounds on 2026-11-26; wishes and decisions of the project owner, implementation details by the coding agent – implements PD-017; amended by ADR-102 on 2026-11-26)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 During 2026-11-26 the help inside levels grew in several steps: a program help above table and graph (ADR-038), the button „Was muss ich jetzt tun?“ (What do I do now?, ADR-041), a quieter button after a test with a child (ADR-045) and the program help opening only once (ADR-044). Then the owner reported:

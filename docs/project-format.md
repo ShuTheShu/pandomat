@@ -1,6 +1,6 @@
 # Versioned exchange formats v1
 
-File extensions and `format` identifiers: `panda-garden-world`, `panda-garden-level`, `panda-garden-project`, `panda-garden-pack`, `panda-garden-backup`. All have `schemaVersion: 1` and must be validated with JSON schemas. The identifiers keep the working title `panda-garden` although the app is called „Pandomat“ (PD-043), so files exported earlier stay valid.
+File extensions and `format` identifiers: `pandomat-world`, `pandomat-level`, `pandomat-project`, `pandomat-pack`, `pandomat-backup`. All have `schemaVersion: 1` and must be validated with JSON schemas.
 
 World: `width`, `height`, `topology: 'torus'`, `panda: {x,y,direction}`, arrays `rocks`, `bonsais`, `blossoms` with coordinate objects or an equivalent, unambiguously documented schema; decoration separate. Minimum size 3 × 3.
 

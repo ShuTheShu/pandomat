@@ -1,7 +1,7 @@
 # ADR-066: Import review – keep existing data by default
 
 **Status:** Accepted (2026-11-25; delegated to the coding agent and approved by the project owner – detailed decision within PD-004, PD-008 and ADR-018)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 PD-004 and ADR-018 forbid silently overwriting existing data on import; conflicts must be shown and resolved.

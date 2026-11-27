@@ -1,7 +1,7 @@
 # ADR-104: One question card, „Erst alle, dann Lauf“, and cells chosen on the world
 
 **Status:** Accepted (2026-11-26; project owner decided „Erst alle, dann Lauf“ in PD-036, the details by the coding agent)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 Testers of the „Was passiert?“ (What happens?) levels reported (PD-036): after the first „Prüfen“ (check) the run was shown, so the remaining questions were trivial; „Nächste Frage“ (next question) was not green although green always means "go on here"; and choosing a cell with the selects „Spalte“ (column) and „Zeile“ (row) was confusing, because the origin was unclear and counting started at 0. The project owner decided: all questions on one card, answer all first, one „Prüfen“ for all, only then the run. How „Ich weiß es nicht – zeig es mir“ (I don't know – show me), retries, questions about different test worlds and the tap on the world fit together was left to the coding agent.

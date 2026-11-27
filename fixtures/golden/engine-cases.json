@@ -1,5 +1,5 @@
 {
-  "format": "panda-garden-golden-engine-cases",
+  "format": "pandomat-golden-engine-cases",
   "schemaVersion": 1,
   "note": "Acceptance fixtures only. The future TypeScript engine must implement these; no app tests have yet run.",
   "cases": [

@@ -62,7 +62,7 @@ describe('content hashes (ADR-020)', () => {
     const reversed: World = { ...world, rocks: [...world.rocks].reverse() }
     expect(await worldHash(reversed)).toBe(await worldHash(world))
     const level = (w: World): Level => ({
-      format: 'panda-garden-level',
+      format: 'pandomat-level',
       schemaVersion: 1,
       id: 'L',
       revision: 1,

@@ -120,7 +120,7 @@ export function projectDocument(fields: {
   const automaton: Automaton = fields.program.automaton
   const nodes = fields.program.layout
   return {
-    format: 'panda-garden-project',
+    format: 'pandomat-project',
     schemaVersion: 1,
     id: fields.id,
     title: fields.title,

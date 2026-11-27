@@ -1,7 +1,7 @@
 # ADR-023: Lightweight typed i18n layer without a library
 
 **Status:** Accepted (2026-11-25; delegated to the coding agent and approved by the project owner – product/architecture decision, not proof of implementation)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 ADR-013 requires stable keys, missing keys as CI errors, and central plural and number formatting; v1 has German only. No i18n library had been chosen.

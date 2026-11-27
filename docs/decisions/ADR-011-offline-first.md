@@ -1,7 +1,7 @@
 # ADR-011: Offline-first with IndexedDB
 
 **Status:** Accepted (product/architecture decision, not proof of implementation)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 The learning environment should be usable in classrooms independently of network and user accounts.

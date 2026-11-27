@@ -1,7 +1,7 @@
 # ADR-054: Built-in levels live in the module `content`
 
 **Status:** Accepted (2026-11-25; delegated to the coding agent and approved by the project owner – detailed decision within PD-003, PD-008, ADR-017 and ADR-019)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 PD-008 requires a shipped learning path, PD-003/ADR-017 a reference run for every bundled level. It was open where the built-in levels live in the code and how they relate to the golden fixtures.

@@ -1,7 +1,7 @@
 # ADR-050: Edge strip that explains the torus
 
 **Status:** Accepted (2026-11-25; delegated to the coding agent and approved by the project owner – detailed decision within PD-001 and ADR-005)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 PD-001 requires the world view and the world editor to explain the wrap-around behavior; a visible border must not suggest a wall. The form of that explanation was open.

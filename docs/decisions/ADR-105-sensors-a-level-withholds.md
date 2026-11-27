@@ -1,7 +1,7 @@
 # ADR-105: Sensors a level withholds (`allowedSensors`)
 
 **Status:** Accepted (2026-11-26; delegated to the coding agent by the project owner, PD-037)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 Tester feedback #20: in „Die versteckte Blüte“ (L20, the hidden blossom) the learner can copy the program of the level before and solve it with „Auf Blüte“ (on blossom), so the new sensor „Bonsai vorne“ (bonsai ahead) is never needed. Until now, which sensors the editor offers depended only on the learning path (ADR-045): a sensor appears from the level that introduces it and stays. That is presentation only: a sensor a state already selects is always shown, nothing checks a program against it, and own levels and copies offer every sensor. PD-037 decides that a level may withhold sensors.

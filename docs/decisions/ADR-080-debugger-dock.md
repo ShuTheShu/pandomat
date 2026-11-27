@@ -1,7 +1,7 @@
 # ADR-080: The debugger is a dock at the bottom edge
 
 **Status:** Accepted (2026-11-26; feedback of the project owner on `1.0.0-rc.1`, implementation details by the coding agent)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 Feedback of the project owner (2026-11-26): the debugger sits at the very bottom of the page. It must be usable while world and automaton are visible, without scrolling.

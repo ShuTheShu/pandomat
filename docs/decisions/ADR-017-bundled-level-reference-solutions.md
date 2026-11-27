@@ -1,7 +1,7 @@
 # ADR-017: Mandatory reference solutions for bundled levels
 
 **Status:** Accepted (product/architecture decision, not proof of implementation)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 Tasks can become unsolvable unnoticed, especially when test worlds are added or the engine changes. A textual note on solvability is not enough.

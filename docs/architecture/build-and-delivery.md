@@ -51,7 +51,7 @@ The build runs under any path: with `base: './'` scripts, styles, icons (also th
 `index.html`), the manifest and the service worker resolve relative to the page, the manifest uses
 relative `start_url` and `scope` (`.`), and the service worker's scope is the page's directory.
 Navigation uses the URL hash, so the document URL never changes below the base and the shell needs
-no server-side routes. This was verified by serving `dist/` under `/panda-garden/`; before, the
+no server-side routes. This was verified by serving `dist/` under `/pandomat/`; before, the
 build loaded `/assets/…` and `/sw.js` from the server root and stayed blank under a sub-path.
 
 ## Content Security Policy

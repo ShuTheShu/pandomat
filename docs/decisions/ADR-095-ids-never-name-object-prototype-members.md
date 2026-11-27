@@ -1,7 +1,7 @@
 # ADR-095: Identifiers never name members of `Object.prototype`
 
 **Status:** Accepted (2026-11-26; coding agent, after the repository review; extends PD-007 and ADR-021)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 Stores keep documents in plain objects keyed by id. A level imported with the id `constructor` matched the id pattern; lookups such as `references[levelId]` then returned an inherited function, rendering threw, and „Lernen“ and „Level erstellen“ stayed blank on every start. The level could not be deleted, because the delete button sat on the broken page.

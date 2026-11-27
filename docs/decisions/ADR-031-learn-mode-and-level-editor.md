@@ -1,7 +1,7 @@
 # ADR-031: Learning progress – when a level is in progress and when it is completed
 
 **Status:** Accepted (2026-11-25; delegated to the coding agent and approved by the project owner – detailed decision within PD-004 and ADR-018, not proof of implementation)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 PD-004 and ADR-018 define the progress statuses `notStarted`, `inProgress` and `completed` per level ID and revision, but not which events set them.

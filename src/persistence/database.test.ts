@@ -16,7 +16,7 @@ import type { ProjectDocument } from './documents'
 
 const L01 = BUILTIN_LEVELS[0]!
 const project = (title: string): ProjectDocument => ({
-  format: 'panda-garden-project',
+  format: 'pandomat-project',
   schemaVersion: 1,
   id: 'project-1',
   title,

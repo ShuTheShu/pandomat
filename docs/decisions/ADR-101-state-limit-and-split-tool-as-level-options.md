@@ -1,7 +1,7 @@
 # ADR-101: State limit and split tool as level options
 
 **Status:** Accepted (2026-11-26; decision of the project owner in PD-034, implementation details by the coding agent)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 Two concept items need small level options (PD-034, concept T6 and Q5): a puzzle level „Schaffst du es mit einem Zustand?“ (can you do it with one state?) needs a hard state limit, and the first level that converts action sequences by hand must not offer „In Einzelschritte aufteilen“ (split into single steps, ADR-091).

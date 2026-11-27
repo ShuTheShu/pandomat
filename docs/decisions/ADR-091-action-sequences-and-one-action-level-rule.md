@@ -1,7 +1,7 @@
 # ADR-091: Action sequences in a rule; one action per rule as a level rule
 
 **Status:** Accepted (2026-11-26; decision of the project owner, implementation details by the coding agent; implements PD-011 and PD-032, supersedes ADR-037)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 ADR-037 limited every rule to one action. The project owner reversed this on 2026-11-26: "Wir lassen doch mehrere Aktionen pro Regel zu (wie in Kara). Allerdings sollte es vor den DEA's ein paar Aufgaben geben, bei denen das nicht mehr erlaubt ist." (We do allow several actions per rule after all, as in Kara. But before the DFAs there should be a few tasks where this is not allowed.) Learners should see that automata with one action per transition are as powerful as automata with action sequences. The review of the same day had also shown that one action per rule turned simple tasks into long state chains (for example 5 states for „Kehrtwende“, 8 for „Um den Felsen herum“, 10 for „Garten bepflanzen“).

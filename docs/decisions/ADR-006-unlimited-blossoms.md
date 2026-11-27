@@ -1,7 +1,7 @@
 # ADR-006: Cherry blossoms without inventory
 
 **Status:** Accepted (product/architecture decision, not proof of implementation)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 The learning model should teach the five classic actions without hidden resource conditions.

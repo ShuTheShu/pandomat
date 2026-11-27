@@ -1,7 +1,7 @@
 # ADR-048: Introductions are book stations on the path map
 
 **Status:** Accepted (2026-11-26; wish of the project owner, implementation details by the coding agent – implements PD-018)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 Wish of the project owner after ADR-047: introductions should be stations of their own on the path map, e.g. with a book symbol. One should be able to jump to them directly or skip them there. Until then links to a level led to its unread introduction (ADR-046), and the map showed only levels (ADR-071).

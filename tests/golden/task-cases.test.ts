@@ -26,7 +26,7 @@ function named(ref: AutomatonRef): Automaton {
 /** A level from a case fragment: header, empty test worlds, named automata resolved. */
 function levelOf(id: string, fragment: LevelFragment): Level {
   const level = {
-    format: 'panda-garden-level',
+    format: 'pandomat-level',
     schemaVersion: 1,
     id,
     revision: 1,

@@ -151,7 +151,7 @@ classDiagram
 ```mermaid
 classDiagram
   class Level {
-    +string format = panda-garden-level
+    +string format = pandomat-level
     +number schemaVersion = 1
     +string id
     +number revision
@@ -321,7 +321,7 @@ or a small world to steer (`LessonPlay`), and a „Probier es aus“ (try it) ta
 ```mermaid
 classDiagram
   class ProjectDocument {
-    +string format = panda-garden-project
+    +string format = pandomat-project
     +string id
     +string title
     +string updatedAt
@@ -346,7 +346,7 @@ classDiagram
     +Automaton automaton
   }
   class BackupDocument {
-    +string format = panda-garden-backup
+    +string format = pandomat-backup
     +string createdAt
     +string appVersion
     +ProjectDocument[] projects
@@ -355,13 +355,13 @@ classDiagram
     +ProgressRecord[] progress
   }
   class PackDocument {
-    +string format = panda-garden-pack
+    +string format = pandomat-pack
     +string id
     +string title
     +Level[] levels
   }
   class WorldFile {
-    +string format = panda-garden-world
+    +string format = pandomat-world
     +string title
     +World world
   }

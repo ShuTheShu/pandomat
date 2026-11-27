@@ -1,7 +1,7 @@
 # ADR-098: Predictions with computed answers and proven cycles
 
 **Status:** Accepted (2026-11-26; decision of the project owner in PD-034, implementation details by the coding agent); completion and UI amended by ADR-104 (2026-11-26)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 „Was passiert?“ (what happens?) levels ask questions about a given program (PD-034). A stored answer key would go stale whenever an author edits a world or the program. „Hört nie auf“ (never stops) must not be guessed from the step limit: a run that halts after step 600 is not endless.

@@ -1,7 +1,7 @@
 # ADR-055: When a level revision increases
 
 **Status:** Accepted (2026-11-25 for custom levels, 2026-11-26 for built-in levels; delegated to the coding agent and approved by the project owner – detailed decision within PD-004); amended by ADR-106 (2026-11-26)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 PD-004 binds a completion to a level revision and forbids silently transferring an old completion to a changed level. It did not say which changes count, and when the number increases.

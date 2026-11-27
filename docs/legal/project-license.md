@@ -29,7 +29,7 @@ The game panda and the app icon look alike: the icon is rendered from `panda-sou
 
 ## Points to know
 
-- **The name is „Pandomat“** (PD-043); until 2026-11-27 the working title was „Panda Garden“. The rename changed only `LicenseRef-Brand.txt`, `REUSE.toml` (`SPDX-PackageName`) and this page; the licenses of code and content stayed. Before the project goes public, a trademark search (DPMA, EUIPO) and a domain check for „Pandomat“ are still open.
+- **The name is „Pandomat“** (PD-043). A rename changes only `LicenseRef-Brand.txt`, `REUSE.toml` (`SPDX-PackageName`) and this page; the licenses of code and content stay. Before the project goes public, a trademark search (DPMA, EUIPO) and a domain check for „Pandomat“ are still open.
 - **The name is not a registered trademark.** The reservation states the project owner's terms; without a registration it is harder to enforce. This is not legal advice.
 - **AI-generated parts.** Much of the code and the graphics was written by a coding agent on behalf of the project owner, and the project owner generated the reference images with an AI tool. Whether such output is protected by copyright is legally unclear. The licenses apply to the extent that rights exist; they state the terms clearly either way.
 - **Contributions** are accepted under the same licenses, confirmed with a Developer Certificate of Origin sign-off ([`CONTRIBUTING.md`](../../CONTRIBUTING.md)).

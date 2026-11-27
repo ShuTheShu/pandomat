@@ -1,7 +1,7 @@
 # ADR-036: CI workflow for the web version
 
 **Status:** Accepted (2026-11-26; coding agent on behalf of the project owner, who released the execution of M7 without further questions: „triff sinnvolle Entscheidungen“ – make sensible decisions)  
-**Applies to:** Panda Garden v1, web/PWA
+**Applies to:** Pandomat v1, web/PWA
 
 ## Context
 M7 requires CI workflows, version-exact third-party licenses, documentation and a final report for the web/PWA version (`docs/development/roadmap.md`). The repository has no GitHub remote yet, Android is deferred to M8 (2026-11-25), and a manual screen-reader pass is not possible in this environment.

@@ -1,7 +1,7 @@
 # ADR-058: Direct control acts on a practice copy
 
 **Status:** Accepted (2026-11-25, amended 2026-11-26; delegated to the coding agent and approved by the project owner – detailed decision within PD-020)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 PD-020 (formerly part of PD-009) lets learners steer the panda with the five actions without a program. The edited world must never change through it.

@@ -1,5 +1,5 @@
 {
-  "format": "panda-garden-golden-automaton-cases",
+  "format": "pandomat-golden-automaton-cases",
   "schemaVersion": 1,
   "note": "Normative automaton validation and run cases (diagnostics-and-run-status.md, PD-005, PD-006). Error and warning codes are compared as sorted sets. Not yet executed by the TypeScript engine.",
   "cases": [

@@ -38,7 +38,7 @@ const testCase = (id: string, world: World, main = false, maxSteps = 50): TestCa
 })
 
 const predictLevel = (questions: Question[], testCases?: TestCase[], program: Automaton = walk): Level => ({
-  format: 'panda-garden-level',
+  format: 'pandomat-level',
   schemaVersion: 1,
   id: 'predict',
   revision: 1,

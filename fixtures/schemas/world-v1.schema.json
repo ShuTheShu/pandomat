@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://panda-garden.invalid/schemas/world-v1.schema.json",
+  "$id": "https://pandomat.invalid/schemas/world-v1.schema.json",
   "title": "Pandomat world v1 (structural schema; semantic constraints in diagnostics-and-run-status.md)",
   "type": "object",
   "required": [

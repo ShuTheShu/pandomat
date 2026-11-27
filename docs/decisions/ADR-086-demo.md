@@ -1,7 +1,7 @@
 # ADR-086: The demo replays the level's guide in a separate session
 
 **Status:** Accepted (2026-11-26; notes of the project owner from a test with a child, implementation details by the coding agent – implements PD-027; amended by ADR-102 on 2026-11-26)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 Notes from a test with a child: the transition table must be introduced better. Proposal: for new concepts first a demo to watch, then practice oneself.

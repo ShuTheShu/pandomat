@@ -22,7 +22,7 @@ const walker: Automaton = {
 }
 
 const project: ProjectDocument = {
-  format: 'panda-garden-project',
+  format: 'pandomat-project',
   schemaVersion: 1,
   id: 'project-1',
   title: 'Mein Projekt',
@@ -131,7 +131,7 @@ describe('readDocument – malicious and broken files (security-and-recovery.md)
       ...MIGRATIONS,
       world: { 0: (doc: unknown) => ({ ...(doc as object), schemaVersion: 1 }) },
     }
-    const old = JSON.stringify({ format: 'panda-garden-world', schemaVersion: 0, world: createWorld(4, 4) })
+    const old = JSON.stringify({ format: 'pandomat-world', schemaVersion: 0, world: createWorld(4, 4) })
     expect(readDocument(old, { migrations: registry }).ok).toBe(true)
     expect(codes(readDocument(old))).toEqual(['SCHEMA_VIOLATION'])
   })
@@ -161,7 +161,7 @@ describe('export and import round trip (acceptance criterion 8, EDIT-05, PROG-08
     const b = { ...a, rocks: [...a.rocks].reverse() }
     const text = serializeDocument({ kind: 'world', document: worldFile(a, 'Garten') })
     expect(text).toBe(serializeDocument({ kind: 'world', document: worldFile(b, 'Garten') }))
-    expect(text).toContain('\n  "format": "panda-garden-world"')
+    expect(text).toContain('\n  "format": "pandomat-world"')
   })
 
   it('round-trips projects, packs and backups; packs contain no progress', () => {
@@ -175,7 +175,7 @@ describe('export and import round trip (acceptance criterion 8, EDIT-05, PROG-08
     expect(packText).not.toMatch(/"progress"|"status"|"completed"/)
 
     const backup: BackupDocument = {
-      format: 'panda-garden-backup',
+      format: 'pandomat-backup',
       schemaVersion: 1,
       createdAt: '2026-11-25T10:00:00.000Z',
       projects: [project],
@@ -200,7 +200,7 @@ describe('export and import round trip (acceptance criterion 8, EDIT-05, PROG-08
     expect(slug('Blüte zum Bonsai bringen!')).toBe('bluete-zum-bonsai-bringen')
     expect(slug('Façade – Größe')).toBe('facade-groesse')
     expect(slug('🐼🐼')).toBe('pandomat')
-    expect(fileName('Vor dem Felsen', 'level')).toBe('vor-dem-felsen.pglevel.json')
-    expect(fileName('Sicherung', 'backup')).toBe('sicherung.pgbackup.json')
+    expect(fileName('Vor dem Felsen', 'level')).toBe('vor-dem-felsen.pmlevel.json')
+    expect(fileName('Sicherung', 'backup')).toBe('sicherung.pmbackup.json')
   })
 })

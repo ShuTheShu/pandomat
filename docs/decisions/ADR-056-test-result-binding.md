@@ -1,7 +1,7 @@
 # ADR-056: Test results are bound to the automaton's semantic form and the level revision
 
 **Status:** Accepted (2026-11-25; delegated to the coding agent and approved by the project owner – detailed decision within PD-004, PD-006 and ADR-020)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 Results of „Alle Gärten testen“ (Test all gardens) and of single-world tests may only count while they describe the current program and the current level.

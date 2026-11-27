@@ -1,7 +1,7 @@
 # ADR-090: Mini-worlds in introductions
 
 **Status:** Accepted (2026-11-26; wishes of the project owner, implementation details by the coding agent – implements PD-019)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 The owner wants small examples already in the first introductions. In the first levels there is no program yet, so the program examples of ADR-046 do not fit there.

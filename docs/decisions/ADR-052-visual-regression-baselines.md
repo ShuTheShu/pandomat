@@ -1,7 +1,7 @@
 # ADR-052: Visual regression with reviewed, platform-specific pixel baselines
 
 **Status:** Accepted (2026-11-25, extended 2026-11-25 and 2026-11-26; delegated to the coding agent and approved by the project owner)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 Sprite sizes, the blossom overlay and the panda's directions must not change unnoticed (AGENTS.md, visual guidelines). Pixel screenshots differ between operating systems, and a new baseline is only worth something if a person has looked at it.

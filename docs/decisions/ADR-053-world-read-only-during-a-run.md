@@ -1,7 +1,7 @@
 # ADR-053: The world is read-only while a run exists
 
 **Status:** Accepted (2026-11-25; delegated to the coding agent and approved by the project owner – detailed decision within PD-006, ADR-007 and ADR-028)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 `requirements.md` §C and AGENTS.md require the debugger to work on immutable snapshots, not on editable source data. In the sandbox the world editor and the simulation share the world area.

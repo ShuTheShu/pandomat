@@ -1,10 +1,10 @@
 # ADR-001: Shared web/Android codebase
 
 **Status:** Accepted (product/architecture decision, not proof of implementation)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
-Panda Garden must serve desktop browsers, the PWA and Android phones/tablets from one functionally identical application.
+Pandomat must serve desktop browsers, the PWA and Android phones/tablets from one functionally identical application.
 
 ## Decision
 React/TypeScript/Vite as the shared UI and engine, Capacitor as the Android shell. No separate native Kotlin or Flutter reimplementation.

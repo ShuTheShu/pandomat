@@ -1,7 +1,7 @@
 # ADR-074: Content of the built-in learning path and the difficulty scale
 
 **Status:** Accepted (2026-11-26; requirements of the project owner, implementation details by the coding agent)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 M6.5 brief: about **25 levels or more**, including more levels from difficulty 3 but also easy ones; some levels with difficulty 0; children must manage the path alone, so more hints; one line of story per level.

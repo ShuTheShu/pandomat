@@ -1,7 +1,7 @@
 # ADR-108: Playback paced by actions – steps without an action take no time, the paw trail grows per action
 
 **Status:** Accepted (2026-11-27; requested by the project owner, implementation details by the coding agent)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 - Since [ADR-103](ADR-103-editor-and-debugger-after-tester-feedback.md) §6 a running test waits one interval per action after a step, at least one: a rule without an action still took one interval, and the first step came one interval after „Start“.

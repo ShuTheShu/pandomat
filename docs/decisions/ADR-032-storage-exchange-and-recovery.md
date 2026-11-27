@@ -1,13 +1,13 @@
 # ADR-032: IndexedDB database layout and projects
 
 **Status:** Accepted (2026-11-25; delegated to the coding agent and approved by the project owner – detailed decision within PD-004, PD-008, ADR-011, ADR-012, ADR-018 and `security-and-recovery.md`, not proof of implementation)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 M6 turns the in-memory state of M5 (ADR-031) into a durable, offline-capable application. ADR-011 and ADR-018 fix IndexedDB, but not how the database is divided and what a project is.
 
 ## Decision
-- **Database `panda-garden`, version 1** (since ADR-042 one database per profile):
+- **Database `pandomat`, version 1** (since ADR-042 one database per profile):
   - stores `projects`, `levels` (custom levels), `references`, `progress` (key `[levelId, levelRevision]`), `versions`, `quarantine` and `meta`;
   - every document is written in its own transaction;
   - the first later database version must create an internal backup before migrating. Version 1 has nothing to back up.

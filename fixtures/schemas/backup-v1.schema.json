@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://panda-garden.invalid/schemas/backup-v1.schema.json",
+  "$id": "https://pandomat.invalid/schemas/backup-v1.schema.json",
   "title": "Pandomat local backup v1 (projects, custom levels, progress)",
   "type": "object",
   "required": [
@@ -13,7 +13,7 @@
   ],
   "properties": {
     "format": {
-      "const": "panda-garden-backup"
+      "const": "pandomat-backup"
     },
     "schemaVersion": {
       "const": 1

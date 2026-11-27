@@ -1,7 +1,7 @@
 # ADR-030: Separate world and program documents with their own undo histories
 
 **Status:** Accepted (2026-11-25; delegated to the coding agent and approved by the project owner – detailed decision within ADR-009, ADR-020 and ADR-022, not proof of implementation)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 The sandbox combines a world editor and a program editor (table and graph, ADR-009) on one screen. ADR-022 requires undo/redo per open document but did not say how world and program relate.

@@ -1,5 +1,5 @@
 {
-  "format": "panda-garden-golden-acceptor-cases",
+  "format": "pandomat-golden-acceptor-cases",
   "schemaVersion": 1,
   "note": "Acceptor runs and validation (PD-012). Beds are generated from the word; checked by the TypeScript engine and tools/validate_bundle.py.",
   "cases": [

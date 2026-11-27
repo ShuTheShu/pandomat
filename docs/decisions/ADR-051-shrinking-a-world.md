@@ -1,7 +1,7 @@
 # ADR-051: Shrinking a world removes objects outside the new size
 
 **Status:** Accepted (2026-11-25; delegated to the coding agent and approved by the project owner – detailed decision within ADR-022)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 The world editor can resize a world (3–20 cells, PD-007). When a world gets smaller, objects may lie outside the new size.

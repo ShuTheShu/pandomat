@@ -1,7 +1,7 @@
 # ADR-057: Reference solutions of custom levels are kept beside the level
 
 **Status:** Accepted (2026-11-25; delegated to the coding agent and approved by the project owner – detailed decision within PD-003 and ADR-017)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 PD-003 makes a reference solution optional for custom levels; without it the editor shows „Lösbarkeit nicht bestätigt“ (Solvability not confirmed). Where such a solution lives and when it counts was open.

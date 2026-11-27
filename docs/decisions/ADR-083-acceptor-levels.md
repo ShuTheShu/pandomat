@@ -1,7 +1,7 @@
 # ADR-083: Acceptor levels describe a language by example words
 
 **Status:** Accepted (2026-11-26; concept accepted by the project owner, implementation details by the coding agent – implements PD-012)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 PD-012 lets an acceptor level describe a language by up to 63 example words with an expected verdict, without test worlds. Learn mode, debugger, level editor and sandbox were built around test worlds.

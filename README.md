@@ -49,7 +49,7 @@ Prerequisites and all commands: [`docs/development/environment.md`](docs/develop
 - German first, translatability prepared structurally. No accounts, cloud or telemetry.
 - Only our own game graphics; no KaraWeb files; code under MIT, content and graphics under CC BY 4.0, name and app icon reserved (PD-039).
 - Runs on any static web server with HTTPS, also without own HTTP headers; schools may host an unmodified copy and other pages may embed it (PD-040).
-- The app is called „Pandomat“ (panda + Automat), subtitle „Programmieren mit Automaten“ (programming with automata); until 2026-11-27 its working title was „Panda Garden“. Technical identifiers such as the database name and file formats keep `panda-garden` (PD-043).
+- The app is called „Pandomat“ (panda + Automat), subtitle „Programmieren mit Automaten“ (programming with automata) (PD-043).
 
 ## Signposts
 

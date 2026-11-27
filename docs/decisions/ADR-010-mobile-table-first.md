@@ -1,7 +1,7 @@
 # ADR-010: Mobile-first with the table as primary program editor
 
 **Status:** Accepted (product/architecture decision, not proof of implementation)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 On phones, node and edge editing with precision gestures is error-prone.

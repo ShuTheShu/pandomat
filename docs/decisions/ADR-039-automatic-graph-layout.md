@@ -1,7 +1,7 @@
 # ADR-039: Automatic layout of the state diagram
 
 **Status:** Accepted (2026-11-26; feedback of the project owner, implementation details by the coding agent; extends ADR-022)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 The project owner sent two screenshots: without stored positions, „Zustand 1“ (State 1), „Drehen“ (Turn) and „Stopp“ (Stop) stood side by side in one row, so the edge „Zustand 1 → Stopp“ ran right through „Drehen“. It could be fixed by hand; the wish was that it improves automatically. Cause: without stored positions the editor used a fixed grid (three nodes per row, „Stopp“ at the end), regardless of the rules.

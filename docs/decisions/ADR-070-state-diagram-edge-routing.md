@@ -1,7 +1,7 @@
 # ADR-070: State diagram edges float between node borders and bend around other states
 
 **Status:** Accepted (2026-11-25, extended 2026-11-26; feedback of the project owner, implementation details by the coding agent)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 - After M5 the owner reported that edge labels in the graph overlapped.

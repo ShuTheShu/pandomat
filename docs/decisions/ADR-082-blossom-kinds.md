@@ -1,7 +1,7 @@
 # ADR-082: Blossom kinds and the sensor „Blüte?“ (Blossom?)
 
 **Status:** Accepted (2026-11-26; concept accepted by the project owner, implementation details by the coding agent – implements PD-023)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 Acceptors read words made of blossoms (ADR-040). The owner asked for a sensor „Blüte?“ (Blossom?) with more than two answers. Existing worlds, automata and hashes must stay valid.

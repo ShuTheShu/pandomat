@@ -27,7 +27,7 @@ flowchart LR
     idb[("IndexedDB<br/>one database per profile")]
     ls[("localStorage<br/>profile list, flags")]
   end
-  files[/"Exchange files<br/>.pglevel.json, .pgpack.json,<br/>.pgproject.json, .pgworld.json,<br/>.pgbackup.json"/]
+  files[/"Exchange files<br/>.pmlevel.json, .pmpack.json,<br/>.pmproject.json, .pmworld.json,<br/>.pmbackup.json"/]
 
   learner --> app
   teacher --> app

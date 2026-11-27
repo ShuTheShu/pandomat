@@ -1,7 +1,7 @@
 # ADR-075: Readability rules for child-facing texts are tested
 
 **Status:** Accepted (2026-11-26; coding agent within the M6.5 brief of the project owner)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 The app targets children aged 10 and up who should manage the learning path alone (M6.5 brief).

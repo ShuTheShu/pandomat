@@ -1,7 +1,7 @@
 # ADR-085: Dialog „Super, geschafft!“ (Great, done!) after completing a built-in level
 
 **Status:** Accepted (2026-11-26; notes of the project owner from a test with a child, implementation details by the coding agent – implements PD-026; amended by ADR-102 on 2026-11-26)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 In a test with a child, the tester overlooked the button to the next level after solving one.

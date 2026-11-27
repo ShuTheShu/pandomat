@@ -1,7 +1,7 @@
 # ADR-028: Simulation history with checkpoints and deterministic replay
 
 **Status:** Accepted (2026-11-25; delegated to the coding agent and approved by the project owner – product/architecture decision, not proof of implementation)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 The debugger must step back exactly to step 0 (game-semantics §7); runs can last up to 100 000 steps (PD-005/PD-007). Full world snapshots per step can take several hundred MB with many blossoms.

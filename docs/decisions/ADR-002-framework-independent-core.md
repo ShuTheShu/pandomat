@@ -1,7 +1,7 @@
 # ADR-002: Framework-independent core engine
 
 **Status:** Accepted (product/architecture decision, not proof of implementation)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 Rendering and editor frameworks change faster than formal game rules. Reference tests need an identical headless engine.

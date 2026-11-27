@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://panda-garden.invalid/schemas/level-v1.schema.json",
+  "$id": "https://pandomat.invalid/schemas/level-v1.schema.json",
   "title": "Pandomat level v1",
   "type": "object",
   "required": [
@@ -13,7 +13,7 @@
   ],
   "properties": {
     "format": {
-      "const": "panda-garden-level"
+      "const": "pandomat-level"
     },
     "schemaVersion": {
       "const": 1

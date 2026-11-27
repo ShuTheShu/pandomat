@@ -34,7 +34,7 @@ Every run starts with an **identical automaton snapshot** but an independent wor
 
 ## 4. Reference solutions
 
-Every **shipped** level has a stored reference Mealy automaton in `fixtures/levels/` (file `seed-reference-automata.json`, format `panda-garden-seed-reference-automata`; later equivalently `fixtures/levels/reference/<levelId>.r<revision>.json`), separate from the level files. The full runner must run it unchanged against **all required worlds** and meet the goals after a normal halt. These fixtures are part of the CI suite and must be versioned with the level revision and engine schema.
+Every **shipped** level has a stored reference Mealy automaton in `fixtures/levels/` (file `seed-reference-automata.json`, format `pandomat-seed-reference-automata`; later equivalently `fixtures/levels/reference/<levelId>.r<revision>.json`), separate from the level files. The full runner must run it unchanged against **all required worlds** and meet the goals after a normal halt. These fixtures are part of the CI suite and must be versioned with the level revision and engine schema.
 
 Predict levels need no reference automaton (their given program is checked to answer every question); distinguish levels store a reference answer (`{levelId, revision, answer}`) instead of an automaton (PD-003 as amended by PD-034).
 
@@ -54,10 +54,10 @@ IndexedDB locally, versioned schemas, reliable autosave and regular debouncing, 
 
 ## 8. File extensions
 
-- `.pgworld.json` – world
-- `.pglevel.json` – level definition
-- `.pgproject.json` – work state
-- `.pgpack.json` – ordered collection of levels
-- `.pgbackup.json` – local backup including progress
+- `.pmworld.json` – world
+- `.pmlevel.json` – level definition
+- `.pmproject.json` – work state
+- `.pmpack.json` – ordered collection of levels
+- `.pmbackup.json` – local backup including progress
 
 JSON files contain `format` and `schemaVersion`; JSON schemas are in `fixtures/schemas/`. A backup is not a level pack.

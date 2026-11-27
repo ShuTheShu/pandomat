@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://panda-garden.invalid/schemas/world-document-v1.schema.json",
-  "title": "Pandomat world file v1 (.pgworld.json)",
+  "$id": "https://pandomat.invalid/schemas/world-document-v1.schema.json",
+  "title": "Pandomat world file v1 (.pmworld.json)",
   "type": "object",
   "required": [
     "format",
@@ -10,7 +10,7 @@
   ],
   "properties": {
     "format": {
-      "const": "panda-garden-world"
+      "const": "pandomat-world"
     },
     "schemaVersion": {
       "const": 1

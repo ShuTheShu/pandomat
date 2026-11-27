@@ -1,7 +1,7 @@
 # ADR-005: Toroidal world geometry
 
 **Status:** Accepted (product/architecture decision, not proof of implementation)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 The grid world needs unambiguous edge rules. A visually framed Zen garden world can suggest bounded edges, but the chosen learning model follows classic Kara behavior.

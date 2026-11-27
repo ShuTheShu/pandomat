@@ -1,7 +1,7 @@
 # ADR-061: Two validation levels – exchange and stored
 
 **Status:** Accepted (2026-11-25; delegated to the coding agent and approved by the project owner – detailed decision within PD-002, PD-006 and ADR-021)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 Work in progress (an automaton with overlaps or missing rules, a custom level with errors) must be storable, but files passed to others must be usable.

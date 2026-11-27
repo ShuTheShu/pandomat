@@ -62,7 +62,7 @@ Level editor for **everyone**, as a separate mode: edit world, metadata, goals, 
 
 ## H. Local data and exchange
 
-IndexedDB: project library, custom levels, level revisions, work state, and progress. Progress key at least `(levelId, levelRevision)` with `notStarted/inProgress/completed`; only passing all required worlds leads to `completed`. Old revisions keep their completion; new ones do not get it automatically. File import/export: `.pgworld.json`, `.pglevel.json`, `.pgproject.json`, `.pgpack.json`, and a comprehensive local backup with progress. Import is schema-validated, must not execute any code, and never overwrites silently.
+IndexedDB: project library, custom levels, level revisions, work state, and progress. Progress key at least `(levelId, levelRevision)` with `notStarted/inProgress/completed`; only passing all required worlds leads to `completed`. Old revisions keep their completion; new ones do not get it automatically. File import/export: `.pmworld.json`, `.pmlevel.json`, `.pmproject.json`, `.pmpack.json`, and a comprehensive local backup with progress. Import is schema-validated, must not execute any code, and never overwrites silently.
 
 After the initial installation/first complete load, the application runs offline. Users are warned about the risk of browser data deletion/uninstallation without a backup. A local auto-save, a recovery strategy, and migration paths are to be provided.
 

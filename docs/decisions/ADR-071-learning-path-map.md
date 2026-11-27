@@ -1,7 +1,7 @@
 # ADR-071: The learning path map is computed from data and drawn as a garden path
 
 **Status:** Accepted (2026-11-26; requirements and feedback of the project owner, implementation details by the coding agent)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 - M6.5 brief: the learning path is shown as a path, and levels can be added or removed later without laborious graphics changes.

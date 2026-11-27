@@ -1,7 +1,7 @@
 # ADR-029: World rendering with SVG sprites and a pure layout function
 
 **Status:** Accepted (2026-11-25; delegated to the coding agent and approved by the project owner – detailed decision within PD-001, PD-010, ADR-005, ADR-008 and ADR-022, not proof of implementation)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 `visual-guidelines.md`, `requirements.md` §C and ADR-008 set rules (sizes, blossom overlay, torus hint) but left open the sprite format, concrete sizes and overlay anchors, and how drawing is organized.

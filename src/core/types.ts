@@ -231,7 +231,7 @@ export type TaskType = 'build' | LevelTask['type']
 export const taskType = (level: { readonly task?: LevelTask }): TaskType => level.task?.type ?? 'build'
 
 export interface Level {
-  readonly format: 'panda-garden-level'
+  readonly format: 'pandomat-level'
   readonly schemaVersion: 1
   readonly id: string
   readonly revision: number

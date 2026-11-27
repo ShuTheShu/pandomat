@@ -56,7 +56,7 @@ const mapTestCase = (level: Level, id: string, fn: (tc: TestCase) => TestCase): 
 
 export function createLevel(id: string, title: string, mainName: string, world: World): Level {
   return {
-    format: 'panda-garden-level',
+    format: 'pandomat-level',
     schemaVersion: 1,
     id,
     revision: 1,

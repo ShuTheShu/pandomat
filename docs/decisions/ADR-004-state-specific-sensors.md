@@ -1,7 +1,7 @@
 # ADR-004: Sensor selection per state
 
 **Status:** Accepted (product/architecture decision, not proof of implementation)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 A global five-sensor truth table would force 32 rows even when a task needs only one sensor.

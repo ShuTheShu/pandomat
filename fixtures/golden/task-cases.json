@@ -1,5 +1,5 @@
 {
-  "format": "panda-garden-golden-task-cases",
+  "format": "pandomat-golden-task-cases",
   "schemaVersion": 1,
   "note": "Further task types (PD-034, ADR-096 to ADR-101): computed answers of predict questions, cycle proofs, edit locks and the state limit, acceptor equivalence and the validation of the new level fields (since ADR-105 also allowedSensors). A string in place of an automaton names an entry of 'automata'. A 'level' is a fragment: format, schemaVersion, id (the case id), revision 1, metadata and an empty testCases list are added. Checked by the TypeScript engine (tests/golden/task-cases.test.ts) and tools/validate_bundle.py.",
   "automata": {

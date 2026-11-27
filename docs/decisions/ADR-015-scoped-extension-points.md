@@ -1,7 +1,7 @@
 # ADR-015: Targeted extension points without overengineering
 
 **Status:** Accepted (product/architecture decision, not proof of implementation)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 Sensors, world objects or further automaton kinds may follow later, but must not delay v1.

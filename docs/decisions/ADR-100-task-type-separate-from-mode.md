@@ -1,7 +1,7 @@
 # ADR-100: Task type separate from the level mode; optional fields in schema v1
 
 **Status:** Accepted (2026-11-26; decision of the project owner in PD-034, implementation details by the coding agent)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 Levels say with `mode` what kind of automaton and world they use (`program`, `direct`, `acceptor`). The new task types (PD-034) say what the learner does. A prediction can be about a Mealy program or an acceptor, so the two axes are independent. Version 1.0.0 is not published yet.

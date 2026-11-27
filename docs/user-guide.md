@@ -1,6 +1,6 @@
 # Pandomat – Guide
 
-This guide is for teachers and parents. Until 2026-11-27 the app had the working title „Panda Garden“ (PD-043). Children do not need it: the app explains itself in the learning path, with hints and a glossary. Applies to the web version 1.0.0-rc.1 and the changes listed since then in the [release notes](release-notes.md).
+This guide is for teachers and parents. Children do not need it: the app explains itself in the learning path, with hints and a glossary. Applies to the web version 1.0.0-rc.1 and the changes listed since then in the [release notes](release-notes.md).
 
 The app is in German. Buttons and menu items are quoted here exactly as they appear in the app, followed by an English translation in parentheses on first use.
 
@@ -12,7 +12,7 @@ The garden has no wall: whoever walks out on the right comes back in on the left
 Teachers who know **Kara**, the ladybug from ETH Zürich (Raimond Reichert; [SwissEduc](https://www.swisseduc.ch/informatik/karatojava/kara/)), will recognize the idea: Pandomat is inspired by it, with a panda instead of the ladybug, bamboo instead of clover leaves, bonsai instead of mushrooms and rocks instead of tree stumps. It is an independent app; nothing was taken from Kara itself.
 
 ## Getting started
-- The app runs in the browser (current Chrome, Edge, Firefox or Safari) on computers, tablets and phones. A school can host it on any static web server, also under a sub-path such as `/panda-garden/` ([`development/deployment.md`](development/deployment.md)).
+- The app runs in the browser (current Chrome, Edge, Firefox or Safari) on computers, tablets and phones. A school can host it on any static web server, also under a sub-path such as `/pandomat/` ([`development/deployment.md`](development/deployment.md)).
 - After the first complete load it works **without internet**. It can be installed as an app via the browser menu.
 - There is **no account**. Everything is stored only in this browser on this device.
 
@@ -86,7 +86,7 @@ Under **„Level erstellen“ (Create level)** you create your own tasks, withou
 - Built-in levels are read-only; **„Als eigenes Level kopieren“ (Copy as custom level)** creates an editable copy.
 
 ## Sharing in class
-- **Exporting a level** creates a file `name.pglevel.json`; **exporting a level pack** puts several levels into one file. Learning progress is never included.
+- **Exporting a level** creates a file `name.pmlevel.json`; **exporting a level pack** puts several levels into one file. Learning progress is never included.
 - The children import the file under „Level erstellen“ → **„Level oder Paket importieren“ (Import level or pack)**. Before the import, an overview shows every entry. Existing data is never silently overwritten.
 
 ## Profiles and starting over
@@ -96,7 +96,7 @@ Under **„Level erstellen“ (Create level)** you create your own tasks, withou
 - **Resetting the learning path** (also in the settings) starts over in the active profile: the progress and programs of the levels are deleted, and the introduction appears again. Sandbox projects and custom levels are kept. The app asks first; anyone who wants to keep the old state saves it with a backup.
 
 ## Backing up and restoring
-- **„Einstellungen und Hilfe“ → „Backup exportieren“ (Export backup)** saves projects, custom levels and progress in one `.pgbackup.json` file.
+- **„Einstellungen und Hilfe“ → „Backup exportieren“ (Export backup)** saves projects, custom levels and progress in one `.pmbackup.json` file.
 - Data in the browser can be lost: when browser data is cleared, in private mode, or on another device. **Make a backup regularly**, especially on shared school devices.
 - When a backup is read in, existing entries are kept by default. Replacing happens only after an explicit choice; completions are never lost.
 - If the backup holds a program for a level that already has a program in this profile (for example from another device), the overview marks it. „Vorhandenes behalten“ (Keep existing) is preselected; „Vorhandenes ersetzen“ (Replace existing) swaps in the imported program. The same program is recognized as already present.

@@ -55,12 +55,12 @@ afterEach(() => {
 describe('profile list in localStorage', () => {
   it('always contains the first profile, which keeps the original database', () => {
     expect(readProfiles()).toEqual([{ id: DEFAULT_PROFILE_ID, name: '', createdAt: '' }])
-    expect(databaseName(DEFAULT_PROFILE_ID)).toBe('panda-garden')
-    expect(databaseName('abc')).toBe('panda-garden-profile-abc')
+    expect(databaseName(DEFAULT_PROFILE_ID)).toBe('pandomat')
+    expect(databaseName('abc')).toBe('pandomat-profile-abc')
     expect(preferenceScopeOf(DEFAULT_PROFILE_ID)).toBe('')
-    localStorage.setItem('panda-garden:profiles', '{broken')
+    localStorage.setItem('pandomat:profiles', '{broken')
     expect(readProfiles()).toHaveLength(1)
-    localStorage.setItem('panda-garden:profiles', JSON.stringify([{ id: 'x y', name: 1 }, 'junk']))
+    localStorage.setItem('pandomat:profiles', JSON.stringify([{ id: 'x y', name: 1 }, 'junk']))
     expect(readProfiles()).toHaveLength(1)
   })
 
@@ -141,7 +141,7 @@ describe('profiles store', () => {
     expect(store.getState().problem).toBe('active')
     await store.getState().remove('p1')
     expect(store.getState().profiles.map((p) => p.id)).toEqual([DEFAULT_PROFILE_ID])
-    expect(localStorage.getItem('panda-garden:profile-p1:onboarding-seen')).toBeNull()
+    expect(localStorage.getItem('pandomat:profile-p1:onboarding-seen')).toBeNull()
     expect(await findOrphanedProfileIds(readProfiles())).toEqual([])
   })
 })

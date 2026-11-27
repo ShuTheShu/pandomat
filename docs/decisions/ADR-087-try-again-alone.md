@@ -1,7 +1,7 @@
 # ADR-087: Encourage trying a level again alone after much help
 
 **Status:** Accepted (2026-11-26; wish of the project owner, implementation details by the coding agent – implements PD-029; amended by ADR-102 on 2026-11-26)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 Wish of the project owner after ADR-047: whoever needs a lot of help should be encouraged to try again alone – especially after the demo, „Schritt für Schritt mit Anleitung“ (Step by step with a guide) or „Ich komme gar nicht weiter“ (I'm completely stuck) more than once.

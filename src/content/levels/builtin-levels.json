@@ -1,9 +1,9 @@
 {
-  "format": "panda-garden-seed-level-collection",
+  "format": "pandomat-seed-level-collection",
   "schemaVersion": 1,
   "levels": [
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L10-erste-schritte",
       "revision": 1,
@@ -12,7 +12,7 @@
         "description": "In diesem Level steuerst du den Panda selbst. Jeder Knopf unter dem Garten ist eine Aktion. In gerader Linie vor dir wächst ein Bambus. Gehe mit „Vorwärts“ bis auf den Bambus und ernte ihn mit „Bambus ernten“. Drücke dann „Fertig“.",
         "difficulty": 0,
         "story": "Hallo, ich bin der Panda! Siehst du den Bambus da vorne? Den hätte ich gern.",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["direkt"]
       },
       "testCases": [
@@ -60,7 +60,7 @@
       "mode": "direct"
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L11-blueten-pflanzen",
       "revision": 1,
@@ -69,7 +69,7 @@
         "description": "Hinter dir steht ein Felsen. Vor dir liegen zwei freie Felder, dahinter steht wieder ein Felsen. Pflanze auf dein Startfeld und auf die beiden freien Felder je einen Bambus. Bambus hast du immer genug dabei. Drücke danach „Fertig“.",
         "difficulty": 0,
         "story": "Zwischen den beiden Felsen ist es so leer. Lass uns Bambus pflanzen!",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["direkt"]
       },
       "testCases": [
@@ -133,7 +133,7 @@
       "mode": "direct"
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L12-um-die-ecke",
       "revision": 1,
@@ -142,7 +142,7 @@
         "description": "Der Bambus wächst nicht in gerader Linie vor dir. Außerdem versperrt ein Felsen den Weg geradeaus. Mit „Links drehen“ und „Rechts drehen“ änderst du deine Blickrichtung. Finde einen Weg zum Bambus, ernte ihn und drücke „Fertig“.",
         "difficulty": 0,
         "story": "Oh, ein Felsen! Da komme ich nicht durch.",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["direkt"]
       },
       "testCases": [
@@ -195,7 +195,7 @@
       "mode": "direct"
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L13-bonsai-schubsen",
       "revision": 1,
@@ -204,7 +204,7 @@
         "description": "In gerader Linie vor dir steht ein Bonsai im Kübel, dahinter ein Felsen. Läufst du gegen den Bonsai, schiebst du ihn ein Feld weiter. Felsen kannst du nicht schieben. Schiebe den Bonsai, bis er direkt vor dem Felsen steht. Drücke dann „Fertig“.",
         "difficulty": 0,
         "story": "Der Bonsai im Kübel steht mitten im Weg. Ich schiebe ihn einfach nach vorne!",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["direkt", "bonsai"]
       },
       "testCases": [
@@ -259,7 +259,7 @@
       "mode": "direct"
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L14-ueber-den-rand",
       "revision": 1,
@@ -268,7 +268,7 @@
         "description": "Hinter dir wächst ein Bambus. Der Garten hat keine Mauer: Wer rechts hinausgeht, kommt links wieder herein. Du hast nur vier Aktionen. Ernte den Bambus und drücke „Fertig“.",
         "difficulty": 0,
         "story": "Hinter mir wächst ein Bambus. Aber ich habe es eilig!",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["direkt", "torus"]
       },
       "testCases": [
@@ -316,7 +316,7 @@
       "mode": "direct"
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L04-bluete-ablegen",
       "revision": 2,
@@ -325,7 +325,7 @@
         "description": "Du stehst auf einem leeren Feld. Pflanze genau auf deinem Startfeld einen Bambus und halte an. Bambus hast du immer dabei – du musst vorher keinen ernten.",
         "difficulty": 1,
         "story": "Ich möchte einen Bambus genau hier, wo ich stehe.",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["grundlagen"]
       },
       "testCases": [
@@ -423,7 +423,7 @@
       }
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L05-bonsai-schieben",
       "revision": 2,
@@ -432,7 +432,7 @@
         "description": "Direkt vor dir steht ein Bonsai im Kübel. Schiebe ihn genau ein Feld weiter, indem du einmal vorwärts gehst, und halte dann an.",
         "difficulty": 1,
         "story": "Der Bonsai braucht mehr Sonne. Ein Feld weiter steht er besser.",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["grundlagen"]
       },
       "testCases": [
@@ -535,14 +535,14 @@
       }
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L47-anleitung-zwei-schritte",
       "revision": 2,
       "metadata": {
         "title": "Anleitung: Zwei Schritte",
         "difficulty": 1,
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["anleitung", "aktionsfolge"],
         "story": "Zeig mir, wie man zwei Schritte programmiert!",
         "description": "Gehe genau zwei Felder geradeaus und halte dann an. Eine Regel kann mehrere Aktionen nacheinander ausführen. Die Anleitung zeigt dir jeden Klick."
@@ -669,7 +669,7 @@
       }
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L15-drei-schritte",
       "revision": 2,
@@ -678,7 +678,7 @@
         "description": "Gehe genau drei Felder geradeaus und halte dann an. Die drei Felder vor dir sind frei. Eine Regel kann mehrere Aktionen nacheinander ausführen.",
         "difficulty": 1,
         "story": "Drei Schritte, dann eine Pause. So mag ich das.",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["aktionsfolge"]
       },
       "testCases": [
@@ -810,7 +810,7 @@
       }
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L16-kehrtwende",
       "revision": 2,
@@ -819,7 +819,7 @@
         "description": "Direkt vor dir steht ein Felsen. Zwei Felder hinter dir wächst ein Bambus. Drehe dich um, gehe zum Bambus, ernte ihn und halte an. Alle Aktionen passen nacheinander in eine Regel.",
         "difficulty": 2,
         "story": "Huch, ich bin am Bambus vorbeigelaufen!",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["aktionsfolge"]
       },
       "testCases": [
@@ -992,14 +992,14 @@
       }
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L48-anleitung-bis-zum-felsen",
       "revision": 1,
       "metadata": {
         "title": "Anleitung: Bis zum Felsen",
         "difficulty": 1,
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["anleitung", "sensoren"],
         "story": "Ich schaue nach vorn, bevor ich gehe.",
         "description": "Vor dir steht ein Felsen, in jedem Garten anders weit weg. Gehe vorwärts, bis der Felsen direkt vor dir steht. Dann halte an. Die Anleitung zeigt dir, wie ein Sensor hilft."
@@ -1236,7 +1236,7 @@
       }
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L01-vor-dem-felsen",
       "revision": 1,
@@ -1245,7 +1245,7 @@
         "description": "In gerader Linie vor dir steht ein Felsen. Wie weit er entfernt ist, ist in jedem Testgarten anders. Gehe so lange vorwärts, bis der Felsen direkt vor dir steht, und halte dann an. Dein Programm muss in allen Testgärten funktionieren – zähle also keine Schritte ab, sondern nutze den Sensor „Felsen vorne“.",
         "difficulty": 1,
         "story": "Felsen sind hart. Da will ich nicht dagegenlaufen!",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["grundlagen"]
       },
       "testCases": [
@@ -1472,7 +1472,7 @@
       }
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L54-was-passiert",
       "revision": 1,
@@ -1481,7 +1481,7 @@
         "description": "Hier ist schon ein Programm. Es hat nur eine Regel mit sechs Aktionen. Lies es, bevor der Panda losläuft. Sag vorher: Wo steht er am Ende, und wohin schaut er? Und wie endet der Lauf, wenn ein Felsen im Weg steht?",
         "difficulty": 1,
         "story": "Ich habe einen Plan. Weißt du schon, wo ich lande?",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["vorhersage"]
       },
       "testCases": [
@@ -1618,7 +1618,7 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L55-hoert-er-auf",
       "revision": 1,
@@ -1627,7 +1627,7 @@
         "description": "Das Programm kennst du aus „Vor dem Felsen anhalten“. Sag vorher, wo der Panda in den ersten beiden Gärten anhält. Im dritten Garten fehlt der Felsen. Hört der Panda dort jemals auf?",
         "difficulty": 1,
         "story": "Ohne Felsen laufe ich und laufe ich und laufe ich …",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["vorhersage"]
       },
       "testCases": [
@@ -1793,7 +1793,7 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L02-eine-bluete",
       "revision": 1,
@@ -1802,7 +1802,7 @@
         "description": "In gerader Linie vor dir wächst ein Bambus, in jedem Testgarten unterschiedlich weit entfernt. Gehe zu ihm, ernte ihn und halte an. Der Sensor „Auf Bambus“ sagt dir, ob du auf einem Bambus stehst.",
         "difficulty": 1,
         "story": "Mmh, der sieht lecker aus!",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["grundlagen"]
       },
       "testCases": [
@@ -2024,7 +2024,7 @@
       }
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L06-bluete-vor-felsen",
       "revision": 1,
@@ -2033,7 +2033,7 @@
         "description": "In gerader Linie vor dir steht ein Felsen. Gehe bis direkt vor den Felsen. Pflanze dort, auf dem Feld direkt vor dem Felsen, einen Bambus und halte an.",
         "difficulty": 1,
         "story": "An den grauen Felsen fehlt etwas Grün.",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["grundlagen"]
       },
       "testCases": [
@@ -2120,7 +2120,7 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L17-bluetenreihe",
       "revision": 1,
@@ -2129,7 +2129,7 @@
         "description": "In gerader Linie vor dir steht ein Felsen. Wie weit er entfernt ist, ist in jedem Testgarten anders. Pflanze auf dein Startfeld und auf jedes Feld bis zum Felsen einen Bambus. Auch das Feld direkt vor dem Felsen bekommt einen.",
         "difficulty": 1,
         "story": "Ein Bambusweg bis zum Felsen – das wäre lecker!",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["sensoren", "aktionsfolge"]
       },
       "testCases": [
@@ -2257,7 +2257,7 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L56-loch-in-der-reihe",
       "revision": 1,
@@ -2266,7 +2266,7 @@
         "description": "Wie in „Bambusreihe“ soll auf deinem Startfeld und auf jedem Feld bis zum Felsen ein Bambus wachsen. Auch das Feld direkt vor dem Felsen bekommt einen. Das Programm hier hat einen Fehler. Teste es, finde den Fehler und repariere ihn.",
         "difficulty": 1,
         "story": "Meine Bambusreihe hat ein Loch. Wo nur?",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["fehler-finden"]
       },
       "start": {
@@ -2457,7 +2457,7 @@
       }
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L03-zwei-blueten",
       "revision": 3,
@@ -2466,7 +2466,7 @@
         "description": "In gerader Linie vor dir wachsen zwei Bambusse, dahinter steht ein Felsen. Das Programm hier soll unterwegs den ganzen Bambus ernten und direkt vor dem Felsen anhalten. Im Hauptgarten klappt das. In „Bambus am Felsen“ wächst ein Bambus direkt vor dem Felsen. Dort geht etwas schief. Finde den Fehler mit dem Debugger und repariere ihn. Eine Änderung genügt.",
         "difficulty": 2,
         "story": "Vor dem Felsen wächst noch ein Bambus. Warum bleibe ich da hängen?",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["grundlagen"]
       },
       "start": {
@@ -2653,7 +2653,7 @@
       }
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L18-luecken-fuellen",
       "revision": 1,
@@ -2662,7 +2662,7 @@
         "description": "In gerader Linie vor dir wächst eine Bambusreihe mit Lücken, am Ende steht ein Felsen. Fülle die Lücken, bis vom Startfeld bis zum Felsen auf jedem Feld ein Bambus wächst. Wo schon ein Bambus wächst, kannst du keinen zweiten pflanzen.",
         "difficulty": 2,
         "story": "Jemand hat schon angefangen zu pflanzen. Aber da fehlen ja welche!",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["sensoren", "knobel"]
       },
       "testCases": [
@@ -2827,7 +2827,7 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L19-bis-zur-bluete-schieben",
       "revision": 2,
@@ -2836,7 +2836,7 @@
         "description": "Direkt vor dir steht ein Bonsai, hinter dir steht ein Felsen. Weiter vorne in gerader Linie wächst ein Bambus. Schiebe den Bonsai vor dir her, bis du selbst auf dem Bambus stehst. Schiebst du den Bonsai über den Bambus, bleibt der Bambus einfach stehen. Ernte den Bambus und drehe dich um. Gehe dann zurück, bis der Felsen direkt vor dir steht, und halte an. Die Abstände sind in jedem Testgarten anders.",
         "difficulty": 2,
         "story": "Den Bambus hole ich mir. Und dann schnell zurück!",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["bonsai"]
       },
       "testCases": [
@@ -2968,7 +2968,7 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L20-versteckte-bluete",
       "revision": 2,
@@ -2977,7 +2977,7 @@
         "description": "In gerader Linie vor dir steht ein Bonsai. Unter ihm ist ein Bambus versteckt. Gehe zum Bonsai und schiebe ihn ein Feld weiter. Dann stehst du auf dem Bambus. Ernte den Bambus und halte an. Der Bonsai steht in jedem Testgarten woanders. Den Sensor „Auf Bambus“ hat der Panda hier nicht. Nutze den neuen Sensor „Bonsai vorne“.",
         "difficulty": 1,
         "story": "Ich glaube, unter dem Bonsai ist ein Bambus versteckt.",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["bonsai"]
       },
       "allowedSensors": ["rockFront", "bonsaiFront"],
@@ -3082,14 +3082,14 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L49-anleitung-erst-bluete-dann-felsen",
       "revision": 2,
       "metadata": {
         "title": "Anleitung: Der zweite Bambus",
         "difficulty": 2,
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["anleitung", "zustaende"],
         "story": "Den ersten Bambus lasse ich stehen. Auf dem zweiten mache ich Pause.",
         "description": "Vor dir wachsen zwei Bambusse in gerader Linie. Gehe über den ersten Bambus hinweg und halte auf dem zweiten an. Ernte keinen Bambus. Der Sensor „Auf Bambus“ sagt bei beiden Bambussen „ja“. Darum merkt sich ein zweiter Zustand: Den ersten Bambus habe ich schon gesehen. Die Anleitung zeigt dir jeden Klick."
@@ -3498,7 +3498,7 @@
       }
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L57-ergaenze-bonsai",
       "revision": 3,
@@ -3507,7 +3507,7 @@
         "description": "Du stehst auf einem Bambus. In gerader Linie vor dir steht ein Bonsai. Gehe bis direkt vor den Bonsai, ohne ihn zu schieben. Drehe dich um und gehe zurück, bis du wieder auf deinem Bambus stehst. Halte dort an und lass den Bambus stehen. Am Anfang und am Ende sagt „Auf Bambus“ „ja“. Darum gibt es zwei Zustände. „Zum Bonsai“ ist schon fertig und gesperrt. Ergänze die Regeln von „Zurück zum Bambus“.",
         "difficulty": 2,
         "story": "Ich besuche kurz den Bonsai. Dann gehe ich zurück zu meinem Bambus.",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["ergaenzen"]
       },
       "start": {
@@ -3801,7 +3801,7 @@
       }
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L08-bluete-zum-bonsai",
       "revision": 2,
@@ -3810,7 +3810,7 @@
         "description": "In gerader Linie vor dir wächst ein Bambus. In derselben Richtung steht weiter hinten ein Bonsai. Ernte den Bambus und gehe weiter, bis der Bonsai direkt vor dir steht. Pflanze den Bambus dort, wo du stehst, und bleib stehen. In einem Testgarten wächst der Bambus schon direkt vor dem Bonsai. Achtung: Der Garten hat keinen Rand. In einem Testgarten geht der Weg zum Bonsai über die Kante hinaus und auf der anderen Seite weiter.",
         "difficulty": 3,
         "story": "Am Bonsai pflanze ich Bambus – da finde ich ihn später wieder.",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["zustaende", "torus"]
       },
       "testCases": [
@@ -4240,7 +4240,7 @@
       }
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L21-um-den-felsen",
       "revision": 1,
@@ -4249,7 +4249,7 @@
         "description": "In gerader Linie vor dir steht ein Felsen. Dahinter wächst in derselben Linie ein Bambus. Gehe außen um den Felsen herum und zurück in deine Linie. Gehe dann weiter, ernte den Bambus und halte an. Neben dem Felsen ist auf beiden Seiten Platz.",
         "difficulty": 2,
         "story": "Ein Felsen auf meinem Weg! Ich gehe einfach außen herum.",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["sensoren", "aktionsfolge"]
       },
       "testCases": [
@@ -4343,7 +4343,7 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L22-felsen-slalom",
       "revision": 1,
@@ -4352,7 +4352,7 @@
         "description": "Wie bei „Um den Felsen herum“, aber jetzt stehen mehrere Felsen in deiner Linie. Wie viele es sind, ist in jedem Testgarten anders. Gehe um jeden Felsen herum. Ernte am Ende den Bambus und halte an.",
         "difficulty": 2,
         "story": "Felsen, Felsen, noch mehr Felsen! Zum Glück kenne ich den Trick.",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["sensoren", "knobel"]
       },
       "testCases": [
@@ -4457,7 +4457,7 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L07-durch-die-luecke",
       "revision": 1,
@@ -4466,7 +4466,7 @@
         "description": "Links neben dir verläuft eine Felsenreihe mit genau einer Lücke. Gehe geradeaus an der Reihe entlang, bis links von dir die Lücke ist. Drehe dich dort nach links und gehe durch die Lücke. Gehe weiter geradeaus, bis direkt vor dir ein Felsen steht. Dort hältst du an. In jedem Testgarten liegt die Lücke an einer anderen Stelle.",
         "difficulty": 3,
         "story": "Hinter der Felsenmauer gibt es einen Durchgang. Aber wo?",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["zustaende", "torus"]
       },
       "testCases": [
@@ -4594,7 +4594,7 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L09-spiegelbild",
       "revision": 2,
@@ -4603,7 +4603,7 @@
         "description": "Diesmal verläuft die Felsenreihe rechts neben dir, wieder mit genau einer Lücke. Du startest mit deinem Programm aus „Durch die Lücke“. Gehe an der Reihe entlang und drehe dich an der Lücke nach rechts. Gehe hindurch und halte an, sobald direkt vor dir ein Felsen steht. In jedem Testgarten liegt die Lücke an einer anderen Stelle. Neue Zustände brauchst du nicht.",
         "difficulty": 2,
         "story": "Und jetzt alles andersherum!",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["zustaende", "torus", "transfer", "weiterbauen"]
       },
       "testCases": [
@@ -4791,7 +4791,7 @@
       }
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L23-hin-und-her",
       "revision": 2,
@@ -4800,7 +4800,7 @@
         "description": "Du stehst in einem Gang. Oben und unten ist er von Felsen begrenzt, links und rechts steht je ein Felsen. Du schaust zu einem der beiden Felsen. Gehe bis zum Felsen vor dir. Drehe dich dort um und gehe zurück bis zum anderen Felsen. Halte dort an. Mit nur einem Zustand würdest du ewig hin und her laufen.",
         "difficulty": 3,
         "story": "Ich laufe gern hin und her. Aber nur einmal!",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["zustaende"]
       },
       "testCases": [
@@ -5040,7 +5040,7 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L24-einmal-rundherum",
       "revision": 2,
@@ -5049,7 +5049,7 @@
         "description": "Du stehst in einem Gang zwischen zwei Felsenreihen. Irgendwo im Gang wächst ein Bambus. Der Garten hat keine Mauer: Wer rechts hinausgeht, kommt links wieder herein. So führt der Gang einmal rundherum. Lauf einmal rundherum, ernte den Bambus und halte wieder auf deinem Startfeld an. Am Ende soll kein Bambus im Garten stehen. Die Testgärten sind verschieden breit.",
         "difficulty": 4,
         "story": "Ich will einmal um den ganzen Garten laufen. Aber wo habe ich angefangen?",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["zustaende", "torus"]
       },
       "testCases": [
@@ -5339,7 +5339,7 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L25-die-dritte-bluete",
       "revision": 1,
@@ -5348,7 +5348,7 @@
         "description": "In gerader Linie vor dir wachsen mehrere Bambusse. Die Bambusse stehen in jedem Testgarten anders, manchmal direkt nebeneinander. Gehe los und halte auf dem dritten Bambus an. Ernte keinen Bambus.",
         "difficulty": 4,
         "story": "Der dritte Bambus ist der leckerste. Da will ich hin!",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["zustaende", "zaehlen"]
       },
       "testCases": [
@@ -5561,7 +5561,7 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L26-zweite-luecke",
       "revision": 1,
@@ -5570,7 +5570,7 @@
         "description": "Links neben dir verläuft eine Felsenreihe mit zwei Lücken. Gehe an der ersten Lücke vorbei. Gehe durch die zweite Lücke und weiter geradeaus, bis direkt vor dir ein Felsen steht. Halte dort an. Die Lücken liegen in jedem Testgarten woanders.",
         "difficulty": 4,
         "story": "Die erste Lücke ist mir zu eng. Ich nehme die zweite!",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["zustaende", "zaehlen", "knobel"]
       },
       "testCases": [
@@ -5713,7 +5713,7 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L58-die-verflixte-dritte",
       "revision": 2,
@@ -5722,7 +5722,7 @@
         "description": "Wie in „Der dritte Bambus“ soll der Panda auf dem dritten Bambus anhalten. Er erntet keinen Bambus. Dieses Programm klappt im Hauptgarten. Teste auch die anderen Gärten. Finde den Fehler und repariere ihn.",
         "difficulty": 4,
         "story": "Im Hauptgarten klappt es doch! Warum nicht überall?",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["fehler-finden"]
       },
       "start": {
@@ -6014,7 +6014,7 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L27-hin-und-zurueck",
       "revision": 1,
@@ -6023,7 +6023,7 @@
         "description": "In gerader Linie vor dir steht ein Felsen. Gehe bis direkt vor den Felsen. Drehe dich um und gehe zurück, bis du wieder auf deinem Startfeld stehst. Halte dort an, mit dem Rücken zum Felsen. Am Ende soll kein Bambus im Garten stehen. Die Abstände sind in jedem Testgarten anders.",
         "difficulty": 4,
         "story": "Ich gehe kurz zum Felsen und komme gleich wieder. Hoffentlich finde ich zurück!",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["zustaende", "merkzeichen"]
       },
       "testCases": [
@@ -6125,7 +6125,7 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L28-gerade-oder-ungerade",
       "revision": 1,
@@ -6134,7 +6134,7 @@
         "description": "In gerader Linie vor dir wachsen einige Bambusse, dahinter steht ein Felsen. Ernte alle Bambusse und halte vor dem Felsen an. Hast du eine gerade Anzahl geerntet, drehst du dich am Ende nach links. Bei einer ungeraden Anzahl drehst du dich nach rechts. Zwei, vier und sechs sind gerade Zahlen.",
         "difficulty": 4,
         "story": "Ich ernte Bambus und merke mir: gerade oder ungerade?",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["zustaende", "zaehlen"]
       },
       "testCases": [
@@ -6370,7 +6370,7 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L59-spur-lesen",
       "revision": 1,
@@ -6379,7 +6379,7 @@
         "description": "Hier ist ein Programm wie in „Gerade oder ungerade?“. Lies es und verfolge den Weg des Pandas. In welchem Zustand ist er nach Schritt 3? In welchem nach Schritt 6? Und wohin schaut er am Ende?",
         "difficulty": 3,
         "story": "Ich hinterlasse eine Spur. Kannst du sie lesen?",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["vorhersage"]
       },
       "testCases": [
@@ -6548,7 +6548,7 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L29-an-der-wand-entlang",
       "revision": 1,
@@ -6557,7 +6557,7 @@
         "description": "Du stehst in einem schmalen Gang aus Felsen. Am Ende des Gangs wächst ein Bambus. Folge dem Gang, ernte den Bambus und halte an. Der Gang biegt mal nach links und mal nach rechts ab, in jedem Testgarten anders.",
         "difficulty": 4,
         "story": "Ein Gang voller Kurven! Ich halte mich einfach an der rechten Wand fest.",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["labyrinth", "sensoren"]
       },
       "testCases": [
@@ -6999,7 +6999,7 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L30-labyrinth",
       "revision": 1,
@@ -7008,7 +7008,7 @@
         "description": "Du stehst in einem Labyrinth aus Felsen. Irgendwo darin wächst ein Bambus. Finde ihn, ernte ihn und halte an. Jeder Testgarten hat ein anderes Labyrinth, und es gibt Sackgassen.",
         "difficulty": 5,
         "story": "Ein echtes Labyrinth! Irgendwo hier riecht es nach Bambus.",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["labyrinth"]
       },
       "testCases": [
@@ -7755,7 +7755,7 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L31-garten-bepflanzen",
       "revision": 1,
@@ -7764,7 +7764,7 @@
         "description": "Du stehst in der oberen linken Ecke eines Beets und schaust nach rechts. Das Beet ist ringsum von Felsen umgeben. Pflanze auf jedes Feld im Beet einen Bambus. Die Beete sind in den Testgärten verschieden groß.",
         "difficulty": 5,
         "story": "Ein ganzes Beet nur für Bambus! Reihe für Reihe.",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["zustaende", "knobel"]
       },
       "testCases": [
@@ -8149,7 +8149,7 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L32-grosses-labyrinth",
       "revision": 1,
@@ -8158,7 +8158,7 @@
         "description": "Zwei große Labyrinthe aus Felsen, jedes mit vielen Gängen und Sackgassen. Irgendwo darin wächst ein Bambus. Finde ihn, ernte ihn und halte an. Klappt dein Programm aus „Labyrinth“ auch hier?",
         "difficulty": 5,
         "story": "Das ist das größte Labyrinth im ganzen Garten. Schaffe ich das?",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["labyrinth", "knobel"]
       },
       "testCases": [
@@ -9147,7 +9147,7 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L50-kehrtwende-einzeln",
       "revision": 2,
@@ -9156,7 +9156,7 @@
         "description": "Wie in „Kehrtwende“: Direkt vor dir steht ein Felsen. Zwei Felder hinter dir wächst ein Bambus. Drehe dich um, gehe zum Bambus, ernte ihn und halte an. Du startest mit deinem Programm aus „Kehrtwende“. Neu: Jede Regel darf hier nur eine Aktion haben. Teile die Aktionsfolge von Hand in eine Kette von Zuständen auf.",
         "difficulty": 2,
         "story": "Heute mache ich alles der Reihe nach. Eins nach dem anderen!",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["eine-aktion", "weiterbauen"]
       },
       "maxActionsPerRule": 1,
@@ -9489,7 +9489,7 @@
       }
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L60-wie-viele-schritte",
       "revision": 2,
@@ -9498,7 +9498,7 @@
         "description": "In „Kehrtwende“ hat eine einzige Regel alle fünf Aktionen gemacht. Das war ein Schritt. In diesem Programm macht jede Regel nur eine Aktion. Wo landet der Panda? Und wie viele Schritte braucht er jetzt?",
         "difficulty": 2,
         "story": "Gleiche Wirkung, mehr Schritte. Stimmt das?",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["eine-aktion", "vorhersage"]
       },
       "testCases": [
@@ -9633,7 +9633,7 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L51-bluetenreihe-einzeln",
       "revision": 1,
@@ -9642,7 +9642,7 @@
         "description": "Wie in „Bambusreihe“: In gerader Linie vor dir steht ein Felsen, in jedem Testgarten anders weit weg. Pflanze auf dein Startfeld und auf jedes Feld bis zum Felsen einen Bambus. Jede Regel darf nur eine Aktion haben.",
         "difficulty": 3,
         "story": "Pflanzen, weitergehen, pflanzen … aber immer nur eins auf einmal.",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["eine-aktion"]
       },
       "maxActionsPerRule": 1,
@@ -9771,7 +9771,7 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L52-hin-und-her-einzeln",
       "revision": 1,
@@ -9780,7 +9780,7 @@
         "description": "Wie in „Hin und her“: Du stehst in einem Gang zwischen zwei Felsen und schaust zu einem davon. Gehe bis zum Felsen vor dir. Drehe dich um und gehe zurück bis zum anderen Felsen. Halte dort an. Jede Regel darf nur eine Aktion haben.",
         "difficulty": 4,
         "story": "Umdrehen sind zwei Drehungen. Und jede braucht ihre eigene Regel!",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["eine-aktion"]
       },
       "maxActionsPerRule": 1,
@@ -10021,7 +10021,7 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L53-umweg-einzeln",
       "revision": 1,
@@ -10030,7 +10030,7 @@
         "description": "Wie in „Um den Felsen herum“: In gerader Linie vor dir steht ein Felsen, dahinter wächst ein Bambus. Gehe außen um den Felsen herum und zurück in deine Linie. Ernte dann den Bambus und halte an. Jede Regel darf nur eine Aktion haben.",
         "difficulty": 4,
         "story": "Ein langer Umweg, Schritt für Schritt. Das wird eine lange Kette!",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["eine-aktion"]
       },
       "maxActionsPerRule": 1,
@@ -10125,14 +10125,14 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L33-ja-oder-nein",
       "revision": 1,
       "metadata": {
         "title": "Ja oder Nein?",
         "difficulty": 3,
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["woerter", "bruecke"],
         "story": "Ich lese das Beet und gebe dir eine Antwort.",
         "description": "Vor dir liegt ein Beet. Jedes Feld ist leer oder hat einen Bambus. Dahinter steht ein Felsen. Geh bis direkt vor den Felsen, ohne etwas zu ernten. Stand unterwegs mindestens ein Bambus, schaust du am Ende nach oben. Stand kein Bambus im Beet, schaust du nach unten."
@@ -10375,7 +10375,7 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L61-von-hand",
       "revision": 1,
@@ -10384,7 +10384,7 @@
         "description": "Hier gibt es noch keinen Automaten. Du entscheidest selbst. Ein Wort gehört zur Sprache, wenn sein erstes Feld einen Bambus hat. Das leere Wort gehört nicht dazu. Sag bei jedem Wort: Ja oder Nein?",
         "difficulty": 2,
         "story": "Erst denke ich selbst nach. Dann baue ich den Automaten.",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["vorhersage", "akzeptor"]
       },
       "mode": "acceptor",
@@ -10487,7 +10487,7 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L34-das-erste-zeichen",
       "revision": 1,
@@ -10496,7 +10496,7 @@
         "description": "Dein Automat liest jetzt ein Wort im Beet. Er sagt Ja, wenn das erste Feld einen Bambus hat. Sonst sagt er Nein. Auch das leere Wort bekommt ein Nein. Lege für jeden Zustand fest, was am Wortende gilt.",
         "difficulty": 3,
         "story": "Jetzt antwortet mein Zustand für mich.",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["woerter", "akzeptor"],
         "languageNotation": "{ w | w beginnt mit B }"
       },
@@ -10575,7 +10575,7 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L35-irgendwo-eine-bluete",
       "revision": 1,
@@ -10584,7 +10584,7 @@
         "description": "Dein Automat sagt Ja, wenn irgendwo im Beet mindestens ein Bambus wächst. Wächst kein Bambus im Beet, sagt er Nein. Alle Wörter mit Ja zusammen bilden eine Sprache.",
         "difficulty": 3,
         "story": "Ich suche im ganzen Beet nach einem Bambus.",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["woerter", "sprache"]
       },
       "mode": "acceptor",
@@ -10662,7 +10662,7 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L36-das-letzte-zeichen",
       "revision": 1,
@@ -10671,7 +10671,7 @@
         "description": "Dein Automat sagt Ja, wenn das letzte Feld des Beets einen Bambus hat. Sonst sagt er Nein. Beim Lesen geht der Panda immer vorwärts. Darum steht „vorwärts“ nicht mehr bei den Regeln.",
         "difficulty": 3,
         "story": "Erst am Ende weiß ich die Antwort.",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["woerter"]
       },
       "mode": "acceptor",
@@ -10754,7 +10754,7 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L37-gerade-bluetenzahl",
       "revision": 1,
@@ -10763,7 +10763,7 @@
         "description": "Dein Automat sagt Ja, wenn im Beet eine gerade Anzahl Bambusse wächst. Null ist auch gerade. Neu: Statt „Ende: Ja“ markierst du Ja-Zustände. Endet das Wort in einem anderen Zustand, heißt es Nein.",
         "difficulty": 4,
         "story": "Gerade oder ungerade? Mein Zustand weiß es.",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["woerter", "zaehlen"],
         "languageNotation": "{ w | Anzahl B in w ist gerade }"
       },
@@ -10847,7 +10847,7 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L62-ungerade-viele",
       "revision": 1,
@@ -10856,7 +10856,7 @@
         "description": "Jetzt andersherum: Dein Automat sagt Ja, wenn eine ungerade Anzahl Bambusse im Beet wächst. Du startest mit deinem Automaten aus „Gerade viele Bambusse“. Du darfst nur ändern, welche Zustände Ja-Zustände sind.",
         "difficulty": 3,
         "story": "Aus gerade wird ungerade. Wie viel muss ich ändern?",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["akzeptor", "weiterbauen"]
       },
       "mode": "acceptor",
@@ -11002,7 +11002,7 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L38-keine-zwei-luecken",
       "revision": 1,
@@ -11011,7 +11011,7 @@
         "description": "Dein Automat sagt Ja, wenn nirgends zwei leere Felder direkt nebeneinander liegen. Sobald zwei Lücken hintereinander kommen, steht das Nein fest.",
         "difficulty": 4,
         "story": "Zwei Lücken nebeneinander? Dann ist alles verloren.",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["woerter"]
       },
       "mode": "acceptor",
@@ -11094,7 +11094,7 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L39-nur-blueten",
       "revision": 1,
@@ -11103,7 +11103,7 @@
         "description": "Dein Automat sagt Ja, wenn im Beet keine einzige Lücke ist. Auch das leere Wort bekommt ein Ja. Neu: Fehlt eine Regel, heißt das still Nein. Eine Falle brauchst du dann nicht mehr.",
         "difficulty": 4,
         "story": "Eine Lücke, und ich sage sofort Nein.",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["woerter"]
       },
       "mode": "acceptor",
@@ -11171,7 +11171,7 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L40-genau-zwei-blueten",
       "revision": 1,
@@ -11180,7 +11180,7 @@
         "description": "Dein Automat sagt Ja, wenn genau zwei Bambusse im Beet wachsen. Bei weniger oder mehr Bambussen sagt er Nein.",
         "difficulty": 5,
         "story": "Zwei Bambusse, nicht mehr und nicht weniger.",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["woerter", "zaehlen"]
       },
       "mode": "acceptor",
@@ -11253,7 +11253,7 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L63-gleich-oder-verschieden",
       "revision": 2,
@@ -11262,7 +11262,7 @@
         "description": "Mia und Ben haben einen Automaten für „Genau zwei Bambusse“ gebaut. Die beiden sehen fast gleich aus. Sagen sie bei jedem Wort dasselbe? Finde ein Wort, bei dem sie verschieden antworten. Oder sag, dass die beiden immer dasselbe sagen.",
         "difficulty": 4,
         "story": "Zwei Automaten, ein Unterschied? Ich suche ihn!",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["akzeptor", "vergleichen"]
       },
       "mode": "acceptor",
@@ -11436,7 +11436,7 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L41-abwechselnd",
       "revision": 1,
@@ -11445,7 +11445,7 @@
         "description": "Dein Automat sagt Ja, wenn sich Bambus und leeres Feld immer abwechseln. Zwei gleiche Zeichen nebeneinander ergeben ein Nein.",
         "difficulty": 5,
         "story": "Bambus, leer, Bambus, leer – immer im Wechsel.",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["woerter"]
       },
       "mode": "acceptor",
@@ -11528,14 +11528,14 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L42-nur-die-weissen",
       "revision": 1,
       "metadata": {
         "title": "Nur die goldenen",
         "difficulty": 2,
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["bluetensorten"],
         "story": "Heute ernte ich nur die goldenen Bambusse.",
         "description": "Im Beet wachsen grüne und goldene Bambusse. Dahinter steht ein Felsen. Ernte alle goldenen Bambusse. Die grünen Bambusse bleiben stehen. Halte direkt vor dem Felsen an. Der neue Sensor „Bambus?“ sagt dir, was unter dir wächst: keiner, grün oder golden."
@@ -11864,7 +11864,7 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L43-eine-weisse-dabei",
       "revision": 1,
@@ -11873,7 +11873,7 @@
         "description": "Jetzt hat das Alphabet drei Zeichen: leer, grün und golden. Dein Automat sagt Ja, wenn mindestens ein goldener Bambus im Beet wächst. Die Tabelle hat dafür eine Spalte mehr.",
         "difficulty": 4,
         "story": "Drei Zeichen! Jetzt wird das Lesen bunter.",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["bluetensorten"]
       },
       "mode": "acceptor",
@@ -11951,7 +11951,7 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L44-nach-weiss-kein-rosa",
       "revision": 1,
@@ -11960,7 +11960,7 @@
         "description": "Dein Automat sagt Ja, wenn nach einem goldenen Bambus kein grüner Bambus mehr kommt. Leere Felder dürfen überall liegen.",
         "difficulty": 4,
         "story": "Nach einem goldenen Bambus will ich kein Grün mehr sehen.",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["bluetensorten"]
       },
       "mode": "acceptor",
@@ -12038,7 +12038,7 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L45-keine-gleichen-nachbarn",
       "revision": 1,
@@ -12047,7 +12047,7 @@
         "description": "Dein Automat sagt Ja, wenn nirgends zwei gleiche Bambusse direkt nebeneinander stehen. Zwei leere Felder nebeneinander sind erlaubt.",
         "difficulty": 5,
         "story": "Zwei gleiche Bambusse nebeneinander mag ich nicht.",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["bluetensorten"]
       },
       "mode": "acceptor",
@@ -12125,7 +12125,7 @@
       ]
     },
     {
-      "format": "panda-garden-level",
+      "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L46-zwei-mal-gerade",
       "revision": 1,
@@ -12134,7 +12134,7 @@
         "description": "Dein Automat sagt Ja, wenn die Zahl der grünen Bambusse gerade ist und auch die Zahl der goldenen Bambusse. Null ist gerade.",
         "difficulty": 5,
         "story": "Ich merke mir zwei Dinge auf einmal.",
-        "author": "Panda Garden",
+        "author": "Pandomat",
         "tags": ["bluetensorten", "zaehlen"]
       },
       "mode": "acceptor",

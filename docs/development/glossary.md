@@ -10,7 +10,7 @@ Binding mapping between the English terms used in the documentation, the German 
 | rock | Felsen | `rock` / `rocks` | rigid |
 | bonsai (in a pot) | Bonsai (im Kübel) | `bonsai` / `bonsais` | pushable; legacy alias `potFront` only on import |
 | decoration | Dekoration | `decoration` | purely visual |
-| world | Garten | `world` | grid with objects, file type `.pgworld.json`; the UI says „Garten“, never „Welt“ (PD-038) |
+| world | Garten | `world` | grid with objects, file type `.pmworld.json`; the UI says „Garten“, never „Welt“ (PD-038) |
 | cell | Feld, Zelle | `cell` | coordinate `{x, y}`, 0-based, (0,0) top left |
 | facing direction (up/right/down/left on the screen) | Blickrichtung („nach oben“ / „nach rechts“ / „nach unten“ / „nach links“) | `direction` (`north`/`east`/`south`/`west`) | the UI names screen directions, never compass points (PD-036); turns and side sensors stay relative to the panda |
 | torus, edge wrap | Torus, Randübergang | `topology: 'torus'`, `wrap` | |
@@ -59,7 +59,7 @@ Binding mapping between the English terms used in the documentation, the German 
 | snapshot | Momentaufnahme | `snapshot` | immutable |
 | history (debugger) | Verlauf, Historie (Debugger) | `history` | ≠ undo history |
 | undo / redo | Rückgängig / Wiederholen | `undo` / `redo` | editor only |
-| level, task | Level, Aufgabe | `level` | `.pglevel.json` |
+| level, task | Level, Aufgabe | `level` | `.pmlevel.json` |
 | level revision | Levelrevision | `revision` | integer ≥ 1 |
 | test world | Testgarten | `testCase` | contains `world`; its `name` is display text (ADR-106) |
 | main world | Hauptgarten | `testCase` with `role: 'main'` | |
@@ -72,9 +72,9 @@ Binding mapping between the English terms used in the documentation, the German 
 | built-in level | Eingebautes Level | `builtIn` | origin, never a file field |
 | custom level | Eigenes Level | `custom` | ID `custom-<UUID>` |
 | copy as custom level | Als eigenes Level kopieren | `copyAsCustomLevel` | sets `sourceLevel` |
-| level pack | Levelpaket | `pack` | `.pgpack.json` |
-| project | Projekt | `project` | `.pgproject.json` |
-| backup | Sicherung (Backup) | `backup` | `.pgbackup.json` |
+| level pack | Levelpaket | `pack` | `.pmpack.json` |
+| project | Projekt | `project` | `.pmproject.json` |
+| backup | Sicherung (Backup) | `backup` | `.pmbackup.json` |
 | learning progress | Lernfortschritt | `progress` | `notStarted` / `inProgress` / `completed` |
 | Learn / Sandbox / Create level / Projects / Settings | Lernen / Sandbox / Level erstellen / Projekte / Einstellungen | `learn` / `sandbox` / `create` / `projects` / `settings` | navigation areas (ADR-024) |
 | direct control of the panda | Panda direkt steuern | `directControl` | PD-009 |

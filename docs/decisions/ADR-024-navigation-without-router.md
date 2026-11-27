@@ -1,7 +1,7 @@
 # ADR-024: Navigation without a router library
 
 **Status:** Accepted (2026-11-25; delegated to the coding agent and approved by the project owner – product/architecture decision, not proof of implementation)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 The app has five areas („Lernen“ (Learn), „Sandbox“, „Level erstellen“ (Create level), „Projekte“ (Projects), „Einstellungen/Hilfe“ (Settings/Help)) and, on phones, subviews (world, table, graph, debugger). It runs as a PWA without server rewrites and in the Capacitor WebView; Android needs the back button.

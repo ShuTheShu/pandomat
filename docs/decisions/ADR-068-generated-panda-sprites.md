@@ -1,7 +1,7 @@
 # ADR-068: Panda sprites generated from shared vector shapes
 
 **Status:** Accepted (2026-11-25; feedback of the project owner, implementation details by the coding agent)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 After M5 the project owner asked for panda animations and a cuter panda. The owner generated the reference images in `docs/design/references` and allowed their use; they contain size and direction contradictions (`ASSET_PROVENANCE.md`).

@@ -1,7 +1,7 @@
 # ADR-069: Task texts are unambiguous and checked against all test worlds
 
 **Status:** Accepted (2026-11-25, extended 2026-11-26; feedback of the project owner, implementation details by the coding agent)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 - After M5 (2026-11-25) the owner asked for more detailed task texts that say what holds in all worlds; the exact goals should appear only on failure.

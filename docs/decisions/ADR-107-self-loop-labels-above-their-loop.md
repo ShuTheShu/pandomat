@@ -1,7 +1,7 @@
 # ADR-107: Self-loop labels stand above their loop; further loops arch around them
 
 **Status:** Accepted (2026-11-27; requested by the project owner, implementation details by the coding agent)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 - [ADR-070](ADR-070-state-diagram-edge-routing.md) stacks self-loops above their state and puts each label centred on the top of its loop. The label is opaque, so it covered most of the loop: in the reference image of the state diagram only the arrowhead of „Regel 2“ (Rule 2) peeked out below its label.

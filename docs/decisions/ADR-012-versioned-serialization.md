@@ -1,7 +1,7 @@
 # ADR-012: Versioned JSON exchange formats
 
 **Status:** Accepted (product/architecture decision, not proof of implementation)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 Worlds, levels and projects are shared offline; later schema changes are foreseeable.

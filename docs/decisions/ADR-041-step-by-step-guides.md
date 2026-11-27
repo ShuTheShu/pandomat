@@ -1,7 +1,7 @@
 # ADR-041: Step-by-step guides that check the program and follow the run
 
 **Status:** Accepted (2026-11-26, extended twice on 2026-11-26; feedback of the project owner, implementation details by the coding agent – implements PD-013; amended by ADR-102 on 2026-11-26)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 Feedback of the project owner (2026-11-26): the first tasks with states are still hard for children. He asked for a step-by-step guide that shows where to click, then a similar task to solve alone, and in the first tasks a button „Was muss ich jetzt tun?“ (What do I do now?) with its own instructions and visual help. Later the same day: the help should also show how to test – especially while a test is already running – and, if possible, how to debug; and the marker should say what happens instead of only „Hier!“ (Here!).

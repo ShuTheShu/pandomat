@@ -38,24 +38,24 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 
 ### 2026-11-27 – The app is called „Pandomat“ (PD-043)
 
-**Reason:** The working title „Panda Garden“ collided with existing apps and no longer matched bamboo and outfits. After a name brainstorm the project owner compared „Pandomat“ and „Pandomatik“ on a test page (slogan „Wenn … dann … Panda!“, subtitle „Programmieren mit Automaten“) and chose „Pandomat“: easier to say, easier to remember, shorter.
+**Reason:** The old working title collided with existing apps and no longer matched bamboo and outfits. After a name brainstorm the project owner compared „Pandomat“ and „Pandomatik“ on a test page (slogan „Wenn … dann … Panda!“, subtitle „Programmieren mit Automaten“) and chose „Pandomat“: easier to say, easier to remember, shorter. A first pass kept the old identifiers for compatibility; the owner then asked to remove every trace, since nothing is published yet.
 
 **Changed:**
 
-- App: title, header subtitle „Programmieren mit Automaten“, page title and description, PWA manifest name, every German text that names the app, the backup file name (`pandomat-backup-<date>.pgbackup.json`) and the file name fallback `pandomat`; console messages.
-- Not changed, on purpose (PD-043): database names, localStorage keys, `format` identifiers, file extensions, schema `$id`, package and repository name, and the `author` of the built-in levels (part of the level hash).
+- App: title, header subtitle „Programmieren mit Automaten“, page title and description, PWA manifest name, every German text that names the app, console messages.
+- Identifiers: IndexedDB and localStorage names, `format` values, file extensions `.pm….json`, schema `$id`, package name, golden-fixture formats, the license report format and the `author` of the built-in levels. No migration (PD-043).
 - Legal: `LicenseRef-Brand.txt` reserves „Pandomat“, `REUSE.toml` package name, `project-license.md`.
-- Documentation: README, user guide, release notes, architecture, specifications, schema titles, asset manifest; ADRs and older log entries keep „Panda Garden“ (note in `docs/decisions/README.md`).
+- Documentation: README, user guide, release notes, architecture, specifications, ADRs, schema titles, asset manifest. The old name remains only in PD-043, the release notes and the original file names of the reference images (provenance).
 
 **Checks actually run:**
 
 | Command | Result |
 |---|---|
 | `pnpm check` | OK – 1026 tests; `validate_bundle.py` OK (109 ADRs); licenses OK (622 packages) |
-| `pnpm build` | OK; `dist/manifest.webmanifest` and `dist/index.html` carry „Pandomat“ |
+| `pnpm build` | OK; manifest and page title carry „Pandomat“ |
 | `pnpm test:e2e`, all six projects | 600 passed, 180 skipped (project guards), 0 failed |
 
-**Open:** trademark search (DPMA, EUIPO) and domain check for „Pandomat“; where the slogan „Wenn … dann … Panda!“ could appear; renaming the repository is up to the owner (the base path examples `/panda-garden/` follow it).
+**Open:** trademark search for „Pandomat“ (DPMA, EUIPO, WIPO); where the slogan „Wenn … dann … Panda!“ could appear; the local folder and any remote repository are named by the owner; a legal notice (Impressum) before a public demo.
 
 ### 2026-11-27 – Bamboo instead of blossoms and „Dein Panda“ (PD-041, PD-042, ADR-109)
 
@@ -109,7 +109,7 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | `pnpm test:e2e`, all six projects | 588 passed, 120 skipped (project guards), 0 failed |
 | `reuse lint` 5.1.1 (temporary virtual environment, not a project dependency) | compliant with REUSE 3.3, 554/554 files with license and copyright; spot checks of code, content, sprites, icons, docs and baselines match |
 
-**Open:** the app inside an `<iframe>` is not tested; the demo host is not chosen; the project name is a working title; no release package (ZIP of `dist/`) for schools yet.
+**Open:** the app inside an `<iframe>` is not tested; the demo host is not chosen; no release package (ZIP of `dist/`) for schools yet.
 
 ### 2026-11-27 – Self-loop labels and playback paced by actions (ADR-107, ADR-108)
 
@@ -197,7 +197,7 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | A level file with the id `constructor` blanked „Lernen“ and „Level erstellen“ permanently | The id pattern excludes `Object.prototype` names (ADR-095) |
 | Scrubbing the debugger back to the last step allowed a step from STOP and beyond `maxSteps` | `Run.end` keeps the end snapshot (ADR-028 history) |
 | Any render or start-up exception gave a blank page | Error boundary and start-up failure screen with backup export (ADR-093) |
-| Hosting under a sub-path gave a blank page | `base: './'` (ADR-094); checked under `/panda-garden/` |
+| Hosting under a sub-path gave a blank page | `base: './'` (ADR-094); checked under `/pandomat/` |
 | The level editor showed and wrote back outdated worlds after restoring a version or re-adding a test world | World editors are recreated when the level holds another world |
 | Enter in the completion dialog could empty the solved program („Nochmal allein versuchen“) | „Weiter mit …“ gets the focus explicitly |
 | A backup import could silently replace the program of a level | Import status `levelProgram` (ADR-066 history) |
@@ -225,7 +225,7 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | `python tools/validate_bundle.py` (with documentation) | OK – 95 ADRs, diagnostic catalog and links checked |
 | `pnpm build` + E2E, five Chromium/WebKit projects | 407 passed, 96 skipped, 2 failed in WebKit (help while testing; level editor flow); both passed 40 of 40 repetitions afterwards (timing under full load) |
 | E2E Firefox | 77 passed (one of them only on the configured retry: sandbox acceptor, known Firefox content-process instability), 24 skipped, 0 failed |
-| Built app under `/panda-garden/` | page, sprites and service worker load, no 404 |
+| Built app under `/pandomat/` | page, sprites and service worker load, no 404 |
 
 **Open:**
 
@@ -513,7 +513,7 @@ Added later: turn off axe in Firefox completely.
 
 **Implemented:**
 
-- **Profiles:** one IndexedDB database per profile. The first profile keeps `panda-garden`, so no migration.
+- **Profiles:** one IndexedDB database per profile. The first profile keeps `pandomat`, so no migration.
   - The list and the active profile are stored in `localStorage`. Learning settings apply per profile, „Bewegung reduzieren“ (reduce motion) per device.
   - When switching, the app saves first and then reloads.
   - Profiles without a list entry are recovered. A profile that is open in another tab is not deleted.

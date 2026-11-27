@@ -1,7 +1,7 @@
 # ADR-022: Editor documents, undo/redo and graph layout
 
 **Status:** Accepted (2026-11-25; delegated to the coding agent and approved by the project owner – product/architecture decision, not proof of implementation)  
-**Applies to:** Panda Garden v1
+**Applies to:** Pandomat v1
 
 ## Context
 Graph and table edit one model (ADR-009); undo/redo is required for the world, automaton and level editors and must be separate from backward debugging. The schema had no place for node positions.

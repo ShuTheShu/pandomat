@@ -108,7 +108,7 @@ describe('import without silent overwrites (PROG-06, security-and-recovery.md §
     app.progress.getState().markCompleted(L01.id, 1)
     const incoming = ok(setMetadata(local, { title: 'Aus dem Backup' }))
     const project: ProjectDocument = {
-      format: 'panda-garden-project',
+      format: 'pandomat-project',
       schemaVersion: 1,
       id: 'project-backup',
       title: 'Arbeitsstand',
