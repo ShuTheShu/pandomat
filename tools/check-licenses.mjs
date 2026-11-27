@@ -125,6 +125,17 @@ if (!process.argv.includes('--write')) {
   const committed = existsSync(REPORT) ? readFileSync(REPORT, 'utf8').replace(/\r\n/g, '\n') : ''
   if (committed !== reportText) {
     console.error(`licenses: ${REPORT} is outdated – run "pnpm licenses:update" and commit the result.`)
+    // Name the differing packages: a platform-dependent install shows up here (see pnpm-workspace.yaml).
+    const key = (p) => `${p.name}@${p.version} (${p.license}, ${p.scope})`
+    let previous = []
+    try {
+      previous = JSON.parse(committed).packages.map(key)
+    } catch {
+      // An unreadable report lists everything as new.
+    }
+    const current = report.packages.map(key)
+    for (const entry of current.filter((k) => !previous.includes(k))) console.error(`  + ${entry}`)
+    for (const entry of previous.filter((k) => !current.includes(k))) console.error(`  - ${entry}`)
     process.exit(1)
   }
   console.log(`licenses: OK – ${packages.length} packages comply with ADR-027 and the report is current.`)
