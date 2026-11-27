@@ -39,6 +39,16 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 
 ## Log
 
+### 2026-11-27 – A failed step shows where it got stuck (PD-049, ADR-114); L09 tip
+
+PR #1 was green and fast-forwarded to `main` (9b93eaa). Then the owner sent a screenshot of „Um den Felsen“: the detour of rule 1 turned down too early, but the debugger showed the panda in front of the rock with rule 3 marked, the last step that worked. Replaying the program in the engine confirmed `BLOCKED_BY_ROCK` in rule 1, action 6.
+
+- **PD-049:** `failedStep` in the snapshot (display only, rollback unchanged); the garden plays the step up to where the panda got stuck and marks the blocked cell; table, status bar and message name the rule and the action. Runtime error texts start with `{at}`.
+- **L09 „Spiegelbild“:** owner: „Oder zumindest ein Tipp, erst den alten Sensor zu entfernen, und dann den neuen hinzuzufügen... dann gehts“. Description, hints and introduction now say so; a unit test checks that this order leaves one „ja“ and one „nein“ rule with the old actions.
+- The i18n key scan now reads `src/i18n/index.ts` too (only the dictionaries are skipped).
+
+**Verification (Windows):** typecheck, lint, Prettier, `validate_bundle.py` green; unit tests 1050/1050; the new E2E test on `chromium-desktop` and `chromium-phone`.
+
 ### 2026-11-27 – No given program with an open case; L49 shows what it says
 
 Notes of the owner while CI ran on PR #1: „In Level 19 muss man doch wieder eine Regel hinzufügen. Sonst gibts das gar nicht.“, „L49 zeigt nicht, sollte in Beispiel 1 zwei Zustände zeigen, in Beispiel 2 wie man umbenennt und in Beispiel 3 wie man in die Graph-Ansicht wechselt“ and „Bei L57 muss ich die Regeln selbst anlegen weil der Sensor gesperrt ist. Vermutlich wäre es am einfachsten, den Sensor im Zustand „Zurück zum Bambus“ nicht zu sperren“.

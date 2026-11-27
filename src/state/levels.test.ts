@@ -14,7 +14,8 @@ import {
   selectedTestCase,
 } from './level-session'
 import { formatRoute, parseHash } from './navigation'
-import { currentAutomaton } from './program-editor'
+import { createProgramEditorStore, currentAutomaton } from './program-editor'
+import { programEditorStateFrom } from './projects'
 import { createOnboardingStore, ONBOARDING_FLAG } from './onboarding'
 import { createProgressStore, newVersionAvailable, statusOf } from './progress'
 
@@ -94,6 +95,19 @@ describe('level library (PD-002, PD-003, PD-008)', () => {
       return a.states.filter((s) => hasMissingCase(a, s.id)).map((s) => `${l.id}/${s.name}`)
     })
     expect(open).toEqual([])
+  })
+
+  it('„Spiegelbild“: the tip „first remove, then add“ leaves one rule per answer to change (owner feedback)', () => {
+    const start = BUILTIN_LEVELS.find((l) => l.id === 'L09-spiegelbild')?.start?.automaton
+    if (start === undefined) throw new Error('L09 needs its start program')
+    const store = createProgramEditorStore(programEditorStateFrom({ automaton: start, layout: {} }))
+    store.getState().toggleSensor('S0', 'rockLeft')
+    store.getState().toggleSensor('S0', 'rockRight')
+    const rules = currentAutomaton(store.getState()).transitions.filter((t) => t.from === 'S0')
+    expect(rules.map((r) => [r.conditions, r.actions, r.to])).toEqual([
+      [{ rockRight: true }, ['move'], 'S0'],
+      [{ rockRight: false }, ['move'], 'S0'],
+    ])
   })
 
   it('EDIT-02/03: copying creates an editable custom level and leaves the original unchanged', () => {

@@ -3941,7 +3941,7 @@
       "revision": 3,
       "metadata": {
         "title": "Spiegelbild",
-        "description": "Diesmal verläuft die Felsenreihe rechts neben dir, wieder mit genau einer Lücke. Du startest mit deinem Programm aus „Durch die Lücke“. Gehe an der Reihe entlang und drehe dich an der Lücke nach rechts. Gehe hindurch und halte an, sobald direkt vor dir ein Felsen steht. In jedem Testgarten liegt die Lücke an einer anderen Stelle. Neue Zustände brauchst du nicht.",
+        "description": "Diesmal verläuft die Felsenreihe rechts neben dir, wieder mit genau einer Lücke. Du startest mit deinem Programm aus „Durch die Lücke“. Gehe an der Reihe entlang und drehe dich an der Lücke nach rechts. Gehe hindurch und halte an, sobald direkt vor dir ein Felsen steht. In jedem Testgarten liegt die Lücke an einer anderen Stelle. Neue Zustände brauchst du nicht. Tipp: Entferne zuerst „Felsen links“ und wähle dann „Felsen rechts“.",
         "difficulty": 2,
         "story": "Und jetzt alles andersherum!",
         "author": "Pandomat",
@@ -4066,9 +4066,9 @@
         }
       ],
       "hints": [
-        "Vergleiche mit „Durch die Lücke“: Welcher Sensor und welche Drehung ändern sich?",
-        "Statt „Felsen links“ brauchst du „Felsen rechts“. Die Zustände bleiben, wie sie sind.",
-        "An der Lücke drehst du dich nach rechts."
+        "Entferne zuerst „Felsen links“ und wähle dann „Felsen rechts“. So bekommt „Entlang“ eine Regel für „ja“ und eine für „nein“.",
+        "Danach tun beide Regeln von „Entlang“ dasselbe. Die Regel für „Felsen rechts: nein“ gilt an der Lücke. Dort drehst du dich nach rechts und gehst einen Schritt. Dann wechselst du zu „Hindurch“.",
+        "„Hindurch“ bleibt, wie es ist."
       ],
       "start": {
         "purpose": "continue",
