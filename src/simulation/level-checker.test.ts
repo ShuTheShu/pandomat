@@ -90,6 +90,52 @@ describe('level checker', () => {
     expect(requiredFailing.ok && requiredFailing.check.completed).toBe(false)
   })
 
+  it('EDIT-04 runs every test world on its own copy: worlds unchanged, order does not matter (PD-002)', () => {
+    // A gardener that changes its world: picks the blossom up and plants one on every free cell.
+    const gardener: Automaton = {
+      startStateId: 'S0',
+      states: [{ id: 'S0', name: 'Gärtnern', selectedSensors: ['onBlossom', 'rockFront'] }],
+      transitions: [
+        {
+          id: 'pick',
+          from: 'S0',
+          to: 'S0',
+          conditions: { onBlossom: true, rockFront: 'any' },
+          actions: ['pickBlossom', 'move'],
+        },
+        {
+          id: 'plant',
+          from: 'S0',
+          to: 'S0',
+          conditions: { onBlossom: false, rockFront: false },
+          actions: ['placeBlossom', 'move'],
+        },
+        { id: 'end', from: 'S0', to: 'STOP', conditions: { onBlossom: false, rockFront: true }, actions: [] },
+      ],
+    }
+    const withBlossom: World = { ...world, blossoms: [{ x: 1, y: 1 }] }
+    const cases = [
+      tc('main', { role: 'main', successCriteria: { all: [{ type: 'haltedNormally' }] } }),
+      tc('blossom', {
+        world: withBlossom,
+        successCriteria: { all: [{ type: 'haltedNormally' }, { type: 'blossomAt', x: 0, y: 1 }] },
+      }),
+      // Shares the world object with "main": a run must not leave anything behind in it.
+      tc('again', {
+        successCriteria: { all: [{ type: 'haltedNormally' }, { type: 'noBlossomsRemaining' }] },
+      }),
+    ]
+    const before = JSON.stringify(cases)
+    const forward = checkLevel(level(cases), gardener)
+    const backward = checkLevel(level([cases[0]!, ...cases.slice(1).reverse()]), gardener)
+    if (!forward.ok || !backward.ok) throw new Error('unexpected validation errors')
+    expect(JSON.stringify(cases)).toBe(before)
+    const byId = (check: typeof forward.check) =>
+      Object.fromEntries(check.results.map((r) => [r.testCaseId, [r.outcome, r.steps, r.finalWorld]]))
+    expect(byId(backward.check)).toEqual(byId(forward.check))
+    expect(forward.check.results.map((r) => r.outcome)).toEqual(['pass', 'pass', 'fail'])
+  })
+
   it('does not run invalid levels or automata', () => {
     const result = checkLevel(level([tc('extra')]), { ...walker, startStateId: 'nope' })
     expect(result.ok).toBe(false)
