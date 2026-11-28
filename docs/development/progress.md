@@ -36,9 +36,23 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | Start page and path scenery | Done (2026-11-27) for the web version | Log "A start page with the two-coloured name"; PD-044, ADR-111 |
 | First test by a ten-year-old (#1–#12) | Done (2026-11-27) for the web version; follow-ups on levels 19 and 24 and on L49 | Log "First test by a ten-year-old" and "Examples to watch, the core first"; PD-045–PD-048, ADR-112, ADR-113 |
 | UX round with prototypes | Done (2026-11-28) for the web version | Log "UX round: the chosen prototypes"; branch `feat/ux-round-1`; PD-052–PD-064, ADR-117–ADR-126 |
+| Quality round (hardening) | Done (2026-11-28) for the web version; follow-ups F-01–F-10 open | Log "Quality round"; branch `chore/quality-hardening`; `docs/quality/` |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-11-28 – Quality round: audit, two data-loss fixes, tests, gates, documentation
+
+The owner asked for a hardening round without features, redesign or rule changes. Audit with baseline, priorities and follow-ups: [`docs/quality/QUALITY_AUDIT.md`](../quality/QUALITY_AUDIT.md), plan: [`QUALITY_PLAN.md`](../quality/QUALITY_PLAN.md), results: [`QUALITY_REPORT.md`](../quality/QUALITY_REPORT.md). Branch `chore/quality-hardening`, commits `31690a2`–`e822bc2` and the report commit; not pushed.
+
+- **Fixed:** an invalid record was lost when its quarantine write failed (ADR-064); the profile switch and the update reload reloaded over changes that failed to save (ADR-062; new message `profiles.problem.unsaved`); dropped level sessions stayed subscribed to the level library; a failed world view kept its WebGL context; the level editor re-ran its authoring simulations on every render.
+- **Tests:** torus at all four edges with shift and quarter-turn properties, a 20-action rule, isolated test worlds, stepping back from `error`/`stoppedByUser`, the migration chain, byte-identical round trips, prototype ids, rule merging, the diagram fit (ADR-125), `task-authoring.ts`. 1078 → 1128 tests.
+- **CI:** coverage gates for `persistence` (95/88/92/95) and `state` (85/77/85/87).
+- **Docs:** test strategy with commands and gates, troubleshooting, CI README, and corrected statements (among them a promised automatic backup before migrations that does not exist).
+
+**Verification (Windows):** `pnpm check` (90 files, 1128 tests), `pnpm test:coverage` (all gates), `pnpm build`, `python tools/validate_bundle.py` green; `pnpm audit` 2 moderate build-time advisories (accepted, `dependencies.md`); E2E all six projects 639 passed, 290 skipped, 1 failed (`webkit-desktop` `program.spec.ts:65`, 30 s timeout, also in the baseline run; with the four other baseline WebKit timeouts run alone 5/5 passed); all pixel comparisons passed.
+
+**Open:** follow-ups F-01–F-10 in the report (push and CI run, `core` branch margin of 0.6 points, failure messages that need new texts, retry timer, blocked profile deletion, lazy chunk failures, E2E smells, large files, browser APIs behind `platform/`, two product questions of the UX round). Android not tested (M8 postponed).
 
 ### 2026-11-28 – UX round: the chosen prototypes (PD-052–PD-064, ADR-117–ADR-126)
 

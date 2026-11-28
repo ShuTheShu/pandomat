@@ -1,6 +1,6 @@
 # Test strategy
 
-Where each kind of test lives and what it guards: [test pyramid](architecture/build-and-delivery.md#test-pyramid). This page says how to run them, which rules they follow, and what the coverage gates are. The latest measured results are in [`docs/development/progress.md`](development/progress.md).
+Where each kind of test lives and what it guards: [test pyramid](architecture/build-and-delivery.md#test-pyramid). This page says how to run them, which rules they follow, and what the coverage gates are. The latest measured results are in [`docs/development/progress.md`](development/progress.md) and [`docs/quality/QUALITY_REPORT.md`](quality/QUALITY_REPORT.md).
 
 ## Commands
 
