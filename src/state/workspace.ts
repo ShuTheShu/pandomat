@@ -258,7 +258,7 @@ export function createWorkspace(deps: WorkspaceDeps): Workspace {
       for (const levelId of [...sessions.keys()]) workspace.dropLevelSession(levelId)
     },
     dropLevelSession: (levelId) => {
-      sessions.get(levelId)?.simulation.getState().reset()
+      sessions.get(levelId)?.dispose()
       sessions.delete(levelId)
       sessionProjects.delete(levelId)
     },

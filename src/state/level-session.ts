@@ -169,6 +169,11 @@ export interface LevelSession {
   readonly secondProgram?: StoreApi<ProgramEditorStore>
   readonly simulation: StoreApi<SimulationStore>
   readonly session: StoreApi<LevelSessionStore>
+  /**
+   * Ends the session when it is dropped: stops its simulation and leaves the level library, which
+   * lives as long as the app (otherwise every dropped session stayed reachable through its listener).
+   */
+  readonly dispose: () => void
 }
 
 const keys = new WeakMap<Automaton, string>()
@@ -598,11 +603,22 @@ export function createLevelSession(
       progress.getState().markCompleted(levelId, current.revision)
   }
   // A changed custom level (new revision or edited test worlds) invalidates a running simulation.
-  library.subscribe((state, previous) => {
+  const leaveLibrary = library.subscribe((state, previous) => {
     if (findLevel(state, levelId)?.level !== findLevel(previous, levelId)?.level)
       simulation.getState().discardRun()
   })
-  return { levelId, program, simulation, session, ...(secondProgram === undefined ? {} : { secondProgram }) }
+  const dispose = () => {
+    simulation.getState().reset()
+    leaveLibrary()
+  }
+  return {
+    levelId,
+    program,
+    simulation,
+    session,
+    ...(secondProgram === undefined ? {} : { secondProgram }),
+    dispose,
+  }
 }
 
 /**

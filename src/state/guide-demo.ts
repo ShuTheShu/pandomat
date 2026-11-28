@@ -127,7 +127,7 @@ export function createDemoStore(library: StoreApi<LevelLibraryStore>) {
     playing: false,
     finished: false,
     start: (levelId) => {
-      get().session?.simulation.getState().reset()
+      get().session?.dispose()
       // Its own progress store: a passed demo test never completes the level.
       const session = createLevelSession(levelId, library, createProgressStore())
       set({ levelId, session, playing: true, finished: false })
@@ -139,7 +139,7 @@ export function createDemoStore(library: StoreApi<LevelLibraryStore>) {
       if (get().session !== undefined) set({ playing: false, finished: true })
     },
     stop: () => {
-      get().session?.simulation.getState().reset()
+      get().session?.dispose()
       set({ levelId: undefined, session: undefined, playing: false, finished: false })
     },
   }))
