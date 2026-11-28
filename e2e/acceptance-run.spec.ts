@@ -119,8 +119,8 @@ test('the continuous acceptance run of the web version', async ({ page }) => {
   await target(page, 1, 'Zustand 1').selectOption('STOP')
 
   // 9. All required worlds pass; the progress is visible.
-  expect(await testWorld(page, 'Kopie von Hauptgarten')).toContain('Bestanden!')
-  await page.getByRole('button', { name: 'Alle Gärten testen (2 Gärten)' }).click()
+  //    The other world is checked by itself once the chosen one passed (PD-051).
+  expect(await testWorld(page, 'Kopie von Hauptgarten')).toContain('Auch alle anderen Gärten klappen.')
   await expect(page.locator('.level-summary')).toContainText('Level geschafft!')
   await expect(page.locator('.level-header')).toContainText('Abgeschlossen ✓')
   await expect(page.locator('.save-indicator')).toContainText('Gespeichert', { timeout: 10_000 })
@@ -151,6 +151,5 @@ test('the continuous acceptance run of the web version', async ({ page }) => {
   await view(page, 'Tabelle')
   await expect(condition(page, 'Felsen vorne', 1, 'Zustand 1')).toHaveValue('any')
   expect(await testWorld(page, 'Hauptgarten')).toContain('Bestanden!')
-  await page.getByRole('button', { name: 'Alle Gärten testen (2 Gärten)' }).click()
   await expect(page.locator('.level-summary')).toContainText('Level geschafft!')
 })

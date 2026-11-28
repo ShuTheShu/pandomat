@@ -6,13 +6,7 @@ import type { Automaton } from '../core/types'
 import { createWorld } from '../core/world-commands'
 import { BUILTIN_LEVELS } from '../content/levels'
 import { createLevelLibrary, findLevel, solvability } from './level-library'
-import {
-  canTestAll,
-  createLevelSession,
-  currentWorldResult,
-  resultsCurrent,
-  selectedTestCase,
-} from './level-session'
+import { createLevelSession, currentWorldResult, resultsCurrent, selectedTestCase } from './level-session'
 import { formatRoute, parseHash } from './navigation'
 import { createProgramEditorStore, currentAutomaton } from './program-editor'
 import { programEditorStateFrom } from './projects'
@@ -338,23 +332,27 @@ describe('testing one world first (owner feedback on M5)', () => {
     if (level === undefined) throw new Error('missing level')
     const automaton = session.program.getState().history.present.automaton
     const s = () => session.session.getState()
-    expect(canTestAll(s(), automaton, level)).toBe(false)
+    expect(currentWorldResult(s().worldResults, 'variant-1', automaton, level)).toBeUndefined()
     playToEnd(session)
     expect(session.simulation.getState().run?.snapshot.status).toBe('haltedNormally')
     expect(currentWorldResult(s().worldResults, 'main', automaton, level)?.outcome).toBe('pass')
-    expect(canTestAll(s(), automaton, level)).toBe(true)
-    // One world is not the whole level.
-    expect(statusOf(progress.getState(), L01, 1)).toBe('inProgress')
+    // The chosen world passed, so the others were checked at once (PD-051) and the level is done.
+    expect(currentWorldResult(s().worldResults, 'variant-1', automaton, level)?.outcome).toBe('pass')
+    expect(statusOf(progress.getState(), L01, 1)).toBe('completed')
   })
 
-  it('passing every required world one by one completes the level', () => {
+  it('a failing run checks no other world (PD-051)', () => {
     const { progress, library } = setup()
     const session = createLevelSession(L01, library, progress)
-    writeWalker(session)
+    const level = findLevel(library.getState(), L01)?.level
+    if (level === undefined) throw new Error('missing level')
+    // The empty program stops at once and misses the goal: no other world is checked.
     playToEnd(session)
-    session.session.getState().selectTestCase('variant-1')
-    playToEnd(session)
-    expect(statusOf(progress.getState(), L01, 1)).toBe('completed')
+    const empty = session.program.getState().history.present.automaton
+    const results = () => session.session.getState().worldResults
+    expect(currentWorldResult(results(), 'main', empty, level)?.outcome).toBe('fail')
+    expect(currentWorldResult(results(), 'variant-1', empty, level)).toBeUndefined()
+    expect(statusOf(progress.getState(), L01, 1)).toBe('inProgress')
   })
 
   it('a manual stop is no result; changing the program makes results outdated', () => {
@@ -375,7 +373,6 @@ describe('testing one world first (owner feedback on M5)', () => {
     expect(
       currentWorldResult(session.session.getState().worldResults, 'main', changed, level),
     ).toBeUndefined()
-    expect(canTestAll(session.session.getState(), changed, level)).toBe(false)
   })
 
   it('a failing world records the failed goal', () => {

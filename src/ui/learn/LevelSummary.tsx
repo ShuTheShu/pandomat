@@ -1,10 +1,9 @@
-// Overview of all test worlds: "Alle Gärten testen" is unlocked once the selected world passed,
-// completion is celebrated clearly and leads to the next main level of the path, offering the
+// Overview of all test worlds (they are checked once the chosen one passed, PD-051); completion is celebrated clearly and leads to the next main level of the path, offering the
 // optional levels that branch off here (owner feedback on M5: 2 and 4; ADR-035).
 import { acceptorContextOf, levelRequirements, testCasesOf } from '../../core/level'
 import { levelMode, taskType, type Level } from '../../core/types'
 import { openCasesOf } from '../../core/automaton'
-import { t, tPlural } from '../../i18n'
+import { t } from '../../i18n'
 import {
   levelLibrary,
   useLevelLibrary,
@@ -19,12 +18,7 @@ import {
 } from '../../state/hooks'
 import { branchesOf, nextMainLevel } from '../../state/learn-path'
 import { findLevel, solvability } from '../../state/level-library'
-import {
-  actionSequenceAutomaton,
-  canTestAll,
-  currentWorldResult,
-  questionsOf,
-} from '../../state/level-session'
+import { actionSequenceAutomaton, currentWorldResult, questionsOf } from '../../state/level-session'
 import { formatRoute } from '../../state/navigation'
 import { statusOf } from '../../state/progress'
 import { currentAutomaton } from '../../state/program-editor'
@@ -56,7 +50,6 @@ export function LevelSummary({ level, builtIn, session, program, simulation, onR
   const checked = useLevelSession(session, (s) => s.checked)
   const distinguished = useLevelSession(session, (s) => s.distinguishResult?.result.correct === true)
   const worldResults = useLevelSession(session, (s) => s.worldResults)
-  const unlocked = useLevelSession(session, (s) => canTestAll(s, automaton, level))
   const completed = useProgress((s) => statusOf(s, level.id, level.revision) === 'completed')
   const library = useLevelLibrary((s) => s)
   const testCases = testCasesOf(level)
@@ -83,8 +76,6 @@ export function LevelSummary({ level, builtIn, session, program, simulation, onR
   const allPassed = passedRequired === total
   const openItems = build ? levelRequirements(level, automaton, start) : []
   const direct = levelMode(level) === 'direct'
-  // One test world: testing it already tests all, so "Alle Gärten testen" would only repeat it.
-  const single = context === undefined && testCases.length === 1
   const steered = useSimulation(simulation, (s) => s.practiceLog)
   const nextId = builtIn ? nextMainLevel(level.id) : undefined
   const next = nextId === undefined ? undefined : findLevel(library, nextId)?.level
@@ -113,29 +104,6 @@ export function LevelSummary({ level, builtIn, session, program, simulation, onR
               ? t('learn.passedCount', { passed: passedRequired, total })
               : t('acceptor.summary.passedCount', { passed: passedRequired, total })}
       </p>
-      {!direct && build && !single && (
-        <div className="test-all-row">
-          <button
-            type="button"
-            className="button"
-            data-guide="testAll"
-            disabled={!unlocked}
-            aria-describedby={unlocked ? undefined : 'test-all-locked'}
-            onClick={() => {
-              session.getState().testAll()
-            }}
-          >
-            {context === undefined
-              ? tPlural('learn.testAll', testCases.length)
-              : tPlural('acceptor.testAllWords', testCases.length)}
-          </button>
-          {!unlocked && (
-            <p className="muted" id="test-all-locked">
-              {context === undefined ? t('learn.testAllLocked') : t('acceptor.summary.locked')}
-            </p>
-          )}
-        </div>
-      )}
       {build && allPassed && openItems.length > 0 && (
         <div className="notice open-cases" role="status">
           <p>

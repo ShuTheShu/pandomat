@@ -12,7 +12,7 @@ Three callers share the same engine, which is why its results agree everywhere:
 | Caller | Function | Keeps history |
 |---|---|---|
 | Debugger (sandbox, levels, lessons) | `createRun` / `stepForward` in [`run.ts`](../../src/simulation/run.ts) | yes |
-| Level checker („Alle Gärten testen“, solvability of custom levels, CI) | `runToCompletion` in [`headless.ts`](../../src/simulation/headless.ts) via [`level-checker.ts`](../../src/simulation/level-checker.ts) | no |
+| Level checker (the other worlds after a passing run, PD-051; solvability of custom levels, CI) | `runToCompletion` in [`headless.ts`](../../src/simulation/headless.ts) via [`level-checker.ts`](../../src/simulation/level-checker.ts) | no |
 | Direct control | `applyAction` from [`core/actions.ts`](../../src/core/actions.ts) in the simulation store | practice list only |
 
 ## One atomic step
@@ -201,8 +201,8 @@ flowchart TD
   Because the engine is deterministic, the result equals what the learner just watched.
 - Results are keyed by the semantic automaton form and the level revision
   ([domain-model.md](domain-model.md#identifiers-revisions-and-hashes)). Once every required world
-  has a current `pass`, the level is completed (`progress.markCompleted`), whether the learner used
-  „‹Garten› testen“ (test ‹garden›) per world or „Alle Gärten testen“ (test all gardens).
+  has a current `pass`, the level is completed (`progress.markCompleted`). A passing run calls
+  `testAll()` at once, which checks the other worlds headless (PD-051, ADR-116).
 - The same checker decides solvability of custom levels (`solvability()` in
   [`level-library.ts`](../../src/state/level-library.ts)) and, in CI, that every built-in level's
   reference automaton passes ([`tests/golden/reference-levels.test.ts`](../../tests/golden/reference-levels.test.ts)).

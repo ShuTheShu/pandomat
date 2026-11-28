@@ -58,7 +58,8 @@ test('an acceptor level is solved in the DEA table and all example words are jud
   await expect(page.getByText('Dieses Wort gehört zur Sprache. Dein Automat sagt: Ja.')).toBeVisible({
     timeout: 15_000,
   })
-  await page.getByRole('button', { name: /Wörter testen/ }).click()
+  // The other words are checked at once (PD-051).
+  await expect(page.getByText('Auch bei allen anderen Wörtern stimmt das Urteil.')).toBeVisible()
   await expect(page.getByText('Level geschafft!')).toBeVisible()
   await stayAfterCompletion(page)
   // As in the tutorial test below: after testing, the sticky view tabs on phones cover the test bar,
@@ -128,7 +129,7 @@ test('a tutorial leads click by click; the next level offers the next step in "H
   if (narrow(page)) await guide.getByRole('button', { name: 'Zur Aufgabe' }).click()
   await page.getByRole('button', { name: '„Hauptgarten“ testen' }).click()
   // The tutorial has one world (tester feedback #14): passing it completes the level, and the guide
-  // celebrates; "Alle Gärten testen" comes with the test worlds in L48 (e2e/guides.spec.ts).
+  // celebrates; with several worlds the others are checked at once (PD-051, e2e/levels.spec.ts).
   await expect(guide.getByText(/Geschafft!/)).toBeVisible({ timeout: 15_000 })
   await stayAfterCompletion(page)
   // The run scrolled the page; on phones the sticky view tabs would then cover the

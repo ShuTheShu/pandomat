@@ -39,6 +39,12 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 
 ## Log
 
+### 2026-11-28 – The other test gardens are checked by themselves (PD-051, ADR-116)
+
+Owner: „Es ist auch ein bisschen unklar, dass man nach bestandener Hauptwelt die anderen Welten testen muss, bevor es weiter geht.“ The owner chose the automatic check. A passing run calls `testAll()`; the result banner says „Auch alle anderen Gärten klappen.“ or offers „„‹Garten›“ ansehen“; the „Alle Gärten testen“ button and its texts are gone; the run hint `testAll` is now `otherWorld`.
+
+**Verification (Windows):** typecheck, lint, unit tests 1051/1051; E2E `levels`, `guides`, `acceptance-run`, `keyboard-only`, `learn-flow`, `persistence`, `acceptors`, `lessons` on `chromium-desktop` and `chromium-phone` 112 passed.
+
 ### 2026-11-28 – A more compact table (PD-050 amended)
 
 PR #4 was green and fast-forwarded to `main` (d2e5f5a). Owner: „Die Tabellen-Ansicht könnte noch kompakter sein. Insbesondere der „Weitere Aktion“ Knopf sollte wie die anderen „Tiles“ aussehen.“ `ActionEditor` puts the tiles and a dashed „+ Aktion“ tile into one wrapping row; the table's extra row per rule is gone; both action palettes are tiles. Lesson texts that still said „+ weitere Aktion“, „von oben nach unten“ or „– entfernen –“ follow.

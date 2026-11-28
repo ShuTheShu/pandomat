@@ -1,7 +1,7 @@
 // "Hilfe" – "Ich komme gar nicht weiter" – while testing and debugging, and "Level neu beginnen"
 // (ADR-043, ADR-047), in
 // every browser/viewport project. The first program level "Bambus pflanzen" has one test world (tester
-// feedback #14); "Vor dem Felsen anhalten" has two, so the help asks for "Alle Gärten testen" there.
+// feedback #14); "Vor dem Felsen anhalten" has two, which are checked once the chosen one passed (PD-051).
 import { expect, test, type Page } from '@playwright/test'
 import { appendAction, stayAfterCompletion, actionTile } from './support'
 
@@ -58,13 +58,13 @@ test('the help follows a running, paused and reset test up to the solved level',
   await stage(page).getByLabel('Tempo').selectOption('max')
   await stage(page).getByRole('button', { name: '„Hauptgarten“ testen' }).click()
   await expect(stage(page).locator('.result-banner')).toContainText('Bestanden!', { timeout: 20_000 })
-  // One world: passing it completes the level, so the help does not ask for "Alle Gärten testen".
+  // One world: passing it completes the level.
   await stayAfterCompletion(page)
   await expect(page.getByText('Level geschafft!')).toBeVisible()
   await expect(guide(page)).toContainText('Geschafft! Du hast alles erledigt')
 })
 
-test('with several test worlds the help asks for "Alle Gärten testen" after the first one passed', async ({
+test('with several test worlds passing the chosen one checks the others and completes the level (PD-051)', async ({
   page,
 }) => {
   const L01 = 'L01-vor-dem-felsen'
@@ -81,8 +81,7 @@ test('with several test worlds the help asks for "Alle Gärten testen" after the
   await stage(page).getByLabel('Tempo').selectOption('max')
   await stage(page).getByRole('button', { name: '„Hauptgarten“ testen' }).click()
   await expect(stage(page).locator('.result-banner')).toContainText('Bestanden!', { timeout: 20_000 })
-  await expect(guide(page)).toContainText('Klicke jetzt auf „Alle Gärten testen“')
-  await page.getByRole('button', { name: /Alle Gärten testen/ }).click()
+  await expect(stage(page).locator('.result-banner')).toContainText('Auch alle anderen Gärten klappen.')
   await expect(page.getByText('Level geschafft!')).toBeVisible()
   await stayAfterCompletion(page)
   await expect(guide(page)).toContainText('Geschafft! Du hast alles erledigt')

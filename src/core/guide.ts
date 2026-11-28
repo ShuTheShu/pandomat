@@ -77,10 +77,10 @@ export interface GuideRunInfo {
 
 /**
  * Help while testing (ADR-043). Steps of a level only say "test"; what to click then depends on
- * the run: watch a running test, resume a paused one, debug a failed one step by step, finally test
- * all worlds.
+ * the run: watch a running test, resume a paused one, debug a failed one step by step, finally
+ * look at another world that does not pass yet (the others are checked by themselves, PD-051).
  */
-export type RunHint = 'watch' | 'resume' | 'debug' | 'step' | 'testAll'
+export type RunHint = 'watch' | 'resume' | 'debug' | 'step' | 'otherWorld'
 
 /** The element a run hint points at (`watch` at the world, the others at their button). */
 export const RUN_HINT_TARGETS = {
@@ -88,7 +88,7 @@ export const RUN_HINT_TARGETS = {
   resume: 'resume',
   debug: 'debug',
   step: 'step',
-  testAll: 'testAll',
+  otherWorld: 'otherWorld',
 } as const satisfies Record<RunHint, string>
 
 function isRunStep(step: GuideStep): boolean {
@@ -112,7 +112,7 @@ export function runHint(guide: LevelGuide, index: number, run: GuideRunInfo): Ru
   // The banner of a failed run offers "… debuggen"; that resets the run, then step through it.
   if (run.failed === true) return phase === 'ended' ? 'debug' : 'step'
   if (phase === 'paused') return 'resume'
-  if (step === undefined && run.levelDone !== true) return 'testAll'
+  if (step === undefined && run.passed && run.levelDone !== true) return 'otherWorld'
   return undefined
 }
 

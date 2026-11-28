@@ -64,13 +64,13 @@ const RUN_HINT_TEXT = {
   resume: 'guide.run.resume',
   debug: 'guide.run.debug',
   step: 'guide.run.step',
-  testAll: 'guide.run.testAll',
+  otherWorld: 'guide.run.otherWorld',
 } as const satisfies Record<RunHint, MessageKey>
 
 const RUN_HINT_TEXT_WORDS = {
   ...RUN_HINT_TEXT,
   debug: 'guide.run.debugWord',
-  testAll: 'guide.run.testAllWords',
+  otherWorld: 'guide.run.otherWord',
 } as const satisfies Record<RunHint, MessageKey>
 
 /** Where a run hint's element is on phones: the single step only in the debugger. */
@@ -83,7 +83,7 @@ function hintView(hint: RunHint, view: Props['view']): 'debugger' | 'task' | und
     case 'resume':
       return view === 'debugger' || view === 'task' ? undefined : 'task'
     case 'debug':
-    case 'testAll':
+    case 'otherWorld':
       return view === 'task' ? undefined : 'task'
   }
 }

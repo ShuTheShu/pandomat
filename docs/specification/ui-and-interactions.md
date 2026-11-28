@@ -123,7 +123,7 @@ Computed from `learn-path.json` (ADR-071); book stations: ADR-048. Garden-path s
 - An active simulation uses an immutable world/automaton snapshot; editing actions end or invalidate the run transparently (ADR-053).
 - Switching between test worlds does not discard the program but starts a new world snapshot.
 - Results of all worlds show status and a „Debuggen“ (Debug) entry. No hidden tests in v1.
-- A program level with a single test world shows no „Alle Gärten testen“ (Test all gardens): passing that world already completes the level (tester feedback #14; the first levels of the path have one world until the tutorial „Anleitung: Bis zum Felsen“ introduces test worlds).
+- When the chosen test world passes, the other worlds are checked at once (PD-051, ADR-116): the result says „Auch alle anderen Gärten klappen.“ or names the first one that fails, with a button „„‹Garten›“ ansehen“ (look at ‹garden›). There is no „Alle Gärten testen“ (Test all gardens) button. A level with a single test world is completed by passing it (tester feedback #14; the first levels of the path have one world until the tutorial „Anleitung: Bis zum Felsen“ introduces test worlds).
 - Error status is separate from manual stop and normal program end.
 - Undo/redo in the editor is separate from backward debugging.
 

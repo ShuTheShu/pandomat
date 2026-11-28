@@ -113,9 +113,9 @@ describe('run hints while testing (ADR-043)', () => {
     expect(runHint(guide, 1, { ...idle, phase: 'running', failed: true })).toBe('watch')
   })
 
-  it('asks for all worlds once the steps are done, until the level is completed', () => {
+  it('points to another world once the chosen one passed, until the level is completed (PD-051)', () => {
     const passed = { ran: true, passed: true, phase: 'ended' as const }
-    expect(runHint(guide, 2, passed)).toBe('testAll')
+    expect(runHint(guide, 2, passed)).toBe('otherWorld')
     expect(runHint(guide, 2, { ...passed, levelDone: true })).toBeUndefined()
     expect(RUN_HINT_TARGETS.watch).toBe('world')
   })

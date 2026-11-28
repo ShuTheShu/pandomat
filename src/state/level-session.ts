@@ -127,6 +127,7 @@ export interface LevelSessionActions {
   selectTestCase(id: string): void
   /** "Diesen Garten testen": restarts the debugger run on the selected world and plays it animated. */
   testSelected(): void
+  /** Checks every world headless; runs by itself once the chosen world passed (PD-051). */
   testAll(): void
   /** Direct-control levels (ADR-035): "Fertig" ends the attempt on the selected world. */
   finishDirect(): void
@@ -222,11 +223,6 @@ export function currentWorldResult(
   return entry.automatonKey === automatonKey(automaton) && entry.levelRevision === level.revision
     ? entry.result
     : undefined
-}
-
-/** "Alle Gärten testen" is unlocked once the selected world passed with the current program. */
-export function canTestAll(s: LevelSessionState, automaton: Automaton, level: Level): boolean {
-  return currentWorldResult(s.worldResults, s.selectedTestCaseId, automaton, level)?.outcome === 'pass'
 }
 
 /** Results are valid only for the current program semantics and level revision. */
@@ -574,12 +570,14 @@ export function createLevelSession(
     const automaton = currentAutomaton(program.getState())
     const context = acceptorContextOf(level())
     const entry = level().acceptor?.words.find((w) => w.id === tc.id)
-    record(
-      tc,
+    const result =
       context !== undefined && entry !== undefined
         ? checkWord(automaton, entry, context)
-        : checkTestCase(automaton, tc),
-    )
+        : checkTestCase(automaton, tc)
+    record(tc, result)
+    // The chosen world passed: the other worlds are checked at once (PD-051, owner: „Es ist auch ein
+    // bisschen unklar, dass man nach bestandener Hauptwelt die anderen Welten testen muss“).
+    if (result.outcome === 'pass' && testCasesOf(level()).length > 1) session.getState().testAll()
   }
 
   /**

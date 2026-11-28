@@ -551,6 +551,15 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 - Moving an action into another rule is not offered.
 - Given programs that cannot be changed show the same tiles without buttons.
 
+## PD-051 – The other test gardens are checked by themselves
+
+*Decided on 2026-11-28 by the project owner: „Es ist auch ein bisschen unklar, dass man nach bestandener Hauptwelt die anderen Welten testen muss, bevor es weiter geht. Das geht bestimmt besser“ (it is a bit unclear that after passing the main world you have to test the other worlds before you can go on; surely this can be done better). Of two options – check the others automatically, or keep the button and point to it more clearly – the owner chose the automatic check. The implementation is ADR-116.*
+
+- When the run of the chosen garden (or example word) **passes**, the app checks every other test garden at once, without animation. The green result says what came out: **„Auch alle anderen Gärten klappen.“** (all other gardens work too) – then the level is completed as before – or **„Aber „‹Garten›“ klappt noch nicht.“** (but ‹garden› does not work yet) with the button **„„‹Garten›“ ansehen“** (look at ‹garden›), which shows that garden with its result and „… debuggen“.
+- A failed run checks nothing else: first the chosen garden has to work.
+- The button „Alle Gärten testen“ (test all gardens) and the hint that unlocked it are gone. The help points to „… ansehen“ when the chosen garden passed and another one did not. Acceptor levels work the same way with their example words („Dieses Wort ansehen“).
+- Levels with one test garden are unchanged.
+
 ## Non-goals for version 1
 
 No cloud synchronization, no multi-user account (local profiles without login per PD-014 are not accounts), no role management, no hidden exam tests, no automatic solvability search for custom levels, no bounded world edges.

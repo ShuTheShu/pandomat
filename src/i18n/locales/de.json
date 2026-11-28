@@ -793,9 +793,14 @@
     },
     "summaryHeading": "Alle Testgärten",
     "passedCount": "{passed} von {total} Pflichtgärten bestanden.",
-    "testAll_one": "Alle Gärten testen ({count} Garten)",
-    "testAll_other": "Alle Gärten testen ({count} Gärten)",
-    "testAllLocked": "Teste zuerst den gewählten Garten erfolgreich – dann kannst du alle Gärten auf einmal prüfen.",
+    "others": {
+      "allPassed": "Auch alle anderen Gärten klappen.",
+      "allWordsPassed": "Auch bei allen anderen Wörtern stimmt das Urteil.",
+      "fails": "Aber „{world}“ klappt noch nicht. Ein Level ist erst geschafft, wenn der Panda alle Gärten schafft.",
+      "wordFails": "Aber bei einem anderen Wort stimmt das Urteil noch nicht. Ein Level ist erst geschafft, wenn alle Urteile stimmen.",
+      "show": "„{world}“ ansehen",
+      "showWord": "Dieses Wort ansehen"
+    },
     "completedTitle": "Level geschafft!",
     "completedEarlier": "Dieses Level hast du schon einmal geschafft. Dein aktuelles Programm wurde noch nicht vollständig getestet.",
     "nextLevel": "Weiter mit „{title}“",
@@ -1110,15 +1115,12 @@
       "noRule": "In „{state}“ gibt es keine Regel für „{symbol}“. Also: Nein.",
       "symbol": "Zeichen: {symbol}"
     },
-    "testAllWords_one": "Das Wort testen",
-    "testAllWords_other": "Alle {count} Wörter testen",
     "openCases": {
       "title": "Alle Wörter richtig. Es fehlt noch etwas:"
     },
     "summary": {
       "heading": "Alle Beispielwörter",
-      "passedCount": "{passed} von {total} Wörtern richtig beurteilt.",
-      "locked": "Teste zuerst das gewählte Wort erfolgreich – dann kannst du alle Wörter auf einmal prüfen."
+      "passedCount": "{passed} von {total} Wörtern richtig beurteilt."
     },
     "newStage": {
       "heading": "Neu in diesem Level",
@@ -1209,8 +1211,8 @@
       "debug": "Das hat noch nicht geklappt. Klicke unter der Meldung auf „… debuggen“. Dann siehst du dem Panda Schritt für Schritt zu und findest die Regel, die nicht passt.",
       "debugWord": "Das hat noch nicht geklappt. Klicke unter der Meldung auf „Dieses Wort Schritt für Schritt ansehen“. Dann siehst du, in welchem Zustand der Panda welches Zeichen liest.",
       "step": "Klicke auf „Einzelschritt“. Bei jedem Klick macht der Panda genau einen Schritt, und in der Tabelle ist die Regel markiert, die gerade gilt. Passt eine Regel nicht? Ändere sie und teste noch einmal.",
-      "testAll": "Dieser Garten klappt! Klicke jetzt auf „Alle Gärten testen“. Erst wenn der Panda alle Gärten schafft, ist das Level gelöst.",
-      "testAllWords": "Dieses Wort klappt! Klicke jetzt auf „Alle Wörter testen“. Erst wenn alle Urteile stimmen, ist das Level gelöst."
+      "otherWorld": "Dieser Garten klappt, ein anderer aber noch nicht. Klicke auf „… ansehen“ und teste ihn.",
+      "otherWord": "Dieses Wort klappt, ein anderes aber noch nicht. Klicke auf „Dieses Wort ansehen“ und teste es."
     }
   },
   "demo": {

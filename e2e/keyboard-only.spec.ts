@@ -54,6 +54,10 @@ test('keyboard only: load a level, write the program, run, debug and see the res
   if (narrow(page)) await press(page, page.getByRole('link', { name: 'Aufgabe', exact: true }))
   await press(page, page.getByRole('button', { name: '„Hauptgarten“ testen' }))
   await expect(page.locator('.result-banner')).toContainText('Bestanden!', { timeout: 20_000 })
+  // The other world is checked at once (PD-051): the level is completed.
+  const done = page.getByRole('dialog', { name: 'Super, geschafft!' })
+  await press(page, done.getByRole('button', { name: 'Hier bleiben' }))
+  await expect(page.locator('.level-header')).toContainText('Abgeschlossen ✓')
 
   // Debug: back to the start and two single steps, one step back.
   await press(page, page.locator('.level-stage').getByRole('button', { name: 'Zurücksetzen' }))
@@ -64,9 +68,4 @@ test('keyboard only: load a level, write the program, run, debug and see the res
   await expect(page.locator('.debugger-info')).toContainText('2 von höchstens 80')
   await press(page, page.getByRole('button', { name: 'Schritt zurück' }))
   await expect(page.locator('.debugger-info')).toContainText('1 von höchstens 80')
-
-  // All worlds: the level is completed.
-  if (narrow(page)) await press(page, page.getByRole('link', { name: 'Aufgabe', exact: true }))
-  await press(page, page.getByRole('button', { name: 'Alle Gärten testen (2 Gärten)' }))
-  await expect(page.locator('.level-header')).toContainText('Abgeschlossen ✓')
 })

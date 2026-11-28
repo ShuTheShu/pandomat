@@ -13,7 +13,7 @@ A level is neither a UI screenshot nor an executable script. The available succe
 
 ## Test and debugger run
 
-„Alle Gärten testen“ (Test all gardens) runs every required world independently in its own world snapshot with the unchanged automaton. The result shows `pass|fail|error|stepLimitExceeded|cancelled` (definition: `specification/diagnostics-and-run-status.md` §8), the steps and the specific failed condition. „Debuggen“ (Debug) opens the correct world with snapshot/automaton and single-step/backward controls. Simulation never changes the author's data.
+When the chosen world passes, the app checks every required world independently (PD-051) in its own world snapshot with the unchanged automaton. The result shows `pass|fail|error|stepLimitExceeded|cancelled` (definition: `specification/diagnostics-and-run-status.md` §8), the steps and the specific failed condition. „Debuggen“ (Debug) opens the correct world with snapshot/automaton and single-step/backward controls. Simulation never changes the author's data.
 
 ## Export and reference solution
 

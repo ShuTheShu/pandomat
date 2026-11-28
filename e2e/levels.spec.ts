@@ -189,26 +189,36 @@ test('the task comes first, the world right below it; test worlds are compact ta
   await expect(stage(page)).not.toContainText('Panda steht auf Feld')
 })
 
-test('"Alle Gärten testen" unlocks after the selected world passed; passing all completes the level', async ({
+test('passing the chosen world checks the others at once; one that fails is one click away (PD-051)', async ({
   page,
 }) => {
   await openLevel(page, L01)
   await expect(page.locator('.level-header')).toContainText('Noch nicht begonnen')
-  const testAll = summary(page).getByRole('button', { name: 'Alle Gärten testen (2 Gärten)' })
   await levelView(page, 'Aufgabe')
-  await expect(testAll).toBeDisabled()
-  await expect(summary(page)).toContainText('Teste zuerst den gewählten Garten erfolgreich')
+  // There is no extra „Alle Gärten testen“ step any more.
+  await expect(page.getByRole('button', { name: /Alle Gärten testen/ })).toHaveCount(0)
 
+  // One step forward, then „Stopp“: right in „Hauptgarten“, one cell short in „Testgarten 2“.
   await buildWalker(page)
+  await page.getByLabel('Folgezustand für Regel 2 in „Zustand 1“').selectOption({ label: 'Stopp' })
   await testWorld(page, 'Hauptgarten')
   const banner = stage(page).locator('.result-banner')
   await expect(banner).toContainText('Bestanden!')
-  await expect(banner).toContainText('„Hauptgarten“ nach 2 Schritten geschafft')
-  await expect(worldTab(page, 'Hauptgarten')).toHaveAccessibleName('Hauptgarten – bestanden')
+  await expect(banner).toContainText('„Hauptgarten“ nach 1 Schritt geschafft')
+  await expect(banner).toContainText('Aber „Testgarten 2“ klappt noch nicht.')
+  await expect(worldTab(page, 'Testgarten 2')).toHaveAccessibleName('Testgarten 2 – nicht bestanden')
+  await expect(summary(page)).toContainText('1 von 2 Pflichtgärten bestanden.')
   await expect(page.locator('.level-header')).toContainText('In Arbeit')
-  await expect(testAll).toBeEnabled()
+  await banner.getByRole('button', { name: '„Testgarten 2“ ansehen' }).click()
+  await expect(worldTab(page, 'Testgarten 2')).toHaveAttribute('aria-selected', 'true')
+  await expect(banner).toContainText('Fast!')
+  await expect(banner.getByRole('button', { name: '„Testgarten 2“ debuggen' })).toBeVisible()
 
-  await testAll.click()
+  // Fixed: the panda walks on until the rock. Testing „Testgarten 2“ checks „Hauptgarten“ too.
+  await levelView(page, 'Tabelle')
+  await page.getByLabel('Folgezustand für Regel 2 in „Zustand 1“').selectOption({ label: 'Zustand 1' })
+  await testWorld(page, 'Testgarten 2')
+  await expect(banner).toContainText('Auch alle anderen Gärten klappen.')
   await expect(summary(page)).toContainText('2 von 2 Pflichtgärten bestanden.')
   await expect(summary(page).getByRole('status')).toContainText('Level geschafft!')
   await expect(page.locator('.level-header')).toContainText('Abgeschlossen ✓')
@@ -221,7 +231,6 @@ test('"Alle Gärten testen" unlocks after the selected world passed; passing all
   await page.getByLabel('Folgezustand für Regel 1 in „Zustand 1“').selectOption({ label: 'Zustand 1' })
   await levelView(page, 'Aufgabe')
   await expect(worldTab(page, 'Hauptgarten')).toHaveAccessibleName('Hauptgarten – noch nicht getestet')
-  await expect(testAll).toBeDisabled()
 
   await page.getByRole('link', { name: 'Zur Levelübersicht' }).first().click()
   await expect(station(page, L01)).toHaveAccessibleName(/Abgeschlossen ✓/)
@@ -238,6 +247,17 @@ test('a test is an animated run with adjustable speed; pause, resume and stop wo
   await buildWalker(page)
   await levelView(page, 'Aufgabe')
   await stage(page).getByLabel('Tempo').selectOption('slow')
+
+  // A manual stop gives no result.
+  await worldTab(page, 'Testgarten 2').click()
+  await holdClock()
+  await stage(page).getByRole('button', { name: '„Testgarten 2“ testen' }).click()
+  await stage(page).getByRole('button', { name: 'Stopp' }).click()
+  await expect(stage(page).locator('.result-banner')).toHaveCount(0)
+  await expect(worldTab(page, 'Testgarten 2')).toHaveAccessibleName('Testgarten 2 – noch nicht getestet')
+  await stage(page).getByRole('button', { name: 'Zurücksetzen' }).click()
+  await worldTab(page, 'Hauptgarten').click()
+
   await holdClock()
   await stage(page).getByRole('button', { name: '„Hauptgarten“ testen' }).click()
   // While the run plays: pause/stop instead of the test button, a step counter, no result yet.
@@ -251,15 +271,8 @@ test('a test is an animated run with adjustable speed; pause, resume and stop wo
   await page.clock.resume()
   await expect(stage(page).locator('.result-banner')).toContainText('Bestanden!', { timeout: 20_000 })
 
-  // A manual stop gives no result.
-  await stage(page).getByRole('button', { name: 'Zurücksetzen' }).click()
-  await stage(page).getByLabel('Tempo').selectOption('slow')
-  await worldTab(page, 'Testgarten 2').click()
-  await holdClock()
-  await stage(page).getByRole('button', { name: '„Testgarten 2“ testen' }).click()
-  await stage(page).getByRole('button', { name: 'Stopp' }).click()
-  await expect(stage(page).locator('.result-banner')).toHaveCount(0)
-  await expect(worldTab(page, 'Testgarten 2')).toHaveAccessibleName('Testgarten 2 – noch nicht getestet')
+  // Passing it checks „Testgarten 2“ as well (PD-051) and completes the level.
+  await stayAfterCompletion(page)
 })
 
 test('a failing world names the missed goal and opens in the debugger with a fixed limit', async ({
@@ -274,7 +287,6 @@ test('a failing world names the missed goal and opens in the debugger with a fix
   await expect(banner).toContainText('Fast!')
   await expect(banner).toContainText('Nicht erfüllt: Panda steht auf Feld (2 | 1)')
   await expect(worldTab(page, 'Hauptgarten')).toHaveAccessibleName('Hauptgarten – nicht bestanden')
-  await expect(summary(page).getByRole('button', { name: /Alle Gärten testen/ })).toBeDisabled()
 
   await banner.getByRole('button', { name: '„Hauptgarten“ debuggen' }).click()
   if (narrow(page))
@@ -405,7 +417,6 @@ test('create a level with a second test world, solve it and confirm solvability 
   await expect(page.getByRole('heading', { level: 1, name: 'Neues Level' })).toBeVisible()
   await buildWalker(page)
   await testWorld(page, 'Hauptgarten')
-  await summary(page).getByRole('button', { name: 'Alle Gärten testen (2 Gärten)' }).click()
   await expect(summary(page)).toContainText('Level geschafft!')
   await summary(page).getByRole('button', { name: 'Als Referenzlösung übernehmen' }).click()
   await expect(summary(page)).toContainText('Lösbarkeit bestätigt')

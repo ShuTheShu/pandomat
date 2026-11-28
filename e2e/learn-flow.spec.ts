@@ -144,7 +144,6 @@ test('completing a level with a bonus branch: the main path first, the bonus lev
   await page.locator('.level-stage').getByLabel('Tempo').selectOption('max')
   await page.getByRole('button', { name: '„Hauptgarten“ testen' }).click()
   await expect(page.locator('.result-banner')).toContainText('Bestanden!', { timeout: 20_000 })
-  await page.getByRole('button', { name: /Alle Gärten testen/ }).click()
 
   const dialog = page.getByRole('dialog', { name: 'Super, geschafft!' })
   const next = dialog.getByRole('link', { name: /^Weiter mit „/ })

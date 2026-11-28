@@ -61,3 +61,4 @@ Feedback of the project owner (2026-11-26): the first tasks with states are stil
 - Moved on 2026-11-26: the button „Was muss ich jetzt tun?“ and its size → ADR-047.
 - **2026-11-26 (ADR-102):** the tutorial card can be hidden and shown again; the step text beside the control applies from 600 px viewport width, the full-width bubble only on phones (tester feedback #13).
 - Content changed on 2026-11-26 (tester feedback #22, #24, #25): L49 is now „Anleitung: Die zweite Blüte“ (Guide: the second blossom), where the second state is really needed; L03 „Die Blüte am Felsen“ and L57 „Ergänze: Zurück zur Blüte“ have on-request guides, which start from their given program. The mechanism is unchanged.
+- 2026-11-28: amended by ADR-116 (the other test worlds are checked once the chosen one passed; no „Alle Gärten testen“ button).

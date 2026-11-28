@@ -433,6 +433,11 @@
   font-weight: 800;
 }
 
+/* What the other worlds say once the chosen one passed (PD-051). */
+.result-others {
+  font-weight: 700;
+}
+
 .celebration .result-title {
   font-size: 1.5rem;
 }

@@ -21,7 +21,6 @@ async function solveL01(page: Page): Promise<void> {
   await stage.getByLabel('Tempo').selectOption('max')
   await stage.getByRole('button', { name: '„Hauptgarten“ testen' }).click()
   await expect(stage.locator('.result-banner')).toContainText('Bestanden!')
-  await page.getByRole('button', { name: 'Alle Gärten testen (2 Gärten)' }).click()
   await expect(page.locator('.level-header')).toContainText('Abgeschlossen ✓')
 }
 

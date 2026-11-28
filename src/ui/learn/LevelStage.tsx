@@ -2,6 +2,7 @@
 // run with adjustable speed) and a clear result (owner feedback on M5: points 2, 3, 4, 6, 7).
 import { useId, type KeyboardEvent } from 'react'
 import { levelMode, taskType, type Automaton, type Level, type TestCase } from '../../core/types'
+import { testCasesOf } from '../../core/level'
 import { t, tPlural } from '../../i18n'
 import {
   useLevelSession,
@@ -135,13 +136,23 @@ export function verdictDetail(result: TestCaseResult): string | undefined {
   return `${expected} ${says}${silent}`
 }
 
+/**
+ * The other worlds after the chosen one passed (PD-051): they were checked at once. `failing` is
+ * the first one that does not pass yet.
+ */
+type Others =
+  | { readonly kind: 'allPassed'; readonly words: boolean }
+  | { readonly kind: 'failing'; readonly words: boolean; readonly testCase: TestCase }
+
 function ResultBanner({
   testCase,
   result,
   delayMs,
   direct,
   automaton,
+  others,
   onDebug,
+  onShow,
 }: {
   testCase: TestCase
   result: TestCaseResult
@@ -149,7 +160,10 @@ function ResultBanner({
   delayMs: number
   /** Direct-control level: the learner steered, there is no program to debug. */
   direct: boolean
+  others: Others | undefined
   onDebug: () => void
+  /** Shows another world (PD-051: the one that does not pass yet). */
+  onShow: (id: string) => void
 }) {
   const passed = result.outcome === 'pass'
   const steps = tPlural('learn.steps', result.steps)
@@ -204,6 +218,33 @@ function ResultBanner({
             })}
           </ul>
         )}
+        {passed && others?.kind === 'allPassed' && (
+          <p className="result-others">
+            {others.words ? t('learn.others.allWordsPassed') : t('learn.others.allPassed')}
+          </p>
+        )}
+        {passed && others?.kind === 'failing' && (
+          <>
+            <p className="result-others">
+              {others.words
+                ? t('learn.others.wordFails')
+                : t('learn.others.fails', { world: others.testCase.name })}
+            </p>
+            <button
+              type="button"
+              className="button primary"
+              data-guide="otherWorld"
+              onClick={() => {
+                onShow(others.testCase.id)
+              }}
+            >
+              <Icon name="arrowRight" />{' '}
+              {others.words
+                ? t('learn.others.showWord')
+                : t('learn.others.show', { world: others.testCase.name })}
+            </button>
+          </>
+        )}
         {!passed && !direct && (
           <button type="button" className="tool-button" data-guide="debug" onClick={onDebug}>
             <Icon name="stepForward" />
@@ -217,6 +258,19 @@ function ResultBanner({
       </div>
     </div>
   )
+}
+
+/** What the other worlds say once the chosen one passed; nothing while one is still unchecked. */
+function othersOf(
+  all: readonly TestCase[],
+  chosen: TestCase,
+  words: boolean,
+  statusOf: (tc: TestCase) => { status: TabStatus },
+): Others | undefined {
+  const others = all.filter((tc) => tc.id !== chosen.id && tc.required)
+  if (others.length === 0 || others.some((tc) => statusOf(tc).status === 'open')) return undefined
+  const failing = others.find((tc) => statusOf(tc).status === 'fail')
+  return failing === undefined ? { kind: 'allPassed', words } : { kind: 'failing', words, testCase: failing }
 }
 
 export function LevelStage({ level, session, program, simulation, onDebug }: Props) {
@@ -239,7 +293,8 @@ export function LevelStage({ level, session, program, simulation, onDebug }: Pro
   const testCase = selectedTestCase(level, selectedId, customWord)
   const spec = level.acceptor
   const bed = spec === undefined ? undefined : readWord(testCase.world)
-  const { result } = useWorldStatus(level, session, program)(testCase)
+  const statusOf = useWorldStatus(level, session, program)
+  const { result } = statusOf(testCase)
   const direct = levelMode(level) === 'direct'
   const type = taskType(level)
   const build = type === 'build'
@@ -433,6 +488,10 @@ export function LevelStage({ level, session, program, simulation, onDebug }: Pro
             delayMs={status === undefined ? 0 : actionAnimationMs(speed) * lastActions}
             direct={direct}
             automaton={automaton}
+            others={othersOf(testCasesOf(level), testCase, spec !== undefined, statusOf)}
+            onShow={(id) => {
+              session.getState().selectTestCase(id)
+            }}
             onDebug={() => {
               // Debugging starts at step 0 of this world.
               sim().reset()

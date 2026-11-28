@@ -22,3 +22,4 @@ ADR-020 property tests (renaming a state does not change `automatonHash`, changi
 
 ## History
 - ADR-031 (2026-11-25) bound results via the object identity of the immutable automaton and the revision number as an interim solution until the content hashes of M6. ADR-032 (2026-11-25) replaced this by the semantic hash. Merged into this record on 2026-11-26.
+- 2026-11-28: amended by ADR-116 (the other test worlds are checked once the chosen one passed; no „Alle Gärten testen“ button).
