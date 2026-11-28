@@ -113,7 +113,12 @@ flowchart LR
 ```
 
 Records that fail are moved, never deleted, so nothing is lost because of a bug in a validator.
-This includes records whose id names an `Object.prototype` member (`constructor`, `toString`, …):
+`quarantineInvalid` adds the quarantine entry and deletes the original record in **one**
+transaction over the data store and `quarantine`: if the quarantine cannot be written (for example
+`QuotaExceededError`), the transaction is aborted, the record stays where it was, and the app starts
+in the `unavailable` mode for this session; the next start tries again (tested in
+[`database.test.ts`](../../src/persistence/database.test.ts)). Until 2026-11-28 the two writes were
+separate transactions, and a failed quarantine write lost the record. This includes records whose id names an `Object.prototype` member (`constructor`, `toString`, …):
 the shared id pattern rejects them, because id-keyed lookups would otherwise return inherited
 functions ([ADR-095](../decisions/ADR-095-ids-never-name-object-prototype-members.md)). The
 *stored* mode is more lenient than *exchange*: custom levels may have level errors and automata may

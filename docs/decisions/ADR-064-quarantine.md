@@ -18,7 +18,8 @@ Records can fail validation when loading (damaged data, older bugs, manual edits
 The rest of the data stays usable even if single records are damaged.
 
 ## Evidence
-`src/persistence/database.test.ts` (quarantine).
+`src/persistence/database.test.ts` (quarantine; a failed quarantine write keeps the record).
 
 ## History
 - Split from ADR-032 on 2026-11-26.
+- 2026-11-28 (quality round): moving a record is now one transaction over its store and `quarantine`. Before, the record was deleted in one transaction and added to the quarantine in a second one, so a failed second write (e.g. `QuotaExceededError`) lost it, against this decision.

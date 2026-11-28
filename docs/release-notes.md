@@ -4,6 +4,9 @@ The app is in German. UI labels are quoted exactly as they appear in the app, wi
 
 ## Unreleased
 
+### Quality round (2026-11-28)
+- **No lost entries when the device is full:** a stored entry that the app cannot read is set aside under „Nicht lesbare Einträge“ (unreadable entries) in the settings instead of being used. If setting it aside failed, for example because the storage was full, the entry was deleted anyway. Now it stays where it is, and the app tries again at the next start.
+
 ### UX round (2026-11-28)
 The project owner reviewed ten prototypes and chose what stays (PD-052 to PD-064).
 - **A calmer debugger bar** (PD-052): only the buttons, a short verdict and the step; field, rule, sensors and history are behind „Mehr“ (More). In a level the bar says what the level thinks of the run – „✓ Geschafft“ (done), „✗ Ziel nicht erreicht“ (goal not reached) or „✗ Fehler: Felsen im Weg“ (error: rock in the way) – and never shows a green tick when the goal was missed. The error message stands only in the red box below the garden, which scrolls into view by itself.

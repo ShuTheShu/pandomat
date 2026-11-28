@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto'
-import { IDBFactory } from 'fake-indexeddb'
+import { IDBFactory, IDBObjectStore } from 'fake-indexeddb'
 import { openDB } from 'idb'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createWorld } from '../core/world-commands'
 import { BUILTIN_LEVELS } from '../content/levels'
 import {
@@ -120,6 +120,49 @@ describe('IndexedDB repository (ADR-011, ADR-018, security-and-recovery.md)', ()
     const cleared = await openRepository()
     expect(cleared.mode === 'writable' && cleared.data.quarantine).toEqual([])
   })
+
+  // The quarantine cannot be written, e.g. because the storage quota is used up: the browser either
+  // throws at once or fails the request later, which aborts the transaction.
+  // eslint-disable-next-line @typescript-eslint/unbound-method -- called below with the store as `this`
+  const originalAdd = IDBObjectStore.prototype.add
+  function throwsAtOnce(): never {
+    throw new DOMException('quota used up', 'QuotaExceededError')
+  }
+  function failsTheRequest(this: IDBObjectStore, value: unknown): IDBRequest<IDBValidKey> {
+    // A key that is already taken makes the request fail asynchronously (ConstraintError).
+    return originalAdd.call(this, { ...(value as object), id: 1 })
+  }
+
+  it.each([
+    ['throws at once', throwsAtOnce],
+    ['fails the request', failsTheRequest],
+  ] as const)(
+    'never loses an invalid record when writing the quarantine %s (ADR-064)',
+    async (_name, failure) => {
+      const repo = await writable()
+      await repo.quarantine('levels', { id: 'older' }, [])
+      repo.close()
+      const raw = await openDB(DB_NAME, DB_VERSION)
+      await raw.put('levels', { ...L01, id: 'custom-broken', revision: 0 })
+      raw.close()
+
+      const spy = vi.spyOn(IDBObjectStore.prototype, 'add').mockImplementation(failure)
+      try {
+        expect((await openRepository()).mode).toBe('unavailable')
+      } finally {
+        spy.mockRestore()
+      }
+
+      // The record was neither kept in the quarantine nor deleted: the next start moves it.
+      const opened = await openRepository()
+      if (opened.mode !== 'writable') throw new Error(opened.mode)
+      expect(opened.data.quarantine.map((q) => (q.value as { id: string }).id)).toEqual([
+        'older',
+        'custom-broken',
+      ])
+      opened.repository.close()
+    },
+  )
 
   it('opens a database from a newer app version read-only, with its data (ADR-026)', async () => {
     const repo = await writable()

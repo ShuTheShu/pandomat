@@ -106,10 +106,49 @@ function validateRecord(store: string, value: unknown): readonly Diagnostic[] {
 }
 
 type AnyDB = IDBPDatabase<PandomatDB>
+type DataStore = (typeof DATA_STORES)[number]
+
+/**
+ * Moves the invalid records of one store into the quarantine. Keeping and deleting a record happen
+ * in one transaction (ADR-064): if the quarantine cannot be written (quota, damaged store), the
+ * whole transaction is aborted and the record stays where it was.
+ */
+async function quarantineInvalid(
+  db: AnyDB,
+  store: DataStore,
+  now: () => string,
+  valid: unknown[],
+): Promise<void> {
+  const tx = db.transaction([store, 'quarantine'], 'readwrite')
+  try {
+    let cursor = await tx.objectStore(store).openCursor()
+    while (cursor !== null) {
+      const diagnostics = validateRecord(store, cursor.value)
+      if (diagnostics.length === 0) valid.push(cursor.value)
+      else {
+        await tx
+          .objectStore('quarantine')
+          .add({ store, value: cursor.value, diagnostics, quarantinedAt: now() })
+        await cursor.delete()
+      }
+      cursor = await cursor.continue()
+    }
+    await tx.done
+  } catch (e) {
+    // A request that failed has aborted the transaction already; a thrown error has not.
+    try {
+      tx.abort()
+    } catch {
+      // Already aborted or finished: nothing was committed by this function.
+    }
+    await tx.done.catch(() => undefined)
+    throw e
+  }
+}
 
 /** Reads every data store; invalid records are moved to the quarantine (writable) or skipped. */
 async function readAll(db: AnyDB, now: () => string, writable: boolean): Promise<LoadedData> {
-  const valid: Record<(typeof DATA_STORES)[number], unknown[]> = {
+  const valid: Record<DataStore, unknown[]> = {
     projects: [],
     levels: [],
     references: [],
@@ -118,22 +157,19 @@ async function readAll(db: AnyDB, now: () => string, writable: boolean): Promise
   const quarantine: QuarantineEntry[] = []
   for (const store of DATA_STORES) {
     if (!db.objectStoreNames.contains(store)) continue
-    const tx = db.transaction(store, writable ? 'readwrite' : 'readonly')
+    if (writable) {
+      await quarantineInvalid(db, store, now, valid[store])
+      continue
+    }
+    // Read-only (a newer database): invalid records are only reported, nothing is written.
+    const tx = db.transaction(store, 'readonly')
     let cursor = await tx.store.openCursor()
     while (cursor !== null) {
       const diagnostics = validateRecord(store, cursor.value)
       if (diagnostics.length === 0) valid[store].push(cursor.value)
-      else {
-        quarantine.push({ store, value: cursor.value, diagnostics, quarantinedAt: now() })
-        if (writable) await cursor.delete?.()
-      }
+      else quarantine.push({ store, value: cursor.value, diagnostics, quarantinedAt: now() })
       cursor = await cursor.continue()
     }
-    await tx.done
-  }
-  if (writable && quarantine.length > 0) {
-    const tx = db.transaction('quarantine', 'readwrite')
-    for (const entry of quarantine) await tx.store.add(entry)
     await tx.done
   }
   const meta: Record<string, unknown> = {}
@@ -216,6 +252,8 @@ function createRepository(db: AnyDB, now: () => string): Repository {
   }
 }
 
+const reasonOf = (e: unknown): string => (e instanceof Error ? e.message : String(e))
+
 function isVersionError(e: unknown): boolean {
   return typeof e === 'object' && e !== null && 'name' in e && e.name === 'VersionError'
 }
@@ -228,8 +266,9 @@ export async function openRepository(options: OpenOptions = {}): Promise<OpenRes
   const name = options.name ?? DB_NAME
   const now = options.now ?? (() => new Date().toISOString())
   if (typeof indexedDB === 'undefined') return { mode: 'unavailable', reason: 'IndexedDB fehlt' }
+  let db: AnyDB
   try {
-    const db = await openDB<PandomatDB>(name, DB_VERSION, {
+    db = await openDB<PandomatDB>(name, DB_VERSION, {
       upgrade(database, oldVersion) {
         if (oldVersion < 1) {
           database.createObjectStore('projects', { keyPath: 'id' })
@@ -244,15 +283,21 @@ export async function openRepository(options: OpenOptions = {}): Promise<OpenRes
         }
       },
     })
-    const repository = createRepository(db, now)
+  } catch (e) {
+    if (!isVersionError(e)) return { mode: 'unavailable', reason: reasonOf(e) }
+    const newer = (await openDB(name)) as unknown as AnyDB
+    try {
+      return { mode: 'readOnly', databaseVersion: newer.version, data: await readAll(newer, now, false) }
+    } finally {
+      newer.close()
+    }
+  }
+  const repository = createRepository(db, now)
+  try {
     return { mode: 'writable', repository, data: await repository.load() }
   } catch (e) {
-    if (!isVersionError(e)) return { mode: 'unavailable', reason: e instanceof Error ? e.message : String(e) }
-    const db = (await openDB(name)) as unknown as AnyDB
-    try {
-      return { mode: 'readOnly', databaseVersion: db.version, data: await readAll(db, now, false) }
-    } finally {
-      db.close()
-    }
+    // The stored data stays untouched (see quarantineInvalid); the app runs in memory and says so.
+    db.close()
+    return { mode: 'unavailable', reason: reasonOf(e) }
   }
 }
