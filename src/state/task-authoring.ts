@@ -10,11 +10,24 @@ import { checkLevel } from '../simulation/level-checker'
 import { expectedAnswer, undefinedQuestions, type ExpectedAnswer } from '../simulation/prediction'
 import { validateLevel } from '../core/level'
 
+/** Levels are immutable values: the runs behind a level's diagnostics are done once per level. */
+const authoring = new WeakMap<Level, readonly Diagnostic[]>()
+
 /**
  * Diagnostics beyond `validateLevel`: questions without a defined answer (`QUESTION_UNDEFINED`) and a
- * start program of a „Finde den Fehler“ or „Ergänze das Programm“ level that already solves it.
+ * start program of a „Finde den Fehler“ or „Ergänze das Programm“ level that already solves it. The
+ * level editor asks on every render; the result is computed once per level object.
  */
-export function authoringDiagnostics(level: Level): Diagnostic[] {
+export function authoringDiagnostics(level: Level): readonly Diagnostic[] {
+  let diagnostics = authoring.get(level)
+  if (diagnostics === undefined) {
+    diagnostics = computeAuthoringDiagnostics(level)
+    authoring.set(level, diagnostics)
+  }
+  return diagnostics
+}
+
+function computeAuthoringDiagnostics(level: Level): Diagnostic[] {
   if (validateLevel(level).errors.length > 0) return []
   const start = level.start
   const solves =
