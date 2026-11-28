@@ -118,7 +118,9 @@ export class WorldRenderer {
   private readonly app: Application
   private readonly host: HTMLElement
   private textures: Record<SpriteId, Texture>
+  /** The outfit asked for last; `shownOutfit` is the one whose textures are loaded. */
   private outfit: PandaOutfit
+  private shownOutfit: PandaOutfit
   private destroyed = false
 
   private constructor(
@@ -131,6 +133,7 @@ export class WorldRenderer {
     this.host = host
     this.textures = textures
     this.outfit = outfit
+    this.shownOutfit = outfit
     this.root.addChild(this.ground, this.grid, this.markGraphic, this.trailGraphic)
     for (const id of LAYER_ORDER) {
       const layer = new Container()
@@ -157,22 +160,37 @@ export class WorldRenderer {
       autoStart: false,
       preference: 'webgl',
     })
-    app.ticker.stop()
-    app.canvas.setAttribute('aria-hidden', 'true')
-    app.canvas.style.display = 'block'
-    host.appendChild(app.canvas)
-    const textures = await loadSpriteTextures(outfit)
-    return new WorldRenderer(app, host, textures, outfit)
+    try {
+      app.ticker.stop()
+      app.canvas.setAttribute('aria-hidden', 'true')
+      app.canvas.style.display = 'block'
+      host.appendChild(app.canvas)
+      const textures = await loadSpriteTextures(outfit)
+      return new WorldRenderer(app, host, textures, outfit)
+    } catch (e) {
+      // Free the WebGL context and remove the canvas: browsers allow only a few contexts, and every
+      // failed view would otherwise keep one (the caller shows its fallback).
+      app.destroy({ removeView: true }, { children: true, texture: false })
+      throw e
+    }
   }
 
   /** Dresses the panda in another outfit (PD-042) and redraws the scene shown. */
   async setOutfit(outfit: PandaOutfit): Promise<void> {
     if (outfit === this.outfit) return
     this.outfit = outfit
-    const panda = await loadTextures(PANDA_IDS, outfit)
+    let panda: Awaited<ReturnType<typeof loadTextures>>
+    try {
+      panda = await loadTextures(PANDA_IDS, outfit)
+    } catch (e) {
+      // The panda keeps the outfit it shows, and asking for this one again loads it again.
+      if (outfit === this.outfit) this.outfit = this.shownOutfit
+      throw e
+    }
     // Another change may have come in while loading; only the latest one wins.
     if (outfit !== this.outfit || this.destroyed) return
     this.textures = { ...this.textures, ...panda }
+    this.shownOutfit = outfit
     if (this.state !== undefined) this.setState(this.state)
   }
 

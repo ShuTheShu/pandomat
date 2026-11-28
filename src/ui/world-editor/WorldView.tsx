@@ -111,7 +111,11 @@ export function WorldView(props: WorldViewProps) {
 
   // „Dein Panda“ (PD-042): a new outfit redraws the scene shown.
   useEffect(() => {
-    if (ready) void rendererRef.current?.setOutfit(outfit)
+    // A failed load keeps the outfit shown; the cause goes to the console instead of vanishing.
+    if (ready)
+      rendererRef.current?.setOutfit(outfit).catch((e: unknown) => {
+        console.error('Pandomat: outfit could not be loaded', outfit, e)
+      })
   }, [ready, outfit])
 
   // By value: a new object with the same cell must not restart the scene (and cancel an animation).
