@@ -26,3 +26,4 @@ ADR-011 requires autosave to avoid data loss; ADR-024 relies on autosave ("there
 
 ## History
 - Split from ADR-032 on 2026-11-26. Changes ADR-026's "request `persist()` on first save" so that saving never waits for the answer.
+- 2026-11-28 (PD-059): the save status in the header is a cloud icon with the text as tooltip and for screen readers; only problems stay visible as words. Still one line of fixed height.

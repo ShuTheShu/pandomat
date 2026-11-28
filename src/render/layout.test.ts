@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import type { World } from '../core/types'
 import { DIRECTIONS } from '../core/types'
-import { boardSize, celebrationFrame, interpolateFrame, layoutWorld, type SpritePlacement } from './layout'
+import {
+  boardSize,
+  celebrationFrame,
+  interpolateFrame,
+  layoutWorld,
+  posedFrame,
+  type SpritePlacement,
+} from './layout'
 import { SPRITE_METRICS } from './sprites'
 
 const T = 64
@@ -233,6 +240,17 @@ describe('panda motion (owner feedback on M5: walk, push, pick, place and stop a
     expect(panda(celebrationFrame(w, 1, T))).toEqual(panda(layoutWorld(w, T, { ghosts: false })))
     const south = { ...w, panda: { ...w.panda, direction: 'south' as const } }
     expect(panda(celebrationFrame(south, 0.25, T))?.sprite).toBe('panda-south-happy')
+  })
+
+  it('keeps a sad panda (goal missed, PD-056) in its sad pose, wrap copies included', () => {
+    const sad = posedFrame(w, T, 'sad')
+    const pandas = sad.filter((p) => p.layer === 'panda')
+    expect(pandas.length).toBeGreaterThan(0)
+    expect(pandas.every((p) => p.sprite === 'panda-east-sad')).toBe(true)
+    const plain = layoutWorld(w, T)
+    expect(sad.map((p) => ({ ...p, sprite: p.layer === 'panda' ? 'x' : p.sprite }))).toEqual(
+      plain.map((p) => ({ ...p, sprite: p.layer === 'panda' ? 'x' : p.sprite })),
+    )
   })
 })
 

@@ -13,11 +13,6 @@ export function HomePage({ unknownRoute }: { readonly unknownRoute: boolean }) {
         </p>
       )}
       <HomeHero />
-      {/* „Dein Panda“ (PD-042): the outfit is chosen right here, not only in the settings. */}
-      <section className="card is-wide" aria-labelledby="outfit-home-heading">
-        <h2 id="outfit-home-heading">{t('settings.outfit.heading')}</h2>
-        <OutfitPicker />
-      </section>
       <section className="card" aria-labelledby="learn-heading">
         <h2 id="learn-heading">{t('home.learnHeading')}</h2>
         <p>{t('home.learnText')}</p>
@@ -31,6 +26,12 @@ export function HomePage({ unknownRoute }: { readonly unknownRoute: boolean }) {
         <a className="button" href={formatRoute({ area: 'sandbox', view: 'table' })}>
           {t('home.worldEditorLink')}
         </a>
+      </section>
+      {/* „Dein Panda“ (PD-042): the outfit is chosen right here, not only in the settings. Below
+          the way into the learning path, so „Weiterspielen“ is the first thing (PD-058). */}
+      <section className="card is-wide" aria-labelledby="outfit-home-heading">
+        <h2 id="outfit-home-heading">{t('settings.outfit.heading')}</h2>
+        <OutfitPicker />
       </section>
       <section className="card" aria-labelledby="create-heading">
         <h2 id="create-heading">{t('home.createHeading')}</h2>

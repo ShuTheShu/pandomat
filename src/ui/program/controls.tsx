@@ -112,7 +112,7 @@ function TileFace({ action }: { action: ActionId }) {
   )
 }
 
-const ACTION_SHORT = {
+export const ACTION_SHORT = {
   move: 'program.actionShort.move',
   turnLeft: 'program.actionShort.turnLeft',
   turnRight: 'program.actionShort.turnRight',
@@ -122,7 +122,7 @@ const ACTION_SHORT = {
 
 /**
  * The actions of a rule as tiles from left to right, like the editable list (owner feedback after
- * PD-049, PD-050); one line „keine Aktion“ for an empty rule.
+ * PD-049, PD-050); „keine Aktion“ for an empty rule only for screen readers (PD-054).
  */
 export function ActionText({
   automaton,
@@ -417,9 +417,10 @@ export function ActionList({
   if (transition === undefined) return null
   const rule = ruleLabel(automaton, transitionId)
   const { actions } = transition
-  // An empty rule says so; its first action comes from „+ Aktion“ below, exactly like every further
-  // one (tester feedback 2026-11-27, #5: the first and the second action looked different).
-  if (actions.length === 0) return <p className="action-none">{t('program.noActions')}</p>
+  // An empty rule says so only to screen readers: the „+ Aktion“ tile beside it is enough to see
+  // (PD-054). Its first action comes from that tile, exactly like every further one (tester
+  // feedback 2026-11-27, #5: the first and the second action looked different).
+  if (actions.length === 0) return <p className="action-none visually-hidden">{t('program.noActions')}</p>
   const current = chosen !== undefined && chosen < actions.length ? chosen : undefined
   const chosenAction = current === undefined ? undefined : actions[current]
   const focusLater = (selector: string) => {

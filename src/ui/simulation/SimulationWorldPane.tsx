@@ -37,6 +37,12 @@ interface Props {
     readonly label: string
     readonly onPick: (cell: Cell) => void
   }
+  /**
+   * How the panda takes a normal halt (PD-056): `happy` jumps for joy (the default, e.g. in the
+   * sandbox), `sad` hangs its head (a level's goal was missed), `wait` shows neither while the
+   * result is not known yet.
+   */
+  readonly haltMood?: 'happy' | 'sad' | 'wait'
 }
 
 /** The cell a failed action ran into (rock, bonsai, missing or present bamboo), if the error names one. */
@@ -54,6 +60,7 @@ export function SimulationWorldPane({
   foldDetails = compact,
   acceptor,
   pick,
+  haltMood = 'happy',
 }: Props) {
   // Several worlds on one page (the examples of an introduction): each heading needs its own id.
   const headingId = useId()
@@ -140,14 +147,20 @@ export function SimulationWorldPane({
               })}
           animation={currentAnimation}
           animationMs={actionAnimationMs(speed)}
-          celebrate={snapshot?.status === 'haltedNormally' ? `halt-${String(snapshot.step)}` : undefined}
+          celebrate={
+            snapshot?.status === 'haltedNormally' && haltMood === 'happy'
+              ? `halt-${String(snapshot.step)}`
+              : undefined
+          }
           trail={trail}
           emote={
             snapshot?.status === 'error' || (snapshot === undefined && practiceFailed)
               ? 'bump'
               : snapshot?.status === 'stepLimitExceeded'
                 ? 'sleep'
-                : undefined
+                : snapshot?.status === 'haltedNormally' && haltMood === 'sad'
+                  ? 'sad'
+                  : undefined
           }
         />
         {foldDetails ? (

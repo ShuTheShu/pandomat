@@ -1,5 +1,7 @@
 // Sandbox world editor (requirements §C): tools, panda rotation, undo/redo, grid, size, new world,
 // canvas with zoom/pan, torus explanation, rejection messages and a full text alternative.
+// Calm sandbox (PD-062): one picture palette, „Panda … drehen“, icon-only undo/redo, the garden
+// commands always visible in one row and a screen-reader-only object list.
 import { useState, type KeyboardEvent } from 'react'
 import { formatDiagnostic, t, type MessageKey } from '../../i18n'
 import { exportDocument, worldDocument } from '../../state/files'
@@ -52,18 +54,19 @@ function ActionButton(props: {
   readonly onClick: () => void
   readonly disabled?: boolean
   readonly pressed?: boolean
+  readonly iconOnly?: boolean
 }) {
   return (
     <button
       type="button"
-      className="tool-button"
+      className={`tool-button${props.iconOnly === true ? ' icon-only' : ''}`}
       onClick={props.onClick}
       title={t(props.label)}
       disabled={props.disabled}
       aria-pressed={props.pressed}
     >
       <Icon name={props.icon} />
-      <span>{t(props.label)}</span>
+      <span className={props.iconOnly === true ? 'visually-hidden' : undefined}>{t(props.label)}</span>
     </button>
   )
 }
@@ -96,12 +99,12 @@ export function WorldEditorPane({ store }: { readonly store: WorldEditorStoreApi
     <section className="world-editor" aria-labelledby="world-editor-heading" onKeyDown={onKeyDown}>
       <h2 id="world-editor-heading">{t('worldEditor.heading')}</h2>
       <div className="world-toolbar">
-        <fieldset className="tool-group">
+        <fieldset className="tool-group tool-palette">
           <legend>{t('worldEditor.tools')}</legend>
           {WORLD_TOOLS.map((id) => (
             <label
               key={id}
-              className={`tool-option${tool === id ? ' selected' : ''}`}
+              className={`tool-option palette-tile${tool === id ? ' selected' : ''}`}
               title={t(TOOL_LABELS[id])}
             >
               <input
@@ -114,81 +117,89 @@ export function WorldEditorPane({ store }: { readonly store: WorldEditorStoreApi
                 }}
               />
               <ToolIcon tool={id} />
-              <span>{t(TOOL_LABELS[id])}</span>
+              <span className="palette-caption">{t(TOOL_LABELS[id])}</span>
             </label>
           ))}
         </fieldset>
-        <div className="tool-group" role="group" aria-label={t('worldEditor.pandaGroup')}>
-          <ActionButton
-            icon="rotateLeft"
-            label="worldEditor.rotateLeft"
-            onClick={() => {
-              actions.rotate('left')
-            }}
-          />
-          <ActionButton
-            icon="rotateRight"
-            label="worldEditor.rotateRight"
-            onClick={() => {
-              actions.rotate('right')
-            }}
-          />
-        </div>
-        <div className="tool-group" role="group" aria-label={t('worldEditor.editGroup')}>
-          <ActionButton
-            icon="undo"
-            label="worldEditor.undo"
-            onClick={() => {
-              actions.undo()
-            }}
-            disabled={!canUndo}
-          />
-          <ActionButton
-            icon="redo"
-            label="worldEditor.redo"
-            onClick={() => {
-              actions.redo()
-            }}
-            disabled={!canRedo}
-          />
-        </div>
-        <div className="tool-group" role="group" aria-label={t('worldEditor.worldGroup')}>
-          <ActionButton
-            icon="grid"
-            label="worldEditor.grid"
-            onClick={() => {
-              actions.toggleGrid()
-            }}
-            pressed={gridVisible}
-          />
-          <ActionButton
-            icon="resize"
-            label="worldEditor.resize"
-            onClick={() => {
-              setDialog('resize')
-            }}
-          />
-          <ActionButton
-            icon="newWorld"
-            label="worldEditor.newWorld"
-            onClick={() => {
-              setDialog('new')
-            }}
-          />
-          <ActionButton
-            icon="download"
-            label="worldEditor.exportWorld"
-            onClick={() => {
-              void exportDocument(worldDocument(world), t('worldEditor.exportFileTitle'))
-            }}
-          />
-          <FileImportButton
-            label={t('worldEditor.importWorld')}
-            expected={['world']}
-            onDocument={(doc) => {
-              if (doc.kind === 'world') actions.replaceWorld(doc.document.world)
-            }}
-          />
+        <div className="world-toolbar-row">
+          <div className="tool-group panda-turn" role="group" aria-label={t('worldEditor.pandaGroup')}>
+            {/* On phones the turn buttons are icons only; the panda face tells them from undo/redo. */}
+            <img src={SPRITE_URLS['panda-south']} alt="" className="panda-turn-face" />
+            <ActionButton
+              icon="rotateLeft"
+              label="worldEditor.rotateLeft"
+              onClick={() => {
+                actions.rotate('left')
+              }}
+            />
+            <ActionButton
+              icon="rotateRight"
+              label="worldEditor.rotateRight"
+              onClick={() => {
+                actions.rotate('right')
+              }}
+            />
+          </div>
+          <div className="tool-group quiet-group" role="group" aria-label={t('worldEditor.editGroup')}>
+            <ActionButton
+              icon="undo"
+              label="worldEditor.undo"
+              iconOnly
+              onClick={() => {
+                actions.undo()
+              }}
+              disabled={!canUndo}
+            />
+            <ActionButton
+              icon="redo"
+              label="worldEditor.redo"
+              iconOnly
+              onClick={() => {
+                actions.redo()
+              }}
+              disabled={!canRedo}
+            />
+          </div>
+          {/* Always visible, so a child sees that the garden can change its size (owner feedback on
+              the UX round: a „Garten ⋯“ menu hid it). */}
+          <div className="tool-group garden-group" role="group" aria-label={t('worldEditor.worldGroup')}>
+            <ActionButton
+              icon="grid"
+              label="worldEditor.grid"
+              onClick={() => {
+                actions.toggleGrid()
+              }}
+              pressed={gridVisible}
+            />
+            <ActionButton
+              icon="resize"
+              label="worldEditor.resize"
+              onClick={() => {
+                setDialog('resize')
+              }}
+            />
+            <ActionButton
+              icon="newWorld"
+              label="worldEditor.newWorld"
+              onClick={() => {
+                setDialog('new')
+              }}
+            />
+            <ActionButton
+              icon="download"
+              label="worldEditor.exportWorld"
+              onClick={() => {
+                void exportDocument(worldDocument(world), t('worldEditor.exportFileTitle'))
+              }}
+            />
+            <FileImportButton
+              label={t('worldEditor.importWorld')}
+              expected={['world']}
+              onDocument={(doc) => {
+                if (doc.kind === 'world') actions.replaceWorld(doc.document.world)
+              }}
+            />
+          </div>
         </div>
       </div>
       <div className="world-editor-body">
@@ -228,7 +239,10 @@ export function WorldEditorPane({ store }: { readonly store: WorldEditorStoreApi
             </div>
           )}
           <p className="torus-hint">{t('worldEditor.torusHint')}</p>
-          <WorldDescription world={world} />
+          {/* Read by screen readers only: a visible list was opened by accident (owner feedback). */}
+          <div className="visually-hidden">
+            <WorldDescription world={world} />
+          </div>
         </aside>
       </div>
       <SizeDialog

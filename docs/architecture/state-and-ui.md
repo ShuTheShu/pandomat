@@ -62,7 +62,7 @@ flowchart TD
 | Navigation | [`navigation.ts`](../../src/state/navigation.ts) | Current route, synchronised with `location.hash`. | URL |
 | Profiles | [`profiles.ts`](../../src/state/profiles.ts) | Profile list, active profile, create, rename, delete, switch. | localStorage |
 | Demo | [`guide-demo.ts`](../../src/state/guide-demo.ts) | „Vorführung“ (demo): a throwaway level session that plays a level's guide. | no |
-| Small flags | [`onboarding.ts`](../../src/state/onboarding.ts), [`motion.ts`](../../src/state/motion.ts), [`acceptor-help.ts`](../../src/state/acceptor-help.ts), [`program-help.ts`](../../src/state/program-help.ts), [`lessons.ts`](../../src/state/lessons.ts) | Onboarding active, reduced motion, "Mehr Hilfe anzeigen" (show more help) for acceptors, help and lesson "seen" flags. | localStorage via `platform/preferences` |
+| Small flags | [`onboarding.ts`](../../src/state/onboarding.ts), [`motion.ts`](../../src/state/motion.ts), [`acceptor-help.ts`](../../src/state/acceptor-help.ts), [`program-help.ts`](../../src/state/program-help.ts), [`lessons.ts`](../../src/state/lessons.ts), [`guide-bar.ts`](../../src/state/guide-bar.ts) | Onboarding active, reduced motion, "Mehr Hilfe anzeigen" (show more help) for acceptors, help and lesson "seen" flags, the guide bar's one-line explanation seen (ADR-123). | localStorage via `platform/preferences` |
 | App update | [`app-update.ts`](../../src/state/app-update.ts) | A waiting service worker version and its `activate` function. | no |
 
 Why a workspace object instead of one big store: sessions must survive page changes (a learner can
@@ -186,7 +186,12 @@ current program ([ADR-053](../decisions/ADR-053-world-read-only-during-a-run.md)
 [ADR-103](../decisions/ADR-103-editor-and-debugger-after-tester-feedback.md)). The active rule
 is highlighted in table and graph from `snapshot.lastStep`. The history slider calls `jumpTo`; on the
 last step of a finished run it gets `run.end` back, so the dock shows the end status and disables
-„Einzelschritt“ and „Start“ ([simulation.md](simulation.md#run-status)).
+„Einzelschritt“ and „Start“ ([simulation.md](simulation.md#run-status)). In a level the dock also gets
+the shown world's stored result (`currentWorldResult`) and, once the run has ended, shows
+`levelVerdict(result)` instead of the run status; its details (state, rule, sensors, actions, history)
+wait behind „Mehr“ ([ADR-117](../decisions/ADR-117-debugger-bar-states-the-level-verdict.md)).
+The world pane gets `haltMood` from `LevelStage`, so the panda is sad after a missed goal
+([ADR-119](../decisions/ADR-119-sad-pose-and-halt-mood.md)).
 
 ## Navigation
 
@@ -239,20 +244,25 @@ page as it is.
 
 ```mermaid
 flowchart TD
-  map["PathMap (learn area)<br/>chapters, level stations, book stations"]
+  home["HomePage<br/>ContinueButton (Weiterspielen)"]
+  map["PathMap (learn area)<br/>chapters, level stations, book stations,<br/>PandaFinder"]
+  suggest["suggestion()<br/>next main station"]
   entry{"levelEntryRoute:<br/>not started and<br/>introduction not seen?"}
   lesson["LessonPage<br/>theory, examples, Probier es aus"]
   demo["Vorführung (demo)<br/>guide played in its own session"]
   level["LevelPage<br/>TaskCard, LevelStage, program, debugger"]
   help["HelpPanel (Hilfe)<br/>topics from helpTopics()"]
-  guide["GuidePanel<br/>tutorial steps or next step"]
+  guide["GuidePanel<br/>slim bar, step in the bubble"]
   test["‹Garten› testen<br/>(passing checks the other worlds)"]
   done{"level completed<br/>during this visit?"}
-  dialog["LevelCompleteDialog (Geschafft!)<br/>main path first, then bonus branch"]
+  dialog["LevelCompleteDialog (Geschafft!)<br/>non-modal, after the last animation;<br/>main path first, then bonus branch"]
   branch["bonus level<br/>branchesOf(), optional"]
   demoDone["DemoDone below the world<br/>Jetzt selbst probieren"]
   alone["TryAlone<br/>if neededMuchHelp()"]
 
+  home --> suggest
+  map --> suggest
+  suggest -->|"station"| entry
   map --> entry
   entry -->|"yes"| lesson
   entry -->|"no"| level
@@ -276,6 +286,12 @@ flowchart TD
   [`path-layout.ts`](../../src/ui/learn/path-layout.ts)) is computed from `learn-path.json` alone;
   introductions are book stations right before their level
   ([ADR-048](../decisions/ADR-048-lessons-on-the-map-book-and-trying-alone.md)).
+- **Suggested station.** [`suggestion.ts`](../../src/ui/learn/suggestion.ts) decides where the panda
+  waits: the first main level not completed, or its unread introduction. The map marks it, and
+  [`ContinueButton.tsx`](../../src/ui/ContinueButton.tsx) on the start page links to it through
+  `levelEntryRoute`. [`PandaFinder.tsx`](../../src/ui/learn/PandaFinder.tsx) scrolls the map to it once
+  and shows „Zu meinem Panda“ while it is out of view
+  ([ADR-121](../decisions/ADR-121-one-suggestion-for-start-page-and-map.md)).
 - **Introductions** ([`LessonPage.tsx`](../../src/ui/learn/LessonPage.tsx),
   [`lessons.ts`](../../src/state/lessons.ts)) come before a level that brings new terms, controls or a
   new help stage ([ADR-046](../decisions/ADR-046-lessons-before-levels.md)). The first visit leads
@@ -291,7 +307,12 @@ flowchart TD
 - **Guides** ([`GuidePanel.tsx`](../../src/ui/learn/GuidePanel.tsx)) point at elements marked with
   `data-guide` attributes (`guideTargetKey`). The current step is computed from the program
   (`currentGuideStep`); while testing, `runHint` replaces it with "watch", "resume", "debug",
-  "step" or "test all" ([ADR-041](../decisions/ADR-041-step-by-step-guides.md)). Action steps
+  "step" or "other world" ([ADR-041](../decisions/ADR-041-step-by-step-guides.md),
+  [ADR-116](../decisions/ADR-116-other-test-worlds-checked-by-themselves.md)). A running guide is a
+  slim bar (`GuidePanel` with `bar`); the step and its buttons stand in the bubble at the control
+  (`GuideHighlight`). `HelpPanel` keeps the fold per visit; the bar's explanation is shown once per
+  profile ([`guide-bar.ts`](../../src/state/guide-bar.ts),
+  [ADR-123](../decisions/ADR-123-slim-guide-bar.md)). Action steps
   address one position of a rule's action sequence (`action-<state>-<rule>-<index>`).
 - **Demo** (`watchDemo` → [`guide-demo.ts`](../../src/state/guide-demo.ts)) creates a separate
   level session with a throwaway progress store and drives it with the real editor commands
@@ -305,11 +326,17 @@ flowchart TD
   back to the usual „Hilfe“ with „Anleitung zeigen“ ([ADR-102](../decisions/ADR-102-learn-flow-after-tester-feedback.md)).
 - **Completion.** [`LevelCompleteDialog.tsx`](../../src/ui/learn/LevelCompleteDialog.tsx) opens only
   when a built-in level becomes completed during the visit, and links to `nextMainLevel`; unsolved
-  bonus levels from `branchesOf` follow as an optional box, then `TryAlone` (ADR-102). On open it
-  focuses „Weiter mit …“ (or the level list) explicitly, because React ignores `autoFocus` on links
-  and `showModal()` would otherwise focus the first control.
+  bonus levels from `branchesOf` follow as an optional box, then `TryAlone` (ADR-102). It opens
+  non-modally (`show()`) beside the world once the last step's animation and a short pause are over
+  (`celebrationDelayMs`, [ADR-126](../decisions/ADR-126-completion-panel-waits-for-the-panda.md)). On
+  open it focuses „Weiter mit …“ (or the level list) explicitly, because React ignores `autoFocus` on
+  links and `show()` would otherwise focus the first control; Escape closes it and returns the focus.
   [`TryAlone.tsx`](../../src/ui/learn/TryAlone.tsx) suggests solving again alone when
   `neededMuchHelp()` says the learner used strong help at least twice.
+- **World height.** On wide screens `LevelStage` sizes the world with
+  [`useFitWorldHeight.ts`](../../src/ui/learn/useFitWorldHeight.ts) (the CSS variable
+  `--fit-world-height`), so task, world, test bar and dock fit on one screen
+  ([ADR-120](../decisions/ADR-120-level-world-fits-the-free-screen-height.md)).
 
 ### Testing a world, end to end
 

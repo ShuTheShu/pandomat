@@ -2,7 +2,15 @@
 // the first visit of a new level shows its introduction, examples with the real editor can be
 // tried, renaming states and the graph view are introduced. The demo is turned off (PD-045).
 import { expect, test, type Page } from '@playwright/test'
-import { appendAction, axeViolations, actionTile, changeAction } from './support'
+import {
+  appendAction,
+  axeViolations,
+  actionTile,
+  changeAction,
+  guideStep,
+  mainNavLink,
+  openHelp,
+} from './support'
 
 const escapeRegExp = (text: string) => text.replace(/[?.()[\]\\^$*+{}|]/g, (c) => `\\${c}`)
 const station = (page: Page, title: string) =>
@@ -209,10 +217,13 @@ test('"Ich komme gar nicht weiter" also writes the step next to the element, on 
   // now points at „+ Aktion“ of the rule that is already there (PD-046, tester feedback #5).
   await page.goto('/#/learn/L04-bluete-ablegen/table')
   // The first program level opens "Hilfe" by itself the first time (introduction, ADR-043).
-  const help = page.getByRole('button', { name: 'Hilfe', exact: true })
-  if (await help.isVisible()) await help.click()
-  const stuck = page.getByRole('button', { name: 'Ich komme gar nicht weiter' })
-  if ((await stuck.getAttribute('aria-pressed')) !== 'true') await stuck.click()
+  // The introduction leaves the guide running in the slim bar (PD-060); otherwise ask for it.
+  const bar = page.locator('.guide-bar')
+  await expect(bar.or(page.getByRole('button', { name: 'Hilfe', exact: true })).first()).toBeVisible()
+  if (!(await bar.isVisible())) {
+    await openHelp(page)
+    await page.getByRole('button', { name: 'Ich komme gar nicht weiter' }).click()
+  }
   const pointer = page.locator('.guide-pointer')
   await expect(pointer).toContainText('Klicke bei ihr auf „+ Aktion“ und dann auf „Bambus pflanzen“.')
   await expect(pointer).not.toContainText('Hier!')
@@ -228,12 +239,9 @@ test('the introduction ends with the ways into the level and says that help stay
   await expect(page.getByText(/Im Level hilft dir jederzeit der Knopf „Hilfe“/)).toBeVisible()
   // Step by step: the level opens with "Ich komme gar nicht weiter".
   await ways.getByRole('button', { name: 'Schritt für Schritt mit Anleitung' }).click()
-  const help = page.getByRole('region', { name: 'Hilfe', exact: true })
-  await expect(help.getByRole('button', { name: 'Ich komme gar nicht weiter' })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  )
-  await expect(help.locator('.guide-text')).toContainText('Setze bei Zustand 1 den Haken bei „Auf Bambus“')
+  // „Ich komme gar nicht weiter“ runs: the help is folded into the slim bar (PD-060).
+  await expect(page.locator('.guide-bar')).toBeVisible()
+  await expect(guideStep(page)).toContainText('Setze bei Zustand 1 den Haken bei „Auf Bambus“')
   // A level without a guide offers only to try it alone.
   await page.goto('/#/learn/L20-versteckte-bluete/intro')
   await expect(page.getByRole('link', { name: 'Ich probiere es gleich selbst' })).toBeVisible()
@@ -272,10 +280,7 @@ test('"Lernbuch" lists every introduction; an introduction shows its levels and 
   page,
 }) => {
   await page.goto('/#/learn')
-  await page
-    .getByRole('navigation', { name: 'Hauptnavigation' })
-    .getByRole('link', { name: 'Lernbuch' })
-    .click()
+  await (await mainNavLink(page, 'Lernbuch')).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Lernbuch' })).toBeVisible()
   const entry = page.locator('.book-entry', { hasText: 'Dein erstes Programm' })
   await expect(entry).toContainText('0 von 2 Aufgaben geschafft')
@@ -322,13 +327,14 @@ test('"Wie baue ich ein Programm?" is a question in "Hilfe", no longer below the
 
 test('after much help, solving the level suggests trying it again alone', async ({ page }) => {
   await page.goto('/#/learn/L04-bluete-ablegen/table')
-  const help = page.getByRole('button', { name: 'Hilfe', exact: true })
-  if (await help.isVisible()) await help.click()
   const stuck = page.getByRole('button', { name: 'Ich komme gar nicht weiter' })
   const task = page.getByRole('button', { name: 'Was muss ich nochmal tun?' })
-  // "Ich komme gar nicht weiter" twice (switching to another question in between).
+  // "Ich komme gar nicht weiter" twice (switching to another question in between); each time it
+  // folds the help into the slim bar, which opens again (PD-060).
+  await openHelp(page)
   await task.click()
   await stuck.click()
+  await openHelp(page)
   await task.click()
   await stuck.click()
   await appendAction(page, 1, 'Zustand 1', 'placeBlossom')

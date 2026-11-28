@@ -44,6 +44,15 @@ test.describe('render lab', { tag: '@pixels' }, () => {
     })
   }
 
+  // Finished, but the goal was missed (PD-056): the sad pose and the rain cloud, also from behind.
+  for (const direction of ['south', 'north'] as const) {
+    test(`renders the sad panda facing ${direction}`, async ({ page }) => {
+      await page.goto(`/render-lab.html?case=panda-${direction}&emote=sad`)
+      await expect(page.locator('#lab[data-ready="true"]')).toHaveCount(1, { timeout: 30_000 })
+      await expect(page.locator('#lab')).toHaveScreenshot(`panda-sad-${direction}.png`, { maxDiffPixels: 60 })
+    })
+  }
+
   // „Dein Panda“ (PD-042): every outfit in all four directions.
   for (const outfit of [
     'ninja',
@@ -163,6 +172,8 @@ test.describe('program editor screenshots (cases 7 and 8)', { tag: '@pixels' }, 
     const graph = page.locator('.program-graph')
     await expect(graph.locator('.graph-node')).toHaveCount(4)
     await expect(graph.locator('.edge-label.is-last')).toHaveCount(1)
+    // The first view keeps a readable zoom from the start state (PD-061); the picture shows all.
+    await page.getByRole('button', { name: 'Ganzes Diagramm zeigen' }).click()
     await page.mouse.move(0, 0)
     await expect(graph).toHaveScreenshot('graph-three-states.png')
   })
@@ -228,7 +239,6 @@ test.describe('learning path and reactions (ADR-035)', { tag: '@pixels' }, () =>
 
   test('the first chapter of the path map', async ({ page }) => {
     await page.goto('/#/learn')
-    await page.getByRole('button', { name: 'Hinweis ausblenden' }).click()
     const chapter = page.locator('.path-chapter').first()
     // The suggested station pulses; freeze animations for a stable picture.
     await expect(chapter).toHaveScreenshot('path-chapter-1.png', { animations: 'disabled' })

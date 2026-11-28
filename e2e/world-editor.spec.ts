@@ -1,6 +1,14 @@
 // World editor (requirements §C, PD-001, PD-010) in every browser/viewport project.
 import { expect, test } from '@playwright/test'
-import { axeViolations, cellCenter, clickCell, objectList, openWorldEditor, worldSection } from './support'
+import {
+  axeViolations,
+  cellCenter,
+  clickCell,
+  objectList,
+  openWorldEditor,
+  worldSection,
+  mainNavLink,
+} from './support'
 
 test('opens the sandbox from the start page; the world view explains the torus', async ({ page }) => {
   await page.goto('/')
@@ -61,7 +69,7 @@ test('panda: rotate and move; blossoms may lie under the panda', async ({ page }
   const canvas = await openWorldEditor(page)
   const list = objectList(page)
   await expect(list).toContainText('Panda auf Feld (3 | 3), Blick nach unten')
-  await worldSection(page).getByRole('button', { name: 'Rechts drehen', exact: true }).click()
+  await worldSection(page).getByRole('button', { name: 'Panda rechts drehen', exact: true }).click()
   await expect(list).toContainText('Blick nach links')
   await page.getByRole('radio', { name: 'Grüner Bambus' }).check({ force: true })
   await clickCell(page, canvas, 5, 5)
@@ -109,7 +117,7 @@ test('PD-010 editor has no serious or critical axe violations and no horizontal 
 test('unknown routes fall back to the start page with a hint', async ({ page }) => {
   await page.goto('/#/gibt-es-nicht')
   await expect(page.getByRole('main').getByRole('status')).toContainText('Diese Seite gibt es nicht')
-  await expect(page.getByRole('link', { name: 'Start' })).toHaveAttribute('aria-current', 'page')
+  await expect(await mainNavLink(page, 'Start')).toHaveAttribute('aria-current', 'page')
 })
 
 test('the mouse wheel scrolls the page over the world; Ctrl + wheel zooms (ADR-038)', async ({

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="96" viewBox="8 4 88 96">
+  <title>Ritter-Panda, Blick nach Norden, ist traurig</title>
+  <defs><clipPath id="pg-body"><ellipse cx="50" cy="73" rx="25" ry="18" fill="#000"/></clipPath><clipPath id="pg-head"><ellipse cx="50" cy="45" rx="33" ry="28" fill="#000"/></clipPath></defs>
+  <ellipse cx="50" cy="95.5" rx="28" ry="4.5" fill="#3b2f2a" opacity="0.16"/>
+  <g stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round"><ellipse cx="35" cy="88" rx="10" ry="7" fill="#2d2b31"/><ellipse cx="65" cy="88" rx="10" ry="7" fill="#2d2b31"/><ellipse cx="28" cy="70" rx="7.5" ry="11" fill="#2d2b31" transform="rotate(25 28 70)"/><ellipse cx="72" cy="70" rx="7.5" ry="11" fill="#2d2b31" transform="rotate(-25 72 70)"/><ellipse cx="50" cy="73" rx="25" ry="18" fill="#c9d1da"/><circle cx="26" cy="22" r="11" fill="#2d2b31"/><circle cx="74" cy="22" r="11" fill="#2d2b31"/></g>
+  <g clip-path="url(#pg-body)"><path d="M20 81 Q50 88 80 81" fill="none" stroke="#7f8b98" stroke-width="2" stroke-linejoin="round"/></g>
+  <g stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round"><ellipse cx="50" cy="45" rx="33" ry="28" fill="#b7c0ca"/><circle cx="50" cy="85.5" r="5" fill="#c9d1da"/></g>
+  <path d="M50 18 C46 9 52 4 60 6 C56 9 54 13 53 18 Z" fill="#d1394a" stroke="#3b2f2a" stroke-width="1.6" stroke-linejoin="round"/>
+</svg>

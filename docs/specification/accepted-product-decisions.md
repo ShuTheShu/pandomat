@@ -182,6 +182,7 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 - **Testing and debugging** (ADR-043, feedback of 2026-11-26; now ADR-041): during the test step the guide follows the run: watch, „Fortsetzen“ (Resume), after a failure „… debuggen“ (Debug …) and „Einzelschritt“ (Single step), finally „Alle Gärten testen“ (Test all gardens).
 
 - *Amended by PD-035:* the guide of a guide level is optional; it can be hidden and shown again in the level, and the level can be started with it hidden.
+- *Amended by PD-060 (2026-11-28):* a running guide is a slim bar; the step stands in the bubble at the control.
 
 *Merged in on 2026-11-26 from PD-016: the step text at the marked element.*  
 *Merged out on 2026-11-26: the button „Was muss ich jetzt tun?“ in the first program levels → PD-017. Split out: „Level neu beginnen“ (Restart level) → PD-024.*
@@ -303,6 +304,7 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 
 - When a level of the learning path is solved, the dialog „Super, geschafft!“ (Great, done!) appears with „Weiter mit ‹nächstes Level›“ (Continue with ‹next level›).
 - *Amended by PD-035:* the way on along the main path is the primary choice; a bonus level that branches off is suggested in the dialog as optional and harder.
+- *Amended by PD-063 (2026-11-28):* it appears after the panda has arrived, beside the garden instead of over a dimmed page, with the happy panda and the progress on the path.
 
 ## PD-027 – Demo
 
@@ -504,7 +506,7 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 *Decided on 2026-11-27 by the project owner after a first test by a ten-year-old: „Der Knopf „+Regel“ ist einfach zu übersehen. Sollten wir vielleicht einfach alle Regeln die man für die Sensoren braucht instanziieren? Also bei 0,1,2 Sensoren 1,2,4 Regeln mit vorausgefüllten Bedingungen. Egal in einer Regel entfernt dann dynamisch Regeln. Wenn man einen Sensor hinzufügt und wieder entfernt, sollte sich das Verhalten des Automatens nicht ändern.“ (The „+ Regel“ button is too easy to miss. Should we create every rule the sensors need, so 1, 2 or 4 rules with prefilled conditions for 0, 1 or 2 sensors? „egal“ in a rule then removes rules. Adding a sensor and removing it again should not change what the automaton does.) The details below were proposed by the coding agent; the implementation is ADR-112.*
 
 - In a program for the panda, **every state has exactly one rule for every combination of the answers of its sensors**: one rule without a sensor, two with one sensor, four with two, eight with three (with „Bambus?“ (bamboo?) three answers instead of two). „Regel … hinzufügen“ (add rule) and deleting a rule are gone.
-- **A new rule has no action and leads to „Stopp“ (stop).** A new program starts with „Zustand 1“ (state 1) and its one rule; every new state comes with its rule. The table shows „keine Aktion“ (no action) and „+ Aktion“ (+ action) below it.
+- **A new rule has no action and leads to „Stopp“ (stop).** A new program starts with „Zustand 1“ (state 1) and its one rule; every new state comes with its rule. The table shows „keine Aktion“ (no action) and „+ Aktion“ (+ action) below it. *Amended by PD-054 (2026-11-28): only „+ Aktion“ is visible; „keine Aktion“ is read by screen readers.*
 - **Selecting a sensor** splits every rule of the state into one rule per answer, right after each other, with the same actions and next state („ja“ (yes) first). The program does exactly what it did before.
 - **Removing a sensor** merges the rules that then stand for the same case; the earlier rule in the table wins. Adding a sensor and removing it again gives back the same program, also when „egal“ (any) was set and taken back in between.
 - **„egal“** takes over the cases of the other answers: the rules that had them disappear, or shrink if they cover more. An answer instead of „egal“ gives the other answers to a copy of the rule with the same actions and next state. Changing „ja“ to „nein“ (no) swaps the two cases between the rules.
@@ -559,6 +561,129 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 - A failed run checks nothing else: first the chosen garden has to work.
 - The button „Alle Gärten testen“ (test all gardens) and the hint that unlocked it are gone. The help points to „… ansehen“ when the chosen garden passed and another one did not. Acceptor levels work the same way with their example words („Dieses Wort ansehen“).
 - Levels with one test garden are unchanged.
+- *Amended by PD-064 (2026-11-28):* when another garden fails, the result is no longer green but red with the title „Noch nicht ganz!“ (not quite yet).
+
+## The UX round of 2026-11-28 (PD-052 to PD-064)
+
+On 2026-11-28 the project owner asked for a UX review with prototypes. The coding agent built ten prototypes on the branches `proto/01a-debugger-compact` … `proto/10-celebration` – three of them (1, 2, 4) in two variants A and B – and a combined branch `proto/00-combined`; each prototype listed its changes on the start page. The owner answered for each prototype; the records below quote that answer. Every detail not quoted was proposed by the coding agent and is part of the prototype the owner approved, unless the record says otherwise.
+
+## PD-052 – A compact debugger bar that states the level's verdict
+
+*Decided on 2026-11-28 by the project owner: „1A finde ich gut“ (I like 1A). Variant 1B – one verdict such as „Fast!“ (almost) with „debuggen“ (debug) as the headline of the bar, no red result box under the garden and no „Start“ in levels – was not chosen. The implementation is ADR-117.*
+
+- The debugger bar shows only its buttons, a short verdict and the step („Schritt 4“ – step 4). Field, state, last rule, sensors read, actions carried out and the history slider wait behind **„Mehr“ (more)**; „Weniger“ (less) folds them again. This applies in levels and in the sandbox; on phones „Mehr“ stands next to the buttons.
+- **In a level**, once the run of the shown garden has ended, the bar states the level's verdict on that garden instead of the bare run status: „✓ Geschafft“ (done), „✗ Ziel nicht erreicht“ (goal not reached), „✗ Zu viele Schritte“ (too many steps) or „✗ Fehler: ‹Problem›“ (error: for example „Felsen im Weg“ – rock in the way); for example words „✓ Urteil stimmt“ / „✗ Urteil stimmt nicht“ (verdict right / wrong). A run that stopped normally but missed the goal never shows a green tick any more; before, the bar said „Normal beendet – Stopp erreicht“ (ended normally – stop reached) in green. While a run goes on and after „Stopp“, the bar shows the run status as before. The verdict is written out; colour and symbol only support it (PD-010).
+- In a level the error message stands only in the red result box below the garden; in the bar it moves behind „Mehr“. When a run ends, the result box scrolls into view above the bar. The sandbox has no result box and keeps the error message in the bar.
+
+## PD-053 – Phones show each rule in two lines
+
+*Decided on 2026-11-28 by the project owner: „2A ist gut, allerdings ist der Text "keine Aktion" zu lang. Braucht man den überhaupt?“ (2A is good, but the text „keine Aktion“ is too long. Do we need it at all?) Variant 2B – a narrower one-line table with shortened names („1“ instead of „Regel 1“) and a fading edge – was not chosen. The question about „keine Aktion“ is PD-054. The implementation is ADR-118.*
+
+- On phones (up to 600 px width) every rule of the table takes two lines: line 1 holds the rule, its conditions and its action tiles; line 2 says **„→ weiter mit ‹Folgezustand›“** (→ continue with ‹next state›) with the choice of the next state. The column „Folgezustand“ (next state) is gone there.
+- With one sensor the table fits on a phone without scrolling sideways. With many sensors only line 1 scrolls sideways; the next state always stands at the left and stays visible.
+- Wider screens keep one line per rule (PD-050).
+
+## PD-054 – An empty rule shows only „+ Aktion“
+
+*Decided on 2026-11-28 by the project owner with the question „Braucht man den überhaupt?“ (do we need it at all?, PD-053); the coding agent proposed to keep the words for screen readers. Amends PD-046.*
+
+- A rule without an action no longer shows „keine Aktion“ (no action). The dashed tile „+ Aktion“ (+ action) after it shows that the rule does nothing yet. Screen readers still hear „keine Aktion“.
+- Given programs that cannot be changed show an empty rule without the words too.
+- In the graph, the arrow of a rule without an action shows only its condition, without a chip „keine Aktion“ (PD-061).
+
+## PD-055 – Mistakes are told from the panda's view; unmet goals are counted
+
+*Decided on 2026-11-28 by the project owner on prototype 6 (a flag on every goal cell in the garden, texts relative to the panda): „6 ist zu viel. Fahnen auf jedem Zielfeld brauchen wir nicht. Koordinaten nur im Screenreader ist gut. Verbessertes Fehlerfeedback wenn etwas vergessen wurde ist gut.“ (6 is too much. We don't need flags on every goal cell. Coordinates only for the screen reader is good. Better feedback when something was forgotten is good.) That the goal coordinates stay visible was decided by the coding agent (last point).*
+
+- **No goal flags.** The garden marks no goal cells, as before.
+- **A failed action is told relative to the panda:** „Vor dem Panda liegt ein Felsen. Er kann nicht vorwärts gehen.“ (there is a rock in front of the panda; it cannot move forward), „Der Bonsai vor dem Panda lässt sich nicht schieben. Dahinter ist kein Platz.“ (the bonsai in front of the panda cannot be pushed; there is no room behind it), „Unter dem Panda wächst kein Bambus. Er kann hier nichts ernten.“ (no bamboo grows under the panda; it cannot harvest anything here), „Unter dem Panda wächst schon Bambus. Ein zweiter passt nicht hin.“ (bamboo already grows under the panda; a second one does not fit). When it happened stays in front („Schritt 3, Regel 1 in „Zustand 1“, 6. Aktion „Vorwärts“: …“, PD-049). The cell („(Feld 2 | 1)“) is read only by screen readers. This applies to the result box, to „Erkläre den Fehler“ (explain the error) in „Hilfe“ and to direct control; the debugger details and the sandbox keep the message with the cell.
+- **Unmet goals are grouped and counted:** position goals of the same kind share one line that names their cells – „Auf 2 Feldern fehlt noch Bambus: (1 | 1), (2 | 1).“ (bamboo is still missing on 2 cells: …), „Der Panda soll auf Feld (2 | 1) stehen.“ (the panda should stand on cell (2 | 1)), „Auf einem Feld fehlt noch ein Bonsai: (4 | 0).“ (a bonsai is still missing on one cell). A level with a single goal of that kind says it as a wish: „Auf Feld (3 | 2) soll Bambus wachsen.“ (bamboo should grow on cell (3 | 2)). Other goals („Kein Bambus übrig“ – no bamboo left …) keep their text. The prefix is **„Noch nicht geschafft:“** (not done yet) instead of „Nicht erfüllt:“ (not met). „Warum klappt es nicht?“ (why doesn't it work?) in „Hilfe“ uses the same lines.
+- **Goal coordinates stay visible.** Rationale: without flags in the garden, the coordinates are the only way the text can say *which* cell is meant; „Auf 2 Feldern fehlt noch Bambus.“ alone would leave the child guessing. An error, in contrast, happens where the panda stands, and the garden shows that place (PD-049), so its cell is not needed on screen.
+
+## PD-056 – The panda is sad when the goal was missed
+
+*Decided on 2026-11-28 by the project owner during the UX review: „Außerdem sollte der Panda traurig sein, wenn er fertig ist aber es nicht geklappt hat. nicht glücklich“ (also, the panda should be sad when it is done but it did not work out – not happy). Until then the panda jumped for joy after every normal halt, also when the goal was missed. The pose and the rain cloud were proposed by the coding agent. The implementation is ADR-119.*
+
+- **In a level** the panda jumps for joy after a normal halt only when the garden passes. When the program stopped normally but the goal was missed, the panda is **sad**: its head hangs a little lower, its eyes look down, its eyebrows are sad, it frowns and a tear runs down its cheek; a small grey rain cloud with two drops floats above its head, so it can be seen from behind too. The panda stays sad until the next run or reset. Until the result is shown, it neither jumps nor is sad.
+- When the chosen garden passes but another one fails (PD-064), the panda in the chosen garden is happy: that garden worked.
+- An error (star „!“) and the step limit („Zz“, ADR-077) are unchanged.
+- The sad panda exists in every outfit (PD-042) and in every view, and is a still picture, so it shows with „Bewegung reduzieren“ (reduce motion) too.
+- The sandbox has no goals: there the panda keeps jumping for joy after a normal halt.
+
+## PD-057 – A level fits on one screen
+
+*Decided on 2026-11-28 by the project owner: „3 ist klasse“ (3 is great). The implementation of the garden height is ADR-120.*
+
+- **Wide screens (from 1024 px):** the garden is only as tall as the space left on the screen, at most half the screen height, so the task, the garden, its test button right below it and the debugger bar are visible together. On a low screen the garden stays readable and the page scrolls.
+- **Direct control (PD-020):** the task and „Hilfe“ stand on the left, the garden with its steering buttons on the right, so the child presses „Vorwärts“ (forward) and sees the panda at the same time.
+- **„Was passiert?“ (what happens?):** the card „Deine Vorhersage“ (your prediction) stands on the right below the given program, beside the garden, so the question and the cell to tap are on one screen.
+- **Flat beds** of acceptor levels take only the height their full-size cells need, which leaves room for the test button.
+- Narrower screens are unchanged.
+
+## PD-058 – „Weiterspielen“ on the start page and „Zu meinem Panda“ on the map
+
+*Decided on 2026-11-28 by the project owner: „4A ist gut“ (4A is good). Variant 4B – the path map shows only the chapter in which the panda waits, finished and later chapters folded into one line each – was not chosen. The implementation is ADR-121.*
+
+- Under the name and the subtitle, the start page has a large button **„Weiterspielen: Level n „‹Titel›““** (continue playing: level n …) with the panda in the chosen outfit. It leads to the station where the panda waits on the path map: the first main level not completed, or its introduction while that is unread. Below it stand the chapter („Kapitel 2: Erste Programme“) and, before an introduction, „Zuerst kommt eine kurze Einführung.“ (a short introduction comes first). A child who has not started yet sees **„Los geht's: Level 1 „…““** (let's go); after the whole main path, „Alles geschafft! Zum Lernpfad“ (all done! to the learning path).
+- „Dein Panda“ (your panda, PD-042) moves below the cards „Lernen“ (learn) and „Sandbox“.
+- The **path map** scrolls to the panda's station when it opens; with reduced motion it jumps instead of gliding. A child who has not started yet stays at the top.
+- While the panda's station is out of sight, a floating button **„Zu meinem Panda“** (to my panda) at the bottom right brings it back; its arrow points up or down.
+
+## PD-059 – Quiet chrome around the level
+
+*Decided on 2026-11-28 by the project owner: „5 ist gut“ (5 is good). The implementation of the two small menus is ADR-122.*
+
+- **The backup notice** („Deine Arbeit wird automatisch in diesem Browser gespeichert …“ – your work is saved automatically in this browser …) appears only under „Einstellungen und Hilfe“ (settings and help) and „Projekte“ (projects), where backups are made, not on every page. The coding agent chose this over „once after the first level“: there it can always be found and it never interrupts learning. The warnings that nothing can be saved or that the data is read-only stay on every page.
+- **The save status** is a small cloud icon next to the name (with a tick when saved). Its text („Gespeichert …“ – saved …) is the tooltip and is read by screen readers. Only problems – „Speichern fehlgeschlagen“ (saving failed), „Schreibgeschützt“ (read-only), „Nicht gespeichert“ (not saved) – stay visible as words.
+- **„Mehr“ (⋯) in the level header**, next to „Level neu beginnen“ (restart level), holds what adults need: whether the level is built in („Eingebautes Level (schreibgeschützt)“ – built-in level, read-only) or one's own, one sentence about it, and „Als eigenes Level kopieren“ (copy as own level) or „Level bearbeiten“ (edit level). Escape or a click beside it closes it.
+- **Phones (below 768 px):** the main navigation waits behind a button **„Menü“** (menu) that opens the links as a list of tiles; before, the row was cut off at „Level …“. Name, cloud and „Menü“ share one row. The menu closes on Escape, on a click beside it, on a chosen link and when the page changes. Wider screens keep the row of links.
+
+## PD-060 – A slim guide bar; the step stands in the bubble
+
+*Decided on 2026-11-28 by the project owner: „7 ist gut“ (7 is good). Amends PD-013. The implementation is ADR-123.*
+
+- While a guide runs – in a guide level (PD-013) or after „Ich komme gar nicht weiter“ (I'm completely stuck) in a level with a guide – a slim bar replaces the large card: **„Hilfe ▾“** (help) and an X („Anleitung ausblenden“ – hide guide – in guide levels, „Hilfe schließen“ – close help – otherwise). The step itself, „Schritt n von m“ (step n of m) and its buttons („Weiter“ – next, „Zur Tabelle“ – to the table …) stand in the blue bubble next to the marked control; when the control is not on the page, they stand in the bar.
+- „Hilfe ▾“ opens the full help; **„Kleiner ▴“** (smaller) folds it back into the bar.
+- The explanation is one line – „Der gelbe Rahmen zeigt, wo du klickst. Der blaue Kasten sagt, was du tust.“ (the yellow frame shows where you click; the blue box says what you do) – and appears only the first time a guide runs in the profile. The help that opens by itself in the first program level (PD-009) says only „Wähle eine Frage. „Ich komme gar nicht weiter“ zeigt dir den nächsten Schritt.“ (choose a question; „Ich komme gar nicht weiter“ shows you the next step) instead of two paragraphs.
+- On phones and tablets (below 1024 px) the open help of a level with a guide is a sheet from the bottom over the page, so the table no longer slides down; Escape folds it. Levels without a guide keep their help card.
+- The demo (turned off, PD-045) keeps its own card.
+
+## PD-061 – Rule labels in the graph are chips, without an arrow
+
+*Decided on 2026-11-28 by the project owner: „8 ist gut, ich denke sogar, dass man sich den kleinen Pfeil der "Aktion" symbolisieren kann auch noch sparen kann“ (8 is good; I even think the small arrow that stands for the action can be left out too). The implementation is ADR-124 (labels) and ADR-125 (zoom).*
+
+- The label of a rule's arrow shows its conditions as chips: the sensor's name with a green „ja“ (yes, with a tick), a red „nein“ (no, with a cross) or a dashed „egal“ (any); a rule without sensors shows a pale „immer“ (always). Below them stand the actions as the same symbol tiles as in the table (PD-050). There is **no arrow** before the tiles and no chip „keine Aktion“ (PD-054). The text is at least 14 px. Screen readers hear the rule as a sentence, as before.
+- Labels avoid each other: an arrow bends away from the labels drawn before it instead of covering them, wherever a bend can do that without crossing a state.
+- The diagram grows with its area, up to 160 %, and starts no smaller than 65 %, so it stays readable. What does not fit is reached by moving the diagram; **„Ganzes Diagramm zeigen“** (show the whole diagram) at the bottom left shows everything. On phones a large diagram therefore starts at the left, where the start state is.
+- Acceptor diagrams keep their text labels.
+
+## PD-062 – A calm sandbox with every garden option in sight
+
+*Decided on 2026-11-28 by the project owner: „9 ist an sich gut, die Startgärten brauchen wir nicht. Beim Garten... bin ich mir unsicher ob klar genug ist, dass man die Größe ändern kann. Vielleicht sollte man doch alle Optionen immer sehen?“ (9 is good in itself; we don't need the starter gardens. With „Garten …“ I'm not sure it is clear enough that you can change the size. Maybe one should see all options after all?) The prototype had three starter gardens for an empty garden and a menu „Garten ⋯“; both were left out.*
+
+- The seven tools – „Panda setzen“ (place the panda), „Felsen“ (rock), „Bonsai“, „Grüner Bambus“ (green bamboo), „Goldener Bambus“ (golden bamboo), „Entfernen“ (remove), „Verschieben“ (move) – form one row of pictures.
+- The turn buttons are called **„Panda links drehen“** and **„Panda rechts drehen“** (turn the panda left/right) instead of „Links drehen“ and „Rechts drehen“, which read like the program's actions. „Rückgängig“ (undo) and „Wiederholen“ (redo) are small picture buttons; their names stay as tooltips and for screen readers.
+- **„Raster anzeigen“** (show grid), **„Größe ändern …“** (change size), **„Neuer Garten …“** (new garden), **„Garten exportieren“** and **„Garten importieren“** (export / import garden) are always visible in one group „Garten“, so a child sees that the garden can change its size. There are no starter gardens.
+- The list „Objekte im Garten“ (objects in the garden) is read only by screen readers, as on the level page.
+- The same garden editor edits the test gardens of own levels („Level erstellen“).
+
+## PD-063 – Celebration: first the panda arrives, then „Super, geschafft!“
+
+*Decided on 2026-11-28 by the project owner: „10 ist gut“ (10 is good). Amends PD-026. The implementation is ADR-126.*
+
+- „Super, geschafft!“ (great, done!) appears only after the panda has arrived: after the animation of the last step and a short pause; with reduced motion at once.
+- It no longer covers a dimmed page: on wide screens it stands next to the garden, on phones as a bar at the bottom, so the panda at its goal stays in sight.
+- The happy panda in the chosen outfit jumps, and bamboo leaves fly (no leaves with reduced motion).
+- A line shows the progress on the learning path, for example **„12 von 63 Leveln geschafft“** (12 of 63 levels done), with a small path bar. It counts completed levels like the chapters on the map; it is no score (PD-021).
+- The buttons, their order (PD-035) and the focus on „Weiter mit …“ (continue with …) are unchanged; Escape closes it like „Hier bleiben“ (stay here).
+
+## PD-064 – A partial pass is not green
+
+*Decided on 2026-11-28 by the project owner on PD-051, with a screenshot: „Wenn die Hauptwelt gelöst ist aber Welt 2 nicht, ist das Feedback grün. es ist visuell unklar, dass es einen Fehler gibt“ (when the main world is solved but world 2 is not, the feedback is green; visually it is unclear that something is wrong). The details were proposed by the coding agent. Amends PD-051.*
+
+- When the chosen garden (or example word) passes but another one fails, the result box is **red with a cross** and the title **„Noch nicht ganz!“** (not quite yet) instead of the green „Bestanden!“ (passed). Its text and the button „„‹Garten›“ ansehen“ (look at ‹garden›) stay as in PD-051.
+- Green with a tick stays for a pass while no other garden fails.
+- The tab of the chosen garden keeps its ✓, and its panda is happy (PD-056): that garden worked.
 
 ## Non-goals for version 1
 

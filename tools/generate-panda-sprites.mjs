@@ -18,6 +18,7 @@ const C = {
   inner: '#55505a',
   blush: '#f2a1b3',
   tongue: '#e0788f',
+  tear: '#7cc4ee',
 }
 
 const r = (n) => Math.round(n * 10) / 10
@@ -36,6 +37,18 @@ const POSES = {
   stepB: { head: -1, footL: 1, footR: -4, arms: 'swingB', eyes: 'open', squash: 0 },
   bend: { head: 6, footL: 0, footR: 0, arms: 'reach', eyes: 'open', squash: 3 },
   happy: { head: -2, footL: 0, footR: 0, arms: 'up', eyes: 'happy', squash: 0 },
+  // Finished, but the goal was not reached (owner feedback on the UX round): head down, eyes
+  // looking down, a frown and a tear.
+  sad: { head: 3, footL: 0, footR: 0, arms: 'down', eyes: 'sad', squash: 1 },
+}
+
+/** A tear below an eye (sad pose); drawn last, so no outfit covers it. */
+function tear(x, y) {
+  return path(
+    `M${r(x)} ${r(y)} C${r(x + 3.8)} ${r(y + 5.2)} ${r(x + 4.4)} ${r(y + 8.2)} ${r(x)} ${r(y + 9.6)} C${r(x - 4.4)} ${r(y + 8.2)} ${r(x - 3.8)} ${r(y + 5.2)} ${r(x)} ${r(y)} Z`,
+    C.tear,
+    ` stroke="${C.line}" stroke-width="1.2" stroke-linejoin="round"`,
+  )
 }
 
 function shadow() {
@@ -498,18 +511,32 @@ function south(p, o = OUTFITS.classic, extra = { back: [], body: [], head: [] })
           `<path d="M33.5 ${r(45 + h)} Q38 ${r(39.5 + h)} 42.5 ${r(45 + h)}" fill="none" stroke="${C.white}" stroke-width="2.6" stroke-linecap="round"/>`,
           `<path d="M57.5 ${r(45 + h)} Q62 ${r(39.5 + h)} 66.5 ${r(45 + h)}" fill="none" stroke="${C.white}" stroke-width="2.6" stroke-linecap="round"/>`,
         ]
-      : [
-          circle(38.5, 42.5 + h, 4.7, '#ffffff'),
-          circle(61.5, 42.5 + h, 4.7, '#ffffff'),
-          circle(39.3, 43.3 + h, 2.7, C.black),
-          circle(60.7, 43.3 + h, 2.7, C.black),
-          circle(38.2, 42 + h, 1.1, '#ffffff'),
-          circle(59.6, 42 + h, 1.1, '#ffffff'),
-        ]
+      : p.eyes === 'sad'
+        ? [
+            circle(38.5, 42.5 + h, 4.7, '#ffffff'),
+            circle(61.5, 42.5 + h, 4.7, '#ffffff'),
+            circle(39, 44.6 + h, 2.7, C.black),
+            circle(61, 44.6 + h, 2.7, C.black),
+            circle(38, 43.6 + h, 1.1, '#ffffff'),
+            circle(60, 43.6 + h, 1.1, '#ffffff'),
+            // Sad brows: the inner ends rise.
+            `<path d="M30 ${r(31 + h)} L41 ${r(27.5 + h)}" fill="none" stroke="${C.black}" stroke-width="2.6" stroke-linecap="round"/>`,
+            `<path d="M70 ${r(31 + h)} L59 ${r(27.5 + h)}" fill="none" stroke="${C.black}" stroke-width="2.6" stroke-linecap="round"/>`,
+          ]
+        : [
+            circle(38.5, 42.5 + h, 4.7, '#ffffff'),
+            circle(61.5, 42.5 + h, 4.7, '#ffffff'),
+            circle(39.3, 43.3 + h, 2.7, C.black),
+            circle(60.7, 43.3 + h, 2.7, C.black),
+            circle(38.2, 42 + h, 1.1, '#ffffff'),
+            circle(59.6, 42 + h, 1.1, '#ffffff'),
+          ]
   const mouth =
     p.eyes === 'happy'
       ? `<path d="M45 ${r(56.5 + h)} Q50 ${r(64 + h)} 55 ${r(56.5 + h)} Z" fill="${C.tongue}" stroke="${C.black}" stroke-width="1.8" stroke-linejoin="round"/>`
-      : `<path d="M44.5 ${r(56.5 + h)} Q47.3 ${r(60 + h)} 50 ${r(57 + h)} Q52.7 ${r(60 + h)} 55.5 ${r(56.5 + h)}" fill="none" stroke="${C.black}" stroke-width="1.8" stroke-linecap="round"/>`
+      : p.eyes === 'sad'
+        ? `<path d="M45 ${r(60 + h)} Q50 ${r(55.5 + h)} 55 ${r(60 + h)}" fill="none" stroke="${C.black}" stroke-width="1.8" stroke-linecap="round"/>`
+        : `<path d="M44.5 ${r(56.5 + h)} Q47.3 ${r(60 + h)} 50 ${r(57 + h)} Q52.7 ${r(60 + h)} 55.5 ${r(56.5 + h)}" fill="none" stroke="${C.black}" stroke-width="1.8" stroke-linecap="round"/>`
   // Order: body, belly shade, arms, then ears and head on top (arms never cover the face).
   return [
     shadow(),
@@ -528,6 +555,7 @@ function south(p, o = OUTFITS.classic, extra = { back: [], body: [], head: [] })
     circle(29.5, 55 + h, 4.5, C.blush, ' opacity="0.7"'),
     circle(70.5, 55 + h, 4.5, C.blush, ' opacity="0.7"'),
     ...extra.head,
+    ...(p.eyes === 'sad' ? [tear(28, 51 + h)] : []),
   ]
 }
 
@@ -563,15 +591,24 @@ function east(p, o = OUTFITS.classic, extra = { back: [], body: [], head: [] }) 
       ? [
           `<path d="M65 ${r(45 + h)} Q69.5 ${r(39.5 + h)} 74 ${r(45 + h)}" fill="none" stroke="${C.white}" stroke-width="2.6" stroke-linecap="round"/>`,
         ]
-      : [
-          circle(70 + forward, 42 + h, 4.4, '#ffffff'),
-          circle(71.2 + forward, 42.8 + h, 2.5, C.black),
-          circle(70.1 + forward, 41.5 + h, 1, '#ffffff'),
-        ]
+      : p.eyes === 'sad'
+        ? [
+            circle(70 + forward, 42 + h, 4.4, '#ffffff'),
+            circle(71.2 + forward, 44 + h, 2.5, C.black),
+            circle(70.1 + forward, 42.9 + h, 1, '#ffffff'),
+            `<path d="M64 ${r(28 + h)} L74 ${r(31 + h)}" fill="none" stroke="${C.black}" stroke-width="2.6" stroke-linecap="round"/>`,
+          ]
+        : [
+            circle(70 + forward, 42 + h, 4.4, '#ffffff'),
+            circle(71.2 + forward, 42.8 + h, 2.5, C.black),
+            circle(70.1 + forward, 41.5 + h, 1, '#ffffff'),
+          ]
   const mouth =
     p.eyes === 'happy'
       ? `<path d="M76 ${r(55 + h)} Q80.5 ${r(61 + h)} 84.5 ${r(55.5 + h)} Z" fill="${C.tongue}" stroke="${C.black}" stroke-width="1.8" stroke-linejoin="round"/>`
-      : `<path d="M77 ${r(56.5 + h)} Q80.5 ${r(59.5 + h)} 84 ${r(56 + h)}" fill="none" stroke="${C.black}" stroke-width="1.8" stroke-linecap="round"/>`
+      : p.eyes === 'sad'
+        ? `<path d="M77 ${r(59 + h)} Q80.5 ${r(55.5 + h)} 84 ${r(58.5 + h)}" fill="none" stroke="${C.black}" stroke-width="1.8" stroke-linecap="round"/>`
+        : `<path d="M77 ${r(56.5 + h)} Q80.5 ${r(59.5 + h)} 84 ${r(56 + h)}" fill="none" stroke="${C.black}" stroke-width="1.8" stroke-linecap="round"/>`
   return [
     shadow(),
     ...extra.back,
@@ -587,6 +624,7 @@ function east(p, o = OUTFITS.classic, extra = { back: [], body: [], head: [] }) 
     mouth,
     circle(72 + forward, 55 + h, 4.2, C.blush, ' opacity="0.7"'),
     ...extra.head,
+    ...(p.eyes === 'sad' ? [tear(67 + forward, 52 + h)] : []),
   ]
 }
 
@@ -647,6 +685,7 @@ const POSE_TITLES = {
   stepB: ', Schritt',
   bend: ', bückt sich',
   happy: ', freut sich',
+  sad: ', ist traurig',
 }
 
 let count = 0

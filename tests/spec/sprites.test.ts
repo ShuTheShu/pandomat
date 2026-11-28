@@ -19,7 +19,7 @@ describe('sprite files', () => {
 
   it('all panda directions and poses share one viewBox (no size jumps while animating)', () => {
     const ids = (Object.keys(SPRITE_FILES) as SpriteId[]).filter((id) => id.startsWith('panda-'))
-    expect(ids).toHaveLength(15)
+    expect(ids).toHaveLength(18)
     const boxes = ids.map((id) => /viewBox="([^"]+)"/.exec(svg(id))?.[1])
     expect(new Set(boxes).size).toBe(1)
   })

@@ -7,6 +7,7 @@ import type { Cell, World } from '../core/types'
 import {
   boardSize,
   celebrationFrame,
+  posedFrame,
   interpolateFrame,
   layoutWorld,
   pawPrints,
@@ -44,10 +45,15 @@ const COLORS = {
   bump: 0xf2c230,
   ink: 0x2b2620,
   bubble: 0xffffff,
+  cloud: 0xd5dbe3,
+  rain: 0x5aa9e6,
 } as const
 
-/** A reaction of the panda shown above its head (ADR-035): bumped into something, or fell asleep. */
-export type PandaEmote = 'bump' | 'sleep'
+/**
+ * A reaction of the panda shown above its head (ADR-035): bumped into something, fell asleep, or
+ * finished without reaching the goal (sad pose and a rain cloud, PD-056).
+ */
+export type PandaEmote = 'bump' | 'sleep' | 'sad'
 
 /** Screen position = board position × zoom + (x, y); board (0,0) is the corner of the ghost margin. */
 export interface Camera {
@@ -195,7 +201,7 @@ export class WorldRenderer {
     this.drawGround()
     this.drawMark()
     this.drawTrail()
-    this.drawPlacements(layoutWorld(next.world, TILE))
+    this.drawPlacements(this.scene(next))
     this.drawCursor()
     this.drawEmote()
     if (sizeChanged || !this.userMovedCamera) this.fit()
@@ -259,7 +265,7 @@ export class WorldRenderer {
         this.animationHandle = undefined
         this.state = final
         this.drawTrail()
-        this.drawPlacements(layoutWorld(last, TILE))
+        this.drawPlacements(this.scene(final))
         this.drawEmote()
         this.render()
         const celebration = this.pendingCelebration
@@ -536,6 +542,11 @@ export class WorldRenderer {
       g.circle(c.cx + TILE, c.cy + TILE, c.r).fill({ color: COLORS.paw, alpha: c.alpha * 0.55 })
   }
 
+  /** The objects of a state at rest; a sad panda keeps its sad pose (PD-056). */
+  private scene(state: RendererState): SpritePlacement[] {
+    return state.emote === 'sad' ? posedFrame(state.world, TILE, 'sad') : layoutWorld(state.world, TILE)
+  }
+
   private drawEmote(): void {
     const g = this.emoteGraphic.clear()
     const state = this.state
@@ -554,6 +565,32 @@ export class WorldRenderer {
       g.poly(points).fill({ color: COLORS.bump }).stroke({ width: 2, color: COLORS.ink })
       g.roundRect(x - r * 0.1, y - r * 0.55, r * 0.2, r * 0.7, r * 0.08).fill({ color: COLORS.ink })
       g.circle(x, y + r * 0.42, r * 0.11).fill({ color: COLORS.ink })
+      return
+    }
+    if (state.emote === 'sad') {
+      // A small rain cloud with two drops: readable in every facing direction, also from behind.
+      // First the outline (each puff a little bigger), then the puffs on top: one outer line only.
+      const puffs = [
+        [-0.5, 0.1, 0.5],
+        [0.05, -0.2, 0.62],
+        [0.55, 0.1, 0.48],
+      ] as const
+      for (const [color, grow] of [
+        [COLORS.ink, 2],
+        [COLORS.cloud, 0],
+      ] as const) {
+        for (const [ox, oy, s] of puffs) g.circle(x + r * ox, y + r * oy, r * s + grow)
+        g.roundRect(
+          x - r * 0.98 - grow,
+          y + r * 0.05 - grow,
+          r * 1.98 + 2 * grow,
+          r * 0.55 + 2 * grow,
+          r * 0.25,
+        )
+        g.fill({ color })
+      }
+      for (const ox of [-0.35, 0.3])
+        g.ellipse(x + r * ox, y + r * 0.95, r * 0.13, r * 0.22).fill({ color: COLORS.rain })
       return
     }
     g.circle(x, y, r).fill({ color: COLORS.bubble }).stroke({ width: 2, color: COLORS.ink })

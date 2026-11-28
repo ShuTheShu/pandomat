@@ -1,6 +1,6 @@
 # ADR-109: Panda outfits are generated sprite sets behind logical sprite ids
 
-**Status:** Accepted (2026-11-27; PD-042 by the project owner, implementation details by the coding agent)  
+**Status:** Accepted (2026-11-27; PD-042 by the project owner, implementation details by the coding agent); amended by ADR-119 (2026-11-28)  
 **Applies to:** Pandomat v1
 
 ## Context
@@ -38,3 +38,4 @@ PD-042 lets every learner choose how the panda looks: „Klassisch“, „Ninja�
 - 2026-11-27: recorded with PD-042.
 - 2026-11-27: five more outfits (ballerina, farmer, knight, football, longhair); outfit specs may draw a `back` layer behind body and head. The 60 existing sprite files are unchanged.
 - 2026-11-28: the football outfit gets the number 7, green shorts and hair with a quiff (PD-042); it sets `hood` so the back of the head is hair.
+- 2026-11-28: amended by ADR-119 (PD-056): a sixth pose `sad`; 27 new files, 18 panda sprites per outfit, 162 in all; the renderer loads 18 panda textures per outfit.

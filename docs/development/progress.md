@@ -35,9 +35,18 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | GitHub, CI, closed test | Done (2026-11-27): code on GitHub, CI green, deployed to `pandomat.pages.dev` behind Access; owner logged in and installed it on an iPhone | Log "On GitHub; closed test on Cloudflare Pages"; ADR-110 |
 | Start page and path scenery | Done (2026-11-27) for the web version | Log "A start page with the two-coloured name"; PD-044, ADR-111 |
 | First test by a ten-year-old (#1–#12) | Done (2026-11-27) for the web version; follow-ups on levels 19 and 24 and on L49 | Log "First test by a ten-year-old" and "Examples to watch, the core first"; PD-045–PD-048, ADR-112, ADR-113 |
+| UX round with prototypes | Done (2026-11-28) for the web version | Log "UX round: the chosen prototypes"; branch `feat/ux-round-1`; PD-052–PD-064, ADR-117–ADR-126 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-11-28 – UX round: the chosen prototypes (PD-052–PD-064, ADR-117–ADR-126)
+
+The owner asked for a UX review with prototypes (branches `proto/01a…10-*`, `proto/00-combined`, each with a start-page box) and then chose: 1A, 2A, 3, 4A, 5, 7, 8 and 10 as built; 2A without the visible „keine Aktion“ (no action); 6 without goal flags, but with run errors relative to the panda and grouped unmet goals; 8 without the small arrow before the action tiles; 9 without starter gardens and with every garden command visible. In addition the panda is sad (new pose `sad` in every outfit and view, plus a rain cloud) when a run halts without reaching the goal, and a pass of the chosen garden with another garden failing is red with „Noch nicht ganz!“ (not quite yet) instead of green „Bestanden!“. `feat/ux-round-1` starts from `proto/00-combined` merged with `main`; the start-page box and every prototype reference are removed.
+
+**Verification (Windows):** typecheck, lint, `prettier --check`, unit tests 1078/1078, `python tools/validate_bundle.py` green; E2E all six projects 635 passed, 290 skipped, 5 failed under load (8 workers): `chromium-phone` app-shell (test fixed afterwards: the links wait behind „Menü“) and four `webkit-desktop` timeouts at 30 s without a failing step, which pass when run alone (4/4, and app-shell 3/3 on `chromium-phone`). Pixel baselines renewed for `graph-three-states` (now after „Ganzes Diagramm zeigen“) and `trail-and-bump`; new `panda-sad-south` and `panda-sad-north`.
+
+**Open:** the slim guide's intro flag is not reset by „Lernpfad zurücksetzen“ (ADR-123); the diagram fit has no unit test (ADR-125); on a partial pass the dock pill says „✓ Geschafft“ for the shown garden while the result box is red (ADR-117, PD-064). Android not tested (M8 postponed).
 
 ### 2026-11-28 – The other test gardens are checked by themselves (PD-051, ADR-116)
 

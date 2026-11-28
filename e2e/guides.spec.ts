@@ -3,7 +3,7 @@
 // every browser/viewport project. The first program level "Bambus pflanzen" has one test world (tester
 // feedback #14); "Vor dem Felsen anhalten" has two, which are checked once the chosen one passed (PD-051).
 import { expect, test, type Page } from '@playwright/test'
-import { appendAction, stayAfterCompletion, actionTile } from './support'
+import { appendAction, stayAfterCompletion, actionTile, openHelp } from './support'
 
 const L04 = 'L04-bluete-ablegen'
 const narrow = (page: Page) => (page.viewportSize()?.width ?? 0) < 1024
@@ -105,8 +105,11 @@ test('after a failed test the help leads into the debugger, step by step', async
 test('"Level neu beginnen" resets program, hints, guide and progress of this level', async ({ page }) => {
   await buildSolution(page)
   await view(page, 'task')
+  await openHelp(page)
   await guide(page).getByRole('button', { name: 'Gib mir einen Tipp' }).click()
   await expect(page.getByText('Tipp 1:')).toBeVisible()
+  // Below 1024 px the open help is a sheet over the page (PD-060); Escape closes it.
+  if (narrow(page)) await page.keyboard.press('Escape')
   await stage(page).getByLabel('Tempo').selectOption('max')
   await stage(page).getByRole('button', { name: '„Hauptgarten“ testen' }).click()
   await expect(stage(page).locator('.result-banner')).toContainText('Bestanden!', { timeout: 20_000 })

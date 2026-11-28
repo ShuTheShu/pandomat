@@ -27,6 +27,8 @@ Runtime errors also carry the step context `{ step, stateId, transitionId, actio
 | `AMBIGUOUS_TRANSITION` | More than one transition matches – reachable only with an unvalidated automaton through the engine API (PD-006) | `transitionIds` |
 | `UNDECIDED_AT_END_OF_WORD` | Acceptor, help stage 1–2: the word ends in a state without an end-of-word decision (PD-012) | `step`, `stateId` |
 
+The catalog texts of the four action errors name the cell. In a level's result box, in „Erkläre den Fehler“ (explain the error) and in direct control, the app tells them relative to the panda instead („Vor dem Panda liegt ein Felsen. Er kann nicht vorwärts gehen.“) and gives the cell only to screen readers (PD-055); the debugger details and the sandbox show the catalog text. Code and parameters are the same.
+
 ## 3. Automaton validation
 
 Validation runs in **two phases**. Phase 2 runs only if phase 1 yields no errors; this keeps statements about overlap and reachability unambiguous.

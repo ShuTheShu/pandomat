@@ -29,7 +29,6 @@ test('keyboard only: load a level, write the program, run, debug and see the res
   test.skip(browserName !== 'chromium', 'select keyboard behaviour differs in WebKit/Firefox builds')
   test.setTimeout(120_000)
   await page.goto('/#/learn')
-  await press(page, page.getByRole('button', { name: 'Hinweis ausblenden' }))
 
   // From the path map: the station of the level. Its test worlds and sensor were introduced in the
   // tutorial before it (tester feedback #14), so it has no introduction of its own and opens at once.

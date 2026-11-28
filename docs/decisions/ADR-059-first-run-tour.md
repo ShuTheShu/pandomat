@@ -1,6 +1,6 @@
 # ADR-059: First-run tour – the help opens by itself in the first program level
 
-**Status:** Accepted (2026-11-25, changed 2026-11-26 several times; owner feedback, implementation details by the coding agent – implements PD-009)  
+**Status:** Accepted (2026-11-25, changed 2026-11-26 several times; owner feedback, implementation details by the coding agent – implements PD-009); amended by ADR-123 (2026-11-28)  
 **Applies to:** Pandomat v1
 
 ## Context
@@ -12,6 +12,7 @@ PD-009 requires a short guided start on first launch that can be skipped and res
   - the frame at the control shows where to click (since ADR-041/ADR-046 it carries the step text);
   - the next step comes by itself;
   - the X closes the help, the button brings it back.
+  - *Amended by ADR-123:* the explanation is now one line, „Wähle eine Frage. „Ich komme gar nicht weiter“ zeigt dir den nächsten Schritt.“ (Choose a question; „Ich komme gar nicht weiter“ shows you the next step.)
 - The tour ends when the help is closed or the level is solved. In the second case the help stays open for this visit and shows „Geschafft!“ (Done!).
 - **Restart:** „Rundgang: So funktioniert die Hilfe“ (Tour: how the help works) on the learning path and in the settings opens the first program level with the explained help. The name avoids confusion with the introduction pages (ADR-046).
 - **Flag:** „Einführung gesehen“ is stored per profile (ADR-042) under the former key `pandomat:onboarding-seen` for the first profile. It is a learning setting, not learning progress in the sense of ADR-018. If storage is unavailable, the tour stays visible. „Lernpfad zurücksetzen“ (Reset learning path, ADR-084) resets it.
@@ -37,3 +38,4 @@ PD-009 requires a short guided start on first launch that can be skipped and res
 - **2026-11-26 (ADR-047):** the help is now „Hilfe“ (Help) with questions; the tour opens it on „Ich komme gar nicht weiter“.
 - **2026-11-26 (ADR-048):** „Einführung starten“ was renamed „Rundgang: So funktioniert die Hilfe“.
 - Merged from ADR-031, ADR-035, ADR-043, ADR-047 and ADR-048 on 2026-11-26.
+- 2026-11-28: amended by ADR-123 (PD-060): the explanation above the help is one line, „Wähle eine Frage. „Ich komme gar nicht weiter“ zeigt dir den nächsten Schritt.“ (`levelHelp.introShort`), instead of the four points.

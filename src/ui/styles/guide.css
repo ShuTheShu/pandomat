@@ -341,3 +341,138 @@
   color: #9c3d58;
   font-weight: 600;
 }
+
+/* Slim guide (PD-060): while a guide runs, a slim bar stands above the program instead of the
+   card. The step, its number and its buttons are in the bubble next to the element. */
+.guide-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border: 2px solid #1f4f9c;
+  border-radius: var(--radius-card);
+  background: #eef4ff;
+}
+
+.guide-bar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.guide-bar-end {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-left: auto;
+}
+
+.guide-bar-intro {
+  margin: 0 0 var(--space-1);
+  color: var(--color-ink);
+}
+
+.guide-bar-step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding-bottom: var(--space-1);
+}
+
+.guide-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-3);
+  border: 2px solid #1f4f9c;
+  border-radius: 999px;
+  background: #fff;
+  color: #1f4f9c;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.guide-chip[aria-expanded='true'] {
+  background: #1f4f9c;
+  color: #fff;
+}
+
+.guide-chip:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.guide-chip-caret {
+  font-size: 0.9em;
+}
+
+/* The bubble with the step number and the step's buttons. Only the buttons take clicks; the rest
+   lets clicks through to the page, as before. */
+.guide-pointer-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.guide-pointer-step {
+  font-size: 0.85rem;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.guide-step-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  pointer-events: auto;
+}
+
+.guide-pointer .guide-step-actions .button {
+  min-height: 2.5rem;
+  border-color: #fff;
+}
+
+/* Phones and tablets: the open help is a bottom sheet over the page; the table stays where it is. */
+.guide-sheet {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 70;
+  max-height: min(60vh, 34rem);
+  overflow-y: auto;
+  padding: 0 var(--space-2) env(safe-area-inset-bottom);
+}
+
+.guide-sheet > .guide-panel {
+  position: relative;
+  margin: 0;
+  padding-top: var(--space-4);
+  border-bottom: 0;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  box-shadow: 0 -6px 24px rgb(43 38 32 / 28%);
+}
+
+/* A grip shows that the sheet belongs to the bar above. */
+.guide-sheet > .guide-panel::before {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 48px;
+  height: 5px;
+  border-radius: 999px;
+  background: #1f4f9c;
+  opacity: 0.35;
+  content: '';
+  transform: translateX(-50%);
+}
+
+/* The open sheet covers the element; its own step text is enough until it is folded again. */
+.guide-sheet .guide-overlay {
+  display: none;
+}

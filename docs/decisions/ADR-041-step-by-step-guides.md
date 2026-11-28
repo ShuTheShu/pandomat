@@ -1,6 +1,6 @@
 # ADR-041: Step-by-step guides that check the program and follow the run
 
-**Status:** Accepted (2026-11-26, extended twice on 2026-11-26; feedback of the project owner, implementation details by the coding agent – implements PD-013; amended by ADR-102 on 2026-11-26)  
+**Status:** Accepted (2026-11-26, extended twice on 2026-11-26; feedback of the project owner, implementation details by the coding agent – implements PD-013; amended by ADR-102 on 2026-11-26); amended by ADR-123 (2026-11-28)  
 **Applies to:** Pandomat v1
 
 ## Context
@@ -17,7 +17,7 @@ Feedback of the project owner (2026-11-26): the first tasks with states are stil
   - `onRequest`: only the next step is shown when asked – originally via the button „Was muss ich jetzt tun?“, since ADR-047 via „Ich komme gar nicht weiter“ (I'm completely stuck) in „Hilfe“ (Help).
 - **Marker:** controls carry `data-guide` keys. A frame lies as its own layer over the control and follows when scrolling; it does not change the controls. The frame is decorative (`aria-hidden`), because the step is present as text with `aria-live`. With reduced motion it does not pulse.
   - The pointer at the control carries the **text of the step** – in the demo, in the help and in guides. On phones it spans the screen width; on wide screens it sits next to the control, at most 360 px wide.
-- **Card position:** on wide screens at the top of the program column, sticky when scrolling; on phones above every view, also sticky. If the control lies in another view, the card shows „Zur Tabelle“ (To the table), „Zur Aufgabe“ (To the task) or „Zum Debugger“ (To the debugger).
+- **Card position:** on wide screens at the top of the program column, sticky when scrolling; on phones above every view, also sticky. *Amended by ADR-123:* while a guide runs, a slim bar takes the card's place and the step stands in the bubble; „Hilfe ▾“ opens the card, below 1024 px as a sheet from the bottom. If the control lies in another view, the card shows „Zur Tabelle“ (To the table), „Zur Aufgabe“ (To the task) or „Zum Debugger“ (To the debugger).
 - **The guide follows the run:** `runHint(guide, index, run)` replaces the current step as soon as testing is concerned – when the step points at `testWorld` or `step` or checks `ran`/`passed`, or when all steps are done. Building steps stay unchanged, so a test started too early does not hide what is still missing in the program.
 
 | Situation | Hint | Frame on |
@@ -62,3 +62,4 @@ Feedback of the project owner (2026-11-26): the first tasks with states are stil
 - **2026-11-26 (ADR-102):** the tutorial card can be hidden and shown again; the step text beside the control applies from 600 px viewport width, the full-width bubble only on phones (tester feedback #13).
 - Content changed on 2026-11-26 (tester feedback #22, #24, #25): L49 is now „Anleitung: Die zweite Blüte“ (Guide: the second blossom), where the second state is really needed; L03 „Die Blüte am Felsen“ and L57 „Ergänze: Zurück zur Blüte“ have on-request guides, which start from their given program. The mechanism is unchanged.
 - 2026-11-28: amended by ADR-116 (the other test worlds are checked once the chosen one passed; no „Alle Gärten testen“ button).
+- 2026-11-28: amended by ADR-123 (PD-060): a running guide is a slim bar with „Hilfe ▾“; the step, its number and its buttons stand in the bubble at the control; the explanation is one line, shown once per profile.

@@ -3,9 +3,9 @@
 // they never cut through other nodes from a fixed handle. Parallel and opposite edges between two
 // states run on separate lanes; self-loops are stacked on top of their state.
 
-/** Approximate size of an edge label (CSS: max-width 12rem, two lines) for lane spacing. */
+/** Approximate size of an edge label (title, condition chips, action tiles) for lane spacing. */
 export const LABEL_WIDTH = 200
-export const LABEL_HEIGHT = 54
+export const LABEL_HEIGHT = 84
 const LANE_GAP = 14
 
 export interface Box {
@@ -53,14 +53,22 @@ function inside(p: Point, b: Box, margin: number): boolean {
   )
 }
 
-/** True if the curve or its label touches one of the other states. */
-function blocked(start: Point, control: Point, end: Point, label: Point, obstacles: readonly Box[]): boolean {
+/** True if the curve or its label touches one of the other states (or labels placed before). */
+function blocked(
+  start: Point,
+  control: Point,
+  end: Point,
+  label: Point,
+  obstacles: readonly Box[],
+  size: LabelSize,
+  curve = true,
+): boolean {
   if (obstacles.length === 0) return false
   const labelBox: Box = {
-    x: label.x - LABEL_WIDTH / 2,
-    y: label.y - LABEL_HEIGHT / 2,
-    width: LABEL_WIDTH,
-    height: LABEL_HEIGHT,
+    x: label.x - size.width / 2,
+    y: label.y - size.height / 2,
+    width: size.width,
+    height: size.height,
   }
   for (const o of obstacles) {
     const apart =
@@ -69,6 +77,7 @@ function blocked(start: Point, control: Point, end: Point, label: Point, obstacl
       labelBox.y > o.y + o.height ||
       labelBox.y + labelBox.height < o.y
     if (!apart) return true
+    if (!curve) continue
     for (let i = 1; i < 20; i++) {
       const t = i / 20
       const u = 1 - t
@@ -87,7 +96,8 @@ function blocked(start: Point, control: Point, end: Point, label: Point, obstacl
  * share the orientation (`flip` for the reverse direction), so opposite edges get opposite sides.
  * The lane distance is the label extent along the normal, so labels of one group never overlap.
  * If the edge or its label would cross another state (`obstacles`), it bends further out, first
- * away from its neighbour lanes (ADR-039).
+ * away from its neighbour lanes (ADR-039). `labelSize` is the size of its own label for that check;
+ * `labels` are other labels it should avoid, where it can without crossing a state.
  */
 export function floatingGeometry(
   source: Box,
@@ -95,6 +105,8 @@ export function floatingGeometry(
   lane: number,
   flip: boolean,
   obstacles: readonly Box[] = [],
+  labelSize: LabelSize = ESTIMATED_LABEL,
+  labels: readonly Box[] = [],
 ): EdgeGeometry {
   const s = centre(source)
   const t = centre(target)
@@ -114,8 +126,16 @@ export function floatingGeometry(
     const label = { x: mid.x + nx * shift, y: mid.y + ny * shift }
     return { control, label, start: exitPoint(source, control), end: exitPoint(target, control) }
   }
+  const shapes = bends.map(shape)
+  const clear = (g: ReturnType<typeof shape>, boxes: readonly Box[], curve = true) =>
+    !blocked(g.start, g.control, g.end, g.label, boxes, labelSize, curve)
+  // PD-061: clear of states and labels; else the label clear of the other labels and only
+  // the line crossing one; else clear of the states only.
   const chosen =
-    bends.map(shape).find((g) => !blocked(g.start, g.control, g.end, g.label, obstacles)) ?? shape(0)
+    shapes.find((g) => clear(g, [...obstacles, ...labels])) ??
+    shapes.find((g) => clear(g, obstacles) && clear(g, labels, false)) ??
+    shapes.find((g) => clear(g, obstacles)) ??
+    shape(0)
   const { start, control, end, label } = chosen
   return {
     path: `M ${fmt(start.x)} ${fmt(start.y)} Q ${fmt(control.x)} ${fmt(control.y)} ${fmt(end.x)} ${fmt(end.y)}`,
@@ -229,6 +249,52 @@ export function edgeLanes(
     const group = groups.get(keyOf(tr)) ?? []
     const index = group.indexOf(tr.id)
     result.set(tr.id, { lane: index - (group.length - 1) / 2, flip: tr.from > tr.to, loop: index })
+  }
+  return result
+}
+
+/** What the layout of all rule edges needs to know about one edge. */
+export interface EdgeSpec {
+  readonly id: string
+  readonly source: string
+  readonly target: string
+  readonly lane: number
+  readonly flip: boolean
+  /** Self-loops: ids of the loops of the same state inside this one (innermost first). */
+  readonly innerLoops: readonly string[]
+}
+
+/**
+ * Geometry of all rule edges of a diagram (PD-061: the bigger chip labels overlapped).
+ * Self-loops are fixed and placed first; every other edge then bends around the other states and
+ * around the labels placed before it, in the given order, so no two labels overlap where a bend can
+ * avoid it. Label boxes use the measured sizes (`size`).
+ */
+export function layoutEdges(
+  edges: readonly EdgeSpec[],
+  nodes: ReadonlyMap<string, Box>,
+  size: (id: string) => LabelSize,
+): Map<string, EdgeGeometry> {
+  const result = new Map<string, EdgeGeometry>()
+  const labels: Box[] = []
+  for (const edge of edges) {
+    const box = nodes.get(edge.source)
+    if (edge.source !== edge.target || box === undefined) continue
+    const geometry = selfLoopGeometry(box, edge.innerLoops.map(size))
+    const own = size(edge.id)
+    result.set(edge.id, geometry)
+    labels.push({ x: geometry.labelX - own.width / 2, y: geometry.labelY - own.height, ...own })
+  }
+  const states = [...nodes.entries()]
+  for (const edge of edges) {
+    const source = nodes.get(edge.source)
+    const target = nodes.get(edge.target)
+    if (edge.source === edge.target || source === undefined || target === undefined) continue
+    const others = states.flatMap(([id, b]) => (id === edge.source || id === edge.target ? [] : [b]))
+    const own = size(edge.id)
+    const geometry = floatingGeometry(source, target, edge.lane, edge.flip, others, own, labels)
+    result.set(edge.id, geometry)
+    labels.push({ x: geometry.labelX - own.width / 2, y: geometry.labelY - own.height / 2, ...own })
   }
   return result
 }

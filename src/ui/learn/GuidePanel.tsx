@@ -2,7 +2,7 @@
 // time; other levels with a guide show it in "Hilfe" under "Ich komme gar nicht weiter" (ADR-047). A ring and the step itself
 // lie over the element to use; they are drawn above the page and never change the controls.
 // While testing, the guide follows the run (watch, resume, debug step by step, test all worlds).
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState, type ReactNode } from 'react'
 import {
   currentGuideStep,
   guideTargetKey,
@@ -33,6 +33,7 @@ import {
 import { currentWorldResult } from '../../state/level-session'
 import { statusOf } from '../../state/progress'
 import { isTerminal } from '../../state/simulation'
+import { markGuideBarIntroSeen } from '../../state/guide-bar'
 import { currentAutomaton } from '../../state/program-editor'
 import { Icon } from '../icons'
 import { useMediaQuery } from '../useMediaQuery'
@@ -54,6 +55,23 @@ interface Props {
   readonly offerDemo?: boolean
   /** This panel shows the demo: its session is the demo's, the steps happen by themselves. */
   readonly demo?: boolean
+  /**
+   * Slim guide (PD-060): a slim bar instead of the card while the guide runs. The step itself,
+   * its number and its buttons stand in the bubble next to the element; the bar opens the full help.
+   */
+  readonly bar?: GuideBarOptions
+  /** The card was opened from the slim bar: a chip in its header folds it back. */
+  readonly onCollapse?: () => void
+}
+
+export interface GuideBarOptions {
+  /** The full help is open (as a bottom sheet on phones); the bar stays as its handle. */
+  readonly expanded: boolean
+  readonly onToggle: () => void
+  readonly onClose: () => void
+  readonly closeLabel: string
+  /** Show the one-line explanation (only the first time a guide runs). */
+  readonly intro: boolean
 }
 
 /** Time to read a step of the demo before it happens. */
@@ -126,15 +144,25 @@ export function GuideHighlight({
   targetKey,
   label,
   anchored = false,
+  heading,
+  children,
+  fallback,
 }: {
   readonly targetKey: string
   readonly label: string
   readonly anchored?: boolean
+  /** Small line above the step, e.g. „Schritt 1 von 2“; makes the bubble readable for assistive tech. */
+  readonly heading?: string
+  /** Buttons of the step inside the bubble (they take clicks; the rest of the bubble does not). */
+  readonly children?: ReactNode
+  /** Shown in place when the element is not on the page. */
+  readonly fallback?: ReactNode
 }) {
   const [box, setBox] = useState<Box | undefined>(undefined)
   const roomy = useMediaQuery(ANCHOR_MIN_WIDTH)
   const beside = anchored || roomy
-  useEffect(() => {
+  // Measured before paint, so the fallback does not flash when the element is there.
+  useLayoutEffect(() => {
     const update = () => {
       const el = findTarget(targetKey)
       const r = el?.getBoundingClientRect()
@@ -156,23 +184,34 @@ export function GuideHighlight({
       window.removeEventListener('resize', update)
     }
   }, [targetKey])
-  if (box === undefined) return null
+  if (box === undefined) return fallback ?? null
+  const rich = heading !== undefined || children !== undefined
   return (
-    <div className="guide-overlay" aria-hidden="true">
+    <div className="guide-overlay" {...(rich ? {} : { 'aria-hidden': true })}>
       <div
         className="guide-ring"
+        aria-hidden="true"
         style={{ top: box.top - 6, left: box.left - 6, width: box.width + 12, height: box.height + 12 }}
       />
       {/* The step next to the element, above it or (near the top) below it. */}
       <div
-        className={`guide-pointer is-text${box.top < 160 ? ' is-below' : ''}${beside ? ' is-anchored' : ''}`}
+        className={`guide-pointer is-text${box.top < 160 ? ' is-below' : ''}${beside ? ' is-anchored' : ''}${rich ? ' is-rich' : ''}`}
         style={{
           top: box.top < 160 ? box.top + box.height + 10 : box.top - 10,
           left: beside ? Math.max(8, Math.min(box.left, window.innerWidth - ANCHORED_WIDTH - 8)) : 8,
         }}
+        {...(rich ? { role: 'group', 'aria-label': heading ?? label } : {})}
       >
         <Icon name="pointer" />
-        <span>{label}</span>
+        {rich ? (
+          <span className="guide-pointer-body">
+            {heading !== undefined && <span className="guide-pointer-step">{heading}</span>}
+            <span>{label}</span>
+            {children}
+          </span>
+        ) : (
+          <span>{label}</span>
+        )}
       </div>
     </div>
   )
@@ -268,6 +307,116 @@ export function GuidePanel(props: Props) {
       : step === undefined || step.target.kind === 'none'
         ? undefined
         : guideTargetKey(step.target)
+  const bar = demo || embedded ? undefined : props.bar
+  // The one-line explanation is shown once; the next guide starts without it.
+  const barIntro = bar !== undefined && !bar.expanded && bar.intro
+  useEffect(() => {
+    if (barIntro) markGuideBarIntroSeen()
+  }, [barIntro])
+  const confirmStep = hint === undefined && step?.done.type === 'confirm'
+  const stepButtons =
+    where !== undefined || confirmStep ? (
+      <span className="guide-step-actions">
+        {where !== undefined && (
+          <button
+            type="button"
+            className="button"
+            onClick={() => {
+              goTo(where)
+            }}
+          >
+            <Icon name="arrowRight" />
+            <span>{t(GO_TO[where])}</span>
+          </button>
+        )}
+        {confirmStep && (
+          <button
+            type="button"
+            className="button primary"
+            onClick={() => {
+              session.getState().confirmGuideStep(index)
+            }}
+          >
+            {t('guide.next')}
+          </button>
+        )}
+      </span>
+    ) : undefined
+
+  if (bar !== undefined) {
+    const progress =
+      step === undefined ? undefined : t('guide.progress', { n: index + 1, total: guide.steps.length })
+    const doneText = tutorial ? t('guide.tutorialDone') : t('guide.allDone')
+    // The step without its element on the page (another view on phones, or no element): in the bar.
+    const inline = (
+      <div className="guide-bar-step">
+        {progress !== undefined && <p className="guide-progress">{progress}</p>}
+        <p className="guide-text">{text}</p>
+        {stepButtons}
+      </div>
+    )
+    return (
+      <div
+        className={`guide-bar${bar.expanded ? ' is-expanded' : ''}`}
+        role="region"
+        aria-label={t('levelHelp.heading')}
+      >
+        <div className="guide-bar-row">
+          <button type="button" className="guide-chip" aria-expanded={bar.expanded} onClick={bar.onToggle}>
+            <Icon name="help" />
+            <span>{t('levelHelp.button')}</span>
+            <span className="guide-chip-caret" aria-hidden="true">
+              {bar.expanded ? '▴' : '▾'}
+            </span>
+          </button>
+          <span className="guide-bar-end">
+            {props.offerDemo === true && (
+              <button type="button" className="tool-button" onClick={startDemo}>
+                <Icon name="play" />
+                <span>{t('demo.watchShort')}</span>
+              </button>
+            )}
+            <button
+              type="button"
+              className="mini-button"
+              aria-label={bar.closeLabel}
+              title={bar.closeLabel}
+              onClick={bar.onClose}
+            >
+              <Icon name="close" />
+            </button>
+          </span>
+        </div>
+        {!bar.expanded && (
+          <>
+            {barIntro && <p className="guide-bar-intro">{t('guide.barIntro')}</p>}
+            {/* One announcement per step; the bubble and the bar show it on screen. */}
+            <p className="visually-hidden" role="status" aria-live="polite">
+              {text ?? doneText}
+            </p>
+            {text === undefined ? (
+              <p className="guide-done">
+                <Icon name="check" /> {doneText}
+              </p>
+            ) : targetKey !== undefined && where === undefined ? (
+              <GuideHighlight
+                key={`${String(index)}-${hint ?? ''}-${view}`}
+                targetKey={targetKey}
+                label={text}
+                anchored={wide}
+                {...(progress === undefined ? {} : { heading: progress })}
+                fallback={inline}
+              >
+                {stepButtons}
+              </GuideHighlight>
+            ) : (
+              inline
+            )}
+          </>
+        )}
+      </div>
+    )
+  }
 
   const body = (
     <>
@@ -299,8 +448,9 @@ export function GuidePanel(props: Props) {
               </button>
             </span>
           )}
-          {(demoInHeader || hideable) && (
+          {(demoInHeader || hideable || props.onCollapse !== undefined) && (
             <span className="guide-header-actions">
+              {props.onCollapse !== undefined && <CollapseChip onCollapse={props.onCollapse} />}
               {demoInHeader && (
                 <button type="button" className="tool-button" onClick={startDemo}>
                   <Icon name="play" />
@@ -423,6 +573,18 @@ export function GuidePanel(props: Props) {
     >
       {body}
     </section>
+  )
+}
+
+/** Folds the full help back into the slim bar (PD-060). */
+export function CollapseChip({ onCollapse }: { readonly onCollapse: () => void }) {
+  return (
+    <button type="button" className="guide-chip" aria-expanded="true" onClick={onCollapse}>
+      <span>{t('guide.collapse')}</span>
+      <span className="guide-chip-caret" aria-hidden="true">
+        ▴
+      </span>
+    </button>
   )
 }
 

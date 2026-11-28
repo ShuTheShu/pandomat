@@ -1,8 +1,9 @@
 // The world of the selected test world with compact tabs, its goals, "Diesen Garten testen" (animated
 // run with adjustable speed) and a clear result (owner feedback on M5: points 2, 3, 4, 6, 7).
-import { useId, type KeyboardEvent } from 'react'
+import { useEffect, useId, useRef, type KeyboardEvent } from 'react'
 import { levelMode, taskType, type Automaton, type Level, type TestCase } from '../../core/types'
 import { testCasesOf } from '../../core/level'
+import type { Diagnostic } from '../../core/diagnostics'
 import { t, tPlural } from '../../i18n'
 import {
   useLevelSession,
@@ -16,13 +17,14 @@ import { currentWorldResult, selectedTestCase, type TestCaseResult } from '../..
 import { currentAutomaton } from '../../state/program-editor'
 import { actionAnimationMs } from '../../state/simulation'
 import { Icon } from '../icons'
-import { describeDiagnostic } from '../program/labels'
+import { describeDiagnostic, runErrorAt } from '../program/labels'
 import { SimulationWorldPane } from '../simulation/SimulationWorldPane'
 import { SpeedSelect } from '../simulation/SpeedSelect'
 import { readWord } from '../../core/acceptor'
 import { verdictLabel, wordText } from '../program/acceptor-labels'
 import { stateName } from '../program/labels'
-import { criterionText } from './criteria'
+import { actionErrorText, unmetGoalTexts, type PlacedText } from './criteria'
+import { Placed } from './Placed'
 import { DirectPlay } from './DirectPlay'
 import { actionsAvailableAt } from '../../state/learn-path'
 import { WordList } from './WordList'
@@ -30,6 +32,8 @@ import { QuestionCard } from './QuestionCard'
 import { DistinguishPane } from './DistinguishPane'
 import { cellAnswer, parseCellAnswer } from '../../core/answers'
 import { pickQuestion, questionsOf, runUnlocked } from '../../state/level-session'
+import { useMediaQuery } from '../useMediaQuery'
+import { useFitWorldHeight } from './useFitWorldHeight'
 
 interface Props {
   readonly level: Level
@@ -37,6 +41,11 @@ interface Props {
   readonly program: ProgramEditorStoreApi
   readonly simulation: SimulationStoreApi
   readonly onDebug: () => void
+  /**
+   * „Was passiert?“ on wide screens: the question card stands next to the world, in the program
+   * column (PD-057), so the stage leaves it out.
+   */
+  readonly questionsBeside?: boolean
 }
 
 type TabStatus = 'pass' | 'fail' | 'open'
@@ -61,7 +70,7 @@ function WorldTabs({
   session,
   program,
   panelId,
-}: Omit<Props, 'simulation' | 'onDebug'> & { panelId: string }) {
+}: Pick<Props, 'level' | 'session' | 'program'> & { panelId: string }) {
   const selected = useLevelSession(session, (s) => s.selectedTestCaseId)
   const statusOf = useWorldStatus(level, session, program)
   const ids = level.testCases.map((tc) => tc.id)
@@ -153,11 +162,17 @@ function ResultBanner({
   others,
   onDebug,
   onShow,
+  reveal,
 }: {
   testCase: TestCase
   result: TestCaseResult
   automaton: Automaton
   delayMs: number
+  /**
+   * A run just ended: once the box appears it scrolls into view above the debugger dock
+   * (`scroll-padding-bottom` keeps it clear of the dock, PD-052).
+   */
+  reveal: boolean
   /** Direct-control level: the learner steered, there is no program to debug. */
   direct: boolean
   others: Others | undefined
@@ -166,9 +181,28 @@ function ResultBanner({
   onShow: (id: string) => void
 }) {
   const passed = result.outcome === 'pass'
+  // This world passed, but another one fails: the level is not done, so the box is not green
+  // (owner feedback on PD-051, PD-064).
+  const partial = passed && others?.kind === 'failing'
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!reveal) return
+    const timer = window.setTimeout(() => {
+      const reduced =
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      const box = ref.current
+      // jsdom has no scrollIntoView.
+      if (box !== null && 'scrollIntoView' in box)
+        box.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' })
+    }, delayMs)
+    return () => {
+      window.clearTimeout(timer)
+    }
+  }, [reveal, delayMs])
   const steps = tPlural('learn.steps', result.steps)
   const verdict = verdictDetail(result)
-  const detail = (() => {
+  const detail = ((): string | PlacedText => {
     if (verdict !== undefined && (result.outcome === 'pass' || result.outcome === 'fail')) return verdict
     switch (result.outcome) {
       case 'pass':
@@ -183,12 +217,14 @@ function ResultBanner({
       case 'cancelled':
         return result.diagnostic === undefined
           ? t('learn.result.errorText')
-          : `${describeDiagnostic(automaton, result.diagnostic).detail} ${t('learn.result.errorHint')}`
+          : errorDetail(automaton, result.diagnostic)
     }
   })()
   const title =
     result.outcome === 'pass'
-      ? t('learn.result.passTitle')
+      ? partial
+        ? t('learn.result.partialTitle')
+        : t('learn.result.passTitle')
       : result.outcome === 'error'
         ? t('learn.result.errorTitle')
         : result.outcome === 'stepLimitExceeded'
@@ -196,26 +232,27 @@ function ResultBanner({
           : t('learn.result.failTitle')
   return (
     <div
-      className={`result-banner ${passed ? 'is-pass' : 'is-fail'}`}
+      ref={ref}
+      className={`result-banner ${passed && !partial ? 'is-pass' : 'is-fail'}`}
       role="status"
       style={{ animationDelay: `${String(delayMs)}ms` }}
     >
       <span className="result-icon" aria-hidden="true">
-        <Icon name={passed ? 'check' : 'cross'} />
+        <Icon name={passed && !partial ? 'check' : 'cross'} />
       </span>
       <div className="result-body">
         <p className="result-title">{title}</p>
-        <p>{detail}</p>
+        <p>{typeof detail === 'string' ? detail : <Placed value={detail} />}</p>
         {result.failedCriteria.length > 0 && (
           <ul>
-            {result.failedCriteria.map((f) => {
-              const c = testCase.successCriteria.all[f.index]
-              return (
-                <li key={f.index}>
-                  {t('learn.notMet', { goal: c === undefined ? f.type : criterionText(c) })}
-                </li>
-              )
-            })}
+            {unmetGoalTexts(
+              result.failedCriteria.flatMap((f) => testCase.successCriteria.all[f.index] ?? []),
+              testCase.successCriteria.all,
+            ).map((line) => (
+              <li key={line.text}>
+                <Placed value={line} prefix={(goal) => t('learn.notMet', { goal })} />
+              </li>
+            ))}
           </ul>
         )}
         {passed && others?.kind === 'allPassed' && (
@@ -260,6 +297,22 @@ function ResultBanner({
   )
 }
 
+/**
+ * A run error in the banner: a failed action relative to the panda (PD-055), with the
+ * cell only for screen readers; other errors keep their catalogue text.
+ */
+function errorDetail(automaton: Automaton, d: Diagnostic): string | PlacedText {
+  const near = actionErrorText(
+    d,
+    runErrorAt(automaton, d) ??
+      (typeof d.params.step === 'number' ? t('runError.at', { step: d.params.step }) : undefined),
+  )
+  const hint = t('learn.result.errorHint')
+  return near === undefined
+    ? `${describeDiagnostic(automaton, d).detail} ${hint}`
+    : { ...near, text: `${near.text} ${hint}` }
+}
+
 /** What the other worlds say once the chosen one passed; nothing while one is still unchecked. */
 function othersOf(
   all: readonly TestCase[],
@@ -273,8 +326,10 @@ function othersOf(
   return failing === undefined ? { kind: 'allPassed', words } : { kind: 'failing', words, testCase: failing }
 }
 
-export function LevelStage({ level, session, program, simulation, onDebug }: Props) {
+export function LevelStage({ level, session, program, simulation, onDebug, questionsBeside = false }: Props) {
   const panelId = useId()
+  const panelRef = useRef<HTMLDivElement>(null)
+  const wide = useMediaQuery('(min-width: 1024px)')
   const selectedId = useLevelSession(session, (s) => s.selectedTestCaseId)
   const testErrors = useLevelSession(session, (s) => s.testErrors)
   const automaton = useProgramEditor(program, currentAutomaton)
@@ -326,13 +381,14 @@ export function LevelStage({ level, session, program, simulation, onDebug }: Pro
     ? result?.finalWorld === (practiceWorld ?? testCase.world)
     : result !== undefined && (status === undefined || ended)
   const sim = () => simulation.getState()
+  useFitWorldHeight(panelRef, wide, testCase.world)
 
   return (
     <section className="level-stage" aria-labelledby={`${panelId}-heading`}>
       <h2 id={`${panelId}-heading`} className="visually-hidden">
         {t('learn.worldsHeading')}
       </h2>
-      {type === 'predict' && (
+      {type === 'predict' && !questionsBeside && (
         <QuestionCard
           level={level}
           session={session}
@@ -356,6 +412,7 @@ export function LevelStage({ level, session, program, simulation, onDebug }: Pro
       )}
       <div
         id={panelId}
+        ref={panelRef}
         {...(spec === undefined
           ? { role: 'tabpanel', 'aria-labelledby': `world-tab-${testCase.id}` }
           : { role: 'region', 'aria-label': t('acceptor.bedRegion') })}
@@ -376,6 +433,9 @@ export function LevelStage({ level, session, program, simulation, onDebug }: Pro
               : t('level.worldHeading', { world: testCase.name })
           }
           compact
+          haltMood={
+            !showResult || result === undefined ? 'wait' : result.outcome === 'pass' ? 'happy' : 'sad'
+          }
           {...(pick === undefined ? {} : { pick })}
           {...(spec === undefined
             ? {}
@@ -486,6 +546,7 @@ export function LevelStage({ level, session, program, simulation, onDebug }: Pro
             testCase={testCase}
             result={result}
             delayMs={status === undefined ? 0 : actionAnimationMs(speed) * lastActions}
+            reveal={status !== undefined}
             direct={direct}
             automaton={automaton}
             others={othersOf(testCasesOf(level), testCase, spec !== undefined, statusOf)}

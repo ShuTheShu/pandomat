@@ -4,6 +4,7 @@
 import {
   BaseEdge,
   Background,
+  ControlButton,
   Controls,
   EdgeLabelRenderer,
   Handle,
@@ -11,6 +12,7 @@ import {
   Position,
   ReactFlow,
   useInternalNode,
+  useEdges,
   useNodes,
   useNodesInitialized,
   useReactFlow,
@@ -20,6 +22,8 @@ import {
   type Node,
   type NodeChangeset,
   type NodeProps,
+  type Rect,
+  type ReactFlowInstance,
 } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
 import {
@@ -37,7 +41,7 @@ import type { AcceptorContext } from '../../core/acceptor'
 import { missingCases } from '../../core/automaton-commands'
 import type { Diagnostic } from '../../core/diagnostics'
 import { STOP_STATE_ID } from '../../core/limits'
-import type { Automaton, Transition, WordSymbol } from '../../core/types'
+import type { ActionId, Automaton, ConditionValue, Transition, WordSymbol } from '../../core/types'
 import type { AcceptorView } from '../../state/acceptor-help'
 import { t, tPlural } from '../../i18n'
 import type { ProgramEditorStoreApi } from '../../state/hooks'
@@ -45,22 +49,22 @@ import type { NodePosition, Selection } from '../../state/program-editor'
 import { isZoomWheel, useWheelHint, WheelHint } from '../wheel-hint'
 import {
   actionSummary,
+  conditionLabel,
   conditionSummary,
   diagnosticsFor,
   overlappingRules,
   ruleNumber,
   sensorLabel,
 } from './labels'
-import { Icon } from '../icons'
-import { ChangedBadge, LockedBadge } from './controls'
+import { ACTION_ICONS, Icon } from '../icons'
+import { ACTION_SHORT, ChangedBadge, LockedBadge } from './controls'
 import { useEditAccess, type EditAccess } from './edit-access'
 import { symbolLabel } from './acceptor-labels'
 import {
   edgeLanes,
   ESTIMATED_LABEL,
-  floatingGeometry,
   innerLoops,
-  selfLoopGeometry,
+  layoutEdges,
   type Box,
   type LabelSize,
 } from './edge-geometry'
@@ -110,6 +114,14 @@ type RuleEdgeData = {
   onSelect: () => void
   locked?: boolean
   changed?: boolean
+  /** Mealy rules: the label as chips (condition badges, action tiles); acceptors keep plain text. */
+  chips?: EdgeChips
+}
+
+interface EdgeChips {
+  /** One chip per sensor chosen in the source state (empty: the rule applies always). */
+  readonly conditions: readonly { readonly sensor: string; readonly value: ConditionValue }[]
+  readonly actions: readonly ActionId[]
 }
 
 type StateNode = Node<StateNodeData, 'state'>
@@ -235,7 +247,7 @@ function useLabelSizes(ids: readonly string[]): LabelSize[] {
 const NO_SUBSCRIPTION = () => () => undefined
 const NO_LOOPS: readonly string[] = []
 
-/** Reports the size of a self-loop label (layout size, independent of the diagram zoom). */
+/** Reports the size of a rule label (layout size, independent of the diagram zoom). */
 function useMeasuredLabel(id: string, active: boolean): RefObject<HTMLButtonElement | null> {
   const ref = useRef<HTMLButtonElement>(null)
   const sizes = useContext(LabelSizeContext)
@@ -260,19 +272,45 @@ function RuleEdgeView(props: EdgeProps<RuleEdge>) {
   const { id, source, target, data, markerEnd, selected } = props
   const sourceBox = nodeBox(useInternalNode(source))
   const targetBox = nodeBox(useInternalNode(target))
-  // The other states: edges bend around them instead of running through (ADR-039).
-  const obstacles = useNodes<GraphNode>().flatMap((n): Box[] =>
-    n.id === source || n.id === target || n.measured?.width === undefined
-      ? []
-      : [{ x: n.position.x, y: n.position.y, width: n.measured.width, height: n.measured.height ?? 0 }],
+  // The other states and the labels of the other rules: edges bend around them instead of running
+  // through (ADR-039; PD-061 added the labels). Every edge computes the same layout.
+  const nodes = useNodes<GraphNode>()
+  const edges = useEdges<RuleEdge>()
+  const ids = edges.map((e) => e.id)
+  const sizes = useLabelSizes(ids)
+  // Measured once the label is drawn (it is not while a node is unmeasured).
+  const labelRef = useMeasuredLabel(
+    id,
+    data !== undefined && sourceBox !== undefined && targetBox !== undefined,
   )
-  const selfLoop = data?.selfLoop === true
-  const inner = useLabelSizes(data?.innerLoops ?? NO_LOOPS)
-  const labelRef = useMeasuredLabel(id, selfLoop)
   if (data === undefined || sourceBox === undefined || targetBox === undefined) return null
-  const { path, labelX, labelY } = selfLoop
-    ? selfLoopGeometry(sourceBox, inner)
-    : floatingGeometry(sourceBox, targetBox, data.lane, data.flip, obstacles)
+  const selfLoop = data.selfLoop
+  const boxes = new Map(
+    nodes.flatMap((n): [string, Box][] =>
+      n.measured?.width === undefined
+        ? []
+        : [
+            [
+              n.id,
+              { x: n.position.x, y: n.position.y, width: n.measured.width, height: n.measured.height ?? 0 },
+            ],
+          ],
+    ),
+  )
+  boxes.set(source, sourceBox)
+  boxes.set(target, targetBox)
+  const sizeOf = (edgeId: string) => sizes[ids.indexOf(edgeId)] ?? ESTIMATED_LABEL
+  const specs = edges.map((e) => ({
+    id: e.id,
+    source: e.source,
+    target: e.target,
+    lane: e.data?.lane ?? 0,
+    flip: e.data?.flip ?? false,
+    innerLoops: e.data?.innerLoops ?? NO_LOOPS,
+  }))
+  const geometry = layoutEdges(specs, boxes, sizeOf).get(id)
+  if (geometry === undefined) return null
+  const { path, labelX, labelY } = geometry
   // A self-loop's label stands on top of the loop; other labels sit centred on their edge.
   const anchor = selfLoop ? 'translate(-50%, -100%)' : 'translate(-50%, -50%)'
   const className = `rule-edge${data.error ? ' has-error' : ''}${data.last ? ' is-last' : ''}${selected ? ' is-selected' : ''}`
@@ -300,27 +338,192 @@ function RuleEdgeView(props: EdgeProps<RuleEdge>) {
             {data.locked === true && <LockedBadge />}
             {data.changed === true && <ChangedBadge />}
           </span>
-          {data.summary !== '' && <span className="edge-summary">{data.summary}</span>}
+          {data.chips === undefined ? (
+            data.summary !== '' && <span className="edge-summary">{data.summary}</span>
+          ) : (
+            <>
+              {/* Screen readers keep the sentence; the chips repeat it for the eyes. */}
+              <span className="visually-hidden">{data.summary}</span>
+              <EdgeChipsView chips={data.chips} />
+            </>
+          )}
         </button>
       </EdgeLabelRenderer>
     </>
   )
 }
 
-// Room for HTML edge labels (not part of the node bounds); self-loop labels stand above their loop.
+const VALUE_ICONS: Partial<Record<string, 'check' | 'cross'>> = { true: 'check', false: 'cross' }
+
+/**
+ * A rule's label as chips (PD-061): the condition as ja/nein/egal badges next to the sensor name,
+ * below it the actions as the same symbol tiles as in the table. Hidden from screen readers, which
+ * read the text summary instead.
+ */
+function EdgeChipsView({ chips }: { readonly chips: EdgeChips }) {
+  return (
+    <span className="edge-chips" aria-hidden="true">
+      <span className="edge-conditions">
+        {chips.conditions.length === 0 ? (
+          <span className="edge-chip is-muted">{t('program.always')}</span>
+        ) : (
+          chips.conditions.map((c) => {
+            const icon = VALUE_ICONS[String(c.value)]
+            return (
+              <span key={c.sensor} className={`edge-chip edge-condition value-${String(c.value)}`}>
+                <span className="edge-chip-sensor">{c.sensor}</span>
+                <span className="edge-value">
+                  {icon !== undefined && <Icon name={icon} />}
+                  {conditionLabel(c.value)}
+                </span>
+              </span>
+            )
+          })
+        )}
+      </span>
+      {/* No arrow and no „keine Aktion“ chip: the tiles below the condition are the actions (PD-061). */}
+      {chips.actions.length > 0 && (
+        <span className="edge-actions">
+          {chips.actions.map((action, index) => (
+            <span key={index} className="edge-action-tile">
+              <Icon name={ACTION_ICONS[action]} />
+              <span className="edge-action-word">{t(ACTION_SHORT[action])}</span>
+            </span>
+          ))}
+        </span>
+      )}
+    </span>
+  )
+}
+
+// Fallback without measured content (tests): room for HTML edge labels, which are not part of the
+// node bounds; self-loop labels stand above their loop.
 const FIT_OPTIONS = {
   maxZoom: 1,
   padding: { top: '140px', bottom: '40px', left: '70px', right: '70px' },
 } as const
 
-/** Fits the diagram once nodes are measured and whenever states are added or removed. */
-function AutoFit({ count }: { readonly count: number }) {
-  const { fitView } = useReactFlow()
+/** Screen pixels around the content when the diagram is fitted. */
+const FIT_PADDING = 24
+/**
+ * PD-061: the diagram grows with the canvas (up to this zoom) and the first view never
+ * shrinks it below a readable zoom; what does not fit is reached by moving the diagram or with
+ * „Ganzes Diagramm zeigen“ („show the whole diagram“).
+ */
+const FIT_MAX_ZOOM = 1.6
+const FIT_MIN_ZOOM = 0.65
+
+/** Bounds of nodes, rule lines and labels in diagram units, measured in the page. */
+function contentBounds(root: HTMLElement, flow: ReactFlowInstance<GraphNode, RuleEdge>): Rect | undefined {
+  let minX = Infinity
+  let minY = Infinity
+  let maxX = -Infinity
+  let maxY = -Infinity
+  for (const element of root.querySelectorAll('.react-flow__node, .react-flow__edge-path, .edge-label')) {
+    const r = element.getBoundingClientRect()
+    if (r.width === 0 && r.height === 0) continue
+    const a = flow.screenToFlowPosition({ x: r.left, y: r.top }, { snapToGrid: false })
+    const b = flow.screenToFlowPosition({ x: r.right, y: r.bottom }, { snapToGrid: false })
+    minX = Math.min(minX, a.x)
+    minY = Math.min(minY, a.y)
+    maxX = Math.max(maxX, b.x)
+    maxY = Math.max(maxY, b.y)
+  }
+  if (!Number.isFinite(minX)) return undefined
+  return { x: minX, y: minY, width: maxX - minX, height: maxY - minY }
+}
+
+/**
+ * Fits the measured content (labels included) into the canvas, between `minZoom` and the maximum.
+ * Content larger than the canvas at `minZoom` starts at its top left corner, where the start state
+ * usually is. False if nothing is measured yet.
+ */
+function fitContent(
+  root: HTMLElement,
+  flow: ReactFlowInstance<GraphNode, RuleEdge>,
+  minZoom: number,
+  duration = 0,
+): boolean {
+  const pane = root.querySelector('.react-flow')
+  const bounds = contentBounds(root, flow)
+  if (pane === null || bounds === undefined) return false
+  const { width, height } = pane.getBoundingClientRect()
+  const roomX = width - 2 * FIT_PADDING
+  const roomY = height - 2 * FIT_PADDING
+  if (roomX <= 0 || roomY <= 0 || bounds.width <= 0 || bounds.height <= 0) return false
+  const zoom = Math.max(minZoom, Math.min(FIT_MAX_ZOOM, roomX / bounds.width, roomY / bounds.height))
+  const place = (start: number, extent: number, size: number, room: number) =>
+    extent * zoom <= room ? (size - extent * zoom) / 2 - start * zoom : FIT_PADDING - start * zoom
+  void flow.setViewport(
+    {
+      x: place(bounds.x, bounds.width, width, roomX),
+      y: place(bounds.y, bounds.height, height, roomY),
+      zoom,
+    },
+    { duration },
+  )
+  return true
+}
+
+/**
+ * Fits the diagram once nodes are measured, whenever states are added or removed and when the
+ * canvas changes its size.
+ */
+function AutoFit({
+  count,
+  root,
+}: {
+  readonly count: number
+  readonly root: RefObject<HTMLDivElement | null>
+}) {
+  const flow = useReactFlow<GraphNode, RuleEdge>()
   const initialized = useNodesInitialized()
+  const [size, setSize] = useState('')
   useEffect(() => {
-    if (initialized) void fitView(FIT_OPTIONS)
-  }, [initialized, count, fitView])
+    const element = root.current
+    if (element === null || typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry === undefined) return
+      const { width, height } = entry.contentRect
+      setSize(`${String(Math.round(width))}x${String(Math.round(height))}`)
+    })
+    observer.observe(element)
+    return () => {
+      observer.disconnect()
+    }
+  }, [root])
+  useEffect(() => {
+    if (!initialized) return
+    // Two frames: the rule labels are placed after the nodes are measured.
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => {
+        const element = root.current
+        if (element === null || !fitContent(element, flow, FIT_MIN_ZOOM)) void flow.fitView(FIT_OPTIONS)
+      })
+    })
+    return () => {
+      cancelAnimationFrame(frame)
+    }
+  }, [initialized, count, size, flow, root])
   return null
+}
+
+/** „Ganzes Diagramm zeigen“: everything, labels included, however small. */
+function FitAllButton({ root }: { readonly root: RefObject<HTMLDivElement | null> }) {
+  const flow = useReactFlow<GraphNode, RuleEdge>()
+  return (
+    <ControlButton
+      className="react-flow__controls-fitview"
+      aria-label={t('graph.fitView')}
+      title={t('graph.fitView')}
+      onClick={() => {
+        const element = root.current
+        if (element === null || !fitContent(element, flow, 0.2, 200)) void flow.fitView(FIT_OPTIONS)
+      }}
+    >
+      <Icon name="zoomFit" />
+    </ControlButton>
+  )
 }
 
 const nodeTypes = { state: StateNodeView, stop: StopNodeView }
@@ -488,6 +691,7 @@ function buildEdges(props: BuildProps): RuleEdge[] {
   return automaton.transitions.map((tr) => {
     const geometry = lanes.get(tr.id) ?? { lane: 0, flip: false, loop: 0 }
     const title = t('program.rule', { n: ruleNumber(automaton, tr) })
+    const sensors = automaton.states.find((s) => s.id === tr.from)?.selectedSensors ?? []
     return {
       id: tr.id,
       type: 'rule',
@@ -508,6 +712,10 @@ function buildEdges(props: BuildProps): RuleEdge[] {
           store.getState().select({ kind: 'transition', id: tr.id })
         },
         ...marks(!access.readOnly && access.ruleLocked(tr), access.ruleChanged(tr.id)),
+        chips: {
+          conditions: sensors.map((s) => ({ sensor: sensorLabel(s), value: tr.conditions[s] ?? 'any' })),
+          actions: tr.actions,
+        },
       },
     }
   })
@@ -619,9 +827,11 @@ export function ProgramGraph(props: Props) {
               store.getState().addTransition(connection.source, connection.target)
           }}
         >
-          <AutoFit count={nodes.length} />
+          <AutoFit count={nodes.length} root={wrapper} />
           <Background gap={24} size={1.5} />
-          <Controls showInteractive={false} />
+          <Controls showInteractive={false} showFitView={false}>
+            <FitAllButton root={wrapper} />
+          </Controls>
         </ReactFlow>
       </LabelSizeContext.Provider>
       <WheelHint visible={wheelHint} />

@@ -40,7 +40,8 @@ async function placeRockSouth(page: Page): Promise<void> {
   await expect(page.getByRole('region', { name: 'Objekte im Garten' })).toContainText('(3 | 6)')
 }
 
-const status = (page: Page) => page.locator('.debugger-info .status')
+// The run status stands in the dock's headline; details wait behind „Mehr“ (PD-052).
+const status = (page: Page) => page.locator('.debugger-status .status')
 
 test('build a program in the table, run it to a normal halt and step back', async ({ page }) => {
   await buildWalker(page)
@@ -146,7 +147,8 @@ test('every case has its rule: a new sensor brings one rule per answer, none is 
   page,
 }) => {
   await openView(page, 'table')
-  await expect(page.getByText('keine Aktion', { exact: true })).toBeVisible()
+  // An empty rule shows only „+ Aktion“; „keine Aktion“ is there for screen readers (PD-054).
+  await expect(page.getByText('keine Aktion', { exact: true })).toHaveClass(/visually-hidden/)
   await page.getByRole('checkbox', { name: 'Felsen vorne' }).check()
   await expect(page.getByLabel('Felsen vorne für Regel 1 in „Zustand 1“')).toHaveValue('true')
   await expect(page.getByLabel('Felsen vorne für Regel 2 in „Zustand 1“')).toHaveValue('false')
@@ -246,13 +248,16 @@ test('#7 the same action is appended several times, by touch too, also in the gr
   await press(forward)
   await goTo(page, 'Tabelle')
   for (const n of [1, 2, 3]) await expect(actionTile(page, 2, 'Zustand 1', n, 'move')).toBeVisible()
-  // The tiles run left to right (PD-050); the next state stands in the same row.
+  // The tiles run left to right (PD-050); the next state stands in the same row, on phones in
+  // the line „→ weiter mit“ right below it (PD-053).
   const first = await actionTile(page, 2, 'Zustand 1', 1).boundingBox()
   const second = await actionTile(page, 2, 'Zustand 1', 2).boundingBox()
   expect(second?.x ?? 0).toBeGreaterThan(first?.x ?? 0)
-  await expect(
-    page.locator('tr[data-rule-id="t2"]').getByLabel('Folgezustand für Regel 2 in „Zustand 1“'),
-  ).toBeVisible()
+  const row =
+    (page.viewportSize()?.width ?? 0) <= 600
+      ? page.locator('tr[data-rule-id="t2"] + tr.rule-target-row')
+      : page.locator('tr[data-rule-id="t2"]')
+  await expect(row.getByLabel('Folgezustand für Regel 2 in „Zustand 1“')).toBeVisible()
 })
 
 test('#23 the page and the graph stay light on a device in dark mode', async ({ page }) => {
@@ -284,12 +289,12 @@ test('#17 editing the program during a run resets the debugger; undo restores th
   await goTo(page, 'Debugger')
   const debuggerPanel = page.getByRole('region', { name: 'Simulation und Debugger' })
   await page.getByRole('button', { name: 'Einzelschritt' }).click()
-  await expect(debuggerPanel.getByText('Angehalten')).toBeVisible()
+  await expect(status(page)).toHaveText('Angehalten')
   // Rules are changed, not deleted (PD-046): rule 2 turns instead of walking.
   await goTo(page, 'Tabelle')
   await changeAction(page, 2, 'Zustand 1', 1, 'turnLeft')
   await goTo(page, 'Debugger')
-  await expect(debuggerPanel.getByText('Noch nicht gestartet')).toBeVisible()
+  await expect(status(page)).toHaveText('Noch nicht gestartet')
   await expect(
     debuggerPanel.getByRole('status').filter({ hasText: 'Programm oder Garten geändert' }),
   ).toBeVisible()
@@ -435,6 +440,8 @@ test('the diagram arranges itself; after moving a state "Automatisch anordnen" r
   for (const [i, a] of boxes.entries())
     for (const b of boxes.slice(i + 1))
       expect(a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y).toBe(true)
+  // The diagram starts at a readable zoom from the start state (PD-061); show all of it first.
+  await page.getByRole('button', { name: 'Ganzes Diagramm zeigen' }).click()
   const node = page.locator('.react-flow__node', { hasText: 'Zustand 2' })
   await node.scrollIntoViewIfNeeded()
   // Position in diagram coordinates (independent of page scrolling and zoom).

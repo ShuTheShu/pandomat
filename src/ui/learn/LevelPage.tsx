@@ -6,7 +6,6 @@ import { levelMode, taskType } from '../../core/types'
 import { t, type MessageKey } from '../../i18n'
 import {
   demo,
-  levelLibrary,
   levelSession,
   navigationStore,
   useLevelLibrary,
@@ -20,7 +19,7 @@ import { pathEntries, pathEntry } from '../../state/learn-path'
 import { FEATURES } from '../features'
 import { findLevel } from '../../state/level-library'
 import { readWord } from '../../core/acceptor'
-import { runUnlocked, selectedTestCase } from '../../state/level-session'
+import { currentWorldResult, runUnlocked, selectedTestCase } from '../../state/level-session'
 import { currentAutomaton } from '../../state/program-editor'
 import { wordText } from '../program/acceptor-labels'
 import { stateName } from '../program/labels'
@@ -33,6 +32,7 @@ import { useMediaQuery } from '../useMediaQuery'
 import { useScrollTopOnViewChange } from '../useScrollTopOnViewChange'
 import { HelpPanel } from './HelpPanel'
 import { LevelCompleteDialog } from './LevelCompleteDialog'
+import { LevelMoreMenu } from './LevelMoreMenu'
 import { LevelReset } from './LevelReset'
 import { LevelStage } from './LevelStage'
 import { LevelSummary } from './LevelSummary'
@@ -41,6 +41,7 @@ import { DemoDone } from './DemoDone'
 import { Icon } from '../icons'
 import { StartBanner } from './StartBanner'
 import { distinguishNames } from './DistinguishPane'
+import { QuestionCard } from './QuestionCard'
 import '../styles/world-editor.css'
 import '../styles/sandbox.css'
 import '../styles/levels.css'
@@ -202,9 +203,12 @@ function LevelWorkspace({
   // Distinguish levels: the debugger follows the acceptor whose run the world shows.
   const shownProgram = side === 1 && secondProgram !== undefined ? secondProgram : program
   const automaton = useProgramEditor(shownProgram, currentAutomaton)
+  const worldResults = useLevelSession(session, (s) => s.worldResults)
   useScrollTopOnViewChange(view, !wide)
   if (level === undefined) return null
   const testCase = selectedTestCase(level, selectedId, customWord)
+  // The bar states the level's verdict on this world, like its tab and the result box (PD-052).
+  const levelResult = currentWorldResult(worldResults, testCase.id, automaton, level)
   const spec = level.acceptor
   const bed = spec === undefined ? undefined : readWord(testCase.world)
   const worldHeading =
@@ -249,29 +253,20 @@ function LevelWorkspace({
       <h1>{level.metadata.title}</h1>
       <p className="level-meta">
         <span className="progress-status">{status}</span>
-        <span className="level-origin">{builtIn ? t('level.builtIn') : t('level.custom')}</span>
       </p>
       {newVersion && <p className="notice">{t('learn.newVersion')}</p>}
       <div className="level-actions">
-        {builtIn ? (
-          <button
-            type="button"
-            className="button"
-            onClick={() => {
-              const id = levelLibrary().getState().copyAsCustom(levelId)
-              navigationStore().getState().navigate({ area: 'editLevel', levelId: id })
-            }}
-          >
-            {t('level.copyAsCustom')}
-          </button>
-        ) : (
-          <a className="button" href={formatRoute({ area: 'editLevel', levelId })}>
-            {t('level.edit')}
-          </a>
-        )}
         <LevelReset levelId={levelId} title={level.metadata.title} onReset={onReset} />
+        {/* Quiet chrome (PD-059): origin, copy and edit wait behind „Mehr“ (⋯). */}
+        <LevelMoreMenu levelId={levelId} builtIn={builtIn} />
       </div>
-      <LevelCompleteDialog level={level} builtIn={builtIn} session={session} onRetry={onReset} />
+      <LevelCompleteDialog
+        level={level}
+        builtIn={builtIn}
+        session={session}
+        simulation={simulation}
+        onRetry={onReset}
+      />
     </header>
   )
   // "Hilfe" (ADR-047) with the step-by-step guide (PD-013): on wide screens above the program, on
@@ -293,21 +288,30 @@ function LevelWorkspace({
   )
   // The task always stands above the world (tester feedback, ADR-102; until then narrow screens
   // showed only the panda's line above the world and the task below it, ADR-035).
-  const stage = (
+  const onDebug = () => {
+    // Wide: the debugger dock is always on screen; focus its single step.
+    if (!wide) goTo('debugger')
+    else document.querySelector<HTMLButtonElement>('.debugger.is-dock .step-button')?.focus()
+  }
+  // „Was passiert?“ on wide screens (PD-057): the questions stand beside the world, below
+  // the given program, so „Tippe im Garten auf das Feld“ and the garden are on one screen.
+  const questionsBeside = wide && taskType(level) === 'predict'
+  const intro = (
     <>
       <TaskCard level={level} />
       <StartBanner level={level} session={session} onRestart={onReset} />
       {direct && stepGuide}
+    </>
+  )
+  const world = (
+    <>
       <LevelStage
         level={level}
         session={session}
         program={program}
         simulation={simulation}
-        onDebug={() => {
-          // Wide: the debugger dock is always on screen; focus its single step.
-          if (!wide) goTo('debugger')
-          else document.querySelector<HTMLButtonElement>('.debugger.is-dock .step-button')?.focus()
-        }}
+        onDebug={onDebug}
+        questionsBeside={questionsBeside}
       />
       {/* The end of the demo where the learner watched it: below the world (ADR-102). */}
       {demoSession !== undefined && <DemoDone levelId={levelId} wide={wide} />}
@@ -321,12 +325,27 @@ function LevelWorkspace({
       />
     </>
   )
+  const stage = (
+    <>
+      {intro}
+      {world}
+    </>
+  )
 
   if (direct) {
+    // Wide (PD-057): task and help on the left, the world and its buttons on the right, so
+    // the learner presses and watches without scrolling.
     return (
       <main className="sandbox level-page level-page-direct" id="main">
         {header}
-        <div className="direct-level">{stage}</div>
+        {wide ? (
+          <div className="direct-level is-wide">
+            <div className="direct-level-side">{intro}</div>
+            <div className="direct-level-main">{world}</div>
+          </div>
+        ) : (
+          <div className="direct-level">{stage}</div>
+        )}
       </main>
     )
   }
@@ -346,6 +365,21 @@ function LevelWorkspace({
               label="sandbox.programViews"
             />
             {programs(programView)}
+            {questionsBeside && (
+              <QuestionCard
+                level={level}
+                session={session}
+                program={program}
+                onDebug={() => {
+                  simulation.getState().reset()
+                  onDebug()
+                }}
+                onChooseCell={() => {
+                  // Keyboard way to the same answer as a tap: arrow keys and Enter on the world (ADR-104).
+                  document.querySelector<HTMLElement>('.level-stage .world-panel .world-canvas')?.focus()
+                }}
+              />
+            )}
           </section>
         </div>
         {!runLocked && (
@@ -355,6 +389,8 @@ function LevelWorkspace({
             limitEditable={false}
             showSpeed={false}
             dock
+            level
+            levelResult={levelResult}
           />
         )}
       </main>
@@ -388,7 +424,14 @@ function LevelWorkspace({
           {runLocked ? (
             <p className="notice">{t('question.runLocked')}</p>
           ) : (
-            <DebuggerPanel simulation={simulation} program={shownProgram} limitEditable={false} dock />
+            <DebuggerPanel
+              simulation={simulation}
+              program={shownProgram}
+              limitEditable={false}
+              dock
+              level
+              levelResult={levelResult}
+            />
           )}
           <section className="debugger-program" aria-labelledby="debugger-program-heading">
             <h2 id="debugger-program-heading">{t('sandbox.programHeading')}</h2>

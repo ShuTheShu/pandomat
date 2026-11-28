@@ -241,6 +241,15 @@ export function celebrationFrame(world: World, k: number, tile: number): SpriteP
 }
 
 /**
+ * The plain view with the panda (and its wrap copies) in another pose: sad after a normal halt
+ * that missed the goal (PD-056).
+ */
+export function posedFrame(world: World, tile: number, pose: PandaPose): SpritePlacement[] {
+  const posed = pandaSprite(world.panda.direction, pose)
+  return layoutWorld(world, tile).map((p) => (p.layer === 'panda' ? { ...p, ...posed } : p))
+}
+
+/**
  * Placements between two consecutive worlds of one action (0 <= k <= 1) – visual guidelines:
  * picking moves the blossom at unchanged size to the panda and fades it out; placing lets it appear
  * at the panda and move to its cell anchor. Turning switches the panda sprite halfway.

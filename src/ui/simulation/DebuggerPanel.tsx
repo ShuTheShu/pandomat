@@ -1,6 +1,6 @@
 // Simulation controls and debugger information (requirements §F, diagnostics §7). Every status is
 // stated in words; colour only supports it.
-import { useEffect, useId, useRef } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { readWord, WORD_SYMBOLS } from '../../core/acceptor'
 import { isAcceptor } from '../../core/automaton'
 import { LIMITS, STOP_STATE_ID } from '../../core/limits'
@@ -17,6 +17,7 @@ import {
 } from '../../state/hooks'
 import { currentAutomaton } from '../../state/program-editor'
 import { isTerminal, type Run, type RunStatus } from '../../state/simulation'
+import type { TestCaseResult } from '../../state/level-session'
 import { SpeedSelect } from './SpeedSelect'
 import { Icon, type IconName } from '../icons'
 import {
@@ -50,6 +51,37 @@ function verdictText(run: Run, moreHelp: boolean): string | undefined {
   return snapshot.verdict === 'accept'
     ? t('acceptor.debugger.acceptingState', { state: name })
     : t('acceptor.debugger.notAccepting', { state: name })
+}
+
+/**
+ * The level's verdict on the run of the shown world (PD-052): the bar never shows a tick
+ * when the level's test of this world failed. Undefined: the plain run status applies.
+ */
+export function levelVerdict(
+  result: TestCaseResult,
+  automaton: Automaton,
+): { readonly passed: boolean; readonly text: string } | undefined {
+  const acceptor = result.expectedVerdict !== undefined
+  switch (result.outcome) {
+    case 'pass':
+      return { passed: true, text: t(acceptor ? 'simulation.verdict.wordPass' : 'simulation.verdict.pass') }
+    case 'fail':
+      return { passed: false, text: t(acceptor ? 'simulation.verdict.wordFail' : 'simulation.verdict.fail') }
+    case 'stepLimitExceeded':
+      return { passed: false, text: t('simulation.verdict.limit') }
+    case 'error':
+      return {
+        passed: false,
+        text:
+          result.diagnostic === undefined
+            ? t('simulation.status.error')
+            : t('simulation.verdict.error', {
+                problem: describeDiagnostic(automaton, result.diagnostic).title,
+              }),
+      }
+    case 'cancelled':
+      return undefined
+  }
 }
 
 const STATUS_LABELS = {
@@ -99,6 +131,13 @@ interface Props {
    * usable together without scrolling (owner feedback on 1.0.0-rc.1, ADR-038).
    */
   readonly dock?: boolean
+  /**
+   * Level mode: the level's result for the shown world. The bar then states the level's verdict
+   * instead of the bare run status, and the run error is explained by the result box instead.
+   */
+  readonly levelResult?: TestCaseResult | undefined
+  /** Level mode (the result box under the world explains errors). */
+  readonly level?: boolean
 }
 
 /** Publishes the dock height as `--dock-height`, so sticky columns above can leave room for it. */
@@ -129,6 +168,8 @@ export function DebuggerPanel({
   limitEditable = true,
   showSpeed = true,
   dock = false,
+  levelResult,
+  level = false,
 }: Props) {
   const dockRef = useDockHeight(dock)
   const run = useSimulation(simulation, (s) => s.run)
@@ -138,6 +179,9 @@ export function DebuggerPanel({
   const automaton: Automaton = useProgramEditor(program, currentAutomaton)
   const limitId = useId()
   const historyId = useId()
+  const detailsId = useId()
+  // Details (field, rule, sensors, history) wait behind „Mehr“, so the bar stays one row.
+  const [expanded, setExpanded] = useState(false)
   const sim = () => simulation.getState()
 
   const snapshot = run?.snapshot
@@ -156,6 +200,20 @@ export function DebuggerPanel({
     run !== undefined && isAcceptor(run.config.automaton)
       ? (readWord(run.config.initialWorld)?.length ?? run.config.maxSteps)
       : run?.config.maxSteps
+  // Level mode: once this world's run has ended, the bar shows the level's verdict.
+  const ownVerdict =
+    level && finished && status !== 'stoppedByUser' && levelResult !== undefined
+      ? levelVerdict(levelResult, runAutomaton)
+      : undefined
+  const runError =
+    snapshot?.diagnostic === undefined ? undefined : (
+      <div className="rejection run-error" role="alert">
+        <p>
+          <strong>{describeDiagnostic(runAutomaton, snapshot.diagnostic).title}</strong>
+        </p>
+        <p>{describeDiagnostic(runAutomaton, snapshot.diagnostic).detail}</p>
+      </div>
+    )
 
   return (
     <section ref={dockRef} className={`debugger${dock ? ' is-dock' : ''}`} aria-labelledby="debugger-heading">
@@ -218,6 +276,25 @@ export function DebuggerPanel({
             }}
           />
         </div>
+        <p className="debugger-status">
+          {ownVerdict === undefined ? (
+            <span className={`status status-${status ?? 'none'}`} role="status">
+              {status === undefined ? t('simulation.status.none') : t(STATUS_LABELS[status])}
+            </span>
+          ) : (
+            <span
+              className={`status status-verdict ${ownVerdict.passed ? 'is-pass' : 'is-fail'}`}
+              role="status"
+            >
+              {ownVerdict.text}
+            </span>
+          )}
+          {snapshot !== undefined && (
+            <span className="debugger-step">
+              {t('simulation.stepShort', { step: failed?.step ?? snapshot.step })}
+            </span>
+          )}
+        </p>
         <div className="debugger-settings">
           {showSpeed && <SpeedSelect simulation={simulation} />}
           {limitEditable && (
@@ -237,6 +314,20 @@ export function DebuggerPanel({
             </>
           )}
         </div>
+        {snapshot !== undefined && (
+          <button
+            type="button"
+            className="tool-button debugger-more"
+            aria-expanded={expanded}
+            aria-controls={detailsId}
+            onClick={() => {
+              setExpanded((e) => !e)
+            }}
+          >
+            <Icon name={expanded ? 'arrowDown' : 'arrowUp'} />
+            <span>{t(expanded ? 'simulation.less' : 'simulation.more')}</span>
+          </button>
+        )}
       </div>
 
       {discarded && (
@@ -257,127 +348,120 @@ export function DebuggerPanel({
         </div>
       )}
 
-      <dl className="debugger-info">
-        <div>
-          <dt>{t('simulation.statusLabel')}</dt>
-          <dd>
-            <span className={`status status-${status ?? 'none'}`} role="status">
-              {status === undefined ? t('simulation.status.none') : t(STATUS_LABELS[status])}
-            </span>
-          </dd>
-        </div>
-        {snapshot !== undefined && run !== undefined && (
-          <>
-            <div>
-              <dt>{t('simulation.stepLabel')}</dt>
-              <dd>
-                {t('simulation.stepValue', {
-                  step: failed?.step ?? snapshot.step,
-                  max: stepMax ?? run.config.maxSteps,
-                })}
-              </dd>
-            </div>
-            <div>
-              <dt>{t('simulation.stateLabel')}</dt>
-              <dd>
-                {snapshot.stateId === STOP_STATE_ID
-                  ? t('program.stop')
-                  : stateName(runAutomaton, failed?.fromStateId ?? snapshot.stateId)}
-              </dd>
-            </div>
-            <div>
-              <dt>{t('simulation.pandaLabel')}</dt>
-              <dd>
-                {t('simulation.pandaValue', {
-                  x: (shownWorld ?? snapshot.world).panda.x,
-                  y: (shownWorld ?? snapshot.world).panda.y,
-                  direction: t(DIRECTION_KEYS[(shownWorld ?? snapshot.world).panda.direction]),
-                })}
-              </dd>
-            </div>
-            <div>
-              <dt>{t(failed === undefined ? 'simulation.lastRule' : 'simulation.failedRule')}</dt>
-              <dd>
-                {last === undefined ? t('simulation.none') : ruleLabel(runAutomaton, last.transitionId)}
-              </dd>
-            </div>
-            <div>
-              <dt>{t('simulation.sensorsRead')}</dt>
-              <dd>
-                {last === undefined || Object.keys(last.sensorValues).length === 0
-                  ? t('simulation.none')
-                  : run.config.acceptor !== undefined && isAcceptor(run.config.automaton)
-                    ? t('acceptor.debugger.symbol', {
-                        symbol: symbolLabel(
-                          WORD_SYMBOLS.find((s) => s === last.sensorValues.blossomKind) ?? 'none',
-                          run.config.acceptor.alphabet,
-                        ),
-                      })
-                    : Object.entries(last.sensorValues)
-                        .map(([sensor, value]) =>
-                          t('simulation.sensorValue', {
-                            sensor: sensorLabel(sensor as keyof typeof last.sensorValues),
-                            value: conditionLabel(value),
-                          }),
-                        )
-                        .join(', ')}
-              </dd>
-            </div>
-            <div>
-              <dt>{t('simulation.actionsExecuted')}</dt>
-              <dd>
-                {failed !== undefined
-                  ? [
-                      ...failed.actions.slice(0, failed.actionIndex).map(actionLabel),
-                      t('simulation.failedAction', {
-                        action: actionLabel(failed.actions[failed.actionIndex] ?? 'move'),
-                      }),
-                    ].join(', ')
-                  : last === undefined || last.actions.length === 0
-                    ? t('simulation.none')
-                    : last.actions.map(actionLabel).join(', ')}
-              </dd>
-            </div>
-          </>
-        )}
-      </dl>
-
       {verdict !== undefined && (
         <p className={`verdict-notice is-${snapshot?.verdict ?? 'reject'}`} role="status">
           <strong>{verdict}</strong>
         </p>
       )}
-      {snapshot?.diagnostic !== undefined && (
-        <div className="rejection run-error" role="alert">
-          <p>
-            <strong>{describeDiagnostic(runAutomaton, snapshot.diagnostic).title}</strong>
-          </p>
-          <p>{describeDiagnostic(runAutomaton, snapshot.diagnostic).detail}</p>
-        </div>
-      )}
+      {/* The sandbox has no result box: its run error stays in sight. */}
+      {!level && runError}
 
-      {run !== undefined && run.history.length > 0 && (
-        <div className="history-slider">
-          <label htmlFor={historyId}>{t('simulation.history')}</label>
-          <input
-            id={historyId}
-            type="range"
-            min={0}
-            max={run.history.length}
-            value={snapshot?.step ?? 0}
-            aria-valuetext={t('simulation.historyValue', {
-              step: snapshot?.step ?? 0,
-              total: run.history.length,
-            })}
-            onChange={(e) => {
-              sim().jumpTo(Number(e.target.value))
-            }}
-          />
-          <span>
-            {t('simulation.historyValue', { step: snapshot?.step ?? 0, total: run.history.length })}
-          </span>
-        </div>
-      )}
+      <div id={detailsId} className="debugger-details" hidden={!expanded || snapshot === undefined}>
+        <dl className="debugger-info">
+          {snapshot !== undefined && run !== undefined && (
+            <>
+              <div>
+                <dt>{t('simulation.statusLabel')}</dt>
+                <dd>{status === undefined ? t('simulation.status.none') : t(STATUS_LABELS[status])}</dd>
+              </div>
+              <div>
+                <dt>{t('simulation.stepLabel')}</dt>
+                <dd>
+                  {t('simulation.stepValue', {
+                    step: failed?.step ?? snapshot.step,
+                    max: stepMax ?? run.config.maxSteps,
+                  })}
+                </dd>
+              </div>
+              <div>
+                <dt>{t('simulation.stateLabel')}</dt>
+                <dd>
+                  {snapshot.stateId === STOP_STATE_ID
+                    ? t('program.stop')
+                    : stateName(runAutomaton, failed?.fromStateId ?? snapshot.stateId)}
+                </dd>
+              </div>
+              <div>
+                <dt>{t('simulation.pandaLabel')}</dt>
+                <dd>
+                  {t('simulation.pandaValue', {
+                    x: (shownWorld ?? snapshot.world).panda.x,
+                    y: (shownWorld ?? snapshot.world).panda.y,
+                    direction: t(DIRECTION_KEYS[(shownWorld ?? snapshot.world).panda.direction]),
+                  })}
+                </dd>
+              </div>
+              <div>
+                <dt>{t(failed === undefined ? 'simulation.lastRule' : 'simulation.failedRule')}</dt>
+                <dd>
+                  {last === undefined ? t('simulation.none') : ruleLabel(runAutomaton, last.transitionId)}
+                </dd>
+              </div>
+              <div>
+                <dt>{t('simulation.sensorsRead')}</dt>
+                <dd>
+                  {last === undefined || Object.keys(last.sensorValues).length === 0
+                    ? t('simulation.none')
+                    : run.config.acceptor !== undefined && isAcceptor(run.config.automaton)
+                      ? t('acceptor.debugger.symbol', {
+                          symbol: symbolLabel(
+                            WORD_SYMBOLS.find((s) => s === last.sensorValues.blossomKind) ?? 'none',
+                            run.config.acceptor.alphabet,
+                          ),
+                        })
+                      : Object.entries(last.sensorValues)
+                          .map(([sensor, value]) =>
+                            t('simulation.sensorValue', {
+                              sensor: sensorLabel(sensor as keyof typeof last.sensorValues),
+                              value: conditionLabel(value),
+                            }),
+                          )
+                          .join(', ')}
+                </dd>
+              </div>
+              <div>
+                <dt>{t('simulation.actionsExecuted')}</dt>
+                <dd>
+                  {failed !== undefined
+                    ? [
+                        ...failed.actions.slice(0, failed.actionIndex).map(actionLabel),
+                        t('simulation.failedAction', {
+                          action: actionLabel(failed.actions[failed.actionIndex] ?? 'move'),
+                        }),
+                      ].join(', ')
+                    : last === undefined || last.actions.length === 0
+                      ? t('simulation.none')
+                      : last.actions.map(actionLabel).join(', ')}
+                </dd>
+              </div>
+            </>
+          )}
+        </dl>
+        {level && runError}
+
+        {run !== undefined && run.history.length > 0 && (
+          <div className="history-slider">
+            <label htmlFor={historyId}>{t('simulation.history')}</label>
+            <input
+              id={historyId}
+              type="range"
+              min={0}
+              max={run.history.length}
+              value={snapshot?.step ?? 0}
+              aria-valuetext={t('simulation.historyValue', {
+                step: snapshot?.step ?? 0,
+                total: run.history.length,
+              })}
+              onChange={(e) => {
+                sim().jumpTo(Number(e.target.value))
+              }}
+            />
+            <span>
+              {t('simulation.historyValue', { step: snapshot?.step ?? 0, total: run.history.length })}
+            </span>
+          </div>
+        )}
+      </div>
     </section>
   )
 }

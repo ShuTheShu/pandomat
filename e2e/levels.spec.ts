@@ -1,7 +1,14 @@
 // Learn mode, progress, introduction and the level editor (M5: PD-002, PD-004, PD-009, ADR-016,
 // acceptance EDIT-01..04, PROG-01..04, REF-05; owner feedback on M5) in every browser/viewport project.
 import { expect, test, type Page } from '@playwright/test'
-import { appendAction, axeViolations, openWorldEditor, stayAfterCompletion } from './support'
+import {
+  appendAction,
+  axeViolations,
+  guideStep,
+  mainNavLink,
+  openWorldEditor,
+  stayAfterCompletion,
+} from './support'
 
 const narrow = (page: Page) => (page.viewportSize()?.width ?? 0) < 1024
 const L01 = 'Vor dem Felsen anhalten'
@@ -96,7 +103,8 @@ test('the learning path is a garden path map with chapters, branches and a sugge
   )
   await expect(station(page, 'Lücken füllen')).toHaveAccessibleName(/^Knobel Lücken füllen\s*, /)
   await expect(path.locator('.station.is-optional:not(.is-lesson)')).toHaveCount(10)
-  await expect(page.getByText('automatisch in diesem Browser gespeichert')).toBeVisible()
+  // The data notice waits on the settings and projects pages (PD-059).
+  await expect(page.getByText('automatisch in diesem Browser gespeichert')).toHaveCount(0)
   await expectAccessible(page, 'learn list')
 })
 
@@ -121,7 +129,7 @@ test('a direct-control level: steer the panda, take back, finish and continue', 
   // "Fertig" too early: the goal is named.
   await controls.getByRole('button', { name: 'Fertig – Panda hält an' }).click()
   await expect(banner).toContainText('Fast!')
-  await expect(banner).toContainText('Nicht erfüllt:')
+  await expect(banner).toContainText('Noch nicht geschafft:')
   await expect(banner.getByRole('button', { name: /debuggen/ })).toHaveCount(0)
 
   await controls.getByRole('button', { name: 'Bambus ernten' }).click()
@@ -172,8 +180,8 @@ test('the task comes first, the world right below it; test worlds are compact ta
   page,
 }) => {
   await openLevel(page, L01)
-  // The data notice is shown once; a learner dismisses it like this.
-  await page.getByRole('button', { name: 'Hinweis ausblenden' }).click()
+  // No data notice in a level (PD-059).
+  await expect(page.getByRole('button', { name: 'Hinweis ausblenden' })).toHaveCount(0)
   // The task stands above the world on every screen (ADR-102); on phones the world follows on scrolling.
   await expect(page.getByRole('region', { name: 'Aufgabe', exact: true })).toBeInViewport()
   const world = stage(page).getByRole('application')
@@ -186,7 +194,7 @@ test('the task comes first, the world right below it; test worlds are compact ta
   await expect(worldTab(page, 'Testgarten 2')).toHaveAttribute('aria-selected', 'true')
   await expect(worldTab(page, 'Testgarten 2')).toBeFocused()
   // Exact goals are only shown when a world was not passed (owner feedback).
-  await expect(stage(page)).not.toContainText('Panda steht auf Feld')
+  await expect(stage(page)).not.toContainText('Der Panda soll auf Feld')
 })
 
 test('passing the chosen world checks the others at once; one that fails is one click away (PD-051)', async ({
@@ -203,7 +211,9 @@ test('passing the chosen world checks the others at once; one that fails is one 
   await page.getByLabel('Folgezustand für Regel 2 in „Zustand 1“').selectOption({ label: 'Stopp' })
   await testWorld(page, 'Hauptgarten')
   const banner = stage(page).locator('.result-banner')
-  await expect(banner).toContainText('Bestanden!')
+  // The level is not done, so the box is not green (PD-064).
+  await expect(banner).toContainText('Noch nicht ganz!')
+  await expect(banner).toHaveClass(/is-fail/)
   await expect(banner).toContainText('„Hauptgarten“ nach 1 Schritt geschafft')
   await expect(banner).toContainText('Aber „Testgarten 2“ klappt noch nicht.')
   await expect(worldTab(page, 'Testgarten 2')).toHaveAccessibleName('Testgarten 2 – nicht bestanden')
@@ -285,7 +295,7 @@ test('a failing world names the missed goal and opens in the debugger with a fix
   await testWorld(page, 'Hauptgarten')
   const banner = stage(page).locator('.result-banner')
   await expect(banner).toContainText('Fast!')
-  await expect(banner).toContainText('Nicht erfüllt: Panda steht auf Feld (2 | 1)')
+  await expect(banner).toContainText('Noch nicht geschafft: Der Panda soll auf Feld (2 | 1) stehen.')
   await expect(worldTab(page, 'Hauptgarten')).toHaveAccessibleName('Hauptgarten – nicht bestanden')
 
   await banner.getByRole('button', { name: '„Hauptgarten“ debuggen' }).click()
@@ -297,7 +307,8 @@ test('a failing world names the missed goal and opens in the debugger with a fix
   await expect(page.getByLabel('Schrittlimit')).toHaveCount(0)
   await page.getByRole('button', { name: 'Einzelschritt' }).click()
   await expect(page.locator('.debugger-info')).toContainText('1 von höchstens 80')
-  await expect(page.locator('.debugger-info .status')).toHaveText('Normal beendet – Stopp erreicht')
+  // The bar states the level's verdict, never a tick on a failure (PD-052).
+  await expect(page.locator('.debugger-status .status')).toHaveText('Ziel nicht erreicht')
 })
 
 test('"Hilfe" gives tips one at a time, the task in other words and the most concrete tip', async ({
@@ -329,8 +340,9 @@ test('the introduction opens "Hilfe" with the next step in the first program lev
   await page.getByRole('button', { name: 'Rundgang: So funktioniert die Hilfe' }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Bambus pflanzen' })).toBeVisible()
   const guide = page.getByRole('region', { name: 'Hilfe', exact: true })
-  await expect(guide.getByText(/So hilft dir „Hilfe“/)).toBeVisible()
-  await expect(guide.locator('.guide-text')).toContainText('Klicke bei ihr auf „+ Aktion“')
+  // The guide starts as the slim bar (PD-060): one line on how it helps, the first time only.
+  await expect(guide.getByText(/Der gelbe Rahmen zeigt, wo du klickst/)).toBeVisible()
+  await expect(guideStep(page)).toContainText('Klicke bei ihr auf „+ Aktion“')
   await levelView(page, 'Aufgabe')
   await expect(page.getByRole('link', { name: 'Einführung noch einmal ansehen' })).toBeVisible()
   // Direct control was learnt in chapter 1; program levels do not offer it any more.
@@ -346,15 +358,17 @@ test('the introduction opens "Hilfe" with the next step in the first program lev
     page.getByText(/Weißt du nicht weiter\? Hier bekommst du die Aufgabe in anderen Worten/),
   ).toBeVisible()
   await request.click()
-  await expect(guide.getByText(/So hilft dir/)).toHaveCount(0)
   await guide.getByRole('button', { name: 'Ich komme gar nicht weiter' }).click()
+  await expect(guide.getByText(/Der gelbe Rahmen zeigt/)).toHaveCount(0)
   await levelView(page, 'Tabelle')
   await appendAction(page, 1, 'Zustand 1', 'placeBlossom')
-  await expect(guide.locator('.guide-text')).toContainText('Als Folgezustand steht schon „Stopp“')
+  await expect(guideStep(page)).toContainText('Als Folgezustand steht schon „Stopp“')
 })
 
 test('copying a built-in level leaves the original unchanged (EDIT-01, EDIT-02)', async ({ page }) => {
   await openLevel(page, L01)
+  // Origin and copy wait behind „Mehr“ (⋯) in the level header (PD-059).
+  await page.locator('.level-actions').getByRole('button', { name: 'Mehr' }).click()
   await expect(page.getByText('Eingebautes Level (schreibgeschützt)')).toBeVisible()
   await page.getByRole('button', { name: 'Als eigenes Level kopieren' }).click()
   await expect(
@@ -367,7 +381,7 @@ test('copying a built-in level leaves the original unchanged (EDIT-01, EDIT-02)'
     page.getByRole('heading', { level: 1, name: 'Level bearbeiten: Mein Felsenlevel' }),
   ).toBeVisible()
 
-  await page.getByRole('link', { name: 'Lernen', exact: true }).click()
+  await (await mainNavLink(page, 'Lernen')).click()
   await expect(station(page, L01)).toBeVisible()
   await expect(
     page.getByRole('region', { name: 'Eigene Level' }).getByRole('link', { name: 'Mein Felsenlevel' }),
@@ -421,6 +435,7 @@ test('create a level with a second test world, solve it and confirm solvability 
   await summary(page).getByRole('button', { name: 'Als Referenzlösung übernehmen' }).click()
   await expect(summary(page)).toContainText('Lösbarkeit bestätigt')
 
+  await page.locator('.level-actions').getByRole('button', { name: 'Mehr' }).click()
   await page.getByRole('link', { name: 'Level bearbeiten' }).click()
   await expect(page.locator('.level-header')).toContainText('Lösbarkeit bestätigt')
   await expectAccessible(page, 'level editor')

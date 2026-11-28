@@ -129,3 +129,45 @@ export async function appendAction(
   const done = palette.getByRole('button', { name: 'Fertig', exact: true })
   if (await done.isVisible()) await done.click()
 }
+
+/**
+ * The text of the current guide step (PD-060): in the bubble next to its element, in the slim bar
+ * when the element is not on the page, or in the open help.
+ */
+export function guideStep(page: Page): Locator {
+  return page
+    .locator(
+      '.guide-pointer, .guide-bar-step .guide-text, .guide-panel .guide-text, .guide-steps .guide-text',
+    )
+    .first()
+}
+
+/**
+ * Opens the full „Hilfe“ (help): unfolds the slim guide bar (PD-060) or presses the „Hilfe“ button;
+ * an open help stays open.
+ */
+export async function openHelp(page: Page): Promise<void> {
+  const chip = page.locator('.guide-bar .guide-chip[aria-expanded="false"]')
+  // The closed help: one „Hilfe“ button; the open full help has neither.
+  const help = page.locator('button.guide-button').filter({ hasText: /^Hilfe$/ })
+  const open = page.locator('.help-questions')
+  await expect(chip.or(help).or(open).first()).toBeVisible()
+  if (await chip.isVisible()) await chip.click()
+  else if (await help.isVisible()) await help.click()
+  await expect(open).toBeVisible()
+}
+
+/** A link of the main navigation; on phones it waits behind the „Menü“ button (PD-059). */
+export async function mainNavLink(page: Page, name: string): Promise<Locator> {
+  const toggle = page.locator('.nav-toggle')
+  const link = page
+    .getByRole('navigation', { name: 'Hauptnavigation' })
+    .getByRole('link', { name, exact: true })
+  // The menu closes on a press outside or a re-render around it; open it until the link shows.
+  await expect(async () => {
+    if ((await toggle.isVisible()) && (await toggle.getAttribute('aria-expanded')) !== 'true')
+      await toggle.click()
+    await expect(link).toBeVisible({ timeout: 1000 })
+  }).toPass({ timeout: 10_000 })
+  return link
+}

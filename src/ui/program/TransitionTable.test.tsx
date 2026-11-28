@@ -1,7 +1,7 @@
 // One action per rule in the table (PD-011, ADR-037), read-only and locked programs (PD-034,
 // ADR-096, ADR-101) and the program help (ADR-038).
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Automaton, EditLocks } from '../../core/types'
 import { createDocumentHistory } from '../../state/document-history'
 import { useProgramEditor, type ProgramEditorStoreApi } from '../../state/hooks'
@@ -157,6 +157,34 @@ describe('transition table: action sequences (PD-011)', () => {
     expect(add.closest('td')).toHaveClass('actions-cell')
     expect(row?.contains(add)).toBe(true)
     expect(container.querySelectorAll('tbody tr')).toHaveLength(1)
+  })
+
+  it('on phones shows each rule in two lines, the next state in a second row (PD-053)', () => {
+    // jsdom has no matchMedia; this stand-in matches only the phone query of the table.
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === '(max-width: 600px)',
+      media: query,
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+    }))
+    try {
+      const store = createProgramEditorStore()
+      const id = currentAutomaton(store.getState()).transitions[0]?.id ?? ''
+      const { container } = render(<Table store={store} />)
+      const rows = container.querySelectorAll('tbody tr')
+      expect(rows).toHaveLength(2)
+      const ruleRow = container.querySelector<HTMLElement>(`tr[data-rule-id="${id}"]`)
+      const target = screen.getByLabelText('Folgezustand für Regel 1 in „Zustand 1“')
+      expect(ruleRow?.contains(target)).toBe(false)
+      expect(rows[1]?.contains(target)).toBe(true)
+      expect(rows[1]).toHaveTextContent('weiter mit')
+      // The single cell of the second row spans every column of the header.
+      const columns = container.querySelectorAll('thead th').length
+      expect(target.closest('td')?.colSpan).toBe(columns)
+      expect(screen.queryByRole('columnheader', { name: 'Folgezustand' })).toBeNull()
+    } finally {
+      vi.unstubAllGlobals()
+    }
   })
 
   it('#7 the details panel of the graph appends equal actions the same way', () => {

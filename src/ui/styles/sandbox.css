@@ -297,16 +297,6 @@ html:has(.sandbox-narrow) {
   border-style: dashed;
 }
 
-/* An empty rule (PD-046: every new rule starts like this); „+ Aktion“ stands right below. */
-.action-none {
-  display: flex;
-  align-items: center;
-  min-height: var(--touch-target);
-  margin: 0;
-  color: var(--color-ink-muted);
-  font-style: italic;
-}
-
 /* A rule's action sequence (PD-011): one choice per action, top to bottom in the order they run. */
 .action-list {
   display: flex;
@@ -341,12 +331,6 @@ html:has(.sandbox-narrow) {
   order: 1;
   flex-basis: 100%;
   margin-top: 0;
-}
-
-.action-editor .action-none {
-  min-height: 0;
-  /* room for the guide's highlight ring around the „+ Aktion“ tile beside it */
-  margin-right: var(--space-2);
 }
 
 /* „+ Aktion“ looks like an action tile, dashed: every tap on its buttons appends one action (#7). */
@@ -598,6 +582,131 @@ button.palette-action[aria-pressed='true'] {
   overflow-wrap: anywhere;
 }
 
+/* PD-061: rule labels as chips. Condition badges and action tiles like in the table, text
+   at 14 px or more (diagram units; the fit keeps the zoom at 0.7 or above at first). */
+.edge-label:has(.edge-chips) {
+  max-width: none;
+  padding: 0.25rem 0.45rem 0.35rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgb(43 38 32 / 0.12);
+}
+
+.edge-label:has(.edge-chips) .edge-title {
+  margin-bottom: 0.15rem;
+  font-size: 0.875rem;
+  color: var(--color-ink-muted);
+}
+
+.edge-chips {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  font-size: 0.95rem;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.edge-conditions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+}
+
+.edge-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.2rem 0.15rem 0.45rem;
+  border: 2px solid var(--color-sand);
+  border-radius: 999px;
+  background: var(--color-cream);
+  font-weight: 600;
+}
+
+.edge-chip.is-muted {
+  padding: 0.2rem 0.55rem;
+  border-style: dashed;
+  border-color: #c9bca6;
+  background: #fff;
+  color: var(--color-ink-muted);
+  font-weight: 400;
+  font-style: italic;
+}
+
+.edge-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.edge-value .icon {
+  width: 0.95rem;
+  height: 0.95rem;
+  stroke-width: 3;
+}
+
+.edge-condition.value-true .edge-value {
+  background: var(--color-moss-dark);
+  color: #fff;
+}
+
+.edge-condition.value-false .edge-value {
+  background: var(--color-terracotta);
+  color: #fff;
+}
+
+/* „egal“ (any): the rule does not look at this sensor. */
+.edge-condition.value-any {
+  border-style: dashed;
+  background: #fff;
+  color: var(--color-ink-muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.edge-condition.value-any .edge-value {
+  border: 1.5px dashed #b5a993;
+  font-weight: 400;
+}
+
+.edge-condition:is(.value-none, .value-pink, .value-white) .edge-value {
+  border: 2px solid var(--color-ink-muted);
+  background: #fff;
+}
+
+.edge-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  max-width: 15rem;
+}
+
+.edge-action-tile {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.1rem 0.4rem 0.1rem 0.25rem;
+  border: 2px solid var(--color-ink-muted);
+  border-radius: 8px;
+  background: #fff;
+  line-height: 1.1;
+}
+
+.edge-action-tile .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.edge-action-word {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
 .selection-details {
   display: flex;
   flex-direction: column;
@@ -813,6 +922,81 @@ button.palette-action[aria-pressed='true'] {
 .debugger.is-dock .rejection,
 .debugger.is-dock .notice {
   margin: 0;
+}
+
+/*
+ * Compact debugger bar (PD-052): buttons, one status and the step in one row; the details
+ * open with „Mehr“. In level mode the status is the level's verdict on the shown world.
+ */
+.debugger-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+}
+
+.debugger-step {
+  color: var(--color-ink-muted);
+  font-size: 0.92rem;
+}
+
+.debugger-more {
+  margin-left: auto;
+}
+
+/* Narrow screens: „Mehr“ next to the buttons, then the status, then the speed. */
+@media (max-width: 1023px) {
+  .debugger-more {
+    order: 1;
+    padding-inline: var(--space-2);
+  }
+
+  .debugger-bar .debugger-status {
+    order: 2;
+  }
+
+  .debugger-bar .debugger-settings {
+    order: 3;
+  }
+}
+
+.debugger-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.debugger-details[hidden] {
+  display: none;
+}
+
+.status-verdict {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.7rem;
+  border: 2px solid;
+  border-radius: 999px;
+}
+
+.status-verdict.is-pass {
+  border-color: var(--color-moss);
+  background: #eef6e4;
+  color: var(--color-moss-dark);
+}
+
+.status-verdict.is-pass::before {
+  content: '✓';
+}
+
+.status-verdict.is-fail {
+  border-color: var(--color-blossom-dark);
+  background: #fdf0ea;
+  color: var(--color-blossom-dark);
+}
+
+.status-verdict.is-fail::before {
+  content: '✗';
 }
 
 /* The program column stays in view next to the world while the page scrolls (wide screens). */
@@ -1194,4 +1378,162 @@ button.action-tile:hover {
   border: 1px solid var(--color-sand);
   border-radius: 8px;
   background: #fff;
+}
+
+/* PD-053: on phones every rule takes two lines (TWO_LINE_QUERY in TransitionTable.tsx).
+   Line 1: rule, conditions and action tiles; line 2: „→ weiter mit [Folgezustand]“. The two
+   rows share one border and one highlight, so they read as one rule. */
+.rules-table.is-two-lines tr[data-rule-id] > * {
+  border-bottom: 0;
+}
+
+/* Room for two tiles (or one tile and „+ Aktion“): less than on wide screens, so one sensor still
+   fits, but tiles never stack one per line when many sensors push the table wider. */
+.rules-table.is-two-lines td.actions-cell {
+  min-width: calc(2 * 3.45rem + var(--space-1) + 2 * var(--space-1));
+}
+
+.rules-table tr.rule-target-row > td {
+  padding-top: 0;
+  padding-left: var(--space-3);
+  vertical-align: middle;
+}
+
+.target-lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-right: var(--space-2);
+  color: var(--color-ink-muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.target-lead .icon {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.rules-table tr.rule-target-row.is-last > td {
+  background: #eef3fb;
+  box-shadow: inset 5px 0 0 #1f4f9c;
+}
+
+.rules-table tr.rule-target-row.is-failed > td {
+  background: #fdf1ef;
+  box-shadow: inset 5px 0 0 #9c2f2f;
+}
+
+/* Calm sandbox (PD-062): one picture palette and a quiet second row with every garden command. */
+.world-toolbar {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.tool-palette {
+  gap: var(--space-1);
+  align-self: flex-start;
+}
+
+/* The picture tiles speak for themselves; the legend stays for screen readers. */
+.tool-palette > legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.tool-palette .palette-tile {
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  width: 5.25rem;
+  min-height: 4rem;
+  padding: var(--space-1);
+  text-align: center;
+}
+
+.tool-palette .palette-tile .tool-image,
+.tool-palette .palette-tile .icon {
+  width: 30px;
+  height: 30px;
+}
+
+.tool-palette .palette-caption {
+  font-size: 0.8rem;
+  line-height: 1.1;
+}
+
+.tool-palette .palette-tile.selected::after {
+  position: absolute;
+  top: 2px;
+  right: 6px;
+  font-size: 0.85rem;
+}
+
+.world-toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.world-toolbar-row .quiet-group,
+.world-toolbar-row .garden-group,
+.world-toolbar-row .panda-turn {
+  background: transparent;
+  padding: 0;
+}
+
+.world-toolbar-row .panda-turn .tool-button,
+.world-toolbar-row .quiet-group .tool-button,
+.world-toolbar-row .garden-group .tool-button,
+.world-toolbar-row .garden-group .file-button {
+  border-color: var(--color-sand);
+}
+
+.panda-turn-face {
+  display: none;
+}
+
+.tool-button.icon-only {
+  justify-content: center;
+  width: var(--touch-target);
+  padding: 0;
+}
+
+@media (max-width: 600px) {
+  .tool-palette .palette-tile {
+    width: var(--touch-target);
+    min-height: var(--touch-target);
+  }
+
+  .tool-palette .palette-tile .tool-image,
+  .tool-palette .palette-tile .icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .tool-palette .palette-tile.selected::after {
+    top: auto;
+    right: 1px;
+    bottom: -2px;
+  }
+
+  .world-toolbar-row .panda-turn {
+    align-items: center;
+    padding: 0 var(--space-1);
+    border-radius: 12px;
+    background: var(--color-sand);
+  }
+
+  .panda-turn-face {
+    display: block;
+    width: 26px;
+    height: 26px;
+  }
 }

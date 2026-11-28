@@ -6,6 +6,7 @@ import {
   innerLoops,
   LABEL_HEIGHT,
   LABEL_WIDTH,
+  layoutEdges,
   selfLoopGeometry,
   type Box,
 } from './edge-geometry'
@@ -169,5 +170,50 @@ describe('edges bend around other states (ADR-039)', () => {
     const a = floatingGeometry(box(0, 0), box(400, 300), 0.5, false)
     const b = floatingGeometry(box(0, 0), box(400, 300), 0.5, false, [box(2000, 2000)])
     expect(b).toEqual(a)
+  })
+})
+
+describe('rule labels do not overlap each other (PD-061: chip labels)', () => {
+  const size = { width: 150, height: 80 }
+  const apart = (a: { labelX: number; labelY: number }, b: { labelX: number; labelY: number }) =>
+    Math.abs(a.labelX - b.labelX) >= size.width || Math.abs(a.labelY - b.labelY) >= size.height
+
+  it('of two crossing edges, the later one bends away from the earlier label', () => {
+    const nodes = new Map([
+      ['a', box(0, 0)],
+      ['b', box(700, 400)],
+      ['c', box(0, 400)],
+      ['d', box(700, 0)],
+    ])
+    const edges = [
+      { id: 'x', source: 'a', target: 'b', lane: 0, flip: false, innerLoops: [] },
+      { id: 'y', source: 'c', target: 'd', lane: 0, flip: false, innerLoops: [] },
+    ]
+    const layout = layoutEdges(edges, nodes, () => size)
+    const x = layout.get('x')
+    const y = layout.get('y')
+    expect(x).toEqual(floatingGeometry(box(0, 0), box(700, 400), 0, false, [box(0, 400), box(700, 0)], size))
+    expect(x !== undefined && y !== undefined && apart(x, y)).toBe(true)
+  })
+
+  it('places self-loops as they are and keeps other labels off them', () => {
+    const nodes = new Map([
+      ['a', box(0, 0)],
+      ['b', box(0, -350)], // straight above: the edge's label would sit on the loop's label
+    ])
+    const edges = [
+      { id: 'up', source: 'b', target: 'a', lane: 0, flip: true, innerLoops: [] },
+      { id: 'loop', source: 'a', target: 'a', lane: 0, flip: false, innerLoops: [] },
+    ]
+    const layout = layoutEdges(edges, nodes, () => size)
+    expect(layout.get('loop')).toEqual(selfLoopGeometry(box(0, 0), []))
+    const loop = layout.get('loop')
+    const up = layout.get('up')
+    // The loop label is anchored at its bottom centre.
+    const loopCentre =
+      loop === undefined ? undefined : { labelX: loop.labelX, labelY: loop.labelY - size.height / 2 }
+    const straight = floatingGeometry(box(0, -350), box(0, 0), 0, true, [], size)
+    expect(loopCentre !== undefined && apart(straight, loopCentre)).toBe(false)
+    expect(up !== undefined && loopCentre !== undefined && apart(up, loopCentre)).toBe(true)
   })
 })

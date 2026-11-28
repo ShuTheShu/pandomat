@@ -2,7 +2,7 @@
 // text in the table, "Zustand hinzufügen" below the states, "+ Neuer Zustand" as target, a smaller
 // help later on, the dialog "Super, geschafft!", the demo, and one finger scrolling on touch.
 import { expect, test, type Page } from '@playwright/test'
-import { appendAction } from './support'
+import { appendAction, guideStep, openHelp } from './support'
 
 const narrow = (page: Page) => (page.viewportSize()?.width ?? 0) < 1024
 const L04 = 'L04-bluete-ablegen'
@@ -34,8 +34,9 @@ test('the table: "Zustand hinzufügen" below the states, "+ Neuer Zustand" as ta
   page,
 }) => {
   await page.goto(`/#/learn/${L04}/table`)
-  // The one rule of a new program says „keine Aktion“ and nothing more (PD-046, #5).
-  await expect(page.getByText('keine Aktion', { exact: true })).toBeVisible()
+  // The one rule of a new program shows only „+ Aktion“; „keine Aktion“ is read by screen readers
+  // only (PD-046, #5, PD-054).
+  await expect(page.getByText('keine Aktion', { exact: true })).toHaveClass(/visually-hidden/)
   await expect(page.getByText(/Lies jede Zeile als Satz/)).toHaveCount(0)
   const addState = page.getByRole('button', { name: 'Zustand hinzufügen' })
   const lastState = page.locator('.state-section').last()
@@ -85,10 +86,9 @@ test('the demo is turned off (PD-045): no way into it from the introduction, the
   await expect(page.getByText(/Vorführung/)).toHaveCount(0)
   await page.goto(`/#/learn/${L04}/task`)
   await expect(page.getByRole('heading', { level: 1, name: 'Bambus pflanzen' })).toBeVisible()
-  const help = page.getByRole('button', { name: 'Hilfe', exact: true })
-  if (await help.isVisible()) await help.click()
+  await openHelp(page)
   await page.getByRole('button', { name: 'Ich komme gar nicht weiter' }).click()
-  await expect(page.locator('.guide-text')).toBeVisible()
+  await expect(guideStep(page)).toBeVisible()
   await expect(page.getByRole('button', { name: /Vorführung/ })).toHaveCount(0)
 })
 

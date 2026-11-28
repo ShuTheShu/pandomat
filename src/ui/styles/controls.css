@@ -188,21 +188,30 @@
 }
 
 /* M6: save status, storage notices, file import/export, versions */
+/* Quiet chrome (PD-059): a small cloud icon next to the name; the full text is the tooltip
+   and the accessible name. Problems (not saved, read-only) stay visible as words. */
 .save-indicator {
-  /* One fixed line: a changing status must never shift the page (taps would hit other controls). */
-  height: 1.4em;
-  margin: var(--space-1) 0 0;
-  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
   color: var(--color-ink-muted);
   font-size: 0.85rem;
   line-height: 1.4;
   white-space: nowrap;
-  text-overflow: ellipsis;
+  cursor: help;
 }
 
-.save-indicator.status-error,
-.save-indicator.status-readOnly,
-.save-indicator.status-unavailable {
+.save-indicator .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.save-indicator.status-saved .icon {
+  color: var(--color-moss);
+}
+
+.save-indicator.is-problem {
   color: var(--color-blossom-dark);
   font-weight: 700;
 }
@@ -464,4 +473,56 @@
 
 .outfit-option span {
   font-weight: 600;
+}
+
+/* Quiet chrome (PD-059): „Mehr“ (⋯) menu in the level header. */
+.more-menu {
+  position: relative;
+}
+
+.more-toggle {
+  justify-content: center;
+  padding: 0;
+  width: var(--touch-target);
+}
+
+.more-toggle[aria-expanded='true'] {
+  border-color: var(--color-moss-dark);
+}
+
+.more-panel {
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  right: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  width: min(20rem, calc(100vw - 2 * var(--space-3)));
+  padding: var(--space-3);
+  border: 2px solid var(--color-moss);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+.more-panel[hidden] {
+  display: none;
+}
+
+.more-panel p {
+  margin: 0;
+}
+
+.more-origin {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 700;
+}
+
+.more-hint {
+  color: var(--color-ink-muted);
+  font-size: 0.95rem;
 }

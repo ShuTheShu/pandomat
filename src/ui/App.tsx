@@ -4,6 +4,7 @@ import { useMotion, useNavigation } from '../state/hooks'
 import { formatRoute, pageKey, type Route } from '../state/navigation'
 import { ErrorBoundary } from './ErrorBoundary'
 import { HomePage } from './HomePage'
+import { MainNav, type NavItem } from './MainNav'
 import { SaveIndicator, StorageNotices, UpdateNotice } from './StorageStatus'
 import { ProfileChip } from './settings/ProfileChip'
 import { Wordmark } from './Wordmark'
@@ -25,7 +26,7 @@ const SettingsPage = lazy(() => import('./settings/SettingsPage').then((m) => ({
 
 type Area = 'home' | 'learn' | 'book' | 'sandbox' | 'create' | 'projects' | 'settings'
 
-const NAV: readonly { area: Area; route: Route; label: MessageKey }[] = [
+const NAV: readonly NavItem<Area>[] = [
   { area: 'home', route: { area: 'home' }, label: 'navigation.home' },
   { area: 'learn', route: { area: 'learn' }, label: 'navigation.learn' },
   { area: 'book', route: { area: 'book' }, label: 'navigation.book' },
@@ -98,29 +99,24 @@ export function App() {
     <div className="app-shell">
       <header className="app-header">
         <div className="app-header-inner">
-          <div>
-            <p className="app-title wordmark">
-              <Wordmark />
-            </p>
+          <div className="app-brand">
+            <div className="app-brand-row">
+              <p className="app-title wordmark">
+                <Wordmark />
+              </p>
+              <SaveIndicator />
+            </div>
             <p className="app-tagline">{t('app.tagline')}</p>
-            <SaveIndicator />
             <ProfileChip />
           </div>
-          <nav aria-label={t('app.mainNavigation')}>
-            <ul className="main-nav">
-              {NAV.map((item) => (
-                <li key={item.area}>
-                  <a href={formatRoute(item.route)} aria-current={item.area === area ? 'page' : undefined}>
-                    {t(item.label)}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <MainNav items={NAV} current={area} pageKey={page} />
         </div>
       </header>
       <UpdateNotice />
-      <StorageNotices />
+      <StorageNotices
+        showBackupNotice={area === 'settings' || area === 'projects'}
+        linkToSettings={area !== 'settings'}
+      />
       <ErrorBoundary resetKey={formatRoute(route)}>
         <Suspense fallback={<p className="loading">{t('worldEditor.loading')}</p>}>
           <Page route={route} unknownRoute={unknownRoute} />

@@ -50,6 +50,11 @@ export type IconName =
   | 'wrench'
   | 'pencil'
   | 'scales'
+  | 'more'
+  | 'menu'
+  | 'cloudCheck'
+  | 'cloudSync'
+  | 'cloudOff'
 
 const PATHS: Readonly<Record<IconName, ReactNode>> = {
   erase: <path d="M4 15l8-8 7 7-6 6H8zM9 20h11M7.5 11.5l7 7" />,
@@ -103,6 +108,19 @@ const PATHS: Readonly<Record<IconName, ReactNode>> = {
   ),
   pencil: <path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3" />,
   scales: <path d="M12 4v16M8 20h8M5 7h14M5 7l-3 6a3 3 0 006 0zM19 7l-3 6a3 3 0 006 0z" />,
+  more: (
+    <g strokeWidth="3.2">
+      <path d="M5 12h.01M12 12h.01M19 12h.01" />
+    </g>
+  ),
+  menu: <path d="M4 7h16M4 12h16M4 17h16" />,
+  cloudCheck: <path d="M7 19a4.5 4.5 0 01-.6-8.96A6 6 0 0117.7 8.6 4.5 4.5 0 0117 19zM9.5 14l2 2 3.5-3.5" />,
+  cloudSync: (
+    <path d="M7 19a4.5 4.5 0 01-.6-8.96A6 6 0 0117.7 8.6 4.5 4.5 0 0117 19zM12 17v-5M9.8 14.2L12 12l2.2 2.2" />
+  ),
+  cloudOff: (
+    <path d="M7 19a4.5 4.5 0 01-.6-8.96A6 6 0 0117.7 8.6 4.5 4.5 0 0117 19zM10 12.5l4 4M14 12.5l-4 4" />
+  ),
 }
 
 /** One icon per action, the same on the steering buttons and in the program (tester feedback #1, #5). */

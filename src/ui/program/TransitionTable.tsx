@@ -1,10 +1,11 @@
 // Transition table (requirements §E): the same automaton as the graph, fully keyboard accessible.
-import { useEffect, useId, useRef, useState } from 'react'
+import { Fragment, useEffect, useId, useRef, useState } from 'react'
 import type { Automaton, AutomatonState, WordSymbol } from '../../core/types'
 import { t } from '../../i18n'
 import type { ProgramEditorStoreApi } from '../../state/hooks'
 import { hasMissingCase } from '../../core/rule-cases'
 import { Icon } from '../icons'
+import { useMediaQuery } from '../useMediaQuery'
 import {
   ActionEditor,
   ActionText,
@@ -40,6 +41,19 @@ export interface ActiveMarks {
   readonly endOfWord?: boolean | undefined
 }
 
+/**
+ * PD-053: below this width every rule takes two lines. Line 1 holds the rule,
+ * its conditions and its action tiles, line 2 „→ weiter mit [Folgezustand]“.
+ *
+ * Trade-off: line 2 is a real second table row with one cell spanning all columns, chosen by JS
+ * (matchMedia) instead of CSS grid on the rows. A table whose rows are restyled as grid or flex
+ * loses its table semantics in some screen readers (Safari/VoiceOver); a second row keeps the
+ * table, its column headers and the row headers intact. The cost: on phones the table has no
+ * „Folgezustand“ column; the select keeps its full name („Folgezustand für Regel 1 …“) and the
+ * second row follows its rule directly, so the reading order stays rule → next state.
+ */
+const TWO_LINE_QUERY = '(max-width: 600px)'
+
 interface Props {
   readonly store: ProgramEditorStoreApi
   readonly automaton: Automaton
@@ -55,7 +69,8 @@ function StateSection({
   state,
   tableId,
   access,
-}: Props & { state: AutomatonState; tableId: string; access: EditAccess }) {
+  twoLines,
+}: Props & { state: AutomatonState; tableId: string; access: EditAccess; twoLines: boolean }) {
   const s = () => store.getState()
   const [expanded, setExpanded] = useState(false)
   const rules = automaton.transitions.filter((x) => x.from === state.id)
@@ -78,6 +93,7 @@ function StateSection({
   // Every case has exactly one rule (PD-046): no rule is deleted, „egal“ merges rules instead.
   // „+ Regel“ appears only for cases an older file left open, until the first edit fills them.
   const missingCase = hasMissingCase(automaton, state.id)
+  const columnCount = state.selectedSensors.length + (twoLines ? 2 : 3)
   return (
     <section
       className={`state-section${active.stateId === state.id ? ' is-active' : ''}${collapsible ? ' is-collapsible' : ''}${collapsed ? ' is-collapsed' : ''}`}
@@ -149,7 +165,7 @@ function StateSection({
         className="table-scroll"
         {...(access.readOnly || locked ? { tabIndex: 0, role: 'group', 'aria-labelledby': captionId } : {})}
       >
-        <table className="rules-table">
+        <table className={`rules-table${twoLines ? ' is-two-lines' : ''}`}>
           <caption id={captionId}>{t('program.rulesCaption', { state: state.name })}</caption>
           <thead>
             <tr>
@@ -160,7 +176,7 @@ function StateSection({
                 </th>
               ))}
               <th scope="col">{t('program.columnActions')}</th>
-              <th scope="col">{t('program.columnTarget')}</th>
+              {!twoLines && <th scope="col">{t('program.columnTarget')}</th>}
             </tr>
           </thead>
           <tbody>
@@ -180,79 +196,91 @@ function StateSection({
               }
               // A row with text cells is announced as one sentence (concept §6.1).
               const asText = !can.conditions || !can.actions || !can.targets
+              const target = can.targets ? (
+                <TargetSelect
+                  store={store}
+                  automaton={automaton}
+                  transitionId={rule.id}
+                  allowNewState={access.kind('addStates')}
+                />
+              ) : (
+                <ValueText text={stateName(automaton, rule.to)} marked={access.marked(false, { rule })} />
+              )
               return (
-                <tr
-                  key={rule.id}
-                  className={`${isLast ? 'is-last-rule' : ''}${isFailed ? ' is-failed-rule' : ''}${overlap ? ' has-error' : ''}`}
-                  data-rule-id={rule.id}
-                >
-                  <th scope="row">
-                    {asText ? (
-                      <>
-                        <span aria-hidden="true">{label}</span>
-                        <span className="visually-hidden">{ruleSentence(automaton, rule, ruleIsLocked)}</span>
-                      </>
-                    ) : (
-                      label
-                    )}
-                    {overlap && <span className="badge error-badge">{t('program.error')}</span>}
-                    {isLast && <span className="badge active-badge">{t('program.lastRule')}</span>}
-                    {isFailed && <span className="badge error-badge">{t('program.failedRule')}</span>}
-                    {ruleIsLocked && !locked && <LockedBadge hidden={asText} />}
-                    {access.ruleChanged(rule.id) && <ChangedBadge />}
-                  </th>
-                  {state.selectedSensors.map((sensor) => (
-                    <td key={sensor}>
-                      {can.conditions ? (
-                        <ConditionSelect
+                <Fragment key={rule.id}>
+                  <tr
+                    className={`${isLast ? 'is-last-rule' : ''}${isFailed ? ' is-failed-rule' : ''}${overlap ? ' has-error' : ''}`}
+                    data-rule-id={rule.id}
+                  >
+                    <th scope="row">
+                      {asText ? (
+                        <>
+                          <span aria-hidden="true">{label}</span>
+                          <span className="visually-hidden">
+                            {ruleSentence(automaton, rule, ruleIsLocked)}
+                          </span>
+                        </>
+                      ) : (
+                        label
+                      )}
+                      {overlap && <span className="badge error-badge">{t('program.error')}</span>}
+                      {isLast && <span className="badge active-badge">{t('program.lastRule')}</span>}
+                      {isFailed && <span className="badge error-badge">{t('program.failedRule')}</span>}
+                      {ruleIsLocked && !locked && <LockedBadge hidden={asText} />}
+                      {access.ruleChanged(rule.id) && <ChangedBadge />}
+                    </th>
+                    {state.selectedSensors.map((sensor) => (
+                      <td key={sensor}>
+                        {can.conditions ? (
+                          <ConditionSelect
+                            store={store}
+                            automaton={automaton}
+                            transitionId={rule.id}
+                            sensor={sensor}
+                            value={rule.conditions[sensor] ?? 'any'}
+                          />
+                        ) : (
+                          <ValueText
+                            text={conditionLabel(rule.conditions[sensor] ?? 'any')}
+                            marked={access.marked(false, { rule })}
+                          />
+                        )}
+                      </td>
+                    ))}
+                    <td className="actions-cell">
+                      {can.actions ? (
+                        <ActionEditor
                           store={store}
                           automaton={automaton}
                           transitionId={rule.id}
-                          sensor={sensor}
-                          value={rule.conditions[sensor] ?? 'any'}
+                          failedIndex={failedAction}
+                          splittable={access.split(rule)}
                         />
                       ) : (
-                        <ValueText
-                          text={conditionLabel(rule.conditions[sensor] ?? 'any')}
+                        <ActionText
+                          automaton={automaton}
+                          transitionId={rule.id}
                           marked={access.marked(false, { rule })}
+                          failedIndex={failedAction}
                         />
                       )}
                     </td>
-                  ))}
-                  <td className="actions-cell">
-                    {can.actions ? (
-                      <ActionEditor
-                        store={store}
-                        automaton={automaton}
-                        transitionId={rule.id}
-                        failedIndex={failedAction}
-                        splittable={access.split(rule)}
-                      />
-                    ) : (
-                      <ActionText
-                        automaton={automaton}
-                        transitionId={rule.id}
-                        marked={access.marked(false, { rule })}
-                        failedIndex={failedAction}
-                      />
-                    )}
-                  </td>
-                  <td className="target-cell">
-                    {can.targets ? (
-                      <TargetSelect
-                        store={store}
-                        automaton={automaton}
-                        transitionId={rule.id}
-                        allowNewState={access.kind('addStates')}
-                      />
-                    ) : (
-                      <ValueText
-                        text={stateName(automaton, rule.to)}
-                        marked={access.marked(false, { rule })}
-                      />
-                    )}
-                  </td>
-                </tr>
+                    {!twoLines && <td className="target-cell">{target}</td>}
+                  </tr>
+                  {twoLines && (
+                    <tr
+                      className={`rule-target-row${isLast ? ' is-last' : ''}${isFailed ? ' is-failed' : ''}`}
+                    >
+                      <td className="target-cell" colSpan={columnCount}>
+                        <span className="target-lead">
+                          <Icon name="arrowRight" />
+                          {t('program.continueWith')}
+                        </span>
+                        {target}
+                      </td>
+                    </tr>
+                  )}
+                </Fragment>
               )
             })}
           </tbody>
@@ -317,10 +345,18 @@ export function TransitionTable(props: Props) {
   const ref = useFollowLastRule(props.active.transitionId)
   const tableId = useId()
   const access = useEditAccess(props.store, props.automaton)
+  const twoLines = useMediaQuery(TWO_LINE_QUERY)
   return (
     <div className="transition-table" ref={ref}>
       {props.automaton.states.map((state) => (
-        <StateSection key={state.id} {...props} state={state} tableId={tableId} access={access} />
+        <StateSection
+          key={state.id}
+          {...props}
+          state={state}
+          tableId={tableId}
+          access={access}
+          twoLines={twoLines}
+        />
       ))}
     </div>
   )

@@ -186,7 +186,12 @@ describe the sprites. It reads worlds and never writes domain or store state. De
 
 Pages and components grouped by area: `learn/`, `program/`, `simulation/`, `world-editor/`,
 `sandbox/`, `create/`, `files/`, `projects/`, `settings/`, plus [`App.tsx`](../../src/ui/App.tsx)
-(shell and page switch), [`ErrorBoundary.tsx`](../../src/ui/ErrorBoundary.tsx) (rescue screen for
+(shell and page switch), [`MainNav.tsx`](../../src/ui/MainNav.tsx) (main navigation, behind „Menü“ on
+phones) with [`useDismiss.ts`](../../src/ui/useDismiss.ts) (closes small popups,
+[ADR-122](../decisions/ADR-122-small-popups-are-disclosures.md)),
+[`ContinueButton.tsx`](../../src/ui/ContinueButton.tsx) („Weiterspielen“ on the start page,
+[ADR-121](../decisions/ADR-121-one-suggestion-for-start-page-and-map.md)),
+[`ErrorBoundary.tsx`](../../src/ui/ErrorBoundary.tsx) (rescue screen for
 rendering errors and the start-up failure screen, [ADR-093](../decisions/ADR-093-error-boundary-and-start-failure-screen.md)),
 [`backup-export.ts`](../../src/ui/backup-export.ts) (backup download shared by the settings and the
 rescue screen) and CSS in `styles/`.

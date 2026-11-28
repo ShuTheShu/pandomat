@@ -44,13 +44,13 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 038 | [Scrolling the page takes precedence over zooming world and diagram](ADR-038-scroll-zoom-debugger-dock-path-and-help.md) | Accepted |
 | 039 | [Automatic layout of the state diagram](ADR-039-automatic-graph-layout.md) | Accepted |
 | 040 | [The acceptor is a restricted automaton of the same engine](ADR-040-acceptors-help-stages-and-blossom-kinds.md) | Accepted |
-| 041 | [Step-by-step guides that check the program and follow the run](ADR-041-step-by-step-guides.md) | Accepted |
+| 041 | [Step-by-step guides that check the program and follow the run](ADR-041-step-by-step-guides.md) | Accepted (amended by ADR-123) |
 | 042 | [Local profiles – one IndexedDB database per profile](ADR-042-local-profiles.md) | Accepted |
 | 043 | [„Level neu beginnen“ (Restart level) resets one level as if it had never been opened](ADR-043-help-while-testing-and-level-restart.md) | Accepted |
 | 044 | [Program help only open the first time, below the program, with an X](ADR-044-program-help-once-below-with-close.md) | Superseded → ADR-047 |
 | 045 | [Sensors and actions are introduced step by step along the learning path](ADR-045-tester-feedback-sensors-demo-table-touch.md) | Accepted |
 | 046 | [Introduction pages before levels with new terms and controls](ADR-046-lessons-before-levels.md) | Accepted |
-| 047 | [One „Hilfe“ (Help) button per level that asks what kind of help is needed](ADR-047-one-help-and-three-ways-in.md) | Accepted |
+| 047 | [One „Hilfe“ (Help) button per level that asks what kind of help is needed](ADR-047-one-help-and-three-ways-in.md) | Accepted (amended by ADR-123) |
 | 048 | [Introductions are book stations on the path map](ADR-048-lessons-on-the-map-book-and-trying-alone.md) | Accepted |
 | 049 | [Every introduction has its own motivating text and figures from the real game graphics](ADR-049-rich-lessons-and-actions-step-by-step.md) | Accepted |
 | 050 | [Edge strip that explains the torus](ADR-050-torus-edge-strip.md) | Accepted |
@@ -62,7 +62,7 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 056 | [Test results are bound to the automaton's semantic form and the level revision](ADR-056-test-result-binding.md) | Accepted |
 | 057 | [Reference solutions of custom levels are kept beside the level](ADR-057-custom-level-reference-solutions.md) | Accepted |
 | 058 | [Direct control acts on a practice copy](ADR-058-direct-control-on-a-practice-copy.md) | Accepted |
-| 059 | [First-run tour – the help opens by itself in the first program level](ADR-059-first-run-tour.md) | Accepted |
+| 059 | [First-run tour – the help opens by itself in the first program level](ADR-059-first-run-tour.md) | Accepted (amended by ADR-123) |
 | 060 | [Fixed check order for imported files](ADR-060-import-check-order.md) | Accepted |
 | 061 | [Two validation levels – exchange and stored](ADR-061-exchange-and-stored-validation-levels.md) | Accepted |
 | 062 | [Autosave per document with a short debounce](ADR-062-autosave.md) | Accepted |
@@ -71,24 +71,24 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 065 | [Three storage modes – writable, read-only, unavailable](ADR-065-storage-modes.md) | Accepted |
 | 066 | [Import review – keep existing data by default](ADR-066-import-review.md) | Accepted |
 | 067 | [The service worker precaches the complete build; updates need one click](ADR-067-service-worker-precache-and-update.md) | Accepted |
-| 068 | [Panda sprites generated from shared vector shapes](ADR-068-generated-panda-sprites.md) | Accepted |
+| 068 | [Panda sprites generated from shared vector shapes](ADR-068-generated-panda-sprites.md) | Accepted (amended by ADR-119) |
 | 069 | [Task texts are unambiguous and checked against all test worlds](ADR-069-unambiguous-task-texts.md) | Accepted |
-| 070 | [State diagram edges float between node borders and bend around other states](ADR-070-state-diagram-edge-routing.md) | Accepted (amended by ADR-107) |
+| 070 | [State diagram edges float between node borders and bend around other states](ADR-070-state-diagram-edge-routing.md) | Accepted (amended by ADR-107, ADR-124) |
 | 071 | [The learning path map is computed from data and drawn as a garden path](ADR-071-learning-path-map.md) | Accepted |
 | 072 | [Direct-control levels with difficulty 0](ADR-072-direct-control-levels.md) | Accepted |
 | 073 | [New optional format fields stay in schema version 1 until 1.0 is published](ADR-073-optional-fields-in-schema-version-1.md) | Accepted |
 | 074 | [Content of the built-in learning path and the difficulty scale](ADR-074-builtin-learning-path-content.md) | Accepted |
 | 075 | [Readability rules for child-facing texts are tested](ADR-075-readability-rules.md) | Accepted |
 | 076 | [Technical terms stay and are explained in a glossary](ADR-076-technical-terms-and-glossary.md) | Accepted |
-| 077 | [Game feel without rewards – reactions, paw trail and confetti, no sounds](ADR-077-game-feel-without-rewards.md) | Accepted |
+| 077 | [Game feel without rewards – reactions, paw trail and confetti, no sounds](ADR-077-game-feel-without-rewards.md) | Accepted (amended by ADR-119) |
 | 078 | [Hosting requirements without choosing a provider](ADR-078-hosting-requirements.md) | Accepted (amended by PD-040) |
 | 079 | [The first complete web version is `1.0.0-rc.1`](ADR-079-release-candidate-version.md) | Accepted |
-| 080 | [The debugger is a dock at the bottom edge](ADR-080-debugger-dock.md) | Accepted |
+| 080 | [The debugger is a dock at the bottom edge](ADR-080-debugger-dock.md) | Accepted (amended by ADR-117) |
 | 081 | [Four acceptor help stages, defined only in `acceptorRules(stage)`](ADR-081-acceptor-help-stages.md) | Accepted |
 | 082 | [Blossom kinds and the sensor „Blüte?“ (Blossom?)](ADR-082-blossom-kinds.md) | Accepted |
 | 083 | [Acceptor levels describe a language by example words](ADR-083-acceptor-levels.md) | Accepted |
 | 084 | [Resetting the learning path](ADR-084-reset-learning-path.md) | Accepted |
-| 085 | [Dialog „Super, geschafft!“ (Great, done!) after completing a built-in level](ADR-085-completion-dialog.md) | Accepted |
+| 085 | [Dialog „Super, geschafft!“ (Great, done!) after completing a built-in level](ADR-085-completion-dialog.md) | Accepted (amended by ADR-126) |
 | 086 | [The demo replays the level's guide in a separate session](ADR-086-demo.md) | Accepted |
 | 087 | [Encourage trying a level again alone after much help](ADR-087-try-again-alone.md) | Accepted |
 | 088 | [The learning book lists all introductions](ADR-088-learning-book.md) | Accepted |
@@ -110,9 +110,9 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 104 | [One question card, „Erst alle, dann Lauf“, and cells chosen on the world](ADR-104-one-question-card-and-cells-on-the-world.md) | Accepted |
 | 105 | [Sensors a level withholds (`allowedSensors`)](ADR-105-sensors-a-level-withholds.md) | Accepted |
 | 106 | [Test-world names are not part of the level semantics](ADR-106-test-world-names-outside-level-semantics.md) | Accepted |
-| 107 | [Self-loop labels stand above their loop; further loops arch around them](ADR-107-self-loop-labels-above-their-loop.md) | Accepted |
+| 107 | [Self-loop labels stand above their loop; further loops arch around them](ADR-107-self-loop-labels-above-their-loop.md) | Accepted (amended by ADR-124, ADR-125) |
 | 108 | [Playback paced by actions – steps without an action take no time, the paw trail grows per action](ADR-108-playback-paced-by-actions.md) | Accepted |
-| 109 | [Panda outfits are generated sprite sets behind logical sprite ids](ADR-109-panda-outfits-as-generated-sprite-sets.md) | Accepted |
+| 109 | [Panda outfits are generated sprite sets behind logical sprite ids](ADR-109-panda-outfits-as-generated-sprite-sets.md) | Accepted (amended by ADR-119) |
 | 110 | [A closed test on Cloudflare Pages behind Cloudflare Access, deployed by CI](ADR-110-closed-test-on-cloudflare-pages.md) | Accepted |
 | 111 | [The display font „Fredoka“ is bundled with the app (OFL-1.1)](ADR-111-bundled-display-font-fredoka.md) | Accepted |
 | 112 | [Complete rule sets are kept by the editor, not by the engine](ADR-112-complete-rule-sets.md) | Accepted |
@@ -120,6 +120,16 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 114 | [A failed step keeps where the panda got stuck, for showing it](ADR-114-failed-step-shows-where-it-got-stuck.md) | Accepted |
 | 115 | [Action tiles replace the action selects](ADR-115-action-tiles.md) | Accepted |
 | 116 | [A passing run checks the other test worlds](ADR-116-other-test-worlds-checked-by-themselves.md) | Accepted |
+| 117 | [The debugger bar states the level's verdict; its details wait behind „Mehr“](ADR-117-debugger-bar-states-the-level-verdict.md) | Accepted |
+| 118 | [On phones the next state of a rule is a second table row](ADR-118-phone-table-next-state-in-a-second-row.md) | Accepted |
+| 119 | [A sixth generated pose `sad`, the emote `sad` and the halt mood of the world pane](ADR-119-sad-pose-and-halt-mood.md) | Accepted |
+| 120 | [The level world takes the free screen height (`useFitWorldHeight`)](ADR-120-level-world-fits-the-free-screen-height.md) | Accepted |
+| 121 | [One suggested station for the start page and the path map; „Zu meinem Panda“](ADR-121-one-suggestion-for-start-page-and-map.md) | Accepted |
+| 122 | [Small popups are disclosures that `useDismiss` closes](ADR-122-small-popups-are-disclosures.md) | Accepted |
+| 123 | [The slim guide bar folds per visit; its explanation is shown once per profile](ADR-123-slim-guide-bar.md) | Accepted |
+| 124 | [Rule labels are chips, measured and laid out together so they avoid each other](ADR-124-rule-labels-laid-out-together.md) | Accepted |
+| 125 | [The state diagram fits its measured content between 65 % and 160 %](ADR-125-diagram-fits-its-measured-content.md) | Accepted |
+| 126 | [„Super, geschafft!“ is a non-modal panel that waits for the panda](ADR-126-completion-panel-waits-for-the-panda.md) | Accepted |
 
 ## How to write an ADR
 

@@ -4,7 +4,7 @@
 // in the other world, fix the program, pass all worlds, see the progress, reload, reopen, export and
 // import the level and reproduce the solution. Android follows in M8.
 import { expect, test, type Page } from '@playwright/test'
-import { appendAction, clickCell, openWorldEditor, changeAction } from './support'
+import { appendAction, clickCell, openWorldEditor, changeAction, mainNavLink } from './support'
 
 const narrow = (page: Page) => (page.viewportSize()?.width ?? 0) < 1024
 
@@ -91,8 +91,10 @@ test('the continuous acceptance run of the web version', async ({ page }) => {
   await appendAction(page, 2, 'Zustand 2', 'move')
   await target(page, 2, 'Zustand 2').selectOption({ label: 'Zustand 2' })
 
-  // 5. Main world passes.
-  expect(await testWorld(page, 'Hauptgarten')).toContain('Bestanden!')
+  // 5. Main world passes; the copy does not yet, so the level is not done (PD-051, PD-064).
+  const partial = await testWorld(page, 'Hauptgarten')
+  expect(partial).toContain('Noch nicht ganz!')
+  expect(partial).toContain('„Hauptgarten“ nach 7 Schritten geschafft')
 
   // 6. Single step and step back in the debugger.
   await page.locator('.level-stage').getByRole('button', { name: 'Zurücksetzen' }).click()
@@ -144,7 +146,7 @@ test('the continuous acceptance run of the web version', async ({ page }) => {
   const review = page.getByRole('region', { name: 'Import prüfen' })
   await expect(review).toContainText('Level „Abnahmelauf“ – neu')
   await review.getByRole('button', { name: 'Importieren' }).click()
-  await page.getByRole('link', { name: 'Lernen', exact: true }).click()
+  await (await mainNavLink(page, 'Lernen')).click()
   await page.getByRole('link', { name: /^Abnahmelauf/ }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Abnahmelauf' })).toBeVisible()
   // The program of the level is stored with the learner's work and is reused for the same level.

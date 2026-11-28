@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="96" viewBox="8 4 88 96">
+  <title>Ballerina-Panda, Blick nach Norden, ist traurig</title>
+  <defs><clipPath id="pg-body"><ellipse cx="50" cy="73" rx="25" ry="18" fill="#000"/></clipPath><clipPath id="pg-head"><ellipse cx="50" cy="45" rx="33" ry="28" fill="#000"/></clipPath></defs>
+  <ellipse cx="50" cy="95.5" rx="28" ry="4.5" fill="#3b2f2a" opacity="0.16"/>
+  <g stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round"><ellipse cx="35" cy="88" rx="10" ry="7" fill="#2d2b31"/><ellipse cx="65" cy="88" rx="10" ry="7" fill="#2d2b31"/><ellipse cx="28" cy="70" rx="7.5" ry="11" fill="#2d2b31" transform="rotate(25 28 70)"/><ellipse cx="72" cy="70" rx="7.5" ry="11" fill="#2d2b31" transform="rotate(-25 72 70)"/><ellipse cx="50" cy="73" rx="25" ry="18" fill="#f7c9d8"/><circle cx="26" cy="22" r="11" fill="#2d2b31"/><circle cx="74" cy="22" r="11" fill="#2d2b31"/></g>
+  <path d="M20 78 Q50 71 80 78 L84 84 Q79 89 74 86 Q69 91 62 87 Q56 92 50 88 Q44 92 38 87 Q31 91 26 86 Q21 89 16 84 Z" fill="#fde3ec" stroke="#3b2f2a" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M19 81 Q50 87 81 81" fill="none" stroke="#e9a6bf" stroke-width="1.4" stroke-linejoin="round"/>
+  <g stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round"><ellipse cx="50" cy="45" rx="33" ry="28" fill="#fbf8f2"/><circle cx="50" cy="85.5" r="5" fill="#f7c9d8"/></g>
+  <ellipse cx="50" cy="51" rx="20" ry="12" fill="#ece5d8" opacity="0.55"/>
+  <path d="M41 20 L43 12.5 L46.5 17 L50 9.5 L53.5 17 L57 12.5 L59 20 Q50 17.5 41 20 Z" fill="#f4c542" stroke="#b88a1c" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="50" cy="14.5" r="1.7" fill="#e85d8a"/>
+</svg>

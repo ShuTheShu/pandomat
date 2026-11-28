@@ -5,6 +5,7 @@ import type { CSSProperties } from 'react'
 import { t } from '../i18n'
 import { SPRITE_URLS } from '../render/sprite-urls'
 import { SPRITE_METRICS, type SpriteId } from '../render/sprites'
+import { ContinueButton } from './ContinueButton'
 import { usePandaSprite } from './panda-sprite'
 import { Wordmark } from './Wordmark'
 
@@ -68,6 +69,7 @@ export function HomeHero() {
       </h1>
       <p className="hero-slogan">{t('app.slogan')}</p>
       <p className="hero-subtitle">{t('app.tagline')}</p>
+      <ContinueButton />
     </section>
   )
 }

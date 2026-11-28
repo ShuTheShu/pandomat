@@ -24,6 +24,7 @@ The scales are **normative design targets**; on small displays the agent may cha
 - South: face and **both eyes visible**; unmistakable compared with north.
 - West: consistently mirrored east view (without stylistic jumps).
 - Always the same size when rotating; no deformation and no unexpected change of direction.
+- **Poses** (ADR-068, ADR-119): rest, two walking steps, bending, joy and, since PD-056, **sad** – head a little lower, eyes looking down with sad eyebrows, a frown and a tear (south and east views; the north view shows the lowered head from behind). All poses share the box of the rest pose, in every outfit. Above the sad panda a small grey rain cloud with two drops makes the mood readable from behind too; it is drawn by the renderer, not part of the sprite.
 - **Outfits** (PD-042, ADR-109): „Ninja“, „Karate“ and „Panda-Mädchen“ (blossom at the ear, eyelashes) dress the same panda. Clothes lie on top of the body and head (clipped to their outlines, plus a few short bands such as the headband ends); the box, anchor, poses and size stay those of the classic panda, and the south view keeps the face with both eyes. No weapons.
 
 ## Blossom / picking up / putting down

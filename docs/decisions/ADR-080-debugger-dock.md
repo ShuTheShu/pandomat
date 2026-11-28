@@ -1,6 +1,6 @@
 # ADR-080: The debugger is a dock at the bottom edge
 
-**Status:** Accepted (2026-11-26; feedback of the project owner on `1.0.0-rc.1`, implementation details by the coding agent)  
+**Status:** Accepted (2026-11-26; feedback of the project owner on `1.0.0-rc.1`, implementation details by the coding agent); amended by ADR-117 (2026-11-28)  
 **Applies to:** Pandomat v1
 
 ## Context
@@ -8,7 +8,7 @@ Feedback of the project owner (2026-11-26): the debugger sits at the very bottom
 
 ## Decision
 - **Wide screens (from 1024 px, sandbox and levels):**
-  - the debugger is a **compact dock** that sticks to the bottom edge (`position: sticky`). It contains controls, status, step, state, last rule, sensor values, action, history and, in the sandbox, speed and step limit;
+  - the debugger is a **compact dock** that sticks to the bottom edge (`position: sticky`). It contains controls, status, step, state, last rule, sensor values, action, history and, in the sandbox, speed and step limit; *amended by ADR-117:* one row with controls, verdict or status and step, the rest behind „Mehr“;
   - the **program column** on the right sticks at the top and scrolls internally if needed. Its height leaves room for the dock, which publishes its height as `--dock-height`;
   - world on the left, program on the right and debugger at the bottom are visible at the same time;
   - on a single step only the program column scrolls to the rule just used, never the page.
@@ -30,3 +30,4 @@ Feedback of the project owner (2026-11-26): the debugger sits at the very bottom
 
 ## History
 - Split from ADR-038 on 2026-11-26.
+- 2026-11-28: amended by ADR-117 (PD-052): the dock is one row with the controls, the verdict or run status and the step; field, state, rule, sensors, actions and history wait behind „Mehr“.

@@ -330,6 +330,14 @@
   height: min(52vh, 32rem);
 }
 
+/* PD-057: on wide screens the world takes the height left on the screen (measured by
+   useFitWorldHeight), so the task, the world and its buttons fit on one screen. Flat beds may be
+   lower than the usual minimum. */
+.level-page .world-panel .world-canvas {
+  height: var(--fit-world-height, min(52vh, 32rem));
+  min-height: min(18rem, var(--fit-world-height, 18rem));
+}
+
 .level-page .simulation-world .world-editor-body {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -371,6 +379,11 @@
   border-radius: var(--radius-card);
   border: 3px solid;
   animation: result-in 320ms ease-out both;
+}
+
+/* Scrolled into view above the debugger dock with a little air (PD-052). */
+.result-banner {
+  scroll-margin-bottom: var(--space-3);
 }
 
 .result-banner.is-pass,
@@ -683,8 +696,9 @@
     font-size: 0.85rem;
   }
 
+  /* Status left, „Level neu beginnen“ and „Mehr“ right, in one row (PD-059). */
   .level-header .level-actions {
-    margin-left: 0;
+    margin-left: auto;
   }
 
   .task-description {
@@ -958,6 +972,49 @@
   filter: drop-shadow(0 2px 2px rgb(43 38 32 / 25%));
 }
 
+/* „Zu meinem Panda“ (PD-058): floats at the bottom while the panda's station is out of
+   sight and brings the learner back there. */
+.panda-finder {
+  position: fixed;
+  right: max(var(--space-3), env(safe-area-inset-right));
+  bottom: max(var(--space-3), env(safe-area-inset-bottom));
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--touch-target);
+  padding: 0.25rem var(--space-3) 0.25rem 0.35rem;
+  border: 2px solid var(--color-moss-dark);
+  border-radius: 999px;
+  background: var(--color-moss);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgb(43 38 32 / 28%);
+  cursor: pointer;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.panda-finder img {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.panda-finder:hover,
+.panda-finder:focus-visible {
+  transform: translateY(-2px);
+}
+
+.panda-finder.is-hidden {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(1rem);
+}
+
 /* The waiting panda bobs a little, like on the start page (PD-044). */
 @media (prefers-reduced-motion: no-preference) {
   .station-panda {
@@ -1107,6 +1164,22 @@
   width: 100%;
   max-width: 56rem;
   margin-inline: auto;
+}
+
+/* Wide screens (PD-057): task and help on the left, world and buttons on the right. */
+.direct-level.is-wide {
+  display: grid;
+  grid-template-columns: minmax(20rem, 28rem) minmax(0, 1fr);
+  align-items: start;
+  max-width: none;
+}
+
+.direct-level-side,
+.direct-level-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
 }
 
 .direct-play {
@@ -1435,4 +1508,256 @@
   border-style: dashed;
   border-color: var(--color-terracotta);
   color: var(--color-terracotta);
+}
+
+/* PD-063: „Super, geschafft!“ as a non-modal panel beside the world (a bottom
+   sheet on phones), with the happy panda, a leaf burst and the progress on the learning path. */
+.complete-dialog.is-panel {
+  position: fixed;
+  z-index: 60;
+  inset: auto;
+  top: 50%;
+  right: max(var(--space-3), calc((100vw - 110rem) / 2 + var(--space-3)));
+  width: min(26rem, calc(100vw - 2 * var(--space-3)));
+  max-height: calc(100vh - 2 * var(--space-3));
+  margin: 0;
+  overflow: auto;
+  transform: translateY(-50%);
+  box-shadow: 0 14px 44px rgb(40 50 30 / 32%);
+}
+
+.complete-dialog.is-panel[open] {
+  animation: celebration-panel-in 260ms ease-out;
+}
+
+.celebration-hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 7.5rem;
+  height: 7.5rem;
+  margin: 0 auto var(--space-1);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 55%, #dcebc8 56% 100%);
+}
+
+.celebration-panda {
+  position: relative;
+  z-index: 1;
+  width: 5.5rem;
+  height: 5.5rem;
+  object-fit: contain;
+  animation: celebration-hop 700ms ease-out 2;
+}
+
+.leaf-burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.leaf-burst .leaf {
+  --angle: 0deg;
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.7rem;
+  height: 1.5rem;
+  margin: -0.75rem 0 0 -0.35rem;
+  border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
+  background: linear-gradient(#7fb24a, var(--color-moss));
+  opacity: 0;
+  animation: leaf-fly 1100ms ease-out 150ms both;
+}
+
+.leaf-burst .leaf:nth-child(2) {
+  --angle: 45deg;
+  background: linear-gradient(#e9c64a, #c99a1f);
+}
+.leaf-burst .leaf:nth-child(3) {
+  --angle: 90deg;
+}
+.leaf-burst .leaf:nth-child(4) {
+  --angle: 135deg;
+  background: linear-gradient(#e9c64a, #c99a1f);
+}
+.leaf-burst .leaf:nth-child(5) {
+  --angle: 180deg;
+}
+.leaf-burst .leaf:nth-child(6) {
+  --angle: 225deg;
+  background: linear-gradient(#e9c64a, #c99a1f);
+}
+.leaf-burst .leaf:nth-child(7) {
+  --angle: 270deg;
+}
+.leaf-burst .leaf:nth-child(8) {
+  --angle: 315deg;
+  background: linear-gradient(#e9c64a, #c99a1f);
+}
+
+@keyframes leaf-fly {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--angle)) translateY(0) scale(0.4);
+  }
+
+  70% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateY(-5.5rem) rotate(40deg) scale(1);
+  }
+}
+
+@keyframes celebration-hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  40% {
+    transform: translateY(-0.6rem);
+  }
+}
+
+@keyframes celebration-panel-in {
+  from {
+    opacity: 0;
+    translate: 1.5rem 0;
+  }
+}
+
+.celebration-text h2 {
+  margin: 0 0 var(--space-1);
+  font-size: 1.6rem;
+  color: var(--color-moss-dark);
+}
+
+.celebration-text p {
+  margin: 0;
+}
+
+.celebration-progress {
+  margin-top: var(--space-3);
+  text-align: left;
+}
+
+.celebration-progress p {
+  margin: 0 0 var(--space-1);
+  font-weight: 700;
+  color: var(--color-moss-dark);
+}
+
+.path-bar {
+  position: relative;
+  display: block;
+  height: 0.75rem;
+  border-radius: 999px;
+  background: repeating-linear-gradient(90deg, #d9cdb4 0 0.5rem, #e8dec9 0.5rem 0.75rem);
+  overflow: hidden;
+}
+
+.path-bar-fill {
+  display: block;
+  height: 100%;
+  min-width: 0.75rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #7fb24a, var(--color-moss));
+}
+
+/* Phones: a compact bottom sheet; the panda sits beside the heading so the world above stays visible. */
+@media (max-width: 1023px) {
+  .complete-dialog.is-panel {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    max-width: none;
+    max-height: 62vh;
+    padding: var(--space-3);
+    border-width: 3px 0 0;
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: var(--space-3);
+    align-items: center;
+    text-align: left;
+    transform: none;
+  }
+
+  .complete-dialog.is-panel:not([open]) {
+    display: none;
+  }
+
+  .complete-dialog.is-panel[open] {
+    animation-name: celebration-sheet-in;
+  }
+
+  .complete-dialog.is-panel .celebration-hero {
+    width: 4.75rem;
+    height: 4.75rem;
+    margin: 0;
+  }
+
+  .complete-dialog.is-panel .celebration-panda {
+    width: 3.75rem;
+    height: 3.75rem;
+  }
+
+  .complete-dialog.is-panel .celebration-text h2 {
+    font-size: 1.3rem;
+  }
+
+  .complete-dialog.is-panel .celebration-text p {
+    font-size: 0.95rem;
+  }
+
+  .complete-dialog.is-panel .celebration-progress,
+  .complete-dialog.is-panel .complete-dialog-actions {
+    grid-column: 1 / -1;
+  }
+
+  .complete-dialog.is-panel .celebration-progress {
+    margin-top: var(--space-2);
+  }
+
+  .complete-dialog.is-panel .complete-dialog-actions {
+    margin-top: var(--space-2);
+  }
+}
+
+@keyframes celebration-sheet-in {
+  from {
+    translate: 0 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .complete-dialog.is-panel[open],
+  .celebration-panda {
+    animation: none;
+  }
+
+  .leaf-burst {
+    display: none;
+  }
+}
+
+.reduce-motion .complete-dialog.is-panel[open],
+.reduce-motion .celebration-panda {
+  animation: none;
+}
+
+.reduce-motion .leaf-burst {
+  display: none;
+}
+
+/* The bottom sheet scrolls the world into view; keep it below the sticky view tabs. */
+.level-stage .world-view {
+  scroll-margin-top: 4.5rem;
 }

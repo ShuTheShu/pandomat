@@ -6,6 +6,9 @@ import { formatDiagnostic, t } from '../../i18n'
 import { useSimulation, type LevelSessionStoreApi, type SimulationStoreApi } from '../../state/hooks'
 import { ACTION_ICONS, Icon } from '../icons'
 import { actionLabel } from '../program/labels'
+import type { Diagnostic } from '../../core/diagnostics'
+import { actionErrorText } from './criteria'
+import { Placed } from './Placed'
 
 export function DirectPlay({
   testCase,
@@ -84,9 +87,15 @@ export function DirectPlay({
       )}
       {error !== undefined && (
         <p className="error-text" role="alert">
-          {formatDiagnostic(error).title}: {formatDiagnostic(error).detail}
+          {formatDiagnostic(error).title}: <ErrorDetail error={error} />
         </p>
       )}
     </div>
   )
+}
+
+/** PD-055: a failed action relative to the panda; the cell only for screen readers. */
+function ErrorDetail({ error }: { readonly error: Diagnostic }) {
+  const near = actionErrorText(error, undefined)
+  return near === undefined ? formatDiagnostic(error).detail : <Placed value={near} />
 }

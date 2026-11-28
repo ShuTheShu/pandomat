@@ -14,6 +14,8 @@ import { newVersionAvailable, statusOf, type ProgressState, type ProgressStatus 
 import { usePandaSprite } from '../panda-sprite'
 import { Icon } from '../icons'
 import { taskTypeIcon, taskTypeLabel } from './StartBanner'
+import { PandaFinder } from './PandaFinder'
+import { suggestion } from './suggestion'
 import {
   connectorPath,
   layoutPath,
@@ -147,23 +149,6 @@ function walked(c: Connector, statusById: (id: string) => ProgressStatus | undef
   return c.toLevelId !== undefined && (statusById(c.toLevelId) ?? 'notStarted') !== 'notStarted'
 }
 
-/**
- * The suggested next station: the first main level not completed yet – or its introduction while
- * that is unread and the level not started (ADR-048). Stations are keyed `kind:levelId`.
- */
-function suggestedStation(levels: readonly Level[], progress: ProgressState): string | undefined {
-  const main = LEARN_PATH.flatMap((c) => c.levels).filter((l) => l.optional !== true)
-  const next = main
-    .map((entry) => levels.find((l) => l.id === entry.levelId))
-    .find((level) => level !== undefined && statusOf(progress, level.id, level.revision) !== 'completed')
-  if (next === undefined) return undefined
-  const unread =
-    lessonFor(next.id) !== undefined &&
-    !lessonSeen(next.id) &&
-    statusOf(progress, next.id, next.revision) === 'notStarted'
-  return `${unread ? 'lesson' : 'level'}:${next.id}`
-}
-
 /** A book station: the introduction before a level (ADR-046, ADR-048). */
 function LessonStation({
   node,
@@ -295,9 +280,10 @@ function Station({
 export function PathMap() {
   const library = useLevelLibrary((s) => s)
   const progress = useProgress((s) => s)
-  const suggested = suggestedStation(library.builtIn, progress)
+  const suggested = suggestion(library.builtIn, progress)?.key
   return (
     <div className="path-map">
+      <PandaFinder suggested={suggested} />
       {LAYOUT.map((chapterLayout, index) => {
         const { chapter, rows, nodes, connectors, decorations, margins } = chapterLayout
         const statusById = (id: string): ProgressStatus | undefined => {

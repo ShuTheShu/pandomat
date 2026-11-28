@@ -5,7 +5,8 @@
     "wordmarkStart": "Pando",
     "wordmarkEnd": "mat",
     "slogan": "Wenn … dann … Panda!",
-    "mainNavigation": "Hauptnavigation"
+    "mainNavigation": "Hauptnavigation",
+    "menu": "Menü"
   },
   "errorScreen": {
     "title": "Hoppla, hier ist etwas schiefgegangen",
@@ -330,6 +331,11 @@
     "learnHeading": "Lernen",
     "learnText": "Folge dem Gartenweg von Level zu Level: Erst steuerst du den Panda selbst, dann programmierst du ihn als Zustandsautomat. Tipps helfen, wenn du nicht weiterkommst.",
     "learnLink": "Lernpfad öffnen",
+    "continue": "Weiterspielen: Level {n} „{title}“",
+    "start": "Los geht's: Level {n} „{title}“",
+    "withLesson": "Zuerst kommt eine kurze Einführung.",
+    "continueChapter": "Kapitel {n}: {title}",
+    "allDone": "Alles geschafft! Zum Lernpfad",
     "createHeading": "Level erstellen",
     "createText": "Gestalte eigene Aufgaben mit mehreren Testgärten – ohne Anmeldung, für alle.",
     "createLink": "Level erstellen"
@@ -353,8 +359,8 @@
       "whiteBlossom": "Goldener Bambus"
     },
     "pandaGroup": "Panda drehen",
-    "rotateLeft": "Links drehen",
-    "rotateRight": "Rechts drehen",
+    "rotateLeft": "Panda links drehen",
+    "rotateRight": "Panda rechts drehen",
     "editGroup": "Bearbeiten",
     "undo": "Rückgängig",
     "redo": "Wiederholen",
@@ -464,6 +470,7 @@
     "columnTarget": "Folgezustand",
     "conditionFor": "{sensor} für {rule}",
     "targetFor": "Folgezustand für {rule}",
+    "continueWith": "weiter mit",
     "noActions": "keine Aktion",
     "addActionFor": "Weitere Aktion für {rule}",
     "addFirstActionFor": "Aktion für {rule}",
@@ -604,6 +611,17 @@
       "stepLimitExceeded": "Schrittlimit erreicht – kein normales Ende"
     },
     "statusLabel": "Status",
+    "verdict": {
+      "pass": "Geschafft",
+      "fail": "Ziel nicht erreicht",
+      "wordPass": "Urteil stimmt",
+      "wordFail": "Urteil stimmt nicht",
+      "limit": "Zu viele Schritte",
+      "error": "Fehler: {problem}"
+    },
+    "stepShort": "Schritt {step}",
+    "more": "Mehr",
+    "less": "Weniger",
     "discarded": "Programm oder Garten geändert: Der Debugger fängt wieder von vorn an.",
     "stepLabel": "Schritt",
     "stepValue": "{step} von höchstens {max}",
@@ -764,7 +782,7 @@
     "optionalWorld": "freiwilliger Zusatzgarten",
     "steps_one": "nach {count} Schritt",
     "steps_other": "nach {count} Schritten",
-    "notMet": "Nicht erfüllt: {goal}",
+    "notMet": "Noch nicht geschafft: {goal}",
     "debug": "„{world}“ debuggen",
     "completed": "Dein Programm besteht alle Pflichtgärten. Der Fortschritt ist gespeichert.",
     "useAsReference": "Als Referenzlösung übernehmen",
@@ -780,6 +798,7 @@
     },
     "result": {
       "passTitle": "Bestanden!",
+      "partialTitle": "Noch nicht ganz!",
       "passText": "Der Panda hat „{world}“ {steps} geschafft und ist normal stehen geblieben.",
       "failTitle": "Fast!",
       "failText": "Der Panda hat {steps} angehalten, aber noch nicht alle Ziele erreicht.",
@@ -817,6 +836,7 @@
     "stationNumber": "Level {n}:",
     "optionalBadge": "Knobel",
     "suggested": "als Nächstes empfohlen",
+    "findPanda": "Zu meinem Panda",
     "newVersionShort": "neue Version",
     "chapter": "Kapitel {n}",
     "chapterProgress": "{done} von {total} geschafft",
@@ -824,6 +844,7 @@
       "title": "Super, geschafft!",
       "text": "Du hast „{title}“ gelöst. Der Panda freut sich auf das nächste Level.",
       "stay": "Hier bleiben",
+      "progress": "{done} von {total} Leveln geschafft",
       "mainPath": "Hauptweg",
       "branchTitle": "Abzweigung zum Knobeln",
       "branchText": "Hier zweigt ein Knobel-Level ab. Es ist freiwillig und schwerer als der Hauptweg. Du kannst es jetzt ausprobieren oder später auf dem Lernpfad.",
@@ -856,6 +877,9 @@
     "custom": "Eigenes Level",
     "copyAsCustom": "Als eigenes Level kopieren",
     "edit": "Level bearbeiten",
+    "more": "Mehr",
+    "builtInHint": "Dieses Level kannst du nicht ändern. Eine Kopie kannst du frei bearbeiten.",
+    "customHint": "Dieses Level hast du selbst gebaut oder kopiert.",
     "worldHeading": "Testgarten „{world}“"
   },
   "criterion": {
@@ -878,6 +902,34 @@
     "kind": {
       "pink": "grüner",
       "white": "goldener"
+    }
+  },
+  "goal": {
+    "pandaAt": "Der Panda soll auf Feld {cells} stehen.",
+    "blossomAt": {
+      "single": "Auf Feld {cells} soll Bambus wachsen.",
+      "some_one": "Auf einem Feld fehlt noch Bambus: {cells}.",
+      "some_other": "Auf {count} Feldern fehlt noch Bambus: {cells}."
+    },
+    "blossomOfKindAt": {
+      "single": "Auf Feld {cells} soll {kind} Bambus wachsen.",
+      "some_one": "Auf einem Feld fehlt noch {kind} Bambus: {cells}.",
+      "some_other": "Auf {count} Feldern fehlt noch {kind} Bambus: {cells}."
+    },
+    "bonsaiAt": {
+      "single": "Der Bonsai soll auf Feld {cells} stehen.",
+      "some_one": "Auf einem Feld fehlt noch ein Bonsai: {cells}.",
+      "some_other": "Auf {count} Feldern fehlt noch ein Bonsai: {cells}."
+    },
+    "cell": "{x} | {y}",
+    "field": "({x} | {y})",
+    "where_one": "(Feld {cells})",
+    "where_other": "(Felder {cells})",
+    "near": {
+      "BLOCKED_BY_ROCK": "Vor dem Panda liegt ein Felsen. Er kann nicht vorwärts gehen.",
+      "CANNOT_PUSH_BONSAI": "Der Bonsai vor dem Panda lässt sich nicht schieben. Dahinter ist kein Platz.",
+      "NO_BLOSSOM_HERE": "Unter dem Panda wächst kein Bambus. Er kann hier nichts ernten.",
+      "BLOSSOM_ALREADY_PRESENT": "Unter dem Panda wächst schon Bambus. Ein zweiter passt nicht hin."
     }
   },
   "create": {
@@ -1199,6 +1251,8 @@
     "tutorialDone": "Geschafft! Du hast das Programm Schritt für Schritt gebaut. Im nächsten Level baust du ein ähnliches Programm allein.",
     "allDone": "Geschafft! Du hast alles erledigt, und das Level ist gelöst.",
     "progress": "Schritt {n} von {total}",
+    "barIntro": "Der gelbe Rahmen zeigt, wo du klickst. Der blaue Kasten sagt, was du tust.",
+    "collapse": "Kleiner",
     "goTo": {
       "table": "Zur Tabelle",
       "debugger": "Zum Debugger",
@@ -1351,8 +1405,7 @@
     "heading": "Hilfe",
     "question": "Wobei brauchst du Hilfe?",
     "choose": "Wähle eine Frage. Die Antwort erscheint hier.",
-    "intro": "So hilft dir „Hilfe“: Wähle, wobei du Hilfe brauchst. „Ich komme gar nicht weiter“ zeigt dir immer den nächsten Schritt. Der gelbe Rahmen zeigt, wo du klicken musst, und daneben steht, was du tun sollst.",
-    "introClose": "Mit dem X oben rechts schließt du die Hilfe. Der Knopf „Hilfe“ holt sie jederzeit zurück, auch in den nächsten Leveln.",
+    "introShort": "Wähle eine Frage. „Ich komme gar nicht weiter“ zeigt dir den nächsten Schritt.",
     "topic": {
       "task": "Was muss ich nochmal tun?",
       "hint": "Gib mir einen Tipp",

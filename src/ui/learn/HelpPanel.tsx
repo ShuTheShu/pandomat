@@ -2,7 +2,7 @@
 // "Was muss ich jetzt tun?" side by side, a single "Hilfe" asks what the learner needs:
 // the task in other words, a tip, the next step, and – when it applies – why a test failed or what an
 // error means. "Anleitung" levels and the demo keep their step-by-step card.
-import { useEffect } from 'react'
+import { useEffect, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { helpTopics, situational, stuckHelp, type HelpTopic } from '../../core/help'
 import { testCasesOf } from '../../core/level'
 import { levelMode, taskType, type Level } from '../../core/types'
@@ -23,10 +23,12 @@ import { answerText } from './QuestionCard'
 import { currentAutomaton, programReport } from '../../state/program-editor'
 import { statusOf } from '../../state/progress'
 import { Icon } from '../icons'
-import { describeDiagnostic } from '../program/labels'
+import { describeDiagnostic, runErrorAt } from '../program/labels'
 import { AcceptorHelpBody, ProgramHelpBody } from '../program/ProgramHelp'
-import { criterionText } from './criteria'
-import { GuideHighlight, GuidePanel } from './GuidePanel'
+import { actionErrorText, unmetGoalTexts } from './criteria'
+import { Placed } from './Placed'
+import { guideBarIntroSeen } from '../../state/guide-bar'
+import { CollapseChip, GuideHighlight, GuidePanel } from './GuidePanel'
 import { verdictDetail } from './LevelStage'
 import '../styles/guide.css'
 
@@ -94,13 +96,115 @@ function useSituation(level: Level, session: LevelSessionStoreApi, program: Prog
   return { automaton, result, programErrors, topics, direct }
 }
 
+/** Slim guide (PD-060): whether the full help is open and how the bar opens and folds it. */
+interface Fold {
+  readonly expanded: boolean
+  readonly toggle: (next: boolean) => void
+  /** The one-line explanation of the bar, only the first time a guide runs. */
+  readonly intro: boolean
+}
+
+function useFold(wide: boolean, guided: boolean): Fold {
+  const [expanded, setExpanded] = useState(false)
+  const [intro] = useState(() => guided && !guideBarIntroSeen())
+  const toggle = (next: boolean) => {
+    setExpanded(next)
+    // Keep the keyboard focus on the control that opens or folds the help.
+    const selector = !next
+      ? '.guide-bar .guide-chip'
+      : wide
+        ? '.guide-panel .guide-chip'
+        : '.guide-sheet .guide-chip'
+    requestAnimationFrame(() => {
+      document.querySelector<HTMLElement>(selector)?.focus()
+    })
+  }
+  return { expanded, toggle, intro }
+}
+
+/**
+ * PD-060: the open help on phones and tablets is a bottom sheet over the page instead of a card
+ * that pushes the table down. Escape folds it.
+ */
+function Sheet({
+  wide,
+  onClose,
+  handle,
+  children,
+}: {
+  readonly wide: boolean
+  readonly onClose: () => void
+  readonly handle?: ReactNode
+  readonly children: ReactNode
+}) {
+  if (wide)
+    return (
+      <>
+        {handle}
+        {children}
+      </>
+    )
+  return (
+    <>
+      {handle}
+      <div
+        className="guide-sheet"
+        onKeyDown={(e: KeyboardEvent) => {
+          if (e.key === 'Escape') onClose()
+        }}
+      >
+        {children}
+      </div>
+    </>
+  )
+}
+
 export function HelpPanel(props: Props) {
   const { level, session, program, simulation, view, wide } = props
   const guide = level.guide
   const guideHidden = useLevelSession(session, (s) => s.guideHidden)
-  // The demo and "Anleitung" levels show their steps all the time (PD-013, ADR-045), unless the
-  // learner hid the guide to try alone (ADR-102); then the level has the usual „Hilfe“.
-  if (guide !== undefined && (props.demo === true || (guide.mode === 'tutorial' && !guideHidden)))
+  const fold = useFold(wide, guide !== undefined)
+  // "Anleitung" levels show their steps all the time (PD-013, ADR-045), unless the learner hid the
+  // guide to try alone (ADR-102). PD-060: in a slim bar with the step in the bubble.
+  if (guide !== undefined && props.demo !== true && guide.mode === 'tutorial' && !guideHidden) {
+    const shared = {
+      level,
+      guide,
+      session,
+      program,
+      simulation,
+      view,
+      wide,
+      ...(props.offerDemo === undefined ? {} : { offerDemo: props.offerDemo }),
+    }
+    const bar = (expanded: boolean) => (
+      <GuidePanel
+        {...shared}
+        bar={{
+          expanded,
+          intro: fold.intro,
+          onToggle: () => {
+            fold.toggle(!fold.expanded)
+          },
+          onClose: () => {
+            session.getState().hideGuide()
+          },
+          closeLabel: t('guide.hide'),
+        }}
+      />
+    )
+    if (!fold.expanded) return bar(false)
+    const collapse = () => {
+      fold.toggle(false)
+    }
+    return (
+      <Sheet wide={wide} onClose={collapse} {...(wide ? {} : { handle: bar(true) })}>
+        <GuidePanel {...shared} onCollapse={collapse} />
+      </Sheet>
+    )
+  }
+  // The demo plays with its own card (pause and stop); it is not folded.
+  if (guide !== undefined && props.demo === true)
     return (
       <GuidePanel
         level={level}
@@ -111,14 +215,14 @@ export function HelpPanel(props: Props) {
         view={view}
         wide={wide}
         {...(props.offerDemo === undefined ? {} : { offerDemo: props.offerDemo })}
-        demo={props.demo === true}
+        demo
       />
     )
-  return <Help {...props} />
+  return <Help {...props} fold={fold} />
 }
 
-function Help(props: Props) {
-  const { level, session, program, introduce } = props
+function Help(props: Props & { readonly fold: Fold }) {
+  const { level, session, program, introduce, fold, wide } = props
   const open = useLevelSession(session, (s) => s.helpOpen) || introduce === true
   const chosen = useLevelSession(session, (s) => s.helpTopic)
   const levelDone = useProgress((s) => statusOf(s, level.id, level.revision) === 'completed')
@@ -140,6 +244,38 @@ function Help(props: Props) {
     session.getState().askHelp(next)
   }
   const urgent = topics.find(situational)
+  // PD-060: "Ich komme gar nicht weiter" with a guide folds the help into the slim bar; the step
+  // stands in the bubble next to the element.
+  const guideStuck =
+    stuckHelp({ guide: level.guide !== undefined, hints: level.hints?.length ?? 0 }) === 'guide'
+  const guideRuns = open && topic === 'stuck' && guideStuck
+  const close = () => {
+    session.getState().closeHelp()
+    if (introduce === true) onboarding().getState().finish()
+  }
+  const bar = (expanded: boolean) =>
+    level.guide === undefined ? null : (
+      <GuidePanel
+        level={level}
+        guide={level.guide}
+        session={session}
+        program={program}
+        simulation={props.simulation}
+        view={props.view}
+        wide={wide}
+        {...(props.offerDemo === undefined ? {} : { offerDemo: props.offerDemo })}
+        bar={{
+          expanded,
+          intro: fold.intro,
+          onToggle: () => {
+            fold.toggle(!fold.expanded)
+          },
+          onClose: close,
+          closeLabel: t('guide.close'),
+        }}
+      />
+    )
+  if (guideRuns && !fold.expanded) return bar(false)
 
   if (!open) {
     return (
@@ -162,6 +298,7 @@ function Help(props: Props) {
           {...(props.prominent === true ? { 'aria-describedby': `help-request-${level.id}` } : {})}
           onClick={() => {
             session.getState().askHelp()
+            fold.toggle(true)
           }}
         >
           <Icon name="help" />
@@ -189,27 +326,29 @@ function Help(props: Props) {
     )
   }
 
-  return (
+  const collapse = () => {
+    fold.toggle(false)
+  }
+  const panel = (
     <section className="guide-panel help-panel" aria-labelledby="help-heading">
       <header className="guide-header">
         <h2 id="help-heading">{t('levelHelp.heading')}</h2>
-        <button
-          type="button"
-          className="mini-button"
-          aria-label={t('guide.close')}
-          title={t('guide.close')}
-          onClick={() => {
-            session.getState().closeHelp()
-            if (introduce === true) onboarding().getState().finish()
-          }}
-        >
-          <Icon name="close" />
-        </button>
+        <span className="guide-header-actions">
+          {guideRuns && <CollapseChip onCollapse={collapse} />}
+          <button
+            type="button"
+            className="mini-button"
+            aria-label={t('guide.close')}
+            title={t('guide.close')}
+            onClick={close}
+          >
+            <Icon name="close" />
+          </button>
+        </span>
       </header>
       {introduce === true && (
         <div className="guide-intro">
-          <p>{t('levelHelp.intro')}</p>
-          <p>{t('levelHelp.introClose')}</p>
+          <p>{t('levelHelp.introShort')}</p>
         </div>
       )}
       <p className="help-question-label" id="help-questions">
@@ -224,6 +363,8 @@ function Help(props: Props) {
             aria-pressed={x === topic}
             onClick={() => {
               ask(x)
+              // The guide takes over: fold the help into the slim bar (PD-060).
+              if (x === 'stuck' && guideStuck) fold.toggle(false)
             }}
           >
             {topicLabel(x, level)}
@@ -238,6 +379,17 @@ function Help(props: Props) {
         )}
       </div>
     </section>
+  )
+  // Levels without a guide keep the card as it is; guide levels open it as a sheet on phones.
+  if (level.guide === undefined) return panel
+  return (
+    <Sheet
+      wide={wide}
+      onClose={guideRuns ? collapse : close}
+      {...(guideRuns && !wide ? { handle: bar(true) } : {})}
+    >
+      {panel}
+    </Sheet>
   )
 }
 
@@ -442,10 +594,14 @@ function Why(props: Props & { readonly result: TestCaseResult; readonly direct: 
         <>
           <p className="help-text">{t('levelHelp.why.fail')}</p>
           <ul className="help-list">
-            {result.failedCriteria.map((f) => {
-              const c = testCase?.successCriteria.all[f.index]
-              return <li key={f.index}>{c === undefined ? f.type : criterionText(c)}</li>
-            })}
+            {unmetGoalTexts(
+              result.failedCriteria.flatMap((f) => testCase?.successCriteria.all[f.index] ?? []),
+              testCase?.successCriteria.all ?? [],
+            ).map((line) => (
+              <li key={line.text}>
+                <Placed value={line} />
+              </li>
+            ))}
           </ul>
         </>
       )}
@@ -499,15 +655,20 @@ function ErrorAnswer(props: Props & { readonly situation: ReturnType<typeof useS
         </ul>
       </>
     )
+  // PD-055: a failed action relative to the panda, the cell only for screen readers.
+  const near =
+    result?.diagnostic === undefined
+      ? undefined
+      : actionErrorText(result.diagnostic, runErrorAt(automaton, result.diagnostic))
   const detail =
     result?.diagnostic === undefined
       ? t('learn.result.errorText')
-      : describeDiagnostic(automaton, result.diagnostic).detail
+      : (near ?? describeDiagnostic(automaton, result.diagnostic).detail)
   const debugText = t('guide.run.debug')
   return (
     <>
       <p className="help-text">
-        {t('levelHelp.error.run')} {detail}
+        {t('levelHelp.error.run')} {typeof detail === 'string' ? detail : <Placed value={detail} />}
       </p>
       <p className="help-text">{t('learn.result.errorHint')}</p>
       {!situation.direct && <DebugPointer {...props} text={debugText} />}

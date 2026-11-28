@@ -6,7 +6,7 @@ import type { PandaOutfit } from '../core/outfits'
 export const PANDA_VIEWS = ['north', 'east', 'south'] as const
 export type PandaView = (typeof PANDA_VIEWS)[number]
 /** Poses of the panda sprites (tools/generate-panda-sprites.mjs); `idle` is the plain view. */
-export const PANDA_POSES = ['idle', 'stepA', 'stepB', 'bend', 'happy'] as const
+export const PANDA_POSES = ['idle', 'stepA', 'stepB', 'bend', 'happy', 'sad'] as const
 export type PandaPose = (typeof PANDA_POSES)[number]
 export type PandaSpriteId = `panda-${PandaView}` | `panda-${PandaView}-${Exclude<PandaPose, 'idle'>}`
 

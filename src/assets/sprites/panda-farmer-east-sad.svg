@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="96" viewBox="8 4 88 96">
+  <title>Reisbauer-Panda, Blick nach Osten, ist traurig</title>
+  <defs><clipPath id="pg-body"><ellipse cx="47" cy="73" rx="24" ry="18" fill="#000"/></clipPath><clipPath id="pg-head"><ellipse cx="55" cy="45" rx="31" ry="27" fill="#000"/></clipPath></defs>
+  <ellipse cx="50" cy="95.5" rx="28" ry="4.5" fill="#3b2f2a" opacity="0.16"/>
+  <g stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round"><ellipse cx="38" cy="88" rx="10" ry="7" fill="#2d2b31"/><ellipse cx="40" cy="71" rx="6.5" ry="10" fill="#2d2b31" transform="rotate(20 40 71)"/><circle cx="24" cy="72" r="5.5" fill="#4a73b3"/><ellipse cx="47" cy="73" rx="24" ry="18" fill="#4a73b3"/><ellipse cx="60" cy="88" rx="10" ry="7" fill="#2d2b31"/></g>
+  <g clip-path="url(#pg-body)"><path d="M60 67 L60 93" fill="none" stroke="#2d4f86" stroke-width="2" stroke-linejoin="round"/></g>
+  <circle cx="60" cy="77" r="1.7" fill="#e9eef6" stroke="#2d4f86" stroke-width="1" stroke-linejoin="round"/>
+  <circle cx="60" cy="85" r="1.7" fill="#e9eef6" stroke="#2d4f86" stroke-width="1" stroke-linejoin="round"/>
+  <g stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round"><ellipse cx="58" cy="72" rx="7" ry="11" fill="#2d2b31" transform="rotate(-15 58 72)"/></g>
+  <g stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round"><circle cx="62" cy="19" r="9.5" fill="#2d2b31"/><circle cx="42" cy="22" r="11" fill="#2d2b31"/><ellipse cx="55" cy="45" rx="31" ry="27" fill="#fbf8f2"/></g>
+  <circle cx="42" cy="22" r="5" fill="#55505a"/>
+  <ellipse cx="69" cy="47" rx="7.5" ry="10.5" fill="#2d2b31" transform="rotate(-28 69 47)"/>
+  <circle cx="70" cy="45" r="4.4" fill="#ffffff"/>
+  <circle cx="71.2" cy="47" r="2.5" fill="#2d2b31"/>
+  <circle cx="70.1" cy="45.9" r="1" fill="#ffffff"/>
+  <path d="M64 31 L74 34" fill="none" stroke="#2d2b31" stroke-width="2.6" stroke-linecap="round"/>
+  <ellipse cx="84" cy="54" rx="4" ry="3" fill="#2d2b31"/>
+  <path d="M77 62 Q80.5 58.5 84 61.5" fill="none" stroke="#2d2b31" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="72" cy="58" r="4.2" fill="#f2a1b3" opacity="0.7"/>
+  <path d="M54 9 L94 29 Q54 36 14 29 Z" fill="#dcc07a" stroke="#3b2f2a" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M54 9 L34 31.5 M54 9 L54 33.5 M54 9 L74 31.5 M28 22 Q54 27 80 22 M41 15.5 Q54 18 67 15.5" fill="none" stroke="#a8853f" stroke-width="1.2" stroke-linejoin="round"/>
+  <circle cx="54" cy="9" r="1.8" fill="#a8853f"/>
+  <path d="M67 55 C70.8 60.2 71.4 63.2 67 64.6 C62.6 63.2 63.2 60.2 67 55 Z" fill="#7cc4ee" stroke="#3b2f2a" stroke-width="1.2" stroke-linejoin="round"/>
+</svg>

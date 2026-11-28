@@ -1,6 +1,6 @@
 # ADR-047: One „Hilfe“ (Help) button per level that asks what kind of help is needed
 
-**Status:** Accepted (2026-11-26, after several feedback rounds on 2026-11-26; wishes and decisions of the project owner, implementation details by the coding agent – implements PD-017; amended by ADR-102 on 2026-11-26)  
+**Status:** Accepted (2026-11-26, after several feedback rounds on 2026-11-26; wishes and decisions of the project owner, implementation details by the coding agent – implements PD-017; amended by ADR-102 on 2026-11-26); amended by ADR-123 (2026-11-28)  
 **Applies to:** Pandomat v1
 
 ## Context
@@ -33,7 +33,7 @@ Later the owner asked that the program help become a question in „Hilfe“ as 
 - The situation questions („Warum klappt es nicht?“, „Erkläre den Fehler“) come first and are highlighted in color. While the help is closed, the matching question appears as its own button next to „Hilfe“.
 - A question that no longer fits (the error is fixed) is no longer answered.
 - **Session:** `helpOpen` and `helpTopic` replace `guideOpen`. `askHelp(topic)` opens the help. The first „Gib mir einen Tipp“ reveals the first hint. „Ich komme gar nicht weiter“ without a guide reveals all hints up to the last.
-- **Guide levels and the demo** keep their step card (PD-013, ADR-041, ADR-086). *Amended by ADR-102:* while the learner has hidden the guide of a guide level, the level shows this „Hilfe“ with the extra button „Anleitung zeigen“. The first visit of the first program level opens the help by itself (first-run tour, ADR-059).
+- **Guide levels and the demo** keep their step card (PD-013, ADR-041, ADR-086). *Amended by ADR-123:* guide levels show a slim bar instead; the demo keeps its card. *Amended by ADR-102:* while the learner has hidden the guide of a guide level, the level shows this „Hilfe“ with the extra button „Anleitung zeigen“. The first visit of the first program level opens the help by itself (first-run tour, ADR-059).
 - „Tipp anzeigen“ in the task is removed. The task keeps „Einführung noch einmal ansehen“ (View introduction again) and „Vorführung ansehen“ (Watch demo).
 - The help above the program is not sticky; it scrolls with the page (the step text is at the control anyway). Guide and demo stay at the top.
 
@@ -78,3 +78,4 @@ Later the owner asked that the program help become a question in „Hilfe“ as 
 - **2026-11-26 (ADR-048):** the program help becomes a question in „Hilfe“ in levels and stays below the program only in the sandbox; the help above the program is no longer sticky, because with questions and answers it was taller than a landscape tablet and permanently covered the table (found by the E2E suite in the profile "tablet landscape").
 - Merged on 2026-11-26 from ADR-038 (help part), ADR-041 (button), ADR-044, ADR-045 (help size and table text) and ADR-048 (program help question, not sticky). Split out on 2026-11-26: the three ways out of the introduction → ADR-046.
 - **2026-11-26 (ADR-102):** a guide level with its guide hidden falls back to „Hilfe“ plus „Anleitung zeigen“ (tester feedback #13).
+- 2026-11-28: amended by ADR-123 (PD-060): guide levels and „Ich komme gar nicht weiter“ with a guide show a slim bar instead of the step card; below 1024 px the opened help of a level with a guide is a bottom sheet.

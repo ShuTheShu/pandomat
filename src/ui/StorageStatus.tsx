@@ -3,12 +3,16 @@
 import { formatTime, t } from '../i18n'
 import { storageController, useAppUpdate, useStorage } from '../state/hooks'
 import { formatRoute } from '../state/navigation'
-import { Icon } from './icons'
+import { Icon, type IconName } from './icons'
 
+// Quiet chrome (PD-059): the save status is a small cloud icon with a tooltip and an
+// accessible text; only problems stay visible as words. The backup notice is shown on the pages
+// where backups live (settings, projects), not on every page.
 export function SaveIndicator() {
   const mode = useStorage((s) => s.mode)
   const status = useStorage((s) => s.status)
   const lastSavedAt = useStorage((s) => s.lastSavedAt)
+  const problem = mode !== 'writable' || status === 'error'
   const text =
     mode === 'readOnly'
       ? t('storage.indicator.readOnly')
@@ -21,18 +25,33 @@ export function SaveIndicator() {
               ? t('storage.indicator.ready')
               : t('storage.indicator.saved', { time: formatTime(lastSavedAt) })
             : t('storage.indicator.saving')
+  const icon: IconName = problem ? 'cloudOff' : status === 'saved' ? 'cloudCheck' : 'cloudSync'
   return (
-    <p className={`save-indicator status-${mode === 'writable' ? status : mode}`} role="status">
-      {text}
+    <p
+      className={`save-indicator status-${mode === 'writable' ? status : mode}${problem ? ' is-problem' : ''}`}
+      role="status"
+      title={text}
+    >
+      <Icon name={icon} />
+      <span className={problem ? 'save-indicator-text' : 'visually-hidden'}>{text}</span>
     </p>
   )
 }
 
-export function StorageNotices() {
+interface NoticeProps {
+  /** The backup notice appears only where backups are made (settings, projects). */
+  readonly showBackupNotice: boolean
+  /** On the settings page itself the link to the settings is left out. */
+  readonly linkToSettings: boolean
+}
+
+export function StorageNotices({ showBackupNotice, linkToSettings }: NoticeProps) {
   const mode = useStorage((s) => s.mode)
   const dismissed = useStorage((s) => s.dataNoticeDismissed)
   const databaseVersion = useStorage((s) => s.databaseVersion)
-  const settings = <a href={formatRoute({ area: 'settings' })}>{t('storage.toSettings')}</a>
+  const settings = linkToSettings ? (
+    <a href={formatRoute({ area: 'settings' })}>{t('storage.toSettings')}</a>
+  ) : null
   if (mode === 'readOnly')
     return (
       <div className="notice storage-notice" role="alert">
@@ -49,7 +68,7 @@ export function StorageNotices() {
         </p>
       </div>
     )
-  if (mode !== 'writable' || dismissed) return null
+  if (mode !== 'writable' || dismissed || !showBackupNotice) return null
   return (
     <div className="notice storage-notice">
       <p>

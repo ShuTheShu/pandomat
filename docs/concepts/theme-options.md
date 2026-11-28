@@ -29,7 +29,7 @@ Feedback reached the project owner that boys aged 10 to 12 do not want to collec
 | Area | Today | Effect on a change |
 |---|---|---|
 | Engine and files | Neutral identifiers: `pickBlossom`, `onBlossom`, `bonsais`, `blossoms`, kinds `pink`/`white` | None. PD-038 already set the rule: identifiers, file types, routes and level ids never change for wording. |
-| Sprites | 15 panda sprites (3 views × 5 poses; west is mirrored), blossom pink and white, bonsai, rock; one catalogue in `src/render/sprites.ts` | Swap files or make the catalogue per theme |
+| Sprites | 18 panda sprites per outfit (3 views × 6 poses since PD-056; west is mirrored), blossom pink and white, bonsai, rock; one catalogue in `src/render/sprites.ts` | Swap files or make the catalogue per theme |
 | World colours | `COLORS` in `src/render/world-renderer.ts` (sand, grid, edge, paw trail) | Swap values or make them per theme |
 | UI texts | `src/i18n/locales/de.json` through keys: 186 of 738 prose strings name panda, blossom, bonsai, rock, garden or bed | Labels are one key each; prose needs rewriting |
 | Learning content | German prose inline in `src/content/*.json` and `builtin-levels.json`: 505 of 896 prose strings name the theme. Guide steps and hints quote labels literally („Wähle ‚Blüte ablegen‘“). | The largest part of any change |
@@ -87,7 +87,7 @@ Effort: about 2–3 agent days for texts, tests and docs; the two sprites are sm
 
 A theme is a package with:
 
-- **sprites** for the figure (3 views × 5 poses), the collectible in two kinds, the pushable and the fixed obstacle, with the same metrics and the same rules (one collectible size everywhere, figure in four directions, a face in the south view);
+- **sprites** for the figure (3 views × 6 poses), the collectible in two kinds, the pushable and the fixed obstacle, with the same metrics and the same rules (one collectible size everywhere, figure in four directions, a face in the south view);
 - **a palette** for ground, grid, edge and trail;
 - **a word table** with every form the texts need (section 3.2);
 - **narrative texts** of its own: level titles, stories, the figure's speech bubbles, the narrative parts of lessons;

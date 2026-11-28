@@ -1,6 +1,6 @@
 # ADR-068: Panda sprites generated from shared vector shapes
 
-**Status:** Accepted (2026-11-25; feedback of the project owner, implementation details by the coding agent)  
+**Status:** Accepted (2026-11-25; feedback of the project owner, implementation details by the coding agent); amended by ADR-119 (2026-11-28)  
 **Applies to:** Pandomat v1
 
 ## Context
@@ -8,7 +8,7 @@ After M5 the project owner asked for panda animations and a cuter panda. The own
 
 ## Decision
 - The panda is redrawn in the shape language of the reference images: big round head, small body, slanted eye patches with highlight, cheeks.
-- 3 views × 5 poses (rest, two steps, bending, joy), generated with `tools/generate-panda-sprites.mjs` from shared shapes in one shared box. Only the south view has eyes; west mirrors east (ADR-029).
+- 3 views × 5 poses (rest, two steps, bending, joy), generated with `tools/generate-panda-sprites.mjs` from shared shapes in one shared box. Only the south view has eyes; west mirrors east (ADR-029). *Amended by ADR-119:* a sixth pose, sad.
 - Animations are a pure, tested function (details in `ui-and-interactions.md`). After a normal halt the panda jumps twice for joy; with reduced motion this is omitted.
 
 ## Alternatives
@@ -23,3 +23,4 @@ After M5 the project owner asked for panda animations and a cuter panda. The own
 
 ## History
 - Split from ADR-034 on 2026-11-26.
+- 2026-11-28: amended by ADR-119 (PD-056): a sixth pose `sad` (18 sprites per outfit); in levels the jump for joy follows only a passing run, a missed goal makes the panda sad.

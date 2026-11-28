@@ -1,6 +1,6 @@
 # ADR-107: Self-loop labels stand above their loop; further loops arch around them
 
-**Status:** Accepted (2026-11-27; requested by the project owner, implementation details by the coding agent)  
+**Status:** Accepted (2026-11-27; requested by the project owner, implementation details by the coding agent); amended by ADR-124 and ADR-125 (2026-11-28)  
 **Applies to:** Pandomat v1
 
 ## Context
@@ -23,7 +23,7 @@
 
 ## Consequences
 - `selfLoopGeometry(box, inner)` and `innerLoops(transitions)` in `src/ui/program/edge-geometry.ts`; `LabelSizes`, `useLabelSizes` and `useMeasuredLabel` in `src/ui/program/ProgramGraph.tsx`.
-- Labels now reach higher above a state, so the diagram's fit view keeps 140 px instead of 110 px at the top. Many stacked loops can still reach beyond the fitted area, as before; the learner can zoom out.
+- Labels now reach higher above a state, so the diagram's fit view keeps 140 px instead of 110 px at the top. *Amended by ADR-125:* the fit measures the labels; the margin applies only to the fallback without measurements. Many stacked loops can still reach beyond the fitted area, as before; the learner can zoom out.
 - Amends the self-loop bullet of ADR-070. The visual baseline `graph-three-states` changed (ADR-052).
 
 ## Evidence
@@ -32,3 +32,4 @@
 
 ## History
 - 2026-11-27: recorded after the owner's request; amends ADR-070.
+- 2026-11-28: amended by ADR-124 (every rule label is measured and labels avoid each other) and ADR-125 (the diagram fits its measured content, so the fixed margin above the states is no longer used).

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="96" viewBox="8 4 88 96">
+  <title>Fußball-Panda, Blick nach Süden, ist traurig</title>
+  <defs><clipPath id="pg-body"><ellipse cx="50" cy="73" rx="25" ry="18" fill="#000"/></clipPath><clipPath id="pg-head"><ellipse cx="50" cy="45" rx="33" ry="28" fill="#000"/></clipPath></defs>
+  <ellipse cx="50" cy="95.5" rx="28" ry="4.5" fill="#3b2f2a" opacity="0.16"/>
+  <g stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round"><ellipse cx="35" cy="88" rx="10" ry="7" fill="#2d2b31"/><ellipse cx="65" cy="88" rx="10" ry="7" fill="#2d2b31"/><ellipse cx="50" cy="73" rx="25" ry="18" fill="#d63a3a"/></g>
+  <g clip-path="url(#pg-body)"><rect x="0" y="85" width="100" height="20" fill="#1f8a4c"/><path d="M0 85 L100 85" fill="none" stroke="#3b2f2a" stroke-width="1.5" stroke-linejoin="round"/></g>
+  <text x="50" y="82.5" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="10" text-anchor="middle" fill="#ffffff" stroke="#3b2f2a" stroke-width="0.6">7</text>
+  <g stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round"><ellipse cx="28" cy="70" rx="7.5" ry="11" fill="#2d2b31" transform="rotate(25 28 70)"/><ellipse cx="72" cy="70" rx="7.5" ry="11" fill="#2d2b31" transform="rotate(-25 72 70)"/></g>
+  <g stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round"><circle cx="26" cy="22" r="11" fill="#2d2b31"/><circle cx="74" cy="22" r="11" fill="#2d2b31"/><ellipse cx="50" cy="45" rx="33" ry="28" fill="#fbf8f2"/></g>
+  <circle cx="26" cy="22" r="5" fill="#55505a"/>
+  <circle cx="74" cy="22" r="5" fill="#55505a"/>
+  <ellipse cx="37" cy="47" rx="8.5" ry="11" fill="#2d2b31" transform="rotate(30 37 47)"/>
+  <ellipse cx="63" cy="47" rx="8.5" ry="11" fill="#2d2b31" transform="rotate(-30 63 47)"/>
+  <circle cx="38.5" cy="45.5" r="4.7" fill="#ffffff"/>
+  <circle cx="61.5" cy="45.5" r="4.7" fill="#ffffff"/>
+  <circle cx="39" cy="47.6" r="2.7" fill="#2d2b31"/>
+  <circle cx="61" cy="47.6" r="2.7" fill="#2d2b31"/>
+  <circle cx="38" cy="46.6" r="1.1" fill="#ffffff"/>
+  <circle cx="60" cy="46.6" r="1.1" fill="#ffffff"/>
+  <path d="M30 34 L41 30.5" fill="none" stroke="#2d2b31" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M70 34 L59 30.5" fill="none" stroke="#2d2b31" stroke-width="2.6" stroke-linecap="round"/>
+  <ellipse cx="50" cy="56" rx="4.3" ry="3.1" fill="#2d2b31"/>
+  <path d="M45 63 Q50 58.5 55 63" fill="none" stroke="#2d2b31" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="29.5" cy="58" r="4.5" fill="#f2a1b3" opacity="0.7"/>
+  <circle cx="70.5" cy="58" r="4.5" fill="#f2a1b3" opacity="0.7"/>
+  <g clip-path="url(#pg-head)"><path d="M10 5 L90 5 L90 37 Q80 29 62 31 Q42 34 28 28 Q18 31 10 37 Z" fill="#2a1c14"/></g>
+  <ellipse cx="50" cy="45" rx="33" ry="28" fill="none" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M30 27 C26 15 44 9 60 11 C70 12 74 16 70 21 C62 18 52 21 46 28 Z" fill="#2a1c14" stroke="#3b2f2a" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M38 20 Q48 14 60 16" fill="none" stroke="#5a4335" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M28 54 C31.8 59.2 32.4 62.2 28 63.6 C23.6 62.2 24.2 59.2 28 54 Z" fill="#7cc4ee" stroke="#3b2f2a" stroke-width="1.2" stroke-linejoin="round"/>
+</svg>

@@ -4,6 +4,7 @@
 // stands beside the element on tablets, and the completion dialog shows the main path first and a
 // branching bonus level as an optional offer.
 import { expect, test, type Page } from '@playwright/test'
+import { guideStep, openHelp } from './support'
 
 const narrow = (page: Page) => (page.viewportSize()?.width ?? 0) < 1024
 const scrollY = (page: Page) => page.evaluate(() => window.scrollY)
@@ -39,7 +40,6 @@ test('a new page starts at the top; the views of a level keep the scroll positio
   page,
 }) => {
   await page.goto('/#/learn')
-  await page.getByRole('button', { name: 'Hinweis ausblenden' }).click()
   // A station far down the map.
   const station = page.getByRole('link', { name: /^Knobel Lücken füllen\s*,/ })
   await station.scrollIntoViewIfNeeded()
@@ -73,7 +73,10 @@ test('a new page starts at the top; the views of a level keep the scroll positio
   }
 })
 
-test('the task stands above the world in every level and on every screen', async ({ page }) => {
+test('the task stands above the world, or beside it when the learner steers on a wide screen', async ({
+  page,
+}) => {
+  const wide = (page.viewportSize()?.width ?? 0) >= 1024
   for (const id of ['L10-erste-schritte', 'L04-bluete-ablegen']) {
     await page.goto(`/#/learn/${id}/task`)
     const task = page.getByRole('region', { name: 'Aufgabe', exact: true })
@@ -82,7 +85,12 @@ test('the task stands above the world in every level and on every screen', async
     await expect(world).toBeVisible()
     const taskBox = await task.boundingBox()
     const worldBox = await world.boundingBox()
-    expect(taskBox?.y ?? Infinity, id).toBeLessThan(worldBox?.y ?? 0)
+    if (wide && id === 'L10-erste-schritte') {
+      // Direct control on wide screens (PD-057): task left, garden and buttons right, one screen.
+      expect((taskBox?.x ?? Infinity) + (taskBox?.width ?? 0), id).toBeLessThanOrEqual(worldBox?.x ?? 0)
+    } else {
+      expect(taskBox?.y ?? Infinity, id).toBeLessThan(worldBox?.y ?? 0)
+    }
     // The panda's line belongs to the task.
     await expect(task.locator('.panda-says')).toBeVisible()
   }
@@ -95,7 +103,8 @@ test('a guide level can be tried alone; the guide can be hidden and shown again'
   await expect(ways.getByText(/Die Anleitung ist freiwillig/)).toBeVisible()
   await ways.getByRole('link', { name: 'Ich probiere es gleich selbst' }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Anleitung: Zwei Schritte' })).toBeVisible()
-  const guide = page.getByRole('region', { name: 'Anleitung: Schritt für Schritt' })
+  // The guide is a slim bar above the program (PD-060).
+  const guide = page.locator('.guide-bar')
   await expect(guide).toHaveCount(0)
   await expect(page.locator('.guide-ring')).toHaveCount(0)
 
@@ -106,9 +115,9 @@ test('a guide level can be tried alone; the guide can be hidden and shown again'
   await expect(guide).toHaveCount(0)
 
   // Hidden, the next step is still in „Hilfe“.
-  await page.getByRole('button', { name: 'Hilfe', exact: true }).click()
+  await openHelp(page)
   await page.getByRole('button', { name: 'Ich komme gar nicht weiter' }).click()
-  await expect(page.getByRole('region', { name: 'Hilfe', exact: true }).locator('.guide-text')).toBeVisible()
+  await expect(guideStep(page)).toBeVisible()
 
   // „Los geht's mit der Anleitung“ shows the guide again after it was hidden.
   await page.goto('/#/learn/L47-anleitung-zwei-schritte/intro')
@@ -119,7 +128,7 @@ test('a guide level can be tried alone; the guide can be hidden and shown again'
 test('from tablet width the step text stands beside the element, not across the screen', async ({ page }) => {
   const width = page.viewportSize()?.width ?? 0
   await page.goto('/#/learn/L47-anleitung-zwei-schritte/table')
-  const guide = page.getByRole('region', { name: 'Anleitung: Schritt für Schritt' })
+  const guide = page.locator('.guide-bar')
   await guide.getByRole('button', { name: 'Weiter' }).click()
   const pointer = page.locator('.guide-pointer')
   await expect(pointer).toContainText('„+ Aktion“')

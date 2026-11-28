@@ -1,38 +1,79 @@
-// "Geschafft!" as a dialog the moment a level is completed (tester feedback, ADR-045): the button to
-// the next level was overlooked below the world. The dialog opens only when the level becomes
-// completed during this visit, never when an already completed level is opened again. "Hier
-// bleiben" closes it; the summary below the world keeps the same links. The way on along the main
-// path is the one primary button; a bonus level branching off here and „Nochmal allein versuchen“
-// follow as clearly optional offers (tester feedback, ADR-102).
+// "Geschafft!" the moment a level is completed (tester feedback, ADR-045): the button to the next
+// level was overlooked below the world. The dialog opens only when the level becomes completed
+// during this visit, never when an already completed level is opened again. "Hier bleiben" closes
+// it; the summary below the world keeps the same links. The way on along the main path is the one
+// primary button; a bonus level branching off here and „Nochmal allein versuchen“ follow as clearly
+// optional offers (tester feedback, ADR-102).
+// PD-063: the dialog waits ~600 ms after the run's last animation (at once
+// with reduced motion), opens non-modally beside the world (a bottom sheet on phones) so the panda
+// stays visible at its goal, and shows the happy panda in the chosen outfit with a small leaf burst
+// and the progress on the learning path.
 import { useEffect, useId, useRef, useState } from 'react'
 import type { Level } from '../../core/types'
 import { t } from '../../i18n'
-import { useLevelEntryHref, useLevelLibrary, useProgress, type LevelSessionStoreApi } from '../../state/hooks'
+import {
+  useLevelEntryHref,
+  useLevelLibrary,
+  useMotion,
+  useProgress,
+  type LevelSessionStoreApi,
+  type SimulationStoreApi,
+} from '../../state/hooks'
 import { branchesOf, nextMainLevel } from '../../state/learn-path'
 import { findLevel } from '../../state/level-library'
 import { formatRoute } from '../../state/navigation'
 import { statusOf } from '../../state/progress'
+import { actionAnimationMs, type Speed } from '../../state/simulation'
 import { Icon } from '../icons'
+import { usePandaSprite } from '../panda-sprite'
+import { useMediaQuery } from '../useMediaQuery'
 import { TryAlone } from './TryAlone'
 
-/** Time for the panda's last step before the dialog covers the world. */
-const OPEN_DELAY_MS = 900
+/** Pause after the panda's last movement before the dialog appears. */
+export const CELEBRATION_PAUSE_MS = 600
+
+/**
+ * Time until the dialog opens: the rest of the last step's animation plus a short pause, so the
+ * child first sees the panda arrive. With reduced motion there is no animation to wait for.
+ */
+export function celebrationDelayMs(
+  sim: {
+    readonly run: { readonly snapshot: { readonly step: number } } | undefined
+    readonly animation: { readonly step: number; readonly frames: readonly unknown[] } | undefined
+    readonly speed: Speed
+  },
+  reducedMotion: boolean,
+): number {
+  if (reducedMotion) return 0
+  const last = sim.animation
+  // Only an animation of the final step can still be playing (steps without actions have none).
+  const actions =
+    sim.run !== undefined && last?.step === sim.run.snapshot.step ? Math.max(0, last.frames.length - 1) : 0
+  return actions * actionAnimationMs(sim.speed) + CELEBRATION_PAUSE_MS
+}
+
+/** Eight bamboo leaves fly out of the panda (CSS only, directions in levels.css; none with reduced motion). */
+const LEAVES = [1, 2, 3, 4, 5, 6, 7, 8] as const
 
 export function LevelCompleteDialog({
   level,
   builtIn,
   session,
+  simulation,
   onRetry,
 }: {
   readonly level: Level
   readonly builtIn: boolean
   readonly session: LevelSessionStoreApi
+  /** The run that completed the level: the dialog waits for its last animation. */
+  readonly simulation: SimulationStoreApi
   /** "Nochmal allein versuchen" (ADR-048): the level with a new, empty session. */
   readonly onRetry: () => void
 }) {
   const id = useId()
   const ref = useRef<HTMLDialogElement>(null)
   const nextRef = useRef<HTMLAnchorElement>(null)
+  const returnFocusRef = useRef<Element | null>(null)
   const completed = useProgress((s) => statusOf(s, level.id, level.revision) === 'completed')
   const [completedAtStart] = useState(completed)
   const [open, setOpen] = useState(false)
@@ -44,47 +85,90 @@ export function LevelCompleteDialog({
   const branches = (builtIn ? branchesOf(level.id) : [])
     .map((branchId) => builtInLevels.find((l) => l.id === branchId))
     .filter((l): l is Level => l !== undefined && statusOf(progress, l.id, l.revision) !== 'completed')
+  const done = builtInLevels.filter((l) => statusOf(progress, l.id, l.revision) === 'completed').length
+  const total = builtInLevels.length
   const entryHref = useLevelEntryHref()
+  const sprite = usePandaSprite()
+  const reduceMotionSetting = useMotion((s) => s.reduceMotion)
+  const reduceMotionSystem = useMediaQuery('(prefers-reduced-motion: reduce)')
+  const reducedMotion = reduceMotionSetting || reduceMotionSystem
+  const narrow = !useMediaQuery('(min-width: 1024px)')
 
   useEffect(() => {
     // Only along the learning path: own levels have no next level, and their authors keep working.
     if (!builtIn || !completed || completedAtStart) return
-    const timer = setTimeout(() => {
-      setOpen(true)
-    }, OPEN_DELAY_MS)
+    const timer = setTimeout(
+      () => {
+        setOpen(true)
+      },
+      celebrationDelayMs(simulation.getState(), reducedMotion),
+    )
     return () => {
       clearTimeout(timer)
     }
-  }, [builtIn, completed, completedAtStart])
+  }, [builtIn, completed, completedAtStart, simulation, reducedMotion])
 
   useEffect(() => {
     const dialog = ref.current
-    if (dialog === null || typeof dialog.showModal !== 'function') return
+    if (dialog === null || typeof dialog.show !== 'function') return
     if (open && !dialog.open) {
-      dialog.showModal()
-      // React ignores autoFocus on links, and showModal() would focus the first control, which can
-      // be "Nochmal allein versuchen": Enter would empty the solved program. Focus the way on.
+      returnFocusRef.current = document.activeElement
+      // Non-modal: the world with the panda at its goal stays visible and nothing is dimmed.
+      dialog.show()
+      // React ignores autoFocus on links, and show() would focus the first control, which can be
+      // "Nochmal allein versuchen": Enter would empty the solved program. Focus the way on.
       nextRef.current?.focus()
+      // On phones the panel is a bottom sheet: bring the world above it into view.
+      if (narrow) document.querySelector('.level-stage .world-view')?.scrollIntoView({ block: 'start' })
     }
-    if (!open && dialog.open) dialog.close()
-  }, [open])
+    if (!open && dialog.open) {
+      dialog.close()
+      const back = returnFocusRef.current
+      if (back instanceof HTMLElement && back.isConnected) back.focus()
+    }
+  }, [open, narrow])
 
   return (
     <dialog
       ref={ref}
-      className="complete-dialog"
+      className="complete-dialog is-panel"
       aria-labelledby={`${id}-title`}
       onClose={() => {
         setOpen(false)
       }}
+      onKeyDown={(e) => {
+        // A non-modal dialog does not close on Escape by itself.
+        if (e.key === 'Escape') {
+          e.stopPropagation()
+          setOpen(false)
+        }
+      }}
     >
       {open && (
         <>
-          <span className="celebration-icon" aria-hidden="true">
-            <Icon name="check" />
-          </span>
-          <h2 id={`${id}-title`}>{t('learn.completeDialog.title')}</h2>
-          <p>{t('learn.completeDialog.text', { title: level.metadata.title })}</p>
+          <div className="celebration-hero" aria-hidden="true">
+            {!reducedMotion && (
+              <span className="leaf-burst">
+                {LEAVES.map((leaf) => (
+                  <span key={leaf} className="leaf" />
+                ))}
+              </span>
+            )}
+            <img className="celebration-panda" src={sprite('panda-south-happy')} alt="" />
+          </div>
+          <div className="celebration-text">
+            <h2 id={`${id}-title`}>{t('learn.completeDialog.title')}</h2>
+            <p>{t('learn.completeDialog.text', { title: level.metadata.title })}</p>
+          </div>
+          <div className="celebration-progress">
+            <p>{t('learn.completeDialog.progress', { done, total })}</p>
+            <span className="path-bar" aria-hidden="true">
+              <span
+                className="path-bar-fill"
+                style={{ width: `${String(total === 0 ? 0 : Math.round((done / total) * 100))}%` }}
+              />
+            </span>
+          </div>
           <div className="complete-dialog-actions">
             {next !== undefined ? (
               <>
