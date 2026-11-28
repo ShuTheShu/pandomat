@@ -187,7 +187,9 @@ licensed `@xyflow/react` core; no Pro templates are used
 - **Fit.** `AutoFit` measures nodes, lines and labels and fits them with a zoom between 0.65 and 1.6,
   after the first measurement, when the number of states changes and when the canvas resizes;
   „Ganzes Diagramm zeigen“ (`FitAllButton`) fits everything
-  ([ADR-125](../decisions/ADR-125-diagram-fits-its-measured-content.md)).
+  ([ADR-125](../decisions/ADR-125-diagram-fits-its-measured-content.md)). The viewport arithmetic is
+  the pure `fitViewport` in [`diagram-fit.ts`](../../src/ui/program/diagram-fit.ts), unit-tested in
+  `diagram-fit.test.tsx`; only the measuring needs the browser.
 - **Editing.** Selecting a node or edge opens `SelectionDetails`, which uses the same controls as the
   table. Dragging a node calls `moveNode` on drag stop.
 - Errors and the active state are shown with text badges and line styles, not by colour alone.
