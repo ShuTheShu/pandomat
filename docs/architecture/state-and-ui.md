@@ -134,12 +134,13 @@ flowchart LR
 - **Action sequences.** `ActionList` in [`controls.tsx`](../../src/ui/program/controls.tsx) shows
   one tile per action, left to right (ADR-115): a chosen tile offers `moveAction`, a change
   (`setActionAt`) and removal, and the tiles slide to their new place; `ActionExtras`
-  shows „+ Aktion“ (empty rule) or „+ weitere Aktion“, whose buttons append one action per tap (`appendAction`), or the split
+  shows the „+ Aktion“ tile, whose action tiles append one action per tap (`appendAction`), or the split
   hint. Both read `rules.maxActionsPerRule` from the store: in one-action levels the add button
   disappears once the rule has an action, and a longer rule offers `splitActions`
   ([ADR-091](../decisions/ADR-091-action-sequences-and-one-action-level-rule.md),
-  [ADR-103](../decisions/ADR-103-editor-and-debugger-after-tester-feedback.md)). The table puts
-  `ActionExtras` into a row of its own, so the next state stays on the line of the last action. The sensor
+  [ADR-103](../decisions/ADR-103-editor-and-debugger-after-tester-feedback.md)). `ActionEditor` puts
+  both into one wrapping row (the wrappers use `display: contents`), so every rule is one table row
+  and whatever a tile or „+ Aktion“ opens appears below the tiles (PD-050). The sensor
   picker locks the chip of the exclusive partner sensor
   ([ADR-092](../decisions/ADR-092-exclusive-blossom-sensors.md)).
 - **Undo/redo** ([`document-history.ts`](../../src/state/document-history.ts),

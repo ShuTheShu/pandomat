@@ -48,12 +48,14 @@ describe('transition table: action sequences (PD-011)', () => {
     // Every new rule starts empty; its first action comes from „+ Aktion“ like every further one.
     expect(screen.getByText('keine Aktion')).toBeInTheDocument()
     const add = screen.getByRole('button', { name: 'Aktion für Regel 1 in „Zustand 1“' })
-    expect(add).toHaveTextContent('+ Aktion')
+    // A dashed tile with „+“ and „Aktion“ at the end of the tiles (owner feedback 2026-11-28).
+    expect(add).toHaveClass('action-tile')
+    expect(add).toHaveTextContent('Aktion')
     fireEvent.click(add)
     fireEvent.click(screen.getByRole('button', { name: 'Links drehen' }))
     fireEvent.click(screen.getByRole('button', { name: 'Vorwärts' }))
     expect(currentAutomaton(store.getState()).transitions[0]?.actions).toEqual(['turnLeft', 'move'])
-    expect(add).toHaveTextContent('+ weitere Aktion')
+    expect(add).toHaveTextContent('Aktion')
     fireEvent.click(tile(2, 'Vorwärts'))
     fireEvent.click(screen.getByRole('button', { name: 'entfernen' }))
     fireEvent.click(tile(1, 'Links drehen'))
@@ -137,7 +139,7 @@ describe('transition table: action sequences (PD-011)', () => {
     expect(actions()).toEqual(['move', 'turnRight', 'turnLeft'])
   })
 
-  it('shows the actions as tiles from left to right and the next state in the same row', () => {
+  it('shows the actions and the „+ Aktion“ tile from left to right, all in one row with the next state', () => {
     const store = createProgramEditorStore()
     const id = currentAutomaton(store.getState()).transitions[0]?.id ?? ''
     store.getState().setActionAt(id, 0, 'move')
@@ -150,8 +152,11 @@ describe('transition table: action sequences (PD-011)', () => {
     const target = screen.getByLabelText('Folgezustand für Regel 1 in „Zustand 1“')
     expect(row?.contains(target)).toBe(true)
     expect(target.closest('td')).toHaveClass('target-cell')
+    // One table row per rule (owner feedback 2026-11-28): „+ Aktion“ sits in the actions cell.
     const add = screen.getByRole('button', { name: 'Weitere Aktion für Regel 1 in „Zustand 1“' })
-    expect(row?.contains(add)).toBe(false)
+    expect(add.closest('td')).toHaveClass('actions-cell')
+    expect(row?.contains(add)).toBe(true)
+    expect(container.querySelectorAll('tbody tr')).toHaveLength(1)
   })
 
   it('#7 the details panel of the graph appends equal actions the same way', () => {
@@ -498,7 +503,7 @@ describe('transition table: read-only and locked programs (PD-034, ADR-096)', ()
     // Per rule: one select per condition and the target, a tile per action (PD-050); „+ weitere
     // Aktion“ is a button.
     expect(container.querySelectorAll('select').length).toBe(5)
-    expect(container.querySelectorAll('button.action-tile').length).toBe(3)
+    expect(container.querySelectorAll('button.action-tile[data-tile]').length).toBe(3)
     expect(screen.getAllByRole('button', { name: /^Weitere Aktion für/ })).toHaveLength(3)
     expect(screen.queryByText('gesperrt')).toBeNull()
     expect(screen.queryByText('geändert')).toBeNull()

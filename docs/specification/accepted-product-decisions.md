@@ -547,7 +547,7 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 - The actions of a rule are **tiles with the action's symbol and a short word** („Vorwärts“, „Links“, „Rechts“, „Ernten“, „Pflanzen“), from left to right in the order the panda does them. A tile is a button; screen readers hear „Aktion 2 von Regel 1 in „Zustand 1“: Vorwärts“.
 - **Tapping a tile chooses it.** Below the tiles appear „nach links“ (to the left), „nach rechts“ (to the right), „ändern“ (change, opens the action buttons) and „entfernen“ (remove). Each is one click and one undo step. The chosen tile follows a moved action, so „nach links“ can be pressed again.
 - **Moving and removing are animated:** the tiles slide to their new place and the moved one lights up. With „Bewegung reduzieren“ (reduce motion) nothing slides.
-- Adding stays as it was: „+ Aktion“ / „+ weitere Aktion“ and the row of action buttons.
+- Adding stays as it was: „+ Aktion“ / „+ weitere Aktion“ and the row of action buttons. *Amended on 2026-11-28 by the owner („Die Tabellen-Ansicht könnte noch kompakter sein. Insbesondere der „Weitere Aktion“ Knopf sollte wie die anderen „Tiles“ aussehen. Vielleicht kann man auch noch die Abstände optimieren?“ – the table could be more compact; the „Weitere Aktion“ button should look like the other tiles; maybe optimise the spacing):* „+ Aktion“ is a dashed tile right after the last action, the same for an empty and a filled rule; the actions to append or to change to are tiles too, and every rule is a single table row.
 - Moving an action into another rule is not offered.
 - Given programs that cannot be changed show the same tiles without buttons.
 

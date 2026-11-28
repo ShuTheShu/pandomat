@@ -30,3 +30,4 @@ Since ADR-091/ADR-103 each action of a rule was a `<select>`, top to bottom, and
 
 ## History
 - 2026-11-27: written with PD-050.
+- 2026-11-28: `ActionEditor` puts tiles, the dashed „+ Aktion“ tile (`program.addAction`, one text for empty and filled rules) and what they open into one wrapping row; the table's extra row per rule is gone, and the action buttons of both palettes are tiles (accessible name = full action name).

@@ -266,10 +266,9 @@ html:has(.sandbox-narrow) {
   border-left: 5px solid #9c2f2f;
 }
 
-/* The rule just used: tinted cells (both rows of the rule) and a bar at the row header, plus the
-   badge „zuletzt ausgeführt“, never colour alone. */
-.rules-table tr.is-last-rule > *,
-.rules-table tr.is-last-extras > * {
+/* The rule just used: tinted cells and a bar at the row header, plus the badge „zuletzt
+   ausgeführt“, never colour alone. */
+.rules-table tr.is-last-rule > * {
   background: #eef3fb;
 }
 
@@ -277,21 +276,13 @@ html:has(.sandbox-narrow) {
   box-shadow: inset 5px 0 0 #1f4f9c;
 }
 
-/* Tester feedback #6 (ADR-103): the actions run top to bottom, then the rule changes to the next
-   state, which therefore sits on the line of the last action. „+ weitere Aktion“ has its own row
-   below, so it never moves the next state. */
-.rules-table td.target-cell {
-  vertical-align: bottom;
-}
-
-.rules-table tr.has-extras > td.actions-cell,
-.rules-table tr.has-extras > td.target-cell {
-  border-bottom: 0;
-  padding-bottom: 0;
-}
-
-.rules-table tr.rule-extras > td {
-  padding-top: var(--space-1);
+/* Owner feedback 2026-11-28 (PD-050): one compact row per rule. Conditions, tiles and the next
+   state share the top line; the buttons of a chosen tile and the row of actions to append open
+   below the tiles. */
+.rules-table th[scope='row'] {
+  /* level with the middle of the first line of controls */
+  padding-top: calc(var(--space-1) + (var(--touch-target) - 1.5em) / 2);
+  white-space: nowrap;
 }
 
 .condition-select.value-true {
@@ -330,27 +321,54 @@ html:has(.sandbox-narrow) {
   min-height: var(--touch-target);
 }
 
-/* „+ weitere Aktion“ and its row of action buttons: every tap appends one action (#7, ADR-103). */
-.action-add {
+/* The tiles, the „+ Aktion“ tile at their end and, below them, whatever a tile or „+ Aktion“
+   opened. The two wrappers dissolve, so all of it is one wrapping row (PD-050). */
+.action-editor {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-1);
 }
 
-.add-action-toggle {
-  border: 2px dashed var(--color-ink-muted);
-  color: var(--color-ink);
+.action-editor > .action-tiles-box,
+.action-editor > .action-add {
+  display: contents;
 }
 
-.add-action-toggle[aria-expanded='true'] {
-  border-style: solid;
+.action-editor .action-tools,
+.action-editor .action-add > .action-palette,
+.action-editor .split-actions {
+  order: 1;
+  flex-basis: 100%;
+  margin-top: 0;
+}
+
+.action-editor .action-none {
+  min-height: 0;
+}
+
+/* „+ Aktion“ looks like an action tile, dashed: every tap on its buttons appends one action (#7). */
+button.add-action-toggle {
+  border-style: dashed;
+  cursor: pointer;
+}
+
+button.add-action-toggle:hover {
   border-color: var(--color-moss-dark);
 }
 
+button.add-action-toggle[aria-expanded='true'] {
+  border-style: solid;
+  border-color: var(--color-moss-dark);
+  background: #eef4e6;
+}
+
+/* The actions to append or to change to, as tiles like the actions themselves (PD-050); the
+   visible short word is part of each button's full name. */
 .action-palette {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-1);
   max-width: 24rem;
   padding: var(--space-1);
@@ -358,8 +376,18 @@ html:has(.sandbox-narrow) {
   background: var(--color-sand);
 }
 
-.palette-action {
+button.palette-action {
   border-color: var(--color-moss-dark);
+  cursor: pointer;
+}
+
+button.palette-action:hover,
+button.palette-action[aria-pressed='true'] {
+  background: #eef4e6;
+}
+
+button.palette-action[aria-pressed='true'] {
+  box-shadow: 0 0 0 2px var(--color-moss-dark);
 }
 
 .palette-done {
@@ -987,8 +1015,7 @@ html:has(.sandbox-narrow) {
 
 /* A failed step (PD-049): its rule gets a red bar and the badge „hier ging es schief“, the action
    that could not be carried out a red frame and the words „ging nicht“ – never colour alone. */
-.rules-table tr.is-failed-rule > *,
-.rules-table tr.is-failed-extras > * {
+.rules-table tr.is-failed-rule > * {
   background: #fdf1ef;
 }
 

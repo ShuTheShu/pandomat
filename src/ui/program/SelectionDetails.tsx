@@ -8,8 +8,7 @@ import type { Selection } from '../../state/program-editor'
 import { hasMissingCase } from '../../core/rule-cases'
 import { Icon } from '../icons'
 import {
-  ActionExtras,
-  ActionList,
+  ActionEditor,
   ActionText,
   ChangedBadge,
   ConditionSelect,
@@ -177,15 +176,12 @@ export function SelectionDetails({ store, automaton, selection }: Props) {
       <div className="field">
         <span>{t('program.columnActions')}</span>
         {can.actions ? (
-          <>
-            <ActionList store={store} automaton={automaton} transitionId={rule.id} />
-            <ActionExtras
-              store={store}
-              automaton={automaton}
-              transitionId={rule.id}
-              splittable={access.split(rule)}
-            />
-          </>
+          <ActionEditor
+            store={store}
+            automaton={automaton}
+            transitionId={rule.id}
+            splittable={access.split(rule)}
+          />
         ) : (
           <ActionText automaton={automaton} transitionId={rule.id} marked={access.marked(false, { rule })} />
         )}

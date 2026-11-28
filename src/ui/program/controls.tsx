@@ -357,12 +357,29 @@ export function useMaxActions(store: ProgramEditorStoreApi): number {
 }
 
 /**
- * Whether a rule shows something below its actions: „+ weitere Aktion“ (at least one action and
- * room for more) or the hint to split a rule with more actions than allowed.
+ * The actions of a rule with everything to edit them, in one row (owner feedback 2026-11-28: the
+ * table should be more compact): the tiles, the „+ Aktion“ tile at their end, and below them the
+ * buttons of a chosen tile, the row of actions to append or the split hint.
  */
-/** „+ Aktion“ below an empty rule, „+ weitere Aktion“ while more are allowed, or the split hint. */
-export function hasActionExtras(count: number, max: number): boolean {
-  return count !== max
+export function ActionEditor({
+  store,
+  automaton,
+  transitionId,
+  failedIndex,
+  splittable,
+}: {
+  store: ProgramEditorStoreApi
+  automaton: Automaton
+  transitionId: string
+  failedIndex?: number | undefined
+  splittable: boolean
+}) {
+  return (
+    <div className="action-editor">
+      <ActionList store={store} automaton={automaton} transitionId={transitionId} failedIndex={failedIndex} />
+      <ActionExtras store={store} automaton={automaton} transitionId={transitionId} splittable={splittable} />
+    </div>
+  )
 }
 
 const actionGuideKey = (automaton: Automaton, transitionId: string, index: number) => {
@@ -533,7 +550,8 @@ export function ActionList({
                 <button
                   key={a}
                   type="button"
-                  className="tool-button palette-action"
+                  className="action-tile palette-action"
+                  aria-label={actionLabel(a)}
                   aria-pressed={a === chosenAction}
                   onClick={() => {
                     store.getState().setActionAt(transitionId, current, a)
@@ -541,7 +559,7 @@ export function ActionList({
                   }}
                 >
                   <Icon name={ACTION_ICONS[a]} />
-                  <span>{actionLabel(a)}</span>
+                  <span className="action-tile-word">{t(ACTION_SHORT[a])}</span>
                 </button>
               ))}
             </div>
@@ -572,7 +590,7 @@ function slideOf(motion: ActionMotion | undefined, index: number): string | unde
 }
 
 /**
- * Below the actions of a rule: „+ weitere Aktion“ opens a row of action buttons. Every tap appends
+ * After the actions of a rule: the „+ Aktion“ tile opens a row of action buttons. Every tap appends
  * that action, also the same one again; the buttons stay open until „Fertig“ (tester feedback #7,
  * ADR-103). A button fires on every tap, unlike a select, which reports only a changed value.
  * Levels with one action per rule show nothing here; rules with more actions than allowed offer a
@@ -619,13 +637,15 @@ export function ActionExtras({
       </div>
     )
   }
-  if (!hasActionExtras(count, max)) return null
+  if (count === max) return null
   return (
-    <div className="action-add" data-guide={actionGuideKey(automaton, transitionId, count)}>
+    <div className="action-add">
+      {/* A tile like the actions, at the end of their row (owner feedback 2026-11-28, PD-050). */}
       <button
         ref={toggleRef}
         type="button"
-        className="tool-button add-action-toggle"
+        className="action-tile add-action-toggle"
+        data-guide={actionGuideKey(automaton, transitionId, count)}
         aria-expanded={open}
         aria-controls={open ? paletteId : undefined}
         aria-label={t(count === 0 ? 'program.addFirstActionFor' : 'program.addActionFor', { rule })}
@@ -634,7 +654,8 @@ export function ActionExtras({
           setAnnouncement('')
         }}
       >
-        {t(count === 0 ? 'program.addFirstAction' : 'program.addAction')}
+        <Icon name="plus" />
+        <span className="action-tile-word">{t('program.addAction')}</span>
       </button>
       {open && (
         <div
@@ -647,14 +668,15 @@ export function ActionExtras({
             <button
               key={a}
               type="button"
-              className="tool-button palette-action"
+              className="action-tile palette-action"
+              aria-label={actionLabel(a)}
               onClick={() => {
                 store.getState().appendAction(transitionId, a)
                 setAnnouncement(t('program.actionAppended', { action: actionLabel(a), count: count + 1 }))
               }}
             >
               <Icon name={ACTION_ICONS[a]} />
-              <span>{actionLabel(a)}</span>
+              <span className="action-tile-word">{t(ACTION_SHORT[a])}</span>
             </button>
           ))}
           <button

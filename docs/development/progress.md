@@ -39,6 +39,12 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 
 ## Log
 
+### 2026-11-28 – A more compact table (PD-050 amended)
+
+PR #4 was green and fast-forwarded to `main` (d2e5f5a). Owner: „Die Tabellen-Ansicht könnte noch kompakter sein. Insbesondere der „Weitere Aktion“ Knopf sollte wie die anderen „Tiles“ aussehen.“ `ActionEditor` puts the tiles and a dashed „+ Aktion“ tile into one wrapping row; the table's extra row per rule is gone; both action palettes are tiles. Lesson texts that still said „+ weitere Aktion“, „von oben nach unten“ or „– entfernen –“ follow.
+
+**Verification (Windows):** typecheck, lint, unit tests; E2E `program`, `guides`, `lessons`, `tester-feedback`, `keyboard-only`, `levels`, `learn-flow`, `acceptors`, `acceptance-run`, `visual` on `chromium-desktop` and `chromium-phone` 190 passed, 57 skipped, the table pixel baseline renewed.
+
 ### 2026-11-28 – The footballer gets a star look (PD-042)
 
 PR #3 was green and fast-forwarded to `main` (54a9b31). Owner: „Kann der Fussballer ein bisschen mehr aussehen wie Cristiano Ronaldo?“ The football outfit now has the number 7, green shorts and dark gelled hair with a quiff (from behind the whole head is hair); no portrait, name or badge. Only the 15 `panda-football-*` sprites, their manifest entries and their 4 pixel baselines change.
