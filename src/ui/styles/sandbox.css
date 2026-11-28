@@ -345,6 +345,8 @@ html:has(.sandbox-narrow) {
 
 .action-editor .action-none {
   min-height: 0;
+  /* room for the guide's highlight ring around the „+ Aktion“ tile beside it */
+  margin-right: var(--space-2);
 }
 
 /* „+ Aktion“ looks like an action tile, dashed: every tap on its buttons appends one action (#7). */
