@@ -1,14 +1,19 @@
 # CI workflows
 
-**Status (M7, 2026-11-26):** `web.yml` is implemented. The repository has no GitHub remote yet, so the workflow has **never run on GitHub**. Each of its commands was run locally on Windows; the result is in the final report `docs/development/release-report-web.md`.
+**Status (2026-11-28):** `web.yml` runs on GitHub for every pull request and every push to `main` (first green run on 2026-11-27, progress log "On GitHub; closed test on Cloudflare Pages"). The release report of 2026-11-26 (`docs/development/release-report-web.md`) predates the remote and describes the local runs.
 
 ## `web.yml` – web/PWA (gates 1–4 and 7–9 from `docs/specification/acceptance-criteria.md`)
 
 | Job | Runner | Steps |
 |---|---|---|
-| `check` | Ubuntu 24.04 | Python + `jsonschema`, Node 26.13.1, pnpm 12.23.0, `pnpm install --frozen-lockfile`, `pnpm check`, `pnpm test:coverage`, `pnpm build`, `dist` as an artifact |
-| `e2e` | Ubuntu 24.04 | Playwright browsers with system packages, all E2E tests without pixel comparisons (`--grep-invert "@pixels"`); report as an artifact on failure |
+| `check` | Ubuntu 24.04 | Python + `jsonschema`, Node 26.13.1, pnpm 12.23.0, `pnpm install --frozen-lockfile`, `pnpm check`, `pnpm test:coverage` (coverage gates in `vitest.config.ts`, [`docs/testing.md`](../../docs/testing.md#coverage-gates)), `pnpm build`, `dist` as an artifact |
+| `e2e` | Ubuntu 24.04, 4 shards | Playwright browsers with system packages, all E2E tests without pixel comparisons (`--grep-invert "@pixels"`, `--shard=n/4`); report as an artifact on failure |
 | `e2e-windows` | Windows 2025 | only the pixel comparisons (`@pixels`) in the Chromium projects with baselines |
+| `deploy` | Ubuntu 24.04 | only on a push to `main` after all gates, and only while the repository variable `DEPLOY_CLOUDFLARE` is `true`: uploads exactly the tested `dist` to Cloudflare Pages behind Cloudflare Access ([ADR-110](../../docs/decisions/ADR-110-closed-test-on-cloudflare-pages.md)) |
+
+## `cloudflare-pages-setup.yml` – one-off, started by hand
+
+Creates the empty Cloudflare Pages project „pandomat“ so that Cloudflare Access can protect its hostnames before the first upload (ADR-110). It deploys nothing.
 
 `pnpm check` covers:
 
@@ -28,4 +33,4 @@ Planned: JDK and Android SDK in compatible versions, `pnpm install`, web build, 
 ## Rules
 
 - Changes to dependencies or assets invalidate the license inventory. `pnpm licenses:check` then fails until the report and notices are updated.
-- The GitHub Actions used (`actions/checkout`, `actions/setup-node`, `actions/setup-python`, `actions/upload-artifact`) run only in CI and are not shipped.
+- The GitHub Actions used (`actions/checkout`, `actions/setup-node`, `actions/setup-python`, `actions/upload-artifact`, `actions/download-artifact`, `cloudflare/wrangler-action`) run only in CI and are not shipped.

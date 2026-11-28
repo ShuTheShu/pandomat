@@ -41,10 +41,15 @@ export default mergeConfig(
         include: ['src/**/*.{ts,tsx}'],
         exclude: ['src/**/*.test.{ts,tsx}', 'src/app/main.tsx'],
         reporter: [['text', { skipFull: false }], 'html', 'json-summary'],
-        // Hard gate for core and simulation (BOOTSTRAP, nonfunctional.md); applies once code exists.
+        // Hard gate for core and simulation (BOOTSTRAP, nonfunctional.md). persistence and state hold
+        // the data-loss and import rules: ratchets a few points below the values measured on
+        // 2026-11-28 (docs/testing.md). ui, render, platform and app run in the browser and are
+        // covered by the E2E suite instead of a unit coverage number.
         thresholds: {
           'src/core/**': { statements: 90, branches: 90, functions: 90, lines: 90 },
           'src/simulation/**': { statements: 90, branches: 90, functions: 90, lines: 90 },
+          'src/persistence/**': { statements: 95, branches: 88, functions: 92, lines: 95 },
+          'src/state/**': { statements: 85, branches: 77, functions: 85, lines: 87 },
         },
       },
     },

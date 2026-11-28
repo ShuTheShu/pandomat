@@ -172,11 +172,11 @@ flowchart TD
 
 | Level | Where | What it guards |
 |---|---|---|
-| Unit | `src/**/*.test.ts(x)`, Vitest projects `node` and `dom` ([`vitest.config.ts`](../../vitest.config.ts)) | Every module; coverage gate 90 % for `src/core` and `src/simulation`. |
+| Unit | `src/**/*.test.ts(x)`, Vitest projects `node` and `dom` ([`vitest.config.ts`](../../vitest.config.ts)) | Every module; coverage gates for `src/core` and `src/simulation` (90 %), `src/persistence` and `src/state` (ratchets, [testing.md](../testing.md#coverage-gates)). |
 | Architecture | [`tests/architecture/`](../../tests/architecture/) | Module boundaries, no JSX text literals. |
 | Golden fixtures | [`fixtures/golden/`](../../fixtures/golden/), [`tests/golden/`](../../tests/golden/) | Engine, validation and run cases from the specification; fixtures are never adapted to the code. |
-| Content | `tests/golden/{reference-levels,acceptor-levels,learn-path,lessons,level-guides,level-descriptions,task-retell}.test.ts` | Built-in content is valid, solvable and consistent ([content.md](content.md#what-guards-the-content)). |
-| Independent reference | [`tools/validate_bundle.py`](../../tools/validate_bundle.py) | Recomputes golden cases, built-in levels and reference solutions with its own Python implementation of the rules, including the further task types (PD-034: lock diff, state limit, predict answers with cycle proofs, acceptor equivalence); validates fixtures against the schemas; checks ADR numbering, asset hashes and that no `LICENSE` file exists. A bug shared by TypeScript code and tests cannot pass both. |
+| Content | `tests/golden/{reference-levels,acceptor-levels,learn-path,lessons,level-guides,level-descriptions,task-retell,content-feedback}.test.ts` | Built-in content is valid, solvable and consistent ([content.md](content.md#what-guards-the-content)). |
+| Independent reference | [`tools/validate_bundle.py`](../../tools/validate_bundle.py) | Recomputes golden cases, built-in levels and reference solutions with its own Python implementation of the rules, including the further task types (PD-034: lock diff, state limit, predict answers with cycle proofs, acceptor equivalence); validates fixtures against the schemas; checks ADR numbering, asset hashes, that the root `LICENSE` is the MIT license and that `LICENSES/` matches `REUSE.toml` (PD-039). A bug shared by TypeScript code and tests cannot pass both. |
 | Integration | [`tests/integration/long-run.test.ts`](../../tests/integration/long-run.test.ts) | 100 000 steps on 20 × 20 and exact rewind. |
 | Spec consistency | [`tests/spec/`](../../tests/spec/), [`tests/i18n/`](../../tests/i18n/) | Limits match schemas, hosting guide matches the CSP, sprite rules, every message key used and every diagnostic code has a text. |
 | E2E | [`e2e/`](../../e2e/) with [`playwright.config.ts`](../../playwright.config.ts) | User journeys on Chromium desktop, tablet landscape, tablet portrait and phone, Firefox and WebKit desktop, German locale. |
@@ -194,4 +194,5 @@ and version in `docs/legal/license-exceptions.md`. It fails when the committed
 `docs/legal/npm-license-report.json` or [`THIRD_PARTY_NOTICES.md`](../../THIRD_PARTY_NOTICES.md) is
 out of date; `pnpm licenses:update` regenerates both. Negative cases are unit-tested in
 [`tests/tools/license-policy.test.ts`](../../tests/tools/license-policy.test.ts). The project's own
-licence is deliberately undecided ([`docs/legal/project-license.md`](../legal/project-license.md)).
+licence was decided on 2026-11-27: MIT for code, CC BY 4.0 for content, name and icon reserved
+([PD-039](../specification/accepted-product-decisions.md), [`docs/legal/project-license.md`](../legal/project-license.md)).
