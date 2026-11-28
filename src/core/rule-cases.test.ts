@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { prng } from '../../tests/support/prng'
 import { sensorAssignments, transitionMatches } from './automaton'
 import { createAcceptor, nextId, setSelectedSensors } from './automaton-commands'
 import { STOP_STATE_ID } from './limits'
@@ -257,5 +258,52 @@ describe('complete rule sets (PD-046)', () => {
   it('leaves acceptors alone', () => {
     const acceptor = createAcceptor('s1', 'Lesen', false)
     expect(completeRules(acceptor, ids(acceptor))).toBe(acceptor)
+  })
+})
+
+describe('merging rules of older files (PD-046, ADR-112)', () => {
+  it('two partly overlapping rules: the earlier keeps the shared case, the later keeps the rest', () => {
+    const older = one(
+      ['rockFront', 'onBlossom'],
+      [
+        {
+          id: 'a',
+          to: STOP_STATE_ID,
+          conditions: { rockFront: true, onBlossom: 'any' },
+          actions: ['turnLeft'],
+        },
+        { id: 'b', to: 'B', conditions: { rockFront: 'any', onBlossom: true }, actions: ['pickBlossom'] },
+      ],
+    )
+    const merged = mergeOverlaps(older, 'S', ids(older))
+    expect(rulesOfS(merged)).toEqual([
+      ['a', { rockFront: true, onBlossom: 'any' }],
+      ['b', { rockFront: false, onBlossom: true }],
+    ])
+  })
+
+  it('property: every case keeps the rule that came first, and no two rules overlap (300 seeds)', () => {
+    const sensors: SensorId[] = ['rockFront', 'onBlossom', 'bonsaiFront']
+    const values: ConditionValue[] = [true, false, 'any']
+    for (let seed = 1; seed <= 300; seed++) {
+      const r = prng(seed)
+      const next = (n: number) => r.int(n)
+      const rules = Array.from({ length: 1 + next(5) }, (_, i) => ({
+        id: `r${String(i)}`,
+        to: next(2) === 0 ? STOP_STATE_ID : 'B',
+        conditions: Object.fromEntries(sensors.map((s) => [s, values[next(3)] ?? 'any'])),
+        actions: [(['move', 'turnLeft', 'turnRight'] as const)[next(3)] ?? 'move'],
+      }))
+      const older = one(sensors, rules)
+      const merged = mergeOverlaps(older, 'S', ids(older))
+      const own = (a: Automaton) => a.transitions.filter((t) => t.from === 'S')
+      for (const assignment of sensorAssignments(sensors)) {
+        const before = own(older).find((t) => transitionMatches(t, sensors, assignment))
+        const after = own(merged).filter((t) => transitionMatches(t, sensors, assignment))
+        expect(after.length, `seed ${String(seed)}`).toBe(before === undefined ? 0 : 1)
+        if (before !== undefined)
+          expect([after[0]?.to, after[0]?.actions]).toEqual([before.to, before.actions])
+      }
+    }
   })
 })
