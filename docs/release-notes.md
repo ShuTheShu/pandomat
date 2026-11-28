@@ -6,6 +6,7 @@ The app is in German. UI labels are quoted exactly as they appear in the app, wi
 
 ### Quality round (2026-11-28)
 - **No lost entries when the device is full:** a stored entry that the app cannot read is set aside under „Nicht lesbare Einträge“ (unreadable entries) in the settings instead of being used. If setting it aside failed, for example because the storage was full, the entry was deleted anyway. Now it stays where it is, and the app tries again at the next start.
+- **No lost changes when saving fails:** switching the profile and „Neu laden“ (reload) for an update used to reload the app even when the latest changes could not be saved, and those changes were lost. Now the app stays open; switching the profile says „Deine letzten Änderungen ließen sich nicht speichern. Deshalb bleibt dieses Profil offen.“ (your latest changes could not be saved, so this profile stays open), and the header shows „Speichern fehlgeschlagen“ (saving failed) as before.
 
 ### UX round (2026-11-28)
 The project owner reviewed ten prototypes and chose what stays (PD-052 to PD-064).

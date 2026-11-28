@@ -1303,6 +1303,7 @@
       "limit": "Mehr als 20 Profile sind nicht möglich.",
       "name": "Der Name braucht 1 bis 30 Zeichen und darf noch nicht vergeben sein.",
       "active": "Das aktive Profil und das erste Profil lassen sich nicht löschen.",
+      "unsaved": "Deine letzten Änderungen ließen sich nicht speichern. Deshalb bleibt dieses Profil offen. Versuche es gleich noch einmal.",
       "blocked": "Das Profil ist noch in einem anderen Tab geöffnet. Schließe den Tab und versuche es noch einmal.",
       "failed": "Das Profil ließ sich nicht löschen."
     },

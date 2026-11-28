@@ -29,8 +29,11 @@ export interface StorageController {
   readonly store: StoreApi<StorageState>
   /** Queues a write; a later write with the same key replaces it. */
   schedule(key: string, write: Write): void
-  /** Writes everything queued now (app hidden, before an update reload, before export). */
-  flush(): Promise<void>
+  /**
+   * Writes everything queued now (app hidden, before an update reload, before export). Resolves
+   * `false` while a write failed: its change exists only in memory, so the app must not reload.
+   */
+  flush(): Promise<boolean>
 }
 
 export interface StorageControllerOptions {
@@ -62,8 +65,9 @@ export function createStorageController(options: StorageControllerOptions): Stor
   let running: Promise<void> = Promise.resolve()
   let persistenceAsked = options.requestPersistence === undefined
 
-  async function writeQueued(): Promise<void> {
-    if (queue.size === 0) return
+  /** True when every queued write succeeded. */
+  async function writeQueued(): Promise<boolean> {
+    if (queue.size === 0) return true
     const batch = [...queue.entries()]
     queue.clear()
     store.setState({ status: 'saving' })
@@ -71,14 +75,16 @@ export function createStorageController(options: StorageControllerOptions): Stor
     for (const [key, write] of batch) {
       try {
         await write()
-      } catch {
+      } catch (e) {
+        // The header shows the failure; the console keeps the cause (quota, closed database …).
+        console.error('Pandomat: saving failed', key, e)
         failed.push([key, write])
       }
     }
     for (const [key, write] of failed) if (!queue.has(key)) queue.set(key, write)
     if (failed.length > 0) {
       store.setState({ status: 'error' })
-      return
+      return false
     }
     store.setState({ status: queue.size > 0 ? 'pending' : 'saved', lastSavedAt: now() })
     if (!persistenceAsked && options.requestPersistence !== undefined) {
@@ -89,14 +95,28 @@ export function createStorageController(options: StorageControllerOptions): Stor
       })
       options.onPersistenceRequested?.()
     }
+    return true
   }
 
-  function flush(): Promise<void> {
+  /** One batch after the other, so a write never overtakes an older one of the same document. */
+  function serialized(task: () => Promise<boolean>): Promise<boolean> {
     if (timer !== undefined) clearTimeout(timer)
     timer = undefined
-    running = running.then(writeQueued, writeQueued)
-    return running
+    const done = running.then(task)
+    running = done.then(
+      () => undefined,
+      () => undefined,
+    )
+    return done
   }
+
+  /** Explicit flush: also writes what was changed while it was writing, until nothing is left. */
+  async function drain(): Promise<boolean> {
+    while (queue.size > 0) if (!(await writeQueued())) return false
+    return true
+  }
+
+  const flush = (): Promise<boolean> => serialized(drain)
 
   return {
     store,
@@ -105,8 +125,9 @@ export function createStorageController(options: StorageControllerOptions): Stor
       queue.set(key, write)
       if (store.getState().status !== 'saving') store.setState({ status: 'pending' })
       if (timer !== undefined) clearTimeout(timer)
+      // The debounced write takes one batch; changes made meanwhile wait for their own debounce.
       timer = setTimeout(() => {
-        void flush()
+        void serialized(writeQueued)
       }, debounceMs)
     },
     flush,

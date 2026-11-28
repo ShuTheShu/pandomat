@@ -95,7 +95,7 @@ describe('profile list in localStorage', () => {
 
 describe('profiles store', () => {
   const setup = () => {
-    const flush = vi.fn(() => Promise.resolve())
+    const flush = vi.fn(() => Promise.resolve(true))
     const reload = vi.fn()
     let n = 0
     const store = createProfilesStore({
@@ -125,8 +125,18 @@ describe('profiles store', () => {
     store.getState().create('Lena')
     await store.getState().switchTo('p1')
     expect(flush).toHaveBeenCalled()
-    expect(reload).toHaveBeenCalled()
+    expect(flush.mock.invocationCallOrder[0]).toBeLessThan(reload.mock.invocationCallOrder[0] ?? 0)
     expect(readActiveProfileId()).toBe('p1')
+  })
+
+  it('does not switch when the changes could not be saved: a reload would lose them (ADR-062)', async () => {
+    const { store, flush, reload } = setup()
+    store.getState().create('Lena')
+    flush.mockResolvedValueOnce(false)
+    await store.getState().switchTo('p1')
+    expect(reload).not.toHaveBeenCalled()
+    expect(readActiveProfileId()).toBe(DEFAULT_PROFILE_ID)
+    expect(store.getState().problem).toBe('unsaved')
   })
 
   it('deletes other profiles with their database and preferences, never the active or first one', async () => {

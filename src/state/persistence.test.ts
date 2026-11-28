@@ -48,6 +48,7 @@ describe('storage controller (autosave)', () => {
   })
 
   it('flushes immediately, keeps failed writes and retries them', async () => {
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => undefined)
     let fail = true
     let writes = 0
     const storage = createStorageController({ mode: 'writable' })
@@ -55,12 +56,66 @@ describe('storage controller (autosave)', () => {
       writes++
       return fail ? Promise.reject(new Error('quota')) : Promise.resolve()
     })
-    await storage.flush()
+    // A failed flush says so, so nobody reloads the app over unsaved changes (ADR-062).
+    expect(await storage.flush()).toBe(false)
     expect(storage.store.getState().status).toBe('error')
+    expect(logged).toHaveBeenCalledWith('Pandomat: saving failed', 'a', expect.any(Error))
     fail = false
-    await storage.flush()
+    expect(await storage.flush()).toBe(true)
     expect(writes).toBe(2)
     expect(storage.store.getState().status).toBe('saved')
+    logged.mockRestore()
+  })
+
+  it('a newer change replaces a failed write instead of retrying the old one', async () => {
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => undefined)
+    const written: string[] = []
+    const storage = createStorageController({ mode: 'writable' })
+    storage.schedule('a', () => Promise.reject(new Error('quota')))
+    expect(await storage.flush()).toBe(false)
+    storage.schedule('a', () => {
+      written.push('a2')
+      return Promise.resolve()
+    })
+    expect(await storage.flush()).toBe(true)
+    expect(written).toEqual(['a2'])
+    expect(storage.store.getState().status).toBe('saved')
+    logged.mockRestore()
+  })
+
+  it('an explicit flush also writes what changed while it was writing', async () => {
+    vi.useFakeTimers()
+    const written: string[] = []
+    const storage = createStorageController({ mode: 'writable' })
+    storage.schedule('a', () => {
+      written.push('a')
+      storage.schedule('b', () => {
+        written.push('b')
+        return Promise.resolve()
+      })
+      return Promise.resolve()
+    })
+    expect(await storage.flush()).toBe(true)
+    expect(written).toEqual(['a', 'b'])
+    expect(storage.store.getState().status).toBe('saved')
+  })
+
+  it('restarts the debounce with every change and reports an empty flush as saved', async () => {
+    vi.useFakeTimers()
+    const written: string[] = []
+    const storage = createStorageController({ mode: 'writable' })
+    const write = (name: string) => () => {
+      written.push(name)
+      return Promise.resolve()
+    }
+    storage.schedule('a', write('a'))
+    await vi.advanceTimersByTimeAsync(800)
+    storage.schedule('b', write('b'))
+    await vi.advanceTimersByTimeAsync(800)
+    expect(written).toEqual([])
+    await vi.advanceTimersByTimeAsync(200)
+    expect(written).toEqual(['a', 'b'])
+    expect(await storage.flush()).toBe(true)
   })
 
   it('asks for persistent storage once, after the first successful write', async () => {
