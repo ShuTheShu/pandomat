@@ -30,13 +30,13 @@ Profiles separate the data of several children on one device. They are **not acc
 
 ## Data loss and recovery
 
-- **Autosave:** valid documents are saved after 1 s of inactivity (debounce) and immediately on `visibilitychange`/app pause. Saving is transactional per document; an aborted write leaves the previous version intact.
+- **Autosave:** valid documents are saved after 1 s of inactivity (debounce) and immediately on `visibilitychange`/`pagehide` (on Android also on app pause, with M8). Saving is transactional per document; an aborted write leaves the previous version intact.
 - **Recent versions:** for each project and custom level, the last 5 saved versions are kept (a new version at most every 2 minutes, ADR-063); „Frühere Version wiederherstellen“ (Restore earlier version) in the project library.
-- **Damaged entries:** records that fail validation when loaded (including records whose ID names an `Object.prototype` member) are moved to a quarantine area, not deleted; the app still starts and offers to export the quarantine as a file (ADR-064).
+- **Damaged entries:** records that fail validation when loaded (including records whose ID names an `Object.prototype` member) are moved to a quarantine area in one transaction, never deleted (if the move fails, the record stays where it was); the app still starts and offers to export the quarantine as a file (ADR-064).
 - **Programming errors:** an error while rendering a page shows a rescue screen instead of a blank page, with „Zur Startseite“ (To the start page), „Seite neu laden“ (Reload page) and „Backup exportieren“ (Export backup); the error is logged to the console. A failed start-up shows a screen that offers reloading (ADR-093).
 - **Persistent storage:** `navigator.storage.persist()` is requested (ADR-026); the result and a note on clearing browser data, uninstalling and switching devices are shown in the settings and before the first save.
 - **Backup:** a full backup (`.pmbackup.json`) is available at any time via the settings; the app does not nag, but shows the date of the last backup.
-- **Migration and downgrade:** migrations run before the workspaces start; beforehand, an internal backup of the old database version is created automatically. A database newer than the app leads to read-only mode (ADR-065).
+- **Migration and downgrade:** migrations run before the workspaces start. The database layout is still at its first version, so no layout migration exists yet; the first one must create an internal backup of the old database before it changes anything (ADR-032, `DB_VERSION` in `src/persistence/database.ts`). Document migrations (`schemaVersion`) are pure functions on a copy and never touch stored data. A database newer than the app leads to read-only mode (ADR-065).
 
 ## Android
 

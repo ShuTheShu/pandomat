@@ -16,7 +16,8 @@ and backup work. Main decisions: [ADR-011](../decisions/ADR-011-offline-first.md
 |---|---|---|
 | Projects, custom levels, reference solutions, progress, earlier versions, quarantine, meta | IndexedDB, one database per profile | [`persistence/database.ts`](../../src/persistence/database.ts) |
 | Profile list and active profile | localStorage `pandomat:profiles`, `pandomat:active-profile` | [`platform/profiles.ts`](../../src/platform/profiles.ts) |
-| Flags (lesson seen, help seen, onboarding, guide-bar explanation seen, reduced motion, more acceptor help) | localStorage `pandomat:<profile scope><name>` | [`platform/preferences.ts`](../../src/platform/preferences.ts) |
+| Flags of the profile (lesson seen, help seen, onboarding, guide-bar explanation seen, more acceptor help) and the outfit (`panda-outfit`) | localStorage `pandomat:<profile scope><name>` | [`platform/preferences.ts`](../../src/platform/preferences.ts) |
+| Device flag „Bewegung reduzieren“ (reduce motion), shared by all profiles | localStorage `pandomat:<name>` (scope `device`) | [`state/motion.ts`](../../src/state/motion.ts) |
 | Built-in levels, path, lessons | shipped in the bundle, read-only | [`src/content/`](../../src/content/) |
 | Undo history, debugger runs, level session state | memory only | [`src/state/`](../../src/state/) |
 

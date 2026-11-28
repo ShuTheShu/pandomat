@@ -5,7 +5,7 @@
 - `documents.ts`: exchange and storage documents (world, level, project, pack, backup).
 - `import.ts`: check chain for files and stored records: size → depth → `JSON.parse` → format → version/migration → schema → semantics. No `eval`, no partial import.
 - `migrations.ts`: migration steps per format (currently all formats are at version 1).
-- `export.ts`: canonically sorted, indented files and file names `<slug>.<type>.json`.
+- `export.ts`: canonically sorted, indented files and file names `<slug>.pm<type>.json` (`FILE_SUFFIXES` in `documents.ts`, e.g. `vor-dem-felsen.pmlevel.json`).
 - `database.ts`: IndexedDB repository (`idb`) with versions, quarantine and read-only mode (ADR-032).
 
 May import `core/` and types from `simulation/`.

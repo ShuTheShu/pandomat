@@ -35,6 +35,16 @@
 | `@axe-core/playwright` | accessibility check in E2E (PD-010) | MPL-2.0 (preliminary check; development only, allowed per ADR-027) | https://github.com/dequelabs/axe-core-npm |
 | Node.js, pnpm | toolchain | check the tools separately | https://nodejs.org/ / https://pnpm.io/ |
 
+**Added after the plan** (also in `bootstrap/dependencies.json` since 2026-11-28; versions and verified licenses in [`third-party-licenses.md`](../legal/third-party-licenses.md)):
+
+| Package | Function | License | Decision |
+|---|---|---|---|
+| `@fontsource-variable/fredoka` | display font, bundled offline | OFL-1.1 | ADR-111 |
+| `workbox-window` | service worker registration, update notice | MIT | ADR-026, ADR-067 |
+| `fake-indexeddb` | IndexedDB in Node for persistence tests (dev only) | Apache-2.0 | M6 |
+| `eslint-plugin-react-hooks` | rules of hooks in lint (dev only) | MIT | M1 |
+| `@testing-library/dom` | peer of `@testing-library/react` (dev only) | MIT | M1 |
+
 **Important:** React Flow Pro examples/templates are under separate terms. Use only the MIT-licensed `@xyflow/react` library and self-developed widgets.
 
 ## Android and build toolchain
@@ -49,5 +59,9 @@ Verify the JDK, Android SDK/build tools, Gradle, Android Gradle Plugin, and thei
 4. Install `pnpm licenses list --json` (if available in the chosen pnpm) or a verified license checker tool; check transitive information.
 5. Set up an automated unknown/restricted license policy according to ADR-027 (allowlist, `tools/check-licenses.mjs`, `docs/legal/license-exceptions.md`); keep version and SPDX up to date in `docs/legal/third-party-licenses.md`.
 6. Include runtime/dev/Android license notices in `THIRD_PARTY_NOTICES.md` and the app distribution where required.
+
+## Security audit
+
+`pnpm audit` on 2026-11-28: no advisory in a shipped package. Two moderate advisories in build-time code only: `glob` 11.1.0 ([GHSA-3g3m-2fjr-6pw4](https://github.com/advisories/GHSA-3g3m-2fjr-6pw4), AbortSignal handling) and `minimatch` 10.2.6 ([GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249), slow brace patterns), both reached only through `vite-plugin-pwa > workbox-build` while the service worker is generated from our own fixed glob patterns. No untrusted input reaches them, so the risk is accepted; the fixed versions are new majors that `workbox-build` 7 does not accept, so no override was forced. Re-check with the next `vite-plugin-pwa` update. Do not run `pnpm audit --fix` unreviewed: it would add overrides across majors.
 
 Web research as of today confirms, among others, MIT for React, PixiJS, React Flow, Zustand, Vite, Vitest, and Capacitor, and Apache-2.0 for Playwright. **It does not replace a version-exact audit**.

@@ -1,6 +1,6 @@
 {
   "status": "installed-see-package-json",
-  "validatedAsOf": "2026-11-25",
+  "validatedAsOf": "2026-11-28",
   "warning": "Exact versions live in package.json and pnpm-lock.yaml; licenses in docs/legal/npm-license-report.json. This file documents the planned package set.",
   "runtime": [
     {
@@ -50,6 +50,14 @@
     {
       "name": "@capacitor/android",
       "purpose": "Android runtime/project (shipped in the APK)"
+    },
+    {
+      "name": "@fontsource-variable/fredoka",
+      "purpose": "bundled display font for the name and a few headings (ADR-111; OFL-1.1)"
+    },
+    {
+      "name": "workbox-window",
+      "purpose": "service worker registration and update notice of the PWA (ADR-026, ADR-067)"
     }
   ],
   "development": [
@@ -144,6 +152,10 @@
     {
       "name": "@testing-library/dom",
       "purpose": "peer dependency of @testing-library/react"
+    },
+    {
+      "name": "fake-indexeddb",
+      "purpose": "IndexedDB in Node for the persistence and store tests (M6; Apache-2.0)"
     }
   ],
   "optional_audit_before_use": [],

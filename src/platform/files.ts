@@ -1,5 +1,5 @@
 // File export behind one interface (ADR-025). Web: Blob + download link. Android (Capacitor
-// Filesystem + Share) is added with the Android build in M7; import uses <input type="file">
+// Filesystem + Share) is added with the Android build in M8 (postponed); import uses <input type="file">
 // on both platforms and needs no adapter.
 
 /** Offers `text` as a download named `fileName` (UTF-8 JSON). */

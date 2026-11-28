@@ -1,3 +1,3 @@
 # `src/platform` – platform adapters
 
-Web and Capacitor adapters (files, sharing, lifecycle, back button) behind interfaces (ADR-024, ADR-025). May import only types from `core/` and `@capacitor/*`. Implementation in M6/M7.
+Web adapters behind small functions: downloads (`files.ts`), persistent storage and hide/close events (`storage.ts`), profiles in localStorage (`profiles.ts`), preferences (`preferences.ts`) and ids outside secure contexts (`ids.ts`). May import only types from `core/` and `@capacitor/*`. The Capacitor adapters (files, sharing, lifecycle, back button; ADR-024, ADR-025) follow with the Android build in M8, which the project owner postponed; nothing in `src` imports `@capacitor/*` yet.

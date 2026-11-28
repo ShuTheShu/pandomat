@@ -7,6 +7,6 @@
 - **Programming models:** do not tie the domain model and execution to React Flow carelessly; later Moore/DFA/NFA views should use separate adapters, not be implemented halfway now.
 - **Persistence:** versioned schemas and migration functions, IndexedDB adapter.
 - **i18n:** stable keys and pure German v1 dictionaries.
-- **Platform:** Capacitor adapter behind a core-free interface.
+- **Platform:** browser adapters in `src/platform` behind small functions; the Capacitor adapters follow with M8 (postponed).
 
 **Principle:** a clear, small extension point instead of a large generic plugin framework.
