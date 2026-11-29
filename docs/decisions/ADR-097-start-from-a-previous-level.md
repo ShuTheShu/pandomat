@@ -12,7 +12,7 @@
   1. a start snapshot saved in the level project (`project.start`) wins;
   2. otherwise the learner's program of `fromLevel` is taken if it is of the same kind and passes that level's check today (`checkLevel`, including its own locks); the snapshot is saved at once as `start` and as the program of the new level project;
   3. otherwise the example program is used, without saving anything.
-- The source (`previous` or `example`) is derived: a saved snapshot equal to the example (semantic key, ADR-020) counts as `example`. The UI says „Übernommen aus ‹…›“ (taken over from …) or that the program of the previous level is missing and the example program is used.
+- The source (`previous` or `example`) is derived: a saved snapshot equal to the example (semantic key, ADR-020) counts as `example`, unless it also equals the learner's program of the previous level (then `previous`, as on the first visit; corrected 2026-11-29). The UI says „Übernommen aus ‹…›“ (taken over from …) or that the program of the previous level is missing and the example program is used.
 - **The check** is `checkLevel(level, automaton, { start })` with the session's snapshot; locks and „geändert“ badges compare against it. It does not read the progress or projects of other levels.
 - **Escape hatch** „Mit dem Beispielprogramm neu beginnen“ (`Workspace.restartWithExample`): removes the level project and starts again from the example program, saving it as the snapshot. A learner program that passes the predecessor's example worlds may still be hard to extend under locks; this button always leads to a solvable start.
 - `fromLevel` is different from `sourceLevel` (the origin of a copied level, PD-002).
@@ -33,3 +33,4 @@
 
 ## History
 - 2026-11-26: recorded with PD-034.
+- 2026-11-29 (quality round, defect fix): a taken-over program that is semantically the example said „Übernommen aus …“ on the first visit and „Dein Programm aus … fehlt noch“ after a reload; the derivation now gives `previous` on every visit (`src/state/task-types.test.ts`).

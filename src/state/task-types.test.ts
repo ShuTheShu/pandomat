@@ -148,6 +148,16 @@ describe('„Baue weiter“', () => {
     expect(levelProjectFor(projects.getState(), 'next')?.start?.states[0]?.name).toBe('Mein Laufen')
   })
 
+  it('still says „Übernommen aus …“ on the next visit when the taken program equals the example', () => {
+    const { workspace, projects } = setup([first, next])
+    // Renamed states only: semantically the example program (ADR-020), but the learner's own.
+    const own: Automaton = { ...walker, states: walker.states.map((s) => ({ ...s, name: 'Mein Laufen' })) }
+    saveProgram(projects, 'first', own)
+    expect(workspace.levelSession('next').session.getState().startSource).toBe('previous')
+    workspace.dropLevelSession('next')
+    expect(workspace.levelSession('next').session.getState().startSource).toBe('previous')
+  })
+
   it('falls back to the example program and offers to restart with it', () => {
     const { workspace, projects } = setup([first, next])
     // A program of „first“ that does not pass there is not taken over.
