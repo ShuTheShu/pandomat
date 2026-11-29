@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { codesOf } from '../core/diagnostics'
 import type { Automaton, Level, TestCase, World } from '../core/types'
-import { checkLevel, checkTestCase } from './level-checker'
+import { checkDirectAttempt, checkLevel, checkTestCase } from './level-checker'
 
 const world: World = {
   width: 5,
@@ -140,5 +140,38 @@ describe('level checker', () => {
     const result = checkLevel(level([tc('extra')]), { ...walker, startStateId: 'nope' })
     expect(result.ok).toBe(false)
     if (!result.ok) expect(codesOf(result.errors)).toEqual(['NO_MAIN_TEST_CASE', 'START_STATE_UNKNOWN'])
+  })
+})
+
+describe('direct-control attempt (ADR-035)', () => {
+  const steered = (x: number): World => ({ ...world, panda: { ...world.panda, x } })
+
+  it('counts „Fertig“ as a normal halt and checks the criteria on the steered world', () => {
+    expect(checkDirectAttempt(tc('w'), steered(2), 2)).toEqual({
+      testCaseId: 'w',
+      required: true,
+      outcome: 'pass',
+      steps: 2,
+      finalStateId: 'STOP',
+      finalWorld: steered(2),
+      failedCriteria: [],
+    })
+  })
+
+  it('reports the criteria the steered world misses, by index and type', () => {
+    const result = checkDirectAttempt(
+      tc('w', {
+        required: false,
+        successCriteria: { all: [{ type: 'noBlossomsRemaining' }, { type: 'pandaAt', x: 2, y: 1 }] },
+      }),
+      steered(1),
+      1,
+    )
+    expect(result).toMatchObject({
+      outcome: 'fail',
+      required: false,
+      steps: 1,
+      failedCriteria: [{ index: 1, type: 'pandaAt' }],
+    })
   })
 })

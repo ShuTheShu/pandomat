@@ -182,6 +182,49 @@ describe('IndexedDB repository (ADR-011, ADR-018, security-and-recovery.md)', ()
     expect(opened.data.projects.map((p) => p.title)).toEqual(['Aus der Zukunft'])
   })
 
+  it('only reports invalid records of a newer database and writes nothing (ADR-026, ADR-064)', async () => {
+    const repo = await writable()
+    repo.close()
+    const raw = await openDB(DB_NAME, DB_VERSION)
+    await raw.put('levels', { ...L01, id: 'custom-broken', revision: 0 })
+    await raw.put('levels', { ...L01, id: 'custom-ok' })
+    raw.close()
+    const newer = await openDB(DB_NAME, DB_VERSION + 1, {
+      upgrade(db) {
+        db.createObjectStore('somethingNew')
+      },
+    })
+    newer.close()
+
+    const opened = await openRepository()
+    if (opened.mode !== 'readOnly') throw new Error(opened.mode)
+    expect(opened.data.levels.map((l) => l.id)).toEqual(['custom-ok'])
+    expect(opened.data.quarantine.map((q) => [q.store, (q.value as { id: string }).id])).toEqual([
+      ['levels', 'custom-broken'],
+    ])
+    // The damaged record stays where it is, and the quarantine store stays empty.
+    const after = await openDB(DB_NAME)
+    expect(await after.get('levels', 'custom-broken')).toBeDefined()
+    expect(await after.count('quarantine')).toBe(0)
+    after.close()
+  })
+
+  it('deletes custom levels, references and progress records it was asked to delete', async () => {
+    const repo = await writable()
+    await repo.putLevel({ ...L01, id: 'custom-a' })
+    await repo.putReference({ levelId: 'custom-a', automaton: project('x').automaton })
+    await repo.putProgress({ levelId: 'custom-a', levelRevision: 1, status: 'completed' })
+    await repo.putProgress({ levelId: 'custom-a', levelRevision: 2, status: 'inProgress' })
+    await repo.deleteLevel('custom-a')
+    await repo.deleteReference('custom-a')
+    await repo.deleteProgress('custom-a', 1)
+    const data = await repo.load()
+    expect(data.levels).toEqual([])
+    expect(data.references).toEqual([])
+    expect(data.progress.map((p) => p.levelRevision)).toEqual([2])
+    repo.close()
+  })
+
   it('reports IndexedDB as unavailable instead of failing', async () => {
     const original = globalThis.indexedDB
     // @ts-expect-error simulating a browser without IndexedDB
