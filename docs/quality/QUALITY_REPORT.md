@@ -96,6 +96,7 @@ New: this report, [QUALITY_AUDIT.md](QUALITY_AUDIT.md), [QUALITY_PLAN.md](QUALIT
 | F-11 | Low / low | `LIMIT_EXCEEDED` with the refused value as `actual`, and a code of its own for values that are too small or empty (Q-27; diagnostic catalog and texts). |
 | F-12 | Medium / medium | Keyboard use of the graph (Enter opens the details, arrow-key moves are stored as one undo step, click-to-connect selects the new rule), the lock icon on locked action tiles, and a screen-reader pass over the accessible names (Q-29–Q-31). |
 | F-13 | Owner | When an introduction that leads only to bonus levels counts as done, so chapter 9 can turn golden (Q-28). |
+| F-14 | Medium / low | Make the axe check after „Rückgängig“ in `program.spec.ts` wait until the action row is laid out, or find why „+ Aktion“ is briefly smaller than 24 px in WebKit on Linux (Q-32). |
 
 ## Decisions taken in this round
 
@@ -141,7 +142,7 @@ The owner asked for F-02 first, found the coverage too low overall, decided the 
 
 Tests: 1128 in 90 files before, 1927 in 149 files after. A gate set above the measured value fails the run (checked with `--coverage.thresholds.statements=99`). What stays uncovered is listed per module in the agents' reports and summed up in [testing.md](../testing.md#coverage-gates): defensive fallbacks no valid input reaches, and code that needs real layout or WebGL.
 
-**Verification.** `pnpm check` (spec check, typecheck, lint, format check, licences; 149 files, 1927 tests; 785 relative links) and `pnpm test:coverage` (all gates) green on Windows; the full suite with coverage passed three more times in a row; `pnpm build` OK (225 precache entries, 2471.90 KiB); no dependency changed (`pnpm audit` as before: 2 moderate build-time advisories). E2E, all six projects with 8 workers: 639 passed, 290 skipped, 1 failed – `firefox-desktop` `acceptors.spec.ts:98` (25 clicks; 30 s test timeout under load, also in its retry), which passes alone 3/3 in about 6 s; the WebKit timeout of the first round did not recur. Pixel baselines unchanged and passing. The pull request's CI (Linux shards, Windows pixels) ran before the merge. Android not run (M8 postponed).
+**Verification.** `pnpm check` (spec check, typecheck, lint, format check, licences; 149 files, 1927 tests; 785 relative links) and `pnpm test:coverage` (all gates) green on Windows; the full suite with coverage passed three more times in a row; `pnpm build` OK (225 precache entries, 2471.90 KiB); no dependency changed (`pnpm audit` as before: 2 moderate build-time advisories). E2E, all six projects with 8 workers: 639 passed, 290 skipped, 1 failed – `firefox-desktop` `acceptors.spec.ts:98` (25 clicks; 30 s test timeout under load, also in its retry), which passes alone 3/3 in about 6 s; the WebKit timeout of the first round did not recur. Pixel baselines unchanged and passing. CI of pull request #8: check job (coverage gates on Linux), the Windows pixel job and three E2E shards passed at once; shard 4 failed on `webkit-desktop` `program.spec.ts:94` with an axe `target-size` finding for „+ Aktion“ (also in its retry) and passed when the job was rerun on the same commit (Q-32). Android not run (M8 postponed).
 
 **Decisions in this round.**
 

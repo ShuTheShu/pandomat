@@ -51,9 +51,9 @@ The owner asked for F-02 first, found the coverage too low overall, decided that
 - **Tests:** 1128 → 1927 (149 files): component tests for all of `src/ui` in jsdom, `src/state` and `src/platform` complete, the core commands (F-02). Coverage 65.35 / 55.64 → 94.26 / 91.89 % (statements / branches).
 - **CI:** a floor for all of `src` (92/89/95/92), raised gates for `core`, `simulation`, `persistence`, `state`, new gates for `platform` and `ui` ([testing.md](../testing.md#coverage-gates)).
 
-**Verification (Windows):** `pnpm check` (149 files, 1927 tests), `pnpm test:coverage` (all gates; three more full runs green), `pnpm build`, `python tools/validate_bundle.py` green; E2E all six projects 639 passed, 290 skipped, 1 failed (`firefox-desktop` `acceptors.spec.ts:98`, 30 s timeout under 8 workers, passes alone 3/3). CI on the pull request before the merge.
+**Verification (Windows):** `pnpm check` (149 files, 1927 tests), `pnpm test:coverage` (all gates; three more full runs green), `pnpm build`, `python tools/validate_bundle.py` green; E2E all six projects 639 passed, 290 skipped, 1 failed (`firefox-desktop` `acceptors.spec.ts:98`, 30 s timeout under 8 workers, passes alone 3/3). CI on pull request #8: all jobs green after one rerun of E2E shard 4, whose first run failed on an axe `target-size` finding in `webkit-desktop` `program.spec.ts:94` (Q-32, F-14).
 
-**Open:** F-11 (`LIMIT_EXCEEDED` parameters), F-12 (keyboard use of the graph, lock icon on action tiles, screen-reader names), F-13 and the dock pill of F-10 (owner decisions), and F-03–F-09 from the first round. Android not tested (M8 postponed).
+**Open:** F-14 (the WebKit axe flake), F-11 (`LIMIT_EXCEEDED` parameters), F-12 (keyboard use of the graph, lock icon on action tiles, screen-reader names), F-13 and the dock pill of F-10 (owner decisions), and F-03–F-09 from the first round. Android not tested (M8 postponed).
 
 ### 2026-11-28 – Quality round: audit, two data-loss fixes, tests, gates, documentation
 
