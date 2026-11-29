@@ -58,6 +58,9 @@ const TOPIC_LABELS = {
   howto: 'levelHelp.topic.howto',
 } as const satisfies Record<HelpTopic, MessageKey>
 
+/** „Er hält an.“ inside „Deine Antwort war: {given}. …“: the sentence brings its own full stop. */
+const withoutFinalStop = (text: string): string => text.replace(/\.$/, '')
+
 function topicLabel(topic: HelpTopic, level: Level): string {
   const type = taskType(level)
   // Predict and distinguish levels: reading and comparing instead of building (concept §6.3).
@@ -561,8 +564,8 @@ function WhyAnswer(props: Props) {
           <li key={q.id}>
             {t('levelHelp.whyPredict', {
               n,
-              given: answerText(level, automaton, q, r.answer ?? ''),
-              expected: answerText(level, automaton, q, expected),
+              given: withoutFinalStop(answerText(level, automaton, q, r.answer ?? '')),
+              expected: withoutFinalStop(answerText(level, automaton, q, expected)),
             })}
           </li>
         ))}
