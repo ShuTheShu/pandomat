@@ -1,0 +1,28 @@
+// What a level of the learning path offers (ADR-045, ADR-049, PD-012): actions one after the other,
+// and the help stage of the acceptor level before it.
+import { describe, expect, it } from 'vitest'
+import { ACTIONS } from '../core/types'
+import { actionsAvailableAt, previousAcceptorStage, sensorsAvailableAt } from './learn-path'
+
+describe('actionsAvailableAt (ADR-049)', () => {
+  it('offers the actions introduced so far, then every action', () => {
+    expect(actionsAvailableAt('L10-erste-schritte')).toEqual(['move', 'pickBlossom'])
+    expect(actionsAvailableAt('L11-blueten-pflanzen')).toEqual(['move', 'pickBlossom', 'placeBlossom'])
+    expect(actionsAvailableAt('L12-um-die-ecke')).toEqual(ACTIONS)
+  })
+
+  it('offers every action off the path (own levels, copies)', () => {
+    expect(actionsAvailableAt('custom-1')).toEqual(ACTIONS)
+    expect(sensorsAvailableAt('custom-1')).toBeUndefined()
+  })
+})
+
+describe('previousAcceptorStage (PD-012)', () => {
+  it('is the help stage of the acceptor level before, none for the first one or off the path', () => {
+    expect(previousAcceptorStage('L61-von-hand')).toBeUndefined()
+    expect(previousAcceptorStage('L36-das-letzte-zeichen')).toBe('explicit')
+    expect(previousAcceptorStage('L37-gerade-bluetenzahl')).toBe('readsForward')
+    expect(previousAcceptorStage('L39-nur-blueten')).toBe('acceptingStates')
+    expect(previousAcceptorStage('custom-1')).toBeUndefined()
+  })
+})

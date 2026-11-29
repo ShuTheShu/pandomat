@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { createWorld } from '../core/world-commands'
-import { canRedo, commit, createDocumentHistory, redo, undo } from './document-history'
+import { canRedo, canUndo, commit, createDocumentHistory, redo, resetHistory, undo } from './document-history'
 import { formatRoute, pageKey, parseHash, createNavigationStore } from './navigation'
 import {
   applyTool,
@@ -28,6 +28,13 @@ describe('document history (ADR-022)', () => {
     h = commit(h, 'x')
     expect(canRedo(h)).toBe(false)
     expect(redo(h)).toBe(h)
+  })
+
+  it('a reset history has nothing to undo or redo', () => {
+    const h = resetHistory('loaded')
+    expect(h).toEqual({ past: [], present: 'loaded', future: [] })
+    expect(canUndo(h)).toBe(false)
+    expect(canRedo(h)).toBe(false)
   })
 
   it('merges commits of one gesture into one undo entry', () => {
@@ -111,6 +118,24 @@ describe('world editor use cases', () => {
     s().newWorld(12, 10)
     expect(currentWorld(s())).toMatchObject({ width: 12, height: 10, panda: { x: 5, y: 4 } })
     expect(undoAvailable(s())).toBe(true)
+  })
+
+  it('places white blossoms with their own tool (PD-012)', () => {
+    const store = createWorldEditorStore(initialWorldEditorState(createWorld(5, 5)))
+    store.getState().selectTool('whiteBlossom')
+    store.getState().applyTool({ x: 2, y: 3 })
+    expect(currentWorld(store.getState()).blossoms).toEqual([{ x: 2, y: 3, kind: 'white' }])
+  })
+
+  it('a loaded world replaces the edited one undoably and puts the cursor at the origin', () => {
+    const store = createWorldEditorStore(initialWorldEditorState(createWorld(5, 5)))
+    store.getState().setCursor({ x: 4, y: 4 })
+    const loaded = createWorld(3, 3)
+    store.getState().replaceWorld(loaded)
+    expect(currentWorld(store.getState())).toBe(loaded)
+    expect(store.getState().cursor).toEqual({ x: 0, y: 0 })
+    store.getState().undo()
+    expect(currentWorld(store.getState()).width).toBe(5)
   })
 
   it('moves the keyboard cursor with torus wrap and toggles the grid', () => {

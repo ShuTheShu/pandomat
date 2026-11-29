@@ -1,13 +1,15 @@
 // "Vorführung" (ADR-045): every guide plays to its end in a session of its own, the panda passes the
 // main world, and neither the learner's program nor the progress changes.
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { BUILTIN_LEVELS } from '../content/levels'
-import { createDemoStore, demoTick } from './guide-demo'
+import type { LevelGuide } from '../core/guide'
+import type { Automaton, Level } from '../core/types'
+import { createDemoStore, demoTick, followGuideStep } from './guide-demo'
 import { createLevelLibrary } from './level-library'
 import { currentWorldResult } from './level-session'
-import { currentAutomaton } from './program-editor'
+import { createProgramEditorStore, currentAutomaton } from './program-editor'
 import { createProgressStore, statusOf } from './progress'
-import { createProjectLibrary } from './projects'
+import { createProjectLibrary, programEditorStateFrom } from './projects'
 import { createWorkspace } from './workspace'
 
 const guided = BUILTIN_LEVELS.filter((l) => l.guide !== undefined)
@@ -66,5 +68,128 @@ describe('Vorführung', () => {
     expect(demos.getState().finished).toBe(false)
     demos.getState().stop()
     expect(demos.getState()).toMatchObject({ levelId: undefined, finished: false })
+  })
+})
+
+/** A level whose main world the program "stop at once" fails: the panda must reach (3,1). */
+function guidedLevel(guide: LevelGuide): Level {
+  return {
+    format: 'pandomat-level',
+    schemaVersion: 1,
+    id: 'demo-level',
+    revision: 1,
+    metadata: { title: 'Vorführung', description: '', difficulty: 1 },
+    testCases: [
+      {
+        id: 'main',
+        name: 'Hauptgarten',
+        role: 'main',
+        required: true,
+        visibility: 'visible',
+        world: {
+          width: 5,
+          height: 3,
+          topology: 'torus',
+          panda: { x: 0, y: 1, direction: 'east' },
+          rocks: [{ x: 4, y: 1 }],
+          bonsais: [],
+          blossoms: [],
+        },
+        successCriteria: { all: [{ type: 'haltedNormally' }, { type: 'pandaAt', x: 3, y: 1 }] },
+        maxSteps: 50,
+      },
+    ],
+    guide,
+  }
+}
+
+const step = (done: LevelGuide['steps'][number]['done']) => ({
+  text: 'Schritt',
+  target: { kind: 'none' } as const,
+  done,
+})
+
+function startDemo(level: Level) {
+  const library = createLevelLibrary({ progress: createProgressStore(), builtIn: [level] })
+  const demos = createDemoStore(library)
+  demos.getState().start(level.id)
+  const session = demos.getState().session
+  if (session === undefined) throw new Error('no demo session')
+  return { demos, session }
+}
+
+describe('Vorführung: steps about runs', () => {
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  it('takes a single step for „Mach einen Schritt“ and stops at a failed test instead of repeating it', () => {
+    const level = guidedLevel({ mode: 'tutorial', steps: [step({ type: 'ran' }), step({ type: 'passed' })] })
+    const { session } = startDemo(level)
+    const guide = level.guide!
+    expect(demoTick(level, guide, session, 'max')).toBe('acted')
+    expect(session.simulation.getState().run?.snapshot.step).toBe(1)
+    // The program stops at once and fails the world: the demo ends here.
+    expect(demoTick(level, guide, session, 'max')).toBe('finished')
+  })
+
+  it('waits while the panda walks the test run', () => {
+    vi.useFakeTimers()
+    const level = guidedLevel({ mode: 'tutorial', steps: [step({ type: 'passed' })] })
+    const { session } = startDemo(level)
+    const guide = level.guide!
+    expect(demoTick(level, guide, session, 'fast')).toBe('acted')
+    expect(session.simulation.getState().speed).toBe('fast')
+    expect(demoTick(level, guide, session, 'fast')).toBe('waiting')
+    session.simulation.getState().tick()
+    expect(demoTick(level, guide, session, 'fast')).toBe('finished')
+  })
+
+  it('pauses and resumes', () => {
+    const { demos } = startDemo(guidedLevel({ mode: 'tutorial', steps: [step({ type: 'confirm' })] }))
+    demos.getState().setPlaying(false)
+    expect(demos.getState().playing).toBe(false)
+    demos.getState().setPlaying(true)
+    expect(demos.getState().playing).toBe(true)
+    demos.getState().stop()
+  })
+})
+
+describe('followGuideStep', () => {
+  it('adds a rule where a step asks for one more (a case an older program left open)', () => {
+    const open: Automaton = {
+      startStateId: 's1',
+      states: [{ id: 's1', name: 'Zustand 1', selectedSensors: ['rockFront'] }],
+      transitions: [{ id: 't1', from: 's1', to: 's1', conditions: { rockFront: false }, actions: ['move'] }],
+    }
+    const program = createProgramEditorStore(programEditorStateFrom({ automaton: open, layout: {} }))
+    expect(followGuideStep(step({ type: 'ruleCount', state: 0, min: 2 }), program)).toBe(true)
+    expect(currentAutomaton(program.getState()).transitions).toHaveLength(2)
+  })
+
+  it('removes the actions from the given position on for „keine Aktion“', () => {
+    const program = createProgramEditorStore()
+    program.getState().setAction('t1', 'move')
+    program.getState().appendAction('t1', 'turnLeft')
+    program.getState().appendAction('t1', 'move')
+    expect(
+      followGuideStep(step({ type: 'action', state: 0, rule: 0, index: 1, action: null }), program),
+    ).toBe(true)
+    expect(currentAutomaton(program.getState()).transitions[0]?.actions).toEqual(['move'])
+  })
+
+  it('leads a rule to „Stopp“ for the target -1 and to a state by its position otherwise', () => {
+    const program = createProgramEditorStore()
+    program.getState().addState()
+    expect(followGuideStep(step({ type: 'target', state: 0, rule: 0, to: 1 }), program)).toBe(true)
+    expect(currentAutomaton(program.getState()).transitions[0]?.to).toBe('s2')
+    followGuideStep(step({ type: 'target', state: 0, rule: 0, to: -1 }), program)
+    expect(currentAutomaton(program.getState()).transitions[0]?.to).toBe('STOP')
+  })
+
+  it('is no program step for confirmations and runs', () => {
+    const program = createProgramEditorStore()
+    for (const done of [{ type: 'confirm' }, { type: 'ran' }, { type: 'passed' }] as const)
+      expect(followGuideStep(step(done), program)).toBe(false)
   })
 })

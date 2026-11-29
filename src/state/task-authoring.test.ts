@@ -5,7 +5,7 @@ import { codesOf } from '../core/diagnostics'
 import type { Automaton, Level } from '../core/types'
 import { BUILTIN_LEVELS } from '../content/levels'
 import type { ProjectDocument } from '../persistence/documents'
-import { authoringDiagnostics, distinguishAnswer, programChoices } from './task-authoring'
+import { authoringDiagnostics, distinguishAnswer, programChoices, questionAnswer } from './task-authoring'
 
 const level = (id: string): Level => {
   const found = BUILTIN_LEVELS.find((l) => l.id === id)
@@ -59,6 +59,23 @@ describe('authoringDiagnostics', () => {
   it('checks nothing while the level itself has errors', () => {
     const broken: Level = { ...level('L03-zwei-blueten'), testCases: [] }
     expect(authoringDiagnostics(broken)).toEqual([])
+  })
+})
+
+describe('questionAnswer', () => {
+  it('shows the author the answer the given program gives right now', () => {
+    const predict = level('L54-was-passiert')
+    if (predict.task?.type !== 'predict') throw new Error('L54 is a predict level')
+    const endCell = predict.task.questions.find((q) => q.kind === 'endCell')!
+    // A program that stops at once ends where the panda starts in the main world (3,1).
+    const stopAtOnce: Automaton = {
+      startStateId: 's1',
+      states: [{ id: 's1', name: 'Zustand 1', selectedSensors: [] }],
+      transitions: [{ id: 't1', from: 's1', to: 'STOP', conditions: {}, actions: [] }],
+    }
+    const changed: Level = { ...predict, task: { ...predict.task, program: stopAtOnce } }
+    expect(questionAnswer(changed, endCell)).toEqual({ ok: true, answer: '3,1' })
+    expect(questionAnswer(changed, { ...endCell, testCaseId: 'missing' }).ok).toBe(false)
   })
 })
 

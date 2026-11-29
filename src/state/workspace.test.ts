@@ -2,12 +2,18 @@
 // dropped session must leave nothing behind in the stores that live as long as the app.
 import { describe, expect, it } from 'vitest'
 import type { StoreApi } from 'zustand/vanilla'
+import references from '../../fixtures/levels/seed-reference-automata.json'
 import { BUILTIN_LEVELS } from '../content/levels'
+import type { Automaton } from '../core/types'
+import { setMetadata } from '../core/level-commands'
+import { createWorld } from '../core/world-commands'
 import { createDemoStore } from './guide-demo'
 import { createLevelLibrary } from './level-library'
+import { currentAutomaton } from './program-editor'
 import { createProgressStore } from './progress'
-import { createProjectLibrary } from './projects'
+import { createProjectLibrary, levelProjectFor, projectDocument } from './projects'
 import { createWorkspace } from './workspace'
+import { currentWorld } from './world-editor'
 
 const L01 = BUILTIN_LEVELS[0]!
 const guided = BUILTIN_LEVELS.find((l) => l.guide !== undefined)!
@@ -33,8 +39,9 @@ function setup() {
   const progress = createProgressStore(() => '2026-11-28T10:00:00.000Z')
   const library = createLevelLibrary({ progress })
   const listeners = countListeners(library)
-  const workspace = createWorkspace({ library, progress, projects: createProjectLibrary() })
-  return { library, listeners, workspace }
+  const projects = createProjectLibrary()
+  const workspace = createWorkspace({ library, progress, projects })
+  return { library, listeners, projects, workspace }
 }
 
 describe('dropping a level session', () => {
@@ -68,5 +75,137 @@ describe('dropping a level session', () => {
     expect(listeners()).toBe(base + 1)
     demos.getState().stop()
     expect(listeners()).toBe(base)
+  })
+})
+
+describe('sessions follow their level (PD-034)', () => {
+  it('keeps the session for a new title and drops it for a new task shape or a deleted level', () => {
+    const { library, listeners, workspace } = setup()
+    const id = library.getState().createCustom()
+    const other = library.getState().createCustom()
+    const base = listeners()
+    const session = workspace.levelSession(id)
+    library.getState().editCustom(id, (l) => setMetadata(l, { title: 'Neuer Titel' }))
+    library.getState().editCustom(other, (l) => setMetadata(l, { title: 'Anderes Level' }))
+    expect(workspace.levelSession(id)).toBe(session)
+    expect(listeners()).toBe(base + 1)
+
+    // A state limit changes what the session allows: it is dropped and built again on the next visit.
+    const level = library.getState().custom.find((l) => l.id === id)
+    if (level === undefined) throw new Error('level missing')
+    library.getState().putCustom({ ...level, maxStates: 2 })
+    expect(listeners()).toBe(base)
+    expect(workspace.levelSession(id)).not.toBe(session)
+    library.getState().deleteCustom(id)
+    expect(listeners()).toBe(base)
+  })
+
+  it('a predict level saves the answers with its given program and brings them back (ADR-098)', () => {
+    const { projects, workspace } = setup()
+    const predict = BUILTIN_LEVELS.find((l) => l.task?.type === 'predict')
+    const question = predict?.task?.type === 'predict' ? predict.task.questions[0] : undefined
+    if (predict === undefined || question === undefined) throw new Error('no predict level')
+    const session = workspace.levelSession(predict.id)
+    session.session.getState().setAnswer(question.id, '1,1')
+    const saved = levelProjectFor(projects.getState(), predict.id)
+    expect(saved?.answers).toEqual({ [question.id]: '1,1' })
+    expect(saved?.automaton).toEqual(currentAutomaton(session.program.getState()))
+    workspace.dropLevelSession(predict.id)
+    expect(workspace.levelSession(predict.id).session.getState().answers).toEqual({ [question.id]: '1,1' })
+  })
+
+  it('„Mit dem Beispielprogramm neu beginnen“ leaves a level without an example program alone', () => {
+    const { projects, workspace } = setup()
+    const session = workspace.levelSession(L01.id)
+    session.program.getState().addState()
+    const before = projects.getState().projects
+    workspace.restartWithExample(L01.id)
+    expect(projects.getState().projects).toBe(before)
+    expect(workspace.levelSession(L01.id)).toBe(session)
+  })
+})
+
+describe('the sessions of the app', () => {
+  it('„Lernpfad zurücksetzen“ forgets every level session at once', () => {
+    const { listeners, workspace } = setup()
+    const base = listeners()
+    const first = workspace.levelSession(L01.id)
+    workspace.levelSession(guided.id)
+    expect(listeners()).toBe(base + 2)
+    workspace.dropAllLevelSessions()
+    expect(listeners()).toBe(base)
+    expect(workspace.levelSession(L01.id)).not.toBe(first)
+  })
+
+  it('has no session for an unknown level', () => {
+    const { workspace } = setup()
+    expect(() => workspace.levelSession('missing')).toThrow('unknown level missing')
+  })
+
+  it('„Baue weiter“ keeps the program it took over from the previous level on the next visit (ADR-097)', () => {
+    const { projects, workspace } = setup()
+    const level = BUILTIN_LEVELS.find((l) => l.id === 'L50-kehrtwende-einzeln')
+    const from = level?.start?.fromLevel
+    const solution = (references.solutions as { levelId: string; automaton?: Automaton }[]).find(
+      (r) => r.levelId === from,
+    )?.automaton
+    const fromLevel = BUILTIN_LEVELS.find((l) => l.id === from)
+    if (level === undefined || solution === undefined || fromLevel === undefined) throw new Error('fixture')
+    // The learner's own solution of the previous level: it passes there, but is not the example.
+    const previous: Automaton = {
+      ...solution,
+      states: [...solution.states, { id: 'notiz', name: 'Notiz', selectedSensors: [] }],
+      transitions: [
+        ...solution.transitions,
+        { id: 'notiz-1', from: 'notiz', to: 'STOP', conditions: {}, actions: [] },
+      ],
+    }
+    projects.getState().upsert(
+      projectDocument({
+        id: 'project-previous',
+        title: fromLevel.metadata.title,
+        program: { automaton: previous, layout: {} },
+        level: { id: fromLevel.id, revision: fromLevel.revision },
+      }),
+    )
+    expect(workspace.levelSession(level.id).session.getState().startSource).toBe('previous')
+    workspace.dropLevelSession(level.id)
+    const again = workspace.levelSession(level.id)
+    expect(again.session.getState().startSource).toBe('previous')
+    expect(currentAutomaton(again.program.getState())).toEqual(previous)
+  })
+})
+
+describe('sandbox projects', () => {
+  it('opens only sandbox projects', () => {
+    const { projects, workspace } = setup()
+    workspace.levelSession(L01.id).program.getState().addState()
+    const levelProject = levelProjectFor(projects.getState(), L01.id)
+    if (levelProject === undefined) throw new Error('level project missing')
+    expect(() => {
+      workspace.openSandboxProject(levelProject.id)
+    }).toThrow('not a sandbox project')
+  })
+
+  it('reloading the open sandbox project shows its replaced content', () => {
+    const { projects, workspace } = setup()
+    const { projectId, sandbox } = workspace.sandbox.getState()
+    sandbox.world.getState().applyTool({ x: 0, y: 0 })
+    const stored = projects.getState().projects[projectId]
+    if (stored === undefined) throw new Error('project missing')
+    const replaced = createWorld(3, 3)
+    projects.getState().upsert(
+      projectDocument({
+        id: projectId,
+        title: stored.title,
+        program: { automaton: stored.automaton, layout: {} },
+        world: replaced,
+      }),
+    )
+    workspace.reloadProject(projectId)
+    const reopened = workspace.sandbox.getState()
+    expect(reopened.projectId).toBe(projectId)
+    expect(reopened.sandbox).not.toBe(sandbox)
+    expect(currentWorld(reopened.sandbox.world.getState())).toEqual(replaced)
   })
 })

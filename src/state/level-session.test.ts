@@ -1,0 +1,358 @@
+// Level sessions (PD-002, PD-004, PD-012, PD-034, PD-051, ADR-103, ADR-104): which runs count as
+// tests, acceptor words, given programs, the learner's own word and the shown world.
+import { describe, expect, it, vi } from 'vitest'
+import { wordWorld } from '../core/acceptor'
+import type { Automaton, Level, TestCase, World } from '../core/types'
+import { createLevelLibrary } from './level-library'
+import {
+  createLevelSession,
+  CUSTOM_WORD_ID,
+  offeredSensors,
+  resultsCurrent,
+  selectedTestCase,
+  usesWhiteBlossoms,
+  type LevelSession,
+} from './level-session'
+import { createProgressStore, statusOf } from './progress'
+
+const world: World = {
+  width: 5,
+  height: 3,
+  topology: 'torus',
+  panda: { x: 0, y: 1, direction: 'east' },
+  rocks: [{ x: 4, y: 1 }],
+  bonsais: [],
+  blossoms: [],
+}
+
+const tc = (id: string, main = true): TestCase => ({
+  id,
+  name: id,
+  role: main ? 'main' : 'additional',
+  required: true,
+  visibility: 'visible',
+  world,
+  successCriteria: { all: [{ type: 'haltedNormally' }, { type: 'pandaAt', x: 3, y: 1 }] },
+  maxSteps: 50,
+})
+
+/** Walks to the rock and stops. */
+const walker: Automaton = {
+  startStateId: 'S0',
+  states: [{ id: 'S0', name: 'Laufen', selectedSensors: ['rockFront'] }],
+  transitions: [
+    { id: 't1', from: 'S0', to: 'S0', conditions: { rockFront: false }, actions: ['move'] },
+    { id: 't2', from: 'S0', to: 'STOP', conditions: { rockFront: true }, actions: [] },
+  ],
+}
+
+const base = (id: string, fields: Partial<Level>): Level => ({
+  format: 'pandomat-level',
+  schemaVersion: 1,
+  id,
+  revision: 1,
+  metadata: { title: id, description: '', difficulty: 1 },
+  testCases: [tc('main')],
+  ...fields,
+})
+
+const readsPink = (id: string, from: string, to: string, symbol: 'none' | 'pink' | 'any') => ({
+  id,
+  from,
+  to,
+  conditions: { blossomKind: symbol },
+  actions: ['move' as const],
+})
+
+/** „Enthält eine rosa Blüte“: two example words, help stage 3 (every case needs a rule). */
+const containsPink = base('contains-pink', {
+  mode: 'acceptor',
+  testCases: [],
+  acceptor: {
+    alphabet: ['none', 'pink'],
+    stage: 'acceptingStates',
+    words: [
+      { id: 'w1', word: ['none', 'pink'], expected: 'accept' },
+      { id: 'w2', word: ['none'], expected: 'reject' },
+    ],
+  },
+})
+
+/** Passes both words, but „Gefunden“ has no rule yet: a case is still open. */
+const openCase: Automaton = {
+  kind: 'acceptor',
+  startStateId: 'a',
+  states: [
+    { id: 'a', name: 'Suchen', selectedSensors: ['blossomKind'], accepting: false },
+    { id: 'b', name: 'Gefunden', selectedSensors: ['blossomKind'], accepting: true },
+  ],
+  transitions: [readsPink('r1', 'a', 'a', 'none'), readsPink('r2', 'a', 'b', 'pink')],
+}
+
+function setup(levels: Level[]) {
+  const progress = createProgressStore(() => '2026-11-29T10:00:00.000Z')
+  const library = createLevelLibrary({ progress, builtIn: levels })
+  return { progress, library }
+}
+
+/** Steps the debugger until the run has ended. */
+function runToEnd(session: LevelSession): void {
+  const sim = () => session.simulation.getState()
+  for (let i = 0; i < 100; i++) {
+    const status = sim().run?.snapshot.status
+    if (status !== undefined && status !== 'running' && status !== 'paused' && status !== 'ready') return
+    sim().stepForward()
+  }
+  throw new Error('run did not end')
+}
+
+describe('test worlds of a level', () => {
+  it('falls back to the main world, then the first one, and refuses a level without worlds', () => {
+    const level = base('worlds', { testCases: [tc('extra', false), tc('main')] })
+    expect(selectedTestCase(level, 'nope').id).toBe('main')
+    expect(selectedTestCase(base('no-main', { testCases: [tc('a', false), tc('b', false)] }), 'x').id).toBe(
+      'a',
+    )
+    expect(() => selectedTestCase(base('empty', { testCases: [] }), 'main')).toThrow('has no test worlds')
+  })
+
+  it('the learner’s own word is a world only in acceptor levels', () => {
+    expect(selectedTestCase(containsPink, CUSTOM_WORD_ID, ['pink', 'pink']).world).toEqual(
+      wordWorld(['pink', 'pink']),
+    )
+    expect(selectedTestCase(containsPink, CUSTOM_WORD_ID).id).toBe('w1')
+    expect(selectedTestCase(base('mealy', {}), CUSTOM_WORD_ID, ['pink']).id).toBe('main')
+  })
+
+  it('offers „Bambus?“ once white blossoms are in play (PD-012)', () => {
+    expect(usesWhiteBlossoms(containsPink)).toBe(false)
+    const white = {
+      ...containsPink,
+      acceptor: { ...containsPink.acceptor!, alphabet: ['none', 'pink', 'white'] as const },
+    }
+    expect(usesWhiteBlossoms(white)).toBe(true)
+    const whiteWorld = base('w', {
+      testCases: [{ ...tc('main'), world: { ...world, blossoms: [{ x: 1, y: 1, kind: 'white' }] } }],
+    })
+    expect(usesWhiteBlossoms(whiteWorld)).toBe(true)
+  })
+
+  it('offers the sensors of the path that the level allows (PD-037, ADR-105)', () => {
+    expect(offeredSensors(['rockFront', 'onBlossom'], ['onBlossom', 'bonsaiFront'])).toEqual(['onBlossom'])
+    expect(offeredSensors(undefined, ['onBlossom'])).toEqual(['onBlossom'])
+    expect(offeredSensors(['rockFront'], undefined)).toEqual(['rockFront'])
+    expect(offeredSensors(undefined, undefined)).toBeUndefined()
+  })
+
+  it('has no session for an unknown level', () => {
+    const { progress, library } = setup([])
+    expect(() => createLevelSession('missing', library, progress)).toThrow('unknown level missing')
+  })
+})
+
+describe('results of runs (PD-051, ADR-103)', () => {
+  it('the end of a passing run completes a level with one world; results belong to the program and revision', () => {
+    const single = base('single', {})
+    const { progress, library } = setup([single])
+    const session = createLevelSession(single.id, library, progress, {
+      initialProgram: { automaton: walker, layout: {} },
+    })
+    runToEnd(session)
+    expect(statusOf(progress.getState(), single.id, 1)).toBe('completed')
+    session.session.getState().testAll()
+    const results = session.session.getState().results
+    expect(resultsCurrent(results, walker, single)).toBe(true)
+    expect(resultsCurrent(results, walker, { ...single, revision: 2 })).toBe(false)
+  })
+})
+
+describe('acceptor levels (PD-012)', () => {
+  it('a finished run of an example word is checked against its verdict; then every word is checked', () => {
+    const { progress, library } = setup([containsPink])
+    const session = createLevelSession(containsPink.id, library, progress, {
+      initialProgram: { automaton: openCase, layout: {} },
+    })
+    runToEnd(session)
+    const results = session.session.getState().worldResults
+    expect(results.w1?.result.outcome).toBe('pass')
+    // The chosen word passed, so the other one was checked at once (PD-051).
+    expect(results.w2?.result.outcome).toBe('pass')
+    // But a case is open in help stage 3: the level is not completed yet.
+    expect(statusOf(progress.getState(), containsPink.id, 1)).toBe('inProgress')
+
+    session.program.getState().setSymbolTarget('b', 'none', 'b')
+    session.program.getState().setSymbolTarget('b', 'pink', 'b')
+    session.session.getState().testAll()
+    expect(statusOf(progress.getState(), containsPink.id, 1)).toBe('completed')
+  })
+
+  it('with one example word, the end of its run completes the level only once no case is open', () => {
+    const oneWord = {
+      ...containsPink,
+      id: 'one-word',
+      acceptor: { ...containsPink.acceptor!, words: [containsPink.acceptor!.words[0]!] },
+    }
+    const { progress, library } = setup([oneWord])
+    const session = createLevelSession(oneWord.id, library, progress, {
+      initialProgram: { automaton: openCase, layout: {} },
+    })
+    runToEnd(session)
+    expect(session.session.getState().worldResults.w1?.result.outcome).toBe('pass')
+    expect(statusOf(progress.getState(), oneWord.id, 1)).toBe('inProgress')
+    session.program.getState().setSymbolTarget('b', 'none', 'b')
+    session.program.getState().setSymbolTarget('b', 'pink', 'b')
+    runToEnd(session)
+    expect(statusOf(progress.getState(), oneWord.id, 1)).toBe('completed')
+  })
+
+  it('the learner’s own word is only for trying out: its run is no result', () => {
+    const { progress, library } = setup([containsPink])
+    const session = createLevelSession(containsPink.id, library, progress, {
+      initialProgram: { automaton: openCase, layout: {} },
+    })
+    session.session.getState().tryWord(['none', 'none', 'pink'])
+    expect(session.session.getState().selectedTestCaseId).toBe(CUSTOM_WORD_ID)
+    runToEnd(session)
+    expect(session.simulation.getState().run?.snapshot.verdict).toBe('accept')
+    expect(session.session.getState().worldResults).toEqual({})
+  })
+
+  it('a speed change after the end of a run does not record the run again', () => {
+    const { progress, library } = setup([containsPink])
+    const session = createLevelSession(containsPink.id, library, progress, {
+      initialProgram: { automaton: openCase, layout: {} },
+    })
+    runToEnd(session)
+    const recorded = session.session.getState().worldResults
+    session.simulation.getState().setSpeed('fast')
+    expect(session.session.getState().worldResults).toBe(recorded)
+  })
+})
+
+describe('given programs (PD-034)', () => {
+  const predict = base('predict', {
+    task: {
+      type: 'predict',
+      program: walker,
+      questions: [{ id: 'q1', kind: 'endCell', testCaseId: 'main' }],
+    },
+  })
+
+  it('a run of the given program is no test of the learner’s work', () => {
+    const { progress, library } = setup([predict])
+    const session = createLevelSession(predict.id, library, progress)
+    session.session.getState().revealRun()
+    runToEnd(session)
+    expect(session.simulation.getState().run?.snapshot.status).toBe('haltedNormally')
+    expect(session.session.getState().worldResults).toEqual({})
+  })
+
+  it('„Alle Gärten testen“ exists only for levels in which the learner builds', () => {
+    const { progress, library } = setup([predict])
+    const session = createLevelSession(predict.id, library, progress)
+    session.session.getState().testAll()
+    expect(session.session.getState().results).toBeUndefined()
+    expect(resultsCurrent(undefined, walker, predict)).toBe(false)
+    expect(statusOf(progress.getState(), predict.id, 1)).toBe('notStarted')
+  })
+
+  it('saves an answer only when it changed', () => {
+    const { progress, library } = setup([predict])
+    const onAnswersChange = vi.fn()
+    const session = createLevelSession(predict.id, library, progress, {
+      initialAnswers: { q1: '3,1' },
+      onAnswersChange,
+    })
+    session.session.getState().setAnswer('q1', '3,1')
+    expect(onAnswersChange).not.toHaveBeenCalled()
+    session.session.getState().setAnswer('q1', '2,1')
+    expect(onAnswersChange).toHaveBeenCalledWith({ q1: '2,1' }, predict)
+  })
+
+  it('„Gehört das Wort dazu?“ has no program and so no run, and completes with the right verdicts', () => {
+    const belongs = base('belongs', {
+      mode: 'acceptor',
+      testCases: [],
+      acceptor: containsPink.acceptor!,
+      task: {
+        type: 'predict',
+        questions: [
+          { id: 'b1', kind: 'belongs', testCaseId: 'w1' },
+          { id: 'b2', kind: 'belongs', testCaseId: 'w2' },
+        ],
+      },
+    })
+    const { progress, library } = setup([belongs])
+    const session = createLevelSession(belongs.id, library, progress)
+    const s = () => session.session.getState()
+    // An unknown question changes nothing; the second question shows its own word.
+    s().selectQuestion('missing')
+    expect(s().questionId).toBe('b1')
+    s().selectQuestion('b2')
+    expect(s()).toMatchObject({ questionId: 'b2', selectedTestCaseId: 'w2' })
+    s().setAnswer('b1', 'accept')
+    s().setAnswer('b2', 'reject')
+    s().checkAnswers()
+    expect(session.simulation.getState().run).toBeUndefined()
+    expect(statusOf(progress.getState(), belongs.id, 1)).toBe('completed')
+  })
+
+  it('a question about every world keeps the world that is shown', () => {
+    const failing = base('failing', {
+      testCases: [tc('main'), { ...tc('other', false), world: { ...world, rocks: [] } }],
+      task: { type: 'predict', program: walker, questions: [{ id: 'f', kind: 'failingWorld' }] },
+    })
+    const { progress, library } = setup([failing])
+    const session = createLevelSession(failing.id, library, progress)
+    session.session.getState().selectTestCase('other')
+    session.session.getState().selectQuestion('f')
+    expect(session.session.getState()).toMatchObject({ questionId: 'f', selectedTestCaseId: 'other' })
+  })
+
+  it('„Gleich oder verschieden?“ shows the run of the acceptor that is chosen (ADR-099)', () => {
+    const all: Automaton = { ...openCase, transitions: [readsPink('x', 'a', 'a', 'any')] }
+    const onlyEmpty: Automaton = { ...openCase, transitions: [readsPink('x', 'a', 'a', 'none')] }
+    const distinguish = base('distinguish', {
+      mode: 'acceptor',
+      testCases: [],
+      acceptor: { alphabet: ['none', 'pink'], stage: 'classic', words: [] },
+      task: { type: 'distinguish', programs: [all, onlyEmpty], names: ['Mia', 'Ben'] },
+    })
+    const { progress, library } = setup([distinguish])
+    const session = createLevelSession(distinguish.id, library, progress)
+    const sim = () => session.simulation.getState()
+    expect(session.secondProgram).toBeDefined()
+    session.session.getState().tryWord(['pink'])
+    sim().stepForward()
+    expect(sim().run?.config.automaton).toEqual(all)
+    session.session.getState().showSide(0)
+    expect(sim().run).toBeDefined()
+    session.session.getState().showSide(1)
+    expect(sim().run).toBeUndefined()
+    sim().stepForward()
+    expect(sim().run?.config.automaton).toEqual(onlyEmpty)
+  })
+})
+
+describe('help without tips', () => {
+  it('a level without tips reveals none, neither by „Tipp“ nor by „Ich komme gar nicht weiter“', () => {
+    const plain = base('plain', {})
+    const { progress, library } = setup([plain])
+    const session = createLevelSession(plain.id, library, progress)
+    const s = () => session.session.getState()
+    s().revealHint()
+    s().askHelp('hint')
+    s().askHelp('stuck')
+    expect(s()).toMatchObject({ hintsShown: 0, helpOpen: true, helpTopic: 'stuck', strongHelp: 1 })
+  })
+
+  it('confirms an info step of a guide once, however often it is confirmed (PD-013)', () => {
+    const plain = base('plain', {})
+    const { progress, library } = setup([plain])
+    const session = createLevelSession(plain.id, library, progress)
+    session.session.getState().confirmGuideStep(2)
+    session.session.getState().confirmGuideStep(2)
+    session.session.getState().confirmGuideStep(0)
+    expect(session.session.getState().guideConfirmed).toEqual([2, 0])
+  })
+})

@@ -6,7 +6,8 @@ import type { ProjectDocument } from '../persistence/documents'
 import { applyImport, choicesFor, defaultChoices, planImport, type Choice } from './import-plan'
 import { createLevelLibrary } from './level-library'
 import { createProgressStore } from './progress'
-import { createProjectLibrary, levelProjectFor } from './projects'
+import { createWorld } from '../core/world-commands'
+import { createProjectLibrary, emptyProgram, levelProjectFor, projectDocument } from './projects'
 import { createWorkspace } from './workspace'
 
 const L01 = BUILTIN_LEVELS[0]!
@@ -227,5 +228,99 @@ describe('backup round trip (PROG-06)', () => {
     expect(target.library.getState().references[levelId]).toEqual(walker)
     expect(target.progress.getState().entries[`${L01.id}@1`]?.status).toBe('completed')
     expect(levelProjectFor(target.projects.getState(), L01.id)?.automaton.states).toHaveLength(2)
+  })
+})
+
+describe('sandbox projects, progress and defaults', () => {
+  const garden = (world = createWorld(4, 4)): ProjectDocument => ({
+    ...projectDocument({ id: 'project-garden', title: 'Garten', program: emptyProgram(), world }),
+    updatedAt: '2026-11-25T10:00:00.000Z',
+  })
+
+  it('a sandbox project saved again later is identical; a changed one can be copied beside it', () => {
+    const app = setup()
+    app.projects.getState().upsert(garden())
+    const local = app.projects.getState().projects['project-garden']
+    expect(planImport({ projects: [garden()] }, app).items[0]?.status).toBe('identical')
+
+    const changed = garden(createWorld(6, 6))
+    const plan = planImport({ projects: [changed] }, app)
+    expect(plan.items[0]?.status).toBe('conflict')
+    const outcome = applyImport(plan, { 'project:project-garden': 'copy' }, app)
+    expect(outcome).toMatchObject({ copied: 1, added: 0, replaced: 0, skipped: 0 })
+    const copy = app.projects.getState().projects['project-new-1']
+    expect(copy).toMatchObject({ title: 'Kopie von Garten', world: changed.world })
+    expect(copy?.level).toBeUndefined()
+    expect(app.projects.getState().projects['project-garden']).toBe(local)
+  })
+
+  it('counts completions an import adds to work in progress and never loses one', () => {
+    const app = setup()
+    app.progress.getState().markStarted(L01.id, 1)
+    const source = {
+      progress: [
+        {
+          levelId: L01.id,
+          levelRevision: 1,
+          status: 'completed' as const,
+          completedAt: '2026-11-20T08:00:00.000Z',
+        },
+        {
+          levelId: L01.id,
+          levelRevision: 1,
+          status: 'inProgress' as const,
+          updatedAt: '2026-11-21T08:00:00.000Z',
+        },
+        { levelId: 'L02-eine-bluete', levelRevision: 1, status: 'inProgress' as const },
+        { levelId: 'L03-zwei-blueten', levelRevision: 1, status: 'notStarted' as const },
+      ],
+    }
+    const plan = planImport(source, app)
+    expect(plan.progress).toEqual({ added: 1, completed: 1, unchanged: 1 })
+    expect(applyImport(plan, {}, app).progressChanged).toBe(2)
+    const entries = app.progress.getState().entries
+    // A record without a date of its own takes the completion date, or the epoch.
+    expect(entries[`${L01.id}@1`]).toMatchObject({
+      status: 'completed',
+      updatedAt: '2026-11-20T08:00:00.000Z',
+    })
+    expect(entries['L02-eine-bluete@1']?.updatedAt).toBe(new Date(0).toISOString())
+    expect(entries['L03-zwei-blueten@1']).toBeUndefined()
+  })
+
+  it('an item without a choice is kept; copies get random ids by default', () => {
+    const progress = createProgressStore()
+    const library = createLevelLibrary({ progress })
+    const projects = createProjectLibrary()
+    const targets = {
+      library,
+      progress,
+      projects,
+      workspace: createWorkspace({ library, progress, projects }),
+    }
+    library.getState().createCustom()
+    const local = library.getState().custom[0]!
+    const plan = planImport(
+      { levels: [ok(setMetadata(local, { title: 'Fremd' }))], projects: [garden()] },
+      targets,
+    )
+    expect(applyImport(plan, {}, targets)).toMatchObject({ skipped: 2, added: 0 })
+    expect(library.getState().custom).toEqual([local])
+
+    applyImport(plan, { [`level:${local.id}`]: 'copy', 'project:project-garden': 'copy' }, targets)
+    expect(library.getState().custom[1]?.id).toMatch(/^custom-[0-9a-f-]{36}$/)
+    expect(Object.keys(projects.getState().projects)).toEqual([
+      expect.stringMatching(/^project-[0-9a-f-]{36}$/),
+    ])
+  })
+
+  it('replacing with a newer revision keeps the revision of the file', () => {
+    const app = setup()
+    app.library.getState().createCustom()
+    const local = app.library.getState().custom[0]!
+    const newer = { ...ok(setMaxSteps(local, 'main', 42)), revision: local.revision + 3 }
+    const plan = planImport({ levels: [newer] }, app)
+    applyImport(plan, { [`level:${local.id}`]: 'replace' }, app)
+    expect(app.library.getState().custom[0]?.revision).toBe(local.revision + 3)
   })
 })
