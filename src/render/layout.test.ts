@@ -272,3 +272,76 @@ describe('paw prints (ADR-035)', () => {
     expect(circles[0]?.alpha).toBeLessThan(circles[4]?.alpha ?? 0)
   })
 })
+
+describe('edge cases of the scene layout', () => {
+  const w: World = {
+    width: 4,
+    height: 3,
+    topology: 'torus',
+    panda: { x: 1, y: 1, direction: 'east' },
+    rocks: [],
+    bonsais: [],
+    blossoms: [],
+  }
+  const panda = (ps: SpritePlacement[]) => ps.find((p) => p.layer === 'panda')
+
+  it('mirrors a cell of the top-left corner to the right, below and diagonally (ADR-005)', () => {
+    const copies = layoutWorld({ ...w, rocks: [{ x: 0, y: 0 }] }, T).filter((p) => p.sprite === 'rock')
+    expect(copies.map((p) => [p.cx / T - 0.5, p.cy / T - 0.5, p.ghost])).toEqual([
+      [0, 0, false],
+      [0, 3, true],
+      [4, 0, true],
+      [4, 3, true],
+    ])
+  })
+
+  it('draws a white blossom with its own sprite at the size of a pink one (PD-012)', () => {
+    const placements = real(
+      layoutWorld(
+        {
+          ...w,
+          blossoms: [
+            { x: 3, y: 2, kind: 'white' },
+            { x: 2, y: 2 },
+          ],
+        },
+        T,
+      ),
+    )
+    const white = placements.find((p) => p.sprite === 'blossom-white')
+    const pink = placements.find((p) => p.sprite === 'blossom')
+    expect(white).toMatchObject({ cell: { x: 3, y: 2 }, layer: 'blossoms', blossomContext: 'alone' })
+    expect([white?.width, white?.height]).toEqual([pink?.width, pink?.height])
+  })
+
+  it('pushing north or south squashes the panda instead of leaning it', () => {
+    const before: World = { ...w, panda: { x: 1, y: 2, direction: 'north' }, bonsais: [{ x: 1, y: 1 }] }
+    const after: World = { ...w, panda: { x: 1, y: 1, direction: 'north' }, bonsais: [{ x: 1, y: 0 }] }
+    const north = panda(interpolateFrame(before, after, 0.5, T))
+    expect(north).toMatchObject({ rotation: 0, scaleY: 0.95 })
+    expect(north?.scaleX).toBeCloseTo(1.05)
+    expect(north?.sprite).toBe('panda-north-stepB')
+  })
+
+  it('leaves the panda unchanged between two equal worlds', () => {
+    const frame = panda(interpolateFrame(w, w, 0.5, T))
+    expect(frame).toEqual(panda(layoutWorld(w, T, { ghosts: false })))
+  })
+
+  it('moves a blossom the panda walks off from its under-panda anchor to the cell centre, same size', () => {
+    const on: World = { ...w, blossoms: [{ x: 1, y: 1 }] }
+    const off: World = { ...on, panda: { ...on.panda, x: 2 } }
+    const blossomAt = (k: number) => interpolateFrame(on, off, k, T).find((p) => p.sprite === 'blossom')
+    expect(blossomAt(0)?.cx).toBeCloseTo((1 + 0.74) * T)
+    expect(blossomAt(1)).toMatchObject({ cx: 1.5 * T, cy: 1.5 * T, blossomContext: 'alone' })
+    expect(blossomAt(0.5)?.width).toBeCloseTo(0.48 * T)
+    expect(blossomAt(0.5)?.alpha).toBeUndefined()
+  })
+
+  it('celebrates and poses only the panda; other objects keep their placement', () => {
+    const scene: World = { ...w, rocks: [{ x: 3, y: 2 }], bonsais: [{ x: 2, y: 2 }] }
+    const others = (ps: SpritePlacement[]) => ps.filter((p) => p.layer !== 'panda')
+    expect(others(celebrationFrame(scene, 0.25, T))).toEqual(others(layoutWorld(scene, T, { ghosts: false })))
+    expect(others(posedFrame(scene, T, 'sad'))).toEqual(others(layoutWorld(scene, T)))
+  })
+})

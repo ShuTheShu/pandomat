@@ -4,26 +4,33 @@ import { validateAutomaton } from './automaton'
 import {
   addState,
   addTransition,
+  addTrapState,
+  createAcceptor,
   createAutomaton,
+  missingCases,
   nextId,
   removeState,
   removeTransition,
   renameState,
+  setAccepting,
   setAction,
   setActionAt,
   moveAction,
   setCondition,
   setSelectedSensors,
   setStartState,
+  setSymbolTarget,
   setTransitionTarget,
   splitActions,
   splitCount,
   suggestedConditions,
+  symbolTargetIdCount,
   toggleSensor,
   type AutomatonEdit,
 } from './automaton-commands'
 import { codesOf } from './diagnostics'
-import { ACTIONS, SENSORS, type Automaton } from './types'
+import { LIMITS } from './limits'
+import { ACTIONS, SENSORS, type Automaton, type ConditionValue, type Transition } from './types'
 
 const take = (r: AutomatonEdit): Automaton => {
   if (!r.ok) throw new Error(r.diagnostic.code)
@@ -284,5 +291,272 @@ describe('property: editing keeps the automaton structurally valid (200 seeds ×
       const structural = validateAutomaton(a).errors.filter((e) => e.code !== 'OVERLAPPING_TRANSITIONS')
       expect(structural).toEqual([])
     }
+  })
+})
+
+describe('unknown ids in further commands are programming errors', () => {
+  const two = take(addTransition(take(addState(base, 's2', 'Zwei')), 't1', 's1', 's2'))
+
+  it('throws for an unknown state', () => {
+    expect(() => removeState(two, 'nope')).toThrow('unknown state nope')
+    expect(() => setStartState(two, 'nope')).toThrow('unknown state nope')
+    expect(() => setSelectedSensors(two, 'nope', ['rockFront'])).toThrow('unknown state nope')
+    expect(() => toggleSensor(two, 'nope', 'rockFront')).toThrow('unknown state nope')
+    expect(() => addTransition(two, 't2', 'nope', 's1')).toThrow('unknown state nope')
+    expect(() => setTransitionTarget(two, 't1', 'nope')).toThrow('unknown state nope')
+    expect(() => setAccepting(two, 'nope', true)).toThrow('unknown state nope')
+  })
+
+  it('throws for an unknown or taken transition id', () => {
+    expect(() => addTransition(two, 't1', 's2', 's1')).toThrow('id t1 is taken')
+    expect(() => setCondition(two, 'nope', 'rockFront', true)).toThrow('unknown transition nope')
+    expect(() => setActionAt(two, 'nope', 0, 'move')).toThrow('unknown transition nope')
+    expect(() => moveAction(two, 'nope', 0, 0)).toThrow('unknown transition nope')
+    expect(() => setActionAt(two, 't1', 0.5, 'move')).toThrow('outside')
+    expect(splitCount(two, 'nope')).toBe(0)
+  })
+
+  it('moves the start to the first remaining state only when the start state is removed', () => {
+    const three = take(setStartState(take(addState(two, 's3', 'Drei')), 's2'))
+    const removedStart = take(removeState(three, 's2'))
+    expect(removedStart.startStateId).toBe('s1')
+    expect(removedStart.transitions).toEqual([])
+    expect(take(removeState(three, 's3')).startStateId).toBe('s2')
+    expect(take(removeState(three, 's1')).startStateId).toBe('s2')
+  })
+})
+
+describe('acceptors: states read the symbol and decide at the end of the word (PD-012)', () => {
+  const alphabet = ['none', 'pink'] as const
+  const ruleOf = (id: string, from: string, to: string, symbol: ConditionValue): Transition => ({
+    id,
+    from,
+    to,
+    conditions: { blossomKind: symbol },
+    actions: ['move'],
+  })
+
+  it('creates an acceptor whose state reads „Bambus?“; decided means the end of the word is „Nein“', () => {
+    expect(createAcceptor('s1', 'Lesen', false)).toEqual({
+      kind: 'acceptor',
+      startStateId: 's1',
+      states: [{ id: 's1', name: 'Lesen', selectedSensors: ['blossomKind'] }],
+      transitions: [],
+    })
+    expect(createAcceptor('s1', 'Lesen', true).states).toEqual([
+      { id: 's1', name: 'Lesen', selectedSensors: ['blossomKind'], accepting: false },
+    ])
+  })
+
+  it('adds acceptor states that read the symbol; a Mealy state ignores the decision', () => {
+    const open = take(addState(createAcceptor('s1', 'A', false), 's2', 'B'))
+    expect(open.states[1]).toEqual({ id: 's2', name: 'B', selectedSensors: ['blossomKind'] })
+    const decided = take(addState(createAcceptor('s1', 'A', true), 's2', 'B', true))
+    expect(decided.states[1]).toEqual({
+      id: 's2',
+      name: 'B',
+      selectedSensors: ['blossomKind'],
+      accepting: false,
+    })
+    expect(take(addState(base, 's2', 'B', true)).states[1]).toEqual({
+      id: 's2',
+      name: 'B',
+      selectedSensors: [],
+    })
+  })
+
+  it('sets a state to „Ja“, „Nein“ or open again and keeps its name and sensors', () => {
+    const a = createAcceptor('s1', 'Lesen', false)
+    const yes = take(setAccepting(a, 's1', true))
+    expect(yes.states[0]).toEqual({
+      id: 's1',
+      name: 'Lesen',
+      selectedSensors: ['blossomKind'],
+      accepting: true,
+    })
+    expect(take(setAccepting(yes, 's1', false)).states[0]?.accepting).toBe(false)
+    const open = take(setAccepting(yes, 's1', undefined))
+    expect(open.states[0]).toEqual({ id: 's1', name: 'Lesen', selectedSensors: ['blossomKind'] })
+    expect('accepting' in (open.states[0] ?? {})).toBe(false)
+  })
+
+  it('a new rule reads the first symbol of the alphabet not covered yet and moves forward', () => {
+    let a = take(addState(createAcceptor('s1', 'A', false), 's2', 'B'))
+    a = take(addTransition(a, 't1', 's1', 's2', alphabet))
+    a = take(addTransition(a, 't2', 's1', 's1', alphabet))
+    expect(a.transitions.map((t) => [t.conditions, t.actions])).toEqual([
+      [{ blossomKind: 'none' }, ['move']],
+      [{ blossomKind: 'pink' }, ['move']],
+    ])
+    // The alphabet narrows the choice: without „weiß“ in it, everything is covered.
+    expect(suggestedConditions(a, 's1', alphabet)).toEqual({ blossomKind: 'any' })
+    expect(suggestedConditions(a, 's1')).toEqual({ blossomKind: 'white' })
+  })
+
+  it('lists the uncovered symbols per state; a rule „egal“ covers every symbol', () => {
+    const a: Automaton = {
+      ...take(addState(createAcceptor('s1', 'A', false), 's2', 'B')),
+      transitions: [ruleOf('t1', 's1', 's2', 'pink'), ruleOf('t2', 's2', 's2', 'any')],
+    }
+    expect(missingCases(a, ['none', 'pink', 'white'])).toEqual([
+      { stateId: 's1', symbol: 'none' },
+      { stateId: 's1', symbol: 'white' },
+    ])
+    expect(missingCases({ ...a, transitions: [] }, alphabet)).toEqual([
+      { stateId: 's1', symbol: 'none' },
+      { stateId: 's1', symbol: 'pink' },
+      { stateId: 's2', symbol: 'none' },
+      { stateId: 's2', symbol: 'pink' },
+    ])
+  })
+
+  it('„Fangzustand ergänzen“ leads every missing case into a „Nein“ state that never leaves', () => {
+    const a: Automaton = {
+      ...take(addState(createAcceptor('s1', 'A', false), 's2', 'B')),
+      transitions: [ruleOf('t1', 's1', 's2', 'pink')],
+    }
+    const trapped = take(
+      addTrapState(a, alphabet, { stateId: 'f', stateName: 'Falle', transitionIds: ['l', 'c1', 'c2', 'c3'] }),
+    )
+    expect(trapped.states[2]).toEqual({
+      id: 'f',
+      name: 'Falle',
+      selectedSensors: ['blossomKind'],
+      accepting: false,
+    })
+    expect(trapped.transitions).toEqual([
+      ruleOf('t1', 's1', 's2', 'pink'),
+      ruleOf('c1', 's1', 'f', 'none'),
+      ruleOf('c2', 's2', 'f', 'none'),
+      ruleOf('c3', 's2', 'f', 'pink'),
+      ruleOf('l', 'f', 'f', 'any'),
+    ])
+    expect(missingCases(trapped, alphabet)).toEqual([])
+    expect(validateAutomaton(trapped, { alphabet: [...alphabet], stage: 'classic' }).errors).toEqual([])
+  })
+
+  it('adds no trap state when nothing is missing, and needs one id per case plus the loop', () => {
+    const complete: Automaton = {
+      ...createAcceptor('s1', 'A', true),
+      transitions: [ruleOf('t1', 's1', 's1', 'any')],
+    }
+    const ids = { stateId: 'f', stateName: 'Falle', transitionIds: [] }
+    expect(take(addTrapState(complete, alphabet, ids))).toBe(complete)
+    const open = createAcceptor('s1', 'A', true)
+    expect(() => addTrapState(open, alphabet, { ...ids, transitionIds: ['l', 'c1'] })).toThrow(
+      '3 transition ids needed',
+    )
+  })
+
+  it('refuses a trap state beyond 50 states (PD-007)', () => {
+    let a = createAcceptor('s1', 'A', true)
+    for (let i = 2; i <= LIMITS.statesMax; i++) a = take(addState(a, `s${String(i)}`, 'Z', true))
+    const ids = {
+      stateId: 'f',
+      stateName: 'Falle',
+      transitionIds: Array.from({ length: 101 }, (_, i) => `c${String(i)}`),
+    }
+    expect(addTrapState(a, alphabet, ids)).toEqual({
+      ok: false,
+      diagnostic: {
+        code: 'LIMIT_EXCEEDED',
+        severity: 'error',
+        target: { kind: 'automaton' },
+        params: { limit: 'statesMax', actual: 51, max: 50 },
+      },
+    })
+  })
+
+  it('asks for one id per symbol plus one for a table cell', () => {
+    expect(symbolTargetIdCount(['none', 'pink', 'white'])).toBe(4)
+    expect(symbolTargetIdCount(alphabet)).toBe(3)
+  })
+})
+
+describe('acceptor table cell „bei ‹Zeichen›“ (concept §5.6)', () => {
+  const alphabet = ['none', 'pink', 'white'] as const
+  const ruleOf = (id: string, from: string, to: string, symbol: ConditionValue): Transition => ({
+    id,
+    from,
+    to,
+    conditions: { blossomKind: symbol },
+    actions: ['move'],
+  })
+  const two = take(addState(createAcceptor('a', 'A', false), 'b', 'B'))
+
+  it('creates a rule that reads the symbol and moves forward', () => {
+    const a = take(setSymbolTarget(two, 'a', 'pink', 'b', alphabet, ['n1', 'n2']))
+    expect(a.transitions).toEqual([ruleOf('n1', 'a', 'b', 'pink')])
+  })
+
+  it('changes only the target of an existing rule and keeps its id', () => {
+    const a: Automaton = {
+      ...two,
+      transitions: [ruleOf('t1', 'a', 'b', 'pink'), ruleOf('t2', 'a', 'a', 'none')],
+    }
+    const edited = take(setSymbolTarget(a, 'a', 'pink', 'a', alphabet, []))
+    expect(edited.transitions).toEqual([ruleOf('t1', 'a', 'a', 'pink'), ruleOf('t2', 'a', 'a', 'none')])
+  })
+
+  it('clearing a cell removes the rule of that symbol only; without a rule it changes nothing', () => {
+    const a: Automaton = {
+      ...two,
+      transitions: [
+        ruleOf('t1', 'a', 'b', 'pink'),
+        ruleOf('t2', 'b', 'b', 'pink'),
+        ruleOf('t3', 'a', 'a', 'none'),
+      ],
+    }
+    const cleared = take(setSymbolTarget(a, 'a', 'pink', undefined, alphabet, []))
+    expect(cleared.transitions).toEqual([ruleOf('t2', 'b', 'b', 'pink'), ruleOf('t3', 'a', 'a', 'none')])
+    expect(take(setSymbolTarget(a, 'a', 'white', undefined, alphabet, []))).toBe(a)
+  })
+
+  it('splits „egal“ only into the symbols no other rule of the state reads', () => {
+    const a: Automaton = {
+      ...two,
+      transitions: [
+        ruleOf('t1', 'a', 'b', 'any'),
+        ruleOf('t2', 'a', 'a', 'pink'),
+        ruleOf('t3', 'b', 'b', 'any'),
+      ],
+    }
+    const edited = take(setSymbolTarget(a, 'a', 'white', 'a', alphabet, ['n1', 'n2', 'n3']))
+    expect(edited.transitions).toEqual([
+      ruleOf('n1', 'a', 'b', 'none'),
+      ruleOf('n2', 'a', 'a', 'white'),
+      ruleOf('t2', 'a', 'a', 'pink'),
+      ruleOf('t3', 'b', 'b', 'any'),
+    ])
+    expect(missingCases(edited, alphabet)).toEqual([])
+  })
+
+  it('needs enough fresh ids and existing states', () => {
+    const a: Automaton = { ...two, transitions: [ruleOf('t1', 'a', 'b', 'any')] }
+    expect(() => setSymbolTarget(a, 'a', 'pink', 'a', alphabet, ['n1', 'n2'])).toThrow('not enough ids')
+    expect(() => setSymbolTarget(two, 'a', 'pink', undefined, alphabet, [])).not.toThrow()
+    expect(() => setSymbolTarget(two, 'a', 'pink', 'b', alphabet, [])).toThrow('not enough ids')
+    expect(() => setSymbolTarget(two, 'nope', 'pink', 'b', alphabet, ['n1'])).toThrow('unknown state nope')
+    expect(() => setSymbolTarget(two, 'a', 'pink', 'nope', alphabet, ['n1'])).toThrow('unknown state nope')
+  })
+
+  it('refuses a 33rd rule of a state (PD-007)', () => {
+    const full: Automaton = {
+      ...two,
+      transitions: Array.from({ length: LIMITS.transitionsPerStateMax }, (_, i) =>
+        ruleOf(`t${String(i)}`, 'a', 'b', 'pink'),
+      ),
+    }
+    expect(setSymbolTarget(full, 'a', 'none', 'b', alphabet, ['n1'])).toEqual({
+      ok: false,
+      diagnostic: {
+        code: 'LIMIT_EXCEEDED',
+        severity: 'error',
+        target: { kind: 'state', id: 'a' },
+        params: { limit: 'transitionsPerStateMax', actual: 33, max: 32 },
+      },
+    })
+    // Changing the target of an existing rule is still possible at the limit.
+    expect(setSymbolTarget(full, 'a', 'pink', 'a', alphabet, []).ok).toBe(true)
   })
 })

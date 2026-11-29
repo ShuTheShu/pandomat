@@ -74,6 +74,28 @@ describe('placing and clearing (game-semantics §8)', () => {
   })
 })
 
+describe('blossom kinds when placing (PD-012)', () => {
+  it('stores a white blossom with its kind and a pink one without', () => {
+    const w = edit(placeObject(empty, 'blossom', { x: 0, y: 0 }, 'white'))
+    expect(edit(placeObject(w, 'blossom', { x: 1, y: 0 })).blossoms).toEqual([
+      { x: 0, y: 0, kind: 'white' },
+      { x: 1, y: 0 },
+    ])
+  })
+
+  it('placing the other kind on a blossom changes only that blossom; the same kind is a no-op', () => {
+    let w = edit(placeObject(empty, 'blossom', { x: 0, y: 0 }))
+    w = edit(placeObject(w, 'blossom', { x: 1, y: 0 }))
+    const white = edit(placeObject(w, 'blossom', { x: 1, y: 0 }, 'white'))
+    expect(white.blossoms).toEqual([
+      { x: 0, y: 0 },
+      { x: 1, y: 0, kind: 'white' },
+    ])
+    expect(edit(placeObject(white, 'blossom', { x: 1, y: 0 }, 'white'))).toBe(white)
+    expect(edit(placeObject(white, 'blossom', { x: 1, y: 0 }, 'pink')).blossoms).toEqual(w.blossoms)
+  })
+})
+
 describe('panda', () => {
   it('moves onto free cells and blossoms, never onto rocks or bonsais', () => {
     let w = edit(placeObject(empty, 'rock', { x: 0, y: 0 }))

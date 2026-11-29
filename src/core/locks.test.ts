@@ -2,15 +2,29 @@ import { describe, expect, it } from 'vitest'
 import {
   addState,
   addTransition,
+  createAcceptor,
+  nextId,
+  removeState,
   removeTransition,
   renameState,
+  setAccepting,
   setActionAt,
   setCondition,
+  setStartState,
   setTransitionTarget,
   toggleSensor,
 } from './automaton-commands'
 import { codesOf } from './diagnostics'
-import { changedTargets, locksRespected, newLockViolations, programChanges, ruleLocked } from './locks'
+import {
+  changedTargets,
+  kindEditable,
+  locksRespected,
+  missingLockTargets,
+  newLockViolations,
+  programChanges,
+  ruleLocked,
+  stateLocked,
+} from './locks'
 import type { Automaton, EditKind } from './types'
 
 const start: Automaton = {
@@ -86,5 +100,91 @@ describe('locksRespected', () => {
   it('marks changed cells for the „geändert“ badges', () => {
     const a = edited(setActionAt(start, 't2', 0, 'turnRight'))
     expect([...changedTargets(start, a)]).toEqual(['transition:t2'])
+  })
+})
+
+describe('changes that touch more than one cell', () => {
+  it('removing a state is one state change plus one per rule from or to it', () => {
+    expect(programChanges(start, edited(removeState(start, 'S1')))).toEqual([
+      { kind: 'removeStates', target: { kind: 'state', id: 'S1' } },
+      { kind: 'removeRules', target: { kind: 'transition', id: 't2' } },
+      { kind: 'removeRules', target: { kind: 'transition', id: 't3' } },
+    ])
+  })
+
+  it('counts a new start state as a change of targets of the whole program', () => {
+    const moved = edited(setStartState(start, 'S1'))
+    expect(programChanges(start, moved)).toEqual([{ kind: 'targets', target: { kind: 'automaton' } }])
+    expect([...changedTargets(start, moved)]).toEqual(['automaton:'])
+    expect(locksRespected(start, moved, { editable: ['actions'] })).toEqual([
+      expect.objectContaining({
+        code: 'LOCKED_PART_CHANGED',
+        target: { kind: 'automaton' },
+        params: { lock: 'targets' },
+      }),
+    ])
+    expect(newLockViolations(start, moved, moved, { editable: ['actions'] })).toEqual([])
+  })
+
+  it('counts a rule removed and added again in another state under the same id as one removed rule', () => {
+    const removed = edited(removeTransition(start, 't1'))
+    const id = nextId(
+      't',
+      removed.transitions.map((t) => t.id),
+    )
+    expect(id).toBe('t1')
+    expect(kinds(edited(addTransition(removed, id, 'S1', 'S0')))).toEqual(['removeRules'])
+  })
+
+  it('treats Ja and Nein of an acceptor state as their own kind of change (PD-012)', () => {
+    const acceptor = createAcceptor('s1', 'Lesen', false)
+    const yes = edited(setAccepting(acceptor, 's1', true))
+    expect(programChanges(acceptor, yes)).toEqual([
+      { kind: 'accepting', target: { kind: 'state', id: 's1' } },
+    ])
+    expect(locksRespected(acceptor, yes, { editable: ['accepting'] })).toEqual([])
+    expect(locksRespected(acceptor, yes, { lockedStates: ['s1'] })).toEqual([
+      expect.objectContaining({ target: { kind: 'state', id: 's1' }, params: { lock: 'state' } }),
+    ])
+  })
+})
+
+describe('locked states and rules', () => {
+  it('a removed locked rule, a removed locked state or new sensors break the lock', () => {
+    expect(locksRespected(start, edited(removeTransition(start, 't3')), { lockedRules: ['t3'] })).toEqual([
+      expect.objectContaining({
+        code: 'LOCKED_PART_CHANGED',
+        target: { kind: 'transition', id: 't3' },
+        params: { lock: 'rule' },
+      }),
+    ])
+    const withoutS1 = edited(removeState(start, 'S1'))
+    expect(codesOf(locksRespected(start, withoutS1, { lockedStates: ['S1'] }))).toEqual([
+      'LOCKED_PART_CHANGED',
+    ])
+    const sensed = edited(toggleSensor(start, 'S1', 'rockFront'))
+    expect(locksRespected(start, sensed, { lockedStates: ['S1'] })).toHaveLength(1)
+  })
+
+  it('ignores locks on ids the start program does not have; level validation names them', () => {
+    const locks = { lockedStates: ['S9'], lockedRules: ['t9'] }
+    expect(locksRespected(start, edited(addState(start, 'S9', 'Neu')), locks)).toEqual([])
+    expect(missingLockTargets(start, locks)).toEqual(['S9', 't9'])
+    expect(missingLockTargets(start, { lockedStates: ['S0'] })).toEqual([])
+    expect(missingLockTargets(start, { lockedRules: ['t1'] })).toEqual([])
+    expect(missingLockTargets(start, {})).toEqual([])
+  })
+
+  it('tells the editor which kinds of change and which states and rules are open', () => {
+    expect(kindEditable(undefined, 'targets')).toBe(true)
+    expect(kindEditable({ lockedStates: ['S0'] }, 'targets')).toBe(true)
+    expect(kindEditable({ editable: ['actions'] }, 'actions')).toBe(true)
+    expect(kindEditable({ editable: ['actions'] }, 'targets')).toBe(false)
+    expect(kindEditable({ editable: [] }, 'actions')).toBe(false)
+    expect(stateLocked(undefined, 'S0')).toBe(false)
+    expect(stateLocked({ editable: ['actions'] }, 'S0')).toBe(false)
+    expect(stateLocked({ lockedStates: ['S0'] }, 'S0')).toBe(true)
+    expect(ruleLocked(undefined, { id: 't1', from: 'S0' })).toBe(false)
+    expect(ruleLocked({ lockedRules: ['t1'] }, { id: 't1', from: 'S1' })).toBe(true)
   })
 })

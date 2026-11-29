@@ -120,3 +120,32 @@ describe('run hints while testing (ADR-043)', () => {
     expect(RUN_HINT_TARGETS.watch).toBe('world')
   })
 })
+
+describe('guide checks on parts the program does not have yet (PD-013)', () => {
+  it('a sensor, condition or action step on a missing state stays open', () => {
+    expect(stepDone({ type: 'sensors', state: 4, sensors: ['rockFront'] }, a, idle, false)).toBe(false)
+    expect(
+      stepDone({ type: 'condition', state: 4, rule: 0, sensor: 'rockFront', value: true }, a, idle, false),
+    ).toBe(false)
+    expect(stepDone({ type: 'action', state: 4, rule: 0, action: 'move' }, a, idle, false)).toBe(false)
+  })
+
+  it('a sensor the rule does not read counts as „egal“', () => {
+    const condition = (value: boolean | 'any') =>
+      stepDone({ type: 'condition', state: 0, rule: 0, sensor: 'onBlossom', value }, a, idle, false)
+    expect(condition('any')).toBe(true)
+    expect(condition(true)).toBe(false)
+  })
+
+  it('an action step at a later position of the sequence checks that position', () => {
+    const two: Automaton = {
+      ...a,
+      transitions: [{ ...a.transitions[0]!, actions: ['move', 'turnLeft'] }, ...a.transitions.slice(1)],
+    }
+    const at = (index: number, action: 'turnLeft' | null) =>
+      stepDone({ type: 'action', state: 0, rule: 0, index, action }, two, idle, false)
+    expect(at(1, 'turnLeft')).toBe(true)
+    expect(at(1, null)).toBe(false)
+    expect(at(2, null)).toBe(true)
+  })
+})
