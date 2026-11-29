@@ -8,6 +8,7 @@ import {
   EXAMPLE_MAX_STEPS,
   EXAMPLE_PAUSE_MS,
   createLessonExample,
+  createLessonPlay,
   forgetLessonSeen,
   lessonBook,
   lessonDone,
@@ -150,6 +151,25 @@ describe('example of an introduction', () => {
   })
 })
 
+describe('a world to steer in an introduction (ADR-049)', () => {
+  const play = LESSONS.flatMap((l) => l.sections).find(
+    (s) => s.play?.actions.includes('turnLeft') === true,
+  )?.play
+  if (play === undefined) throw new Error('no introduction with a world to steer and „Links drehen“')
+
+  it('steers a practice copy with the buttons, never the world of the introduction, without a limit', () => {
+    const simulation = createLessonPlay(play)
+    const original = structuredClone(play.world)
+    const left = { north: 'west', west: 'south', south: 'east', east: 'north' } as const
+    // Turning never fails, so every press counts; 25 presses are one left turn in the end.
+    for (let i = 0; i < 25; i++) simulation.getState().directAction('turnLeft')
+    expect(simulation.getState().practiceActions).toBe(25)
+    expect(simulation.getState().practiceError).toBeUndefined()
+    expect(simulation.getState().practice?.panda.direction).toBe(left[original.panda.direction])
+    expect(play.world).toEqual(original)
+  })
+})
+
 describe('introductions and their levels (ADR-048)', () => {
   it('lead to their level and the following ones up to the next introduction', () => {
     expect(lessonMissions(L04).map((m) => m.levelId)).toEqual([L04, 'L05-bonsai-schieben'])
@@ -161,6 +181,11 @@ describe('introductions and their levels (ADR-048)', () => {
       ['L19-bis-zur-bluete-schieben', false],
     ])
     expect(lessonMissions('L05-bonsai-schieben')).toEqual([])
+    expect(lessonMissions('no-such-level')).toEqual([])
+  })
+
+  it('a level without an introduction is never a done chapter', () => {
+    expect(lessonDone('L05-bonsai-schieben', () => true)).toBe(false)
   })
 
   it('are done once every required level is completed', () => {

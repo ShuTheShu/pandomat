@@ -10,6 +10,8 @@ import {
   DEFAULT_PROFILE_ID,
   findOrphanedProfileIds,
   preferenceScopeOf,
+  PROFILES_MAX,
+  type DeleteOutcome,
   readActiveProfileId,
   readProfiles,
   writeActiveProfileId,
@@ -94,7 +96,7 @@ describe('profile list in localStorage', () => {
 })
 
 describe('profiles store', () => {
-  const setup = () => {
+  const setup = (deleteDatabase?: (id: string) => Promise<DeleteOutcome>) => {
     const flush = vi.fn(() => Promise.resolve(true))
     const reload = vi.fn()
     let n = 0
@@ -105,9 +107,56 @@ describe('profiles store', () => {
       reload,
       newId: () => `p${String(++n)}`,
       now: () => '2026-11-26T10:00:00.000Z',
+      ...(deleteDatabase === undefined ? {} : { deleteDatabase }),
     })
     return { store, flush, reload }
   }
+
+  it(`refuses a profile beyond ${String(PROFILES_MAX)} and keeps the list`, () => {
+    const { store } = setup()
+    for (let i = 1; i < PROFILES_MAX; i++)
+      expect(store.getState().create(`Kind ${String(i)}`)).toBe(`p${String(i)}`)
+    expect(store.getState().problem).toBeUndefined()
+    expect(store.getState().create('Noch eins')).toBeUndefined()
+    expect(store.getState().problem).toBe('limit')
+    expect(readProfiles()).toHaveLength(PROFILES_MAX)
+  })
+
+  it('refuses to rename a profile to the name of another one, ignoring case and spaces', () => {
+    const { store } = setup()
+    store.getState().create('Lena')
+    store.getState().create('Tom')
+    store.getState().rename('p2', '  LENA ')
+    expect(store.getState().problem).toBe('name')
+    expect(readProfiles().map((p) => p.name)).toEqual(['', 'Lena', 'Tom'])
+    // Its own name in other letters is fine, and a valid change clears the problem.
+    store.getState().rename('p2', 'TOM')
+    expect(store.getState().problem).toBeUndefined()
+    expect(readProfiles().map((p) => p.name)).toEqual(['', 'Lena', 'TOM'])
+  })
+
+  it.each(['blocked', 'failed'] as const)(
+    'keeps a profile, its database and its preferences when deleting the database is %s',
+    async (outcome) => {
+      const { store } = setup(() => Promise.resolve(outcome))
+      store.getState().create('Lena')
+      setPreferenceScope(preferenceScopeOf('p1'))
+      writeFlag('onboarding-seen', true)
+      setPreferenceScope('')
+      await store.getState().remove('p1')
+      expect(store.getState().problem).toBe(outcome)
+      expect(readProfiles().map((p) => p.id)).toEqual([DEFAULT_PROFILE_ID, 'p1'])
+      expect(localStorage.getItem('pandomat:profile-p1:onboarding-seen')).toBe('true')
+    },
+  )
+
+  it('ignores switching to the active or an unknown profile', async () => {
+    const { store, flush, reload } = setup()
+    await store.getState().switchTo(DEFAULT_PROFILE_ID)
+    await store.getState().switchTo('nobody')
+    expect(flush).not.toHaveBeenCalled()
+    expect(reload).not.toHaveBeenCalled()
+  })
 
   it('creates and renames profiles with unique names', () => {
     const { store } = setup()
