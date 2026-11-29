@@ -386,6 +386,19 @@ describe('program pane in the graph view (ADR-039)', () => {
     return render(<ProgramPane store={store} simulation={simulation} view="graph" showHelp={false} />)
   }
 
+  it('an arrow key that moves a state is announced in German', async () => {
+    render(<Graph store={storeOf(walker)} />)
+    await diagramReady()
+    const state = await node('Drehen')
+    act(() => {
+      state.focus()
+    })
+    fireEvent.keyDown(state, { key: 'Enter' })
+    fireEvent.keyDown(state, { key: 'ArrowRight' })
+    expect(await screen.findByText('Zustand nach rechts verschoben')).toBeInTheDocument()
+    expect(document.body).not.toHaveTextContent(/verschoben nach (right|left|up|down)/)
+  })
+
   it('moving a state keeps the layout until „Automatisch anordnen“; each is one undo step', async () => {
     const store = storeOf(walker)
     renderPane(store)

@@ -655,7 +655,10 @@
     "fitView": "Ganzes Diagramm zeigen",
     "interactive": "Bearbeitung sperren oder freigeben",
     "handle": "Verbindungspunkt: zu einem anderen Zustand ziehen, um eine Regel anzulegen",
-    "nodeMoved": "Zustand verschoben nach {direction}",
+    "nodeMovedUp": "Zustand nach oben verschoben",
+    "nodeMovedDown": "Zustand nach unten verschoben",
+    "nodeMovedLeft": "Zustand nach links verschoben",
+    "nodeMovedRight": "Zustand nach rechts verschoben",
     "stopNode": "Stopp-Zustand"
   },
   "levelEditor": {

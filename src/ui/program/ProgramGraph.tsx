@@ -43,7 +43,7 @@ import type { Diagnostic } from '../../core/diagnostics'
 import { STOP_STATE_ID } from '../../core/limits'
 import type { ActionId, Automaton, ConditionValue, Transition, WordSymbol } from '../../core/types'
 import type { AcceptorView } from '../../state/acceptor-help'
-import { t, tPlural } from '../../i18n'
+import { t, tPlural, type MessageKey } from '../../i18n'
 import type { ProgramEditorStoreApi } from '../../state/hooks'
 import type { NodePosition, Selection } from '../../state/program-editor'
 import { isZoomWheel, useWheelHint, WheelHint } from '../wheel-hint'
@@ -129,6 +129,14 @@ type StateNode = Node<StateNodeData, 'state'>
 type StopNode = Node<StopNodeData, 'stop'>
 type GraphNode = StateNode | StopNode
 type RuleEdge = Edge<RuleEdgeData, 'rule'>
+
+/** What screen readers hear after an arrow key moved a state: React Flow names the key in English. */
+const NODE_MOVED: Partial<Record<string, MessageKey>> = {
+  up: 'graph.nodeMovedUp',
+  down: 'graph.nodeMovedDown',
+  left: 'graph.nodeMovedLeft',
+  right: 'graph.nodeMovedRight',
+}
 
 function StateNodeView({ data, selected }: NodeProps<StateNode>) {
   return (
@@ -777,7 +785,8 @@ export function ProgramGraph(props: Props) {
           ariaLabelConfig={{
             'node.a11yDescription.default': t('graph.nodeDescription'),
             'node.a11yDescription.keyboardDisabled': t('graph.nodeDescriptionKeyboardDisabled'),
-            'node.a11yDescription.ariaLiveMessage': ({ direction }) => t('graph.nodeMoved', { direction }),
+            'node.a11yDescription.ariaLiveMessage': ({ direction }) =>
+              t(NODE_MOVED[direction] ?? 'graph.nodeMovedRight'),
             'edge.a11yDescription.default': t('graph.edgeDescription'),
             'controls.ariaLabel': t('graph.controls'),
             'controls.zoomIn.ariaLabel': t('graph.zoomIn'),
