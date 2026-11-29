@@ -71,6 +71,8 @@ Prerequisites and all commands: [`docs/development/environment.md`](docs/develop
 | Technical bootstrap and installation plan | [`bootstrap/`](bootstrap/) |
 | CI | [`.github/workflows/`](.github/workflows/) |
 | Final web report | [`docs/development/release-report-web.md`](docs/development/release-report-web.md) |
+| Quality audit, plan and report (2026-11-28) | [`docs/quality/`](docs/quality/QUALITY_AUDIT.md) |
+| Test strategy and commands | [`docs/testing.md`](docs/testing.md) |
 
 ## License
 

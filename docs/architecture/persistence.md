@@ -16,7 +16,8 @@ and backup work. Main decisions: [ADR-011](../decisions/ADR-011-offline-first.md
 |---|---|---|
 | Projects, custom levels, reference solutions, progress, earlier versions, quarantine, meta | IndexedDB, one database per profile | [`persistence/database.ts`](../../src/persistence/database.ts) |
 | Profile list and active profile | localStorage `pandomat:profiles`, `pandomat:active-profile` | [`platform/profiles.ts`](../../src/platform/profiles.ts) |
-| Flags (lesson seen, help seen, onboarding, guide-bar explanation seen, reduced motion, more acceptor help) | localStorage `pandomat:<profile scope><name>` | [`platform/preferences.ts`](../../src/platform/preferences.ts) |
+| Flags of the profile (lesson seen, help seen, onboarding, guide-bar explanation seen, more acceptor help) and the outfit (`panda-outfit`) | localStorage `pandomat:<profile scope><name>` | [`platform/preferences.ts`](../../src/platform/preferences.ts) |
+| Device flag „Bewegung reduzieren“ (reduce motion), shared by all profiles | localStorage `pandomat:<name>` (scope `device`) | [`state/motion.ts`](../../src/state/motion.ts) |
 | Built-in levels, path, lessons | shipped in the bundle, read-only | [`src/content/`](../../src/content/) |
 | Undo history, debugger runs, level session state | memory only | [`src/state/`](../../src/state/) |
 
@@ -113,7 +114,12 @@ flowchart LR
 ```
 
 Records that fail are moved, never deleted, so nothing is lost because of a bug in a validator.
-This includes records whose id names an `Object.prototype` member (`constructor`, `toString`, …):
+`quarantineInvalid` adds the quarantine entry and deletes the original record in **one**
+transaction over the data store and `quarantine`: if the quarantine cannot be written (for example
+`QuotaExceededError`), the transaction is aborted, the record stays where it was, and the app starts
+in the `unavailable` mode for this session; the next start tries again (tested in
+[`database.test.ts`](../../src/persistence/database.test.ts)). Until 2026-11-28 the two writes were
+separate transactions, and a failed quarantine write lost the record. This includes records whose id names an `Object.prototype` member (`constructor`, `toString`, …):
 the shared id pattern rejects them, because id-keyed lookups would otherwise return inherited
 functions ([ADR-095](../decisions/ADR-095-ids-never-name-object-prototype-members.md)). The
 *stored* mode is more lenient than *exchange*: custom levels may have level errors and automata may
@@ -150,7 +156,14 @@ flowchart TD
 - The workspace writes editor changes into the project library (`upsert`) only when the document
   changes. A project is therefore created by its first change, not when an empty editor opens.
 - The storage controller ([`storage.ts`](../../src/state/storage.ts)) serialises flushes, keeps the
-  queue per key and exposes `status` (`saved`, `pending`, `saving`, `error`) for the header.
+  queue per key and exposes `status` (`saved`, `pending`, `saving`, `error`) for the header. The
+  debounced write takes one batch; an explicit `flush()` also writes what changed while it was
+  writing and resolves `false` while a write failed (its cause goes to the console). A failed write
+  stays queued and is retried with the next change or flush, unless a newer change of the same
+  document replaces it.
+- Callers that reload the page check the result: the profile switch and the update reload
+  (`activate` in [`app/pwa.ts`](../../src/app/pwa.ts)) do not reload after a failed flush, because
+  the queued changes exist only in memory. Until 2026-11-28 they reloaded anyway and lost them.
 - After the first successful write it asks `navigator.storage.persist()` once and does **not** wait
   for the answer: Firefox shows a prompt, and an unanswered prompt must not block saving or export.
 
@@ -239,10 +252,12 @@ file matches what the user sees, then serializes canonically and offers a downlo
 ## Profiles
 
 Switching profile (`switchTo` in [`state/profiles.ts`](../../src/state/profiles.ts)) flushes pending
-writes, stores the new active id and reloads the app, which then opens the other database. Deleting a
+writes, stores the new active id and reloads the app, which then opens the other database. If the
+flush fails, it stays on the current profile and reports the problem `unsaved`. Deleting a
 profile deletes its database (`blocked` while another tab has it open) and its preference keys. The
 first profile cannot be deleted. „Lernpfad zurücksetzen“ (reset the learning path) removes level
-projects and progress of the active profile and flushes at once.
+projects and progress of the active profile, clears the profile's "seen" flags (PD-065; settings
+such as the outfit stay) and flushes at once.
 
 ## Migrations
 

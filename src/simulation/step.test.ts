@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import { validateAutomaton } from '../core/automaton'
+import { LIMITS } from '../core/limits'
 import type { Automaton, World } from '../core/types'
 import { runToCompletion } from './headless'
 import { createRun, stepForward } from './run'
@@ -77,6 +79,45 @@ describe('a failed step tells where the panda got stuck (PD-049)', () => {
     expect(run.snapshot.lastStep?.transitionId).toBe('r3')
     expect(run.snapshot.failedStep?.transitionId).toBe('r1')
     expect(run.snapshot.failedStep?.world.panda).toEqual({ x: 3, y: 0, direction: 'south' })
+  })
+})
+
+describe('a rule with the most actions (PD-007, PD-011)', () => {
+  it('accepts exactly 20 actions and runs them in order as one step', () => {
+    const square: Automaton = {
+      startStateId: 'S0',
+      states: [{ id: 'S0', name: 'Quadrat', selectedSensors: [] }],
+      transitions: [
+        {
+          id: 'twenty',
+          from: 'S0',
+          to: 'STOP',
+          conditions: {},
+          // Ten times "forward, turn right": two and a half rounds of a 1 × 1 square.
+          actions: Array.from({ length: 10 }, () => ['move', 'turnRight'] as const).flat(),
+        },
+      ],
+    }
+    expect(square.transitions[0]?.actions).toHaveLength(LIMITS.actionsPerTransitionMax)
+    expect(validateAutomaton(square).errors).toEqual([])
+    const empty: World = {
+      width: 5,
+      height: 5,
+      topology: 'torus',
+      panda: { x: 0, y: 0, direction: 'east' },
+      rocks: [],
+      bonsais: [],
+      blossoms: [],
+    }
+    const outcome = executeStep(square, 'S0', empty, 1)
+    expect(outcome.ok).toBe(true)
+    if (!outcome.ok) return
+    expect(outcome.world.panda).toEqual({ x: 1, y: 1, direction: 'west' })
+    expect(outcome.record).toMatchObject({
+      step: 1,
+      toStateId: 'STOP',
+      actions: square.transitions[0]?.actions,
+    })
   })
 })
 

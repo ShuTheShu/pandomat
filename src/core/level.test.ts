@@ -1,8 +1,16 @@
 import { describe, expect, it } from 'vitest'
 import { codesOf } from './diagnostics'
-import { acceptorContextOf, evaluateCriterion, testCasesOf, validateLevel } from './level'
+import {
+  acceptorContextOf,
+  evaluateCriterion,
+  levelRequirements,
+  programRulesOf,
+  QUESTIONS_MAX,
+  testCasesOf,
+  validateLevel,
+} from './level'
 import { wordsUpTo } from './acceptor'
-import type { Level, TestCase, WordEntry, World } from './types'
+import type { Automaton, Level, TestCase, WordEntry, World } from './types'
 
 const world: World = {
   width: 5,
@@ -199,5 +207,114 @@ describe('acceptor levels and blossom kinds (PD-012)', () => {
     expect(
       evaluateCriterion({ type: 'noBlossomsRemaining' }, { ...w, blossoms: [{ x: 1, y: 1 }] }, true),
     ).toBe(false)
+  })
+
+  it('counts a blossom without a kind as pink at its cell', () => {
+    const w = { ...world, blossoms: [{ x: 1, y: 1 }] }
+    expect(evaluateCriterion({ type: 'blossomAt', x: 1, y: 1, kind: 'pink' }, w, true)).toBe(true)
+    expect(evaluateCriterion({ type: 'blossomAt', x: 1, y: 1, kind: 'white' }, w, true)).toBe(false)
+  })
+})
+
+describe('rules and requirements of further task types (PD-011, PD-034, ADR-101)', () => {
+  const program: Automaton = {
+    startStateId: 'S0',
+    states: [
+      { id: 'S0', name: 'A', selectedSensors: [] },
+      { id: 'S1', name: 'B', selectedSensors: [] },
+    ],
+    transitions: [
+      { id: 't1', from: 'S0', to: 'S1', conditions: {}, actions: ['move'] },
+      { id: 't2', from: 'S1', to: 'STOP', conditions: {}, actions: [] },
+    ],
+  }
+  const parts = (l: Level) =>
+    validateLevel(l)
+      .errors.filter((d) => d.code === 'TASK_SPEC_MISMATCH')
+      .map((d) => d.params.part)
+
+  it('passes only the program rules a level sets', () => {
+    expect(programRulesOf({})).toEqual({})
+    expect(programRulesOf({ maxActionsPerRule: 1 })).toEqual({ maxActionsPerRule: 1 })
+    expect(programRulesOf({ allowedSensors: ['rockFront'] })).toEqual({ sensors: ['rockFront'] })
+    expect(programRulesOf({ maxActionsPerRule: 2, allowedSensors: [] })).toEqual({
+      maxActionsPerRule: 2,
+      sensors: [],
+    })
+  })
+
+  it('needs 1 to 10 questions in a predict level', () => {
+    const question = (i: number) => ({ id: `q${String(i)}`, kind: 'steps' as const, testCaseId: 'main' })
+    const predict = (count: number): Level => ({
+      ...level([testCase()]),
+      task: { type: 'predict', program, questions: Array.from({ length: count }, (_, i) => question(i)) },
+    })
+    expect(parts(predict(1))).toEqual([])
+    expect(parts(predict(QUESTIONS_MAX))).toEqual([])
+    expect(parts(predict(0))).toEqual(['questions'])
+    expect(parts(predict(QUESTIONS_MAX + 1))).toEqual(['questions'])
+  })
+
+  it('rejects a state limit outside 1 to 50 in a level file', () => {
+    const fix = (maxStates: number): Level => ({
+      ...level([testCase()]),
+      start: { purpose: 'fix', automaton: program },
+      maxStates,
+    })
+    expect(parts(fix(1))).toEqual([])
+    expect(parts(fix(50))).toEqual([])
+    expect(parts(fix(0))).toEqual(['maxStates'])
+    expect(parts(fix(51))).toEqual(['maxStates'])
+    expect(parts(fix(1.5))).toEqual(['maxStates'])
+  })
+
+  it('reports an acceptor-mode level without its specification once, not again as a task mismatch', () => {
+    const acceptor: Automaton = {
+      kind: 'acceptor',
+      startStateId: 's',
+      states: [{ id: 's', name: 's', selectedSensors: ['blossomKind'], accepting: true }],
+      transitions: [{ id: 't', from: 's', to: 's', conditions: { blossomKind: 'any' }, actions: ['move'] }],
+    }
+    const broken: Level = {
+      ...level([]),
+      mode: 'acceptor',
+      task: { type: 'distinguish', programs: [acceptor, acceptor], names: ['A', 'B'] },
+    }
+    expect(codesOf(validateLevel(broken).errors)).toEqual(['ACCEPTOR_SPEC_MISMATCH'])
+  })
+
+  it('blocks completion with more states than allowed, not with exactly the limit', () => {
+    const limited: Level = { ...level([testCase()]), maxStates: 2 }
+    expect(levelRequirements(limited, program)).toEqual([])
+    const three: Automaton = {
+      ...program,
+      states: [...program.states, { id: 'S2', name: 'C', selectedSensors: [] }],
+    }
+    expect(levelRequirements(limited, three)).toEqual([
+      {
+        code: 'TOO_MANY_STATES',
+        severity: 'error',
+        target: { kind: 'automaton' },
+        params: { actual: 3, max: 2 },
+      },
+    ])
+    expect(levelRequirements(level([testCase()]), three)).toEqual([])
+  })
+
+  it("checks locks against the learner's start snapshot if given, else against the level's start", () => {
+    const fix: Level = {
+      ...level([testCase()]),
+      start: { purpose: 'fix', automaton: program },
+      locks: { lockedRules: ['t1'] },
+    }
+    const changed: Automaton = {
+      ...program,
+      transitions: [{ ...program.transitions[0]!, actions: ['turnLeft'] }, program.transitions[1]!],
+    }
+    expect(codesOf(levelRequirements(fix, changed))).toEqual(['LOCKED_PART_CHANGED'])
+    // A „Baue weiter“ learner starts from their own earlier program: that one counts.
+    expect(levelRequirements(fix, changed, changed)).toEqual([])
+    // Without a start program there is nothing to lock against.
+    expect(levelRequirements({ ...level([testCase()]), locks: { lockedRules: ['t1'] } }, changed)).toEqual([])
   })
 })

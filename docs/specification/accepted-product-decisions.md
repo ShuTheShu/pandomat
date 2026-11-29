@@ -297,6 +297,7 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 *Decided on 2026-11-26 by the project owner as part of PD-014; split from PD-014 on 2026-11-26; implemented in ADR-084.*
 
 - **Reset the learning path** (in the active profile, after confirmation): the progress of all levels and the programs in the levels are deleted; the introduction appears again. Sandbox projects, custom levels, reference solutions and other profiles stay.
+- *Amended by PD-065 (2026-11-29):* everything the learning path shows only once appears again, including the explanation of the slim guide bar; the profile's settings stay.
 
 ## PD-026 – Completion dialog
 
@@ -684,6 +685,13 @@ On 2026-11-28 the project owner asked for a UX review with prototypes. The codin
 - When the chosen garden (or example word) passes but another one fails, the result box is **red with a cross** and the title **„Noch nicht ganz!“** (not quite yet) instead of the green „Bestanden!“ (passed). Its text and the button „„‹Garten›“ ansehen“ (look at ‹garden›) stay as in PD-051.
 - Green with a tick stays for a pass while no other garden fails.
 - The tab of the chosen garden keeps its ✓, and its panda is happy (PD-056): that garden worked.
+
+## PD-065 – Resetting the learning path resets everything learned on it
+
+*Decided on 2026-11-29 by the project owner on the question ADR-123 left open: „„Lernpfad zurücksetzen“ should reset all progress regarding the Lernpfad but should keep other account settings and custom created levels.“ Amends PD-025; implemented in ADR-084.*
+
+- „Lernpfad zurücksetzen“ (reset the learning path) resets everything that belongs to the learning path of the active profile: the progress and the programs of the levels (PD-025), and everything the path shows only once – the first-run tour, both program helps, the introductions and the one-line explanation of the slim guide bar (PD-060).
+- The settings of the profile stay: the outfit under „Dein Panda“ (your panda, PD-042) and „Mehr Hilfe anzeigen“ (show more help). Device settings such as „Bewegung reduzieren“ (reduce motion) are not touched. Sandbox projects, custom levels with their reference solutions and the other profiles stay, as before.
 
 ## Non-goals for version 1
 

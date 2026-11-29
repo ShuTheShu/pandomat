@@ -1,6 +1,6 @@
-// "Mehr Hilfe anzeigen" for acceptors (PD-012, concept §3.5): a device preference that only adds
-// scaffolding to the view (forward step, end-of-word rules, silent "no"), never changes a result and
-// never goes below the help stage of the level.
+// "Mehr Hilfe anzeigen" for acceptors (PD-012, concept §3.5): a setting of the profile (ADR-081) that
+// only adds scaffolding to the view (forward step, end-of-word rules, silent "no"), never changes a
+// result and never goes below the help stage of the level.
 import { createStore } from 'zustand/vanilla'
 import { acceptorRules, type AcceptorContext } from '../core/acceptor'
 import { readFlag, writeFlag } from '../platform/preferences'

@@ -11,10 +11,10 @@ export function registerServiceWorker(): void {
     onNeedRefresh() {
       appUpdateStore.setState({
         available: true,
-        // Reload only after pending changes are stored (autosave first, never automatically).
+        // Reload only after pending changes are stored (autosave first, never automatically). If a
+        // write failed, the reload would lose it: the banner stays and the header shows the error.
         activate: async () => {
-          await storageController().flush()
-          await updateSW(true)
+          if (await storageController().flush()) await updateSW(true)
         },
       })
     },

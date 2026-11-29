@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { prng } from '../../tests/support/prng'
 import { sensorAssignments, transitionMatches } from './automaton'
 import { createAcceptor, nextId, setSelectedSensors } from './automaton-commands'
 import { STOP_STATE_ID } from './limits'
@@ -257,5 +258,147 @@ describe('complete rule sets (PD-046)', () => {
   it('leaves acceptors alone', () => {
     const acceptor = createAcceptor('s1', 'Lesen', false)
     expect(completeRules(acceptor, ids(acceptor))).toBe(acceptor)
+  })
+})
+
+describe('merging rules of older files (PD-046, ADR-112)', () => {
+  it('two partly overlapping rules: the earlier keeps the shared case, the later keeps the rest', () => {
+    const older = one(
+      ['rockFront', 'onBlossom'],
+      [
+        {
+          id: 'a',
+          to: STOP_STATE_ID,
+          conditions: { rockFront: true, onBlossom: 'any' },
+          actions: ['turnLeft'],
+        },
+        { id: 'b', to: 'B', conditions: { rockFront: 'any', onBlossom: true }, actions: ['pickBlossom'] },
+      ],
+    )
+    const merged = mergeOverlaps(older, 'S', ids(older))
+    expect(rulesOfS(merged)).toEqual([
+      ['a', { rockFront: true, onBlossom: 'any' }],
+      ['b', { rockFront: false, onBlossom: true }],
+    ])
+  })
+
+  it('property: every case keeps the rule that came first, and no two rules overlap (300 seeds)', () => {
+    const sensors: SensorId[] = ['rockFront', 'onBlossom', 'bonsaiFront']
+    const values: ConditionValue[] = [true, false, 'any']
+    for (let seed = 1; seed <= 300; seed++) {
+      const r = prng(seed)
+      const next = (n: number) => r.int(n)
+      const rules = Array.from({ length: 1 + next(5) }, (_, i) => ({
+        id: `r${String(i)}`,
+        to: next(2) === 0 ? STOP_STATE_ID : 'B',
+        conditions: Object.fromEntries(sensors.map((s) => [s, values[next(3)] ?? 'any'])),
+        actions: [(['move', 'turnLeft', 'turnRight'] as const)[next(3)] ?? 'move'],
+      }))
+      const older = one(sensors, rules)
+      const merged = mergeOverlaps(older, 'S', ids(older))
+      const own = (a: Automaton) => a.transitions.filter((t) => t.from === 'S')
+      for (const assignment of sensorAssignments(sensors)) {
+        const before = own(older).find((t) => transitionMatches(t, sensors, assignment))
+        const after = own(merged).filter((t) => transitionMatches(t, sensors, assignment))
+        expect(after.length, `seed ${String(seed)}`).toBe(before === undefined ? 0 : 1)
+        if (before !== undefined)
+          expect([after[0]?.to, after[0]?.actions]).toEqual([before.to, before.actions])
+      }
+    }
+  })
+})
+
+describe('rule-case helpers at their edges (PD-046)', () => {
+  it('a new program does nothing yet until a rule acts or leads to another state', async () => {
+    const { doesNothingYet } = await import('./rule-cases')
+    const empty = one([], [])
+    const fresh = completeRules(empty, ids(empty))
+    expect(doesNothingYet(fresh)).toBe(true)
+    const acting = one([], [{ id: 'r', to: STOP_STATE_ID, conditions: {}, actions: ['move'] }])
+    expect(doesNothingYet(acting)).toBe(false)
+    const moving = one([], [{ id: 'r', to: 'B', conditions: {}, actions: [] }])
+    expect(doesNothingYet(moving)).toBe(false)
+  })
+
+  it('reports no missing case for an unknown state or an acceptor', () => {
+    const empty = one(['rockFront'], [])
+    expect(hasMissingCase(empty, 'S')).toBe(true)
+    expect(hasMissingCase(empty, 'nope')).toBe(false)
+    expect(hasMissingCase(createAcceptor('s1', 'Lesen', false), 's1')).toBe(false)
+  })
+
+  it('a selected sensor missing from a rule counts as „egal“ and is split like one', () => {
+    const older = one(['rockFront'], [{ id: 'r', to: 'B', conditions: {}, actions: ['move'] }])
+    expect(hasMissingCase(older, 'S')).toBe(false)
+    const split = ok(splitOnSensor(older, 'S', 'rockFront', ids(older)))
+    expect(rulesOfS(split)).toEqual([
+      ['r', { rockFront: true }],
+      ['t1', { rockFront: false }],
+    ])
+  })
+
+  it('splitting keeps a rule that already has an answer for the sensor', () => {
+    const a = one(
+      ['rockFront'],
+      [
+        { id: 'r1', to: 'B', conditions: { rockFront: true }, actions: ['move'] },
+        { id: 'r2', to: 'S', conditions: { rockFront: 'any' }, actions: ['turnLeft'] },
+      ],
+    )
+    const split = ok(splitOnSensor(a, 'S', 'rockFront', ids(a)))
+    expect(split.transitions.filter((t) => t.from === 'S')).toEqual([
+      a.transitions[0],
+      { id: 'r2', from: 'S', to: 'S', conditions: { rockFront: true }, actions: ['turnLeft'] },
+      { id: 't1', from: 'S', to: 'S', conditions: { rockFront: false }, actions: ['turnLeft'] },
+    ])
+  })
+
+  it('merging leaves an unknown state and a program without overlaps unchanged', () => {
+    const a = one(
+      ['rockFront'],
+      [
+        { id: 'r1', to: 'B', conditions: { rockFront: true }, actions: ['move'] },
+        { id: 'r2', to: 'S', conditions: { rockFront: false }, actions: [] },
+      ],
+    )
+    expect(mergeOverlaps(a, 'nope', ids(a))).toBe(a)
+    expect(mergeOverlaps(a, 'S', ids(a))).toBe(a)
+  })
+
+  it('setting the same value again changes nothing', () => {
+    const a = one(['rockFront'], [{ id: 'r', to: 'B', conditions: { rockFront: 'any' }, actions: [] }])
+    expect(ok(setRuleCondition(a, 'r', 'rockFront', 'any', ids(a)))).toBe(a)
+  })
+
+  it('treats an unknown rule or a sensor the state does not read as programming errors', () => {
+    const a = one(['rockFront'], [{ id: 'r', to: 'B', conditions: { rockFront: 'any' }, actions: [] }])
+    expect(() => setRuleCondition(a, 'nope', 'rockFront', true, ids(a))).toThrow('unknown transition nope')
+    expect(() => setRuleCondition(a, 'r', 'onBlossom', true, ids(a))).toThrow('not selected')
+  })
+
+  it('refuses an answer instead of „egal“ that would need a 33rd rule (PD-007)', () => {
+    // Four yes/no sensors and „Bambus?“: 48 cases, here covered by 16 rules with „Bambus?“ = „egal“.
+    const booleans = ['rockFront', 'rockLeft', 'rockRight', 'bonsaiFront'] as const
+    const sensors: SensorId[] = [...booleans, 'blossomKind']
+    const rules = sensorAssignments([...booleans]).map((values, i) => ({
+      id: `r${String(i)}`,
+      to: STOP_STATE_ID,
+      conditions: { ...values, blossomKind: 'any' as const },
+      actions: [],
+    }))
+    let a = one(sensors, rules)
+    // Each answer instead of „egal“ copies the rule for the two other answers: 16 + 8 × 2 = 32.
+    for (let i = 0; i < 8; i++) a = condition(a, `r${String(i)}`, 'blossomKind', 'none')
+    expect(a.transitions.filter((t) => t.from === 'S')).toHaveLength(32)
+    expect(complete(a)).toBe(true)
+    expect(setRuleCondition(a, 'r8', 'blossomKind', 'none', ids(a))).toEqual({
+      ok: false,
+      diagnostic: {
+        code: 'LIMIT_EXCEEDED',
+        severity: 'error',
+        target: { kind: 'state', id: 'S' },
+        params: { limit: 'transitionsPerStateMax', actual: 34, max: 32 },
+      },
+    })
   })
 })

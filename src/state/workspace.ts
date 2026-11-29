@@ -195,12 +195,15 @@ export function createWorkspace(deps: WorkspaceDeps): Workspace {
     const start = level.start
     if (start?.purpose !== 'continue' || start.fromLevel === undefined) return undefined
     const saved = levelProjectFor(projects.getState(), level.id)?.start
+    const previous = levelProjectFor(projects.getState(), start.fromLevel)
     if (saved !== undefined) {
-      const source = automatonKey(saved) === automatonKey(start.automaton) ? 'example' : 'previous'
-      return { start: saved, source }
+      // A snapshot equal to the example counts as the example, unless it is the learner's own
+      // program of the previous level: then it was taken over, on every visit alike.
+      const isExample = automatonKey(saved) === automatonKey(start.automaton)
+      const own = previous !== undefined && automatonKey(previous.automaton) === automatonKey(saved)
+      return { start: saved, source: isExample && !own ? 'example' : 'previous' }
     }
     const previousLevel = findLevel(library.getState(), start.fromLevel)?.level
-    const previous = levelProjectFor(projects.getState(), start.fromLevel)
     if (previousLevel !== undefined && previous !== undefined) {
       const sameKind = (levelMode(level) === 'acceptor') === isAcceptor(previous.automaton)
       const check = sameKind
@@ -258,7 +261,7 @@ export function createWorkspace(deps: WorkspaceDeps): Workspace {
       for (const levelId of [...sessions.keys()]) workspace.dropLevelSession(levelId)
     },
     dropLevelSession: (levelId) => {
-      sessions.get(levelId)?.simulation.getState().reset()
+      sessions.get(levelId)?.dispose()
       sessions.delete(levelId)
       sessionProjects.delete(levelId)
     },

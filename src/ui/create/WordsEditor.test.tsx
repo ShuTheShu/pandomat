@@ -1,0 +1,161 @@
+// „Sprache und Beispielwörter“ of an acceptor level (PD-012, concept §5.6): alphabet, help stage,
+// notation and the example words with their expected verdicts.
+import { fireEvent, render, screen, within } from '@testing-library/react'
+import { useState } from 'react'
+import { describe, expect, it } from 'vitest'
+import type { Diagnostic } from '../../core/diagnostics'
+import { createLevel, setLevelKind, type LevelEdit } from '../../core/level-commands'
+import type { Level } from '../../core/types'
+import { createWorld } from '../../core/world-commands'
+import { WordsEditor } from './WordsEditor'
+
+const program = createLevel('own', 'Eigenes Level', 'Hauptgarten', createWorld(5, 3))
+/** A new acceptor level starts with the empty word (Ja) and one blossom (Nein). */
+const acceptorLevel = setLevelKind(program, 'acceptor', 'Hauptgarten', createWorld(8, 8))
+
+/** The editor on a level kept in React state, like the level editor page does through the library. */
+function renderWords(initial: Level) {
+  const state: { level: Level; rejections: Diagnostic[] } = { level: initial, rejections: [] }
+  function Harness() {
+    const [level, setLevel] = useState(initial)
+    const edit = (fn: (l: Level) => LevelEdit) => {
+      const result = fn(state.level)
+      if (!result.ok) {
+        state.rejections.push(result.diagnostic)
+        return
+      }
+      state.level = result.level
+      setLevel(result.level)
+    }
+    return <WordsEditor level={level} edit={edit} />
+  }
+  const view = render(<Harness />)
+  return { ...view, state }
+}
+
+const words = (level: Level) => level.acceptor?.words.map((w) => [w.word.join(' '), w.expected]) ?? []
+const list = () => {
+  const element = document.querySelector<HTMLElement>('.word-edit-list')
+  if (element === null) throw new Error('no word list')
+  return element
+}
+
+describe('WordsEditor: example words (PD-012)', () => {
+  it('lists the words with their verdicts; the first one is the main word', () => {
+    const { state } = renderWords(acceptorLevel)
+    expect(screen.getByRole('heading', { name: 'Beispielwörter (2 von höchstens 63)' })).toBeVisible()
+    const items = within(list()).getAllByRole('listitem')
+    expect(within(items[0] ?? list()).getByText('leeres Wort')).toBeInTheDocument()
+    expect(within(items[0] ?? list()).getByText('Hauptwort')).toBeVisible()
+    expect(screen.getByRole('combobox', { name: 'Erwartetes Urteil für Wort 1' })).toHaveValue('accept')
+    expect(screen.getByRole('combobox', { name: 'Erwartetes Urteil für Wort 2' })).toHaveValue('reject')
+    fireEvent.click(screen.getByRole('button', { name: 'Wort 2 als Hauptwort' }))
+    expect(words(state.level)).toEqual([
+      ['pink', 'reject'],
+      ['', 'accept'],
+    ])
+    expect(
+      within(within(list()).getAllByRole('listitem')[0] ?? list()).getByText('Bambus'),
+    ).toBeInTheDocument()
+  })
+
+  it('changes a verdict and deletes words, but never the last one', () => {
+    const { state } = renderWords(acceptorLevel)
+    fireEvent.change(screen.getByRole('combobox', { name: 'Erwartetes Urteil für Wort 2' }), {
+      target: { value: 'accept' },
+    })
+    expect(words(state.level)[1]).toEqual(['pink', 'accept'])
+    fireEvent.click(screen.getByRole('button', { name: 'Wort 2 löschen' }))
+    expect(words(state.level)).toEqual([['', 'accept']])
+    expect(screen.getByRole('button', { name: 'Wort 1 löschen' })).toBeDisabled()
+  })
+
+  it('builds a new word symbol by symbol and adds it as a Ja-Wort or a Nein-Wort', () => {
+    const { state } = renderWords(acceptorLevel)
+    const removeLast = screen.getByRole('button', { name: 'Letztes Zeichen löschen' })
+    expect(removeLast).toBeDisabled()
+    fireEvent.click(screen.getByRole('button', { name: 'Bambus anhängen' }))
+    fireEvent.click(screen.getByRole('button', { name: 'leer anhängen' }))
+    fireEvent.click(screen.getByRole('button', { name: 'leer anhängen' }))
+    fireEvent.click(removeLast)
+    expect(screen.getByText('Bambus, leer')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Als Ja-Wort hinzufügen' }))
+    expect(words(state.level).at(-1)).toEqual(['pink none', 'accept'])
+    expect(state.level.acceptor?.words.at(-1)?.id).toBe('w3')
+    // The draft starts over after adding.
+    expect(removeLast).toBeDisabled()
+    fireEvent.click(screen.getByRole('button', { name: 'leer anhängen' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Als Nein-Wort hinzufügen' }))
+    expect(words(state.level).at(-1)).toEqual(['none', 'reject'])
+  })
+
+  it('refuses a word that is already in the list', () => {
+    const { state } = renderWords(acceptorLevel)
+    fireEvent.click(screen.getByRole('button', { name: 'Bambus anhängen' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Als Ja-Wort hinzufügen' }))
+    expect(state.rejections.map((d) => d.code)).toEqual(['DUPLICATE_WORD'])
+    expect(words(state.level)).toHaveLength(2)
+  })
+
+  it('a word has at most 40 symbols: then the symbol buttons are disabled', () => {
+    renderWords(acceptorLevel)
+    const blossom = screen.getByRole('button', { name: 'Bambus anhängen' })
+    for (let i = 0; i < 40; i++) fireEvent.click(blossom)
+    expect(blossom).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'leer anhängen' })).toBeDisabled()
+    fireEvent.click(screen.getByRole('button', { name: 'Letztes Zeichen löschen' }))
+    expect(blossom).toBeEnabled()
+  })
+})
+
+describe('WordsEditor: alphabet, help stage and notation', () => {
+  it('with two colours the symbols are „grün“ and „golden“ and words are generated up to length 3', () => {
+    const { state } = renderWords(acceptorLevel)
+    const upTo = screen.getByRole('combobox', { name: 'Alle Wörter bis Länge' })
+    expect([...upTo.querySelectorAll('option')].map((o) => o.textContent)).toEqual(['1', '2', '3', '4', '5'])
+    fireEvent.change(screen.getByRole('combobox', { name: 'Zeichen im Beet' }), {
+      target: { value: 'colours' },
+    })
+    expect(state.level.acceptor?.alphabet).toEqual(['none', 'pink', 'white'])
+    expect(screen.getByRole('button', { name: 'grün anhängen' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'golden anhängen' })).toBeInTheDocument()
+    expect([...upTo.querySelectorAll('option')].map((o) => o.textContent)).toEqual(['1', '2', '3'])
+    // The chosen length 3 (default) stays within the smaller range.
+    expect(upTo).toHaveValue('3')
+    fireEvent.change(upTo, { target: { value: '1' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Fehlende Wörter ergänzen' }))
+    // „leer“ and „golden“ are new and wait for their verdict as „Nein“.
+    expect(words(state.level)).toEqual([
+      ['', 'accept'],
+      ['pink', 'reject'],
+      ['none', 'reject'],
+      ['white', 'reject'],
+    ])
+    fireEvent.change(screen.getByRole('combobox', { name: 'Zeichen im Beet' }), {
+      target: { value: 'blossom' },
+    })
+    expect(state.level.acceptor?.alphabet).toEqual(['none', 'pink'])
+  })
+
+  it('sets the help stage and the notation of the language', () => {
+    const { state } = renderWords(acceptorLevel)
+    const stage = screen.getByRole('combobox', { name: 'Hilfestufe' })
+    expect([...stage.querySelectorAll('option')].map((o) => o.textContent)).toEqual([
+      'Hilfestufe 1: Alles sichtbar',
+      'Hilfestufe 2: Lesen heißt vorwärts',
+      'Hilfestufe 3: Ja-Zustände',
+      'Hilfestufe 4: Klassischer DEA',
+    ])
+    fireEvent.change(stage, { target: { value: 'classic' } })
+    expect(state.level.acceptor?.stage).toBe('classic')
+    const notation = screen.getByRole('textbox', { name: 'Schreibweise der Sprache (nur zur Anzeige)' })
+    fireEvent.change(notation, { target: { value: ' Bambus* ' } })
+    fireEvent.keyDown(notation, { key: 'Enter' })
+    expect(state.level.metadata.languageNotation).toBe('Bambus*')
+  })
+
+  it('shows nothing for a level that is not an acceptor', () => {
+    const { container } = renderWords(program)
+    expect(container).toBeEmptyDOMElement()
+  })
+})

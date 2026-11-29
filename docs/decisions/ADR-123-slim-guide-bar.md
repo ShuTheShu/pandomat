@@ -22,8 +22,8 @@ A running guide was a large card above the program (ADR-041) with an explanation
 
 ## Consequences
 - Texts `guide.barIntro`, `guide.collapse`, `levelHelp.introShort`; removed `levelHelp.intro`, `levelHelp.introClose`.
-- „Lernpfad zurücksetzen“ (ADR-084) does not reset `guide-bar-intro-seen` (it resets `program-help-seen` and the tour); whether it should is open.
-- `guide-bar.ts` has no unit test of its own; it only calls `readFlag`/`writeFlag` of `platform/preferences`, whose profile scope `src/state/profiles.test.ts` checks.
+- „Lernpfad zurücksetzen“ (ADR-084) resets `guide-bar-intro-seen` since PD-065 (2026-11-29); until then it did not, and whether it should was open.
+- `guide-bar.ts` only calls `readFlag`/`writeFlag` of `platform/preferences`, whose profile scope `src/state/profiles.test.ts` checks; `src/state/learning-path-reset.test.ts` checks that the reset clears the flag.
 
 ## Evidence
 - `e2e/levels.spec.ts`: the guide starts as the slim bar with its one-line explanation, the first time only; `e2e/learn-flow.spec.ts`: the guide is a slim bar above the program; `e2e/guides.spec.ts`: below 1024 px the open help is a sheet, and Escape closes it (all adapted in this round).
@@ -31,3 +31,4 @@ A running guide was a large card above the program (ADR-041) with an explanation
 
 ## History
 - 2026-11-28: written with PD-060 (prototype branch `proto/07-slim-guide`).
+- 2026-11-29: the open question of the reset is decided by PD-065.

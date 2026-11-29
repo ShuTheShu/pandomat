@@ -365,6 +365,16 @@ sequenceDiagram
   P-->>Save: diff schedules a progress write
 ```
 
+### Lifetime of a level session
+
+`workspace.levelSession(levelId)` builds a session on the first visit and keeps it until it is
+dropped: `resetLevel`, `retryLevel`, `restartWithExample`, `reloadProject`, a change of the level's
+task shape in the library, and „Lernpfad zurücksetzen“ (`dropAllLevelSessions`). Dropping calls the
+session's `dispose()`, which resets its simulation (the clock stops) and unsubscribes it from the
+level library. The library lives as long as the app, so before 2026-11-28 every dropped session,
+and every demo session, stayed reachable through that listener
+([`workspace.test.ts`](../../src/state/workspace.test.ts)).
+
 ### Further task types in the session
 
 The level session is built differently per kind of task (PD-034):

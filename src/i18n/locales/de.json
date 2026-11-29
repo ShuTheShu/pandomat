@@ -655,7 +655,10 @@
     "fitView": "Ganzes Diagramm zeigen",
     "interactive": "Bearbeitung sperren oder freigeben",
     "handle": "Verbindungspunkt: zu einem anderen Zustand ziehen, um eine Regel anzulegen",
-    "nodeMoved": "Zustand verschoben nach {direction}",
+    "nodeMovedUp": "Zustand nach oben verschoben",
+    "nodeMovedDown": "Zustand nach unten verschoben",
+    "nodeMovedLeft": "Zustand nach links verschoben",
+    "nodeMovedRight": "Zustand nach rechts verschoben",
     "stopNode": "Stopp-Zustand"
   },
   "levelEditor": {
@@ -1303,6 +1306,7 @@
       "limit": "Mehr als 20 Profile sind nicht möglich.",
       "name": "Der Name braucht 1 bis 30 Zeichen und darf noch nicht vergeben sein.",
       "active": "Das aktive Profil und das erste Profil lassen sich nicht löschen.",
+      "unsaved": "Deine letzten Änderungen ließen sich nicht speichern. Deshalb bleibt dieses Profil offen. Versuche es gleich noch einmal.",
       "blocked": "Das Profil ist noch in einem anderen Tab geöffnet. Schließe den Tab und versuche es noch einmal.",
       "failed": "Das Profil ließ sich nicht löschen."
     },
@@ -1312,8 +1316,8 @@
   "reset": {
     "heading": "Lernpfad zurücksetzen",
     "intro": "Fang im Profil „{name}“ noch einmal von vorn an.",
-    "removes": "Gelöscht werden: der Fortschritt aller Level und deine Programme in den Leveln. Die Einführung und die Programmhilfe erscheinen wieder.",
-    "keeps": "Erhalten bleiben: Sandbox-Projekte, eigene Level und ihre Referenzlösungen, die anderen Profile.",
+    "removes": "Gelöscht werden: der Fortschritt aller Level und deine Programme in den Leveln. Die Einführung, die Programmhilfe und die Erklärung der Anleitung erscheinen wieder.",
+    "keeps": "Erhalten bleiben: deine Einstellungen wie das Aussehen deines Pandas, Sandbox-Projekte, eigene Level und ihre Referenzlösungen, die anderen Profile.",
     "button": "Lernpfad zurücksetzen",
     "confirm": "Wirklich zurücksetzen? Das lässt sich nicht rückgängig machen. Ein Backup vorher sichert den jetzigen Stand von „{name}“.",
     "yes": "Ja, Lernpfad zurücksetzen",

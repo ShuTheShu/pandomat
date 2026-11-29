@@ -18,7 +18,8 @@ import { randomId } from '../platform/ids'
 
 export { PROFILE_NAME_MAX, type ProfileInfo } from '../platform/profiles'
 
-export type ProfileProblem = 'limit' | 'name' | 'active' | DeleteOutcome
+/** `unsaved`: a switch was refused because the latest changes could not be stored. */
+export type ProfileProblem = 'limit' | 'name' | 'active' | 'unsaved' | DeleteOutcome
 
 export interface ProfilesState {
   readonly profiles: readonly ProfileInfo[]
@@ -43,7 +44,7 @@ export interface ProfilesDeps {
   readonly profiles: readonly ProfileInfo[]
   readonly activeId: string
   /** Writes everything queued (storage controller) before the app reloads. */
-  readonly flush: () => Promise<void>
+  readonly flush: () => Promise<boolean>
   readonly reload: () => void
   readonly newId?: () => string
   readonly now?: () => string
@@ -115,7 +116,11 @@ export function createProfilesStore(deps: ProfilesDeps): StoreApi<ProfilesStore>
       },
       switchTo: async (id) => {
         if (id === get().activeId || !get().profiles.some((p) => p.id === id)) return
-        await deps.flush()
+        // Reloading drops changes that are not stored yet (ADR-062): switch only when all are saved.
+        if (!(await deps.flush())) {
+          set({ problem: 'unsaved' })
+          return
+        }
         writeActiveProfileId(id)
         deps.reload()
       },

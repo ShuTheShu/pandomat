@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatNumber, t, tPlural } from './index'
+import { formatDateTime, formatNumber, formatTime, t, tPlural } from './index'
 
 describe('i18n (ADR-023)', () => {
   it('resolves keys and formats numbers in German', () => {
@@ -12,6 +12,20 @@ describe('i18n (ADR-023)', () => {
     expect(tPlural('learn.steps', 5)).toBe('nach 5 Schritten')
     expect(tPlural('learn.steps', 0)).toBe('nach 0 Schritten')
     expect(tPlural('learn.steps', 1000)).toBe('nach 1.000 Schritten')
+  })
+
+  it('interpolates text and German numbers and keeps a placeholder without a value', () => {
+    expect(t('home.start', { n: 3, title: 'Erste Schritte' })).toBe("Los geht's: Level 3 „Erste Schritte“")
+    expect(t('worldEditor.size', { width: 1000, height: 4 })).toBe('Größe: 1.000 × 4')
+    expect(t('home.start', { n: 3 })).toBe("Los geht's: Level 3 „{title}“")
+  })
+
+  it('formats date and time for German readers and gives an empty text for invalid input', () => {
+    // A local time without zone, so the result does not depend on the machine's time zone.
+    expect(formatDateTime('2026-11-25T14:05:00')).toBe('25.11.2026, 14:05')
+    expect(formatTime('2026-11-25T09:05:00')).toBe('09:05')
+    expect(formatDateTime('kein Datum')).toBe('')
+    expect(formatTime('')).toBe('')
   })
 
   it('throws for keys missing at runtime', () => {

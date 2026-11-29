@@ -43,7 +43,7 @@ import type { Diagnostic } from '../../core/diagnostics'
 import { STOP_STATE_ID } from '../../core/limits'
 import type { ActionId, Automaton, ConditionValue, Transition, WordSymbol } from '../../core/types'
 import type { AcceptorView } from '../../state/acceptor-help'
-import { t, tPlural } from '../../i18n'
+import { t, tPlural, type MessageKey } from '../../i18n'
 import type { ProgramEditorStoreApi } from '../../state/hooks'
 import type { NodePosition, Selection } from '../../state/program-editor'
 import { isZoomWheel, useWheelHint, WheelHint } from '../wheel-hint'
@@ -69,6 +69,7 @@ import {
   type LabelSize,
 } from './edge-geometry'
 import type { ActiveMarks } from './TransitionTable'
+import { FIT_MIN_ZOOM, fitViewport } from './diagram-fit'
 
 // eslint-disable-next-line @typescript-eslint/consistent-type-definitions -- React Flow data needs a type alias (index signature)
 type StateNodeData = {
@@ -128,6 +129,14 @@ type StateNode = Node<StateNodeData, 'state'>
 type StopNode = Node<StopNodeData, 'stop'>
 type GraphNode = StateNode | StopNode
 type RuleEdge = Edge<RuleEdgeData, 'rule'>
+
+/** What screen readers hear after an arrow key moved a state: React Flow names the key in English. */
+const NODE_MOVED: Partial<Record<string, MessageKey>> = {
+  up: 'graph.nodeMovedUp',
+  down: 'graph.nodeMovedDown',
+  left: 'graph.nodeMovedLeft',
+  right: 'graph.nodeMovedRight',
+}
 
 function StateNodeView({ data, selected }: NodeProps<StateNode>) {
   return (
@@ -403,16 +412,6 @@ const FIT_OPTIONS = {
   padding: { top: '140px', bottom: '40px', left: '70px', right: '70px' },
 } as const
 
-/** Screen pixels around the content when the diagram is fitted. */
-const FIT_PADDING = 24
-/**
- * PD-061: the diagram grows with the canvas (up to this zoom) and the first view never
- * shrinks it below a readable zoom; what does not fit is reached by moving the diagram or with
- * „Ganzes Diagramm zeigen“ („show the whole diagram“).
- */
-const FIT_MAX_ZOOM = 1.6
-const FIT_MIN_ZOOM = 0.65
-
 /** Bounds of nodes, rule lines and labels in diagram units, measured in the page. */
 function contentBounds(root: HTMLElement, flow: ReactFlowInstance<GraphNode, RuleEdge>): Rect | undefined {
   let minX = Infinity
@@ -447,21 +446,9 @@ function fitContent(
   const pane = root.querySelector('.react-flow')
   const bounds = contentBounds(root, flow)
   if (pane === null || bounds === undefined) return false
-  const { width, height } = pane.getBoundingClientRect()
-  const roomX = width - 2 * FIT_PADDING
-  const roomY = height - 2 * FIT_PADDING
-  if (roomX <= 0 || roomY <= 0 || bounds.width <= 0 || bounds.height <= 0) return false
-  const zoom = Math.max(minZoom, Math.min(FIT_MAX_ZOOM, roomX / bounds.width, roomY / bounds.height))
-  const place = (start: number, extent: number, size: number, room: number) =>
-    extent * zoom <= room ? (size - extent * zoom) / 2 - start * zoom : FIT_PADDING - start * zoom
-  void flow.setViewport(
-    {
-      x: place(bounds.x, bounds.width, width, roomX),
-      y: place(bounds.y, bounds.height, height, roomY),
-      zoom,
-    },
-    { duration },
-  )
+  const viewport = fitViewport(bounds, pane.getBoundingClientRect(), minZoom)
+  if (viewport === undefined) return false
+  void flow.setViewport(viewport, { duration })
   return true
 }
 
@@ -798,7 +785,8 @@ export function ProgramGraph(props: Props) {
           ariaLabelConfig={{
             'node.a11yDescription.default': t('graph.nodeDescription'),
             'node.a11yDescription.keyboardDisabled': t('graph.nodeDescriptionKeyboardDisabled'),
-            'node.a11yDescription.ariaLiveMessage': ({ direction }) => t('graph.nodeMoved', { direction }),
+            'node.a11yDescription.ariaLiveMessage': ({ direction }) =>
+              t(NODE_MOVED[direction] ?? 'graph.nodeMovedRight'),
             'edge.a11yDescription.default': t('graph.edgeDescription'),
             'controls.ariaLabel': t('graph.controls'),
             'controls.zoomIn.ariaLabel': t('graph.zoomIn'),

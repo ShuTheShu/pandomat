@@ -35,6 +35,8 @@ export function SizeDialog({ store, mode, onClose }: Props) {
 
   const preview = mode === undefined ? undefined : previewResize(store.getState(), width, height)
   const invalid = preview !== undefined && 'code' in preview
+  // An empty field is not a size yet: the help line says what is allowed, without "NaN × 5".
+  const incomplete = Number.isNaN(width) || Number.isNaN(height)
 
   const apply = () => {
     if (invalid || mode === undefined) return
@@ -89,7 +91,7 @@ export function SizeDialog({ store, mode, onClose }: Props) {
         </div>
         <div id={previewId} className="size-preview" aria-live="polite">
           <p>{t('worldEditor.dialog.sizeHelp', { min: LIMITS.worldMinSize, max: LIMITS.worldMaxSize })}</p>
-          {preview !== undefined && 'code' in preview && (
+          {preview !== undefined && 'code' in preview && !incomplete && (
             <p className="error-text">{formatDiagnostic(preview).detail}</p>
           )}
           {mode === 'new' && <p>{t('worldEditor.dialog.newWarning')}</p>}

@@ -1,5 +1,5 @@
 // Browser storage facilities (ADR-026): persistent storage request and app lifecycle events.
-// Android (Capacitor App plugin `pause`) follows with the Android build in M7.
+// Android (Capacitor App plugin `pause`) follows with the Android build in M8 (postponed).
 
 /** Asks the browser not to evict our data; undefined when the API is missing. */
 export async function requestPersistentStorage(): Promise<boolean | undefined> {

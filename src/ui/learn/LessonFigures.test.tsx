@@ -1,0 +1,131 @@
+// Pictures and small worlds of the introductions (ADR-049, ADR-102): the real pictures and names of
+// the game, pictures of buttons that are not buttons, and a small world to steer before the level.
+// The PixiJS renderer is the WebGL boundary and is replaced here.
+import { fireEvent, render, screen, within } from '@testing-library/react'
+import { describe, expect, it, vi } from 'vitest'
+import type { LessonPlay, LessonTask } from '../../core/lesson'
+import { Figure, Play } from './LessonFigures'
+
+vi.mock('../../render/world-renderer', () => ({
+  TILE: 64,
+  WorldRenderer: { create: () => new Promise(() => undefined) },
+}))
+
+describe('Figure (ADR-049)', () => {
+  it('lists the things of the garden with their names and what they do', () => {
+    render(<Figure figure={{ kind: 'objects', objects: ['panda', 'rock'] }} />)
+    const terms = screen.getAllByRole('term').map((dt) => dt.textContent)
+    expect(terms).toEqual(['Der Panda', 'Felsen'])
+    expect(screen.getByText(/Felsen sind schwer und bleiben, wo sie sind/)).toBeInTheDocument()
+  })
+
+  it('shows controls as pictures, never as buttons (ADR-102)', () => {
+    render(<Figure figure={{ kind: 'controls', controls: ['turnLeft', 'undo', 'restart', 'finish'] }} />)
+    expect(screen.getByText('So sehen die Knöpfe aus. Hier sind es nur Bilder.')).toBeInTheDocument()
+    expect(screen.getAllByRole('term').map((dt) => dt.textContent)).toEqual([
+      '„Links drehen“',
+      '„Schritt zurück“',
+      '„Neu beginnen“',
+      '„Fertig – Panda hält an“',
+    ])
+    expect(screen.queryByRole('button')).toBeNull()
+  })
+
+  it('turns the buttons pressed so far into the actions of one rule', () => {
+    render(<Figure figure={{ kind: 'buttonsToRule', actions: ['move', 'pickBlossom'] }} />)
+    expect(
+      screen.getByText('Das sind nur Bilder. Im Level findest du die Knöpfe bei „+ Aktion“.'),
+    ).toBeInTheDocument()
+    const rule = screen.getByText('Regel 1').closest<HTMLElement>('.rule-picture')!
+    expect(
+      within(rule)
+        .getAllByRole('listitem')
+        .map((li) => li.textContent),
+    ).toEqual(['Vorwärts', 'Bambus ernten'])
+    expect(rule).toHaveTextContent('Folgezustand: Stopp')
+    expect(screen.queryByRole('button')).toBeNull()
+  })
+
+  it('shows renaming a state in three steps with the old and the new name', () => {
+    render(<Figure figure={{ kind: 'renameState', from: 'Zustand 1', to: 'Suchen' }} />)
+    expect(screen.getAllByRole('listitem').map((li) => li.textContent.replace(/^.*?(\d\.)/, '$1'))).toEqual([
+      '1. Klicke auf den Namen „Zustand 1“ über den Regeln.',
+      '2. Tippe den neuen Namen, zum Beispiel „Suchen“.',
+      '3. Drücke die Eingabetaste. Fertig!',
+    ])
+  })
+
+  it('shows the four facings of the panda in screen directions', () => {
+    render(<Figure figure={{ kind: 'facing' }} />)
+    expect(screen.getAllByRole('listitem').map((li) => li.textContent)).toEqual([
+      'schaut nach oben',
+      'schaut nach rechts',
+      'schaut nach unten',
+      'schaut nach links',
+    ])
+  })
+})
+
+describe('Play: a small world to steer (ADR-049)', () => {
+  const play: LessonPlay = {
+    world: {
+      width: 5,
+      height: 3,
+      topology: 'torus',
+      panda: { x: 0, y: 1, direction: 'east' },
+      rocks: [],
+      bonsais: [],
+      blossoms: [{ x: 2, y: 1 }],
+    },
+    actions: ['move', 'pickBlossom'],
+  }
+  const task: LessonTask = {
+    text: 'Lauf zum Bambus und ernte ihn.',
+    done: { type: 'world', all: [{ type: 'noBlossomsRemaining' }] },
+  }
+
+  const renderPlay = () => render(<Play play={play} task={task} label="Kleiner Garten: Test" />)
+  const controls = () => screen.getByRole('group', { name: 'Panda steuern' })
+
+  it('offers exactly the buttons of the level; undo and restart wait for a first action', () => {
+    renderPlay()
+    expect(
+      within(controls())
+        .getAllByRole('button')
+        .map((b) => b.textContent),
+    ).toEqual(['Vorwärts', 'Bambus ernten', 'Schritt zurück'])
+    expect(within(controls()).getByRole('button', { name: 'Schritt zurück' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Neu beginnen' })).toBeDisabled()
+    // The labelled region holds the world and its buttons.
+    const region = screen.getAllByRole('region', { name: 'Kleiner Garten: Test' })[0]!
+    expect(within(region).getByRole('group', { name: 'Panda steuern' })).toBeInTheDocument()
+  })
+
+  it('says „Geschafft!“ once the world shows the task, and starts over with „Neu beginnen“', () => {
+    renderPlay()
+    const status = screen.getByRole('status')
+    expect(status).toHaveTextContent('')
+    fireEvent.click(screen.getByRole('button', { name: 'Vorwärts' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Vorwärts' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Bambus ernten' }))
+    expect(status).toHaveTextContent('Geschafft!')
+    fireEvent.click(screen.getByRole('button', { name: 'Schritt zurück' }))
+    expect(status).not.toHaveTextContent('Geschafft!')
+    fireEvent.click(screen.getByRole('button', { name: 'Neu beginnen' }))
+    expect(screen.getByRole('button', { name: 'Neu beginnen' })).toBeDisabled()
+  })
+
+  it('explains an action that is not possible here', () => {
+    renderPlay()
+    fireEvent.click(screen.getByRole('button', { name: 'Bambus ernten' }))
+    expect(screen.getByRole('alert')).toHaveTextContent(/^Kein Bambus hier: Schritt 1: Auf Feld \(0 \| 1\)/)
+    // The failed action is not counted.
+    expect(screen.getByRole('button', { name: 'Neu beginnen' })).toBeDisabled()
+  })
+
+  it('without a task the world is only for trying', () => {
+    render(<Play play={play} task={undefined} label="Kleiner Garten" />)
+    expect(screen.queryByText('Probier es aus:')).toBeNull()
+    expect(screen.queryByRole('status')).toBeNull()
+  })
+})

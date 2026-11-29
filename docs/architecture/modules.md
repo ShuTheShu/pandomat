@@ -110,7 +110,7 @@ Pure functions over immutable data. No imports outside `core`.
 | [`world.ts`](../../src/core/world.ts) | Torus wrap, neighbours, turning, `validateWorld`. |
 | [`sensors.ts`](../../src/core/sensors.ts) | `readSensor`, `readSensors`, sensor domains, the exclusive pair `onBlossom`/`blossomKind` (`exclusiveSensorOf`, `hasExclusiveSensors`). |
 | [`actions.ts`](../../src/core/actions.ts) | `applyAction`, atomic `applyActions` (a rule's action sequence) with rollback. |
-| [`automaton.ts`](../../src/core/automaton.ts) | Rule matching, overlap, two-phase `validateAutomaton(automaton, acceptorContext, programRules)`, `ProgramRules`, `openCasesOf`. |
+| [`automaton.ts`](../../src/core/automaton.ts) | Rule matching, overlap, two-phase `validateAutomaton(automaton, context, rules)`, `ProgramRules`, `openCasesOf`. |
 | [`acceptor.ts`](../../src/core/acceptor.ts) | `acceptorRules(stage)`, beds (`wordWorld`), end-of-word verdicts. |
 | [`level.ts`](../../src/core/level.ts) | `validateLevel` (including the task-type fields), `levelRequirements`, `evaluateCriterion`, `testCasesOf`, `acceptorContextOf`, `programRulesOf`. |
 | [`locks.ts`](../../src/core/locks.ts) | Changes against a start program by kind, lock checks, „geändert“ targets (ADR-096). |

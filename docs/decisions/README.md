@@ -87,7 +87,7 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 081 | [Four acceptor help stages, defined only in `acceptorRules(stage)`](ADR-081-acceptor-help-stages.md) | Accepted |
 | 082 | [Blossom kinds and the sensor „Blüte?“ (Blossom?)](ADR-082-blossom-kinds.md) | Accepted |
 | 083 | [Acceptor levels describe a language by example words](ADR-083-acceptor-levels.md) | Accepted |
-| 084 | [Resetting the learning path](ADR-084-reset-learning-path.md) | Accepted |
+| 084 | [Resetting the learning path](ADR-084-reset-learning-path.md) | Accepted (amended by PD-065) |
 | 085 | [Dialog „Super, geschafft!“ (Great, done!) after completing a built-in level](ADR-085-completion-dialog.md) | Accepted (amended by ADR-126) |
 | 086 | [The demo replays the level's guide in a separate session](ADR-086-demo.md) | Accepted |
 | 087 | [Encourage trying a level again alone after much help](ADR-087-try-again-alone.md) | Accepted |

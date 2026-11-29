@@ -124,6 +124,31 @@ describe('status model (diagnostics §7)', () => {
     expect(run.snapshot.world.panda).toMatchObject({ x: 3, y: 1 })
   })
 
+  it('steps back from an error or a manual stop to the previous step, paused (diagnostics §7)', () => {
+    const blind: Automaton = {
+      ...walker,
+      transitions: [{ ...walker.transitions[0]!, conditions: { rockFront: 'any' } }],
+    }
+    let failed = created({ automaton: blind, initialWorld: world, maxSteps: 10 })
+    for (let i = 0; i < 4; i++) failed = stepForward(failed)
+    expect(failed.snapshot).toMatchObject({ step: 3, status: 'error' })
+    const back = stepBack(failed)
+    expect(back.snapshot).toMatchObject({ step: 2, status: 'paused', world: { panda: { x: 2 } } })
+    expect(back.snapshot.diagnostic).toBeUndefined()
+
+    let stopped = created({ automaton: walker, initialWorld: world, maxSteps: 10 })
+    stopped = stop(stepForward(stepForward(stopped)))
+    expect(stopped.snapshot).toMatchObject({ step: 2, status: 'stoppedByUser' })
+    expect(stepBack(stopped).snapshot).toMatchObject({ step: 1, status: 'paused' })
+    for (const ended of [failed, stopped]) {
+      const again = reset(ended)
+      expect(again.snapshot).toMatchObject({ step: 0, status: 'ready', stateId: 'S0' })
+      expect(canonical(again.snapshot.world)).toBe(canonical(world))
+      expect(again.history.length).toBe(0)
+      expect(again.end).toBeUndefined()
+    }
+  })
+
   it('reset returns to the initial snapshot', () => {
     let run = stepForward(stepForward(created({ automaton: walker, initialWorld: world, maxSteps: 10 })))
     run = reset(run)

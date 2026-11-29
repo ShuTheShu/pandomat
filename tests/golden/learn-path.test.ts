@@ -9,6 +9,7 @@ import {
   LEARN_PATH,
   nextMainLevel,
   pathEntries,
+  pathEntry,
   type Chapter,
 } from '../../src/content/learn-path'
 import { BUILTIN_LEVELS } from '../../src/content/levels'
@@ -195,5 +196,22 @@ describe('sensors one after the other (ADR-045)', () => {
         ?.automaton.states.flatMap((s) => s.selectedSensors)
       expect(used, term.id).toContain(term.sensor)
     }
+  })
+})
+
+describe('path lookups for levels off the path', () => {
+  const path: Chapter[] = [
+    { id: 'a', title: 'A', intro: '', levels: [{ levelId: 'm1' }, { levelId: 'o1', optional: true }] },
+  ]
+
+  it('an own level has no next main level, no branches and no path entry', () => {
+    expect(nextMainLevel('custom-1', path)).toBeUndefined()
+    expect(branchesOf('custom-1', path)).toEqual([])
+    expect(pathEntry('custom-1', path)).toBeUndefined()
+  })
+
+  it('finds the entry of a path level with its chapter, number and branch point', () => {
+    expect(pathEntry('m1', path)).toMatchObject({ chapterId: 'a', number: 1, branchOf: undefined })
+    expect(pathEntry('o1', path)).toMatchObject({ chapterId: 'a', number: undefined, branchOf: 'm1' })
   })
 })

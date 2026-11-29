@@ -88,6 +88,18 @@ describe('readDocument – malicious and broken files (security-and-recovery.md)
     }
   })
 
+  it('rejects prototype names as state ids, as keys of id maps and as test world ids (ADR-095)', () => {
+    const projectText = serializeDocument({ kind: 'project', document: project })
+    for (const id of ['constructor', '__proto__', 'toString']) {
+      // `s1` is the start state, the source and target of both rules and a key of the graph layout.
+      const text = projectText.replaceAll('"s1"', JSON.stringify(id))
+      expect(codes(readDocument(text)), id).toEqual(['SCHEMA_VIOLATION'])
+    }
+    const testCaseId = JSON.stringify(L01.testCases[0]!.id)
+    const level = JSON.stringify(L01).replaceAll(testCaseId, '"__proto__"')
+    expect(codes(readDocument(level))).toEqual(['SCHEMA_VIOLATION'])
+  })
+
   it('keeps script-like texts as plain data (rendering is text-only)', () => {
     const tricky = { ...L01, metadata: { ...L01.metadata, title: '<img src=x onerror=alert(1)>' } }
     const result = readDocument(JSON.stringify(tricky))
@@ -124,6 +136,38 @@ describe('readDocument – malicious and broken files (security-and-recovery.md)
     expect(
       codes(readDocument(serializeDocument({ kind: 'world', document: worldFile(badWorld) }))),
     ).toContain('OVERLAP_PANDA_ROCK')
+  })
+
+  it('migrates step by step, validates the migrated content and never guesses a missing step (ADR-021)', () => {
+    // Versions below 1 exist only in this test: "-1" had no topology, "0" called the world "garden".
+    const garden = createWorld(4, 4)
+    const withoutTopology = Object.fromEntries(Object.entries(garden).filter(([key]) => key !== 'topology'))
+    const registry = {
+      ...MIGRATIONS,
+      world: {
+        [-1]: (doc: unknown) => {
+          const d = doc as { garden: object }
+          return { ...d, schemaVersion: 0, garden: { ...d.garden, topology: 'torus' } }
+        },
+        0: (doc: unknown) => {
+          const { garden: moved, ...rest } = doc as { garden: unknown }
+          return { ...rest, schemaVersion: 1, world: moved }
+        },
+      },
+    }
+    const oldest = JSON.stringify({ format: 'pandomat-world', schemaVersion: -1, garden: withoutTopology })
+    const migrated = readDocument(oldest, { migrations: registry })
+    expect(migrated.ok && migrated.document).toEqual({
+      format: 'pandomat-world',
+      schemaVersion: 1,
+      world: garden,
+    })
+    // Without the step 0 -> 1 the document keeps version 0, which the schema rejects.
+    const gap = { ...MIGRATIONS, world: { [-1]: registry.world[-1] } }
+    expect(codes(readDocument(oldest, { migrations: gap }))).toEqual(['SCHEMA_VIOLATION'])
+    // Newer than the app: refused before any migration runs.
+    const newer = JSON.stringify({ format: 'pandomat-world', schemaVersion: 2, world: garden })
+    expect(codes(readDocument(newer, { migrations: registry }))).toEqual(['UNSUPPORTED_SCHEMA_VERSION'])
   })
 
   it('runs migrations step by step before schema validation', () => {
@@ -194,6 +238,33 @@ describe('export and import round trip (acceptance criterion 8, EDIT-05, PROG-08
     expect(codes(readDocument(JSON.stringify({ ...backup, createdAt: 'gestern' })))).toEqual([
       'SCHEMA_VIOLATION',
     ])
+  })
+
+  it('TOR-10 a torus world, a project and a pack come back exactly as they were exported', () => {
+    const garden = {
+      ...createWorld(7, 5),
+      panda: { x: 6, y: 4, direction: 'south' as const },
+      rocks: [{ x: 0, y: 0 }],
+      bonsais: [{ x: 3, y: 2 }],
+      blossoms: [
+        { x: 3, y: 2 },
+        { x: 6, y: 4, kind: 'white' as const },
+      ],
+    }
+    const documents = [
+      { kind: 'world', document: worldFile(garden, 'Rand') },
+      { kind: 'project', document: project },
+      { kind: 'pack', document: packDocument('pack-1', 'Mein Paket', BUILTIN_LEVELS.slice(0, 5)) },
+    ] as const
+    for (const doc of documents) {
+      const text = serializeDocument(doc)
+      const back = readDocument(text, { expected: [doc.kind] })
+      if (!back.ok) throw new Error(`${doc.kind}: ${JSON.stringify(back.diagnostics)}`)
+      // Export, import and export again: the same bytes, so no field was lost or changed.
+      expect(serializeDocument(back), doc.kind).toBe(text)
+    }
+    const world = readDocument(serializeDocument(documents[0]), { expected: ['world'] })
+    expect(world.ok && world.kind === 'world' && world.document.world.topology).toBe('torus')
   })
 
   it('builds ASCII file names with the type suffix', () => {

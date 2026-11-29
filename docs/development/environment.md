@@ -38,7 +38,8 @@ pnpm exec playwright install chromium firefox webkit
 | `pnpm typecheck` | `tsc -b` over core (without DOM), app, test, node |
 | `pnpm lint` | ESLint, no warnings allowed |
 | `pnpm format` / `pnpm format:check` | Prettier |
-| `pnpm test` / `pnpm test:coverage` | Vitest (projects `node` and `dom`), coverage gate 90% for `core`/`simulation` |
+| `pnpm schemas:build` | generate the Ajv validators in `src/persistence/generated/` (not in Git); `dev`, `typecheck`, `lint` and `test*` run it first |
+| `pnpm test` / `pnpm test:watch` / `pnpm test:coverage` | Vitest (projects `node` and `dom`); coverage gates per module ([testing.md](../testing.md#coverage-gates)) |
 | `pnpm test:e2e` | Playwright against the production build, 6 browser/viewport projects including axe |
 | `pnpm spec:check` | `tools/validate_bundle.py` with `python3`, `python`, or `py -3` |
 | `pnpm licenses:check` / `pnpm licenses:update` | license check and report according to ADR-027 |
@@ -64,7 +65,20 @@ Then open `http://192.168.x.y:4173` on the device.
 
 The E2E tests build the app with `PANDA_RENDER_LAB=1` so that the test page `render-lab.html` is included. For a release, always use `pnpm build` (without this variable).
 
-Before a merge, additionally run `pnpm build` and `pnpm test:e2e` (see coding guidelines §10).
+Before a merge, additionally run `pnpm build` and `pnpm test:e2e` (see coding guidelines §10). How to run single tests, projects and the pixel comparisons: [`docs/testing.md`](../testing.md#commands).
+
+## Troubleshooting
+
+| Symptom | Cause and fix |
+|---|---|
+| `Cannot find module './generated/validators.js'` when running a single test or `tsc` directly | The validators are generated, not committed. Run `pnpm schemas:build` once (the `pnpm` scripts do it themselves). |
+| `pnpm spec:check` finds no Python | `tools/spec-check.mjs` tries `python3`, `python` and `py -3`; install Python 3 with `jsonschema` (CI: 3.12 with `jsonschema` 4.23.0). |
+| `pnpm licenses:check` fails after a dependency change | The license report and the notices are out of date: `pnpm licenses:update`, review the diff, commit it with the dependency. |
+| Pixel comparisons (`@pixels`) fail on Linux or macOS | The baselines are Windows files (`*-win32.png`, ADR-052); CI runs them on Windows only. Do not renew them on another system. |
+| Single WebKit E2E tests time out at 30 s in a full local run | Load: they pass alone, e.g. `pnpm test:e2e e2e/levels.spec.ts --project webkit-desktop`; or run with fewer workers (`--workers 4`). |
+| The browser shows an old version after a deployment | The service worker serves the cached build until „Neu laden“ (reload) in the update notice is pressed (ADR-067). While developing, use `pnpm dev`, which registers no service worker. |
+| The header shows „Speichern fehlgeschlagen“ (saving failed) | A write to IndexedDB failed (often a full disk or a private window). The cause is in the browser console (`Pandomat: saving failed`); changes stay queued and are retried with the next change. The app does not reload or switch profiles while changes are unsaved. |
+| The app starts with „Nicht lesbare Einträge“ (unreadable entries) in the settings | A stored record failed validation and was set aside (ADR-064); export it there as `quarantaene.json` before deleting it. |
 
 ## Android
 

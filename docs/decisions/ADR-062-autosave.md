@@ -26,4 +26,5 @@ ADR-011 requires autosave to avoid data loss; ADR-024 relies on autosave ("there
 
 ## History
 - Split from ADR-032 on 2026-11-26. Changes ADR-026's "request `persist()` on first save" so that saving never waits for the answer.
+- 2026-11-28 (quality round): `flush()` resolves `false` while a write failed, and an explicit flush also writes changes made while it runs. The profile switch and the update reload no longer reload after a failed flush, which lost the queued changes; failed writes log their cause to the console.
 - 2026-11-28 (PD-059): the save status in the header is a cloud icon with the text as tooltip and for screen readers; only problems stay visible as words. Still one line of fixed height.

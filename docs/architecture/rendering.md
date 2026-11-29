@@ -42,7 +42,9 @@ flowchart LR
 
 - `WorldRenderer.create(host)` initialises a Pixi `Application` with WebGL, stops its ticker and
   loads all sprite textures. Rendering happens on demand (after `setState`, during an animation, on
-  resize), so an idle screen costs nothing.
+  resize), so an idle screen costs nothing. If the textures fail to load after the `Application`
+  started, `create` destroys it again (canvas and WebGL context) before it rejects; the view then
+  shows its fallback.
 - **Layers**, back to front: ground, grid, paw trail, `rocks`, `bonsais`, `blossoms`, `panda`,
   `overlay`, cursor, emote. Blossoms under the panda or a bonsai go to `overlay` with a corner anchor
   (`BLOSSOM_ANCHORS`) so they stay visible; their size never changes.
@@ -78,7 +80,8 @@ them to the outfit's file, and `spriteUrl(id, outfit)` to its URL. The outfit li
 [`core/outfits.ts`](../../src/core/outfits.ts) only because `state` (the profile preference
 `panda-outfit`, [`state/outfit.ts`](../../src/state/outfit.ts)) and `render` both need it; no rule of
 the game reads it. `WorldRenderer.create(host, outfit)` loads the objects and that outfit's panda;
-`setOutfit` loads another outfit's panda textures and redraws. UI pictures of the panda use
+`setOutfit` loads another outfit's panda textures and redraws; if loading fails, the panda keeps the
+outfit it shows and `WorldView` logs the cause. UI pictures of the panda use
 `usePandaSprite()` ([`ui/panda-sprite.ts`](../../src/ui/panda-sprite.ts)); the choice itself is `OutfitPicker`, on the start page and in the settings.
 
 The blossom sprites (`blossom.svg`, `blossom-white.svg`) show green and golden bamboo since PD-041;
@@ -184,7 +187,9 @@ licensed `@xyflow/react` core; no Pro templates are used
 - **Fit.** `AutoFit` measures nodes, lines and labels and fits them with a zoom between 0.65 and 1.6,
   after the first measurement, when the number of states changes and when the canvas resizes;
   „Ganzes Diagramm zeigen“ (`FitAllButton`) fits everything
-  ([ADR-125](../decisions/ADR-125-diagram-fits-its-measured-content.md)).
+  ([ADR-125](../decisions/ADR-125-diagram-fits-its-measured-content.md)). The viewport arithmetic is
+  the pure `fitViewport` in [`diagram-fit.ts`](../../src/ui/program/diagram-fit.ts), unit-tested in
+  `diagram-fit.test.tsx`; only the measuring needs the browser.
 - **Editing.** Selecting a node or edge opens `SelectionDetails`, which uses the same controls as the
   table. Dragging a node calls `moveNode` on drag stop.
 - Errors and the active state are shown with text badges and line styles, not by colour alone.

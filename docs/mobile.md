@@ -1,6 +1,6 @@
 # Android/mobile plan
 
-The web app runs with Capacitor in an Android WebView. No second UI project; no Android store publication in v1.
+**Plan, not built:** the Android app (M8) is postponed by the project owner (2026-11-25); there is no `android/` project and no `capacitor.config` yet, and the `@capacitor/*` packages are installed but unused. The plan: the web app runs with Capacitor in an Android WebView. No second UI project; no Android store publication in v1.
 
 ## Ergonomics
 

@@ -16,6 +16,7 @@ const PROBLEMS = {
   limit: 'profiles.problem.limit',
   name: 'profiles.problem.name',
   active: 'profiles.problem.active',
+  unsaved: 'profiles.problem.unsaved',
   blocked: 'profiles.problem.blocked',
   failed: 'profiles.problem.failed',
   deleted: 'profiles.problem.failed',

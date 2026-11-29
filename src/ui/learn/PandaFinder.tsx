@@ -46,8 +46,7 @@ export function PandaFinder({ suggested }: { readonly suggested: string | undefi
     return () => {
       cancelAnimationFrame(frame)
     }
-    // Only when the page opens, not after every change of progress or motion.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the page opens, not after every change of progress or motion
   }, [])
 
   // The button only shows while the panda's station is out of sight.

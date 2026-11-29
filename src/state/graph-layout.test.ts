@@ -78,6 +78,19 @@ describe('autoLayout', () => {
     expect(new Set(spots).size).toBe(spots.length)
   })
 
+  it('"Stopp" goes to the bottom of its layer even when its rule comes first', () => {
+    const p = autoLayout(automaton(['s1', 's2'], [rule('a', 's1', 'STOP'), rule('b', 's1', 's2')]))
+    expect(p.s2?.x).toBe(LAYER_X)
+    expect(p.STOP?.x).toBe(LAYER_X)
+    expect(p.STOP?.y).toBeGreaterThan(p.s2?.y ?? Infinity)
+  })
+
+  it('an acceptor has no "Stopp" node (PD-012)', () => {
+    const acceptor: Automaton = { ...automaton(['s1', 's2'], [rule('a', 's1', 's2')]), kind: 'acceptor' }
+    expect(Object.keys(autoLayout(acceptor)).sort()).toEqual(['s1', 's2'])
+    expect(Object.keys(placeMissing(acceptor, { s1: { x: 0, y: 0 } })).sort()).toEqual(['s1', 's2'])
+  })
+
   it('a chain stays in one line and "Stopp" without a rule goes to the end', () => {
     const chain = autoLayout(automaton(['s1', 's2'], [rule('a', 's1', 's2'), rule('b', 's2', 'STOP')]))
     expect(chain).toEqual({ s1: { x: 0, y: 0 }, s2: { x: LAYER_X, y: 0 }, STOP: { x: 2 * LAYER_X, y: 0 } })
@@ -93,6 +106,25 @@ describe('placeMissing', () => {
     expect(p.s2).toEqual({ x: 400, y: 0 })
     expect(p.s3).toEqual({ x: LAYER_X, y: ROW_Y })
     expect(p.STOP).toEqual({ x: 0, y: 500 })
+  })
+
+  it('places a new state left of a placed successor when no predecessor is placed', () => {
+    const a = automaton(['s1', 's2'], [rule('a', 's2', 's1')])
+    const p = placeMissing(a, { s1: { x: 1000, y: 300 }, STOP: { x: 0, y: 900 } })
+    expect(p.s2).toEqual({ x: 1000 - LAYER_X, y: 300 })
+  })
+
+  it('starts at the origin without any stored position and next to the start state otherwise', () => {
+    const a = automaton(['s1', 's2'], [])
+    expect(placeMissing(a, {})).toEqual({
+      s1: { x: 0, y: 0 },
+      s2: { x: LAYER_X, y: 0 },
+      STOP: { x: 2 * LAYER_X, y: 0 },
+    })
+    // Only a later state has a position: the others line up at the height of the start state.
+    const p = placeMissing(a, { s2: { x: 0, y: 2 * ROW_Y } })
+    expect(p.s1).toEqual({ x: LAYER_X, y: 0 })
+    expect(p.STOP).toEqual({ x: 2 * LAYER_X, y: 0 })
   })
 
   it('places a state without neighbours right of the diagram', () => {
