@@ -34,21 +34,28 @@ Every built-in level (63, in 10 chapters) has a reference per revision in `fixtu
 
 ## Stores and persistence
 
-State stores are tested in jsdom with `fake-indexeddb`: autosave, the repository (versions, quarantine, a failing quarantine write, read-only and unavailable modes), import plans, backups, progress, profiles and level sessions. Only platform boundaries are replaced by test doubles (the reload of a profile switch, the clock).
+State stores are tested in jsdom with `fake-indexeddb`: autosave, the repository (versions, quarantine, a failing quarantine write, read-only and unavailable modes), import plans, backups, progress, profiles, level sessions, the app-wide stores of `hooks.ts` and the platform adapters (`src/platform/*.test.ts`). Only platform boundaries are replaced by test doubles (the reload of a profile switch, the clock, `navigator.storage`, downloads).
 
 ## Coverage gates
 
-Measured on 2026-11-28 with `pnpm test:coverage` (statements / branches); the gates are set in [`vitest.config.ts`](../vitest.config.ts) and fail CI.
+Measured on 2026-11-29 with `pnpm test:coverage` (statements / branches); the gates are set in [`vitest.config.ts`](../vitest.config.ts) and fail CI.
 
-| Module | Measured | Gate (statements, branches, functions, lines) | Why |
+| Scope | Measured | Gate (statements, branches, functions, lines) | Why |
 |---|---|---|---|
-| `src/core` | 95.9 % / 90.6 % | 90 / 90 / 90 / 90 | The rules of the game (BOOTSTRAP, `nonfunctional.md`). |
-| `src/simulation` | 97.3 % / 91.8 % | 90 / 90 / 90 / 90 | Runs, history, level checker. |
-| `src/persistence` | 97.9 % / 92.1 % | 95 / 88 / 92 / 95 | Import checks and stored data: a regression can lose data. |
-| `src/state` | 89.5 % / 81.7 % | 85 / 77 / 85 / 87 | Use cases, autosave, sessions. |
-| `src/ui`, `src/render`, `src/platform`, `src/app` | 39 %, 32 %, 71 %, 41 % | none | They need a real browser (PixiJS/WebGL, React Flow layout, service worker, downloads); the E2E suite covers them in six browser projects. |
+| all of `src` | 94.3 % / 91.9 % | 92 / 89 / 95 / 92 | A floor for everything, counted over every file (also those of the globs below). |
+| `src/core` | 99.8 % / 98.6 % | 97 / 95 / 98 / 97 | The rules of the game (BOOTSTRAP, `nonfunctional.md`). |
+| `src/simulation` | 98.2 % / 94.2 % | 95 / 91 / 94 / 96 | Runs, history, level checker. |
+| `src/persistence` | 98.7 % / 93.4 % | 96 / 90 / 95 / 97 | Import checks and stored data: a regression can lose data. |
+| `src/state` | 99.8 % / 96.3 % | 97 / 93 / 97 / 97 | Use cases, autosave, sessions. |
+| `src/platform` | 100 % / 95.8 % | 97 / 92 / 97 / 97 | Browser adapters: storage, files, preferences, profiles. |
+| `src/ui` | 97.2 % / 91.8 % | 94 / 88 / 94 / 95 | Components in jsdom: what learners see and can do. |
+| `src/render`, `src/app` | 32 %, 52 % | none | The PixiJS renderer and the render lab need WebGL; their pure parts (`render/layout.ts`, `app/pwa.ts`) have unit tests, the rest is covered by the E2E suite and the pixel baselines. |
 
-The two new gates are ratchets a few points below the measured values: they stop a silent drop without forcing tests for their own sake. Raise them when the measured values rise; never lower them to make a change pass. The `core` branch gate has the least margin (0.6 points); new branches in `core` need their tests in the same commit.
+The gates are ratchets a few points below the measured values: they stop a silent drop without forcing tests for their own sake. Raise them when the measured values rise; never lower them to make a change pass. New code brings its tests in the same commit.
+
+### Component tests
+
+UI tests run in jsdom (`*.test.tsx` under `src/ui`) with Testing Library and query by role, label and German text. Test doubles stay at real boundaries: `src/render/world-renderer.ts` is replaced with `vi.mock` because PixiJS needs WebGL, and browser APIs jsdom lacks (`ResizeObserver`, `DOMMatrixReadOnly`, `matchMedia`, `IntersectionObserver`, `HTMLDialogElement.showModal`, pointer capture, `URL.createObjectURL`) are stubbed inside the test file and restored. The app's own stores and the engine are never mocked. React Flow renders in jsdom once `ResizeObserver`, `DOMMatrixReadOnly` and element sizes are stubbed (see `src/ui/program/ProgramGraph.test.tsx`). The app stores are singletons: a test that resets them calls `cleanup()` first in its `afterEach`, because the shared `cleanup()` of `tests/setup-dom.ts` runs after it, and a still-mounted page would create new sessions on the reset stores. Tests that need fresh singletons re-import `src/state/hooks.ts` after `vi.resetModules()` (`src/state/hooks.test.ts`).
 
 ## Browser
 

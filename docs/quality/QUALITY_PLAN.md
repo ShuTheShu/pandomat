@@ -24,16 +24,18 @@ Preserve behavior, reduce complexity, increase confidence, document decisions. C
 
 ## Coverage gates for CI
 
-A global percentage would be meaningless: 65 % of all statements, because `ui` and `render` need a real browser (WebGL, React Flow layout) and are covered by six E2E projects instead. The gates follow the risk per module:
+A global percentage was meaningless on 2026-11-28 (65 % of all statements), because `ui` and `render` had almost no unit tests. The gates followed the risk per module:
 
-| Module | Gate (statements / branches / functions / lines) | Reason |
+| Module | Gate on 2026-11-28 (statements / branches / functions / lines) | Reason |
 |---|---|---|
 | `core`, `simulation` | 90 / 90 / 90 / 90 (unchanged) | The rules of the game; required since M1. |
 | `persistence` | 95 / 88 / 92 / 95 (new) | Import checks and stored data; a regression can lose data. Measured 97.9 / 92.1 / 96.5 / 99.0. |
 | `state` | 85 / 77 / 85 / 87 (new) | Autosave, sessions, import plans. Measured 89.5 / 81.7 / 89.0 / 91.0. |
 | `ui`, `render`, `platform`, `app` | none | Browser-only code; E2E and pixel baselines guard it. |
 
-The new gates are ratchets: raise them with the measured values, never lower them to make a change pass.
+**Amended on 2026-11-29** at the owner's request („Insgesamt ist mir die Test-Abdeckung zu niedrig“, overall coverage is too low): component tests for `ui`, tests for `platform`, `state` and the rest of `core` raised the total to 94.3 % / 91.9 %. A floor for all of `src` (92 / 89 / 95 / 92) now makes sense, next to raised gates per module and new ones for `platform` and `ui`; only `render` and `app` (WebGL) stay without a gate. The table is in [`docs/testing.md`](../testing.md#coverage-gates).
+
+The gates are ratchets: raise them with the measured values, never lower them to make a change pass.
 
 ## Deliberately not in this round
 

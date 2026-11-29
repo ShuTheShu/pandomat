@@ -31,7 +31,12 @@ export default mergeConfig(
           test: {
             name: 'dom',
             environment: 'jsdom',
-            include: ['src/ui/**/*.test.tsx', 'src/state/**/*.test.ts', 'tests/integration/**/*.test.ts'],
+            include: [
+              'src/ui/**/*.test.tsx',
+              'src/state/**/*.test.ts',
+              'src/platform/**/*.test.ts',
+              'tests/integration/**/*.test.ts',
+            ],
             setupFiles: ['tests/setup-dom.ts'],
           },
         },
@@ -41,15 +46,21 @@ export default mergeConfig(
         include: ['src/**/*.{ts,tsx}'],
         exclude: ['src/**/*.test.{ts,tsx}', 'src/app/main.tsx'],
         reporter: [['text', { skipFull: false }], 'html', 'json-summary'],
-        // Hard gate for core and simulation (BOOTSTRAP, nonfunctional.md). persistence and state hold
-        // the data-loss and import rules: ratchets a few points below the values measured on
-        // 2026-11-28 (docs/testing.md). ui, render, platform and app run in the browser and are
-        // covered by the E2E suite instead of a unit coverage number.
+        // Ratchets a few points below the values measured on 2026-11-29 (docs/testing.md): they stop
+        // a silent drop and are raised when the measured values rise, never lowered to let a change
+        // pass. The top-level numbers count every file (also those of the globs). render and app hold
+        // the PixiJS renderer and the render lab, which need WebGL: the E2E suite covers them.
         thresholds: {
-          'src/core/**': { statements: 90, branches: 90, functions: 90, lines: 90 },
-          'src/simulation/**': { statements: 90, branches: 90, functions: 90, lines: 90 },
-          'src/persistence/**': { statements: 95, branches: 88, functions: 92, lines: 95 },
-          'src/state/**': { statements: 85, branches: 77, functions: 85, lines: 87 },
+          statements: 92,
+          branches: 89,
+          functions: 95,
+          lines: 92,
+          'src/core/**': { statements: 97, branches: 95, functions: 98, lines: 97 },
+          'src/simulation/**': { statements: 95, branches: 91, functions: 94, lines: 96 },
+          'src/persistence/**': { statements: 96, branches: 90, functions: 95, lines: 97 },
+          'src/state/**': { statements: 97, branches: 93, functions: 97, lines: 97 },
+          'src/platform/**': { statements: 97, branches: 92, functions: 97, lines: 97 },
+          'src/ui/**': { statements: 94, branches: 88, functions: 94, lines: 95 },
         },
       },
     },

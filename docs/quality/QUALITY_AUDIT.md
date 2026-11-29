@@ -93,4 +93,21 @@ No P0 finding: the engine follows `game-semantics.md` in every checked point (at
 | Q-19 | `ui/learn/PandaFinder.tsx` | `eslint-disable` without the `-- reason` that §8 requires (the reason stood above). | Fixed, `977ee7b` |
 | Q-20 | `ui/learn/useFitWorldHeight.ts` | Copies the renderer's fit constants; its smallest cell (48 px) differs from the renderer's follow threshold (40 px). Changing either changes the layout. | Open, documented here |
 | Q-21 | `core/guide.ts` ↔ `core/types.ts` | Type-only import cycle. | Open, harmless |
-| Q-22 | ADR-123, ADR-117 / PD-064 | Two product questions left open by the UX round: whether „Lernpfad zurücksetzen“ resets the slim guide's intro flag, and the dock's „✓ Geschafft“ for the shown garden while the result box is red on a partial pass. | Open for the project owner, not changed |
+| Q-22 | ADR-123, ADR-117 / PD-064 | Two product questions left open by the UX round: whether „Lernpfad zurücksetzen“ resets the slim guide's intro flag, and the dock's „✓ Geschafft“ for the shown garden while the result box is red on a partial pass. | The reset is decided by the owner (PD-065) and implemented, `25852c1`; the dock pill stays open for the owner |
+
+## Findings of the follow-up round (2026-11-29)
+
+The owner asked for F-02 and for more coverage overall. Writing component and use-case tests for every module turned up these findings; each fix comes with a test that fails on the old code.
+
+| ID | Prio | Where | Observation | Status |
+|---|---|---|---|---|
+| Q-23 | P2 | `ui/world-editor/SizeDialog.tsx` | An emptied „Breite“ or „Höhe“ showed „Der Garten ist NaN × 5 Felder groß; …“ to the learner. | Fixed, `0194ad7` |
+| Q-24 | P2 | `state/workspace.ts` (ADR-097) | A taken-over program that is semantically the example (renamed states) said „Übernommen aus …“ on the first visit and „Dein Programm aus … fehlt noch“ after a reload. | Fixed, `37cfe2f`; ADR-097 states the corrected rule |
+| Q-25 | P3 | `ui/learn/HelpPanel.tsx` | „Warum stimmt meine Antwort nicht?“ printed two full stops after outcome answers („Er hält an..“). | Fixed, `f1b0630` |
+| Q-26 | P3 | `ui/program/ProgramGraph.tsx` | Moving a state with the arrow keys was announced as „Zustand verschoben nach down“ (React Flow's English key name). | Fixed, `cbb680d` |
+| Q-27 | P3 | `core/level-commands.ts:39`, `core/automaton-commands.ts:24` | The `limit()` helper always reports `actual: max + 1`; an empty title or a too-low value is reported as `LIMIT_EXCEEDED` with a made-up `actual`. The German text shows only `{max}`, so nothing wrong is visible today. | Open (F-11) |
+| Q-28 | P2 | `state/lessons.ts:212`, `ui/learn/BookPage.tsx:34` (PD-031, ADR-089) | An introduction that leads only to bonus levels (L40, L63) never counts as done, so chapter 9 „Wörter und Sprachen“ never shows „Alles geschafft!“ even with every level completed. What should count is a product question. | Open for the project owner |
+| Q-29 | P2 | `ui/program/ProgramGraph.tsx:789-799` | Keyboard use of the graph: Enter selects a state or line for React Flow but does not open the details panel; an arrow-key move is not stored (no undo step, ADR-039, and the next change puts the state back); click-to-connect selects the target state instead of the new rule. The table is the documented keyboard path (PD-010), so the impact is limited. | Open (F-12) |
+| Q-30 | P3 | `ui/program/controls.tsx:145` (ADR-096) | Locked action tiles show only a dashed border, without the lock icon and „gesperrt“ that ADR-096 names for locked parts; locked conditions and targets have them. Changing it changes pixels. | Open (F-12) |
+| Q-31 | P3 | `ui/learn/WordList.tsx:371`, `ui/program/controls.tsx:260` | Accessible names in jsdom: example-word buttons join their parts without a separator („leersoll: Ja“), and the sensor picker's exclusivity reason is part of both the name and the description. Needs a check with a real screen reader. | Open (F-12) |
+

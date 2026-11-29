@@ -116,7 +116,7 @@ flowchart TD
   trigger(["push to main or pull request"])
   subgraph check["job check (ubuntu-24.04)"]
     c1["pnpm check:<br/>spec:check, typecheck, lint,<br/>format:check, test, licenses:check"]
-    c2["pnpm test:coverage<br/>core and simulation at least 90 %"]
+    c2["pnpm test:coverage<br/>coverage gates per module"]
     c3["pnpm build"]
     c4["upload dist artifact"]
     c1 --> c2 --> c3 --> c4
@@ -172,7 +172,7 @@ flowchart TD
 
 | Level | Where | What it guards |
 |---|---|---|
-| Unit | `src/**/*.test.ts(x)`, Vitest projects `node` and `dom` ([`vitest.config.ts`](../../vitest.config.ts)) | Every module; coverage gates for `src/core` and `src/simulation` (90 %), `src/persistence` and `src/state` (ratchets, [testing.md](../testing.md#coverage-gates)). |
+| Unit | `src/**/*.test.ts(x)`, Vitest projects `node` and `dom` ([`vitest.config.ts`](../../vitest.config.ts)) | Every module; coverage gates for all of `src` and per module (`core`, `simulation`, `persistence`, `state`, `platform`, `ui`; ratchets, [testing.md](../testing.md#coverage-gates)). |
 | Architecture | [`tests/architecture/`](../../tests/architecture/) | Module boundaries, no JSX text literals. |
 | Golden fixtures | [`fixtures/golden/`](../../fixtures/golden/), [`tests/golden/`](../../tests/golden/) | Engine, validation and run cases from the specification; fixtures are never adapted to the code. |
 | Content | `tests/golden/{reference-levels,acceptor-levels,learn-path,lessons,level-guides,level-descriptions,task-retell,content-feedback}.test.ts` | Built-in content is valid, solvable and consistent ([content.md](content.md#what-guards-the-content)). |

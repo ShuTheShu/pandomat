@@ -37,9 +37,23 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | First test by a ten-year-old (#1–#12) | Done (2026-11-27) for the web version; follow-ups on levels 19 and 24 and on L49 | Log "First test by a ten-year-old" and "Examples to watch, the core first"; PD-045–PD-048, ADR-112, ADR-113 |
 | UX round with prototypes | Done (2026-11-28) for the web version | Log "UX round: the chosen prototypes"; branch `feat/ux-round-1`; PD-052–PD-064, ADR-117–ADR-126 |
 | Quality round (hardening) | Done (2026-11-28) for the web version; follow-ups F-01–F-10 open | Log "Quality round"; branch `chore/quality-hardening`; `docs/quality/` |
+| Quality follow-up: coverage, reset decision | Done (2026-11-29) for the web version; F-02 done, F-10 partly; new follow-ups F-11–F-13 | Log "Quality follow-up"; branch `chore/quality-hardening`; PD-065; `docs/quality/QUALITY_REPORT.md` |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-11-29 – Quality follow-up: coverage of every module, F-02, the reset decision (PD-065)
+
+The owner asked for F-02 first, found the coverage too low overall, decided that „Lernpfad zurücksetzen“ resets everything of the learning path but keeps the profile's settings and own levels, and asked to push, open a pull request and merge. Details: [`QUALITY_REPORT.md`](../quality/QUALITY_REPORT.md#follow-up-round-2026-11-29). Commits `25852c1`–`cbb680d` and the documentation commit.
+
+- **Decided and built:** PD-065 – the reset also shows the guide bar's explanation again; outfit, „Mehr Hilfe anzeigen“ and device settings stay, and the confirmation says so (ADR-084, ADR-123 amended).
+- **Fixed** (found by the new tests): „NaN“ in the size dialog; „Baue weiter“ switching from „Übernommen aus …“ to „… fehlt noch“ after a reload (ADR-097); a double full stop in „Warum stimmt meine Antwort nicht?“; an English direction in the graph's screen-reader message.
+- **Tests:** 1128 → 1927 (149 files): component tests for all of `src/ui` in jsdom, `src/state` and `src/platform` complete, the core commands (F-02). Coverage 65.35 / 55.64 → 94.26 / 91.89 % (statements / branches).
+- **CI:** a floor for all of `src` (92/89/95/92), raised gates for `core`, `simulation`, `persistence`, `state`, new gates for `platform` and `ui` ([testing.md](../testing.md#coverage-gates)).
+
+**Verification (Windows):** `pnpm check` (149 files, 1927 tests), `pnpm test:coverage` (all gates; three more full runs green), `pnpm build`, `python tools/validate_bundle.py` green; E2E all six projects 639 passed, 290 skipped, 1 failed (`firefox-desktop` `acceptors.spec.ts:98`, 30 s timeout under 8 workers, passes alone 3/3). CI on the pull request before the merge.
+
+**Open:** F-11 (`LIMIT_EXCEEDED` parameters), F-12 (keyboard use of the graph, lock icon on action tiles, screen-reader names), F-13 and the dock pill of F-10 (owner decisions), and F-03–F-09 from the first round. Android not tested (M8 postponed).
 
 ### 2026-11-28 – Quality round: audit, two data-loss fixes, tests, gates, documentation
 
