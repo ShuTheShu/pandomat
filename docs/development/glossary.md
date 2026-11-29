@@ -89,7 +89,7 @@ Binding mapping between the English terms used in the documentation, the German 
 | end of word / silent no | Wortende / stilles Nein | `haltReason: 'endOfWord'` / `'noRule'` | |
 | help stage | Hilfestufe | `acceptor.stage`, `acceptorRules(stage)` | `explicit`, `readsForward`, `acceptingStates`, `classic` |
 | trap state | Fangzustand | `addTrapState` | command only, no field |
-| show more help | Mehr Hilfe anzeigen | `acceptorHelp.moreHelp` | device setting, presentation only |
+| show more help | Mehr Hilfe anzeigen | `acceptorHelp.moreHelp` | profile setting (ADR-081), presentation only |
 | step-by-step guide / next step on request | Anleitung / Ich komme gar nicht weiter | `guide.mode: 'tutorial'` / `'onRequest'` | PD-013, ADR-041, ADR-047 |
 | hide / show the guide | Anleitung ausblenden / Anleitung zeigen | `guideHidden`, `hideGuide` / `showGuide` | guide levels only, for the visit (PD-035, ADR-102) |
 | guide step | Anleitungsschritt | `GuideStep` (`text`, `target`, `done`) | done as soon as the program shows it |

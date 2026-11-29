@@ -256,7 +256,8 @@ writes, stores the new active id and reloads the app, which then opens the other
 flush fails, it stays on the current profile and reports the problem `unsaved`. Deleting a
 profile deletes its database (`blocked` while another tab has it open) and its preference keys. The
 first profile cannot be deleted. „Lernpfad zurücksetzen“ (reset the learning path) removes level
-projects and progress of the active profile and flushes at once.
+projects and progress of the active profile, clears the profile's "seen" flags (PD-065; settings
+such as the outfit stay) and flushes at once.
 
 ## Migrations
 

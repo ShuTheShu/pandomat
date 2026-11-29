@@ -1313,8 +1313,8 @@
   "reset": {
     "heading": "Lernpfad zurücksetzen",
     "intro": "Fang im Profil „{name}“ noch einmal von vorn an.",
-    "removes": "Gelöscht werden: der Fortschritt aller Level und deine Programme in den Leveln. Die Einführung und die Programmhilfe erscheinen wieder.",
-    "keeps": "Erhalten bleiben: Sandbox-Projekte, eigene Level und ihre Referenzlösungen, die anderen Profile.",
+    "removes": "Gelöscht werden: der Fortschritt aller Level und deine Programme in den Leveln. Die Einführung, die Programmhilfe und die Erklärung der Anleitung erscheinen wieder.",
+    "keeps": "Erhalten bleiben: deine Einstellungen wie das Aussehen deines Pandas, Sandbox-Projekte, eigene Level und ihre Referenzlösungen, die anderen Profile.",
     "button": "Lernpfad zurücksetzen",
     "confirm": "Wirklich zurücksetzen? Das lässt sich nicht rückgängig machen. Ein Backup vorher sichert den jetzigen Stand von „{name}“.",
     "yes": "Ja, Lernpfad zurücksetzen",

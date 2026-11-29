@@ -16,6 +16,7 @@ import { createMotionStore, type MotionStore } from './motion'
 import { createOutfitStore, type OutfitStore } from './outfit'
 import { createDemoStore, type DemoStore } from './guide-demo'
 import { createOnboardingStore, type OnboardingStore } from './onboarding'
+import { resetGuideBarIntroSeen } from './guide-bar'
 import { forgetLessonSeen, levelEntryRoute, resetLessonsSeen } from './lessons'
 import { resetProgramHelpSeen } from './program-help'
 import { connectPersistence, META_KEYS } from './persistence-sync'
@@ -285,9 +286,10 @@ export function useProfiles<T>(selector: (s: ProfilesStore) => T): T {
 }
 
 /**
- * "Lernpfad zurücksetzen" (PD-014): forgets the progress and the programs of all levels of the
- * active profile and shows the introduction again. Sandbox projects, own levels and their reference
- * solutions stay.
+ * "Lernpfad zurücksetzen" (PD-014, PD-065): forgets the progress and the programs of all levels of
+ * the active profile and everything the path showed only once (tour, program helps, introductions,
+ * the guide bar's explanation). The profile's settings (outfit, „Mehr Hilfe anzeigen“), sandbox
+ * projects, own levels and their reference solutions stay.
  */
 export async function resetLearningPath(): Promise<void> {
   const library = projectLibrary().getState()
@@ -299,6 +301,7 @@ export async function resetLearningPath(): Promise<void> {
   onboarding().getState().reset()
   resetProgramHelpSeen()
   resetLessonsSeen()
+  resetGuideBarIntroSeen()
   // Written at once, so a reload right afterwards cannot bring the old progress back.
   await storageController().flush()
 }
