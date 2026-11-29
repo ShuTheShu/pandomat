@@ -1,6 +1,6 @@
-// Acceptor table of read-only and locked programs (PD-034, ADR-096): text instead of controls,
-// „gesperrt“ and „geändert“.
-import { fireEvent, render, screen, within } from '@testing-library/react'
+// Acceptor table (PD-012, concept §5.6) and the details panel of the acceptor graph; read-only and
+// locked programs (PD-034, ADR-096): text instead of controls, „gesperrt“ and „geändert“.
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import type { AcceptorContext } from '../../core/acceptor'
 import type { Automaton, EditLocks } from '../../core/types'
@@ -12,7 +12,8 @@ import {
   currentAutomaton,
   initialProgramEditorState,
 } from '../../state/program-editor'
-import { AcceptorTable } from './AcceptorTable'
+import { AcceptorDetails, AcceptorTable } from './AcceptorTable'
+import type { ActiveMarks } from './TransitionTable'
 
 const context: AcceptorContext = { alphabet: ['none', 'pink'], stage: 'explicit' }
 
@@ -99,5 +100,255 @@ describe('acceptor table: read-only and locked programs (PD-034, ADR-096)', () =
     expect(currentAutomaton(store.getState()).transitions).toHaveLength(4)
     expect(within(free).getAllByText('geändert').length).toBeGreaterThan(0)
     expect(within(locked).queryByText('geändert')).toBeNull()
+  })
+})
+
+/** An editable acceptor of `stage` (no start program, no locks). */
+function editable(stage: AcceptorContext['stage'], automaton: Automaton = given) {
+  const ctx: AcceptorContext = { alphabet: ['none', 'pink'], stage }
+  return {
+    ctx,
+    store: createProgramEditorStore({
+      ...initialProgramEditorState(ctx),
+      history: createDocumentHistory({ automaton, layout: {} }),
+    }),
+  }
+}
+
+const NO_MARKS: ActiveMarks = { stateId: undefined, transitionId: undefined }
+
+function TableOf({
+  store,
+  ctx,
+  moreHelp = false,
+  active = NO_MARKS,
+}: {
+  store: ProgramEditorStoreApi
+  ctx: AcceptorContext
+  moreHelp?: boolean
+  active?: ActiveMarks
+}) {
+  const automaton = useProgramEditor(store, currentAutomaton)
+  return (
+    <AcceptorTable
+      store={store}
+      automaton={automaton}
+      context={ctx}
+      view={acceptorView(ctx, moreHelp)}
+      active={active}
+    />
+  )
+}
+
+const options = (select: HTMLElement) => [...select.querySelectorAll('option')].map((o) => o.textContent)
+const automatonOf = (store: ProgramEditorStoreApi) => currentAutomaton(store.getState())
+const ruleOf = (store: ProgramEditorStoreApi, from: string, symbol: string) =>
+  automatonOf(store).transitions.find((x) => x.from === from && x.conditions.blossomKind === symbol)
+
+describe('acceptor table: editing (PD-012, concept §5.6)', () => {
+  it('a cell sets the next state, clears it or leads to a new state', () => {
+    const { store, ctx } = editable('explicit')
+    render(<TableOf store={store} ctx={ctx} />)
+    const missing = screen.getByLabelText('Bei „Bambus“ in „B“')
+    expect(missing).toHaveValue('')
+    expect(options(missing)).toEqual(['– fehlt noch', 'weiter mit A', 'weiter mit B', '+ Neuer Zustand'])
+    fireEvent.change(missing, { target: { value: 's1' } })
+    expect(ruleOf(store, 's2', 'pink')?.to).toBe('s1')
+    fireEvent.change(screen.getByLabelText('Bei „leer“ in „A“'), { target: { value: '' } })
+    expect(ruleOf(store, 's1', 'none')).toBeUndefined()
+    fireEvent.change(screen.getByLabelText('Bei „leer“ in „A“'), { target: { value: '__new_state__' } })
+    expect(automatonOf(store).states.map((s) => s.name)).toEqual(['A', 'B', 'Zustand 3'])
+    expect(ruleOf(store, 's1', 'none')?.to).toBe('s3')
+    // Help stage 1 shows the forward step at every rule.
+    expect(screen.getAllByText('vorwärts,').length).toBeGreaterThan(0)
+  })
+
+  it('help stages 1-2: the end of the word is a rule „Ja“, „Nein“ or still open', () => {
+    const { store, ctx } = editable('readsForward')
+    render(<TableOf store={store} ctx={ctx} />)
+    expect(screen.queryByText('vorwärts,')).toBeNull()
+    const end = screen.getByLabelText('Am Wortende in „A“')
+    expect(options(end)).toEqual(['? noch offen', 'Ende: Ja', 'Ende: Nein'])
+    fireEvent.change(end, { target: { value: 'yes' } })
+    expect(automatonOf(store).states[0]?.accepting).toBe(true)
+    fireEvent.change(end, { target: { value: 'open' } })
+    expect(automatonOf(store).states[0]?.accepting).toBeUndefined()
+    fireEvent.change(end, { target: { value: 'no' } })
+    expect(automatonOf(store).states[0]?.accepting).toBe(false)
+  })
+
+  it('help stages 3-4 mark Ja-Zustände; with more help the end is a rule without „?“', () => {
+    const { store, ctx } = editable('acceptingStates')
+    const { rerender } = render(<TableOf store={store} ctx={ctx} />)
+    const yes = screen.getByRole('checkbox', { name: '„A“ ist ein Ja-Zustand' })
+    expect(yes).not.toBeChecked()
+    fireEvent.click(yes)
+    expect(automatonOf(store).states[0]?.accepting).toBe(true)
+    rerender(<TableOf store={store} ctx={ctx} moreHelp />)
+    expect(screen.queryByRole('checkbox', { name: /ist ein Ja-Zustand/ })).toBeNull()
+    expect(options(screen.getByLabelText('Am Wortende in „A“'))).toEqual(['Ende: Ja', 'Ende: Nein'])
+  })
+
+  it('help stage 4: a missing rule is a silent „Nein“, named only with more help', () => {
+    const { store, ctx } = editable('classic')
+    const { rerender } = render(<TableOf store={store} ctx={ctx} />)
+    expect(screen.getByLabelText('Bei „Bambus“ in „B“')).toHaveTextContent('– keine Regel')
+    expect(
+      screen.getByText('Ohne Regel: 1. Hier heißt das still Nein. Eine Falle macht es sichtbar.'),
+    ).toBeVisible()
+    rerender(<TableOf store={store} ctx={ctx} moreHelp />)
+    expect(screen.getByLabelText('Bei „Bambus“ in „B“')).toHaveTextContent('→ Nein (keine Regel)')
+  })
+
+  it('„Fangzustand ergänzen“ adds a trap for every missing rule', () => {
+    const { store, ctx } = editable('explicit')
+    render(<TableOf store={store} ctx={ctx} />)
+    expect(screen.getByText('Noch ohne Regel: 1. Eine Falle fängt alle diese Fälle auf.')).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: 'Fangzustand ergänzen' }))
+    expect(automatonOf(store).states.map((s) => s.name)).toEqual(['A', 'B', 'Falle'])
+    expect(screen.getByLabelText('Bei „Bambus“ in „B“')).toHaveValue('s3')
+    expect(screen.queryByRole('button', { name: 'Fangzustand ergänzen' })).toBeNull()
+    expect(screen.queryByText(/Noch ohne Regel/)).toBeNull()
+  })
+
+  it('the start radio moves the start, the trash button deletes a state', () => {
+    const { store, ctx } = editable('explicit')
+    render(<TableOf store={store} ctx={ctx} />)
+    fireEvent.click(screen.getByRole('radio', { name: '„B“ ist der Start' }))
+    expect(automatonOf(store).startStateId).toBe('s2')
+    fireEvent.click(screen.getByRole('button', { name: '„A“ löschen' }))
+    expect(automatonOf(store).states.map((s) => s.name)).toEqual(['B'])
+  })
+
+  it('marks the state the run is in', () => {
+    const { store, ctx } = editable('explicit')
+    const { container } = render(
+      <TableOf store={store} ctx={ctx} active={{ stateId: 's2', transitionId: 't3', symbol: 'none' }} />,
+    )
+    expect(within(card(container, 's2')).getByText('aktiv')).toBeVisible()
+    expect(within(card(container, 's1')).queryByText('aktiv')).toBeNull()
+  })
+})
+
+describe('acceptor table: locks (ADR-096)', () => {
+  it('a locked Ja-Zustand of help stage 3 is text with its cell name; a new start says „geändert“', () => {
+    const ctx: AcceptorContext = { alphabet: ['none', 'pink'], stage: 'acceptingStates' }
+    const store = createProgramEditorStore({
+      ...initialProgramEditorState(ctx),
+      history: createDocumentHistory({ automaton: given, layout: {} }),
+      start: { automaton: given, locks: { editable: ['targets'] } },
+    })
+    render(<TableOf store={store} ctx={ctx} />)
+    expect(screen.queryByRole('checkbox')).toBeNull()
+    expect(screen.getByText('Am Wortende in „A“: kein Ja-Zustand, gesperrt')).toBeInTheDocument()
+    expect(screen.getByText('Am Wortende in „B“: Ja-Zustand, gesperrt')).toBeInTheDocument()
+    expect(screen.queryByText('geändert')).toBeNull()
+    // A new start state is a change of targets, which this level allows.
+    fireEvent.click(screen.getByRole('radio', { name: '„B“ ist der Start' }))
+    expect(automatonOf(store).startStateId).toBe('s2')
+    expect(screen.getByText('geändert')).toBeVisible()
+  })
+
+  it('a locked state is folded until „Regeln zeigen“, and open while the run is in it', () => {
+    const store = storeWith({ locks: { lockedStates: ['s1'] } })
+    const { rerender } = render(<TableOf store={store} ctx={context} />)
+    const toggle = screen.getByRole('button', { name: 'Regeln zeigen' })
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    fireEvent.click(toggle)
+    const hide = screen.getByRole('button', { name: 'Regeln verbergen' })
+    expect(hide).toHaveAttribute('aria-expanded', 'true')
+    fireEvent.click(hide)
+    expect(screen.getByRole('button', { name: 'Regeln zeigen' })).toBeInTheDocument()
+    rerender(<TableOf store={store} ctx={context} active={{ stateId: 's1', transitionId: undefined }} />)
+    expect(screen.getByRole('button', { name: 'Regeln verbergen' })).toHaveAttribute('aria-expanded', 'true')
+  })
+})
+
+describe('acceptor details panel of the graph', () => {
+  function Details({ store }: { store: ProgramEditorStoreApi }) {
+    const automaton = useProgramEditor(store, currentAutomaton)
+    const selection = useProgramEditor(store, (s) => s.selection)
+    return (
+      <AcceptorDetails
+        store={store}
+        automaton={automaton}
+        context={context}
+        view={acceptorView(context, false)}
+        selection={selection}
+      />
+    )
+  }
+
+  it('without a selection it explains what to choose; read-only it says „ansehen“', () => {
+    const { unmount } = render(<Details store={editable('explicit').store} />)
+    expect(
+      screen.getByText('Wähle einen Zustand oder einen Pfeil, um seine Regeln zu bearbeiten.'),
+    ).toBeVisible()
+    unmount()
+    render(<Details store={storeWith({ readOnly: true })} />)
+    expect(
+      screen.getByText('Wähle einen Zustand oder eine Regel aus, um sie genauer anzusehen.'),
+    ).toBeVisible()
+  })
+
+  it('a selected arrow opens its source state with one field per symbol and the end of the word', () => {
+    const { store } = editable('explicit')
+    act(() => {
+      store.getState().select({ kind: 'transition', id: 't3' })
+    })
+    render(<Details store={store} />)
+    const panel = screen.getByRole('region', { name: 'Zustand bearbeiten' })
+    expect(within(panel).getByRole('textbox', { name: 'Name von „B“' })).toHaveValue('B')
+    expect(within(panel).getByText('bei leer')).toBeVisible()
+    fireEvent.change(within(panel).getByLabelText('Bei „Bambus“ in „B“'), { target: { value: 's2' } })
+    expect(ruleOf(store, 's2', 'pink')?.to).toBe('s2')
+    fireEvent.change(within(panel).getByLabelText('Am Wortende in „B“'), { target: { value: 'no' } })
+    expect(automatonOf(store).states[1]?.accepting).toBe(false)
+    const start = within(panel).getByRole('checkbox', { name: 'Startzustand' })
+    fireEvent.click(start)
+    expect(automatonOf(store).startStateId).toBe('s2')
+    expect(start).toBeDisabled()
+  })
+
+  it('deletes the selected state and closes with „Auswahl aufheben“', () => {
+    const { store } = editable('explicit')
+    act(() => {
+      store.getState().select({ kind: 'state', id: 's2' })
+    })
+    render(<Details store={store} />)
+    fireEvent.click(screen.getByRole('button', { name: '„B“ löschen' }))
+    expect(automatonOf(store).states.map((s) => s.id)).toEqual(['s1'])
+    expect(screen.getByText(/^Wähle einen Zustand oder einen Pfeil/)).toBeVisible()
+    act(() => {
+      store.getState().select({ kind: 'state', id: 's1' })
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Auswahl aufheben' }))
+    expect(store.getState().selection).toBeUndefined()
+  })
+
+  it('ADR-096 a locked state: „gesperrt“, the start as text, and no delete', () => {
+    const store = storeWith({ locks: { lockedStates: ['s1'], editable: ['accepting'] } })
+    act(() => {
+      store.getState().select({ kind: 'state', id: 's1' })
+    })
+    render(<Details store={store} />)
+    const panel = screen.getByRole('region', { name: 'Zustand bearbeiten' })
+    expect(within(panel).getByText('gesperrt', { selector: '.locked-badge' })).toBeVisible()
+    expect(within(panel).queryByRole('checkbox', { name: 'Startzustand' })).toBeNull()
+    expect(within(panel).getByText('Startzustand')).toBeVisible()
+    expect(within(panel).queryByRole('button', { name: /löschen/ })).toBeNull()
+  })
+
+  it('shows nothing for a selection that no longer exists', () => {
+    const { container } = render(
+      <AcceptorDetails
+        store={storeWith({})}
+        automaton={given}
+        context={context}
+        view={acceptorView(context, false)}
+        selection={{ kind: 'transition', id: 'gone' }}
+      />,
+    )
+    expect(container).toBeEmptyDOMElement()
   })
 })

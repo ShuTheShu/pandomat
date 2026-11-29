@@ -1,8 +1,20 @@
-import { fireEvent, render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
-import { createLevel, setTaskChoice, type LevelEdit } from '../../core/level-commands'
-import type { Automaton, Level } from '../../core/types'
+// „Art der Aufgabe“ in „Level erstellen“ (PD-034, concept §5.5): kinds of task, given programs taken
+// over from saved projects, locks (ADR-096), level options (ADR-101), questions with live answers
+// (ADR-098) and the comparison of two acceptors (ADR-099).
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
+import { useState } from 'react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import {
+  addTestCase,
+  createLevel,
+  setLevelKind,
+  setTaskChoice,
+  type LevelEdit,
+} from '../../core/level-commands'
+import { levelMode, taskType, type Automaton, type Level } from '../../core/types'
 import { createWorld } from '../../core/world-commands'
+import { levelLibrary, projectLibrary } from '../../state/hooks'
+import { projectDocument } from '../../state/projects'
 import { TaskEditor } from './TaskEditor'
 
 const walker: Automaton = {
@@ -50,5 +62,344 @@ describe('TaskEditor', () => {
     fireEvent.click(screen.getByRole('checkbox', { name: 'Aktionen' }))
     expect(current().locks).toEqual({ editable: ['actions'] })
     expect(screen.getByRole('checkbox', { name: 'Zustand „Laufen“ sperren' })).toBeInTheDocument()
+  })
+})
+
+/** The editor on a level kept in React state, as the level editor page does through the library. */
+function renderLive(initial: Level, tryOut: Automaton = walker) {
+  const state = { level: initial }
+  function Harness() {
+    const [level, setLevel] = useState(initial)
+    const edit = (fn: (l: Level) => LevelEdit) => {
+      const result = fn(state.level)
+      if (!result.ok) return
+      state.level = result.level
+      setLevel(result.level)
+    }
+    return <TaskEditor level={level} edit={edit} tryOutProgram={tryOut} />
+  }
+  render(<Harness />)
+  return state
+}
+
+const choice = () => screen.getByRole('combobox', { name: 'Was tun die Lernenden?' })
+const questionsOf = (level: Level) => (level.task?.type === 'predict' ? level.task.questions : [])
+const options = (select: HTMLElement) => [...select.querySelectorAll('option')].map((o) => o.textContent)
+
+/** An acceptor that says Ja to every word, and one that says Nein to every word. */
+const acceptor = (accepting: boolean): Automaton => ({
+  kind: 'acceptor',
+  startStateId: 's1',
+  states: [
+    { id: 's1', name: accepting ? 'Immer Ja' : 'Immer Nein', selectedSensors: ['blossomKind'], accepting },
+  ],
+  transitions: [
+    { id: 't1', from: 's1', to: 's1', conditions: { blossomKind: 'none' }, actions: ['move'] },
+    { id: 't2', from: 's1', to: 's1', conditions: { blossomKind: 'pink' }, actions: ['move'] },
+  ],
+})
+const acceptorLevel = setLevelKind(base, 'acceptor', 'Hauptgarten', createWorld(8, 8))
+
+describe('TaskEditor: kind of task (PD-034)', () => {
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
+
+  it('asks before a start program is lost; cancelling keeps the task', () => {
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false)
+    const state = renderLive(setTaskChoice(base, 'fix', walker))
+    fireEvent.change(choice(), { target: { value: 'build' } })
+    expect(confirm).toHaveBeenCalledWith(
+      'Startprogramm, Sperren, Fragen oder Automaten der bisherigen Aufgabe gehen verloren. Trotzdem wechseln?',
+    )
+    expect(state.level.start?.purpose).toBe('fix')
+    confirm.mockReturnValue(true)
+    fireEvent.change(choice(), { target: { value: 'build' } })
+    expect(state.level.start).toBeUndefined()
+    // From „Programm bauen“ nothing is lost: no question.
+    confirm.mockClear()
+    fireEvent.change(choice(), { target: { value: 'predict' } })
+    expect(confirm).not.toHaveBeenCalled()
+    expect(taskType(state.level)).toBe('predict')
+  })
+
+  it('offers „Gleich oder verschieden?“ only on acceptor levels', () => {
+    const { unmount } = render(<TaskEditor level={base} edit={() => undefined} tryOutProgram={walker} />)
+    expect(options(choice())).not.toContain('Gleich oder verschieden? (zwei Akzeptoren)')
+    unmount()
+    render(<TaskEditor level={acceptorLevel} edit={() => undefined} tryOutProgram={acceptor(true)} />)
+    expect(options(choice())).toContain('Gleich oder verschieden? (zwei Akzeptoren)')
+  })
+})
+
+describe('TaskEditor: given programs from saved projects', () => {
+  afterEach(() => {
+    act(() => {
+      projectLibrary().getState().remove('p-turn')
+      projectLibrary().getState().remove('p-yes')
+    })
+  })
+
+  const turner: Automaton = {
+    startStateId: 's1',
+    states: [
+      { id: 's1', name: 'Drehen', selectedSensors: [] },
+      { id: 's2', name: 'Gehen', selectedSensors: [] },
+    ],
+    transitions: [
+      { id: 't1', from: 's1', to: 's2', conditions: {}, actions: ['turnLeft'] },
+      { id: 't2', from: 's2', to: 'STOP', conditions: {}, actions: ['move'] },
+    ],
+  }
+
+  it('without a saved program it says how to make one', () => {
+    renderLive(setTaskChoice(base, 'fix', walker))
+    expect(screen.getByText('Startprogramm')).toBeVisible()
+    expect(screen.getByText('Jetzt: 1 Zustände, 2 Regeln.')).toBeVisible()
+    expect(screen.getByText(/^Noch kein gespeichertes Programm dieser Art\./)).toBeVisible()
+  })
+
+  it('takes over a saved program of the same kind as the start program', () => {
+    act(() => {
+      projectLibrary()
+        .getState()
+        .upsert(
+          projectDocument({ id: 'p-turn', title: 'Mein Dreher', program: { automaton: turner, layout: {} } }),
+        )
+      projectLibrary()
+        .getState()
+        .upsert(
+          projectDocument({
+            id: 'p-yes',
+            title: 'Mein Akzeptor',
+            program: { automaton: acceptor(true), layout: {} },
+          }),
+        )
+    })
+    const state = renderLive(setTaskChoice(base, 'fix', walker))
+    const picker = screen.getByRole('combobox', { name: /^Programm übernehmen aus/ })
+    // An acceptor is not offered for a program level.
+    expect(options(picker)).toEqual(['– Projekt wählen –', 'Mein Dreher'])
+    fireEvent.change(picker, { target: { value: 'p-turn' } })
+    expect(state.level.start?.automaton).toEqual(turner)
+    expect(screen.getByText('Jetzt: 2 Zustände, 2 Regeln.')).toBeVisible()
+    expect(screen.getByRole('checkbox', { name: 'Zustand „Gehen“ sperren' })).toBeInTheDocument()
+  })
+
+  it('„Baue weiter“ builds on an earlier level of the same mode', () => {
+    const state = renderLive(setTaskChoice(base, 'continue', walker))
+    const from = screen.getByRole('combobox', { name: 'Baut auf Level auf' })
+    const offered = [...from.querySelectorAll('option')].map((o) => o.value).filter((v) => v !== '')
+    const builtIn = levelLibrary().getState().builtIn
+    expect(offered.length).toBeGreaterThan(0)
+    for (const id of offered) {
+      const level = builtIn.find((l) => l.id === id)
+      expect(level === undefined ? undefined : [levelMode(level), taskType(level)]).toEqual([
+        'program',
+        'build',
+      ])
+    }
+    fireEvent.change(from, { target: { value: offered[0] } })
+    expect(state.level.start?.fromLevel).toBe(offered[0])
+    // „– Level wählen –“ is no choice.
+    fireEvent.change(from, { target: { value: '' } })
+    expect(state.level.start?.fromLevel).toBe(offered[0])
+  })
+})
+
+describe('TaskEditor: locks of a start program (ADR-096)', () => {
+  it('keeps the allowed kinds in their order; nothing checked allows everything again', () => {
+    const state = renderLive(setTaskChoice(base, 'complete', walker))
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Aktionen' }))
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Sensoren' }))
+    expect(state.level.locks).toEqual({ editable: ['sensors', 'actions'] })
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Zustand „Laufen“ sperren' }))
+    expect(state.level.locks).toEqual({ editable: ['sensors', 'actions'], lockedStates: ['S0'] })
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Aktionen' }))
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Sensoren' }))
+    // The state lock stays when the kinds are cleared.
+    expect(state.level.locks).toEqual({ lockedStates: ['S0'] })
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Zustand „Laufen“ sperren' }))
+    expect(state.level.locks?.lockedStates ?? []).toEqual([])
+  })
+})
+
+describe('TaskEditor: options of a build level (ADR-101)', () => {
+  it('sets and clears the state limit and turns the split tool off', () => {
+    const state = renderLive(base)
+    const limit = screen.getByRole('textbox', { name: 'Höchstens so viele Zustände (leer: keine Grenze)' })
+    fireEvent.change(limit, { target: { value: '3' } })
+    fireEvent.keyDown(limit, { key: 'Enter' })
+    expect(state.level.maxStates).toBe(3)
+    fireEvent.change(limit, { target: { value: ' ' } })
+    fireEvent.blur(limit)
+    expect(state.level.maxStates).toBeUndefined()
+    const split = screen.getByRole('checkbox', { name: '„In Einzelschritte aufteilen“ anbieten' })
+    expect(split).toBeChecked()
+    fireEvent.click(split)
+    expect(state.level.offerSplit).toBe(false)
+  })
+
+  it('an acceptor level has a state limit but no split tool', () => {
+    renderLive(acceptorLevel, acceptor(true))
+    expect(
+      screen.getByRole('textbox', { name: 'Höchstens so viele Zustände (leer: keine Grenze)' }),
+    ).toBeVisible()
+    expect(screen.queryByRole('checkbox', { name: '„In Einzelschritte aufteilen“ anbieten' })).toBeNull()
+  })
+})
+
+describe('TaskEditor: questions with computed answers (ADR-098)', () => {
+  it('a question changes its kind, garden and step, and the answer follows', () => {
+    const state = renderLive(setTaskChoice(base, 'predict', walker))
+    expect(screen.getByText('Gegebenes Programm')).toBeVisible()
+    const kind = screen.getByRole('combobox', { name: 'Art der Frage 1' })
+    expect(options(kind)).toEqual([
+      'Feld am Ende',
+      'Blickrichtung am Ende',
+      'Wie endet der Lauf?',
+      'Zustand am Ende',
+      'Zustand nach einem Schritt',
+      'Anzahl der Schritte',
+      'Bambusse am Ende',
+      'Welche Testgärten scheitern?',
+    ])
+    expect(screen.getByRole('combobox', { name: 'Testgarten oder Wort von Frage 1' })).toHaveValue('main')
+    fireEvent.change(kind, { target: { value: 'steps' } })
+    expect(screen.getByText('Antwort: 4')).toBeVisible()
+    fireEvent.change(kind, { target: { value: 'stateAfter' } })
+    const step = screen.getByRole('spinbutton', { name: 'Schritt von Frage 1' })
+    expect(step).toHaveValue(1)
+    expect(screen.getByText('Antwort: Laufen')).toBeVisible()
+    fireEvent.change(step, { target: { value: '99' } })
+    expect(questionsOf(state.level)[0]).toEqual({
+      id: 'q1',
+      kind: 'stateAfter',
+      testCaseId: 'main',
+      step: 30,
+    })
+    // The run stops after four steps: there is no state after step 30.
+    expect(screen.getByText(/^Auf die Frage .* gibt es keine sichere Antwort\./)).toHaveClass('is-error')
+    fireEvent.change(kind, { target: { value: 'failingWorld' } })
+    expect(screen.queryByRole('combobox', { name: 'Testgarten oder Wort von Frage 1' })).toBeNull()
+    expect(screen.queryByRole('spinbutton')).toBeNull()
+  })
+
+  it('asks about another garden and takes the given program over from a project', () => {
+    // A second garden with the rock right in front of the panda: the run stops at once.
+    const blocked = { ...world, rocks: [{ x: 1, y: 0 }] }
+    const added = addTestCase(base, 'world-2', 'Felsengarten', blocked)
+    if (!added.ok) throw new Error('no second garden')
+    const turnAround: Automaton = {
+      startStateId: 'S0',
+      states: [{ id: 'S0', name: 'Umdrehen', selectedSensors: [] }],
+      transitions: [{ id: 't1', from: 'S0', to: 'STOP', conditions: {}, actions: ['turnLeft', 'turnLeft'] }],
+    }
+    act(() => {
+      projectLibrary()
+        .getState()
+        .upsert(
+          projectDocument({
+            id: 'p-back',
+            title: 'Umdreher',
+            program: { automaton: turnAround, layout: {} },
+          }),
+        )
+    })
+    try {
+      const state = renderLive(setTaskChoice(added.level, 'predict', walker))
+      const garden = screen.getByRole('combobox', { name: 'Testgarten oder Wort von Frage 1' })
+      expect(options(garden)).toEqual(['Hauptgarten', 'Felsengarten'])
+      fireEvent.change(garden, { target: { value: 'world-2' } })
+      expect(questionsOf(state.level)[0]?.testCaseId).toBe('world-2')
+      expect(screen.getByText('Antwort: Feld 1 von links in Reihe 1 von oben')).toBeVisible()
+      fireEvent.change(screen.getByRole('combobox', { name: /^Programm übernehmen aus/ }), {
+        target: { value: 'p-back' },
+      })
+      expect(state.level.task?.type === 'predict' ? state.level.task.program : undefined).toEqual(turnAround)
+      fireEvent.change(screen.getByRole('combobox', { name: 'Art der Frage 1' }), {
+        target: { value: 'endFacing' },
+      })
+      expect(screen.getByText('Antwort: nach links')).toBeVisible()
+    } finally {
+      act(() => {
+        projectLibrary().getState().remove('p-back')
+      })
+    }
+  })
+
+  it('adds up to ten questions; a single question cannot be removed', () => {
+    const state = renderLive(setTaskChoice(base, 'predict', walker))
+    expect(screen.getByRole('button', { name: 'Frage 1 entfernen' })).toBeDisabled()
+    const add = screen.getByRole('button', { name: 'Frage hinzufügen' })
+    for (let i = 0; i < 9; i++) fireEvent.click(add)
+    expect(questionsOf(state.level).map((q) => q.id)).toEqual([
+      'q1',
+      'q2',
+      'q3',
+      'q4',
+      'q5',
+      'q6',
+      'q7',
+      'q8',
+      'q9',
+      'q10',
+    ])
+    expect(add).toBeDisabled()
+    fireEvent.click(screen.getByRole('button', { name: 'Frage 2 entfernen' }))
+    expect(questionsOf(state.level)).toHaveLength(9)
+    expect(add).toBeEnabled()
+  })
+
+  it('acceptor questions ask about the example words', () => {
+    renderLive(setTaskChoice(acceptorLevel, 'predict', acceptor(true)), acceptor(true))
+    expect(options(screen.getByRole('combobox', { name: 'Art der Frage 1' }))).toEqual([
+      'Was sagt der Automat?',
+      'Gehört das Wort zur Sprache?',
+    ])
+    expect(options(screen.getByRole('combobox', { name: 'Testgarten oder Wort von Frage 1' }))).toEqual([
+      'leeres Wort',
+      'Bambus',
+    ])
+    expect(screen.getByText('Antwort: Ja')).toBeVisible()
+  })
+})
+
+describe('TaskEditor: two acceptors (ADR-099)', () => {
+  afterEach(() => {
+    act(() => {
+      projectLibrary().getState().remove('p-no')
+    })
+  })
+
+  it('names both automata and shows live whether they differ', () => {
+    act(() => {
+      projectLibrary()
+        .getState()
+        .upsert(
+          projectDocument({
+            id: 'p-no',
+            title: 'Sagt immer Nein',
+            program: { automaton: acceptor(false), layout: {} },
+          }),
+        )
+    })
+    const state = renderLive(setTaskChoice(acceptorLevel, 'distinguish', acceptor(true)), acceptor(true))
+    const first = screen.getByRole('textbox', { name: 'Name von Automat 1' })
+    expect(first).toHaveValue('A')
+    fireEvent.change(first, { target: { value: 'Ja-Sager' } })
+    fireEvent.blur(first)
+    expect(state.level.task?.type === 'distinguish' ? state.level.task.names : undefined).toEqual([
+      'Ja-Sager',
+      'B',
+    ])
+    expect(screen.getByRole('status')).toHaveTextContent('Die beiden sagen zu jedem Wort dasselbe.')
+    const pickers = screen.getAllByRole('combobox', { name: /^Programm übernehmen aus/ })
+    expect(pickers).toHaveLength(2)
+    fireEvent.change(pickers[1] ?? document.body, { target: { value: 'p-no' } })
+    expect(screen.getByRole('status')).toHaveTextContent('Kürzestes Wort mit Unterschied: leeres Wort')
+    expect(
+      within(screen.getByText('Automat 2').closest('.field') ?? document.body).getByText(/Jetzt: 1 Zustände/),
+    ).toBeVisible()
   })
 })

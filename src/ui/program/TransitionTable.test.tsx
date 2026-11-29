@@ -589,3 +589,95 @@ describe('program help', () => {
     expect(programHelpSeen('program') || programHelpSeen('acceptor')).toBe(false)
   })
 })
+
+describe('transition table: start state and deleting states', () => {
+  it('the start radio moves the start; the first state is no longer the start', () => {
+    const store = storeWith({}, { ...given, startStateId: 's1' })
+    const { container } = render(<Table store={store} />)
+    const radios = screen.getAllByRole('radio', { name: 'Startzustand' })
+    expect(radios.map((r) => (r as HTMLInputElement).checked)).toEqual([true, false])
+    fireEvent.click(within(section(container, 's2')).getByRole('radio', { name: 'Startzustand' }))
+    expect(currentAutomaton(store.getState()).startStateId).toBe('s2')
+    expect(
+      screen.getAllByRole('radio', { name: 'Startzustand' }).map((r) => (r as HTMLInputElement).checked),
+    ).toEqual([false, true])
+    // The start program began elsewhere: the new start says „geändert“.
+    expect(within(section(container, 's2')).getByText('geändert')).toBeVisible()
+  })
+
+  it('ADR-096 where targets are locked the start is a badge with a lock, not a radio', () => {
+    const { container } = render(<Table store={storeWith({ locks: { editable: ['actions'] } })} />)
+    expect(screen.queryByRole('radio')).toBeNull()
+    const start = within(section(container, 's1')).getByText('Startzustand')
+    expect(within(start).getByText('gesperrt')).toBeInTheDocument()
+    expect(within(section(container, 's2')).queryByText('Startzustand')).toBeNull()
+  })
+
+  it('deletes a state with its rules and the rules leading to it', () => {
+    const store = storeWith({})
+    render(<Table store={store} />)
+    fireEvent.click(screen.getByRole('button', { name: '„Hindurch“ löschen' }))
+    const a = currentAutomaton(store.getState())
+    expect(a.states.map((s) => s.name)).toEqual(['Entlang'])
+    expect(a.transitions.some((x) => x.to === 's2' || x.from === 's2')).toBe(false)
+  })
+})
+
+describe('transition table: the rule just used stays in view (ADR-038)', () => {
+  /** jsdom has no layout: the scrolling column and the row report the boxes a browser would. */
+  function layout(column: HTMLElement, row: HTMLElement, rowTop: number, scrollHeight = 1000) {
+    Object.defineProperty(column, 'scrollHeight', { configurable: true, value: scrollHeight })
+    Object.defineProperty(column, 'clientHeight', { configurable: true, value: 200 })
+    column.getBoundingClientRect = () => ({ top: 100, bottom: 300 }) as DOMRect
+    row.getBoundingClientRect = () => ({ top: rowTop, bottom: rowTop + 40 }) as DOMRect
+  }
+
+  const store = storeWith({ readOnly: true })
+  /** The table inside the scrolling program column of a wide screen. */
+  const column = (transitionId: string | undefined) => (
+    <div className="sandbox-program">
+      <TransitionTable
+        store={store}
+        automaton={given}
+        diagnostics={[]}
+        active={{ stateId: 's1', transitionId }}
+      />
+    </div>
+  )
+
+  function elements(container: HTMLElement, ...ruleIds: string[]) {
+    const scroller = container.querySelector<HTMLElement>('.sandbox-program')
+    const rows = ruleIds.map((id) => container.querySelector<HTMLElement>(`tr[data-rule-id="${id}"]`))
+    if (scroller === null || rows.some((r) => r === null)) throw new Error('no layout')
+    return { scroller, rows: rows as HTMLElement[] }
+  }
+
+  it('scrolls the program column down to a rule below it and up to a rule above it', () => {
+    const { container, rerender } = render(column(undefined))
+    const { scroller, rows } = elements(container, 't3', 't1')
+    const [below, above] = rows
+    if (below === undefined || above === undefined) throw new Error('no rows')
+    layout(scroller, below, 500)
+    layout(scroller, above, 20)
+    scroller.scrollTop = 400
+    rerender(column('t3'))
+    // 540 - 300 + 8 more, so the row ends just inside the column.
+    expect(scroller.scrollTop).toBe(648)
+    rerender(column('t1'))
+    expect(scroller.scrollTop).toBe(560)
+  })
+
+  it('leaves a rule that is already visible, and a column that does not scroll, alone', () => {
+    const { container, rerender } = render(column(undefined))
+    const { scroller, rows } = elements(container, 't2', 't1')
+    const [visible, far] = rows
+    if (visible === undefined || far === undefined) throw new Error('no rows')
+    layout(scroller, visible, 150)
+    scroller.scrollTop = 30
+    rerender(column('t2'))
+    expect(scroller.scrollTop).toBe(30)
+    layout(scroller, far, 900, 200)
+    rerender(column('t1'))
+    expect(scroller.scrollTop).toBe(30)
+  })
+})
