@@ -1,10 +1,19 @@
-import { act, fireEvent, render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
+import { describe, expect, it, vi } from 'vitest'
+import { wordWorld } from '../../core/acceptor'
+import type { AcceptorStage, Automaton, Transition, Word, WordSymbol, World } from '../../core/types'
+import { createWorld } from '../../core/world-commands'
+import { createDocumentHistory } from '../../state/document-history'
 import { createLevelLibrary, findLevel } from '../../state/level-library'
-import { createLevelSession, currentWorldResult } from '../../state/level-session'
-import { currentAutomaton } from '../../state/program-editor'
+import { createLevelSession, currentWorldResult, type TestCaseResult } from '../../state/level-session'
+import {
+  createProgramEditorStore,
+  currentAutomaton,
+  initialProgramEditorState,
+} from '../../state/program-editor'
 import { createProgressStore } from '../../state/progress'
-import { DebuggerPanel } from './DebuggerPanel'
+import { createSimulationStore } from '../../state/simulation'
+import { DebuggerPanel, levelVerdict } from './DebuggerPanel'
 
 const L01 = 'L01-vor-dem-felsen'
 
@@ -94,5 +103,368 @@ describe('DebuggerPanel (PD-052: compact bar with the level verdict)', () => {
     panel(undefined, false)
     expect(screen.getByRole('status')).toHaveTextContent('Fehler')
     expect(screen.getByRole('alert')).toHaveTextContent('Felsen im Weg')
+  })
+
+  it('a manual stop keeps the plain status instead of the level verdict', () => {
+    const { session, panel } = setup()
+    const failed: TestCaseResult = {
+      testCaseId: 'main',
+      required: true,
+      outcome: 'fail',
+      steps: 0,
+      finalStateId: 's1',
+      finalWorld: createWorld(3, 3),
+      failedCriteria: [],
+    }
+    panel(failed)
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Stopp' }))
+    expect(session.simulation.getState().run?.snapshot.status).toBe('stoppedByUser')
+    expect(screen.getByRole('status')).toHaveTextContent('Manuell gestoppt')
+  })
+})
+
+// The sandbox bar (requirements §F, diagnostics §7): every control says when it can be used, every
+// status is in words, the details explain the step shown.
+const rockAhead: Automaton = {
+  startStateId: 's1',
+  states: [{ id: 's1', name: 'Los', selectedSensors: ['rockFront'] }],
+  transitions: [
+    { id: 't1', from: 's1', to: 's1', conditions: { rockFront: false }, actions: ['move', 'turnLeft'] },
+    { id: 't2', from: 's1', to: 'STOP', conditions: { rockFront: true }, actions: [] },
+  ],
+}
+
+/** 6 × 5 garden; the panda stands on (2 | 2) and looks south. */
+function sandboxBar(automaton: Automaton = rockAhead, world: World = createWorld(6, 5)) {
+  const program = createProgramEditorStore({
+    ...initialProgramEditorState(),
+    history: createDocumentHistory({ automaton, layout: {} }),
+  })
+  const simulation = createSimulationStore({
+    world: () => world,
+    automaton: () => currentAutomaton(program.getState()),
+  })
+  render(<DebuggerPanel simulation={simulation} program={program} />)
+  return { sim: () => simulation.getState() }
+}
+
+const control = (name: string) => screen.getByRole('button', { name })
+const detail = (term: string) => screen.getByText(term, { selector: 'dt' }).nextElementSibling
+
+describe('DebuggerPanel: controls and run status', () => {
+  it('before a run only „Start“ and „Einzelschritt“ can be used and no details are offered', () => {
+    sandboxBar()
+    expect(screen.getByRole('status')).toHaveTextContent('Noch nicht gestartet')
+    expect(control('Start')).toBeEnabled()
+    expect(control('Einzelschritt')).toBeEnabled()
+    // A guide may point at the single step (PD-013).
+    expect(control('Einzelschritt')).toHaveAttribute('data-guide', 'step')
+    for (const name of ['Schritt zurück', 'Stopp', 'Zurücksetzen']) expect(control(name)).toBeDisabled()
+    expect(screen.queryByRole('button', { name: 'Mehr' })).toBeNull()
+    expect(screen.getByRole('combobox', { name: 'Tempo' })).toHaveValue('normal')
+  })
+
+  it('„Start“ runs, „Pause“ holds, „Fortsetzen“ goes on, „Stopp“ ends the run as a manual stop', () => {
+    const { sim } = sandboxBar()
+    fireEvent.click(control('Start'))
+    expect(sim().run?.snapshot.status).toBe('running')
+    expect(screen.getByRole('status')).toHaveTextContent('Läuft')
+    expect(screen.queryByRole('button', { name: 'Start' })).toBeNull()
+    expect(control('Stopp')).toBeEnabled()
+    fireEvent.click(control('Pause'))
+    expect(screen.getByRole('status')).toHaveTextContent('Angehalten')
+    expect(control('Fortsetzen')).toHaveAttribute('data-guide', 'resume')
+    fireEvent.click(control('Fortsetzen'))
+    expect(sim().run?.snapshot.status).toBe('running')
+    fireEvent.click(control('Stopp'))
+    expect(screen.getByRole('status')).toHaveTextContent('Manuell gestoppt')
+    expect(control('Start')).toBeDisabled()
+    expect(control('Einzelschritt')).toBeDisabled()
+    expect(control('Stopp')).toBeDisabled()
+    fireEvent.click(control('Zurücksetzen'))
+    expect(sim().run).toBeUndefined()
+    expect(screen.getByRole('status')).toHaveTextContent('Noch nicht gestartet')
+  })
+
+  it('steps forward and back and states the step number', () => {
+    const { sim } = sandboxBar()
+    fireEvent.click(control('Einzelschritt'))
+    fireEvent.click(control('Einzelschritt'))
+    expect(screen.getByText('Schritt 2')).toBeInTheDocument()
+    expect(control('Schritt zurück')).toBeEnabled()
+    fireEvent.click(control('Schritt zurück'))
+    expect(sim().run?.snapshot.step).toBe(1)
+    fireEvent.click(control('Schritt zurück'))
+    expect(control('Schritt zurück')).toBeDisabled()
+  })
+
+  it('a normal halt says „Normal beendet – Stopp erreicht“ and names the stop state', () => {
+    // A rock right in front of the panda: the second rule goes to „Stopp“ at once.
+    sandboxBar(rockAhead, { ...createWorld(6, 5), rocks: [{ x: 2, y: 3 }] })
+    fireEvent.click(control('Einzelschritt'))
+    expect(screen.getByRole('status')).toHaveTextContent('Normal beendet – Stopp erreicht')
+    fireEvent.click(control('Mehr'))
+    expect(detail('Zustand')).toHaveTextContent('Stopp')
+    expect(detail('Ausgeführte Aktionen')).toHaveTextContent('noch keine')
+  })
+
+  it('the speed can be changed while a run plays', () => {
+    const { sim } = sandboxBar()
+    fireEvent.click(control('Start'))
+    fireEvent.change(screen.getByRole('combobox', { name: 'Tempo' }), { target: { value: 'slow' } })
+    expect(sim().speed).toBe('slow')
+    fireEvent.click(control('Stopp'))
+  })
+
+  it('the sandbox step limit is editable before a run, refuses invalid values and is locked during a run', () => {
+    const { sim } = sandboxBar()
+    const limit = screen.getByRole('spinbutton', { name: 'Schrittlimit' })
+    expect(limit).toHaveValue(10_000)
+    fireEvent.change(limit, { target: { value: '25' } })
+    expect(sim().maxSteps).toBe(25)
+    fireEvent.change(limit, { target: { value: '0' } })
+    expect(sim().maxSteps).toBe(25)
+    fireEvent.click(control('Einzelschritt'))
+    expect(limit).toBeDisabled()
+  })
+
+  it('a program that cannot start lists the reasons instead of running', () => {
+    const { sim } = sandboxBar({ ...rockAhead, startStateId: 'weg' })
+    fireEvent.click(control('Start'))
+    expect(sim().run).toBeUndefined()
+    const alert = screen.getByRole('alert')
+    expect(alert).toHaveTextContent('Die Simulation kann nicht starten:')
+    expect(within(alert).getAllByRole('listitem')[0]).toHaveTextContent(
+      'Der Startzustand „weg“ existiert nicht. Wähle einen vorhandenen Zustand als Start.',
+    )
+  })
+
+  it('says when a changed program discarded the run (ADR-103)', () => {
+    const { sim } = sandboxBar()
+    fireEvent.click(control('Einzelschritt'))
+    act(() => {
+      sim().discardRun()
+    })
+    expect(
+      screen.getByText('Programm oder Garten geändert: Der Debugger fängt wieder von vorn an.'),
+    ).toHaveAttribute('role', 'status')
+  })
+})
+
+describe('DebuggerPanel: details behind „Mehr“', () => {
+  it('explains the step shown: step of limit, state, panda, last rule, sensors and actions', () => {
+    sandboxBar()
+    fireEvent.click(control('Einzelschritt'))
+    fireEvent.click(control('Mehr'))
+    expect(detail('Status')).toHaveTextContent('Angehalten')
+    expect(detail('Schritt')).toHaveTextContent('1 von höchstens 10.000')
+    expect(detail('Zustand')).toHaveTextContent('Los')
+    // Forward from (2 | 2) looking south, then a left turn: east.
+    expect(detail('Panda')).toHaveTextContent('Feld (2 | 3), Blick nach rechts')
+    expect(detail('Letzte Regel')).toHaveTextContent('Regel 1 in „Los“')
+    expect(detail('Gelesene Sensoren')).toHaveTextContent('Felsen vorne: nein')
+    expect(detail('Ausgeführte Aktionen')).toHaveTextContent('Vorwärts, Links drehen')
+  })
+
+  it('a failed step names the action that did not work after those that did (PD-049)', () => {
+    const turnThenMove: Automaton = {
+      startStateId: 's1',
+      states: [{ id: 's1', name: 'Los', selectedSensors: [] }],
+      transitions: [{ id: 't1', from: 's1', to: 's1', conditions: {}, actions: ['turnLeft', 'move'] }],
+    }
+    // After the left turn the panda looks east, at the rock on (3 | 2).
+    sandboxBar(turnThenMove, { ...createWorld(6, 5), rocks: [{ x: 3, y: 2 }] })
+    fireEvent.click(control('Einzelschritt'))
+    expect(screen.getByRole('alert')).toHaveTextContent('Felsen im Weg')
+    fireEvent.click(control('Mehr'))
+    expect(detail('Regel mit dem Fehler')).toHaveTextContent('Regel 1 in „Los“')
+    expect(detail('Ausgeführte Aktionen')).toHaveTextContent('Links drehen, „Vorwärts“ ging nicht')
+    expect(detail('Panda')).toHaveTextContent('Feld (2 | 2), Blick nach rechts')
+    expect(detail('Gelesene Sensoren')).toHaveTextContent('noch keine')
+  })
+
+  it('the history slider jumps to an earlier step', () => {
+    const { sim } = sandboxBar()
+    for (let i = 0; i < 3; i++) fireEvent.click(control('Einzelschritt'))
+    fireEvent.click(control('Mehr'))
+    const slider = screen.getByRole('slider', { name: 'Verlauf' })
+    expect(slider).toHaveAttribute('aria-valuetext', 'Schritt 3 von 3')
+    fireEvent.change(slider, { target: { value: '1' } })
+    expect(sim().run?.snapshot.step).toBe(1)
+    expect(slider).toHaveAttribute('aria-valuetext', 'Schritt 1 von 3')
+    expect(control('Weniger')).toHaveAttribute('aria-expanded', 'true')
+  })
+})
+
+describe('DebuggerPanel: acceptor verdicts (PD-012, concept §3.4)', () => {
+  const rule = (id: string, from: string, to: string, symbol: 'none' | 'pink'): Transition => ({
+    id,
+    from,
+    to,
+    conditions: { blossomKind: symbol },
+    actions: ['move'],
+  })
+  /** Even number of bamboos: „gerade“ is the Ja-Zustand. */
+  const even: Automaton = {
+    kind: 'acceptor',
+    startStateId: 'g',
+    states: [
+      { id: 'g', name: 'gerade', selectedSensors: ['blossomKind'], accepting: true },
+      { id: 'u', name: 'ungerade', selectedSensors: ['blossomKind'], accepting: false },
+    ],
+    transitions: [
+      rule('g1', 'g', 'u', 'pink'),
+      rule('g0', 'g', 'g', 'none'),
+      rule('u1', 'u', 'g', 'pink'),
+      rule('u0', 'u', 'u', 'none'),
+    ],
+  }
+
+  function acceptorBar(
+    automaton: Automaton,
+    word: Word,
+    stage: AcceptorStage,
+    alphabet: readonly WordSymbol[] = ['none', 'pink'],
+  ) {
+    const context = { alphabet, stage }
+    const program = createProgramEditorStore({
+      ...initialProgramEditorState(context),
+      history: createDocumentHistory({ automaton, layout: {} }),
+    })
+    const simulation = createSimulationStore({
+      world: () => wordWorld(word),
+      automaton: () => automaton,
+      acceptor: () => context,
+    })
+    render(<DebuggerPanel simulation={simulation} program={program} />)
+    /** One step per symbol and one for the end of the word. */
+    const runToEnd = () => {
+      for (let i = 0; i <= word.length; i++) {
+        if (control('Einzelschritt').hasAttribute('disabled')) return
+        fireEvent.click(control('Einzelschritt'))
+      }
+    }
+    return { runToEnd }
+  }
+
+  it('with Ja-Zustände an even word ends in the Ja-Zustand „gerade“; the limit is the word length', () => {
+    const { runToEnd } = acceptorBar(even, ['pink', 'pink'], 'acceptingStates')
+    fireEvent.click(control('Einzelschritt'))
+    fireEvent.click(control('Mehr'))
+    expect(detail('Schritt')).toHaveTextContent('1 von höchstens 2')
+    expect(detail('Gelesene Sensoren')).toHaveTextContent('Zeichen: Bambus')
+    runToEnd()
+    expect(screen.getByText('Wort zu Ende. „gerade“ ist ein Ja-Zustand, also: Ja.')).toBeInTheDocument()
+  })
+
+  it('with Ja-Zustände an odd word ends in „ungerade“, which is no Ja-Zustand', () => {
+    const { runToEnd } = acceptorBar(even, ['pink'], 'acceptingStates')
+    runToEnd()
+    expect(screen.getByText('Wort zu Ende. „ungerade“ ist kein Ja-Zustand, also: Nein.')).toBeInTheDocument()
+  })
+
+  it('help stage 1 states the end of the word as a rule of the state', () => {
+    const { runToEnd } = acceptorBar(even, ['none'], 'explicit')
+    runToEnd()
+    expect(screen.getByText('Wort zu Ende. In „gerade“ gilt: Ja.')).toBeInTheDocument()
+  })
+
+  it('the classic DEA says „Nein“ when a state has no rule for the symbol', () => {
+    const onlyBamboo: Automaton = {
+      kind: 'acceptor',
+      startStateId: 'a',
+      states: [{ id: 'a', name: 'nur Bambus', selectedSensors: ['blossomKind'], accepting: true }],
+      transitions: [rule('a1', 'a', 'a', 'pink')],
+    }
+    const { runToEnd } = acceptorBar(onlyBamboo, ['pink', 'none'], 'classic')
+    runToEnd()
+    expect(
+      screen.getByText('In „nur Bambus“ gibt es keine Regel für „leer“. Also: Nein.'),
+    ).toBeInTheDocument()
+  })
+
+  it('with green and golden bamboo it names the golden one that has no rule', () => {
+    const onlyGreen: Automaton = {
+      kind: 'acceptor',
+      startStateId: 'a',
+      states: [{ id: 'a', name: 'nur grün', selectedSensors: ['blossomKind'], accepting: true }],
+      transitions: [rule('a1', 'a', 'a', 'pink')],
+    }
+    const { runToEnd } = acceptorBar(onlyGreen, ['pink', 'white'], 'classic', ['none', 'pink', 'white'])
+    runToEnd()
+    expect(
+      screen.getByText('In „nur grün“ gibt es keine Regel für „golden“. Also: Nein.'),
+    ).toBeInTheDocument()
+  })
+})
+
+describe('DebuggerPanel: dock (ADR-038)', () => {
+  it('publishes its height for the sticky columns above it and withdraws it when it goes', () => {
+    const observers: { callback: () => void; disconnected: boolean }[] = []
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        readonly entry: { callback: () => void; disconnected: boolean }
+        constructor(callback: () => void) {
+          this.entry = { callback, disconnected: false }
+          observers.push(this.entry)
+        }
+        observe = () => undefined
+        unobserve = () => undefined
+        disconnect = () => {
+          this.entry.disconnected = true
+        }
+      },
+    )
+    const program = createProgramEditorStore()
+    const simulation = createSimulationStore({
+      world: () => createWorld(4, 4),
+      automaton: () => currentAutomaton(program.getState()),
+    })
+    const { unmount } = render(<DebuggerPanel simulation={simulation} program={program} dock />)
+    const root = document.documentElement
+    expect(root.style.getPropertyValue('--dock-height')).toBe('0px')
+    const dock = screen.getByRole('region', { name: 'Simulation und Debugger' })
+    Object.defineProperty(dock, 'offsetHeight', { configurable: true, value: 57.2 })
+    observers[0]?.callback()
+    expect(root.style.getPropertyValue('--dock-height')).toBe('58px')
+    unmount()
+    expect(observers[0]?.disconnected).toBe(true)
+    expect(root.style.getPropertyValue('--dock-height')).toBe('')
+    vi.unstubAllGlobals()
+  })
+})
+
+describe('levelVerdict (PD-052)', () => {
+  const result = (fields: Partial<TestCaseResult>): TestCaseResult => ({
+    testCaseId: 'main',
+    required: true,
+    outcome: 'pass',
+    steps: 3,
+    finalStateId: 'STOP',
+    finalWorld: createWorld(3, 3),
+    failedCriteria: [],
+    ...fields,
+  })
+
+  it('names too many steps, an error without a diagnostic and the verdict on a word', () => {
+    expect(levelVerdict(result({ outcome: 'stepLimitExceeded' }), rockAhead)).toEqual({
+      passed: false,
+      text: 'Zu viele Schritte',
+    })
+    expect(levelVerdict(result({ outcome: 'error' }), rockAhead)).toEqual({ passed: false, text: 'Fehler' })
+    expect(levelVerdict(result({ outcome: 'pass', expectedVerdict: 'accept' }), rockAhead)).toEqual({
+      passed: true,
+      text: 'Urteil stimmt',
+    })
+    expect(levelVerdict(result({ outcome: 'fail', expectedVerdict: 'reject' }), rockAhead)).toEqual({
+      passed: false,
+      text: 'Urteil stimmt nicht',
+    })
+  })
+
+  it('a cancelled run has no verdict, so the plain run status applies', () => {
+    expect(levelVerdict(result({ outcome: 'cancelled' }), rockAhead)).toBeUndefined()
   })
 })
