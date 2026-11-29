@@ -129,8 +129,11 @@ describe('WorldView: starting the renderer', () => {
       expect(canvas).toHaveAttribute('data-ready', 'true')
     })
     expect(screen.queryByText('Grafik wird geladen …')).toBeNull()
-    // Without keyboard focus the scene shows no cursor.
-    expect(lastState(fake.state.instances[0]!)).toEqual({ gridVisible: false, world: WORLD })
+    // The world is handed over by an effect of the ready render. Without keyboard focus the scene
+    // shows no cursor.
+    await waitFor(() => {
+      expect(lastState(fake.state.instances[0]!)).toEqual({ gridVisible: false, world: WORLD })
+    })
   })
 
   it('a renderer that cannot start says so in an alert instead of loading forever', async () => {
