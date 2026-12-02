@@ -2,7 +2,7 @@
 
 This guide is for teachers and parents. Children do not need it: the app explains itself in the learning path, with hints and a glossary. Applies to the web version 1.0.0-rc.1 and the changes listed since then in the [release notes](release-notes.md).
 
-The app is in German. Buttons and menu items are quoted here exactly as they appear in the app, followed by an English translation in parentheses on first use.
+The app is in German and in English (PD-066). Buttons and menu items are quoted here exactly as they appear in the German app, followed by the English wording in parentheses on first use.
 
 ## What it is about
 A panda walks through a garden. It can move forward, turn, and harvest or plant bamboo („Bambus ernten“, „Bambus pflanzen“). Sensors tell it whether there is a rock in front of it, to its left or to its right, whether a bonsai is in front of it, and whether it is standing on bamboo (later also which kind: green or golden). Until November 2026 the panda collected cherry blossoms; the code and this documentation still call the object a blossom (PD-041). Children teach it tasks by building an **automaton**: states and rules of the form "If the sensors report this, then do these actions and switch to this state". A rule can perform several actions in a row (an **action sequence**, up to 20); together they count as one step. In the chapter „Eine Aktion pro Regel“ (One action per rule), each rule may perform only one action, as in textbook Mealy automata with one output symbol per transition; an action sequence then becomes a chain of states. Both kinds of automata can solve the same tasks („Gleich mächtig“, equally powerful); the chain only needs more steps and states.
@@ -17,6 +17,7 @@ Teachers who know **Kara**, the ladybug from ETH Zürich (Raimond Reichert; [Swi
 - After the first complete load it works **without internet**. It can be installed as an app via the browser menu.
 - There is **no account**. Everything is stored only in this browser on this device.
 - The **start page** shows a small garden with your panda and, below the name, the big button **„Weiterspielen: Level n …“ (Continue playing)**, which leads straight to the next level of the learning path or its introduction („Los geht's“ (Let's go) the very first time). Below it are the ways into the app; the panda's outfit is chosen right there under „Dein Panda“ (Your panda).
+- **Language:** the app starts in the language of the browser – German for a German browser, English for every other one. **„Einstellungen und Hilfe“ (Settings and help) → „Sprache · Language“** switches between „Wie der Browser“ (Like the browser), „Deutsch“ and „English“ for this device and all its profiles; the app reloads, and no work is lost. Levels, introductions, hints and the glossary are translated too, and progress is the same in both languages. Names that children typed, such as state names, stay as they were written.
 - On phones the menu is behind **„Menü“ (Menu)** at the top. The small cloud next to the name shows that everything is saved; if saving does not work, it says so in words.
 
 ## Learning

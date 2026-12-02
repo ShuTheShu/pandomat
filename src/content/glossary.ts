@@ -2,6 +2,8 @@
 // German. Levels introduce terms through learn-path.json (`concepts`); the help page lists all.
 import type { SensorId } from '../core/types'
 import data from './glossary.json'
+import { localizeContent } from './localize'
+import { contentOverlay } from './overlays'
 
 export interface GlossaryTerm {
   readonly id: string
@@ -11,7 +13,8 @@ export interface GlossaryTerm {
   readonly sensor?: SensorId
 }
 
-export const GLOSSARY: readonly GlossaryTerm[] = data.terms as readonly GlossaryTerm[]
+export const GLOSSARY: readonly GlossaryTerm[] = localizeContent(data, contentOverlay('glossary'))
+  .terms as readonly GlossaryTerm[]
 
 export function glossaryTerm(id: string): GlossaryTerm | undefined {
   return GLOSSARY.find((t) => t.id === id)

@@ -1,8 +1,10 @@
-// Lightweight typed i18n layer (ADR-023). German is the only locale in v1.
+// Lightweight typed i18n layer (ADR-023). German is the source language; English is loaded at
+// start-up when the device chose it (ADR-128, PD-066). The locale never changes while the app runs:
+// switching it reloads the page, so formatters, content and the renderer start fresh.
 import type { Diagnostic } from '../core/diagnostics'
 import de from './locales/de.json'
 
-type Messages = typeof de
+export type Messages = typeof de
 type PluralSuffix = '_one' | '_other'
 
 type LeafKeys<T, Prefix extends string = ''> = {
@@ -19,13 +21,52 @@ export type PluralKey = StripPlural<AllKeys>
 
 export type MessageParams = Readonly<Record<string, string | number>>
 
-export const LOCALE = 'de-DE'
+export const LOCALES = ['de', 'en'] as const
+export type Locale = (typeof LOCALES)[number]
 
-const pluralRules = new Intl.PluralRules(LOCALE)
-const numberFormat = new Intl.NumberFormat(LOCALE)
+const INTL_LOCALE: Readonly<Record<Locale, string>> = { de: 'de-DE', en: 'en-GB' }
+
+export function isLocale(value: unknown): value is Locale {
+  return typeof value === 'string' && (LOCALES as readonly string[]).includes(value)
+}
+
+/**
+ * The language to start in (PD-066): a stored choice wins; otherwise the first browser language we
+ * have, otherwise English, which more visitors read than German.
+ */
+export function resolveLocale(stored: string | undefined, browserLanguages: readonly string[]): Locale {
+  if (isLocale(stored)) return stored
+  for (const tag of browserLanguages) {
+    const base = tag.toLowerCase().split('-')[0]
+    if (isLocale(base)) return base
+  }
+  return 'en'
+}
+
+let locale: Locale = 'de'
+let messages: Messages = de
+let pluralRules = new Intl.PluralRules(INTL_LOCALE.de)
+let numberFormat = new Intl.NumberFormat(INTL_LOCALE.de)
+let dateTimeFormat = new Intl.DateTimeFormat(INTL_LOCALE.de, { dateStyle: 'medium', timeStyle: 'short' })
+let timeFormat = new Intl.DateTimeFormat(INTL_LOCALE.de, { timeStyle: 'short' })
+
+/** Switches the messages; called once at start-up before any text is shown (ADR-128). */
+export function activateLocale(next: Locale, nextMessages: Messages = de): void {
+  locale = next
+  messages = next === 'de' ? de : nextMessages
+  const intl = INTL_LOCALE[next]
+  pluralRules = new Intl.PluralRules(intl)
+  numberFormat = new Intl.NumberFormat(intl)
+  dateTimeFormat = new Intl.DateTimeFormat(intl, { dateStyle: 'medium', timeStyle: 'short' })
+  timeFormat = new Intl.DateTimeFormat(intl, { timeStyle: 'short' })
+}
+
+export function currentLocale(): Locale {
+  return locale
+}
 
 function lookup(path: string): string | undefined {
-  let node: unknown = de
+  let node: unknown = messages
   for (const segment of path.split('.')) {
     if (typeof node !== 'object' || node === null) return undefined
     node = (node as Record<string, unknown>)[segment]
@@ -45,16 +86,11 @@ export function formatNumber(value: number): string {
   return numberFormat.format(value)
 }
 
-/** Translate a plain message. Missing keys are programming errors and throw. */
-const dateTimeFormat = new Intl.DateTimeFormat(LOCALE, { dateStyle: 'medium', timeStyle: 'short' })
-
-/** Date and time for German readers, e.g. „25.11.2026, 14:05“; empty for invalid input. */
+/** Date and time in the active locale, e.g. „25.11.2026, 14:05“; empty for invalid input. */
 export function formatDateTime(iso: string): string {
   const time = Date.parse(iso)
   return Number.isNaN(time) ? '' : dateTimeFormat.format(time)
 }
-
-const timeFormat = new Intl.DateTimeFormat(LOCALE, { timeStyle: 'short' })
 
 /** Time of day, e.g. „14:05“; empty for invalid input. */
 export function formatTime(iso: string): string {
@@ -62,6 +98,7 @@ export function formatTime(iso: string): string {
   return Number.isNaN(time) ? '' : timeFormat.format(time)
 }
 
+/** Translate a plain message. Missing keys are programming errors and throw. */
 export function t(key: MessageKey, params: MessageParams = {}): string {
   const template = lookup(key)
   if (template === undefined) throw new Error(`Missing i18n key: ${key}`)
@@ -76,8 +113,8 @@ export function tPlural(key: PluralKey, count: number, params: MessageParams = {
   return interpolate(template, { ...params, count })
 }
 
-/** All leaf keys of the German dictionary (used by completeness tests). */
-export function allMessageKeys(): string[] {
+/** All leaf keys of a dictionary, German by default (used by completeness tests). */
+export function allMessageKeys(dictionary: unknown = de): string[] {
   const keys: string[] = []
   const walk = (node: unknown, prefix: string): void => {
     if (typeof node === 'string') {
@@ -88,7 +125,7 @@ export function allMessageKeys(): string[] {
       for (const [k, v] of Object.entries(node)) walk(v, prefix ? `${prefix}.${k}` : k)
     }
   }
-  walk(de, '')
+  walk(dictionary, '')
   return keys
 }
 
@@ -98,7 +135,7 @@ export interface DiagnosticText {
 }
 
 /**
- * German title and detail for a diagnostic (diagnostics-and-run-status.md). The key type
+ * Title and detail for a diagnostic (diagnostics-and-run-status.md). The key type
  * `diagnostic.<code>.title` makes a missing text a type error for every DiagnosticCode.
  * `extra` lets the UI pass display values, e.g. a state name instead of its id.
  */

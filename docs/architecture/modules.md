@@ -34,7 +34,7 @@ flowchart TD
   render["render<br/>PixiJS renderer"]
   persistence["persistence<br/>IndexedDB, import/export"]
   platform["platform<br/>browser adapters"]
-  i18n["i18n<br/>German texts"]
+  i18n["i18n<br/>German and English texts"]
   content["content<br/>built-in levels, path, lessons"]
   simulation["simulation<br/>runs, history, checker"]
   core["core<br/>domain model and rules"]
@@ -161,12 +161,17 @@ list in localStorage, one database per profile),
 
 [`index.ts`](../../src/i18n/index.ts) with typed keys derived from
 [`locales/de.json`](../../src/i18n/locales/de.json), `t()`, plurals and diagnostic texts. German is
-the only locale ([ADR-013](../decisions/ADR-013-german-i18n.md), ADR-023).
+the source locale ([ADR-013](../decisions/ADR-013-german-i18n.md), ADR-023);
+[`locales/en.json`](../../src/i18n/locales/en.json) has the same keys and is loaded only when the app
+starts in English. `activateLocale` switches messages and `Intl` rules once at start-up;
+`resolveLocale` picks the start language ([ADR-128](../decisions/ADR-128-english-locale-and-content-overlays.md), PD-066).
 
 ### `content` – shipped learning content
 
 JSON data with thin typed loaders: built-in levels, learning path, lessons, glossary, retold tasks.
-Read-only at run time. Details: [content.md](content.md).
+Read-only at run time. The loaders apply the translation overlays of the active locale
+([`localize.ts`](../../src/content/localize.ts), [`overlays.ts`](../../src/content/overlays.ts),
+ADR-128). Details: [content.md](content.md#translations).
 
 ### `state` – application state and use cases
 
@@ -203,7 +208,11 @@ SVG sprites in [`src/assets/sprites/`](../../src/assets/sprites/) with provenanc
 
 ### `app` – entry point
 
-[`main.tsx`](../../src/app/main.tsx) runs the bootstrap; when it succeeds, it registers the service
+[`main.tsx`](../../src/app/main.tsx) only resolves and loads the locale
+([`state/language.ts`](../../src/state/language.ts)) and then imports
+[`start.tsx`](../../src/app/start.tsx), so every module that shows text or reads content is evaluated
+in the active language ([ADR-128](../decisions/ADR-128-english-locale-and-content-overlays.md)).
+`start.tsx` runs the bootstrap; when it succeeds, it registers the service
 worker ([`pwa.ts`](../../src/app/pwa.ts)) and renders `<App />` inside an `ErrorBoundary`; when it
 fails, it logs the error and renders `ErrorScreen` with only „Seite neu laden“ (reload page),
 because no store exists to export from.

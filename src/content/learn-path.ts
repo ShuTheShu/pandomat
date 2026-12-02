@@ -3,6 +3,8 @@
 // alone, so adding, moving or removing a level means editing learn-path.json – no graphics.
 import type { ActionId } from '../core/types'
 import data from './learn-path.json'
+import { localizeContent } from './localize'
+import { contentOverlay } from './overlays'
 
 export interface PathLevel {
   readonly levelId: string
@@ -21,7 +23,10 @@ export interface Chapter {
   readonly levels: readonly PathLevel[]
 }
 
-export const LEARN_PATH: readonly Chapter[] = (data as { chapters: Chapter[] }).chapters
+export const LEARN_PATH: readonly Chapter[] = localizeContent(
+  data as { chapters: Chapter[] },
+  contentOverlay('learn-path'),
+).chapters
 
 export interface PathEntry extends PathLevel {
   readonly chapterId: string

@@ -14,7 +14,7 @@
 
 ![A level in Pandomat: the task and the garden on the left, the program as a transition table on the right, the debugger paused at step 7](docs/media/screenshots/table-and-debugger.png)
 
-Pandomat is a German-language, offline-capable learning environment for **deterministic Mealy automata**, made for computer science lessons from grade 7 and for children who learn on their own. A panda walks through a garden. First the children steer it button by button; then they teach it tasks with **states and rules** – „Wenn Felsen vorne, dann rechts drehen“ (if a rock is in front, then turn right) – as a transition table or a state diagram, and watch every step in the debugger. Later they build **acceptors** that decide whether a row of flowers belongs to a language. The idea comes from Kara, the ladybug programmed with finite automata ([acknowledgements](#acknowledgements-kara)).
+Pandomat is an offline-capable learning environment in German and English for **deterministic Mealy automata**, made for computer science lessons from grade 7 and for children who learn on their own. A panda walks through a garden. First the children steer it button by button; then they teach it tasks with **states and rules** – „Wenn Felsen vorne, dann rechts drehen“ (if a rock is in front, then turn right) – as a transition table or a state diagram, and watch every step in the debugger. Later they build **acceptors** that decide whether a row of flowers belongs to a language. The idea comes from Kara, the ladybug programmed with finite automata ([acknowledgements](#acknowledgements-kara)).
 
 **Status:** web version `1.0.0-rc.1` (release candidate), milestones M1–M7 complete; Android follows with M8. Evidence: [`release-report-web.md`](docs/development/release-report-web.md), [`progress.md`](docs/development/progress.md).
 
@@ -28,6 +28,7 @@ Pandomat is a German-language, offline-capable learning environment for **determ
 - **Sandbox and level editor:** design gardens, write programs freely, create own levels and share them as a file or a pack.
 - **Private by design:** no account, no cloud, no tracking. Everything is stored in the browser on the device, with backup and import, and several profiles for children sharing one device.
 - **Works everywhere, also offline:** phone, tablet and desktop in any current browser; installable as an app (PWA) and usable without internet after the first load.
+- **German and English:** the whole app, all levels and introductions included; it starts in the browser's language and switches in the settings.
 - **Accessible:** checked against WCAG 2.2 AA with axe, fully usable by keyboard, never relies on colour alone.
 - **Built with care:** deterministic engine with a formal specification, a reference solution for every built-in level tested in CI, ~94 % unit-test coverage, end-to-end tests in Chromium, Firefox and WebKit on four screen sizes.
 - **Open:** code under MIT, learning content and graphics under CC BY 4.0 – schools may host their own copy.

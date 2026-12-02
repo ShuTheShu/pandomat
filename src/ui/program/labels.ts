@@ -159,10 +159,11 @@ export function describeDiagnostic(a: Automaton, d: Diagnostic): DiagnosticText 
   const p = d.params
   const at = runErrorAt(a, d)
   if (at !== undefined) extra.at = at
-  if (typeof p.stateId === 'string') extra.stateId = `„${stateName(a, p.stateId)}“`
+  if (typeof p.stateId === 'string') extra.stateId = t('ui.quoted', { text: stateName(a, p.stateId) })
   if (typeof p.first === 'string') extra.first = ruleLabel(a, p.first)
   if (typeof p.second === 'string') extra.second = ruleLabel(a, p.second)
-  if (typeof p.sensor === 'string' && isSensorId(p.sensor)) extra.sensor = `„${sensorLabel(p.sensor)}“`
+  if (typeof p.sensor === 'string' && isSensorId(p.sensor))
+    extra.sensor = t('ui.quoted', { text: sensorLabel(p.sensor) })
   if (typeof p.transitionIds === 'string') {
     extra.transitionIds = p.transitionIds
       .split(',')

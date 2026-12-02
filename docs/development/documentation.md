@@ -4,7 +4,7 @@
 
 ## Rules
 
-1. **English.** All documentation, code comments, test names and commit messages are English. The app's visible texts (`src/i18n/locales/de.json`) and learning content (`src/content/*.json`) are German. When a document names a German UI label, it quotes it exactly as the app shows it („Hilfe“) and adds an English gloss on first use: „Hilfe“ (Help).
+1. **English.** All documentation, code comments, test names and commit messages are English. The app's visible texts (`src/i18n/locales/de.json`) and learning content (`src/content/*.json`) are German; their English translations live in `src/i18n/locales/en.json` and `src/content/locales/en/` (ADR-128). When a document names a German UI label, it quotes it exactly as the app shows it („Hilfe“) and adds an English gloss on first use: „Hilfe“ (Help).
 2. **Same commit.** Documentation changes go into the commit that changes the behavior (coding guidelines §10: "a commit is one domain unit including tests and documentation"). A change is not done while a document still describes the old behavior.
 3. **One decision per record.** A product decision is one `PD-NNN` in [`accepted-product-decisions.md`](../specification/accepted-product-decisions.md); an architecture or implementation decision is one ADR in [`docs/decisions/`](../decisions/README.md). Feedback rounds are not records: a round that leads to three decisions gives three records (or extends the existing record of the same decision). Rules for writing ADRs: [`docs/decisions/README.md`](../decisions/README.md#how-to-write-an-adr).
 4. **Supersede, don't rewrite history.** When a decision changes, write the new record, mark the old one `Superseded by …` with the date, and add a dated line to its History section. Only editorial fixes are made in place.
@@ -20,11 +20,12 @@
 | Architecture or implementation choice with real alternatives | New ADR (template `docs/decisions/_TEMPLATE.md`), row in `docs/decisions/README.md`; the affected page in `docs/architecture/` |
 | Module boundary, new module, store or data flow | `docs/architecture/modules.md`, `state-and-ui.md` or `persistence.md` and their diagrams; ADR-019 if the import rules change (and `tests/architecture/`) |
 | Engine semantics (sensors, actions, steps, run status) | `game-semantics.md`, `docs/architecture/simulation.md`, golden fixtures in `fixtures/golden/` and the independent check in `tools/validate_bundle.py` |
-| New or changed diagnostic code | `diagnostics-and-run-status.md` catalog (checked by `tools/validate_bundle.py`), texts in `de.json` |
+| New or changed diagnostic code | `diagnostics-and-run-status.md` catalog (checked by `tools/validate_bundle.py`), texts in `de.json` and `en.json` |
+| New or changed visible text | German in `de.json`, English in `en.json` (same key, same placeholders; `tests/i18n/english.test.ts`) |
 | File format (schema, new optional field) | `fixtures/schemas/*.json`, `level-and-project-model.md`, `docs/project-format.md`, `docs/architecture/domain-model.md`; schema version and migration per ADR-021/ADR-073 |
 | Limits | `src/core/limits.ts`, PD-007 table, schemas (checked by `tests/spec/limits-consistency.test.ts`) |
 | UI detail without real alternatives (position, label, size) | `ui-and-interactions.md` only |
-| Learning content (levels, chapters, lessons, glossary) | `docs/architecture/content.md` if the mechanism changes; user guide (chapter table, counts); release notes; README counts |
+| Learning content (levels, chapters, lessons, glossary) | `docs/architecture/content.md` if the mechanism changes; the English overlay (`pnpm i18n:content template <dir>`, translate, `apply <dir>`); user guide (chapter table, counts); release notes; README counts |
 | Build, CI, hosting, PWA | `docs/architecture/build-and-delivery.md`, `docs/development/environment.md` or `deployment.md`, `.github/workflows/README.md` |
 | New dependency | `docs/development/dependencies.md`, `docs/legal/third-party-licenses.md`, `THIRD_PARTY_NOTICES.md` (`pnpm licenses:update`) |
 | Graphics | `docs/legal/asset-licenses.md`, `assets-manifest.json`, `docs/design/` |

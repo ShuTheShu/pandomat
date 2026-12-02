@@ -131,6 +131,7 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 125 | [The state diagram fits its measured content between 65 % and 160 %](ADR-125-diagram-fits-its-measured-content.md) | Accepted |
 | 126 | [„Super, geschafft!“ is a non-modal panel that waits for the panda](ADR-126-completion-panel-waits-for-the-panda.md) | Accepted |
 | 127 | [A download package with local starters on GitHub releases](ADR-127-download-package-on-github-releases.md) | Accepted |
+| 128 | [English locale with a start-up locale loader and content overlays](ADR-128-english-locale-and-content-overlays.md) | Accepted |
 
 ## How to write an ADR
 

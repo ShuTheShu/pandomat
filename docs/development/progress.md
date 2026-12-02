@@ -39,9 +39,24 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | Quality round (hardening) | Done (2026-11-28) for the web version; follow-ups F-01–F-10 open | Log "Quality round"; branch `chore/quality-hardening`; `docs/quality/` |
 | Quality follow-up: coverage, reset decision | Done (2026-11-29) for the web version; F-02 done, F-10 partly; new follow-ups F-11–F-13 | Log "Quality follow-up"; branch `chore/quality-hardening`; PD-065; `docs/quality/QUALITY_REPORT.md` |
 | Preparing the public repository: overview, download package | Done (2026-12-02): repository public, release `v1.0.0-rc.1` with `pandomat-web.zip`; the macOS starter on a real Mac open | Log "Going public: project overview and download package"; branch `docs/public-release`; ADR-127 |
+| English locale | Done (2026-12-03) for the web version; a native speaker's review of the texts open | Log "Pandomat in English"; branch `feat/english-locale`; PD-066, ADR-128 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-12-03 – Pandomat in English (PD-066, ADR-128)
+
+**Reason:** after going public, the project owner asked for an English translation of the whole app („App komplett“).
+
+**Done (branch `feat/english-locale`):**
+- **Locale loader:** `src/app/main.tsx` resolves the start language (stored device choice, else the browser languages, else English) and loads it before importing `src/app/start.tsx`, the former entry point. `src/i18n` gained `activateLocale`, `resolveLocale` and `en-GB` formatting; `src/state/language.ts` stores the choice (`pandomat:locale`).
+- **„Sprache · Language“** in the settings: „Wie der Browser“, „Deutsch“, „English“; switching reloads.
+- **Translations:** `src/i18n/locales/en.json` (1203 messages) and content overlays in `src/content/locales/en/` (1083 texts: levels, lessons, glossary, learning path, retold tasks) with a hash of each German source; `tools/i18n-content.mjs` (`pnpm i18n:content`) checks, writes templates and applies translations. A binding terminology was fixed first; six translation passes ran in parallel and were checked for keys, placeholders and German quotation marks, then for consistent quoted labels (two mismatches fixed).
+- Two hard-coded German spots fixed: quotation marks in diagnostics and the import dialog (`ui.quoted`), the part names of split action sequences (`program.partName`).
+
+**Verification (Windows 11):** `pnpm typecheck`, `pnpm lint`, `prettier --check`, `python tools/validate_bundle.py` green; `pnpm test`: 154 files, 1965 passed and 1 skipped. `pnpm build`: the English chunks (`en-*.js` 63 kB, overlays) are separate and precached. Playwright: `e2e/english.spec.ts` in all seven projects three times (36 of 36 green, after replacing a menu helper that did not retry on phones), `app-shell.spec.ts` and `pwa.spec.ts` (offline) unchanged green. Looked at an English level and the handbook in Chromium. The full E2E suite runs in CI on the pull request.
+
+**Open:** a review of the English texts by a native speaker; the manifest and the page description stay German (one per app).
 
 ### 2026-12-02 – Going public: project overview and download package (ADR-127)
 

@@ -16,6 +16,7 @@ export default mergeConfig(
               'src/simulation/**/*.test.ts',
               'src/persistence/**/*.test.ts',
               'src/i18n/**/*.test.ts',
+              'src/content/**/*.test.ts',
               'src/render/**/*.test.ts',
               'src/app/**/*.test.ts',
               'tests/architecture/**/*.test.ts',
@@ -44,7 +45,7 @@ export default mergeConfig(
       coverage: {
         provider: 'v8',
         include: ['src/**/*.{ts,tsx}'],
-        exclude: ['src/**/*.test.{ts,tsx}', 'src/app/main.tsx'],
+        exclude: ['src/**/*.test.{ts,tsx}', 'src/app/main.tsx', 'src/app/start.tsx'],
         reporter: [['text', { skipFull: false }], 'html', 'json-summary'],
         // Ratchets a few points below the values measured on 2026-11-29 (docs/testing.md): they stop
         // a silent drop and are raised when the measured values rise, never lowered to let a change

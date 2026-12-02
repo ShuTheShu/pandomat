@@ -17,7 +17,8 @@
     "details": "Technische Angaben"
   },
   "ui": {
-    "wheelHint": "Zum Zoomen Strg (⌘) gedrückt halten und das Mausrad drehen – oder die Lupen benutzen."
+    "wheelHint": "Zum Zoomen Strg (⌘) gedrückt halten und das Mausrad drehen – oder die Lupen benutzen.",
+    "quoted": "„{text}“"
   },
   "foundation": {
     "statusHeading": "Wie funktioniert Pandomat?",
@@ -524,7 +525,8 @@
     "closeDetails": "Auswahl aufheben",
     "trapStateName": "Falle",
     "sensors": "Sensoren",
-    "newStateTarget": "+ Neuer Zustand"
+    "newStateTarget": "+ Neuer Zustand",
+    "partName": "Teil {n}"
   },
   "programLocks": {
     "locked": "gesperrt",
@@ -1037,6 +1039,10 @@
     "helpHeading": "Hilfe",
     "helpText": "Pandomat bringt dir bei, den Panda mit einem Automaten zu programmieren. Im Lernpfad steuerst du ihn zuerst selbst, dann schreibst du Programme aus Zuständen und Regeln. Vor neuen Leveln erklärt dir eine Einführung, was neu ist. Im Level hilft dir der Knopf „Hilfe“: „Ich komme gar nicht weiter“ zeigt dir Schritt für Schritt, wo du klicken musst.",
     "version": "Version {version}",
+    "languageHeading": "Sprache · Language",
+    "languageIntro": "Pandomat gibt es auf Deutsch und auf Englisch. Beim Wechsel lädt die App neu; deine Arbeit bleibt erhalten.",
+    "languageAuto": "Wie der Browser",
+    "languageCurrent": "Gerade aktiv: {language}",
     "displayHeading": "Darstellung",
     "reduceMotion": "Bewegung reduzieren",
     "reduceMotionHelp": "Schaltet Animationen ab: Der Panda springt dann direkt ins nächste Feld, Hinweise erscheinen ohne Einblenden. Die Systemeinstellung „Bewegung reduzieren“ wird ohnehin beachtet.",

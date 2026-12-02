@@ -21,3 +21,4 @@ Test for missing keys, German E2E error messages, l10n smoke test.
 
 ## History
 - Translated to English on 2026-11-26.
+- 2026-12-02: English added as a second locale (PD-066, ADR-128); German stays the source.

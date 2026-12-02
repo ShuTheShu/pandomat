@@ -229,12 +229,12 @@ layouts additionally reset on every view change (`useScrollTopOnViewChange`).
 - `App.tsx` wraps the page (inside `Suspense`) in an `ErrorBoundary` whose `resetKey` is the
   formatted route. The boundary remembers on which route it failed; navigating elsewhere clears the
   error, so header, navigation and the other pages keep working.
-- `main.tsx` wraps the whole `<App />` in a second boundary, for errors in the shell itself.
+- `start.tsx` wraps the whole `<App />` in a second boundary, for errors in the shell itself.
 - The rescue screen (`ErrorScreen`) offers „Zur Startseite“ (`#/`), „Seite neu laden“ and „Backup
   exportieren“ ([`backup-export.ts`](../../src/ui/backup-export.ts), which flushes and exports
   like the settings page), and shows the message under „Technische Angaben“. `componentDidCatch`
   logs the error and component stack to the console.
-- If `bootstrapAppState()` rejects, `main.tsx` renders `ErrorScreen` with `canExport={false}`: no
+- If `bootstrapAppState()` rejects, `start.tsx` renders `ErrorScreen` with `canExport={false}`: no
   stores exist yet, so only reloading is offered.
 
 Boundaries do not catch errors in event handlers or timers; those reach the console and leave the
@@ -426,5 +426,7 @@ Profiles ([ADR-042](../decisions/ADR-042-local-profiles.md)) are not accounts. E
 IndexedDB database; switching flushes the write queue, stores the new active id and reloads the page,
 so the stores of two learners never mix ([`profiles.ts`](../../src/state/profiles.ts)). Per-profile
 flags (lesson seen, onboarding, help seen) use a key prefix set once at start-up
-(`setPreferenceScope`); device flags such as reduced motion are shared. Details:
+(`setPreferenceScope`); device flags such as reduced motion are shared. The language
+(`pandomat:locale`, [`language.ts`](../../src/state/language.ts)) is a device preference too, because
+it must be known before any profile or stored data is opened (PD-066, ADR-128). Details:
 [persistence.md](persistence.md#profiles).

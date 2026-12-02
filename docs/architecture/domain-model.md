@@ -432,5 +432,5 @@ Every problem is a `Diagnostic` `{ code, severity, target, params }`
 ([`diagnostics.ts`](../../src/core/diagnostics.ts)). Codes are grouped into runtime, automaton,
 world, level, editor and import codes; the target names a file, world, automaton, state, transition,
 level, test case or word. The UI never shows ids: [`src/i18n`](../../src/i18n/index.ts) turns codes
-and params into German text, and `tests/i18n/` checks that every code has a text. The catalogue is
+and params into German or English text, and `tests/i18n/` checks that every code has a text. The catalogue is
 specified in [`diagnostics-and-run-status.md`](../specification/diagnostics-and-run-status.md).

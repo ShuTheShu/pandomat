@@ -1,0 +1,378 @@
+{
+  "terms/aktion/term": {
+    "text": "Action",
+    "source": "c13726f7"
+  },
+  "terms/aktion/text": {
+    "text": "Something the panda does: walk forwards, turn left or right, harvest bamboo or plant bamboo.",
+    "source": "cc0c693e"
+  },
+  "terms/blickrichtung/term": {
+    "text": "Facing",
+    "source": "cd9d9002"
+  },
+  "terms/blickrichtung/text": {
+    "text": "The direction the panda is looking in. We describe it the way you see it on the screen: up, down, left or right. Turning and the sensors are different. There, “left” and “right” mean the panda’s own side.",
+    "source": "e753b726"
+  },
+  "terms/bonsai/term": {
+    "text": "Bonsai",
+    "source": "722bf553"
+  },
+  "terms/bonsai/text": {
+    "text": "A small tree in a pot. If the panda walks into it, it pushes the bonsai one square further, as long as there is room behind it. Rocks cannot be pushed.",
+    "source": "90c0a089"
+  },
+  "terms/rand/term": {
+    "text": "Edge (torus)",
+    "source": "6a471d7e"
+  },
+  "terms/rand/text": {
+    "text": "The garden has no wall. If you go out on the right, you come back in on the left. If you go out at the top, you come back in at the bottom. A garden like this is called a torus.",
+    "source": "9c759d5a"
+  },
+  "terms/automat/term": {
+    "text": "Automaton",
+    "source": "34c526fc"
+  },
+  "terms/automat/text": {
+    "text": "A program made of states and rules. The panda carries it out step by step on its own. Its exact name is Mealy automaton, after the researcher George H. Mealy.",
+    "source": "9a1f245a"
+  },
+  "terms/zustand/term": {
+    "text": "State",
+    "source": "43262a98"
+  },
+  "terms/zustand/text": {
+    "text": "A state is something like the job the panda is working on right now, for example “search” or “go back”. Each state has its own rules. The program begins in the start state.",
+    "source": "556f442b"
+  },
+  "terms/regel/term": {
+    "text": "Rule (transition)",
+    "source": "fa35f3ed"
+  },
+  "terms/regel/text": {
+    "text": "A rule says: if the sensors report this, then carry out these actions and switch to this state. Every state already has a rule for every case; at first it has no action and leads to “Stop”. Experts also call it a transition.",
+    "source": "4ddb1751"
+  },
+  "terms/stopp/term": {
+    "text": "Stop state",
+    "source": "64ac629d"
+  },
+  "terms/stopp/text": {
+    "text": "When the program reaches the stop state, the panda stops. That is the only way a run ends normally.",
+    "source": "a7955707"
+  },
+  "terms/aktionsfolge/term": {
+    "text": "Action sequence",
+    "source": "02f6f2f1"
+  },
+  "terms/aktionsfolge/text": {
+    "text": "A rule can carry out several actions one after another, for example “Turn left”, “Turn left”, “Forward”. Together they count as one step.",
+    "source": "6f6e04cd"
+  },
+  "terms/sensor/term": {
+    "text": "Sensor",
+    "source": "c9c9b09b"
+  },
+  "terms/sensor/text": {
+    "text": "A sensor answers a yes-or-no question, for example “Is there a rock ahead?”. Each state chooses for itself which sensors it uses.",
+    "source": "0403648f"
+  },
+  "terms/bedingung/term": {
+    "text": "Condition",
+    "source": "73f81c58"
+  },
+  "terms/bedingung/text": {
+    "text": "The condition of a rule decides for which sensor values the rule fits: yes, no or any. In every situation, exactly one rule fits.",
+    "source": "f3d5c2ea"
+  },
+  "terms/schleife/term": {
+    "text": "Loop",
+    "source": "8580681c"
+  },
+  "terms/schleife/text": {
+    "text": "If a rule leads back into the same state, that state repeats. This way the panda can, for example, keep walking until a sensor reports something.",
+    "source": "ae18b45f"
+  },
+  "terms/testgarten/term": {
+    "text": "Test garden",
+    "source": "49dc0404"
+  },
+  "terms/testgarten/text": {
+    "text": "A level often has several test gardens. Your program must work in all the required gardens. That is why counting out the steps does not help.",
+    "source": "58c4a61d"
+  },
+  "terms/vorhersage/term": {
+    "text": "Prediction",
+    "source": "b401d527"
+  },
+  "terms/vorhersage/text": {
+    "text": "You say in advance what a program will do. Only then do you let it run. This shows you whether you really understand the program.",
+    "source": "6d7a3ba7"
+  },
+  "terms/endlosschleife/term": {
+    "text": "Infinite loop",
+    "source": "7221265d"
+  },
+  "terms/endlosschleife/text": {
+    "text": "A program that never stops. The panda keeps getting into the same situation and does everything all over again. You can predict this without waiting for ever.",
+    "source": "68523a88"
+  },
+  "terms/schrittlimit/term": {
+    "text": "Step limit",
+    "source": "0054e76b"
+  },
+  "terms/schrittlimit/text": {
+    "text": "Each test garden allows only a certain number of steps. If the panda has not stopped by then, the test is failed. This way no program gets stuck for ever.",
+    "source": "3f20edde"
+  },
+  "terms/fehler-im-programm/term": {
+    "text": "Bug in the program",
+    "source": "3dd18176"
+  },
+  "terms/fehler-im-programm/text": {
+    "text": "The program does something different from what it should. Often the bug is in one single rule. A good test garden makes it visible.",
+    "source": "b915f683"
+  },
+  "terms/egal/term": {
+    "text": "“any”",
+    "source": "f57afeb8"
+  },
+  "terms/egal/text": {
+    "text": "If a sensor is set to “any”, the rule fits no matter what this sensor reports. You then no longer need the rule for the other value.",
+    "source": "81eeebdb"
+  },
+  "terms/debugger/term": {
+    "text": "Debugger",
+    "source": "de03097e"
+  },
+  "terms/debugger/text": {
+    "text": "With the debugger you go through your program step by step. You see which rule fits right now. This is how you find mistakes in a program, which are called “bugs”.",
+    "source": "3c688efe"
+  },
+  "terms/zustandswechsel/term": {
+    "text": "Change of state",
+    "source": "83c9550e"
+  },
+  "terms/zustandswechsel/text": {
+    "text": "A rule can lead into a different state. From then on, that state’s rules apply. This way the panda gets several jobs done one after another.",
+    "source": "3eb1d4b0"
+  },
+  "terms/gesperrt/term": {
+    "text": "locked",
+    "source": "daf2e1cb"
+  },
+  "terms/gesperrt/text": {
+    "text": "A locked part of the program is already finished. You can read it, but not change it. A padlock shows that it is locked.",
+    "source": "fbdcb725"
+  },
+  "terms/merkzeichen/term": {
+    "text": "Marker",
+    "source": "c0c93508"
+  },
+  "terms/merkzeichen/text": {
+    "text": "A planted bamboo can mark a spot. Later the panda recognises the spot again with the sensor “On bamboo”.",
+    "source": "e855b74a"
+  },
+  "terms/zaehlen/term": {
+    "text": "Counting with states",
+    "source": "ecaa0b19"
+  },
+  "terms/zaehlen/text": {
+    "text": "Sensors cannot count. But there can be a separate state for each number: “none yet”, “one”, “two”. This way the panda remembers how far it has got.",
+    "source": "88ba46e5"
+  },
+  "terms/rechte-hand/term": {
+    "text": "Right-hand rule",
+    "source": "85b3efe0"
+  },
+  "terms/rechte-hand/text": {
+    "text": "In a maze, always keep your right hand on the wall. Then you will reach the goal, as long as the maze has no paths that go round in a circle.",
+    "source": "9460b932"
+  },
+  "terms/eine-aktion/term": {
+    "text": "One action per rule",
+    "source": "e54f2308"
+  },
+  "terms/eine-aktion/text": {
+    "text": "In some levels, each rule may have only one action. An action sequence then becomes a chain of states. Each state in the chain does one action.",
+    "source": "61469d72"
+  },
+  "terms/gleich-maechtig/term": {
+    "text": "Equally powerful",
+    "source": "65a1ed19"
+  },
+  "terms/gleich-maechtig/text": {
+    "text": "Two kinds of automata are equally powerful if they can solve the same tasks. Automata with action sequences and automata with one action per rule are equally powerful. The chain just needs more steps.",
+    "source": "9431fc2f"
+  },
+  "terms/wort/term": {
+    "text": "Word",
+    "source": "fac54f4d"
+  },
+  "terms/wort/text": {
+    "text": "A row of symbols in the bed, for example bamboo, empty, bamboo. The panda reads them from left to right.",
+    "source": "e547d8d7"
+  },
+  "terms/zeichen/term": {
+    "text": "Symbol",
+    "source": "e763d38b"
+  },
+  "terms/zeichen/text": {
+    "text": "One square of the bed. It is either empty or has a bamboo.",
+    "source": "25568a55"
+  },
+  "terms/akzeptor/term": {
+    "text": "Acceptor",
+    "source": "8d787cb9"
+  },
+  "terms/akzeptor/text": {
+    "text": "An automaton that reads a word and only says Yes or No at the end. On the way, it does nothing but read.",
+    "source": "dda4957c"
+  },
+  "terms/wortende-regel/term": {
+    "text": "End-of-word rule",
+    "source": "aa394d2b"
+  },
+  "terms/wortende-regel/text": {
+    "text": "Every state has one. The rule says what happens if the word ends in this state: Yes or No.",
+    "source": "bba28759"
+  },
+  "terms/sprache/term": {
+    "text": "Language",
+    "source": "99efb25b"
+  },
+  "terms/sprache/text": {
+    "text": "All the words the automaton says Yes to. There can be infinitely many of them.",
+    "source": "5f4ae538"
+  },
+  "terms/lesen-vorwaerts/term": {
+    "text": "Reading means forward",
+    "source": "d0b4f754"
+  },
+  "terms/lesen-vorwaerts/text": {
+    "text": "While reading, the panda moves one square on after each symbol. This happens by itself, so it is no longer written in the rule.",
+    "source": "ed7bfb05"
+  },
+  "terms/akzeptierender-zustand/term": {
+    "text": "Yes state (accepting state)",
+    "source": "51568a1d"
+  },
+  "terms/akzeptierender-zustand/text": {
+    "text": "If reading ends in a yes state, the automaton says Yes. In the graph, it has a double border.",
+    "source": "2aa39483"
+  },
+  "terms/leeres-wort/term": {
+    "text": "Empty word",
+    "source": "fc0e3d3f"
+  },
+  "terms/leeres-wort/text": {
+    "text": "A bed without a single square. That is a word too. The start state decides about it.",
+    "source": "afa36191"
+  },
+  "terms/fangzustand/term": {
+    "text": "Trap state (trap)",
+    "source": "7c9c1095"
+  },
+  "terms/fangzustand/text": {
+    "text": "A state you can never get out of again. If it is not a yes state, the answer is certain to be No.",
+    "source": "8555d128"
+  },
+  "terms/stilles-nein/term": {
+    "text": "Silent no",
+    "source": "f95e4b15"
+  },
+  "terms/stilles-nein/text": {
+    "text": "If a rule is missing, the answer is decided at once: No. This saves you building the trap.",
+    "source": "f4e5a1f9"
+  },
+  "terms/gegenbeispiel/term": {
+    "text": "Counterexample",
+    "source": "932e8576"
+  },
+  "terms/gegenbeispiel/text": {
+    "text": "A word for which an automaton gives the wrong answer. One single counterexample shows that it does not recognise the language.",
+    "source": "44a5cab2"
+  },
+  "terms/gleichwertig/term": {
+    "text": "equivalent",
+    "source": "458c04a9"
+  },
+  "terms/gleichwertig/text": {
+    "text": "Two automata are equivalent if they say the same thing for every word. They may still look completely different.",
+    "source": "33831ea8"
+  },
+  "terms/bluetensorte/term": {
+    "text": "Kind of bamboo",
+    "source": "4d70513a"
+  },
+  "terms/bluetensorte/text": {
+    "text": "Bamboo comes in green and in gold. The sensor “Bamboo?” tells you: none, green or golden.",
+    "source": "67cca1bd"
+  },
+  "terms/alphabet/term": {
+    "text": "Alphabet",
+    "source": "03d7c57a"
+  },
+  "terms/alphabet/text": {
+    "text": "All the symbols that may appear in a word. With kinds of bamboo there are three: empty, green and golden.",
+    "source": "cc3f0471"
+  },
+  "terms/anleitung/term": {
+    "text": "Guide",
+    "source": "4fcba830"
+  },
+  "terms/anleitung/text": {
+    "text": "A level that shows you every click. After it comes a similar task that you solve on your own. In other levels, “Help” with “I’m completely stuck” shows you the next step.",
+    "source": "e6293106"
+  },
+  "terms/sensor-felsen-vorne/term": {
+    "text": "Sensor “Rock ahead”",
+    "source": "894b6274"
+  },
+  "terms/sensor-felsen-vorne/text": {
+    "text": "Reports whether there is a rock right in front of the panda. With it, the panda can stop in time or go round.",
+    "source": "c4fe0725"
+  },
+  "terms/sensor-auf-bluete/term": {
+    "text": "Sensor “On bamboo”",
+    "source": "bc3e8f85"
+  },
+  "terms/sensor-auf-bluete/text": {
+    "text": "Reports whether a bamboo is growing on the panda’s square – for example, so that it can harvest it.",
+    "source": "4af28237"
+  },
+  "terms/sensor-bonsai-vorne/term": {
+    "text": "Sensor “Bonsai ahead”",
+    "source": "45560627"
+  },
+  "terms/sensor-bonsai-vorne/text": {
+    "text": "Reports whether there is a bonsai in a pot right in front of the panda.",
+    "source": "352b9685"
+  },
+  "terms/sensor-felsen-links/term": {
+    "text": "Sensor “Rock left”",
+    "source": "1878d0cd"
+  },
+  "terms/sensor-felsen-links/text": {
+    "text": "Reports whether there is a rock on the panda’s left side, as the panda sees it. This lets it find gaps in a wall of rocks.",
+    "source": "8ab1a677"
+  },
+  "terms/sensor-felsen-rechts/term": {
+    "text": "Sensor “Rock right”",
+    "source": "0fd3c177"
+  },
+  "terms/sensor-felsen-rechts/text": {
+    "text": "Reports whether there is a rock on the panda’s right side, as the panda sees it. This lets it walk along a wall.",
+    "source": "7edaf9df"
+  },
+  "terms/sensor-bluete-welche/term": {
+    "text": "Sensor “Bamboo?”",
+    "source": "62969550"
+  },
+  "terms/sensor-bluete-welche/text": {
+    "text": "Reports which bamboo is growing on the panda’s square: none, a green one or a golden one.",
+    "source": "2eb5e68f"
+  }
+}
