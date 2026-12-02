@@ -38,9 +38,24 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | UX round with prototypes | Done (2026-11-28) for the web version | Log "UX round: the chosen prototypes"; branch `feat/ux-round-1`; PD-052–PD-064, ADR-117–ADR-126 |
 | Quality round (hardening) | Done (2026-11-28) for the web version; follow-ups F-01–F-10 open | Log "Quality round"; branch `chore/quality-hardening`; `docs/quality/` |
 | Quality follow-up: coverage, reset decision | Done (2026-11-29) for the web version; F-02 done, F-10 partly; new follow-ups F-11–F-13 | Log "Quality follow-up"; branch `chore/quality-hardening`; PD-065; `docs/quality/QUALITY_REPORT.md` |
+| Preparing the public repository: overview, download package | Done (2026-12-02) for the web version; first release tag and the macOS starter on a real Mac open | Log "Going public: project overview and download package"; branch `docs/public-release`; ADR-127 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-12-02 – Going public: project overview and download package (ADR-127)
+
+**Reason:** The project owner wants to make the repository public, with an overview page to pitch the project directly on GitHub, an easy download of the pre-built app and simple instructions to run it locally. The closed test on Cloudflare Pages stays closed (ADR-110).
+
+**Done (branch `docs/public-release`):**
+- **README as the overview:** logo, slogan, hero screenshot, key features, a screenshot gallery, „Try it“ (download, host for a class, run from source); the developer and agent sections follow below.
+- **Screenshots:** seven PNGs in `docs/media/screenshots/` (1.1 MB), taken from the production build by `tools/capture-screenshots.mjs` (`pnpm screenshots`): it restores a backup with the reference programs of L31 and L30 and some progress, then captures start page, learning path, table with paused debugger, state diagram, a solved maze, sandbox and a phone.
+- **Download package** (ADR-127): `tools/package-web.mjs` (`pnpm package:web`), starters in `tools/release/` (Windows: PowerShell `HttpListener` server; macOS/Linux: `python3 -m http.server`), fixed port 8317 on the loopback address, `LIESMICH.txt`, license files. `release.yml` publishes `pandomat-web.zip` on a tag `v*` after all gates of `web.yml` (now also `workflow_call`).
+- `SECURITY.md` (private vulnerability reporting); deployment guide, user guide, release notes, CI README and `build-and-delivery.md` (new Mermaid diagram) updated.
+
+**Verification (Windows 11):** `pnpm check` green (spec check, typecheck, lint, format, 1942 unit tests passed and 1 skipped – the execute-bit test runs only on Linux/macOS –, licenses). The staged package served by `serve.ps1` on a test port: correct MIME types, 404, `..` blocked (403), the LAN address refused (400), busy port reported; Chromium through it in a secure context with an active service worker, the learning path reloaded offline, no console errors. Not run: the E2E suite (no app code changed), `release.yml` itself (runs on the first tag), the macOS starter on a Mac.
+
+**Open:** push the first tag to create the release (the download link answers 404 until then); try the `.command` starter on a Mac.
 
 ### 2026-11-29 – Quality follow-up: coverage of every module, F-02, the reset decision (PD-065)
 
