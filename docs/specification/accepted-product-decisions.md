@@ -432,7 +432,7 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 - **Code** (source, tests, tools, configuration) is licensed under **MIT**. Closed and commercial reuse is allowed; the copyright notice and license text stay in every copy.
 - **Learning content, documentation and game graphics** are licensed under **CC BY 4.0**: teachers may reuse and change levels, texts and graphics outside the app, also commercially, with attribution.
 - **The project name and the app icon are reserved.** Unmodified copies and builds may be redistributed and hosted under the original name and icon; a modified version needs its own name and icon.
-- The copyright holder is the project owner, The Pandomat contributors. The name was first a **working title**; renaming changes only the reservation, not the licenses. *Amended by PD-043: the name is „Pandomat“.*
+- The copyright notices (`LICENSE`, `LICENSES/`, `REUSE.toml`) name **„The Pandomat contributors“**; each contributor keeps the copyright in their own contributions, and the attribution CC BY 4.0 asks for is „The Pandomat contributors“. *Amended on 2026-12-02 by the project owner before the repository went public: no personal name in the notices.* The name was first a **working title**; renaming changes only the reservation, not the licenses. *Amended by PD-043: the name is „Pandomat“.*
 - Contributions are accepted under the same licenses with a Developer Certificate of Origin sign-off; there is no contributor license agreement.
 - The assignment per file is machine-readable in `REUSE.toml`; `tools/validate_bundle.py` checks that every license it names has its text in `LICENSES/`.
 

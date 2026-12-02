@@ -1,6 +1,6 @@
 # Project license
 
-**Status: decided on 2026-11-27 by the project owner (PD-039).** The machine-readable assignment per file is [`REUSE.toml`](../../REUSE.toml) (REUSE specification 3.3); the license texts are in [`LICENSES/`](../../LICENSES/). Copyright holder: The Pandomat contributors.
+**Status: decided on 2026-11-27 by the project owner (PD-039).** The machine-readable assignment per file is [`REUSE.toml`](../../REUSE.toml) (REUSE specification 3.3); the license texts are in [`LICENSES/`](../../LICENSES/). Copyright notices name „The Pandomat contributors“; each contributor keeps the copyright in their own contributions (PD-039, amended 2026-12-02).
 
 | Part | License | Files |
 |---|---|---|
