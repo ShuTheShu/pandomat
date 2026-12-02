@@ -1,0 +1,1358 @@
+{
+  "lessons/L04-bluete-ablegen/title": {
+    "text": "Your first program",
+    "source": "aca972ee"
+  },
+  "lessons/L04-bluete-ablegen/lead": {
+    "text": "Until now you pressed every button yourself. Now you write a program, and the panda presses the buttons by itself.",
+    "source": "4c306ad9"
+  },
+  "lessons/L04-bluete-ablegen/sections/0/heading": {
+    "text": "From buttons to a program",
+    "source": "966a32a8"
+  },
+  "lessons/L04-bluete-ablegen/sections/0/paragraphs/0": {
+    "text": "From now on, the buttons below the garden are no longer there. But they are not gone: you will find them in your program, under “+ Action”.",
+    "source": "d3bfb8aa"
+  },
+  "lessons/L04-bluete-ablegen/sections/0/paragraphs/1": {
+    "text": "You write down in advance which buttons the panda should press. Then you click “Test …”, and the panda does everything on its own.",
+    "source": "ce5191d0"
+  },
+  "lessons/L04-bluete-ablegen/sections/1/heading": {
+    "text": "States and rules",
+    "source": "4367df42"
+  },
+  "lessons/L04-bluete-ablegen/sections/1/paragraphs/0": {
+    "text": "Every state has a box with its rules. Read a rule from left to right: do this action and then change to the next state.",
+    "source": "a3bf0cca"
+  },
+  "lessons/L04-bluete-ablegen/sections/1/paragraphs/1": {
+    "text": "In the example below, the panda turns left once and then stops.",
+    "source": "bbd48793"
+  },
+  "lessons/L04-bluete-ablegen/sections/1/example/automaton/states/a1/name": {
+    "text": "State 1",
+    "source": "51731ddb"
+  },
+  "lessons/L04-bluete-ablegen/sections/1/task/text": {
+    "text": "Tap the action and then “change”. Choose “Turn right”. Now the panda turns the other way.",
+    "source": "f1fc7f01"
+  },
+  "lessons/L04-bluete-ablegen/sections/1/more/0": {
+    "text": "The program is written in a table. Every state has a box with its rules. One rule is already there: at the start it has no action, and its next state is “Stop”.",
+    "source": "ac570de4"
+  },
+  "lessons/L04-bluete-ablegen/sections/2/heading": {
+    "text": "Testing",
+    "source": "0c241dca"
+  },
+  "lessons/L04-bluete-ablegen/sections/2/paragraphs/0": {
+    "text": "Below the garden, you start your program with “Test …”. The panda then carries out one rule after another.",
+    "source": "5e9ab3f8"
+  },
+  "lessons/L04-bluete-ablegen/sections/2/more/0": {
+    "text": "Stuck? Press “Help” and then “I’m completely stuck”. Then you will see the next step.",
+    "source": "210c02d9"
+  },
+  "lessons/L47-anleitung-zwei-schritte/title": {
+    "text": "Several steps in a row",
+    "source": "78b96723"
+  },
+  "lessons/L47-anleitung-zwei-schritte/lead": {
+    "text": "Until now every rule did one action. But a rule can also carry out several actions, one after another.",
+    "source": "4fc6505a"
+  },
+  "lessons/L47-anleitung-zwei-schritte/sections/0/heading": {
+    "text": "Several actions in one rule",
+    "source": "3bca4ee5"
+  },
+  "lessons/L47-anleitung-zwei-schritte/sections/0/paragraphs/0": {
+    "text": "In the example, the panda first turns right. After that it walks one square forward. Then it stops.",
+    "source": "4f7e3106"
+  },
+  "lessons/L47-anleitung-zwei-schritte/sections/0/paragraphs/1": {
+    "text": "Both actions are in the same rule. The panda does them from left to right.",
+    "source": "bd15b8f4"
+  },
+  "lessons/L47-anleitung-zwei-schritte/sections/0/example/automaton/states/b1/name": {
+    "text": "Go",
+    "source": "b5dd9b6d"
+  },
+  "lessons/L47-anleitung-zwei-schritte/sections/0/task/text": {
+    "text": "Use “+ Action” to add one more “Forward” at the end.",
+    "source": "be4ecf78"
+  },
+  "lessons/L47-anleitung-zwei-schritte/sections/0/more/0": {
+    "text": "Both actions are in the same rule. The panda carries them out from left to right, like a recipe. First come all the actions, then the panda changes to the next state.",
+    "source": "8e19863c"
+  },
+  "lessons/L47-anleitung-zwei-schritte/sections/0/more/1": {
+    "text": "After the last action there is “+ Action”. Click it and then click an action. Every click adds one action at the end, even the same one again. If you tap an action, you can take it away again with “remove”.",
+    "source": "d2d23391"
+  },
+  "lessons/L47-anleitung-zwei-schritte/sections/1/heading": {
+    "text": "One step",
+    "source": "11c12f10"
+  },
+  "lessons/L47-anleitung-zwei-schritte/sections/1/paragraphs/0": {
+    "text": "All the actions of a rule count together as one step. In the debugger you still see them one by one.",
+    "source": "19c68b2b"
+  },
+  "lessons/L47-anleitung-zwei-schritte/sections/1/more/0": {
+    "text": "If one action does not work, for example because a rock is in the way, the whole rule does not count. The panda stays where it was.",
+    "source": "c4a2b4f7"
+  },
+  "lessons/L47-anleitung-zwei-schritte/sections/2/heading": {
+    "text": "The guide",
+    "source": "0b000966"
+  },
+  "lessons/L47-anleitung-zwei-schritte/sections/2/paragraphs/0": {
+    "text": "In the puzzle coming up next, a guide shows you every click. The yellow frame shows where you have to click.",
+    "source": "dfe455cf"
+  },
+  "lessons/L47-anleitung-zwei-schritte/sections/2/more/0": {
+    "text": "Want to do it on your own? “Hide guide” makes it disappear, and “Show guide” brings it back.",
+    "source": "066af155"
+  },
+  "lessons/L48-anleitung-bis-zum-felsen/title": {
+    "text": "Test gardens and sensors",
+    "source": "aa431477"
+  },
+  "lessons/L48-anleitung-bis-zum-felsen/lead": {
+    "text": "Until now every level had only one garden. Now your program has to work in several gardens. For this, the panda looks around with sensors and decides by itself which rule fits.",
+    "source": "6af8c83c"
+  },
+  "lessons/L48-anleitung-bis-zum-felsen/sections/0/heading": {
+    "text": "One program for many gardens",
+    "source": "7e4e63d9"
+  },
+  "lessons/L48-anleitung-bis-zum-felsen/sections/0/paragraphs/0": {
+    "text": "From now on, a level often has several test gardens. Above the garden you choose which one you see and test right now.",
+    "source": "8c5f67c2"
+  },
+  "lessons/L48-anleitung-bis-zum-felsen/sections/0/paragraphs/1": {
+    "text": "In every garden the rock is a different distance away. So counting squares does not help. That is what sensors are for.",
+    "source": "cc9e77e5"
+  },
+  "lessons/L48-anleitung-bis-zum-felsen/sections/0/more/0": {
+    "text": "“Test all gardens” checks your program in all the gardens, one after another. Only when all of them work is the level solved.",
+    "source": "944108f2"
+  },
+  "lessons/L48-anleitung-bis-zum-felsen/sections/1/heading": {
+    "text": "The panda looks around",
+    "source": "8b547f53"
+  },
+  "lessons/L48-anleitung-bis-zum-felsen/sections/1/paragraphs/0": {
+    "text": "The sensors are shown above the rules of a state. Tick one, and the table gets a column for that sensor.",
+    "source": "f5c66a1a"
+  },
+  "lessons/L48-anleitung-bis-zum-felsen/sections/1/paragraphs/1": {
+    "text": "Then there is a separate rule for each answer of the sensor: one for “yes” and one for “no”. The table creates them by itself.",
+    "source": "fd4d6803"
+  },
+  "lessons/L48-anleitung-bis-zum-felsen/sections/1/more/0": {
+    "text": "Each state chooses its own sensors. A state that does not need to know anything needs none.",
+    "source": "138f76b8"
+  },
+  "lessons/L48-anleitung-bis-zum-felsen/sections/2/heading": {
+    "text": "Conditions",
+    "source": "76b3414b"
+  },
+  "lessons/L48-anleitung-bis-zum-felsen/sections/2/paragraphs/0": {
+    "text": "The sensor’s column says when a rule applies: on “yes” or on “no”.",
+    "source": "9c3dcde6"
+  },
+  "lessons/L48-anleitung-bis-zum-felsen/sections/2/paragraphs/1": {
+    "text": "In the example, the panda turns right as long as there is no rock ahead. When it is facing a rock, it stops.",
+    "source": "dbbcb992"
+  },
+  "lessons/L48-anleitung-bis-zum-felsen/sections/2/example/automaton/states/e1/name": {
+    "text": "Look around",
+    "source": "2db772f2"
+  },
+  "lessons/L48-anleitung-bis-zum-felsen/sections/2/more/0": {
+    "text": "There is also “any”. You will learn what that means later.",
+    "source": "4744e994"
+  },
+  "lessons/L48-anleitung-bis-zum-felsen/sections/3/heading": {
+    "text": "Loops",
+    "source": "9b246b76"
+  },
+  "lessons/L48-anleitung-bis-zum-felsen/sections/3/paragraphs/0": {
+    "text": "The first rule in the example leads back to “Look around”. That is why the panda looks ahead again after every turn and keeps turning until the rock comes.",
+    "source": "9bfaa39e"
+  },
+  "lessons/L48-anleitung-bis-zum-felsen/sections/3/more/0": {
+    "text": "This way the same small program can run for different lengths of time. You will need that in a moment: the rock is a different distance away in every garden.",
+    "source": "e3844c7c"
+  },
+  "lessons/L02-eine-bluete/title": {
+    "text": "Finding bamboo",
+    "source": "f5b043d5"
+  },
+  "lessons/L02-eine-bluete/lead": {
+    "text": "A new sensor tells the panda whether it is standing on a bamboo.",
+    "source": "45be1355"
+  },
+  "lessons/L02-eine-bluete/sections/0/heading": {
+    "text": "When the panda does not stop",
+    "source": "82d3f3b7"
+  },
+  "lessons/L02-eine-bluete/sections/0/paragraphs/0": {
+    "text": "A loop can run for ever if its condition always fits. Then the step limit stops the run.",
+    "source": "03ce2307"
+  },
+  "lessons/L02-eine-bluete/sections/0/more/0": {
+    "text": "Is this happening to you? Check whether there is a rule that leads to “Stop”, and whether its condition fits at some point.",
+    "source": "9b7b5b96"
+  },
+  "lessons/L03-zwei-blueten/title": {
+    "text": "“any” and the debugger",
+    "source": "398643f5"
+  },
+  "lessons/L03-zwei-blueten/lead": {
+    "text": "With two sensors the tables get bigger. Two tools help you keep track.",
+    "source": "0fea1ae2"
+  },
+  "lessons/L03-zwei-blueten/sections/0/heading": {
+    "text": "“any”",
+    "source": "f57afeb8"
+  },
+  "lessons/L03-zwei-blueten/sections/0/paragraphs/0": {
+    "text": "A condition has three values: “yes”, “no” and “any”. With “any”, the rule applies on “yes” and on “no”.",
+    "source": "8bc371e2"
+  },
+  "lessons/L03-zwei-blueten/sections/0/paragraphs/1": {
+    "text": "In the example, rule 1 and rule 2 do the same thing: as long as the way ahead is clear, the panda turns, with and without bamboo. With “any”, they become one rule.",
+    "source": "67f5b424"
+  },
+  "lessons/L03-zwei-blueten/sections/0/example/automaton/states/f1/name": {
+    "text": "Look around",
+    "source": "2db772f2"
+  },
+  "lessons/L03-zwei-blueten/sections/0/task/text": {
+    "text": "In rule 1, set “On bamboo” to “any”. Then rule 1 also applies on a bamboo, and rule 2 disappears.",
+    "source": "c9ed9d01"
+  },
+  "lessons/L03-zwei-blueten/sections/0/more/0": {
+    "text": "If you set “any” back to “yes” or “no”, the second rule comes back, with the same actions.",
+    "source": "7531f5f8"
+  },
+  "lessons/L03-zwei-blueten/sections/1/heading": {
+    "text": "Finding bugs with the debugger",
+    "source": "c8b03f70"
+  },
+  "lessons/L03-zwei-blueten/sections/1/paragraphs/0": {
+    "text": "If it does not work in a garden, click “Debug …” below the message. With “Single step”, the panda then does exactly one step per click.",
+    "source": "bcc65ca8"
+  },
+  "lessons/L03-zwei-blueten/sections/1/more/0": {
+    "text": "In the table, the rule that applies right now is highlighted. That way you can see where your program does something different from what you think.",
+    "source": "99c260b1"
+  },
+  "lessons/L03-zwei-blueten/sections/1/more/1": {
+    "text": "You will need both in a moment: the debugger shows you the spot, and “any” fixes it.",
+    "source": "2d3cfdb6"
+  },
+  "lessons/L49-anleitung-erst-bluete-dann-felsen/title": {
+    "text": "Change of state and the graph",
+    "source": "218d68f4"
+  },
+  "lessons/L49-anleitung-erst-bluete-dann-felsen/lead": {
+    "text": "With several states, the panda can remember what it has already done. The graph shows you how the states are connected.",
+    "source": "f3a8483a"
+  },
+  "lessons/L49-anleitung-erst-bluete-dann-felsen/sections/0/heading": {
+    "text": "A state remembers something",
+    "source": "7456da54"
+  },
+  "lessons/L49-anleitung-erst-bluete-dann-felsen/sections/0/paragraphs/0": {
+    "text": "The panda has no memory. But the state it is in right now tells you what has already happened.",
+    "source": "48a0bfff"
+  },
+  "lessons/L49-anleitung-erst-bluete-dann-felsen/sections/0/paragraphs/1": {
+    "text": "On two bamboos, “On bamboo” says “yes” twice. Only the state knows whether it is already the second one.",
+    "source": "20967c7b"
+  },
+  "lessons/L49-anleitung-erst-bluete-dann-felsen/sections/0/more/0": {
+    "text": "You need this when the panda sees the same thing twice but should do something different.",
+    "source": "a60c0649"
+  },
+  "lessons/L49-anleitung-erst-bluete-dann-felsen/sections/1/heading": {
+    "text": "Creating new states",
+    "source": "8bb52073"
+  },
+  "lessons/L49-anleitung-erst-bluete-dann-felsen/sections/1/paragraphs/0": {
+    "text": "In the example, the program has two states. In “State 1” the panda turns once. Then it changes to “State 2” and walks up to the rock.",
+    "source": "352075da"
+  },
+  "lessons/L49-anleitung-erst-bluete-dann-felsen/sections/1/paragraphs/1": {
+    "text": "You create a new state with “Add state” below the last state.",
+    "source": "5c91c927"
+  },
+  "lessons/L49-anleitung-erst-bluete-dann-felsen/sections/1/example/automaton/states/c1/name": {
+    "text": "State 1",
+    "source": "51731ddb"
+  },
+  "lessons/L49-anleitung-erst-bluete-dann-felsen/sections/1/example/automaton/states/c2/name": {
+    "text": "State 2",
+    "source": "52731f6e"
+  },
+  "lessons/L49-anleitung-erst-bluete-dann-felsen/sections/1/task/text": {
+    "text": "Create a third state – with “Add state” or with “+ New state” at the next state.",
+    "source": "3512e42b"
+  },
+  "lessons/L49-anleitung-erst-bluete-dann-felsen/sections/1/more/0": {
+    "text": "In “State 2” the program knows: I have already turned.",
+    "source": "dce903e7"
+  },
+  "lessons/L49-anleitung-erst-bluete-dann-felsen/sections/1/more/1": {
+    "text": "It is even quicker at the next state: “+ New state” creates a state and picks it straight away as the target.",
+    "source": "7665b4c9"
+  },
+  "lessons/L49-anleitung-erst-bluete-dann-felsen/sections/2/heading": {
+    "text": "Renaming states",
+    "source": "cba82bfb"
+  },
+  "lessons/L49-anleitung-erst-bluete-dann-felsen/sections/2/paragraphs/0": {
+    "text": "“State 1” and “State 2” are easy to mix up. Give your states names that say what the panda is doing, for example “Turn” and “Walk”.",
+    "source": "459758cb"
+  },
+  "lessons/L49-anleitung-erst-bluete-dann-felsen/sections/2/more/0": {
+    "text": "Made a mistake? “Undo” above the table takes back the last change.",
+    "source": "e38a0e60"
+  },
+  "lessons/L49-anleitung-erst-bluete-dann-felsen/sections/2/figure/from": {
+    "text": "State 1",
+    "source": "51731ddb"
+  },
+  "lessons/L49-anleitung-erst-bluete-dann-felsen/sections/2/figure/to": {
+    "text": "Turn",
+    "source": "92a045fd"
+  },
+  "lessons/L49-anleitung-erst-bluete-dann-felsen/sections/3/heading": {
+    "text": "The graph view",
+    "source": "e6fe988c"
+  },
+  "lessons/L49-anleitung-erst-bluete-dann-felsen/sections/3/paragraphs/0": {
+    "text": "Above the program, you switch between “Graph” and “Table”. The example switches by itself after each run.",
+    "source": "a1814ffd"
+  },
+  "lessons/L49-anleitung-erst-bluete-dann-felsen/sections/3/paragraphs/1": {
+    "text": "In the graph, every circle is a state and every arrow is a rule. An arrow that leads back to the same circle is a loop.",
+    "source": "cdd934aa"
+  },
+  "lessons/L49-anleitung-erst-bluete-dann-felsen/sections/3/example/automaton/states/g1/name": {
+    "text": "Turn",
+    "source": "92a045fd"
+  },
+  "lessons/L49-anleitung-erst-bluete-dann-felsen/sections/3/example/automaton/states/g2/name": {
+    "text": "Walk",
+    "source": "f325f69a"
+  },
+  "lessons/L49-anleitung-erst-bluete-dann-felsen/sections/3/task/text": {
+    "text": "Switch the example to “Graph” and find the loop.",
+    "source": "14f8fd6e"
+  },
+  "lessons/L49-anleitung-erst-bluete-dann-felsen/sections/3/more/0": {
+    "text": "The table and the graph show the same program. Whatever you change in one appears straight away in the other.",
+    "source": "b70cb9c9"
+  },
+  "lessons/L49-anleitung-erst-bluete-dann-felsen/sections/3/more/1": {
+    "text": "In the graph you can drag states to another place. “Arrange automatically” tidies everything up again. On a tablet you move the graph with two fingers.",
+    "source": "6586f818"
+  },
+  "lessons/L10-erste-schritte/title": {
+    "text": "Welcome to the garden",
+    "source": "11c8cd8d"
+  },
+  "lessons/L10-erste-schritte/lead": {
+    "text": "Here you meet the panda. It lives in a garden, and you help it with its tasks.",
+    "source": "389ed7dc"
+  },
+  "lessons/L10-erste-schritte/sections/0/heading": {
+    "text": "The garden",
+    "source": "eceb8879"
+  },
+  "lessons/L10-erste-schritte/sections/0/paragraphs/0": {
+    "text": "The garden is divided into squares, like a chessboard.",
+    "source": "3b34b1c8"
+  },
+  "lessons/L10-erste-schritte/sections/0/paragraphs/1": {
+    "text": "There are things on the squares: bamboo, rocks and bonsais. At first you only need the bamboo.",
+    "source": "aef9c6a3"
+  },
+  "lessons/L10-erste-schritte/sections/1/heading": {
+    "text": "What the panda can do",
+    "source": "308aea7e"
+  },
+  "lessons/L10-erste-schritte/sections/1/paragraphs/0": {
+    "text": "There are buttons below the garden. Each button is an action.",
+    "source": "d2d4c2b9"
+  },
+  "lessons/L10-erste-schritte/sections/1/paragraphs/1": {
+    "text": "When you press a button, the panda does exactly that – once.",
+    "source": "c69633e9"
+  },
+  "lessons/L10-erste-schritte/sections/1/task/text": {
+    "text": "Walk to the bamboo and harvest it.",
+    "source": "01eed9b5"
+  },
+  "lessons/L10-erste-schritte/sections/1/more/0": {
+    "text": "At first there are only two buttons. You will get to know more of them in the next levels.",
+    "source": "fd368776"
+  },
+  "lessons/L10-erste-schritte/sections/2/heading": {
+    "text": "Done!",
+    "source": "85a3dea9"
+  },
+  "lessons/L10-erste-schritte/sections/2/paragraphs/0": {
+    "text": "When the panda has reached its goal, press “Done – the panda stops”. Then the app checks whether the task is solved.",
+    "source": "333c58b3"
+  },
+  "lessons/L10-erste-schritte/sections/2/more/0": {
+    "text": "Made a mistake? No problem: you can go back or start again at any time.",
+    "source": "3fb8802d"
+  },
+  "lessons/L10-erste-schritte/sections/3/heading": {
+    "text": "If you are stuck",
+    "source": "76122d24"
+  },
+  "lessons/L10-erste-schritte/sections/3/paragraphs/0": {
+    "text": "Above the garden, the panda tells you what it would like. Below that is the exact task.",
+    "source": "856293dc"
+  },
+  "lessons/L10-erste-schritte/sections/3/paragraphs/1": {
+    "text": "The “Help” button explains the task to you again or gives you a hint.",
+    "source": "a7b9b05f"
+  },
+  "lessons/L10-erste-schritte/sections/3/more/0": {
+    "text": "Go ahead and try everything out. Nothing can break.",
+    "source": "40b81d76"
+  },
+  "lessons/L11-blueten-pflanzen/title": {
+    "text": "The panda the gardener",
+    "source": "289bdbbc"
+  },
+  "lessons/L11-blueten-pflanzen/lead": {
+    "text": "The panda is a gardener, too. Today it plants bamboo – and for that it gets a new button.",
+    "source": "cd3d483f"
+  },
+  "lessons/L11-blueten-pflanzen/sections/0/heading": {
+    "text": "Planting a bamboo",
+    "source": "aa6ce8cc"
+  },
+  "lessons/L11-blueten-pflanzen/sections/0/paragraphs/0": {
+    "text": "“Plant bamboo” plants a bamboo exactly on the square where the panda is standing.",
+    "source": "d1cbfa39"
+  },
+  "lessons/L11-blueten-pflanzen/sections/0/paragraphs/1": {
+    "text": "The panda always has enough bamboo with it. It does not have to harvest any first.",
+    "source": "0526791d"
+  },
+  "lessons/L11-blueten-pflanzen/sections/0/task/text": {
+    "text": "Plant one bamboo on your square and one on the square in front of you.",
+    "source": "57a59f2a"
+  },
+  "lessons/L11-blueten-pflanzen/sections/0/more/0": {
+    "text": "There is only room for one bamboo on a square. If one is already growing there, planting does not work.",
+    "source": "0d36002d"
+  },
+  "lessons/L12-um-die-ecke/title": {
+    "text": "Turning and facing",
+    "source": "227e2425"
+  },
+  "lessons/L12-um-die-ecke/lead": {
+    "text": "Until now the panda could only go straight ahead. Now it can turn – and get anywhere.",
+    "source": "9cffe38d"
+  },
+  "lessons/L12-um-die-ecke/sections/0/heading": {
+    "text": "Which way is the panda facing?",
+    "source": "bee5d8e6"
+  },
+  "lessons/L12-um-die-ecke/sections/0/paragraphs/0": {
+    "text": "The panda always faces one of four directions. You can tell which one from its picture.",
+    "source": "21bbfe4d"
+  },
+  "lessons/L12-um-die-ecke/sections/0/paragraphs/1": {
+    "text": "“Forward” always goes the way it is facing right now.",
+    "source": "11de385a"
+  },
+  "lessons/L12-um-die-ecke/sections/0/more/0": {
+    "text": "We name them the way you see them on the screen: up, down, left or right.",
+    "source": "56358f7c"
+  },
+  "lessons/L12-um-die-ecke/sections/1/heading": {
+    "text": "Turning left and right",
+    "source": "10e0c39e"
+  },
+  "lessons/L12-um-die-ecke/sections/1/paragraphs/0": {
+    "text": "A turn is a quarter turn. The panda stays on its square while turning.",
+    "source": "353af39e"
+  },
+  "lessons/L12-um-die-ecke/sections/1/paragraphs/1": {
+    "text": "Turning is different: “Turn left” turns it towards its own left side. That is seen from the panda, not from the screen.",
+    "source": "08f9250e"
+  },
+  "lessons/L12-um-die-ecke/sections/1/task/text": {
+    "text": "Turn the panda towards the bamboo, walk there and harvest it.",
+    "source": "011bd3ce"
+  },
+  "lessons/L12-um-die-ecke/sections/1/more/0": {
+    "text": "When it faces down towards you, its left side is on your right. After “Turn left” it then faces right.",
+    "source": "968a0eb0"
+  },
+  "lessons/L12-um-die-ecke/sections/1/more/1": {
+    "text": "Turn twice, and it faces the opposite way.",
+    "source": "6213a770"
+  },
+  "lessons/L13-bonsai-schubsen/title": {
+    "text": "Trees in pots",
+    "source": "d480cf00"
+  },
+  "lessons/L13-bonsai-schubsen/lead": {
+    "text": "There are little trees in pots in the garden. The panda is strong enough to push them.",
+    "source": "6dd52ef8"
+  },
+  "lessons/L13-bonsai-schubsen/sections/0/heading": {
+    "text": "Pushing bonsais",
+    "source": "c8482d99"
+  },
+  "lessons/L13-bonsai-schubsen/sections/0/paragraphs/0": {
+    "text": "When the panda walks into a bonsai, the bonsai slides one square further. The panda moves along with it.",
+    "source": "67d096f0"
+  },
+  "lessons/L13-bonsai-schubsen/sections/0/paragraphs/1": {
+    "text": "This only works if there is room behind the bonsai. If there is a rock there, it does not work.",
+    "source": "8296a0e5"
+  },
+  "lessons/L13-bonsai-schubsen/sections/0/task/text": {
+    "text": "Push the bonsai exactly one square further.",
+    "source": "09208267"
+  },
+  "lessons/L13-bonsai-schubsen/sections/0/more/0": {
+    "text": "Rocks can never be pushed.",
+    "source": "b72ee496"
+  },
+  "lessons/L14-ueber-den-rand/title": {
+    "text": "A garden without end",
+    "source": "ea7717b6"
+  },
+  "lessons/L14-ueber-den-rand/lead": {
+    "text": "The garden has a secret: it never ends anywhere.",
+    "source": "2ef0c136"
+  },
+  "lessons/L14-ueber-den-rand/sections/0/heading": {
+    "text": "A garden without a wall",
+    "source": "5ae82678"
+  },
+  "lessons/L14-ueber-den-rand/sections/0/paragraphs/0": {
+    "text": "If the panda walks out of the garden on the right, it comes back in on the left.",
+    "source": "4868f076"
+  },
+  "lessons/L14-ueber-den-rand/sections/0/paragraphs/1": {
+    "text": "It is just the same at the top and the bottom.",
+    "source": "5d191f7c"
+  },
+  "lessons/L14-ueber-den-rand/sections/0/task/text": {
+    "text": "Walk out of the garden on the right and harvest the bamboo.",
+    "source": "d8362994"
+  },
+  "lessons/L14-ueber-den-rand/sections/0/more/0": {
+    "text": "A garden like this is called a torus. A torus has the shape of a doughnut.",
+    "source": "e58dcf50"
+  },
+  "lessons/L14-ueber-den-rand/sections/0/more/1": {
+    "text": "Sometimes the way over the edge is even the shortest.",
+    "source": "596b5c5c"
+  },
+  "lessons/L20-versteckte-bluete/title": {
+    "text": "What is in front of the panda?",
+    "source": "5e473cde"
+  },
+  "lessons/L20-versteckte-bluete/lead": {
+    "text": "Bonsais sometimes have a secret. With a new sensor, the panda gets on its trail.",
+    "source": "5f893c40"
+  },
+  "lessons/L20-versteckte-bluete/sections/0/heading": {
+    "text": "The sensor “Bonsai ahead”",
+    "source": "59f4c884"
+  },
+  "lessons/L20-versteckte-bluete/sections/0/paragraphs/0": {
+    "text": "Like “Rock ahead”, this sensor looks at the square in front of the panda.",
+    "source": "d86f43b3"
+  },
+  "lessons/L20-versteckte-bluete/sections/0/paragraphs/1": {
+    "text": "That way the panda knows whether it is about to push.",
+    "source": "d5aee201"
+  },
+  "lessons/L20-versteckte-bluete/sections/0/more/0": {
+    "text": "Remember: you choose for each state yourself which sensors it uses.",
+    "source": "375d5905"
+  },
+  "lessons/L07-durch-die-luecke/title": {
+    "text": "Looking to the side",
+    "source": "625ea5fa"
+  },
+  "lessons/L07-durch-die-luecke/lead": {
+    "text": "Until now the panda has only looked ahead. Now it also looks to the side, and that is how it finds gaps in a wall of rocks.",
+    "source": "3641a28d"
+  },
+  "lessons/L07-durch-die-luecke/sections/0/heading": {
+    "text": "The sensor “Rock left”",
+    "source": "4413768e"
+  },
+  "lessons/L07-durch-die-luecke/sections/0/paragraphs/0": {
+    "text": "While the panda walks along a wall, the sensor always reports “yes”. At a gap it suddenly reports “no”.",
+    "source": "6ec75dd0"
+  },
+  "lessons/L07-durch-die-luecke/sections/0/more/0": {
+    "text": "Left once again means the panda’s left, not yours.",
+    "source": "fca2512f"
+  },
+  "lessons/L09-spiegelbild/title": {
+    "text": "Right like left",
+    "source": "a16895ec"
+  },
+  "lessons/L09-spiegelbild/lead": {
+    "text": "What works on the left also works on the right – just mirrored.",
+    "source": "470a3958"
+  },
+  "lessons/L09-spiegelbild/sections/0/heading": {
+    "text": "The sensor “Rock right”",
+    "source": "e1742872"
+  },
+  "lessons/L09-spiegelbild/sections/0/paragraphs/0": {
+    "text": "“Rock right” is the mirror image of “Rock left”.",
+    "source": "0848ae0c"
+  },
+  "lessons/L09-spiegelbild/sections/0/more/0": {
+    "text": "If you have solved “Through the gap”, you already know the trick. You just have to turn it round.",
+    "source": "0e866634"
+  },
+  "lessons/L09-spiegelbild/sections/1/heading": {
+    "text": "Building on it",
+    "source": "4f1d2456"
+  },
+  "lessons/L09-spiegelbild/sections/1/paragraphs/0": {
+    "text": "Here you do not start from scratch. You start with your program from “Through the gap”.",
+    "source": "6fc90af4"
+  },
+  "lessons/L09-spiegelbild/sections/1/paragraphs/1": {
+    "text": "This is how you swap the sensor: first remove “Rock left”. Then choose “Rock right”. After that both rules do the same thing, and you change the rule for “no”.",
+    "source": "7f8c15b1"
+  },
+  "lessons/L09-spiegelbild/sections/1/example/automaton/states/g1/name": {
+    "text": "Along",
+    "source": "4c955896"
+  },
+  "lessons/L09-spiegelbild/sections/1/example/automaton/states/g2/name": {
+    "text": "Through",
+    "source": "84f8ade4"
+  },
+  "lessons/L09-spiegelbild/sections/1/task/text": {
+    "text": "In the second rule of “Along”, tap the first action. Use “change” to make it “Turn right”.",
+    "source": "8bde8887"
+  },
+  "lessons/L09-spiegelbild/sections/1/more/0": {
+    "text": "You do not need any new states. You only change sensors, conditions and actions.",
+    "source": "4171c513"
+  },
+  "lessons/L09-spiegelbild/sections/1/more/1": {
+    "text": "Still not working? Then you will get an example program.",
+    "source": "639aa833"
+  },
+  "lessons/L24-einmal-rundherum/title": {
+    "text": "Leaving a marker",
+    "source": "7e8b80b0"
+  },
+  "lessons/L24-einmal-rundherum/lead": {
+    "text": "How do you find your starting place again when everything looks the same? With a trick like the one in Hansel and Gretel.",
+    "source": "5e12d76d"
+  },
+  "lessons/L24-einmal-rundherum/sections/0/heading": {
+    "text": "A bamboo as a marker",
+    "source": "ee854d4a"
+  },
+  "lessons/L24-einmal-rundherum/sections/0/paragraphs/0": {
+    "text": "The panda cannot remember places. But it can plant a bamboo as a marker.",
+    "source": "33a8ed9f"
+  },
+  "lessons/L24-einmal-rundherum/sections/0/paragraphs/1": {
+    "text": "When it comes past again later, “On bamboo” reports: I have been here before.",
+    "source": "5d104011"
+  },
+  "lessons/L24-einmal-rundherum/sections/0/more/0": {
+    "text": "Hansel and Gretel scattered breadcrumbs. Bamboo has one advantage: birds do not eat it.",
+    "source": "e4b9ca9d"
+  },
+  "lessons/L25-die-dritte-bluete/title": {
+    "text": "Counting without numbers",
+    "source": "c6adc15c"
+  },
+  "lessons/L25-die-dritte-bluete/lead": {
+    "text": "Can a program count even though it does not know any numbers? Yes – with states!",
+    "source": "e6eac73f"
+  },
+  "lessons/L25-die-dritte-bluete/sections/0/heading": {
+    "text": "A state for every number",
+    "source": "bf0162bf"
+  },
+  "lessons/L25-die-dritte-bluete/sections/0/paragraphs/0": {
+    "text": "A sensor only reports what is there right now. It does not know how many bamboos have already come.",
+    "source": "9f42d537"
+  },
+  "lessons/L25-die-dritte-bluete/sections/0/paragraphs/1": {
+    "text": "That is what states are for: “none yet”, “one”, “two”. Each bamboo sends the panda into the next one.",
+    "source": "876a01f8"
+  },
+  "lessons/L25-die-dritte-bluete/sections/0/more/0": {
+    "text": "So the state is the program’s memory. Give the states names, then you will keep track.",
+    "source": "fca337bf"
+  },
+  "lessons/L29-an-der-wand-entlang/title": {
+    "text": "The way through the maze",
+    "source": "abe2dc35"
+  },
+  "lessons/L29-an-der-wand-entlang/lead": {
+    "text": "How do you get out of a maze? With a simple rule that people have known for a long time.",
+    "source": "4a89d962"
+  },
+  "lessons/L29-an-der-wand-entlang/sections/0/heading": {
+    "text": "Your right hand on the wall",
+    "source": "d1217269"
+  },
+  "lessons/L29-an-der-wand-entlang/sections/0/paragraphs/0": {
+    "text": "Imagine you are walking through a maze and always keep your right hand on the wall.",
+    "source": "5cbc3421"
+  },
+  "lessons/L29-an-der-wand-entlang/sections/0/paragraphs/1": {
+    "text": "When the wall turns a corner, you go with it. That way you never walk round in circles, as long as there are no paths that lead round in a ring.",
+    "source": "9ecbaf6e"
+  },
+  "lessons/L29-an-der-wand-entlang/sections/0/more/0": {
+    "text": "In this level the panda first practises this in a corridor. Later it goes into real mazes.",
+    "source": "459e5946"
+  },
+  "lessons/L50-kehrtwende-einzeln/title": {
+    "text": "One step, one action",
+    "source": "62a83a27"
+  },
+  "lessons/L50-kehrtwende-einzeln/lead": {
+    "text": "Until now a rule was allowed to do many actions one after another. But in books about automata, each rule has only one output. Can the panda do less then?",
+    "source": "a279bf06"
+  },
+  "lessons/L50-kehrtwende-einzeln/sections/0/heading": {
+    "text": "Only one action per rule",
+    "source": "ec7432f9"
+  },
+  "lessons/L50-kehrtwende-einzeln/sections/0/paragraphs/0": {
+    "text": "In this chapter each rule may have only one action. So you have to split up an action sequence.",
+    "source": "36b9591b"
+  },
+  "lessons/L50-kehrtwende-einzeln/sections/0/paragraphs/1": {
+    "text": "In the example, the rule still has three actions. The “Split into single steps” button builds the chain for you.",
+    "source": "0719f750"
+  },
+  "lessons/L50-kehrtwende-einzeln/sections/0/example/automaton/states/e1/name": {
+    "text": "Go",
+    "source": "b5dd9b6d"
+  },
+  "lessons/L50-kehrtwende-einzeln/sections/0/task/text": {
+    "text": "Click “Split into single steps”. Then have a look at the new states.",
+    "source": "b6bf41b0"
+  },
+  "lessons/L50-kehrtwende-einzeln/sections/0/more/0": {
+    "text": "It works like this: the rule does the first action and changes to a new state. The new state does the second action, and so on.",
+    "source": "76cc9d67"
+  },
+  "lessons/L50-kehrtwende-einzeln/sections/0/more/1": {
+    "text": "But in the first level you build the chain yourself. The button is not there.",
+    "source": "b92daa54"
+  },
+  "lessons/L50-kehrtwende-einzeln/sections/1/heading": {
+    "text": "Equally powerful",
+    "source": "65a1ed19"
+  },
+  "lessons/L50-kehrtwende-einzeln/sections/1/paragraphs/0": {
+    "text": "Every action sequence can be turned into a chain of states like this. Afterwards the panda does exactly the same thing.",
+    "source": "89eb2481"
+  },
+  "lessons/L50-kehrtwende-einzeln/sections/1/more/0": {
+    "text": "Only now each action counts as a step of its own. So a program needs more steps and more states.",
+    "source": "67424aea"
+  },
+  "lessons/L50-kehrtwende-einzeln/sections/1/more/1": {
+    "text": "The other way round, a rule with one action is already a short action sequence. So both kinds of automata can solve the same tasks.",
+    "source": "ae76ddec"
+  },
+  "lessons/L50-kehrtwende-einzeln/sections/1/more/2": {
+    "text": "This matters for the next chapter. There the panda reads words, and every rule moves exactly one step forward.",
+    "source": "8ba2beba"
+  },
+  "lessons/L50-kehrtwende-einzeln/sections/2/heading": {
+    "text": "Helper states",
+    "source": "96f02332"
+  },
+  "lessons/L50-kehrtwende-einzeln/sections/2/paragraphs/0": {
+    "text": "The states in the chain do not need any sensors. Each one just passes on to the next.",
+    "source": "6f575fec"
+  },
+  "lessons/L50-kehrtwende-einzeln/sections/2/more/0": {
+    "text": "Give them names that say what happens, for example “turn round” or “second step”.",
+    "source": "4c849ff8"
+  },
+  "lessons/L50-kehrtwende-einzeln/sections/2/more/1": {
+    "text": "Pay attention to where the last rule of the chain leads. That is where things carry on after the whole action sequence.",
+    "source": "dd00edb4"
+  },
+  "lessons/L33-ja-oder-nein/title": {
+    "text": "The panda learns to read",
+    "source": "cb78fc66"
+  },
+  "lessons/L33-ja-oder-nein/lead": {
+    "text": "From now on the panda becomes a reader! It reads beds like words and gives an answer at the end.",
+    "source": "f3cb704b"
+  },
+  "lessons/L33-ja-oder-nein/sections/0/heading": {
+    "text": "Beds are words",
+    "source": "bdaf8c66"
+  },
+  "lessons/L33-ja-oder-nein/sections/0/paragraphs/0": {
+    "text": "We call each square a symbol and the whole row a word. Just like letters make up a word.",
+    "source": "623aa380"
+  },
+  "lessons/L33-ja-oder-nein/sections/0/paragraphs/1": {
+    "text": "In this level the panda still answers with the way it is facing: up means Yes, down means No.",
+    "source": "c61e47a0"
+  },
+  "lessons/L33-ja-oder-nein/sections/0/more/0": {
+    "text": "A bed is a row of squares. Each square is empty or has a bamboo.",
+    "source": "adfaf99c"
+  },
+  "lessons/L34-das-erste-zeichen/title": {
+    "text": "An automaton that only reads",
+    "source": "70556fe3"
+  },
+  "lessons/L34-das-erste-zeichen/lead": {
+    "text": "Now you build a real acceptor. It only does two things: read, and say Yes or No at the end.",
+    "source": "2c937094"
+  },
+  "lessons/L34-das-erste-zeichen/sections/0/heading": {
+    "text": "Reading instead of walking about",
+    "source": "63bf8e0d"
+  },
+  "lessons/L34-das-erste-zeichen/sections/0/paragraphs/0": {
+    "text": "An acceptor goes through the word symbol by symbol. On the way it does not turn and does not pick anything up.",
+    "source": "4ff73525"
+  },
+  "lessons/L34-das-erste-zeichen/sections/0/paragraphs/1": {
+    "text": "The table has a column for each symbol. In the cell you write which state comes next for this symbol.",
+    "source": "28945058"
+  },
+  "lessons/L34-das-erste-zeichen/sections/1/heading": {
+    "text": "What counts at the end?",
+    "source": "dd98bbd1"
+  },
+  "lessons/L34-das-erste-zeichen/sections/1/paragraphs/0": {
+    "text": "When the word is over, what counts is the state the panda is in right now.",
+    "source": "17ed3c8a"
+  },
+  "lessons/L34-das-erste-zeichen/sections/1/paragraphs/1": {
+    "text": "That is why you decide for every state: if the word ends here, the answer is Yes or No.",
+    "source": "b058d673"
+  },
+  "lessons/L34-das-erste-zeichen/sections/1/more/0": {
+    "text": "With “Test this word” you check an example word. You can also try out your own words.",
+    "source": "9f42bba1"
+  },
+  "lessons/L35-irgendwo-eine-bluete/title": {
+    "text": "Infinitely many words",
+    "source": "e0a2526c"
+  },
+  "lessons/L35-irgendwo-eine-bluete/lead": {
+    "text": "An acceptor does not just say Yes to one word – often it says Yes to infinitely many.",
+    "source": "40fcd8b4"
+  },
+  "lessons/L35-irgendwo-eine-bluete/sections/0/heading": {
+    "text": "The language of an automaton",
+    "source": "dfc91839"
+  },
+  "lessons/L35-irgendwo-eine-bluete/sections/0/paragraphs/0": {
+    "text": "All the words your automaton says Yes to together make up a language.",
+    "source": "9bc49458"
+  },
+  "lessons/L35-irgendwo-eine-bluete/sections/0/paragraphs/1": {
+    "text": "Here they are all the beds with at least one bamboo. There are infinitely many of them.",
+    "source": "5d38dd79"
+  },
+  "lessons/L35-irgendwo-eine-bluete/sections/0/more/0": {
+    "text": "And yet your automaton handles all of them with just a few states. Isn’t that amazing?",
+    "source": "90daace1"
+  },
+  "lessons/L36-das-letzte-zeichen/title": {
+    "text": "Writing less",
+    "source": "f4d05031"
+  },
+  "lessons/L36-das-letzte-zeichen/lead": {
+    "text": "The table gets shorter: what is always the same, you no longer have to write down.",
+    "source": "4f02de46"
+  },
+  "lessons/L36-das-letzte-zeichen/sections/0/heading": {
+    "text": "Forward happens by itself",
+    "source": "b349a556"
+  },
+  "lessons/L36-das-letzte-zeichen/sections/0/paragraphs/0": {
+    "text": "While reading, the panda moves one square further after every symbol. Until now that was written in every rule.",
+    "source": "1d6a9163"
+  },
+  "lessons/L36-das-letzte-zeichen/sections/0/paragraphs/1": {
+    "text": "Now it happens by itself. You only take care of what matters: which state comes next?",
+    "source": "b4f6a33f"
+  },
+  "lessons/L37-gerade-bluetenzahl/title": {
+    "text": "Yes states",
+    "source": "532a4d94"
+  },
+  "lessons/L37-gerade-bluetenzahl/lead": {
+    "text": "You already know counting without numbers. Now you also mark the states that mean Yes.",
+    "source": "6adaf43e"
+  },
+  "lessons/L37-gerade-bluetenzahl/sections/0/heading": {
+    "text": "Marking yes states",
+    "source": "5f643034"
+  },
+  "lessons/L37-gerade-bluetenzahl/sections/0/paragraphs/0": {
+    "text": "Instead of setting “End: Yes” or “End: No” for every state, you only mark the yes states.",
+    "source": "9e723885"
+  },
+  "lessons/L37-gerade-bluetenzahl/sections/0/paragraphs/1": {
+    "text": "If the word ends in any other state, the answer is No.",
+    "source": "16c6cb3e"
+  },
+  "lessons/L37-gerade-bluetenzahl/sections/1/heading": {
+    "text": "The empty word",
+    "source": "269d0cf0"
+  },
+  "lessons/L37-gerade-bluetenzahl/sections/1/paragraphs/0": {
+    "text": "A bed with no squares at all is a word too. Then the panda reads nothing at all.",
+    "source": "a6948aee"
+  },
+  "lessons/L37-gerade-bluetenzahl/sections/1/paragraphs/1": {
+    "text": "Then the answer depends only on the start state. By the way: zero is an even number!",
+    "source": "7025391f"
+  },
+  "lessons/L38-keine-zwei-luecken/title": {
+    "text": "The trap",
+    "source": "4929df5d"
+  },
+  "lessons/L38-keine-zwei-luecken/lead": {
+    "text": "Sometimes the answer is already certain before the word is over.",
+    "source": "858e1789"
+  },
+  "lessons/L38-keine-zwei-luecken/sections/0/heading": {
+    "text": "A state with no way out",
+    "source": "bba33bde"
+  },
+  "lessons/L38-keine-zwei-luecken/sections/0/paragraphs/0": {
+    "text": "If two gaps come one after the other, the answer is No – no matter what comes after that.",
+    "source": "0cba798f"
+  },
+  "lessons/L38-keine-zwei-luecken/sections/0/paragraphs/1": {
+    "text": "That is what a trap is for: from there, every symbol leads back into the trap.",
+    "source": "d49c9115"
+  },
+  "lessons/L38-keine-zwei-luecken/sections/0/more/0": {
+    "text": "Once you are in, you never get out again. If the trap is not a yes state, the No is certain.",
+    "source": "5b0805fa"
+  },
+  "lessons/L39-nur-blueten/title": {
+    "text": "The silent no",
+    "source": "c062990a"
+  },
+  "lessons/L39-nur-blueten/lead": {
+    "text": "Writing even less: now a rule may simply be missing.",
+    "source": "4013dd4e"
+  },
+  "lessons/L39-nur-blueten/sections/0/heading": {
+    "text": "Missing rules",
+    "source": "5d59905f"
+  },
+  "lessons/L39-nur-blueten/sections/0/paragraphs/0": {
+    "text": "If the rule for a symbol is missing, the panda stops reading at once. The answer is then No.",
+    "source": "b9e315b1"
+  },
+  "lessons/L39-nur-blueten/sections/0/paragraphs/1": {
+    "text": "So you do not need a trap any more. That saves states and clicks.",
+    "source": "5d13e9e9"
+  },
+  "lessons/L40-genau-zwei-blueten/title": {
+    "text": "Bug hunt",
+    "source": "d8d9ec87"
+  },
+  "lessons/L40-genau-zwei-blueten/lead": {
+    "text": "A puzzle level for detectives: can you find the word where an automaton gets it wrong?",
+    "source": "1f87a081"
+  },
+  "lessons/L40-genau-zwei-blueten/sections/0/heading": {
+    "text": "One counterexample is enough",
+    "source": "0060800f"
+  },
+  "lessons/L40-genau-zwei-blueten/sections/0/paragraphs/0": {
+    "text": "A single word with the wrong answer is enough as proof. A word like that is called a counterexample.",
+    "source": "24673c2e"
+  },
+  "lessons/L40-genau-zwei-blueten/sections/0/more/0": {
+    "text": "An automaton can be right for lots of words and still be wrong.",
+    "source": "03bd7f2b"
+  },
+  "lessons/L40-genau-zwei-blueten/sections/0/more/1": {
+    "text": "Try out your own words: for which bed could your automaton get it wrong?",
+    "source": "2ad6fc11"
+  },
+  "lessons/L42-nur-die-weissen/title": {
+    "text": "Two colours",
+    "source": "b17191f6"
+  },
+  "lessons/L42-nur-die-weissen/lead": {
+    "text": "Now bamboo in two colours grows in the garden. The panda learns to tell them apart.",
+    "source": "69574483"
+  },
+  "lessons/L42-nur-die-weissen/sections/0/heading": {
+    "text": "Green and golden",
+    "source": "cdb47a80"
+  },
+  "lessons/L42-nur-die-weissen/sections/0/paragraphs/0": {
+    "text": "As well as green bamboo, there is now golden bamboo too.",
+    "source": "4c496114"
+  },
+  "lessons/L42-nur-die-weissen/sections/0/paragraphs/1": {
+    "text": "The sensor “Bamboo?” does not just answer yes or no. It says: none, green or golden.",
+    "source": "49fde6c1"
+  },
+  "lessons/L42-nur-die-weissen/sections/0/more/0": {
+    "text": "That is why you choose between three values in the table.",
+    "source": "15aaa066"
+  },
+  "lessons/L43-eine-weisse-dabei/title": {
+    "text": "A bigger alphabet",
+    "source": "2d6d2e3f"
+  },
+  "lessons/L43-eine-weisse-dabei/lead": {
+    "text": "With two colours of bamboo, the words get more symbols too.",
+    "source": "704d845f"
+  },
+  "lessons/L43-eine-weisse-dabei/sections/0/heading": {
+    "text": "Three symbols",
+    "source": "f69fe171"
+  },
+  "lessons/L43-eine-weisse-dabei/sections/0/paragraphs/0": {
+    "text": "Until now there were two symbols: empty and bamboo. Now there are three: empty, green and golden.",
+    "source": "f365e8d4"
+  },
+  "lessons/L43-eine-weisse-dabei/sections/0/paragraphs/1": {
+    "text": "All the symbols together are called the alphabet. The table gets a column for each symbol.",
+    "source": "fd3cbf23"
+  },
+  "lessons/L44-nach-weiss-kein-rosa/title": {
+    "text": "Like the pros",
+    "source": "f2becc0d"
+  },
+  "lessons/L44-nach-weiss-kein-rosa/lead": {
+    "text": "You now know all the tools. From here on you write acceptors as briefly as the pros.",
+    "source": "b5e8c455"
+  },
+  "lessons/L44-nach-weiss-kein-rosa/sections/0/heading": {
+    "text": "Only what is needed",
+    "source": "9783942c"
+  },
+  "lessons/L44-nach-weiss-kein-rosa/sections/0/paragraphs/0": {
+    "text": "As in “Only bamboo”, a rule may be missing. Then the answer is a silent no.",
+    "source": "26d6674c"
+  },
+  "lessons/L44-nach-weiss-kein-rosa/sections/0/paragraphs/1": {
+    "text": "Think first: what does the panda have to remember? For each thing it remembers, you need a state.",
+    "source": "1edab18d"
+  },
+  "lessons/L54-was-passiert/title": {
+    "text": "Think first, then test",
+    "source": "fe56e4da"
+  },
+  "lessons/L54-was-passiert/lead": {
+    "text": "Until now you built programs and then tested them. Now you read a finished program. Can you say in advance what the panda will do?",
+    "source": "99cb3349"
+  },
+  "lessons/L54-was-passiert/sections/0/heading": {
+    "text": "Reading a program",
+    "source": "9ff4c8ed"
+  },
+  "lessons/L54-was-passiert/sections/0/paragraphs/0": {
+    "text": "A program tells you exactly what the panda will do. You just have to read it step by step.",
+    "source": "ff375247"
+  },
+  "lessons/L54-was-passiert/sections/0/paragraphs/1": {
+    "text": "Start in the start state. Look for the rule that fits. Do its actions in your head.",
+    "source": "4f57a066"
+  },
+  "lessons/L54-was-passiert/sections/0/more/0": {
+    "text": "Point at the squares in the garden with your finger as you go. That way you will not lose track of the path.",
+    "source": "67f5745c"
+  },
+  "lessons/L54-was-passiert/sections/1/heading": {
+    "text": "Acting out a run",
+    "source": "16eb790e"
+  },
+  "lessons/L54-was-passiert/sections/1/paragraphs/0": {
+    "text": "A program has a rule with three actions: Turn left, Forward, Forward.",
+    "source": "0d6435d3"
+  },
+  "lessons/L54-was-passiert/sections/1/paragraphs/1": {
+    "text": "Where is the panda standing afterwards? Act it out in the little garden with the buttons.",
+    "source": "0f1f1c75"
+  },
+  "lessons/L54-was-passiert/sections/1/task/text": {
+    "text": "Use the buttons to do exactly what the rule says: Turn left, Forward, Forward.",
+    "source": "8a2960e7"
+  },
+  "lessons/L54-was-passiert/sections/2/heading": {
+    "text": "Answering questions",
+    "source": "fc73da9f"
+  },
+  "lessons/L54-was-passiert/sections/2/paragraphs/0": {
+    "text": "In the level, all the questions are on one card. Where is the panda at the end? Which way is it facing? How does the run end?",
+    "source": "0f8512a3"
+  },
+  "lessons/L54-was-passiert/sections/2/paragraphs/1": {
+    "text": "Answer all the questions first. Then “Check” checks all the answers at once.",
+    "source": "fedba5ac"
+  },
+  "lessons/L54-was-passiert/sections/2/more/0": {
+    "text": "You choose a square by tapping it in the garden.",
+    "source": "63a38659"
+  },
+  "lessons/L54-was-passiert/sections/2/more/1": {
+    "text": "Only after “Check” does the panda set off, and you see what is right.",
+    "source": "c12aa1d1"
+  },
+  "lessons/L54-was-passiert/sections/2/more/2": {
+    "text": "If something is wrong, that is no problem. Watch the run and try again.",
+    "source": "875a378d"
+  },
+  "lessons/L55-hoert-er-auf/title": {
+    "text": "Round and round",
+    "source": "41e639d5"
+  },
+  "lessons/L55-hoert-er-auf/lead": {
+    "text": "Some programs never stop. Then the panda walks round after round. You can predict that without waiting for ever.",
+    "source": "49038615"
+  },
+  "lessons/L55-hoert-er-auf/sections/0/heading": {
+    "text": "The same thing again and again",
+    "source": "2662795e"
+  },
+  "lessons/L55-hoert-er-auf/sections/0/paragraphs/0": {
+    "text": "The garden has no edge. Without rocks, the panda keeps walking straight ahead.",
+    "source": "71eb0691"
+  },
+  "lessons/L55-hoert-er-auf/sections/0/paragraphs/1": {
+    "text": "At some point it is standing on its starting square again. It is facing the same way and is in the same state.",
+    "source": "fd73773f"
+  },
+  "lessons/L55-hoert-er-auf/sections/0/paragraphs/2": {
+    "text": "From then on, everything repeats. That is an infinite loop.",
+    "source": "542ad0bf"
+  },
+  "lessons/L55-hoert-er-auf/sections/0/task/text": {
+    "text": "Plant a bamboo on your starting square as a marker. Then walk forward until you are standing on it again.",
+    "source": "738184e1"
+  },
+  "lessons/L55-hoert-er-auf/sections/1/heading": {
+    "text": "How you can spot it",
+    "source": "a9f4334c"
+  },
+  "lessons/L55-hoert-er-auf/sections/1/paragraphs/0": {
+    "text": "Ask yourself: can the rule with “Stop” ever fit?",
+    "source": "4a0c1331"
+  },
+  "lessons/L55-hoert-er-auf/sections/1/paragraphs/1": {
+    "text": "Without rocks, “Rock ahead” always reports no. Then the stop rule never fits.",
+    "source": "76da92de"
+  },
+  "lessons/L55-hoert-er-auf/sections/1/more/0": {
+    "text": "How does the run end? The answer is then “never stops”.",
+    "source": "dc687dab"
+  },
+  "lessons/L56-loch-in-der-reihe/title": {
+    "text": "Finding and fixing bugs",
+    "source": "61809c0f"
+  },
+  "lessons/L56-loch-in-der-reihe/lead": {
+    "text": "Here you get a program that is almost right. Somewhere there is a bug. You are the detective!",
+    "source": "12e97ff1"
+  },
+  "lessons/L56-loch-in-der-reihe/sections/0/heading": {
+    "text": "A bug sits in one place",
+    "source": "db2a8bd6"
+  },
+  "lessons/L56-loch-in-der-reihe/sections/0/paragraphs/0": {
+    "text": "Often just one single rule is wrong. An action is missing, or a next state is not right.",
+    "source": "4730cddb"
+  },
+  "lessons/L56-loch-in-der-reihe/sections/0/more/0": {
+    "text": "First test all the gardens. Where does it go wrong?",
+    "source": "00440fca"
+  },
+  "lessons/L56-loch-in-der-reihe/sections/0/more/1": {
+    "text": "Then the debugger helps you. Go step by step and compare with the task.",
+    "source": "89a6e523"
+  },
+  "lessons/L56-loch-in-der-reihe/sections/1/heading": {
+    "text": "Fixing a rule",
+    "source": "1cc24c8c"
+  },
+  "lessons/L56-loch-in-der-reihe/sections/1/paragraphs/0": {
+    "text": "This panda should stop in front of the rock and turn right. But it turns left.",
+    "source": "8ad7957f"
+  },
+  "lessons/L56-loch-in-der-reihe/sections/1/example/automaton/states/f1/name": {
+    "text": "Walk",
+    "source": "f325f69a"
+  },
+  "lessons/L56-loch-in-der-reihe/sections/1/task/text": {
+    "text": "Fix the second rule: tap its action and change it to “Turn right”.",
+    "source": "5153408b"
+  },
+  "lessons/L56-loch-in-der-reihe/sections/2/heading": {
+    "text": "What you may change",
+    "source": "417839a2"
+  },
+  "lessons/L56-loch-in-der-reihe/sections/2/paragraphs/0": {
+    "text": "You may change the whole program. But usually a small change is enough.",
+    "source": "d6a50bd4"
+  },
+  "lessons/L56-loch-in-der-reihe/sections/2/more/0": {
+    "text": "Got yourself in a muddle? With “Restart level” the program comes back as it was at the start.",
+    "source": "9af7b8ac"
+  },
+  "lessons/L57-ergaenze-bonsai/title": {
+    "text": "Half a program",
+    "source": "87c63ddf"
+  },
+  "lessons/L57-ergaenze-bonsai/lead": {
+    "text": "This time half of it is already done. You only build the rest. That turns a big task into a small one.",
+    "source": "f98660d7"
+  },
+  "lessons/L57-ergaenze-bonsai/sections/0/heading": {
+    "text": "Locked parts",
+    "source": "a0750e9b"
+  },
+  "lessons/L57-ergaenze-bonsai/sections/0/paragraphs/0": {
+    "text": "Part of the program has a padlock. It is locked.",
+    "source": "9478270a"
+  },
+  "lessons/L57-ergaenze-bonsai/sections/0/paragraphs/1": {
+    "text": "You can read it, but you cannot change it. It is already right.",
+    "source": "e58a3f14"
+  },
+  "lessons/L57-ergaenze-bonsai/sections/0/more/0": {
+    "text": "Read it carefully anyway. Then you will know where your part begins.",
+    "source": "c9f01a18"
+  },
+  "lessons/L57-ergaenze-bonsai/sections/1/heading": {
+    "text": "The open spot",
+    "source": "5759a163"
+  },
+  "lessons/L57-ergaenze-bonsai/sections/1/paragraphs/0": {
+    "text": "In the example, “Find bamboo” is already finished. In “Find rock” an action is still missing.",
+    "source": "6cc42d84"
+  },
+  "lessons/L57-ergaenze-bonsai/sections/1/paragraphs/1": {
+    "text": "Without an action, the panda stands still and never reaches the rock.",
+    "source": "3f47696f"
+  },
+  "lessons/L57-ergaenze-bonsai/sections/1/example/automaton/states/h1/name": {
+    "text": "Find bamboo",
+    "source": "81c652f9"
+  },
+  "lessons/L57-ergaenze-bonsai/sections/1/example/automaton/states/h2/name": {
+    "text": "Find rock",
+    "source": "960719f6"
+  },
+  "lessons/L57-ergaenze-bonsai/sections/1/task/text": {
+    "text": "Give the first rule of “Find rock” the action “Forward”.",
+    "source": "59cb9347"
+  },
+  "lessons/L57-ergaenze-bonsai/sections/2/heading": {
+    "text": "What is still open",
+    "source": "451dc070"
+  },
+  "lessons/L57-ergaenze-bonsai/sections/2/paragraphs/0": {
+    "text": "The task tells you what is still missing.",
+    "source": "069a80c2"
+  },
+  "lessons/L57-ergaenze-bonsai/sections/2/more/0": {
+    "text": "In the next level, the second state already has its sensor and its two rules. They just do not do anything yet.",
+    "source": "a3198a19"
+  },
+  "lessons/L61-von-hand/title": {
+    "text": "Does the word belong?",
+    "source": "f73edab8"
+  },
+  "lessons/L61-von-hand/lead": {
+    "text": "Before you build an automaton, you decide for yourself. Does a word belong or not?",
+    "source": "07d322e2"
+  },
+  "lessons/L61-von-hand/sections/0/heading": {
+    "text": "Deciding by hand",
+    "source": "912222f7"
+  },
+  "lessons/L61-von-hand/sections/0/paragraphs/0": {
+    "text": "The task describes which words belong.",
+    "source": "8d3df732"
+  },
+  "lessons/L61-von-hand/sections/0/paragraphs/1": {
+    "text": "Look at each word and say Yes or No. Only after that does “Check” show whether you are right.",
+    "source": "34112ee0"
+  },
+  "lessons/L61-von-hand/sections/0/more/0": {
+    "text": "In the next level you build an automaton. It should decide exactly the way you do.",
+    "source": "985c7438"
+  },
+  "lessons/L63-gleich-oder-verschieden/title": {
+    "text": "Comparing two automata",
+    "source": "f164ab18"
+  },
+  "lessons/L63-gleich-oder-verschieden/lead": {
+    "text": "Mia and Ben have each built an automaton. The automata look different. Do they still always say the same thing?",
+    "source": "a4204e0e"
+  },
+  "lessons/L63-gleich-oder-verschieden/sections/0/heading": {
+    "text": "Equivalent",
+    "source": "cc3f25c9"
+  },
+  "lessons/L63-gleich-oder-verschieden/sections/0/paragraphs/0": {
+    "text": "Two automata are equivalent if they give the same answer for every word.",
+    "source": "2be64593"
+  },
+  "lessons/L63-gleich-oder-verschieden/sections/0/more/0": {
+    "text": "The two may look completely different. Perhaps one has a trap and the other a silent no.",
+    "source": "bb7fe2d9"
+  },
+  "lessons/L63-gleich-oder-verschieden/sections/1/heading": {
+    "text": "A word that makes a difference",
+    "source": "c8817005"
+  },
+  "lessons/L63-gleich-oder-verschieden/sections/1/paragraphs/0": {
+    "text": "Does one say Yes to a word and the other No? Then they are not equivalent.",
+    "source": "2ee0bbd4"
+  },
+  "lessons/L63-gleich-oder-verschieden/sections/1/paragraphs/1": {
+    "text": "A word like that is a counterexample. A single one is enough.",
+    "source": "5321d7e9"
+  },
+  "lessons/L63-gleich-oder-verschieden/sections/1/more/0": {
+    "text": "Try short words first, then longer ones. Can’t find one? Then perhaps the two always say the same thing.",
+    "source": "5bd07897"
+  }
+}

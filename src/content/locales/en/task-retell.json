@@ -1,0 +1,254 @@
+{
+  "retell/L10-erste-schritte": {
+    "text": "Walk straight ahead to the bamboo. Harvest it. Then press “Done”.",
+    "source": "30558c05"
+  },
+  "retell/L11-blueten-pflanzen": {
+    "text": "Between the two rocks there are three free squares, including the one you’re standing on. Each of the three needs a bamboo.",
+    "source": "8b04a58c"
+  },
+  "retell/L12-um-die-ecke": {
+    "text": "You can’t get any further going straight ahead. Turn, walk round the rock to the bamboo and harvest it.",
+    "source": "7d29b646"
+  },
+  "retell/L13-bonsai-schubsen": {
+    "text": "Walk into the bonsai and it slides one square further. Stop when it is next to the rock.",
+    "source": "9c862e42"
+  },
+  "retell/L14-ueber-den-rand": {
+    "text": "The bamboo is behind you. You can also walk forwards: at the edge you come back in on the other side.",
+    "source": "732efe10"
+  },
+  "retell/L04-bluete-ablegen": {
+    "text": "Stay where you are. Plant a bamboo on your square and then stop.",
+    "source": "002b9d9a"
+  },
+  "retell/L05-bonsai-schieben": {
+    "text": "Take exactly one step forwards. As you do, you push the bonsai. Then stop.",
+    "source": "2e540f5c"
+  },
+  "retell/L47-anleitung-zwei-schritte": {
+    "text": "Two steps forwards, then stand still. Both steps fit into one rule. The guide shows you every click.",
+    "source": "3d7e4823"
+  },
+  "retell/L15-drei-schritte": {
+    "text": "Three steps forwards, then stand still. All three steps fit into one rule.",
+    "source": "f5d9e854"
+  },
+  "retell/L16-kehrtwende": {
+    "text": "The bamboo is behind you. Turn all the way round, walk two squares, harvest it and stand still.",
+    "source": "d30157e6"
+  },
+  "retell/L48-anleitung-bis-zum-felsen": {
+    "text": "Walk towards the rock. When it is right in front of you, stand still. The guide shows you how.",
+    "source": "31e8cb8f"
+  },
+  "retell/L01-vor-dem-felsen": {
+    "text": "Walk forwards as long as the way is clear. When the rock is right in front of you, stop.",
+    "source": "ea7dba2c"
+  },
+  "retell/L02-eine-bluete": {
+    "text": "Walk forwards until you are standing on the bamboo. Harvest it and stop.",
+    "source": "280095e8"
+  },
+  "retell/L06-bluete-vor-felsen": {
+    "text": "Walk until you are just in front of the rock. Plant a bamboo there and stop.",
+    "source": "47db5d29"
+  },
+  "retell/L17-bluetenreihe": {
+    "text": "Every square from you up to the rock should get a bamboo. Start with your own square.",
+    "source": "b4085c42"
+  },
+  "retell/L03-zwei-blueten": {
+    "text": "The program stops at the bamboo in front of the rock and leaves it there. Take a look with the debugger and fix one rule.",
+    "source": "d287bbe9"
+  },
+  "retell/L18-luecken-fuellen": {
+    "text": "Some bamboo is missing from the row. Only plant one where none is growing yet. Stop at the rock.",
+    "source": "5ef9ce5f"
+  },
+  "retell/L19-bis-zur-bluete-schieben": {
+    "text": "Push the bonsai up to the bamboo. Harvest the bamboo, turn round and walk back to the rock.",
+    "source": "3627e6d7"
+  },
+  "retell/L20-versteckte-bluete": {
+    "text": "The bamboo is growing under the bonsai. Without “On bamboo”, “Bonsai ahead” helps you: push the bonsai one square, harvest the bamboo, done.",
+    "source": "909313e7"
+  },
+  "retell/L49-anleitung-erst-bluete-dann-felsen": {
+    "text": "Walk past the first bamboo and stand still on the second one. The guide shows you every click.",
+    "source": "8f166aa7"
+  },
+  "retell/L08-bluete-zum-bonsai": {
+    "text": "Harvest the bamboo and take it with you. In front of the bonsai, plant the bamboo again and stand still.",
+    "source": "ad2dd792"
+  },
+  "retell/L21-um-den-felsen": {
+    "text": "A rock is in the way. Walk round it in an arc, then on to the bamboo. Harvest it and stand still.",
+    "source": "ac88b3d7"
+  },
+  "retell/L22-felsen-slalom": {
+    "text": "This time several rocks are in the way. Walk round each one and harvest the bamboo at the end.",
+    "source": "d1dfee76"
+  },
+  "retell/L07-durch-die-luecke": {
+    "text": "Walk along the rocks on your left. At the gap, turn left. Then walk on to the next rock.",
+    "source": "64a660bc"
+  },
+  "retell/L09-spiegelbild": {
+    "text": "Take your program for the row of rocks on the left. Swap left for right, in the sensor and in the turn.",
+    "source": "45d0258d"
+  },
+  "retell/L23-hin-und-her": {
+    "text": "Walk to the rock in front of you. Turn round and walk to the other rock. Stand still there.",
+    "source": "1651aab4"
+  },
+  "retell/L24-einmal-rundherum": {
+    "text": "Walk all the way round the garden once, until you are back where you started. Harvest the bamboo on the way.",
+    "source": "9622bf7e"
+  },
+  "retell/L25-die-dritte-bluete": {
+    "text": "Count the bamboos you walk over. Stand still on the third one. Don’t harvest any of them.",
+    "source": "3e57fa07"
+  },
+  "retell/L26-zweite-luecke": {
+    "text": "There are two gaps in the row of rocks on your left. Skip the first one. Go through the second one up to the rock.",
+    "source": "5ee72454"
+  },
+  "retell/L27-hin-und-zurueck": {
+    "text": "Walk to the rock and back again to your starting square. Stand still there, with the rock behind you.",
+    "source": "9f571d37"
+  },
+  "retell/L28-gerade-oder-ungerade": {
+    "text": "Harvest all the bamboos up to the rock. If there was an even number, turn left. Otherwise turn right.",
+    "source": "18ff50cd"
+  },
+  "retell/L29-an-der-wand-entlang": {
+    "text": "Follow the passage round every bend until you are standing on the bamboo. Harvest it and stand still.",
+    "source": "9e6664c1"
+  },
+  "retell/L30-labyrinth": {
+    "text": "A bamboo is growing somewhere in the maze. Find it, even if you walk into dead ends. Harvest it and stand still.",
+    "source": "5743ae01"
+  },
+  "retell/L31-garten-bepflanzen": {
+    "text": "The bed is surrounded by rocks. In the end, a bamboo should be growing on every square inside it.",
+    "source": "83e6f863"
+  },
+  "retell/L32-grosses-labyrinth": {
+    "text": "Even bigger mazes. Find the bamboo, harvest it and stand still.",
+    "source": "dc6fcc01"
+  },
+  "retell/L33-ja-oder-nein": {
+    "text": "Walk up to the rock and don’t harvest anything. If you saw a bamboo, face up. Otherwise face down.",
+    "source": "2c55e65a"
+  },
+  "retell/L34-das-erste-zeichen": {
+    "text": "Only the first square counts. If a bamboo is growing there, the answer is Yes. Otherwise No.",
+    "source": "04f1b12f"
+  },
+  "retell/L35-irgendwo-eine-bluete": {
+    "text": "Is there a bamboo anywhere in the bed? Then Yes. If the bed has no bamboo at all, then No.",
+    "source": "822c2df8"
+  },
+  "retell/L36-das-letzte-zeichen": {
+    "text": "Only the last square counts. If a bamboo is growing there, the answer is Yes. Otherwise No.",
+    "source": "24c4a7da"
+  },
+  "retell/L37-gerade-bluetenzahl": {
+    "text": "Count the bamboos: if there are 0, 2, 4 …, the answer is Yes. If there are 1, 3, 5 …, it is No.",
+    "source": "99d9724d"
+  },
+  "retell/L38-keine-zwei-luecken": {
+    "text": "If two empty squares come right after each other anywhere, the answer is No. Otherwise Yes.",
+    "source": "3858eccb"
+  },
+  "retell/L39-nur-blueten": {
+    "text": "Every square must have a bamboo, then it’s Yes. Even one gap makes it No.",
+    "source": "de9fbb38"
+  },
+  "retell/L40-genau-zwei-blueten": {
+    "text": "Exactly two bamboos in the bed give Yes. One, three or none at all give No.",
+    "source": "95350650"
+  },
+  "retell/L41-abwechselnd": {
+    "text": "Bamboo, empty, bamboo, empty … or empty, bamboo, empty … gives Yes. Two of the same side by side give No.",
+    "source": "ca7ef6d7"
+  },
+  "retell/L42-nur-die-weissen": {
+    "text": "Walk up to the rock. Harvest the golden bamboo and leave the green bamboo where it is.",
+    "source": "38578cd4"
+  },
+  "retell/L43-eine-weisse-dabei": {
+    "text": "Is there at least one golden bamboo in the bed? Then Yes. Otherwise No.",
+    "source": "56b627c9"
+  },
+  "retell/L44-nach-weiss-kein-rosa": {
+    "text": "If a green bamboo comes anywhere after a golden one, the answer is No. Otherwise Yes.",
+    "source": "d225f853"
+  },
+  "retell/L45-keine-gleichen-nachbarn": {
+    "text": "If two green or two golden bamboos are right next to each other anywhere, the answer is No. Otherwise Yes.",
+    "source": "35a464f9"
+  },
+  "retell/L46-zwei-mal-gerade": {
+    "text": "Count the green and the golden bamboos separately. If both numbers are even, the answer is Yes. Otherwise No.",
+    "source": "de7ca4f7"
+  },
+  "retell/L50-kehrtwende-einzeln": {
+    "text": "Take your program from “U-turn”. Turn the long rule into a chain with one action per rule.",
+    "source": "c0d969af"
+  },
+  "retell/L51-bluetenreihe-einzeln": {
+    "text": "A bamboo on every square up to the rock, including your starting square. One action per rule.",
+    "source": "e423d812"
+  },
+  "retell/L52-hin-und-her-einzeln": {
+    "text": "To the rock, turn round, to the other rock. Stand still there. One action per rule.",
+    "source": "8738ddda"
+  },
+  "retell/L53-umweg-einzeln": {
+    "text": "Go round the outside of the rock, then harvest the bamboo and stand still. One action per rule.",
+    "source": "af07ca0c"
+  },
+  "retell/L54-was-passiert": {
+    "text": "Read the one rule. Say beforehand where the panda ends up and which way it faces.",
+    "source": "e4682a07"
+  },
+  "retell/L55-hoert-er-auf": {
+    "text": "Where does the panda stop? And without a rock, does it stop at all?",
+    "source": "2c0cdf94"
+  },
+  "retell/L56-loch-in-der-reihe": {
+    "text": "The program forgets a square. Find the rule that is missing an action.",
+    "source": "9d411ed2"
+  },
+  "retell/L57-ergaenze-bonsai": {
+    "text": "The first state takes you to the bonsai and turns you round. Complete the two rules of the second state so that you stop on your bamboo.",
+    "source": "9cbc02e7"
+  },
+  "retell/L58-die-verflixte-dritte": {
+    "text": "The program counts wrongly when bamboos are side by side. Find the spot and fix it.",
+    "source": "3e9cf6d0"
+  },
+  "retell/L59-spur-lesen": {
+    "text": "Count the steps as you go. Keep track of which state the panda is in right now.",
+    "source": "9896f6b9"
+  },
+  "retell/L60-wie-viele-schritte": {
+    "text": "Where does the panda end up? Count the rules it uses one after another.",
+    "source": "c74db8b2"
+  },
+  "retell/L61-von-hand": {
+    "text": "For each word, look at the first square. Bamboo means Yes, otherwise No.",
+    "source": "81a80763"
+  },
+  "retell/L62-ungerade-viele": {
+    "text": "Keep the states. Just swap which state says Yes.",
+    "source": "27da62c6"
+  },
+  "retell/L63-gleich-oder-verschieden": {
+    "text": "Find a word where Mia and Ben give different answers. Or say that there isn’t one.",
+    "source": "0b631551"
+  }
+}

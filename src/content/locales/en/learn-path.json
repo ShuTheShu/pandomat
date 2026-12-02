@@ -1,0 +1,82 @@
+{
+  "chapters/kennenlernen/title": {
+    "text": "Meet the panda",
+    "source": "ed63bb7f"
+  },
+  "chapters/kennenlernen/intro": {
+    "text": "You steer the panda yourself – button by button, without any program.",
+    "source": "b44ac9c1"
+  },
+  "chapters/erste-programme/title": {
+    "text": "First programs",
+    "source": "1d2f2336"
+  },
+  "chapters/erste-programme/intro": {
+    "text": "Now you write a program, and the panda runs it on its own.",
+    "source": "e622bddd"
+  },
+  "chapters/blueten/title": {
+    "text": "Harvesting and planting bamboo",
+    "source": "dd5a8774"
+  },
+  "chapters/blueten/intro": {
+    "text": "With sensors, the panda reacts to whatever it finds.",
+    "source": "018d75ed"
+  },
+  "chapters/bonsai/title": {
+    "text": "Bonsai in a pot",
+    "source": "42aeb3f9"
+  },
+  "chapters/bonsai/intro": {
+    "text": "Bonsais can be pushed. And sometimes they hide something.",
+    "source": "182fd601"
+  },
+  "chapters/wege/title": {
+    "text": "Finding the way",
+    "source": "8e84475f"
+  },
+  "chapters/wege/intro": {
+    "text": "Detours, gaps and laps: now several states work together.",
+    "source": "f82af387"
+  },
+  "chapters/merken/title": {
+    "text": "Counting and remembering",
+    "source": "cb32f57d"
+  },
+  "chapters/merken/intro": {
+    "text": "Sensors can’t count – but states can remember things.",
+    "source": "f21ba224"
+  },
+  "chapters/labyrinthe/title": {
+    "text": "Mazes",
+    "source": "ad554c57"
+  },
+  "chapters/labyrinthe/intro": {
+    "text": "With a few clever rules, you can find your way through every one of these mazes.",
+    "source": "b31e0b82"
+  },
+  "chapters/eine-aktion/title": {
+    "text": "One action per rule",
+    "source": "e54f2308"
+  },
+  "chapters/eine-aktion/intro": {
+    "text": "Here each rule may have only one action. Is that even possible? Yes, with more states!",
+    "source": "97390e96"
+  },
+  "chapters/woerter/title": {
+    "text": "Words and languages",
+    "source": "af2880d2"
+  },
+  "chapters/woerter/intro": {
+    "text": "The panda reads a bed and says Yes or No at the end.",
+    "source": "7e198f8c"
+  },
+  "chapters/bunte-beete/title": {
+    "text": "Colourful beds",
+    "source": "1a03070e"
+  },
+  "chapters/bunte-beete/intro": {
+    "text": "Green or golden? More kinds of bamboo mean more symbols.",
+    "source": "cb5f92fd"
+  }
+}

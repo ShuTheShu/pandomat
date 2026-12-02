@@ -1,36 +1,21 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import { bootstrapAppState } from '../state/bootstrap'
-import { registerServiceWorker } from './pwa'
-import { App } from '../ui/App'
-import { ErrorBoundary, ErrorScreen } from '../ui/ErrorBoundary'
+// Entry point. The locale must be active before any module that shows text or reads content is
+// evaluated (ADR-128), so the rest of the app is imported only after it is loaded.
+import { loadLocale, startLocale } from '../state/language'
 import '../ui/styles/fonts.css'
 import '../ui/styles/tokens.css'
 import '../ui/styles/base.css'
 import '../ui/styles/controls.css'
 
-const container = document.getElementById('root')
-if (container === null) {
-  throw new Error('Root element #root is missing in index.html')
+async function start(): Promise<void> {
+  try {
+    await loadLocale(startLocale())
+  } catch (error) {
+    // A missing English chunk (e.g. an interrupted update) must not leave a blank page: German is
+    // built in.
+    console.error('Pandomat: could not load the language, starting in German', error)
+    await loadLocale('de')
+  }
+  await import('./start')
 }
 
-const root = createRoot(container)
-
-// Stored data is loaded and validated before the workspaces render (ADR-026). A failure here is a
-// programming error or a broken browser store: show it instead of a blank page.
-bootstrapAppState().then(
-  () => {
-    registerServiceWorker()
-    root.render(
-      <StrictMode>
-        <ErrorBoundary resetKey="app">
-          <App />
-        </ErrorBoundary>
-      </StrictMode>,
-    )
-  },
-  (error: unknown) => {
-    console.error('Pandomat: start-up failed', error)
-    root.render(<ErrorScreen error={error} canExport={false} />)
-  },
-)
+void start()

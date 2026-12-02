@@ -11,6 +11,7 @@ import {
   wordTestCase,
 } from '../core/level'
 import { LIMITS } from '../core/limits'
+import { t } from '../i18n'
 import {
   levelMode,
   taskType,
@@ -203,7 +204,7 @@ export function actionSequenceAutomaton(actions: readonly ActionId[]): Automaton
     startStateId: 'S1',
     states: chunks.map((_, i) => ({
       id: `S${String(i + 1)}`,
-      name: `Teil ${String(i + 1)}`,
+      name: t('program.partName', { n: i + 1 }),
       selectedSensors: [],
     })),
     transitions: chunks.map((chunk, i) => ({

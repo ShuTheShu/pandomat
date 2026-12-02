@@ -2,6 +2,10 @@
 
 Built-in levels of the learning path (`levels/builtin-levels.json`, PD-008). The learning path is in `learn-path.json`, the glossary in `glossary.json`. The introduction pages before levels with something new come from `lessons.json` (PD-016, ADR-046): title, introduction and sections with example programs and „Probier es aus“ (Try it out) tasks. `tests/golden/lessons.test.ts` checks them. Read-only; solvability is checked in CI with the unshipped reference automata from `fixtures/levels/` (PD-003). May import only types from `core/` (ADR-019).
 
+## Translations (ADR-128)
+
+`locales/en/<file>.json` holds the English text of every display text of these files, keyed by its path and stamped with a hash of the German text it was made from. After changing or adding a German text, run `pnpm i18n:content` (lists missing and stale entries), `pnpm i18n:content template <dir>` (writes them out), translate with the terms of `src/i18n/locales/en.json`, and `pnpm i18n:content apply <dir>`. `tests/i18n/english.test.ts` fails until every text is translated.
+
 ## Task types (PD-034)
 
 Most levels ask the learner to build a program from an empty table. The first wave of the further task types (ADR-096 to ADR-101) adds:

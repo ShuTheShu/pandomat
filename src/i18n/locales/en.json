@@ -1,0 +1,1575 @@
+{
+  "app": {
+    "title": "Pandomat",
+    "tagline": "Programming with automata",
+    "wordmarkStart": "Pando",
+    "wordmarkEnd": "mat",
+    "slogan": "If … then … Panda!",
+    "mainNavigation": "Main navigation",
+    "menu": "Menu"
+  },
+  "errorScreen": {
+    "title": "Oops, something went wrong here",
+    "text": "This page couldn’t be shown. Your saved work is not lost. Go to the start page or reload the page. To be on the safe side, you can export a backup.",
+    "startText": "Pandomat couldn’t start. Reload the page. If that doesn’t help, ask a teacher or your parents.",
+    "home": "To the start page",
+    "reload": "Reload page",
+    "details": "Technical details"
+  },
+  "ui": {
+    "wheelHint": "To zoom, hold down Ctrl (⌘) and turn the mouse wheel – or use the magnifying glass buttons.",
+    "quoted": "“{text}”"
+  },
+  "foundation": {
+    "statusHeading": "How does Pandomat work?",
+    "statusText": "The panda can walk, turn, and harvest or plant bamboo. With sensors it notices what is around it. You write rules for it, and it carries them out step by step. Everything stays on this device and works without the internet too.",
+    "privacyNote": "Pandomat works without an account, cloud or telemetry."
+  },
+  "navigation": {
+    "learn": "Learn",
+    "book": "Handbook",
+    "create": "Create level",
+    "projects": "Projects",
+    "settings": "Settings and help",
+    "home": "Start",
+    "sandboxWorld": "Sandbox"
+  },
+  "runError": {
+    "at": "Step {step}",
+    "atAction": "Step {step}, {rule}, action {n} “{action}”"
+  },
+  "diagnostic": {
+    "BLOCKED_BY_ROCK": {
+      "title": "Rock in the way",
+      "detail": "{at}: The panda can’t go forward: there is a rock on square ({x} | {y})."
+    },
+    "CANNOT_PUSH_BONSAI": {
+      "title": "The bonsai can’t be pushed",
+      "detail": "{at}: The bonsai can’t be pushed onto square ({x} | {y}) because something is already there."
+    },
+    "NO_BLOSSOM_HERE": {
+      "title": "No bamboo here",
+      "detail": "{at}: There is no bamboo growing on square ({x} | {y}) for the panda to harvest."
+    },
+    "BLOSSOM_ALREADY_PRESENT": {
+      "title": "A bamboo is already growing here",
+      "detail": "{at}: A bamboo is already growing on square ({x} | {y}); each square can have at most one bamboo."
+    },
+    "NO_MATCHING_TRANSITION": {
+      "title": "No matching rule",
+      "detail": "Step {step}: In state {stateId}, no rule matches the current sensor values. Add a rule for this situation."
+    },
+    "AMBIGUOUS_TRANSITION": {
+      "title": "More than one rule fits",
+      "detail": "Step {step}: In state {stateId}, several rules fit at the same time ({transitionIds})."
+    },
+    "LIMIT_EXCEEDED": {
+      "title": "Limit exceeded",
+      "detail": "The allowed limit of {max} has been reached or exceeded."
+    },
+    "START_STATE_UNKNOWN": {
+      "title": "Start state missing",
+      "detail": "The start state {stateId} doesn’t exist. Choose an existing state as the start."
+    },
+    "RESERVED_STATE_ID": {
+      "title": "Reserved ID",
+      "detail": "The ID STOP is reserved for the stop state."
+    },
+    "DUPLICATE_STATE_ID": {
+      "title": "State twice",
+      "detail": "This state ID appears more than once."
+    },
+    "DUPLICATE_TRANSITION_ID": {
+      "title": "Rule twice",
+      "detail": "This rule ID appears more than once."
+    },
+    "TRANSITION_FROM_STOP": {
+      "title": "Rule after the stop",
+      "detail": "No rules may start from the stop state."
+    },
+    "TRANSITION_FROM_UNKNOWN": {
+      "title": "Rule from an unknown state",
+      "detail": "The rule starts in a state that doesn’t exist ({stateId})."
+    },
+    "TRANSITION_TO_UNKNOWN": {
+      "title": "Unknown next state",
+      "detail": "The rule leads to a state that doesn’t exist ({stateId})."
+    },
+    "CONDITION_ON_UNSELECTED_SENSOR": {
+      "title": "Condition on an inactive sensor",
+      "detail": "The rule checks a sensor that isn’t selected in this state."
+    },
+    "CONDITION_MISSING_SENSOR": {
+      "title": "Condition incomplete",
+      "detail": "The rule doesn’t set “yes”, “no” or “any” for every selected sensor."
+    },
+    "EXCLUSIVE_SENSORS": {
+      "title": "“On bamboo” and “Bamboo?” together",
+      "detail": "A state picks either “On bamboo” or “Bamboo?”. Both ask about the bamboo under the panda. Untick one of them."
+    },
+    "DUPLICATE_SENSOR": {
+      "title": "Sensor selected twice",
+      "detail": "The state selects a sensor more than once."
+    },
+    "OVERLAPPING_TRANSITIONS": {
+      "title": "Rules overlap",
+      "detail": "{first} and {second} can both fit at the same time. In every situation only one rule may fit."
+    },
+    "MULTIPLE_ACTIONS": {
+      "title": "More than one action",
+      "detail": "This rule has {count} actions; only one is allowed. Split it into single steps: each action then gets its own state."
+    },
+    "SENSOR_NOT_AVAILABLE": {
+      "title": "This sensor isn’t available here",
+      "detail": "In this level the panda doesn’t have the sensor {sensor}. Untick {sensor} in this state."
+    },
+    "INCOMPLETE_COVERAGE": {
+      "title": "A rule is missing",
+      "detail": "Some cases have no rule."
+    },
+    "UNREACHABLE_STATE": {
+      "title": "State can’t be reached",
+      "detail": "This state is never reached from the start state."
+    },
+    "STOP_UNREACHABLE": {
+      "title": "Program never ends",
+      "detail": "No reachable rule leads to the stop state. The program can’t end normally."
+    },
+    "DUPLICATE_STATE_NAME": {
+      "title": "Name used twice",
+      "detail": "Two states have the same name."
+    },
+    "WORLD_SIZE_OUT_OF_RANGE": {
+      "title": "Garden size not allowed",
+      "detail": "The garden is {width} × {height} squares; {min} to {max} squares per side are allowed."
+    },
+    "OBJECT_OUT_OF_BOUNDS": {
+      "title": "Object outside the garden",
+      "detail": "An object at ({x} | {y}) is outside the garden."
+    },
+    "DUPLICATE_OBJECT": {
+      "title": "Object twice",
+      "detail": "The same object is on square ({x} | {y}) more than once."
+    },
+    "OVERLAP_PANDA_ROCK": {
+      "title": "Panda on a rock",
+      "detail": "The panda and a rock can’t be on the same square ({x} | {y})."
+    },
+    "OVERLAP_PANDA_BONSAI": {
+      "title": "Panda on a bonsai",
+      "detail": "The panda and a bonsai can’t be on the same square ({x} | {y})."
+    },
+    "OVERLAP_ROCK_BONSAI": {
+      "title": "Bonsai on a rock",
+      "detail": "A rock and a bonsai can’t be on the same square ({x} | {y})."
+    },
+    "OVERLAP_ROCK_BLOSSOM": {
+      "title": "Bamboo on a rock",
+      "detail": "No bamboo can grow under a rock (square ({x} | {y}))."
+    },
+    "NO_MAIN_TEST_CASE": {
+      "title": "Main garden missing",
+      "detail": "The level needs exactly one main garden."
+    },
+    "MULTIPLE_MAIN_TEST_CASES": {
+      "title": "Several main gardens",
+      "detail": "The level has {count} main gardens; exactly one is allowed."
+    },
+    "MAIN_TEST_CASE_NOT_REQUIRED": {
+      "title": "Main garden not required",
+      "detail": "The main garden must always be passed."
+    },
+    "DUPLICATE_TEST_CASE_ID": {
+      "title": "Test garden twice",
+      "detail": "This test garden’s ID appears more than once."
+    },
+    "MISSING_HALTED_NORMALLY": {
+      "title": "Normal end missing",
+      "detail": "Every test garden must include the criterion “Program ends normally”."
+    },
+    "CRITERION_OUT_OF_BOUNDS": {
+      "title": "Goal outside the garden",
+      "detail": "A success criterion points to square ({x} | {y}), which is outside the garden."
+    },
+    "CONFLICTING_CRITERIA": {
+      "title": "Goals that contradict each other",
+      "detail": "The success criteria ask for different positions or facings of the panda at the same time."
+    },
+    "FILE_TOO_LARGE": {
+      "title": "File too big",
+      "detail": "The file is bigger than allowed and won’t be opened."
+    },
+    "INVALID_JSON": {
+      "title": "File can’t be read",
+      "detail": "The file doesn’t contain valid JSON."
+    },
+    "JSON_TOO_DEEP": {
+      "title": "File nested too deeply",
+      "detail": "The file is nested too deeply and is refused for safety reasons."
+    },
+    "UNKNOWN_FORMAT": {
+      "title": "Unknown format",
+      "detail": "The file isn’t a Pandomat file or has an unknown format."
+    },
+    "UNSUPPORTED_SCHEMA_VERSION": {
+      "title": "File version too new",
+      "detail": "The file comes from a newer version of Pandomat and can’t be opened."
+    },
+    "SCHEMA_VIOLATION": {
+      "title": "Invalid file content",
+      "detail": "The file doesn’t have the expected structure (at: {path})."
+    },
+    "CANNOT_REMOVE_LAST_STATE": {
+      "title": "Last state",
+      "detail": "A program needs at least one state. Add another state first."
+    },
+    "ACCEPTOR_SENSOR_NOT_ALLOWED": {
+      "title": "An acceptor only reads the symbol",
+      "detail": "Every state of an acceptor reads exactly one sensor: the symbol under the panda."
+    },
+    "ACCEPTOR_ACTION_NOT_ALLOWED": {
+      "title": "Reading means forward",
+      "detail": "Every rule of an acceptor has exactly the action “Forward”. There are no other actions here."
+    },
+    "ACCEPTOR_STOP_NOT_ALLOWED": {
+      "title": "No stop in an acceptor",
+      "detail": "An acceptor doesn’t halt with “Stop”. It reads the word to the end."
+    },
+    "ACCEPTING_ON_MEALY": {
+      "title": "Yes states only in acceptors",
+      "detail": "Only acceptors have yes states. This state belongs to an ordinary program."
+    },
+    "SYMBOL_NOT_IN_ALPHABET": {
+      "title": "This symbol never comes up",
+      "detail": "The symbol “{symbol}” doesn’t exist in this level. So this rule is never used."
+    },
+    "ACCEPTOR_INCOMPLETE": {
+      "title": "A rule is missing",
+      "detail": "In {stateId} there is no rule for the symbol “{symbol}”. What should happen then?"
+    },
+    "END_OF_WORD_UNDECIDED": {
+      "title": "End of word still open",
+      "detail": "In {stateId} it isn’t decided yet whether the end of the word means Yes or No."
+    },
+    "NO_ACCEPTING_STATE": {
+      "title": "No yes state",
+      "detail": "No reachable state says Yes. So your automaton always says No."
+    },
+    "AUTOMATON_KIND_MISMATCH": {
+      "title": "Program doesn’t fit the level",
+      "detail": "Acceptors and ordinary programs are different kinds. This level needs the other kind."
+    },
+    "ACCEPTOR_SPEC_MISMATCH": {
+      "title": "Language details don’t fit",
+      "detail": "An acceptor level needs an alphabet, a help stage and example words. Other levels don’t have these."
+    },
+    "DUPLICATE_WORD": {
+      "title": "Word twice",
+      "detail": "This example word is already in the list."
+    },
+    "WORD_SYMBOL_NOT_IN_ALPHABET": {
+      "title": "Symbol not in the alphabet",
+      "detail": "The example word contains a symbol that isn’t part of the level’s alphabet."
+    },
+    "NO_POSITIVE_EXAMPLE": {
+      "title": "No yes example",
+      "detail": "No example word belongs to the language. Add a word whose expected answer is Yes."
+    },
+    "NO_NEGATIVE_EXAMPLE": {
+      "title": "No no example",
+      "detail": "Every example word belongs to the language. Add a word whose expected answer is No."
+    },
+    "UNDECIDED_AT_END_OF_WORD": {
+      "title": "Word over, answer open",
+      "detail": "Step {step}: The word has ended. In {stateId} it isn’t decided yet whether that means Yes or No."
+    },
+    "TASK_SPEC_MISMATCH": {
+      "title": "Parts of the task don’t match",
+      "detail": "Part of the task doesn’t fit the kind of level ({part}). Check the start program, locks, questions and the two automata."
+    },
+    "START_KIND_MISMATCH": {
+      "title": "Wrong kind of program",
+      "detail": "The given program ({part}) doesn’t fit the level: an acceptor level needs an acceptor, a program level needs a panda program."
+    },
+    "LOCK_TARGET_MISSING": {
+      "title": "Lock without a target",
+      "detail": "Some locked parts don’t exist in the start program: {ids}."
+    },
+    "QUESTION_TARGET_MISSING": {
+      "title": "Question without a garden",
+      "detail": "Question {question} needs an existing test garden or an existing example word. For “After step …” it also needs a step number (1 to 30)."
+    },
+    "QUESTION_UNDEFINED": {
+      "title": "Question has no answer",
+      "detail": "There is no certain answer to question {question}. Maybe the run doesn’t stop or ends too early. For “Never stops” the run must repeat itself before the step limit. Otherwise, raise the step limit."
+    },
+    "START_ALREADY_SOLVES": {
+      "title": "Start program already solves everything",
+      "detail": "The start program already passes all test gardens. For “Find the bug” and “Complete the program” it must still fail."
+    },
+    "LOCKED_PART_CHANGED": {
+      "title": "Locked part changed",
+      "detail": "This part is locked and must stay as it is in the start program. “Undo” takes you back."
+    },
+    "TOO_MANY_STATES": {
+      "title": "Too many states",
+      "detail": "Your program has {actual} states. At most {max} are allowed. Combine some states."
+    },
+    "READ_ONLY_PROGRAM": {
+      "title": "Read only",
+      "detail": "You can only read this program here, not change it."
+    },
+    "ALL_CASES_HAVE_RULES": {
+      "title": "Every case already has a rule",
+      "detail": "Every rule of this state already does something. Choose a different next state for one of the rules."
+    }
+  },
+  "home": {
+    "worldEditorHeading": "Sandbox",
+    "worldEditorText": "Design your own garden, program the panda as an automaton and follow every step in the debugger.",
+    "worldEditorLink": "Open sandbox",
+    "unknownRoute": "This page doesn’t exist. You’re back on the start page.",
+    "learnHeading": "Learn",
+    "learnText": "Follow the garden path from level to level: first you steer the panda yourself, then you program it as an automaton. Hints help when you get stuck.",
+    "learnLink": "Open learning path",
+    "continue": "Continue: Level {n} “{title}”",
+    "start": "Let’s go: Level {n} “{title}”",
+    "withLesson": "First there is a short introduction.",
+    "continueChapter": "Chapter {n}: {title}",
+    "allDone": "All done! To the learning path",
+    "createHeading": "Create level",
+    "createText": "Design your own tasks with several test gardens – no sign-in, for everyone.",
+    "createLink": "Create level"
+  },
+  "direction": {
+    "north": "up",
+    "east": "right",
+    "south": "down",
+    "west": "left"
+  },
+  "worldEditor": {
+    "heading": "Design a garden",
+    "tools": "Tool",
+    "tool": {
+      "panda": "Place panda",
+      "rock": "Rock",
+      "bonsai": "Bonsai",
+      "blossom": "Green bamboo",
+      "erase": "Remove",
+      "pan": "Move view",
+      "whiteBlossom": "Golden bamboo"
+    },
+    "pandaGroup": "Turn panda",
+    "rotateLeft": "Turn panda left",
+    "rotateRight": "Turn panda right",
+    "editGroup": "Edit",
+    "undo": "Undo",
+    "redo": "Redo",
+    "worldGroup": "Garden",
+    "grid": "Show grid",
+    "resize": "Change size …",
+    "newWorld": "New garden …",
+    "size": "Size: {width} × {height}",
+    "viewLabel": "Garden with {width} × {height} squares. Arrow keys move the highlight, Enter or Space uses the tool, plus and minus zoom, 0 shows the whole garden.",
+    "zoomGroup": "View",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "zoomFit": "Whole view",
+    "loading": "Loading graphics …",
+    "renderFailed": "The garden couldn’t be drawn. The list of objects still shows all of it.",
+    "torusHint": "This garden has no walls: if you go out on the right, you come back in on the left, and it’s the same for top and bottom. The pale squares at the edge show the opposite side.",
+    "cellDescription": "Square ({x} | {y}): {content}",
+    "cellEmpty": "empty",
+    "content": {
+      "panda": "panda facing {direction}",
+      "rock": "rock",
+      "bonsai": "bonsai",
+      "blossom": "bamboo",
+      "whiteBlossom": "golden bamboo"
+    },
+    "dismiss": "Close hint",
+    "objectsHeading": "Objects in the garden",
+    "objectsPanda": "Panda on square ({x} | {y}), facing {direction}",
+    "objectsRocks_one": "{count} rock",
+    "objectsRocks_other": "{count} rocks",
+    "objectsBonsais_one": "{count} bonsai",
+    "objectsBonsais_other": "{count} bonsais",
+    "objectsBlossoms_one": "{count} bamboo",
+    "objectsBlossoms_other": "{count} bamboos",
+    "cellList": "Squares: {cells}",
+    "dialog": {
+      "resizeTitle": "Change garden size",
+      "newTitle": "New garden",
+      "width": "Width",
+      "height": "Height",
+      "sizeHelp": "{min} to {max} squares per side are allowed.",
+      "removed_one": "{count} object will be removed.",
+      "removed_other": "{count} objects will be removed.",
+      "pandaMoved": "The panda will be moved to square ({x} | {y}).",
+      "newWarning": "The current garden will be replaced by an empty garden. You can undo this.",
+      "apply": "Apply",
+      "cancel": "Cancel"
+    },
+    "exportWorld": "Export garden",
+    "exportFileTitle": "my-garden",
+    "importWorld": "Import garden",
+    "objectsWhiteBlossoms_one": "including {count} golden bamboo",
+    "objectsWhiteBlossoms_other": "including {count} golden bamboos"
+  },
+  "help": {
+    "summary": "Help: how to build a program",
+    "intro": "A program tells the panda step by step what to do. It is made of states and rules. At every step, the panda looks in its current state for the rule that fits and carries it out.",
+    "stateHeading": "State – what is the panda doing right now?",
+    "stateWhat": "A state is like one part of the task, for example “Find bamboo” or “go back”. The program begins in the start state and ends in the state “Stop”.",
+    "whenNewState": "When do you need a new state?",
+    "stateWhy": "When the panda has to remember something, for example “I’ve already got the first bamboo”. Or when it should do several actions one after another: each rule does only one action.",
+    "stateHow": "Use “Add state” to make one. Give it a name that says what the panda does in it.",
+    "ruleHeading": "Rule – if …, then …",
+    "ruleWhat": "A rule belongs to a state. It says what the panda does in a particular situation. Read it like a sentence:",
+    "if": "If",
+    "then": "then",
+    "next": "continue with",
+    "exampleCondition": "Rock ahead: no",
+    "exampleAction": "Forward",
+    "exampleTarget": "“Walk”",
+    "whenNewRule": "When do you need a new rule?",
+    "ruleWhy": "For every situation in which the panda should react differently in this state. How many situations there are depends on the sensors you choose for the state.",
+    "stepsTable": "How it works in the table",
+    "stepsGraph": "How it works in the graph",
+    "stepSensors": "Choose the sensors for a state that the panda should pay attention to. Without a sensor, a rule always applies.",
+    "stepAddRule": "Click “Add rule to …”. Each row of the table is a rule.",
+    "stepConditions": "For each sensor, set when the rule fits: yes, no or any.",
+    "stepAction": "Click “+ Action” and then the panda’s actions, in order. If you tap an action, you can move, change or remove it.",
+    "stepTarget": "Choose the next state: that’s where the panda carries on in the next step. “Stop” ends the program.",
+    "stepTest": "Test your program and go through it step by step with “Single step”. The rule that was just used is highlighted.",
+    "graphStepSelect": "Each circle is a state, each arrow a rule. Click on one to edit it on the right.",
+    "graphStepConnect": "Drag from the dot on the edge of a state to another state (or to itself). This makes a new rule.",
+    "graphStepEdit": "Set the conditions, action and next state in the editing area.",
+    "glossaryLink": "The glossary under “Settings and help” explains all the special words.",
+    "close": "Close help"
+  },
+  "program": {
+    "defaultStateName": "State {n}",
+    "addState": "Add state",
+    "stateName": "Name",
+    "stateNameFor": "Name of “{state}”",
+    "start": "Start",
+    "isStart": "Start state",
+    "sensorsOf": "Active sensors of “{state}”",
+    "exclusiveSensor": "Can’t be chosen together with “{other}”.",
+    "exclusiveSensorHint": "“{first}” or “{second}”: a state takes only one of the two.",
+    "deleteStateLabel": "Delete “{state}”",
+    "addRuleTo": "Add rule to “{state}”",
+    "rule": "Rule {n}",
+    "ruleIn": "Rule {n} in “{state}”",
+    "rulesCaption": "Rules of “{state}”",
+    "arrange": "Arrange automatically",
+    "arrangeHint": "Rearranges the diagram: the start state is on the left, rules lead to the right, no line runs through a state. Until you move a state, it rearranges itself after every change.",
+    "addStateHint": "A new state helps when the panda should remember something or do several actions one after another.",
+    "columnRule": "Rule",
+    "columnActions": "Action",
+    "columnTarget": "Next state",
+    "conditionFor": "{sensor} for {rule}",
+    "targetFor": "Next state for {rule}",
+    "continueWith": "continue with",
+    "noActions": "no action",
+    "addActionFor": "Another action for {rule}",
+    "addFirstActionFor": "Action for {rule}",
+    "missingCase": "What should the panda do in “{state}” for “{case}”? There is no rule for that yet.",
+    "missingCaseMore_one": "What should the panda do in “{state}” for “{case}”? There is no rule for that yet – nor for one more case.",
+    "missingCaseMore_other": "What should the panda do in “{state}” for “{case}”? There is no rule for that yet – nor for {count} more cases.",
+    "missingAllRules": "“{state}” still needs a rule.",
+    "addAction": "Action",
+    "appendActionTo": "Add action to {rule}",
+    "appendDone": "Done",
+    "actionAppended": "{action} added. Now {count} actions.",
+    "removeAction": "remove",
+    "actionTile": "Action {n} of {rule}: {action}",
+    "actionTools": "“{action}” (action {n}) of {rule}",
+    "moveLeft": "move left",
+    "moveRight": "move right",
+    "changeAction": "change",
+    "changeActionTo": "Change to",
+    "actionShort": {
+      "move": "Forward",
+      "turnLeft": "Left",
+      "turnRight": "Right",
+      "pickBlossom": "Harvest",
+      "placeBlossom": "Plant"
+    },
+    "tooManyActions": "This rule has {count} actions. Only one action per rule is allowed here.",
+    "splitActions": "Split into single steps",
+    "splitActionsFor": "Split {rule} into single steps",
+    "splitStateName": "{state} · Step {n}",
+    "stop": "Stop",
+    "noRules": "No rule yet.",
+    "always": "always",
+    "active": "active",
+    "lastRule": "last used",
+    "failedRule": "this is where it went wrong",
+    "failedAction": "didn’t work",
+    "diagnosticsHeading": "Notes on the program",
+    "noDiagnostics": "No errors or warnings.",
+    "errors_one": "{count} error",
+    "errors_other": "{count} errors",
+    "warnings_one": "{count} warning",
+    "warnings_other": "{count} warnings",
+    "error": "Error",
+    "warning": "Warning",
+    "show": "Show",
+    "graphLabel": "State diagram of the program. You can reach states and rules with the Tab key.",
+    "selectHint": "Select a state or a rule to edit it. You can also make new rules by dragging from the dot on the right edge of a state to another state.",
+    "stateDetails": "Edit state",
+    "ruleDetails": "Edit rule",
+    "ruleFrom": "{rule}, from “{state}”",
+    "closeDetails": "Clear selection",
+    "trapStateName": "Trap",
+    "sensors": "Sensors",
+    "newStateTarget": "+ New state",
+    "partName": "Part {n}"
+  },
+  "programLocks": {
+    "locked": "locked",
+    "changed": "changed",
+    "readOnlyNote": "View only: this program is given.",
+    "withLocked": "{text}, locked",
+    "ruleSentence": "Rule {n} of “{state}”: if {conditions}, then {actions}, continue with “{target}”",
+    "ruleSentenceAlways": "Rule {n} of “{state}”: always {actions}, continue with “{target}”",
+    "conditionPart": "{sensor}: {value}",
+    "and": " and ",
+    "sensorList": "Sensors: {sensors}",
+    "showRules": "Show rules",
+    "hideRules": "Hide rules",
+    "stateDetails": "View state",
+    "ruleDetails": "View rule",
+    "selectHint": "Select a state or a rule to look at it more closely.",
+    "cellText": "{cell}: {value}",
+    "notAccepting": "not a yes state"
+  },
+  "sandbox": {
+    "heading": "Sandbox",
+    "views": "Sandbox views",
+    "view": {
+      "world": "Garden",
+      "table": "Table",
+      "graph": "Graph",
+      "debugger": "Debugger"
+    },
+    "programHeading": "Program",
+    "programViews": "Program view"
+  },
+  "sensor": {
+    "rockFront": "Rock ahead",
+    "rockLeft": "Rock left",
+    "rockRight": "Rock right",
+    "bonsaiFront": "Bonsai ahead",
+    "onBlossom": "On bamboo",
+    "blossomKind": "Bamboo?"
+  },
+  "action": {
+    "move": "Forward",
+    "turnLeft": "Turn left",
+    "turnRight": "Turn right",
+    "pickBlossom": "Harvest bamboo",
+    "placeBlossom": "Plant bamboo"
+  },
+  "condition": {
+    "true": "yes",
+    "false": "no",
+    "any": "any",
+    "none": "none",
+    "pink": "green",
+    "white": "golden"
+  },
+  "simulation": {
+    "heading": "Simulation and debugger",
+    "controls": "Controls",
+    "play": "Start",
+    "resume": "Continue",
+    "pause": "Pause",
+    "step": "Single step",
+    "stepBack": "Step back",
+    "stop": "Stop",
+    "reset": "Reset",
+    "speed": "Speed",
+    "speeds": {
+      "slow": "slow",
+      "normal": "normal",
+      "fast": "fast",
+      "veryFast": "very fast",
+      "max": "maximum (no animation)"
+    },
+    "maxSteps": "Step limit",
+    "history": "History",
+    "historyValue": "Step {step} of {total}",
+    "status": {
+      "none": "Not started yet",
+      "ready": "Ready",
+      "running": "Running",
+      "paused": "Paused",
+      "haltedNormally": "Ended normally – Stop reached",
+      "stoppedByUser": "Stopped manually",
+      "error": "Error",
+      "stepLimitExceeded": "Step limit reached – no normal end"
+    },
+    "statusLabel": "Status",
+    "verdict": {
+      "pass": "Solved",
+      "fail": "Goal not reached",
+      "wordPass": "Answer is right",
+      "wordFail": "Answer is wrong",
+      "limit": "Too many steps",
+      "error": "Error: {problem}"
+    },
+    "stepShort": "Step {step}",
+    "more": "More",
+    "less": "Less",
+    "discarded": "Program or garden changed: the debugger starts again from the beginning.",
+    "stepLabel": "Step",
+    "stepValue": "{step} of at most {max}",
+    "stateLabel": "State",
+    "pandaLabel": "Panda",
+    "pandaValue": "Square ({x} | {y}), facing {direction}",
+    "lastRule": "Last rule",
+    "failedRule": "Rule with the error",
+    "failedAction": "“{action}” didn’t work",
+    "none": "none yet",
+    "sensorsRead": "Sensors read",
+    "sensorValue": "{sensor}: {value}",
+    "actionsExecuted": "Actions carried out",
+    "cannotStart": "The simulation can’t start:",
+    "banner": "Simulation: the garden shows the current step. To edit the garden, reset the simulation.",
+    "worldLabel": "Simulated garden with {width} × {height} squares. Arrow keys move the highlight so you can look at squares.",
+    "practiceBanner": "Direct control: you are steering a practice copy of the garden. Reset brings back the beginning.",
+    "directHeading": "Steer the panda directly",
+    "directHelp": "Try out the actions one at a time. The real garden stays unchanged.",
+    "directDisabled": "Direct control is locked during a simulation. Reset the simulation.",
+    "directCount": "Actions carried out in the practice copy: {count}",
+    "directAction": "{action} – do it now"
+  },
+  "graph": {
+    "nodeDescription": "Select with Space or Enter, move with the arrow keys.",
+    "nodeDescriptionKeyboardDisabled": "State in the diagram.",
+    "edgeDescription": "Rule in the diagram. Select with Space or Enter.",
+    "controls": "Diagram view",
+    "zoomIn": "Zoom in on diagram",
+    "zoomOut": "Zoom out of diagram",
+    "fitView": "Show whole diagram",
+    "interactive": "Lock or unlock editing",
+    "handle": "Connection point: drag to another state to make a rule",
+    "nodeMovedUp": "State moved up",
+    "nodeMovedDown": "State moved down",
+    "nodeMovedLeft": "State moved left",
+    "nodeMovedRight": "State moved right",
+    "stopNode": "Stop state"
+  },
+  "levelEditor": {
+    "newLevelTitle": "New level",
+    "mainWorldName": "Main garden",
+    "copyTitle": "Copy of {title}",
+    "heading": "Edit level: {title}",
+    "backToList": "To the list of your own levels",
+    "builtInReadOnly": "Built-in levels are read-only. Copy it to edit your own version.",
+    "revision": "Revision {revision}",
+    "tryOut": "Try it out",
+    "taskHeading": "Task",
+    "title": "Title",
+    "description": "Task description",
+    "difficulty": "Difficulty",
+    "hints": "Hints (one per line)",
+    "worldsHeading": "Test gardens",
+    "editWorld": "Edit “{world}”",
+    "worldName": "Name of the test garden",
+    "required": "Required garden",
+    "duplicateWorld": "Duplicate “{world}”",
+    "copyOf": "Copy of {world}",
+    "removeWorld": "Delete “{world}”",
+    "addWorld": "Add test garden",
+    "newWorldName": "Test garden {n}",
+    "criteriaHeading": "Goals for “{world}”",
+    "fixedCriterion": "(always required)",
+    "criterionType": "Kind of goal {n}",
+    "coordX": "x (column)",
+    "coordY": "y (row)",
+    "direction": "Direction",
+    "removeCriterion": "Remove goal “{goal}”",
+    "addCriterion": "Add goal",
+    "checkHeading": "Level check",
+    "valid": "The level is valid.",
+    "export": "Export level",
+    "versions": "Earlier version",
+    "story": "Panda’s line (optional, shown above the task)",
+    "mode": "Way to solve it",
+    "oneActionPerRule": "Only one action per rule (action sequences become chains of states)",
+    "allowedSensors": "Sensors in this level (without a tick, the level doesn’t offer the sensor)",
+    "modeProgram": "Write a program",
+    "modeDirect": "Steer the panda directly (difficulty 0)",
+    "modeAcceptor": "Recognise a language (acceptor)",
+    "blossomKind": "Kind",
+    "anyBlossom": "any kind",
+    "task": {
+      "heading": "Kind of task",
+      "choice": "What do the learners do?",
+      "build": "Build a program (empty)",
+      "fix": "Find the bug (start program with a bug)",
+      "complete": "Complete the program (start program with a gap)",
+      "continue": "Keep building (program from an earlier level)",
+      "predict": "What happens? (predict)",
+      "distinguish": "Same or different? (two acceptors)",
+      "startProgram": "Start program",
+      "givenProgram": "Given program",
+      "programN": "Automaton {n}",
+      "takeOver": "Take program from",
+      "choose": "– Choose project –",
+      "takeOverNone": "No saved program of this kind yet. Build one in the sandbox or under “Try it out”.",
+      "programSummary": "Now: {states} states, {rules} rules.",
+      "fromLevel": "Builds on level",
+      "fromLevelNone": "– Choose level –",
+      "editable": "Allowed changes (nothing chosen: everything allowed)",
+      "lockStates": "Locked states",
+      "lockState": "Lock state “{state}”",
+      "maxStates": "At most this many states (empty: no limit)",
+      "offerSplit": "Offer “Split into single steps”",
+      "questions": "Questions",
+      "questionKind": "Kind of question {n}",
+      "questionWorld": "Test garden or word for question {n}",
+      "questionStep": "Step for question {n}",
+      "answer": "Answer: {answer}",
+      "addQuestion": "Add question",
+      "removeQuestion": "Remove question {n}",
+      "name": "Name of automaton {n}",
+      "same": "Both say the same about every word.",
+      "shortest": "Shortest word with a difference: {word}",
+      "confirmChange": "The start program, locks, questions or automata of the current task will be lost. Switch anyway?",
+      "kind": {
+        "endCell": "Square at the end",
+        "endFacing": "Facing at the end",
+        "outcome": "How does the run end?",
+        "endState": "State at the end",
+        "stateAfter": "State after a step",
+        "steps": "Number of steps",
+        "blossomsLeft": "Bamboos at the end",
+        "failingWorld": "Which test gardens fail?",
+        "verdict": "What does the automaton say?",
+        "belongs": "Does the word belong to the language?"
+      }
+    }
+  },
+  "learn": {
+    "heading": "Learn",
+    "intro": "Follow the garden path: before anything new there is an introduction with a book symbol, then comes the level with the task. At first you steer the panda yourself, then you write programs for it. Branches with a puzzle piece are optional puzzle levels. All levels are open at any time.",
+    "restartIntro": "Tour: how the help works",
+    "pathHeading": "Learning path",
+    "legend": {
+      "label": "Key",
+      "lesson": "Introduction: read and try things out, nothing is checked",
+      "level": "Level: solve a task and have it checked",
+      "optional": "Puzzle level: optional and harder"
+    },
+    "pathProgress": "{done} of {total} levels completed",
+    "customHeading": "Your own levels",
+    "noCustom": "You don’t have any levels of your own yet.",
+    "toCreate": "Create level",
+    "difficulty": "Difficulty {n} of 5",
+    "status": {
+      "notStarted": "Not started yet",
+      "inProgress": "In progress",
+      "completed": "Completed ✓"
+    },
+    "newVersion": "New version available – solve it again.",
+    "unconfirmed": "Not confirmed as solvable",
+    "confirmed": "Confirmed as solvable (the reference solution passes all required gardens)",
+    "unknownLevel": "This level doesn’t exist (any more).",
+    "backToList": "To the level overview",
+    "taskHeading": "Task",
+    "worldsHeading": "Test gardens",
+    "mainWorld": "Main garden",
+    "optionalWorld": "optional extra garden",
+    "steps_one": "after {count} step",
+    "steps_other": "after {count} steps",
+    "notMet": "Not done yet: {goal}",
+    "debug": "Debug “{world}”",
+    "completed": "Your program passes all required gardens. Your progress is saved.",
+    "useAsReference": "Use as reference solution",
+    "hintLabel": "Hint {n}:",
+    "testControls": "Check test garden",
+    "testThisWorld": "Test “{world}”",
+    "stepCounter_one": "Step {count}",
+    "stepCounter_other": "Step {count}",
+    "tabStatus": {
+      "pass": "passed",
+      "fail": "not passed",
+      "open": "not tested yet"
+    },
+    "result": {
+      "passTitle": "Passed!",
+      "partialTitle": "Not quite yet!",
+      "passText": "The panda solved “{world}” {steps} and stopped normally.",
+      "failTitle": "Nearly!",
+      "failText": "The panda stopped {steps}, but hasn’t reached all the goals yet.",
+      "limitText": "After {max} steps the panda is still on the move and falls asleep from tiredness. Does a rule lead to the stop state?",
+      "errorText": "The run stopped with an error. In the debugger you can see at which step.",
+      "failTextDirect": "You stopped {steps}, but haven’t reached all the goals yet. “Start again” takes you back to the beginning.",
+      "passTextDirect": "You solved “{world}” {steps}.",
+      "errorTitle": "Ouch!",
+      "limitTitle": "Phew, that’s taking too long!",
+      "errorHint": "With “Debug” you can see step by step how it happened."
+    },
+    "summaryHeading": "All test gardens",
+    "passedCount": "{passed} of {total} required gardens passed.",
+    "others": {
+      "allPassed": "All the other gardens work too.",
+      "allWordsPassed": "The answer is right for all the other words too.",
+      "fails": "But “{world}” doesn’t work yet. A level is only solved when the panda manages all the gardens.",
+      "wordFails": "But for another word the answer isn’t right yet. A level is only solved when all the answers are right.",
+      "show": "Look at “{world}”",
+      "showWord": "Look at this word"
+    },
+    "completedTitle": "Level solved!",
+    "completedEarlier": "You have already solved this level once. Your current program hasn’t been fully tested yet.",
+    "nextLevel": "Continue with “{title}”",
+    "direct": {
+      "controls": "Steer the panda",
+      "finish": "Done – the panda stops",
+      "undo": "Step back",
+      "restart": "Start again",
+      "count": "Actions: {count} of at most {max}",
+      "limit": "You have used up all the actions. Press “Done” or take actions back with “Step back”."
+    },
+    "pandaSays": "The panda says:",
+    "tryOptional": "Puzzle level: “{title}”",
+    "stationNumber": "Level {n}:",
+    "optionalBadge": "Puzzle",
+    "suggested": "recommended next",
+    "findPanda": "To my panda",
+    "newVersionShort": "new version",
+    "chapter": "Chapter {n}",
+    "chapterProgress": "{done} of {total} solved",
+    "completeDialog": {
+      "title": "Great, you did it!",
+      "text": "You solved “{title}”. The panda is looking forward to the next level.",
+      "stay": "Stay here",
+      "progress": "{done} of {total} levels solved",
+      "mainPath": "Main path",
+      "branchTitle": "Branch for puzzling",
+      "branchText": "A puzzle level branches off here. It is optional and harder than the main path. You can try it now or later on the learning path.",
+      "branchTextMany": "Puzzle levels branch off here. They are optional and harder than the main path. You can try them now or later on the learning path."
+    },
+    "tryAlone": {
+      "optional": "Optional",
+      "text": "You had a lot of help – that’s completely fine! If you like, solve the level again all on your own. That’s the best way to remember it.",
+      "note": "Your program will be cleared for this. The level stays solved.",
+      "button": "Try again on your own"
+    },
+    "kind": {
+      "lesson": "Introduction",
+      "lessonText": "Read and try things out – nothing is checked here.",
+      "level": "Task · Level {n}",
+      "optional": "Puzzle task · optional and harder",
+      "custom": "Task · your own level"
+    },
+    "lessonStation": "Introduction:",
+    "lessonSeen": "read",
+    "lessonUnseen": "not read yet",
+    "lessonDone": "all its tasks solved"
+  },
+  "level": {
+    "views": "Level views",
+    "view": {
+      "task": "Task"
+    },
+    "builtIn": "Built-in level (read-only)",
+    "custom": "Your own level",
+    "copyAsCustom": "Copy as your own level",
+    "edit": "Edit level",
+    "more": "More",
+    "builtInHint": "You can’t change this level. You can edit a copy freely.",
+    "customHint": "You built or copied this level yourself.",
+    "worldHeading": "Test garden “{world}”"
+  },
+  "criterion": {
+    "haltedNormally": "Program ends normally (reaches Stop)",
+    "noBlossomsRemaining": "No bamboo left in the garden",
+    "pandaAt": "Panda is on square ({x} | {y})",
+    "pandaFacing": "Panda faces {direction}",
+    "blossomAt": "Bamboo grows on square ({x} | {y})",
+    "bonsaiAt": "Bonsai is on square ({x} | {y})",
+    "type": {
+      "haltedNormally": "Program ends normally",
+      "noBlossomsRemaining": "No bamboo left",
+      "pandaAt": "Panda on square",
+      "pandaFacing": "Panda’s facing",
+      "blossomAt": "Bamboo on square",
+      "bonsaiAt": "Bonsai on square"
+    },
+    "noBlossomsOfKind": "No {kind} bamboo left in the garden",
+    "blossomOfKindAt": "A {kind} bamboo grows on square ({x} | {y})",
+    "kind": {
+      "pink": "green",
+      "white": "golden"
+    }
+  },
+  "goal": {
+    "pandaAt": "The panda should be on square {cells}.",
+    "blossomAt": {
+      "single": "Bamboo should grow on square {cells}.",
+      "some_one": "One square still needs bamboo: {cells}.",
+      "some_other": "{count} squares still need bamboo: {cells}."
+    },
+    "blossomOfKindAt": {
+      "single": "There should be {kind} bamboo growing on square {cells}.",
+      "some_one": "One square still needs {kind} bamboo: {cells}.",
+      "some_other": "{count} squares still need {kind} bamboo: {cells}."
+    },
+    "bonsaiAt": {
+      "single": "The bonsai should be on square {cells}.",
+      "some_one": "One square still needs a bonsai: {cells}.",
+      "some_other": "{count} squares still need a bonsai: {cells}."
+    },
+    "cell": "{x} | {y}",
+    "field": "({x} | {y})",
+    "where_one": "(square {cells})",
+    "where_other": "(squares {cells})",
+    "near": {
+      "BLOCKED_BY_ROCK": "There is a rock in front of the panda. It can’t go forward.",
+      "CANNOT_PUSH_BONSAI": "The bonsai in front of the panda can’t be pushed. There is no room behind it.",
+      "NO_BLOSSOM_HERE": "No bamboo grows under the panda. There is nothing to harvest here.",
+      "BLOSSOM_ALREADY_PRESENT": "Bamboo already grows under the panda. There is no room for a second one."
+    }
+  },
+  "create": {
+    "heading": "Create level",
+    "intro": "Here anyone can build their own tasks: design gardens, set goals, add test gardens and try everything out straight away.",
+    "newLevel": "New level",
+    "none": "No levels of your own yet.",
+    "edit": "Edit “{title}”",
+    "tryOut": "Try out “{title}”",
+    "delete": "Delete “{title}”",
+    "confirmDelete": "Do you really want to delete the level “{title}”?",
+    "copyHeading": "Built-in level as a template",
+    "copyIntro": "Built-in levels stay unchanged; you edit a copy.",
+    "copy": "Copy “{title}” as your own level",
+    "import": "Import level or pack",
+    "export": "Export “{title}”",
+    "exportBlocked": "You can only export once the level has no more errors (see “Level check”).",
+    "selectForPack": "Add “{title}” to the pack",
+    "packTitle": "Title of the level pack",
+    "defaultPackTitle": "My level pack",
+    "exportPack_one": "Export pack with {count} level",
+    "exportPack_other": "Export pack with {count} levels"
+  },
+  "projects": {
+    "newSandboxTitle": "Sandbox project {n}",
+    "heading": "Projects",
+    "intro": "Here you’ll find your sandbox projects and your work on the levels. Everything is saved automatically in this browser.",
+    "newSandbox": "New sandbox project",
+    "import": "Import project",
+    "importWorld": "Import garden as a new project",
+    "importedWorldTitle": "Imported garden",
+    "none": "No projects yet. A project is created as soon as you change something in the sandbox or in a level.",
+    "toSandbox": "To the sandbox",
+    "kindSandbox": "Sandbox project",
+    "kindLevel": "Your work on “{title}”",
+    "kindLevelMissing": "Your work on a deleted level",
+    "active": "Open in the sandbox",
+    "updatedAt": "Last changed: {time}",
+    "title": "Project name",
+    "open": "Open “{title}”",
+    "export": "Export “{title}”",
+    "versions": "Earlier versions of “{title}”",
+    "delete": "Delete “{title}”",
+    "confirmDelete": "Do you really want to delete the project “{title}”? Your learning progress is kept."
+  },
+  "files": {
+    "importFailed": "“{file}” was not imported:"
+  },
+  "import": {
+    "reviewHeading": "Check import",
+    "kind": {
+      "level": "Level",
+      "project": "Project"
+    },
+    "status": {
+      "new": "new",
+      "identical": "already there (identical)",
+      "conflict": "already there, but different",
+      "builtIn": "built-in level – only possible as a copy",
+      "levelProgram": "program for a level where you already have a program – “Replace existing” swaps out your program"
+    },
+    "choice": {
+      "add": "Add",
+      "skip": "Keep existing",
+      "copy": "Import as a copy",
+      "replace": "Replace existing"
+    },
+    "progressSummary": "Progress: {added} new, {completed} more completed, {unchanged} unchanged. Completed levels are never lost.",
+    "apply": "Import",
+    "cancel": "Cancel",
+    "cancelled": "Import cancelled. Nothing was changed.",
+    "confirmReplace_one": "{count} existing entry will be replaced. The previous version is kept under “Earlier version”. Continue?",
+    "confirmReplace_other": "{count} existing entries will be replaced. The previous versions are kept under “Earlier version”. Continue?",
+    "done": "Import finished: {added} added, {copied} as a copy, {replaced} replaced, {skipped} kept; {progressChanged} progress entries taken over."
+  },
+  "settings": {
+    "heading": "Settings and help",
+    "storageHeading": "Saving",
+    "mode": {
+      "writable": "Your work is saved automatically in this browser (IndexedDB) – no account and no cloud.",
+      "readOnly": "The saved data comes from a newer version of Pandomat. It is shown, but changes are not saved. Export a backup or use the newer version.",
+      "unavailable": "This browser doesn’t allow local saving (for example in private mode). Changes are lost when you close it – keep your work safe with exports.",
+      "memory": "Saving is not set up in this environment."
+    },
+    "persisted": "The browser has promised permanent storage: it won’t delete the data on its own to make room.",
+    "notPersisted": "The browser has not promised permanent storage: if space runs low, it could delete the data. Save a backup regularly.",
+    "persistUnknown": "It is not yet known whether the browser keeps the data permanently (it will be asked the first time something is saved).",
+    "safetyNotice": "Important: the data is only on this device in this browser. Anyone who clears the browser data, uninstalls the app or switches devices loses it for good without a backup.",
+    "backupHeading": "Backup",
+    "backupIntro": "A backup contains all projects, your own levels with reference solutions and your learning progress. When you load one, nothing is silently overwritten.",
+    "noBackupYet": "No backup has been made yet.",
+    "lastBackup": "Last backup: {time}",
+    "exportBackup": "Export backup",
+    "importBackup": "Load backup",
+    "backupFileTitle": "pandomat-backup-{date}",
+    "quarantineHeading": "Unreadable entries",
+    "quarantineText_one": "{count} saved entry was damaged or invalid. It was put aside, not deleted.",
+    "quarantineText_other": "{count} saved entries were damaged or invalid. They were put aside, not deleted.",
+    "exportQuarantine": "Save as a file",
+    "clearQuarantine": "Delete entries put aside",
+    "confirmClearQuarantine": "Delete the entries put aside for good?",
+    "helpHeading": "Help",
+    "helpText": "Pandomat teaches you to program the panda with an automaton. On the learning path you first steer it yourself, then you write programs made of states and rules. Before new levels, an introduction explains what is new. In a level, the “Help” button helps you: “I’m completely stuck” shows you step by step where to click.",
+    "version": "Version {version}",
+    "languageHeading": "Sprache · Language",
+    "languageIntro": "Pandomat is available in German and in English. Switching reloads the app; your work is kept.",
+    "languageAuto": "Like the browser",
+    "languageCurrent": "Active now: {language}",
+    "displayHeading": "Display",
+    "reduceMotion": "Reduce motion",
+    "reduceMotionHelp": "Turns off animations: the panda then jumps straight to the next square, and hints appear without fading in. The system setting “Reduce motion” is respected anyway.",
+    "outfit": {
+      "heading": "Your panda",
+      "intro": "Choose what your panda looks like:",
+      "classic": "Classic",
+      "ninja": "Ninja",
+      "karate": "Karate",
+      "girl": "Panda girl",
+      "ballerina": "Ballerina",
+      "farmer": "Rice farmer",
+      "knight": "Knight",
+      "football": "Football",
+      "longhair": "Long hair",
+      "note": "The outfit only applies to your profile. Programs, levels and your progress stay the same."
+    },
+    "glossaryHeading": "Glossary",
+    "glossaryIntro": "The most important words in Pandomat, explained briefly. On the learning path they appear under “New in this level” as soon as you need them."
+  },
+  "storage": {
+    "indicator": {
+      "ready": "Ready to save",
+      "saved": "Saved {time}",
+      "saving": "Saving …",
+      "error": "Saving failed",
+      "readOnly": "Read-only",
+      "notSaved": "Not saved"
+    },
+    "dataNotice": "Your work is saved automatically in this browser. Cleared browser data can’t be recovered – so save a backup every now and then.",
+    "readOnly": "The saved data comes from a newer version of Pandomat (database version {version}). Changes are not saved.",
+    "unavailable": "This browser doesn’t allow local saving. Changes are lost when you close it.",
+    "toSettings": "To settings and backup",
+    "dismissNotice": "Hide notice"
+  },
+  "versions": {
+    "heading": "Earlier versions",
+    "loading": "Loading versions …",
+    "unavailable": "Earlier versions are only available when saving locally.",
+    "none": "No earlier versions saved yet.",
+    "restore": "Restore version from {time}",
+    "confirm": "Restore the version from {time}? This replaces the current version."
+  },
+  "pwa": {
+    "updateAvailable": "A new version of Pandomat is available. Your work is saved before reloading.",
+    "reload": "Reload",
+    "offlineReady": "Pandomat now also works on this device without the internet.",
+    "offlineNotYet": "Offline use will be prepared once the app has fully loaded once."
+  },
+  "acceptor": {
+    "symbol": {
+      "none": "empty",
+      "blossom": "bamboo",
+      "pink": "green",
+      "white": "golden"
+    },
+    "emptyWord": "empty word",
+    "verdict": {
+      "accept": "Yes",
+      "reject": "No"
+    },
+    "readMove": "forward,",
+    "readMoveHint": "When reading, the panda always moves on one square. That happens by itself.",
+    "acceptingState": "Yes state",
+    "yesBadge": "Yes",
+    "selectHint": "Choose a state or an arrow to edit its rules.",
+    "end": {
+      "open": "? still open",
+      "yes": "End: Yes",
+      "no": "End: No"
+    },
+    "table": {
+      "caption": "Rules of your acceptor",
+      "onSymbol": "on {symbol}",
+      "atEnd": "at end of word",
+      "cellFor": "On “{symbol}” in “{state}”",
+      "endFor": "At the end of the word in “{state}”",
+      "startFor": "“{state}” is the start",
+      "goTo": "go to {state}",
+      "missing": "– still missing",
+      "noRule": "– no rule",
+      "silentNo": "→ No (no rule)",
+      "readRuleEnd": "How to read a state: if the panda is in this state on a symbol, it goes on with the chosen state. If the word has ended, “at end of word” applies.",
+      "readRuleMark": "How to read a state: if the panda is in this state on a symbol, it goes on with the chosen state. If the word ends in a yes state, the automaton says Yes.",
+      "acceptingFor": "“{state}” is a yes state"
+    },
+    "trap": {
+      "needed": "Still without a rule: {n}. A trap catches all these cases.",
+      "optional": "Without a rule: {n}. Here that means a silent no. A trap makes it visible.",
+      "add": "Add trap state"
+    },
+    "moreHelp": "Show more help",
+    "graph": {
+      "endToggle": "End of the word in “{state}”: {value}. Toggle",
+      "silentNo": "no rule: {symbols} → No",
+      "edge": "Arrow on {symbols}",
+      "readMove": "forward"
+    },
+    "emptyWordShort": "(empty)",
+    "wordBar": {
+      "label": "Word in the bed",
+      "end": "End",
+      "status": "Word: {word}. Read: {read} of {total} symbols. State: {state}."
+    },
+    "words": {
+      "heading": "Example words",
+      "expected": "should be: {verdict}"
+    },
+    "ownWord": {
+      "summary": "Test your own word",
+      "intro": "Lay out a word with up to {max} symbols. This is how you search for a counterexample yourself. It doesn’t count for the level.",
+      "symbols": "Add symbols",
+      "add": "Add {symbol}",
+      "remove": "Delete last symbol",
+      "use": "Put this word in the bed"
+    },
+    "bedRegion": "Bed of the chosen word",
+    "bedHeading": "Bed: {word}",
+    "testWord": "Test this word",
+    "debugWord": "Watch this word step by step",
+    "result": {
+      "belongs": "This word belongs to the language.",
+      "notBelongs": "This word does not belong to the language.",
+      "says": "Your automaton says: {verdict}.",
+      "silentNo": "A rule was missing for a symbol, so the answer was No."
+    },
+    "debugger": {
+      "endRule": "End of the word. In “{state}” the answer is: {verdict}.",
+      "acceptingState": "End of the word. “{state}” is a yes state, so: Yes.",
+      "notAccepting": "End of the word. “{state}” is not a yes state, so: No.",
+      "noRule": "In “{state}” there is no rule for “{symbol}”. So: No.",
+      "symbol": "Symbol: {symbol}"
+    },
+    "openCases": {
+      "title": "All words correct. Something is still missing:"
+    },
+    "summary": {
+      "heading": "All example words",
+      "passedCount": "{passed} of {total} words judged correctly."
+    },
+    "newStage": {
+      "heading": "New in this level",
+      "lessonHeading": "New help stage in the table",
+      "explicit": "Now the automaton answers by itself. Every rule shows “forward”. Every state says what applies at the end of the word: Yes or No.",
+      "readsForward": "When reading, the panda always moves forward. That’s why “forward” is no longer shown in the rules. It still happens.",
+      "acceptingStates": "“End: Yes” becomes a yes state with a double border. States without a marking say No at the end of the word.",
+      "classic": "You may leave out rules. If a rule is missing, the answer is No straight away. Then you don’t need the trap any more.",
+      "example": {
+        "withMove": "bamboo → forward, go to B",
+        "withoutMove": "bamboo → go to B",
+        "trap": "empty → go to Trap",
+        "state": "even"
+      }
+    },
+    "stage": {
+      "explicit": "Help stage 1: Everything visible",
+      "readsForward": "Help stage 2: Reading means forward",
+      "acceptingStates": "Help stage 3: Yes states",
+      "classic": "Help stage 4: Classic DFA"
+    },
+    "editor": {
+      "heading": "Language and example words",
+      "alphabet": "Symbols in the bed",
+      "alphabetBlossom": "empty and bamboo",
+      "alphabetColours": "empty, green and golden",
+      "stage": "Help stage",
+      "notation": "How the language is written (display only)",
+      "wordsHeading": "Example words ({count} of at most {max})",
+      "expectedFor": "Expected verdict for word {n}",
+      "mainWord": "Main word",
+      "makeMain": "Word {n} as main word",
+      "remove": "Delete word {n}",
+      "newWord": "New word",
+      "addYes": "Add as a yes word",
+      "addNo": "Add as a no word",
+      "upTo": "All words up to length",
+      "generate": "Add missing words",
+      "generateHint": "New words start with “should be: No”. Then set the verdict for each word.",
+      "wordName": "Word {n}",
+      "confirmKind": "When you switch between test gardens and example words, the current test gardens or words are lost. You can get them back via “Earlier version”. Switch anyway?"
+    },
+    "sandbox": {
+      "heading": "Word to try out",
+      "clear": "Clear word",
+      "bed": "Bed",
+      "newMealy": "New program with garden",
+      "newAcceptor": "New acceptor with word"
+    }
+  },
+  "acceptorHelp": {
+    "summary": "Help: how to build an acceptor",
+    "intro": "An acceptor reads a word in the bed, square by square. At the end it says Yes or No: does the word belong to the language?",
+    "readHeading": "Reading – one symbol per step",
+    "readWhat": "In each step the panda reads the symbol under it and moves on one square. Its state remembers what it has read so far.",
+    "stageHeading": "What this task shows you",
+    "stage": {
+      "explicit": "Every rule shows “forward”, because when reading, the panda always moves on. For each state, think: what applies if the word ends now? Choose End: Yes or End: No.",
+      "readsForward": "“Forward” is no longer shown, but it still happens in every step. Every state still needs an end-of-word rule: Yes or No.",
+      "acceptingStates": "Instead of “End: Yes”, you mark yes states. In the graph they have a double border. If the word ends in another state, the answer is No.",
+      "classic": "You may leave out rules. If a rule is missing, the answer is fixed straight away: No. Then you don’t have to build a trap any more."
+    },
+    "stepState": "Use “Add state” to create a state for each thing the panda has to remember.",
+    "stepCells": "In each state, choose for each symbol which state comes next.",
+    "stepEnd": "Under “at end of word”, set what applies if the word ends in this state.",
+    "stepTest": "Test an example word and go through it symbol by symbol with “Single step”.",
+    "graphStepConnect": "Drag from the dot on the edge of a state to another state. This makes an arrow for a symbol.",
+    "graphStepEdit": "Click on a state. On the right you choose the next state for each symbol and the end of the word."
+  },
+  "guide": {
+    "newState": "State {n}",
+    "close": "Close help",
+    "tutorialHeading": "Guide: step by step",
+    "hide": "Hide guide",
+    "show": "Show guide",
+    "tutorialDone": "You did it! You built the program step by step. In the next level you’ll build a similar program on your own.",
+    "allDone": "You did it! You’ve done everything, and the level is solved.",
+    "progress": "Step {n} of {total}",
+    "barIntro": "The yellow frame shows where to click. The blue box says what you do.",
+    "collapse": "Smaller",
+    "goTo": {
+      "table": "To the table",
+      "debugger": "To the debugger",
+      "task": "To the task"
+    },
+    "next": "Next",
+    "run": {
+      "watch": "The panda is running right now. Watch it until it has finished. “Pause” stops it.",
+      "resume": "The test is paused. Click “Continue” and the panda carries on. With “Single step” in the debugger you see each step on its own.",
+      "debug": "That didn’t work yet. Click “Debug …” under the message. Then you can watch the panda step by step and find the rule that doesn’t fit.",
+      "debugWord": "That didn’t work yet. Click “Watch this word step by step” under the message. Then you see which symbol the panda reads in which state.",
+      "step": "Click “Single step”. With each click the panda takes exactly one step, and the table marks the rule that applies right now. Does a rule not fit? Change it and test again.",
+      "otherWorld": "This garden works, but another one doesn’t yet. Click “Look at …” and test it.",
+      "otherWord": "This word works, but another one doesn’t yet. Click “Look at this word” and test it."
+    }
+  },
+  "demo": {
+    "heading": "Demo: how it works",
+    "note": "Watch: the panda builds the program step by step. Afterwards you build the same program yourself. Your own program stays as it is until then.",
+    "offer": "New here? First watch how it works – then build it yourself.",
+    "watch": "Watch demo",
+    "watchShort": "Demo",
+    "pause": "Pause",
+    "resume": "Continue",
+    "stop": "End",
+    "done": "Done! That’s how to build the program. Now it’s your turn: build the same program yourself.",
+    "doneShort": "The demo is over. You carry on below the garden.",
+    "yourTurn": "Try it yourself now"
+  },
+  "profiles": {
+    "heading": "Profiles",
+    "intro": "If several children learn on this device, each one gets their own profile. Each profile has its own learning path, programs, projects and levels.",
+    "defaultName": "My profile",
+    "unnamed": "Profile {n}",
+    "active": "active",
+    "switchTo": "Switch to “{name}”",
+    "rename": "Rename “{name}”",
+    "nameFor": "New name for “{name}”",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete “{name}”",
+    "deleteConfirm": "Really delete? The learning path, programs, projects and own levels of “{name}” will be gone afterwards. Keep them safe first with a backup from this profile.",
+    "deleteYes": "Yes, delete “{name}”",
+    "newName": "Name for a new profile",
+    "create": "Create profile",
+    "privacy": "Profiles have no password. Anyone on this device can open any profile. A backup only saves the active profile.",
+    "problem": {
+      "limit": "You can’t have more than 20 profiles.",
+      "name": "The name needs 1 to 30 characters and must not be taken yet.",
+      "active": "The active profile and the first profile can’t be deleted.",
+      "unsaved": "Your latest changes couldn’t be saved. That’s why this profile stays open. Try again in a moment.",
+      "blocked": "The profile is still open in another tab. Close that tab and try again.",
+      "failed": "The profile couldn’t be deleted."
+    },
+    "chip": "Profile: {name}",
+    "chipSwitch": "switch"
+  },
+  "reset": {
+    "heading": "Reset learning path",
+    "intro": "Start again from the beginning in the profile “{name}”.",
+    "removes": "This deletes: the progress of all levels and your programs in the levels. The introductions, the program help and the explanation of the guide appear again.",
+    "keeps": "This keeps: your settings such as your panda’s look, sandbox projects, your own levels and their reference solutions, and the other profiles.",
+    "button": "Reset learning path",
+    "confirm": "Really reset? This can’t be undone. Making a backup first saves the current state of “{name}”.",
+    "yes": "Yes, reset learning path",
+    "done": "The learning path has been reset. Have fun starting again!"
+  },
+  "levelReset": {
+    "button": "Restart level",
+    "confirm": "Really restart “{title}”? Your program, the test results, the hints you uncovered and the help for this level are reset. The level then counts as not started again, even if you had already solved it.",
+    "yes": "Yes, restart"
+  },
+  "lesson": {
+    "heading": "Introduction",
+    "none": "There is no introduction for this level.",
+    "toLevel": "To the level",
+    "eyebrow": "Introduction before level {n}",
+    "eyebrowOptional": "Introduction before a puzzle level",
+    "termsHeading": "New words",
+    "example": "Example: watch",
+    "exampleGarden": "Garden for the example “{heading}”",
+    "examplePlay": "Play",
+    "examplePause": "Pause",
+    "tryIt": "Try it yourself",
+    "more": "Read more",
+    "exampleLabel": "Example program: {heading}",
+    "views": "View of the example",
+    "resetExample": "Reset example",
+    "task": "Try it out:",
+    "taskDone": "Solved!",
+    "ready": "How would you like to start?",
+    "again": "Watch the introduction again",
+    "exit": {
+      "demo": "Watch first: demo",
+      "guide": "Step by step with a guide",
+      "self": "I’ll try it myself straight away",
+      "tutorial": "Let’s go with the guide"
+    },
+    "optionalNote": "The demo and the guide are optional. The demo shows you once how the program is made – then you build it yourself.",
+    "optionalNoteTutorial": "The demo and the guide are optional. The demo shows you once how the program is made – then you build it yourself. In the level you can hide and show the guide at any time.",
+    "optionalNoteNoDemo": "The guide is optional. It shows you every click until the program is finished.",
+    "optionalNoteTutorialNoDemo": "The guide is optional. In the level you can hide and show it at any time.",
+    "helpNote": "Stuck? In the level, the “Help” button is always there for you: with the task in other words, with hints or with the next step.",
+    "newTerms": "New: {terms}",
+    "newStage": "New help stage",
+    "missions": "Tasks for this introduction",
+    "missionsDone": "All tasks solved – this introduction is now golden in the Handbook.",
+    "playLabel": "Try it out: steer the panda",
+    "playRegion": "Small garden: {heading}",
+    "figure": {
+      "object": {
+        "panda": "The panda",
+        "pandaText": "It always stands on a square and faces one direction. You tell it what to do.",
+        "blossom": "Bamboo",
+        "blossomText": "Bamboo grows on some squares. The panda can harvest it and plant it again.",
+        "rock": "Rock",
+        "rockText": "Rocks are heavy and stay where they are. The panda can’t walk onto a square with a rock.",
+        "bonsai": "Bonsai in a pot",
+        "bonsaiText": "A small tree in a pot. If the panda walks into it, it pushes it on one square."
+      },
+      "controlsCaption": "This is what the buttons look like. Here they are only pictures.",
+      "buttonsCaption": "These are only pictures. In the level you’ll find the buttons under “+ Action”.",
+      "buttonsBefore": "Before: you press the buttons under the garden yourself.",
+      "buttonsAfter": "Now: you write the same buttons into a rule. The panda presses them itself.",
+      "renameCaption": "This is how you give a state a name. These are only pictures.",
+      "renameClick": "1. Click on the name “{name}” above the rules.",
+      "renameType": "2. Type the new name, for example “{name}”.",
+      "renameEnter": "3. Press the Enter key. Done!",
+      "controlName": "“{name}”",
+      "control": {
+        "move": "The panda walks forward one square – in the direction it is facing.",
+        "turnLeft": "The panda turns a quarter turn to its left on its square.",
+        "turnRight": "The panda turns a quarter turn to its right on its square.",
+        "pickBlossom": "The panda harvests the bamboo it is standing on.",
+        "placeBlossom": "The panda plants a bamboo on its square. It always has enough bamboo with it.",
+        "finish": "This says: I’m finished. Then the app checks whether the task is solved.",
+        "undo": "Takes back the last action, in case you made a mistake.",
+        "restart": "Puts everything back to the beginning."
+      },
+      "facing": {
+        "north": "faces up",
+        "east": "faces right",
+        "south": "faces down",
+        "west": "faces left"
+      }
+    }
+  },
+  "levelHelp": {
+    "button": "Help",
+    "requestHint": "Not sure what to do? Here you get the task in other words, a hint or the next step.",
+    "heading": "Help",
+    "question": "What do you need help with?",
+    "choose": "Choose a question. The answer appears here.",
+    "introShort": "Choose a question. “I’m completely stuck” shows you the next step.",
+    "topic": {
+      "task": "What do I have to do again?",
+      "hint": "Give me a hint",
+      "stuck": "I’m completely stuck",
+      "why": "Why doesn’t it work?",
+      "error": "Explain the error",
+      "howto": "How do I build a program?",
+      "howtoAcceptor": "How do I build an acceptor?",
+      "howtoRead": "How do I read a program?",
+      "howtoCompare": "How do I compare two automata?",
+      "whyAnswer": "Why is my answer wrong?"
+    },
+    "moreHint": "Another hint ({n} of {total})",
+    "lastHint": "That was the last hint.",
+    "lastHintStuck": "That was the last hint. Still stuck? Then choose “I’m completely stuck”.",
+    "mostConcrete": "The most exact hint:",
+    "why": {
+      "limit": "The panda didn’t stop by itself. After {max} steps the step limit ended the run. Is there a rule that leads to “Stop”? And does its condition ever fit?",
+      "fail": "The panda stopped, but the goal hasn’t been reached yet. Not done yet:",
+      "word": "Your automaton judged this word wrongly.",
+      "direct": "Take another close look at the garden, then try again."
+    },
+    "error": {
+      "program": "There is a bug in your program. As long as it is there, the panda can’t start.",
+      "run": "In the last test the panda ran into an error:"
+    },
+    "read": {
+      "intro": "The panda begins in the start state. In each step it reads its sensors.",
+      "rule": "Then it looks for the one rule that fits right now. It does its actions and changes to the next state.",
+      "trace": "Go through it rule by rule. Trace the path in the garden with your finger.",
+      "end": "The run ends at “Stop”. It also ends if an action isn’t possible. Or it never stops."
+    },
+    "compare": {
+      "intro": "Two automata are equivalent if they say the same thing for every word.",
+      "try": "Build short words and see what both of them say.",
+      "different": "If they say different things for a word, you’ve found a counterexample.",
+      "same": "If you can’t find one, think: do both remember the same thing?"
+    },
+    "locks": "Locked parts have a padlock. They stay as they are. You may change everything else.",
+    "takeover": "The program comes from an earlier level. You build on it instead of starting again.",
+    "whyPredict": "Question {n}: your answer was: {given}. The right answer is: {expected}.",
+    "whyPredictDebug": "Go through it step by step in the debugger. Then you’ll see where it went differently.",
+    "whyDistinguishWord": "For this word both say the same thing. Try a different word.",
+    "whyDistinguishSame": "There is a word for which the two give different answers. It has {n} symbols."
+  },
+  "book": {
+    "heading": "Handbook",
+    "intro": "All introductions to read again, sorted by the chapters of the learning path. Once you’ve solved all the tasks for an introduction, it turns golden. Puzzle levels don’t count.",
+    "progress": "{done} of {total} tasks solved",
+    "chapterDone": "All solved!"
+  },
+  "task": {
+    "type": {
+      "build": "Build a program",
+      "predict": "What happens?",
+      "fix": "Find the bug",
+      "complete": "Complete the program",
+      "continue": "Keep building",
+      "distinguish": "Same or different?"
+    },
+    "banner": {
+      "fix": "This program has a bug. Find it and fix it!",
+      "complete": "Part of the program is still missing. Complete it!",
+      "continuePrevious": "Taken over from “{title}”. Build on it.",
+      "continueExample": "Your program from “{title}” is still missing. You start with an example program.",
+      "editable": "You may change: {kinds}.",
+      "maxStates": "Do it with at most {max} states.",
+      "maxStatesOne": "Do it with a single state.",
+      "noSplit": "Split the actions up by hand. The button for it is missing here on purpose.",
+      "predict": "Read the program. Say beforehand what the panda will do. Then you check it.",
+      "distinguish": "Here are two automata. Do they always say the same thing? Or can you find a word for which they give different answers?"
+    },
+    "editKind": {
+      "addStates": "add states",
+      "removeStates": "delete states",
+      "sensors": "sensors",
+      "addRules": "add rules",
+      "removeRules": "delete rules",
+      "conditions": "conditions",
+      "actions": "actions",
+      "targets": "next states",
+      "accepting": "yes states"
+    },
+    "openPrevious": "To the level “{title}”",
+    "restartExample": "Restart with the example program",
+    "restartExampleConfirm": "Your program in this level will be lost. Really restart with the example program?",
+    "restartExampleYes": "Yes, restart",
+    "cancel": "Cancel",
+    "openItemsTitle": "All gardens passed. Still to do:"
+  },
+  "question": {
+    "cardHeading": "Your prediction",
+    "garden": "Garden {n}: “{world}”",
+    "intro_one": "Answer the question. Then press “Check”. Only then does the panda start.",
+    "intro_other": "Answer all {count} questions. Then you check them together. Only then does the panda start.",
+    "kind": {
+      "endCell": "Which square is the panda on at the end in “{world}”?",
+      "endFacing": "Which way is the panda facing at the end in “{world}”?",
+      "outcome": "How does the run end in “{world}”?",
+      "endState": "In which state does the run end in “{world}”?",
+      "stateAfter": "Which state is the panda in after step {step} in “{world}”?",
+      "steps": "How many steps does the panda need in “{world}”?",
+      "blossomsLeft": "How many bamboos are there at the end in “{world}”?",
+      "failingWorld": "In which test gardens does the program fail?",
+      "verdict": "What does the automaton say about the word “{word}”?",
+      "belongs": "Does the word “{word}” belong to the language?"
+    },
+    "choose": "– choose –",
+    "pickHint": "Tap the square in the garden.",
+    "pickOnWorld": "Choose a square in the garden",
+    "pickTarget": "Tap a square. That is your answer to question {n}.",
+    "pickLabel": "Garden for question {n}. Choose a square with the arrow keys and press Enter.",
+    "cellChosen": "Chosen. The square is marked in the garden.",
+    "cellPosition": "Square {column} from the left in row {row} from the top",
+    "number": "Number",
+    "outcome": {
+      "halts": "It stops.",
+      "error": "It gets stuck with an error.",
+      "neverStops": "It never stops."
+    },
+    "check": "Check",
+    "openHint_one": "{count} question still has no answer.",
+    "openHint_other": "{count} questions still have no answer.",
+    "reveal": "I don’t know – show me",
+    "correct": "Correct!",
+    "notYet": "Not right yet.",
+    "allCorrect": "All correct!",
+    "someWrong": "{right} of {total} answers correct.",
+    "tryAgain": "Watch the run. Then change the other answers and check again.",
+    "tryAgainNoRun": "Change the other answers and check again.",
+    "revealed": "Watch the panda. Then give your answers.",
+    "playRun": "Watch the run",
+    "debug": "View in the debugger",
+    "summary": "{passed} of {total} questions correct",
+    "summaryHeading": "Your answers",
+    "runLocked": "Think first, then watch: answer all the questions and press “Check”. Or choose “I don’t know – show me”."
+  },
+  "distinguish": {
+    "heading": "Compare two automata",
+    "intro": "Build a word. Then you see what both automata say about it.",
+    "word": "Your word: {word}",
+    "says": "{name} says: {verdict}",
+    "noVerdict": "{name} gives no answer",
+    "show": "Show {name}’s run",
+    "programHeading": "{name}’s automaton",
+    "answerWord": "They say different things for this word",
+    "answerSame": "They always say the same thing",
+    "correctWord": "Correct! For this word the two say different things.",
+    "correctSame": "Correct! The two say the same thing for every word. They are equivalent.",
+    "wrongWord": "For this word both say the same thing. Try a different word.",
+    "wrongNoVerdict": "One of the two gives no answer for this word. Try a different word.",
+    "wrongSame": "Not quite. There is a word with {n} symbols for which they give different answers.",
+    "wrongSameEmpty": "Not quite. They already give different answers for the empty word.",
+    "summaryOpen": "No correct answer yet.",
+    "summaryDone": "Answered correctly."
+  }
+}

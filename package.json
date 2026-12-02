@@ -14,6 +14,7 @@
     "preview": "vite preview",
     "package:web": "node tools/package-web.mjs",
     "screenshots": "node tools/capture-screenshots.mjs",
+    "i18n:content": "node tools/i18n-content.mjs",
     "schemas:build": "node tools/build-schemas.mjs",
     "typecheck": "pnpm schemas:build && tsc -b",
     "lint": "pnpm schemas:build && eslint . --max-warnings 0",

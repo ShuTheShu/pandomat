@@ -85,7 +85,8 @@ function ImportReview({
               <li key={item.key} className={`import-item status-${item.status}`}>
                 <fieldset>
                   <legend>
-                    {typeLabel} „{item.title}“ – <strong>{t(STATUS_LABELS[item.status])}</strong>
+                    {typeLabel} {t('ui.quoted', { text: item.title })} –{' '}
+                    <strong>{t(STATUS_LABELS[item.status])}</strong>
                   </legend>
                   <div className="import-choices">
                     {options.map((option) => (

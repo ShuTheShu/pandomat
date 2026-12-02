@@ -693,6 +693,17 @@ On 2026-11-28 the project owner asked for a UX review with prototypes. The codin
 - „Lernpfad zurücksetzen“ (reset the learning path) resets everything that belongs to the learning path of the active profile: the progress and the programs of the levels (PD-025), and everything the path shows only once – the first-run tour, both program helps, the introductions and the one-line explanation of the slim guide bar (PD-060).
 - The settings of the profile stay: the outfit under „Dein Panda“ (your panda, PD-042) and „Mehr Hilfe anzeigen“ (show more help). Device settings such as „Bewegung reduzieren“ (reduce motion) are not touched. Sandbox projects, custom levels with their reference solutions and the other profiles stay, as before.
 
+## PD-066 – Pandomat in English too
+
+*Decided on 2026-12-02 by the project owner after the repository went public: „Können wir außerdem eine englische Übersetzung hinzufügen?“ (can we also add an English translation?), answered with „App komplett“ (the whole app). Extends the v1 scope, which had German only; implemented in ADR-128.*
+
+- The whole app is available in English: interface, error messages, all built-in levels with stories, hints and guides, the introductions of the „Lernbuch“ (handbook), the glossary, the learning path and the retold tasks. German stays the source language; English is a translation of it.
+- **British English** for children aged 10–12, with one binding terminology: sensor, action and button names are the same in the interface and in every text that quotes them.
+- **Which language:** a language chosen in the settings wins. Otherwise the app starts in the first browser language it has, and in English for every other language, because more visitors read English than German.
+- **Where to choose:** „Einstellungen und Hilfe“ (settings and help) has a section „Sprache · Language“ – its heading names both languages – with „Wie der Browser“ (like the browser), „Deutsch“ and „English“, each language named in itself. The choice holds for the device and every profile, like „Bewegung reduzieren“ (reduce motion). Switching reloads the app; no work is lost.
+- Nothing stored depends on the language: progress, programs and levels keep their ids and revisions. Texts that a learner typed or that were copied into the learner's work (state names of a start program, an own level duplicated from a built-in one) stay in the language they were written in.
+- Not translated: the name „Pandomat“, the install manifest and the page description for search engines (one per app; they stay German), and levels or packs made by others.
+
 ## Non-goals for version 1
 
 No cloud synchronization, no multi-user account (local profiles without login per PD-014 are not accounts), no role management, no hidden exam tests, no automatic solvability search for custom levels, no bounded world edges.

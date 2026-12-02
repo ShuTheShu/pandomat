@@ -158,11 +158,13 @@ export async function openHelp(page: Page): Promise<void> {
 }
 
 /** A link of the main navigation; on phones it waits behind the „Menü“ button (PD-059). */
-export async function mainNavLink(page: Page, name: string): Promise<Locator> {
+export async function mainNavLink(
+  page: Page,
+  name: string,
+  navigation = 'Hauptnavigation',
+): Promise<Locator> {
   const toggle = page.locator('.nav-toggle')
-  const link = page
-    .getByRole('navigation', { name: 'Hauptnavigation' })
-    .getByRole('link', { name, exact: true })
+  const link = page.getByRole('navigation', { name: navigation }).getByRole('link', { name, exact: true })
   // The menu closes on a press outside or a re-render around it; open it until the link shows.
   await expect(async () => {
     if ((await toggle.isVisible()) && (await toggle.getAttribute('aria-expanded')) !== 'true')

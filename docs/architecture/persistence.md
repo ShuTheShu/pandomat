@@ -50,7 +50,7 @@ sees half-loaded or invalid data.
 
 ```mermaid
 sequenceDiagram
-  participant Main as app/main.tsx
+  participant Main as app/start.tsx
   participant Boot as state/bootstrap.ts
   participant Prof as platform/profiles.ts
   participant Repo as persistence/database.ts

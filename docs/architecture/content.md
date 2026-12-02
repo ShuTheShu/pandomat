@@ -86,6 +86,32 @@ Derived behaviour that depends only on this data:
 | [`tests/golden/task-retell.test.ts`](../../tests/golden/task-retell.test.ts) | Every built-in level, and no other id, has a retold task that is shorter than and different from the task. |
 | [`tools/validate_bundle.py`](../../tools/validate_bundle.py) | Validates built-in levels and references against the JSON schemas and re-runs every reference with an independent implementation; requires that the references together use every sensor and action and cross a torus edge (PD-008). Per task type (PD-034): build references respect locks and `maxStates`; start programs of fix and complete levels do not pass every required world; the example program of a continue level passes its `fromLevel`; every question of a predict level has a defined answer; the stored answer of a distinguish level equals the shortest distinguishing word or `same`. |
 
+| [`tests/i18n/english.test.ts`](../../tests/i18n/english.test.ts) | Every display text has an English translation made from the current German text; quoted interface labels match the English interface. |
+
+## Translations
+
+The German files are the source. English lives in overlays
+`src/content/locales/en/<file>.json`: for every display text its path (for example
+`levels/L01-vor-dem-felsen/hints/0`) maps to `{ text, source }`, where `source` is a hash of the
+German text it was made from ([ADR-128](../decisions/ADR-128-english-locale-and-content-overlays.md),
+PD-066). Ids, conditions, worlds and everything else the engine reads are never part of an overlay,
+so a level is the same level in both languages.
+
+```mermaid
+flowchart LR
+  de["builtin-levels.json<br/>lessons.json …<br/>(German)"] --> texts["contentTexts()<br/>path → German"]
+  texts --> check["pnpm i18n:content<br/>missing / stale / extra"]
+  check -->|template| todo["texts to translate"]
+  todo -->|translate, apply| overlay["locales/en/*.json<br/>path → text + source hash"]
+  de --> loader["levels.ts, lessons.ts …"]
+  overlay -->|setContentOverlays at start-up| loader
+  loader --> app["app in English"]
+```
+
+`src/app/main.tsx` loads the overlays with the English messages before it imports the rest of the
+app, so the loaders apply them when they are first evaluated. Without overlays (German, and every
+unit test) the loaders return the German data unchanged.
+
 ## Adding a level, end to end
 
 1. **Write the level** in `src/content/levels/builtin-levels.json` at the position it has on the
@@ -115,8 +141,11 @@ Derived behaviour that depends only on this data:
    `tests/golden/acceptor-levels.test.ts`.
 9. **Task text claims** about every world (for example "the blossom is straight ahead"): add a check
    to `tests/golden/level-descriptions.test.ts`.
-10. **Run** `pnpm spec:check` and `pnpm test` (both are part of `pnpm check`), then check the level in
-    the app: path map, introduction, help, completion dialog.
+10. **Translate** the new texts: `pnpm i18n:content template <dir>` writes them, translate them with
+    the terms of `en.json`, then `pnpm i18n:content apply <dir>`. A changed German text shows up as
+    stale the same way.
+11. **Run** `pnpm spec:check` and `pnpm test` (both are part of `pnpm check`), then check the level in
+    the app in both languages: path map, introduction, help, completion dialog.
 
 Changing the success rules of an existing built-in level (worlds, criteria, step limits, words,
 `maxActionsPerRule`)

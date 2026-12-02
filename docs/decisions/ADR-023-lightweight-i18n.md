@@ -22,3 +22,4 @@ Typecheck, i18n completeness test, JSX literal test, German E2E error messages.
 
 ## History
 - Translated to English on 2026-11-26.
+- 2026-12-02: a second dictionary `en.json`, `activateLocale` and `resolveLocale` added for PD-066 ([ADR-128](ADR-128-english-locale-and-content-overlays.md)).

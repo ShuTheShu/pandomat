@@ -1,0 +1,2270 @@
+{
+  "levels/L10-erste-schritte/metadata/title": {
+    "text": "First steps",
+    "source": "a231b3a6"
+  },
+  "levels/L10-erste-schritte/metadata/description": {
+    "text": "In this level you control the panda yourself. Each button below the garden is an action. A bamboo is growing straight ahead of you. Use “Forward” to walk onto the bamboo and harvest it with “Harvest bamboo”. Then press “Done”.",
+    "source": "b7b15cb6"
+  },
+  "levels/L10-erste-schritte/metadata/story": {
+    "text": "Hello, I’m the panda! Can you see the bamboo over there? I’d love to have it.",
+    "source": "37b32202"
+  },
+  "levels/L10-erste-schritte/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L10-erste-schritte/hints/0": {
+    "text": "The bamboo is growing three squares ahead of you.",
+    "source": "1897e8a7"
+  },
+  "levels/L10-erste-schritte/hints/1": {
+    "text": "Press “Forward” three times, then “Harvest bamboo” and finally “Done”.",
+    "source": "c40a11d7"
+  },
+  "levels/L11-blueten-pflanzen/metadata/title": {
+    "text": "Planting bamboos",
+    "source": "16dd51ef"
+  },
+  "levels/L11-blueten-pflanzen/metadata/description": {
+    "text": "There is a rock behind you. In front of you are two free squares, and after them there is another rock. Plant one bamboo on your starting square and one on each of the two free squares. You always have enough bamboo with you. Then press “Done”.",
+    "source": "8ecab7fa"
+  },
+  "levels/L11-blueten-pflanzen/metadata/story": {
+    "text": "It’s so empty between the two rocks. Let’s plant some bamboo!",
+    "source": "3432c70b"
+  },
+  "levels/L11-blueten-pflanzen/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L11-blueten-pflanzen/hints/0": {
+    "text": "“Plant bamboo” plants a bamboo on the square you are standing on.",
+    "source": "528da6a3"
+  },
+  "levels/L11-blueten-pflanzen/hints/1": {
+    "text": "Plant, forward, plant, forward, plant – and then “Done”.",
+    "source": "7345fcb9"
+  },
+  "levels/L12-um-die-ecke/metadata/title": {
+    "text": "Round the corner",
+    "source": "6194f107"
+  },
+  "levels/L12-um-die-ecke/metadata/description": {
+    "text": "The bamboo isn’t growing straight ahead of you. And a rock blocks the way straight on. With “Turn left” and “Turn right” you change the direction you are facing. Find a way to the bamboo, harvest it and press “Done”.",
+    "source": "fa2417f2"
+  },
+  "levels/L12-um-die-ecke/metadata/story": {
+    "text": "Oh, a rock! I can’t get through there.",
+    "source": "e254a9ec"
+  },
+  "levels/L12-um-die-ecke/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L12-um-die-ecke/hints/0": {
+    "text": "Left and right are always seen from the panda’s point of view.",
+    "source": "90bd72ff"
+  },
+  "levels/L12-um-die-ecke/hints/1": {
+    "text": "Walk one square forward and turn right. Walk two squares and turn left. Now the bamboo is close.",
+    "source": "bb83f313"
+  },
+  "levels/L13-bonsai-schubsen/metadata/title": {
+    "text": "Nudge the bonsai",
+    "source": "0d1583c8"
+  },
+  "levels/L13-bonsai-schubsen/metadata/description": {
+    "text": "Straight ahead of you there is a bonsai in a pot, and behind it a rock. If you walk into the bonsai, you push it one square further. You can’t push rocks. Push the bonsai until it is right in front of the rock. Then press “Done”.",
+    "source": "9e39f212"
+  },
+  "levels/L13-bonsai-schubsen/metadata/story": {
+    "text": "The bonsai in its pot is right in the way. I’ll just push it forward!",
+    "source": "fcbf0e4f"
+  },
+  "levels/L13-bonsai-schubsen/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L13-bonsai-schubsen/hints/0": {
+    "text": "Just walk into the bonsai with “Forward”.",
+    "source": "bca39ab0"
+  },
+  "levels/L13-bonsai-schubsen/hints/1": {
+    "text": "Once the bonsai is right in front of the rock, it can’t be pushed any more. Then you are done.",
+    "source": "5b6c65ed"
+  },
+  "levels/L14-ueber-den-rand/metadata/title": {
+    "text": "Over the edge",
+    "source": "8bc58056"
+  },
+  "levels/L14-ueber-den-rand/metadata/description": {
+    "text": "A bamboo is growing behind you. The garden has no wall: if you go out on the right, you come back in on the left. You only have four actions. Harvest the bamboo and press “Done”.",
+    "source": "5b14b600"
+  },
+  "levels/L14-ueber-den-rand/metadata/story": {
+    "text": "There’s a bamboo growing behind me. But I’m in a hurry!",
+    "source": "5324b52d"
+  },
+  "levels/L14-ueber-den-rand/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L14-ueber-den-rand/hints/0": {
+    "text": "Turning round costs two actions. That’s too many.",
+    "source": "e14ffaff"
+  },
+  "levels/L14-ueber-den-rand/hints/1": {
+    "text": "Walk forward three times over the edge and harvest the bamboo.",
+    "source": "b2660598"
+  },
+  "levels/L04-bluete-ablegen/metadata/title": {
+    "text": "Plant a bamboo",
+    "source": "52d877b3"
+  },
+  "levels/L04-bluete-ablegen/metadata/description": {
+    "text": "You are standing on an empty square. Plant a bamboo exactly on your starting square and stop. You always have bamboo with you – you don’t need to harvest any first. You will now find the buttons in your program, under “+ Action”.",
+    "source": "d6ef31dd"
+  },
+  "levels/L04-bluete-ablegen/metadata/story": {
+    "text": "I’d like a bamboo right here, where I’m standing.",
+    "source": "5963b786"
+  },
+  "levels/L04-bluete-ablegen/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L04-bluete-ablegen/hints/0": {
+    "text": "You don’t need a sensor. A single rule is enough.",
+    "source": "ca356e64"
+  },
+  "levels/L04-bluete-ablegen/hints/1": {
+    "text": "The rule does “Plant bamboo”. As the next state you choose “Stop”.",
+    "source": "a96f3f34"
+  },
+  "levels/L04-bluete-ablegen/guide/steps/0/text": {
+    "text": "{state0} already has a rule. In that rule, click “+ Action” and then “Plant bamboo”.",
+    "source": "ba2885ff"
+  },
+  "levels/L04-bluete-ablegen/guide/steps/1/text": {
+    "text": "The next state is already “Stop”: after that the panda stops. Your program is finished. Click the green button “Test …” and watch the panda.",
+    "source": "79592754"
+  },
+  "levels/L05-bonsai-schieben/metadata/title": {
+    "text": "Push the bonsai",
+    "source": "cd81c0cc"
+  },
+  "levels/L05-bonsai-schieben/metadata/description": {
+    "text": "Right in front of you there is a bonsai in a pot. Push it exactly one square further by walking forward once, and then stop.",
+    "source": "57d33eca"
+  },
+  "levels/L05-bonsai-schieben/metadata/story": {
+    "text": "The bonsai needs more sun. It will be better off one square further on.",
+    "source": "cc8d38b0"
+  },
+  "levels/L05-bonsai-schieben/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L05-bonsai-schieben/hints/0": {
+    "text": "If you walk into the bonsai, you push it one square further.",
+    "source": "6a7305aa"
+  },
+  "levels/L05-bonsai-schieben/hints/1": {
+    "text": "One rule without a sensor: “Forward”, then Stop.",
+    "source": "d252f33b"
+  },
+  "levels/L05-bonsai-schieben/guide/steps/0/text": {
+    "text": "{state0} already has a rule. In that rule, click “+ Action” and then “Forward”. If you walk into the bonsai, you push it.",
+    "source": "2c665290"
+  },
+  "levels/L05-bonsai-schieben/guide/steps/1/text": {
+    "text": "The next state is already “Stop”: after that the panda stops. Your program is finished. Click the green button “Test …” and watch the panda.",
+    "source": "79592754"
+  },
+  "levels/L47-anleitung-zwei-schritte/metadata/title": {
+    "text": "Guide: Two steps",
+    "source": "ee39665b"
+  },
+  "levels/L47-anleitung-zwei-schritte/metadata/story": {
+    "text": "Show me how to program two steps!",
+    "source": "4ad8f52c"
+  },
+  "levels/L47-anleitung-zwei-schritte/metadata/description": {
+    "text": "Walk exactly two squares straight ahead and then stop. A rule can do several actions one after another. The guide shows you every click.",
+    "source": "caa439d5"
+  },
+  "levels/L47-anleitung-zwei-schritte/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L47-anleitung-zwei-schritte/hints/0": {
+    "text": "The guide always shows you the next click with a yellow frame.",
+    "source": "280c20a2"
+  },
+  "levels/L47-anleitung-zwei-schritte/hints/1": {
+    "text": "One rule with “Forward” twice. After that it goes to “Stop”.",
+    "source": "27c14c3c"
+  },
+  "levels/L47-anleitung-zwei-schritte/guide/steps/0/text": {
+    "text": "Here you build your program step by step. Read each step and do what it says. The yellow frame shows you where to click.",
+    "source": "89528c7f"
+  },
+  "levels/L47-anleitung-zwei-schritte/guide/steps/1/text": {
+    "text": "In rule 1, click “+ Action” and then “Forward”. That makes the panda walk one square further.",
+    "source": "34263458"
+  },
+  "levels/L47-anleitung-zwei-schritte/guide/steps/2/text": {
+    "text": "Straight away, click “Forward” once more. Both actions belong to the same rule.",
+    "source": "400e6d2e"
+  },
+  "levels/L47-anleitung-zwei-schritte/guide/steps/3/text": {
+    "text": "The next state is already “Stop”: after the two steps the program ends. Your program is finished. Click the green button “Test …” and watch the panda.",
+    "source": "e303695e"
+  },
+  "levels/L15-drei-schritte/metadata/title": {
+    "text": "Three steps",
+    "source": "ae4d76b1"
+  },
+  "levels/L15-drei-schritte/metadata/description": {
+    "text": "Walk exactly three squares straight ahead and then stop. The three squares in front of you are free. A rule can do several actions one after another.",
+    "source": "33786d91"
+  },
+  "levels/L15-drei-schritte/metadata/story": {
+    "text": "Three steps, then a break. That’s how I like it.",
+    "source": "c5ded57e"
+  },
+  "levels/L15-drei-schritte/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L15-drei-schritte/hints/0": {
+    "text": "You don’t need a sensor, and you only need one state.",
+    "source": "6b429d4c"
+  },
+  "levels/L15-drei-schritte/hints/1": {
+    "text": "One rule with “Forward” three times. After that it goes to “Stop”.",
+    "source": "1cb462a9"
+  },
+  "levels/L15-drei-schritte/guide/steps/0/text": {
+    "text": "In rule 1, click “+ Action” and then “Forward”.",
+    "source": "2b355aca"
+  },
+  "levels/L15-drei-schritte/guide/steps/1/text": {
+    "text": "Click “Forward” once more.",
+    "source": "8e9259e3"
+  },
+  "levels/L15-drei-schritte/guide/steps/2/text": {
+    "text": "One more step: click “Forward” a third time.",
+    "source": "1b3ce0eb"
+  },
+  "levels/L15-drei-schritte/guide/steps/3/text": {
+    "text": "The next state is already “Stop”: after that the panda stops. Your program is finished. Click the green button “Test …” and watch the panda.",
+    "source": "79592754"
+  },
+  "levels/L16-kehrtwende/metadata/title": {
+    "text": "U-turn",
+    "source": "93f38de6"
+  },
+  "levels/L16-kehrtwende/metadata/description": {
+    "text": "Right in front of you there is a rock. Two squares behind you a bamboo is growing. Turn round, walk to the bamboo, harvest it and stop. All the actions fit into one rule, one after another.",
+    "source": "396d81fa"
+  },
+  "levels/L16-kehrtwende/metadata/story": {
+    "text": "Whoops, I’ve walked right past the bamboo!",
+    "source": "47ae286f"
+  },
+  "levels/L16-kehrtwende/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L16-kehrtwende/hints/0": {
+    "text": "“Turn left” twice is a half turn.",
+    "source": "7057dcf5"
+  },
+  "levels/L16-kehrtwende/hints/1": {
+    "text": "One rule with five actions: Turn left, Turn left, Forward, Forward, Harvest bamboo.",
+    "source": "725c3714"
+  },
+  "levels/L16-kehrtwende/hints/2": {
+    "text": "After that, the rule goes to “Stop”.",
+    "source": "2be99ae5"
+  },
+  "levels/L16-kehrtwende/guide/steps/0/text": {
+    "text": "In rule 1, click “+ Action” and then “Turn left”.",
+    "source": "abd762a6"
+  },
+  "levels/L16-kehrtwende/guide/steps/1/text": {
+    "text": "Click “Turn left” once more. Left twice is a half turn.",
+    "source": "d0c8dbab"
+  },
+  "levels/L16-kehrtwende/guide/steps/2/text": {
+    "text": "Now click “Forward”.",
+    "source": "141a84f0"
+  },
+  "levels/L16-kehrtwende/guide/steps/3/text": {
+    "text": "One more square: click “Forward” again.",
+    "source": "61bfd08c"
+  },
+  "levels/L16-kehrtwende/guide/steps/4/text": {
+    "text": "Finally, click “Harvest bamboo”.",
+    "source": "e1f1d922"
+  },
+  "levels/L16-kehrtwende/guide/steps/5/text": {
+    "text": "The next state is already “Stop”: after that the panda stops. Your program is finished. Click the green button “Test …” and watch the panda.",
+    "source": "79592754"
+  },
+  "levels/L48-anleitung-bis-zum-felsen/metadata/title": {
+    "text": "Guide: Up to the rock",
+    "source": "3cb9c85f"
+  },
+  "levels/L48-anleitung-bis-zum-felsen/metadata/story": {
+    "text": "I look ahead before I walk.",
+    "source": "597b8322"
+  },
+  "levels/L48-anleitung-bis-zum-felsen/metadata/description": {
+    "text": "There is a rock ahead of you, a different distance away in each garden. Walk forward until the rock is right in front of you. Then stop. The guide shows you how a sensor helps.",
+    "source": "1476674a"
+  },
+  "levels/L48-anleitung-bis-zum-felsen/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L48-anleitung-bis-zum-felsen/testCases/w2/name": {
+    "text": "Near",
+    "source": "8c1b34e8"
+  },
+  "levels/L48-anleitung-bis-zum-felsen/hints/0": {
+    "text": "The guide always shows you the next click with a yellow frame.",
+    "source": "280c20a2"
+  },
+  "levels/L48-anleitung-bis-zum-felsen/hints/1": {
+    "text": "Two rules: no rock ahead means forward. Rock ahead means Stop.",
+    "source": "4f13e023"
+  },
+  "levels/L48-anleitung-bis-zum-felsen/guide/steps/0/text": {
+    "text": "Here you build your program step by step. Read each step and do what it says. The yellow frame shows you where to click.",
+    "source": "89528c7f"
+  },
+  "levels/L48-anleitung-bis-zum-felsen/guide/steps/1/text": {
+    "text": "The rock is a different distance away in each garden. That’s why the panda should look ahead. In {state0}, tick “Rock ahead”.",
+    "source": "a43e569e"
+  },
+  "levels/L48-anleitung-bis-zum-felsen/guide/steps/2/text": {
+    "text": "Now {state0} has two rules, one for each answer of the sensor: rule 1 applies when there is a rock ahead (“yes”). Rule 2 applies when the way ahead is free (“no”).",
+    "source": "dccfe4ea"
+  },
+  "levels/L48-anleitung-bis-zum-felsen/guide/steps/3/text": {
+    "text": "Rule 2 is for a free path. In rule 2, click “+ Action” and then “Forward”.",
+    "source": "26061c16"
+  },
+  "levels/L48-anleitung-bis-zum-felsen/guide/steps/4/text": {
+    "text": "In rule 2, choose {state0} as the next state. That way the panda stays in the same state and looks ahead again at the next step.",
+    "source": "5d85367f"
+  },
+  "levels/L48-anleitung-bis-zum-felsen/guide/steps/5/text": {
+    "text": "Rule 1 is for the rock: no action, next state “Stop”. That’s exactly right: the panda stops in front of the rock.",
+    "source": "2a53ef76"
+  },
+  "levels/L48-anleitung-bis-zum-felsen/guide/steps/6/text": {
+    "text": "Your program is finished. Click the green button “Test …” and watch the panda.",
+    "source": "f6873ff2"
+  },
+  "levels/L01-vor-dem-felsen/metadata/title": {
+    "text": "Stop before the rock",
+    "source": "d8a15008"
+  },
+  "levels/L01-vor-dem-felsen/metadata/description": {
+    "text": "Straight ahead of you there is a rock. How far away it is differs in each test garden. Keep walking forward until the rock is right in front of you, and then stop. Your program must work in all the test gardens – so don’t count steps, use the sensor “Rock ahead” instead.",
+    "source": "7e504990"
+  },
+  "levels/L01-vor-dem-felsen/metadata/story": {
+    "text": "Rocks are hard. I don’t want to walk into them!",
+    "source": "19dc6b81"
+  },
+  "levels/L01-vor-dem-felsen/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L01-vor-dem-felsen/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L01-vor-dem-felsen/hints/0": {
+    "text": "The sensor “Rock ahead” tells you whether there is a rock right in front of you.",
+    "source": "00a29f1c"
+  },
+  "levels/L01-vor-dem-felsen/hints/1": {
+    "text": "You need two rules. No rock ahead: Forward and stay in the same state.",
+    "source": "5653726b"
+  },
+  "levels/L01-vor-dem-felsen/hints/2": {
+    "text": "Rock ahead: no action, next state “Stop”.",
+    "source": "d4db7d1a"
+  },
+  "levels/L01-vor-dem-felsen/guide/steps/0/text": {
+    "text": "The rock is a different distance away in each garden. In {state0}, tick “Rock ahead”. Then {state0} has one rule for “yes” and one for “no”.",
+    "source": "815a0728"
+  },
+  "levels/L01-vor-dem-felsen/guide/steps/1/text": {
+    "text": "Rule 2 applies when the way ahead is free (“Rock ahead: no”). In rule 2, click “+ Action” and then “Forward”.",
+    "source": "bb68ac12"
+  },
+  "levels/L01-vor-dem-felsen/guide/steps/2/text": {
+    "text": "In rule 2, choose {state0} as the next state.",
+    "source": "ec557fe3"
+  },
+  "levels/L01-vor-dem-felsen/guide/steps/3/text": {
+    "text": "Rule 1, for the rock, has no action and leads to “Stop”: that way the panda stops in front of the rock. Your program is finished. Click the green button “Test …” and watch the panda.",
+    "source": "7dad248b"
+  },
+  "levels/L54-was-passiert/metadata/title": {
+    "text": "What happens?",
+    "source": "b62459dc"
+  },
+  "levels/L54-was-passiert/metadata/description": {
+    "text": "Here is a program already. It has only one rule with four actions. Read it before the panda sets off. Predict: where will it be at the end, and which way will it be facing? And how does the run end in garden 2, where a rock is in the way?",
+    "source": "9157b97d"
+  },
+  "levels/L54-was-passiert/metadata/story": {
+    "text": "I have a plan. Do you already know where I’ll end up?",
+    "source": "4443cee0"
+  },
+  "levels/L54-was-passiert/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L54-was-passiert/testCases/felsen-im-weg/name": {
+    "text": "Rock in the way",
+    "source": "5a9c27b1"
+  },
+  "levels/L54-was-passiert/task/program/states/S0/name": {
+    "text": "Plan",
+    "source": "1eab5e32"
+  },
+  "levels/L54-was-passiert/hints/0": {
+    "text": "Go through the actions in order. Point at the squares in the garden with your finger as you go.",
+    "source": "d77f47c4"
+  },
+  "levels/L54-was-passiert/hints/1": {
+    "text": "Turning left twice is a half turn. After that the panda is facing the bamboo.",
+    "source": "c8e94398"
+  },
+  "levels/L54-was-passiert/hints/2": {
+    "text": "If a rock is in the way, the panda can’t walk forward. That is an error, and the run ends.",
+    "source": "6bcaf2ef"
+  },
+  "levels/L55-hoert-er-auf/metadata/title": {
+    "text": "Does the panda stop?",
+    "source": "2c0689f3"
+  },
+  "levels/L55-hoert-er-auf/metadata/description": {
+    "text": "You know this program from “Stop before the rock”. Predict where the panda stops in the first two gardens. In the third garden there is no rock. Does the panda ever stop there?",
+    "source": "7dd16cf6"
+  },
+  "levels/L55-hoert-er-auf/metadata/story": {
+    "text": "Without a rock I walk and walk and walk …",
+    "source": "c597af17"
+  },
+  "levels/L55-hoert-er-auf/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L55-hoert-er-auf/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L55-hoert-er-auf/testCases/ohne-felsen/name": {
+    "text": "Without rocks",
+    "source": "54d85002"
+  },
+  "levels/L55-hoert-er-auf/task/program/states/S0/name": {
+    "text": "Start",
+    "source": "0ae8097f"
+  },
+  "levels/L55-hoert-er-auf/hints/0": {
+    "text": "The rule with “Stop” only fits when there is a rock right in front of the panda.",
+    "source": "2fabb6ad"
+  },
+  "levels/L55-hoert-er-auf/hints/1": {
+    "text": "In the third garden there is no rock. And the garden has no edge.",
+    "source": "e5fac042"
+  },
+  "levels/L55-hoert-er-auf/hints/2": {
+    "text": "The panda keeps passing its starting square again and again. That is an infinite loop.",
+    "source": "2890fb8d"
+  },
+  "levels/L02-eine-bluete/metadata/title": {
+    "text": "Harvest a bamboo",
+    "source": "106819b0"
+  },
+  "levels/L02-eine-bluete/metadata/description": {
+    "text": "Straight ahead of you a bamboo is growing, a different distance away in each test garden. Walk to it, harvest it and stop. The sensor “On bamboo” tells you whether you are standing on a bamboo.",
+    "source": "4f760955"
+  },
+  "levels/L02-eine-bluete/metadata/story": {
+    "text": "Mmm, that looks tasty!",
+    "source": "6b6904bb"
+  },
+  "levels/L02-eine-bluete/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L02-eine-bluete/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L02-eine-bluete/hints/0": {
+    "text": "The sensor “On bamboo” tells you whether you are standing on a bamboo right now.",
+    "source": "94ec5af5"
+  },
+  "levels/L02-eine-bluete/hints/1": {
+    "text": "Not on bamboo: Forward. On bamboo: Harvest bamboo and Stop.",
+    "source": "beb4c947"
+  },
+  "levels/L02-eine-bluete/guide/steps/0/text": {
+    "text": "The panda should notice when it is standing on the bamboo. In {state0}, tick “On bamboo”. Then {state0} has one rule for “yes” and one for “no”.",
+    "source": "b059bb5f"
+  },
+  "levels/L02-eine-bluete/guide/steps/1/text": {
+    "text": "Rule 1 applies when the panda is standing on the bamboo (“On bamboo: yes”). In rule 1, click “+ Action” and then “Harvest bamboo”. The next state stays “Stop”.",
+    "source": "7bbc6626"
+  },
+  "levels/L02-eine-bluete/guide/steps/2/text": {
+    "text": "Rule 2 applies when there is no bamboo (“On bamboo: no”). In rule 2, click “+ Action” and then “Forward”.",
+    "source": "96a694df"
+  },
+  "levels/L02-eine-bluete/guide/steps/3/text": {
+    "text": "In rule 2, choose {state0} as the next state. The panda keeps looking.",
+    "source": "ec6589d1"
+  },
+  "levels/L02-eine-bluete/guide/steps/4/text": {
+    "text": "Your program is finished. Click the green button “Test …” and watch the panda.",
+    "source": "f6873ff2"
+  },
+  "levels/L06-bluete-vor-felsen/metadata/title": {
+    "text": "A bamboo before the rock",
+    "source": "5055cc79"
+  },
+  "levels/L06-bluete-vor-felsen/metadata/description": {
+    "text": "Straight ahead of you there is a rock. Walk up to just in front of the rock. Plant a bamboo there, on the square right in front of the rock, and stop.",
+    "source": "cdf04ff9"
+  },
+  "levels/L06-bluete-vor-felsen/metadata/story": {
+    "text": "The grey rocks need a bit of green.",
+    "source": "1fda1238"
+  },
+  "levels/L06-bluete-vor-felsen/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L06-bluete-vor-felsen/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L06-bluete-vor-felsen/hints/0": {
+    "text": "Almost like “Stop before the rock” – only you do one more thing at the end.",
+    "source": "80f5cf2c"
+  },
+  "levels/L06-bluete-vor-felsen/hints/1": {
+    "text": "Rock ahead: Plant bamboo and Stop. Otherwise: Forward.",
+    "source": "a9a6bba1"
+  },
+  "levels/L17-bluetenreihe/metadata/title": {
+    "text": "Bamboo row",
+    "source": "c57567ea"
+  },
+  "levels/L17-bluetenreihe/metadata/description": {
+    "text": "Straight ahead of you there is a rock. How far away it is differs in each test garden. Plant a bamboo on your starting square and on every square up to the rock. The square right in front of the rock gets one too.",
+    "source": "13ac19f2"
+  },
+  "levels/L17-bluetenreihe/metadata/story": {
+    "text": "A bamboo path all the way to the rock – that would be tasty!",
+    "source": "e2a2c453"
+  },
+  "levels/L17-bluetenreihe/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L17-bluetenreihe/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L17-bluetenreihe/hints/0": {
+    "text": "Planting and walking on fit into one rule.",
+    "source": "87245c9c"
+  },
+  "levels/L17-bluetenreihe/hints/1": {
+    "text": "No rock ahead: Plant bamboo, then Forward. Rock ahead: Plant bamboo and Stop.",
+    "source": "4eddf797"
+  },
+  "levels/L17-bluetenreihe/hints/2": {
+    "text": "One state with the sensor “Rock ahead” is enough.",
+    "source": "d3d36212"
+  },
+  "levels/L56-loch-in-der-reihe/metadata/title": {
+    "text": "The hole in the row",
+    "source": "c0ccdcb6"
+  },
+  "levels/L56-loch-in-der-reihe/metadata/description": {
+    "text": "As in “Bamboo row”, a bamboo should grow on your starting square and on every square up to the rock. The square right in front of the rock gets one too. The program here has a bug. Test it, find the bug and fix it.",
+    "source": "15f27d01"
+  },
+  "levels/L56-loch-in-der-reihe/metadata/story": {
+    "text": "My bamboo row has a hole in it. But where?",
+    "source": "27e209eb"
+  },
+  "levels/L56-loch-in-der-reihe/start/automaton/states/S0/name": {
+    "text": "Plant",
+    "source": "cd860c17"
+  },
+  "levels/L56-loch-in-der-reihe/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L56-loch-in-der-reihe/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L56-loch-in-der-reihe/hints/0": {
+    "text": "Test the program and look carefully: which square stays empty?",
+    "source": "dda4066e"
+  },
+  "levels/L56-loch-in-der-reihe/hints/1": {
+    "text": "The empty square is right in front of the rock. Which rule fits there?",
+    "source": "845f4973"
+  },
+  "levels/L56-loch-in-der-reihe/hints/2": {
+    "text": "The rule for “Rock ahead: yes” still needs the action “Plant bamboo”.",
+    "source": "7ff15c1b"
+  },
+  "levels/L56-loch-in-der-reihe/guide/steps/0/text": {
+    "text": "The hole is right in front of the rock. Rule 2 of {state0} fits there. In rule 2, click “+ Action” and then “Plant bamboo”.",
+    "source": "4936fbb2"
+  },
+  "levels/L56-loch-in-der-reihe/guide/steps/1/text": {
+    "text": "Fixed it? Click the green button “Test …” and watch the panda.",
+    "source": "78c56ccb"
+  },
+  "levels/L03-zwei-blueten/metadata/title": {
+    "text": "The bamboo by the rock",
+    "source": "22437877"
+  },
+  "levels/L03-zwei-blueten/metadata/description": {
+    "text": "Straight ahead of you two bamboos are growing, and behind them there is a rock. The program here should harvest all the bamboo on the way and stop right in front of the rock. In the main garden that works. In “Bamboo by the rock” a bamboo is growing right in front of the rock. Something goes wrong there. Find the bug with the debugger and fix it. One change is enough.",
+    "source": "f3d3e70f"
+  },
+  "levels/L03-zwei-blueten/metadata/story": {
+    "text": "There’s another bamboo growing in front of the rock. Why do I leave it there?",
+    "source": "ff39137f"
+  },
+  "levels/L03-zwei-blueten/start/automaton/states/S0/name": {
+    "text": "Collect",
+    "source": "10c2631c"
+  },
+  "levels/L03-zwei-blueten/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L03-zwei-blueten/testCases/variant-1/name": {
+    "text": "Bamboo by the rock",
+    "source": "e168384e"
+  },
+  "levels/L03-zwei-blueten/hints/0": {
+    "text": "Test “Bamboo by the rock”. Then click “Debug …” and use “Single step” to go as far as the last bamboo.",
+    "source": "8e79e506"
+  },
+  "levels/L03-zwei-blueten/hints/1": {
+    "text": "On the last bamboo, the rock is ahead. Then rule 4 applies, and the panda stops without harvesting the bamboo.",
+    "source": "06e5f466"
+  },
+  "levels/L03-zwei-blueten/hints/2": {
+    "text": "The rule with “Harvest bamboo” should always apply when you are standing on a bamboo. Set “Rock ahead” to “any” in that rule.",
+    "source": "2dcf0e35"
+  },
+  "levels/L03-zwei-blueten/guide/steps/0/text": {
+    "text": "On the bamboo right in front of the rock, rule 4 of {state0} applies. There the panda stops without harvesting. Rule 1 harvests bamboo, but only when there is no rock. In rule 1, set “Rock ahead” to “any”. Then it also applies in front of the rock, and rule 4 disappears.",
+    "source": "4c799f3a"
+  },
+  "levels/L03-zwei-blueten/guide/steps/1/text": {
+    "text": "Fixed it? Click the green button “Test …” and watch the panda.",
+    "source": "78c56ccb"
+  },
+  "levels/L18-luecken-fuellen/metadata/title": {
+    "text": "Fill the gaps",
+    "source": "9fe3a2bd"
+  },
+  "levels/L18-luecken-fuellen/metadata/description": {
+    "text": "Straight ahead of you there is a row of bamboo with gaps, and at the end there is a rock. Fill the gaps until a bamboo is growing on every square from the starting square to the rock. Where a bamboo is already growing, you can’t plant a second one.",
+    "source": "60d1156f"
+  },
+  "levels/L18-luecken-fuellen/metadata/story": {
+    "text": "Someone has already started planting. But some are missing!",
+    "source": "136f0838"
+  },
+  "levels/L18-luecken-fuellen/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L18-luecken-fuellen/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L18-luecken-fuellen/hints/0": {
+    "text": "You need the sensors “On bamboo” and “Rock ahead”. That makes four cases.",
+    "source": "5674bd31"
+  },
+  "levels/L18-luecken-fuellen/hints/1": {
+    "text": "If a bamboo is already growing there, you just walk on.",
+    "source": "d5fef898"
+  },
+  "levels/L18-luecken-fuellen/hints/2": {
+    "text": "Think about the last square in front of the rock: a bamboo might be missing there too.",
+    "source": "05d1ab3d"
+  },
+  "levels/L19-bis-zur-bluete-schieben/metadata/title": {
+    "text": "Push it to the bamboo",
+    "source": "e6d786ea"
+  },
+  "levels/L19-bis-zur-bluete-schieben/metadata/description": {
+    "text": "Right in front of you there is a bonsai, and behind you there is a rock. Further ahead, in a straight line, a bamboo is growing. Push the bonsai ahead of you until you are standing on the bamboo yourself. If you push the bonsai over the bamboo, the bamboo simply stays where it is. Harvest the bamboo and turn round. Then walk back until the rock is right in front of you, and stop. The distances are different in each test garden.",
+    "source": "8e51e9c9"
+  },
+  "levels/L19-bis-zur-bluete-schieben/metadata/story": {
+    "text": "I’m going to get that bamboo. And then hurry back!",
+    "source": "0c169a89"
+  },
+  "levels/L19-bis-zur-bluete-schieben/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L19-bis-zur-bluete-schieben/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L19-bis-zur-bluete-schieben/hints/0": {
+    "text": "You need two sensors: “On bamboo” and “Rock ahead”.",
+    "source": "d85b9844"
+  },
+  "levels/L19-bis-zur-bluete-schieben/hints/1": {
+    "text": "On the bamboo you do three actions in one rule: Harvest bamboo, Turn left, Turn left. The rock doesn’t matter there.",
+    "source": "b8d84760"
+  },
+  "levels/L19-bis-zur-bluete-schieben/hints/2": {
+    "text": "No bamboo and no rock: Forward. No bamboo, but rock ahead: Stop.",
+    "source": "3bb942b0"
+  },
+  "levels/L20-versteckte-bluete/metadata/title": {
+    "text": "The hidden bamboo",
+    "source": "fbd0793e"
+  },
+  "levels/L20-versteckte-bluete/metadata/description": {
+    "text": "Straight ahead of you there is a bonsai. A bamboo is hidden under it. Walk to the bonsai and push it one square further. Then you are standing on the bamboo. Harvest the bamboo and stop. The bonsai is in a different place in each test garden. Here the panda doesn’t have the sensor “On bamboo”. Use the new sensor “Bonsai ahead”.",
+    "source": "e35f935b"
+  },
+  "levels/L20-versteckte-bluete/metadata/story": {
+    "text": "I think there’s a bamboo hidden under the bonsai.",
+    "source": "0a4bedb8"
+  },
+  "levels/L20-versteckte-bluete/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L20-versteckte-bluete/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L20-versteckte-bluete/hints/0": {
+    "text": "The sensor “Bonsai ahead” tells you when the bonsai is right in front of you.",
+    "source": "6ae7d05d"
+  },
+  "levels/L20-versteckte-bluete/hints/1": {
+    "text": "Bonsai ahead: “Forward” pushes it, then “Harvest bamboo”. Both fit into one rule, then “Stop”.",
+    "source": "99dac9c5"
+  },
+  "levels/L20-versteckte-bluete/hints/2": {
+    "text": "If there is no bonsai ahead, you just walk forward.",
+    "source": "3133249f"
+  },
+  "levels/L49-anleitung-erst-bluete-dann-felsen/metadata/title": {
+    "text": "Guide: The second bamboo",
+    "source": "0c3cbc71"
+  },
+  "levels/L49-anleitung-erst-bluete-dann-felsen/metadata/story": {
+    "text": "I’ll leave the first bamboo alone. On the second one I’ll take a break.",
+    "source": "875ea40c"
+  },
+  "levels/L49-anleitung-erst-bluete-dann-felsen/metadata/description": {
+    "text": "Two bamboos are growing in a straight line ahead of you. Walk past the first bamboo and stop on the second one. Don’t harvest any bamboo. The sensor “On bamboo” says “yes” for both bamboos. That’s why a second state remembers: I’ve already seen the first bamboo. The guide shows you every click.",
+    "source": "8c2be822"
+  },
+  "levels/L49-anleitung-erst-bluete-dann-felsen/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L49-anleitung-erst-bluete-dann-felsen/testCases/w2/name": {
+    "text": "Bamboos side by side",
+    "source": "26c54903"
+  },
+  "levels/L49-anleitung-erst-bluete-dann-felsen/hints/0": {
+    "text": "The guide always shows you the next click with a yellow frame.",
+    "source": "280c20a2"
+  },
+  "levels/L49-anleitung-erst-bluete-dann-felsen/hints/1": {
+    "text": "State 1 walks over the first bamboo and switches to state 2 as it does. State 2 stops on the next bamboo.",
+    "source": "684ed10e"
+  },
+  "levels/L49-anleitung-erst-bluete-dann-felsen/guide/steps/0/text": {
+    "text": "Here you build your program step by step. Read each step and do what it says. The yellow frame shows you where to click.",
+    "source": "89528c7f"
+  },
+  "levels/L49-anleitung-erst-bluete-dann-felsen/guide/steps/1/text": {
+    "text": "The panda should only stop on the second bamboo. But “On bamboo” says “yes” for both bamboos. That’s why each part gets its own state: one before the first bamboo, one after it.",
+    "source": "a05a12f0"
+  },
+  "levels/L49-anleitung-erst-bluete-dann-felsen/guide/steps/2/text": {
+    "text": "For the second part you need a second state. Click “Add state”.",
+    "source": "d04f1ef5"
+  },
+  "levels/L49-anleitung-erst-bluete-dann-felsen/guide/steps/3/text": {
+    "text": "In {state0} the panda looks for the first bamboo. In {state0}, tick “On bamboo”. Then {state0} has one rule for “yes” and one for “no”.",
+    "source": "36cc64c9"
+  },
+  "levels/L49-anleitung-erst-bluete-dann-felsen/guide/steps/4/text": {
+    "text": "Rule 2 applies as long as there is no bamboo yet (“On bamboo: no”). In rule 2, click “+ Action” and then “Forward”.",
+    "source": "e94be834"
+  },
+  "levels/L49-anleitung-erst-bluete-dann-felsen/guide/steps/5/text": {
+    "text": "In rule 2, choose {state0} as the next state. The panda keeps looking.",
+    "source": "ec6589d1"
+  },
+  "levels/L49-anleitung-erst-bluete-dann-felsen/guide/steps/6/text": {
+    "text": "Rule 1 applies on the first bamboo (“On bamboo: yes”). In rule 1, click “+ Action” and then “Forward”. The panda simply walks over the first bamboo.",
+    "source": "12ffe819"
+  },
+  "levels/L49-anleitung-erst-bluete-dann-felsen/guide/steps/7/text": {
+    "text": "In rule 1, choose {state1} as the next state. That is the change of state: from now on the program knows that the first bamboo has already been passed.",
+    "source": "58ef6a1d"
+  },
+  "levels/L49-anleitung-erst-bluete-dann-felsen/guide/steps/8/text": {
+    "text": "In {state1} the panda looks for the second bamboo. In {state1}, tick “On bamboo”.",
+    "source": "cacb1414"
+  },
+  "levels/L49-anleitung-erst-bluete-dann-felsen/guide/steps/9/text": {
+    "text": "In {state1}, rule 2 applies when there is no bamboo. In that rule, click “+ Action” and then “Forward”.",
+    "source": "0a948e2f"
+  },
+  "levels/L49-anleitung-erst-bluete-dann-felsen/guide/steps/10/text": {
+    "text": "In this rule, choose {state1} as the next state.",
+    "source": "253499a8"
+  },
+  "levels/L49-anleitung-erst-bluete-dann-felsen/guide/steps/11/text": {
+    "text": "Rule 1 of {state1} is for the second bamboo: no action, next state “Stop”. That way the panda stops on the second bamboo, and the bamboo stays where it is.",
+    "source": "501e305c"
+  },
+  "levels/L49-anleitung-erst-bluete-dann-felsen/guide/steps/12/text": {
+    "text": "Your program is finished. Click the green button “Test …” and watch the panda.",
+    "source": "f6873ff2"
+  },
+  "levels/L57-ergaenze-bonsai/metadata/title": {
+    "text": "Complete it: Back to the bamboo",
+    "source": "278b231f"
+  },
+  "levels/L57-ergaenze-bonsai/metadata/description": {
+    "text": "You are standing on a bamboo. Straight ahead of you there is a bonsai. Walk up to just in front of the bonsai without pushing it. Turn round and walk back until you are standing on your bamboo again. Stop there and leave the bamboo where it is. At the beginning and at the end, “On bamboo” says “yes”. That’s why there are two states. “To the bonsai” is already finished and locked. “Back to the bamboo” already has its two rules, but they don’t do anything yet. Complete them.",
+    "source": "db024211"
+  },
+  "levels/L57-ergaenze-bonsai/metadata/story": {
+    "text": "I’m popping over to visit the bonsai. Then I’ll go back to my bamboo.",
+    "source": "993299e4"
+  },
+  "levels/L57-ergaenze-bonsai/start/automaton/states/S0/name": {
+    "text": "To the bonsai",
+    "source": "633ba3eb"
+  },
+  "levels/L57-ergaenze-bonsai/start/automaton/states/S1/name": {
+    "text": "Back to the bamboo",
+    "source": "9947bda6"
+  },
+  "levels/L57-ergaenze-bonsai/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L57-ergaenze-bonsai/testCases/variant-1/name": {
+    "text": "Over the edge",
+    "source": "8bc58056"
+  },
+  "levels/L57-ergaenze-bonsai/hints/0": {
+    "text": "“To the bonsai” is finished. In front of the bonsai the panda turns round and switches to “Back to the bamboo”.",
+    "source": "4256bc13"
+  },
+  "levels/L57-ergaenze-bonsai/hints/1": {
+    "text": "“Back to the bamboo” has two rules: rule 1 for “On bamboo: yes” and rule 2 for “no”. Both still just stop without doing anything.",
+    "source": "8af7b86c"
+  },
+  "levels/L57-ergaenze-bonsai/hints/2": {
+    "text": "No bamboo: Forward and stay in “Back to the bamboo”. On the bamboo: no action, then “Stop”.",
+    "source": "332fa444"
+  },
+  "levels/L57-ergaenze-bonsai/guide/steps/0/text": {
+    "text": "{state0} is already finished. {state1} has two rules that don’t do anything yet. Rule 2 applies when there is no bamboo (“On bamboo: no”). In rule 2, click “+ Action” and then “Forward”.",
+    "source": "2a9408ed"
+  },
+  "levels/L57-ergaenze-bonsai/guide/steps/1/text": {
+    "text": "In rule 2, choose {state1} as the next state.",
+    "source": "39628004"
+  },
+  "levels/L57-ergaenze-bonsai/guide/steps/2/text": {
+    "text": "Rule 1, for your bamboo, has no action and leads to “Stop”: the bamboo stays where it is. Your program is finished. Click the green button “Test …” and watch the panda.",
+    "source": "13721f1e"
+  },
+  "levels/L08-bluete-zum-bonsai/metadata/title": {
+    "text": "Bring the bamboo to the bonsai",
+    "source": "38f60b54"
+  },
+  "levels/L08-bluete-zum-bonsai/metadata/description": {
+    "text": "Straight ahead of you a bamboo is growing. Further on, in the same direction, there is a bonsai. Harvest the bamboo and walk on until the bonsai is right in front of you. Plant the bamboo where you are standing, and stay there. In one test garden the bamboo is already growing right in front of the bonsai. Watch out: the garden has no edge. In one test garden the way to the bonsai goes out over the edge and carries on from the other side.",
+    "source": "7d343222"
+  },
+  "levels/L08-bluete-zum-bonsai/metadata/story": {
+    "text": "I’ll plant bamboo by the bonsai – then I’ll find it again later.",
+    "source": "fe8f1d92"
+  },
+  "levels/L08-bluete-zum-bonsai/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L08-bluete-zum-bonsai/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L08-bluete-zum-bonsai/testCases/variant-2/name": {
+    "text": "Bamboo by the bonsai",
+    "source": "f3d923ab"
+  },
+  "levels/L08-bluete-zum-bonsai/hints/0": {
+    "text": "Split up the task: one state looks for the bamboo, and a second one then looks for the bonsai.",
+    "source": "ce0db3ff"
+  },
+  "levels/L08-bluete-zum-bonsai/hints/1": {
+    "text": "The sensor “Bonsai ahead” helps you stop.",
+    "source": "f88ca070"
+  },
+  "levels/L08-bluete-zum-bonsai/hints/2": {
+    "text": "The second state starts as soon as you have harvested the bamboo. If the bamboo is growing right in front of the bonsai, you plant the bamboo again straight away.",
+    "source": "2b204d3e"
+  },
+  "levels/L08-bluete-zum-bonsai/guide/steps/0/text": {
+    "text": "One state looks for the bamboo, a second one for the bonsai. Click “Add state”.",
+    "source": "19624819"
+  },
+  "levels/L08-bluete-zum-bonsai/guide/steps/1/text": {
+    "text": "In {state0} the panda looks for the bamboo. In {state0}, tick “On bamboo”.",
+    "source": "3c162936"
+  },
+  "levels/L08-bluete-zum-bonsai/guide/steps/2/text": {
+    "text": "Rule 2 of {state0} applies when there is no bamboo (“On bamboo: no”). In that rule, click “+ Action” and then “Forward”.",
+    "source": "28777e0d"
+  },
+  "levels/L08-bluete-zum-bonsai/guide/steps/3/text": {
+    "text": "In rule 2, choose {state0} as the next state.",
+    "source": "ec557fe3"
+  },
+  "levels/L08-bluete-zum-bonsai/guide/steps/4/text": {
+    "text": "Rule 1 of {state0} applies on the bamboo. In that rule, click “+ Action” and then “Harvest bamboo”.",
+    "source": "1117612a"
+  },
+  "levels/L08-bluete-zum-bonsai/guide/steps/5/text": {
+    "text": "In rule 1, choose {state1} as the next state. Now the panda switches to the state that looks for the bonsai.",
+    "source": "d7954000"
+  },
+  "levels/L08-bluete-zum-bonsai/guide/steps/6/text": {
+    "text": "In {state1} the panda looks for the bonsai. In {state1}, tick “Bonsai ahead”.",
+    "source": "ce4fa5a2"
+  },
+  "levels/L08-bluete-zum-bonsai/guide/steps/7/text": {
+    "text": "Rule 2 of {state1} applies as long as there is no bonsai ahead. In that rule, click “+ Action” and then “Forward”.",
+    "source": "fb680d47"
+  },
+  "levels/L08-bluete-zum-bonsai/guide/steps/8/text": {
+    "text": "In rule 2, choose {state1} as the next state.",
+    "source": "39628004"
+  },
+  "levels/L08-bluete-zum-bonsai/guide/steps/9/text": {
+    "text": "Rule 1 of {state1} applies in front of the bonsai. In that rule, click “+ Action” and then “Plant bamboo”. The next state stays “Stop”.",
+    "source": "cbd27612"
+  },
+  "levels/L08-bluete-zum-bonsai/guide/steps/10/text": {
+    "text": "Your program is finished. Click the green button “Test …” and watch the panda.",
+    "source": "f6873ff2"
+  },
+  "levels/L21-um-den-felsen/metadata/title": {
+    "text": "Round the rock",
+    "source": "9e6008da"
+  },
+  "levels/L21-um-den-felsen/metadata/description": {
+    "text": "Straight ahead of you there is a rock. Behind it, in the same line, a bamboo is growing. Walk round the outside of the rock and back into your line. Then walk on, harvest the bamboo and stop. There is room on both sides of the rock.",
+    "source": "19745c8f"
+  },
+  "levels/L21-um-den-felsen/metadata/story": {
+    "text": "A rock in my way! I’ll just walk round it.",
+    "source": "65599239"
+  },
+  "levels/L21-um-den-felsen/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L21-um-den-felsen/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L21-um-den-felsen/hints/0": {
+    "text": "A detour is made up of many actions. They all fit into one rule.",
+    "source": "f2fc5153"
+  },
+  "levels/L21-um-den-felsen/hints/1": {
+    "text": "The detour round the left: Turn left, Forward, Turn right, Forward, Forward, Turn right, Forward, Turn left. After that the panda stays in the same state.",
+    "source": "b46b8edd"
+  },
+  "levels/L21-um-den-felsen/hints/2": {
+    "text": "In your state, check “On bamboo” first. If the rock doesn’t matter, choose “any” for it.",
+    "source": "72ed989f"
+  },
+  "levels/L22-felsen-slalom/metadata/title": {
+    "text": "Rock slalom",
+    "source": "93e552bb"
+  },
+  "levels/L22-felsen-slalom/metadata/description": {
+    "text": "Like “Round the rock”, but now there are several rocks in your line. How many there are differs in each test garden. Walk round every rock. At the end, harvest the bamboo and stop.",
+    "source": "cd01468b"
+  },
+  "levels/L22-felsen-slalom/metadata/story": {
+    "text": "Rocks, rocks, even more rocks! Luckily I know the trick.",
+    "source": "434f92d1"
+  },
+  "levels/L22-felsen-slalom/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L22-felsen-slalom/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L22-felsen-slalom/hints/0": {
+    "text": "Try your program from “Round the rock”. Does it work here too?",
+    "source": "0e237b76"
+  },
+  "levels/L22-felsen-slalom/hints/1": {
+    "text": "After the detour the panda stays in the same state. That way it finds the next rock too.",
+    "source": "55adf9b6"
+  },
+  "levels/L07-durch-die-luecke/metadata/title": {
+    "text": "Through the gap",
+    "source": "cba8c950"
+  },
+  "levels/L07-durch-die-luecke/metadata/description": {
+    "text": "To your left there is a row of rocks with exactly one gap. Walk straight along the row until the gap is on your left. Turn left there and walk through the gap. Keep walking straight on until there is a rock right in front of you. Stop there. In each test garden the gap is in a different place.",
+    "source": "3b3038b2"
+  },
+  "levels/L07-durch-die-luecke/metadata/story": {
+    "text": "There’s a way through the rock wall somewhere. But where?",
+    "source": "2d5b671c"
+  },
+  "levels/L07-durch-die-luecke/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L07-durch-die-luecke/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L07-durch-die-luecke/hints/0": {
+    "text": "You need two states: one for walking along the row and one for after the gap.",
+    "source": "89cfee18"
+  },
+  "levels/L07-durch-die-luecke/hints/1": {
+    "text": "The garden has no wall: if you go out at the top, you come back in at the bottom.",
+    "source": "fcccdc81"
+  },
+  "levels/L07-durch-die-luecke/hints/2": {
+    "text": "State “Along”: rock on the left means Forward. No rock on the left means: turn left and carry on in state “Through”. There you walk forward until there is a rock in front of you.",
+    "source": "e57ed996"
+  },
+  "levels/L09-spiegelbild/metadata/title": {
+    "text": "Mirror image",
+    "source": "7674f5c1"
+  },
+  "levels/L09-spiegelbild/metadata/description": {
+    "text": "This time the row of rocks is to your right, again with exactly one gap. You start with your program from “Through the gap”. Walk along the row and turn right at the gap. Go through it and stop as soon as there is a rock right in front of you. In each test garden the gap is in a different place. You don’t need any new states. Hint: first remove “Rock left” and then choose “Rock right”.",
+    "source": "f77461c2"
+  },
+  "levels/L09-spiegelbild/metadata/story": {
+    "text": "And now everything the other way round!",
+    "source": "a6beebff"
+  },
+  "levels/L09-spiegelbild/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L09-spiegelbild/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L09-spiegelbild/hints/0": {
+    "text": "First remove “Rock left” and then choose “Rock right”. That gives “Along” one rule for “yes” and one for “no”.",
+    "source": "70f69bb0"
+  },
+  "levels/L09-spiegelbild/hints/1": {
+    "text": "After that, both rules of “Along” do the same thing. The rule for “Rock right: no” applies at the gap. There you turn right and take one step. Then you switch to “Through”.",
+    "source": "bc4418d3"
+  },
+  "levels/L09-spiegelbild/hints/2": {
+    "text": "“Through” stays as it is.",
+    "source": "24fb7e6b"
+  },
+  "levels/L09-spiegelbild/start/automaton/states/S0/name": {
+    "text": "Along",
+    "source": "4c955896"
+  },
+  "levels/L09-spiegelbild/start/automaton/states/S1/name": {
+    "text": "Through",
+    "source": "84f8ade4"
+  },
+  "levels/L23-hin-und-her/metadata/title": {
+    "text": "Back and forth",
+    "source": "6ff93582"
+  },
+  "levels/L23-hin-und-her/metadata/description": {
+    "text": "You are standing in a corridor. It is bordered by rocks at the top and bottom, and there is a rock at each end, left and right. You are facing one of the two rocks. Walk up to the rock in front of you. Turn round there and walk back to the other rock. Stop there. With only one state you would walk back and forth for ever.",
+    "source": "1b7bb693"
+  },
+  "levels/L23-hin-und-her/metadata/story": {
+    "text": "I like walking back and forth. But only once!",
+    "source": "155acd77"
+  },
+  "levels/L23-hin-und-her/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L23-hin-und-her/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L23-hin-und-her/hints/0": {
+    "text": "You need two states: “there” and “back”.",
+    "source": "7e03e5bd"
+  },
+  "levels/L23-hin-und-her/hints/1": {
+    "text": "At the first rock you turn round twice in one rule and switch to “back”.",
+    "source": "6559df52"
+  },
+  "levels/L23-hin-und-her/hints/2": {
+    "text": "In the state “back” you stop at the second rock.",
+    "source": "6061e305"
+  },
+  "levels/L24-einmal-rundherum/metadata/title": {
+    "text": "All the way round",
+    "source": "094080b7"
+  },
+  "levels/L24-einmal-rundherum/metadata/description": {
+    "text": "You are standing in a corridor between two rows of rocks. Somewhere in the corridor a bamboo is growing. The garden has no wall: if you go out on the right, you come back in on the left. So the corridor goes all the way round. Walk all the way round once, harvest the bamboo and stop on your starting square again. At the end there should be no bamboo left in the garden. The test gardens have different widths.",
+    "source": "c5ff64ef"
+  },
+  "levels/L24-einmal-rundherum/metadata/story": {
+    "text": "I want to walk all the way round the garden once. But where did I start?",
+    "source": "2f797c30"
+  },
+  "levels/L24-einmal-rundherum/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L24-einmal-rundherum/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L24-einmal-rundherum/testCases/variant-2/name": {
+    "text": "Test garden 3",
+    "source": "787ec64d"
+  },
+  "levels/L24-einmal-rundherum/hints/0": {
+    "text": "How will you recognise your starting square again? First plant a bamboo there as a marker.",
+    "source": "235712e7"
+  },
+  "levels/L24-einmal-rundherum/hints/1": {
+    "text": "Then there are two bamboos growing in the corridor. One state looks for the bamboo in the corridor, another then looks for your marker.",
+    "source": "d27db1ea"
+  },
+  "levels/L24-einmal-rundherum/hints/2": {
+    "text": "Three states: “Plant marker”, “Find bamboo” and “Go home”. After planting you set off straight away.",
+    "source": "82e60e58"
+  },
+  "levels/L25-die-dritte-bluete/metadata/title": {
+    "text": "The third bamboo",
+    "source": "2042e062"
+  },
+  "levels/L25-die-dritte-bluete/metadata/description": {
+    "text": "Straight ahead of you several bamboos are growing. The bamboos are in different places in each test garden, sometimes right next to each other. Set off and stop on the third bamboo. Don’t harvest any bamboo.",
+    "source": "47964c5e"
+  },
+  "levels/L25-die-dritte-bluete/metadata/story": {
+    "text": "The third bamboo is the tastiest. That’s where I want to go!",
+    "source": "2ab9f60e"
+  },
+  "levels/L25-die-dritte-bluete/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L25-die-dritte-bluete/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L25-die-dritte-bluete/testCases/variant-2/name": {
+    "text": "Test garden 3",
+    "source": "787ec64d"
+  },
+  "levels/L25-die-dritte-bluete/hints/0": {
+    "text": "A sensor can’t count. But states can remember how many bamboos you have already seen.",
+    "source": "0dd6f5b5"
+  },
+  "levels/L25-die-dritte-bluete/hints/1": {
+    "text": "Use three states: “none yet”, “seen one” and “seen two”.",
+    "source": "01bafc5c"
+  },
+  "levels/L25-die-dritte-bluete/hints/2": {
+    "text": "On a bamboo you walk forward and switch to the next state. In the state “seen two” you stop on the next bamboo.",
+    "source": "2fe27630"
+  },
+  "levels/L26-zweite-luecke/metadata/title": {
+    "text": "The second gap",
+    "source": "52675aac"
+  },
+  "levels/L26-zweite-luecke/metadata/description": {
+    "text": "To your left there is a row of rocks with two gaps. Walk past the first gap. Go through the second gap and keep going straight on until there is a rock directly in front of you. Stop there. The gaps are in a different place in each test garden.",
+    "source": "b61d9439"
+  },
+  "levels/L26-zweite-luecke/metadata/story": {
+    "text": "The first gap is too narrow for me. I’ll take the second one!",
+    "source": "f6662b98"
+  },
+  "levels/L26-zweite-luecke/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L26-zweite-luecke/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L26-zweite-luecke/hints/0": {
+    "text": "Like “Through the gap” – but one state has to remember that you have already seen the first gap.",
+    "source": "8ed55242"
+  },
+  "levels/L26-zweite-luecke/hints/1": {
+    "text": "Three states: “before the first gap”, “after the first gap” and “through”.",
+    "source": "495a1ccf"
+  },
+  "levels/L58-die-verflixte-dritte/metadata/title": {
+    "text": "That tricky third bamboo",
+    "source": "ce56722f"
+  },
+  "levels/L58-die-verflixte-dritte/metadata/description": {
+    "text": "As in “The third bamboo”, the panda should stop on the third bamboo. It does not harvest any bamboo. This program works in the main garden. Test the other gardens too. Find the bug and fix it.",
+    "source": "2fa94bc3"
+  },
+  "levels/L58-die-verflixte-dritte/metadata/story": {
+    "text": "But it works in the main garden! Why not everywhere?",
+    "source": "8f06e77e"
+  },
+  "levels/L58-die-verflixte-dritte/start/automaton/states/S0/name": {
+    "text": "None yet",
+    "source": "bdbb3a87"
+  },
+  "levels/L58-die-verflixte-dritte/start/automaton/states/S1/name": {
+    "text": "Seen one",
+    "source": "19603dc7"
+  },
+  "levels/L58-die-verflixte-dritte/start/automaton/states/S2/name": {
+    "text": "Seen two",
+    "source": "3f3a93cf"
+  },
+  "levels/L58-die-verflixte-dritte/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L58-die-verflixte-dritte/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L58-die-verflixte-dritte/testCases/variant-2/name": {
+    "text": "Test garden 3",
+    "source": "787ec64d"
+  },
+  "levels/L58-die-verflixte-dritte/hints/0": {
+    "text": "Test every garden. Where does the panda stop in the wrong place?",
+    "source": "0aa92069"
+  },
+  "levels/L58-die-verflixte-dritte/hints/1": {
+    "text": "Look at the gardens where it goes wrong. There, the third bamboo grows right next to the second one.",
+    "source": "7da89e4a"
+  },
+  "levels/L58-die-verflixte-dritte/hints/2": {
+    "text": "In the state “Seen one”, the panda on a bamboo walks two squares. That way it jumps over the next bamboo.",
+    "source": "69094b50"
+  },
+  "levels/L27-hin-und-zurueck/metadata/title": {
+    "text": "There and back",
+    "source": "400cc53a"
+  },
+  "levels/L27-hin-und-zurueck/metadata/description": {
+    "text": "There is a rock in a straight line in front of you. Walk up to just before the rock. Turn round and walk back until you are standing on your starting square again. Stop there, with your back to the rock. At the end there should be no bamboo in the garden. The distances are different in each test garden.",
+    "source": "7980874b"
+  },
+  "levels/L27-hin-und-zurueck/metadata/story": {
+    "text": "I’m just popping over to the rock and I’ll be right back. I hope I can find my way back!",
+    "source": "f69860ff"
+  },
+  "levels/L27-hin-und-zurueck/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L27-hin-und-zurueck/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L27-hin-und-zurueck/hints/0": {
+    "text": "How do you find your starting square again? A marker helps.",
+    "source": "26155aec"
+  },
+  "levels/L27-hin-und-zurueck/hints/1": {
+    "text": "Plant a bamboo at the start. On the way back you stop on it and harvest it again.",
+    "source": "0369236f"
+  },
+  "levels/L27-hin-und-zurueck/hints/2": {
+    "text": "Three states: “plant marker”, “there” and “back”. At the rock you turn twice in one rule.",
+    "source": "5a96629a"
+  },
+  "levels/L28-gerade-oder-ungerade/metadata/title": {
+    "text": "Even or odd?",
+    "source": "b95158ff"
+  },
+  "levels/L28-gerade-oder-ungerade/metadata/description": {
+    "text": "Some bamboos grow in a straight line in front of you, and behind them there is a rock. Harvest all the bamboos and stop in front of the rock. If you harvested an even number, you turn left at the end. If it was an odd number, you turn right. Two, four and six are even numbers.",
+    "source": "270ed9d9"
+  },
+  "levels/L28-gerade-oder-ungerade/metadata/story": {
+    "text": "I harvest bamboo and remember: even or odd?",
+    "source": "8b19e014"
+  },
+  "levels/L28-gerade-oder-ungerade/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L28-gerade-oder-ungerade/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L28-gerade-oder-ungerade/testCases/variant-2/name": {
+    "text": "Test garden 3",
+    "source": "787ec64d"
+  },
+  "levels/L28-gerade-oder-ungerade/testCases/variant-3/name": {
+    "text": "Test garden 4",
+    "source": "717ebb48"
+  },
+  "levels/L28-gerade-oder-ungerade/hints/0": {
+    "text": "You don’t have to count. It is enough to remember: even or odd?",
+    "source": "332eb80c"
+  },
+  "levels/L28-gerade-oder-ungerade/hints/1": {
+    "text": "Two states: “even” and “odd”. Every bamboo you harvest switches the state.",
+    "source": "4ba25d17"
+  },
+  "levels/L28-gerade-oder-ungerade/hints/2": {
+    "text": "At the rock you turn left in the state “even” and right in the state “odd”.",
+    "source": "7d4c2465"
+  },
+  "levels/L59-spur-lesen/metadata/title": {
+    "text": "Reading the trail",
+    "source": "10136d86"
+  },
+  "levels/L59-spur-lesen/metadata/description": {
+    "text": "Here is a program like the one in “Even or odd?”. Read it and follow the panda’s path. Which state is it in after step 3? Which one after step 6? And which way is it facing at the end?",
+    "source": "de294332"
+  },
+  "levels/L59-spur-lesen/metadata/story": {
+    "text": "I’m leaving a trail. Can you read it?",
+    "source": "aabff7b9"
+  },
+  "levels/L59-spur-lesen/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L59-spur-lesen/task/program/states/S0/name": {
+    "text": "Even",
+    "source": "1d22effb"
+  },
+  "levels/L59-spur-lesen/task/program/states/S1/name": {
+    "text": "Odd",
+    "source": "3bf50594"
+  },
+  "levels/L59-spur-lesen/hints/0": {
+    "text": "Every rule that matches is one step. Count along as you read.",
+    "source": "d8dfaef7"
+  },
+  "levels/L59-spur-lesen/hints/1": {
+    "text": "Harvesting a bamboo is a step too. After that, the state changes.",
+    "source": "e75e6aa7"
+  },
+  "levels/L59-spur-lesen/hints/2": {
+    "text": "At the rock the panda turns left in the state “Even”. In the state “Odd” it turns right.",
+    "source": "4377f979"
+  },
+  "levels/L29-an-der-wand-entlang/metadata/title": {
+    "text": "Along the wall",
+    "source": "9d00965c"
+  },
+  "levels/L29-an-der-wand-entlang/metadata/description": {
+    "text": "You are standing in a narrow passage made of rocks. At the end of the passage a bamboo is growing. Follow the passage, harvest the bamboo and stop. The passage turns sometimes left and sometimes right, differently in each test garden.",
+    "source": "9f978291"
+  },
+  "levels/L29-an-der-wand-entlang/metadata/story": {
+    "text": "A passage full of bends! I’ll just keep hold of the right-hand wall.",
+    "source": "6eb8925c"
+  },
+  "levels/L29-an-der-wand-entlang/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L29-an-der-wand-entlang/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L29-an-der-wand-entlang/hints/0": {
+    "text": "Imagine that your right paw always touches the rock wall.",
+    "source": "28172657"
+  },
+  "levels/L29-an-der-wand-entlang/hints/1": {
+    "text": "If it is clear on the right: turn right and go forward, both in one rule. If there is a rock on the right and it is clear ahead: forward. Otherwise: turn left.",
+    "source": "71a8dfe0"
+  },
+  "levels/L29-an-der-wand-entlang/hints/2": {
+    "text": "Check “On bamboo” first. Then you have reached the goal.",
+    "source": "5c3df5b5"
+  },
+  "levels/L30-labyrinth/metadata/title": {
+    "text": "Maze",
+    "source": "22f054c8"
+  },
+  "levels/L30-labyrinth/metadata/description": {
+    "text": "You are standing in a maze made of rocks. Somewhere inside it a bamboo is growing. Find it, harvest it and stop. Each test garden has a different maze, and there are dead ends.",
+    "source": "2a909c30"
+  },
+  "levels/L30-labyrinth/metadata/story": {
+    "text": "A real maze! Somewhere around here I can smell bamboo.",
+    "source": "b574f8db"
+  },
+  "levels/L30-labyrinth/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L30-labyrinth/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L30-labyrinth/testCases/variant-2/name": {
+    "text": "Test garden 3",
+    "source": "787ec64d"
+  },
+  "levels/L30-labyrinth/hints/0": {
+    "text": "The right-hand rule from “Along the wall” finds the way here too.",
+    "source": "cc06ba95"
+  },
+  "levels/L30-labyrinth/hints/1": {
+    "text": "In a dead end you turn until you can get out again. The rule does that all by itself.",
+    "source": "9bc0b0d9"
+  },
+  "levels/L30-labyrinth/hints/2": {
+    "text": "Check “On bamboo” first.",
+    "source": "0bb20bab"
+  },
+  "levels/L31-garten-bepflanzen/metadata/title": {
+    "text": "Plant the garden",
+    "source": "1ae36def"
+  },
+  "levels/L31-garten-bepflanzen/metadata/description": {
+    "text": "You are standing in the top left corner of a bed, facing right. The bed is surrounded by rocks on all sides. Plant a bamboo on every square of the bed. The beds are different sizes in the test gardens.",
+    "source": "3c744936"
+  },
+  "levels/L31-garten-bepflanzen/metadata/story": {
+    "text": "A whole bed just for bamboo! Row by row.",
+    "source": "2da401bb"
+  },
+  "levels/L31-garten-bepflanzen/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L31-garten-bepflanzen/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L31-garten-bepflanzen/hints/0": {
+    "text": "Go row by row: to the right, one row down, to the left, down again, and so on.",
+    "source": "f2ab1a51"
+  },
+  "levels/L31-garten-bepflanzen/hints/1": {
+    "text": "At the end of a row you need a state that checks: can I go down one more row?",
+    "source": "e792d103"
+  },
+  "levels/L31-garten-bepflanzen/hints/2": {
+    "text": "A turn-around is made of several actions: turn, forward, turn. Before going forward, check whether there is a rock below.",
+    "source": "ae0c4285"
+  },
+  "levels/L32-grosses-labyrinth/metadata/title": {
+    "text": "The big maze",
+    "source": "243602ca"
+  },
+  "levels/L32-grosses-labyrinth/metadata/description": {
+    "text": "Two big mazes made of rocks, each with lots of passages and dead ends. Somewhere inside a bamboo is growing. Find it, harvest it and stop. Does your program from “Maze” work here too?",
+    "source": "0254f2ac"
+  },
+  "levels/L32-grosses-labyrinth/metadata/story": {
+    "text": "This is the biggest maze in the whole garden. Can I do it?",
+    "source": "a302959c"
+  },
+  "levels/L32-grosses-labyrinth/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L32-grosses-labyrinth/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L32-grosses-labyrinth/hints/0": {
+    "text": "With the right-hand rule you will find your way to the bamboo in each of these mazes.",
+    "source": "27878971"
+  },
+  "levels/L32-grosses-labyrinth/hints/1": {
+    "text": "Test at high speed – the way is long.",
+    "source": "d1492201"
+  },
+  "levels/L50-kehrtwende-einzeln/metadata/title": {
+    "text": "U-turn in single steps",
+    "source": "5dfcaee4"
+  },
+  "levels/L50-kehrtwende-einzeln/metadata/description": {
+    "text": "As in “U-turn”: there is a rock directly in front of you. Two squares behind you a bamboo is growing. Turn round, walk to the bamboo, harvest it and stop. You start with your program from “U-turn”. New: here each rule may have only one action. Split the action sequence by hand into a chain of states.",
+    "source": "4c721b99"
+  },
+  "levels/L50-kehrtwende-einzeln/metadata/story": {
+    "text": "Today I’m doing everything in order. One thing at a time!",
+    "source": "ab811796"
+  },
+  "levels/L50-kehrtwende-einzeln/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L50-kehrtwende-einzeln/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L50-kehrtwende-einzeln/hints/0": {
+    "text": "Each action gets its own state. Each state hands over to the next one.",
+    "source": "db06437b"
+  },
+  "levels/L50-kehrtwende-einzeln/hints/1": {
+    "text": "You need five states: Turn left, Turn left, Forward, Forward, Harvest bamboo.",
+    "source": "55ece81d"
+  },
+  "levels/L50-kehrtwende-einzeln/hints/2": {
+    "text": "The first rule keeps only “Turn left” and leads to the second state. The last rule leads to “Stop”.",
+    "source": "3adf3691"
+  },
+  "levels/L50-kehrtwende-einzeln/guide/steps/0/text": {
+    "text": "The rule of {state0} has five actions. Here each rule may have only one. Click “Add state” until there are five states. Each new state already has a rule.",
+    "source": "92adc45b"
+  },
+  "levels/L50-kehrtwende-einzeln/guide/steps/1/text": {
+    "text": "{state0} keeps only the first “Turn left”. Tap the second action and then “remove”. Do this until no more actions follow.",
+    "source": "4fec518a"
+  },
+  "levels/L50-kehrtwende-einzeln/guide/steps/2/text": {
+    "text": "Choose {state1} as the next state.",
+    "source": "ba6a7697"
+  },
+  "levels/L50-kehrtwende-einzeln/guide/steps/3/text": {
+    "text": "In the rule of {state1}, click “+ Action” and then “Turn left”.",
+    "source": "7cbac527"
+  },
+  "levels/L50-kehrtwende-einzeln/guide/steps/4/text": {
+    "text": "Choose {state2} as the next state.",
+    "source": "807e63d2"
+  },
+  "levels/L50-kehrtwende-einzeln/guide/steps/5/text": {
+    "text": "In the rule of {state2}, click “+ Action” and then “Forward”.",
+    "source": "c348afd4"
+  },
+  "levels/L50-kehrtwende-einzeln/guide/steps/6/text": {
+    "text": "Choose {state3} as the next state.",
+    "source": "35ff5469"
+  },
+  "levels/L50-kehrtwende-einzeln/guide/steps/7/text": {
+    "text": "In the rule of {state3}, click “+ Action” and then “Forward”.",
+    "source": "eb7e4a35"
+  },
+  "levels/L50-kehrtwende-einzeln/guide/steps/8/text": {
+    "text": "Choose {state4} as the next state.",
+    "source": "72daafec"
+  },
+  "levels/L50-kehrtwende-einzeln/guide/steps/9/text": {
+    "text": "In the rule of {state4}, click “+ Action” and then “Harvest bamboo”. The next state stays “Stop”.",
+    "source": "d7954665"
+  },
+  "levels/L50-kehrtwende-einzeln/guide/steps/10/text": {
+    "text": "Your program is finished. Click the green “Test …” button and watch the panda.",
+    "source": "f6873ff2"
+  },
+  "levels/L50-kehrtwende-einzeln/start/automaton/states/S0/name": {
+    "text": "Go",
+    "source": "b5dd9b6d"
+  },
+  "levels/L60-wie-viele-schritte/metadata/title": {
+    "text": "How many steps?",
+    "source": "8f3d3768"
+  },
+  "levels/L60-wie-viele-schritte/metadata/description": {
+    "text": "In “U-turn”, one single rule did all five actions. That was one step. In this program each rule does only one action. Where does the panda end up? And how many steps does it need now?",
+    "source": "afb2e7f2"
+  },
+  "levels/L60-wie-viele-schritte/metadata/story": {
+    "text": "Same result, more steps. Is that right?",
+    "source": "e73e0e2e"
+  },
+  "levels/L60-wie-viele-schritte/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L60-wie-viele-schritte/task/program/states/S0/name": {
+    "text": "Left 1",
+    "source": "b15463c1"
+  },
+  "levels/L60-wie-viele-schritte/task/program/states/t1-2/name": {
+    "text": "Left 2",
+    "source": "ae545f08"
+  },
+  "levels/L60-wie-viele-schritte/task/program/states/t1-3/name": {
+    "text": "Forward 1",
+    "source": "8eec5a45"
+  },
+  "levels/L60-wie-viele-schritte/task/program/states/t1-4/name": {
+    "text": "Forward 2",
+    "source": "8bec558c"
+  },
+  "levels/L60-wie-viele-schritte/task/program/states/t1-5/name": {
+    "text": "Harvest",
+    "source": "c6c49d57"
+  },
+  "levels/L60-wie-viele-schritte/hints/0": {
+    "text": "The panda does the same as in “U-turn”. So it ends up on the same square.",
+    "source": "3c001bcf"
+  },
+  "levels/L60-wie-viele-schritte/hints/1": {
+    "text": "Every rule is one step, even if it has only one action.",
+    "source": "2e850da8"
+  },
+  "levels/L60-wie-viele-schritte/hints/2": {
+    "text": "Five actions in five rules are five steps. With the action sequence it was only one.",
+    "source": "2d69c667"
+  },
+  "levels/L51-bluetenreihe-einzeln/metadata/title": {
+    "text": "Bamboo row in single steps",
+    "source": "b84e3658"
+  },
+  "levels/L51-bluetenreihe-einzeln/metadata/description": {
+    "text": "As in “Bamboo row”: there is a rock in a straight line in front of you, a different distance away in each test garden. Plant a bamboo on your starting square and on every square up to the rock. Each rule may have only one action.",
+    "source": "4cd9a861"
+  },
+  "levels/L51-bluetenreihe-einzeln/metadata/story": {
+    "text": "Plant, move on, plant … but only one thing at a time.",
+    "source": "671de410"
+  },
+  "levels/L51-bluetenreihe-einzeln/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L51-bluetenreihe-einzeln/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L51-bluetenreihe-einzeln/hints/0": {
+    "text": "Planting and moving on are two actions. For that you need two states.",
+    "source": "a6f01041"
+  },
+  "levels/L51-bluetenreihe-einzeln/hints/1": {
+    "text": "The state “Plant” checks “Rock ahead”. No rock: Plant bamboo, carry on with “Walk”. Rock ahead: Plant bamboo and Stop.",
+    "source": "9e48087c"
+  },
+  "levels/L51-bluetenreihe-einzeln/hints/2": {
+    "text": "The state “Walk” needs no sensor: Forward and back to “Plant”.",
+    "source": "990ac3ce"
+  },
+  "levels/L52-hin-und-her-einzeln/metadata/title": {
+    "text": "Back and forth in single steps",
+    "source": "0a74bab0"
+  },
+  "levels/L52-hin-und-her-einzeln/metadata/description": {
+    "text": "As in “Back and forth”: you are standing in a passage between two rocks, facing one of them. Walk up to the rock in front of you. Turn round and walk back to the other rock. Stop there. Each rule may have only one action.",
+    "source": "0da0ded5"
+  },
+  "levels/L52-hin-und-her-einzeln/metadata/story": {
+    "text": "Turning round takes two turns. And each one needs its own rule!",
+    "source": "073bb365"
+  },
+  "levels/L52-hin-und-her-einzeln/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L52-hin-und-her-einzeln/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L52-hin-und-her-einzeln/hints/0": {
+    "text": "You need three states: “there”, “turn round” and “back”.",
+    "source": "805cc870"
+  },
+  "levels/L52-hin-und-her-einzeln/hints/1": {
+    "text": "At the first rock you turn once and switch to “turn round”. There you turn a second time and switch to “back”.",
+    "source": "a699beca"
+  },
+  "levels/L52-hin-und-her-einzeln/hints/2": {
+    "text": "In the state “back” you stop at the second rock.",
+    "source": "6061e305"
+  },
+  "levels/L53-umweg-einzeln/metadata/title": {
+    "text": "Detour in single steps",
+    "source": "2a6d45b6"
+  },
+  "levels/L53-umweg-einzeln/metadata/description": {
+    "text": "As in “Round the rock”: there is a rock in a straight line in front of you, and behind it a bamboo is growing. Walk round the outside of the rock and back into your line. Then harvest the bamboo and stop. Each rule may have only one action.",
+    "source": "28eb0b36"
+  },
+  "levels/L53-umweg-einzeln/metadata/story": {
+    "text": "A long detour, step by step. That’s going to be a long chain!",
+    "source": "8dade885"
+  },
+  "levels/L53-umweg-einzeln/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L53-umweg-einzeln/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L53-umweg-einzeln/hints/0": {
+    "text": "A detour is made of many actions. Each action gets its own state.",
+    "source": "33384102"
+  },
+  "levels/L53-umweg-einzeln/hints/1": {
+    "text": "The detour round the left side has eight actions. So you need seven new states just for the detour.",
+    "source": "c30615d0"
+  },
+  "levels/L53-umweg-einzeln/hints/2": {
+    "text": "At the end of the chain you go back to the first state. There you check “On bamboo” first.",
+    "source": "8c306604"
+  },
+  "levels/L33-ja-oder-nein/metadata/title": {
+    "text": "Yes or no?",
+    "source": "e80b8f07"
+  },
+  "levels/L33-ja-oder-nein/metadata/story": {
+    "text": "I read the bed and give you an answer.",
+    "source": "7c1373d3"
+  },
+  "levels/L33-ja-oder-nein/metadata/description": {
+    "text": "In front of you is a bed. Each square is empty or has a bamboo. Behind it there is a rock. Walk up to just before the rock without harvesting anything. If there was at least one bamboo on the way, you face up at the end. If there was no bamboo in the bed, you face down.",
+    "source": "f43c8a82"
+  },
+  "levels/L33-ja-oder-nein/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L33-ja-oder-nein/testCases/w2/name": {
+    "text": "Bed 2",
+    "source": "30af4ea3"
+  },
+  "levels/L33-ja-oder-nein/testCases/w3/name": {
+    "text": "Bed 3",
+    "source": "2faf4d10"
+  },
+  "levels/L33-ja-oder-nein/testCases/w4/name": {
+    "text": "Bed 4",
+    "source": "36af5815"
+  },
+  "levels/L33-ja-oder-nein/testCases/w5/name": {
+    "text": "Bed 5",
+    "source": "35af5682"
+  },
+  "levels/L33-ja-oder-nein/hints/0": {
+    "text": "All you need to remember is: have I seen a bamboo yet?",
+    "source": "aab37c8d"
+  },
+  "levels/L33-ja-oder-nein/hints/1": {
+    "text": "Two states: “No bamboo” and “Seen bamboo”. On a bamboo you switch to “Seen bamboo”.",
+    "source": "98af6cb3"
+  },
+  "levels/L33-ja-oder-nein/hints/2": {
+    "text": "In front of the rock you turn: left in “Seen bamboo”, right in “No bamboo”. Then Stop.",
+    "source": "ffe92f3b"
+  },
+  "levels/L61-von-hand/metadata/title": {
+    "text": "Yes or no? By hand",
+    "source": "9e1f8fbd"
+  },
+  "levels/L61-von-hand/metadata/description": {
+    "text": "There is no automaton here yet. You decide yourself. A word belongs to the language if its first square has a bamboo. The empty word does not belong. For each word, say: Yes or No?",
+    "source": "4d7d7022"
+  },
+  "levels/L61-von-hand/metadata/story": {
+    "text": "First I think it through myself. Then I build the automaton.",
+    "source": "da10d784"
+  },
+  "levels/L61-von-hand/hints/0": {
+    "text": "Look only at the first square of the word. The rest doesn’t matter.",
+    "source": "a84bcdc6"
+  },
+  "levels/L61-von-hand/hints/1": {
+    "text": "If a bamboo grows on the first square, the answer is Yes. If it is empty, the answer is No.",
+    "source": "53e8c33b"
+  },
+  "levels/L61-von-hand/hints/2": {
+    "text": "The empty word has no first square at all. That’s why the answer there is No.",
+    "source": "04a06b50"
+  },
+  "levels/L34-das-erste-zeichen/metadata/title": {
+    "text": "The first symbol",
+    "source": "0cad0098"
+  },
+  "levels/L34-das-erste-zeichen/metadata/description": {
+    "text": "Your automaton now reads a word in the bed. It says Yes if the first square has a bamboo. Otherwise it says No. The empty word gets a No as well. For each state, decide what the answer is at the end of the word.",
+    "source": "ad50a77e"
+  },
+  "levels/L34-das-erste-zeichen/metadata/story": {
+    "text": "Now my state answers for me.",
+    "source": "e28aef59"
+  },
+  "levels/L34-das-erste-zeichen/metadata/languageNotation": {
+    "text": "{ w | w starts with B }",
+    "source": "c4567a2a"
+  },
+  "levels/L34-das-erste-zeichen/hints/0": {
+    "text": "After the first symbol the answer is already fixed. After that the panda just keeps reading.",
+    "source": "0da2d420"
+  },
+  "levels/L34-das-erste-zeichen/hints/1": {
+    "text": "Three states: “Start”, “Yes trap” and “No trap”. Once you are in a trap, you never get out again.",
+    "source": "4fc9b70e"
+  },
+  "levels/L34-das-erste-zeichen/hints/2": {
+    "text": "In “Start” the answer at the end of the word is No, because then the word was empty.",
+    "source": "db3a27dd"
+  },
+  "levels/L35-irgendwo-eine-bluete/metadata/title": {
+    "text": "A bamboo somewhere",
+    "source": "28b6ce70"
+  },
+  "levels/L35-irgendwo-eine-bluete/metadata/description": {
+    "text": "Your automaton says Yes if at least one bamboo grows somewhere in the bed. If no bamboo grows in the bed, it says No. All the words with Yes together make up a language.",
+    "source": "d899f546"
+  },
+  "levels/L35-irgendwo-eine-bluete/metadata/story": {
+    "text": "I search the whole bed for a bamboo.",
+    "source": "b8fc70f4"
+  },
+  "levels/L35-irgendwo-eine-bluete/hints/0": {
+    "text": "Once you have seen a bamboo, the answer stays Yes.",
+    "source": "67d4c36e"
+  },
+  "levels/L35-irgendwo-eine-bluete/hints/1": {
+    "text": "Two states are enough: “Searching” and “Found”.",
+    "source": "c4f121e6"
+  },
+  "levels/L35-irgendwo-eine-bluete/hints/2": {
+    "text": "In “Searching” the answer at the end of the word is No, in “Found” it is Yes.",
+    "source": "cf2daa80"
+  },
+  "levels/L36-das-letzte-zeichen/metadata/title": {
+    "text": "The last symbol",
+    "source": "187074df"
+  },
+  "levels/L36-das-letzte-zeichen/metadata/description": {
+    "text": "Your automaton says Yes if the last square of the bed has a bamboo. Otherwise it says No. When reading, the panda always goes forward. That’s why “forward” no longer appears in the rules.",
+    "source": "77ef45a7"
+  },
+  "levels/L36-das-letzte-zeichen/metadata/story": {
+    "text": "I only know the answer at the very end.",
+    "source": "330e9ce8"
+  },
+  "levels/L36-das-letzte-zeichen/hints/0": {
+    "text": "An early bamboo doesn’t help. Only the last symbol matters.",
+    "source": "d108bae5"
+  },
+  "levels/L36-das-letzte-zeichen/hints/1": {
+    "text": "Only ever remember: was the last symbol a bamboo?",
+    "source": "b893f5f2"
+  },
+  "levels/L36-das-letzte-zeichen/hints/2": {
+    "text": "Two states: “Last empty” and “Last bamboo”. Each symbol decides the next state.",
+    "source": "24f0b6cf"
+  },
+  "levels/L37-gerade-bluetenzahl/metadata/title": {
+    "text": "An even number of bamboos",
+    "source": "29d0f3f6"
+  },
+  "levels/L37-gerade-bluetenzahl/metadata/description": {
+    "text": "Your automaton says Yes if an even number of bamboos grows in the bed. Zero is even too. New: instead of “End: Yes”, you mark yes states. If the word ends in any other state, the answer is No.",
+    "source": "f1ec751f"
+  },
+  "levels/L37-gerade-bluetenzahl/metadata/story": {
+    "text": "Even or odd? My state knows.",
+    "source": "bf6e77ef"
+  },
+  "levels/L37-gerade-bluetenzahl/metadata/languageNotation": {
+    "text": "{ w | the number of B in w is even }",
+    "source": "4dfc1d66"
+  },
+  "levels/L37-gerade-bluetenzahl/hints/0": {
+    "text": "You don’t have to count. Just remember: even or odd?",
+    "source": "5eb923f3"
+  },
+  "levels/L37-gerade-bluetenzahl/hints/1": {
+    "text": "Two states: “even” and “odd”. Every bamboo switches the state, an empty square doesn’t.",
+    "source": "ac0bc707"
+  },
+  "levels/L37-gerade-bluetenzahl/hints/2": {
+    "text": "The empty word has zero bamboos. That’s why the start is “even” and a yes state.",
+    "source": "6ea9b022"
+  },
+  "levels/L62-ungerade-viele/metadata/title": {
+    "text": "An odd number of bamboos",
+    "source": "f83564bb"
+  },
+  "levels/L62-ungerade-viele/metadata/description": {
+    "text": "Now the other way round: your automaton says Yes if an odd number of bamboos grows in the bed. You start with your automaton from “An even number of bamboos”. You may only change which states are yes states.",
+    "source": "e1f58d36"
+  },
+  "levels/L62-ungerade-viele/metadata/story": {
+    "text": "Even turns into odd. How much do I have to change?",
+    "source": "b55b3b94"
+  },
+  "levels/L62-ungerade-viele/start/automaton/states/g/name": {
+    "text": "even",
+    "source": "d49379db"
+  },
+  "levels/L62-ungerade-viele/start/automaton/states/u/name": {
+    "text": "odd",
+    "source": "4223ad74"
+  },
+  "levels/L62-ungerade-viele/hints/0": {
+    "text": "The states “even” and “odd” already count correctly. Only the answer at the end changes.",
+    "source": "61a73408"
+  },
+  "levels/L62-ungerade-viele/hints/1": {
+    "text": "A word with an odd number of bamboos ends in the state “odd”.",
+    "source": "955607dd"
+  },
+  "levels/L62-ungerade-viele/hints/2": {
+    "text": "Make “odd” a yes state and “even” a normal state.",
+    "source": "f411e5d1"
+  },
+  "levels/L38-keine-zwei-luecken/metadata/title": {
+    "text": "No two gaps",
+    "source": "f119eadb"
+  },
+  "levels/L38-keine-zwei-luecken/metadata/description": {
+    "text": "Your automaton says Yes if there are never two empty squares right next to each other. As soon as two gaps come one after the other, the No is certain.",
+    "source": "e137637d"
+  },
+  "levels/L38-keine-zwei-luecken/metadata/story": {
+    "text": "Two gaps side by side? Then all is lost.",
+    "source": "89739bbf"
+  },
+  "levels/L38-keine-zwei-luecken/hints/0": {
+    "text": "Remember: was the last square empty?",
+    "source": "aa39b4a2"
+  },
+  "levels/L38-keine-zwei-luecken/hints/1": {
+    "text": "After two gaps nothing can help any more. Build a trap: a state you can never get out of again.",
+    "source": "bead247a"
+  },
+  "levels/L38-keine-zwei-luecken/hints/2": {
+    "text": "Three states: “Good”, “One gap” and “Trap”. Only the trap is not a yes state.",
+    "source": "4c7c5c18"
+  },
+  "levels/L39-nur-blueten/metadata/title": {
+    "text": "Only bamboo",
+    "source": "49556168"
+  },
+  "levels/L39-nur-blueten/metadata/description": {
+    "text": "Your automaton says Yes if there is not a single gap in the bed. The empty word gets a Yes as well. New: if a rule is missing, that means a silent no. Then you don’t need a trap any more.",
+    "source": "19186283"
+  },
+  "levels/L39-nur-blueten/metadata/story": {
+    "text": "One gap, and I say No straight away.",
+    "source": "155d256f"
+  },
+  "levels/L39-nur-blueten/hints/0": {
+    "text": "Which rule do you actually need if a gap means No straight away?",
+    "source": "9756beba"
+  },
+  "levels/L39-nur-blueten/hints/1": {
+    "text": "One single state is enough. It is a yes state.",
+    "source": "81c64452"
+  },
+  "levels/L39-nur-blueten/hints/2": {
+    "text": "Give the state only one rule: on bamboo it stays where it is. There is no rule for “empty”.",
+    "source": "ad34db22"
+  },
+  "levels/L40-genau-zwei-blueten/metadata/title": {
+    "text": "Exactly two bamboos",
+    "source": "f03fadd2"
+  },
+  "levels/L40-genau-zwei-blueten/metadata/description": {
+    "text": "Your automaton says Yes if exactly two bamboos grow in the bed. With fewer or more bamboos it says No.",
+    "source": "44864587"
+  },
+  "levels/L40-genau-zwei-blueten/metadata/story": {
+    "text": "Two bamboos, no more and no fewer.",
+    "source": "987a52d8"
+  },
+  "levels/L40-genau-zwei-blueten/hints/0": {
+    "text": "Count with states: none, one, two.",
+    "source": "8c8e18dd"
+  },
+  "levels/L40-genau-zwei-blueten/hints/1": {
+    "text": "What happens in “two” if another bamboo comes? You may leave the rule out.",
+    "source": "24147af5"
+  },
+  "levels/L40-genau-zwei-blueten/hints/2": {
+    "text": "Look for a counterexample: is there a word for which your automaton gives the wrong answer?",
+    "source": "a12a3e5d"
+  },
+  "levels/L63-gleich-oder-verschieden/metadata/title": {
+    "text": "Same or different?",
+    "source": "d5d48efc"
+  },
+  "levels/L63-gleich-oder-verschieden/metadata/description": {
+    "text": "Mia and Ben have each built an automaton for “Exactly two bamboos”. The two look almost the same. Do they say the same thing for every word? Find a word for which they give different answers. Or say that the two always say the same thing.",
+    "source": "641c10ee"
+  },
+  "levels/L63-gleich-oder-verschieden/metadata/story": {
+    "text": "Two automata, one difference? I’ll find it!",
+    "source": "651abd6f"
+  },
+  "levels/L63-gleich-oder-verschieden/task/programs/0/states/z0/name": {
+    "text": "none",
+    "source": "15db9681"
+  },
+  "levels/L63-gleich-oder-verschieden/task/programs/0/states/z1/name": {
+    "text": "one",
+    "source": "f12a6834"
+  },
+  "levels/L63-gleich-oder-verschieden/task/programs/0/states/z2/name": {
+    "text": "two",
+    "source": "2e627ee8"
+  },
+  "levels/L63-gleich-oder-verschieden/task/programs/1/states/z0/name": {
+    "text": "none",
+    "source": "15db9681"
+  },
+  "levels/L63-gleich-oder-verschieden/task/programs/1/states/z1/name": {
+    "text": "one",
+    "source": "f12a6834"
+  },
+  "levels/L63-gleich-oder-verschieden/task/programs/1/states/z2/name": {
+    "text": "two or more",
+    "source": "2ee92fb8"
+  },
+  "levels/L63-gleich-oder-verschieden/task/names/0": {
+    "text": "Mia",
+    "source": "239434a6"
+  },
+  "levels/L63-gleich-oder-verschieden/task/names/1": {
+    "text": "Ben",
+    "source": "bfb3574a"
+  },
+  "levels/L63-gleich-oder-verschieden/hints/0": {
+    "text": "Compare the two automata state by state. Where are they different?",
+    "source": "40110d38"
+  },
+  "levels/L63-gleich-oder-verschieden/hints/1": {
+    "text": "In Ben’s automaton the last state has a rule for a bamboo. In Mia’s it is missing.",
+    "source": "2618d0d5"
+  },
+  "levels/L63-gleich-oder-verschieden/hints/2": {
+    "text": "Try a word with three bamboos.",
+    "source": "8a49a1f6"
+  },
+  "levels/L41-abwechselnd/metadata/title": {
+    "text": "Always alternating",
+    "source": "e01c123b"
+  },
+  "levels/L41-abwechselnd/metadata/description": {
+    "text": "Your automaton says Yes if bamboo and empty square always take turns. Two equal symbols next to each other give a No.",
+    "source": "665c2f9d"
+  },
+  "levels/L41-abwechselnd/metadata/story": {
+    "text": "Bamboo, empty, bamboo, empty – always taking turns.",
+    "source": "42b6dad5"
+  },
+  "levels/L41-abwechselnd/hints/0": {
+    "text": "Remember the last symbol.",
+    "source": "28ec7440"
+  },
+  "levels/L41-abwechselnd/hints/1": {
+    "text": "Three states: “Beginning”, “after bamboo” and “after gap”. All three are yes states.",
+    "source": "128aa0fa"
+  },
+  "levels/L41-abwechselnd/hints/2": {
+    "text": "The same symbol again? There is no rule for that, so No.",
+    "source": "e968bfd0"
+  },
+  "levels/L42-nur-die-weissen/metadata/title": {
+    "text": "Only the golden ones",
+    "source": "9e3818ba"
+  },
+  "levels/L42-nur-die-weissen/metadata/story": {
+    "text": "Today I’m only harvesting the golden bamboos.",
+    "source": "14e49b6d"
+  },
+  "levels/L42-nur-die-weissen/metadata/description": {
+    "text": "Green and golden bamboos grow in the bed. Behind it there is a rock. Harvest all the golden bamboos. The green bamboos stay where they are. Stop directly in front of the rock. The new sensor “Bamboo?” tells you what is growing under you: none, green or golden.",
+    "source": "c7f7e43d"
+  },
+  "levels/L42-nur-die-weissen/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L42-nur-die-weissen/testCases/w2/name": {
+    "text": "Row 2",
+    "source": "844e97fa"
+  },
+  "levels/L42-nur-die-weissen/testCases/w3/name": {
+    "text": "Row 3",
+    "source": "854e998d"
+  },
+  "levels/L42-nur-die-weissen/testCases/w4/name": {
+    "text": "Row 4",
+    "source": "7e4e8e88"
+  },
+  "levels/L42-nur-die-weissen/testCases/w5/name": {
+    "text": "Row 5",
+    "source": "7f4e901b"
+  },
+  "levels/L42-nur-die-weissen/hints/0": {
+    "text": "For your state, choose the sensor “Bamboo?” and also “Rock ahead”.",
+    "source": "bf6a99df"
+  },
+  "levels/L42-nur-die-weissen/hints/1": {
+    "text": "On “golden” you harvest. After that no bamboo grows there any more, and you move on.",
+    "source": "a0305cd7"
+  },
+  "levels/L42-nur-die-weissen/hints/2": {
+    "text": "On “none” or “green” you go forward. If there is a rock ahead, you stop.",
+    "source": "456724ed"
+  },
+  "levels/L43-eine-weisse-dabei/metadata/title": {
+    "text": "A golden one among them",
+    "source": "060a792a"
+  },
+  "levels/L43-eine-weisse-dabei/metadata/description": {
+    "text": "Now the alphabet has three symbols: empty, green and golden. Your automaton says Yes if at least one golden bamboo grows in the bed. That’s why the table has one more column.",
+    "source": "568e5e66"
+  },
+  "levels/L43-eine-weisse-dabei/metadata/story": {
+    "text": "Three symbols! Now reading gets more colourful.",
+    "source": "b4d3ed44"
+  },
+  "levels/L43-eine-weisse-dabei/hints/0": {
+    "text": "Green bamboos don’t count here. Only look out for golden ones.",
+    "source": "d86ea17a"
+  },
+  "levels/L43-eine-weisse-dabei/hints/1": {
+    "text": "Two states: “Searching” and “Found”. Only “Found” is a yes state.",
+    "source": "7006f9a0"
+  },
+  "levels/L43-eine-weisse-dabei/hints/2": {
+    "text": "In “Searching” you stay put on empty and green. On golden you go to “Found”.",
+    "source": "2728dec8"
+  },
+  "levels/L44-nach-weiss-kein-rosa/metadata/title": {
+    "text": "No green after golden",
+    "source": "5b12cfce"
+  },
+  "levels/L44-nach-weiss-kein-rosa/metadata/description": {
+    "text": "Your automaton says Yes if no green bamboo comes after a golden bamboo. Empty squares may be anywhere.",
+    "source": "4185a585"
+  },
+  "levels/L44-nach-weiss-kein-rosa/metadata/story": {
+    "text": "After a golden bamboo I don’t want to see any more green.",
+    "source": "211292e2"
+  },
+  "levels/L44-nach-weiss-kein-rosa/hints/0": {
+    "text": "Remember: have I seen a golden bamboo yet?",
+    "source": "235cc0dc"
+  },
+  "levels/L44-nach-weiss-kein-rosa/hints/1": {
+    "text": "Two yes states: “before golden” and “after golden”.",
+    "source": "f254e149"
+  },
+  "levels/L44-nach-weiss-kein-rosa/hints/2": {
+    "text": "In “after golden” there is no rule for green. That means a silent no.",
+    "source": "08d18a97"
+  },
+  "levels/L45-keine-gleichen-nachbarn/metadata/title": {
+    "text": "No equal neighbours",
+    "source": "45561c05"
+  },
+  "levels/L45-keine-gleichen-nachbarn/metadata/description": {
+    "text": "Your automaton says Yes if there are never two bamboos of the same kind right next to each other. Two empty squares next to each other are allowed.",
+    "source": "5e945c93"
+  },
+  "levels/L45-keine-gleichen-nachbarn/metadata/story": {
+    "text": "I don’t like two of the same bamboo next to each other.",
+    "source": "36aa54ce"
+  },
+  "levels/L45-keine-gleichen-nachbarn/hints/0": {
+    "text": "Remember the kind of the last bamboo. An empty square separates them.",
+    "source": "add9648b"
+  },
+  "levels/L45-keine-gleichen-nachbarn/hints/1": {
+    "text": "Three states: “clear”, “after green” and “after golden”. All of them are yes states.",
+    "source": "0525bb4c"
+  },
+  "levels/L45-keine-gleichen-nachbarn/hints/2": {
+    "text": "In “after green” the rule for green is missing, in “after golden” the one for golden.",
+    "source": "e43b3987"
+  },
+  "levels/L46-zwei-mal-gerade/metadata/title": {
+    "text": "Even twice",
+    "source": "183c7820"
+  },
+  "levels/L46-zwei-mal-gerade/metadata/description": {
+    "text": "Your automaton says Yes if the number of green bamboos is even and the number of golden bamboos is even too. Zero is even.",
+    "source": "935bf35b"
+  },
+  "levels/L46-zwei-mal-gerade/metadata/story": {
+    "text": "I remember two things at once.",
+    "source": "14528c9b"
+  },
+  "levels/L46-zwei-mal-gerade/hints/0": {
+    "text": "You have to remember two things: green even or odd, and golden even or odd.",
+    "source": "fcef3d12"
+  },
+  "levels/L46-zwei-mal-gerade/hints/1": {
+    "text": "That makes four states, for example “green even, golden even”.",
+    "source": "378ca30a"
+  },
+  "levels/L46-zwei-mal-gerade/hints/2": {
+    "text": "Green only switches the first one, golden only the second. Empty squares change nothing.",
+    "source": "c6fd546c"
+  }
+}

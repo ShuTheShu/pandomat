@@ -1,8 +1,12 @@
 # Release notes
 
-The app is in German. UI labels are quoted exactly as they appear in the app, with an English translation in parentheses on first use.
+The app is in German and, since PD-066, in English. UI labels are quoted exactly as they appear in the German app, with the English wording in parentheses on first use.
 
 ## Unreleased
+
+### Pandomat in English (2026-12-02)
+- **The whole app in English** (PD-066): buttons, messages, all 63 levels with their stories, hints and step-by-step guides, the introductions in the „Lernbuch“ (Handbook), the glossary and the learning path. The app starts in the browser's language – German for a German browser, English otherwise.
+- **„Sprache · Language“** in „Einstellungen und Hilfe“ (Settings and help) switches between „Wie der Browser“ (Like the browser), „Deutsch“ and „English“ for the whole device. The app reloads; progress, programs and levels stay the same in both languages.
 
 ### Download and run without installing (2026-12-02)
 - **Ready-made download** (ADR-127): every release on GitHub carries `pandomat-web.zip`. Unpack it and double-click `Pandomat starten (Windows).cmd` on Windows or `Pandomat starten (Mac, Linux).command` on a Mac: a small server starts on this computer and the browser opens Pandomat. Nothing to install on Windows; the Mac needs Python 3. Progress stays in the browser from version to version, because the address is always `http://localhost:8317`. The folder `app/` inside is the same app for a school web server.
