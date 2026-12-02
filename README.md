@@ -1,31 +1,83 @@
-# Pandomat
+<p align="center">
+  <img src="public/icons/icon-192.png" width="96" height="96" alt="Pandomat app icon: a panda">
+</p>
 
-**Status: web version `1.0.0-rc.1` (release candidate), milestones M1–M7 complete.** As of November 26, 2026. Android follows with M8 (postponed by the project owner). Open items and all verification evidence: [`docs/development/release-report-web.md`](docs/development/release-report-web.md) and [`docs/development/progress.md`](docs/development/progress.md).
+<h1 align="center">Pandomat</h1>
 
-Pandomat is a German-language, offline-capable learning environment for deterministic Mealy automata, intended for children aged 10 and up and for computer science lessons. A panda moves through a garden. At first the children steer it themselves; then they write programs made of states and rules, as a transition table or a state diagram. The idea comes from Kara, the ladybug programmed with finite automata ([acknowledgements](#acknowledgements-kara)).
+<p align="center">
+  <b>„Wenn … dann … Panda!“</b> – programming with automata, for children aged 10 and up<br>
+  <a href="#try-it"><b>Download and try it</b></a> ·
+  <a href="docs/user-guide.md">Guide for teachers</a> ·
+  <a href="#screenshots">Screenshots</a> ·
+  <a href="#for-developers">For developers</a>
+</p>
 
-**What the app does:**
+![A level in Pandomat: the task and the garden on the left, the program as a transition table on the right, the debugger paused at step 7](docs/media/screenshots/table-and-debugger.png)
 
-- **Learning path:** 63 levels in 10 chapters, laid out as a garden path with optional puzzle branches, with hints, a glossary and animated test runs.
-- **Sandbox:** world editor, table, graph and debugger.
-- **Custom levels:** create them and share them as a file or a pack.
-- **Storage:** automatic, on the device, with backup. No account, no cloud, no telemetry.
-- **Offline:** usable without internet after the first load (PWA).
+Pandomat is a German-language, offline-capable learning environment for **deterministic Mealy automata**, made for computer science lessons from grade 7 and for children who learn on their own. A panda walks through a garden. First the children steer it button by button; then they teach it tasks with **states and rules** – „Wenn Felsen vorne, dann rechts drehen“ (if a rock is in front, then turn right) – as a transition table or a state diagram, and watch every step in the debugger. Later they build **acceptors** that decide whether a row of flowers belongs to a language. The idea comes from Kara, the ladybug programmed with finite automata ([acknowledgements](#acknowledgements-kara)).
 
-## Try it out
+**Status:** web version `1.0.0-rc.1` (release candidate), milestones M1–M7 complete; Android follows with M8. Evidence: [`release-report-web.md`](docs/development/release-report-web.md), [`progress.md`](docs/development/progress.md).
+
+## Key features
+
+- **A learning path that children finish on their own:** 63 levels in 10 chapters on a garden-path map, from steering by hand to automata with several states and acceptors; 35 short introductions, step-by-step guides, hints revealed one by one, a „Hilfe“ (help) button that asks what the child needs, a glossary of 47 terms and optional puzzle levels.
+- **One automaton, two editors:** the transition table and the graphical state diagram edit the same model; on phones the table is the main editor and the diagram stays one tap away.
+- **A debugger that explains:** run, single step, step back; the active state and rule are highlighted, and a failed run says in words where and why it got stuck.
+- **Real test worlds:** every level checks one program against several gardens, so a solution has to be general, not memorised.
+- **Many kinds of tasks:** write a program, fix a broken one, complete or continue one, predict what a program does („Was passiert?“), tell automata apart, and acceptors with four help stages.
+- **Sandbox and level editor:** design gardens, write programs freely, create own levels and share them as a file or a pack.
+- **Private by design:** no account, no cloud, no tracking. Everything is stored in the browser on the device, with backup and import, and several profiles for children sharing one device.
+- **Works everywhere, also offline:** phone, tablet and desktop in any current browser; installable as an app (PWA) and usable without internet after the first load.
+- **Accessible:** checked against WCAG 2.2 AA with axe, fully usable by keyboard, never relies on colour alone.
+- **Built with care:** deterministic engine with a formal specification, a reference solution for every built-in level tested in CI, ~94 % unit-test coverage, end-to-end tests in Chromium, Firefox and WebKit on four screen sizes.
+- **Open:** code under MIT, learning content and graphics under CC BY 4.0 – schools may host their own copy.
+
+## Screenshots
+
+| | |
+|:---:|:---:|
+| ![The start page with a small garden, the panda and the button „Los geht's“](docs/media/screenshots/start.png) | ![The learning path as a garden way with completed stations](docs/media/screenshots/learning-path.png) |
+| **Start page** – one button leads to the next level | **Learning path** – 63 levels as a garden way |
+| ![A program with four states as a state diagram](docs/media/screenshots/state-diagram.png) | ![A solved maze level with the „Super, geschafft!“ panel](docs/media/screenshots/level-solved.png) |
+| **State diagram** – the same program as the table | **Solved** – all test gardens passed, on to the next level |
+| ![The sandbox with tools to design a garden and an empty program](docs/media/screenshots/sandbox.png) | <img src="docs/media/screenshots/phone.png" width="260" alt="Pandomat on a phone: the debugger tab with the garden in the middle of a run"> |
+| **Sandbox** – own gardens and programs | **On the phone** – the same app, one view at a time |
+
+The screenshots are taken from the real production build by [`tools/capture-screenshots.mjs`](tools/capture-screenshots.mjs) (`pnpm build && pnpm screenshots`).
+
+## Try it
+
+### Download and run on your computer (no installation)
+
+1. Download **[`pandomat-web.zip`](https://github.com/ShuTheShu/pandomat/releases/latest/download/pandomat-web.zip)** from the [latest release](https://github.com/ShuTheShu/pandomat/releases/latest) and unpack it.
+2. Start it:
+   - **Windows:** double-click `Pandomat starten (Windows).cmd`. It uses the PowerShell built into Windows; nothing to install.
+   - **macOS:** double-click `Pandomat starten (Mac, Linux).command` (needs Python 3; macOS offers to install it).
+   - **Linux:** `sh "Pandomat starten (Mac, Linux).command"` (needs `python3`).
+3. The browser opens Pandomat. Keep the small server window open while you use the app; close it to stop.
+
+The server listens on this computer only and always on the same address (`http://localhost:8317`), because the browser keeps the learners' progress per address. Opening `app/index.html` by double-click does **not** work: browsers allow the app only from a web server. Details, also for the security prompts of Windows and macOS: `LIESMICH.txt` (read me) in the ZIP and [`docs/development/deployment.md`](docs/development/deployment.md#download-package).
+
+### Host it for a class
+
+Copy the contents of the `app/` folder of the ZIP, unchanged, to any static web server with HTTPS – a school server, a web hosting package or GitHub Pages, also under a sub-path such as `/pandomat/`. No backend, no database, no configuration: [`docs/development/deployment.md`](docs/development/deployment.md).
+
+### Run it from source
+
+Prerequisites: Node.js 22.12 or newer and pnpm ([`docs/development/environment.md`](docs/development/environment.md) has the exact versions).
 
 ```sh
 pnpm install
-pnpm dev        # development: http://localhost:5173
-pnpm build      # production build to dist/
-pnpm preview    # local build: http://localhost:4173
+pnpm dev                       # development server: http://localhost:5173
+pnpm build                     # production build to dist/
+pnpm preview                   # serve the build: http://localhost:4173
+pnpm package:web               # after a build: the download package in release/pandomat/
 ```
 
-Prerequisites and all commands: [`docs/development/environment.md`](docs/development/environment.md).
-
 **Using the app** for teachers, parents and children: [`docs/user-guide.md`](docs/user-guide.md).
-**Publishing or hosting it yourself** (any static web server with HTTPS; schools may run their own copy or embed it in a learning platform): [`docs/development/deployment.md`](docs/development/deployment.md).
 **Changes** in this version: [`docs/release-notes.md`](docs/release-notes.md).
+
+## For developers
 
 ## For coding agents
 
