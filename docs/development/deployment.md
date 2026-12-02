@@ -56,10 +56,48 @@ Set-up, once and in this order:
 
 Adding a tester means adding the address in the Access policy; nothing changes in the repository.
 
+## Download package
+Every GitHub release carries `pandomat-web.zip` (ADR-127); the newest one is always at
+`https://github.com/ShuTheShu/pandomat/releases/latest/download/pandomat-web.zip`. It is the `dist/`
+that passed every gate of `web.yml`, packed by [`tools/package-web.mjs`](../../tools/package-web.mjs):
+
+| Path in the ZIP | What it is |
+|---|---|
+| `pandomat/app/` | The unchanged `dist/`. This folder goes onto a web server. |
+| `pandomat/Pandomat starten (Windows).cmd` | Double-click starter: runs `server/serve.ps1` with the Windows PowerShell 5.1 built into Windows 10 and 11. Nothing to install. |
+| `pandomat/server/serve.ps1` | A small static web server (`System.Net.HttpListener`): serves only `app/`, only on `http://localhost:8317/`, with the MIME types and headers listed below, and opens the browser. |
+| `pandomat/Pandomat starten (Mac, Linux).command` | Double-click starter on macOS (Terminal opens it); `sh "<file>"` on Linux. Runs `python3 -m http.server 8317 --bind 127.0.0.1` in `app/`. |
+| `pandomat/LIESMICH.txt` | Read-me in German and English with the version. |
+| `pandomat/lizenzen/` | `LICENSE`, `LICENSES/` and `THIRD_PARTY_NOTICES.md`, as the licenses of the bundled libraries require. |
+
+**Why a fixed port:** browser storage belongs to the origin, including the port. With a changing port a
+learner would find an empty app the next day. A busy port is therefore reported, never replaced by
+another one. A newer ZIP started the same way finds the earlier progress.
+
+**Why only this computer:** the starters bind to the loopback address, so the app is not offered to
+the network (a school network is no place for an unmaintained server). `localhost` and `127.0.0.1`
+count as secure contexts, so the service worker and offline use work.
+
+**Security prompts:** the files are not signed. Windows SmartScreen may ask on first start („Weitere
+Informationen“ → „Trotzdem ausführen“); macOS may block an unidentified developer (System Settings →
+Privacy & Security → „Dennoch öffnen“). `LIESMICH.txt` explains both.
+
+**Making a release** (project owner): set the version in `package.json` (and the release notes),
+merge to `main`, then `git tag v<version> && git push origin v<version>`. [`release.yml`](../../.github/workflows/release.yml)
+runs every gate, checks that the tag equals the version, and creates the release with the ZIP and
+generated notes. Locally: `pnpm build && pnpm package:web` stages the same folder in `release/pandomat/`.
+
+**Verified on Windows 11 (2026-12-02):** `serve.ps1` from the staged package answered `/`,
+`index.html`, `manifest.webmanifest`, `sw.js`, an SVG and a hashed script with the right MIME types; 404
+for a missing file; 403 for `..` paths; 400 when asked by the machine's LAN address; a second start
+on the same port reported the busy port and exited. Chromium through it: secure context, service
+worker active, the learning path loaded again offline, no console error. The macOS/Linux starter has
+**not** been run on a Mac yet.
+
 ## Hosting it yourself (schools)
-1. Get the files: build them with `pnpm build` (prerequisites in [`environment.md`](environment.md)) and take the contents of `dist/`.
+1. Get the files: take the `app/` folder of the [download package](#download-package), or build them with `pnpm build` (prerequisites in [`environment.md`](environment.md)) and take the contents of `dist/`.
 2. Copy them unchanged into a folder of a web server with HTTPS, for example `https://schule.example/pandomat/`. Any static web server works: the school's server, a web hosting package, or GitHub Pages.
-3. For a single computer without a server: run a local web server in the `dist/` folder, for example `python -m http.server 8080`, and open `http://localhost:8080/`. `localhost` counts as secure, so offline use works too.
+3. For a single computer without a server: use the starters of the [download package](#download-package), or run any local web server in the folder, for example `python -m http.server 8080`, and open `http://localhost:8080/`. `localhost` counts as secure, so offline use works too. Keep the port the same from day to day: progress is stored per address.
 4. Run the checks below.
 
 An unmodified copy may keep the name and icon; a modified one needs its own (PD-039).

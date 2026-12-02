@@ -1,0 +1,72 @@
+Pandomat {{VERSION}} – Programmieren mit Automaten
+====================================================
+
+Deutsch (English below)
+
+Pandomat ist eine Lernumgebung für Kinder ab 10 Jahren: Ein Panda läuft durch einen Garten,
+und die Kinder programmieren ihn mit Zuständen und Regeln. Diese ZIP-Datei enthält die
+fertige App. Sie braucht kein Internet, kein Konto und keine Installation.
+
+STARTEN
+
+  Windows:  Doppelklick auf  "Pandomat starten (Windows).cmd"
+  Mac:      Doppelklick auf  "Pandomat starten (Mac, Linux).command"
+  Linux:    im Terminal      sh "Pandomat starten (Mac, Linux).command"
+
+Es öffnet sich ein kleines Fenster (der lokale Server) und danach der Browser mit Pandomat.
+Solange du übst, bleibt das kleine Fenster offen. Zum Beenden schließt du es.
+
+  Windows fragt beim ersten Start vielleicht nach („Der Computer wurde durch Windows
+  geschützt“): „Weitere Informationen“ und dann „Trotzdem ausführen“ wählen.
+  Der Mac meldet vielleicht, die Datei sei von einem unbekannten Entwickler: dann in
+  Systemeinstellungen → Datenschutz & Sicherheit „Dennoch öffnen“ wählen.
+  Auf dem Mac braucht der Start Python 3 (fragt der Mac danach, die Installation erlauben).
+
+WICHTIG
+
+  * Den Ordner zuerst vollständig entpacken. Ein Doppelklick auf app/index.html allein
+    funktioniert nicht: Browser erlauben die App nur über einen Webserver.
+  * Fortschritt, Programme und eigene Level speichert der Browser auf diesem Computer, und
+    zwar für genau diese Adresse (http://localhost:8317 unter Windows,
+    http://127.0.0.1:8317 auf Mac und Linux). Mit demselben Browser auf demselben Computer
+    bleibt alles erhalten, auch mit einer neueren Version aus einer neuen ZIP-Datei.
+  * Sicherung: In der App unter „Einstellungen und Hilfe“ → „Backup exportieren“.
+  * Der Server ist nur auf diesem Computer erreichbar, nicht im Netzwerk. Für eine ganze
+    Klasse gehört der Inhalt von app/ auf einen Webserver mit HTTPS (siehe unten).
+
+AUF EINEN WEBSERVER STELLEN (SCHULE)
+
+  Den Inhalt des Ordners app/ unverändert in einen Ordner eines Webservers mit HTTPS
+  kopieren, z. B. https://schule.example/pandomat/. Mehr dazu:
+  https://github.com/ShuTheShu/pandomat/blob/main/docs/development/deployment.md
+
+LIZENZEN
+
+  Code: MIT. Lerninhalte und Grafiken: CC BY 4.0. Name und App-Symbol „Pandomat“ sind
+  geschützt; unveränderte Kopien dürfen sie tragen. Einzelheiten und die Lizenzen der
+  verwendeten Bibliotheken: Ordner lizenzen/.
+
+----------------------------------------------------------------------------------------
+
+English
+
+Pandomat is a German-language learning environment for deterministic Mealy automata, for
+children aged 10 and up. This ZIP file holds the finished web app: no internet, account or
+installation needed.
+
+START
+
+  Windows:  double-click  "Pandomat starten (Windows).cmd"
+  macOS:    double-click  "Pandomat starten (Mac, Linux).command"
+  Linux:    run           sh "Pandomat starten (Mac, Linux).command"
+
+A small window (the local server) opens, then the browser with Pandomat. Keep the window
+open while you use the app; close it to stop. On first start Windows SmartScreen may ask:
+choose "More info" → "Run anyway". macOS may block an unidentified developer: allow it in
+System Settings → Privacy & Security → "Open Anyway". macOS needs Python 3 for the starter.
+
+Unpack the whole folder first; opening app/index.html directly does not work. Progress is
+stored by the browser for this exact address (http://localhost:8317 on Windows,
+http://127.0.0.1:8317 on macOS and Linux), so it survives updates. The server listens on
+this computer only. To serve a class, copy the contents of app/ to any static web server
+with HTTPS (see the deployment guide linked above). Licenses: folder lizenzen/.

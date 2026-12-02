@@ -4,6 +4,9 @@ The app is in German. UI labels are quoted exactly as they appear in the app, wi
 
 ## Unreleased
 
+### Download and run without installing (2026-12-02)
+- **Ready-made download** (ADR-127): every release on GitHub carries `pandomat-web.zip`. Unpack it and double-click `Pandomat starten (Windows).cmd` on Windows or `Pandomat starten (Mac, Linux).command` on a Mac: a small server starts on this computer and the browser opens Pandomat. Nothing to install on Windows; the Mac needs Python 3. Progress stays in the browser from version to version, because the address is always `http://localhost:8317`. The folder `app/` inside is the same app for a school web server.
+
 ### Resetting the learning path (2026-11-29)
 - **A fresh start explains the guide again** (PD-065): after „Lernpfad zurücksetzen“ (reset the learning path) the slim guide bar shows its one-line explanation once more, like the tour, the program help and the introductions. The panda's outfit and „Mehr Hilfe anzeigen“ (show more help) stay as chosen, and the confirmation now says so: „Erhalten bleiben: deine Einstellungen wie das Aussehen deines Pandas, …“ (kept: your settings such as your panda's look, …).
 

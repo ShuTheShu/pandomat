@@ -75,3 +75,38 @@ describe('closed test on Cloudflare Pages (ADR-110)', () => {
     expect(setup).not.toContain('pages deploy')
   })
 })
+
+describe('download package on GitHub releases (ADR-127)', () => {
+  const release = readFileSync('.github/workflows/release.yml', 'utf8')
+  const web = readFileSync('.github/workflows/web.yml', 'utf8')
+
+  it('runs only for version tags, after every gate of web.yml', () => {
+    expect(release).toMatch(/^on:\n {2}push:\n {4}tags: \['v\*'\]\n/m)
+    expect(web).toMatch(/^ {2}workflow_call:\n/m)
+    expect(release).toContain('uses: ./.github/workflows/web.yml')
+    expect(release).toContain('needs: [gates]')
+  })
+
+  it('packs the dist/ that the gates built and tested, and checks the tag against the version', () => {
+    expect(release).toMatch(/uses: actions\/download-artifact@v\d+\n\s+with:\n\s+name: dist\n\s+path: dist\n/)
+    expect(release).not.toContain('pnpm build')
+    expect(release).toContain('run: node tools/package-web.mjs')
+    expect(release).toContain(`run: test "$TAG" = "v$(node -p "require('./package.json').version")"`)
+  })
+
+  it('keeps one stable asset name for the latest-download link', () => {
+    expect(release).toContain('gh release create "$TAG" pandomat-web.zip')
+    expect(release).toContain('--latest')
+  })
+
+  it('grants write rights to the release job only', () => {
+    expect(release).toMatch(/^permissions:\n {2}contents: read\n/m)
+    expect(release.match(/: write/g)).toHaveLength(1)
+    const job = release.slice(release.indexOf('\n  release:\n'))
+    expect(job).toContain('    permissions:\n      contents: write\n')
+  })
+
+  it('cannot deploy to the closed test, which needs a push to main', () => {
+    expect(web).toContain("github.ref == 'refs/heads/main'")
+  })
+})

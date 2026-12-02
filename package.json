@@ -12,6 +12,7 @@
     "dev": "pnpm schemas:build && vite",
     "build": "pnpm typecheck && vite build",
     "preview": "vite preview",
+    "package:web": "node tools/package-web.mjs",
     "screenshots": "node tools/capture-screenshots.mjs",
     "schemas:build": "node tools/build-schemas.mjs",
     "typecheck": "pnpm schemas:build && tsc -b",

@@ -26,6 +26,7 @@ const restrict = (patterns, message) => ({
 export default defineConfig([
   globalIgnores([
     'dist',
+    'release',
     'coverage',
     'playwright-report',
     'test-results',

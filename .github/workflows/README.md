@@ -11,6 +11,10 @@
 | `e2e-windows` | Windows 2025 | only the pixel comparisons (`@pixels`) in the Chromium projects with baselines |
 | `deploy` | Ubuntu 24.04 | only on a push to `main` after all gates, and only while the repository variable `DEPLOY_CLOUDFLARE` is `true`: uploads exactly the tested `dist` to Cloudflare Pages behind Cloudflare Access ([ADR-110](../../docs/decisions/ADR-110-closed-test-on-cloudflare-pages.md)) |
 
+## `release.yml` – download package (ADR-127)
+
+Runs on a pushed tag `v*`. Job `gates` calls `web.yml` as a reusable workflow (`workflow_call`), so a release passes exactly the checks of a pull request; the `deploy` job stays off because the ref is a tag. Job `release` (the only job with `contents: write`) checks that the tag equals `v` + the version in `package.json`, downloads the tested `dist` artifact, stages it with `node tools/package-web.mjs`, zips `release/pandomat/` as `pandomat-web.zip` and runs `gh release create … --latest --generate-notes`. How to cut a release: [`docs/development/deployment.md`](../../docs/development/deployment.md#download-package).
+
 ## `cloudflare-pages-setup.yml` – one-off, started by hand
 
 Creates the empty Cloudflare Pages project „pandomat“ so that Cloudflare Access can protect its hostnames before the first upload (ADR-110). It deploys nothing.

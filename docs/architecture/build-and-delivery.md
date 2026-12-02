@@ -153,6 +153,24 @@ flowchart TD
   job uploads the tested `dist/` to Cloudflare Pages behind Cloudflare Access, once all three jobs
   passed ([ADR-110](../decisions/ADR-110-closed-test-on-cloudflare-pages.md)). The hand-started
   workflow `cloudflare-pages-setup.yml` only creates the empty project.
+- [`.github/workflows/release.yml`](../../.github/workflows/release.yml) publishes the download
+  package on a tag `v*` ([ADR-127](../decisions/ADR-127-download-package-on-github-releases.md)):
+
+```mermaid
+flowchart LR
+  tag(["push tag v*"])
+  gates["job gates:<br/>web.yml via workflow_call<br/>(check, e2e, e2e-windows)"]
+  subgraph rel["job release (contents: write)"]
+    r1["tag == v + package.json version"]
+    r2["download dist artifact"]
+    r3["node tools/package-web.mjs<br/>app/, starters, LIESMICH.txt, lizenzen/"]
+    r4["zip pandomat-web.zip"]
+    r5["gh release create --latest"]
+    r1 --> r2 --> r3 --> r4 --> r5
+  end
+  tag --> gates --> rel
+```
+
 - There is no Android workflow yet; it follows with M8.
 
 ## Test pyramid

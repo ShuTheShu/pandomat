@@ -1,5 +1,7 @@
 node_modules/
 dist/
+# Download package staged by `pnpm package:web` (ADR-127)
+/release/
 coverage/
 playwright-report/
 test-results/
