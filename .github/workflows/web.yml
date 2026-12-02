@@ -27,15 +27,18 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Python packages for the specification check
         run: python -m pip install jsonschema==4.23.0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
+          # pnpm is installed in the next step; the automatic cache for the `packageManager`
+          # field (setup-node v5+) would look for it too early.
+          package-manager-cache: false
       - name: pnpm
         run: npm install -g pnpm@${{ env.PNPM_VERSION }}
       - name: Install (exactly as locked)
@@ -46,7 +49,7 @@ jobs:
         run: pnpm test:coverage
       - name: Production build (PWA, CSP)
         run: pnpm build
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dist
           path: dist
@@ -62,10 +65,13 @@ jobs:
       matrix:
         shard: [1, 2, 3, 4]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
+          # pnpm is installed in the next step; the automatic cache for the `packageManager`
+          # field (setup-node v5+) would look for it too early.
+          package-manager-cache: false
       - name: pnpm
         run: npm install -g pnpm@${{ env.PNPM_VERSION }}
       - name: Install (exactly as locked)
@@ -77,7 +83,7 @@ jobs:
       # They are therefore excluded here and run on Windows (ADR-036); all other E2E tests run.
       - name: E2E (fresh production build, six browser/viewport projects, one shard)
         run: pnpm test:e2e --grep-invert "@pixels" --shard=${{ matrix.shard }}/4
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: playwright-report-${{ matrix.shard }}
@@ -91,10 +97,13 @@ jobs:
     runs-on: windows-2025
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
+          # pnpm is installed in the next step; the automatic cache for the `packageManager`
+          # field (setup-node v5+) would look for it too early.
+          package-manager-cache: false
       - name: pnpm
         run: npm install -g pnpm@${{ env.PNPM_VERSION }}
       - name: Install (exactly as locked)
@@ -117,7 +126,7 @@ jobs:
       group: cloudflare-pages
       cancel-in-progress: false
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: dist
           path: dist

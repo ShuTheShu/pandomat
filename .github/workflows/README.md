@@ -41,4 +41,4 @@ The ruleset „Protect main“ (set 2026-12-02 when the repository went public) 
 ## Rules
 
 - Changes to dependencies or assets invalidate the license inventory. `pnpm licenses:check` then fails until the report and notices are updated.
-- The GitHub Actions used (`actions/checkout`, `actions/setup-node`, `actions/setup-python`, `actions/upload-artifact`, `actions/download-artifact`, `cloudflare/wrangler-action`) run only in CI and are not shipped.
+- The GitHub Actions used (`actions/checkout` v7, `actions/setup-node` v7, `actions/setup-python` v7, `actions/upload-artifact` v7, `actions/download-artifact` v8, `cloudflare/wrangler-action` v4, all on Node 24) run only in CI and are not shipped. `setup-node` runs with `package-manager-cache: false` because pnpm is installed in the step after it.
