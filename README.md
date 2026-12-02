@@ -79,7 +79,22 @@ pnpm package:web               # after a build: the download package in release/
 
 ## For developers
 
-## For coding agents
+### Stack
+
+TypeScript, React and Vite as a progressive web app; the garden is drawn with PixiJS, the state diagram with React Flow, state lives in Zustand stores and progress in IndexedDB. The engine (`src/core`, `src/simulation`) is plain TypeScript without framework, DOM, clock or randomness, so the same program always gives the same run – in the debugger, the level checker and CI. Capacitor wraps the same build for Android (milestone M8, postponed). Module boundaries and data flow: [`docs/architecture/`](docs/architecture/).
+
+### The game in brief
+
+- **Garden:** a rectangle of at least 3 × 3 cells whose edges wrap around (a torus) – for walking, for the sensors and for pushing.
+- **Objects:** the panda; „Bambus“ (bamboo) to pick up and put down, which may lie under the panda or a bonsai; rocks, which are fixed; **bonsai in a pot**, which the panda pushes. Huts, ponds or lanterns are decoration only.
+- **Sensors:** rock in front / left / right, bonsai in front, on bamboo, and „Bambus?“ (which kind of bamboo). Each state selects the sensors it needs, at most five.
+- **Actions:** step, turn left, turn right, pick bamboo, place bamboo – no inventory and no limited supply. A rule runs 0–20 actions as one atomic step; a level may allow only one.
+- **Programs** are deterministic Mealy automata; **acceptors** are their restricted form that read a row of flowers and answer yes or no.
+- **Levels** check one program against all their test gardens; every built-in level ships a reference solution that CI runs.
+
+The full rules: [`game-semantics.md`](docs/specification/game-semantics.md) and the binding [product decisions](docs/specification/accepted-product-decisions.md).
+
+### Working on the code
 
 1. Read [`AGENTS.md`](AGENTS.md), then [`BOOTSTRAP_AGENT_PROMPT.md`](BOOTSTRAP_AGENT_PROMPT.md) and [`docs/development/progress.md`](docs/development/progress.md).
 2. Read the binding [product decisions](docs/specification/accepted-product-decisions.md), [engine semantics](docs/specification/game-semantics.md) and [definition of done](docs/specification/acceptance-criteria.md).
@@ -87,23 +102,9 @@ pnpm package:web               # after a build: the download package in release/
 4. New dependencies only after a license check ([license policy](docs/legal/license-policy.md), `pnpm licenses:check`).
 5. Work along the [milestones](docs/development/roadmap.md); run `pnpm check` before every commit, and additionally `pnpm build` and `pnpm test:e2e` before a hand-off.
 
-## What is already settled
+**Quality hierarchy:** Binding product decisions → formal game rules, diagnostics catalog and acceptance criteria → ADRs → product specification (`requirements.md`) and further specifications → UI specification → coding guidelines → reference images → historical ideas. In case of conflict, the higher level prevails. In particular, **no Blockly** in v1, and **no random extra mechanics** taken from illustrations.
 
-- Target audience: computer science lessons from grade 7; children aged 10 and up should be able to complete the learning path on their own (project owner, 2026-11-26). Sandbox **and** task mode.
-- Six sensors (`rockFront`, `rockLeft`, `rockRight`, `bonsaiFront`, `onBlossom`, and `blossomKind`, shown as „Bambus?“ (Bamboo?)), of which each state **selects** up to five (never `onBlossom` together with `blossomKind`, PD-033); five actions; a rule runs a sequence of 0–20 actions as one step, and a level may allow only one (PD-011); deterministic Mealy automata and, as their restricted form, acceptors (PD-012).
-- Board: rectangle from 3 × 3, **toroidal edges**, also for sensors and pushing a bonsai.
-- Objects: panda, cherry blossom, rock, **bonsai in a pot**; blossoms under the panda and under a bonsai are allowed. Blossoms always have the same visual size.
-- `placeBlossom` creates a blossom without an inventory; `pickBlossom` removes it. No limited supply.
-- Freely usable level editor as a separate mode; all test worlds visible, individually debuggable and run with one shared automaton.
-- A reference Mealy automaton is mandatory for **every bundled** level; CI must run the reference tests.
-- Local progress (IndexedDB, levelId + revision), backup/import without silent overwriting.
-- Web/PWA and Android (Capacitor) from one code base; Android emulator first, no store publication in v1.
-- German first, translatability prepared structurally. No accounts, cloud or telemetry.
-- Only our own game graphics; no KaraWeb files; code under MIT, content and graphics under CC BY 4.0, name and app icon reserved (PD-039).
-- Runs on any static web server with HTTPS, also without own HTTP headers; schools may host an unmodified copy and other pages may embed it (PD-040).
-- The app is called „Pandomat“ (panda + Automat), subtitle „Programmieren mit Automaten“ (programming with automata) (PD-043).
-
-## Signposts
+### Signposts
 
 | Topic | File |
 |---|---|
@@ -114,6 +115,7 @@ pnpm package:web               # after a build: the download package in release/
 | Security and recovery | [`docs/security-and-recovery.md`](docs/security-and-recovery.md) |
 | Level, test world and progress model | [`docs/specification/level-and-project-model.md`](docs/specification/level-and-project-model.md) |
 | Responsive UI / editors | [`docs/specification/ui-and-interactions.md`](docs/specification/ui-and-interactions.md) |
+| Architecture (modules, data flow, Mermaid diagrams) | [`docs/architecture/`](docs/architecture/) |
 | ADR index | [`docs/decisions/`](docs/decisions/) |
 | Golden tests and acceptance matrix | [`fixtures/`](fixtures/) / [`docs/testing/`](docs/testing/) |
 | Visual references and provenance | [`docs/design/`](docs/design/) |
@@ -139,7 +141,3 @@ Which license applies to which file: [`docs/legal/project-license.md`](docs/lega
 The idea and the concept of Pandomat come from **Kara**, the ladybug that children program with finite automata. Kara was developed by Raimond Reichert at ETH Zürich and is described in the book „Programmieren mit Kara – Ein spielerischer Zugang zur Informatik“ by Raimond Reichert, Jürg Nievergelt and Werner Hartmann (Springer). It is available on [SwissEduc](https://www.swisseduc.ch/informatik/karatojava/kara/). From Kara come the figure in a grid world that is programmed as an automaton, the states that query sensors, and the rules that say what the figure does and which state follows; also the kinds of objects: something to pick up and put down (Kara's clover leaves, our blossoms), something to push (mushrooms, our bonsai) and something fixed (tree stumps, our rocks).
 
 Pandomat is an independent reimplementation of this idea for the browser. No code, graphics, level data or texts were taken from Kara. Pandomat is not affiliated with the Kara authors and is not endorsed by them.
-
-## Quality hierarchy
-
-Binding product decisions → formal game rules, diagnostics catalog and acceptance criteria → ADRs → product specification (`requirements.md`) and further specifications → UI specification → coding guidelines → reference images → historical ideas. In case of conflict, the higher level prevails. In particular, **no Blockly** in v1, and **no random extra mechanics** taken from illustrations.
