@@ -38,7 +38,7 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | UX round with prototypes | Done (2026-11-28) for the web version | Log "UX round: the chosen prototypes"; branch `feat/ux-round-1`; PD-052–PD-064, ADR-117–ADR-126 |
 | Quality round (hardening) | Done (2026-11-28) for the web version; follow-ups F-01–F-10 open | Log "Quality round"; branch `chore/quality-hardening`; `docs/quality/` |
 | Quality follow-up: coverage, reset decision | Done (2026-11-29) for the web version; F-02 done, F-10 partly; new follow-ups F-11–F-13 | Log "Quality follow-up"; branch `chore/quality-hardening`; PD-065; `docs/quality/QUALITY_REPORT.md` |
-| Preparing the public repository: overview, download package | Done (2026-12-02) for the web version; first release tag and the macOS starter on a real Mac open | Log "Going public: project overview and download package"; branch `docs/public-release`; ADR-127 |
+| Preparing the public repository: overview, download package | Done (2026-12-02): repository public, release `v1.0.0-rc.1` with `pandomat-web.zip`; the macOS starter on a real Mac open | Log "Going public: project overview and download package"; branch `docs/public-release`; ADR-127 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
@@ -55,7 +55,9 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 
 **Verification (Windows 11):** `pnpm check` green (spec check, typecheck, lint, format, 1942 unit tests passed and 1 skipped – the execute-bit test runs only on Linux/macOS –, licenses). The staged package served by `serve.ps1` on a test port: correct MIME types, 404, `..` blocked (403), the LAN address refused (400), busy port reported; Chromium through it in a secure context with an active service worker, the learning path reloaded offline, no console errors. Not run: the E2E suite (no app code changed), `release.yml` itself (runs on the first tag), the macOS starter on a Mac.
 
-**Open:** push the first tag to create the release (the download link answers 404 until then); try the `.command` starter on a Mac.
+**Public (2026-12-02):** the first CI run of the new repository (run 46949271316, after GitHub's Actions outage that day) was green in all seven jobs including the Cloudflare closed test. Then the owner made `ShuTheShu/pandomat` public. Settings: secret scanning with push protection, Dependabot alerts, private vulnerability reporting (`SECURITY.md`), approval for workflow runs of outside contributors, the ruleset „Protect main“ (see `.github/workflows/README.md`), wiki off, topics. The tag `v1.0.0-rc.1` ran `release.yml` green (run 46982924419; the Cloudflare job skipped as intended for a tag) and created the release; `pandomat-web.zip` (875 KB) downloaded anonymously from the `latest` link, contained the version in `LIESMICH.txt` and the execute bit on the `.command` starter, and its `serve.ps1` served `index.html` and `sw.js` on Windows 11.
+
+**Open:** try the `.command` starter on a Mac; upload `docs/media/social-preview.png` as the social preview (the setting appears only for public repositories on the free plan); the actions in the workflows still target Node.js 20 (GitHub warns and runs them on Node 24).
 
 **History rewritten (2026-12-02):** before going public the owner asked for no personal name in the repository. The copyright notices name „The Pandomat contributors“ (PD-039 amended); `git filter-repo` set the author name of every commit to the GitHub login and replaced the name in every earlier file version. The final tree stayed identical; the commit hashes quoted in this log and in `docs/quality/` were mapped to the new ones. The GitHub repository was created anew, so the pull requests #1–#9 and the CI runs named in older entries no longer exist there.
 

@@ -34,6 +34,10 @@ A missing or failing reference level turns CI red.
 
 Planned: JDK and Android SDK in compatible versions, `pnpm install`, web build, `cap sync`, `gradlew assembleDebug`, APK as an artifact, emulator smoke test. Android has been postponed by the project owner (2026-11-25). Until then, Android is not claimed to be verified.
 
+## Repository settings that depend on these workflows
+
+The ruleset „Protect main“ (set 2026-12-02 when the repository went public) forbids force-pushes and deleting `main` and requires a pull request whose checks pass: `Spec, typecheck, lint, unit, coverage, licenses`, the four `Browser E2E incl. axe and offline (shard n/4)` and `Visual regression (Windows baselines)`. It matches these **job names**, so renaming a job means updating the ruleset in the same change, or pull requests wait for a check that never comes. Repository admins may bypass it. Workflow runs from first-time and outside contributors wait for approval (`all_external_contributors`), because a pull request's workflow code runs on our runners.
+
 ## Rules
 
 - Changes to dependencies or assets invalidate the license inventory. `pnpm licenses:check` then fails until the report and notices are updated.
