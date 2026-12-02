@@ -1,10 +1,10 @@
 # Quality report (2026-11-28)
 
-Result of the hardening round on branch `chore/quality-hardening` (13 commits on top of `287309e` plus the commit with this report), and of the [follow-up round of 2026-11-29](#follow-up-round-2026-11-29) on the same branch. Findings and IDs: [QUALITY_AUDIT.md](QUALITY_AUDIT.md); plan and coverage policy: [QUALITY_PLAN.md](QUALITY_PLAN.md). All numbers below come from commands actually run on Windows 11 (Node 26.13.1, pnpm 12.23.0, Python 3.9.7).
+Result of the hardening round on branch `chore/quality-hardening` (13 commits on top of `5f038a0` plus the commit with this report), and of the [follow-up round of 2026-11-29](#follow-up-round-2026-11-29) on the same branch. Findings and IDs: [QUALITY_AUDIT.md](QUALITY_AUDIT.md); plan and coverage policy: [QUALITY_PLAN.md](QUALITY_PLAN.md). All numbers below come from commands actually run on Windows 11 (Node 26.13.1, pnpm 12.23.0, Python 3.9.7).
 
 ## 1. Starting point
 
-Before the first change (`287309e`): spec check, typecheck, lint, format check, licence check and production build passed; 86 test files with 1078 tests passed and met the coverage gates; `pnpm audit` reported 2 moderate advisories in build-time code. The full E2E run (six projects, 8 workers) had 635 passed, 290 skipped and 5 failed, all on `webkit-desktop` and all 30 s test timeouts under load. Android was not run (M8 postponed; no Android project). Details: [audit, baseline](QUALITY_AUDIT.md#baseline).
+Before the first change (`5f038a0`): spec check, typecheck, lint, format check, licence check and production build passed; 86 test files with 1078 tests passed and met the coverage gates; `pnpm audit` reported 2 moderate advisories in build-time code. The full E2E run (six projects, 8 workers) had 635 passed, 290 skipped and 5 failed, all on `webkit-desktop` and all 30 s test timeouts under load. Android was not run (M8 postponed; no Android project). Details: [audit, baseline](QUALITY_AUDIT.md#baseline).
 
 ## 2. Findings
 
@@ -14,19 +14,19 @@ No P0. Five P1 (two data-loss defects in persistence, a fragile CI gate, test ga
 
 | Commit | Finding | Change | Files |
 |---|---|---|---|
-| `31690a2` | Q-01 (P1) | Quarantining is one transaction; a failed quarantine write keeps the record | `persistence/database.ts` (+ tests, ADR-064, `persistence.md`) |
-| `1906da4` | Q-02 (P1) | `flush()` reports failures and drains; profile switch and update reload never reload over unsaved changes; failures logged | `state/storage.ts`, `state/profiles.ts`, `app/pwa.ts`, `ui/settings/ProfilesSection.tsx`, `de.json` (+ tests, ADR-062, user guide) |
-| `ff38f3f` | Q-06 (P2) | `LevelSession.dispose()`: dropped sessions leave the level library | `state/level-session.ts`, `state/workspace.ts`, `state/guide-demo.ts` (+ `workspace.test.ts`) |
-| `8ce9fcf` | Q-07 (P2) | The world view frees its WebGL context when it fails to start; a failed outfit load keeps the shown outfit | `render/world-renderer.ts`, `ui/world-editor/WorldView.tsx` |
-| `316977d` | Q-04 (P1) | Torus at all four edges: tables for TOR-05..08, shift and quarter-turn properties | `core/torus.test.ts` |
-| `d7b0452` | Q-04 | 20-action rule, isolated and order-independent test worlds, stepping back from `error` and `stoppedByUser` | `simulation/*.test.ts` |
-| `c1581da` | Q-04 | Migration chain with content, byte-identical round trips (TOR-10), prototype ids through the import | `persistence/import.test.ts` |
-| `d1cb91b` | Q-08 (P2) | Diagram fit arithmetic as the tested pure `fitViewport` (ADR-125's open check) | `ui/program/diagram-fit.ts`, `ProgramGraph.tsx` |
-| `977ee7b` | Q-19 (P3) | Lint suppression with its reason inline | `ui/learn/PandaFinder.tsx` |
-| `81c464d` | Q-09 (P2) | Authoring checks once per level object instead of every render; module tests | `state/task-authoring.ts` |
-| `1e8d0f7` | Q-03 (P1) | Merging partly overlapping rules: example and 300-seed property | `core/rule-cases.test.ts` |
-| `af98247` | Q-05 (P1) | Coverage gates for `persistence` and `state`; accurate test strategy, commands, troubleshooting, CI README | `vitest.config.ts`, `docs/testing.md`, `environment.md`, `build-and-delivery.md`, `.github/workflows/README.md` |
-| `e822bc2` | Q-10, Q-18 (P2) | Documentation corrected against the code; audit result documented | 15 documents, 2 code comments |
+| `4a0eb2f` | Q-01 (P1) | Quarantining is one transaction; a failed quarantine write keeps the record | `persistence/database.ts` (+ tests, ADR-064, `persistence.md`) |
+| `b446fe8` | Q-02 (P1) | `flush()` reports failures and drains; profile switch and update reload never reload over unsaved changes; failures logged | `state/storage.ts`, `state/profiles.ts`, `app/pwa.ts`, `ui/settings/ProfilesSection.tsx`, `de.json` (+ tests, ADR-062, user guide) |
+| `5774da5` | Q-06 (P2) | `LevelSession.dispose()`: dropped sessions leave the level library | `state/level-session.ts`, `state/workspace.ts`, `state/guide-demo.ts` (+ `workspace.test.ts`) |
+| `3ba990d` | Q-07 (P2) | The world view frees its WebGL context when it fails to start; a failed outfit load keeps the shown outfit | `render/world-renderer.ts`, `ui/world-editor/WorldView.tsx` |
+| `ae9dd7e` | Q-04 (P1) | Torus at all four edges: tables for TOR-05..08, shift and quarter-turn properties | `core/torus.test.ts` |
+| `b8ff629` | Q-04 | 20-action rule, isolated and order-independent test worlds, stepping back from `error` and `stoppedByUser` | `simulation/*.test.ts` |
+| `8008ee0` | Q-04 | Migration chain with content, byte-identical round trips (TOR-10), prototype ids through the import | `persistence/import.test.ts` |
+| `0c132ff` | Q-08 (P2) | Diagram fit arithmetic as the tested pure `fitViewport` (ADR-125's open check) | `ui/program/diagram-fit.ts`, `ProgramGraph.tsx` |
+| `b919da1` | Q-19 (P3) | Lint suppression with its reason inline | `ui/learn/PandaFinder.tsx` |
+| `96d1f97` | Q-09 (P2) | Authoring checks once per level object instead of every render; module tests | `state/task-authoring.ts` |
+| `75e46cd` | Q-03 (P1) | Merging partly overlapping rules: example and 300-seed property | `core/rule-cases.test.ts` |
+| `0ce53aa` | Q-05 (P1) | Coverage gates for `persistence` and `state`; accurate test strategy, commands, troubleshooting, CI README | `vitest.config.ts`, `docs/testing.md`, `environment.md`, `build-and-delivery.md`, `.github/workflows/README.md` |
+| `b8ef986` | Q-10, Q-18 (P2) | Documentation corrected against the code; audit result documented | 15 documents, 2 code comments |
 
 User-visible: one new message when a profile switch is refused because saving failed („Deine letzten Änderungen ließen sich nicht speichern. Deshalb bleibt dieses Profil offen. Versuche es gleich noch einmal.“), and the update notice no longer reloads in that case. Nothing else changes for learners.
 
@@ -48,7 +48,7 @@ Tests: 1078 in 86 files before, 1128 in 90 files after (+50). The percentages mo
 
 ## 5. Verification
 
-Final state (`e822bc2`):
+Final state (`b8ef986`):
 
 | Command | Result |
 |---|---|
@@ -84,7 +84,7 @@ New: this report, [QUALITY_AUDIT.md](QUALITY_AUDIT.md), [QUALITY_PLAN.md](QUALIT
 | # | Benefit / risk | Follow-up |
 |---|---|---|
 | F-01 | High / low | Push this branch, open a pull request and let CI (Linux shards, Windows pixels) confirm the results; the owner merges. |
-| F-02 | High / low | More branch tests in `core/level-commands.ts` and `core/automaton-commands.ts` (about 80 % branches each), to widen the 0.6-point margin. **Done 2026-11-29** (`d6b97e7`): 100 % and 96 % branches, `core` 98.6 %. |
+| F-02 | High / low | More branch tests in `core/level-commands.ts` and `core/automaton-commands.ts` (about 80 % branches each), to widen the 0.6-point margin. **Done 2026-11-29** (`f112583`): 100 % and 96 % branches, `core` 98.6 %. |
 | F-03 | Medium / low | Messages for unreadable files, a failed version list and a failed quarantine clear (new diagnostic code and texts); a token per file pick. |
 | F-04 | Medium / medium | A retry timer with backoff for failed writes (amends ADR-062). |
 | F-05 | Medium / low | Blocked profile deletion: wait for or cancel the pending request and tell the learner. |
@@ -92,7 +92,7 @@ New: this report, [QUALITY_AUDIT.md](QUALITY_AUDIT.md), [QUALITY_PLAN.md](QUALIT
 | F-07 | Medium / medium | Remove fixed waits and `networkidle` from the E2E specs; roles instead of CSS classes. |
 | F-08 | Low / medium | Split `ProgramGraph.tsx`, `controls.tsx`, `HelpPanel.tsx` along the next feature that touches them. |
 | F-09 | Low / low | Move `location.hash` and `reload` behind `platform/` with M8. |
-| F-10 | Owner | Decide the two open product questions of the UX round (Q-22). **The reset is decided** (PD-065, `25852c1`); the dock pill on a partial pass is still open. |
+| F-10 | Owner | Decide the two open product questions of the UX round (Q-22). **The reset is decided** (PD-065, `f0945b7`); the dock pill on a partial pass is still open. |
 | F-11 | Low / low | `LIMIT_EXCEEDED` with the refused value as `actual`, and a code of its own for values that are too small or empty (Q-27; diagnostic catalog and texts). |
 | F-12 | Medium / medium | Keyboard use of the graph (Enter opens the details, arrow-key moves are stored as one undo step, click-to-connect selects the new rule), the lock icon on locked action tiles, and a screen-reader pass over the accessible names (Q-29–Q-31). |
 | F-13 | Owner | When an introduction that leads only to bonus levels counts as done, so chapter 9 can turn golden (Q-28). |
@@ -118,12 +118,12 @@ The owner asked for F-02 first, found the coverage too low overall, decided the 
 
 | Commit | Change |
 |---|---|
-| `25852c1` | PD-065: „Lernpfad zurücksetzen“ also resets the guide bar's explanation; the profile's settings stay and the confirmation says so |
-| `55ea9bb`, `6a1f131`, `b9c7d26` | Tests: profile limits and refused deletions, introductions' worlds, „Gleich oder verschieden?“, direct-control attempts, read-only data of a newer database, the update reload |
-| `d6b97e7` | F-02: 90 tests for the core commands and the rest of `core` |
-| `9dc1f99`, `e8b73e3`, `e1a33f4` | Component tests for all of `src/ui` |
-| `0173c50` | Tests for `src/state` and `src/platform` |
-| `0194ad7`, `37cfe2f`, `f1b0630`, `cbb680d` | Fixes Q-23 to Q-26 (see the [audit](QUALITY_AUDIT.md#findings-of-the-follow-up-round-2026-11-29)) |
+| `f0945b7` | PD-065: „Lernpfad zurücksetzen“ also resets the guide bar's explanation; the profile's settings stay and the confirmation says so |
+| `ffc56b7`, `39aa8c3`, `ee2e776` | Tests: profile limits and refused deletions, introductions' worlds, „Gleich oder verschieden?“, direct-control attempts, read-only data of a newer database, the update reload |
+| `f112583` | F-02: 90 tests for the core commands and the rest of `core` |
+| `f316030`, `82d69fd`, `acd8946` | Component tests for all of `src/ui` |
+| `96cbd87` | Tests for `src/state` and `src/platform` |
+| `11149f5`, `5cd70d3`, `fc8a2ae`, `8e5f415` | Fixes Q-23 to Q-26 (see the [audit](QUALITY_AUDIT.md#findings-of-the-follow-up-round-2026-11-29)) |
 | the commit with this section | Raised and new coverage gates, test strategy, audit, progress log |
 
 **Coverage** (`pnpm test:coverage`, statements / branches):
