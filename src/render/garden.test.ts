@@ -6,10 +6,14 @@ import {
   bambooMirrored,
   bonsaiShape,
   DECOR_STAGES,
+  DECOR_THEME_IDS,
+  DECOR_THEMES,
+  decorPatches,
   dressPlacement,
   gardenHash,
   gardenSeed,
   groundDecor,
+  LOOSE_DECOR,
   rockShape,
   SAND_TONES,
   sandTone,
@@ -137,27 +141,38 @@ describe('dressPlacement', () => {
   })
 })
 
-describe('sand and decoration (PD-067, PD-068)', () => {
+describe('sand and decoration (PD-067, PD-068, PD-069)', () => {
   it('gives each cell one of the sand tones and uses all of them', () => {
     expect(new Set(cells.map(sandTone))).toEqual(new Set(SAND_TONES))
   })
 
   it('shows no decoration at level 1', () => {
     expect(groundDecor(SIZE, T, look({ decor: 1 }))).toEqual([])
+    expect(decorPatches(SIZE, look({ decor: 1 }))).toEqual([])
   })
 
-  it('adds more, larger pieces of more kinds with every level', () => {
+  it('uses every decoration sprite, and no orange leaf any more', () => {
+    const used = new Set([
+      ...LOOSE_DECOR,
+      ...Object.values(DECOR_THEMES).flatMap((t) => t.kinds.map(([id]) => id)),
+    ])
+    expect(used).toEqual(new Set(DECOR_SPRITES))
+    expect(DECOR_SPRITES).not.toContain('decor-leaf')
+  })
+
+  it('adds more, larger pieces of more themes with every level, up to three per cell', () => {
     let previous = 0
+    const perCell: number[] = []
     for (const level of [2, 3, 4, 5] as const) {
       const stage = DECOR_STAGES[level]
       const decor = groundDecor(SIZE, T, look({ decor: level }))
       expect(groundDecor(SIZE, T, look({ decor: level }))).toEqual(decor)
       expect(decor.length).toBeGreaterThan(previous)
       previous = decor.length
-      const cellsWith = new Set(decor.map((d) => `${String(d.cell.x)},${String(d.cell.y)}`)).size
-      expect(cellsWith / 400).toBeGreaterThan(stage.share - 0.08)
-      expect(cellsWith / 400).toBeLessThan(stage.share + 0.08)
-      expect(new Set(decor.map((d) => d.sprite))).toEqual(new Set(DECOR_SPRITES.slice(0, stage.kinds)))
+      perCell.push(decor.length / 400)
+      expect(new Set(decor.map((d) => d.theme))).toEqual(
+        new Set([...DECOR_THEME_IDS.slice(0, stage.themes), 'loose']),
+      )
       for (const d of decor) {
         expect(d.size).toBeGreaterThanOrEqual(stage.size[0] * T - 1e-9)
         expect(d.size).toBeLessThanOrEqual(stage.size[1] * T + 1e-9)
@@ -168,22 +183,69 @@ describe('sand and decoration (PD-067, PD-068)', () => {
         expect(d.cy + d.size / 2).toBeLessThanOrEqual(20 * T)
       }
     }
+    // „Viel“ and „Sehr viel“ really are a lot.
+    expect(perCell[2]).toBeGreaterThan(1.4)
+    expect(perCell[3]).toBeGreaterThan(3)
+  })
+
+  it('gathers the pieces of a theme in patches around their centre, continuing across the edge', () => {
+    const style = look({ decor: 4 })
+    const patches = decorPatches(SIZE, style)
+    const decor = groundDecor(SIZE, T, style)
+    const wrapped = (a: number, b: number) => {
+      const d = Math.abs(a - b) % 20
+      return Math.min(d, 20 - d)
+    }
+    for (const d of decor.filter((p) => p.theme !== 'loose')) {
+      const near = patches.some(
+        (p) =>
+          p.theme === d.theme &&
+          // A piece pushed back inside the board may lie up to half its size off.
+          Math.hypot(wrapped(d.cx / T, p.x), wrapped(d.cy / T, p.y)) <= p.radius + 0.25,
+      )
+      expect(near).toBe(true)
+    }
+    expect(decor.filter((d) => d.theme === 'loose').every((d) => LOOSE_DECOR.includes(d.sprite))).toBe(true)
+  })
+
+  it('spreads the patches over the whole garden and gives neighbours different themes', () => {
+    for (const seed of seeds.slice(0, 10)) {
+      const patches = decorPatches(SIZE, look({ decor: 3 }, seed))
+      for (const [qx, qy] of [
+        [0, 0],
+        [1, 0],
+        [0, 1],
+        [1, 1],
+      ] as const) {
+        const inQuarter = patches.filter((p) => Math.floor(p.x / 10) === qx && Math.floor(p.y / 10) === qy)
+        expect(inQuarter.length).toBeGreaterThan(0)
+      }
+      for (const a of patches)
+        for (const b of patches)
+          if (a !== b && Math.abs(a.x - b.x) < 2.5 && Math.abs(a.y - b.y) < 2.5) {
+            expect(a.theme).not.toBe(b.theme)
+          }
+    }
+  })
+
+  it('gives even a small garden at least one patch', () => {
+    for (const seed of seeds)
+      expect(decorPatches({ width: 3, height: 3 }, look({ decor: 2 }, seed)).length).toBe(1)
   })
 
   it('scatters the pieces freely and turns them, so they never look like cell marks', () => {
     const decor = groundDecor(SIZE, T, look({ decor: 5 }))
     const offsets = decor.map((d) => [(d.cx / T) % 1, (d.cy / T) % 1] as const)
-    // Spread over the whole cell, not only its corners; some reach into the neighbour cell.
     expect(offsets.some(([x, y]) => Math.abs(x - 0.5) < 0.15 && Math.abs(y - 0.5) < 0.15)).toBe(true)
-    expect(decor.some((d) => Math.floor(d.cx / T) !== d.cell.x || Math.floor(d.cy / T) !== d.cell.y)).toBe(
-      true,
-    )
-    expect(new Set(decor.map((d) => Math.round(d.rotation * 10))).size).toBeGreaterThan(20)
+    expect(offsets.some(([x, y]) => x < 0.1 || y < 0.1)).toBe(true)
+    expect(new Set(decor.map((d) => Math.round(d.rotation * 10))).size).toBeGreaterThan(50)
   })
 
   it('differs between levels', () => {
     const a = groundDecor(SIZE, T, look({ decor: 3 }, gardenSeed('L1')))
     const b = groundDecor(SIZE, T, look({ decor: 3 }, gardenSeed('L2')))
     expect(a).not.toEqual(b)
+    const themesAt = (seed: number) => decorPatches(SIZE, look({ decor: 3 }, seed)).map((p) => p.theme)
+    expect(new Set(seeds.map((s) => themesAt(s)[0])).size).toBeGreaterThan(1)
   })
 })

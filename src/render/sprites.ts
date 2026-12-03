@@ -38,7 +38,6 @@ export const DECOR_SPRITES = [
   'decor-pebbles',
   'decor-tuft',
   'decor-moss',
-  'decor-leaf',
   'decor-sprout',
   'decor-petals',
   'decor-flowers',
