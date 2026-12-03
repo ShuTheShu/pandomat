@@ -8,33 +8,57 @@
   text-align: center;
 }
 
-/* A 5 × 2 piece of raked sand with grid lines, like a small garden in the app. */
+/* A 5 × 2 piece of the garden as the app draws it (PD-067 to PD-069): sand, decoration, grid. */
 .hero-garden {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   grid-template-rows: repeat(2, minmax(0, 1fr));
   width: min(100%, 24rem);
   aspect-ratio: 5 / 2;
   margin-bottom: var(--space-2);
+  overflow: hidden;
   border: 2px solid #ddcfb4;
   border-radius: 12px;
   background-color: var(--color-sand);
-  background-image:
-    linear-gradient(to right, #ddcfb4 1px, transparent 1px),
-    linear-gradient(to bottom, #ddcfb4 1px, transparent 1px);
-  background-size: 20% 50%;
   box-shadow: var(--shadow-card);
 }
 
+.hero-ground {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-grid {
+  fill: none;
+  stroke: #c7ad80;
+  stroke-opacity: 0.5;
+  stroke-width: 1.5;
+}
+
 .hero-cell {
-  display: grid;
-  place-items: center;
+  position: relative;
   min-width: 0;
   min-height: 0;
 }
 
+/* The place of an object: its centre on the ground line of its kind, mirrored if the style says so. */
+.hero-place {
+  position: absolute;
+  left: 50%;
+  display: block;
+  transform: translate(-50%, -50%);
+}
+
+.hero-place.is-mirrored {
+  transform: translate(-50%, -50%) scaleX(-1);
+}
+
 .hero-thing {
   display: block;
+  width: 100%;
   height: auto;
 }
 

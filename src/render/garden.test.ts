@@ -14,10 +14,12 @@ import {
   gardenSeed,
   groundDecor,
   LOOSE_DECOR,
+  LYING_DECOR,
   rockShape,
   SAND_TONES,
   sandTone,
   sizeSeed,
+  UPRIGHT_LEAN,
   type GardenLook,
 } from './garden'
 import { layoutWorld, type SpritePlacement } from './layout'
@@ -238,7 +240,21 @@ describe('sand and decoration (PD-067, PD-068, PD-069)', () => {
     const offsets = decor.map((d) => [(d.cx / T) % 1, (d.cy / T) % 1] as const)
     expect(offsets.some(([x, y]) => Math.abs(x - 0.5) < 0.15 && Math.abs(y - 0.5) < 0.15)).toBe(true)
     expect(offsets.some(([x, y]) => x < 0.1 || y < 0.1)).toBe(true)
-    expect(new Set(decor.map((d) => Math.round(d.rotation * 10))).size).toBeGreaterThan(50)
+    const lying = decor.filter((d) => LYING_DECOR.has(d.sprite))
+    expect(new Set(lying.map((d) => Math.round(d.rotation * 10))).size).toBeGreaterThan(50)
+    expect(lying.every((d) => !d.mirrored)).toBe(true)
+  })
+
+  it('lets grass, seedlings and moss stand upright: a slight lean, sometimes the other way', () => {
+    const decor = groundDecor(SIZE, T, look({ decor: 5 }))
+    const upright = decor.filter((d) => !LYING_DECOR.has(d.sprite))
+    expect(new Set(upright.map((d) => d.sprite))).toEqual(
+      new Set(['decor-tuft', 'decor-sprout', 'decor-moss']),
+    )
+    for (const d of upright) expect(Math.abs(d.rotation)).toBeLessThanOrEqual(UPRIGHT_LEAN)
+    expect(upright.some((d) => d.mirrored)).toBe(true)
+    expect(upright.some((d) => !d.mirrored)).toBe(true)
+    expect(upright.some((d) => d.rotation < -0.05) && upright.some((d) => d.rotation > 0.05)).toBe(true)
   })
 
   it('differs between levels', () => {

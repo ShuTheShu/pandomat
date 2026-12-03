@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0-rc.1",
   "type": "module",
-  "description": "Pandomat – offline learning environment for deterministic Mealy automata",
+  "description": "Pandomat – children program a panda with state machines; learning app in German and English, offline PWA",
   "packageManager": "pnpm@12.23.0",
   "engines": {
     "node": ">=22.12.0"

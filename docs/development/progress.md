@@ -47,6 +47,14 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 
 ## Log
 
+### 2026-12-03 – Upright decoration and the start page garden (PD-069, ADR-131)
+
+**Reason:** the project owner asked not to turn every decoration (leaves and stones yes, clover less so) and still saw the old layout on the start page; the GitHub description should not mention Mealy automata and should say German and English.
+
+**Done (branch `feat/decor-upright-and-start-garden`):** `LYING_DECOR`, `UPRIGHT_LEAN` and `DecorPlacement.mirrored` in `render/garden.ts`, mirrored decoration in the renderer; `HomeHero` with an SVG ground (sand tones, grain, decoration, grid), dressed and grounded rock, bonsai and bamboo; GitHub description and `package.json` description without Mealy automata, naming German and English.
+
+**Verification (Windows 11):** `pnpm check` green; `src/ui/HomeHero.test.tsx` and `src/render/garden.test.ts` extended. Pixel baselines renewed after review and documentation screenshots recaptured (the start page and every garden changed); the hero looked at in `start.png`.
+
 ### 2026-12-03 – Decoration in patches (PD-069, ADR-131)
 
 **Reason:** the project owner found „Viel“ not enough, asked for decoration that is not plain chance (more cherry blossoms in one corner, more pebbles elsewhere), found the orange-brown leaves distracting, and asked that screenshots always be renewed after visual changes.

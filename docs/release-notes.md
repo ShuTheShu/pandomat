@@ -8,6 +8,8 @@ The app is in German and, since PD-066, in English. UI labels are quoted exactly
 - **Patches instead of plain chance** (PD-069): pebbles, moss, a meadow, petals under a cherry tree and ginkgo leaves each gather in their own part of the garden, with a few loose pebbles between them.
 - **More decoration:** every level from „Wenig“ (a little) to „Sehr viel“ (lots) has more and larger pieces; „Sehr viel“ now really covers the ground.
 - **No orange leaves** on the ground any more.
+- **Grass, seedlings and moss stand upright** and only lean a little; pebbles and leaves still lie in any direction.
+- **The start page garden** now has sand, shapes and decoration like the gardens in the app.
 
 ### Choose how varied the garden looks (2026-12-03)
 - **„Garten“ in the settings** (PD-068): choose how many shapes of rocks and bonsais a level uses – from „Immer gleich“ (always the same) to „Alle Formen“ (all shapes) – and how much decoration lies on the ground, from „Keine“ (none) to „Sehr viel“ (lots). Bamboo may face either way. A small example garden shows the choice at once. As a start, rocks use up to three shapes per level and bonsais always the classic one.
