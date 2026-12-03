@@ -9,7 +9,8 @@ const FILES = import.meta.glob<string>('../assets/sprites/*.svg', {
   eager: true,
 })
 
-function urlOf(file: string): string {
+/** URL of any file in src/assets/sprites (without extension). */
+export function urlOf(file: string): string {
   const url = FILES[`../assets/sprites/${file}.svg`]
   if (url === undefined) throw new Error(`missing sprite file: ${file}.svg`)
   return url

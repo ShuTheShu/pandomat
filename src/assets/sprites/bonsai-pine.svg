@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="92" height="92" viewBox="4 6 92 92">
+  <title>Kiefer mit Wolkenschnitt in blauer Schale</title>
+  <ellipse cx="50" cy="94" rx="36" ry="4" fill="#3b2f2a" opacity="0.18"/>
+  <path d="M46 70 C40 58 52 50 46 40 C42 32 50 26 58 22" fill="none" stroke="#3b2a1e" stroke-width="10" stroke-linecap="round"/>
+  <path d="M47 50 C38 48 28 46 20 41" fill="none" stroke="#3b2a1e" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M53 30 C63 32 71 33 80 30" fill="none" stroke="#3b2a1e" stroke-width="6" stroke-linecap="round"/>
+  <path d="M46 70 C40 58 52 50 46 40 C42 32 50 26 58 22" fill="none" stroke="#7a5232" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M47 50 C38 48 28 46 20 41" fill="none" stroke="#7a5232" stroke-width="3" stroke-linecap="round"/>
+  <path d="M53 30 C63 32 71 33 80 30" fill="none" stroke="#7a5232" stroke-width="2.8" stroke-linecap="round"/>
+  <g stroke="#24492b" stroke-width="3" stroke-linejoin="round" fill="#3f7d4a">
+  <path d="M6 40 C6 31 14 27 22 29 C27 25 36 28 37 35 C40 38 38 45 32 46 L12 46 C8 46 6 44 6 40 Z"/>
+  <path d="M66 30 C65 22 73 18 80 21 C86 18 94 23 93 30 C95 34 92 37 88 37 L70 37 C67 37 66 34 66 30 Z"/>
+  <path d="M36 18 C35 9 44 5 52 8 C58 4 70 7 70 15 C74 18 72 26 66 26 L42 26 C38 26 36 23 36 18 Z"/></g>
+  <g fill="#5f9e62"><ellipse cx="18" cy="33" rx="8" ry="2.8"/><ellipse cx="79" cy="25" rx="7" ry="2.5"/><ellipse cx="52" cy="12" rx="11" ry="3.2"/></g>
+  <rect x="10" y="64" width="80" height="9" rx="4" fill="#5a93cf" stroke="#1f3f66" stroke-width="3"/>
+  <path d="M15 72 L85 72 L80 87 C79 90 76 92 72 92 L28 92 C24 92 21 90 20 87 Z" fill="#3f78b5" stroke="#1f3f66" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M26 81 L74 81" stroke="#7fb0e0" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

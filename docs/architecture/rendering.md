@@ -17,6 +17,11 @@ kept small and stateless with respect to the domain:
 - [`layout.ts`](../../src/render/layout.ts) turns a `World` into `SpritePlacement`s (sprite, layer,
   centre, size, mirroring, ghost flag). It is pure, deterministic and unit-tested
   ([`layout.test.ts`](../../src/render/layout.test.ts)) without a canvas.
+- [`garden.ts`](../../src/render/garden.ts) decides the look that has no meaning in the game
+  (PD-067, [ADR-129](../decisions/ADR-129-garden-shapes-ground-line-and-decoration.md)): the shape of
+  each rock (from its cell) and bonsai (from its index in `world.bonsais`, which a push keeps), the
+  sand tone of each cell and the small decoration in some cell corners. Pure and deterministic
+  ([`garden.test.ts`](../../src/render/garden.test.ts)).
 - [`world-renderer.ts`](../../src/render/world-renderer.ts) (`WorldRenderer`) draws placements, grid,
   ground, paw prints, cursor and emotes. It never mutates domain or store state.
 - The module may import only `pixi.js`, types from `core` and `assets` (see [modules.md](modules.md)). The outfit (PD-042) comes from the caller as a value; the renderer never reads the preference.
@@ -29,9 +34,11 @@ flowchart LR
   view["WorldView.tsx<br/>(React host, input)"]
   renderer["WorldRenderer<br/>setState, animate, celebrate,<br/>setOutfit"]
   layout["layout.ts<br/>layoutWorld, interpolateFrame,<br/>pawPrints, celebrationFrame, posedFrame"]
+  garden["garden.ts<br/>rock and bonsai shapes,<br/>sand tones, decoration"]
   pixi["PixiJS stage<br/>layers of sprites"]
   outfit["outfit store<br/>(profile preference, PD-042)"]
-  store --> pane --> view --> renderer --> layout
+  store --> pane --> view --> renderer --> layout --> garden
+  renderer -->|"ground"| garden
   stage -->|"happy, sad or wait"| pane
   outfit -->|"outfit"| view
   renderer --> pixi
@@ -45,8 +52,9 @@ flowchart LR
   resize), so an idle screen costs nothing. If the textures fail to load after the `Application`
   started, `create` destroys it again (canvas and WebGL context) before it rejects; the view then
   shows its fallback.
-- **Layers**, back to front: ground, grid, paw trail, `rocks`, `bonsais`, `blossoms`, `panda`,
-  `overlay`, cursor, emote. Blossoms under the panda or a bonsai go to `overlay` with a corner anchor
+- **Layers**, back to front: ground (sand tones), sand grain (a `TilingSprite`), decoration, grid,
+  paw trail, `rocks`, `bonsais`, `blossoms`, `panda`, `overlay`, cursor, emote. Ground, grain and
+  decoration depend only on the world size and are redrawn only when it changes. Blossoms under the panda or a bonsai go to `overlay` with a corner anchor
   (`BLOSSOM_ANCHORS`) so they stay visible; their size never changes.
 - **Torus margin.** `layoutWorld` draws a one-cell margin of "ghost" copies of the cells on the
   opposite edges (`positionsOf`), at reduced alpha, so learners can see where the panda reappears.
@@ -67,7 +75,9 @@ in [`assets-manifest.json`](../../assets-manifest.json). Panda poses (`idle`, `s
 east view, and only the south view shows eyes.
 [`sprites.ts`](../../src/render/sprites.ts) holds the normative size of each sprite relative to the
 cell (`SPRITE_METRICS`); all panda views share one box, so turning or animating never changes its
-size. [`sprite-urls.ts`](../../src/render/sprite-urls.ts) is separate from the renderer so the UI can
+size. Rocks and bonsais also have `footY`, the shadow centre as a fraction of the sprite height:
+`groundedAnchorY` puts every shape of a kind on one ground line (`GROUND_LINE`), the line where the
+original shape stands when centred. [`sprite-urls.ts`](../../src/render/sprite-urls.ts) is separate from the renderer so the UI can
 show sprites as tool icons without loading PixiJS. [`tests/spec/sprites.test.ts`](../../tests/spec/sprites.test.ts)
 checks view boxes, the eyes rule and the manifest.
 

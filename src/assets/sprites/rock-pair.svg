@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="86" height="64" viewBox="8 26 86 64">
+  <title>Zwei Steine</title>
+  <ellipse cx="52" cy="86" rx="40" ry="5" fill="#3b2f2a" opacity="0.18"/>
+  <path d="M14 76 C10 56 22 34 42 30 C58 27 72 38 74 56 C76 70 70 80 58 82 L24 83 C18 83 15 80 14 76 Z" fill="#9fa0a8" stroke="#46474f" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M24 52 C30 41 42 35 52 37 C42 42 34 48 30 60 Z" fill="#c4c5cc"/>
+  <path d="M62 46 C67 54 68 64 64 74" fill="none" stroke="#7d7e87" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M30 33 C38 25 54 25 60 32 C54 34 48 31 43 34 C38 31 34 34 30 33 Z" fill="#8fb24f" stroke="#5b7a2c" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M60 84 C56 76 60 66 72 64 C84 62 92 70 90 80 C89 85 84 87 76 87 L66 87 C62 87 60 86 60 84 Z" fill="#bdb6ab" stroke="#4d4840" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M66 73 C70 68 76 67 81 68 C75 70 71 73 69 78 Z" fill="#dcd7ce"/>
+</svg>

@@ -9,7 +9,7 @@ import {
   posedFrame,
   type SpritePlacement,
 } from './layout'
-import { SPRITE_METRICS } from './sprites'
+import { BONSAI_SPRITES, GROUND_LINE, groundedAnchorY, ROCK_SPRITES, SPRITE_METRICS } from './sprites'
 
 const T = 64
 
@@ -57,6 +57,52 @@ describe('sprite metrics (visual-guidelines.md)', () => {
   })
 })
 
+describe('shapes of rocks and bonsais (PD-067)', () => {
+  const footOf = (p: SpritePlacement) =>
+    (p.cy + ((SPRITE_METRICS[p.sprite].footY ?? 0.5) - 0.5) * p.height) / T - p.cell.y
+
+  it('keeps the original rock and bonsai in the cell centre', () => {
+    expect(groundedAnchorY('rock')).toBe(0.5)
+    expect(groundedAnchorY('bonsai')).toBe(0.5)
+  })
+
+  it('stands every shape on the ground line of its kind, inside its cell', () => {
+    for (const [kind, ids] of [
+      ['rocks', ROCK_SPRITES],
+      ['bonsais', BONSAI_SPRITES],
+    ] as const)
+      for (const id of ids) {
+        const m = SPRITE_METRICS[id]
+        const height = m.widthOfCell * m.aspect
+        const top = groundedAnchorY(id) - height / 2
+        expect(top, id).toBeGreaterThanOrEqual(0)
+        expect(top + height, id).toBeLessThanOrEqual(1)
+        expect(groundedAnchorY(id) + ((m.footY ?? 0.5) - 0.5) * height, id).toBeCloseTo(GROUND_LINE[kind])
+      }
+  })
+
+  it('gives a 12×12 garden every shape, each on its ground line', () => {
+    const cells = Array.from({ length: 72 }, (_, i) => ({ x: i % 12, y: Math.floor(i / 12) }))
+    const big: World = {
+      ...world,
+      width: 12,
+      height: 12,
+      panda: { x: 0, y: 11, direction: 'north' },
+      rocks: cells.slice(0, 36),
+      bonsais: cells.slice(36),
+      blossoms: [],
+    }
+    const placed = real(layoutWorld(big, T))
+    const rocks = placed.filter((p) => p.layer === 'rocks')
+    const bonsais = placed.filter((p) => p.layer === 'bonsais')
+    expect(new Set(rocks.map((p) => p.sprite))).toEqual(new Set(ROCK_SPRITES))
+    expect(new Set(bonsais.map((p) => p.sprite))).toEqual(new Set(BONSAI_SPRITES))
+    for (const p of rocks) expect(footOf(p)).toBeCloseTo(GROUND_LINE.rocks)
+    for (const p of bonsais) expect(footOf(p)).toBeCloseTo(GROUND_LINE.bonsais)
+    for (const p of [...rocks, ...bonsais]) expect(insideCell(p), p.sprite).toBe(true)
+  })
+})
+
 describe('layoutWorld', () => {
   const placements = layoutWorld(world, T)
 
@@ -100,16 +146,16 @@ describe('layoutWorld', () => {
   })
 
   it('mirrors edge cells into the margin to explain the torus (ADR-005)', () => {
-    const rockCopies = placements.filter((p) => p.sprite === 'rock')
+    const rockCopies = placements.filter((p) => p.layer === 'rocks')
     // Rock at the bottom-right corner (4,3) appears left (-1,3), above (4,-1) and diagonally (-1,-1).
-    expect(rockCopies.map((p) => [p.cx / T - 0.5, p.cy / T - 0.5, p.ghost])).toEqual([
+    expect(rockCopies.map((p) => [Math.floor(p.cx / T), Math.floor(p.cy / T), p.ghost])).toEqual([
       [4, 3, false],
       [4, -1, true],
       [-1, 3, true],
       [-1, -1, true],
     ])
     const inner = layoutWorld({ ...world, rocks: [], blossoms: [], bonsais: [{ x: 2, y: 2 }] }, T)
-    expect(inner.filter((p) => p.sprite === 'bonsai' && p.ghost)).toEqual([])
+    expect(inner.filter((p) => p.layer === 'bonsais' && p.ghost)).toEqual([])
   })
 
   it('omits ghosts on request and reports the board size with or without margin', () => {
@@ -145,8 +191,10 @@ describe('interpolateFrame (step animations)', () => {
     expect(panda(interpolateFrame(atEdge, wrapped, 1, T))?.cx).toBeCloseTo(4.5 * T)
     const pushed: World = { ...atEdge, bonsais: [{ x: 0, y: 1 }] }
     const afterPush: World = { ...w, panda: { ...w.panda, x: 0 }, bonsais: [{ x: 1, y: 1 }] }
-    const bonsai = interpolateFrame(pushed, afterPush, 0.5, T).find((p) => p.sprite === 'bonsai')
+    const bonsai = interpolateFrame(pushed, afterPush, 0.5, T).find((p) => p.layer === 'bonsais')
     expect(bonsai?.cx).toBeCloseTo(1 * T)
+    // The pushed bonsai keeps its shape (PD-067).
+    expect(bonsai?.sprite).toBe(layoutWorld(pushed, T).find((p) => p.layer === 'bonsais')?.sprite)
   })
 
   it('switches the panda sprite halfway through a turn without changing its size', () => {
@@ -180,8 +228,17 @@ describe('interpolateFrame (step animations)', () => {
     const scene: World = { ...w, rocks: [{ x: 3, y: 0 }], bonsais: [{ x: 0, y: 2 }] }
     const turned: World = { ...scene, panda: { ...scene.panda, direction: 'north' } }
     const frame = interpolateFrame(scene, turned, 0.5, T)
-    expect(frame.find((p) => p.sprite === 'rock')).toMatchObject({ cx: 3.5 * T, cy: 0.5 * T })
-    expect(frame.find((p) => p.sprite === 'bonsai')).toMatchObject({ cx: 0.5 * T, cy: 2.5 * T })
+    const still = layoutWorld(scene, T, { ghosts: false })
+    for (const layer of ['rocks', 'bonsais'] as const) {
+      const before = still.find((p) => p.layer === layer)
+      expect(frame.find((p) => p.layer === layer)).toMatchObject({
+        sprite: before?.sprite,
+        cx: before?.cx,
+        cy: before?.cy,
+      })
+    }
+    expect(Math.floor((frame.find((p) => p.layer === 'rocks')?.cy ?? 0) / T)).toBe(0)
+    expect(Math.floor((frame.find((p) => p.layer === 'bonsais')?.cy ?? 0) / T)).toBe(2)
   })
 })
 
@@ -286,8 +343,8 @@ describe('edge cases of the scene layout', () => {
   const panda = (ps: SpritePlacement[]) => ps.find((p) => p.layer === 'panda')
 
   it('mirrors a cell of the top-left corner to the right, below and diagonally (ADR-005)', () => {
-    const copies = layoutWorld({ ...w, rocks: [{ x: 0, y: 0 }] }, T).filter((p) => p.sprite === 'rock')
-    expect(copies.map((p) => [p.cx / T - 0.5, p.cy / T - 0.5, p.ghost])).toEqual([
+    const copies = layoutWorld({ ...w, rocks: [{ x: 0, y: 0 }] }, T).filter((p) => p.layer === 'rocks')
+    expect(copies.map((p) => [Math.floor(p.cx / T), Math.floor(p.cy / T), p.ghost])).toEqual([
       [0, 0, false],
       [0, 3, true],
       [4, 0, true],

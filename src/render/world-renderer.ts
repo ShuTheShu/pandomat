@@ -2,7 +2,7 @@
 // Rendering happens on demand (no permanent ticker) so idle screens cost nothing.
 // CSP without 'unsafe-eval' (security-and-recovery.md): PixiJS's polyfills instead of new Function.
 import 'pixi.js/unsafe-eval'
-import { Application, Assets, Container, Graphics, Sprite, type Texture } from 'pixi.js'
+import { Application, Assets, Container, Graphics, Sprite, TilingSprite, type Texture } from 'pixi.js'
 import type { Cell, World } from '../core/types'
 import {
   boardSize,
@@ -15,9 +15,10 @@ import {
   type PawMark,
   type SpritePlacement,
 } from './layout'
-import { spriteUrl } from './sprite-urls'
+import { groundDecor, sandTone } from './garden'
+import { spriteUrl, urlOf } from './sprite-urls'
 import type { PandaOutfit } from '../core/outfits'
-import { PANDA_IDS, SPRITE_FILES, type SpriteId } from './sprites'
+import { PANDA_IDS, SAND_GRAIN_FILE, SPRITE_FILES, type SpriteId } from './sprites'
 
 const easeInOut = (k: number): number => (k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2)
 
@@ -33,8 +34,6 @@ const ZOOM_MAX = 4
 const LAYER_ORDER: readonly LayerId[] = ['rocks', 'bonsais', 'blossoms', 'panda', 'overlay']
 
 const COLORS = {
-  sandLight: 0xf4e4c3,
-  sandDark: 0xeedab2,
   margin: 0xf6ecd8,
   grid: 0xc7ad80,
   edge: 0x5b7a3a,
@@ -94,12 +93,19 @@ export async function loadSpriteTextures(
   return (await loadTextures(Object.keys(SPRITE_FILES) as SpriteId[], outfit)) as Record<SpriteId, Texture>
 }
 
+/** The grain tile is drawn in units of a 100 px cell (PD-067). */
+const GRAIN_SCALE = TILE / 100
+
 /** Vertical pivot of the panda sprite (its feet), as a fraction of the sprite height. */
 const PANDA_PIVOT_Y = 0.9
 
 export class WorldRenderer {
   private readonly root = new Container()
   private readonly ground = new Graphics()
+  private readonly grain: TilingSprite
+  private readonly decor = new Container()
+  /** World size the ground was drawn for: tones, grain and decoration depend on nothing else. */
+  private groundSize: string | undefined
   private readonly grid = new Graphics()
   private readonly cursorGraphic = new Graphics()
   private readonly markGraphic = new Graphics()
@@ -127,6 +133,7 @@ export class WorldRenderer {
     app: Application,
     host: HTMLElement,
     textures: Record<SpriteId, Texture>,
+    grain: Texture,
     outfit: PandaOutfit,
   ) {
     this.app = app
@@ -134,7 +141,9 @@ export class WorldRenderer {
     this.textures = textures
     this.outfit = outfit
     this.shownOutfit = outfit
-    this.root.addChild(this.ground, this.grid, this.markGraphic, this.trailGraphic)
+    this.grain = new TilingSprite({ texture: grain, tileScale: { x: GRAIN_SCALE, y: GRAIN_SCALE } })
+    this.grain.position.set(TILE, TILE)
+    this.root.addChild(this.ground, this.grain, this.decor, this.grid, this.markGraphic, this.trailGraphic)
     for (const id of LAYER_ORDER) {
       const layer = new Container()
       this.layers.set(id, layer)
@@ -165,8 +174,11 @@ export class WorldRenderer {
       app.canvas.setAttribute('aria-hidden', 'true')
       app.canvas.style.display = 'block'
       host.appendChild(app.canvas)
-      const textures = await loadSpriteTextures(outfit)
-      return new WorldRenderer(app, host, textures, outfit)
+      const [textures, grain] = await Promise.all([
+        loadSpriteTextures(outfit),
+        Assets.load<Texture>({ src: urlOf(SAND_GRAIN_FILE), data: { resolution: SVG_RESOLUTION } }),
+      ])
+      return new WorldRenderer(app, host, textures, grain, outfit)
     } catch (e) {
       // Free the WebGL context and remove the canvas: browsers allow only a few contexts, and every
       // failed view would otherwise keep one (the caller shows its fallback).
@@ -497,15 +509,27 @@ export class WorldRenderer {
     const state = this.state
     if (state === undefined) return
     const { world, gridVisible } = state
-    const g = this.ground.clear()
     const board = boardSize(world, TILE, true)
-    // Margin: the wrapped neighbour cells, drawn faded (no wall, PD-001).
-    g.rect(0, 0, board.width, board.height).fill({ color: COLORS.margin })
-    for (let y = 0; y < world.height; y++) {
-      for (let x = 0; x < world.width; x++) {
-        g.rect((x + 1) * TILE, (y + 1) * TILE, TILE, TILE).fill({
-          color: (x + y) % 2 === 0 ? COLORS.sandLight : COLORS.sandDark,
-        })
+    const size = `${world.width}x${world.height}`
+    // Sand tones, grain and decoration depend only on the world size (PD-067): drawn once per size.
+    if (size !== this.groundSize) {
+      this.groundSize = size
+      const g = this.ground.clear()
+      // Margin: the wrapped neighbour cells, drawn faded (no wall, PD-001).
+      g.rect(0, 0, board.width, board.height).fill({ color: COLORS.margin })
+      for (let y = 0; y < world.height; y++)
+        for (let x = 0; x < world.width; x++)
+          g.rect((x + 1) * TILE, (y + 1) * TILE, TILE, TILE).fill({ color: sandTone({ x, y }) })
+      this.grain.width = world.width * TILE
+      this.grain.height = world.height * TILE
+      for (const child of this.decor.removeChildren()) child.destroy()
+      for (const d of groundDecor(world, TILE)) {
+        const sprite = new Sprite(this.textures[d.sprite])
+        sprite.anchor.set(0.5)
+        sprite.position.set(d.cx + TILE, d.cy + TILE)
+        sprite.width = d.size
+        sprite.height = d.size
+        this.decor.addChild(sprite)
       }
     }
     const grid = this.grid.clear()

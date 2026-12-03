@@ -40,9 +40,22 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | Quality follow-up: coverage, reset decision | Done (2026-11-29) for the web version; F-02 done, F-10 partly; new follow-ups F-11–F-13 | Log "Quality follow-up"; branch `chore/quality-hardening`; PD-065; `docs/quality/QUALITY_REPORT.md` |
 | Preparing the public repository: overview, download package | Done (2026-12-02): repository public, release `v1.0.0-rc.1` with `pandomat-web.zip`; the macOS starter on a real Mac open | Log "Going public: project overview and download package"; branch `docs/public-release`; ADR-127 |
 | English locale | Done (2026-12-03) for the web version; a native speaker's review of the texts open | Log "Pandomat in English"; branch `feat/english-locale`; PD-066, ADR-128 |
+| Garden look: sand, shapes, decoration | Done (2026-12-03) for the web version (round 1 of the owner's choice); round 2 of proposals open | Log "A garden with more than one look"; branch `feat/garden-visuals`; PD-067, ADR-129 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-12-03 – A garden with more than one look (PD-067, ADR-129)
+
+**Reason:** the project owner asked for more exciting visuals (decoration, rock, bamboo and bonsai sprites, a ground that is not one colour) and chose from a comparison page: textured sand (B1), four rock shapes (F0–F3) with aligned bottom edges, the bamboo as it is (M0), three bonsai shapes (K0, K2, K3) and small decoration in the cells (D1) with cherry-blossom petals; no edge decoration, no animations, no raked sand, slabs or planks.
+
+**Done (branch `feat/garden-visuals`):**
+- `src/render/garden.ts` (pure): shapes of rocks (by cell) and bonsais (by index in `world.bonsais`, taking turns; a push keeps it), four sand tones, at most one small decoration in a corner of about 40 % of the cells; MurmurHash3 instead of randomness.
+- `SpriteMetrics.footY`, `GROUND_LINE` and `groundedAnchorY`: every rock and bonsai shape stands on the line of the original shape, which keeps its exact position.
+- Renderer: sand tones, a seamless grain `TilingSprite` and decoration sprites, redrawn only when the world size changes. 11 new SVG files with manifest entries and licences; render-lab case `shapes`.
+- A second comparison page with further rocks, bonsais, decoration, mirroring and seasons per chapter went to the owner.
+
+**Verification (Windows 11):** `pnpm check` (spec check, typecheck, lint, prettier, 155 files with 1987 passed and 1 skipped, licences), `pnpm test:coverage` (all gates), `pnpm build` (new sprites precached in `sw.js`), `python tools/validate_bundle.py` green. Pixel baselines renewed after review (11 changed, `shapes` new); `e2e/visual.spec.ts` 57 of 57. Full E2E suite: 645 passed, 295 skipped, 8 failed, all in `webkit-desktop` (timeouts under load as in earlier rounds); the 8 run again alone: 8 of 8 passed.
 
 ### 2026-12-03 – Pandomat in English (PD-066, ADR-128)
 

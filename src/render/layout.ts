@@ -1,7 +1,15 @@
 // Pure scene layout: World -> sprite placements in pixels (no PixiJS, testable in Node).
 // Rules: visual-guidelines.md (sizes, blossom overlays), ADR-005/PD-001 (torus edge explanation).
 import type { Cell, Direction, World } from '../core/types'
-import { pandaSpriteId, SPRITE_METRICS, type PandaPose, type PandaView, type SpriteId } from './sprites'
+import { bonsaiSprite, rockSprite } from './garden'
+import {
+  groundedAnchorY,
+  pandaSpriteId,
+  SPRITE_METRICS,
+  type PandaPose,
+  type PandaView,
+  type SpriteId,
+} from './sprites'
 
 export type LayerId = 'rocks' | 'bonsais' | 'blossoms' | 'panda' | 'overlay'
 
@@ -110,8 +118,15 @@ export function layoutWorld(
   }
 
   const centre = { x: 0.5, y: 0.5 }
-  for (const c of world.rocks) place('rock', 'rocks', c, centre)
-  for (const c of world.bonsais) place('bonsai', 'bonsais', c, centre)
+  // Every rock and bonsai has one of several shapes, all standing on one ground line (PD-067).
+  for (const c of world.rocks) {
+    const sprite = rockSprite(c, world)
+    place(sprite, 'rocks', c, { x: 0.5, y: groundedAnchorY(sprite) })
+  }
+  world.bonsais.forEach((c, index) => {
+    const sprite = bonsaiSprite(index, world)
+    place(sprite, 'bonsais', c, { x: 0.5, y: groundedAnchorY(sprite) })
+  })
   for (const c of world.blossoms) {
     const context: BlossomContext =
       key(c) === pandaKey ? 'underPanda' : bonsais.has(key(c)) ? 'underBonsai' : 'alone'
@@ -265,11 +280,11 @@ export function interpolateFrame(prev: World, next: World, k: number, tile: numb
   const pandaTo = movementTarget(pandaA, pandaB, direction, tile)
   const base = moved(k < 0.5 ? pandaA : pandaB, { x: pandaA.cx, y: pandaA.cy }, pandaTo, k)
 
-  for (const p of b.filter((x) => x.sprite === 'rock')) result.push(p)
+  for (const p of b.filter((x) => x.layer === 'rocks')) result.push(p)
 
   const bonsaiKey = (p: SpritePlacement) => key(p.cell)
-  const bonsaisA = a.filter((p) => p.sprite === 'bonsai')
-  const bonsaisB = b.filter((p) => p.sprite === 'bonsai')
+  const bonsaisA = a.filter((p) => p.layer === 'bonsais')
+  const bonsaisB = b.filter((p) => p.layer === 'bonsais')
   const keysA = new Set(bonsaisA.map(bonsaiKey))
   const keysB = new Set(bonsaisB.map(bonsaiKey))
   const pushedFrom = bonsaisA.find((p) => !keysB.has(bonsaiKey(p)))
