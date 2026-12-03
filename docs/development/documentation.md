@@ -29,6 +29,7 @@
 | Build, CI, hosting, PWA | `docs/architecture/build-and-delivery.md`, `docs/development/environment.md` or `deployment.md`, `.github/workflows/README.md` |
 | New dependency | `docs/development/dependencies.md`, `docs/legal/third-party-licenses.md`, `THIRD_PARTY_NOTICES.md` (`pnpm licenses:update`) |
 | Graphics | `docs/legal/asset-licenses.md`, `assets-manifest.json`, `docs/design/` |
+| Anything that changes how the app looks (sprites, colours, layout, garden) | The documentation screenshots in `docs/media/screenshots/` (`pnpm build && pnpm screenshots`) and, after a visual review, the pixel baselines (`pnpm exec playwright test e2e/visual.spec.ts --update-snapshots`), in the same change |
 | Visible change for teachers, parents or learners | `docs/user-guide.md` and the "Unreleased" section of `docs/release-notes.md` |
 | Milestone or larger piece of work finished | Entry in `docs/development/progress.md`: date, branch and commits, what changed, checks actually run with results, open points |
 | A known open problem | The open list of the latest progress entry; for releases also `docs/development/release-report-web.md` |
