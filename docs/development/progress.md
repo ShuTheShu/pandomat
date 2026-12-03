@@ -42,9 +42,21 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | English locale | Done (2026-12-03) for the web version; a native speaker's review of the texts open | Log "Pandomat in English"; branch `feat/english-locale`; PD-066, ADR-128 |
 | Garden look: sand, shapes, decoration | Done (2026-12-03) for the web version (round 1 of the owner's choice); round 2 of proposals open | Log "A garden with more than one look"; branch `feat/garden-visuals`; PD-067, ADR-129 |
 | Garden style in the settings | Done (2026-12-03) for the web version; the owner still chooses the default decoration level | Log "Choosing how varied the garden looks"; branch `feat/garden-settings`; PD-068, ADR-130 |
+| Decoration in themed patches | Done (2026-12-03) for the web version; default level still open | Log "Decoration in patches"; branch `feat/garden-decor-patches`; PD-069, ADR-131 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-12-03 – Decoration in patches (PD-069, ADR-131)
+
+**Reason:** the project owner found „Viel“ not enough, asked for decoration that is not plain chance (more cherry blossoms in one corner, more pebbles elsewhere), found the orange-brown leaves distracting, and asked that screenshots always be renewed after visual changes.
+
+**Done (branch `feat/garden-decor-patches`):**
+- `render/garden.ts`: five themes (`DECOR_THEMES`: gravel, moss, meadow, cherry, ginkgo), `decorPatches` on a jittered grid with different themes for neighbours, `groundDecor` with pieces denser in a patch's middle, loose calm pieces between, wrap-around like the torus; new `DECOR_STAGES` with about 0.3, 0.9, 2.3 and 4.2 pieces per cell on a 20 × 20 garden.
+- `decor-leaf.svg` removed (sprite list, manifest, asset licences).
+- Rule in `AGENTS.md` and `documentation.md`: visual changes recapture `docs/media/screenshots/` and renew the pixel baselines in the same change.
+
+**Verification (Windows 11):** `pnpm check` (158 files, 2017 passed and 1 skipped), `pnpm test:coverage` (all gates), `pnpm build`, `python tools/validate_bundle.py` green. Pixel baselines renewed after review (51 changed); `e2e/visual.spec.ts` and `e2e/garden.spec.ts` 66 passed. Documentation screenshots recaptured with `pnpm screenshots` (five changed, looked at). Levels 2–5 compared in the render lab at 3× zoom.
 
 ### 2026-12-03 – Choosing how varied the garden looks (PD-068, ADR-130)
 

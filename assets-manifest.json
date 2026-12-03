@@ -3011,22 +3011,6 @@
       ]
     },
     {
-      "path": "src/assets/sprites/decor-leaf.svg",
-      "origin": "hand-authored-svg-in-repository",
-      "role": "production",
-      "usage": "game-sprite",
-      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
-      "created": "2026-12-03",
-      "rightsNote": "Eigenes Werk dieses Repositorys, ohne fremde Vorlagen oder Bilddaten; Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
-      "description": "decor-leaf",
-      "sha256": "73d66191da3fcd632b599421c7d164bb98b8a95e20a428933ffd642dd8dde55d",
-      "sizeBytes": 267,
-      "dimensionsViewBox": [
-        24.0,
-        24.0
-      ]
-    },
-    {
       "path": "src/assets/sprites/decor-pebbles.svg",
       "origin": "hand-authored-svg-in-repository",
       "role": "production",

@@ -1,6 +1,6 @@
 # ADR-130: Garden style as a device preference, dressed after the layout per level
 
-**Status:** Accepted (2026-12-03; delegated to the coding agent by the project owner, PD-068)  
+**Status:** Accepted (2026-12-03; delegated to the coding agent by the project owner, PD-068); amended by ADR-131 (2026-12-03): the decoration grows in themed patches  
 **Applies to:** Pandomat v1
 
 ## Context
@@ -33,3 +33,4 @@ PD-068 makes the variety of the garden a setting: four varieties for rocks and b
 
 ## History
 - 2026-12-03: recorded together with PD-068; amends ADR-129.
+- 2026-12-03: amended by ADR-131 (PD-069): `DECOR_STAGES` per cell replaced by themed patches.

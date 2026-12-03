@@ -18,11 +18,12 @@ kept small and stateless with respect to the domain:
   centre, size, mirroring, ghost flag). It is pure, deterministic and unit-tested
   ([`layout.test.ts`](../../src/render/layout.test.ts)) without a canvas.
 - [`garden.ts`](../../src/render/garden.ts) decides the look that has no meaning in the game
-  (PD-067, PD-068, [ADR-129](../decisions/ADR-129-garden-shapes-ground-line-and-decoration.md),
-  [ADR-130](../decisions/ADR-130-garden-style-as-device-preference.md)): `dressPlacement` gives each
+  (PD-067, PD-068, PD-069, [ADR-129](../decisions/ADR-129-garden-shapes-ground-line-and-decoration.md),
+  [ADR-130](../decisions/ADR-130-garden-style-as-device-preference.md),
+  [ADR-131](../decisions/ADR-131-ground-decoration-in-themed-patches.md)): `dressPlacement` gives each
   rock (by its cell) and bonsai (by its index in `world.bonsais`, which a push keeps) a shape and a
-  side allowed by the garden style for the level, and the bamboo its side; `groundDecor` scatters
-  the small decoration; `sandTone` colours the cells. The look depends on the garden style
+  side allowed by the garden style for the level, and the bamboo its side; `decorPatches` lays
+  themed patches on a jittered grid and `groundDecor` fills them with small decoration; `sandTone` colours the cells. The look depends on the garden style
   (`RendererState` has no style; `create` and `setGardenStyle` set it) and the seed: the level id
   (`gardenSeed`, from the `GardenSeedContext` of the level page and the level editor) or the world
   size. Pure and deterministic ([`garden.test.ts`](../../src/render/garden.test.ts)).
@@ -38,7 +39,7 @@ flowchart LR
   view["WorldView.tsx<br/>(React host, input)"]
   renderer["WorldRenderer<br/>setState, animate, celebrate,<br/>setOutfit"]
   layout["layout.ts<br/>layoutWorld, interpolateFrame,<br/>pawPrints, celebrationFrame, posedFrame"]
-  garden["garden.ts<br/>dressPlacement, groundDecor,<br/>sandTone"]
+  garden["garden.ts<br/>dressPlacement, decorPatches,<br/>groundDecor, sandTone"]
   style["garden style store<br/>(device preference, PD-068)"]
   seed["GardenSeedContext<br/>(level id)"]
   pixi["PixiJS stage<br/>layers of sprites"]

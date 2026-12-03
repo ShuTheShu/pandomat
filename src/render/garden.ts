@@ -7,7 +7,6 @@ import type { GardenStyle, ObjectVariety } from '../core/garden-style'
 import type { SpritePlacement } from './layout'
 import {
   BONSAI_SPRITES,
-  DECOR_SPRITES,
   groundedAnchorY,
   ROCK_SPRITES,
   SPRITE_METRICS,
@@ -139,29 +138,146 @@ export function sandTone(cell: Cell): number {
   return pick(SAND_TONES, gardenHash(3, cell.x, cell.y), SAND_TONES[0])
 }
 
+/**
+ * A patch of decoration: what grows or lies together in one part of the garden. The themes are
+ * ordered from the calmest; lower decoration levels use only the first ones. `kinds` are weights.
+ */
+export const DECOR_THEMES = {
+  /** A bed of gravel, small and close. */
+  gravel: {
+    radius: 0.9,
+    kinds: [
+      ['decor-pebbles', 5],
+      ['decor-tuft', 1],
+    ],
+  },
+  /** Moss cushions with seedlings. */
+  moss: {
+    radius: 1.1,
+    kinds: [
+      ['decor-moss', 4],
+      ['decor-sprout', 2],
+      ['decor-tuft', 1],
+    ],
+  },
+  /** Grass and small white flowers. */
+  meadow: {
+    radius: 1.3,
+    kinds: [
+      ['decor-tuft', 3],
+      ['decor-flowers', 3],
+      ['decor-sprout', 1],
+    ],
+  },
+  /** Under a cherry tree: petals drift wide, a few whole blossoms. */
+  cherry: {
+    radius: 1.6,
+    kinds: [
+      ['decor-petals', 3],
+      ['decor-blossom', 2],
+    ],
+  },
+  /** Fallen ginkgo leaves between a few pebbles. */
+  ginkgo: {
+    radius: 1.3,
+    kinds: [
+      ['decor-ginkgo', 4],
+      ['decor-pebbles', 1],
+    ],
+  },
+} as const satisfies Record<string, DecorTheme>
+
+interface DecorTheme {
+  /** Reach of the patch around its centre, in cells, at level 3. */
+  readonly radius: number
+  /** Kinds with weights. */
+  readonly kinds: readonly (readonly [DecorSpriteId, number])[]
+}
+
+export type DecorThemeId = keyof typeof DECOR_THEMES
+export const DECOR_THEME_IDS = Object.keys(DECOR_THEMES) as [DecorThemeId, ...DecorThemeId[]]
+/** Single calm pieces between the patches. */
+export const LOOSE_DECOR: readonly DecorSpriteId[] = ['decor-pebbles', 'decor-tuft']
+
 export interface DecorStage {
-  /** Share of cells with decoration. */
-  readonly share: number
-  /** Pieces in such a cell: 1 to this many. */
-  readonly pieces: number
-  /** How many kinds, the calmest first (`DECOR_SPRITES`). */
-  readonly kinds: number
+  /** Distance between the patch places in cells: the board is a grid of places, each moved a bit. */
+  readonly spacing: number
+  /** Chance that a place gets a patch. */
+  readonly chance: number
+  /** Pieces per patch, from and to. */
+  readonly pieces: readonly [number, number]
+  /** Factor on the theme's radius. */
+  readonly spread: number
+  /** Share of cells with one loose calm piece outside the patches. */
+  readonly loose: number
+  /** How many themes, the calmest first (`DECOR_THEMES`). */
+  readonly themes: number
   /** Size of a piece as a fraction of the cell. */
   readonly size: readonly [number, number]
 }
 
-/** The five decoration levels of the settings: more pieces, larger and of more kinds. Level 1: none. */
+/** The five decoration levels of the settings: more and larger patches of more themes. Level 1: none. */
 export const DECOR_STAGES: Readonly<Record<2 | 3 | 4 | 5, DecorStage>> = {
-  2: { share: 0.2, pieces: 1, kinds: 3, size: [0.16, 0.2] },
-  3: { share: 0.35, pieces: 1, kinds: 5, size: [0.18, 0.24] },
-  4: { share: 0.5, pieces: 2, kinds: 7, size: [0.2, 0.27] },
-  5: { share: 0.7, pieces: 3, kinds: 9, size: [0.22, 0.3] },
+  2: { spacing: 3.5, chance: 0.6, pieces: [3, 5], spread: 0.8, loose: 0.05, themes: 2, size: [0.18, 0.24] },
+  3: { spacing: 3, chance: 0.85, pieces: [6, 9], spread: 0.9, loose: 0.1, themes: 4, size: [0.22, 0.3] },
+  4: { spacing: 2.6, chance: 1, pieces: [11, 15], spread: 1, loose: 0.2, themes: 5, size: [0.26, 0.36] },
+  5: { spacing: 2.2, chance: 1, pieces: [16, 22], spread: 1.1, loose: 0.35, themes: 5, size: [0.3, 0.42] },
+}
+
+export interface DecorPatch {
+  readonly theme: DecorThemeId
+  /** Centre and reach in cells. */
+  readonly x: number
+  readonly y: number
+  readonly radius: number
+}
+
+/**
+ * Where the patches of a garden lie: on a grid of places over the whole board, each moved by the
+ * seed, so every part of the garden gets some. Neighbouring places never share a theme when there
+ * are three or more, so one corner has cherry petals and another gravel.
+ */
+export function decorPatches(size: Size, look: GardenLook): DecorPatch[] {
+  const level = look.style.decor
+  if (level === 1) return []
+  const stage = DECOR_STAGES[level]
+  const themes = DECOR_THEME_IDS.slice(0, stage.themes)
+  const { seed } = look
+  const cols = Math.max(1, Math.round(size.width / stage.spacing))
+  const rows = Math.max(1, Math.round(size.height / stage.spacing))
+  const start = Math.floor(gardenHash(seed, 51) * themes.length)
+  // A row step of 2 keeps vertical and diagonal neighbours apart when there are three or more themes.
+  const rowStep = themes.length >= 3 ? 2 : 1
+  const result: DecorPatch[] = []
+  for (let j = 0; j < rows; j++)
+    for (let i = 0; i < cols; i++) {
+      // The first place always has a patch, so even a small garden shows the chosen level.
+      if ((i > 0 || j > 0) && gardenHash(seed, 52, i, j) >= stage.chance) continue
+      const theme = themes[(start + i + rowStep * j) % themes.length] ?? 'gravel'
+      result.push({
+        theme,
+        x: ((i + 0.2 + 0.6 * gardenHash(seed, 53, i, j)) * size.width) / cols,
+        y: ((j + 0.2 + 0.6 * gardenHash(seed, 54, i, j)) * size.height) / rows,
+        radius: DECOR_THEMES[theme].radius * stage.spread,
+      })
+    }
+  return result
+}
+
+function pickWeighted(kinds: readonly (readonly [DecorSpriteId, number])[], k: number): DecorSpriteId {
+  const total = kinds.reduce((sum, [, w]) => sum + w, 0)
+  let rest = k * total
+  for (const [id, w] of kinds) {
+    if (rest < w) return id
+    rest -= w
+  }
+  return kinds[kinds.length - 1]?.[0] ?? 'decor-pebbles'
 }
 
 export interface DecorPlacement {
   readonly sprite: DecorSpriteId
-  /** The cell whose turn placed it; the piece itself may reach into a neighbour. */
-  readonly cell: Cell
+  /** The theme of the patch the piece belongs to, or `loose`. */
+  readonly theme: DecorThemeId | 'loose'
   /** Centre in board pixels; the board's cell (0,0) starts at (0,0). */
   readonly cx: number
   readonly cy: number
@@ -171,34 +287,56 @@ export interface DecorPlacement {
 }
 
 /**
- * Scattered pieces at free positions, turned and of different sizes, so that they read as things
- * lying on the ground and never as marks of cells. They do not depend on the objects: they lie
- * under them, and a moving panda or bonsai never makes them jump. They stay inside the board.
+ * The decoration of a garden: patches of one theme each (`decorPatches`), denser in their middle,
+ * and a few loose calm pieces between them. Pieces are turned and of different sizes, so that they
+ * read as things lying on the ground and never as marks of cells. They do not depend on the
+ * objects: they lie under them, and a moving panda or bonsai never makes them jump. Like the
+ * world, a patch at the edge continues on the other side; every piece stays inside the board.
  */
 export function groundDecor(size: Size, tile: number, look: GardenLook): DecorPlacement[] {
   const level = look.style.decor
   if (level === 1) return []
   const stage = DECOR_STAGES[level]
-  const kinds = DECOR_SPRITES.slice(0, stage.kinds)
   const { seed } = look
+  const w = size.width * tile
+  const h = size.height * tile
+  const pieceSize = (k: number) => (stage.size[0] + (stage.size[1] - stage.size[0]) * k) * tile
+  /** Wraps a coordinate onto the board, then keeps the whole piece inside it. */
+  const place = (v: number, length: number, s: number) =>
+    Math.max(s / 2, Math.min(length - s / 2, ((v % length) + length) % length))
   const result: DecorPlacement[] = []
   for (let y = 0; y < size.height; y++)
     for (let x = 0; x < size.width; x++) {
-      if (gardenHash(seed, 41, x, y) >= stage.share) continue
-      const pieces = 1 + Math.floor(gardenHash(seed, 42, x, y) * stage.pieces)
-      for (let i = 0; i < pieces; i++) {
-        const h = (salt: number) => gardenHash(seed, salt, x, y, i)
-        const s = (stage.size[0] + (stage.size[1] - stage.size[0]) * h(45)) * tile
-        const clamp = (v: number, cells: number) => Math.max(s / 2, Math.min(cells * tile - s / 2, v))
-        result.push({
-          sprite: pick(kinds, h(47), DECOR_SPRITES[0]),
-          cell: { x, y },
-          cx: clamp((x - 0.1 + 1.2 * h(43)) * tile, size.width),
-          cy: clamp((y - 0.1 + 1.2 * h(44)) * tile, size.height),
-          size: s,
-          rotation: h(46) * 2 * Math.PI,
-        })
-      }
+      if (gardenHash(seed, 61, x, y) >= stage.loose) continue
+      const k = (salt: number) => gardenHash(seed, salt, x, y)
+      const s = pieceSize(k(62))
+      result.push({
+        sprite: pick(LOOSE_DECOR, k(63), 'decor-pebbles'),
+        theme: 'loose',
+        cx: place((x + 0.1 + 0.8 * k(64)) * tile, w, s),
+        cy: place((y + 0.1 + 0.8 * k(65)) * tile, h, s),
+        size: s,
+        rotation: k(66) * 2 * Math.PI,
+      })
     }
+  decorPatches(size, look).forEach((patch, n) => {
+    const [from, to] = stage.pieces
+    const pieces = from + Math.floor(gardenHash(seed, 71, n) * (to - from + 1))
+    for (let i = 0; i < pieces; i++) {
+      const k = (salt: number) => gardenHash(seed, salt, n, i)
+      const s = pieceSize(k(72))
+      const angle = k(73) * 2 * Math.PI
+      // Denser in the middle than an even disc.
+      const distance = patch.radius * k(74) ** 0.85
+      result.push({
+        sprite: pickWeighted(DECOR_THEMES[patch.theme].kinds, k(75)),
+        theme: patch.theme,
+        cx: place((patch.x + distance * Math.cos(angle)) * tile, w, s),
+        cy: place((patch.y + distance * Math.sin(angle)) * tile, h, s),
+        size: s,
+        rotation: k(76) * 2 * Math.PI,
+      })
+    }
+  })
   return result
 }
