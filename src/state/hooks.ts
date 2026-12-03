@@ -14,6 +14,7 @@ import { createLevelLibrary, findLevel, type LevelLibraryStore } from './level-l
 import { createNavigationStore, formatRoute, syncWithHash, type NavigationStore } from './navigation'
 import { createMotionStore, type MotionStore } from './motion'
 import { createOutfitStore, type OutfitStore } from './outfit'
+import { createGardenStyleStore, type GardenStyleStore } from './garden-style'
 import { createDemoStore, type DemoStore } from './guide-demo'
 import { createOnboardingStore, type OnboardingStore } from './onboarding'
 import { resetGuideBarIntroSeen } from './guide-bar'
@@ -249,6 +250,18 @@ export function motion(): StoreApi<MotionStore> {
 
 export function useMotion<T>(selector: (s: MotionStore) => T): T {
   return useStore(motion(), selector)
+}
+
+let gardenStyleInstance: StoreApi<GardenStyleStore> | undefined
+
+/** „Garten“ (PD-068): how varied the garden looks on this device. */
+export function gardenStyle(): StoreApi<GardenStyleStore> {
+  gardenStyleInstance ??= createGardenStyleStore()
+  return gardenStyleInstance
+}
+
+export function useGardenStyle<T>(selector: (s: GardenStyleStore) => T): T {
+  return useStore(gardenStyle(), selector)
 }
 
 let outfitInstance: StoreApi<OutfitStore> | undefined

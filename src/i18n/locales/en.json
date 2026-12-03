@@ -1060,6 +1060,26 @@
       "longhair": "Long hair",
       "note": "The outfit only applies to your profile. Programs, levels and your progress stay the same."
     },
+    "garden": {
+      "heading": "Garden",
+      "intro": "How varied do the rocks, bonsais and the ground look? This only changes the pictures: for the panda a rock is always a rock and a bonsai is always a bonsai.",
+      "rocks": "Rocks",
+      "bonsais": "Bonsais",
+      "decor": "Decoration on the ground",
+      "variety1": "Always the same",
+      "variety2": "One shape per level",
+      "variety3": "Up to three shapes per level",
+      "variety4": "All shapes",
+      "decor1": "None",
+      "decor2": "A little",
+      "decor3": "Some",
+      "decor4": "A lot",
+      "decor5": "Lots",
+      "mirrorBamboo": "Also show bamboo the other way round",
+      "previewLabel": "Example garden {n} in the chosen look",
+      "otherExample": "Another example",
+      "note": "Applies to this device. From “Up to three shapes per level” on, rocks and bonsais may also face the other way."
+    },
     "glossaryHeading": "Glossary",
     "glossaryIntro": "The most important words in Pandomat, explained briefly. On the learning path they appear under “New in this level” as soon as you need them."
   },

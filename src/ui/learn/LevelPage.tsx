@@ -45,6 +45,7 @@ import { QuestionCard } from './QuestionCard'
 import '../styles/world-editor.css'
 import '../styles/sandbox.css'
 import '../styles/levels.css'
+import { GardenSeedContext } from '../world-editor/garden-seed'
 
 const VIEW_LABELS = {
   task: 'level.view.task',
@@ -121,21 +122,23 @@ export function LevelPage({ levelId, view }: { readonly levelId: string; readonl
     )
   }
   return (
-    <LevelWorkspace
-      // A new level or "Level neu beginnen" mounts a fresh workspace (dialog, guide, demo).
-      key={`${levelId}-${String(resets)}`}
-      onReset={() => {
-        setResets((n) => n + 1)
-      }}
-      levelId={levelId}
-      view={view}
-      wide={wide}
-      builtIn={entry.builtIn}
-      showOnboarding={onboardingActive && levelId === firstProgramLevel}
-      guideProminent={earlyProgramLevels.includes(levelId)}
-      status={t(STATUS_LABELS[statusOf(progress, levelId, entry.level.revision)])}
-      newVersion={newVersionAvailable(progress, levelId, entry.level.revision)}
-    />
+    <GardenSeedContext.Provider value={levelId}>
+      <LevelWorkspace
+        // A new level or "Level neu beginnen" mounts a fresh workspace (dialog, guide, demo).
+        key={`${levelId}-${String(resets)}`}
+        onReset={() => {
+          setResets((n) => n + 1)
+        }}
+        levelId={levelId}
+        view={view}
+        wide={wide}
+        builtIn={entry.builtIn}
+        showOnboarding={onboardingActive && levelId === firstProgramLevel}
+        guideProminent={earlyProgramLevels.includes(levelId)}
+        status={t(STATUS_LABELS[statusOf(progress, levelId, entry.level.revision)])}
+        newVersion={newVersionAvailable(progress, levelId, entry.level.revision)}
+      />
+    </GardenSeedContext.Provider>
   )
 }
 

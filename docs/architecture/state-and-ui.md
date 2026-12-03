@@ -63,6 +63,7 @@ flowchart TD
 | Profiles | [`profiles.ts`](../../src/state/profiles.ts) | Profile list, active profile, create, rename, delete, switch. | localStorage |
 | Demo | [`guide-demo.ts`](../../src/state/guide-demo.ts) | „Vorführung“ (demo): a throwaway level session that plays a level's guide. | no |
 | Small flags | [`onboarding.ts`](../../src/state/onboarding.ts), [`motion.ts`](../../src/state/motion.ts), [`acceptor-help.ts`](../../src/state/acceptor-help.ts), [`program-help.ts`](../../src/state/program-help.ts), [`lessons.ts`](../../src/state/lessons.ts), [`guide-bar.ts`](../../src/state/guide-bar.ts) | Onboarding active, reduced motion, "Mehr Hilfe anzeigen" (show more help) for acceptors, help and lesson "seen" flags, the guide bar's one-line explanation seen (ADR-123). | localStorage via `platform/preferences` |
+| Garden style | [`garden-style.ts`](../../src/state/garden-style.ts) | „Garten“ in the settings (PD-068, ADR-130): varieties of rocks and bonsais, decoration level, mirrored bamboo; `WorldView` hands it to the renderer. | localStorage (device) via `platform/preferences` |
 | App update | [`app-update.ts`](../../src/state/app-update.ts) | A waiting service worker version and its `activate` function. | no |
 
 Why a workspace object instead of one big store: sessions must survive page changes (a learner can

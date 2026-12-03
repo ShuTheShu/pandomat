@@ -17,6 +17,10 @@ const LAB_CASES = [
   'world-20',
 ] as const
 
+/** Garden styles other than the default (PD-068): every shape, or the most decoration. */
+const garden = (style: object) => `&garden=${encodeURIComponent(JSON.stringify(style))}`
+const LAB_QUERY: Partial<Record<string, string>> = { shapes: garden({ rocks: 4, bonsais: 4 }) }
+
 type LabWindow = Window & { pandaRenderLab?: { scene: (SceneSprite & { alpha: number })[] } }
 
 interface SceneSprite {
@@ -37,13 +41,20 @@ test.describe('render lab', { tag: '@pixels' }, () => {
 
   for (const name of LAB_CASES) {
     test(`renders ${name}`, async ({ page }) => {
-      await page.goto(`/render-lab.html?case=${name}`)
+      await page.goto(`/render-lab.html?case=${name}${LAB_QUERY[name] ?? ''}`)
       await expect(page.locator('#lab[data-ready="true"]')).toHaveCount(1, { timeout: 30_000 })
       // Sprites are small parts of these scenes: a fixed pixel budget instead of the global 1 %
       // ratio, so a changed sprite (e.g. a new panda pose) cannot slip through (M6).
       await expect(page.locator('#lab')).toHaveScreenshot(`${name}.png`, { maxDiffPixels: 60 })
     })
   }
+
+  // „Garten“ (PD-068): the most decoration, scattered and turned, in the most varied garden.
+  test('renders world-12 in the most varied garden style', async ({ page }) => {
+    await page.goto(`/render-lab.html?case=world-12${garden({ rocks: 4, bonsais: 4, decor: 5 })}`)
+    await expect(page.locator('#lab[data-ready="true"]')).toHaveCount(1, { timeout: 30_000 })
+    await expect(page.locator('#lab')).toHaveScreenshot('world-12-garden-max.png', { maxDiffPixels: 60 })
+  })
 
   // Finished, but the goal was missed (PD-056): the sad pose and the rain cloud, also from behind.
   for (const direction of ['south', 'north'] as const) {

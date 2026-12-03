@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { validateWorld } from '../core/world'
 import { layoutWorld } from '../render/layout'
 import { BONSAI_SPRITES, ROCK_SPRITES } from '../render/sprites'
+import { dressPlacement, gardenSeed } from '../render/garden'
+import { SHAPES_STYLE } from './render-lab-cases'
 import { RENDER_LAB_ANIMATIONS, RENDER_LAB_CASES } from './render-lab-cases'
 
 describe('render lab fixtures', () => {
@@ -16,8 +18,11 @@ describe('render lab fixtures', () => {
     }
   })
 
-  it('the shapes fixture shows every rock and every bonsai shape (PD-067)', () => {
-    const shown = new Set(layoutWorld(RENDER_LAB_CASES.shapes!, 64).map((p) => p.sprite))
+  it('the shapes fixture shows every rock and every bonsai shape in the most varied style (PD-068)', () => {
+    const look = { style: SHAPES_STYLE, seed: gardenSeed('shapes') }
+    const shown = new Set(
+      layoutWorld(RENDER_LAB_CASES.shapes!, 64).map((p) => dressPlacement(p, look, 64).sprite),
+    )
     for (const id of [...ROCK_SPRITES, ...BONSAI_SPRITES]) expect(shown.has(id), id).toBe(true)
   })
 })

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="76" height="62" viewBox="12 34 76 62">
+  <title>Steinmännchen</title>
+  <ellipse cx="50" cy="90" rx="34" ry="4.5" fill="#3b2f2a" opacity="0.18"/>
+  <path d="M17 80 C17 70.1 40.1 71 50 71 C68.15 71 83 72.8 83 80 C83 88.1 63.2 89 50 89 C30.2 89 17 87.2 17 80 Z" fill="#a7a6ad" stroke="#4b4a53" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M26.900000000000002 78.65 C31.849999999999998 73.25 45.05 72.8 56.6 73.52 C45.05 75.5 35.15 77.3 31.849999999999998 80.9 Z" fill="#c8c7cd"/>
+  <path d="M25 63 C25 53.65 41.1 54.5 48 54.5 C60.65 54.5 71 56.2 71 63 C71 70.65 57.2 71.5 48 71.5 C34.2 71.5 25 69.8 25 63 Z" fill="#b4aea4" stroke="#4d4840" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M31.900000000000002 61.725 C35.35 56.625 44.55 56.2 52.6 56.88 C44.55 58.75 37.65 60.45 35.35 63.85 Z" fill="#d6d0c6"/>
+  <path d="M37 47 C37 38.75 46.8 39.5 51 39.5 C58.7 39.5 65 41 65 47 C65 53.75 56.6 54.5 51 54.5 C42.6 54.5 37 53 37 47 Z" fill="#9fa0a8" stroke="#46474f" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M41.2 45.875 C43.3 41.375 48.9 41 53.8 41.6 C48.9 43.25 44.7 44.75 43.3 47.75 Z" fill="#c4c5cc"/>
+  <path d="M24 76 C28 72 34 71 38 73 C34 74 30 76 28 79 Z" fill="#8fb24f" stroke="#5b7a2c" stroke-width="1.6" stroke-linejoin="round"/>
+</svg>

@@ -1,10 +1,16 @@
 // Canvas host for the PixiJS world plus pointer, wheel, pinch and keyboard interaction.
 // Used for editing (with a tool) and for showing simulation snapshots (read-only, animated).
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
+import { useContext, useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import type { Cell, World } from '../../core/types'
 import { wrap } from '../../core/world'
 import { t } from '../../i18n'
-import { outfit as outfitStore, useOutfit } from '../../state/hooks'
+import {
+  gardenStyle as gardenStyleStore,
+  outfit as outfitStore,
+  useGardenStyle,
+  useOutfit,
+} from '../../state/hooks'
+import { GardenSeedContext } from './garden-seed'
 import type { StepAnimation } from '../../state/simulation'
 import type { PawMark } from '../../render/layout'
 import { TILE, WorldRenderer, type Camera, type PandaEmote } from '../../render/world-renderer'
@@ -42,6 +48,8 @@ export interface WorldViewProps {
   readonly mark?: Cell | undefined
   /** Text alternative of the cell under the keyboard cursor; default: `describeCell`. */
   readonly describe?: (world: World, cell: Cell) => string
+  /** What the garden look is chosen for (PD-068); defaults to the level of the page. */
+  readonly gardenSeed?: string
 }
 
 let gestureCounter = 0
@@ -82,13 +90,17 @@ export function WorldView(props: WorldViewProps) {
   const descriptionId = useId()
   const [wheelHint, showWheelHint] = useWheelHint()
   const outfit = useOutfit((s) => s.outfit)
+  const style = useGardenStyle((s) => s.style)
+  // „Garten“ (PD-068): an explicit seed (the settings preview), else the level of the page.
+  const levelSeed = useContext(GardenSeedContext)
+  const gardenSeed = props.gardenSeed ?? levelSeed
 
   useEffect(() => {
     const host = hostRef.current
     if (host === null) return
     let cancelled = false
     // The outfit at mount time; later changes go through setOutfit below.
-    WorldRenderer.create(host, outfitStore().getState().outfit).then(
+    WorldRenderer.create(host, outfitStore().getState().outfit, gardenStyleStore().getState().style).then(
       (renderer) => {
         if (cancelled) {
           renderer.destroy()
@@ -118,6 +130,11 @@ export function WorldView(props: WorldViewProps) {
       })
   }, [ready, outfit])
 
+  // „Garten“ in the settings (PD-068): a new style redraws the scene shown.
+  useEffect(() => {
+    if (ready) rendererRef.current?.setGardenStyle(style)
+  }, [ready, style])
+
   // By value: a new object with the same cell must not restart the scene (and cancel an animation).
   const markX = mark?.x
   const markY = mark?.y
@@ -130,6 +147,7 @@ export function WorldView(props: WorldViewProps) {
       ...(trail === undefined ? {} : { trail }),
       ...(emote === undefined ? {} : { emote }),
       ...(markX === undefined || markY === undefined ? {} : { mark: { x: markX, y: markY } }),
+      ...(gardenSeed === undefined ? {} : { gardenSeed }),
     }
     // The caller passes an animation only while it belongs to the snapshot shown.
     const isNewAnimation = animation !== undefined && animation.id !== lastAnimation.current
@@ -148,7 +166,20 @@ export function WorldView(props: WorldViewProps) {
     } else {
       renderer.setState({ ...base, world })
     }
-  }, [ready, world, gridVisible, cursor, focused, animation, animationMs, trail, emote, markX, markY])
+  }, [
+    ready,
+    world,
+    gridVisible,
+    cursor,
+    focused,
+    animation,
+    animationMs,
+    trail,
+    emote,
+    markX,
+    markY,
+    gardenSeed,
+  ])
 
   // After the step effect above, so the jump waits for the last step's animation.
   useEffect(() => {

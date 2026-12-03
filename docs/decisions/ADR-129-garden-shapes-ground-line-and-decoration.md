@@ -1,6 +1,6 @@
 # ADR-129: Garden shapes, a shared ground line and ground decoration
 
-**Status:** Accepted (2026-12-03; delegated to the coding agent by the project owner, PD-067)  
+**Status:** Accepted (2026-12-03; delegated to the coding agent by the project owner, PD-067); amended by ADR-130 (2026-12-03): shapes are chosen per level in the garden style, the decoration lies freely  
 **Applies to:** Pandomat v1
 
 ## Context
@@ -33,3 +33,4 @@ PD-067 gives rocks four shapes and bonsais three, a textured sand ground and sma
 
 ## History
 - 2026-12-03: recorded together with PD-067.
+- 2026-12-03: amended by ADR-130 (PD-068): how shapes are chosen and where decoration lies.

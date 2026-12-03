@@ -5,7 +5,9 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Cell, World } from '../../core/types'
 import { createWorld } from '../../core/world-commands'
-import { outfit } from '../../state/hooks'
+import { gardenStyle, outfit } from '../../state/hooks'
+import { DEFAULT_GARDEN_STYLE } from '../../core/garden-style'
+import { GardenSeedContext } from './garden-seed'
 import type { StepAnimation } from '../../state/simulation'
 import { WorldView, type WorldViewProps } from './WorldView'
 
@@ -27,6 +29,7 @@ const fake = vi.hoisted(() => {
     readonly revealCell = vi.fn()
     readonly destroy = vi.fn()
     readonly setOutfit = vi.fn((): Promise<void> => Promise.resolve())
+    readonly setGardenStyle = vi.fn()
     /** One cell per 10 × 10 screen pixels; beyond 50 × 40 pixels (the margin) there is no cell. */
     readonly cellAt = vi.fn((x: number, y: number) =>
       x >= 50 || y >= 40 ? undefined : { x: Math.floor(x / 10), y: Math.floor(y / 10) },
@@ -121,7 +124,7 @@ describe('WorldView: starting the renderer', () => {
     const { canvas } = view({ gridVisible: false })
     expect(screen.getByText('Grafik wird geladen …')).toBeInTheDocument()
     expect(canvas).toHaveAttribute('data-ready', 'false')
-    expect(fake.create).toHaveBeenCalledWith(canvas, 'classic')
+    expect(fake.create).toHaveBeenCalledWith(canvas, 'classic', DEFAULT_GARDEN_STYLE)
     act(() => {
       fake.state.release?.()
     })
@@ -175,6 +178,44 @@ describe('WorldView: starting the renderer', () => {
     expect(canvas).toHaveAttribute('data-cell-size', '32')
     expect(canvas).toHaveAttribute('data-origin-x', '42')
     expect(canvas).toHaveAttribute('data-origin-y', '52')
+  })
+})
+
+describe('WorldView: garden style (PD-068)', () => {
+  afterEach(() => {
+    gardenStyle().getState().setStyle(DEFAULT_GARDEN_STYLE)
+  })
+
+  it('redraws the scene in a newly chosen garden style', async () => {
+    const { renderer } = await ready()
+    act(() => {
+      gardenStyle().getState().setStyle({ decor: 5 })
+    })
+    expect(renderer.setGardenStyle).toHaveBeenLastCalledWith({ ...DEFAULT_GARDEN_STYLE, decor: 5 })
+  })
+
+  it('chooses the look for the level of the page, or for an explicit seed', async () => {
+    const plain = await ready()
+    expect(lastState(plain.renderer)).not.toHaveProperty('gardenSeed')
+    plain.unmount()
+
+    render(
+      <GardenSeedContext.Provider value="L10-erste-schritte">
+        <WorldView
+          world={WORLD}
+          gridVisible
+          cursor={{ x: 0, y: 0 }}
+          label="Levelgarten"
+          onCursorChange={vi.fn()}
+        />
+      </GardenSeedContext.Provider>,
+    )
+    await waitFor(() => {
+      expect(lastState(fake.state.instances.at(-1)!)).toMatchObject({ gardenSeed: 'L10-erste-schritte' })
+    })
+
+    const own = await ready({ gardenSeed: 'preview-2' })
+    expect(lastState(own.renderer)).toMatchObject({ gardenSeed: 'preview-2' })
   })
 })
 

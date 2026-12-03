@@ -52,15 +52,12 @@ describe('sprite metrics (visual-guidelines.md)', () => {
   it('the bonsai is at most twice the size of the panda; the blossom is clearly smaller than the panda', () => {
     const area = (id: keyof typeof SPRITE_METRICS) =>
       SPRITE_METRICS[id].widthOfCell ** 2 * SPRITE_METRICS[id].aspect
-    expect(area('bonsai')).toBeLessThanOrEqual(2 * area('panda-south'))
+    for (const id of BONSAI_SPRITES) expect(area(id), id).toBeLessThanOrEqual(2 * area('panda-south'))
     expect(SPRITE_METRICS.blossom.widthOfCell).toBeLessThan(SPRITE_METRICS['panda-south'].widthOfCell / 1.5)
   })
 })
 
-describe('shapes of rocks and bonsais (PD-067)', () => {
-  const footOf = (p: SpritePlacement) =>
-    (p.cy + ((SPRITE_METRICS[p.sprite].footY ?? 0.5) - 0.5) * p.height) / T - p.cell.y
-
+describe('ground lines of rocks and bonsais (PD-067)', () => {
   it('keeps the original rock and bonsai in the cell centre', () => {
     expect(groundedAnchorY('rock')).toBe(0.5)
     expect(groundedAnchorY('bonsai')).toBe(0.5)
@@ -79,27 +76,6 @@ describe('shapes of rocks and bonsais (PD-067)', () => {
         expect(top + height, id).toBeLessThanOrEqual(1)
         expect(groundedAnchorY(id) + ((m.footY ?? 0.5) - 0.5) * height, id).toBeCloseTo(GROUND_LINE[kind])
       }
-  })
-
-  it('gives a 12×12 garden every shape, each on its ground line', () => {
-    const cells = Array.from({ length: 72 }, (_, i) => ({ x: i % 12, y: Math.floor(i / 12) }))
-    const big: World = {
-      ...world,
-      width: 12,
-      height: 12,
-      panda: { x: 0, y: 11, direction: 'north' },
-      rocks: cells.slice(0, 36),
-      bonsais: cells.slice(36),
-      blossoms: [],
-    }
-    const placed = real(layoutWorld(big, T))
-    const rocks = placed.filter((p) => p.layer === 'rocks')
-    const bonsais = placed.filter((p) => p.layer === 'bonsais')
-    expect(new Set(rocks.map((p) => p.sprite))).toEqual(new Set(ROCK_SPRITES))
-    expect(new Set(bonsais.map((p) => p.sprite))).toEqual(new Set(BONSAI_SPRITES))
-    for (const p of rocks) expect(footOf(p)).toBeCloseTo(GROUND_LINE.rocks)
-    for (const p of bonsais) expect(footOf(p)).toBeCloseTo(GROUND_LINE.bonsais)
-    for (const p of [...rocks, ...bonsais]) expect(insideCell(p), p.sprite).toBe(true)
   })
 })
 
@@ -193,8 +169,8 @@ describe('interpolateFrame (step animations)', () => {
     const afterPush: World = { ...w, panda: { ...w.panda, x: 0 }, bonsais: [{ x: 1, y: 1 }] }
     const bonsai = interpolateFrame(pushed, afterPush, 0.5, T).find((p) => p.layer === 'bonsais')
     expect(bonsai?.cx).toBeCloseTo(1 * T)
-    // The pushed bonsai keeps its shape (PD-067).
-    expect(bonsai?.sprite).toBe(layoutWorld(pushed, T).find((p) => p.layer === 'bonsais')?.sprite)
+    // The pushed bonsai keeps its place in the list, which chooses its shape (PD-067).
+    expect(bonsai?.index).toBe(0)
   })
 
   it('switches the panda sprite halfway through a turn without changing its size', () => {

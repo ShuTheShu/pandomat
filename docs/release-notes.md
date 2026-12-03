@@ -4,6 +4,11 @@ The app is in German and, since PD-066, in English. UI labels are quoted exactly
 
 ## Unreleased
 
+### Choose how varied the garden looks (2026-12-03)
+- **„Garten“ in the settings** (PD-068): choose how many shapes of rocks and bonsais a level uses – from „Immer gleich“ (always the same) to „Alle Formen“ (all shapes) – and how much decoration lies on the ground, from „Keine“ (none) to „Sehr viel“ (lots). Bamboo may face either way. A small example garden shows the choice at once. As a start, rocks use up to three shapes per level and bonsais always the classic one.
+- **More shapes:** a cairn and a rock with a fern; a cherry bonsai in blossom, an azalea and a ginkgo. On the ground also cherry blossoms, seedlings, ginkgo leaves and moss.
+- **Decoration lies freely:** scattered, turned and of different sizes instead of in cell corners, so it never looks like a mark.
+
 ### A garden with more than one look (2026-12-03)
 - **Sand instead of a checkerboard** (PD-067): the ground is sand with a fine grain, and each cell has its own slightly different tone. Here and there a pebble, a tuft of grass, a leaf, cherry-blossom petals or small flowers lie in a corner of a cell – only scenery, the panda walks over them.
 - **Rocks and bonsais in several shapes:** besides the rock with moss there are a flat boulder, two stones and a tall rock; besides the bonsai in the terracotta pot there are a pine in a blue bowl and an autumn maple. All rocks stand on one line, and so do all bonsais. A pushed bonsai keeps its shape. For the panda and its sensors a rock is a rock and a bonsai is a bonsai.

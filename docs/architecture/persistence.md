@@ -18,6 +18,7 @@ and backup work. Main decisions: [ADR-011](../decisions/ADR-011-offline-first.md
 | Profile list and active profile | localStorage `pandomat:profiles`, `pandomat:active-profile` | [`platform/profiles.ts`](../../src/platform/profiles.ts) |
 | Flags of the profile (lesson seen, help seen, onboarding, guide-bar explanation seen, more acceptor help) and the outfit (`panda-outfit`) | localStorage `pandomat:<profile scope><name>` | [`platform/preferences.ts`](../../src/platform/preferences.ts) |
 | Device flag „Bewegung reduzieren“ (reduce motion), shared by all profiles | localStorage `pandomat:<name>` (scope `device`) | [`state/motion.ts`](../../src/state/motion.ts) |
+| Device preference „Garten“ (garden style, PD-068) as JSON, shared by all profiles | localStorage `pandomat:garden-style` (scope `device`) | [`state/garden-style.ts`](../../src/state/garden-style.ts) |
 | Built-in levels, path, lessons | shipped in the bundle, read-only | [`src/content/`](../../src/content/) |
 | Undo history, debugger runs, level session state | memory only | [`src/state/`](../../src/state/) |
 

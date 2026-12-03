@@ -22,6 +22,7 @@ import { profileName, ProfilesSection, ResetSection } from './ProfilesSection'
 import { Icon } from '../icons'
 import { OutfitSection } from './OutfitSection'
 import { LanguageSection } from './LanguageSection'
+import { GardenSection } from './GardenSection'
 import '../styles/levels.css'
 
 const MODE_TEXT = {
@@ -126,6 +127,8 @@ export function SettingsPage() {
       <ResetSection activeName={activeName} />
 
       <OutfitSection />
+
+      <GardenSection />
 
       <LanguageSection />
 
