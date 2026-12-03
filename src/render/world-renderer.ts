@@ -565,6 +565,7 @@ export class WorldRenderer {
         sprite.width = d.size
         sprite.height = d.size
         sprite.rotation = d.rotation
+        if (d.mirrored) sprite.scale.x *= -1
         this.decor.addChild(sprite)
       }
     }

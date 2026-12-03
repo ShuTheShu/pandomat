@@ -199,6 +199,27 @@ export const DECOR_THEME_IDS = Object.keys(DECOR_THEMES) as [DecorThemeId, ...De
 /** Single calm pieces between the patches. */
 export const LOOSE_DECOR: readonly DecorSpriteId[] = ['decor-pebbles', 'decor-tuft']
 
+/**
+ * Pieces that lie flat on the ground and may point in any direction. The others grow upright
+ * (grass, seedling, moss): they only lean a little and may face the other way (PD-069).
+ */
+export const LYING_DECOR: ReadonlySet<DecorSpriteId> = new Set([
+  'decor-pebbles',
+  'decor-petals',
+  'decor-blossom',
+  'decor-ginkgo',
+  'decor-flowers',
+])
+
+/** How far an upright piece leans at most, in radians (about 9°). */
+export const UPRIGHT_LEAN = 0.15
+
+function turn(sprite: DecorSpriteId, k: number, side: number): { rotation: number; mirrored: boolean } {
+  return LYING_DECOR.has(sprite)
+    ? { rotation: k * 2 * Math.PI, mirrored: false }
+    : { rotation: (2 * k - 1) * UPRIGHT_LEAN, mirrored: side < 0.5 }
+}
+
 export interface DecorStage {
   /** Distance between the patch places in cells: the board is a grid of places, each moved a bit. */
   readonly spacing: number
@@ -282,8 +303,10 @@ export interface DecorPlacement {
   readonly cx: number
   readonly cy: number
   readonly size: number
-  /** Radians. */
+  /** Radians; any direction for lying pieces, a slight lean for upright ones (`LYING_DECOR`). */
   readonly rotation: number
+  /** Upright pieces may face the other way. */
+  readonly mirrored: boolean
 }
 
 /**
@@ -310,13 +333,14 @@ export function groundDecor(size: Size, tile: number, look: GardenLook): DecorPl
       if (gardenHash(seed, 61, x, y) >= stage.loose) continue
       const k = (salt: number) => gardenHash(seed, salt, x, y)
       const s = pieceSize(k(62))
+      const sprite = pick(LOOSE_DECOR, k(63), 'decor-pebbles')
       result.push({
-        sprite: pick(LOOSE_DECOR, k(63), 'decor-pebbles'),
+        sprite,
         theme: 'loose',
         cx: place((x + 0.1 + 0.8 * k(64)) * tile, w, s),
         cy: place((y + 0.1 + 0.8 * k(65)) * tile, h, s),
         size: s,
-        rotation: k(66) * 2 * Math.PI,
+        ...turn(sprite, k(66), k(67)),
       })
     }
   decorPatches(size, look).forEach((patch, n) => {
@@ -328,13 +352,14 @@ export function groundDecor(size: Size, tile: number, look: GardenLook): DecorPl
       const angle = k(73) * 2 * Math.PI
       // Denser in the middle than an even disc.
       const distance = patch.radius * k(74) ** 0.85
+      const sprite = pickWeighted(DECOR_THEMES[patch.theme].kinds, k(75))
       result.push({
-        sprite: pickWeighted(DECOR_THEMES[patch.theme].kinds, k(75)),
+        sprite,
         theme: patch.theme,
         cx: place((patch.x + distance * Math.cos(angle)) * tile, w, s),
         cy: place((patch.y + distance * Math.sin(angle)) * tile, h, s),
         size: s,
-        rotation: k(76) * 2 * Math.PI,
+        ...turn(sprite, k(76), k(77)),
       })
     }
   })

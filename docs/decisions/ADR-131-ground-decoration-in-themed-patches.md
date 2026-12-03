@@ -12,6 +12,8 @@ PD-069 asks for more decoration and for a distribution that is not plain chance:
 - **Pieces:** `groundDecor` puts `pieces` pieces per patch at a seeded angle and a distance of `radius · k^0.85`, which makes the middle denser, chooses the kind by the theme's weights and adds loose calm pieces to a `loose` share of cells. Positions wrap around the board like the torus and are then kept inside it. Every piece records its `theme`.
 - **Levels:** `DECOR_STAGES` holds `spacing`, `chance`, `pieces`, `spread`, `loose`, `themes` and `size` per level 2–5. On a 20 × 20 garden about 0.3, 0.9, 2.3 and 4.2 pieces per cell (mean of 30 seeds); pieces 0.18–0.42 of a cell.
 - **Sprites:** `decor-leaf.svg` (orange-brown) is removed; eight decoration kinds remain.
+- **Turning (added 2026-12-03):** `LYING_DECOR` (pebbles, petals, blossom, ginkgo, flowers) turn freely; the upright kinds (tuft, sprout, moss) lean by at most `UPRIGHT_LEAN` (0.15 rad) and are mirrored by the seed. `DecorPlacement.mirrored` carries it; the renderer flips the sprite.
+- **Start page (added 2026-12-03):** `HomeHero` draws the same ground as an inline SVG (sand tones, the grain as a pattern, `groundDecor`, grid lines) under its five objects, dresses rock, bonsai and bamboo with `rockShape`, `bonsaiShape` and `bambooMirrored` and stands them on their ground line; its seed is `gardenSeed('start-page')`. A Pixi canvas for a picture of ten cells would load the renderer on the start page.
 
 ## Alternatives
 - **Noise fields (Perlin or value noise) per kind:** smooth regions, but more code and harder to guarantee that themes differ next to each other or that every level shows something on a small board.
@@ -30,3 +32,4 @@ PD-069 asks for more decoration and for a distribution that is not plain chance:
 
 ## History
 - 2026-12-03: recorded together with PD-069; amends ADR-130.
+- 2026-12-03: upright decoration leans instead of turning; the start page garden uses the same ground (both added to PD-069).
