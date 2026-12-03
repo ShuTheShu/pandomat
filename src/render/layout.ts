@@ -1,15 +1,7 @@
 // Pure scene layout: World -> sprite placements in pixels (no PixiJS, testable in Node).
 // Rules: visual-guidelines.md (sizes, blossom overlays), ADR-005/PD-001 (torus edge explanation).
 import type { Cell, Direction, World } from '../core/types'
-import { bonsaiSprite, rockSprite } from './garden'
-import {
-  groundedAnchorY,
-  pandaSpriteId,
-  SPRITE_METRICS,
-  type PandaPose,
-  type PandaView,
-  type SpriteId,
-} from './sprites'
+import { pandaSpriteId, SPRITE_METRICS, type PandaPose, type PandaView, type SpriteId } from './sprites'
 
 export type LayerId = 'rocks' | 'bonsais' | 'blossoms' | 'panda' | 'overlay'
 
@@ -30,6 +22,8 @@ export interface SpritePlacement {
   /** Copy shown in the one-cell margin to explain the torus wrap. */
   readonly ghost: boolean
   readonly blossomContext?: BlossomContext
+  /** Bonsais: the place in `world.bonsais`, which a push keeps; it chooses the shape (`garden.ts`). */
+  readonly index?: number
   /** Opacity during animations (1 when omitted). */
   readonly alpha?: number
   /** Animation transforms (panda only): rotation in radians, scale factors, vertical offset in px. */
@@ -96,7 +90,7 @@ export function layoutWorld(
     layer: LayerId,
     cell: Cell,
     anchor: Cell,
-    extra: { mirrored?: boolean; blossomContext?: BlossomContext } = {},
+    extra: { mirrored?: boolean; blossomContext?: BlossomContext; index?: number } = {},
   ) => {
     const m = SPRITE_METRICS[sprite]
     const width = m.widthOfCell * tile
@@ -113,19 +107,16 @@ export function layoutWorld(
         mirrored: extra.mirrored ?? false,
         ghost,
         ...(extra.blossomContext === undefined ? {} : { blossomContext: extra.blossomContext }),
+        ...(extra.index === undefined ? {} : { index: extra.index }),
       })
     }
   }
 
   const centre = { x: 0.5, y: 0.5 }
-  // Every rock and bonsai has one of several shapes, all standing on one ground line (PD-067).
-  for (const c of world.rocks) {
-    const sprite = rockSprite(c, world)
-    place(sprite, 'rocks', c, { x: 0.5, y: groundedAnchorY(sprite) })
-  }
+  // The original shapes; `dressPlacement` (garden.ts) gives them their shape in the garden style.
+  for (const c of world.rocks) place('rock', 'rocks', c, centre)
   world.bonsais.forEach((c, index) => {
-    const sprite = bonsaiSprite(index, world)
-    place(sprite, 'bonsais', c, { x: 0.5, y: groundedAnchorY(sprite) })
+    place('bonsai', 'bonsais', c, centre, { index })
   })
   for (const c of world.blossoms) {
     const context: BlossomContext =

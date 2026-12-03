@@ -4,6 +4,7 @@ import { validateWorld } from '../core/world'
 import { DEFAULT_OUTFIT, isPandaOutfit } from '../core/outfits'
 import { WorldRenderer, type PandaEmote } from '../render/world-renderer'
 import type { World } from '../core/types'
+import { DEFAULT_GARDEN_STYLE, parseGardenStyle } from '../core/garden-style'
 import { RENDER_LAB_ANIMATIONS, RENDER_LAB_CASES } from './render-lab-cases'
 
 declare global {
@@ -32,12 +33,17 @@ async function main(): Promise<void> {
   // ?emote=sad shows a reaction of the panda (ADR-035, PD-056).
   const emote = params.get('emote') ?? undefined
   if (emote !== undefined && !EMOTES.includes(emote as PandaEmote)) throw new Error(`unknown emote: ${emote}`)
-  const renderer = await WorldRenderer.create(host, outfit)
+  // ?garden={"rocks":4,…} sets the garden style (PD-068); the seed is the case name, so a case
+  // always looks the same.
+  const garden = params.get('garden')
+  const style = garden === null ? DEFAULT_GARDEN_STYLE : parseGardenStyle(garden)
+  const renderer = await WorldRenderer.create(host, outfit, style)
   if (animation === null) {
     const name = params.get('case') ?? 'objects'
     renderer.setState({
       world: checked(name, RENDER_LAB_CASES[name]),
       gridVisible: true,
+      gardenSeed: name,
       ...(emote === undefined ? {} : { emote: emote as PandaEmote }),
     })
   } else {
@@ -45,6 +51,7 @@ async function main(): Promise<void> {
     const progress = Number(params.get('k') ?? '0.5')
     renderer.showInterpolated(checked(animation, frames?.prev), checked(animation, frames?.next), progress, {
       gridVisible: true,
+      gardenSeed: animation,
     })
   }
   window.pandaRenderLab = { ready: true, scene: renderer.sceneSummary() }

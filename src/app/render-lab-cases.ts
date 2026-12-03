@@ -1,5 +1,9 @@
 // Fixture worlds for visual regression (docs/testing/visual-regression.md cases 1, 2, 4, 5, 6).
 import type { Cell, Direction, World } from '../core/types'
+import { DEFAULT_GARDEN_STYLE, type GardenStyle } from '../core/garden-style'
+
+/** The garden style of the `shapes` case: every rock and bonsai shape (PD-068). */
+export const SHAPES_STYLE: GardenStyle = { ...DEFAULT_GARDEN_STYLE, rocks: 4, bonsais: 4 }
 
 const base = (width: number, height: number, panda: Cell & { direction: Direction }): World => ({
   width,
@@ -55,11 +59,12 @@ export const RENDER_LAB_CASES: Readonly<Record<string, World>> = {
       { x: 0, y: 1 },
     ],
   },
-  // Every rock and bonsai shape side by side on its ground line (PD-067).
+  // Every rock and bonsai shape side by side on its ground line, in the most varied garden style
+  // (PD-067, PD-068: render-lab.html?case=shapes&garden=…).
   shapes: {
-    ...base(6, 3, { x: 5, y: 1, direction: 'south' }),
-    rocks: [0, 1, 2, 3, 4, 5].map((x) => ({ x, y: 0 })),
-    bonsais: [0, 1, 2, 3, 4, 5].map((x) => ({ x, y: 2 })),
+    ...base(10, 3, { x: 9, y: 1, direction: 'south' }),
+    rocks: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((x) => ({ x, y: 0 })),
+    bonsais: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((x) => ({ x, y: 2 })),
   },
   'world-8': pattern(8),
   'world-12': pattern(12),

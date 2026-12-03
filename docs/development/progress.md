@@ -41,9 +41,21 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | Preparing the public repository: overview, download package | Done (2026-12-02): repository public, release `v1.0.0-rc.1` with `pandomat-web.zip`; the macOS starter on a real Mac open | Log "Going public: project overview and download package"; branch `docs/public-release`; ADR-127 |
 | English locale | Done (2026-12-03) for the web version; a native speaker's review of the texts open | Log "Pandomat in English"; branch `feat/english-locale`; PD-066, ADR-128 |
 | Garden look: sand, shapes, decoration | Done (2026-12-03) for the web version (round 1 of the owner's choice); round 2 of proposals open | Log "A garden with more than one look"; branch `feat/garden-visuals`; PD-067, ADR-129 |
+| Garden style in the settings | Done (2026-12-03) for the web version; the owner still chooses the default decoration level | Log "Choosing how varied the garden looks"; branch `feat/garden-settings`; PD-068, ADR-130 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-12-03 – Choosing how varied the garden looks (PD-068, ADR-130)
+
+**Reason:** from the second comparison page the project owner chose two more rocks, three more bonsais, four more decoration kinds and mirrored bamboo, asked for one bonsai shape per level, for decoration that is not limited to corners and cannot be mistaken for marks, and for settings: rocks and bonsais in four varieties, ground decoration in five levels (defaults rocks 3, bonsais 1; decoration still open).
+
+**Done (branch `feat/garden-settings`):**
+- `core/garden-style.ts` (style type, defaults, tolerant parsing), `state/garden-style.ts` (device preference `pandomat:garden-style`), `ui/settings/GardenSection.tsx` („Garten“ with three button groups, a check box and a live example garden with „Anderes Beispiel“), texts in German and English.
+- `render/garden.ts`: `dressPlacement` applied in `WorldRenderer.drawPlacements` (layout back to the centred original shapes plus the bonsai index), `allowedShapes` per variety and seed, rotating bonsai shapes, mirroring, `DECOR_STAGES` with free, turned, clamped pieces. The seed is the level id (`GardenSeedContext` on the level page and in the level editor) or the world size.
+- Nine new SVG files (cairn, rock with fern, cherry, azalea, ginkgo bonsai; blossom, seedling, ginkgo leaf, moss decoration) with manifest entries and licences.
+
+**Verification (Windows 11):** `pnpm check` (158 files, 2014 passed and 1 skipped), `pnpm test:coverage` (all gates), `pnpm build`, `python tools/validate_bundle.py` green. Pixel baselines renewed after review (21 changed, `world-12-garden-max` new); `e2e/visual.spec.ts` 58 of 58. New `e2e/garden.spec.ts` green in all six projects; looked at the settings section on desktop and phone. Full E2E suite: 647 passed, 300 skipped, 13 failed, all timeouts under load (12 `webkit-desktop`, one `chromium-desktop` render-lab test); each run again alone passed (visual 58 of 58, WebKit 12 of 12).
 
 ### 2026-12-03 – A garden with more than one look (PD-067, ADR-129)
 

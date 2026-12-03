@@ -3137,6 +3137,150 @@
         72.0,
         88.0
       ]
+    },
+    {
+      "path": "src/assets/sprites/bonsai-azalea.svg",
+      "origin": "hand-authored-svg-in-repository",
+      "role": "production",
+      "usage": "game-sprite",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-12-03",
+      "rightsNote": "Eigenes Werk dieses Repositorys, ohne fremde Vorlagen oder Bilddaten; Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "bonsai-azalea",
+      "sha256": "7e0731ca3e463e8750117ef25fdd247ede6d272c600f86841fd0522454c29586",
+      "sizeBytes": 2494,
+      "dimensionsViewBox": [
+        88.0,
+        90.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/bonsai-cherry.svg",
+      "origin": "hand-authored-svg-in-repository",
+      "role": "production",
+      "usage": "game-sprite",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-12-03",
+      "rightsNote": "Eigenes Werk dieses Repositorys, ohne fremde Vorlagen oder Bilddaten; Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "bonsai-cherry",
+      "sha256": "7d170484d0862ee2ccd050645b6010fad0d501a423c24ed2100aad97aa2285d6",
+      "sizeBytes": 1578,
+      "dimensionsViewBox": [
+        84.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/bonsai-ginkgo.svg",
+      "origin": "hand-authored-svg-in-repository",
+      "role": "production",
+      "usage": "game-sprite",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-12-03",
+      "rightsNote": "Eigenes Werk dieses Repositorys, ohne fremde Vorlagen oder Bilddaten; Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "bonsai-ginkgo",
+      "sha256": "56b129f614a78e49b330be287f1683c0eb0b82a0427722488d5e38a082b0443e",
+      "sizeBytes": 1625,
+      "dimensionsViewBox": [
+        80.0,
+        96.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/decor-blossom.svg",
+      "origin": "hand-authored-svg-in-repository",
+      "role": "production",
+      "usage": "game-sprite",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-12-03",
+      "rightsNote": "Eigenes Werk dieses Repositorys, ohne fremde Vorlagen oder Bilddaten; Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "decor-blossom",
+      "sha256": "940d64fe1bbf8533ce31aa970d01ad70bbae19bed957888ab7faba812ccd08d9",
+      "sizeBytes": 764,
+      "dimensionsViewBox": [
+        24.0,
+        24.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/decor-ginkgo.svg",
+      "origin": "hand-authored-svg-in-repository",
+      "role": "production",
+      "usage": "game-sprite",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-12-03",
+      "rightsNote": "Eigenes Werk dieses Repositorys, ohne fremde Vorlagen oder Bilddaten; Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "decor-ginkgo",
+      "sha256": "7dd163de2808db3008b8c62fc49f823178020abe8bc37959a3721861c34bee8e",
+      "sizeBytes": 366,
+      "dimensionsViewBox": [
+        24.0,
+        24.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/decor-moss.svg",
+      "origin": "hand-authored-svg-in-repository",
+      "role": "production",
+      "usage": "game-sprite",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-12-03",
+      "rightsNote": "Eigenes Werk dieses Repositorys, ohne fremde Vorlagen oder Bilddaten; Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "decor-moss",
+      "sha256": "9ade02e1bd1baee0f7a9614ef6c567392d870b25bd1260d9e0c79457701db16a",
+      "sizeBytes": 305,
+      "dimensionsViewBox": [
+        24.0,
+        24.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/decor-sprout.svg",
+      "origin": "hand-authored-svg-in-repository",
+      "role": "production",
+      "usage": "game-sprite",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-12-03",
+      "rightsNote": "Eigenes Werk dieses Repositorys, ohne fremde Vorlagen oder Bilddaten; Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "decor-sprout",
+      "sha256": "35a887adf5b328f249dd03e600051fc60b0238485bf11fa28da1caf4f16165fe",
+      "sizeBytes": 442,
+      "dimensionsViewBox": [
+        24.0,
+        24.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/rock-cairn.svg",
+      "origin": "hand-authored-svg-in-repository",
+      "role": "production",
+      "usage": "game-sprite",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-12-03",
+      "rightsNote": "Eigenes Werk dieses Repositorys, ohne fremde Vorlagen oder Bilddaten; Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "rock-cairn",
+      "sha256": "6b576b9eaf0593c204023cfe603dfbe8544986f961d2f507f3e2f6615bfe1cd2",
+      "sizeBytes": 1319,
+      "dimensionsViewBox": [
+        76.0,
+        62.0
+      ]
+    },
+    {
+      "path": "src/assets/sprites/rock-fern.svg",
+      "origin": "hand-authored-svg-in-repository",
+      "role": "production",
+      "usage": "game-sprite",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-12-03",
+      "rightsNote": "Eigenes Werk dieses Repositorys, ohne fremde Vorlagen oder Bilddaten; Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "rock-fern",
+      "sha256": "294a1c49a87be408e88193aec49dbd4ad7eeee2339cc007462459db6b0600c4c",
+      "sizeBytes": 5803,
+      "dimensionsViewBox": [
+        84.0,
+        66.0
+      ]
     }
   ]
 }

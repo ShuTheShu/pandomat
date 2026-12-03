@@ -18,10 +18,14 @@ kept small and stateless with respect to the domain:
   centre, size, mirroring, ghost flag). It is pure, deterministic and unit-tested
   ([`layout.test.ts`](../../src/render/layout.test.ts)) without a canvas.
 - [`garden.ts`](../../src/render/garden.ts) decides the look that has no meaning in the game
-  (PD-067, [ADR-129](../decisions/ADR-129-garden-shapes-ground-line-and-decoration.md)): the shape of
-  each rock (from its cell) and bonsai (from its index in `world.bonsais`, which a push keeps), the
-  sand tone of each cell and the small decoration in some cell corners. Pure and deterministic
-  ([`garden.test.ts`](../../src/render/garden.test.ts)).
+  (PD-067, PD-068, [ADR-129](../decisions/ADR-129-garden-shapes-ground-line-and-decoration.md),
+  [ADR-130](../decisions/ADR-130-garden-style-as-device-preference.md)): `dressPlacement` gives each
+  rock (by its cell) and bonsai (by its index in `world.bonsais`, which a push keeps) a shape and a
+  side allowed by the garden style for the level, and the bamboo its side; `groundDecor` scatters
+  the small decoration; `sandTone` colours the cells. The look depends on the garden style
+  (`RendererState` has no style; `create` and `setGardenStyle` set it) and the seed: the level id
+  (`gardenSeed`, from the `GardenSeedContext` of the level page and the level editor) or the world
+  size. Pure and deterministic ([`garden.test.ts`](../../src/render/garden.test.ts)).
 - [`world-renderer.ts`](../../src/render/world-renderer.ts) (`WorldRenderer`) draws placements, grid,
   ground, paw prints, cursor and emotes. It never mutates domain or store state.
 - The module may import only `pixi.js`, types from `core` and `assets` (see [modules.md](modules.md)). The outfit (PD-042) comes from the caller as a value; the renderer never reads the preference.
@@ -34,11 +38,15 @@ flowchart LR
   view["WorldView.tsx<br/>(React host, input)"]
   renderer["WorldRenderer<br/>setState, animate, celebrate,<br/>setOutfit"]
   layout["layout.ts<br/>layoutWorld, interpolateFrame,<br/>pawPrints, celebrationFrame, posedFrame"]
-  garden["garden.ts<br/>rock and bonsai shapes,<br/>sand tones, decoration"]
+  garden["garden.ts<br/>dressPlacement, groundDecor,<br/>sandTone"]
+  style["garden style store<br/>(device preference, PD-068)"]
+  seed["GardenSeedContext<br/>(level id)"]
   pixi["PixiJS stage<br/>layers of sprites"]
   outfit["outfit store<br/>(profile preference, PD-042)"]
-  store --> pane --> view --> renderer --> layout --> garden
-  renderer -->|"ground"| garden
+  store --> pane --> view --> renderer --> layout
+  renderer -->|"dress placements,<br/>ground"| garden
+  style -->|"style"| view
+  seed -->|"seed"| view
   stage -->|"happy, sad or wait"| pane
   outfit -->|"outfit"| view
   renderer --> pixi
@@ -54,7 +62,9 @@ flowchart LR
   shows its fallback.
 - **Layers**, back to front: ground (sand tones), sand grain (a `TilingSprite`), decoration, grid,
   paw trail, `rocks`, `bonsais`, `blossoms`, `panda`, `overlay`, cursor, emote. Ground, grain and
-  decoration depend only on the world size and are redrawn only when it changes. Blossoms under the panda or a bonsai go to `overlay` with a corner anchor
+  decoration depend only on the world size, the seed and the decoration level and are redrawn
+  only when one of them changes. `drawPlacements` dresses every placement (`dressPlacement`)
+  before drawing it, so steps, pushes, poses and the celebration share one look. Blossoms under the panda or a bonsai go to `overlay` with a corner anchor
   (`BLOSSOM_ANCHORS`) so they stay visible; their size never changes.
 - **Torus margin.** `layoutWorld` draws a one-cell margin of "ghost" copies of the cells on the
   opposite edges (`positionsOf`), at reduced alpha, so learners can see where the panda reappears.

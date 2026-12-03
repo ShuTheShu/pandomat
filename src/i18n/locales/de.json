@@ -1060,6 +1060,26 @@
       "longhair": "Lange Haare",
       "note": "Das Kostüm gilt nur für dein Profil. Programme, Level und dein Fortschritt bleiben gleich."
     },
+    "garden": {
+      "heading": "Garten",
+      "intro": "Wie abwechslungsreich sehen Felsen, Bonsais und der Boden aus? Das ändert nur die Bilder: Für den Panda ist ein Felsen immer ein Felsen und ein Bonsai immer ein Bonsai.",
+      "rocks": "Felsen",
+      "bonsais": "Bonsais",
+      "decor": "Deko auf dem Boden",
+      "variety1": "Immer gleich",
+      "variety2": "Eine Form je Level",
+      "variety3": "Bis zu drei Formen je Level",
+      "variety4": "Alle Formen",
+      "decor1": "Keine",
+      "decor2": "Wenig",
+      "decor3": "Etwas",
+      "decor4": "Viel",
+      "decor5": "Sehr viel",
+      "mirrorBamboo": "Bambus auch seitenverkehrt zeigen",
+      "previewLabel": "Beispielgarten {n} in der gewählten Darstellung",
+      "otherExample": "Anderes Beispiel",
+      "note": "Gilt für dieses Gerät. Ab „Bis zu drei Formen je Level“ stehen Felsen und Bonsais auch seitenverkehrt."
+    },
     "glossaryHeading": "Lexikon",
     "glossaryIntro": "Die wichtigsten Begriffe aus Pandomat, kurz erklärt. Im Lernpfad erscheinen sie unter „Neu in diesem Level“, sobald du sie brauchst."
   },

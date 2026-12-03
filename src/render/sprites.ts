@@ -11,18 +11,39 @@ export type PandaPose = (typeof PANDA_POSES)[number]
 export type PandaSpriteId = `panda-${PandaView}` | `panda-${PandaView}-${Exclude<PandaPose, 'idle'>}`
 
 /**
- * Shapes of the rock and the bonsai (PD-067): every rock cell and every bonsai gets one of them
- * (`garden.ts`); the first is the original shape and the id the UI shows as the tool icon.
+ * Shapes of the rock and the bonsai (PD-067, PD-068): which one a rock or bonsai gets depends on the
+ * garden style (`garden.ts`); the first is the original shape and the id the UI shows as the tool icon.
  */
-export const ROCK_SPRITES = ['rock', 'rock-flat', 'rock-pair', 'rock-tall'] as const
-export const BONSAI_SPRITES = ['bonsai', 'bonsai-pine', 'bonsai-maple'] as const
-/** Small decoration in a corner of some cells (PD-067): scenery only, never a game object. */
+export const ROCK_SPRITES = [
+  'rock',
+  'rock-flat',
+  'rock-pair',
+  'rock-tall',
+  'rock-cairn',
+  'rock-fern',
+] as const
+export const BONSAI_SPRITES = [
+  'bonsai',
+  'bonsai-pine',
+  'bonsai-maple',
+  'bonsai-cherry',
+  'bonsai-azalea',
+  'bonsai-ginkgo',
+] as const
+/**
+ * Small decoration on the ground (PD-067, PD-068): scenery only, never a game object. Ordered from
+ * the calmest to the most colourful; fewer decoration levels use fewer kinds.
+ */
 export const DECOR_SPRITES = [
   'decor-pebbles',
   'decor-tuft',
+  'decor-moss',
   'decor-leaf',
+  'decor-sprout',
   'decor-petals',
   'decor-flowers',
+  'decor-ginkgo',
+  'decor-blossom',
 ] as const
 export type RockSpriteId = (typeof ROCK_SPRITES)[number]
 export type BonsaiSpriteId = (typeof BONSAI_SPRITES)[number]
@@ -68,8 +89,11 @@ export interface SpriteMetrics {
 const PANDA: SpriteMetrics = { widthOfCell: 0.74, aspect: 96 / 88, guideline: [0.65, 0.78] }
 const ROCK_RANGE = [0.6, 0.72] as const
 const BONSAI_RANGE = [0.72, 0.88] as const
-/** Small decoration: under a quarter of the cell, so it never competes with a game object. */
-const DECOR: SpriteMetrics = { widthOfCell: 0.24, aspect: 1, guideline: [0.16, 0.25] }
+/**
+ * Small decoration: the size at the middle decoration level; `garden.ts` scales a piece between
+ * 0.16 and 0.3 of the cell, so it never competes with a game object.
+ */
+const DECOR: SpriteMetrics = { widthOfCell: 0.24, aspect: 1, guideline: [0.16, 0.3] }
 
 export const SPRITE_METRICS: Readonly<Record<SpriteId, SpriteMetrics>> = {
   // All directions and poses share one box: identical size on rotation and animation (visual guidelines).
@@ -85,9 +109,14 @@ export const SPRITE_METRICS: Readonly<Record<SpriteId, SpriteMetrics>> = {
   'rock-flat': { widthOfCell: 0.72, aspect: 50 / 90, guideline: ROCK_RANGE, footY: 45 / 50 },
   'rock-pair': { widthOfCell: 0.7, aspect: 64 / 86, guideline: ROCK_RANGE, footY: 60 / 64 },
   'rock-tall': { widthOfCell: 0.6, aspect: 88 / 72, guideline: ROCK_RANGE, footY: 84 / 88 },
+  'rock-cairn': { widthOfCell: 0.62, aspect: 62 / 76, guideline: ROCK_RANGE, footY: 56 / 62 },
+  'rock-fern': { widthOfCell: 0.7, aspect: 66 / 84, guideline: ROCK_RANGE, footY: 60 / 66 },
   bonsai: { widthOfCell: 0.8, aspect: 94 / 80, guideline: BONSAI_RANGE, footY: 90 / 94 },
   'bonsai-pine': { widthOfCell: 0.84, aspect: 92 / 92, guideline: BONSAI_RANGE, footY: 88 / 92 },
   'bonsai-maple': { widthOfCell: 0.8, aspect: 96 / 84, guideline: BONSAI_RANGE, footY: 92 / 96 },
+  'bonsai-cherry': { widthOfCell: 0.8, aspect: 96 / 84, guideline: BONSAI_RANGE, footY: 92 / 96 },
+  'bonsai-azalea': { widthOfCell: 0.82, aspect: 90 / 88, guideline: BONSAI_RANGE, footY: 86 / 90 },
+  'bonsai-ginkgo': { widthOfCell: 0.76, aspect: 96 / 80, guideline: BONSAI_RANGE, footY: 92 / 96 },
   ...(Object.fromEntries(DECOR_SPRITES.map((id) => [id, DECOR])) as Record<DecorSpriteId, SpriteMetrics>),
 }
 

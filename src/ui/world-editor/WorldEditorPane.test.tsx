@@ -20,6 +20,7 @@ vi.mock('../../render/world-renderer', () => ({
         animate: vi.fn(),
         celebrate: vi.fn(),
         setOutfit: () => Promise.resolve(),
+        setGardenStyle: vi.fn(),
         onCameraChange: vi.fn(),
         revealCell: vi.fn(),
         zoomBy: vi.fn(),

@@ -15,9 +15,10 @@ import {
   type PawMark,
   type SpritePlacement,
 } from './layout'
-import { groundDecor, sandTone } from './garden'
+import { dressPlacement, gardenSeed, groundDecor, sandTone, sizeSeed, type GardenLook } from './garden'
 import { spriteUrl, urlOf } from './sprite-urls'
 import type { PandaOutfit } from '../core/outfits'
+import type { GardenStyle } from '../core/garden-style'
 import { PANDA_IDS, SAND_GRAIN_FILE, SPRITE_FILES, type SpriteId } from './sprites'
 
 const easeInOut = (k: number): number => (k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2)
@@ -70,6 +71,11 @@ export interface RendererState {
   /** Paw prints of the way walked so far (ADR-035). */
   readonly trail?: readonly PawMark[]
   readonly emote?: PandaEmote
+  /**
+   * What the garden look is chosen for (PD-068): a level id, so all test gardens of a level share
+   * their shapes; without it the world size.
+   */
+  readonly gardenSeed?: string
 }
 
 /** Textures of the given sprites in one outfit (PD-042); objects are the same in every outfit. */
@@ -104,8 +110,10 @@ export class WorldRenderer {
   private readonly ground = new Graphics()
   private readonly grain: TilingSprite
   private readonly decor = new Container()
-  /** World size the ground was drawn for: tones, grain and decoration depend on nothing else. */
-  private groundSize: string | undefined
+  /** What the ground was drawn for (size, seed, decoration level): it depends on nothing else. */
+  private groundKey: string | undefined
+  /** „Garten“ in the settings (PD-068). */
+  private style: GardenStyle
   private readonly grid = new Graphics()
   private readonly cursorGraphic = new Graphics()
   private readonly markGraphic = new Graphics()
@@ -135,7 +143,9 @@ export class WorldRenderer {
     textures: Record<SpriteId, Texture>,
     grain: Texture,
     outfit: PandaOutfit,
+    style: GardenStyle,
   ) {
+    this.style = style
     this.app = app
     this.host = host
     this.textures = textures
@@ -157,7 +167,7 @@ export class WorldRenderer {
     this.observer.observe(host)
   }
 
-  static async create(host: HTMLElement, outfit: PandaOutfit = 'classic'): Promise<WorldRenderer> {
+  static async create(host: HTMLElement, outfit: PandaOutfit, style: GardenStyle): Promise<WorldRenderer> {
     const app = new Application()
     await app.init({
       width: Math.max(1, host.clientWidth),
@@ -178,13 +188,37 @@ export class WorldRenderer {
         loadSpriteTextures(outfit),
         Assets.load<Texture>({ src: urlOf(SAND_GRAIN_FILE), data: { resolution: SVG_RESOLUTION } }),
       ])
-      return new WorldRenderer(app, host, textures, grain, outfit)
+      return new WorldRenderer(app, host, textures, grain, outfit, style)
     } catch (e) {
       // Free the WebGL context and remove the canvas: browsers allow only a few contexts, and every
       // failed view would otherwise keep one (the caller shows its fallback).
       app.destroy({ removeView: true }, { children: true, texture: false })
       throw e
     }
+  }
+
+  /** Another garden style (PD-068): redraws the scene shown with its shapes and decoration. */
+  setGardenStyle(style: GardenStyle): void {
+    const s = this.style
+    if (
+      s.rocks === style.rocks &&
+      s.bonsais === style.bonsais &&
+      s.decor === style.decor &&
+      s.mirrorBamboo === style.mirrorBamboo
+    )
+      return
+    this.style = style
+    if (this.state !== undefined) this.setState(this.state)
+  }
+
+  /** The garden style and the seed of the scene shown. */
+  private look(): GardenLook {
+    const state = this.state
+    const seed =
+      state?.gardenSeed !== undefined
+        ? gardenSeed(state.gardenSeed)
+        : sizeSeed(state?.world ?? { width: 0, height: 0 })
+    return { style: this.style, seed }
   }
 
   /** Dresses the panda in another outfit (PD-042) and redraws the scene shown. */
@@ -510,10 +544,11 @@ export class WorldRenderer {
     if (state === undefined) return
     const { world, gridVisible } = state
     const board = boardSize(world, TILE, true)
-    const size = `${world.width}x${world.height}`
-    // Sand tones, grain and decoration depend only on the world size (PD-067): drawn once per size.
-    if (size !== this.groundSize) {
-      this.groundSize = size
+    const look = this.look()
+    const groundKey = `${world.width}x${world.height}:${look.seed}:${look.style.decor}`
+    // Sand tones, grain and decoration depend only on these (PD-067, PD-068): drawn once for them.
+    if (groundKey !== this.groundKey) {
+      this.groundKey = groundKey
       const g = this.ground.clear()
       // Margin: the wrapped neighbour cells, drawn faded (no wall, PD-001).
       g.rect(0, 0, board.width, board.height).fill({ color: COLORS.margin })
@@ -523,12 +558,13 @@ export class WorldRenderer {
       this.grain.width = world.width * TILE
       this.grain.height = world.height * TILE
       for (const child of this.decor.removeChildren()) child.destroy()
-      for (const d of groundDecor(world, TILE)) {
+      for (const d of groundDecor(world, TILE, look)) {
         const sprite = new Sprite(this.textures[d.sprite])
         sprite.anchor.set(0.5)
         sprite.position.set(d.cx + TILE, d.cy + TILE)
         sprite.width = d.size
         sprite.height = d.size
+        sprite.rotation = d.rotation
         this.decor.addChild(sprite)
       }
     }
@@ -560,7 +596,10 @@ export class WorldRenderer {
       for (const child of layer.removeChildren()) child.destroy()
     }
     this.drawn = []
-    for (const p of placements) {
+    const look = this.look()
+    for (const layout of placements) {
+      // The shapes and sides of the garden style (PD-068); the layout itself knows none of them.
+      const p = dressPlacement(layout, look, TILE)
       const sprite = new Sprite(this.textures[p.sprite])
       // The panda turns, leans and squashes around its feet; everything else around its centre.
       const anchorY = p.layer === 'panda' ? PANDA_PIVOT_Y : 0.5

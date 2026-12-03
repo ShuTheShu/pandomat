@@ -132,7 +132,8 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 126 | [„Super, geschafft!“ is a non-modal panel that waits for the panda](ADR-126-completion-panel-waits-for-the-panda.md) | Accepted |
 | 127 | [A download package with local starters on GitHub releases](ADR-127-download-package-on-github-releases.md) | Accepted |
 | 128 | [English locale with a start-up locale loader and content overlays](ADR-128-english-locale-and-content-overlays.md) | Accepted |
-| 129 | [Garden shapes, a shared ground line and ground decoration](ADR-129-garden-shapes-ground-line-and-decoration.md) | Accepted |
+| 129 | [Garden shapes, a shared ground line and ground decoration](ADR-129-garden-shapes-ground-line-and-decoration.md) | Accepted, amended by ADR-130 |
+| 130 | [Garden style as a device preference, dressed after the layout per level](ADR-130-garden-style-as-device-preference.md) | Accepted |
 
 ## How to write an ADR
 

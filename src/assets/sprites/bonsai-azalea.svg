@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="90" viewBox="6 8 88 90">
+  <title>Azalee mit Blüten in gelber Schale</title>
+  <ellipse cx="50" cy="94" rx="34" ry="4" fill="#3b2f2a" opacity="0.18"/>
+  <path d="M48 70 C46 62 52 56 48 48 M48 58 C40 56 34 52 30 46 M50 56 C58 54 64 50 68 44" fill="none" stroke="#3b2a1e" stroke-width="8" stroke-linecap="round"/>
+  <path d="M48 70 C46 62 52 56 48 48 M48 58 C40 56 34 52 30 46 M50 56 C58 54 64 50 68 44" fill="none" stroke="#8a5a34" stroke-width="4" stroke-linecap="round"/>
+  <path d="M10 44 C8 28 24 14 50 14 C76 14 92 28 90 44 C90 52 82 56 72 55 L28 55 C18 56 10 52 10 44 Z" fill="#5f9a3f" stroke="#355e22" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M24 28 C32 21 42 19 52 19 C42 23 33 27 28 34 Z" fill="#83bb5c"/>
+  <g stroke="#9c2a63" stroke-width="1.2">
+  <circle cx="22" cy="40" r="4" fill="#e0559a"/><circle cx="22" cy="40" r="1.2" fill="#ffd23f" stroke="none"/><circle cx="34" cy="30" r="4" fill="#e0559a"/><circle cx="34" cy="30" r="1.2" fill="#ffd23f" stroke="none"/><circle cx="46" cy="24" r="3.4" fill="#ffffff"/><circle cx="46" cy="24" r="1.2" fill="#ffd23f" stroke="none"/><circle cx="60" cy="26" r="4" fill="#e0559a"/><circle cx="60" cy="26" r="1.2" fill="#ffd23f" stroke="none"/><circle cx="72" cy="32" r="4" fill="#e0559a"/><circle cx="72" cy="32" r="1.2" fill="#ffd23f" stroke="none"/><circle cx="80" cy="44" r="3.4" fill="#ffffff"/><circle cx="80" cy="44" r="1.2" fill="#ffd23f" stroke="none"/><circle cx="30" cy="48" r="4" fill="#e0559a"/><circle cx="30" cy="48" r="1.2" fill="#ffd23f" stroke="none"/><circle cx="52" cy="40" r="4" fill="#e0559a"/><circle cx="52" cy="40" r="1.2" fill="#ffd23f" stroke="none"/><circle cx="66" cy="46" r="3.4" fill="#ffffff"/><circle cx="66" cy="46" r="1.2" fill="#ffd23f" stroke="none"/><circle cx="40" cy="38" r="4" fill="#e0559a"/><circle cx="40" cy="38" r="1.2" fill="#ffd23f" stroke="none"/><circle cx="16" cy="46" r="4" fill="#e0559a"/><circle cx="16" cy="46" r="1.2" fill="#ffd23f" stroke="none"/><circle cx="58" cy="50" r="3.4" fill="#ffffff"/><circle cx="58" cy="50" r="1.2" fill="#ffd23f" stroke="none"/>
+  </g>
+  <path d="M14 70 L86 70 L80 86 C79 89 76 91 72 91 L28 91 C24 91 21 89 20 86 Z" fill="#e2b448" stroke="#7a5a12" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="10" y="64" width="80" height="8" rx="4" fill="#f0cb67" stroke="#7a5a12" stroke-width="3"/>
+  <path d="M27 80 L73 80" stroke="#c49524" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

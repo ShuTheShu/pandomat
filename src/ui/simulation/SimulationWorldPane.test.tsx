@@ -17,6 +17,7 @@ const fake = vi.hoisted(() => {
     animate: vi.fn(),
     celebrate: vi.fn(),
     setOutfit: () => Promise.resolve(),
+    setGardenStyle: vi.fn(),
     onCameraChange: vi.fn(),
     revealCell: vi.fn(),
     destroy: vi.fn(),
