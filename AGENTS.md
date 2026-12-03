@@ -51,6 +51,7 @@ This file applies to every task in the repository. The app (UI texts and learnin
 - One decision per record: product decisions as PD in `accepted-product-decisions.md`, architecture decisions as ADR in `docs/decisions/` (rules in `docs/decisions/README.md`). Superseded records stay and are marked; feedback rounds are not records.
 - Architecture changes update `docs/architecture/` and its Mermaid diagrams in the same commit.
 - User-visible changes update `docs/user-guide.md` and the "Unreleased" section of `docs/release-notes.md`.
+- **Visual changes renew the pictures in the same change** (project owner, 2026-12-03): recapture the documentation screenshots (`pnpm build && pnpm screenshots`, `docs/media/screenshots/`) and, after looking at them, the pixel baselines (`pnpm exec playwright test e2e/visual.spec.ts --update-snapshots`). Never leave pictures that show the old look.
 - `python tools/validate_bundle.py` checks ADR numbering, the diagnostic catalog and relative links; do not leave it red.
 
 ## Dependencies and licenses
