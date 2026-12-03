@@ -704,6 +704,18 @@ On 2026-11-28 the project owner asked for a UX review with prototypes. The codin
 - Nothing stored depends on the language: progress, programs and levels keep their ids and revisions. Texts that a learner typed or that were copied into the learner's work (state names of a start program, an own level duplicated from a built-in one) stay in the language they were written in.
 - Not translated: the name „Pandomat“, the install manifest and the page description for search engines (one per app; they stay German), and levels or packs made by others.
 
+## PD-067 – A garden with more than one look
+
+*Decided on 2026-12-03 by the project owner: „Kannst du ein paar Vorschläge für spannendere Visuals ausarbeiten? Ein paar Dekorationen und spannendere Sprites für die Felsen, Bambus und Bonsai wären gut. Der Boden sollte vielleicht auch nicht einfarbig sein.“ (Can you work out a few proposals for more exciting visuals? Some decorations and more exciting sprites for the rocks, bamboo and bonsai would be good. Maybe the ground should not be one colour either.) From a comparison page the owner chose B1, F0–F3, M0, K0, K2, K3 and D1, with the notes „Geharkter Sand wirkt zu unruhig, Steinplatten und Holzbohlen brechen die ‚Pflanzen‘-Metapher“ (raked sand looks too busy, stone slabs and planks break the "plants" metaphor), „Für den Rand hat man vermutlich selten Platz und die Animationen sind viel zu viel“ (there is rarely room for the edge, and the animations are far too much), „Die untere Kante der Steine sollte gleich ausgerichtet sein“ (the bottom edge of the stones should be aligned the same) and „Kirschblüten könnten weitere kleine Dekos wie in D1 sein“ (cherry blossoms could be more small decorations as in D1). Implemented in ADR-129.*
+
+- **Ground:** sand with a fine grain; each cell has one of four close sand tones instead of the two-tone checkerboard. No raked sand, stone slabs or planks.
+- **Rocks:** four shapes – the rock with moss as before, a flat boulder, two stones, a tall rock with a moss cushion. All stand on one ground line, so their bottom edges are aligned; each fits into its cell.
+- **Bonsais:** three shapes – the bonsai in a terracotta pot as before, a pine with cloud-shaped foliage in a blue bowl, a maple in autumn colours in a light pot. All pots stand on one ground line inside their cell.
+- **Bamboo** keeps its single shape and size (the blossom rules of the visual guidelines are unchanged).
+- **Which shape:** a rock gets its shape from its cell, a bonsai from its place in the level's list of bonsais; the bonsais of one garden take turns through the shapes. A pushed bonsai keeps its shape. The shape has no meaning in the game: sensors, rules and checks see one rock and one bonsai.
+- **Small decoration:** pebbles, a grass tuft, a leaf, cherry-blossom petals and small flowers. At most one piece in a corner of about four in ten cells, smaller than a quarter of a cell and pale, under every object; it depends on the world size only and never moves.
+- **Not adopted:** decoration around the garden and animations. Further variants are shown to the owner in a second comparison round; adopting them is a later decision.
+
 ## Non-goals for version 1
 
 No cloud synchronization, no multi-user account (local profiles without login per PD-014 are not accounts), no role management, no hidden exam tests, no automatic solvability search for custom levels, no bounded world edges.

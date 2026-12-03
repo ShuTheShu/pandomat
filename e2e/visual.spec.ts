@@ -9,6 +9,7 @@ const LAB_CASES = [
   'panda-south',
   'panda-west',
   'objects',
+  'shapes',
   'blossom-contexts',
   'torus-edges',
   'world-8',

@@ -183,6 +183,8 @@ cases that combine modules (import plan, backup, level reset). Details:
 
 [`world-renderer.ts`](../../src/render/world-renderer.ts) draws worlds and animates step frames;
 [`layout.ts`](../../src/render/layout.ts) computes sprite placements as pure functions;
+[`garden.ts`](../../src/render/garden.ts) chooses the shapes of rocks and bonsais, the sand tones and
+the decoration (PD-067);
 [`sprites.ts`](../../src/render/sprites.ts) and [`sprite-urls.ts`](../../src/render/sprite-urls.ts)
 describe the sprites. It reads worlds and never writes domain or store state. Details:
 [rendering.md](rendering.md).

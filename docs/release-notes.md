@@ -4,6 +4,10 @@ The app is in German and, since PD-066, in English. UI labels are quoted exactly
 
 ## Unreleased
 
+### A garden with more than one look (2026-12-03)
+- **Sand instead of a checkerboard** (PD-067): the ground is sand with a fine grain, and each cell has its own slightly different tone. Here and there a pebble, a tuft of grass, a leaf, cherry-blossom petals or small flowers lie in a corner of a cell – only scenery, the panda walks over them.
+- **Rocks and bonsais in several shapes:** besides the rock with moss there are a flat boulder, two stones and a tall rock; besides the bonsai in the terracotta pot there are a pine in a blue bowl and an autumn maple. All rocks stand on one line, and so do all bonsais. A pushed bonsai keeps its shape. For the panda and its sensors a rock is a rock and a bonsai is a bonsai.
+
 ### Pandomat in English (2026-12-02)
 - **The whole app in English** (PD-066): buttons, messages, all 63 levels with their stories, hints and step-by-step guides, the introductions in the „Lernbuch“ (Handbook), the glossary and the learning path. The app starts in the browser's language – German for a German browser, English otherwise.
 - **„Sprache · Language“** in „Einstellungen und Hilfe“ (Settings and help) switches between „Wie der Browser“ (Like the browser), „Deutsch“ and „English“ for the whole device. The app reloads; progress, programs and levels stay the same in both languages.

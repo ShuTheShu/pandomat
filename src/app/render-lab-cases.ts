@@ -55,6 +55,12 @@ export const RENDER_LAB_CASES: Readonly<Record<string, World>> = {
       { x: 0, y: 1 },
     ],
   },
+  // Every rock and bonsai shape side by side on its ground line (PD-067).
+  shapes: {
+    ...base(6, 3, { x: 5, y: 1, direction: 'south' }),
+    rocks: [0, 1, 2, 3, 4, 5].map((x) => ({ x, y: 0 })),
+    bonsais: [0, 1, 2, 3, 4, 5].map((x) => ({ x, y: 2 })),
+  },
   'world-8': pattern(8),
   'world-12': pattern(12),
   'world-20': pattern(20),

@@ -12,10 +12,18 @@ With a logical cell edge length `T` (e.g. 64 px internally, scalable):
 |---|---:|---|
 | Panda | 0.65–0.78 × T | In the cell center, body fully readable |
 | **Blossom** (in the app „Bambus“, bamboo, since PD-041) | **0.44–0.50 × T** (0.34–0.42 before PD-041) | **Unchanging pixel size relative to T in every phase** |
-| Rock | 0.60–0.72 × T | Exactly one cell per rock, no overflow |
-| Bonsai in a pot | 0.72–0.88 × T | Trunk + ceramic pot, at most one cell as a collision object |
+| Rock | 0.60–0.72 × T | Exactly one cell per rock, no overflow; every shape on the rock ground line |
+| Bonsai in a pot | 0.72–0.88 × T | Trunk + ceramic pot, at most one cell as a collision object; every shape on the bonsai ground line |
+| Small decoration | at most 0.25 × T | In a cell corner, under every object; scenery only |
 
 The scales are **normative design targets**; on small displays the agent may change the global zoom, but must not scale the blossom differently only during an action or in an overlay. At this scale the blossom sprite must be identical in all four relevant contexts: alone, under the panda, under the bonsai and when picked up or put down.
+
+## Garden: ground, shapes and decoration (PD-067)
+
+- **Ground:** sand with a fine grain; every cell has one of four close sand tones. No raked sand, stone slabs or planks: the garden is a place where things grow.
+- **Rocks** have four shapes (rock with moss, flat boulder, two stones, tall rock with a moss cushion), **bonsais** three (terracotta pot, pine in a blue bowl, autumn maple in a light pot). Shapes of one kind stand on one ground line – the place where the original shape touches the ground – so their bottom edges are aligned. A pushed bonsai keeps its shape. The **bamboo** has one shape.
+- **Small decoration:** pebbles, grass tuft, leaf, cherry-blossom petals, small flowers; pale, without a heavy outline, at most one piece in a corner of about four in ten cells. It never looks like a game object and never moves.
+- No decoration around the garden and no idle animations in the garden.
 
 ## Panda in 4 facing directions
 

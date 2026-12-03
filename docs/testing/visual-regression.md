@@ -4,7 +4,7 @@
 2. Blossom sprite (drawn as bamboo since PD-041) relative to the grid with an **identical rendered size** in the following contexts: alone, under the panda, under a bonsai, picking up, placing.
 3. Clearly distinguishable animations for picking up/placing; logically, panda and blossom on the same coordinate.
 4. Bonsai in a pot, not a large shrub/flower bush; one cell, not larger than the character ×2.
-5. A rock stays within one cell; zoom 8×8/12×12/20×20 on desktop/tablet/phone.
+5. A rock stays within one cell; zoom 8×8/12×12/20×20 on desktop/tablet/phone. Every rock and bonsai shape (PD-067) side by side on its ground line (render-lab case `shapes`).
 6. Torus edge crossing visually understandable, no false impression of an insurmountable garden wall.
 7. Graphical Mealy editor with at least three states/self-loop/start/stop and an active edge.
 8. Table editor with zero, one, and five selected sensors.
