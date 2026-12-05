@@ -1046,6 +1046,10 @@
     "displayHeading": "Display",
     "reduceMotion": "Reduce motion",
     "reduceMotionHelp": "Turns off animations: the panda then jumps straight to the next square, and hints appear without fading in. The system setting “Reduce motion” is respected anyway.",
+    "rulesLegend": "Rules of an acceptor",
+    "rulesLong": "In full: like the table of every program, one row per rule",
+    "rulesShort": "Short: one card per state, only the next state for each symbol",
+    "rulesHelp": "You can switch above the table at any time. Both views show the same rules.",
     "outfit": {
       "heading": "Your panda",
       "intro": "Choose what your panda looks like:",
@@ -1145,7 +1149,7 @@
       "missing": "– still missing",
       "noRule": "– no rule",
       "silentNo": "→ No (no rule)",
-      "readRuleEnd": "How to read a state: if the panda is in this state on a symbol, it goes on with the chosen state. If the word has ended, “at end of word” applies.",
+      "readRuleEnd": "How to read a state: if the panda is in this state on a symbol, it goes on with the chosen state. If the word has ended, what is written for the end of the word applies.",
       "readRuleMark": "How to read a state: if the panda is in this state on a symbol, it goes on with the chosen state. If the word ends in a yes state, the automaton says Yes.",
       "acceptingFor": "“{state}” is a yes state"
     },
@@ -1155,6 +1159,16 @@
       "add": "Add trap state"
     },
     "moreHelp": "Show more help",
+    "layout": {
+      "label": "Show rules",
+      "long": "In full",
+      "short": "Short",
+      "makeStandard": "Make this the standard",
+      "sensor": "Sensor: “Symbol” – fixed",
+      "symbolColumn": "Symbol",
+      "endRow": "End of word",
+      "endSymbol": "End"
+    },
     "graph": {
       "endToggle": "End of the word in “{state}”: {value}. Toggle",
       "silentNo": "no rule: {symbols} → No",
@@ -1411,6 +1425,9 @@
       "renameType": "2. Type the new name, for example “{name}”.",
       "renameEnter": "3. Press the Enter key. Done!",
       "bedsCaption": "This is how a word lies in the garden",
+      "layoutsCaption": "The same rules, written down twice. These are only pictures.",
+      "layoutsState": "Searching",
+      "layoutsFound": "Found",
       "symbolCount_one": "{count} symbol",
       "symbolCount_other": "{count} symbols",
       "controlName": "“{name}”",

@@ -135,6 +135,7 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 129 | [Garden shapes, a shared ground line and ground decoration](ADR-129-garden-shapes-ground-line-and-decoration.md) | Accepted, amended by ADR-130 |
 | 130 | [Garden style as a device preference, dressed after the layout per level](ADR-130-garden-style-as-device-preference.md) | Accepted, amended by ADR-131 |
 | 131 | [Ground decoration in themed patches on a jittered grid](ADR-131-ground-decoration-in-themed-patches.md) | Accepted |
+| 132 | [Acceptor rules in two views, chosen in the acceptor help store](ADR-132-acceptor-rule-views.md) | Accepted |
 
 ## How to write an ADR
 

@@ -2,7 +2,12 @@
 // and the help stage of the acceptor level before it.
 import { describe, expect, it } from 'vitest'
 import { ACTIONS } from '../core/types'
-import { actionsAvailableAt, previousAcceptorStage, sensorsAvailableAt } from './learn-path'
+import {
+  actionsAvailableAt,
+  previousAcceptorStage,
+  ruleViewsAvailableAt,
+  sensorsAvailableAt,
+} from './learn-path'
 
 describe('actionsAvailableAt (ADR-049)', () => {
   it('offers the actions introduced so far, then every action', () => {
@@ -14,6 +19,15 @@ describe('actionsAvailableAt (ADR-049)', () => {
   it('offers every action off the path (own levels, copies)', () => {
     expect(actionsAvailableAt('custom-1')).toEqual(ACTIONS)
     expect(sensorsAvailableAt('custom-1')).toBeUndefined()
+  })
+})
+
+describe('ruleViewsAvailableAt (PD-073)', () => {
+  it('offers the short view of the rules from „Das erste Zeichen“ on, and off the path', () => {
+    expect(ruleViewsAvailableAt('L35-irgendwo-eine-bluete')).toBe(false)
+    expect(ruleViewsAvailableAt('L34-das-erste-zeichen')).toBe(true)
+    expect(ruleViewsAvailableAt('L37-gerade-bluetenzahl')).toBe(true)
+    expect(ruleViewsAvailableAt('custom-1')).toBe(true)
   })
 })
 

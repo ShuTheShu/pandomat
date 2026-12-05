@@ -776,6 +776,15 @@ On 2026-11-28 the project owner asked for a UX review with prototypes. The codin
 - **Introduced** in „Ja oder Nein? Von Hand“ (section „Lücke oder leeres Wort?“) with a picture of the empty word, „Lücke“ and „Bambus, Lücke“ as beds, each with its number of symbols.
 - The flag is scenery, not a game object: it is not in the world format, the sensors do not see it, and it is drawn from the word length only.
 
+## PD-073 – Acceptor rules „Ausführlich“ by default, „Kurz“ as a choice
+
+*Decided on 2026-12-05 by the project owner after tester feedback that the rules of the first acceptor looked different from before: „ggf könnte man schon bei L34 die neue Ansicht einführen, aber standardmäßig die alte Ansicht lassen. Es sollte gut erklärt werden, wie man von einer Ansicht zur anderen kommt. Gesperrte Regeln hatten wir ja vorher schon. Das ist einfach eine kürzere Schreibweise.“ and „ob kurz oder lang sollte in die Einstellungen, standardmäßig ist Lang. Wenn man die „nicht standard“ Ansicht ausgewählt hat, hat man die Option, diese zum Standard zu machen (ohne in Einstellungen zu wechseln).“ Implemented in ADR-132.*
+
+- **„Ausführlich“ (in full) is the standard:** the rules of an acceptor look like the table of every other program – per state the fixed sensor „Zeichen“, one row per symbol („Regel 1“, „Regel 2“, …) with the locked action „Vorwärts“ and the „Folgezustand“, and a row „Wortende“. The help stages still decide what is shown (PD-012): from help stage 2 the column „Aktion“ is gone, from help stage 3 the row „Wortende“ holds the switch „Ja-Zustand“.
+- **„Kurz“ (short)** is the card view of ADR-040: one card per state, „bei … → weiter mit …“. It is a shorter way of writing the same rules, never different rules.
+- **Switching** with „Regeln anzeigen: Ausführlich | Kurz“ above the table. While the view that is not the standard is shown, „Als Standard verwenden“ (Make this the standard) next to it makes it the standard. In „Einstellungen“ → „Darstellung“ the standard is chosen as „Regeln eines Akzeptors“. The standard belongs to the profile, like „Mehr Hilfe anzeigen“.
+- **Introduced in „Das erste Zeichen“:** its introduction shows one state in both views side by side and says where the switch is. Before it the switch is not offered and the rules are always written out in full.
+
 ## Non-goals for version 1
 
 No cloud synchronization, no multi-user account (local profiles without login per PD-014 are not accounts), no role management, no hidden exam tests, no automatic solvability search for custom levels, no bounded world edges.

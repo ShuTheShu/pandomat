@@ -242,7 +242,8 @@
           "concepts": ["akzeptor", "wortende-regel"]
         },
         {
-          "levelId": "L34-das-erste-zeichen"
+          "levelId": "L34-das-erste-zeichen",
+          "concepts": ["kurze-schreibweise"]
         },
         {
           "levelId": "L36-das-letzte-zeichen",

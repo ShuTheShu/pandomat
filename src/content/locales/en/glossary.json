@@ -255,6 +255,14 @@
     "text": "All the words the automaton says Yes to. There can be infinitely many of them.",
     "source": "5f4ae538"
   },
+  "terms/kurze-schreibweise/term": {
+    "text": "Short notation",
+    "source": "5d036347"
+  },
+  "terms/kurze-schreibweise/text": {
+    "text": "The same rules of an acceptor, just written down more briefly: one card per state, only the next state for each symbol. Above the table you switch between “In full” and “Short”.",
+    "source": "5cc77eab"
+  },
   "terms/lesen-vorwaerts/term": {
     "text": "Reading means forward",
     "source": "d0b4f754"

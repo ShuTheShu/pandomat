@@ -161,6 +161,11 @@
       "text": "Alle Wörter, zu denen der Automat Ja sagt. Das können unendlich viele sein."
     },
     {
+      "id": "kurze-schreibweise",
+      "term": "Kurze Schreibweise",
+      "text": "Dieselben Regeln eines Akzeptors, nur kürzer aufgeschrieben: eine Karte pro Zustand, bei jedem Zeichen nur der Folgezustand. Über der Tabelle schaltest du zwischen „Ausführlich“ und „Kurz“ um."
+    },
+    {
       "id": "lesen-vorwaerts",
       "term": "Lesen heißt vorwärts",
       "text": "Beim Lesen geht der Panda nach jedem Zeichen ein Feld weiter. Das passiert von selbst, darum steht es nicht mehr dabei."

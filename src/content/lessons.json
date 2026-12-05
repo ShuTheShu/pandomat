@@ -1243,6 +1243,29 @@
       ]
     },
     {
+      "levelId": "L34-das-erste-zeichen",
+      "title": "Ausführlich oder kurz",
+      "lead": "Eine neue Sprache mit den gewohnten Regeln. Und wenn du magst, eine kürzere Schreibweise.",
+      "sections": [
+        {
+          "heading": "Dieselben Regeln, kürzer aufgeschrieben",
+          "terms": ["kurze-schreibweise"],
+          "paragraphs": [
+            "Über der Tabelle steht jetzt „Regeln anzeigen“ mit zwei Knöpfen: „Ausführlich“ und „Kurz“.",
+            "„Ausführlich“ kennst du schon: eine Zeile pro Regel. Dass „Vorwärts“ gesperrt ist, kennst du auch.",
+            "„Kurz“ schreibt dieselben Regeln knapper: eine Karte pro Zustand, bei jedem Zeichen nur der Folgezustand."
+          ],
+          "figure": {
+            "kind": "ruleLayouts"
+          },
+          "more": [
+            "Du kannst jederzeit umschalten. Das ändert nur die Ansicht, nie dein Programm.",
+            "Gefällt dir „Kurz“ besser? Dann tipp auf „Als Standard verwenden“. Das geht auch in den Einstellungen unter „Darstellung“."
+          ]
+        }
+      ]
+    },
+    {
       "levelId": "L36-das-letzte-zeichen",
       "title": "Weniger schreiben",
       "lead": "Die Tabelle wird kürzer: Was immer gleich ist, musst du nicht mehr hinschreiben.",

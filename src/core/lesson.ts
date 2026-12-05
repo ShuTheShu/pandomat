@@ -40,6 +40,8 @@ export type LessonFigure =
   | { readonly kind: 'renameState'; readonly from: string; readonly to: string }
   /** Words as small beds (PD-072): a soil bed per symbol, the flag at the end, then the rock. */
   | { readonly kind: 'beds'; readonly words: readonly Word[] }
+  /** One state of an acceptor written „Ausführlich“ and „Kurz“ side by side (PD-073). */
+  | { readonly kind: 'ruleLayouts' }
 
 /** A small world in which the learner steers the panda with the buttons of the level (ADR-049). */
 export interface LessonPlay {
