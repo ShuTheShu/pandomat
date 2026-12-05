@@ -16,7 +16,7 @@ export { taskRetell } from '../content/task-retell'
 import { glossaryTerm } from '../content/glossary'
 import { pathEntries as entries } from '../content/learn-path'
 import { BUILTIN_LEVELS } from '../content/levels'
-import { ACTIONS, type AcceptorStage, type ActionId, type SensorId } from '../core/types'
+import { ACTIONS, judgesByHand, type AcceptorStage, type ActionId, type SensorId } from '../core/types'
 
 /**
  * Sensors offered in a level of the path (tester feedback, ADR-045): one after the other, each from
@@ -39,12 +39,14 @@ export function sensorsAvailableAt(levelId: string): readonly SensorId[] | undef
 /**
  * Help stage of the acceptor level before this one on the path (PD-012, concept §3.4): a different
  * stage gets the card "Neu in diesem Level". Undefined for the first acceptor level of the path.
+ * Levels that judge words by hand (L61) have no rules to show and do not count.
  */
 export function previousAcceptorStage(levelId: string): AcceptorStage | undefined {
   const order = entries().map((e) => e.levelId)
   const index = order.indexOf(levelId)
   for (let i = index - 1; i >= 0; i--) {
-    const stage = BUILTIN_LEVELS.find((l) => l.id === order[i])?.acceptor?.stage
+    const level = BUILTIN_LEVELS.find((l) => l.id === order[i])
+    const stage = level === undefined || judgesByHand(level) ? undefined : level.acceptor?.stage
     if (stage !== undefined) return stage
   }
   return undefined

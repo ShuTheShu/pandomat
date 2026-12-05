@@ -240,8 +240,8 @@
     "source": "c74db8b2"
   },
   "retell/L61-von-hand": {
-    "text": "For each word, look at the first square. Bamboo means Yes, otherwise No.",
-    "source": "81a80763"
+    "text": "For every word, check whether a bamboo grows anywhere. Then the answer is Yes, otherwise No.",
+    "source": "f345d0e9"
   },
   "retell/L62-ungerade-viele": {
     "text": "Keep the states. Just swap which state says Yes.",

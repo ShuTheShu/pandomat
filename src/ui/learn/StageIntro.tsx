@@ -1,6 +1,6 @@
 // "Neu in diesem Level" (PD-012, concept §3.4): when the help stage of an acceptor level changes on
 // the path, a small before/after shows what is now left out and why.
-import type { AcceptorStage, Level } from '../../core/types'
+import { judgesByHand, type AcceptorStage, type Level } from '../../core/types'
 import { t, type MessageKey } from '../../i18n'
 import { previousAcceptorStage } from '../../state/learn-path'
 import '../styles/acceptor.css'
@@ -55,7 +55,8 @@ export function StageIntro({
   readonly inLesson?: boolean
 }) {
   const stage = level.acceptor?.stage
-  if (stage === undefined) return null
+  // Judging words by hand (L61) shows no rules, so no help stage either.
+  if (stage === undefined || judgesByHand(level)) return null
   const previous = previousAcceptorStage(level.id)
   if (previous === stage) return null
   return (

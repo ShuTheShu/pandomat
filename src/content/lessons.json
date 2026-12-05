@@ -1214,45 +1214,28 @@
       ]
     },
     {
-      "levelId": "L34-das-erste-zeichen",
+      "levelId": "L35-irgendwo-eine-bluete",
       "title": "Ein Automat, der nur liest",
-      "lead": "Jetzt baust du einen echten Akzeptor. Er macht nur zwei Dinge: lesen und am Ende Ja oder Nein sagen.",
+      "lead": "Eben hast du von Hand entschieden: Wächst im Beet ein Bambus? Jetzt baust du dafür einen echten Akzeptor.",
       "sections": [
         {
           "heading": "Lesen statt laufen",
           "terms": ["akzeptor"],
           "paragraphs": [
-            "Ein Akzeptor geht das Wort Zeichen für Zeichen durch. Unterwegs dreht er sich nicht und hebt nichts auf.",
-            "Die Tabelle hat für jedes Zeichen eine Spalte. In die Zelle schreibst du, in welchen Zustand es bei diesem Zeichen weitergeht."
+            "Ein Akzeptor geht das Wort Zeichen für Zeichen durch. Er macht nur zwei Dinge: lesen und am Ende Ja oder Nein sagen.",
+            "Darum sehen die Regeln etwas anders aus. Statt eines Sensors steht in jeder Regel ein Zeichen. Die Aktion ist immer „Vorwärts“ und steht schon fest."
           ]
         },
         {
           "heading": "Was gilt am Ende?",
           "terms": ["wortende-regel"],
           "paragraphs": [
-            "Ist das Wort zu Ende, zählt der Zustand, in dem der Panda gerade ist.",
-            "Darum legst du für jeden Zustand fest: Endet das Wort hier, heißt es Ja oder Nein."
+            "In „Ja oder Nein?“ hast du dich am Felsen gedreht. Das brauchst du jetzt nicht mehr.",
+            "Ist das Wort zu Ende, zählt der Zustand, in dem der Panda gerade ist. Darum legst du für jeden Zustand fest: Endet das Wort hier, heißt es Ja oder Nein."
           ],
           "more": [
+            "Bei jedem Beispielwort steht, was dein Automat sagen soll: „soll: Ja“ oder „soll: Nein“.",
             "Mit „Dieses Wort testen“ prüfst du ein Beispielwort. Du kannst auch eigene Wörter ausprobieren."
-          ]
-        }
-      ]
-    },
-    {
-      "levelId": "L35-irgendwo-eine-bluete",
-      "title": "Unendlich viele Wörter",
-      "lead": "Ein Akzeptor sagt nicht nur zu einem Wort Ja – sondern oft zu unendlich vielen.",
-      "sections": [
-        {
-          "heading": "Die Sprache eines Automaten",
-          "terms": ["sprache"],
-          "paragraphs": [
-            "Alle Wörter, zu denen dein Automat Ja sagt, bilden zusammen eine Sprache.",
-            "Hier sind es alle Beete mit mindestens einem Bambus. Das sind unendlich viele."
-          ],
-          "more": [
-            "Und doch schafft dein Automat sie alle mit nur wenigen Zuständen. Ist das nicht erstaunlich?"
           ]
         }
       ]
@@ -1730,9 +1713,24 @@
       "lead": "Bevor du einen Automaten baust, entscheidest du selbst. Gehört ein Wort dazu oder nicht?",
       "sections": [
         {
+          "heading": "Aus Testgärten werden Beispielwörter",
+          "paragraphs": [
+            "Ab jetzt ist jedes Beet ein Wort. Darum heißen die Testgärten hier „Beispielwörter“.",
+            "Über dem Garten siehst du alle Wörter in einer Reihe. Tipp auf ein Wort, dann zeigt der Garten sein Beet."
+          ]
+        },
+        {
+          "heading": "Die Sprache",
+          "terms": ["sprache"],
+          "paragraphs": [
+            "In „Ja oder Nein?“ hat der Panda Ja gesagt, wenn irgendwo ein Bambus wuchs.",
+            "Alle Wörter mit Ja bilden zusammen eine Sprache. Hier sind es alle Beete mit mindestens einem Bambus. Das sind unendlich viele."
+          ]
+        },
+        {
           "heading": "Von Hand entscheiden",
           "paragraphs": [
-            "Die Aufgabe beschreibt, welche Wörter dazugehören.",
+            "Hier gibt es noch keinen Automaten. Du entscheidest selbst.",
             "Schau dir jedes Wort an und sag Ja oder Nein. Erst danach zeigt „Prüfen“, ob du richtig liegst."
           ],
           "more": ["Im nächsten Level baust du einen Automaten. Er soll genau so entscheiden wie du."]

@@ -60,7 +60,7 @@
     "L58-die-verflixte-dritte": "Das Programm zählt falsch, wenn Bambusse nebeneinander stehen. Finde die Stelle und repariere sie.",
     "L59-spur-lesen": "Zähl die Schritte mit. Merk dir, in welchem Zustand der Panda gerade ist.",
     "L60-wie-viele-schritte": "Wo kommt der Panda an? Zähl die Regeln, die er nacheinander benutzt.",
-    "L61-von-hand": "Schau bei jedem Wort auf das erste Feld. Bambus heißt Ja, sonst Nein.",
+    "L61-von-hand": "Schau bei jedem Wort, ob irgendwo ein Bambus wächst. Dann heißt es Ja, sonst Nein.",
     "L62-ungerade-viele": "Behalte die Zustände. Tausche nur, welcher Zustand Ja sagt.",
     "L63-gleich-oder-verschieden": "Such ein Wort, bei dem Mia und Ben verschieden antworten. Oder sag, dass es keins gibt."
   }

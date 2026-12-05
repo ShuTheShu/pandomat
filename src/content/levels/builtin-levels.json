@@ -9657,10 +9657,10 @@
       "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L61-von-hand",
-      "revision": 1,
+      "revision": 2,
       "metadata": {
         "title": "Ja oder Nein? Von Hand",
-        "description": "Hier gibt es noch keinen Automaten. Du entscheidest selbst. Ein Wort gehört zur Sprache, wenn sein erstes Feld einen Bambus hat. Das leere Wort gehört nicht dazu. Sag bei jedem Wort: Ja oder Nein?",
+        "description": "Hier gibt es noch keinen Automaten. Du entscheidest selbst. Ein Wort gehört zur Sprache, wenn irgendwo darin ein Bambus wächst. Das kennst du aus „Ja oder Nein?“. Das leere Wort gehört nicht dazu. Sag bei jedem Wort: Ja oder Nein?",
         "difficulty": 2,
         "story": "Erst denke ich selbst nach. Dann baue ich den Automaten.",
         "author": "Pandomat",
@@ -9695,22 +9695,22 @@
           {
             "id": "w5",
             "word": ["none", "pink"],
-            "expected": "reject"
+            "expected": "accept"
           },
           {
             "id": "w6",
-            "word": ["pink", "none", "none"],
-            "expected": "accept"
-          },
-          {
-            "id": "w7",
-            "word": ["none", "pink", "pink"],
+            "word": ["none", "none"],
             "expected": "reject"
           },
           {
-            "id": "w8",
-            "word": ["pink", "pink", "pink", "none"],
+            "id": "w7",
+            "word": ["none", "none", "pink"],
             "expected": "accept"
+          },
+          {
+            "id": "w8",
+            "word": ["none", "none", "none"],
+            "expected": "reject"
           }
         ]
       },
@@ -9760,9 +9760,96 @@
         ]
       },
       "hints": [
-        "Schau nur auf das erste Feld des Wortes. Der Rest ist egal.",
-        "Wächst auf dem ersten Feld ein Bambus, heißt es Ja. Ist es leer, heißt es Nein.",
-        "Das leere Wort hat gar kein erstes Feld. Darum heißt es dort Nein."
+        "Schau dir das ganze Wort an. Wächst irgendwo ein Bambus?",
+        "Ein Bambus genügt für ein Ja. Wo er steht, ist egal.",
+        "Das leere Wort hat gar kein Feld, also auch keinen Bambus. Darum heißt es dort Nein."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "id": "L35-irgendwo-eine-bluete",
+      "revision": 1,
+      "metadata": {
+        "title": "Irgendwo ein Bambus",
+        "description": "Wie eben von Hand: Dein Automat sagt Ja, wenn irgendwo im Beet ein Bambus wächst. Sonst sagt er Nein. Neu: Du drehst dich am Ende nicht mehr. Lege stattdessen für jeden Zustand fest, was am Wortende gilt.",
+        "difficulty": 3,
+        "story": "Ich suche im ganzen Beet nach einem Bambus.",
+        "author": "Pandomat",
+        "tags": ["woerter", "sprache"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "explicit",
+        "words": [
+          {
+            "id": "w1",
+            "word": [],
+            "expected": "reject"
+          },
+          {
+            "id": "w2",
+            "word": ["none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w3",
+            "word": ["pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w4",
+            "word": ["none", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w5",
+            "word": ["none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w6",
+            "word": ["pink", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w7",
+            "word": ["none", "none", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w8",
+            "word": ["none", "none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w9",
+            "word": ["none", "pink", "none", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w10",
+            "word": ["none", "none", "none", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w11",
+            "word": ["pink", "none", "none", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w12",
+            "word": ["none", "none", "none", "none", "pink"],
+            "expected": "accept"
+          }
+        ]
+      },
+      "hints": [
+        "Hast du einmal einen Bambus gesehen, bleibt die Antwort Ja.",
+        "Zwei Zustände reichen: „Suchen“ und „Gefunden“.",
+        "In „Suchen“ gilt am Wortende Nein, in „Gefunden“ gilt Ja."
       ]
     },
     {
@@ -9772,7 +9859,7 @@
       "revision": 1,
       "metadata": {
         "title": "Das erste Zeichen",
-        "description": "Dein Automat liest jetzt ein Wort im Beet. Er sagt Ja, wenn das erste Feld einen Bambus hat. Sonst sagt er Nein. Auch das leere Wort bekommt ein Nein. Lege für jeden Zustand fest, was am Wortende gilt.",
+        "description": "Dein Automat sagt Ja, wenn das erste Feld einen Bambus hat. Sonst sagt er Nein. Auch das leere Wort bekommt ein Nein. Lege für jeden Zustand fest, was am Wortende gilt.",
         "difficulty": 3,
         "story": "Jetzt antwortet mein Zustand für mich.",
         "author": "Pandomat",
@@ -9851,93 +9938,6 @@
         "Nach dem ersten Zeichen steht die Antwort schon fest. Danach liest der Panda nur noch weiter.",
         "Drei Zustände: „Start“, „Ja-Falle“ und „Nein-Falle“. Aus einer Falle kommst du nie mehr heraus.",
         "Im Start gilt am Wortende Nein, denn dann war das Wort leer."
-      ]
-    },
-    {
-      "format": "pandomat-level",
-      "schemaVersion": 1,
-      "id": "L35-irgendwo-eine-bluete",
-      "revision": 1,
-      "metadata": {
-        "title": "Irgendwo ein Bambus",
-        "description": "Dein Automat sagt Ja, wenn irgendwo im Beet mindestens ein Bambus wächst. Wächst kein Bambus im Beet, sagt er Nein. Alle Wörter mit Ja zusammen bilden eine Sprache.",
-        "difficulty": 3,
-        "story": "Ich suche im ganzen Beet nach einem Bambus.",
-        "author": "Pandomat",
-        "tags": ["woerter", "sprache"]
-      },
-      "mode": "acceptor",
-      "testCases": [],
-      "acceptor": {
-        "alphabet": ["none", "pink"],
-        "stage": "explicit",
-        "words": [
-          {
-            "id": "w1",
-            "word": [],
-            "expected": "reject"
-          },
-          {
-            "id": "w2",
-            "word": ["none"],
-            "expected": "reject"
-          },
-          {
-            "id": "w3",
-            "word": ["pink"],
-            "expected": "accept"
-          },
-          {
-            "id": "w4",
-            "word": ["none", "none"],
-            "expected": "reject"
-          },
-          {
-            "id": "w5",
-            "word": ["none", "pink"],
-            "expected": "accept"
-          },
-          {
-            "id": "w6",
-            "word": ["pink", "none"],
-            "expected": "accept"
-          },
-          {
-            "id": "w7",
-            "word": ["none", "none", "none"],
-            "expected": "reject"
-          },
-          {
-            "id": "w8",
-            "word": ["none", "none", "pink"],
-            "expected": "accept"
-          },
-          {
-            "id": "w9",
-            "word": ["none", "pink", "none", "none"],
-            "expected": "accept"
-          },
-          {
-            "id": "w10",
-            "word": ["none", "none", "none", "none"],
-            "expected": "reject"
-          },
-          {
-            "id": "w11",
-            "word": ["pink", "none", "none", "none"],
-            "expected": "accept"
-          },
-          {
-            "id": "w12",
-            "word": ["none", "none", "none", "none", "pink"],
-            "expected": "accept"
-          }
-        ]
-      },
-      "hints": [
-        "Hast du einmal einen Bambus gesehen, bleibt die Antwort Ja.",
-        "Zwei Zustände reichen: „Suchen“ und „Gefunden“.",
-        "In „Suchen“ gilt am Wortende Nein, in „Gefunden“ gilt Ja."
       ]
     },
     {

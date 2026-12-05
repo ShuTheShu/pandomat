@@ -31,7 +31,7 @@ const LANGUAGES: Readonly<Record<string, (w: Word) => boolean>> = {
     !w.slice(Math.max(0, w.indexOf('white'))).includes('pink') || !w.includes('white'),
   'L45-keine-gleichen-nachbarn': (w) => w.every((s, i) => i === 0 || s === 'none' || s !== w[i - 1]),
   'L46-zwei-mal-gerade': (w) => count(w, 'pink') % 2 === 0 && count(w, 'white') % 2 === 0,
-  'L61-von-hand': (w) => w[0] === 'pink',
+  'L61-von-hand': (w) => w.includes('pink'),
   'L62-ungerade-viele': (w) => count(w, 'pink') % 2 === 1,
 }
 

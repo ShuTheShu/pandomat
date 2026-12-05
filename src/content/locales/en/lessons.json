@@ -831,65 +831,45 @@
     "text": "A bed is a row of squares. Each square is empty or has a bamboo.",
     "source": "adfaf99c"
   },
-  "lessons/L34-das-erste-zeichen/title": {
+  "lessons/L35-irgendwo-eine-bluete/title": {
     "text": "An automaton that only reads",
     "source": "70556fe3"
   },
-  "lessons/L34-das-erste-zeichen/lead": {
-    "text": "Now you build a real acceptor. It only does two things: read, and say Yes or No at the end.",
-    "source": "2c937094"
+  "lessons/L35-irgendwo-eine-bluete/lead": {
+    "text": "You just decided by hand: is there a bamboo in the bed? Now you build a real acceptor for it.",
+    "source": "a800dbcc"
   },
-  "lessons/L34-das-erste-zeichen/sections/0/heading": {
+  "lessons/L35-irgendwo-eine-bluete/sections/0/heading": {
     "text": "Reading instead of walking about",
     "source": "63bf8e0d"
   },
-  "lessons/L34-das-erste-zeichen/sections/0/paragraphs/0": {
-    "text": "An acceptor goes through the word symbol by symbol. On the way it does not turn and does not pick anything up.",
-    "source": "4ff73525"
+  "lessons/L35-irgendwo-eine-bluete/sections/0/paragraphs/0": {
+    "text": "An acceptor goes through the word symbol by symbol. It does only two things: read, and say Yes or No at the end.",
+    "source": "2423d037"
   },
-  "lessons/L34-das-erste-zeichen/sections/0/paragraphs/1": {
-    "text": "The table has a column for each symbol. In the cell you write which state comes next for this symbol.",
-    "source": "28945058"
+  "lessons/L35-irgendwo-eine-bluete/sections/0/paragraphs/1": {
+    "text": "That is why the rules look a little different. Instead of a sensor, every rule has a symbol. The action is always “Forward” and is already fixed.",
+    "source": "5132765e"
   },
-  "lessons/L34-das-erste-zeichen/sections/1/heading": {
+  "lessons/L35-irgendwo-eine-bluete/sections/1/heading": {
     "text": "What counts at the end?",
     "source": "dd98bbd1"
   },
-  "lessons/L34-das-erste-zeichen/sections/1/paragraphs/0": {
-    "text": "When the word is over, what counts is the state the panda is in right now.",
-    "source": "17ed3c8a"
+  "lessons/L35-irgendwo-eine-bluete/sections/1/paragraphs/0": {
+    "text": "In “Yes or no?” you turned at the rock. You don’t need that any more.",
+    "source": "e0569ad1"
   },
-  "lessons/L34-das-erste-zeichen/sections/1/paragraphs/1": {
-    "text": "That is why you decide for every state: if the word ends here, the answer is Yes or No.",
-    "source": "b058d673"
+  "lessons/L35-irgendwo-eine-bluete/sections/1/paragraphs/1": {
+    "text": "When the word is over, what counts is the state the panda is in right now. That is why you decide for every state: if the word ends here, the answer is Yes or No.",
+    "source": "d3457828"
   },
-  "lessons/L34-das-erste-zeichen/sections/1/more/0": {
+  "lessons/L35-irgendwo-eine-bluete/sections/1/more/0": {
+    "text": "Every example word says what your automaton should answer: “should be: Yes” or “should be: No”.",
+    "source": "390aea1c"
+  },
+  "lessons/L35-irgendwo-eine-bluete/sections/1/more/1": {
     "text": "With “Test this word” you check an example word. You can also try out your own words.",
     "source": "9f42bba1"
-  },
-  "lessons/L35-irgendwo-eine-bluete/title": {
-    "text": "Infinitely many words",
-    "source": "e0a2526c"
-  },
-  "lessons/L35-irgendwo-eine-bluete/lead": {
-    "text": "An acceptor does not just say Yes to one word – often it says Yes to infinitely many.",
-    "source": "40fcd8b4"
-  },
-  "lessons/L35-irgendwo-eine-bluete/sections/0/heading": {
-    "text": "The language of an automaton",
-    "source": "dfc91839"
-  },
-  "lessons/L35-irgendwo-eine-bluete/sections/0/paragraphs/0": {
-    "text": "All the words your automaton says Yes to together make up a language.",
-    "source": "9bc49458"
-  },
-  "lessons/L35-irgendwo-eine-bluete/sections/0/paragraphs/1": {
-    "text": "Here they are all the beds with at least one bamboo. There are infinitely many of them.",
-    "source": "5d38dd79"
-  },
-  "lessons/L35-irgendwo-eine-bluete/sections/0/more/0": {
-    "text": "And yet your automaton handles all of them with just a few states. Isn’t that amazing?",
-    "source": "90daace1"
   },
   "lessons/L36-das-letzte-zeichen/title": {
     "text": "Writing less",
@@ -1304,18 +1284,42 @@
     "source": "07d322e2"
   },
   "lessons/L61-von-hand/sections/0/heading": {
+    "text": "Test gardens become example words",
+    "source": "79d836fa"
+  },
+  "lessons/L61-von-hand/sections/0/paragraphs/0": {
+    "text": "From now on every bed is a word. That is why the test gardens are called “example words” here.",
+    "source": "2dbb5542"
+  },
+  "lessons/L61-von-hand/sections/0/paragraphs/1": {
+    "text": "Above the garden you see all the words in a row. Tap a word, and the garden shows its bed.",
+    "source": "0ff9488f"
+  },
+  "lessons/L61-von-hand/sections/1/heading": {
+    "text": "The language",
+    "source": "9cf9c1c1"
+  },
+  "lessons/L61-von-hand/sections/1/paragraphs/0": {
+    "text": "In “Yes or no?” the panda said Yes if a bamboo grew somewhere.",
+    "source": "cc7bfe49"
+  },
+  "lessons/L61-von-hand/sections/1/paragraphs/1": {
+    "text": "All the words with Yes together make up a language. Here they are all the beds with at least one bamboo. There are infinitely many of them.",
+    "source": "4850b697"
+  },
+  "lessons/L61-von-hand/sections/2/heading": {
     "text": "Deciding by hand",
     "source": "912222f7"
   },
-  "lessons/L61-von-hand/sections/0/paragraphs/0": {
-    "text": "The task describes which words belong.",
-    "source": "8d3df732"
+  "lessons/L61-von-hand/sections/2/paragraphs/0": {
+    "text": "There is no automaton here yet. You decide yourself.",
+    "source": "f38ab6bc"
   },
-  "lessons/L61-von-hand/sections/0/paragraphs/1": {
+  "lessons/L61-von-hand/sections/2/paragraphs/1": {
     "text": "Look at each word and say Yes or No. Only after that does “Check” show whether you are right.",
     "source": "34112ee0"
   },
-  "lessons/L61-von-hand/sections/0/more/0": {
+  "lessons/L61-von-hand/sections/2/more/0": {
     "text": "In the next level you build an automaton. It should decide exactly the way you do.",
     "source": "985c7438"
   },

@@ -1820,32 +1820,56 @@
     "source": "9e1f8fbd"
   },
   "levels/L61-von-hand/metadata/description": {
-    "text": "There is no automaton here yet. You decide yourself. A word belongs to the language if its first square has a bamboo. The empty word does not belong. For each word, say: Yes or No?",
-    "source": "4d7d7022"
+    "text": "There is no automaton here yet. You decide yourself. A word belongs to the language if a bamboo grows somewhere in it. You know this from “Yes or no?”. The empty word does not belong. For every word, say: Yes or No?",
+    "source": "c01a491b"
   },
   "levels/L61-von-hand/metadata/story": {
     "text": "First I think it through myself. Then I build the automaton.",
     "source": "da10d784"
   },
   "levels/L61-von-hand/hints/0": {
-    "text": "Look only at the first square of the word. The rest doesn’t matter.",
-    "source": "a84bcdc6"
+    "text": "Look at the whole word. Does a bamboo grow anywhere?",
+    "source": "90b794eb"
   },
   "levels/L61-von-hand/hints/1": {
-    "text": "If a bamboo grows on the first square, the answer is Yes. If it is empty, the answer is No.",
-    "source": "53e8c33b"
+    "text": "One bamboo is enough for a Yes. It doesn’t matter where it is.",
+    "source": "d40f661b"
   },
   "levels/L61-von-hand/hints/2": {
-    "text": "The empty word has no first square at all. That’s why the answer there is No.",
-    "source": "04a06b50"
+    "text": "The empty word has no square at all, so no bamboo either. That is why the answer there is No.",
+    "source": "56f017a8"
+  },
+  "levels/L35-irgendwo-eine-bluete/metadata/title": {
+    "text": "A bamboo somewhere",
+    "source": "28b6ce70"
+  },
+  "levels/L35-irgendwo-eine-bluete/metadata/description": {
+    "text": "Just like you did by hand: your automaton says Yes if a bamboo grows somewhere in the bed. Otherwise it says No. New: you no longer turn at the end. Instead, decide for every state what counts at the end of the word.",
+    "source": "1e2bd1a4"
+  },
+  "levels/L35-irgendwo-eine-bluete/metadata/story": {
+    "text": "I search the whole bed for a bamboo.",
+    "source": "b8fc70f4"
+  },
+  "levels/L35-irgendwo-eine-bluete/hints/0": {
+    "text": "Once you have seen a bamboo, the answer stays Yes.",
+    "source": "67d4c36e"
+  },
+  "levels/L35-irgendwo-eine-bluete/hints/1": {
+    "text": "Two states are enough: “Searching” and “Found”.",
+    "source": "c4f121e6"
+  },
+  "levels/L35-irgendwo-eine-bluete/hints/2": {
+    "text": "In “Searching” the answer at the end of the word is No, in “Found” it is Yes.",
+    "source": "cf2daa80"
   },
   "levels/L34-das-erste-zeichen/metadata/title": {
     "text": "The first symbol",
     "source": "0cad0098"
   },
   "levels/L34-das-erste-zeichen/metadata/description": {
-    "text": "Your automaton now reads a word in the bed. It says Yes if the first square has a bamboo. Otherwise it says No. The empty word gets a No as well. For each state, decide what the answer is at the end of the word.",
-    "source": "ad50a77e"
+    "text": "Your automaton says Yes if the first square has a bamboo. Otherwise it says No. The empty word gets a No too. Decide for every state what counts at the end of the word.",
+    "source": "9930f735"
   },
   "levels/L34-das-erste-zeichen/metadata/story": {
     "text": "Now my state answers for me.",
@@ -1866,30 +1890,6 @@
   "levels/L34-das-erste-zeichen/hints/2": {
     "text": "In “Start” the answer at the end of the word is No, because then the word was empty.",
     "source": "db3a27dd"
-  },
-  "levels/L35-irgendwo-eine-bluete/metadata/title": {
-    "text": "A bamboo somewhere",
-    "source": "28b6ce70"
-  },
-  "levels/L35-irgendwo-eine-bluete/metadata/description": {
-    "text": "Your automaton says Yes if at least one bamboo grows somewhere in the bed. If no bamboo grows in the bed, it says No. All the words with Yes together make up a language.",
-    "source": "d899f546"
-  },
-  "levels/L35-irgendwo-eine-bluete/metadata/story": {
-    "text": "I search the whole bed for a bamboo.",
-    "source": "b8fc70f4"
-  },
-  "levels/L35-irgendwo-eine-bluete/hints/0": {
-    "text": "Once you have seen a bamboo, the answer stays Yes.",
-    "source": "67d4c36e"
-  },
-  "levels/L35-irgendwo-eine-bluete/hints/1": {
-    "text": "Two states are enough: “Searching” and “Found”.",
-    "source": "c4f121e6"
-  },
-  "levels/L35-irgendwo-eine-bluete/hints/2": {
-    "text": "In “Searching” the answer at the end of the word is No, in “Found” it is Yes.",
-    "source": "cf2daa80"
   },
   "levels/L36-das-letzte-zeichen/metadata/title": {
     "text": "The last symbol",
