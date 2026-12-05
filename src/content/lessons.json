@@ -1724,9 +1724,14 @@
           "heading": "Lücke oder leeres Wort?",
           "terms": ["luecke", "leeres-wort"],
           "paragraphs": [
-            "Ein Feld ohne Bambus heißt Lücke. Auch eine Lücke ist ein Zeichen. Das Wort „Lücke“ hat also ein Zeichen.",
-            "Das leere Wort hat gar kein Zeichen. Der Panda ist sofort am Ende. Es ist so kurz, wie ein Wort nur sein kann."
-          ]
+            "Im Garten hat jedes Zeichen ein eigenes Beetfeld aus Erde. Am Ende des Worts steht eine Fahne.",
+            "Ein Beetfeld ohne Bambus heißt Lücke. Auch eine Lücke ist ein Zeichen. Das Wort „Lücke“ hat also ein Zeichen.",
+            "Das leere Wort hat gar kein Zeichen und kein Beetfeld. Der Panda steht sofort an der Fahne."
+          ],
+          "figure": {
+            "kind": "beds",
+            "words": [[], ["none"], ["pink", "none"]]
+          }
         },
         {
           "heading": "Die Sprache",

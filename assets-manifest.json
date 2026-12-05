@@ -3265,6 +3265,22 @@
         84.0,
         66.0
       ]
+    },
+    {
+      "path": "src/assets/sprites/end-flag.svg",
+      "origin": "hand-authored-svg-in-repository",
+      "role": "production",
+      "usage": "game-sprite",
+      "author": "Coding-Agent (Claude) im Auftrag des Projekts, Pandomat",
+      "created": "2026-12-05",
+      "rightsNote": "Eigenes Werk dieses Repositorys, ohne fremde Vorlagen oder Bilddaten; Lizenz: CC BY 4.0 (docs/legal/project-license.md).",
+      "description": "end-flag",
+      "sha256": "b82a40b7300d6c4b0f295c059d24427ca2f538659bb4035e65c4273f834deea9",
+      "sizeBytes": 666,
+      "dimensionsViewBox": [
+        51.0,
+        85.0
+      ]
     }
   ]
 }

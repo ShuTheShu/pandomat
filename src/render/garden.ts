@@ -138,6 +138,16 @@ export function sandTone(cell: Cell): number {
   return pick(SAND_TONES, gardenHash(3, cell.x, cell.y), SAND_TONES[0])
 }
 
+/** Grass around a bed (PD-072): only the beds of the symbols are soil, the rest is not the word. */
+const GRASS_TONES = [0xa9c97c, 0xa4c576, 0xaecd83, 0x9fc071] as const
+
+export function grassTone(cell: Cell): number {
+  return pick(GRASS_TONES, gardenHash(3, cell.x, cell.y), GRASS_TONES[0])
+}
+
+/** Soil of the bed of one symbol (PD-072): a dark rim and a lighter inside with two furrows. */
+export const BED_SOIL = { rim: 0x6f4b2e, inside: 0x8a6342, furrow: 0x5f3f25 } as const
+
 /**
  * A patch of decoration: what grows or lies together in one part of the garden. The themes are
  * ordered from the calmest; lower decoration levels use only the first ones. `kinds` are weights.

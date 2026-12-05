@@ -228,8 +228,8 @@
     "source": "4a1ad78a"
   },
   "terms/luecke/text": {
-    "text": "A square in the bed without bamboo. A gap is a symbol too. A word made of one gap is not the empty word.",
-    "source": "f512c305"
+    "text": "A bed of soil without bamboo. A gap is a symbol too. A word made of one gap is not the empty word.",
+    "source": "cad9c683"
   },
   "terms/akzeptor/term": {
     "text": "Acceptor",
@@ -276,8 +276,8 @@
     "source": "fc0e3d3f"
   },
   "terms/leeres-wort/text": {
-    "text": "A word without a single symbol, not even a gap. The panda is at the end of the word straight away. That is why the start state decides.",
-    "source": "0e55a2b4"
+    "text": "A word without a single symbol, not even a gap. In the garden it has no bed of soil: the panda stands at the flag straight away. That is why the start state decides.",
+    "source": "fdb70608"
   },
   "terms/fangzustand/term": {
     "text": "Trap state (trap)",

@@ -15,11 +15,20 @@ import {
   type PawMark,
   type SpritePlacement,
 } from './layout'
-import { dressPlacement, gardenSeed, groundDecor, sandTone, sizeSeed, type GardenLook } from './garden'
+import {
+  BED_SOIL,
+  dressPlacement,
+  gardenSeed,
+  grassTone,
+  groundDecor,
+  sandTone,
+  sizeSeed,
+  type GardenLook,
+} from './garden'
 import { spriteUrl, urlOf } from './sprite-urls'
 import type { PandaOutfit } from '../core/outfits'
 import type { GardenStyle } from '../core/garden-style'
-import { PANDA_IDS, SAND_GRAIN_FILE, SPRITE_FILES, type SpriteId } from './sprites'
+import { PANDA_IDS, SAND_GRAIN_FILE, SPRITE_FILES, SPRITE_METRICS, type SpriteId } from './sprites'
 
 const easeInOut = (k: number): number => (k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2)
 
@@ -76,6 +85,17 @@ export interface RendererState {
    * their shapes; without it the world size.
    */
   readonly gardenSeed?: string
+  /**
+   * An acceptor bed (PD-072): the row of the word and its number of symbols. Drawn as grass, a bed
+   * of soil under each symbol and a flag on the end-of-word cell. A bed has no wrap (the rock breaks
+   * the ring), so neither ghosts nor the dashed wrap line are drawn.
+   */
+  readonly bed?: BedOutline
+}
+
+export interface BedOutline {
+  readonly row: number
+  readonly symbols: number
 }
 
 /** Textures of the given sprites in one outfit (PD-042); objects are the same in every outfit. */
@@ -110,6 +130,8 @@ export class WorldRenderer {
   private readonly ground = new Graphics()
   private readonly grain: TilingSprite
   private readonly decor = new Container()
+  /** Beds of the symbols and the end flag of an acceptor bed (PD-072). */
+  private readonly bedMarks = new Container()
   /** What the ground was drawn for (size, seed, decoration level): it depends on nothing else. */
   private groundKey: string | undefined
   /** „Garten“ in the settings (PD-068). */
@@ -153,7 +175,15 @@ export class WorldRenderer {
     this.shownOutfit = outfit
     this.grain = new TilingSprite({ texture: grain, tileScale: { x: GRAIN_SCALE, y: GRAIN_SCALE } })
     this.grain.position.set(TILE, TILE)
-    this.root.addChild(this.ground, this.grain, this.decor, this.grid, this.markGraphic, this.trailGraphic)
+    this.root.addChild(
+      this.ground,
+      this.grain,
+      this.bedMarks,
+      this.decor,
+      this.grid,
+      this.markGraphic,
+      this.trailGraphic,
+    )
     for (const id of LAYER_ORDER) {
       const layer = new Container()
       this.layers.set(id, layer)
@@ -542,10 +572,11 @@ export class WorldRenderer {
   private drawGround(): void {
     const state = this.state
     if (state === undefined) return
-    const { world, gridVisible } = state
+    const { world, gridVisible, bed } = state
     const board = boardSize(world, TILE, true)
     const look = this.look()
-    const groundKey = `${world.width}x${world.height}:${look.seed}:${look.style.decor}`
+    const bedKey = bed === undefined ? '' : `${String(bed.row)}/${String(bed.symbols)}`
+    const groundKey = `${world.width}x${world.height}:${look.seed}:${look.style.decor}:${bedKey}`
     // Sand tones, grain and decoration depend only on these (PD-067, PD-068): drawn once for them.
     if (groundKey !== this.groundKey) {
       this.groundKey = groundKey
@@ -554,11 +585,18 @@ export class WorldRenderer {
       g.rect(0, 0, board.width, board.height).fill({ color: COLORS.margin })
       for (let y = 0; y < world.height; y++)
         for (let x = 0; x < world.width; x++)
-          g.rect((x + 1) * TILE, (y + 1) * TILE, TILE, TILE).fill({ color: sandTone({ x, y }) })
+          g.rect((x + 1) * TILE, (y + 1) * TILE, TILE, TILE).fill({
+            color: bed === undefined ? sandTone({ x, y }) : grassTone({ x, y }),
+          })
       this.grain.width = world.width * TILE
       this.grain.height = world.height * TILE
+      // The sand grain belongs to sand; a bed lies in grass.
+      this.grain.visible = bed === undefined
+      this.drawBed(bed)
       for (const child of this.decor.removeChildren()) child.destroy()
       for (const d of groundDecor(world, TILE, look)) {
+        // Nothing lies on the row of the bed: its cells are the word, and only they.
+        if (bed !== undefined && Math.abs(d.cy - (bed.row + 0.5) * TILE) < TILE / 2 + d.size / 2) continue
         const sprite = new Sprite(this.textures[d.sprite])
         sprite.anchor.set(0.5)
         sprite.position.set(d.cx + TILE, d.cy + TILE)
@@ -575,6 +613,8 @@ export class WorldRenderer {
       for (let y = 0; y <= world.height + 2; y++) grid.moveTo(0, y * TILE).lineTo(board.width, y * TILE)
       grid.stroke({ width: 1.5, color: COLORS.grid, alpha: 0.7 })
     }
+    // A bed does not wrap (the rock breaks the ring): no wrap line.
+    if (bed !== undefined) return
     // Dashed board edge: marks the wrap line without suggesting a wall.
     const x0 = TILE
     const y0 = TILE
@@ -592,13 +632,46 @@ export class WorldRenderer {
     grid.stroke({ width: 3, color: COLORS.edge, alpha: 0.85 })
   }
 
+  /**
+   * The bed of every symbol and the flag on the end-of-word cell (PD-072), so the word is exactly the
+   * soil beds: the empty word has none, a word of one gap has one empty bed.
+   */
+  private drawBed(bed: BedOutline | undefined): void {
+    for (const child of this.bedMarks.removeChildren()) child.destroy()
+    if (bed === undefined) return
+    const soil = new Graphics()
+    const y = (bed.row + 1) * TILE
+    for (let x = 0; x < bed.symbols; x++) {
+      const left = (x + 1) * TILE
+      soil.roundRect(left + 4, y + 4, TILE - 8, TILE - 8, 12).fill({ color: BED_SOIL.rim })
+      soil.roundRect(left + 9, y + 9, TILE - 18, TILE - 18, 8).fill({ color: BED_SOIL.inside })
+      for (const k of [0.4, 0.62])
+        soil
+          .moveTo(left + 15, y + k * TILE)
+          .lineTo(left + TILE - 15, y + k * TILE)
+          .stroke({ width: 2, color: BED_SOIL.furrow, alpha: 0.45 })
+    }
+    this.bedMarks.addChild(soil)
+    const m = SPRITE_METRICS['end-flag']
+    const flag = new Sprite(this.textures['end-flag'])
+    flag.anchor.set(1, 1)
+    flag.width = m.widthOfCell * TILE
+    flag.height = m.widthOfCell * m.aspect * TILE
+    // At the right edge of the end-of-word cell, standing on its lower part.
+    flag.position.set((bed.symbols + 2) * TILE - TILE * 0.06, y + TILE * 0.9)
+    this.bedMarks.addChild(flag)
+  }
+
   private drawPlacements(placements: readonly SpritePlacement[]): void {
     for (const layer of this.layers.values()) {
       for (const child of layer.removeChildren()) child.destroy()
     }
     this.drawn = []
     const look = this.look()
+    const bed = this.state?.bed !== undefined
     for (const layout of placements) {
+      // A bed does not wrap: no faded neighbours at its edges (PD-072).
+      if (bed && layout.ghost) continue
       // The shapes and sides of the garden style (PD-068); the layout itself knows none of them.
       const p = dressPlacement(layout, look, TILE)
       const sprite = new Sprite(this.textures[p.sprite])

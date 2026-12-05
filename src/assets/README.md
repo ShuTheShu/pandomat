@@ -4,7 +4,7 @@ Original sprites and icons; every file has a provenance entry in `assets-manifes
 
 ## Sprites (`sprites/`)
 
-166 SVG files (soft flat cartoon, outline color `#3b2f2a`), without external references, scripts or embedded raster images. Each file has a tight `viewBox`, so that the width equals the visible width; the standard sizes per cell are in `src/render/sprites.ts` and are checked against the style guide in `src/render/layout.test.ts`.
+186 SVG files (soft flat cartoon, outline color `#3b2f2a`), without external references, scripts or embedded raster images. Each file has a tight `viewBox`, so that the width equals the visible width; the standard sizes per cell are in `src/render/sprites.ts` and are checked against the style guide in `src/render/layout.test.ts`.
 
 | Files | Content |
 |---|---|
@@ -12,6 +12,7 @@ Original sprites and icons; every file has a provenance entry in `assets-manifes
 | `blossom.svg` | „Bambus“ (bamboo), the default kind "pink" (PD-041; the code keeps the name `blossom`) |
 | `blossom-white.svg` | „Goldener Bambus“ (golden bamboo), the kind "white", same size (PD-012, PD-041) |
 | `rock.svg` | Rock with moss, fits into one cell |
+| `end-flag.svg` | Flag on the end-of-word cell of an acceptor bed (PD-072); scenery, not a game object |
 | `bonsai.svg` | Bonsai in a terracotta pot |
 
 All panda views of one outfit share the same `viewBox` (identical size when turning). Provenance per file: [`docs/legal/asset-licenses.md`](../../docs/legal/asset-licenses.md).

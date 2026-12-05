@@ -49,7 +49,14 @@ export type BonsaiSpriteId = (typeof BONSAI_SPRITES)[number]
 export type DecorSpriteId = (typeof DECOR_SPRITES)[number]
 
 export type SpriteId =
-  PandaSpriteId | 'blossom' | 'blossom-white' | RockSpriteId | BonsaiSpriteId | DecorSpriteId
+  | PandaSpriteId
+  | 'blossom'
+  | 'blossom-white'
+  | RockSpriteId
+  | BonsaiSpriteId
+  | DecorSpriteId
+  /** The end of the word in a bed (PD-072): scenery, never a game object. */
+  | 'end-flag'
 
 export function pandaSpriteId(view: PandaView, pose: PandaPose): PandaSpriteId {
   return pose === 'idle' ? `panda-${view}` : `panda-${view}-${pose}`
@@ -117,6 +124,8 @@ export const SPRITE_METRICS: Readonly<Record<SpriteId, SpriteMetrics>> = {
   'bonsai-azalea': { widthOfCell: 0.82, aspect: 90 / 88, guideline: BONSAI_RANGE, footY: 86 / 90 },
   'bonsai-ginkgo': { widthOfCell: 0.76, aspect: 96 / 80, guideline: BONSAI_RANGE, footY: 92 / 96 },
   ...(Object.fromEntries(DECOR_SPRITES.map((id) => [id, DECOR])) as Record<DecorSpriteId, SpriteMetrics>),
+  // Tall and thin at the right edge of the end-of-word cell, so the panda standing there hides little.
+  'end-flag': { widthOfCell: 0.4, aspect: 85 / 51, guideline: [0.34, 0.46] },
 }
 
 /**
@@ -143,6 +152,7 @@ export const SPRITE_FILES: Readonly<Record<SpriteId, string>> = {
   ...(Object.fromEntries(PANDA_IDS.map((id) => [id, id])) as Record<PandaSpriteId, string>),
   blossom: 'blossom',
   'blossom-white': 'blossom-white',
+  'end-flag': 'end-flag',
   ...(Object.fromEntries(
     [...ROCK_SPRITES, ...BONSAI_SPRITES, ...DECOR_SPRITES].map((id) => [id, id]),
   ) as Record<RockSpriteId | BonsaiSpriteId | DecorSpriteId, string>),

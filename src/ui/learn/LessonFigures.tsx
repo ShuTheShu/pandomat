@@ -12,15 +12,17 @@ import {
 } from '../../core/lesson'
 import { ACTIONS, type ActionId } from '../../core/types'
 import type { PandaSpriteId } from '../../render/sprites'
-import { formatDiagnostic, t, type MessageKey } from '../../i18n'
+import { formatDiagnostic, t, tPlural, type MessageKey } from '../../i18n'
 import { useSimulation } from '../../state/hooks'
 import { createLessonPlay } from '../../state/lessons'
 import { SPRITE_URLS } from '../../render/sprite-urls'
 import { usePandaSprite } from '../panda-sprite'
 import { ACTION_ICONS, Icon, type IconName } from '../icons'
+import { wordText } from '../program/acceptor-labels'
 import { actionLabel } from '../program/labels'
 import { SimulationWorldPane } from '../simulation/SimulationWorldPane'
 import '../styles/world-editor.css'
+import '../styles/acceptor.css'
 
 /** Objects as pictures; the panda wears the chosen outfit (PD-042) and is filled in by `Figure`. */
 const OBJECT_SPRITES = {
@@ -69,6 +71,9 @@ const FACING = [
   { sprite: 'panda-south', label: 'lesson.figure.facing.south', mirror: false },
   { sprite: 'panda-east', label: 'lesson.figure.facing.west', mirror: true },
 ] as const satisfies readonly { sprite: PandaSpriteId; label: MessageKey; mirror: boolean }[]
+
+/** Lesson beds show the first alphabet: „Lücke“ and „Bambus“. */
+const BED_ALPHABET = ['none', 'pink'] as const
 
 export function Figure({ figure }: { readonly figure: LessonFigure }) {
   const pandaSprite = usePandaSprite()
@@ -189,6 +194,43 @@ export function Figure({ figure }: { readonly figure: LessonFigure }) {
               <span>{t('lesson.figure.renameEnter')}</span>
             </li>
           </ol>
+        </figure>
+      )
+    case 'beds':
+      // The beds of the garden as pictures (PD-072): the empty word has no soil at all, a gap is an
+      // empty bed, and the flag marks the end of every word.
+      return (
+        <figure className="lesson-beds">
+          <figcaption className="lesson-controls-caption">{t('lesson.figure.bedsCaption')}</figcaption>
+          <ul className="lesson-beds-list">
+            {figure.words.map((word, i) => (
+              <li key={i}>
+                <p className="lesson-bed-name">
+                  <strong>{wordText(word, BED_ALPHABET)}</strong>{' '}
+                  <span className="muted">{tPlural('lesson.figure.symbolCount', word.length)}</span>
+                </p>
+                <div className="lesson-bed" aria-hidden="true">
+                  {word.map((symbol, x) => (
+                    <span key={x} className="lesson-bed-cell is-soil">
+                      {symbol !== 'none' && (
+                        <img className="lesson-bed-bamboo" src={SPRITE_URLS.blossom} alt="" />
+                      )}
+                      {x === 0 && <img className="lesson-bed-panda" src={pandaSprite('panda-east')} alt="" />}
+                    </span>
+                  ))}
+                  <span className="lesson-bed-cell is-end">
+                    <img className="lesson-bed-flag" src={SPRITE_URLS['end-flag']} alt="" />
+                    {word.length === 0 && (
+                      <img className="lesson-bed-panda" src={pandaSprite('panda-east')} alt="" />
+                    )}
+                  </span>
+                  <span className="lesson-bed-cell">
+                    <img className="lesson-bed-rock" src={SPRITE_URLS.rock} alt="" />
+                  </span>
+                </div>
+              </li>
+            ))}
+          </ul>
         </figure>
       )
     case 'facing':

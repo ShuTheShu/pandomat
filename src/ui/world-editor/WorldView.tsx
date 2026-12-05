@@ -13,7 +13,13 @@ import {
 import { GardenSeedContext } from './garden-seed'
 import type { StepAnimation } from '../../state/simulation'
 import type { PawMark } from '../../render/layout'
-import { TILE, WorldRenderer, type Camera, type PandaEmote } from '../../render/world-renderer'
+import {
+  TILE,
+  WorldRenderer,
+  type BedOutline,
+  type Camera,
+  type PandaEmote,
+} from '../../render/world-renderer'
 import { Icon } from '../icons'
 import { describeCell } from './describe'
 import { isZoomWheel, useWheelHint, WheelHint } from '../wheel-hint'
@@ -50,6 +56,8 @@ export interface WorldViewProps {
   readonly describe?: (world: World, cell: Cell) => string
   /** What the garden look is chosen for (PD-068); defaults to the level of the page. */
   readonly gardenSeed?: string
+  /** An acceptor bed (PD-072): its row and number of symbols; drawn as soil beds and a flag. */
+  readonly bed?: BedOutline | undefined
 }
 
 let gestureCounter = 0
@@ -77,6 +85,7 @@ export function WorldView(props: WorldViewProps) {
     emote,
     mark,
     describe = describeCell,
+    bed,
   } = props
   const hostRef = useRef<HTMLDivElement>(null)
   const rendererRef = useRef<WorldRenderer | undefined>(undefined)
@@ -138,6 +147,8 @@ export function WorldView(props: WorldViewProps) {
   // By value: a new object with the same cell must not restart the scene (and cancel an animation).
   const markX = mark?.x
   const markY = mark?.y
+  const bedRow = bed?.row
+  const bedSymbols = bed?.symbols
   useEffect(() => {
     const renderer = rendererRef.current
     if (!ready || renderer === undefined) return
@@ -148,6 +159,9 @@ export function WorldView(props: WorldViewProps) {
       ...(emote === undefined ? {} : { emote }),
       ...(markX === undefined || markY === undefined ? {} : { mark: { x: markX, y: markY } }),
       ...(gardenSeed === undefined ? {} : { gardenSeed }),
+      ...(bedRow === undefined || bedSymbols === undefined
+        ? {}
+        : { bed: { row: bedRow, symbols: bedSymbols } }),
     }
     // The caller passes an animation only while it belongs to the snapshot shown.
     const isNewAnimation = animation !== undefined && animation.id !== lastAnimation.current
@@ -179,6 +193,8 @@ export function WorldView(props: WorldViewProps) {
     markX,
     markY,
     gardenSeed,
+    bedRow,
+    bedSymbols,
   ])
 
   // After the step effect above, so the jump waits for the last step's animation.
