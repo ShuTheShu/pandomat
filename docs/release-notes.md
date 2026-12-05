@@ -4,6 +4,9 @@ The app is in German and, since PD-066, in English. UI labels are quoted exactly
 
 ## Unreleased
 
+### Clearer start into words and languages (2026-12-05)
+- **„Gehört das Wort dazu?“ (Does the word belong?)** in „Ja oder Nein? Von Hand“ (Yes or no? By hand) no longer shows an empty, "given" program with warnings, nor a debugger: there is no program in this level. The task line, the card „Deine Entscheidung“ (Your decision) and the help speak of judging words, not of reading a program.
+
 ### Decoration in patches, and more of it (2026-12-03)
 - **Patches instead of plain chance** (PD-069): pebbles, moss, a meadow, petals under a cherry tree and ginkgo leaves each gather in their own part of the garden, with a few loose pebbles between them.
 - **More decoration:** every level from „Wenig“ (a little) to „Sehr viel“ (lots) has more and larger pieces; „Sehr viel“ now really covers the ground.

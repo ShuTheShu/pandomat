@@ -2,7 +2,7 @@
 // program (find the bug, complete, build on it), what may change, the state limit, and for „Baue
 // weiter“ where the program came from with „Mit dem Beispielprogramm neu beginnen“ (ADR-097).
 import { useState } from 'react'
-import { taskType, type Level } from '../../core/types'
+import { judgesByHand, taskType, type Level } from '../../core/types'
 import { t, type MessageKey } from '../../i18n'
 import {
   restartWithExample,
@@ -30,6 +30,7 @@ const EDIT_KIND_TEXT = {
 const TYPE_TEXT = {
   build: 'task.type.build',
   predict: 'task.type.predict',
+  judge: 'task.type.judge',
   fix: 'task.type.fix',
   complete: 'task.type.complete',
   continue: 'task.type.continue',
@@ -40,6 +41,7 @@ const TYPE_TEXT = {
 export function taskTypeLabel(level: Level): string {
   const purpose = level.start?.purpose
   if (taskType(level) === 'build' && purpose !== undefined) return t(TYPE_TEXT[purpose])
+  if (judgesByHand(level)) return t(TYPE_TEXT.judge)
   return t(TYPE_TEXT[taskType(level)])
 }
 
@@ -82,7 +84,7 @@ export function StartBanner({
   const purpose = level.start?.purpose
   const icon = taskTypeIcon(level)
   const lines: string[] = []
-  if (type === 'predict') lines.push(t('task.banner.predict'))
+  if (type === 'predict') lines.push(t(judgesByHand(level) ? 'task.banner.judge' : 'task.banner.predict'))
   if (type === 'distinguish') lines.push(t('task.banner.distinguish'))
   if (purpose === 'fix') lines.push(t('task.banner.fix'))
   if (purpose === 'complete') lines.push(t('task.banner.complete'))

@@ -130,8 +130,8 @@ export function QuestionCard({ level, session, program, onDebug, onChooseCell }:
 
   return (
     <section className="question-card" aria-labelledby={headingId} data-guide="question">
-      <h2 id={headingId}>{t('question.cardHeading')}</h2>
-      <p className="muted">{tPlural('question.intro', questions.length)}</p>
+      <h2 id={headingId}>{t(given ? 'question.cardHeading' : 'question.cardHeadingByHand')}</h2>
+      <p className="muted">{tPlural(given ? 'question.intro' : 'question.introByHand', questions.length)}</p>
       {/* role="list": the list stays a list for screen readers without visible markers. */}
       <ol className="question-list" role="list">
         {questions.map((q, i) => {

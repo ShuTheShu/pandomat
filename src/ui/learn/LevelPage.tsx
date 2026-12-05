@@ -2,7 +2,7 @@
 // and graph), debugger on the selected test world. Direct-control levels (difficulty 0) have no
 // program: the learner steers the panda below the world. Level worlds are read-only here.
 import { useEffect, useState } from 'react'
-import { levelMode, taskType } from '../../core/types'
+import { judgesByHand, levelMode, taskType } from '../../core/types'
 import { t, type MessageKey } from '../../i18n'
 import {
   demo,
@@ -352,40 +352,51 @@ function LevelWorkspace({
       </main>
     )
   }
+  // „Gehört das Wort dazu?“ without a program (L61): no program, no debugger, only the words
+  // and the questions; an empty "given" program with warnings confused testers.
+  const byHand = judgesByHand(level)
   if (wide) {
+    const questionCard = questionsBeside && (
+      <QuestionCard
+        level={level}
+        session={session}
+        program={program}
+        onDebug={() => {
+          simulation.getState().reset()
+          onDebug()
+        }}
+        onChooseCell={() => {
+          // Keyboard way to the same answer as a tap: arrow keys and Enter on the world (ADR-104).
+          document.querySelector<HTMLElement>('.level-stage .world-panel .world-canvas')?.focus()
+        }}
+      />
+    )
     return (
       <main className="sandbox sandbox-wide level-page" id="main">
         {header}
         <div className="sandbox-grid">
           <div className="sandbox-column">{stage}</div>
-          <section className="sandbox-program" aria-labelledby="program-heading">
-            <h2 id="program-heading">{t('sandbox.programHeading')}</h2>
-            {stepGuide}
-            <Tabs
-              levelId={levelId}
-              views={['table', 'graph']}
-              current={programView}
-              label="sandbox.programViews"
-            />
-            {programs(programView)}
-            {questionsBeside && (
-              <QuestionCard
-                level={level}
-                session={session}
-                program={program}
-                onDebug={() => {
-                  simulation.getState().reset()
-                  onDebug()
-                }}
-                onChooseCell={() => {
-                  // Keyboard way to the same answer as a tap: arrow keys and Enter on the world (ADR-104).
-                  document.querySelector<HTMLElement>('.level-stage .world-panel .world-canvas')?.focus()
-                }}
+          {byHand ? (
+            <div className="sandbox-program">
+              {stepGuide}
+              {questionCard}
+            </div>
+          ) : (
+            <section className="sandbox-program" aria-labelledby="program-heading">
+              <h2 id="program-heading">{t('sandbox.programHeading')}</h2>
+              {stepGuide}
+              <Tabs
+                levelId={levelId}
+                views={['table', 'graph']}
+                current={programView}
+                label="sandbox.programViews"
               />
-            )}
-          </section>
+              {programs(programView)}
+              {questionCard}
+            </section>
+          )}
         </div>
-        {!runLocked && (
+        {!runLocked && !byHand && (
           <DebuggerPanel
             simulation={simulation}
             program={shownProgram}
@@ -402,16 +413,16 @@ function LevelWorkspace({
   return (
     <main className="sandbox sandbox-narrow level-page" id="main">
       {header}
-      <Tabs levelId={levelId} views={LEVEL_VIEWS} current={view} label="level.views" />
+      {!byHand && <Tabs levelId={levelId} views={LEVEL_VIEWS} current={view} label="level.views" />}
       {stepGuide}
-      {view === 'task' && stage}
-      {(view === 'table' || view === 'graph') && (
+      {(view === 'task' || byHand) && stage}
+      {!byHand && (view === 'table' || view === 'graph') && (
         <section className="sandbox-program" aria-labelledby="program-heading">
           <h2 id="program-heading">{t(VIEW_LABELS[view])}</h2>
           {programs(view)}
         </section>
       )}
-      {view === 'debugger' && (
+      {!byHand && view === 'debugger' && (
         <div className="debugger-view">
           <SimulationWorldPane
             simulation={simulation}

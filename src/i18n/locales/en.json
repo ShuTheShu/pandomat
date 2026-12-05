@@ -1491,6 +1491,7 @@
     "type": {
       "build": "Build a program",
       "predict": "What happens?",
+      "judge": "Does the word belong?",
       "fix": "Find the bug",
       "complete": "Complete the program",
       "continue": "Keep building",
@@ -1506,6 +1507,7 @@
       "maxStatesOne": "Do it with a single state.",
       "noSplit": "Split the actions up by hand. The button for it is missing here on purpose.",
       "predict": "Read the program. Say beforehand what the panda will do. Then you check it.",
+      "judge": "There is no program here. Look at each word and say yes or no. Then you check all your answers.",
       "distinguish": "Here are two automata. Do they always say the same thing? Or can you find a word for which they give different answers?"
     },
     "editKind": {
@@ -1528,9 +1530,12 @@
   },
   "question": {
     "cardHeading": "Your prediction",
+    "cardHeadingByHand": "Your decision",
     "garden": "Garden {n}: “{world}”",
     "intro_one": "Answer the question. Then press “Check”. Only then does the panda start.",
     "intro_other": "Answer all {count} questions. Then you check them together. Only then does the panda start.",
+    "introByHand_one": "Answer the question. Then press “Check”.",
+    "introByHand_other": "Answer all {count} questions. Then you check them together.",
     "kind": {
       "endCell": "Which square is the panda on at the end in “{world}”?",
       "endFacing": "Which way is the panda facing at the end in “{world}”?",
