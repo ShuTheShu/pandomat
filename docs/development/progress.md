@@ -43,9 +43,25 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | Garden look: sand, shapes, decoration | Done (2026-12-03) for the web version (round 1 of the owner's choice); round 2 of proposals open | Log "A garden with more than one look"; branch `feat/garden-visuals`; PD-067, ADR-129 |
 | Garden style in the settings | Done (2026-12-03) for the web version; the owner still chooses the default decoration level | Log "Choosing how varied the garden looks"; branch `feat/garden-settings`; PD-068, ADR-130 |
 | Decoration in themed patches | Done (2026-12-03) for the web version; default level still open | Log "Decoration in patches"; branch `feat/garden-decor-patches`; PD-069, ADR-131 |
+| Clearer start into acceptors | Done (2026-12-05) for the web version; a new test with the tester open | Log "A clearer start into words and languages"; branch `feat/acceptor-intro-clarity`; PD-070–PD-073, ADR-132 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-12-05 – A clearer start into words and languages (PD-070–PD-073, ADR-132)
+
+**Reason:** a tester without a computing background was confused by the start of chapter 9: the rules of the first acceptor looked different from every program before, and the empty word could not be told from a word of one empty square. The owner chose the fixes after a visual mock-up.
+
+**Done (branch `feat/acceptor-intro-clarity`, commits `f6943de`–`58e038f`):**
+- L61 „Ja oder Nein? Von Hand“ no longer shows an empty "given" program, a debugger or reading-program texts (`judgesByHand`); answering a word question moves on to the next open question and its bed.
+- New order (PD-071): L33 → L61 (revision 2, the bridge level's language, "Beispielwörter" instead of test gardens) → L35 (first acceptor, same language) → L34; lessons and concepts moved; the card „Neu in diesem Level“ opens L35.
+- „Lücke“ instead of „leer“ for the symbol `none`, „leeres Wort“ spelled out (PD-070); glossary term „Lücke“.
+- Beds of soil per symbol and an end flag (`end-flag.svg`) in acceptor gardens, no ghosts, wrap line, grid or decoration on the word row (PD-072); the lesson figure `beds` in L61; render-lab cases `bed-empty`, `bed-bamboo-gap` with new pixel baselines.
+- Acceptor rules „Ausführlich“ by default and „Kurz“ as a choice from L34 on, „Als Standard verwenden“, a settings choice, the lesson figure `ruleLayouts` (PD-073, ADR-132).
+
+**Verification (Windows 11):** `pnpm check` green (158 test files, 2039 tests, 1 skipped as before; licenses OK); `pnpm test:coverage` 93.79 % statements, 91.62 % branches; `pnpm build` green; `python tools/validate_bundle.py` green (132 ADRs). `e2e/acceptors.spec.ts` green in all five browser projects (30 runs, axe included); `e2e/visual.spec.ts` green with two new baselines (`bed-empty`, `bed-bamboo-gap`, looked at), all existing baselines unchanged. Documentation screenshots recaptured: none of them shows an acceptor; `start.png` and `level-solved.png` differed only in the phase of an animation and were kept. Full `pnpm exec playwright test`: exit code 0, 651 passed, 310 skipped (pixel tests run on chromium-desktop only); three WebKit tests passed only on retry.
+
+**Open:** a new test with the tester; the version on the start page (owner request of 2026-12-05) follows separately. Three WebKit E2E tests (`pwa.spec.ts:36`, `task-types.spec.ts:26`, `tester-feedback.spec.ts:80`) take 17–24 s alone and time out under full parallel load without retries; the same on `main` (`e27e442`), so not caused by this branch – a longer timeout or fewer WebKit workers is a follow-up.
 
 ### 2026-12-03 – Upright decoration and the start page garden (PD-069, ADR-131)
 
