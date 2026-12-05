@@ -45,7 +45,8 @@ describe('WordsEditor: example words (PD-012)', () => {
     const { state } = renderWords(acceptorLevel)
     expect(screen.getByRole('heading', { name: 'Beispielwörter (2 von höchstens 63)' })).toBeVisible()
     const items = within(list()).getAllByRole('listitem')
-    expect(within(items[0] ?? list()).getByText('leeres Wort')).toBeInTheDocument()
+    // Spelled out, not „(leer)“, so it is never mistaken for the symbol „Lücke“ (PD-070).
+    expect(within(items[0] ?? list()).getAllByText('leeres Wort')).not.toHaveLength(0)
     expect(within(items[0] ?? list()).getByText('Hauptwort')).toBeVisible()
     expect(screen.getByRole('combobox', { name: 'Erwartetes Urteil für Wort 1' })).toHaveValue('accept')
     expect(screen.getByRole('combobox', { name: 'Erwartetes Urteil für Wort 2' })).toHaveValue('reject')
@@ -75,16 +76,16 @@ describe('WordsEditor: example words (PD-012)', () => {
     const removeLast = screen.getByRole('button', { name: 'Letztes Zeichen löschen' })
     expect(removeLast).toBeDisabled()
     fireEvent.click(screen.getByRole('button', { name: 'Bambus anhängen' }))
-    fireEvent.click(screen.getByRole('button', { name: 'leer anhängen' }))
-    fireEvent.click(screen.getByRole('button', { name: 'leer anhängen' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Lücke anhängen' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Lücke anhängen' }))
     fireEvent.click(removeLast)
-    expect(screen.getByText('Bambus, leer')).toBeInTheDocument()
+    expect(screen.getByText('Bambus, Lücke')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Als Ja-Wort hinzufügen' }))
     expect(words(state.level).at(-1)).toEqual(['pink none', 'accept'])
     expect(state.level.acceptor?.words.at(-1)?.id).toBe('w3')
     // The draft starts over after adding.
     expect(removeLast).toBeDisabled()
-    fireEvent.click(screen.getByRole('button', { name: 'leer anhängen' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Lücke anhängen' }))
     fireEvent.click(screen.getByRole('button', { name: 'Als Nein-Wort hinzufügen' }))
     expect(words(state.level).at(-1)).toEqual(['none', 'reject'])
   })
@@ -102,7 +103,7 @@ describe('WordsEditor: example words (PD-012)', () => {
     const blossom = screen.getByRole('button', { name: 'Bambus anhängen' })
     for (let i = 0; i < 40; i++) fireEvent.click(blossom)
     expect(blossom).toBeDisabled()
-    expect(screen.getByRole('button', { name: 'leer anhängen' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Lücke anhängen' })).toBeDisabled()
     fireEvent.click(screen.getByRole('button', { name: 'Letztes Zeichen löschen' }))
     expect(blossom).toBeEnabled()
   })
@@ -124,7 +125,7 @@ describe('WordsEditor: alphabet, help stage and notation', () => {
     expect(upTo).toHaveValue('3')
     fireEvent.change(upTo, { target: { value: '1' } })
     fireEvent.click(screen.getByRole('button', { name: 'Fehlende Wörter ergänzen' }))
-    // „leer“ and „golden“ are new and wait for their verdict as „Nein“.
+    // „Lücke“ and „golden“ are new and wait for their verdict as „Nein“.
     expect(words(state.level)).toEqual([
       ['', 'accept'],
       ['pink', 'reject'],

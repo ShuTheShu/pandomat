@@ -1780,8 +1780,8 @@
     "source": "7c1373d3"
   },
   "levels/L33-ja-oder-nein/metadata/description": {
-    "text": "In front of you is a bed. Each square is empty or has a bamboo. Behind it there is a rock. Walk up to just before the rock without harvesting anything. If there was at least one bamboo on the way, you face up at the end. If there was no bamboo in the bed, you face down.",
-    "source": "f43c8a82"
+    "text": "In front of you is a bed. Each square has a bamboo, or it is a gap. Behind it there is a rock. Walk up to just before the rock without harvesting anything. If there was at least one bamboo on the way, you face up at the end. If there was no bamboo in the bed, you face down.",
+    "source": "7c6cab3c"
   },
   "levels/L33-ja-oder-nein/testCases/main/name": {
     "text": "Main garden",
@@ -1888,8 +1888,8 @@
     "source": "4fc9b70e"
   },
   "levels/L34-das-erste-zeichen/hints/2": {
-    "text": "In “Start” the answer at the end of the word is No, because then the word was empty.",
-    "source": "db3a27dd"
+    "text": "In “Start” the answer at the end of the word is No, because then it was the empty word.",
+    "source": "df20c6be"
   },
   "levels/L36-das-letzte-zeichen/metadata/title": {
     "text": "The last symbol",
@@ -1912,8 +1912,8 @@
     "source": "b893f5f2"
   },
   "levels/L36-das-letzte-zeichen/hints/2": {
-    "text": "Two states: “Last empty” and “Last bamboo”. Each symbol decides the next state.",
-    "source": "24f0b6cf"
+    "text": "Two states: “Last gap” and “Last bamboo”. Each symbol decides the next state.",
+    "source": "2414c330"
   },
   "levels/L37-gerade-bluetenzahl/metadata/title": {
     "text": "An even number of bamboos",
@@ -1936,8 +1936,8 @@
     "source": "5eb923f3"
   },
   "levels/L37-gerade-bluetenzahl/hints/1": {
-    "text": "Two states: “even” and “odd”. Every bamboo switches the state, an empty square doesn’t.",
-    "source": "ac0bc707"
+    "text": "Two states: “even” and “odd”. Every bamboo switches the state, a gap doesn’t.",
+    "source": "9e3c346a"
   },
   "levels/L37-gerade-bluetenzahl/hints/2": {
     "text": "The empty word has zero bamboos. That’s why the start is “even” and a yes state.",
@@ -1980,16 +1980,16 @@
     "source": "f119eadb"
   },
   "levels/L38-keine-zwei-luecken/metadata/description": {
-    "text": "Your automaton says Yes if there are never two empty squares right next to each other. As soon as two gaps come one after the other, the No is certain.",
-    "source": "e137637d"
+    "text": "Your automaton says Yes if there are never two gaps right next to each other. As soon as two gaps come one after the other, the No is certain.",
+    "source": "08dad37b"
   },
   "levels/L38-keine-zwei-luecken/metadata/story": {
     "text": "Two gaps side by side? Then all is lost.",
     "source": "89739bbf"
   },
   "levels/L38-keine-zwei-luecken/hints/0": {
-    "text": "Remember: was the last square empty?",
-    "source": "aa39b4a2"
+    "text": "Remember: was the last symbol a gap?",
+    "source": "c0d97f71"
   },
   "levels/L38-keine-zwei-luecken/hints/1": {
     "text": "After two gaps nothing can help any more. Build a trap: a state you can never get out of again.",
@@ -2020,8 +2020,8 @@
     "source": "81c64452"
   },
   "levels/L39-nur-blueten/hints/2": {
-    "text": "Give the state only one rule: on bamboo it stays where it is. There is no rule for “empty”.",
-    "source": "ad34db22"
+    "text": "Give the state only one rule: on bamboo it stays where it is. There is no rule for “gap”.",
+    "source": "3b482895"
   },
   "levels/L40-genau-zwei-blueten/metadata/title": {
     "text": "Exactly two bamboos",
@@ -2108,12 +2108,12 @@
     "source": "e01c123b"
   },
   "levels/L41-abwechselnd/metadata/description": {
-    "text": "Your automaton says Yes if bamboo and empty square always take turns. Two equal symbols next to each other give a No.",
-    "source": "665c2f9d"
+    "text": "Your automaton says Yes if bamboo and gap always take turns. Two equal symbols next to each other give a No.",
+    "source": "ff4e8e95"
   },
   "levels/L41-abwechselnd/metadata/story": {
-    "text": "Bamboo, empty, bamboo, empty – always taking turns.",
-    "source": "42b6dad5"
+    "text": "Bamboo, gap, bamboo, gap – always taking turns.",
+    "source": "f8e34c43"
   },
   "levels/L41-abwechselnd/hints/0": {
     "text": "Remember the last symbol.",
@@ -2176,8 +2176,8 @@
     "source": "060a792a"
   },
   "levels/L43-eine-weisse-dabei/metadata/description": {
-    "text": "Now the alphabet has three symbols: empty, green and golden. Your automaton says Yes if at least one golden bamboo grows in the bed. That’s why the table has one more column.",
-    "source": "568e5e66"
+    "text": "Now the alphabet has three symbols: gap, green and golden. Your automaton says Yes if at least one golden bamboo grows in the bed. That’s why the table has one more column.",
+    "source": "d6fe95bf"
   },
   "levels/L43-eine-weisse-dabei/metadata/story": {
     "text": "Three symbols! Now reading gets more colourful.",
@@ -2192,16 +2192,16 @@
     "source": "7006f9a0"
   },
   "levels/L43-eine-weisse-dabei/hints/2": {
-    "text": "In “Searching” you stay put on empty and green. On golden you go to “Found”.",
-    "source": "2728dec8"
+    "text": "In “Searching” you stay put on gap and green. On golden you go to “Found”.",
+    "source": "f0812a35"
   },
   "levels/L44-nach-weiss-kein-rosa/metadata/title": {
     "text": "No green after golden",
     "source": "5b12cfce"
   },
   "levels/L44-nach-weiss-kein-rosa/metadata/description": {
-    "text": "Your automaton says Yes if no green bamboo comes after a golden bamboo. Empty squares may be anywhere.",
-    "source": "4185a585"
+    "text": "Your automaton says Yes if no green bamboo comes after a golden bamboo. Gaps may be anywhere.",
+    "source": "5686a087"
   },
   "levels/L44-nach-weiss-kein-rosa/metadata/story": {
     "text": "After a golden bamboo I don’t want to see any more green.",
@@ -2224,16 +2224,16 @@
     "source": "45561c05"
   },
   "levels/L45-keine-gleichen-nachbarn/metadata/description": {
-    "text": "Your automaton says Yes if there are never two bamboos of the same kind right next to each other. Two empty squares next to each other are allowed.",
-    "source": "5e945c93"
+    "text": "Your automaton says Yes if there are never two bamboos of the same kind right next to each other. Two gaps next to each other are allowed.",
+    "source": "248e138d"
   },
   "levels/L45-keine-gleichen-nachbarn/metadata/story": {
     "text": "I don’t like two of the same bamboo next to each other.",
     "source": "36aa54ce"
   },
   "levels/L45-keine-gleichen-nachbarn/hints/0": {
-    "text": "Remember the kind of the last bamboo. An empty square separates them.",
-    "source": "add9648b"
+    "text": "Remember the kind of the last bamboo. A gap separates them.",
+    "source": "5c3c6f36"
   },
   "levels/L45-keine-gleichen-nachbarn/hints/1": {
     "text": "Three states: “clear”, “after green” and “after golden”. All of them are yes states.",
@@ -2264,7 +2264,7 @@
     "source": "378ca30a"
   },
   "levels/L46-zwei-mal-gerade/hints/2": {
-    "text": "Green only switches the first one, golden only the second. Empty squares change nothing.",
-    "source": "c6fd546c"
+    "text": "Green only switches the first one, golden only the second. Gaps change nothing.",
+    "source": "d8e1bc5a"
   }
 }

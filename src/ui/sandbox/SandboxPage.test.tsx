@@ -153,7 +153,7 @@ describe('BedPanel: the word to try (PD-012, concept §3.5)', () => {
     render(<SandboxPage view="world" />)
     expect(bed().word).toEqual(['pink', 'none', 'pink'])
     const symbols = within(screen.getByRole('group', { name: 'Zeichen anhängen' }))
-    await user.click(symbols.getByRole('button', { name: 'leer anhängen' }))
+    await user.click(symbols.getByRole('button', { name: 'Lücke anhängen' }))
     await user.click(symbols.getByRole('button', { name: 'Bambus anhängen' }))
     expect(bed().word).toEqual(['pink', 'none', 'pink', 'none', 'pink'])
     expect(screen.getByText(/Gelesen: 0 von 5 Zeichen\./)).toBeInTheDocument()
@@ -173,7 +173,7 @@ describe('BedPanel: the word to try (PD-012, concept §3.5)', () => {
     render(<SandboxPage view="world" />)
     const symbols = within(screen.getByRole('group', { name: 'Zeichen anhängen' }))
     expect(symbols.getByRole('button', { name: 'Bambus anhängen' })).toBeDisabled()
-    expect(symbols.getByRole('button', { name: 'leer anhängen' })).toBeDisabled()
+    expect(symbols.getByRole('button', { name: 'Lücke anhängen' })).toBeDisabled()
     expect(symbols.getByRole('button', { name: 'Letztes Zeichen löschen' })).toBeEnabled()
   })
 
@@ -184,7 +184,7 @@ describe('BedPanel: the word to try (PD-012, concept §3.5)', () => {
     const program = sandbox().program.getState().history.present
     await user.selectOptions(
       screen.getByRole('combobox', { name: 'Zeichen im Beet' }),
-      'leer, grün und golden',
+      'Lücke, grün und golden',
     )
     expect(bed().alphabet).toEqual(['none', 'pink', 'white'])
     const symbols = within(screen.getByRole('group', { name: 'Zeichen anhängen' }))
@@ -207,8 +207,8 @@ describe('BedPanel: the word to try (PD-012, concept §3.5)', () => {
     expect(bed().stage).toBe('classic')
     expect(sandbox().program.getState().history.present.automaton).toBe(program.automaton)
 
-    // Back to „leer und Bambus“: golden bamboo leaves the word.
-    await user.selectOptions(screen.getByRole('combobox', { name: 'Zeichen im Beet' }), 'leer und Bambus')
+    // Back to „Lücke und Bambus“: golden bamboo leaves the word.
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Zeichen im Beet' }), 'Lücke und Bambus')
     expect(bed().word).not.toContain('white')
   })
 })

@@ -828,8 +828,8 @@
     "source": "c61e47a0"
   },
   "lessons/L33-ja-oder-nein/sections/0/more/0": {
-    "text": "A bed is a row of squares. Each square is empty or has a bamboo.",
-    "source": "adfaf99c"
+    "text": "A bed is a row of squares. Each square has a bamboo, or it is a gap.",
+    "source": "8d2e31be"
   },
   "lessons/L35-irgendwo-eine-bluete/title": {
     "text": "An automaton that only reads",
@@ -916,8 +916,8 @@
     "source": "269d0cf0"
   },
   "lessons/L37-gerade-bluetenzahl/sections/1/paragraphs/0": {
-    "text": "A bed with no squares at all is a word too. Then the panda reads nothing at all.",
-    "source": "a6948aee"
+    "text": "With the empty word the panda reads nothing at all.",
+    "source": "c95b3bd8"
   },
   "lessons/L37-gerade-bluetenzahl/sections/1/paragraphs/1": {
     "text": "Then the answer depends only on the start state. By the way: zero is an even number!",
@@ -1028,8 +1028,8 @@
     "source": "f69fe171"
   },
   "lessons/L43-eine-weisse-dabei/sections/0/paragraphs/0": {
-    "text": "Until now there were two symbols: empty and bamboo. Now there are three: empty, green and golden.",
-    "source": "f365e8d4"
+    "text": "Until now there were two symbols: gap and bamboo. Now there are three: gap, green and golden.",
+    "source": "43907eb8"
   },
   "lessons/L43-eine-weisse-dabei/sections/0/paragraphs/1": {
     "text": "All the symbols together are called the alphabet. The table gets a column for each symbol.",
@@ -1296,30 +1296,42 @@
     "source": "0ff9488f"
   },
   "lessons/L61-von-hand/sections/1/heading": {
+    "text": "A gap or the empty word?",
+    "source": "42a72aeb"
+  },
+  "lessons/L61-von-hand/sections/1/paragraphs/0": {
+    "text": "A square without bamboo is called a gap. A gap is a symbol too. So the word “gap” has one symbol.",
+    "source": "d64cb95e"
+  },
+  "lessons/L61-von-hand/sections/1/paragraphs/1": {
+    "text": "The empty word has no symbol at all. The panda is at the end straight away. It is as short as a word can be.",
+    "source": "fbf52c55"
+  },
+  "lessons/L61-von-hand/sections/2/heading": {
     "text": "The language",
     "source": "9cf9c1c1"
   },
-  "lessons/L61-von-hand/sections/1/paragraphs/0": {
+  "lessons/L61-von-hand/sections/2/paragraphs/0": {
     "text": "In “Yes or no?” the panda said Yes if a bamboo grew somewhere.",
     "source": "cc7bfe49"
   },
-  "lessons/L61-von-hand/sections/1/paragraphs/1": {
+  "lessons/L61-von-hand/sections/2/paragraphs/1": {
     "text": "All the words with Yes together make up a language. Here they are all the beds with at least one bamboo. There are infinitely many of them.",
     "source": "4850b697"
   },
-  "lessons/L61-von-hand/sections/2/heading": {
+  "lessons/L61-von-hand/sections/3/heading": {
     "text": "Deciding by hand",
     "source": "912222f7"
   },
-  "lessons/L61-von-hand/sections/2/paragraphs/0": {
+  "lessons/L61-von-hand/sections/3/paragraphs/0": {
     "text": "There is no automaton here yet. You decide yourself.",
     "source": "f38ab6bc"
   },
-  "lessons/L61-von-hand/sections/2/paragraphs/1": {
+  "lessons/L61-von-hand/sections/3/paragraphs/1": {
     "text": "Look at each word and say Yes or No. Only after that does “Check” show whether you are right.",
     "source": "34112ee0"
   },
-  "lessons/L61-von-hand/sections/2/more/0": {
+  "lessons/L61-von-hand/sections/3/more/0": {
     "text": "In the next level you build an automaton. It should decide exactly the way you do.",
     "source": "985c7438"
   },

@@ -1209,7 +1209,9 @@
             "Wir nennen jedes Feld ein Zeichen und die ganze Reihe ein Wort. So wie Buchstaben ein Wort bilden.",
             "In diesem Level antwortet der Panda noch mit seiner Blickrichtung: nach oben heißt Ja, nach unten heißt Nein."
           ],
-          "more": ["Ein Beet ist eine Reihe von Feldern. Jedes Feld ist leer oder hat einen Bambus."]
+          "more": [
+            "Ein Beet ist eine Reihe von Feldern. Jedes Feld hat einen Bambus, oder es ist eine Lücke."
+          ]
         }
       ]
     },
@@ -1270,9 +1272,8 @@
         },
         {
           "heading": "Das leere Wort",
-          "terms": ["leeres-wort"],
           "paragraphs": [
-            "Auch ein Beet ganz ohne Felder ist ein Wort. Dann liest der Panda gar nichts.",
+            "Beim leeren Wort liest der Panda gar nichts.",
             "Die Antwort hängt dann nur vom Startzustand ab. Übrigens: Null ist eine gerade Zahl!"
           ]
         }
@@ -1354,7 +1355,7 @@
           "heading": "Drei Zeichen",
           "terms": ["alphabet"],
           "paragraphs": [
-            "Bisher gab es zwei Zeichen: leer und Bambus. Jetzt sind es drei: leer, grün und golden.",
+            "Bisher gab es zwei Zeichen: Lücke und Bambus. Jetzt sind es drei: Lücke, grün und golden.",
             "Alle Zeichen zusammen heißen Alphabet. Die Tabelle bekommt für jedes Zeichen eine Spalte."
           ]
         }
@@ -1717,6 +1718,14 @@
           "paragraphs": [
             "Ab jetzt ist jedes Beet ein Wort. Darum heißen die Testgärten hier „Beispielwörter“.",
             "Über dem Garten siehst du alle Wörter in einer Reihe. Tipp auf ein Wort, dann zeigt der Garten sein Beet."
+          ]
+        },
+        {
+          "heading": "Lücke oder leeres Wort?",
+          "terms": ["luecke", "leeres-wort"],
+          "paragraphs": [
+            "Ein Feld ohne Bambus heißt Lücke. Auch eine Lücke ist ein Zeichen. Das Wort „Lücke“ hat also ein Zeichen.",
+            "Das leere Wort hat gar kein Zeichen. Der Panda ist sofort am Ende. Es ist so kurz, wie ein Wort nur sein kann."
           ]
         },
         {

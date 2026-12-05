@@ -48,9 +48,9 @@ test('an acceptor level is solved in the DEA table and all example words are jud
   await page.getByRole('button', { name: 'Zustand hinzufügen' }).first().click()
   const cell = (symbol: string, state: string) => page.getByLabel(`Bei „${symbol}“ in „${state}“`)
   await cell('Bambus', 'Zustand 1').selectOption({ label: 'weiter mit Zustand 2' })
-  await cell('leer', 'Zustand 1').selectOption({ label: 'weiter mit Zustand 1' })
+  await cell('Lücke', 'Zustand 1').selectOption({ label: 'weiter mit Zustand 1' })
   await cell('Bambus', 'Zustand 2').selectOption({ label: 'weiter mit Zustand 1' })
-  await cell('leer', 'Zustand 2').selectOption({ label: 'weiter mit Zustand 2' })
+  await cell('Lücke', 'Zustand 2').selectOption({ label: 'weiter mit Zustand 2' })
   // Help stage 3: Ja-Zustände instead of end-of-word rules.
   await page.getByRole('checkbox', { name: '„Zustand 1“ ist ein Ja-Zustand' }).check()
   await task(page, L37)
@@ -76,7 +76,7 @@ test('help stage 1: an open end of word stops the run, the debugger states the v
   await table(page, id)
   // Without a rule for "Bambus" and without an end-of-word decision, the table shows the open cases.
   await expect(page.getByLabel('Am Wortende in „Zustand 1“')).toHaveValue('open')
-  await page.getByLabel('Bei „leer“ in „Zustand 1“').selectOption({ label: 'weiter mit Zustand 1' })
+  await page.getByLabel('Bei „Lücke“ in „Zustand 1“').selectOption({ label: 'weiter mit Zustand 1' })
   await page.getByLabel('Bei „Bambus“ in „Zustand 1“').selectOption({ label: 'weiter mit Zustand 1' })
   await expect(page.getByText('vorwärts,').first()).toBeVisible()
   await page.getByRole('button', { name: 'Fangzustand ergänzen' }).waitFor({ state: 'detached' })

@@ -30,7 +30,10 @@ export function WordGlyphs({
   return (
     <span className="word-glyphs" title={wordText(word, alphabet)}>
       {word.length === 0 ? (
-        <span className="word-empty">{t('acceptor.emptyWordShort')}</span>
+        // The hidden text below names the word for screen readers; this is its visible label.
+        <span className="word-empty" aria-hidden="true">
+          {t('acceptor.emptyWordShort')}
+        </span>
       ) : (
         word.map((s, i) => <SymbolGlyph key={i} symbol={s} />)
       )}

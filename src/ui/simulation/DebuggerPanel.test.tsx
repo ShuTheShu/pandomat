@@ -380,7 +380,7 @@ describe('DebuggerPanel: acceptor verdicts (PD-012, concept §3.4)', () => {
     const { runToEnd } = acceptorBar(onlyBamboo, ['pink', 'none'], 'classic')
     runToEnd()
     expect(
-      screen.getByText('In „nur Bambus“ gibt es keine Regel für „leer“. Also: Nein.'),
+      screen.getByText('In „nur Bambus“ gibt es keine Regel für „Lücke“. Also: Nein.'),
     ).toBeInTheDocument()
   })
 

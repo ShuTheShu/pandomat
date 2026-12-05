@@ -13,7 +13,7 @@ export interface BedState {
 
 export interface BedActions {
   setWord(word: Word): void
-  /** Blossom kinds besides "leer"; symbols outside the new alphabet are removed from the word. */
+  /** Blossom kinds besides „Lücke“ (`none`); symbols outside the new alphabet are removed from the word. */
   setAlphabet(kinds: readonly WordSymbol[]): void
   setStage(stage: AcceptorStage): void
 }

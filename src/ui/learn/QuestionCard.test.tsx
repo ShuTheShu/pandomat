@@ -237,7 +237,7 @@ describe('after „Prüfen“ (ADR-104)', () => {
     answer('Bambus', 'Ja')
     expect(s.session.getState().questionId).toBe('q3')
     expect(s.session.getState().selectedTestCaseId).toBe('w3')
-    answer('leer', 'Nein')
+    answer('Lücke', 'Nein')
     // The only open question left is the first one.
     expect(s.session.getState().questionId).toBe('q1')
     expect(s.session.getState().selectedTestCaseId).toBe('w1')
@@ -269,7 +269,7 @@ describe('questions and answers in words (results, help)', () => {
       'In welchem Zustand ist der Panda nach Schritt 3 in „Hauptgarten“?',
     )
     expect(questionText(level, q('verdict', { testCaseId: 'w1' }))).toBe(
-      'Was sagt der Automat zum Wort „Bambus, leer“?',
+      'Was sagt der Automat zum Wort „Bambus, Lücke“?',
     )
   })
 

@@ -9414,7 +9414,7 @@
         "author": "Pandomat",
         "tags": ["woerter", "bruecke"],
         "story": "Ich lese das Beet und gebe dir eine Antwort.",
-        "description": "Vor dir liegt ein Beet. Jedes Feld ist leer oder hat einen Bambus. Dahinter steht ein Felsen. Geh bis direkt vor den Felsen, ohne etwas zu ernten. Stand unterwegs mindestens ein Bambus, schaust du am Ende nach oben. Stand kein Bambus im Beet, schaust du nach unten."
+        "description": "Vor dir liegt ein Beet. Jedes Feld hat einen Bambus, oder es ist eine Lücke. Dahinter steht ein Felsen. Geh bis direkt vor den Felsen, ohne etwas zu ernten. Stand unterwegs mindestens ein Bambus, schaust du am Ende nach oben. Stand kein Bambus im Beet, schaust du nach unten."
       },
       "testCases": [
         {
@@ -9937,7 +9937,7 @@
       "hints": [
         "Nach dem ersten Zeichen steht die Antwort schon fest. Danach liest der Panda nur noch weiter.",
         "Drei Zustände: „Start“, „Ja-Falle“ und „Nein-Falle“. Aus einer Falle kommst du nie mehr heraus.",
-        "Im Start gilt am Wortende Nein, denn dann war das Wort leer."
+        "Im Start gilt am Wortende Nein, denn dann war es das leere Wort."
       ]
     },
     {
@@ -10029,7 +10029,7 @@
       "hints": [
         "Ein früher Bambus hilft nicht. Wichtig ist nur das letzte Zeichen.",
         "Merke dir immer nur: War das letzte Zeichen ein Bambus?",
-        "Zwei Zustände: „Zuletzt leer“ und „Zuletzt Bambus“. Jedes Zeichen bestimmt den nächsten Zustand."
+        "Zwei Zustände: „Zuletzt Lücke“ und „Zuletzt Bambus“. Jedes Zeichen bestimmt den nächsten Zustand."
       ]
     },
     {
@@ -10121,7 +10121,7 @@
       },
       "hints": [
         "Du musst nicht zählen. Merke dir nur: gerade oder ungerade?",
-        "Zwei Zustände: „gerade“ und „ungerade“. Jeder Bambus wechselt den Zustand, ein leeres Feld nicht.",
+        "Zwei Zustände: „gerade“ und „ungerade“. Jeder Bambus wechselt den Zustand, eine Lücke nicht.",
         "Das leere Wort hat null Bambusse. Darum ist der Start „gerade“ und ein Ja-Zustand."
       ]
     },
@@ -10287,7 +10287,7 @@
       "revision": 1,
       "metadata": {
         "title": "Keine zwei Lücken",
-        "description": "Dein Automat sagt Ja, wenn nirgends zwei leere Felder direkt nebeneinander liegen. Sobald zwei Lücken hintereinander kommen, steht das Nein fest.",
+        "description": "Dein Automat sagt Ja, wenn nirgends zwei Lücken direkt nebeneinander liegen. Sobald zwei Lücken hintereinander kommen, steht das Nein fest.",
         "difficulty": 4,
         "story": "Zwei Lücken nebeneinander? Dann ist alles verloren.",
         "author": "Pandomat",
@@ -10367,7 +10367,7 @@
         ]
       },
       "hints": [
-        "Merke dir: War das letzte Feld leer?",
+        "Merke dir: War das letzte Zeichen eine Lücke?",
         "Nach zwei Lücken hilft nichts mehr. Baue eine Falle: einen Zustand, aus dem du nie mehr herauskommst.",
         "Drei Zustände: „Gut“, „Eine Lücke“ und „Falle“. Nur die Falle ist kein Ja-Zustand."
       ]
@@ -10446,7 +10446,7 @@
       "hints": [
         "Welche Regel brauchst du überhaupt, wenn eine Lücke sofort Nein bedeutet?",
         "Ein einziger Zustand reicht. Er ist ein Ja-Zustand.",
-        "Gib dem Zustand nur eine Regel: bei Bambus bleibt er, wo er ist. Für „leer“ gibt es keine Regel."
+        "Gib dem Zustand nur eine Regel: bei Bambus bleibt er, wo er ist. Für „Lücke“ gibt es keine Regel."
       ]
     },
     {
@@ -10721,9 +10721,9 @@
       "revision": 1,
       "metadata": {
         "title": "Immer abwechselnd",
-        "description": "Dein Automat sagt Ja, wenn sich Bambus und leeres Feld immer abwechseln. Zwei gleiche Zeichen nebeneinander ergeben ein Nein.",
+        "description": "Dein Automat sagt Ja, wenn sich Bambus und Lücke immer abwechseln. Zwei gleiche Zeichen nebeneinander ergeben ein Nein.",
         "difficulty": 5,
-        "story": "Bambus, leer, Bambus, leer – immer im Wechsel.",
+        "story": "Bambus, Lücke, Bambus, Lücke – immer im Wechsel.",
         "author": "Pandomat",
         "tags": ["woerter"]
       },
@@ -11149,7 +11149,7 @@
       "revision": 1,
       "metadata": {
         "title": "Ein goldener dabei",
-        "description": "Jetzt hat das Alphabet drei Zeichen: leer, grün und golden. Dein Automat sagt Ja, wenn mindestens ein goldener Bambus im Beet wächst. Die Tabelle hat dafür eine Spalte mehr.",
+        "description": "Jetzt hat das Alphabet drei Zeichen: Lücke, grün und golden. Dein Automat sagt Ja, wenn mindestens ein goldener Bambus im Beet wächst. Die Tabelle hat dafür eine Spalte mehr.",
         "difficulty": 4,
         "story": "Drei Zeichen! Jetzt wird das Lesen bunter.",
         "author": "Pandomat",
@@ -11226,7 +11226,7 @@
       "hints": [
         "Grüne Bambusse zählen hier nicht. Achte nur auf goldene.",
         "Zwei Zustände: „Suchen“ und „Gefunden“. Nur „Gefunden“ ist ein Ja-Zustand.",
-        "In „Suchen“ bleibst du bei leer und grün. Bei golden geht es zu „Gefunden“."
+        "In „Suchen“ bleibst du bei Lücke und grün. Bei golden geht es zu „Gefunden“."
       ]
     },
     {
@@ -11236,7 +11236,7 @@
       "revision": 1,
       "metadata": {
         "title": "Nach Golden kein Grün",
-        "description": "Dein Automat sagt Ja, wenn nach einem goldenen Bambus kein grüner Bambus mehr kommt. Leere Felder dürfen überall liegen.",
+        "description": "Dein Automat sagt Ja, wenn nach einem goldenen Bambus kein grüner Bambus mehr kommt. Lücken dürfen überall liegen.",
         "difficulty": 4,
         "story": "Nach einem goldenen Bambus will ich kein Grün mehr sehen.",
         "author": "Pandomat",
@@ -11323,7 +11323,7 @@
       "revision": 1,
       "metadata": {
         "title": "Keine gleichen Nachbarn",
-        "description": "Dein Automat sagt Ja, wenn nirgends zwei gleiche Bambusse direkt nebeneinander stehen. Zwei leere Felder nebeneinander sind erlaubt.",
+        "description": "Dein Automat sagt Ja, wenn nirgends zwei gleiche Bambusse direkt nebeneinander stehen. Zwei Lücken nebeneinander sind erlaubt.",
         "difficulty": 5,
         "story": "Zwei gleiche Bambusse nebeneinander mag ich nicht.",
         "author": "Pandomat",
@@ -11398,7 +11398,7 @@
         ]
       },
       "hints": [
-        "Merke dir die Sorte des letzten Bambus. Ein leeres Feld trennt.",
+        "Merke dir die Sorte des letzten Bambus. Eine Lücke trennt.",
         "Drei Zustände: „frei“, „nach grün“ und „nach golden“. Alle sind Ja-Zustände.",
         "In „nach grün“ fehlt die Regel für grün, in „nach golden“ die für golden."
       ]
@@ -11492,7 +11492,7 @@
       "hints": [
         "Du musst dir zwei Dinge merken: grün gerade oder ungerade, und golden gerade oder ungerade.",
         "Das ergibt vier Zustände, zum Beispiel „grün gerade, golden gerade“.",
-        "Grün wechselt nur das erste, golden nur das zweite. Leere Felder ändern nichts."
+        "Grün wechselt nur das erste, golden nur das zweite. Lücken ändern nichts."
       ]
     }
   ]

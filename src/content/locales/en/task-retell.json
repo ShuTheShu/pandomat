@@ -160,8 +160,8 @@
     "source": "99d9724d"
   },
   "retell/L38-keine-zwei-luecken": {
-    "text": "If two empty squares come right after each other anywhere, the answer is No. Otherwise Yes.",
-    "source": "3858eccb"
+    "text": "If two gaps come right after each other anywhere, the answer is No. Otherwise Yes.",
+    "source": "d3042a55"
   },
   "retell/L39-nur-blueten": {
     "text": "Every square must have a bamboo, then it’s Yes. Even one gap makes it No.",
@@ -172,8 +172,8 @@
     "source": "95350650"
   },
   "retell/L41-abwechselnd": {
-    "text": "Bamboo, empty, bamboo, empty … or empty, bamboo, empty … gives Yes. Two of the same side by side give No.",
-    "source": "ca7ef6d7"
+    "text": "Bamboo, gap, bamboo, gap … or gap, bamboo, gap … gives Yes. Two of the same side by side give No.",
+    "source": "0990d15b"
   },
   "retell/L42-nur-die-weissen": {
     "text": "Walk up to the rock. Harvest the golden bamboo and leave the green bamboo where it is.",
