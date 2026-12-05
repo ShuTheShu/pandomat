@@ -1410,6 +1410,9 @@
       "renameClick": "1. Klicke auf den Namen „{name}“ über den Regeln.",
       "renameType": "2. Tippe den neuen Namen, zum Beispiel „{name}“.",
       "renameEnter": "3. Drücke die Eingabetaste. Fertig!",
+      "bedsCaption": "So liegt ein Wort im Garten",
+      "symbolCount_one": "{count} Zeichen",
+      "symbolCount_other": "{count} Zeichen",
       "controlName": "„{name}“",
       "control": {
         "move": "Der Panda geht ein Feld nach vorn – in die Richtung, in die er schaut.",

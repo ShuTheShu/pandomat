@@ -765,6 +765,17 @@ On 2026-11-28 the project owner asked for a UX review with prototypes. The codin
 - A level that judges words by hand has no program: no table, graph, debugger or help stage (`judgesByHand`). The card „Neu in diesem Level“ therefore opens „Irgendwo ein Bambus“.
 - Answering a word question moves on to the next open question, so the garden shows the word that is read next.
 
+## PD-072 – Beds of soil and a flag show where a word is
+
+*Decided on 2026-12-05 by the project owner after a visual mock-up („Wir müssten Beetfelder und die Zielflagge sauber einführen, aber das sieht gut aus.“ – we would have to introduce the beds and the flag properly, but it looks good). Proposed by the coding agent together with PD-070, because the old beds drew the empty word and a word of one gap with the same sand cells.*
+
+- In an acceptor bed the ground is **grass**. Every symbol of the word lies on its own **bed of soil**; a „Lücke“ is an empty bed. The end-of-word cell shows a small **flag**; the rock follows behind it.
+- **The empty word has no bed of soil at all:** the panda starts at the flag. So the number of beds is the length of the word.
+- A bed shows **no wrap**: no faded copies at the edges and no dashed wrap line (the rock breaks the ring, concept §2.2), no grid, and no decoration on the row of the word.
+- The same picture everywhere: the word list and the word bar show a „Lücke“ as a small soil bed, and „Ende“ in the word bar carries the flag. Gardens of Mealy levels do not change.
+- **Introduced** in „Ja oder Nein? Von Hand“ (section „Lücke oder leeres Wort?“) with a picture of the empty word, „Lücke“ and „Bambus, Lücke“ as beds, each with its number of symbols.
+- The flag is scenery, not a game object: it is not in the world format, the sensors do not see it, and it is drawn from the word length only.
+
 ## Non-goals for version 1
 
 No cloud synchronization, no multi-user account (local profiles without login per PD-014 are not accounts), no role management, no hidden exam tests, no automatic solvability search for custom levels, no bounded world edges.

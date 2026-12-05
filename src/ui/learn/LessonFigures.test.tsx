@@ -55,6 +55,25 @@ describe('Figure (ADR-049)', () => {
     ])
   })
 
+  it('shows words as beds: one soil bed per symbol, none for the empty word (PD-072)', () => {
+    const { container } = render(
+      <Figure figure={{ kind: 'beds', words: [[], ['none'], ['pink', 'none']] }} />,
+    )
+    expect(screen.getByText('So liegt ein Wort im Garten')).toBeInTheDocument()
+    const items = screen.getAllByRole('listitem')
+    expect(items.map((li) => li.querySelector('.lesson-bed-name')?.textContent)).toEqual([
+      'leeres Wort 0 Zeichen',
+      'Lücke 1 Zeichen',
+      'Bambus, Lücke 2 Zeichen',
+    ])
+    const beds = (i: number) => items[i]?.querySelectorAll('.lesson-bed-cell.is-soil').length
+    expect([beds(0), beds(1), beds(2)]).toEqual([0, 1, 2])
+    // Every word ends at the flag; the pictures are decoration for screen readers.
+    expect(container.querySelectorAll('.lesson-bed-flag')).toHaveLength(3)
+    for (const bed of container.querySelectorAll('.lesson-bed'))
+      expect(bed).toHaveAttribute('aria-hidden', 'true')
+  })
+
   it('shows the four facings of the panda in screen directions', () => {
     render(<Figure figure={{ kind: 'facing' }} />)
     expect(screen.getAllByRole('listitem').map((li) => li.textContent)).toEqual([

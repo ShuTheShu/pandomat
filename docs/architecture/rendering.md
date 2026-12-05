@@ -61,7 +61,7 @@ flowchart LR
   resize), so an idle screen costs nothing. If the textures fail to load after the `Application`
   started, `create` destroys it again (canvas and WebGL context) before it rejects; the view then
   shows its fallback.
-- **Layers**, back to front: ground (sand tones), sand grain (a `TilingSprite`), decoration, grid,
+- **Layers**, back to front: ground (sand tones, or grass for a bed), sand grain (a `TilingSprite`), bed marks (soil beds and the end flag of an acceptor bed), decoration, grid,
   paw trail, `rocks`, `bonsais`, `blossoms`, `panda`, `overlay`, cursor, emote. Ground, grain and
   decoration depend only on the world size, the seed and the decoration level and are redrawn
   only when one of them changes. `drawPlacements` dresses every placement (`dressPlacement`)
@@ -69,6 +69,12 @@ flowchart LR
   (`BLOSSOM_ANCHORS`) so they stay visible; their size never changes.
 - **Torus margin.** `layoutWorld` draws a one-cell margin of "ghost" copies of the cells on the
   opposite edges (`positionsOf`), at reduced alpha, so learners can see where the panda reappears.
+- **Acceptor beds (PD-072).** `RendererState.bed` (`{ row, symbols }`, set by `SimulationWorldPane`
+  for acceptor words; `render` may not import `core/acceptor`, so the row is passed in) switches the
+  ground to grass, draws a soil bed per symbol and the `end-flag` sprite on the end-of-word cell in
+  the `bedMarks` layer (between grain and decoration), keeps decoration off the bed row, hides the
+  sand grain, and drops ghosts and the dashed wrap line: the rock breaks the ring, so a bed never
+  wraps. The grid is off for beds.
 - **Camera.** `fit()` shows the whole board including the margin („Gesamtansicht“, overall view);
   `zoomAt`, `zoomBy`, `panBy` and `revealCell` move it; `cellAt` maps a screen point to a world cell.
   A new world size refits unless the user moved the camera.

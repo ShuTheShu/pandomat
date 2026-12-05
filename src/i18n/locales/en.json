@@ -1410,6 +1410,9 @@
       "renameClick": "1. Click on the name “{name}” above the rules.",
       "renameType": "2. Type the new name, for example “{name}”.",
       "renameEnter": "3. Press the Enter key. Done!",
+      "bedsCaption": "This is how a word lies in the garden",
+      "symbolCount_one": "{count} symbol",
+      "symbolCount_other": "{count} symbols",
       "controlName": "“{name}”",
       "control": {
         "move": "The panda walks forward one square – in the direction it is facing.",

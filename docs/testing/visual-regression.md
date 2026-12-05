@@ -5,7 +5,7 @@
 3. Clearly distinguishable animations for picking up/placing; logically, panda and blossom on the same coordinate.
 4. Bonsai in a pot, not a large shrub/flower bush; one cell, not larger than the character ×2.
 5. A rock stays within one cell; zoom 8×8/12×12/20×20 on desktop/tablet/phone. Every rock and bonsai shape (PD-067) side by side on its ground line (render-lab case `shapes`).
-6. Torus edge crossing visually understandable, no false impression of an insurmountable garden wall.
+6. Torus edge crossing visually understandable, no false impression of an insurmountable garden wall. An acceptor bed (PD-072) shows no wrap at all: grass, one soil bed per symbol and the end flag (render-lab cases `bed-empty` and `bed-bamboo-gap`).
 7. Graphical Mealy editor with at least three states/self-loop/start/stop and an active edge.
 8. Table editor with zero, one, and five selected sensors.
 9. Offline mode/error status/pause/stop not conveyed only through colors.

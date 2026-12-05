@@ -1,7 +1,7 @@
 // The world as the simulation sees it: the running snapshot (animated), otherwise the practice copy
 // of direct control, otherwise a read-only base world (e.g. the selected test world of a level).
 import { useId, useState } from 'react'
-import { readWord } from '../../core/acceptor'
+import { BED_ROW, readWord } from '../../core/acceptor'
 import type { Diagnostic } from '../../core/diagnostics'
 import type { Cell, World, WordSymbol } from '../../core/types'
 import { t } from '../../i18n'
@@ -122,7 +122,9 @@ export function SimulationWorldPane({
       <div className="world-editor-body">
         <WorldView
           world={world}
-          gridVisible
+          // A bed shows its symbols as soil beds (PD-072); grid lines would only blur them.
+          gridVisible={word === undefined}
+          bed={word === undefined ? undefined : { row: BED_ROW, symbols: word.length }}
           cursor={{ x: Math.min(cursor.x, world.width - 1), y: Math.min(cursor.y, world.height - 1) }}
           label={
             pick === undefined

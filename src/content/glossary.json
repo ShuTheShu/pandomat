@@ -143,7 +143,7 @@
     {
       "id": "luecke",
       "term": "Lücke",
-      "text": "Ein Feld im Beet ohne Bambus. Auch eine Lücke ist ein Zeichen. Ein Wort aus einer Lücke ist nicht das leere Wort."
+      "text": "Ein Beetfeld ohne Bambus. Auch eine Lücke ist ein Zeichen. Ein Wort aus einer Lücke ist nicht das leere Wort."
     },
     {
       "id": "akzeptor",
@@ -173,7 +173,7 @@
     {
       "id": "leeres-wort",
       "term": "Leeres Wort",
-      "text": "Ein Wort ohne ein einziges Zeichen, auch ohne Lücke. Der Panda ist sofort am Wortende. Darum entscheidet der Startzustand."
+      "text": "Ein Wort ohne ein einziges Zeichen, auch ohne Lücke. Im Garten hat es kein Beetfeld: Der Panda steht sofort an der Fahne. Darum entscheidet der Startzustand."
     },
     {
       "id": "fangzustand",

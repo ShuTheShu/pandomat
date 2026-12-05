@@ -4,7 +4,7 @@
 // knows nothing of React or the editor store.
 import { stepDone, type GuideCheck } from './guide'
 import { evaluateCriterion } from './level'
-import type { ActionId, Automaton, SuccessCriterion, World } from './types'
+import type { ActionId, Automaton, SuccessCriterion, Word, World } from './types'
 
 /** Program views an example can show. */
 export type LessonView = 'table' | 'graph'
@@ -38,6 +38,8 @@ export type LessonFigure =
   | { readonly kind: 'buttonsToRule'; readonly actions: readonly ActionId[] }
   /** Renaming a state in three pictures: click the name, type a new one, press Enter. */
   | { readonly kind: 'renameState'; readonly from: string; readonly to: string }
+  /** Words as small beds (PD-072): a soil bed per symbol, the flag at the end, then the rock. */
+  | { readonly kind: 'beds'; readonly words: readonly Word[] }
 
 /** A small world in which the learner steers the panda with the buttons of the level (ADR-049). */
 export interface LessonPlay {

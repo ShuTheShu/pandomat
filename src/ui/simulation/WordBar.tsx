@@ -65,7 +65,11 @@ export function WordBar({ word, alphabet, read, stateName }: Props) {
             <SymbolGlyph symbol={symbol} />
           </li>
         ))}
-        <li className={`word-symbol word-end${done ? ' is-head' : ''}`}>{t('acceptor.wordBar.end')}</li>
+        <li className={`word-symbol word-end${done ? ' is-head' : ''}`}>
+          {/* The flag of the end-of-word cell in the garden (PD-072). */}
+          <img className="word-end-flag" src={SPRITE_URLS['end-flag']} alt="" width={12} height={20} />
+          {t('acceptor.wordBar.end')}
+        </li>
       </ol>
       <p className="visually-hidden" aria-live="polite">
         {t('acceptor.wordBar.status', {

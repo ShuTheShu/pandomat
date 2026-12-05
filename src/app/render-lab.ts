@@ -5,7 +5,8 @@ import { DEFAULT_OUTFIT, isPandaOutfit } from '../core/outfits'
 import { WorldRenderer, type PandaEmote } from '../render/world-renderer'
 import type { World } from '../core/types'
 import { DEFAULT_GARDEN_STYLE, parseGardenStyle } from '../core/garden-style'
-import { RENDER_LAB_ANIMATIONS, RENDER_LAB_CASES } from './render-lab-cases'
+import { BED_ROW } from '../core/acceptor'
+import { RENDER_LAB_ANIMATIONS, RENDER_LAB_BEDS, RENDER_LAB_CASES } from './render-lab-cases'
 
 declare global {
   interface Window {
@@ -40,10 +41,13 @@ async function main(): Promise<void> {
   const renderer = await WorldRenderer.create(host, outfit, style)
   if (animation === null) {
     const name = params.get('case') ?? 'objects'
+    // Beds (PD-072) are drawn like the acceptor levels draw them: no grid, soil beds and a flag.
+    const symbols = RENDER_LAB_BEDS[name]
     renderer.setState({
       world: checked(name, RENDER_LAB_CASES[name]),
-      gridVisible: true,
+      gridVisible: symbols === undefined,
       gardenSeed: name,
+      ...(symbols === undefined ? {} : { bed: { row: BED_ROW, symbols } }),
       ...(emote === undefined ? {} : { emote: emote as PandaEmote }),
     })
   } else {

@@ -15,6 +15,8 @@ const LAB_CASES = [
   'world-8',
   'world-12',
   'world-20',
+  'bed-empty',
+  'bed-bamboo-gap',
 ] as const
 
 /** Garden styles other than the default (PD-068): every shape, or the most decoration. */

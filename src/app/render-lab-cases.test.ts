@@ -3,12 +3,18 @@ import { validateWorld } from '../core/world'
 import { layoutWorld } from '../render/layout'
 import { BONSAI_SPRITES, ROCK_SPRITES } from '../render/sprites'
 import { dressPlacement, gardenSeed } from '../render/garden'
-import { SHAPES_STYLE } from './render-lab-cases'
+import { readWord } from '../core/acceptor'
+import { RENDER_LAB_BEDS, SHAPES_STYLE } from './render-lab-cases'
 import { RENDER_LAB_ANIMATIONS, RENDER_LAB_CASES } from './render-lab-cases'
 
 describe('render lab fixtures', () => {
   it.each(Object.entries(RENDER_LAB_CASES))('%s is a valid world', (_name, world) => {
     expect(validateWorld(world)).toEqual([])
+  })
+
+  it('the bed fixtures are the beds of their words (PD-072)', () => {
+    expect(RENDER_LAB_BEDS).toEqual({ 'bed-empty': 0, 'bed-bamboo-gap': 2 })
+    expect(readWord(RENDER_LAB_CASES['bed-bamboo-gap']!)).toEqual(['pink', 'none'])
   })
 
   it('the large fixtures contain every object kind', () => {

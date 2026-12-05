@@ -1,5 +1,6 @@
 // Fixture worlds for visual regression (docs/testing/visual-regression.md cases 1, 2, 4, 5, 6).
-import type { Cell, Direction, World } from '../core/types'
+import { wordWorld } from '../core/acceptor'
+import type { Cell, Direction, Word, World } from '../core/types'
 import { DEFAULT_GARDEN_STYLE, type GardenStyle } from '../core/garden-style'
 
 /** The garden style of the `shapes` case: every rock and bonsai shape (PD-068). */
@@ -69,7 +70,18 @@ export const RENDER_LAB_CASES: Readonly<Record<string, World>> = {
   'world-8': pattern(8),
   'world-12': pattern(12),
   'world-20': pattern(20),
+  ...Object.fromEntries(Object.entries(bedWords()).map(([name, word]) => [name, wordWorld(word)])),
 }
+
+/** Acceptor beds (PD-072): the empty word and a word of bamboo and a gap, drawn as beds. */
+function bedWords(): Record<string, Word> {
+  return { 'bed-empty': [], 'bed-bamboo-gap': ['pink', 'none'] }
+}
+
+/** The number of symbols of the bed cases; the render lab draws them as beds. */
+export const RENDER_LAB_BEDS: Readonly<Record<string, number>> = Object.fromEntries(
+  Object.entries(bedWords()).map(([name, word]) => [name, word.length]),
+)
 
 /** Frozen animation frames (visual regression case 3): the action between `prev` and `next`. */
 export const RENDER_LAB_ANIMATIONS: Readonly<Record<string, { prev: World; next: World }>> = {
