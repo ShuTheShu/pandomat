@@ -203,6 +203,48 @@ describe('after „Prüfen“ (ADR-104)', () => {
     expect(s.session.getState().questionId).toBe('q2')
     expect(s.session.getState().selectedTestCaseId).toBe('short')
   })
+
+  it('an answered word question moves on to the next open one and its bed (tester feedback)', () => {
+    const words = ['w1', 'w2', 'w3']
+    const questions = words.map((w, i) => ({
+      id: `q${String(i + 1)}`,
+      kind: 'belongs' as const,
+      testCaseId: w,
+    }))
+    const level = predictLevel([], {
+      mode: 'acceptor',
+      testCases: [],
+      acceptor: {
+        alphabet: ['none', 'pink'],
+        stage: 'explicit',
+        words: [
+          { id: 'w1', word: [], expected: 'reject' },
+          { id: 'w2', word: ['pink'], expected: 'accept' },
+          { id: 'w3', word: ['none'], expected: 'reject' },
+        ],
+      },
+      task: { type: 'predict', questions },
+    })
+    const { s } = renderCard(level)
+    const answer = (word: string, choice: 'Ja' | 'Nein') => {
+      fireEvent.click(
+        within(screen.getByRole('group', { name: `Gehört das Wort „${word}“ zur Sprache?` })).getByRole(
+          'radio',
+          { name: choice },
+        ),
+      )
+    }
+    answer('Bambus', 'Ja')
+    expect(s.session.getState().questionId).toBe('q3')
+    expect(s.session.getState().selectedTestCaseId).toBe('w3')
+    answer('leer', 'Nein')
+    // The only open question left is the first one.
+    expect(s.session.getState().questionId).toBe('q1')
+    expect(s.session.getState().selectedTestCaseId).toBe('w1')
+    answer('leeres Wort', 'Nein')
+    // Nothing open any more: the answered question stays the one worked on.
+    expect(s.session.getState().questionId).toBe('q1')
+  })
 })
 
 describe('questions and answers in words (results, help)', () => {
