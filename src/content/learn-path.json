@@ -235,7 +235,7 @@
         },
         {
           "levelId": "L61-von-hand",
-          "concepts": ["sprache"]
+          "concepts": ["sprache", "luecke", "leeres-wort"]
         },
         {
           "levelId": "L35-irgendwo-eine-bluete",
@@ -250,7 +250,7 @@
         },
         {
           "levelId": "L37-gerade-bluetenzahl",
-          "concepts": ["akzeptierender-zustand", "leeres-wort"]
+          "concepts": ["akzeptierender-zustand"]
         },
         {
           "levelId": "L62-ungerade-viele"

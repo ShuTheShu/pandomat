@@ -133,12 +133,17 @@
     {
       "id": "wort",
       "term": "Wort",
-      "text": "Eine Reihe von Zeichen im Beet, zum Beispiel Bambus, leer, Bambus. Der Panda liest sie von links nach rechts."
+      "text": "Eine Reihe von Zeichen im Beet, zum Beispiel Bambus, Lücke, Bambus. Der Panda liest sie von links nach rechts."
     },
     {
       "id": "zeichen",
       "term": "Zeichen",
-      "text": "Ein Feld des Beets. Es ist leer oder hat einen Bambus."
+      "text": "Ein Feld des Beets. Es hat einen Bambus, oder es ist eine Lücke."
+    },
+    {
+      "id": "luecke",
+      "term": "Lücke",
+      "text": "Ein Feld im Beet ohne Bambus. Auch eine Lücke ist ein Zeichen. Ein Wort aus einer Lücke ist nicht das leere Wort."
     },
     {
       "id": "akzeptor",
@@ -168,7 +173,7 @@
     {
       "id": "leeres-wort",
       "term": "Leeres Wort",
-      "text": "Ein Beet ohne ein einziges Feld. Auch das ist ein Wort. Der Startzustand entscheidet darüber."
+      "text": "Ein Wort ohne ein einziges Zeichen, auch ohne Lücke. Der Panda ist sofort am Wortende. Darum entscheidet der Startzustand."
     },
     {
       "id": "fangzustand",
@@ -198,7 +203,7 @@
     {
       "id": "alphabet",
       "term": "Alphabet",
-      "text": "Alle Zeichen, die in einem Wort vorkommen dürfen. Mit Bambussorten sind es drei: leer, grün und golden."
+      "text": "Alle Zeichen, die in einem Wort vorkommen dürfen. Mit Bambussorten sind es drei: Lücke, grün und golden."
     },
     {
       "id": "anleitung",

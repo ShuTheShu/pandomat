@@ -1114,7 +1114,7 @@
   },
   "acceptor": {
     "symbol": {
-      "none": "empty",
+      "none": "gap",
       "blossom": "bamboo",
       "pink": "green",
       "white": "golden"
@@ -1161,7 +1161,7 @@
       "edge": "Arrow on {symbols}",
       "readMove": "forward"
     },
-    "emptyWordShort": "(empty)",
+    "emptyWordShort": "empty word",
     "wordBar": {
       "label": "Word in the bed",
       "end": "End",
@@ -1213,7 +1213,7 @@
       "example": {
         "withMove": "bamboo → forward, go to B",
         "withoutMove": "bamboo → go to B",
-        "trap": "empty → go to Trap",
+        "trap": "gap → go to Trap",
         "state": "even"
       }
     },
@@ -1226,8 +1226,8 @@
     "editor": {
       "heading": "Language and example words",
       "alphabet": "Symbols in the bed",
-      "alphabetBlossom": "empty and bamboo",
-      "alphabetColours": "empty, green and golden",
+      "alphabetBlossom": "gap and bamboo",
+      "alphabetColours": "gap, green and golden",
       "stage": "Help stage",
       "notation": "How the language is written (display only)",
       "wordsHeading": "Example words ({count} of at most {max})",

@@ -473,7 +473,7 @@ const classic: AcceptorContext = { alphabet: ['none', 'pink'], stage: 'classic' 
 
 describe('acceptor diagram (PD-012)', () => {
   it('draws one arrow per pair of states, named by its symbols, without a stop state', async () => {
-    // With two colours „A“ stays on „leer“ and „golden“: two rules, one arrow. A rule for every
+    // With two colours „A“ stays on „Lücke“ and „golden“: two rules, one arrow. A rule for every
     // symbol („egal“) names the whole alphabet.
     const colours: Automaton = {
       ...acceptor,
@@ -490,9 +490,9 @@ describe('acceptor diagram (PD-012)', () => {
     const store = storeOf(colours, { acceptor: { alphabet: ['none', 'pink', 'white'], stage: 'explicit' } })
     render(<Graph store={store} />)
     await diagramReady()
-    expect(await edge('Pfeil bei leer, golden')).toBeInTheDocument()
+    expect(await edge('Pfeil bei Lücke, golden')).toBeInTheDocument()
     expect(await edge('Pfeil bei grün')).toBeInTheDocument()
-    expect(await edge('Pfeil bei leer, grün, golden')).toBeInTheDocument()
+    expect(await edge('Pfeil bei Lücke, grün, golden')).toBeInTheDocument()
     expect(screen.getAllByRole('group', { name: /^Pfeil / })).toHaveLength(4)
     expect(screen.queryByRole('group', { name: 'Stopp-Zustand' })).toBeNull()
     // Help stage 1 shows the forward step at every arrow; a state shows no sensor line.

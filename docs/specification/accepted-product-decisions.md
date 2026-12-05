@@ -449,7 +449,7 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 
 *Decided on 2026-11-27 by the project owner after feedback that boys aged 10 to 12 do not want to collect blossoms. Of the two options in [`../concepts/theme-options.md`](../concepts/theme-options.md) the owner chose to stay in the garden („Bambus klingt gut“) and preferred „Pflanze den Bambus“ over „Pflanze die Bambussprosse“, accepting the grammar work; the plural „Bambusse“ and the new revisions were proposed by the coding agent and accepted („alles gut so“).*
 
-- The collectible is **bamboo**: „der Bambus“, masculine. Labels: „Bambus ernten“ (pick up), „Bambus pflanzen“ (put down), sensors „Auf Bambus“ and „Bambus?“ with the answers „keiner“, „grün“ and „golden“. The kinds `pink` and `white` are shown as **green** and **golden** bamboo; acceptor words read „leer“, „Bambus“ or „leer“, „grün“, „golden“.
+- The collectible is **bamboo**: „der Bambus“, masculine. Labels: „Bambus ernten“ (pick up), „Bambus pflanzen“ (put down), sensors „Auf Bambus“ and „Bambus?“ with the answers „keiner“, „grün“ and „golden“. The kinds `pink` and `white` are shown as **green** and **golden** bamboo; acceptor words read „leer“, „Bambus“ or „leer“, „grün“, „golden“. *(Since PD-070 the symbol `none` reads „Lücke“.)*
 - Picking up is „ernten“ (harvest), putting down is „pflanzen“ (plant); bamboo „wächst“ on a cell. Placing still uses nothing up (no inventory).
 - Counted bamboo is „Bambusse“ (Duden plural); where nothing is counted the texts use the mass noun („den ganzen Bambus ernten“). Every text was rewritten sentence by sentence, as for PD-038.
 - The bamboo is drawn larger and bolder than the blossom was: 0.48 of a cell instead of 0.38 (the owner after the first version: „Der Bambus dürfte ruhig etwas größer und auffälliger sein“), still clearly smaller than the panda and the same size in every context.
@@ -745,6 +745,25 @@ On 2026-11-28 the project owner asked for a UX review with prototypes. The codin
 - **Only lying pieces turn** *(added on 2026-12-03 by the project owner: „Vielleicht wollen wir nicht alle Bodendekorationen drehen? Blätter und Steine machen Sinn, Klee schon weniger.“ – maybe we don't want to turn all ground decorations? Leaves and stones make sense, clover less so)*: pebbles, petals, cherry blossoms, ginkgo leaves and the flat flowers point in any direction; grass, seedlings and moss grow upright, lean at most about 9° and may face the other way.
 - **The start page garden** looks like the gardens of the app *(added on 2026-12-03 by the project owner: „Auf der Startseite sehe ich noch das alte Layout.“ – on the start page I still see the old layout)*: sand tones and grain, the shapes and the decoration of the chosen garden style, always the same for the start page.
 - **Unchanged:** a level keeps its decoration in all its test gardens, pieces lie turned and across cell borders under every object, and a patch at the edge continues on the other side, like the garden itself. The default stays „Etwas“ until the owner decides.
+
+## PD-070 – „Lücke“ instead of „leer“ for the symbol without bamboo
+
+*Decided on 2026-12-05 by the project owner after a tester without a computing background was confused by the empty word and the word made of one empty square („Außerdem verwirrt sie der Unterschied zwischen einem leeren Wort und dem Wort, das nur ein leeres Feld enthält.“). Of the proposed fixes the owner chose the new name together with a visible bed (PD-072) and deferred replacing gaps by golden bamboo. Amends PD-041.*
+
+- The acceptor symbol `none` is shown as **„Lücke“** (gap): in the table („bei Lücke“), the graph, the word list, the word editor („Lücke anhängen“), the debugger and all texts of the chapters „Wörter und Sprachen“ and „Bunte Beete“. Alphabets read „Lücke und Bambus“ and „Lücke, grün und golden“.
+- **„leer“ is left only for the empty word.** The word list spells it out as „leeres Wort“ instead of „(leer)“.
+- The glossary gets the term „Lücke“; it is introduced with „leeres Wort“ side by side in „Ja oder Nein? Von Hand“ (PD-071).
+- Unchanged: identifiers (`none`, `WordSymbol`), files, level ids and revisions (texts are display text, ADR-055), and „leer“ for an empty cell of a garden outside acceptor beds (world editor, cell descriptions, Mealy level texts).
+- English: „gap“ and „empty word“.
+
+## PD-071 – Acceptors are introduced one new thing per level
+
+*Decided on 2026-12-05 by the project owner („B, make it so“) after the same tester feedback: the rules of the first acceptor looked different from before, and „Das erste Zeichen“ changed the rule form, the language and needed two traps at once. Of three orders proposed by the coding agent the owner chose the one that judges the bridge level's language by hand first.*
+
+- The chapter „Wörter und Sprachen“ starts with: „Ja oder Nein?“ (Mealy bridge: word, symbol), „Ja oder Nein? Von Hand“ (the **same language** judged by hand; example words instead of test gardens, „Lücke“ and the empty word, language), „Irgendwo ein Bambus“ (the same language as the first acceptor: the rule form and the end-of-word rule), „Das erste Zeichen“ (a new language with two traps).
+- „Ja oder Nein? Von Hand“ gets revision 2 for its new words; its introduction explains in its own section why the test gardens are now called „Beispielwörter“.
+- A level that judges words by hand has no program: no table, graph, debugger or help stage (`judgesByHand`). The card „Neu in diesem Level“ therefore opens „Irgendwo ein Bambus“.
+- Answering a word question moves on to the next open question, so the garden shows the word that is read next.
 
 ## Non-goals for version 1
 

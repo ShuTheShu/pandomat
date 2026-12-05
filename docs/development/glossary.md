@@ -80,7 +80,7 @@ Binding mapping between the English terms used in the documentation, the German 
 | direct control of the panda | Panda direkt steuern | `directControl` | PD-009 |
 | blossom kind | Bambussorte (grün / golden) | `BlossomKind` | `pink` = green (default, omitted in the format) / `white` = golden (PD-012, PD-041) |
 | acceptor | Akzeptor | `kind: 'acceptor'` | DFA, ADR-040 |
-| word / symbol / alphabet | Wort / Zeichen / Alphabet | `word` / `WordSymbol` / `alphabet` | symbols `none` / `pink` / `white` |
+| word / symbol / alphabet | Wort / Zeichen / Alphabet | `word` / `WordSymbol` / `alphabet` | symbols `none` / `pink` / `white`, shown as „Lücke“ (gap, PD-070) / „grün“ / „golden“; `none` is never called „leer“, which names only the empty word „leeres Wort“ |
 | flower bed | Beet | `wordWorld(word)` | generated world of a word, never stored |
 | example word, main word | Beispielwort, Hauptwort | `acceptor.words[]`, first word | instead of test worlds |
 | yes state (accepting state) | Ja-Zustand (akzeptierender Zustand) | `accepting: true` | missing = still open (help stage 1–2) |

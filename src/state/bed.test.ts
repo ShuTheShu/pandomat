@@ -13,7 +13,7 @@ describe('bed store', () => {
     expect(bed.getState().word).toHaveLength(LIMITS.wordLengthMax)
   })
 
-  it('a new alphabet always contains „leer“ and removes symbols that left it from the word', () => {
+  it('a new alphabet always contains „Lücke“ and removes symbols that left it from the word', () => {
     const bed = createBedStore({
       ...DEFAULT_BED,
       alphabet: ['none', 'pink', 'white'],

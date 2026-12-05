@@ -1114,7 +1114,7 @@
   },
   "acceptor": {
     "symbol": {
-      "none": "leer",
+      "none": "Lücke",
       "blossom": "Bambus",
       "pink": "grün",
       "white": "golden"
@@ -1161,7 +1161,7 @@
       "edge": "Pfeil bei {symbols}",
       "readMove": "vorwärts"
     },
-    "emptyWordShort": "(leer)",
+    "emptyWordShort": "leeres Wort",
     "wordBar": {
       "label": "Wort im Beet",
       "end": "Ende",
@@ -1213,7 +1213,7 @@
       "example": {
         "withMove": "Bambus → vorwärts, weiter mit B",
         "withoutMove": "Bambus → weiter mit B",
-        "trap": "leer → weiter mit Falle",
+        "trap": "Lücke → weiter mit Falle",
         "state": "gerade"
       }
     },
@@ -1226,8 +1226,8 @@
     "editor": {
       "heading": "Sprache und Beispielwörter",
       "alphabet": "Zeichen im Beet",
-      "alphabetBlossom": "leer und Bambus",
-      "alphabetColours": "leer, grün und golden",
+      "alphabetBlossom": "Lücke und Bambus",
+      "alphabetColours": "Lücke, grün und golden",
       "stage": "Hilfestufe",
       "notation": "Schreibweise der Sprache (nur zur Anzeige)",
       "wordsHeading": "Beispielwörter ({count} von höchstens {max})",

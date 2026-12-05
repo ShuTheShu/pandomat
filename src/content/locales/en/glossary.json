@@ -212,16 +212,24 @@
     "source": "fac54f4d"
   },
   "terms/wort/text": {
-    "text": "A row of symbols in the bed, for example bamboo, empty, bamboo. The panda reads them from left to right.",
-    "source": "e547d8d7"
+    "text": "A row of symbols in the bed, for example bamboo, gap, bamboo. The panda reads them from left to right.",
+    "source": "5b95ebe4"
   },
   "terms/zeichen/term": {
     "text": "Symbol",
     "source": "e763d38b"
   },
   "terms/zeichen/text": {
-    "text": "One square of the bed. It is either empty or has a bamboo.",
-    "source": "25568a55"
+    "text": "One square of the bed. It has a bamboo, or it is a gap.",
+    "source": "598fbfa3"
+  },
+  "terms/luecke/term": {
+    "text": "Gap",
+    "source": "4a1ad78a"
+  },
+  "terms/luecke/text": {
+    "text": "A square in the bed without bamboo. A gap is a symbol too. A word made of one gap is not the empty word.",
+    "source": "f512c305"
   },
   "terms/akzeptor/term": {
     "text": "Acceptor",
@@ -268,8 +276,8 @@
     "source": "fc0e3d3f"
   },
   "terms/leeres-wort/text": {
-    "text": "A bed without a single square. That is a word too. The start state decides about it.",
-    "source": "afa36191"
+    "text": "A word without a single symbol, not even a gap. The panda is at the end of the word straight away. That is why the start state decides.",
+    "source": "0e55a2b4"
   },
   "terms/fangzustand/term": {
     "text": "Trap state (trap)",
@@ -316,8 +324,8 @@
     "source": "03d7c57a"
   },
   "terms/alphabet/text": {
-    "text": "All the symbols that may appear in a word. With kinds of bamboo there are three: empty, green and golden.",
-    "source": "cc3f0471"
+    "text": "All the symbols that may appear in a word. With kinds of bamboo there are three: gap, green and golden.",
+    "source": "1bb5ded4"
   },
   "terms/anleitung/term": {
     "text": "Guide",

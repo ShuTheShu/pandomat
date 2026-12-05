@@ -31,7 +31,7 @@ describe('StageIntro', () => {
   it.each([
     ['L36-das-letzte-zeichen', 'readsForward', 'Bambus → weiter mit B'],
     ['L37-gerade-bluetenzahl', 'acceptingStates', 'Ende: Ja'],
-    ['L39-nur-blueten', 'classic', 'leer → weiter mit Falle'],
+    ['L39-nur-blueten', 'classic', 'Lücke → weiter mit Falle'],
   ] as const)('%s: explains the new stage %s with what is now left out', (id, stage, before) => {
     render(<StageIntro level={level(id)} />)
     expect(screen.getByText(t(`acceptor.newStage.${stage}`))).toBeInTheDocument()
