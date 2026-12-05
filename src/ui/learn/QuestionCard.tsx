@@ -127,6 +127,14 @@ export function QuestionCard({ level, session, program, onDebug, onChooseCell }:
   const select = (id: string) => {
     if (s().questionId !== id) s().selectQuestion(id)
   }
+  // Word questions each show their own bed: after an answer the next open question becomes the one
+  // worked on, so the garden never shows the word of the question before (tester feedback).
+  const advanceAfter = (index: number) => {
+    const given = s().answers
+    const isOpen = (q: Question) => (given[q.id] ?? '').trim() === ''
+    const next = questions.slice(index + 1).find(isOpen) ?? questions.slice(0, index).find(isOpen)
+    if (next !== undefined) select(next.id)
+  }
 
   return (
     <section className="question-card" aria-labelledby={headingId} data-guide="question">
@@ -169,6 +177,7 @@ export function QuestionCard({ level, session, program, onDebug, onChooseCell }:
                 onChange={(value) => {
                   select(q.id)
                   s().setAnswer(q.id, value)
+                  if (q.kind === 'belongs' || q.kind === 'verdict') advanceAfter(i)
                 }}
                 onChooseCell={() => {
                   select(q.id)
