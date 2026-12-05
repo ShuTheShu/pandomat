@@ -1046,6 +1046,10 @@
     "displayHeading": "Darstellung",
     "reduceMotion": "Bewegung reduzieren",
     "reduceMotionHelp": "Schaltet Animationen ab: Der Panda springt dann direkt ins nächste Feld, Hinweise erscheinen ohne Einblenden. Die Systemeinstellung „Bewegung reduzieren“ wird ohnehin beachtet.",
+    "rulesLegend": "Regeln eines Akzeptors",
+    "rulesLong": "Ausführlich: wie die Tabelle aller Programme, eine Zeile pro Regel",
+    "rulesShort": "Kurz: eine Karte pro Zustand, bei jedem Zeichen nur der Folgezustand",
+    "rulesHelp": "Über der Tabelle kannst du jederzeit umschalten. Beide Ansichten zeigen dieselben Regeln.",
     "outfit": {
       "heading": "Dein Panda",
       "intro": "Such dir aus, wie dein Panda aussieht:",
@@ -1145,7 +1149,7 @@
       "missing": "– fehlt noch",
       "noRule": "– keine Regel",
       "silentNo": "→ Nein (keine Regel)",
-      "readRuleEnd": "So liest du einen Zustand: Steht der Panda in diesem Zustand auf einem Zeichen, geht er weiter mit dem gewählten Zustand. Ist das Wort zu Ende, gilt „bei Wortende“.",
+      "readRuleEnd": "So liest du einen Zustand: Steht der Panda in diesem Zustand auf einem Zeichen, geht er weiter mit dem gewählten Zustand. Ist das Wort zu Ende, gilt, was beim Wortende steht.",
       "readRuleMark": "So liest du einen Zustand: Steht der Panda in diesem Zustand auf einem Zeichen, geht er weiter mit dem gewählten Zustand. Endet das Wort in einem Ja-Zustand, sagt der Automat Ja.",
       "acceptingFor": "„{state}“ ist ein Ja-Zustand"
     },
@@ -1155,6 +1159,16 @@
       "add": "Fangzustand ergänzen"
     },
     "moreHelp": "Mehr Hilfe anzeigen",
+    "layout": {
+      "label": "Regeln anzeigen",
+      "long": "Ausführlich",
+      "short": "Kurz",
+      "makeStandard": "Als Standard verwenden",
+      "sensor": "Sensor: „Zeichen“ – steht fest",
+      "symbolColumn": "Zeichen",
+      "endRow": "Wortende",
+      "endSymbol": "Ende"
+    },
     "graph": {
       "endToggle": "Wortende in „{state}“: {value}. Umschalten",
       "silentNo": "ohne Regel: {symbols} → Nein",
@@ -1411,6 +1425,9 @@
       "renameType": "2. Tippe den neuen Namen, zum Beispiel „{name}“.",
       "renameEnter": "3. Drücke die Eingabetaste. Fertig!",
       "bedsCaption": "So liegt ein Wort im Garten",
+      "layoutsCaption": "Dieselben Regeln, zweimal aufgeschrieben. Hier sind es nur Bilder.",
+      "layoutsState": "Suchen",
+      "layoutsFound": "Gefunden",
       "symbolCount_one": "{count} Zeichen",
       "symbolCount_other": "{count} Zeichen",
       "controlName": "„{name}“",

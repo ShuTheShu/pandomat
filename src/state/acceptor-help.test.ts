@@ -2,7 +2,7 @@
 // never below the help stage of the level and never a different result.
 import { afterEach, describe, expect, it } from 'vitest'
 import { setPreferenceScope } from '../platform/preferences'
-import { acceptorView, createAcceptorHelpStore, MORE_HELP_FLAG } from './acceptor-help'
+import { acceptorView, createAcceptorHelpStore, MORE_HELP_FLAG, SHORT_RULES_FLAG } from './acceptor-help'
 
 const view = (stage: 'explicit' | 'readsForward' | 'acceptingStates' | 'classic', moreHelp: boolean) =>
   acceptorView({ alphabet: ['none', 'pink'], stage }, moreHelp)
@@ -66,5 +66,30 @@ describe('the setting „Mehr Hilfe anzeigen“', () => {
     expect(createAcceptorHelpStore().getState().moreHelp).toBe(true)
     setPreferenceScope('')
     expect(createAcceptorHelpStore().getState().moreHelp).toBe(false)
+  })
+})
+
+describe('„Ausführlich“ and „Kurz“ (PD-073)', () => {
+  it('writes the rules out in full by default', () => {
+    const store = createAcceptorHelpStore()
+    expect(store.getState()).toMatchObject({ standardLayout: 'long', layout: 'long' })
+  })
+
+  it('switching above the table changes the view, not the standard', () => {
+    const store = createAcceptorHelpStore()
+    store.getState().showLayout('short')
+    expect(store.getState()).toMatchObject({ standardLayout: 'long', layout: 'short' })
+    expect(localStorage.getItem(`pandomat:${SHORT_RULES_FLAG}`)).toBeNull()
+    // A new page or profile load starts with the standard again.
+    expect(createAcceptorHelpStore().getState().layout).toBe('long')
+  })
+
+  it('„Als Standard verwenden“ and the settings keep the standard for the profile', () => {
+    const store = createAcceptorHelpStore()
+    store.getState().setStandardLayout('short')
+    expect(store.getState()).toMatchObject({ standardLayout: 'short', layout: 'short' })
+    expect(createAcceptorHelpStore().getState()).toMatchObject({ standardLayout: 'short', layout: 'short' })
+    store.getState().setStandardLayout('long')
+    expect(createAcceptorHelpStore().getState().standardLayout).toBe('long')
   })
 })

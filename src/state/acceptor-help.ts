@@ -6,18 +6,45 @@ import { acceptorRules, type AcceptorContext } from '../core/acceptor'
 import { readFlag, writeFlag } from '../platform/preferences'
 
 export const MORE_HELP_FLAG = 'acceptor-more-help'
+/** „Kurz“ as the standard view of the rules (PD-073); unset means „Ausführlich“. */
+export const SHORT_RULES_FLAG = 'acceptor-short-rules'
+
+/**
+ * How the table writes the rules of an acceptor (PD-073): `long` like the table of every other
+ * program (one row per rule with „Zeichen“, „Aktion“ and „Folgezustand“), `short` one card per state
+ * with only the next state per symbol. Display only, like „Mehr Hilfe anzeigen“.
+ */
+export type RulesLayout = 'long' | 'short'
 
 export interface AcceptorHelpStore {
   readonly moreHelp: boolean
+  /** The standard view of the rules, a setting of the profile („Einstellungen“). */
+  readonly standardLayout: RulesLayout
+  /** The view shown now: the standard until the learner switches above the table. */
+  readonly layout: RulesLayout
   setMoreHelp(value: boolean): void
+  /** Switches the view above the table; the standard stays. */
+  showLayout(layout: RulesLayout): void
+  /** Makes a view the standard (settings, or „Als Standard verwenden“) and shows it. */
+  setStandardLayout(layout: RulesLayout): void
 }
 
 export function createAcceptorHelpStore() {
+  const standard: RulesLayout = readFlag(SHORT_RULES_FLAG) ? 'short' : 'long'
   return createStore<AcceptorHelpStore>()((set) => ({
     moreHelp: readFlag(MORE_HELP_FLAG),
+    standardLayout: standard,
+    layout: standard,
     setMoreHelp: (value) => {
       writeFlag(MORE_HELP_FLAG, value)
       set({ moreHelp: value })
+    },
+    showLayout: (layout) => {
+      set({ layout })
+    },
+    setStandardLayout: (layout) => {
+      writeFlag(SHORT_RULES_FLAG, layout === 'short')
+      set({ standardLayout: layout, layout })
     },
   }))
 }

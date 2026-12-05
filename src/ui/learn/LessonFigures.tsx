@@ -18,7 +18,8 @@ import { createLessonPlay } from '../../state/lessons'
 import { SPRITE_URLS } from '../../render/sprite-urls'
 import { usePandaSprite } from '../panda-sprite'
 import { ACTION_ICONS, Icon, type IconName } from '../icons'
-import { wordText } from '../program/acceptor-labels'
+import { symbolLabel, wordText } from '../program/acceptor-labels'
+import { SymbolGlyph } from '../simulation/WordBar'
 import { actionLabel } from '../program/labels'
 import { SimulationWorldPane } from '../simulation/SimulationWorldPane'
 import '../styles/world-editor.css'
@@ -71,6 +72,109 @@ const FACING = [
   { sprite: 'panda-south', label: 'lesson.figure.facing.south', mirror: false },
   { sprite: 'panda-east', label: 'lesson.figure.facing.west', mirror: true },
 ] as const satisfies readonly { sprite: PandaSpriteId; label: MessageKey; mirror: boolean }[]
+
+/**
+ * „Ausführlich“ and „Kurz“ side by side (PD-073): the state „Suchen“ of „Irgendwo ein Bambus“, the
+ * level before, as pictures with the classes of the real table, so both look like the editor.
+ */
+function RuleLayouts() {
+  const state = t('lesson.figure.layoutsState')
+  const rows = [
+    { symbol: 'none', target: state },
+    { symbol: 'pink', target: t('lesson.figure.layoutsFound') },
+  ] as const
+  const move = (
+    <span className="read-move-tile">
+      <Icon name="lock" />
+      <Icon name={ACTION_ICONS.move} />
+      {actionLabel('move')}
+    </span>
+  )
+  return (
+    <figure className="lesson-layouts">
+      <figcaption className="lesson-controls-caption">{t('lesson.figure.layoutsCaption')}</figcaption>
+      <p className="rules-layout" aria-hidden="true">
+        <span className="rules-layout-label">{t('acceptor.layout.label')}</span>
+        <span className="segment is-current">{t('acceptor.layout.long')}</span>
+        <span className="segment">{t('acceptor.layout.short')}</span>
+      </p>
+      <div className="lesson-layouts-pair">
+        <div className="lesson-layout">
+          <p className="buttons-to-rule-label">{t('acceptor.layout.long')}</p>
+          <p className="lesson-layout-state">{state}</p>
+          <table className="rules-table acceptor-rule-table">
+            <thead>
+              <tr>
+                <th scope="col">{t('program.columnRule')}</th>
+                <th scope="col">{t('acceptor.layout.symbolColumn')}</th>
+                <th scope="col">{t('program.columnActions')}</th>
+                <th scope="col">{t('program.columnTarget')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r, i) => (
+                <tr key={r.symbol}>
+                  <th scope="row">{t('program.rule', { n: i + 1 })}</th>
+                  <td>
+                    <span className="acceptor-rule-symbol">
+                      <SymbolGlyph symbol={r.symbol} />
+                      {symbolLabel(r.symbol, BED_ALPHABET)}
+                    </span>
+                  </td>
+                  <td>{move}</td>
+                  <td>{r.target}</td>
+                </tr>
+              ))}
+              <tr>
+                <th scope="row">{t('acceptor.layout.endRow')}</th>
+                <td>
+                  <span className="acceptor-rule-symbol">
+                    <img
+                      className="word-end-flag"
+                      src={SPRITE_URLS['end-flag']}
+                      alt=""
+                      width={12}
+                      height={20}
+                    />
+                    {t('acceptor.layout.endSymbol')}
+                  </span>
+                </td>
+                <td />
+                <td>{t('acceptor.end.no')}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div className="lesson-layout">
+          <p className="buttons-to-rule-label">{t('acceptor.layout.short')}</p>
+          <p className="lesson-layout-state">{state}</p>
+          <div className="acceptor-rules">
+            {rows.map((r) => (
+              <div key={r.symbol} className="acceptor-rule symbol-cell">
+                <span className="acceptor-rule-label">
+                  <SymbolGlyph symbol={r.symbol} />
+                  {t('acceptor.table.onSymbol', { symbol: symbolLabel(r.symbol, BED_ALPHABET) })}
+                </span>
+                <span className="read-move">
+                  <Icon name="lock" />
+                  {t('acceptor.readMove')}
+                </span>
+                <span>{t('acceptor.table.goTo', { state: r.target })}</span>
+              </div>
+            ))}
+            <div className="acceptor-rule end-cell">
+              <span className="acceptor-rule-label">
+                <Icon name="flag" />
+                {t('acceptor.table.atEnd')}
+              </span>
+              <span>{t('acceptor.end.no')}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </figure>
+  )
+}
 
 /** Lesson beds show the first alphabet: „Lücke“ and „Bambus“. */
 const BED_ALPHABET = ['none', 'pink'] as const
@@ -233,6 +337,8 @@ export function Figure({ figure }: { readonly figure: LessonFigure }) {
           </ul>
         </figure>
       )
+    case 'ruleLayouts':
+      return <RuleLayouts />
     case 'facing':
       return (
         <ul className="lesson-figure lesson-facing">

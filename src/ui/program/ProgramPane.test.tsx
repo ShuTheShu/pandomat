@@ -67,6 +67,7 @@ interface PaneOptions {
   readonly showHelp?: boolean
   readonly helpAtStart?: boolean
   readonly world?: World
+  readonly ruleViews?: boolean
 }
 
 function renderStore(store: ProgramEditorStoreApi, options: PaneOptions = {}) {
@@ -84,6 +85,7 @@ function renderStore(store: ProgramEditorStoreApi, options: PaneOptions = {}) {
       example={options.example ?? false}
       showHelp={options.showHelp ?? false}
       helpAtStart={options.helpAtStart ?? true}
+      ruleViews={options.ruleViews ?? true}
     />,
   )
   return { ...view, simulation }
@@ -259,8 +261,41 @@ describe('program pane: acceptors (PD-012)', () => {
   afterEach(() => {
     act(() => {
       acceptorHelp().getState().setMoreHelp(false)
+      acceptorHelp().getState().setStandardLayout('long')
     })
     localStorage.clear()
+  })
+
+  it('„Regeln anzeigen“ switches between „Ausführlich“ and „Kurz“; „Als Standard verwenden“ keeps it (PD-073)', () => {
+    renderStore(
+      createProgramEditorStore(initialProgramEditorState({ alphabet: ['none', 'pink'], stage: 'explicit' })),
+    )
+    const group = screen.getByRole('group', { name: 'Regeln anzeigen' })
+    const long = within(group).getByRole('button', { name: 'Ausführlich' })
+    const short = within(group).getByRole('button', { name: 'Kurz' })
+    // „Ausführlich“ is the standard: a table of rules per state, no „Als Standard verwenden“.
+    expect(long).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('table', { name: 'Regeln von „Zustand 1“' })).toBeInTheDocument()
+    expect(within(group).queryByRole('button', { name: 'Als Standard verwenden' })).toBeNull()
+    fireEvent.click(short)
+    expect(short).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.queryByRole('table')).toBeNull()
+    expect(screen.getByText('bei Lücke')).toBeInTheDocument()
+    fireEvent.click(within(group).getByRole('button', { name: 'Als Standard verwenden' }))
+    expect(acceptorHelp().getState().standardLayout).toBe('short')
+    expect(within(group).queryByRole('button', { name: 'Als Standard verwenden' })).toBeNull()
+  })
+
+  it('before the level that introduces „Kurz“ the rules are written out in full, without a switch', () => {
+    act(() => {
+      acceptorHelp().getState().setStandardLayout('short')
+    })
+    renderStore(
+      createProgramEditorStore(initialProgramEditorState({ alphabet: ['none', 'pink'], stage: 'explicit' })),
+      { ruleViews: false },
+    )
+    expect(screen.queryByRole('group', { name: 'Regeln anzeigen' })).toBeNull()
+    expect(screen.getByRole('table', { name: 'Regeln von „Zustand 1“' })).toBeInTheDocument()
   })
 
   it('shows the acceptor table; help stage 1 has no „Mehr Hilfe anzeigen“', () => {

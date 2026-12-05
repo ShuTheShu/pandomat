@@ -1,9 +1,9 @@
 // Program area: diagnostics summary, undo/redo, add state, and either the table or the graph.
 import { lazy, Suspense, useMemo, type KeyboardEvent } from 'react'
 import type { Diagnostic } from '../../core/diagnostics'
-import { t, tPlural } from '../../i18n'
+import { t, tPlural, type MessageKey } from '../../i18n'
 import { WORD_SYMBOLS } from '../../core/acceptor'
-import { acceptorView } from '../../state/acceptor-help'
+import { acceptorView, type RulesLayout } from '../../state/acceptor-help'
 import {
   acceptorHelp,
   useAcceptorHelp,
@@ -31,6 +31,12 @@ import { SelectionDetails } from './SelectionDetails'
 import { TransitionTable, type ActiveMarks } from './TransitionTable'
 import '../styles/acceptor.css'
 
+const RULES_LAYOUTS = ['long', 'short'] as const satisfies readonly RulesLayout[]
+const LAYOUT_TEXT = {
+  long: 'acceptor.layout.long',
+  short: 'acceptor.layout.short',
+} as const satisfies Record<RulesLayout, MessageKey>
+
 const ProgramGraph = lazy(() => import('./ProgramGraph').then((m) => ({ default: m.ProgramGraph })))
 
 interface Props {
@@ -43,6 +49,11 @@ interface Props {
   readonly example?: boolean
   /** Levels answer "Wie baue ich ein Programm?" in "Hilfe" instead (ADR-048). */
   readonly showHelp?: boolean
+  /**
+   * The switch „Ausführlich“ / „Kurz“ for acceptor rules (PD-073); levels of the path before the one
+   * that introduces it always write the rules out in full.
+   */
+  readonly ruleViews?: boolean
 }
 
 function targetOf(d: Diagnostic): { kind: 'state' | 'transition'; id: string } | undefined {
@@ -59,6 +70,7 @@ export function ProgramPane({
   helpAtStart = true,
   example = false,
   showHelp = true,
+  ruleViews = true,
 }: Props) {
   const doc = useProgramEditor(store, currentProgram)
   const automaton = useProgramEditor(store, currentAutomaton)
@@ -79,6 +91,9 @@ export function ProgramPane({
   const editable = !access.readOnly
   const moreHelp = useAcceptorHelp((s) => s.moreHelp)
   const view_ = acceptor === undefined ? undefined : acceptorView(acceptor, moreHelp)
+  const shownLayout = useAcceptorHelp((s) => s.layout)
+  const standardLayout = useAcceptorHelp((s) => s.standardLayout)
+  const rulesLayout = ruleViews ? shownLayout : 'long'
   const active: ActiveMarks = {
     stateId: activeStateId,
     transitionId: failedTransitionId ?? activeTransitionId,
@@ -170,6 +185,42 @@ export function ProgramPane({
             <span>{t('worldEditor.redo')}</span>
           </button>
         )}
+        {acceptor !== undefined && view === 'table' && ruleViews && (
+          <div
+            className="rules-layout"
+            role="group"
+            aria-label={t('acceptor.layout.label')}
+            data-guide="rulesLayout"
+          >
+            <span className="rules-layout-label" aria-hidden="true">
+              {t('acceptor.layout.label')}
+            </span>
+            {RULES_LAYOUTS.map((l) => (
+              <button
+                key={l}
+                type="button"
+                className={`segment${rulesLayout === l ? ' is-current' : ''}`}
+                aria-pressed={rulesLayout === l}
+                onClick={() => {
+                  acceptorHelp().getState().showLayout(l)
+                }}
+              >
+                {t(LAYOUT_TEXT[l])}
+              </button>
+            ))}
+            {rulesLayout !== standardLayout && (
+              <button
+                type="button"
+                className="tool-button"
+                onClick={() => {
+                  acceptorHelp().getState().setStandardLayout(rulesLayout)
+                }}
+              >
+                {t('acceptor.layout.makeStandard')}
+              </button>
+            )}
+          </div>
+        )}
         {acceptor !== undefined && acceptor.stage !== 'explicit' && (
           <label className="check-chip more-help">
             <input
@@ -203,7 +254,14 @@ export function ProgramPane({
         </div>
       )}
       {view === 'table' && acceptor !== undefined && view_ !== undefined ? (
-        <AcceptorTable store={store} automaton={automaton} context={acceptor} view={view_} active={active} />
+        <AcceptorTable
+          store={store}
+          automaton={automaton}
+          context={acceptor}
+          view={view_}
+          active={active}
+          layout={rulesLayout}
+        />
       ) : view === 'table' ? (
         <TransitionTable store={store} automaton={automaton} diagnostics={diagnostics} active={active} />
       ) : (

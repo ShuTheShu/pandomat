@@ -52,6 +52,22 @@ export function previousAcceptorStage(levelId: string): AcceptorStage | undefine
   return undefined
 }
 
+/** The glossary term whose level introduces the short view of the acceptor rules (PD-073). */
+export const SHORT_RULES_TERM = 'kurze-schreibweise'
+
+/**
+ * Whether a level offers the switch between „Ausführlich“ and „Kurz“ for acceptor rules (PD-073):
+ * from the level that introduces the short view on; levels off the path always offer it. Before it,
+ * the rules are always written out in full.
+ */
+export function ruleViewsAvailableAt(levelId: string): boolean {
+  const order = entries()
+  const index = order.findIndex((e) => e.levelId === levelId)
+  if (index < 0) return true
+  const intro = order.findIndex((e) => e.concepts?.includes(SHORT_RULES_TERM))
+  return intro >= 0 && index >= intro
+}
+
 /**
  * Actions offered in a level of the path (owner feedback, ADR-049): the first direct-control level
  * only needs "Vorwärts" and "Bambus ernten"; "Bambus pflanzen" and the turns follow when a level

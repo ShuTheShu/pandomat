@@ -47,10 +47,17 @@ test('an acceptor level is solved in the DEA table and all example words are jud
   await table(page, L37)
   await page.getByRole('button', { name: 'Zustand hinzufügen' }).first().click()
   const cell = (symbol: string, state: string) => page.getByLabel(`Bei „${symbol}“ in „${state}“`)
-  await cell('Bambus', 'Zustand 1').selectOption({ label: 'weiter mit Zustand 2' })
-  await cell('Lücke', 'Zustand 1').selectOption({ label: 'weiter mit Zustand 1' })
+  // „Ausführlich“ is the standard (PD-073): one row per rule, the next state by its name.
+  await cell('Bambus', 'Zustand 1').selectOption({ label: 'Zustand 2' })
+  await cell('Lücke', 'Zustand 1').selectOption({ label: 'Zustand 1' })
+  // „Kurz“ edits the same rules in cards.
+  const layouts = page.getByRole('group', { name: 'Regeln anzeigen' })
+  await layouts.getByRole('button', { name: 'Kurz' }).click()
+  await expect(page.getByRole('button', { name: 'Als Standard verwenden' })).toBeVisible()
   await cell('Bambus', 'Zustand 2').selectOption({ label: 'weiter mit Zustand 1' })
   await cell('Lücke', 'Zustand 2').selectOption({ label: 'weiter mit Zustand 2' })
+  await layouts.getByRole('button', { name: 'Ausführlich' }).click()
+  await expect(page.getByRole('button', { name: 'Als Standard verwenden' })).toHaveCount(0)
   // Help stage 3: Ja-Zustände instead of end-of-word rules.
   await page.getByRole('checkbox', { name: '„Zustand 1“ ist ein Ja-Zustand' }).check()
   await task(page, L37)
@@ -76,9 +83,11 @@ test('help stage 1: an open end of word stops the run, the debugger states the v
   await table(page, id)
   // Without a rule for "Bambus" and without an end-of-word decision, the table shows the open cases.
   await expect(page.getByLabel('Am Wortende in „Zustand 1“')).toHaveValue('open')
-  await page.getByLabel('Bei „Lücke“ in „Zustand 1“').selectOption({ label: 'weiter mit Zustand 1' })
-  await page.getByLabel('Bei „Bambus“ in „Zustand 1“').selectOption({ label: 'weiter mit Zustand 1' })
-  await expect(page.getByText('vorwärts,').first()).toBeVisible()
+  // Before „Das erste Zeichen“ the rules are always written out in full, without a switch (PD-073).
+  await expect(page.getByRole('group', { name: 'Regeln anzeigen' })).toHaveCount(0)
+  await page.getByLabel('Bei „Lücke“ in „Zustand 1“').selectOption({ label: 'Zustand 1' })
+  await page.getByLabel('Bei „Bambus“ in „Zustand 1“').selectOption({ label: 'Zustand 1' })
+  await expect(page.getByRole('cell', { name: /Vorwärts/ }).first()).toBeVisible()
   await page.getByRole('button', { name: 'Fangzustand ergänzen' }).waitFor({ state: 'detached' })
   await task(page, id)
   await page.getByRole('button', { name: 'Dieses Wort testen' }).click()

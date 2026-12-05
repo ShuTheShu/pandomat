@@ -7,9 +7,11 @@ import { saveRawJson, clearQuarantine, canKeepVersions } from '../../state/files
 import { exportBackup } from '../backup-export'
 import { APP_VERSION } from '../app-version'
 import {
+  acceptorHelp,
   motion,
   navigationStore,
   onboarding,
+  useAcceptorHelp,
   useAppUpdate,
   useLevelLibrary,
   useMotion,
@@ -39,6 +41,7 @@ export function SettingsPage() {
   const quarantine = useStorage((s) => s.quarantine)
   const offlineReady = useAppUpdate((s) => s.offlineReady)
   const reduceMotion = useMotion((s) => s.reduceMotion)
+  const rulesLayout = useAcceptorHelp((s) => s.standardLayout)
   const activeName = useProfiles((s) => {
     const index = s.profiles.findIndex((p) => p.id === s.activeId)
     const active = s.profiles[index]
@@ -145,6 +148,24 @@ export function SettingsPage() {
           <span>{t('settings.reduceMotion')}</span>
         </label>
         <p className="muted">{t('settings.reduceMotionHelp')}</p>
+        {/* PD-073: the standard view of acceptor rules; switching above the table keeps it. */}
+        <fieldset className="settings-choice">
+          <legend>{t('settings.rulesLegend')}</legend>
+          {(['long', 'short'] as const).map((layout) => (
+            <label key={layout} className="check-chip">
+              <input
+                type="radio"
+                name="rules-layout"
+                checked={rulesLayout === layout}
+                onChange={() => {
+                  acceptorHelp().getState().setStandardLayout(layout)
+                }}
+              />
+              <span>{t(layout === 'long' ? 'settings.rulesLong' : 'settings.rulesShort')}</span>
+            </label>
+          ))}
+          <p className="muted">{t('settings.rulesHelp')}</p>
+        </fieldset>
       </section>
 
       <section className="editor-card" aria-labelledby="help-heading">

@@ -74,6 +74,18 @@ describe('Figure (ADR-049)', () => {
       expect(bed).toHaveAttribute('aria-hidden', 'true')
   })
 
+  it('shows one state „Ausführlich“ and „Kurz“ side by side, as pictures (PD-073)', () => {
+    const { container } = render(<Figure figure={{ kind: 'ruleLayouts' }} />)
+    expect(
+      screen.getByText('Dieselben Regeln, zweimal aufgeschrieben. Hier sind es nur Bilder.'),
+    ).toBeVisible()
+    expect(screen.getByRole('table')).toBeInTheDocument()
+    expect(screen.getAllByText('Suchen').length).toBeGreaterThan(1)
+    expect(screen.getByText('weiter mit Gefunden')).toBeInTheDocument()
+    // Pictures, not controls.
+    expect(container.querySelectorAll('button, select, input')).toHaveLength(0)
+  })
+
   it('shows the four facings of the panda in screen directions', () => {
     render(<Figure figure={{ kind: 'facing' }} />)
     expect(screen.getAllByRole('listitem').map((li) => li.textContent)).toEqual([

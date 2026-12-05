@@ -352,3 +352,60 @@ describe('acceptor details panel of the graph', () => {
     expect(container).toBeEmptyDOMElement()
   })
 })
+
+describe('„Ausführlich“: the rules like the table of every program (PD-073)', () => {
+  function LongTable({ store }: { store: ProgramEditorStoreApi }) {
+    const automaton = useProgramEditor(store, currentAutomaton)
+    return (
+      <AcceptorTable
+        store={store}
+        automaton={automaton}
+        context={context}
+        view={acceptorView(context, false)}
+        active={{ stateId: 's1', transitionId: 't2', symbol: 'pink' }}
+        layout="long"
+      />
+    )
+  }
+
+  it('writes one row per symbol with the locked „Vorwärts“, the next state and a row for the end', () => {
+    const { container } = render(<LongTable store={storeWith({})} />)
+    const table = within(card(container, 's1')).getByRole('table', { name: 'Regeln von „A“' })
+    expect(within(card(container, 's1')).getByText('Sensor: „Zeichen“ – steht fest')).toBeInTheDocument()
+    expect(
+      within(table)
+        .getAllByRole('columnheader')
+        .map((th) => th.textContent),
+    ).toEqual(['Regel', 'Zeichen', 'Aktion', 'Folgezustand'])
+    const rows = within(table).getAllByRole('row').slice(1)
+    expect(rows.map((r) => within(r).getByRole('rowheader').textContent)).toEqual([
+      'Regel 1',
+      'Regel 2',
+      'Wortende',
+    ])
+    expect(within(rows[0]!).getByText('Lücke')).toBeInTheDocument()
+    expect(within(rows[1]!).getByText('Vorwärts')).toBeInTheDocument()
+    // The column names the state alone, as for every program.
+    expect(within(rows[1]!).getByRole('option', { name: 'B' })).toBeInTheDocument()
+    expect(within(rows[2]!).getByLabelText('Am Wortende in „A“')).toHaveValue('no')
+    // The rule just used is marked in its row.
+    expect(rows[1]).toHaveClass('is-last-rule')
+  })
+
+  it('edits the same model as the cards', () => {
+    const store = storeWith({})
+    render(<LongTable store={store} />)
+    fireEvent.change(screen.getByLabelText('Bei „Bambus“ in „B“'), { target: { value: 's1' } })
+    const automaton = currentAutomaton(store.getState())
+    expect(
+      automaton.transitions.find((x) => x.from === 's2' && x.conditions.blossomKind === 'pink')?.to,
+    ).toBe('s1')
+  })
+
+  it('a missing rule has no action tile', () => {
+    const { container } = render(<LongTable store={storeWith({})} />)
+    const rows = within(card(container, 's2')).getAllByRole('row').slice(1)
+    expect(rows[1]).toHaveClass('is-missing')
+    expect(within(rows[1]!).queryByText('Vorwärts')).toBeNull()
+  })
+})

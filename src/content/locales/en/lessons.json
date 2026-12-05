@@ -871,6 +871,38 @@
     "text": "With “Test this word” you check an example word. You can also try out your own words.",
     "source": "9f42bba1"
   },
+  "lessons/L34-das-erste-zeichen/title": {
+    "text": "In full or short",
+    "source": "356e6ae0"
+  },
+  "lessons/L34-das-erste-zeichen/lead": {
+    "text": "A new language with the rules you know. And if you like, a shorter way to write them.",
+    "source": "521e6e85"
+  },
+  "lessons/L34-das-erste-zeichen/sections/0/heading": {
+    "text": "The same rules, written more briefly",
+    "source": "4fa23a22"
+  },
+  "lessons/L34-das-erste-zeichen/sections/0/paragraphs/0": {
+    "text": "Above the table it now says “Show rules” with two buttons: “In full” and “Short”.",
+    "source": "3c027882"
+  },
+  "lessons/L34-das-erste-zeichen/sections/0/paragraphs/1": {
+    "text": "You already know “In full”: one row per rule. You also know that “Forward” is locked.",
+    "source": "b396f716"
+  },
+  "lessons/L34-das-erste-zeichen/sections/0/paragraphs/2": {
+    "text": "“Short” writes the same rules more briefly: one card per state, only the next state for each symbol.",
+    "source": "af71f69b"
+  },
+  "lessons/L34-das-erste-zeichen/sections/0/more/0": {
+    "text": "You can switch at any time. It only changes the view, never your program.",
+    "source": "9e7003fe"
+  },
+  "lessons/L34-das-erste-zeichen/sections/0/more/1": {
+    "text": "Do you like “Short” better? Then tap “Make this the standard”. You can also do that in the settings under “Display”.",
+    "source": "27050b19"
+  },
   "lessons/L36-das-letzte-zeichen/title": {
     "text": "Writing less",
     "source": "f4d05031"

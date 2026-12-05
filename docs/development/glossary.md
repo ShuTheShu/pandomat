@@ -88,6 +88,7 @@ Binding mapping between the English terms used in the documentation, the German 
 | verdict | Urteil | `verdict` | `accept` / `reject` |
 | end of word / silent no | Wortende / stilles Nein | `haltReason: 'endOfWord'` / `'noRule'` | |
 | help stage | Hilfestufe | `acceptor.stage`, `acceptorRules(stage)` | `explicit`, `readsForward`, `acceptingStates`, `classic` |
+| rules view (in full / short) | Ausführlich / Kurz („Kurze Schreibweise“) | `RulesLayout` `'long'` / `'short'`, `acceptorHelp().layout`, `standardLayout` | display only, never in a program or level (PD-073, ADR-132) |
 | trap state | Fangzustand | `addTrapState` | command only, no field |
 | show more help | Mehr Hilfe anzeigen | `acceptorHelp.moreHelp` | profile setting (ADR-081), presentation only |
 | step-by-step guide / next step on request | Anleitung / Ich komme gar nicht weiter | `guide.mode: 'tutorial'` / `'onRequest'` | PD-013, ADR-041, ADR-047 |

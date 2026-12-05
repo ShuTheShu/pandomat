@@ -8,7 +8,14 @@ import { levelMode } from '../../core/types'
 import { formatDateTime } from '../../i18n'
 import { appUpdateStore } from '../../state/app-update'
 import { GLOSSARY } from '../../state/learn-path'
-import { levelLibrary, motion, navigationStore, onboarding, storageController } from '../../state/hooks'
+import {
+  acceptorHelp,
+  levelLibrary,
+  motion,
+  navigationStore,
+  onboarding,
+  storageController,
+} from '../../state/hooks'
 import { APP_VERSION } from '../app-version'
 import { SettingsPage } from './SettingsPage'
 
@@ -160,6 +167,20 @@ describe('SettingsPage: display, help and glossary', () => {
     await user.click(box)
     expect(motion().getState().reduceMotion).toBe(true)
     expect(box).toBeChecked()
+  })
+
+  it('chooses „Ausführlich“ or „Kurz“ as the standard view of acceptor rules (PD-073)', async () => {
+    const user = userEvent.setup()
+    render(<SettingsPage />)
+    const group = screen.getByRole('group', { name: 'Regeln eines Akzeptors' })
+    const long = within(group).getByRole('radio', { name: /^Ausführlich/ })
+    const short = within(group).getByRole('radio', { name: /^Kurz/ })
+    expect(long).toBeChecked()
+    await user.click(short)
+    expect(acceptorHelp().getState()).toMatchObject({ standardLayout: 'short', layout: 'short' })
+    expect(short).toBeChecked()
+    await user.click(long)
+    expect(acceptorHelp().getState().standardLayout).toBe('long')
   })
 
   it('the tour restarts the introduction in the first program level', async () => {

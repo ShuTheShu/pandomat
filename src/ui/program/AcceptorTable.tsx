@@ -10,14 +10,15 @@ import { missingCases } from '../../core/automaton-commands'
 import type { Automaton, AutomatonState, WordSymbol } from '../../core/types'
 import type { Selection } from '../../state/program-editor'
 import { t } from '../../i18n'
-import type { AcceptorView } from '../../state/acceptor-help'
+import type { AcceptorView, RulesLayout } from '../../state/acceptor-help'
 import type { ProgramEditorStoreApi } from '../../state/hooks'
-import { Icon } from '../icons'
+import { SPRITE_URLS } from '../../render/sprite-urls'
+import { ACTION_ICONS, Icon } from '../icons'
 import { symbolLabel } from './acceptor-labels'
 import { SymbolGlyph } from '../simulation/WordBar'
 import { ChangedBadge, LockedBadge, NEW_STATE, StateNameInput, ValueText } from './controls'
 import { useEditAccess, type EditAccess } from './edit-access'
-import { stateName } from './labels'
+import { actionLabel, stateName } from './labels'
 import type { ActiveMarks } from './TransitionTable'
 
 interface Props {
@@ -26,6 +27,8 @@ interface Props {
   readonly context: AcceptorContext
   readonly view: AcceptorView
   readonly active: ActiveMarks
+  /** „Ausführlich“ (rows like every program) or „Kurz“ (cards), PD-073; the graph panel ignores it. */
+  readonly layout?: RulesLayout
 }
 
 type ControlProps = Omit<Props, 'active'> & { readonly state: AutomatonState; readonly access: EditAccess }
@@ -45,7 +48,13 @@ export function SymbolTargetSelect({
   state,
   symbol,
   access,
-}: ControlProps & { readonly symbol: WordSymbol }) {
+  plainNames = false,
+}: ControlProps & {
+  readonly symbol: WordSymbol
+  /** „Ausführlich“ (PD-073): the column „Folgezustand“ names the state alone, as for every program. */
+  readonly plainNames?: boolean
+}) {
+  const target = (name: string) => (plainNames ? name : t('acceptor.table.goTo', { state: name }))
   const rule = ruleFor(automaton, state.id, symbol)
   const label = symbolLabel(symbol, context.alphabet)
   const missingText = view.silentNo
@@ -82,18 +91,14 @@ export function SymbolTargetSelect({
           {canClear && <option value="">{missingText}</option>}
           {automaton.states.map((s) => (
             <option key={s.id} value={s.id}>
-              {t('acceptor.table.goTo', { state: s.name })}
+              {target(s.name)}
             </option>
           ))}
           {access.kind('addStates') && <option value={NEW_STATE}>{t('program.newStateTarget')}</option>}
         </select>
       ) : (
         <ValueText
-          text={
-            rule === undefined
-              ? missingText
-              : t('acceptor.table.goTo', { state: stateName(automaton, rule.to) })
-          }
+          text={rule === undefined ? missingText : target(stateName(automaton, rule.to))}
           marked={access.marked(false, { stateId: state.id, ...(rule === undefined ? {} : { rule }) })}
           label={cellLabel}
         />
@@ -285,6 +290,88 @@ export function AcceptorDetails(props: Omit<Props, 'active'> & { readonly select
   )
 }
 
+/**
+ * „Ausführlich“ (PD-073): the rules of a state written like the table of every other program – the
+ * fixed sensor „Zeichen“, one row per symbol with the locked action „Vorwärts“ and the next state,
+ * and a row for the end of the word. The same model and controls as the cards.
+ */
+function AcceptorRuleRows(props: Props & { state: AutomatonState; access: EditAccess }) {
+  const { automaton, context, view, active, state } = props
+  // The action has its own column here, so the select does not repeat it.
+  const cellView = { ...view, showReadMove: false }
+  return (
+    <>
+      <p className="acceptor-sensor-line">
+        <Icon name="lock" />
+        {t('acceptor.layout.sensor')}
+      </p>
+      <table className="rules-table acceptor-rule-table">
+        <caption className="visually-hidden">{t('program.rulesCaption', { state: state.name })}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{t('program.columnRule')}</th>
+            <th scope="col">{t('acceptor.layout.symbolColumn')}</th>
+            {view.showReadMove && <th scope="col">{t('program.columnActions')}</th>}
+            <th scope="col">{t('program.columnTarget')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {context.alphabet.map((symbol, i) => {
+            const rule = ruleFor(automaton, state.id, symbol)
+            const used =
+              active.transitionId !== undefined &&
+              rule?.id === active.transitionId &&
+              active.symbol === symbol
+            return (
+              <tr
+                key={symbol}
+                className={`symbol-row${rule === undefined ? ' is-missing' : ''}${used ? ' is-last-rule' : ''}`}
+              >
+                <th scope="row">{t('program.rule', { n: i + 1 })}</th>
+                <td>
+                  <span className="acceptor-rule-symbol">
+                    <SymbolGlyph symbol={symbol} />
+                    {symbolLabel(symbol, context.alphabet)}
+                  </span>
+                </td>
+                {view.showReadMove && (
+                  <td>
+                    {rule !== undefined && (
+                      <span className="read-move-tile" title={t('acceptor.readMoveHint')}>
+                        <Icon name="lock" />
+                        <Icon name={ACTION_ICONS.move} />
+                        <span className="read-move-text">{actionLabel('move')}</span>
+                      </span>
+                    )}
+                  </td>
+                )}
+                <td>
+                  <SymbolTargetSelect {...props} view={cellView} symbol={symbol} plainNames />
+                </td>
+              </tr>
+            )
+          })}
+          <tr
+            className={`end-row${state.accepting === undefined && view.endOpenAllowed ? ' is-open' : ''}${active.endOfWord === true && active.stateId === state.id ? ' is-last-rule' : ''}`}
+          >
+            <th scope="row">{t('acceptor.layout.endRow')}</th>
+            <td>
+              <span className="acceptor-rule-symbol">
+                <img className="word-end-flag" src={SPRITE_URLS['end-flag']} alt="" width={12} height={20} />
+                {t('acceptor.layout.endSymbol')}
+              </span>
+            </td>
+            {view.showReadMove && <td />}
+            <td>
+              <EndOfWordControl {...props} />
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </>
+  )
+}
+
 function AcceptorStateCard(props: Props & { state: AutomatonState; access: EditAccess }) {
   const { store, automaton, context, view, active, state, access } = props
   const s = () => store.getState()
@@ -356,12 +443,16 @@ function AcceptorStateCard(props: Props & { state: AutomatonState; access: EditA
           </button>
         )}
       </div>
-      <div className="acceptor-rules">
-        {context.alphabet.map((symbol) => (
-          <SymbolCell key={symbol} {...props} symbol={symbol} />
-        ))}
-        <EndCell {...props} />
-      </div>
+      {props.layout === 'long' ? (
+        <AcceptorRuleRows {...props} />
+      ) : (
+        <div className="acceptor-rules">
+          {context.alphabet.map((symbol) => (
+            <SymbolCell key={symbol} {...props} symbol={symbol} />
+          ))}
+          <EndCell {...props} />
+        </div>
+      )}
     </li>
   )
 }
