@@ -1491,6 +1491,7 @@
     "type": {
       "build": "Programm bauen",
       "predict": "Was passiert?",
+      "judge": "Gehört das Wort dazu?",
       "fix": "Finde den Fehler",
       "complete": "Ergänze das Programm",
       "continue": "Baue weiter",
@@ -1506,6 +1507,7 @@
       "maxStatesOne": "Schaffe es mit einem einzigen Zustand.",
       "noSplit": "Teile die Aktionen von Hand auf. Der Knopf dafür fehlt hier mit Absicht.",
       "predict": "Lies das Programm. Sag vorher, was der Panda tut. Dann prüfst du es.",
+      "judge": "Hier gibt es kein Programm. Schau dir jedes Wort an und sag Ja oder Nein. Dann prüfst du alle Antworten.",
       "distinguish": "Hier sind zwei Automaten. Sagen sie immer dasselbe? Oder findest du ein Wort, bei dem sie verschieden antworten?"
     },
     "editKind": {
@@ -1528,9 +1530,12 @@
   },
   "question": {
     "cardHeading": "Deine Vorhersage",
+    "cardHeadingByHand": "Deine Entscheidung",
     "garden": "Garten {n}: „{world}“",
     "intro_one": "Beantworte die Frage. Dann drück auf „Prüfen“. Erst danach läuft der Panda los.",
     "intro_other": "Beantworte alle {count} Fragen. Dann prüfst du sie zusammen. Erst danach läuft der Panda los.",
+    "introByHand_one": "Beantworte die Frage. Dann drück auf „Prüfen“.",
+    "introByHand_other": "Beantworte alle {count} Fragen. Dann prüfst du sie zusammen.",
     "kind": {
       "endCell": "Auf welchem Feld steht der Panda am Ende in „{world}“?",
       "endFacing": "Wohin schaut der Panda am Ende in „{world}“?",

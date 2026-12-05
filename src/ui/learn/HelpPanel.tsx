@@ -5,7 +5,7 @@
 import { useEffect, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { helpTopics, situational, stuckHelp, type HelpTopic } from '../../core/help'
 import { testCasesOf } from '../../core/level'
-import { levelMode, taskType, type Level } from '../../core/types'
+import { judgesByHand, levelMode, taskType, type Level } from '../../core/types'
 import { t, type MessageKey } from '../../i18n'
 import {
   navigationStore,
@@ -94,7 +94,8 @@ function useSituation(level: Level, session: LevelSessionStoreApi, program: Prog
     guide: level.guide !== undefined,
     failed,
     error,
-    program: !direct,
+    // L61 judges words by hand: there is no program to build or read.
+    program: !direct && !judgesByHand(level),
   })
   return { automaton, result, programErrors, topics, direct }
 }

@@ -197,6 +197,8 @@ describe('task labels and icons (path map, book, level page; concept §5.4)', ()
       [{ start: { purpose: 'complete', automaton: program } }, 'Ergänze das Programm', 'pencil'],
       [{ start: { purpose: 'continue', automaton: program } }, 'Baue weiter', 'arrowRight'],
       [{ task: { type: 'predict', program, questions: [] } }, 'Was passiert?', 'magnifier'],
+      // Without a given program the learner judges words by hand (L61).
+      [{ task: { type: 'predict', questions: [] } }, 'Gehört das Wort dazu?', 'magnifier'],
       [
         { task: { type: 'distinguish', programs: [program, program], names: ['A', 'B'] } },
         'Gleich oder verschieden?',

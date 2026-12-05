@@ -229,6 +229,12 @@ export type LevelTask =
 export type TaskType = 'build' | LevelTask['type']
 /** A level without `task` is built from a program (today's levels). */
 export const taskType = (level: { readonly task?: LevelTask }): TaskType => level.task?.type ?? 'build'
+/**
+ * A „Gehört das Wort dazu?“ quiz without a given program (L61): the learner judges the words by
+ * hand. There is no program to show, run or debug.
+ */
+export const judgesByHand = (level: { readonly task?: LevelTask }): boolean =>
+  level.task?.type === 'predict' && level.task.program === undefined
 
 export interface Level {
   readonly format: 'pandomat-level'

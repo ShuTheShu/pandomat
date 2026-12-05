@@ -4,7 +4,7 @@
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { levelMode, type Automaton, type Level, type TestCase } from '../../core/types'
-import { t } from '../../i18n'
+import { t, tPlural } from '../../i18n'
 import {
   demo,
   levelLibrary,
@@ -205,6 +205,20 @@ describe('phones: one view at a time (PD-010)', () => {
     expect(screen.queryByRole('heading', { name: 'Simulation und Debugger' })).toBeNull()
   })
 
+  it('„Gehört das Wort dazu?“ without a program has no program views and no debugger (L61)', () => {
+    const { unmount } = render(<LevelPage levelId="L61-von-hand" view="task" />)
+    expect(screen.queryByRole('navigation', { name: 'Ansichten des Levels' })).toBeNull()
+    expect(screen.getByRole('heading', { name: 'Deine Entscheidung' })).toBeInTheDocument()
+    expect(screen.getByText(t('task.banner.judge'))).toBeInTheDocument()
+    expect(screen.queryByText(t('task.banner.predict'))).toBeNull()
+    expect(screen.queryByText(t('programLocks.readOnlyNote'))).toBeNull()
+    unmount()
+    // An old link to a program view shows the task, not an empty program.
+    render(<LevelPage levelId="L61-von-hand" view="table" />)
+    expect(screen.getByRole('heading', { name: 'Deine Entscheidung' })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { level: 2, name: 'Tabelle' })).toBeNull()
+  })
+
   it('a direct-control level has no program views: task, help and steering in one column', () => {
     render(<LevelPage levelId="L10-erste-schritte" view="task" />)
     expect(screen.queryByRole('navigation', { name: 'Ansichten des Levels' })).toBeNull()
@@ -265,6 +279,23 @@ describe('wide screens: task, world and program side by side (PD-057)', () => {
     expect(within(program).getByRole('heading', { name: 'Deine Vorhersage' })).toBeInTheDocument()
     expect(screen.getAllByRole('heading', { name: 'Deine Vorhersage' })).toHaveLength(1)
     // The docked debugger waits for the answers too.
+    expect(screen.queryByRole('heading', { name: 'Simulation und Debugger' })).toBeNull()
+  })
+
+  it('„Gehört das Wort dazu?“ without a program shows the questions beside the words, no program (L61)', () => {
+    wideScreen()
+    render(<LevelPage levelId="L61-von-hand" view="task" />)
+    expect(screen.queryByRole('region', { name: 'Programm' })).toBeNull()
+    expect(screen.queryByRole('navigation', { name: 'Darstellung des Programms' })).toBeNull()
+    expect(screen.getAllByRole('heading', { name: 'Deine Entscheidung' })).toHaveLength(1)
+    expect(screen.getByText(tPlural('question.introByHand', 8))).toBeInTheDocument()
+    const level = builtIn('L61-von-hand')
+    act(() => {
+      for (const q of level.task?.type === 'predict' ? level.task.questions : [])
+        levelSession(level.id).session.getState().setAnswer(q.id, 'accept')
+      levelSession(level.id).session.getState().checkAnswers()
+    })
+    // Even after „Prüfen“ there is nothing to run.
     expect(screen.queryByRole('heading', { name: 'Simulation und Debugger' })).toBeNull()
   })
 
