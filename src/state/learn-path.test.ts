@@ -19,7 +19,9 @@ describe('actionsAvailableAt (ADR-049)', () => {
 
 describe('previousAcceptorStage (PD-012)', () => {
   it('is the help stage of the acceptor level before, none for the first one or off the path', () => {
-    expect(previousAcceptorStage('L61-von-hand')).toBeUndefined()
+    // „Ja oder Nein? Von Hand“ comes first but has no rules; „Irgendwo ein Bambus“ is the first acceptor.
+    expect(previousAcceptorStage('L35-irgendwo-eine-bluete')).toBeUndefined()
+    expect(previousAcceptorStage('L34-das-erste-zeichen')).toBe('explicit')
     expect(previousAcceptorStage('L36-das-letzte-zeichen')).toBe('explicit')
     expect(previousAcceptorStage('L37-gerade-bluetenzahl')).toBe('readsForward')
     expect(previousAcceptorStage('L39-nur-blueten')).toBe('acceptingStates')

@@ -234,15 +234,15 @@
           "concepts": ["wort", "zeichen"]
         },
         {
-          "levelId": "L61-von-hand"
-        },
-        {
-          "levelId": "L34-das-erste-zeichen",
-          "concepts": ["akzeptor", "wortende-regel"]
+          "levelId": "L61-von-hand",
+          "concepts": ["sprache"]
         },
         {
           "levelId": "L35-irgendwo-eine-bluete",
-          "concepts": ["sprache"]
+          "concepts": ["akzeptor", "wortende-regel"]
+        },
+        {
+          "levelId": "L34-das-erste-zeichen"
         },
         {
           "levelId": "L36-das-letzte-zeichen",

@@ -6,6 +6,7 @@ The app is in German and, since PD-066, in English. UI labels are quoted exactly
 
 ### Clearer start into words and languages (2026-12-05)
 - **„Gehört das Wort dazu?“ (Does the word belong?)** in „Ja oder Nein? Von Hand“ (Yes or no? By hand) no longer shows an empty, "given" program with warnings, nor a debugger: there is no program in this level. The task line, the card „Deine Entscheidung“ (Your decision) and the help speak of judging words, not of reading a program.
+- **New order in „Wörter und Sprachen“ (Words and languages), one new thing per level:** after the bridge level „Ja oder Nein?“ (Yes or no?), „Ja oder Nein? Von Hand“ (new version) asks for the same language by hand and explains why the test gardens are now „Beispielwörter“ (example words). „Irgendwo ein Bambus“ (A bamboo somewhere) then builds that language as the first acceptor, so only the form of the rules is new; its introduction names the changes (a symbol instead of a sensor, „Vorwärts“ (Forward) fixed, an end-of-word rule instead of turning at the rock). „Das erste Zeichen“ (The first symbol), which needs two traps, follows after it.
 
 ### Decoration in patches, and more of it (2026-12-03)
 - **Patches instead of plain chance** (PD-069): pebbles, moss, a meadow, petals under a cherry tree and ginkgo leaves each gather in their own part of the garden, with a few loose pebbles between them.

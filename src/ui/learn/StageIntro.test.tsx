@@ -13,13 +13,17 @@ describe('StageIntro', () => {
   it('says nothing for a level without an acceptor, or when the stage stays the same', () => {
     const { container, rerender } = render(<StageIntro level={level('L04-bluete-ablegen')} />)
     expect(container).toBeEmptyDOMElement()
-    // „Irgendwo ein Bambus“ keeps the stage of the level before it.
-    rerender(<StageIntro level={level('L35-irgendwo-eine-bluete')} />)
+    // „Das erste Zeichen“ keeps the stage of the level before it.
+    rerender(<StageIntro level={level('L34-das-erste-zeichen')} />)
+    expect(container).toBeEmptyDOMElement()
+    // „Ja oder Nein? Von Hand“ judges words by hand: no rules, no help stage.
+    rerender(<StageIntro level={level('L61-von-hand')} />)
     expect(container).toBeEmptyDOMElement()
   })
 
   it('introduces the first stage without a before and after', () => {
-    render(<StageIntro level={level('L61-von-hand')} />)
+    // „Irgendwo ein Bambus“ is the first acceptor: the same language as the Mealy bridge before it.
+    render(<StageIntro level={level('L35-irgendwo-eine-bluete')} />)
     expect(screen.getByRole('heading', { name: 'Neu in diesem Level' })).toBeInTheDocument()
     expect(screen.getByText(t('acceptor.newStage.explicit'))).toBeInTheDocument()
   })
