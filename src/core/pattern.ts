@@ -8,10 +8,11 @@
 //   reads, and runs, checks and comparisons use the machinery of nondeterministic acceptors (PD-079);
 // - the block automaton (Thompson): every part of the pattern a block with one start and one end,
 //   glued with jumps – the construction the learners do by hand in path 4, chapter 3.
-import { WORD_SYMBOLS } from './acceptor'
+import { WORD_SYMBOLS, wordsUpTo } from './acceptor'
 import { canonicalJson } from './canonical'
 import { error, type Diagnostic } from './diagnostics'
-import type { Automaton, AutomatonState, Transition, WordSymbol } from './types'
+import { nfaVerdict } from './nfa'
+import type { Automaton, AutomatonState, Transition, Word, WordSymbol } from './types'
 
 export const PATTERN_OPERATORS = ['|', '*', '(', ')'] as const
 export type PatternOperator = (typeof PATTERN_OPERATORS)[number]
@@ -289,6 +290,19 @@ export function patternAutomaton(node: PatternNode, startName = 'Anfang'): Autom
   for (const t of tiles)
     for (const next of [...(follow.get(t.index) ?? [])].sort((a, b) => a - b)) rule(tileState(t.index), next)
   return { kind: 'acceptor', startStateId: PATTERN_START, states, transitions }
+}
+
+/** The longest words of the sandbox list „Diese Wörter passen“ (PD-081, concept §4.4). */
+export const FITTING_WORDS_LENGTH_MAX = 6
+
+/** Every word up to `maxLength` the pattern fits, shortest first, then in alphabet order. */
+export function fittingWords(
+  node: PatternNode,
+  alphabet: readonly WordSymbol[],
+  maxLength = FITTING_WORDS_LENGTH_MAX,
+): Word[] {
+  const a = patternAutomaton(node)
+  return wordsUpTo(alphabet, maxLength).filter((w) => nfaVerdict(a, w) === 'accept')
 }
 
 /** The tiles to light for a set of states of the position automaton. */

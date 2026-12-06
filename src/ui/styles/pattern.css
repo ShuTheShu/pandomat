@@ -175,3 +175,49 @@
   min-width: 9rem;
   font-weight: 700;
 }
+
+/* The sandbox kind „Muster“: the words that fit, each a button that tries it in the bed. */
+.sandbox-pattern {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.pattern-fitting h3 {
+  margin: 0 0 var(--space-1);
+}
+
+.pattern-fitting p {
+  margin: 0 0 var(--space-1);
+}
+
+.pattern-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pattern-word {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: var(--touch-target);
+  padding: var(--space-1) var(--space-2);
+  border: 2px solid #e4d8c2;
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.pattern-word:hover {
+  border-color: var(--color-moss);
+}
+
+.pattern-word-empty {
+  font-style: italic;
+  color: var(--color-ink-muted);
+}

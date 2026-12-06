@@ -539,7 +539,23 @@ export function createProgramEditorStore(initial: ProgramEditorState = initialPr
         })
       },
       setAcceptorContext: (context) => {
-        update((s) => ({ ...s, acceptor: context }))
+        // A pattern's automaton depends on the alphabet (a letter outside it does not parse), so
+        // every version of the pattern is derived again – undo then finds matching automata.
+        const derive = (doc: ProgramDocument): ProgramDocument =>
+          doc.pattern === undefined ? doc : { ...doc, automaton: automatonOfPattern(doc.pattern, context) }
+        update((s) => ({
+          ...s,
+          acceptor: context,
+          history:
+            currentProgram(s).pattern === undefined
+              ? s.history
+              : {
+                  ...s.history,
+                  past: s.history.past.map(derive),
+                  present: derive(s.history.present),
+                  future: s.history.future.map(derive),
+                },
+        }))
       },
       select: (selection) => {
         update((s) => ({ ...s, selection: validSelection(selection, currentAutomaton(s)) }))

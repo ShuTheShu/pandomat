@@ -18,6 +18,7 @@ import {
   removeWord,
   renameTestCase,
   setAlphabet,
+  setBuildPattern,
   setDistinguishName,
   setFromLevel,
   setGiven,
@@ -40,6 +41,7 @@ import {
   setTryRuns,
   setStartProgram,
   setTaskChoice,
+  setTaskPatterns,
   setTaskProgram,
   setTestCaseWorld,
   setWordExpected,
@@ -47,6 +49,7 @@ import {
   updateCriterion,
   updateQuestion,
 } from './level-commands'
+import { isPositionAutomatonOf } from './pattern'
 import type { Automaton, Level } from './types'
 import { createWorld } from './world-commands'
 
@@ -675,3 +678,78 @@ describe('acceptor levels with several runs (PD-079)', () => {
     expect(setGiven(given, undefined).acceptor).toEqual(strict.acceptor)
   })
 })
+
+describe('acceptor levels with patterns (PD-081)', () => {
+  // One word that fits „B*“ and one that does not.
+  const acceptor = setLevelKind(base, 'acceptor', 'Hauptgarten', createWorld(5, 5))
+  const empty = (acceptor.acceptor?.words ?? []).reduce((l, w) => removeWord(l, w.id), acceptor)
+  const words = take(
+    addWord(take(addWord(empty, 'w1', ['pink', 'pink'], 'accept')), 'w2', ['none'], 'reject'),
+  )
+  const parts = (l: Level) =>
+    validateLevel(l).errors.map((d) => (d.code === 'TASK_SPEC_MISMATCH' ? String(d.params.part) : d.code))
+
+  it('„Muster schreiben“ brings several next states „Ohne Falle“; the words must fit the pattern', () => {
+    const write = setBuildPattern(words, 'write', 'B*')
+    expect(write.acceptor).toMatchObject({
+      writePattern: 'B*',
+      nondeterminism: 'nextStates',
+      stage: 'classic',
+    })
+    expect(parts(write)).toEqual([])
+    expect(parts(setBuildPattern(words, 'write', 'L*'))).toEqual(['writePattern.words'])
+    expect(parts(setBuildPattern(words, 'write', 'B|'))).toEqual(['writePattern'])
+    // Only one role at a time; none removes the pattern and keeps the rest.
+    const given = setBuildPattern(write, 'given', 'B*')
+    expect(given.acceptor?.writePattern).toBeUndefined()
+    expect(given.acceptor?.givenPattern).toBe('B*')
+    expect(setBuildPattern(given, undefined, '').acceptor?.givenPattern).toBeUndefined()
+  })
+
+  it('another kind of task drops the patterns that belong to building', () => {
+    const write = setBuildPattern(words, 'write', 'B*')
+    expect(setTaskChoice(write, 'fix', nfaOf()).acceptor?.writePattern).toBeUndefined()
+    const given = setBuildPattern(words, 'given', 'B*')
+    expect(setTaskChoice(given, 'fix', nfaOf()).acceptor?.givenPattern).toBe('B*')
+    expect(setTaskChoice(given, 'predict', nfaOf()).acceptor?.givenPattern).toBeUndefined()
+  })
+
+  it('„Passt das Wort?“ shows a pattern and runs its position automaton', () => {
+    const predict = setTaskChoice(words, 'predict', nfaOf())
+    const shown = setTaskPatterns(predict, ['(BL)*'], 'Anfang')
+    const task = shown.task
+    expect(task?.type === 'predict' ? task.pattern : undefined).toBe('(BL)*')
+    expect(
+      task?.type === 'predict' && task.program !== undefined && isPositionAutomatonOf(task.program, '(BL)*'),
+    ).toBe(true)
+    expect(shown.acceptor?.nondeterminism).toBe('nextStates')
+    expect(parts(shown)).toEqual([])
+    // A pattern that does not parse changes nothing; none shows the program again.
+    expect(setTaskPatterns(shown, ['(B'], 'Anfang')).toBe(shown)
+    const back = setTaskPatterns(shown, undefined, 'Anfang')
+    expect(back.task?.type === 'predict' ? back.task.pattern : 'x').toBeUndefined()
+    // Keeping the kind of task keeps the pattern.
+    const again = setTaskChoice(shown, 'predict', nfaOf()).task
+    expect(again?.type === 'predict' ? again.pattern : undefined).toBe('(BL)*')
+  })
+
+  it('„Gleich oder verschieden?“ compares two patterns', () => {
+    const distinguish = setTaskChoice(words, 'distinguish', nfaOf())
+    const shown = setTaskPatterns(distinguish, ['(BL)*', 'BL*'], 'Anfang')
+    expect(shown.task?.type === 'distinguish' ? shown.task.patterns : undefined).toEqual(['(BL)*', 'BL*'])
+    expect(parts(shown)).toEqual([])
+    expect(setTaskPatterns(shown, ['B', 'B|'], 'Anfang')).toBe(shown)
+    const back = setTaskPatterns(shown, undefined, 'Anfang')
+    expect(back.task?.type === 'distinguish' ? back.task.patterns : 'x').toBeUndefined()
+    expect(() => setTaskPatterns(words, ['B'], 'Anfang')).toThrow()
+  })
+})
+
+function nfaOf(): Automaton {
+  return {
+    kind: 'acceptor',
+    startStateId: 'a',
+    states: [{ id: 'a', name: 'A', selectedSensors: ['blossomKind'], accepting: true }],
+    transitions: [{ id: 'r1', from: 'a', to: 'a', conditions: { blossomKind: 'pink' }, actions: ['move'] }],
+  }
+}

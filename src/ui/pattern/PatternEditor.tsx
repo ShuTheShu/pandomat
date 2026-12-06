@@ -94,7 +94,7 @@ export function PatternEditor({ store, alphabet, lit }: Props) {
         />
       </div>
       <p id={keysId} className="pattern-keys muted">
-        {t('pattern.editor.keys')}
+        {t(alphabet.includes('white') ? 'pattern.editor.keysColours' : 'pattern.editor.keys')}
       </p>
       {error !== undefined && (
         <p id={errorId} className="pattern-error" role="status">

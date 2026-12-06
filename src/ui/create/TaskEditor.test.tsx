@@ -453,3 +453,70 @@ describe('TaskEditor: several runs (PD-079)', () => {
     expect(screen.queryByText('Ohne gegebenen Automaten.')).toBeNull()
   })
 })
+
+describe('TaskEditor: patterns (PD-081)', () => {
+  const typeInto = (field: HTMLElement, text: string) => {
+    fireEvent.change(field, { target: { value: text } })
+    fireEvent.keyDown(field, { key: 'Enter' })
+  }
+
+  it('a build task lets learners write a pattern; the field takes it over only once it is finished', () => {
+    const state = renderLive(acceptorLevel, acceptor(true))
+    const role = screen.getByRole('combobox', { name: 'Muster' })
+    expect(options(role)).toEqual([
+      'Kein Muster',
+      'Muster schreiben lassen',
+      'Muster neben der Aufgabe zeigen',
+    ])
+    fireEvent.change(role, { target: { value: 'write' } })
+    expect(state.level.acceptor).toMatchObject({ writePattern: '(BL)*', nondeterminism: 'nextStates' })
+    const field = screen.getByRole('textbox', { name: 'Lösungsmuster' })
+    typeInto(field, 'b|')
+    expect(screen.getByRole('status')).toHaveTextContent('Nach „oder“ fehlt etwas.')
+    expect(field).toHaveAttribute('aria-invalid', 'true')
+    expect(state.level.acceptor?.writePattern).toBe('(BL)*')
+    typeInto(field, 'x')
+    expect(screen.getByRole('status')).toHaveTextContent('Im Muster gehen nur diese Buchstaben und Zeichen.')
+    typeInto(field, 'b | l l')
+    expect(state.level.acceptor?.writePattern).toBe('B|LL')
+    expect(screen.getByText('Muster: Bambus, oder, Lücke, Lücke')).toBeInTheDocument()
+    fireEvent.change(role, { target: { value: 'given' } })
+    expect(state.level.acceptor).toMatchObject({ givenPattern: 'B|LL' })
+    expect(state.level.acceptor?.writePattern).toBeUndefined()
+    fireEvent.change(role, { target: { value: 'none' } })
+    expect(state.level.acceptor?.givenPattern).toBeUndefined()
+  })
+
+  it('a start program allows only a pattern beside the task', () => {
+    renderLive(setTaskChoice(acceptorLevel, 'fix', acceptor(true)), acceptor(true))
+    expect(options(screen.getByRole('combobox', { name: 'Muster' }))).toEqual([
+      'Kein Muster',
+      'Muster neben der Aufgabe zeigen',
+    ])
+  })
+
+  it('„Was passiert?“ shows a pattern instead of the given program', () => {
+    const state = renderLive(setTaskChoice(acceptorLevel, 'predict', acceptor(true)), acceptor(true))
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Muster statt Automat zeigen' }))
+    const task = () => (state.level.task?.type === 'predict' ? state.level.task : undefined)
+    expect(task()?.pattern).toBe('(BL)*')
+    expect(task()?.program?.states.map((s) => s.name)).toEqual(['Anfang', '1', '2'])
+    expect(screen.queryByRole('combobox', { name: /^Programm übernehmen aus/ })).toBeNull()
+    typeInto(screen.getByRole('textbox', { name: 'Gezeigtes Muster' }), 'L*')
+    expect(task()?.pattern).toBe('L*')
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Muster statt Automat zeigen' }))
+    expect(task()?.pattern).toBeUndefined()
+  })
+
+  it('„Gleich oder verschieden?“ compares two patterns with the live answer', () => {
+    const state = renderLive(setTaskChoice(acceptorLevel, 'distinguish', acceptor(true)), acceptor(true))
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Muster statt Automat zeigen' }))
+    expect(screen.getByRole('status')).toHaveTextContent('Kürzestes Wort mit Unterschied: leeres Wort')
+    typeInto(screen.getByRole('textbox', { name: 'Muster 2' }), '(BL)*')
+    expect(state.level.task?.type === 'distinguish' ? state.level.task.patterns : undefined).toEqual([
+      '(BL)*',
+      '(BL)*',
+    ])
+    expect(screen.getByRole('status')).toHaveTextContent('Die beiden sagen zu jedem Wort dasselbe.')
+  })
+})

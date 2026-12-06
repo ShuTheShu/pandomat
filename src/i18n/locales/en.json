@@ -777,6 +777,22 @@
         "statesAfter": "Which states are the runs in?",
         "runCount": "How many runs are there?"
       }
+    },
+    "pattern": {
+      "role": "Pattern",
+      "none": "No pattern",
+      "write": "Let learners write a pattern",
+      "given": "Show a pattern beside the task",
+      "reference": "Solution pattern",
+      "besideTask": "Pattern shown",
+      "writeNote": "The learners write a pattern. It is right if it fits exactly the same words as your solution pattern. The example words must fit your pattern.",
+      "givenNote": "The pattern stands beside the task; the learners build an automaton for it. The example words must fit the pattern.",
+      "showInstead": "Show patterns instead of automata",
+      "shown": "Pattern shown",
+      "shownN": "Pattern {n}",
+      "letters": "Letters: B bamboo, L gap, | or, * any number of times, ( and ) brackets.",
+      "lettersColours": "Letters: L gap, B green, W golden, | or, * any number of times, ( and ) brackets.",
+      "unknown": "A pattern takes only these letters and signs."
     }
   },
   "learn": {
@@ -1311,7 +1327,8 @@
       "clear": "Clear word",
       "bed": "Bed",
       "newMealy": "New program with garden",
-      "newAcceptor": "New acceptor with word"
+      "newAcceptor": "New acceptor with word",
+      "newPattern": "New pattern with word"
     },
     "views": {
       "label": "Show rules",
@@ -1816,7 +1833,8 @@
       "delete": "Delete",
       "left": "Cursor to the left",
       "right": "Cursor to the right",
-      "keys": "Keys: B bamboo, L gap, | or, * any number of times, ( and ), arrow keys, backspace."
+      "keys": "Keys: B bamboo, L gap, | or, * any number of times, ( and ), arrow keys, backspace.",
+      "keysColours": "Keys: L gap, B green, W golden, | or, * any number of times, ( and ), arrow keys, backspace."
     },
     "error": {
       "empty": "The pattern is still empty.",
@@ -1837,6 +1855,17 @@
       "tryWord": "Try this word",
       "emptyWord": "the empty word"
     },
-    "namedHeading": "{name}’s pattern"
+    "namedHeading": "{name}’s pattern",
+    "sandbox": {
+      "fitting": "These words fit",
+      "fittingNote": "All words up to length {n}, the shortest first. Tap a word to try it in the bed.",
+      "fittingNone": "No word up to length {n} fits.",
+      "fittingNotReady": "Once the pattern is finished, the fitting words appear here.",
+      "fittingMore": "… and {n} more words.",
+      "tryWord": "Try {word} in the bed",
+      "build": "Build automaton",
+      "buildNote": "Builds an automaton with jumps from the pattern, block by block, and opens it as a new project.",
+      "builtTitle": "Automaton from pattern {pattern}"
+    }
   }
 }

@@ -243,3 +243,95 @@ describe('SandboxPage: several next states and jumps (PD-079)', () => {
     expect(screen.queryByRole('button', { name: 'Alle Läufe' })).toBeNull()
   })
 })
+
+describe('SandboxPage: patterns (PD-081, concept §4.4)', () => {
+  const pattern = () => sandbox().program.getState()
+  const bedWord = () => sandbox().bed?.getState().word
+
+  it('a new pattern project shows the editor instead of table and graph, and one tab „Muster“', async () => {
+    const user = userEvent.setup()
+    render(<SandboxPage view="table" />)
+    await user.click(screen.getByRole('button', { name: 'Neues Muster mit Wort' }))
+    const tabs = within(screen.getByRole('navigation', { name: 'Ansichten der Sandbox' }))
+    expect(tabs.getAllByRole('link').map((a) => a.textContent)).toEqual(['Garten', 'Muster', 'Debugger'])
+    expect(tabs.getByRole('link', { name: 'Muster' })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('heading', { level: 2, name: 'Muster' })).toBeInTheDocument()
+    expect(screen.getByRole('textbox', { name: /Dein Muster/ })).toBeInTheDocument()
+    expect(
+      screen.getByText('Erst wenn das Muster fertig ist, stehen hier die passenden Wörter.'),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Automat bauen' })).toBeDisabled()
+  })
+
+  it('lists the words that fit, tries one in the bed with a tap, and counts the rest', async () => {
+    const user = userEvent.setup()
+    workspace().newSandboxProject('pattern')
+    act(() => {
+      pattern().setPattern('(BL)*')
+    })
+    render(<SandboxPage view="table" />)
+    const list = within(screen.getByRole('region', { name: 'Diese Wörter passen' }))
+    expect(list.getAllByRole('button').map((b) => b.getAttribute('aria-label'))).toEqual([
+      'das leere Wort im Beet ausprobieren',
+      '„Bambus, Lücke“ im Beet ausprobieren',
+      '„Bambus, Lücke, Bambus, Lücke“ im Beet ausprobieren',
+      '„Bambus, Lücke, Bambus, Lücke, Bambus, Lücke“ im Beet ausprobieren',
+    ])
+    await user.click(
+      list.getByRole('button', { name: '„Bambus, Lücke, Bambus, Lücke“ im Beet ausprobieren' }),
+    )
+    expect(bedWord()).toEqual(['pink', 'none', 'pink', 'none'])
+    act(() => {
+      pattern().setPattern('(B|L)*')
+    })
+    expect(list.getAllByRole('button')).toHaveLength(24)
+    expect(screen.getByText('… und 103 weitere Wörter.')).toBeInTheDocument()
+    act(() => {
+      pattern().setPattern('BBBBBBB')
+    })
+    expect(screen.getByText('Bis zur Länge 6 passt kein Wort.')).toBeInTheDocument()
+  })
+
+  it('the bed of a pattern has no kind or rule to choose; golden bamboo changes the key hint', async () => {
+    const user = userEvent.setup()
+    workspace().newSandboxProject('pattern')
+    const { unmount } = render(<SandboxPage view="world" />)
+    expect(screen.queryByRole('combobox', { name: 'Art des Automaten' })).toBeNull()
+    expect(screen.queryByRole('combobox', { name: 'Nein sagen' })).toBeNull()
+    await user.selectOptions(
+      screen.getByRole('combobox', { name: 'Zeichen im Beet' }),
+      'Lücke, grün und golden',
+    )
+    unmount()
+    render(<SandboxPage view="table" />)
+    expect(screen.getByText(/L Lücke, B grün, W golden/)).toBeInTheDocument()
+  })
+
+  it('„Automat bauen“ opens the automaton with jumps; the debugger view shows the pattern lit', async () => {
+    const user = userEvent.setup()
+    wideScreen()
+    workspace().newSandboxProject('pattern')
+    act(() => {
+      pattern().setPattern('B|LL')
+    })
+    render(<SandboxPage view="world" />)
+    await user.click(screen.getByRole('button', { name: 'Automat bauen' }))
+    expect(screen.getByRole('heading', { level: 2, name: 'Programm' })).toBeInTheDocument()
+    expect(sandbox().bed?.getState().nondeterminism).toBe('jumps')
+    expect(screen.getByRole('combobox', { name: 'Art des Automaten' })).toHaveValue('jumps')
+  })
+
+  it('the narrow debugger view shows the pattern read-only beside the run', () => {
+    workspace().newSandboxProject('pattern')
+    act(() => {
+      pattern().setPattern('BL')
+    })
+    render(<SandboxPage view="debugger" />)
+    expect(screen.getByRole('heading', { level: 2, name: 'Muster' })).toBeInTheDocument()
+    expect(screen.queryByRole('textbox')).toBeNull()
+    act(() => {
+      sandbox().simulation.getState().stepForward()
+    })
+    expect(screen.getByText('Leuchtet: Stelle 1')).toBeInTheDocument()
+  })
+})

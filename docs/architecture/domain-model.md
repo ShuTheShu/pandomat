@@ -408,8 +408,8 @@ classDiagram
 ```
 
 - **Projects** are the learner's working state. A *sandbox project* has a `world` (or, for an
-  acceptor, `acceptor: { alphabet, stage, word }`); a *level project* has a `level` reference and
-  only the program. The graph layout is UI data in `editor.graph.nodes`, never part of the automaton
+  acceptor, `acceptor: { alphabet, stage, word }`, and for a pattern also `pattern`, PD-081); a
+  *level project* has a `level` reference and only the program. The graph layout is UI data in `editor.graph.nodes`, never part of the automaton
   ([ADR-022](../decisions/ADR-022-editor-undo-and-layout.md)).
 - **Progress** is one record per `(levelId, levelRevision)` with status `notStarted`, `inProgress`
   or `completed` ([ADR-018](../decisions/ADR-018-local-learning-progress.md)). Only `inProgress` and

@@ -311,4 +311,23 @@ describe('„Muster schreiben“ (PD-081)', () => {
     expect(locked.getState().rejection?.code).toBe('READ_ONLY_PROGRAM')
     expect(currentProgram(locked.getState()).pattern).toBe('B')
   })
+
+  it('a new alphabet derives every version of the pattern again, so undo finds matching automata', () => {
+    const store = createProgramEditorStore(programEditorStateFrom(patternProgram('', context), context))
+    const s = () => store.getState()
+    s().setPattern('BW')
+    s().setPattern('W*')
+    expect(currentAutomaton(s()).states).toHaveLength(1)
+    s().setAcceptorContext({ ...context, alphabet: ['none', 'pink', 'white'] })
+    expect(nfaVerdict(currentAutomaton(s()), ['white', 'white'])).toBe('accept')
+    s().undo()
+    expect(nfaVerdict(currentAutomaton(s()), ['pink', 'white'])).toBe('accept')
+    s().setAcceptorContext(context)
+    expect(currentAutomaton(s()).states).toHaveLength(1)
+    // A program without a pattern keeps its versions as they are.
+    const plain = createProgramEditorStore()
+    const before = plain.getState().history
+    plain.getState().setAcceptorContext(context)
+    expect(plain.getState().history).toBe(before)
+  })
 })

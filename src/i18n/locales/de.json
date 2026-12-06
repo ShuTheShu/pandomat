@@ -777,6 +777,22 @@
         "statesAfter": "In welchen Zuständen sind die Läufe?",
         "runCount": "Wie viele Läufe gibt es?"
       }
+    },
+    "pattern": {
+      "role": "Muster",
+      "none": "Kein Muster",
+      "write": "Muster schreiben lassen",
+      "given": "Muster neben der Aufgabe zeigen",
+      "reference": "Lösungsmuster",
+      "besideTask": "Gezeigtes Muster",
+      "writeNote": "Die Lernenden schreiben ein Muster. Es ist richtig, wenn es auf genau dieselben Wörter passt wie dein Lösungsmuster. Die Beispielwörter müssen zu deinem Muster passen.",
+      "givenNote": "Das Muster steht neben der Aufgabe; die Lernenden bauen einen Automaten dazu. Die Beispielwörter müssen zum Muster passen.",
+      "showInstead": "Muster statt Automat zeigen",
+      "shown": "Gezeigtes Muster",
+      "shownN": "Muster {n}",
+      "letters": "Buchstaben: B Bambus, L Lücke, | oder, * beliebig oft, ( und ) Klammern.",
+      "lettersColours": "Buchstaben: L Lücke, B grün, W golden, | oder, * beliebig oft, ( und ) Klammern.",
+      "unknown": "Im Muster gehen nur diese Buchstaben und Zeichen."
     }
   },
   "learn": {
@@ -1311,7 +1327,8 @@
       "clear": "Wort leeren",
       "bed": "Beet",
       "newMealy": "Neues Programm mit Garten",
-      "newAcceptor": "Neuer Akzeptor mit Wort"
+      "newAcceptor": "Neuer Akzeptor mit Wort",
+      "newPattern": "Neues Muster mit Wort"
     },
     "views": {
       "label": "Regeln anzeigen",
@@ -1816,7 +1833,8 @@
       "delete": "Löschen",
       "left": "Schreibmarke nach links",
       "right": "Schreibmarke nach rechts",
-      "keys": "Tasten: B Bambus, L Lücke, | oder, * beliebig oft, ( und ), Pfeiltasten, Rücktaste."
+      "keys": "Tasten: B Bambus, L Lücke, | oder, * beliebig oft, ( und ), Pfeiltasten, Rücktaste.",
+      "keysColours": "Tasten: L Lücke, B grün, W golden, | oder, * beliebig oft, ( und ), Pfeiltasten, Rücktaste."
     },
     "error": {
       "empty": "Das Muster ist noch leer.",
@@ -1837,6 +1855,17 @@
       "tryWord": "Dieses Wort ausprobieren",
       "emptyWord": "das leere Wort"
     },
-    "namedHeading": "Muster von {name}"
+    "namedHeading": "Muster von {name}",
+    "sandbox": {
+      "fitting": "Diese Wörter passen",
+      "fittingNote": "Alle Wörter bis zur Länge {n}, die kürzesten zuerst. Tippe ein Wort an, um es im Beet auszuprobieren.",
+      "fittingNone": "Bis zur Länge {n} passt kein Wort.",
+      "fittingNotReady": "Erst wenn das Muster fertig ist, stehen hier die passenden Wörter.",
+      "fittingMore": "… und {n} weitere Wörter.",
+      "tryWord": "{word} im Beet ausprobieren",
+      "build": "Automat bauen",
+      "buildNote": "Baut aus dem Muster einen Automaten mit Sprüngen, Baustein für Baustein, und öffnet ihn als neues Projekt.",
+      "builtTitle": "Automat aus Muster {pattern}"
+    }
   }
 }

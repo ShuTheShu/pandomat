@@ -7,6 +7,7 @@ import { isJump } from './automaton'
 import { nfaVerdict, setsOf } from './nfa'
 import {
   blockAutomaton,
+  fittingWords,
   fitsEmpty,
   litTiles,
   parsePattern,
@@ -115,6 +116,12 @@ describe('the two automata of a pattern', () => {
         expect(nfaVerdict(a, w), `${text} on ${letters(w)}`).toBe(re.test(letters(w)) ? 'accept' : 'reject')
       expect(a.states.filter((s) => s.accepting === true)).toHaveLength(1)
     }
+  })
+
+  it('lists the words up to length 6 a pattern fits, shortest first', () => {
+    expect(fittingWords(node('B|LL'), ['none', 'pink']).map(letters)).toEqual(['B', 'LL'])
+    expect(fittingWords(node('(BL)*'), ['none', 'pink']).map(letters)).toEqual(['', 'BL', 'BLBL', 'BLBLBL'])
+    expect(fittingWords(node('L*'), ['none', 'pink'], 2).map(letters)).toEqual(['', 'L', 'LL'])
   })
 
   it('the position automaton has one state per tile and no jumps', () => {
