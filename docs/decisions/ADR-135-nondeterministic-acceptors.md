@@ -42,3 +42,4 @@ PD-079 adds NFAs and ε-NFAs for acceptors in a third learning path: several rul
 
 ## History
 - 2026-12-06: written with PD-079 after the concept `docs/concepts/nondeterministic-and-epsilon-automata.md` and its mock-up.
+- 2026-12-06: amended by [ADR-136](ADR-136-patterns.md) (PD-081): the position automaton of a pattern is a nondeterministic acceptor without jumps; its set of states is the set of lit tiles.

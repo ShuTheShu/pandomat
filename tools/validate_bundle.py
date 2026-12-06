@@ -971,6 +971,61 @@ def golden_level(case, automata):
     return lvl
 
 
+PATTERN_LETTERS = {'none': 'L', 'pink': 'B', 'white': 'W'}
+
+
+def pattern_regex(pattern):
+    """A stored pattern („Muster“, PD-081) as a Python regular expression over the letters L, B, W."""
+    return re.compile(re.sub(r'\*+', '*', pattern))
+
+
+def pattern_fits(pattern, word):
+    """Whether a pattern fits a word – Python's `re` is the independent reference."""
+    return pattern_regex(pattern).fullmatch(''.join(PATTERN_LETTERS[s] for s in word)) is not None
+
+
+def words_up_to(alphabet, n):
+    return [list(w) for k in range(n + 1) for w in itertools.product(alphabet, repeat=k)]
+
+
+def check_pattern_cases():
+    """fixtures/golden/pattern-cases.json (PD-081): the words of each pattern, by Python's `re`."""
+    doc = read('fixtures/golden/pattern-cases.json')
+    assert_true(doc['format'] == 'pandomat-golden-pattern-cases', 'pattern cases format')
+    for c in doc['cases']:
+        if 'error' in c:
+            continue  # the error codes are the app's own wording; TypeScript checks them
+        for w in c['fits']:
+            assert_true(pattern_fits(c['pattern'], w), f'pattern case {c["id"]}: should fit {w}')
+        for w in c['misses']:
+            assert_true(not pattern_fits(c['pattern'], w), f'pattern case {c["id"]}: should not fit {w}')
+    return len(doc['cases'])
+
+
+def check_pattern_level(lvl, ref):
+    """Patterns of a level (PD-081): every automaton that stands for a pattern decides every word up to
+    length 8 as the pattern does; the example words say what the pattern says."""
+    where, spec, task = lvl['id'], lvl.get('acceptor', {}), lvl.get('task')
+    words = words_up_to(spec.get('alphabet', ['none', 'pink']), 8)
+    pairs = []
+    if task is not None and 'pattern' in task:
+        pairs.append((task['pattern'], task['program']))
+    if task is not None and 'patterns' in task:
+        pairs.extend(zip(task['patterns'], task['programs']))
+    if 'writePattern' in spec:
+        pairs.append((spec['writePattern'], ref['automaton']))
+    for pattern, program in pairs:
+        for w in words:
+            expected = 'accept' if pattern_fits(pattern, w) else 'reject'
+            assert_true(nfa_outcome(program, w)[0] == expected, f'{where}: {pattern} on {w}')
+    for key in ('writePattern', 'givenPattern'):
+        if key in spec:
+            for w in spec['words']:
+                fits = 'accept' if pattern_fits(spec[key], w['word']) else 'reject'
+                assert_true(fits == w['expected'], f'{where}/{w["id"]}: {key} says {fits}')
+    return len(pairs) + int('givenPattern' in spec)
+
+
 def check_nfa_cases(validate):
     """fixtures/golden/nfa-cases.json (PD-079): validation, sets, runs, chosen runs and equivalence."""
     doc = read('fixtures/golden/nfa-cases.json')
@@ -1142,7 +1197,8 @@ def check_builtin_levels(seed, solutions, validate):
     assert_true(len(index) == len(solutions), 'duplicate reference entry')
     assert_true(len({lvl['id'] for lvl in seed}) == len(seed), 'duplicate seed level id')
     by_id = {lvl['id']: lvl for lvl in seed}
-    stats = {'checks': 0, 'acceptor': 0, 'start': 0, 'predict': 0, 'questions': 0, 'distinguish': 0, 'findRun': 0}
+    stats = {'checks': 0, 'acceptor': 0, 'start': 0, 'predict': 0, 'questions': 0, 'distinguish': 0, 'findRun': 0,
+             'pattern': 0}
     multi_state = 0
     used_sensors, used_actions, wraps = set(), set(), False
     for lvl in seed:
@@ -1153,6 +1209,7 @@ def check_builtin_levels(seed, solutions, validate):
         errs = level_errors(lvl)
         assert_true(not errs, f'{where}: level errors {errs}')
         ref = index.get((where, lvl['revision']))
+        stats['pattern'] += check_pattern_level(lvl, ref)
         if task_type(lvl) == 'predict':
             stats['questions'] += check_predict(lvl)
             stats['predict'] += 1
@@ -1376,6 +1433,7 @@ def main():
             assert_true(verdict == exp.get('errorCode', exp.get('verdict')), f'{c["id"]}: {verdict}')
 
     n_nfa = check_nfa_cases(validate)
+    n_pattern = check_pattern_cases()
     task_counts = check_task_cases(validate)
 
     # Built-in levels and reference data (PD-003, PD-005, PD-008, PD-034)
@@ -1392,13 +1450,14 @@ def main():
           f'{len(images)} referenced graphics, {len(store)} schemas, '
           f'{len(g["cases"])} engine golden cases, {n_validation} automaton validation cases, '
           f'{n_runs} automaton run cases, {len(acc["cases"])} acceptor cases, {n_nfa} nondeterministic acceptor cases, '
+          f'{n_pattern} pattern cases, '
           f'{sum(v for k, v in task_counts.items() if k != "questions")} task cases '
           f'({task_counts["predict"]} predict with {task_counts["questions"]} questions, '
           f'{task_counts["cycle"]} cycle, {task_counts["requirements"]} requirements, '
           f'{task_counts["equivalence"]} equivalence, {task_counts["levelValidation"]} level validation), '
           f'{len(seed)} seed levels ({stats["acceptor"]} acceptor build levels, {stats["start"]} with a start '
           f'program, {stats["predict"]} predict with {stats["questions"]} questions, {stats["distinguish"]} '
-          f'distinguish), {stats["checks"]} seed-world and example-word reference checks')
+          f'distinguish, {stats["pattern"]} patterns), {stats["checks"]} seed-world and example-word reference checks')
     if validate:
         print('OK: fixtures validated against JSON schemas (jsonschema, Draft-7 keyword subset)')
     else:

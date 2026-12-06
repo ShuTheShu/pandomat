@@ -96,6 +96,12 @@ Binding mapping between the English terms used in the documentation, the German 
 | set of states, converting | Zustandsmenge, Umwandeln | DFA states named „A+B“; guide checks `stateName`, `symbolTarget`, `accepting` | each set of states of an NFA becomes one state of a DFA (PD-079) |
 | table of runs | Lauf-Tabelle | `RunTable`, `allRuns`, `triedRows` | one row per run, one column per symbol read |
 | find a run | Lauf finden | `task.type: 'findRun'`, `foundRuns` | a chosen run to Ja per word (PD-079) |
+| pattern | Muster („Regulärer Ausdruck“ only in „Mehr dazu“) | `pattern` (stored letters `L`, `B`, `W` and `\| * ( )`), `PatternNode`, `parsePattern`, `patternTokens` | a short description of a language for acceptors (PD-081, ADR-136) |
+| one after the other / or / any number of times / bracket | nacheinander / oder / beliebig oft (auch keinmal) / Klammer auf, Klammer zu | `seq` / `or` (`\|`) / `star` (`*`), `(` `)` | the four operators of a pattern; „beliebig oft“ includes no time at all |
+| tile (of a pattern), place | Kachel, Stelle („1“, „2“ …) | `PatternTiles`, `tileState`, `litTiles` | one symbol of a pattern; while reading, the tiles the last symbol may have been light up (the states of the position automaton) |
+| write a pattern | Muster schreiben | `acceptor.writePattern`, `PatternEditor`, `setPattern` | checked on the whole language; the shortest differing word is shown (PD-081) |
+| given pattern | Gegebenes Muster | `acceptor.givenPattern` | shown read-only beside a build task (path 4, chapter 3) |
+| build the automaton | Automat bauen | `blockAutomaton` | the automaton of a pattern built from blocks glued with jumps; sandbox only |
 | rule views | Mit Sensoren / Mit Zeichen / Kurz | `RuleView` `'sensors'` / `'symbols'` / `'short'`, `ruleViews()` store, `shownViews`, `ruleViewsAt` | display only, never in a program or level; profile (PD-076, ADR-133) |
 | trap state | Fangzustand | `addTrapState` | command only, no field |
 | step-by-step guide / next step on request | Anleitung / Ich komme gar nicht weiter | `guide.mode: 'tutorial'` / `'onRequest'` | PD-013, ADR-041, ADR-047 |

@@ -12,10 +12,12 @@ import { error, warning, type Diagnostic, type ValidationReport } from './diagno
 import { LIMITS } from './limits'
 import { locksRespected, missingLockTargets } from './locks'
 import { nfaVerdict } from './nfa'
+import { isPositionAutomatonOf, parsePatternText, patternAutomaton } from './pattern'
 import {
   levelMode,
   taskType,
   type AcceptorSpec,
+  type WordSymbol,
   type Automaton,
   type Level,
   type Question,
@@ -203,6 +205,7 @@ function acceptorLevelDiagnostics(level: Level, spec: AcceptorSpec): ValidationR
     if (!isAcceptor(spec.given) || first !== undefined)
       errors.push(error('TASK_SPEC_MISMATCH', levelTarget, { part: 'given', code: first?.code ?? 'kind' }))
   }
+  errors.push(...patternSpecErrors(level, spec, alphabet))
   if (spec.words.length > 0 && !spec.words.some((w) => w.expected === 'accept'))
     warnings.push(warning('NO_POSITIVE_EXAMPLE', levelTarget))
   // „Lauf finden“ only has words with a run to Ja (PD-079).
@@ -213,6 +216,34 @@ function acceptorLevelDiagnostics(level: Level, spec: AcceptorSpec): ValidationR
   )
     warnings.push(warning('NO_NEGATIVE_EXAMPLE', levelTarget))
   return { errors, warnings }
+}
+
+/**
+ * Patterns of a build level (PD-081): „Muster schreiben“ (`writePattern`) and a pattern beside the
+ * task (`givenPattern`). Both must parse over the alphabet, and every example word must say what
+ * the pattern says; writing needs „Ohne Falle“ and several next states, the rules of the position
+ * automaton the learner's pattern runs as.
+ */
+function patternSpecErrors(level: Level, spec: AcceptorSpec, alphabet: readonly WordSymbol[]): Diagnostic[] {
+  const errors: Diagnostic[] = []
+  const mismatch = (part: string) => error('TASK_SPEC_MISMATCH', { kind: 'level', id: level.id }, { part })
+  for (const [part, text] of [
+    ['writePattern', spec.writePattern],
+    ['givenPattern', spec.givenPattern],
+  ] as const) {
+    if (text === undefined) continue
+    const parsed = parsePatternText(text, alphabet)
+    if (!parsed.ok || taskType(level) !== 'build') {
+      errors.push(mismatch(part))
+      continue
+    }
+    const fits = patternAutomaton(parsed.node)
+    if (spec.words.some((w) => nfaVerdict(fits, w.word) !== w.expected))
+      errors.push(mismatch(`${part}.words`))
+  }
+  if (spec.writePattern !== undefined && (spec.nondeterminism !== 'nextStates' || level.start !== undefined))
+    errors.push(mismatch('writePattern.rules'))
+  return errors
 }
 
 /** Highest step a `stateAfter` question may ask about (concept §2.4: runs short enough to trace). */
@@ -311,6 +342,13 @@ function taskDiagnostics(level: Level): Diagnostic[] {
     if (levelMode(level) === 'direct') errors.push(mismatch('mode'))
     if (task.program !== undefined) errors.push(...givenProgramErrors(level, 'program', task.program, true))
     else if (task.questions.some((q) => q.kind !== 'belongs')) errors.push(mismatch('program'))
+    // „Passt das Wort?“ (PD-081): the program is the position automaton of the pattern.
+    if (
+      task.pattern !== undefined &&
+      (task.program === undefined ||
+        !isPositionAutomatonOf(task.program, task.pattern, level.acceptor?.alphabet))
+    )
+      errors.push(mismatch('pattern'))
     errors.push(...questionDiagnostics(level, task.questions))
   }
   if (task?.type === 'distinguish') {
@@ -325,6 +363,9 @@ function taskDiagnostics(level: Level): Diagnostic[] {
         errors.push(mismatch(`programs.${String(i)}.incomplete`))
     }
     if (task.names.some((n) => n.trim() === '' || n.length > 40)) errors.push(mismatch('names'))
+    const programOf = (i: number): Automaton => (i === 0 ? task.programs[0] : task.programs[1])
+    if (task.patterns?.some((p, i) => !isPositionAutomatonOf(programOf(i), p, level.acceptor?.alphabet)))
+      errors.push(mismatch('patterns'))
   }
   if (task?.type === 'findRun') {
     // „Lauf finden“ (PD-079): a nondeterministic program with a run to Ja for every word.

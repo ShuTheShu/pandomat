@@ -10,6 +10,7 @@ import {
   validateLevel,
 } from './level'
 import { wordsUpTo } from './acceptor'
+import { parsePatternText, patternAutomaton } from './pattern'
 import type { Automaton, Level, TestCase, WordEntry, World } from './types'
 
 const world: World = {
@@ -316,5 +317,89 @@ describe('rules and requirements of further task types (PD-011, PD-034, ADR-101)
     expect(levelRequirements(fix, changed, changed)).toEqual([])
     // Without a start program there is nothing to lock against.
     expect(levelRequirements({ ...level([testCase()]), locks: { lockedRules: ['t1'] } }, changed)).toEqual([])
+  })
+})
+
+describe('pattern levels (PD-081)', () => {
+  const words: readonly WordEntry[] = [
+    { id: 'w1', word: ['pink', 'none'], expected: 'accept' },
+    { id: 'w2', word: ['pink'], expected: 'reject' },
+  ]
+  const base = (acceptor: Partial<NonNullable<Level['acceptor']>>, task?: Level['task']): Level => ({
+    format: 'pandomat-level',
+    schemaVersion: 1,
+    id: 'pat',
+    revision: 1,
+    mode: 'acceptor',
+    metadata: { title: 'P', description: '', difficulty: 3 },
+    testCases: [],
+    acceptor: {
+      alphabet: ['none', 'pink'],
+      stage: 'classic',
+      nondeterminism: 'nextStates',
+      words,
+      ...acceptor,
+    },
+    ...(task === undefined ? {} : { task }),
+  })
+  const parts = (level: Level) =>
+    validateLevel(level).errors.map((d) => `${d.code}:${String(d.params.part ?? '')}`)
+  const program = (text: string): Automaton => {
+    const parsed = parsePatternText(text)
+    if (!parsed.ok) throw new Error(text)
+    return patternAutomaton(parsed.node)
+  }
+
+  it('„Muster schreiben“: the reference parses, says what the words say and needs several next states', () => {
+    expect(parts(base({ writePattern: '(BL)*' }))).toEqual([])
+    expect(parts(base({ writePattern: 'B|' }))).toEqual(['TASK_SPEC_MISMATCH:writePattern'])
+    expect(parts(base({ writePattern: 'B*' }))).toEqual(['TASK_SPEC_MISMATCH:writePattern.words'])
+    expect(parts(base({ writePattern: '(BL)*', nondeterminism: 'jumps' }))).toEqual([
+      'TASK_SPEC_MISMATCH:writePattern.rules',
+    ])
+    expect(parts(base({ writePattern: 'BW' }))).toEqual(['TASK_SPEC_MISMATCH:writePattern'])
+  })
+
+  it('a pattern beside the task: the words say what it says, only in build levels', () => {
+    expect(parts(base({ givenPattern: 'BL' }))).toEqual([])
+    expect(parts(base({ givenPattern: 'B' }))).toEqual(['TASK_SPEC_MISMATCH:givenPattern.words'])
+    const predict = base(
+      { givenPattern: 'BL' },
+      {
+        type: 'predict',
+        program: program('BL'),
+        questions: [{ id: 'q', kind: 'verdict', testCaseId: 'w1' }],
+      },
+    )
+    expect(parts(predict)).toContain('TASK_SPEC_MISMATCH:givenPattern')
+  })
+
+  it('„Passt das Wort?“: the program is exactly the position automaton of the pattern', () => {
+    const question = [{ id: 'q', kind: 'verdict', testCaseId: 'w1' }] as const
+    expect(
+      parts(base({}, { type: 'predict', pattern: 'BL', program: program('BL'), questions: question })),
+    ).toEqual([])
+    // State names may be translated.
+    const named = {
+      ...program('BL'),
+      states: program('BL').states.map((s) => ({ ...s, name: `x${s.name}` })),
+    }
+    expect(parts(base({}, { type: 'predict', pattern: 'BL', program: named, questions: question }))).toEqual(
+      [],
+    )
+    expect(
+      parts(base({}, { type: 'predict', pattern: 'BL', program: program('BL*'), questions: question })),
+    ).toEqual(['TASK_SPEC_MISMATCH:pattern'])
+  })
+
+  it('„Gleich oder verschieden?“ with two patterns: each program is its pattern', () => {
+    const task = (second: string): Level['task'] => ({
+      type: 'distinguish',
+      programs: [program('(B|L)*'), program(second)],
+      names: ['Mia', 'Ben'],
+      patterns: ['(B|L)*', '(B*L*)*'],
+    })
+    expect(parts(base({ words: [] }, task('(B*L*)*')))).toEqual([])
+    expect(parts(base({ words: [] }, task('B*')))).toEqual(['TASK_SPEC_MISMATCH:patterns'])
   })
 })

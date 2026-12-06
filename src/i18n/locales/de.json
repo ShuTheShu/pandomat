@@ -1778,5 +1778,8 @@
       "empty": "Noch kein Lauf probiert. Jeder Lauf, den du zu Ende spielst, kommt hier hinein.",
       "manyTotal": "Mehr als {total} Läufe · bis Zeichen {step}"
     }
+  },
+  "pattern": {
+    "startState": "Anfang"
   }
 }

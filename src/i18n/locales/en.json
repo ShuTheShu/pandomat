@@ -1778,5 +1778,8 @@
       "empty": "No run tried yet. Every run you play to the end goes in here.",
       "manyTotal": "More than {total} runs · up to symbol {step}"
     }
+  },
+  "pattern": {
+    "startState": "Beginning"
   }
 }

@@ -1,0 +1,746 @@
+{
+  "format": "pandomat-golden-pattern-cases",
+  "schemaVersion": 1,
+  "note": "Patterns („Muster“, PD-081, ADR-136, game-semantics §5c): words that fit and words that do not, and the errors of patterns that do not parse. Patterns are stored as letters L (Lücke), B (Bambus), W (white bamboo). The TypeScript engine checks both automata of each pattern (position and block automaton) and every error; tools/validate_bundle.py checks the words with Python's own regular expressions.",
+  "cases": [
+    {
+      "id": "one-after-the-other",
+      "pattern": "BL",
+      "alphabet": [
+        "none",
+        "pink"
+      ],
+      "fits": [
+        [
+          "pink",
+          "none"
+        ]
+      ],
+      "misses": [
+        [],
+        [
+          "none"
+        ],
+        [
+          "pink"
+        ],
+        [
+          "none",
+          "none"
+        ],
+        [
+          "none",
+          "pink"
+        ],
+        [
+          "pink",
+          "pink"
+        ]
+      ]
+    },
+    {
+      "id": "or",
+      "pattern": "B|LL",
+      "alphabet": [
+        "none",
+        "pink"
+      ],
+      "fits": [
+        [
+          "pink"
+        ],
+        [
+          "none",
+          "none"
+        ]
+      ],
+      "misses": [
+        [],
+        [
+          "none"
+        ],
+        [
+          "none",
+          "pink"
+        ],
+        [
+          "pink",
+          "none"
+        ],
+        [
+          "pink",
+          "pink"
+        ],
+        [
+          "none",
+          "none",
+          "none"
+        ]
+      ]
+    },
+    {
+      "id": "any-number-of-times",
+      "pattern": "LB*",
+      "alphabet": [
+        "none",
+        "pink"
+      ],
+      "fits": [
+        [
+          "none"
+        ],
+        [
+          "none",
+          "pink"
+        ],
+        [
+          "none",
+          "pink",
+          "pink"
+        ],
+        [
+          "none",
+          "pink",
+          "pink",
+          "pink"
+        ]
+      ],
+      "misses": [
+        [],
+        [
+          "pink"
+        ],
+        [
+          "none",
+          "none"
+        ],
+        [
+          "pink",
+          "none"
+        ],
+        [
+          "pink",
+          "pink"
+        ],
+        [
+          "none",
+          "none",
+          "none"
+        ]
+      ]
+    },
+    {
+      "id": "brackets",
+      "pattern": "(BL)*",
+      "alphabet": [
+        "none",
+        "pink"
+      ],
+      "fits": [
+        [],
+        [
+          "pink",
+          "none"
+        ],
+        [
+          "pink",
+          "none",
+          "pink",
+          "none"
+        ]
+      ],
+      "misses": [
+        [
+          "none"
+        ],
+        [
+          "pink"
+        ],
+        [
+          "none",
+          "none"
+        ],
+        [
+          "none",
+          "pink"
+        ],
+        [
+          "pink",
+          "pink"
+        ],
+        [
+          "none",
+          "none",
+          "none"
+        ]
+      ]
+    },
+    {
+      "id": "without-brackets",
+      "pattern": "BL*",
+      "alphabet": [
+        "none",
+        "pink"
+      ],
+      "fits": [
+        [
+          "pink"
+        ],
+        [
+          "pink",
+          "none"
+        ],
+        [
+          "pink",
+          "none",
+          "none"
+        ],
+        [
+          "pink",
+          "none",
+          "none",
+          "none"
+        ]
+      ],
+      "misses": [
+        [],
+        [
+          "none"
+        ],
+        [
+          "none",
+          "none"
+        ],
+        [
+          "none",
+          "pink"
+        ],
+        [
+          "pink",
+          "pink"
+        ],
+        [
+          "none",
+          "none",
+          "none"
+        ]
+      ]
+    },
+    {
+      "id": "everything",
+      "pattern": "(B|L)*",
+      "alphabet": [
+        "none",
+        "pink"
+      ],
+      "fits": [
+        [],
+        [
+          "none"
+        ],
+        [
+          "pink"
+        ],
+        [
+          "none",
+          "none"
+        ],
+        [
+          "none",
+          "pink"
+        ],
+        [
+          "pink",
+          "none"
+        ]
+      ],
+      "misses": []
+    },
+    {
+      "id": "everything-again",
+      "pattern": "(B*L*)*",
+      "alphabet": [
+        "none",
+        "pink"
+      ],
+      "fits": [
+        [],
+        [
+          "none"
+        ],
+        [
+          "pink"
+        ],
+        [
+          "none",
+          "none"
+        ],
+        [
+          "none",
+          "pink"
+        ],
+        [
+          "pink",
+          "none"
+        ]
+      ],
+      "misses": []
+    },
+    {
+      "id": "ends-with-gap-bamboo",
+      "pattern": "(B|L)*LB",
+      "alphabet": [
+        "none",
+        "pink"
+      ],
+      "fits": [
+        [
+          "none",
+          "pink"
+        ],
+        [
+          "none",
+          "none",
+          "pink"
+        ],
+        [
+          "pink",
+          "none",
+          "pink"
+        ],
+        [
+          "none",
+          "none",
+          "none",
+          "pink"
+        ],
+        [
+          "none",
+          "pink",
+          "none",
+          "pink"
+        ],
+        [
+          "pink",
+          "none",
+          "none",
+          "pink"
+        ]
+      ],
+      "misses": [
+        [],
+        [
+          "none"
+        ],
+        [
+          "pink"
+        ],
+        [
+          "none",
+          "none"
+        ],
+        [
+          "pink",
+          "none"
+        ],
+        [
+          "pink",
+          "pink"
+        ]
+      ]
+    },
+    {
+      "id": "second-to-last-bamboo",
+      "pattern": "(B|L)*B(B|L)",
+      "alphabet": [
+        "none",
+        "pink"
+      ],
+      "fits": [
+        [
+          "pink",
+          "none"
+        ],
+        [
+          "pink",
+          "pink"
+        ],
+        [
+          "none",
+          "pink",
+          "none"
+        ],
+        [
+          "none",
+          "pink",
+          "pink"
+        ],
+        [
+          "pink",
+          "pink",
+          "none"
+        ],
+        [
+          "pink",
+          "pink",
+          "pink"
+        ]
+      ],
+      "misses": [
+        [],
+        [
+          "none"
+        ],
+        [
+          "pink"
+        ],
+        [
+          "none",
+          "none"
+        ],
+        [
+          "none",
+          "pink"
+        ],
+        [
+          "none",
+          "none",
+          "none"
+        ]
+      ]
+    },
+    {
+      "id": "even-bamboos",
+      "pattern": "L*(BL*BL*)*",
+      "alphabet": [
+        "none",
+        "pink"
+      ],
+      "fits": [
+        [],
+        [
+          "none"
+        ],
+        [
+          "none",
+          "none"
+        ],
+        [
+          "pink",
+          "pink"
+        ],
+        [
+          "none",
+          "none",
+          "none"
+        ],
+        [
+          "none",
+          "pink",
+          "pink"
+        ]
+      ],
+      "misses": [
+        [
+          "pink"
+        ],
+        [
+          "none",
+          "pink"
+        ],
+        [
+          "pink",
+          "none"
+        ],
+        [
+          "none",
+          "none",
+          "pink"
+        ],
+        [
+          "none",
+          "pink",
+          "none"
+        ],
+        [
+          "pink",
+          "none",
+          "none"
+        ]
+      ]
+    },
+    {
+      "id": "star-of-star",
+      "pattern": "(B*L)*",
+      "alphabet": [
+        "none",
+        "pink"
+      ],
+      "fits": [
+        [],
+        [
+          "none"
+        ],
+        [
+          "none",
+          "none"
+        ],
+        [
+          "pink",
+          "none"
+        ],
+        [
+          "none",
+          "none",
+          "none"
+        ],
+        [
+          "none",
+          "pink",
+          "none"
+        ]
+      ],
+      "misses": [
+        [
+          "pink"
+        ],
+        [
+          "none",
+          "pink"
+        ],
+        [
+          "pink",
+          "pink"
+        ],
+        [
+          "none",
+          "none",
+          "pink"
+        ],
+        [
+          "none",
+          "pink",
+          "pink"
+        ],
+        [
+          "pink",
+          "none",
+          "pink"
+        ]
+      ]
+    },
+    {
+      "id": "double-star",
+      "pattern": "B**",
+      "alphabet": [
+        "none",
+        "pink"
+      ],
+      "fits": [
+        [],
+        [
+          "pink"
+        ],
+        [
+          "pink",
+          "pink"
+        ],
+        [
+          "pink",
+          "pink",
+          "pink"
+        ],
+        [
+          "pink",
+          "pink",
+          "pink",
+          "pink"
+        ]
+      ],
+      "misses": [
+        [
+          "none"
+        ],
+        [
+          "none",
+          "none"
+        ],
+        [
+          "none",
+          "pink"
+        ],
+        [
+          "pink",
+          "none"
+        ],
+        [
+          "none",
+          "none",
+          "none"
+        ],
+        [
+          "none",
+          "none",
+          "pink"
+        ]
+      ]
+    },
+    {
+      "id": "white",
+      "pattern": "(B|LW)*W",
+      "alphabet": [
+        "none",
+        "pink",
+        "white"
+      ],
+      "fits": [
+        [
+          "white"
+        ],
+        [
+          "pink",
+          "white"
+        ],
+        [
+          "none",
+          "white",
+          "white"
+        ],
+        [
+          "pink",
+          "pink",
+          "white"
+        ],
+        [
+          "none",
+          "white",
+          "pink",
+          "white"
+        ],
+        [
+          "pink",
+          "none",
+          "white",
+          "white"
+        ]
+      ],
+      "misses": [
+        [],
+        [
+          "none"
+        ],
+        [
+          "pink"
+        ],
+        [
+          "none",
+          "none"
+        ],
+        [
+          "none",
+          "pink"
+        ],
+        [
+          "none",
+          "white"
+        ]
+      ]
+    },
+    {
+      "id": "empty",
+      "pattern": "",
+      "alphabet": [
+        "none",
+        "pink"
+      ],
+      "error": {
+        "code": "empty",
+        "at": 0
+      }
+    },
+    {
+      "id": "nothing-before-or",
+      "pattern": "|B",
+      "alphabet": [
+        "none",
+        "pink"
+      ],
+      "error": {
+        "code": "missingBeforeOr",
+        "at": 0
+      }
+    },
+    {
+      "id": "nothing-after-or",
+      "pattern": "B|",
+      "alphabet": [
+        "none",
+        "pink"
+      ],
+      "error": {
+        "code": "missingAfterOr",
+        "at": 1
+      }
+    },
+    {
+      "id": "star-first",
+      "pattern": "*B",
+      "alphabet": [
+        "none",
+        "pink"
+      ],
+      "error": {
+        "code": "starWithoutOperand",
+        "at": 0
+      }
+    },
+    {
+      "id": "empty-brackets",
+      "pattern": "B()",
+      "alphabet": [
+        "none",
+        "pink"
+      ],
+      "error": {
+        "code": "emptyBrackets",
+        "at": 1
+      }
+    },
+    {
+      "id": "unclosed",
+      "pattern": "(BL",
+      "alphabet": [
+        "none",
+        "pink"
+      ],
+      "error": {
+        "code": "unclosed",
+        "at": 0
+      }
+    },
+    {
+      "id": "unopened",
+      "pattern": "BL)",
+      "alphabet": [
+        "none",
+        "pink"
+      ],
+      "error": {
+        "code": "unopened",
+        "at": 2
+      }
+    },
+    {
+      "id": "white-not-in-alphabet",
+      "pattern": "BW",
+      "alphabet": [
+        "none",
+        "pink"
+      ],
+      "error": {
+        "code": "symbolNotInAlphabet",
+        "at": 1
+      }
+    }
+  ]
+}

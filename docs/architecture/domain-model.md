@@ -247,6 +247,13 @@ classDiagram
   while answering, in that view only; `given` is an automaton shown read-only beside the task. The
   rules of a context come from `rulesOf(context)`; see
   [simulation.md](simulation.md#several-runs-nfa-and-ε-nfa).
+- **Patterns** (PD-081, [ADR-136](../decisions/ADR-136-patterns.md)): a pattern is a string of
+  letters (`L`, `B`, `W`) and `| * ( )`, at most 40 tokens ([`pattern.ts`](../../src/core/pattern.ts)).
+  A „Passt das Wort?“ level carries `task.pattern` and its position automaton as `task.program`;
+  `writePattern` makes a build task „Muster schreiben“ (the learner's program is a pattern,
+  `ProgramDocument.pattern`, its automaton derived); `givenPattern` is a pattern shown read-only
+  beside a build task; a distinguish task may carry two `patterns`. See
+  [game-semantics.md §5c](../specification/game-semantics.md#5c-patterns-pd-081-adr-136).
 - **Guides** ([`guide.ts`](../../src/core/guide.ts), [ADR-041](../decisions/ADR-041-step-by-step-guides.md)):
   `tutorial` guides are always shown, `onRequest` guides answer „Ich komme gar nicht weiter“ (I am
   stuck). A step's `done` check is evaluated against the current program and run, so the guide never

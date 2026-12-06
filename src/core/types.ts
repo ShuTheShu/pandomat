@@ -169,6 +169,15 @@ export interface AcceptorSpec {
    * the learner's program; it may be nondeterministic and use jumps.
    */
   readonly given?: Automaton
+  /**
+   * „Muster schreiben“ (PD-081): the learner writes a pattern instead of building an automaton; this
+   * is the reference pattern (stored letters, `pattern.ts`). The learner's pattern must fit exactly
+   * the same words – the whole language, not only the example words. Needs „Ohne Falle“ and several
+   * next states, the rules of the position automaton the pattern runs as.
+   */
+  readonly writePattern?: string
+  /** A pattern shown read-only beside a build task (path 4, chapter 3: patterns become automata). */
+  readonly givenPattern?: string
 }
 
 /** A level without `mode` is solved by a program. */
@@ -256,13 +265,24 @@ export const RUN_OUTCOMES = ['halts', 'error', 'neverStops'] as const
 export type RunOutcome = (typeof RUN_OUTCOMES)[number]
 
 export type LevelTask =
-  /** „Was passiert?“: predict what a given program does. `program` may be missing for `belongs` only. */
-  | { readonly type: 'predict'; readonly program?: Automaton; readonly questions: readonly Question[] }
+  /**
+   * „Was passiert?“: predict what a given program does. `program` may be missing for `belongs` only.
+   * With `pattern` („Passt das Wort?“, PD-081) the level shows the pattern instead of the program,
+   * and `program` is exactly its position automaton (`patternAutomaton`).
+   */
+  | {
+      readonly type: 'predict'
+      readonly program?: Automaton
+      readonly pattern?: string
+      readonly questions: readonly Question[]
+    }
   /** „Gleich oder verschieden?“: find a word on which two acceptors differ, or say they never do. */
   | {
       readonly type: 'distinguish'
       readonly programs: readonly [Automaton, Automaton]
       readonly names: readonly [string, string]
+      /** Two patterns instead of two automata (PD-081); `programs` are their position automata. */
+      readonly patterns?: readonly [string, string]
     }
   /** „Lauf finden“ (PD-079): choose a run of the given NFA that ends in a Ja-state, for every word. */
   | { readonly type: 'findRun'; readonly program: Automaton }
