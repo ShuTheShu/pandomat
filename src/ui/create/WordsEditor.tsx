@@ -1,5 +1,6 @@
-// Level editor for acceptor levels (PD-012, concept §5.6): alphabet, level rule (PD-076), language notation
-// and the example words with their expected verdicts. The beds are generated from the words, so no
+// Level editor for acceptor levels (PD-012, concept §5.6): alphabet, kind of automaton and start view of
+// the runs (PD-079), level rule (PD-076), language notation and the example words with their expected
+// verdicts. The beds are generated from the words, so no
 // world editor is needed.
 import { useState } from 'react'
 import { LIMITS } from '../../core/limits'
@@ -10,12 +11,21 @@ import {
   setAlphabet,
   setLanguageNotation,
   setMainWord,
+  setNondeterminism,
+  setRunView,
   setTrap,
   setWordExpected,
   type LevelEdit,
 } from '../../core/level-commands'
 import { trapOfStage } from '../../core/acceptor'
-import { ACCEPTOR_TRAPS, type Level, type Verdict, type WordSymbol } from '../../core/types'
+import {
+  ACCEPTOR_TRAPS,
+  NONDETERMINISMS,
+  RUN_VIEWS,
+  type Level,
+  type Verdict,
+  type WordSymbol,
+} from '../../core/types'
 import { t } from '../../i18n'
 import { Icon } from '../icons'
 import { symbolLabel, TRAP_LABELS, verdictLabel } from '../program/acceptor-labels'
@@ -67,9 +77,31 @@ export function WordsEditor({ level, edit }: Props) {
         </select>
       </label>
       <label className="field">
+        <span>{t('acceptor.rule.kinds')}</span>
+        <select
+          value={spec.nondeterminism ?? 'deterministic'}
+          onChange={(e) => {
+            const next = NONDETERMINISMS.find((x) => x === e.target.value)
+            edit(okEdit((l) => setNondeterminism(l, next)))
+          }}
+        >
+          {/* „Lauf finden“ always has several runs (PD-079). */}
+          <option value="deterministic" disabled={level.task?.type === 'findRun'}>
+            {t('acceptor.rule.deterministic')}
+          </option>
+          {NONDETERMINISMS.map((x) => (
+            <option key={x} value={x}>
+              {t(x === 'nextStates' ? 'acceptor.rule.nextStates' : 'acceptor.rule.jumps')}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="field">
         <span>{t('acceptor.rule.label')}</span>
         <select
           value={trapOfStage(spec.stage)}
+          disabled={spec.nondeterminism !== undefined}
+          aria-describedby={spec.nondeterminism === undefined ? undefined : 'words-trap-fixed'}
           onChange={(e) => {
             const trap = ACCEPTOR_TRAPS.find((x) => x === e.target.value)
             if (trap !== undefined) edit(okEdit((l) => setTrap(l, trap)))
@@ -82,6 +114,29 @@ export function WordsEditor({ level, edit }: Props) {
           ))}
         </select>
       </label>
+      {spec.nondeterminism !== undefined && (
+        <>
+          <p id="words-trap-fixed" className="muted">
+            {t('acceptor.rule.trapFixed')}
+          </p>
+          <label className="field">
+            <span>{t('acceptor.editor.runView')}</span>
+            <select
+              value={spec.runView ?? 'all'}
+              onChange={(e) => {
+                const view = RUN_VIEWS.find((x) => x === e.target.value)
+                if (view !== undefined) edit(okEdit((l) => setRunView(l, view)))
+              }}
+            >
+              {RUN_VIEWS.map((x) => (
+                <option key={x} value={x}>
+                  {t(x === 'all' ? 'runs.view.all' : 'runs.view.choose')}
+                </option>
+              ))}
+            </select>
+          </label>
+        </>
+      )}
       <DraftField
         label={t('acceptor.editor.notation')}
         value={level.metadata.languageNotation ?? ''}

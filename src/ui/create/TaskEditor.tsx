@@ -1,18 +1,21 @@
 // „Art der Aufgabe“ (kind of task) in „Level erstellen“ (PD-034, concept §5.5): the kind of task, the given programs
 // (taken over from saved projects), locks, the state limit, the split tool, questions with their live
-// answers and the two acceptors of a comparison with their live result.
+// answers and the two acceptors of a comparison with their live result. With several runs (PD-079):
+// trying the runs while answering, and the automaton to convert beside a build task.
 import { useId } from 'react'
 import {
   addQuestion,
   removeQuestion,
   setDistinguishName,
   setFromLevel,
+  setGiven,
   setLocks,
   setMaxStates,
   setOfferSplit,
   setStartProgram,
   setTaskChoice,
   setTaskProgram,
+  setTryRuns,
   updateQuestion,
   type LevelEdit,
   type TaskChoice,
@@ -145,6 +148,7 @@ export function TaskEditor({ level, edit, tryOutProgram }: Props) {
       {taskType(level) === 'build' && levelMode(level) !== 'direct' && (
         <Options level={level} edit={edit} set={set} />
       )}
+      {acceptor && taskType(level) === 'build' && <Given level={level} set={set} />}
       {level.task?.type === 'predict' && (
         <>
           <ProgramPicker
@@ -155,6 +159,19 @@ export function TaskEditor({ level, edit, tryOutProgram }: Props) {
               set((l) => setTaskProgram(l, a))
             }}
           />
+          {level.acceptor?.nondeterminism !== undefined && (
+            <label className="check-chip">
+              <input
+                type="checkbox"
+                checked={level.acceptor.tryRuns === true}
+                onChange={(e) => {
+                  const on = e.target.checked
+                  set((l) => setTryRuns(l, on))
+                }}
+              />
+              <span>{t('levelEditor.task.tryRuns')}</span>
+            </label>
+          )}
           <Questions level={level} edit={edit} set={set} />
         </>
       )}
@@ -214,6 +231,37 @@ function ProgramPicker({
         </label>
       )}
     </div>
+  )
+}
+
+/** The automaton to convert, read-only beside the task (PD-079): taken over from a saved project. */
+function Given({ level, set }: { readonly level: Level; readonly set: (fn: (l: Level) => Level) => void }) {
+  const given = level.acceptor?.given
+  return (
+    <>
+      <ProgramPicker
+        level={level}
+        label={t('levelEditor.task.given')}
+        program={given}
+        onPick={(a) => {
+          set((l) => setGiven(l, a))
+        }}
+      />
+      {given === undefined ? (
+        <p className="muted">{t('levelEditor.task.givenNone')}</p>
+      ) : (
+        <button
+          type="button"
+          className="tool-button"
+          onClick={() => {
+            set((l) => setGiven(l, undefined))
+          }}
+        >
+          <Icon name="trash" />
+          <span>{t('levelEditor.task.removeGiven')}</span>
+        </button>
+      )}
+    </>
   )
 }
 

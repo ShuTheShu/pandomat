@@ -20,6 +20,7 @@ import {
   setAlphabet,
   setDistinguishName,
   setFromLevel,
+  setGiven,
   setHints,
   setLanguageNotation,
   setLevelKind,
@@ -31,9 +32,12 @@ import {
   setMaxSteps,
   setMetadata,
   setMode,
+  setNondeterminism,
   setOfferSplit,
   setRequired,
+  setRunView,
   setTrap,
+  setTryRuns,
   setStartProgram,
   setTaskChoice,
   setTaskProgram,
@@ -601,5 +605,73 @@ describe('acceptor level words and kind (PD-012)', () => {
         params: { limit: 'languageNotationMaxLength', actual: 121, max: 120 },
       },
     })
+  })
+})
+
+describe('acceptor levels with several runs (PD-079)', () => {
+  const words = take(
+    addWord(
+      setLevelKind(base, 'acceptor', 'Hauptgarten', createWorld(5, 5)),
+      'w9',
+      ['pink', 'none', 'pink'],
+      'reject',
+    ),
+  )
+  const strict = setTrap(words, 'required')
+  const nfa: Automaton = {
+    kind: 'acceptor',
+    startStateId: 'a',
+    states: [
+      { id: 'a', name: 'A', selectedSensors: ['blossomKind'], accepting: false },
+      { id: 'b', name: 'B', selectedSensors: ['blossomKind'], accepting: true },
+    ],
+    transitions: [
+      { id: 'r1', from: 'a', to: 'a', conditions: { blossomKind: 'pink' }, actions: ['move'] },
+      { id: 'r2', from: 'a', to: 'b', conditions: { blossomKind: 'pink' }, actions: ['move'] },
+    ],
+  }
+
+  it('„Art des Automaten“: several next states bring „Ohne Falle“; one next state per symbol drops the rest', () => {
+    const several = setNondeterminism(strict, 'nextStates')
+    expect(several.acceptor).toMatchObject({ nondeterminism: 'nextStates', stage: 'classic' })
+    expect(validateLevel(several).errors).toEqual([])
+    const choose = setTryRuns(setRunView(setNondeterminism(several, 'jumps'), 'choose'), true)
+    const predict = take(
+      addQuestion(setTaskChoice(choose, 'predict', nfa), {
+        id: 'q2',
+        kind: 'statesAfter',
+        testCaseId: 'w9',
+        step: 0,
+      }),
+    )
+    expect(predict.acceptor).toMatchObject({ nondeterminism: 'jumps', runView: 'choose', tryRuns: true })
+    expect(validateLevel(predict).errors).toEqual([])
+    const back = setNondeterminism(predict, undefined)
+    expect(back.acceptor?.nondeterminism).toBeUndefined()
+    expect(back.acceptor?.runView).toBeUndefined()
+    expect(back.acceptor?.tryRuns).toBeUndefined()
+    // The question about several runs goes; „Ohne Falle“ stays as chosen.
+    expect(back.task?.type === 'predict' ? back.task.questions.map((q) => q.kind) : []).toEqual(['verdict'])
+    expect(back.acceptor?.stage).toBe('classic')
+  })
+
+  it('„Lauf finden“ always has several runs; trying runs while answering belongs to „Was passiert?“', () => {
+    const find = setTaskChoice(words, 'findRun', nfa)
+    expect(setNondeterminism(find, undefined)).toBe(find)
+    const predict = setTryRuns(setTaskChoice(setNondeterminism(words, 'nextStates'), 'predict', nfa), true)
+    expect(setTaskChoice(predict, 'build', nfa).acceptor?.tryRuns).toBeUndefined()
+    expect(setTryRuns(predict, false).acceptor?.tryRuns).toBeUndefined()
+  })
+
+  it('„Alle Läufe“ is the default start view and is not stored', () => {
+    const several = setNondeterminism(words, 'nextStates')
+    expect(setRunView(setRunView(several, 'choose'), 'all').acceptor).toEqual(several.acceptor)
+  })
+
+  it('the automaton to convert stands beside the task until it is removed', () => {
+    const given = setGiven(strict, nfa)
+    expect(given.acceptor?.given).toBe(nfa)
+    expect(validateLevel(given).errors).toEqual([])
+    expect(setGiven(given, undefined).acceptor).toEqual(strict.acceptor)
   })
 })
