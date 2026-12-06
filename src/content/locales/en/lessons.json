@@ -1762,5 +1762,101 @@
   "lessons/L80-erst-das-eine-dann-das-andere/sections/0/paragraphs/1": {
     "text": "You need not know where the first piece ends. For every place there is a run.",
     "source": "726b8eff"
+  },
+  "lessons/L82-wohin-ohne-lesen/title": {
+    "text": "Jumps first",
+    "source": "3bc311db"
+  },
+  "lessons/L82-wohin-ohne-lesen/lead": {
+    "text": "Before the automaton reads a symbol, it already follows all jumps.",
+    "source": "f8907cb1"
+  },
+  "lessons/L82-wohin-ohne-lesen/sections/0/heading": {
+    "text": "Where to without reading?",
+    "source": "148a55ec"
+  },
+  "lessons/L82-wohin-ohne-lesen/sections/0/paragraphs/0": {
+    "text": "The automaton from “Either – or” starts in “Start”. From there it jumps to “only bamboo” and to “even”.",
+    "source": "135ab9f3"
+  },
+  "lessons/L82-wohin-ohne-lesen/sections/0/paragraphs/1": {
+    "text": "So already at the start it is in three states: Start, only bamboo and even.",
+    "source": "25ab1137"
+  },
+  "lessons/L82-wohin-ohne-lesen/sections/0/paragraphs/2": {
+    "text": "After every symbol it follows all jumps again, in the same step.",
+    "source": "be50b1ae"
+  },
+  "lessons/L83-ohne-spruenge/title": {
+    "text": "Leaving the jump out",
+    "source": "d848eb9a"
+  },
+  "lessons/L83-ohne-spruenge/lead": {
+    "text": "For every automaton with jumps there is one without jumps.",
+    "source": "fadca0be"
+  },
+  "lessons/L83-ohne-spruenge/sections/0/heading": {
+    "text": "A may do everything B may do",
+    "source": "571bc062"
+  },
+  "lessons/L83-ohne-spruenge/sections/0/paragraphs/0": {
+    "text": "If A jumps to B, A may do everything B may do. If B has a rule to B for bamboo, A gets it too.",
+    "source": "62eec4f5"
+  },
+  "lessons/L83-ohne-spruenge/sections/0/paragraphs/1": {
+    "text": "If B is a yes state, A becomes one too.",
+    "source": "8601a479"
+  },
+  "lessons/L83-ohne-spruenge/sections/0/paragraphs/2": {
+    "text": "Then you do not need the jump any more.",
+    "source": "1fe6ee37"
+  },
+  "lessons/L83-ohne-spruenge/sections/0/more/0": {
+    "text": "Computer scientists call this removing the ε-transitions. The ε-NFA becomes an NFA.",
+    "source": "f03e69a2"
+  },
+  "lessons/L85-hintereinander-ohne-spruenge/title": {
+    "text": "A yes state moves",
+    "source": "fc0c72a9"
+  },
+  "lessons/L85-hintereinander-ohne-spruenge/lead": {
+    "text": "When a jump is left out, a state can become a yes state.",
+    "source": "27329c94"
+  },
+  "lessons/L85-hintereinander-ohne-spruenge/sections/0/heading": {
+    "text": "The Yes moves forward",
+    "source": "c7839772"
+  },
+  "lessons/L85-hintereinander-ohne-spruenge/sections/0/paragraphs/0": {
+    "text": "“even” jumps to “only bamboo”, and “only bamboo” is a yes state.",
+    "source": "dd21a9f1"
+  },
+  "lessons/L85-hintereinander-ohne-spruenge/sections/0/paragraphs/1": {
+    "text": "So “even” becomes a yes state. That is how the Yes moves forward over the jump.",
+    "source": "2e9411fb"
+  },
+  "lessons/L86-direkt-zum-dea/title": {
+    "text": "Both at once",
+    "source": "16afcad1"
+  },
+  "lessons/L86-direkt-zum-dea/lead": {
+    "text": "You know two ways: leaving out jumps and making sets into states.",
+    "source": "87bb0baf"
+  },
+  "lessons/L86-direkt-zum-dea/sections/0/heading": {
+    "text": "Sets with jumps",
+    "source": "d89e007e"
+  },
+  "lessons/L86-direkt-zum-dea/sections/0/paragraphs/0": {
+    "text": "You can also get straight to an automaton with one rule per symbol.",
+    "source": "8cee1482"
+  },
+  "lessons/L86-direkt-zum-dea/sections/0/paragraphs/1": {
+    "text": "Each set of states becomes a state. Always add all states the set reaches by jumps.",
+    "source": "71e34bcc"
+  },
+  "lessons/L86-direkt-zum-dea/sections/0/more/0": {
+    "text": "That is how an ε-NFA becomes a DFA directly. NFA, ε-NFA and DFA are equally powerful: they recognize the same languages.",
+    "source": "ac4965ae"
   }
 }

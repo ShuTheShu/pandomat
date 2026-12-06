@@ -1,6 +1,6 @@
 // Path 3 „Panda-Meister“ (PD-079) in every browser/viewport project: choosing a run to Ja in
 // „Lauf finden“, a conversion with the automaton to convert beside the task and its guide, and
-// jumps without reading added in the table.
+// jumps without reading added in the table, and removing a jump with the ε-NFA beside the task.
 import { expect, test, type Page } from '@playwright/test'
 import { axeViolations, guideStep } from './support'
 
@@ -77,4 +77,17 @@ test('jumps without reading glue two automata to one start', async ({ page }) =>
   const debuggerRegion = page.getByRole('region', { name: 'Simulation und Debugger' })
   await debuggerRegion.getByRole('button', { name: /Einzelschritt/ }).click()
   await expect(debuggerRegion).toContainText('Zustände: nur Bambus, ungerade')
+})
+
+test('removing a jump: the automaton with the jump stands beside the task, the guide starts', async ({
+  page,
+}) => {
+  await openLevel(page, 'L83-ohne-spruenge')
+  const given = page.getByRole('region', { name: 'Gegebener Automat' })
+  // „Mit Sensoren“: a jump reads nothing and does nothing.
+  await expect(given.getByRole('row', { name: /egal egal keine Sprung ohne Lesen in „A“: B/ })).toBeVisible()
+  // The invitation to a new view belongs to the learner's table, not to the given automaton.
+  await expect(given.getByRole('complementary', { name: 'Neu: „Mit Zeichen“.' })).toHaveCount(0)
+  await expect(guideStep(page)).toContainText('Nenne den ersten Zustand „A“.')
+  await expectAccessible(page, 'removing a jump')
 })

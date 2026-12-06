@@ -6,9 +6,9 @@ JSON change plus tests; no component knows a level id. This keeps content review
 programmers, lets the same engine check every level in CI, and keeps the path map and the book free
 of hand-made graphics.
 
-Current size: 81 built-in levels (5 direct-control, 43 program, 33 acceptor) in 14 chapters on three
-paths, 14 of them optional, 46 introductions and 60 glossary terms. By task type (PD-034, PD-079): 69
-build levels (three of them fix, three complete, three continue; four convert a given automaton), 9
+Current size: 86 built-in levels (5 direct-control, 43 program, 38 acceptor) in 15 chapters on three
+paths, 15 of them optional, 50 introductions and 60 glossary terms. By task type (PD-034, PD-079): 73
+build levels (three of them fix, three complete, three continue; eight convert a given automaton), 10
 predict levels, 2 distinguish levels and 1 „Lauf finden“ level.
 
 ## Where content lives

@@ -3074,5 +3074,313 @@
   "levels/L81-immer-wieder-von-vorn/hints/2": {
     "text": "The start is a yes state, because of the empty word.",
     "source": "c93d4f0f"
+  },
+  "levels/L82-wohin-ohne-lesen/metadata/title": {
+    "text": "Where to without reading?",
+    "source": "148a55ec"
+  },
+  "levels/L82-wohin-ohne-lesen/metadata/description": {
+    "text": "This is the automaton from “Either – or”. Predict: in which states is it before it reads a symbol? And after the symbols? At the end: Yes or No?",
+    "source": "44e8458d"
+  },
+  "levels/L82-wohin-ohne-lesen/metadata/story": {
+    "text": "I jump before I read.",
+    "source": "8b99051b"
+  },
+  "levels/L82-wohin-ohne-lesen/task/program/states/s/name": {
+    "text": "Start",
+    "source": "0ae8097f"
+  },
+  "levels/L82-wohin-ohne-lesen/task/program/states/n/name": {
+    "text": "only bamboo",
+    "source": "173e0088"
+  },
+  "levels/L82-wohin-ohne-lesen/task/program/states/g/name": {
+    "text": "even",
+    "source": "d49379db"
+  },
+  "levels/L82-wohin-ohne-lesen/task/program/states/u/name": {
+    "text": "odd",
+    "source": "4223ad74"
+  },
+  "levels/L82-wohin-ohne-lesen/hints/0": {
+    "text": "At the start the automaton follows all jumps from “Start”.",
+    "source": "33dd9c40"
+  },
+  "levels/L82-wohin-ohne-lesen/hints/1": {
+    "text": "“only bamboo” has no rule for gap. After a gap it drops out.",
+    "source": "c4410f21"
+  },
+  "levels/L82-wohin-ohne-lesen/hints/2": {
+    "text": "“even” and “odd” switch at every bamboo.",
+    "source": "66c8ab6b"
+  },
+  "levels/L83-ohne-spruenge/metadata/title": {
+    "text": "Without jumps",
+    "source": "a43e3142"
+  },
+  "levels/L83-ohne-spruenge/metadata/description": {
+    "text": "Beside the task stands the automaton from “First gaps, then bamboo”. It has a jump. Build an automaton without a jump that says the same for every word. The guide shows you how.",
+    "source": "3982dd11"
+  },
+  "levels/L83-ohne-spruenge/metadata/story": {
+    "text": "If A jumps to B, A may do everything B may do.",
+    "source": "3599859a"
+  },
+  "levels/L83-ohne-spruenge/acceptor/given/states/a/name": {
+    "text": "A",
+    "source": "c40bf6cc"
+  },
+  "levels/L83-ohne-spruenge/acceptor/given/states/b/name": {
+    "text": "B",
+    "source": "c70bfb85"
+  },
+  "levels/L83-ohne-spruenge/guide/steps/0/text": {
+    "text": "Rebuild the given automaton without a jump. Name the first state “A”.",
+    "source": "1c32cb88"
+  },
+  "levels/L83-ohne-spruenge/guide/steps/0/done/name": {
+    "text": "A",
+    "source": "c40bf6cc"
+  },
+  "levels/L83-ohne-spruenge/guide/steps/1/text": {
+    "text": "A reads gaps as before. Choose “A” for gap.",
+    "source": "45222909"
+  },
+  "levels/L83-ohne-spruenge/guide/steps/2/text": {
+    "text": "A says Yes at the end of the word, as in the given automaton.",
+    "source": "6eb1590f"
+  },
+  "levels/L83-ohne-spruenge/guide/steps/3/text": {
+    "text": "Now the trick: A jumps to B, so A may do everything B may do. B goes to B with a bamboo. Choose “+ New state” for bamboo in A.",
+    "source": "6bda8e19"
+  },
+  "levels/L83-ohne-spruenge/guide/steps/4/text": {
+    "text": "Name the new state “B”.",
+    "source": "6a04157e"
+  },
+  "levels/L83-ohne-spruenge/guide/steps/4/done/name": {
+    "text": "B",
+    "source": "c70bfb85"
+  },
+  "levels/L83-ohne-spruenge/guide/steps/5/text": {
+    "text": "B reads bamboo as before. Choose “B” for bamboo.",
+    "source": "e8da5fe3"
+  },
+  "levels/L83-ohne-spruenge/guide/steps/6/text": {
+    "text": "B says Yes at the end of the word.",
+    "source": "fa80fd8b"
+  },
+  "levels/L83-ohne-spruenge/guide/steps/7/text": {
+    "text": "Test your automaton. It does without a jump.",
+    "source": "b5dcbb10"
+  },
+  "levels/L83-ohne-spruenge/hints/0": {
+    "text": "A jumps to B. So A gets the rule of B for bamboo.",
+    "source": "431b64c0"
+  },
+  "levels/L83-ohne-spruenge/hints/1": {
+    "text": "B is a yes state. A already is one.",
+    "source": "c3616a65"
+  },
+  "levels/L83-ohne-spruenge/hints/2": {
+    "text": "Two states are enough: A reads gaps and bamboo, B only bamboo.",
+    "source": "09d7b85e"
+  },
+  "levels/L84-entweder-oder-ohne-spruenge/metadata/title": {
+    "text": "Either – or without jumps",
+    "source": "58b1b6e7"
+  },
+  "levels/L84-entweder-oder-ohne-spruenge/metadata/description": {
+    "text": "Beside the task stands the automaton from “Either – or”. Build an automaton without jumps that says the same for every word. Start may do everything the states may do that it jumps to.",
+    "source": "bb2a4228"
+  },
+  "levels/L84-entweder-oder-ohne-spruenge/metadata/story": {
+    "text": "Start gets the first rules of both automata.",
+    "source": "5ff9f650"
+  },
+  "levels/L84-entweder-oder-ohne-spruenge/acceptor/given/states/s/name": {
+    "text": "Start",
+    "source": "0ae8097f"
+  },
+  "levels/L84-entweder-oder-ohne-spruenge/acceptor/given/states/n/name": {
+    "text": "only bamboo",
+    "source": "173e0088"
+  },
+  "levels/L84-entweder-oder-ohne-spruenge/acceptor/given/states/g/name": {
+    "text": "even",
+    "source": "d49379db"
+  },
+  "levels/L84-entweder-oder-ohne-spruenge/acceptor/given/states/u/name": {
+    "text": "odd",
+    "source": "4223ad74"
+  },
+  "levels/L84-entweder-oder-ohne-spruenge/guide/steps/0/text": {
+    "text": "Begin with the start. Name the first state “Start”.",
+    "source": "f4b78c2b"
+  },
+  "levels/L84-entweder-oder-ohne-spruenge/guide/steps/0/done/name": {
+    "text": "Start",
+    "source": "0ae8097f"
+  },
+  "levels/L84-entweder-oder-ohne-spruenge/guide/steps/1/text": {
+    "text": "Start jumps to “only bamboo”. It goes to itself with a bamboo. Choose “+ New state” for bamboo in Start.",
+    "source": "ca19c570"
+  },
+  "levels/L84-entweder-oder-ohne-spruenge/guide/steps/2/text": {
+    "text": "Name it “only bamboo”.",
+    "source": "a573997f"
+  },
+  "levels/L84-entweder-oder-ohne-spruenge/guide/steps/2/done/name": {
+    "text": "only bamboo",
+    "source": "173e0088"
+  },
+  "levels/L84-entweder-oder-ohne-spruenge/guide/steps/3/text": {
+    "text": "“only bamboo” stays with itself at a bamboo. Choose “only bamboo” for bamboo.",
+    "source": "39965f10"
+  },
+  "levels/L84-entweder-oder-ohne-spruenge/guide/steps/4/text": {
+    "text": "“only bamboo” says Yes at the end of the word.",
+    "source": "b1563d74"
+  },
+  "levels/L84-entweder-oder-ohne-spruenge/guide/steps/5/text": {
+    "text": "Start also jumps to “even”. It stays with itself at a gap. Choose “+ New state” for gap in Start.",
+    "source": "51bc11ce"
+  },
+  "levels/L84-entweder-oder-ohne-spruenge/guide/steps/6/text": {
+    "text": "Name it “even”.",
+    "source": "878a2ae8"
+  },
+  "levels/L84-entweder-oder-ohne-spruenge/guide/steps/6/done/name": {
+    "text": "even",
+    "source": "d49379db"
+  },
+  "levels/L84-entweder-oder-ohne-spruenge/guide/steps/7/text": {
+    "text": "“even” goes to “odd” with a bamboo. Start may do that too. Click “+ Rule” at Start, choose bamboo and “+ New state”.",
+    "source": "2373be86"
+  },
+  "levels/L84-entweder-oder-ohne-spruenge/guide/steps/8/text": {
+    "text": "Name it “odd”.",
+    "source": "e8715517"
+  },
+  "levels/L84-entweder-oder-ohne-spruenge/guide/steps/8/done/name": {
+    "text": "odd",
+    "source": "4223ad74"
+  },
+  "levels/L84-entweder-oder-ohne-spruenge/guide/steps/9/text": {
+    "text": "“even” stays with itself at a gap. Choose “even” for gap.",
+    "source": "a7ab9ed2"
+  },
+  "levels/L84-entweder-oder-ohne-spruenge/guide/steps/10/text": {
+    "text": "“even” goes to “odd” with a bamboo. Choose “odd” for bamboo.",
+    "source": "299067c6"
+  },
+  "levels/L84-entweder-oder-ohne-spruenge/guide/steps/11/text": {
+    "text": "“even” says Yes at the end of the word.",
+    "source": "908fb047"
+  },
+  "levels/L84-entweder-oder-ohne-spruenge/guide/steps/12/text": {
+    "text": "“odd” stays with itself at a gap. Choose “odd” for gap.",
+    "source": "277b54b2"
+  },
+  "levels/L84-entweder-oder-ohne-spruenge/guide/steps/13/text": {
+    "text": "“odd” goes to “even” with a bamboo. Choose “even” for bamboo.",
+    "source": "7caf8b05"
+  },
+  "levels/L84-entweder-oder-ohne-spruenge/guide/steps/14/text": {
+    "text": "Start jumps to yes states. So Start becomes one itself. Choose “Yes” at the end of the word of Start.",
+    "source": "1e31de04"
+  },
+  "levels/L84-entweder-oder-ohne-spruenge/guide/steps/15/text": {
+    "text": "Test your automaton.",
+    "source": "86d480df"
+  },
+  "levels/L84-entweder-oder-ohne-spruenge/hints/0": {
+    "text": "Start jumps to “only bamboo” and to “even”. It gets the rules of both.",
+    "source": "09bb747f"
+  },
+  "levels/L84-entweder-oder-ohne-spruenge/hints/1": {
+    "text": "For bamboo Start then has two rules: to “only bamboo” and to “odd”.",
+    "source": "657c1aae"
+  },
+  "levels/L84-entweder-oder-ohne-spruenge/hints/2": {
+    "text": "Both targets of the jumps are yes states. So Start becomes a yes state too.",
+    "source": "9b3c8977"
+  },
+  "levels/L85-hintereinander-ohne-spruenge/metadata/title": {
+    "text": "One after the other without jumps",
+    "source": "cefb8cfc"
+  },
+  "levels/L85-hintereinander-ohne-spruenge/metadata/description": {
+    "text": "Beside the task stands the automaton from “First one, then the other”. Build an automaton without jumps that says the same for every word.",
+    "source": "653efd58"
+  },
+  "levels/L85-hintereinander-ohne-spruenge/metadata/story": {
+    "text": "The Yes moves over the jump to “even”.",
+    "source": "45a390bb"
+  },
+  "levels/L85-hintereinander-ohne-spruenge/acceptor/given/states/g/name": {
+    "text": "even",
+    "source": "d49379db"
+  },
+  "levels/L85-hintereinander-ohne-spruenge/acceptor/given/states/u/name": {
+    "text": "odd",
+    "source": "4223ad74"
+  },
+  "levels/L85-hintereinander-ohne-spruenge/acceptor/given/states/n/name": {
+    "text": "only bamboo",
+    "source": "173e0088"
+  },
+  "levels/L85-hintereinander-ohne-spruenge/hints/0": {
+    "text": "“even” jumps to “only bamboo”. So “even” gets its rule for bamboo.",
+    "source": "85a15883"
+  },
+  "levels/L85-hintereinander-ohne-spruenge/hints/1": {
+    "text": "“only bamboo” is a yes state. So “even” becomes a yes state too.",
+    "source": "85706708"
+  },
+  "levels/L85-hintereinander-ohne-spruenge/hints/2": {
+    "text": "For bamboo “even” then has two rules: to “odd” and to “only bamboo”.",
+    "source": "c8d15c1e"
+  },
+  "levels/L86-direkt-zum-dea/metadata/title": {
+    "text": "Straight to one rule per symbol",
+    "source": "e57a2c06"
+  },
+  "levels/L86-direkt-zum-dea/metadata/description": {
+    "text": "Beside the task stands the automaton from “Either – or”, with jumps. Build an automaton with only one rule per symbol right away that says the same for every word. Each set of states becomes a state. Always add all states the set reaches by jumps.",
+    "source": "a04f5d2a"
+  },
+  "levels/L86-direkt-zum-dea/metadata/story": {
+    "text": "Jumps and sets at once. That is the master test!",
+    "source": "37d7d8b3"
+  },
+  "levels/L86-direkt-zum-dea/acceptor/given/states/s/name": {
+    "text": "Start",
+    "source": "0ae8097f"
+  },
+  "levels/L86-direkt-zum-dea/acceptor/given/states/n/name": {
+    "text": "only bamboo",
+    "source": "173e0088"
+  },
+  "levels/L86-direkt-zum-dea/acceptor/given/states/g/name": {
+    "text": "even",
+    "source": "d49379db"
+  },
+  "levels/L86-direkt-zum-dea/acceptor/given/states/u/name": {
+    "text": "odd",
+    "source": "4223ad74"
+  },
+  "levels/L86-direkt-zum-dea/hints/0": {
+    "text": "The first set is “Start, only bamboo, even”: the start with its jumps.",
+    "source": "8525700d"
+  },
+  "levels/L86-direkt-zum-dea/hints/1": {
+    "text": "From this set a bamboo leads to “only bamboo, odd” and a gap to “even”.",
+    "source": "7a3d70ba"
+  },
+  "levels/L86-direkt-zum-dea/hints/2": {
+    "text": "Five sets are enough. A set says Yes if “only bamboo” or “even” is in it.",
+    "source": "06bc7888"
   }
 }

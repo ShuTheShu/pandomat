@@ -36,16 +36,16 @@
     "source": "0b092d8b"
   },
   "paths/pfad-3/intro": {
-    "text": "Several runs and several next states: an automaton can be in several states at the same time.",
-    "source": "4437b26c"
+    "text": "Several runs, several next states and jumps without reading: an automaton can be in several states at the same time.",
+    "source": "c271ee0c"
   },
   "paths/pfad-3/done/title": {
     "text": "You are a panda master!",
     "source": "ad13970b"
   },
   "paths/pfad-3/done/text": {
-    "text": "You follow many runs at once and build automata with several next states.",
-    "source": "97d55f6f"
+    "text": "You follow many runs at once, build automata with several next states and jumps, and convert them.",
+    "source": "39541ea2"
   },
   "chapters/kennenlernen/title": {
     "text": "Meet the panda",
@@ -158,5 +158,13 @@
   "chapters/spruenge/intro": {
     "text": "A jump switches the state without reading a symbol. That is how you glue automata together.",
     "source": "7506291d"
+  },
+  "chapters/spruenge-entfernen/title": {
+    "text": "Removing jumps",
+    "source": "ce3ef741"
+  },
+  "chapters/spruenge-entfernen/intro": {
+    "text": "For every automaton with jumps there is one without jumps. It says the same for every word.",
+    "source": "647b512e"
   }
 }

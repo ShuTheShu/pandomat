@@ -80,6 +80,11 @@
     "L78-erst-luecken-dann-bambus": "Erst Lücken, dann Bambus: Baue zwei Zustände und einen Sprung dazwischen. Folge der Anleitung.",
     "L79-entweder-oder": "Ja bei nur Bambus oder bei gerade vielen Bambussen. Der Start springt zu beiden Automaten.",
     "L80-erst-das-eine-dann-das-andere": "Erst gerade viele Bambusse, dann nur Bambus. Ein Sprung führt vom ersten Automaten zum zweiten.",
-    "L81-immer-wieder-von-vorn": "Ja bei lauter Stücken „Bambus, Lücke“. Ein Sprung führt zurück zum Start."
+    "L81-immer-wieder-von-vorn": "Ja bei lauter Stücken „Bambus, Lücke“. Ein Sprung führt zurück zum Start.",
+    "L82-wohin-ohne-lesen": "Sag vorher, in welchen Zuständen der Automat ist. Denk an die Sprünge am Anfang.",
+    "L83-ohne-spruenge": "Baue den gegebenen Automaten ohne Sprung nach. Folge der Anleitung.",
+    "L84-entweder-oder-ohne-spruenge": "Baue den gegebenen Automaten ohne Sprünge nach. Start bekommt die Regeln der Zustände, zu denen er springt.",
+    "L85-hintereinander-ohne-spruenge": "Baue den gegebenen Automaten ohne Sprünge nach. Das Ja wandert über den Sprung.",
+    "L86-direkt-zum-dea": "Baue einen Automaten mit einer Regel je Zeichen. Jede Menge mit ihren Sprüngen wird ein Zustand."
   }
 }

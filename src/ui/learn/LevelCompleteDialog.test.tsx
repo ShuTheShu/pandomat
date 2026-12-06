@@ -242,7 +242,7 @@ describe('„Super, geschafft!“ when a level becomes completed (ADR-045, ADR-1
   })
 
   it('PD-079: the end of path 3, the last path, has no next path', () => {
-    const last = 'L80-erst-das-eine-dann-das-andere'
+    const last = 'L85-hintereinander-ohne-spruenge'
     completeMainOf(PATH_3, last)
     renderDialog(last)
     complete(last)
@@ -251,8 +251,8 @@ describe('„Super, geschafft!“ when a level becomes completed (ADR-045, ADR-1
     })
     const dialog = screen.getByRole('dialog', { name: 'Du bist ein Panda-Meister!' })
     expect(dialog).toHaveTextContent('Pfad 3 „Panda-Meister“ geschafft')
-    expect(within(dialog).getByText('4 Kapitel')).toBeInTheDocument()
-    expect(within(dialog).getByText('14 Level')).toBeInTheDocument()
+    expect(within(dialog).getByText('5 Kapitel')).toBeInTheDocument()
+    expect(within(dialog).getByText('18 Level')).toBeInTheDocument()
     expect(within(dialog).queryByRole('region')).toBeNull()
     expect(within(dialog).getByRole('link', { name: 'Zur Startseite' })).toHaveFocus()
   })

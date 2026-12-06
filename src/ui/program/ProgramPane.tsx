@@ -253,7 +253,8 @@ export function ProgramPane({
           </div>
         )}
       </div>
-      {acceptor !== undefined && view === 'table' && shown.invitation !== undefined && (
+      {/* The invitation is shared by all panes: an example (or a given automaton) does not repeat it. */}
+      {acceptor !== undefined && view === 'table' && !example && shown.invitation !== undefined && (
         <aside className="view-invitation" aria-labelledby={invitationTitle}>
           <img src={pandaSprite('panda-south-happy')} alt="" width="56" height="56" />
           <div className="view-invitation-text">

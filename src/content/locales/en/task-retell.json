@@ -322,5 +322,25 @@
   "retell/L81-immer-wieder-von-vorn": {
     "text": "Yes for pieces “bamboo, gap” only. A jump leads back to the start.",
     "source": "cceb796c"
+  },
+  "retell/L82-wohin-ohne-lesen": {
+    "text": "Predict in which states the automaton is. Think of the jumps at the start.",
+    "source": "8502e5d1"
+  },
+  "retell/L83-ohne-spruenge": {
+    "text": "Rebuild the given automaton without a jump. Follow the guide.",
+    "source": "8e6292e1"
+  },
+  "retell/L84-entweder-oder-ohne-spruenge": {
+    "text": "Rebuild the given automaton without jumps. Start gets the rules of the states it jumps to.",
+    "source": "57aa49df"
+  },
+  "retell/L85-hintereinander-ohne-spruenge": {
+    "text": "Rebuild the given automaton without jumps. The Yes moves over the jump.",
+    "source": "30f4b8cb"
+  },
+  "retell/L86-direkt-zum-dea": {
+    "text": "Build an automaton with one rule per symbol. Each set with its jumps becomes a state.",
+    "source": "a0026af0"
   }
 }
