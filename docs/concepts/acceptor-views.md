@@ -39,11 +39,11 @@ All three edit the one shared model through the same controls (AGENTS.md: table 
 | **„Mit Zeichen“** | „Sensor: Zeichen – steht fest“ | „Bambus \| Folgezustand“, „Lücke \| Folgezustand“; no „Vorwärts“ (it happens by itself) | row „Wortende \| Ja/Nein“ |
 | **„Kurz“** | one card per state | „bei Bambus → weiter mit B“ | „bei Wortende: Ende: Ja/Nein“; a Ja-state has the double border |
 
-- **The next state** is chosen from: the states, plus „Nein“ in levels „Ohne Falle“. An open rule shows „– fehlt noch“ (dashed, yellow) until it is chosen; in levels „Ohne Falle“ a rule is never open, it starts as „Nein“.
+- **The next state** is chosen from the states, plus „✕ Nein (sofort)“ in levels „Ohne Falle“, set apart below a line (section 4a). An open rule shows „– fehlt noch“ (dashed, yellow) until it is chosen; in levels „Ohne Falle“ a rule is never open, it starts as „Nein“.
 - **In the model** „Nein“ is exactly today's missing transition (silent No). Engine, hashes and equivalence checks do not change.
 - With two kinds of bamboo, „Mit Sensoren“ uses „Bambus?“ (grün/golden/keiner), as in PD-075.
 - **„Ja-Zustand“ becomes a name, not a control:** a state whose end of the word says Ja is a Ja-state, drawn with the double border in the graph and in „Kurz“. Today's checkbox „Ja-Zustand“ disappears; every view decides the end of the word with Ja/Nein.
-- The graph stays a separate tab: double border for Ja-states, „Ende: ?“ for an open one, and the rules that say „Nein“ as today's „ohne Regel: … → Nein“ line (question 8.1).
+- The graph stays a separate tab: double border for Ja-states, „Ende: ?“ for an open one, and arrows to a small red dot „Nein“ for the rules that say No (section 4a).
 
 ## 3. Switching, hiding, introducing
 
@@ -70,6 +70,24 @@ Regeln anzeigen:  [Mit Sensoren] [Mit Zeichen (neu)] [Kurz]   ⋯
 - Stage 3 levels (L37, L62, L38, L43) become „Mit Falle“: an open end of word is then an error there, not No. Completions are kept (answer 7.4).
 - The level editor and the sandbox replace the select „Hilfestufe“ with the choice „Mit Falle / Ohne Falle“.
 
+## 4a. „Nein“ is a trap that is already built in
+
+Ja and Nein at the end of the word are the automaton's **answer**, not states; L35 already says so („lesen und am Ende Ja oder Nein sagen“). „Nein“ as a **next state**, however, is a hidden state: exactly a trap that is already built in. The only difference shows in a run: in a trap the panda reads the word to the end, with „Nein“ he stops at once. The answer is the same. This is what the names „Mit Falle“ (you build the trap, L38) and „Ohne Falle“ (the trap is built in and called „Nein“, L39) say.
+
+- **Next-state list:** the states first, then a line, then „✕ Nein (sofort)“ – it must not look like a state.
+
+  ```
+  Suchen
+  Gefunden
+  ──────────
+  ✕ Nein (sofort)
+  ```
+
+- **Graph:** „Nein“ is a small red dot with its name, no circle, with arrows to it; so the graph has the same shape as with a trap.
+- **Debugger:** when a rule says No, „Regel sagt Nein. Das Wort gehört nicht dazu, der Rest wird nicht mehr gelesen.“
+- **Introduction of L39 „Nein statt Falle“:** one paragraph („„Nein“ ist eine Falle, die schon eingebaut ist. … Bei „Nein“ hört er sofort auf. Die Antwort ist dieselbe.“) and a figure: the language of L39 with a trap and with „Nein“, as table and as graph. „Mehr dazu“ says that both automata are equivalent („gleichwertig“), which L63 „Gleich oder verschieden?“ takes up.
+- There is **no „Ja“ as a next state**: it would accept a word without reading the rest and needs an explanation of its own; no language of the path needs it.
+
 ## 5. The learning path
 
 | Level | Today | With views |
@@ -79,7 +97,7 @@ Regeln anzeigen:  [Mit Sensoren] [Mit Zeichen (neu)] [Kurz]   ⋯
 | L36 „Das letzte Zeichen“ | stage 2: „vorwärts“ disappears | introduces „Kurz“: one card per state (today's L34 figure, without the sensor half) |
 | L37 „Gerade viele Bambusse“ | stage 3: checkbox „Ja-Zustand“ | the term „Ja-Zustand“ (double border) for a state whose end says Ja; the empty word as now |
 | L38 „Keine zwei Lücken“ | trap state | unchanged: the trap is the only way to say No |
-| L39 „Nur Bambus“ | stage 4: „Das stille Nein“ | „Ohne Falle“: „Nein“ as a next state; the lesson becomes „Nein statt Falle“ |
+| L39 „Nur Bambus“ | stage 4: „Das stille Nein“ | „Ohne Falle“: „✕ Nein (sofort)“ as a next state; the lesson „Nein statt Falle“ (section 4a) |
 
 The box „Neu in diesem Level – Neue Hilfestufe in der Tabelle“ (`StageIntro`, ADR-046) becomes „Neu in diesem Level“ for the real changes: a new view (L34, L36) and „Ohne Falle“ (L39).
 
@@ -102,10 +120,11 @@ The box „Neu in diesem Level – Neue Hilfestufe in der Tabelle“ (`StageIntr
 | 7.5 | Introducing the views | one by one: L34 „Mit Zeichen“, L36 „Kurz“ |
 | 7.6 | Hiding | every view; with one left the whole switch disappears |
 | 7.7 | Order of the rules | bamboo first, the same in every view |
+| 7.8 | Explain „Nein“ as a hidden state? | yes, briefly: a trap that is already built in (section 4a) |
+| 7.9 | „Nein“ in the graph | a red dot, no circle, with arrows (section 4a) |
 
 ## 8. Open questions
 
-1. **Graph:** keep „Nein“ rules as the line „ohne Regel: … → Nein“ under a state, or draw a small arrow to „Nein“?
-2. **Ja/Nein at the end of the word in levels „Ohne Falle“:** start as „Nein“ like the rules (recommended), or stay „? noch offen“ until chosen?
+1. **Ja/Nein at the end of the word in levels „Ohne Falle“:** start as „Nein“ like the rules (recommended), or stay „? noch offen“ until chosen?
 
-The UI mock-up „Pandomat – Ansichten statt Hilfestufen“ shows sections 2 to 4.
+The UI mock-up „Pandomat – Ansichten statt Hilfestufen“ shows sections 2 to 4a, including a sketch of the L39 introduction.
