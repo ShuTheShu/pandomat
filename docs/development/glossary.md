@@ -93,7 +93,8 @@ Binding mapping between the English terms used in the documentation, the German 
 | step-by-step guide / next step on request | Anleitung / Ich komme gar nicht weiter | `guide.mode: 'tutorial'` / `'onRequest'` | PD-013, ADR-041, ADR-047 |
 | hide / show the guide | Anleitung ausblenden / Anleitung zeigen | `guideHidden`, `hideGuide` / `showGuide` | guide levels only, for the visit (PD-035, ADR-102) |
 | guide step | Anleitungsschritt | `GuideStep` (`text`, `target`, `done`) | done as soon as the program shows it |
-| learning path | Lernpfad | `LEARN_PATH` (`src/content/learn-path.ts`) | |
+| learning path | Lernpfad | `LEARN_PATH` (`src/content/learn-path.ts`) | All chapters of both paths in order |
+| path (of the learning path) | Pfad 1 „Panda-Programme“, Pfad 2 „Panda-Profi“ | `LEARN_PATHS`, `LearnPath`, `pathOf` | PD-078, ADR-134; numbering per path |
 | main path | Hauptweg | `nextMainLevel` | the numbered levels of the path (ADR-035) |
 | bonus level, branch | Knobel-Level, Abzweigung | `optional: true` (`PathLevel`), `branchesOf` | optional and harder; branches off the main level before it |
 | page kind | Einführung / Aufgabe | `PageKind` (`LevelPage.tsx`) | chip naming an introduction or a task (PD-035, ADR-102) |

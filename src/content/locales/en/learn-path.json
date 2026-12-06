@@ -1,4 +1,36 @@
 {
+  "paths/pfad-1/title": {
+    "text": "Panda programs",
+    "source": "4adf2528"
+  },
+  "paths/pfad-1/intro": {
+    "text": "First you steer the panda yourself, then you write programs: sensors, states and, at the end, labyrinths.",
+    "source": "3f074c2f"
+  },
+  "paths/pfad-1/done/title": {
+    "text": "You can program the panda!",
+    "source": "3273ae77"
+  },
+  "paths/pfad-1/done/text": {
+    "text": "From the first step all the way through the labyrinth: you have already used sensors, states and rules.",
+    "source": "c7f9b767"
+  },
+  "paths/pfad-2/title": {
+    "text": "Panda pro",
+    "source": "3a3af76c"
+  },
+  "paths/pfad-2/intro": {
+    "text": "One action per rule, then words and languages: the panda reads a bed and says Yes or No.",
+    "source": "b22a6511"
+  },
+  "paths/pfad-2/done/title": {
+    "text": "You are a panda pro!",
+    "source": "3e6cfb22"
+  },
+  "paths/pfad-2/done/text": {
+    "text": "From one action per rule to colourful beds: your panda reads words and says Yes or No.",
+    "source": "d139f9cd"
+  },
   "chapters/kennenlernen/title": {
     "text": "Meet the panda",
     "source": "ed63bb7f"

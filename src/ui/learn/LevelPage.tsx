@@ -154,7 +154,10 @@ function PageKind({ levelId, builtIn }: { readonly levelId: string; readonly bui
       <span className="page-kind-chip">
         <Icon name={optional ? 'puzzle' : 'flag'} />
         {entry?.number !== undefined
-          ? t('learn.kind.level', { n: entry.number })
+          ? // Path 1 is where everybody starts; later paths are named (PD-078).
+            entry.pathNumber > 1
+            ? t('learn.kind.levelInPath', { n: entry.number, path: entry.pathNumber })
+            : t('learn.kind.level', { n: entry.number })
           : optional
             ? t('learn.kind.optional')
             : t('learn.kind.custom')}

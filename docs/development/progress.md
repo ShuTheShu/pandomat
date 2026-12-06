@@ -48,9 +48,18 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | Sensors in the first acceptor rules | Done (2026-12-06) for the web version; a new test with the tester open | Log "The first acceptor rules with sensors"; branch `feat/acceptor-sensor-table`; PD-075, ADR-132 |
 | Rule views and „Mit/Ohne Falle“ | Done (2026-12-06) for the web version; a new test with the tester open | Log "Three views of acceptor rules, and „Nein“ instead of a trap"; branch `feat/acceptor-views`; PD-076, ADR-133 |
 | Outfits as pictures without names | Done (2026-12-06) for the web version | Log "Panda outfits as pictures"; branch `feat/outfit-pictures-only`; PD-077 |
+| Two learning paths | Done (2026-12-06) for the web version | Log "Two learning paths"; branch `docs/two-learning-paths`; PD-078, ADR-134 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-12-06 – Two learning paths (PD-078, ADR-134)
+
+**Reason:** the project owner asked whether the learning path should end before chapter 8 or 9 and a new path start. Concept `docs/concepts/two-learning-paths.md` with the mock-up „Pandomat – Zwei Lernpfade“; answers: cut before chapter 8, path 2 open with a hint, a clear ending with a note and „Zur Startseite“ instead of „Weiter mit Pfad 2“, the names „Panda-Programme“ / „Panda-Profi“, and „Mach das alles so“ to numbering per path, „Weiterspielen“ back to path 1, one book in two parts and one reset.
+
+**Done (branch `docs/two-learning-paths`):** `paths` in `learn-path.json` (ids `pfad-1`, `pfad-2`, title, intro, chapter ids, `done` texts) with English overlay; `LEARN_PATHS`, `buildPaths` (rejects paths that do not take every chapter once and in order), `pathOf`, `levelsOfPath`; `pathEntries` numbers chapters and levels per path, `nextMainLevel` stays within a path; `suggestion()` names the path, `pathProgress()` counts each path. „Lernen“: two pressed-state path cards (hint, „Geschafft ✓“, compact on phones) and the map of the chosen path; the completion dialog: progress per path and `PathFinished` at the end of a path; start page: „Pfad 2 beginnen: …“ and both paths in the card „Lernen“; level page and introduction name path 2; „Lernbuch“ in two parts. The learning-path screenshot now shows the two cards.
+
+**Verification (Windows 11):** typecheck and lint green; `pnpm test:coverage` 161 test files, 2077 tests, 1 skipped as before, 93.94 % statements, 91.61 % branches (thresholds 92/89); `python tools/validate_bundle.py` green; `node tools/i18n-content.mjs check en` complete. Looked at in the built app at 1440 × 1000 and 390 × 844: the cards, both maps, the end of path 1 (dialog beside the world and as a bottom sheet), the start page after path 1, the book. Documentation screenshots recaptured (`start.png`, `learning-path.png`, `level-solved.png` – the dialog after „Labyrinth“ now leads to the overview and offers the two „Knobel“ levels, since path 1 is not finished in the showcase). Full local E2E run (all six projects, axe included): 660 passed, 310 skipped as configured, 2 failed in WebKit with timeouts (`lessons.spec.ts` L49, `pwa.spec.ts` offline) that passed on a rerun; after the phone layout of the cards, `visual`, `levels`, `app-shell` and `learn-flow` specs in all six projects: 211 passed, 298 skipped as configured, 1 timed out under load (`visual.spec.ts` „all four panda directions … in every outfit“, 36 page loads in 30 s; passed alone in 14.7 s); the pixel baselines pass unchanged. Android build not run (M8 postponed).
 
 ### 2026-12-06 – Panda outfits as pictures (PD-077)
 

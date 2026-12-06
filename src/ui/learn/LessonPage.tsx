@@ -368,7 +368,9 @@ export function LessonPage({ levelId }: { readonly levelId: string }) {
           <p className="lesson-eyebrow">
             {entry?.number === undefined
               ? t('lesson.eyebrowOptional')
-              : t('lesson.eyebrow', { n: entry.number })}
+              : entry.pathNumber > 1
+                ? t('lesson.eyebrowInPath', { n: entry.number, path: entry.pathNumber })
+                : t('lesson.eyebrow', { n: entry.number })}
             {chapter !== undefined && ` · ${chapter.title}`}
           </p>
           <h1>{lesson.title}</h1>

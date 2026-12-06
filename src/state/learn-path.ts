@@ -3,10 +3,14 @@
 export {
   branchesOf,
   LEARN_PATH,
+  LEARN_PATHS,
+  levelsOfPath,
   nextMainLevel,
   pathEntries,
   pathEntry,
+  pathOf,
   type Chapter,
+  type LearnPath,
   type PathEntry,
   type PathLevel,
 } from '../content/learn-path'

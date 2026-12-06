@@ -8,6 +8,9 @@
 // with reduced motion), opens non-modally beside the world (a bottom sheet on phones) so the panda
 // stays visible at its goal, and shows the happy panda in the chosen outfit with a small leaf burst
 // and the progress on the learning path.
+// PD-078: the level that finishes a path (every main level of it completed) gets a clear ending
+// instead of „Weiter mit …“: the celebration of the path, a note on the next path without a button
+// into it, and one way on – „Zur Startseite“.
 import { useEffect, useId, useRef, useState } from 'react'
 import type { Level } from '../../core/types'
 import { t } from '../../i18n'
@@ -19,7 +22,7 @@ import {
   type LevelSessionStoreApi,
   type SimulationStoreApi,
 } from '../../state/hooks'
-import { branchesOf, nextMainLevel } from '../../state/learn-path'
+import { branchesOf, levelsOfPath, nextMainLevel, pathEntry, pathOf } from '../../state/learn-path'
 import { findLevel } from '../../state/level-library'
 import { formatRoute } from '../../state/navigation'
 import { statusOf } from '../../state/progress'
@@ -27,6 +30,7 @@ import { actionAnimationMs, type Speed } from '../../state/simulation'
 import { Icon } from '../icons'
 import { usePandaSprite } from '../panda-sprite'
 import { useMediaQuery } from '../useMediaQuery'
+import { pathProgress, type PathProgress } from './suggestion'
 import { TryAlone } from './TryAlone'
 
 /** Pause after the panda's last movement before the dialog appears. */
@@ -85,8 +89,13 @@ export function LevelCompleteDialog({
   const branches = (builtIn ? branchesOf(level.id) : [])
     .map((branchId) => builtInLevels.find((l) => l.id === branchId))
     .filter((l): l is Level => l !== undefined && statusOf(progress, l.id, l.revision) !== 'completed')
-  const done = builtInLevels.filter((l) => statusOf(progress, l.id, l.revision) === 'completed').length
-  const total = builtInLevels.length
+  const paths = pathProgress(builtInLevels, progress)
+  const path = builtIn ? pathOf(level.id) : undefined
+  const here = paths.find((p) => p.path.id === path?.id)
+  const done = here?.done ?? 0
+  const total = here?.total ?? 0
+  // This level finished its path: every main level of the path is completed now (PD-078).
+  const pathFinished = here?.complete === true && pathEntry(level.id)?.optional !== true
   const entryHref = useLevelEntryHref()
   const sprite = usePandaSprite()
   const reduceMotionSetting = useMotion((s) => s.reduceMotion)
@@ -156,68 +165,150 @@ export function LevelCompleteDialog({
             )}
             <img className="celebration-panda" src={sprite('panda-south-happy')} alt="" />
           </div>
-          <div className="celebration-text">
-            <h2 id={`${id}-title`}>{t('learn.completeDialog.title')}</h2>
-            <p>{t('learn.completeDialog.text', { title: level.metadata.title })}</p>
-          </div>
-          <div className="celebration-progress">
-            <p>{t('learn.completeDialog.progress', { done, total })}</p>
-            <span className="path-bar" aria-hidden="true">
-              <span
-                className="path-bar-fill"
-                style={{ width: `${String(total === 0 ? 0 : Math.round((done / total) * 100))}%` }}
-              />
-            </span>
-          </div>
-          <div className="complete-dialog-actions">
-            {next !== undefined ? (
-              <>
-                {branches.length > 0 && (
-                  <p className="complete-path-label">
-                    <Icon name="arrowRight" /> {t('learn.completeDialog.mainPath')}
-                  </p>
-                )}
-                <a ref={nextRef} className="button primary big-button" href={entryHref(next)}>
-                  <Icon name="arrowRight" />
-                  <span>{t('learn.nextLevel', { title: next.metadata.title })}</span>
-                </a>
-              </>
-            ) : (
-              <a ref={nextRef} className="button primary big-button" href={formatRoute({ area: 'learn' })}>
-                {t('learn.backToList')}
-              </a>
-            )}
-            {branches.length > 0 && (
-              <section className="complete-branch" aria-labelledby={`${id}-branch`}>
-                <h3 id={`${id}-branch`}>
-                  <Icon name="puzzle" /> {t('learn.completeDialog.branchTitle')}
-                </h3>
-                <p>
-                  {branches.length === 1
-                    ? t('learn.completeDialog.branchText')
-                    : t('learn.completeDialog.branchTextMany')}
-                </p>
-                {branches.map((b) => (
-                  <a key={b.id} className="button" href={entryHref(b)}>
-                    <Icon name="puzzle" />
-                    <span>{t('learn.tryOptional', { title: b.metadata.title })}</span>
-                  </a>
-                ))}
-              </section>
-            )}
-            <TryAlone level={level} session={session} onRetry={onRetry} />
-            <button
-              type="button"
-              className="button"
-              onClick={() => {
+          {pathFinished ? (
+            <PathFinished
+              id={id}
+              entry={here}
+              next={paths[here.number]}
+              levels={builtInLevels}
+              homeRef={nextRef}
+              onStay={() => {
                 setOpen(false)
               }}
-            >
-              {t('learn.completeDialog.stay')}
-            </button>
-          </div>
+            />
+          ) : (
+            <>
+              <div className="celebration-text">
+                <h2 id={`${id}-title`}>{t('learn.completeDialog.title')}</h2>
+                <p>{t('learn.completeDialog.text', { title: level.metadata.title })}</p>
+              </div>
+              <div className="celebration-progress">
+                <p>{t('learn.completeDialog.progress', { done, total, path: here?.number ?? '' })}</p>
+                <span className="path-bar" aria-hidden="true">
+                  <span
+                    className="path-bar-fill"
+                    style={{ width: `${String(total === 0 ? 0 : Math.round((done / total) * 100))}%` }}
+                  />
+                </span>
+              </div>
+              <div className="complete-dialog-actions">
+                {next !== undefined ? (
+                  <>
+                    {branches.length > 0 && (
+                      <p className="complete-path-label">
+                        <Icon name="arrowRight" /> {t('learn.completeDialog.mainPath')}
+                      </p>
+                    )}
+                    <a ref={nextRef} className="button primary big-button" href={entryHref(next)}>
+                      <Icon name="arrowRight" />
+                      <span>{t('learn.nextLevel', { title: next.metadata.title })}</span>
+                    </a>
+                  </>
+                ) : (
+                  <a
+                    ref={nextRef}
+                    className="button primary big-button"
+                    href={formatRoute({ area: 'learn' })}
+                  >
+                    {t('learn.backToList')}
+                  </a>
+                )}
+                {branches.length > 0 && (
+                  <section className="complete-branch" aria-labelledby={`${id}-branch`}>
+                    <h3 id={`${id}-branch`}>
+                      <Icon name="puzzle" /> {t('learn.completeDialog.branchTitle')}
+                    </h3>
+                    <p>
+                      {branches.length === 1
+                        ? t('learn.completeDialog.branchText')
+                        : t('learn.completeDialog.branchTextMany')}
+                    </p>
+                    {branches.map((b) => (
+                      <a key={b.id} className="button" href={entryHref(b)}>
+                        <Icon name="puzzle" />
+                        <span>{t('learn.tryOptional', { title: b.metadata.title })}</span>
+                      </a>
+                    ))}
+                  </section>
+                )}
+                <TryAlone level={level} session={session} onRetry={onRetry} />
+                <button
+                  type="button"
+                  className="button"
+                  onClick={() => {
+                    setOpen(false)
+                  }}
+                >
+                  {t('learn.completeDialog.stay')}
+                </button>
+              </div>
+            </>
+          )}
         </>
       )}
     </dialog>
+  )
+}
+
+/**
+ * The end of a path (PD-078): what was done, a note on the next path while it is new, the „Knobel“
+ * levels that stay on the map, and „Zur Startseite“ – no way straight into the next path.
+ */
+function PathFinished({
+  id,
+  entry,
+  next,
+  levels,
+  homeRef,
+  onStay,
+}: {
+  readonly id: string
+  readonly entry: PathProgress
+  /** The path after this one, if any. */
+  readonly next: PathProgress | undefined
+  readonly levels: readonly Level[]
+  readonly homeRef: React.RefObject<HTMLAnchorElement | null>
+  readonly onStay: () => void
+}) {
+  const { path, number } = entry
+  const main = levelsOfPath(path, true)
+  const last = levels.find((l) => l.id === main.at(-1))
+  // Every main level is done, so whatever is left open are „Knobel“ levels.
+  const knobelOpen = entry.done < entry.total
+  return (
+    <>
+      <div className="celebration-text">
+        <p className="path-done-eyebrow">{t('learn.pathDone.eyebrow', { n: number, title: path.title })}</p>
+        <h2 id={`${id}-title`}>{path.done.title}</h2>
+        <p>{path.done.text}</p>
+      </div>
+      <ul className="path-done-facts">
+        <li>{t('learn.pathDone.chapters', { n: path.chapters.length })}</li>
+        <li>{t('learn.pathDone.levels', { n: main.length })}</li>
+        {last !== undefined && <li>{t('learn.pathDone.solved', { title: last.metadata.title })}</li>}
+      </ul>
+      <div className="complete-dialog-actions">
+        {next !== undefined && !next.started && !next.complete && (
+          <section className="path-done-next" aria-labelledby={`${id}-next`}>
+            <Icon name="hint" />
+            <div>
+              <h3 id={`${id}-next`}>
+                {t('learn.pathDone.nextTitle', { n: next.number, title: next.path.title })}
+              </h3>
+              <p>
+                {next.path.intro} {t('learn.pathDone.nextWhere')}
+              </p>
+            </div>
+          </section>
+        )}
+        {knobelOpen && <p className="path-done-knobel">{t('learn.pathDone.knobel', { n: number })}</p>}
+        <a ref={homeRef} className="button primary big-button" href={formatRoute({ area: 'home' })}>
+          {t('learn.pathDone.home')}
+        </a>
+        <button type="button" className="button" onClick={onStay}>
+          {t('learn.completeDialog.stay')}
+        </button>
+      </div>
+    </>
   )
 }

@@ -62,6 +62,13 @@ describe('pages without an introduction', () => {
   })
 })
 
+describe('introductions in path 2 (PD-078)', () => {
+  it('name path 2 and count chapters and levels within it', () => {
+    render(<LessonPage levelId="L50-kehrtwende-einzeln" />)
+    expect(screen.getByText('Einführung vor Level 1 in Pfad 2 · Eine Aktion pro Regel')).toBeInTheDocument()
+  })
+})
+
 describe('the first introduction: „Willkommen im Garten“ (ADR-049)', () => {
   it('names the page, its place on the path, and is remembered as read', () => {
     expect(lessonSeen('L10-erste-schritte')).toBe(false)

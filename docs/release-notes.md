@@ -4,6 +4,11 @@ The app is in German and, since PD-066, in English. UI labels are quoted exactly
 
 ## Unreleased
 
+### Two learning paths (2026-12-06)
+- **Pfad 1 „Panda-Programme“ and Pfad 2 „Panda-Profi“** (PD-078): the learning path is now two paths, cut before „Eine Aktion pro Regel“. Path 1 runs from the first steps to the labyrinths, path 2 from one action per rule to words and colourful beds. Both are open; path 2 says „Am besten nach Pfad 1“. Two cards on „Lernen“ choose the map; each path counts its chapters and levels from 1. Nothing you solved is lost.
+- **A clear ending:** after the last level of path 1 the panda celebrates the path, tells you about path 2 and takes you back to the start page with „Zur Startseite“. There the big button says „Pfad 2 beginnen“. „Weiterspielen“ stays in path 1 while a level there is open.
+- **Lernbuch** in two parts, one per path. „Lernpfad zurücksetzen“ resets both paths.
+
 ### Panda outfits as pictures (2026-12-06)
 - **„Dein Panda“ without names** (PD-077): the outfits are now just larger pictures. A screen reader and the tooltip say what each one shows, e.g. „Panda mit Blüte im Haar“ (panda with a blossom in its hair) instead of „Panda-Mädchen“.
 

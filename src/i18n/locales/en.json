@@ -330,16 +330,21 @@
     "worldEditorLink": "Open sandbox",
     "unknownRoute": "This page doesn’t exist. You’re back on the start page.",
     "learnHeading": "Learn",
-    "learnText": "Follow the garden path from level to level: first you steer the panda yourself, then you program it as an automaton. Hints help when you get stuck.",
+    "learnText": "Two garden paths, level by level: in path 1 you steer and program the panda, in path 2 you learn what automata can do. Hints help when you get stuck.",
     "learnLink": "Open learning path",
     "continue": "Continue: Level {n} “{title}”",
     "start": "Let’s go: Level {n} “{title}”",
     "withLesson": "First there is a short introduction.",
-    "continueChapter": "Chapter {n}: {title}",
+    "continueChapter": "Path {path} · Chapter {n}: {title}",
     "allDone": "All done! To the learning path",
     "createHeading": "Create level",
     "createText": "Design your own tasks with several test gardens – no sign-in, for everyone.",
-    "createLink": "Create level"
+    "createLink": "Create level",
+    "beginPath": "Start path {path}: “{title}”",
+    "pathWaiting": "Path {done} done ✓ – path {path} is waiting for you.",
+    "pathsLabel": "Your learning paths",
+    "pathLine": "Path {n} “{title}”: {progress}",
+    "pathNew": "new"
   },
   "direction": {
     "north": "up",
@@ -756,9 +761,9 @@
   },
   "learn": {
     "heading": "Learn",
-    "intro": "Follow the garden path: before anything new there is an introduction with a book symbol, then comes the level with the task. At first you steer the panda yourself, then you write programs for it. Branches with a puzzle piece are optional puzzle levels. All levels are open at any time.",
+    "intro": "Two learning paths lead through the garden: path 1 is the beginning, path 2 comes best afterwards. Before anything new there is an introduction with a book symbol, then comes the level with the task. Branches with a puzzle piece are optional puzzle levels. All levels are open at any time.",
     "restartIntro": "Tour: how the help works",
-    "pathHeading": "Learning path",
+    "pathHeading": "Path {n}: {title}",
     "legend": {
       "label": "Key",
       "lesson": "Introduction: read and try things out, nothing is checked",
@@ -848,7 +853,7 @@
       "title": "Great, you did it!",
       "text": "You solved “{title}”. The panda is looking forward to the next level.",
       "stay": "Stay here",
-      "progress": "{done} of {total} levels solved",
+      "progress": "{done} of {total} levels of path {path} solved",
       "mainPath": "Main path",
       "branchTitle": "Branch for puzzling",
       "branchText": "A puzzle level branches off here. It is optional and harder than the main path. You can try it now or later on the learning path.",
@@ -865,12 +870,31 @@
       "lessonText": "Read and try things out – nothing is checked here.",
       "level": "Task · Level {n}",
       "optional": "Puzzle task · optional and harder",
-      "custom": "Task · your own level"
+      "custom": "Task · your own level",
+      "levelInPath": "Task · Path {path} · Level {n}"
     },
     "lessonStation": "Introduction:",
     "lessonSeen": "read",
     "lessonUnseen": "not read yet",
-    "lessonDone": "all its tasks solved"
+    "lessonDone": "all its tasks solved",
+    "pathChoice": "Choose a learning path",
+    "pathCard": {
+      "eyebrow": "Path {n}",
+      "meta": "{chapters} chapters · {levels} levels · {knobel} puzzle levels",
+      "progress": "{done} of {total} done",
+      "done": "Done ✓",
+      "hint": "Best after path {n}"
+    },
+    "pathDone": {
+      "eyebrow": "Path {n} “{title}” done",
+      "chapters": "{n} chapters",
+      "levels": "{n} levels",
+      "solved": "“{title}” solved",
+      "nextTitle": "New for you: path {n} “{title}”",
+      "nextWhere": "You find it under “Learn” whenever you like.",
+      "knobel": "The puzzle levels of path {n} stay on the map.",
+      "home": "To the start page"
+    }
   },
   "level": {
     "views": "Level views",
@@ -1356,7 +1380,7 @@
   "reset": {
     "heading": "Reset learning path",
     "intro": "Start again from the beginning in the profile “{name}”.",
-    "removes": "This deletes: the progress of all levels and your programs in the levels. The introductions, the program help and the explanation of the guide appear again.",
+    "removes": "This deletes: the progress of all levels in both learning paths and your programs in the levels. The introductions, the program help and the explanation of the guide appear again.",
     "keeps": "This keeps: your settings such as your panda’s look, sandbox projects, your own levels and their reference solutions, and the other profiles.",
     "button": "Reset learning path",
     "confirm": "Really reset? This can’t be undone. Making a backup first saves the current state of “{name}”.",
@@ -1456,7 +1480,8 @@
         "trap": "Trap",
         "stateColumn": "State"
       }
-    }
+    },
+    "eyebrowInPath": "Introduction before level {n} of path {path}"
   },
   "levelHelp": {
     "button": "Help",
@@ -1512,9 +1537,10 @@
   },
   "book": {
     "heading": "Handbook",
-    "intro": "All introductions to read again, sorted by the chapters of the learning path. Once you’ve solved all the tasks for an introduction, it turns golden. Puzzle levels don’t count.",
+    "intro": "All introductions to read again, in two parts like the learning paths and sorted by chapters within them. Once you’ve solved all the tasks for an introduction, it turns golden. Puzzle levels don’t count.",
     "progress": "{done} of {total} tasks solved",
-    "chapterDone": "All solved!"
+    "chapterDone": "All solved!",
+    "part": "Path {n}: {title}"
   },
   "task": {
     "type": {

@@ -1,6 +1,9 @@
 // The learning path of the built-in levels (ADR-035): chapters with main levels and optional
 // "Knobel" levels that branch off the main level before them. The path map is drawn from this data
 // alone, so adding, moving or removing a level means editing learn-path.json – no graphics.
+// The chapters form two paths (PD-078, ADR-134): „Panda-Programme“ and „Panda-Profi“. Each path
+// numbers its levels and chapters from 1; the rules that read the path in order (sensors, actions,
+// views) still read every chapter, so path 2 knows everything path 1 introduced.
 import type { ActionId } from '../core/types'
 import data from './learn-path.json'
 import { localizeContent } from './localize'
@@ -23,53 +26,127 @@ export interface Chapter {
   readonly levels: readonly PathLevel[]
 }
 
-export const LEARN_PATH: readonly Chapter[] = localizeContent(
-  data as { chapters: Chapter[] },
+/** One of the learning paths (PD-078): a run of chapters with its own numbering and its own end. */
+export interface LearnPath {
+  readonly id: string
+  /** „Panda-Programme“, „Panda-Profi“. */
+  readonly title: string
+  /** One sentence on the path card. */
+  readonly intro: string
+  /** The celebration when every main level of the path is completed. */
+  readonly done: { readonly title: string; readonly text: string }
+  readonly chapters: readonly Chapter[]
+}
+
+interface PathData {
+  readonly id: string
+  readonly title: string
+  readonly intro: string
+  readonly done: { readonly title: string; readonly text: string }
+  readonly chapters: readonly string[]
+}
+
+const content = localizeContent(
+  data as { paths: PathData[]; chapters: Chapter[] },
   contentOverlay('learn-path'),
-).chapters
+)
+
+/** Every chapter of every path, in order: the rules that read the path in order use this. */
+export const LEARN_PATH: readonly Chapter[] = content.chapters
+
+/**
+ * The paths with their chapters. The paths take the chapters in order, each exactly once – a
+ * content error otherwise, so a broken file fails on load instead of losing levels from the map.
+ */
+export function buildPaths(paths: readonly PathData[], chapters: readonly Chapter[]): LearnPath[] {
+  const ids = paths.flatMap((p) => p.chapters)
+  if (ids.join() !== chapters.map((c) => c.id).join())
+    throw new Error('learn-path.json: the paths must take every chapter in order, each exactly once')
+  return paths.map((p) => ({
+    ...p,
+    chapters: p.chapters.flatMap((id) => chapters.filter((c) => c.id === id)),
+  }))
+}
+
+export const LEARN_PATHS: readonly LearnPath[] = buildPaths(content.paths, content.chapters)
 
 export interface PathEntry extends PathLevel {
   readonly chapterId: string
-  /** Number of a main level along the path (1, 2, 3 …); optional levels have none. */
+  /** The path the level belongs to (PD-078). */
+  readonly pathId: string
+  /** Number of the path (1, 2 …). */
+  readonly pathNumber: number
+  /** Number of the chapter within its path (1, 2, 3 …). */
+  readonly chapterNumber: number
+  /** Number of a main level within its path (1, 2, 3 …); optional levels have none. */
   readonly number: number | undefined
   /** For an optional level: the main level it branches off. */
   readonly branchOf: string | undefined
 }
 
-/** All levels in path order with numbering and branch points. */
-export function pathEntries(path: readonly Chapter[] = LEARN_PATH): PathEntry[] {
+/** All levels of every path in order, numbered within their path, with branch points. */
+export function pathEntries(paths: readonly LearnPath[] = LEARN_PATHS): PathEntry[] {
   const entries: PathEntry[] = []
-  let number = 0
-  let lastMain: string | undefined
-  for (const chapter of path) {
-    for (const level of chapter.levels) {
-      if (level.optional === true) {
-        entries.push({ ...level, chapterId: chapter.id, number: undefined, branchOf: lastMain })
-      } else {
-        number++
-        lastMain = level.levelId
-        entries.push({ ...level, chapterId: chapter.id, number, branchOf: undefined })
+  paths.forEach((path, pathIndex) => {
+    let number = 0
+    let lastMain: string | undefined
+    path.chapters.forEach((chapter, chapterIndex) => {
+      const where = {
+        chapterId: chapter.id,
+        pathId: path.id,
+        pathNumber: pathIndex + 1,
+        chapterNumber: chapterIndex + 1,
       }
-    }
-  }
+      for (const level of chapter.levels) {
+        if (level.optional === true) {
+          entries.push({ ...level, ...where, number: undefined, branchOf: lastMain })
+        } else {
+          number++
+          lastMain = level.levelId
+          entries.push({ ...level, ...where, number, branchOf: undefined })
+        }
+      }
+    })
+  })
   return entries
 }
 
-/** The main level that follows a level on the path ("Weiter mit …"); optional levels are skipped. */
-export function nextMainLevel(levelId: string, path: readonly Chapter[] = LEARN_PATH): string | undefined {
-  const entries = pathEntries(path)
+/**
+ * The main level that follows a level within its path ("Weiter mit …"); optional levels are
+ * skipped. Undefined after the last main level of a path: a path ends there (PD-078).
+ */
+export function nextMainLevel(
+  levelId: string,
+  paths: readonly LearnPath[] = LEARN_PATHS,
+): string | undefined {
+  const entries = pathEntries(paths)
   const index = entries.findIndex((e) => e.levelId === levelId)
-  if (index < 0) return undefined
-  return entries.slice(index + 1).find((e) => e.optional !== true)?.levelId
+  const entry = entries[index]
+  if (entry === undefined) return undefined
+  return entries.slice(index + 1).find((e) => e.optional !== true && e.pathId === entry.pathId)?.levelId
 }
 
 /** Optional levels that branch off a main level. */
-export function branchesOf(levelId: string, path: readonly Chapter[] = LEARN_PATH): string[] {
-  return pathEntries(path)
+export function branchesOf(levelId: string, paths: readonly LearnPath[] = LEARN_PATHS): string[] {
+  return pathEntries(paths)
     .filter((e) => e.branchOf === levelId)
     .map((e) => e.levelId)
 }
 
-export function pathEntry(levelId: string, path: readonly Chapter[] = LEARN_PATH): PathEntry | undefined {
-  return pathEntries(path).find((e) => e.levelId === levelId)
+export function pathEntry(levelId: string, paths: readonly LearnPath[] = LEARN_PATHS): PathEntry | undefined {
+  return pathEntries(paths).find((e) => e.levelId === levelId)
+}
+
+/** The path a level belongs to; undefined for levels off the path (own levels, copies). */
+export function pathOf(levelId: string, paths: readonly LearnPath[] = LEARN_PATHS): LearnPath | undefined {
+  const entry = pathEntry(levelId, paths)
+  return entry === undefined ? undefined : paths.find((p) => p.id === entry.pathId)
+}
+
+/** Level ids of a path in order; `main` leaves out the optional ("Knobel") levels. */
+export function levelsOfPath(path: LearnPath, main = false): string[] {
+  return path.chapters
+    .flatMap((c) => c.levels)
+    .filter((l) => !main || l.optional !== true)
+    .map((l) => l.levelId)
 }

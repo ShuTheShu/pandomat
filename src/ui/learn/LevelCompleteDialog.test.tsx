@@ -1,5 +1,6 @@
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
+import { LEARN_PATHS, levelsOfPath, type LearnPath } from '../../state/learn-path'
 import { findLevel } from '../../state/level-library'
 import { levelLibrary, levelSession, motion, progress, projectLibrary, workspace } from '../../state/hooks'
 import { actionAnimationMs } from '../../state/simulation'
@@ -111,7 +112,7 @@ describe('„Super, geschafft!“ when a level becomes completed (ADR-045, ADR-1
     })
     const dialog = screen.getByRole('dialog', { name: 'Super, geschafft!' })
     expect(dialog).toHaveTextContent('Du hast „Der Bambus am Felsen“ gelöst.')
-    expect(dialog).toHaveTextContent('1 von 63 Leveln geschafft')
+    expect(dialog).toHaveTextContent('1 von 41 Leveln in Pfad 1 geschafft')
     expect(within(dialog).getByText('Hauptweg')).toBeInTheDocument()
     const next = within(dialog).getByRole('link', { name: 'Weiter mit „Bis zum Bambus schieben“' })
     expect(next).toHaveAttribute('href', '#/learn/L19-bis-zur-bluete-schieben/task')
@@ -152,7 +153,7 @@ describe('„Super, geschafft!“ when a level becomes completed (ADR-045, ADR-1
     expect(screen.queryByRole('heading', { name: 'Super, geschafft!' })).toBeNull()
   })
 
-  it('after the last main level leads back to the overview; solved bonus levels are not offered again', () => {
+  it('after the last main level of an unfinished path leads back to the overview; solved bonus levels are not offered again', () => {
     act(() => {
       progress().getState().markCompleted('L46-zwei-mal-gerade', builtIn('L46-zwei-mal-gerade').revision)
     })
@@ -167,7 +168,75 @@ describe('„Super, geschafft!“ when a level becomes completed (ADR-045, ADR-1
       '#/learn',
     )
     expect(within(dialog).queryByRole('region', { name: 'Abzweigung zum Knobeln' })).toBeNull()
-    expect(dialog).toHaveTextContent('2 von 63 Leveln geschafft')
+    expect(dialog).toHaveTextContent('2 von 22 Leveln in Pfad 2 geschafft')
+  })
+
+  /** Completes every main level of a path except `except`. */
+  const completeMainOf = (path: LearnPath, except: string) => {
+    act(() => {
+      for (const id of levelsOfPath(path, true))
+        if (id !== except) progress().getState().markCompleted(id, builtIn(id).revision)
+    })
+  }
+  const [PATH_1, PATH_2] = LEARN_PATHS as [LearnPath, LearnPath]
+
+  it('PD-078: the level that finishes path 1 ends it clearly – a note on path 2 and „Zur Startseite“', () => {
+    completeMainOf(PATH_1, TWO_BRANCHES)
+    renderDialog(TWO_BRANCHES)
+    complete(TWO_BRANCHES)
+    act(() => {
+      vi.advanceTimersByTime(CELEBRATION_PAUSE_MS)
+    })
+    const dialog = screen.getByRole('dialog', { name: 'Du kannst den Panda programmieren!' })
+    expect(dialog).toHaveTextContent('Pfad 1 „Panda-Programme“ geschafft')
+    expect(within(dialog).getByText('7 Kapitel')).toBeInTheDocument()
+    expect(within(dialog).getByText('36 Level')).toBeInTheDocument()
+    expect(within(dialog).getByText('„Labyrinth“ gelöst')).toBeInTheDocument()
+    const note = within(dialog).getByRole('region', { name: 'Neu für dich: Pfad 2 „Panda-Profi“' })
+    expect(note).toHaveTextContent('Du findest ihn unter „Lernen“, wann immer du Lust hast.')
+    // A note, not a way into path 2: no link in it, no „Weiter mit …“, no Knobel offers.
+    expect(within(note).queryByRole('link')).toBeNull()
+    expect(within(dialog).queryByRole('link', { name: /^Weiter mit/ })).toBeNull()
+    expect(within(dialog).queryByRole('link', { name: /^Knobel-Level/ })).toBeNull()
+    expect(dialog).toHaveTextContent('Die Knobel-Level von Pfad 1 bleiben auf der Karte.')
+    const home = within(dialog).getByRole('link', { name: 'Zur Startseite' })
+    expect(home).toHaveAttribute('href', '#/')
+    expect(home).toHaveFocus()
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Hier bleiben' }))
+    expect(screen.queryByRole('dialog')).toBeNull()
+  })
+
+  it('PD-078: no note on path 2 once it is started, and no Knobel line once they are solved', () => {
+    completeMainOf(PATH_1, TWO_BRANCHES)
+    act(() => {
+      for (const id of levelsOfPath(PATH_1)) {
+        if (id !== TWO_BRANCHES) progress().getState().markCompleted(id, builtIn(id).revision)
+      }
+      progress().getState().markStarted('L50-kehrtwende-einzeln', builtIn('L50-kehrtwende-einzeln').revision)
+    })
+    renderDialog(TWO_BRANCHES)
+    complete(TWO_BRANCHES)
+    act(() => {
+      vi.advanceTimersByTime(CELEBRATION_PAUSE_MS)
+    })
+    const dialog = screen.getByRole('dialog', { name: 'Du kannst den Panda programmieren!' })
+    expect(within(dialog).queryByRole('region')).toBeNull()
+    expect(dialog).not.toHaveTextContent('Knobel-Level')
+  })
+
+  it('PD-078: the end of path 2 is celebrated the same way, without a next path', () => {
+    completeMainOf(PATH_2, LAST_MAIN)
+    renderDialog(LAST_MAIN)
+    complete(LAST_MAIN)
+    act(() => {
+      vi.advanceTimersByTime(CELEBRATION_PAUSE_MS)
+    })
+    const dialog = screen.getByRole('dialog', { name: 'Du bist ein Panda-Profi!' })
+    expect(dialog).toHaveTextContent('Pfad 2 „Panda-Profi“ geschafft')
+    expect(within(dialog).getByText('3 Kapitel')).toBeInTheDocument()
+    expect(within(dialog).getByText('17 Level')).toBeInTheDocument()
+    expect(within(dialog).queryByRole('region')).toBeNull()
+    expect(within(dialog).getByRole('link', { name: 'Zur Startseite' })).toHaveFocus()
   })
 
   it('opens at once with „Bewegung reduzieren“', () => {

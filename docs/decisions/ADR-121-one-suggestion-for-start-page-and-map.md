@@ -1,6 +1,6 @@
 # ADR-121: One suggested station for the start page and the path map; „Zu meinem Panda“
 
-**Status:** Accepted (2026-11-28; coding agent, on the project owner's decision PD-058)
+**Status:** Accepted (2026-11-28; coding agent, on the project owner's decision PD-058), amended by ADR-134 (2026-12-06)
 **Applies to:** Pandomat v1
 
 ## Context
@@ -26,3 +26,4 @@ PD-058 adds „Weiterspielen“ (continue playing) to the start page and asks th
 
 ## History
 - 2026-11-28: written with PD-058 (prototype branch `proto/04a-continue-button`).
+- 2026-12-06: amended by ADR-134 – the suggestion also names its path and the chapter within it; the start page invites to a path that is not started yet.

@@ -2,11 +2,12 @@
 // way of level stations; optional "Knobel" levels branch off beside their main level. Everything is
 // computed from learn-path.json. Semantically it is an ordered list of links per chapter; the way
 // itself is decoration (aria-hidden). Introductions are book stations right before their level
-// (ADR-048): read them, or skip them by going to the level station directly.
+// (ADR-048): read them, or skip them by going to the level station directly. The map shows one of
+// the two paths (PD-078); chapters and levels are numbered within it.
 import type { Level } from '../../core/types'
 import { t, type MessageKey } from '../../i18n'
 import { useLevelLibrary, useProgress } from '../../state/hooks'
-import { LEARN_PATH } from '../../state/learn-path'
+import { LEARN_PATHS, type LearnPath } from '../../state/learn-path'
 import { lessonDone, lessonFor, lessonSeen, levelsWithLesson } from '../../state/lessons'
 import { formatRoute } from '../../state/navigation'
 import { findLevel } from '../../state/level-library'
@@ -32,7 +33,8 @@ const STATUS_LABELS = {
   completed: 'learn.status.completed',
 } as const satisfies Record<ProgressStatus, MessageKey>
 
-const LAYOUT = layoutPath(LEARN_PATH, new Set(levelsWithLesson()))
+const WITH_LESSON = new Set(levelsWithLesson())
+const LAYOUTS = new Map(LEARN_PATHS.map((p) => [p.id, layoutPath(p.chapters, WITH_LESSON)]))
 
 /**
  * Small garden scenery beside the way (decoration only, ADR-038, PD-044): soft colours, no motion,
@@ -277,14 +279,16 @@ function Station({
   )
 }
 
-export function PathMap() {
+export function PathMap({ path }: { readonly path: LearnPath }) {
   const library = useLevelLibrary((s) => s)
   const progress = useProgress((s) => s)
-  const suggested = suggestion(library.builtIn, progress)?.key
+  const next = suggestion(library.builtIn, progress)
+  // The panda waits on this map only when its station is on this path.
+  const suggested = next?.path.id === path.id ? next.key : undefined
   return (
     <div className="path-map">
       <PandaFinder suggested={suggested} />
-      {LAYOUT.map((chapterLayout, index) => {
+      {(LAYOUTS.get(path.id) ?? []).map((chapterLayout, index) => {
         const { chapter, rows, nodes, connectors, decorations, margins } = chapterLayout
         const statusById = (id: string): ProgressStatus | undefined => {
           const level = findLevel(library, id)?.level

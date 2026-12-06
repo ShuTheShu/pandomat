@@ -199,3 +199,27 @@
     transform: translateY(8px);
   }
 }
+
+/* Both learning paths with their progress on the card „Lernen“ (PD-078). */
+.home-paths {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.home-paths li {
+  padding-left: var(--space-3);
+  border-left: 4px solid #d9cbb0;
+}
+
+.home-paths li.is-done {
+  border-left-color: #e8b923;
+}
+
+.home-paths li.is-new {
+  border-left-color: #1f4f9c;
+  font-weight: 700;
+}
