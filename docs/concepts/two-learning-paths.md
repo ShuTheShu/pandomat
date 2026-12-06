@@ -10,8 +10,8 @@ The path has 63 levels in 10 chapters and two very different halves: the panda i
 
 | Path | Chapters | Main levels | „Knobel“ levels |
 |---|---|---|---|
-| **Pfad 1 „Den Panda programmieren“** (programming the panda) | 1–7, up to „Labyrinthe“ | 36 | 5 |
-| **Pfad 2 „Automaten verstehen“** (understanding automata) | 8–10: „Eine Aktion pro Regel“, „Wörter und Sprachen“, „Bunte Beete“ | 17 | 5 |
+| **Pfad 1 „Panda-Programme“** (panda programs) | 1–7, up to „Labyrinthe“ | 36 | 5 |
+| **Pfad 2 „Panda-Profi“** (panda pro) | 8–10: „Eine Aktion pro Regel“, „Wörter und Sprachen“, „Bunte Beete“ | 17 | 5 |
 
 Why:
 
@@ -38,21 +38,22 @@ Path 1 ends with „Labyrinth“, a strong finale. Chapter 8 opens path 2: it is
 - Each path has its own map with its own chapters, starting at „Kapitel 1“, and its own **level numbers starting at 1**. A finished path card shows „Geschafft ✓“ in gold.
 - „Eigene Level“ (custom levels) stay below the map, as today.
 
-## 3. The end of path 1
+## 3. The end of path 1: a clear ending
 
-After the last main level of path 1 („Labyrinth“) the completion dialog becomes a celebration of the path:
+The owner wants a clear ending, not a way straight into path 2 (answer 6.4). After the last main level of path 1 („Labyrinth“) the completion dialog becomes a celebration of the path:
 
-- „Pfad 1 geschafft“ – „Du kannst den Panda programmieren!“, one sentence on what was learned, three small facts (7 Kapitel, 36 Level, „Labyrinth“ gelöst).
-- The way on: „Weiter mit Pfad 2: Automaten verstehen“ – „Level 1 „Kehrtwende in Einzelschritten““.
-- The two „Knobel“ levels of chapter 7 are offered as today („Abzweigung zum Knobeln“), and „Hier bleiben“ (stay here).
-- The end of path 2 (after „Keine gleichen Nachbarn“) celebrates in the same way, without a „Weiter mit“.
+- „Pfad 1 „Panda-Programme“ geschafft“ – „Du kannst den Panda programmieren!“, one sentence on what was learned, three small facts (7 Kapitel, 36 Level, „Labyrinth“ gelöst).
+- **A note on the new path, without a button into it:** „Neu für dich: Pfad 2 „Panda-Profi““ with one sentence on what it is about and where it is („unter „Lernen“, wann immer du Lust hast“).
+- One line that the „Knobel“ levels of path 1 stay on the map; no „Abzweigung zum Knobeln“ buttons here.
+- **One button: „Zur Startseite“** (to the start page).
+- The end of path 2 (after „Keine gleichen Nachbarn“) ends the same way, without the note.
 
-## 4. „Weiterspielen“ and the waiting panda
+## 4. The start page and the waiting panda
 
-- **Proposal:** the suggestion is the first open main level of path 1; once path 1 is done, the first open main level of path 2. A learner who tries path 2 early is still led back to path 1 by „Weiterspielen“ (open question 7.3).
-- The button names the path when it is not path 1: „Weiterspielen: Pfad 2 · Level 1 „Kehrtwende in Einzelschritten““, with „Pfad 2 · Kapitel 1: Eine Aktion pro Regel“ below.
+- **Proposal:** the suggestion is the first open main level of path 1; once path 1 is done, the first open main level of path 2. A learner who tries path 2 early is still led back to path 1 (open question 7.3).
+- **After path 1** the start page invites to path 2 instead of continuing silently: „Pfad 2 beginnen: „Kehrtwende in Einzelschritten““ (start path 2) with „Pfad 1 geschafft ✓ – Pfad 2 wartet auf dich.“ below. Once a level of path 2 is started, the button says „Weiterspielen: Pfad 2 · Level n …“.
 - With both paths done: „Alles geschafft! Zum Lernpfad“ as today.
-- The start page card „Lernen“ names both paths with their progress.
+- The start page card „Lernen“ names both paths with their progress; path 2 shows „Neu“ after path 1 until it is started.
 
 ## 5. What else changes
 
@@ -71,10 +72,12 @@ After the last main level of path 1 („Labyrinth“) the completion dialog beco
 | 6.1 | Where to cut | before chapter 8: path 1 ends with „Labyrinthe“, path 2 starts with „Eine Aktion pro Regel“ |
 | 6.2 | Access to path 2 | open from the start, with „Am besten nach Pfad 1“ |
 | 6.3 | Before building | concept and mock-up first |
+| 6.4 | End of path 1 | a clear ending: a note on path 2, then back to the start page – no „Weiter mit Pfad 2“ |
+| 6.5 | Names | „Panda-Programme“ and „Panda-Profi“ – a step up and a pair; „Profi“ also carries chapter 8 (chosen from four pairs) |
 
 ## 7. Open questions
 
-1. **Names of the paths:** „Den Panda programmieren“ and „Automaten verstehen“? Alternatives: „Panda-Programme“ / „Wörter und Sprachen“ (the latter is also a chapter title), or only „Pfad 1“ / „Pfad 2“ with the sentence below.
+1. *(answered, 6.5)*
 2. **Numbering:** level numbers start at 1 in each path, and „Pfad 2“ is named where it matters (recommended)? Or keep one numbering 1–53 across both paths?
 3. **„Weiterspielen“ while path 1 is open:** always back to path 1 (recommended, simple and predictable), or to the path the learner last played in?
 4. **Learning book:** one book in two parts (recommended), or one book per path?
