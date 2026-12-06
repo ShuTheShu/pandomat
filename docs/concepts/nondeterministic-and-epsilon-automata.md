@@ -1,6 +1,6 @@
 # Concept: Nondeterministic acceptors – several next states, jumps without reading, and converting them (NFA and ε-NFA)
 
-**Status:** Accepted on 2026-12-06 with the mock-up („Sieht alles gut. Setze das so um“), recorded as PD-079 and ADR-135; the open detail of section 11 was decided as recommended (no extra check of the method). Being implemented in the milestones of section 7. This **extends the v1 scope**: PD-079 replaces the exclusion of NFAs in PD-012 (and in [`acceptors-and-languages.md`](acceptors-and-languages.md) §6).
+**Status:** Accepted on 2026-12-06 with the mock-up („Sieht alles gut. Setze das so um“), recorded as PD-079 and ADR-135; the open detail of section 11 was decided as recommended (no extra check of the method). Implemented in the milestones of section 7 (2026-12-06): engine, editor, debugger, all five chapters of path 3 and the fields of „Level erstellen“; where levels differ from section 3, [`src/content/README.md`](../../src/content/README.md) says why. This **extends the v1 scope**: PD-079 replaces the exclusion of NFAs in PD-012 (and in [`acceptors-and-languages.md`](acceptors-and-languages.md) §6).
 **Audience:** project owner (decision), future developers and coding agents (implementation).
 **Scope:** acceptors only (PD-012, [ADR-040](../decisions/ADR-040-acceptors-help-stages-and-blossom-kinds.md), PD-076, [ADR-133](../decisions/ADR-133-acceptor-views-and-level-rule.md)). Mealy programs stay deterministic. No change to existing levels, files or completions.
 

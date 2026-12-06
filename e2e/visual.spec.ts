@@ -222,6 +222,17 @@ test.describe('program editor screenshots (cases 7 and 8)', { tag: '@pixels' }, 
     })
     await expect(page.locator('.transition-table')).toHaveScreenshot('table-0-1-5-sensors.png')
   })
+
+  test('a given automaton with jumps as a graph: dashed arrows labelled „—“ (PD-079)', async ({ page }) => {
+    await page.goto('/#/learn/L84-entweder-oder-ohne-spruenge/task')
+    const given = page.getByRole('region', { name: 'Gegebener Automat' })
+    await given.getByRole('button', { name: 'Graph' }).click()
+    const graph = given.locator('.program-graph')
+    await expect(graph.locator('.graph-node')).toHaveCount(4)
+    await given.getByRole('button', { name: 'Ganzes Diagramm zeigen' }).click()
+    await page.mouse.move(0, 0)
+    await expect(graph).toHaveScreenshot('graph-given-jumps.png')
+  })
 })
 
 test.describe('world editor screenshots', { tag: '@pixels' }, () => {
