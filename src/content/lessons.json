@@ -1225,15 +1225,15 @@
           "terms": ["akzeptor"],
           "paragraphs": [
             "Ein Akzeptor geht das Wort Zeichen für Zeichen durch. Er macht nur zwei Dinge: lesen und am Ende Ja oder Nein sagen.",
-            "Darum sehen die Regeln etwas anders aus. Statt eines Sensors steht in jeder Regel ein Zeichen. Die Aktion ist immer „Vorwärts“ und steht schon fest."
+            "Die Tabelle kennst du schon. Neu ist nur: Die Sensoren „Auf Bambus“ und „Felsen vorne“ und die Aktion „Vorwärts“ stehen fest. Du wählst nur den Folgezustand."
           ]
         },
         {
           "heading": "Was gilt am Ende?",
           "terms": ["wortende-regel"],
           "paragraphs": [
-            "In „Ja oder Nein?“ hast du dich am Felsen gedreht. Das brauchst du jetzt nicht mehr.",
-            "Ist das Wort zu Ende, zählt der Zustand, in dem der Panda gerade ist. Darum legst du für jeden Zustand fest: Endet das Wort hier, heißt es Ja oder Nein."
+            "Steht der Felsen vorne, ist das Wort zu Ende. In „Ja oder Nein?“ hast du dich dort gedreht. Das brauchst du jetzt nicht mehr.",
+            "Dafür hat jeder Zustand eine letzte Regel mit „Felsen vorne: ja“. Dort legst du fest: Endet das Wort in diesem Zustand, heißt es Ja oder Nein."
           ],
           "more": [
             "Bei jedem Beispielwort steht, was dein Automat sagen soll: „soll: Ja“ oder „soll: Nein“.",
@@ -1277,6 +1277,17 @@
             "Beim Lesen geht der Panda nach jedem Zeichen ein Feld weiter. Das stand bisher in jeder Regel.",
             "Jetzt passiert es von selbst. Du kümmerst dich nur noch um das Wichtige: In welchen Zustand geht es weiter?"
           ]
+        },
+        {
+          "heading": "Das Zeichen statt der Sensoren",
+          "paragraphs": [
+            "Bisher stand in fast jeder Regel „Felsen vorne: nein“. Nur die letzte Regel hatte „Felsen vorne: ja“. Da ist das Wort zu Ende.",
+            "Darum steht ab jetzt nur noch das Zeichen in der Regel: „Bambus“ oder „Lücke“. Die letzte Regel heißt jetzt einfach „Wortende“."
+          ],
+          "figure": {
+            "kind": "sensorsToSymbol"
+          },
+          "more": ["Hast du „Kurz“ gewählt, ändert sich nur eins: „vorwärts“ steht nicht mehr da."]
         }
       ]
     },

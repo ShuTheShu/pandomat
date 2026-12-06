@@ -83,8 +83,12 @@ test('help stage 1: an open end of word stops the run, the debugger states the v
   await table(page, id)
   // Without a rule for "Bambus" and without an end-of-word decision, the table shows the open cases.
   await expect(page.getByLabel('Am Wortende in „Zustand 1“')).toHaveValue('open')
-  // Before „Das erste Zeichen“ the rules are always written out in full, without a switch (PD-073).
+  // Before „Das erste Zeichen“ the rules are always written out in full, without a switch (PD-073),
+  // in help stage 1 with the two sensors of every program (PD-075).
   await expect(page.getByRole('group', { name: 'Regeln anzeigen' })).toHaveCount(0)
+  const rules = page.getByRole('table', { name: 'Regeln von „Zustand 1“' })
+  await expect(rules.getByRole('columnheader', { name: 'Auf Bambus' })).toBeVisible()
+  await expect(rules.getByRole('columnheader', { name: 'Felsen vorne' })).toBeVisible()
   await page.getByLabel('Bei „Lücke“ in „Zustand 1“').selectOption({ label: 'Zustand 1' })
   await page.getByLabel('Bei „Bambus“ in „Zustand 1“').selectOption({ label: 'Zustand 1' })
   await expect(page.getByRole('cell', { name: /Vorwärts/ }).first()).toBeVisible()

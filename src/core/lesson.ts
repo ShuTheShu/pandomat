@@ -42,6 +42,8 @@ export type LessonFigure =
   | { readonly kind: 'beds'; readonly words: readonly Word[] }
   /** One state of an acceptor written „Ausführlich“ and „Kurz“ side by side (PD-073). */
   | { readonly kind: 'ruleLayouts' }
+  /** The rules of one state with the two sensors (help stage 1) and with the symbol (PD-075). */
+  | { readonly kind: 'sensorsToSymbol' }
 
 /** A small world in which the learner steers the panda with the buttons of the level (ADR-049). */
 export interface LessonPlay {

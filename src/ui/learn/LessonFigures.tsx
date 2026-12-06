@@ -20,7 +20,8 @@ import { usePandaSprite } from '../panda-sprite'
 import { ACTION_ICONS, Icon, type IconName } from '../icons'
 import { symbolLabel, wordText } from '../program/acceptor-labels'
 import { SymbolGlyph } from '../simulation/WordBar'
-import { actionLabel } from '../program/labels'
+import { actionLabel, sensorLabel } from '../program/labels'
+import { ConditionChip, ReadMoveTile } from '../program/AcceptorTable'
 import { SimulationWorldPane } from '../simulation/SimulationWorldPane'
 import '../styles/world-editor.css'
 import '../styles/acceptor.css'
@@ -74,22 +75,120 @@ const FACING = [
 ] as const satisfies readonly { sprite: PandaSpriteId; label: MessageKey; mirror: boolean }[]
 
 /**
- * „Ausführlich“ and „Kurz“ side by side (PD-073): the state „Suchen“ of „Irgendwo ein Bambus“, the
- * level before, as pictures with the classes of the real table, so both look like the editor.
+ * The state „Suchen“ of „Irgendwo ein Bambus“ as pictures with the classes of the real table, so the
+ * figures look like the editor: on bamboo on to „Gefunden“, on a gap stay, at the end „Nein“.
  */
-function RuleLayouts() {
+function searchRules() {
   const state = t('lesson.figure.layoutsState')
-  const rows = [
-    { symbol: 'none', target: state },
-    { symbol: 'pink', target: t('lesson.figure.layoutsFound') },
-  ] as const
-  const move = (
-    <span className="read-move-tile">
-      <Icon name="lock" />
-      <Icon name={ACTION_ICONS.move} />
-      {actionLabel('move')}
-    </span>
+  return {
+    state,
+    rows: [
+      { symbol: 'none', target: state },
+      { symbol: 'pink', target: t('lesson.figure.layoutsFound') },
+    ] as const,
+  }
+}
+
+const figureFlag = (
+  <img className="word-end-flag" src={SPRITE_URLS['end-flag']} alt="" width={12} height={20} />
+)
+
+/** „Ausführlich“ in help stage 1 (PD-075): the sensors „Auf Bambus“ and „Felsen vorne“. */
+function FigureSensorTable() {
+  const { rows } = searchRules()
+  const ordered = [rows[1], rows[0]]
+  return (
+    <table className="rules-table acceptor-rule-table acceptor-sensor-table">
+      <thead>
+        <tr>
+          <th scope="col">{t('program.columnRule')}</th>
+          <th scope="col">{sensorLabel('onBlossom')}</th>
+          <th scope="col">{sensorLabel('rockFront')}</th>
+          <th scope="col">{t('program.columnActions')}</th>
+          <th scope="col">{t('program.columnTarget')}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {ordered.map((r, i) => (
+          <tr key={r.symbol}>
+            <th scope="row">{t('program.rule', { n: i + 1 })}</th>
+            <td>
+              <ConditionChip value={r.symbol !== 'none'} />
+            </td>
+            <td>
+              <ConditionChip value={false} />
+            </td>
+            <td>
+              <ReadMoveTile />
+            </td>
+            <td>{r.target}</td>
+          </tr>
+        ))}
+        <tr>
+          <th scope="row">
+            {t('program.rule', { n: 3 })}
+            <span className="end-row-note">
+              {figureFlag}
+              {t('acceptor.layout.endRow')}
+            </span>
+          </th>
+          <td>
+            <ConditionChip value="any" />
+          </td>
+          <td>
+            <ConditionChip value={true} />
+          </td>
+          <td className="no-action">{t('acceptor.layout.noAction')}</td>
+          <td>{t('acceptor.end.no')}</td>
+        </tr>
+      </tbody>
+    </table>
   )
+}
+
+/** „Ausführlich“ from help stage 2 (PD-073): the symbol instead of the sensors, „Vorwärts“ implied. */
+function FigureSymbolTable() {
+  const { rows } = searchRules()
+  return (
+    <table className="rules-table acceptor-rule-table">
+      <thead>
+        <tr>
+          <th scope="col">{t('program.columnRule')}</th>
+          <th scope="col">{t('acceptor.layout.symbolColumn')}</th>
+          <th scope="col">{t('program.columnTarget')}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r, i) => (
+          <tr key={r.symbol}>
+            <th scope="row">{t('program.rule', { n: i + 1 })}</th>
+            <td>
+              <span className="acceptor-rule-symbol">
+                <SymbolGlyph symbol={r.symbol} />
+                {symbolLabel(r.symbol, BED_ALPHABET)}
+              </span>
+            </td>
+            <td>{r.target}</td>
+          </tr>
+        ))}
+        <tr>
+          <th scope="row">{t('acceptor.layout.endRow')}</th>
+          <td>
+            <span className="acceptor-rule-symbol">
+              {figureFlag}
+              {t('acceptor.layout.endSymbol')}
+            </span>
+          </td>
+          <td>{t('acceptor.end.no')}</td>
+        </tr>
+      </tbody>
+    </table>
+  )
+}
+
+/** „Ausführlich“ and „Kurz“ side by side (PD-073), in help stage 1 with sensors (PD-075). */
+function RuleLayouts() {
+  const { state, rows } = searchRules()
   return (
     <figure className="lesson-layouts">
       <figcaption className="lesson-controls-caption">{t('lesson.figure.layoutsCaption')}</figcaption>
@@ -102,48 +201,7 @@ function RuleLayouts() {
         <div className="lesson-layout">
           <p className="buttons-to-rule-label">{t('acceptor.layout.long')}</p>
           <p className="lesson-layout-state">{state}</p>
-          <table className="rules-table acceptor-rule-table">
-            <thead>
-              <tr>
-                <th scope="col">{t('program.columnRule')}</th>
-                <th scope="col">{t('acceptor.layout.symbolColumn')}</th>
-                <th scope="col">{t('program.columnActions')}</th>
-                <th scope="col">{t('program.columnTarget')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((r, i) => (
-                <tr key={r.symbol}>
-                  <th scope="row">{t('program.rule', { n: i + 1 })}</th>
-                  <td>
-                    <span className="acceptor-rule-symbol">
-                      <SymbolGlyph symbol={r.symbol} />
-                      {symbolLabel(r.symbol, BED_ALPHABET)}
-                    </span>
-                  </td>
-                  <td>{move}</td>
-                  <td>{r.target}</td>
-                </tr>
-              ))}
-              <tr>
-                <th scope="row">{t('acceptor.layout.endRow')}</th>
-                <td>
-                  <span className="acceptor-rule-symbol">
-                    <img
-                      className="word-end-flag"
-                      src={SPRITE_URLS['end-flag']}
-                      alt=""
-                      width={12}
-                      height={20}
-                    />
-                    {t('acceptor.layout.endSymbol')}
-                  </span>
-                </td>
-                <td />
-                <td>{t('acceptor.end.no')}</td>
-              </tr>
-            </tbody>
-          </table>
+          <FigureSensorTable />
         </div>
         <div className="lesson-layout">
           <p className="buttons-to-rule-label">{t('acceptor.layout.short')}</p>
@@ -176,7 +234,31 @@ function RuleLayouts() {
   )
 }
 
-/** Lesson beds show the first alphabet: „Lücke“ and „Bambus“. */
+/**
+ * From help stage 2 on (PD-075): the same state before with the two sensors, now with the symbol
+ * alone – „Felsen vorne“ is „nein“ while reading, so „Felsen vorne: ja“ becomes the row „Wortende“.
+ */
+function SensorsToSymbol() {
+  const { state } = searchRules()
+  return (
+    <figure className="lesson-layouts">
+      <figcaption className="lesson-controls-caption">{t('lesson.figure.sensorsToSymbolCaption')}</figcaption>
+      <div className="lesson-layouts-pair">
+        <div className="lesson-layout">
+          <p className="buttons-to-rule-label">{t('lesson.figure.before')}</p>
+          <p className="lesson-layout-state">{state}</p>
+          <FigureSensorTable />
+        </div>
+        <div className="lesson-layout">
+          <p className="buttons-to-rule-label">{t('lesson.figure.now')}</p>
+          <p className="lesson-layout-state">{state}</p>
+          <FigureSymbolTable />
+        </div>
+      </div>
+    </figure>
+  )
+}
+
 const BED_ALPHABET = ['none', 'pink'] as const
 
 export function Figure({ figure }: { readonly figure: LessonFigure }) {
@@ -339,6 +421,8 @@ export function Figure({ figure }: { readonly figure: LessonFigure }) {
       )
     case 'ruleLayouts':
       return <RuleLayouts />
+    case 'sensorsToSymbol':
+      return <SensorsToSymbol />
     case 'facing':
       return (
         <ul className="lesson-figure lesson-facing">

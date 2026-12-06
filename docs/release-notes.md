@@ -4,6 +4,9 @@ The app is in German and, since PD-066, in English. UI labels are quoted exactly
 
 ## Unreleased
 
+### The first acceptor rules with sensors (2026-12-06)
+- **„Auf Bambus“ and „Felsen vorne“** (On bamboo, Rock ahead; PD-075): in „Irgendwo ein Bambus“ and „Das erste Zeichen“ the view „Ausführlich“ is now exactly the table of every program – „ja | nein | Vorwärts“ on bamboo, „nein | nein | Vorwärts“ on a gap, and „egal | ja | keine“ with Ja or Nein when the rock is ahead and the word is over. Only the next state and the verdict are chosen. From „Das letzte Zeichen“ on, the table shows the symbol instead; its introduction shows both side by side.
+
 ### The start page names the version (2026-12-06)
 - **Version, date and code of the state** (PD-074): small at the bottom of the start page and in „Einstellungen“ → „Hilfe“, e.g. „Version 1.0.0-rc.1 · Stand 05.12.2026 · 391db61“. So you can tell whether you see the newest state.
 

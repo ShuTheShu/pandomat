@@ -108,10 +108,34 @@ describe('beds', () => {
 describe('help stages (concept §3.4)', () => {
   it('removes one piece of scaffolding per stage', () => {
     expect(ACCEPTOR_STAGES.map((s) => acceptorRules(s))).toEqual([
-      { showReadMove: true, endOfWord: 'decide', missingRule: 'error', completeToFinish: true },
-      { showReadMove: false, endOfWord: 'decide', missingRule: 'error', completeToFinish: true },
-      { showReadMove: false, endOfWord: 'defaultReject', missingRule: 'error', completeToFinish: true },
-      { showReadMove: false, endOfWord: 'defaultReject', missingRule: 'reject', completeToFinish: false },
+      {
+        showReadMove: true,
+        sensorRules: true,
+        endOfWord: 'decide',
+        missingRule: 'error',
+        completeToFinish: true,
+      },
+      {
+        showReadMove: false,
+        sensorRules: false,
+        endOfWord: 'decide',
+        missingRule: 'error',
+        completeToFinish: true,
+      },
+      {
+        showReadMove: false,
+        sensorRules: false,
+        endOfWord: 'defaultReject',
+        missingRule: 'error',
+        completeToFinish: true,
+      },
+      {
+        showReadMove: false,
+        sensorRules: false,
+        endOfWord: 'defaultReject',
+        missingRule: 'reject',
+        completeToFinish: false,
+      },
     ])
   })
 

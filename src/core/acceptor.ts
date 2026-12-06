@@ -11,6 +11,11 @@ export const WORD_SYMBOLS = ['none', 'pink', 'white'] as const satisfies readonl
 export interface AcceptorRules {
   /** The UI shows the implicit "vorwärts" at every rule. */
   readonly showReadMove: boolean
+  /**
+   * „Ausführlich“ writes the rules with the sensors the panda reads – „Auf Bambus“ (or „Bambus?“)
+   * and „Felsen vorne“ – instead of the symbol alone (PD-075). Display only, like `showReadMove`.
+   */
+  readonly sensorRules: boolean
   /** `decide`: every state must say yes or no for the end of the word; otherwise missing = no. */
   readonly endOfWord: 'decide' | 'defaultReject'
   /** `error`: a missing rule is a runtime error (like Mealy); `reject`: silent "no". */
@@ -20,16 +25,30 @@ export interface AcceptorRules {
 }
 
 const RULES: Readonly<Record<AcceptorStage, AcceptorRules>> = {
-  explicit: { showReadMove: true, endOfWord: 'decide', missingRule: 'error', completeToFinish: true },
-  readsForward: { showReadMove: false, endOfWord: 'decide', missingRule: 'error', completeToFinish: true },
+  explicit: {
+    showReadMove: true,
+    sensorRules: true,
+    endOfWord: 'decide',
+    missingRule: 'error',
+    completeToFinish: true,
+  },
+  readsForward: {
+    showReadMove: false,
+    sensorRules: false,
+    endOfWord: 'decide',
+    missingRule: 'error',
+    completeToFinish: true,
+  },
   acceptingStates: {
     showReadMove: false,
+    sensorRules: false,
     endOfWord: 'defaultReject',
     missingRule: 'error',
     completeToFinish: true,
   },
   classic: {
     showReadMove: false,
+    sensorRules: false,
     endOfWord: 'defaultReject',
     missingRule: 'reject',
     completeToFinish: false,

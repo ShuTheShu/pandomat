@@ -53,6 +53,8 @@ export function createAcceptorHelpStore() {
 export interface AcceptorView {
   /** "vorwärts" at every rule. */
   readonly showReadMove: boolean
+  /** „Ausführlich“ names the sensors „Auf Bambus“/„Bambus?“ and „Felsen vorne“ (PD-075). */
+  readonly showSensors: boolean
   /** End of word as a rule per state ("Ende: Ja / Nein / ?") instead of the double circle. */
   readonly endAsRule: boolean
   /** Missing rules shown as "→ Nein" (help stage 4 only). */
@@ -67,6 +69,7 @@ export function acceptorView(context: AcceptorContext, moreHelp: boolean): Accep
   const rules = acceptorRules(context.stage)
   return {
     showReadMove: rules.showReadMove || moreHelp,
+    showSensors: rules.sensorRules || moreHelp,
     endAsRule: rules.endOfWord === 'decide' || moreHelp,
     showSilentNo: rules.missingRule === 'reject' && moreHelp,
     silentNo: rules.missingRule === 'reject',

@@ -1,24 +1,26 @@
 // Transition table of an acceptor (PD-012, concept §3.4 and §5.6): one card per state with one field
 // per symbol of the alphabet and one for the end of the word; the fields wrap, so no horizontal
-// scrolling is needed (owner feedback). The help stage decides what is shown;
+// scrolling is needed (owner feedback). „Ausführlich“ writes the same rules as rows like every other
+// program (PD-073), in help stage 1 with the sensors „Auf Bambus“ and „Felsen vorne“ (PD-075). The
+// help stage decides what is shown;
 // "Mehr Hilfe anzeigen" can only add scaffolding. Same model as the graph. A read-only program or a
 // locked part shows its values as text (PD-034, ADR-096).
 import { useState } from 'react'
 import type { AcceptorContext } from '../../core/acceptor'
 import { transitionMatches } from '../../core/automaton'
 import { missingCases } from '../../core/automaton-commands'
-import type { Automaton, AutomatonState, WordSymbol } from '../../core/types'
+import type { Automaton, AutomatonState, ConditionValue, WordSymbol } from '../../core/types'
 import type { Selection } from '../../state/program-editor'
 import { t } from '../../i18n'
 import type { AcceptorView, RulesLayout } from '../../state/acceptor-help'
 import type { ProgramEditorStoreApi } from '../../state/hooks'
 import { SPRITE_URLS } from '../../render/sprite-urls'
 import { ACTION_ICONS, Icon } from '../icons'
-import { symbolLabel } from './acceptor-labels'
+import { sensorRowOrder, symbolCondition, symbolLabel, symbolSensor } from './acceptor-labels'
 import { SymbolGlyph } from '../simulation/WordBar'
 import { ChangedBadge, LockedBadge, NEW_STATE, StateNameInput, ValueText } from './controls'
 import { useEditAccess, type EditAccess } from './edit-access'
-import { actionLabel, stateName } from './labels'
+import { actionLabel, conditionLabel, sensorLabel, stateName } from './labels'
 import type { ActiveMarks } from './TransitionTable'
 
 interface Props {
@@ -290,9 +292,110 @@ export function AcceptorDetails(props: Omit<Props, 'active'> & { readonly select
   )
 }
 
+/** The locked action „Vorwärts“ of a reading rule, as a tile in the column „Aktion“. */
+export function ReadMoveTile() {
+  return (
+    <span className="read-move-tile" title={t('acceptor.readMoveHint')}>
+      <Icon name="lock" />
+      <Icon name={ACTION_ICONS.move} />
+      <span className="read-move-text">{actionLabel('move')}</span>
+    </span>
+  )
+}
+
+/** A fixed sensor value („ja“, „nein“, „egal“, „golden“ …), coloured like the condition selects. */
+export function ConditionChip({ value }: { readonly value: ConditionValue }) {
+  return <span className={`condition-chip value-${String(value)}`}>{conditionLabel(value)}</span>
+}
+
 /**
- * „Ausführlich“ (PD-073): the rules of a state written like the table of every other program – the
- * fixed sensor „Zeichen“, one row per symbol with the locked action „Vorwärts“ and the next state,
+ * „Ausführlich“ in help stage 1 (PD-075): the rules of a state written exactly like the table of every
+ * other program, with the two sensors the panda reads – „Auf Bambus“ (or „Bambus?“) and „Felsen
+ * vorne“. One row per symbol („Felsen vorne: nein“, the locked „Vorwärts“, the next state) and the
+ * end of the word as the last rule („egal“, „Felsen vorne: ja“, no action, Ja or Nein): in a bed the
+ * panda faces the rock exactly when the word is over. Rows, values and actions are fixed; only the
+ * next state and the verdict are chosen. The same model and controls as the cards.
+ */
+function AcceptorSensorRows(props: Props & { state: AutomatonState; access: EditAccess }) {
+  const { automaton, context, view, active, state } = props
+  const cellView = { ...view, showReadMove: false }
+  const sensor = symbolSensor(context.alphabet)
+  const symbols = sensorRowOrder(context.alphabet)
+  const sensors = [sensorLabel(sensor), sensorLabel('rockFront')].join(', ')
+  const endUsed = active.endOfWord === true && active.stateId === state.id
+  return (
+    <>
+      <p className="acceptor-sensor-line">
+        <Icon name="lock" />
+        {t('acceptor.layout.sensors', { sensors })}
+      </p>
+      <table className="rules-table acceptor-rule-table acceptor-sensor-table">
+        <caption className="visually-hidden">{t('program.rulesCaption', { state: state.name })}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{t('program.columnRule')}</th>
+            <th scope="col">{sensorLabel(sensor)}</th>
+            <th scope="col">{sensorLabel('rockFront')}</th>
+            {view.showReadMove && <th scope="col">{t('program.columnActions')}</th>}
+            <th scope="col">{t('program.columnTarget')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {symbols.map((symbol, i) => {
+            const rule = ruleFor(automaton, state.id, symbol)
+            const used =
+              active.transitionId !== undefined &&
+              rule?.id === active.transitionId &&
+              active.symbol === symbol
+            return (
+              <tr
+                key={symbol}
+                className={`symbol-row${rule === undefined ? ' is-missing' : ''}${used ? ' is-last-rule' : ''}`}
+              >
+                <th scope="row">{t('program.rule', { n: i + 1 })}</th>
+                <td>
+                  <ConditionChip value={symbolCondition(symbol, sensor)} />
+                </td>
+                <td>
+                  <ConditionChip value={false} />
+                </td>
+                {view.showReadMove && <td>{rule !== undefined && <ReadMoveTile />}</td>}
+                <td>
+                  <SymbolTargetSelect {...props} view={cellView} symbol={symbol} plainNames />
+                </td>
+              </tr>
+            )
+          })}
+          <tr
+            className={`end-row${state.accepting === undefined && view.endOpenAllowed ? ' is-open' : ''}${endUsed ? ' is-last-rule' : ''}`}
+          >
+            <th scope="row">
+              {t('program.rule', { n: symbols.length + 1 })}
+              <span className="end-row-note">
+                <img className="word-end-flag" src={SPRITE_URLS['end-flag']} alt="" width={12} height={20} />
+                {t('acceptor.layout.endRow')}
+              </span>
+            </th>
+            <td>
+              <ConditionChip value="any" />
+            </td>
+            <td>
+              <ConditionChip value={true} />
+            </td>
+            {view.showReadMove && <td className="no-action">{t('acceptor.layout.noAction')}</td>}
+            <td>
+              <EndOfWordControl {...props} />
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </>
+  )
+}
+
+/**
+ * „Ausführlich“ from help stage 2 (PD-073): the rules of a state written like the table of every
+ * other program – the fixed sensor „Zeichen“, one row per symbol with the locked action „Vorwärts“ and the next state,
  * and a row for the end of the word. The same model and controls as the cards.
  */
 function AcceptorRuleRows(props: Props & { state: AutomatonState; access: EditAccess }) {
@@ -334,17 +437,7 @@ function AcceptorRuleRows(props: Props & { state: AutomatonState; access: EditAc
                     {symbolLabel(symbol, context.alphabet)}
                   </span>
                 </td>
-                {view.showReadMove && (
-                  <td>
-                    {rule !== undefined && (
-                      <span className="read-move-tile" title={t('acceptor.readMoveHint')}>
-                        <Icon name="lock" />
-                        <Icon name={ACTION_ICONS.move} />
-                        <span className="read-move-text">{actionLabel('move')}</span>
-                      </span>
-                    )}
-                  </td>
-                )}
+                {view.showReadMove && <td>{rule !== undefined && <ReadMoveTile />}</td>}
                 <td>
                   <SymbolTargetSelect {...props} view={cellView} symbol={symbol} plainNames />
                 </td>
@@ -443,7 +536,9 @@ function AcceptorStateCard(props: Props & { state: AutomatonState; access: EditA
           </button>
         )}
       </div>
-      {props.layout === 'long' ? (
+      {props.layout === 'long' && view.showSensors ? (
+        <AcceptorSensorRows {...props} />
+      ) : props.layout === 'long' ? (
         <AcceptorRuleRows {...props} />
       ) : (
         <div className="acceptor-rules">

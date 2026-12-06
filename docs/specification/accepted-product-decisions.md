@@ -780,7 +780,7 @@ On 2026-11-28 the project owner asked for a UX review with prototypes. The codin
 
 *Decided on 2026-12-05 by the project owner after tester feedback that the rules of the first acceptor looked different from before: „ggf könnte man schon bei L34 die neue Ansicht einführen, aber standardmäßig die alte Ansicht lassen. Es sollte gut erklärt werden, wie man von einer Ansicht zur anderen kommt. Gesperrte Regeln hatten wir ja vorher schon. Das ist einfach eine kürzere Schreibweise.“ and „ob kurz oder lang sollte in die Einstellungen, standardmäßig ist Lang. Wenn man die „nicht standard“ Ansicht ausgewählt hat, hat man die Option, diese zum Standard zu machen (ohne in Einstellungen zu wechseln).“ Implemented in ADR-132.*
 
-- **„Ausführlich“ (in full) is the standard:** the rules of an acceptor look like the table of every other program – per state the fixed sensor „Zeichen“, one row per symbol („Regel 1“, „Regel 2“, …) with the locked action „Vorwärts“ and the „Folgezustand“, and a row „Wortende“. The help stages still decide what is shown (PD-012): from help stage 2 the column „Aktion“ is gone, from help stage 3 the row „Wortende“ holds the switch „Ja-Zustand“.
+- **„Ausführlich“ (in full) is the standard:** the rules of an acceptor look like the table of every other program (in help stage 1 with the sensors „Auf Bambus“ and „Felsen vorne“, PD-075) – per state the fixed sensor „Zeichen“, one row per symbol („Regel 1“, „Regel 2“, …) with the locked action „Vorwärts“ and the „Folgezustand“, and a row „Wortende“. The help stages still decide what is shown (PD-012): from help stage 2 the column „Aktion“ is gone, from help stage 3 the row „Wortende“ holds the switch „Ja-Zustand“.
 - **„Kurz“ (short)** is the card view of ADR-040: one card per state, „bei … → weiter mit …“. It is a shorter way of writing the same rules, never different rules.
 - **Switching** with „Regeln anzeigen: Ausführlich | Kurz“ above the table. While the view that is not the standard is shown, „Als Standard verwenden“ (Make this the standard) next to it makes it the standard. In „Einstellungen“ → „Darstellung“ the standard is chosen as „Regeln eines Akzeptors“. The standard belongs to the profile, like „Mehr Hilfe anzeigen“.
 - **Introduced in „Das erste Zeichen“:** its introduction shows one state in both views side by side and says where the switch is. Before it the switch is not offered and the rules are always written out in full.
@@ -792,6 +792,16 @@ On 2026-11-28 the project owner asked for a UX review with prototypes. The codin
 - **Small at the bottom of the start page**, below the privacy note: „Version 1.0.0-rc.1 · Stand 05.12.2026 · 391db61“ (as of) – the version from `package.json`, the date of the commit and its short hash. The same line stands in „Einstellungen“ → „Hilfe“. Other pages do not show it.
 - **The commit, not the build time:** two builds of the same commit show the same line, and the hash can be looked up on GitHub.
 - **Without Git** (e.g. built from a source archive) only „Version …“ is shown.
+
+## PD-075 – In help stage 1, „Ausführlich“ names the sensors „Auf Bambus“ and „Felsen vorne“
+
+*Decided on 2026-12-06 by the project owner: „In der ausführlichen Ansicht für den Akzeptor sollte es die beiden Sensoren für Bambus und Fels vorne geben“, with the sketch „Bambus | Fels vorne | Aktion | Folgezustand“ – „ja | nein | vorwärts | offen“, „nein | nein | vorwärts | offen“, „egal | ja | keine | ja/nein“. Details chosen in answers to questions: only the next state is chosen; only in help stage 1; „Bambus?“ with two kinds of bamboo; the sensor names of every table. Amends PD-073; implemented in ADR-132.*
+
+- **The table of every program, with fixed sensors.** In help stage 1 („Irgendwo ein Bambus“, „Das erste Zeichen“) „Ausführlich“ shows per state the sensors „Auf Bambus“ and „Felsen vorne“: „Regel 1“ „ja | nein | Vorwärts | Folgezustand“, „Regel 2“ „nein | nein | Vorwärts | Folgezustand“, and „Regel 3“ (marked „Wortende“) „egal | ja | keine | Ja/Nein“. This is what the engine does: in a bed the panda faces the rock exactly when the word is over (game semantics, acceptor runs).
+- **Fixed rules:** sensors, rows, their values and „Vorwärts“ cannot be changed; only the next state and, at the end of the word, Ja or Nein are chosen. „Kurz“ shows the same rules as before.
+- **Two kinds of bamboo** (only in the sandbox at help stage 1): the sensor „Bambus?“ with one row each for „grün“, „golden“ and „keiner“.
+- **From help stage 2** („Das letzte Zeichen“) „Ausführlich“ shows the symbol instead of the two sensors and the row „Wortende“ (PD-073). The introduction of „Das letzte Zeichen“ explains the change with both tables side by side. „Mehr Hilfe anzeigen“ keeps the sensors in later stages, as it keeps „Vorwärts“.
+- **The introduction of „Irgendwo ein Bambus“** no longer says „a symbol instead of a sensor“: the table is known; new are only the fixed sensors and „Vorwärts“ and the end-of-word rule.
 
 ## Non-goals for version 1
 

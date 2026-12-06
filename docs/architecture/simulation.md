@@ -276,13 +276,15 @@ defined in one table, `acceptorRules(stage)`, and every caller (validation, run,
 that function instead of testing the stage
 ([ADR-081](../decisions/ADR-081-acceptor-help-stages.md)):
 
-| Stage | `showReadMove` | `endOfWord` | `missingRule` | `completeToFinish` |
-|---|---|---|---|---|
-| `explicit` | yes | `decide` | `error` | yes |
-| `readsForward` | no | `decide` | `error` | yes |
-| `acceptingStates` | no | `defaultReject` | `error` | yes |
-| `classic` | no | `defaultReject` | `reject` | no |
+| Stage | `showReadMove` | `sensorRules` | `endOfWord` | `missingRule` | `completeToFinish` |
+|---|---|---|---|---|---|
+| `explicit` | yes | yes | `decide` | `error` | yes |
+| `readsForward` | no | no | `decide` | `error` | yes |
+| `acceptingStates` | no | no | `defaultReject` | `error` | yes |
+| `classic` | no | no | `defaultReject` | `reject` | no |
 
+- `showReadMove` and `sensorRules` are display only: the locked „Vorwärts“, and „Ausführlich“ with the
+  sensors „Auf Bambus“ (or „Bambus?“) and „Felsen vorne“ instead of the symbol alone (PD-075).
 - `decide`: every state must say yes or no for the end of the word; an undecided end is a runtime
   error and a warning in the editor (`END_OF_WORD_UNDECIDED`).
 - `defaultReject`: a state without `accepting: true` rejects at the end of the word.
