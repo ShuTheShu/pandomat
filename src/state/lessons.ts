@@ -7,6 +7,8 @@ import { lessonContent } from '../content/lessons'
 import { BUILTIN_LEVELS } from '../content/levels'
 import type { LessonExample, LessonPlay, LessonSection } from '../core/lesson'
 import { createAutomaton } from '../core/automaton-commands'
+import { trapOfStage } from '../core/acceptor'
+import { judgesByHand } from '../core/types'
 import { readFlag, writeFlag } from '../platform/preferences'
 import { t } from '../i18n'
 import {
@@ -14,7 +16,8 @@ import {
   LEARN_PATH,
   pathEntries,
   pathEntry,
-  previousAcceptorStage,
+  newViewAt,
+  previousAcceptorTrap,
   sensorsAvailableAt,
   type Chapter,
   type PathEntry,
@@ -27,20 +30,28 @@ import { createSimulationStore } from './simulation'
 
 export interface LessonPageContent {
   readonly levelId: string
-  /** From lessons.json, otherwise "Neu: ‹terms›" or, for a new help stage only, "Neue Hilfestufe". */
+  /** From lessons.json, otherwise "Neu: ‹terms›" or, for a new level rule only, "Neu in diesem Level". */
   readonly title: string
   readonly lead: string | undefined
   /** Terms of the level that no section explains; shown first. */
   readonly terms: readonly string[]
   readonly sections: readonly LessonSection[]
-  /** Acceptor levels whose help stage changes (PD-012): the before/after of the stage. */
-  readonly stageIntro: boolean
+  /** Acceptor levels that bring a new view or another level rule (PD-076): „Neu in diesem Level“. */
+  readonly acceptorNews: boolean
 }
 
-/** The help stage of an acceptor level differs from the acceptor level before it on the path. */
-function newStage(levelId: string): boolean {
-  const stage = BUILTIN_LEVELS.find((l) => l.id === levelId)?.acceptor?.stage
-  return stage !== undefined && previousAcceptorStage(levelId) !== stage
+/**
+ * An acceptor level of the path brings news (PD-076): it introduces a view of the rules, or its
+ * level rule differs from the acceptor level before it (L39 „Ohne Falle“, L43 „Mit Falle“ again).
+ */
+export function hasAcceptorNews(levelId: string): boolean {
+  const level = BUILTIN_LEVELS.find((l) => l.id === levelId)
+  if (level?.acceptor === undefined || judgesByHand(level)) return false
+  const previous = previousAcceptorTrap(levelId)
+  return (
+    newViewAt(levelId) !== undefined ||
+    (previous !== undefined && previous !== trapOfStage(level.acceptor.stage))
+  )
 }
 
 /** The introduction of a level of the path, or undefined when the level brings nothing new. */
@@ -49,8 +60,8 @@ export function lessonFor(levelId: string): LessonPageContent | undefined {
   if (entry === undefined) return undefined
   const concepts = entry.concepts ?? []
   const content = lessonContent(levelId)
-  const stageIntro = newStage(levelId)
-  if (concepts.length === 0 && content === undefined && !stageIntro) return undefined
+  const acceptorNews = hasAcceptorNews(levelId)
+  if (concepts.length === 0 && content === undefined && !acceptorNews) return undefined
   const sections = content?.sections ?? []
   const explained = new Set(sections.flatMap((s) => s.terms ?? []))
   const names = concepts.map((c) => glossaryTerm(c)?.term ?? c)
@@ -63,7 +74,7 @@ export function lessonFor(levelId: string): LessonPageContent | undefined {
     lead: content?.lead,
     terms: concepts.filter((c) => !explained.has(c)),
     sections,
-    stageIntro,
+    acceptorNews,
   }
 }
 

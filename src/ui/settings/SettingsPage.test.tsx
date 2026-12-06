@@ -9,7 +9,7 @@ import { formatDateTime } from '../../i18n'
 import { appUpdateStore } from '../../state/app-update'
 import { GLOSSARY } from '../../state/learn-path'
 import {
-  acceptorHelp,
+  ruleViews,
   levelLibrary,
   motion,
   navigationStore,
@@ -169,18 +169,20 @@ describe('SettingsPage: display, help and glossary', () => {
     expect(box).toBeChecked()
   })
 
-  it('chooses „Ausführlich“ or „Kurz“ as the standard view of acceptor rules (PD-073)', async () => {
+  it('hides and shows the views of acceptor rules; the last one stays (PD-076)', async () => {
     const user = userEvent.setup()
     render(<SettingsPage />)
-    const group = screen.getByRole('group', { name: 'Regeln eines Akzeptors' })
-    const long = within(group).getByRole('radio', { name: /^Ausführlich/ })
-    const short = within(group).getByRole('radio', { name: /^Kurz/ })
-    expect(long).toBeChecked()
-    await user.click(short)
-    expect(acceptorHelp().getState()).toMatchObject({ standardLayout: 'short', layout: 'short' })
-    expect(short).toBeChecked()
-    await user.click(long)
-    expect(acceptorHelp().getState().standardLayout).toBe('long')
+    const group = screen.getByRole('group', { name: 'Ansichten der Akzeptor-Regeln' })
+    const box = (name: RegExp) => within(group).getByRole('checkbox', { name })
+    expect(box(/^„Mit Sensoren“/)).toBeChecked()
+    await user.click(box(/^„Mit Sensoren“/))
+    await user.click(box(/^„Kurz“/))
+    expect(ruleViews().getState().hidden).toEqual(['sensors', 'short'])
+    expect(box(/^„Mit Zeichen“/)).toBeChecked()
+    expect(box(/^„Mit Zeichen“/)).toBeDisabled()
+    await user.click(box(/^„Kurz“/))
+    expect(ruleViews().getState().hidden).toEqual(['sensors'])
+    expect(box(/^„Mit Zeichen“/)).toBeEnabled()
   })
 
   it('the tour restarts the introduction in the first program level', async () => {

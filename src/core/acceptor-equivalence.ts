@@ -5,7 +5,7 @@ import { acceptorRules, endVerdict, normalizeAlphabet, type AcceptorContext } fr
 import { findState, outgoingTransitions, transitionMatches } from './automaton'
 import type { Automaton, Verdict, Word, WordSymbol } from './types'
 
-/** Where a run is after a prefix: in a state, in the silent "no" of stage 4, or ended with an error. */
+/** Where a run is after a prefix: in a state, in the „Nein“ of a rule („Ohne Falle“), or ended with an error. */
 type Position = { readonly state: string } | { readonly sink: 'reject' | 'error' }
 
 /** The answer of an acceptor at the end of a word; `error` means no answer (the run fails). */
@@ -17,12 +17,12 @@ function next(a: Automaton, context: AcceptorContext, p: Position, symbol: WordS
     transitionMatches(t, ['blossomKind'], { blossomKind: symbol }),
   )
   if (rule !== undefined) return { state: rule.to }
-  return { sink: acceptorRules(context.stage).missingRule === 'reject' ? 'reject' : 'error' }
+  return { sink: acceptorRules(context.trap).missingRule === 'reject' ? 'reject' : 'error' }
 }
 
 function outcome(a: Automaton, context: AcceptorContext, p: Position): WordOutcome {
   if ('sink' in p) return p.sink
-  return endVerdict(findState(a, p.state), acceptorRules(context.stage)) ?? 'error'
+  return endVerdict(findState(a, p.state), acceptorRules(context.trap)) ?? 'error'
 }
 
 const key = (p: Position): string => ('sink' in p ? `#${p.sink}` : p.state)
@@ -40,8 +40,8 @@ export type EquivalenceResult =
   | { readonly equivalent: false; readonly shortest: Word }
 
 /**
- * Compares two valid acceptors of the same alphabet and help stage. At most 52 × 52 pairs of
- * positions (50 states, the silent no and a failed run) are visited, each once.
+ * Compares two valid acceptors of the same alphabet and level rule. At most 52 × 52 pairs of
+ * positions (50 states, „Nein“ and a failed run) are visited, each once.
  */
 export function acceptorsEquivalent(a: Automaton, b: Automaton, context: AcceptorContext): EquivalenceResult {
   const alphabet = normalizeAlphabet(context.alphabet)

@@ -1,10 +1,11 @@
-// Acceptor table (PD-012, concept §5.6) and the details panel of the acceptor graph; read-only and
-// locked programs (PD-034, ADR-096): text instead of controls, „gesperrt“ and „geändert“.
+// Acceptor table (PD-012, concept §5.6) in its three views (PD-076) and the details panel of the
+// acceptor graph; „Mit Falle“ and „Ohne Falle“; read-only and locked programs (PD-034, ADR-096):
+// text instead of controls, „gesperrt“ and „geändert“.
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import type { AcceptorContext } from '../../core/acceptor'
-import type { AcceptorStage, Automaton, EditLocks } from '../../core/types'
-import { acceptorView } from '../../state/acceptor-help'
+import type { AcceptorTrap, Automaton, EditLocks } from '../../core/types'
+import { acceptorView, type RuleView } from '../../state/rule-views'
 import { createDocumentHistory } from '../../state/document-history'
 import { useProgramEditor, type ProgramEditorStoreApi } from '../../state/hooks'
 import {
@@ -15,7 +16,7 @@ import {
 import { AcceptorDetails, AcceptorTable } from './AcceptorTable'
 import type { ActiveMarks } from './TransitionTable'
 
-const context: AcceptorContext = { alphabet: ['none', 'pink'], stage: 'explicit' }
+const context: AcceptorContext = { alphabet: ['none', 'pink'], trap: 'required' }
 
 /** „A“ waits for a blossom, „B“ says Ja; „B“ has no rule for a blossom yet. */
 const given: Automaton = {
@@ -51,7 +52,7 @@ function Table({ store }: { store: ProgramEditorStoreApi }) {
       store={store}
       automaton={automaton}
       context={context}
-      view={acceptorView(context, false)}
+      view={acceptorView(context, 'short')}
       active={{ stateId: 's1', transitionId: undefined }}
     />
   )
@@ -103,9 +104,9 @@ describe('acceptor table: read-only and locked programs (PD-034, ADR-096)', () =
   })
 })
 
-/** An editable acceptor of `stage` (no start program, no locks). */
-function editable(stage: AcceptorContext['stage'], automaton: Automaton = given) {
-  const ctx: AcceptorContext = { alphabet: ['none', 'pink'], stage }
+/** An editable acceptor under the level rule `trap` (no start program, no locks). */
+function editable(trap: AcceptorTrap, automaton: Automaton = given) {
+  const ctx: AcceptorContext = { alphabet: ['none', 'pink'], trap }
   return {
     ctx,
     store: createProgramEditorStore({
@@ -120,12 +121,12 @@ const NO_MARKS: ActiveMarks = { stateId: undefined, transitionId: undefined }
 function TableOf({
   store,
   ctx,
-  moreHelp = false,
+  layout = 'short',
   active = NO_MARKS,
 }: {
   store: ProgramEditorStoreApi
   ctx: AcceptorContext
-  moreHelp?: boolean
+  layout?: RuleView
   active?: ActiveMarks
 }) {
   const automaton = useProgramEditor(store, currentAutomaton)
@@ -134,7 +135,7 @@ function TableOf({
       store={store}
       automaton={automaton}
       context={ctx}
-      view={acceptorView(ctx, moreHelp)}
+      view={acceptorView(ctx, layout)}
       active={active}
     />
   )
@@ -147,10 +148,11 @@ const ruleOf = (store: ProgramEditorStoreApi, from: string, symbol: string) =>
 
 describe('acceptor table: editing (PD-012, concept §5.6)', () => {
   it('a cell sets the next state, clears it or leads to a new state', () => {
-    const { store, ctx } = editable('explicit')
+    const { store, ctx } = editable('required')
     render(<TableOf store={store} ctx={ctx} />)
     const missing = screen.getByLabelText('Bei „Bambus“ in „B“')
     expect(missing).toHaveValue('')
+    expect(missing).toHaveClass('is-empty')
     expect(options(missing)).toEqual(['– fehlt noch', 'weiter mit A', 'weiter mit B', '+ Neuer Zustand'])
     fireEvent.change(missing, { target: { value: 's1' } })
     expect(ruleOf(store, 's2', 'pink')?.to).toBe('s1')
@@ -159,14 +161,22 @@ describe('acceptor table: editing (PD-012, concept §5.6)', () => {
     fireEvent.change(screen.getByLabelText('Bei „Lücke“ in „A“'), { target: { value: '__new_state__' } })
     expect(automatonOf(store).states.map((s) => s.name)).toEqual(['A', 'B', 'Zustand 3'])
     expect(ruleOf(store, 's1', 'none')?.to).toBe('s3')
-    // Help stage 1 shows the forward step at every rule.
-    expect(screen.getAllByText('vorwärts,').length).toBeGreaterThan(0)
   })
 
-  it('help stages 1-2: the end of the word is a rule „Ja“, „Nein“ or still open', () => {
-    const { store, ctx } = editable('readsForward')
+  it('„Kurz“ lists the rules bamboo first, then the gap and the end of the word, like every view', () => {
+    const { store, ctx } = editable('required')
+    const { container } = render(<TableOf store={store} ctx={ctx} />)
+    const labels = [...card(container, 's1').querySelectorAll('.acceptor-rule-label')].map(
+      (l) => l.textContent,
+    )
+    expect(labels).toEqual(['bei Bambus', 'bei Lücke', 'bei Wortende'])
+    // „Vorwärts“ happens by itself and is not written in „Kurz“.
+    expect(screen.queryByText('Vorwärts')).toBeNull()
+  })
+
+  it('„Mit Falle“: the end of the word is „Ja“, „Nein“ or still open (PD-076)', () => {
+    const { store, ctx } = editable('required')
     render(<TableOf store={store} ctx={ctx} />)
-    expect(screen.queryByText('vorwärts,')).toBeNull()
     const end = screen.getByLabelText('Am Wortende in „A“')
     expect(options(end)).toEqual(['? noch offen', 'Ende: Ja', 'Ende: Nein'])
     fireEvent.change(end, { target: { value: 'yes' } })
@@ -177,31 +187,47 @@ describe('acceptor table: editing (PD-012, concept §5.6)', () => {
     expect(automatonOf(store).states[0]?.accepting).toBe(false)
   })
 
-  it('help stages 3-4 mark Ja-Zustände; with more help the end is a rule without „?“', () => {
-    const { store, ctx } = editable('acceptingStates')
-    const { rerender } = render(<TableOf store={store} ctx={ctx} />)
-    const yes = screen.getByRole('checkbox', { name: '„A“ ist ein Ja-Zustand' })
-    expect(yes).not.toBeChecked()
-    fireEvent.click(yes)
-    expect(automatonOf(store).states[0]?.accepting).toBe(true)
-    rerender(<TableOf store={store} ctx={ctx} moreHelp />)
-    expect(screen.queryByRole('checkbox', { name: /ist ein Ja-Zustand/ })).toBeNull()
-    expect(options(screen.getByLabelText('Am Wortende in „A“'))).toEqual(['Ende: Ja', 'Ende: Nein'])
+  it('„Ohne Falle“: an open end of the word already says „Nein“; there is no Ja-state switch', () => {
+    const open: Automaton = {
+      ...given,
+      states: [{ id: 's1', name: 'A', selectedSensors: ['blossomKind'] }, given.states[1]!],
+    }
+    const { store, ctx } = editable('optional', open)
+    const { container } = render(<TableOf store={store} ctx={ctx} />)
+    const end = screen.getByLabelText('Am Wortende in „A“')
+    expect(end).toHaveValue('no')
+    expect(options(end)).toEqual(['Ende: Ja', 'Ende: Nein'])
+    expect(screen.queryByRole('checkbox')).toBeNull()
+    // A Ja-state is a name: its card gets the double border.
+    expect(card(container, 's2')).toHaveClass('is-accepting')
+    expect(card(container, 's1')).not.toHaveClass('is-accepting')
   })
 
-  it('help stage 4: a missing rule is a silent „Nein“, named only with more help', () => {
-    const { store, ctx } = editable('classic')
-    const { rerender } = render(<TableOf store={store} ctx={ctx} />)
-    expect(screen.getByLabelText('Bei „Bambus“ in „B“')).toHaveTextContent('– keine Regel')
-    expect(
-      screen.getByText('Ohne Regel: 1. Hier heißt das still Nein. Eine Falle macht es sichtbar.'),
-    ).toBeVisible()
-    rerender(<TableOf store={store} ctx={ctx} moreHelp />)
-    expect(screen.getByLabelText('Bei „Bambus“ in „B“')).toHaveTextContent('→ Nein (keine Regel)')
+  it('„Ohne Falle“: „✕ Nein (sofort)“ is a next state below a line, and nothing is missing', () => {
+    const { store, ctx } = editable('optional')
+    render(<TableOf store={store} ctx={ctx} />)
+    const no = screen.getByLabelText('Bei „Bambus“ in „B“')
+    expect(no).toHaveValue('')
+    expect(no).toHaveClass('is-no')
+    expect(options(no)).toEqual([
+      'weiter mit A',
+      'weiter mit B',
+      '+ Neuer Zustand',
+      '──────────',
+      '✕ Nein (sofort)',
+    ])
+    expect(within(no).getByRole('option', { name: '──────────' })).toBeDisabled()
+    fireEvent.change(no, { target: { value: 's1' } })
+    expect(ruleOf(store, 's2', 'pink')?.to).toBe('s1')
+    fireEvent.change(no, { target: { value: '' } })
+    expect(ruleOf(store, 's2', 'pink')).toBeUndefined()
+    // „Nein“ is chosen, not missing: no trap hint.
+    expect(screen.queryByText(/Noch ohne Regel/)).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Fangzustand ergänzen' })).toBeNull()
   })
 
   it('„Fangzustand ergänzen“ adds a trap for every missing rule', () => {
-    const { store, ctx } = editable('explicit')
+    const { store, ctx } = editable('required')
     render(<TableOf store={store} ctx={ctx} />)
     expect(screen.getByText('Noch ohne Regel: 1. Eine Falle fängt alle diese Fälle auf.')).toBeVisible()
     fireEvent.click(screen.getByRole('button', { name: 'Fangzustand ergänzen' }))
@@ -212,7 +238,7 @@ describe('acceptor table: editing (PD-012, concept §5.6)', () => {
   })
 
   it('the start radio moves the start, the trash button deletes a state', () => {
-    const { store, ctx } = editable('explicit')
+    const { store, ctx } = editable('required')
     render(<TableOf store={store} ctx={ctx} />)
     fireEvent.click(screen.getByRole('radio', { name: '„B“ ist der Start' }))
     expect(automatonOf(store).startStateId).toBe('s2')
@@ -221,7 +247,7 @@ describe('acceptor table: editing (PD-012, concept §5.6)', () => {
   })
 
   it('marks the state the run is in', () => {
-    const { store, ctx } = editable('explicit')
+    const { store, ctx } = editable('required')
     const { container } = render(
       <TableOf store={store} ctx={ctx} active={{ stateId: 's2', transitionId: 't3', symbol: 'none' }} />,
     )
@@ -231,8 +257,8 @@ describe('acceptor table: editing (PD-012, concept §5.6)', () => {
 })
 
 describe('acceptor table: locks (ADR-096)', () => {
-  it('a locked Ja-Zustand of help stage 3 is text with its cell name; a new start says „geändert“', () => {
-    const ctx: AcceptorContext = { alphabet: ['none', 'pink'], stage: 'acceptingStates' }
+  it('a locked end of the word is text with its cell name; a new start says „geändert“', () => {
+    const ctx: AcceptorContext = { alphabet: ['none', 'pink'], trap: 'required' }
     const store = createProgramEditorStore({
       ...initialProgramEditorState(ctx),
       history: createDocumentHistory({ automaton: given, layout: {} }),
@@ -240,8 +266,8 @@ describe('acceptor table: locks (ADR-096)', () => {
     })
     render(<TableOf store={store} ctx={ctx} />)
     expect(screen.queryByRole('checkbox')).toBeNull()
-    expect(screen.getByText('Am Wortende in „A“: kein Ja-Zustand, gesperrt')).toBeInTheDocument()
-    expect(screen.getByText('Am Wortende in „B“: Ja-Zustand, gesperrt')).toBeInTheDocument()
+    expect(screen.getByText('Am Wortende in „A“: Ende: Nein, gesperrt')).toBeInTheDocument()
+    expect(screen.getByText('Am Wortende in „B“: Ende: Ja, gesperrt')).toBeInTheDocument()
     expect(screen.queryByText('geändert')).toBeNull()
     // A new start state is a change of targets, which this level allows.
     fireEvent.click(screen.getByRole('radio', { name: '„B“ ist der Start' }))
@@ -273,14 +299,14 @@ describe('acceptor details panel of the graph', () => {
         store={store}
         automaton={automaton}
         context={context}
-        view={acceptorView(context, false)}
+        view={acceptorView(context, 'sensors')}
         selection={selection}
       />
     )
   }
 
   it('without a selection it explains what to choose; read-only it says „ansehen“', () => {
-    const { unmount } = render(<Details store={editable('explicit').store} />)
+    const { unmount } = render(<Details store={editable('required').store} />)
     expect(
       screen.getByText('Wähle einen Zustand oder einen Pfeil, um seine Regeln zu bearbeiten.'),
     ).toBeVisible()
@@ -292,7 +318,7 @@ describe('acceptor details panel of the graph', () => {
   })
 
   it('a selected arrow opens its source state with one field per symbol and the end of the word', () => {
-    const { store } = editable('explicit')
+    const { store } = editable('required')
     act(() => {
       store.getState().select({ kind: 'transition', id: 't3' })
     })
@@ -311,7 +337,7 @@ describe('acceptor details panel of the graph', () => {
   })
 
   it('deletes the selected state and closes with „Auswahl aufheben“', () => {
-    const { store } = editable('explicit')
+    const { store } = editable('required')
     act(() => {
       store.getState().select({ kind: 'state', id: 's2' })
     })
@@ -345,7 +371,7 @@ describe('acceptor details panel of the graph', () => {
         store={storeWith({})}
         automaton={given}
         context={context}
-        view={acceptorView(context, false)}
+        view={acceptorView(context, 'sensors')}
         selection={{ kind: 'transition', id: 'gone' }}
       />,
     )
@@ -353,18 +379,25 @@ describe('acceptor details panel of the graph', () => {
   })
 })
 
-describe('„Ausführlich“: the rules like the table of every program (PD-073, PD-075)', () => {
-  function LongTable({ store, stage = 'explicit' }: { store: ProgramEditorStoreApi; stage?: AcceptorStage }) {
+describe('„Mit Sensoren“ and „Mit Zeichen“: rules as rows (PD-073, PD-075, PD-076)', () => {
+  function LongTable({
+    store,
+    layout = 'sensors',
+    trap = 'required',
+  }: {
+    store: ProgramEditorStoreApi
+    layout?: RuleView
+    trap?: AcceptorTrap
+  }) {
     const automaton = useProgramEditor(store, currentAutomaton)
-    const shown = { ...context, stage }
+    const shown = { ...context, trap }
     return (
       <AcceptorTable
         store={store}
         automaton={automaton}
         context={shown}
-        view={acceptorView(shown, false)}
+        view={acceptorView(shown, layout)}
         active={{ stateId: 's1', transitionId: 't2', symbol: 'pink' }}
-        layout="long"
       />
     )
   }
@@ -374,7 +407,7 @@ describe('„Ausführlich“: the rules like the table of every program (PD-073,
       .getAllByRole('cell')
       .map((td) => td.textContent)
 
-  it('help stage 1 writes the sensors „Auf Bambus“ and „Felsen vorne“ with fixed values', () => {
+  it('„Mit Sensoren“ writes the sensors „Auf Bambus“ and „Felsen vorne“ with fixed values', () => {
     const { container } = render(<LongTable store={storeWith({})} />)
     const table = within(card(container, 's1')).getByRole('table', { name: 'Regeln von „A“' })
     expect(
@@ -423,8 +456,15 @@ describe('„Ausführlich“: the rules like the table of every program (PD-073,
     expect(within(rows[0]!).queryByText('Vorwärts')).toBeNull()
   })
 
-  it('from help stage 2 the symbol stands instead of the sensors, without „Aktion“', () => {
-    const { container } = render(<LongTable store={storeWith({})} stage="readsForward" />)
+  it('„Ohne Falle“ a rule without a target says „Nein“ in its row', () => {
+    const { container } = render(<LongTable store={storeWith({})} trap="optional" />)
+    const rows = within(card(container, 's2')).getAllByRole('row').slice(1)
+    expect(rows[0]).toHaveClass('is-no')
+    expect(within(rows[0]!).getByLabelText('Bei „Bambus“ in „B“')).toHaveDisplayValue('✕ Nein (sofort)')
+  })
+
+  it('„Mit Zeichen“: the symbol stands instead of the sensors, without „Aktion“, bamboo first', () => {
+    const { container } = render(<LongTable store={storeWith({})} layout="symbols" />)
     expect(within(card(container, 's1')).getByText('Sensor: „Zeichen“ – steht fest')).toBeInTheDocument()
     const table = within(card(container, 's1')).getByRole('table', { name: 'Regeln von „A“' })
     expect(
@@ -438,12 +478,13 @@ describe('„Ausführlich“: the rules like the table of every program (PD-073,
       'Regel 2',
       'Wortende',
     ])
-    expect(within(rows[0]!).getByText('Lücke')).toBeInTheDocument()
-    expect(rows[1]).toHaveClass('is-last-rule')
+    expect(within(rows[0]!).getByText('Bambus')).toBeInTheDocument()
+    expect(within(rows[1]!).getByText('Lücke')).toBeInTheDocument()
+    expect(rows[0]).toHaveClass('is-last-rule')
   })
 
   it('with two kinds of bamboo the sensor is „Bambus?“ (PD-075)', () => {
-    const colours: AcceptorContext = { alphabet: ['none', 'pink', 'white'], stage: 'explicit' }
+    const colours: AcceptorContext = { alphabet: ['none', 'pink', 'white'], trap: 'required' }
     const store = createProgramEditorStore({
       ...initialProgramEditorState(colours),
       history: createDocumentHistory({ automaton: given, layout: {} }),
@@ -455,9 +496,8 @@ describe('„Ausführlich“: the rules like the table of every program (PD-073,
         store={store}
         automaton={automaton}
         context={colours}
-        view={acceptorView(colours, false)}
+        view={acceptorView(colours, 'sensors')}
         active={{ stateId: undefined, transitionId: undefined }}
-        layout="long"
       />,
     )
     const table = within(card(container, 's1')).getByRole('table', { name: 'Regeln von „A“' })

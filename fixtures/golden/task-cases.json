@@ -432,7 +432,7 @@
     {
       "id": "PRED-ACCEPTOR-EXPLICIT",
       "category": "predict",
-      "description": "verdict runs the given acceptor (a missing rule in stage 1 gives no verdict); belongs takes the word's expected answer",
+      "description": "verdict runs the given acceptor (a missing rule „Mit Falle“ gives no verdict); belongs takes the word's expected answer",
       "level": {
         "mode": "acceptor",
         "acceptor": {
@@ -479,7 +479,7 @@
     {
       "id": "PRED-ACCEPTOR-CLASSIC",
       "category": "predict",
-      "description": "In stage 4 a missing rule is a silent no",
+      "description": "„Ohne Falle“ (stored stage classic): a missing rule is a no",
       "level": {
         "mode": "acceptor",
         "acceptor": {
@@ -494,7 +494,7 @@
     {
       "id": "PRED-ACCEPTOR-UNDECIDED",
       "category": "predict",
-      "description": "Stage 2: an undecided end of word gives no verdict",
+      "description": "„Mit Falle“ (stored stage readsForward): an undecided end of word gives no verdict",
       "level": {
         "mode": "acceptor",
         "acceptor": { "alphabet": ["none", "pink"], "stage": "readsForward", "words": [{ "id": "w1", "word": ["pink"], "expected": "accept" }] },
@@ -505,10 +505,10 @@
     {
       "id": "PRED-ACCEPTOR-DEFAULT-NO",
       "category": "predict",
-      "description": "Stage 3: a state without Ja/Nein says no at the end of the word",
+      "description": "„Ohne Falle“ (stored stage classic): a state without Ja/Nein says no at the end of the word",
       "level": {
         "mode": "acceptor",
-        "acceptor": { "alphabet": ["none", "pink"], "stage": "acceptingStates", "words": [{ "id": "w1", "word": ["pink"], "expected": "accept" }] },
+        "acceptor": { "alphabet": ["none", "pink"], "stage": "classic", "words": [{ "id": "w1", "word": ["pink"], "expected": "accept" }] },
         "task": { "type": "predict", "program": "undecided", "questions": [{ "id": "v1", "kind": "verdict", "testCaseId": "w1" }] }
       },
       "expected": { "v1": { "answer": "reject" } }
@@ -961,7 +961,7 @@
     {
       "id": "EQ-CLASSIC-SILENT-NO-EQUALS-TRAP",
       "category": "equivalence",
-      "description": "Stage 4: a missing rule (silent no) equals an explicit trap state",
+      "description": "„Ohne Falle“: a missing rule (Nein) equals an explicit trap state",
       "alphabet": ["none", "pink"],
       "stage": "classic",
       "a": "evenSilent",
@@ -971,7 +971,7 @@
     {
       "id": "EQ-STAGE3-MISSING-RULE-IS-ERROR",
       "category": "equivalence",
-      "description": "Stage 3: the same pair differs, because a missing rule is a failed run, not a no",
+      "description": "„Mit Falle“ (stored stage acceptingStates): the same pair differs, because a missing rule is a failed run, not a no",
       "alphabet": ["none", "pink"],
       "stage": "acceptingStates",
       "a": "evenSilent",
@@ -981,7 +981,7 @@
     {
       "id": "EQ-STAGE1-BOTH-FAIL",
       "category": "equivalence",
-      "description": "Stage 1: both runs fail on the same words, so the acceptors agree",
+      "description": "„Mit Falle“: both runs fail on the same words, so the acceptors agree",
       "alphabet": ["none", "pink"],
       "stage": "explicit",
       "a": "evenSilent",
@@ -991,7 +991,7 @@
     {
       "id": "EQ-STAGE2-UNDECIDED-IS-ERROR",
       "category": "equivalence",
-      "description": "Stage 2: an undecided end of word is a failed run and differs from Nein",
+      "description": "„Mit Falle“ (stored stage readsForward): an undecided end of word is a failed run and differs from Nein",
       "alphabet": ["none", "pink"],
       "stage": "readsForward",
       "a": "alternateDecided",
@@ -999,11 +999,11 @@
       "expected": { "equivalent": false, "shortest": ["none"] }
     },
     {
-      "id": "EQ-STAGE3-UNDECIDED-IS-NO",
+      "id": "EQ-WITHOUT-TRAP-UNDECIDED-IS-NO",
       "category": "equivalence",
-      "description": "Stage 3: a state without Ja/Nein says no",
+      "description": "„Ohne Falle“ (stored stage classic): a state without Ja/Nein says no",
       "alphabet": ["none", "pink"],
-      "stage": "acceptingStates",
+      "stage": "classic",
       "a": "alternateDecided",
       "b": "alternateOpen",
       "expected": { "equivalent": true }

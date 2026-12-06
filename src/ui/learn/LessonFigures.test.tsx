@@ -74,35 +74,66 @@ describe('Figure (ADR-049)', () => {
       expect(bed).toHaveAttribute('aria-hidden', 'true')
   })
 
-  it('shows one state „Ausführlich“ and „Kurz“ side by side, as pictures (PD-073)', () => {
+  it('shows one state „Mit Zeichen“ and „Kurz“ side by side, as pictures (PD-076)', () => {
     const { container } = render(<Figure figure={{ kind: 'ruleLayouts' }} />)
     expect(
       screen.getByText('Dieselben Regeln, zweimal aufgeschrieben. Hier sind es nur Bilder.'),
     ).toBeVisible()
-    // „Ausführlich“ in help stage 1 names the two sensors (PD-075).
+    // „Mit Zeichen“ has no action column; bamboo comes first, the end of the word last.
     const table = screen.getByRole('table')
     expect(
       within(table)
         .getAllByRole('columnheader')
         .map((th) => th.textContent),
-    ).toEqual(['Regel', 'Auf Bambus', 'Felsen vorne', 'Aktion', 'Folgezustand'])
+    ).toEqual(['Regel', 'Zeichen', 'Folgezustand'])
+    const rows = within(table).getAllByRole('row').slice(1)
+    expect(rows.map((r) => within(r).getAllByRole('cell')[1]!.textContent)).toEqual([
+      'Gefunden',
+      'Suchen',
+      'Ende: Nein',
+    ])
     expect(screen.getAllByText('Suchen').length).toBeGreaterThan(1)
     expect(screen.getByText('weiter mit Gefunden')).toBeInTheDocument()
+    // The switch is a picture with „Kurz“ marked.
+    expect(container.querySelector('.rules-layout .is-current')).toHaveTextContent('Kurz')
     // Pictures, not controls.
     expect(container.querySelectorAll('button, select, input')).toHaveLength(0)
   })
 
-  it('shows the same state with the sensors and with the symbol (PD-075)', () => {
+  it('shows the same state „Mit Sensoren“ and „Mit Zeichen“ (PD-075, PD-076)', () => {
     const { container } = render(<Figure figure={{ kind: 'sensorsToSymbol' }} />)
-    expect(screen.getByText('Derselbe Zustand, bisher und ab jetzt. Hier sind es nur Bilder.')).toBeVisible()
-    const [before, now] = screen.getAllByRole('table')
-    expect(within(before!).getAllByRole('columnheader')).toHaveLength(5)
+    expect(screen.getByText('Derselbe Zustand in beiden Ansichten. Hier sind es nur Bilder.')).toBeVisible()
+    const [sensors, symbols] = screen.getAllByRole('table')
     expect(
-      within(now!)
+      within(sensors!)
+        .getAllByRole('columnheader')
+        .map((th) => th.textContent),
+    ).toEqual(['Regel', 'Auf Bambus', 'Felsen vorne', 'Aktion', 'Folgezustand'])
+    expect(
+      within(symbols!)
         .getAllByRole('columnheader')
         .map((th) => th.textContent),
     ).toEqual(['Regel', 'Zeichen', 'Folgezustand'])
-    expect(within(now!).getByRole('rowheader', { name: 'Wortende' })).toBeInTheDocument()
+    expect(within(symbols!).getByRole('rowheader', { name: 'Wortende' })).toBeInTheDocument()
+    expect(container.querySelector('.rules-layout .is-current')).toHaveTextContent('Mit Zeichen')
+    expect(container.querySelectorAll('button, select, input')).toHaveLength(0)
+  })
+
+  it('shows the same language with a trap and with „Nein“ (L39, PD-076)', () => {
+    const { container } = render(<Figure figure={{ kind: 'noInsteadOfTrap' }} />)
+    expect(screen.getByText('Dieselbe Sprache zweimal gebaut. Hier sind es nur Bilder.')).toBeVisible()
+    const targets = (name: string) =>
+      within(screen.getByRole('table', { name }))
+        .getAllByRole('row')
+        .slice(1)
+        .map((r) => within(r).getAllByRole('cell')[1]!.textContent)
+    expect(targets('Mit Falle')).toEqual(['Gut', 'Falle', 'Ende: Ja', 'Falle', 'Falle', 'Ende: Nein'])
+    expect(targets('Ohne Falle')).toEqual(['Gut', '✕ Nein (sofort)', 'Ende: Ja'])
+    expect(container.querySelector('td.figure-no')).toHaveTextContent('✕ Nein (sofort)')
+    // „Nein“ in the sketch is a red dot, not a state circle; the sketches are decoration.
+    expect(container.querySelector('.figure-graph .graph-no-dot')).toBeInTheDocument()
+    for (const sketch of container.querySelectorAll('.figure-graph'))
+      expect(sketch).toHaveAttribute('aria-hidden', 'true')
     expect(container.querySelectorAll('button, select, input')).toHaveLength(0)
   })
 

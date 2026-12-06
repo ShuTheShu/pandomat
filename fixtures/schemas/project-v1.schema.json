@@ -33,7 +33,7 @@
       "$ref": "world-v1.schema.json"
     },
     "acceptor": {
-      "description": "Sandbox acceptor projects (PD-012): alphabet, help stage and the word to try instead of a world.",
+      "description": "Sandbox acceptor projects (PD-012): alphabet, level rule and the word to try instead of a world.",
       "type": "object",
       "required": [
         "alphabet",

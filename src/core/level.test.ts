@@ -176,7 +176,7 @@ describe('acceptor levels and blossom kinds (PD-012)', () => {
     const spec = level.acceptor
     if (spec === undefined) throw new Error('no spec')
     expect(codes({ ...level, acceptor: { ...spec, alphabet: ['pink'] } })).toContain('ACCEPTOR_SPEC_MISMATCH')
-    expect(acceptorContextOf(level)).toEqual({ alphabet: ['none', 'pink'], stage: 'explicit' })
+    expect(acceptorContextOf(level)).toEqual({ alphabet: ['none', 'pink'], trap: 'required' })
     expect(acceptorContextOf({})).toBeUndefined()
     const tcs = testCasesOf(level)
     expect(tcs.map((tc) => [tc.id, tc.role, tc.world.width])).toEqual([

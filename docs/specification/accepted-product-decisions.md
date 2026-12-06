@@ -173,6 +173,8 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 
 *Split out on 2026-11-26: the four help stages → PD-022; blossom kinds and the sensor „Blüte?“ → PD-023.*
 
+- *Amended by PD-076 (2026-12-06):* how the rules are written is a view the learner chooses; what an incomplete acceptor means is the level rule „Mit Falle“ / „Ohne Falle“.
+
 ## PD-013 – Step-by-step guides
 
 *Decided on 2026-11-26 by the project owner ("The first tasks with states are still hard for children … step-by-step guide … After that a similar task to solve on your own. A button ‚Was muss ich jetzt tun?‘ …"); implemented in ADR-041.*
@@ -273,6 +275,8 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 ## PD-022 – Four help stages for acceptors
 
 *Decided on 2026-11-26 by the project owner as part of PD-012; split from PD-012 on 2026-11-26; implemented in ADR-081.*
+
+*Superseded by PD-076 (2026-12-06): three views chosen in the level and the level rule „Mit Falle“ / „Ohne Falle“ replace the four help stages and „Mehr Hilfe anzeigen“.*
 
 - **Four help stages** remove the scaffolding step by step (`acceptor.stage`): 1 everything visible (forward on every edge, an end-of-word rule per state), 2 reading means forward, 3 yes states (without a mark, no applies), 4 classic DFA (silent no on a missing rule).
 - In stages 1–3 a level is only completed without an open case.
@@ -780,6 +784,8 @@ On 2026-11-28 the project owner asked for a UX review with prototypes. The codin
 
 *Decided on 2026-12-05 by the project owner after tester feedback that the rules of the first acceptor looked different from before: „ggf könnte man schon bei L34 die neue Ansicht einführen, aber standardmäßig die alte Ansicht lassen. Es sollte gut erklärt werden, wie man von einer Ansicht zur anderen kommt. Gesperrte Regeln hatten wir ja vorher schon. Das ist einfach eine kürzere Schreibweise.“ and „ob kurz oder lang sollte in die Einstellungen, standardmäßig ist Lang. Wenn man die „nicht standard“ Ansicht ausgewählt hat, hat man die Option, diese zum Standard zu machen (ohne in Einstellungen zu wechseln).“ Implemented in ADR-132.*
 
+*Superseded in part by PD-076 (2026-12-06): „Ausführlich“ became the two views „Mit Sensoren“ and „Mit Zeichen“; there is no standard and no „Als Standard verwenden“ – the view last chosen is kept; „Kurz“ is introduced in „Das letzte Zeichen“.*
+
 - **„Ausführlich“ (in full) is the standard:** the rules of an acceptor look like the table of every other program (in help stage 1 with the sensors „Auf Bambus“ and „Felsen vorne“, PD-075) – per state the fixed sensor „Zeichen“, one row per symbol („Regel 1“, „Regel 2“, …) with the locked action „Vorwärts“ and the „Folgezustand“, and a row „Wortende“. The help stages still decide what is shown (PD-012): from help stage 2 the column „Aktion“ is gone, from help stage 3 the row „Wortende“ holds the switch „Ja-Zustand“.
 - **„Kurz“ (short)** is the card view of ADR-040: one card per state, „bei … → weiter mit …“. It is a shorter way of writing the same rules, never different rules.
 - **Switching** with „Regeln anzeigen: Ausführlich | Kurz“ above the table. While the view that is not the standard is shown, „Als Standard verwenden“ (Make this the standard) next to it makes it the standard. In „Einstellungen“ → „Darstellung“ the standard is chosen as „Regeln eines Akzeptors“. The standard belongs to the profile, like „Mehr Hilfe anzeigen“.
@@ -797,11 +803,27 @@ On 2026-11-28 the project owner asked for a UX review with prototypes. The codin
 
 *Decided on 2026-12-06 by the project owner: „In der ausführlichen Ansicht für den Akzeptor sollte es die beiden Sensoren für Bambus und Fels vorne geben“, with the sketch „Bambus | Fels vorne | Aktion | Folgezustand“ – „ja | nein | vorwärts | offen“, „nein | nein | vorwärts | offen“, „egal | ja | keine | ja/nein“. Details chosen in answers to questions: only the next state is chosen; only in help stage 1; „Bambus?“ with two kinds of bamboo; the sensor names of every table. Amends PD-073; implemented in ADR-132.*
 
+*Superseded in part by PD-076 (2026-12-06): the sensor table is the view „Mit Sensoren“, offered in every level and the only view of „Irgendwo ein Bambus“; „Mit Zeichen“ is introduced in „Das erste Zeichen“, with the figure `sensorsToSymbol`.*
+
 - **The table of every program, with fixed sensors.** In help stage 1 („Irgendwo ein Bambus“, „Das erste Zeichen“) „Ausführlich“ shows per state the sensors „Auf Bambus“ and „Felsen vorne“: „Regel 1“ „ja | nein | Vorwärts | Folgezustand“, „Regel 2“ „nein | nein | Vorwärts | Folgezustand“, and „Regel 3“ (marked „Wortende“) „egal | ja | keine | Ja/Nein“. This is what the engine does: in a bed the panda faces the rock exactly when the word is over (game semantics, acceptor runs).
 - **Fixed rules:** sensors, rows, their values and „Vorwärts“ cannot be changed; only the next state and, at the end of the word, Ja or Nein are chosen. „Kurz“ shows the same rules as before.
 - **Two kinds of bamboo** (only in the sandbox at help stage 1): the sensor „Bambus?“ with one row each for „grün“, „golden“ and „keiner“.
 - **From help stage 2** („Das letzte Zeichen“) „Ausführlich“ shows the symbol instead of the two sensors and the row „Wortende“ (PD-073). The introduction of „Das letzte Zeichen“ explains the change with both tables side by side. „Mehr Hilfe anzeigen“ keeps the sensors in later stages, as it keeps „Vorwärts“.
 - **The introduction of „Irgendwo ein Bambus“** no longer says „a symbol instead of a sensor“: the table is known; new are only the fixed sensors and „Vorwärts“ and the end-of-word rule.
+
+## PD-076 – Three rule views chosen in the level, and „Mit Falle“ / „Ohne Falle“ instead of help stages
+
+*Decided on 2026-12-06 by the project owner after the concept [`acceptor-views.md`](../concepts/acceptor-views.md) and its mock-up („Richtung passt“; answers: „Bambus zuerst“, „Mit Falle / Ohne Falle“, „L34 Zeichen, L36 Kurz“, „Ja, mit "neu" und einer einladenden Grafik“; „Wortende mit Nein starten, dann umsetzen“). Supersedes PD-022, supersedes PD-073 and PD-075 in part, amends PD-012; implemented in ADR-133.*
+
+- **Three views of the same rules,** switched in the level above the table („Regeln anzeigen“): „Mit Sensoren“ (with sensors: „Auf Bambus“ or „Bambus?“ and „Felsen vorne“, the locked „Vorwärts“, as in PD-075), „Mit Zeichen“ (with symbols: one row per symbol, „Vorwärts“ happens by itself) and „Kurz“ (short: one card per state). A view never changes a run, a hash or a result. The rules stand in the same order in every view: bamboo first, then „Lücke“, then the end of the word.
+- **Introduced one by one:** „Irgendwo ein Bambus“ (L35) has only „Mit Sensoren“ and no switch; „Das erste Zeichen“ (L34) brings „Mit Zeichen“, „Das letzte Zeichen“ (L36) brings „Kurz“. Off the path (sandbox, own levels) all three are offered.
+- **A new view is not chosen by force:** its button carries „neu“ (new), and the panda invites above the table („Neu: „Mit Zeichen“.“) with „Ausprobieren“ (try it) and „Später“ (later). „Später“ ends the invitation; the badge stays until the view is tried. The view last chosen is kept for every acceptor level; it belongs to the profile.
+- **Hiding:** „⋯“ next to the switch hides the current view; hidden views come back only in „Einstellungen“ → „Darstellung“ → „Ansichten der Akzeptor-Regeln“ (one checkbox per view, the last one cannot be unchecked). With one view left, the switch disappears.
+- **One level rule, „Nein sagen“ (saying No):** „Mit Falle“ (with a trap): a rule is open („– fehlt noch“) until a next state is chosen, the end of the word is open („? noch offen“) until Ja or Nein is chosen; both are run errors and block completion, and a No needs a trap state. „Ohne Falle“ (without a trap): „✕ Nein (sofort)“ (No, at once) is offered below a line under the states, a rule without a next state says „Nein“, and an undecided end of the word starts as „Ende: Nein“.
+- **„Nein“ is a trap that is already built in:** with „Nein“ the panda stops at once, in a trap he reads to the end; the answer is the same. In the graph „Nein“ is a small red dot, no circle, with arrows to it. The debugger says „Regel sagt Nein. Das Wort gehört nicht dazu, der Rest wird nicht mehr gelesen.“ The introduction of „Nur Bambus“ (L39) is „Nein statt Falle“ with the same language built both ways.
+- **Levels:** L35–L38, L62 and L43 are „Mit Falle“, L39 on „Ohne Falle“. An open end of word in L37, L62, L38 and L43 is now an error, not No; completions are kept. The level editor and the sandbox choose „Nein sagen: Mit Falle | Ohne Falle“ instead of a help stage.
+- **„Ja-Zustand“ is a name, not a control:** a state whose end of the word says Ja; it has the double border in the graph and in „Kurz“.
+- **Removed:** the four help stages, „Mehr Hilfe anzeigen“, the standard choice „Ausführlich/Kurz“ with „Als Standard verwenden“, the before/after chips of a new help stage, the checkbox „Ja-Zustand“. „Neu in diesem Level“ names a new view or a changed level rule.
 
 ## Non-goals for version 1
 

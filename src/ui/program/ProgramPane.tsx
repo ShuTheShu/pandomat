@@ -1,13 +1,13 @@
 // Program area: diagnostics summary, undo/redo, add state, and either the table or the graph.
-import { lazy, Suspense, useMemo, type KeyboardEvent } from 'react'
+import { lazy, Suspense, useId, useMemo, type KeyboardEvent } from 'react'
 import type { Diagnostic } from '../../core/diagnostics'
 import { t, tPlural, type MessageKey } from '../../i18n'
 import { WORD_SYMBOLS } from '../../core/acceptor'
-import { acceptorView, type RulesLayout } from '../../state/acceptor-help'
+import { acceptorView, RULE_VIEWS, shownViews, type RuleView } from '../../state/rule-views'
 import {
-  acceptorHelp,
-  useAcceptorHelp,
+  ruleViews,
   useProgramEditor,
+  useRuleViews,
   useSimulation,
   type ProgramEditorStoreApi,
   type SimulationStoreApi,
@@ -23,6 +23,7 @@ import {
 } from '../../state/program-editor'
 import { doesNothingYet } from '../../core/rule-cases'
 import { Icon } from '../icons'
+import { usePandaSprite } from '../panda-sprite'
 import { useEditAccess } from './edit-access'
 import { describeDiagnostic } from './labels'
 import { AcceptorDetails, AcceptorTable } from './AcceptorTable'
@@ -31,11 +32,17 @@ import { SelectionDetails } from './SelectionDetails'
 import { TransitionTable, type ActiveMarks } from './TransitionTable'
 import '../styles/acceptor.css'
 
-const RULES_LAYOUTS = ['long', 'short'] as const satisfies readonly RulesLayout[]
-const LAYOUT_TEXT = {
-  long: 'acceptor.layout.long',
-  short: 'acceptor.layout.short',
-} as const satisfies Record<RulesLayout, MessageKey>
+export const VIEW_TEXT = {
+  sensors: 'acceptor.views.sensors',
+  symbols: 'acceptor.views.symbols',
+  short: 'acceptor.views.short',
+} as const satisfies Record<RuleView, MessageKey>
+
+const INVITE_TEXT = {
+  sensors: 'acceptor.views.invite.sensors',
+  symbols: 'acceptor.views.invite.symbols',
+  short: 'acceptor.views.invite.short',
+} as const satisfies Record<RuleView, MessageKey>
 
 const ProgramGraph = lazy(() => import('./ProgramGraph').then((m) => ({ default: m.ProgramGraph })))
 
@@ -50,10 +57,10 @@ interface Props {
   /** Levels answer "Wie baue ich ein Programm?" in "Hilfe" instead (ADR-048). */
   readonly showHelp?: boolean
   /**
-   * The switch „Ausführlich“ / „Kurz“ for acceptor rules (PD-073); levels of the path before the one
-   * that introduces it always write the rules out in full.
+   * The views of acceptor rules this place offers (PD-076): on the learning path they are introduced
+   * one by one (`ruleViewsAt`), elsewhere all three.
    */
-  readonly ruleViews?: boolean
+  readonly views?: readonly RuleView[]
 }
 
 function targetOf(d: Diagnostic): { kind: 'state' | 'transition'; id: string } | undefined {
@@ -70,7 +77,7 @@ export function ProgramPane({
   helpAtStart = true,
   example = false,
   showHelp = true,
-  ruleViews = true,
+  views = RULE_VIEWS,
 }: Props) {
   const doc = useProgramEditor(store, currentProgram)
   const automaton = useProgramEditor(store, currentAutomaton)
@@ -86,14 +93,15 @@ export function ProgramPane({
   const failedActionIndex = useSimulation(simulation, (s) => s.run?.snapshot.failedStep?.actionIndex)
   const readSymbol = useSimulation(simulation, (s) => s.run?.snapshot.lastStep?.sensorValues.blossomKind)
   const endOfWord = useSimulation(simulation, (s) => s.run?.snapshot.haltReason === 'endOfWord')
+  const noRule = useSimulation(simulation, (s) => s.run?.snapshot.haltReason === 'noRule')
   const acceptor = useProgramEditor(store, (s) => s.acceptor)
   const access = useEditAccess(store, automaton)
   const editable = !access.readOnly
-  const moreHelp = useAcceptorHelp((s) => s.moreHelp)
-  const view_ = acceptor === undefined ? undefined : acceptorView(acceptor, moreHelp)
-  const shownLayout = useAcceptorHelp((s) => s.layout)
-  const standardLayout = useAcceptorHelp((s) => s.standardLayout)
-  const rulesLayout = ruleViews ? shownLayout : 'long'
+  const viewState = useRuleViews((s) => s)
+  const shown = shownViews(viewState, views)
+  const invitationTitle = useId()
+  const view_ = acceptor === undefined ? undefined : acceptorView(acceptor, shown.current)
+  const pandaSprite = usePandaSprite()
   const active: ActiveMarks = {
     stateId: activeStateId,
     transitionId: failedTransitionId ?? activeTransitionId,
@@ -103,6 +111,7 @@ export function ProgramPane({
         : { transitionId: failedTransitionId, actionIndex: failedActionIndex },
     symbol: WORD_SYMBOLS.find((x) => x === readSymbol),
     endOfWord,
+    noRule,
   }
   const diagnostics = useMemo(() => [...report.errors, ...report.warnings], [report])
   // Stable layout object: the graph keeps a drag in progress across unrelated re-renders.
@@ -185,55 +194,87 @@ export function ProgramPane({
             <span>{t('worldEditor.redo')}</span>
           </button>
         )}
-        {acceptor !== undefined && view === 'table' && ruleViews && (
+        {acceptor !== undefined && view === 'table' && shown.views.length > 1 && (
           <div
             className="rules-layout"
             role="group"
-            aria-label={t('acceptor.layout.label')}
-            data-guide="rulesLayout"
+            aria-label={t('acceptor.views.label')}
+            data-guide="ruleViews"
           >
             <span className="rules-layout-label" aria-hidden="true">
-              {t('acceptor.layout.label')}
+              {t('acceptor.views.label')}
             </span>
-            {RULES_LAYOUTS.map((l) => (
+            {shown.views.map((v) => (
               <button
-                key={l}
+                key={v}
                 type="button"
-                className={`segment${rulesLayout === l ? ' is-current' : ''}`}
-                aria-pressed={rulesLayout === l}
+                className={`segment${shown.current === v ? ' is-current' : ''}`}
+                aria-pressed={shown.current === v}
                 onClick={() => {
-                  acceptorHelp().getState().showLayout(l)
+                  ruleViews().getState().choose(v)
                 }}
               >
-                {t(LAYOUT_TEXT[l])}
+                {t(VIEW_TEXT[v])}
+                {shown.fresh.includes(v) && (
+                  <span className="badge new-badge">{t('acceptor.views.new')}</span>
+                )}
               </button>
             ))}
-            {rulesLayout !== standardLayout && (
+            {/* Hiding is reversible only in the settings (PD-076); with one view left the switch goes. */}
+            <details className="rules-layout-menu">
+              <summary aria-label={t('acceptor.views.more')} title={t('acceptor.views.more')}>
+                <Icon name="more" />
+              </summary>
+              <div className="rules-layout-menu-body">
+                <button
+                  type="button"
+                  className="tool-button"
+                  onClick={(e) => {
+                    e.currentTarget.closest('details')?.removeAttribute('open')
+                    ruleViews().getState().hide(shown.current)
+                  }}
+                >
+                  {t('acceptor.views.hide', { view: t(VIEW_TEXT[shown.current]) })}
+                </button>
+                <p className="muted">{t('acceptor.views.hideNote')}</p>
+              </div>
+            </details>
+          </div>
+        )}
+      </div>
+      {acceptor !== undefined && view === 'table' && shown.invitation !== undefined && (
+        <aside className="view-invitation" aria-labelledby={invitationTitle}>
+          <img src={pandaSprite('panda-south-happy')} alt="" width="56" height="56" />
+          <div className="view-invitation-text">
+            <p>
+              <strong id={invitationTitle}>
+                {t('acceptor.views.inviteTitle', { view: t(VIEW_TEXT[shown.invitation]) })}
+              </strong>{' '}
+              {t(INVITE_TEXT[shown.invitation])}
+            </p>
+            <p className="view-invitation-actions">
+              <button
+                type="button"
+                className="tool-button primary"
+                onClick={() => {
+                  if (shown.invitation !== undefined) ruleViews().getState().choose(shown.invitation)
+                }}
+              >
+                {t('acceptor.views.tryIt')}
+              </button>
               <button
                 type="button"
                 className="tool-button"
                 onClick={() => {
-                  acceptorHelp().getState().setStandardLayout(rulesLayout)
+                  if (shown.invitation !== undefined) ruleViews().getState().postpone(shown.invitation)
                 }}
               >
-                {t('acceptor.layout.makeStandard')}
+                {t('acceptor.views.later')}
               </button>
-            )}
+            </p>
           </div>
-        )}
-        {acceptor !== undefined && acceptor.stage !== 'explicit' && (
-          <label className="check-chip more-help">
-            <input
-              type="checkbox"
-              checked={moreHelp}
-              onChange={(e) => {
-                acceptorHelp().getState().setMoreHelp(e.target.checked)
-              }}
-            />
-            <span>{t('acceptor.moreHelp')}</span>
-          </label>
-        )}
-      </div>
+        </aside>
+      )}
       {rejection !== undefined && (
         <div className="rejection" role="alert">
           <p>
@@ -254,14 +295,7 @@ export function ProgramPane({
         </div>
       )}
       {view === 'table' && acceptor !== undefined && view_ !== undefined ? (
-        <AcceptorTable
-          store={store}
-          automaton={automaton}
-          context={acceptor}
-          view={view_}
-          active={active}
-          layout={rulesLayout}
-        />
+        <AcceptorTable store={store} automaton={automaton} context={acceptor} view={view_} active={active} />
       ) : view === 'table' ? (
         <TransitionTable store={store} automaton={automaton} diagnostics={diagnostics} active={active} />
       ) : (
@@ -340,7 +374,7 @@ export function ProgramPane({
       ) : (
         <AcceptorHelp
           view={view}
-          stage={acceptor.stage}
+          trap={acceptor.trap}
           openAtStart={helpAtStart && automaton.transitions.length === 0}
         />
       )}

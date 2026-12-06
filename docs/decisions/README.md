@@ -84,7 +84,7 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 078 | [Hosting requirements without choosing a provider](ADR-078-hosting-requirements.md) | Accepted (amended by PD-040) |
 | 079 | [The first complete web version is `1.0.0-rc.1`](ADR-079-release-candidate-version.md) | Accepted |
 | 080 | [The debugger is a dock at the bottom edge](ADR-080-debugger-dock.md) | Accepted (amended by ADR-117) |
-| 081 | [Four acceptor help stages, defined only in `acceptorRules(stage)`](ADR-081-acceptor-help-stages.md) | Accepted |
+| 081 | [Four acceptor help stages, defined only in `acceptorRules(stage)`](ADR-081-acceptor-help-stages.md) | Superseded by ADR-133 |
 | 082 | [Blossom kinds and the sensor „Blüte?“ (Blossom?)](ADR-082-blossom-kinds.md) | Accepted |
 | 083 | [Acceptor levels describe a language by example words](ADR-083-acceptor-levels.md) | Accepted |
 | 084 | [Resetting the learning path](ADR-084-reset-learning-path.md) | Accepted (amended by PD-065) |
@@ -135,7 +135,8 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 129 | [Garden shapes, a shared ground line and ground decoration](ADR-129-garden-shapes-ground-line-and-decoration.md) | Accepted, amended by ADR-130 |
 | 130 | [Garden style as a device preference, dressed after the layout per level](ADR-130-garden-style-as-device-preference.md) | Accepted, amended by ADR-131 |
 | 131 | [Ground decoration in themed patches on a jittered grid](ADR-131-ground-decoration-in-themed-patches.md) | Accepted |
-| 132 | [Acceptor rules in two views, chosen in the acceptor help store](ADR-132-acceptor-rule-views.md) | Accepted |
+| 132 | [Acceptor rules in two views, chosen in the acceptor help store](ADR-132-acceptor-rule-views.md) | Accepted, amended by ADR-133 |
+| 133 | [Three rule views in a profile store, and the level rule „Mit Falle“ / „Ohne Falle“](ADR-133-acceptor-views-and-level-rule.md) | Accepted |
 
 ## How to write an ADR
 

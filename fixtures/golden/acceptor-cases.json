@@ -468,7 +468,7 @@
       }
     },
     {
-      "id": "ACC-RUN-UNDECIDED-IS-NO-STAGE-3",
+      "id": "ACC-RUN-UNDECIDED-IS-NO-WITHOUT-TRAP",
       "category": "run",
       "automaton": {
         "kind": "acceptor",
@@ -541,7 +541,7 @@
         "none",
         "pink"
       ],
-      "stage": "acceptingStates",
+      "stage": "classic",
       "word": [
         "pink"
       ],

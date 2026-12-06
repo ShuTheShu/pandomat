@@ -3,6 +3,7 @@
 // and the validation of the new level fields. tools/validate_bundle.py checks the same cases with
 // its own implementation.
 import { describe, expect, it } from 'vitest'
+import { trapOfStage } from '../../src/core/acceptor'
 import { acceptorsEquivalent } from '../../src/core/acceptor-equivalence'
 import { validateAutomaton } from '../../src/core/automaton'
 import { codesOf, type Diagnostic, type DiagnosticTarget } from '../../src/core/diagnostics'
@@ -121,7 +122,7 @@ describe('task golden cases – locks and state limit (ADR-096, ADR-101)', () =>
 
 describe('task golden cases – acceptor equivalence (ADR-099)', () => {
   it.each(byCategory('equivalence'))('%s', (_id, c) => {
-    const context = { alphabet: c.alphabet, stage: c.stage }
+    const context = { alphabet: c.alphabet, trap: trapOfStage(c.stage) }
     const [a, b] = [named(c.a), named(c.b)]
     expect(validateAutomaton(a, context).errors).toEqual([])
     expect(validateAutomaton(b, context).errors).toEqual([])

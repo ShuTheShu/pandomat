@@ -83,14 +83,13 @@ Binding mapping between the English terms used in the documentation, the German 
 | word / symbol / alphabet | Wort / Zeichen / Alphabet | `word` / `WordSymbol` / `alphabet` | symbols `none` / `pink` / `white`, shown as „Lücke“ (gap, PD-070) / „grün“ / „golden“; `none` is never called „leer“, which names only the empty word „leeres Wort“ |
 | flower bed | Beet | `wordWorld(word)` | generated world of a word, never stored |
 | example word, main word | Beispielwort, Hauptwort | `acceptor.words[]`, first word | instead of test worlds |
-| yes state (accepting state) | Ja-Zustand (akzeptierender Zustand) | `accepting: true` | missing = still open (help stage 1–2) |
-| end-of-word rule | Wortende-Regel | how `accepting` is shown in help stage 1–2 | no separate field |
+| yes state (accepting state) | Ja-Zustand (akzeptierender Zustand) | `accepting: true` | a name, not a control: double border in graph and „Kurz“; missing = still open („Mit Falle“) or No („Ohne Falle“) |
+| end-of-word rule | Wortende-Regel | how `accepting` is shown in every view | no separate field |
 | verdict | Urteil | `verdict` | `accept` / `reject` |
-| end of word / silent no | Wortende / stilles Nein | `haltReason: 'endOfWord'` / `'noRule'` | |
-| help stage | Hilfestufe | `acceptor.stage`, `acceptorRules(stage)` | `explicit`, `readsForward`, `acceptingStates`, `classic` |
-| rules view (in full / short) | Ausführlich / Kurz („Kurze Schreibweise“) | `RulesLayout` `'long'` / `'short'`, `acceptorHelp().layout`, `standardLayout` | display only, never in a program or level (PD-073, ADR-132) |
+| end of word / rule says No | Wortende / „✕ Nein (sofort)“ | `haltReason: 'endOfWord'` / `'noRule'` | „Nein“ is a missing transition, „Ohne Falle“ only (PD-076) |
+| level rule: with / without a trap | Nein sagen: Mit Falle / Ohne Falle | `AcceptorTrap` `'required'` / `'optional'`, `acceptorRules(trap)`; stored as `acceptor.stage` via `trapOfStage` / `stageOfTrap` | the former help stages; `classic` = without a trap (ADR-133) |
+| rule views | Mit Sensoren / Mit Zeichen / Kurz | `RuleView` `'sensors'` / `'symbols'` / `'short'`, `ruleViews()` store, `shownViews`, `ruleViewsAt` | display only, never in a program or level; profile (PD-076, ADR-133) |
 | trap state | Fangzustand | `addTrapState` | command only, no field |
-| show more help | Mehr Hilfe anzeigen | `acceptorHelp.moreHelp` | profile setting (ADR-081), presentation only |
 | step-by-step guide / next step on request | Anleitung / Ich komme gar nicht weiter | `guide.mode: 'tutorial'` / `'onRequest'` | PD-013, ADR-041, ADR-047 |
 | hide / show the guide | Anleitung ausblenden / Anleitung zeigen | `guideHidden`, `hideGuide` / `showGuide` | guide levels only, for the visit (PD-035, ADR-102) |
 | guide step | Anleitungsschritt | `GuideStep` (`text`, `target`, `done`) | done as soon as the program shows it |

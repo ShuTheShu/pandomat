@@ -64,7 +64,7 @@ const readsPink = (id: string, from: string, to: string, symbol: 'none' | 'pink'
   actions: ['move' as const],
 })
 
-/** „Enthält eine rosa Blüte“: two example words, help stage 3 (every case needs a rule). */
+/** „Enthält eine rosa Blüte“: two example words, „Mit Falle“ (every case needs a rule). */
 const containsPink = base('contains-pink', {
   mode: 'acceptor',
   testCases: [],
@@ -177,7 +177,7 @@ describe('acceptor levels (PD-012)', () => {
     expect(results.w1?.result.outcome).toBe('pass')
     // The chosen word passed, so the other one was checked at once (PD-051).
     expect(results.w2?.result.outcome).toBe('pass')
-    // But a case is open in help stage 3: the level is not completed yet.
+    // But a case is open „Mit Falle“: the level is not completed yet.
     expect(statusOf(progress.getState(), containsPink.id, 1)).toBe('inProgress')
 
     session.program.getState().setSymbolTarget('b', 'none', 'b')

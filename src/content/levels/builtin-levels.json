@@ -10039,7 +10039,7 @@
       "revision": 1,
       "metadata": {
         "title": "Gerade viele Bambusse",
-        "description": "Dein Automat sagt Ja, wenn im Beet eine gerade Anzahl Bambusse wächst. Null ist auch gerade. Neu: Statt „Ende: Ja“ markierst du Ja-Zustände. Endet das Wort in einem anderen Zustand, heißt es Nein.",
+        "description": "Dein Automat sagt Ja, wenn im Beet eine gerade Anzahl Bambusse wächst. Null ist auch gerade. Neu: Ein Zustand, der am Wortende Ja sagt, heißt Ja-Zustand. Im Graph hat er einen doppelten Rand.",
         "difficulty": 4,
         "story": "Gerade oder ungerade? Mein Zustand weiß es.",
         "author": "Pandomat",

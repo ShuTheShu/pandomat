@@ -14,9 +14,11 @@ export { GLOSSARY, glossaryTerm, type GlossaryTerm } from '../content/glossary'
 export { taskRetell } from '../content/task-retell'
 
 import { glossaryTerm } from '../content/glossary'
-import { pathEntries as entries } from '../content/learn-path'
+import { pathEntries as entries, type PathEntry } from '../content/learn-path'
 import { BUILTIN_LEVELS } from '../content/levels'
-import { ACTIONS, judgesByHand, type AcceptorStage, type ActionId, type SensorId } from '../core/types'
+import { ACTIONS, judgesByHand, type AcceptorTrap, type ActionId, type SensorId } from '../core/types'
+import { trapOfStage } from '../core/acceptor'
+import { RULE_VIEWS, type RuleView } from './rule-views'
 
 /**
  * Sensors offered in a level of the path (tester feedback, ADR-045): one after the other, each from
@@ -37,35 +39,49 @@ export function sensorsAvailableAt(levelId: string): readonly SensorId[] | undef
 }
 
 /**
- * Help stage of the acceptor level before this one on the path (PD-012, concept §3.4): a different
- * stage gets the card "Neu in diesem Level". Undefined for the first acceptor level of the path.
- * Levels that judge words by hand (L61) have no rules to show and do not count.
+ * Level rule of the acceptor level before this one on the path (PD-076): a different rule gets the
+ * card "Neu in diesem Level". Undefined for the first acceptor level of the path. Levels that judge
+ * words by hand (L61) have no rules to show and do not count.
  */
-export function previousAcceptorStage(levelId: string): AcceptorStage | undefined {
+export function previousAcceptorTrap(levelId: string): AcceptorTrap | undefined {
   const order = entries().map((e) => e.levelId)
   const index = order.indexOf(levelId)
   for (let i = index - 1; i >= 0; i--) {
     const level = BUILTIN_LEVELS.find((l) => l.id === order[i])
-    const stage = level === undefined || judgesByHand(level) ? undefined : level.acceptor?.stage
-    if (stage !== undefined) return stage
+    const spec = level === undefined || judgesByHand(level) ? undefined : level.acceptor
+    if (spec !== undefined) return trapOfStage(spec.stage)
   }
   return undefined
 }
 
-/** The glossary term whose level introduces the short view of the acceptor rules (PD-073). */
-export const SHORT_RULES_TERM = 'kurze-schreibweise'
+/**
+ * The glossary terms whose levels introduce a view of the acceptor rules (PD-076): „Mit Zeichen“
+ * in L34, „Kurz“ in L36. „Mit Sensoren“ is there from the first acceptor level on.
+ */
+export const VIEW_TERMS: Readonly<Record<Exclude<RuleView, 'sensors'>, string>> = {
+  symbols: 'ansicht-mit-zeichen',
+  short: 'kurze-schreibweise',
+}
+
+const introducedBy = (entry: PathEntry): RuleView[] =>
+  RULE_VIEWS.filter((v) => v !== 'sensors' && (entry.concepts ?? []).includes(VIEW_TERMS[v]))
 
 /**
- * Whether a level offers the switch between „Ausführlich“ and „Kurz“ for acceptor rules (PD-073):
- * from the level that introduces the short view on; levels off the path always offer it. Before it,
- * the rules are always written out in full.
+ * The views of acceptor rules a level offers (PD-076): on the path „Mit Sensoren“ and every view
+ * introduced up to this level; levels off the path (sandbox, own levels) offer all three.
  */
-export function ruleViewsAvailableAt(levelId: string): boolean {
+export function ruleViewsAt(levelId: string): readonly RuleView[] {
   const order = entries()
   const index = order.findIndex((e) => e.levelId === levelId)
-  if (index < 0) return true
-  const intro = order.findIndex((e) => e.concepts?.includes(SHORT_RULES_TERM))
-  return intro >= 0 && index >= intro
+  if (index < 0) return RULE_VIEWS
+  const introduced = order.slice(0, index + 1).flatMap(introducedBy)
+  return RULE_VIEWS.filter((v) => v === 'sensors' || introduced.includes(v))
+}
+
+/** The view of acceptor rules this level of the path introduces, if any (L34, L36). */
+export function newViewAt(levelId: string): RuleView | undefined {
+  const entry = entries().find((e) => e.levelId === levelId)
+  return entry === undefined ? undefined : introducedBy(entry)[0]
 }
 
 /**

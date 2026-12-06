@@ -1,4 +1,4 @@
-// Level editor for acceptor levels (PD-012, concept §5.6): alphabet, help stage, language notation
+// Level editor for acceptor levels (PD-012, concept §5.6): alphabet, level rule (PD-076), language notation
 // and the example words with their expected verdicts. The beds are generated from the words, so no
 // world editor is needed.
 import { useState } from 'react'
@@ -10,30 +10,18 @@ import {
   setAlphabet,
   setLanguageNotation,
   setMainWord,
-  setStage,
+  setTrap,
   setWordExpected,
   type LevelEdit,
 } from '../../core/level-commands'
-import {
-  ACCEPTOR_STAGES,
-  type AcceptorStage,
-  type Level,
-  type Verdict,
-  type WordSymbol,
-} from '../../core/types'
-import { t, type MessageKey } from '../../i18n'
+import { trapOfStage } from '../../core/acceptor'
+import { ACCEPTOR_TRAPS, type Level, type Verdict, type WordSymbol } from '../../core/types'
+import { t } from '../../i18n'
 import { Icon } from '../icons'
-import { symbolLabel, verdictLabel } from '../program/acceptor-labels'
+import { symbolLabel, TRAP_LABELS, verdictLabel } from '../program/acceptor-labels'
 import { SymbolGlyph, WordGlyphs } from '../simulation/WordBar'
 import { DraftField } from './DraftField'
 import '../styles/acceptor.css'
-
-const STAGE_LABELS = {
-  explicit: 'acceptor.stage.explicit',
-  readsForward: 'acceptor.stage.readsForward',
-  acceptingStates: 'acceptor.stage.acceptingStates',
-  classic: 'acceptor.stage.classic',
-} as const satisfies Record<AcceptorStage, MessageKey>
 
 function nextWordId(taken: readonly string[]): string {
   for (let n = 1; ; n++) {
@@ -79,17 +67,17 @@ export function WordsEditor({ level, edit }: Props) {
         </select>
       </label>
       <label className="field">
-        <span>{t('acceptor.editor.stage')}</span>
+        <span>{t('acceptor.rule.label')}</span>
         <select
-          value={spec.stage}
+          value={trapOfStage(spec.stage)}
           onChange={(e) => {
-            const stage = ACCEPTOR_STAGES.find((s) => s === e.target.value)
-            if (stage !== undefined) edit(okEdit((l) => setStage(l, stage)))
+            const trap = ACCEPTOR_TRAPS.find((x) => x === e.target.value)
+            if (trap !== undefined) edit(okEdit((l) => setTrap(l, trap)))
           }}
         >
-          {ACCEPTOR_STAGES.map((stage) => (
-            <option key={stage} value={stage}>
-              {t(STAGE_LABELS[stage])}
+          {ACCEPTOR_TRAPS.map((trap) => (
+            <option key={trap} value={trap}>
+              {t(TRAP_LABELS[trap])}
             </option>
           ))}
         </select>

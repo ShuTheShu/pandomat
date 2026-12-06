@@ -69,8 +69,9 @@ Derived behaviour that depends only on this data:
   [`state/learn-path.ts`](../../src/state/learn-path.ts)): concepts and actions accumulate along the
   path; levels outside the path offer everything.
 - **Whether a level has an introduction** (`lessonFor` in [`state/lessons.ts`](../../src/state/lessons.ts)):
-  it has new concepts, a `lessons.json` entry, or a new acceptor help stage compared with the
-  previous acceptor level on the path.
+  it has new concepts, a `lessons.json` entry, a new view of acceptor rules, or a level rule
+  („Mit Falle“ / „Ohne Falle“) different from the previous acceptor level on the path
+  (`hasAcceptorNews`).
 - **The book** (`lessonBook`) and when a chapter turns golden (`lessonDone`).
 
 ## What guards the content
@@ -132,7 +133,7 @@ unit test) the loaders return the German data unchanged.
    level, `concepts` for new glossary terms, `actions` if it unlocks actions.
 4. **New terms** go into `src/content/glossary.json` (with `sensor` if the term is a sensor).
 5. **Retell the task** in `src/content/task-retell.json`.
-6. **Introduction**, if the level brings new terms, controls or a new help stage: add an entry to
+6. **Introduction**, if the level brings new terms, controls, a new view of acceptor rules or a changed level rule: add an entry to
    `src/content/lessons.json` (title different from the level, lead, sections, tasks).
 7. **Guide**, if it is a tutorial or should answer „Ich komme gar nicht weiter“: add `guide` to the
    level. Any new control a step points at needs a `data-guide` attribute in the UI. Action steps

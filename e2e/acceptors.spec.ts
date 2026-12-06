@@ -1,4 +1,4 @@
-// Acceptors, help stages and step-by-step guides (PD-012, PD-013) in every browser/viewport project.
+// Acceptors, views of the rules, the level rule and step-by-step guides (PD-012, PD-013, PD-076) in every browser/viewport project.
 import { expect, test, type Page } from '@playwright/test'
 import { axeViolations, guideStep, openHelp, stayAfterCompletion } from './support'
 
@@ -37,29 +37,46 @@ async function expectAccessible(page: Page, label: string): Promise<void> {
 const L37 = 'L37-gerade-bluetenzahl'
 
 test('an acceptor level is solved in the DEA table and all example words are judged', async ({ page }) => {
-  // The before/after of the new help stage is on the introduction of the level (ADR-046).
+  // A new view is named on the introduction of the level that brings it (ADR-046, PD-076).
+  await page.goto('/#/learn/L36-das-letzte-zeichen/intro')
+  await expect(page.getByRole('heading', { name: 'Neu in der Tabelle' })).toBeVisible()
   await page.goto(`/#/learn/${L37}/intro`)
   await expect(page.getByRole('heading', { level: 1, name: 'Ja-Zustände' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Neue Hilfestufe in der Tabelle' })).toBeVisible()
   await openLevel(page, L37)
   await expect(page.getByRole('list', { name: 'Beispielwörter' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Einführung noch einmal ansehen' })).toBeVisible()
   await table(page, L37)
   await page.getByRole('button', { name: 'Zustand hinzufügen' }).first().click()
   const cell = (symbol: string, state: string) => page.getByLabel(`Bei „${symbol}“ in „${state}“`)
-  // „Ausführlich“ is the standard (PD-073): one row per rule, the next state by its name.
+  // „Mit Sensoren“ comes first (PD-076): one row per rule, the next state by its name. „Mit Falle“:
+  // a rule without a next state is still missing.
+  await expect(cell('Bambus', 'Zustand 1')).toHaveValue('')
+  await expect(cell('Bambus', 'Zustand 1').locator('option').first()).toHaveText('– fehlt noch')
   await cell('Bambus', 'Zustand 1').selectOption({ label: 'Zustand 2' })
   await cell('Lücke', 'Zustand 1').selectOption({ label: 'Zustand 1' })
-  // „Kurz“ edits the same rules in cards.
+  // The views not tried yet are „neu“, and the panda invites to the first of them.
   const layouts = page.getByRole('group', { name: 'Regeln anzeigen' })
+  await expect(layouts.getByText('neu')).toHaveCount(2)
+  const invitation = page.getByRole('complementary', { name: 'Neu: „Mit Zeichen“.' })
+  await invitation.getByRole('button', { name: 'Ausprobieren' }).click()
+  await expect(layouts.getByRole('button', { name: 'Mit Zeichen' })).toHaveAttribute('aria-pressed', 'true')
+  // One invitation at a time: next comes „Kurz“; „Später“ keeps only its badge.
+  const next = page.getByRole('complementary', { name: 'Neu: „Kurz“.' })
+  await next.getByRole('button', { name: 'Später' }).click()
+  await expect(page.getByRole('complementary', { name: /^Neu: / })).toHaveCount(0)
+  await expect(layouts.getByText('neu')).toHaveCount(1)
+  // „Kurz“ edits the same rules in cards.
   await layouts.getByRole('button', { name: 'Kurz' }).click()
-  await expect(page.getByRole('button', { name: 'Als Standard verwenden' })).toBeVisible()
   await cell('Bambus', 'Zustand 2').selectOption({ label: 'weiter mit Zustand 1' })
   await cell('Lücke', 'Zustand 2').selectOption({ label: 'weiter mit Zustand 2' })
-  await layouts.getByRole('button', { name: 'Ausführlich' }).click()
-  await expect(page.getByRole('button', { name: 'Als Standard verwenden' })).toHaveCount(0)
-  // Help stage 3: Ja-Zustände instead of end-of-word rules.
-  await page.getByRole('checkbox', { name: '„Zustand 1“ ist ein Ja-Zustand' }).check()
+  // „⋯“ hides the view shown; it comes back only in the settings.
+  await page.getByLabel('Mehr zu den Ansichten').click()
+  await page.getByRole('button', { name: '„Kurz“ ausblenden' }).click()
+  await expect(layouts.getByRole('button', { name: 'Kurz' })).toHaveCount(0)
+  await layouts.getByRole('button', { name: 'Mit Sensoren' }).click()
+  // „Mit Falle“: every end of word is decided; the name of a Ja-Zustand is shown by its double border.
+  await page.getByLabel('Am Wortende in „Zustand 1“').selectOption('yes')
+  await page.getByLabel('Am Wortende in „Zustand 2“').selectOption('no')
   await task(page, L37)
   await page.getByRole('button', { name: 'Dieses Wort testen' }).click()
   await expect(page.getByText('Dieses Wort gehört zur Sprache. Dein Automat sagt: Ja.')).toBeVisible({
@@ -77,14 +94,14 @@ test('an acceptor level is solved in the DEA table and all example words are jud
   await expectAccessible(page, 'acceptor level')
 })
 
-test('help stage 1: an open end of word stops the run, the debugger states the verdict', async ({ page }) => {
+test('„Mit Falle“: an open end of word stops the run, the debugger states the verdict', async ({ page }) => {
   const id = 'L35-irgendwo-eine-bluete'
   await openLevel(page, id)
   await table(page, id)
   // Without a rule for "Bambus" and without an end-of-word decision, the table shows the open cases.
   await expect(page.getByLabel('Am Wortende in „Zustand 1“')).toHaveValue('open')
-  // Before „Das erste Zeichen“ the rules are always written out in full, without a switch (PD-073),
-  // in help stage 1 with the two sensors of every program (PD-075).
+  // Before „Das erste Zeichen“ only „Mit Sensoren“ is offered, so there is no switch (PD-076): the
+  // two sensors of every program (PD-075).
   await expect(page.getByRole('group', { name: 'Regeln anzeigen' })).toHaveCount(0)
   const rules = page.getByRole('table', { name: 'Regeln von „Zustand 1“' })
   await expect(rules.getByRole('columnheader', { name: 'Auf Bambus' })).toBeVisible()
@@ -160,11 +177,11 @@ test('a tutorial leads click by click; the next level offers the next step in "H
   await expect(guideStep(page)).toContainText('Klicke bei Regel 1 auf „+ Aktion“')
 })
 
-test('the sandbox has acceptors with a word, alphabet and help stage', async ({ page }) => {
+test('the sandbox has acceptors with a word, alphabet and level rule', async ({ page }) => {
   await page.goto('/#/sandbox/world')
   await page.getByRole('button', { name: 'Neuer Akzeptor mit Wort' }).click()
   await expect(page.getByRole('heading', { name: 'Wort zum Ausprobieren' })).toBeVisible()
-  await page.getByLabel('Hilfestufe').selectOption('classic')
+  await page.getByLabel('Nein sagen').selectOption('optional')
   await page.getByLabel('Zeichen im Beet').selectOption('colours')
   await page.getByRole('button', { name: 'golden anhängen' }).click()
   await expect(page.locator('.word-bar .word-symbol')).toHaveCount(5)

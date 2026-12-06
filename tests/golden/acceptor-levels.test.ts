@@ -1,13 +1,14 @@
 // Acceptor levels (PD-012, concept §5.9): trivial automata never pass, each reference really decides
 // the language of its description (compared with a hand-written predicate on all short words), and
-// the help stage never goes down within a chapter. The example words of „Was passiert?“ levels and
+// every change of the level rule „Mit Falle“ / „Ohne Falle“ along the path is introduced (PD-076). The example words of „Was passiert?“ levels and
 // the two acceptors of „Gleich oder verschieden?“ levels (PD-034) follow their descriptions too.
 import { describe, expect, it } from 'vitest'
 import { LEARN_PATH } from '../../src/content/learn-path'
 import { BUILTIN_LEVELS } from '../../src/content/levels'
-import { ACCEPTOR_STAGES, taskType, type Automaton, type Level, type Word } from '../../src/core/types'
+import { ACCEPTOR_TRAPS, taskType, type Automaton, type Level, type Word } from '../../src/core/types'
 import { wordKey, wordsUpTo } from '../../src/core/acceptor'
 import { acceptorContextOf } from '../../src/core/level'
+import { lessonFor } from '../../src/state/lessons'
 import { checkLevel, languageSample } from '../../src/simulation/level-checker'
 import { referenceSolutions } from './fixtures'
 
@@ -57,9 +58,9 @@ function constant(accepting: boolean): Automaton {
 }
 
 describe('built-in acceptor levels', () => {
-  it('there are acceptor levels in every help stage', () => {
-    const stages = new Set(acceptorLevels.map((l) => l.acceptor?.stage))
-    expect([...stages].sort()).toEqual([...ACCEPTOR_STAGES].sort())
+  it('there are acceptor levels with and without a trap', () => {
+    const traps = new Set(acceptorLevels.map((l) => acceptorContextOf(l)?.trap))
+    expect([...traps].sort()).toEqual([...ACCEPTOR_TRAPS].sort())
   })
 
   it.each(buildAcceptorLevels.map((l) => [l.id, l] as const))(
@@ -116,13 +117,20 @@ describe('built-in acceptor levels', () => {
     },
   )
 
-  it('the help stage never goes down within a chapter', () => {
-    for (const chapter of LEARN_PATH) {
-      const stages = chapter.levels
-        .map((e) => BUILTIN_LEVELS.find((l) => l.id === e.levelId)?.acceptor?.stage)
-        .filter((s) => s !== undefined)
-        .map((s) => ACCEPTOR_STAGES.indexOf(s))
-      expect(stages, chapter.id).toEqual([...stages].sort((a, b) => a - b))
+  it('a level that changes the level rule along the path has an introduction that says so', () => {
+    let previous: string | undefined
+    const changes: string[] = []
+    for (const entry of LEARN_PATH.flatMap((c) => c.levels)) {
+      const level = BUILTIN_LEVELS.find((l) => l.id === entry.levelId)
+      const trap = level === undefined ? undefined : acceptorContextOf(level)?.trap
+      if (trap === undefined || level?.acceptor?.words.length === 0) continue
+      if (previous !== undefined && trap !== previous) {
+        changes.push(entry.levelId)
+        expect(lessonFor(entry.levelId)?.acceptorNews, entry.levelId).toBe(true)
+      }
+      previous = trap
     }
+    // „Nur Bambus“ starts „Ohne Falle“; chapter 10 begins „Mit Falle“ once more and then drops it.
+    expect(changes).toEqual(['L39-nur-blueten', 'L43-eine-weisse-dabei', 'L44-nach-weiss-kein-rosa'])
   })
 })

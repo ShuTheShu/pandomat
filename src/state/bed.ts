@@ -1,9 +1,9 @@
 // Sandbox acceptors (PD-012, concept §3.5 and §5.6): the word to try replaces the world; alphabet and
-// help stage belong to the project. Changing the stage keeps the automaton as it is.
+// level rule (stored as `stage`, ADR-133) belong to the project. Changing the rule keeps the automaton.
 import { createStore, type StoreApi } from 'zustand/vanilla'
-import { normalizeAlphabet, type AcceptorContext } from '../core/acceptor'
+import { normalizeAlphabet, stageOfTrap, trapOfStage, type AcceptorContext } from '../core/acceptor'
 import { LIMITS } from '../core/limits'
-import type { AcceptorStage, Word, WordSymbol } from '../core/types'
+import type { AcceptorStage, AcceptorTrap, Word, WordSymbol } from '../core/types'
 
 export interface BedState {
   readonly word: Word
@@ -15,7 +15,8 @@ export interface BedActions {
   setWord(word: Word): void
   /** Blossom kinds besides „Lücke“ (`none`); symbols outside the new alphabet are removed from the word. */
   setAlphabet(kinds: readonly WordSymbol[]): void
-  setStage(stage: AcceptorStage): void
+  /** „Mit Falle“ or „Ohne Falle“ (PD-076). */
+  setTrap(trap: AcceptorTrap): void
 }
 
 export type BedStore = BedState & BedActions
@@ -36,10 +37,13 @@ export function createBedStore(initial: BedState = DEFAULT_BED): StoreApi<BedSto
       const alphabet = normalizeAlphabet(['none', ...kinds])
       set({ alphabet, word: get().word.filter((s) => alphabet.includes(s)) })
     },
-    setStage: (stage) => {
-      set({ stage })
+    setTrap: (trap) => {
+      set({ stage: stageOfTrap(trap) })
     },
   }))
 }
 
-export const bedContext = (s: BedState): AcceptorContext => ({ alphabet: s.alphabet, stage: s.stage })
+export const bedContext = (s: BedState): AcceptorContext => ({
+  alphabet: s.alphabet,
+  trap: trapOfStage(s.stage),
+})

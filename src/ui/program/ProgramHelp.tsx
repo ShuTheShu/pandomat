@@ -3,7 +3,7 @@
 // while the program has no rule yet; afterwards it starts folded (ADR-044). An X closes it. In
 // levels the same text is the answer to "Wie baue ich ein Programm?" in "Hilfe" (ADR-048).
 import { useEffect, useId, useState, type ReactNode } from 'react'
-import type { AcceptorStage } from '../../core/types'
+import type { AcceptorTrap } from '../../core/types'
 import { t, type MessageKey } from '../../i18n'
 import { markProgramHelpSeen, programHelpSeen, type ProgramHelpKind } from '../../state/program-help'
 import { Icon } from '../icons'
@@ -121,18 +121,16 @@ export function ProgramHelpBody({ view }: { readonly view: 'table' | 'graph' }) 
   )
 }
 
-const STAGE_HELP = {
-  explicit: 'acceptorHelp.stage.explicit',
-  readsForward: 'acceptorHelp.stage.readsForward',
-  acceptingStates: 'acceptorHelp.stage.acceptingStates',
-  classic: 'acceptorHelp.stage.classic',
-} as const satisfies Record<AcceptorStage, MessageKey>
+const TRAP_HELP = {
+  required: 'acceptorHelp.trap.required',
+  optional: 'acceptorHelp.trap.optional',
+} as const satisfies Record<AcceptorTrap, MessageKey>
 
-/** "So baust du einen Akzeptor" (PD-012): what the acceptor does and what this help stage shows. */
-export function AcceptorHelp({ view, stage, openAtStart }: Props & { readonly stage: AcceptorStage }) {
+/** "So baust du einen Akzeptor" (PD-012): what the acceptor does and what the level rule says (PD-076). */
+export function AcceptorHelp({ view, trap, openAtStart }: Props & { readonly trap: AcceptorTrap }) {
   return (
     <HelpFrame kind="acceptor" openAtStart={openAtStart} summary={t('acceptorHelp.summary')}>
-      <AcceptorHelpBody view={view} stage={stage} />
+      <AcceptorHelpBody view={view} trap={trap} />
     </HelpFrame>
   )
 }
@@ -140,10 +138,10 @@ export function AcceptorHelp({ view, stage, openAtStart }: Props & { readonly st
 /** The text of "So baust du einen Akzeptor", without the folding frame. */
 export function AcceptorHelpBody({
   view,
-  stage,
+  trap,
 }: {
   readonly view: 'table' | 'graph'
-  readonly stage: AcceptorStage
+  readonly trap: AcceptorTrap
 }) {
   const id = useId()
   const steps =
@@ -163,9 +161,9 @@ export function AcceptorHelpBody({
           <h3 id={`${id}-read`}>{t('acceptorHelp.readHeading')}</h3>
           <p>{t('acceptorHelp.readWhat')}</p>
         </section>
-        <section className="help-card" aria-labelledby={`${id}-stage`}>
-          <h3 id={`${id}-stage`}>{t('acceptorHelp.stageHeading')}</h3>
-          <p>{t(STAGE_HELP[stage])}</p>
+        <section className="help-card" aria-labelledby={`${id}-rule`}>
+          <h3 id={`${id}-rule`}>{t('acceptorHelp.ruleHeading')}</h3>
+          <p>{t(TRAP_HELP[trap])}</p>
         </section>
       </div>
       <h3 className="help-steps-heading">{t(view === 'table' ? 'help.stepsTable' : 'help.stepsGraph')}</h3>

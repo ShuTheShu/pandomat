@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { wordWorld } from '../../core/acceptor'
-import type { AcceptorStage, Automaton, Transition, Word, WordSymbol, World } from '../../core/types'
+import type { AcceptorTrap, Automaton, Transition, Word, WordSymbol, World } from '../../core/types'
 import { createWorld } from '../../core/world-commands'
 import { createDocumentHistory } from '../../state/document-history'
 import { createLevelLibrary, findLevel } from '../../state/level-library'
@@ -324,10 +324,10 @@ describe('DebuggerPanel: acceptor verdicts (PD-012, concept §3.4)', () => {
   function acceptorBar(
     automaton: Automaton,
     word: Word,
-    stage: AcceptorStage,
+    trap: AcceptorTrap,
     alphabet: readonly WordSymbol[] = ['none', 'pink'],
   ) {
-    const context = { alphabet, stage }
+    const context = { alphabet, trap }
     const program = createProgramEditorStore({
       ...initialProgramEditorState(context),
       history: createDocumentHistory({ automaton, layout: {} }),
@@ -348,39 +348,41 @@ describe('DebuggerPanel: acceptor verdicts (PD-012, concept §3.4)', () => {
     return { runToEnd }
   }
 
-  it('with Ja-Zustände an even word ends in the Ja-Zustand „gerade“; the limit is the word length', () => {
-    const { runToEnd } = acceptorBar(even, ['pink', 'pink'], 'acceptingStates')
+  it('an even word ends in the Ja-state „gerade“; the limit is the word length', () => {
+    const { runToEnd } = acceptorBar(even, ['pink', 'pink'], 'required')
     fireEvent.click(control('Einzelschritt'))
     fireEvent.click(control('Mehr'))
     expect(detail('Schritt')).toHaveTextContent('1 von höchstens 2')
     expect(detail('Gelesene Sensoren')).toHaveTextContent('Zeichen: Bambus')
     runToEnd()
-    expect(screen.getByText('Wort zu Ende. „gerade“ ist ein Ja-Zustand, also: Ja.')).toBeInTheDocument()
+    expect(screen.getByText('Wort zu Ende. In „gerade“ gilt: Ja.')).toBeInTheDocument()
   })
 
-  it('with Ja-Zustände an odd word ends in „ungerade“, which is no Ja-Zustand', () => {
-    const { runToEnd } = acceptorBar(even, ['pink'], 'acceptingStates')
+  it('an odd word ends in „ungerade“, whose end of the word says Nein', () => {
+    const { runToEnd } = acceptorBar(even, ['pink'], 'required')
     runToEnd()
-    expect(screen.getByText('Wort zu Ende. „ungerade“ ist kein Ja-Zustand, also: Nein.')).toBeInTheDocument()
+    expect(screen.getByText('Wort zu Ende. In „ungerade“ gilt: Nein.')).toBeInTheDocument()
   })
 
-  it('help stage 1 states the end of the word as a rule of the state', () => {
-    const { runToEnd } = acceptorBar(even, ['none'], 'explicit')
+  it('every level rule states the end of the word as a rule of the state (PD-076)', () => {
+    const { runToEnd } = acceptorBar(even, ['none'], 'optional')
     runToEnd()
     expect(screen.getByText('Wort zu Ende. In „gerade“ gilt: Ja.')).toBeInTheDocument()
   })
 
-  it('the classic DEA says „Nein“ when a state has no rule for the symbol', () => {
+  it('„Ohne Falle“ a rule without a target says „Nein“ and the rest is not read (PD-076)', () => {
     const onlyBamboo: Automaton = {
       kind: 'acceptor',
       startStateId: 'a',
       states: [{ id: 'a', name: 'nur Bambus', selectedSensors: ['blossomKind'], accepting: true }],
       transitions: [rule('a1', 'a', 'a', 'pink')],
     }
-    const { runToEnd } = acceptorBar(onlyBamboo, ['pink', 'none'], 'classic')
+    const { runToEnd } = acceptorBar(onlyBamboo, ['pink', 'none'], 'optional')
     runToEnd()
     expect(
-      screen.getByText('In „nur Bambus“ gibt es keine Regel für „Lücke“. Also: Nein.'),
+      screen.getByText(
+        'In „nur Bambus“ bei „Lücke“: Regel sagt Nein. Das Wort gehört nicht dazu, der Rest wird nicht mehr gelesen.',
+      ),
     ).toBeInTheDocument()
   })
 
@@ -391,10 +393,12 @@ describe('DebuggerPanel: acceptor verdicts (PD-012, concept §3.4)', () => {
       states: [{ id: 'a', name: 'nur grün', selectedSensors: ['blossomKind'], accepting: true }],
       transitions: [rule('a1', 'a', 'a', 'pink')],
     }
-    const { runToEnd } = acceptorBar(onlyGreen, ['pink', 'white'], 'classic', ['none', 'pink', 'white'])
+    const { runToEnd } = acceptorBar(onlyGreen, ['pink', 'white'], 'optional', ['none', 'pink', 'white'])
     runToEnd()
     expect(
-      screen.getByText('In „nur grün“ gibt es keine Regel für „golden“. Also: Nein.'),
+      screen.getByText(
+        'In „nur grün“ bei „golden“: Regel sagt Nein. Das Wort gehört nicht dazu, der Rest wird nicht mehr gelesen.',
+      ),
     ).toBeInTheDocument()
   })
 })

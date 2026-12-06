@@ -255,29 +255,37 @@
     "text": "All the words the automaton says Yes to. There can be infinitely many of them.",
     "source": "5f4ae538"
   },
+  "terms/ansicht-mit-zeichen/term": {
+    "text": "View “With symbols”",
+    "source": "e8296717"
+  },
+  "terms/ansicht-mit-zeichen/text": {
+    "text": "The same rules of an acceptor, shorter: every rule names only the symbol, the last one is called “End of word”. Above the table you switch at “Show rules”.",
+    "source": "b52f3c1b"
+  },
   "terms/kurze-schreibweise/term": {
-    "text": "Short notation",
-    "source": "5d036347"
+    "text": "View “Short”",
+    "source": "82875987"
   },
   "terms/kurze-schreibweise/text": {
-    "text": "The same rules of an acceptor, just written down more briefly: one card per state, only the next state for each symbol. Above the table you switch between “In full” and “Short”.",
-    "source": "5cc77eab"
+    "text": "The same rules of an acceptor as one card per state, only the next state for each symbol. Above the table you switch at “Show rules”.",
+    "source": "f6dc1a2a"
   },
   "terms/lesen-vorwaerts/term": {
     "text": "Reading means forward",
     "source": "d0b4f754"
   },
   "terms/lesen-vorwaerts/text": {
-    "text": "While reading, the panda moves one square on after each symbol. This happens by itself, so it is no longer written in the rule.",
-    "source": "ed7bfb05"
+    "text": "While reading, the panda moves one square further after every symbol. That happens by itself, so “With symbols” and “Short” don’t write it.",
+    "source": "2dc16349"
   },
   "terms/akzeptierender-zustand/term": {
     "text": "Yes state (accepting state)",
     "source": "51568a1d"
   },
   "terms/akzeptierender-zustand/text": {
-    "text": "If reading ends in a yes state, the automaton says Yes. In the graph, it has a double border.",
-    "source": "2aa39483"
+    "text": "A state that says Yes at the end of the word. If reading ends there, the automaton says Yes. In the graph and in “Short” it has a double border.",
+    "source": "79151734"
   },
   "terms/leeres-wort/term": {
     "text": "Empty word",
@@ -296,12 +304,12 @@
     "source": "8555d128"
   },
   "terms/stilles-nein/term": {
-    "text": "Silent no",
-    "source": "f95e4b15"
+    "text": "No instead of a trap",
+    "source": "ee6dc4a9"
   },
   "terms/stilles-nein/text": {
-    "text": "If a rule is missing, the answer is decided at once: No. This saves you building the trap.",
-    "source": "f4e5a1f9"
+    "text": "“No” as a next state: the panda stops reading at once, the answer is No. “No” is a trap that is already built in.",
+    "source": "21e35f4e"
   },
   "terms/gegenbeispiel/term": {
     "text": "Counterexample",

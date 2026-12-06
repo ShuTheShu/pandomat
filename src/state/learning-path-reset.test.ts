@@ -3,10 +3,8 @@
 // The app stores are singletons in hooks.ts; this file has its own module instance (in memory).
 import { beforeEach, describe, expect, it } from 'vitest'
 import { createWorld } from '../core/world-commands'
-import { readFlag } from '../platform/preferences'
 import { guideBarIntroSeen, markGuideBarIntroSeen } from './guide-bar'
 import {
-  acceptorHelp,
   levelLibrary,
   motion,
   onboarding,
@@ -14,6 +12,7 @@ import {
   progress,
   projectLibrary,
   resetLearningPath,
+  ruleViews,
 } from './hooks'
 import { lessonSeen, levelsWithLesson, markLessonSeen } from './lessons'
 import { markProgramHelpSeen, programHelpSeen } from './program-help'
@@ -58,7 +57,7 @@ function learnAndConfigure(): { customLevelId: string } {
   markLessonSeen(firstLesson)
   markGuideBarIntroSeen()
   outfit().getState().setOutfit('knight')
-  acceptorHelp().getState().setMoreHelp(true)
+  ruleViews().getState().hide('sensors')
   motion().getState().setReduceMotion(true)
   return { customLevelId }
 }
@@ -81,7 +80,7 @@ describe('Lernpfad zurücksetzen', () => {
     expect(guideBarIntroSeen()).toBe(false)
   })
 
-  it('keeps own levels, the outfit, „Mehr Hilfe anzeigen“ and „Bewegung reduzieren“', async () => {
+  it('keeps own levels, the outfit, hidden rule views and „Bewegung reduzieren“', async () => {
     const { customLevelId } = learnAndConfigure()
     const ownLevels = (): string[] =>
       levelLibrary()
@@ -92,8 +91,7 @@ describe('Lernpfad zurücksetzen', () => {
     expect(before).toContain(customLevelId)
     expect(ownLevels()).toEqual(before)
     expect(outfit().getState().outfit).toBe('knight')
-    expect(acceptorHelp().getState().moreHelp).toBe(true)
-    expect(readFlag('acceptor-more-help')).toBe(true)
+    expect(ruleViews().getState().hidden).toEqual(['sensors'])
     expect(motion().getState().reduceMotion).toBe(true)
   })
 })

@@ -201,14 +201,17 @@
   height: 14px;
 }
 
-.symbol-cell.is-missing .target-select:not(.is-silent) {
+.symbol-cell.is-missing .target-select {
   border-color: #7a5500;
   border-style: dashed;
   background: #fff4d6;
 }
 
-.target-select.is-silent.is-empty {
-  color: var(--color-ink-muted);
+/* „Ohne Falle“ (PD-076): a rule that says „Nein“ is chosen, not open – red text, solid border. */
+.target-select.is-no {
+  border-color: var(--color-blossom-dark);
+  color: #8c2f0e;
+  font-weight: 700;
 }
 
 .symbol-cell.is-last-rule,
@@ -231,25 +234,12 @@
   border-color: var(--color-blossom-dark);
 }
 
-.accepting-badge {
-  color: var(--color-moss-dark);
-  background: #eef4e6;
-}
-
-.accepting-badge::before {
-  content: '✓';
-}
-
 .trap-hint {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
   margin-top: var(--space-2);
-}
-
-.more-help {
-  margin-left: auto;
 }
 
 /* --- graph -------------------------------------------------------------------------------------- */
@@ -260,11 +250,30 @@
     0 0 0 8px var(--color-moss-dark);
 }
 
-.graph-node-silent {
-  display: block;
-  margin-top: 2px;
-  font-size: 0.75rem;
-  color: var(--color-blossom-dark);
+/* „Nein“ (PD-076): a trap that is already built in – a red dot with its name, no circle. */
+.graph-no-node {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px var(--space-1);
+  color: #8c2f0e;
+}
+
+.graph-no-node.is-active {
+  outline: 3px dashed #1f4f9c;
+  outline-offset: 2px;
+}
+
+.graph-no-dot {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #b5603e;
+}
+
+.react-flow__edge.is-no-edge .react-flow__edge-path {
+  stroke: #b5603e;
 }
 
 .end-flag {
@@ -345,36 +354,6 @@
   margin: 0 0 var(--space-1);
 }
 
-.stage-compare {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.stage-chip,
-.stage-node {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  padding: 2px var(--space-2);
-  border: 2px solid var(--color-moss-dark);
-  border-radius: 10px;
-  background: #fff;
-  font-weight: 700;
-}
-
-.stage-node.is-accepting {
-  box-shadow:
-    0 0 0 3px #fff,
-    0 0 0 6px var(--color-moss-dark);
-}
-
-.stage-arrow {
-  font-size: 1.3rem;
-  font-weight: 700;
-}
-
 /* Touch targets of at least 44 px (PD-010) for the selects of the acceptor editors. */
 .bed-settings select,
 .words-editor select {
@@ -383,6 +362,9 @@
 
 /* --- DEA table as one card per state (no horizontal scrolling) ---------------------------------- */
 .acceptor-states {
+  /* The table compacts by the width of the program column, not of the screen: next to the task on
+     a tablet it is as narrow as on a phone. */
+  container: acceptor-states / inline-size;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
@@ -518,8 +500,9 @@
   width: 34px;
 }
 
-/* --- „Ausführlich“ and „Kurz“ (PD-073) ---------------------------------------------------------- */
+/* --- the views „Mit Sensoren“, „Mit Zeichen“ and „Kurz“ (PD-076) -------------------------------- */
 .rules-layout {
+  position: relative;
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
@@ -551,6 +534,88 @@
 .rules-layout .segment:focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;
+}
+
+.rules-layout .new-badge {
+  margin-left: var(--space-1);
+  border: 1px solid #1f4f9c;
+  background: #eef4ff;
+  color: #1f4f9c;
+}
+
+.rules-layout .segment.is-current .new-badge {
+  border-color: #fff;
+}
+
+/* „⋯“: hide the current view; it comes back only in the settings. */
+/* The menu opens below the whole switch, so it stays in the program column even when „⋯“ wraps. */
+.rules-layout-menu {
+  position: static;
+}
+
+.rules-layout-menu summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  border-radius: 999px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.rules-layout-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.rules-layout-menu summary:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.rules-layout-menu-body {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: min(18rem, 80vw);
+  padding: var(--space-2);
+  border: 2px solid var(--color-sand);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 12%);
+}
+
+.rules-layout-menu-body p {
+  margin: 0;
+}
+
+/* The panda invites to try a new view (PD-076); it never switches by itself. */
+.view-invitation {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: var(--space-2) 0;
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid #b8cdf0;
+  border-radius: 14px;
+  background: #eef4ff;
+}
+
+.view-invitation img {
+  flex: none;
+}
+
+.view-invitation-text p {
+  margin: 0 0 var(--space-1);
+}
+
+.view-invitation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
 }
 
 .acceptor-sensor-line {
@@ -630,7 +695,7 @@
   white-space: nowrap;
 }
 
-.acceptor-rule-table tr.is-missing .target-select:not(.is-silent) {
+.acceptor-rule-table tr.is-missing .target-select {
   border-color: #7a5500;
   border-style: dashed;
   background: #fff4d6;
@@ -651,8 +716,50 @@
   padding-top: var(--space-1);
 }
 
-/* Phones: four columns in one line; the locked action keeps its icons, its word only for screen
-   readers (the column says „Aktion“ and the hint names it). */
+/* Narrow program column (phones, and tablets next to the task): four columns in one line; the
+   locked action keeps its icons, its word only for screen readers (the column says „Aktion“ and the
+   hint names it). */
+@container acceptor-states (max-width: 34rem) {
+  .acceptor-rule-table th,
+  .acceptor-rule-table td {
+    padding: var(--space-1) 2px;
+  }
+
+  .acceptor-rule-table .read-move-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .acceptor-rule-table .read-move-tile,
+  .acceptor-rule-table .condition-chip {
+    padding: 2px 4px;
+  }
+
+  .acceptor-rule-table .condition-chip {
+    min-width: 0;
+  }
+
+  /* Five columns with the sensors (PD-075): smaller text, so the next state stays readable. */
+  .acceptor-sensor-table {
+    font-size: 0.85rem;
+  }
+
+  .acceptor-sensor-table select {
+    padding-inline: 4px 0;
+    font-size: 0.85rem;
+  }
+
+  .acceptor-sensor-table .condition-chip {
+    padding: 1px 3px;
+    border-radius: 6px;
+  }
+}
+
+/* The same for the pictures of the introductions on phones. */
 @media (max-width: 600px) {
   .acceptor-rule-table th,
   .acceptor-rule-table td {
@@ -724,4 +831,52 @@
 .lesson-layout-state {
   margin: 0 0 var(--space-1);
   font-weight: 700;
+}
+
+/* „Nein statt Falle“ (L39, PD-076): the same language with a trap and with „Nein“. */
+.lesson-no-trap .figure-no {
+  color: #8c2f0e;
+  font-weight: 700;
+}
+
+.figure-graph {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  margin: var(--space-2) 0 0;
+}
+
+.figure-node {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3.5rem;
+  min-height: 3.5rem;
+  padding: 0 var(--space-1);
+  border: 2px solid var(--color-ink-muted);
+  border-radius: 50%;
+  background: #fff;
+  font-weight: 700;
+}
+
+.figure-node.is-accepting {
+  border-color: var(--color-moss-dark);
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 0 5px var(--color-moss-dark);
+}
+
+.figure-arrow {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.figure-arrow span,
+.figure-loop {
+  font-size: 0.85rem;
+  color: var(--color-ink-muted);
 }

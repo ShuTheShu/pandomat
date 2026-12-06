@@ -142,7 +142,7 @@ classDiagram
   marks the „Ja-Zustände“ (accepting states). `accepting` on a Mealy state is an error.
 - **Two-phase validation.** `validateAutomaton(automaton, context, rules)` first checks structure,
   references, conditions, sensor selection and limits; only if that is clean does it check overlap,
-  coverage, reachability, duplicate names, the acceptor rules of the help stage and the level's
+  coverage, reachability, duplicate names, the acceptor rules of the level rule and the level's
   program rules. Errors block running,
   warnings do not (PD-006).
 
@@ -231,9 +231,11 @@ classDiagram
   work as for program levels. The first word is the main word.
 - **Alphabet** always contains `none` plus at least one blossom kind, in canonical order
   (`WORD_SYMBOLS = ['none', 'pink', 'white']`).
-- **Help stage** (`AcceptorStage`): `explicit`, `readsForward`, `acceptingStates`, `classic`. What a
-  stage means is defined only in `acceptorRules(stage)` ([`acceptor.ts`](../../src/core/acceptor.ts));
-  see [simulation.md](simulation.md#acceptor-runs-and-help-stages).
+- **Level rule** (`AcceptorTrap`): `required` („Mit Falle“) or `optional` („Ohne Falle“). It is
+  stored as `stage` (`AcceptorStage`, four values kept from the former help stages) and read only
+  through `trapOfStage`; what it means is defined only in `acceptorRules(trap)`
+  ([`acceptor.ts`](../../src/core/acceptor.ts), ADR-133); see
+  [simulation.md](simulation.md#acceptor-runs-and-the-level-rule).
 - **Guides** ([`guide.ts`](../../src/core/guide.ts), [ADR-041](../decisions/ADR-041-step-by-step-guides.md)):
   `tutorial` guides are always shown, `onRequest` guides answer „Ich komme gar nicht weiter“ (I am
   stuck). A step's `done` check is evaluated against the current program and run, so the guide never

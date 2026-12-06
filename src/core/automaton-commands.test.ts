@@ -432,7 +432,7 @@ describe('acceptors: states read the symbol and decide at the end of the word (P
       ruleOf('l', 'f', 'f', 'any'),
     ])
     expect(missingCases(trapped, alphabet)).toEqual([])
-    expect(validateAutomaton(trapped, { alphabet: [...alphabet], stage: 'classic' }).errors).toEqual([])
+    expect(validateAutomaton(trapped, { alphabet: [...alphabet], trap: 'optional' }).errors).toEqual([])
   })
 
   it('adds no trap state when nothing is missing, and needs one id per case plus the loop', () => {

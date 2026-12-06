@@ -129,7 +129,7 @@
       ]
     },
     "acceptorStage": {
-      "description": "Help stage of the acceptor mode (PD-012): explicit, readsForward, acceptingStates, classic.",
+      "description": "Level rule of the acceptor mode, stored with the former help stages (PD-076, ADR-133): classic = without a trap; explicit, readsForward, acceptingStates = with a trap.",
       "enum": [
         "explicit",
         "readsForward",

@@ -261,7 +261,7 @@
     },
     "ACCEPTOR_SPEC_MISMATCH": {
       "title": "Language details don’t fit",
-      "detail": "An acceptor level needs an alphabet, a help stage and example words. Other levels don’t have these."
+      "detail": "An acceptor level needs an alphabet, “Saying No” and example words. Other levels don’t have these."
     },
     "DUPLICATE_WORD": {
       "title": "Word twice",
@@ -543,8 +543,7 @@
     "stateDetails": "View state",
     "ruleDetails": "View rule",
     "selectHint": "Select a state or a rule to look at it more closely.",
-    "cellText": "{cell}: {value}",
-    "notAccepting": "not a yes state"
+    "cellText": "{cell}: {value}"
   },
   "sandbox": {
     "heading": "Sandbox",
@@ -1047,10 +1046,8 @@
     "displayHeading": "Display",
     "reduceMotion": "Reduce motion",
     "reduceMotionHelp": "Turns off animations: the panda then jumps straight to the next square, and hints appear without fading in. The system setting “Reduce motion” is respected anyway.",
-    "rulesLegend": "Rules of an acceptor",
-    "rulesLong": "In full: like the table of every program, one row per rule",
-    "rulesShort": "Short: one card per state, only the next state for each symbol",
-    "rulesHelp": "You can switch above the table at any time. Both views show the same rules.",
+    "rulesLegend": "Views of acceptor rules",
+    "rulesHelp": "Above the table you switch between the views. All show the same rules. One view always stays on. On the learning path, “With symbols” and “Short” are added one by one.",
     "outfit": {
       "heading": "Your panda",
       "intro": "Choose what your panda looks like:",
@@ -1086,7 +1083,12 @@
       "note": "Applies to this device. From “Up to three shapes per level” on, rocks and bonsais may also face the other way."
     },
     "glossaryHeading": "Glossary",
-    "glossaryIntro": "The most important words in Pandomat, explained briefly. On the learning path they appear under “New in this level” as soon as you need them."
+    "glossaryIntro": "The most important words in Pandomat, explained briefly. On the learning path they appear under “New in this level” as soon as you need them.",
+    "rulesView": {
+      "sensors": "“With sensors”: like the table of every program, with “On bamboo” and “Rock ahead”",
+      "symbols": "“With symbols”: one row per symbol, moving forward happens by itself",
+      "short": "“Short”: one card per state, only the next state for each symbol"
+    }
   },
   "storage": {
     "indicator": {
@@ -1129,10 +1131,7 @@
       "accept": "Yes",
       "reject": "No"
     },
-    "readMove": "forward,",
     "readMoveHint": "When reading, the panda always moves on one square. That happens by itself.",
-    "acceptingState": "Yes state",
-    "yesBadge": "Yes",
     "selectHint": "Choose a state or an arrow to edit its rules.",
     "end": {
       "open": "? still open",
@@ -1148,23 +1147,15 @@
       "startFor": "“{state}” is the start",
       "goTo": "go to {state}",
       "missing": "– still missing",
-      "noRule": "– no rule",
-      "silentNo": "→ No (no rule)",
       "readRuleEnd": "How to read a state: if the panda is in this state on a symbol, it goes on with the chosen state. If the word has ended, what is written for the end of the word applies.",
-      "readRuleMark": "How to read a state: if the panda is in this state on a symbol, it goes on with the chosen state. If the word ends in a yes state, the automaton says Yes.",
-      "acceptingFor": "“{state}” is a yes state"
+      "no": "✕ No (at once)",
+      "noSeparator": "──────────"
     },
     "trap": {
       "needed": "Still without a rule: {n}. A trap catches all these cases.",
-      "optional": "Without a rule: {n}. Here that means a silent no. A trap makes it visible.",
       "add": "Add trap state"
     },
-    "moreHelp": "Show more help",
     "layout": {
-      "label": "Show rules",
-      "long": "In full",
-      "short": "Short",
-      "makeStandard": "Make this the standard",
       "sensor": "Sensor: “Symbol” – fixed",
       "sensors": "Sensors: {sensors} – fixed",
       "noAction": "none",
@@ -1174,9 +1165,9 @@
     },
     "graph": {
       "endToggle": "End of the word in “{state}”: {value}. Toggle",
-      "silentNo": "no rule: {symbols} → No",
       "edge": "Arrow on {symbols}",
-      "readMove": "forward"
+      "no": "No",
+      "noEdge": "Arrow on {symbols} to No"
     },
     "emptyWordShort": "empty word",
     "wordBar": {
@@ -1204,13 +1195,11 @@
       "belongs": "This word belongs to the language.",
       "notBelongs": "This word does not belong to the language.",
       "says": "Your automaton says: {verdict}.",
-      "silentNo": "A rule was missing for a symbol, so the answer was No."
+      "silentNo": "A rule said No, so the answer was fixed at once."
     },
     "debugger": {
       "endRule": "End of the word. In “{state}” the answer is: {verdict}.",
-      "acceptingState": "End of the word. “{state}” is a yes state, so: Yes.",
-      "notAccepting": "End of the word. “{state}” is not a yes state, so: No.",
-      "noRule": "In “{state}” there is no rule for “{symbol}”. So: No.",
+      "noRule": "In “{state}” on “{symbol}”: the rule says No. The word does not belong, the rest is not read.",
       "symbol": "Symbol: {symbol}"
     },
     "openCases": {
@@ -1220,32 +1209,11 @@
       "heading": "All example words",
       "passedCount": "{passed} of {total} words judged correctly."
     },
-    "newStage": {
-      "heading": "New in this level",
-      "lessonHeading": "New help stage in the table",
-      "explicit": "Now the automaton answers by itself. Every rule shows “forward”. Every state says what applies at the end of the word: Yes or No.",
-      "readsForward": "When reading, the panda always moves forward. That’s why “forward” is no longer shown in the rules. It still happens. Instead of the sensors, every rule now shows only the symbol.",
-      "acceptingStates": "“End: Yes” becomes a yes state with a double border. States without a marking say No at the end of the word.",
-      "classic": "You may leave out rules. If a rule is missing, the answer is No straight away. Then you don’t need the trap any more.",
-      "example": {
-        "withMove": "bamboo → forward, go to B",
-        "withoutMove": "bamboo → go to B",
-        "trap": "gap → go to Trap",
-        "state": "even"
-      }
-    },
-    "stage": {
-      "explicit": "Help stage 1: Everything visible",
-      "readsForward": "Help stage 2: Reading means forward",
-      "acceptingStates": "Help stage 3: Yes states",
-      "classic": "Help stage 4: Classic DFA"
-    },
     "editor": {
       "heading": "Language and example words",
       "alphabet": "Symbols in the bed",
       "alphabetBlossom": "gap and bamboo",
       "alphabetColours": "gap, green and golden",
-      "stage": "Help stage",
       "notation": "How the language is written (display only)",
       "wordsHeading": "Example words ({count} of at most {max})",
       "expectedFor": "Expected verdict for word {n}",
@@ -1267,6 +1235,37 @@
       "bed": "Bed",
       "newMealy": "New program with garden",
       "newAcceptor": "New acceptor with word"
+    },
+    "views": {
+      "label": "Show rules",
+      "sensors": "With sensors",
+      "symbols": "With symbols",
+      "short": "Short",
+      "new": "new",
+      "more": "More about the views",
+      "hide": "Hide “{view}”",
+      "hideNote": "You can show it again in the settings under “Display”.",
+      "inviteTitle": "New: “{view}”.",
+      "invite": {
+        "sensors": "The same rules with the sensors “On bamboo” and “Rock ahead”, as in every program.",
+        "symbols": "The same rules, shorter: only the symbol instead of the sensors. Moving forward happens by itself.",
+        "short": "The same rules, even shorter: one card per state, only the next state for each symbol."
+      },
+      "tryIt": "Try it",
+      "later": "Later"
+    },
+    "rule": {
+      "label": "Saying No",
+      "required": "With a trap",
+      "optional": "Without a trap (“No” as a next state)"
+    },
+    "news": {
+      "heading": "New in this level",
+      "lessonHeading": "New in the table",
+      "symbols": "New view “With symbols”: every rule names only the symbol. Moving forward happens by itself. You find it above the table at “Show rules”.",
+      "short": "New view “Short”: one card per state, only the next state for each symbol. You find it above the table at “Show rules”.",
+      "optional": "Without a trap: as a next state you can now choose “✕ No (at once)”. Then the panda stops reading at once, and the answer is No.",
+      "required": "With a trap: here “No” is not a next state. For a No you need a trap again, and every rule must be filled in."
     }
   },
   "acceptorHelp": {
@@ -1274,19 +1273,17 @@
     "intro": "An acceptor reads a word in the bed, square by square. At the end it says Yes or No: does the word belong to the language?",
     "readHeading": "Reading – one symbol per step",
     "readWhat": "In each step the panda reads the symbol under it and moves on one square. Its state remembers what it has read so far.",
-    "stageHeading": "What this task shows you",
-    "stage": {
-      "explicit": "Every rule shows “forward”, because when reading, the panda always moves on. For each state, think: what applies if the word ends now? Choose End: Yes or End: No.",
-      "readsForward": "“Forward” is no longer shown, but it still happens in every step. Every state still needs an end-of-word rule: Yes or No.",
-      "acceptingStates": "Instead of “End: Yes”, you mark yes states. In the graph they have a double border. If the word ends in another state, the answer is No.",
-      "classic": "You may leave out rules. If a rule is missing, the answer is fixed straight away: No. Then you don’t have to build a trap any more."
-    },
     "stepState": "Use “Add state” to create a state for each thing the panda has to remember.",
     "stepCells": "In each state, choose for each symbol which state comes next.",
     "stepEnd": "Under “at end of word”, set what applies if the word ends in this state.",
     "stepTest": "Test an example word and go through it symbol by symbol with “Single step”.",
     "graphStepConnect": "Drag from the dot on the edge of a state to another state. This makes an arrow for a symbol.",
-    "graphStepEdit": "Click on a state. On the right you choose the next state for each symbol and the end of the word."
+    "graphStepEdit": "Click on a state. On the right you choose the next state for each symbol and the end of the word.",
+    "ruleHeading": "What applies in this task",
+    "trap": {
+      "required": "With a trap: every rule needs a next state, and every state says Yes or No at the end of the word. If a No is certain before the end of the word, you build a trap.",
+      "optional": "Without a trap: as a next state you can choose “✕ No (at once)”. Then the panda stops reading at once, and the answer is No. You don’t need a trap."
+    }
   },
   "guide": {
     "newState": "State {n}",
@@ -1403,7 +1400,7 @@
     "optionalNoteTutorialNoDemo": "The guide is optional. In the level you can hide and show it at any time.",
     "helpNote": "Stuck? In the level, the “Help” button is always there for you: with the task in other words, with hints or with the next step.",
     "newTerms": "New: {terms}",
-    "newStage": "New help stage",
+    "newStage": "New in this level",
     "missions": "Tasks for this introduction",
     "missionsDone": "All tasks solved – this introduction is now golden in the Handbook.",
     "playLabel": "Try it out: steer the panda",
@@ -1431,9 +1428,7 @@
       "layoutsCaption": "The same rules, written down twice. These are only pictures.",
       "layoutsState": "Searching",
       "layoutsFound": "Found",
-      "sensorsToSymbolCaption": "The same state, before and from now on. These are only pictures.",
-      "before": "Before",
-      "now": "From now on",
+      "sensorsToSymbolCaption": "The same state in both views. These are only pictures.",
       "symbolCount_one": "{count} symbol",
       "symbolCount_other": "{count} symbols",
       "controlName": "“{name}”",
@@ -1452,6 +1447,14 @@
         "east": "faces right",
         "south": "faces down",
         "west": "faces left"
+      },
+      "noTrap": {
+        "caption": "The same language built twice. These are only pictures.",
+        "with": "With a trap",
+        "without": "Without a trap",
+        "good": "Good",
+        "trap": "Trap",
+        "stateColumn": "State"
       }
     }
   },

@@ -17,7 +17,7 @@ This file applies to every task in the repository. The app (UI texts and learnin
 - The world is toroidal; a bonsai can be pushed, rocks are fixed; blossoms can lie under the panda or a bonsai. In the app the blossom is „Bambus“ (bamboo, PD-041); code, files and these docs keep the name `blossom`.
 - No inventory. `placeBlossom` consumes no resources.
 - Sensors are selected **per state**, not globally; „Auf Bambus“ and „Bambus?“ never together (PD-033), so at most five of the six sensors.
-- Acceptors (PD-012, ADR-040) are restricted automata of the same engine; beds are generated from the word. The four help stages are defined only in `acceptorRules(stage)` – never query the stage directly anywhere.
+- Acceptors (PD-012, ADR-040) are restricted automata of the same engine; beds are generated from the word. The level rule „Mit Falle“ / „Ohne Falle“ is defined only in `acceptorRules(trap)`; the stored `stage` is read only through `trapOfStage` (ADR-133) – never query it directly anywhere. Rule views are display only (PD-076).
 - Step-by-step guides (PD-013, ADR-041) check the program to see whether a step is done; new controls that a guide points to need a `data-guide`.
 - The stop state and error/manual stop/step limit are different outcomes.
 - The running debugger uses immutable snapshots, not editable source data.

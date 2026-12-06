@@ -46,9 +46,18 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | Clearer start into acceptors | Done (2026-12-05) for the web version; a new test with the tester open | Log "A clearer start into words and languages"; branch `feat/acceptor-intro-clarity`; PD-070–PD-073, ADR-132 |
 | Version on the start page | Done (2026-12-06) for the web version | Log "The start page names the version"; branch `feat/version-on-start-page`; PD-074 |
 | Sensors in the first acceptor rules | Done (2026-12-06) for the web version; a new test with the tester open | Log "The first acceptor rules with sensors"; branch `feat/acceptor-sensor-table`; PD-075, ADR-132 |
+| Rule views and „Mit/Ohne Falle“ | Done (2026-12-06) for the web version; a new test with the tester open | Log "Three views of acceptor rules, and „Nein“ instead of a trap"; branch `feat/acceptor-views`; PD-076, ADR-133 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-12-06 – Three views of acceptor rules, and „Nein“ instead of a trap (PD-076, ADR-133)
+
+**Reason:** the project owner did not want the way acceptor rules are written hidden in four help stages or in the settings. Concept `docs/concepts/acceptor-views.md` with a mock-up, two rounds of answers, and the go „Wortende mit Nein starten, dann umsetzen“.
+
+**Done (branch `feat/acceptor-views`):** `acceptorRules(trap)` with two level rules, `trapOfStage`/`stageOfTrap` over the unchanged stored `stage` (no format change; golden cases renamed to the level rule); `state/rule-views.ts` (choice, hidden, tried, postponed; legacy flag read once) replaces `state/acceptor-help.ts`; `ruleViewsAt`/`newViewAt` on the path; the switch with „neu“, the panda invitation and „⋯“ in `ProgramPane`; one row order in all three views of `AcceptorTable`; „✕ Nein (sofort)“ below a separator „Ohne Falle“, „– fehlt noch“ / „? noch offen“ „Mit Falle“; the red dot „Nein“ in the graph; the debugger text; „Nein sagen“ in the level editor and the sandbox; checkboxes per view in the settings; `AcceptorNews` instead of `StageIntro`; lessons L34 „Mit Zeichen“, L36 „Kurz“, L39 „Nein statt Falle“ with the figure `noInsteadOfTrap`, L37/L44/L63 texts; glossary; English overlays. Found while looking at it on a tablet (1024 × 768): the menu „⋯“ opened under the word list, and „Mit Sensoren“ cut off the next state next to the task – the menu now opens below the whole switch, and the table compacts by the width of its column (container query) instead of the screen; „Nein“ in the graph got room for the label of the last arrow.
+
+**Verification (Windows 11):** `pnpm check` green (159 test files, 2057 tests, 1 skipped as before; licenses OK); `pnpm test:coverage` 93.88 % statements, 91.57 % branches (thresholds 92/89); `python tools/validate_bundle.py` green; `node tools/i18n-content.mjs` complete. Looked at in the built app at 1024 × 768 and 1440 × 900: the switch with „neu“ and the invitation, the menu „⋯“, „Ohne Falle“ with „✕ Nein (sofort)“, the graph with the red dot „Nein“, the L39 figure. No documentation screenshot shows an acceptor or the settings; `e2e/visual.spec.ts` passes unchanged (62 passed). Full local E2E run (all six projects, axe included): 599 passed, 12 skipped as configured, 1 flaky on retry in Firefox (`program.spec.ts` „build a program in the table…“, a Mealy test the change does not touch) (13.6 min). Android build not run (M8 postponed).
 
 ### 2026-12-06 – The first acceptor rules with sensors (PD-075)
 

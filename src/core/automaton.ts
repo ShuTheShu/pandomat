@@ -267,7 +267,7 @@ function semanticDiagnostics(
   const errors: Diagnostic[] = []
   const warnings: Diagnostic[] = []
   const acceptor = isAcceptor(a)
-  const rules = acceptorRules(context.stage)
+  const rules = acceptorRules(context.trap)
   for (const state of a.states) {
     const outgoing = outgoingTransitions(a, state.id)
     for (const [i, first] of outgoing.entries()) {
@@ -382,7 +382,7 @@ export const NO_PROGRAM_RULES: ProgramRules = {}
 /**
  * Validates an automaton in two phases. Phase 2 (overlap, coverage, reachability, names, the rules
  * of the level) only runs when phase 1 (structure, references, conditions, limits) found no errors.
- * Acceptors are checked against the alphabet and help stage of their level or project (PD-012).
+ * Acceptors are checked against the alphabet and level rule of their level or project (PD-012).
  */
 export function validateAutomaton(
   automaton: Automaton,
@@ -394,9 +394,9 @@ export function validateAutomaton(
   return semanticDiagnostics(automaton, context, rules)
 }
 
-/** Missing rules and undecided ends that block completion in help stages 1-3 (concept §3.3). */
+/** Missing rules and undecided ends that block completion „Mit Falle“ (PD-076). */
 export function openCasesOf(automaton: Automaton, context: AcceptorContext): Diagnostic[] {
-  if (!acceptorRules(context.stage).completeToFinish) return []
+  if (!acceptorRules(context.trap).completeToFinish) return []
   return validateAutomaton(automaton, context).warnings.filter(
     (d) => d.code === 'ACCEPTOR_INCOMPLETE' || d.code === 'END_OF_WORD_UNDECIDED',
   )

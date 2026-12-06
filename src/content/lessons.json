@@ -1244,64 +1244,64 @@
     },
     {
       "levelId": "L34-das-erste-zeichen",
-      "title": "Ausführlich oder kurz",
-      "lead": "Eine neue Sprache mit den gewohnten Regeln. Und wenn du magst, eine kürzere Schreibweise.",
+      "title": "Mit Zeichen",
+      "lead": "Eine neue Sprache mit den gewohnten Regeln. Und wenn du magst, eine kürzere Ansicht.",
       "sections": [
         {
-          "heading": "Dieselben Regeln, kürzer aufgeschrieben",
-          "terms": ["kurze-schreibweise"],
+          "heading": "Das Zeichen statt der Sensoren",
+          "terms": ["ansicht-mit-zeichen"],
           "paragraphs": [
-            "Über der Tabelle steht jetzt „Regeln anzeigen“ mit zwei Knöpfen: „Ausführlich“ und „Kurz“.",
-            "„Ausführlich“ kennst du schon: eine Zeile pro Regel. Dass „Vorwärts“ gesperrt ist, kennst du auch.",
-            "„Kurz“ schreibt dieselben Regeln knapper: eine Karte pro Zustand, bei jedem Zeichen nur der Folgezustand."
+            "Über der Tabelle steht jetzt „Regeln anzeigen“ mit zwei Knöpfen: „Mit Sensoren“ und „Mit Zeichen“.",
+            "„Mit Sensoren“ kennst du schon. Dort steht in fast jeder Regel „Felsen vorne: nein“. Nur die letzte Regel hat „Felsen vorne: ja“. Da ist das Wort zu Ende.",
+            "„Mit Zeichen“ schreibt dieselben Regeln kürzer: Statt der Sensoren steht nur das Zeichen da, „Bambus“ oder „Lücke“. Die letzte Regel heißt einfach „Wortende“."
           ],
           "figure": {
-            "kind": "ruleLayouts"
+            "kind": "sensorsToSymbol"
           },
-          "more": [
-            "Du kannst jederzeit umschalten. Das ändert nur die Ansicht, nie dein Programm.",
-            "Gefällt dir „Kurz“ besser? Dann tipp auf „Als Standard verwenden“. Das geht auch in den Einstellungen unter „Darstellung“."
+          "more": ["Du kannst jederzeit umschalten. Das ändert nur die Ansicht, nie dein Programm."]
+        },
+        {
+          "heading": "Vorwärts geht es von selbst",
+          "terms": ["lesen-vorwaerts"],
+          "paragraphs": [
+            "Beim Lesen geht der Panda nach jedem Zeichen ein Feld weiter. In „Mit Sensoren“ steht das in jeder Regel.",
+            "In „Mit Zeichen“ steht es nicht mehr da. Es passiert trotzdem. Du kümmerst dich nur um das Wichtige: In welchen Zustand geht es weiter?"
           ]
         }
       ]
     },
     {
       "levelId": "L36-das-letzte-zeichen",
-      "title": "Weniger schreiben",
-      "lead": "Die Tabelle wird kürzer: Was immer gleich ist, musst du nicht mehr hinschreiben.",
+      "title": "Kurz",
+      "lead": "Noch kürzer: eine Karte pro Zustand.",
       "sections": [
         {
-          "heading": "Vorwärts geht es von selbst",
-          "terms": ["lesen-vorwaerts"],
+          "heading": "Eine Karte pro Zustand",
+          "terms": ["kurze-schreibweise"],
           "paragraphs": [
-            "Beim Lesen geht der Panda nach jedem Zeichen ein Feld weiter. Das stand bisher in jeder Regel.",
-            "Jetzt passiert es von selbst. Du kümmerst dich nur noch um das Wichtige: In welchen Zustand geht es weiter?"
-          ]
-        },
-        {
-          "heading": "Das Zeichen statt der Sensoren",
-          "paragraphs": [
-            "Bisher stand in fast jeder Regel „Felsen vorne: nein“. Nur die letzte Regel hatte „Felsen vorne: ja“. Da ist das Wort zu Ende.",
-            "Darum steht ab jetzt nur noch das Zeichen in der Regel: „Bambus“ oder „Lücke“. Die letzte Regel heißt jetzt einfach „Wortende“."
+            "Über der Tabelle gibt es jetzt einen dritten Knopf: „Kurz“.",
+            "„Kurz“ schreibt dieselben Regeln noch knapper: eine Karte pro Zustand, bei jedem Zeichen nur der Folgezustand."
           ],
           "figure": {
-            "kind": "sensorsToSymbol"
+            "kind": "ruleLayouts"
           },
-          "more": ["Hast du „Kurz“ gewählt, ändert sich nur eins: „vorwärts“ steht nicht mehr da."]
+          "more": [
+            "Gefällt dir eine Ansicht nicht? Über „⋯“ neben den Knöpfen kannst du sie ausblenden. Zurückholen kannst du sie in den Einstellungen unter „Darstellung“."
+          ]
         }
       ]
     },
     {
       "levelId": "L37-gerade-bluetenzahl",
       "title": "Ja-Zustände",
-      "lead": "Zählen ohne Zahlen kennst du schon. Jetzt markierst du dabei die Zustände, die Ja bedeuten.",
+      "lead": "Zählen ohne Zahlen kennst du schon. Jetzt bekommen die Zustände, die Ja sagen, einen Namen.",
       "sections": [
         {
-          "heading": "Ja-Zustände markieren",
+          "heading": "Ja-Zustände",
           "terms": ["akzeptierender-zustand"],
           "paragraphs": [
-            "Statt bei jedem Zustand „Ende: Ja“ oder „Ende: Nein“ einzustellen, markierst du nur die Ja-Zustände.",
-            "Endet das Wort in einem anderen Zustand, heißt die Antwort Nein."
+            "Sagt ein Zustand am Wortende Ja, heißt er Ja-Zustand. Im Graph und in „Kurz“ hat er einen doppelten Rand.",
+            "Einstellen musst du dafür nichts Neues: Am Wortende wählst du wie bisher Ja oder Nein."
           ]
         },
         {
@@ -1333,15 +1333,21 @@
     },
     {
       "levelId": "L39-nur-blueten",
-      "title": "Das stille Nein",
-      "lead": "Noch weniger schreiben: Jetzt darf eine Regel auch einfach fehlen.",
+      "title": "Nein statt Falle",
+      "lead": "In „Keine zwei Lücken“ hast du eine Falle gebaut. Ab jetzt geht es auch ohne.",
       "sections": [
         {
-          "heading": "Fehlende Regeln",
+          "heading": "Eine Falle, die schon eingebaut ist",
           "terms": ["stilles-nein"],
           "paragraphs": [
-            "Fehlt für ein Zeichen die Regel, hört der Panda sofort auf zu lesen. Die Antwort ist dann Nein.",
-            "So brauchst du keine Falle mehr. Das spart Zustände und Klicks."
+            "Statt „weiter mit Falle“ kannst du jetzt direkt „Nein“ wählen. „Nein“ ist eine Falle, die schon eingebaut ist. Du findest es in der Liste unter den Zuständen.",
+            "Der Unterschied: In deiner Falle liest der Panda das Wort noch bis zum Ende. Bei „Nein“ hört er sofort auf. Die Antwort ist dieselbe."
+          ],
+          "figure": {
+            "kind": "noInsteadOfTrap"
+          },
+          "more": [
+            "Im Graph ist „Nein“ ein roter Punkt und kein Kreis: Es ist kein Zustand, in dem der Panda weiterliest. Beide Automaten oben sind gleichwertig – sie sagen bei jedem Wort dasselbe."
           ]
         }
       ]
@@ -1403,7 +1409,7 @@
         {
           "heading": "Nur noch das Nötigste",
           "paragraphs": [
-            "Wie bei „Nur Bambus“ darf eine Regel fehlen. Dann heißt es still Nein.",
+            "Wie bei „Nur Bambus“ brauchst du keine Falle: Eine Regel kann gleich „Nein“ sagen.",
             "Überleg zuerst: Was muss sich der Panda merken? Für jede Sache, die er sich merkt, brauchst du einen Zustand."
           ]
         }
@@ -1795,7 +1801,7 @@
           "terms": ["gleichwertig"],
           "paragraphs": ["Zwei Automaten sind gleichwertig, wenn sie bei jedem Wort dieselbe Antwort geben."],
           "more": [
-            "Die beiden dürfen ganz verschieden aussehen. Einer hat vielleicht eine Falle, der andere ein stilles Nein."
+            "Die beiden dürfen ganz verschieden aussehen. Einer hat vielleicht eine Falle, der andere sagt gleich „Nein“."
           ]
         },
         {

@@ -15,7 +15,7 @@ import {
   useDemo,
   useProgress,
 } from '../../state/hooks'
-import { pathEntries, pathEntry, ruleViewsAvailableAt } from '../../state/learn-path'
+import { pathEntries, pathEntry, ruleViewsAt } from '../../state/learn-path'
 import { FEATURES } from '../features'
 import { findLevel } from '../../state/level-library'
 import { readWord } from '../../core/acceptor'
@@ -224,19 +224,13 @@ function LevelWorkspace({
     navigationStore().getState().navigate({ area: 'level', levelId, view: target })
   }
 
-  // „Ausführlich“ / „Kurz“ (PD-073): offered from the level that introduces the short view.
-  const ruleViews = ruleViewsAvailableAt(levelId)
+  // The views of acceptor rules come one by one on the path (PD-076).
+  const ruleViews = ruleViewsAt(levelId)
   // A distinguish level shows both acceptors, one below the other, each with its name (ADR-099).
   const programs = (v: 'table' | 'graph') => {
     if (secondProgram === undefined || taskType(level) !== 'distinguish')
       return (
-        <ProgramPane
-          store={program}
-          simulation={simulation}
-          showHelp={false}
-          view={v}
-          ruleViews={ruleViews}
-        />
+        <ProgramPane store={program} simulation={simulation} showHelp={false} view={v} views={ruleViews} />
       )
     const names = distinguishNames(level)
     return (
@@ -250,13 +244,7 @@ function LevelWorkspace({
             <h3 id={`distinguish-program-${String(i)}`}>
               {t('distinguish.programHeading', { name: names[i] ?? '' })}
             </h3>
-            <ProgramPane
-              store={store}
-              simulation={simulation}
-              showHelp={false}
-              view={v}
-              ruleViews={ruleViews}
-            />
+            <ProgramPane store={store} simulation={simulation} showHelp={false} view={v} views={ruleViews} />
           </section>
         ))}
       </div>
@@ -470,7 +458,7 @@ function LevelWorkspace({
               simulation={simulation}
               showHelp={false}
               view="table"
-              ruleViews={ruleViews}
+              views={ruleViews}
             />
           </section>
         </div>

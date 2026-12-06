@@ -1920,8 +1920,8 @@
     "source": "29d0f3f6"
   },
   "levels/L37-gerade-bluetenzahl/metadata/description": {
-    "text": "Your automaton says Yes if an even number of bamboos grows in the bed. Zero is even too. New: instead of “End: Yes”, you mark yes states. If the word ends in any other state, the answer is No.",
-    "source": "f1ec751f"
+    "text": "Your automaton says Yes when an even number of bamboo grows in the bed. Zero is even too. New: a state that says Yes at the end of the word is called a yes state. In the graph it has a double border.",
+    "source": "dc3c2cef"
   },
   "levels/L37-gerade-bluetenzahl/metadata/story": {
     "text": "Even or odd? My state knows.",

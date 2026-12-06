@@ -1,5 +1,5 @@
 // The bed of a sandbox acceptor (PD-012, concept §5.6): the word only holds symbols of the alphabet
-// and never grows beyond the word limit; the help stage is the project's own.
+// and never grows beyond the word limit; the level rule is the project's own.
 import { describe, expect, it } from 'vitest'
 import { LIMITS } from '../core/limits'
 import { bedContext, createBedStore, DEFAULT_BED } from './bed'
@@ -24,10 +24,16 @@ describe('bed store', () => {
     expect(bed.getState().word).toEqual(['white'])
   })
 
-  it('changes the help stage and gives alphabet and stage as the acceptor context', () => {
+  it('changes the level rule, stores it as a stage and gives it in the acceptor context (ADR-133)', () => {
     const bed = createBedStore()
-    bed.getState().setStage('classic')
+    bed.getState().setTrap('optional')
     expect(bed.getState().word).toEqual(DEFAULT_BED.word)
-    expect(bedContext(bed.getState())).toEqual({ alphabet: ['none', 'pink'], stage: 'classic' })
+    expect(bed.getState().stage).toBe('classic')
+    expect(bedContext(bed.getState())).toEqual({ alphabet: ['none', 'pink'], trap: 'optional' })
+    bed.getState().setTrap('required')
+    expect(bed.getState().stage).toBe('explicit')
+    expect(bedContext(createBedStore({ ...DEFAULT_BED, stage: 'acceptingStates' }).getState()).trap).toBe(
+      'required',
+    )
   })
 })

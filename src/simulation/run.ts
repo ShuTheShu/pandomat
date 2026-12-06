@@ -49,7 +49,7 @@ export interface RunConfig {
   readonly automaton: Automaton
   readonly initialWorld: World
   readonly maxSteps: number
-  /** Alphabet and help stage of an acceptor; ignored for Mealy automata. */
+  /** Alphabet and level rule of an acceptor; ignored for Mealy automata. */
   readonly acceptor?: AcceptorContext
   /** Rules of the level, e.g. one action per rule (PD-011). */
   readonly rules?: ProgramRules

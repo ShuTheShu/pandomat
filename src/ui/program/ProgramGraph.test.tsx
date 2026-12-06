@@ -7,7 +7,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import type { AcceptorContext } from '../../core/acceptor'
 import type { Automaton, EditLocks } from '../../core/types'
 import { createWorld } from '../../core/world-commands'
-import { acceptorView } from '../../state/acceptor-help'
+import { acceptorView } from '../../state/rule-views'
 import { createDocumentHistory } from '../../state/document-history'
 import { useProgramEditor, type ProgramEditorStoreApi } from '../../state/hooks'
 import {
@@ -108,11 +108,9 @@ const lockedStore = (automaton: Automaton, locks: EditLocks) =>
 function Graph({
   store,
   active = NO_MARKS,
-  moreHelp = false,
 }: {
   readonly store: ProgramEditorStoreApi
   readonly active?: ActiveMarks
-  readonly moreHelp?: boolean
 }) {
   const automaton = useProgramEditor(store, currentAutomaton)
   const doc = useProgramEditor(store, currentProgram)
@@ -122,8 +120,8 @@ function Graph({
   const layout = useMemo(() => layoutOf(doc), [doc])
   const diagnostics = useMemo(() => [...report.errors, ...report.warnings], [report])
   const acceptor = useMemo(
-    () => (context === undefined ? undefined : { context, view: acceptorView(context, moreHelp) }),
-    [context, moreHelp],
+    () => (context === undefined ? undefined : { context, view: acceptorView(context, 'sensors') }),
+    [context],
   )
   return (
     <ProgramGraph
@@ -419,7 +417,7 @@ describe('program pane in the graph view (ADR-039)', () => {
   })
 
   it('PD-012 for an acceptor the panel edits the state chosen in the diagram, and a new arrow appears', async () => {
-    const store = storeOf(acceptor, { acceptor: explicit })
+    const store = storeOf(acceptor, { acceptor: withTrap })
     renderPane(store)
     await diagramReady()
     expect(
@@ -468,8 +466,9 @@ const acceptor: Automaton = {
   ],
 }
 
-const explicit: AcceptorContext = { alphabet: ['none', 'pink'], stage: 'explicit' }
-const classic: AcceptorContext = { alphabet: ['none', 'pink'], stage: 'classic' }
+const withTrap: AcceptorContext = { alphabet: ['none', 'pink'], trap: 'required' }
+const withoutTrap: AcceptorContext = { alphabet: ['none', 'pink'], trap: 'optional' }
+const labels = () => [...document.querySelectorAll<HTMLButtonElement>('.edge-label')]
 
 describe('acceptor diagram (PD-012)', () => {
   it('draws one arrow per pair of states, named by its symbols, without a stop state', async () => {
@@ -487,7 +486,7 @@ describe('acceptor diagram (PD-012)', () => {
         { id: 't5', from: 's3', to: 's3', conditions: { blossomKind: 'any' }, actions: ['move'] },
       ],
     }
-    const store = storeOf(colours, { acceptor: { alphabet: ['none', 'pink', 'white'], stage: 'explicit' } })
+    const store = storeOf(colours, { acceptor: { alphabet: ['none', 'pink', 'white'], trap: 'required' } })
     render(<Graph store={store} />)
     await diagramReady()
     expect(await edge('Pfeil bei Lücke, golden')).toBeInTheDocument()
@@ -495,21 +494,21 @@ describe('acceptor diagram (PD-012)', () => {
     expect(await edge('Pfeil bei Lücke, grün, golden')).toBeInTheDocument()
     expect(screen.getAllByRole('group', { name: /^Pfeil / })).toHaveLength(4)
     expect(screen.queryByRole('group', { name: 'Stopp-Zustand' })).toBeNull()
-    // Help stage 1 shows the forward step at every arrow; a state shows no sensor line.
-    expect(screen.getAllByText('vorwärts')).toHaveLength(4)
+    // An arrow names its symbols only; a state shows no sensor line.
+    expect(screen.queryByText('vorwärts')).toBeNull()
     expect(within(await node('A')).queryByText('Bambus?')).toBeNull()
     // Selecting the arrow selects its first rule.
-    fireEvent.click(screen.getAllByText('vorwärts')[0]?.closest('button') ?? document.body)
+    fireEvent.click(labels()[0] ?? document.body)
     expect(store.getState().selection).toEqual({ kind: 'transition', id: 't1' })
   })
 
-  it('help stages 1-2: the end of the word is a switch on each state; read-only it is text', async () => {
-    // „C“ has not decided yet: „?“ is allowed in help stages 1-2.
+  it('„Mit Falle“: the end of the word is a switch on each state; read-only it is text', async () => {
+    // „C“ has not decided yet: „?“ is allowed „Mit Falle“.
     const open: Automaton = {
       ...acceptor,
       states: [...acceptor.states, { id: 's3', name: 'C', selectedSensors: ['blossomKind'] }],
     }
-    const store = storeOf(open, { acceptor: explicit })
+    const store = storeOf(open, { acceptor: withTrap })
     const { unmount } = render(<Graph store={store} />)
     await diagramReady()
     fireEvent.click(screen.getByRole('button', { name: 'Wortende in „C“: ? noch offen. Umschalten' }))
@@ -524,40 +523,52 @@ describe('acceptor diagram (PD-012)', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Wortende in „B“: Ende: Ja. Umschalten' }))
     expect(currentAutomaton(store.getState()).states[1]?.accepting).toBe(false)
     unmount()
-    render(<Graph store={storeOf(acceptor, { acceptor: explicit, readOnly: true })} />)
+    render(<Graph store={storeOf(acceptor, { acceptor: withTrap, readOnly: true })} />)
     await diagramReady()
     expect(screen.queryByRole('button', { name: /^Wortende/ })).toBeNull()
     expect(within(await node('A')).getByText('Ende: Nein')).toBeInTheDocument()
     expect(within(await node('B')).getByText('Ende: Ja')).toBeInTheDocument()
   })
 
-  it('help stage 4 marks the Ja-Zustand; with more help it names the silent „Nein“ instead', async () => {
-    const store = storeOf(acceptor, { acceptor: classic })
-    const { rerender } = render(<Graph store={store} />)
+  it('a Ja-state has a double border; „Mit Falle“ there is no „Nein“', async () => {
+    render(<Graph store={storeOf(acceptor, { acceptor: withTrap })} />)
     await diagramReady()
-    expect(within(await node('B')).getByText('Ja')).toBeInTheDocument()
-    expect(within(await node('A')).queryByText('Ja')).toBeNull()
-    expect(screen.queryByText('vorwärts')).toBeNull()
-    expect(screen.queryByText(/ohne Regel/)).toBeNull()
-    // „Mehr Hilfe anzeigen“: end-of-word switches, the forward step and the missing rule as „Nein“.
-    rerender(<Graph store={store} moreHelp />)
-    expect(within(await node('B')).getByText('ohne Regel: Bambus → Nein')).toBeInTheDocument()
-    expect(within(await node('A')).queryByText(/ohne Regel/)).toBeNull()
+    expect((await node('B')).querySelector('.graph-node.is-accepting')).not.toBeNull()
+    expect((await node('A')).querySelector('.graph-node.is-accepting')).toBeNull()
+    expect(document.querySelector('.graph-no-node')).toBeNull()
+  })
+
+  it('„Ohne Falle“ the rules that say „Nein“ point to a red dot „Nein“, not a state (PD-076)', async () => {
+    const store = storeOf(acceptor, { acceptor: withoutTrap })
+    render(<Graph store={store} active={{ stateId: 's2', transitionId: undefined, noRule: true }} />)
+    await diagramReady()
+    expect(await edge('Pfeil bei Bambus zu Nein')).toBeInTheDocument()
+    const no = document.querySelector('.graph-no-node')
+    expect(no).toHaveTextContent('Nein')
+    expect(no).toHaveClass('is-active')
+    // „A“ has a rule for every symbol: one arrow to „Nein“ only, from „B“.
+    expect(screen.getAllByRole('group', { name: /zu Nein$/ })).toHaveLength(1)
+    expect(document.querySelector('.react-flow__edge.is-no-edge')).not.toBeNull()
+    // The arrow is no rule of its own: it selects its state.
+    // The run just ended there with „Nein“: the arrow is marked as the rule last used.
+    const label = labels().find((l) => l.classList.contains('is-last'))
+    expect(label).toHaveTextContent('Bambuszuletzt ausgeführt')
+    fireEvent.click(label ?? document.body)
+    expect(store.getState().selection).toEqual({ kind: 'state', id: 's2' })
+    // An undecided end of the word already says Nein.
     expect(
       await screen.findByRole('button', { name: 'Wortende in „B“: Ende: Ja. Umschalten' }),
     ).toBeInTheDocument()
-    expect(screen.getAllByText('vorwärts')).toHaveLength(3)
   })
 
   it('marks the arrow just used and a locked state with its arrows (ADR-096)', async () => {
     const store = storeOf(acceptor, {
-      acceptor: explicit,
+      acceptor: withTrap,
       start: { automaton: acceptor, locks: { lockedStates: ['s1'] } },
     })
     render(<Graph store={store} active={{ stateId: 's2', transitionId: 't2', symbol: 'pink' }} />)
     await diagramReady()
-    const arrows = screen.getAllByText('vorwärts').map((x) => x.closest('button'))
-    const [stay, forward, loop] = arrows
+    const [stay, forward, loop] = labels()
     expect(within(forward ?? document.body).getByText('zuletzt ausgeführt')).toBeInTheDocument()
     expect(within(stay ?? document.body).queryByText('zuletzt ausgeführt')).toBeNull()
     expect(within(await node('B')).getByText('aktiv')).toBeInTheDocument()

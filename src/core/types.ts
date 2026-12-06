@@ -68,7 +68,7 @@ export interface AutomatonState {
   readonly id: string
   readonly name: string
   readonly selectedSensors: readonly SensorId[]
-  /** Acceptors only (PD-012): Ja-Zustand; missing = not decided yet (help stages 1-2) or no. */
+  /** Acceptors only (PD-012): Ja-Zustand; missing = not decided yet („Mit Falle“) or no („Ohne Falle“). */
   readonly accepting?: boolean
 }
 
@@ -112,9 +112,19 @@ export interface TestCase {
 
 export type LevelMode = 'program' | 'direct' | 'acceptor'
 
-/** Help stages of the acceptor mode (PD-012): each one removes one piece of scaffolding. */
+/**
+ * Stored values of an acceptor's `stage` (PD-012). Since PD-076 they only carry the level rule:
+ * `classic` is „Ohne Falle“, every other value „Mit Falle“ (`trapOfStage`). Kept so that files of
+ * every version stay readable without a format change (ADR-133).
+ */
 export const ACCEPTOR_STAGES = ['explicit', 'readsForward', 'acceptingStates', 'classic'] as const
 export type AcceptorStage = (typeof ACCEPTOR_STAGES)[number]
+/**
+ * The level rule of an acceptor (PD-076): „Mit Falle“ (`required`: a No needs a trap state, nothing
+ * may stay open) or „Ohne Falle“ (`optional`: a rule may say „Nein“ at once).
+ */
+export const ACCEPTOR_TRAPS = ['required', 'optional'] as const
+export type AcceptorTrap = (typeof ACCEPTOR_TRAPS)[number]
 /** A symbol of a word: an empty bed cell or a blossom of one kind. */
 export type WordSymbol = BlossomReading
 export type Word = readonly WordSymbol[]
@@ -126,10 +136,11 @@ export interface WordEntry {
   readonly expected: Verdict
 }
 
-/** Language, help stage and example words of an acceptor level; the first word is the main word. */
+/** Language, level rule (stored as `stage`) and example words of an acceptor level; the first word is the main word. */
 export interface AcceptorSpec {
   /** Always `none` plus at least one blossom kind, in canonical order. */
   readonly alphabet: readonly WordSymbol[]
+  /** Read only through `trapOfStage` (ADR-133). */
   readonly stage: AcceptorStage
   readonly words: readonly WordEntry[]
 }

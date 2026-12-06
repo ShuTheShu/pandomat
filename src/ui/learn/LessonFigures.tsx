@@ -22,6 +22,8 @@ import { symbolLabel, wordText } from '../program/acceptor-labels'
 import { SymbolGlyph } from '../simulation/WordBar'
 import { actionLabel, sensorLabel } from '../program/labels'
 import { ConditionChip, ReadMoveTile } from '../program/AcceptorTable'
+import { VIEW_TEXT } from '../program/ProgramPane'
+import { RULE_VIEWS, type RuleView } from '../../state/rule-views'
 import { SimulationWorldPane } from '../simulation/SimulationWorldPane'
 import '../styles/world-editor.css'
 import '../styles/acceptor.css'
@@ -93,7 +95,7 @@ const figureFlag = (
   <img className="word-end-flag" src={SPRITE_URLS['end-flag']} alt="" width={12} height={20} />
 )
 
-/** „Ausführlich“ in help stage 1 (PD-075): the sensors „Auf Bambus“ and „Felsen vorne“. */
+/** „Mit Sensoren“ (PD-075): the sensors „Auf Bambus“ and „Felsen vorne“. */
 function FigureSensorTable() {
   const { rows } = searchRules()
   const ordered = [rows[1], rows[0]]
@@ -146,9 +148,10 @@ function FigureSensorTable() {
   )
 }
 
-/** „Ausführlich“ from help stage 2 (PD-073): the symbol instead of the sensors, „Vorwärts“ implied. */
+/** „Mit Zeichen“ (PD-076): the symbol instead of the sensors, „Vorwärts“ implied; bamboo first. */
 function FigureSymbolTable() {
   const { rows } = searchRules()
+  const ordered = [rows[1], rows[0]]
   return (
     <table className="rules-table acceptor-rule-table">
       <thead>
@@ -159,7 +162,7 @@ function FigureSymbolTable() {
         </tr>
       </thead>
       <tbody>
-        {rows.map((r, i) => (
+        {ordered.map((r, i) => (
           <tr key={r.symbol}>
             <th scope="row">{t('program.rule', { n: i + 1 })}</th>
             <td>
@@ -186,36 +189,43 @@ function FigureSymbolTable() {
   )
 }
 
-/** „Ausführlich“ and „Kurz“ side by side (PD-073), in help stage 1 with sensors (PD-075). */
+/** The switch above the table as a picture, with the view of the picture marked. */
+function FigureViews({ current }: { readonly current: RuleView }) {
+  return (
+    <p className="rules-layout" aria-hidden="true">
+      <span className="rules-layout-label">{t('acceptor.views.label')}</span>
+      {RULE_VIEWS.map((v) => (
+        <span key={v} className={`segment${v === current ? ' is-current' : ''}`}>
+          {t(VIEW_TEXT[v])}
+        </span>
+      ))}
+    </p>
+  )
+}
+
+/** „Mit Zeichen“ and „Kurz“ side by side (PD-076); both leave „Vorwärts“ out. */
 function RuleLayouts() {
   const { state, rows } = searchRules()
+  const ordered = [rows[1], rows[0]]
   return (
     <figure className="lesson-layouts">
       <figcaption className="lesson-controls-caption">{t('lesson.figure.layoutsCaption')}</figcaption>
-      <p className="rules-layout" aria-hidden="true">
-        <span className="rules-layout-label">{t('acceptor.layout.label')}</span>
-        <span className="segment is-current">{t('acceptor.layout.long')}</span>
-        <span className="segment">{t('acceptor.layout.short')}</span>
-      </p>
+      <FigureViews current="short" />
       <div className="lesson-layouts-pair">
         <div className="lesson-layout">
-          <p className="buttons-to-rule-label">{t('acceptor.layout.long')}</p>
+          <p className="buttons-to-rule-label">{t('acceptor.views.symbols')}</p>
           <p className="lesson-layout-state">{state}</p>
-          <FigureSensorTable />
+          <FigureSymbolTable />
         </div>
         <div className="lesson-layout">
-          <p className="buttons-to-rule-label">{t('acceptor.layout.short')}</p>
+          <p className="buttons-to-rule-label">{t('acceptor.views.short')}</p>
           <p className="lesson-layout-state">{state}</p>
           <div className="acceptor-rules">
-            {rows.map((r) => (
+            {ordered.map((r) => (
               <div key={r.symbol} className="acceptor-rule symbol-cell">
                 <span className="acceptor-rule-label">
                   <SymbolGlyph symbol={r.symbol} />
                   {t('acceptor.table.onSymbol', { symbol: symbolLabel(r.symbol, BED_ALPHABET) })}
-                </span>
-                <span className="read-move">
-                  <Icon name="lock" />
-                  {t('acceptor.readMove')}
                 </span>
                 <span>{t('acceptor.table.goTo', { state: r.target })}</span>
               </div>
@@ -235,24 +245,119 @@ function RuleLayouts() {
 }
 
 /**
- * From help stage 2 on (PD-075): the same state before with the two sensors, now with the symbol
- * alone – „Felsen vorne“ is „nein“ while reading, so „Felsen vorne: ja“ becomes the row „Wortende“.
+ * „Mit Sensoren“ and „Mit Zeichen“ side by side (PD-075, PD-076): „Felsen vorne“ is „nein“ while
+ * reading, so „Felsen vorne: ja“ becomes the row „Wortende“, and „Vorwärts“ happens by itself.
  */
 function SensorsToSymbol() {
   const { state } = searchRules()
   return (
     <figure className="lesson-layouts">
       <figcaption className="lesson-controls-caption">{t('lesson.figure.sensorsToSymbolCaption')}</figcaption>
+      <FigureViews current="symbols" />
       <div className="lesson-layouts-pair">
         <div className="lesson-layout">
-          <p className="buttons-to-rule-label">{t('lesson.figure.before')}</p>
+          <p className="buttons-to-rule-label">{t('acceptor.views.sensors')}</p>
           <p className="lesson-layout-state">{state}</p>
           <FigureSensorTable />
         </div>
         <div className="lesson-layout">
-          <p className="buttons-to-rule-label">{t('lesson.figure.now')}</p>
+          <p className="buttons-to-rule-label">{t('acceptor.views.symbols')}</p>
           <p className="lesson-layout-state">{state}</p>
           <FigureSymbolTable />
+        </div>
+      </div>
+    </figure>
+  )
+}
+
+/** One row of the L39 figure: state, symbol and next state (or the end of the word). */
+interface TrapRow {
+  readonly state: string
+  readonly symbol: 'pink' | 'none' | 'end'
+  readonly target: string
+  readonly no?: boolean
+}
+
+function FigureTrapTable({ label, rows }: { readonly label: string; readonly rows: readonly TrapRow[] }) {
+  return (
+    <table className="rules-table acceptor-rule-table" aria-label={label}>
+      <thead>
+        <tr>
+          <th scope="col">{t('lesson.figure.noTrap.stateColumn')}</th>
+          <th scope="col">{t('acceptor.layout.symbolColumn')}</th>
+          <th scope="col">{t('program.columnTarget')}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr key={`${r.state}-${r.symbol}`}>
+            <th scope="row">{r.state}</th>
+            <td>
+              <span className="acceptor-rule-symbol">
+                {r.symbol === 'end' ? figureFlag : <SymbolGlyph symbol={r.symbol} />}
+                {r.symbol === 'end' ? t('acceptor.layout.endSymbol') : symbolLabel(r.symbol, BED_ALPHABET)}
+              </span>
+            </td>
+            <td className={r.no === true ? 'figure-no' : undefined}>{r.target}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
+/**
+ * The introduction of „Nur Bambus“ (L39, PD-076): the language once with a trap and once with
+ * „Nein“, as tables and as graph sketches – „Nein“ is a red dot, no circle, because the panda reads
+ * no further there. The sketches only repeat the tables, so screen readers skip them.
+ */
+function NoInsteadOfTrap() {
+  const good = t('lesson.figure.noTrap.good')
+  const trap = t('lesson.figure.noTrap.trap')
+  const pink = symbolLabel('pink', BED_ALPHABET)
+  const gap = symbolLabel('none', BED_ALPHABET)
+  const withTrap: TrapRow[] = [
+    { state: good, symbol: 'pink', target: good },
+    { state: good, symbol: 'none', target: trap },
+    { state: good, symbol: 'end', target: t('acceptor.end.yes') },
+    { state: trap, symbol: 'pink', target: trap },
+    { state: trap, symbol: 'none', target: trap },
+    { state: trap, symbol: 'end', target: t('acceptor.end.no') },
+  ]
+  const withoutTrap: TrapRow[] = [
+    { state: good, symbol: 'pink', target: good },
+    { state: good, symbol: 'none', target: t('acceptor.table.no'), no: true },
+    { state: good, symbol: 'end', target: t('acceptor.end.yes') },
+  ]
+  return (
+    <figure className="lesson-layouts lesson-no-trap">
+      <figcaption className="lesson-controls-caption">{t('lesson.figure.noTrap.caption')}</figcaption>
+      <div className="lesson-layouts-pair">
+        <div className="lesson-layout">
+          <p className="buttons-to-rule-label">{t('lesson.figure.noTrap.with')}</p>
+          <FigureTrapTable label={t('lesson.figure.noTrap.with')} rows={withTrap} />
+          <p className="figure-graph" aria-hidden="true">
+            <span className="figure-node is-accepting">{good}</span>
+            <span className="figure-arrow">
+              <span>{gap}</span>→
+            </span>
+            <span className="figure-node">{trap}</span>
+            <span className="figure-loop">↺ {[pink, gap].join(', ')}</span>
+          </p>
+        </div>
+        <div className="lesson-layout">
+          <p className="buttons-to-rule-label">{t('lesson.figure.noTrap.without')}</p>
+          <FigureTrapTable label={t('lesson.figure.noTrap.without')} rows={withoutTrap} />
+          <p className="figure-graph" aria-hidden="true">
+            <span className="figure-node is-accepting">{good}</span>
+            <span className="figure-arrow">
+              <span>{gap}</span>→
+            </span>
+            <span className="graph-no-node">
+              <span className="graph-no-dot" />
+              <strong>{t('acceptor.graph.no')}</strong>
+            </span>
+          </p>
         </div>
       </div>
     </figure>
@@ -423,6 +528,8 @@ export function Figure({ figure }: { readonly figure: LessonFigure }) {
       return <RuleLayouts />
     case 'sensorsToSymbol':
       return <SensorsToSymbol />
+    case 'noInsteadOfTrap':
+      return <NoInsteadOfTrap />
     case 'facing':
       return (
         <ul className="lesson-figure lesson-facing">

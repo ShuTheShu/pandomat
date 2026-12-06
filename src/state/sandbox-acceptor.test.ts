@@ -1,5 +1,5 @@
-// Sandbox acceptors (PD-012, concept §3.5): the project stores alphabet, help stage and word instead
-// of a world; the help stage can change at any time and keeps the automaton; "Fangzustand ergänzen"
+// Sandbox acceptors (PD-012, concept §3.5): the project stores alphabet, level rule and word instead
+// of a world; the level rule can change at any time and keeps the automaton; "Fangzustand ergänzen"
 // closes all open cases.
 import { describe, expect, it } from 'vitest'
 import { createLevelLibrary } from './level-library'
@@ -33,7 +33,7 @@ describe('sandbox acceptors', () => {
     expect(workspace.sandbox.getState().sandbox.bed?.getState().word).toEqual(['pink'])
   })
 
-  it('changes the help stage without touching the automaton and runs with the new rules', () => {
+  it('changes the level rule without touching the automaton and runs with the new rules', () => {
     const { workspace } = setup()
     workspace.newSandboxProject('acceptor')
     const { program, simulation, bed } = workspace.sandbox.getState().sandbox
@@ -42,15 +42,15 @@ describe('sandbox acceptors', () => {
     p().setAccepting('s1', true)
     expect(programReport(p()).warnings.map((d) => d.code)).toEqual(['ACCEPTOR_INCOMPLETE'])
     const before = currentAutomaton(p())
-    bed?.getState().setStage('classic')
+    bed?.getState().setTrap('optional')
     expect(currentAutomaton(p())).toBe(before)
     expect(programReport(p()).warnings).toEqual([])
     bed?.getState().setWord(['pink', 'none'])
     simulation.getState().stepForward()
     simulation.getState().stepForward()
     expect(simulation.getState().run?.snapshot).toMatchObject({ verdict: 'reject', haltReason: 'noRule' })
-    // Back to a stricter stage: the trap state closes every open case.
-    bed?.getState().setStage('acceptingStates')
+    // Back to „Mit Falle“: the trap state closes every open case.
+    bed?.getState().setTrap('required')
     p().addTrapState()
     expect(programReport(p()).warnings).toEqual([])
     expect(currentAutomaton(p()).states.map((s) => s.name)).toEqual(['Zustand 1', 'Falle'])

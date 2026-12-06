@@ -42,10 +42,11 @@ import { missingCases } from '../../core/automaton-commands'
 import type { Diagnostic } from '../../core/diagnostics'
 import { STOP_STATE_ID } from '../../core/limits'
 import type { ActionId, Automaton, ConditionValue, Transition, WordSymbol } from '../../core/types'
-import type { AcceptorView } from '../../state/acceptor-help'
+import type { AcceptorView } from '../../state/rule-views'
 import { t, tPlural, type MessageKey } from '../../i18n'
 import type { ProgramEditorStoreApi } from '../../state/hooks'
 import type { NodePosition, Selection } from '../../state/program-editor'
+import { LAYER_X, NODE_WIDTH } from '../../state/graph-layout'
 import { isZoomWheel, useWheelHint, WheelHint } from '../wheel-hint'
 import {
   actionSummary,
@@ -79,14 +80,12 @@ type StateNodeData = {
   errors: number
   warnings: number
   active: boolean
-  /** Acceptors: Ja-Zustand shown as a double border (help stages 3-4). */
+  /** Acceptors: a Ja-state (its end of the word says Ja) has a double border (PD-076). */
   accepting?: boolean
-  /** Acceptors: end-of-word flag (help stages 1-2 or more help). */
+  /** Acceptors: the end-of-word flag „Ende: Ja / Nein / ?“. */
   endFlag?: 'yes' | 'no' | 'open'
   /** Acceptors: the end of the word decided in this state just now. */
   endUsed?: boolean
-  /** Acceptors, help stage 4 with more help: symbols without a rule (silent "no"). */
-  silentNo?: string
   /** Missing where the end of the word cannot be changed (read-only program or locked). */
   onEndToggle?: () => void
   /** Start programs (ADR-096): locked as a whole, or different from the start program. */
@@ -95,6 +94,10 @@ type StateNodeData = {
 }
 // eslint-disable-next-line @typescript-eslint/consistent-type-definitions -- React Flow data needs a type alias (index signature)
 type StopNodeData = {
+  active: boolean
+}
+// eslint-disable-next-line @typescript-eslint/consistent-type-definitions -- React Flow data needs a type alias (index signature)
+type NoNodeData = {
   active: boolean
 }
 // eslint-disable-next-line @typescript-eslint/consistent-type-definitions -- React Flow data needs a type alias (index signature)
@@ -127,7 +130,13 @@ interface EdgeChips {
 
 type StateNode = Node<StateNodeData, 'state'>
 type StopNode = Node<StopNodeData, 'stop'>
-type GraphNode = StateNode | StopNode
+/** Acceptors „Ohne Falle“ (PD-076): „Nein“, a trap that is already built in – a dot, not a state. */
+type NoNode = Node<NoNodeData, 'no'>
+type GraphNode = StateNode | StopNode | NoNode
+
+/** Ids of the „Nein“ node and its arrows; `#` never occurs in a state id. */
+const NO_NODE_ID = '#no'
+const NO_EDGE_PREFIX = '#no:'
 type RuleEdge = Edge<RuleEdgeData, 'rule'>
 
 /** What screen readers hear after an arrow key moved a state: React Flow names the key in English. */
@@ -146,7 +155,6 @@ function StateNodeView({ data, selected }: NodeProps<StateNode>) {
       <Handle type="target" position={Position.Left} />
       <div className="graph-node-badges">
         {data.isStart && <span className="badge start-badge">{t('program.start')}</span>}
-        {data.accepting === true && <span className="badge accepting-badge">{t('acceptor.yesBadge')}</span>}
         {data.active && <span className="badge active-badge">{t('program.active')}</span>}
         {data.errors > 0 && (
           <span className="badge error-badge">{tPlural('program.errors', data.errors)}</span>
@@ -159,7 +167,6 @@ function StateNodeView({ data, selected }: NodeProps<StateNode>) {
       </div>
       <strong className="graph-node-name">{data.name}</strong>
       {data.sensors !== '' && <span className="graph-node-sensors">{data.sensors}</span>}
-      {data.silentNo !== undefined && <span className="graph-node-silent">{data.silentNo}</span>}
       {data.endFlag !== undefined && data.onEndToggle === undefined && (
         <span className={`end-flag value-${data.endFlag}${data.endUsed === true ? ' is-last' : ''}`}>
           <Icon name="flag" />
@@ -202,6 +209,16 @@ function StopNodeView({ data, selected }: NodeProps<StopNode>) {
       <Handle type="target" position={Position.Left} />
       {data.active && <span className="badge active-badge">{t('program.active')}</span>}
       <strong className="graph-node-name">{t('program.stop')}</strong>
+    </div>
+  )
+}
+
+function NoNodeView({ data }: NodeProps<NoNode>) {
+  return (
+    <div className={`graph-no-node${data.active ? ' is-active' : ''}`}>
+      <Handle type="target" position={Position.Left} />
+      <span className="graph-no-dot" aria-hidden="true" />
+      <strong>{t('acceptor.graph.no')}</strong>
     </div>
   )
 }
@@ -513,7 +530,7 @@ function FitAllButton({ root }: { readonly root: RefObject<HTMLDivElement | null
   )
 }
 
-const nodeTypes = { state: StateNodeView, stop: StopNodeView }
+const nodeTypes = { state: StateNodeView, stop: StopNodeView, no: NoNodeView }
 const edgeTypes = { rule: RuleEdgeView }
 
 interface Props {
@@ -523,14 +540,26 @@ interface Props {
   readonly diagnostics: readonly Diagnostic[]
   readonly active: ActiveMarks
   readonly selection: Selection
-  /** Acceptors (PD-012): alphabet, help stage and what the view shows. */
+  /** Acceptors (PD-012): alphabet, level rule and what the view shows. */
   readonly acceptor?: { readonly context: AcceptorContext; readonly view: AcceptorView }
 }
 
 function endFlagOf(accepting: boolean | undefined, view: AcceptorView): 'yes' | 'no' | 'open' {
   if (accepting === true) return 'yes'
-  if (accepting === false || !view.endOpenAllowed) return 'no'
+  if (accepting === false || !view.openAllowed) return 'no'
   return 'open'
+}
+
+/** States with rules that say „Nein“ („Ohne Falle“), with their symbols in alphabet order. */
+function noRules(
+  automaton: Automaton,
+  acceptor: NonNullable<Props['acceptor']>,
+): { readonly stateId: string; readonly symbols: readonly WordSymbol[] }[] {
+  if (!acceptor.view.noOption) return []
+  const missing = missingCases(automaton, acceptor.context.alphabet)
+  return automaton.states
+    .map((s) => ({ stateId: s.id, symbols: missing.filter((m) => m.stateId === s.id).map((m) => m.symbol) }))
+    .filter((x) => x.symbols.length > 0)
 }
 
 type BuildProps = Props & { readonly access: EditAccess }
@@ -543,7 +572,6 @@ function marks(locked: boolean, changed: boolean): { locked?: true; changed?: tr
 function buildNodes(props: BuildProps): GraphNode[] {
   const { automaton, layout, diagnostics, active, selection, acceptor, store, access } = props
   const position = (id: string) => layout[id] ?? { x: 0, y: 0 }
-  const missing = acceptor === undefined ? [] : missingCases(automaton, acceptor.context.alphabet)
   const states: StateNode[] = automaton.states.map((s) => {
     const own = diagnosticsFor(automaton, diagnostics, s.id)
     return {
@@ -565,7 +593,6 @@ function buildNodes(props: BuildProps): GraphNode[] {
               s.id,
               s.accepting,
               acceptor,
-              missing,
               active,
               access.state(s.id, 'accepting')
                 ? () => {
@@ -579,7 +606,26 @@ function buildNodes(props: BuildProps): GraphNode[] {
       },
     }
   })
-  if (acceptor !== undefined) return states
+  if (acceptor !== undefined) {
+    const sources = noRules(automaton, acceptor).map((x) => position(x.stateId))
+    if (sources.length === 0) return states
+    // Right of every state, at the height of the states whose rules say „Nein“, with room for the
+    // label of the last arrow; it does not move.
+    const no: NoNode = {
+      id: NO_NODE_ID,
+      type: 'no',
+      position: {
+        x: Math.max(...automaton.states.map((s) => position(s.id).x)) + NODE_WIDTH + LAYER_X / 3,
+        y: Math.round(sources.reduce((sum, p) => sum + p.y, 0) / sources.length),
+      },
+      selectable: false,
+      draggable: false,
+      connectable: false,
+      ariaLabel: t('acceptor.graph.no'),
+      data: { active: active.noRule === true },
+    }
+    return [...states, no]
+  }
   const stop: StopNode = {
     id: STOP_STATE_ID,
     type: 'stop',
@@ -595,23 +641,46 @@ function acceptorNodeData(
   stateId: string,
   accepting: boolean | undefined,
   acceptor: NonNullable<Props['acceptor']>,
-  missing: readonly { readonly stateId: string; readonly symbol: WordSymbol }[],
   active: ActiveMarks,
   onEndToggle: (() => void) | undefined,
 ): Partial<StateNodeData> {
-  const { context, view } = acceptor
-  const silent = missing
-    .filter((m) => m.stateId === stateId)
-    .map((m) => symbolLabel(m.symbol, context.alphabet))
   return {
-    ...(view.endAsRule
-      ? { endFlag: endFlagOf(accepting, view), ...(onEndToggle === undefined ? {} : { onEndToggle }) }
-      : { accepting: accepting === true }),
+    accepting: accepting === true,
+    endFlag: endFlagOf(accepting, acceptor.view),
+    ...(onEndToggle === undefined ? {} : { onEndToggle }),
     endUsed: active.endOfWord === true && active.stateId === stateId,
-    ...(view.showSilentNo && silent.length > 0
-      ? { silentNo: t('acceptor.graph.silentNo', { symbols: silent.join(', ') }) }
-      : {}),
   }
+}
+
+/** Acceptors „Ohne Falle“: one arrow per state to „Nein“, labelled with its symbols (PD-076). */
+function noEdges(props: BuildProps, acceptor: NonNullable<Props['acceptor']>): RuleEdge[] {
+  const { automaton, active, store } = props
+  return noRules(automaton, acceptor).map(({ stateId, symbols }) => {
+    const title = symbols.map((s) => symbolLabel(s, acceptor.context.alphabet)).join(', ')
+    return {
+      id: NO_EDGE_PREFIX + stateId,
+      type: 'rule' as const,
+      source: stateId,
+      target: NO_NODE_ID,
+      className: 'is-no-edge',
+      markerEnd: { type: MarkerType.ArrowClosed, width: 18, height: 18 },
+      ariaLabel: t('acceptor.graph.noEdge', { symbols: title }),
+      data: {
+        title,
+        summary: '',
+        error: false,
+        last: active.noRule === true && active.stateId === stateId,
+        lane: 0,
+        flip: false,
+        loop: 0,
+        selfLoop: false,
+        innerLoops: NO_LOOPS,
+        onSelect: () => {
+          store.getState().select({ kind: 'state', id: stateId })
+        },
+      },
+    }
+  })
 }
 
 /** Acceptors: all rules between the same two states become one arrow "Bambus, leer". */
@@ -627,7 +696,7 @@ function acceptorEdges(props: BuildProps, acceptor: NonNullable<Props['acceptor'
     .filter((x): x is Transition => x !== undefined)
   const lanes = edgeLanes(representatives)
   const loops = innerLoops(representatives)
-  return [...groups.values()].flatMap((group) => {
+  const ruleEdges = [...groups.values()].flatMap((group) => {
     const first = group[0]
     if (first === undefined) return []
     const symbols = group.flatMap((tr) => {
@@ -650,7 +719,7 @@ function acceptorEdges(props: BuildProps, acceptor: NonNullable<Props['acceptor'
         ariaLabel: t('acceptor.graph.edge', { symbols: title }),
         data: {
           title,
-          summary: acceptor.view.showReadMove ? t('acceptor.graph.readMove') : '',
+          summary: '',
           error: false,
           last: active.transitionId !== undefined && ids.includes(active.transitionId),
           ...(lanes.get(first.id) ?? { lane: 0, flip: false, loop: 0 }),
@@ -667,6 +736,7 @@ function acceptorEdges(props: BuildProps, acceptor: NonNullable<Props['acceptor'
       },
     ]
   })
+  return [...ruleEdges, ...noEdges(props, acceptor)]
 }
 
 function buildEdges(props: BuildProps): RuleEdge[] {
@@ -710,7 +780,7 @@ function buildEdges(props: BuildProps): RuleEdge[] {
 
 export function ProgramGraph(props: Props) {
   const { store, automaton, layout, diagnostics, selection, acceptor } = props
-  const { stateId, transitionId, endOfWord } = props.active
+  const { stateId, transitionId, endOfWord, noRule } = props.active
   const access = useEditAccess(store, automaton)
   // Rebuild only when the displayed data changes, so a drag in progress is not reset by unrelated renders.
   const derivedNodes = useMemo(
@@ -721,11 +791,23 @@ export function ProgramGraph(props: Props) {
         layout,
         diagnostics,
         selection,
-        active: { stateId, transitionId, endOfWord },
+        active: { stateId, transitionId, endOfWord, noRule },
         access,
         ...(acceptor === undefined ? {} : { acceptor }),
       }),
-    [store, automaton, layout, diagnostics, selection, stateId, transitionId, endOfWord, acceptor, access],
+    [
+      store,
+      automaton,
+      layout,
+      diagnostics,
+      selection,
+      stateId,
+      transitionId,
+      endOfWord,
+      noRule,
+      acceptor,
+      access,
+    ],
   )
   const edges = useMemo(
     () =>
@@ -735,11 +817,11 @@ export function ProgramGraph(props: Props) {
         layout,
         diagnostics,
         selection,
-        active: { stateId, transitionId },
+        active: { stateId, transitionId, noRule },
         access,
         ...(acceptor === undefined ? {} : { acceptor }),
       }),
-    [store, automaton, layout, diagnostics, selection, stateId, transitionId, acceptor, access],
+    [store, automaton, layout, diagnostics, selection, stateId, transitionId, noRule, acceptor, access],
   )
   // Local copy for smooth dragging; replaced whenever the derived nodes change (reset during render).
   const [local, setLocal] = useState({ nodes: derivedNodes, source: derivedNodes })
@@ -805,7 +887,14 @@ export function ProgramGraph(props: Props) {
             if (node.type === 'state') store.getState().select({ kind: 'state', id: node.id })
           }}
           onEdgeClick={(_event, edge) => {
-            store.getState().select({ kind: 'transition', id: edge.id })
+            // An arrow to „Nein“ is no rule of its own: it selects its state.
+            store
+              .getState()
+              .select(
+                edge.id.startsWith(NO_EDGE_PREFIX)
+                  ? { kind: 'state', id: edge.source }
+                  : { kind: 'transition', id: edge.id },
+              )
           }}
           onPaneClick={() => {
             store.getState().select(undefined)

@@ -442,13 +442,13 @@ describe('verdictDetail: an example word in words (concept §4.1)', () => {
     expect(verdictDetail(result({}))).toBeUndefined()
   })
 
-  it('names the expected verdict, what the acceptor said and a silent no', () => {
+  it('names the expected verdict, what the acceptor said and a rule that says „Nein“', () => {
     expect(verdictDetail(result({ expectedVerdict: 'accept' }))).toBe('Dieses Wort gehört zur Sprache.')
     expect(verdictDetail(result({ expectedVerdict: 'reject', verdict: 'accept' }))).toMatch(
       /^Dieses Wort gehört nicht zur Sprache\. Dein Automat sagt: .+\.$/,
     )
     expect(
       verdictDetail(result({ expectedVerdict: 'accept', verdict: 'reject', haltReason: 'noRule' })),
-    ).toMatch(/Für ein Zeichen fehlte die Regel, darum stand das Nein fest\.$/)
+    ).toMatch(/Eine Regel sagte Nein, darum stand die Antwort sofort fest\.$/)
   })
 })

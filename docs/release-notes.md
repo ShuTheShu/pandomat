@@ -4,6 +4,12 @@ The app is in German and, since PD-066, in English. UI labels are quoted exactly
 
 ## Unreleased
 
+### Three views of acceptor rules, and „Nein“ instead of a trap (2026-12-06)
+- **„Mit Sensoren“, „Mit Zeichen“, „Kurz“** (With sensors, With symbols, Short; PD-076): „Regeln anzeigen“ above the table switches between three views of the same rules, in every view bamboo first, then „Lücke“, then the end of the word. „Irgendwo ein Bambus“ shows the sensors only, „Das erste Zeichen“ introduces „Mit Zeichen“, „Das letzte Zeichen“ introduces „Kurz“. A new view carries „neu“ and the panda invites you to try it; your choice stays. „⋯“ hides a view, the settings show it again. „Ausführlich“, „Als Standard verwenden“ and „Mehr Hilfe anzeigen“ are gone.
+- **„Mit Falle“ / „Ohne Falle“ instead of four help stages:** with a trap, every rule and every end of word must be filled in. Without a trap (from „Nur Bambus“ on, introduced as „Nein statt Falle“) a rule can say **„✕ Nein (sofort)“**, and an open end of word means „Nein“. In the graph „Nein“ is a red dot with arrows; the debugger says „Regel sagt Nein. Das Wort gehört nicht dazu, der Rest wird nicht mehr gelesen.“ The level editor and the sandbox choose „Nein sagen: Mit Falle | Ohne Falle“.
+- **„Ja-Zustand“ is a name now:** a state whose end of the word says Ja; the checkbox is gone. In „Gerade viele Bambusse“ and the levels after it an end of word that is still open is now an error, not No. Completed levels stay completed.
+- **Tablets:** the rule table fits next to the task; the menu „⋯“ no longer opens under the word list.
+
 ### The first acceptor rules with sensors (2026-12-06)
 - **„Auf Bambus“ and „Felsen vorne“** (On bamboo, Rock ahead; PD-075): in „Irgendwo ein Bambus“ and „Das erste Zeichen“ the view „Ausführlich“ is now exactly the table of every program – „ja | nein | Vorwärts“ on bamboo, „nein | nein | Vorwärts“ on a gap, and „egal | ja | keine“ with Ja or Nein when the rock is ahead and the word is over. Only the next state and the verdict are chosen. From „Das letzte Zeichen“ on, the table shows the symbol instead; its introduction shows both side by side.
 
