@@ -891,6 +891,15 @@ On 2026-11-28 the project owner asked for a UX review with prototypes. The codin
 - **The Meisterklasse notice of PD-080** is worded for any „Meisterklasse“ path opened before the path in front of it is done; path 4 gets it like path 3.
 - **Stays out:** the way back from any automaton to a pattern (state elimination; at most an informal Knobel level), the pattern as a garden path (syntax diagram; later), patterns for Mealy programs.
 
+## PD-082 – A clearer start into several runs: one word with a guide in „Lauf finden“, four questions in L67
+
+*Decided on 2026-12-07 by the project owner after playing path 3 („Also mir ist L64 unklar. 1. Es ist schwer zu verstehen, wie der Automat funktioniert 2. die Art der Aufgabe ist neu 3. man muss auf einmal im Debugger etwas tun 4. auch noch für verschiedene Welten manuell. 5. ich habe beide Welten gelöst, aber bekomme keinen Winscreen“; „8 Fragen in L67 sind arg viele. Kann man das nicht besser lösen?“; answers „Nur ein Wort“ and „Auf 4 Fragen kürzen“). Amends PD-079.*
+
+- **L64 „Finde einen Lauf zum Ja“** has **one word**, „Bambus, Bambus, Lücke“, and a step-by-step guide („Anleitung: Schritt für Schritt“): press „Einzelschritt“, the debugger asks at the bamboo; why B fits only at the second-to-last symbol; „Weiter mit A“ at the first bamboo and „Weiter mit B“ at the second; „Schritt zurück“ if the run does not end in C. The task says in words what each state does (A reads and waits; with the second rule A guesses „Das ist der vorletzte!“ and goes to B; from B the last symbol leads to C, the Ja-state). Finding the run completes the level. Practice without a guide follows in L65.
+- **A found run is kept.** „Lauf zum Ja gefunden“ survives leaving the level and reloading the app (a home-screen app on the iPhone is often reloaded between two words; the owner then solved both words without completing the level). It belongs to the level revision.
+- **L67 „In welchen Zuständen?“** asks **four questions** instead of eight: after the first and the second symbol of „Bambus, Lücke, Bambus, Lücke“ and its Ja or Nein, then Ja or Nein for „Lücke, Bambus, Lücke, Lücke“, where C drops out. The word „Bambus, Bambus, Bambus, Bambus“ is gone.
+- **A guide that only reads along** (L64 and L66: nothing to build) ends with „Das war die Anleitung. Jetzt bist du dran!“ instead of „Du hast das Programm Schritt für Schritt gebaut“, and offers no „Vorführung“ (demo), which builds programs.
+
 ## Non-goals for version 1
 
 No cloud synchronization, no multi-user account (local profiles without login per PD-014 are not accounts), no role management, no hidden exam tests, no automatic solvability search for custom levels, no bounded world edges.

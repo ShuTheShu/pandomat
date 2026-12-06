@@ -53,7 +53,9 @@ Each new concept is needed by the task that introduces it, explained before, and
 
 The levels follow the concept [`nondeterministic-and-epsilon-automata.md`](../../docs/concepts/nondeterministic-and-epsilon-automata.md) §3. Alphabet „Lücke, Bambus“ everywhere; the given automata name their states A, B, C …, so the sets of the conversions read „A+B“.
 
+- **1.1 „Finde einen Lauf zum Ja“ has one word and a step-by-step guide** (PD-082): the concept's two words without a guide left the owner unsure what to do. The guide only reads along, so it ends without a demo; L65 practises without one.
 - **1.2 and 1.3 set `acceptor.tryRuns`:** trying the runs is how to answer there (ADR-135).
+- **1.4 „In welchen Zuständen?“ asks four questions** (PD-082): two sets and a verdict for one word, a verdict for the word where C drops out.
 - **3.3 „Selbst umwandeln“ converts the automaton of 2.3, not of 2.2** as the concept's table says. The method turns the automaton of 2.2 („Bambus, Lücke, Bambus“ somewhere) into six states, and the concept keeps required levels at four states at most (§7, age); the automaton of 2.3 gives three.
 - **3.4 „Die leere Menge“** uses „Das Wort beginnt und endet mit Bambus“: from A a gap leaves no run, so the empty set becomes the trap.
 - **3.1 is „Ohne Falle“** although chapter 3 is „Mit Falle“: Mia's automaton has several next states, and a level with several next states is always „Ohne Falle“. It has no example words, so the level rule changes for the learner at 3.2, which introduces it.

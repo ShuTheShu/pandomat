@@ -316,9 +316,9 @@ function LevelWorkspace({
       wide={wide}
       introduce={showOnboarding}
       prominent={guideProminent}
-      // A demo builds the program; a „Was passiert?“ level has nothing to build (PD-079, 1.3).
+      // A demo builds the program; „Was passiert?“ and „Lauf finden“ have nothing to build (PD-079).
       offerDemo={
-        FEATURES.guideDemo && taskType(level) !== 'predict' && (pathEntry(levelId)?.concepts?.length ?? 0) > 0
+        FEATURES.guideDemo && taskType(level) === 'build' && (pathEntry(levelId)?.concepts?.length ?? 0) > 0
       }
       demo={demoSession !== undefined}
     />

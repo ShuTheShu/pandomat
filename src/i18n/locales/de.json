@@ -1392,6 +1392,7 @@
     "show": "Anleitung zeigen",
     "tutorialDone": "Geschafft! Du hast das Programm Schritt für Schritt gebaut. Im nächsten Level baust du ein ähnliches Programm allein.",
     "allDone": "Geschafft! Du hast alles erledigt, und das Level ist gelöst.",
+    "readDone": "Das war die Anleitung. Jetzt bist du dran!",
     "progress": "Schritt {n} von {total}",
     "barIntro": "Der gelbe Rahmen zeigt, wo du klickst. Der blaue Kasten sagt, was du tust.",
     "collapse": "Kleiner",

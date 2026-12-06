@@ -180,6 +180,7 @@ export function createWorkspace(deps: WorkspaceDeps): Workspace {
       readonly program?: ReturnType<typeof currentProgram>
       readonly start?: Automaton
       readonly answers?: Readonly<Record<string, string>>
+      readonly foundRuns?: readonly string[]
     },
   ): void {
     const existing = levelProjectFor(projects.getState(), levelId)
@@ -187,6 +188,9 @@ export function createWorkspace(deps: WorkspaceDeps): Workspace {
     sessionProjects.set(levelId, id)
     const start = fields.start ?? existing?.start
     const answers = fields.answers ?? existing?.answers
+    // Found runs belong to one revision of the level (PD-079): a new revision starts empty.
+    const foundRuns =
+      fields.foundRuns ?? (existing?.level?.revision === level.revision ? existing.foundRuns : undefined)
     const open = sessions.get(levelId)
     const program =
       fields.program ??
@@ -203,6 +207,7 @@ export function createWorkspace(deps: WorkspaceDeps): Workspace {
         level: { id: level.id, revision: level.revision },
         ...(start === undefined ? {} : { start }),
         ...(answers === undefined ? {} : { answers }),
+        ...(foundRuns === undefined ? {} : { foundRuns }),
       }),
     )
   }
@@ -297,10 +302,16 @@ export function createWorkspace(deps: WorkspaceDeps): Workspace {
         session = createLevelSession(levelId, library, progress, {
           ...(stored === undefined ? {} : { initialProgram: programFromProject(stored) }),
           ...(stored?.answers === undefined ? {} : { initialAnswers: stored.answers }),
+          ...(stored?.foundRuns === undefined || stored.level?.revision !== level?.revision
+            ? {}
+            : { initialFoundRuns: stored.foundRuns }),
           ...(resolved === undefined ? {} : { start: resolved.start, startSource: resolved.source }),
           onProgramChange: saveLevelProgram(levelId),
           onAnswersChange: (answers, current) => {
             writeLevelProject(levelId, current, { answers })
+          },
+          onFoundRunsChange: (foundRuns, current) => {
+            writeLevelProject(levelId, current, { foundRuns })
           },
         })
         sessions.set(levelId, session)

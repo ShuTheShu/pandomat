@@ -30,25 +30,29 @@ async function expectAccessible(page: Page, label: string): Promise<void> {
 
 const L64 = 'L64-finde-einen-lauf'
 
-test('„Lauf finden“: the learner chooses at a bamboo and finds a run to Ja', async ({ page }) => {
+test('„Lauf finden“: the learner chooses at each bamboo and finds a run to Ja', async ({ page }) => {
   await openLevel(page, L64, narrow(page) ? 'debugger' : 'task')
   const debuggerRegion = page.getByRole('region', { name: 'Simulation und Debugger' })
   await expect(debuggerRegion.getByRole('button', { name: 'Selbst wählen' })).toHaveAttribute(
     'aria-pressed',
     'true',
   )
-  // „Lücke, Bambus, Lücke“: the gap has one rule, the bamboo asks.
+  // „Bambus, Bambus, Lücke“ (PD-082): stay in A at the first bamboo, guess B at the second.
   await debuggerRegion.getByRole('button', { name: /Einzelschritt/ }).click()
   const choice = debuggerRegion.getByRole('group', { name: 'Wähle, wie der Lauf weitergeht' })
   await expect(choice).toContainText('Bambus gelesen. Weiter mit A oder mit B?')
   await expectAccessible(page, 'choice of a run')
+  await choice.getByRole('button', { name: 'Weiter mit A' }).click()
   await choice.getByRole('button', { name: 'Weiter mit B' }).click()
   await debuggerRegion.getByRole('button', { name: /Einzelschritt/ }).click()
   await expect(page.getByText(/Dieser Lauf endet im Ja-Zustand C – Ja!/).first()).toBeVisible()
-  if (narrow(page)) await openLevel(page, L64, 'task')
+  // The one word is found: the level is done.
+  await expect(page.getByRole('dialog', { name: 'Super, geschafft!' })).toBeVisible()
+  // The found run is saved: after a reload the word is still found (an iPhone app reloads often).
+  await page.reload()
+  await openLevel(page, L64, 'task')
   const words = page.getByRole('list', { name: 'Beispielwörter' })
   await expect(words.getByRole('button').first()).toContainText('Lauf zum Ja gefunden')
-  await expect(words.getByRole('button').nth(1)).toContainText('Lauf zum Ja finden')
 })
 
 test('a conversion shows the automaton to convert and guides to the first set', async ({ page }) => {

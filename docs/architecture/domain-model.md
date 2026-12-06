@@ -338,8 +338,9 @@ classDiagram
   have a run to Ja; the learner chooses a run to Ja for each word in the given `program`. The
   predict questions `statesAfter` (the set after `step` symbols, 0 … the word's length) and
   `runCount` exist only in nondeterministic levels.
-- Level projects store the start snapshot of a `continue` level (`start`) and the answers of a
-  predict level (`answers`).
+- Level projects store the start snapshot of a `continue` level (`start`), the answers of a
+  predict level (`answers`) and the words with a found run of a „Lauf finden“ level (`foundRuns`,
+  for the level revision in `level`, PD-082).
 
 ## Lessons and help
 

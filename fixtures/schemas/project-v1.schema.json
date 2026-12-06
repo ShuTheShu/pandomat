@@ -81,6 +81,15 @@
         "maxLength": 400
       }
     },
+    "foundRuns": {
+      "description": "„Lauf finden“: the example words with a found run to Ja (PD-079), for the level revision in `level`.",
+      "type": "array",
+      "maxItems": 20,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common-v1.schema.json#/$defs/id"
+      }
+    },
     "editor": {
       "description": "UI-only data (ADR-022); not part of the automaton hash.",
       "type": "object",

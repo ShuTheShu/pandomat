@@ -13,8 +13,9 @@ import { createProgressStore, statusOf } from './progress'
 import { createProjectLibrary, programEditorStateFrom } from './projects'
 import { createWorkspace } from './workspace'
 
-// A „Was passiert?“ level has nothing to build, so it offers no demo (PD-079, 1.3).
-const guided = BUILTIN_LEVELS.filter((l) => l.guide !== undefined && taskType(l) !== 'predict')
+// Only a level that builds a program offers a demo; „Was passiert?“ and „Lauf finden“ have nothing
+// to build (PD-079).
+const guided = BUILTIN_LEVELS.filter((l) => l.guide !== undefined && taskType(l) === 'build')
 
 describe('Vorführung', () => {
   it.each(guided.map((l) => [l.id, l] as const))('%s: the demo plays the guide to the end', (_id, level) => {

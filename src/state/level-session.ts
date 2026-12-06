@@ -347,6 +347,9 @@ export interface LevelSessionOptions {
   /** „Was passiert?“: saved answers, and a callback to save new ones. */
   readonly initialAnswers?: Readonly<Record<string, string>>
   readonly onAnswersChange?: (answers: Readonly<Record<string, string>>, level: Level) => void
+  /** „Lauf finden“: the words found before (PD-079), and a callback to save new ones. */
+  readonly initialFoundRuns?: readonly string[]
+  readonly onFoundRunsChange?: (foundRuns: readonly string[], level: Level) => void
 }
 
 export function createLevelSession(
@@ -431,7 +434,7 @@ export function createLevelSession(
     distinguishResult: undefined,
     startSource:
       build && level().start?.purpose === 'continue' ? (options.startSource ?? 'example') : undefined,
-    foundRuns: [],
+    foundRuns: options.initialFoundRuns ?? [],
     setAnswer: (questionId, answer) => {
       if (get().answers[questionId] === answer) return
       const answers = { ...get().answers, [questionId]: answer }
@@ -645,6 +648,8 @@ export function createLevelSession(
     const foundRuns = [...found, wordId]
     session.setState({ foundRuns })
     const current = level()
+    // Saved at once: a home-screen app on the iPhone is often reloaded between two words.
+    options.onFoundRunsChange?.(foundRuns, current)
     if (current.acceptor?.words.every((w) => foundRuns.includes(w.id)) === true)
       progress.getState().markCompleted(levelId, current.revision)
   }

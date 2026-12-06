@@ -2272,8 +2272,8 @@
     "source": "e81808c3"
   },
   "levels/L64-finde-einen-lauf/metadata/description": {
-    "text": "In A, this automaton has two rules for bamboo: on with A and on with B. So a word has several runs. At every bamboo in A you choose how it goes on. For each word, find a run that ends in the yes state C.",
-    "source": "b1d295f6"
+    "text": "This automaton says yes if the second-to-last symbol is a bamboo. A reads and waits. For bamboo, A has two rules. With one it stays in A. With the other it guesses “This is the second-to-last!” and goes to B. From B the last symbol leads to C, the yes state. Because A has two rules for bamboo, there are several runs. At every bamboo in A you choose how it goes on. Find a run that ends in C.",
+    "source": "99007058"
   },
   "levels/L64-finde-einen-lauf/metadata/story": {
     "text": "Two ways at a bamboo? I will try one!",
@@ -2291,13 +2291,29 @@
     "text": "C",
     "source": "c60bf9f2"
   },
+  "levels/L64-finde-einen-lauf/guide/steps/0/text": {
+    "text": "Press “Single step”. The panda reads the first bamboo. A has two rules for it, so the debugger asks you how the run goes on.",
+    "source": "1d815f25"
+  },
+  "levels/L64-finde-einen-lauf/guide/steps/1/text": {
+    "text": "C is the yes state, but it has no rule: after C no symbol may come. From B you get to C with exactly one symbol. So choose B only at the second-to-last symbol.",
+    "source": "19ee633b"
+  },
+  "levels/L64-finde-einen-lauf/guide/steps/2/text": {
+    "text": "The word is “bamboo, bamboo, gap”. At the first bamboo: “Go on with A”. At the second bamboo: “Go on with B”. Then one more “Single step” for the gap.",
+    "source": "20d01d5c"
+  },
+  "levels/L64-finde-einen-lauf/guide/steps/3/text": {
+    "text": "If the run ends in C, you have found a run to yes. If not: go back to the last choice with “Step back” and take the other way.",
+    "source": "71180fd5"
+  },
   "levels/L64-finde-einen-lauf/hints/0": {
     "text": "You only reach C through B. And after B comes exactly one more symbol.",
     "source": "91af0959"
   },
   "levels/L64-finde-einen-lauf/hints/1": {
-    "text": "Stay in A until only two symbols are left. Then choose B at the bamboo.",
-    "source": "581e99f9"
+    "text": "Stay in A at the first bamboo. Choose B at the second bamboo.",
+    "source": "893bdac8"
   },
   "levels/L64-finde-einen-lauf/hints/2": {
     "text": "Your run does not end in C? Go back to the last choice with “Step back” and take the other way.",

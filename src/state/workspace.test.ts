@@ -114,6 +114,46 @@ describe('sessions follow their level (PD-034)', () => {
     expect(workspace.levelSession(predict.id).session.getState().answers).toEqual({ [question.id]: '1,1' })
   })
 
+  it('„Lauf finden“ keeps the found runs of the revision across a reload (PD-079)', () => {
+    const { library, projects, workspace } = setup()
+    const l64 = BUILTIN_LEVELS.find((l) => l.task?.type === 'findRun')
+    if (l64?.task?.type !== 'findRun' || l64.acceptor === undefined) throw new Error('no findRun level')
+    // Two words, so one found run does not complete the level yet.
+    const id = library.getState().createCustom()
+    const custom = library.getState().custom.find((l) => l.id === id)
+    if (custom === undefined) throw new Error('level missing')
+    const twoWords = {
+      ...custom,
+      mode: 'acceptor' as const,
+      testCases: [],
+      acceptor: {
+        ...l64.acceptor,
+        words: [
+          { id: 'w1', word: ['none', 'pink', 'none'] as const, expected: 'accept' as const },
+          { id: 'w2', word: ['pink', 'pink', 'none'] as const, expected: 'accept' as const },
+        ],
+      },
+      task: l64.task,
+    }
+    library.getState().putCustom(twoWords)
+    const first = workspace.levelSession(id)
+    const sim = () => first.simulation.getState()
+    sim().stepForward()
+    sim().choose('aBb')
+    sim().stepForward()
+    expect(first.session.getState().foundRuns).toEqual(['w1'])
+    expect(levelProjectFor(projects.getState(), id)?.foundRuns).toEqual(['w1'])
+    // A reload builds the session again from the saved project.
+    workspace.dropLevelSession(id)
+    expect(workspace.levelSession(id).session.getState().foundRuns).toEqual(['w1'])
+    // A new revision of the level starts without found runs.
+    const revised = library.getState().custom.find((l) => l.id === id)
+    if (revised === undefined) throw new Error('level missing')
+    library.getState().putCustom({ ...revised, revision: revised.revision + 1 })
+    workspace.dropLevelSession(id)
+    expect(workspace.levelSession(id).session.getState().foundRuns).toEqual([])
+  })
+
   it('„Mit dem Beispielprogramm neu beginnen“ leaves a level without an example program alone', () => {
     const { projects, workspace } = setup()
     const session = workspace.levelSession(L01.id)

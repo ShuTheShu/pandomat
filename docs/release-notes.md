@@ -4,6 +4,12 @@ The app is in German and, since PD-066, in English. UI labels are quoted exactly
 
 ## Unreleased
 
+### Path 3: clearer start into several runs (2026-12-07)
+- **„Finde einen Lauf zum Ja“ (L64)** has one word and a step-by-step guide: where the debugger asks, why B fits only at the second-to-last symbol, and how „Schritt zurück“ helps. The task says what each state does (PD-082).
+- **Found runs are kept.** Before, „Lauf zum Ja gefunden“ was lost when the app reloaded – on the iPhone this happens often between two words – and the level did not complete although every word was found.
+- **„In welchen Zuständen?“ (L67)** asks four questions instead of eight.
+- A guide that only reads along now ends with „Das war die Anleitung. Jetzt bist du dran!“ instead of saying that you built a program.
+
 ### iPhone: layout and new versions (2026-12-06)
 - **The start page and the settings fit the iPhone again.** Safari sized them by „Dein Panda“ with all nine outfits in one row, so the page was wider than the screen and iOS zoomed it out; the header covered only part of the width. Now the outfits wrap as on other phones.
 - **New versions arrive without reloading by hand.** An app added to the home screen looks for a new version whenever you come back to it (at most once a minute) and once an hour while it is open; then „Neue Version verfügbar – neu laden“ appears as before. Your work is still saved before the reload (ADR-137).

@@ -1392,6 +1392,7 @@
     "show": "Show guide",
     "tutorialDone": "You did it! You built the program step by step. In the next level you’ll build a similar program on your own.",
     "allDone": "You did it! You’ve done everything, and the level is solved.",
+    "readDone": "That was the guide. Now it’s your turn!",
     "progress": "Step {n} of {total}",
     "barIntro": "The yellow frame shows where to click. The blue box says what you do.",
     "collapse": "Smaller",

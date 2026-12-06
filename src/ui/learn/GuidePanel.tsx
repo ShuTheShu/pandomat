@@ -14,7 +14,7 @@ import {
   type LevelGuide,
   type RunHint,
 } from '../../core/guide'
-import type { Level } from '../../core/types'
+import { taskType, type Level } from '../../core/types'
 import { t, type MessageKey } from '../../i18n'
 import { demoTick } from '../../state/guide-demo'
 import {
@@ -258,6 +258,12 @@ export function GuidePanel(props: Props) {
   // The demo only watches its own test; it ends when every step is done.
   const hint = demo ? (rawHint === 'watch' ? rawHint : undefined) : rawHint
   const tutorial = guide.mode === 'tutorial'
+  // Built a program step by step, or only read along (a run to find, questions to answer): then the
+  // learner's own part is still to come, unless the level is already solved.
+  const doneText =
+    taskType(level) !== 'build'
+      ? t(levelDone ? 'guide.allDone' : 'guide.readDone')
+      : t(tutorial ? 'guide.tutorialDone' : 'guide.allDone')
   // The demo plays the guide: read the step, then it happens.
   useEffect(() => {
     if (!demo || !demoPlaying) return
@@ -355,7 +361,6 @@ export function GuidePanel(props: Props) {
   if (bar !== undefined) {
     const progress =
       step === undefined ? undefined : t('guide.progress', { n: index + 1, total: guide.steps.length })
-    const doneText = tutorial ? t('guide.tutorialDone') : t('guide.allDone')
     // The step without its element on the page (another view on phones, or no element): in the bar.
     const inline = (
       <div className="guide-bar-step">
@@ -522,7 +527,7 @@ export function GuidePanel(props: Props) {
         </div>
       ) : text === undefined ? (
         <p className="guide-done" role="status">
-          <Icon name="check" /> {tutorial ? t('guide.tutorialDone') : t('guide.allDone')}
+          <Icon name="check" /> {doneText}
         </p>
       ) : (
         <>

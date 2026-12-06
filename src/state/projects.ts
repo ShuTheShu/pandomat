@@ -120,6 +120,8 @@ export function projectDocument(fields: {
   readonly start?: Automaton
   /** „Was passiert?“: the answers (ADR-098). */
   readonly answers?: Readonly<Record<string, string>>
+  /** „Lauf finden“: the words with a found run (PD-079). */
+  readonly foundRuns?: readonly string[]
 }): ProjectDocument {
   const automaton: Automaton = fields.program.automaton
   const nodes = fields.program.layout
@@ -137,6 +139,9 @@ export function projectDocument(fields: {
     ...(fields.answers === undefined || Object.keys(fields.answers).length === 0
       ? {}
       : { answers: fields.answers }),
+    ...(fields.foundRuns === undefined || fields.foundRuns.length === 0
+      ? {}
+      : { foundRuns: fields.foundRuns }),
     ...(Object.keys(nodes).length === 0 ? {} : { editor: { graph: { nodes } } }),
   }
 }

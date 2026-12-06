@@ -11499,10 +11499,10 @@
       "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L64-finde-einen-lauf",
-      "revision": 1,
+      "revision": 2,
       "metadata": {
         "title": "Finde einen Lauf zum Ja",
-        "description": "Dieser Automat hat in A bei Bambus zwei Regeln: weiter mit A und weiter mit B. Darum gibt es für ein Wort mehrere Läufe. Bei jedem Bambus in A wählst du, wie es weitergeht. Finde für jedes Wort einen Lauf, der im Ja-Zustand C endet.",
+        "description": "Dieser Automat sagt Ja, wenn das vorletzte Zeichen ein Bambus ist. A liest und wartet. Bei Bambus hat A zwei Regeln. Mit der einen bleibt er in A. Mit der anderen rät er „Das ist der vorletzte!“ und geht nach B. Von B geht es mit dem letzten Zeichen nach C, dem Ja-Zustand. Weil A bei Bambus zwei Regeln hat, gibt es mehrere Läufe. Bei jedem Bambus in A wählst du, wie es weitergeht. Finde einen Lauf, der in C endet.",
         "difficulty": 2,
         "story": "Zwei Wege bei Bambus? Ich probiere einen aus!",
         "author": "Pandomat",
@@ -11518,11 +11518,6 @@
         "words": [
           {
             "id": "w1",
-            "word": ["none", "pink", "none"],
-            "expected": "accept"
-          },
-          {
-            "id": "w2",
             "word": ["pink", "pink", "none"],
             "expected": "accept"
           }
@@ -11602,9 +11597,50 @@
           ]
         }
       },
+      "guide": {
+        "mode": "tutorial",
+        "steps": [
+          {
+            "text": "Drück „Einzelschritt“. Der Panda liest den ersten Bambus. A hat dafür zwei Regeln, darum fragt dich der Debugger, wie der Lauf weitergeht.",
+            "target": {
+              "kind": "step"
+            },
+            "done": {
+              "type": "confirm"
+            }
+          },
+          {
+            "text": "C ist der Ja-Zustand, hat aber keine Regel: Nach C darf kein Zeichen mehr kommen. Von B kommt man mit genau einem Zeichen nach C. Wähle B also erst beim vorletzten Zeichen.",
+            "target": {
+              "kind": "none"
+            },
+            "done": {
+              "type": "confirm"
+            }
+          },
+          {
+            "text": "Das Wort ist „Bambus, Bambus, Lücke“. Beim ersten Bambus: „Weiter mit A“. Beim zweiten Bambus: „Weiter mit B“. Dann noch ein „Einzelschritt“ für die Lücke.",
+            "target": {
+              "kind": "step"
+            },
+            "done": {
+              "type": "confirm"
+            }
+          },
+          {
+            "text": "Endet der Lauf in C, hast du einen Lauf zum Ja gefunden. Wenn nicht: Geh mit „Schritt zurück“ zur letzten Wahl und nimm den anderen Weg.",
+            "target": {
+              "kind": "none"
+            },
+            "done": {
+              "type": "confirm"
+            }
+          }
+        ]
+      },
       "hints": [
         "C erreichst du nur über B. Und nach B kommt genau noch ein Zeichen.",
-        "Bleib in A, bis nur noch zwei Zeichen übrig sind. Wähle dann beim Bambus B.",
+        "Bleib beim ersten Bambus in A. Wähle beim zweiten Bambus B.",
         "Endet dein Lauf nicht in C? Geh mit „Schritt zurück“ zur letzten Wahl und nimm den anderen Weg."
       ]
     },
@@ -11931,7 +11967,7 @@
       "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L67-in-welchen-zustaenden",
-      "revision": 1,
+      "revision": 2,
       "metadata": {
         "title": "In welchen Zuständen?",
         "description": "Wieder der Automat für „Das vorletzte Zeichen ist ein Bambus“. Jetzt verfolgt er alle Läufe auf einmal und ist in mehreren Zuständen gleichzeitig. Sag vorher: In welchen Zuständen ist er nach einem Zeichen? Und sagt er am Ende Ja oder Nein?",
@@ -11951,11 +11987,6 @@
           {
             "id": "w1",
             "word": ["pink", "none", "pink", "none"],
-            "expected": "accept"
-          },
-          {
-            "id": "w2",
-            "word": ["pink", "pink", "pink", "pink"],
             "expected": "accept"
           },
           {
@@ -12055,29 +12086,6 @@
             "id": "v1",
             "kind": "verdict",
             "testCaseId": "w1"
-          },
-          {
-            "id": "s24",
-            "kind": "statesAfter",
-            "testCaseId": "w2",
-            "step": 4
-          },
-          {
-            "id": "v2",
-            "kind": "verdict",
-            "testCaseId": "w2"
-          },
-          {
-            "id": "s33",
-            "kind": "statesAfter",
-            "testCaseId": "w3",
-            "step": 3
-          },
-          {
-            "id": "s34",
-            "kind": "statesAfter",
-            "testCaseId": "w3",
-            "step": 4
           },
           {
             "id": "v3",
