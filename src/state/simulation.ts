@@ -126,6 +126,8 @@ export interface SimulationSources {
   readonly rules?: () => ProgramRules
   /** The view a nondeterministic acceptor starts in (PD-079); `all` when omitted. */
   readonly runView?: () => RunView | undefined
+  /** Errors that keep the program from running although its automaton is valid: an unfinished pattern (PD-081). */
+  readonly blocked?: () => readonly Diagnostic[]
 }
 
 export interface SimulationActions {
@@ -202,6 +204,11 @@ export function createSimulationStore(sources: SimulationSources): StoreApi<Simu
       const acceptor = sources.acceptor?.()
       const rules = sources.rules?.()
       const runView = get().runView ?? sources.runView?.()
+      const blocked = sources.blocked?.() ?? []
+      if (blocked.length > 0) {
+        set({ startErrors: blocked })
+        return undefined
+      }
       const created = createRun({
         automaton: sources.automaton(),
         initialWorld: sources.world(),

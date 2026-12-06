@@ -187,6 +187,10 @@
             "program": {
               "$ref": "automaton-v1.schema.json"
             },
+            "pattern": {
+              "description": "„Passt das Wort?“ (PD-081): the pattern shown instead of the program; program is exactly its position automaton.",
+              "$ref": "common-v1.schema.json#/$defs/pattern"
+            },
             "questions": {
               "type": "array",
               "minItems": 1,
@@ -260,6 +264,15 @@
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 40
+              }
+            },
+            "patterns": {
+              "description": "Two patterns instead of two automata (PD-081); programs are their position automata.",
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "$ref": "common-v1.schema.json#/$defs/pattern"
               }
             }
           },
@@ -495,6 +508,14 @@
         "given": {
           "description": "An automaton shown read-only beside the task (the conversions, PD-079); it may use several next states and jumps.",
           "$ref": "automaton-v1.schema.json"
+        },
+        "writePattern": {
+          "description": "„Muster schreiben“ (PD-081): the reference pattern; the learner writes a pattern that fits exactly the same words. Needs nondeterminism nextStates (the rules of the position automaton).",
+          "$ref": "common-v1.schema.json#/$defs/pattern"
+        },
+        "givenPattern": {
+          "description": "A pattern shown read-only beside a build task (PD-081: patterns become automata).",
+          "$ref": "common-v1.schema.json#/$defs/pattern"
         },
         "words": {
           "description": "Empty only in a distinguish level (ADR-099); validateLevel reports NO_MAIN_TEST_CASE otherwise.",

@@ -63,3 +63,14 @@ The levels follow the concept [`nondeterministic-and-epsilon-automata.md`](../..
 - **5.1 „Wohin ohne Lesen?“** asks for the states before the first symbol (`statesAfter` with step 0, „… am Anfang …, bevor der Automat liest?“) and after the first two symbols.
 - **5.2 „Ohne Sprünge“ has a step-by-step guide, 5.3 its steps behind „Was muss ich jetzt tun?“.** The guide of 5.3 asks for state names („nur Bambus“, „gerade“ …); the English overlay translates those names as it translates the given automaton's.
 - **5.K „Direkt zu einer Regel je Zeichen“ converts the automaton of 4.2,** not of 4.1: the sets of 4.1 give only three states, those of 4.2 five, which makes it the puzzle that ties chapters 3 and 5 together. Its level id keeps the working title `L86-direkt-zum-dea`.
+
+## Path 4 „Panda-Detektiv“ (PD-081)
+
+The levels follow the concept [`patterns-and-regular-expressions.md`](../../docs/concepts/patterns-and-regular-expressions.md) §3. Alphabet „Lücke, Bambus“ everywhere; every pattern level is „Ohne Falle“ with several next states, so the first one (1.1) carries the news of the level rule after the „Mit Falle“ puzzle of path 3.
+
+- **Generated, not hand-written automata:** the `program` of a „Passt das Wort?“ level and the two `programs` of a „Gleich oder verschieden?“ level are the position automata of their patterns (`patternAutomaton`, validated by `isPositionAutomatonOf`); the references of chapter 3 are the block automata (`blockAutomaton`). The references of „Muster schreiben“ are the position automata of **another** pattern for the same language (`B*B*` for `B*`, `(L*BL*B)*L*` for `L*(BL*BL*)*` …), so CI shows that a different pattern passes too.
+- **1.4 „Klammern“ is „Gleich oder verschieden?“,** not „Finde ein Wort“ as the concept's table says: that task type does not exist, and a word where `(B L)*` and `B L*` differ asks the same. The shortest such word is the empty word – „beliebig oft“ includes no time at all, the classic mistake.
+- **3.4 „Alles zusammen“ names the automaton of path 3, chapter 2 in its task** instead of comparing it with the learner's saved program there (concept §3.3): a comparison across levels would need the saved program of another level.
+- **3.K „Vom Automaten zum Muster“ uses „Nach jedem Bambus kommt sofort eine Lücke“** (`(L | B L)*`), not „Gerade viele Bambusse“ as the concept says: that language is already 2.K, and two levels with the same language are twins (tester feedback #25). The automaton stands beside the task (`acceptor.given`), the learner writes the pattern.
+- **3.1 has a step-by-step guide** (a block per symbol, the jump between them), **3.2 and 3.3 their steps behind „Was muss ich jetzt tun?“.** The guides build the blocks as the introduction describes; any automaton with the right language passes.
+

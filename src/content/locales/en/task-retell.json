@@ -342,5 +342,65 @@
   "retell/L86-direkt-zum-dea": {
     "text": "Build an automaton with one rule per symbol. Each set with its jumps becomes a state.",
     "source": "a0026af0"
+  },
+  "retell/L87-bambus-dann-luecke": {
+    "text": "The pattern is: bamboo, then gap. For every word, say whether it looks exactly like that.",
+    "source": "08dea615"
+  },
+  "retell/L88-das-eine-oder-das-andere": {
+    "text": "The pattern fits “bamboo” or “gap, gap”. For every word, say whether it is one of them.",
+    "source": "758b331e"
+  },
+  "retell/L89-beliebig-oft": {
+    "text": "First a gap, then bamboo, as often as it likes. Also not at all. For every word, say whether it fits.",
+    "source": "20d5dc40"
+  },
+  "retell/L90-klammern": {
+    "text": "Mia and Ben have almost the same pattern. Find a word that only one of them fits.",
+    "source": "c734b3b1"
+  },
+  "retell/L91-gleich-oder-verschieden": {
+    "text": "Do Mia’s and Ben’s patterns fit the same words? Find a word with a difference, or say “always the same”.",
+    "source": "10a33533"
+  },
+  "retell/L92-nur-bambus-als-muster": {
+    "text": "Write a pattern that fits every word made only of bamboo. Also the empty word.",
+    "source": "aef99993"
+  },
+  "retell/L93-erst-luecken-dann-bambus-als-muster": {
+    "text": "Write a pattern: first only gaps, then only bamboo. Either part may be missing.",
+    "source": "e19f47bc"
+  },
+  "retell/L94-endet-mit-luecke-bambus-als-muster": {
+    "text": "Write a pattern for words that end with “gap, bamboo”.",
+    "source": "f280b82c"
+  },
+  "retell/L95-immer-wieder-bambus-luecke-als-muster": {
+    "text": "Write a pattern for “bamboo, gap”, again and again. Also not at all.",
+    "source": "99039f3e"
+  },
+  "retell/L96-gerade-viele-bambusse-als-muster": {
+    "text": "Write a pattern for words with an even number of bamboos. Gaps may be anywhere.",
+    "source": "72d945af"
+  },
+  "retell/L97-ein-baustein-pro-zeichen": {
+    "text": "Build an automaton from the pattern: one building block per symbol, jumps in between.",
+    "source": "9c566d57"
+  },
+  "retell/L98-oder-mit-zwei-spruengen": {
+    "text": "Build an automaton for the pattern. A new start jumps to both parts.",
+    "source": "ab8d70d8"
+  },
+  "retell/L99-beliebig-oft-mit-sprung-zurueck": {
+    "text": "Build an automaton for the pattern. A new beginning is also the end, and a jump leads back.",
+    "source": "4986762c"
+  },
+  "retell/L100-alles-zusammen": {
+    "text": "Build an automaton for the pattern next to the task. It must fit exactly the same words.",
+    "source": "39b34dd9"
+  },
+  "retell/L101-vom-automaten-zum-muster": {
+    "text": "An automaton is next to the task. Write a pattern that fits the same words.",
+    "source": "e85c3832"
   }
 }

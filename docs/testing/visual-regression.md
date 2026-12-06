@@ -7,7 +7,7 @@
 5. A rock stays within one cell; zoom 8×8/12×12/20×20 on desktop/tablet/phone. Every rock and bonsai shape (PD-067) side by side on its ground line (render-lab case `shapes`).
 6. Torus edge crossing visually understandable, no false impression of an insurmountable garden wall. An acceptor bed (PD-072) shows no wrap at all: grass, one soil bed per symbol and the end flag (render-lab cases `bed-empty` and `bed-bamboo-gap`).
 7. Graphical Mealy editor with at least three states/self-loop/start/stop and an active edge. For acceptors with jumps (PD-079): a jump is a dashed arrow labelled „—“, a Ja-state has a double border (baseline `graph-given-jumps`, the given automaton of „Entweder – oder ohne Sprünge“).
-8. Table editor with zero, one, and five selected sensors.
+8. Table editor with zero, one, and five selected sensors. A written pattern (PD-081): symbol tiles with their place numbers, operator glyphs, the cursor, the lit places in yellow, and the palette (baseline `pattern-lit`, „Endet mit Lücke, Bambus“ after one step).
 9. Offline mode/error status/pause/stop not conveyed only through colors.
 10. Android emulator: device orientation, safe area, panning/zooming, and touch areas.
 

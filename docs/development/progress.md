@@ -49,10 +49,24 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | Rule views and „Mit/Ohne Falle“ | Done (2026-12-06) for the web version; a new test with the tester open | Log "Three views of acceptor rules, and „Nein“ instead of a trap"; branch `feat/acceptor-views`; PD-076, ADR-133 |
 | Outfits as pictures without names | Done (2026-12-06) for the web version | Log "Panda outfits as pictures"; branch `feat/outfit-pictures-only`; PD-077 |
 | Two learning paths | Done (2026-12-06) for the web version | Log "Two learning paths"; branch `docs/two-learning-paths`; PD-078, ADR-134 |
-| Several runs: NFAs and ε-NFAs (path 3) | In progress (2026-12-06): engine, editor and debugger, chapters 1–5 of path 3 and the level editor fields done; records, screenshots and pixel baselines open | Log "Several runs: path 3 „Panda-Meister“"; branch `feat/nfa-acceptors`; PD-079, ADR-135 |
+| Several runs: NFAs and ε-NFAs (path 3) | Done (2026-12-06) for the web version; merged as PR #14 and deployed | Log "Several runs: path 3 „Panda-Meister“"; branch `feat/nfa-acceptors`; PD-079, PD-080, ADR-135 |
+| Patterns: path 4 „Panda-Detektiv“ | Done (2026-12-06) for the web version | Log "Patterns: path 4 „Panda-Detektiv“"; branch `feat/patterns`; PD-081, ADR-136 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-12-06 – Patterns: path 4 „Panda-Detektiv“ (PD-081, ADR-136)
+
+**Reason:** the project owner asked for regular expressions as an application of the ε-NFAs („Wenn man epsilon Automaten kann, wäre das ja noch ne schöne Anwendung“) and, after the concept `docs/concepts/patterns-and-regular-expressions.md`, to implement them – „nicht nur lesen und verstehen, sondern auch schreiben“. The recommendations of the concept's section 10 count as decided; the mock-up was skipped.
+
+**Done (branch `feat/patterns`):**
+- `cd14015` core: `pattern.ts` (letters, parser with errors in words, the position automaton whose states are the lit tiles, the block automaton with jumps), level and project format, validation, golden cases and the Python reference (`re.fullmatch`).
+- `16c6fd3` UI: tiles and the editor (palette, keyboard, cursor, errors below the row), the lit places while the panda reads, `PATTERN_INCOMPLETE` (no run, no test) and `PATTERN_LANGUAGE_DIFFERS` (the shortest differing word, „Dieses Wort ausprobieren“), the pattern in place of table and graph.
+- `aa59ebb` content: path 4 with chapters „Muster lesen“, „Muster schreiben“ and „Aus Mustern werden Automaten“ (L87–L101, three Knobel levels), six introductions with the new figure kind `pattern`, seven glossary terms, guides in chapter 3, English overlays.
+- `79b5e2c` the sandbox kind „Muster“ (fitting words up to length 6, „Automat bauen“ as a new acceptor project with jumps) and the pattern fields of „Level erstellen“; `e2e/patterns.spec.ts`.
+- Pictures: the screenshot `pattern` is new (a written pattern after „Lücke“, places 2 and 3 lit); `start`, `learning-path` and `sandbox` (third button „Neues Muster mit Wort“) recaptured after looking at them; `level-solved` differed only in confetti and was kept. The four path cards stood three and one; on the owner's go („Mach das“) they stand as two rows of two from 600 px on (phones unchanged), and `learning-path` shows that. New pixel baseline `pattern-lit` (visual-regression case 8); every other baseline passes unchanged. The palette buttons got wider so „( Klammer auf“ stays on one line.
+
+**Verification (Windows 11):** typecheck, lint, `prettier --check`, `python tools/validate_bundle.py` green; `pnpm test:coverage` 172 files, 2538 passed, 1 skipped (macOS starter), 94.15 % statements, 91.14 % branches; full local E2E (all six projects, axe included) 706 passed, 320 skipped as configured, none failed or flaky; `e2e/patterns.spec.ts` 18 of 18 after the last CSS change, `e2e/visual.spec.ts` 64 passed; after the 2×2 cards `levels`, `learn-flow` and `app-shell` 150 of 150 in all six projects. Android build not run (M8 postponed).
 
 ### 2026-12-06 – Several runs: path 3 „Panda-Meister“ (PD-079, ADR-135)
 

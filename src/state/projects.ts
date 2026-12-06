@@ -90,7 +90,11 @@ export function emptyProgram(): ProgramDocument {
 }
 
 export function programFromProject(project: ProjectDocument): ProgramDocument {
-  return { automaton: project.automaton, layout: project.editor?.graph?.nodes ?? {} }
+  return {
+    automaton: project.automaton,
+    layout: project.editor?.graph?.nodes ?? {},
+    ...(project.pattern === undefined ? {} : { pattern: project.pattern }),
+  }
 }
 
 export function programEditorStateFrom(
@@ -128,6 +132,7 @@ export function projectDocument(fields: {
     ...(fields.world === undefined ? {} : { world: fields.world }),
     ...(fields.acceptor === undefined ? {} : { acceptor: fields.acceptor }),
     automaton,
+    ...(fields.program.pattern === undefined ? {} : { pattern: fields.program.pattern }),
     ...(fields.start === undefined ? {} : { start: fields.start }),
     ...(fields.answers === undefined || Object.keys(fields.answers).length === 0
       ? {}

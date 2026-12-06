@@ -11,6 +11,7 @@ import {
   type Transition,
 } from '../../core/types'
 import { formatDiagnostic, t, tPlural, type DiagnosticText, type MessageKey } from '../../i18n'
+import { differsText, patternErrorMessage } from '../pattern/pattern-text'
 
 export const SENSOR_LABELS = {
   rockFront: 'sensor.rockFront',
@@ -155,8 +156,14 @@ export function describeDiagnostic(a: Automaton, d: Diagnostic): DiagnosticText 
     const text = formatDiagnostic(d)
     return { title: text.title, detail: missingCaseText(a, d) ?? text.detail }
   }
-  const extra: Record<string, string> = {}
   const p = d.params
+  // Patterns (PD-081): the parser's error and the differing word in words.
+  if (d.code === 'PATTERN_INCOMPLETE')
+    return formatDiagnostic(d, { reason: patternErrorMessage(String(p.reason)) })
+  if (d.code === 'PATTERN_LANGUAGE_DIFFERS') {
+    return { title: formatDiagnostic(d).title, detail: differsText(String(p.word), p.fits === true) }
+  }
+  const extra: Record<string, string> = {}
   const at = runErrorAt(a, d)
   if (at !== undefined) extra.at = at
   if (typeof p.stateId === 'string') extra.stateId = t('ui.quoted', { text: stateName(a, p.stateId) })

@@ -478,5 +478,61 @@
   "terms/sprung/text": {
     "text": "A rule without “Forward”: the automaton switches the state without reading a symbol. In the graph its arrow is dashed.",
     "source": "67417844"
+  },
+  "terms/muster/term": {
+    "text": "Pattern",
+    "source": "19df30bf"
+  },
+  "terms/muster/text": {
+    "text": "A short description of a language made of tiles: symbols, “or”, “any number of times” and brackets. A word fits if it matches the pattern. Computer scientists say “regular expression”.",
+    "source": "930bf019"
+  },
+  "terms/stelle/term": {
+    "text": "Place in the pattern",
+    "source": "697291e8"
+  },
+  "terms/stelle/text": {
+    "text": "A tile with a symbol, with a number below it. When the panda reads a word, the places light up where it can be in the pattern right now.",
+    "source": "dd8db95a"
+  },
+  "terms/oder/term": {
+    "text": "or",
+    "source": "d2b98839"
+  },
+  "terms/oder/text": {
+    "text": "A vertical bar in the pattern. The pattern fits what is to the left of it, or what is to the right of it.",
+    "source": "7d7d4031"
+  },
+  "terms/beliebig-oft/term": {
+    "text": "any number of times",
+    "source": "ac5c14b7"
+  },
+  "terms/beliebig-oft/text": {
+    "text": "A star in the pattern. What stands right before it may repeat as often as it likes. It may also not appear at all.",
+    "source": "3c7c9144"
+  },
+  "terms/klammer/term": {
+    "text": "Brackets",
+    "source": "a739eeda"
+  },
+  "terms/klammer/text": {
+    "text": "Brackets group a part of the pattern. “(bamboo, gap) any number of times” repeats the whole piece, not only the gap.",
+    "source": "57b56e9f"
+  },
+  "terms/muster-schreiben/term": {
+    "text": "Write a pattern",
+    "source": "748096f8"
+  },
+  "terms/muster-schreiben/text": {
+    "text": "You build a pattern from tiles. It must fit exactly the words of the language. If it does not fit exactly, the app shows the shortest word with a difference.",
+    "source": "a094261c"
+  },
+  "terms/baustein/term": {
+    "text": "Building block",
+    "source": "fde50720"
+  },
+  "terms/baustein/text": {
+    "text": "A part of an automaton with a beginning and an end. You build the automaton for a pattern from building blocks and jumps.",
+    "source": "239442f6"
   }
 }

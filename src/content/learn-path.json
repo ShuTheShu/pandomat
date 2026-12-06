@@ -32,6 +32,17 @@
         "title": "Du bist ein Panda-Meister!",
         "text": "Du verfolgst viele Läufe auf einmal, baust Automaten mit mehreren Folgezuständen und Sprüngen und wandelst sie um."
       }
+    },
+    {
+      "id": "pfad-4",
+      "difficulty": 3,
+      "title": "Panda-Detektiv",
+      "intro": "Muster beschreiben Sprachen ganz kurz. Du liest sie, schreibst sie selbst und baust Automaten daraus.",
+      "chapters": ["muster-lesen", "muster-schreiben", "muster-zu-automaten"],
+      "done": {
+        "title": "Du bist ein Panda-Detektiv!",
+        "text": "Du liest Muster, schreibst selbst welche und baust aus jedem Muster einen Automaten mit Sprüngen."
+      }
     }
   ],
   "chapters": [
@@ -452,6 +463,81 @@
         },
         {
           "levelId": "L86-direkt-zum-dea",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "muster-lesen",
+      "title": "Muster lesen",
+      "intro": "Ein Muster beschreibt eine Sprache in einer Zeile. Passt das Wort?",
+      "levels": [
+        {
+          "levelId": "L87-bambus-dann-luecke",
+          "concepts": ["muster", "stelle"]
+        },
+        {
+          "levelId": "L88-das-eine-oder-das-andere",
+          "concepts": ["oder"]
+        },
+        {
+          "levelId": "L89-beliebig-oft",
+          "concepts": ["beliebig-oft"]
+        },
+        {
+          "levelId": "L90-klammern",
+          "concepts": ["klammer"]
+        },
+        {
+          "levelId": "L91-gleich-oder-verschieden",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "muster-schreiben",
+      "title": "Muster schreiben",
+      "intro": "Jetzt schreibst du selbst Muster für Sprachen, die du schon kennst.",
+      "levels": [
+        {
+          "levelId": "L92-nur-bambus-als-muster",
+          "concepts": ["muster-schreiben"]
+        },
+        {
+          "levelId": "L93-erst-luecken-dann-bambus-als-muster"
+        },
+        {
+          "levelId": "L94-endet-mit-luecke-bambus-als-muster"
+        },
+        {
+          "levelId": "L95-immer-wieder-bambus-luecke-als-muster"
+        },
+        {
+          "levelId": "L96-gerade-viele-bambusse-als-muster",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "muster-zu-automaten",
+      "title": "Aus Mustern werden Automaten",
+      "intro": "Zu jedem Muster gibt es einen Automaten. Du baust ihn aus Bausteinen und Sprüngen.",
+      "levels": [
+        {
+          "levelId": "L97-ein-baustein-pro-zeichen",
+          "concepts": ["baustein"]
+        },
+        {
+          "levelId": "L98-oder-mit-zwei-spruengen"
+        },
+        {
+          "levelId": "L99-beliebig-oft-mit-sprung-zurueck"
+        },
+        {
+          "levelId": "L100-alles-zusammen"
+        },
+        {
+          "levelId": "L101-vom-automaten-zum-muster",
           "optional": true
         }
       ]

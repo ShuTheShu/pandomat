@@ -3,7 +3,13 @@ import type { StoreApi } from 'zustand/vanilla'
 import { wordWorld } from '../core/acceptor'
 import { BED_MAX_STEPS } from '../core/level'
 import { bedContext, type BedStore } from './bed'
-import { createProgramEditorStore, currentAutomaton, type ProgramEditorStore } from './program-editor'
+import {
+  createProgramEditorStore,
+  currentAutomaton,
+  currentProgram,
+  programBlocked,
+  type ProgramEditorStore,
+} from './program-editor'
 import { createSimulationStore, type SimulationStore } from './simulation'
 import { createWorldEditorStore, currentWorld, type WorldEditorStore } from './world-editor'
 
@@ -25,7 +31,12 @@ export function createSandbox(
     automaton: () => currentAutomaton(program.getState()),
     ...(bed === undefined
       ? {}
-      : { maxSteps: () => BED_MAX_STEPS, acceptor: () => program.getState().acceptor }),
+      : {
+          maxSteps: () => BED_MAX_STEPS,
+          acceptor: () => program.getState().acceptor,
+          // A pattern runs only once it parses (PD-081).
+          blocked: () => programBlocked(currentProgram(program.getState()), program.getState().acceptor),
+        }),
   })
   // Alphabet and level rule of the project decide validation and runs of the acceptor.
   bed?.subscribe((state, previous) => {

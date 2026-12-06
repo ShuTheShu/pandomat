@@ -31,6 +31,14 @@ export const DEFAULT_BED: BedState = {
   stage: 'explicit',
 }
 
+/** A new pattern project (PD-081): its position automaton has several next states, „Ohne Falle“. */
+export const PATTERN_BED: BedState = {
+  word: ['pink', 'none'],
+  alphabet: ['none', 'pink'],
+  stage: stageOfTrap('optional'),
+  nondeterminism: 'nextStates',
+}
+
 export function createBedStore(initial: BedState = DEFAULT_BED): StoreApi<BedStore> {
   return createStore<BedStore>()((set, get) => ({
     ...initial,

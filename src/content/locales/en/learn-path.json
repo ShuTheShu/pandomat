@@ -47,6 +47,22 @@
     "text": "You follow many runs at once, build automata with several next states and jumps, and convert them.",
     "source": "39541ea2"
   },
+  "paths/pfad-4/title": {
+    "text": "Panda detective",
+    "source": "bd666dce"
+  },
+  "paths/pfad-4/intro": {
+    "text": "Patterns describe languages very briefly. You read them, write them yourself and build automata from them.",
+    "source": "605b9c5f"
+  },
+  "paths/pfad-4/done/title": {
+    "text": "You are a panda detective!",
+    "source": "ce5a43de"
+  },
+  "paths/pfad-4/done/text": {
+    "text": "You read patterns, write some yourself and build an automaton with jumps from every pattern.",
+    "source": "20c9650b"
+  },
   "chapters/kennenlernen/title": {
     "text": "Meet the panda",
     "source": "ed63bb7f"
@@ -166,5 +182,29 @@
   "chapters/spruenge-entfernen/intro": {
     "text": "For every automaton with jumps there is one without jumps. It says the same for every word.",
     "source": "647b512e"
+  },
+  "chapters/muster-lesen/title": {
+    "text": "Reading patterns",
+    "source": "8f485d34"
+  },
+  "chapters/muster-lesen/intro": {
+    "text": "A pattern describes a language in one line. Does the word fit?",
+    "source": "70c062fa"
+  },
+  "chapters/muster-schreiben/title": {
+    "text": "Writing patterns",
+    "source": "748096f8"
+  },
+  "chapters/muster-schreiben/intro": {
+    "text": "Now you write patterns yourself for languages you already know.",
+    "source": "4e094a9c"
+  },
+  "chapters/muster-zu-automaten/title": {
+    "text": "Patterns become automata",
+    "source": "b48bd921"
+  },
+  "chapters/muster-zu-automaten/intro": {
+    "text": "Every pattern has an automaton. You build it from building blocks and jumps.",
+    "source": "579d8a46"
   }
 }

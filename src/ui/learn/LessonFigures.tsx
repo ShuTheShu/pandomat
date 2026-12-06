@@ -31,6 +31,7 @@ import { RULE_VIEWS, type RuleView } from '../../state/rule-views'
 import { SimulationWorldPane } from '../simulation/SimulationWorldPane'
 import '../styles/world-editor.css'
 import '../styles/acceptor.css'
+import { PatternFigure } from '../pattern/PatternFigure'
 
 /** Objects as pictures; the panda wears the chosen outfit (PD-042) and is filled in by `Figure`. */
 const OBJECT_SPRITES = {
@@ -536,6 +537,13 @@ export function Figure({ figure }: { readonly figure: LessonFigure }) {
       return <NoInsteadOfTrap />
     case 'runTable':
       return <RunsFigure automaton={figure.automaton} word={figure.word} />
+    case 'pattern':
+      return (
+        <PatternFigure
+          pattern={figure.pattern}
+          {...(figure.word === undefined ? {} : { word: figure.word })}
+        />
+      )
     case 'facing':
       return (
         <ul className="lesson-figure lesson-facing">

@@ -144,6 +144,13 @@
         "jumps"
       ]
     },
+    "pattern": {
+      "description": "A pattern („Muster“, PD-081, ADR-136): a regular expression over the symbols, stored as letters L (Lücke), B (Bambus), W (white bamboo) and the operators | („oder“), * („beliebig oft“) and brackets, e.g. „(BL)*“. src/core/pattern.ts parses it; at most 40 tokens.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "pattern": "^[LBW|*()]+$"
+    },
     "alphabet": {
       "type": "array",
       "minItems": 2,

@@ -305,6 +305,41 @@
       "id": "sprung",
       "term": "Sprung ohne Lesen",
       "text": "Eine Regel ohne „Vorwärts“: Der Automat wechselt den Zustand, ohne ein Zeichen zu lesen. Im Graph ist ihr Pfeil gestrichelt."
+    },
+    {
+      "id": "muster",
+      "term": "Muster",
+      "text": "Eine kurze Beschreibung einer Sprache aus Kacheln: Zeichen, „oder“, „beliebig oft“ und Klammern. Ein Wort passt, wenn es zum Muster passt. Informatiker sagen „regulärer Ausdruck“."
+    },
+    {
+      "id": "stelle",
+      "term": "Stelle im Muster",
+      "text": "Eine Kachel mit einem Zeichen, mit einer Nummer darunter. Liest der Panda ein Wort, leuchten die Stellen, an denen er gerade im Muster sein kann."
+    },
+    {
+      "id": "oder",
+      "term": "oder",
+      "text": "Ein senkrechter Strich im Muster. Das Muster passt auf das, was links davon steht, oder auf das, was rechts davon steht."
+    },
+    {
+      "id": "beliebig-oft",
+      "term": "beliebig oft",
+      "text": "Ein Stern im Muster. Was direkt davor steht, darf sich wiederholen, so oft es will. Es darf auch keinmal kommen."
+    },
+    {
+      "id": "klammer",
+      "term": "Klammern",
+      "text": "Klammern fassen einen Teil des Musters zusammen. „(Bambus, Lücke) beliebig oft“ wiederholt das ganze Stück, nicht nur die Lücke."
+    },
+    {
+      "id": "muster-schreiben",
+      "term": "Muster schreiben",
+      "text": "Du baust ein Muster aus Kacheln. Es muss auf genau die Wörter der Sprache passen. Passt es nicht genau, zeigt die App das kürzeste Wort mit Unterschied."
+    },
+    {
+      "id": "baustein",
+      "term": "Baustein",
+      "text": "Ein Teil eines Automaten mit einem Anfang und einem Ende. Aus Bausteinen und Sprüngen baust du den Automaten zu einem Muster."
     }
   ]
 }

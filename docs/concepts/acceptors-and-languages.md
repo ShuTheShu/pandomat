@@ -529,7 +529,7 @@ The same automaton in stage 1, for comparison:
 **Excluded, with rationale:**
 
 - **NFA:** nondeterminism contradicts the deterministic, atomic step (ADR-003, ADR-007). A debugger with a single path and unambiguous snapshots would no longer be possible. A display as "several pandas at once" would be a project of its own.
-- **Regular expressions:** they would need a parser and an evaluator, i.e. a small language of their own. They have no counterpart in the garden world. `languageNotation` stays pure display text.
+- **Regular expressions:** they would need a parser and an evaluator, i.e. a small language of their own. They have no counterpart in the garden world. `languageNotation` stays pure display text. *Amended by PD-081 (2026-12-06): regular expressions come as „Muster“ (patterns) for acceptors in path 4, a small language of the core ([ADR-136](../decisions/ADR-136-patterns.md)); `languageNotation` stays display text.*
 - **Minimization, product automaton, complement as algorithms:** upper secondary and university content. Too much for the target audience aged 10 and up. At most as a hint „Kannst du zwei Zustände zusammenlegen?“ (Can you merge two states?).
 - **Pushdown automata, Turing machines:** they need memory, or writing and reading in both directions. The Mealy mode with `pickBlossom`/`placeBlossom` could emulate a tape on the finite torus. But that would be a different learning goal and deliberately stays out.
 - **Moore automata, ε-transitions:** they bring no learning benefit here.

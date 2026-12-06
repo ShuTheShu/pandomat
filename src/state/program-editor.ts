@@ -31,6 +31,7 @@ import {
 } from '../core/automaton-commands'
 import { error, type Diagnostic, type ValidationReport } from '../core/diagnostics'
 import { newLockViolations } from '../core/locks'
+import { parsePatternText, patternAutomaton, patternDiagnostics, PATTERN_START } from '../core/pattern'
 import { STOP_STATE_ID } from '../core/limits'
 import {
   completeRules,
@@ -59,6 +60,12 @@ export type { NodePosition } from './graph-layout'
 export interface ProgramDocument {
   readonly automaton: Automaton
   readonly layout: Readonly<Record<string, NodePosition>>
+  /**
+   * „Muster schreiben“ (PD-081): the learner's pattern as stored letters, possibly unfinished. The
+   * automaton is then its position automaton – or, while the pattern does not parse, a start that
+   * fits no word – so runs and checks work as for any acceptor.
+   */
+  readonly pattern?: string
 }
 
 export type Selection =
@@ -138,6 +145,26 @@ export function initialProgramEditorState(acceptor?: AcceptorContext): ProgramEd
 }
 
 export const currentProgram = (s: ProgramEditorState): ProgramDocument => s.history.present
+
+/**
+ * The automaton a learner's pattern runs as (PD-081): its position automaton, or – while the pattern
+ * does not parse – only the start, which fits no word. Tests wait until the pattern parses.
+ */
+export function automatonOfPattern(text: string, context: AcceptorContext | undefined): Automaton {
+  const parsed = parsePatternText(text, context?.alphabet)
+  const start = t('pattern.startState')
+  return parsed.ok ? patternAutomaton(parsed.node, start) : createAcceptor(PATTERN_START, start, true)
+}
+
+/** Why a program cannot run yet: its pattern does not parse (PD-081); empty for every other program. */
+export function programBlocked(doc: ProgramDocument, context: AcceptorContext | undefined): Diagnostic[] {
+  return doc.pattern === undefined ? [] : patternDiagnostics(doc.pattern, context?.alphabet)
+}
+
+/** A program document for a pattern (a new „Muster schreiben“ project starts empty). */
+export function patternProgram(text: string, context: AcceptorContext | undefined): ProgramDocument {
+  return { automaton: automatonOfPattern(text, context), layout: {}, pattern: text }
+}
 export const currentAutomaton = (s: ProgramEditorState): Automaton => s.history.present.automaton
 
 const reports = new WeakMap<
@@ -261,6 +288,8 @@ export interface ProgramEditorActions {
   addTrapState(): void
   /** Sandbox acceptors: another alphabet or level rule; the automaton stays as it is. */
   setAcceptorContext(context: AcceptorContext): void
+  /** „Muster schreiben“ (PD-081): the pattern changes, its automaton with it; one undo step. */
+  setPattern(text: string): void
   select(selection: Selection): void
   undo(): void
   redo(): void
@@ -510,10 +539,40 @@ export function createProgramEditorStore(initial: ProgramEditorState = initialPr
         })
       },
       setAcceptorContext: (context) => {
-        update((s) => ({ ...s, acceptor: context }))
+        // A pattern's automaton depends on the alphabet (a letter outside it does not parse), so
+        // every version of the pattern is derived again – undo then finds matching automata.
+        const derive = (doc: ProgramDocument): ProgramDocument =>
+          doc.pattern === undefined ? doc : { ...doc, automaton: automatonOfPattern(doc.pattern, context) }
+        update((s) => ({
+          ...s,
+          acceptor: context,
+          history:
+            currentProgram(s).pattern === undefined
+              ? s.history
+              : {
+                  ...s.history,
+                  past: s.history.past.map(derive),
+                  present: derive(s.history.present),
+                  future: s.history.future.map(derive),
+                },
+        }))
       },
       select: (selection) => {
         update((s) => ({ ...s, selection: validSelection(selection, currentAutomaton(s)) }))
+      },
+      setPattern: (text) => {
+        update((s) => {
+          if (s.readOnly === true)
+            return { ...s, rejection: error('READ_ONLY_PROGRAM', { kind: 'automaton' }) }
+          const doc = currentProgram(s)
+          if (doc.pattern === text) return s
+          const next: ProgramDocument = {
+            automaton: automatonOfPattern(text, s.acceptor),
+            layout: {},
+            pattern: text,
+          }
+          return { ...s, rejection: undefined, selection: undefined, history: commit(s.history, next) }
+        })
       },
       undo: () => {
         update((s) => {

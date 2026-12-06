@@ -1527,12 +1527,19 @@
 }
 
 /* Key of the path map (ADR-102): the three kinds of stations with their symbols. */
-/* The two learning paths (PD-078): pressed-state cards above the map choose the path it shows. */
+/* The learning paths (PD-078): pressed-state cards above the map choose the path it shows. Four
+   cards stand as two rows of two from 600 px on, so no card is left alone in a row. */
 .path-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
   gap: var(--space-3);
   margin: var(--space-3) 0 var(--space-4);
+}
+
+@media (min-width: 600px) {
+  .path-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .path-card {

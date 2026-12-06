@@ -3382,5 +3382,573 @@
   "levels/L86-direkt-zum-dea/hints/2": {
     "text": "Five sets are enough. A set says Yes if “only bamboo” or “even” is in it.",
     "source": "06bc7888"
+  },
+  "levels/L87-bambus-dann-luecke/metadata/title": {
+    "text": "Bamboo, then gap",
+    "source": "7ed3d1fd"
+  },
+  "levels/L87-bambus-dann-luecke/metadata/description": {
+    "text": "A pattern describes a language very briefly. This pattern fits only one word: first bamboo, then gap. Say beforehand: does the word fit? Afterwards you see which place lights up while reading.",
+    "source": "34b2590a"
+  },
+  "levels/L87-bambus-dann-luecke/metadata/story": {
+    "text": "A pattern is like a wanted poster for words.",
+    "source": "0d08b4c2"
+  },
+  "levels/L87-bambus-dann-luecke/task/program/states/start/name": {
+    "text": "Beginning",
+    "source": "36471b20"
+  },
+  "levels/L87-bambus-dann-luecke/task/program/states/tile-0/name": {
+    "text": "1",
+    "source": "340ca71c"
+  },
+  "levels/L87-bambus-dann-luecke/task/program/states/tile-1/name": {
+    "text": "2",
+    "source": "370cabd5"
+  },
+  "levels/L87-bambus-dann-luecke/hints/0": {
+    "text": "The pattern has two places: bamboo, then gap.",
+    "source": "11e35d9e"
+  },
+  "levels/L87-bambus-dann-luecke/hints/1": {
+    "text": "A word fits only if it is exactly as long as the pattern.",
+    "source": "5f3a8b3c"
+  },
+  "levels/L87-bambus-dann-luecke/hints/2": {
+    "text": "Only “bamboo, gap” fits.",
+    "source": "cc98b3a0"
+  },
+  "levels/L88-das-eine-oder-das-andere/metadata/title": {
+    "text": "One or the other",
+    "source": "82fe5f33"
+  },
+  "levels/L88-das-eine-oder-das-andere/metadata/description": {
+    "text": "New is “or”: the pattern fits what is before it, or what is after it. Say beforehand: does the word fit?",
+    "source": "59f334a2"
+  },
+  "levels/L88-das-eine-oder-das-andere/metadata/story": {
+    "text": "Bamboo or two gaps. Both are fine with me.",
+    "source": "904633af"
+  },
+  "levels/L88-das-eine-oder-das-andere/task/program/states/start/name": {
+    "text": "Beginning",
+    "source": "36471b20"
+  },
+  "levels/L88-das-eine-oder-das-andere/task/program/states/tile-0/name": {
+    "text": "1",
+    "source": "340ca71c"
+  },
+  "levels/L88-das-eine-oder-das-andere/task/program/states/tile-2/name": {
+    "text": "2",
+    "source": "370cabd5"
+  },
+  "levels/L88-das-eine-oder-das-andere/task/program/states/tile-3/name": {
+    "text": "3",
+    "source": "360caa42"
+  },
+  "levels/L88-das-eine-oder-das-andere/hints/0": {
+    "text": "Before “or” there is bamboo. After it there are two gaps.",
+    "source": "c788d396"
+  },
+  "levels/L88-das-eine-oder-das-andere/hints/1": {
+    "text": "A word fits if it fits one of the two sides.",
+    "source": "8d7a5c3b"
+  },
+  "levels/L88-das-eine-oder-das-andere/hints/2": {
+    "text": "“Bamboo” and “gap, gap” fit. Nothing else.",
+    "source": "2cf82cc0"
+  },
+  "levels/L89-beliebig-oft/metadata/title": {
+    "text": "Any number of times",
+    "source": "dcf7c957"
+  },
+  "levels/L89-beliebig-oft/metadata/description": {
+    "text": "New is “any number of times”: what is before it may repeat as often as it likes. It may also be missing entirely. Say beforehand: does the word fit?",
+    "source": "d3537536"
+  },
+  "levels/L89-beliebig-oft/metadata/story": {
+    "text": "Bamboo, as often as you like – even not at all!",
+    "source": "2df68b34"
+  },
+  "levels/L89-beliebig-oft/task/program/states/start/name": {
+    "text": "Beginning",
+    "source": "36471b20"
+  },
+  "levels/L89-beliebig-oft/task/program/states/tile-0/name": {
+    "text": "1",
+    "source": "340ca71c"
+  },
+  "levels/L89-beliebig-oft/task/program/states/tile-1/name": {
+    "text": "2",
+    "source": "370cabd5"
+  },
+  "levels/L89-beliebig-oft/hints/0": {
+    "text": "The word begins with exactly one gap.",
+    "source": "d644b7c8"
+  },
+  "levels/L89-beliebig-oft/hints/1": {
+    "text": "After that there is only bamboo, as much as it likes.",
+    "source": "cf53a4d3"
+  },
+  "levels/L89-beliebig-oft/hints/2": {
+    "text": "Even “gap” alone fits: bamboo may appear zero times.",
+    "source": "24354ae0"
+  },
+  "levels/L90-klammern/metadata/title": {
+    "text": "Brackets",
+    "source": "a739eeda"
+  },
+  "levels/L90-klammern/metadata/description": {
+    "text": "Mia and Ben have written a pattern. The two look almost the same. Only the brackets are different. Find a word that only one of the two patterns fits. Or say that they always say the same.",
+    "source": "3f439b10"
+  },
+  "levels/L90-klammern/metadata/story": {
+    "text": "What actually repeats here?",
+    "source": "66128b45"
+  },
+  "levels/L90-klammern/task/names/0": {
+    "text": "Mia",
+    "source": "239434a6"
+  },
+  "levels/L90-klammern/task/names/1": {
+    "text": "Ben",
+    "source": "bfb3574a"
+  },
+  "levels/L90-klammern/task/programs/0/states/start/name": {
+    "text": "Beginning",
+    "source": "36471b20"
+  },
+  "levels/L90-klammern/task/programs/0/states/tile-1/name": {
+    "text": "1",
+    "source": "340ca71c"
+  },
+  "levels/L90-klammern/task/programs/0/states/tile-2/name": {
+    "text": "2",
+    "source": "370cabd5"
+  },
+  "levels/L90-klammern/task/programs/1/states/start/name": {
+    "text": "Beginning",
+    "source": "36471b20"
+  },
+  "levels/L90-klammern/task/programs/1/states/tile-0/name": {
+    "text": "1",
+    "source": "340ca71c"
+  },
+  "levels/L90-klammern/task/programs/1/states/tile-1/name": {
+    "text": "2",
+    "source": "370cabd5"
+  },
+  "levels/L90-klammern/hints/0": {
+    "text": "With Mia, “bamboo, gap” repeats as a whole. With Ben, only the gap.",
+    "source": "be46d38a"
+  },
+  "levels/L90-klammern/hints/1": {
+    "text": "With “any number of times”, not at all is also allowed.",
+    "source": "766cbafa"
+  },
+  "levels/L90-klammern/hints/2": {
+    "text": "Try the empty word.",
+    "source": "a04ecdfb"
+  },
+  "levels/L91-gleich-oder-verschieden/metadata/title": {
+    "text": "Same or different?",
+    "source": "d5d48efc"
+  },
+  "levels/L91-gleich-oder-verschieden/metadata/description": {
+    "text": "Mia and Ben have each written a pattern again. Do the two fit the same words? Find a word that only one of them fits. Or say that they always say the same.",
+    "source": "5c67aeb0"
+  },
+  "levels/L91-gleich-oder-verschieden/metadata/story": {
+    "text": "Two patterns, one difference? I am a detective!",
+    "source": "ab00d2af"
+  },
+  "levels/L91-gleich-oder-verschieden/task/names/0": {
+    "text": "Mia",
+    "source": "239434a6"
+  },
+  "levels/L91-gleich-oder-verschieden/task/names/1": {
+    "text": "Ben",
+    "source": "bfb3574a"
+  },
+  "levels/L91-gleich-oder-verschieden/task/programs/0/states/start/name": {
+    "text": "Beginning",
+    "source": "36471b20"
+  },
+  "levels/L91-gleich-oder-verschieden/task/programs/0/states/tile-1/name": {
+    "text": "1",
+    "source": "340ca71c"
+  },
+  "levels/L91-gleich-oder-verschieden/task/programs/0/states/tile-3/name": {
+    "text": "2",
+    "source": "370cabd5"
+  },
+  "levels/L91-gleich-oder-verschieden/task/programs/1/states/start/name": {
+    "text": "Beginning",
+    "source": "36471b20"
+  },
+  "levels/L91-gleich-oder-verschieden/task/programs/1/states/tile-1/name": {
+    "text": "1",
+    "source": "340ca71c"
+  },
+  "levels/L91-gleich-oder-verschieden/task/programs/1/states/tile-3/name": {
+    "text": "2",
+    "source": "370cabd5"
+  },
+  "levels/L91-gleich-oder-verschieden/hints/0": {
+    "text": "Which words does Mia’s pattern fit? Try a few.",
+    "source": "5bd67a55"
+  },
+  "levels/L91-gleich-oder-verschieden/hints/1": {
+    "text": "Mia’s pattern fits every word.",
+    "source": "cff5b179"
+  },
+  "levels/L91-gleich-oder-verschieden/hints/2": {
+    "text": "Ben’s pattern too: every symbol is a piece of “bamboo any number of times” or “gap any number of times”.",
+    "source": "932617f5"
+  },
+  "levels/L92-nur-bambus-als-muster/metadata/title": {
+    "text": "Only bamboo",
+    "source": "49556168"
+  },
+  "levels/L92-nur-bambus-als-muster/metadata/description": {
+    "text": "Now you write a pattern yourself. It should fit exactly the words in which only bamboo grows. The empty word belongs too. You already know the language from path 2.",
+    "source": "b6c23361"
+  },
+  "levels/L92-nur-bambus-als-muster/metadata/story": {
+    "text": "Write me a pattern for pure bamboo!",
+    "source": "f1e1983f"
+  },
+  "levels/L92-nur-bambus-als-muster/hints/0": {
+    "text": "Bamboo may repeat as often as it likes.",
+    "source": "c906f5f0"
+  },
+  "levels/L92-nur-bambus-als-muster/hints/1": {
+    "text": "The empty word belongs too. “Any number of times” is enough for that.",
+    "source": "3fd34b30"
+  },
+  "levels/L92-nur-bambus-als-muster/hints/2": {
+    "text": "Bamboo, then “any number of times”.",
+    "source": "16d5801e"
+  },
+  "levels/L93-erst-luecken-dann-bambus-als-muster/metadata/title": {
+    "text": "First gaps, then bamboo",
+    "source": "c212be2d"
+  },
+  "levels/L93-erst-luecken-dann-bambus-als-muster/metadata/description": {
+    "text": "Write a pattern for the words in which first only gaps come and then only bamboo. Both parts may be empty. You know the language from path 3.",
+    "source": "27e55b7d"
+  },
+  "levels/L93-erst-luecken-dann-bambus-als-muster/metadata/story": {
+    "text": "First the gaps, then the bamboo. How do you write that?",
+    "source": "4952e872"
+  },
+  "levels/L93-erst-luecken-dann-bambus-als-muster/hints/0": {
+    "text": "The pattern has two parts one after the other.",
+    "source": "7f06fbe4"
+  },
+  "levels/L93-erst-luecken-dann-bambus-als-muster/hints/1": {
+    "text": "Each part may repeat and may be missing.",
+    "source": "813fb479"
+  },
+  "levels/L93-erst-luecken-dann-bambus-als-muster/hints/2": {
+    "text": "Gap any number of times, then bamboo any number of times.",
+    "source": "d14afc53"
+  },
+  "levels/L94-endet-mit-luecke-bambus-als-muster/metadata/title": {
+    "text": "Ends with gap, bamboo",
+    "source": "2318673e"
+  },
+  "levels/L94-endet-mit-luecke-bambus-als-muster/metadata/description": {
+    "text": "Write a pattern for the words that end with “gap, bamboo”. Anything may come before. You know the language from path 3.",
+    "source": "9a0a537c"
+  },
+  "levels/L94-endet-mit-luecke-bambus-als-muster/metadata/story": {
+    "text": "Gap and bamboo at the end. What comes before does not matter.",
+    "source": "d23d182b"
+  },
+  "levels/L94-endet-mit-luecke-bambus-als-muster/hints/0": {
+    "text": "At the end there are gap and bamboo.",
+    "source": "1770665a"
+  },
+  "levels/L94-endet-mit-luecke-bambus-als-muster/hints/1": {
+    "text": "Before that, any symbol may come, any number of times.",
+    "source": "ed6d9d72"
+  },
+  "levels/L94-endet-mit-luecke-bambus-als-muster/hints/2": {
+    "text": "“Bamboo or gap” in brackets, any number of times, then gap, then bamboo.",
+    "source": "9fae4de9"
+  },
+  "levels/L95-immer-wieder-bambus-luecke-als-muster/metadata/title": {
+    "text": "Again and again bamboo, gap",
+    "source": "5b55725a"
+  },
+  "levels/L95-immer-wieder-bambus-luecke-als-muster/metadata/description": {
+    "text": "Write a pattern for the words made of nothing but pieces “bamboo, gap”. The empty word belongs too.",
+    "source": "292224a6"
+  },
+  "levels/L95-immer-wieder-bambus-luecke-als-muster/metadata/story": {
+    "text": "Bamboo, gap, bamboo, gap … how do you write that briefly?",
+    "source": "cb1831d7"
+  },
+  "levels/L95-immer-wieder-bambus-luecke-als-muster/hints/0": {
+    "text": "The piece “bamboo, gap” repeats.",
+    "source": "08c1addd"
+  },
+  "levels/L95-immer-wieder-bambus-luecke-als-muster/hints/1": {
+    "text": "What repeats as a whole goes in brackets.",
+    "source": "f28df12a"
+  },
+  "levels/L95-immer-wieder-bambus-luecke-als-muster/hints/2": {
+    "text": "Bracket open, bamboo, gap, bracket close, any number of times.",
+    "source": "900be619"
+  },
+  "levels/L96-gerade-viele-bambusse-als-muster/metadata/title": {
+    "text": "An even number of bamboos",
+    "source": "29d0f3f6"
+  },
+  "levels/L96-gerade-viele-bambusse-als-muster/metadata/description": {
+    "text": "Write a pattern for the words with an even number of bamboos: none, two, four … Gaps may be anywhere. You know the language from path 2.",
+    "source": "6ac61fde"
+  },
+  "levels/L96-gerade-viele-bambusse-als-muster/metadata/story": {
+    "text": "Always two bamboos together – with gaps in between.",
+    "source": "8451b7ce"
+  },
+  "levels/L96-gerade-viele-bambusse-als-muster/hints/0": {
+    "text": "The bamboos always come in pairs.",
+    "source": "9c28351a"
+  },
+  "levels/L96-gerade-viele-bambusse-als-muster/hints/1": {
+    "text": "One piece is: bamboo, gaps, bamboo, gaps. It repeats.",
+    "source": "950389f4"
+  },
+  "levels/L96-gerade-viele-bambusse-als-muster/hints/2": {
+    "text": "Gaps may also be at the front: gap any number of times, then the piece in brackets, any number of times.",
+    "source": "2df6974b"
+  },
+  "levels/L97-ein-baustein-pro-zeichen/metadata/title": {
+    "text": "One building block per symbol",
+    "source": "f24dea1f"
+  },
+  "levels/L97-ein-baustein-pro-zeichen/metadata/description": {
+    "text": "Next to the task there is a pattern. Build an automaton that fits exactly the same words. New: every symbol is a building block, and jumps glue the building blocks together.",
+    "source": "8b29d0e7"
+  },
+  "levels/L97-ein-baustein-pro-zeichen/metadata/story": {
+    "text": "I build an automaton from blocks.",
+    "source": "330260d0"
+  },
+  "levels/L97-ein-baustein-pro-zeichen/guide/steps/0/text": {
+    "text": "A symbol is a building block: two states and a rule. Add a state.",
+    "source": "398e14ff"
+  },
+  "levels/L97-ein-baustein-pro-zeichen/guide/steps/1/text": {
+    "text": "The building block for bamboo: on bamboo, {state0} goes to {state1}. For bamboo, choose “{state1}”.",
+    "source": "e33d246d"
+  },
+  "levels/L97-ein-baustein-pro-zeichen/guide/steps/2/text": {
+    "text": "The building block for gap needs two more states. Add two states.",
+    "source": "76a5d0f3"
+  },
+  "levels/L97-ein-baustein-pro-zeichen/guide/steps/3/text": {
+    "text": "On gap, {state2} goes to {state3}. For gap, choose “{state3}”.",
+    "source": "7af78b0b"
+  },
+  "levels/L97-ein-baustein-pro-zeichen/guide/steps/4/text": {
+    "text": "Now you glue the building blocks together: {state1} jumps to {state2} without reading. Click “+ Rule” at {state1}. Choose “— without reading” and then “{state2}”.",
+    "source": "c77abba8"
+  },
+  "levels/L97-ein-baustein-pro-zeichen/guide/steps/5/text": {
+    "text": "The pattern ends in {state3}. At {state3}, choose “Yes” at the end of the word.",
+    "source": "a957f8e2"
+  },
+  "levels/L97-ein-baustein-pro-zeichen/guide/steps/6/text": {
+    "text": "Test your automaton.",
+    "source": "86d480df"
+  },
+  "levels/L97-ein-baustein-pro-zeichen/hints/0": {
+    "text": "First the building block for bamboo, then the one for gap.",
+    "source": "3c039c87"
+  },
+  "levels/L97-ein-baustein-pro-zeichen/hints/1": {
+    "text": "A jump leads from the end of one building block to the beginning of the next.",
+    "source": "3cf1b2dd"
+  },
+  "levels/L97-ein-baustein-pro-zeichen/hints/2": {
+    "text": "Only the last state says Yes at the end of the word.",
+    "source": "6da07082"
+  },
+  "levels/L98-oder-mit-zwei-spruengen/metadata/title": {
+    "text": "Or with two jumps",
+    "source": "60fbb2d1"
+  },
+  "levels/L98-oder-mit-zwei-spruengen/metadata/description": {
+    "text": "Build an automaton for the pattern next to the task. For “or” you need a new start with two jumps, as in “Either – or” in path 3.",
+    "source": "874a0367"
+  },
+  "levels/L98-oder-mit-zwei-spruengen/metadata/story": {
+    "text": "Two ways, one new start.",
+    "source": "6773a28b"
+  },
+  "levels/L98-oder-mit-zwei-spruengen/hints/0": {
+    "text": "Build two parts: one for bamboo and one for “gap, gap”.",
+    "source": "950ba6b7"
+  },
+  "levels/L98-oder-mit-zwei-spruengen/hints/1": {
+    "text": "The start jumps to both parts without reading.",
+    "source": "fc1e42d6"
+  },
+  "levels/L98-oder-mit-zwei-spruengen/hints/2": {
+    "text": "At the end of each part, the automaton says Yes.",
+    "source": "b0998ffd"
+  },
+  "levels/L98-oder-mit-zwei-spruengen/guide/steps/0/text": {
+    "text": "For the new start and the two parts you need six states. Add states until there are six.",
+    "source": "c5660a93"
+  },
+  "levels/L98-oder-mit-zwei-spruengen/guide/steps/1/text": {
+    "text": "{state0} is the new start. It jumps to {state1} without reading: “+ Rule”, then “— without reading” and “{state1}”.",
+    "source": "654f1862"
+  },
+  "levels/L98-oder-mit-zwei-spruengen/guide/steps/2/text": {
+    "text": "A second jump leads from {state0} to {state2}.",
+    "source": "69e1de42"
+  },
+  "levels/L98-oder-mit-zwei-spruengen/guide/steps/3/text": {
+    "text": "The first part reads bamboo: on bamboo, {state1} goes to {state3}.",
+    "source": "a5d99c5d"
+  },
+  "levels/L98-oder-mit-zwei-spruengen/guide/steps/4/text": {
+    "text": "After the bamboo the first part is finished. Choose “Yes” at {state3} at the end of the word.",
+    "source": "141f0a75"
+  },
+  "levels/L98-oder-mit-zwei-spruengen/guide/steps/5/text": {
+    "text": "The second part reads two gaps: on gap, {state2} goes to {state4}.",
+    "source": "82a2d053"
+  },
+  "levels/L98-oder-mit-zwei-spruengen/guide/steps/6/text": {
+    "text": "On gap, {state4} goes to {state5}.",
+    "source": "5820bfde"
+  },
+  "levels/L98-oder-mit-zwei-spruengen/guide/steps/7/text": {
+    "text": "Choose “Yes” at {state5} at the end of the word.",
+    "source": "55bb0e18"
+  },
+  "levels/L98-oder-mit-zwei-spruengen/guide/steps/8/text": {
+    "text": "Test your automaton.",
+    "source": "86d480df"
+  },
+  "levels/L99-beliebig-oft-mit-sprung-zurueck/metadata/title": {
+    "text": "Any number of times with a jump back",
+    "source": "e383f859"
+  },
+  "levels/L99-beliebig-oft-mit-sprung-zurueck/metadata/description": {
+    "text": "Build an automaton for the pattern next to the task. For “any number of times” you need a new state: it is beginning and end at once. One jump leads into the building block, one jump leads back.",
+    "source": "7910ad81"
+  },
+  "levels/L99-beliebig-oft-mit-sprung-zurueck/metadata/story": {
+    "text": "Once more, once more – with a jump back.",
+    "source": "03c7a434"
+  },
+  "levels/L99-beliebig-oft-mit-sprung-zurueck/guide/steps/0/text": {
+    "text": "{state0} is the new beginning and also the end. At {state0}, choose “Yes” at the end of the word.",
+    "source": "fdab241d"
+  },
+  "levels/L99-beliebig-oft-mit-sprung-zurueck/guide/steps/1/text": {
+    "text": "For the building block “bamboo, gap” you need four more states. Add states until there are five.",
+    "source": "5a78442a"
+  },
+  "levels/L99-beliebig-oft-mit-sprung-zurueck/guide/steps/2/text": {
+    "text": "{state0} jumps into the building block: click “+ Rule” at {state0}. Choose “— without reading” and then “{state1}”.",
+    "source": "e4e57dab"
+  },
+  "levels/L99-beliebig-oft-mit-sprung-zurueck/guide/steps/3/text": {
+    "text": "On bamboo, {state1} goes to {state2}.",
+    "source": "5f6b5b1b"
+  },
+  "levels/L99-beliebig-oft-mit-sprung-zurueck/guide/steps/4/text": {
+    "text": "{state2} jumps to {state3} without reading.",
+    "source": "b78612ca"
+  },
+  "levels/L99-beliebig-oft-mit-sprung-zurueck/guide/steps/5/text": {
+    "text": "On gap, {state3} goes to {state4}.",
+    "source": "88c22428"
+  },
+  "levels/L99-beliebig-oft-mit-sprung-zurueck/guide/steps/6/text": {
+    "text": "At the end of the building block, {state4} jumps back to {state0}. This way it starts again from the beginning.",
+    "source": "4dc4a44a"
+  },
+  "levels/L99-beliebig-oft-mit-sprung-zurueck/guide/steps/7/text": {
+    "text": "Test your automaton.",
+    "source": "86d480df"
+  },
+  "levels/L99-beliebig-oft-mit-sprung-zurueck/hints/0": {
+    "text": "Take a new state as the beginning. It says Yes at the end of the word.",
+    "source": "0844b6db"
+  },
+  "levels/L99-beliebig-oft-mit-sprung-zurueck/hints/1": {
+    "text": "From it, the automaton jumps into the building block “bamboo, gap”.",
+    "source": "91b25d7d"
+  },
+  "levels/L99-beliebig-oft-mit-sprung-zurueck/hints/2": {
+    "text": "From the end of the building block, it jumps back to the beginning.",
+    "source": "2b118aa7"
+  },
+  "levels/L100-alles-zusammen/metadata/title": {
+    "text": "All together",
+    "source": "5a3486a0"
+  },
+  "levels/L100-alles-zusammen/metadata/description": {
+    "text": "Build an automaton for the pattern next to the task: “or”, “any number of times” and one after the other, all together. You know the language from path 3, chapter 2. There you built a different automaton for it. Both say the same.",
+    "source": "b4ff3595"
+  },
+  "levels/L100-alles-zusammen/metadata/story": {
+    "text": "One pattern, many building blocks – one automaton.",
+    "source": "4870face"
+  },
+  "levels/L100-alles-zusammen/hints/0": {
+    "text": "First build “bamboo or gap”, then “any number of times” around it.",
+    "source": "1ec1ef0d"
+  },
+  "levels/L100-alles-zusammen/hints/1": {
+    "text": "After that come the building blocks for gap and bamboo, with jumps in between.",
+    "source": "cc3eef80"
+  },
+  "levels/L100-alles-zusammen/hints/2": {
+    "text": "Only the end of the last building block says Yes. A smaller automaton is also correct.",
+    "source": "0ed51d77"
+  },
+  "levels/L101-vom-automaten-zum-muster/metadata/title": {
+    "text": "From automaton to pattern",
+    "source": "aa305fdd"
+  },
+  "levels/L101-vom-automaten-zum-muster/metadata/description": {
+    "text": "Now the other way round: next to the task there is an automaton. Write a pattern that fits exactly the same words.",
+    "source": "4e875513"
+  },
+  "levels/L101-vom-automaten-zum-muster/metadata/story": {
+    "text": "What does this automaton say? I will write it as a pattern.",
+    "source": "d5173dc6"
+  },
+  "levels/L101-vom-automaten-zum-muster/acceptor/given/states/A/name": {
+    "text": "A",
+    "source": "c40bf6cc"
+  },
+  "levels/L101-vom-automaten-zum-muster/acceptor/given/states/B/name": {
+    "text": "B",
+    "source": "c70bfb85"
+  },
+  "levels/L101-vom-automaten-zum-muster/hints/0": {
+    "text": "Try a few words with the automaton.",
+    "source": "48a2c985"
+  },
+  "levels/L101-vom-automaten-zum-muster/hints/1": {
+    "text": "After every bamboo, a gap must come right away.",
+    "source": "22270650"
+  },
+  "levels/L101-vom-automaten-zum-muster/hints/2": {
+    "text": "Every piece is “gap” or “bamboo, gap”. It repeats.",
+    "source": "f64f6be9"
   }
 }

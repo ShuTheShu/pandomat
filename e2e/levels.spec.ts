@@ -136,7 +136,7 @@ test('the learning path is a garden path map with chapters, branches and a sugge
   await meister.click()
   const third = pathSection('Pfad 3: Panda-Meister')
   // Opened before path 2 is done: a notice, no lock.
-  const notice = page.getByRole('group', { name: 'Pfad 3 ist die schwerste Strecke' })
+  const notice = page.getByRole('group', { name: 'Pfad 3 gehört zur Meisterklasse' })
   await expect(notice).toContainText('Am besten schaffst du vorher Pfad 2.')
   await expect(notice.getByRole('button', { name: 'Zu Pfad 2' })).toBeVisible()
   await expectAccessible(page, 'learn list, path 3 notice')

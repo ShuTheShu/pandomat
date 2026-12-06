@@ -259,6 +259,10 @@
       "title": "No yes state",
       "detail": "No reachable state says Yes. So your automaton always says No."
     },
+    "PATTERN_INCOMPLETE": {
+      "title": "Pattern not finished yet",
+      "detail": "{reason} Once the pattern is finished, the panda can read it."
+    },
     "AUTOMATON_KIND_MISMATCH": {
       "title": "Program doesn’t fit the level",
       "detail": "Acceptors and ordinary programs are different kinds. This level needs the other kind."
@@ -319,6 +323,10 @@
       "title": "Too many states",
       "detail": "Your program has {actual} states. At most {max} are allowed. Combine some states."
     },
+    "PATTERN_LANGUAGE_DIFFERS": {
+      "title": "Pattern does not fit exactly yet",
+      "detail": "Your pattern and the language differ on {word}."
+    },
     "READ_ONLY_PROGRAM": {
       "title": "Read only",
       "detail": "You can only read this program here, not change it."
@@ -334,7 +342,7 @@
     "worldEditorLink": "Open sandbox",
     "unknownRoute": "This page doesn’t exist. You’re back on the start page.",
     "learnHeading": "Learn",
-    "learnText": "Three garden paths, level by level: in path 1 you steer and program the panda, in path 2 you learn what automata can do, in path 3 an automaton is in several states at once. Hints help when you get stuck.",
+    "learnText": "Four garden paths, level by level: in path 1 you steer and program the panda, in path 2 you learn what automata can do, in path 3 an automaton is in several states at once, in path 4 you read and write patterns. Hints help when you get stuck.",
     "learnLink": "Open learning path",
     "continue": "Continue: Level {n} “{title}”",
     "start": "Let’s go: Level {n} “{title}”",
@@ -769,11 +777,27 @@
         "statesAfter": "Which states are the runs in?",
         "runCount": "How many runs are there?"
       }
+    },
+    "pattern": {
+      "role": "Pattern",
+      "none": "No pattern",
+      "write": "Let learners write a pattern",
+      "given": "Show a pattern beside the task",
+      "reference": "Solution pattern",
+      "besideTask": "Pattern shown",
+      "writeNote": "The learners write a pattern. It is right if it fits exactly the same words as your solution pattern. The example words must fit your pattern.",
+      "givenNote": "The pattern stands beside the task; the learners build an automaton for it. The example words must fit the pattern.",
+      "showInstead": "Show patterns instead of automata",
+      "shown": "Pattern shown",
+      "shownN": "Pattern {n}",
+      "letters": "Letters: B bamboo, L gap, | or, * any number of times, ( and ) brackets.",
+      "lettersColours": "Letters: L gap, B green, W golden, | or, * any number of times, ( and ) brackets.",
+      "unknown": "A pattern takes only these letters and signs."
     }
   },
   "learn": {
     "heading": "Learn",
-    "intro": "Three learning paths lead through the garden, each harder than the one before: path 1 is the beginning, paths 2 and 3 come best afterwards. Before anything new there is an introduction with a book symbol, then comes the level with the task. Branches with a puzzle piece are optional puzzle levels. All levels are open at any time.",
+    "intro": "Four learning paths lead through the garden: path 1 is the beginning, paths 2, 3 and 4 come best afterwards, in this order. Before anything new there is an introduction with a book symbol, then comes the level with the task. Branches with a puzzle piece are optional puzzle levels. All levels are open at any time.",
     "restartIntro": "Tour: how the help works",
     "pathHeading": "Path {n}: {title}",
     "legend": {
@@ -905,8 +929,8 @@
       "proNote": "The master class: many people only learn this in the last years of school or at university. If it feels hard, that is completely normal."
     },
     "pathNotice": {
-      "title": "Path {n} is the hardest track",
-      "text": "Here an automaton is in several states at the same time. Many people only learn this in the last years of school or at university. It is best to finish path {before} first.",
+      "title": "Path {n} is part of the master class",
+      "text": "Many people only learn this in the last years of school or at university. It is best to finish path {before} first.",
       "look": "Have a look anyway",
       "back": "To path {before}"
     },
@@ -1303,7 +1327,8 @@
       "clear": "Clear word",
       "bed": "Bed",
       "newMealy": "New program with garden",
-      "newAcceptor": "New acceptor with word"
+      "newAcceptor": "New acceptor with word",
+      "newPattern": "New pattern with word"
     },
     "views": {
       "label": "Show rules",
@@ -1530,7 +1555,9 @@
         "trap": "Trap",
         "stateColumn": "State"
       },
-      "runsCaption": "All runs for “{word}”"
+      "runsCaption": "All runs for “{word}”",
+      "patternStart": "At the start",
+      "patternAfter": "After “{word}”"
     },
     "eyebrowInPath": "Introduction before level {n} of path {path}"
   },
@@ -1777,6 +1804,68 @@
       "many": "… and more than {n} more runs",
       "empty": "No run tried yet. Every run you play to the end goes in here.",
       "manyTotal": "More than {total} runs · up to symbol {step}"
+    }
+  },
+  "pattern": {
+    "startState": "Beginning",
+    "label": "Pattern",
+    "empty": "Still empty",
+    "spoken": "Pattern: {tokens}",
+    "token": {
+      "or": "or",
+      "star": "any number of times",
+      "open": "bracket open",
+      "close": "bracket close"
+    },
+    "tileNumber": "Place {n}",
+    "given": {
+      "heading": "Given pattern",
+      "note": "Build an automaton that fits exactly the same words."
+    },
+    "editor": {
+      "heading": "Your pattern",
+      "row": "Your pattern, cursor after {n} of {total} parts",
+      "palette": "Build the pattern",
+      "or": "or",
+      "star": "any number of times",
+      "open": "bracket open",
+      "close": "bracket close",
+      "delete": "Delete",
+      "left": "Cursor to the left",
+      "right": "Cursor to the right",
+      "keys": "Keys: B bamboo, L gap, | or, * any number of times, ( and ), arrow keys, backspace.",
+      "keysColours": "Keys: L gap, B green, W golden, | or, * any number of times, ( and ), arrow keys, backspace."
+    },
+    "error": {
+      "empty": "The pattern is still empty.",
+      "missingBeforeOr": "Something is missing before “or”.",
+      "missingAfterOr": "Something is missing after “or”.",
+      "starWithoutOperand": "“any number of times” needs something before it.",
+      "emptyBrackets": "Something is missing between the brackets.",
+      "unclosed": "A bracket is not closed.",
+      "unopened": "Here a bracket is closed too many times.",
+      "symbolNotInAlphabet": "The beds do not have this symbol.",
+      "tooLong": "The pattern is too long: at most 40 parts."
+    },
+    "lit": "Lit: {tiles}",
+    "litNone": "No place is lit.",
+    "differs": {
+      "fits": "Your pattern fits {word} – but the word does not belong to the language.",
+      "misses": "{word} belongs to the language, but your pattern does not fit it.",
+      "tryWord": "Try this word",
+      "emptyWord": "the empty word"
+    },
+    "namedHeading": "{name}’s pattern",
+    "sandbox": {
+      "fitting": "These words fit",
+      "fittingNote": "All words up to length {n}, the shortest first. Tap a word to try it in the bed.",
+      "fittingNone": "No word up to length {n} fits.",
+      "fittingNotReady": "Once the pattern is finished, the fitting words appear here.",
+      "fittingMore": "… and {n} more words.",
+      "tryWord": "Try {word} in the bed",
+      "build": "Build automaton",
+      "buildNote": "Builds an automaton with jumps from the pattern, block by block, and opens it as a new project.",
+      "builtTitle": "Automaton from pattern {pattern}"
     }
   }
 }

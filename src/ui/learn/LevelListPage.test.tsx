@@ -79,7 +79,7 @@ describe('two learning paths on „Lernen“ (PD-078)', () => {
 })
 
 describe('how hard each path is (PD-080)', () => {
-  const notice = () => screen.queryByRole('group', { name: 'Pfad 3 ist die schwerste Strecke' })
+  const notice = () => screen.queryByRole('group', { name: 'Pfad 3 gehört zur Meisterklasse' })
 
   it('shows 1–3 bamboo stalks with „Einstieg“, „Fortgeschritten“ and „Meisterklasse“', () => {
     render(<LevelListPage />)
@@ -116,7 +116,18 @@ describe('how hard each path is (PD-080)', () => {
     expect(screen.getByRole('region', { name: /^Kapitel 1 / })).toBeInTheDocument()
     // Path 2 never gets such a notice, even before path 1 is done.
     fireEvent.click(cards()[1]!)
-    expect(screen.queryByRole('group', { name: /schwerste Strecke/ })).toBeNull()
+    expect(screen.queryByRole('group', { name: /gehört zur Meisterklasse/ })).toBeNull()
+  })
+
+  it('path 4 is „Meisterklasse“ too: opened before path 3 is done, it asks for path 3 first (PD-081)', () => {
+    render(<LevelListPage />)
+    const fourth = cards()[3]!
+    expect(fourth).toHaveTextContent('Schwierigkeit: Meisterklasse')
+    expect(fourth).toHaveTextContent('Das lernen viele erst in der Oberstufe oder im Studium')
+    fireEvent.click(fourth)
+    const box = screen.getByRole('group', { name: 'Pfad 4 gehört zur Meisterklasse' })
+    expect(box).toHaveTextContent('Am besten schaffst du vorher Pfad 3.')
+    expect(within(box).getByRole('button', { name: 'Zu Pfad 3' })).toBeInTheDocument()
   })
 
   it('„Trotzdem anschauen“ hides the notice for good and moves the focus to the path heading', () => {

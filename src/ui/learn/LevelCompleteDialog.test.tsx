@@ -178,7 +178,7 @@ describe('„Super, geschafft!“ when a level becomes completed (ADR-045, ADR-1
         if (id !== except) progress().getState().markCompleted(id, builtIn(id).revision)
     })
   }
-  const [PATH_1, PATH_2, PATH_3] = LEARN_PATHS as [LearnPath, LearnPath, LearnPath]
+  const [PATH_1, PATH_2, PATH_3, PATH_4] = LEARN_PATHS as [LearnPath, LearnPath, LearnPath, LearnPath]
 
   it('PD-078: the level that finishes path 1 ends it clearly – a note on path 2 and „Zur Startseite“', () => {
     completeMainOf(PATH_1, TWO_BRANCHES)
@@ -241,7 +241,23 @@ describe('„Super, geschafft!“ when a level becomes completed (ADR-045, ADR-1
     expect(within(dialog).getByRole('link', { name: 'Zur Startseite' })).toHaveFocus()
   })
 
-  it('PD-079: the end of path 3, the last path, has no next path', () => {
+  it('PD-081: the end of path 4, the last path, has no next path', () => {
+    const last = 'L100-alles-zusammen'
+    completeMainOf(PATH_4, last)
+    renderDialog(last)
+    complete(last)
+    act(() => {
+      vi.advanceTimersByTime(CELEBRATION_PAUSE_MS)
+    })
+    const dialog = screen.getByRole('dialog', { name: 'Du bist ein Panda-Detektiv!' })
+    expect(dialog).toHaveTextContent('Pfad 4 „Panda-Detektiv“ geschafft')
+    expect(within(dialog).getByText('3 Kapitel')).toBeInTheDocument()
+    expect(within(dialog).getByText('12 Level')).toBeInTheDocument()
+    expect(within(dialog).queryByRole('region')).toBeNull()
+    expect(within(dialog).getByRole('link', { name: 'Zur Startseite' })).toHaveFocus()
+  })
+
+  it('PD-079: the end of path 3 leads on to path 4', () => {
     const last = 'L85-hintereinander-ohne-spruenge'
     completeMainOf(PATH_3, last)
     renderDialog(last)
@@ -251,10 +267,8 @@ describe('„Super, geschafft!“ when a level becomes completed (ADR-045, ADR-1
     })
     const dialog = screen.getByRole('dialog', { name: 'Du bist ein Panda-Meister!' })
     expect(dialog).toHaveTextContent('Pfad 3 „Panda-Meister“ geschafft')
-    expect(within(dialog).getByText('5 Kapitel')).toBeInTheDocument()
     expect(within(dialog).getByText('18 Level')).toBeInTheDocument()
-    expect(within(dialog).queryByRole('region')).toBeNull()
-    expect(within(dialog).getByRole('link', { name: 'Zur Startseite' })).toHaveFocus()
+    expect(within(dialog).getByRole('region')).toHaveTextContent('Panda-Detektiv')
   })
 
   it('opens at once with „Bewegung reduzieren“', () => {

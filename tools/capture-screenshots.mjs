@@ -124,6 +124,13 @@ try {
   await page.goto(`${BASE}/#/sandbox/world`)
   await page.locator('[role="application"][data-ready="true"]').first().waitFor({ timeout: 30_000 })
   await shoot(page, 'sandbox')
+
+  // Path 4 (PD-081): a written pattern; after „Lücke“ the two places it may have been light up.
+  await openLevel(page, 'L94-endet-mit-luecke-bambus-als-muster/task')
+  await page.getByRole('textbox', { name: /Dein Muster/ }).focus()
+  for (const key of ['(', 'B', '|', 'L', ')', '*', 'L', 'B']) await page.keyboard.press(key)
+  await step(page, 1)
+  await shoot(page, 'pattern')
   await desktop.close()
 
   // Below 1024 px the graph is a tab of its own and gets the whole width.

@@ -1,11 +1,14 @@
 // „Art der Aufgabe“ (kind of task) in „Level erstellen“ (PD-034, concept §5.5): the kind of task, the given programs
 // (taken over from saved projects), locks, the state limit, the split tool, questions with their live
 // answers and the two acceptors of a comparison with their live result. With several runs (PD-079):
-// trying the runs while answering, and the automaton to convert beside a build task.
+// trying the runs while answering, and the automaton to convert beside a build task. With patterns
+// (PD-081): „Muster schreiben“, a pattern beside a build task, and patterns instead of the given
+// programs of „Was passiert?“ and „Gleich oder verschieden?“.
 import { useId } from 'react'
 import {
   addQuestion,
   removeQuestion,
+  setBuildPattern,
   setDistinguishName,
   setFromLevel,
   setGiven,
@@ -14,9 +17,11 @@ import {
   setOfferSplit,
   setStartProgram,
   setTaskChoice,
+  setTaskPatterns,
   setTaskProgram,
   setTryRuns,
   updateQuestion,
+  type BuildPatternRole,
   type LevelEdit,
   type TaskChoice,
 } from '../../core/level-commands'
@@ -39,6 +44,15 @@ import { Icon } from '../icons'
 import { wordText } from '../program/acceptor-labels'
 import { answerText } from '../learn/QuestionCard'
 import { DraftField } from './DraftField'
+import { PatternField } from './PatternField'
+
+const ROLE_TEXT = {
+  write: 'levelEditor.pattern.write',
+  given: 'levelEditor.pattern.given',
+} as const satisfies Record<BuildPatternRole, MessageKey>
+
+/** The first pattern when an author turns patterns on; edited at once. */
+const FIRST_PATTERNS = { predict: ['(BL)*'], distinguish: ['(BL)*', 'BL*'] } as const
 
 const CHOICE_TEXT = {
   build: 'levelEditor.task.build',
@@ -149,16 +163,31 @@ export function TaskEditor({ level, edit, tryOutProgram }: Props) {
         <Options level={level} edit={edit} set={set} />
       )}
       {acceptor && taskType(level) === 'build' && <Given level={level} set={set} />}
+      {acceptor && taskType(level) === 'build' && <BuildPattern level={level} set={set} choice={choice} />}
+      {acceptor && (level.task?.type === 'predict' || level.task?.type === 'distinguish') && (
+        <ShowPatterns level={level} set={set} />
+      )}
       {level.task?.type === 'predict' && (
         <>
-          <ProgramPicker
-            level={level}
-            label={t('levelEditor.task.givenProgram')}
-            program={level.task.program}
-            onPick={(a) => {
-              set((l) => setTaskProgram(l, a))
-            }}
-          />
+          {level.task.pattern !== undefined ? (
+            <PatternField
+              label={t('levelEditor.pattern.shown')}
+              value={level.task.pattern}
+              alphabet={level.acceptor?.alphabet ?? []}
+              onCommit={(text) => {
+                set((l) => setTaskPatterns(l, [text], t('pattern.startState')))
+              }}
+            />
+          ) : (
+            <ProgramPicker
+              level={level}
+              label={t('levelEditor.task.givenProgram')}
+              program={level.task.program}
+              onPick={(a) => {
+                set((l) => setTaskProgram(l, a))
+              }}
+            />
+          )}
           {level.acceptor?.nondeterminism !== undefined && (
             <label className="check-chip">
               <input
@@ -552,7 +581,7 @@ function Distinguish({
   readonly set: (fn: (l: Level) => Level) => void
 }) {
   if (level.task?.type !== 'distinguish' || level.acceptor === undefined) return null
-  const { programs, names } = level.task
+  const { programs, names, patterns } = level.task
   const answer = distinguishAnswer(level)
   const alphabet = level.acceptor.alphabet
   return (
@@ -567,14 +596,26 @@ function Distinguish({
               set((l) => setDistinguishName(l, i, name))
             }}
           />
-          <ProgramPicker
-            level={level}
-            label={t('levelEditor.task.programN', { n: i + 1 })}
-            program={programs[i]}
-            onPick={(a) => {
-              set((l) => setTaskProgram(l, a, i))
-            }}
-          />
+          {patterns !== undefined ? (
+            <PatternField
+              label={t('levelEditor.pattern.shownN', { n: i + 1 })}
+              value={patterns[i]}
+              alphabet={alphabet}
+              onCommit={(text) => {
+                const next = i === 0 ? ([text, patterns[1]] as const) : ([patterns[0], text] as const)
+                set((l) => setTaskPatterns(l, next, t('pattern.startState')))
+              }}
+            />
+          ) : (
+            <ProgramPicker
+              level={level}
+              label={t('levelEditor.task.programN', { n: i + 1 })}
+              program={programs[i]}
+              onPick={(a) => {
+                set((l) => setTaskProgram(l, a, i))
+              }}
+            />
+          )}
         </div>
       ))}
       {answer !== undefined && (
@@ -585,5 +626,95 @@ function Distinguish({
         </p>
       )}
     </div>
+  )
+}
+
+/** The pattern of a build task (PD-081): none, „Muster schreiben“ (plain build only) or beside the task. */
+function BuildPattern({
+  level,
+  set,
+  choice,
+}: {
+  readonly level: Level
+  readonly set: (fn: (l: Level) => Level) => void
+  readonly choice: TaskChoice
+}) {
+  const spec = level.acceptor
+  if (spec === undefined) return null
+  const role: BuildPatternRole | undefined =
+    spec.writePattern !== undefined ? 'write' : spec.givenPattern !== undefined ? 'given' : undefined
+  const text = spec.writePattern ?? spec.givenPattern ?? ''
+  const roles: readonly BuildPatternRole[] = choice === 'build' ? ['write', 'given'] : ['given']
+  return (
+    <div className="task-pattern">
+      <label className="field">
+        <span>{t('levelEditor.pattern.role')}</span>
+        <select
+          value={role ?? 'none'}
+          onChange={(e) => {
+            const next = roles.find((r) => r === e.target.value)
+            set((l) => setBuildPattern(l, next, text === '' ? FIRST_PATTERNS.predict[0] : text))
+          }}
+        >
+          <option value="none">{t('levelEditor.pattern.none')}</option>
+          {roles.map((r) => (
+            <option key={r} value={r}>
+              {t(ROLE_TEXT[r])}
+            </option>
+          ))}
+        </select>
+      </label>
+      {role !== undefined && (
+        <>
+          <PatternField
+            label={t(role === 'write' ? 'levelEditor.pattern.reference' : 'levelEditor.pattern.besideTask')}
+            value={text}
+            alphabet={spec.alphabet}
+            onCommit={(next) => {
+              set((l) => setBuildPattern(l, role, next))
+            }}
+          />
+          <p className="muted">
+            {t(role === 'write' ? 'levelEditor.pattern.writeNote' : 'levelEditor.pattern.givenNote')}
+          </p>
+        </>
+      )}
+    </div>
+  )
+}
+
+/** „Muster statt Automat zeigen“ (PD-081): the given programs become the position automata of patterns. */
+function ShowPatterns({
+  level,
+  set,
+}: {
+  readonly level: Level
+  readonly set: (fn: (l: Level) => Level) => void
+}) {
+  const task = level.task
+  if (task?.type !== 'predict' && task?.type !== 'distinguish') return null
+  const on = task.type === 'predict' ? task.pattern !== undefined : task.patterns !== undefined
+  return (
+    <label className="check-chip">
+      <input
+        type="checkbox"
+        checked={on}
+        onChange={(e) => {
+          const checked = e.target.checked
+          set((l) =>
+            setTaskPatterns(
+              l,
+              checked
+                ? task.type === 'predict'
+                  ? FIRST_PATTERNS.predict
+                  : FIRST_PATTERNS.distinguish
+                : undefined,
+              t('pattern.startState'),
+            ),
+          )
+        }}
+      />
+      <span>{t('levelEditor.pattern.showInstead')}</span>
+    </label>
   )
 }

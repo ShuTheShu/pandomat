@@ -1,14 +1,21 @@
 // Live workspaces: the active sandbox project and one session per level. Every change of a world or
 // program is written back to the project library, which the autosave persists.
 import { createStore, type StoreApi } from 'zustand/vanilla'
+import { stageOfTrap } from '../core/acceptor'
 import { isAcceptor } from '../core/automaton'
+import { blockAutomaton, parsePatternText } from '../core/pattern'
 import { levelMode, type Automaton, type Level } from '../core/types'
 import { t } from '../i18n'
 import { checkLevel } from '../simulation/level-checker'
 import { automatonKey, createLevelSession, type LevelSession, type StartSource } from './level-session'
 import { findLevel, type LevelLibraryStore } from './level-library'
-import { bedContext, createBedStore, DEFAULT_BED } from './bed'
-import { createProgramEditorStore, currentProgram, initialProgramEditorState } from './program-editor'
+import { bedContext, createBedStore, DEFAULT_BED, PATTERN_BED } from './bed'
+import {
+  createProgramEditorStore,
+  currentProgram,
+  initialProgramEditorState,
+  patternProgram,
+} from './program-editor'
 import type { ProgressStore } from './progress'
 import {
   emptyProgram,
@@ -28,12 +35,20 @@ export interface SandboxWorkspace {
   readonly sandbox: Sandbox
 }
 
+/** The kinds of sandbox projects: a program with a garden, an acceptor, a pattern (PD-081). */
+export type SandboxKind = 'mealy' | 'acceptor' | 'pattern'
+
 export interface Workspace {
   /** The sandbox shown under "Sandbox"; replaced when another project is opened. */
   readonly sandbox: StoreApi<SandboxWorkspace>
   openSandboxProject(id: string): void
   /** Starts an empty sandbox project (saved on its first change); returns its id. */
-  newSandboxProject(kind?: 'mealy' | 'acceptor'): string
+  newSandboxProject(kind?: SandboxKind): string
+  /**
+   * „Automat bauen“ (PD-081, concept §4.4): the block automaton of the sandbox pattern as a new
+   * acceptor project with jumps, opened at once; its id, or undefined while the pattern does not parse.
+   */
+  automatonFromPattern(): string | undefined
   levelSession(levelId: string): LevelSession
   dropLevelSession(levelId: string): void
   /** Forgets every level session (programs, results, debugger), e.g. after "Lernpfad zurücksetzen". */
@@ -88,19 +103,23 @@ export function createWorkspace(deps: WorkspaceDeps): Workspace {
   }
 
   /** Builds a sandbox for a project id (stored or new) and saves it on every change. */
-  function buildSandbox(id: string, kind: 'mealy' | 'acceptor' = 'mealy'): SandboxWorkspace {
+  function buildSandbox(id: string, kind: SandboxKind = 'mealy'): SandboxWorkspace {
     disconnectSandbox()
     const stored = projects.getState().projects[id]
-    const bedState =
-      stored?.acceptor ?? (stored === undefined && kind === 'acceptor' ? DEFAULT_BED : undefined)
+    const newBed = kind === 'acceptor' ? DEFAULT_BED : kind === 'pattern' ? PATTERN_BED : undefined
+    const bedState = stored?.acceptor ?? (stored === undefined ? newBed : undefined)
     const bed = bedState === undefined ? undefined : createBedStore(bedState)
+    const newProgram = (context: ReturnType<typeof bedContext>) =>
+      kind === 'pattern'
+        ? programEditorStateFrom(patternProgram('', context), context)
+        : initialProgramEditorState(context)
     const sandbox =
       bed !== undefined
         ? createSandbox(
             createWorldEditorStore(),
             createProgramEditorStore(
               stored === undefined
-                ? initialProgramEditorState(bedContext(bed.getState()))
+                ? newProgram(bedContext(bed.getState()))
                 : programEditorStateFrom(programFromProject(stored), bedContext(bed.getState())),
             ),
             bed,
@@ -242,6 +261,30 @@ export function createWorkspace(deps: WorkspaceDeps): Workspace {
     newSandboxProject: (kind = 'mealy') => {
       const id = newProjectId()
       sandboxStore.setState(buildSandbox(id, kind), true)
+      return id
+    },
+    automatonFromPattern: () => {
+      const { sandbox } = sandboxStore.getState()
+      const bed = sandbox.bed?.getState()
+      const pattern = currentProgram(sandbox.program.getState()).pattern
+      if (bed === undefined || pattern === undefined) return undefined
+      const parsed = parsePatternText(pattern, bed.alphabet)
+      if (!parsed.ok) return undefined
+      const id = newProjectId()
+      projects.getState().upsert(
+        projectDocument({
+          id,
+          title: t('pattern.sandbox.builtTitle', { pattern }),
+          program: { automaton: blockAutomaton(parsed.node), layout: {} },
+          acceptor: {
+            alphabet: bed.alphabet,
+            stage: stageOfTrap('optional'),
+            word: bed.word,
+            nondeterminism: 'jumps',
+          },
+        }),
+      )
+      workspace.openSandboxProject(id)
       return id
     },
     levelSession: (levelId) => {

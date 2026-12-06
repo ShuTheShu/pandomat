@@ -59,6 +59,12 @@
     "automaton": {
       "$ref": "automaton-v1.schema.json"
     },
+    "pattern": {
+      "description": "„Muster schreiben“ (PD-081): the learner's pattern, possibly unfinished; automaton is its position automaton when it parses.",
+      "type": "string",
+      "maxLength": 40,
+      "pattern": "^[LBW|*()]*$"
+    },
     "start": {
       "description": "„Baue weiter“: the start program this level project began with (ADR-097); locks compare against it.",
       "$ref": "automaton-v1.schema.json"

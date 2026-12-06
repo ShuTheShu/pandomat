@@ -259,6 +259,10 @@
       "title": "Kein Ja-Zustand",
       "detail": "Kein erreichbarer Zustand sagt Ja. Dein Automat sagt deshalb immer Nein."
     },
+    "PATTERN_INCOMPLETE": {
+      "title": "Muster noch nicht fertig",
+      "detail": "{reason} Erst wenn das Muster fertig ist, kann der Panda es lesen."
+    },
     "AUTOMATON_KIND_MISMATCH": {
       "title": "Programm passt nicht zum Level",
       "detail": "Akzeptor und gewöhnliches Programm sind verschiedene Arten. Dieses Level braucht die andere Art."
@@ -319,6 +323,10 @@
       "title": "Zu viele Zustände",
       "detail": "Dein Programm hat {actual} Zustände. Erlaubt sind höchstens {max}. Fasse Zustände zusammen."
     },
+    "PATTERN_LANGUAGE_DIFFERS": {
+      "title": "Muster passt noch nicht genau",
+      "detail": "Dein Muster und die Sprache sind bei {word} verschieden."
+    },
     "READ_ONLY_PROGRAM": {
       "title": "Nur zum Lesen",
       "detail": "Dieses Programm kannst du hier nur lesen, nicht ändern."
@@ -334,7 +342,7 @@
     "worldEditorLink": "Sandbox öffnen",
     "unknownRoute": "Diese Seite gibt es nicht. Du bist wieder auf der Startseite.",
     "learnHeading": "Lernen",
-    "learnText": "Drei Gartenwege, Level für Level: In Pfad 1 steuerst und programmierst du den Panda, in Pfad 2 lernst du, was Automaten alles können, in Pfad 3 ist ein Automat in mehreren Zuständen gleichzeitig. Tipps helfen, wenn du nicht weiterkommst.",
+    "learnText": "Vier Gartenwege, Level für Level: In Pfad 1 steuerst und programmierst du den Panda, in Pfad 2 lernst du, was Automaten alles können, in Pfad 3 ist ein Automat in mehreren Zuständen gleichzeitig, in Pfad 4 liest und schreibst du Muster. Tipps helfen, wenn du nicht weiterkommst.",
     "learnLink": "Lernpfad öffnen",
     "continue": "Weiterspielen: Level {n} „{title}“",
     "start": "Los geht's: Level {n} „{title}“",
@@ -769,11 +777,27 @@
         "statesAfter": "In welchen Zuständen sind die Läufe?",
         "runCount": "Wie viele Läufe gibt es?"
       }
+    },
+    "pattern": {
+      "role": "Muster",
+      "none": "Kein Muster",
+      "write": "Muster schreiben lassen",
+      "given": "Muster neben der Aufgabe zeigen",
+      "reference": "Lösungsmuster",
+      "besideTask": "Gezeigtes Muster",
+      "writeNote": "Die Lernenden schreiben ein Muster. Es ist richtig, wenn es auf genau dieselben Wörter passt wie dein Lösungsmuster. Die Beispielwörter müssen zu deinem Muster passen.",
+      "givenNote": "Das Muster steht neben der Aufgabe; die Lernenden bauen einen Automaten dazu. Die Beispielwörter müssen zum Muster passen.",
+      "showInstead": "Muster statt Automat zeigen",
+      "shown": "Gezeigtes Muster",
+      "shownN": "Muster {n}",
+      "letters": "Buchstaben: B Bambus, L Lücke, | oder, * beliebig oft, ( und ) Klammern.",
+      "lettersColours": "Buchstaben: L Lücke, B grün, W golden, | oder, * beliebig oft, ( und ) Klammern.",
+      "unknown": "Im Muster gehen nur diese Buchstaben und Zeichen."
     }
   },
   "learn": {
     "heading": "Lernen",
-    "intro": "Drei Lernpfade führen durch den Garten, jeder schwerer als der davor: Pfad 1 ist der Anfang, Pfad 2 und Pfad 3 kommen am besten danach. Vor neuen Dingen steht eine Einführung mit Buch-Symbol, danach kommt das Level mit der Aufgabe. Abzweigungen mit Puzzleteil sind freiwillige Knobel-Level. Alle Level sind jederzeit offen.",
+    "intro": "Vier Lernpfade führen durch den Garten: Pfad 1 ist der Anfang, Pfad 2, Pfad 3 und Pfad 4 kommen am besten danach, in dieser Reihenfolge. Vor neuen Dingen steht eine Einführung mit Buch-Symbol, danach kommt das Level mit der Aufgabe. Abzweigungen mit Puzzleteil sind freiwillige Knobel-Level. Alle Level sind jederzeit offen.",
     "restartIntro": "Rundgang: So funktioniert die Hilfe",
     "pathHeading": "Pfad {n}: {title}",
     "legend": {
@@ -905,8 +929,8 @@
       "proNote": "Die Meisterklasse: Das lernen viele erst in der Oberstufe oder im Studium. Wenn es schwer ist, ist das ganz normal."
     },
     "pathNotice": {
-      "title": "Pfad {n} ist die schwerste Strecke",
-      "text": "Hier ist ein Automat in mehreren Zuständen gleichzeitig. Das lernen viele erst in der Oberstufe oder im Studium. Am besten schaffst du vorher Pfad {before}.",
+      "title": "Pfad {n} gehört zur Meisterklasse",
+      "text": "Das lernen viele erst in der Oberstufe oder im Studium. Am besten schaffst du vorher Pfad {before}.",
       "look": "Trotzdem anschauen",
       "back": "Zu Pfad {before}"
     },
@@ -1303,7 +1327,8 @@
       "clear": "Wort leeren",
       "bed": "Beet",
       "newMealy": "Neues Programm mit Garten",
-      "newAcceptor": "Neuer Akzeptor mit Wort"
+      "newAcceptor": "Neuer Akzeptor mit Wort",
+      "newPattern": "Neues Muster mit Wort"
     },
     "views": {
       "label": "Regeln anzeigen",
@@ -1530,7 +1555,9 @@
         "trap": "Falle",
         "stateColumn": "Zustand"
       },
-      "runsCaption": "Alle Läufe für „{word}“"
+      "runsCaption": "Alle Läufe für „{word}“",
+      "patternStart": "Am Anfang",
+      "patternAfter": "Nach „{word}“"
     },
     "eyebrowInPath": "Einführung vor Level {n} in Pfad {path}"
   },
@@ -1777,6 +1804,68 @@
       "many": "… und mehr als {n} weitere Läufe",
       "empty": "Noch kein Lauf probiert. Jeder Lauf, den du zu Ende spielst, kommt hier hinein.",
       "manyTotal": "Mehr als {total} Läufe · bis Zeichen {step}"
+    }
+  },
+  "pattern": {
+    "startState": "Anfang",
+    "label": "Muster",
+    "empty": "Noch leer",
+    "spoken": "Muster: {tokens}",
+    "token": {
+      "or": "oder",
+      "star": "beliebig oft",
+      "open": "Klammer auf",
+      "close": "Klammer zu"
+    },
+    "tileNumber": "Stelle {n}",
+    "given": {
+      "heading": "Gegebenes Muster",
+      "note": "Baue einen Automaten, der auf genau dieselben Wörter passt."
+    },
+    "editor": {
+      "heading": "Dein Muster",
+      "row": "Dein Muster, Schreibmarke nach {n} von {total} Teilen",
+      "palette": "Muster bauen",
+      "or": "oder",
+      "star": "beliebig oft",
+      "open": "Klammer auf",
+      "close": "Klammer zu",
+      "delete": "Löschen",
+      "left": "Schreibmarke nach links",
+      "right": "Schreibmarke nach rechts",
+      "keys": "Tasten: B Bambus, L Lücke, | oder, * beliebig oft, ( und ), Pfeiltasten, Rücktaste.",
+      "keysColours": "Tasten: L Lücke, B grün, W golden, | oder, * beliebig oft, ( und ), Pfeiltasten, Rücktaste."
+    },
+    "error": {
+      "empty": "Das Muster ist noch leer.",
+      "missingBeforeOr": "Vor „oder“ fehlt etwas.",
+      "missingAfterOr": "Nach „oder“ fehlt etwas.",
+      "starWithoutOperand": "„beliebig oft“ braucht etwas davor.",
+      "emptyBrackets": "Zwischen den Klammern fehlt etwas.",
+      "unclosed": "Eine Klammer ist nicht geschlossen.",
+      "unopened": "Hier ist eine Klammer zu viel geschlossen.",
+      "symbolNotInAlphabet": "Dieses Zeichen gibt es in den Beeten nicht.",
+      "tooLong": "Das Muster ist zu lang: höchstens 40 Teile."
+    },
+    "lit": "Leuchtet: {tiles}",
+    "litNone": "Keine Stelle leuchtet.",
+    "differs": {
+      "fits": "Dein Muster passt auf {word} – das Wort gehört aber nicht zur Sprache.",
+      "misses": "Zur Sprache gehört {word}, aber dein Muster passt nicht darauf.",
+      "tryWord": "Dieses Wort ausprobieren",
+      "emptyWord": "das leere Wort"
+    },
+    "namedHeading": "Muster von {name}",
+    "sandbox": {
+      "fitting": "Diese Wörter passen",
+      "fittingNote": "Alle Wörter bis zur Länge {n}, die kürzesten zuerst. Tippe ein Wort an, um es im Beet auszuprobieren.",
+      "fittingNone": "Bis zur Länge {n} passt kein Wort.",
+      "fittingNotReady": "Erst wenn das Muster fertig ist, stehen hier die passenden Wörter.",
+      "fittingMore": "… und {n} weitere Wörter.",
+      "tryWord": "{word} im Beet ausprobieren",
+      "build": "Automat bauen",
+      "buildNote": "Baut aus dem Muster einen Automaten mit Sprüngen, Baustein für Baustein, und öffnet ihn als neues Projekt.",
+      "builtTitle": "Automat aus Muster {pattern}"
     }
   }
 }

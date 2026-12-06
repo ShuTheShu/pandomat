@@ -160,6 +160,21 @@ export interface NfaCases {
 /** fixtures/golden/nfa-cases.json (PD-079). */
 export const nfaCases = (): NfaCases => load('fixtures/golden/nfa-cases.json') as NfaCases
 
+/** fixtures/golden/pattern-cases.json (PD-081): words that fit a pattern and errors of broken ones. */
+export interface PatternCase {
+  readonly id: string
+  readonly pattern: string
+  readonly alphabet: readonly WordSymbol[]
+  readonly fits?: readonly Word[]
+  readonly misses?: readonly Word[]
+  readonly error?: { readonly code: string; readonly at: number }
+}
+export interface PatternCases {
+  readonly format: 'pandomat-golden-pattern-cases'
+  readonly cases: readonly PatternCase[]
+}
+export const patternCases = (): PatternCases => load('fixtures/golden/pattern-cases.json') as PatternCases
+
 /** An automaton or the name of an entry of `automata` in task-cases.json. */
 export type AutomatonRef = Automaton | string
 

@@ -18,6 +18,15 @@ const buildAcceptorLevels = acceptorLevels.filter((l) => taskType(l) === 'build'
 const wordLevels = acceptorLevels.filter((l) => (l.acceptor?.words.length ?? 0) > 0)
 const count = (w: Word, s: string) => w.filter((x) => x === s).length
 const secondLast = (w: Word) => w.length >= 2 && w.at(-2) === 'pink'
+const endsGapBamboo = (w: Word) => wordKey(w.slice(-2)) === 'none,pink'
+const gapsThenBamboo = (w: Word) =>
+  !w.slice(Math.max(0, w.indexOf('pink'))).includes('none') || !w.includes('pink')
+const bambooGapPieces = (w: Word) =>
+  w.length % 2 === 0 && w.every((s, i) => s === (i % 2 === 0 ? 'pink' : 'none'))
+const is =
+  (...keys: string[]) =>
+  (w: Word) =>
+    keys.includes(wordKey(w))
 
 /** The languages as the descriptions state them. */
 const LANGUAGES: Readonly<Record<string, (w: Word) => boolean>> = {
@@ -67,6 +76,20 @@ const LANGUAGES: Readonly<Record<string, (w: Word) => boolean>> = {
   'L84-entweder-oder-ohne-spruenge': (w) => !w.includes('none') || count(w, 'pink') % 2 === 0,
   'L85-hintereinander-ohne-spruenge': (w) => count(w, 'pink') % 2 === 0 || w.at(-1) === 'pink',
   'L86-direkt-zum-dea': (w) => !w.includes('none') || count(w, 'pink') % 2 === 0,
+  // Path 4 (PD-081): reading patterns, writing them, and building their automata.
+  'L87-bambus-dann-luecke': is('pink,none'),
+  'L88-das-eine-oder-das-andere': is('pink', 'none,none'),
+  'L89-beliebig-oft': (w) => w[0] === 'none' && w.slice(1).every((s) => s === 'pink'),
+  'L92-nur-bambus-als-muster': (w) => !w.includes('none'),
+  'L93-erst-luecken-dann-bambus-als-muster': gapsThenBamboo,
+  'L94-endet-mit-luecke-bambus-als-muster': endsGapBamboo,
+  'L95-immer-wieder-bambus-luecke-als-muster': bambooGapPieces,
+  'L96-gerade-viele-bambusse-als-muster': (w) => count(w, 'pink') % 2 === 0,
+  'L97-ein-baustein-pro-zeichen': is('pink,none'),
+  'L98-oder-mit-zwei-spruengen': is('pink', 'none,none'),
+  'L99-beliebig-oft-mit-sprung-zurueck': bambooGapPieces,
+  'L100-alles-zusammen': endsGapBamboo,
+  'L101-vom-automaten-zum-muster': (w) => w.every((s, i) => s !== 'pink' || w[i + 1] === 'none'),
 }
 
 /** The languages of the two acceptors of a distinguish level, as its description states them. */
@@ -74,6 +97,8 @@ const DISTINGUISH_LANGUAGES: Readonly<Record<string, readonly [(w: Word) => bool
   {
     'L63-gleich-oder-verschieden': [(w) => count(w, 'pink') === 2, (w) => count(w, 'pink') >= 2],
     'L73-zwei-automaten-eine-sprache': [secondLast, secondLast],
+    'L90-klammern': [bambooGapPieces, (w) => w[0] === 'pink' && w.slice(1).every((s) => s === 'none')],
+    'L91-gleich-oder-verschieden': [() => true, () => true],
   }
 
 function reference(level: Level): Automaton {
@@ -145,6 +170,8 @@ describe('built-in acceptor levels', () => {
       const twice = new Set(reads).size < reads.length
       const jumps = reading.length < given.transitions.length
       const learner = acceptorContextOf(level)?.nondeterminism
+      // „Vom Automaten zum Muster“ (PD-081): the learner writes a pattern for any automaton.
+      if (level.acceptor?.writePattern !== undefined) return
       if (learner === undefined) expect(twice || jumps, level.id).toBe(true)
       else {
         expect(learner).toBe('nextStates')
@@ -192,7 +219,7 @@ describe('built-in acceptor levels', () => {
     }
     // „Nur Bambus“ starts „Ohne Falle“; chapter 10 begins „Mit Falle“ once more and then drops it.
     // In path 3 the conversions to one next state per symbol are „Mit Falle“ (chapter 3 and 5.K), the
-    // automata with several next states or jumps „Ohne Falle“.
+    // automata with several next states or jumps „Ohne Falle“. Path 4 is „Ohne Falle“ throughout.
     expect(changes).toEqual([
       'L39-nur-blueten',
       'L43-eine-weisse-dabei',
@@ -200,6 +227,7 @@ describe('built-in acceptor levels', () => {
       'L74-aus-mengen-werden-zustaende',
       'L78-erst-luecken-dann-bambus',
       'L86-direkt-zum-dea',
+      'L87-bambus-dann-luecke',
     ])
   })
 })

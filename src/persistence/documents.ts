@@ -41,6 +41,8 @@ export interface ProjectDocument {
     readonly word: Word
   }
   readonly automaton: Automaton
+  /** „Muster schreiben“ level projects (PD-081): the learner's pattern; `automaton` is derived from it. */
+  readonly pattern?: string
   /** „Baue weiter“ level projects: the start program the learner began with (ADR-097). */
   readonly start?: Automaton
   /** „Was passiert?“ level projects: the learner's answers by question id (ADR-098). */

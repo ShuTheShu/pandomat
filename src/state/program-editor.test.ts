@@ -3,6 +3,8 @@
 import { describe, expect, it } from 'vitest'
 import { createAcceptor } from '../core/automaton-commands'
 import { LIMITS } from '../core/limits'
+import { nfaVerdict } from '../core/nfa'
+import { PATTERN_START } from '../core/pattern'
 import type { Automaton } from '../core/types'
 import {
   createProgramEditorStore,
@@ -11,6 +13,7 @@ import {
   defaultStateName,
   initialProgramEditorState,
   layoutOf,
+  patternProgram,
   programUndoAvailable,
   type ProgramDocument,
 } from './program-editor'
@@ -273,5 +276,58 @@ describe('acceptor table (PD-012)', () => {
         .map((t) => t.conditions.blossomKind)
         .sort(),
     ).toEqual(['none', 'pink'])
+  })
+})
+
+describe('„Muster schreiben“ (PD-081)', () => {
+  const context = { alphabet: ['none', 'pink'], trap: 'optional', nondeterminism: 'nextStates' } as const
+
+  it('a pattern edit commits the pattern with its position automaton as one undo step', () => {
+    const store = createProgramEditorStore(programEditorStateFrom(patternProgram('', context), context))
+    const s = () => store.getState()
+    expect(currentAutomaton(s()).states.map((st) => st.id)).toEqual([PATTERN_START])
+    expect(nfaVerdict(currentAutomaton(s()), [])).toBe('reject')
+    s().setPattern('(B')
+    expect(currentProgram(s()).pattern).toBe('(B')
+    expect(currentAutomaton(s()).states).toHaveLength(1)
+    s().setPattern('(BL)*')
+    expect(currentAutomaton(s()).states.map((st) => st.name)).toEqual(['Anfang', '1', '2'])
+    expect(nfaVerdict(currentAutomaton(s()), ['pink', 'none'])).toBe('accept')
+    s().setPattern('(BL)*')
+    s().undo()
+    expect(currentProgram(s()).pattern).toBe('(B')
+    s().redo()
+    expect(currentProgram(s()).pattern).toBe('(BL)*')
+  })
+
+  it('a symbol outside the alphabet never runs, and a read-only pattern refuses edits', () => {
+    const store = createProgramEditorStore(programEditorStateFrom(patternProgram('BW', context), context))
+    expect(currentAutomaton(store.getState()).states).toHaveLength(1)
+    const locked = createProgramEditorStore({
+      ...programEditorStateFrom(patternProgram('B', context), context),
+      readOnly: true,
+    })
+    locked.getState().setPattern('L')
+    expect(locked.getState().rejection?.code).toBe('READ_ONLY_PROGRAM')
+    expect(currentProgram(locked.getState()).pattern).toBe('B')
+  })
+
+  it('a new alphabet derives every version of the pattern again, so undo finds matching automata', () => {
+    const store = createProgramEditorStore(programEditorStateFrom(patternProgram('', context), context))
+    const s = () => store.getState()
+    s().setPattern('BW')
+    s().setPattern('W*')
+    expect(currentAutomaton(s()).states).toHaveLength(1)
+    s().setAcceptorContext({ ...context, alphabet: ['none', 'pink', 'white'] })
+    expect(nfaVerdict(currentAutomaton(s()), ['white', 'white'])).toBe('accept')
+    s().undo()
+    expect(nfaVerdict(currentAutomaton(s()), ['pink', 'white'])).toBe('accept')
+    s().setAcceptorContext(context)
+    expect(currentAutomaton(s()).states).toHaveLength(1)
+    // A program without a pattern keeps its versions as they are.
+    const plain = createProgramEditorStore()
+    const before = plain.getState().history
+    plain.getState().setAcceptorContext(context)
+    expect(plain.getState().history).toBe(before)
   })
 })

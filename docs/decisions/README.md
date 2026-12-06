@@ -43,7 +43,7 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 037 | [At most one action per rule](ADR-037-one-action-per-rule-and-unambiguous-tasks.md) | Superseded by ADR-091 |
 | 038 | [Scrolling the page takes precedence over zooming world and diagram](ADR-038-scroll-zoom-debugger-dock-path-and-help.md) | Accepted |
 | 039 | [Automatic layout of the state diagram](ADR-039-automatic-graph-layout.md) | Accepted |
-| 040 | [The acceptor is a restricted automaton of the same engine](ADR-040-acceptors-help-stages-and-blossom-kinds.md) | Accepted, amended by ADR-135 |
+| 040 | [The acceptor is a restricted automaton of the same engine](ADR-040-acceptors-help-stages-and-blossom-kinds.md) | Accepted, amended by ADR-135 and ADR-136 |
 | 041 | [Step-by-step guides that check the program and follow the run](ADR-041-step-by-step-guides.md) | Accepted (amended by ADR-123) |
 | 042 | [Local profiles – one IndexedDB database per profile](ADR-042-local-profiles.md) | Accepted |
 | 043 | [„Level neu beginnen“ (Restart level) resets one level as if it had never been opened](ADR-043-help-while-testing-and-level-restart.md) | Accepted |
@@ -138,7 +138,8 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 132 | [Acceptor rules in two views, chosen in the acceptor help store](ADR-132-acceptor-rule-views.md) | Accepted, amended by ADR-133 |
 | 133 | [Three rule views in a profile store, and the level rule „Mit Falle“ / „Ohne Falle“](ADR-133-acceptor-views-and-level-rule.md) | Accepted, amended by ADR-135 |
 | 134 | [Two learning paths in `learn-path.json`, numbered and ended per path](ADR-134-two-learning-paths.md) | Accepted |
-| 135 | [Nondeterministic acceptors as sets of states, with chosen runs as input](ADR-135-nondeterministic-acceptors.md) | Accepted |
+| 135 | [Nondeterministic acceptors as sets of states, with chosen runs as input](ADR-135-nondeterministic-acceptors.md) | Accepted, amended by ADR-136 |
+| 136 | [Patterns as a small language of the core, run on the acceptor engine](ADR-136-patterns.md) | Accepted |
 
 ## How to write an ADR
 

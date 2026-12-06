@@ -11,7 +11,8 @@ import {
   type ProgramEditorStoreApi,
   type SimulationStoreApi,
 } from '../../state/hooks'
-import { currentAutomaton } from '../../state/program-editor'
+import { currentAutomaton, currentProgram } from '../../state/program-editor'
+import type { SandboxKind } from '../../state/workspace'
 import { Icon } from '../icons'
 import { symbolLabel, TRAP_LABELS } from '../program/acceptor-labels'
 import { stateName } from '../program/labels'
@@ -32,6 +33,8 @@ export function BedPanel({ bed, program, simulation, foldDetails = false }: Prop
   const trap = useBed(bed, (s) => trapOfStage(s.stage))
   const nondeterminism = useBed(bed, (s) => s.nondeterminism)
   const automaton = useProgramEditor(program, currentAutomaton)
+  // A pattern runs as an automaton with several next states (PD-081): kind and rule are fixed.
+  const isPattern = useProgramEditor(program, (s) => currentProgram(s).pattern !== undefined)
   const b = () => bed.getState()
   return (
     <div className="bed-panel">
@@ -50,42 +53,46 @@ export function BedPanel({ bed, program, simulation, foldDetails = false }: Prop
               <option value="colours">{t('acceptor.editor.alphabetColours')}</option>
             </select>
           </label>
-          <label className="field inline-field">
-            <span>{t('acceptor.rule.kinds')}</span>
-            <select
-              value={nondeterminism ?? 'deterministic'}
-              onChange={(e) => {
-                b().setNondeterminism(NONDETERMINISMS.find((x) => x === e.target.value))
-              }}
-            >
-              <option value="deterministic">{t('acceptor.rule.deterministic')}</option>
-              {NONDETERMINISMS.map((x) => (
-                <option key={x} value={x}>
-                  {t(x === 'nextStates' ? 'acceptor.rule.nextStates' : 'acceptor.rule.jumps')}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="field inline-field">
-            <span>{t('acceptor.rule.label')}</span>
-            <select
-              value={trap}
-              disabled={nondeterminism !== undefined}
-              aria-describedby={nondeterminism === undefined ? undefined : 'bed-trap-fixed'}
-              onChange={(e) => {
-                const next = ACCEPTOR_TRAPS.find((x) => x === e.target.value)
-                if (next !== undefined) b().setTrap(next)
-              }}
-            >
-              {ACCEPTOR_TRAPS.map((x) => (
-                <option key={x} value={x}>
-                  {t(TRAP_LABELS[x])}
-                </option>
-              ))}
-            </select>
-          </label>
+          {!isPattern && (
+            <label className="field inline-field">
+              <span>{t('acceptor.rule.kinds')}</span>
+              <select
+                value={nondeterminism ?? 'deterministic'}
+                onChange={(e) => {
+                  b().setNondeterminism(NONDETERMINISMS.find((x) => x === e.target.value))
+                }}
+              >
+                <option value="deterministic">{t('acceptor.rule.deterministic')}</option>
+                {NONDETERMINISMS.map((x) => (
+                  <option key={x} value={x}>
+                    {t(x === 'nextStates' ? 'acceptor.rule.nextStates' : 'acceptor.rule.jumps')}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          {!isPattern && (
+            <label className="field inline-field">
+              <span>{t('acceptor.rule.label')}</span>
+              <select
+                value={trap}
+                disabled={nondeterminism !== undefined}
+                aria-describedby={nondeterminism === undefined ? undefined : 'bed-trap-fixed'}
+                onChange={(e) => {
+                  const next = ACCEPTOR_TRAPS.find((x) => x === e.target.value)
+                  if (next !== undefined) b().setTrap(next)
+                }}
+              >
+                {ACCEPTOR_TRAPS.map((x) => (
+                  <option key={x} value={x}>
+                    {t(TRAP_LABELS[x])}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
         </div>
-        {nondeterminism !== undefined && (
+        {nondeterminism !== undefined && !isPattern && (
           <p id="bed-trap-fixed" className="muted">
             {t('acceptor.rule.trapFixed')}
           </p>
@@ -140,8 +147,8 @@ export function BedPanel({ bed, program, simulation, foldDetails = false }: Prop
   )
 }
 
-/** "Neues Programm" or "Neuer Akzeptor" in the sandbox. */
-export function NewSandboxButtons({ onNew }: { readonly onNew: (kind: 'mealy' | 'acceptor') => void }) {
+/** "Neues Programm", "Neuer Akzeptor" or "Neues Muster" in the sandbox. */
+export function NewSandboxButtons({ onNew }: { readonly onNew: (kind: SandboxKind) => void }) {
   return (
     <div className="level-actions sandbox-new">
       <button
@@ -163,6 +170,16 @@ export function NewSandboxButtons({ onNew }: { readonly onNew: (kind: 'mealy' | 
       >
         <Icon name="word" />
         <span>{t('acceptor.sandbox.newAcceptor')}</span>
+      </button>
+      <button
+        type="button"
+        className="tool-button"
+        onClick={() => {
+          onNew('pattern')
+        }}
+      >
+        <Icon name="pencil" />
+        <span>{t('acceptor.sandbox.newPattern')}</span>
       </button>
     </div>
   )

@@ -5,6 +5,7 @@ import { normalizeAlphabet, stageOfTrap, wordKey, wordsUpTo } from './acceptor'
 import { canonicalJson, canonicalLevel } from './canonical'
 import { error, type Diagnostic, type DiagnosticCode } from './diagnostics'
 import { LIMITS } from './limits'
+import { parsePatternText, patternAutomaton } from './pattern'
 import {
   levelMode,
   SENSORS,
@@ -155,6 +156,18 @@ export function setTaskChoice(level: Level, choice: TaskChoice, program: Automat
     base.acceptor = acceptor
   }
   if (level.maxActionsPerRule !== undefined) base.maxActionsPerRule = level.maxActionsPerRule
+  // „Muster schreiben“ belongs to a plain build task, a pattern beside the task to build tasks (PD-081).
+  if (
+    base.acceptor !== undefined &&
+    ((choice !== 'build' && base.acceptor.writePattern !== undefined) ||
+      (!['build', 'fix', 'complete', 'continue'].includes(choice) &&
+        base.acceptor.givenPattern !== undefined))
+  ) {
+    const acceptor: Mutable<AcceptorSpec> = { ...base.acceptor }
+    if (choice !== 'build') delete acceptor.writePattern
+    if (!['build', 'fix', 'complete', 'continue'].includes(choice)) delete acceptor.givenPattern
+    base.acceptor = acceptor
+  }
   switch (choice) {
     case 'build':
       return base
@@ -179,17 +192,27 @@ export function setTaskChoice(level: Level, choice: TaskChoice, program: Automat
         level.task?.type === 'predict'
           ? level.task.questions
           : [{ id: 'q1', kind, ...(first === undefined ? {} : { testCaseId: first }) }]
-      return { ...base, task: { type: 'predict', program: predictProgramOf(level) ?? program, questions } }
+      const pattern = level.task?.type === 'predict' ? level.task.pattern : undefined
+      return {
+        ...base,
+        task: {
+          type: 'predict',
+          program: predictProgramOf(level) ?? program,
+          questions,
+          ...(pattern === undefined ? {} : { pattern }),
+        },
+      }
     }
     case 'distinguish': {
       const programs =
         level.task?.type === 'distinguish' ? level.task.programs : ([program, program] as const)
       const names = level.task?.type === 'distinguish' ? level.task.names : (['A', 'B'] as const)
+      const patterns = level.task?.type === 'distinguish' ? level.task.patterns : undefined
       const acceptor = base.acceptor === undefined ? undefined : { ...base.acceptor, words: [] }
       return {
         ...base,
         ...(acceptor === undefined ? {} : { acceptor }),
-        task: { type: 'distinguish', programs, names },
+        task: { type: 'distinguish', programs, names, ...(patterns === undefined ? {} : { patterns }) },
       }
     }
     case 'findRun': {
@@ -587,6 +610,61 @@ export function setGiven(level: Level, automaton: Automaton | undefined): Level 
     delete next.given
     return automaton === undefined ? next : { ...next, given: automaton }
   })
+}
+
+/** What a build level does with a pattern (PD-081): the learner writes one, or one stands beside the task. */
+export type BuildPatternRole = 'write' | 'given'
+
+/**
+ * The pattern of a build level (PD-081): „Muster schreiben“ (`writePattern`, which needs several next
+ * states „Ohne Falle“, the rules of the position automaton), a pattern beside the task
+ * (`givenPattern`), or none. The text is stored as it is; validation names a pattern that does not parse.
+ */
+export function setBuildPattern(level: Level, role: BuildPatternRole | undefined, text: string): Level {
+  return editSpec(level, (s) => {
+    const next: Mutable<AcceptorSpec> = { ...s }
+    delete next.writePattern
+    delete next.givenPattern
+    if (role === undefined) return next
+    if (role === 'given') return { ...next, givenPattern: text }
+    return { ...next, writePattern: text, nondeterminism: 'nextStates', stage: stageOfTrap('optional') }
+  })
+}
+
+/**
+ * „Passt das Wort?“ and „Gleich oder verschieden?“ with patterns (PD-081): the level shows the
+ * patterns, and the given programs become their position automata (start called `startName`). A
+ * predict task takes the first pattern, a comparison both. A pattern that does not parse changes
+ * nothing; `undefined` shows the programs again and keeps them. Position automata may have several
+ * next states, so a deterministic level gets „Mehrere Folgezustände“.
+ */
+export function setTaskPatterns(
+  level: Level,
+  patterns: readonly [string, string] | readonly [string] | undefined,
+  startName: string,
+): Level {
+  const task = level.task
+  if (task?.type !== 'predict' && task?.type !== 'distinguish')
+    throw new Error(`setTaskPatterns: ${level.id} shows no programs`)
+  if (patterns === undefined) {
+    const next: Mutable<typeof task> = { ...task }
+    if (next.type === 'predict') delete next.pattern
+    else delete next.patterns
+    return { ...level, task: next }
+  }
+  const alphabet = level.acceptor?.alphabet
+  const automata = patterns.map((p) => {
+    const parsed = parsePatternText(p, alphabet)
+    return parsed.ok ? patternAutomaton(parsed.node, startName) : undefined
+  })
+  const [first, second] = automata
+  const [p0, p1] = patterns
+  if (first === undefined || automata.includes(undefined)) return level
+  const withRuns =
+    level.acceptor?.nondeterminism === undefined ? setNondeterminism(level, 'nextStates') : level
+  if (task.type === 'predict') return { ...withRuns, task: { ...task, program: first, pattern: p0 } }
+  if (second === undefined || p1 === undefined) return level
+  return { ...withRuns, task: { ...task, programs: [first, second], patterns: [p0, p1] } }
 }
 
 /** „Mit Falle“ or „Ohne Falle“ (PD-076), stored as `stage` (ADR-133). */

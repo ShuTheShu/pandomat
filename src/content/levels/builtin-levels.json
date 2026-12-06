@@ -15597,6 +15597,1687 @@
         "Von dieser Menge geht es bei Bambus zu „nur Bambus, ungerade“ und bei Lücke zu „gerade“.",
         "Fünf Mengen reichen. Eine Menge sagt Ja, wenn „nur Bambus“ oder „gerade“ dabei ist."
       ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "id": "L87-bambus-dann-luecke",
+      "revision": 1,
+      "metadata": {
+        "title": "Bambus, dann Lücke",
+        "description": "Ein Muster beschreibt eine Sprache ganz kurz. Dieses Muster passt nur auf ein Wort: erst Bambus, dann Lücke. Sag vorher: Passt das Wort? Danach siehst du, welche Stelle beim Lesen leuchtet.",
+        "difficulty": 1,
+        "story": "Ein Muster ist wie ein Steckbrief für Wörter.",
+        "author": "Pandomat",
+        "tags": ["muster", "vorhersage"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "nondeterminism": "nextStates",
+        "runView": "all",
+        "words": [
+          {
+            "id": "w1",
+            "word": ["pink", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": ["pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w3",
+            "word": ["none", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w4",
+            "word": ["pink", "none", "none"],
+            "expected": "reject"
+          }
+        ]
+      },
+      "task": {
+        "type": "predict",
+        "pattern": "BL",
+        "program": {
+          "kind": "acceptor",
+          "startStateId": "start",
+          "states": [
+            {
+              "id": "start",
+              "name": "Anfang",
+              "selectedSensors": ["blossomKind"]
+            },
+            {
+              "id": "tile-0",
+              "name": "1",
+              "selectedSensors": ["blossomKind"]
+            },
+            {
+              "id": "tile-1",
+              "name": "2",
+              "selectedSensors": ["blossomKind"],
+              "accepting": true
+            }
+          ],
+          "transitions": [
+            {
+              "id": "rule-1",
+              "from": "start",
+              "to": "tile-0",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "rule-2",
+              "from": "tile-0",
+              "to": "tile-1",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            }
+          ]
+        },
+        "questions": [
+          {
+            "id": "v1",
+            "kind": "verdict",
+            "testCaseId": "w1"
+          },
+          {
+            "id": "v2",
+            "kind": "verdict",
+            "testCaseId": "w2"
+          },
+          {
+            "id": "v3",
+            "kind": "verdict",
+            "testCaseId": "w3"
+          },
+          {
+            "id": "v4",
+            "kind": "verdict",
+            "testCaseId": "w4"
+          }
+        ]
+      },
+      "hints": [
+        "Das Muster hat zwei Stellen: Bambus, dann Lücke.",
+        "Ein Wort passt nur, wenn es genau so lang ist wie das Muster.",
+        "Nur „Bambus, Lücke“ passt."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "id": "L88-das-eine-oder-das-andere",
+      "revision": 1,
+      "metadata": {
+        "title": "Das eine oder das andere",
+        "description": "Neu ist „oder“: Das Muster passt auf das, was davor steht, oder auf das, was danach steht. Sag vorher: Passt das Wort?",
+        "difficulty": 2,
+        "story": "Bambus oder zwei Lücken. Beides ist mir recht.",
+        "author": "Pandomat",
+        "tags": ["muster", "vorhersage"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "nondeterminism": "nextStates",
+        "runView": "all",
+        "words": [
+          {
+            "id": "w1",
+            "word": ["pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": ["none", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w3",
+            "word": ["pink", "none", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w4",
+            "word": ["none"],
+            "expected": "reject"
+          }
+        ]
+      },
+      "task": {
+        "type": "predict",
+        "pattern": "B|LL",
+        "program": {
+          "kind": "acceptor",
+          "startStateId": "start",
+          "states": [
+            {
+              "id": "start",
+              "name": "Anfang",
+              "selectedSensors": ["blossomKind"]
+            },
+            {
+              "id": "tile-0",
+              "name": "1",
+              "selectedSensors": ["blossomKind"],
+              "accepting": true
+            },
+            {
+              "id": "tile-2",
+              "name": "2",
+              "selectedSensors": ["blossomKind"]
+            },
+            {
+              "id": "tile-3",
+              "name": "3",
+              "selectedSensors": ["blossomKind"],
+              "accepting": true
+            }
+          ],
+          "transitions": [
+            {
+              "id": "rule-1",
+              "from": "start",
+              "to": "tile-0",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "rule-2",
+              "from": "start",
+              "to": "tile-2",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "rule-3",
+              "from": "tile-2",
+              "to": "tile-3",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            }
+          ]
+        },
+        "questions": [
+          {
+            "id": "v1",
+            "kind": "verdict",
+            "testCaseId": "w1"
+          },
+          {
+            "id": "v2",
+            "kind": "verdict",
+            "testCaseId": "w2"
+          },
+          {
+            "id": "v3",
+            "kind": "verdict",
+            "testCaseId": "w3"
+          },
+          {
+            "id": "v4",
+            "kind": "verdict",
+            "testCaseId": "w4"
+          }
+        ]
+      },
+      "hints": [
+        "Vor „oder“ steht Bambus. Danach stehen zwei Lücken.",
+        "Ein Wort passt, wenn es zu einer der beiden Seiten passt.",
+        "„Bambus“ und „Lücke, Lücke“ passen. Sonst nichts."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "id": "L89-beliebig-oft",
+      "revision": 1,
+      "metadata": {
+        "title": "Beliebig oft",
+        "description": "Neu ist „beliebig oft“: Was davor steht, darf sich wiederholen, so oft es will. Es darf auch ganz fehlen. Sag vorher: Passt das Wort?",
+        "difficulty": 2,
+        "story": "Bambus, so oft du willst – auch keinmal!",
+        "author": "Pandomat",
+        "tags": ["muster", "vorhersage"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "nondeterminism": "nextStates",
+        "runView": "all",
+        "words": [
+          {
+            "id": "w1",
+            "word": ["none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": ["none", "pink", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w3",
+            "word": ["pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w4",
+            "word": ["none", "pink", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w5",
+            "word": ["none", "none"],
+            "expected": "reject"
+          }
+        ]
+      },
+      "task": {
+        "type": "predict",
+        "pattern": "LB*",
+        "program": {
+          "kind": "acceptor",
+          "startStateId": "start",
+          "states": [
+            {
+              "id": "start",
+              "name": "Anfang",
+              "selectedSensors": ["blossomKind"]
+            },
+            {
+              "id": "tile-0",
+              "name": "1",
+              "selectedSensors": ["blossomKind"],
+              "accepting": true
+            },
+            {
+              "id": "tile-1",
+              "name": "2",
+              "selectedSensors": ["blossomKind"],
+              "accepting": true
+            }
+          ],
+          "transitions": [
+            {
+              "id": "rule-1",
+              "from": "start",
+              "to": "tile-0",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "rule-2",
+              "from": "tile-0",
+              "to": "tile-1",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "rule-3",
+              "from": "tile-1",
+              "to": "tile-1",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            }
+          ]
+        },
+        "questions": [
+          {
+            "id": "v1",
+            "kind": "verdict",
+            "testCaseId": "w1"
+          },
+          {
+            "id": "v2",
+            "kind": "verdict",
+            "testCaseId": "w2"
+          },
+          {
+            "id": "v3",
+            "kind": "verdict",
+            "testCaseId": "w3"
+          },
+          {
+            "id": "v4",
+            "kind": "verdict",
+            "testCaseId": "w4"
+          },
+          {
+            "id": "v5",
+            "kind": "verdict",
+            "testCaseId": "w5"
+          }
+        ]
+      },
+      "hints": [
+        "Das Wort beginnt mit genau einer Lücke.",
+        "Danach kommt nur noch Bambus, so viel es will.",
+        "Auch „Lücke“ allein passt: Bambus darf keinmal kommen."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "id": "L90-klammern",
+      "revision": 1,
+      "metadata": {
+        "title": "Klammern",
+        "description": "Mia und Ben haben ein Muster geschrieben. Die beiden sehen fast gleich aus. Nur die Klammern sind anders. Finde ein Wort, auf das nur eins der beiden Muster passt. Oder sag, dass sie immer dasselbe sagen.",
+        "difficulty": 2,
+        "story": "Was wiederholt sich hier eigentlich?",
+        "author": "Pandomat",
+        "tags": ["muster", "vergleichen"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "nondeterminism": "nextStates",
+        "words": []
+      },
+      "task": {
+        "type": "distinguish",
+        "names": ["Mia", "Ben"],
+        "programs": [
+          {
+            "kind": "acceptor",
+            "startStateId": "start",
+            "states": [
+              {
+                "id": "start",
+                "name": "Anfang",
+                "selectedSensors": ["blossomKind"],
+                "accepting": true
+              },
+              {
+                "id": "tile-1",
+                "name": "1",
+                "selectedSensors": ["blossomKind"]
+              },
+              {
+                "id": "tile-2",
+                "name": "2",
+                "selectedSensors": ["blossomKind"],
+                "accepting": true
+              }
+            ],
+            "transitions": [
+              {
+                "id": "rule-1",
+                "from": "start",
+                "to": "tile-1",
+                "conditions": {
+                  "blossomKind": "pink"
+                },
+                "actions": ["move"]
+              },
+              {
+                "id": "rule-2",
+                "from": "tile-1",
+                "to": "tile-2",
+                "conditions": {
+                  "blossomKind": "none"
+                },
+                "actions": ["move"]
+              },
+              {
+                "id": "rule-3",
+                "from": "tile-2",
+                "to": "tile-1",
+                "conditions": {
+                  "blossomKind": "pink"
+                },
+                "actions": ["move"]
+              }
+            ]
+          },
+          {
+            "kind": "acceptor",
+            "startStateId": "start",
+            "states": [
+              {
+                "id": "start",
+                "name": "Anfang",
+                "selectedSensors": ["blossomKind"]
+              },
+              {
+                "id": "tile-0",
+                "name": "1",
+                "selectedSensors": ["blossomKind"],
+                "accepting": true
+              },
+              {
+                "id": "tile-1",
+                "name": "2",
+                "selectedSensors": ["blossomKind"],
+                "accepting": true
+              }
+            ],
+            "transitions": [
+              {
+                "id": "rule-1",
+                "from": "start",
+                "to": "tile-0",
+                "conditions": {
+                  "blossomKind": "pink"
+                },
+                "actions": ["move"]
+              },
+              {
+                "id": "rule-2",
+                "from": "tile-0",
+                "to": "tile-1",
+                "conditions": {
+                  "blossomKind": "none"
+                },
+                "actions": ["move"]
+              },
+              {
+                "id": "rule-3",
+                "from": "tile-1",
+                "to": "tile-1",
+                "conditions": {
+                  "blossomKind": "none"
+                },
+                "actions": ["move"]
+              }
+            ]
+          }
+        ],
+        "patterns": ["(BL)*", "BL*"]
+      },
+      "hints": [
+        "Bei Mia wiederholt sich „Bambus, Lücke“ als Ganzes. Bei Ben nur die Lücke.",
+        "Bei „beliebig oft“ ist auch keinmal erlaubt.",
+        "Probier das leere Wort."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "id": "L91-gleich-oder-verschieden",
+      "revision": 1,
+      "metadata": {
+        "title": "Gleich oder verschieden?",
+        "description": "Mia und Ben haben wieder je ein Muster geschrieben. Passen die beiden auf dieselben Wörter? Finde ein Wort, auf das nur eins passt. Oder sag, dass sie immer dasselbe sagen.",
+        "difficulty": 3,
+        "story": "Zwei Muster, ein Unterschied? Ich bin Detektiv!",
+        "author": "Pandomat",
+        "tags": ["muster", "vergleichen"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "nondeterminism": "nextStates",
+        "words": []
+      },
+      "task": {
+        "type": "distinguish",
+        "names": ["Mia", "Ben"],
+        "programs": [
+          {
+            "kind": "acceptor",
+            "startStateId": "start",
+            "states": [
+              {
+                "id": "start",
+                "name": "Anfang",
+                "selectedSensors": ["blossomKind"],
+                "accepting": true
+              },
+              {
+                "id": "tile-1",
+                "name": "1",
+                "selectedSensors": ["blossomKind"],
+                "accepting": true
+              },
+              {
+                "id": "tile-3",
+                "name": "2",
+                "selectedSensors": ["blossomKind"],
+                "accepting": true
+              }
+            ],
+            "transitions": [
+              {
+                "id": "rule-1",
+                "from": "start",
+                "to": "tile-1",
+                "conditions": {
+                  "blossomKind": "pink"
+                },
+                "actions": ["move"]
+              },
+              {
+                "id": "rule-2",
+                "from": "start",
+                "to": "tile-3",
+                "conditions": {
+                  "blossomKind": "none"
+                },
+                "actions": ["move"]
+              },
+              {
+                "id": "rule-3",
+                "from": "tile-1",
+                "to": "tile-1",
+                "conditions": {
+                  "blossomKind": "pink"
+                },
+                "actions": ["move"]
+              },
+              {
+                "id": "rule-4",
+                "from": "tile-1",
+                "to": "tile-3",
+                "conditions": {
+                  "blossomKind": "none"
+                },
+                "actions": ["move"]
+              },
+              {
+                "id": "rule-5",
+                "from": "tile-3",
+                "to": "tile-1",
+                "conditions": {
+                  "blossomKind": "pink"
+                },
+                "actions": ["move"]
+              },
+              {
+                "id": "rule-6",
+                "from": "tile-3",
+                "to": "tile-3",
+                "conditions": {
+                  "blossomKind": "none"
+                },
+                "actions": ["move"]
+              }
+            ]
+          },
+          {
+            "kind": "acceptor",
+            "startStateId": "start",
+            "states": [
+              {
+                "id": "start",
+                "name": "Anfang",
+                "selectedSensors": ["blossomKind"],
+                "accepting": true
+              },
+              {
+                "id": "tile-1",
+                "name": "1",
+                "selectedSensors": ["blossomKind"],
+                "accepting": true
+              },
+              {
+                "id": "tile-3",
+                "name": "2",
+                "selectedSensors": ["blossomKind"],
+                "accepting": true
+              }
+            ],
+            "transitions": [
+              {
+                "id": "rule-1",
+                "from": "start",
+                "to": "tile-1",
+                "conditions": {
+                  "blossomKind": "pink"
+                },
+                "actions": ["move"]
+              },
+              {
+                "id": "rule-2",
+                "from": "start",
+                "to": "tile-3",
+                "conditions": {
+                  "blossomKind": "none"
+                },
+                "actions": ["move"]
+              },
+              {
+                "id": "rule-3",
+                "from": "tile-1",
+                "to": "tile-1",
+                "conditions": {
+                  "blossomKind": "pink"
+                },
+                "actions": ["move"]
+              },
+              {
+                "id": "rule-4",
+                "from": "tile-1",
+                "to": "tile-3",
+                "conditions": {
+                  "blossomKind": "none"
+                },
+                "actions": ["move"]
+              },
+              {
+                "id": "rule-5",
+                "from": "tile-3",
+                "to": "tile-1",
+                "conditions": {
+                  "blossomKind": "pink"
+                },
+                "actions": ["move"]
+              },
+              {
+                "id": "rule-6",
+                "from": "tile-3",
+                "to": "tile-3",
+                "conditions": {
+                  "blossomKind": "none"
+                },
+                "actions": ["move"]
+              }
+            ]
+          }
+        ],
+        "patterns": ["(B|L)*", "(B*L*)*"]
+      },
+      "hints": [
+        "Auf welche Wörter passt Mias Muster? Probier ein paar aus.",
+        "Mias Muster passt auf jedes Wort.",
+        "Bens Muster auch: Jedes Zeichen ist ein Stück „Bambus beliebig oft“ oder „Lücke beliebig oft“."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "id": "L92-nur-bambus-als-muster",
+      "revision": 1,
+      "metadata": {
+        "title": "Nur Bambus",
+        "description": "Jetzt schreibst du selbst ein Muster. Es soll genau auf die Wörter passen, in denen nur Bambus wächst. Auch das leere Wort gehört dazu. Du kennst die Sprache schon aus Pfad 2.",
+        "difficulty": 2,
+        "story": "Schreib mir ein Muster für Bambus pur!",
+        "author": "Pandomat",
+        "tags": ["muster", "schreiben"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "nondeterminism": "nextStates",
+        "writePattern": "B*",
+        "words": [
+          {
+            "id": "w1",
+            "word": [],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": ["pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w3",
+            "word": ["pink", "pink", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w4",
+            "word": ["none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w5",
+            "word": ["pink", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w6",
+            "word": ["none", "pink"],
+            "expected": "reject"
+          }
+        ]
+      },
+      "hints": [
+        "Bambus darf sich wiederholen, so oft es will.",
+        "Das leere Wort gehört dazu. Dafür reicht „beliebig oft“.",
+        "Bambus, dann „beliebig oft“."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "id": "L93-erst-luecken-dann-bambus-als-muster",
+      "revision": 1,
+      "metadata": {
+        "title": "Erst Lücken, dann Bambus",
+        "description": "Schreib ein Muster für die Wörter, in denen erst nur Lücken kommen und dann nur Bambus. Beide Teile dürfen leer sein. Du kennst die Sprache aus Pfad 3.",
+        "difficulty": 3,
+        "story": "Erst die Lücken, dann der Bambus. Wie schreibt man das?",
+        "author": "Pandomat",
+        "tags": ["muster", "schreiben"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "nondeterminism": "nextStates",
+        "writePattern": "L*B*",
+        "words": [
+          {
+            "id": "w1",
+            "word": [],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": ["none", "none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w3",
+            "word": ["pink", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w4",
+            "word": ["none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w5",
+            "word": ["pink", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w6",
+            "word": ["none", "pink", "none"],
+            "expected": "reject"
+          }
+        ]
+      },
+      "hints": [
+        "Das Muster hat zwei Teile hintereinander.",
+        "Jeder Teil darf sich wiederholen und darf fehlen.",
+        "Lücke beliebig oft, dann Bambus beliebig oft."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "id": "L94-endet-mit-luecke-bambus-als-muster",
+      "revision": 1,
+      "metadata": {
+        "title": "Endet mit Lücke, Bambus",
+        "description": "Schreib ein Muster für die Wörter, die mit „Lücke, Bambus“ enden. Vorher darf alles kommen. Du kennst die Sprache aus Pfad 3.",
+        "difficulty": 3,
+        "story": "Am Ende Lücke und Bambus. Was davor kommt, ist egal.",
+        "author": "Pandomat",
+        "tags": ["muster", "schreiben"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "nondeterminism": "nextStates",
+        "writePattern": "(B|L)*LB",
+        "words": [
+          {
+            "id": "w1",
+            "word": ["none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": ["pink", "none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w3",
+            "word": ["none", "none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w4",
+            "word": ["pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w5",
+            "word": ["none", "pink", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w6",
+            "word": [],
+            "expected": "reject"
+          }
+        ]
+      },
+      "hints": [
+        "Am Ende stehen Lücke und Bambus.",
+        "Davor darf jedes Zeichen kommen, beliebig oft.",
+        "„Bambus oder Lücke“ in Klammern, beliebig oft, dann Lücke, dann Bambus."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "id": "L95-immer-wieder-bambus-luecke-als-muster",
+      "revision": 1,
+      "metadata": {
+        "title": "Immer wieder Bambus, Lücke",
+        "description": "Schreib ein Muster für die Wörter aus lauter Stücken „Bambus, Lücke“. Auch das leere Wort gehört dazu.",
+        "difficulty": 3,
+        "story": "Bambus, Lücke, Bambus, Lücke … wie geht es kurz?",
+        "author": "Pandomat",
+        "tags": ["muster", "schreiben"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "nondeterminism": "nextStates",
+        "writePattern": "(BL)*",
+        "words": [
+          {
+            "id": "w1",
+            "word": [],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": ["pink", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w3",
+            "word": ["pink", "none", "pink", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w4",
+            "word": ["pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w5",
+            "word": ["none", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w6",
+            "word": ["pink", "none", "pink"],
+            "expected": "reject"
+          }
+        ]
+      },
+      "hints": [
+        "Das Stück „Bambus, Lücke“ wiederholt sich.",
+        "Was sich als Ganzes wiederholt, steht in Klammern.",
+        "Klammer auf, Bambus, Lücke, Klammer zu, beliebig oft."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "id": "L96-gerade-viele-bambusse-als-muster",
+      "revision": 1,
+      "metadata": {
+        "title": "Gerade viele Bambusse",
+        "description": "Schreib ein Muster für die Wörter mit einer geraden Zahl von Bambussen: keiner, zwei, vier … Lücken dürfen überall sein. Du kennst die Sprache aus Pfad 2.",
+        "difficulty": 4,
+        "story": "Immer zwei Bambusse zusammen – mit Lücken dazwischen.",
+        "author": "Pandomat",
+        "tags": ["muster", "schreiben"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "nondeterminism": "nextStates",
+        "writePattern": "L*(BL*BL*)*",
+        "words": [
+          {
+            "id": "w1",
+            "word": [],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": ["none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w3",
+            "word": ["pink", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w4",
+            "word": ["pink", "none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w5",
+            "word": ["none", "pink", "none", "none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w6",
+            "word": ["pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w7",
+            "word": ["none", "pink", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w8",
+            "word": ["pink", "pink", "pink"],
+            "expected": "reject"
+          }
+        ]
+      },
+      "hints": [
+        "Die Bambusse kommen immer zu zweit.",
+        "Ein Stück ist: Bambus, Lücken, Bambus, Lücken. Es wiederholt sich.",
+        "Vorn dürfen auch Lücken stehen: Lücke beliebig oft, dann das Stück in Klammern, beliebig oft."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "id": "L97-ein-baustein-pro-zeichen",
+      "revision": 1,
+      "metadata": {
+        "title": "Ein Baustein pro Zeichen",
+        "description": "Neben der Aufgabe steht ein Muster. Baue einen Automaten, der auf genau dieselben Wörter passt. Neu: Jedes Zeichen ist ein Baustein, und Sprünge kleben die Bausteine zusammen.",
+        "difficulty": 2,
+        "story": "Aus Steinen baue ich einen Automaten.",
+        "author": "Pandomat",
+        "tags": ["muster", "spruenge"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "nondeterminism": "jumps",
+        "givenPattern": "BL",
+        "words": [
+          {
+            "id": "w1",
+            "word": ["pink", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": ["pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w3",
+            "word": ["none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w4",
+            "word": ["pink", "none", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w5",
+            "word": [],
+            "expected": "reject"
+          },
+          {
+            "id": "w6",
+            "word": ["none", "pink"],
+            "expected": "reject"
+          }
+        ]
+      },
+      "guide": {
+        "mode": "tutorial",
+        "steps": [
+          {
+            "text": "Ein Zeichen ist ein Baustein: zwei Zustände und eine Regel. Füge einen Zustand hinzu.",
+            "target": {
+              "kind": "addState"
+            },
+            "done": {
+              "type": "stateCount",
+              "min": 2
+            }
+          },
+          {
+            "text": "Der Baustein für Bambus: Bei Bambus geht {state0} zu {state1}. Wähle bei Bambus „{state1}“.",
+            "target": {
+              "kind": "symbolTarget",
+              "state": 0,
+              "symbol": "pink"
+            },
+            "done": {
+              "type": "symbolTarget",
+              "state": 0,
+              "symbol": "pink",
+              "to": 1
+            }
+          },
+          {
+            "text": "Der Baustein für Lücke braucht noch zwei Zustände. Füge zwei Zustände hinzu.",
+            "target": {
+              "kind": "addState"
+            },
+            "done": {
+              "type": "stateCount",
+              "min": 4
+            }
+          },
+          {
+            "text": "Bei Lücke geht {state2} zu {state3}. Wähle bei Lücke „{state3}“.",
+            "target": {
+              "kind": "symbolTarget",
+              "state": 2,
+              "symbol": "none"
+            },
+            "done": {
+              "type": "symbolTarget",
+              "state": 2,
+              "symbol": "none",
+              "to": 3
+            }
+          },
+          {
+            "text": "Jetzt klebst du die Bausteine zusammen: {state1} springt zu {state2}, ohne zu lesen. Klicke bei {state1} auf „+ Regel“. Wähle „— ohne Lesen“ und dann „{state2}“.",
+            "target": {
+              "kind": "addRule",
+              "state": 1
+            },
+            "done": {
+              "type": "rule",
+              "state": 1,
+              "read": "jump",
+              "to": 2
+            }
+          },
+          {
+            "text": "Das Muster ist in {state3} zu Ende. Wähle bei {state3} am Wortende „Ja“.",
+            "target": {
+              "kind": "endOfWord",
+              "state": 3
+            },
+            "done": {
+              "type": "accepting",
+              "state": 3,
+              "value": true
+            }
+          },
+          {
+            "text": "Teste deinen Automaten.",
+            "target": {
+              "kind": "testWorld"
+            },
+            "done": {
+              "type": "passed"
+            }
+          }
+        ]
+      },
+      "hints": [
+        "Zuerst der Baustein für Bambus, dann der für Lücke.",
+        "Ein Sprung führt vom Ende des einen Bausteins zum Anfang des nächsten.",
+        "Nur der letzte Zustand sagt am Wortende Ja."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "id": "L98-oder-mit-zwei-spruengen",
+      "revision": 1,
+      "metadata": {
+        "title": "Oder mit zwei Sprüngen",
+        "description": "Baue einen Automaten für das Muster neben der Aufgabe. Für „oder“ brauchst du einen neuen Start mit zwei Sprüngen, wie bei „Entweder – oder“ in Pfad 3.",
+        "difficulty": 3,
+        "story": "Zwei Wege, ein neuer Start.",
+        "author": "Pandomat",
+        "tags": ["muster", "spruenge"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "nondeterminism": "jumps",
+        "givenPattern": "B|LL",
+        "words": [
+          {
+            "id": "w1",
+            "word": ["pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": ["none", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w3",
+            "word": ["none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w4",
+            "word": ["pink", "none", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w5",
+            "word": [],
+            "expected": "reject"
+          },
+          {
+            "id": "w6",
+            "word": ["none", "none", "none"],
+            "expected": "reject"
+          }
+        ]
+      },
+      "hints": [
+        "Baue zwei Teile: einen für Bambus und einen für „Lücke, Lücke“.",
+        "Der Start springt zu beiden Teilen, ohne zu lesen.",
+        "Am Ende jedes Teils sagt der Automat Ja."
+      ],
+      "guide": {
+        "mode": "onRequest",
+        "steps": [
+          {
+            "text": "Für den neuen Start und die zwei Teile brauchst du sechs Zustände. Füge Zustände hinzu, bis es sechs sind.",
+            "target": {
+              "kind": "addState"
+            },
+            "done": {
+              "type": "stateCount",
+              "min": 6
+            }
+          },
+          {
+            "text": "{state0} ist der neue Start. Er springt zu {state1}, ohne zu lesen: „+ Regel“, dann „— ohne Lesen“ und „{state1}“.",
+            "target": {
+              "kind": "addRule",
+              "state": 0
+            },
+            "done": {
+              "type": "rule",
+              "state": 0,
+              "read": "jump",
+              "to": 1
+            }
+          },
+          {
+            "text": "Ein zweiter Sprung führt von {state0} zu {state2}.",
+            "target": {
+              "kind": "addRule",
+              "state": 0
+            },
+            "done": {
+              "type": "rule",
+              "state": 0,
+              "read": "jump",
+              "to": 2
+            }
+          },
+          {
+            "text": "Der erste Teil liest Bambus: Bei Bambus geht {state1} zu {state3}.",
+            "target": {
+              "kind": "symbolTarget",
+              "state": 1,
+              "symbol": "pink"
+            },
+            "done": {
+              "type": "symbolTarget",
+              "state": 1,
+              "symbol": "pink",
+              "to": 3
+            }
+          },
+          {
+            "text": "Nach dem Bambus ist der erste Teil fertig. Wähle bei {state3} am Wortende „Ja“.",
+            "target": {
+              "kind": "endOfWord",
+              "state": 3
+            },
+            "done": {
+              "type": "accepting",
+              "state": 3,
+              "value": true
+            }
+          },
+          {
+            "text": "Der zweite Teil liest zwei Lücken: Bei Lücke geht {state2} zu {state4}.",
+            "target": {
+              "kind": "symbolTarget",
+              "state": 2,
+              "symbol": "none"
+            },
+            "done": {
+              "type": "symbolTarget",
+              "state": 2,
+              "symbol": "none",
+              "to": 4
+            }
+          },
+          {
+            "text": "Bei Lücke geht {state4} zu {state5}.",
+            "target": {
+              "kind": "symbolTarget",
+              "state": 4,
+              "symbol": "none"
+            },
+            "done": {
+              "type": "symbolTarget",
+              "state": 4,
+              "symbol": "none",
+              "to": 5
+            }
+          },
+          {
+            "text": "Wähle bei {state5} am Wortende „Ja“.",
+            "target": {
+              "kind": "endOfWord",
+              "state": 5
+            },
+            "done": {
+              "type": "accepting",
+              "state": 5,
+              "value": true
+            }
+          },
+          {
+            "text": "Teste deinen Automaten.",
+            "target": {
+              "kind": "testWorld"
+            },
+            "done": {
+              "type": "passed"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "id": "L99-beliebig-oft-mit-sprung-zurueck",
+      "revision": 1,
+      "metadata": {
+        "title": "Beliebig oft mit einem Sprung zurück",
+        "description": "Baue einen Automaten für das Muster neben der Aufgabe. Für „beliebig oft“ brauchst du einen neuen Zustand: Er ist Anfang und Ende zugleich. Ein Sprung führt in den Baustein, ein Sprung zurück.",
+        "difficulty": 3,
+        "story": "Noch einmal, noch einmal – mit einem Sprung zurück.",
+        "author": "Pandomat",
+        "tags": ["muster", "spruenge"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "nondeterminism": "jumps",
+        "givenPattern": "(BL)*",
+        "words": [
+          {
+            "id": "w1",
+            "word": [],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": ["pink", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w3",
+            "word": ["pink", "none", "pink", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w4",
+            "word": ["pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w5",
+            "word": ["none", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w6",
+            "word": ["pink", "none", "pink"],
+            "expected": "reject"
+          }
+        ]
+      },
+      "guide": {
+        "mode": "onRequest",
+        "steps": [
+          {
+            "text": "{state0} ist der neue Anfang und zugleich das Ende. Wähle bei {state0} am Wortende „Ja“.",
+            "target": {
+              "kind": "endOfWord",
+              "state": 0
+            },
+            "done": {
+              "type": "accepting",
+              "state": 0,
+              "value": true
+            }
+          },
+          {
+            "text": "Für den Baustein „Bambus, Lücke“ brauchst du vier weitere Zustände. Füge Zustände hinzu, bis es fünf sind.",
+            "target": {
+              "kind": "addState"
+            },
+            "done": {
+              "type": "stateCount",
+              "min": 5
+            }
+          },
+          {
+            "text": "{state0} springt in den Baustein: Klicke bei {state0} auf „+ Regel“. Wähle „— ohne Lesen“ und dann „{state1}“.",
+            "target": {
+              "kind": "addRule",
+              "state": 0
+            },
+            "done": {
+              "type": "rule",
+              "state": 0,
+              "read": "jump",
+              "to": 1
+            }
+          },
+          {
+            "text": "Bei Bambus geht {state1} zu {state2}.",
+            "target": {
+              "kind": "symbolTarget",
+              "state": 1,
+              "symbol": "pink"
+            },
+            "done": {
+              "type": "symbolTarget",
+              "state": 1,
+              "symbol": "pink",
+              "to": 2
+            }
+          },
+          {
+            "text": "{state2} springt zu {state3}, ohne zu lesen.",
+            "target": {
+              "kind": "addRule",
+              "state": 2
+            },
+            "done": {
+              "type": "rule",
+              "state": 2,
+              "read": "jump",
+              "to": 3
+            }
+          },
+          {
+            "text": "Bei Lücke geht {state3} zu {state4}.",
+            "target": {
+              "kind": "symbolTarget",
+              "state": 3,
+              "symbol": "none"
+            },
+            "done": {
+              "type": "symbolTarget",
+              "state": 3,
+              "symbol": "none",
+              "to": 4
+            }
+          },
+          {
+            "text": "Am Ende des Bausteins springt {state4} zurück zu {state0}. So geht es wieder von vorn.",
+            "target": {
+              "kind": "addRule",
+              "state": 4
+            },
+            "done": {
+              "type": "rule",
+              "state": 4,
+              "read": "jump",
+              "to": 0
+            }
+          },
+          {
+            "text": "Teste deinen Automaten.",
+            "target": {
+              "kind": "testWorld"
+            },
+            "done": {
+              "type": "passed"
+            }
+          }
+        ]
+      },
+      "hints": [
+        "Nimm einen neuen Zustand als Anfang. Er sagt am Wortende Ja.",
+        "Von ihm springt der Automat in den Baustein „Bambus, Lücke“.",
+        "Vom Ende des Bausteins springt er zurück zum Anfang."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "id": "L100-alles-zusammen",
+      "revision": 1,
+      "metadata": {
+        "title": "Alles zusammen",
+        "description": "Baue einen Automaten für das Muster neben der Aufgabe: „oder“, „beliebig oft“ und hintereinander, alles zusammen. Die Sprache kennst du aus Pfad 3, Kapitel 2. Dort hast du einen anderen Automaten dafür gebaut. Beide sagen dasselbe.",
+        "difficulty": 4,
+        "story": "Ein Muster, viele Bausteine – ein Automat.",
+        "author": "Pandomat",
+        "tags": ["muster", "spruenge"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "nondeterminism": "jumps",
+        "givenPattern": "(B|L)*LB",
+        "words": [
+          {
+            "id": "w1",
+            "word": ["none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": ["pink", "none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w3",
+            "word": ["none", "none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w4",
+            "word": ["pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w5",
+            "word": ["none", "pink", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w6",
+            "word": [],
+            "expected": "reject"
+          },
+          {
+            "id": "w7",
+            "word": ["pink", "pink"],
+            "expected": "reject"
+          }
+        ]
+      },
+      "hints": [
+        "Baue zuerst „Bambus oder Lücke“, dann „beliebig oft“ darum herum.",
+        "Danach kommen die Bausteine für Lücke und Bambus, mit Sprüngen dazwischen.",
+        "Nur das Ende des letzten Bausteins sagt Ja. Ein kleinerer Automat ist auch richtig."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "id": "L101-vom-automaten-zum-muster",
+      "revision": 1,
+      "metadata": {
+        "title": "Vom Automaten zum Muster",
+        "description": "Jetzt umgekehrt: Neben der Aufgabe steht ein Automat. Schreib ein Muster, das auf genau dieselben Wörter passt.",
+        "difficulty": 4,
+        "story": "Was sagt dieser Automat? Ich schreibe es als Muster.",
+        "author": "Pandomat",
+        "tags": ["muster", "schreiben"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "nondeterminism": "nextStates",
+        "writePattern": "(L|BL)*",
+        "words": [
+          {
+            "id": "w1",
+            "word": [],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": ["none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w3",
+            "word": ["pink", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w4",
+            "word": ["none", "pink", "none", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w5",
+            "word": ["pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w6",
+            "word": ["pink", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w7",
+            "word": ["none", "pink"],
+            "expected": "reject"
+          }
+        ],
+        "given": {
+          "kind": "acceptor",
+          "startStateId": "A",
+          "states": [
+            {
+              "id": "A",
+              "name": "A",
+              "selectedSensors": ["blossomKind"],
+              "accepting": true
+            },
+            {
+              "id": "B",
+              "name": "B",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            }
+          ],
+          "transitions": [
+            {
+              "id": "aL",
+              "from": "A",
+              "to": "A",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "aB",
+              "from": "A",
+              "to": "B",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "bL",
+              "from": "B",
+              "to": "A",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Probier ein paar Wörter mit dem Automaten aus.",
+        "Nach jedem Bambus muss sofort eine Lücke kommen.",
+        "Jedes Stück ist „Lücke“ oder „Bambus, Lücke“. Es wiederholt sich."
+      ]
     }
   ]
 }

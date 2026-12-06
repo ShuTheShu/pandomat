@@ -15,6 +15,7 @@ import {
   usesWhiteBlossoms,
   type LevelSession,
 } from './level-session'
+import { currentProgram } from './program-editor'
 import { createProgressStore, statusOf } from './progress'
 
 const world: World = {
@@ -444,5 +445,68 @@ describe('„Lauf finden“ (PD-079)', () => {
     expect(runViewLocked(trying, answering)).toBe(true)
     expect(runViewLocked(trying, checked)).toBe(false)
     expect(runViewLocked(trying, { ...answering, revealed: true })).toBe(false)
+  })
+})
+
+describe('„Muster schreiben“ (PD-081)', () => {
+  // „Endet mit Lücke, Bambus“; the listed words alone would also pass „B | LB | BLB“.
+  const write = base('write-pattern', {
+    mode: 'acceptor',
+    testCases: [],
+    acceptor: {
+      alphabet: ['none', 'pink'],
+      stage: 'classic',
+      nondeterminism: 'nextStates',
+      writePattern: '(B|L)*LB',
+      words: [
+        { id: 'w1', word: ['none', 'pink'], expected: 'accept' },
+        { id: 'w2', word: ['pink', 'none', 'pink'], expected: 'accept' },
+        { id: 'w3', word: ['pink'], expected: 'reject' },
+        { id: 'w4', word: [], expected: 'reject' },
+      ],
+    },
+  })
+
+  it('starts with an empty pattern, and an unfinished pattern neither runs nor is tested', () => {
+    const { progress, library } = setup([write])
+    const session = createLevelSession(write.id, library, progress)
+    expect(currentProgram(session.program.getState()).pattern).toBe('')
+    session.program.getState().setPattern('(B|L')
+    session.session.getState().testSelected()
+    expect(session.simulation.getState().run).toBeUndefined()
+    expect(session.simulation.getState().startErrors.map((d) => d.code)).toEqual(['PATTERN_INCOMPLETE'])
+    session.session.getState().testAll()
+    expect(session.session.getState().testErrors.map((d) => [d.code, d.params.reason])).toEqual([
+      ['PATTERN_INCOMPLETE', 'unclosed'],
+    ])
+  })
+
+  it('a pattern that only lists the words passes them but not the level; the right one does', () => {
+    const { progress, library } = setup([write])
+    const session = createLevelSession(write.id, library, progress)
+    session.program.getState().setPattern('LB|BLB')
+    session.session.getState().testAll()
+    const results = session.session.getState().results
+    expect(results?.check.results.every((r) => r.outcome === 'pass')).toBe(true)
+    expect(results?.check.completed).toBe(false)
+    expect(results?.check.openItems?.map((d) => [d.code, d.params.word, d.params.fits])).toEqual([
+      ['PATTERN_LANGUAGE_DIFFERS', 'LLB', false],
+    ])
+    expect(statusOf(progress.getState(), write.id, 1)).not.toBe('completed')
+    session.program.getState().setPattern('(L|B)*LB')
+    session.session.getState().testAll()
+    expect(statusOf(progress.getState(), write.id, 1)).toBe('completed')
+  })
+
+  it('a saved pattern comes back; a saved program without a pattern does not', () => {
+    const { progress, library } = setup([write])
+    const saved = createLevelSession(write.id, library, progress, {
+      initialProgram: { automaton: walker, layout: {}, pattern: 'B*' },
+    })
+    expect(currentProgram(saved.program.getState()).pattern).toBe('B*')
+    const older = createLevelSession(write.id, library, progress, {
+      initialProgram: { automaton: walker, layout: {} },
+    })
+    expect(currentProgram(older.program.getState()).pattern).toBe('')
   })
 })

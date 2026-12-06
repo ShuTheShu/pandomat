@@ -45,6 +45,8 @@ import { TaskCard } from './TaskCard'
 import { DemoDone } from './DemoDone'
 import { Icon } from '../icons'
 import { GivenAutomaton } from './GivenAutomaton'
+import { GivenPattern } from '../pattern/GivenPattern'
+import { LevelPattern, levelPatterns } from '../pattern/LevelPattern'
 import { StartBanner } from './StartBanner'
 import { distinguishNames } from './DistinguishPane'
 import { QuestionCard } from './QuestionCard'
@@ -60,6 +62,13 @@ const VIEW_LABELS = {
   debugger: 'sandbox.view.debugger',
 } as const satisfies Record<LevelView, MessageKey>
 
+/** Pattern levels (PD-081): the pattern takes the place of table and graph. */
+const PATTERN_VIEW_LABELS = { ...VIEW_LABELS, table: 'pattern.label' } as const satisfies Record<
+  LevelView,
+  MessageKey
+>
+const PATTERN_LEVEL_VIEWS: readonly LevelView[] = ['task', 'table', 'debugger']
+
 const STATUS_LABELS = {
   notStarted: 'learn.status.notStarted',
   inProgress: 'learn.status.inProgress',
@@ -71,11 +80,13 @@ function Tabs({
   views,
   current,
   label,
+  labels = VIEW_LABELS,
 }: {
   levelId: string
   views: readonly LevelView[]
   current: LevelView
   label: MessageKey
+  labels?: Record<LevelView, MessageKey>
 }) {
   return (
     <nav className="view-tabs" aria-label={t(label)}>
@@ -86,7 +97,7 @@ function Tabs({
               href={formatRoute({ area: 'level', levelId, view })}
               aria-current={view === current ? 'page' : undefined}
             >
-              {t(VIEW_LABELS[view])}
+              {t(labels[view])}
             </a>
           </li>
         ))}
@@ -237,8 +248,13 @@ function LevelWorkspace({
 
   // The views of acceptor rules come one by one on the path (PD-076).
   const ruleViews = ruleViewsAt(levelId)
+  // Pattern levels (PD-081) show the pattern – or its editor – instead of table and graph.
+  const patternLevel = levelPatterns(level) !== undefined
+  const viewLabels = patternLevel ? PATTERN_VIEW_LABELS : VIEW_LABELS
   // A distinguish level shows both acceptors, one below the other, each with its name (ADR-099).
   const programs = (v: 'table' | 'graph') => {
+    if (patternLevel)
+      return <LevelPattern level={level} program={program} simulation={simulation} side={side} />
     if (secondProgram === undefined || taskType(level) !== 'distinguish')
       return (
         <ProgramPane store={program} simulation={simulation} showHelp={false} view={v} views={ruleViews} />
@@ -323,6 +339,7 @@ function LevelWorkspace({
       <StartBanner level={level} session={session} onRestart={onReset} />
       {/* The automaton to convert stands beside the task (PD-079, chapters 3 and 5 of path 3). */}
       <GivenAutomaton key={level.id} level={level} />
+      <GivenPattern level={level} />
       {direct && stepGuide}
     </>
   )
@@ -403,14 +420,16 @@ function LevelWorkspace({
             </div>
           ) : (
             <section className="sandbox-program" aria-labelledby="program-heading">
-              <h2 id="program-heading">{t('sandbox.programHeading')}</h2>
+              <h2 id="program-heading">{t(patternLevel ? 'pattern.label' : 'sandbox.programHeading')}</h2>
               {stepGuide}
-              <Tabs
-                levelId={levelId}
-                views={['table', 'graph']}
-                current={programView}
-                label="sandbox.programViews"
-              />
+              {!patternLevel && (
+                <Tabs
+                  levelId={levelId}
+                  views={['table', 'graph']}
+                  current={programView}
+                  label="sandbox.programViews"
+                />
+              )}
               {programs(programView)}
               {questionCard}
             </section>
@@ -434,12 +453,20 @@ function LevelWorkspace({
   return (
     <main className="sandbox sandbox-narrow level-page" id="main">
       {header}
-      {!byHand && <Tabs levelId={levelId} views={LEVEL_VIEWS} current={view} label="level.views" />}
+      {!byHand && (
+        <Tabs
+          levelId={levelId}
+          views={patternLevel ? PATTERN_LEVEL_VIEWS : LEVEL_VIEWS}
+          current={patternLevel && view === 'graph' ? 'table' : view}
+          label="level.views"
+          labels={viewLabels}
+        />
+      )}
       {stepGuide}
       {(view === 'task' || byHand) && stage}
       {!byHand && (view === 'table' || view === 'graph') && (
         <section className="sandbox-program" aria-labelledby="program-heading">
-          <h2 id="program-heading">{t(VIEW_LABELS[view])}</h2>
+          <h2 id="program-heading">{t(viewLabels[view])}</h2>
           {programs(view)}
         </section>
       )}
@@ -470,14 +497,20 @@ function LevelWorkspace({
             />
           )}
           <section className="debugger-program" aria-labelledby="debugger-program-heading">
-            <h2 id="debugger-program-heading">{t('sandbox.programHeading')}</h2>
-            <ProgramPane
-              store={shownProgram}
-              simulation={simulation}
-              showHelp={false}
-              view="table"
-              views={ruleViews}
-            />
+            <h2 id="debugger-program-heading">
+              {t(patternLevel ? 'pattern.label' : 'sandbox.programHeading')}
+            </h2>
+            {patternLevel ? (
+              programs('table')
+            ) : (
+              <ProgramPane
+                store={shownProgram}
+                simulation={simulation}
+                showHelp={false}
+                view="table"
+                views={ruleViews}
+              />
+            )}
           </section>
         </div>
       )}
