@@ -1,6 +1,6 @@
 // Program editor: one document (automaton + graph layout) shared by table and graph (ADR-009, ADR-022).
 import { createStore } from 'zustand/vanilla'
-import { acceptorRules, type AcceptorContext } from '../core/acceptor'
+import { rulesOf, type AcceptorContext } from '../core/acceptor'
 import { isAcceptor, validateAutomaton, type ProgramRules } from '../core/automaton'
 import {
   addState,
@@ -89,7 +89,7 @@ export interface ProgramEditorState {
 
 /** „Ohne Falle“ a new state's end of word already says Nein; „Mit Falle“ it stays open (PD-076). */
 export const decidedByDefault = (context: AcceptorContext): boolean =>
-  acceptorRules(context.trap).endOfWord === 'defaultReject'
+  rulesOf(context).endOfWord === 'defaultReject'
 
 /**
  * Positions of all nodes (ADR-039). Without stored positions the diagram arranges itself and

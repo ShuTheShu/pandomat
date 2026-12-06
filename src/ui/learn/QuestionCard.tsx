@@ -21,7 +21,7 @@ import {
 } from '../../state/hooks'
 import { allAnswered, questionsOf, runUnlocked } from '../../state/level-session'
 import { currentAutomaton } from '../../state/program-editor'
-import { parseCellAnswer } from '../../core/answers'
+import { NO_STATE, parseCellAnswer } from '../../core/answers'
 import { Icon, type IconName } from '../icons'
 import { verdictLabel, wordText } from '../program/acceptor-labels'
 import { stateName } from '../program/labels'
@@ -47,6 +47,8 @@ const KIND_TEXT = {
   failingWorld: 'question.kind.failingWorld',
   verdict: 'question.kind.verdict',
   belongs: 'question.kind.belongs',
+  statesAfter: 'question.kind.statesAfter',
+  runCount: 'question.kind.runCount',
 } as const satisfies Record<Question['kind'], MessageKey>
 
 const OUTCOME_TEXT = {
@@ -61,6 +63,7 @@ export function questionText(level: Level, q: Question): string {
   const entry = level.acceptor?.words.find((w) => w.id === q.testCaseId)
   const word =
     entry === undefined || level.acceptor === undefined ? '' : wordText(entry.word, level.acceptor.alphabet)
+  if (q.kind === 'statesAfter' && (q.step ?? 0) === 0) return t('question.kind.statesAtStart', { word })
   return t(KIND_TEXT[q.kind], { world, word, step: q.step ?? 0 })
 }
 
@@ -90,7 +93,15 @@ export function answerText(level: Level, program: Automaton, q: Question, answer
       return answer === 'accept' || answer === 'reject' ? verdictLabel(answer) : answer
     case 'steps':
     case 'blossomsLeft':
+    case 'runCount':
       return answer
+    case 'statesAfter':
+      return answer === NO_STATE
+        ? t('question.noState')
+        : answer
+            .split(',')
+            .map((id) => stateName(program, id))
+            .join(', ')
   }
 }
 
@@ -344,6 +355,7 @@ function AnswerInput({ level, automaton, question: q, answer, onChange, onChoose
       )
     case 'steps':
     case 'blossomsLeft':
+    case 'runCount':
       return (
         <div className="question-options">
           <label className="field" htmlFor={id}>
@@ -395,6 +407,52 @@ function AnswerInput({ level, automaton, question: q, answer, onChange, onChoose
               {tc.name}
             </label>
           ))}
+        </fieldset>
+      )
+    }
+    case 'statesAfter': {
+      // A set of states (PD-079): one check box per state, and „Kein Zustand“ for the empty set.
+      const chosen = new Set(answer === '' || answer === NO_STATE ? [] : answer.split(','))
+      const toggle = (sid: string, on: boolean) => {
+        const next = new Set(chosen)
+        if (on) next.add(sid)
+        else next.delete(sid)
+        // No box ticked is no answer yet; the empty set is its own box.
+        onChange(
+          automaton.states
+            .map((st) => st.id)
+            .filter((x) => next.has(x))
+            .join(','),
+        )
+      }
+      return (
+        <fieldset className="question-options">
+          <legend className="question-text">
+            {badge}
+            {text}
+          </legend>
+          {automaton.states.map((st) => (
+            <label key={st.id} className="check-chip">
+              <input
+                type="checkbox"
+                checked={chosen.has(st.id)}
+                onChange={(e) => {
+                  toggle(st.id, e.target.checked)
+                }}
+              />
+              {stateName(automaton, st.id)}
+            </label>
+          ))}
+          <label className="check-chip">
+            <input
+              type="checkbox"
+              checked={answer === NO_STATE}
+              onChange={(e) => {
+                onChange(e.target.checked ? NO_STATE : '')
+              }}
+            />
+            {t('question.noState')}
+          </label>
         </fieldset>
       )
     }

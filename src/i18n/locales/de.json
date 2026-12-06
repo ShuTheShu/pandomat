@@ -235,6 +235,10 @@
       "title": "Kein Stopp im Akzeptor",
       "detail": "Ein Akzeptor hält nicht mit „Stopp“ an. Er liest das Wort bis zum Ende."
     },
+    "JUMP_NOT_ALLOWED": {
+      "title": "Sprung hier nicht erlaubt",
+      "detail": "Eine Regel „— ohne Lesen“ wechselt den Zustand, ohne ein Zeichen zu lesen. Das ist hier nicht erlaubt. Wähle ein Zeichen für die Regel."
+    },
     "ACCEPTING_ON_MEALY": {
       "title": "Ja-Zustand nur im Akzeptor",
       "detail": "Nur Akzeptoren haben Ja-Zustände. Dieser Zustand gehört zu einem gewöhnlichen Programm."
@@ -720,6 +724,7 @@
       "continue": "Baue weiter (Programm aus einem früheren Level)",
       "predict": "Was passiert? (vorhersagen)",
       "distinguish": "Gleich oder verschieden? (zwei Akzeptoren)",
+      "findRun": "Lauf finden (einen Lauf zum Ja suchen)",
       "startProgram": "Startprogramm",
       "givenProgram": "Gegebenes Programm",
       "programN": "Automat {n}",
@@ -738,6 +743,7 @@
       "questionKind": "Art der Frage {n}",
       "questionWorld": "Testgarten oder Wort von Frage {n}",
       "questionStep": "Schritt von Frage {n}",
+      "questionSymbols": "Gelesene Zeichen bei Frage {n}",
       "answer": "Antwort: {answer}",
       "addQuestion": "Frage hinzufügen",
       "removeQuestion": "Frage {n} entfernen",
@@ -755,7 +761,9 @@
         "blossomsLeft": "Bambusse am Ende",
         "failingWorld": "Welche Testgärten scheitern?",
         "verdict": "Was sagt der Automat?",
-        "belongs": "Gehört das Wort zur Sprache?"
+        "belongs": "Gehört das Wort zur Sprache?",
+        "statesAfter": "In welchen Zuständen sind die Läufe?",
+        "runCount": "Wie viele Läufe gibt es?"
       }
     }
   },
@@ -1550,7 +1558,8 @@
       "fix": "Finde den Fehler",
       "complete": "Ergänze das Programm",
       "continue": "Baue weiter",
-      "distinguish": "Gleich oder verschieden?"
+      "distinguish": "Gleich oder verschieden?",
+      "findRun": "Lauf finden"
     },
     "banner": {
       "fix": "Dieses Programm hat einen Fehler. Finde ihn und repariere ihn!",
@@ -1601,7 +1610,10 @@
       "blossomsLeft": "Wie viele Bambusse stehen am Ende in „{world}“?",
       "failingWorld": "In welchen Testgärten scheitert das Programm?",
       "verdict": "Was sagt der Automat zum Wort „{word}“?",
-      "belongs": "Gehört das Wort „{word}“ zur Sprache?"
+      "belongs": "Gehört das Wort „{word}“ zur Sprache?",
+      "statesAfter": "In welchen Zuständen sind die Läufe, nachdem der Automat {step} Zeichen von „{word}“ gelesen hat?",
+      "statesAtStart": "In welchen Zuständen sind die Läufe am Anfang von „{word}“, bevor der Automat liest?",
+      "runCount": "Wie viele Läufe gibt es für das Wort „{word}“?"
     },
     "choose": "– wählen –",
     "pickHint": "Tippe im Garten auf das Feld.",
@@ -1631,7 +1643,8 @@
     "debug": "Im Debugger ansehen",
     "summary": "{passed} von {total} Fragen richtig",
     "summaryHeading": "Deine Antworten",
-    "runLocked": "Erst überlegen, dann zuschauen: Beantworte alle Fragen und drück „Prüfen“. Oder wähle „Ich weiß es nicht – zeig es mir“."
+    "runLocked": "Erst überlegen, dann zuschauen: Beantworte alle Fragen und drück „Prüfen“. Oder wähle „Ich weiß es nicht – zeig es mir“.",
+    "noState": "Kein Zustand"
   },
   "distinguish": {
     "heading": "Zwei Automaten vergleichen",

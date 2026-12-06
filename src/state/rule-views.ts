@@ -3,7 +3,7 @@
 // The learner switches above the table; the choice, hidden views, tried views and dismissed
 // invitations belong to the profile. What a rule *means* is the level rule (`acceptorRules`).
 import { createStore } from 'zustand/vanilla'
-import { acceptorRules, type AcceptorContext } from '../core/acceptor'
+import { rulesOf, type AcceptorContext } from '../core/acceptor'
 import { readFlag, readText, writeText } from '../platform/preferences'
 
 /** In the order of the switch and of the learning path: L35, L34, L36 (PD-076). */
@@ -133,7 +133,7 @@ export interface AcceptorView {
 }
 
 export function acceptorView(context: AcceptorContext, layout: RuleView): AcceptorView {
-  const rules = acceptorRules(context.trap)
+  const rules = rulesOf(context)
   return {
     layout,
     showSensors: layout === 'sensors',

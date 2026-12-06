@@ -188,6 +188,9 @@ classDiagram
     +WordSymbol[] alphabet
     +AcceptorStage stage
     +WordEntry[] words
+    +Nondeterminism nondeterminism
+    +RunView runView
+    +Automaton given
   }
   class WordEntry {
     +string id
@@ -236,6 +239,12 @@ classDiagram
   through `trapOfStage`; what it means is defined only in `acceptorRules(trap)`
   ([`acceptor.ts`](../../src/core/acceptor.ts), ADR-133); see
   [simulation.md](simulation.md#acceptor-runs-and-the-level-rule).
+- **Several runs** (PD-079, [ADR-135](../decisions/ADR-135-nondeterministic-acceptors.md)):
+  `nondeterminism` (`nextStates` or `jumps`, always „Ohne Falle“) allows several rules for one
+  symbol and jumps (`actions: []`, `blossomKind: any`); `runView` (`choose` or `all`, default `all`)
+  is the view the debugger starts in; `given` is an automaton shown read-only beside the task. The
+  rules of a context come from `rulesOf(context)`; see
+  [simulation.md](simulation.md#several-runs-nfa-and-ε-nfa).
 - **Guides** ([`guide.ts`](../../src/core/guide.ts), [ADR-041](../decisions/ADR-041-step-by-step-guides.md)):
   `tutorial` guides are always shown, `onRequest` guides answer „Ich komme gar nicht weiter“ (I am
   stuck). A step's `done` check is evaluated against the current program and run, so the guide never
@@ -247,7 +256,7 @@ classDiagram
 
 `mode` says which automaton and world a level uses; the optional `task` says what the learner does
 (PD-034, [ADR-100](../decisions/ADR-100-task-type-separate-from-mode.md)). `taskType(level)` is
-`build` (default), `predict` or `distinguish`.
+`build` (default), `predict`, `distinguish` or `findRun`.
 
 ```mermaid
 classDiagram
@@ -284,10 +293,15 @@ classDiagram
     +Automaton[2] programs
     +string[2] names
   }
+  class FindRunTask {
+    +string type = findRun
+    +Automaton program
+  }
   Level *-- "0..1" LevelStart
   Level *-- "0..1" EditLocks
   Level *-- "0..1" PredictTask
   Level *-- "0..1" DistinguishTask
+  Level *-- "0..1" FindRunTask
   PredictTask *-- "1..10" Question
 ```
 
@@ -306,6 +320,10 @@ classDiagram
 - **Distinguish** levels are acceptor levels without example words; the learner compares the two
   acceptors ([ADR-099](../decisions/ADR-099-acceptor-equivalence-check.md),
   [`acceptor-equivalence.ts`](../../src/core/acceptor-equivalence.ts)).
+- **„Lauf finden“** (`findRun`, PD-079) levels are nondeterministic acceptor levels whose words all
+  have a run to Ja; the learner chooses a run to Ja for each word in the given `program`. The
+  predict questions `statesAfter` (the set after `step` symbols, 0 … the word's length) and
+  `runCount` exist only in nondeterministic levels.
 - Level projects store the start snapshot of a `continue` level (`start`) and the answers of a
   predict level (`answers`).
 

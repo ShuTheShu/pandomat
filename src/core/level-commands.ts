@@ -184,6 +184,24 @@ export function setTaskChoice(level: Level, choice: TaskChoice, program: Automat
         task: { type: 'distinguish', programs, names },
       }
     }
+    case 'findRun': {
+      // „Lauf finden“ (PD-079) needs a nondeterministic level „Ohne Falle“ and words with a run to Ja.
+      const given = level.task?.type === 'findRun' ? level.task.program : (predictProgramOf(level) ?? program)
+      const acceptor =
+        base.acceptor === undefined
+          ? undefined
+          : {
+              ...base.acceptor,
+              stage: stageOfTrap('optional'),
+              nondeterminism: base.acceptor.nondeterminism ?? ('nextStates' as const),
+              words: base.acceptor.words.map((w) => ({ ...w, expected: 'accept' as const })),
+            }
+      return {
+        ...base,
+        ...(acceptor === undefined ? {} : { acceptor }),
+        task: { type: 'findRun', program: given },
+      }
+    }
   }
 }
 

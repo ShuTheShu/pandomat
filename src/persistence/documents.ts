@@ -1,6 +1,6 @@
 // Exchange and storage documents (level-and-project-model.md §1 and §8, fixtures/schemas/*).
 // Worlds, levels and automata reuse the core types; these wrap them for files and storage.
-import type { AcceptorStage, Automaton, Level, Word, WordSymbol, World } from '../core/types'
+import type { AcceptorStage, Automaton, Level, Nondeterminism, Word, WordSymbol, World } from '../core/types'
 
 export interface LevelRef {
   readonly id: string
@@ -36,6 +36,8 @@ export interface ProjectDocument {
   readonly acceptor?: {
     readonly alphabet: readonly WordSymbol[]
     readonly stage: AcceptorStage
+    /** Several next states or jumps (PD-079); missing: a DFA. */
+    readonly nondeterminism?: Nondeterminism
     readonly word: Word
   }
   readonly automaton: Automaton

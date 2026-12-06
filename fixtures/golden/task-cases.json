@@ -212,6 +212,22 @@
         { "id": "x0", "from": "d0", "to": "d1", "conditions": { "blossomKind": "any" }, "actions": ["move"] },
         { "id": "x1", "from": "d1", "to": "d0", "conditions": { "blossomKind": "any" }, "actions": ["move"] }
       ]
+    },
+    "secondLast": {
+      "kind": "acceptor",
+      "startStateId": "A",
+      "states": [
+        { "id": "A", "name": "A", "selectedSensors": ["blossomKind"], "accepting": false },
+        { "id": "B", "name": "B", "selectedSensors": ["blossomKind"], "accepting": false },
+        { "id": "C", "name": "C", "selectedSensors": ["blossomKind"], "accepting": true }
+      ],
+      "transitions": [
+        { "id": "aL", "from": "A", "to": "A", "conditions": { "blossomKind": "none" }, "actions": ["move"] },
+        { "id": "aB", "from": "A", "to": "A", "conditions": { "blossomKind": "pink" }, "actions": ["move"] },
+        { "id": "aBb", "from": "A", "to": "B", "conditions": { "blossomKind": "pink" }, "actions": ["move"] },
+        { "id": "bL", "from": "B", "to": "C", "conditions": { "blossomKind": "none" }, "actions": ["move"] },
+        { "id": "bB", "from": "B", "to": "C", "conditions": { "blossomKind": "pink" }, "actions": ["move"] }
+      ]
     }
   },
   "cases": [
@@ -523,6 +539,46 @@
         "task": { "type": "predict", "questions": [{ "id": "b1", "kind": "belongs", "testCaseId": "w1" }, { "id": "b2", "kind": "belongs", "testCaseId": "w2" }, { "id": "v1", "kind": "verdict", "testCaseId": "w1" }] }
       },
       "expected": { "b1": { "answer": "accept" }, "b2": { "answer": "reject" }, "v1": { "undefined": "program" } }
+    },
+    {
+      "id": "PRED-SEVERAL-RUNS",
+      "category": "predict",
+      "description": "Several runs (PD-079): the set after 0 … n symbols in program order, the empty set as „-“, the number of runs (also those that are over early) and the verdict of all runs",
+      "level": {
+        "mode": "acceptor",
+        "acceptor": {
+          "alphabet": ["none", "pink"],
+          "stage": "classic",
+          "nondeterminism": "nextStates",
+          "words": [
+            { "id": "w1", "word": ["pink", "pink", "none"], "expected": "accept" },
+            { "id": "w2", "word": ["pink", "none", "none"], "expected": "reject" },
+            { "id": "w3", "word": ["none", "pink", "none", "pink"], "expected": "reject" }
+          ]
+        },
+        "task": {
+          "type": "predict",
+          "program": "secondLast",
+          "questions": [
+            { "id": "s0", "kind": "statesAfter", "testCaseId": "w1", "step": 0 },
+            { "id": "s2", "kind": "statesAfter", "testCaseId": "w1", "step": 2 },
+            { "id": "s3", "kind": "statesAfter", "testCaseId": "w3", "step": 4 },
+            { "id": "n1", "kind": "runCount", "testCaseId": "w1" },
+            { "id": "n3", "kind": "runCount", "testCaseId": "w3" },
+            { "id": "v1", "kind": "verdict", "testCaseId": "w1" },
+            { "id": "v2", "kind": "verdict", "testCaseId": "w2" }
+          ]
+        }
+      },
+      "expected": {
+        "s0": { "answer": "A" },
+        "s2": { "answer": "A,B,C" },
+        "s3": { "answer": "A,B" },
+        "n1": { "answer": "3" },
+        "n3": { "answer": "3" },
+        "v1": { "answer": "accept" },
+        "v2": { "answer": "reject" }
+      }
     },
     {
       "id": "CYC-TORUS-LOOP",
@@ -1412,6 +1468,232 @@
         "acceptor": { "alphabet": ["none", "pink"], "stage": "classic", "words": [] }
       },
       "expected": { "errors": ["NO_MAIN_TEST_CASE"] }
+    },
+    {
+      "id": "LVL-NFA-WITH-TRAP",
+      "category": "levelValidation",
+      "description": "Several runs need „Ohne Falle“",
+      "level": {
+        "mode": "acceptor",
+        "acceptor": {
+          "alphabet": ["none", "pink"],
+          "stage": "explicit",
+          "nondeterminism": "nextStates",
+          "words": [
+            { "id": "w1", "word": ["pink", "pink", "none"], "expected": "accept" },
+            { "id": "w2", "word": ["pink", "none", "none"], "expected": "reject" },
+            { "id": "w3", "word": ["none", "pink", "none", "pink"], "expected": "reject" }
+          ]
+        }
+      },
+      "expected": { "errors": ["ACCEPTOR_SPEC_MISMATCH"] }
+    },
+    {
+      "id": "LVL-NFA-RUN-VIEW-WITHOUT-NFA",
+      "category": "levelValidation",
+      "description": "A run view needs several runs",
+      "level": {
+        "mode": "acceptor",
+        "acceptor": {
+          "alphabet": ["none", "pink"],
+          "stage": "classic",
+          "words": [
+            { "id": "w1", "word": ["pink", "pink", "none"], "expected": "accept" },
+            { "id": "w2", "word": ["pink", "none", "none"], "expected": "reject" },
+            { "id": "w3", "word": ["none", "pink", "none", "pink"], "expected": "reject" }
+          ],
+          "runView": "choose"
+        }
+      },
+      "expected": { "errors": ["ACCEPTOR_SPEC_MISMATCH"] }
+    },
+    {
+      "id": "LVL-NFA-RUN-VIEW",
+      "category": "levelValidation",
+      "description": "A nondeterministic level may start in „Selbst wählen“",
+      "level": {
+        "mode": "acceptor",
+        "acceptor": {
+          "alphabet": ["none", "pink"],
+          "stage": "classic",
+          "nondeterminism": "nextStates",
+          "words": [
+            { "id": "w1", "word": ["pink", "pink", "none"], "expected": "accept" },
+            { "id": "w2", "word": ["pink", "none", "none"], "expected": "reject" },
+            { "id": "w3", "word": ["none", "pink", "none", "pink"], "expected": "reject" }
+          ],
+          "runView": "choose"
+        }
+      },
+      "expected": { "errors": [] }
+    },
+    {
+      "id": "LVL-NFA-QUESTION-WITHOUT-NFA",
+      "category": "levelValidation",
+      "description": "Questions about runs need several runs",
+      "level": {
+        "mode": "acceptor",
+        "acceptor": {
+          "alphabet": ["none", "pink"],
+          "stage": "classic",
+          "words": [
+            { "id": "w1", "word": ["pink", "pink", "none"], "expected": "accept" },
+            { "id": "w2", "word": ["pink", "none", "none"], "expected": "reject" },
+            { "id": "w3", "word": ["none", "pink", "none", "pink"], "expected": "reject" }
+          ]
+        },
+        "task": {
+          "type": "predict",
+          "program": "secondLast",
+          "questions": [{ "id": "n", "kind": "runCount", "testCaseId": "w1" }]
+        }
+      },
+      "expected": { "errors": ["TASK_SPEC_MISMATCH"] }
+    },
+    {
+      "id": "LVL-NFA-STATES-AFTER-TOO-FAR",
+      "category": "levelValidation",
+      "description": "A set after more symbols than the word has",
+      "level": {
+        "mode": "acceptor",
+        "acceptor": {
+          "alphabet": ["none", "pink"],
+          "stage": "classic",
+          "nondeterminism": "nextStates",
+          "words": [
+            { "id": "w1", "word": ["pink", "pink", "none"], "expected": "accept" },
+            { "id": "w2", "word": ["pink", "none", "none"], "expected": "reject" },
+            { "id": "w3", "word": ["none", "pink", "none", "pink"], "expected": "reject" }
+          ]
+        },
+        "task": {
+          "type": "predict",
+          "program": "secondLast",
+          "questions": [{ "id": "s", "kind": "statesAfter", "testCaseId": "w1", "step": 4 }]
+        }
+      },
+      "expected": { "errors": ["QUESTION_TARGET_MISSING"] }
+    },
+    {
+      "id": "LVL-NFA-STATES-AFTER-NO-STEP",
+      "category": "levelValidation",
+      "description": "A set question names how many symbols are read",
+      "level": {
+        "mode": "acceptor",
+        "acceptor": {
+          "alphabet": ["none", "pink"],
+          "stage": "classic",
+          "nondeterminism": "nextStates",
+          "words": [
+            { "id": "w1", "word": ["pink", "pink", "none"], "expected": "accept" },
+            { "id": "w2", "word": ["pink", "none", "none"], "expected": "reject" },
+            { "id": "w3", "word": ["none", "pink", "none", "pink"], "expected": "reject" }
+          ]
+        },
+        "task": {
+          "type": "predict",
+          "program": "secondLast",
+          "questions": [{ "id": "s", "kind": "statesAfter", "testCaseId": "w1" }]
+        }
+      },
+      "expected": { "errors": ["QUESTION_TARGET_MISSING"] }
+    },
+    {
+      "id": "LVL-FIND-RUN",
+      "category": "levelValidation",
+      "description": "„Lauf finden“: every word has a run to Ja",
+      "level": {
+        "mode": "acceptor",
+        "acceptor": {
+          "alphabet": ["none", "pink"],
+          "stage": "classic",
+          "nondeterminism": "nextStates",
+          "words": [
+            { "id": "w1", "word": ["pink", "pink", "none"], "expected": "accept" },
+            { "id": "w4", "word": ["none", "pink", "none"], "expected": "accept" }
+          ]
+        },
+        "task": { "type": "findRun", "program": "secondLast" }
+      },
+      "expected": { "errors": [] }
+    },
+    {
+      "id": "LVL-FIND-RUN-NO-RUN",
+      "category": "levelValidation",
+      "description": "„Lauf finden“ with a word that has no run to Ja",
+      "level": {
+        "mode": "acceptor",
+        "acceptor": {
+          "alphabet": ["none", "pink"],
+          "stage": "classic",
+          "nondeterminism": "nextStates",
+          "words": [
+            { "id": "w1", "word": ["pink", "pink", "none"], "expected": "accept" },
+            { "id": "w2", "word": ["pink", "none", "none"], "expected": "accept" }
+          ]
+        },
+        "task": { "type": "findRun", "program": "secondLast" }
+      },
+      "expected": { "errors": ["TASK_SPEC_MISMATCH"] }
+    },
+    {
+      "id": "LVL-FIND-RUN-WITHOUT-NFA",
+      "category": "levelValidation",
+      "description": "„Lauf finden“ needs several runs",
+      "level": {
+        "mode": "acceptor",
+        "acceptor": {
+          "alphabet": ["none", "pink"],
+          "stage": "classic",
+          "words": [{ "id": "w1", "word": ["pink", "pink", "none"], "expected": "accept" }]
+        },
+        "task": { "type": "findRun", "program": "secondLast" }
+      },
+      "expected": { "errors": ["TASK_SPEC_MISMATCH"] }
+    },
+    {
+      "id": "LVL-GIVEN",
+      "category": "levelValidation",
+      "description": "An automaton beside the task may have several next states",
+      "level": {
+        "mode": "acceptor",
+        "acceptor": {
+          "alphabet": ["none", "pink"],
+          "stage": "explicit",
+          "words": [
+            { "id": "w1", "word": ["pink", "pink", "none"], "expected": "accept" },
+            { "id": "w2", "word": ["pink", "none", "none"], "expected": "reject" },
+            { "id": "w3", "word": ["none", "pink", "none", "pink"], "expected": "reject" }
+          ],
+          "given": "secondLast"
+        }
+      },
+      "expected": { "errors": [] }
+    },
+    {
+      "id": "LVL-GIVEN-INVALID",
+      "category": "levelValidation",
+      "description": "An automaton beside the task must be a valid acceptor",
+      "level": {
+        "mode": "acceptor",
+        "acceptor": {
+          "alphabet": ["none", "pink"],
+          "stage": "classic",
+          "nondeterminism": "nextStates",
+          "words": [
+            { "id": "w1", "word": ["pink", "pink", "none"], "expected": "accept" },
+            { "id": "w2", "word": ["pink", "none", "none"], "expected": "reject" },
+            { "id": "w3", "word": ["none", "pink", "none", "pink"], "expected": "reject" }
+          ],
+          "given": {
+            "kind": "acceptor",
+            "startStateId": "Z",
+            "states": [{ "id": "A", "name": "A", "selectedSensors": ["blossomKind"], "accepting": true }],
+            "transitions": []
+          }
+        }
+      },
+      "expected": { "errors": ["TASK_SPEC_MISMATCH"] }
     }
   ]
 }

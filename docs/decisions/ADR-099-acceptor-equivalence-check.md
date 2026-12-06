@@ -27,3 +27,4 @@
 
 ## History
 - 2026-11-26: recorded with PD-034.
+- 2026-12-06: amended by [ADR-135](ADR-135-nondeterministic-acceptors.md) (PD-079): nondeterministic acceptors are compared by a search over pairs of sets of states.

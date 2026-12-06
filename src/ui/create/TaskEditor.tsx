@@ -44,6 +44,7 @@ const CHOICE_TEXT = {
   continue: 'levelEditor.task.continue',
   predict: 'levelEditor.task.predict',
   distinguish: 'levelEditor.task.distinguish',
+  findRun: 'levelEditor.task.findRun',
 } as const satisfies Record<TaskChoice, MessageKey>
 
 const EDIT_KIND_TEXT = {
@@ -69,9 +70,13 @@ const KIND_TEXT = {
   failingWorld: 'levelEditor.task.kind.failingWorld',
   verdict: 'levelEditor.task.kind.verdict',
   belongs: 'levelEditor.task.kind.belongs',
+  statesAfter: 'levelEditor.task.kind.statesAfter',
+  runCount: 'levelEditor.task.kind.runCount',
 } as const satisfies Record<Question['kind'], MessageKey>
 
-const ACCEPTOR_KINDS = new Set<Question['kind']>(['verdict', 'belongs'])
+const ACCEPTOR_KINDS = new Set<Question['kind']>(['verdict', 'belongs', 'statesAfter', 'runCount'])
+/** Questions about several runs (PD-079): only for a nondeterministic level. */
+const NONDETERMINISTIC_KINDS = new Set<Question['kind']>(['statesAfter', 'runCount'])
 
 export function taskChoiceOf(level: Level): TaskChoice {
   const type = taskType(level)
@@ -97,7 +102,7 @@ export function TaskEditor({ level, edit, tryOutProgram }: Props) {
     'complete',
     'continue',
     'predict',
-    ...(acceptor ? (['distinguish'] as const) : []),
+    ...(acceptor ? (['distinguish', 'findRun'] as const) : []),
   ]
   const set = (fn: (l: Level) => Level) => {
     edit((l) => done(fn(l)))
@@ -352,7 +357,10 @@ function Questions({
   const questions = level.task?.type === 'predict' ? level.task.questions : []
   const program = level.task?.type === 'predict' ? level.task.program : undefined
   const acceptor = levelMode(level) === 'acceptor'
-  const kinds = QUESTION_KINDS.filter((k) => ACCEPTOR_KINDS.has(k) === acceptor)
+  const severalRuns = level.acceptor?.nondeterminism !== undefined
+  const kinds = QUESTION_KINDS.filter(
+    (k) => ACCEPTOR_KINDS.has(k) === acceptor && (severalRuns || !NONDETERMINISTIC_KINDS.has(k)),
+  )
   const worlds = testCasesOf(level)
   const worldName = (id: string) => {
     const word = level.acceptor?.words.find((w) => w.id === id)
@@ -376,6 +384,7 @@ function Questions({
                 ? {}
                 : { testCaseId: merged.testCaseId ?? firstWorld ?? '' }),
               ...(merged.kind === 'stateAfter' ? { step: merged.step ?? 1 } : {}),
+              ...(merged.kind === 'statesAfter' ? { step: merged.step ?? 0 } : {}),
             }
             set((l) => updateQuestion(l, next))
           }
@@ -423,6 +432,20 @@ function Questions({
                     value={q.step ?? 1}
                     onChange={(e) => {
                       change({ step: Math.max(1, Math.min(30, Number(e.target.value) || 1)) })
+                    }}
+                  />
+                </label>
+              )}
+              {q.kind === 'statesAfter' && (
+                <label className="field inline-field">
+                  <span>{t('levelEditor.task.questionSymbols', { n: i + 1 })}</span>
+                  <input
+                    type="number"
+                    min={0}
+                    max={30}
+                    value={q.step ?? 0}
+                    onChange={(e) => {
+                      change({ step: Math.max(0, Math.min(30, Number(e.target.value) || 0)) })
                     }}
                   />
                 </label>

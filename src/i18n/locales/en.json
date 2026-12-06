@@ -235,6 +235,10 @@
       "title": "No stop in an acceptor",
       "detail": "An acceptor doesn’t halt with “Stop”. It reads the word to the end."
     },
+    "JUMP_NOT_ALLOWED": {
+      "title": "No jump allowed here",
+      "detail": "A rule “— without reading” changes the state without reading a symbol. That isn’t allowed here. Choose a symbol for the rule."
+    },
     "ACCEPTING_ON_MEALY": {
       "title": "Yes states only in acceptors",
       "detail": "Only acceptors have yes states. This state belongs to an ordinary program."
@@ -720,6 +724,7 @@
       "continue": "Keep building (program from an earlier level)",
       "predict": "What happens? (predict)",
       "distinguish": "Same or different? (two acceptors)",
+      "findRun": "Find a run (look for a run to Yes)",
       "startProgram": "Start program",
       "givenProgram": "Given program",
       "programN": "Automaton {n}",
@@ -738,6 +743,7 @@
       "questionKind": "Kind of question {n}",
       "questionWorld": "Test garden or word for question {n}",
       "questionStep": "Step for question {n}",
+      "questionSymbols": "Symbols read for question {n}",
       "answer": "Answer: {answer}",
       "addQuestion": "Add question",
       "removeQuestion": "Remove question {n}",
@@ -755,7 +761,9 @@
         "blossomsLeft": "Bamboos at the end",
         "failingWorld": "Which test gardens fail?",
         "verdict": "What does the automaton say?",
-        "belongs": "Does the word belong to the language?"
+        "belongs": "Does the word belong to the language?",
+        "statesAfter": "Which states are the runs in?",
+        "runCount": "How many runs are there?"
       }
     }
   },
@@ -1550,7 +1558,8 @@
       "fix": "Find the bug",
       "complete": "Complete the program",
       "continue": "Keep building",
-      "distinguish": "Same or different?"
+      "distinguish": "Same or different?",
+      "findRun": "Find a run"
     },
     "banner": {
       "fix": "This program has a bug. Find it and fix it!",
@@ -1601,7 +1610,10 @@
       "blossomsLeft": "How many bamboos are there at the end in “{world}”?",
       "failingWorld": "In which test gardens does the program fail?",
       "verdict": "What does the automaton say about the word “{word}”?",
-      "belongs": "Does the word “{word}” belong to the language?"
+      "belongs": "Does the word “{word}” belong to the language?",
+      "statesAfter": "Which states are the runs in after the automaton has read {step} symbols of “{word}”?",
+      "statesAtStart": "Which states are the runs in at the start of “{word}”, before the automaton reads?",
+      "runCount": "How many runs are there for the word “{word}”?"
     },
     "choose": "– choose –",
     "pickHint": "Tap the square in the garden.",
@@ -1631,7 +1643,8 @@
     "debug": "View in the debugger",
     "summary": "{passed} of {total} questions correct",
     "summaryHeading": "Your answers",
-    "runLocked": "Think first, then watch: answer all the questions and press “Check”. Or choose “I don’t know – show me”."
+    "runLocked": "Think first, then watch: answer all the questions and press “Check”. Or choose “I don’t know – show me”.",
+    "noState": "No state"
   },
   "distinguish": {
     "heading": "Compare two automata",

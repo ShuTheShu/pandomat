@@ -295,6 +295,47 @@ values; `trapOfStage(stage)` is the only reader (`classic` → `optional`, every
 How the rules are written („Mit Sensoren“, „Mit Zeichen“, „Kurz“) is a view of the learner, never
 part of the level rule (PD-076, `state/rule-views.ts`).
 
+## Several runs (NFA and ε-NFA)
+
+With `nondeterminism` in the context (PD-079, [ADR-135](../decisions/ADR-135-nondeterministic-acceptors.md),
+`game-semantics.md` §5b) an acceptor may have several rules for one symbol and jumps. `run.ts` then
+dispatches each step by the run view:
+
+```mermaid
+flowchart TD
+  step["stepForward(run, choice?)"]
+  view{"runView"}
+  allEnd{"allRunsEnd:<br/>end of word? set empty?"}
+  read["readSymbol(set, symbol):<br/>every rule of every state,<br/>then the jump closure; one move"]
+  setDone["haltedNormally<br/>endOfWord or noStateLeft"]
+  chosenEnd{"chosenRunEnd:<br/>end of word without jumps?<br/>no candidate?"}
+  choices{"choicesAt: more than one<br/>candidate and no choice?"}
+  wait["keep the snapshot,<br/>list the choices, pause"]
+  take["take the rule (move) or the jump<br/>(no move); end at the end of the word"]
+  runDone["haltedNormally<br/>endOfWord or runOver"]
+
+  step --> view
+  view -->|"all"| allEnd
+  allEnd -->|"yes"| setDone
+  allEnd -->|"no"| read --> allEnd
+  view -->|"choose"| chosenEnd
+  chosenEnd -->|"yes"| runDone
+  chosenEnd -->|"no"| choices
+  choices -->|"yes"| wait
+  choices -->|"no"| take --> chosenEnd
+```
+
+- **All runs** (`stateIds`): the snapshot holds the set in program order; `stateId` is its first
+  state (`''` when empty) for readers that know one state. The step record carries the `SetStep`
+  (moves, states that dropped out, jumps, and one predecessor per state). `headless.ts` runs the same
+  procedure (`runAllRuns`) for the checker, predictions and the „Was dein Automat sagt“ sample.
+- **Choose yourself**: the choice (a transition id or `'end'`) is an argument of `stepForward`, so a
+  step stays a pure function of snapshot and input. A pending choice is listed in `choices`; a jump
+  is a step of its own that keeps the world.
+- **Display data** in `core/nfa.ts`: `acceptingRun` (one run to Ja, from the stored predecessors) and
+  `runsOf` (the Lauf-Tabelle, depth-first in program order, counted up to 100 000) never decide
+  anything.
+
 `languageSample()` in the checker runs the automaton on all short words of the alphabet for the
 „Was dein Automat sagt“ (what your automaton says) view.
 

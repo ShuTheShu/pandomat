@@ -1,6 +1,6 @@
 // Mealy automaton: transition matching and two-phase validation
 // (game-semantics §5, PD-006, diagnostics-and-run-status.md §3).
-import { acceptorRules, DEFAULT_ACCEPTOR_CONTEXT, type AcceptorContext } from './acceptor'
+import { DEFAULT_ACCEPTOR_CONTEXT, rulesOf, type AcceptorContext } from './acceptor'
 import { error, warning, type Diagnostic, type ValidationReport } from './diagnostics'
 import { LIMITS, STOP_STATE_ID } from './limits'
 import { hasExclusiveSensors, sensorDomain } from './sensors'
@@ -16,6 +16,11 @@ import {
 } from './types'
 
 export const isAcceptor = (a: Pick<Automaton, 'kind'>): boolean => a.kind === 'acceptor'
+
+/** An acceptor's jump (PD-079): a rule without an action that reads nothing (`blossomKind` is `any`). */
+export function isJump(t: Transition): boolean {
+  return t.actions.length === 0 && (t.conditions.blossomKind ?? 'any') === 'any'
+}
 
 function condition(t: Transition, sensor: SensorId): ConditionValue {
   return t.conditions[sensor] ?? 'any'
@@ -232,7 +237,8 @@ function kindStructureErrors(a: Automaton): Diagnostic[] {
   for (const t of a.transitions) {
     const target = { kind: 'transition', id: t.id } as const
     if (t.to === STOP_STATE_ID) errors.push(error('ACCEPTOR_STOP_NOT_ALLOWED', target))
-    if (t.actions.length !== 1 || t.actions[0] !== 'move') {
+    // A rule moves one cell forward; a jump (PD-079) has no action and reads nothing.
+    if (!isJump(t) && (t.actions.length !== 1 || t.actions[0] !== 'move')) {
       errors.push(error('ACCEPTOR_ACTION_NOT_ALLOWED', target))
     }
   }
@@ -267,11 +273,15 @@ function semanticDiagnostics(
   const errors: Diagnostic[] = []
   const warnings: Diagnostic[] = []
   const acceptor = isAcceptor(a)
-  const rules = acceptorRules(context.trap)
+  const rules = rulesOf(context)
   for (const state of a.states) {
-    const outgoing = outgoingTransitions(a, state.id)
+    const all = outgoingTransitions(a, state.id)
+    // Jumps read nothing: they never cover a symbol and never overlap a rule (PD-079).
+    const outgoing = acceptor ? all.filter((t) => !isJump(t)) : all
     for (const [i, first] of outgoing.entries()) {
       for (const second of outgoing.slice(i + 1)) {
+        // Several next states for one symbol are the point of a nondeterministic acceptor.
+        if (acceptor && rules.nextStates) continue
         if (transitionsOverlap(first, second, state.selectedSensors)) {
           const [x, y] = [first.id, second.id].sort()
           errors.push(
@@ -297,6 +307,11 @@ function semanticDiagnostics(
       }
       if (rules.endOfWord === 'decide' && state.accepting === undefined) {
         warnings.push(warning('END_OF_WORD_UNDECIDED', target, { stateId: state.id }))
+      }
+      if (!rules.jumps) {
+        for (const t of all.filter(isJump)) {
+          errors.push(error('JUMP_NOT_ALLOWED', { kind: 'transition', id: t.id }))
+        }
       }
       for (const t of outgoing) {
         const symbol = t.conditions.blossomKind
@@ -396,7 +411,7 @@ export function validateAutomaton(
 
 /** Missing rules and undecided ends that block completion „Mit Falle“ (PD-076). */
 export function openCasesOf(automaton: Automaton, context: AcceptorContext): Diagnostic[] {
-  if (!acceptorRules(context.trap).completeToFinish) return []
+  if (!rulesOf(context).completeToFinish) return []
   return validateAutomaton(automaton, context).warnings.filter(
     (d) => d.code === 'ACCEPTOR_INCOMPLETE' || d.code === 'END_OF_WORD_UNDECIDED',
   )

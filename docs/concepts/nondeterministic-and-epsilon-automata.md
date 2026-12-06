@@ -1,6 +1,6 @@
 # Concept: Nondeterministic acceptors – several next states, jumps without reading, and converting them (NFA and ε-NFA)
 
-**Status:** Mock-up ready for the owner's review (a private design canvas of the owner: Level 1.1 with „Selbst wählen“ / „Alle Läufe“, Level 1.3 with the Lauf-Tabelle and its guide, the rule table with several next states and a jump, the phone). Every question of the owner is answered (section 10); one detail is open (section 11). When decided, a new PD replaces the exclusion of NFAs and ε-transitions in PD-012 (and in the acceptor concept [`acceptors-and-languages.md`](acceptors-and-languages.md) §6): this **extends the v1 scope**.
+**Status:** Accepted on 2026-12-06 with the mock-up („Sieht alles gut. Setze das so um“), recorded as PD-079 and ADR-135; the open detail of section 11 was decided as recommended (no extra check of the method). Being implemented in the milestones of section 7. This **extends the v1 scope**: PD-079 replaces the exclusion of NFAs in PD-012 (and in [`acceptors-and-languages.md`](acceptors-and-languages.md) §6).
 **Audience:** project owner (decision), future developers and coding agents (implementation).
 **Scope:** acceptors only (PD-012, [ADR-040](../decisions/ADR-040-acceptors-help-stages-and-blossom-kinds.md), PD-076, [ADR-133](../decisions/ADR-133-acceptor-views-and-level-rule.md)). Mealy programs stay deterministic. No change to existing levels, files or completions.
 
@@ -214,7 +214,7 @@ The jump closure is a fixpoint over at most `maxStates` states, so every simulat
 
 **Runs.** A run for the first k symbols of a word is a sequence of states from the start state where each next state follows by a rule for the symbol read, with jumps in between. The rule of acceptance is: Ja if a run reads the whole word and ends in a state with `accepting: true`. The set after k steps is exactly the set of the ends of all runs for the first k symbols (induction over k, with the jump closure), so the set semantics above decides exactly this rule; the tests check the two against each other (section 6).
 
-**The run shown.** Each snapshot keeps, for every state of its set, **one** predecessor: the state it came from and the rule (or jump) used, the first in a fixed order (by state id). Following the predecessors back from the first Ja-state of the last set gives the run shown. The predecessors are display data only; the step itself does not change.
+**The run shown.** Each snapshot keeps, for every state of its set, **one** predecessor: the state it came from and the rule (or jump) used, the first in a fixed order (the order of the states and rules in the program, ADR-135). Following the predecessors back from the first Ja-state of the last set gives the run shown. The predecessors are display data only; the step itself does not change.
 
 **The Lauf-Tabelle** lists the runs by a depth-first search over the choices in the same fixed order, cut off after 16 complete or ended runs; it counts all runs without listing them. It is display data and never decides anything.
 
@@ -225,7 +225,7 @@ The jump closure is a fixpoint over at most `maxStates` states, so every simulat
 - **New task type „Lauf finden“** (`findRun`, name open): words of the level, each completed by a chosen run that ends in a Ja-state. Every word of such a level must have a run to Ja (checked at load and in the golden tests).
 - **Given automaton:** chapter 1 gives the NFA as the read-only program of the level, as predict levels do today; chapters 3 and 5 show an automaton read-only beside the task (`acceptor.given`, name open). It never runs as the learner's program; a golden test proves it decides the level's language.
 - **Jump:** an acceptor transition with `actions: []` and `blossomKind: any`. No new transition type; the hash of every existing file stays the same.
-- **Snapshot:** `stateIds: string[]` (sorted) and one predecessor per state for the run shown (`via`, name open) in „Alle Läufe“; `stateId` and the `choice` made in „Selbst wählen“. DFA simulations keep `stateId`, or become the special case of a set with one element (decided in the ADR).
+- **Snapshot:** `stateIds: string[]` (in program order) and one predecessor per state for the run shown (`via`, name open) in „Alle Läufe“; `stateId` and the `choice` made in „Selbst wählen“. DFA simulations keep `stateId`, or become the special case of a set with one element (decided in the ADR).
 - **Equivalence (ADR-099):** the pair search becomes a search over (set, set) – the conversion on the fly, never shown. An automaton with n states has at most 2^n sets; the automata of the path have a handful of states (6 states: 64 sets).
 - **Learning path:** a third path in `learn-path.json` with a third path card on „Lernen“; the per-path numbering, the clear ending of a path and the start page of the two-path work apply unchanged.
 

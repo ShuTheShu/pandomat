@@ -48,15 +48,16 @@ Validation runs in **two phases**. Phase 2 runs only if phase 1 yields no errors
 | `EXCLUSIVE_SENSORS` | A state selects both `onBlossom` and `blossomKind` (target: the state; PD-033, ADR-092) |
 | `DUPLICATE_SENSOR` | A state lists the same sensor more than once (`sensor`) |
 | `ACCEPTOR_SENSOR_NOT_ALLOWED` | Acceptor: a state selects sensors other than exactly `blossomKind` (PD-012) |
-| `ACCEPTOR_ACTION_NOT_ALLOWED` | Acceptor: the action of a transition is not exactly `move` |
+| `ACCEPTOR_ACTION_NOT_ALLOWED` | Acceptor: the action of a transition is not exactly `move`, and it is not a jump (no action, symbol `any`, PD-079) |
 | `ACCEPTOR_STOP_NOT_ALLOWED` | Acceptor: transition to `STOP` |
+| `JUMP_NOT_ALLOWED` | Acceptor: a jump (a rule without an action that reads nothing, PD-079) where the level or project allows no jumps |
 | `ACCEPTING_ON_MEALY` | `accepting` on a state of a Mealy automaton |
 
 **Phase 2 – semantics:**
 
 | Code | Severity | Meaning |
 |---|---|---|
-| `OVERLAPPING_TRANSITIONS` | Error | Two transitions of the same state are applicable at the same time (definition: `game-semantics.md` §5). One diagnostic per pair, `transitionIds` sorted lexicographically. |
+| `OVERLAPPING_TRANSITIONS` | Error | Two transitions of the same state are applicable at the same time (definition: `game-semantics.md` §5). One diagnostic per pair, `transitionIds` sorted lexicographically. Not reported for acceptors whose level or project allows several next states (PD-079); jumps never overlap. |
 | `MULTIPLE_ACTIONS` | Error | Only under a level rule: the level sets `maxActionsPerRule` and a transition has more actions (`count`, `max`; PD-011, ADR-091). Without that rule, up to 20 actions per transition are valid (format limit, phase 1 `LIMIT_EXCEEDED` above). The editor offers „In Einzelschritte aufteilen“ (split into single steps) (`splitActions`). |
 | `SENSOR_NOT_AVAILABLE` | Error | Only under a level rule: the level sets `allowedSensors` and a state selects a sensor that is not in it (`sensor`; target: the state; PD-037, ADR-105). The editor does not offer such a sensor; it only shows a sensor a state already selects, so it can be switched off. Without that rule every sensor is valid. |
 | `INCOMPLETE_COVERAGE` | Warning | At least one of the `2^k` sensor assignments of a state has no transition (target: the state; `missingCount`; `missing`: one missing case as short as possible, e.g. `rockFront=true,onBlossom=false`, empty when the state has no rule; `moreCount`: missing assignments the case does not stand for; ADR-103). The editor names the case in words: „Was soll der Panda in „Zustand 1“ tun bei „Felsen vorne: ja“? Dafür fehlt eine Regel.“ |
@@ -101,7 +102,7 @@ Further task types (PD-034, ADR-100), errors:
 | `START_KIND_MISMATCH` | A given program (`part`: `start`, `program`, `programs.0`, `programs.1`) is a Mealy automaton in an acceptor level or the reverse. |
 | `LOCK_TARGET_MISSING` | `locks.lockedStates` or `locks.lockedRules` name ids that the start program does not contain (`ids`). |
 | `QUESTION_TARGET_MISSING` | A question names no existing test world or example word, names one although it is `failingWorld`, or a `stateAfter` question has no step 1–30 (`question`). |
-| `QUESTION_UNDEFINED` | Computed by the simulation layer, not by `validateLevel` (it needs runs): the question has no defined answer (`question`, `reason`: `stepLimit` – „hört nie auf“ (never stops) is only an answer when a configuration repeats before the step limit, ADR-098; `neverEnds`, `notHalting`, `tooShort`, `noVerdict`, `world`, `program`). The level editor and CI report it; a built-in level never has one. |
+| `QUESTION_UNDEFINED` | Computed by the simulation layer, not by `validateLevel` (it needs runs): the question has no defined answer (`question`, `reason`: `stepLimit` – „hört nie auf“ (never stops) is only an answer when a configuration repeats before the step limit, ADR-098; `neverEnds`, `notHalting`, `tooShort`, `noVerdict`, `world`, `program`; `tooManyRuns` – „Wie viele Läufe?“ (how many runs?) only counts up to 100 000 runs, PD-079). The level editor and CI report it; a built-in level never has one. |
 | `START_ALREADY_SOLVES` | Warning of the level editor: the start program of a „Finde den Fehler“ (find the bug) or „Ergänze das Programm“ (complete the program) level already passes every required test world. |
 
 ## 5a. Requirements of a level
@@ -126,7 +127,7 @@ Requirements block completion but never a run (PD-034). The level checker report
 | `ready` | no | Initial snapshot, step 0 |
 | `running` | no | Automatic stepping active (the clock lies outside `core`/`simulation`) |
 | `paused` | no | Paused, can be resumed |
-| `haltedNormally` | yes | Stop state reached |
+| `haltedNormally` | yes | Stop state reached; for acceptors the word has ended or been decided (`verdict`, `haltReason`: `endOfWord`, `noRule` „Ohne Falle“; with several runs `noStateLeft` – no state left before the end – and in „Selbst wählen“ `runOver` – the chosen run has no rule for the next symbol, `game-semantics.md` §5b) |
 | `stoppedByUser` | yes | Ended manually; never satisfies `haltedNormally` |
 | `error` | yes | Runtime error (section 2), world/state as before the failed step |
 | `stepLimitExceeded` | yes | `maxSteps` reached without stop (PD-005) |
@@ -136,6 +137,7 @@ Transitions:
 - `ready` → `running` (start) or → `paused` / terminal (single step).
 - `running` → `paused` (pause) or → terminal (result of a step).
 - `paused` → `running` (resume) or → `paused` / terminal (single step).
+- „Selbst wählen“ (PD-079): a step that needs a choice and has none keeps the snapshot and lists the candidates (`choices`); `running` → `paused` there.
 - `running` / `paused` → `stoppedByUser` (stop).
 - any status → `ready` (reset to the initial snapshot).
 - any status with step > 0 → `paused` at the previous snapshot (step backward, also from terminal statuses). The future path is discarded only when a new step is executed afterward (`game-semantics.md` §7).

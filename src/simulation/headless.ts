@@ -1,10 +1,13 @@
 // Fast headless execution to completion (level checker, CI reference runs). No history is kept.
-import { DEFAULT_ACCEPTOR_CONTEXT, type AcceptorContext } from '../core/acceptor'
+import { DEFAULT_ACCEPTOR_CONTEXT, isEndOfWord, type AcceptorContext } from '../core/acceptor'
+import { applyActions } from '../core/actions'
 import { isAcceptor } from '../core/automaton'
 import { canonicalJson, canonicalWorld } from '../core/canonical'
-import type { Diagnostic } from '../core/diagnostics'
+import { error, type Diagnostic } from '../core/diagnostics'
 import { STOP_STATE_ID } from '../core/limits'
-import type { Automaton, Verdict, World } from '../core/types'
+import { isNondeterministic, readSymbol, setVerdict, startSet } from '../core/nfa'
+import { readSensor } from '../core/sensors'
+import type { Automaton, Verdict, World, WordSymbol } from '../core/types'
 import { endOfWordOutcome, missingRuleOutcome, type AcceptorEnd, type HaltReason } from './acceptor-run'
 import { executeStep } from './step'
 
@@ -57,6 +60,44 @@ function configurationKey(stateId: string, world: World): string {
   return `${stateId}|${canonicalJson({ panda, rocks, bonsais, blossoms })}`
 }
 
+/**
+ * A nondeterministic acceptor follows all runs at once (PD-079, game-semantics §5b): one step per
+ * symbol from one set of states to the next. `stateId` of the result is the first state of the last
+ * set, or '' when no state is left.
+ */
+function runAllRuns(automaton: Automaton, world: World, maxSteps: number): HeadlessResult {
+  let states = startSet(automaton).states
+  let current = world
+  let steps = 0
+  for (;;) {
+    const stateId = states[0] ?? ''
+    const base = { steps, stateId, world: current }
+    if (isEndOfWord(current)) {
+      return {
+        ...base,
+        status: 'haltedNormally',
+        verdict: setVerdict(automaton, states),
+        haltReason: 'endOfWord',
+      }
+    }
+    if (states.length === 0)
+      return { ...base, status: 'haltedNormally', verdict: 'reject', haltReason: 'noStateLeft' }
+    if (steps >= maxSteps) return { ...base, status: 'stepLimitExceeded' }
+    const moved = applyActions(current, ['move'])
+    if (!moved.ok) {
+      const diagnostic = error(
+        moved.failure.code,
+        { kind: 'automaton' },
+        { ...moved.failure.params, step: steps + 1 },
+      )
+      return { ...base, status: 'error', diagnostic }
+    }
+    states = readSymbol(automaton, states, readSensor(current, 'blossomKind') as WordSymbol).to
+    current = moved.world
+    steps += 1
+  }
+}
+
 export function runToCompletion(
   automaton: Automaton,
   world: World,
@@ -64,6 +105,7 @@ export function runToCompletion(
   acceptor: AcceptorContext = DEFAULT_ACCEPTOR_CONTEXT,
   options: HeadlessOptions = {},
 ): HeadlessResult {
+  if (isAcceptor(automaton) && isNondeterministic(acceptor)) return runAllRuns(automaton, world, maxSteps)
   let stateId = automaton.startStateId
   let current = world
   let steps = 0

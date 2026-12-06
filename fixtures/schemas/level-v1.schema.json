@@ -172,7 +172,7 @@
       "additionalProperties": false
     },
     "task": {
-      "description": "Missing: build a program. predict: „Was passiert?“ questions about a given program; distinguish: „Gleich oder verschieden?“ with two acceptors (PD-034, ADR-098, ADR-099, ADR-100).",
+      "description": "Missing: build a program. predict: „Was passiert?“ questions about a given program; distinguish: „Gleich oder verschieden?“ with two acceptors (PD-034, ADR-098, ADR-099, ADR-100); findRun: „Lauf finden“, choose a run of a given NFA that ends in a Ja-state (PD-079).",
       "oneOf": [
         {
           "type": "object",
@@ -212,15 +212,18 @@
                       "blossomsLeft",
                       "failingWorld",
                       "verdict",
-                      "belongs"
+                      "belongs",
+                      "statesAfter",
+                      "runCount"
                     ]
                   },
                   "testCaseId": {
                     "$ref": "common-v1.schema.json#/$defs/id"
                   },
                   "step": {
+                    "description": "stateAfter: the step (1 … 30); statesAfter: the symbols read (0 … word length).",
                     "type": "integer",
-                    "minimum": 1,
+                    "minimum": 0,
                     "maximum": 30
                   }
                 },
@@ -258,6 +261,22 @@
                 "minLength": 1,
                 "maxLength": 40
               }
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "program"
+          ],
+          "properties": {
+            "type": {
+              "const": "findRun"
+            },
+            "program": {
+              "$ref": "automaton-v1.schema.json"
             }
           },
           "additionalProperties": false
@@ -458,6 +477,20 @@
         },
         "stage": {
           "$ref": "common-v1.schema.json#/$defs/acceptorStage"
+        },
+        "nondeterminism": {
+          "$ref": "common-v1.schema.json#/$defs/nondeterminism"
+        },
+        "runView": {
+          "description": "How the debugger starts with a nondeterministic program (PD-079): choose = „Selbst wählen“, all = „Alle Läufe“ (default).",
+          "enum": [
+            "choose",
+            "all"
+          ]
+        },
+        "given": {
+          "description": "An automaton shown read-only beside the task (the conversions, PD-079); it may use several next states and jumps.",
+          "$ref": "automaton-v1.schema.json"
         },
         "words": {
           "description": "Empty only in a distinguish level (ADR-099); validateLevel reports NO_MAIN_TEST_CASE otherwise.",

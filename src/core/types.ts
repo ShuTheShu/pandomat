@@ -125,6 +125,18 @@ export type AcceptorStage = (typeof ACCEPTOR_STAGES)[number]
  */
 export const ACCEPTOR_TRAPS = ['required', 'optional'] as const
 export type AcceptorTrap = (typeof ACCEPTOR_TRAPS)[number]
+/**
+ * Nondeterministic acceptors (PD-079): `nextStates` allows several rules for one symbol (an NFA),
+ * `jumps` also rules that switch state without reading (an ε-NFA). Missing: a DFA as before.
+ */
+export const NONDETERMINISMS = ['nextStates', 'jumps'] as const
+export type Nondeterminism = (typeof NONDETERMINISMS)[number]
+/**
+ * How the debugger follows the runs of a nondeterministic acceptor (PD-079): the learner chooses one
+ * run („Selbst wählen“) or the automaton follows all runs at once („Alle Läufe“).
+ */
+export const RUN_VIEWS = ['choose', 'all'] as const
+export type RunView = (typeof RUN_VIEWS)[number]
 /** A symbol of a word: an empty bed cell or a blossom of one kind. */
 export type WordSymbol = BlossomReading
 export type Word = readonly WordSymbol[]
@@ -143,6 +155,15 @@ export interface AcceptorSpec {
   /** Read only through `trapOfStage` (ADR-133). */
   readonly stage: AcceptorStage
   readonly words: readonly WordEntry[]
+  /** Several next states or jumps (PD-079); only with the level rule „Ohne Falle“. Missing: a DFA. */
+  readonly nondeterminism?: Nondeterminism
+  /** How the debugger starts with a nondeterministic program; missing = `all`. */
+  readonly runView?: RunView
+  /**
+   * A given automaton shown read-only beside the task (the conversions, PD-079). It never runs as
+   * the learner's program; it may be nondeterministic and use jumps.
+   */
+  readonly given?: Automaton
 }
 
 /** A level without `mode` is solved by a program. */
@@ -211,6 +232,8 @@ export const QUESTION_KINDS = [
   'failingWorld',
   'verdict',
   'belongs',
+  'statesAfter',
+  'runCount',
 ] as const
 export type QuestionKind = (typeof QUESTION_KINDS)[number]
 
@@ -219,7 +242,7 @@ export interface Question {
   readonly kind: QuestionKind
   /** World or example word the question is about; missing only for `failingWorld`. */
   readonly testCaseId?: string
-  /** `stateAfter`: the step number (1 … 30). */
+  /** `stateAfter`: the step number (1 … 30); `statesAfter`: the symbols read (0 … word length). */
   readonly step?: number
 }
 
@@ -236,6 +259,8 @@ export type LevelTask =
       readonly programs: readonly [Automaton, Automaton]
       readonly names: readonly [string, string]
     }
+  /** „Lauf finden“ (PD-079): choose a run of the given NFA that ends in a Ja-state, for every word. */
+  | { readonly type: 'findRun'; readonly program: Automaton }
 
 export type TaskType = 'build' | LevelTask['type']
 /** A level without `task` is built from a program (today's levels). */
