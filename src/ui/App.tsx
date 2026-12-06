@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from 'react'
 import { t, type MessageKey } from '../i18n'
 import { useMotion, useNavigation } from '../state/hooks'
 import { formatRoute, pageKey, type Route } from '../state/navigation'
+import { AppVersion } from './AppVersion'
 import { ErrorBoundary } from './ErrorBoundary'
 import { HomePage } from './HomePage'
 import { MainNav, type NavItem } from './MainNav'
@@ -124,6 +125,8 @@ export function App() {
       </ErrorBoundary>
       <footer className="app-footer">
         <p>{t('foundation.privacyNote')}</p>
+        {/* Small on the start page (PD-074), and in „Einstellungen“ → „Hilfe“. */}
+        {area === 'home' && <AppVersion className="app-version" />}
       </footer>
     </div>
   )

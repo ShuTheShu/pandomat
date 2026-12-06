@@ -121,6 +121,11 @@ body {
   text-align: center;
 }
 
+.app-footer .app-version {
+  margin-top: var(--space-1);
+  font-size: 0.8rem;
+}
+
 /* Line icons keep their size in every flex button; a long label wraps instead of squeezing the
    icon (tester feedback 2026-11-27, #1). */
 .icon {

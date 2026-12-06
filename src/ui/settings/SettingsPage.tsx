@@ -4,8 +4,8 @@ import { levelMode } from '../../core/types'
 import { formatDateTime, t, tPlural } from '../../i18n'
 import { GLOSSARY } from '../../state/learn-path'
 import { saveRawJson, clearQuarantine, canKeepVersions } from '../../state/files'
+import { AppVersion } from '../AppVersion'
 import { exportBackup } from '../backup-export'
-import { APP_VERSION } from '../app-version'
 import {
   acceptorHelp,
   motion,
@@ -184,7 +184,7 @@ export function SettingsPage() {
             {t('learn.restartIntro')}
           </button>
         </div>
-        <p className="muted">{t('settings.version', { version: APP_VERSION })}</p>
+        <AppVersion className="muted" />
       </section>
 
       <section className="editor-card" aria-labelledby="glossary-heading">

@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
@@ -6,6 +7,21 @@ import { VitePWA } from 'vite-plugin-pwa'
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as {
   version: string
 }
+
+/**
+ * The commit a build comes from (PD-074): short hash and commit date, shown next to the version so a
+ * tester can tell whether they see the newest state. Empty without Git (e.g. a source archive).
+ */
+function gitBuild(): { commit: string; date: string } {
+  try {
+    const git = (...args: string[]) =>
+      execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+    return { commit: git('rev-parse', '--short=7', 'HEAD'), date: git('log', '-1', '--format=%cI') }
+  } catch {
+    return { commit: '', date: '' }
+  }
+}
+const build = gitBuild()
 
 // The render lab (visual regression fixtures) is only built for tests: PANDA_RENDER_LAB=1.
 const withRenderLab = process.env.PANDA_RENDER_LAB === '1'
@@ -92,6 +108,8 @@ export default defineConfig({
   ],
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
+    __APP_COMMIT__: JSON.stringify(build.commit),
+    __APP_COMMIT_DATE__: JSON.stringify(build.date),
     __APP_TARGET__: JSON.stringify(target),
   },
   // Pre-bundle lazily loaded libraries: otherwise the dev server re-optimises on first use and

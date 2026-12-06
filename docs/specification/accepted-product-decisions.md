@@ -785,6 +785,14 @@ On 2026-11-28 the project owner asked for a UX review with prototypes. The codin
 - **Switching** with „Regeln anzeigen: Ausführlich | Kurz“ above the table. While the view that is not the standard is shown, „Als Standard verwenden“ (Make this the standard) next to it makes it the standard. In „Einstellungen“ → „Darstellung“ the standard is chosen as „Regeln eines Akzeptors“. The standard belongs to the profile, like „Mehr Hilfe anzeigen“.
 - **Introduced in „Das erste Zeichen“:** its introduction shows one state in both views side by side and says where the switch is. Before it the switch is not offered and the rules are always written out in full.
 
+## PD-074 – The start page names the version and the commit it was built from
+
+*Decided on 2026-12-05 by the project owner: „ich würde gerne auf der Startseite klein die jeweilige Version sehen (damit ich weiß, ob ich die aktuelle Version sehe)“. The same day the owner kept deploying every state of `main` („doch jeden main-stand deployen“), so the version number alone does not tell two deployed states apart.*
+
+- **Small at the bottom of the start page**, below the privacy note: „Version 1.0.0-rc.1 · Stand 05.12.2026 · 391db61“ (as of) – the version from `package.json`, the date of the commit and its short hash. The same line stands in „Einstellungen“ → „Hilfe“. Other pages do not show it.
+- **The commit, not the build time:** two builds of the same commit show the same line, and the hash can be looked up on GitHub.
+- **Without Git** (e.g. built from a source archive) only „Version …“ is shown.
+
 ## Non-goals for version 1
 
 No cloud synchronization, no multi-user account (local profiles without login per PD-014 are not accounts), no role management, no hidden exam tests, no automatic solvability search for custom levels, no bounded world edges.

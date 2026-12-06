@@ -4,6 +4,9 @@ The app is in German and, since PD-066, in English. UI labels are quoted exactly
 
 ## Unreleased
 
+### The start page names the version (2026-12-06)
+- **Version, date and code of the state** (PD-074): small at the bottom of the start page and in „Einstellungen“ → „Hilfe“, e.g. „Version 1.0.0-rc.1 · Stand 05.12.2026 · 391db61“. So you can tell whether you see the newest state.
+
 ### Clearer start into words and languages (2026-12-05)
 - **„Gehört das Wort dazu?“ (Does the word belong?)** in „Ja oder Nein? Von Hand“ (Yes or no? By hand) no longer shows an empty, "given" program with warnings, nor a debugger: there is no program in this level. The task line, the card „Deine Entscheidung“ (Your decision) and the help speak of judging words, not of reading a program.
 - **„Lücke“ (gap) instead of „leer“ (empty)** (PD-070): a square without bamboo in a word is now a „Lücke“ everywhere, so „leer“ only names the empty word, which the word list spells out as „leeres Wort“ instead of „(leer)“. „Ja oder Nein? Von Hand“ explains both side by side.
