@@ -1,12 +1,12 @@
 # Concept: Nondeterministic acceptors – several next states, jumps without reading, and converting them (NFA and ε-NFA)
 
-**Status:** Ready for the owner's review; the mock-up follows after it. Every question of the owner is answered (section 10); one new detail is open (section 11). When decided, a new PD replaces the exclusion of NFAs and ε-transitions in PD-012 (and in the acceptor concept [`acceptors-and-languages.md`](acceptors-and-languages.md) §6): this **extends the v1 scope**.
+**Status:** Ready for the owner's review; the mock-up follows after it. Every question of the owner is answered (section 10); two details are open (section 11). When decided, a new PD replaces the exclusion of NFAs and ε-transitions in PD-012 (and in the acceptor concept [`acceptors-and-languages.md`](acceptors-and-languages.md) §6): this **extends the v1 scope**.
 **Audience:** project owner (decision), future developers and coding agents (implementation).
 **Scope:** acceptors only (PD-012, [ADR-040](../decisions/ADR-040-acceptors-help-stages-and-blossom-kinds.md), PD-076, [ADR-133](../decisions/ADR-133-acceptor-views-and-level-rule.md)). Mealy programs stay deterministic. No change to existing levels, files or completions.
 
 ## 0. Summary
 
-After „Wörter und Sprachen“ (words and languages) and „Bunte Beete“ (colourful beds) the learners can build deterministic acceptors (DFA). The next idea of automata theory is **nondeterminism**: a state may have **several next states for the same symbol**. The automaton is then **in several states at once**, and it says Ja if **at least one** of its states at the end of the word is a Ja-state. Later a rule may also switch state **without reading** (a jump, ε).
+After „Wörter und Sprachen“ (words and languages) and „Bunte Beete“ (colourful beds) the learners can build deterministic acceptors (DFA). The next idea of automata theory is **nondeterminism**: a state may have **several next states for the same symbol**. For one word there are then several **ways** (Wege) through the automaton, and the automaton says Ja if **at least one way ends in a Ja-state**. This is the rule of acceptance, and the path makes it visible (section 2.1). To follow every way at once, the automaton is **in several states at once**: its current states are exactly the ends of all ways so far, so „one of them is a Ja-state“ and „one way ends in a Ja-state“ say the same. Later a rule may also switch state **without reading** (a jump, ε).
 
 This fits the engine because **on a bed the panda's way does not depend on the state**: every acceptor rule moves exactly one cell forward (PD-012), and a jump does not move at all. So there is still one panda on one bed, exactly as today – only the automaton is in a **set of states** instead of one state. A step from one set of states to the next is **deterministic and atomic**, as AGENTS.md demands; the nondeterminism lives in the automaton, not in the simulation. There are no ghost pandas and no thought bubble: the current states are simply marked where the current state is marked today.
 
@@ -36,15 +36,28 @@ A new **path 3 „Panda-Meister“** (panda master), open from the start with �
 | Idea | In the app | Sentence for children |
 |---|---|---|
 | Several next states | two rules for one symbol | „Bei Bambus geht es weiter mit A und mit B.“ |
-| Several states at once | every current state is marked | „Der Automat ist jetzt in A und in B.“ |
-| No rule for a symbol | that state drops out | „B hat keine Regel für Lücke – B fällt weg.“ |
-| No state left | the run ends with Nein | „Kein Zustand mehr – Nein.“ |
-| Acceptance | one Ja-state among the current states is enough | „Ist einer davon ein Ja-Zustand, sagt der Automat Ja.“ |
+| A way | at every symbol one of the next states: one path through the graph | „Ein Weg für „Bambus, Lücke“: A, B, C.“ |
+| Several states at once | the ends of all ways so far, every one marked | „Die Wege sind jetzt in A und in B. Der Automat ist in A und in B.“ |
+| No rule for a symbol | that way is over; its state drops out | „B hat keine Regel für Lücke – dieser Weg ist zu Ende, B fällt weg.“ |
+| No state left | every way is over before the end; the run ends with Nein | „Kein Zustand mehr – Nein.“ |
+| Acceptance | **at least one** way reads the whole word and ends in a Ja-state; the other ways do not matter | „Endet mindestens ein Weg in einem Ja-Zustand, sagt der Automat Ja.“ |
+| Rejection | no way ends in a Ja-state | „Kein Weg endet in einem Ja-Zustand – Nein.“ |
 | Why at all | NFAs are often much smaller and easier to think | „Mit mehreren Folgezuständen brauchst du weniger Zustände.“ |
 | NFA → DFA | each set of states becomes one DFA state | „Aus „A und B“ wird ein Zustand „A+B“.“ |
 | A jump (ε) | a rule without „Vorwärts“ | „Ein Sprung: Der Automat wechselt den Zustand, ohne zu lesen.“ |
 | ε-NFA → NFA | a state takes over the rules of the states it jumps to | „Springt A nach B, darf A alles, was B darf. Ist B ein Ja-Zustand, wird A einer.“ |
 | Equally powerful | NFA, ε-NFA and DFA give the same answers | „Gleich mächtig – wie bei einer Aktion pro Regel.“ |
+
+### 2.1 Ways and acceptance
+
+The set of states says *what* the automaton answers; a way says *why*. „Es gibt einen Weg“ is what children know from a maze (L30 „Labyrinth“); „a set contains a Ja-state“ is bookkeeping. So the app defines acceptance by ways and shows the set as the way to follow all of them at once:
+
+- **The rule, in the introduction of chapter 1 and in „Mehr dazu“:** „Ein Wort gehört zur Sprache, wenn es mindestens einen Weg durch den Automaten gibt, der das ganze Wort liest und in einem Ja-Zustand endet.“ „Mehr dazu“ adds: „Informatiker sagen: Ein NEA akzeptiert ein Wort, wenn es eine akzeptierende Berechnung gibt.“
+- **„Weg“, not „Lauf“:** in the app „Lauf“ (run) is the run of the panda (glossary), and that stays one run. A way is one choice through the automaton; one run of the panda follows all ways at once.
+- **„Mindestens einer“ both ways round:** one good way is enough, even when other ways end in a Nein-state or are over early – Ja is not a vote of the ways. For Nein every way must fail.
+- **Ways before sets (introduction of chapter 1, ADR-046):** the word „Bambus, Lücke“ on the NFA of 1.1. The graph walks the two ways one after the other, each a highlighted path: A, A, A ends in a Nein-state, A, B, C ends in the Ja-state C. „Ein Weg reicht – Ja.“ Then „Bambus, Lücke, Lücke“: the way through C is over, because C has no rule for Lücke; only the way that stays in A is left – „Kein Weg endet in einem Ja-Zustand – Nein.“ Only then the set: „Alle Wege auf einmal: Der Automat merkt sich, wo die Wege gerade sind. Zustände: A, C.“
+- **The way to Ja after every run:** at the end of a run with Ja, the app shows **one** way to a Ja-state: its arrows light up in the graph and the state line names it, „Ja – ein Weg endet im Ja-Zustand C: A → B → C.“ With Nein there is no such way: „Nein – kein Weg endet in einem Ja-Zustand.“ The app shows one way, not all: their number can double with every symbol. The way shown is a fixed choice (section 5.2), so the same run always shows the same way.
+- **In the conversions:** a DFA state „A+B“ means „die Wege können in A oder in B sein“ (chapter 2), and the trap is „kein Weg mehr“ (2.4). A jump is a step of a way that reads nothing: „A → Sprung → B“ (chapters 3 and 4).
 
 ## 3. Path 3 „Panda-Meister“
 
@@ -56,7 +69,7 @@ Alphabet „Lücke, Bambus“ (gap, bamboo) everywhere; the two „Bunte Beete�
 
 | # | Level (working title) | Task type | Language | Why |
 |---|---|---|---|---|
-| 1.1 | „In welchen Zuständen?“ (in which states?) | „Was passiert?“ (predict, PD-034) | given NFA for „Das vorletzte Zeichen ist ein Bambus“ (3 states) | Reading first: after „Bambus, Lücke“ the automaton is in A and C. Ja or Nein at the end? |
+| 1.1 | „In welchen Zuständen?“ (in which states?) | „Was passiert?“ (predict, PD-034) | given NFA for „Das vorletzte Zeichen ist ein Bambus“ (3 states) | Reading first: after „Bambus, Lücke“ the automaton is in A and C. Ja or Nein at the end? The answer shows the way that leads to Ja. |
 | 1.2 | „Das vorletzte Zeichen“ | build | as in 1.1 | NFA 3 states; the DFA needs 4 and is harder to find. |
 | 1.3 | „Bambus, Lücke, Bambus“ | build | the word contains „Bambus, Lücke, Bambus“ | NFA 4 states in a row; the DFA needs tricky back arrows. |
 | 1.4 | „Endet mit Lücke, Bambus“ | build | the word ends with „Lücke, Bambus“ | Practice; the end of a word is what NFAs are good at. |
@@ -101,7 +114,7 @@ NFA levels (several next states allowed, jumps not) with the ε-NFA shown read-o
 
 - **One panda** walks the bed exactly as today (game semantics §2 keeps "exactly one panda"). Nothing is drawn above it.
 - A **state line** next to the word bar names all current states (the debugger names one state today): „Zustände: A, C“. With none left: „Kein Zustand mehr“.
-- At the end of the word: „Ja – A ist ein Ja-Zustand.“ or „Nein – keiner der Zustände ist ein Ja-Zustand.“
+- At the end of the word: „Ja – ein Weg endet im Ja-Zustand C: A → B → C.“ or „Nein – kein Weg endet in einem Ja-Zustand.“ With no state left: „Kein Zustand mehr – Nein. Alle Wege sind vorher zu Ende.“
 
 ### 4.2 Rule table (all three views, PD-076)
 
@@ -113,6 +126,7 @@ NFA levels (several next states allowed, jumps not) with the ε-NFA shown read-o
 ### 4.3 Graph
 
 - Two arrows with the same label leave a state; **every current state is highlighted** during a run.
+- At the end of a run with Ja, the arrows of the way shown (section 2.1) light up; in the introduction of chapter 1 the graph walks the ways one after the other.
 - A jump is a **dashed** arrow labelled „—“ („Mehr dazu“ (more about it): „Informatiker schreiben ε“).
 - Chapters 2 and 4: the given automaton stands read-only beside the one being built (tabs on phones); a DFA state may be named after its set („A+B“).
 
@@ -120,6 +134,7 @@ NFA levels (several next states allowed, jumps not) with the ε-NFA shown read-o
 
 - A step reads one symbol for all current states at once: „Bambus gelesen: A → A und B; C → keine Regel, C fällt weg. Zustände: A, B.“
 - Jumps follow **within the same step**, as a second line: „Sprünge: B → D. Zustände: A, B, D.“ A word of length n still needs at most n steps (§5a), and a jump cycle cannot hang.
+- The last line names the way to Ja, or says that there is none (section 2.1).
 - „Schritt zurück“ (step back) restores the previous set exactly. There is still **one** list of snapshots – a snapshot holds a set of states.
 
 ## 5. Engine and architecture
@@ -144,12 +159,16 @@ NFA levels (several next states allowed, jumps not) with the ε-NFA shown read-o
 
 The jump closure is a fixpoint over at most `maxStates` states, so every run ends after at most n steps. Without jumps the closure is the set itself.
 
+**Ways.** A way for the first k symbols of a word is a sequence of states from the start state where each next state follows by a rule for the symbol read, with jumps in between. The rule of acceptance is: Ja if a way reads the whole word and ends in a state with `accepting: true`. The set after k steps is exactly the set of the ends of all ways for the first k symbols (induction over k, with the jump closure), so the set semantics above decides exactly this rule; the tests check the two against each other (section 6).
+
+**The way shown.** Each snapshot keeps, for every state of its set, **one** predecessor: the state it came from and the rule (or jump) used, the first in a fixed order (by state id). Following the predecessors back from the first Ja-state of the last set gives the way shown. The predecessors are display data only; the step itself does not change.
+
 ### 5.3 Data and format
 
 - **Level rule:** an optional `acceptor.nondeterminism: 'nextStates' | 'jumps'` (name open): absent means a DFA as today, `nextStates` allows several next states (chapters 1 and 4), `jumps` also allows jumps (chapter 3). `acceptorRules` gains the field, so the rule keeps its single definition (AGENTS.md, ADR-133).
 - **Given automaton:** chapters 2 and 4 show an automaton read-only beside the task (`acceptor.given`, name open). It never runs as the learner's program; a golden test proves it decides the level's language.
 - **Jump:** an acceptor transition with `actions: []` and `blossomKind: any`. No new transition type; the hash of every existing file stays the same.
-- **Snapshot:** `stateIds: string[]` (sorted) for these runs; DFA runs keep `stateId`, or become the special case of a set with one element (decided in the ADR).
+- **Snapshot:** `stateIds: string[]` (sorted) for these runs, and one predecessor per state for the way shown (`via`, name open); DFA runs keep `stateId`, or become the special case of a set with one element (decided in the ADR).
 - **Equivalence (ADR-099):** the pair search becomes a search over (set, set) – the conversion on the fly, never shown. An automaton with n states has at most 2^n sets; the automata of the path have a handful of states (6 states: 64 sets).
 - **Learning path:** a third path in `learn-path.json` with a third path card on „Lernen“; the per-path numbering, the clear ending of a path and the start page of the two-path work apply unchanged.
 
@@ -163,6 +182,7 @@ The jump closure is a fixpoint over at most `maxStates` states, so every run end
 
 - **Engine golden cases** (`fixtures/golden/`): two next states for one symbol, a state dropping out, no state left before the end, Ja by one of several states, a jump, a jump cycle, the start closure; every case recomputed by the independent Python reference in `tools/validate_bundle.py` (a short set simulation).
 - **Content:** each reference NFA and ε-NFA against its predicate in `LANGUAGES` on all words up to length 10; the Python validator additionally converts it into a DFA and compares that with the predicate. Chapters 2 and 4: the given automaton decides the level's language; the reference of the learner's task has no several next states (chapter 2) or no jumps (chapter 4).
+- **Ways:** on every Ja-run of the golden cases and of every reference up to length 8, the way shown is a real way – every arrow exists, it reads the whole word, it ends in a Ja-state. The Python validator decides acceptance a second time by listing all ways for short words and compares that with the set simulation.
 - **Equivalence:** NFA and ε-NFA against DFA and against each other, including the shortest distinguishing word.
 - **Unit and E2E:** several rows for one symbol, the marked set in table, graph and state line, step back, „— ohne Lesen“, the given automaton beside the task, the third path card, axe in every Playwright project.
 
@@ -205,9 +225,11 @@ All answers by the project owner on 2026-12-06.
 | 10.11 | Words | „mehrere Folgezustände“, „in mehreren Zuständen gleichzeitig“, „Zustände: A, C“, „Kein Zustand mehr – Nein.“, „Zustandsmenge“ and DFA states named „A+B“, „Sprung ohne Lesen“; „NEA“, „DEA“ and „ε“ only in „Mehr dazu“ |
 | 10.12 | Sandbox and own levels | several next states and jumps are offered there too, like „Mit Falle“ / „Ohne Falle“ |
 | 10.13 | Before building | a mock-up after the review of this concept |
+| 10.14 | Acceptance | an NFA accepts a word if at least one way (run) ends in a Ja-state; the app must make this clear (section 2.1) |
 
-Owner's words: „wir führen NFA nur für Akzeptoren ein, dann braucht man keine Geister-Pandas oder Gedankenblasen. Man kann aber in mehreren Zuständen gleichzeitig sein. Das umwandeln in einen DFA ist ein eigenes Kapitel. Erstmal nur mehrere Folgezustände, Epsilon-Kanten in ein eigenes Kapitel.“ – and then: „ach, 1.0 ist doch nur ein Name. NFA, dann Umwandlung von NFA in DFA, dann epsilon-NFA, dann Umwandlung von epsilon NFA in NFA, Umwandlung von Epsilon-NFA in DFA als Knobelaufgabe. Der Rest passt so, passe das Konzept an.“
+Owner's words: „wir führen NFA nur für Akzeptoren ein, dann braucht man keine Geister-Pandas oder Gedankenblasen. Man kann aber in mehreren Zuständen gleichzeitig sein. Das umwandeln in einen DFA ist ein eigenes Kapitel. Erstmal nur mehrere Folgezustände, Epsilon-Kanten in ein eigenes Kapitel.“ – and then: „ach, 1.0 ist doch nur ein Name. NFA, dann Umwandlung von NFA in DFA, dann epsilon-NFA, dann Umwandlung von epsilon NFA in NFA, Umwandlung von Epsilon-NFA in DFA als Knobelaufgabe. Der Rest passt so, passe das Konzept an.“ – and after the review: „Das Konzept sieht für mich gut aus. Es sollte irgendwie klar werden, dass ein NFA ein Wort akzeptiert, wenn es mindestens einen Run gibt, der in einem akzeptierenden Zustand endet.“
 
-## 11. Open detail
+## 11. Open details
 
 1. **What a conversion level checks:** in chapters 2 and 4 the app can only check that the learner's automaton decides the right language and has the right kind (a DFA; an NFA without jumps). It cannot see whether the method was used – a correct DFA found another way passes too. Should a level also limit the number of states (e.g. at most the number of sets the method gives)? *Recommended: no extra check* – any correct automaton of the right kind passes, as in every other level; the guide and the introduction teach the method, and a hidden check of the method would be a "hidden exam test" (a v1 non-goal).
+2. **How the rule of 10.14 shows (section 2.1):** the word „Weg“ in the app, the ways one after the other in the introduction of chapter 1, and one way to Ja lit up at the end of every Ja-run. *Recommended: all three* – the introduction tells the rule once, the way after each run shows it every time, and the mock-up will show both. Smaller: only the introduction and „Mehr dazu“, without the way after each run (no predecessors in the snapshot); then the rule is told once but never seen again. Not recommended: listing every way in the debugger – their number doubles with each symbol.
