@@ -22,28 +22,32 @@ export async function axeViolations(page: Page, label = ''): Promise<string[]> {
 }
 
 /**
- * Scrolls so that no control is cut by the top edge of the debugger dock. axe's target-size rule
- * counts a control half under the fixed dock as too small, so the verdict would depend on where the
- * page happens to be scrolled (and on the fonts of the machine). Controls fully above or fully below
- * the edge are checked as usual; users scroll, and `scroll-padding-bottom` keeps focus clear of the dock.
+ * Scrolls so that no control of the page overlaps a control of the fixed debugger dock. axe's
+ * target-size rule counts a control that a dock button half covers as too small, so the verdict
+ * would depend on where the page happens to be scrolled and on the fonts of the machine (CI on Linux
+ * fails where Windows passes). Users scroll, and `scroll-padding-bottom` keeps focus clear of the dock.
  */
 export async function clearDockEdge(page: Page): Promise<void> {
   await page.evaluate(() => {
     const dock = document.querySelector('.debugger.is-dock')
     if (dock === null) return
-    const cut = (): number => {
-      const edge = dock.getBoundingClientRect().top
+    const controls = 'button, select, input, summary, a[href]'
+    const overlap = (a: DOMRect, b: DOMRect): boolean =>
+      a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom
+    // How far the page must move up so that every page control that touches a dock control ends above it.
+    const needed = (): number => {
+      const inDock = [...dock.querySelectorAll(controls)].map((e) => e.getBoundingClientRect())
       let most = 0
-      for (const e of document.querySelectorAll('button, select, input, summary, a[href]')) {
+      for (const e of document.querySelectorAll(controls)) {
         if (dock.contains(e)) continue
         const r = e.getBoundingClientRect()
-        if (r.height > 0 && r.top < edge && r.bottom > edge) most = Math.max(most, r.bottom - edge)
+        if (r.height === 0) continue
+        for (const d of inDock) if (overlap(r, d)) most = Math.max(most, r.bottom - d.top)
       }
       return most
     }
-    // Move the page up past the cut control, a few times at most (the next one may be cut then).
-    for (let i = 0; i < 8; i++) {
-      const by = cut()
+    for (let i = 0; i < 12; i++) {
+      const by = needed()
       if (by === 0) return
       window.scrollBy(0, Math.ceil(by) + 1)
     }
