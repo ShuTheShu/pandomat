@@ -47,9 +47,18 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | Version on the start page | Done (2026-12-06) for the web version | Log "The start page names the version"; branch `feat/version-on-start-page`; PD-074 |
 | Sensors in the first acceptor rules | Done (2026-12-06) for the web version; a new test with the tester open | Log "The first acceptor rules with sensors"; branch `feat/acceptor-sensor-table`; PD-075, ADR-132 |
 | Rule views and „Mit/Ohne Falle“ | Done (2026-12-06) for the web version; a new test with the tester open | Log "Three views of acceptor rules, and „Nein“ instead of a trap"; branch `feat/acceptor-views`; PD-076, ADR-133 |
+| Outfits as pictures without names | Done (2026-12-06) for the web version | Log "Panda outfits as pictures"; branch `feat/outfit-pictures-only`; PD-077 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-12-06 – Panda outfits as pictures (PD-077)
+
+**Reason:** the project owner found the outfit names awkward („Lang Haar Panda und lange Haare klingen beide doof“) and personal names risky (culture, cliché), and asked for no names at all.
+
+**Done (branch `feat/outfit-pictures-only`):** `OutfitPicker` shows the pictures only (88 px), each with a description as `alt` and tooltip („Panda ohne Kostüm“, „Panda im Ninja-Anzug“, …, „Panda mit langen Haaren“) in German and English; the cards stand in an even grid – all nine in one row on desktop and tablet, three by three on phones.
+
+**Verification (Windows 11):** `pnpm check` green; `OutfitSection.test.tsx` (descriptions as names, no visible names, tooltip = description). Looked at the picker at 1440, 768 and 390 px width. Documentation screenshots recaptured: `start.png` changes (it shows the picker); `level-solved.png` differed only in a frame of the celebration's leaf animation and is kept. No pixel baseline shows the picker. E2E: `app-shell`, `english`, `persistence` and `profiles` specs in all six projects, axe included – 84 passed. Android build not run (M8 postponed).
 
 ### 2026-12-06 – Three views of acceptor rules, and „Nein“ instead of a trap (PD-076, ADR-133)
 

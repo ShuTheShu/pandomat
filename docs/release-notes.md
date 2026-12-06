@@ -4,6 +4,9 @@ The app is in German and, since PD-066, in English. UI labels are quoted exactly
 
 ## Unreleased
 
+### Panda outfits as pictures (2026-12-06)
+- **„Dein Panda“ without names** (PD-077): the outfits are now just larger pictures. A screen reader and the tooltip say what each one shows, e.g. „Panda mit Blüte im Haar“ (panda with a blossom in its hair) instead of „Panda-Mädchen“.
+
 ### Three views of acceptor rules, and „Nein“ instead of a trap (2026-12-06)
 - **„Mit Sensoren“, „Mit Zeichen“, „Kurz“** (With sensors, With symbols, Short; PD-076): „Regeln anzeigen“ above the table switches between three views of the same rules, in every view bamboo first, then „Lücke“, then the end of the word. „Irgendwo ein Bambus“ shows the sensors only, „Das erste Zeichen“ introduces „Mit Zeichen“, „Das letzte Zeichen“ introduces „Kurz“. A new view carries „neu“ and the panda invites you to try it; your choice stays. „⋯“ hides a view, the settings show it again. „Ausführlich“, „Als Standard verwenden“ and „Mehr Hilfe anzeigen“ are gone.
 - **„Mit Falle“ / „Ohne Falle“ instead of four help stages:** with a trap, every rule and every end of word must be filled in. Without a trap (from „Nur Bambus“ on, introduced as „Nein statt Falle“) a rule can say **„✕ Nein (sofort)“**, and an open end of word means „Nein“. In the graph „Nein“ is a red dot with arrows; the debugger says „Regel sagt Nein. Das Wort gehört nicht dazu, der Rest wird nicht mehr gelesen.“ The level editor and the sandbox choose „Nein sagen: Mit Falle | Ohne Falle“.

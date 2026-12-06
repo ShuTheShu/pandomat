@@ -1,12 +1,15 @@
-// „Dein Panda“ (PD-042): the outfits as a radio group of pictures. Used on the start page and in the
-// settings; every outfit is there from the start – nothing is unlocked by progress.
+// „Dein Panda“ (PD-042, PD-077): the outfits as a radio group of pictures without visible names. Each
+// picture says what it shows („Panda mit Strohhut“) for screen readers and as a tooltip. Used on the
+// start page and in the settings; every outfit is there from the start – nothing is unlocked by
+// progress.
 import { useId } from 'react'
 import { PANDA_OUTFITS, type PandaOutfit } from '../core/outfits'
 import { t, type MessageKey } from '../i18n'
 import { spriteUrl } from '../render/sprite-urls'
 import { outfit as outfitStore, useOutfit } from '../state/hooks'
 
-const OUTFIT_NAMES = {
+/** What each picture shows; never a name of its own (PD-077). */
+const OUTFIT_PICTURES = {
   classic: 'settings.outfit.classic',
   ninja: 'settings.outfit.ninja',
   karate: 'settings.outfit.karate',
@@ -25,7 +28,11 @@ export function OutfitPicker() {
     <fieldset className="outfit-choice">
       <legend>{t('settings.outfit.intro')}</legend>
       {PANDA_OUTFITS.map((outfit) => (
-        <label key={outfit} className={`outfit-option${outfit === chosen ? ' is-chosen' : ''}`}>
+        <label
+          key={outfit}
+          className={`outfit-option${outfit === chosen ? ' is-chosen' : ''}`}
+          title={t(OUTFIT_PICTURES[outfit])}
+        >
           <input
             type="radio"
             name={name}
@@ -35,8 +42,12 @@ export function OutfitPicker() {
               outfitStore().getState().setOutfit(outfit)
             }}
           />
-          <img src={spriteUrl('panda-south', outfit)} alt="" width="72" height="72" />
-          <span>{t(OUTFIT_NAMES[outfit])}</span>
+          <img
+            src={spriteUrl('panda-south', outfit)}
+            alt={t(OUTFIT_PICTURES[outfit])}
+            width="88"
+            height="88"
+          />
         </label>
       ))}
     </fieldset>
