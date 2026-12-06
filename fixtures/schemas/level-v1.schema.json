@@ -488,6 +488,10 @@
             "all"
           ]
         },
+        "tryRuns": {
+          "description": "A „Was passiert?“ level with several runs (PD-079): the debugger stays open while answering, in the start view only until „Prüfen“. Needs nondeterminism and a predict task.",
+          "type": "boolean"
+        },
         "given": {
           "description": "An automaton shown read-only beside the task (the conversions, PD-079); it may use several next states and jumps.",
           "$ref": "automaton-v1.schema.json"
@@ -571,6 +575,7 @@
                       "target",
                       "testWorld",
                       "step",
+                      "runTable",
                       "none"
                     ]
                   },

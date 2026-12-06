@@ -6,8 +6,10 @@ import type { Automaton, Level, TestCase, World } from '../core/types'
 import { createLevelLibrary } from './level-library'
 import {
   createLevelSession,
+  debuggerHidden,
   CUSTOM_WORD_ID,
   offeredSensors,
+  runViewLocked,
   resultsCurrent,
   selectedTestCase,
   usesWhiteBlossoms,
@@ -419,5 +421,28 @@ describe('„Lauf finden“ (PD-079)', () => {
     sim().stepForward()
     expect(session.session.getState().foundRuns).toEqual(['w1', 'w2'])
     expect(statusOf(progress.getState(), findRun.id, 1)).toBe('completed')
+  })
+
+  it('„Was passiert?“ hides the debugger until „Prüfen“, unless the level lets the learner try the runs', () => {
+    const predict: Level = {
+      ...findRun,
+      id: 'predict-runs',
+      task: {
+        type: 'predict',
+        program: secondLast,
+        questions: [{ id: 'q', kind: 'verdict', testCaseId: 'w1' }],
+      },
+    }
+    const answering = { questionId: 'q', revealed: false, answersChecked: false }
+    const checked = { ...answering, answersChecked: true }
+    expect(debuggerHidden(predict, answering)).toBe(true)
+    expect(debuggerHidden(predict, checked)).toBe(false)
+    expect(runViewLocked(predict, answering)).toBe(false)
+    // „Gibt es einen Lauf zum Ja?“ (1.2): trying the runs is how to answer – in the start view only.
+    const trying = { ...predict, acceptor: { ...predict.acceptor!, tryRuns: true } }
+    expect(debuggerHidden(trying, answering)).toBe(false)
+    expect(runViewLocked(trying, answering)).toBe(true)
+    expect(runViewLocked(trying, checked)).toBe(false)
+    expect(runViewLocked(trying, { ...answering, revealed: true })).toBe(false)
   })
 })

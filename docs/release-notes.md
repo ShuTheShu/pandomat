@@ -4,6 +4,11 @@ The app is in German and, since PD-066, in English. UI labels are quoted exactly
 
 ## Unreleased
 
+### Path 3 „Panda-Meister“: several runs (2026-12-06)
+- **A third garden path** (PD-079) with two chapters and nine levels. **„Mehrere Läufe“** (several runs) introduces automata with two rules for one symbol in four steps: find a run to Ja yourself („Lauf finden“), say Ja or Nein by trying every run, read the „Lauf-Tabelle“ with all runs where two runs meet (with a guide), and follow all runs at once as a set of states. A word belongs to the language if at least one run ends in a Ja-state. **„Mehrere Folgezustände“** (several next states) lets you build such automata: the second-to-last symbol, „Bambus, Lücke, Bambus“, ending with „Lücke, Bambus“ and, as a puzzle, the third-to-last symbol.
+- **Trying runs while answering:** in „Gibt es einen Lauf zum Ja?“ and „Alle Läufe auf einmal“ the debugger is open before „Prüfen“, because trying the runs is how to answer; the other view opens after „Prüfen“.
+- Path 2 now ends with a note on path 3; the start page, the „Lernbuch“ and the map have a third part.
+
 ### Several runs in the sandbox (2026-12-06)
 - **„Art des Automaten“ (Kind of automaton)** for a sandbox acceptor (PD-079): „Ein Folgezustand je Zeichen“ (one next state per symbol) as before, **„Mehrere Folgezustände“** (several next states) or **„Mehrere Folgezustände und Sprünge ohne Lesen“** (… and jumps without reading). With several next states „Ohne Falle“ applies; a word belongs to the language if at least one run ends in a Ja-state.
 - **„+ Regel“ (+ Rule)** under each state adds one more rule for a symbol or a jump „— ohne Lesen“ (without reading). Each rule is a row of its own; „Kurz“ shows „bei Bambus → A und B“ and „Sprung → B“. In the graph a jump is a dashed arrow labelled „—“.

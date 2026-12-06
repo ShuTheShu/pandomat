@@ -14,9 +14,11 @@ import '../styles/runs.css'
 interface Props {
   readonly simulation: SimulationStoreApi
   readonly alphabet: readonly WordSymbol[]
+  /** „Was passiert?“ with `tryRuns`: the other view opens only after „Prüfen“ (PD-079). */
+  readonly viewLocked?: boolean
 }
 
-export function RunsControls({ simulation, alphabet }: Props) {
+export function RunsControls({ simulation, alphabet, viewLocked = false }: Props) {
   const run = useSimulation(simulation, (s) => s.run)
   const tried = useSimulation(simulation, (s) => s.tried)
   // Reading `runView` makes the switch follow the learner's choice before a run exists.
@@ -24,6 +26,7 @@ export function RunsControls({ simulation, alphabet }: Props) {
   const view = run?.config.runView ?? simulation.getState().startView()
   const [tableOpen, setTableOpen] = useState(false)
   const tableId = useId()
+  const lockedId = useId()
   const sim = () => simulation.getState()
   const choices = run === undefined || isTerminal(run.snapshot.status) ? undefined : run.snapshot.choices
   const log = run === undefined ? undefined : stepLogText(run)
@@ -42,6 +45,8 @@ export function RunsControls({ simulation, alphabet }: Props) {
               type="button"
               className="tool-button"
               aria-pressed={view === v}
+              disabled={viewLocked && view !== v}
+              {...(viewLocked && view !== v ? { 'aria-describedby': lockedId } : {})}
               data-guide={`run-view-${v}`}
               onClick={() => {
                 if (view !== v) sim().setRunView(v)
@@ -65,6 +70,11 @@ export function RunsControls({ simulation, alphabet }: Props) {
           <span>{t('runs.table.toggle')}</span>
         </button>
       </div>
+      {viewLocked && (
+        <p className="muted run-view-locked" id={lockedId}>
+          {t(view === 'choose' ? 'runs.view.lockedChoose' : 'runs.view.lockedAll')}
+        </p>
+      )}
       {log !== undefined && (
         <p className="run-log" aria-live="polite">
           {log}

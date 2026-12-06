@@ -3,7 +3,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { BUILTIN_LEVELS } from '../content/levels'
 import type { LevelGuide } from '../core/guide'
-import type { Automaton, Level } from '../core/types'
+import { taskType, type Automaton, type Level } from '../core/types'
 import { createDemoStore, demoTick, followGuideStep } from './guide-demo'
 import { createLevelLibrary } from './level-library'
 import { currentWorldResult } from './level-session'
@@ -12,7 +12,8 @@ import { createProgressStore, statusOf } from './progress'
 import { createProjectLibrary, programEditorStateFrom } from './projects'
 import { createWorkspace } from './workspace'
 
-const guided = BUILTIN_LEVELS.filter((l) => l.guide !== undefined)
+// A „Was passiert?“ level has nothing to build, so it offers no demo (PD-079, 1.3).
+const guided = BUILTIN_LEVELS.filter((l) => l.guide !== undefined && taskType(l) !== 'predict')
 
 describe('Vorführung', () => {
   it.each(guided.map((l) => [l.id, l] as const))('%s: the demo plays the guide to the end', (_id, level) => {

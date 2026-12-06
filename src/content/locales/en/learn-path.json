@@ -31,6 +31,22 @@
     "text": "From one action per rule to colourful beds: your panda reads words and says Yes or No.",
     "source": "d139f9cd"
   },
+  "paths/pfad-3/title": {
+    "text": "Panda master",
+    "source": "0b092d8b"
+  },
+  "paths/pfad-3/intro": {
+    "text": "Several runs and several next states: an automaton can be in several states at the same time.",
+    "source": "4437b26c"
+  },
+  "paths/pfad-3/done/title": {
+    "text": "You are a panda master!",
+    "source": "ad13970b"
+  },
+  "paths/pfad-3/done/text": {
+    "text": "You follow many runs at once and build automata with several next states.",
+    "source": "97d55f6f"
+  },
   "chapters/kennenlernen/title": {
     "text": "Meet the panda",
     "source": "ed63bb7f"
@@ -110,5 +126,21 @@
   "chapters/bunte-beete/intro": {
     "text": "Green or golden? More kinds of bamboo mean more symbols.",
     "source": "cb5f92fd"
+  },
+  "chapters/mehrere-laeufe/title": {
+    "text": "Several runs",
+    "source": "0cb78113"
+  },
+  "chapters/mehrere-laeufe/intro": {
+    "text": "A state has two rules for bamboo. Which run leads to Yes?",
+    "source": "7e6c5f0d"
+  },
+  "chapters/mehrere-folgezustaende/title": {
+    "text": "Several next states",
+    "source": "dcbfd277"
+  },
+  "chapters/mehrere-folgezustaende/intro": {
+    "text": "Now you build automata with several next states yourself.",
+    "source": "407e820b"
   }
 }

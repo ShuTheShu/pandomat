@@ -250,5 +250,41 @@
   "retell/L63-gleich-oder-verschieden": {
     "text": "Find a word where Mia and Ben give different answers. Or say that there isn’t one.",
     "source": "0b631551"
+  },
+  "retell/L64-finde-einen-lauf": {
+    "text": "At every bamboo in A, choose: A or B? At the end the run should stand in C. You need that for both words.",
+    "source": "05a22fd0"
+  },
+  "retell/L65-gibt-es-einen-lauf": {
+    "text": "Say Yes or No for every word. Yes if a run ends in C. No if none makes it.",
+    "source": "dc6969b0"
+  },
+  "retell/L66-alle-laeufe": {
+    "text": "Open the table of runs. Count the runs and read off in which states they are.",
+    "source": "b1de71be"
+  },
+  "retell/L67-in-welchen-zustaenden": {
+    "text": "Follow all states at once. Which are they after the symbol? Yes or No at the end?",
+    "source": "5e97def1"
+  },
+  "retell/L68-wie-viele-laeufe": {
+    "text": "Count the runs for four bamboos. And count the states.",
+    "source": "672aa2e1"
+  },
+  "retell/L69-das-vorletzte-zeichen": {
+    "text": "Yes if a bamboo stands second to last. Use two rules for bamboo.",
+    "source": "28fe3df5"
+  },
+  "retell/L70-bambus-luecke-bambus": {
+    "text": "Yes if the word contains “bamboo, gap, bamboo” somewhere.",
+    "source": "f1c1f7df"
+  },
+  "retell/L71-endet-mit-luecke-bambus": {
+    "text": "Yes if the last two symbols are gap and bamboo.",
+    "source": "27d02c6f"
+  },
+  "retell/L72-das-drittletzte-zeichen": {
+    "text": "Yes if a bamboo stands third to last.",
+    "source": "0f357139"
   }
 }

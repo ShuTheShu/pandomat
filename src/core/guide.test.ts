@@ -69,6 +69,7 @@ describe('guide checks', () => {
       { kind: 'action', state: 1, rule: 0 },
       { kind: 'action', state: 1, rule: 0, index: 2 },
       { kind: 'target', state: 0, rule: 2 },
+      { kind: 'runTable' },
     ]
     expect(targets.map(guideTargetKey)).toEqual([
       'addState',
@@ -80,6 +81,7 @@ describe('guide checks', () => {
       'action-1-0-0',
       'action-1-0-2',
       'target-0-2',
+      'run-table',
     ])
     expect(guideText('Von {state0} nach {state2}', a, (n) => `Zustand ${String(n + 1)}`)).toBe(
       'Von Laufen nach Zustand 3',

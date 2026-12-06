@@ -270,7 +270,7 @@ export function GuidePanel(props: Props) {
         ? 'table'
         : step.target.kind === 'addState' && !wide && view !== 'table' && view !== 'graph'
           ? 'table'
-          : step.target.kind === 'step' && !wide && view !== 'debugger'
+          : (step.target.kind === 'step' || step.target.kind === 'runTable') && !wide && view !== 'debugger'
             ? 'debugger'
             : step.target.kind === 'testWorld' && !wide && view !== 'task'
               ? 'task'

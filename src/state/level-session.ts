@@ -293,6 +293,25 @@ export function runUnlocked(s: Pick<LevelSessionState, 'revealed' | 'answersChec
 }
 
 /**
+ * The debugger of a „Was passiert?“ level is hidden until the run is unlocked (ADR-104) – unless the
+ * level lets the learner try the runs while answering (`tryRuns`, PD-079).
+ */
+export function debuggerHidden(
+  level: Level,
+  s: Pick<LevelSessionState, 'questionId' | 'revealed' | 'answersChecked'>,
+): boolean {
+  return s.questionId !== undefined && !runUnlocked(s) && level.acceptor?.tryRuns !== true
+}
+
+/** While answering a `tryRuns` level, the debugger keeps the level's start view (PD-079). */
+export function runViewLocked(
+  level: Level,
+  s: Pick<LevelSessionState, 'revealed' | 'answersChecked'>,
+): boolean {
+  return level.acceptor?.tryRuns === true && !runUnlocked(s)
+}
+
+/**
  * The question a tap on the shown world answers (ADR-104): the question being answered if it asks
  * for a cell of this world, otherwise the first cell question about this world.
  */

@@ -567,7 +567,10 @@ def base_level_errors(lvl):
         if any(s not in alphabet for w in words for s in w['word']):
             errors.append('WORD_SYMBOL_NOT_IN_ALPHABET')
         # PD-079: several runs only „Ohne Falle“; a run view only with several runs
-        if ('nondeterminism' in spec and spec['stage'] != 'classic') or ('runView' in spec and 'nondeterminism' not in spec):
+        # „Läufe probieren“ while answering only in a „Was passiert?“ level with several runs
+        try_runs = 'tryRuns' in spec and ('nondeterminism' not in spec
+                                          or (lvl.get('task') or {}).get('type') != 'predict')
+        if ('nondeterminism' in spec and spec['stage'] != 'classic') or ('runView' in spec and 'nondeterminism' not in spec) or try_runs:
             errors.append('ACCEPTOR_SPEC_MISMATCH')
         # An automaton shown beside the task may use several next states and jumps.
         given = spec.get('given')

@@ -10,7 +10,11 @@ import {
   type LessonPlay,
   type LessonTask,
 } from '../../core/lesson'
-import { ACTIONS, type ActionId } from '../../core/types'
+import { ACTIONS, type ActionId, type Automaton, type Word } from '../../core/types'
+import { allRuns } from '../../state/runs'
+import { cellText } from '../simulation/RunTable'
+import { stateName } from '../program/labels'
+import '../styles/runs.css'
 import type { PandaSpriteId } from '../../render/sprites'
 import { formatDiagnostic, t, tPlural, type MessageKey } from '../../i18n'
 import { useSimulation } from '../../state/hooks'
@@ -530,6 +534,8 @@ export function Figure({ figure }: { readonly figure: LessonFigure }) {
       return <SensorsToSymbol />
     case 'noInsteadOfTrap':
       return <NoInsteadOfTrap />
+    case 'runTable':
+      return <RunsFigure automaton={figure.automaton} word={figure.word} />
     case 'facing':
       return (
         <ul className="lesson-figure lesson-facing">
@@ -548,6 +554,64 @@ export function Figure({ figure }: { readonly figure: LessonFigure }) {
         </ul>
       )
   }
+}
+
+/**
+ * The Lauf-Tabelle of an introduction (PD-079, concept §4.5): every run of the word as a row, and as
+ * the last row the states of each column, merged into a set.
+ */
+function RunsFigure({ automaton, word }: { readonly automaton: Automaton; readonly word: Word }) {
+  const all = allRuns(automaton, word)
+  const columns = [
+    t('runs.table.start'),
+    ...word.map((s, i) => t('runs.table.column', { n: i + 1, symbol: symbolLabel(s, BED_ALPHABET) })),
+  ]
+  return (
+    <figure className="lesson-figure run-table lesson-run-table">
+      <figcaption className="lesson-controls-caption">
+        {t('lesson.figure.runsCaption', { word: wordText(word, BED_ALPHABET) })}
+      </figcaption>
+      <div className="run-table-scroll" role="region" aria-label={t('runs.table.region')} tabIndex={0}>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{t('runs.table.run')}</th>
+              {columns.map((c, i) => (
+                <th key={i} scope="col">
+                  {c}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {all.rows.map((row, r) => (
+              <tr key={r} className={row.accepted ? 'is-yes' : undefined}>
+                <th scope="row">{r + 1}</th>
+                {columns.map((_, i) => (
+                  <td key={i}>{cellText(automaton, row, i, word.length)}</td>
+                ))}
+              </tr>
+            ))}
+            <tr className="run-table-sets">
+              <th scope="row">{t('runs.table.sets')}</th>
+              {columns.map((_, i) => {
+                const set = all.sets[i]
+                return (
+                  <td key={i}>
+                    {set === undefined
+                      ? ''
+                      : set.length === 0
+                        ? t('runs.table.noState')
+                        : set.map((s) => stateName(automaton, s)).join(', ')}
+                  </td>
+                )
+              })}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+  )
 }
 
 /** A small world to steer with the buttons of the level; nothing is saved (ADR-049). */

@@ -146,6 +146,19 @@ describe('checks of the level format', () => {
     ).toContain('TASK_SPEC_MISMATCH')
   })
 
+  it('lets the learner try the runs while answering only in „Was passiert?“ with several runs', () => {
+    const verdict: Question[] = [{ id: 'q', kind: 'verdict', testCaseId: 'w1' }]
+    expect(errorsOf(predictLevel(verdict, spec({ tryRuns: true })))).toEqual([])
+    expect(errorsOf(predictLevel(verdict, deterministic(spec({ tryRuns: true }))))).toContain(
+      'ACCEPTOR_SPEC_MISMATCH',
+    )
+    const finding: Level = {
+      ...predictLevel(verdict, spec({ tryRuns: true })),
+      task: { type: 'findRun', program: SECOND_LAST },
+    }
+    expect(errorsOf(finding)).toContain('ACCEPTOR_SPEC_MISMATCH')
+  })
+
   it('asks for a set after 0 to all symbols of the word only', () => {
     expect(errorsOf(predictLevel([{ id: 'q', kind: 'statesAfter', testCaseId: 'w1', step: 4 }]))).toEqual([
       'QUESTION_TARGET_MISSING',

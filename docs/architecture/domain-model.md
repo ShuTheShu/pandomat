@@ -190,6 +190,7 @@ classDiagram
     +WordEntry[] words
     +Nondeterminism nondeterminism
     +RunView runView
+    +boolean tryRuns
     +Automaton given
   }
   class WordEntry {
@@ -242,7 +243,8 @@ classDiagram
 - **Several runs** (PD-079, [ADR-135](../decisions/ADR-135-nondeterministic-acceptors.md)):
   `nondeterminism` (`nextStates` or `jumps`, always „Ohne Falle“) allows several rules for one
   symbol and jumps (`actions: []`, `blossomKind: any`); `runView` (`choose` or `all`, default `all`)
-  is the view the debugger starts in; `given` is an automaton shown read-only beside the task. The
+  is the view the debugger starts in; `tryRuns` keeps the debugger of a „Was passiert?“ level open
+  while answering, in that view only; `given` is an automaton shown read-only beside the task. The
   rules of a context come from `rulesOf(context)`; see
   [simulation.md](simulation.md#several-runs-nfa-and-ε-nfa).
 - **Guides** ([`guide.ts`](../../src/core/guide.ts), [ADR-041](../decisions/ADR-041-step-by-step-guides.md)):

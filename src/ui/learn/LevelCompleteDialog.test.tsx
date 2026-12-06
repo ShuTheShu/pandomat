@@ -178,7 +178,7 @@ describe('„Super, geschafft!“ when a level becomes completed (ADR-045, ADR-1
         if (id !== except) progress().getState().markCompleted(id, builtIn(id).revision)
     })
   }
-  const [PATH_1, PATH_2] = LEARN_PATHS as [LearnPath, LearnPath]
+  const [PATH_1, PATH_2, PATH_3] = LEARN_PATHS as [LearnPath, LearnPath, LearnPath]
 
   it('PD-078: the level that finishes path 1 ends it clearly – a note on path 2 and „Zur Startseite“', () => {
     completeMainOf(PATH_1, TWO_BRANCHES)
@@ -224,7 +224,7 @@ describe('„Super, geschafft!“ when a level becomes completed (ADR-045, ADR-1
     expect(dialog).not.toHaveTextContent('Knobel-Level')
   })
 
-  it('PD-078: the end of path 2 is celebrated the same way, without a next path', () => {
+  it('PD-078: the end of path 2 is celebrated the same way, with a note on path 3', () => {
     completeMainOf(PATH_2, LAST_MAIN)
     renderDialog(LAST_MAIN)
     complete(LAST_MAIN)
@@ -235,6 +235,24 @@ describe('„Super, geschafft!“ when a level becomes completed (ADR-045, ADR-1
     expect(dialog).toHaveTextContent('Pfad 2 „Panda-Profi“ geschafft')
     expect(within(dialog).getByText('3 Kapitel')).toBeInTheDocument()
     expect(within(dialog).getByText('17 Level')).toBeInTheDocument()
+    expect(
+      within(dialog).getByRole('region', { name: 'Neu für dich: Pfad 3 „Panda-Meister“' }),
+    ).toBeInTheDocument()
+    expect(within(dialog).getByRole('link', { name: 'Zur Startseite' })).toHaveFocus()
+  })
+
+  it('PD-079: the end of path 3, the last path, has no next path', () => {
+    const last = 'L71-endet-mit-luecke-bambus'
+    completeMainOf(PATH_3, last)
+    renderDialog(last)
+    complete(last)
+    act(() => {
+      vi.advanceTimersByTime(CELEBRATION_PAUSE_MS)
+    })
+    const dialog = screen.getByRole('dialog', { name: 'Du bist ein Panda-Meister!' })
+    expect(dialog).toHaveTextContent('Pfad 3 „Panda-Meister“ geschafft')
+    expect(within(dialog).getByText('2 Kapitel')).toBeInTheDocument()
+    expect(within(dialog).getByText('7 Level')).toBeInTheDocument()
     expect(within(dialog).queryByRole('region')).toBeNull()
     expect(within(dialog).getByRole('link', { name: 'Zur Startseite' })).toHaveFocus()
   })

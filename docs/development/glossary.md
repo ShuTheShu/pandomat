@@ -91,7 +91,7 @@ Binding mapping between the English terms used in the documentation, the German 
 | several next states / jump without reading | Mehrere Folgezustände / Sprung ohne Lesen („— ohne Lesen“, „Sprung“) | `nondeterminism` `'nextStates'` / `'jumps'`, `rulesOf(context).nextStates` / `.jumps`, `isJump`, `addAcceptorRule` | always „Ohne Falle“; a jump reads nothing (`blossomKind: 'any'`, no action); „NEA“, „DEA“ and „ε“ only in „Mehr dazu“ (PD-079, ADR-135) |
 | run of an acceptor | Lauf | `RunPath` (`runsOf`), `chosenStops`, `TriedRun` | one way through the automaton; a word belongs to the language if at least one run ends in a Ja-state (PD-079) |
 | set of current states | „Zustände: A, C“ / „Kein Zustand mehr“ | `snapshot.stateIds`, `SetStep`, `haltReason: 'noStateLeft'` | „Alle Läufe“; program order (ADR-135) |
-| run view | Selbst wählen / Alle Läufe | `RunView` `'choose'` / `'all'`, `acceptor.runView`, `setRunView`, `choose` | display of one run or of all runs; switching starts over (PD-079) |
+| run view | Selbst wählen / Alle Läufe | `RunView` `'choose'` / `'all'`, `acceptor.runView`, `setRunView`, `choose` | display of one run or of all runs; switching starts over (PD-079); `acceptor.tryRuns` opens the debugger while answering, in the start view only |
 | table of runs | Lauf-Tabelle | `RunTable`, `allRuns`, `triedRows` | one row per run, one column per symbol read |
 | find a run | Lauf finden | `task.type: 'findRun'`, `foundRuns` | a chosen run to Ja per word (PD-079) |
 | rule views | Mit Sensoren / Mit Zeichen / Kurz | `RuleView` `'sensors'` / `'symbols'` / `'short'`, `ruleViews()` store, `shownViews`, `ruleViewsAt` | display only, never in a program or level; profile (PD-076, ADR-133) |
@@ -100,7 +100,7 @@ Binding mapping between the English terms used in the documentation, the German 
 | hide / show the guide | Anleitung ausblenden / Anleitung zeigen | `guideHidden`, `hideGuide` / `showGuide` | guide levels only, for the visit (PD-035, ADR-102) |
 | guide step | Anleitungsschritt | `GuideStep` (`text`, `target`, `done`) | done as soon as the program shows it |
 | learning path | Lernpfad | `LEARN_PATH` (`src/content/learn-path.ts`) | All chapters of both paths in order |
-| path (of the learning path) | Pfad 1 „Panda-Programme“, Pfad 2 „Panda-Profi“ | `LEARN_PATHS`, `LearnPath`, `pathOf` | PD-078, ADR-134; numbering per path |
+| path (of the learning path) | Pfad 1 „Panda-Programme“, Pfad 2 „Panda-Profi“, Pfad 3 „Panda-Meister“ | `LEARN_PATHS`, `LearnPath`, `pathOf` | PD-078, ADR-134; numbering per path |
 | main path | Hauptweg | `nextMainLevel` | the numbered levels of the path (ADR-035) |
 | bonus level, branch | Knobel-Level, Abzweigung | `optional: true` (`PathLevel`), `branchesOf` | optional and harder; branches off the main level before it |
 | page kind | Einführung / Aufgabe | `PageKind` (`LevelPage.tsx`) | chip naming an introduction or a task (PD-035, ADR-102) |

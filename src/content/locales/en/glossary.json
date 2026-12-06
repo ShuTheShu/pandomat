@@ -398,5 +398,53 @@
   "terms/sensor-bluete-welche/text": {
     "text": "Reports which bamboo is growing on the panda’s square: none, a green one or a golden one.",
     "source": "2eb5e68f"
+  },
+  "terms/mehrere-folgezustaende/term": {
+    "text": "Several next states",
+    "source": "dcbfd277"
+  },
+  "terms/mehrere-folgezustaende/text": {
+    "text": "A state has two or more rules for one symbol, each with its own next state. Then a word has several runs.",
+    "source": "5b853ab2"
+  },
+  "terms/lauf-zum-ja/term": {
+    "text": "Run to Yes",
+    "source": "d5a68866"
+  },
+  "terms/lauf-zum-ja/text": {
+    "text": "A run is a way through the automaton: one next state for every symbol. A word belongs to the language if at least one run reads the whole word and ends in a yes state.",
+    "source": "9ab30044"
+  },
+  "terms/selbst-waehlen/term": {
+    "text": "Choose yourself",
+    "source": "61eb7f6c"
+  },
+  "terms/selbst-waehlen/text": {
+    "text": "If a symbol has several rules, you choose in the debugger how the run goes on. So you play one run after the other.",
+    "source": "efeb93d6"
+  },
+  "terms/lauf-tabelle/term": {
+    "text": "Table of runs",
+    "source": "02ce2b39"
+  },
+  "terms/lauf-tabelle/text": {
+    "text": "A table in the debugger: one row per run, one column per symbol. The last row shows in which states the runs are right now.",
+    "source": "8b08c870"
+  },
+  "terms/mehrere-zustaende/term": {
+    "text": "In several states at the same time",
+    "source": "9e332e59"
+  },
+  "terms/mehrere-zustaende/text": {
+    "text": "The automaton remembers every state in which a run is right now: “States: A, B”. So it follows all runs at once.",
+    "source": "a10c0917"
+  },
+  "terms/kein-zustand-mehr/term": {
+    "text": "No state left",
+    "source": "e76ad287"
+  },
+  "terms/kein-zustand-mehr/text": {
+    "text": "If none of the states has a rule for the symbol, all runs are over. Then the automaton says No.",
+    "source": "2c3dc1b3"
   }
 }

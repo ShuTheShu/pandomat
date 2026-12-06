@@ -137,6 +137,8 @@ interface Props {
   readonly levelResult?: TestCaseResult | undefined
   /** Level mode (the result box under the world explains errors). */
   readonly level?: boolean
+  /** „Was passiert?“ with `tryRuns` (PD-079): the run view stays the level's until „Prüfen“. */
+  readonly runViewLocked?: boolean
 }
 
 /** Publishes the dock height as `--dock-height`, so sticky columns above can leave room for it. */
@@ -169,6 +171,7 @@ export function DebuggerPanel({
   dock = false,
   levelResult,
   level = false,
+  runViewLocked = false,
 }: Props) {
   const dockRef = useDockHeight(dock)
   const run = useSimulation(simulation, (s) => s.run)
@@ -335,7 +338,9 @@ export function DebuggerPanel({
         )}
       </div>
 
-      {severalRuns && <RunsControls simulation={simulation} alphabet={context.alphabet} />}
+      {severalRuns && (
+        <RunsControls simulation={simulation} alphabet={context.alphabet} viewLocked={runViewLocked} />
+      )}
       {discarded && (
         <p className="notice" role="status">
           {t('simulation.discarded')}

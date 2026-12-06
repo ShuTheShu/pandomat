@@ -19,7 +19,12 @@ import { pathEntries, pathEntry, ruleViewsAt } from '../../state/learn-path'
 import { FEATURES } from '../features'
 import { findLevel } from '../../state/level-library'
 import { readWord } from '../../core/acceptor'
-import { currentWorldResult, runUnlocked, selectedTestCase } from '../../state/level-session'
+import {
+  currentWorldResult,
+  debuggerHidden,
+  runViewLocked,
+  selectedTestCase,
+} from '../../state/level-session'
 import { currentAutomaton } from '../../state/program-editor'
 import { wordText } from '../program/acceptor-labels'
 import { stateName } from '../program/labels'
@@ -204,8 +209,10 @@ function LevelWorkspace({
   const selectedId = useLevelSession(session, (s) => s.selectedTestCaseId)
   const customWord = useLevelSession(session, (s) => s.customWord)
   const side = useLevelSession(session, (s) => s.distinguishSide)
-  // „Was passiert?“: runs are shown only after „Prüfen“ of all answers or „zeig es mir“ (ADR-104).
-  const runLocked = useLevelSession(session, (s) => s.questionId !== undefined && !runUnlocked(s))
+  // „Was passiert?“: runs are shown only after „Prüfen“ of all answers or „zeig es mir“ (ADR-104);
+  // with `tryRuns` the learner tries the runs while answering, in the start view only (PD-079).
+  const runLocked = useLevelSession(session, (s) => level !== undefined && debuggerHidden(level, s))
+  const viewLocked = useLevelSession(session, (s) => level !== undefined && runViewLocked(level, s))
   // Distinguish levels: the debugger follows the acceptor whose run the world shows.
   const shownProgram = side === 1 && secondProgram !== undefined ? secondProgram : program
   const automaton = useProgramEditor(shownProgram, currentAutomaton)
@@ -292,7 +299,10 @@ function LevelWorkspace({
       wide={wide}
       introduce={showOnboarding}
       prominent={guideProminent}
-      offerDemo={FEATURES.guideDemo && (pathEntry(levelId)?.concepts?.length ?? 0) > 0}
+      // A demo builds the program; a „Was passiert?“ level has nothing to build (PD-079, 1.3).
+      offerDemo={
+        FEATURES.guideDemo && taskType(level) !== 'predict' && (pathEntry(levelId)?.concepts?.length ?? 0) > 0
+      }
       demo={demoSession !== undefined}
     />
   )
@@ -412,6 +422,7 @@ function LevelWorkspace({
             dock
             level
             levelResult={levelResult}
+            runViewLocked={viewLocked}
           />
         )}
       </main>
@@ -452,6 +463,7 @@ function LevelWorkspace({
               dock
               level
               levelResult={levelResult}
+              runViewLocked={viewLocked}
             />
           )}
           <section className="debugger-program" aria-labelledby="debugger-program-heading">

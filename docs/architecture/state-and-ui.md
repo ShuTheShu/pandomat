@@ -200,7 +200,10 @@ wählen“ / „Alle Läufe“ (`setRunView` starts over), the step log, the cho
 learner's choice to `choose` – the engine waits in `snapshot.choices` and never guesses – and the
 [`RunTable.tsx`](../../src/ui/simulation/RunTable.tsx). Table and graph read `runMarks(run)` from
 `state/runs.ts`: every current state, every rule taken in the last step, the lit path (the run to Ja
-after „Ja“, or the run chosen so far) and the rules to choose from.
+after „Ja“, or the run chosen so far) and the rules to choose from. In a „Was passiert?“ level the
+dock stays hidden until „Prüfen“ (ADR-104) unless the level sets `acceptor.tryRuns`: then
+`debuggerHidden` lets it show while answering, and `runViewLocked` disables the other view of the
+switch until the run is unlocked.
 
 ## Navigation
 
@@ -300,7 +303,7 @@ flowchart TD
   [`path-layout.ts`](../../src/ui/learn/path-layout.ts)) is computed from `learn-path.json` alone;
   introductions are book stations right before their level
   ([ADR-048](../decisions/ADR-048-lessons-on-the-map-book-and-trying-alone.md)). It shows one of
-  the two paths (PD-078, [ADR-134](../decisions/ADR-134-two-learning-paths.md)): the path cards of
+  the paths (PD-078, [ADR-134](../decisions/ADR-134-two-learning-paths.md); path 3 by PD-079): the path cards of
   [`LevelListPage.tsx`](../../src/ui/learn/LevelListPage.tsx) choose it; without a choice it is the
   path of the suggested station. The choice is a module variable, so it holds while the app is open
   and is never stored. `pathProgress()` in `suggestion.ts` counts each path for the cards, the

@@ -193,7 +193,8 @@ function acceptorLevelDiagnostics(level: Level, spec: AcceptorSpec): ValidationR
   const nondeterministic = spec.nondeterminism !== undefined
   if (
     (nondeterministic && trapOfStage(spec.stage) !== 'optional') ||
-    (spec.runView !== undefined && !nondeterministic)
+    (spec.runView !== undefined && !nondeterministic) ||
+    (spec.tryRuns !== undefined && (!nondeterministic || taskType(level) !== 'predict'))
   )
     errors.push(error('ACCEPTOR_SPEC_MISMATCH', levelTarget))
   if (spec.given !== undefined) {

@@ -17,7 +17,7 @@ interface Props {
 }
 
 /** The text of one cell: the states of the run there, „zu Ende“ where it is over, ✓ at a Ja-end. */
-function cellText(a: Automaton, row: RunTableRow, column: number, last: number): string {
+export function cellText(a: Automaton, row: RunTableRow, column: number, last: number): string {
   if (row.overAt === column) return t('runs.table.over')
   const states = row.cells[column] ?? []
   const text = states.map((s) => stateName(a, s)).join(' → ')

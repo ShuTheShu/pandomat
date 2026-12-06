@@ -2266,5 +2266,293 @@
   "levels/L46-zwei-mal-gerade/hints/2": {
     "text": "Green only switches the first one, golden only the second. Gaps change nothing.",
     "source": "d8e1bc5a"
+  },
+  "levels/L64-finde-einen-lauf/metadata/title": {
+    "text": "Find a run to Yes",
+    "source": "e81808c3"
+  },
+  "levels/L64-finde-einen-lauf/metadata/description": {
+    "text": "In A, this automaton has two rules for bamboo: on with A and on with B. So a word has several runs. At every bamboo in A you choose how it goes on. For each word, find a run that ends in the yes state C.",
+    "source": "b1d295f6"
+  },
+  "levels/L64-finde-einen-lauf/metadata/story": {
+    "text": "Two ways at a bamboo? I will try one!",
+    "source": "5e63a43c"
+  },
+  "levels/L64-finde-einen-lauf/task/program/states/A/name": {
+    "text": "A",
+    "source": "c40bf6cc"
+  },
+  "levels/L64-finde-einen-lauf/task/program/states/B/name": {
+    "text": "B",
+    "source": "c70bfb85"
+  },
+  "levels/L64-finde-einen-lauf/task/program/states/C/name": {
+    "text": "C",
+    "source": "c60bf9f2"
+  },
+  "levels/L64-finde-einen-lauf/hints/0": {
+    "text": "You only reach C through B. And after B comes exactly one more symbol.",
+    "source": "91af0959"
+  },
+  "levels/L64-finde-einen-lauf/hints/1": {
+    "text": "Stay in A until only two symbols are left. Then choose B at the bamboo.",
+    "source": "581e99f9"
+  },
+  "levels/L64-finde-einen-lauf/hints/2": {
+    "text": "Your run does not end in C? Go back to the last choice with “Step back” and take the other way.",
+    "source": "2507bf1a"
+  },
+  "levels/L65-gibt-es-einen-lauf/metadata/title": {
+    "text": "Is there a run to Yes?",
+    "source": "9c993c94"
+  },
+  "levels/L65-gibt-es-einen-lauf/metadata/description": {
+    "text": "The same automaton. Does it say Yes or No to these words? Yes means: at least one run ends in the yes state. For a No you have to try every run. The table of runs counts along.",
+    "source": "c3038e82"
+  },
+  "levels/L65-gibt-es-einen-lauf/metadata/story": {
+    "text": "One run is enough for Yes. For No I have to try them all.",
+    "source": "85acd51b"
+  },
+  "levels/L65-gibt-es-einen-lauf/task/program/states/A/name": {
+    "text": "A",
+    "source": "c40bf6cc"
+  },
+  "levels/L65-gibt-es-einen-lauf/task/program/states/B/name": {
+    "text": "B",
+    "source": "c70bfb85"
+  },
+  "levels/L65-gibt-es-einen-lauf/task/program/states/C/name": {
+    "text": "C",
+    "source": "c60bf9f2"
+  },
+  "levels/L65-gibt-es-einen-lauf/hints/0": {
+    "text": "For every word, first try the run that goes to B at the first bamboo.",
+    "source": "fc8979a4"
+  },
+  "levels/L65-gibt-es-einen-lauf/hints/1": {
+    "text": "With “bamboo, gap, gap” the run is in C too early. Then another gap comes, and C has no rule.",
+    "source": "eb20e47c"
+  },
+  "levels/L65-gibt-es-einen-lauf/hints/2": {
+    "text": "For No, every run has to fail. The table of runs shows how many runs you have tried.",
+    "source": "2443e83a"
+  },
+  "levels/L66-alle-laeufe/metadata/title": {
+    "text": "All runs at once",
+    "source": "758befa1"
+  },
+  "levels/L66-alle-laeufe/metadata/description": {
+    "text": "A new automaton: it says Yes if there is at least one bamboo in the word. The table of runs now shows all runs at once. How many runs are there for “bamboo, bamboo, gap”? In which states are they after each symbol?",
+    "source": "74f584ef"
+  },
+  "levels/L66-alle-laeufe/metadata/story": {
+    "text": "Some runs meet. Then I only have to remember them once.",
+    "source": "3fee3d33"
+  },
+  "levels/L66-alle-laeufe/task/program/states/A/name": {
+    "text": "A",
+    "source": "c40bf6cc"
+  },
+  "levels/L66-alle-laeufe/task/program/states/B/name": {
+    "text": "B",
+    "source": "c70bfb85"
+  },
+  "levels/L66-alle-laeufe/guide/steps/0/text": {
+    "text": "Open the “Table of runs” in the debugger.",
+    "source": "8db83daf"
+  },
+  "levels/L66-alle-laeufe/guide/steps/1/text": {
+    "text": "Press “Single step” three times. With each symbol the table gets one more column.",
+    "source": "8a80b298"
+  },
+  "levels/L66-alle-laeufe/guide/steps/2/text": {
+    "text": "Look at the column “2. Bamboo”: the three runs are in A, in B and in B.",
+    "source": "cc3ce1ac"
+  },
+  "levels/L66-alle-laeufe/guide/steps/3/text": {
+    "text": "From here on, two runs in B do exactly the same. The automaton only has to remember in which states the runs are right now: A and B.",
+    "source": "db5c5ecd"
+  },
+  "levels/L66-alle-laeufe/guide/steps/4/text": {
+    "text": "That is exactly what the last row “States” says. Now answer the questions.",
+    "source": "988e4d58"
+  },
+  "levels/L66-alle-laeufe/hints/0": {
+    "text": "Each row of the table of runs is one run. Count the rows.",
+    "source": "9b52360a"
+  },
+  "levels/L66-alle-laeufe/hints/1": {
+    "text": "Read one column from top to bottom. Equal states count only once.",
+    "source": "25a6a5ff"
+  },
+  "levels/L66-alle-laeufe/hints/2": {
+    "text": "After the first bamboo the runs are in A and in B. After that, B always stays B.",
+    "source": "f17be461"
+  },
+  "levels/L67-in-welchen-zustaenden/metadata/title": {
+    "text": "In which states?",
+    "source": "3e162e4a"
+  },
+  "levels/L67-in-welchen-zustaenden/metadata/description": {
+    "text": "Again the automaton for “The second-to-last symbol is a bamboo”. Now it follows all runs at once and is in several states at the same time. Predict: in which states is it after a symbol? And does it say Yes or No at the end?",
+    "source": "b8fc1edc"
+  },
+  "levels/L67-in-welchen-zustaenden/metadata/story": {
+    "text": "A, B, C – I remember them all at once.",
+    "source": "ef12a328"
+  },
+  "levels/L67-in-welchen-zustaenden/task/program/states/A/name": {
+    "text": "A",
+    "source": "c40bf6cc"
+  },
+  "levels/L67-in-welchen-zustaenden/task/program/states/B/name": {
+    "text": "B",
+    "source": "c70bfb85"
+  },
+  "levels/L67-in-welchen-zustaenden/task/program/states/C/name": {
+    "text": "C",
+    "source": "c60bf9f2"
+  },
+  "levels/L67-in-welchen-zustaenden/hints/0": {
+    "text": "A is always there: A has a rule back to A for every symbol.",
+    "source": "9f20c8ec"
+  },
+  "levels/L67-in-welchen-zustaenden/hints/1": {
+    "text": "After a bamboo, B joins. After B always comes C, whatever the symbol.",
+    "source": "f31aec2e"
+  },
+  "levels/L67-in-welchen-zustaenden/hints/2": {
+    "text": "C has no rule. After C the state drops out at the next symbol.",
+    "source": "87051a9e"
+  },
+  "levels/L68-wie-viele-laeufe/metadata/title": {
+    "text": "How many runs?",
+    "source": "58af5296"
+  },
+  "levels/L68-wie-viele-laeufe/metadata/description": {
+    "text": "In this automaton, a bamboo leads from A and from B on to A and to B. How many runs are there for four bamboos? And in how many states is the automaton then?",
+    "source": "f7747b4d"
+  },
+  "levels/L68-wie-viele-laeufe/metadata/story": {
+    "text": "So many runs – and still only two states!",
+    "source": "d2db72f8"
+  },
+  "levels/L68-wie-viele-laeufe/task/program/states/A/name": {
+    "text": "A",
+    "source": "c40bf6cc"
+  },
+  "levels/L68-wie-viele-laeufe/task/program/states/B/name": {
+    "text": "B",
+    "source": "c70bfb85"
+  },
+  "levels/L68-wie-viele-laeufe/hints/0": {
+    "text": "After one bamboo there are two runs. How many after two?",
+    "source": "63638b78"
+  },
+  "levels/L68-wie-viele-laeufe/hints/1": {
+    "text": "Every run splits in two at every bamboo: 2, 4, 8 …",
+    "source": "b06908a7"
+  },
+  "levels/L68-wie-viele-laeufe/hints/2": {
+    "text": "At a gap no state has a rule. Then no state is left.",
+    "source": "fa3887d1"
+  },
+  "levels/L69-das-vorletzte-zeichen/metadata/title": {
+    "text": "The second-to-last symbol",
+    "source": "8cc34212"
+  },
+  "levels/L69-das-vorletzte-zeichen/metadata/description": {
+    "text": "Build an automaton that says Yes if the second-to-last symbol is a bamboo. Otherwise it says No. New: a symbol may have several rules. With “+ Rule” a state gets another rule.",
+    "source": "0801bd5f"
+  },
+  "levels/L69-das-vorletzte-zeichen/metadata/story": {
+    "text": "Now I build an automaton with two ways myself.",
+    "source": "babafda4"
+  },
+  "levels/L69-das-vorletzte-zeichen/hints/0": {
+    "text": "You only need three states. A reads the word until the second-to-last symbol comes.",
+    "source": "1a3d3469"
+  },
+  "levels/L69-das-vorletzte-zeichen/hints/1": {
+    "text": "In A there are two rules for bamboo: on with A and on with B. The automaton “guesses” whether this is the second-to-last symbol.",
+    "source": "893744f7"
+  },
+  "levels/L69-das-vorletzte-zeichen/hints/2": {
+    "text": "From B every symbol leads to C. C is the yes state and needs no rule.",
+    "source": "da167654"
+  },
+  "levels/L70-bambus-luecke-bambus/metadata/title": {
+    "text": "Bamboo, gap, bamboo",
+    "source": "98052722"
+  },
+  "levels/L70-bambus-luecke-bambus/metadata/description": {
+    "text": "Build an automaton that says Yes if “bamboo, gap, bamboo” stands in a row somewhere in the word. Otherwise it says No.",
+    "source": "882252b9"
+  },
+  "levels/L70-bambus-luecke-bambus/metadata/story": {
+    "text": "Bamboo, gap, bamboo – that has to be in there somewhere.",
+    "source": "c2dac3fb"
+  },
+  "levels/L70-bambus-luecke-bambus/hints/0": {
+    "text": "One state searches. It stays with itself at every symbol.",
+    "source": "ed7ebbb3"
+  },
+  "levels/L70-bambus-luecke-bambus/hints/1": {
+    "text": "At a bamboo the searching state may also guess: it starts here. Then a gap and a bamboo come.",
+    "source": "62b501a9"
+  },
+  "levels/L70-bambus-luecke-bambus/hints/2": {
+    "text": "Once “bamboo, gap, bamboo” is found, the yes state stays with itself at every symbol.",
+    "source": "51be851b"
+  },
+  "levels/L71-endet-mit-luecke-bambus/metadata/title": {
+    "text": "Ends with gap, bamboo",
+    "source": "2318673e"
+  },
+  "levels/L71-endet-mit-luecke-bambus/metadata/description": {
+    "text": "Build an automaton that says Yes if the word ends with “gap, bamboo”. Otherwise it says No.",
+    "source": "8ed80f4c"
+  },
+  "levels/L71-endet-mit-luecke-bambus/metadata/story": {
+    "text": "How a word ends is best guessed.",
+    "source": "e8542c41"
+  },
+  "levels/L71-endet-mit-luecke-bambus/hints/0": {
+    "text": "Three states are enough.",
+    "source": "adc2277e"
+  },
+  "levels/L71-endet-mit-luecke-bambus/hints/1": {
+    "text": "The first state reads the word. At a gap it may guess: now comes the end.",
+    "source": "6b915340"
+  },
+  "levels/L71-endet-mit-luecke-bambus/hints/2": {
+    "text": "After the gap exactly one bamboo has to come. The state after it is the yes state without rules.",
+    "source": "d480e25c"
+  },
+  "levels/L72-das-drittletzte-zeichen/metadata/title": {
+    "text": "The third-to-last symbol",
+    "source": "2aa55960"
+  },
+  "levels/L72-das-drittletzte-zeichen/metadata/description": {
+    "text": "Build an automaton that says Yes if the third-to-last symbol is a bamboo. Otherwise it says No.",
+    "source": "27ee6002"
+  },
+  "levels/L72-das-drittletzte-zeichen/metadata/story": {
+    "text": "Three before the end – I guess and count.",
+    "source": "749d17a5"
+  },
+  "levels/L72-das-drittletzte-zeichen/hints/0": {
+    "text": "Like “The second-to-last symbol”, just one symbol longer.",
+    "source": "f43b2974"
+  },
+  "levels/L72-das-drittletzte-zeichen/hints/1": {
+    "text": "Guess at the bamboo: is this the third-to-last symbol? After it come exactly two more symbols.",
+    "source": "f58d187b"
+  },
+  "levels/L72-das-drittletzte-zeichen/hints/2": {
+    "text": "Four states are enough. Without several rules for one symbol you would need eight.",
+    "source": "ce8fcc4e"
   }
 }

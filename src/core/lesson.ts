@@ -46,6 +46,11 @@ export type LessonFigure =
   | { readonly kind: 'sensorsToSymbol' }
   /** The same language with a trap and with „Nein“, as tables and graph sketches (PD-076). */
   | { readonly kind: 'noInsteadOfTrap' }
+  /**
+   * The Lauf-Tabelle of a given nondeterministic acceptor and word (PD-079): every run as a row,
+   * the states merged into a set in the last row.
+   */
+  | { readonly kind: 'runTable'; readonly automaton: Automaton; readonly word: Word }
 
 /** A small world in which the learner steers the panda with the buttons of the level (ADR-049). */
 export interface LessonPlay {

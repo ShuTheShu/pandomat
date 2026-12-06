@@ -1422,5 +1422,185 @@
   "lessons/L63-gleich-oder-verschieden/sections/1/more/0": {
     "text": "Try short words first, then longer ones. Can’t find one? Then perhaps the two always say the same thing.",
     "source": "5bd07897"
+  },
+  "lessons/L64-finde-einen-lauf/title": {
+    "text": "Several runs",
+    "source": "0cb78113"
+  },
+  "lessons/L64-finde-einen-lauf/lead": {
+    "text": "So far a state had at most one rule for each symbol. Now it can have two.",
+    "source": "3be9399d"
+  },
+  "lessons/L64-finde-einen-lauf/sections/0/heading": {
+    "text": "Two rules for bamboo",
+    "source": "da3ff16b"
+  },
+  "lessons/L64-finde-einen-lauf/sections/0/paragraphs/0": {
+    "text": "In A there are two rules for bamboo: on with A and on with B.",
+    "source": "acee96db"
+  },
+  "lessons/L64-finde-einen-lauf/sections/0/paragraphs/1": {
+    "text": "Then a word has several runs. A run is a way through the automaton: one next state for every symbol.",
+    "source": "8a5fb545"
+  },
+  "lessons/L64-finde-einen-lauf/sections/0/more/0": {
+    "text": "In “Short” this reads: at bamboo → A and B.",
+    "source": "cd1479f8"
+  },
+  "lessons/L64-finde-einen-lauf/sections/1/heading": {
+    "text": "When does the automaton say Yes?",
+    "source": "40e5a89a"
+  },
+  "lessons/L64-finde-einen-lauf/sections/1/paragraphs/0": {
+    "text": "A word belongs to the language if at least one run reads the whole word. And this run has to end in a yes state.",
+    "source": "d7df8715"
+  },
+  "lessons/L64-finde-einen-lauf/sections/1/paragraphs/1": {
+    "text": "The other runs do not matter then. A run that does not end in the yes state does not say anything yet.",
+    "source": "b0c56294"
+  },
+  "lessons/L64-finde-einen-lauf/sections/1/more/0": {
+    "text": "Computer scientists say: an NFA accepts a word if it has an accepting run. NFA means “nondeterministic finite automaton”.",
+    "source": "abc6d722"
+  },
+  "lessons/L64-finde-einen-lauf/sections/2/heading": {
+    "text": "You choose the way",
+    "source": "77d24c44"
+  },
+  "lessons/L64-finde-einen-lauf/sections/2/paragraphs/0": {
+    "text": "At every bamboo in A the automaton waits. It asks: “On with A or with B?”",
+    "source": "aa942e2c"
+  },
+  "lessons/L64-finde-einen-lauf/sections/2/paragraphs/1": {
+    "text": "You choose in the debugger, in the table or in the graph.",
+    "source": "17a29c07"
+  },
+  "lessons/L64-finde-einen-lauf/sections/2/paragraphs/2": {
+    "text": "Your run does not end in C? With “Step back” you go back to the last choice and try the other way.",
+    "source": "28d9c943"
+  },
+  "lessons/L65-gibt-es-einen-lauf/title": {
+    "text": "For No, all runs",
+    "source": "8deec2b5"
+  },
+  "lessons/L65-gibt-es-einen-lauf/lead": {
+    "text": "One run to Yes is enough for Yes. And for No?",
+    "source": "8200332c"
+  },
+  "lessons/L65-gibt-es-einen-lauf/sections/0/heading": {
+    "text": "Yes and No are different",
+    "source": "0a97da47"
+  },
+  "lessons/L65-gibt-es-einen-lauf/sections/0/paragraphs/0": {
+    "text": "For Yes a single run that ends in the yes state is enough.",
+    "source": "f0168db2"
+  },
+  "lessons/L65-gibt-es-einen-lauf/sections/0/paragraphs/1": {
+    "text": "For No every run has to fail. So you have to try all runs.",
+    "source": "805c741c"
+  },
+  "lessons/L65-gibt-es-einen-lauf/sections/1/heading": {
+    "text": "The table of runs",
+    "source": "abe10d37"
+  },
+  "lessons/L65-gibt-es-einen-lauf/sections/1/paragraphs/0": {
+    "text": "The debugger has the button “Table of runs”. The table collects every run you play to the end, and counts along: “Runs tried: 2 of 3”.",
+    "source": "1751930c"
+  },
+  "lessons/L66-alle-laeufe/title": {
+    "text": "Runs meet",
+    "source": "d55f53b6"
+  },
+  "lessons/L66-alle-laeufe/lead": {
+    "text": "Trying all runs one by one takes long. Can it be done at once?",
+    "source": "86224d1f"
+  },
+  "lessons/L66-alle-laeufe/sections/0/heading": {
+    "text": "Runs meet",
+    "source": "d55f53b6"
+  },
+  "lessons/L66-alle-laeufe/sections/0/paragraphs/0": {
+    "text": "Here all runs for “bamboo, bamboo, gap” stand in one table. Each row is a run, each column a symbol.",
+    "source": "fc4177d2"
+  },
+  "lessons/L66-alle-laeufe/sections/0/paragraphs/1": {
+    "text": "After the second bamboo two runs are in B. From here on they do exactly the same.",
+    "source": "aaf9d700"
+  },
+  "lessons/L66-alle-laeufe/sections/0/figure/automaton/states/A/name": {
+    "text": "A",
+    "source": "c40bf6cc"
+  },
+  "lessons/L66-alle-laeufe/sections/0/figure/automaton/states/B/name": {
+    "text": "B",
+    "source": "c70bfb85"
+  },
+  "lessons/L66-alle-laeufe/sections/1/heading": {
+    "text": "States instead of runs",
+    "source": "b8e0538a"
+  },
+  "lessons/L66-alle-laeufe/sections/1/paragraphs/0": {
+    "text": "The automaton only has to remember in which states the runs are right now. That is in the last row: “A, B”.",
+    "source": "79f139c3"
+  },
+  "lessons/L66-alle-laeufe/sections/1/paragraphs/1": {
+    "text": "The automaton is then in several states at the same time.",
+    "source": "bec01fa8"
+  },
+  "lessons/L66-alle-laeufe/sections/1/more/0": {
+    "text": "Computer scientists call this a set of states.",
+    "source": "c146a1a7"
+  },
+  "lessons/L67-in-welchen-zustaenden/title": {
+    "text": "In several states",
+    "source": "216953c5"
+  },
+  "lessons/L67-in-welchen-zustaenden/lead": {
+    "text": "From now on the debugger follows all runs at once.",
+    "source": "273ac9aa"
+  },
+  "lessons/L67-in-welchen-zustaenden/sections/0/heading": {
+    "text": "All runs",
+    "source": "e73c21d1"
+  },
+  "lessons/L67-in-welchen-zustaenden/sections/0/paragraphs/0": {
+    "text": "Below the bed it says in which states the automaton is right now: “States: A, C”.",
+    "source": "78dedc16"
+  },
+  "lessons/L67-in-welchen-zustaenden/sections/0/paragraphs/1": {
+    "text": "If a state has no rule for the symbol, it drops out. If no state is left, the answer is No.",
+    "source": "e6c23475"
+  },
+  "lessons/L67-in-welchen-zustaenden/sections/0/paragraphs/2": {
+    "text": "At the end the automaton says Yes if one of its states is a yes state. Then a run to Yes lights up in the graph.",
+    "source": "45408c71"
+  },
+  "lessons/L67-in-welchen-zustaenden/sections/0/more/0": {
+    "text": "You still find “Choose yourself” and the table of runs in the debugger.",
+    "source": "86c828a0"
+  },
+  "lessons/L69-das-vorletzte-zeichen/title": {
+    "text": "Building several next states",
+    "source": "c629016c"
+  },
+  "lessons/L69-das-vorletzte-zeichen/lead": {
+    "text": "Now you build an automaton with several next states yourself.",
+    "source": "61d0fea6"
+  },
+  "lessons/L69-das-vorletzte-zeichen/sections/0/heading": {
+    "text": "One more rule",
+    "source": "2b59c9c4"
+  },
+  "lessons/L69-das-vorletzte-zeichen/sections/0/paragraphs/0": {
+    "text": "Below every state there is “+ Rule”. With it a symbol gets another rule with another next state.",
+    "source": "79c39b59"
+  },
+  "lessons/L69-das-vorletzte-zeichen/sections/0/paragraphs/1": {
+    "text": "If a state has no rule for a symbol, the run ends there. It does not need a “No”.",
+    "source": "82001b19"
+  },
+  "lessons/L69-das-vorletzte-zeichen/sections/0/more/0": {
+    "text": "With several next states you often need fewer states. An automaton with only one rule per symbol needs four for this language.",
+    "source": "10537753"
   }
 }

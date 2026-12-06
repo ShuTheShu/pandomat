@@ -1225,7 +1225,9 @@
     },
     "words": {
       "heading": "Beispielwörter",
-      "expected": "soll: {verdict}"
+      "expected": "soll: {verdict}",
+      "findRun": "Lauf zum Ja finden",
+      "runFound": "Lauf zum Ja gefunden"
     },
     "ownWord": {
       "summary": "Eigenes Wort testen",
@@ -1508,7 +1510,8 @@
         "good": "Gut",
         "trap": "Falle",
         "stateColumn": "Zustand"
-      }
+      },
+      "runsCaption": "Alle Läufe für „{word}“"
     },
     "eyebrowInPath": "Einführung vor Level {n} in Pfad {path}"
   },
@@ -1693,7 +1696,9 @@
     "view": {
       "label": "Läufe",
       "choose": "Selbst wählen",
-      "all": "Alle Läufe"
+      "all": "Alle Läufe",
+      "lockedChoose": "Probiere die Läufe selbst. „Alle Läufe“ gibt es nach „Prüfen“.",
+      "lockedAll": "„Selbst wählen“ gibt es nach „Prüfen“."
     },
     "log": {
       "start": "Der Automat startet in {state}. Drück „Einzelschritt“.",

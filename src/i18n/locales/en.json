@@ -1225,7 +1225,9 @@
     },
     "words": {
       "heading": "Example words",
-      "expected": "should be: {verdict}"
+      "expected": "should be: {verdict}",
+      "findRun": "Find a run to Yes",
+      "runFound": "Run to Yes found"
     },
     "ownWord": {
       "summary": "Test your own word",
@@ -1508,7 +1510,8 @@
         "good": "Good",
         "trap": "Trap",
         "stateColumn": "State"
-      }
+      },
+      "runsCaption": "All runs for “{word}”"
     },
     "eyebrowInPath": "Introduction before level {n} of path {path}"
   },
@@ -1693,7 +1696,9 @@
     "view": {
       "label": "Runs",
       "choose": "Choose yourself",
-      "all": "All runs"
+      "all": "All runs",
+      "lockedChoose": "Try the runs yourself. “All runs” opens after “Check”.",
+      "lockedAll": "“Choose yourself” opens after “Check”."
     },
     "log": {
       "start": "The automaton starts in {state}. Press “Single step”.",

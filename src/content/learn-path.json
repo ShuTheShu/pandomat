@@ -19,6 +19,16 @@
         "title": "Du bist ein Panda-Profi!",
         "text": "Von einer Aktion pro Regel bis zu bunten Beeten: Dein Panda liest Wörter und sagt Ja oder Nein."
       }
+    },
+    {
+      "id": "pfad-3",
+      "title": "Panda-Meister",
+      "intro": "Mehrere Läufe und mehrere Folgezustände: Ein Automat kann in mehreren Zuständen gleichzeitig sein.",
+      "chapters": ["mehrere-laeufe", "mehrere-folgezustaende"],
+      "done": {
+        "title": "Du bist ein Panda-Meister!",
+        "text": "Du verfolgst viele Läufe auf einmal und baust Automaten mit mehreren Folgezuständen."
+      }
     }
   ],
   "chapters": [
@@ -323,6 +333,53 @@
         },
         {
           "levelId": "L46-zwei-mal-gerade",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "mehrere-laeufe",
+      "title": "Mehrere Läufe",
+      "intro": "Ein Zustand hat bei Bambus zwei Regeln. Welcher Lauf führt zum Ja?",
+      "levels": [
+        {
+          "levelId": "L64-finde-einen-lauf",
+          "concepts": ["mehrere-folgezustaende", "lauf-zum-ja", "selbst-waehlen"]
+        },
+        {
+          "levelId": "L65-gibt-es-einen-lauf",
+          "concepts": ["lauf-tabelle"]
+        },
+        {
+          "levelId": "L66-alle-laeufe",
+          "concepts": ["mehrere-zustaende"]
+        },
+        {
+          "levelId": "L67-in-welchen-zustaenden",
+          "concepts": ["kein-zustand-mehr"]
+        },
+        {
+          "levelId": "L68-wie-viele-laeufe",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "mehrere-folgezustaende",
+      "title": "Mehrere Folgezustände",
+      "intro": "Jetzt baust du selbst Automaten mit mehreren Folgezuständen.",
+      "levels": [
+        {
+          "levelId": "L69-das-vorletzte-zeichen"
+        },
+        {
+          "levelId": "L70-bambus-luecke-bambus"
+        },
+        {
+          "levelId": "L71-endet-mit-luecke-bambus"
+        },
+        {
+          "levelId": "L72-das-drittletzte-zeichen",
           "optional": true
         }
       ]

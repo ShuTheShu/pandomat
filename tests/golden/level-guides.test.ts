@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest'
 import { BUILTIN_LEVELS } from '../../src/content/levels'
 import { currentGuideStep, guideTargetKey, type GuideStep } from '../../src/core/guide'
 import { testCasesOf } from '../../src/core/level'
-import type { Level } from '../../src/core/types'
+import { taskType, type Level } from '../../src/core/types'
 import {
   createProgramEditorStore,
   currentAutomaton,
@@ -28,10 +28,13 @@ function passedMain(level: Level, store: ReturnType<typeof createProgramEditorSt
 }
 
 describe('level guides', () => {
-  it('there are three tutorials, each followed by a level with "Was muss ich jetzt tun?"', () => {
+  it('there are three building tutorials, each followed by a level with "Was muss ich jetzt tun?"', () => {
     const tutorials = BUILTIN_LEVELS.filter((l) => l.guide?.mode === 'tutorial')
-    expect(tutorials).toHaveLength(3)
-    for (const tutorial of tutorials) {
+    // 1.3 of path 3 is a „Was passiert?“ level: its guide reads the Lauf-Tabelle (PD-079).
+    expect(tutorials.filter((l) => taskType(l) === 'predict').map((l) => l.id)).toEqual(['L66-alle-laeufe'])
+    const building = tutorials.filter((l) => taskType(l) !== 'predict')
+    expect(building).toHaveLength(3)
+    for (const tutorial of building) {
       const next = BUILTIN_LEVELS[BUILTIN_LEVELS.indexOf(tutorial) + 1]
       expect(next?.guide?.mode, `${tutorial.id} -> ${next?.id ?? ''}`).toBe('onRequest')
     }
@@ -61,6 +64,13 @@ describe('level guides', () => {
         )
         expect(guideTargetKey(step.target)).not.toBe('')
       })
+      // A „Was passiert?“ level is completed by its answers; its guide only has to come to an end.
+      if (taskType(level) === 'predict') {
+        expect(currentGuideStep(guide, currentAutomaton(store.getState()), run(), confirmed)).toBe(
+          guide.steps.length,
+        )
+        return
+      }
       const result = checkLevel(level, currentAutomaton(store.getState()))
       expect(result.ok && result.check.completed).toBe(true)
     },

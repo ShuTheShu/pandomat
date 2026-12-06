@@ -160,6 +160,11 @@ export interface AcceptorSpec {
   /** How the debugger starts with a nondeterministic program; missing = `all`. */
   readonly runView?: RunView
   /**
+   * „Was passiert?“ with several runs (PD-079, 1.2 and 1.3): the debugger stays open while the
+   * learner answers – trying the runs is how to answer – but only in the start view until „Prüfen“.
+   */
+  readonly tryRuns?: boolean
+  /**
    * A given automaton shown read-only beside the task (the conversions, PD-079). It never runs as
    * the learner's program; it may be nondeterministic and use jumps.
    */

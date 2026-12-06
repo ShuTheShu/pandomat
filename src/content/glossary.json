@@ -255,6 +255,36 @@
       "term": "Sensor „Bambus?“",
       "text": "Meldet, welcher Bambus auf dem Feld des Pandas wächst: keiner, ein grüner oder ein goldener.",
       "sensor": "blossomKind"
+    },
+    {
+      "id": "mehrere-folgezustaende",
+      "term": "Mehrere Folgezustände",
+      "text": "Ein Zustand hat für ein Zeichen zwei oder mehr Regeln, jede mit ihrem eigenen Folgezustand. Dann gibt es für ein Wort mehrere Läufe."
+    },
+    {
+      "id": "lauf-zum-ja",
+      "term": "Lauf zum Ja",
+      "text": "Ein Lauf ist ein Weg durch den Automaten: bei jedem Zeichen ein Folgezustand. Ein Wort gehört zur Sprache, wenn mindestens ein Lauf das ganze Wort liest und in einem Ja-Zustand endet."
+    },
+    {
+      "id": "selbst-waehlen",
+      "term": "Selbst wählen",
+      "text": "Hat ein Zeichen mehrere Regeln, wählst du im Debugger, wie der Lauf weitergeht. So spielst du einen Lauf nach dem anderen."
+    },
+    {
+      "id": "lauf-tabelle",
+      "term": "Lauf-Tabelle",
+      "text": "Eine Tabelle im Debugger: eine Zeile pro Lauf, eine Spalte pro Zeichen. Die letzte Zeile zeigt, in welchen Zuständen die Läufe gerade sind."
+    },
+    {
+      "id": "mehrere-zustaende",
+      "term": "In mehreren Zuständen gleichzeitig",
+      "text": "Der Automat merkt sich alle Zustände, in denen gerade ein Lauf ist: „Zustände: A, B“. So verfolgt er alle Läufe auf einmal."
+    },
+    {
+      "id": "kein-zustand-mehr",
+      "term": "Kein Zustand mehr",
+      "text": "Hat keiner der Zustände eine Regel für das Zeichen, sind alle Läufe zu Ende. Dann sagt der Automat Nein."
     }
   ]
 }

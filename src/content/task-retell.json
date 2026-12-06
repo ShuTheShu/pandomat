@@ -62,6 +62,15 @@
     "L60-wie-viele-schritte": "Wo kommt der Panda an? Zähl die Regeln, die er nacheinander benutzt.",
     "L61-von-hand": "Schau bei jedem Wort, ob irgendwo ein Bambus wächst. Dann heißt es Ja, sonst Nein.",
     "L62-ungerade-viele": "Behalte die Zustände. Tausche nur, welcher Zustand Ja sagt.",
-    "L63-gleich-oder-verschieden": "Such ein Wort, bei dem Mia und Ben verschieden antworten. Oder sag, dass es keins gibt."
+    "L63-gleich-oder-verschieden": "Such ein Wort, bei dem Mia und Ben verschieden antworten. Oder sag, dass es keins gibt.",
+    "L64-finde-einen-lauf": "Wähle bei jedem Bambus in A: A oder B? Am Ende soll der Lauf in C stehen. Das brauchst du für beide Wörter.",
+    "L65-gibt-es-einen-lauf": "Sag bei jedem Wort Ja oder Nein. Ja, wenn ein Lauf in C endet. Nein, wenn keiner es schafft.",
+    "L66-alle-laeufe": "Öffne die Lauf-Tabelle. Zähl die Läufe und lies ab, in welchen Zuständen sie sind.",
+    "L67-in-welchen-zustaenden": "Verfolge alle Zustände auf einmal. Welche sind es nach dem Zeichen? Ja oder Nein am Ende?",
+    "L68-wie-viele-laeufe": "Zähle die Läufe für vier Bambusse. Und zähle die Zustände.",
+    "L69-das-vorletzte-zeichen": "Ja, wenn an vorletzter Stelle ein Bambus steht. Nutze zwei Regeln für Bambus.",
+    "L70-bambus-luecke-bambus": "Ja, wenn das Wort irgendwo „Bambus, Lücke, Bambus“ enthält.",
+    "L71-endet-mit-luecke-bambus": "Ja, wenn die letzten zwei Zeichen Lücke und Bambus sind.",
+    "L72-das-drittletzte-zeichen": "Ja, wenn an drittletzter Stelle ein Bambus steht."
   }
 }

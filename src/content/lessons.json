@@ -1815,6 +1815,196 @@
           ]
         }
       ]
+    },
+    {
+      "levelId": "L64-finde-einen-lauf",
+      "title": "Mehrere Läufe",
+      "lead": "Bisher hatte ein Zustand für jedes Zeichen höchstens eine Regel. Jetzt kann er zwei haben.",
+      "sections": [
+        {
+          "heading": "Zwei Regeln für Bambus",
+          "terms": ["mehrere-folgezustaende"],
+          "paragraphs": [
+            "In A gibt es bei Bambus zwei Regeln: weiter mit A und weiter mit B.",
+            "Dann gibt es für ein Wort mehrere Läufe. Ein Lauf ist ein Weg durch den Automaten: bei jedem Zeichen ein Folgezustand."
+          ],
+          "more": ["In „Kurz“ steht das so: bei Bambus → A und B."]
+        },
+        {
+          "heading": "Wann sagt der Automat Ja?",
+          "terms": ["lauf-zum-ja"],
+          "paragraphs": [
+            "Ein Wort gehört zur Sprache, wenn mindestens ein Lauf das ganze Wort liest. Und dieser Lauf muss in einem Ja-Zustand enden.",
+            "Die anderen Läufe sind dann egal. Ein Lauf, der nicht im Ja-Zustand endet, sagt noch nichts."
+          ],
+          "more": [
+            "Informatiker sagen: Ein NEA akzeptiert ein Wort, wenn es einen akzeptierenden Lauf gibt (englisch: run). NEA heißt „nichtdeterministischer endlicher Automat“."
+          ]
+        },
+        {
+          "heading": "Du wählst den Weg",
+          "terms": ["selbst-waehlen"],
+          "paragraphs": [
+            "Bei jedem Bambus in A wartet der Automat. Er fragt: „Weiter mit A oder mit B?“",
+            "Du wählst im Debugger, in der Tabelle oder im Graphen.",
+            "Endet dein Lauf nicht in C? Mit „Schritt zurück“ gehst du zur letzten Wahl und probierst den anderen Weg."
+          ],
+          "figure": {
+            "kind": "beds",
+            "words": [
+              ["none", "pink", "none"],
+              ["pink", "pink", "none"]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "levelId": "L65-gibt-es-einen-lauf",
+      "title": "Für Nein alle Läufe",
+      "lead": "Ein Lauf zum Ja genügt für Ja. Und für Nein?",
+      "sections": [
+        {
+          "heading": "Ja und Nein sind verschieden",
+          "paragraphs": [
+            "Für Ja genügt ein einziger Lauf, der im Ja-Zustand endet.",
+            "Für Nein muss jeder Lauf scheitern. Du musst also alle Läufe probieren."
+          ]
+        },
+        {
+          "heading": "Die Lauf-Tabelle",
+          "terms": ["lauf-tabelle"],
+          "paragraphs": [
+            "Im Debugger gibt es den Knopf „Lauf-Tabelle“. Die Tabelle sammelt jeden Lauf, den du zu Ende spielst, und zählt mit: „Läufe probiert: 2 von 3“."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L66-alle-laeufe",
+      "title": "Läufe treffen sich",
+      "lead": "Alle Läufe einzeln zu probieren dauert lange. Geht es auch auf einmal?",
+      "sections": [
+        {
+          "heading": "Läufe treffen sich",
+          "paragraphs": [
+            "Hier stehen alle Läufe für „Bambus, Bambus, Lücke“ in einer Tabelle. Jede Zeile ist ein Lauf, jede Spalte ein Zeichen.",
+            "Nach dem zweiten Bambus sind zwei Läufe in B. Ab hier machen sie genau dasselbe."
+          ],
+          "figure": {
+            "kind": "runTable",
+            "automaton": {
+              "kind": "acceptor",
+              "startStateId": "A",
+              "states": [
+                {
+                  "id": "A",
+                  "name": "A",
+                  "selectedSensors": ["blossomKind"],
+                  "accepting": false
+                },
+                {
+                  "id": "B",
+                  "name": "B",
+                  "selectedSensors": ["blossomKind"],
+                  "accepting": true
+                }
+              ],
+              "transitions": [
+                {
+                  "id": "aL",
+                  "from": "A",
+                  "to": "A",
+                  "conditions": {
+                    "blossomKind": "none"
+                  },
+                  "actions": ["move"]
+                },
+                {
+                  "id": "aB",
+                  "from": "A",
+                  "to": "A",
+                  "conditions": {
+                    "blossomKind": "pink"
+                  },
+                  "actions": ["move"]
+                },
+                {
+                  "id": "aBb",
+                  "from": "A",
+                  "to": "B",
+                  "conditions": {
+                    "blossomKind": "pink"
+                  },
+                  "actions": ["move"]
+                },
+                {
+                  "id": "bL",
+                  "from": "B",
+                  "to": "B",
+                  "conditions": {
+                    "blossomKind": "none"
+                  },
+                  "actions": ["move"]
+                },
+                {
+                  "id": "bB",
+                  "from": "B",
+                  "to": "B",
+                  "conditions": {
+                    "blossomKind": "pink"
+                  },
+                  "actions": ["move"]
+                }
+              ]
+            },
+            "word": ["pink", "pink", "none"]
+          }
+        },
+        {
+          "heading": "Zustände statt Läufe",
+          "terms": ["mehrere-zustaende"],
+          "paragraphs": [
+            "Der Automat muss sich nur merken, in welchen Zuständen die Läufe gerade sind. Das steht in der letzten Zeile: „A, B“.",
+            "Der Automat ist dann in mehreren Zuständen gleichzeitig."
+          ],
+          "more": ["Informatiker nennen das eine Zustandsmenge."]
+        }
+      ]
+    },
+    {
+      "levelId": "L67-in-welchen-zustaenden",
+      "title": "In mehreren Zuständen",
+      "lead": "Ab jetzt verfolgt der Debugger alle Läufe auf einmal.",
+      "sections": [
+        {
+          "heading": "Alle Läufe",
+          "terms": ["kein-zustand-mehr"],
+          "paragraphs": [
+            "Unter dem Beet steht, in welchen Zuständen der Automat gerade ist: „Zustände: A, C“.",
+            "Hat ein Zustand keine Regel für das Zeichen, fällt er weg. Ist kein Zustand mehr übrig, ist die Antwort Nein.",
+            "Am Ende sagt der Automat Ja, wenn einer seiner Zustände ein Ja-Zustand ist. Dann leuchtet ein Lauf zum Ja im Graphen auf."
+          ],
+          "more": ["„Selbst wählen“ und die Lauf-Tabelle findest du weiter im Debugger."]
+        }
+      ]
+    },
+    {
+      "levelId": "L69-das-vorletzte-zeichen",
+      "title": "Mehrere Folgezustände bauen",
+      "lead": "Jetzt baust du selbst einen Automaten mit mehreren Folgezuständen.",
+      "sections": [
+        {
+          "heading": "Eine weitere Regel",
+          "paragraphs": [
+            "Unter jedem Zustand steht „+ Regel“. Damit bekommt ein Zeichen eine weitere Regel mit einem anderen Folgezustand.",
+            "Hat ein Zustand für ein Zeichen keine Regel, endet dort der Lauf. Ein „Nein“ braucht es nicht."
+          ],
+          "more": [
+            "Mit mehreren Folgezuständen brauchst du oft weniger Zustände. Ein Automat mit nur einer Regel pro Zeichen braucht für diese Sprache vier."
+          ]
+        }
+      ]
     }
   ]
 }

@@ -6,9 +6,10 @@ JSON change plus tests; no component knows a level id. This keeps content review
 programmers, lets the same engine check every level in CI, and keeps the path map and the book free
 of hand-made graphics.
 
-Current size: 63 built-in levels (5 direct-control, 43 program, 15 acceptor) in 10 chapters, 10 of
-them optional, 35 introductions and 47 glossary terms. By task type (PD-034): 57 build levels (three of
-them fix, one complete, three continue), 5 predict levels and 1 distinguish level.
+Current size: 72 built-in levels (5 direct-control, 43 program, 24 acceptor) in 12 chapters on three
+paths, 12 of them optional, 40 introductions and 56 glossary terms. By task type (PD-034, PD-079): 61
+build levels (three of them fix, one complete, three continue), 9 predict levels, 1 distinguish level and
+1 „Lauf finden“ level.
 
 ## Where content lives
 
@@ -82,7 +83,7 @@ Derived behaviour that depends only on this data:
 |---|---|
 | [`tests/golden/reference-levels.test.ts`](../../tests/golden/reference-levels.test.ts) | Every built-in level is valid; every build level has a reference automaton for its revision that passes all required test worlds with `checkLevel` and respects its locks; start programs of fix and complete levels fail; continue levels start with the predecessor's reference; every predict question is defined and traceable (at most 30 steps); stored distinguish answers are the computed ones; the PD-008 coverage rules hold for build levels; broken solutions fail and name level and world. |
 | [`tests/golden/acceptor-levels.test.ts`](../../tests/golden/acceptor-levels.test.ts) | Each acceptor reference decides exactly the language of its description, compared with a hand-written predicate (`LANGUAGES`) on all short words; trivial automata never pass; every help stage occurs; the stage never goes down within a chapter. |
-| [`tests/golden/learn-path.test.ts`](../../tests/golden/learn-path.test.ts) | The path lists every built-in level exactly once, in the order of `builtin-levels.json`; the two paths together hold every chapter once and in order, cut before „Eine Aktion pro Regel“, each numbered from 1 and with a celebration text; chapters start with a main level; concepts exist and are introduced once; difficulty 0 means direct control and comes first; references use only offered actions; every level has a story and at least two hints; sentences stay short enough for children from 10. |
+| [`tests/golden/learn-path.test.ts`](../../tests/golden/learn-path.test.ts) | The path lists every built-in level exactly once, in the order of `builtin-levels.json`; the three paths together hold every chapter once and in order, cut before „Eine Aktion pro Regel“ and before „Mehrere Läufe“, each numbered from 1 and with a celebration text; chapters start with a main level; concepts exist and are introduced once; difficulty 0 means direct control and comes first; references use only offered actions; every level has a story and at least two hints; sentences stay short enough for children from 10. |
 | [`tests/golden/lessons.test.ts`](../../tests/golden/lessons.test.ts) | Introductions exist where the path needs them, use glossary terms only, have valid examples with the level's sensors that do not solve the level, and tasks that are open at the start and can be done. |
 | [`tests/golden/level-guides.test.ts`](../../tests/golden/level-guides.test.ts) | Following each guide with the real editor commands leads to a program that completes the level; each step is done exactly by what it asks for. |
 | [`tests/golden/level-descriptions.test.ts`](../../tests/golden/level-descriptions.test.ts) | Statements in task texts ("a rock straight ahead") are true for every test world. |

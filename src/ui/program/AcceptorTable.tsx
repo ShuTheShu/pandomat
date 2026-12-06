@@ -303,7 +303,7 @@ function AddRule({ store, automaton, context, state, access }: ControlProps) {
         type="button"
         className="tool-button add-rule-button"
         aria-label={label}
-        data-guide={`add-rule-${state.id}`}
+        data-guide={`addRule-${String(automaton.states.indexOf(state))}`}
         onClick={() => {
           setOpen(true)
         }}
@@ -334,7 +334,7 @@ function AddRule({ store, automaton, context, state, access }: ControlProps) {
         <span>{t('acceptor.table.addRuleTarget')}</span>
         <select
           value=""
-          data-guide={`add-rule-target-${state.id}`}
+          data-guide={`addRule-${String(automaton.states.indexOf(state))}-target`}
           onChange={(e) => {
             const value = e.target.value
             if (value === '') return

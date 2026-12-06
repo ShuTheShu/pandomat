@@ -17,6 +17,8 @@ export type GuideTarget =
   | { readonly kind: 'target'; readonly state: number; readonly rule: number }
   | { readonly kind: 'testWorld' }
   | { readonly kind: 'step' }
+  /** The button „Lauf-Tabelle“ of a nondeterministic acceptor (PD-079). */
+  | { readonly kind: 'runTable' }
   | { readonly kind: 'none' }
 
 /** When a step counts as done. `target: -1` means "Stopp". */
@@ -178,6 +180,8 @@ export function guideTargetKey(target: GuideTarget): string {
     case 'step':
     case 'none':
       return target.kind
+    case 'runTable':
+      return 'run-table'
     case 'stateName':
     case 'addRule':
       return `${target.kind}-${String(target.state)}`

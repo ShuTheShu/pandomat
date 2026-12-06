@@ -16,6 +16,7 @@ const acceptorLevels = BUILTIN_LEVELS.filter((l) => l.acceptor !== undefined)
 const buildAcceptorLevels = acceptorLevels.filter((l) => taskType(l) === 'build')
 const wordLevels = acceptorLevels.filter((l) => (l.acceptor?.words.length ?? 0) > 0)
 const count = (w: Word, s: string) => w.filter((x) => x === s).length
+const secondLast = (w: Word) => w.length >= 2 && w.at(-2) === 'pink'
 
 /** The languages as the descriptions state them. */
 const LANGUAGES: Readonly<Record<string, (w: Word) => boolean>> = {
@@ -34,6 +35,16 @@ const LANGUAGES: Readonly<Record<string, (w: Word) => boolean>> = {
   'L46-zwei-mal-gerade': (w) => count(w, 'pink') % 2 === 0 && count(w, 'white') % 2 === 0,
   'L61-von-hand': (w) => w.includes('pink'),
   'L62-ungerade-viele': (w) => count(w, 'pink') % 2 === 1,
+  // Path 3 (PD-079): the nondeterministic levels.
+  'L64-finde-einen-lauf': secondLast,
+  'L65-gibt-es-einen-lauf': secondLast,
+  'L66-alle-laeufe': (w) => w.includes('pink'),
+  'L67-in-welchen-zustaenden': secondLast,
+  'L68-wie-viele-laeufe': (w) => w.length > 0 && w.every((s) => s === 'pink'),
+  'L69-das-vorletzte-zeichen': secondLast,
+  'L70-bambus-luecke-bambus': (w) => wordKey(w).includes('pink,none,pink'),
+  'L71-endet-mit-luecke-bambus': (w) => wordKey(w.slice(-2)) === 'none,pink',
+  'L72-das-drittletzte-zeichen': (w) => w.length >= 3 && w.at(-3) === 'pink',
 }
 
 /** The languages of the two acceptors of a distinguish level, as its description states them. */
