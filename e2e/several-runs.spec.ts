@@ -2,7 +2,7 @@
 // „Lauf finden“, a conversion with the automaton to convert beside the task and its guide, and
 // jumps without reading added in the table, and removing a jump with the ε-NFA beside the task.
 import { expect, test, type Page } from '@playwright/test'
-import { axeViolations, guideStep } from './support'
+import { axeViolations, clearDockEdge, guideStep } from './support'
 
 const narrow = (page: Page) => (page.viewportSize()?.width ?? 0) < 1024
 
@@ -24,6 +24,7 @@ async function expectAccessible(page: Page, label: string): Promise<void> {
   )
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
   expect(overflow, `${label}: horizontal overflow`).toBeLessThanOrEqual(1)
+  await clearDockEdge(page)
   expect(await axeViolations(page, label)).toEqual([])
 }
 

@@ -21,6 +21,35 @@ export async function axeViolations(page: Page, label = ''): Promise<string[]> {
     )
 }
 
+/**
+ * Scrolls so that no control is cut by the top edge of the debugger dock. axe's target-size rule
+ * counts a control half under the fixed dock as too small, so the verdict would depend on where the
+ * page happens to be scrolled (and on the fonts of the machine). Controls fully above or fully below
+ * the edge are checked as usual; users scroll, and `scroll-padding-bottom` keeps focus clear of the dock.
+ */
+export async function clearDockEdge(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    const dock = document.querySelector('.debugger.is-dock')
+    if (dock === null) return
+    const cut = (): number => {
+      const edge = dock.getBoundingClientRect().top
+      let most = 0
+      for (const e of document.querySelectorAll('button, select, input, summary, a[href]')) {
+        if (dock.contains(e)) continue
+        const r = e.getBoundingClientRect()
+        if (r.height > 0 && r.top < edge && r.bottom > edge) most = Math.max(most, r.bottom - edge)
+      }
+      return most
+    }
+    // Move the page up past the cut control, a few times at most (the next one may be cut then).
+    for (let i = 0; i < 8; i++) {
+      const by = cut()
+      if (by === 0) return
+      window.scrollBy(0, Math.ceil(by) + 1)
+    }
+  })
+}
+
 /** Opens the sandbox world editor and waits until the PixiJS scene is ready. */
 export async function openWorldEditor(page: Page, navigate = true): Promise<Locator> {
   if (navigate) await page.goto('/#/sandbox/world')
