@@ -1,4 +1,4 @@
-// Path difficulty (PD-080): the notice on the hardest path („Profi“) is shown until the learner
+// Path difficulty (PD-080): the notice on the hardest path („Meisterklasse“) is shown until the learner
 // chooses „Trotzdem anschauen“, once per profile; "Lernpfad zurücksetzen" shows it again (PD-065).
 import { readFlag, writeFlag } from '../platform/preferences'
 import { LEARN_PATHS } from './learn-path'

@@ -81,12 +81,12 @@ describe('two learning paths on „Lernen“ (PD-078)', () => {
 describe('how hard each path is (PD-080)', () => {
   const notice = () => screen.queryByRole('group', { name: 'Pfad 3 ist die schwerste Strecke' })
 
-  it('shows 1–3 bamboo stalks with „Einstieg“, „Fortgeschritten“ and „Profi“', () => {
+  it('shows 1–3 bamboo stalks with „Einstieg“, „Fortgeschritten“ and „Meisterklasse“', () => {
     render(<LevelListPage />)
     const [first, second, third] = cards()
     expect(first).toHaveTextContent('Schwierigkeit: Einstieg')
     expect(second).toHaveTextContent('Schwierigkeit: Fortgeschritten')
-    expect(third).toHaveTextContent('Schwierigkeit: Profi')
+    expect(third).toHaveTextContent('Schwierigkeit: Meisterklasse')
     for (const [card, on] of [
       [first, 1],
       [second, 2],
@@ -98,7 +98,7 @@ describe('how hard each path is (PD-080)', () => {
     }
   })
 
-  it('tells honestly on the „Profi“ card that hard is normal there, and only there', () => {
+  it('tells honestly on the „Meisterklasse“ card that hard is normal there, and only there', () => {
     render(<LevelListPage />)
     const [first, second, third] = cards()
     expect(third).toHaveTextContent('Das lernen viele erst in der Oberstufe oder im Studium')

@@ -72,7 +72,7 @@ describe('Lernpfad zurücksetzen', () => {
     expect(Object.keys(projectLibrary().getState().projects)).toEqual(['sandbox'])
   })
 
-  it('shows the tour, both program helps, the introductions and the guide bar explanation and the „Profi“ notice again', async () => {
+  it('shows the tour, both program helps, the introductions and the guide bar explanation and the „Meisterklasse“ notice again', async () => {
     learnAndConfigure()
     await resetLearningPath()
     expect(onboarding().getState().active).toBe(true)

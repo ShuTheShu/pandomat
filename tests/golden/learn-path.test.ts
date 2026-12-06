@@ -97,7 +97,7 @@ describe('three learning paths (PD-078, PD-079)', () => {
     expect(levelsOfPath(PATH_2, true)).toHaveLength(17)
   })
 
-  it('gets harder path by path: „Einstieg“, „Fortgeschritten“, „Profi“ (PD-080)', () => {
+  it('gets harder path by path: „Einstieg“, „Fortgeschritten“, „Meisterklasse“ (PD-080)', () => {
     expect(LEARN_PATHS.map((p) => p.difficulty)).toEqual([1, 2, 3])
   })
 

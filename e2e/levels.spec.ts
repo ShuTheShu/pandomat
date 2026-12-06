@@ -124,14 +124,14 @@ test('the learning path is a garden path map with chapters, branches and a sugge
   // Path 3 „Panda-Meister“ (PD-079): several runs and several next states.
   const meister = choice.getByRole('button', { name: /Panda-Meister/ })
   await expect(meister).toContainText('Am besten nach Pfad 2')
-  // How hard each path is (PD-080): bamboo stalks with a word, an honest note on the „Profi“ path.
+  // How hard each path is (PD-080): bamboo stalks with a word, an honest note on the „Meisterklasse“ path.
   await expect(choice.getByRole('button', { name: /Panda-Programme/ })).toContainText(
     'Schwierigkeit: Einstieg',
   )
   await expect(choice.getByRole('button', { name: /Panda-Profi/ })).toContainText(
     'Schwierigkeit: Fortgeschritten',
   )
-  await expect(meister).toContainText('Schwierigkeit: Profi')
+  await expect(meister).toContainText('Schwierigkeit: Meisterklasse')
   await expect(meister).toContainText('Wenn es schwer ist, ist das ganz normal.')
   await meister.click()
   const third = pathSection('Pfad 3: Panda-Meister')

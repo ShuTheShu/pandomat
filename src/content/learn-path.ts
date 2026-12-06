@@ -32,8 +32,8 @@ export interface LearnPath {
   /** „Panda-Programme“, „Panda-Profi“. */
   readonly title: string
   /**
-   * How hard the path is (PD-080): 1 „Einstieg“, 2 „Fortgeschritten“, 3 „Profi“. The path card
-   * shows it as bamboo stalks; a „Profi“ path also gets an honest note and a one-time notice.
+   * How hard the path is (PD-080): 1 „Einstieg“, 2 „Fortgeschritten“, 3 „Meisterklasse“. The path card
+   * shows it as bamboo stalks; a „Meisterklasse“ path also gets an honest note and a one-time notice.
    */
   readonly difficulty: Difficulty
   /** One sentence on the path card. */

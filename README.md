@@ -22,7 +22,7 @@ Pandomat is an offline-capable learning environment in German and English for **
 |---|---|---|
 | 1 „Panda-Programme“ – steering, sensors, states, mazes | „Einstieg“ (beginner) | age 9–10 |
 | 2 „Panda-Profi“ – one action per rule, words and languages | „Fortgeschritten“ (advanced) | age 11–12 (grade 6/7) |
-| 3 „Panda-Meister“ – several runs, NFAs, jumps, converting | „Profi“ (expert) | age 14–15 (grade 9/10 to upper secondary school) |
+| 3 „Panda-Meister“ – several runs, NFAs, jumps, converting | „Meisterklasse“ (master class) | age 14–15 (grade 9/10 to upper secondary school) |
 
 Path 3 is university material in many curricula; the app says so honestly on its card. More in the [guide for teachers and parents](docs/user-guide.md#for-teachers-and-parents-which-path-for-whom).
 

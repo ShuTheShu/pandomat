@@ -900,9 +900,9 @@
       "difficulty": {
         "1": "Beginner",
         "2": "Advanced",
-        "3": "Expert"
+        "3": "Master class"
       },
-      "proNote": "The expert track: many people only learn this in the last years of school or at university. If it feels hard, that is completely normal."
+      "proNote": "The master class: many people only learn this in the last years of school or at university. If it feels hard, that is completely normal."
     },
     "pathNotice": {
       "title": "Path {n} is the hardest track",

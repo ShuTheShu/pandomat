@@ -900,9 +900,9 @@
       "difficulty": {
         "1": "Einstieg",
         "2": "Fortgeschritten",
-        "3": "Profi"
+        "3": "Meisterklasse"
       },
-      "proNote": "Die Profi-Strecke: Das lernen viele erst in der Oberstufe oder im Studium. Wenn es schwer ist, ist das ganz normal."
+      "proNote": "Die Meisterklasse: Das lernen viele erst in der Oberstufe oder im Studium. Wenn es schwer ist, ist das ganz normal."
     },
     "pathNotice": {
       "title": "Pfad {n} ist die schwerste Strecke",
