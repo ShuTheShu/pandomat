@@ -24,3 +24,4 @@ Every build contains `sw.js` and `manifest.webmanifest`. An update needs one cli
 
 ## History
 - Split from ADR-033 on 2026-11-26.
+- 2026-12-06: when the browser looks for a new version: also on coming back to the app and once an hour (ADR-137).

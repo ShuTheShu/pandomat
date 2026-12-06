@@ -86,6 +86,12 @@ only when `__APP_TARGET__ === 'web'`. The first installation takes control of th
 (`clientsClaim`), so the app works offline after the first visit. Later versions wait: a new version
 is offered, never forced, and the reload happens only after autosave has written everything.
 
+The browser itself looks for a new `sw.js` only when a page loads. An app on the iPhone home screen
+is resumed rather than loaded and has no reload button, so `watchForUpdates` also calls
+`registration.update()` when the page becomes visible again (at most once a minute) and once an hour
+while it stays open ([ADR-137](../decisions/ADR-137-look-for-updates-on-resume.md)). Failures
+(offline, an expired Access login) are silent; the next occasion looks again.
+
 ```mermaid
 sequenceDiagram
   actor User
@@ -125,7 +131,7 @@ flowchart TD
     c1 --> c2 --> c3 --> c4
   end
   subgraph e2e["job e2e (ubuntu-24.04, four shards in parallel)"]
-    e1["Playwright, six projects,<br/>all tests except @pixels"]
+    e1["Playwright, six projects plus<br/>webkit-phone (layout spec),<br/>all tests except @pixels"]
   end
   subgraph win["job e2e-windows (windows-2025)"]
     w1["Playwright @pixels on three<br/>Chromium projects"]
@@ -200,7 +206,7 @@ flowchart TD
 | Independent reference | [`tools/validate_bundle.py`](../../tools/validate_bundle.py) | Recomputes golden cases, built-in levels and reference solutions with its own Python implementation of the rules, including the further task types (PD-034: lock diff, state limit, predict answers with cycle proofs, acceptor equivalence); validates fixtures against the schemas; checks ADR numbering, asset hashes, that the root `LICENSE` is the MIT license and that `LICENSES/` matches `REUSE.toml` (PD-039). A bug shared by TypeScript code and tests cannot pass both. |
 | Integration | [`tests/integration/long-run.test.ts`](../../tests/integration/long-run.test.ts) | 100 000 steps on 20 × 20 and exact rewind. |
 | Spec consistency | [`tests/spec/`](../../tests/spec/), [`tests/i18n/`](../../tests/i18n/) | Limits match schemas, hosting guide matches the CSP, sprite rules, every message key used and every diagnostic code has a text. |
-| E2E | [`e2e/`](../../e2e/) with [`playwright.config.ts`](../../playwright.config.ts) | User journeys on Chromium desktop, tablet landscape, tablet portrait and phone, Firefox and WebKit desktop, German locale. |
+| E2E | [`e2e/`](../../e2e/) with [`playwright.config.ts`](../../playwright.config.ts) | User journeys on Chromium desktop, tablet landscape, tablet portrait and phone, Firefox and WebKit desktop, German locale; `webkit-phone` (iPhone 13) runs only `e2e/phone-layout.spec.ts`, which checks that no main page is wider than the screen. |
 | Accessibility | `axeViolations` in [`e2e/support.ts`](../../e2e/support.ts) | No serious or critical WCAG 2.2 AA violation; not run in Firefox, where axe crashed the content process. |
 | Offline and CSP | [`e2e/pwa.spec.ts`](../../e2e/pwa.spec.ts) | Works offline after the first visit, including lazy chunks; CSP set and not violated. |
 | Pixels | [`e2e/visual.spec.ts`](../../e2e/visual.spec.ts), tag `@pixels` | Render lab worlds, animation frames, graph, table, 20 × 20 editor, path map; 1 % tolerance. |

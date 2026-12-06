@@ -70,7 +70,7 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 064 | [Quarantine instead of deleting invalid records](ADR-064-quarantine.md) | Accepted |
 | 065 | [Three storage modes – writable, read-only, unavailable](ADR-065-storage-modes.md) | Accepted |
 | 066 | [Import review – keep existing data by default](ADR-066-import-review.md) | Accepted |
-| 067 | [The service worker precaches the complete build; updates need one click](ADR-067-service-worker-precache-and-update.md) | Accepted |
+| 067 | [The service worker precaches the complete build; updates need one click](ADR-067-service-worker-precache-and-update.md) | Accepted, amended by ADR-137 |
 | 068 | [Panda sprites generated from shared vector shapes](ADR-068-generated-panda-sprites.md) | Accepted (amended by ADR-119) |
 | 069 | [Task texts are unambiguous and checked against all test worlds](ADR-069-unambiguous-task-texts.md) | Accepted |
 | 070 | [State diagram edges float between node borders and bend around other states](ADR-070-state-diagram-edge-routing.md) | Accepted (amended by ADR-107, ADR-124) |
@@ -140,6 +140,7 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 134 | [Two learning paths in `learn-path.json`, numbered and ended per path](ADR-134-two-learning-paths.md) | Accepted |
 | 135 | [Nondeterministic acceptors as sets of states, with chosen runs as input](ADR-135-nondeterministic-acceptors.md) | Accepted, amended by ADR-136 |
 | 136 | [Patterns as a small language of the core, run on the acceptor engine](ADR-136-patterns.md) | Accepted |
+| 137 | [The open app looks for a new version when it comes back and once an hour](ADR-137-look-for-updates-on-resume.md) | Accepted |
 
 ## How to write an ADR
 

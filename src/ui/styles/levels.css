@@ -4,6 +4,9 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  /* The full width, not the width of the content: in WebKit the outfits in the settings made the
+     page wider than the phone (2026-12-06). */
+  width: 100%;
   max-width: 60rem;
   margin: 0 auto;
   padding: var(--space-4) var(--space-3);

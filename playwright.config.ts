@@ -52,6 +52,13 @@ export default defineConfig({
       name: 'webkit-desktop',
       use: { ...devices['Desktop Safari'], viewport: { width: 1440, height: 900 } },
     },
+    {
+      // iPhone layout in WebKit (2026-12-06): Chromium at phone size did not show that the start
+      // page was wider than an iPhone. Only the layout spec; the full suite stays at six projects.
+      name: 'webkit-phone',
+      use: { ...devices['iPhone 13'] },
+      testMatch: /phone-layout\.spec\.ts/,
+    },
   ],
   expect: {
     // Baselines are platform-specific (file names carry the OS); small tolerance for GPU rasterisation.

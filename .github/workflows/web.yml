@@ -81,7 +81,7 @@ jobs:
       # Pixel baselines are recorded on Windows (e2e/visual.spec.ts-snapshots/*-win32.png); on Linux
       # Playwright looks for *-linux.png and the comparison tests fail until Linux baselines exist.
       # They are therefore excluded here and run on Windows (ADR-036); all other E2E tests run.
-      - name: E2E (fresh production build, six browser/viewport projects, one shard)
+      - name: E2E (fresh production build, six browser/viewport projects plus the WebKit phone layout, one shard)
         run: pnpm test:e2e --grep-invert "@pixels" --shard=${{ matrix.shard }}/4
       - uses: actions/upload-artifact@v7
         if: failure()
