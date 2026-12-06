@@ -10,6 +10,7 @@ The app is in German and, since PD-066, in English. UI labels are quoted exactly
 - **The pattern lights up while the panda reads:** the places the last symbol may have been, often several at once – the set of states of path 3, now on the pattern („Leuchtet: Stelle 2, Stelle 3“).
 - **Patterns in the sandbox:** „Neues Muster mit Wort“ (new pattern with word) writes a pattern and tries it on a word; „Diese Wörter passen“ lists every word up to length 6 that fits, and a tap lays it into the bed. **„Automat bauen“** (build automaton) turns the pattern into an acceptor with jumps and opens it as a new project – only in the sandbox, never in a level.
 - **Patterns in „Level erstellen“:** a build task can let learners write a pattern or show one beside the task; „Was passiert?“ and „Gleich oder verschieden?“ can show patterns instead of automata.
+- The four path cards on „Lernen“ stand as two rows of two (on phones still one below the other).
 - Path 4 is „Meisterklasse“ like path 3. The notice for a path opened too early now reads „Pfad n gehört zur Meisterklasse“ and asks for the path before it.
 
 ### Path 3 „Panda-Meister“: several runs (2026-12-06)

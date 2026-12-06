@@ -233,6 +233,19 @@ test.describe('program editor screenshots (cases 7 and 8)', { tag: '@pixels' }, 
     await page.mouse.move(0, 0)
     await expect(graph).toHaveScreenshot('graph-given-jumps.png')
   })
+
+  test('a written pattern: tiles with place numbers, the lit places and the palette (PD-081)', async ({
+    page,
+  }) => {
+    await page.goto('/#/learn/L94-endet-mit-luecke-bambus-als-muster/task')
+    await page.getByRole('textbox', { name: /Dein Muster/ }).focus()
+    for (const key of ['(', 'B', '|', 'L', ')', '*', 'L', 'B']) await page.keyboard.press(key)
+    // After „Lücke“ the two places it may have been light up.
+    await page.getByRole('button', { name: 'Einzelschritt' }).click()
+    await expect(page.getByText('Leuchtet: Stelle 2, Stelle 3')).toBeVisible()
+    await page.mouse.move(0, 0)
+    await expect(page.locator('.pattern-editor')).toHaveScreenshot('pattern-lit.png')
+  })
 })
 
 test.describe('world editor screenshots', { tag: '@pixels' }, () => {

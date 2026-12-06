@@ -53,6 +53,8 @@ Path 3 is university material in many curricula; the app says so honestly on its
 | **State diagram** – the same program as the table | **Solved** – all test gardens passed, on to the next level |
 | ![The sandbox with tools to design a garden and an empty program](docs/media/screenshots/sandbox.png) | <img src="docs/media/screenshots/phone.png" width="260" alt="Pandomat on a phone: the debugger tab with the garden in the middle of a run"> |
 | **Sandbox** – own gardens and programs | **On the phone** – the same app, one view at a time |
+| ![A pattern level: the pattern „(Bambus oder Lücke) beliebig oft, Lücke, Bambus“ as tiles; after „Lücke“ the places 2 and 3 are lit](docs/media/screenshots/pattern.png) | |
+| **Patterns** – write a pattern, the places light up while the panda reads | |
 
 The screenshots are taken from the real production build by [`tools/capture-screenshots.mjs`](tools/capture-screenshots.mjs) (`pnpm build && pnpm screenshots`).
 

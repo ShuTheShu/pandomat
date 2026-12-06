@@ -111,7 +111,8 @@
 
 .pattern-palette {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  /* Wide enough that „( Klammer auf“ stays on one line. */
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
   gap: var(--space-2);
 }
 
@@ -128,6 +129,7 @@
   color: var(--color-moss-dark);
   font: inherit;
   font-weight: 700;
+  white-space: nowrap;
   cursor: pointer;
 }
 
