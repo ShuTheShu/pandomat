@@ -38,6 +38,9 @@ flowchart LR
    - sets `base: './'`, so every asset URL in the build is relative to the page;
    - defines `__APP_VERSION__` (from `package.json`) and `__APP_TARGET__` (`web` or `android`, from
      `VITE_TARGET`);
+   - defines `__APP_COMMIT__` and `__APP_COMMIT_DATE__` from `git rev-parse --short=7 HEAD` and
+     `git log -1 --format=%cI` (empty without Git); the start page and the settings show them next to
+     the version (PD-074, `src/ui/AppVersion.tsx`);
    - injects the CSP `<meta>` tag (build only);
    - generates the service worker and web manifest with `vite-plugin-pwa` (`generateSW`), precaching
      every `js`, `css`, `html`, `svg`, `png` and `webmanifest` file up to 4 MiB, except the render lab;

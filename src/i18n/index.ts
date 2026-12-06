@@ -49,6 +49,7 @@ let pluralRules = new Intl.PluralRules(INTL_LOCALE.de)
 let numberFormat = new Intl.NumberFormat(INTL_LOCALE.de)
 let dateTimeFormat = new Intl.DateTimeFormat(INTL_LOCALE.de, { dateStyle: 'medium', timeStyle: 'short' })
 let timeFormat = new Intl.DateTimeFormat(INTL_LOCALE.de, { timeStyle: 'short' })
+let dateFormat = new Intl.DateTimeFormat(INTL_LOCALE.de, { dateStyle: 'medium' })
 
 /** Switches the messages; called once at start-up before any text is shown (ADR-128). */
 export function activateLocale(next: Locale, nextMessages: Messages = de): void {
@@ -59,6 +60,7 @@ export function activateLocale(next: Locale, nextMessages: Messages = de): void 
   numberFormat = new Intl.NumberFormat(intl)
   dateTimeFormat = new Intl.DateTimeFormat(intl, { dateStyle: 'medium', timeStyle: 'short' })
   timeFormat = new Intl.DateTimeFormat(intl, { timeStyle: 'short' })
+  dateFormat = new Intl.DateTimeFormat(intl, { dateStyle: 'medium' })
 }
 
 export function currentLocale(): Locale {
@@ -90,6 +92,12 @@ export function formatNumber(value: number): string {
 export function formatDateTime(iso: string): string {
   const time = Date.parse(iso)
   return Number.isNaN(time) ? '' : dateTimeFormat.format(time)
+}
+
+/** Date in the active locale, e.g. „05.12.2026“; empty for invalid input. */
+export function formatDate(iso: string): string {
+  const time = Date.parse(iso)
+  return Number.isNaN(time) ? '' : dateFormat.format(time)
 }
 
 /** Time of day, e.g. „14:05“; empty for invalid input. */

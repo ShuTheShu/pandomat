@@ -1039,6 +1039,7 @@
     "helpHeading": "Hilfe",
     "helpText": "Pandomat bringt dir bei, den Panda mit einem Automaten zu programmieren. Im Lernpfad steuerst du ihn zuerst selbst, dann schreibst du Programme aus Zuständen und Regeln. Vor neuen Leveln erklärt dir eine Einführung, was neu ist. Im Level hilft dir der Knopf „Hilfe“: „Ich komme gar nicht weiter“ zeigt dir Schritt für Schritt, wo du klicken musst.",
     "version": "Version {version}",
+    "versionBuild": "Version {version} · Stand {date} · {commit}",
     "languageHeading": "Sprache · Language",
     "languageIntro": "Pandomat gibt es auf Deutsch und auf Englisch. Beim Wechsel lädt die App neu; deine Arbeit bleibt erhalten.",
     "languageAuto": "Wie der Browser",

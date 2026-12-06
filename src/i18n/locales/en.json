@@ -1039,6 +1039,7 @@
     "helpHeading": "Help",
     "helpText": "Pandomat teaches you to program the panda with an automaton. On the learning path you first steer it yourself, then you write programs made of states and rules. Before new levels, an introduction explains what is new. In a level, the “Help” button helps you: “I’m completely stuck” shows you step by step where to click.",
     "version": "Version {version}",
+    "versionBuild": "Version {version} · as of {date} · {commit}",
     "languageHeading": "Sprache · Language",
     "languageIntro": "Pandomat is available in German and in English. Switching reloads the app; your work is kept.",
     "languageAuto": "Like the browser",

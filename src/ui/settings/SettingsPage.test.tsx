@@ -197,7 +197,7 @@ describe('SettingsPage: display, help and glossary', () => {
 
   it('names the version and explains every glossary term', () => {
     render(<SettingsPage />)
-    expect(section('Hilfe').getByText(`Version ${APP_VERSION}`)).toBeInTheDocument()
+    expect(section('Hilfe').getByText(new RegExp(`^Version ${APP_VERSION}`))).toBeInTheDocument()
     const glossary = section('Lexikon')
     expect(glossary.getAllByRole('term').map((dt) => dt.textContent)).toEqual(GLOSSARY.map((g) => g.term))
     expect(glossary.getAllByRole('definition')).toHaveLength(GLOSSARY.length)

@@ -44,9 +44,18 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | Garden style in the settings | Done (2026-12-03) for the web version; the owner still chooses the default decoration level | Log "Choosing how varied the garden looks"; branch `feat/garden-settings`; PD-068, ADR-130 |
 | Decoration in themed patches | Done (2026-12-03) for the web version; default level still open | Log "Decoration in patches"; branch `feat/garden-decor-patches`; PD-069, ADR-131 |
 | Clearer start into acceptors | Done (2026-12-05) for the web version; a new test with the tester open | Log "A clearer start into words and languages"; branch `feat/acceptor-intro-clarity`; PD-070–PD-073, ADR-132 |
+| Version on the start page | Done (2026-12-06) for the web version | Log "The start page names the version"; branch `feat/version-on-start-page`; PD-074 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-12-06 – The start page names the version (PD-074)
+
+**Reason:** the project owner wants to see on the start page whether the newest state is deployed; every state of `main` is deployed, so the version number alone does not tell them apart.
+
+**Done (branch `feat/version-on-start-page`):** `vite.config.ts` defines `__APP_COMMIT__` and `__APP_COMMIT_DATE__` from Git (empty without Git); `src/ui/AppVersion.tsx` writes „Version 1.0.0-rc.1 · Stand 05.12.2026 · 391db61“ (only „Version …“ without Git); the line stands small in the app footer on the start page only and in „Einstellungen“ → „Hilfe“; `formatDate` in `src/i18n`.
+
+**Verification (Windows 11):** `pnpm check` green (159 test files, 2042 tests, 1 skipped as before; licenses OK); `pnpm test:coverage` 93.8 % statements, 91.59 % branches (thresholds 92/89); `pnpm build` green; `python tools/validate_bundle.py` green; `e2e/app-shell.spec.ts` and `e2e/english.spec.ts` green in all six projects (30 tests, axe and overflow included). Checked in the built app at 1440 × 1000 and 390 × 844: the line shows the commit on the start page and in the settings and lies below the first screen, so the documentation screenshot `start.png` (top of the page) does not change; no pixel baseline shows the start page. Android build not run (M8 postponed).
 
 ### 2026-12-05 – A clearer start into words and languages (PD-070–PD-073, ADR-132)
 
@@ -61,7 +70,7 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 
 **Verification (Windows 11):** `pnpm check` green (158 test files, 2039 tests, 1 skipped as before; licenses OK); `pnpm test:coverage` 93.79 % statements, 91.62 % branches; `pnpm build` green; `python tools/validate_bundle.py` green (132 ADRs). `e2e/acceptors.spec.ts` green in all five browser projects (30 runs, axe included); `e2e/visual.spec.ts` green with two new baselines (`bed-empty`, `bed-bamboo-gap`, looked at), all existing baselines unchanged. Documentation screenshots recaptured: none of them shows an acceptor; `start.png` and `level-solved.png` differed only in the phase of an animation and were kept. Full `pnpm exec playwright test` (locally without retries): exit code 0, 651 passed, 310 skipped (pixel tests run on chromium-desktop only). CI on PR #8 green.
 
-**Open:** a new test with the tester; the version on the start page (owner request of 2026-12-05) follows separately. Three WebKit E2E tests (`pwa.spec.ts:36`, `task-types.spec.ts:26`, `tester-feedback.spec.ts:80`) take 17–24 s alone and time out in a WebKit-only stress run (`--repeat-each=3`, no retries); the same on `main` (`e27e442`), so not caused by this branch – a follow-up.
+**Open:** a new test with the tester; the version on the start page (owner request of 2026-12-05) follows separately (done 2026-12-06, PD-074). Three WebKit E2E tests (`pwa.spec.ts:36`, `task-types.spec.ts:26`, `tester-feedback.spec.ts:80`) take 17–24 s alone and time out in a WebKit-only stress run (`--repeat-each=3`, no retries); the same on `main` (`e27e442`), so not caused by this branch – a follow-up.
 
 ### 2026-12-03 – Upright decoration and the start page garden (PD-069, ADR-131)
 

@@ -17,6 +17,8 @@ describe('App shell', () => {
     render(<App />)
     expect(screen.getByRole('heading', { level: 1, name: 'Pandomat' })).toBeInTheDocument()
     expect(screen.getByRole('main')).toBeInTheDocument()
+    // The version stands small at the bottom of the start page (PD-074), not on other pages.
+    expect(document.querySelector('.app-footer .app-version')).toHaveTextContent(/^Version /)
     const nav = screen.getByRole('navigation', { name: 'Hauptnavigation' })
     expect(within(nav).getByRole('link', { name: 'Start' })).toHaveAttribute('aria-current', 'page')
     expect(within(nav).getByRole('link', { name: 'Sandbox' })).toHaveAttribute('href', '#/sandbox/table')
@@ -90,6 +92,7 @@ describe('App routes (ADR-024)', () => {
     const nav = screen.getByRole('navigation', { name: 'Hauptnavigation' })
     expect(within(nav).getByRole('link', { name: 'Lernen' })).toHaveAttribute('aria-current', 'page')
     expect(document.title).toBe('Lernen – Pandomat')
+    expect(document.querySelector('.app-version')).toBeNull()
     go({ area: 'level', levelId: 'gibt-es-nicht', view: 'task' })
     expect(await screen.findByText(/^Dieses Level gibt es nicht \(mehr\)\./)).toBeInTheDocument()
     expect(within(nav).getByRole('link', { name: 'Lernen' })).toHaveAttribute('aria-current', 'page')
