@@ -425,11 +425,14 @@
   min-height: var(--touch-target);
 }
 
-/* „Dein Panda“ (PD-042): outfits as picture cards in one radio group, on the start page and in the settings. */
+/* „Dein Panda“ (PD-042, PD-077): outfits as picture cards without names in one radio group, on the
+   start page and in the settings. */
 .outfit-choice {
-  display: flex;
-  flex-wrap: wrap;
+  /* An even grid: all nine in one row on wide screens, three by three on phones. */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(4.25rem, 1fr));
   gap: var(--space-2);
+  max-width: 60rem;
   margin: 0;
   padding: 0;
   border: 0;
@@ -445,13 +448,17 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-1);
-  min-width: 7rem;
-  padding: var(--space-2);
+  padding: var(--space-1);
   border: 2px solid var(--color-sand);
   border-radius: var(--radius-card);
   background: #fff;
   cursor: pointer;
+}
+
+.outfit-option img {
+  width: 100%;
+  max-width: 88px;
+  height: auto;
 }
 
 .outfit-option.is-chosen {
@@ -469,10 +476,6 @@
 .outfit-option:has(input:focus-visible) {
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;
-}
-
-.outfit-option span {
-  font-weight: 600;
 }
 
 /* Quiet chrome (PD-059): „Mehr“ (⋯) menu in the level header. */

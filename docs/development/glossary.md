@@ -5,7 +5,7 @@ Binding mapping between the English terms used in the documentation, the German 
 | English term (docs) | German term (app/UI) | Code identifier | Notes |
 |---|---|---|---|
 | panda | Panda | `panda` | exactly one per world |
-| outfit („Dein Panda“) | Kostüm: „Klassisch“, „Ninja“, „Karate“, „Panda-Mädchen“ | `PandaOutfit` (`classic`/`ninja`/`karate`/`girl`) | pictures only, a preference of the profile (PD-042) |
+| outfit („Dein Panda“) | Kostüm, described as „Panda ohne Kostüm“, „Panda im Ninja-Anzug“, … | `PandaOutfit` (`classic`/`ninja`/`karate`/`girl`/`ballerina`/`farmer`/`knight`/`football`/`longhair`) | pictures without names, a preference of the profile (PD-042, PD-077) |
 | blossom (shown as bamboo) | Bambus (der Bambus, plural „Bambusse“ when counted) | `blossom` / `blossoms` | never `flower`; the app says „Bambus“ since PD-041, before that „Blüte“ |
 | rock | Felsen | `rock` / `rocks` | rigid |
 | bonsai (in a pot) | Bonsai (im Kübel) | `bonsai` / `bonsais` | pushable; legacy alias `potFront` only on import |

@@ -471,6 +471,7 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 - Outfits are pictures only: the same size, poses and animations as the classic panda; programs, levels, progress and files do not change, and the south view keeps both eyes.
 - Every outfit is available from the start. Nothing is unlocked by progress (requirements: no artificial rewards).
 - No weapons. No outfit copies a figure of a film or a game; the karate panda wears a karate suit and is not called „Kung-Fu-Panda“.
+- *Amended by PD-077 (2026-12-06):* the outfits are shown as pictures without names; each picture has a description („Panda mit Strohhut“) for screen readers and as a tooltip.
 - Further outfits are welcome; each one is content (sprites and a name), not a new decision. Added on 2026-11-27 on the owner's request („Eine Ballarina (mit Tütü), einen Reisbauern (mit Hut, siehe Bild), einen Ritter, einen Fußballspieler und ein Mädchen mit einer langen Haaren“): **Ballerina** (pink leotard, tutu, tiara), **Reisbauer** (rice farmer: wide conical straw hat, blue shirt), **Ritter** (knight: armour with a shield emblem, helmet with nose guard and plume, no weapon), **Fußball** (football: red shirt with the number 7, green shorts and dark gelled hair with a quiff; on 2026-11-28 the owner asked „Kann der Fussballer ein bisschen mehr aussehen wie Cristiano Ronaldo?“ (can the footballer look a bit more like Cristiano Ronaldo?) – he gets that star's trademarks, but no portrait, name or club or national badge) and **Lange Haare** (long hair: brown hair down to the body, with a fringe).
 
 ## PD-043 – The app is called „Pandomat“
@@ -824,6 +825,14 @@ On 2026-11-28 the project owner asked for a UX review with prototypes. The codin
 - **Levels:** L35–L38, L62 and L43 are „Mit Falle“, L39 on „Ohne Falle“. An open end of word in L37, L62, L38 and L43 is now an error, not No; completions are kept. The level editor and the sandbox choose „Nein sagen: Mit Falle | Ohne Falle“ instead of a help stage.
 - **„Ja-Zustand“ is a name, not a control:** a state whose end of the word says Ja; it has the double border in the graph and in „Kurz“.
 - **Removed:** the four help stages, „Mehr Hilfe anzeigen“, the standard choice „Ausführlich/Kurz“ with „Als Standard verwenden“, the before/after chips of a new help stage, the checkbox „Ja-Zustand“. „Neu in diesem Level“ names a new view or a changed level rule.
+
+## PD-077 – The outfits have no names, only pictures
+
+*Decided on 2026-12-06 by the project owner: „Lang Haar Panda und lange Haare klingen beide doof. Namen sind auch nicht so richtig toll (Kultur/Klischee). Vielleicht einfach gar keine Bezeichner für die Kostüme?“ – then „Du kannst das direkt umsetzen“ to the coding agent's proposal of pictures with descriptions. Amends PD-042.*
+
+- **„Dein Panda“ shows pictures only:** no visible name below an outfit; the chosen one is marked by its frame. The pictures are a little larger (88 px instead of 72 px).
+- **Each picture says what it shows,** for screen readers and as a tooltip, in one pattern: „Panda ohne Kostüm“ (without an outfit), „Panda im Ninja-Anzug“, „Panda im Karateanzug“, „Panda mit Blüte im Haar“, „Panda mit Tutu“, „Panda mit Strohhut“, „Panda in Rüstung“, „Panda im Fußballtrikot“, „Panda mit langen Haaren“. A new outfit gets such a description, never a name.
+- **No names for the panda:** neither the outfits nor the panda get personal names – names would tie a panda to a gender or a culture. The descriptions name no gender either („mit Blüte im Haar“ instead of „Panda-Mädchen“).
 
 ## Non-goals for version 1
 
