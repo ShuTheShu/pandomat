@@ -7,11 +7,12 @@ import { openRepository } from '../persistence/database'
 import { appUpdateStore } from '../state/app-update'
 import { initializeAppState, projectLibrary } from '../state/hooks'
 import { emptyProgram, projectDocument } from '../state/projects'
-import { registerServiceWorker } from './pwa'
+import { RESUME_CHECK_GAP_MS, UPDATE_CHECK_INTERVAL_MS, registerServiceWorker, watchForUpdates } from './pwa'
 
 interface Registration {
   readonly onNeedRefresh: () => void
   readonly onOfflineReady: () => void
+  readonly onRegisteredSW: (url: string, registration: ServiceWorkerRegistration | undefined) => void
 }
 const sw = vi.hoisted(() => ({
   options: undefined as Registration | undefined,
@@ -105,5 +106,89 @@ describe('app update (ADR-026)', () => {
     vi.stubGlobal('navigator', {})
     registerServiceWorker()
     expect(sw.options).toBeUndefined()
+  })
+})
+
+describe('looking for a new version (ADR-137)', () => {
+  /** A page that can be hidden and shown again, like an app on the iPhone home screen. */
+  const page = Object.assign(new EventTarget(), { visibilityState: 'visible' })
+  const show = (state: 'visible' | 'hidden') => {
+    page.visibilityState = state
+    page.dispatchEvent(new Event('visibilitychange'))
+  }
+  let clock = 0
+  const now = () => clock
+  const registration = (update = vi.fn(() => Promise.resolve())) => ({
+    installing: null as ServiceWorker | null,
+    update,
+  })
+
+  beforeEach(() => {
+    vi.useFakeTimers()
+    vi.stubGlobal('document', page)
+    vi.stubGlobal('navigator', { serviceWorker: {}, onLine: true })
+    clock = 0
+  })
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  it('looks once an hour while the app stays open', () => {
+    const r = registration()
+    watchForUpdates(r, now)
+    expect(r.update).not.toHaveBeenCalled()
+    vi.advanceTimersByTime(UPDATE_CHECK_INTERVAL_MS)
+    expect(r.update).toHaveBeenCalledTimes(1)
+    vi.advanceTimersByTime(UPDATE_CHECK_INTERVAL_MS)
+    expect(r.update).toHaveBeenCalledTimes(2)
+  })
+
+  it('looks when the app comes back to the screen, but not again within a minute', () => {
+    const r = registration()
+    watchForUpdates(r, now)
+    clock = RESUME_CHECK_GAP_MS - 1
+    show('hidden')
+    show('visible')
+    expect(r.update).not.toHaveBeenCalled()
+    clock = RESUME_CHECK_GAP_MS
+    show('hidden')
+    expect(r.update).not.toHaveBeenCalled()
+    show('visible')
+    expect(r.update).toHaveBeenCalledTimes(1)
+    clock += RESUME_CHECK_GAP_MS / 2
+    show('visible')
+    expect(r.update).toHaveBeenCalledTimes(1)
+  })
+
+  it('does not look while a version is installing or without network', () => {
+    const r = registration()
+    watchForUpdates(r, now)
+    r.installing = {} as ServiceWorker
+    vi.advanceTimersByTime(UPDATE_CHECK_INTERVAL_MS)
+    r.installing = null
+    vi.stubGlobal('navigator', { serviceWorker: {}, onLine: false })
+    vi.advanceTimersByTime(UPDATE_CHECK_INTERVAL_MS)
+    expect(r.update).not.toHaveBeenCalled()
+  })
+
+  it('stays quiet when looking fails and looks again next time', async () => {
+    const r = registration(vi.fn(() => Promise.reject(new TypeError('Failed to fetch'))))
+    watchForUpdates(r, now)
+    vi.advanceTimersByTime(UPDATE_CHECK_INTERVAL_MS)
+    await Promise.resolve()
+    vi.advanceTimersByTime(UPDATE_CHECK_INTERVAL_MS)
+    expect(r.update).toHaveBeenCalledTimes(2)
+  })
+
+  it('starts watching once the service worker is registered', () => {
+    const r = registration()
+    registerServiceWorker()
+    sw.options?.onRegisteredSW('sw.js', r as unknown as ServiceWorkerRegistration)
+    vi.advanceTimersByTime(UPDATE_CHECK_INTERVAL_MS)
+    expect(r.update).toHaveBeenCalledTimes(1)
+    // Without a registration (registration failed) there is nothing to watch.
+    expect(() => {
+      sw.options?.onRegisteredSW('sw.js', undefined)
+    }).not.toThrow()
   })
 })

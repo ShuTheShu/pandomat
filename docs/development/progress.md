@@ -51,9 +51,21 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | Two learning paths | Done (2026-12-06) for the web version | Log "Two learning paths"; branch `docs/two-learning-paths`; PD-078, ADR-134 |
 | Several runs: NFAs and ε-NFAs (path 3) | Done (2026-12-06) for the web version; merged as PR #14 and deployed | Log "Several runs: path 3 „Panda-Meister“"; branch `feat/nfa-acceptors`; PD-079, PD-080, ADR-135 |
 | Patterns: path 4 „Panda-Detektiv“ | Done (2026-12-06) for the web version | Log "Patterns: path 4 „Panda-Detektiv“"; branch `feat/patterns`; PD-081, ADR-136 |
+| iPhone: layout and new versions | Done (2026-12-06) for the web version; the owner's iPhone is the check | Log "iPhone: layout and new versions"; branch `fix/iphone-layout-and-updates`; ADR-137 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-12-06 – iPhone: layout and new versions (ADR-137)
+
+**Reason:** the project owner reported from the iPhone home-screen app: it cannot be reloaded by hand, so whether the newest version appears is „ein Glücksspiel“, and at `ade03d3` the start page looked wrong (screenshot: the header covered only part of the width, the cards ran past the right edge).
+
+**Cause and fix:**
+- **Layout:** reproduced in Playwright WebKit with the iPhone 13 profile – the start page was 740 px wide on a 390 px screen, the settings too; Chromium at phone size was not. `.app-main` had an implicit `auto` column, and WebKit sized it by the min-content of „Dein Panda“: a `<fieldset>` (at least min-content wide) holding an `auto-fit` grid that WebKit counts with all nine outfits in a row. Now `.app-main` uses `minmax(0, 1fr)` columns, `.outfit-choice` has `min-inline-size: 0` and `.levels-page` takes the full width. Fifteen main pages (start, learn, book, create, projects, settings, the four sandbox views, intro and task of L10, an acceptor, a pattern reading and a pattern writing level) have no horizontal overflow on iPhone 13 and iPhone SE.
+- **Updates:** the browser looked for a new service worker only on a page load, and iOS resumes a home-screen app instead. `watchForUpdates` now looks when the app comes back (at most once a minute) and once an hour; the existing notice „Neu laden“ does the rest (ADR-137).
+- **Guard:** the Playwright project `webkit-phone` (iPhone 13) runs the new `e2e/phone-layout.spec.ts`; the spec also runs in the six other projects. Without the CSS fix it fails on `/`.
+
+**Verification (Windows 11):** typecheck, lint, prettier, `python tools/validate_bundle.py` green; `pnpm test:coverage` 172 files, 2543 passed, 1 skipped (macOS starter), 94.16 % statements, 91.15 % branches; `phone-layout`, `visual`, `app-shell` and `pwa` specs in all seven projects: 101 passed, 0 failed, pixel baselines unchanged. Documentation screenshots recaptured: `start` and `learning-path` differed only by capture noise (a 2 px scroll offset, the hero animation) and are kept – the desktop look does not change. Two builds on a real iPhone not tested automatically; Android not run (M8 postponed).
 
 ### 2026-12-06 – Patterns: path 4 „Panda-Detektiv“ (PD-081, ADR-136)
 

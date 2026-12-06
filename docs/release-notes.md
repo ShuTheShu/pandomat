@@ -4,6 +4,10 @@ The app is in German and, since PD-066, in English. UI labels are quoted exactly
 
 ## Unreleased
 
+### iPhone: layout and new versions (2026-12-06)
+- **The start page and the settings fit the iPhone again.** Safari sized them by „Dein Panda“ with all nine outfits in one row, so the page was wider than the screen and iOS zoomed it out; the header covered only part of the width. Now the outfits wrap as on other phones.
+- **New versions arrive without reloading by hand.** An app added to the home screen looks for a new version whenever you come back to it (at most once a minute) and once an hour while it is open; then „Neue Version verfügbar – neu laden“ appears as before. Your work is still saved before the reload (ADR-137).
+
 ### Path 4 „Panda-Detektiv“: patterns (2026-12-06)
 - **A fourth garden path** (PD-081) about **patterns** („Muster“ – regular expressions, the name appears only under „Mehr dazu“), the application of the jumps of path 3. Three chapters with 15 levels: **„Muster lesen“** (reading patterns: „Passt das Wort?“ for one operator at a time – one after the other, „oder“, „beliebig oft“ – then brackets, and two patterns compared), **„Muster schreiben“** (writing patterns for languages known from paths 2 and 3) and **„Aus Mustern werden Automaten“** (building the acceptor for a given pattern from blocks and jumps; the puzzle goes the other way).
 - **Writing patterns** with large buttons or the keyboard; what is missing stands below the row in words while typing, and an unfinished pattern cannot be tested. A written pattern counts only if it fits exactly the language; otherwise the result names the shortest word where it differs, and „Dieses Wort ausprobieren“ puts it on the bed.
