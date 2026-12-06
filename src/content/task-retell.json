@@ -85,6 +85,21 @@
     "L83-ohne-spruenge": "Baue den gegebenen Automaten ohne Sprung nach. Folge der Anleitung.",
     "L84-entweder-oder-ohne-spruenge": "Baue den gegebenen Automaten ohne Sprünge nach. Start bekommt die Regeln der Zustände, zu denen er springt.",
     "L85-hintereinander-ohne-spruenge": "Baue den gegebenen Automaten ohne Sprünge nach. Das Ja wandert über den Sprung.",
-    "L86-direkt-zum-dea": "Baue einen Automaten mit einer Regel je Zeichen. Jede Menge mit ihren Sprüngen wird ein Zustand."
+    "L86-direkt-zum-dea": "Baue einen Automaten mit einer Regel je Zeichen. Jede Menge mit ihren Sprüngen wird ein Zustand.",
+    "L87-bambus-dann-luecke": "Das Muster heißt: Bambus, dann Lücke. Sag bei jedem Wort, ob es genau so aussieht.",
+    "L88-das-eine-oder-das-andere": "Das Muster passt auf „Bambus“ oder auf „Lücke, Lücke“. Sag bei jedem Wort, ob es eins davon ist.",
+    "L89-beliebig-oft": "Erst eine Lücke, dann Bambus, so oft er will. Auch keinmal. Sag bei jedem Wort, ob es passt.",
+    "L90-klammern": "Mia und Ben haben fast dasselbe Muster. Such ein Wort, auf das nur eins passt.",
+    "L91-gleich-oder-verschieden": "Passen Mias und Bens Muster auf dieselben Wörter? Such ein Wort mit Unterschied, oder sag „immer dasselbe“.",
+    "L92-nur-bambus-als-muster": "Schreib ein Muster, das auf jedes Wort aus nur Bambus passt. Auch auf das leere Wort.",
+    "L93-erst-luecken-dann-bambus-als-muster": "Schreib ein Muster: erst nur Lücken, dann nur Bambus. Beides darf fehlen.",
+    "L94-endet-mit-luecke-bambus-als-muster": "Schreib ein Muster für Wörter, die mit „Lücke, Bambus“ enden.",
+    "L95-immer-wieder-bambus-luecke-als-muster": "Schreib ein Muster für „Bambus, Lücke“, immer wieder. Auch keinmal.",
+    "L96-gerade-viele-bambusse-als-muster": "Schreib ein Muster für Wörter mit gerade vielen Bambussen. Lücken dürfen überall sein.",
+    "L97-ein-baustein-pro-zeichen": "Baue aus dem Muster einen Automaten: ein Baustein pro Zeichen, Sprünge dazwischen.",
+    "L98-oder-mit-zwei-spruengen": "Baue einen Automaten für das Muster. Ein neuer Start springt zu beiden Teilen.",
+    "L99-beliebig-oft-mit-sprung-zurueck": "Baue einen Automaten für das Muster. Ein neuer Anfang ist auch das Ende, ein Sprung führt zurück.",
+    "L100-alles-zusammen": "Baue einen Automaten für das Muster neben der Aufgabe. Er muss auf genau dieselben Wörter passen.",
+    "L101-vom-automaten-zum-muster": "Neben der Aufgabe steht ein Automat. Schreib ein Muster, das auf dieselben Wörter passt."
   }
 }

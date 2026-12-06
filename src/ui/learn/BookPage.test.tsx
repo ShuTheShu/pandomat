@@ -47,7 +47,12 @@ describe('BookPage (ADR-048)', () => {
   it('PD-078: is one book in parts like the paths, numbered afresh in each part', () => {
     render(<BookPage />)
     const parts = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)
-    expect(parts).toEqual(['Pfad 1: Panda-Programme', 'Pfad 2: Panda-Profi', 'Pfad 3: Panda-Meister'])
+    expect(parts).toEqual([
+      'Pfad 1: Panda-Programme',
+      'Pfad 2: Panda-Profi',
+      'Pfad 3: Panda-Meister',
+      'Pfad 4: Panda-Detektiv',
+    ])
     const second = screen.getByRole('region', { name: 'Pfad 2: Panda-Profi' })
     const chapter = within(second).getByRole('region', { name: 'Kapitel 1 Eine Aktion pro Regel' })
     expect(within(chapter).getAllByRole('listitem')[0]).toHaveTextContent(/^1/)

@@ -312,7 +312,13 @@ export function blockAutomaton(node: PatternNode): Automaton {
     return id
   }
   const jump = (from: string, to: string): void => {
-    transitions.push({ id: `rule-${String(transitions.length + 1)}`, from, to, conditions: {}, actions: [] })
+    transitions.push({
+      id: `rule-${String(transitions.length + 1)}`,
+      from,
+      to,
+      conditions: { blossomKind: 'any' },
+      actions: [],
+    })
   }
   const block = (n: PatternNode): { readonly start: string; readonly end: string } => {
     switch (n.type) {

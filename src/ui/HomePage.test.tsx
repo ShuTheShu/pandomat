@@ -35,6 +35,7 @@ describe('„Lernen“ on the start page (PD-078)', () => {
       'Pfad 1 „Panda-Programme“: 0 von 41 geschafft',
       'Pfad 2 „Panda-Profi“: 0 von 22 geschafft',
       'Pfad 3 „Panda-Meister“: 0 von 23 geschafft',
+      'Pfad 4 „Panda-Detektiv“: 0 von 15 geschafft',
     ])
   })
 

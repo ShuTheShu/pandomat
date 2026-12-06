@@ -86,19 +86,19 @@ describe('learning path structure', () => {
   })
 })
 
-describe('three learning paths (PD-078, PD-079)', () => {
-  const [PATH_1, PATH_2, PATH_3] = LEARN_PATHS as [LearnPath, LearnPath, LearnPath]
+describe('four learning paths (PD-078, PD-079, PD-081)', () => {
+  const [PATH_1, PATH_2, PATH_3, PATH_4] = LEARN_PATHS as [LearnPath, LearnPath, LearnPath, LearnPath]
 
   it('cuts before chapter 8: path 1 ends with „Labyrinthe“, path 2 starts with „Eine Aktion pro Regel“', () => {
-    expect(LEARN_PATHS.map((p) => p.id)).toEqual(['pfad-1', 'pfad-2', 'pfad-3'])
+    expect(LEARN_PATHS.map((p) => p.id)).toEqual(['pfad-1', 'pfad-2', 'pfad-3', 'pfad-4'])
     expect(LEARN_PATHS[0]?.chapters.at(-1)?.id).toBe('labyrinthe')
     expect(LEARN_PATHS[1]?.chapters[0]?.id).toBe('eine-aktion')
     expect(levelsOfPath(PATH_1, true)).toHaveLength(36)
     expect(levelsOfPath(PATH_2, true)).toHaveLength(17)
   })
 
-  it('gets harder path by path: „Einstieg“, „Fortgeschritten“, „Meisterklasse“ (PD-080)', () => {
-    expect(LEARN_PATHS.map((p) => p.difficulty)).toEqual([1, 2, 3])
+  it('gets harder path by path: „Einstieg“, „Fortgeschritten“, „Meisterklasse“ (PD-080, PD-081)', () => {
+    expect(LEARN_PATHS.map((p) => p.difficulty)).toEqual([1, 2, 3, 3])
   })
 
   it('path 3 „Panda-Meister“: several runs, several next states, converting, jumps, removing jumps', () => {
@@ -111,6 +111,16 @@ describe('three learning paths (PD-078, PD-079)', () => {
     ])
     expect(levelsOfPath(PATH_3, true)).toHaveLength(18)
     expect(levelsOfPath(PATH_3)).toHaveLength(23)
+  })
+
+  it('path 4 „Panda-Detektiv“: reading patterns, writing them, patterns become automata (PD-081)', () => {
+    expect(PATH_4.chapters.map((c) => c.id)).toEqual([
+      'muster-lesen',
+      'muster-schreiben',
+      'muster-zu-automaten',
+    ])
+    expect(levelsOfPath(PATH_4, true)).toHaveLength(12)
+    expect(levelsOfPath(PATH_4)).toHaveLength(15)
   })
 
   it('holds every chapter once and in order, so the paths together hold every built-in level once', () => {

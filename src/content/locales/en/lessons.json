@@ -1858,5 +1858,197 @@
   "lessons/L86-direkt-zum-dea/sections/0/more/0": {
     "text": "That is how an ε-NFA becomes a DFA directly. NFA, ε-NFA and DFA are equally powerful: they recognize the same languages.",
     "source": "ac4965ae"
+  },
+  "lessons/L87-bambus-dann-luecke/title": {
+    "text": "Reading patterns",
+    "source": "8f485d34"
+  },
+  "lessons/L87-bambus-dann-luecke/lead": {
+    "text": "You can describe a language with words or with an automaton. There is also a very short way: with a pattern.",
+    "source": "ea157a97"
+  },
+  "lessons/L87-bambus-dann-luecke/sections/0/heading": {
+    "text": "A pattern",
+    "source": "a40dbdd7"
+  },
+  "lessons/L87-bambus-dann-luecke/sections/0/paragraphs/0": {
+    "text": "A pattern is a row of tiles. Each tile is a symbol: bamboo or gap.",
+    "source": "fe6c3791"
+  },
+  "lessons/L87-bambus-dann-luecke/sections/0/paragraphs/1": {
+    "text": "A word fits the pattern if it matches it symbol by symbol. Only “bamboo, gap” fits this pattern.",
+    "source": "342afa5b"
+  },
+  "lessons/L87-bambus-dann-luecke/sections/0/more/0": {
+    "text": "Computer scientists call a pattern a regular expression. They write it with letters, for example BL.",
+    "source": "f507f422"
+  },
+  "lessons/L87-bambus-dann-luecke/sections/1/heading": {
+    "text": "A place lights up",
+    "source": "0ef9e7af"
+  },
+  "lessons/L87-bambus-dann-luecke/sections/1/paragraphs/0": {
+    "text": "Each tile is a place with a number. When the panda reads a symbol, the place where it is in the pattern right now lights up.",
+    "source": "b9fae796"
+  },
+  "lessons/L87-bambus-dann-luecke/sections/1/paragraphs/1": {
+    "text": "If the last place lights up at the end of the word, the word fits. If no place lights up any more, it does not fit.",
+    "source": "4fac9d41"
+  },
+  "lessons/L87-bambus-dann-luecke/sections/1/more/0": {
+    "text": "The places are the states of an automaton. At the beginning it is in no place: it has not read anything yet.",
+    "source": "0aa2494b"
+  },
+  "lessons/L88-das-eine-oder-das-andere/title": {
+    "text": "Or",
+    "source": "52e76759"
+  },
+  "lessons/L88-das-eine-oder-das-andere/lead": {
+    "text": "Sometimes very different words fit one pattern.",
+    "source": "7b60204b"
+  },
+  "lessons/L88-das-eine-oder-das-andere/sections/0/heading": {
+    "text": "Or",
+    "source": "52e76759"
+  },
+  "lessons/L88-das-eine-oder-das-andere/sections/0/paragraphs/0": {
+    "text": "A vertical bar means “or”. The pattern fits what is to the left of it, or what is to the right of it.",
+    "source": "6b318fc4"
+  },
+  "lessons/L88-das-eine-oder-das-andere/sections/0/paragraphs/1": {
+    "text": "“Bamboo” and “gap, gap” fit this pattern. While reading, the place on the side that fits the word lights up.",
+    "source": "61910d52"
+  },
+  "lessons/L89-beliebig-oft/title": {
+    "text": "The star",
+    "source": "0420aee6"
+  },
+  "lessons/L89-beliebig-oft/lead": {
+    "text": "A star says: what is before it may repeat.",
+    "source": "24a165d2"
+  },
+  "lessons/L89-beliebig-oft/sections/0/heading": {
+    "text": "Any number of times",
+    "source": "dcf7c957"
+  },
+  "lessons/L89-beliebig-oft/sections/0/paragraphs/0": {
+    "text": "A star means “any number of times”. What stands right before it may repeat as often as it likes.",
+    "source": "0336f921"
+  },
+  "lessons/L89-beliebig-oft/sections/0/paragraphs/1": {
+    "text": "It may also not appear at all! All of these words fit “gap, bamboo any number of times”, even “gap” alone.",
+    "source": "adf35bd6"
+  },
+  "lessons/L89-beliebig-oft/sections/1/heading": {
+    "text": "In several places at once",
+    "source": "e0477c66"
+  },
+  "lessons/L89-beliebig-oft/sections/1/paragraphs/0": {
+    "text": "With “any number of times”, the panda does not always know where it is in the pattern. Then several places light up at once, like the states in path 3.",
+    "source": "dfa1508d"
+  },
+  "lessons/L89-beliebig-oft/sections/1/paragraphs/1": {
+    "text": "Here two places light up after a bamboo: maybe it was the bamboo that repeats. Maybe it was already the second one.",
+    "source": "4cd72ff1"
+  },
+  "lessons/L90-klammern/title": {
+    "text": "What repeats?",
+    "source": "aa95f155"
+  },
+  "lessons/L90-klammern/lead": {
+    "text": "With “any number of times” it matters what stands right before it.",
+    "source": "70343dd9"
+  },
+  "lessons/L90-klammern/sections/0/heading": {
+    "text": "Brackets",
+    "source": "a739eeda"
+  },
+  "lessons/L90-klammern/sections/0/paragraphs/0": {
+    "text": "“Any number of times” repeats only what stands right before it. In “bamboo, gap any number of times” that is only the gap.",
+    "source": "c042e9ba"
+  },
+  "lessons/L90-klammern/sections/0/paragraphs/1": {
+    "text": "If more should repeat, put it in brackets. Here the whole piece “bamboo, gap” repeats.",
+    "source": "d72059e9"
+  },
+  "lessons/L90-klammern/sections/1/heading": {
+    "text": "Comparing two patterns",
+    "source": "7b09e182"
+  },
+  "lessons/L90-klammern/sections/1/paragraphs/0": {
+    "text": "Two patterns are equivalent if they fit the same words. The two may look completely different.",
+    "source": "eed6212e"
+  },
+  "lessons/L90-klammern/sections/1/paragraphs/1": {
+    "text": "As with two automata, a single word with a difference is enough.",
+    "source": "65adf562"
+  },
+  "lessons/L92-nur-bambus-als-muster/title": {
+    "text": "Write a pattern",
+    "source": "748096f8"
+  },
+  "lessons/L92-nur-bambus-als-muster/lead": {
+    "text": "Now you write the patterns yourself.",
+    "source": "94379b2d"
+  },
+  "lessons/L92-nur-bambus-als-muster/sections/0/heading": {
+    "text": "Laying tiles",
+    "source": "7eb78848"
+  },
+  "lessons/L92-nur-bambus-als-muster/sections/0/paragraphs/0": {
+    "text": "Below your pattern there are buttons for every tile: bamboo, gap, “or”, “any number of times” and the brackets. It also works with the keyboard: B, L, |, * and the brackets.",
+    "source": "c320f107"
+  },
+  "lessons/L92-nur-bambus-als-muster/sections/0/paragraphs/1": {
+    "text": "If something is still missing, it says what below. Only when the pattern is finished can the panda read it.",
+    "source": "506a385b"
+  },
+  "lessons/L92-nur-bambus-als-muster/sections/1/heading": {
+    "text": "Exactly the language",
+    "source": "6ac57ddd"
+  },
+  "lessons/L92-nur-bambus-als-muster/sections/1/paragraphs/0": {
+    "text": "Your pattern must fit exactly the words of the language, not only the examples. The app checks every word.",
+    "source": "cc8b2e21"
+  },
+  "lessons/L92-nur-bambus-als-muster/sections/1/paragraphs/1": {
+    "text": "If it does not fit exactly yet, it shows you the shortest word with a difference. You can try that right away.",
+    "source": "35c468b4"
+  },
+  "lessons/L97-ein-baustein-pro-zeichen/title": {
+    "text": "From pattern to automaton",
+    "source": "6b687295"
+  },
+  "lessons/L97-ein-baustein-pro-zeichen/lead": {
+    "text": "Every pattern has an automaton. You build it from building blocks and jumps.",
+    "source": "579d8a46"
+  },
+  "lessons/L97-ein-baustein-pro-zeichen/sections/0/heading": {
+    "text": "Building blocks",
+    "source": "f48a719f"
+  },
+  "lessons/L97-ein-baustein-pro-zeichen/sections/0/paragraphs/0": {
+    "text": "Every symbol in the pattern becomes a building block: two states and a rule that reads the symbol.",
+    "source": "083d3479"
+  },
+  "lessons/L97-ein-baustein-pro-zeichen/sections/0/paragraphs/1": {
+    "text": "One after the other means: a jump leads from the end of one building block to the beginning of the next. The end of the last building block says Yes.",
+    "source": "646abc52"
+  },
+  "lessons/L97-ein-baustein-pro-zeichen/sections/1/heading": {
+    "text": "Or and any number of times",
+    "source": "6c930206"
+  },
+  "lessons/L97-ein-baustein-pro-zeichen/sections/1/paragraphs/0": {
+    "text": "“Or” is a new start. It jumps to each part. From the end of each part, it goes on to the shared end.",
+    "source": "3924db3b"
+  },
+  "lessons/L97-ein-baustein-pro-zeichen/sections/1/paragraphs/1": {
+    "text": "“Any number of times” is a new state, beginning and end at once. One jump leads into the building block, one jump leads back. Always use a new state for this, otherwise the automaton may fit too many words.",
+    "source": "206cadf8"
+  },
+  "lessons/L97-ein-baustein-pro-zeichen/sections/1/more/0": {
+    "text": "This construction is called the Thompson construction, after Ken Thompson. In 1968 he used it to search for patterns in a text editor.",
+    "source": "0d8b31e9"
   }
 }

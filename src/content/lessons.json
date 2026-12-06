@@ -2247,6 +2247,169 @@
           ]
         }
       ]
+    },
+    {
+      "levelId": "L87-bambus-dann-luecke",
+      "title": "Muster lesen",
+      "lead": "Eine Sprache kannst du mit Wörtern beschreiben oder mit einem Automaten. Es geht auch ganz kurz: mit einem Muster.",
+      "sections": [
+        {
+          "heading": "Ein Muster",
+          "terms": ["muster"],
+          "paragraphs": [
+            "Ein Muster ist eine Reihe von Kacheln. Jede Kachel ist ein Zeichen: Bambus oder Lücke.",
+            "Ein Wort passt auf das Muster, wenn es Zeichen für Zeichen dazu passt. Auf dieses Muster passt nur „Bambus, Lücke“."
+          ],
+          "figure": {
+            "kind": "pattern",
+            "pattern": "BL"
+          },
+          "more": [
+            "Informatiker nennen ein Muster einen regulären Ausdruck. Sie schreiben ihn mit Buchstaben, zum Beispiel BL."
+          ]
+        },
+        {
+          "heading": "Eine Stelle leuchtet",
+          "terms": ["stelle"],
+          "paragraphs": [
+            "Jede Kachel ist eine Stelle mit einer Nummer. Liest der Panda ein Zeichen, leuchtet die Stelle, an der er gerade im Muster ist.",
+            "Leuchtet am Ende des Wortes die letzte Stelle, passt das Wort. Leuchtet keine Stelle mehr, passt es nicht."
+          ],
+          "figure": {
+            "kind": "pattern",
+            "pattern": "BL",
+            "word": ["pink", "none"]
+          },
+          "more": [
+            "Die Stellen sind die Zustände eines Automaten. Am Anfang ist er in keiner Stelle: Er hat noch nichts gelesen."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L88-das-eine-oder-das-andere",
+      "title": "Oder",
+      "lead": "Manchmal passen ganz verschiedene Wörter auf ein Muster.",
+      "sections": [
+        {
+          "heading": "Oder",
+          "terms": ["oder"],
+          "paragraphs": [
+            "Ein senkrechter Strich heißt „oder“. Das Muster passt auf das, was links davon steht, oder auf das, was rechts davon steht.",
+            "Auf dieses Muster passen „Bambus“ und „Lücke, Lücke“. Beim Lesen leuchtet die Stelle der Seite, die zum Wort passt."
+          ],
+          "figure": {
+            "kind": "pattern",
+            "pattern": "B|LL",
+            "word": ["none", "none"]
+          }
+        }
+      ]
+    },
+    {
+      "levelId": "L89-beliebig-oft",
+      "title": "Der Stern",
+      "lead": "Ein Stern sagt: Das davor darf sich wiederholen.",
+      "sections": [
+        {
+          "heading": "Beliebig oft",
+          "terms": ["beliebig-oft"],
+          "paragraphs": [
+            "Ein Stern heißt „beliebig oft“. Was direkt davor steht, darf sich wiederholen, so oft es will.",
+            "Es darf auch keinmal kommen! Auf „Lücke, Bambus beliebig oft“ passen alle diese Wörter, auch „Lücke“ allein."
+          ],
+          "figure": {
+            "kind": "beds",
+            "words": [["none"], ["none", "pink"], ["none", "pink", "pink"]]
+          }
+        },
+        {
+          "heading": "An mehreren Stellen zugleich",
+          "paragraphs": [
+            "Bei „beliebig oft“ weiß der Panda nicht immer, wo er im Muster ist. Dann leuchten mehrere Stellen zugleich, wie die Zustände in Pfad 3.",
+            "Hier leuchten nach einem Bambus zwei Stellen: Vielleicht war es der Bambus, der sich wiederholt. Vielleicht war es schon der zweite."
+          ],
+          "figure": {
+            "kind": "pattern",
+            "pattern": "B*BL",
+            "word": ["pink", "pink", "none"]
+          }
+        }
+      ]
+    },
+    {
+      "levelId": "L90-klammern",
+      "title": "Was wiederholt sich?",
+      "lead": "Bei „beliebig oft“ kommt es darauf an, was direkt davor steht.",
+      "sections": [
+        {
+          "heading": "Klammern",
+          "terms": ["klammer"],
+          "paragraphs": [
+            "„beliebig oft“ wiederholt nur das, was direkt davor steht. Bei „Bambus, Lücke beliebig oft“ ist das nur die Lücke.",
+            "Soll sich mehr wiederholen, kommt es in Klammern. Hier wiederholt sich das ganze Stück „Bambus, Lücke“."
+          ],
+          "figure": {
+            "kind": "pattern",
+            "pattern": "(BL)*",
+            "word": ["pink", "none", "pink", "none"]
+          }
+        },
+        {
+          "heading": "Zwei Muster vergleichen",
+          "paragraphs": [
+            "Zwei Muster sind gleichwertig, wenn sie auf dieselben Wörter passen. Die beiden dürfen ganz verschieden aussehen.",
+            "Wie bei zwei Automaten genügt ein einziges Wort mit Unterschied."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L92-nur-bambus-als-muster",
+      "title": "Muster schreiben",
+      "lead": "Jetzt schreibst du die Muster selbst.",
+      "sections": [
+        {
+          "heading": "Kacheln legen",
+          "terms": ["muster-schreiben"],
+          "paragraphs": [
+            "Unter deinem Muster stehen Knöpfe für jede Kachel: Bambus, Lücke, „oder“, „beliebig oft“ und die Klammern. Mit der Tastatur geht es auch: B, L, |, * und die Klammern.",
+            "Fehlt noch etwas, steht darunter, was. Erst wenn das Muster fertig ist, kann der Panda es lesen."
+          ]
+        },
+        {
+          "heading": "Genau die Sprache",
+          "paragraphs": [
+            "Dein Muster muss auf genau die Wörter der Sprache passen, nicht nur auf die Beispiele. Die App prüft jedes Wort.",
+            "Passt es noch nicht genau, zeigt sie dir das kürzeste Wort mit Unterschied. Das kannst du gleich ausprobieren."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L97-ein-baustein-pro-zeichen",
+      "title": "Vom Muster zum Automaten",
+      "lead": "Zu jedem Muster gibt es einen Automaten. Du baust ihn aus Bausteinen und Sprüngen.",
+      "sections": [
+        {
+          "heading": "Bausteine",
+          "terms": ["baustein"],
+          "paragraphs": [
+            "Jedes Zeichen im Muster wird ein Baustein: zwei Zustände und eine Regel, die das Zeichen liest.",
+            "Hintereinander heißt: Ein Sprung führt vom Ende des einen Bausteins zum Anfang des nächsten. Das Ende des letzten Bausteins sagt Ja."
+          ]
+        },
+        {
+          "heading": "Oder und beliebig oft",
+          "paragraphs": [
+            "„oder“ ist ein neuer Start. Er springt zu jedem Teil. Vom Ende jedes Teils geht es weiter zum gemeinsamen Ende.",
+            "„beliebig oft“ ist ein neuer Zustand, Anfang und Ende zugleich. Ein Sprung führt in den Baustein, ein Sprung zurück. Nimm dafür immer einen neuen Zustand, sonst passt der Automat vielleicht auf zu viele Wörter."
+          ],
+          "more": [
+            "Dieser Bau heißt Thompson-Konstruktion, nach Ken Thompson. Er hat 1968 damit Muster in einem Texteditor gesucht."
+          ]
+        }
+      ]
     }
   ]
 }

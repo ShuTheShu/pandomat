@@ -51,6 +51,11 @@ export type LessonFigure =
    * the states merged into a set in the last row.
    */
   | { readonly kind: 'runTable'; readonly automaton: Automaton; readonly word: Word }
+  /**
+   * A pattern as tiles (PD-081, stored letters); with a word, the tiles lit at the start and after
+   * each symbol, one row each.
+   */
+  | { readonly kind: 'pattern'; readonly pattern: string; readonly word?: Word }
 
 /** A small world in which the learner steers the panda with the buttons of the level (ADR-049). */
 export interface LessonPlay {

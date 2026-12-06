@@ -433,3 +433,48 @@ describe('help on the page (ADR-043, ADR-045, ADR-047)', () => {
     expect(demo().getState().levelId).toBeUndefined()
   })
 })
+
+describe('pattern levels (PD-081)', () => {
+  it('„Muster schreiben“ on a phone: the tab „Muster“ holds the editor, there is no graph', () => {
+    const { unmount } = render(<LevelPage levelId="L92-nur-bambus-als-muster" view="task" />)
+    const views = screen.getByRole('navigation', { name: 'Ansichten des Levels' })
+    expect(
+      within(views)
+        .getAllByRole('link')
+        .map((a) => a.textContent),
+    ).toEqual(['Aufgabe', 'Muster', 'Debugger'])
+    unmount()
+    render(<LevelPage levelId="L92-nur-bambus-als-muster" view="table" />)
+    expect(screen.getByRole('heading', { level: 2, name: 'Muster' })).toBeInTheDocument()
+    fireEvent.keyDown(screen.getByRole('textbox', { name: /Dein Muster/ }), { key: 'b' })
+    fireEvent.keyDown(screen.getByRole('textbox', { name: /Dein Muster/ }), { key: '*' })
+    expect(screen.getByRole('textbox', { name: /Dein Muster/ })).toHaveTextContent(
+      'Muster: Bambus, beliebig oft',
+    )
+  })
+
+  it('„Passt das Wort?“ on a wide screen shows the pattern where the program would be', () => {
+    wideScreen()
+    render(<LevelPage levelId="L87-bambus-dann-luecke" view="task" />)
+    const pattern = screen.getByRole('region', { name: 'Muster' })
+    expect(within(pattern).queryByRole('navigation')).toBeNull()
+    expect(pattern).toHaveTextContent('Muster: Bambus, Lücke')
+    expect(within(pattern).queryByRole('textbox')).toBeNull()
+  })
+
+  it('chapter 3 shows the given pattern below the task and the acceptor table to build', () => {
+    wideScreen()
+    render(<LevelPage levelId="L98-oder-mit-zwei-spruengen" view="task" />)
+    expect(screen.getByRole('region', { name: 'Gegebenes Muster' })).toHaveTextContent(
+      'Muster: Bambus, oder, Lücke, Lücke',
+    )
+    expect(screen.getByRole('region', { name: 'Programm' })).toBeInTheDocument()
+  })
+
+  it('„Gleich oder verschieden?“ with patterns names them as patterns', () => {
+    wideScreen()
+    render(<LevelPage levelId="L90-klammern" view="task" />)
+    expect(screen.getByRole('heading', { name: 'Muster von Mia' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Muster von Ben' })).toBeInTheDocument()
+  })
+})

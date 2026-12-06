@@ -153,3 +153,25 @@
   margin: 0;
   font-size: 0.9rem;
 }
+
+/* An introduction shows the lit tiles at the start and after each symbol, one row each. */
+.pattern-figure-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pattern-figure-rows li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.pattern-figure-label {
+  min-width: 9rem;
+  font-weight: 700;
+}

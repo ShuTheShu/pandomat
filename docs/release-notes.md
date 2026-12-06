@@ -4,6 +4,12 @@ The app is in German and, since PD-066, in English. UI labels are quoted exactly
 
 ## Unreleased
 
+### Path 4 „Panda-Detektiv“: patterns (2026-12-06)
+- **A fourth garden path** (PD-081) about **patterns** („Muster“ – regular expressions, the name appears only under „Mehr dazu“), the application of the jumps of path 3. Three chapters with 15 levels: **„Muster lesen“** (reading patterns: „Passt das Wort?“ for one operator at a time – one after the other, „oder“, „beliebig oft“ – then brackets, and two patterns compared), **„Muster schreiben“** (writing patterns for languages known from paths 2 and 3) and **„Aus Mustern werden Automaten“** (building the acceptor for a given pattern from blocks and jumps; the puzzle goes the other way).
+- **Writing patterns** with large buttons or the keyboard; what is missing stands below the row in words while typing, and an unfinished pattern cannot be tested. A written pattern counts only if it fits exactly the language; otherwise the result names the shortest word where it differs, and „Dieses Wort ausprobieren“ puts it on the bed.
+- **The pattern lights up while the panda reads:** the places the last symbol may have been, often several at once – the set of states of path 3, now on the pattern („Leuchtet: Stelle 2, Stelle 3“).
+- Path 4 is „Meisterklasse“ like path 3. The notice for a path opened too early now reads „Pfad n gehört zur Meisterklasse“ and asks for the path before it.
+
 ### Path 3 „Panda-Meister“: several runs (2026-12-06)
 - **A third garden path** (PD-079) with two chapters and nine levels. **„Mehrere Läufe“** (several runs) introduces automata with two rules for one symbol in four steps: find a run to Ja yourself („Lauf finden“), say Ja or Nein by trying every run, read the „Lauf-Tabelle“ with all runs where two runs meet (with a guide), and follow all runs at once as a set of states. A word belongs to the language if at least one run ends in a Ja-state. **„Mehrere Folgezustände“** (several next states) lets you build such automata: the second-to-last symbol, „Bambus, Lücke, Bambus“, ending with „Lücke, Bambus“ and, as a puzzle, the third-to-last symbol.
 - **Trying runs while answering:** in „Gibt es einen Lauf zum Ja?“ and „Alle Läufe auf einmal“ the debugger is open before „Prüfen“, because trying the runs is how to answer; the other view opens after „Prüfen“.

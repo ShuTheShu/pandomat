@@ -30,7 +30,7 @@ Path 3 is university material in many curricula; the app says so honestly on its
 
 ## Key features
 
-- **A learning path that children finish on their own:** 86 levels in 15 chapters on three garden paths, „Panda-Programme“, „Panda-Profi“ and „Panda-Meister“, from steering by hand to automata with several states, acceptors and automata with several runs and jumps; 50 short introductions, step-by-step guides, hints revealed one by one, a „Hilfe“ (help) button that asks what the child needs, a glossary of 60 terms and optional puzzle levels.
+- **A learning path that children finish on their own:** 101 levels in 18 chapters on four garden paths, „Panda-Programme“, „Panda-Profi“, „Panda-Meister“ and „Panda-Detektiv“, from steering by hand to automata with several states, acceptors, automata with several runs and jumps, and patterns (regular expressions) to read, write and turn into automata; 56 short introductions, step-by-step guides, hints revealed one by one, a „Hilfe“ (help) button that asks what the child needs, a glossary of 67 terms and optional puzzle levels.
 - **One automaton, two editors:** the transition table and the graphical state diagram edit the same model; on phones the table is the main editor and the diagram stays one tap away.
 - **A debugger that explains:** run, single step, step back; the active state and rule are highlighted, and a failed run says in words where and why it got stuck.
 - **Real test worlds:** every level checks one program against several gardens, so a solution has to be general, not memorised.
@@ -47,8 +47,8 @@ Path 3 is university material in many curricula; the app says so honestly on its
 
 | | |
 |:---:|:---:|
-| ![The start page with a small garden, the panda and the button „Los geht's“](docs/media/screenshots/start.png) | ![The three learning paths as cards with their difficulty above the garden way of path 1](docs/media/screenshots/learning-path.png) |
-| **Start page** – one button leads to the next level | **Learning path** – 86 levels as a garden way |
+| ![The start page with a small garden, the panda and the button „Los geht's“](docs/media/screenshots/start.png) | ![The four learning paths as cards with their difficulty above the garden way of path 1](docs/media/screenshots/learning-path.png) |
+| **Start page** – one button leads to the next level | **Learning path** – 101 levels as a garden way |
 | ![A program with four states as a state diagram](docs/media/screenshots/state-diagram.png) | ![A solved maze level with the „Super, geschafft!“ panel](docs/media/screenshots/level-solved.png) |
 | **State diagram** – the same program as the table | **Solved** – all test gardens passed, on to the next level |
 | ![The sandbox with tools to design a garden and an empty program](docs/media/screenshots/sandbox.png) | <img src="docs/media/screenshots/phone.png" width="260" alt="Pandomat on a phone: the debugger tab with the garden in the middle of a run"> |
@@ -100,7 +100,7 @@ TypeScript, React and Vite as a progressive web app; the garden is drawn with Pi
 - **Objects:** the panda; „Bambus“ (bamboo) to pick up and put down, which may lie under the panda or a bonsai; rocks, which are fixed; **bonsai in a pot**, which the panda pushes. Huts, ponds or lanterns are decoration only.
 - **Sensors:** rock in front / left / right, bonsai in front, on bamboo, and „Bambus?“ (which kind of bamboo). Each state selects the sensors it needs, at most five.
 - **Actions:** step, turn left, turn right, pick bamboo, place bamboo – no inventory and no limited supply. A rule runs 0–20 actions as one atomic step; a level may allow only one.
-- **Programs** are deterministic Mealy automata; **acceptors** are their restricted form that read a row of flowers and answer yes or no. In path 3 an acceptor may have several next states for one symbol and jumps without reading (NFAs and ε-NFAs); it says yes if at least one run ends in a yes state.
+- **Programs** are deterministic Mealy automata; **acceptors** are their restricted form that read a row of flowers and answer yes or no. In path 3 an acceptor may have several next states for one symbol and jumps without reading (NFAs and ε-NFAs); it says yes if at least one run ends in a yes state. In path 4 a **pattern** (a regular expression with „oder“, „beliebig oft“ and brackets) describes the language; the app runs it as its position automaton and checks a written pattern against the whole language.
 - **Levels** check one program against all their test gardens; every built-in level ships a reference solution that CI runs.
 
 The full rules: [`game-semantics.md`](docs/specification/game-semantics.md) and the binding [product decisions](docs/specification/accepted-product-decisions.md).

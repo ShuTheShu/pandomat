@@ -342,7 +342,7 @@
     "worldEditorLink": "Sandbox öffnen",
     "unknownRoute": "Diese Seite gibt es nicht. Du bist wieder auf der Startseite.",
     "learnHeading": "Lernen",
-    "learnText": "Drei Gartenwege, Level für Level: In Pfad 1 steuerst und programmierst du den Panda, in Pfad 2 lernst du, was Automaten alles können, in Pfad 3 ist ein Automat in mehreren Zuständen gleichzeitig. Tipps helfen, wenn du nicht weiterkommst.",
+    "learnText": "Vier Gartenwege, Level für Level: In Pfad 1 steuerst und programmierst du den Panda, in Pfad 2 lernst du, was Automaten alles können, in Pfad 3 ist ein Automat in mehreren Zuständen gleichzeitig, in Pfad 4 liest und schreibst du Muster. Tipps helfen, wenn du nicht weiterkommst.",
     "learnLink": "Lernpfad öffnen",
     "continue": "Weiterspielen: Level {n} „{title}“",
     "start": "Los geht's: Level {n} „{title}“",
@@ -781,7 +781,7 @@
   },
   "learn": {
     "heading": "Lernen",
-    "intro": "Drei Lernpfade führen durch den Garten, jeder schwerer als der davor: Pfad 1 ist der Anfang, Pfad 2 und Pfad 3 kommen am besten danach. Vor neuen Dingen steht eine Einführung mit Buch-Symbol, danach kommt das Level mit der Aufgabe. Abzweigungen mit Puzzleteil sind freiwillige Knobel-Level. Alle Level sind jederzeit offen.",
+    "intro": "Vier Lernpfade führen durch den Garten: Pfad 1 ist der Anfang, Pfad 2, Pfad 3 und Pfad 4 kommen am besten danach, in dieser Reihenfolge. Vor neuen Dingen steht eine Einführung mit Buch-Symbol, danach kommt das Level mit der Aufgabe. Abzweigungen mit Puzzleteil sind freiwillige Knobel-Level. Alle Level sind jederzeit offen.",
     "restartIntro": "Rundgang: So funktioniert die Hilfe",
     "pathHeading": "Pfad {n}: {title}",
     "legend": {
@@ -913,8 +913,8 @@
       "proNote": "Die Meisterklasse: Das lernen viele erst in der Oberstufe oder im Studium. Wenn es schwer ist, ist das ganz normal."
     },
     "pathNotice": {
-      "title": "Pfad {n} ist die schwerste Strecke",
-      "text": "Hier ist ein Automat in mehreren Zuständen gleichzeitig. Das lernen viele erst in der Oberstufe oder im Studium. Am besten schaffst du vorher Pfad {before}.",
+      "title": "Pfad {n} gehört zur Meisterklasse",
+      "text": "Das lernen viele erst in der Oberstufe oder im Studium. Am besten schaffst du vorher Pfad {before}.",
       "look": "Trotzdem anschauen",
       "back": "Zu Pfad {before}"
     },
@@ -1538,7 +1538,9 @@
         "trap": "Falle",
         "stateColumn": "Zustand"
       },
-      "runsCaption": "Alle Läufe für „{word}“"
+      "runsCaption": "Alle Läufe für „{word}“",
+      "patternStart": "Am Anfang",
+      "patternAfter": "Nach „{word}“"
     },
     "eyebrowInPath": "Einführung vor Level {n} in Pfad {path}"
   },
