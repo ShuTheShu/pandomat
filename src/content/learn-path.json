@@ -1,4 +1,26 @@
 {
+  "paths": [
+    {
+      "id": "pfad-1",
+      "title": "Panda-Programme",
+      "intro": "Erst steuerst du den Panda selbst, dann schreibst du Programme: Sensoren, Zustände und am Ende Labyrinthe.",
+      "chapters": ["kennenlernen", "erste-programme", "blueten", "bonsai", "wege", "merken", "labyrinthe"],
+      "done": {
+        "title": "Du kannst den Panda programmieren!",
+        "text": "Vom ersten Schritt bis durchs Labyrinth: Sensoren, Zustände und Regeln hast du alle schon benutzt."
+      }
+    },
+    {
+      "id": "pfad-2",
+      "title": "Panda-Profi",
+      "intro": "Eine Aktion pro Regel, dann Wörter und Sprachen: Der Panda liest ein Beet und sagt Ja oder Nein.",
+      "chapters": ["eine-aktion", "woerter", "bunte-beete"],
+      "done": {
+        "title": "Du bist ein Panda-Profi!",
+        "text": "Von einer Aktion pro Regel bis zu bunten Beeten: Dein Panda liest Wörter und sagt Ja oder Nein."
+      }
+    }
+  ],
   "chapters": [
     {
       "id": "kennenlernen",

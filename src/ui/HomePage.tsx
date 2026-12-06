@@ -1,8 +1,37 @@
 import { t } from '../i18n'
+import { useLevelLibrary, useProgress } from '../state/hooks'
 import { formatRoute } from '../state/navigation'
 import { HomeHero } from './HomeHero'
+import { pathProgress } from './learn/suggestion'
 import { OutfitPicker } from './OutfitPicker'
 import './styles/home.css'
+
+/**
+ * Both learning paths with their progress (PD-078). A later path is „neu“ once the path before it
+ * is done and it is not started yet.
+ */
+function HomePaths() {
+  const builtIn = useLevelLibrary((s) => s.builtIn)
+  const progress = useProgress((s) => s)
+  const paths = pathProgress(builtIn, progress)
+  return (
+    <ul className="home-paths" aria-label={t('home.pathsLabel')}>
+      {paths.map((p, i) => {
+        const fresh = i > 0 && paths[i - 1]?.complete === true && !p.started
+        const status = p.complete
+          ? t('learn.pathCard.done')
+          : fresh
+            ? t('home.pathNew')
+            : t('learn.pathCard.progress', { done: p.done, total: p.total })
+        return (
+          <li key={p.path.id} className={p.complete ? 'is-done' : fresh ? 'is-new' : undefined}>
+            {t('home.pathLine', { n: p.number, title: p.path.title, progress: status })}
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
 
 export function HomePage({ unknownRoute }: { readonly unknownRoute: boolean }) {
   return (
@@ -16,6 +45,7 @@ export function HomePage({ unknownRoute }: { readonly unknownRoute: boolean }) {
       <section className="card" aria-labelledby="learn-heading">
         <h2 id="learn-heading">{t('home.learnHeading')}</h2>
         <p>{t('home.learnText')}</p>
+        <HomePaths />
         <a className="button primary" href={formatRoute({ area: 'learn' })}>
           {t('home.learnLink')}
         </a>

@@ -23,7 +23,7 @@ flowchart LR
   end
   subgraph loaders["typed loaders"]
     lLevels["levels.ts<br/>BUILTIN_LEVELS"]
-    lPath["learn-path.ts<br/>pathEntries, nextMainLevel"]
+    lPath["learn-path.ts<br/>LEARN_PATHS, pathEntries, nextMainLevel"]
     lLessons["lessons.ts<br/>lessonContent"]
     lGloss["glossary.ts<br/>glossaryTerm"]
     lRetell["task-retell.ts<br/>taskRetell"]
@@ -54,7 +54,7 @@ validation, because it ships with the app and is fully checked in CI.
 | File | Shape | Used for |
 |---|---|---|
 | [`levels/builtin-levels.json`](../../src/content/levels/builtin-levels.json) | `{ format, schemaVersion, levels: Level[] }`, in path order | The built-in levels: metadata, story, hints, test worlds or acceptor words, optional guide. Read-only in the app; "Als eigenes Level kopieren" (copy as own level) makes an editable copy ([ADR-016](../decisions/ADR-016-level-editor-access.md)). |
-| [`learn-path.json`](../../src/content/learn-path.json) | `{ chapters: [{ id, title, intro, levels: [{ levelId, optional?, concepts?, actions? }] }] }` | Chapter order, main and optional („Knobel“, puzzle) levels, the glossary terms a level introduces („Neu in diesem Level“, new in this level), and the actions offered from a level on ([ADR-035](../decisions/ADR-035-learning-path-content-and-engagement.md), [ADR-045](../decisions/ADR-045-tester-feedback-sensors-demo-table-touch.md)). |
+| [`learn-path.json`](../../src/content/learn-path.json) | `{ paths: [{ id, title, intro, chapters: [chapterId], done: { title, text } }], chapters: [{ id, title, intro, levels: [{ levelId, optional?, concepts?, actions? }] }] }` | The two learning paths (PD-078, [ADR-134](../decisions/ADR-134-two-learning-paths.md)): name, the sentence on the path card, the chapters in order and the celebration at the end. Chapter order, main and optional („Knobel“, puzzle) levels, the glossary terms a level introduces („Neu in diesem Level“, new in this level), and the actions offered from a level on ([ADR-035](../decisions/ADR-035-learning-path-content-and-engagement.md), [ADR-045](../decisions/ADR-045-tester-feedback-sensors-demo-table-touch.md)). The paths take every chapter once and in order; `buildPaths` throws otherwise. |
 | [`lessons.json`](../../src/content/lessons.json) | `{ lessons: Lesson[] }` (type in [`core/lesson.ts`](../../src/core/lesson.ts)) | „Einführung“ pages: title, lead, sections with paragraphs, example automata (optionally with `maxActionsPerRule` to show the split into single steps), figures, small worlds and „Probier es aus“ tasks ([ADR-046](../decisions/ADR-046-lessons-before-levels.md)). |
 | [`glossary.json`](../../src/content/glossary.json) | `{ terms: [{ id, term, text, sensor? }] }` | The „Lexikon“ (glossary) in the help. A term with `sensor` unlocks that sensor in the program editor from the level that introduces it ([ADR-045](../decisions/ADR-045-tester-feedback-sensors-demo-table-touch.md)). |
 | [`task-retell.json`](../../src/content/task-retell.json) | `{ retell: { [levelId]: string } }` | „Was muss ich nochmal tun?“ (what do I have to do again?) in the help: the task in simpler words ([ADR-047](../decisions/ADR-047-one-help-and-three-ways-in.md)). |
@@ -62,9 +62,11 @@ validation, because it ships with the app and is fully checked in CI.
 
 Derived behaviour that depends only on this data:
 
-- **Path map and numbering** (`pathEntries`, `nextMainLevel`, `branchesOf` in
-  [`content/learn-path.ts`](../../src/content/learn-path.ts); layout in
-  [`ui/learn/path-layout.ts`](../../src/ui/learn/path-layout.ts)).
+- **Paths, path map and numbering** (`LEARN_PATHS`, `pathEntries`, `pathOf`, `levelsOfPath`,
+  `nextMainLevel`, `branchesOf` in [`content/learn-path.ts`](../../src/content/learn-path.ts); layout
+  in [`ui/learn/path-layout.ts`](../../src/ui/learn/path-layout.ts)). Chapters and main levels are
+  numbered within their path; „Weiter mit …“ (`nextMainLevel`) ends with each path (ADR-134).
+  `LEARN_PATH` stays the flat list of every chapter, so the rules below read across both paths.
 - **Offered sensors and actions** per level (`sensorsAvailableAt`, `actionsAvailableAt` in
   [`state/learn-path.ts`](../../src/state/learn-path.ts)): concepts and actions accumulate along the
   path; levels outside the path offer everything.
@@ -80,7 +82,7 @@ Derived behaviour that depends only on this data:
 |---|---|
 | [`tests/golden/reference-levels.test.ts`](../../tests/golden/reference-levels.test.ts) | Every built-in level is valid; every build level has a reference automaton for its revision that passes all required test worlds with `checkLevel` and respects its locks; start programs of fix and complete levels fail; continue levels start with the predecessor's reference; every predict question is defined and traceable (at most 30 steps); stored distinguish answers are the computed ones; the PD-008 coverage rules hold for build levels; broken solutions fail and name level and world. |
 | [`tests/golden/acceptor-levels.test.ts`](../../tests/golden/acceptor-levels.test.ts) | Each acceptor reference decides exactly the language of its description, compared with a hand-written predicate (`LANGUAGES`) on all short words; trivial automata never pass; every help stage occurs; the stage never goes down within a chapter. |
-| [`tests/golden/learn-path.test.ts`](../../tests/golden/learn-path.test.ts) | The path lists every built-in level exactly once, in the order of `builtin-levels.json`; chapters start with a main level; concepts exist and are introduced once; difficulty 0 means direct control and comes first; references use only offered actions; every level has a story and at least two hints; sentences stay short enough for children from 10. |
+| [`tests/golden/learn-path.test.ts`](../../tests/golden/learn-path.test.ts) | The path lists every built-in level exactly once, in the order of `builtin-levels.json`; the two paths together hold every chapter once and in order, cut before „Eine Aktion pro Regel“, each numbered from 1 and with a celebration text; chapters start with a main level; concepts exist and are introduced once; difficulty 0 means direct control and comes first; references use only offered actions; every level has a story and at least two hints; sentences stay short enough for children from 10. |
 | [`tests/golden/lessons.test.ts`](../../tests/golden/lessons.test.ts) | Introductions exist where the path needs them, use glossary terms only, have valid examples with the level's sensors that do not solve the level, and tasks that are open at the start and can be done. |
 | [`tests/golden/level-guides.test.ts`](../../tests/golden/level-guides.test.ts) | Following each guide with the real editor commands leads to a program that completes the level; each step is done exactly by what it asks for. |
 | [`tests/golden/level-descriptions.test.ts`](../../tests/golden/level-descriptions.test.ts) | Statements in task texts ("a rock straight ahead") are true for every test world. |

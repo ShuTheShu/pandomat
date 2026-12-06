@@ -124,7 +124,7 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 118 | [On phones the next state of a rule is a second table row](ADR-118-phone-table-next-state-in-a-second-row.md) | Accepted |
 | 119 | [A sixth generated pose `sad`, the emote `sad` and the halt mood of the world pane](ADR-119-sad-pose-and-halt-mood.md) | Accepted |
 | 120 | [The level world takes the free screen height (`useFitWorldHeight`)](ADR-120-level-world-fits-the-free-screen-height.md) | Accepted |
-| 121 | [One suggested station for the start page and the path map; „Zu meinem Panda“](ADR-121-one-suggestion-for-start-page-and-map.md) | Accepted |
+| 121 | [One suggested station for the start page and the path map; „Zu meinem Panda“](ADR-121-one-suggestion-for-start-page-and-map.md) | Accepted, amended by ADR-134 |
 | 122 | [Small popups are disclosures that `useDismiss` closes](ADR-122-small-popups-are-disclosures.md) | Accepted |
 | 123 | [The slim guide bar folds per visit; its explanation is shown once per profile](ADR-123-slim-guide-bar.md) | Accepted |
 | 124 | [Rule labels are chips, measured and laid out together so they avoid each other](ADR-124-rule-labels-laid-out-together.md) | Accepted |
@@ -137,6 +137,7 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 131 | [Ground decoration in themed patches on a jittered grid](ADR-131-ground-decoration-in-themed-patches.md) | Accepted |
 | 132 | [Acceptor rules in two views, chosen in the acceptor help store](ADR-132-acceptor-rule-views.md) | Accepted, amended by ADR-133 |
 | 133 | [Three rule views in a profile store, and the level rule „Mit Falle“ / „Ohne Falle“](ADR-133-acceptor-views-and-level-rule.md) | Accepted |
+| 134 | [Two learning paths in `learn-path.json`, numbered and ended per path](ADR-134-two-learning-paths.md) | Accepted |
 
 ## How to write an ADR
 

@@ -1,6 +1,6 @@
 # Concept: Two learning paths instead of one
 
-**Status:** Draft for the project owner (2026-12-06). The cut and the access are decided (section 6); the open questions are in section 7. A PD and an ADR follow once the mock-up „Pandomat – Zwei Lernpfade“ is approved.
+**Status:** Decided and implemented (2026-12-06): PD-078, ADR-134. Every question is answered (section 6). Kept as the record of how the decision came about.
 **Audience:** project owner (decision), future developers and coding agents (implementation).
 **Scope:** the learning path of the built-in levels (ADR-035, ADR-048), the start page (PD-058) and the learning book (ADR-088). No level, lesson text or task changes; levels keep their ids, revisions and progress.
 
@@ -51,7 +51,7 @@ The owner wants a clear ending, not a way straight into path 2 (answer 6.4). Aft
 ## 4. The start page and the waiting panda
 
 - **Proposal:** the suggestion is the first open main level of path 1; once path 1 is done, the first open main level of path 2. A learner who tries path 2 early is still led back to path 1 (open question 7.3).
-- **After path 1** the start page invites to path 2 instead of continuing silently: „Pfad 2 beginnen: „Kehrtwende in Einzelschritten““ (start path 2) with „Pfad 1 geschafft ✓ – Pfad 2 wartet auf dich.“ below. Once a level of path 2 is started, the button says „Weiterspielen: Pfad 2 · Level n …“.
+- **After path 1** the start page invites to path 2 instead of continuing silently: „Pfad 2 beginnen: „Kehrtwende in Einzelschritten““ (start path 2) with „Pfad 1 geschafft ✓ – Pfad 2 wartet auf dich.“ below. Once a level of path 2 is started, the button says „Weiterspielen: Level n …“ again, with „Pfad 2 · Kapitel n: …“ below it (implemented this way: the line below names the path, so the button stays short on phones).
 - With both paths done: „Alles geschafft! Zum Lernpfad“ as today.
 - The start page card „Lernen“ names both paths with their progress; path 2 shows „Neu“ after path 1 until it is started.
 
@@ -74,11 +74,11 @@ The owner wants a clear ending, not a way straight into path 2 (answer 6.4). Aft
 | 6.3 | Before building | concept and mock-up first |
 | 6.4 | End of path 1 | a clear ending: a note on path 2, then back to the start page – no „Weiter mit Pfad 2“ |
 | 6.5 | Names | „Panda-Programme“ and „Panda-Profi“ – a step up and a pair; „Profi“ also carries chapter 8 (chosen from four pairs) |
+| 6.6 | Numbering | per path from 1; path 2 is named where it is not obvious („Aufgabe · Pfad 2 · Level 3“) |
+| 6.7 | „Weiterspielen“ while path 1 is open | always back to path 1 |
+| 6.8 | Learning book | one book in two parts |
+| 6.9 | „Lernpfad zurücksetzen“ | both paths at once |
 
 ## 7. Open questions
 
-1. *(answered, 6.5)*
-2. **Numbering:** level numbers start at 1 in each path, and „Pfad 2“ is named where it matters (recommended)? Or keep one numbering 1–53 across both paths?
-3. **„Weiterspielen“ while path 1 is open:** always back to path 1 (recommended, simple and predictable), or to the path the learner last played in?
-4. **Learning book:** one book in two parts (recommended), or one book per path?
-5. **„Lernpfad zurücksetzen“:** both paths at once (recommended, as PD-065), or a choice per path?
+None. The owner accepted the recommendations of 7.2–7.5 on 2026-12-06 („Mach das alles so“); they are 6.6–6.9.

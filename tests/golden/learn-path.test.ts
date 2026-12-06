@@ -6,11 +6,16 @@ import { describe, expect, it } from 'vitest'
 import { GLOSSARY, glossaryTerm } from '../../src/content/glossary'
 import {
   branchesOf,
+  buildPaths,
   LEARN_PATH,
+  LEARN_PATHS,
+  levelsOfPath,
   nextMainLevel,
   pathEntries,
   pathEntry,
+  pathOf,
   type Chapter,
+  type LearnPath,
 } from '../../src/content/learn-path'
 import { BUILTIN_LEVELS } from '../../src/content/levels'
 import { LESSONS } from '../../src/content/lessons'
@@ -20,6 +25,15 @@ import { actionsAvailableAt, sensorsAvailableAt } from '../../src/state/learn-pa
 import { referenceSolutions } from './fixtures'
 
 const entries = pathEntries()
+
+/** A small test path: chapters as given, all in one path. */
+const onePath = (chapters: Chapter[], id = 'p'): LearnPath => ({
+  id,
+  title: id,
+  intro: '',
+  done: { title: '', text: '' },
+  chapters,
+})
 
 describe('learning path structure', () => {
   it('lists every built-in level exactly once, in the order of the level collection', () => {
@@ -38,16 +52,23 @@ describe('learning path structure', () => {
     for (const e of entries.filter((x) => x.optional === true)) expect(e.branchOf).toBeDefined()
   })
 
-  it('numbers main levels consecutively and leaves optional levels unnumbered', () => {
-    const numbers = entries.filter((e) => e.optional !== true).map((e) => e.number)
-    expect(numbers).toEqual(numbers.map((_, i) => i + 1))
+  it('numbers main levels consecutively within each path and leaves optional levels unnumbered', () => {
+    for (const path of LEARN_PATHS) {
+      const own = entries.filter((e) => e.pathId === path.id)
+      const numbers = own.filter((e) => e.optional !== true).map((e) => e.number)
+      expect(numbers, path.id).toEqual(numbers.map((_, i) => i + 1))
+      const chapters = [...new Set(own.map((e) => e.chapterNumber))]
+      expect(chapters, path.id).toEqual(path.chapters.map((_, i) => i + 1))
+    }
     expect(entries.filter((e) => e.optional === true).every((e) => e.number === undefined)).toBe(true)
   })
 
   it('"Weiter mit" skips optional levels; branches belong to the main level before them', () => {
-    const path: Chapter[] = [
-      { id: 'a', title: 'A', intro: '', levels: [{ levelId: 'm1' }, { levelId: 'o1', optional: true }] },
-      { id: 'b', title: 'B', intro: '', levels: [{ levelId: 'm2' }, { levelId: 'o2', optional: true }] },
+    const path = [
+      onePath([
+        { id: 'a', title: 'A', intro: '', levels: [{ levelId: 'm1' }, { levelId: 'o1', optional: true }] },
+        { id: 'b', title: 'B', intro: '', levels: [{ levelId: 'm2' }, { levelId: 'o2', optional: true }] },
+      ]),
     ]
     expect(nextMainLevel('m1', path)).toBe('m2')
     expect(nextMainLevel('o1', path)).toBe('m2')
@@ -61,6 +82,64 @@ describe('learning path structure', () => {
     for (const c of concepts) expect(glossaryTerm(c), c).toBeDefined()
     expect(new Set(concepts).size).toBe(concepts.length)
     expect(new Set(GLOSSARY.map((g) => g.id)).size).toBe(GLOSSARY.length)
+  })
+})
+
+describe('two learning paths (PD-078)', () => {
+  const [PATH_1, PATH_2] = LEARN_PATHS as [LearnPath, LearnPath]
+
+  it('cuts before chapter 8: path 1 ends with „Labyrinthe“, path 2 starts with „Eine Aktion pro Regel“', () => {
+    expect(LEARN_PATHS.map((p) => p.id)).toEqual(['pfad-1', 'pfad-2'])
+    expect(LEARN_PATHS[0]?.chapters.at(-1)?.id).toBe('labyrinthe')
+    expect(LEARN_PATHS[1]?.chapters[0]?.id).toBe('eine-aktion')
+    expect(levelsOfPath(PATH_1, true)).toHaveLength(36)
+    expect(levelsOfPath(PATH_2, true)).toHaveLength(17)
+  })
+
+  it('holds every chapter once and in order, so both paths together hold every built-in level once', () => {
+    expect(LEARN_PATHS.flatMap((p) => p.chapters)).toEqual(LEARN_PATH)
+    expect(LEARN_PATHS.flatMap((p) => levelsOfPath(p))).toEqual(BUILTIN_LEVELS.map((l) => l.id))
+  })
+
+  it('every path has a title, a sentence and a celebration', () => {
+    for (const path of LEARN_PATHS) {
+      expect(path.title.length, path.id).toBeGreaterThan(0)
+      expect(path.intro.length, path.id).toBeGreaterThan(0)
+      expect(path.done.title.length, path.id).toBeGreaterThan(0)
+      expect(path.done.text.length, path.id).toBeGreaterThan(0)
+    }
+  })
+
+  it('starts the numbering again in path 2, and „Weiter mit“ ends with each path', () => {
+    expect(pathEntry('L30-labyrinth')).toMatchObject({ pathNumber: 1, chapterNumber: 7, number: 36 })
+    expect(pathEntry('L50-kehrtwende-einzeln')).toMatchObject({ pathNumber: 2, chapterNumber: 1, number: 1 })
+    expect(nextMainLevel('L30-labyrinth')).toBeUndefined()
+    expect(nextMainLevel('L45-keine-gleichen-nachbarn')).toBeUndefined()
+    expect(pathOf('L50-kehrtwende-einzeln')?.id).toBe('pfad-2')
+    expect(pathOf('custom-1')).toBeUndefined()
+  })
+
+  it('a path starts its branches afresh: no Knobel level branches off the end of the path before', () => {
+    const paths = [
+      onePath([{ id: 'a', title: 'A', intro: '', levels: [{ levelId: 'm1' }] }], 'p1'),
+      onePath([{ id: 'b', title: 'B', intro: '', levels: [{ levelId: 'o1', optional: true }] }], 'p2'),
+    ]
+    expect(pathEntry('o1', paths)?.branchOf).toBeUndefined()
+    expect(nextMainLevel('m1', paths)).toBeUndefined()
+  })
+
+  it('rejects paths that leave out, repeat or reorder chapters', () => {
+    const chapters: Chapter[] = [
+      { id: 'a', title: 'A', intro: '', levels: [] },
+      { id: 'b', title: 'B', intro: '', levels: [] },
+    ]
+    const data = (ids: string[]) => [
+      { id: 'p', title: 'P', intro: '', done: { title: '', text: '' }, chapters: ids },
+    ]
+    expect(buildPaths(data(['a', 'b']), chapters)[0]?.chapters).toEqual(chapters)
+    expect(() => buildPaths(data(['a']), chapters)).toThrow(/every chapter/)
+    expect(() => buildPaths(data(['a', 'a', 'b']), chapters)).toThrow(/every chapter/)
+    expect(() => buildPaths(data(['b', 'a']), chapters)).toThrow(/every chapter/)
   })
 })
 
@@ -200,8 +279,10 @@ describe('sensors one after the other (ADR-045)', () => {
 })
 
 describe('path lookups for levels off the path', () => {
-  const path: Chapter[] = [
-    { id: 'a', title: 'A', intro: '', levels: [{ levelId: 'm1' }, { levelId: 'o1', optional: true }] },
+  const path = [
+    onePath([
+      { id: 'a', title: 'A', intro: '', levels: [{ levelId: 'm1' }, { levelId: 'o1', optional: true }] },
+    ]),
   ]
 
   it('an own level has no next main level, no branches and no path entry', () => {

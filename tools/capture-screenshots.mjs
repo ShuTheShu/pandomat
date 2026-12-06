@@ -32,7 +32,7 @@ function showcaseBackup(programIds, completedCount) {
     level: { id, revision: level(id).revision },
     automaton: solutions.find((s) => s.levelId === id).automaton,
   }))
-  const order = path.chapters.flatMap((c) => c.levels.map((l) => l.levelId))
+  const order = path.chapters.flatMap((c) => c.levels.map((l) => l.levelId)) // every path, in order
   const progress = order.slice(0, completedCount).map((id) => ({
     levelId: id,
     levelRevision: level(id)?.revision ?? 1,
@@ -105,11 +105,11 @@ try {
   await shoot(page, 'start')
 
   await page.goto(`${BASE}/#/learn`)
-  await page.getByRole('heading', { name: 'Lernpfad' }).waitFor()
-  // Chapter 2 with its first levels done and the panda at the next station.
-  const chapter = page.getByRole('heading', { name: 'Erste Programme' })
-  await chapter.scrollIntoViewIfNeeded()
-  await page.evaluate((y) => globalThis.scrollBy(0, y - 140), (await chapter.boundingBox()).y)
+  await page.getByRole('heading', { name: 'Pfad 1: Panda-Programme' }).waitFor()
+  // The two path cards (PD-078) above the map of path 1, with its first chapter done.
+  const cards = page.getByRole('group', { name: 'Lernpfad wählen' })
+  await page.evaluate(() => globalThis.scrollTo(0, 0))
+  await page.evaluate((y) => globalThis.scrollBy(0, y - 24), (await cards.boundingBox()).y)
   await shoot(page, 'learning-path', { top: false })
 
   await openLevel(page, 'L31-garten-bepflanzen/table')

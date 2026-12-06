@@ -44,6 +44,16 @@ describe('BookPage (ADR-048)', () => {
     expect(within(second).getAllByRole('listitem')[0]).toHaveTextContent(/^6/)
   })
 
+  it('PD-078: is one book in two parts like the paths, numbered afresh in each part', () => {
+    render(<BookPage />)
+    const parts = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)
+    expect(parts).toEqual(['Pfad 1: Panda-Programme', 'Pfad 2: Panda-Profi'])
+    const second = screen.getByRole('region', { name: 'Pfad 2: Panda-Profi' })
+    const chapter = within(second).getByRole('region', { name: 'Kapitel 1 Eine Aktion pro Regel' })
+    expect(within(chapter).getAllByRole('listitem')[0]).toHaveTextContent(/^1/)
+    expect(within(second).queryByRole('region', { name: /Den Panda kennenlernen/ })).toBeNull()
+  })
+
   it('says which introductions were read and which are done; a chapter with all done is golden', () => {
     markLessonSeen('L10-erste-schritte')
     render(<BookPage />)

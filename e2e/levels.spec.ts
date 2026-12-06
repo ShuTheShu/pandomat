@@ -86,13 +86,16 @@ test('the learning path is a garden path map with chapters, branches and a sugge
   await expect(page.getByRole('heading', { level: 1, name: 'Lernen' })).toBeVisible()
   // The section is located by its heading, not getByRole('region'): in Playwright's Firefox build a
   // region role query followed by axe on this page crashed the content process (progress.md, M5).
-  const path = page.locator('section', { has: page.getByRole('heading', { level: 2, name: 'Lernpfad' }) })
-  await expect(path.locator('.station:not(.is-lesson)')).toHaveCount(63)
+  // Two paths (PD-078): the map shows path 1 until a card chooses path 2.
+  const pathSection = (name: string) =>
+    page.locator('section', { has: page.getByRole('heading', { level: 2, name }) })
+  const path = pathSection('Pfad 1: Panda-Programme')
+  await expect(path.locator('.station:not(.is-lesson)')).toHaveCount(41)
   // Every introduction is a book station of its own (ADR-048).
-  await expect(path.locator('.station.is-lesson')).toHaveCount(35)
-  await expect(path.getByRole('heading', { level: 3 })).toHaveCount(10)
+  await expect(path.locator('.station.is-lesson')).toHaveCount(21)
+  await expect(path.getByRole('heading', { level: 3 })).toHaveCount(7)
   await expect(path.getByRole('heading', { level: 3 }).first()).toHaveText('Kapitel 1 Den Panda kennenlernen')
-  await expect(path).toContainText('0 von 63 Leveln abgeschlossen')
+  await expect(path).toContainText('0 von 41 Leveln abgeschlossen')
   // Main levels are numbered; optional "Knobel" levels branch off without a number.
   await expect(station(page, 'Erste Schritte')).toHaveAccessibleName(
     /^Level 1: Erste Schritte\s*, Noch nicht begonnen, Schwierigkeit 0 von 5$/,
@@ -102,10 +105,22 @@ test('the learning path is a garden path map with chapters, branches and a sugge
     /^Einführung: Willkommen im Garten\s*, noch nicht gelesen, als Nächstes empfohlen$/,
   )
   await expect(station(page, 'Lücken füllen')).toHaveAccessibleName(/^Knobel Lücken füllen\s*, /)
-  await expect(path.locator('.station.is-optional:not(.is-lesson)')).toHaveCount(10)
+  await expect(path.locator('.station.is-optional:not(.is-lesson)')).toHaveCount(5)
+  const choice = page.getByRole('group', { name: 'Lernpfad wählen' })
+  await expect(choice.getByRole('button', { pressed: true })).toContainText('Panda-Programme')
+  await expect(choice.getByRole('button', { name: /Panda-Profi/ })).toContainText('Am besten nach Pfad 1')
   // The data notice waits on the settings and projects pages (PD-059).
   await expect(page.getByText('automatisch in diesem Browser gespeichert')).toHaveCount(0)
   await expectAccessible(page, 'learn list')
+  await choice.getByRole('button', { name: /Panda-Profi/ }).click()
+  const second = pathSection('Pfad 2: Panda-Profi')
+  await expect(second.locator('.station:not(.is-lesson)')).toHaveCount(22)
+  await expect(second.locator('.station.is-lesson')).toHaveCount(14)
+  await expect(second.getByRole('heading', { level: 3 }).first()).toHaveText(
+    'Kapitel 1 Eine Aktion pro Regel',
+  )
+  await expect(station(page, 'Kehrtwende in Einzelschritten')).toHaveAccessibleName(/^Level 1: Kehrtwende/)
+  await expectAccessible(page, 'learn list, path 2')
 })
 
 test('a direct-control level: steer the panda, take back, finish and continue', async ({ page }) => {

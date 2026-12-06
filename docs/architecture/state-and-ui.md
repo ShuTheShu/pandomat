@@ -245,9 +245,10 @@ page as it is.
 
 ```mermaid
 flowchart TD
-  home["HomePage<br/>ContinueButton (Weiterspielen)"]
-  map["PathMap (learn area)<br/>chapters, level stations, book stations,<br/>PandaFinder"]
-  suggest["suggestion()<br/>next main station"]
+  home["HomePage<br/>ContinueButton (Weiterspielen,<br/>Pfad 2 beginnen), HomePaths"]
+  cards["LevelListPage path cards<br/>pathProgress(), chosen path"]
+  map["PathMap (one path)<br/>chapters, level stations, book stations,<br/>PandaFinder"]
+  suggest["suggestion()<br/>next main station, its path"]
   entry{"levelEntryRoute:<br/>not started and<br/>introduction not seen?"}
   lesson["LessonPage<br/>theory, examples, Probier es aus"]
   demo["Vorführung (demo)<br/>guide played in its own session"]
@@ -257,11 +258,13 @@ flowchart TD
   test["‹Garten› testen<br/>(passing checks the other worlds)"]
   done{"level completed<br/>during this visit?"}
   dialog["LevelCompleteDialog (Geschafft!)<br/>non-modal, after the last animation;<br/>main path first, then bonus branch"]
+  pathDone["PathFinished<br/>end of a path: note on the next path,<br/>Zur Startseite"]
   branch["bonus level<br/>branchesOf(), optional"]
   demoDone["DemoDone below the world<br/>Jetzt selbst probieren"]
   alone["TryAlone<br/>if neededMuchHelp()"]
 
   home --> suggest
+  cards --> map
   map --> suggest
   suggest -->|"station"| entry
   map --> entry
@@ -280,15 +283,27 @@ flowchart TD
   dialog -.->|"optional"| branch
   dialog -.->|"optional"| alone
   dialog -->|"Weiter mit"| map
+  done -->|"path finished"| pathDone
+  pathDone -->|"Zur Startseite"| home
   done -->|"no"| level
 ```
 
 - **Path map** ([`PathMap.tsx`](../../src/ui/learn/PathMap.tsx),
   [`path-layout.ts`](../../src/ui/learn/path-layout.ts)) is computed from `learn-path.json` alone;
   introductions are book stations right before their level
-  ([ADR-048](../decisions/ADR-048-lessons-on-the-map-book-and-trying-alone.md)).
+  ([ADR-048](../decisions/ADR-048-lessons-on-the-map-book-and-trying-alone.md)). It shows one of
+  the two paths (PD-078, [ADR-134](../decisions/ADR-134-two-learning-paths.md)): the path cards of
+  [`LevelListPage.tsx`](../../src/ui/learn/LevelListPage.tsx) choose it; without a choice it is the
+  path of the suggested station. The choice is a module variable, so it holds while the app is open
+  and is never stored. `pathProgress()` in `suggestion.ts` counts each path for the cards, the
+  start page and the completion dialog.
+- **End of a path.** When every main level of a path is completed by the level just solved,
+  `LevelCompleteDialog` shows `PathFinished` instead of „Weiter mit …“: the celebration from
+  `learn-path.json`, a note on the next path while it is not started (no link into it) and
+  „Zur Startseite“. `nextMainLevel` never crosses into the next path.
 - **Suggested station.** [`suggestion.ts`](../../src/ui/learn/suggestion.ts) decides where the panda
-  waits: the first main level not completed, or its unread introduction. The map marks it, and
+  waits: the first main level not completed, or its unread introduction, across both paths in
+  order – so path 1 comes first while it is open. The map of its path marks it, and
   [`ContinueButton.tsx`](../../src/ui/ContinueButton.tsx) on the start page links to it through
   `levelEntryRoute`. [`PandaFinder.tsx`](../../src/ui/learn/PandaFinder.tsx) scrolls the map to it once
   and shows „Zu meinem Panda“ while it is out of view

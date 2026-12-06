@@ -391,13 +391,28 @@ body:has(.lesson-page) {
   color: #1f4f9c;
 }
 
+/* One book in two parts like the two learning paths (PD-078). */
+.book-path {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.book-path > h2 {
+  margin: 0;
+  padding-bottom: var(--space-1);
+  border-bottom: 3px solid #c9d9f2;
+  color: #1f4f9c;
+  font-size: 1.5rem;
+}
+
 .book-part {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
 }
 
-.book-part h2 {
+.book-part h3 {
   display: flex;
   flex-wrap: wrap;
   align-items: center;

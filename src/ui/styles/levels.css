@@ -1392,6 +1392,69 @@
   color: var(--color-moss-dark);
 }
 
+/* The end of a path (PD-078): what was done, a note on the next path, back to the start page. */
+.path-done-eyebrow {
+  margin: 0 0 var(--space-1);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #6b4e00;
+}
+
+.path-done-facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.path-done-facts li {
+  padding: 0.3em 0.8em;
+  border: 2px solid #e3ead6;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.path-done-next {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid #b8cdf0;
+  border-radius: 10px;
+  background: #eef4fc;
+  text-align: left;
+}
+
+.path-done-next > .icon {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  color: #1f3f73;
+}
+
+.path-done-next h3 {
+  margin: 0 0 var(--space-1);
+  font-size: 1rem;
+  color: #1f3f73;
+}
+
+.path-done-next p,
+.path-done-knobel {
+  margin: 0;
+}
+
+.path-done-knobel {
+  color: var(--color-ink-muted);
+  font-size: 0.9rem;
+}
+
 /* Book stations: the introduction before a level (ADR-048). Square like a book, not a stepping
    stone; blue once read, golden once every required level of the introduction is completed. */
 .station.is-lesson .station-mark {
@@ -1464,6 +1527,117 @@
 }
 
 /* Key of the path map (ADR-102): the three kinds of stations with their symbols. */
+/* The two learning paths (PD-078): pressed-state cards above the map choose the path it shows. */
+.path-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-3) 0 var(--space-4);
+}
+
+.path-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-height: var(--touch-target);
+  padding: var(--space-3);
+  border: 2px solid #efe4cf;
+  border-radius: var(--radius-card);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.path-card:hover {
+  border-color: #c9b99a;
+}
+
+.path-card[aria-pressed='true'] {
+  border: 3px solid var(--color-moss);
+  background: #f6f9f0;
+}
+
+.path-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-2);
+  min-height: 1.9rem;
+}
+
+.path-card-eyebrow {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.path-card-badge {
+  padding: 0.15em 0.7em;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.path-card-badge.is-done {
+  background: #e8b923;
+  color: #4d3800;
+}
+
+.path-card-badge.is-hint {
+  border: 1px solid #b8cdf0;
+  background: #eef4fc;
+  color: #1f3f73;
+  font-weight: 600;
+}
+
+.path-card-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-moss-dark);
+}
+
+.path-card-meta {
+  color: var(--color-ink-muted);
+  font-size: 0.9rem;
+}
+
+.path-card .path-bar {
+  margin-top: var(--space-1);
+}
+
+.path-card-progress {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-moss-dark);
+}
+
+.path-card.is-done .path-bar-fill {
+  background: linear-gradient(90deg, #f1cf55, #e8b923);
+}
+
+/* Phones: compact cards as in the mock-up, so the map is not pushed far down. */
+@media (max-width: 599px) {
+  .path-cards {
+    gap: var(--space-2);
+  }
+
+  .path-card {
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .path-card-text,
+  .path-card-meta {
+    display: none;
+  }
+}
+
 .path-legend {
   display: flex;
   flex-wrap: wrap;
@@ -1718,6 +1892,7 @@
   }
 
   .complete-dialog.is-panel .celebration-progress,
+  .complete-dialog.is-panel .path-done-facts,
   .complete-dialog.is-panel .complete-dialog-actions {
     grid-column: 1 / -1;
   }

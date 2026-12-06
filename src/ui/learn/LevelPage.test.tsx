@@ -121,6 +121,11 @@ describe('LevelPage: the frame of a level', () => {
     expect(screen.getByText('Knobel-Aufgabe · freiwillig und schwerer')).toBeInTheDocument()
   })
 
+  it('PD-078: names path 2 with a level of path 2, numbered within its path', () => {
+    render(<LevelPage levelId="L50-kehrtwende-einzeln" view="task" />)
+    expect(screen.getByText('Aufgabe · Pfad 2 · Level 1')).toBeInTheDocument()
+  })
+
   it('says when a new version of a solved level is there (PD-004)', () => {
     const level = customLevel({ revision: 2 })
     act(() => {
