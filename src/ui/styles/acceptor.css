@@ -581,6 +581,43 @@
   white-space: nowrap;
 }
 
+/* A fixed sensor value in the sensor view (PD-075): the colours of the condition selects. */
+.condition-chip {
+  display: inline-block;
+  min-width: 3.2em;
+  padding: 2px var(--space-2);
+  border: 2px solid var(--color-sand);
+  border-radius: 8px;
+  background: var(--color-cream);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.condition-chip.value-true {
+  border-color: var(--color-moss-dark);
+}
+
+.condition-chip.value-false {
+  border-color: var(--color-terracotta);
+}
+
+.condition-chip.value-any {
+  border-style: dashed;
+}
+
+.acceptor-rule-table .end-row-note {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--color-ink-muted);
+}
+
+.acceptor-rule-table .no-action {
+  color: var(--color-ink-muted);
+}
+
 .read-move-tile {
   display: inline-flex;
   align-items: center;
@@ -631,21 +668,53 @@
     white-space: nowrap;
   }
 
-  .acceptor-rule-table .read-move-tile {
+  .acceptor-rule-table .read-move-tile,
+  .acceptor-rule-table .condition-chip {
     padding: 2px 4px;
+  }
+
+  .acceptor-rule-table .condition-chip {
+    min-width: 0;
+  }
+
+  .lesson-layout {
+    padding: var(--space-1);
+  }
+
+  /* Five columns with the sensors (PD-075): smaller text, so the next state stays readable. */
+  .acceptor-sensor-table {
+    font-size: 0.85rem;
+  }
+
+  .acceptor-sensor-table select {
+    padding-inline: 4px 0;
+    font-size: 0.85rem;
+  }
+
+  .acceptor-sensor-table .condition-chip {
+    padding: 1px 3px;
+    border-radius: 6px;
   }
 }
 
 /* „Ausführlich“ and „Kurz“ side by side in an introduction (PD-073). */
+/* The figures of the rule views use the whole width of the introduction, not the browser's 40px. */
+.lesson-layouts {
+  margin-inline: 0;
+}
+
 .lesson-layouts-pair {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  /* The sensor table (PD-075) needs about 26rem: side by side only where both fit. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
   gap: var(--space-3);
   margin-top: var(--space-2);
 }
 
 .lesson-layout {
   min-width: 0;
+  /* A wide table scrolls inside its picture, never the page. */
+  overflow-x: auto;
   padding: var(--space-2);
   border: 2px solid var(--color-sand);
   border-radius: var(--radius-card);

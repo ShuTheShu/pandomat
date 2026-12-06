@@ -79,10 +79,30 @@ describe('Figure (ADR-049)', () => {
     expect(
       screen.getByText('Dieselben Regeln, zweimal aufgeschrieben. Hier sind es nur Bilder.'),
     ).toBeVisible()
-    expect(screen.getByRole('table')).toBeInTheDocument()
+    // „Ausführlich“ in help stage 1 names the two sensors (PD-075).
+    const table = screen.getByRole('table')
+    expect(
+      within(table)
+        .getAllByRole('columnheader')
+        .map((th) => th.textContent),
+    ).toEqual(['Regel', 'Auf Bambus', 'Felsen vorne', 'Aktion', 'Folgezustand'])
     expect(screen.getAllByText('Suchen').length).toBeGreaterThan(1)
     expect(screen.getByText('weiter mit Gefunden')).toBeInTheDocument()
     // Pictures, not controls.
+    expect(container.querySelectorAll('button, select, input')).toHaveLength(0)
+  })
+
+  it('shows the same state with the sensors and with the symbol (PD-075)', () => {
+    const { container } = render(<Figure figure={{ kind: 'sensorsToSymbol' }} />)
+    expect(screen.getByText('Derselbe Zustand, bisher und ab jetzt. Hier sind es nur Bilder.')).toBeVisible()
+    const [before, now] = screen.getAllByRole('table')
+    expect(within(before!).getAllByRole('columnheader')).toHaveLength(5)
+    expect(
+      within(now!)
+        .getAllByRole('columnheader')
+        .map((th) => th.textContent),
+    ).toEqual(['Regel', 'Zeichen', 'Folgezustand'])
+    expect(within(now!).getByRole('rowheader', { name: 'Wortende' })).toBeInTheDocument()
     expect(container.querySelectorAll('button, select, input')).toHaveLength(0)
   })
 

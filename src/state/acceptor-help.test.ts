@@ -16,6 +16,7 @@ describe('acceptorView', () => {
   it('help stage 1 shows every rule explicitly, with or without more help', () => {
     const shown = {
       showReadMove: true,
+      showSensors: true,
       endAsRule: true,
       showSilentNo: false,
       silentNo: false,
@@ -34,6 +35,12 @@ describe('acceptorView', () => {
     expect(view('readsForward', true).showReadMove).toBe(true)
   })
 
+  it('„Ausführlich“ names the sensors only in help stage 1, or with more help (PD-075)', () => {
+    expect(view('readsForward', false).showSensors).toBe(false)
+    expect(view('acceptingStates', false).showSensors).toBe(false)
+    expect(view('readsForward', true).showSensors).toBe(true)
+  })
+
   it('help stage 3 shows the end of the word as a rule only with more help, but never allows „?“', () => {
     expect(view('acceptingStates', false)).toMatchObject({ endAsRule: false, endOpenAllowed: false })
     expect(view('acceptingStates', true)).toMatchObject({ endAsRule: true, endOpenAllowed: false })
@@ -42,6 +49,7 @@ describe('acceptorView', () => {
   it('help stage 4 shows the silent „Nein“ only with more help; missing rules mean „Nein“ either way', () => {
     expect(view('classic', false)).toEqual({
       showReadMove: false,
+      showSensors: false,
       endAsRule: false,
       showSilentNo: false,
       silentNo: true,
@@ -49,6 +57,7 @@ describe('acceptorView', () => {
     })
     expect(view('classic', true)).toEqual({
       showReadMove: true,
+      showSensors: true,
       endAsRule: true,
       showSilentNo: true,
       silentNo: true,

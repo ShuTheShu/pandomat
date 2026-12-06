@@ -848,20 +848,20 @@
     "source": "2423d037"
   },
   "lessons/L35-irgendwo-eine-bluete/sections/0/paragraphs/1": {
-    "text": "That is why the rules look a little different. Instead of a sensor, every rule has a symbol. The action is always “Forward” and is already fixed.",
-    "source": "5132765e"
+    "text": "You already know the table. The only new thing: the sensors “On bamboo” and “Rock ahead” and the action “Forward” are fixed. You only choose the next state.",
+    "source": "d5760b77"
   },
   "lessons/L35-irgendwo-eine-bluete/sections/1/heading": {
     "text": "What counts at the end?",
     "source": "dd98bbd1"
   },
   "lessons/L35-irgendwo-eine-bluete/sections/1/paragraphs/0": {
-    "text": "In “Yes or no?” you turned at the rock. You don’t need that any more.",
-    "source": "e0569ad1"
+    "text": "When the rock is ahead, the word is over. In “Yes or no?” you turned there. You don’t need that any more.",
+    "source": "9563c7a8"
   },
   "lessons/L35-irgendwo-eine-bluete/sections/1/paragraphs/1": {
-    "text": "When the word is over, what counts is the state the panda is in right now. That is why you decide for every state: if the word ends here, the answer is Yes or No.",
-    "source": "d3457828"
+    "text": "Instead, every state has a last rule with “Rock ahead: yes”. There you decide: if the word ends in this state, the answer is Yes or No.",
+    "source": "a1f54f02"
   },
   "lessons/L35-irgendwo-eine-bluete/sections/1/more/0": {
     "text": "Every example word says what your automaton should answer: “should be: Yes” or “should be: No”.",
@@ -922,6 +922,22 @@
   "lessons/L36-das-letzte-zeichen/sections/0/paragraphs/1": {
     "text": "Now it happens by itself. You only take care of what matters: which state comes next?",
     "source": "b4f6a33f"
+  },
+  "lessons/L36-das-letzte-zeichen/sections/1/heading": {
+    "text": "The symbol instead of the sensors",
+    "source": "c06d1ac3"
+  },
+  "lessons/L36-das-letzte-zeichen/sections/1/paragraphs/0": {
+    "text": "Until now almost every rule said “Rock ahead: no”. Only the last rule had “Rock ahead: yes”. That is where the word is over.",
+    "source": "2508d8a5"
+  },
+  "lessons/L36-das-letzte-zeichen/sections/1/paragraphs/1": {
+    "text": "That is why from now on a rule only shows the symbol: “bamboo” or “gap”. The last rule is now simply called “End of word”.",
+    "source": "e84f5030"
+  },
+  "lessons/L36-das-letzte-zeichen/sections/1/more/0": {
+    "text": "If you chose “Short”, only one thing changes: “forward” is no longer shown.",
+    "source": "dd1b08f1"
   },
   "lessons/L37-gerade-bluetenzahl/title": {
     "text": "Yes states",

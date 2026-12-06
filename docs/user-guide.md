@@ -110,7 +110,7 @@ Under **„Level erstellen“ (Create level)** you create your own tasks, withou
 ## Accessibility
 - Everything can be operated with the **keyboard**. The transition table fully replaces the state diagram, and screen readers read a text description of the garden („Objekte im Garten“ (Objects in the garden)).
 - **„Bewegung reduzieren“ (Reduce motion)** in the settings turns off animations; the device's system setting is respected anyway.
-- **„Regeln eines Akzeptors“ (Rules of an acceptor)** under „Darstellung“ (Display) in the settings chooses the standard view of acceptor rules: „Ausführlich“ (in full, one row per rule) or „Kurz“ (short, one card per state). It belongs to the profile.
+- **„Regeln eines Akzeptors“ (Rules of an acceptor)** under „Darstellung“ (Display) in the settings chooses the standard view of acceptor rules: „Ausführlich“ (in full, one row per rule; in the first acceptor levels with the sensors „Auf Bambus“ and „Felsen vorne“ like every program, later with the symbol alone) or „Kurz“ (short, one card per state). It belongs to the profile.
 - The app is always light. A tablet or phone in dark mode shows it the same way, including the state diagram.
 - The app is checked automatically with axe against WCAG 2.2 AA. A manual pass with a screen reader is still pending (see the final report).
 

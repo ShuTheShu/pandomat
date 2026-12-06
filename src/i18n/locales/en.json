@@ -1166,6 +1166,8 @@
       "short": "Short",
       "makeStandard": "Make this the standard",
       "sensor": "Sensor: “Symbol” – fixed",
+      "sensors": "Sensors: {sensors} – fixed",
+      "noAction": "none",
       "symbolColumn": "Symbol",
       "endRow": "End of word",
       "endSymbol": "End"
@@ -1222,7 +1224,7 @@
       "heading": "New in this level",
       "lessonHeading": "New help stage in the table",
       "explicit": "Now the automaton answers by itself. Every rule shows “forward”. Every state says what applies at the end of the word: Yes or No.",
-      "readsForward": "When reading, the panda always moves forward. That’s why “forward” is no longer shown in the rules. It still happens.",
+      "readsForward": "When reading, the panda always moves forward. That’s why “forward” is no longer shown in the rules. It still happens. Instead of the sensors, every rule now shows only the symbol.",
       "acceptingStates": "“End: Yes” becomes a yes state with a double border. States without a marking say No at the end of the word.",
       "classic": "You may leave out rules. If a rule is missing, the answer is No straight away. Then you don’t need the trap any more.",
       "example": {
@@ -1429,6 +1431,9 @@
       "layoutsCaption": "The same rules, written down twice. These are only pictures.",
       "layoutsState": "Searching",
       "layoutsFound": "Found",
+      "sensorsToSymbolCaption": "The same state, before and from now on. These are only pictures.",
+      "before": "Before",
+      "now": "From now on",
       "symbolCount_one": "{count} symbol",
       "symbolCount_other": "{count} symbols",
       "controlName": "“{name}”",

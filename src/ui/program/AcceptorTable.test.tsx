@@ -3,7 +3,7 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import type { AcceptorContext } from '../../core/acceptor'
-import type { Automaton, EditLocks } from '../../core/types'
+import type { AcceptorStage, Automaton, EditLocks } from '../../core/types'
 import { acceptorView } from '../../state/acceptor-help'
 import { createDocumentHistory } from '../../state/document-history'
 import { useProgramEditor, type ProgramEditorStoreApi } from '../../state/hooks'
@@ -353,43 +353,57 @@ describe('acceptor details panel of the graph', () => {
   })
 })
 
-describe('„Ausführlich“: the rules like the table of every program (PD-073)', () => {
-  function LongTable({ store }: { store: ProgramEditorStoreApi }) {
+describe('„Ausführlich“: the rules like the table of every program (PD-073, PD-075)', () => {
+  function LongTable({ store, stage = 'explicit' }: { store: ProgramEditorStoreApi; stage?: AcceptorStage }) {
     const automaton = useProgramEditor(store, currentAutomaton)
+    const shown = { ...context, stage }
     return (
       <AcceptorTable
         store={store}
         automaton={automaton}
-        context={context}
-        view={acceptorView(context, false)}
+        context={shown}
+        view={acceptorView(shown, false)}
         active={{ stateId: 's1', transitionId: 't2', symbol: 'pink' }}
         layout="long"
       />
     )
   }
 
-  it('writes one row per symbol with the locked „Vorwärts“, the next state and a row for the end', () => {
+  const texts = (row: HTMLElement) =>
+    within(row)
+      .getAllByRole('cell')
+      .map((td) => td.textContent)
+
+  it('help stage 1 writes the sensors „Auf Bambus“ and „Felsen vorne“ with fixed values', () => {
     const { container } = render(<LongTable store={storeWith({})} />)
     const table = within(card(container, 's1')).getByRole('table', { name: 'Regeln von „A“' })
-    expect(within(card(container, 's1')).getByText('Sensor: „Zeichen“ – steht fest')).toBeInTheDocument()
+    expect(
+      within(card(container, 's1')).getByText('Sensoren: Auf Bambus, Felsen vorne – stehen fest'),
+    ).toBeInTheDocument()
     expect(
       within(table)
         .getAllByRole('columnheader')
         .map((th) => th.textContent),
-    ).toEqual(['Regel', 'Zeichen', 'Aktion', 'Folgezustand'])
+    ).toEqual(['Regel', 'Auf Bambus', 'Felsen vorne', 'Aktion', 'Folgezustand'])
     const rows = within(table).getAllByRole('row').slice(1)
     expect(rows.map((r) => within(r).getByRole('rowheader').textContent)).toEqual([
       'Regel 1',
       'Regel 2',
-      'Wortende',
+      'Regel 3Wortende',
     ])
-    expect(within(rows[0]!).getByText('Lücke')).toBeInTheDocument()
-    expect(within(rows[1]!).getByText('Vorwärts')).toBeInTheDocument()
+    // Bamboo first, then the gap (owner sketch), then the end of the word with the rock ahead.
+    expect(texts(rows[0]!).slice(0, 3)).toEqual(['ja', 'nein', 'Vorwärts'])
+    expect(texts(rows[1]!).slice(0, 3)).toEqual(['nein', 'nein', 'Vorwärts'])
+    expect(texts(rows[2]!).slice(0, 3)).toEqual(['egal', 'ja', 'keine'])
+    // Values and actions are text; only the next state and the verdict are chosen.
+    expect(within(rows[0]!).getAllByRole('combobox')).toHaveLength(1)
     // The column names the state alone, as for every program.
-    expect(within(rows[1]!).getByRole('option', { name: 'B' })).toBeInTheDocument()
+    expect(within(rows[0]!).getByRole('option', { name: 'B' })).toBeInTheDocument()
+    expect(within(rows[0]!).getByLabelText('Bei „Bambus“ in „A“')).toHaveValue('s2')
+    expect(within(rows[1]!).getByLabelText('Bei „Lücke“ in „A“')).toHaveValue('s1')
     expect(within(rows[2]!).getByLabelText('Am Wortende in „A“')).toHaveValue('no')
     // The rule just used is marked in its row.
-    expect(rows[1]).toHaveClass('is-last-rule')
+    expect(rows[0]).toHaveClass('is-last-rule')
   })
 
   it('edits the same model as the cards', () => {
@@ -405,7 +419,50 @@ describe('„Ausführlich“: the rules like the table of every program (PD-073)
   it('a missing rule has no action tile', () => {
     const { container } = render(<LongTable store={storeWith({})} />)
     const rows = within(card(container, 's2')).getAllByRole('row').slice(1)
-    expect(rows[1]).toHaveClass('is-missing')
-    expect(within(rows[1]!).queryByText('Vorwärts')).toBeNull()
+    expect(rows[0]).toHaveClass('is-missing')
+    expect(within(rows[0]!).queryByText('Vorwärts')).toBeNull()
+  })
+
+  it('from help stage 2 the symbol stands instead of the sensors, without „Aktion“', () => {
+    const { container } = render(<LongTable store={storeWith({})} stage="readsForward" />)
+    expect(within(card(container, 's1')).getByText('Sensor: „Zeichen“ – steht fest')).toBeInTheDocument()
+    const table = within(card(container, 's1')).getByRole('table', { name: 'Regeln von „A“' })
+    expect(
+      within(table)
+        .getAllByRole('columnheader')
+        .map((th) => th.textContent),
+    ).toEqual(['Regel', 'Zeichen', 'Folgezustand'])
+    const rows = within(table).getAllByRole('row').slice(1)
+    expect(rows.map((r) => within(r).getByRole('rowheader').textContent)).toEqual([
+      'Regel 1',
+      'Regel 2',
+      'Wortende',
+    ])
+    expect(within(rows[0]!).getByText('Lücke')).toBeInTheDocument()
+    expect(rows[1]).toHaveClass('is-last-rule')
+  })
+
+  it('with two kinds of bamboo the sensor is „Bambus?“ (PD-075)', () => {
+    const colours: AcceptorContext = { alphabet: ['none', 'pink', 'white'], stage: 'explicit' }
+    const store = createProgramEditorStore({
+      ...initialProgramEditorState(colours),
+      history: createDocumentHistory({ automaton: given, layout: {} }),
+      start: { automaton: given },
+    })
+    const automaton = currentAutomaton(store.getState())
+    const { container } = render(
+      <AcceptorTable
+        store={store}
+        automaton={automaton}
+        context={colours}
+        view={acceptorView(colours, false)}
+        active={{ stateId: undefined, transitionId: undefined }}
+        layout="long"
+      />,
+    )
+    const table = within(card(container, 's1')).getByRole('table', { name: 'Regeln von „A“' })
+    expect(within(table).getAllByRole('columnheader')[1]).toHaveTextContent('Bambus?')
+    const rows = within(table).getAllByRole('row').slice(1)
+    expect(rows.map((r) => texts(r)[0])).toEqual(['grün', 'golden', 'keiner', 'egal'])
   })
 })

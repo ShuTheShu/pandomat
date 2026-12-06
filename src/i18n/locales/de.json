@@ -1166,6 +1166,8 @@
       "short": "Kurz",
       "makeStandard": "Als Standard verwenden",
       "sensor": "Sensor: „Zeichen“ – steht fest",
+      "sensors": "Sensoren: {sensors} – stehen fest",
+      "noAction": "keine",
       "symbolColumn": "Zeichen",
       "endRow": "Wortende",
       "endSymbol": "Ende"
@@ -1222,7 +1224,7 @@
       "heading": "Neu in diesem Level",
       "lessonHeading": "Neue Hilfestufe in der Tabelle",
       "explicit": "Jetzt antwortet der Automat selbst. Jede Regel zeigt „vorwärts“. Jeder Zustand sagt, was am Wortende gilt: Ja oder Nein.",
-      "readsForward": "Beim Lesen geht der Panda immer vorwärts. Darum steht „vorwärts“ nicht mehr bei den Regeln. Es passiert trotzdem.",
+      "readsForward": "Beim Lesen geht der Panda immer vorwärts. Darum steht „vorwärts“ nicht mehr bei den Regeln. Es passiert trotzdem. Statt der Sensoren steht in jeder Regel nur noch das Zeichen.",
       "acceptingStates": "Aus „Ende: Ja“ wird ein Ja-Zustand mit doppeltem Rand. Zustände ohne Markierung sagen am Wortende Nein.",
       "classic": "Du darfst Regeln weglassen. Fehlt eine Regel, steht das Nein sofort fest. Die Falle brauchst du dann nicht mehr.",
       "example": {
@@ -1429,6 +1431,9 @@
       "layoutsCaption": "Dieselben Regeln, zweimal aufgeschrieben. Hier sind es nur Bilder.",
       "layoutsState": "Suchen",
       "layoutsFound": "Gefunden",
+      "sensorsToSymbolCaption": "Derselbe Zustand, bisher und ab jetzt. Hier sind es nur Bilder.",
+      "before": "Bisher",
+      "now": "Ab jetzt",
       "symbolCount_one": "{count} Zeichen",
       "symbolCount_other": "{count} Zeichen",
       "controlName": "„{name}“",
