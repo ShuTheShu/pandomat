@@ -537,7 +537,7 @@ describe('DebuggerPanel: several runs (PD-079)', () => {
     expect(view('Selbst wählen')).toBeInTheDocument()
     fireEvent.click(control('Einzelschritt'))
     const choice = screen.getByRole('group', { name: 'Wähle, wie der Lauf weitergeht' })
-    expect(choice).toHaveTextContent('Bambus gelesen. Weiter mit A oder B?')
+    expect(choice).toHaveTextContent('Bambus gelesen. Weiter mit A oder mit B?')
     // While the run waits for a choice, „Einzelschritt“ does nothing.
     expect(control('Einzelschritt')).toBeDisabled()
     fireEvent.click(within(choice).getByRole('button', { name: 'Weiter mit B' }))
@@ -576,5 +576,42 @@ describe('DebuggerPanel: several runs (PD-079)', () => {
       'ZuständeAA, BA, C',
     ])
     expect(rows[2]).toHaveClass('is-lit')
+  })
+
+  it('lists at most 16 runs and counts the rest', () => {
+    // Two states, each going to both on Bambus: 32 runs after five bamboos.
+    const doubling: Automaton = {
+      kind: 'acceptor',
+      startStateId: 'A',
+      states: ['A', 'B'].map((id) => ({
+        id,
+        name: id,
+        selectedSensors: ['blossomKind'],
+        accepting: id === 'B',
+      })),
+      transitions: [
+        rule('aa', 'A', 'A', 'pink'),
+        rule('ab', 'A', 'B', 'pink'),
+        rule('ba', 'B', 'A', 'pink'),
+        rule('bb', 'B', 'B', 'pink'),
+      ],
+    }
+    const program = createProgramEditorStore({
+      ...initialProgramEditorState(context),
+      history: createDocumentHistory({ automaton: doubling, layout: {} }),
+    })
+    const word: Word = ['pink', 'pink', 'pink', 'pink', 'pink']
+    const simulation = createSimulationStore({
+      world: () => wordWorld(word),
+      automaton: () => doubling,
+      acceptor: () => context,
+    })
+    render(<DebuggerPanel simulation={simulation} program={program} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Lauf-Tabelle' }))
+    for (let i = 0; i < 5; i++) fireEvent.click(control('Einzelschritt'))
+    expect(screen.getByText('Alle 32 Läufe · bis Zeichen 5')).toBeInTheDocument()
+    expect(screen.getByText('… und 16 weitere Läufe')).toBeInTheDocument()
+    // 16 runs, the heading and the row „Zustände“.
+    expect(within(screen.getByRole('table')).getAllByRole('row')).toHaveLength(18)
   })
 })

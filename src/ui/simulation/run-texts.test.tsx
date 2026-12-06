@@ -69,6 +69,7 @@ describe('lists', () => {
     expect(listText(['A'])).toBe('A')
     expect(listText(['A', 'B', 'C'])).toBe('A, B und C')
     expect(listText(['A', 'B'], 'or')).toBe('A oder B')
+    expect(listText(['A', 'B', 'C'], 'orWith')).toBe('A, B oder mit C')
   })
 })
 
@@ -83,9 +84,11 @@ describe('all runs with jumps', () => {
 
   it('names dropped states and the jumps after reading', () => {
     const run = play(runOf([B], 'all'), [undefined])
-    expect(stepLogText(run)).toBe(
-      'Bambus gelesen: S → keine Regel, S fällt weg; P → Q; E → keine Regel, E fällt weg. Zustände: S, P, E, Q. Sprünge ohne Lesen: Q → S, S → P, S → E.',
-    )
+    // Jumps follow in the same step, as a second line.
+    expect(stepLogText(run)?.split('\n')).toEqual([
+      'Bambus gelesen: S → keine Regel, S fällt weg; P → Q; E → keine Regel, E fällt weg. Zustände: Q.',
+      'Sprünge ohne Lesen: Q → S, S → P, S → E. Zustände: S, P, E, Q.',
+    ])
   })
 
   it('no state left: Nein before the end of the word', () => {

@@ -623,4 +623,26 @@ describe('acceptor diagram with several runs (PD-079)', () => {
     expect(byText('—')).toHaveClass('is-choice')
     expect(document.querySelector('.react-flow__edge-path.is-choice')).not.toBeNull()
   })
+
+  it('at a choice a click on the arrow takes it; elsewhere it selects the rule', async () => {
+    const chosen: string[] = []
+    const store = storeOf(nfa, { acceptor: several })
+    const active: ActiveMarks = {
+      stateId: 's2',
+      transitionId: undefined,
+      runs: { stateIds: ['s2'], transitionIds: [], litTransitionIds: [], choiceIds: ['j1'] },
+      choose: (id) => {
+        chosen.push(id)
+      },
+    }
+    render(<Graph store={store} active={active} />)
+    await diagramReady()
+    const jump = labels().find((l) => l.classList.contains('is-jump'))
+    expect(jump).toHaveTextContent('—wählen')
+    fireEvent.click(jump ?? document.body)
+    expect(chosen).toEqual(['j1'])
+    expect(store.getState().selection).toBeUndefined()
+    fireEvent.click(labels().find((l) => l.textContent.startsWith('Bambus')) ?? document.body)
+    expect(store.getState().selection).toEqual({ kind: 'transition', id: 't2' })
+  })
 })

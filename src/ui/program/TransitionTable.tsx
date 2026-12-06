@@ -44,6 +44,8 @@ export interface ActiveMarks {
   readonly noRule?: boolean | undefined
   /** Nondeterministic acceptors (PD-079): the current states, rules taken, lit path and choices. */
   readonly runs?: RunMarks | undefined
+  /** „Selbst wählen“: takes the chosen rule or jump as the next step (table row, graph arrow). */
+  readonly choose?: ((transitionId: string) => void) | undefined
 }
 
 /**

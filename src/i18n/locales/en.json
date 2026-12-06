@@ -1702,7 +1702,7 @@
       "readNone": "Read {symbol}: {moves}. No state left.",
       "move": "{from} → {to}",
       "dropped": "{state} → no rule, {state} drops out",
-      "jumps": "Jumps without reading: {jumps}.",
+      "jumps": "Jumps without reading: {jumps}. States: {states}.",
       "chosenRead": "Read {symbol}: {from} → {to}.",
       "chosenJump": "Jump without reading: {from} → {to}."
     },
@@ -1713,7 +1713,9 @@
       "questionEnd": "The word has ended. Jump or end here?",
       "rule": "Go on with {state}",
       "jump": "Jump to {state}",
-      "end": "End here"
+      "end": "End here",
+      "badge": "choose",
+      "orWith": "{first} or with {last}"
     },
     "verdict": {
       "allYes": "Yes – a run ends in the yes state {state}: {run}.",
@@ -1742,9 +1744,10 @@
       "yes": "{state} ✓",
       "tried": "Runs tried: {tried} of {total}",
       "all": "All {total} runs · up to symbol {step}",
-      "first": "The first {shown} of {total} runs · up to symbol {step}",
-      "many": "The first {shown} of more than {total} runs · up to symbol {step}",
-      "empty": "No run tried yet. Every run you play to the end goes in here."
+      "first": "… and {n} more runs",
+      "many": "… and more than {n} more runs",
+      "empty": "No run tried yet. Every run you play to the end goes in here.",
+      "manyTotal": "More than {total} runs · up to symbol {step}"
     }
   }
 }

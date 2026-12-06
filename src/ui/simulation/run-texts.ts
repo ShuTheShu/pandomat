@@ -10,12 +10,14 @@ import { chosenStops, recordAt, runToYes, runViewOf } from '../../state/runs'
 import { symbolLabel } from '../program/acceptor-labels'
 import { stateName } from '../program/labels'
 
-/** „A“, „A und B“, „A, B und C“ (or with „oder“). */
-export function listText(items: readonly string[], joiner: 'and' | 'or' = 'and'): string {
+const JOINERS = { and: 'runs.and', or: 'runs.or', orWith: 'runs.choice.orWith' } as const
+
+/** „A“, „A und B“, „A, B und C“ (or with „oder“, or „A oder mit B“ in a choice). */
+export function listText(items: readonly string[], joiner: keyof typeof JOINERS = 'and'): string {
   if (items.length <= 1) return items.join('')
   const first = items.slice(0, -1).join(', ')
   const last = items.at(-1) ?? ''
-  return t(joiner === 'and' ? 'runs.and' : 'runs.or', { first, last })
+  return t(JOINERS[joiner], { first, last })
 }
 
 /** A run as „A → B → C“. */
@@ -88,13 +90,18 @@ export function stepLogText(run: Run): string | undefined {
       : t('runs.log.move', { from: name, to: listText(targets) })
   })
   const moves = parts.join('; ')
+  // Jumps follow within the same step, as a second line (concept 10.8): the first line names the
+  // states reached by reading, the second the jumps and the whole set.
+  const readSet = set.to.filter((s) => set.moves.some((m) => m.to === s))
   const read =
-    set.to.length === 0
+    readSet.length === 0
       ? t('runs.log.readNone', { symbol, moves })
-      : t('runs.log.read', { symbol, moves, states: names(a, set.to).join(', ') })
+      : t('runs.log.read', { symbol, moves, states: names(a, readSet).join(', ') })
   if (set.jumps.length === 0) return read
   const jumps = set.jumps.map((j) => t('runs.arrow', { from: stateName(a, j.from), to: stateName(a, j.to) }))
-  return `${read} ${t('runs.log.jumps', { jumps: jumps.join(', ') })}`
+  return [read, t('runs.log.jumps', { jumps: jumps.join(', '), states: names(a, set.to).join(', ') })].join(
+    '\n',
+  )
 }
 
 /** The label of one choice button. */
@@ -114,7 +121,7 @@ export function choiceQuestion(run: Run, choices: readonly Choice[]): string {
   const rules = choices.filter((c) => c.kind === 'rule' && c.transition.actions.length > 0)
   if (rules.length === choices.length) {
     const options = rules.map((c) => (c.kind === 'rule' ? stateName(a, c.transition.to) : ''))
-    return t('runs.choice.question', { symbol: symbolOf(run, symbol), options: listText(options, 'or') })
+    return t('runs.choice.question', { symbol: symbolOf(run, symbol), options: listText(options, 'orWith') })
   }
   return t('runs.choice.questionJump', {
     options: listText(

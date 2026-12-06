@@ -926,6 +926,18 @@
   box-shadow: inset 5px 0 0 var(--color-terracotta);
 }
 
+.choice-button {
+  margin-left: var(--space-1);
+  border-color: var(--color-terracotta);
+  color: #7a3a1f;
+  font-weight: 700;
+}
+
+.choice-badge {
+  border-color: var(--color-terracotta);
+  color: #7a3a1f;
+}
+
 .add-rule-button {
   justify-self: start;
   margin-top: var(--space-1);

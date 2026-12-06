@@ -65,10 +65,16 @@ export function RunTable({ run, tried, alphabet }: Props) {
     view === 'choose'
       ? t('runs.table.tried', { tried: triedList.length, total: all.count })
       : all.more
-        ? t('runs.table.many', { shown: all.rows.length, total: all.count, step })
-        : all.rows.length < all.count
-          ? t('runs.table.first', { shown: all.rows.length, total: all.count, step })
-          : t('runs.table.all', { total: all.count, step })
+        ? t('runs.table.manyTotal', { total: all.count, step })
+        : t('runs.table.all', { total: all.count, step })
+  // At most 16 runs are listed (concept §4.5); the rest are counted below the table.
+  const hidden = all.count - all.rows.length
+  const rest =
+    view === 'all' && hidden > 0
+      ? all.more
+        ? t('runs.table.many', { n: hidden })
+        : t('runs.table.first', { n: hidden })
+      : undefined
   return (
     <section className="run-table" aria-labelledby={headingId}>
       <div className="run-table-head">
@@ -126,6 +132,7 @@ export function RunTable({ run, tried, alphabet }: Props) {
           </table>
         </div>
       )}
+      {rest !== undefined && <p className="muted run-table-rest">{rest}</p>}
     </section>
   )
 }

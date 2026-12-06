@@ -1,5 +1,5 @@
 // Program area: diagnostics summary, undo/redo, add state, and either the table or the graph.
-import { lazy, Suspense, useId, useMemo, type KeyboardEvent } from 'react'
+import { lazy, Suspense, useCallback, useId, useMemo, type KeyboardEvent } from 'react'
 import type { Diagnostic } from '../../core/diagnostics'
 import { t, tPlural, type MessageKey } from '../../i18n'
 import { WORD_SYMBOLS } from '../../core/acceptor'
@@ -97,6 +97,12 @@ export function ProgramPane({
   const noRule = useSimulation(simulation, (s) => s.run?.snapshot.haltReason === 'noRule')
   const run = useSimulation(simulation, (s) => s.run)
   const runs = useMemo(() => (run === undefined ? undefined : runMarks(run)), [run])
+  const choose = useCallback(
+    (id: string) => {
+      simulation.getState().choose(id)
+    },
+    [simulation],
+  )
   const acceptor = useProgramEditor(store, (s) => s.acceptor)
   const access = useEditAccess(store, automaton)
   const editable = !access.readOnly
@@ -116,6 +122,7 @@ export function ProgramPane({
     endOfWord,
     noRule,
     runs,
+    choose,
   }
   const diagnostics = useMemo(() => [...report.errors, ...report.warnings], [report])
   // Stable layout object: the graph keeps a drag in progress across unrelated re-renders.

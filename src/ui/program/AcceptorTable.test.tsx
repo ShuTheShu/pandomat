@@ -630,6 +630,27 @@ describe('acceptor table with several next states and jumps (PD-079)', () => {
     expect(screen.getByLabelText('Bei „Lücke“ in „A“').closest('tr')).not.toHaveClass('is-last-rule')
   })
 
+  it('„Selbst wählen“: a rule to choose from is taken right in the table, in every view', () => {
+    const { store, ctx } = several('nextStates')
+    const chosen: string[] = []
+    const active: ActiveMarks = {
+      stateId: 's1',
+      transitionId: undefined,
+      runs: { stateIds: ['s1'], transitionIds: [], litTransitionIds: [], choiceIds: ['t2'] },
+      choose: (id) => {
+        chosen.push(id)
+      },
+    }
+    const { rerender } = render(<TableOf store={store} ctx={ctx} layout="sensors" active={active} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Weiter mit B' }))
+    rerender(<TableOf store={store} ctx={ctx} layout="short" active={active} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Weiter mit B' }))
+    expect(chosen).toEqual(['t2', 't2'])
+    // Without a choice waiting there is no such button.
+    rerender(<TableOf store={store} ctx={ctx} layout="symbols" />)
+    expect(screen.queryByRole('button', { name: 'Weiter mit B' })).toBeNull()
+  })
+
   it('the details panel of the graph lists each rule and offers „+ Regel“', () => {
     const { store, ctx } = several('jumps')
     function Details() {

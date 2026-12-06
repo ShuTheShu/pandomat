@@ -23,6 +23,7 @@
   margin: 0;
   font-weight: 600;
   line-height: 1.45;
+  white-space: pre-line;
 }
 
 .run-choice {
@@ -88,6 +89,18 @@
   border-bottom: 1px solid #efe4cf;
   text-align: left;
   white-space: nowrap;
+}
+
+/* The first column stays while the table scrolls sideways (concept §4.5). */
+.run-table th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: #fff;
+}
+
+.run-table-rest {
+  margin: 0;
 }
 
 .run-table thead th {

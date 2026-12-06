@@ -111,7 +111,7 @@ type RuleEdgeData = {
   jump?: boolean
   /** On the run to Ja (10.18) or on the run chosen so far. */
   lit?: boolean
-  /** One of the rules the next step waits for („Selbst wählen“). */
+  /** One of the rules the next step waits for („Selbst wählen“): a click takes it. */
   choice?: boolean
   /** Lane within the group of edges between the same two states (centred around 0). */
   lane: number
@@ -363,12 +363,17 @@ function RuleEdgeView(props: EdgeProps<RuleEdge>) {
           type="button"
           className={`edge-label nodrag nopan${data.error ? ' has-error' : ''}${data.last ? ' is-last' : ''}${runClasses}${selected ? ' is-selected' : ''}`}
           style={{ transform: `${anchor} translate(${String(labelX)}px, ${String(labelY)}px)` }}
-          onClick={data.onSelect}
+          onClick={(e) => {
+            // The arrow handles the click once: select it, or take it at a choice.
+            e.stopPropagation()
+            data.onSelect()
+          }}
         >
           <span className="edge-title">
             {data.title}
             {data.error && <span className="badge error-badge">{t('program.error')}</span>}
             {data.last && <span className="badge active-badge">{t('program.lastRule')}</span>}
+            {data.choice === true && <span className="badge choice-badge">{t('runs.choice.badge')}</span>}
             {data.locked === true && <LockedBadge />}
             {data.changed === true && <ChangedBadge />}
           </span>
@@ -748,7 +753,10 @@ function acceptorEdges(props: BuildProps, acceptor: NonNullable<Props['acceptor'
           selfLoop: first.from === first.to,
           innerLoops: loops.get(first.id) ?? NO_LOOPS,
           onSelect: () => {
-            store.getState().select({ kind: 'transition', id: first.id })
+            // At a choice the arrow takes its rule as the next step (PD-079); otherwise it selects.
+            const choice = runs?.choiceIds.find((id) => ids.includes(id))
+            if (choice !== undefined && active.choose !== undefined) active.choose(choice)
+            else store.getState().select({ kind: 'transition', id: first.id })
           },
           ...marks(
             !access.readOnly && group.some((tr) => access.ruleLocked(tr)),
@@ -802,7 +810,7 @@ function buildEdges(props: BuildProps): RuleEdge[] {
 
 export function ProgramGraph(props: Props) {
   const { store, automaton, layout, diagnostics, selection, acceptor } = props
-  const { stateId, transitionId, endOfWord, noRule, runs } = props.active
+  const { stateId, transitionId, endOfWord, noRule, runs, choose } = props.active
   const access = useEditAccess(store, automaton)
   // Rebuild only when the displayed data changes, so a drag in progress is not reset by unrelated renders.
   const derivedNodes = useMemo(
@@ -840,11 +848,24 @@ export function ProgramGraph(props: Props) {
         layout,
         diagnostics,
         selection,
-        active: { stateId, transitionId, noRule, runs },
+        active: { stateId, transitionId, noRule, runs, choose },
         access,
         ...(acceptor === undefined ? {} : { acceptor }),
       }),
-    [store, automaton, layout, diagnostics, selection, stateId, transitionId, noRule, runs, acceptor, access],
+    [
+      store,
+      automaton,
+      layout,
+      diagnostics,
+      selection,
+      stateId,
+      transitionId,
+      noRule,
+      runs,
+      choose,
+      acceptor,
+      access,
+    ],
   )
   // Local copy for smooth dragging; replaced whenever the derived nodes change (reset during render).
   const [local, setLocal] = useState({ nodes: derivedNodes, source: derivedNodes })
@@ -910,14 +931,9 @@ export function ProgramGraph(props: Props) {
             if (node.type === 'state') store.getState().select({ kind: 'state', id: node.id })
           }}
           onEdgeClick={(_event, edge) => {
-            // An arrow to „Nein“ is no rule of its own: it selects its state.
-            store
-              .getState()
-              .select(
-                edge.id.startsWith(NO_EDGE_PREFIX)
-                  ? { kind: 'state', id: edge.source }
-                  : { kind: 'transition', id: edge.id },
-              )
+            // The same as its label: an arrow to „Nein“ selects its state, an arrow to choose from
+            // takes its rule (PD-079), every other arrow selects its rule.
+            edge.data?.onSelect()
           }}
           onPaneClick={() => {
             store.getState().select(undefined)

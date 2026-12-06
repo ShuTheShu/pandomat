@@ -1702,7 +1702,7 @@
       "readNone": "{symbol} gelesen: {moves}. Kein Zustand mehr.",
       "move": "{from} → {to}",
       "dropped": "{state} → keine Regel, {state} fällt weg",
-      "jumps": "Sprünge ohne Lesen: {jumps}.",
+      "jumps": "Sprünge ohne Lesen: {jumps}. Zustände: {states}.",
       "chosenRead": "{symbol} gelesen: {from} → {to}.",
       "chosenJump": "Sprung ohne Lesen: {from} → {to}."
     },
@@ -1713,7 +1713,9 @@
       "questionEnd": "Das Wort ist zu Ende. Springen oder hier enden?",
       "rule": "Weiter mit {state}",
       "jump": "Sprung nach {state}",
-      "end": "Hier enden"
+      "end": "Hier enden",
+      "badge": "wählen",
+      "orWith": "{first} oder mit {last}"
     },
     "verdict": {
       "allYes": "Ja – ein Lauf endet im Ja-Zustand {state}: {run}.",
@@ -1742,9 +1744,10 @@
       "yes": "{state} ✓",
       "tried": "Läufe probiert: {tried} von {total}",
       "all": "Alle {total} Läufe · bis Zeichen {step}",
-      "first": "Die ersten {shown} von {total} Läufen · bis Zeichen {step}",
-      "many": "Die ersten {shown} von mehr als {total} Läufen · bis Zeichen {step}",
-      "empty": "Noch kein Lauf probiert. Jeder Lauf, den du zu Ende spielst, kommt hier hinein."
+      "first": "… und {n} weitere Läufe",
+      "many": "… und mehr als {n} weitere Läufe",
+      "empty": "Noch kein Lauf probiert. Jeder Lauf, den du zu Ende spielst, kommt hier hinein.",
+      "manyTotal": "Mehr als {total} Läufe · bis Zeichen {step}"
     }
   }
 }

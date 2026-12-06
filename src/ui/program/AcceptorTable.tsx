@@ -5,7 +5,7 @@
 // first, and always shows every rule. The level rule decides whether a rule can say „Nein“ („Ohne
 // Falle“) or is open until chosen („Mit Falle“). Same model as the graph. A read-only program or a
 // locked part shows its values as text (PD-034, ADR-096).
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { rulesOf, type AcceptorContext } from '../../core/acceptor'
 import { isJump, transitionMatches } from '../../core/automaton'
 import { missingCases, type RuleRead } from '../../core/automaton-commands'
@@ -246,6 +246,38 @@ function RuleTargetSelect({
   )
 }
 
+/**
+ * „Selbst wählen“ (PD-079): a rule the next step waits for can be taken right in the table, with the
+ * same words as the choice in the debugger.
+ */
+function ChoiceButton({
+  automaton,
+  active,
+  entry,
+}: {
+  readonly automaton: Automaton
+  readonly active: ActiveMarks
+  readonly entry: RuleEntry
+}) {
+  const { rule } = entry
+  const choose = active.choose
+  if (rule === undefined || choose === undefined || active.runs?.choiceIds.includes(rule.id) !== true)
+    return null
+  const state = stateName(automaton, rule.to)
+  return (
+    <button
+      type="button"
+      className="tool-button choice-button"
+      data-guide={`table-choice-${rule.id}`}
+      onClick={() => {
+        choose(rule.id)
+      }}
+    >
+      {entry.read === 'jump' ? t('runs.choice.jump', { state }) : t('runs.choice.rule', { state })}
+    </button>
+  )
+}
+
 /** The target control of a rule line: per rule with several next states or for a jump, else per symbol. */
 function EntryTarget(props: ControlProps & { readonly entry: RuleEntry; readonly plainNames?: boolean }) {
   const { entry, context } = props
@@ -362,7 +394,10 @@ function SymbolCell(
         {changed && <ChangedBadge />}
       </span>
       {entries.map((entry) => (
-        <EntryTarget key={entry.key} {...props} automaton={automaton} entry={entry} />
+        <Fragment key={entry.key}>
+          <EntryTarget {...props} automaton={automaton} entry={entry} />
+          <ChoiceButton automaton={automaton} active={active} entry={entry} />
+        </Fragment>
       ))}
       {changed && <span className="visually-hidden">{t('programLocks.changed')}</span>}
     </div>
@@ -588,6 +623,7 @@ function AcceptorSensorRows(props: Props & { state: AutomatonState; access: Edit
                 )}
                 <td>
                   <EntryTarget {...props} entry={entry} plainNames />
+                  <ChoiceButton automaton={automaton} active={active} entry={entry} />
                 </td>
               </tr>
             )
@@ -665,6 +701,7 @@ function AcceptorRuleRows(props: Props & { state: AutomatonState; access: EditAc
                 </td>
                 <td>
                   <EntryTarget {...props} entry={entry} plainNames />
+                  <ChoiceButton automaton={automaton} active={active} entry={entry} />
                 </td>
               </tr>
             )
