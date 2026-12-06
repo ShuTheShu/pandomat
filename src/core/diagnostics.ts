@@ -39,6 +39,7 @@ export const AUTOMATON_CODES = [
   'ACCEPTOR_INCOMPLETE',
   'END_OF_WORD_UNDECIDED',
   'NO_ACCEPTING_STATE',
+  'PATTERN_INCOMPLETE',
 ] as const
 
 export const WORLD_CODES = [
@@ -74,7 +75,11 @@ export const LEVEL_CODES = [
 ] as const
 
 /** Requirements of a level that block completion, not runs (PD-034, ADR-096, ADR-101). */
-export const REQUIREMENT_CODES = ['LOCKED_PART_CHANGED', 'TOO_MANY_STATES'] as const
+export const REQUIREMENT_CODES = [
+  'LOCKED_PART_CHANGED',
+  'TOO_MANY_STATES',
+  'PATTERN_LANGUAGE_DIFFERS',
+] as const
 
 /** Rejected editor operations (diagnostics-and-run-status.md §3a). */
 export const EDITOR_CODES = ['CANNOT_REMOVE_LAST_STATE', 'READ_ONLY_PROGRAM', 'ALL_CASES_HAVE_RULES'] as const

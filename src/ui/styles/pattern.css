@@ -1,0 +1,155 @@
+/* Patterns („Muster“, PD-081): tiles, the lit places while the panda reads, and the editor. */
+.pattern-tiles {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 4px;
+  min-height: 2.6rem;
+}
+
+.pattern-empty {
+  align-self: center;
+  color: var(--color-ink-muted);
+  font-style: italic;
+}
+
+.pattern-tile {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.2rem;
+  min-height: 2.4rem;
+  padding: 3px 4px;
+  border: 2px solid #e4d8c2;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.pattern-tile.is-operator {
+  min-width: 1.6rem;
+  border-color: transparent;
+  background: transparent;
+}
+
+.pattern-glyph {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-moss-dark);
+}
+
+.pattern-tile-number {
+  margin-top: 2px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-ink-muted);
+}
+
+/* The places the last symbol may have been (PD-081, concept §2.2): marked like the current states. */
+.pattern-tile.is-lit {
+  border-color: var(--color-moss-dark);
+  background: #fdf1b8;
+  box-shadow: 0 0 0 3px #e8b923;
+}
+
+.pattern-tile.has-error {
+  border-color: var(--color-blossom-dark);
+  box-shadow: 0 0 0 2px var(--color-blossom-dark);
+}
+
+.pattern-caret {
+  align-self: stretch;
+  width: 3px;
+  margin: 2px 0;
+  border-radius: 2px;
+  background: var(--color-ink);
+}
+
+.pattern-shown {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* The editor: a row that takes the keyboard, errors in words, and a palette of large buttons. */
+.pattern-editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.pattern-row {
+  min-height: 3.4rem;
+  padding: var(--space-2);
+  border: 2px solid #c9b99a;
+  border-radius: 10px;
+  background: #fff;
+  cursor: text;
+}
+
+.pattern-row:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.pattern-row.has-error {
+  border-color: var(--color-blossom-dark);
+}
+
+.pattern-keys {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.pattern-error {
+  margin: 0;
+  font-weight: 700;
+  color: var(--color-blossom-dark);
+}
+
+.pattern-palette {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: var(--space-2);
+}
+
+.pattern-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: var(--touch-target);
+  padding: var(--space-1) var(--space-2);
+  border: 2px solid var(--color-moss);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--color-moss-dark);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pattern-key:hover {
+  background: #f6f9f0;
+}
+
+.pattern-key .pattern-glyph {
+  font-size: 1.2rem;
+}
+
+.pattern-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.pattern-line {
+  margin: 0;
+}
+
+.pattern-lit {
+  margin: 0;
+  font-size: 0.9rem;
+}

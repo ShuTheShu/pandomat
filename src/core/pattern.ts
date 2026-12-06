@@ -10,6 +10,7 @@
 //   glued with jumps – the construction the learners do by hand in path 4, chapter 3.
 import { WORD_SYMBOLS } from './acceptor'
 import { canonicalJson } from './canonical'
+import { error, type Diagnostic } from './diagnostics'
 import type { Automaton, AutomatonState, Transition, WordSymbol } from './types'
 
 export const PATTERN_OPERATORS = ['|', '*', '(', ')'] as const
@@ -382,4 +383,16 @@ export function isPositionAutomatonOf(
     states: a.states.map((s) => ({ ...s, name: '' })),
   })
   return canonicalJson(shape(automaton)) === canonicalJson(shape(expected))
+}
+
+/**
+ * A learner's pattern that does not parse cannot run or be tested (PD-081): `PATTERN_INCOMPLETE`
+ * with the parser's error code and token as `reason` and `at`. Empty for a pattern that parses.
+ */
+export function patternDiagnostics(text: string, alphabet?: readonly WordSymbol[]): Diagnostic[] {
+  const parsed = parsePatternText(text, alphabet)
+  if (parsed.ok) return []
+  return [
+    error('PATTERN_INCOMPLETE', { kind: 'automaton' }, { reason: parsed.error.code, at: parsed.error.at }),
+  ]
 }

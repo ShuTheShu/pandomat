@@ -259,6 +259,10 @@
       "title": "Kein Ja-Zustand",
       "detail": "Kein erreichbarer Zustand sagt Ja. Dein Automat sagt deshalb immer Nein."
     },
+    "PATTERN_INCOMPLETE": {
+      "title": "Muster noch nicht fertig",
+      "detail": "{reason} Erst wenn das Muster fertig ist, kann der Panda es lesen."
+    },
     "AUTOMATON_KIND_MISMATCH": {
       "title": "Programm passt nicht zum Level",
       "detail": "Akzeptor und gewöhnliches Programm sind verschiedene Arten. Dieses Level braucht die andere Art."
@@ -318,6 +322,10 @@
     "TOO_MANY_STATES": {
       "title": "Zu viele Zustände",
       "detail": "Dein Programm hat {actual} Zustände. Erlaubt sind höchstens {max}. Fasse Zustände zusammen."
+    },
+    "PATTERN_LANGUAGE_DIFFERS": {
+      "title": "Muster passt noch nicht genau",
+      "detail": "Dein Muster und die Sprache sind bei {word} verschieden."
     },
     "READ_ONLY_PROGRAM": {
       "title": "Nur zum Lesen",
@@ -1780,6 +1788,53 @@
     }
   },
   "pattern": {
-    "startState": "Anfang"
+    "startState": "Anfang",
+    "label": "Muster",
+    "empty": "Noch leer",
+    "spoken": "Muster: {tokens}",
+    "token": {
+      "or": "oder",
+      "star": "beliebig oft",
+      "open": "Klammer auf",
+      "close": "Klammer zu"
+    },
+    "tileNumber": "Stelle {n}",
+    "given": {
+      "heading": "Gegebenes Muster",
+      "note": "Baue einen Automaten, der auf genau dieselben Wörter passt."
+    },
+    "editor": {
+      "heading": "Dein Muster",
+      "row": "Dein Muster, Schreibmarke nach {n} von {total} Teilen",
+      "palette": "Muster bauen",
+      "or": "oder",
+      "star": "beliebig oft",
+      "open": "Klammer auf",
+      "close": "Klammer zu",
+      "delete": "Löschen",
+      "left": "Schreibmarke nach links",
+      "right": "Schreibmarke nach rechts",
+      "keys": "Tasten: B Bambus, L Lücke, | oder, * beliebig oft, ( und ), Pfeiltasten, Rücktaste."
+    },
+    "error": {
+      "empty": "Das Muster ist noch leer.",
+      "missingBeforeOr": "Vor „oder“ fehlt etwas.",
+      "missingAfterOr": "Nach „oder“ fehlt etwas.",
+      "starWithoutOperand": "„beliebig oft“ braucht etwas davor.",
+      "emptyBrackets": "Zwischen den Klammern fehlt etwas.",
+      "unclosed": "Eine Klammer ist nicht geschlossen.",
+      "unopened": "Hier ist eine Klammer zu viel geschlossen.",
+      "symbolNotInAlphabet": "Dieses Zeichen gibt es in den Beeten nicht.",
+      "tooLong": "Das Muster ist zu lang: höchstens 40 Teile."
+    },
+    "lit": "Leuchtet: {tiles}",
+    "litNone": "Keine Stelle leuchtet.",
+    "differs": {
+      "fits": "Dein Muster passt auf {word} – das Wort gehört aber nicht zur Sprache.",
+      "misses": "Zur Sprache gehört {word}, aber dein Muster passt nicht darauf.",
+      "tryWord": "Dieses Wort ausprobieren",
+      "emptyWord": "das leere Wort"
+    },
+    "namedHeading": "Muster von {name}"
   }
 }

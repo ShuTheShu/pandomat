@@ -73,6 +73,7 @@ Acceptors are checked with the alphabet and level rule („Mit Falle“ / „Ohn
 | `END_OF_WORD_UNDECIDED` | Warning | „Mit Falle“ only: a state has no end-of-word decision yet (`stateId`) – „? noch offen“. Prevents completion. Under „Ohne Falle“ it means „Nein“. |
 | `SYMBOL_NOT_IN_ALPHABET` | Warning | A rule names a symbol that does not occur in the alphabet (`symbol`) |
 | `NO_ACCEPTING_STATE` | Warning | No reachable state is a yes state; the automaton always says no |
+| `PATTERN_INCOMPLETE` | Error | „Muster schreiben“ and the sandbox kind „Muster“ (PD-081, ADR-136): the learner's pattern does not parse yet (`reason`: the parser's error code, `at`: the token). The pattern cannot run or be tested; the reason is worded where the run would start. |
 
 The severity is fixed per code; the level rule only decides whether a code is reported (`acceptorRules(trap)`).
 
@@ -113,6 +114,7 @@ Requirements block completion but never a run (PD-034). The level checker report
 |---|---|
 | `LOCKED_PART_CHANGED` | The program changed a locked part compared with the start program (param `lock`: the kind of change, `state` for a locked state, `rule` for a locked rule; target: the state, rule or automaton, ADR-096). |
 | `TOO_MANY_STATES` | The program has more states than the level allows (`actual`, `max`; ADR-101). |
+| `PATTERN_LANGUAGE_DIFFERS` | „Muster schreiben“ (PD-081, ADR-136): the learner's pattern does not fit exactly the language of the level's reference pattern. `word`: the shortest word where they differ (as stored letters, the first in alphabet order), `fits`: whether the learner's pattern fits it. |
 
 „Lösbarkeit nicht bestätigt“ (solvability not confirmed) is **not** a diagnostic but a level status (PD-003).
 

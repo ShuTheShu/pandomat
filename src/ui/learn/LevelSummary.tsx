@@ -25,6 +25,7 @@ import { currentAutomaton } from '../../state/program-editor'
 import { Icon } from '../icons'
 import { TryAlone } from './TryAlone'
 import { describeDiagnostic } from '../program/labels'
+import { wordOfLetters } from '../pattern/pattern-text'
 
 interface Props {
   readonly level: Level
@@ -111,7 +112,24 @@ export function LevelSummary({ level, builtIn, session, program, simulation, onR
           </p>
           <ul>
             {openItems.map((d, i) => (
-              <li key={`${d.code}-${String(i)}`}>{describeDiagnostic(automaton, d).detail}</li>
+              <li key={`${d.code}-${String(i)}`}>
+                {describeDiagnostic(automaton, d).detail}
+                {/* „Muster schreiben“ (PD-081): the word that decides goes on the bed at one tap. */}
+                {d.code === 'PATTERN_LANGUAGE_DIFFERS' && (
+                  <>
+                    {' '}
+                    <button
+                      type="button"
+                      className="tool-button"
+                      onClick={() => {
+                        session.getState().tryWord(wordOfLetters(String(d.params.word)))
+                      }}
+                    >
+                      {t('pattern.differs.tryWord')}
+                    </button>
+                  </>
+                )}
+              </li>
             ))}
           </ul>
         </div>

@@ -12,7 +12,8 @@ import { error, warning, type Diagnostic, type ValidationReport } from './diagno
 import { LIMITS } from './limits'
 import { locksRespected, missingLockTargets } from './locks'
 import { nfaVerdict } from './nfa'
-import { isPositionAutomatonOf, parsePatternText, patternAutomaton } from './pattern'
+import { acceptorsEquivalent } from './acceptor-equivalence'
+import { isPositionAutomatonOf, parsePatternText, patternAutomaton, patternText } from './pattern'
 import {
   levelMode,
   taskType,
@@ -395,7 +396,38 @@ export function levelRequirements(level: Level, automaton: Automaton, start?: Au
     max !== undefined && automaton.states.length > max
       ? [error('TOO_MANY_STATES', { kind: 'automaton' }, { actual: automaton.states.length, max })]
       : []
-  return [...locks, ...tooMany]
+  return [...locks, ...tooMany, ...patternLanguage(level, automaton)]
+}
+
+const references = new WeakMap<Level, Automaton | undefined>()
+/** The position automaton of a „Muster schreiben“ level's reference pattern. */
+function referenceOf(level: Level): Automaton | undefined {
+  if (references.has(level)) return references.get(level)
+  const text = level.acceptor?.writePattern
+  const parsed = text === undefined ? undefined : parsePatternText(text, level.acceptor?.alphabet)
+  const reference = parsed?.ok === true ? patternAutomaton(parsed.node) : undefined
+  references.set(level, reference)
+  return reference
+}
+
+/**
+ * „Muster schreiben“ (PD-081): the learner's pattern must fit exactly the level's language, every
+ * word and not only the listed ones. Otherwise `PATTERN_LANGUAGE_DIFFERS` names the shortest word
+ * where they differ (as letters) and whether the learner's pattern fits it.
+ */
+function patternLanguage(level: Level, automaton: Automaton): Diagnostic[] {
+  const reference = referenceOf(level)
+  const context = acceptorContextOf(level)
+  if (reference === undefined || context === undefined) return []
+  const result = acceptorsEquivalent(automaton, reference, context)
+  if (result.equivalent) return []
+  return [
+    error(
+      'PATTERN_LANGUAGE_DIFFERS',
+      { kind: 'automaton' },
+      { word: patternText(result.shortest), fits: nfaVerdict(automaton, result.shortest) === 'accept' },
+    ),
+  ]
 }
 
 export function validateLevel(level: Level): ValidationReport {

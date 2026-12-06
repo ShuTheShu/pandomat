@@ -259,6 +259,10 @@
       "title": "No yes state",
       "detail": "No reachable state says Yes. So your automaton always says No."
     },
+    "PATTERN_INCOMPLETE": {
+      "title": "Pattern not finished yet",
+      "detail": "{reason} Once the pattern is finished, the panda can read it."
+    },
     "AUTOMATON_KIND_MISMATCH": {
       "title": "Program doesn’t fit the level",
       "detail": "Acceptors and ordinary programs are different kinds. This level needs the other kind."
@@ -318,6 +322,10 @@
     "TOO_MANY_STATES": {
       "title": "Too many states",
       "detail": "Your program has {actual} states. At most {max} are allowed. Combine some states."
+    },
+    "PATTERN_LANGUAGE_DIFFERS": {
+      "title": "Pattern does not fit exactly yet",
+      "detail": "Your pattern and the language differ on {word}."
     },
     "READ_ONLY_PROGRAM": {
       "title": "Read only",
@@ -1780,6 +1788,53 @@
     }
   },
   "pattern": {
-    "startState": "Beginning"
+    "startState": "Beginning",
+    "label": "Pattern",
+    "empty": "Still empty",
+    "spoken": "Pattern: {tokens}",
+    "token": {
+      "or": "or",
+      "star": "any number of times",
+      "open": "bracket open",
+      "close": "bracket close"
+    },
+    "tileNumber": "Place {n}",
+    "given": {
+      "heading": "Given pattern",
+      "note": "Build an automaton that fits exactly the same words."
+    },
+    "editor": {
+      "heading": "Your pattern",
+      "row": "Your pattern, cursor after {n} of {total} parts",
+      "palette": "Build the pattern",
+      "or": "or",
+      "star": "any number of times",
+      "open": "bracket open",
+      "close": "bracket close",
+      "delete": "Delete",
+      "left": "Cursor to the left",
+      "right": "Cursor to the right",
+      "keys": "Keys: B bamboo, L gap, | or, * any number of times, ( and ), arrow keys, backspace."
+    },
+    "error": {
+      "empty": "The pattern is still empty.",
+      "missingBeforeOr": "Something is missing before “or”.",
+      "missingAfterOr": "Something is missing after “or”.",
+      "starWithoutOperand": "“any number of times” needs something before it.",
+      "emptyBrackets": "Something is missing between the brackets.",
+      "unclosed": "A bracket is not closed.",
+      "unopened": "Here a bracket is closed too many times.",
+      "symbolNotInAlphabet": "The beds do not have this symbol.",
+      "tooLong": "The pattern is too long: at most 40 parts."
+    },
+    "lit": "Lit: {tiles}",
+    "litNone": "No place is lit.",
+    "differs": {
+      "fits": "Your pattern fits {word} – but the word does not belong to the language.",
+      "misses": "{word} belongs to the language, but your pattern does not fit it.",
+      "tryWord": "Try this word",
+      "emptyWord": "the empty word"
+    },
+    "namedHeading": "{name}’s pattern"
   }
 }

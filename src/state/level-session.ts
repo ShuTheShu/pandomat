@@ -52,6 +52,8 @@ import {
   currentAutomaton,
   initialProgramEditorState,
   currentProgram,
+  patternProgram,
+  programBlocked,
   type ProgramDocument,
   type ProgramEditorStore,
 } from './program-editor'
@@ -364,8 +366,16 @@ export function createLevelSession(
   const startAutomaton = build ? (options.start ?? level().start?.automaton) : undefined
   const given = givenProgram(level(), startAutomaton)
   // Build levels show the saved program; predict and distinguish levels always the given one.
-  const givenDoc = given === undefined ? undefined : fromAutomaton(given)
-  const initialDoc = build ? (options.initialProgram ?? givenDoc) : givenDoc
+  // „Muster schreiben“ (PD-081): the learner writes a pattern, starting with an empty one.
+  const writing = build && level().acceptor?.writePattern !== undefined
+  const givenDoc = writing
+    ? patternProgram('', acceptor)
+    : given === undefined
+      ? undefined
+      : fromAutomaton(given)
+  const savedDoc =
+    writing && options.initialProgram?.pattern === undefined ? undefined : options.initialProgram
+  const initialDoc = build ? (savedDoc ?? givenDoc) : givenDoc
   const initial =
     initialDoc === undefined
       ? initialProgramEditorState(acceptor)
@@ -514,6 +524,11 @@ export function createLevelSession(
     testAll: () => {
       if (taskType(level()) !== 'build') return
       started()
+      const blocked = programBlocked(currentProgram(program.getState()), acceptorContextOf(level()))
+      if (blocked.length > 0) {
+        set({ testErrors: blocked, results: undefined })
+        return
+      }
       const automaton = currentAutomaton(program.getState())
       const current = level()
       const result = checkLevel(
@@ -567,6 +582,10 @@ export function createLevelSession(
     acceptor: () => acceptorContextOf(level()),
     rules: () => programRulesOf(level()),
     runView: () => level().acceptor?.runView,
+    blocked: () =>
+      session.getState().distinguishSide === 1
+        ? []
+        : programBlocked(currentProgram(program.getState()), acceptorContextOf(level())),
   })
 
   program.subscribe((state, previous) => {

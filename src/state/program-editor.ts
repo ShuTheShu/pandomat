@@ -31,7 +31,7 @@ import {
 } from '../core/automaton-commands'
 import { error, type Diagnostic, type ValidationReport } from '../core/diagnostics'
 import { newLockViolations } from '../core/locks'
-import { parsePatternText, patternAutomaton, PATTERN_START } from '../core/pattern'
+import { parsePatternText, patternAutomaton, patternDiagnostics, PATTERN_START } from '../core/pattern'
 import { STOP_STATE_ID } from '../core/limits'
 import {
   completeRules,
@@ -154,6 +154,11 @@ export function automatonOfPattern(text: string, context: AcceptorContext | unde
   const parsed = parsePatternText(text, context?.alphabet)
   const start = t('pattern.startState')
   return parsed.ok ? patternAutomaton(parsed.node, start) : createAcceptor(PATTERN_START, start, true)
+}
+
+/** Why a program cannot run yet: its pattern does not parse (PD-081); empty for every other program. */
+export function programBlocked(doc: ProgramDocument, context: AcceptorContext | undefined): Diagnostic[] {
+  return doc.pattern === undefined ? [] : patternDiagnostics(doc.pattern, context?.alphabet)
 }
 
 /** A program document for a pattern (a new „Muster schreiben“ project starts empty). */
