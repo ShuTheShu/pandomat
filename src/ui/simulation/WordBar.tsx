@@ -48,9 +48,11 @@ interface Props {
   /** Number of symbols read so far (the panda's column on the bed). */
   readonly read: number
   readonly stateName?: string | undefined
+  /** Several runs (PD-079): „Zustände: A, C“ or „Zustand: A · Lauf: A, B“, shown under the word. */
+  readonly stateLine?: string | undefined
 }
 
-export function WordBar({ word, alphabet, read, stateName }: Props) {
+export function WordBar({ word, alphabet, read, stateName, stateLine }: Props) {
   const done = read >= word.length
   return (
     <div className="word-bar">
@@ -71,13 +73,25 @@ export function WordBar({ word, alphabet, read, stateName }: Props) {
           {t('acceptor.wordBar.end')}
         </li>
       </ol>
+      {stateLine !== undefined && (
+        <p className="word-bar-state" aria-hidden="true">
+          {stateLine}
+        </p>
+      )}
       <p className="visually-hidden" aria-live="polite">
-        {t('acceptor.wordBar.status', {
-          word: wordText(word, alphabet),
-          read: Math.min(read, word.length),
-          total: word.length,
-          state: stateName ?? '',
-        })}
+        {stateLine === undefined
+          ? t('acceptor.wordBar.status', {
+              word: wordText(word, alphabet),
+              read: Math.min(read, word.length),
+              total: word.length,
+              state: stateName ?? '',
+            })
+          : t('acceptor.wordBar.statusRuns', {
+              word: wordText(word, alphabet),
+              read: Math.min(read, word.length),
+              total: word.length,
+              line: stateLine,
+            })}
       </p>
     </div>
   )

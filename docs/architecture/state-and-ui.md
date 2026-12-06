@@ -54,11 +54,11 @@ flowchart TD
 | Project library | [`projects.ts`](../../src/state/projects.ts) | Sandbox and level projects by id; active sandbox id. | IndexedDB `projects`, `meta` |
 | Storage controller | [`storage.ts`](../../src/state/storage.ts) | Storage mode, save status, write queue, quarantine list, backup time. | `meta` (some fields) |
 | Workspace | [`workspace.ts`](../../src/state/workspace.ts) | The active sandbox and one level session per level; reset and retry of a level. | through projects |
-| Sandbox | [`sandbox.ts`](../../src/state/sandbox.ts), [`bed.ts`](../../src/state/bed.ts) | World editor, program editor, simulation and, for acceptor projects, the word, alphabet and level rule („Mit Falle“ / „Ohne Falle“). | through projects |
+| Sandbox | [`sandbox.ts`](../../src/state/sandbox.ts), [`bed.ts`](../../src/state/bed.ts) | World editor, program editor, simulation and, for acceptor projects, the word, alphabet, level rule („Mit Falle“ / „Ohne Falle“) and kind of automaton (`nondeterminism`, PD-079). | through projects |
 | Level session | [`level-session.ts`](../../src/state/level-session.ts) | Program editor, simulation and session state of one level: selected world, results per world, hints shown, help topic, confirmed guide steps, own word. | program through projects; rest in memory |
 | Program editor | [`program-editor.ts`](../../src/state/program-editor.ts) | Undo history of the program document (automaton plus layout), selection, last rejection, acceptor context, the level's program rules (`rules`, e.g. one action per rule), offered sensors. | through the owner |
 | World editor | [`world-editor.ts`](../../src/state/world-editor.ts), [`test-world-editor.ts`](../../src/state/test-world-editor.ts) | Undo history of a world, tool, cursor, grid. The test-world variant writes back into a custom level; `testWorldEditor` in `hooks.ts` caches one per test world and creates it again when the level holds a world the editor did not write (restored version, replacing import, mode switch, re-added test world). | through the owner |
-| Simulation | [`simulation.ts`](../../src/state/simulation.ts) | The current `Run`, speed, clock, step animation frames, direct-control practice copy. | no |
+| Simulation | [`simulation.ts`](../../src/state/simulation.ts), [`runs.ts`](../../src/state/runs.ts) | The current `Run`, speed, clock, step animation frames, direct-control practice copy; for nondeterministic acceptors the run view („Selbst wählen“ / „Alle Läufe“) and the runs tried per word and program; `runs.ts` derives the Lauf-Tabelle, the run to Ja and the marks of graph and table (PD-079). | no |
 | Navigation | [`navigation.ts`](../../src/state/navigation.ts) | Current route, synchronised with `location.hash`. | URL |
 | Profiles | [`profiles.ts`](../../src/state/profiles.ts) | Profile list, active profile, create, rename, delete, switch. | localStorage |
 | Demo | [`guide-demo.ts`](../../src/state/guide-demo.ts) | „Vorführung“ (demo): a throwaway level session that plays a level's guide. | no |
@@ -193,6 +193,14 @@ the shown world's stored result (`currentWorldResult`) and, once the run has end
 wait behind „Mehr“ ([ADR-117](../decisions/ADR-117-debugger-bar-states-the-level-verdict.md)).
 The world pane gets `haltMood` from `LevelStage`, so the panda is sad after a missed goal
 ([ADR-119](../decisions/ADR-119-sad-pose-and-halt-mood.md)).
+
+For a nondeterministic acceptor (PD-079, [ADR-135](../decisions/ADR-135-nondeterministic-acceptors.md))
+the dock adds [`RunsControls.tsx`](../../src/ui/simulation/RunsControls.tsx): the switch „Selbst
+wählen“ / „Alle Läufe“ (`setRunView` starts over), the step log, the choice card that passes the
+learner's choice to `choose` – the engine waits in `snapshot.choices` and never guesses – and the
+[`RunTable.tsx`](../../src/ui/simulation/RunTable.tsx). Table and graph read `runMarks(run)` from
+`state/runs.ts`: every current state, every rule taken in the last step, the lit path (the run to Ja
+after „Ja“, or the run chosen so far) and the rules to choose from.
 
 ## Navigation
 

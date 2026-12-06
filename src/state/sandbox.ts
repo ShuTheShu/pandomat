@@ -29,7 +29,11 @@ export function createSandbox(
   })
   // Alphabet and level rule of the project decide validation and runs of the acceptor.
   bed?.subscribe((state, previous) => {
-    if (state.alphabet !== previous.alphabet || state.stage !== previous.stage)
+    if (
+      state.alphabet !== previous.alphabet ||
+      state.stage !== previous.stage ||
+      state.nondeterminism !== previous.nondeterminism
+    )
       program.getState().setAcceptorContext(bedContext(state))
     if (state !== previous) simulation.getState().discardRun()
   })

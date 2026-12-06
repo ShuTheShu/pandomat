@@ -25,7 +25,9 @@ import {
   splitCount,
   setTransitionTarget,
   toggleSensor,
+  addAcceptorRule,
   type AutomatonEdit,
+  type RuleRead,
 } from '../core/automaton-commands'
 import { error, type Diagnostic, type ValidationReport } from '../core/diagnostics'
 import { newLockViolations } from '../core/locks'
@@ -251,6 +253,10 @@ export interface ProgramEditorActions {
   setSymbolTarget(stateId: string, symbol: WordSymbol, to: string | undefined): void
   /** Acceptors: "Neuer Zustand …" in a table cell, like `setTargetToNewState`. */
   setSymbolTargetToNewState(stateId: string, symbol: WordSymbol): void
+  /** Nondeterministic acceptors: „+ Regel“ for a symbol or a jump (PD-079). */
+  addAcceptorRule(stateId: string, read: RuleRead, to: string): void
+  /** Nondeterministic acceptors: „+ Regel“ with „Neuer Zustand …“ as the target. */
+  addAcceptorRuleToNewState(stateId: string, read: RuleRead): void
   /** Acceptors: "Fangzustand ergänzen" for every missing rule. */
   addTrapState(): void
   /** Sandbox acceptors: another alphabet or level rule; the automaton stays as it is. */
@@ -448,6 +454,24 @@ export function createProgramEditorStore(initial: ProgramEditorState = initialPr
             symbolTargetIdCount(alphabet),
           )
           return edit(s, (x) => setSymbolTarget(x, stateId, symbol, to, alphabet, ids))
+        })
+      },
+      addAcceptorRule: (stateId, read, to) => {
+        update((s) => {
+          const id = nextId(
+            't',
+            currentAutomaton(s).transitions.map((tr) => tr.id),
+          )
+          return edit(s, (a) => addAcceptorRule(a, id, stateId, to, read))
+        })
+      },
+      addAcceptorRuleToNewState: (stateId, read) => {
+        update((s) => {
+          const id = nextId(
+            't',
+            currentAutomaton(s).transitions.map((tr) => tr.id),
+          )
+          return withNewState(s, (a, to) => addAcceptorRule(a, id, stateId, to, read))
         })
       },
       setSymbolTargetToNewState: (stateId, symbol) => {

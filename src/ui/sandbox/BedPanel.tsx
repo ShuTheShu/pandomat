@@ -2,7 +2,7 @@
 // world editor. The bed is generated from the word; changing the stage keeps the automaton.
 import { trapOfStage, wordWorld } from '../../core/acceptor'
 import { LIMITS } from '../../core/limits'
-import { ACCEPTOR_TRAPS } from '../../core/types'
+import { ACCEPTOR_TRAPS, NONDETERMINISMS } from '../../core/types'
 import { t } from '../../i18n'
 import {
   useBed,
@@ -30,6 +30,7 @@ export function BedPanel({ bed, program, simulation, foldDetails = false }: Prop
   const word = useBed(bed, (s) => s.word)
   const alphabet = useBed(bed, (s) => s.alphabet)
   const trap = useBed(bed, (s) => trapOfStage(s.stage))
+  const nondeterminism = useBed(bed, (s) => s.nondeterminism)
   const automaton = useProgramEditor(program, currentAutomaton)
   const b = () => bed.getState()
   return (
@@ -50,9 +51,27 @@ export function BedPanel({ bed, program, simulation, foldDetails = false }: Prop
             </select>
           </label>
           <label className="field inline-field">
+            <span>{t('acceptor.rule.kinds')}</span>
+            <select
+              value={nondeterminism ?? 'deterministic'}
+              onChange={(e) => {
+                b().setNondeterminism(NONDETERMINISMS.find((x) => x === e.target.value))
+              }}
+            >
+              <option value="deterministic">{t('acceptor.rule.deterministic')}</option>
+              {NONDETERMINISMS.map((x) => (
+                <option key={x} value={x}>
+                  {t(x === 'nextStates' ? 'acceptor.rule.nextStates' : 'acceptor.rule.jumps')}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="field inline-field">
             <span>{t('acceptor.rule.label')}</span>
             <select
               value={trap}
+              disabled={nondeterminism !== undefined}
+              aria-describedby={nondeterminism === undefined ? undefined : 'bed-trap-fixed'}
               onChange={(e) => {
                 const next = ACCEPTOR_TRAPS.find((x) => x === e.target.value)
                 if (next !== undefined) b().setTrap(next)
@@ -66,6 +85,11 @@ export function BedPanel({ bed, program, simulation, foldDetails = false }: Prop
             </select>
           </label>
         </div>
+        {nondeterminism !== undefined && (
+          <p id="bed-trap-fixed" className="muted">
+            {t('acceptor.rule.trapFixed')}
+          </p>
+        )}
         <div className="own-word-buttons" role="group" aria-label={t('acceptor.ownWord.symbols')}>
           {alphabet.map((symbol) => (
             <button

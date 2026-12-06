@@ -7,7 +7,7 @@ import type { Diagnostic } from '../core/diagnostics'
 import { LIMITS } from '../core/limits'
 import type { AcceptorContext } from '../core/acceptor'
 import type { ProgramRules } from '../core/automaton'
-import type { ActionId, Automaton, World } from '../core/types'
+import type { ActionId, Automaton, RunView, World } from '../core/types'
 import { runTrail, stepTrails, trailOf, type TrailMark } from '../simulation/trail'
 import {
   createRun,
@@ -20,6 +20,7 @@ import {
   stop,
   type Run,
 } from '../simulation/run'
+import { triedRunKey, triedRunOf, wordKey, type TriedRun } from './runs'
 
 export const SPEEDS = ['slow', 'normal', 'fast', 'veryFast', 'max'] as const
 export type Speed = (typeof SPEEDS)[number]
@@ -85,6 +86,31 @@ export interface SimulationState {
   readonly practiceLog: readonly ActionId[]
   readonly practiceActions: number
   readonly practiceError: Diagnostic | undefined
+  /**
+   * Nondeterministic acceptors (PD-079): the view the learner switched to; undefined means the
+   * level's start view (`SimulationSources.runView`).
+   */
+  readonly runView: RunView | undefined
+  /** Runs finished in „Selbst wählen“, per program and word (the Lauf-Tabelle counts them). */
+  readonly tried: readonly TriedRunEntry[]
+}
+
+/** A tried run with the program and word it belongs to. */
+export interface TriedRunEntry {
+  /** The program as canonical text: a rebuilt but equal program keeps its tried runs. */
+  readonly program: string
+  readonly word: string
+  readonly run: TriedRun
+}
+
+const programKeys = new WeakMap<Automaton, string>()
+function programKey(a: Automaton): string {
+  let key = programKeys.get(a)
+  if (key === undefined) {
+    key = JSON.stringify(a)
+    programKeys.set(a, key)
+  }
+  return key
 }
 
 export interface SimulationSources {
@@ -98,12 +124,22 @@ export interface SimulationSources {
   readonly acceptor?: () => AcceptorContext | undefined
   /** Rules of the level for its programs, e.g. one action per rule (PD-011). */
   readonly rules?: () => ProgramRules
+  /** The view a nondeterministic acceptor starts in (PD-079); `all` when omitted. */
+  readonly runView?: () => RunView | undefined
 }
 
 export interface SimulationActions {
   play(): void
   pause(): void
   stepForward(): void
+  /** „Selbst wählen“ (PD-079): one step with the chosen rule or jump, or `'end'`. */
+  choose(choice: string): void
+  /** Switches between „Selbst wählen“ and „Alle Läufe“; the run starts over. */
+  setRunView(view: RunView): void
+  /** The view the next run starts in: the learner's choice, else the level's, else „Alle Läufe“. */
+  startView(): RunView
+  /** Creates the run at step 0 if there is none (the Lauf-Tabelle needs the word and program). */
+  prepare(): void
   stepBack(): void
   stop(): void
   reset(): void
@@ -165,12 +201,14 @@ export function createSimulationStore(sources: SimulationSources): StoreApi<Simu
       if (existing !== undefined) return existing
       const acceptor = sources.acceptor?.()
       const rules = sources.rules?.()
+      const runView = get().runView ?? sources.runView?.()
       const created = createRun({
         automaton: sources.automaton(),
         initialWorld: sources.world(),
         maxSteps: sources.maxSteps?.() ?? get().maxSteps,
         ...(acceptor === undefined ? {} : { acceptor }),
         ...(rules === undefined ? {} : { rules }),
+        ...(runView === undefined ? {} : { runView }),
       })
       if (!created.ok) {
         set({ startErrors: created.errors })
@@ -190,9 +228,13 @@ export function createSimulationStore(sources: SimulationSources): StoreApi<Simu
     }
 
     /** One engine step; with `animate` also its frames (the store update is left to the caller). */
-    const advance = (run: Run, animate: boolean): Pick<SimulationState, 'animation'> & { run: Run } => {
+    const advance = (
+      run: Run,
+      animate: boolean,
+      choice?: string,
+    ): Pick<SimulationState, 'animation'> & { run: Run } => {
       const before = run.snapshot.world
-      const next = stepForward(run)
+      const next = stepForward(run, choice)
       if (
         !animate ||
         next === run ||
@@ -228,6 +270,8 @@ export function createSimulationStore(sources: SimulationSources): StoreApi<Simu
       practiceLog: [],
       practiceActions: 0,
       practiceError: undefined,
+      runView: undefined,
+      tried: [],
       play: () => {
         const run = ensureRun()
         if (run !== undefined) set({ run: start(run) })
@@ -240,6 +284,18 @@ export function createSimulationStore(sources: SimulationSources): StoreApi<Simu
         const run = ensureRun()
         if (run === undefined) return
         set(advance(run.snapshot.status === 'running' ? pause(run) : run, true))
+      },
+      choose: (choice) => {
+        const run = ensureRun()
+        if (run === undefined) return
+        set(advance(run.snapshot.status === 'running' ? pause(run) : run, true, choice))
+      },
+      startView: () => get().runView ?? sources.runView?.() ?? 'all',
+      prepare: () => {
+        ensureRun()
+      },
+      setRunView: (view) => {
+        set({ runView: view, run: undefined, animation: undefined, startErrors: [] })
       },
       stepBack: () => {
         const run = get().run
@@ -353,8 +409,21 @@ export function createSimulationStore(sources: SimulationSources): StoreApi<Simu
       )
     }
   }
+  // A chosen run that ends goes into the Lauf-Tabelle of its program and word (PD-079), once.
+  const rememberTriedRun = (state: SimulationStore, previous: SimulationStore) => {
+    const run = state.run
+    if (run === undefined || run === previous.run) return
+    const tried = triedRunOf(run)
+    if (tried === undefined) return
+    const entry = { program: programKey(run.config.automaton), word: wordKey(run), run: tried }
+    const key = triedRunKey(tried)
+    const same = (e: TriedRunEntry) =>
+      e.program === entry.program && e.word === entry.word && triedRunKey(e.run) === key
+    if (!state.tried.some(same)) store.setState({ tried: [...state.tried, entry] })
+  }
   store.subscribe((state, previous) => {
     syncClock(state, previous)
+    rememberTriedRun(state, previous)
   })
   return store
 }
@@ -400,4 +469,11 @@ export function simulationTrail(s: SimulationState): readonly TrailMark[] {
     practiceTrails.set(s.practiceLog, trail)
   }
   return trail
+}
+
+/** The runs tried for the word and program of a run (PD-079), in the order they were played. */
+export function triedRunsFor(tried: readonly TriedRunEntry[], run: Run): readonly TriedRun[] {
+  const word = wordKey(run)
+  const program = programKey(run.config.automaton)
+  return tried.filter((e) => e.program === program && e.word === word).map((e) => e.run)
 }

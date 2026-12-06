@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { readWord, WORD_SYMBOLS } from '../../core/acceptor'
 import { isAcceptor } from '../../core/automaton'
+import { isNondeterministic } from '../../core/nfa'
 import { LIMITS, STOP_STATE_ID } from '../../core/limits'
 import { readSensor } from '../../core/sensors'
 import type { Automaton } from '../../core/types'
@@ -28,12 +29,16 @@ import {
 } from '../program/labels'
 import { DIRECTION_KEYS } from '../world-editor/describe'
 import { symbolLabel, verdictLabel } from '../program/acceptor-labels'
+import { runsVerdictText, stateLineText } from './run-texts'
+import { RunsControls } from './RunsControls'
 import '../styles/acceptor.css'
 
-/** The verdict of an acceptor run in words (concept §3.4, PD-076), with the reason. */
+/** The verdict of an acceptor run in words (concept §3.4, PD-076, PD-079), with the reason. */
 function verdictText(run: Run): string | undefined {
   const { snapshot, config } = run
   if (snapshot.verdict === undefined || config.acceptor === undefined) return undefined
+  const runs = runsVerdictText(run)
+  if (runs !== undefined) return runs
   const name = stateName(config.automaton, snapshot.stateId)
   const verdict = verdictLabel(snapshot.verdict)
   if (snapshot.haltReason === 'noRule') {
@@ -171,6 +176,9 @@ export function DebuggerPanel({
   const startErrors = useSimulation(simulation, (s) => s.startErrors)
   const discarded = useSimulation(simulation, (s) => s.discarded)
   const automaton: Automaton = useProgramEditor(program, currentAutomaton)
+  const context = useProgramEditor(program, (s) => s.acceptor)
+  // Several runs (PD-079): the view switch, the choices and the Lauf-Tabelle.
+  const severalRuns = context !== undefined && isAcceptor(automaton) && isNondeterministic(context)
   const limitId = useId()
   const historyId = useId()
   const detailsId = useId()
@@ -182,10 +190,14 @@ export function DebuggerPanel({
   const status = snapshot?.status
   const running = status === 'running'
   const finished = status !== undefined && isTerminal(status)
+  // „Selbst wählen“: the next step waits for the learner's choice.
+  const waiting = !finished && snapshot?.choices !== undefined
   const runAutomaton = run?.config.automaton ?? automaton
   // A failed step (PD-049) is the step to show: its rule, its sensors and how far it got.
   const failed = snapshot?.failedStep
   const last = failed ?? snapshot?.lastStep
+  // With several runs the last step took a rule from every state of the set (PD-079).
+  const lastSet = failed === undefined ? snapshot?.lastStep?.set : undefined
   const shownWorld = failed?.world ?? snapshot?.world
   const verdict = run === undefined ? undefined : verdictText(run)
   // An acceptor reads one symbol per step: its step limit is the length of the word.
@@ -239,7 +251,7 @@ export function DebuggerPanel({
             className="step-button"
             guide="step"
             label="simulation.step"
-            disabled={finished}
+            disabled={finished || waiting}
             onClick={() => {
               sim().stepForward()
             }}
@@ -323,6 +335,7 @@ export function DebuggerPanel({
         )}
       </div>
 
+      {severalRuns && <RunsControls simulation={simulation} alphabet={context.alphabet} />}
       {discarded && (
         <p className="notice" role="status">
           {t('simulation.discarded')}
@@ -369,9 +382,11 @@ export function DebuggerPanel({
               <div>
                 <dt>{t('simulation.stateLabel')}</dt>
                 <dd>
-                  {snapshot.stateId === STOP_STATE_ID
-                    ? t('program.stop')
-                    : stateName(runAutomaton, failed?.fromStateId ?? snapshot.stateId)}
+                  {snapshot.stateIds !== undefined
+                    ? (stateLineText(run) ?? '')
+                    : snapshot.stateId === STOP_STATE_ID
+                      ? t('program.stop')
+                      : stateName(runAutomaton, failed?.fromStateId ?? snapshot.stateId)}
                 </dd>
               </div>
               <div>
@@ -387,7 +402,12 @@ export function DebuggerPanel({
               <div>
                 <dt>{t(failed === undefined ? 'simulation.lastRule' : 'simulation.failedRule')}</dt>
                 <dd>
-                  {last === undefined ? t('simulation.none') : ruleLabel(runAutomaton, last.transitionId)}
+                  {last === undefined
+                    ? t('simulation.none')
+                    : lastSet !== undefined
+                      ? lastSet.moves.map((m) => ruleLabel(runAutomaton, m.transitionId)).join(', ') ||
+                        t('simulation.none')
+                      : ruleLabel(runAutomaton, last.transitionId)}
                 </dd>
               </div>
               <div>

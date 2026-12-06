@@ -506,3 +506,148 @@ describe('„Mit Sensoren“ and „Mit Zeichen“: rules as rows (PD-073, PD-07
     expect(rows.map((r) => texts(r)[0])).toEqual(['grün', 'golden', 'keiner', 'egal'])
   })
 })
+
+describe('acceptor table with several next states and jumps (PD-079)', () => {
+  const several = (nondeterminism: 'nextStates' | 'jumps', automaton: Automaton = given) => {
+    const ctx: AcceptorContext = { alphabet: ['none', 'pink'], trap: 'optional', nondeterminism }
+    return {
+      ctx,
+      store: createProgramEditorStore({
+        ...initialProgramEditorState(ctx),
+        history: createDocumentHistory({ automaton, layout: {} }),
+      }),
+    }
+  }
+  const rulesOf = (store: ProgramEditorStoreApi, from: string) =>
+    automatonOf(store).transitions.filter((x) => x.from === from)
+
+  it('„+ Regel“ adds a second rule for a symbol; each rule is a row of its own', () => {
+    const { store, ctx } = several('nextStates')
+    render(<TableOf store={store} ctx={ctx} layout="symbols" />)
+    expect(screen.getByText(/mehrere Regeln geben/)).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Neue Regel in „A“' }))
+    const group = screen.getByRole('group', { name: 'Neue Regel in „A“' })
+    fireEvent.change(within(group).getByLabelText('Liest'), { target: { value: 'pink' } })
+    fireEvent.change(within(group).getByLabelText('Folgezustand'), { target: { value: 's1' } })
+    expect(rulesOf(store, 's1').map((x) => [x.conditions.blossomKind, x.to])).toEqual([
+      ['none', 's1'],
+      ['pink', 's2'],
+      ['pink', 's1'],
+    ])
+    // Two rows for „Bambus“ in A; neither offers the state the other already goes to.
+    const cells = screen.getAllByLabelText('Bei „Bambus“ in „A“')
+    expect(cells).toHaveLength(2)
+    expect(options(cells[0]!)).toEqual([
+      'B',
+      '+ Neuer Zustand',
+      '──────────',
+      '✕ keine Regel – der Lauf endet',
+    ])
+    expect(options(cells[1]!)).toEqual([
+      'A',
+      '+ Neuer Zustand',
+      '──────────',
+      '✕ keine Regel – der Lauf endet',
+    ])
+    // The form is closed again.
+    expect(screen.queryByRole('group', { name: 'Neue Regel in „A“' })).toBeNull()
+  })
+
+  it('a row changes, removes or leads its own rule to a new state; an empty row adds one', () => {
+    const { store, ctx } = several('nextStates')
+    render(<TableOf store={store} ctx={ctx} layout="short" />)
+    const empty = screen.getByLabelText('Bei „Bambus“ in „B“')
+    expect(empty).toHaveValue('')
+    fireEvent.change(empty, { target: { value: 's1' } })
+    expect(ruleOf(store, 's2', 'pink')?.to).toBe('s1')
+    fireEvent.change(screen.getByLabelText('Bei „Bambus“ in „B“'), { target: { value: 's2' } })
+    expect(ruleOf(store, 's2', 'pink')?.to).toBe('s2')
+    fireEvent.change(screen.getByLabelText('Bei „Bambus“ in „B“'), { target: { value: '__new_state__' } })
+    expect(ruleOf(store, 's2', 'pink')?.to).toBe('s3')
+    fireEvent.change(screen.getByLabelText('Bei „Bambus“ in „B“'), { target: { value: '' } })
+    expect(ruleOf(store, 's2', 'pink')).toBeUndefined()
+    // An empty row can also lead to a new state at once.
+    fireEvent.change(screen.getByLabelText('Bei „Bambus“ in „B“'), { target: { value: '__new_state__' } })
+    expect(ruleOf(store, 's2', 'pink')?.to).toBe('s4')
+  })
+
+  it('jumps: „— ohne Lesen“ in every view, „Sprung“ in „Kurz“, and a jump can be deleted', () => {
+    const { store, ctx } = several('jumps')
+    const { rerender } = render(<TableOf store={store} ctx={ctx} layout="symbols" />)
+    fireEvent.click(screen.getByRole('button', { name: 'Neue Regel in „B“' }))
+    const group = screen.getByRole('group', { name: 'Neue Regel in „B“' })
+    expect(options(within(group).getByLabelText('Liest'))).toEqual(['Bambus', 'Lücke', '— ohne Lesen'])
+    fireEvent.change(within(group).getByLabelText('Liest'), { target: { value: 'jump' } })
+    fireEvent.change(within(group).getByLabelText('Folgezustand'), { target: { value: '__new_state__' } })
+    const jump = rulesOf(store, 's2').find((x) => x.actions.length === 0)
+    expect(jump).toMatchObject({ to: 's3', conditions: { blossomKind: 'any' } })
+    expect(screen.getByText('— ohne Lesen')).toBeInTheDocument()
+    rerender(<TableOf store={store} ctx={ctx} layout="sensors" />)
+    const row = screen.getByLabelText('Sprung ohne Lesen in „B“').closest('tr')
+    expect(row).toHaveClass('jump-row')
+    expect(within(row as HTMLElement).getAllByText('egal')).toHaveLength(2)
+    expect(within(row as HTMLElement).getByText('keine')).toBeInTheDocument()
+    rerender(<TableOf store={store} ctx={ctx} layout="short" />)
+    expect(screen.getByText('Sprung')).toBeInTheDocument()
+    fireEvent.change(screen.getByLabelText('Sprung ohne Lesen in „B“'), { target: { value: '' } })
+    expect(rulesOf(store, 's2').some((x) => x.actions.length === 0)).toBe(false)
+  })
+
+  it('without jumps „+ Regel“ offers no jump, and a deterministic acceptor has no „+ Regel“', () => {
+    const { store, ctx } = several('nextStates')
+    const { unmount } = render(<TableOf store={store} ctx={ctx} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Neue Regel in „A“' }))
+    expect(options(screen.getByLabelText('Liest'))).toEqual(['Bambus', 'Lücke'])
+    fireEvent.click(screen.getByRole('button', { name: 'Abbrechen' }))
+    expect(screen.queryByLabelText('Liest')).toBeNull()
+    unmount()
+    const plain = editable('optional')
+    render(<TableOf store={plain.store} ctx={plain.ctx} />)
+    expect(screen.queryByRole('button', { name: /Neue Regel/ })).toBeNull()
+  })
+
+  it('marks every current state, every rule taken and the rules to choose from', () => {
+    const withTwo: Automaton = {
+      ...given,
+      transitions: [
+        ...given.transitions,
+        { id: 't4', from: 's1', to: 's1', conditions: { blossomKind: 'pink' }, actions: ['move'] },
+      ],
+    }
+    const { store, ctx } = several('nextStates', withTwo)
+    const active: ActiveMarks = {
+      stateId: 's1',
+      transitionId: undefined,
+      runs: { stateIds: ['s1', 's2'], transitionIds: ['t2', 't4'], litTransitionIds: [], choiceIds: ['t2'] },
+    }
+    const { container } = render(<TableOf store={store} ctx={ctx} layout="symbols" active={active} />)
+    expect(card(container, 's1')).toHaveClass('is-active')
+    expect(card(container, 's2')).toHaveClass('is-active')
+    const rows = screen.getAllByLabelText('Bei „Bambus“ in „A“').map((x) => x.closest('tr'))
+    expect(rows[0]).toHaveClass('is-last-rule', 'is-choice')
+    expect(rows[1]).toHaveClass('is-last-rule')
+    expect(rows[1]).not.toHaveClass('is-choice')
+    expect(screen.getByLabelText('Bei „Lücke“ in „A“').closest('tr')).not.toHaveClass('is-last-rule')
+  })
+
+  it('the details panel of the graph lists each rule and offers „+ Regel“', () => {
+    const { store, ctx } = several('jumps')
+    function Details() {
+      const automaton = useProgramEditor(store, currentAutomaton)
+      return (
+        <AcceptorDetails
+          store={store}
+          automaton={automaton}
+          context={ctx}
+          view={acceptorView(ctx, 'short')}
+          selection={{ kind: 'state', id: 's1' }}
+        />
+      )
+    }
+    render(<Details />)
+    fireEvent.click(screen.getByRole('button', { name: 'Neue Regel in „A“' }))
+    fireEvent.change(screen.getByLabelText('Liest'), { target: { value: 'jump' } })
+    fireEvent.change(screen.getByLabelText('Folgezustand'), { target: { value: 's2' } })
+    expect(screen.getByLabelText('Sprung ohne Lesen in „A“')).toHaveValue('s2')
+  })
+})

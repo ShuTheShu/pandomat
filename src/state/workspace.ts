@@ -121,7 +121,14 @@ export function createWorkspace(deps: WorkspaceDeps): Workspace {
           program: currentProgram(sandbox.program.getState()),
           ...(b === undefined
             ? { world: currentWorld(sandbox.world.getState()) }
-            : { acceptor: { alphabet: b.alphabet, stage: b.stage, word: b.word } }),
+            : {
+                acceptor: {
+                  alphabet: b.alphabet,
+                  stage: b.stage,
+                  word: b.word,
+                  ...(b.nondeterminism === undefined ? {} : { nondeterminism: b.nondeterminism }),
+                },
+              }),
         }),
       )
       if (projects.getState().activeSandboxId !== id) projects.getState().setActiveSandbox(id)

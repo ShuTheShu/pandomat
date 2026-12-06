@@ -4,6 +4,11 @@ The app is in German and, since PD-066, in English. UI labels are quoted exactly
 
 ## Unreleased
 
+### Several runs in the sandbox (2026-12-06)
+- **„Art des Automaten“ (Kind of automaton)** for a sandbox acceptor (PD-079): „Ein Folgezustand je Zeichen“ (one next state per symbol) as before, **„Mehrere Folgezustände“** (several next states) or **„Mehrere Folgezustände und Sprünge ohne Lesen“** (… and jumps without reading). With several next states „Ohne Falle“ applies; a word belongs to the language if at least one run ends in a Ja-state.
+- **„+ Regel“ (+ Rule)** under each state adds one more rule for a symbol or a jump „— ohne Lesen“ (without reading). Each rule is a row of its own; „Kurz“ shows „bei Bambus → A und B“ and „Sprung → B“. In the graph a jump is a dashed arrow labelled „—“.
+- **„Alle Läufe“ (All runs)** in the debugger follows every run at once: „Bambus gelesen: A → A und B. Zustände: A, B.“, states without a rule drop out, and after „Ja“ one run to Ja lights up. **„Selbst wählen“ (Choose yourself)** follows one run and asks at every choice „Weiter mit A oder B?“. The **„Lauf-Tabelle“** (table of runs) lists the runs you tried, or every run with the states per symbol.
+
 ### Two learning paths (2026-12-06)
 - **Pfad 1 „Panda-Programme“ and Pfad 2 „Panda-Profi“** (PD-078): the learning path is now two paths, cut before „Eine Aktion pro Regel“. Path 1 runs from the first steps to the labyrinths, path 2 from one action per rule to words and colourful beds. Both are open; path 2 says „Am besten nach Pfad 1“. Two cards on „Lernen“ choose the map; each path counts its chapters and levels from 1. Nothing you solved is lost.
 - **A clear ending:** after the last level of path 1 the panda celebrates the path, tells you about path 2 and takes you back to the start page with „Zur Startseite“. There the big button says „Pfad 2 beginnen“. „Weiterspielen“ stays in path 1 while a level there is open.

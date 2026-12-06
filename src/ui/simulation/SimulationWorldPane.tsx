@@ -11,6 +11,7 @@ import { Icon } from '../icons'
 import { describePickCell } from '../world-editor/describe'
 import { WorldDescription } from '../world-editor/WorldDescription'
 import { WorldView } from '../world-editor/WorldView'
+import { stateLineText } from './run-texts'
 import { WordBar } from './WordBar'
 import '../styles/acceptor.css'
 
@@ -64,7 +65,8 @@ export function SimulationWorldPane({
 }: Props) {
   // Several worlds on one page (the examples of an introduction): each heading needs its own id.
   const headingId = useId()
-  const snapshot = useSimulation(simulation, (s) => s.run?.snapshot)
+  const run = useSimulation(simulation, (s) => s.run)
+  const snapshot = run?.snapshot
   const practice = useSimulation(simulation, (s) => s.practice)
   const animation = useSimulation(simulation, (s) => s.animation)
   const speed = useSimulation(simulation, (s) => s.speed)
@@ -117,6 +119,7 @@ export function SimulationWorldPane({
           alphabet={acceptor.alphabet}
           read={world.panda.x}
           stateName={snapshot === undefined ? undefined : acceptor.stateName(snapshot.stateId)}
+          stateLine={run === undefined ? undefined : stateLineText(run)}
         />
       )}
       <div className="world-editor-body">

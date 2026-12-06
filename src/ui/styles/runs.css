@@ -1,0 +1,118 @@
+/* Several runs of a nondeterministic acceptor (PD-079): view switch, step log, choice, Lauf-Tabelle. */
+.runs-controls {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.runs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.run-view-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.run-log {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.run-choice {
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid #b5603e;
+  border-radius: 12px;
+  background: #fff4e6;
+  color: #7a3a1f;
+}
+
+.run-choice p {
+  margin: 0 0 var(--space-2);
+}
+
+.run-choice-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.run-choice-buttons .tool-button {
+  min-height: 48px;
+  border-color: #b5603e;
+  color: #7a3a1f;
+  font-weight: 700;
+}
+
+.run-table {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.run-table-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.run-table-head h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.run-table-scroll {
+  overflow-x: auto;
+}
+
+.run-table-scroll:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.run-table table {
+  border-collapse: collapse;
+  min-width: 100%;
+}
+
+.run-table th,
+.run-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid #efe4cf;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.run-table thead th {
+  font-size: 0.85rem;
+  color: #5a5046;
+}
+
+.run-table tr.is-yes td {
+  background: #f3f6ec;
+}
+
+.run-table tr.is-lit td {
+  background: #e6efd9;
+  font-weight: 700;
+}
+
+.run-table-sets th,
+.run-table-sets td {
+  font-weight: 700;
+  color: var(--color-moss-dark);
+  background: #f3f6ec;
+}
+
+.word-bar-state {
+  margin: var(--space-1) 0 0;
+  font-weight: 600;
+  color: var(--color-moss-dark);
+}

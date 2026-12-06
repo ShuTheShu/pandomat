@@ -79,7 +79,7 @@ Binding mapping between the English terms used in the documentation, the German 
 | Learn / Sandbox / Create level / Projects / Settings | Lernen / Sandbox / Level erstellen / Projekte / Einstellungen | `learn` / `sandbox` / `create` / `projects` / `settings` | navigation areas (ADR-024) |
 | direct control of the panda | Panda direkt steuern | `directControl` | PD-009 |
 | blossom kind | Bambussorte (grün / golden) | `BlossomKind` | `pink` = green (default, omitted in the format) / `white` = golden (PD-012, PD-041) |
-| acceptor | Akzeptor | `kind: 'acceptor'` | DFA, ADR-040 |
+| acceptor | Akzeptor | `kind: 'acceptor'` | DFA, ADR-040; with `nondeterminism` an NFA or ε-NFA (PD-079, ADR-135) |
 | word / symbol / alphabet | Wort / Zeichen / Alphabet | `word` / `WordSymbol` / `alphabet` | symbols `none` / `pink` / `white`, shown as „Lücke“ (gap, PD-070) / „grün“ / „golden“; `none` is never called „leer“, which names only the empty word „leeres Wort“ |
 | flower bed | Beet | `wordWorld(word)` | generated world of a word, never stored |
 | example word, main word | Beispielwort, Hauptwort | `acceptor.words[]`, first word | instead of test worlds |
@@ -88,6 +88,12 @@ Binding mapping between the English terms used in the documentation, the German 
 | verdict | Urteil | `verdict` | `accept` / `reject` |
 | end of word / rule says No | Wortende / „✕ Nein (sofort)“ | `haltReason: 'endOfWord'` / `'noRule'` | „Nein“ is a missing transition, „Ohne Falle“ only (PD-076) |
 | level rule: with / without a trap | Nein sagen: Mit Falle / Ohne Falle | `AcceptorTrap` `'required'` / `'optional'`, `acceptorRules(trap)`; stored as `acceptor.stage` via `trapOfStage` / `stageOfTrap` | the former help stages; `classic` = without a trap (ADR-133) |
+| several next states / jump without reading | Mehrere Folgezustände / Sprung ohne Lesen („— ohne Lesen“, „Sprung“) | `nondeterminism` `'nextStates'` / `'jumps'`, `rulesOf(context).nextStates` / `.jumps`, `isJump`, `addAcceptorRule` | always „Ohne Falle“; a jump reads nothing (`blossomKind: 'any'`, no action); „NEA“, „DEA“ and „ε“ only in „Mehr dazu“ (PD-079, ADR-135) |
+| run of an acceptor | Lauf | `RunPath` (`runsOf`), `chosenStops`, `TriedRun` | one way through the automaton; a word belongs to the language if at least one run ends in a Ja-state (PD-079) |
+| set of current states | „Zustände: A, C“ / „Kein Zustand mehr“ | `snapshot.stateIds`, `SetStep`, `haltReason: 'noStateLeft'` | „Alle Läufe“; program order (ADR-135) |
+| run view | Selbst wählen / Alle Läufe | `RunView` `'choose'` / `'all'`, `acceptor.runView`, `setRunView`, `choose` | display of one run or of all runs; switching starts over (PD-079) |
+| table of runs | Lauf-Tabelle | `RunTable`, `allRuns`, `triedRows` | one row per run, one column per symbol read |
+| find a run | Lauf finden | `task.type: 'findRun'`, `foundRuns` | a chosen run to Ja per word (PD-079) |
 | rule views | Mit Sensoren / Mit Zeichen / Kurz | `RuleView` `'sensors'` / `'symbols'` / `'short'`, `ruleViews()` store, `shownViews`, `ruleViewsAt` | display only, never in a program or level; profile (PD-076, ADR-133) |
 | trap state | Fangzustand | `addTrapState` | command only, no field |
 | step-by-step guide / next step on request | Anleitung / Ich komme gar nicht weiter | `guide.mode: 'tutorial'` / `'onRequest'` | PD-013, ADR-041, ADR-047 |

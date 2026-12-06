@@ -1,6 +1,6 @@
 // Pure editing commands for automata (ADR-022, PD-006, PD-007). Graph and table call the same
 // commands. Ids are supplied by the caller (state layer); `nextId` derives readable free ids.
-import { isAcceptor, sensorAssignments, transitionMatches } from './automaton'
+import { isAcceptor, isJump, sensorAssignments, transitionMatches } from './automaton'
 import { error, type Diagnostic } from './diagnostics'
 import { LIMITS, STOP_STATE_ID } from './limits'
 import { hasExclusiveSensors } from './sensors'
@@ -110,7 +110,7 @@ export function setAccepting(a: Automaton, id: string, accepting: boolean | unde
   )
 }
 
-/** Uncovered symbols per state of an acceptor (table cells, "Fangzustand ergänzen"). */
+/** Uncovered symbols per state of an acceptor (table cells, "Fangzustand ergänzen"); a jump reads none. */
 export function missingCases(
   a: Automaton,
   alphabet: readonly WordSymbol[],
@@ -120,7 +120,8 @@ export function missingCases(
       .filter(
         (symbol) =>
           !a.transitions.some(
-            (t) => t.from === s.id && transitionMatches(t, ['blossomKind'], { blossomKind: symbol }),
+            (t) =>
+              t.from === s.id && !isJump(t) && transitionMatches(t, ['blossomKind'], { blossomKind: symbol }),
           ),
       )
       .map((symbol) => ({ stateId: s.id, symbol })),
@@ -226,6 +227,40 @@ export function setSymbolTarget(
     actions: ['move'],
   }
   return ok({ ...current, transitions: [...current.transitions, created] })
+}
+
+/** What a rule of a nondeterministic acceptor reads: a symbol, or nothing (a jump, PD-079). */
+export type RuleRead = WordSymbol | 'jump'
+
+/**
+ * „+ Regel“ of a nondeterministic acceptor (PD-079): one more rule from `from` to `to` that reads
+ * `read` and moves forward, or a jump that reads nothing. The same rule twice adds nothing.
+ */
+export function addAcceptorRule(
+  a: Automaton,
+  id: string,
+  from: string,
+  to: string,
+  read: RuleRead,
+): AutomatonEdit {
+  if (!hasState(a, from)) return unknownState(from)
+  if (!hasState(a, to)) return unknownState(to)
+  if (hasTransition(a, id)) throw new Error(`addAcceptorRule: id ${id} is taken`)
+  const jump = read === 'jump'
+  const blossomKind = jump ? 'any' : read
+  const same = a.transitions.some(
+    (t) =>
+      t.from === from &&
+      t.to === to &&
+      t.conditions.blossomKind === blossomKind &&
+      (t.actions.length === 0) === jump,
+  )
+  if (same) return ok(a)
+  if (a.transitions.filter((t) => t.from === from).length >= LIMITS.transitionsPerStateMax) {
+    return limit('transitionsPerStateMax', LIMITS.transitionsPerStateMax, { kind: 'state', id: from })
+  }
+  const created: Transition = { id, from, to, conditions: { blossomKind }, actions: jump ? [] : ['move'] }
+  return ok({ ...a, transitions: [...a.transitions, created] })
 }
 
 export function renameState(a: Automaton, id: string, name: string): AutomatonEdit {

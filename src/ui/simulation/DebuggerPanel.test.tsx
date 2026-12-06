@@ -472,3 +472,109 @@ describe('levelVerdict (PD-052)', () => {
     expect(levelVerdict(result({ outcome: 'cancelled' }), rockAhead)).toBeUndefined()
   })
 })
+
+describe('DebuggerPanel: several runs (PD-079)', () => {
+  const rule = (id: string, from: string, to: string, symbol: 'none' | 'pink'): Transition => ({
+    id,
+    from,
+    to,
+    conditions: { blossomKind: symbol },
+    actions: ['move'],
+  })
+  /** „Das vorletzte Zeichen ist Bambus“: A guesses with Bambus. */
+  const secondLast: Automaton = {
+    kind: 'acceptor',
+    startStateId: 'A',
+    states: ['A', 'B', 'C'].map((id) => ({
+      id,
+      name: id,
+      selectedSensors: ['blossomKind'],
+      accepting: id === 'C',
+    })),
+    transitions: [
+      rule('aL', 'A', 'A', 'none'),
+      rule('aB', 'A', 'A', 'pink'),
+      rule('aBb', 'A', 'B', 'pink'),
+      rule('bL', 'B', 'C', 'none'),
+      rule('bB', 'B', 'C', 'pink'),
+    ],
+  }
+  const context = {
+    alphabet: ['none', 'pink'] as const,
+    trap: 'optional' as const,
+    nondeterminism: 'nextStates' as const,
+  }
+
+  function severalBar(word: Word, runView?: 'choose' | 'all') {
+    const program = createProgramEditorStore({
+      ...initialProgramEditorState(context),
+      history: createDocumentHistory({ automaton: secondLast, layout: {} }),
+    })
+    const simulation = createSimulationStore({
+      world: () => wordWorld(word),
+      automaton: () => secondLast,
+      acceptor: () => context,
+      ...(runView === undefined ? {} : { runView: () => runView }),
+    })
+    render(<DebuggerPanel simulation={simulation} program={program} />)
+    return { simulation }
+  }
+  const view = (name: string) => screen.getByRole('button', { name, pressed: true })
+
+  it('„Alle Läufe“ follows the set of states and names the run to Ja', () => {
+    severalBar(['pink', 'none'])
+    expect(view('Alle Läufe')).toBeInTheDocument()
+    fireEvent.click(control('Einzelschritt'))
+    expect(screen.getByText('Bambus gelesen: A → A und B. Zustände: A, B.')).toBeInTheDocument()
+    fireEvent.click(control('Einzelschritt'))
+    expect(screen.getByText('Lücke gelesen: A → A; B → C. Zustände: A, C.')).toBeInTheDocument()
+    fireEvent.click(control('Einzelschritt'))
+    expect(screen.getByText('Ja – ein Lauf endet im Ja-Zustand C: A → B → C.')).toBeInTheDocument()
+  })
+
+  it('„Selbst wählen“ waits for a choice; the chosen run ends in Ja', () => {
+    severalBar(['pink', 'none'], 'choose')
+    expect(view('Selbst wählen')).toBeInTheDocument()
+    fireEvent.click(control('Einzelschritt'))
+    const choice = screen.getByRole('group', { name: 'Wähle, wie der Lauf weitergeht' })
+    expect(choice).toHaveTextContent('Bambus gelesen. Weiter mit A oder B?')
+    // While the run waits for a choice, „Einzelschritt“ does nothing.
+    expect(control('Einzelschritt')).toBeDisabled()
+    fireEvent.click(within(choice).getByRole('button', { name: 'Weiter mit B' }))
+    expect(screen.getByText('Bambus gelesen: A → B.')).toBeInTheDocument()
+    fireEvent.click(control('Einzelschritt'))
+    fireEvent.click(control('Einzelschritt'))
+    expect(screen.getByText('Dieser Lauf endet im Ja-Zustand C – Ja! Lauf: A → B → C')).toBeInTheDocument()
+  })
+
+  it('the Lauf-Tabelle lists the tried runs and, in „Alle Läufe“, every run with the sets', () => {
+    severalBar(['pink', 'none'], 'choose')
+    const toggle = screen.getByRole('button', { name: 'Lauf-Tabelle' })
+    fireEvent.click(toggle)
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByText(/Noch kein Lauf probiert/)).toBeInTheDocument()
+    expect(screen.getByText('Läufe probiert: 0 von 2')).toBeInTheDocument()
+    fireEvent.click(control('Einzelschritt'))
+    fireEvent.click(screen.getByRole('button', { name: 'Weiter mit A' }))
+    fireEvent.click(control('Einzelschritt'))
+    fireEvent.click(control('Einzelschritt'))
+    expect(screen.getByText('Läufe probiert: 1 von 2')).toBeInTheDocument()
+    const table = screen.getByRole('table')
+    expect(within(table).getAllByRole('row')).toHaveLength(2)
+    // Switching the view starts over and shows all runs up to the current step.
+    fireEvent.click(screen.getByRole('button', { name: 'Alle Läufe' }))
+    expect(view('Alle Läufe')).toBeInTheDocument()
+    expect(screen.getByText('Alle 2 Läufe · bis Zeichen 0')).toBeInTheDocument()
+    fireEvent.click(control('Einzelschritt'))
+    fireEvent.click(control('Einzelschritt'))
+    fireEvent.click(control('Einzelschritt'))
+    const rows = within(screen.getByRole('table')).getAllByRole('row')
+    expect(rows.map((r) => r.textContent)).toEqual([
+      'LaufStart1. Bambus2. Lücke',
+      '1AAA',
+      '2ABC ✓',
+      'ZuständeAA, BA, C',
+    ])
+    expect(rows[2]).toHaveClass('is-lit')
+  })
+})

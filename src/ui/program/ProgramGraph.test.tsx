@@ -582,3 +582,45 @@ describe('acceptor diagram (PD-012)', () => {
     ).toBeInTheDocument()
   })
 })
+
+describe('acceptor diagram with several runs (PD-079)', () => {
+  const several: AcceptorContext = { alphabet: ['none', 'pink'], trap: 'optional', nondeterminism: 'jumps' }
+  /** A guesses with Bambus: stays in A or goes to B; B jumps to A without reading. */
+  const nfa: Automaton = {
+    ...acceptor,
+    transitions: [
+      ...acceptor.transitions,
+      { id: 't4', from: 's1', to: 's1', conditions: { blossomKind: 'pink' }, actions: ['move'] },
+      { id: 'j1', from: 's2', to: 's1', conditions: { blossomKind: 'any' }, actions: [] },
+    ],
+  }
+
+  it('a jump is an arrow of its own, dashed and labelled „—“; no arrow to „Nein“', async () => {
+    render(<Graph store={storeOf(nfa, { acceptor: several })} />)
+    await diagramReady()
+    expect(await edge('Pfeil: Sprung ohne Lesen')).toBeInTheDocument()
+    const jump = labels().find((l) => l.classList.contains('is-jump'))
+    expect(jump).toHaveTextContent('—')
+    expect(document.querySelector('.react-flow__edge-path.is-jump')).not.toBeNull()
+    // B has no rule for Bambus: with several runs that run just ends.
+    expect(document.querySelector('.graph-no-node')).toBeNull()
+    expect(screen.queryByRole('group', { name: /zu Nein$/ })).toBeNull()
+  })
+
+  it('marks every current state, the arrows taken, the lit path and the choices', async () => {
+    const active: ActiveMarks = {
+      stateId: 's1',
+      transitionId: undefined,
+      runs: { stateIds: ['s1', 's2'], transitionIds: ['t2'], litTransitionIds: ['t1'], choiceIds: ['j1'] },
+    }
+    render(<Graph store={storeOf(nfa, { acceptor: several })} active={active} />)
+    await diagramReady()
+    expect((await node('A')).querySelector('.graph-node.is-active')).not.toBeNull()
+    expect((await node('B')).querySelector('.graph-node.is-active')).not.toBeNull()
+    const byText = (text: string) => labels().find((l) => l.textContent.startsWith(text))
+    expect(byText('Bambus')).toHaveClass('is-last')
+    expect(byText('Lücke')).toHaveClass('is-lit')
+    expect(byText('—')).toHaveClass('is-choice')
+    expect(document.querySelector('.react-flow__edge-path.is-choice')).not.toBeNull()
+  })
+})

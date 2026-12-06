@@ -55,4 +55,35 @@ describe('sandbox acceptors', () => {
     expect(programReport(p()).warnings).toEqual([])
     expect(currentAutomaton(p()).states.map((s) => s.name)).toEqual(['Zustand 1', 'Falle'])
   })
+
+  it('several next states and jumps are saved with the project and reach the program (PD-079)', () => {
+    const { projects, workspace } = setup()
+    const id = workspace.newSandboxProject('acceptor')
+    const { program, bed } = workspace.sandbox.getState().sandbox
+    bed?.getState().setNondeterminism('jumps')
+    expect(program.getState().acceptor).toEqual({
+      alphabet: ['none', 'pink'],
+      trap: 'optional',
+      nondeterminism: 'jumps',
+    })
+    // Two rules for Bambus and a jump are no error now.
+    const p = () => program.getState()
+    p().addAcceptorRule('s1', 'pink', 's1')
+    p().addAcceptorRuleToNewState('s1', 'pink')
+    p().addAcceptorRule('s2', 'jump', 's1')
+    expect(programReport(p()).errors).toEqual([])
+    expect(projects.getState().projects[id]?.acceptor).toMatchObject({
+      stage: 'classic',
+      nondeterminism: 'jumps',
+    })
+    workspace.openSandboxProject(id)
+    expect(workspace.sandbox.getState().sandbox.bed?.getState().nondeterminism).toBe('jumps')
+    // Back to one next state per symbol: the jump is an error again, and the field is gone.
+    workspace.sandbox.getState().sandbox.bed?.getState().setNondeterminism(undefined)
+    const again = workspace.sandbox.getState().sandbox.program.getState()
+    expect(programReport(again).errors.map((d) => d.code)).toEqual(
+      expect.arrayContaining(['OVERLAPPING_TRANSITIONS', 'JUMP_NOT_ALLOWED']),
+    )
+    expect(projects.getState().projects[id]?.acceptor).not.toHaveProperty('nondeterminism')
+  })
 })

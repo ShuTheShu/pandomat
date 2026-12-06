@@ -3,6 +3,7 @@ import { lazy, Suspense, useId, useMemo, type KeyboardEvent } from 'react'
 import type { Diagnostic } from '../../core/diagnostics'
 import { t, tPlural, type MessageKey } from '../../i18n'
 import { WORD_SYMBOLS } from '../../core/acceptor'
+import { runMarks } from '../../state/runs'
 import { acceptorView, RULE_VIEWS, shownViews, type RuleView } from '../../state/rule-views'
 import {
   ruleViews,
@@ -94,6 +95,8 @@ export function ProgramPane({
   const readSymbol = useSimulation(simulation, (s) => s.run?.snapshot.lastStep?.sensorValues.blossomKind)
   const endOfWord = useSimulation(simulation, (s) => s.run?.snapshot.haltReason === 'endOfWord')
   const noRule = useSimulation(simulation, (s) => s.run?.snapshot.haltReason === 'noRule')
+  const run = useSimulation(simulation, (s) => s.run)
+  const runs = useMemo(() => (run === undefined ? undefined : runMarks(run)), [run])
   const acceptor = useProgramEditor(store, (s) => s.acceptor)
   const access = useEditAccess(store, automaton)
   const editable = !access.readOnly
@@ -112,6 +115,7 @@ export function ProgramPane({
     symbol: WORD_SYMBOLS.find((x) => x === readSymbol),
     endOfWord,
     noRule,
+    runs,
   }
   const diagnostics = useMemo(() => [...report.errors, ...report.warnings], [report])
   // Stable layout object: the graph keeps a drag in progress across unrelated re-renders.

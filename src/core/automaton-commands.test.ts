@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { prng } from '../../tests/support/prng'
 import { validateAutomaton } from './automaton'
 import {
+  addAcceptorRule,
   addState,
   addTransition,
   addTrapState,
@@ -558,5 +559,50 @@ describe('acceptor table cell „bei ‹Zeichen›“ (concept §5.6)', () => {
     })
     // Changing the target of an existing rule is still possible at the limit.
     expect(setSymbolTarget(full, 'a', 'pink', 'a', alphabet, []).ok).toBe(true)
+  })
+})
+
+describe('„+ Regel“ of a nondeterministic acceptor (PD-079)', () => {
+  const two = take(addState(createAcceptor('a', 'A', false), 'b', 'B'))
+
+  it('adds a second rule for a symbol, and a jump that reads nothing', () => {
+    const first = take(addAcceptorRule(two, 'n1', 'a', 'a', 'pink'))
+    const second = take(addAcceptorRule(first, 'n2', 'a', 'b', 'pink'))
+    const jumped = take(addAcceptorRule(second, 'n3', 'a', 'b', 'jump'))
+    expect(jumped.transitions).toEqual([
+      { id: 'n1', from: 'a', to: 'a', conditions: { blossomKind: 'pink' }, actions: ['move'] },
+      { id: 'n2', from: 'a', to: 'b', conditions: { blossomKind: 'pink' }, actions: ['move'] },
+      { id: 'n3', from: 'a', to: 'b', conditions: { blossomKind: 'any' }, actions: [] },
+    ])
+    // The same rule twice adds no run; a jump and a rule to the same state are different rules.
+    expect(take(addAcceptorRule(jumped, 'n4', 'a', 'b', 'pink'))).toBe(jumped)
+    expect(take(addAcceptorRule(jumped, 'n4', 'a', 'b', 'jump'))).toBe(jumped)
+  })
+
+  it('refuses a full state; unknown states and a taken id are programming errors', () => {
+    expect(() => addAcceptorRule(two, 'n1', 'x', 'a', 'pink')).toThrow()
+    expect(() => addAcceptorRule(two, 'n1', 'a', 'x', 'pink')).toThrow()
+    const first = take(addAcceptorRule(two, 'n1', 'a', 'a', 'pink'))
+    expect(() => addAcceptorRule(first, 'n1', 'a', 'b', 'none')).toThrow()
+    let full = two
+    for (let i = 0; i < LIMITS.transitionsPerStateMax; i++) {
+      full = {
+        ...full,
+        transitions: [
+          ...full.transitions,
+          { id: `f${String(i)}`, from: 'a', to: 'b', conditions: { blossomKind: 'none' }, actions: ['move'] },
+        ],
+      }
+    }
+    const refused = addAcceptorRule(full, 'n9', 'a', 'a', 'pink')
+    expect(refused.ok ? undefined : refused.diagnostic.code).toBe('LIMIT_EXCEEDED')
+  })
+
+  it('a jump covers no symbol: the cases stay missing', () => {
+    const jumped = take(addAcceptorRule(two, 'n1', 'a', 'b', 'jump'))
+    expect(missingCases(jumped, ['none', 'pink']).filter((m) => m.stateId === 'a')).toEqual([
+      { stateId: 'a', symbol: 'none' },
+      { stateId: 'a', symbol: 'pink' },
+    ])
   })
 })

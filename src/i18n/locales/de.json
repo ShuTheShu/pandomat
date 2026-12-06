@@ -1181,7 +1181,19 @@
       "missing": "– fehlt noch",
       "readRuleEnd": "So liest du einen Zustand: Steht der Panda in diesem Zustand auf einem Zeichen, geht er weiter mit dem gewählten Zustand. Ist das Wort zu Ende, gilt, was beim Wortende steht.",
       "no": "✕ Nein (sofort)",
-      "noSeparator": "──────────"
+      "noSeparator": "──────────",
+      "readRuleSeveral": "Hier darf es für ein Zeichen mehrere Regeln geben: Der Automat geht dann mit allen Folgezuständen weiter.",
+      "readRuleJumps": "Ein Sprung ohne Lesen wechselt den Zustand, ohne ein Zeichen zu lesen.",
+      "noRun": "✕ keine Regel – der Lauf endet",
+      "jump": "Sprung",
+      "jumpFor": "Sprung ohne Lesen in „{state}“",
+      "noJump": "✕ Sprung löschen",
+      "addRule": "Regel",
+      "addRuleFor": "Neue Regel in „{state}“",
+      "addRuleRead": "Liest",
+      "addRuleTarget": "Folgezustand",
+      "pickTarget": "– wählen –",
+      "cancel": "Abbrechen"
     },
     "trap": {
       "needed": "Noch ohne Regel: {n}. Eine Falle fängt alle diese Fälle auf.",
@@ -1193,19 +1205,23 @@
       "noAction": "keine",
       "symbolColumn": "Zeichen",
       "endRow": "Wortende",
-      "endSymbol": "Ende"
+      "endSymbol": "Ende",
+      "jumpSymbol": "— ohne Lesen"
     },
     "graph": {
       "endToggle": "Wortende in „{state}“: {value}. Umschalten",
       "edge": "Pfeil bei {symbols}",
       "no": "Nein",
-      "noEdge": "Pfeil bei {symbols} zu Nein"
+      "noEdge": "Pfeil bei {symbols} zu Nein",
+      "jump": "—",
+      "jumpEdge": "Pfeil: Sprung ohne Lesen"
     },
     "emptyWordShort": "leeres Wort",
     "wordBar": {
       "label": "Wort im Beet",
       "end": "Ende",
-      "status": "Wort: {word}. Gelesen: {read} von {total} Zeichen. Zustand: {state}."
+      "status": "Wort: {word}. Gelesen: {read} von {total} Zeichen. Zustand: {state}.",
+      "statusRuns": "Wort: {word}. Gelesen: {read} von {total} Zeichen. {line}."
     },
     "words": {
       "heading": "Beispielwörter",
@@ -1289,7 +1305,12 @@
     "rule": {
       "label": "Nein sagen",
       "required": "Mit Falle",
-      "optional": "Ohne Falle („Nein“ als Folgezustand)"
+      "optional": "Ohne Falle („Nein“ als Folgezustand)",
+      "kinds": "Art des Automaten",
+      "deterministic": "Ein Folgezustand je Zeichen",
+      "nextStates": "Mehrere Folgezustände",
+      "jumps": "Mehrere Folgezustände und Sprünge ohne Lesen",
+      "trapFixed": "Mit mehreren Folgezuständen gilt „Ohne Falle“."
     },
     "news": {
       "heading": "Neu in diesem Level",
@@ -1664,5 +1685,66 @@
     "wrongSameEmpty": "Nicht ganz. Schon beim leeren Wort antworten sie verschieden.",
     "summaryOpen": "Noch keine richtige Antwort.",
     "summaryDone": "Richtig beantwortet."
+  },
+  "runs": {
+    "and": "{first} und {last}",
+    "or": "{first} oder {last}",
+    "arrow": "{from} → {to}",
+    "view": {
+      "label": "Läufe",
+      "choose": "Selbst wählen",
+      "all": "Alle Läufe"
+    },
+    "log": {
+      "start": "Der Automat startet in {state}. Drück „Einzelschritt“.",
+      "startJumps": "Der Automat startet in {state} und springt ohne Lesen weiter. Zustände: {states}.",
+      "read": "{symbol} gelesen: {moves}. Zustände: {states}.",
+      "readNone": "{symbol} gelesen: {moves}. Kein Zustand mehr.",
+      "move": "{from} → {to}",
+      "dropped": "{state} → keine Regel, {state} fällt weg",
+      "jumps": "Sprünge ohne Lesen: {jumps}.",
+      "chosenRead": "{symbol} gelesen: {from} → {to}.",
+      "chosenJump": "Sprung ohne Lesen: {from} → {to}."
+    },
+    "choice": {
+      "label": "Wähle, wie der Lauf weitergeht",
+      "question": "{symbol} gelesen. Weiter mit {options}?",
+      "questionJump": "Wie geht der Lauf weiter: {options}?",
+      "questionEnd": "Das Wort ist zu Ende. Springen oder hier enden?",
+      "rule": "Weiter mit {state}",
+      "jump": "Sprung nach {state}",
+      "end": "Hier enden"
+    },
+    "verdict": {
+      "allYes": "Ja – ein Lauf endet im Ja-Zustand {state}: {run}.",
+      "allNo": "Nein – kein Lauf endet in einem Ja-Zustand.",
+      "noStateLeft": "Kein Zustand mehr – Nein. Alle Läufe sind vorher zu Ende.",
+      "chosenYes": "Dieser Lauf endet im Ja-Zustand {state} – Ja! Lauf: {run}",
+      "chosenNo": "Dieser Lauf endet in {state}, nicht im Ja-Zustand. Vielleicht schafft es ein anderer? Geh mit „Schritt zurück“ zur letzten Wahl.",
+      "chosenOver": "Dieser Lauf ist zu Ende: {state} hat keine Regel für {symbol}. Vielleicht schafft es ein anderer?"
+    },
+    "stateLine": {
+      "set": "Zustände: {states}",
+      "none": "Kein Zustand mehr",
+      "chosen": "Zustand: {state} · Lauf: {run}",
+      "chosenOver": "Zustand: keiner · Lauf: {run}, zu Ende"
+    },
+    "table": {
+      "heading": "Lauf-Tabelle",
+      "toggle": "Lauf-Tabelle",
+      "region": "Lauf-Tabelle, seitlich verschiebbar",
+      "run": "Lauf",
+      "start": "Start",
+      "column": "{n}. {symbol}",
+      "sets": "Zustände",
+      "over": "zu Ende",
+      "noState": "–",
+      "yes": "{state} ✓",
+      "tried": "Läufe probiert: {tried} von {total}",
+      "all": "Alle {total} Läufe · bis Zeichen {step}",
+      "first": "Die ersten {shown} von {total} Läufen · bis Zeichen {step}",
+      "many": "Die ersten {shown} von mehr als {total} Läufen · bis Zeichen {step}",
+      "empty": "Noch kein Lauf probiert. Jeder Lauf, den du zu Ende spielst, kommt hier hinein."
+    }
   }
 }
