@@ -4,7 +4,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import { useState } from 'react'
 import { describe, expect, it } from 'vitest'
 import type { Diagnostic } from '../../core/diagnostics'
-import { createLevel, setLevelKind, type LevelEdit } from '../../core/level-commands'
+import { createLevel, setLevelKind, setTaskChoice, type LevelEdit } from '../../core/level-commands'
 import type { Level } from '../../core/types'
 import { createWorld } from '../../core/world-commands'
 import { WordsEditor } from './WordsEditor'
@@ -160,5 +160,40 @@ describe('WordsEditor: alphabet, level rule and notation', () => {
   it('shows nothing for a level that is not an acceptor', () => {
     const { container } = renderWords(program)
     expect(container).toBeEmptyDOMElement()
+  })
+})
+
+describe('WordsEditor: several runs (PD-079)', () => {
+  it('„Art des Automaten“ fixes „Ohne Falle“ and offers the start view of the runs', () => {
+    const { state } = renderWords(acceptorLevel)
+    expect(screen.queryByRole('combobox', { name: 'Ansicht der Läufe am Anfang' })).toBeNull()
+    fireEvent.change(screen.getByRole('combobox', { name: 'Art des Automaten' }), {
+      target: { value: 'jumps' },
+    })
+    expect(state.level.acceptor).toMatchObject({ nondeterminism: 'jumps', stage: 'classic' })
+    const trap = screen.getByRole('combobox', { name: 'Nein sagen' })
+    expect(trap).toBeDisabled()
+    expect(trap).toHaveAccessibleDescription('Mit mehreren Folgezuständen gilt „Ohne Falle“.')
+    const view = screen.getByRole('combobox', { name: 'Ansicht der Läufe am Anfang' })
+    expect(view).toHaveValue('all')
+    fireEvent.change(view, { target: { value: 'choose' } })
+    expect(state.level.acceptor?.runView).toBe('choose')
+    fireEvent.change(screen.getByRole('combobox', { name: 'Art des Automaten' }), {
+      target: { value: 'deterministic' },
+    })
+    expect(state.level.acceptor?.nondeterminism).toBeUndefined()
+    expect(state.level.acceptor?.runView).toBeUndefined()
+    expect(screen.getByRole('combobox', { name: 'Nein sagen' })).toBeEnabled()
+  })
+
+  it('„Lauf finden“ cannot go back to one next state per symbol', () => {
+    const find = setTaskChoice(acceptorLevel, 'findRun', {
+      kind: 'acceptor',
+      startStateId: 'a',
+      states: [{ id: 'a', name: 'A', selectedSensors: ['blossomKind'], accepting: true }],
+      transitions: [],
+    })
+    renderWords(find)
+    expect(screen.getByRole('option', { name: 'Ein Folgezustand je Zeichen' })).toBeDisabled()
   })
 })

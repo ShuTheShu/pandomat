@@ -5,7 +5,7 @@
 <h1 align="center">Pandomat</h1>
 
 <p align="center">
-  <b>„Wenn … dann … Panda!“</b> – programming with automata, for children aged 10 and up<br>
+  <b>„Wenn … dann … Panda!“</b> – programming with automata, from about age 9<br>
   <a href="#try-it"><b>Download and try it</b></a> ·
   <a href="docs/user-guide.md">Guide for teachers</a> ·
   <a href="#screenshots">Screenshots</a> ·
@@ -14,13 +14,23 @@
 
 ![A level in Pandomat: the task and the garden on the left, the program as a transition table on the right, the debugger paused at step 7](docs/media/screenshots/table-and-debugger.png)
 
-Pandomat is an offline-capable learning environment in German and English for **deterministic Mealy automata**, made for computer science lessons from grade 7 and for children who learn on their own. A panda walks through a garden. First the children steer it button by button; then they teach it tasks with **states and rules** – „Wenn Felsen vorne, dann rechts drehen“ (if a rock is in front, then turn right) – as a transition table or a state diagram, and watch every step in the debugger. Later they build **acceptors** that decide whether a row of flowers belongs to a language. The idea comes from Kara, the ladybug programmed with finite automata ([acknowledgements](#acknowledgements-kara)).
+Pandomat is an offline-capable learning environment in German and English for **finite automata**, made for computer science lessons and for children who learn on their own. A panda walks through a garden. First the children steer it button by button; then they teach it tasks with **states and rules** – „Wenn Felsen vorne, dann rechts drehen“ (if a rock is in front, then turn right) – as a transition table or a state diagram, and watch every step in the debugger. Later they build **acceptors** that decide whether a row of flowers belongs to a language, and finally automata that are **in several states at once** (NFAs). The idea comes from Kara, the ladybug programmed with finite automata ([acknowledgements](#acknowledgements-kara)).
+
+**Who is it for?** Three garden paths, each harder than the one before; the ages are a rough guide for adults, not a limit:
+
+| Path | Difficulty | From about |
+|---|---|---|
+| 1 „Panda-Programme“ – steering, sensors, states, mazes | „Einstieg“ (beginner) | age 9–10 |
+| 2 „Panda-Profi“ – one action per rule, words and languages | „Fortgeschritten“ (advanced) | age 11–12 (grade 6/7) |
+| 3 „Panda-Meister“ – several runs, NFAs, jumps, converting | „Meisterklasse“ (master class) | age 14–15 (grade 9/10 to upper secondary school) |
+
+Path 3 is university material in many curricula; the app says so honestly on its card. More in the [guide for teachers and parents](docs/user-guide.md#for-teachers-and-parents-which-path-for-whom).
 
 **Status:** web version `1.0.0-rc.1` (release candidate), milestones M1–M7 complete; Android follows with M8. Evidence: [`release-report-web.md`](docs/development/release-report-web.md), [`progress.md`](docs/development/progress.md).
 
 ## Key features
 
-- **A learning path that children finish on their own:** 63 levels in 10 chapters on two garden paths, „Panda-Programme“ and „Panda-Profi“, from steering by hand to automata with several states and acceptors; 35 short introductions, step-by-step guides, hints revealed one by one, a „Hilfe“ (help) button that asks what the child needs, a glossary of 47 terms and optional puzzle levels.
+- **A learning path that children finish on their own:** 86 levels in 15 chapters on three garden paths, „Panda-Programme“, „Panda-Profi“ and „Panda-Meister“, from steering by hand to automata with several states, acceptors and automata with several runs and jumps; 50 short introductions, step-by-step guides, hints revealed one by one, a „Hilfe“ (help) button that asks what the child needs, a glossary of 60 terms and optional puzzle levels.
 - **One automaton, two editors:** the transition table and the graphical state diagram edit the same model; on phones the table is the main editor and the diagram stays one tap away.
 - **A debugger that explains:** run, single step, step back; the active state and rule are highlighted, and a failed run says in words where and why it got stuck.
 - **Real test worlds:** every level checks one program against several gardens, so a solution has to be general, not memorised.
@@ -37,8 +47,8 @@ Pandomat is an offline-capable learning environment in German and English for **
 
 | | |
 |:---:|:---:|
-| ![The start page with a small garden, the panda and the button „Los geht's“](docs/media/screenshots/start.png) | ![The two learning paths as cards above the garden way of path 1](docs/media/screenshots/learning-path.png) |
-| **Start page** – one button leads to the next level | **Learning path** – 63 levels as a garden way |
+| ![The start page with a small garden, the panda and the button „Los geht's“](docs/media/screenshots/start.png) | ![The three learning paths as cards with their difficulty above the garden way of path 1](docs/media/screenshots/learning-path.png) |
+| **Start page** – one button leads to the next level | **Learning path** – 86 levels as a garden way |
 | ![A program with four states as a state diagram](docs/media/screenshots/state-diagram.png) | ![A solved maze level with the „Super, geschafft!“ panel](docs/media/screenshots/level-solved.png) |
 | **State diagram** – the same program as the table | **Solved** – all test gardens passed, on to the next level |
 | ![The sandbox with tools to design a garden and an empty program](docs/media/screenshots/sandbox.png) | <img src="docs/media/screenshots/phone.png" width="260" alt="Pandomat on a phone: the debugger tab with the garden in the middle of a run"> |
@@ -90,7 +100,7 @@ TypeScript, React and Vite as a progressive web app; the garden is drawn with Pi
 - **Objects:** the panda; „Bambus“ (bamboo) to pick up and put down, which may lie under the panda or a bonsai; rocks, which are fixed; **bonsai in a pot**, which the panda pushes. Huts, ponds or lanterns are decoration only.
 - **Sensors:** rock in front / left / right, bonsai in front, on bamboo, and „Bambus?“ (which kind of bamboo). Each state selects the sensors it needs, at most five.
 - **Actions:** step, turn left, turn right, pick bamboo, place bamboo – no inventory and no limited supply. A rule runs 0–20 actions as one atomic step; a level may allow only one.
-- **Programs** are deterministic Mealy automata; **acceptors** are their restricted form that read a row of flowers and answer yes or no.
+- **Programs** are deterministic Mealy automata; **acceptors** are their restricted form that read a row of flowers and answer yes or no. In path 3 an acceptor may have several next states for one symbol and jumps without reading (NFAs and ε-NFAs); it says yes if at least one run ends in a yes state.
 - **Levels** check one program against all their test gardens; every built-in level ships a reference solution that CI runs.
 
 The full rules: [`game-semantics.md`](docs/specification/game-semantics.md) and the binding [product decisions](docs/specification/accepted-product-decisions.md).

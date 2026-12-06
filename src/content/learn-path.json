@@ -2,6 +2,7 @@
   "paths": [
     {
       "id": "pfad-1",
+      "difficulty": 1,
       "title": "Panda-Programme",
       "intro": "Erst steuerst du den Panda selbst, dann schreibst du Programme: Sensoren, Zustände und am Ende Labyrinthe.",
       "chapters": ["kennenlernen", "erste-programme", "blueten", "bonsai", "wege", "merken", "labyrinthe"],
@@ -12,12 +13,24 @@
     },
     {
       "id": "pfad-2",
+      "difficulty": 2,
       "title": "Panda-Profi",
       "intro": "Eine Aktion pro Regel, dann Wörter und Sprachen: Der Panda liest ein Beet und sagt Ja oder Nein.",
       "chapters": ["eine-aktion", "woerter", "bunte-beete"],
       "done": {
         "title": "Du bist ein Panda-Profi!",
         "text": "Von einer Aktion pro Regel bis zu bunten Beeten: Dein Panda liest Wörter und sagt Ja oder Nein."
+      }
+    },
+    {
+      "id": "pfad-3",
+      "difficulty": 3,
+      "title": "Panda-Meister",
+      "intro": "Mehrere Läufe, mehrere Folgezustände und Sprünge ohne Lesen: Ein Automat kann in mehreren Zuständen gleichzeitig sein.",
+      "chapters": ["mehrere-laeufe", "mehrere-folgezustaende", "umwandeln", "spruenge", "spruenge-entfernen"],
+      "done": {
+        "title": "Du bist ein Panda-Meister!",
+        "text": "Du verfolgst viele Läufe auf einmal, baust Automaten mit mehreren Folgezuständen und Sprüngen und wandelst sie um."
       }
     }
   ],
@@ -323,6 +336,122 @@
         },
         {
           "levelId": "L46-zwei-mal-gerade",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "mehrere-laeufe",
+      "title": "Mehrere Läufe",
+      "intro": "Ein Zustand hat bei Bambus zwei Regeln. Welcher Lauf führt zum Ja?",
+      "levels": [
+        {
+          "levelId": "L64-finde-einen-lauf",
+          "concepts": ["mehrere-folgezustaende", "lauf-zum-ja", "selbst-waehlen"]
+        },
+        {
+          "levelId": "L65-gibt-es-einen-lauf",
+          "concepts": ["lauf-tabelle"]
+        },
+        {
+          "levelId": "L66-alle-laeufe",
+          "concepts": ["mehrere-zustaende"]
+        },
+        {
+          "levelId": "L67-in-welchen-zustaenden",
+          "concepts": ["kein-zustand-mehr"]
+        },
+        {
+          "levelId": "L68-wie-viele-laeufe",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "mehrere-folgezustaende",
+      "title": "Mehrere Folgezustände",
+      "intro": "Jetzt baust du selbst Automaten mit mehreren Folgezuständen.",
+      "levels": [
+        {
+          "levelId": "L69-das-vorletzte-zeichen"
+        },
+        {
+          "levelId": "L70-bambus-luecke-bambus"
+        },
+        {
+          "levelId": "L71-endet-mit-luecke-bambus"
+        },
+        {
+          "levelId": "L72-das-drittletzte-zeichen",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "umwandeln",
+      "title": "Umwandeln",
+      "intro": "Zu jedem Automaten mit mehreren Folgezuständen gibt es einen mit nur einer Regel je Zeichen.",
+      "levels": [
+        {
+          "levelId": "L73-zwei-automaten-eine-sprache"
+        },
+        {
+          "levelId": "L74-aus-mengen-werden-zustaende",
+          "concepts": ["zustandsmenge", "umwandeln"]
+        },
+        {
+          "levelId": "L75-selbst-umwandeln"
+        },
+        {
+          "levelId": "L76-die-leere-menge",
+          "concepts": ["leere-menge"]
+        },
+        {
+          "levelId": "L77-acht-zustaende",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "spruenge",
+      "title": "Sprünge ohne Lesen",
+      "intro": "Ein Sprung wechselt den Zustand, ohne ein Zeichen zu lesen. So klebst du Automaten zusammen.",
+      "levels": [
+        {
+          "levelId": "L78-erst-luecken-dann-bambus",
+          "concepts": ["sprung"]
+        },
+        {
+          "levelId": "L79-entweder-oder"
+        },
+        {
+          "levelId": "L80-erst-das-eine-dann-das-andere"
+        },
+        {
+          "levelId": "L81-immer-wieder-von-vorn",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "spruenge-entfernen",
+      "title": "Sprünge entfernen",
+      "intro": "Zu jedem Automaten mit Sprüngen gibt es einen ohne Sprünge. Er sagt bei jedem Wort dasselbe.",
+      "levels": [
+        {
+          "levelId": "L82-wohin-ohne-lesen"
+        },
+        {
+          "levelId": "L83-ohne-spruenge"
+        },
+        {
+          "levelId": "L84-entweder-oder-ohne-spruenge"
+        },
+        {
+          "levelId": "L85-hintereinander-ohne-spruenge"
+        },
+        {
+          "levelId": "L86-direkt-zum-dea",
           "optional": true
         }
       ]

@@ -250,5 +250,97 @@
   "retell/L63-gleich-oder-verschieden": {
     "text": "Find a word where Mia and Ben give different answers. Or say that there isn’t one.",
     "source": "0b631551"
+  },
+  "retell/L64-finde-einen-lauf": {
+    "text": "At every bamboo in A, choose: A or B? At the end the run should stand in C. You need that for both words.",
+    "source": "05a22fd0"
+  },
+  "retell/L65-gibt-es-einen-lauf": {
+    "text": "Say Yes or No for every word. Yes if a run ends in C. No if none makes it.",
+    "source": "dc6969b0"
+  },
+  "retell/L66-alle-laeufe": {
+    "text": "Open the table of runs. Count the runs and read off in which states they are.",
+    "source": "b1de71be"
+  },
+  "retell/L67-in-welchen-zustaenden": {
+    "text": "Follow all states at once. Which are they after the symbol? Yes or No at the end?",
+    "source": "5e97def1"
+  },
+  "retell/L68-wie-viele-laeufe": {
+    "text": "Count the runs for four bamboos. And count the states.",
+    "source": "672aa2e1"
+  },
+  "retell/L69-das-vorletzte-zeichen": {
+    "text": "Yes if a bamboo stands second to last. Use two rules for bamboo.",
+    "source": "28fe3df5"
+  },
+  "retell/L70-bambus-luecke-bambus": {
+    "text": "Yes if the word contains “bamboo, gap, bamboo” somewhere.",
+    "source": "f1c1f7df"
+  },
+  "retell/L71-endet-mit-luecke-bambus": {
+    "text": "Yes if the last two symbols are gap and bamboo.",
+    "source": "27d02c6f"
+  },
+  "retell/L72-das-drittletzte-zeichen": {
+    "text": "Yes if a bamboo stands third to last.",
+    "source": "0f357139"
+  },
+  "retell/L73-zwei-automaten-eine-sprache": {
+    "text": "Do Mia and Ben say the same for every word? Look for a word on which they answer differently.",
+    "source": "886f6f19"
+  },
+  "retell/L74-aus-mengen-werden-zustaende": {
+    "text": "Rebuild the given automaton with one rule per symbol. Follow the guide.",
+    "source": "104bb0c7"
+  },
+  "retell/L75-selbst-umwandeln": {
+    "text": "Convert the given automaton. Each set of states becomes a state.",
+    "source": "da5bb574"
+  },
+  "retell/L76-die-leere-menge": {
+    "text": "Convert the given automaton. The empty set becomes a trap.",
+    "source": "69f6d0d5"
+  },
+  "retell/L77-acht-zustaende": {
+    "text": "Convert the given automaton. It becomes eight states.",
+    "source": "54eff913"
+  },
+  "retell/L78-erst-luecken-dann-bambus": {
+    "text": "First gaps, then bamboo: build two states and a jump between them. Follow the guide.",
+    "source": "b94ddce6"
+  },
+  "retell/L79-entweder-oder": {
+    "text": "Yes for only bamboo or for an even number of bamboos. The start jumps to both automata.",
+    "source": "ab34602a"
+  },
+  "retell/L80-erst-das-eine-dann-das-andere": {
+    "text": "First an even number of bamboos, then only bamboo. A jump leads from the first automaton to the second.",
+    "source": "41ae1702"
+  },
+  "retell/L81-immer-wieder-von-vorn": {
+    "text": "Yes for pieces “bamboo, gap” only. A jump leads back to the start.",
+    "source": "cceb796c"
+  },
+  "retell/L82-wohin-ohne-lesen": {
+    "text": "Predict in which states the automaton is. Think of the jumps at the start.",
+    "source": "8502e5d1"
+  },
+  "retell/L83-ohne-spruenge": {
+    "text": "Rebuild the given automaton without a jump. Follow the guide.",
+    "source": "8e6292e1"
+  },
+  "retell/L84-entweder-oder-ohne-spruenge": {
+    "text": "Rebuild the given automaton without jumps. Start gets the rules of the states it jumps to.",
+    "source": "57aa49df"
+  },
+  "retell/L85-hintereinander-ohne-spruenge": {
+    "text": "Rebuild the given automaton without jumps. The Yes moves over the jump.",
+    "source": "30f4b8cb"
+  },
+  "retell/L86-direkt-zum-dea": {
+    "text": "Build an automaton with one rule per symbol. Each set with its jumps becomes a state.",
+    "source": "a0026af0"
   }
 }

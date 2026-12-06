@@ -1,5 +1,6 @@
 // Transition table (requirements §E): the same automaton as the graph, fully keyboard accessible.
 import { Fragment, useEffect, useId, useRef, useState } from 'react'
+import type { RunMarks } from '../../state/runs'
 import type { Automaton, AutomatonState, WordSymbol } from '../../core/types'
 import { t } from '../../i18n'
 import type { ProgramEditorStoreApi } from '../../state/hooks'
@@ -41,6 +42,10 @@ export interface ActiveMarks {
   readonly endOfWord?: boolean | undefined
   /** Acceptors „Ohne Falle“: a rule of the active state said „Nein“ (PD-076). */
   readonly noRule?: boolean | undefined
+  /** Nondeterministic acceptors (PD-079): the current states, rules taken, lit path and choices. */
+  readonly runs?: RunMarks | undefined
+  /** „Selbst wählen“: takes the chosen rule or jump as the next step (table row, graph arrow). */
+  readonly choose?: ((transitionId: string) => void) | undefined
 }
 
 /**

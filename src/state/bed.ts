@@ -3,20 +3,24 @@
 import { createStore, type StoreApi } from 'zustand/vanilla'
 import { normalizeAlphabet, stageOfTrap, trapOfStage, type AcceptorContext } from '../core/acceptor'
 import { LIMITS } from '../core/limits'
-import type { AcceptorStage, AcceptorTrap, Word, WordSymbol } from '../core/types'
+import type { AcceptorStage, AcceptorTrap, Nondeterminism, Word, WordSymbol } from '../core/types'
 
 export interface BedState {
   readonly word: Word
   readonly alphabet: readonly WordSymbol[]
   readonly stage: AcceptorStage
+  /** Several next states or jumps (PD-079); always „Ohne Falle“. Missing: one next state per symbol. */
+  readonly nondeterminism?: Nondeterminism
 }
 
 export interface BedActions {
   setWord(word: Word): void
   /** Blossom kinds besides „Lücke“ (`none`); symbols outside the new alphabet are removed from the word. */
   setAlphabet(kinds: readonly WordSymbol[]): void
-  /** „Mit Falle“ or „Ohne Falle“ (PD-076). */
+  /** „Mit Falle“ or „Ohne Falle“ (PD-076); not with several next states, which are „Ohne Falle“. */
   setTrap(trap: AcceptorTrap): void
+  /** Several next states, also with jumps, or one next state per symbol (`undefined`, PD-079). */
+  setNondeterminism(nondeterminism: Nondeterminism | undefined): void
 }
 
 export type BedStore = BedState & BedActions
@@ -38,7 +42,17 @@ export function createBedStore(initial: BedState = DEFAULT_BED): StoreApi<BedSto
       set({ alphabet, word: get().word.filter((s) => alphabet.includes(s)) })
     },
     setTrap: (trap) => {
-      set({ stage: stageOfTrap(trap) })
+      if (get().nondeterminism === undefined) set({ stage: stageOfTrap(trap) })
+    },
+    setNondeterminism: (nondeterminism) => {
+      if (nondeterminism === undefined) {
+        // The field disappears, so a saved project stays a plain acceptor.
+        const next: { -readonly [K in keyof BedStore]: BedStore[K] } = { ...get() }
+        delete next.nondeterminism
+        set(next, true)
+        return
+      }
+      set({ nondeterminism, stage: stageOfTrap('optional') })
     },
   }))
 }
@@ -46,4 +60,5 @@ export function createBedStore(initial: BedState = DEFAULT_BED): StoreApi<BedSto
 export const bedContext = (s: BedState): AcceptorContext => ({
   alphabet: s.alphabet,
   trap: trapOfStage(s.stage),
+  ...(s.nondeterminism === undefined ? {} : { nondeterminism: s.nondeterminism }),
 })

@@ -235,6 +235,10 @@
       "title": "Kein Stopp im Akzeptor",
       "detail": "Ein Akzeptor hält nicht mit „Stopp“ an. Er liest das Wort bis zum Ende."
     },
+    "JUMP_NOT_ALLOWED": {
+      "title": "Sprung hier nicht erlaubt",
+      "detail": "Eine Regel „— ohne Lesen“ wechselt den Zustand, ohne ein Zeichen zu lesen. Das ist hier nicht erlaubt. Wähle ein Zeichen für die Regel."
+    },
     "ACCEPTING_ON_MEALY": {
       "title": "Ja-Zustand nur im Akzeptor",
       "detail": "Nur Akzeptoren haben Ja-Zustände. Dieser Zustand gehört zu einem gewöhnlichen Programm."
@@ -330,7 +334,7 @@
     "worldEditorLink": "Sandbox öffnen",
     "unknownRoute": "Diese Seite gibt es nicht. Du bist wieder auf der Startseite.",
     "learnHeading": "Lernen",
-    "learnText": "Zwei Gartenwege, Level für Level: In Pfad 1 steuerst und programmierst du den Panda, in Pfad 2 lernst du, was Automaten alles können. Tipps helfen, wenn du nicht weiterkommst.",
+    "learnText": "Drei Gartenwege, Level für Level: In Pfad 1 steuerst und programmierst du den Panda, in Pfad 2 lernst du, was Automaten alles können, in Pfad 3 ist ein Automat in mehreren Zuständen gleichzeitig. Tipps helfen, wenn du nicht weiterkommst.",
     "learnLink": "Lernpfad öffnen",
     "continue": "Weiterspielen: Level {n} „{title}“",
     "start": "Los geht's: Level {n} „{title}“",
@@ -720,6 +724,7 @@
       "continue": "Baue weiter (Programm aus einem früheren Level)",
       "predict": "Was passiert? (vorhersagen)",
       "distinguish": "Gleich oder verschieden? (zwei Akzeptoren)",
+      "findRun": "Lauf finden (einen Lauf zum Ja suchen)",
       "startProgram": "Startprogramm",
       "givenProgram": "Gegebenes Programm",
       "programN": "Automat {n}",
@@ -734,10 +739,15 @@
       "lockState": "Zustand „{state}“ sperren",
       "maxStates": "Höchstens so viele Zustände (leer: keine Grenze)",
       "offerSplit": "„In Einzelschritte aufteilen“ anbieten",
+      "tryRuns": "Läufe schon beim Antworten ausprobieren (der Debugger ist offen)",
+      "given": "Gegebener Automat (steht neben der Aufgabe, zum Umwandeln)",
+      "givenNone": "Ohne gegebenen Automaten.",
+      "removeGiven": "Gegebenen Automaten entfernen",
       "questions": "Fragen",
       "questionKind": "Art der Frage {n}",
       "questionWorld": "Testgarten oder Wort von Frage {n}",
       "questionStep": "Schritt von Frage {n}",
+      "questionSymbols": "Gelesene Zeichen bei Frage {n}",
       "answer": "Antwort: {answer}",
       "addQuestion": "Frage hinzufügen",
       "removeQuestion": "Frage {n} entfernen",
@@ -755,13 +765,15 @@
         "blossomsLeft": "Bambusse am Ende",
         "failingWorld": "Welche Testgärten scheitern?",
         "verdict": "Was sagt der Automat?",
-        "belongs": "Gehört das Wort zur Sprache?"
+        "belongs": "Gehört das Wort zur Sprache?",
+        "statesAfter": "In welchen Zuständen sind die Läufe?",
+        "runCount": "Wie viele Läufe gibt es?"
       }
     }
   },
   "learn": {
     "heading": "Lernen",
-    "intro": "Zwei Lernpfade führen durch den Garten: Pfad 1 ist der Anfang, Pfad 2 kommt am besten danach. Vor neuen Dingen steht eine Einführung mit Buch-Symbol, danach kommt das Level mit der Aufgabe. Abzweigungen mit Puzzleteil sind freiwillige Knobel-Level. Alle Level sind jederzeit offen.",
+    "intro": "Drei Lernpfade führen durch den Garten, jeder schwerer als der davor: Pfad 1 ist der Anfang, Pfad 2 und Pfad 3 kommen am besten danach. Vor neuen Dingen steht eine Einführung mit Buch-Symbol, danach kommt das Level mit der Aufgabe. Abzweigungen mit Puzzleteil sind freiwillige Knobel-Level. Alle Level sind jederzeit offen.",
     "restartIntro": "Rundgang: So funktioniert die Hilfe",
     "pathHeading": "Pfad {n}: {title}",
     "legend": {
@@ -883,7 +895,20 @@
       "meta": "{chapters} Kapitel · {levels} Level · {knobel} Knobel-Level",
       "progress": "{done} von {total} geschafft",
       "done": "Geschafft ✓",
-      "hint": "Am besten nach Pfad {n}"
+      "hint": "Am besten nach Pfad {n}",
+      "difficultyLabel": "Schwierigkeit:",
+      "difficulty": {
+        "1": "Einstieg",
+        "2": "Fortgeschritten",
+        "3": "Meisterklasse"
+      },
+      "proNote": "Die Meisterklasse: Das lernen viele erst in der Oberstufe oder im Studium. Wenn es schwer ist, ist das ganz normal."
+    },
+    "pathNotice": {
+      "title": "Pfad {n} ist die schwerste Strecke",
+      "text": "Hier ist ein Automat in mehreren Zuständen gleichzeitig. Das lernen viele erst in der Oberstufe oder im Studium. Am besten schaffst du vorher Pfad {before}.",
+      "look": "Trotzdem anschauen",
+      "back": "Zu Pfad {before}"
     },
     "pathDone": {
       "eyebrow": "Pfad {n} „{title}“ geschafft",
@@ -1173,7 +1198,19 @@
       "missing": "– fehlt noch",
       "readRuleEnd": "So liest du einen Zustand: Steht der Panda in diesem Zustand auf einem Zeichen, geht er weiter mit dem gewählten Zustand. Ist das Wort zu Ende, gilt, was beim Wortende steht.",
       "no": "✕ Nein (sofort)",
-      "noSeparator": "──────────"
+      "noSeparator": "──────────",
+      "readRuleSeveral": "Hier darf es für ein Zeichen mehrere Regeln geben: Der Automat geht dann mit allen Folgezuständen weiter.",
+      "readRuleJumps": "Ein Sprung ohne Lesen wechselt den Zustand, ohne ein Zeichen zu lesen.",
+      "noRun": "✕ keine Regel – der Lauf endet",
+      "jump": "Sprung",
+      "jumpFor": "Sprung ohne Lesen in „{state}“",
+      "noJump": "✕ Sprung löschen",
+      "addRule": "Regel",
+      "addRuleFor": "Neue Regel in „{state}“",
+      "addRuleRead": "Liest",
+      "addRuleTarget": "Folgezustand",
+      "pickTarget": "– wählen –",
+      "cancel": "Abbrechen"
     },
     "trap": {
       "needed": "Noch ohne Regel: {n}. Eine Falle fängt alle diese Fälle auf.",
@@ -1185,23 +1222,30 @@
       "noAction": "keine",
       "symbolColumn": "Zeichen",
       "endRow": "Wortende",
-      "endSymbol": "Ende"
+      "endSymbol": "Ende",
+      "jumpSymbol": "— ohne Lesen"
     },
     "graph": {
       "endToggle": "Wortende in „{state}“: {value}. Umschalten",
       "edge": "Pfeil bei {symbols}",
       "no": "Nein",
-      "noEdge": "Pfeil bei {symbols} zu Nein"
+      "noEdge": "Pfeil bei {symbols} zu Nein",
+      "jump": "—",
+      "jumpEdge": "Pfeil: Sprung ohne Lesen"
     },
     "emptyWordShort": "leeres Wort",
     "wordBar": {
       "label": "Wort im Beet",
       "end": "Ende",
-      "status": "Wort: {word}. Gelesen: {read} von {total} Zeichen. Zustand: {state}."
+      "status": "Wort: {word}. Gelesen: {read} von {total} Zeichen. Zustand: {state}.",
+      "statusRuns": "Wort: {word}. Gelesen: {read} von {total} Zeichen. {line}.",
+      "statusIdle": "Wort: {word}. Gelesen: {read} von {total} Zeichen."
     },
     "words": {
       "heading": "Beispielwörter",
-      "expected": "soll: {verdict}"
+      "expected": "soll: {verdict}",
+      "findRun": "Lauf zum Ja finden",
+      "runFound": "Lauf zum Ja gefunden"
     },
     "ownWord": {
       "summary": "Eigenes Wort testen",
@@ -1238,6 +1282,7 @@
       "alphabet": "Zeichen im Beet",
       "alphabetBlossom": "Lücke und Bambus",
       "alphabetColours": "Lücke, grün und golden",
+      "runView": "Ansicht der Läufe am Anfang",
       "notation": "Schreibweise der Sprache (nur zur Anzeige)",
       "wordsHeading": "Beispielwörter ({count} von höchstens {max})",
       "expectedFor": "Erwartetes Urteil für Wort {n}",
@@ -1281,7 +1326,12 @@
     "rule": {
       "label": "Nein sagen",
       "required": "Mit Falle",
-      "optional": "Ohne Falle („Nein“ als Folgezustand)"
+      "optional": "Ohne Falle („Nein“ als Folgezustand)",
+      "kinds": "Art des Automaten",
+      "deterministic": "Ein Folgezustand je Zeichen",
+      "nextStates": "Mehrere Folgezustände",
+      "jumps": "Mehrere Folgezustände und Sprünge ohne Lesen",
+      "trapFixed": "Mit mehreren Folgezuständen gilt „Ohne Falle“."
     },
     "news": {
       "heading": "Neu in diesem Level",
@@ -1479,7 +1529,8 @@
         "good": "Gut",
         "trap": "Falle",
         "stateColumn": "Zustand"
-      }
+      },
+      "runsCaption": "Alle Läufe für „{word}“"
     },
     "eyebrowInPath": "Einführung vor Level {n} in Pfad {path}"
   },
@@ -1550,7 +1601,8 @@
       "fix": "Finde den Fehler",
       "complete": "Ergänze das Programm",
       "continue": "Baue weiter",
-      "distinguish": "Gleich oder verschieden?"
+      "distinguish": "Gleich oder verschieden?",
+      "findRun": "Lauf finden"
     },
     "banner": {
       "fix": "Dieses Programm hat einen Fehler. Finde ihn und repariere ihn!",
@@ -1601,7 +1653,10 @@
       "blossomsLeft": "Wie viele Bambusse stehen am Ende in „{world}“?",
       "failingWorld": "In welchen Testgärten scheitert das Programm?",
       "verdict": "Was sagt der Automat zum Wort „{word}“?",
-      "belongs": "Gehört das Wort „{word}“ zur Sprache?"
+      "belongs": "Gehört das Wort „{word}“ zur Sprache?",
+      "statesAfter": "In welchen Zuständen sind die Läufe, nachdem der Automat {step} Zeichen von „{word}“ gelesen hat?",
+      "statesAtStart": "In welchen Zuständen sind die Läufe am Anfang von „{word}“, bevor der Automat liest?",
+      "runCount": "Wie viele Läufe gibt es für das Wort „{word}“?"
     },
     "choose": "– wählen –",
     "pickHint": "Tippe im Garten auf das Feld.",
@@ -1631,7 +1686,8 @@
     "debug": "Im Debugger ansehen",
     "summary": "{passed} von {total} Fragen richtig",
     "summaryHeading": "Deine Antworten",
-    "runLocked": "Erst überlegen, dann zuschauen: Beantworte alle Fragen und drück „Prüfen“. Oder wähle „Ich weiß es nicht – zeig es mir“."
+    "runLocked": "Erst überlegen, dann zuschauen: Beantworte alle Fragen und drück „Prüfen“. Oder wähle „Ich weiß es nicht – zeig es mir“.",
+    "noState": "Kein Zustand"
   },
   "distinguish": {
     "heading": "Zwei Automaten vergleichen",
@@ -1651,5 +1707,76 @@
     "wrongSameEmpty": "Nicht ganz. Schon beim leeren Wort antworten sie verschieden.",
     "summaryOpen": "Noch keine richtige Antwort.",
     "summaryDone": "Richtig beantwortet."
+  },
+  "given": {
+    "heading": "Gegebener Automat",
+    "note": "Nur zum Lesen. Dein Automat soll bei jedem Wort dasselbe sagen.",
+    "views": "Darstellung des gegebenen Automaten"
+  },
+  "runs": {
+    "and": "{first} und {last}",
+    "or": "{first} oder {last}",
+    "arrow": "{from} → {to}",
+    "view": {
+      "label": "Läufe",
+      "choose": "Selbst wählen",
+      "all": "Alle Läufe",
+      "lockedChoose": "Probiere die Läufe selbst. „Alle Läufe“ gibt es nach „Prüfen“.",
+      "lockedAll": "„Selbst wählen“ gibt es nach „Prüfen“."
+    },
+    "log": {
+      "start": "Der Automat startet in {state}. Drück „Einzelschritt“.",
+      "startJumps": "Der Automat startet in {state} und springt ohne Lesen weiter. Zustände: {states}.",
+      "read": "{symbol} gelesen: {moves}. Zustände: {states}.",
+      "readNone": "{symbol} gelesen: {moves}. Kein Zustand mehr.",
+      "move": "{from} → {to}",
+      "dropped": "{state} → keine Regel, {state} fällt weg",
+      "jumps": "Sprünge ohne Lesen: {jumps}. Zustände: {states}.",
+      "chosenRead": "{symbol} gelesen: {from} → {to}.",
+      "chosenJump": "Sprung ohne Lesen: {from} → {to}."
+    },
+    "choice": {
+      "label": "Wähle, wie der Lauf weitergeht",
+      "question": "{symbol} gelesen. Weiter mit {options}?",
+      "questionJump": "Wie geht der Lauf weiter: {options}?",
+      "questionEnd": "Das Wort ist zu Ende. Springen oder hier enden?",
+      "rule": "Weiter mit {state}",
+      "jump": "Sprung nach {state}",
+      "end": "Hier enden",
+      "badge": "wählen",
+      "orWith": "{first} oder mit {last}"
+    },
+    "verdict": {
+      "allYes": "Ja – ein Lauf endet im Ja-Zustand {state}: {run}.",
+      "allNo": "Nein – kein Lauf endet in einem Ja-Zustand.",
+      "noStateLeft": "Kein Zustand mehr – Nein. Alle Läufe sind vorher zu Ende.",
+      "chosenYes": "Dieser Lauf endet im Ja-Zustand {state} – Ja! Lauf: {run}",
+      "chosenNo": "Dieser Lauf endet in {state}, nicht im Ja-Zustand. Vielleicht schafft es ein anderer? Geh mit „Schritt zurück“ zur letzten Wahl.",
+      "chosenOver": "Dieser Lauf ist zu Ende: {state} hat keine Regel für {symbol}. Vielleicht schafft es ein anderer?"
+    },
+    "stateLine": {
+      "set": "Zustände: {states}",
+      "none": "Kein Zustand mehr",
+      "chosen": "Zustand: {state} · Lauf: {run}",
+      "chosenOver": "Zustand: keiner · Lauf: {run}, zu Ende"
+    },
+    "table": {
+      "heading": "Lauf-Tabelle",
+      "toggle": "Lauf-Tabelle",
+      "region": "Lauf-Tabelle, seitlich verschiebbar",
+      "run": "Lauf",
+      "start": "Start",
+      "column": "{n}. {symbol}",
+      "sets": "Zustände",
+      "over": "zu Ende",
+      "noState": "–",
+      "yes": "{state} ✓",
+      "tried": "Läufe probiert: {tried} von {total}",
+      "all": "Alle {total} Läufe · bis Zeichen {step}",
+      "first": "… und {n} weitere Läufe",
+      "many": "… und mehr als {n} weitere Läufe",
+      "empty": "Noch kein Lauf probiert. Jeder Lauf, den du zu Ende spielst, kommt hier hinein.",
+      "manyTotal": "Mehr als {total} Läufe · bis Zeichen {step}"
+    }
   }
 }

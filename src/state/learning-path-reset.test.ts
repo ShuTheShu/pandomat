@@ -15,6 +15,7 @@ import {
   ruleViews,
 } from './hooks'
 import { lessonSeen, levelsWithLesson, markLessonSeen } from './lessons'
+import { markPathNoticeSeen, pathNoticeSeen } from './path-notice'
 import { markProgramHelpSeen, programHelpSeen } from './program-help'
 import { emptyProgram, projectDocument } from './projects'
 
@@ -56,6 +57,7 @@ function learnAndConfigure(): { customLevelId: string } {
   markProgramHelpSeen('acceptor')
   markLessonSeen(firstLesson)
   markGuideBarIntroSeen()
+  markPathNoticeSeen('pfad-3')
   outfit().getState().setOutfit('knight')
   ruleViews().getState().hide('sensors')
   motion().getState().setReduceMotion(true)
@@ -70,7 +72,7 @@ describe('Lernpfad zurücksetzen', () => {
     expect(Object.keys(projectLibrary().getState().projects)).toEqual(['sandbox'])
   })
 
-  it('shows the tour, both program helps, the introductions and the guide bar explanation again', async () => {
+  it('shows the tour, both program helps, the introductions and the guide bar explanation and the „Meisterklasse“ notice again', async () => {
     learnAndConfigure()
     await resetLearningPath()
     expect(onboarding().getState().active).toBe(true)
@@ -78,6 +80,7 @@ describe('Lernpfad zurücksetzen', () => {
     expect(programHelpSeen('acceptor')).toBe(false)
     expect(lessonSeen(firstLesson)).toBe(false)
     expect(guideBarIntroSeen()).toBe(false)
+    expect(pathNoticeSeen('pfad-3')).toBe(false)
   })
 
   it('keeps own levels, the outfit, hidden rule views and „Bewegung reduzieren“', async () => {

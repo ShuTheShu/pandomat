@@ -36,4 +36,23 @@ describe('bed store', () => {
       'required',
     )
   })
+
+  it('several next states or jumps fix „Ohne Falle“; a deterministic bed drops the field (PD-079)', () => {
+    const bed = createBedStore()
+    bed.getState().setNondeterminism('jumps')
+    expect(bed.getState().stage).toBe('classic')
+    expect(bedContext(bed.getState())).toEqual({
+      alphabet: ['none', 'pink'],
+      trap: 'optional',
+      nondeterminism: 'jumps',
+    })
+    // The level rule cannot change while the automaton is nondeterministic.
+    bed.getState().setTrap('required')
+    expect(bed.getState().stage).toBe('classic')
+    bed.getState().setNondeterminism(undefined)
+    expect('nondeterminism' in bed.getState()).toBe(false)
+    expect(bedContext(bed.getState())).toEqual({ alphabet: ['none', 'pink'], trap: 'optional' })
+    bed.getState().setTrap('required')
+    expect(bed.getState().stage).toBe('explicit')
+  })
 })

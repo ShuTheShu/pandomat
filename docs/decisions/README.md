@@ -43,7 +43,7 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 037 | [At most one action per rule](ADR-037-one-action-per-rule-and-unambiguous-tasks.md) | Superseded by ADR-091 |
 | 038 | [Scrolling the page takes precedence over zooming world and diagram](ADR-038-scroll-zoom-debugger-dock-path-and-help.md) | Accepted |
 | 039 | [Automatic layout of the state diagram](ADR-039-automatic-graph-layout.md) | Accepted |
-| 040 | [The acceptor is a restricted automaton of the same engine](ADR-040-acceptors-help-stages-and-blossom-kinds.md) | Accepted |
+| 040 | [The acceptor is a restricted automaton of the same engine](ADR-040-acceptors-help-stages-and-blossom-kinds.md) | Accepted, amended by ADR-135 |
 | 041 | [Step-by-step guides that check the program and follow the run](ADR-041-step-by-step-guides.md) | Accepted (amended by ADR-123) |
 | 042 | [Local profiles – one IndexedDB database per profile](ADR-042-local-profiles.md) | Accepted |
 | 043 | [„Level neu beginnen“ (Restart level) resets one level as if it had never been opened](ADR-043-help-while-testing-and-level-restart.md) | Accepted |
@@ -102,7 +102,7 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 096 | [Start programs and edit locks](ADR-096-start-programs-and-edit-locks.md) | Accepted |
 | 097 | [Start from the program of a previous level](ADR-097-start-from-a-previous-level.md) | Accepted |
 | 098 | [Predictions with computed answers and proven cycles](ADR-098-predictions-with-computed-answers.md) | Accepted (amended by ADR-104) |
-| 099 | [Equivalence check for two acceptors](ADR-099-acceptor-equivalence-check.md) | Accepted |
+| 099 | [Equivalence check for two acceptors](ADR-099-acceptor-equivalence-check.md) | Accepted, amended by ADR-135 |
 | 100 | [Task type separate from the level mode; optional fields in schema v1](ADR-100-task-type-separate-from-mode.md) | Accepted |
 | 101 | [State limit and split tool as level options](ADR-101-state-limit-and-split-tool-as-level-options.md) | Accepted |
 | 102 | [Learn flow after tester feedback – page kinds, scroll position, optional guides and demo, task on top](ADR-102-learn-flow-after-tester-feedback.md) | Accepted |
@@ -136,8 +136,9 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 130 | [Garden style as a device preference, dressed after the layout per level](ADR-130-garden-style-as-device-preference.md) | Accepted, amended by ADR-131 |
 | 131 | [Ground decoration in themed patches on a jittered grid](ADR-131-ground-decoration-in-themed-patches.md) | Accepted |
 | 132 | [Acceptor rules in two views, chosen in the acceptor help store](ADR-132-acceptor-rule-views.md) | Accepted, amended by ADR-133 |
-| 133 | [Three rule views in a profile store, and the level rule „Mit Falle“ / „Ohne Falle“](ADR-133-acceptor-views-and-level-rule.md) | Accepted |
+| 133 | [Three rule views in a profile store, and the level rule „Mit Falle“ / „Ohne Falle“](ADR-133-acceptor-views-and-level-rule.md) | Accepted, amended by ADR-135 |
 | 134 | [Two learning paths in `learn-path.json`, numbered and ended per path](ADR-134-two-learning-paths.md) | Accepted |
+| 135 | [Nondeterministic acceptors as sets of states, with chosen runs as input](ADR-135-nondeterministic-acceptors.md) | Accepted |
 
 ## How to write an ADR
 

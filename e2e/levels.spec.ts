@@ -86,7 +86,7 @@ test('the learning path is a garden path map with chapters, branches and a sugge
   await expect(page.getByRole('heading', { level: 1, name: 'Lernen' })).toBeVisible()
   // The section is located by its heading, not getByRole('region'): in Playwright's Firefox build a
   // region role query followed by axe on this page crashed the content process (progress.md, M5).
-  // Two paths (PD-078): the map shows path 1 until a card chooses path 2.
+  // Paths (PD-078): the map shows path 1 until a card chooses another path.
   const pathSection = (name: string) =>
     page.locator('section', { has: page.getByRole('heading', { level: 2, name }) })
   const path = pathSection('Pfad 1: Panda-Programme')
@@ -121,6 +121,33 @@ test('the learning path is a garden path map with chapters, branches and a sugge
   )
   await expect(station(page, 'Kehrtwende in Einzelschritten')).toHaveAccessibleName(/^Level 1: Kehrtwende/)
   await expectAccessible(page, 'learn list, path 2')
+  // Path 3 „Panda-Meister“ (PD-079): several runs and several next states.
+  const meister = choice.getByRole('button', { name: /Panda-Meister/ })
+  await expect(meister).toContainText('Am besten nach Pfad 2')
+  // How hard each path is (PD-080): bamboo stalks with a word, an honest note on the „Meisterklasse“ path.
+  await expect(choice.getByRole('button', { name: /Panda-Programme/ })).toContainText(
+    'Schwierigkeit: Einstieg',
+  )
+  await expect(choice.getByRole('button', { name: /Panda-Profi/ })).toContainText(
+    'Schwierigkeit: Fortgeschritten',
+  )
+  await expect(meister).toContainText('Schwierigkeit: Meisterklasse')
+  await expect(meister).toContainText('Wenn es schwer ist, ist das ganz normal.')
+  await meister.click()
+  const third = pathSection('Pfad 3: Panda-Meister')
+  // Opened before path 2 is done: a notice, no lock.
+  const notice = page.getByRole('group', { name: 'Pfad 3 ist die schwerste Strecke' })
+  await expect(notice).toContainText('Am besten schaffst du vorher Pfad 2.')
+  await expect(notice.getByRole('button', { name: 'Zu Pfad 2' })).toBeVisible()
+  await expectAccessible(page, 'learn list, path 3 notice')
+  await notice.getByRole('button', { name: 'Trotzdem anschauen' }).click()
+  await expect(notice).toHaveCount(0)
+  await expect(page.getByRole('heading', { level: 2, name: 'Pfad 3: Panda-Meister' })).toBeFocused()
+  await expect(third.locator('.station:not(.is-lesson)')).toHaveCount(23)
+  await expect(third.locator('.station.is-lesson')).toHaveCount(15)
+  await expect(third.getByRole('heading', { level: 3 }).first()).toHaveText('Kapitel 1 Mehrere Läufe')
+  await expect(station(page, 'Finde einen Lauf zum Ja')).toHaveAccessibleName(/^Level 1: Finde einen Lauf/)
+  await expectAccessible(page, 'learn list, path 3')
 })
 
 test('a direct-control level: steer the panda, take back, finish and continue', async ({ page }) => {

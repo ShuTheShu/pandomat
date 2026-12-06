@@ -8,6 +8,7 @@ import {
   addTestCase,
   createLevel,
   setLevelKind,
+  setNondeterminism,
   setTaskChoice,
   type LevelEdit,
 } from '../../core/level-commands'
@@ -401,5 +402,54 @@ describe('TaskEditor: two acceptors (ADR-099)', () => {
     expect(
       within(screen.getByText('Automat 2').closest('.field') ?? document.body).getByText(/Jetzt: 1 Zustände/),
     ).toBeVisible()
+  })
+})
+
+describe('TaskEditor: several runs (PD-079)', () => {
+  afterEach(() => {
+    act(() => {
+      projectLibrary().getState().remove('p-yes')
+    })
+  })
+
+  it('a build task takes over the automaton to convert from a saved project and can remove it', () => {
+    act(() => {
+      projectLibrary()
+        .getState()
+        .upsert(
+          projectDocument({
+            id: 'p-yes',
+            title: 'Mein Akzeptor',
+            program: { automaton: acceptor(true), layout: {} },
+          }),
+        )
+    })
+    const state = renderLive(acceptorLevel, acceptor(true))
+    expect(screen.getByText('Ohne gegebenen Automaten.')).toBeVisible()
+    const pickers = screen.getAllByRole('combobox', { name: /^Programm übernehmen aus/ })
+    fireEvent.change(pickers.at(-1)!, { target: { value: 'p-yes' } })
+    expect(state.level.acceptor?.given).toEqual(acceptor(true))
+    expect(screen.getByText('Jetzt: 1 Zustände, 2 Regeln.')).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: 'Gegebenen Automaten entfernen' }))
+    expect(state.level.acceptor?.given).toBeUndefined()
+  })
+
+  it('a prediction with several runs can keep the debugger open while answering', () => {
+    const predict = setTaskChoice(setNondeterminism(acceptorLevel, 'nextStates'), 'predict', acceptor(true))
+    const state = renderLive(predict, acceptor(true))
+    const check = screen.getByRole('checkbox', {
+      name: 'Läufe schon beim Antworten ausprobieren (der Debugger ist offen)',
+    })
+    expect(check).not.toBeChecked()
+    fireEvent.click(check)
+    expect(state.level.acceptor?.tryRuns).toBe(true)
+    fireEvent.click(check)
+    expect(state.level.acceptor?.tryRuns).toBeUndefined()
+  })
+
+  it('without several runs there is nothing to try while answering', () => {
+    renderLive(setTaskChoice(acceptorLevel, 'predict', acceptor(true)), acceptor(true))
+    expect(screen.queryByRole('checkbox', { name: /Läufe schon beim Antworten/ })).toBeNull()
+    expect(screen.queryByText('Ohne gegebenen Automaten.')).toBeNull()
   })
 })

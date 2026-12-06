@@ -5,6 +5,7 @@ import { findState, outgoingTransitions, transitionMatches } from '../core/autom
 import { error, type Diagnostic } from '../core/diagnostics'
 import { STOP_STATE_ID } from '../core/limits'
 import { readSensors } from '../core/sensors'
+import type { SetStep } from '../core/nfa'
 import type { ActionId, Automaton, SensorValues, World } from '../core/types'
 
 /** Metadata of an executed step, kept in the history (ADR-028). */
@@ -16,6 +17,12 @@ export interface StepRecord {
   readonly transitionId: string
   readonly sensorValues: SensorValues
   readonly actions: readonly ActionId[]
+  /**
+   * Nondeterministic acceptors following all runs (PD-079): the step from one set of states to the
+   * next. Then `fromStateId` and `toStateId` are the first states of the sets ('' when empty) and
+   * `transitionId` the first rule that fired.
+   */
+  readonly set?: SetStep
 }
 
 /**

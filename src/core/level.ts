@@ -11,6 +11,7 @@ import {
 import { error, warning, type Diagnostic, type ValidationReport } from './diagnostics'
 import { LIMITS } from './limits'
 import { locksRespected, missingLockTargets } from './locks'
+import { nfaVerdict } from './nfa'
 import {
   levelMode,
   taskType,
@@ -122,10 +123,23 @@ export function programRulesOf(level: Pick<Level, 'maxActionsPerRule' | 'allowed
   }
 }
 
-/** Alphabet and level rule of an acceptor level; undefined for other levels. */
+/** Alphabet, level rule and nondeterminism of an acceptor level; undefined for other levels. */
 export function acceptorContextOf(level: Pick<Level, 'acceptor'>): AcceptorContext | undefined {
   const spec = level.acceptor
-  return spec === undefined ? undefined : { alphabet: spec.alphabet, trap: trapOfStage(spec.stage) }
+  if (spec === undefined) return undefined
+  const context = { alphabet: spec.alphabet, trap: trapOfStage(spec.stage) }
+  return spec.nondeterminism === undefined ? context : { ...context, nondeterminism: spec.nondeterminism }
+}
+
+/**
+ * The context a given automaton is checked in (PD-079): it may use several next states and jumps,
+ * whatever the level allows the learner.
+ */
+export function givenContextOf(level: Pick<Level, 'acceptor'>): AcceptorContext | undefined {
+  const spec = level.acceptor
+  return spec === undefined
+    ? undefined
+    : { alphabet: spec.alphabet, trap: 'optional', nondeterminism: 'jumps' }
 }
 
 /** Example words of an acceptor level (PD-012, concept §4.1). */
@@ -175,9 +189,28 @@ function acceptorLevelDiagnostics(level: Level, spec: AcceptorSpec): ValidationR
     if (entry.word.some((s) => !alphabet.includes(s)))
       errors.push(error('WORD_SYMBOL_NOT_IN_ALPHABET', target))
   }
+  // Nondeterminism needs „Ohne Falle“ (PD-079): a state that drops out is not the automaton's answer.
+  const nondeterministic = spec.nondeterminism !== undefined
+  if (
+    (nondeterministic && trapOfStage(spec.stage) !== 'optional') ||
+    (spec.runView !== undefined && !nondeterministic) ||
+    (spec.tryRuns !== undefined && (!nondeterministic || taskType(level) !== 'predict'))
+  )
+    errors.push(error('ACCEPTOR_SPEC_MISMATCH', levelTarget))
+  if (spec.given !== undefined) {
+    const context = givenContextOf(level)
+    const first = isAcceptor(spec.given) ? validateAutomaton(spec.given, context).errors[0] : undefined
+    if (!isAcceptor(spec.given) || first !== undefined)
+      errors.push(error('TASK_SPEC_MISMATCH', levelTarget, { part: 'given', code: first?.code ?? 'kind' }))
+  }
   if (spec.words.length > 0 && !spec.words.some((w) => w.expected === 'accept'))
     warnings.push(warning('NO_POSITIVE_EXAMPLE', levelTarget))
-  if (spec.words.length > 0 && !spec.words.some((w) => w.expected === 'reject'))
+  // „Lauf finden“ only has words with a run to Ja (PD-079).
+  if (
+    spec.words.length > 0 &&
+    !spec.words.some((w) => w.expected === 'reject') &&
+    taskType(level) !== 'findRun'
+  )
     warnings.push(warning('NO_NEGATIVE_EXAMPLE', levelTarget))
   return { errors, warnings }
 }
@@ -187,7 +220,9 @@ export const QUESTION_STEP_MAX = 30
 /** At most this many questions in a „Was passiert?“ level. */
 export const QUESTIONS_MAX = 10
 
-const ACCEPTOR_QUESTIONS = new Set<Question['kind']>(['verdict', 'belongs'])
+const ACCEPTOR_QUESTIONS = new Set<Question['kind']>(['verdict', 'belongs', 'statesAfter', 'runCount'])
+/** Questions about several runs (PD-079): only in levels with a nondeterministic program. */
+const NONDETERMINISTIC_QUESTIONS = new Set<Question['kind']>(['statesAfter', 'runCount'])
 
 /** A given program must run (predict, distinguish); a start program only needs a valid structure. */
 function givenProgramErrors(level: Level, part: string, program: Automaton, mustRun: boolean): Diagnostic[] {
@@ -212,16 +247,23 @@ function questionDiagnostics(level: Level, questions: readonly Question[]): Diag
     const target = { kind: 'level', id: level.id, path: `task.questions.${q.id}` } as const
     if (ids.has(q.id)) errors.push(error('TASK_SPEC_MISMATCH', target, { part: 'questionId' }))
     ids.add(q.id)
-    if (ACCEPTOR_QUESTIONS.has(q.kind) !== acceptor)
+    if (
+      ACCEPTOR_QUESTIONS.has(q.kind) !== acceptor ||
+      (NONDETERMINISTIC_QUESTIONS.has(q.kind) && level.acceptor?.nondeterminism === undefined)
+    )
       errors.push(error('TASK_SPEC_MISMATCH', target, { part: 'questionKind' }))
     const needsWorld = q.kind !== 'failingWorld'
     const worldOk = needsWorld
       ? q.testCaseId !== undefined && worldIds.has(q.testCaseId)
       : q.testCaseId === undefined
+    // `statesAfter` asks for the set after 0 … n symbols of the word (0: the start set).
+    const length = level.acceptor?.words.find((w) => w.id === q.testCaseId)?.word.length ?? 0
     const stepOk =
       q.kind === 'stateAfter'
         ? q.step !== undefined && Number.isInteger(q.step) && q.step >= 1 && q.step <= QUESTION_STEP_MAX
-        : q.step === undefined
+        : q.kind === 'statesAfter'
+          ? q.step !== undefined && Number.isInteger(q.step) && q.step >= 0 && q.step <= length
+          : q.step === undefined
     if (!worldOk || !stepOk) errors.push(error('QUESTION_TARGET_MISSING', target, { question: q.id }))
   }
   return errors
@@ -283,6 +325,19 @@ function taskDiagnostics(level: Level): Diagnostic[] {
         errors.push(mismatch(`programs.${String(i)}.incomplete`))
     }
     if (task.names.some((n) => n.trim() === '' || n.length > 40)) errors.push(mismatch('names'))
+  }
+  if (task?.type === 'findRun') {
+    // „Lauf finden“ (PD-079): a nondeterministic program with a run to Ja for every word.
+    if (levelMode(level) !== 'acceptor' || level.acceptor?.nondeterminism === undefined)
+      errors.push(mismatch('mode'))
+    const programErrors = givenProgramErrors(level, 'program', task.program, true)
+    errors.push(...programErrors)
+    const words = level.acceptor?.words ?? []
+    if (
+      programErrors.length === 0 &&
+      words.some((w) => w.expected !== 'accept' || nfaVerdict(task.program, w.word) !== 'accept')
+    )
+      errors.push(mismatch('words'))
   }
   return errors
 }

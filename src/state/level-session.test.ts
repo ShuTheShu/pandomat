@@ -6,8 +6,10 @@ import type { Automaton, Level, TestCase, World } from '../core/types'
 import { createLevelLibrary } from './level-library'
 import {
   createLevelSession,
+  debuggerHidden,
   CUSTOM_WORD_ID,
   offeredSensors,
+  runViewLocked,
   resultsCurrent,
   selectedTestCase,
   usesWhiteBlossoms,
@@ -354,5 +356,93 @@ describe('help without tips', () => {
     session.session.getState().confirmGuideStep(2)
     session.session.getState().confirmGuideStep(0)
     expect(session.session.getState().guideConfirmed).toEqual([2, 0])
+  })
+})
+
+describe('„Lauf finden“ (PD-079)', () => {
+  /** „Das vorletzte Zeichen ist Bambus“: A guesses with Bambus. */
+  const secondLast: Automaton = {
+    kind: 'acceptor',
+    startStateId: 'A',
+    states: ['A', 'B', 'C'].map((id) => ({
+      id,
+      name: id,
+      selectedSensors: ['blossomKind'],
+      accepting: id === 'C',
+    })),
+    transitions: [
+      readsPink('aL', 'A', 'A', 'none'),
+      readsPink('aB', 'A', 'A', 'pink'),
+      readsPink('aBb', 'A', 'B', 'pink'),
+      readsPink('bL', 'B', 'C', 'none'),
+      readsPink('bB', 'B', 'C', 'pink'),
+    ],
+  }
+  const findRun = base('find-run', {
+    mode: 'acceptor',
+    testCases: [],
+    acceptor: {
+      alphabet: ['none', 'pink'],
+      stage: 'classic',
+      nondeterminism: 'nextStates',
+      runView: 'choose',
+      words: [
+        { id: 'w1', word: ['pink', 'none'], expected: 'accept' },
+        { id: 'w2', word: ['pink', 'pink', 'none'], expected: 'accept' },
+      ],
+    },
+    task: { type: 'findRun', program: secondLast },
+  })
+
+  it('a chosen run to Ja finds the word; a wrong guess or „Alle Läufe“ finds nothing', () => {
+    const { progress, library } = setup([findRun])
+    const session = createLevelSession(findRun.id, library, progress)
+    const sim = () => session.simulation.getState()
+    // The given program runs, starting in the level's view.
+    expect(sim().startView()).toBe('choose')
+    sim().choose('aB')
+    sim().stepForward()
+    expect(sim().run?.snapshot.verdict).toBe('reject')
+    expect(session.session.getState().foundRuns).toEqual([])
+    sim().reset()
+    sim().choose('aBb')
+    sim().stepForward()
+    expect(session.session.getState().foundRuns).toEqual(['w1'])
+    expect(statusOf(progress.getState(), findRun.id, 1)).not.toBe('completed')
+    // „Alle Läufe“ says Ja, but the learner did not find the run.
+    session.session.getState().selectTestCase('w2')
+    sim().setRunView('all')
+    runToEnd(session)
+    expect(sim().run?.snapshot.verdict).toBe('accept')
+    expect(session.session.getState().foundRuns).toEqual(['w1'])
+    sim().setRunView('choose')
+    sim().choose('aB')
+    sim().choose('aBb')
+    sim().stepForward()
+    expect(session.session.getState().foundRuns).toEqual(['w1', 'w2'])
+    expect(statusOf(progress.getState(), findRun.id, 1)).toBe('completed')
+  })
+
+  it('„Was passiert?“ hides the debugger until „Prüfen“, unless the level lets the learner try the runs', () => {
+    const predict: Level = {
+      ...findRun,
+      id: 'predict-runs',
+      task: {
+        type: 'predict',
+        program: secondLast,
+        questions: [{ id: 'q', kind: 'verdict', testCaseId: 'w1' }],
+      },
+    }
+    const answering = { questionId: 'q', revealed: false, answersChecked: false }
+    const checked = { ...answering, answersChecked: true }
+    expect(debuggerHidden(predict, answering)).toBe(true)
+    expect(debuggerHidden(predict, checked)).toBe(false)
+    expect(runViewLocked(predict, answering)).toBe(false)
+    // „Gibt es einen Lauf zum Ja?“ (1.2): trying the runs is how to answer – in the start view only.
+    const trying = { ...predict, acceptor: { ...predict.acceptor!, tryRuns: true } }
+    expect(debuggerHidden(trying, answering)).toBe(false)
+    expect(runViewLocked(trying, answering)).toBe(true)
+    expect(runViewLocked(trying, checked)).toBe(false)
+    expect(runViewLocked(trying, { ...answering, revealed: true })).toBe(false)
   })
 })

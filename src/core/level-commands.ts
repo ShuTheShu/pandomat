@@ -19,6 +19,8 @@ import {
   type LevelMetadata,
   type SensorId,
   type LevelMode,
+  type Nondeterminism,
+  type RunView,
   type SuccessCriterion,
   type TestCase,
   type Verdict,
@@ -146,6 +148,12 @@ export type TaskChoice = 'build' | LevelStart['purpose'] | LevelTask['type']
  */
 export function setTaskChoice(level: Level, choice: TaskChoice, program: Automaton): Level {
   const base: Mutable<Level> = { ...withoutTaskFields(level) }
+  // Trying runs while answering belongs to „Was passiert?“ only (ADR-135).
+  if (choice !== 'predict' && base.acceptor?.tryRuns !== undefined) {
+    const acceptor: Mutable<AcceptorSpec> = { ...base.acceptor }
+    delete acceptor.tryRuns
+    base.acceptor = acceptor
+  }
   if (level.maxActionsPerRule !== undefined) base.maxActionsPerRule = level.maxActionsPerRule
   switch (choice) {
     case 'build':
@@ -182,6 +190,24 @@ export function setTaskChoice(level: Level, choice: TaskChoice, program: Automat
         ...base,
         ...(acceptor === undefined ? {} : { acceptor }),
         task: { type: 'distinguish', programs, names },
+      }
+    }
+    case 'findRun': {
+      // „Lauf finden“ (PD-079) needs a nondeterministic level „Ohne Falle“ and words with a run to Ja.
+      const given = level.task?.type === 'findRun' ? level.task.program : (predictProgramOf(level) ?? program)
+      const acceptor =
+        base.acceptor === undefined
+          ? undefined
+          : {
+              ...base.acceptor,
+              stage: stageOfTrap('optional'),
+              nondeterminism: base.acceptor.nondeterminism ?? ('nextStates' as const),
+              words: base.acceptor.words.map((w) => ({ ...w, expected: 'accept' as const })),
+            }
+      return {
+        ...base,
+        ...(acceptor === undefined ? {} : { acceptor }),
+        task: { type: 'findRun', program: given },
       }
     }
   }
@@ -508,6 +534,59 @@ function editSpec(level: Level, fn: (spec: AcceptorSpec) => AcceptorSpec): Level
 
 export function setAlphabet(level: Level, alphabet: readonly WordSymbol[]): Level {
   return editSpec(level, (s) => ({ ...s, alphabet: normalizeAlphabet(['none', ...alphabet]) }))
+}
+
+/** Questions about several runs (PD-079): only a nondeterministic level asks them. */
+const SEVERAL_RUNS_KINDS: ReadonlySet<Question['kind']> = new Set(['statesAfter', 'runCount'])
+
+/**
+ * „Art des Automaten“ (PD-079): several next states, and jumps, need „Ohne Falle“. One next state per
+ * symbol drops what only several runs have: the start view, trying runs while answering and the
+ * questions about several runs. „Lauf finden“ always has several runs, so it keeps them.
+ */
+export function setNondeterminism(level: Level, nondeterminism: Nondeterminism | undefined): Level {
+  if (nondeterminism === undefined && level.task?.type === 'findRun') return level
+  const edited = editSpec(level, (s) => {
+    const next: Mutable<AcceptorSpec> = { ...s }
+    if (nondeterminism !== undefined) return { ...next, nondeterminism, stage: stageOfTrap('optional') }
+    delete next.nondeterminism
+    delete next.runView
+    delete next.tryRuns
+    return next
+  })
+  const task = edited.task
+  if (nondeterminism !== undefined || task?.type !== 'predict') return edited
+  return {
+    ...edited,
+    task: { ...task, questions: task.questions.filter((q) => !SEVERAL_RUNS_KINDS.has(q.kind)) },
+  }
+}
+
+/** How the debugger starts (PD-079): „Alle Läufe“ is the default and is not stored. */
+export function setRunView(level: Level, view: RunView): Level {
+  return editSpec(level, (s) => {
+    const next: Mutable<AcceptorSpec> = { ...s }
+    delete next.runView
+    return view === 'all' ? next : { ...next, runView: view }
+  })
+}
+
+/** „Was passiert?“ with several runs (ADR-135): the debugger is open while answering. */
+export function setTryRuns(level: Level, on: boolean): Level {
+  return editSpec(level, (s) => {
+    const next: Mutable<AcceptorSpec> = { ...s }
+    delete next.tryRuns
+    return on ? { ...next, tryRuns: true } : next
+  })
+}
+
+/** The automaton to convert, read-only beside the task (PD-079, chapters 3 and 5); none removes it. */
+export function setGiven(level: Level, automaton: Automaton | undefined): Level {
+  return editSpec(level, (s) => {
+    const next: Mutable<AcceptorSpec> = { ...s }
+    delete next.given
+    return automaton === undefined ? next : { ...next, given: automaton }
+  })
 }
 
 /** „Mit Falle“ or „Ohne Falle“ (PD-076), stored as `stage` (ADR-133). */

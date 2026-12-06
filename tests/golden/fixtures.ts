@@ -5,6 +5,7 @@ import type {
   ActionId,
   Automaton,
   Level,
+  Nondeterminism,
   SensorId,
   Word,
   WordSymbol,
@@ -105,6 +106,59 @@ export interface AcceptorCase {
 /** fixtures/golden/acceptor-cases.json (PD-012). */
 export const acceptorCases = (): readonly AcceptorCase[] =>
   (load('fixtures/golden/acceptor-cases.json') as { cases: AcceptorCase[] }).cases
+
+/** A case of fixtures/golden/nfa-cases.json (PD-079); automata are named entries of `automata`. */
+export type NfaCase = {
+  readonly id: string
+  readonly nondeterminism: Nondeterminism | null
+} & (
+  | {
+      readonly category: 'validation'
+      readonly automaton: string
+      readonly expected: { readonly errors: readonly string[]; readonly warnings: readonly string[] }
+    }
+  | {
+      readonly category: 'sets'
+      readonly automaton: string
+      readonly word: Word
+      readonly expected: {
+        readonly sets: readonly (readonly string[])[]
+        readonly verdict: 'accept' | 'reject'
+        readonly haltReason: string
+        readonly steps: number
+        readonly runCount: number
+        readonly acceptingRun: readonly string[] | null
+      }
+    }
+  | {
+      readonly category: 'choose'
+      readonly automaton: string
+      readonly word: Word
+      readonly choices: readonly string[]
+      readonly expected: {
+        readonly states: readonly string[]
+        readonly steps: number
+        readonly verdict: 'accept' | 'reject'
+        readonly haltReason: string
+      }
+    }
+  | {
+      readonly category: 'equivalence'
+      readonly a: string
+      readonly b: string
+      readonly expected: { readonly word: Word | null }
+    }
+)
+
+export interface NfaCases {
+  readonly alphabet: readonly WordSymbol[]
+  readonly stage: AcceptorStage
+  readonly automata: Readonly<Record<string, Automaton>>
+  readonly cases: readonly NfaCase[]
+}
+
+/** fixtures/golden/nfa-cases.json (PD-079). */
+export const nfaCases = (): NfaCases => load('fixtures/golden/nfa-cases.json') as NfaCases
 
 /** An automaton or the name of an entry of `automata` in task-cases.json. */
 export type AutomatonRef = Automaton | string

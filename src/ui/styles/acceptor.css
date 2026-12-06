@@ -880,3 +880,73 @@
   font-size: 0.85rem;
   color: var(--color-ink-muted);
 }
+
+/* Several runs (PD-079). A jump without reading is a dashed arrow labelled „—“. */
+.rule-edge.is-jump {
+  stroke-dasharray: 7 5;
+}
+
+/* The run to Ja (10.18) or the run chosen so far: one dark, thick path. */
+.rule-edge.is-lit {
+  stroke: var(--color-moss-dark);
+  stroke-width: 5;
+}
+
+.edge-label.is-lit {
+  border-color: var(--color-moss-dark);
+}
+
+/* „Selbst wählen“: the rules the next step waits for, dashed in orange – with the choice card's
+   words, never colour alone. */
+.rule-edge.is-choice {
+  stroke: var(--color-terracotta);
+  stroke-width: 4;
+  stroke-dasharray: 8 5;
+}
+
+.edge-label.is-choice {
+  border-color: var(--color-terracotta);
+  border-style: dashed;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rule-edge.is-choice {
+    animation: choice-dash 1.2s linear infinite;
+  }
+}
+
+@keyframes choice-dash {
+  to {
+    stroke-dashoffset: -26;
+  }
+}
+
+.rules-table tr.is-choice > th[scope='row'],
+.symbol-cell.is-choice {
+  box-shadow: inset 5px 0 0 var(--color-terracotta);
+}
+
+.choice-button {
+  margin-left: var(--space-1);
+  border-color: var(--color-terracotta);
+  color: #7a3a1f;
+  font-weight: 700;
+}
+
+.choice-badge {
+  border-color: var(--color-terracotta);
+  color: #7a3a1f;
+}
+
+.add-rule-button {
+  justify-self: start;
+  margin-top: var(--space-1);
+}
+
+.add-rule-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}

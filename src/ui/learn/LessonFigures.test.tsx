@@ -55,6 +55,43 @@ describe('Figure (ADR-049)', () => {
     ])
   })
 
+  it('shows every run of a word as a row and the merged states as the last row (PD-079)', () => {
+    const rule = (id: string, from: string, to: string, symbol: 'none' | 'pink') => ({
+      id,
+      from,
+      to,
+      conditions: { blossomKind: symbol },
+      actions: ['move' as const],
+    })
+    // „Mindestens ein Bambus“: A stays in A and guesses B on Bambus; B is the Ja-state.
+    const automaton = {
+      kind: 'acceptor' as const,
+      startStateId: 'A',
+      states: ['A', 'B'].map((id) => ({
+        id,
+        name: id,
+        selectedSensors: ['blossomKind' as const],
+        accepting: id === 'B',
+      })),
+      transitions: [
+        rule('aL', 'A', 'A', 'none'),
+        rule('aB', 'A', 'A', 'pink'),
+        rule('aBb', 'A', 'B', 'pink'),
+        rule('bL', 'B', 'B', 'none'),
+        rule('bB', 'B', 'B', 'pink'),
+      ],
+    }
+    render(<Figure figure={{ kind: 'runTable', automaton, word: ['pink', 'pink', 'none'] }} />)
+    expect(screen.getByText('Alle Läufe für „Bambus, Bambus, Lücke“')).toBeInTheDocument()
+    const rows = screen
+      .getAllByRole('row')
+      .map((tr) => [...tr.querySelectorAll('th, td')].map((c) => c.textContent))
+    expect(rows).toHaveLength(5)
+    expect(rows.slice(1, 4).map((r) => r.slice(1).join(' '))).toEqual(['A A A A', 'A A B B ✓', 'A B B B ✓'])
+    expect(rows[4]?.slice(1)).toEqual(['A', 'A, B', 'A, B', 'A, B'])
+    expect(screen.queryByRole('button')).toBeNull()
+  })
+
   it('shows words as beds: one soil bed per symbol, none for the empty word (PD-072)', () => {
     const { container } = render(
       <Figure figure={{ kind: 'beds', words: [[], ['none'], ['pink', 'none']] }} />,

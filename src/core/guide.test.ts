@@ -45,6 +45,40 @@ describe('guide checks', () => {
     expect(stepDone({ type: 'passed' }, a, idle, false)).toBe(false)
   })
 
+  it('checks the names, next states and ends of an acceptor (the conversions, PD-079)', () => {
+    const dfa: Automaton = {
+      kind: 'acceptor',
+      startStateId: 'd0',
+      states: [
+        { id: 'd0', name: 'A', selectedSensors: ['blossomKind'], accepting: false },
+        { id: 'd1', name: 'a + b', selectedSensors: ['blossomKind'], accepting: true },
+      ],
+      transitions: [
+        { id: 'r1', from: 'd0', to: 'd1', conditions: { blossomKind: 'pink' }, actions: ['move'] },
+        // A jump never counts as the rule for a symbol.
+        { id: 'j1', from: 'd0', to: 'd0', conditions: { blossomKind: 'any' }, actions: [] },
+      ],
+    }
+    expect(stepDone({ type: 'stateName', state: 1, name: 'A+B' }, dfa, idle, false)).toBe(true)
+    expect(stepDone({ type: 'stateName', state: 0, name: 'A+B' }, dfa, idle, false)).toBe(false)
+    expect(stepDone({ type: 'stateName', state: 4, name: 'A' }, dfa, idle, false)).toBe(false)
+    expect(stepDone({ type: 'symbolTarget', state: 0, symbol: 'pink', to: 1 }, dfa, idle, false)).toBe(true)
+    expect(stepDone({ type: 'symbolTarget', state: 0, symbol: 'none', to: 0 }, dfa, idle, false)).toBe(false)
+    expect(stepDone({ type: 'symbolTarget', state: 0, symbol: 'pink', to: 3 }, dfa, idle, false)).toBe(false)
+    expect(stepDone({ type: 'accepting', state: 1, value: true }, dfa, idle, false)).toBe(true)
+    expect(stepDone({ type: 'accepting', state: 0, value: true }, dfa, idle, false)).toBe(false)
+    // Any rule of the state counts: the jump of d0 to itself, r1 reading a bamboo to d1.
+    expect(stepDone({ type: 'rule', state: 0, read: 'jump', to: 0 }, dfa, idle, false)).toBe(true)
+    expect(stepDone({ type: 'rule', state: 0, read: 'jump', to: 1 }, dfa, idle, false)).toBe(false)
+    expect(stepDone({ type: 'rule', state: 0, read: 'pink', to: 1 }, dfa, idle, false)).toBe(true)
+    expect(stepDone({ type: 'rule', state: 0, read: 'pink', to: 0 }, dfa, idle, false)).toBe(false)
+    expect(stepDone({ type: 'rule', state: 0, read: 'none', to: 1 }, dfa, idle, false)).toBe(false)
+    expect(stepDone({ type: 'rule', state: 1, read: 'jump', to: 0 }, dfa, idle, false)).toBe(false)
+    expect(stepDone({ type: 'rule', state: 0, read: 'jump', to: 5 }, dfa, idle, false)).toBe(false)
+    expect(guideTargetKey({ kind: 'symbolTarget', state: 2, symbol: 'none' })).toBe('symbolTarget-2-none')
+    expect(guideTargetKey({ kind: 'endOfWord', state: 3 })).toBe('endOfWord-3')
+  })
+
   it('the current step is the first open one; finished guides point behind the last step', () => {
     const guide: LevelGuide = {
       mode: 'tutorial',
@@ -69,6 +103,7 @@ describe('guide checks', () => {
       { kind: 'action', state: 1, rule: 0 },
       { kind: 'action', state: 1, rule: 0, index: 2 },
       { kind: 'target', state: 0, rule: 2 },
+      { kind: 'runTable' },
     ]
     expect(targets.map(guideTargetKey)).toEqual([
       'addState',
@@ -80,6 +115,7 @@ describe('guide checks', () => {
       'action-1-0-0',
       'action-1-0-2',
       'target-0-2',
+      'run-table',
     ])
     expect(guideText('Von {state0} nach {state2}', a, (n) => `Zustand ${String(n + 1)}`)).toBe(
       'Von Laufen nach Zustand 3',

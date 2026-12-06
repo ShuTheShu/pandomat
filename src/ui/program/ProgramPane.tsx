@@ -1,8 +1,9 @@
 // Program area: diagnostics summary, undo/redo, add state, and either the table or the graph.
-import { lazy, Suspense, useId, useMemo, type KeyboardEvent } from 'react'
+import { lazy, Suspense, useCallback, useId, useMemo, type KeyboardEvent } from 'react'
 import type { Diagnostic } from '../../core/diagnostics'
 import { t, tPlural, type MessageKey } from '../../i18n'
 import { WORD_SYMBOLS } from '../../core/acceptor'
+import { runMarks } from '../../state/runs'
 import { acceptorView, RULE_VIEWS, shownViews, type RuleView } from '../../state/rule-views'
 import {
   ruleViews,
@@ -94,6 +95,14 @@ export function ProgramPane({
   const readSymbol = useSimulation(simulation, (s) => s.run?.snapshot.lastStep?.sensorValues.blossomKind)
   const endOfWord = useSimulation(simulation, (s) => s.run?.snapshot.haltReason === 'endOfWord')
   const noRule = useSimulation(simulation, (s) => s.run?.snapshot.haltReason === 'noRule')
+  const run = useSimulation(simulation, (s) => s.run)
+  const runs = useMemo(() => (run === undefined ? undefined : runMarks(run)), [run])
+  const choose = useCallback(
+    (id: string) => {
+      simulation.getState().choose(id)
+    },
+    [simulation],
+  )
   const acceptor = useProgramEditor(store, (s) => s.acceptor)
   const access = useEditAccess(store, automaton)
   const editable = !access.readOnly
@@ -112,6 +121,8 @@ export function ProgramPane({
     symbol: WORD_SYMBOLS.find((x) => x === readSymbol),
     endOfWord,
     noRule,
+    runs,
+    choose,
   }
   const diagnostics = useMemo(() => [...report.errors, ...report.warnings], [report])
   // Stable layout object: the graph keeps a drag in progress across unrelated re-renders.
@@ -242,7 +253,8 @@ export function ProgramPane({
           </div>
         )}
       </div>
-      {acceptor !== undefined && view === 'table' && shown.invitation !== undefined && (
+      {/* The invitation is shared by all panes: an example (or a given automaton) does not repeat it. */}
+      {acceptor !== undefined && view === 'table' && !example && shown.invitation !== undefined && (
         <aside className="view-invitation" aria-labelledby={invitationTitle}>
           <img src={pandaSprite('panda-south-happy')} alt="" width="56" height="56" />
           <div className="view-invitation-text">

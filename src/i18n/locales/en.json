@@ -235,6 +235,10 @@
       "title": "No stop in an acceptor",
       "detail": "An acceptor doesn’t halt with “Stop”. It reads the word to the end."
     },
+    "JUMP_NOT_ALLOWED": {
+      "title": "No jump allowed here",
+      "detail": "A rule “— without reading” changes the state without reading a symbol. That isn’t allowed here. Choose a symbol for the rule."
+    },
     "ACCEPTING_ON_MEALY": {
       "title": "Yes states only in acceptors",
       "detail": "Only acceptors have yes states. This state belongs to an ordinary program."
@@ -330,7 +334,7 @@
     "worldEditorLink": "Open sandbox",
     "unknownRoute": "This page doesn’t exist. You’re back on the start page.",
     "learnHeading": "Learn",
-    "learnText": "Two garden paths, level by level: in path 1 you steer and program the panda, in path 2 you learn what automata can do. Hints help when you get stuck.",
+    "learnText": "Three garden paths, level by level: in path 1 you steer and program the panda, in path 2 you learn what automata can do, in path 3 an automaton is in several states at once. Hints help when you get stuck.",
     "learnLink": "Open learning path",
     "continue": "Continue: Level {n} “{title}”",
     "start": "Let’s go: Level {n} “{title}”",
@@ -720,6 +724,7 @@
       "continue": "Keep building (program from an earlier level)",
       "predict": "What happens? (predict)",
       "distinguish": "Same or different? (two acceptors)",
+      "findRun": "Find a run (look for a run to Yes)",
       "startProgram": "Start program",
       "givenProgram": "Given program",
       "programN": "Automaton {n}",
@@ -734,10 +739,15 @@
       "lockState": "Lock state “{state}”",
       "maxStates": "At most this many states (empty: no limit)",
       "offerSplit": "Offer “Split into single steps”",
+      "tryRuns": "Try the runs while answering (the debugger is open)",
+      "given": "Given automaton (stands beside the task, to be converted)",
+      "givenNone": "No given automaton.",
+      "removeGiven": "Remove the given automaton",
       "questions": "Questions",
       "questionKind": "Kind of question {n}",
       "questionWorld": "Test garden or word for question {n}",
       "questionStep": "Step for question {n}",
+      "questionSymbols": "Symbols read for question {n}",
       "answer": "Answer: {answer}",
       "addQuestion": "Add question",
       "removeQuestion": "Remove question {n}",
@@ -755,13 +765,15 @@
         "blossomsLeft": "Bamboos at the end",
         "failingWorld": "Which test gardens fail?",
         "verdict": "What does the automaton say?",
-        "belongs": "Does the word belong to the language?"
+        "belongs": "Does the word belong to the language?",
+        "statesAfter": "Which states are the runs in?",
+        "runCount": "How many runs are there?"
       }
     }
   },
   "learn": {
     "heading": "Learn",
-    "intro": "Two learning paths lead through the garden: path 1 is the beginning, path 2 comes best afterwards. Before anything new there is an introduction with a book symbol, then comes the level with the task. Branches with a puzzle piece are optional puzzle levels. All levels are open at any time.",
+    "intro": "Three learning paths lead through the garden, each harder than the one before: path 1 is the beginning, paths 2 and 3 come best afterwards. Before anything new there is an introduction with a book symbol, then comes the level with the task. Branches with a puzzle piece are optional puzzle levels. All levels are open at any time.",
     "restartIntro": "Tour: how the help works",
     "pathHeading": "Path {n}: {title}",
     "legend": {
@@ -883,7 +895,20 @@
       "meta": "{chapters} chapters · {levels} levels · {knobel} puzzle levels",
       "progress": "{done} of {total} done",
       "done": "Done ✓",
-      "hint": "Best after path {n}"
+      "hint": "Best after path {n}",
+      "difficultyLabel": "Difficulty:",
+      "difficulty": {
+        "1": "Beginner",
+        "2": "Advanced",
+        "3": "Master class"
+      },
+      "proNote": "The master class: many people only learn this in the last years of school or at university. If it feels hard, that is completely normal."
+    },
+    "pathNotice": {
+      "title": "Path {n} is the hardest track",
+      "text": "Here an automaton is in several states at the same time. Many people only learn this in the last years of school or at university. It is best to finish path {before} first.",
+      "look": "Have a look anyway",
+      "back": "To path {before}"
     },
     "pathDone": {
       "eyebrow": "Path {n} “{title}” done",
@@ -1173,7 +1198,19 @@
       "missing": "– still missing",
       "readRuleEnd": "How to read a state: if the panda is in this state on a symbol, it goes on with the chosen state. If the word has ended, what is written for the end of the word applies.",
       "no": "✕ No (at once)",
-      "noSeparator": "──────────"
+      "noSeparator": "──────────",
+      "readRuleSeveral": "Here a symbol may have several rules: the automaton then goes on with all next states.",
+      "readRuleJumps": "A jump without reading changes the state without reading a symbol.",
+      "noRun": "✕ no rule – the run ends",
+      "jump": "Jump",
+      "jumpFor": "Jump without reading in “{state}”",
+      "noJump": "✕ Delete jump",
+      "addRule": "Rule",
+      "addRuleFor": "New rule in “{state}”",
+      "addRuleRead": "Reads",
+      "addRuleTarget": "Next state",
+      "pickTarget": "– choose –",
+      "cancel": "Cancel"
     },
     "trap": {
       "needed": "Still without a rule: {n}. A trap catches all these cases.",
@@ -1185,23 +1222,30 @@
       "noAction": "none",
       "symbolColumn": "Symbol",
       "endRow": "End of word",
-      "endSymbol": "End"
+      "endSymbol": "End",
+      "jumpSymbol": "— without reading"
     },
     "graph": {
       "endToggle": "End of the word in “{state}”: {value}. Toggle",
       "edge": "Arrow on {symbols}",
       "no": "No",
-      "noEdge": "Arrow on {symbols} to No"
+      "noEdge": "Arrow on {symbols} to No",
+      "jump": "—",
+      "jumpEdge": "Arrow: jump without reading"
     },
     "emptyWordShort": "empty word",
     "wordBar": {
       "label": "Word in the bed",
       "end": "End",
-      "status": "Word: {word}. Read: {read} of {total} symbols. State: {state}."
+      "status": "Word: {word}. Read: {read} of {total} symbols. State: {state}.",
+      "statusRuns": "Word: {word}. Read: {read} of {total} symbols. {line}.",
+      "statusIdle": "Word: {word}. Read: {read} of {total} symbols."
     },
     "words": {
       "heading": "Example words",
-      "expected": "should be: {verdict}"
+      "expected": "should be: {verdict}",
+      "findRun": "Find a run to Yes",
+      "runFound": "Run to Yes found"
     },
     "ownWord": {
       "summary": "Test your own word",
@@ -1238,6 +1282,7 @@
       "alphabet": "Symbols in the bed",
       "alphabetBlossom": "gap and bamboo",
       "alphabetColours": "gap, green and golden",
+      "runView": "View of the runs at the start",
       "notation": "How the language is written (display only)",
       "wordsHeading": "Example words ({count} of at most {max})",
       "expectedFor": "Expected verdict for word {n}",
@@ -1281,7 +1326,12 @@
     "rule": {
       "label": "Saying No",
       "required": "With a trap",
-      "optional": "Without a trap (“No” as a next state)"
+      "optional": "Without a trap (“No” as a next state)",
+      "kinds": "Kind of automaton",
+      "deterministic": "One next state per symbol",
+      "nextStates": "Several next states",
+      "jumps": "Several next states and jumps without reading",
+      "trapFixed": "With several next states, “Without a trap” applies."
     },
     "news": {
       "heading": "New in this level",
@@ -1479,7 +1529,8 @@
         "good": "Good",
         "trap": "Trap",
         "stateColumn": "State"
-      }
+      },
+      "runsCaption": "All runs for “{word}”"
     },
     "eyebrowInPath": "Introduction before level {n} of path {path}"
   },
@@ -1550,7 +1601,8 @@
       "fix": "Find the bug",
       "complete": "Complete the program",
       "continue": "Keep building",
-      "distinguish": "Same or different?"
+      "distinguish": "Same or different?",
+      "findRun": "Find a run"
     },
     "banner": {
       "fix": "This program has a bug. Find it and fix it!",
@@ -1601,7 +1653,10 @@
       "blossomsLeft": "How many bamboos are there at the end in “{world}”?",
       "failingWorld": "In which test gardens does the program fail?",
       "verdict": "What does the automaton say about the word “{word}”?",
-      "belongs": "Does the word “{word}” belong to the language?"
+      "belongs": "Does the word “{word}” belong to the language?",
+      "statesAfter": "Which states are the runs in after the automaton has read {step} symbols of “{word}”?",
+      "statesAtStart": "Which states are the runs in at the start of “{word}”, before the automaton reads?",
+      "runCount": "How many runs are there for the word “{word}”?"
     },
     "choose": "– choose –",
     "pickHint": "Tap the square in the garden.",
@@ -1631,7 +1686,8 @@
     "debug": "View in the debugger",
     "summary": "{passed} of {total} questions correct",
     "summaryHeading": "Your answers",
-    "runLocked": "Think first, then watch: answer all the questions and press “Check”. Or choose “I don’t know – show me”."
+    "runLocked": "Think first, then watch: answer all the questions and press “Check”. Or choose “I don’t know – show me”.",
+    "noState": "No state"
   },
   "distinguish": {
     "heading": "Compare two automata",
@@ -1651,5 +1707,76 @@
     "wrongSameEmpty": "Not quite. They already give different answers for the empty word.",
     "summaryOpen": "No correct answer yet.",
     "summaryDone": "Answered correctly."
+  },
+  "given": {
+    "heading": "Given automaton",
+    "note": "Read only. Your automaton should say the same for every word.",
+    "views": "View of the given automaton"
+  },
+  "runs": {
+    "and": "{first} and {last}",
+    "or": "{first} or {last}",
+    "arrow": "{from} → {to}",
+    "view": {
+      "label": "Runs",
+      "choose": "Choose yourself",
+      "all": "All runs",
+      "lockedChoose": "Try the runs yourself. “All runs” opens after “Check”.",
+      "lockedAll": "“Choose yourself” opens after “Check”."
+    },
+    "log": {
+      "start": "The automaton starts in {state}. Press “Single step”.",
+      "startJumps": "The automaton starts in {state} and jumps on without reading. States: {states}.",
+      "read": "Read {symbol}: {moves}. States: {states}.",
+      "readNone": "Read {symbol}: {moves}. No state left.",
+      "move": "{from} → {to}",
+      "dropped": "{state} → no rule, {state} drops out",
+      "jumps": "Jumps without reading: {jumps}. States: {states}.",
+      "chosenRead": "Read {symbol}: {from} → {to}.",
+      "chosenJump": "Jump without reading: {from} → {to}."
+    },
+    "choice": {
+      "label": "Choose how the run goes on",
+      "question": "Read {symbol}. Go on with {options}?",
+      "questionJump": "How does the run go on: {options}?",
+      "questionEnd": "The word has ended. Jump or end here?",
+      "rule": "Go on with {state}",
+      "jump": "Jump to {state}",
+      "end": "End here",
+      "badge": "choose",
+      "orWith": "{first} or with {last}"
+    },
+    "verdict": {
+      "allYes": "Yes – a run ends in the yes state {state}: {run}.",
+      "allNo": "No – no run ends in a yes state.",
+      "noStateLeft": "No state left – No. All runs ended early.",
+      "chosenYes": "This run ends in the yes state {state} – Yes! Run: {run}",
+      "chosenNo": "This run ends in {state}, not in a yes state. Maybe another one makes it? Use “Step back” to go to the last choice.",
+      "chosenOver": "This run is over: {state} has no rule for {symbol}. Maybe another one makes it?"
+    },
+    "stateLine": {
+      "set": "States: {states}",
+      "none": "No state left",
+      "chosen": "State: {state} · Run: {run}",
+      "chosenOver": "State: none · Run: {run}, over"
+    },
+    "table": {
+      "heading": "Table of runs",
+      "toggle": "Table of runs",
+      "region": "Table of runs, scrolls sideways",
+      "run": "Run",
+      "start": "Start",
+      "column": "{n}. {symbol}",
+      "sets": "States",
+      "over": "over",
+      "noState": "–",
+      "yes": "{state} ✓",
+      "tried": "Runs tried: {tried} of {total}",
+      "all": "All {total} runs · up to symbol {step}",
+      "first": "… and {n} more runs",
+      "many": "… and more than {n} more runs",
+      "empty": "No run tried yet. Every run you play to the end goes in here.",
+      "manyTotal": "More than {total} runs · up to symbol {step}"
+    }
   }
 }

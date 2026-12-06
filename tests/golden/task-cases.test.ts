@@ -37,6 +37,7 @@ function levelOf(id: string, fragment: LevelFragment): Level {
   } as unknown as Level & {
     start?: { automaton: AutomatonRef }
     task?: { program?: AutomatonRef; programs?: AutomatonRef[] }
+    acceptor?: { given?: AutomatonRef }
   }
   const start =
     level.start === undefined ? {} : { start: { ...level.start, automaton: named(level.start.automaton) } }
@@ -51,7 +52,9 @@ function levelOf(id: string, fragment: LevelFragment): Level {
             ...(task.programs === undefined ? {} : { programs: task.programs.map(named) }),
           },
         }
-  return { ...level, ...start, ...resolvedTask } as Level
+  const given = level.acceptor?.given
+  const acceptor = given === undefined ? {} : { acceptor: { ...level.acceptor, given: named(given) } }
+  return { ...level, ...start, ...resolvedTask, ...acceptor } as Level
 }
 
 const target = (t: DiagnosticTarget): string =>

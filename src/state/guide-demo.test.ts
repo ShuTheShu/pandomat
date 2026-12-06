@@ -3,16 +3,18 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { BUILTIN_LEVELS } from '../content/levels'
 import type { LevelGuide } from '../core/guide'
-import type { Automaton, Level } from '../core/types'
+import { acceptorContextOf } from '../core/level'
+import { taskType, type Automaton, type Level } from '../core/types'
 import { createDemoStore, demoTick, followGuideStep } from './guide-demo'
 import { createLevelLibrary } from './level-library'
 import { currentWorldResult } from './level-session'
-import { createProgramEditorStore, currentAutomaton } from './program-editor'
+import { createProgramEditorStore, currentAutomaton, initialProgramEditorState } from './program-editor'
 import { createProgressStore, statusOf } from './progress'
 import { createProjectLibrary, programEditorStateFrom } from './projects'
 import { createWorkspace } from './workspace'
 
-const guided = BUILTIN_LEVELS.filter((l) => l.guide !== undefined)
+// A „Was passiert?“ level has nothing to build, so it offers no demo (PD-079, 1.3).
+const guided = BUILTIN_LEVELS.filter((l) => l.guide !== undefined && taskType(l) !== 'predict')
 
 describe('Vorführung', () => {
   it.each(guided.map((l) => [l.id, l] as const))('%s: the demo plays the guide to the end', (_id, level) => {
@@ -39,12 +41,11 @@ describe('Vorführung', () => {
     expect(currentWorldResult(state.worldResults, state.selectedTestCaseId, automaton, level)?.outcome).toBe(
       'pass',
     )
-    // Nothing reached the learner: own program still new (one rule that stops, PD-046) or the
-    // level's start program, no progress.
+    // Nothing reached the learner: own program still new (one rule that stops, PD-046; an acceptor
+    // without rules) or the level's start program, no progress.
     expect(currentAutomaton(own.program.getState()).transitions).toEqual(
-      level.start?.automaton.transitions ?? [
-        { id: 't1', from: 's1', to: 'STOP', conditions: {}, actions: [] },
-      ],
+      level.start?.automaton.transitions ??
+        currentAutomaton(initialProgramEditorState(acceptorContextOf(level))).transitions,
     )
     expect(statusOf(progress.getState(), level.id, level.revision)).toBe('notStarted')
     demos.getState().stop()
@@ -185,6 +186,25 @@ describe('followGuideStep', () => {
     expect(currentAutomaton(program.getState()).transitions[0]?.to).toBe('s2')
     followGuideStep(step({ type: 'target', state: 0, rule: 0, to: -1 }), program)
     expect(currentAutomaton(program.getState()).transitions[0]?.to).toBe('STOP')
+  })
+
+  it('adds a jump or one more rule for a symbol, to a new state where it does not exist yet (PD-079)', () => {
+    const program = createProgramEditorStore(
+      initialProgramEditorState({ alphabet: ['none', 'pink'], trap: 'optional', nondeterminism: 'jumps' }),
+    )
+    expect(followGuideStep(step({ type: 'rule', state: 0, read: 'jump', to: 1 }), program)).toBe(true)
+    expect(followGuideStep(step({ type: 'rule', state: 0, read: 'pink', to: 1 }), program)).toBe(true)
+    expect(followGuideStep(step({ type: 'rule', state: 0, read: 'pink', to: 0 }), program)).toBe(true)
+    const a = currentAutomaton(program.getState())
+    const [s0, s1] = a.states.map((s) => s.id)
+    expect(a.states).toHaveLength(2)
+    expect(
+      a.transitions.map((t) => [t.from, t.conditions.blossomKind ?? 'any', t.actions.length, t.to]),
+    ).toEqual([
+      [s0, 'any', 0, s1],
+      [s0, 'pink', 1, s1],
+      [s0, 'pink', 1, s0],
+    ])
   })
 
   it('is no program step for confirmations and runs', () => {

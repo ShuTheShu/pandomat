@@ -33,3 +33,4 @@ No alternatives were recorded for the engine part.
 ## History
 - Recorded 2026-11-26 as "Acceptors, help stages and blossom kinds".
 - Split on 2026-11-26: help stages → ADR-081; blossom kinds and sensor „Blüte?“ → ADR-082; acceptor levels, learning path, editor and sandbox → ADR-083; format in schema version 1 → ADR-073; acceptor table as one card per state → `ui-and-interactions.md`.
+- 2026-12-06: amended by [ADR-135](ADR-135-nondeterministic-acceptors.md) (PD-079): acceptors may be nondeterministic (several next states, jumps) where the level rule allows it; they then run as sets of states or as a chosen run.

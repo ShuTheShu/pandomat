@@ -37,7 +37,8 @@ import {
   useSyncExternalStore,
   type RefObject,
 } from 'react'
-import type { AcceptorContext } from '../../core/acceptor'
+import { rulesOf, type AcceptorContext } from '../../core/acceptor'
+import { isJump } from '../../core/automaton'
 import { missingCases } from '../../core/automaton-commands'
 import type { Diagnostic } from '../../core/diagnostics'
 import { STOP_STATE_ID } from '../../core/limits'
@@ -106,6 +107,12 @@ type RuleEdgeData = {
   summary: string
   error: boolean
   last: boolean
+  /** Nondeterministic acceptors (PD-079): a jump without reading, drawn dashed. */
+  jump?: boolean
+  /** On the run to Ja (10.18) or on the run chosen so far. */
+  lit?: boolean
+  /** One of the rules the next step waits for („Selbst wählen“): a click takes it. */
+  choice?: boolean
   /** Lane within the group of edges between the same two states (centred around 0). */
   lane: number
   /** Edges of a group share one orientation, so lanes of opposite edges never coincide. */
@@ -339,7 +346,8 @@ function RuleEdgeView(props: EdgeProps<RuleEdge>) {
   const { path, labelX, labelY } = geometry
   // A self-loop's label stands on top of the loop; other labels sit centred on their edge.
   const anchor = selfLoop ? 'translate(-50%, -100%)' : 'translate(-50%, -50%)'
-  const className = `rule-edge${data.error ? ' has-error' : ''}${data.last ? ' is-last' : ''}${selected ? ' is-selected' : ''}`
+  const runClasses = `${data.jump === true ? ' is-jump' : ''}${data.lit === true ? ' is-lit' : ''}${data.choice === true ? ' is-choice' : ''}`
+  const className = `rule-edge${data.error ? ' has-error' : ''}${data.last ? ' is-last' : ''}${runClasses}${selected ? ' is-selected' : ''}`
   return (
     <>
       <BaseEdge
@@ -353,14 +361,19 @@ function RuleEdgeView(props: EdgeProps<RuleEdge>) {
         <button
           ref={labelRef}
           type="button"
-          className={`edge-label nodrag nopan${data.error ? ' has-error' : ''}${data.last ? ' is-last' : ''}${selected ? ' is-selected' : ''}`}
+          className={`edge-label nodrag nopan${data.error ? ' has-error' : ''}${data.last ? ' is-last' : ''}${runClasses}${selected ? ' is-selected' : ''}`}
           style={{ transform: `${anchor} translate(${String(labelX)}px, ${String(labelY)}px)` }}
-          onClick={data.onSelect}
+          onClick={(e) => {
+            // The arrow handles the click once: select it, or take it at a choice.
+            e.stopPropagation()
+            data.onSelect()
+          }}
         >
           <span className="edge-title">
             {data.title}
             {data.error && <span className="badge error-badge">{t('program.error')}</span>}
             {data.last && <span className="badge active-badge">{t('program.lastRule')}</span>}
+            {data.choice === true && <span className="badge choice-badge">{t('runs.choice.badge')}</span>}
             {data.locked === true && <LockedBadge />}
             {data.changed === true && <ChangedBadge />}
           </span>
@@ -555,7 +568,8 @@ function noRules(
   automaton: Automaton,
   acceptor: NonNullable<Props['acceptor']>,
 ): { readonly stateId: string; readonly symbols: readonly WordSymbol[] }[] {
-  if (!acceptor.view.noOption) return []
+  // With several next states a state without a rule only ends that run (PD-079): no „Nein“ arrow.
+  if (!acceptor.view.noOption || rulesOf(acceptor.context).nextStates) return []
   const missing = missingCases(automaton, acceptor.context.alphabet)
   return automaton.states
     .map((s) => ({ stateId: s.id, symbols: missing.filter((m) => m.stateId === s.id).map((m) => m.symbol) }))
@@ -586,7 +600,7 @@ function buildNodes(props: BuildProps): GraphNode[] {
         sensors: s.selectedSensors.map(sensorLabel).join(', '),
         errors: own.filter((d) => d.severity === 'error').length,
         warnings: own.filter((d) => d.severity === 'warning').length,
-        active: active.stateId === s.id,
+        active: active.runs?.stateIds.includes(s.id) ?? active.stateId === s.id,
         ...(acceptor === undefined
           ? {}
           : acceptorNodeData(
@@ -648,7 +662,8 @@ function acceptorNodeData(
     accepting: accepting === true,
     endFlag: endFlagOf(accepting, acceptor.view),
     ...(onEndToggle === undefined ? {} : { onEndToggle }),
-    endUsed: active.endOfWord === true && active.stateId === stateId,
+    endUsed:
+      active.endOfWord === true && (active.runs?.stateIds.includes(stateId) ?? active.stateId === stateId),
   }
 }
 
@@ -683,12 +698,16 @@ function noEdges(props: BuildProps, acceptor: NonNullable<Props['acceptor']>): R
   })
 }
 
-/** Acceptors: all rules between the same two states become one arrow "Bambus, leer". */
+/**
+ * Acceptors: all rules between the same two states become one arrow "Bambus, leer". A jump without
+ * reading is an arrow of its own, dashed and labelled „—“ (PD-079).
+ */
 function acceptorEdges(props: BuildProps, acceptor: NonNullable<Props['acceptor']>): RuleEdge[] {
   const { automaton, active, selection, store, access } = props
+  const runs = active.runs
   const groups = new Map<string, Transition[]>()
   for (const tr of automaton.transitions) {
-    const key = `${tr.from}\u0000${tr.to}`
+    const key = `${tr.from}\u0000${tr.to}${isJump(tr) ? '\u0000jump' : ''}`
     groups.set(key, [...(groups.get(key) ?? []), tr])
   }
   const representatives = [...groups.values()]
@@ -708,6 +727,8 @@ function acceptorEdges(props: BuildProps, acceptor: NonNullable<Props['acceptor'
       .map((s) => symbolLabel(s, acceptor.context.alphabet))
       .join(', ')
     const ids = group.map((tr) => tr.id)
+    const jump = isJump(first)
+    const some = (list: readonly string[] | undefined) => list?.some((id) => ids.includes(id)) === true
     return [
       {
         id: first.id,
@@ -716,17 +737,26 @@ function acceptorEdges(props: BuildProps, acceptor: NonNullable<Props['acceptor'
         target: first.to,
         selected: selection?.kind === 'transition' && ids.includes(selection.id),
         markerEnd: { type: MarkerType.ArrowClosed, width: 18, height: 18 },
-        ariaLabel: t('acceptor.graph.edge', { symbols: title }),
+        ariaLabel: jump ? t('acceptor.graph.jumpEdge') : t('acceptor.graph.edge', { symbols: title }),
         data: {
-          title,
+          title: jump ? t('acceptor.graph.jump') : title,
           summary: '',
           error: false,
-          last: active.transitionId !== undefined && ids.includes(active.transitionId),
+          last:
+            runs === undefined
+              ? active.transitionId !== undefined && ids.includes(active.transitionId)
+              : some(runs.transitionIds),
+          ...(jump ? { jump: true } : {}),
+          ...(some(runs?.litTransitionIds) ? { lit: true } : {}),
+          ...(some(runs?.choiceIds) ? { choice: true } : {}),
           ...(lanes.get(first.id) ?? { lane: 0, flip: false, loop: 0 }),
           selfLoop: first.from === first.to,
           innerLoops: loops.get(first.id) ?? NO_LOOPS,
           onSelect: () => {
-            store.getState().select({ kind: 'transition', id: first.id })
+            // At a choice the arrow takes its rule as the next step (PD-079); otherwise it selects.
+            const choice = runs?.choiceIds.find((id) => ids.includes(id))
+            if (choice !== undefined && active.choose !== undefined) active.choose(choice)
+            else store.getState().select({ kind: 'transition', id: first.id })
           },
           ...marks(
             !access.readOnly && group.some((tr) => access.ruleLocked(tr)),
@@ -780,7 +810,7 @@ function buildEdges(props: BuildProps): RuleEdge[] {
 
 export function ProgramGraph(props: Props) {
   const { store, automaton, layout, diagnostics, selection, acceptor } = props
-  const { stateId, transitionId, endOfWord, noRule } = props.active
+  const { stateId, transitionId, endOfWord, noRule, runs, choose } = props.active
   const access = useEditAccess(store, automaton)
   // Rebuild only when the displayed data changes, so a drag in progress is not reset by unrelated renders.
   const derivedNodes = useMemo(
@@ -791,7 +821,7 @@ export function ProgramGraph(props: Props) {
         layout,
         diagnostics,
         selection,
-        active: { stateId, transitionId, endOfWord, noRule },
+        active: { stateId, transitionId, endOfWord, noRule, runs },
         access,
         ...(acceptor === undefined ? {} : { acceptor }),
       }),
@@ -805,6 +835,7 @@ export function ProgramGraph(props: Props) {
       transitionId,
       endOfWord,
       noRule,
+      runs,
       acceptor,
       access,
     ],
@@ -817,11 +848,24 @@ export function ProgramGraph(props: Props) {
         layout,
         diagnostics,
         selection,
-        active: { stateId, transitionId, noRule },
+        active: { stateId, transitionId, noRule, runs, choose },
         access,
         ...(acceptor === undefined ? {} : { acceptor }),
       }),
-    [store, automaton, layout, diagnostics, selection, stateId, transitionId, noRule, acceptor, access],
+    [
+      store,
+      automaton,
+      layout,
+      diagnostics,
+      selection,
+      stateId,
+      transitionId,
+      noRule,
+      runs,
+      choose,
+      acceptor,
+      access,
+    ],
   )
   // Local copy for smooth dragging; replaced whenever the derived nodes change (reset during render).
   const [local, setLocal] = useState({ nodes: derivedNodes, source: derivedNodes })
@@ -887,14 +931,9 @@ export function ProgramGraph(props: Props) {
             if (node.type === 'state') store.getState().select({ kind: 'state', id: node.id })
           }}
           onEdgeClick={(_event, edge) => {
-            // An arrow to „Nein“ is no rule of its own: it selects its state.
-            store
-              .getState()
-              .select(
-                edge.id.startsWith(NO_EDGE_PREFIX)
-                  ? { kind: 'state', id: edge.source }
-                  : { kind: 'transition', id: edge.id },
-              )
+            // The same as its label: an arrow to „Nein“ selects its state, an arrow to choose from
+            // takes its rule (PD-079), every other arrow selects its rule.
+            edge.data?.onSelect()
           }}
           onPaneClick={() => {
             store.getState().select(undefined)

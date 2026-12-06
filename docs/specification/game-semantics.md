@@ -69,6 +69,23 @@ Procedure, depending on the level rule „Mit Falle“ / „Ohne Falle“ (`acce
 
 A word of length `n` needs at most `n` steps; every run is guaranteed to end.
 
+### 5b. Several next states and jumps (PD-079, ADR-135)
+
+A level, project or sandbox may allow **nondeterminism** for acceptors (`acceptor.nondeterminism`): `nextStates` allows several rules for one symbol in one state (an NFA), `jumps` also allows **jumps** – a rule without an action that reads nothing (`actions: []`, `blossomKind: any`; an ε-transition). Both are always „Ohne Falle“ (`acceptorRules(trap, nondeterminism)`); Mealy programs stay deterministic, and without the level rule several rules for one symbol stay the error `OVERLAPPING_TRANSITIONS` and a jump is the error `JUMP_NOT_ALLOWED`.
+
+**Runs.** A run for the first k symbols of a word is a sequence of states from the start state in which each next state follows by a rule for the symbol read, with jumps in between. The automaton says **Ja if at least one run reads the whole word and ends in a state with `accepting: true`**; for Nein every run must fail – end in another state, or be over because its state has no rule for the next symbol. „Lauf“ (run) keeps its meaning: a deterministic acceptor has exactly one run.
+
+**All runs at once („Alle Läufe“, the default).** The simulation follows a **set of states**:
+
+1. The **start set** is the start state plus every state its jumps reach (the jump closure: a fixpoint, so jump cycles end).
+2. **Before and after every step:** if the panda stands in front of the rock, the word has ended: verdict `accept` if a state of the set has `accepting: true`, else `reject` (`haltedNormally`, reason `endOfWord`).
+3. If the set is empty before the end of the word, the simulation ends with `reject` (reason `noStateLeft`); the rest of the word is not read.
+4. Otherwise **one step**: every state of the set takes every rule for the symbol under the panda; the next set is their next states plus their jump closure. A state without such a rule drops out. The panda moves one cell – one `move` for the whole step, on one working copy of the world.
+
+The set after k steps is exactly the set of the ends of all runs for the first k symbols, so the procedure decides the rule of acceptance. Sets are kept in the **order of the states in the program**, moves in the order of the set and of the rules in the program. For the run shown after Ja, every state of a set keeps one predecessor – the first rule that reached it in this order, else the first jump; following them back from the first Ja-state of the last set gives one run to Ja, always the same for the same word. The predecessors are display data only.
+
+**Choose yourself („Selbst wählen“).** The simulation follows **one** run. A step takes the state and a **choice**: one of the rules for the symbol under the panda or one of the jumps, in program order; with exactly one candidate the choice is implicit. A jump is a step of its own that does not move the panda. With no candidate before the end of the word the run is over (`haltedNormally`, verdict `reject`, reason `runOver`); at the end of the word the run ends in its state (reason `endOfWord`) – with jumps left, ending there is itself a choice. Its verdict is the verdict of **this run**, not of the automaton. The choice is input, so the step stays deterministic and atomic; while a choice is pending the snapshot lists the candidates and a running simulation pauses. „Schritt zurück“ restores the snapshot before the last choice.
+
 ## 6. Atomic execution of a transition
 
 1. Check that the status is `running` or a step was explicitly requested, and that the current state is normal.
@@ -91,4 +108,4 @@ The editor must prevent invalid overlaps: panda/rock; panda/bonsai; rock/blossom
 
 ## 9. Golden test requirements
 
-`fixtures/golden/engine-cases.json` provides cases for edges, all directions, sensors, plant pot/bonsai collision, blossom underneath, error rollback, and several actions. `fixtures/golden/automaton-cases.json` provides cases for automaton validation (overlap, coverage, reachability, 0/1/5 sensors, exclusive blossom sensors, action sequences with and without the one-action level rule) and complete runs (halt, missing transition, step limit, rollback, torus). These **acceptance fixtures** are run against the TypeScript engine (`tests/golden/engine-cases.test.ts`, `tests/golden/automaton-cases.test.ts`) and recomputed by the independent Python reference in `tools/validate_bundle.py`; the fixtures are never adapted to the code.
+`fixtures/golden/engine-cases.json` provides cases for edges, all directions, sensors, plant pot/bonsai collision, blossom underneath, error rollback, and several actions. `fixtures/golden/nfa-cases.json` provides the cases of §5b: validation with and without the level rule, the sets of every step, the number of runs and the run shown, chosen runs with jumps and jump cycles, and equivalence over sets. `fixtures/golden/automaton-cases.json` provides cases for automaton validation (overlap, coverage, reachability, 0/1/5 sensors, exclusive blossom sensors, action sequences with and without the one-action level rule) and complete runs (halt, missing transition, step limit, rollback, torus). These **acceptance fixtures** are run against the TypeScript engine (`tests/golden/engine-cases.test.ts`, `tests/golden/automaton-cases.test.ts`, `tests/golden/nfa-cases.test.ts`) and recomputed by the independent Python reference in `tools/validate_bundle.py`; the fixtures are never adapted to the code.

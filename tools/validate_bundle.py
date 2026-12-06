@@ -186,12 +186,15 @@ def matches(t, sensors, values):
 
 
 def validate_automaton(a, alphabet=('none', 'pink'), stage='explicit', max_actions=None, structure_only=False,
-                       allowed_sensors=None):
+                       allowed_sensors=None, nondeterminism=None):
     """Two-phase validation per diagnostics-and-run-status.md §3. Returns (errors, warnings) as sorted code sets.
     With structure_only, only phase 1 runs (structure, references, conditions, limits). allowed_sensors: the
-    sensors a level offers (allowedSensors, ADR-105); None means every sensor."""
+    sensors a level offers (allowedSensors, ADR-105); None means every sensor. nondeterminism (PD-079):
+    'nextStates' allows several rules for one symbol, 'jumps' also jumps; both are always „Ohne Falle“."""
     errors, warnings_ = set(), set()
     acceptor = a.get('kind') == 'acceptor'
+    if nondeterminism is not None:
+        stage = 'classic'
     if acceptor:
         for s in a['states']:
             if s['selectedSensors'] != ['blossomKind']:
@@ -199,7 +202,7 @@ def validate_automaton(a, alphabet=('none', 'pink'), stage='explicit', max_actio
         for t in a['transitions']:
             if t['to'] == STOP:
                 errors.add('ACCEPTOR_STOP_NOT_ALLOWED')
-            if t['actions'] != ['move']:
+            if t['actions'] != ['move'] and not is_jump(t):
                 errors.add('ACCEPTOR_ACTION_NOT_ALLOWED')
     elif any('accepting' in s for s in a['states']):
         errors.add('ACCEPTING_ON_MEALY')
@@ -244,8 +247,13 @@ def validate_automaton(a, alphabet=('none', 'pink'), stage='explicit', max_actio
     for sid, s in states.items():
         sel = s['selectedSensors']
         outgoing = [t for t in a['transitions'] if t['from'] == sid]
+        if acceptor:
+            # Jumps read nothing: they neither overlap a rule nor cover a symbol (PD-079).
+            if nondeterminism != 'jumps' and any(is_jump(t) for t in outgoing):
+                errors.add('JUMP_NOT_ALLOWED')
+            outgoing = [t for t in outgoing if not is_jump(t)]
         for t1, t2 in itertools.combinations(outgoing, 2):
-            if overlaps(t1, t2, sel):
+            if overlaps(t1, t2, sel) and not (acceptor and nondeterminism is not None):
                 errors.add('OVERLAPPING_TRANSITIONS')
         # PD-011: a level may allow fewer actions per rule (maxActionsPerRule), usually one
         if max_actions is not None and any(len(t['actions']) > max_actions for t in outgoing):
@@ -356,6 +364,146 @@ def run_acceptor(word, a, stage):
     raise AssertionError('acceptor read beyond the end of the word')
 
 
+# ------------------------------------------------------------- several runs (PD-079)
+
+def is_jump(t):
+    """A jump of an acceptor: no action and no symbol read."""
+    return t['actions'] == [] and t['conditions'].get('blossomKind', 'any') == 'any'
+
+
+def in_program_order(a, ids):
+    return [s['id'] for s in a['states'] if s['id'] in set(ids)]
+
+
+def outgoing_of(a, state):
+    return [t for t in a['transitions'] if t['from'] == state]
+
+
+def reading_rules(a, state, symbol):
+    return [t for t in outgoing_of(a, state)
+            if not is_jump(t) and matches(t, ['blossomKind'], {'blossomKind': symbol})]
+
+
+def jump_closure(a, states):
+    """(set, predecessors): every state reachable by jumps alone, and for each newly reached state the
+    first jump that reached it, searching breadth-first from the states in program order."""
+    reached, todo, via = set(states), in_program_order(a, states), {}
+    for frm in todo:  # the loop also visits the states appended while it runs
+        for t in outgoing_of(a, frm):
+            if is_jump(t) and t['to'] not in reached:
+                reached.add(t['to'])
+                via[t['to']] = (frm, t['id'])
+                todo.append(t['to'])
+    return in_program_order(a, reached), via
+
+
+def nfa_sets(a, word):
+    """[(set, predecessors)] for the start and after each symbol (game-semantics §5b); stops after the
+    first empty set. A state's predecessor is the first rule that reached it in program order, else the
+    first jump."""
+    start, via = jump_closure(a, [a['startStateId']])
+    out = [(start, via)]
+    for symbol in word:
+        current = out[-1][0]
+        if not current:
+            break
+        moves = [(s, t) for s in current for t in reading_rules(a, s, symbol)]
+        closed, jumps = jump_closure(a, [t['to'] for _, t in moves])
+        firsts = {}
+        for s, t in moves:
+            firsts.setdefault(t['to'], (s, t['id']))
+        out.append((closed, {**jumps, **firsts}))
+    return out
+
+
+def nfa_outcome(a, word):
+    """(verdict, haltReason, steps) of all runs at once."""
+    sets = nfa_sets(a, word)
+    steps, last = len(sets) - 1, sets[-1][0]
+    if steps < len(word):
+        return 'reject', 'noStateLeft', steps
+    accepting = any(s.get('accepting') is True for s in a['states'] if s['id'] in last)
+    return ('accept' if accepting else 'reject'), 'endOfWord', steps
+
+
+def nfa_accepting_run(a, word):
+    """The run shown after Ja: back from the first Ja-state of the last set along the predecessors."""
+    sets = nfa_sets(a, word)
+    if len(sets) - 1 < len(word):
+        return None
+    end = next((sid for sid in sets[-1][0] if any(s['id'] == sid and s.get('accepting') is True
+                                                    for s in a['states'])), None)
+    if end is None:
+        return None
+    jumps = {t['id'] for t in a['transitions'] if is_jump(t)}
+    path, k = [end], len(sets) - 1
+    while path[0] in sets[k][1]:
+        frm, tid = sets[k][1][path[0]]
+        path.insert(0, frm)
+        if tid not in jumps:
+            k -= 1
+    return path
+
+
+def nfa_run_count(a, word, limit=100_000):
+    """Number of runs (the Lauf-Tabelle): each choice in program order; a run ends after the whole word
+    or when nothing is left to do; within one position a run never jumps back to a state it visited."""
+    count = 0
+
+    def go(state, pos, here):
+        nonlocal count
+        assert_true(count < limit, 'too many runs for a golden case')
+        symbol = word[pos] if pos < len(word) else None
+        reading = [] if symbol is None else reading_rules(a, state, symbol)
+        jumps = [t for t in outgoing_of(a, state) if is_jump(t) and t['to'] not in here]
+        if symbol is None or not (reading or jumps):
+            count += 1
+        for t in outgoing_of(a, state):
+            if t in jumps:
+                go(t['to'], pos, here | {t['to']})
+            elif t in reading:
+                go(t['to'], pos + 1, {t['to']})
+
+    go(a['startStateId'], 0, {a['startStateId']})
+    return count
+
+
+def chosen_run(a, word, choices):
+    """„Selbst wählen“: (states, verdict, haltReason) of the run that the choices pick. With one candidate
+    the step needs no choice; at the end of the word the run may also end ('end')."""
+    states, pos, choices = [a['startStateId']], 0, list(choices)
+    while True:
+        state = states[-1]
+        symbol = word[pos] if pos < len(word) else None
+        options = [t for t in outgoing_of(a, state)
+                   if is_jump(t) or (symbol is not None and t in reading_rules(a, state, symbol))]
+        if symbol is None and options:
+            options.append('end')
+        if not options:
+            accepting = next(s for s in a['states'] if s['id'] == state).get('accepting') is True
+            if symbol is None:
+                return states, 'accept' if accepting else 'reject', 'endOfWord'
+            return states, 'reject', 'runOver'
+        if len(options) == 1:
+            pick = options[0]
+        else:
+            wanted = choices.pop(0)
+            pick = next(o for o in options if (o == 'end' and wanted == 'end')
+                        or (o != 'end' and o['id'] == wanted))
+        if pick == 'end':
+            accepting = next(s for s in a['states'] if s['id'] == state).get('accepting') is True
+            assert_true(not choices, 'unused choices')
+            return states, 'accept' if accepting else 'reject', 'endOfWord'
+        states.append(pick['to'])
+        if not is_jump(pick):
+            pos += 1
+
+
+def acceptor_verdict(word, a, stage, nondeterminism=None):
+    """The verdict of a deterministic or a nondeterministic acceptor."""
+    return run_acceptor(word, a, stage) if nondeterminism is None else nfa_outcome(a, word)[0]
+
+
 def check_criterion(result, c):
     w = result['world']
     p = w['panda']
@@ -418,6 +566,17 @@ def base_level_errors(lvl):
             errors.append('LIMIT_EXCEEDED')
         if any(s not in alphabet for w in words for s in w['word']):
             errors.append('WORD_SYMBOL_NOT_IN_ALPHABET')
+        # PD-079: several runs only „Ohne Falle“; a run view only with several runs
+        # „Läufe probieren“ while answering only in a „Was passiert?“ level with several runs
+        try_runs = 'tryRuns' in spec and ('nondeterminism' not in spec
+                                          or (lvl.get('task') or {}).get('type') != 'predict')
+        if ('nondeterminism' in spec and spec['stage'] != 'classic') or ('runView' in spec and 'nondeterminism' not in spec) or try_runs:
+            errors.append('ACCEPTOR_SPEC_MISMATCH')
+        # An automaton shown beside the task may use several next states and jumps.
+        given = spec.get('given')
+        if given is not None and (not is_acceptor(given)
+                                  or validate_automaton(given, alphabet, 'classic', nondeterminism='jumps')[0]):
+            errors.append('TASK_SPEC_MISMATCH')
         return errors
     tcs = lvl['testCases']
     if len(tcs) > TEST_CASES_MAX:
@@ -447,13 +606,21 @@ def base_level_errors(lvl):
 # ------------------------------------------------------------- task types (PD-034)
 
 QUESTION_STEP_MAX, QUESTIONS_MAX = 30, 10
-ACCEPTOR_QUESTIONS = ('verdict', 'belongs')
+ACCEPTOR_QUESTIONS = ('verdict', 'belongs', 'statesAfter', 'runCount')
+# Questions about several runs (PD-079): only in nondeterministic levels.
+NONDETERMINISTIC_QUESTIONS = ('statesAfter', 'runCount')
+NO_STATE = '-'
 
 
 def context_of(lvl):
     """(alphabet, stage) an automaton of this level is validated and run with."""
     spec = lvl.get('acceptor')
     return (spec['alphabet'], spec['stage']) if spec else (('none', 'pink'), 'explicit')
+
+
+def nondeterminism_of(lvl):
+    """'nextStates', 'jumps' or None (a DFA) – the level rule of PD-079."""
+    return (lvl.get('acceptor') or {}).get('nondeterminism')
 
 
 def is_acceptor(a):
@@ -466,7 +633,8 @@ def given_program_errors(lvl, program, must_run):
         return ['START_KIND_MISMATCH']
     alphabet, stage = context_of(lvl)
     errors, _ = validate_automaton(program, alphabet, stage, lvl.get('maxActionsPerRule'),
-                                   structure_only=not must_run, allowed_sensors=lvl.get('allowedSensors'))
+                                   structure_only=not must_run, allowed_sensors=lvl.get('allowedSensors'),
+                                   nondeterminism=nondeterminism_of(lvl))
     return ['TASK_SPEC_MISMATCH'] if errors else []
 
 
@@ -485,7 +653,8 @@ def question_errors(lvl, questions):
     if len({q['id'] for q in questions}) != len(questions):
         errors.append('TASK_SPEC_MISMATCH')
     for q in questions:
-        if (q['kind'] in ACCEPTOR_QUESTIONS) != acceptor:
+        if ((q['kind'] in ACCEPTOR_QUESTIONS) != acceptor
+                or (q['kind'] in NONDETERMINISTIC_QUESTIONS and nondeterminism_of(lvl) is None)):
             errors.append('TASK_SPEC_MISMATCH')
         if q['kind'] == 'failingWorld':
             world_ok = 'testCaseId' not in q
@@ -494,6 +663,10 @@ def question_errors(lvl, questions):
         step = q.get('step')
         if q['kind'] == 'stateAfter':
             step_ok = isinstance(step, int) and 1 <= step <= QUESTION_STEP_MAX
+        elif q['kind'] == 'statesAfter':  # the set after 0 … n symbols of the word
+            word = next((w['word'] for w in lvl['acceptor']['words'] if w['id'] == q.get('testCaseId')), []) \
+                if 'acceptor' in lvl else []
+            step_ok = isinstance(step, int) and 0 <= step <= len(word)
         else:
             step_ok = step is None
         if not (world_ok and step_ok):
@@ -551,6 +724,16 @@ def task_errors(lvl):
                 if {'ACCEPTOR_INCOMPLETE', 'END_OF_WORD_UNDECIDED'} & set(warns):
                     errors.append('TASK_SPEC_MISMATCH')
         if any(not n.strip() or len(n) > 40 for n in task['names']):
+            errors.append('TASK_SPEC_MISMATCH')
+    if task is not None and task['type'] == 'findRun':
+        # „Lauf finden“ (PD-079): a nondeterministic program with a run to Ja for every word
+        if level_mode(lvl) != 'acceptor' or nondeterminism_of(lvl) is None:
+            errors.append('TASK_SPEC_MISMATCH')
+        program_errors = given_program_errors(lvl, task['program'], must_run=True)
+        errors += program_errors
+        words = lvl.get('acceptor', {}).get('words', [])
+        if not program_errors and any(w['expected'] != 'accept' or nfa_outcome(task['program'], w['word'])[0] != 'accept'
+                                      for w in words):
             errors.append('TASK_SPEC_MISMATCH')
     return errors
 
@@ -677,8 +860,16 @@ def expected_answer(lvl, q):
     if q['kind'] == 'verdict':
         if entry is None:
             return 'undefined', 'world'
-        verdict = run_acceptor(entry['word'], program, spec['stage'])
+        verdict = acceptor_verdict(entry['word'], program, spec['stage'], nondeterminism_of(lvl))
         return ('ok', verdict) if verdict in ('accept', 'reject') else ('undefined', 'noVerdict')
+    if q['kind'] in NONDETERMINISTIC_QUESTIONS:
+        if entry is None:
+            return 'undefined', 'world'
+        if q['kind'] == 'runCount':
+            return 'ok', str(nfa_run_count(program, entry['word']))
+        sets = nfa_sets(program, entry['word'][:q['step']])
+        states = sets[-1][0] if len(sets) - 1 == q['step'] else []
+        return 'ok', ','.join(states) or NO_STATE
     tc = next((t for t in lvl['testCases'] if t['id'] == q.get('testCaseId')), None)
     if tc is None:
         return 'undefined', 'world'
@@ -711,16 +902,19 @@ def expected_answer(lvl, q):
     return ('ok', value()) if defined else ('undefined', reason)
 
 
-def acceptors_equivalent(a, b, alphabet, stage):
+def acceptors_equivalent(a, b, alphabet, stage, nondeterminism=None):
     """None if both acceptors give the same outcome on every word, else the shortest word with different
     outcomes, the first in alphabet order among those (ADR-099). A position is ('state', id),
     ('sink', 'reject') for „Nein“ „Ohne Falle“ (stage classic) or ('sink', 'error') for a failed run; the search is
-    breadth-first over pairs of positions."""
+    breadth-first over pairs of positions. With nondeterminism (PD-079) a position is ('set', states)."""
     symbols = [s for s in WORD_SYMBOLS if s in alphabet]
 
     def step(m, pos, symbol):
         if pos[0] == 'sink':
             return pos
+        if pos[0] == 'set':
+            moved = [t['to'] for sid in pos[1] for t in reading_rules(m, sid, symbol)]
+            return 'set', tuple(jump_closure(m, moved)[0])
         for t in m['transitions']:
             if t['from'] == pos[1] and matches(t, ['blossomKind'], {'blossomKind': symbol}):
                 return 'state', t['to']
@@ -729,12 +923,19 @@ def acceptors_equivalent(a, b, alphabet, stage):
     def end(m, pos):
         if pos[0] == 'sink':
             return pos[1]
+        if pos[0] == 'set':
+            return 'accept' if any(s.get('accepting') is True for s in m['states'] if s['id'] in pos[1]) else 'reject'
         acc = next((s for s in m['states'] if s['id'] == pos[1]), {}).get('accepting')
         if acc is None:
             return 'error' if STAGES[stage]['decide'] else 'reject'
         return 'accept' if acc else 'reject'
 
-    first = (('state', a['startStateId']), ('state', b['startStateId']))
+    def begin(m):
+        if nondeterminism is None:
+            return 'state', m['startStateId']
+        return 'set', tuple(jump_closure(m, [m['startStateId']])[0])
+
+    first = (begin(a), begin(b))
     seen, queue = {first}, deque([(first, [])])
     while queue:
         (pa, pb), word = queue.popleft()
@@ -765,7 +966,49 @@ def golden_level(case, automata):
         task['program'] = named(task['program'])
     if task is not None and 'programs' in task:
         task['programs'] = [named(p) for p in task['programs']]
+    if 'given' in lvl.get('acceptor', {}):
+        lvl['acceptor']['given'] = named(lvl['acceptor']['given'])
     return lvl
+
+
+def check_nfa_cases(validate):
+    """fixtures/golden/nfa-cases.json (PD-079): validation, sets, runs, chosen runs and equivalence."""
+    doc = read('fixtures/golden/nfa-cases.json')
+    assert_true(doc['format'] == 'pandomat-golden-nfa-cases', 'nfa cases format')
+    automata, alphabet, stage = doc['automata'], doc['alphabet'], doc['stage']
+    if validate:
+        for name, a in automata.items():
+            validate('automaton-v1.schema.json', a, f'nfa automaton {name}')
+    for c in doc['cases']:
+        where, exp, nd = c['id'], c['expected'], c['nondeterminism']
+        if c['category'] == 'equivalence':
+            for x, y in ((c['a'], c['b']), (c['b'], c['a'])):
+                word = acceptors_equivalent(automata[x], automata[y], alphabet, stage, nd)
+                assert_true(word == exp['word'], f'{where}: shortest word {word}')
+            continue
+        a = automata[c['automaton']]
+        errors, warns = validate_automaton(a, alphabet, stage, nondeterminism=nd)
+        if c['category'] == 'validation':
+            assert_true(errors == sorted(exp['errors']), f'{where}: errors {errors}')
+            assert_true(warns == sorted(exp['warnings']), f'{where}: warnings {warns}')
+            continue
+        assert_true(not errors, f'{where}: needs a valid acceptor, got {errors}')
+        if c['category'] == 'sets':
+            sets = [list(states) for states, _ in nfa_sets(a, c['word'])]
+            assert_true(sets == exp['sets'], f'{where}: sets {sets}')
+            outcome = nfa_outcome(a, c['word'])
+            assert_true(outcome == (exp['verdict'], exp['haltReason'], exp['steps']), f'{where}: {outcome}')
+            count = nfa_run_count(a, c['word'])
+            assert_true(count == exp['runCount'], f'{where}: {count} runs')
+            shown = nfa_accepting_run(a, c['word'])
+            assert_true(shown == exp['acceptingRun'], f'{where}: run shown {shown}')
+            # Acceptance by runs: Ja exactly when a run reads the whole word and ends in a Ja-state.
+            assert_true((shown is not None) == (exp['verdict'] == 'accept'), f'{where}: run to Ja')
+        else:
+            states, verdict, reason = chosen_run(a, c['word'], c['choices'])
+            got = (states, len(states) - 1, verdict, reason)
+            assert_true(got == (exp['states'], exp['steps'], exp['verdict'], exp['haltReason']), f'{where}: {got}')
+    return len(doc['cases'])
 
 
 def check_task_cases(validate):
@@ -841,14 +1084,15 @@ def solves(lvl, a):
     """True if `a` passes every required test world (or judges every example word) of the level,
     without looking at requirements (diagnostics §8)."""
     alphabet, stage = context_of(lvl)
+    nd = nondeterminism_of(lvl)
     errors, warns = validate_automaton(a, alphabet, stage, lvl.get('maxActionsPerRule'),
-                                       allowed_sensors=lvl.get('allowedSensors'))
+                                       allowed_sensors=lvl.get('allowedSensors'), nondeterminism=nd)
     if errors or (level_mode(lvl) == 'acceptor') != is_acceptor(a):
         return False
     if level_mode(lvl) == 'acceptor':
         if {'ACCEPTOR_INCOMPLETE', 'END_OF_WORD_UNDECIDED'} & set(warns):
             return False
-        return all(run_acceptor(w['word'], a, stage) == w['expected'] for w in lvl['acceptor']['words'])
+        return all(acceptor_verdict(w['word'], a, stage, nd) == w['expected'] for w in lvl['acceptor']['words'])
     return all(test_outcome(a, t) == 'pass' for t in lvl['testCases'] if t['required'])
 
 
@@ -882,11 +1126,12 @@ def check_distinguish(lvl, ref):
     assert_true(ref is not None and 'answer' in ref, f'{where}: no stored answer for revision {lvl["revision"]}')
     a, b = lvl['task']['programs']
     alphabet, stage = context_of(lvl)
-    word = acceptors_equivalent(a, b, alphabet, stage)
+    nd = nondeterminism_of(lvl)
+    word = acceptors_equivalent(a, b, alphabet, stage, nd)
     want = {'kind': 'same'} if word is None else {'kind': 'word', 'word': word}
     assert_true(ref['answer'] == want, f'{where}: stored answer {ref["answer"]} != computed {want}')
     if word is not None:
-        verdicts = (run_acceptor(word, a, stage), run_acceptor(word, b, stage))
+        verdicts = (acceptor_verdict(word, a, stage, nd), acceptor_verdict(word, b, stage, nd))
         assert_true(all(v in ('accept', 'reject') for v in verdicts) and verdicts[0] != verdicts[1],
                     f'{where}: the shortest distinguishing word {word} gives {verdicts}, not two verdicts')
 
@@ -897,7 +1142,7 @@ def check_builtin_levels(seed, solutions, validate):
     assert_true(len(index) == len(solutions), 'duplicate reference entry')
     assert_true(len({lvl['id'] for lvl in seed}) == len(seed), 'duplicate seed level id')
     by_id = {lvl['id']: lvl for lvl in seed}
-    stats = {'checks': 0, 'acceptor': 0, 'start': 0, 'predict': 0, 'questions': 0, 'distinguish': 0}
+    stats = {'checks': 0, 'acceptor': 0, 'start': 0, 'predict': 0, 'questions': 0, 'distinguish': 0, 'findRun': 0}
     multi_state = 0
     used_sensors, used_actions, wraps = set(), set(), False
     for lvl in seed:
@@ -916,6 +1161,9 @@ def check_builtin_levels(seed, solutions, validate):
             check_distinguish(lvl, ref)
             stats['distinguish'] += 1
             continue
+        if task_type(lvl) == 'findRun':  # level_errors proved a run to Ja for every word (PD-079)
+            stats['findRun'] += 1
+            continue
         assert_true(ref is not None and 'automaton' in ref, f'{where}: no reference automaton for '
                                                             f'revision {lvl["revision"]}')
         a = ref['automaton']
@@ -928,13 +1176,17 @@ def check_builtin_levels(seed, solutions, validate):
         assert_true(not open_items, f'{where}: reference breaks requirements {open_items}')
         if level_mode(lvl) == 'acceptor':
             spec = lvl['acceptor']
-            errors, warns = validate_automaton(a, spec['alphabet'], spec['stage'])
+            nd = nondeterminism_of(lvl)
+            errors, warns = validate_automaton(a, spec['alphabet'], spec['stage'], nondeterminism=nd)
             assert_true(not errors, f'{where}: reference acceptor invalid {errors}')
             open_cases = {'ACCEPTOR_INCOMPLETE', 'END_OF_WORD_UNDECIDED'} & set(warns)
             assert_true(not open_cases, f'{where}: reference leaves cases open {open_cases}')
             for w in spec['words']:
-                verdict = run_acceptor(w['word'], a, spec['stage'])
+                verdict = acceptor_verdict(w['word'], a, spec['stage'], nd)
                 assert_true(verdict == w['expected'], f'{where}/{w["id"]}: {verdict} != {w["expected"]}')
+                if 'given' in spec:  # the automaton beside the task decides the same words
+                    given = acceptor_verdict(w['word'], spec['given'], 'classic', 'jumps')
+                    assert_true(given == w['expected'], f'{where}/{w["id"]}: given says {given}')
                 stats['checks'] += 1
             stats['acceptor'] += 1
             continue
@@ -1123,6 +1375,7 @@ def main():
             verdict = run_acceptor(c['word'], c['automaton'], c['stage'])
             assert_true(verdict == exp.get('errorCode', exp.get('verdict')), f'{c["id"]}: {verdict}')
 
+    n_nfa = check_nfa_cases(validate)
     task_counts = check_task_cases(validate)
 
     # Built-in levels and reference data (PD-003, PD-005, PD-008, PD-034)
@@ -1138,7 +1391,7 @@ def main():
     print(f'OK: {len(adr)} ADRs, {n_codes} diagnostic codes in the catalog, {n_links} relative links, '
           f'{len(images)} referenced graphics, {len(store)} schemas, '
           f'{len(g["cases"])} engine golden cases, {n_validation} automaton validation cases, '
-          f'{n_runs} automaton run cases, {len(acc["cases"])} acceptor cases, '
+          f'{n_runs} automaton run cases, {len(acc["cases"])} acceptor cases, {n_nfa} nondeterministic acceptor cases, '
           f'{sum(v for k, v in task_counts.items() if k != "questions")} task cases '
           f'({task_counts["predict"]} predict with {task_counts["questions"]} questions, '
           f'{task_counts["cycle"]} cycle, {task_counts["requirements"]} requirements, '

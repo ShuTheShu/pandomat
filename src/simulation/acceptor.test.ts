@@ -113,12 +113,27 @@ describe('level rules „Mit Falle“ and „Ohne Falle“ (PD-076)', () => {
       endOfWord: 'decide',
       missingRule: 'error',
       completeToFinish: true,
+      nextStates: false,
+      jumps: false,
     })
     expect(acceptorRules('optional')).toEqual({
       endOfWord: 'defaultReject',
       missingRule: 'reject',
       completeToFinish: false,
+      nextStates: false,
+      jumps: false,
     })
+  })
+
+  it('a nondeterministic acceptor is always „Ohne Falle“ (PD-079)', () => {
+    for (const trap of ['required', 'optional'] as const) {
+      expect(acceptorRules(trap, 'nextStates')).toEqual({ ...acceptorRules('optional'), nextStates: true })
+      expect(acceptorRules(trap, 'jumps')).toEqual({
+        ...acceptorRules('optional'),
+        nextStates: true,
+        jumps: true,
+      })
+    }
   })
 
   it('reads the former help stages as level rules and writes them back (ADR-133)', () => {

@@ -1,0 +1,515 @@
+{
+  "format": "pandomat-golden-nfa-cases",
+  "schemaVersion": 1,
+  "note": "Nondeterministic acceptors (PD-079, game-semantics §5b): validation per level rule, all runs as sets, the runs and the run to Ja, chosen runs and equivalence. Alphabet „Lücke, Bambus“, level rule „Ohne Falle“. Checked by the TypeScript engine and tools/validate_bundle.py.",
+  "alphabet": ["none", "pink"],
+  "stage": "classic",
+  "automata": {
+    "secondLast": {
+      "kind": "acceptor",
+      "startStateId": "A",
+      "states": [
+        { "id": "A", "name": "A", "selectedSensors": ["blossomKind"], "accepting": false },
+        { "id": "B", "name": "B", "selectedSensors": ["blossomKind"], "accepting": false },
+        { "id": "C", "name": "C", "selectedSensors": ["blossomKind"], "accepting": true }
+      ],
+      "transitions": [
+        { "id": "aL", "from": "A", "to": "A", "conditions": { "blossomKind": "none" }, "actions": ["move"] },
+        { "id": "aB", "from": "A", "to": "A", "conditions": { "blossomKind": "pink" }, "actions": ["move"] },
+        { "id": "aBb", "from": "A", "to": "B", "conditions": { "blossomKind": "pink" }, "actions": ["move"] },
+        { "id": "bL", "from": "B", "to": "C", "conditions": { "blossomKind": "none" }, "actions": ["move"] },
+        { "id": "bB", "from": "B", "to": "C", "conditions": { "blossomKind": "pink" }, "actions": ["move"] }
+      ]
+    },
+    "secondLastDfa": {
+      "kind": "acceptor",
+      "startStateId": "q0",
+      "states": [
+        { "id": "q0", "name": "q0", "selectedSensors": ["blossomKind"], "accepting": false },
+        { "id": "q1", "name": "q1", "selectedSensors": ["blossomKind"], "accepting": false },
+        { "id": "q2", "name": "q2", "selectedSensors": ["blossomKind"], "accepting": true },
+        { "id": "q3", "name": "q3", "selectedSensors": ["blossomKind"], "accepting": true }
+      ],
+      "transitions": [
+        { "id": "q0L", "from": "q0", "to": "q0", "conditions": { "blossomKind": "none" }, "actions": ["move"] },
+        { "id": "q0B", "from": "q0", "to": "q1", "conditions": { "blossomKind": "pink" }, "actions": ["move"] },
+        { "id": "q1L", "from": "q1", "to": "q2", "conditions": { "blossomKind": "none" }, "actions": ["move"] },
+        { "id": "q1B", "from": "q1", "to": "q3", "conditions": { "blossomKind": "pink" }, "actions": ["move"] },
+        { "id": "q2L", "from": "q2", "to": "q0", "conditions": { "blossomKind": "none" }, "actions": ["move"] },
+        { "id": "q2B", "from": "q2", "to": "q1", "conditions": { "blossomKind": "pink" }, "actions": ["move"] },
+        { "id": "q3L", "from": "q3", "to": "q2", "conditions": { "blossomKind": "none" }, "actions": ["move"] },
+        { "id": "q3B", "from": "q3", "to": "q3", "conditions": { "blossomKind": "pink" }, "actions": ["move"] }
+      ]
+    },
+    "atLeastOne": {
+      "kind": "acceptor",
+      "startStateId": "A",
+      "states": [
+        { "id": "A", "name": "A", "selectedSensors": ["blossomKind"], "accepting": false },
+        { "id": "B", "name": "B", "selectedSensors": ["blossomKind"], "accepting": true }
+      ],
+      "transitions": [
+        { "id": "aL", "from": "A", "to": "A", "conditions": { "blossomKind": "none" }, "actions": ["move"] },
+        { "id": "aB", "from": "A", "to": "A", "conditions": { "blossomKind": "pink" }, "actions": ["move"] },
+        { "id": "aBb", "from": "A", "to": "B", "conditions": { "blossomKind": "pink" }, "actions": ["move"] },
+        { "id": "bL", "from": "B", "to": "B", "conditions": { "blossomKind": "none" }, "actions": ["move"] },
+        { "id": "bB", "from": "B", "to": "B", "conditions": { "blossomKind": "pink" }, "actions": ["move"] }
+      ]
+    },
+    "doubling": {
+      "kind": "acceptor",
+      "startStateId": "A",
+      "states": [
+        { "id": "A", "name": "A", "selectedSensors": ["blossomKind"], "accepting": false },
+        { "id": "B", "name": "B", "selectedSensors": ["blossomKind"], "accepting": true }
+      ],
+      "transitions": [
+        { "id": "aA", "from": "A", "to": "A", "conditions": { "blossomKind": "pink" }, "actions": ["move"] },
+        { "id": "aB", "from": "A", "to": "B", "conditions": { "blossomKind": "pink" }, "actions": ["move"] },
+        { "id": "bA", "from": "B", "to": "A", "conditions": { "blossomKind": "pink" }, "actions": ["move"] },
+        { "id": "bB", "from": "B", "to": "B", "conditions": { "blossomKind": "pink" }, "actions": ["move"] }
+      ]
+    },
+    "dead": {
+      "kind": "acceptor",
+      "startStateId": "A",
+      "states": [
+        { "id": "A", "name": "A", "selectedSensors": ["blossomKind"], "accepting": false },
+        { "id": "B", "name": "B", "selectedSensors": ["blossomKind"], "accepting": false },
+        { "id": "C", "name": "C", "selectedSensors": ["blossomKind"], "accepting": true }
+      ],
+      "transitions": [
+        { "id": "aB", "from": "A", "to": "B", "conditions": { "blossomKind": "pink" }, "actions": ["move"] }
+      ]
+    },
+    "either": {
+      "kind": "acceptor",
+      "startStateId": "S",
+      "states": [
+        { "id": "S", "name": "S", "selectedSensors": ["blossomKind"], "accepting": false },
+        { "id": "P", "name": "P", "selectedSensors": ["blossomKind"], "accepting": true },
+        { "id": "E", "name": "E", "selectedSensors": ["blossomKind"], "accepting": true },
+        { "id": "O", "name": "O", "selectedSensors": ["blossomKind"], "accepting": false }
+      ],
+      "transitions": [
+        { "id": "sP", "from": "S", "to": "P", "conditions": { "blossomKind": "any" }, "actions": [] },
+        { "id": "sE", "from": "S", "to": "E", "conditions": { "blossomKind": "any" }, "actions": [] },
+        { "id": "pB", "from": "P", "to": "P", "conditions": { "blossomKind": "pink" }, "actions": ["move"] },
+        { "id": "eL", "from": "E", "to": "E", "conditions": { "blossomKind": "none" }, "actions": ["move"] },
+        { "id": "eB", "from": "E", "to": "O", "conditions": { "blossomKind": "pink" }, "actions": ["move"] },
+        { "id": "oL", "from": "O", "to": "O", "conditions": { "blossomKind": "none" }, "actions": ["move"] },
+        { "id": "oB", "from": "O", "to": "E", "conditions": { "blossomKind": "pink" }, "actions": ["move"] }
+      ]
+    },
+    "eitherWithoutJumps": {
+      "kind": "acceptor",
+      "startStateId": "S",
+      "states": [
+        { "id": "S", "name": "S", "selectedSensors": ["blossomKind"], "accepting": true },
+        { "id": "P", "name": "P", "selectedSensors": ["blossomKind"], "accepting": true },
+        { "id": "E", "name": "E", "selectedSensors": ["blossomKind"], "accepting": true },
+        { "id": "O", "name": "O", "selectedSensors": ["blossomKind"], "accepting": false }
+      ],
+      "transitions": [
+        { "id": "sB", "from": "S", "to": "P", "conditions": { "blossomKind": "pink" }, "actions": ["move"] },
+        { "id": "sL", "from": "S", "to": "E", "conditions": { "blossomKind": "none" }, "actions": ["move"] },
+        { "id": "sBo", "from": "S", "to": "O", "conditions": { "blossomKind": "pink" }, "actions": ["move"] },
+        { "id": "pB", "from": "P", "to": "P", "conditions": { "blossomKind": "pink" }, "actions": ["move"] },
+        { "id": "eL", "from": "E", "to": "E", "conditions": { "blossomKind": "none" }, "actions": ["move"] },
+        { "id": "eB", "from": "E", "to": "O", "conditions": { "blossomKind": "pink" }, "actions": ["move"] },
+        { "id": "oL", "from": "O", "to": "O", "conditions": { "blossomKind": "none" }, "actions": ["move"] },
+        { "id": "oB", "from": "O", "to": "E", "conditions": { "blossomKind": "pink" }, "actions": ["move"] }
+      ]
+    },
+    "cycle": {
+      "kind": "acceptor",
+      "startStateId": "X",
+      "states": [
+        { "id": "X", "name": "X", "selectedSensors": ["blossomKind"], "accepting": false },
+        { "id": "Y", "name": "Y", "selectedSensors": ["blossomKind"], "accepting": false },
+        { "id": "Z", "name": "Z", "selectedSensors": ["blossomKind"], "accepting": true }
+      ],
+      "transitions": [
+        { "id": "xy", "from": "X", "to": "Y", "conditions": { "blossomKind": "any" }, "actions": [] },
+        { "id": "yx", "from": "Y", "to": "X", "conditions": { "blossomKind": "any" }, "actions": [] },
+        { "id": "yB", "from": "Y", "to": "Z", "conditions": { "blossomKind": "pink" }, "actions": ["move"] }
+      ]
+    },
+    "symbolWithoutMove": {
+      "kind": "acceptor",
+      "startStateId": "A",
+      "states": [
+        { "id": "A", "name": "A", "selectedSensors": ["blossomKind"], "accepting": false },
+        { "id": "B", "name": "B", "selectedSensors": ["blossomKind"], "accepting": true }
+      ],
+      "transitions": [
+        { "id": "aB", "from": "A", "to": "B", "conditions": { "blossomKind": "pink" }, "actions": [] }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "NFA-VAL-OVERLAP-WITHOUT-LEVEL-RULE",
+      "category": "validation",
+      "automaton": "secondLast",
+      "nondeterminism": null,
+      "expected": { "errors": ["OVERLAPPING_TRANSITIONS"], "warnings": [] }
+    },
+    {
+      "id": "NFA-VAL-NEXT-STATES",
+      "category": "validation",
+      "automaton": "secondLast",
+      "nondeterminism": "nextStates",
+      "expected": { "errors": [], "warnings": [] }
+    },
+    {
+      "id": "NFA-VAL-JUMP-NOT-ALLOWED",
+      "category": "validation",
+      "automaton": "either",
+      "nondeterminism": "nextStates",
+      "expected": { "errors": ["JUMP_NOT_ALLOWED"], "warnings": [] }
+    },
+    {
+      "id": "NFA-VAL-JUMP-WITHOUT-LEVEL-RULE",
+      "category": "validation",
+      "automaton": "either",
+      "nondeterminism": null,
+      "expected": { "errors": ["JUMP_NOT_ALLOWED"], "warnings": [] }
+    },
+    {
+      "id": "NFA-VAL-JUMPS",
+      "category": "validation",
+      "automaton": "either",
+      "nondeterminism": "jumps",
+      "expected": { "errors": [], "warnings": [] }
+    },
+    {
+      "id": "NFA-VAL-JUMP-CYCLE",
+      "category": "validation",
+      "automaton": "cycle",
+      "nondeterminism": "jumps",
+      "expected": { "errors": [], "warnings": [] }
+    },
+    {
+      "id": "NFA-VAL-NO-MOVE-WITH-SYMBOL",
+      "category": "validation",
+      "automaton": "symbolWithoutMove",
+      "nondeterminism": "jumps",
+      "expected": { "errors": ["ACCEPTOR_ACTION_NOT_ALLOWED"], "warnings": [] }
+    },
+    {
+      "id": "NFA-SETS-SECOND-LAST-YES",
+      "category": "sets",
+      "automaton": "secondLast",
+      "nondeterminism": "nextStates",
+      "word": ["pink", "pink", "none"],
+      "expected": {
+        "sets": [["A"], ["A", "B"], ["A", "B", "C"], ["A", "C"]],
+        "verdict": "accept",
+        "haltReason": "endOfWord",
+        "steps": 3,
+        "runCount": 3,
+        "acceptingRun": ["A", "A", "B", "C"]
+      }
+    },
+    {
+      "id": "NFA-SETS-SECOND-LAST-NO",
+      "category": "sets",
+      "automaton": "secondLast",
+      "nondeterminism": "nextStates",
+      "word": ["pink", "none", "none"],
+      "expected": {
+        "sets": [["A"], ["A", "B"], ["A", "C"], ["A"]],
+        "verdict": "reject",
+        "haltReason": "endOfWord",
+        "steps": 3,
+        "runCount": 2,
+        "acceptingRun": null
+      }
+    },
+    {
+      "id": "NFA-SETS-EMPTY-WORD",
+      "category": "sets",
+      "automaton": "secondLast",
+      "nondeterminism": "nextStates",
+      "word": [],
+      "expected": {
+        "sets": [["A"]],
+        "verdict": "reject",
+        "haltReason": "endOfWord",
+        "steps": 0,
+        "runCount": 1,
+        "acceptingRun": null
+      }
+    },
+    {
+      "id": "NFA-SETS-NO-STATE-LEFT",
+      "category": "sets",
+      "automaton": "dead",
+      "nondeterminism": "nextStates",
+      "word": ["pink", "none", "pink"],
+      "expected": {
+        "sets": [["A"], ["B"], []],
+        "verdict": "reject",
+        "haltReason": "noStateLeft",
+        "steps": 2,
+        "runCount": 1,
+        "acceptingRun": null
+      }
+    },
+    {
+      "id": "NFA-SETS-RUNS-MEET",
+      "category": "sets",
+      "automaton": "atLeastOne",
+      "nondeterminism": "nextStates",
+      "word": ["pink", "pink", "none"],
+      "expected": {
+        "sets": [["A"], ["A", "B"], ["A", "B"], ["A", "B"]],
+        "verdict": "accept",
+        "haltReason": "endOfWord",
+        "steps": 3,
+        "runCount": 3,
+        "acceptingRun": ["A", "A", "B", "B"]
+      }
+    },
+    {
+      "id": "NFA-SETS-DOUBLING",
+      "category": "sets",
+      "automaton": "doubling",
+      "nondeterminism": "nextStates",
+      "word": ["pink", "pink", "pink", "pink"],
+      "expected": {
+        "sets": [["A"], ["A", "B"], ["A", "B"], ["A", "B"], ["A", "B"]],
+        "verdict": "accept",
+        "haltReason": "endOfWord",
+        "steps": 4,
+        "runCount": 16,
+        "acceptingRun": ["A", "A", "A", "A", "B"]
+      }
+    },
+    {
+      "id": "NFA-SETS-DOUBLING-OVER",
+      "category": "sets",
+      "automaton": "doubling",
+      "nondeterminism": "nextStates",
+      "word": ["pink", "none"],
+      "expected": {
+        "sets": [["A"], ["A", "B"], []],
+        "verdict": "reject",
+        "haltReason": "endOfWord",
+        "steps": 2,
+        "runCount": 2,
+        "acceptingRun": null
+      }
+    },
+    {
+      "id": "NFA-SETS-JUMP-START",
+      "category": "sets",
+      "automaton": "either",
+      "nondeterminism": "jumps",
+      "word": [],
+      "expected": {
+        "sets": [["S", "P", "E"]],
+        "verdict": "accept",
+        "haltReason": "endOfWord",
+        "steps": 0,
+        "runCount": 3,
+        "acceptingRun": ["S", "P"]
+      }
+    },
+    {
+      "id": "NFA-SETS-JUMP-ONE",
+      "category": "sets",
+      "automaton": "either",
+      "nondeterminism": "jumps",
+      "word": ["pink"],
+      "expected": {
+        "sets": [["S", "P", "E"], ["P", "O"]],
+        "verdict": "accept",
+        "haltReason": "endOfWord",
+        "steps": 1,
+        "runCount": 2,
+        "acceptingRun": ["S", "P", "P"]
+      }
+    },
+    {
+      "id": "NFA-SETS-JUMP-NO",
+      "category": "sets",
+      "automaton": "either",
+      "nondeterminism": "jumps",
+      "word": ["pink", "none"],
+      "expected": {
+        "sets": [["S", "P", "E"], ["P", "O"], ["O"]],
+        "verdict": "reject",
+        "haltReason": "endOfWord",
+        "steps": 2,
+        "runCount": 2,
+        "acceptingRun": null
+      }
+    },
+    {
+      "id": "NFA-SETS-JUMP-EVEN",
+      "category": "sets",
+      "automaton": "either",
+      "nondeterminism": "jumps",
+      "word": ["none", "pink", "pink"],
+      "expected": {
+        "sets": [["S", "P", "E"], ["E"], ["O"], ["E"]],
+        "verdict": "accept",
+        "haltReason": "endOfWord",
+        "steps": 3,
+        "runCount": 2,
+        "acceptingRun": ["S", "E", "E", "O", "E"]
+      }
+    },
+    {
+      "id": "NFA-SETS-JUMP-CYCLE-EMPTY",
+      "category": "sets",
+      "automaton": "cycle",
+      "nondeterminism": "jumps",
+      "word": [],
+      "expected": {
+        "sets": [["X", "Y"]],
+        "verdict": "reject",
+        "haltReason": "endOfWord",
+        "steps": 0,
+        "runCount": 2,
+        "acceptingRun": null
+      }
+    },
+    {
+      "id": "NFA-SETS-JUMP-CYCLE",
+      "category": "sets",
+      "automaton": "cycle",
+      "nondeterminism": "jumps",
+      "word": ["pink"],
+      "expected": {
+        "sets": [["X", "Y"], ["Z"]],
+        "verdict": "accept",
+        "haltReason": "endOfWord",
+        "steps": 1,
+        "runCount": 1,
+        "acceptingRun": ["X", "Y", "Z"]
+      }
+    },
+    {
+      "id": "NFA-CHOOSE-TO-YES",
+      "category": "choose",
+      "automaton": "secondLast",
+      "nondeterminism": "nextStates",
+      "word": ["pink", "pink", "none"],
+      "choices": ["aB", "aBb"],
+      "expected": {
+        "states": ["A", "A", "B", "C"],
+        "steps": 3,
+        "verdict": "accept",
+        "haltReason": "endOfWord"
+      }
+    },
+    {
+      "id": "NFA-CHOOSE-ENDS-IN-NO",
+      "category": "choose",
+      "automaton": "secondLast",
+      "nondeterminism": "nextStates",
+      "word": ["pink", "pink", "none"],
+      "choices": ["aB", "aB"],
+      "expected": {
+        "states": ["A", "A", "A", "A"],
+        "steps": 3,
+        "verdict": "reject",
+        "haltReason": "endOfWord"
+      }
+    },
+    {
+      "id": "NFA-CHOOSE-RUN-OVER",
+      "category": "choose",
+      "automaton": "secondLast",
+      "nondeterminism": "nextStates",
+      "word": ["pink", "pink", "none"],
+      "choices": ["aBb"],
+      "expected": { "states": ["A", "B", "C"], "steps": 2, "verdict": "reject", "haltReason": "runOver" }
+    },
+    {
+      "id": "NFA-CHOOSE-END-AT-START",
+      "category": "choose",
+      "automaton": "either",
+      "nondeterminism": "jumps",
+      "word": [],
+      "choices": ["end"],
+      "expected": { "states": ["S"], "steps": 0, "verdict": "reject", "haltReason": "endOfWord" }
+    },
+    {
+      "id": "NFA-CHOOSE-JUMP-AT-END",
+      "category": "choose",
+      "automaton": "either",
+      "nondeterminism": "jumps",
+      "word": [],
+      "choices": ["sP"],
+      "expected": { "states": ["S", "P"], "steps": 1, "verdict": "accept", "haltReason": "endOfWord" }
+    },
+    {
+      "id": "NFA-CHOOSE-JUMP-THEN-READ",
+      "category": "choose",
+      "automaton": "either",
+      "nondeterminism": "jumps",
+      "word": ["pink"],
+      "choices": ["sE"],
+      "expected": { "states": ["S", "E", "O"], "steps": 2, "verdict": "reject", "haltReason": "endOfWord" }
+    },
+    {
+      "id": "NFA-CHOOSE-ONE-JUMP-IS-IMPLICIT",
+      "category": "choose",
+      "automaton": "cycle",
+      "nondeterminism": "jumps",
+      "word": ["pink"],
+      "choices": ["yB"],
+      "expected": { "states": ["X", "Y", "Z"], "steps": 2, "verdict": "accept", "haltReason": "endOfWord" }
+    },
+    {
+      "id": "NFA-CHOOSE-JUMP-CYCLE",
+      "category": "choose",
+      "automaton": "cycle",
+      "nondeterminism": "jumps",
+      "word": ["pink"],
+      "choices": ["yx", "yB"],
+      "expected": {
+        "states": ["X", "Y", "X", "Y", "Z"],
+        "steps": 4,
+        "verdict": "accept",
+        "haltReason": "endOfWord"
+      }
+    },
+    {
+      "id": "NFA-EQ-SUBSET-CONSTRUCTION",
+      "category": "equivalence",
+      "a": "secondLast",
+      "b": "secondLastDfa",
+      "nondeterminism": "nextStates",
+      "expected": { "word": null }
+    },
+    {
+      "id": "NFA-EQ-SHORTEST-WORD",
+      "category": "equivalence",
+      "a": "secondLast",
+      "b": "atLeastOne",
+      "nondeterminism": "nextStates",
+      "expected": { "word": ["pink"] }
+    },
+    {
+      "id": "NFA-EQ-JUMPS-REMOVED",
+      "category": "equivalence",
+      "a": "either",
+      "b": "eitherWithoutJumps",
+      "nondeterminism": "jumps",
+      "expected": { "word": null }
+    },
+    {
+      "id": "NFA-EQ-EMPTY-WORD",
+      "category": "equivalence",
+      "a": "either",
+      "b": "secondLast",
+      "nondeterminism": "jumps",
+      "expected": { "word": [] }
+    }
+  ]
+}

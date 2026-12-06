@@ -1,18 +1,21 @@
 // „Art der Aufgabe“ (kind of task) in „Level erstellen“ (PD-034, concept §5.5): the kind of task, the given programs
 // (taken over from saved projects), locks, the state limit, the split tool, questions with their live
-// answers and the two acceptors of a comparison with their live result.
+// answers and the two acceptors of a comparison with their live result. With several runs (PD-079):
+// trying the runs while answering, and the automaton to convert beside a build task.
 import { useId } from 'react'
 import {
   addQuestion,
   removeQuestion,
   setDistinguishName,
   setFromLevel,
+  setGiven,
   setLocks,
   setMaxStates,
   setOfferSplit,
   setStartProgram,
   setTaskChoice,
   setTaskProgram,
+  setTryRuns,
   updateQuestion,
   type LevelEdit,
   type TaskChoice,
@@ -44,6 +47,7 @@ const CHOICE_TEXT = {
   continue: 'levelEditor.task.continue',
   predict: 'levelEditor.task.predict',
   distinguish: 'levelEditor.task.distinguish',
+  findRun: 'levelEditor.task.findRun',
 } as const satisfies Record<TaskChoice, MessageKey>
 
 const EDIT_KIND_TEXT = {
@@ -69,9 +73,13 @@ const KIND_TEXT = {
   failingWorld: 'levelEditor.task.kind.failingWorld',
   verdict: 'levelEditor.task.kind.verdict',
   belongs: 'levelEditor.task.kind.belongs',
+  statesAfter: 'levelEditor.task.kind.statesAfter',
+  runCount: 'levelEditor.task.kind.runCount',
 } as const satisfies Record<Question['kind'], MessageKey>
 
-const ACCEPTOR_KINDS = new Set<Question['kind']>(['verdict', 'belongs'])
+const ACCEPTOR_KINDS = new Set<Question['kind']>(['verdict', 'belongs', 'statesAfter', 'runCount'])
+/** Questions about several runs (PD-079): only for a nondeterministic level. */
+const NONDETERMINISTIC_KINDS = new Set<Question['kind']>(['statesAfter', 'runCount'])
 
 export function taskChoiceOf(level: Level): TaskChoice {
   const type = taskType(level)
@@ -97,7 +105,7 @@ export function TaskEditor({ level, edit, tryOutProgram }: Props) {
     'complete',
     'continue',
     'predict',
-    ...(acceptor ? (['distinguish'] as const) : []),
+    ...(acceptor ? (['distinguish', 'findRun'] as const) : []),
   ]
   const set = (fn: (l: Level) => Level) => {
     edit((l) => done(fn(l)))
@@ -140,6 +148,7 @@ export function TaskEditor({ level, edit, tryOutProgram }: Props) {
       {taskType(level) === 'build' && levelMode(level) !== 'direct' && (
         <Options level={level} edit={edit} set={set} />
       )}
+      {acceptor && taskType(level) === 'build' && <Given level={level} set={set} />}
       {level.task?.type === 'predict' && (
         <>
           <ProgramPicker
@@ -150,6 +159,19 @@ export function TaskEditor({ level, edit, tryOutProgram }: Props) {
               set((l) => setTaskProgram(l, a))
             }}
           />
+          {level.acceptor?.nondeterminism !== undefined && (
+            <label className="check-chip">
+              <input
+                type="checkbox"
+                checked={level.acceptor.tryRuns === true}
+                onChange={(e) => {
+                  const on = e.target.checked
+                  set((l) => setTryRuns(l, on))
+                }}
+              />
+              <span>{t('levelEditor.task.tryRuns')}</span>
+            </label>
+          )}
           <Questions level={level} edit={edit} set={set} />
         </>
       )}
@@ -209,6 +231,37 @@ function ProgramPicker({
         </label>
       )}
     </div>
+  )
+}
+
+/** The automaton to convert, read-only beside the task (PD-079): taken over from a saved project. */
+function Given({ level, set }: { readonly level: Level; readonly set: (fn: (l: Level) => Level) => void }) {
+  const given = level.acceptor?.given
+  return (
+    <>
+      <ProgramPicker
+        level={level}
+        label={t('levelEditor.task.given')}
+        program={given}
+        onPick={(a) => {
+          set((l) => setGiven(l, a))
+        }}
+      />
+      {given === undefined ? (
+        <p className="muted">{t('levelEditor.task.givenNone')}</p>
+      ) : (
+        <button
+          type="button"
+          className="tool-button"
+          onClick={() => {
+            set((l) => setGiven(l, undefined))
+          }}
+        >
+          <Icon name="trash" />
+          <span>{t('levelEditor.task.removeGiven')}</span>
+        </button>
+      )}
+    </>
   )
 }
 
@@ -352,7 +405,10 @@ function Questions({
   const questions = level.task?.type === 'predict' ? level.task.questions : []
   const program = level.task?.type === 'predict' ? level.task.program : undefined
   const acceptor = levelMode(level) === 'acceptor'
-  const kinds = QUESTION_KINDS.filter((k) => ACCEPTOR_KINDS.has(k) === acceptor)
+  const severalRuns = level.acceptor?.nondeterminism !== undefined
+  const kinds = QUESTION_KINDS.filter(
+    (k) => ACCEPTOR_KINDS.has(k) === acceptor && (severalRuns || !NONDETERMINISTIC_KINDS.has(k)),
+  )
   const worlds = testCasesOf(level)
   const worldName = (id: string) => {
     const word = level.acceptor?.words.find((w) => w.id === id)
@@ -376,6 +432,7 @@ function Questions({
                 ? {}
                 : { testCaseId: merged.testCaseId ?? firstWorld ?? '' }),
               ...(merged.kind === 'stateAfter' ? { step: merged.step ?? 1 } : {}),
+              ...(merged.kind === 'statesAfter' ? { step: merged.step ?? 0 } : {}),
             }
             set((l) => updateQuestion(l, next))
           }
@@ -423,6 +480,20 @@ function Questions({
                     value={q.step ?? 1}
                     onChange={(e) => {
                       change({ step: Math.max(1, Math.min(30, Number(e.target.value) || 1)) })
+                    }}
+                  />
+                </label>
+              )}
+              {q.kind === 'statesAfter' && (
+                <label className="field inline-field">
+                  <span>{t('levelEditor.task.questionSymbols', { n: i + 1 })}</span>
+                  <input
+                    type="number"
+                    min={0}
+                    max={30}
+                    value={q.step ?? 0}
+                    onChange={(e) => {
+                      change({ step: Math.max(0, Math.min(30, Number(e.target.value) || 0)) })
                     }}
                   />
                 </label>

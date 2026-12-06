@@ -43,7 +43,7 @@ import {
   type LevelCheckResult,
   type TestCaseResult,
 } from '../simulation/level-checker'
-import { isTerminal } from '../simulation/run'
+import { isTerminal, runViewOf } from '../simulation/run'
 import { stuckHelp, type HelpTopic } from '../core/help'
 import { sensorsAvailableAt } from './learn-path'
 import { findLevel, type LevelLibraryStore } from './level-library'
@@ -116,6 +116,8 @@ export interface LevelSessionState {
     { readonly answer: DistinguishAnswer; readonly result: DistinguishResult } | undefined
   /** „Baue weiter“ (ADR-097): where the start program came from. */
   readonly startSource: StartSource | undefined
+  /** „Lauf finden“ (PD-079): the words for which the learner chose a run to Ja in this visit. */
+  readonly foundRuns: readonly string[]
 }
 
 /** `previous`: the learner's own program of the previous level; `example`: the level's program. */
@@ -291,6 +293,25 @@ export function runUnlocked(s: Pick<LevelSessionState, 'revealed' | 'answersChec
 }
 
 /**
+ * The debugger of a „Was passiert?“ level is hidden until the run is unlocked (ADR-104) – unless the
+ * level lets the learner try the runs while answering (`tryRuns`, PD-079).
+ */
+export function debuggerHidden(
+  level: Level,
+  s: Pick<LevelSessionState, 'questionId' | 'revealed' | 'answersChecked'>,
+): boolean {
+  return s.questionId !== undefined && !runUnlocked(s) && level.acceptor?.tryRuns !== true
+}
+
+/** While answering a `tryRuns` level, the debugger keeps the level's start view (PD-079). */
+export function runViewLocked(
+  level: Level,
+  s: Pick<LevelSessionState, 'revealed' | 'answersChecked'>,
+): boolean {
+  return level.acceptor?.tryRuns === true && !runUnlocked(s)
+}
+
+/**
  * The question a tap on the shown world answers (ADR-104): the question being answered if it asks
  * for a cell of this world, otherwise the first cell question about this world.
  */
@@ -306,7 +327,7 @@ export function pickQuestion(
 /** The program a session shows when the learner has none saved (PD-034). */
 function givenProgram(level: Level, start: Automaton | undefined): Automaton | undefined {
   const task = level.task
-  if (task?.type === 'predict') return task.program
+  if (task?.type === 'predict' || task?.type === 'findRun') return task.program
   if (task?.type === 'distinguish') return task.programs[0]
   return start ?? level.start?.automaton
 }
@@ -400,6 +421,7 @@ export function createLevelSession(
     distinguishResult: undefined,
     startSource:
       build && level().start?.purpose === 'continue' ? (options.startSource ?? 'example') : undefined,
+    foundRuns: [],
     setAnswer: (questionId, answer) => {
       if (get().answers[questionId] === answer) return
       const answers = { ...get().answers, [questionId]: answer }
@@ -483,6 +505,9 @@ export function createLevelSession(
       started()
       const sim = simulation.getState()
       sim.reset()
+      // Testing asks the automaton, so it follows all runs; a chosen run answers for itself (PD-079).
+      if (taskType(level()) === 'build' && level().acceptor?.nondeterminism !== undefined)
+        sim.setRunView('all')
       sim.play()
       set({ testErrors: simulation.getState().startErrors })
     },
@@ -541,6 +566,7 @@ export function createLevelSession(
     practiceLimit: () => (levelMode(level()) === 'direct' ? testCase().maxSteps : undefined),
     acceptor: () => acceptorContextOf(level()),
     rules: () => programRulesOf(level()),
+    runView: () => level().acceptor?.runView,
   })
 
   program.subscribe((state, previous) => {
@@ -571,8 +597,15 @@ export function createLevelSession(
     const tc = testCase()
     // The learner's own word is only for trying out: it has no expected verdict.
     if (tc.id === CUSTOM_WORD_ID) return
+    // „Lauf finden“ (PD-079): a chosen run that ends in a Ja-state finds a run for its word.
+    if (taskType(level()) === 'findRun') {
+      if (runViewOf(run.config) === 'choose' && run.snapshot.verdict === 'accept') foundRun(tc.id)
+      return
+    }
     // Runs of a given program are not tests of the learner's work.
     if (taskType(level()) !== 'build') return
+    // A chosen run answers for itself only, not for the automaton (PD-079).
+    if (runViewOf(run.config) === 'choose') return
     const automaton = currentAutomaton(program.getState())
     const context = acceptorContextOf(level())
     const entry = level().acceptor?.words.find((w) => w.id === tc.id)
@@ -584,6 +617,17 @@ export function createLevelSession(
     // The chosen world passed: the other worlds are checked at once (PD-051, owner: „Es ist auch ein
     // bisschen unklar, dass man nach bestandener Hauptwelt die anderen Welten testen muss“).
     if (result.outcome === 'pass' && testCasesOf(level()).length > 1) session.getState().testAll()
+  }
+
+  /** Marks a word of „Lauf finden“ as found; the level is completed once every word is (PD-079). */
+  function foundRun(wordId: string): void {
+    const found = session.getState().foundRuns
+    if (found.includes(wordId)) return
+    const foundRuns = [...found, wordId]
+    session.setState({ foundRuns })
+    const current = level()
+    if (current.acceptor?.words.every((w) => foundRuns.includes(w.id)) === true)
+      progress.getState().markCompleted(levelId, current.revision)
   }
 
   /**

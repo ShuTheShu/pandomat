@@ -29,18 +29,24 @@ afterEach(() => {
 })
 
 describe('„Lernen“ on the start page (PD-078)', () => {
-  it('names both paths with their progress', () => {
+  it('names every path with its progress', () => {
     render(<HomePage unknownRoute={false} />)
     expect(lines()).toEqual([
       'Pfad 1 „Panda-Programme“: 0 von 41 geschafft',
       'Pfad 2 „Panda-Profi“: 0 von 22 geschafft',
+      'Pfad 3 „Panda-Meister“: 0 von 23 geschafft',
     ])
   })
 
   it('marks path 2 „neu“ after path 1 until it is started', () => {
     complete(levelsOfPath(PATH_1, true))
     render(<HomePage unknownRoute={false} />)
-    expect(lines()).toEqual(['Pfad 1 „Panda-Programme“: Geschafft ✓', 'Pfad 2 „Panda-Profi“: neu'])
+    expect(lines().slice(0, 2)).toEqual([
+      'Pfad 1 „Panda-Programme“: Geschafft ✓',
+      'Pfad 2 „Panda-Profi“: neu',
+    ])
+    // Path 3 waits for path 2: it is not „neu“ yet.
+    expect(lines()[2]).toBe('Pfad 3 „Panda-Meister“: 0 von 23 geschafft')
     complete(['L50-kehrtwende-einzeln'])
     expect(lines()[1]).toBe('Pfad 2 „Panda-Profi“: 1 von 22 geschafft')
   })

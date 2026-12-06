@@ -21,6 +21,39 @@ export async function axeViolations(page: Page, label = ''): Promise<string[]> {
     )
 }
 
+/**
+ * Scrolls so that no control of the page overlaps a control of the fixed debugger dock. axe's
+ * target-size rule counts a control that a dock button half covers as too small, so the verdict
+ * would depend on where the page happens to be scrolled and on the fonts of the machine (CI on Linux
+ * fails where Windows passes). Users scroll, and `scroll-padding-bottom` keeps focus clear of the dock.
+ */
+export async function clearDockEdge(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    const dock = document.querySelector('.debugger.is-dock')
+    if (dock === null) return
+    const controls = 'button, select, input, summary, a[href]'
+    const overlap = (a: DOMRect, b: DOMRect): boolean =>
+      a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom
+    // How far the page must move up so that every page control that touches a dock control ends above it.
+    const needed = (): number => {
+      const inDock = [...dock.querySelectorAll(controls)].map((e) => e.getBoundingClientRect())
+      let most = 0
+      for (const e of document.querySelectorAll(controls)) {
+        if (dock.contains(e)) continue
+        const r = e.getBoundingClientRect()
+        if (r.height === 0) continue
+        for (const d of inDock) if (overlap(r, d)) most = Math.max(most, r.bottom - d.top)
+      }
+      return most
+    }
+    for (let i = 0; i < 12; i++) {
+      const by = needed()
+      if (by === 0) return
+      window.scrollBy(0, Math.ceil(by) + 1)
+    }
+  })
+}
+
 /** Opens the sandbox world editor and waits until the PixiJS scene is ready. */
 export async function openWorldEditor(page: Page, navigate = true): Promise<Locator> {
   if (navigate) await page.goto('/#/sandbox/world')

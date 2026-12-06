@@ -275,7 +275,8 @@ describe('SimulationWorldPane: acceptor bed (PD-012)', () => {
       acceptor: { alphabet: ['none', 'pink'], stateName: (id) => (id === 'g' ? 'gerade' : 'ungerade') },
     })
     expect(screen.getByText('Wort im Beet')).toBeInTheDocument()
-    expect(screen.getByText(/Gelesen: 0 von 2 Zeichen\. Zustand: \.$/)).toBeInTheDocument()
+    // Before the run there is no state to name yet.
+    expect(screen.getByText(/Gelesen: 0 von 2 Zeichen\.$/)).toBeInTheDocument()
     act(() => {
       sim.getState().stepForward()
     })

@@ -137,6 +137,13 @@
         "classic"
       ]
     },
+    "nondeterminism": {
+      "description": "Nondeterministic acceptors (PD-079): nextStates = several rules for one symbol (NFA), jumps = also rules that switch state without reading (ε-NFA). Missing: a DFA.",
+      "enum": [
+        "nextStates",
+        "jumps"
+      ]
+    },
     "alphabet": {
       "type": "array",
       "minItems": 2,

@@ -1,0 +1,39 @@
+// The automaton to convert beside the task (PD-079): read-only, its own switch between table and
+// graph, and nothing for levels without one.
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { levelLibrary } from '../../state/hooks'
+import { findLevel } from '../../state/level-library'
+import { GivenAutomaton } from './GivenAutomaton'
+
+vi.mock('../../render/world-renderer', () => ({
+  TILE: 64,
+  WorldRenderer: { create: () => new Promise(() => undefined) },
+}))
+
+const builtIn = (id: string) => findLevel(levelLibrary().getState(), id)!.level
+
+afterEach(() => {
+  cleanup()
+})
+
+describe('GivenAutomaton', () => {
+  it('shows the automaton to convert read-only, as a table first', () => {
+    render(<GivenAutomaton level={builtIn('L74-aus-mengen-werden-zustaende')} />)
+    const section = screen.getByRole('region', { name: 'Gegebener Automat' })
+    expect(section).toHaveTextContent('Nur zum Lesen.')
+    const views = within(section).getByRole('group', { name: 'Darstellung des gegebenen Automaten' })
+    expect(within(views).getByRole('button', { name: 'Tabelle' })).toHaveAttribute('aria-pressed', 'true')
+    // Read-only: no select to change a rule, no button to add a state.
+    expect(within(section).queryByRole('combobox')).toBeNull()
+    expect(within(section).queryByRole('button', { name: /Zustand hinzufügen/ })).toBeNull()
+    for (const name of ['A', 'B', 'C']) expect(within(section).getAllByText(name).length).toBeGreaterThan(0)
+    fireEvent.click(within(views).getByRole('button', { name: 'Graph' }))
+    expect(within(views).getByRole('button', { name: 'Graph' })).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  it('renders nothing for a level without one', () => {
+    const { container } = render(<GivenAutomaton level={builtIn('L69-das-vorletzte-zeichen')} />)
+    expect(container).toBeEmptyDOMElement()
+  })
+})

@@ -4,14 +4,14 @@
 import { describe, expect, it } from 'vitest'
 import { BUILTIN_LEVELS } from '../../src/content/levels'
 import { currentGuideStep, guideTargetKey, type GuideStep } from '../../src/core/guide'
-import { testCasesOf } from '../../src/core/level'
-import type { Level } from '../../src/core/types'
+import { acceptorContextOf, testCasesOf } from '../../src/core/level'
+import { taskType, type Level } from '../../src/core/types'
 import {
   createProgramEditorStore,
   currentAutomaton,
   initialProgramEditorState,
 } from '../../src/state/program-editor'
-import { checkLevel, checkTestCase } from '../../src/simulation/level-checker'
+import { checkLevel, checkTestCase, checkWord } from '../../src/simulation/level-checker'
 import { followGuideStep } from '../../src/state/guide-demo'
 import { programEditorStateFrom } from '../../src/state/projects'
 
@@ -23,15 +23,30 @@ function follow(step: GuideStep, store: ReturnType<typeof createProgramEditorSto
 }
 
 function passedMain(level: Level, store: ReturnType<typeof createProgramEditorStore>): boolean {
+  const automaton = currentAutomaton(store.getState())
+  // An acceptor level passes its first example word (PD-012).
+  const context = acceptorContextOf(level)
+  const word = level.acceptor?.words[0]
+  if (context !== undefined && word !== undefined)
+    return checkWord(automaton, word, context).outcome === 'pass'
   const main = testCasesOf(level).find((tc) => tc.role === 'main')
-  return main !== undefined && checkTestCase(currentAutomaton(store.getState()), main).outcome === 'pass'
+  return main !== undefined && checkTestCase(automaton, main).outcome === 'pass'
 }
 
 describe('level guides', () => {
-  it('there are three tutorials, each followed by a level with "Was muss ich jetzt tun?"', () => {
+  it('there are six building tutorials, each followed by a level with "Was muss ich jetzt tun?"', () => {
     const tutorials = BUILTIN_LEVELS.filter((l) => l.guide?.mode === 'tutorial')
-    expect(tutorials).toHaveLength(3)
-    for (const tutorial of tutorials) {
+    // 1.3 of path 3 is a „Was passiert?“ level: its guide reads the Lauf-Tabelle (PD-079).
+    expect(tutorials.filter((l) => taskType(l) === 'predict').map((l) => l.id)).toEqual(['L66-alle-laeufe'])
+    const building = tutorials.filter((l) => taskType(l) !== 'predict')
+    // Path 3 adds the first conversion, the first jump and the first removal of a jump (PD-079).
+    expect(building.map((l) => l.id).slice(-3)).toEqual([
+      'L74-aus-mengen-werden-zustaende',
+      'L78-erst-luecken-dann-bambus',
+      'L83-ohne-spruenge',
+    ])
+    expect(building).toHaveLength(6)
+    for (const tutorial of building) {
       const next = BUILTIN_LEVELS[BUILTIN_LEVELS.indexOf(tutorial) + 1]
       expect(next?.guide?.mode, `${tutorial.id} -> ${next?.id ?? ''}`).toBe('onRequest')
     }
@@ -45,8 +60,8 @@ describe('level guides', () => {
       const start = level.start?.automaton
       const store = createProgramEditorStore(
         start === undefined
-          ? initialProgramEditorState()
-          : programEditorStateFrom({ automaton: start, layout: {} }),
+          ? initialProgramEditorState(acceptorContextOf(level))
+          : programEditorStateFrom({ automaton: start, layout: {} }, acceptorContextOf(level)),
       )
       const confirmed = new Set<number>()
       const run = () => ({ ran: false, passed: passedMain(level, store) })
@@ -61,6 +76,13 @@ describe('level guides', () => {
         )
         expect(guideTargetKey(step.target)).not.toBe('')
       })
+      // A „Was passiert?“ level is completed by its answers; its guide only has to come to an end.
+      if (taskType(level) === 'predict') {
+        expect(currentGuideStep(guide, currentAutomaton(store.getState()), run(), confirmed)).toBe(
+          guide.steps.length,
+        )
+        return
+      }
       const result = checkLevel(level, currentAutomaton(store.getState()))
       expect(result.ok && result.check.completed).toBe(true)
     },

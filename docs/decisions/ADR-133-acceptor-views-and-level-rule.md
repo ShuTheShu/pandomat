@@ -39,3 +39,4 @@ Four help stages (ADR-081) decided per level both how acceptor rules are written
 
 ## History
 - 2026-12-06: written with PD-076 from the concept `acceptor-views.md` and its mock-up.
+- 2026-12-06: amended by [ADR-135](ADR-135-nondeterministic-acceptors.md) (PD-079): `acceptorRules(trap, nondeterminism?)` also defines several next states and jumps, always „Ohne Falle“; `rulesOf(context)` reads it for a context.

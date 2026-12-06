@@ -7,7 +7,8 @@ import { LEARN_PATH } from '../../src/content/learn-path'
 import { BUILTIN_LEVELS } from '../../src/content/levels'
 import { ACCEPTOR_TRAPS, taskType, type Automaton, type Level, type Word } from '../../src/core/types'
 import { wordKey, wordsUpTo } from '../../src/core/acceptor'
-import { acceptorContextOf } from '../../src/core/level'
+import { isJump } from '../../src/core/automaton'
+import { acceptorContextOf, givenContextOf } from '../../src/core/level'
 import { lessonFor } from '../../src/state/lessons'
 import { checkLevel, languageSample } from '../../src/simulation/level-checker'
 import { referenceSolutions } from './fixtures'
@@ -16,6 +17,7 @@ const acceptorLevels = BUILTIN_LEVELS.filter((l) => l.acceptor !== undefined)
 const buildAcceptorLevels = acceptorLevels.filter((l) => taskType(l) === 'build')
 const wordLevels = acceptorLevels.filter((l) => (l.acceptor?.words.length ?? 0) > 0)
 const count = (w: Word, s: string) => w.filter((x) => x === s).length
+const secondLast = (w: Word) => w.length >= 2 && w.at(-2) === 'pink'
 
 /** The languages as the descriptions state them. */
 const LANGUAGES: Readonly<Record<string, (w: Word) => boolean>> = {
@@ -34,12 +36,44 @@ const LANGUAGES: Readonly<Record<string, (w: Word) => boolean>> = {
   'L46-zwei-mal-gerade': (w) => count(w, 'pink') % 2 === 0 && count(w, 'white') % 2 === 0,
   'L61-von-hand': (w) => w.includes('pink'),
   'L62-ungerade-viele': (w) => count(w, 'pink') % 2 === 1,
+  // Path 3 (PD-079): the nondeterministic levels.
+  'L64-finde-einen-lauf': secondLast,
+  'L65-gibt-es-einen-lauf': secondLast,
+  'L66-alle-laeufe': (w) => w.includes('pink'),
+  'L67-in-welchen-zustaenden': secondLast,
+  'L68-wie-viele-laeufe': (w) => w.length > 0 && w.every((s) => s === 'pink'),
+  'L69-das-vorletzte-zeichen': secondLast,
+  'L70-bambus-luecke-bambus': (w) => wordKey(w).includes('pink,none,pink'),
+  'L71-endet-mit-luecke-bambus': (w) => wordKey(w.slice(-2)) === 'none,pink',
+  'L72-das-drittletzte-zeichen': (w) => w.length >= 3 && w.at(-3) === 'pink',
+  // Chapter „Umwandeln“: one next state per symbol for the automaton beside the task.
+  'L74-aus-mengen-werden-zustaende': secondLast,
+  'L75-selbst-umwandeln': (w) => wordKey(w.slice(-2)) === 'none,pink',
+  'L76-die-leere-menge': (w) => w[0] === 'pink' && w.at(-1) === 'pink',
+  'L77-acht-zustaende': (w) => w.length >= 3 && w.at(-3) === 'pink',
+  // Chapter „Sprünge ohne Lesen“: jumps glue automata together.
+  'L78-erst-luecken-dann-bambus': (w) =>
+    !w.slice(Math.max(0, w.indexOf('pink'))).includes('none') || !w.includes('pink'),
+  'L79-entweder-oder': (w) => !w.includes('none') || count(w, 'pink') % 2 === 0,
+  'L80-erst-das-eine-dann-das-andere': (w) =>
+    w.some((_, k) => count(w.slice(0, k), 'pink') % 2 === 0 && !w.slice(k).includes('none')) ||
+    count(w, 'pink') % 2 === 0,
+  'L81-immer-wieder-von-vorn': (w) =>
+    w.length % 2 === 0 && w.every((s, i) => s === (i % 2 === 0 ? 'pink' : 'none')),
+  // Chapter „Sprünge entfernen“: the languages of chapter 4, now without jumps.
+  'L82-wohin-ohne-lesen': (w) => !w.includes('none') || count(w, 'pink') % 2 === 0,
+  'L83-ohne-spruenge': (w) =>
+    !w.slice(Math.max(0, w.indexOf('pink'))).includes('none') || !w.includes('pink'),
+  'L84-entweder-oder-ohne-spruenge': (w) => !w.includes('none') || count(w, 'pink') % 2 === 0,
+  'L85-hintereinander-ohne-spruenge': (w) => count(w, 'pink') % 2 === 0 || w.at(-1) === 'pink',
+  'L86-direkt-zum-dea': (w) => !w.includes('none') || count(w, 'pink') % 2 === 0,
 }
 
 /** The languages of the two acceptors of a distinguish level, as its description states them. */
 const DISTINGUISH_LANGUAGES: Readonly<Record<string, readonly [(w: Word) => boolean, (w: Word) => boolean]>> =
   {
     'L63-gleich-oder-verschieden': [(w) => count(w, 'pink') === 2, (w) => count(w, 'pink') >= 2],
+    'L73-zwei-automaten-eine-sprache': [secondLast, secondLast],
   }
 
 function reference(level: Level): Automaton {
@@ -74,8 +108,12 @@ describe('built-in acceptor levels', () => {
   )
 
   /** Words of the alphabet on which the automaton's verdict differs from the language. */
-  function wrongWords(level: Level, automaton: Automaton, language: (w: Word) => boolean): string[] {
-    const context = acceptorContextOf(level)
+  function wrongWords(
+    level: Level,
+    automaton: Automaton,
+    language: (w: Word) => boolean,
+    context = acceptorContextOf(level),
+  ): string[] {
     if (context === undefined) throw new Error(`no alphabet for ${level.id}`)
     const maxLength = context.alphabet.length === 2 ? 6 : 4
     expect(wordsUpTo(context.alphabet, maxLength).length).toBeGreaterThan(100)
@@ -90,6 +128,28 @@ describe('built-in acceptor levels', () => {
       const language = LANGUAGES[level.id]
       if (language === undefined) throw new Error(`no language for ${level.id}`)
       expect(wrongWords(level, reference(level), language)).toEqual([])
+    },
+  )
+
+  it.each(acceptorLevels.filter((l) => l.acceptor?.given !== undefined).map((l) => [l.id, l] as const))(
+    '%s: the automaton beside the task decides the same language; the task forbids what it uses',
+    (_id, level) => {
+      const language = LANGUAGES[level.id]
+      const given = level.acceptor?.given
+      if (language === undefined || given === undefined) throw new Error(`no language for ${level.id}`)
+      expect(wrongWords(level, given, language, givenContextOf(level))).toEqual([])
+      // Converting (PD-079): the given automaton has several next states or jumps, the learner's has
+      // one rule per symbol (chapter 3, 5.K) or no jumps (chapter 5).
+      const reading = given.transitions.filter((t) => !isJump(t))
+      const reads = reading.map((t) => `${t.from}:${String(t.conditions.blossomKind)}`)
+      const twice = new Set(reads).size < reads.length
+      const jumps = reading.length < given.transitions.length
+      const learner = acceptorContextOf(level)?.nondeterminism
+      if (learner === undefined) expect(twice || jumps, level.id).toBe(true)
+      else {
+        expect(learner).toBe('nextStates')
+        expect(jumps, `${level.id}: the given automaton jumps`).toBe(true)
+      }
     },
   )
 
@@ -131,6 +191,15 @@ describe('built-in acceptor levels', () => {
       previous = trap
     }
     // „Nur Bambus“ starts „Ohne Falle“; chapter 10 begins „Mit Falle“ once more and then drops it.
-    expect(changes).toEqual(['L39-nur-blueten', 'L43-eine-weisse-dabei', 'L44-nach-weiss-kein-rosa'])
+    // In path 3 the conversions to one next state per symbol are „Mit Falle“ (chapter 3 and 5.K), the
+    // automata with several next states or jumps „Ohne Falle“.
+    expect(changes).toEqual([
+      'L39-nur-blueten',
+      'L43-eine-weisse-dabei',
+      'L44-nach-weiss-kein-rosa',
+      'L74-aus-mengen-werden-zustaende',
+      'L78-erst-luecken-dann-bambus',
+      'L86-direkt-zum-dea',
+    ])
   })
 })

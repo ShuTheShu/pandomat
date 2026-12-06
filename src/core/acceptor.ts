@@ -6,6 +6,7 @@ import type {
   AcceptorStage,
   AcceptorTrap,
   AutomatonState,
+  Nondeterminism,
   Blossom,
   Verdict,
   Word,
@@ -28,6 +29,10 @@ export interface AcceptorRules {
   readonly missingRule: 'error' | 'reject'
   /** A level only counts as completed when no case is open (missing rule or end-of-word decision). */
   readonly completeToFinish: boolean
+  /** Several rules for one symbol are allowed: the automaton follows a set of states (PD-079). */
+  readonly nextStates: boolean
+  /** Rules that switch state without reading (jumps) are allowed (PD-079). */
+  readonly jumps: boolean
 }
 
 const RULES: Readonly<Record<AcceptorTrap, AcceptorRules>> = {
@@ -35,17 +40,31 @@ const RULES: Readonly<Record<AcceptorTrap, AcceptorRules>> = {
     endOfWord: 'decide',
     missingRule: 'error',
     completeToFinish: true,
+    nextStates: false,
+    jumps: false,
   },
   optional: {
     endOfWord: 'defaultReject',
     missingRule: 'reject',
     completeToFinish: false,
+    nextStates: false,
+    jumps: false,
   },
 }
 
-/** The single definition of the level rules „Mit Falle“ and „Ohne Falle“. */
-export function acceptorRules(trap: AcceptorTrap): AcceptorRules {
-  return RULES[trap]
+/**
+ * The single definition of the level rules „Mit Falle“ and „Ohne Falle“ and of nondeterminism
+ * (PD-079). A nondeterministic acceptor is always „Ohne Falle“: a state without a rule drops out of
+ * the set, and only a set without a Ja-state says „Nein“.
+ */
+export function acceptorRules(trap: AcceptorTrap, nondeterminism?: Nondeterminism): AcceptorRules {
+  if (nondeterminism === undefined) return RULES[trap]
+  return { ...RULES.optional, nextStates: true, jumps: nondeterminism === 'jumps' }
+}
+
+/** The rules of an acceptor context (level, project or sandbox). */
+export function rulesOf(context: AcceptorContext): AcceptorRules {
+  return acceptorRules(context.trap, context.nondeterminism)
 }
 
 /**
@@ -65,6 +84,8 @@ export function stageOfTrap(trap: AcceptorTrap): AcceptorStage {
 export interface AcceptorContext {
   readonly alphabet: readonly WordSymbol[]
   readonly trap: AcceptorTrap
+  /** Several next states or jumps (PD-079); missing: a DFA. */
+  readonly nondeterminism?: Nondeterminism
 }
 
 export const DEFAULT_ACCEPTOR_CONTEXT: AcceptorContext = { alphabet: ['none', 'pink'], trap: 'required' }

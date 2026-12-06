@@ -47,6 +47,9 @@
         "stage": {
           "$ref": "common-v1.schema.json#/$defs/acceptorStage"
         },
+        "nondeterminism": {
+          "$ref": "common-v1.schema.json#/$defs/nondeterminism"
+        },
         "word": {
           "$ref": "common-v1.schema.json#/$defs/word"
         }

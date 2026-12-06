@@ -218,7 +218,16 @@ export function GuideHighlight({
 }
 
 function needsTable(step: GuideStep): boolean {
-  return ['stateName', 'sensor', 'addRule', 'condition', 'action', 'target'].includes(step.target.kind)
+  return [
+    'stateName',
+    'sensor',
+    'addRule',
+    'condition',
+    'action',
+    'target',
+    'symbolTarget',
+    'endOfWord',
+  ].includes(step.target.kind)
 }
 
 export function GuidePanel(props: Props) {
@@ -270,7 +279,7 @@ export function GuidePanel(props: Props) {
         ? 'table'
         : step.target.kind === 'addState' && !wide && view !== 'table' && view !== 'graph'
           ? 'table'
-          : step.target.kind === 'step' && !wide && view !== 'debugger'
+          : (step.target.kind === 'step' || step.target.kind === 'runTable') && !wide && view !== 'debugger'
             ? 'debugger'
             : step.target.kind === 'testWorld' && !wide && view !== 'task'
               ? 'task'

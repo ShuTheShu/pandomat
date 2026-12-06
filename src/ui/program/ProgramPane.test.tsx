@@ -311,6 +311,12 @@ describe('program pane: acceptors and the views of their rules (PD-012, PD-076)'
     expect(invitation()).toBeNull()
   })
 
+  it('an example, such as the given automaton beside a task, does not repeat the invitation', () => {
+    renderStore(acceptor(), { views: ['sensors', 'symbols'], example: true })
+    expect(screen.queryByRole('complementary', { name: 'Neu: „Mit Zeichen“.' })).toBeNull()
+    expect(viewButton('Mit Zeichen')).toHaveTextContent('neu')
+  })
+
   it('„⋯“ hides the current view; with one view left the whole switch disappears', () => {
     renderStore(acceptor(), { views: ['sensors', 'symbols'] })
     fireEvent.click(screen.getByTitle('Mehr zu den Ansichten'))

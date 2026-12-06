@@ -1815,6 +1815,438 @@
           ]
         }
       ]
+    },
+    {
+      "levelId": "L64-finde-einen-lauf",
+      "title": "Mehrere Läufe",
+      "lead": "Bisher hatte ein Zustand für jedes Zeichen höchstens eine Regel. Jetzt kann er zwei haben.",
+      "sections": [
+        {
+          "heading": "Zwei Regeln für Bambus",
+          "terms": ["mehrere-folgezustaende"],
+          "paragraphs": [
+            "In A gibt es bei Bambus zwei Regeln: weiter mit A und weiter mit B.",
+            "Dann gibt es für ein Wort mehrere Läufe. Ein Lauf ist ein Weg durch den Automaten: bei jedem Zeichen ein Folgezustand."
+          ],
+          "more": ["In „Kurz“ steht das so: bei Bambus → A und B."]
+        },
+        {
+          "heading": "Wann sagt der Automat Ja?",
+          "terms": ["lauf-zum-ja"],
+          "paragraphs": [
+            "Ein Wort gehört zur Sprache, wenn mindestens ein Lauf das ganze Wort liest. Und dieser Lauf muss in einem Ja-Zustand enden.",
+            "Die anderen Läufe sind dann egal. Ein Lauf, der nicht im Ja-Zustand endet, sagt noch nichts."
+          ],
+          "more": [
+            "Informatiker sagen: Ein NEA akzeptiert ein Wort, wenn es einen akzeptierenden Lauf gibt (englisch: run). NEA heißt „nichtdeterministischer endlicher Automat“."
+          ]
+        },
+        {
+          "heading": "Du wählst den Weg",
+          "terms": ["selbst-waehlen"],
+          "paragraphs": [
+            "Bei jedem Bambus in A wartet der Automat. Er fragt: „Weiter mit A oder mit B?“",
+            "Du wählst im Debugger, in der Tabelle oder im Graphen.",
+            "Endet dein Lauf nicht in C? Mit „Schritt zurück“ gehst du zur letzten Wahl und probierst den anderen Weg."
+          ],
+          "figure": {
+            "kind": "beds",
+            "words": [
+              ["none", "pink", "none"],
+              ["pink", "pink", "none"]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "levelId": "L65-gibt-es-einen-lauf",
+      "title": "Für Nein alle Läufe",
+      "lead": "Ein Lauf zum Ja genügt für Ja. Und für Nein?",
+      "sections": [
+        {
+          "heading": "Ja und Nein sind verschieden",
+          "paragraphs": [
+            "Für Ja genügt ein einziger Lauf, der im Ja-Zustand endet.",
+            "Für Nein muss jeder Lauf scheitern. Du musst also alle Läufe probieren."
+          ]
+        },
+        {
+          "heading": "Die Lauf-Tabelle",
+          "terms": ["lauf-tabelle"],
+          "paragraphs": [
+            "Im Debugger gibt es den Knopf „Lauf-Tabelle“. Die Tabelle sammelt jeden Lauf, den du zu Ende spielst, und zählt mit: „Läufe probiert: 2 von 3“."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L66-alle-laeufe",
+      "title": "Läufe treffen sich",
+      "lead": "Alle Läufe einzeln zu probieren dauert lange. Geht es auch auf einmal?",
+      "sections": [
+        {
+          "heading": "Läufe treffen sich",
+          "paragraphs": [
+            "Hier stehen alle Läufe für „Bambus, Bambus, Lücke“ in einer Tabelle. Jede Zeile ist ein Lauf, jede Spalte ein Zeichen.",
+            "Nach dem zweiten Bambus sind zwei Läufe in B. Ab hier machen sie genau dasselbe."
+          ],
+          "figure": {
+            "kind": "runTable",
+            "automaton": {
+              "kind": "acceptor",
+              "startStateId": "A",
+              "states": [
+                {
+                  "id": "A",
+                  "name": "A",
+                  "selectedSensors": ["blossomKind"],
+                  "accepting": false
+                },
+                {
+                  "id": "B",
+                  "name": "B",
+                  "selectedSensors": ["blossomKind"],
+                  "accepting": true
+                }
+              ],
+              "transitions": [
+                {
+                  "id": "aL",
+                  "from": "A",
+                  "to": "A",
+                  "conditions": {
+                    "blossomKind": "none"
+                  },
+                  "actions": ["move"]
+                },
+                {
+                  "id": "aB",
+                  "from": "A",
+                  "to": "A",
+                  "conditions": {
+                    "blossomKind": "pink"
+                  },
+                  "actions": ["move"]
+                },
+                {
+                  "id": "aBb",
+                  "from": "A",
+                  "to": "B",
+                  "conditions": {
+                    "blossomKind": "pink"
+                  },
+                  "actions": ["move"]
+                },
+                {
+                  "id": "bL",
+                  "from": "B",
+                  "to": "B",
+                  "conditions": {
+                    "blossomKind": "none"
+                  },
+                  "actions": ["move"]
+                },
+                {
+                  "id": "bB",
+                  "from": "B",
+                  "to": "B",
+                  "conditions": {
+                    "blossomKind": "pink"
+                  },
+                  "actions": ["move"]
+                }
+              ]
+            },
+            "word": ["pink", "pink", "none"]
+          }
+        },
+        {
+          "heading": "Zustände statt Läufe",
+          "terms": ["mehrere-zustaende"],
+          "paragraphs": [
+            "Der Automat muss sich nur merken, in welchen Zuständen die Läufe gerade sind. Das steht in der letzten Zeile: „A, B“.",
+            "Der Automat ist dann in mehreren Zuständen gleichzeitig."
+          ],
+          "more": ["Informatiker nennen das eine Zustandsmenge."]
+        }
+      ]
+    },
+    {
+      "levelId": "L67-in-welchen-zustaenden",
+      "title": "In mehreren Zuständen",
+      "lead": "Ab jetzt verfolgt der Debugger alle Läufe auf einmal.",
+      "sections": [
+        {
+          "heading": "Alle Läufe",
+          "terms": ["kein-zustand-mehr"],
+          "paragraphs": [
+            "Unter dem Beet steht, in welchen Zuständen der Automat gerade ist: „Zustände: A, C“.",
+            "Hat ein Zustand keine Regel für das Zeichen, fällt er weg. Ist kein Zustand mehr übrig, ist die Antwort Nein.",
+            "Am Ende sagt der Automat Ja, wenn einer seiner Zustände ein Ja-Zustand ist. Dann leuchtet ein Lauf zum Ja im Graphen auf."
+          ],
+          "more": ["„Selbst wählen“ und die Lauf-Tabelle findest du weiter im Debugger."]
+        }
+      ]
+    },
+    {
+      "levelId": "L69-das-vorletzte-zeichen",
+      "title": "Mehrere Folgezustände bauen",
+      "lead": "Jetzt baust du selbst einen Automaten mit mehreren Folgezuständen.",
+      "sections": [
+        {
+          "heading": "Eine weitere Regel",
+          "paragraphs": [
+            "Unter jedem Zustand steht „+ Regel“. Damit bekommt ein Zeichen eine weitere Regel mit einem anderen Folgezustand.",
+            "Hat ein Zustand für ein Zeichen keine Regel, endet dort der Lauf. Ein „Nein“ braucht es nicht."
+          ],
+          "more": [
+            "Mit mehreren Folgezuständen brauchst du oft weniger Zustände. Ein Automat mit nur einer Regel pro Zeichen braucht für diese Sprache vier."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L73-zwei-automaten-eine-sprache",
+      "title": "Geht es auch ohne?",
+      "lead": "Mehrere Folgezustände sind praktisch. Aber braucht man sie?",
+      "sections": [
+        {
+          "heading": "Zwei Automaten, eine Sprache",
+          "terms": ["gleichwertig"],
+          "paragraphs": [
+            "Mia hat in A bei Bambus zwei Regeln. Ben hat bei jedem Zeichen nur eine.",
+            "Sagen zwei Automaten bei jedem Wort dasselbe, erkennen sie dieselbe Sprache. Dann sind sie gleichwertig."
+          ],
+          "more": [
+            "Informatiker sagen: Zu jedem NEA gibt es einen DEA, der dieselbe Sprache erkennt. DEA heißt „deterministischer endlicher Automat“."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L74-aus-mengen-werden-zustaende",
+      "title": "Eine Menge, ein Zustand",
+      "lead": "Du kennst die Zeile „Zustände“ der Lauf-Tabelle. Aus ihr wird jetzt ein Automat.",
+      "sections": [
+        {
+          "heading": "Die Zustände der Läufe",
+          "terms": ["zustandsmenge"],
+          "paragraphs": [
+            "Hier sind alle Läufe für „Bambus, Lücke, Bambus“. Die letzte Zeile zeigt, in welchen Zuständen die Läufe gerade sind.",
+            "Zuerst „A“, dann „A, B“, dann „A, C“, dann wieder „A, B“."
+          ],
+          "figure": {
+            "kind": "runTable",
+            "automaton": {
+              "kind": "acceptor",
+              "startStateId": "A",
+              "states": [
+                {
+                  "id": "A",
+                  "name": "A",
+                  "selectedSensors": ["blossomKind"],
+                  "accepting": false
+                },
+                {
+                  "id": "B",
+                  "name": "B",
+                  "selectedSensors": ["blossomKind"],
+                  "accepting": false
+                },
+                {
+                  "id": "C",
+                  "name": "C",
+                  "selectedSensors": ["blossomKind"],
+                  "accepting": true
+                }
+              ],
+              "transitions": [
+                {
+                  "id": "ALA",
+                  "from": "A",
+                  "to": "A",
+                  "conditions": {
+                    "blossomKind": "none"
+                  },
+                  "actions": ["move"]
+                },
+                {
+                  "id": "ABA",
+                  "from": "A",
+                  "to": "A",
+                  "conditions": {
+                    "blossomKind": "pink"
+                  },
+                  "actions": ["move"]
+                },
+                {
+                  "id": "ABB",
+                  "from": "A",
+                  "to": "B",
+                  "conditions": {
+                    "blossomKind": "pink"
+                  },
+                  "actions": ["move"]
+                },
+                {
+                  "id": "BLC",
+                  "from": "B",
+                  "to": "C",
+                  "conditions": {
+                    "blossomKind": "none"
+                  },
+                  "actions": ["move"]
+                },
+                {
+                  "id": "BBC",
+                  "from": "B",
+                  "to": "C",
+                  "conditions": {
+                    "blossomKind": "pink"
+                  },
+                  "actions": ["move"]
+                }
+              ]
+            },
+            "word": ["pink", "none", "pink"]
+          }
+        },
+        {
+          "heading": "Jede Menge wird ein Zustand",
+          "terms": ["umwandeln"],
+          "paragraphs": [
+            "Für jede Menge baust du einen Zustand. Der Zustand „A+B“ heißt: Die Läufe sind in A oder in B.",
+            "Von einer Menge geht es bei jedem Zeichen zu genau einer neuen Menge. So hat jedes Zeichen nur eine Regel.",
+            "Ein Zustand sagt Ja, wenn seine Menge einen Ja-Zustand enthält."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L76-die-leere-menge",
+      "title": "Kein Lauf mehr",
+      "lead": "Manchmal ist nach einem Zeichen kein Lauf mehr übrig.",
+      "sections": [
+        {
+          "heading": "Die leere Menge wird eine Falle",
+          "terms": ["leere-menge"],
+          "paragraphs": [
+            "Hat kein Zustand der Menge eine Regel für das Zeichen, ist die neue Menge leer.",
+            "Die leere Menge wird ein Zustand wie jeder andere: eine Falle. Die Falle bleibt bei jedem Zeichen bei sich selbst und sagt am Wortende Nein."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L78-erst-luecken-dann-bambus",
+      "title": "Weiter, ohne zu lesen",
+      "lead": "Bisher liest jede Regel ein Zeichen. Ein Sprung liest keins.",
+      "sections": [
+        {
+          "heading": "Der Sprung",
+          "terms": ["sprung"],
+          "paragraphs": [
+            "Ein Sprung ist eine Regel ohne „Vorwärts“. Der Automat wechselt den Zustand, und der Panda bleibt stehen.",
+            "Springt A nach B, ist der Automat in A und in B zugleich. Ein Lauf darf den Sprung nehmen oder nicht.",
+            "In der Tabelle wählst du dafür bei „+ Regel“ „— ohne Lesen“. Im Graph ist der Pfeil gestrichelt."
+          ],
+          "more": [
+            "Informatiker schreiben für einen Sprung ε (Epsilon). Einen Automaten mit Sprüngen nennen sie ε-NEA."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L79-entweder-oder",
+      "title": "Zwei Automaten, ein Start",
+      "lead": "Mit Sprüngen klebst du Automaten zusammen, die du schon kennst.",
+      "sections": [
+        {
+          "heading": "Entweder – oder",
+          "paragraphs": [
+            "Ein neuer Start springt zu beiden Startzuständen. Dann laufen beide Automaten gleichzeitig.",
+            "Sagt einer von beiden am Wortende Ja, gibt es einen Lauf zum Ja. Dann sagt der ganze Automat Ja."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L80-erst-das-eine-dann-das-andere",
+      "title": "Hintereinander",
+      "lead": "Erst liest der eine Automat, dann der andere.",
+      "sections": [
+        {
+          "heading": "Ein Sprung in der Mitte",
+          "paragraphs": [
+            "Wo der erste Automat Ja sagen würde, springt er zum Start des zweiten. Ja sagt am Ende nur noch der zweite.",
+            "Wo das erste Stück endet, musst du nicht wissen. Für jede Stelle gibt es einen Lauf."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L82-wohin-ohne-lesen",
+      "title": "Sprünge zuerst",
+      "lead": "Bevor der Automat ein Zeichen liest, folgt er schon allen Sprüngen.",
+      "sections": [
+        {
+          "heading": "Wohin ohne Lesen?",
+          "terms": ["sprung"],
+          "paragraphs": [
+            "Der Automat aus „Entweder – oder“ startet in „Start“. Von dort springt er zu „nur Bambus“ und zu „gerade“.",
+            "Also ist er schon am Anfang in drei Zuständen: Start, nur Bambus und gerade.",
+            "Nach jedem Zeichen folgt er wieder allen Sprüngen, im selben Schritt."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L83-ohne-spruenge",
+      "title": "Den Sprung weglassen",
+      "lead": "Zu jedem Automaten mit Sprüngen gibt es einen ohne Sprünge.",
+      "sections": [
+        {
+          "heading": "A darf alles, was B darf",
+          "paragraphs": [
+            "Springt A nach B, darf A alles, was B darf. Hat B bei Bambus eine Regel nach B, bekommt A sie auch.",
+            "Ist B ein Ja-Zustand, wird A auch einer.",
+            "Danach brauchst du den Sprung nicht mehr."
+          ],
+          "more": ["Informatiker nennen das: die ε-Übergänge entfernen. Aus dem ε-NEA wird ein NEA."]
+        }
+      ]
+    },
+    {
+      "levelId": "L85-hintereinander-ohne-spruenge",
+      "title": "Ein Ja-Zustand wandert",
+      "lead": "Beim Weglassen eines Sprungs kann ein Zustand Ja-Zustand werden.",
+      "sections": [
+        {
+          "heading": "Das Ja wandert nach vorn",
+          "paragraphs": [
+            "„gerade“ springt zu „nur Bambus“, und „nur Bambus“ ist ein Ja-Zustand.",
+            "Also wird „gerade“ ein Ja-Zustand. So wandert das Ja über den Sprung nach vorn."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L86-direkt-zum-dea",
+      "title": "Beides auf einmal",
+      "lead": "Du kennst zwei Wege: Sprünge weglassen und Mengen zu Zuständen machen.",
+      "sections": [
+        {
+          "heading": "Mengen mit Sprüngen",
+          "paragraphs": [
+            "Du kannst auch direkt zu einem Automaten mit einer Regel je Zeichen kommen.",
+            "Jede Zustandsmenge wird ein Zustand. Nimm dabei immer alle Zustände dazu, die die Menge mit Sprüngen erreicht."
+          ],
+          "more": [
+            "So wird aus einem ε-NEA direkt ein DEA. NEA, ε-NEA und DEA sind gleich mächtig: Sie erkennen dieselben Sprachen."
+          ]
+        }
+      ]
     }
   ]
 }

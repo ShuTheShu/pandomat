@@ -30,6 +30,7 @@ const entries = pathEntries()
 const onePath = (chapters: Chapter[], id = 'p'): LearnPath => ({
   id,
   title: id,
+  difficulty: 1,
   intro: '',
   done: { title: '', text: '' },
   chapters,
@@ -85,18 +86,34 @@ describe('learning path structure', () => {
   })
 })
 
-describe('two learning paths (PD-078)', () => {
-  const [PATH_1, PATH_2] = LEARN_PATHS as [LearnPath, LearnPath]
+describe('three learning paths (PD-078, PD-079)', () => {
+  const [PATH_1, PATH_2, PATH_3] = LEARN_PATHS as [LearnPath, LearnPath, LearnPath]
 
   it('cuts before chapter 8: path 1 ends with „Labyrinthe“, path 2 starts with „Eine Aktion pro Regel“', () => {
-    expect(LEARN_PATHS.map((p) => p.id)).toEqual(['pfad-1', 'pfad-2'])
+    expect(LEARN_PATHS.map((p) => p.id)).toEqual(['pfad-1', 'pfad-2', 'pfad-3'])
     expect(LEARN_PATHS[0]?.chapters.at(-1)?.id).toBe('labyrinthe')
     expect(LEARN_PATHS[1]?.chapters[0]?.id).toBe('eine-aktion')
     expect(levelsOfPath(PATH_1, true)).toHaveLength(36)
     expect(levelsOfPath(PATH_2, true)).toHaveLength(17)
   })
 
-  it('holds every chapter once and in order, so both paths together hold every built-in level once', () => {
+  it('gets harder path by path: „Einstieg“, „Fortgeschritten“, „Meisterklasse“ (PD-080)', () => {
+    expect(LEARN_PATHS.map((p) => p.difficulty)).toEqual([1, 2, 3])
+  })
+
+  it('path 3 „Panda-Meister“: several runs, several next states, converting, jumps, removing jumps', () => {
+    expect(PATH_3.chapters.map((c) => c.id)).toEqual([
+      'mehrere-laeufe',
+      'mehrere-folgezustaende',
+      'umwandeln',
+      'spruenge',
+      'spruenge-entfernen',
+    ])
+    expect(levelsOfPath(PATH_3, true)).toHaveLength(18)
+    expect(levelsOfPath(PATH_3)).toHaveLength(23)
+  })
+
+  it('holds every chapter once and in order, so the paths together hold every built-in level once', () => {
     expect(LEARN_PATHS.flatMap((p) => p.chapters)).toEqual(LEARN_PATH)
     expect(LEARN_PATHS.flatMap((p) => levelsOfPath(p))).toEqual(BUILTIN_LEVELS.map((l) => l.id))
   })
@@ -110,12 +127,16 @@ describe('two learning paths (PD-078)', () => {
     }
   })
 
-  it('starts the numbering again in path 2, and „Weiter mit“ ends with each path', () => {
+  it('starts the numbering again in each path, and „Weiter mit“ ends with each path', () => {
     expect(pathEntry('L30-labyrinth')).toMatchObject({ pathNumber: 1, chapterNumber: 7, number: 36 })
     expect(pathEntry('L50-kehrtwende-einzeln')).toMatchObject({ pathNumber: 2, chapterNumber: 1, number: 1 })
     expect(nextMainLevel('L30-labyrinth')).toBeUndefined()
     expect(nextMainLevel('L45-keine-gleichen-nachbarn')).toBeUndefined()
     expect(pathOf('L50-kehrtwende-einzeln')?.id).toBe('pfad-2')
+    expect(pathEntry('L64-finde-einen-lauf')).toMatchObject({ pathNumber: 3, chapterNumber: 1, number: 1 })
+    expect(nextMainLevel('L76-die-leere-menge')).toBe('L78-erst-luecken-dann-bambus')
+    expect(nextMainLevel('L80-erst-das-eine-dann-das-andere')).toBe('L82-wohin-ohne-lesen')
+    expect(nextMainLevel('L85-hintereinander-ohne-spruenge')).toBeUndefined()
     expect(pathOf('custom-1')).toBeUndefined()
   })
 
@@ -134,7 +155,14 @@ describe('two learning paths (PD-078)', () => {
       { id: 'b', title: 'B', intro: '', levels: [] },
     ]
     const data = (ids: string[]) => [
-      { id: 'p', title: 'P', intro: '', done: { title: '', text: '' }, chapters: ids },
+      {
+        id: 'p',
+        title: 'P',
+        difficulty: 1 as const,
+        intro: '',
+        done: { title: '', text: '' },
+        chapters: ids,
+      },
     ]
     expect(buildPaths(data(['a', 'b']), chapters)[0]?.chapters).toEqual(chapters)
     expect(() => buildPaths(data(['a']), chapters)).toThrow(/every chapter/)

@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { readWord } from '../../core/acceptor'
 import { testCasesOf } from '../../core/level'
 import { LIMITS } from '../../core/limits'
-import type { Level, WordSymbol } from '../../core/types'
+import { taskType, type Level, type WordSymbol } from '../../core/types'
 import { t } from '../../i18n'
 import {
   useLevelSession,
@@ -38,7 +38,10 @@ export function WordList({ level, session, program, quiz = false }: Props) {
   const selected = useLevelSession(session, (s) => s.selectedTestCaseId)
   const worldResults = useLevelSession(session, (s) => s.worldResults)
   const automaton = useProgramEditor(program, currentAutomaton)
+  const foundRuns = useLevelSession(session, (s) => s.foundRuns)
   if (spec === undefined) return null
+  // „Lauf finden“ (PD-079): a word is done once a chosen run to Ja was found for it.
+  const finding = taskType(level) === 'findRun'
   const testCases = testCasesOf(level)
   return (
     <div className="word-list-area">
@@ -46,7 +49,15 @@ export function WordList({ level, session, program, quiz = false }: Props) {
         {spec.words.map((entry, i) => {
           const tc = testCases[i]
           const result = currentWorldResult(worldResults, entry.id, automaton, level)
-          const status = quiz || result === undefined ? 'open' : result.outcome === 'pass' ? 'pass' : 'fail'
+          const status = finding
+            ? foundRuns.includes(entry.id)
+              ? 'pass'
+              : 'open'
+            : quiz || result === undefined
+              ? 'open'
+              : result.outcome === 'pass'
+                ? 'pass'
+                : 'fail'
           const active = entry.id === selected
           const word = tc === undefined ? entry.word : (readWord(tc.world) ?? entry.word)
           return (
@@ -67,9 +78,15 @@ export function WordList({ level, session, program, quiz = false }: Props) {
                 <WordGlyphs word={word} alphabet={spec.alphabet} />
                 {!quiz && (
                   <>
-                    <span className={`word-expected is-${entry.expected}`}>
-                      {t('acceptor.words.expected', { verdict: verdictLabel(entry.expected) })}
-                    </span>
+                    {finding ? (
+                      <span className={`word-expected is-found-${String(status === 'pass')}`}>
+                        {t(status === 'pass' ? 'acceptor.words.runFound' : 'acceptor.words.findRun')}
+                      </span>
+                    ) : (
+                      <span className={`word-expected is-${entry.expected}`}>
+                        {t('acceptor.words.expected', { verdict: verdictLabel(entry.expected) })}
+                      </span>
+                    )}
                     <span className="visually-hidden">
                       {' – '}
                       {t(STATUS_TEXT[status])}

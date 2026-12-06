@@ -207,3 +207,39 @@ describe('BedPanel: the word to try (PD-012, concept §3.5)', () => {
     expect(bed().word).not.toContain('white')
   })
 })
+
+describe('SandboxPage: several next states and jumps (PD-079)', () => {
+  const bed = () => {
+    const store = sandbox().bed
+    if (store === undefined) throw new Error('no bed')
+    return store.getState()
+  }
+
+  it('the kind of automaton fixes „Ohne Falle“, reaches the program and offers the runs in the debugger', async () => {
+    const user = userEvent.setup()
+    wideScreen()
+    workspace().newSandboxProject('acceptor')
+    render(<SandboxPage view="world" />)
+    const kind = screen.getByRole('combobox', { name: 'Art des Automaten' })
+    expect(
+      within(kind)
+        .getAllByRole('option')
+        .map((o) => o.textContent),
+    ).toEqual([
+      'Ein Folgezustand je Zeichen',
+      'Mehrere Folgezustände',
+      'Mehrere Folgezustände und Sprünge ohne Lesen',
+    ])
+    await user.selectOptions(kind, 'Mehrere Folgezustände und Sprünge ohne Lesen')
+    expect(bed().nondeterminism).toBe('jumps')
+    const rule = screen.getByRole('combobox', { name: 'Nein sagen' })
+    expect(rule).toBeDisabled()
+    expect(rule).toHaveAccessibleDescription('Mit mehreren Folgezuständen gilt „Ohne Falle“.')
+    expect(sandbox().program.getState().acceptor?.nondeterminism).toBe('jumps')
+    expect(screen.getByRole('button', { name: 'Alle Läufe', pressed: true })).toBeInTheDocument()
+    await user.selectOptions(kind, 'Ein Folgezustand je Zeichen')
+    expect(bed().nondeterminism).toBeUndefined()
+    expect(screen.getByRole('combobox', { name: 'Nein sagen' })).toBeEnabled()
+    expect(screen.queryByRole('button', { name: 'Alle Läufe' })).toBeNull()
+  })
+})

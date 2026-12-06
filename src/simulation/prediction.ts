@@ -2,10 +2,11 @@
 // stored; it is computed here by running the given program with the same engine as every level.
 // Answers are short strings so that the UI, the session and files share one simple form.
 import { wordWorld } from '../core/acceptor'
-import { cellAnswer, parseCellAnswer } from '../core/answers'
+import { cellAnswer, NO_STATE, parseCellAnswer, setAnswer } from '../core/answers'
 import { error, type Diagnostic } from '../core/diagnostics'
 import { acceptorContextOf, testCasesOf } from '../core/level'
 import { STOP_STATE_ID } from '../core/limits'
+import { ordered, runsOf, statesAfter } from '../core/nfa'
 import type { Automaton, Level, Question, RunOutcome } from '../core/types'
 import { runToCompletion } from './headless'
 import { ACCEPTOR_MAX_STEPS, checkTestCase } from './level-checker'
@@ -77,6 +78,14 @@ export function expectedAnswer(level: Level, q: Question): ExpectedAnswer {
       ? ok(run.verdict)
       : undefinedAnswer(level, q, 'noVerdict')
   }
+  if (q.kind === 'statesAfter' || q.kind === 'runCount') {
+    // Several runs (PD-079): the set after `step` symbols, or how many runs the word has.
+    const entry = level.acceptor?.words.find((w) => w.id === q.testCaseId)
+    if (entry === undefined) return undefinedAnswer(level, q, 'world')
+    if (q.kind === 'statesAfter') return ok(setAnswer(statesAfter(program, entry.word, q.step ?? 0)))
+    const runs = runsOf(program, entry.word, 0)
+    return runs.more ? undefinedAnswer(level, q, 'tooManyRuns') : ok(String(runs.count))
+  }
   const tc = level.testCases.find((x) => x.id === q.testCaseId)
   if (tc === undefined) return undefinedAnswer(level, q, 'world')
   if (q.kind === 'stateAfter') {
@@ -110,8 +119,16 @@ export function expectedAnswer(level: Level, q: Question): ExpectedAnswer {
 /** Normal form of a learner's answer, so „ 07 “ equals „7“ and world sets ignore their order. */
 export function normalizeAnswer(level: Level, q: Question, answer: string): string {
   const trimmed = answer.trim()
-  if (q.kind === 'steps' || q.kind === 'blossomsLeft')
+  if (q.kind === 'steps' || q.kind === 'blossomsLeft' || q.kind === 'runCount')
     return /^\d+$/.test(trimmed) ? String(Number(trimmed)) : trimmed
+  // A set of states: the order does not matter, the program order is the normal form.
+  const program = predictProgram(level)
+  if (q.kind === 'statesAfter' && program !== undefined) {
+    if (trimmed === NO_STATE) return NO_STATE
+    const ids = trimmed === '' ? [] : trimmed.split(',').map((s) => s.trim())
+    const known = ids.length > 0 && ids.every((id) => program.states.some((s) => s.id === id))
+    return known ? setAnswer(ordered(program, ids)) : trimmed
+  }
   if (q.kind === 'failingWorld') return worldsAnswer(level, trimmed === '' ? [] : trimmed.split(','))
   return trimmed
 }

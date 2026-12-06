@@ -169,7 +169,7 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 - An acceptor level (`mode: "acceptor"`) describes a **language** by up to 63 **example words** with the expected verdict; it has no test worlds. Success = every word judged correctly. "All example words judged correctly" does not prove the language.
 - **Limits:** words up to 40 characters (beds are generated and not bound to the world size 20), up to 63 example words per level.
 - **Format:** the fields are added **optionally in schema version 1**. Deviating from the concept's recommendation (schema version 2), the precedent of ADR-035 applies: version 1.0 is not yet released; there is only the local release candidate. Existing files and hashes stay valid unchanged.
-- NFAs, regular expressions, minimization and pushdown automata remain excluded (concept §6).
+- NFAs, regular expressions, minimization and pushdown automata remain excluded (concept §6). *Amended by PD-079 (2026-12-06): NFAs and ε-NFAs for acceptors come in path 3; regular expressions, minimization and pushdown automata stay excluded.*
 
 *Split out on 2026-11-26: the four help stages → PD-022; blossom kinds and the sensor „Blüte?“ → PD-023.*
 
@@ -383,6 +383,7 @@ The file size is checked **before** `JSON.parse`, depth and counts before any fu
 - Lesson sections „Denk nach“ (think about it) with „Antwort zeigen“ (show answer) are allowed sparingly; they are not checked, stored or counted.
 - Format: optional fields in schema version 1 (before 1.0.0 is published).
 - The first wave adds one main level per type and chapter and converts L09 „Spiegelbild“ and L50 „Kehrtwende – einzeln“ into „Baue weiter“ levels; whether some existing puzzle levels are replaced is decided after a test with children. Matching programs, counterexample worlds and a judge oracle come later, each with its own decision.
+- *Amended by PD-079 (2026-12-06):* a further task type „Lauf finden“ (find a run: choose a run to Ja for each word), the predict questions „In welchen Zuständen sind die Läufe …?“ and „Wie viele Läufe gibt es …?“ for nondeterministic levels, and an automaton shown read-only beside a build task (chapters 3 and 5 of path 3).
 
 ## PD-035 – A clear learn flow: page kinds, optional help, task on top
 
@@ -825,6 +826,7 @@ On 2026-11-28 the project owner asked for a UX review with prototypes. The codin
 - **Levels:** L35–L38, L62 and L43 are „Mit Falle“, L39 on „Ohne Falle“. An open end of word in L37, L62, L38 and L43 is now an error, not No; completions are kept. The level editor and the sandbox choose „Nein sagen: Mit Falle | Ohne Falle“ instead of a help stage.
 - **„Ja-Zustand“ is a name, not a control:** a state whose end of the word says Ja; it has the double border in the graph and in „Kurz“.
 - **Removed:** the four help stages, „Mehr Hilfe anzeigen“, the standard choice „Ausführlich/Kurz“ with „Als Standard verwenden“, the before/after chips of a new help stage, the checkbox „Ja-Zustand“. „Neu in diesem Level“ names a new view or a changed level rule.
+- *Amended by PD-079 (2026-12-06):* levels with several next states or jumps are always „Ohne Falle“; the same single definition of the level rule also says whether several next states and jumps are allowed.
 
 ## PD-077 – The outfits have no names, only pictures
 
@@ -846,6 +848,30 @@ On 2026-11-28 the project owner asked for a UX review with prototypes. The codin
 - **„Weiterspielen“** stays one rule (PD-058): the first open main level of path 1, once path 1 is done the first open main level of path 2 – a learner who tried path 2 early is still led back to path 1. After path 1, before path 2 is started, the start page invites instead: **„Pfad 2 beginnen: „Kehrtwende in Einzelschritten““** with „Pfad 1 geschafft ✓ – Pfad 2 wartet auf dich.“ The card „Lernen“ on the start page lists both paths with their progress; path 2 is „neu“ (new) after path 1 until it is started.
 - **„Lernbuch“** is one book in two parts, „Pfad 1: Panda-Programme“ and „Pfad 2: Panda-Profi“, each with its chapters and its own entry numbers.
 - **„Lernpfad zurücksetzen“** resets both paths at once, as PD-065 says.
+- *Amended by PD-079 (2026-12-06):* a third path, Pfad 3 „Panda-Meister“ (NFAs and ε-NFAs), open from the start with „Am besten nach Pfad 2“; numbering, the clear ending and „Weiterspielen“ work per path as above.
+
+## PD-079 – Several runs: NFAs and ε-NFAs for acceptors in path 3 „Panda-Meister“
+
+*Decided on 2026-12-06 by the project owner after the concept [`nondeterministic-and-epsilon-automata.md`](../concepts/nondeterministic-and-epsilon-automata.md) and its mock-up („wir führen NFA nur für Akzeptoren ein, dann braucht man keine Geister-Pandas oder Gedankenblasen. Man kann aber in mehreren Zuständen gleichzeitig sein.“; „Es sollte irgendwie klar werden, dass ein NFA ein Wort akzeptiert, wenn es mindestens einen Run gibt, der in einem akzeptierenden Zustand endet.“; „Das gleichzeitige Verfolgen von mehren Läufen wird am Anfang sehr verwirrend sein, das müssen wir sauber einführen.“; „ja, ja, 2 Kapitel“; „Sieht alles gut. Setze das so um“). The answers 10.1–10.19 of the concept are the details. Replaces the exclusion of NFAs in PD-012, adds path 3 to PD-078, amends PD-034 (the task type „Lauf finden“, an automaton beside a build task) and PD-076 (the level rule). Implemented in ADR-135.*
+
+- **Acceptors only.** An acceptor may have several rules for one symbol in a state (**„mehrere Folgezustände“**, several next states) and, from chapter 4 on, **jumps** that switch state without reading („Sprung ohne Lesen“, jump without reading). Mealy programs stay deterministic. There are no ghost pandas and no thought bubbles: the automaton is **in several states at once**.
+- **Acceptance by runs.** The automaton says Ja if **at least one run** („Lauf“) reads the whole word and ends in a Ja-state; for Nein every run must fail. „Lauf“ keeps its meaning – a deterministic automaton has exactly one run, so no existing text changes; NFA texts say „die Läufe“ (the runs) or „Der Automat liest das Wort“ (the automaton reads the word).
+- **Two views of the same simulation.** **„Selbst wählen“** (choose yourself): the panda plays one run, and at every symbol with several next states the learner chooses („Weiter mit A oder mit B?“); the result speaks of this run only („Dieser Lauf …“). **„Alle Läufe“** (all runs): the state line says „Zustände: A, C“, every current state is marked, „Kein Zustand mehr – Nein.“ (no state left – no) ends early, and after Ja **one run to Ja lights up** („Ja – ein Lauf endet im Ja-Zustand C: A → B → C.“). Both views and the **„Lauf-Tabelle“** (table of runs: the runs tried and their count, all runs, the sets as its last row) are always available in NFA levels and in the sandbox; „Alle Läufe“ is the default from level 1.3 on.
+- **Level rule.** NFA and ε-NFA levels are always „Ohne Falle“; the DFAs of the conversions keep „Mit Falle“. The sandbox and own levels offer several next states and jumps like the level rule.
+- **Table and graph.** Several rows with the same symbol, each with one next state; „Kurz“ groups them („bei Bambus → A und B“). A jump is the symbol „— ohne Lesen“ (without reading), „Sprung → B“ in „Kurz“, and a dashed arrow labelled „—“ in the graph; in the debugger a jump is a second line of the reading step.
+- **Path 3 „Panda-Meister“** (panda master), open from the start with „Am besten nach Pfad 2“, alphabet „Lücke, Bambus“, five chapters: 1 „Mehrere Läufe“ (several runs; reading only: choose a run, try every run for Nein, merge the Lauf-Tabelle into sets with a guide, all runs at once; Knobel: 16 runs, 2 states), 2 „Mehrere Folgezustände“ (building NFAs), 3 „Umwandeln“ (converting – the concept's working title „Aus NFA wird DFA“ would put „NFA“ outside „Mehr dazu“; the NFA beside the task, a guide, the empty set as the trap), 4 „Sprünge ohne Lesen“ (ε-NFAs), 5 „Sprünge entfernen“ (removing jumps, with a guide; Knobel: straight to a DFA). 23 levels, 18 of them required. Where single levels differ from the concept's tables (another automaton or language where the planned one would not teach what the level is for), [`src/content/README.md`](../../src/content/README.md) says why.
+- **New task type „Lauf finden“** (find a run): for each word of the level, choose a run that ends in a Ja-state. Two new questions for „Was passiert?“: „In welchen Zuständen sind die Läufe …?“ (which states are the runs in) and „Wie viele Läufe gibt es …?“ (how many runs are there).
+- **Words:** „mehrere Folgezustände“, „in mehreren Zuständen gleichzeitig“, „Zustände: A, C“, „Kein Zustand mehr – Nein.“, „Zustandsmenge“ (set of states), DFA states named „A+B“, „Sprung ohne Lesen“; „NEA“, „DEA“ and „ε“ only under „Mehr dazu“.
+- **A conversion level checks the language and the kind** (a DFA; an NFA without jumps), not the method – no hidden exam test.
+
+## PD-080 – How hard each path is: difficulty on the cards, ages only for adults
+
+*Decided on 2026-12-06 by the project owner („Sollen wir den Pfaden Alters oder Klassenstufen geben? Wenn ein 10 jähriger Pfad 3 probiert, wird ihn das eher frustrieren, auch wenn er Pfad 2 geschafft hätte“; „Super, make it so.“ to the four recommendations). Amends PD-078 and PD-079; no new ADR – a flag per profile as for the guide bar (PD-060).*
+
+- **Difficulty on every path card,** never an age in the app: one to three bamboo stalks and a word – „Einstieg“ (beginner) for path 1, „Fortgeschritten“ (advanced) for path 2, „Meisterklasse“ (master class) for path 3. The words must not repeat a path name: „Profi“ for path 3 would clash with path 2 „Panda-Profi“ (project owner, 2026-12-06: „Panda-Profi ist fortgeschritten, und Panda-Meister ist Profi-Level??“; answer „Meisterklasse“). The stalks are decoration; the word carries the meaning, so colour or pictures are not needed to read it. Ages in the app would shame a child who is „too old“ for path 1 or tempt one who is „too young“ to give up.
+- **An honest note on the „Meisterklasse“ card:** „Die Meisterklasse: Das lernen viele erst in der Oberstufe oder im Studium. Wenn es schwer ist, ist das ganz normal.“ It stays visible on phones, where the card hides its other sentence.
+- **A notice, not a lock:** opening path 3 before every main level of path 2 is completed shows above the map „Pfad 3 ist die schwerste Strecke“ with „Hier ist ein Automat in mehreren Zuständen gleichzeitig. Das lernen viele erst in der Oberstufe oder im Studium. Am besten schaffst du vorher Pfad 2.“ and two buttons: **„Zu Pfad 2“** shows path 2 (the notice comes again next time), **„Trotzdem anschauen“** hides it for this profile. Both move the focus to the path heading. The map stays usable below the notice. „Lernpfad zurücksetzen“ (PD-065) shows the notice again. Path 2 gets no such notice; „Am besten nach Pfad 1“ is enough there.
+- **Ages for adults only,** in the guide for teachers and parents and in the README, as a rough guide: path 1 from about age 9–10, path 2 from about 11–12 (grade 6/7), path 3 from about 14–15 (grade 9/10 to upper secondary school).
 
 ## Non-goals for version 1
 
