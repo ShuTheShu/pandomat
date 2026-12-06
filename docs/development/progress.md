@@ -45,9 +45,18 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | Decoration in themed patches | Done (2026-12-03) for the web version; default level still open | Log "Decoration in patches"; branch `feat/garden-decor-patches`; PD-069, ADR-131 |
 | Clearer start into acceptors | Done (2026-12-05) for the web version; a new test with the tester open | Log "A clearer start into words and languages"; branch `feat/acceptor-intro-clarity`; PD-070–PD-073, ADR-132 |
 | Version on the start page | Done (2026-12-06) for the web version | Log "The start page names the version"; branch `feat/version-on-start-page`; PD-074 |
+| Sensors in the first acceptor rules | Done (2026-12-06) for the web version; a new test with the tester open | Log "The first acceptor rules with sensors"; branch `feat/acceptor-sensor-table`; PD-075, ADR-132 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-12-06 – The first acceptor rules with sensors (PD-075)
+
+**Reason:** the project owner sketched the view „Ausführlich“ of the first acceptor levels as the table of every program, with the sensors for bamboo and the rock ahead („Bambus | Fels vorne | Aktion | Folgezustand“), and chose the details in answers to questions: only the next state is chosen, only in help stage 1, „Bambus?“ with two kinds of bamboo, the sensor names of every table.
+
+**Done (branch `feat/acceptor-sensor-table`):** `sensorRules` in `acceptorRules` (only `explicit`) and `showSensors` in `acceptorView` (or „Mehr Hilfe anzeigen“); `AcceptorSensorRows` with `ConditionChip` and `ReadMoveTile` in `AcceptorTable.tsx`; `symbolSensor`, `symbolCondition`, `sensorRowOrder` in `acceptor-labels.ts`; the lesson figure `ruleLayouts` with the sensor table and the new figure `sensorsToSymbol` in „Das letzte Zeichen“ (new section, appended so the English overlay paths stay); texts of „Irgendwo ein Bambus“ and the stage-2 hint; English overlay; compact sensor table and figures on phones (the figures had the browser's 40px figure margin).
+
+**Verification (Windows 11):** `pnpm check` green (159 test files, 2046 tests, 1 skipped as before; licenses OK); `pnpm test:coverage` 93.82 % statements, 91.5 % branches (thresholds 92/89); `python tools/validate_bundle.py` green; `node tools/i18n-content.mjs` complete. Looked at in the dev server at 1440 × 1000 and 390 × 844: L35 table, the L34 and L36 figures, no horizontal overflow. No documentation screenshot and no pixel baseline shows an acceptor table, so none changes. Full local E2E run: 662 passed, 310 skipped as configured, none failed (13.3 min, all six projects, axe included). Android build not run (M8 postponed).
 
 ### 2026-12-06 – The start page names the version (PD-074)
 
