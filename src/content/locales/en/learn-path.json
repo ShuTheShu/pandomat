@@ -142,5 +142,13 @@
   "chapters/mehrere-folgezustaende/intro": {
     "text": "Now you build automata with several next states yourself.",
     "source": "407e820b"
+  },
+  "chapters/umwandeln/title": {
+    "text": "Converting",
+    "source": "685f5d62"
+  },
+  "chapters/umwandeln/intro": {
+    "text": "For every automaton with several next states there is one with only one rule per symbol.",
+    "source": "f789a0e0"
   }
 }

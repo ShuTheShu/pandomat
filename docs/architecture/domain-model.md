@@ -252,7 +252,10 @@ classDiagram
   stuck). A step's `done` check is evaluated against the current program and run, so the guide never
   stores progress except confirmed info steps. Targets and checks of kind `action` carry an optional
   `index` into the rule's action sequence (default 0; the index after the last action adds one;
-  `guideTargetKey` gives `action-<state>-<rule>-<index>`).
+  `guideTargetKey` gives `action-<state>-<rule>-<index>`). For acceptors (PD-079, the conversions)
+  the target `symbolTarget` points at the next state of a state for one symbol and `endOfWord` at its
+  end of the word; the checks `symbolTarget`, `accepting` and `stateName` (a name such as „A+B“,
+  compared without spaces and case) say when they are done.
 
 ### Task types
 

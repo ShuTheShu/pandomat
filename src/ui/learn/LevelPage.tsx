@@ -44,6 +44,7 @@ import { LevelSummary } from './LevelSummary'
 import { TaskCard } from './TaskCard'
 import { DemoDone } from './DemoDone'
 import { Icon } from '../icons'
+import { GivenAutomaton } from './GivenAutomaton'
 import { StartBanner } from './StartBanner'
 import { distinguishNames } from './DistinguishPane'
 import { QuestionCard } from './QuestionCard'
@@ -320,6 +321,8 @@ function LevelWorkspace({
     <>
       <TaskCard level={level} />
       <StartBanner level={level} session={session} onRestart={onReset} />
+      {/* The automaton to convert stands beside the task (PD-079, chapters 3 and 5 of path 3). */}
+      <GivenAutomaton key={level.id} level={level} />
       {direct && stepGuide}
     </>
   )

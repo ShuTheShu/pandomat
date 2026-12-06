@@ -230,3 +230,28 @@
   width: 18px;
   height: 18px;
 }
+
+/* The automaton to convert, read-only below the task (PD-079). */
+.given-automaton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px dashed var(--color-sand);
+  border-radius: var(--radius-card);
+}
+
+.given-automaton h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.given-automaton p {
+  margin: 0;
+}
+
+.given-views {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}

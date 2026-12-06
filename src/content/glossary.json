@@ -285,6 +285,21 @@
       "id": "kein-zustand-mehr",
       "term": "Kein Zustand mehr",
       "text": "Hat keiner der Zustände eine Regel für das Zeichen, sind alle Läufe zu Ende. Dann sagt der Automat Nein."
+    },
+    {
+      "id": "zustandsmenge",
+      "term": "Zustandsmenge",
+      "text": "Die Zustände, in denen die Läufe gerade sind, zusammen: zum Beispiel „A, B“. Beim Umwandeln wird daraus ein Zustand „A+B“."
+    },
+    {
+      "id": "umwandeln",
+      "term": "Umwandeln",
+      "text": "Aus einem Automaten mit mehreren Folgezuständen wird einer mit nur einer Regel je Zeichen. Er sagt bei jedem Wort dasselbe."
+    },
+    {
+      "id": "leere-menge",
+      "term": "Leere Menge",
+      "text": "Eine Zustandsmenge ohne Zustand: Kein Lauf ist mehr übrig. Beim Umwandeln wird sie eine Falle."
     }
   ]
 }

@@ -161,6 +161,9 @@ describe('acceptor table: editing (PD-012, concept §5.6)', () => {
     fireEvent.change(screen.getByLabelText('Bei „Lücke“ in „A“'), { target: { value: '__new_state__' } })
     expect(automatonOf(store).states.map((s) => s.name)).toEqual(['A', 'B', 'Zustand 3'])
     expect(ruleOf(store, 's1', 'none')?.to).toBe('s3')
+    // The step-by-step guide of the conversions points at the cells (PD-079).
+    expect(missing).toHaveAttribute('data-guide', 'symbolTarget-1-pink')
+    expect(screen.getByLabelText('Am Wortende in „A“')).toHaveAttribute('data-guide', 'endOfWord-0')
   })
 
   it('„Kurz“ lists the rules bamboo first, then the gap and the end of the word, like every view', () => {

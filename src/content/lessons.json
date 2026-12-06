@@ -2005,6 +2005,138 @@
           ]
         }
       ]
+    },
+    {
+      "levelId": "L73-zwei-automaten-eine-sprache",
+      "title": "Geht es auch ohne?",
+      "lead": "Mehrere Folgezustände sind praktisch. Aber braucht man sie?",
+      "sections": [
+        {
+          "heading": "Zwei Automaten, eine Sprache",
+          "terms": ["gleichwertig"],
+          "paragraphs": [
+            "Mia hat in A bei Bambus zwei Regeln. Ben hat bei jedem Zeichen nur eine.",
+            "Sagen zwei Automaten bei jedem Wort dasselbe, erkennen sie dieselbe Sprache. Dann sind sie gleichwertig."
+          ],
+          "more": [
+            "Informatiker sagen: Zu jedem NEA gibt es einen DEA, der dieselbe Sprache erkennt. DEA heißt „deterministischer endlicher Automat“."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L74-aus-mengen-werden-zustaende",
+      "title": "Eine Menge, ein Zustand",
+      "lead": "Du kennst die Zeile „Zustände“ der Lauf-Tabelle. Aus ihr wird jetzt ein Automat.",
+      "sections": [
+        {
+          "heading": "Die Zustände der Läufe",
+          "terms": ["zustandsmenge"],
+          "paragraphs": [
+            "Hier sind alle Läufe für „Bambus, Lücke, Bambus“. Die letzte Zeile zeigt, in welchen Zuständen die Läufe gerade sind.",
+            "Zuerst „A“, dann „A, B“, dann „A, C“, dann wieder „A, B“."
+          ],
+          "figure": {
+            "kind": "runTable",
+            "automaton": {
+              "kind": "acceptor",
+              "startStateId": "A",
+              "states": [
+                {
+                  "id": "A",
+                  "name": "A",
+                  "selectedSensors": ["blossomKind"],
+                  "accepting": false
+                },
+                {
+                  "id": "B",
+                  "name": "B",
+                  "selectedSensors": ["blossomKind"],
+                  "accepting": false
+                },
+                {
+                  "id": "C",
+                  "name": "C",
+                  "selectedSensors": ["blossomKind"],
+                  "accepting": true
+                }
+              ],
+              "transitions": [
+                {
+                  "id": "ALA",
+                  "from": "A",
+                  "to": "A",
+                  "conditions": {
+                    "blossomKind": "none"
+                  },
+                  "actions": ["move"]
+                },
+                {
+                  "id": "ABA",
+                  "from": "A",
+                  "to": "A",
+                  "conditions": {
+                    "blossomKind": "pink"
+                  },
+                  "actions": ["move"]
+                },
+                {
+                  "id": "ABB",
+                  "from": "A",
+                  "to": "B",
+                  "conditions": {
+                    "blossomKind": "pink"
+                  },
+                  "actions": ["move"]
+                },
+                {
+                  "id": "BLC",
+                  "from": "B",
+                  "to": "C",
+                  "conditions": {
+                    "blossomKind": "none"
+                  },
+                  "actions": ["move"]
+                },
+                {
+                  "id": "BBC",
+                  "from": "B",
+                  "to": "C",
+                  "conditions": {
+                    "blossomKind": "pink"
+                  },
+                  "actions": ["move"]
+                }
+              ]
+            },
+            "word": ["pink", "none", "pink"]
+          }
+        },
+        {
+          "heading": "Jede Menge wird ein Zustand",
+          "terms": ["umwandeln"],
+          "paragraphs": [
+            "Für jede Menge baust du einen Zustand. Der Zustand „A+B“ heißt: Die Läufe sind in A oder in B.",
+            "Von einer Menge geht es bei jedem Zeichen zu genau einer neuen Menge. So hat jedes Zeichen nur eine Regel.",
+            "Ein Zustand sagt Ja, wenn seine Menge einen Ja-Zustand enthält."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L76-die-leere-menge",
+      "title": "Kein Lauf mehr",
+      "lead": "Manchmal ist nach einem Zeichen kein Lauf mehr übrig.",
+      "sections": [
+        {
+          "heading": "Die leere Menge wird eine Falle",
+          "terms": ["leere-menge"],
+          "paragraphs": [
+            "Hat kein Zustand der Menge eine Regel für das Zeichen, ist die neue Menge leer.",
+            "Die leere Menge wird ein Zustand wie jeder andere: eine Falle. Die Falle bleibt bei jedem Zeichen bei sich selbst und sagt am Wortende Nein."
+          ]
+        }
+      ]
     }
   ]
 }

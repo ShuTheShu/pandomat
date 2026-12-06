@@ -446,5 +446,29 @@
   "terms/kein-zustand-mehr/text": {
     "text": "If none of the states has a rule for the symbol, all runs are over. Then the automaton says No.",
     "source": "2c3dc1b3"
+  },
+  "terms/zustandsmenge/term": {
+    "text": "Set of states",
+    "source": "1a984fcf"
+  },
+  "terms/zustandsmenge/text": {
+    "text": "The states in which the runs are right now, taken together: for example “A, B”. When converting, it becomes a state “A+B”.",
+    "source": "a1ba78f8"
+  },
+  "terms/umwandeln/term": {
+    "text": "Converting",
+    "source": "685f5d62"
+  },
+  "terms/umwandeln/text": {
+    "text": "An automaton with several next states becomes one with only one rule per symbol. It says the same for every word.",
+    "source": "ac12a9b1"
+  },
+  "terms/leere-menge/term": {
+    "text": "Empty set",
+    "source": "f4bd8610"
+  },
+  "terms/leere-menge/text": {
+    "text": "A set of states without a state: no run is left. When converting, it becomes a trap.",
+    "source": "29b6df08"
   }
 }

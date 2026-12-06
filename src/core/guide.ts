@@ -3,7 +3,8 @@
 // jetzt tun?". A step is done when the learner's program (or run) shows it, so the guide follows
 // what the learner really did and never stores progress of its own except confirmed info steps.
 import { STOP_STATE_ID } from './limits'
-import type { ActionId, Automaton, ConditionValue, SensorId, Transition } from './types'
+import { isJump } from './nfa'
+import type { ActionId, Automaton, ConditionValue, SensorId, Transition, WordSymbol } from './types'
 
 /** The UI element a step points at. States and rules are addressed by their position. */
 export type GuideTarget =
@@ -19,6 +20,10 @@ export type GuideTarget =
   | { readonly kind: 'step' }
   /** The button „Lauf-Tabelle“ of a nondeterministic acceptor (PD-079). */
   | { readonly kind: 'runTable' }
+  /** The next state of an acceptor state for one symbol (PD-079, the conversions). */
+  | { readonly kind: 'symbolTarget'; readonly state: number; readonly symbol: WordSymbol }
+  /** „Wortende“ of an acceptor state: Ja or Nein. */
+  | { readonly kind: 'endOfWord'; readonly state: number }
   | { readonly kind: 'none' }
 
 /** When a step counts as done. `target: -1` means "Stopp". */
@@ -44,6 +49,17 @@ export type GuideCheck =
       readonly action: ActionId | null
     }
   | { readonly type: 'target'; readonly state: number; readonly rule: number; readonly to: number }
+  /** The state is named so (spaces and case do not count): „A+B“ in the conversions (PD-079). */
+  | { readonly type: 'stateName'; readonly state: number; readonly name: string }
+  /** The acceptor state goes to state `to` on `symbol`. */
+  | {
+      readonly type: 'symbolTarget'
+      readonly state: number
+      readonly symbol: WordSymbol
+      readonly to: number
+    }
+  /** The acceptor state says Ja (`true`) or Nein (`false`) at the end of the word. */
+  | { readonly type: 'accepting'; readonly state: number; readonly value: boolean }
   | { readonly type: 'ran' }
   | { readonly type: 'passed' }
 
@@ -118,6 +134,18 @@ export function runHint(guide: LevelGuide, index: number, run: GuideRunInfo): Ru
   return undefined
 }
 
+/** The rule of an acceptor state for one symbol (never a jump). */
+export function symbolRuleOf(a: Automaton, state: number, symbol: WordSymbol): Transition | undefined {
+  const s = a.states[state]
+  return s === undefined
+    ? undefined
+    : a.transitions.find((t) => t.from === s.id && !isJump(t) && t.conditions.blossomKind === symbol)
+}
+
+/** Names compare without spaces and case: „a + b“ is „A+B“. */
+export const sameName = (a: string, b: string): boolean =>
+  a.replace(/\s+/g, '').toLowerCase() === b.replace(/\s+/g, '').toLowerCase()
+
 function ruleOf(a: Automaton, state: number, rule: number): Transition | undefined {
   const s = a.states[state]
   return s === undefined ? undefined : a.transitions.filter((t) => t.from === s.id)[rule]
@@ -151,6 +179,16 @@ export function stepDone(check: GuideCheck, a: Automaton, run: GuideRunInfo, con
       const to = check.to < 0 ? STOP_STATE_ID : a.states[check.to]?.id
       return t !== undefined && to !== undefined && t.to === to
     }
+    case 'stateName': {
+      const s = a.states[check.state]
+      return s !== undefined && sameName(s.name, check.name)
+    }
+    case 'symbolTarget': {
+      const to = a.states[check.to]?.id
+      return to !== undefined && symbolRuleOf(a, check.state, check.symbol)?.to === to
+    }
+    case 'accepting':
+      return a.states[check.state]?.accepting === check.value
     case 'ran':
       return run.ran
     case 'passed':
@@ -182,6 +220,10 @@ export function guideTargetKey(target: GuideTarget): string {
       return target.kind
     case 'runTable':
       return 'run-table'
+    case 'symbolTarget':
+      return `symbolTarget-${String(target.state)}-${target.symbol}`
+    case 'endOfWord':
+      return `endOfWord-${String(target.state)}`
     case 'stateName':
     case 'addRule':
       return `${target.kind}-${String(target.state)}`

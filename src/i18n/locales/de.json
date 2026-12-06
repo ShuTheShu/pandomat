@@ -1689,6 +1689,11 @@
     "summaryOpen": "Noch keine richtige Antwort.",
     "summaryDone": "Richtig beantwortet."
   },
+  "given": {
+    "heading": "Gegebener Automat",
+    "note": "Nur zum Lesen. Dein Automat soll bei jedem Wort dasselbe sagen.",
+    "views": "Darstellung des gegebenen Automaten"
+  },
   "runs": {
     "and": "{first} und {last}",
     "or": "{first} oder {last}",

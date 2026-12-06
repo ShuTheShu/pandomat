@@ -54,6 +54,17 @@ export function followGuideStep(step: GuideStep, program: StoreApi<ProgramEditor
     case 'target':
       s.setTarget(ruleId(d.state, d.rule), d.to < 0 ? STOP_STATE_ID : stateId(d.to))
       return true
+    case 'stateName':
+      s.renameState(stateId(d.state), d.name)
+      return true
+    case 'symbolTarget':
+      // A state that does not exist yet comes with „+ Neuer Zustand“, as the learner makes it.
+      if (a.states[d.to] === undefined) s.setSymbolTargetToNewState(stateId(d.state), d.symbol)
+      else s.setSymbolTarget(stateId(d.state), d.symbol, stateId(d.to))
+      return true
+    case 'accepting':
+      s.setAccepting(stateId(d.state), d.value)
+      return true
     case 'confirm':
     case 'ran':
     case 'passed':

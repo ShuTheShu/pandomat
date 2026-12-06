@@ -12565,6 +12565,1233 @@
         "Rate beim Bambus: Ist das das drittletzte Zeichen? Danach kommen genau noch zwei Zeichen.",
         "Vier Zustände genügen. Ohne mehrere Regeln für ein Zeichen bräuchtest du acht."
       ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "id": "L73-zwei-automaten-eine-sprache",
+      "revision": 1,
+      "metadata": {
+        "title": "Zwei Automaten, eine Sprache?",
+        "description": "Mia und Ben haben einen Automaten für „Das vorletzte Zeichen ist ein Bambus“ gebaut. Mia hat bei Bambus zwei Regeln in A. Ben hat bei jedem Zeichen nur eine Regel. Sagen die beiden bei jedem Wort dasselbe? Finde ein Wort, bei dem sie verschieden antworten. Oder sag, dass sie immer dasselbe sagen.",
+        "difficulty": 3,
+        "story": "Geht es auch mit einem Folgezustand je Zeichen?",
+        "author": "Pandomat",
+        "tags": ["umwandeln", "vergleichen"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "nondeterminism": "nextStates",
+        "words": []
+      },
+      "task": {
+        "type": "distinguish",
+        "programs": [
+          {
+            "kind": "acceptor",
+            "startStateId": "A",
+            "states": [
+              {
+                "id": "A",
+                "name": "A",
+                "selectedSensors": ["blossomKind"],
+                "accepting": false
+              },
+              {
+                "id": "B",
+                "name": "B",
+                "selectedSensors": ["blossomKind"],
+                "accepting": false
+              },
+              {
+                "id": "C",
+                "name": "C",
+                "selectedSensors": ["blossomKind"],
+                "accepting": true
+              }
+            ],
+            "transitions": [
+              {
+                "id": "ALA",
+                "from": "A",
+                "to": "A",
+                "conditions": {
+                  "blossomKind": "none"
+                },
+                "actions": ["move"]
+              },
+              {
+                "id": "ABA",
+                "from": "A",
+                "to": "A",
+                "conditions": {
+                  "blossomKind": "pink"
+                },
+                "actions": ["move"]
+              },
+              {
+                "id": "ABB",
+                "from": "A",
+                "to": "B",
+                "conditions": {
+                  "blossomKind": "pink"
+                },
+                "actions": ["move"]
+              },
+              {
+                "id": "BLC",
+                "from": "B",
+                "to": "C",
+                "conditions": {
+                  "blossomKind": "none"
+                },
+                "actions": ["move"]
+              },
+              {
+                "id": "BBC",
+                "from": "B",
+                "to": "C",
+                "conditions": {
+                  "blossomKind": "pink"
+                },
+                "actions": ["move"]
+              }
+            ]
+          },
+          {
+            "kind": "acceptor",
+            "startStateId": "q0",
+            "states": [
+              {
+                "id": "q0",
+                "name": "Anfang",
+                "selectedSensors": ["blossomKind"],
+                "accepting": false
+              },
+              {
+                "id": "q1",
+                "name": "…, Bambus",
+                "selectedSensors": ["blossomKind"],
+                "accepting": false
+              },
+              {
+                "id": "q2",
+                "name": "Bambus, Lücke",
+                "selectedSensors": ["blossomKind"],
+                "accepting": true
+              },
+              {
+                "id": "q3",
+                "name": "Bambus, Bambus",
+                "selectedSensors": ["blossomKind"],
+                "accepting": true
+              }
+            ],
+            "transitions": [
+              {
+                "id": "q0L",
+                "from": "q0",
+                "to": "q0",
+                "conditions": {
+                  "blossomKind": "none"
+                },
+                "actions": ["move"]
+              },
+              {
+                "id": "q0B",
+                "from": "q0",
+                "to": "q1",
+                "conditions": {
+                  "blossomKind": "pink"
+                },
+                "actions": ["move"]
+              },
+              {
+                "id": "q1L",
+                "from": "q1",
+                "to": "q2",
+                "conditions": {
+                  "blossomKind": "none"
+                },
+                "actions": ["move"]
+              },
+              {
+                "id": "q1B",
+                "from": "q1",
+                "to": "q3",
+                "conditions": {
+                  "blossomKind": "pink"
+                },
+                "actions": ["move"]
+              },
+              {
+                "id": "q2L",
+                "from": "q2",
+                "to": "q0",
+                "conditions": {
+                  "blossomKind": "none"
+                },
+                "actions": ["move"]
+              },
+              {
+                "id": "q2B",
+                "from": "q2",
+                "to": "q1",
+                "conditions": {
+                  "blossomKind": "pink"
+                },
+                "actions": ["move"]
+              },
+              {
+                "id": "q3L",
+                "from": "q3",
+                "to": "q2",
+                "conditions": {
+                  "blossomKind": "none"
+                },
+                "actions": ["move"]
+              },
+              {
+                "id": "q3B",
+                "from": "q3",
+                "to": "q3",
+                "conditions": {
+                  "blossomKind": "pink"
+                },
+                "actions": ["move"]
+              }
+            ]
+          }
+        ],
+        "names": ["Mia", "Ben"]
+      },
+      "hints": [
+        "Probier Wörter, bei denen das vorletzte Zeichen ein Bambus ist. Und solche, bei denen es keiner ist.",
+        "Ben merkt sich die letzten zwei Zeichen. Seine Zustände heißen so.",
+        "Findest du kein Wort? Dann sagen sie vielleicht wirklich immer dasselbe."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "id": "L74-aus-mengen-werden-zustaende",
+      "revision": 1,
+      "metadata": {
+        "title": "Aus Zustandsmengen werden Zustände",
+        "description": "Neben der Aufgabe steht der Automat für „Das vorletzte Zeichen ist ein Bambus“. Baue einen Automaten mit nur einer Regel je Zeichen, der bei jedem Wort dasselbe sagt. Jede Zustandsmenge wird ein Zustand. Die Anleitung zeigt dir, wie.",
+        "difficulty": 3,
+        "story": "A und B auf einmal? Dann heißt mein Zustand eben „A+B“!",
+        "author": "Pandomat",
+        "tags": ["umwandeln"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "explicit",
+        "given": {
+          "kind": "acceptor",
+          "startStateId": "A",
+          "states": [
+            {
+              "id": "A",
+              "name": "A",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            },
+            {
+              "id": "B",
+              "name": "B",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            },
+            {
+              "id": "C",
+              "name": "C",
+              "selectedSensors": ["blossomKind"],
+              "accepting": true
+            }
+          ],
+          "transitions": [
+            {
+              "id": "ALA",
+              "from": "A",
+              "to": "A",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "ABA",
+              "from": "A",
+              "to": "A",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "ABB",
+              "from": "A",
+              "to": "B",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "BLC",
+              "from": "B",
+              "to": "C",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "BBC",
+              "from": "B",
+              "to": "C",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            }
+          ]
+        },
+        "words": [
+          {
+            "id": "w1",
+            "word": ["pink", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": [],
+            "expected": "reject"
+          },
+          {
+            "id": "w3",
+            "word": ["pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w4",
+            "word": ["none", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w5",
+            "word": ["pink", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w6",
+            "word": ["none", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w7",
+            "word": ["pink", "none", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w8",
+            "word": ["none", "pink", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w9",
+            "word": ["pink", "pink", "none", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w10",
+            "word": ["none", "none", "pink", "none"],
+            "expected": "accept"
+          }
+        ]
+      },
+      "guide": {
+        "mode": "tutorial",
+        "steps": [
+          {
+            "text": "Der Automat startet in A. Dein erster Zustand steht für die Menge „A“. Nenne ihn „A“.",
+            "target": {
+              "kind": "stateName",
+              "state": 0
+            },
+            "done": {
+              "type": "stateName",
+              "state": 0,
+              "name": "A"
+            }
+          },
+          {
+            "text": "Von A mit Lücke bleiben die Läufe in A. Wähle bei Lücke „A“.",
+            "target": {
+              "kind": "symbolTarget",
+              "state": 0,
+              "symbol": "none"
+            },
+            "done": {
+              "type": "symbolTarget",
+              "state": 0,
+              "symbol": "none",
+              "to": 0
+            }
+          },
+          {
+            "text": "Von A mit Bambus sind die Läufe in A und in B. Wähle bei Bambus „+ Neuer Zustand“.",
+            "target": {
+              "kind": "symbolTarget",
+              "state": 0,
+              "symbol": "pink"
+            },
+            "done": {
+              "type": "symbolTarget",
+              "state": 0,
+              "symbol": "pink",
+              "to": 1
+            }
+          },
+          {
+            "text": "Nenne den neuen Zustand „A+B“.",
+            "target": {
+              "kind": "stateName",
+              "state": 1
+            },
+            "done": {
+              "type": "stateName",
+              "state": 1,
+              "name": "A+B"
+            }
+          },
+          {
+            "text": "In A ist kein Lauf im Ja-Zustand C. Wähle beim Wortende von A „Nein“.",
+            "target": {
+              "kind": "endOfWord",
+              "state": 0
+            },
+            "done": {
+              "type": "accepting",
+              "state": 0,
+              "value": false
+            }
+          },
+          {
+            "text": "Von A+B mit Lücke: A geht nach A, B geht nach C. Das ist „A+C“. Wähle „+ Neuer Zustand“.",
+            "target": {
+              "kind": "symbolTarget",
+              "state": 1,
+              "symbol": "none"
+            },
+            "done": {
+              "type": "symbolTarget",
+              "state": 1,
+              "symbol": "none",
+              "to": 2
+            }
+          },
+          {
+            "text": "Nenne ihn „A+C“.",
+            "target": {
+              "kind": "stateName",
+              "state": 2
+            },
+            "done": {
+              "type": "stateName",
+              "state": 2,
+              "name": "A+C"
+            }
+          },
+          {
+            "text": "Von A+B mit Bambus: A geht nach A und B, B nach C. Wähle „+ Neuer Zustand“.",
+            "target": {
+              "kind": "symbolTarget",
+              "state": 1,
+              "symbol": "pink"
+            },
+            "done": {
+              "type": "symbolTarget",
+              "state": 1,
+              "symbol": "pink",
+              "to": 3
+            }
+          },
+          {
+            "text": "Das ist die Menge „A+B+C“. Nenne den Zustand so.",
+            "target": {
+              "kind": "stateName",
+              "state": 3
+            },
+            "done": {
+              "type": "stateName",
+              "state": 3,
+              "name": "A+B+C"
+            }
+          },
+          {
+            "text": "Auch in A+B ist kein Lauf in C. Wähle beim Wortende „Nein“.",
+            "target": {
+              "kind": "endOfWord",
+              "state": 1
+            },
+            "done": {
+              "type": "accepting",
+              "state": 1,
+              "value": false
+            }
+          },
+          {
+            "text": "Von A+C mit Lücke: A geht nach A, C hat keine Regel. Übrig bleibt „A“.",
+            "target": {
+              "kind": "symbolTarget",
+              "state": 2,
+              "symbol": "none"
+            },
+            "done": {
+              "type": "symbolTarget",
+              "state": 2,
+              "symbol": "none",
+              "to": 0
+            }
+          },
+          {
+            "text": "Von A+C mit Bambus sind die Läufe wieder in A und B. Wähle „A+B“.",
+            "target": {
+              "kind": "symbolTarget",
+              "state": 2,
+              "symbol": "pink"
+            },
+            "done": {
+              "type": "symbolTarget",
+              "state": 2,
+              "symbol": "pink",
+              "to": 1
+            }
+          },
+          {
+            "text": "In A+C ist ein Lauf im Ja-Zustand C. Wähle beim Wortende „Ja“.",
+            "target": {
+              "kind": "endOfWord",
+              "state": 2
+            },
+            "done": {
+              "type": "accepting",
+              "state": 2,
+              "value": true
+            }
+          },
+          {
+            "text": "Von A+B+C mit Lücke: A nach A, B nach C, C fällt weg. Wähle „A+C“.",
+            "target": {
+              "kind": "symbolTarget",
+              "state": 3,
+              "symbol": "none"
+            },
+            "done": {
+              "type": "symbolTarget",
+              "state": 3,
+              "symbol": "none",
+              "to": 2
+            }
+          },
+          {
+            "text": "Von A+B+C mit Bambus: A nach A und B, B nach C. Wähle „A+B+C“.",
+            "target": {
+              "kind": "symbolTarget",
+              "state": 3,
+              "symbol": "pink"
+            },
+            "done": {
+              "type": "symbolTarget",
+              "state": 3,
+              "symbol": "pink",
+              "to": 3
+            }
+          },
+          {
+            "text": "Auch A+B+C enthält C. Wähle beim Wortende „Ja“.",
+            "target": {
+              "kind": "endOfWord",
+              "state": 3
+            },
+            "done": {
+              "type": "accepting",
+              "state": 3,
+              "value": true
+            }
+          },
+          {
+            "text": "Teste deinen Automaten. Er sagt bei jedem Wort dasselbe wie der gegebene.",
+            "target": {
+              "kind": "testWorld"
+            },
+            "done": {
+              "type": "passed"
+            }
+          }
+        ]
+      },
+      "hints": [
+        "Fang mit der Menge „A“ an. Wohin gehen die Läufe aus A bei Lücke und bei Bambus?",
+        "Jede neue Menge wird ein neuer Zustand: „A+B“, „A+C“ und „A+B+C“.",
+        "Eine Menge mit C ist ein Ja-Zustand. Alle anderen sagen am Wortende Nein."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "id": "L75-selbst-umwandeln",
+      "revision": 1,
+      "metadata": {
+        "title": "Selbst umwandeln",
+        "description": "Neben der Aufgabe steht ein Automat für „Das Wort endet mit Lücke, Bambus“. Baue einen Automaten mit nur einer Regel je Zeichen, der bei jedem Wort dasselbe sagt. Mach es wie eben: Jede Zustandsmenge wird ein Zustand.",
+        "difficulty": 3,
+        "story": "Jetzt wandle ich selbst um.",
+        "author": "Pandomat",
+        "tags": ["umwandeln"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "explicit",
+        "given": {
+          "kind": "acceptor",
+          "startStateId": "A",
+          "states": [
+            {
+              "id": "A",
+              "name": "A",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            },
+            {
+              "id": "B",
+              "name": "B",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            },
+            {
+              "id": "C",
+              "name": "C",
+              "selectedSensors": ["blossomKind"],
+              "accepting": true
+            }
+          ],
+          "transitions": [
+            {
+              "id": "ALA",
+              "from": "A",
+              "to": "A",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "ABA",
+              "from": "A",
+              "to": "A",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "ALB",
+              "from": "A",
+              "to": "B",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "BBC",
+              "from": "B",
+              "to": "C",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            }
+          ]
+        },
+        "words": [
+          {
+            "id": "w1",
+            "word": ["none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": [],
+            "expected": "reject"
+          },
+          {
+            "id": "w3",
+            "word": ["none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w4",
+            "word": ["pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w5",
+            "word": ["pink", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w6",
+            "word": ["none", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w7",
+            "word": ["pink", "none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w8",
+            "word": ["none", "pink", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w9",
+            "word": ["none", "none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w10",
+            "word": ["pink", "none", "pink", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w11",
+            "word": ["none", "pink", "none", "pink"],
+            "expected": "accept"
+          }
+        ]
+      },
+      "guide": {
+        "mode": "onRequest",
+        "steps": [
+          {
+            "text": "Nenne den ersten Zustand „A“, wie die Menge, in der alles beginnt.",
+            "target": {
+              "kind": "stateName",
+              "state": 0
+            },
+            "done": {
+              "type": "stateName",
+              "state": 0,
+              "name": "A"
+            }
+          },
+          {
+            "text": "Von A mit Lücke sind die Läufe in A und B. Wähle „+ Neuer Zustand“.",
+            "target": {
+              "kind": "symbolTarget",
+              "state": 0,
+              "symbol": "none"
+            },
+            "done": {
+              "type": "symbolTarget",
+              "state": 0,
+              "symbol": "none",
+              "to": 1
+            }
+          },
+          {
+            "text": "Nenne ihn „A+B“.",
+            "target": {
+              "kind": "stateName",
+              "state": 1
+            },
+            "done": {
+              "type": "stateName",
+              "state": 1,
+              "name": "A+B"
+            }
+          },
+          {
+            "text": "Von A mit Bambus bleiben die Läufe in A. Wähle „A“.",
+            "target": {
+              "kind": "symbolTarget",
+              "state": 0,
+              "symbol": "pink"
+            },
+            "done": {
+              "type": "symbolTarget",
+              "state": 0,
+              "symbol": "pink",
+              "to": 0
+            }
+          },
+          {
+            "text": "A ist kein Ja-Zustand. Wähle beim Wortende „Nein“.",
+            "target": {
+              "kind": "endOfWord",
+              "state": 0
+            },
+            "done": {
+              "type": "accepting",
+              "state": 0,
+              "value": false
+            }
+          },
+          {
+            "text": "Von A+B mit Lücke: A geht nach A und B, B hat keine Regel. Wähle „A+B“.",
+            "target": {
+              "kind": "symbolTarget",
+              "state": 1,
+              "symbol": "none"
+            },
+            "done": {
+              "type": "symbolTarget",
+              "state": 1,
+              "symbol": "none",
+              "to": 1
+            }
+          },
+          {
+            "text": "Von A+B mit Bambus: A geht nach A, B nach C. Wähle „+ Neuer Zustand“.",
+            "target": {
+              "kind": "symbolTarget",
+              "state": 1,
+              "symbol": "pink"
+            },
+            "done": {
+              "type": "symbolTarget",
+              "state": 1,
+              "symbol": "pink",
+              "to": 2
+            }
+          },
+          {
+            "text": "Nenne ihn „A+C“.",
+            "target": {
+              "kind": "stateName",
+              "state": 2
+            },
+            "done": {
+              "type": "stateName",
+              "state": 2,
+              "name": "A+C"
+            }
+          },
+          {
+            "text": "In A+B ist kein Lauf in C. Wähle beim Wortende „Nein“.",
+            "target": {
+              "kind": "endOfWord",
+              "state": 1
+            },
+            "done": {
+              "type": "accepting",
+              "state": 1,
+              "value": false
+            }
+          },
+          {
+            "text": "Von A+C mit Lücke: wieder A und B. Wähle „A+B“.",
+            "target": {
+              "kind": "symbolTarget",
+              "state": 2,
+              "symbol": "none"
+            },
+            "done": {
+              "type": "symbolTarget",
+              "state": 2,
+              "symbol": "none",
+              "to": 1
+            }
+          },
+          {
+            "text": "Von A+C mit Bambus bleibt nur A. Wähle „A“.",
+            "target": {
+              "kind": "symbolTarget",
+              "state": 2,
+              "symbol": "pink"
+            },
+            "done": {
+              "type": "symbolTarget",
+              "state": 2,
+              "symbol": "pink",
+              "to": 0
+            }
+          },
+          {
+            "text": "A+C enthält den Ja-Zustand C. Wähle beim Wortende „Ja“.",
+            "target": {
+              "kind": "endOfWord",
+              "state": 2
+            },
+            "done": {
+              "type": "accepting",
+              "state": 2,
+              "value": true
+            }
+          },
+          {
+            "text": "Teste deinen Automaten.",
+            "target": {
+              "kind": "testWorld"
+            },
+            "done": {
+              "type": "passed"
+            }
+          }
+        ]
+      },
+      "hints": [
+        "Start ist die Menge „A“. Wohin gehen die Läufe aus A bei Lücke?",
+        "Du brauchst drei Zustände: „A“, „A+B“ und „A+C“.",
+        "Nur „A+C“ enthält den Ja-Zustand C."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "id": "L76-die-leere-menge",
+      "revision": 1,
+      "metadata": {
+        "title": "Die leere Menge",
+        "description": "Neben der Aufgabe steht ein Automat für „Das Wort beginnt und endet mit Bambus“. Baue einen Automaten mit nur einer Regel je Zeichen, der bei jedem Wort dasselbe sagt. Achtung: Hier kann die Menge leer werden.",
+        "difficulty": 3,
+        "story": "Kein Lauf mehr? Dann brauche ich eine Falle.",
+        "author": "Pandomat",
+        "tags": ["umwandeln"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "explicit",
+        "given": {
+          "kind": "acceptor",
+          "startStateId": "A",
+          "states": [
+            {
+              "id": "A",
+              "name": "A",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            },
+            {
+              "id": "B",
+              "name": "B",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            },
+            {
+              "id": "C",
+              "name": "C",
+              "selectedSensors": ["blossomKind"],
+              "accepting": true
+            }
+          ],
+          "transitions": [
+            {
+              "id": "ABB",
+              "from": "A",
+              "to": "B",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "ABC",
+              "from": "A",
+              "to": "C",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "BLB",
+              "from": "B",
+              "to": "B",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "BBB",
+              "from": "B",
+              "to": "B",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "BBC",
+              "from": "B",
+              "to": "C",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            }
+          ]
+        },
+        "words": [
+          {
+            "id": "w1",
+            "word": ["pink", "none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": [],
+            "expected": "reject"
+          },
+          {
+            "id": "w3",
+            "word": ["pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w4",
+            "word": ["none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w5",
+            "word": ["pink", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w6",
+            "word": ["none", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w7",
+            "word": ["pink", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w8",
+            "word": ["pink", "pink", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w9",
+            "word": ["none", "pink", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w10",
+            "word": ["pink", "none", "none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w11",
+            "word": ["none", "none", "pink", "pink"],
+            "expected": "reject"
+          }
+        ]
+      },
+      "hints": [
+        "Von A mit Lücke hat kein Zustand eine Regel. Die Menge ist leer.",
+        "Die leere Menge wird eine Falle. Die Falle bleibt bei jedem Zeichen bei sich selbst und sagt Nein.",
+        "Vier Zustände genügen: „A“, „B+C“, „B“ und die Falle."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "id": "L77-acht-zustaende",
+      "revision": 1,
+      "metadata": {
+        "title": "Acht Zustände",
+        "description": "Neben der Aufgabe steht der Automat für „Das drittletzte Zeichen ist ein Bambus“. Er hat vier Zustände. Baue einen Automaten mit nur einer Regel je Zeichen, der bei jedem Wort dasselbe sagt.",
+        "difficulty": 4,
+        "story": "Vier Zustände werden acht. Schaffe ich das?",
+        "author": "Pandomat",
+        "tags": ["umwandeln", "knobeln"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "explicit",
+        "given": {
+          "kind": "acceptor",
+          "startStateId": "A",
+          "states": [
+            {
+              "id": "A",
+              "name": "A",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            },
+            {
+              "id": "B",
+              "name": "B",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            },
+            {
+              "id": "C",
+              "name": "C",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            },
+            {
+              "id": "D",
+              "name": "D",
+              "selectedSensors": ["blossomKind"],
+              "accepting": true
+            }
+          ],
+          "transitions": [
+            {
+              "id": "ALA",
+              "from": "A",
+              "to": "A",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "ABA",
+              "from": "A",
+              "to": "A",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "ABB",
+              "from": "A",
+              "to": "B",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "BLC",
+              "from": "B",
+              "to": "C",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "BBC",
+              "from": "B",
+              "to": "C",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "CLD",
+              "from": "C",
+              "to": "D",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "CBD",
+              "from": "C",
+              "to": "D",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            }
+          ]
+        },
+        "words": [
+          {
+            "id": "w1",
+            "word": ["pink", "none", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": [],
+            "expected": "reject"
+          },
+          {
+            "id": "w3",
+            "word": ["pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w4",
+            "word": ["pink", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w5",
+            "word": ["pink", "pink", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w6",
+            "word": ["none", "pink", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w7",
+            "word": ["pink", "none", "pink", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w8",
+            "word": ["none", "pink", "none", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w9",
+            "word": ["pink", "pink", "none", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w10",
+            "word": ["none", "none", "pink", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w11",
+            "word": ["pink", "none", "none", "none", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w12",
+            "word": ["none", "pink", "pink", "none", "pink"],
+            "expected": "accept"
+          }
+        ]
+      },
+      "hints": [
+        "A ist immer dabei. Die Mengen unterscheiden sich darin, welche von B, C und D dabei sind.",
+        "Jede Menge, die D enthält, ist ein Ja-Zustand.",
+        "Am Ende sind es acht Mengen: A, A+B, A+C, A+D, A+B+C, A+B+D, A+C+D und A+B+C+D."
+      ]
     }
   ]
 }

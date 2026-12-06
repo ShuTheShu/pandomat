@@ -2554,5 +2554,361 @@
   "levels/L72-das-drittletzte-zeichen/hints/2": {
     "text": "Four states are enough. Without several rules for one symbol you would need eight.",
     "source": "ce8fcc4e"
+  },
+  "levels/L73-zwei-automaten-eine-sprache/metadata/title": {
+    "text": "Two automata, one language?",
+    "source": "cdc5e948"
+  },
+  "levels/L73-zwei-automaten-eine-sprache/metadata/description": {
+    "text": "Mia and Ben have built an automaton for “The second-to-last symbol is a bamboo”. Mia has two rules for bamboo in A. Ben has only one rule for each symbol. Do the two say the same for every word? Find a word on which they answer differently. Or say that they always say the same.",
+    "source": "5791663d"
+  },
+  "levels/L73-zwei-automaten-eine-sprache/metadata/story": {
+    "text": "Does it work with one next state per symbol too?",
+    "source": "8ba3302a"
+  },
+  "levels/L73-zwei-automaten-eine-sprache/task/programs/0/states/A/name": {
+    "text": "A",
+    "source": "c40bf6cc"
+  },
+  "levels/L73-zwei-automaten-eine-sprache/task/programs/0/states/B/name": {
+    "text": "B",
+    "source": "c70bfb85"
+  },
+  "levels/L73-zwei-automaten-eine-sprache/task/programs/0/states/C/name": {
+    "text": "C",
+    "source": "c60bf9f2"
+  },
+  "levels/L73-zwei-automaten-eine-sprache/task/programs/1/states/q0/name": {
+    "text": "Start",
+    "source": "36471b20"
+  },
+  "levels/L73-zwei-automaten-eine-sprache/task/programs/1/states/q1/name": {
+    "text": "…, bamboo",
+    "source": "e2b0980b"
+  },
+  "levels/L73-zwei-automaten-eine-sprache/task/programs/1/states/q2/name": {
+    "text": "bamboo, gap",
+    "source": "8ce479b0"
+  },
+  "levels/L73-zwei-automaten-eine-sprache/task/programs/1/states/q3/name": {
+    "text": "bamboo, bamboo",
+    "source": "6e49e609"
+  },
+  "levels/L73-zwei-automaten-eine-sprache/task/names/0": {
+    "text": "Mia",
+    "source": "239434a6"
+  },
+  "levels/L73-zwei-automaten-eine-sprache/task/names/1": {
+    "text": "Ben",
+    "source": "bfb3574a"
+  },
+  "levels/L73-zwei-automaten-eine-sprache/hints/0": {
+    "text": "Try words whose second-to-last symbol is a bamboo. And words where it is not.",
+    "source": "526e2724"
+  },
+  "levels/L73-zwei-automaten-eine-sprache/hints/1": {
+    "text": "Ben remembers the last two symbols. His states are named that way.",
+    "source": "0ad11b4c"
+  },
+  "levels/L73-zwei-automaten-eine-sprache/hints/2": {
+    "text": "You find no word? Then maybe they really always say the same.",
+    "source": "835dc048"
+  },
+  "levels/L74-aus-mengen-werden-zustaende/metadata/title": {
+    "text": "Sets of states become states",
+    "source": "93d0ccc6"
+  },
+  "levels/L74-aus-mengen-werden-zustaende/metadata/description": {
+    "text": "Beside the task stands the automaton for “The second-to-last symbol is a bamboo”. Build an automaton with only one rule per symbol that says the same for every word. Each set of states becomes a state. The guide shows you how.",
+    "source": "14f5cd8d"
+  },
+  "levels/L74-aus-mengen-werden-zustaende/metadata/story": {
+    "text": "A and B at once? Then my state is simply called “A+B”!",
+    "source": "c1a8227b"
+  },
+  "levels/L74-aus-mengen-werden-zustaende/acceptor/given/states/A/name": {
+    "text": "A",
+    "source": "c40bf6cc"
+  },
+  "levels/L74-aus-mengen-werden-zustaende/acceptor/given/states/B/name": {
+    "text": "B",
+    "source": "c70bfb85"
+  },
+  "levels/L74-aus-mengen-werden-zustaende/acceptor/given/states/C/name": {
+    "text": "C",
+    "source": "c60bf9f2"
+  },
+  "levels/L74-aus-mengen-werden-zustaende/guide/steps/0/text": {
+    "text": "The automaton starts in A. Your first state stands for the set “A”. Name it “A”.",
+    "source": "c5f49e41"
+  },
+  "levels/L74-aus-mengen-werden-zustaende/guide/steps/0/done/name": {
+    "text": "A",
+    "source": "c40bf6cc"
+  },
+  "levels/L74-aus-mengen-werden-zustaende/guide/steps/1/text": {
+    "text": "From A with a gap the runs stay in A. Choose “A” for gap.",
+    "source": "f7401257"
+  },
+  "levels/L74-aus-mengen-werden-zustaende/guide/steps/2/text": {
+    "text": "From A with a bamboo the runs are in A and in B. Choose “+ New state” for bamboo.",
+    "source": "1017517e"
+  },
+  "levels/L74-aus-mengen-werden-zustaende/guide/steps/3/text": {
+    "text": "Name the new state “A+B”.",
+    "source": "2072a27a"
+  },
+  "levels/L74-aus-mengen-werden-zustaende/guide/steps/3/done/name": {
+    "text": "A+B",
+    "source": "9660c2a5"
+  },
+  "levels/L74-aus-mengen-werden-zustaende/guide/steps/4/text": {
+    "text": "In A no run is in the yes state C. Choose “No” at the end of the word of A.",
+    "source": "098cce33"
+  },
+  "levels/L74-aus-mengen-werden-zustaende/guide/steps/5/text": {
+    "text": "From A+B with a gap: A goes to A, B goes to C. That is “A+C”. Choose “+ New state”.",
+    "source": "229e30d2"
+  },
+  "levels/L74-aus-mengen-werden-zustaende/guide/steps/6/text": {
+    "text": "Name it “A+C”.",
+    "source": "1f05b6cf"
+  },
+  "levels/L74-aus-mengen-werden-zustaende/guide/steps/6/done/name": {
+    "text": "A+C",
+    "source": "9560c112"
+  },
+  "levels/L74-aus-mengen-werden-zustaende/guide/steps/7/text": {
+    "text": "From A+B with a bamboo: A goes to A and B, B to C. Choose “+ New state”.",
+    "source": "6892cb95"
+  },
+  "levels/L74-aus-mengen-werden-zustaende/guide/steps/8/text": {
+    "text": "That is the set “A+B+C”. Name the state so.",
+    "source": "7e18041b"
+  },
+  "levels/L74-aus-mengen-werden-zustaende/guide/steps/8/done/name": {
+    "text": "A+B+C",
+    "source": "a283db6b"
+  },
+  "levels/L74-aus-mengen-werden-zustaende/guide/steps/9/text": {
+    "text": "In A+B no run is in C either. Choose “No” at the end of the word.",
+    "source": "7df54be9"
+  },
+  "levels/L74-aus-mengen-werden-zustaende/guide/steps/10/text": {
+    "text": "From A+C with a gap: A goes to A, C has no rule. What is left is “A”.",
+    "source": "34ec41de"
+  },
+  "levels/L74-aus-mengen-werden-zustaende/guide/steps/11/text": {
+    "text": "From A+C with a bamboo the runs are in A and B again. Choose “A+B”.",
+    "source": "71e2c210"
+  },
+  "levels/L74-aus-mengen-werden-zustaende/guide/steps/12/text": {
+    "text": "In A+C one run is in the yes state C. Choose “Yes” at the end of the word.",
+    "source": "24934d17"
+  },
+  "levels/L74-aus-mengen-werden-zustaende/guide/steps/13/text": {
+    "text": "From A+B+C with a gap: A to A, B to C, C drops out. Choose “A+C”.",
+    "source": "4e2d259f"
+  },
+  "levels/L74-aus-mengen-werden-zustaende/guide/steps/14/text": {
+    "text": "From A+B+C with a bamboo: A to A and B, B to C. Choose “A+B+C”.",
+    "source": "b389a478"
+  },
+  "levels/L74-aus-mengen-werden-zustaende/guide/steps/15/text": {
+    "text": "A+B+C contains C too. Choose “Yes” at the end of the word.",
+    "source": "5996ee00"
+  },
+  "levels/L74-aus-mengen-werden-zustaende/guide/steps/16/text": {
+    "text": "Test your automaton. It says the same as the given one for every word.",
+    "source": "489c6d6b"
+  },
+  "levels/L74-aus-mengen-werden-zustaende/hints/0": {
+    "text": "Start with the set “A”. Where do the runs from A go with a gap and with a bamboo?",
+    "source": "7801b0a3"
+  },
+  "levels/L74-aus-mengen-werden-zustaende/hints/1": {
+    "text": "Each new set becomes a new state: “A+B”, “A+C” and “A+B+C”.",
+    "source": "e70aa28a"
+  },
+  "levels/L74-aus-mengen-werden-zustaende/hints/2": {
+    "text": "A set with C is a yes state. All others say No at the end of the word.",
+    "source": "90ffebed"
+  },
+  "levels/L75-selbst-umwandeln/metadata/title": {
+    "text": "Convert it yourself",
+    "source": "e26eee1d"
+  },
+  "levels/L75-selbst-umwandeln/metadata/description": {
+    "text": "Beside the task stands an automaton for “The word ends with gap, bamboo”. Build an automaton with only one rule per symbol that says the same for every word. Do it as before: each set of states becomes a state.",
+    "source": "0283279e"
+  },
+  "levels/L75-selbst-umwandeln/metadata/story": {
+    "text": "Now I convert it myself.",
+    "source": "968df91c"
+  },
+  "levels/L75-selbst-umwandeln/acceptor/given/states/A/name": {
+    "text": "A",
+    "source": "c40bf6cc"
+  },
+  "levels/L75-selbst-umwandeln/acceptor/given/states/B/name": {
+    "text": "B",
+    "source": "c70bfb85"
+  },
+  "levels/L75-selbst-umwandeln/acceptor/given/states/C/name": {
+    "text": "C",
+    "source": "c60bf9f2"
+  },
+  "levels/L75-selbst-umwandeln/guide/steps/0/text": {
+    "text": "Name the first state “A”, like the set where everything starts.",
+    "source": "6a81a592"
+  },
+  "levels/L75-selbst-umwandeln/guide/steps/0/done/name": {
+    "text": "A",
+    "source": "c40bf6cc"
+  },
+  "levels/L75-selbst-umwandeln/guide/steps/1/text": {
+    "text": "From A with a gap the runs are in A and B. Choose “+ New state”.",
+    "source": "e00c4290"
+  },
+  "levels/L75-selbst-umwandeln/guide/steps/2/text": {
+    "text": "Name it “A+B”.",
+    "source": "8fe3ee6c"
+  },
+  "levels/L75-selbst-umwandeln/guide/steps/2/done/name": {
+    "text": "A+B",
+    "source": "9660c2a5"
+  },
+  "levels/L75-selbst-umwandeln/guide/steps/3/text": {
+    "text": "From A with a bamboo the runs stay in A. Choose “A”.",
+    "source": "c5cd93a3"
+  },
+  "levels/L75-selbst-umwandeln/guide/steps/4/text": {
+    "text": "A is not a yes state. Choose “No” at the end of the word.",
+    "source": "6cf9e851"
+  },
+  "levels/L75-selbst-umwandeln/guide/steps/5/text": {
+    "text": "From A+B with a gap: A goes to A and B, B has no rule. Choose “A+B”.",
+    "source": "ec29a888"
+  },
+  "levels/L75-selbst-umwandeln/guide/steps/6/text": {
+    "text": "From A+B with a bamboo: A goes to A, B to C. Choose “+ New state”.",
+    "source": "88e5115a"
+  },
+  "levels/L75-selbst-umwandeln/guide/steps/7/text": {
+    "text": "Name it “A+C”.",
+    "source": "1f05b6cf"
+  },
+  "levels/L75-selbst-umwandeln/guide/steps/7/done/name": {
+    "text": "A+C",
+    "source": "9560c112"
+  },
+  "levels/L75-selbst-umwandeln/guide/steps/8/text": {
+    "text": "In A+B no run is in C. Choose “No” at the end of the word.",
+    "source": "a3946904"
+  },
+  "levels/L75-selbst-umwandeln/guide/steps/9/text": {
+    "text": "From A+C with a gap: A and B again. Choose “A+B”.",
+    "source": "5695bc48"
+  },
+  "levels/L75-selbst-umwandeln/guide/steps/10/text": {
+    "text": "From A+C with a bamboo only A is left. Choose “A”.",
+    "source": "61e951d2"
+  },
+  "levels/L75-selbst-umwandeln/guide/steps/11/text": {
+    "text": "A+C contains the yes state C. Choose “Yes” at the end of the word.",
+    "source": "fdcbd99e"
+  },
+  "levels/L75-selbst-umwandeln/guide/steps/12/text": {
+    "text": "Test your automaton.",
+    "source": "86d480df"
+  },
+  "levels/L75-selbst-umwandeln/hints/0": {
+    "text": "The start is the set “A”. Where do the runs from A go with a gap?",
+    "source": "da3051b8"
+  },
+  "levels/L75-selbst-umwandeln/hints/1": {
+    "text": "You need three states: “A”, “A+B” and “A+C”.",
+    "source": "bf9386aa"
+  },
+  "levels/L75-selbst-umwandeln/hints/2": {
+    "text": "Only “A+C” contains the yes state C.",
+    "source": "29fa97c1"
+  },
+  "levels/L76-die-leere-menge/metadata/title": {
+    "text": "The empty set",
+    "source": "94f8c636"
+  },
+  "levels/L76-die-leere-menge/metadata/description": {
+    "text": "Beside the task stands an automaton for “The word starts and ends with bamboo”. Build an automaton with only one rule per symbol that says the same for every word. Careful: here the set can become empty.",
+    "source": "23eb4779"
+  },
+  "levels/L76-die-leere-menge/metadata/story": {
+    "text": "No run left? Then I need a trap.",
+    "source": "09e9bba1"
+  },
+  "levels/L76-die-leere-menge/acceptor/given/states/A/name": {
+    "text": "A",
+    "source": "c40bf6cc"
+  },
+  "levels/L76-die-leere-menge/acceptor/given/states/B/name": {
+    "text": "B",
+    "source": "c70bfb85"
+  },
+  "levels/L76-die-leere-menge/acceptor/given/states/C/name": {
+    "text": "C",
+    "source": "c60bf9f2"
+  },
+  "levels/L76-die-leere-menge/hints/0": {
+    "text": "From A with a gap no state has a rule. The set is empty.",
+    "source": "362d7b29"
+  },
+  "levels/L76-die-leere-menge/hints/1": {
+    "text": "The empty set becomes a trap. The trap stays with itself at every symbol and says No.",
+    "source": "f562bcac"
+  },
+  "levels/L76-die-leere-menge/hints/2": {
+    "text": "Four states are enough: “A”, “B+C”, “B” and the trap.",
+    "source": "b620109c"
+  },
+  "levels/L77-acht-zustaende/metadata/title": {
+    "text": "Eight states",
+    "source": "6e3d9cec"
+  },
+  "levels/L77-acht-zustaende/metadata/description": {
+    "text": "Beside the task stands the automaton for “The third-to-last symbol is a bamboo”. It has four states. Build an automaton with only one rule per symbol that says the same for every word.",
+    "source": "89e56107"
+  },
+  "levels/L77-acht-zustaende/metadata/story": {
+    "text": "Four states become eight. Can I do it?",
+    "source": "e36f4162"
+  },
+  "levels/L77-acht-zustaende/acceptor/given/states/A/name": {
+    "text": "A",
+    "source": "c40bf6cc"
+  },
+  "levels/L77-acht-zustaende/acceptor/given/states/B/name": {
+    "text": "B",
+    "source": "c70bfb85"
+  },
+  "levels/L77-acht-zustaende/acceptor/given/states/C/name": {
+    "text": "C",
+    "source": "c60bf9f2"
+  },
+  "levels/L77-acht-zustaende/acceptor/given/states/D/name": {
+    "text": "D",
+    "source": "c10bf213"
+  },
+  "levels/L77-acht-zustaende/hints/0": {
+    "text": "A is always there. The sets differ in which of B, C and D are in them.",
+    "source": "a0154785"
+  },
+  "levels/L77-acht-zustaende/hints/1": {
+    "text": "Every set that contains D is a yes state.",
+    "source": "98817435"
+  },
+  "levels/L77-acht-zustaende/hints/2": {
+    "text": "In the end there are eight sets: A, A+B, A+C, A+D, A+B+C, A+B+D, A+C+D and A+B+C+D.",
+    "source": "8e4c8a68"
   }
 }

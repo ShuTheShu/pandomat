@@ -218,7 +218,16 @@ export function GuideHighlight({
 }
 
 function needsTable(step: GuideStep): boolean {
-  return ['stateName', 'sensor', 'addRule', 'condition', 'action', 'target'].includes(step.target.kind)
+  return [
+    'stateName',
+    'sensor',
+    'addRule',
+    'condition',
+    'action',
+    'target',
+    'symbolTarget',
+    'endOfWord',
+  ].includes(step.target.kind)
 }
 
 export function GuidePanel(props: Props) {

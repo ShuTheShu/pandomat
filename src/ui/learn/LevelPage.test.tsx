@@ -224,6 +224,12 @@ describe('phones: one view at a time (PD-010)', () => {
     expect(screen.getByRole('button', { name: 'Alle Läufe' })).toBeEnabled()
   })
 
+  it('a conversion shows the automaton to convert below the task, apart from the own program (L74)', () => {
+    render(<LevelPage levelId="L74-aus-mengen-werden-zustaende" view="task" />)
+    expect(screen.getByRole('region', { name: 'Gegebener Automat' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Hilfe' })).toBeInTheDocument()
+  })
+
   it('„Gehört das Wort dazu?“ without a program has no program views and no debugger (L61)', () => {
     const { unmount } = render(<LevelPage levelId="L61-von-hand" view="task" />)
     expect(screen.queryByRole('navigation', { name: 'Ansichten des Levels' })).toBeNull()

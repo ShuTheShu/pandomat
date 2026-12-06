@@ -24,7 +24,7 @@
       "id": "pfad-3",
       "title": "Panda-Meister",
       "intro": "Mehrere Läufe und mehrere Folgezustände: Ein Automat kann in mehreren Zuständen gleichzeitig sein.",
-      "chapters": ["mehrere-laeufe", "mehrere-folgezustaende"],
+      "chapters": ["mehrere-laeufe", "mehrere-folgezustaende", "umwandeln"],
       "done": {
         "title": "Du bist ein Panda-Meister!",
         "text": "Du verfolgst viele Läufe auf einmal und baust Automaten mit mehreren Folgezuständen."
@@ -380,6 +380,31 @@
         },
         {
           "levelId": "L72-das-drittletzte-zeichen",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "umwandeln",
+      "title": "Umwandeln",
+      "intro": "Zu jedem Automaten mit mehreren Folgezuständen gibt es einen mit nur einer Regel je Zeichen.",
+      "levels": [
+        {
+          "levelId": "L73-zwei-automaten-eine-sprache"
+        },
+        {
+          "levelId": "L74-aus-mengen-werden-zustaende",
+          "concepts": ["zustandsmenge", "umwandeln"]
+        },
+        {
+          "levelId": "L75-selbst-umwandeln"
+        },
+        {
+          "levelId": "L76-die-leere-menge",
+          "concepts": ["leere-menge"]
+        },
+        {
+          "levelId": "L77-acht-zustaende",
           "optional": true
         }
       ]

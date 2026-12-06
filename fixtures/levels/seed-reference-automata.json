@@ -4461,6 +4461,631 @@
           }
         ]
       }
+    },
+    {
+      "levelId": "L74-aus-mengen-werden-zustaende",
+      "revision": 1,
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "d0",
+        "states": [
+          {
+            "id": "d0",
+            "name": "A",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          },
+          {
+            "id": "d1",
+            "name": "A+B",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          },
+          {
+            "id": "d2",
+            "name": "A+C",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          },
+          {
+            "id": "d3",
+            "name": "A+B+C",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          }
+        ],
+        "transitions": [
+          {
+            "id": "d0L",
+            "from": "d0",
+            "to": "d0",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "d0B",
+            "from": "d0",
+            "to": "d1",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "d1L",
+            "from": "d1",
+            "to": "d2",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "d1B",
+            "from": "d1",
+            "to": "d3",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "d2L",
+            "from": "d2",
+            "to": "d0",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "d2B",
+            "from": "d2",
+            "to": "d1",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "d3L",
+            "from": "d3",
+            "to": "d2",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "d3B",
+            "from": "d3",
+            "to": "d3",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L75-selbst-umwandeln",
+      "revision": 1,
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "d0",
+        "states": [
+          {
+            "id": "d0",
+            "name": "A",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          },
+          {
+            "id": "d1",
+            "name": "A+B",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          },
+          {
+            "id": "d2",
+            "name": "A+C",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          }
+        ],
+        "transitions": [
+          {
+            "id": "d0L",
+            "from": "d0",
+            "to": "d1",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "d0B",
+            "from": "d0",
+            "to": "d0",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "d1L",
+            "from": "d1",
+            "to": "d1",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "d1B",
+            "from": "d1",
+            "to": "d2",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "d2L",
+            "from": "d2",
+            "to": "d1",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "d2B",
+            "from": "d2",
+            "to": "d0",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L76-die-leere-menge",
+      "revision": 1,
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "d0",
+        "states": [
+          {
+            "id": "d0",
+            "name": "A",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          },
+          {
+            "id": "d1",
+            "name": "Falle",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          },
+          {
+            "id": "d2",
+            "name": "B+C",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          },
+          {
+            "id": "d3",
+            "name": "B",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          }
+        ],
+        "transitions": [
+          {
+            "id": "d0L",
+            "from": "d0",
+            "to": "d1",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "d0B",
+            "from": "d0",
+            "to": "d2",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "d1L",
+            "from": "d1",
+            "to": "d1",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "d1B",
+            "from": "d1",
+            "to": "d1",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "d2L",
+            "from": "d2",
+            "to": "d3",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "d2B",
+            "from": "d2",
+            "to": "d2",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "d3L",
+            "from": "d3",
+            "to": "d3",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "d3B",
+            "from": "d3",
+            "to": "d2",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L77-acht-zustaende",
+      "revision": 1,
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "d0",
+        "states": [
+          {
+            "id": "d0",
+            "name": "A",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          },
+          {
+            "id": "d1",
+            "name": "A+B",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          },
+          {
+            "id": "d2",
+            "name": "A+C",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          },
+          {
+            "id": "d3",
+            "name": "A+B+C",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          },
+          {
+            "id": "d4",
+            "name": "A+D",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          },
+          {
+            "id": "d5",
+            "name": "A+B+D",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          },
+          {
+            "id": "d6",
+            "name": "A+C+D",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          },
+          {
+            "id": "d7",
+            "name": "A+B+C+D",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          }
+        ],
+        "transitions": [
+          {
+            "id": "d0L",
+            "from": "d0",
+            "to": "d0",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "d0B",
+            "from": "d0",
+            "to": "d1",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "d1L",
+            "from": "d1",
+            "to": "d2",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "d1B",
+            "from": "d1",
+            "to": "d3",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "d2L",
+            "from": "d2",
+            "to": "d4",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "d2B",
+            "from": "d2",
+            "to": "d5",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "d3L",
+            "from": "d3",
+            "to": "d6",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "d3B",
+            "from": "d3",
+            "to": "d7",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "d4L",
+            "from": "d4",
+            "to": "d0",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "d4B",
+            "from": "d4",
+            "to": "d1",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "d5L",
+            "from": "d5",
+            "to": "d2",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "d5B",
+            "from": "d5",
+            "to": "d3",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "d6L",
+            "from": "d6",
+            "to": "d4",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "d6B",
+            "from": "d6",
+            "to": "d5",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "d7L",
+            "from": "d7",
+            "to": "d6",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "d7B",
+            "from": "d7",
+            "to": "d7",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L73-zwei-automaten-eine-sprache",
+      "revision": 1,
+      "answer": {
+        "kind": "same"
+      }
     }
   ],
   "note": "Verified with the real core engine by tests/golden/reference-levels.test.ts (REF-01)."

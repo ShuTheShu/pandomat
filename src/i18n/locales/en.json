@@ -1689,6 +1689,11 @@
     "summaryOpen": "No correct answer yet.",
     "summaryDone": "Answered correctly."
   },
+  "given": {
+    "heading": "Given automaton",
+    "note": "Read only. Your automaton should say the same for every word.",
+    "views": "View of the given automaton"
+  },
   "runs": {
     "and": "{first} and {last}",
     "or": "{first} or {last}",

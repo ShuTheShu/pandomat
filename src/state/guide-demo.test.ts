@@ -3,11 +3,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { BUILTIN_LEVELS } from '../content/levels'
 import type { LevelGuide } from '../core/guide'
+import { acceptorContextOf } from '../core/level'
 import { taskType, type Automaton, type Level } from '../core/types'
 import { createDemoStore, demoTick, followGuideStep } from './guide-demo'
 import { createLevelLibrary } from './level-library'
 import { currentWorldResult } from './level-session'
-import { createProgramEditorStore, currentAutomaton } from './program-editor'
+import { createProgramEditorStore, currentAutomaton, initialProgramEditorState } from './program-editor'
 import { createProgressStore, statusOf } from './progress'
 import { createProjectLibrary, programEditorStateFrom } from './projects'
 import { createWorkspace } from './workspace'
@@ -40,12 +41,11 @@ describe('Vorführung', () => {
     expect(currentWorldResult(state.worldResults, state.selectedTestCaseId, automaton, level)?.outcome).toBe(
       'pass',
     )
-    // Nothing reached the learner: own program still new (one rule that stops, PD-046) or the
-    // level's start program, no progress.
+    // Nothing reached the learner: own program still new (one rule that stops, PD-046; an acceptor
+    // without rules) or the level's start program, no progress.
     expect(currentAutomaton(own.program.getState()).transitions).toEqual(
-      level.start?.automaton.transitions ?? [
-        { id: 't1', from: 's1', to: 'STOP', conditions: {}, actions: [] },
-      ],
+      level.start?.automaton.transitions ??
+        currentAutomaton(initialProgramEditorState(acceptorContextOf(level))).transitions,
     )
     expect(statusOf(progress.getState(), level.id, level.revision)).toBe('notStarted')
     demos.getState().stop()

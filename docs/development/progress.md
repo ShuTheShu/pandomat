@@ -49,7 +49,7 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | Rule views and „Mit/Ohne Falle“ | Done (2026-12-06) for the web version; a new test with the tester open | Log "Three views of acceptor rules, and „Nein“ instead of a trap"; branch `feat/acceptor-views`; PD-076, ADR-133 |
 | Outfits as pictures without names | Done (2026-12-06) for the web version | Log "Panda outfits as pictures"; branch `feat/outfit-pictures-only`; PD-077 |
 | Two learning paths | Done (2026-12-06) for the web version | Log "Two learning paths"; branch `docs/two-learning-paths`; PD-078, ADR-134 |
-| Several runs: NFAs and ε-NFAs (path 3) | In progress (2026-12-06): engine, editor and debugger, chapters 1–2 of path 3 done; chapters 3–5, records, screenshots and pixel baselines open | Log "Several runs: path 3 „Panda-Meister“"; branch `feat/nfa-acceptors`; PD-079, ADR-135 |
+| Several runs: NFAs and ε-NFAs (path 3) | In progress (2026-12-06): engine, editor and debugger, chapters 1–3 of path 3 done; chapters 4–5, the level editor fields, records, screenshots and pixel baselines open | Log "Several runs: path 3 „Panda-Meister“"; branch `feat/nfa-acceptors`; PD-079, ADR-135 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
@@ -64,6 +64,8 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 - Chapters 1 and 2 of path 3: path `pfad-3` with chapters „Mehrere Läufe“ (L64–L68, L68 Knobel) and „Mehrere Folgezustände“ (L69–L72, L72 Knobel); five introductions (L66 with the Lauf-Tabelle as a figure), six glossary terms, task retells, references, English overlays. The guide of 1.3 points at the Lauf-Tabelle (`runTable` target). New level field `acceptor.tryRuns` (ADR-135): in 1.2 and 1.3 the debugger is open while answering, in the start view only; a „Was passiert?“ level offers no demo.
 
 **Verification (Windows 11):** typecheck, lint, `prettier --check`, `python tools/validate_bundle.py` green; `pnpm test:coverage` 168 files, 2261 passed, 1 skipped, 94.02 % statements, 91.16 % branches; `e2e/levels.spec.ts` in `chromium-desktop` and `chromium-phone` 30 of 30 green (path 3 on the map, axe). Screenshots and pixel baselines follow with the last milestone of this branch.
+
+**Chapter 3 „Umwandeln“:** L73 „Zwei Automaten, eine Sprache?“ (distinguish: Mia's NFA and Ben's DFA say the same), L74 „Aus Zustandsmengen werden Zustände“ (tutorial guide, 17 steps), L75 „Selbst umwandeln“ (with „Was muss ich jetzt tun?“), L76 „Die leere Menge“, L77 „Acht Zustände“ (Knobel); references by the subset construction. The automaton to convert stands read-only below the task (`GivenAutomaton`, own idle simulation). Guides gain acceptor targets and checks (`symbolTarget`, `endOfWord`, `accepting`, `stateName`). 3.3 converts the automaton of 2.3 instead of 2.2 (six states by the method, the concept keeps required levels at four; `src/content/README.md`). New `e2e/several-runs.spec.ts`: choosing a run in „Lauf finden“ and the conversion page with axe. Verification: typecheck, lint, validator green; `pnpm test` 169 files, 2297 passed, 1 skipped.
 
 ### 2026-12-06 – Two learning paths (PD-078, ADR-134)
 

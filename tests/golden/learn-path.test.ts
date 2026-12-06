@@ -96,10 +96,14 @@ describe('three learning paths (PD-078, PD-079)', () => {
     expect(levelsOfPath(PATH_2, true)).toHaveLength(17)
   })
 
-  it('path 3 „Panda-Meister“ starts with „Mehrere Läufe“, then „Mehrere Folgezustände“', () => {
-    expect(PATH_3.chapters.map((c) => c.id)).toEqual(['mehrere-laeufe', 'mehrere-folgezustaende'])
-    expect(levelsOfPath(PATH_3, true)).toHaveLength(7)
-    expect(levelsOfPath(PATH_3)).toHaveLength(9)
+  it('path 3 „Panda-Meister“: several runs, several next states, then converting', () => {
+    expect(PATH_3.chapters.map((c) => c.id)).toEqual([
+      'mehrere-laeufe',
+      'mehrere-folgezustaende',
+      'umwandeln',
+    ])
+    expect(levelsOfPath(PATH_3, true)).toHaveLength(11)
+    expect(levelsOfPath(PATH_3)).toHaveLength(14)
   })
 
   it('holds every chapter once and in order, so the paths together hold every built-in level once', () => {
@@ -123,7 +127,7 @@ describe('three learning paths (PD-078, PD-079)', () => {
     expect(nextMainLevel('L45-keine-gleichen-nachbarn')).toBeUndefined()
     expect(pathOf('L50-kehrtwende-einzeln')?.id).toBe('pfad-2')
     expect(pathEntry('L64-finde-einen-lauf')).toMatchObject({ pathNumber: 3, chapterNumber: 1, number: 1 })
-    expect(nextMainLevel('L71-endet-mit-luecke-bambus')).toBeUndefined()
+    expect(nextMainLevel('L76-die-leere-menge')).toBeUndefined()
     expect(pathOf('custom-1')).toBeUndefined()
   })
 

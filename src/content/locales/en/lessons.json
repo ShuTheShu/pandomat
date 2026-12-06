@@ -1602,5 +1602,97 @@
   "lessons/L69-das-vorletzte-zeichen/sections/0/more/0": {
     "text": "With several next states you often need fewer states. An automaton with only one rule per symbol needs four for this language.",
     "source": "10537753"
+  },
+  "lessons/L73-zwei-automaten-eine-sprache/title": {
+    "text": "Can it be done without?",
+    "source": "fc6cbf37"
+  },
+  "lessons/L73-zwei-automaten-eine-sprache/lead": {
+    "text": "Several next states are handy. But are they needed?",
+    "source": "75bca701"
+  },
+  "lessons/L73-zwei-automaten-eine-sprache/sections/0/heading": {
+    "text": "Two automata, one language",
+    "source": "38ab5ea7"
+  },
+  "lessons/L73-zwei-automaten-eine-sprache/sections/0/paragraphs/0": {
+    "text": "Mia has two rules for bamboo in A. Ben has only one for each symbol.",
+    "source": "82c6be4a"
+  },
+  "lessons/L73-zwei-automaten-eine-sprache/sections/0/paragraphs/1": {
+    "text": "If two automata say the same for every word, they recognize the same language. Then they are equivalent.",
+    "source": "45c66688"
+  },
+  "lessons/L73-zwei-automaten-eine-sprache/sections/0/more/0": {
+    "text": "Computer scientists say: for every NFA there is a DFA that recognizes the same language. DFA means “deterministic finite automaton”.",
+    "source": "c7826122"
+  },
+  "lessons/L74-aus-mengen-werden-zustaende/title": {
+    "text": "One set, one state",
+    "source": "02781751"
+  },
+  "lessons/L74-aus-mengen-werden-zustaende/lead": {
+    "text": "You know the row “States” of the table of runs. Now it becomes an automaton.",
+    "source": "8b129c2e"
+  },
+  "lessons/L74-aus-mengen-werden-zustaende/sections/0/heading": {
+    "text": "The states of the runs",
+    "source": "b371ba6d"
+  },
+  "lessons/L74-aus-mengen-werden-zustaende/sections/0/paragraphs/0": {
+    "text": "Here are all runs for “bamboo, gap, bamboo”. The last row shows in which states the runs are right now.",
+    "source": "e3795b12"
+  },
+  "lessons/L74-aus-mengen-werden-zustaende/sections/0/paragraphs/1": {
+    "text": "First “A”, then “A, B”, then “A, C”, then “A, B” again.",
+    "source": "55fd5e0a"
+  },
+  "lessons/L74-aus-mengen-werden-zustaende/sections/0/figure/automaton/states/A/name": {
+    "text": "A",
+    "source": "c40bf6cc"
+  },
+  "lessons/L74-aus-mengen-werden-zustaende/sections/0/figure/automaton/states/B/name": {
+    "text": "B",
+    "source": "c70bfb85"
+  },
+  "lessons/L74-aus-mengen-werden-zustaende/sections/0/figure/automaton/states/C/name": {
+    "text": "C",
+    "source": "c60bf9f2"
+  },
+  "lessons/L74-aus-mengen-werden-zustaende/sections/1/heading": {
+    "text": "Each set becomes a state",
+    "source": "e682d864"
+  },
+  "lessons/L74-aus-mengen-werden-zustaende/sections/1/paragraphs/0": {
+    "text": "For each set you build one state. The state “A+B” means: the runs are in A or in B.",
+    "source": "1cff47ab"
+  },
+  "lessons/L74-aus-mengen-werden-zustaende/sections/1/paragraphs/1": {
+    "text": "From a set, each symbol leads to exactly one new set. So each symbol has only one rule.",
+    "source": "4af2ad66"
+  },
+  "lessons/L74-aus-mengen-werden-zustaende/sections/1/paragraphs/2": {
+    "text": "A state says Yes if its set contains a yes state.",
+    "source": "8f218ba9"
+  },
+  "lessons/L76-die-leere-menge/title": {
+    "text": "No run left",
+    "source": "4eb4d0ae"
+  },
+  "lessons/L76-die-leere-menge/lead": {
+    "text": "Sometimes no run is left after a symbol.",
+    "source": "6e65d65d"
+  },
+  "lessons/L76-die-leere-menge/sections/0/heading": {
+    "text": "The empty set becomes a trap",
+    "source": "a45d9517"
+  },
+  "lessons/L76-die-leere-menge/sections/0/paragraphs/0": {
+    "text": "If no state of the set has a rule for the symbol, the new set is empty.",
+    "source": "3e68cd80"
+  },
+  "lessons/L76-die-leere-menge/sections/0/paragraphs/1": {
+    "text": "The empty set becomes a state like any other: a trap. The trap stays with itself at every symbol and says No at the end of the word.",
+    "source": "0516c53f"
   }
 }

@@ -48,3 +48,12 @@ Each new concept is needed by the task that introduces it, explained before, and
 - **No twin levels** (#25): L57 „Ergänze: Zurück zum Bambus“ (revision 3) is a problem of its own: the panda starts on a blossom, walks to the bonsai, turns around and stops on its blossom again; „Auf Bambus“ says „ja“ at the start and at the end, so the given second state is needed. L08 „Bambus zum Bonsai bringen“ stays the carrying task with the edge; its new world „Bambus am Bonsai“ (revision 2) has the blossom right before the bonsai, so a program that only walks to the bonsai and puts a blossom down fails (two blossoms on one field is a run error) instead of passing unnoticed.
 - **Turning comes back** (#26): between „Kehrtwende“ (L16) and „Um den Felsen herum“ (L21), L19 (turn around after picking the blossom) and L57 (turn around at the bonsai) need the U-turn again.
 - **A sensor that would make a task trivial is withheld** (#20, PD-037): L20 offers „Felsen vorne“ and „Bonsai vorne“ only (`allowedSensors`), and its task says so.
+
+## Path 3 „Panda-Meister“ (PD-079)
+
+The levels follow the concept [`nondeterministic-and-epsilon-automata.md`](../../docs/concepts/nondeterministic-and-epsilon-automata.md) §3. Alphabet „Lücke, Bambus“ everywhere; the given automata name their states A, B, C …, so the sets of the conversions read „A+B“.
+
+- **1.2 and 1.3 set `acceptor.tryRuns`:** trying the runs is how to answer there (ADR-135).
+- **3.3 „Selbst umwandeln“ converts the automaton of 2.3, not of 2.2** as the concept's table says. The method turns the automaton of 2.2 („Bambus, Lücke, Bambus“ somewhere) into six states, and the concept keeps required levels at four states at most (§7, age); the automaton of 2.3 gives three.
+- **3.4 „Die leere Menge“** uses „Das Wort beginnt und endet mit Bambus“: from A a gap leaves no run, so the empty set becomes the trap.
+- **3.1 is „Ohne Falle“** although chapter 3 is „Mit Falle“: Mia's automaton has several next states, and a level with several next states is always „Ohne Falle“. It has no example words, so the level rule changes for the learner at 3.2, which introduces it.

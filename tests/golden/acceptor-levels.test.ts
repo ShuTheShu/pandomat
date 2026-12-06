@@ -7,7 +7,7 @@ import { LEARN_PATH } from '../../src/content/learn-path'
 import { BUILTIN_LEVELS } from '../../src/content/levels'
 import { ACCEPTOR_TRAPS, taskType, type Automaton, type Level, type Word } from '../../src/core/types'
 import { wordKey, wordsUpTo } from '../../src/core/acceptor'
-import { acceptorContextOf } from '../../src/core/level'
+import { acceptorContextOf, givenContextOf } from '../../src/core/level'
 import { lessonFor } from '../../src/state/lessons'
 import { checkLevel, languageSample } from '../../src/simulation/level-checker'
 import { referenceSolutions } from './fixtures'
@@ -45,12 +45,18 @@ const LANGUAGES: Readonly<Record<string, (w: Word) => boolean>> = {
   'L70-bambus-luecke-bambus': (w) => wordKey(w).includes('pink,none,pink'),
   'L71-endet-mit-luecke-bambus': (w) => wordKey(w.slice(-2)) === 'none,pink',
   'L72-das-drittletzte-zeichen': (w) => w.length >= 3 && w.at(-3) === 'pink',
+  // Chapter „Umwandeln“: one next state per symbol for the automaton beside the task.
+  'L74-aus-mengen-werden-zustaende': secondLast,
+  'L75-selbst-umwandeln': (w) => wordKey(w.slice(-2)) === 'none,pink',
+  'L76-die-leere-menge': (w) => w[0] === 'pink' && w.at(-1) === 'pink',
+  'L77-acht-zustaende': (w) => w.length >= 3 && w.at(-3) === 'pink',
 }
 
 /** The languages of the two acceptors of a distinguish level, as its description states them. */
 const DISTINGUISH_LANGUAGES: Readonly<Record<string, readonly [(w: Word) => boolean, (w: Word) => boolean]>> =
   {
     'L63-gleich-oder-verschieden': [(w) => count(w, 'pink') === 2, (w) => count(w, 'pink') >= 2],
+    'L73-zwei-automaten-eine-sprache': [secondLast, secondLast],
   }
 
 function reference(level: Level): Automaton {
@@ -85,8 +91,12 @@ describe('built-in acceptor levels', () => {
   )
 
   /** Words of the alphabet on which the automaton's verdict differs from the language. */
-  function wrongWords(level: Level, automaton: Automaton, language: (w: Word) => boolean): string[] {
-    const context = acceptorContextOf(level)
+  function wrongWords(
+    level: Level,
+    automaton: Automaton,
+    language: (w: Word) => boolean,
+    context = acceptorContextOf(level),
+  ): string[] {
     if (context === undefined) throw new Error(`no alphabet for ${level.id}`)
     const maxLength = context.alphabet.length === 2 ? 6 : 4
     expect(wordsUpTo(context.alphabet, maxLength).length).toBeGreaterThan(100)
@@ -101,6 +111,20 @@ describe('built-in acceptor levels', () => {
       const language = LANGUAGES[level.id]
       if (language === undefined) throw new Error(`no language for ${level.id}`)
       expect(wrongWords(level, reference(level), language)).toEqual([])
+    },
+  )
+
+  it.each(acceptorLevels.filter((l) => l.acceptor?.given !== undefined).map((l) => [l.id, l] as const))(
+    '%s: the automaton beside the task decides the same language; the task asks for one rule per symbol',
+    (_id, level) => {
+      const language = LANGUAGES[level.id]
+      const given = level.acceptor?.given
+      if (language === undefined || given === undefined) throw new Error(`no language for ${level.id}`)
+      expect(wrongWords(level, given, language, givenContextOf(level))).toEqual([])
+      // Converting (PD-079): the given automaton has several next states, the learner's has not.
+      const reads = given.transitions.map((t) => `${t.from}:${String(t.conditions.blossomKind)}`)
+      expect(new Set(reads).size, `${level.id}: one state reads a symbol twice`).toBeLessThan(reads.length)
+      expect(acceptorContextOf(level)?.nondeterminism).toBeUndefined()
     },
   )
 
@@ -142,6 +166,11 @@ describe('built-in acceptor levels', () => {
       previous = trap
     }
     // „Nur Bambus“ starts „Ohne Falle“; chapter 10 begins „Mit Falle“ once more and then drops it.
-    expect(changes).toEqual(['L39-nur-blueten', 'L43-eine-weisse-dabei', 'L44-nach-weiss-kein-rosa'])
+    expect(changes).toEqual([
+      'L39-nur-blueten',
+      'L43-eine-weisse-dabei',
+      'L44-nach-weiss-kein-rosa',
+      'L74-aus-mengen-werden-zustaende',
+    ])
   })
 })

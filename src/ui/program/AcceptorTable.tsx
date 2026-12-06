@@ -136,6 +136,7 @@ export function SymbolTargetSelect({
           className={`target-select${rule === undefined ? (view.noOption ? ' is-no' : ' is-empty') : ''}`}
           value={rule?.to ?? ''}
           aria-label={cellLabel}
+          data-guide={`symbolTarget-${String(automaton.states.indexOf(state))}-${symbol}`}
           onChange={(e) => {
             if (e.target.value === NEW_STATE) {
               store.getState().setSymbolTargetToNewState(state.id, symbol)
@@ -417,7 +418,7 @@ export function endValue(state: AutomatonState, view: AcceptorView): 'yes' | 'no
   return 'open'
 }
 
-export function EndOfWordControl({ store, view, state, access }: ControlProps) {
+export function EndOfWordControl({ store, automaton, view, state, access }: ControlProps) {
   const shown = endValue(state, view)
   if (!access.state(state.id, 'accepting')) {
     return (
@@ -432,6 +433,7 @@ export function EndOfWordControl({ store, view, state, access }: ControlProps) {
     <select
       className={`end-select value-${shown}`}
       value={shown}
+      data-guide={`endOfWord-${String(automaton.states.indexOf(state))}`}
       aria-label={t('acceptor.table.endFor', { state: state.name })}
       onChange={(e) => {
         const v = e.target.value
