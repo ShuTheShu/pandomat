@@ -18,6 +18,7 @@ import { createGardenStyleStore, type GardenStyleStore } from './garden-style'
 import { createDemoStore, type DemoStore } from './guide-demo'
 import { createOnboardingStore, type OnboardingStore } from './onboarding'
 import { resetGuideBarIntroSeen } from './guide-bar'
+import { resetPathNoticesSeen } from './path-notice'
 import { forgetLessonSeen, levelEntryRoute, resetLessonsSeen } from './lessons'
 import { resetProgramHelpSeen } from './program-help'
 import { connectPersistence, META_KEYS } from './persistence-sync'
@@ -315,6 +316,7 @@ export async function resetLearningPath(): Promise<void> {
   resetProgramHelpSeen()
   resetLessonsSeen()
   resetGuideBarIntroSeen()
+  resetPathNoticesSeen()
   // Written at once, so a reload right afterwards cannot bring the old progress back.
   await storageController().flush()
 }

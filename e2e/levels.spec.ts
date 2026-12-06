@@ -122,9 +122,27 @@ test('the learning path is a garden path map with chapters, branches and a sugge
   await expect(station(page, 'Kehrtwende in Einzelschritten')).toHaveAccessibleName(/^Level 1: Kehrtwende/)
   await expectAccessible(page, 'learn list, path 2')
   // Path 3 „Panda-Meister“ (PD-079): several runs and several next states.
-  await expect(choice.getByRole('button', { name: /Panda-Meister/ })).toContainText('Am besten nach Pfad 2')
-  await choice.getByRole('button', { name: /Panda-Meister/ }).click()
+  const meister = choice.getByRole('button', { name: /Panda-Meister/ })
+  await expect(meister).toContainText('Am besten nach Pfad 2')
+  // How hard each path is (PD-080): bamboo stalks with a word, an honest note on the „Profi“ path.
+  await expect(choice.getByRole('button', { name: /Panda-Programme/ })).toContainText(
+    'Schwierigkeit: Einstieg',
+  )
+  await expect(choice.getByRole('button', { name: /Panda-Profi/ })).toContainText(
+    'Schwierigkeit: Fortgeschritten',
+  )
+  await expect(meister).toContainText('Schwierigkeit: Profi')
+  await expect(meister).toContainText('Wenn es schwer ist, ist das ganz normal.')
+  await meister.click()
   const third = pathSection('Pfad 3: Panda-Meister')
+  // Opened before path 2 is done: a notice, no lock.
+  const notice = page.getByRole('group', { name: 'Pfad 3 ist die schwerste Strecke' })
+  await expect(notice).toContainText('Am besten schaffst du vorher Pfad 2.')
+  await expect(notice.getByRole('button', { name: 'Zu Pfad 2' })).toBeVisible()
+  await expectAccessible(page, 'learn list, path 3 notice')
+  await notice.getByRole('button', { name: 'Trotzdem anschauen' }).click()
+  await expect(notice).toHaveCount(0)
+  await expect(page.getByRole('heading', { level: 2, name: 'Pfad 3: Panda-Meister' })).toBeFocused()
   await expect(third.locator('.station:not(.is-lesson)')).toHaveCount(23)
   await expect(third.locator('.station.is-lesson')).toHaveCount(15)
   await expect(third.getByRole('heading', { level: 3 }).first()).toHaveText('Kapitel 1 Mehrere Läufe')

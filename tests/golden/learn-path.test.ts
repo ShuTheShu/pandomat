@@ -30,6 +30,7 @@ const entries = pathEntries()
 const onePath = (chapters: Chapter[], id = 'p'): LearnPath => ({
   id,
   title: id,
+  difficulty: 1,
   intro: '',
   done: { title: '', text: '' },
   chapters,
@@ -96,6 +97,10 @@ describe('three learning paths (PD-078, PD-079)', () => {
     expect(levelsOfPath(PATH_2, true)).toHaveLength(17)
   })
 
+  it('gets harder path by path: „Einstieg“, „Fortgeschritten“, „Profi“ (PD-080)', () => {
+    expect(LEARN_PATHS.map((p) => p.difficulty)).toEqual([1, 2, 3])
+  })
+
   it('path 3 „Panda-Meister“: several runs, several next states, converting, jumps, removing jumps', () => {
     expect(PATH_3.chapters.map((c) => c.id)).toEqual([
       'mehrere-laeufe',
@@ -150,7 +155,14 @@ describe('three learning paths (PD-078, PD-079)', () => {
       { id: 'b', title: 'B', intro: '', levels: [] },
     ]
     const data = (ids: string[]) => [
-      { id: 'p', title: 'P', intro: '', done: { title: '', text: '' }, chapters: ids },
+      {
+        id: 'p',
+        title: 'P',
+        difficulty: 1 as const,
+        intro: '',
+        done: { title: '', text: '' },
+        chapters: ids,
+      },
     ]
     expect(buildPaths(data(['a', 'b']), chapters)[0]?.chapters).toEqual(chapters)
     expect(() => buildPaths(data(['a']), chapters)).toThrow(/every chapter/)

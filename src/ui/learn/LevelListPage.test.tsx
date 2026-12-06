@@ -5,9 +5,10 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { levelLibrary, progress } from '../../state/hooks'
 import { LEARN_PATHS, levelsOfPath, type LearnPath } from '../../state/learn-path'
 import { findLevel } from '../../state/level-library'
+import { resetPathNoticesSeen } from '../../state/path-notice'
 import { LevelListPage, resetChosenPath } from './LevelListPage'
 
-const [PATH_1] = LEARN_PATHS as [LearnPath]
+const [PATH_1, PATH_2] = LEARN_PATHS as [LearnPath, LearnPath]
 
 const complete = (ids: readonly string[]) => {
   act(() => {
@@ -74,5 +75,86 @@ describe('two learning paths on „Lernen“ (PD-078)', () => {
     expect(second).not.toHaveTextContent('Am besten nach Pfad 1')
     expect(first).toHaveTextContent('Geschafft ✓')
     expect(first).toHaveTextContent('36 von 41 geschafft')
+  })
+})
+
+describe('how hard each path is (PD-080)', () => {
+  const notice = () => screen.queryByRole('group', { name: 'Pfad 3 ist die schwerste Strecke' })
+
+  it('shows 1–3 bamboo stalks with „Einstieg“, „Fortgeschritten“ and „Profi“', () => {
+    render(<LevelListPage />)
+    const [first, second, third] = cards()
+    expect(first).toHaveTextContent('Schwierigkeit: Einstieg')
+    expect(second).toHaveTextContent('Schwierigkeit: Fortgeschritten')
+    expect(third).toHaveTextContent('Schwierigkeit: Profi')
+    for (const [card, on] of [
+      [first, 1],
+      [second, 2],
+      [third, 3],
+    ] as const) {
+      const stalks = card!.querySelectorAll('.path-card-stalks img')
+      expect(stalks).toHaveLength(3)
+      expect(card!.querySelectorAll('.path-card-stalks img.is-on')).toHaveLength(on)
+    }
+  })
+
+  it('tells honestly on the „Profi“ card that hard is normal there, and only there', () => {
+    render(<LevelListPage />)
+    const [first, second, third] = cards()
+    expect(third).toHaveTextContent('Das lernen viele erst in der Oberstufe oder im Studium')
+    expect(first).not.toHaveTextContent('Oberstufe')
+    expect(second).not.toHaveTextContent('Oberstufe')
+  })
+
+  it('path 3 before path 2 is done: a notice, no lock – the map is still there', () => {
+    render(<LevelListPage />)
+    expect(notice()).toBeNull()
+    fireEvent.click(cards()[2]!)
+    const box = notice()!
+    expect(box).toHaveTextContent('Am besten schaffst du vorher Pfad 2.')
+    expect(screen.getByRole('heading', { level: 2, name: 'Pfad 3: Panda-Meister' })).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: /^Kapitel 1 / })).toBeInTheDocument()
+    // Path 2 never gets such a notice, even before path 1 is done.
+    fireEvent.click(cards()[1]!)
+    expect(screen.queryByRole('group', { name: /schwerste Strecke/ })).toBeNull()
+  })
+
+  it('„Trotzdem anschauen“ hides the notice for good and moves the focus to the path heading', () => {
+    const { unmount } = render(<LevelListPage />)
+    fireEvent.click(cards()[2]!)
+    fireEvent.click(within(notice()!).getByRole('button', { name: 'Trotzdem anschauen' }))
+    expect(notice()).toBeNull()
+    expect(screen.getByRole('heading', { level: 2, name: 'Pfad 3: Panda-Meister' })).toHaveFocus()
+    unmount()
+    render(<LevelListPage />)
+    expect(cards()[2]).toHaveAttribute('aria-pressed', 'true')
+    expect(notice()).toBeNull()
+  })
+
+  it('„Zu Pfad 2“ shows path 2; path 3 still has its notice afterwards', () => {
+    render(<LevelListPage />)
+    fireEvent.click(cards()[2]!)
+    fireEvent.click(within(notice()!).getByRole('button', { name: 'Zu Pfad 2' }))
+    expect(cards()[1]).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('heading', { level: 2, name: 'Pfad 2: Panda-Profi' })).toHaveFocus()
+    fireEvent.click(cards()[2]!)
+    expect(notice()).not.toBeNull()
+  })
+
+  it('no notice once path 2 is done', () => {
+    complete(levelsOfPath(PATH_2, true))
+    render(<LevelListPage />)
+    fireEvent.click(cards()[2]!)
+    expect(notice()).toBeNull()
+  })
+
+  it('„Lernpfad zurücksetzen“ shows the notice again', () => {
+    const { unmount } = render(<LevelListPage />)
+    fireEvent.click(cards()[2]!)
+    fireEvent.click(within(notice()!).getByRole('button', { name: 'Trotzdem anschauen' }))
+    unmount()
+    resetPathNoticesSeen()
+    render(<LevelListPage />)
+    expect(notice()).not.toBeNull()
   })
 })

@@ -334,7 +334,7 @@
     "worldEditorLink": "Open sandbox",
     "unknownRoute": "This page doesn’t exist. You’re back on the start page.",
     "learnHeading": "Learn",
-    "learnText": "Two garden paths, level by level: in path 1 you steer and program the panda, in path 2 you learn what automata can do. Hints help when you get stuck.",
+    "learnText": "Three garden paths, level by level: in path 1 you steer and program the panda, in path 2 you learn what automata can do, in path 3 an automaton is in several states at once. Hints help when you get stuck.",
     "learnLink": "Open learning path",
     "continue": "Continue: Level {n} “{title}”",
     "start": "Let’s go: Level {n} “{title}”",
@@ -773,7 +773,7 @@
   },
   "learn": {
     "heading": "Learn",
-    "intro": "Two learning paths lead through the garden: path 1 is the beginning, path 2 comes best afterwards. Before anything new there is an introduction with a book symbol, then comes the level with the task. Branches with a puzzle piece are optional puzzle levels. All levels are open at any time.",
+    "intro": "Three learning paths lead through the garden, each harder than the one before: path 1 is the beginning, paths 2 and 3 come best afterwards. Before anything new there is an introduction with a book symbol, then comes the level with the task. Branches with a puzzle piece are optional puzzle levels. All levels are open at any time.",
     "restartIntro": "Tour: how the help works",
     "pathHeading": "Path {n}: {title}",
     "legend": {
@@ -895,7 +895,20 @@
       "meta": "{chapters} chapters · {levels} levels · {knobel} puzzle levels",
       "progress": "{done} of {total} done",
       "done": "Done ✓",
-      "hint": "Best after path {n}"
+      "hint": "Best after path {n}",
+      "difficultyLabel": "Difficulty:",
+      "difficulty": {
+        "1": "Beginner",
+        "2": "Advanced",
+        "3": "Expert"
+      },
+      "proNote": "The expert track: many people only learn this in the last years of school or at university. If it feels hard, that is completely normal."
+    },
+    "pathNotice": {
+      "title": "Path {n} is the hardest track",
+      "text": "Here an automaton is in several states at the same time. Many people only learn this in the last years of school or at university. It is best to finish path {before} first.",
+      "look": "Have a look anyway",
+      "back": "To path {before}"
     },
     "pathDone": {
       "eyebrow": "Path {n} “{title}” done",

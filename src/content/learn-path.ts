@@ -31,6 +31,11 @@ export interface LearnPath {
   readonly id: string
   /** „Panda-Programme“, „Panda-Profi“. */
   readonly title: string
+  /**
+   * How hard the path is (PD-080): 1 „Einstieg“, 2 „Fortgeschritten“, 3 „Profi“. The path card
+   * shows it as bamboo stalks; a „Profi“ path also gets an honest note and a one-time notice.
+   */
+  readonly difficulty: Difficulty
   /** One sentence on the path card. */
   readonly intro: string
   /** The celebration when every main level of the path is completed. */
@@ -38,9 +43,13 @@ export interface LearnPath {
   readonly chapters: readonly Chapter[]
 }
 
+/** The difficulty of a path (PD-080). */
+export type Difficulty = 1 | 2 | 3
+
 interface PathData {
   readonly id: string
   readonly title: string
+  readonly difficulty: Difficulty
   readonly intro: string
   readonly done: { readonly title: string; readonly text: string }
   readonly chapters: readonly string[]
