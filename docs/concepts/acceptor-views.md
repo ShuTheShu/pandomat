@@ -1,6 +1,6 @@
 # Concept: Rule views instead of help stages for acceptors
 
-**Status:** Draft for the project owner (2026-12-06). Direction accepted („Richtung passt“); the open questions in section 7 need answers before a PD and an ADR are written.
+**Status:** Draft for the project owner (2026-12-06), second round. Direction accepted („Richtung passt“); the answers of the first and second round are worked in (section 7). A PD and an ADR follow once the mock-up is approved.
 **Audience:** project owner (decision), future developers and coding agents (implementation).
 **Scope:** Acceptors only (PD-012, ADR-040, ADR-081, ADR-132). No change to the engine's step semantics, to beds or to Mealy programs.
 
@@ -10,8 +10,9 @@ Today four **help stages** (`acceptorRules(stage)`, ADR-081) decide, per level, 
 
 This concept splits the two:
 
-1. **Three rule views, chosen in the level** above the table: „Mit Sensoren“ (with sensors), „Mit Zeichen“ (with symbols), „Kurz“ (short). The choice is remembered and belongs to the profile. A view can be hidden right there; hidden views come back in the settings.
-2. **One rule per level for incomplete acceptors:** „Alles festlegen“ (decide everything) or „Weglassen heißt Nein“ (leaving out means No). It is part of the level, never of the view, so switching the view can never solve a level.
+1. **Three rule views, chosen in the level** above the table: „Mit Sensoren“ (with sensors), „Mit Zeichen“ (with symbols), „Kurz“ (short). They are introduced one by one on the learning path. The choice is remembered and belongs to the profile. A view can be hidden right there; hidden views come back only in the settings.
+2. **One rule per level: „Mit Falle“ or „Ohne Falle“** (with or without a trap). Without a trap, „Nein“ can be chosen as the next state; with a trap it cannot, so a No needs a trap state. The rule is part of the level, never of the view, so switching the view can never solve a level.
+3. **Every rule is always shown**, in every view and under both level rules. A rule is never "missing" and invisible: it is open („– fehlt noch“), leads to a state, or says „Nein“.
 
 The four help stages, „Mehr Hilfe anzeigen“ (Show more help), the standard choice „Ausführlich/Kurz“ and „Als Standard verwenden“ go away.
 
@@ -30,70 +31,81 @@ The first three rows are **display**. The last two are **meaning**: they decide 
 
 ## 2. The three views
 
-All three edit the one shared model through the same controls (AGENTS.md: table and graph are one model). A view never changes a run, a hash or a result.
+All three edit the one shared model through the same controls (AGENTS.md: table and graph are one model). A view never changes a run, a hash or a result. **The rules stand in the same order in every view:** bamboo first, then the gap, then the end of the word (with two kinds of bamboo: grün, golden, Lücke).
 
-| View | Per state | End of the word | Missing rule |
+| View | Per state | Rule 1, 2 (symbols) | End of the word |
 |---|---|---|---|
-| **„Mit Sensoren“** | the table of every program (PD-075): „Sensoren: Auf Bambus, Felsen vorne – stehen fest“; one row per symbol, bamboo first: „ja \| nein \| Vorwärts \| Folgezustand“ | last rule „egal \| ja \| keine \| Ja/Nein“, marked „Wortende“ | „– fehlt noch“ (decide everything) or „fehlt → Nein“, faint (leaving out means No) |
-| **„Mit Zeichen“** | „Sensor: Zeichen – steht fest“; one row per symbol: „Zeichen \| Folgezustand“, no „Vorwärts“ (it happens by itself) | row „Wortende \| Ja/Nein“ | as „Mit Sensoren“ |
-| **„Kurz“** | one card, „bei Bambus → B“ | „Ende: Ja/Nein“; a Ja-state has the double border, as in the graph | „– fehlt noch“ (decide everything), nothing (leaving out means No) |
+| **„Mit Sensoren“** | „Sensoren: Auf Bambus, Felsen vorne – stehen fest“ | „ja \| nein \| Vorwärts \| Folgezustand“, „nein \| nein \| Vorwärts \| Folgezustand“ | „Regel 3“, marked „Wortende“: „egal \| ja \| keine \| Ja/Nein“ |
+| **„Mit Zeichen“** | „Sensor: Zeichen – steht fest“ | „Bambus \| Folgezustand“, „Lücke \| Folgezustand“; no „Vorwärts“ (it happens by itself) | row „Wortende \| Ja/Nein“ |
+| **„Kurz“** | one card per state | „bei Bambus → weiter mit B“ | „bei Wortende: Ende: Ja/Nein“; a Ja-state has the double border |
 
+- **The next state** is chosen from: the states, plus „Nein“ in levels „Ohne Falle“. An open rule shows „– fehlt noch“ (dashed, yellow) until it is chosen; in levels „Ohne Falle“ a rule is never open, it starts as „Nein“.
+- **In the model** „Nein“ is exactly today's missing transition (silent No). Engine, hashes and equivalence checks do not change.
 - With two kinds of bamboo, „Mit Sensoren“ uses „Bambus?“ (grün/golden/keiner), as in PD-075.
 - **„Ja-Zustand“ becomes a name, not a control:** a state whose end of the word says Ja is a Ja-state, drawn with the double border in the graph and in „Kurz“. Today's checkbox „Ja-Zustand“ disappears; every view decides the end of the word with Ja/Nein.
-- The graph stays a separate tab and shows the double border, „Ende: ?“ for an undecided state and the faint „→ Nein“ edges where leaving out means No.
+- The graph stays a separate tab: double border for Ja-states, „Ende: ?“ for an open one, and the rules that say „Nein“ as today's „ohne Regel: … → Nein“ line (question 8.1).
 
-## 3. Switching and hiding
+## 3. Switching, hiding, introducing
 
 ```
-Regeln anzeigen:  [Mit Sensoren] [Mit Zeichen] [Kurz]   ⋯
-                                                        └ „„Mit Sensoren“ ausblenden“
+Regeln anzeigen:  [Mit Sensoren] [Mit Zeichen (neu)] [Kurz]   ⋯
+                                                              ├ „Mit Sensoren“ ausblenden
+                                                              └ Wieder einblenden: in den Einstellungen
 ```
 
-- **The switch** stands above the acceptor table from „Das erste Zeichen“ (L34) on and everywhere off the path (sandbox, own levels). Before L34 only „Mit Sensoren“ exists, without a switch.
-- **The choice sticks:** the view last chosen is shown in every acceptor level until the learner switches again. It belongs to the profile (like the old „Mehr Hilfe anzeigen“, ADR-081 → profile flags).
-- **Hiding:** the menu „⋯“ next to the switch hides the current view. The last visible view cannot be hidden. With one view left the switch disappears and only the menu remains („Ansichten einblenden …“ jumps to the settings).
-- **Settings,** „Darstellung“ → „Ansichten der Akzeptor-Regeln“: one checkbox per view to show it again. The settings no longer choose a standard.
-- **A newly introduced view** is not switched to by force; the introduction of L34 shows all three and says where the switch is (question 7.3).
+- **Introduced one by one:** L35 has only „Mit Sensoren“ and no switch. L34 brings „Mit Zeichen“ (the switch appears with two buttons), L36 brings „Kurz“. Off the path (sandbox, own levels) all three are there.
+- **A new view is not chosen by force.** Its button carries „neu“, and an invitation with the panda stands above the table: „Neu: „Mit Zeichen“ – Dieselben Regeln, kürzer …“ with „Ausprobieren“ and „Später“. Both disappear once the view has been tried; „Später“ hides the invitation, the badge stays until the first try.
+- **The choice sticks:** the view last chosen is shown in every acceptor level until the learner switches again. It belongs to the profile.
+- **Hiding:** the menu „⋯“ hides the current view. When only one view is left, the whole switch disappears, menu included; hidden views come back only in the settings.
+- **Settings,** „Darstellung“ → „Ansichten der Akzeptor-Regeln“: one checkbox per view; the last checked one cannot be unchecked. The settings no longer choose a standard.
 
-## 4. One rule per level for incomplete acceptors
+## 4. „Mit Falle“ and „Ohne Falle“
 
-| Level rule | Missing rule | Undecided end of word | Completing the level |
-|---|---|---|---|
-| **„Alles festlegen“** (L35–L38, L62, L43) | run error `NO_MATCHING_TRANSITION`, warning `ACCEPTOR_INCOMPLETE` | run error `UNDECIDED_AT_END_OF_WORD`, warning `END_OF_WORD_UNDECIDED` | all example words right **and** nothing open (`completeToFinish`) |
-| **„Weglassen heißt Nein“** (L39 on) | silent No (`haltReason: 'noRule'`) | No | all example words right |
+| Level rule | „Nein“ as next state | New rule starts as | Open end of word | Completing the level |
+|---|---|---|---|---|
+| **„Mit Falle“** (L35–L38, L62, L43) | not offered; a No needs a trap state | „– fehlt noch“: run error `NO_MATCHING_TRANSITION`, warning `ACCEPTOR_INCOMPLETE` | „? noch offen“: run error `UNDECIDED_AT_END_OF_WORD`, warning `END_OF_WORD_UNDECIDED` | all example words right **and** nothing open |
+| **„Ohne Falle“** (L39 on) | offered | „Nein“ | shown and treated as „Nein“ | all example words right |
 
 - `acceptorRules(stage)` becomes `acceptorRules(levelRule)` with two entries; it stays the only definition (AGENTS.md).
-- Stage 3 levels (L37, L62, L38, L43) become „Alles festlegen“: an undecided end of word is then an error there, not No. Learners decide it with Ja/Nein like in every other view (question 7.4).
-- The level editor and the sandbox replace the select „Hilfestufe“ with one checkbox „Fehlende Regeln heißen Nein“.
+- Stage 3 levels (L37, L62, L38, L43) become „Mit Falle“: an open end of word is then an error there, not No. Completions are kept (answer 7.4).
+- The level editor and the sandbox replace the select „Hilfestufe“ with the choice „Mit Falle / Ohne Falle“.
 
 ## 5. The learning path
 
-| Level | Today (stage intro) | With views |
+| Level | Today | With views |
 |---|---|---|
 | L35 „Irgendwo ein Bambus“ | stage 1 | only „Mit Sensoren“; lesson as now (PD-075) |
-| L34 „Das erste Zeichen“ | switch „Ausführlich \| Kurz“ | the switch with all three views; the figure shows one state three times; „Vorwärts geht von selbst“ moves here (concept `lesen-vorwaerts`) |
-| L36 „Das letzte Zeichen“ | stage 2: „vorwärts“ disappears | no new rule; its lesson becomes a short one about the language, or none (question 7.5) |
+| L34 „Das erste Zeichen“ | switch „Ausführlich \| Kurz“ | introduces „Mit Zeichen“: „Felsen vorne: ja“ becomes the row „Wortende“, „Vorwärts“ happens by itself (today's L36 figure `sensorsToSymbol` and concept `lesen-vorwaerts` move here) |
+| L36 „Das letzte Zeichen“ | stage 2: „vorwärts“ disappears | introduces „Kurz“: one card per state (today's L34 figure, without the sensor half) |
 | L37 „Gerade viele Bambusse“ | stage 3: checkbox „Ja-Zustand“ | the term „Ja-Zustand“ (double border) for a state whose end says Ja; the empty word as now |
-| L38 „Keine zwei Lücken“ | trap state | unchanged |
-| L39 „Nur Bambus“ | stage 4: „Das stille Nein“ | the level rule „Weglassen heißt Nein“, same lesson |
+| L38 „Keine zwei Lücken“ | trap state | unchanged: the trap is the only way to say No |
+| L39 „Nur Bambus“ | stage 4: „Das stille Nein“ | „Ohne Falle“: „Nein“ as a next state; the lesson becomes „Nein statt Falle“ |
 
-The box „Neu in diesem Level – Neue Hilfestufe in der Tabelle“ (`StageIntro`, ADR-046) becomes „Neu in diesem Level“ for the two real changes only: the switch (L34) and „Weglassen heißt Nein“ (L39).
+The box „Neu in diesem Level – Neue Hilfestufe in der Tabelle“ (`StageIntro`, ADR-046) becomes „Neu in diesem Level“ for the real changes: a new view (L34, L36) and „Ohne Falle“ (L39).
 
 ## 6. What else changes
 
-- **Level format:** `acceptor.stage` → `acceptor.omitted: 'decide' | 'meansNo'` (name open). Reading keeps accepting `stage`: `classic` → `meansNo`, every other stage → `decide`. Own levels, packs and projects stay readable; nothing is lost.
-- **Revisions (ADR-055):** only the four stage-3 levels change meaning, and only for an undecided end of word. Proposal: no new revision, so no completion is invalidated (question 7.4).
-- **Removed:** help stages in the UI (`acceptor.stage.*`, „Hilfestufe“ selects), „Mehr Hilfe anzeigen“, the standard choice „Ausführlich/Kurz“ and „Als Standard verwenden“ (PD-073 superseded in part), `StageIntro`'s before/after chips.
-- **Records:** a new PD (views and level rule, superseding parts of PD-012, PD-073, PD-075) and a new ADR superseding ADR-081 and amending ADR-132; diagnostics catalog (`ACCEPTOR_INCOMPLETE`, `END_OF_WORD_UNDECIDED` „help stage 1–3/1–2“ → „Alles festlegen“); game semantics §7; user guide; glossary (`lesen-vorwaerts`, `akzeptierender-zustand`, `stilles-nein`, `kurze-schreibweise` → `regel-ansichten`).
-- **Tests:** rule table, view store (choice, hiding, last view), migration of `stage`, path availability, every lesson of chapter 9, E2E in all projects.
+- **Level format:** `acceptor.stage` → `acceptor.trap: 'required' | 'optional'` (name open). Reading keeps accepting `stage`: `classic` → „Ohne Falle“, every other stage → „Mit Falle“. Own levels, packs and projects stay readable; nothing is lost.
+- **Revisions (ADR-055):** no new revision; no completion is invalidated (answer 7.4).
+- **Removed:** help stages in the UI (`acceptor.stage.*`, „Hilfestufe“ selects), „Mehr Hilfe anzeigen“, the standard choice „Ausführlich/Kurz“ and „Als Standard verwenden“ (PD-073 superseded in part), `StageIntro`'s before/after chips, the checkbox „Ja-Zustand“.
+- **Records:** a new PD (views, „Mit/Ohne Falle“, superseding parts of PD-012, PD-073, PD-075) and a new ADR superseding ADR-081 and amending ADR-132; diagnostics catalog (`ACCEPTOR_INCOMPLETE`, `END_OF_WORD_UNDECIDED`: „help stage 1–3/1–2“ → „Mit Falle“); game semantics §7; user guide; glossary (`lesen-vorwaerts`, `akzeptierender-zustand`, `stilles-nein` → „Nein statt Falle“, `kurze-schreibweise` → the three views).
+- **Tests:** rule table, view store (choice, hiding, last view, „neu“), migration of `stage`, path availability, every lesson of chapter 9, E2E in all projects.
 
-## 7. Open questions for the owner
+## 7. Answers so far
 
-1. **Names** of the two level rules: „Alles festlegen“ / „Weglassen heißt Nein“?
-2. **Missing rules in „Weglassen heißt Nein“:** show them faint as „fehlt → Nein“ in „Mit Sensoren“ and „Mit Zeichen“ (recommended: the verbose views make the implicit visible), or leave them out everywhere?
-3. **A newly introduced view:** stay on the learner's view (recommended), or switch once to the new one?
-4. **Stage-3 levels:** accept that an undecided end of word becomes an error there, without invalidating completions (recommended)?
-5. **L36:** a short lesson about the language only, or no lesson?
-6. **Hiding:** may „Mit Sensoren“ be hidden, too (recommended: yes, every view, but never the last one)?
+| # | Question | Answer (2026-12-06) |
+|---|---|---|
+| 7.1 | Names of the level rule | „Mit Falle“ / „Ohne Falle“ |
+| 7.2 | Rules that mean No | always shown; „Nein“ is a choice of next state (owner's proposal) |
+| 7.3 | A newly introduced view | not chosen by force; „neu“ and an inviting picture |
+| 7.4 | Stage-3 levels | open end of word becomes an error; completions are kept |
+| 7.5 | Introducing the views | one by one: L34 „Mit Zeichen“, L36 „Kurz“ |
+| 7.6 | Hiding | every view; with one left the whole switch disappears |
+| 7.7 | Order of the rules | bamboo first, the same in every view |
 
-The UI mock-up „Pandomat – Ansichten statt Hilfestufen“ shows sections 2 and 3.
+## 8. Open questions
+
+1. **Graph:** keep „Nein“ rules as the line „ohne Regel: … → Nein“ under a state, or draw a small arrow to „Nein“?
+2. **Ja/Nein at the end of the word in levels „Ohne Falle“:** start as „Nein“ like the rules (recommended), or stay „? noch offen“ until chosen?
+
+The UI mock-up „Pandomat – Ansichten statt Hilfestufen“ shows sections 2 to 4.
