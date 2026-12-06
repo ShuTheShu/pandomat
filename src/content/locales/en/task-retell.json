@@ -306,5 +306,21 @@
   "retell/L77-acht-zustaende": {
     "text": "Convert the given automaton. It becomes eight states.",
     "source": "54eff913"
+  },
+  "retell/L78-erst-luecken-dann-bambus": {
+    "text": "First gaps, then bamboo: build two states and a jump between them. Follow the guide.",
+    "source": "b94ddce6"
+  },
+  "retell/L79-entweder-oder": {
+    "text": "Yes for only bamboo or for an even number of bamboos. The start jumps to both automata.",
+    "source": "ab34602a"
+  },
+  "retell/L80-erst-das-eine-dann-das-andere": {
+    "text": "First an even number of bamboos, then only bamboo. A jump leads from the first automaton to the second.",
+    "source": "41ae1702"
+  },
+  "retell/L81-immer-wieder-von-vorn": {
+    "text": "Yes for pieces “bamboo, gap” only. A jump leads back to the start.",
+    "source": "cceb796c"
   }
 }

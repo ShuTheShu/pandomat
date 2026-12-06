@@ -52,6 +52,20 @@ interface Props {
   readonly stateLine?: string | undefined
 }
 
+/** The reading position for screen readers; before a run there is no state to name yet. */
+function statusText(
+  word: Word,
+  alphabet: readonly WordSymbol[],
+  read: number,
+  stateName: string | undefined,
+  stateLine: string | undefined,
+): string {
+  const values = { word: wordText(word, alphabet), read: Math.min(read, word.length), total: word.length }
+  if (stateLine !== undefined) return t('acceptor.wordBar.statusRuns', { ...values, line: stateLine })
+  if (stateName === undefined) return t('acceptor.wordBar.statusIdle', values)
+  return t('acceptor.wordBar.status', { ...values, state: stateName })
+}
+
 export function WordBar({ word, alphabet, read, stateName, stateLine }: Props) {
   const done = read >= word.length
   return (
@@ -79,19 +93,7 @@ export function WordBar({ word, alphabet, read, stateName, stateLine }: Props) {
         </p>
       )}
       <p className="visually-hidden" aria-live="polite">
-        {stateLine === undefined
-          ? t('acceptor.wordBar.status', {
-              word: wordText(word, alphabet),
-              read: Math.min(read, word.length),
-              total: word.length,
-              state: stateName ?? '',
-            })
-          : t('acceptor.wordBar.statusRuns', {
-              word: wordText(word, alphabet),
-              read: Math.min(read, word.length),
-              total: word.length,
-              line: stateLine,
-            })}
+        {statusText(word, alphabet, read, stateName, stateLine)}
       </p>
     </div>
   )

@@ -1,11 +1,16 @@
 // Path 3 „Panda-Meister“ (PD-079) in every browser/viewport project: choosing a run to Ja in
-// „Lauf finden“, and a conversion with the automaton to convert beside the task and its guide.
+// „Lauf finden“, a conversion with the automaton to convert beside the task and its guide, and
+// jumps without reading added in the table.
 import { expect, test, type Page } from '@playwright/test'
 import { axeViolations, guideStep } from './support'
 
 const narrow = (page: Page) => (page.viewportSize()?.width ?? 0) < 1024
 
-async function openLevel(page: Page, id: string, view: 'task' | 'debugger' = 'task'): Promise<void> {
+async function openLevel(
+  page: Page,
+  id: string,
+  view: 'task' | 'table' | 'debugger' = 'task',
+): Promise<void> {
   await page.goto(`/#/learn/${id}/${view}`)
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
 }
@@ -54,4 +59,22 @@ test('a conversion shows the automaton to convert and guides to the first set', 
   await expectAccessible(page, 'conversion level')
   await given.getByRole('button', { name: 'Graph' }).click()
   await expect(given.getByRole('button', { name: 'Graph' })).toHaveAttribute('aria-pressed', 'true')
+})
+
+test('jumps without reading glue two automata to one start', async ({ page }) => {
+  const id = 'L79-entweder-oder'
+  await openLevel(page, id, narrow(page) ? 'table' : 'task')
+  for (const target of ['nur Bambus', 'gerade']) {
+    await page.getByRole('button', { name: 'Neue Regel in „Start“' }).click()
+    const form = page.getByRole('group', { name: 'Neue Regel in „Start“' })
+    await form.getByLabel('Liest').selectOption({ label: '— ohne Lesen' })
+    await form.getByLabel('Folgezustand').selectOption({ label: target })
+  }
+  await expect(page.getByLabel('Sprung ohne Lesen in „Start“')).toHaveCount(2)
+  await expectAccessible(page, 'jumps in the table')
+  // The start follows both jumps; „Bambus“ then leaves „nur Bambus“ and „ungerade“.
+  await openLevel(page, id, narrow(page) ? 'debugger' : 'task')
+  const debuggerRegion = page.getByRole('region', { name: 'Simulation und Debugger' })
+  await debuggerRegion.getByRole('button', { name: /Einzelschritt/ }).click()
+  await expect(debuggerRegion).toContainText('Zustände: nur Bambus, ungerade')
 })

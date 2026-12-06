@@ -211,11 +211,17 @@ function RuleTargetSelect({
       .filter((x) => x.from === state.id && x.id !== rule?.id && readOf(x) === read)
       .map((x) => x.to),
   )
+  // The first line of a symbol is where a guide points for „bei Lücke → …“ (symbolRuleOf).
+  const guide =
+    jump || entry.key !== `${read}:0`
+      ? undefined
+      : `symbolTarget-${String(automaton.states.indexOf(state))}-${read}`
   return (
     <select
       className={`target-select${rule === undefined ? ' is-no' : ''}`}
       value={rule?.to ?? ''}
       aria-label={label}
+      data-guide={guide}
       onChange={(e) => {
         const value = e.target.value
         const s = store.getState()

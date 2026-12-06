@@ -13792,6 +13792,647 @@
         "Jede Menge, die D enthält, ist ein Ja-Zustand.",
         "Am Ende sind es acht Mengen: A, A+B, A+C, A+D, A+B+C, A+B+D, A+C+D und A+B+C+D."
       ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "id": "L78-erst-luecken-dann-bambus",
+      "revision": 1,
+      "metadata": {
+        "title": "Erst Lücken, dann Bambus",
+        "description": "Dein Automat sagt Ja, wenn erst nur Lücken kommen und dann nur Bambus. Beide Teile dürfen leer sein. Neu: Ein Sprung wechselt den Zustand, ohne zu lesen. Bei „+ Regel“ heißt er „— ohne Lesen“.",
+        "difficulty": 3,
+        "story": "Ich springe weiter, ohne zu lesen!",
+        "author": "Pandomat",
+        "tags": ["spruenge"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "nondeterminism": "jumps",
+        "words": [
+          {
+            "id": "w1",
+            "word": ["none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": [],
+            "expected": "accept"
+          },
+          {
+            "id": "w3",
+            "word": ["none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w4",
+            "word": ["pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w5",
+            "word": ["pink", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w6",
+            "word": ["none", "none", "pink", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w7",
+            "word": ["none", "pink", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w8",
+            "word": ["pink", "pink", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w9",
+            "word": ["none", "none", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w10",
+            "word": ["pink", "none", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w11",
+            "word": ["none", "pink", "pink", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w12",
+            "word": ["none", "none", "pink"],
+            "expected": "accept"
+          }
+        ]
+      },
+      "guide": {
+        "mode": "tutorial",
+        "steps": [
+          {
+            "text": "Erst kommen die Lücken. Bei Lücke bleibt {state0} bei sich. Wähle bei Lücke „{state0}“.",
+            "target": {
+              "kind": "symbolTarget",
+              "state": 0,
+              "symbol": "none"
+            },
+            "done": {
+              "type": "symbolTarget",
+              "state": 0,
+              "symbol": "none",
+              "to": 0
+            }
+          },
+          {
+            "text": "Ein Wort nur aus Lücken gehört dazu. Wähle bei {state0} am Wortende „Ja“.",
+            "target": {
+              "kind": "endOfWord",
+              "state": 0
+            },
+            "done": {
+              "type": "accepting",
+              "state": 0,
+              "value": true
+            }
+          },
+          {
+            "text": "Für die Bambusse brauchst du einen zweiten Zustand. Füge einen Zustand hinzu.",
+            "target": {
+              "kind": "addState"
+            },
+            "done": {
+              "type": "stateCount",
+              "min": 2
+            }
+          },
+          {
+            "text": "Bei Bambus bleibt {state1} bei sich. Wähle bei Bambus „{state1}“.",
+            "target": {
+              "kind": "symbolTarget",
+              "state": 1,
+              "symbol": "pink"
+            },
+            "done": {
+              "type": "symbolTarget",
+              "state": 1,
+              "symbol": "pink",
+              "to": 1
+            }
+          },
+          {
+            "text": "Auch {state1} sagt am Wortende Ja.",
+            "target": {
+              "kind": "endOfWord",
+              "state": 1
+            },
+            "done": {
+              "type": "accepting",
+              "state": 1,
+              "value": true
+            }
+          },
+          {
+            "text": "Jetzt der Sprung: {state0} wechselt zu {state1}, ohne zu lesen. Klicke bei {state0} auf „+ Regel“. Wähle „— ohne Lesen“ und dann „{state1}“.",
+            "target": {
+              "kind": "addRule",
+              "state": 0
+            },
+            "done": {
+              "type": "rule",
+              "state": 0,
+              "read": "jump",
+              "to": 1
+            }
+          },
+          {
+            "text": "Teste deinen Automaten. Am Anfang ist er in {state0} und in {state1}.",
+            "target": {
+              "kind": "testWorld"
+            },
+            "done": {
+              "type": "passed"
+            }
+          }
+        ]
+      },
+      "hints": [
+        "Ein Zustand liest die Lücken, ein zweiter die Bambusse.",
+        "Beide Zustände sagen am Wortende Ja. Auch das leere Wort gehört dazu.",
+        "Vom ersten Zustand geht ein Sprung zum zweiten: „+ Regel“, dann „— ohne Lesen“."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "id": "L79-entweder-oder",
+      "revision": 1,
+      "metadata": {
+        "title": "Entweder – oder",
+        "description": "Dein Automat sagt Ja, wenn im Beet nur Bambus wächst oder wenn gerade viele Bambusse wachsen. Beide Automaten kennst du schon, sie stehen im Programm. Ergänze den Start mit zwei Sprüngen.",
+        "difficulty": 4,
+        "story": "Zwei Automaten, ein Start. Einer von beiden sagt schon Ja.",
+        "author": "Pandomat",
+        "tags": ["spruenge"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "nondeterminism": "jumps",
+        "words": [
+          {
+            "id": "w1",
+            "word": ["pink", "pink", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": [],
+            "expected": "accept"
+          },
+          {
+            "id": "w3",
+            "word": ["pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w4",
+            "word": ["none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w5",
+            "word": ["pink", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w6",
+            "word": ["none", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w7",
+            "word": ["pink", "none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w8",
+            "word": ["none", "pink", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w9",
+            "word": ["pink", "pink", "none", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w10",
+            "word": ["none", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w11",
+            "word": ["pink", "none", "none", "pink", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w12",
+            "word": ["pink", "pink", "pink", "pink", "pink"],
+            "expected": "accept"
+          }
+        ]
+      },
+      "start": {
+        "purpose": "complete",
+        "automaton": {
+          "kind": "acceptor",
+          "startStateId": "s",
+          "states": [
+            {
+              "id": "s",
+              "name": "Start",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            },
+            {
+              "id": "n",
+              "name": "nur Bambus",
+              "selectedSensors": ["blossomKind"],
+              "accepting": true
+            },
+            {
+              "id": "g",
+              "name": "gerade",
+              "selectedSensors": ["blossomKind"],
+              "accepting": true
+            },
+            {
+              "id": "u",
+              "name": "ungerade",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            }
+          ],
+          "transitions": [
+            {
+              "id": "n1",
+              "from": "n",
+              "to": "n",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "g1",
+              "from": "g",
+              "to": "u",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "g0",
+              "from": "g",
+              "to": "g",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "u1",
+              "from": "u",
+              "to": "g",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "u0",
+              "from": "u",
+              "to": "u",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            }
+          ]
+        }
+      },
+      "locks": {
+        "lockedStates": ["n", "g", "u"]
+      },
+      "guide": {
+        "mode": "onRequest",
+        "steps": [
+          {
+            "text": "Der Start springt zu „{state1}“, ohne zu lesen. Klicke bei {state0} auf „+ Regel“. Wähle „— ohne Lesen“ und dann „{state1}“.",
+            "target": {
+              "kind": "addRule",
+              "state": 0
+            },
+            "done": {
+              "type": "rule",
+              "state": 0,
+              "read": "jump",
+              "to": 1
+            }
+          },
+          {
+            "text": "Ein zweiter Sprung führt von {state0} zu „{state2}“.",
+            "target": {
+              "kind": "addRule",
+              "state": 0
+            },
+            "done": {
+              "type": "rule",
+              "state": 0,
+              "read": "jump",
+              "to": 2
+            }
+          },
+          {
+            "text": "Teste deinen Automaten. Am Anfang ist er in {state0}, {state1} und {state2}.",
+            "target": {
+              "kind": "testWorld"
+            },
+            "done": {
+              "type": "passed"
+            }
+          }
+        ]
+      },
+      "hints": [
+        "Die beiden Automaten sollen gleichzeitig loslaufen.",
+        "Vom Start geht ein Sprung zu „nur Bambus“ und einer zu „gerade“.",
+        "Start braucht keine Regel zum Lesen. Seine zwei Sprünge reichen."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "id": "L80-erst-das-eine-dann-das-andere",
+      "revision": 1,
+      "metadata": {
+        "title": "Erst das eine, dann das andere",
+        "description": "Dein Automat sagt Ja, wenn das Wort aus zwei Stücken besteht. Erst kommt ein Stück mit gerade vielen Bambussen, dann ein Stück nur aus Bambus. Jedes Stück darf leer sein. Beide Automaten stehen im Programm.",
+        "difficulty": 4,
+        "story": "Wo endet das erste Stück? Der Sprung probiert jede Stelle.",
+        "author": "Pandomat",
+        "tags": ["spruenge"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "nondeterminism": "jumps",
+        "words": [
+          {
+            "id": "w1",
+            "word": ["pink", "none", "pink", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": [],
+            "expected": "accept"
+          },
+          {
+            "id": "w3",
+            "word": ["pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w4",
+            "word": ["none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w5",
+            "word": ["pink", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w6",
+            "word": ["none", "pink", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w7",
+            "word": ["pink", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w8",
+            "word": ["none", "pink", "none", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w9",
+            "word": ["pink", "none", "none", "pink", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w10",
+            "word": ["pink", "pink", "pink", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w11",
+            "word": ["none", "none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w12",
+            "word": ["pink", "none", "pink", "none"],
+            "expected": "accept"
+          }
+        ]
+      },
+      "start": {
+        "purpose": "complete",
+        "automaton": {
+          "kind": "acceptor",
+          "startStateId": "g",
+          "states": [
+            {
+              "id": "g",
+              "name": "gerade",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            },
+            {
+              "id": "u",
+              "name": "ungerade",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            },
+            {
+              "id": "n",
+              "name": "nur Bambus",
+              "selectedSensors": ["blossomKind"],
+              "accepting": true
+            }
+          ],
+          "transitions": [
+            {
+              "id": "g1",
+              "from": "g",
+              "to": "u",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "g0",
+              "from": "g",
+              "to": "g",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "u1",
+              "from": "u",
+              "to": "g",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "u0",
+              "from": "u",
+              "to": "u",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "n1",
+              "from": "n",
+              "to": "n",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            }
+          ]
+        }
+      },
+      "locks": {
+        "lockedStates": ["u", "n"]
+      },
+      "hints": [
+        "Erst liest der Automat für gerade viele Bambusse. Dann liest „nur Bambus“ den Rest.",
+        "Wo das erste Stück zu Ende sein kann, springt der Automat zum zweiten.",
+        "Ein Sprung von „gerade“ zu „nur Bambus“ reicht."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "id": "L81-immer-wieder-von-vorn",
+      "revision": 1,
+      "metadata": {
+        "title": "Immer wieder von vorn",
+        "description": "Dein Automat sagt Ja, wenn das Wort aus lauter Stücken „Bambus, Lücke“ besteht. Auch kein Stück ist erlaubt. Kannst du ihn mit einem Sprung zurück zum Start bauen?",
+        "difficulty": 4,
+        "story": "Bambus, Lücke, und noch einmal von vorn!",
+        "author": "Pandomat",
+        "tags": ["spruenge", "knobeln"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "nondeterminism": "jumps",
+        "words": [
+          {
+            "id": "w1",
+            "word": ["pink", "none", "pink", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": [],
+            "expected": "accept"
+          },
+          {
+            "id": "w3",
+            "word": ["pink", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w4",
+            "word": ["pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w5",
+            "word": ["none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w6",
+            "word": ["none", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w7",
+            "word": ["pink", "pink", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w8",
+            "word": ["pink", "none", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w9",
+            "word": ["pink", "none", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w10",
+            "word": ["pink", "none", "pink", "none", "pink", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w11",
+            "word": ["none", "pink", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w12",
+            "word": ["pink", "none", "pink", "pink", "none"],
+            "expected": "reject"
+          }
+        ]
+      },
+      "hints": [
+        "Baue zuerst einen Automaten für genau ein Stück „Bambus, Lücke“.",
+        "Nach dem Stück springt der Automat zurück zum Start. Dann geht es von vorn los.",
+        "Der Start ist ein Ja-Zustand, wegen des leeren Worts."
+      ]
     }
   ]
 }

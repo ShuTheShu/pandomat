@@ -34,14 +34,17 @@ function passedMain(level: Level, store: ReturnType<typeof createProgramEditorSt
 }
 
 describe('level guides', () => {
-  it('there are four building tutorials, each followed by a level with "Was muss ich jetzt tun?"', () => {
+  it('there are five building tutorials, each followed by a level with "Was muss ich jetzt tun?"', () => {
     const tutorials = BUILTIN_LEVELS.filter((l) => l.guide?.mode === 'tutorial')
     // 1.3 of path 3 is a „Was passiert?“ level: its guide reads the Lauf-Tabelle (PD-079).
     expect(tutorials.filter((l) => taskType(l) === 'predict').map((l) => l.id)).toEqual(['L66-alle-laeufe'])
     const building = tutorials.filter((l) => taskType(l) !== 'predict')
-    // The fourth is the first conversion of path 3 (PD-079).
-    expect(building.map((l) => l.id).at(-1)).toBe('L74-aus-mengen-werden-zustaende')
-    expect(building).toHaveLength(4)
+    // Path 3 adds the first conversion and the first jump (PD-079).
+    expect(building.map((l) => l.id).slice(-2)).toEqual([
+      'L74-aus-mengen-werden-zustaende',
+      'L78-erst-luecken-dann-bambus',
+    ])
+    expect(building).toHaveLength(5)
     for (const tutorial of building) {
       const next = BUILTIN_LEVELS[BUILTIN_LEVELS.indexOf(tutorial) + 1]
       expect(next?.guide?.mode, `${tutorial.id} -> ${next?.id ?? ''}`).toBe('onRequest')

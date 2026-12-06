@@ -1221,7 +1221,8 @@
       "label": "Word in the bed",
       "end": "End",
       "status": "Word: {word}. Read: {read} of {total} symbols. State: {state}.",
-      "statusRuns": "Word: {word}. Read: {read} of {total} symbols. {line}."
+      "statusRuns": "Word: {word}. Read: {read} of {total} symbols. {line}.",
+      "statusIdle": "Word: {word}. Read: {read} of {total} symbols."
     },
     "words": {
       "heading": "Example words",

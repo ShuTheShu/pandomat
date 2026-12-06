@@ -188,6 +188,25 @@ describe('followGuideStep', () => {
     expect(currentAutomaton(program.getState()).transitions[0]?.to).toBe('STOP')
   })
 
+  it('adds a jump or one more rule for a symbol, to a new state where it does not exist yet (PD-079)', () => {
+    const program = createProgramEditorStore(
+      initialProgramEditorState({ alphabet: ['none', 'pink'], trap: 'optional', nondeterminism: 'jumps' }),
+    )
+    expect(followGuideStep(step({ type: 'rule', state: 0, read: 'jump', to: 1 }), program)).toBe(true)
+    expect(followGuideStep(step({ type: 'rule', state: 0, read: 'pink', to: 1 }), program)).toBe(true)
+    expect(followGuideStep(step({ type: 'rule', state: 0, read: 'pink', to: 0 }), program)).toBe(true)
+    const a = currentAutomaton(program.getState())
+    const [s0, s1] = a.states.map((s) => s.id)
+    expect(a.states).toHaveLength(2)
+    expect(
+      a.transitions.map((t) => [t.from, t.conditions.blossomKind ?? 'any', t.actions.length, t.to]),
+    ).toEqual([
+      [s0, 'any', 0, s1],
+      [s0, 'pink', 1, s1],
+      [s0, 'pink', 1, s0],
+    ])
+  })
+
   it('is no program step for confirmations and runs', () => {
     const program = createProgramEditorStore()
     for (const done of [{ type: 'confirm' }, { type: 'ran' }, { type: 'passed' }] as const)

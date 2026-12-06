@@ -552,6 +552,13 @@ describe('acceptor table with several next states and jumps (PD-079)', () => {
       '──────────',
       '✕ keine Regel – der Lauf endet',
     ])
+    // A guide points at the first row of a symbol, the rule symbolRuleOf checks (PD-079).
+    expect(cells[0]).toHaveAttribute('data-guide', 'symbolTarget-0-pink')
+    expect(cells[1]).not.toHaveAttribute('data-guide')
+    expect(screen.getByRole('button', { name: 'Neue Regel in „A“' })).toHaveAttribute(
+      'data-guide',
+      'addRule-0',
+    )
     // The form is closed again.
     expect(screen.queryByRole('group', { name: 'Neue Regel in „A“' })).toBeNull()
   })
@@ -584,6 +591,7 @@ describe('acceptor table with several next states and jumps (PD-079)', () => {
     fireEvent.change(within(group).getByLabelText('Folgezustand'), { target: { value: '__new_state__' } })
     const jump = rulesOf(store, 's2').find((x) => x.actions.length === 0)
     expect(jump).toMatchObject({ to: 's3', conditions: { blossomKind: 'any' } })
+    expect(screen.getByLabelText('Sprung ohne Lesen in „B“')).not.toHaveAttribute('data-guide')
     expect(screen.getByText('— ohne Lesen')).toBeInTheDocument()
     rerender(<TableOf store={store} ctx={ctx} layout="sensors" />)
     const row = screen.getByLabelText('Sprung ohne Lesen in „B“').closest('tr')

@@ -470,5 +470,13 @@
   "terms/leere-menge/text": {
     "text": "A set of states without a state: no run is left. When converting, it becomes a trap.",
     "source": "29b6df08"
+  },
+  "terms/sprung/term": {
+    "text": "Jump without reading",
+    "source": "cec3f09d"
+  },
+  "terms/sprung/text": {
+    "text": "A rule without “Forward”: the automaton switches the state without reading a symbol. In the graph its arrow is dashed.",
+    "source": "67417844"
   }
 }

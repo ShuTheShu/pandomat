@@ -2910,5 +2910,169 @@
   "levels/L77-acht-zustaende/hints/2": {
     "text": "In the end there are eight sets: A, A+B, A+C, A+D, A+B+C, A+B+D, A+C+D and A+B+C+D.",
     "source": "8e4c8a68"
+  },
+  "levels/L78-erst-luecken-dann-bambus/metadata/title": {
+    "text": "First gaps, then bamboo",
+    "source": "c212be2d"
+  },
+  "levels/L78-erst-luecken-dann-bambus/metadata/description": {
+    "text": "Your automaton says Yes if first only gaps come and then only bamboo. Both parts may be empty. New: a jump switches the state without reading. At “+ Rule” it is called “— without reading”.",
+    "source": "2bb6496d"
+  },
+  "levels/L78-erst-luecken-dann-bambus/metadata/story": {
+    "text": "I jump on without reading!",
+    "source": "97675674"
+  },
+  "levels/L78-erst-luecken-dann-bambus/guide/steps/0/text": {
+    "text": "First come the gaps. With a gap {state0} stays with itself. Choose “{state0}” for gap.",
+    "source": "c80c3ae8"
+  },
+  "levels/L78-erst-luecken-dann-bambus/guide/steps/1/text": {
+    "text": "A word of gaps only belongs to it. Choose “Yes” at the end of the word of {state0}.",
+    "source": "73750b90"
+  },
+  "levels/L78-erst-luecken-dann-bambus/guide/steps/2/text": {
+    "text": "For the bamboos you need a second state. Add a state.",
+    "source": "0a6a6564"
+  },
+  "levels/L78-erst-luecken-dann-bambus/guide/steps/3/text": {
+    "text": "With a bamboo {state1} stays with itself. Choose “{state1}” for bamboo.",
+    "source": "f8a63e56"
+  },
+  "levels/L78-erst-luecken-dann-bambus/guide/steps/4/text": {
+    "text": "{state1} says Yes at the end of the word too.",
+    "source": "496c6788"
+  },
+  "levels/L78-erst-luecken-dann-bambus/guide/steps/5/text": {
+    "text": "Now the jump: {state0} switches to {state1} without reading. Click “+ Rule” at {state0}. Choose “— without reading” and then “{state1}”.",
+    "source": "c8cf1a80"
+  },
+  "levels/L78-erst-luecken-dann-bambus/guide/steps/6/text": {
+    "text": "Test your automaton. At the start it is in {state0} and in {state1}.",
+    "source": "99c98293"
+  },
+  "levels/L78-erst-luecken-dann-bambus/hints/0": {
+    "text": "One state reads the gaps, a second one the bamboos.",
+    "source": "341598de"
+  },
+  "levels/L78-erst-luecken-dann-bambus/hints/1": {
+    "text": "Both states say Yes at the end of the word. The empty word belongs to it too.",
+    "source": "6244b814"
+  },
+  "levels/L78-erst-luecken-dann-bambus/hints/2": {
+    "text": "A jump goes from the first state to the second: “+ Rule”, then “— without reading”.",
+    "source": "36a2dc32"
+  },
+  "levels/L79-entweder-oder/metadata/title": {
+    "text": "Either – or",
+    "source": "2e58e0b8"
+  },
+  "levels/L79-entweder-oder/metadata/description": {
+    "text": "Your automaton says Yes if only bamboo grows in the bed or if an even number of bamboos grows. You know both automata already; they are in the program. Complete the start with two jumps.",
+    "source": "09a4704b"
+  },
+  "levels/L79-entweder-oder/metadata/story": {
+    "text": "Two automata, one start. One of them already says Yes.",
+    "source": "30b0bd9a"
+  },
+  "levels/L79-entweder-oder/start/automaton/states/s/name": {
+    "text": "Start",
+    "source": "0ae8097f"
+  },
+  "levels/L79-entweder-oder/start/automaton/states/n/name": {
+    "text": "only bamboo",
+    "source": "173e0088"
+  },
+  "levels/L79-entweder-oder/start/automaton/states/g/name": {
+    "text": "even",
+    "source": "d49379db"
+  },
+  "levels/L79-entweder-oder/start/automaton/states/u/name": {
+    "text": "odd",
+    "source": "4223ad74"
+  },
+  "levels/L79-entweder-oder/guide/steps/0/text": {
+    "text": "The start jumps to “{state1}” without reading. Click “+ Rule” at {state0}. Choose “— without reading” and then “{state1}”.",
+    "source": "60be1f8b"
+  },
+  "levels/L79-entweder-oder/guide/steps/1/text": {
+    "text": "A second jump leads from {state0} to “{state2}”.",
+    "source": "bf9b2e2a"
+  },
+  "levels/L79-entweder-oder/guide/steps/2/text": {
+    "text": "Test your automaton. At the start it is in {state0}, {state1} and {state2}.",
+    "source": "344a0c0d"
+  },
+  "levels/L79-entweder-oder/hints/0": {
+    "text": "The two automata should start at the same time.",
+    "source": "52f9427e"
+  },
+  "levels/L79-entweder-oder/hints/1": {
+    "text": "From the start one jump goes to “only bamboo” and one to “even”.",
+    "source": "c33c88ff"
+  },
+  "levels/L79-entweder-oder/hints/2": {
+    "text": "Start needs no rule for reading. Its two jumps are enough.",
+    "source": "4f00598c"
+  },
+  "levels/L80-erst-das-eine-dann-das-andere/metadata/title": {
+    "text": "First one, then the other",
+    "source": "d143ad94"
+  },
+  "levels/L80-erst-das-eine-dann-das-andere/metadata/description": {
+    "text": "Your automaton says Yes if the word consists of two pieces. First comes a piece with an even number of bamboos, then a piece of bamboo only. Each piece may be empty. Both automata are in the program.",
+    "source": "0a61a514"
+  },
+  "levels/L80-erst-das-eine-dann-das-andere/metadata/story": {
+    "text": "Where does the first piece end? The jump tries every place.",
+    "source": "0d090466"
+  },
+  "levels/L80-erst-das-eine-dann-das-andere/start/automaton/states/g/name": {
+    "text": "even",
+    "source": "d49379db"
+  },
+  "levels/L80-erst-das-eine-dann-das-andere/start/automaton/states/u/name": {
+    "text": "odd",
+    "source": "4223ad74"
+  },
+  "levels/L80-erst-das-eine-dann-das-andere/start/automaton/states/n/name": {
+    "text": "only bamboo",
+    "source": "173e0088"
+  },
+  "levels/L80-erst-das-eine-dann-das-andere/hints/0": {
+    "text": "First the automaton reads for an even number of bamboos. Then “only bamboo” reads the rest.",
+    "source": "97375a81"
+  },
+  "levels/L80-erst-das-eine-dann-das-andere/hints/1": {
+    "text": "Where the first piece can end, the automaton jumps to the second one.",
+    "source": "e4a8a58a"
+  },
+  "levels/L80-erst-das-eine-dann-das-andere/hints/2": {
+    "text": "One jump from “even” to “only bamboo” is enough.",
+    "source": "97c3625a"
+  },
+  "levels/L81-immer-wieder-von-vorn/metadata/title": {
+    "text": "Again and again",
+    "source": "62b317bd"
+  },
+  "levels/L81-immer-wieder-von-vorn/metadata/description": {
+    "text": "Your automaton says Yes if the word consists only of pieces “bamboo, gap”. No piece at all is allowed too. Can you build it with a jump back to the start?",
+    "source": "d4896f15"
+  },
+  "levels/L81-immer-wieder-von-vorn/metadata/story": {
+    "text": "Bamboo, gap, and once more from the start!",
+    "source": "8f06d352"
+  },
+  "levels/L81-immer-wieder-von-vorn/hints/0": {
+    "text": "First build an automaton for exactly one piece “bamboo, gap”.",
+    "source": "97590ebe"
+  },
+  "levels/L81-immer-wieder-von-vorn/hints/1": {
+    "text": "After the piece the automaton jumps back to the start. Then it begins again.",
+    "source": "53ad29a5"
+  },
+  "levels/L81-immer-wieder-von-vorn/hints/2": {
+    "text": "The start is a yes state, because of the empty word.",
+    "source": "c93d4f0f"
   }
 }

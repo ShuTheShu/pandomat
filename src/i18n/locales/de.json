@@ -1221,7 +1221,8 @@
       "label": "Wort im Beet",
       "end": "Ende",
       "status": "Wort: {word}. Gelesen: {read} von {total} Zeichen. Zustand: {state}.",
-      "statusRuns": "Wort: {word}. Gelesen: {read} von {total} Zeichen. {line}."
+      "statusRuns": "Wort: {word}. Gelesen: {read} von {total} Zeichen. {line}.",
+      "statusIdle": "Wort: {word}. Gelesen: {read} von {total} Zeichen."
     },
     "words": {
       "heading": "Beispielwörter",

@@ -76,6 +76,10 @@
     "L74-aus-mengen-werden-zustaende": "Baue den gegebenen Automaten nach, mit einer Regel je Zeichen. Folge der Anleitung.",
     "L75-selbst-umwandeln": "Wandle den gegebenen Automaten um. Jede Zustandsmenge wird ein Zustand.",
     "L76-die-leere-menge": "Wandle den gegebenen Automaten um. Die leere Menge wird eine Falle.",
-    "L77-acht-zustaende": "Wandle den gegebenen Automaten um. Es werden acht Zustände."
+    "L77-acht-zustaende": "Wandle den gegebenen Automaten um. Es werden acht Zustände.",
+    "L78-erst-luecken-dann-bambus": "Erst Lücken, dann Bambus: Baue zwei Zustände und einen Sprung dazwischen. Folge der Anleitung.",
+    "L79-entweder-oder": "Ja bei nur Bambus oder bei gerade vielen Bambussen. Der Start springt zu beiden Automaten.",
+    "L80-erst-das-eine-dann-das-andere": "Erst gerade viele Bambusse, dann nur Bambus. Ein Sprung führt vom ersten Automaten zum zweiten.",
+    "L81-immer-wieder-von-vorn": "Ja bei lauter Stücken „Bambus, Lücke“. Ein Sprung führt zurück zum Start."
   }
 }

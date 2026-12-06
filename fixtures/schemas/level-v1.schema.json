@@ -624,6 +624,7 @@
                       "stateName",
                       "symbolTarget",
                       "accepting",
+                      "rule",
                       "ran",
                       "passed"
                     ]
@@ -692,6 +693,15 @@
                   },
                   "symbol": {
                     "$ref": "common-v1.schema.json#/$defs/wordSymbol"
+                  },
+                  "read": {
+                    "description": "What a rule reads: a word symbol, or nothing for a jump (PD-079).",
+                    "enum": [
+                      "none",
+                      "pink",
+                      "white",
+                      "jump"
+                    ]
                   }
                 },
                 "additionalProperties": false

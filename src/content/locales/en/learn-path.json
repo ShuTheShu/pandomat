@@ -150,5 +150,13 @@
   "chapters/umwandeln/intro": {
     "text": "For every automaton with several next states there is one with only one rule per symbol.",
     "source": "f789a0e0"
+  },
+  "chapters/spruenge/title": {
+    "text": "Jumps without reading",
+    "source": "5624de67"
+  },
+  "chapters/spruenge/intro": {
+    "text": "A jump switches the state without reading a symbol. That is how you glue automata together.",
+    "source": "7506291d"
   }
 }

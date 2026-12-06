@@ -2,6 +2,8 @@
 // building a program; the first levels after them offer the same kind of steps behind "Was muss ich
 // jetzt tun?". A step is done when the learner's program (or run) shows it, so the guide follows
 // what the learner really did and never stores progress of its own except confirmed info steps.
+import { transitionMatches } from './automaton'
+import type { RuleRead } from './automaton-commands'
 import { STOP_STATE_ID } from './limits'
 import { isJump } from './nfa'
 import type { ActionId, Automaton, ConditionValue, SensorId, Transition, WordSymbol } from './types'
@@ -60,6 +62,11 @@ export type GuideCheck =
     }
   /** The acceptor state says Ja (`true`) or Nein (`false`) at the end of the word. */
   | { readonly type: 'accepting'; readonly state: number; readonly value: boolean }
+  /**
+   * The acceptor state has a rule that reads `read` – or a jump without reading – to state `to`,
+   * among its other rules (PD-079: a second rule for a symbol, a jump).
+   */
+  | { readonly type: 'rule'; readonly state: number; readonly read: RuleRead; readonly to: number }
   | { readonly type: 'ran' }
   | { readonly type: 'passed' }
 
@@ -142,6 +149,12 @@ export function symbolRuleOf(a: Automaton, state: number, symbol: WordSymbol): T
     : a.transitions.find((t) => t.from === s.id && !isJump(t) && t.conditions.blossomKind === symbol)
 }
 
+/** Whether a rule reads `read`; a jump reads nothing. */
+function reads(t: Transition, read: RuleRead): boolean {
+  if (read === 'jump') return isJump(t)
+  return !isJump(t) && transitionMatches(t, ['blossomKind'], { blossomKind: read })
+}
+
 /** Names compare without spaces and case: „a + b“ is „A+B“. */
 export const sameName = (a: string, b: string): boolean =>
   a.replace(/\s+/g, '').toLowerCase() === b.replace(/\s+/g, '').toLowerCase()
@@ -189,6 +202,13 @@ export function stepDone(check: GuideCheck, a: Automaton, run: GuideRunInfo, con
     }
     case 'accepting':
       return a.states[check.state]?.accepting === check.value
+    case 'rule': {
+      const from = a.states[check.state]?.id
+      const to = a.states[check.to]?.id
+      return (
+        to !== undefined && a.transitions.some((t) => t.from === from && t.to === to && reads(t, check.read))
+      )
+    }
     case 'ran':
       return run.ran
     case 'passed':

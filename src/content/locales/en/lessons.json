@@ -1694,5 +1694,73 @@
   "lessons/L76-die-leere-menge/sections/0/paragraphs/1": {
     "text": "The empty set becomes a state like any other: a trap. The trap stays with itself at every symbol and says No at the end of the word.",
     "source": "0516c53f"
+  },
+  "lessons/L78-erst-luecken-dann-bambus/title": {
+    "text": "On without reading",
+    "source": "475c21e1"
+  },
+  "lessons/L78-erst-luecken-dann-bambus/lead": {
+    "text": "So far every rule reads a symbol. A jump reads none.",
+    "source": "f14a9772"
+  },
+  "lessons/L78-erst-luecken-dann-bambus/sections/0/heading": {
+    "text": "The jump",
+    "source": "f92410f1"
+  },
+  "lessons/L78-erst-luecken-dann-bambus/sections/0/paragraphs/0": {
+    "text": "A jump is a rule without “Forward”. The automaton switches the state, and the panda stays where it is.",
+    "source": "fae5db5d"
+  },
+  "lessons/L78-erst-luecken-dann-bambus/sections/0/paragraphs/1": {
+    "text": "If A jumps to B, the automaton is in A and in B at once. A run may take the jump or not.",
+    "source": "5ff51334"
+  },
+  "lessons/L78-erst-luecken-dann-bambus/sections/0/paragraphs/2": {
+    "text": "In the table you choose “— without reading” at “+ Rule” for it. In the graph the arrow is dashed.",
+    "source": "e064b7a2"
+  },
+  "lessons/L78-erst-luecken-dann-bambus/sections/0/more/0": {
+    "text": "Computer scientists write ε (epsilon) for a jump. An automaton with jumps they call ε-NFA.",
+    "source": "32fd8b32"
+  },
+  "lessons/L79-entweder-oder/title": {
+    "text": "Two automata, one start",
+    "source": "b868de28"
+  },
+  "lessons/L79-entweder-oder/lead": {
+    "text": "With jumps you glue together automata you already know.",
+    "source": "fc6035d1"
+  },
+  "lessons/L79-entweder-oder/sections/0/heading": {
+    "text": "Either – or",
+    "source": "2e58e0b8"
+  },
+  "lessons/L79-entweder-oder/sections/0/paragraphs/0": {
+    "text": "A new start jumps to both start states. Then both automata run at the same time.",
+    "source": "2c1fdcdd"
+  },
+  "lessons/L79-entweder-oder/sections/0/paragraphs/1": {
+    "text": "If one of them says Yes at the end of the word, there is a run to Yes. Then the whole automaton says Yes.",
+    "source": "54c53182"
+  },
+  "lessons/L80-erst-das-eine-dann-das-andere/title": {
+    "text": "One after the other",
+    "source": "51be7d7d"
+  },
+  "lessons/L80-erst-das-eine-dann-das-andere/lead": {
+    "text": "First one automaton reads, then the other.",
+    "source": "c85944a0"
+  },
+  "lessons/L80-erst-das-eine-dann-das-andere/sections/0/heading": {
+    "text": "A jump in the middle",
+    "source": "8b86d0a5"
+  },
+  "lessons/L80-erst-das-eine-dann-das-andere/sections/0/paragraphs/0": {
+    "text": "Where the first automaton would say Yes, it jumps to the start of the second. In the end only the second says Yes.",
+    "source": "762f17bd"
+  },
+  "lessons/L80-erst-das-eine-dann-das-andere/sections/0/paragraphs/1": {
+    "text": "You need not know where the first piece ends. For every place there is a run.",
+    "source": "726b8eff"
   }
 }

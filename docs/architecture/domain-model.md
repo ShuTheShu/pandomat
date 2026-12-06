@@ -255,7 +255,9 @@ classDiagram
   `guideTargetKey` gives `action-<state>-<rule>-<index>`). For acceptors (PD-079, the conversions)
   the target `symbolTarget` points at the next state of a state for one symbol and `endOfWord` at its
   end of the word; the checks `symbolTarget`, `accepting` and `stateName` (a name such as „A+B“,
-  compared without spaces and case) say when they are done.
+  compared without spaces and case) say when they are done. The check `rule` is done when a state
+  has, among its rules, one that reads a symbol – or a jump without reading – to a given state; its
+  target is `addRule` („+ Regel“).
 
 ### Task types
 

@@ -65,6 +65,10 @@ export function followGuideStep(step: GuideStep, program: StoreApi<ProgramEditor
     case 'accepting':
       s.setAccepting(stateId(d.state), d.value)
       return true
+    case 'rule':
+      if (a.states[d.to] === undefined) s.addAcceptorRuleToNewState(stateId(d.state), d.read)
+      else s.addAcceptorRule(stateId(d.state), d.read, stateId(d.to))
+      return true
     case 'confirm':
     case 'ran':
     case 'passed':

@@ -50,6 +50,15 @@ const LANGUAGES: Readonly<Record<string, (w: Word) => boolean>> = {
   'L75-selbst-umwandeln': (w) => wordKey(w.slice(-2)) === 'none,pink',
   'L76-die-leere-menge': (w) => w[0] === 'pink' && w.at(-1) === 'pink',
   'L77-acht-zustaende': (w) => w.length >= 3 && w.at(-3) === 'pink',
+  // Chapter „Sprünge ohne Lesen“: jumps glue automata together.
+  'L78-erst-luecken-dann-bambus': (w) =>
+    !w.slice(Math.max(0, w.indexOf('pink'))).includes('none') || !w.includes('pink'),
+  'L79-entweder-oder': (w) => !w.includes('none') || count(w, 'pink') % 2 === 0,
+  'L80-erst-das-eine-dann-das-andere': (w) =>
+    w.some((_, k) => count(w.slice(0, k), 'pink') % 2 === 0 && !w.slice(k).includes('none')) ||
+    count(w, 'pink') % 2 === 0,
+  'L81-immer-wieder-von-vorn': (w) =>
+    w.length % 2 === 0 && w.every((s, i) => s === (i % 2 === 0 ? 'pink' : 'none')),
 }
 
 /** The languages of the two acceptors of a distinguish level, as its description states them. */
@@ -166,11 +175,13 @@ describe('built-in acceptor levels', () => {
       previous = trap
     }
     // „Nur Bambus“ starts „Ohne Falle“; chapter 10 begins „Mit Falle“ once more and then drops it.
+    // In path 3 the conversions to one next state per symbol are „Mit Falle“, the jumps „Ohne Falle“.
     expect(changes).toEqual([
       'L39-nur-blueten',
       'L43-eine-weisse-dabei',
       'L44-nach-weiss-kein-rosa',
       'L74-aus-mengen-werden-zustaende',
+      'L78-erst-luecken-dann-bambus',
     ])
   })
 })

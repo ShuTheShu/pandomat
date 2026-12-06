@@ -2137,6 +2137,53 @@
           ]
         }
       ]
+    },
+    {
+      "levelId": "L78-erst-luecken-dann-bambus",
+      "title": "Weiter, ohne zu lesen",
+      "lead": "Bisher liest jede Regel ein Zeichen. Ein Sprung liest keins.",
+      "sections": [
+        {
+          "heading": "Der Sprung",
+          "terms": ["sprung"],
+          "paragraphs": [
+            "Ein Sprung ist eine Regel ohne „Vorwärts“. Der Automat wechselt den Zustand, und der Panda bleibt stehen.",
+            "Springt A nach B, ist der Automat in A und in B zugleich. Ein Lauf darf den Sprung nehmen oder nicht.",
+            "In der Tabelle wählst du dafür bei „+ Regel“ „— ohne Lesen“. Im Graph ist der Pfeil gestrichelt."
+          ],
+          "more": [
+            "Informatiker schreiben für einen Sprung ε (Epsilon). Einen Automaten mit Sprüngen nennen sie ε-NEA."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L79-entweder-oder",
+      "title": "Zwei Automaten, ein Start",
+      "lead": "Mit Sprüngen klebst du Automaten zusammen, die du schon kennst.",
+      "sections": [
+        {
+          "heading": "Entweder – oder",
+          "paragraphs": [
+            "Ein neuer Start springt zu beiden Startzuständen. Dann laufen beide Automaten gleichzeitig.",
+            "Sagt einer von beiden am Wortende Ja, gibt es einen Lauf zum Ja. Dann sagt der ganze Automat Ja."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L80-erst-das-eine-dann-das-andere",
+      "title": "Hintereinander",
+      "lead": "Erst liest der eine Automat, dann der andere.",
+      "sections": [
+        {
+          "heading": "Ein Sprung in der Mitte",
+          "paragraphs": [
+            "Wo der erste Automat Ja sagen würde, springt er zum Start des zweiten. Ja sagt am Ende nur noch der zweite.",
+            "Wo das erste Stück endet, musst du nicht wissen. Für jede Stelle gibt es einen Lauf."
+          ]
+        }
+      ]
     }
   ]
 }

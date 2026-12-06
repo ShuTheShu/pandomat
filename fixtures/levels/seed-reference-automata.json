@@ -5086,6 +5086,349 @@
       "answer": {
         "kind": "same"
       }
+    },
+    {
+      "levelId": "L78-erst-luecken-dann-bambus",
+      "revision": 1,
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "a",
+        "states": [
+          {
+            "id": "a",
+            "name": "A",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          },
+          {
+            "id": "b",
+            "name": "B",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          }
+        ],
+        "transitions": [
+          {
+            "id": "a0",
+            "from": "a",
+            "to": "a",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "a-b",
+            "from": "a",
+            "to": "b",
+            "conditions": {
+              "blossomKind": "any"
+            },
+            "actions": []
+          },
+          {
+            "id": "b1",
+            "from": "b",
+            "to": "b",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L79-entweder-oder",
+      "revision": 1,
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "s",
+        "states": [
+          {
+            "id": "s",
+            "name": "Start",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          },
+          {
+            "id": "n",
+            "name": "nur Bambus",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          },
+          {
+            "id": "g",
+            "name": "gerade",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          },
+          {
+            "id": "u",
+            "name": "ungerade",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          }
+        ],
+        "transitions": [
+          {
+            "id": "n1",
+            "from": "n",
+            "to": "n",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "g1",
+            "from": "g",
+            "to": "u",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "g0",
+            "from": "g",
+            "to": "g",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "u1",
+            "from": "u",
+            "to": "g",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "u0",
+            "from": "u",
+            "to": "u",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "s-n",
+            "from": "s",
+            "to": "n",
+            "conditions": {
+              "blossomKind": "any"
+            },
+            "actions": []
+          },
+          {
+            "id": "s-g",
+            "from": "s",
+            "to": "g",
+            "conditions": {
+              "blossomKind": "any"
+            },
+            "actions": []
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L80-erst-das-eine-dann-das-andere",
+      "revision": 1,
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "g",
+        "states": [
+          {
+            "id": "g",
+            "name": "gerade",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          },
+          {
+            "id": "u",
+            "name": "ungerade",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          },
+          {
+            "id": "n",
+            "name": "nur Bambus",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          }
+        ],
+        "transitions": [
+          {
+            "id": "g1",
+            "from": "g",
+            "to": "u",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "g0",
+            "from": "g",
+            "to": "g",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "u1",
+            "from": "u",
+            "to": "g",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "u0",
+            "from": "u",
+            "to": "u",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "n1",
+            "from": "n",
+            "to": "n",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "g-n",
+            "from": "g",
+            "to": "n",
+            "conditions": {
+              "blossomKind": "any"
+            },
+            "actions": []
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L81-immer-wieder-von-vorn",
+      "revision": 1,
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "a",
+        "states": [
+          {
+            "id": "a",
+            "name": "A",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          },
+          {
+            "id": "b",
+            "name": "B",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          },
+          {
+            "id": "c",
+            "name": "C",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          }
+        ],
+        "transitions": [
+          {
+            "id": "a1",
+            "from": "a",
+            "to": "b",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "b0",
+            "from": "b",
+            "to": "c",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "c-a",
+            "from": "c",
+            "to": "a",
+            "conditions": {
+              "blossomKind": "any"
+            },
+            "actions": []
+          }
+        ]
+      }
     }
   ],
   "note": "Verified with the real core engine by tests/golden/reference-levels.test.ts (REF-01)."

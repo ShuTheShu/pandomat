@@ -24,7 +24,7 @@
       "id": "pfad-3",
       "title": "Panda-Meister",
       "intro": "Mehrere Läufe und mehrere Folgezustände: Ein Automat kann in mehreren Zuständen gleichzeitig sein.",
-      "chapters": ["mehrere-laeufe", "mehrere-folgezustaende", "umwandeln"],
+      "chapters": ["mehrere-laeufe", "mehrere-folgezustaende", "umwandeln", "spruenge"],
       "done": {
         "title": "Du bist ein Panda-Meister!",
         "text": "Du verfolgst viele Läufe auf einmal und baust Automaten mit mehreren Folgezuständen."
@@ -405,6 +405,27 @@
         },
         {
           "levelId": "L77-acht-zustaende",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "spruenge",
+      "title": "Sprünge ohne Lesen",
+      "intro": "Ein Sprung wechselt den Zustand, ohne ein Zeichen zu lesen. So klebst du Automaten zusammen.",
+      "levels": [
+        {
+          "levelId": "L78-erst-luecken-dann-bambus",
+          "concepts": ["sprung"]
+        },
+        {
+          "levelId": "L79-entweder-oder"
+        },
+        {
+          "levelId": "L80-erst-das-eine-dann-das-andere"
+        },
+        {
+          "levelId": "L81-immer-wieder-von-vorn",
           "optional": true
         }
       ]

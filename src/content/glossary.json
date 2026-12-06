@@ -300,6 +300,11 @@
       "id": "leere-menge",
       "term": "Leere Menge",
       "text": "Eine Zustandsmenge ohne Zustand: Kein Lauf ist mehr übrig. Beim Umwandeln wird sie eine Falle."
+    },
+    {
+      "id": "sprung",
+      "term": "Sprung ohne Lesen",
+      "text": "Eine Regel ohne „Vorwärts“: Der Automat wechselt den Zustand, ohne ein Zeichen zu lesen. Im Graph ist ihr Pfeil gestrichelt."
     }
   ]
 }
