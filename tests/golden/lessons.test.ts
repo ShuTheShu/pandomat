@@ -60,12 +60,15 @@ describe('introductions', () => {
     expect(checks.some((c) => c.type === 'view' && c.view === 'graph')).toBe(true)
   })
 
-  it('exist for levels with new terms or a new acceptor help stage, in path order', () => {
+  it('exist for levels with new terms, a new rule view or another level rule, in path order', () => {
     const order = pathEntries().map((e) => e.levelId)
     const withLesson = levelsWithLesson()
     expect(withLesson).toEqual(order.filter((id) => withLesson.includes(id)))
-    // The before/after of a new help stage moved from the task to the introduction.
-    expect(lessonFor('L44-nach-weiss-kein-rosa')?.stageIntro).toBe(true)
+    // „Neu in diesem Level“ for acceptors (PD-076): a new view, or the level rule changes.
+    expect(lessonFor('L34-das-erste-zeichen')?.acceptorNews).toBe(true)
+    expect(lessonFor('L39-nur-blueten')?.acceptorNews).toBe(true)
+    expect(lessonFor('L44-nach-weiss-kein-rosa')?.acceptorNews).toBe(true)
+    expect(lessonFor('L37-gerade-bluetenzahl')?.acceptorNews).toBe(false)
     expect(lessonFor('L05-bonsai-schieben')).toBeUndefined()
   })
 

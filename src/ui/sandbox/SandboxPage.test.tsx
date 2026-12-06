@@ -177,7 +177,7 @@ describe('BedPanel: the word to try (PD-012, concept §3.5)', () => {
     expect(symbols.getByRole('button', { name: 'Letztes Zeichen löschen' })).toBeEnabled()
   })
 
-  it('switches the alphabet to green and golden bamboo and the help stage, keeping the program', async () => {
+  it('switches the alphabet to green and golden bamboo and the level rule, keeping the program', async () => {
     const user = userEvent.setup()
     workspace().newSandboxProject('acceptor')
     render(<SandboxPage view="world" />)
@@ -192,18 +192,13 @@ describe('BedPanel: the word to try (PD-012, concept §3.5)', () => {
     expect(bed().word.at(-1)).toBe('white')
     expect(symbols.getByRole('button', { name: 'grün anhängen' })).toBeInTheDocument()
 
-    const stage = screen.getByRole('combobox', { name: 'Hilfestufe' })
+    const rule = screen.getByRole('combobox', { name: 'Nein sagen' })
     expect(
-      within(stage)
+      within(rule)
         .getAllByRole('option')
         .map((o) => o.textContent),
-    ).toEqual([
-      'Hilfestufe 1: Alles sichtbar',
-      'Hilfestufe 2: Lesen heißt vorwärts',
-      'Hilfestufe 3: Ja-Zustände',
-      'Hilfestufe 4: Klassischer DEA',
-    ])
-    await user.selectOptions(stage, 'Hilfestufe 4: Klassischer DEA')
+    ).toEqual(['Mit Falle', 'Ohne Falle („Nein“ als Folgezustand)'])
+    await user.selectOptions(rule, 'Ohne Falle („Nein“ als Folgezustand)')
     expect(bed().stage).toBe('classic')
     expect(sandbox().program.getState().history.present.automaton).toBe(program.automaton)
 

@@ -1,6 +1,6 @@
 # ADR-081: Four acceptor help stages, defined only in `acceptorRules(stage)`
 
-**Status:** Accepted (2026-11-26; concept accepted by the project owner, implementation details by the coding agent – implements PD-022)  
+**Status:** Superseded by [ADR-133](ADR-133-acceptor-views-and-level-rule.md) (2026-12-06). Originally accepted 2026-11-26 (concept accepted by the project owner, implementation details by the coding agent – implements PD-022).  
 **Applies to:** Pandomat v1
 
 ## Context
@@ -38,3 +38,4 @@ The owner's additions to the acceptor concept: at first an explicit end-of-word 
 
 ## History
 - Split from ADR-040 on 2026-11-26.
+- 2026-12-06: superseded by ADR-133 (PD-076): two level rules instead of four stages; the stored `stage` is read through `trapOfStage`.

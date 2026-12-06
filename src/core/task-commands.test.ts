@@ -103,7 +103,7 @@ describe('task commands (PD-034)', () => {
     expect(validateLevel(level).errors).toEqual([])
   })
 
-  it('needs complete acceptors in help stages 1-3, so every word gets two verdicts', () => {
+  it('needs complete acceptors „Mit Falle“, so every word gets two verdicts', () => {
     const acceptor = setLevelKind(base, 'acceptor', 'Hauptgarten', createWorld(5, 5))
     const partial: Automaton = {
       kind: 'acceptor',

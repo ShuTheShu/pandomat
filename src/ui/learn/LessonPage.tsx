@@ -33,7 +33,7 @@ import { SimulationWorldPane } from '../simulation/SimulationWorldPane'
 import { useMediaQuery } from '../useMediaQuery'
 import { ConceptList } from './ConceptList'
 import { Figure, Play } from './LessonFigures'
-import { StageIntro } from './StageIntro'
+import { AcceptorNews } from './AcceptorNews'
 import '../styles/sandbox.css'
 import '../styles/levels.css'
 import '../styles/lesson.css'
@@ -387,9 +387,9 @@ export function LessonPage({ levelId }: { readonly levelId: string }) {
           </div>
         </section>
       )}
-      {lesson.stageIntro && (
+      {lesson.acceptorNews && (
         <div className="lesson-section">
-          <StageIntro level={level} inLesson />
+          <AcceptorNews level={level} inLesson />
         </div>
       )}
       {lesson.sections.map((section, i) => (

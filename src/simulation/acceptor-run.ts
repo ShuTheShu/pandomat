@@ -1,5 +1,5 @@
 // End of an acceptor run (PD-012, concept §3.3): checked before every step and after it. The check is
-// not a step. Missing rules end the run with a silent "no" only where the help stage allows it.
+// not a step. A missing rule ends the run with „Nein“ only in levels „Ohne Falle“ (PD-076).
 import { acceptorRules, endVerdict, isEndOfWord, type AcceptorContext } from '../core/acceptor'
 import { findState } from '../core/automaton'
 import { error, type Diagnostic } from '../core/diagnostics'
@@ -20,7 +20,7 @@ export function endOfWordOutcome(
   step: number,
 ): AcceptorEnd | undefined {
   if (!isEndOfWord(world)) return undefined
-  const verdict = endVerdict(findState(automaton, stateId), acceptorRules(context.stage))
+  const verdict = endVerdict(findState(automaton, stateId), acceptorRules(context.trap))
   if (verdict !== undefined) return { status: 'haltedNormally', verdict, haltReason: 'endOfWord' }
   return {
     status: 'error',
@@ -28,9 +28,9 @@ export function endOfWordOutcome(
   }
 }
 
-/** A missing rule is a silent "no" in help stage 4; otherwise the runtime error stays. */
+/** In levels „Ohne Falle“ a missing rule says „Nein“; otherwise the runtime error stays. */
 export function missingRuleOutcome(context: AcceptorContext, diagnostic: Diagnostic): AcceptorEnd {
-  if (diagnostic.code === 'NO_MATCHING_TRANSITION' && acceptorRules(context.stage).missingRule === 'reject') {
+  if (diagnostic.code === 'NO_MATCHING_TRANSITION' && acceptorRules(context.trap).missingRule === 'reject') {
     return { status: 'haltedNormally', verdict: 'reject', haltReason: 'noRule' }
   }
   return { status: 'error', diagnostic }

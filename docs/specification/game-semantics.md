@@ -62,10 +62,10 @@ Unreachable states are a **warning**, not an automatic restructuring.
 
 An acceptor (`kind: "acceptor"`) is a restricted automaton of the same engine: every normal state selects exactly `blossomKind`, every transition has exactly the action `move`, and `STOP` is not a target. States have `accepting` (`true` = yes state, `false`, or missing = still open). It runs on a **flower bed** `wordWorld(word)`: word in row 1 starting at `x = 0`, panda at `(0,1)` facing east, end-of-word cell at `x = n`, rock at `x = n + 1`, width `max(3, n + 2)`, height 3; flower beds are generated and not bound to the world size 20 (at most 40 symbols).
 
-Procedure, depending on the help stage (`acceptorRules(stage)`):
+Procedure, depending on the level rule „Mit Falle“ / „Ohne Falle“ (`acceptorRules(trap)`, PD-076):
 
-1. **Before and after every step** (not a step of its own): if the panda stands in front of the rock (`rockFront`), the word has ended. `accepting: true` → `haltedNormally`, verdict `accept`; `false` → verdict `reject`; missing → in help stage 1–2 runtime error `UNDECIDED_AT_END_OF_WORD`, from stage 3 on verdict `reject`.
-2. Otherwise an ordinary atomic step according to §6. If no transition matches: in help stage 1–3 `NO_MATCHING_TRANSITION`, in stage 4 `haltedNormally` with verdict `reject` and reason `noRule` (silent no).
+1. **Before and after every step** (not a step of its own): if the panda stands in front of the rock (`rockFront`), the word has ended. `accepting: true` → `haltedNormally`, verdict `accept`; `false` → verdict `reject`; missing → „Mit Falle“: runtime error `UNDECIDED_AT_END_OF_WORD`; „Ohne Falle“: verdict `reject`.
+2. Otherwise an ordinary atomic step according to §6. If no transition matches: „Mit Falle“ `NO_MATCHING_TRANSITION`; „Ohne Falle“ `haltedNormally` with verdict `reject` and reason `noRule` (the rule says „Nein“; the rest of the word is not read).
 
 A word of length `n` needs at most `n` steps; every run is guaranteed to end.
 

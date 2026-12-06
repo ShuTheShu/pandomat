@@ -239,7 +239,7 @@ flowchart LR
   of [`acceptor-equivalence.ts`](../../src/core/acceptor-equivalence.ts) finds no word with different
   answers. `distinguishSolution` gives the shortest distinguishing word for CI and the editor.
 
-## Acceptor runs and help stages
+## Acceptor runs and the level rule
 
 An acceptor runs on a generated *bed* (`wordWorld(word)` in
 [`acceptor.ts`](../../src/core/acceptor.ts)): the word in row 1, an empty end-of-word cell after it and
@@ -258,7 +258,7 @@ flowchart TD
   undecided["error UNDECIDED_AT_END_OF_WORD"]
   step["executeStep"]
   failed{"step failed?"}
-  missing["missingRuleOutcome:<br/>stage classic: reject (noRule)<br/>otherwise: error"]
+  missing["missingRuleOutcome:<br/>Ohne Falle: reject (noRule)<br/>Mit Falle: error"]
   after["endOfWordOutcome after the step"]
 
   before --> endq
@@ -271,26 +271,29 @@ flowchart TD
 ```
 
 The check before the first step handles the empty word; the check after each step answers as soon as
-the last symbol is read. The help stage changes only rules, never the engine. All four stages are
-defined in one table, `acceptorRules(stage)`, and every caller (validation, run, checker, UI) asks
-that function instead of testing the stage
-([ADR-081](../decisions/ADR-081-acceptor-help-stages.md)):
+the last symbol is read. The level rule changes only rules, never the engine. Both rules are defined
+in one table, `acceptorRules(trap)`, and every caller (validation, run, checker, equivalence, UI)
+asks that function instead of testing the level. The stored field `acceptor.stage` keeps its four
+values; `trapOfStage(stage)` is the only reader (`classic` → `optional`, every other stage →
+`required`) and `stageOfTrap(trap)` the only writer
+([ADR-133](../decisions/ADR-133-acceptor-views-and-level-rule.md)):
 
-| Stage | `showReadMove` | `sensorRules` | `endOfWord` | `missingRule` | `completeToFinish` |
-|---|---|---|---|---|---|
-| `explicit` | yes | yes | `decide` | `error` | yes |
-| `readsForward` | no | no | `decide` | `error` | yes |
-| `acceptingStates` | no | no | `defaultReject` | `error` | yes |
-| `classic` | no | no | `defaultReject` | `reject` | no |
+| `trap` | Level rule | `endOfWord` | `missingRule` | `completeToFinish` |
+|---|---|---|---|---|
+| `required` | „Mit Falle“ (with a trap) | `decide` | `error` | yes |
+| `optional` | „Ohne Falle“ (without a trap) | `defaultReject` | `reject` | no |
 
-- `showReadMove` and `sensorRules` are display only: the locked „Vorwärts“, and „Ausführlich“ with the
-  sensors „Auf Bambus“ (or „Bambus?“) and „Felsen vorne“ instead of the symbol alone (PD-075).
 - `decide`: every state must say yes or no for the end of the word; an undecided end is a runtime
   error and a warning in the editor (`END_OF_WORD_UNDECIDED`).
-- `defaultReject`: a state without `accepting: true` rejects at the end of the word.
-- `missingRule: 'reject'`: a missing rule ends the run with a silent "no" (`haltReason: 'noRule'`).
+- `defaultReject`: a state without `accepting: true` rejects at the end of the word; the table shows
+  it as „Ende: Nein“.
+- `missingRule: 'reject'`: a missing rule ends the run with „Nein“ (`haltReason: 'noRule'`); the
+  table offers it as the next state „✕ Nein (sofort)“ and the graph draws it as a red dot.
 - `completeToFinish`: the level completes only if `openCasesOf` finds no missing rule and no
   undecided end, even when all example words pass.
+
+How the rules are written („Mit Sensoren“, „Mit Zeichen“, „Kurz“) is a view of the learner, never
+part of the level rule (PD-076, `state/rule-views.ts`).
 
 `languageSample()` in the checker runs the automaton on all short words of the alphabet for the
 „Was dein Automat sagt“ (what your automaton says) view.

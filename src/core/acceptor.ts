@@ -2,71 +2,72 @@
 // same engine: every state reads the symbol under the panda with `blossomKind`, every rule moves one
 // cell forward, and the verdict depends on the state in which the word ends.
 import { readSensor } from './sensors'
-import type { AcceptorStage, AutomatonState, Blossom, Verdict, Word, WordSymbol, World } from './types'
+import type {
+  AcceptorStage,
+  AcceptorTrap,
+  AutomatonState,
+  Blossom,
+  Verdict,
+  Word,
+  WordSymbol,
+  World,
+} from './types'
 
 /** Canonical order of the symbols; an alphabet is always a subsequence of it. */
 export const WORD_SYMBOLS = ['none', 'pink', 'white'] as const satisfies readonly WordSymbol[]
 
-/** Rules of one help stage. Engine, checker, diagnostics and UI only ever ask this function. */
+/**
+ * What the level rule „Mit Falle“ / „Ohne Falle“ means (PD-076, ADR-133). Engine, checker,
+ * diagnostics and UI only ever ask this function; how the rules are written is a view (`RuleView`)
+ * and never changes a result.
+ */
 export interface AcceptorRules {
-  /** The UI shows the implicit "vorwärts" at every rule. */
-  readonly showReadMove: boolean
-  /**
-   * „Ausführlich“ writes the rules with the sensors the panda reads – „Auf Bambus“ (or „Bambus?“)
-   * and „Felsen vorne“ – instead of the symbol alone (PD-075). Display only, like `showReadMove`.
-   */
-  readonly sensorRules: boolean
-  /** `decide`: every state must say yes or no for the end of the word; otherwise missing = no. */
+  /** `decide`: every state must say Ja or Nein for the end of the word; otherwise open = Nein. */
   readonly endOfWord: 'decide' | 'defaultReject'
-  /** `error`: a missing rule is a runtime error (like Mealy); `reject`: silent "no". */
+  /** `error`: a missing rule is open and a runtime error (like Mealy); `reject`: the rule says „Nein“. */
   readonly missingRule: 'error' | 'reject'
   /** A level only counts as completed when no case is open (missing rule or end-of-word decision). */
   readonly completeToFinish: boolean
 }
 
-const RULES: Readonly<Record<AcceptorStage, AcceptorRules>> = {
-  explicit: {
-    showReadMove: true,
-    sensorRules: true,
+const RULES: Readonly<Record<AcceptorTrap, AcceptorRules>> = {
+  required: {
     endOfWord: 'decide',
     missingRule: 'error',
     completeToFinish: true,
   },
-  readsForward: {
-    showReadMove: false,
-    sensorRules: false,
-    endOfWord: 'decide',
-    missingRule: 'error',
-    completeToFinish: true,
-  },
-  acceptingStates: {
-    showReadMove: false,
-    sensorRules: false,
-    endOfWord: 'defaultReject',
-    missingRule: 'error',
-    completeToFinish: true,
-  },
-  classic: {
-    showReadMove: false,
-    sensorRules: false,
+  optional: {
     endOfWord: 'defaultReject',
     missingRule: 'reject',
     completeToFinish: false,
   },
 }
 
-/** The single definition of the help stages (concept §3.4). */
-export function acceptorRules(stage: AcceptorStage): AcceptorRules {
-  return RULES[stage]
+/** The single definition of the level rules „Mit Falle“ and „Ohne Falle“. */
+export function acceptorRules(trap: AcceptorTrap): AcceptorRules {
+  return RULES[trap]
 }
 
-/** Alphabet and help stage an acceptor is checked and run with (from the level or the project). */
+/**
+ * The level rule of a stored `stage` (ADR-133): `classic` is „Ohne Falle“, the former help stages
+ * 1-3 are „Mit Falle“. The only place that reads a stage.
+ */
+export function trapOfStage(stage: AcceptorStage): AcceptorTrap {
+  return stage === 'classic' ? 'optional' : 'required'
+}
+
+/** The stored `stage` of a level rule; files keep their format (ADR-133). */
+export function stageOfTrap(trap: AcceptorTrap): AcceptorStage {
+  return trap === 'optional' ? 'classic' : 'explicit'
+}
+
+/** Alphabet and level rule an acceptor is checked and run with (from the level or the project). */
 export interface AcceptorContext {
   readonly alphabet: readonly WordSymbol[]
-  readonly stage: AcceptorStage
+  readonly trap: AcceptorTrap
 }
 
-export const DEFAULT_ACCEPTOR_CONTEXT: AcceptorContext = { alphabet: ['none', 'pink'], stage: 'explicit' }
+export const DEFAULT_ACCEPTOR_CONTEXT: AcceptorContext = { alphabet: ['none', 'pink'], trap: 'required' }
 
 /** Row of the bed in a generated world; the panda starts at x = 0 and looks east. */
 export const BED_ROW = 1
@@ -112,7 +113,7 @@ export function isEndOfWord(world: World): boolean {
   return readSensor(world, 'rockFront') === true
 }
 
-/** Verdict in a state at the end of the word; undefined while the end is not decided (stages 1-2). */
+/** Verdict in a state at the end of the word; undefined while the end is open („Mit Falle“). */
 export function endVerdict(state: AutomatonState | undefined, rules: AcceptorRules): Verdict | undefined {
   if (state?.accepting === true) return 'accept'
   if (state?.accepting === false) return 'reject'

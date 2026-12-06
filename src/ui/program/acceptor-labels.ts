@@ -1,7 +1,13 @@
 // German names of word symbols and verdicts (PD-012). In an alphabet with only one blossom kind the
 // symbol is simply "Bambus"; with two kinds the kinds are "grün" and "golden" (PD-041).
-import type { ConditionValue, SensorId, Verdict, Word, WordSymbol } from '../../core/types'
-import { t } from '../../i18n'
+import type { AcceptorTrap, ConditionValue, SensorId, Verdict, Word, WordSymbol } from '../../core/types'
+import { t, type MessageKey } from '../../i18n'
+
+/** The level rule in the level editor and the sandbox (PD-076). */
+export const TRAP_LABELS = {
+  required: 'acceptor.rule.required',
+  optional: 'acceptor.rule.optional',
+} as const satisfies Record<AcceptorTrap, MessageKey>
 
 export function symbolLabel(symbol: WordSymbol, alphabet: readonly WordSymbol[]): string {
   if (symbol === 'none') return t('acceptor.symbol.none')

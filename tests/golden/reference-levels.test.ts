@@ -256,12 +256,12 @@ describe('„Gleich oder verschieden?“ levels (PD-034, ADR-099)', () => {
   })
 
   it.each(cases(distinguishLevels))(
-    '%s: both acceptors are complete where the help stage asks for it',
+    '%s: both acceptors are complete where the level rule asks for it',
     (_id, level) => {
       const context = acceptorContextOf(level)
       if (context === undefined || level.task?.type !== 'distinguish')
         throw new Error('not a distinguish level')
-      // openCasesOf is empty by definition in stage 4 (silent no); in stages 1–3 a gap would end a run
+      // openCasesOf is empty by definition „Ohne Falle“ (a gap says „Nein“); „Mit Falle“ a gap would end a run
       // without a verdict.
       for (const program of level.task.programs) expect(openCasesOf(program, context)).toEqual([])
     },

@@ -90,7 +90,7 @@ specification disagree, the specification wins and this folder needs a fix.
 
 ## Glossary
 
-Domain terms (Mealy automaton, acceptor, help stage, test world, bed and so on) are defined in
+Domain terms (Mealy automaton, acceptor, level rule, test world, bed and so on) are defined in
 [`docs/development/glossary.md`](../development/glossary.md). The most frequent mapping between the
 German UI and code identifiers:
 
@@ -104,7 +104,7 @@ German UI and code identifiers:
 | „Stopp“ | stop | `STOP_STATE_ID` (`'STOP'`) |
 | „Testgarten“ | test world | `TestCase` |
 | „Beet“ | bed (generated world of a word) | `wordWorld(word)` |
-| „Hilfestufe“ | help stage | `AcceptorStage` |
+| „Nein sagen: Mit Falle / Ohne Falle“ | level rule (with / without a trap) | `AcceptorTrap`, stored as `AcceptorStage` |
 | „Anleitung“ | step-by-step guide | `LevelGuide` |
 | „Einführung“ | introduction page | `Lesson` |
 | „Hilfe“ | help panel | `HelpTopic` |

@@ -54,7 +54,7 @@ flowchart TD
 | Project library | [`projects.ts`](../../src/state/projects.ts) | Sandbox and level projects by id; active sandbox id. | IndexedDB `projects`, `meta` |
 | Storage controller | [`storage.ts`](../../src/state/storage.ts) | Storage mode, save status, write queue, quarantine list, backup time. | `meta` (some fields) |
 | Workspace | [`workspace.ts`](../../src/state/workspace.ts) | The active sandbox and one level session per level; reset and retry of a level. | through projects |
-| Sandbox | [`sandbox.ts`](../../src/state/sandbox.ts), [`bed.ts`](../../src/state/bed.ts) | World editor, program editor, simulation and, for acceptor projects, the word, alphabet and stage. | through projects |
+| Sandbox | [`sandbox.ts`](../../src/state/sandbox.ts), [`bed.ts`](../../src/state/bed.ts) | World editor, program editor, simulation and, for acceptor projects, the word, alphabet and level rule („Mit Falle“ / „Ohne Falle“). | through projects |
 | Level session | [`level-session.ts`](../../src/state/level-session.ts) | Program editor, simulation and session state of one level: selected world, results per world, hints shown, help topic, confirmed guide steps, own word. | program through projects; rest in memory |
 | Program editor | [`program-editor.ts`](../../src/state/program-editor.ts) | Undo history of the program document (automaton plus layout), selection, last rejection, acceptor context, the level's program rules (`rules`, e.g. one action per rule), offered sensors. | through the owner |
 | World editor | [`world-editor.ts`](../../src/state/world-editor.ts), [`test-world-editor.ts`](../../src/state/test-world-editor.ts) | Undo history of a world, tool, cursor, grid. The test-world variant writes back into a custom level; `testWorldEditor` in `hooks.ts` caches one per test world and creates it again when the level holds a world the editor did not write (restored version, replacing import, mode switch, re-added test world). | through the owner |
@@ -62,7 +62,7 @@ flowchart TD
 | Navigation | [`navigation.ts`](../../src/state/navigation.ts) | Current route, synchronised with `location.hash`. | URL |
 | Profiles | [`profiles.ts`](../../src/state/profiles.ts) | Profile list, active profile, create, rename, delete, switch. | localStorage |
 | Demo | [`guide-demo.ts`](../../src/state/guide-demo.ts) | „Vorführung“ (demo): a throwaway level session that plays a level's guide. | no |
-| Small flags | [`onboarding.ts`](../../src/state/onboarding.ts), [`motion.ts`](../../src/state/motion.ts), [`acceptor-help.ts`](../../src/state/acceptor-help.ts), [`program-help.ts`](../../src/state/program-help.ts), [`lessons.ts`](../../src/state/lessons.ts), [`guide-bar.ts`](../../src/state/guide-bar.ts) | Onboarding active, reduced motion, "Mehr Hilfe anzeigen" (show more help) for acceptors and the standard view of acceptor rules „Ausführlich“/„Kurz“ (ADR-132), help and lesson "seen" flags, the guide bar's one-line explanation seen (ADR-123). | localStorage via `platform/preferences` |
+| Small flags | [`onboarding.ts`](../../src/state/onboarding.ts), [`motion.ts`](../../src/state/motion.ts), [`rule-views.ts`](../../src/state/rule-views.ts), [`program-help.ts`](../../src/state/program-help.ts), [`lessons.ts`](../../src/state/lessons.ts), [`guide-bar.ts`](../../src/state/guide-bar.ts) | Onboarding active, reduced motion, the views of acceptor rules – the view chosen, hidden views, views tried and invitations postponed (PD-076, ADR-133), help and lesson "seen" flags, the guide bar's one-line explanation seen (ADR-123). | localStorage via `platform/preferences` |
 | Garden style | [`garden-style.ts`](../../src/state/garden-style.ts) | „Garten“ in the settings (PD-068, ADR-130): varieties of rocks and bonsais, decoration level, mirrored bamboo; `WorldView` hands it to the renderer. | localStorage (device) via `platform/preferences` |
 | App update | [`app-update.ts`](../../src/state/app-update.ts) | A waiting service worker version and its `activate` function. | no |
 
@@ -294,8 +294,8 @@ flowchart TD
   and shows „Zu meinem Panda“ while it is out of view
   ([ADR-121](../decisions/ADR-121-one-suggestion-for-start-page-and-map.md)).
 - **Introductions** ([`LessonPage.tsx`](../../src/ui/learn/LessonPage.tsx),
-  [`lessons.ts`](../../src/state/lessons.ts)) come before a level that brings new terms, controls or a
-  new help stage ([ADR-046](../decisions/ADR-046-lessons-before-levels.md)). The first visit leads
+  [`lessons.ts`](../../src/state/lessons.ts)) come before a level that brings new terms, controls, a
+  new view of acceptor rules or a changed level rule ([ADR-046](../decisions/ADR-046-lessons-before-levels.md)). The first visit leads
   through the page (`levelEntryRoute`); later visits open the level, whose task card links back.
   Examples are real program editors that are never saved; they start read-only and play
   themselves in their own small garden (`createLessonExample(…).loop()`, only while on screen), and

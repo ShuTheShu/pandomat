@@ -6,7 +6,7 @@ import { createRun, stepBack, stepForward } from './run'
 import { checkWord, languageSample, openCasesOf } from './level-checker'
 import {
   ACCEPTOR_STAGES,
-  type AcceptorStage,
+  type AcceptorTrap,
   type Automaton,
   type Transition,
   type Word,
@@ -15,6 +15,8 @@ import {
 import {
   acceptorRules,
   endVerdict,
+  stageOfTrap,
+  trapOfStage,
   isEndOfWord,
   normalizeAlphabet,
   readWord,
@@ -59,7 +61,7 @@ const onlyBlossoms: Automaton = {
   transitions: [rule('a1', 'a', 'a', 'pink')],
 }
 
-const binary = (stage: AcceptorStage) => ({ alphabet: ['none', 'pink'] as WordSymbol[], stage })
+const binary = (trap: AcceptorTrap) => ({ alphabet: ['none', 'pink'] as WordSymbol[], trap })
 /** Short notation of the concept: B = pink blossom, W = white blossom, . = empty cell. */
 const SHORT: Readonly<Record<string, WordSymbol>> = { B: 'pink', W: 'white', '.': 'none' }
 const blossoms = (word: string): Word => Array.from(word, (c) => SHORT[c] ?? 'none')
@@ -105,52 +107,38 @@ describe('beds', () => {
   })
 })
 
-describe('help stages (concept §3.4)', () => {
-  it('removes one piece of scaffolding per stage', () => {
-    expect(ACCEPTOR_STAGES.map((s) => acceptorRules(s))).toEqual([
-      {
-        showReadMove: true,
-        sensorRules: true,
-        endOfWord: 'decide',
-        missingRule: 'error',
-        completeToFinish: true,
-      },
-      {
-        showReadMove: false,
-        sensorRules: false,
-        endOfWord: 'decide',
-        missingRule: 'error',
-        completeToFinish: true,
-      },
-      {
-        showReadMove: false,
-        sensorRules: false,
-        endOfWord: 'defaultReject',
-        missingRule: 'error',
-        completeToFinish: true,
-      },
-      {
-        showReadMove: false,
-        sensorRules: false,
-        endOfWord: 'defaultReject',
-        missingRule: 'reject',
-        completeToFinish: false,
-      },
-    ])
+describe('level rules „Mit Falle“ and „Ohne Falle“ (PD-076)', () => {
+  it('„Mit Falle“ leaves nothing open; „Ohne Falle“ lets a rule say „Nein“', () => {
+    expect(acceptorRules('required')).toEqual({
+      endOfWord: 'decide',
+      missingRule: 'error',
+      completeToFinish: true,
+    })
+    expect(acceptorRules('optional')).toEqual({
+      endOfWord: 'defaultReject',
+      missingRule: 'reject',
+      completeToFinish: false,
+    })
   })
 
-  it('an undecided end of word is open in stages 1-2 and "no" from stage 3', () => {
+  it('reads the former help stages as level rules and writes them back (ADR-133)', () => {
+    expect(ACCEPTOR_STAGES.map(trapOfStage)).toEqual(['required', 'required', 'required', 'optional'])
+    expect(trapOfStage(stageOfTrap('required'))).toBe('required')
+    expect(trapOfStage(stageOfTrap('optional'))).toBe('optional')
+  })
+
+  it('an open end of word stays open „Mit Falle“ and means Nein „Ohne Falle“', () => {
     const open = { id: 's', name: 's', selectedSensors: ['blossomKind' as const] }
-    expect(endVerdict(open, acceptorRules('explicit'))).toBeUndefined()
-    expect(endVerdict(open, acceptorRules('acceptingStates'))).toBe('reject')
-    expect(endVerdict({ ...open, accepting: true }, acceptorRules('explicit'))).toBe('accept')
-    expect(endVerdict({ ...open, accepting: false }, acceptorRules('classic'))).toBe('reject')
+    expect(endVerdict(open, acceptorRules('required'))).toBeUndefined()
+    expect(endVerdict(open, acceptorRules('optional'))).toBe('reject')
+    expect(endVerdict({ ...open, accepting: true }, acceptorRules('required'))).toBe('accept')
+    expect(endVerdict({ ...open, accepting: false }, acceptorRules('optional'))).toBe('reject')
   })
 })
 
 describe('validation of acceptors', () => {
   it('accepts a complete acceptor without warnings', () => {
-    expect(validateAutomaton(even, binary('explicit'))).toEqual({ errors: [], warnings: [] })
+    expect(validateAutomaton(even, binary('required'))).toEqual({ errors: [], warnings: [] })
   })
 
   it('reports forbidden sensors, actions, STOP and Ja-Zustände in Mealy automata', () => {
@@ -172,31 +160,30 @@ describe('validation of acceptors', () => {
     expect(codesOf(validateAutomaton(mealy).errors)).toEqual(['ACCEPTING_ON_MEALY'])
   })
 
-  it('reports open cases depending on the stage', () => {
+  it('reports open cases depending on the level rule', () => {
     const open: Automaton = {
       ...onlyBlossoms,
       states: [{ id: 'a', name: 'a', selectedSensors: ['blossomKind'] }],
     }
-    const codes = (stage: AcceptorStage) => codesOf(validateAutomaton(open, binary(stage)).warnings)
-    expect(codes('explicit')).toEqual(['ACCEPTOR_INCOMPLETE', 'END_OF_WORD_UNDECIDED', 'NO_ACCEPTING_STATE'])
-    expect(codes('acceptingStates')).toEqual(['ACCEPTOR_INCOMPLETE', 'NO_ACCEPTING_STATE'])
-    expect(codes('classic')).toEqual(['NO_ACCEPTING_STATE'])
-    expect(openCasesOf(open, binary('readsForward')).map((d) => d.code)).toEqual([
+    const codes = (trap: AcceptorTrap) => codesOf(validateAutomaton(open, binary(trap)).warnings)
+    expect(codes('required')).toEqual(['ACCEPTOR_INCOMPLETE', 'END_OF_WORD_UNDECIDED', 'NO_ACCEPTING_STATE'])
+    expect(codes('optional')).toEqual(['NO_ACCEPTING_STATE'])
+    expect(openCasesOf(open, binary('required')).map((d) => d.code)).toEqual([
       'ACCEPTOR_INCOMPLETE',
       'END_OF_WORD_UNDECIDED',
     ])
-    expect(openCasesOf(open, binary('classic'))).toEqual([])
+    expect(openCasesOf(open, binary('optional'))).toEqual([])
   })
 
   it('warns about rules for symbols outside the alphabet', () => {
     const extra: Automaton = { ...even, transitions: [...even.transitions, rule('w', 'g', 'g', 'white')] }
-    expect(codesOf(validateAutomaton(extra, binary('explicit')).warnings)).toEqual(['SYMBOL_NOT_IN_ALPHABET'])
+    expect(codesOf(validateAutomaton(extra, binary('required')).warnings)).toEqual(['SYMBOL_NOT_IN_ALPHABET'])
   })
 })
 
 describe('acceptor runs (concept §3.3)', () => {
   it('reads every symbol in one step and answers at the end of the word', () => {
-    const run = runToCompletion(even, wordWorld(blossoms('B.B')), 41, binary('explicit'))
+    const run = runToCompletion(even, wordWorld(blossoms('B.B')), 41, binary('required'))
     expect(run).toMatchObject({
       status: 'haltedNormally',
       steps: 3,
@@ -204,36 +191,36 @@ describe('acceptor runs (concept §3.3)', () => {
       verdict: 'accept',
       haltReason: 'endOfWord',
     })
-    const odd = runToCompletion(even, wordWorld(blossoms('B..')), 41, binary('explicit'))
+    const odd = runToCompletion(even, wordWorld(blossoms('B..')), 41, binary('required'))
     expect(odd).toMatchObject({ steps: 3, verdict: 'reject' })
   })
 
   it('answers the empty word without a step', () => {
-    expect(runToCompletion(even, wordWorld([]), 41, binary('explicit'))).toMatchObject({
+    expect(runToCompletion(even, wordWorld([]), 41, binary('required'))).toMatchObject({
       steps: 0,
       verdict: 'accept',
     })
   })
 
-  it('stops with an error when the end of the word is undecided (stages 1-2)', () => {
+  it('stops with an error when the end of the word is open „Mit Falle“', () => {
     const open: Automaton = {
       ...even,
       states: [even.states[0]!, { id: 'u', name: 'u', selectedSensors: ['blossomKind'] }],
     }
-    const run = runToCompletion(open, wordWorld(blossoms('B')), 41, binary('readsForward'))
+    const run = runToCompletion(open, wordWorld(blossoms('B')), 41, binary('required'))
     expect(run.status).toBe('error')
     if (run.status === 'error') expect(run.diagnostic.code).toBe('UNDECIDED_AT_END_OF_WORD')
-    expect(runToCompletion(open, wordWorld(blossoms('B')), 41, binary('acceptingStates'))).toMatchObject({
+    expect(runToCompletion(open, wordWorld(blossoms('B')), 41, binary('optional'))).toMatchObject({
       verdict: 'reject',
     })
   })
 
-  it('treats a missing rule as an error until stage 3 and as a silent "no" in stage 4', () => {
+  it('treats a missing rule as an error „Mit Falle“ and as „Nein“ „Ohne Falle“', () => {
     const world = wordWorld(blossoms('B.B'))
-    const strict = runToCompletion(onlyBlossoms, world, 41, binary('acceptingStates'))
+    const strict = runToCompletion(onlyBlossoms, world, 41, binary('required'))
     expect(strict.status).toBe('error')
     if (strict.status === 'error') expect(strict.diagnostic.code).toBe('NO_MATCHING_TRANSITION')
-    expect(runToCompletion(onlyBlossoms, world, 41, binary('classic'))).toMatchObject({
+    expect(runToCompletion(onlyBlossoms, world, 41, binary('optional'))).toMatchObject({
       status: 'haltedNormally',
       steps: 1,
       verdict: 'reject',
@@ -242,7 +229,7 @@ describe('acceptor runs (concept §3.3)', () => {
   })
 
   it('checks example words against the expected verdict', () => {
-    const context = binary('acceptingStates')
+    const context = binary('required')
     expect(checkWord(even, { id: 'w', word: blossoms('BB'), expected: 'accept' }, context)).toMatchObject({
       outcome: 'pass',
       verdict: 'accept',
@@ -276,7 +263,7 @@ describe('editing acceptors', () => {
     ])
   })
 
-  it('property: "Fangzustand ergänzen" keeps the language of the silent "no" (stage 4 = stage 3)', () => {
+  it('property: "Fangzustand ergänzen" keeps the language of „Nein“ („Ohne Falle“ = „Mit Falle“)', () => {
     const alphabet: WordSymbol[] = ['none', 'pink', 'white']
     const words = wordsUpTo(alphabet, 4)
     for (let seed = 1; seed <= 40; seed++) {
@@ -302,10 +289,10 @@ describe('editing acceptors', () => {
       if (!trapped.ok) throw new Error('trap failed')
       expect(missingCases(trapped.automaton, alphabet)).toEqual([])
       for (const word of words) {
-        const silent = runToCompletion(partial, wordWorld(word), 41, { alphabet, stage: 'classic' })
+        const silent = runToCompletion(partial, wordWorld(word), 41, { alphabet, trap: 'optional' })
         const complete = runToCompletion(trapped.automaton, wordWorld(word), 41, {
           alphabet,
-          stage: 'acceptingStates',
+          trap: 'required',
         })
         expect(
           complete.status === 'haltedNormally' && complete.verdict,
@@ -317,12 +304,12 @@ describe('editing acceptors', () => {
 })
 
 describe('interactive acceptor run (debugger)', () => {
-  const start = (word: Word, automaton: Automaton = even, stage: AcceptorStage = 'explicit') => {
+  const start = (word: Word, automaton: Automaton = even, trap: AcceptorTrap = 'required') => {
     const created = createRun({
       automaton,
       initialWorld: wordWorld(word),
       maxSteps: 41,
-      acceptor: binary(stage),
+      acceptor: binary(trap),
     })
     if (!created.ok) throw new Error(JSON.stringify(created.errors))
     return created.run
@@ -346,7 +333,7 @@ describe('interactive acceptor run (debugger)', () => {
       status: 'haltedNormally',
       verdict: 'accept',
     })
-    const silent = stepForward(start(blossoms('.'), onlyBlossoms, 'classic'))
+    const silent = stepForward(start(blossoms('.'), onlyBlossoms, 'optional'))
     expect(silent.snapshot).toMatchObject({
       step: 0,
       status: 'haltedNormally',
@@ -358,7 +345,7 @@ describe('interactive acceptor run (debugger)', () => {
   it('accepts beds wider than stored worlds only for acceptors', () => {
     const wide = wordWorld(Array<WordSymbol>(30).fill('none'))
     expect(
-      createRun({ automaton: even, initialWorld: wide, maxSteps: 41, acceptor: binary('explicit') }).ok,
+      createRun({ automaton: even, initialWorld: wide, maxSteps: 41, acceptor: binary('required') }).ok,
     ).toBe(true)
     const mealy: Automaton = {
       startStateId: 's',

@@ -1,6 +1,6 @@
 # Concept: Rule views instead of help stages for acceptors
 
-**Status:** Draft for the project owner (2026-12-06), second round. Direction accepted („Richtung passt“); the answers of the first and second round are worked in (section 7). A PD and an ADR follow once the mock-up is approved.
+**Status:** Accepted (2026-12-06) – recorded as PD-076 and implemented in ADR-133. The answers of both rounds are worked in (section 7); the open question of section 8 was answered by the owner („Wortende mit Nein starten, dann umsetzen“).
 **Audience:** project owner (decision), future developers and coding agents (implementation).
 **Scope:** Acceptors only (PD-012, ADR-040, ADR-081, ADR-132). No change to the engine's step semantics, to beds or to Mealy programs.
 
@@ -103,7 +103,7 @@ The box „Neu in diesem Level – Neue Hilfestufe in der Tabelle“ (`StageIntr
 
 ## 6. What else changes
 
-- **Level format:** `acceptor.stage` → `acceptor.trap: 'required' | 'optional'` (name open). Reading keeps accepting `stage`: `classic` → „Ohne Falle“, every other stage → „Mit Falle“. Own levels, packs and projects stay readable; nothing is lost.
+- **Level format:** *as implemented (ADR-133)* the stored field stays `acceptor.stage` with its four values, so no format, schema or fixture changes; `trapOfStage` reads it (`classic` → „Ohne Falle“, every other stage → „Mit Falle“) and `stageOfTrap` writes it. Own levels, packs and projects stay readable; nothing is lost.
 - **Revisions (ADR-055):** no new revision; no completion is invalidated (answer 7.4).
 - **Removed:** help stages in the UI (`acceptor.stage.*`, „Hilfestufe“ selects), „Mehr Hilfe anzeigen“, the standard choice „Ausführlich/Kurz“ and „Als Standard verwenden“ (PD-073 superseded in part), `StageIntro`'s before/after chips, the checkbox „Ja-Zustand“.
 - **Records:** a new PD (views, „Mit/Ohne Falle“, superseding parts of PD-012, PD-073, PD-075) and a new ADR superseding ADR-081 and amending ADR-132; diagnostics catalog (`ACCEPTOR_INCOMPLETE`, `END_OF_WORD_UNDECIDED`: „help stage 1–3/1–2“ → „Mit Falle“); game semantics §7; user guide; glossary (`lesen-vorwaerts`, `akzeptierender-zustand`, `stilles-nein` → „Nein statt Falle“, `kurze-schreibweise` → the three views).
@@ -123,8 +123,10 @@ The box „Neu in diesem Level – Neue Hilfestufe in der Tabelle“ (`StageIntr
 | 7.8 | Explain „Nein“ as a hidden state? | yes, briefly: a trap that is already built in (section 4a) |
 | 7.9 | „Nein“ in the graph | a red dot, no circle, with arrows (section 4a) |
 
-## 8. Open questions
+## 8. Questions answered at the go
 
-1. **Ja/Nein at the end of the word in levels „Ohne Falle“:** start as „Nein“ like the rules (recommended), or stay „? noch offen“ until chosen?
+| # | Question | Answer (2026-12-06) |
+|---|---|---|
+| 8.1 | Ja/Nein at the end of the word in levels „Ohne Falle“ | starts as „Nein“, like the rules („Wortende mit Nein starten“) |
 
 The UI mock-up „Pandomat – Ansichten statt Hilfestufen“ shows sections 2 to 4a, including a sketch of the L39 introduction.

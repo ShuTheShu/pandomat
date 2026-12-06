@@ -582,7 +582,7 @@ describe('program help', () => {
     expect(again.container.querySelector('details')).not.toHaveAttribute('open')
     again.unmount()
     // The acceptor help is new content: it opens once on its own as well.
-    const acceptor = render(<AcceptorHelp view="table" stage="explicit" openAtStart />)
+    const acceptor = render(<AcceptorHelp view="table" trap="required" openAtStart />)
     expect(acceptor.container.querySelector('details')).toHaveAttribute('open')
     acceptor.unmount()
     resetProgramHelpSeen()

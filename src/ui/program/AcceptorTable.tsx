@@ -1,9 +1,9 @@
-// Transition table of an acceptor (PD-012, concept §3.4 and §5.6): one card per state with one field
-// per symbol of the alphabet and one for the end of the word; the fields wrap, so no horizontal
-// scrolling is needed (owner feedback). „Ausführlich“ writes the same rules as rows like every other
-// program (PD-073), in help stage 1 with the sensors „Auf Bambus“ and „Felsen vorne“ (PD-075). The
-// help stage decides what is shown;
-// "Mehr Hilfe anzeigen" can only add scaffolding. Same model as the graph. A read-only program or a
+// Transition table of an acceptor (PD-012) in three views of the same rules (PD-076): „Mit Sensoren“
+// writes them like the table of every other program, with the sensors „Auf Bambus“ and „Felsen
+// vorne“ (PD-075); „Mit Zeichen“ names only the symbol; „Kurz“ is one card per state whose fields
+// wrap, so no horizontal scrolling is needed. Every view lists the rules in the same order, bamboo
+// first, and always shows every rule. The level rule decides whether a rule can say „Nein“ („Ohne
+// Falle“) or is open until chosen („Mit Falle“). Same model as the graph. A read-only program or a
 // locked part shows its values as text (PD-034, ADR-096).
 import { useState } from 'react'
 import type { AcceptorContext } from '../../core/acceptor'
@@ -12,7 +12,7 @@ import { missingCases } from '../../core/automaton-commands'
 import type { Automaton, AutomatonState, ConditionValue, WordSymbol } from '../../core/types'
 import type { Selection } from '../../state/program-editor'
 import { t } from '../../i18n'
-import type { AcceptorView, RulesLayout } from '../../state/acceptor-help'
+import type { AcceptorView } from '../../state/rule-views'
 import type { ProgramEditorStoreApi } from '../../state/hooks'
 import { SPRITE_URLS } from '../../render/sprite-urls'
 import { ACTION_ICONS, Icon } from '../icons'
@@ -29,8 +29,6 @@ interface Props {
   readonly context: AcceptorContext
   readonly view: AcceptorView
   readonly active: ActiveMarks
-  /** „Ausführlich“ (rows like every program) or „Kurz“ (cards), PD-073; the graph panel ignores it. */
-  readonly layout?: RulesLayout
 }
 
 type ControlProps = Omit<Props, 'active'> & { readonly state: AutomatonState; readonly access: EditAccess }
@@ -41,7 +39,11 @@ function ruleFor(automaton: Automaton, stateId: string, symbol: WordSymbol) {
   )
 }
 
-/** Target for one symbol of one state ("weiter mit …"), or no rule. */
+/** The value of a rule without a target: open („Mit Falle“) or „Nein“ („Ohne Falle“), PD-076. */
+export const missingText = (view: AcceptorView): string =>
+  view.noOption ? t('acceptor.table.no') : t('acceptor.table.missing')
+
+/** Target for one symbol of one state ("weiter mit …"), „Nein“ or open. */
 export function SymbolTargetSelect({
   store,
   automaton,
@@ -53,32 +55,22 @@ export function SymbolTargetSelect({
   plainNames = false,
 }: ControlProps & {
   readonly symbol: WordSymbol
-  /** „Ausführlich“ (PD-073): the column „Folgezustand“ names the state alone, as for every program. */
+  /** Rows (PD-073): the column „Folgezustand“ names the state alone, as for every program. */
   readonly plainNames?: boolean
 }) {
   const target = (name: string) => (plainNames ? name : t('acceptor.table.goTo', { state: name }))
   const rule = ruleFor(automaton, state.id, symbol)
   const label = symbolLabel(symbol, context.alphabet)
-  const missingText = view.silentNo
-    ? view.showSilentNo
-      ? t('acceptor.table.silentNo')
-      : t('acceptor.table.noRule')
-    : t('acceptor.table.missing')
+  const none = missingText(view)
   // A cell with a rule changes its target (or loses the rule); an empty cell gets a new rule.
   const editable = rule === undefined ? access.state(state.id, 'addRules') : access.rule(rule, 'targets')
   const canClear = rule === undefined || access.rule(rule, 'removeRules')
   const cellLabel = t('acceptor.table.cellFor', { symbol: label, state: state.name })
   return (
     <div className="symbol-cell-body">
-      {view.showReadMove && rule !== undefined && (
-        <span className="read-move" title={t('acceptor.readMoveHint')}>
-          <Icon name="lock" />
-          {t('acceptor.readMove')}
-        </span>
-      )}
       {editable ? (
         <select
-          className={`target-select${rule === undefined ? ' is-empty' : ''}${view.silentNo ? ' is-silent' : ''}`}
+          className={`target-select${rule === undefined ? (view.noOption ? ' is-no' : ' is-empty') : ''}`}
           value={rule?.to ?? ''}
           aria-label={cellLabel}
           onChange={(e) => {
@@ -90,17 +82,26 @@ export function SymbolTargetSelect({
             store.getState().setSymbolTarget(state.id, symbol, to)
           }}
         >
-          {canClear && <option value="">{missingText}</option>}
+          {canClear && !view.noOption && <option value="">{none}</option>}
           {automaton.states.map((s) => (
             <option key={s.id} value={s.id}>
               {target(s.name)}
             </option>
           ))}
           {access.kind('addStates') && <option value={NEW_STATE}>{t('program.newStateTarget')}</option>}
+          {/* „Nein“ is a trap that is already built in (PD-076): below a line, never like a state. */}
+          {canClear && view.noOption && (
+            <>
+              <option disabled value="-">
+                {t('acceptor.table.noSeparator')}
+              </option>
+              <option value="">{none}</option>
+            </>
+          )}
         </select>
       ) : (
         <ValueText
-          text={rule === undefined ? missingText : target(stateName(automaton, rule.to))}
+          text={rule === undefined ? none : target(stateName(automaton, rule.to))}
           marked={access.marked(false, { stateId: state.id, ...(rule === undefined ? {} : { rule }) })}
           label={cellLabel}
         />
@@ -121,7 +122,7 @@ function SymbolCell(props: Props & { state: AutomatonState; symbol: WordSymbol; 
     (before !== undefined && before.id !== rule?.id && access.ruleChanged(before.id))
   return (
     <div
-      className={`acceptor-rule symbol-cell${rule === undefined ? ' is-missing' : ''}${used ? ' is-last-rule' : ''}`}
+      className={`acceptor-rule symbol-cell${rule === undefined ? missingClass(props.view) : ''}${used ? ' is-last-rule' : ''}`}
     >
       <span className="acceptor-rule-label" aria-hidden="true">
         <SymbolGlyph symbol={symbol} />
@@ -134,42 +135,30 @@ function SymbolCell(props: Props & { state: AutomatonState; symbol: WordSymbol; 
   )
 }
 
-/** End of the word: a rule "Ja / Nein / ?" (help stages 1-2, or more help) or the Ja-Zustand switch. */
+/** A rule without a target: dashed while open („Mit Falle“), red as „Nein“ („Ohne Falle“). */
+const missingClass = (view: AcceptorView): string => (view.noOption ? ' is-no' : ' is-missing')
+
+/**
+ * The end of the word: Ja or Nein in every view (PD-076); „Mit Falle“ it can still be open. „Ohne
+ * Falle“ an undecided end already says Nein. A Ja-state is a name, not a control.
+ */
+export function endValue(state: AutomatonState, view: AcceptorView): 'yes' | 'no' | 'open' {
+  if (state.accepting === true) return 'yes'
+  if (state.accepting === false || !view.openAllowed) return 'no'
+  return 'open'
+}
+
 export function EndOfWordControl({ store, view, state, access }: ControlProps) {
-  const editable = access.state(state.id, 'accepting')
-  if (!editable) {
-    const value = state.accepting === true ? 'yes' : state.accepting === false ? 'no' : 'open'
-    const shown = view.endOpenAllowed || value !== 'open' ? value : 'no'
-    const text = view.endAsRule
-      ? t(END_TEXT[shown])
-      : state.accepting === true
-        ? t('acceptor.acceptingState')
-        : t('programLocks.notAccepting')
+  const shown = endValue(state, view)
+  if (!access.state(state.id, 'accepting')) {
     return (
       <ValueText
-        text={text}
+        text={t(END_TEXT[shown])}
         marked={access.marked(false, { stateId: state.id })}
         label={t('acceptor.table.endFor', { state: state.name })}
       />
     )
   }
-  if (!view.endAsRule) {
-    return (
-      <label className="check-chip">
-        <input
-          type="checkbox"
-          checked={state.accepting === true}
-          aria-label={t('acceptor.table.acceptingFor', { state: state.name })}
-          onChange={(e) => {
-            store.getState().setAccepting(state.id, e.target.checked)
-          }}
-        />
-        <span aria-hidden="true">{t('acceptor.acceptingState')}</span>
-      </label>
-    )
-  }
-  const value = state.accepting === true ? 'yes' : state.accepting === false ? 'no' : 'open'
-  const shown = view.endOpenAllowed || value !== 'open' ? value : 'no'
   return (
     <select
       className={`end-select value-${shown}`}
@@ -180,7 +169,7 @@ export function EndOfWordControl({ store, view, state, access }: ControlProps) {
         store.getState().setAccepting(state.id, v === 'yes' ? true : v === 'no' ? false : undefined)
       }}
     >
-      {view.endOpenAllowed && <option value="open">{t('acceptor.end.open')}</option>}
+      {view.openAllowed && <option value="open">{t('acceptor.end.open')}</option>}
       <option value="yes">{t('acceptor.end.yes')}</option>
       <option value="no">{t('acceptor.end.no')}</option>
     </select>
@@ -198,14 +187,12 @@ function EndCell(props: Props & { state: AutomatonState; access: EditAccess }) {
   const used = active.endOfWord === true && active.stateId === state.id
   return (
     <div
-      className={`acceptor-rule end-cell${state.accepting === undefined && view.endOpenAllowed ? ' is-open' : ''}${used ? ' is-last-rule' : ''}`}
+      className={`acceptor-rule end-cell${endValue(state, view) === 'open' ? ' is-open' : ''}${used ? ' is-last-rule' : ''}`}
     >
-      {view.endAsRule && (
-        <span className="acceptor-rule-label" aria-hidden="true">
-          <Icon name="flag" />
-          {t('acceptor.table.atEnd')}
-        </span>
-      )}
+      <span className="acceptor-rule-label" aria-hidden="true">
+        <Icon name="flag" />
+        {t('acceptor.table.atEnd')}
+      </span>
       <EndOfWordControl {...props} />
     </div>
   )
@@ -266,7 +253,7 @@ export function AcceptorDetails(props: Omit<Props, 'active'> & { readonly select
       ) : (
         isStart && <ValueText text={t('program.isStart')} marked={access.marked(false)} />
       )}
-      {context.alphabet.map((symbol) => (
+      {sensorRowOrder(context.alphabet).map((symbol) => (
         <div key={symbol} className="field">
           <span>{t('acceptor.table.onSymbol', { symbol: symbolLabel(symbol, context.alphabet) })}</span>
           <SymbolTargetSelect {...props} state={state} symbol={symbol} access={access} />
@@ -309,7 +296,7 @@ export function ConditionChip({ value }: { readonly value: ConditionValue }) {
 }
 
 /**
- * „Ausführlich“ in help stage 1 (PD-075): the rules of a state written exactly like the table of every
+ * „Mit Sensoren“ (PD-075, PD-076): the rules of a state written exactly like the table of every
  * other program, with the two sensors the panda reads – „Auf Bambus“ (or „Bambus?“) and „Felsen
  * vorne“. One row per symbol („Felsen vorne: nein“, the locked „Vorwärts“, the next state) and the
  * end of the word as the last rule („egal“, „Felsen vorne: ja“, no action, Ja or Nein): in a bed the
@@ -318,7 +305,6 @@ export function ConditionChip({ value }: { readonly value: ConditionValue }) {
  */
 function AcceptorSensorRows(props: Props & { state: AutomatonState; access: EditAccess }) {
   const { automaton, context, view, active, state } = props
-  const cellView = { ...view, showReadMove: false }
   const sensor = symbolSensor(context.alphabet)
   const symbols = sensorRowOrder(context.alphabet)
   const sensors = [sensorLabel(sensor), sensorLabel('rockFront')].join(', ')
@@ -336,7 +322,7 @@ function AcceptorSensorRows(props: Props & { state: AutomatonState; access: Edit
             <th scope="col">{t('program.columnRule')}</th>
             <th scope="col">{sensorLabel(sensor)}</th>
             <th scope="col">{sensorLabel('rockFront')}</th>
-            {view.showReadMove && <th scope="col">{t('program.columnActions')}</th>}
+            <th scope="col">{t('program.columnActions')}</th>
             <th scope="col">{t('program.columnTarget')}</th>
           </tr>
         </thead>
@@ -350,7 +336,7 @@ function AcceptorSensorRows(props: Props & { state: AutomatonState; access: Edit
             return (
               <tr
                 key={symbol}
-                className={`symbol-row${rule === undefined ? ' is-missing' : ''}${used ? ' is-last-rule' : ''}`}
+                className={`symbol-row${rule === undefined ? missingClass(view) : ''}${used ? ' is-last-rule' : ''}`}
               >
                 <th scope="row">{t('program.rule', { n: i + 1 })}</th>
                 <td>
@@ -359,15 +345,15 @@ function AcceptorSensorRows(props: Props & { state: AutomatonState; access: Edit
                 <td>
                   <ConditionChip value={false} />
                 </td>
-                {view.showReadMove && <td>{rule !== undefined && <ReadMoveTile />}</td>}
+                <td>{rule !== undefined && <ReadMoveTile />}</td>
                 <td>
-                  <SymbolTargetSelect {...props} view={cellView} symbol={symbol} plainNames />
+                  <SymbolTargetSelect {...props} symbol={symbol} plainNames />
                 </td>
               </tr>
             )
           })}
           <tr
-            className={`end-row${state.accepting === undefined && view.endOpenAllowed ? ' is-open' : ''}${endUsed ? ' is-last-rule' : ''}`}
+            className={`end-row${endValue(state, view) === 'open' ? ' is-open' : ''}${endUsed ? ' is-last-rule' : ''}`}
           >
             <th scope="row">
               {t('program.rule', { n: symbols.length + 1 })}
@@ -382,7 +368,7 @@ function AcceptorSensorRows(props: Props & { state: AutomatonState; access: Edit
             <td>
               <ConditionChip value={true} />
             </td>
-            {view.showReadMove && <td className="no-action">{t('acceptor.layout.noAction')}</td>}
+            <td className="no-action">{t('acceptor.layout.noAction')}</td>
             <td>
               <EndOfWordControl {...props} />
             </td>
@@ -394,14 +380,12 @@ function AcceptorSensorRows(props: Props & { state: AutomatonState; access: Edit
 }
 
 /**
- * „Ausführlich“ from help stage 2 (PD-073): the rules of a state written like the table of every
- * other program – the fixed sensor „Zeichen“, one row per symbol with the locked action „Vorwärts“ and the next state,
- * and a row for the end of the word. The same model and controls as the cards.
+ * „Mit Zeichen“ (PD-073, PD-076): the rules of a state as rows – the fixed sensor „Zeichen“, one row
+ * per symbol with the next state, and a row for the end of the word. „Vorwärts“ happens by itself
+ * and is not written. The same model and controls as the cards.
  */
 function AcceptorRuleRows(props: Props & { state: AutomatonState; access: EditAccess }) {
   const { automaton, context, view, active, state } = props
-  // The action has its own column here, so the select does not repeat it.
-  const cellView = { ...view, showReadMove: false }
   return (
     <>
       <p className="acceptor-sensor-line">
@@ -414,12 +398,11 @@ function AcceptorRuleRows(props: Props & { state: AutomatonState; access: EditAc
           <tr>
             <th scope="col">{t('program.columnRule')}</th>
             <th scope="col">{t('acceptor.layout.symbolColumn')}</th>
-            {view.showReadMove && <th scope="col">{t('program.columnActions')}</th>}
             <th scope="col">{t('program.columnTarget')}</th>
           </tr>
         </thead>
         <tbody>
-          {context.alphabet.map((symbol, i) => {
+          {sensorRowOrder(context.alphabet).map((symbol, i) => {
             const rule = ruleFor(automaton, state.id, symbol)
             const used =
               active.transitionId !== undefined &&
@@ -428,7 +411,7 @@ function AcceptorRuleRows(props: Props & { state: AutomatonState; access: EditAc
             return (
               <tr
                 key={symbol}
-                className={`symbol-row${rule === undefined ? ' is-missing' : ''}${used ? ' is-last-rule' : ''}`}
+                className={`symbol-row${rule === undefined ? missingClass(view) : ''}${used ? ' is-last-rule' : ''}`}
               >
                 <th scope="row">{t('program.rule', { n: i + 1 })}</th>
                 <td>
@@ -437,15 +420,14 @@ function AcceptorRuleRows(props: Props & { state: AutomatonState; access: EditAc
                     {symbolLabel(symbol, context.alphabet)}
                   </span>
                 </td>
-                {view.showReadMove && <td>{rule !== undefined && <ReadMoveTile />}</td>}
                 <td>
-                  <SymbolTargetSelect {...props} view={cellView} symbol={symbol} plainNames />
+                  <SymbolTargetSelect {...props} symbol={symbol} plainNames />
                 </td>
               </tr>
             )
           })}
           <tr
-            className={`end-row${state.accepting === undefined && view.endOpenAllowed ? ' is-open' : ''}${active.endOfWord === true && active.stateId === state.id ? ' is-last-rule' : ''}`}
+            className={`end-row${endValue(state, view) === 'open' ? ' is-open' : ''}${active.endOfWord === true && active.stateId === state.id ? ' is-last-rule' : ''}`}
           >
             <th scope="row">{t('acceptor.layout.endRow')}</th>
             <td>
@@ -454,7 +436,6 @@ function AcceptorRuleRows(props: Props & { state: AutomatonState; access: EditAc
                 {t('acceptor.layout.endSymbol')}
               </span>
             </td>
-            {view.showReadMove && <td />}
             <td>
               <EndOfWordControl {...props} />
             </td>
@@ -482,11 +463,6 @@ function AcceptorStateCard(props: Props & { state: AutomatonState; access: EditA
       <div className="acceptor-state-header">
         <StateNameInput store={store} automaton={automaton} stateId={state.id} readOnly={access.readOnly} />
         {active.stateId === state.id && <span className="badge active-badge">{t('program.active')}</span>}
-        {!view.endAsRule && state.accepting === true && (
-          <span className="badge accepting-badge" aria-hidden="true">
-            {t('acceptor.yesBadge')}
-          </span>
-        )}
         {locked && <LockedBadge />}
         {access.stateChanged(state.id) && <ChangedBadge />}
         {access.kind('targets') ? (
@@ -536,13 +512,13 @@ function AcceptorStateCard(props: Props & { state: AutomatonState; access: EditA
           </button>
         )}
       </div>
-      {props.layout === 'long' && view.showSensors ? (
+      {view.layout === 'sensors' ? (
         <AcceptorSensorRows {...props} />
-      ) : props.layout === 'long' ? (
+      ) : view.layout === 'symbols' ? (
         <AcceptorRuleRows {...props} />
       ) : (
         <div className="acceptor-rules">
-          {context.alphabet.map((symbol) => (
+          {sensorRowOrder(context.alphabet).map((symbol) => (
             <SymbolCell key={symbol} {...props} symbol={symbol} />
           ))}
           <EndCell {...props} />
@@ -564,21 +540,16 @@ export function AcceptorTable(props: Props) {
     missing.every((m) => !access.stateLocked(m.stateId))
   return (
     <div className="acceptor-table-wrap">
-      <p className="muted read-rule">
-        {view.endAsRule ? t('acceptor.table.readRuleEnd') : t('acceptor.table.readRuleMark')}
-      </p>
+      <p className="muted read-rule">{t('acceptor.table.readRuleEnd')}</p>
       <ul className="acceptor-states" aria-label={t('acceptor.table.caption')}>
         {automaton.states.map((state) => (
           <AcceptorStateCard key={state.id} {...props} state={state} access={access} />
         ))}
       </ul>
-      {missing.length > 0 && !access.readOnly && (
+      {/* „Ohne Falle“ a rule without a target says „Nein“, so nothing is missing there (PD-076). */}
+      {missing.length > 0 && !access.readOnly && view.openAllowed && (
         <div className="trap-hint">
-          <p className="muted">
-            {view.silentNo
-              ? t('acceptor.trap.optional', { n: missing.length })
-              : t('acceptor.trap.needed', { n: missing.length })}
-          </p>
+          <p className="muted">{t('acceptor.trap.needed', { n: missing.length })}</p>
           {canAddTrap && (
             <button
               type="button"

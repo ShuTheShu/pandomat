@@ -445,7 +445,7 @@
       }
     },
     "acceptor": {
-      "description": "Acceptor levels (PD-012): alphabet, help stage and example words; the first word is the main word.",
+      "description": "Acceptor levels (PD-012): alphabet, level rule and example words; the first word is the main word.",
       "type": "object",
       "required": [
         "alphabet",

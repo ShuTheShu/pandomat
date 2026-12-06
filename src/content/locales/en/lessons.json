@@ -872,92 +872,88 @@
     "source": "9f42bba1"
   },
   "lessons/L34-das-erste-zeichen/title": {
-    "text": "In full or short",
-    "source": "356e6ae0"
+    "text": "With symbols",
+    "source": "a06ed19d"
   },
   "lessons/L34-das-erste-zeichen/lead": {
-    "text": "A new language with the rules you know. And if you like, a shorter way to write them.",
-    "source": "521e6e85"
+    "text": "A new language with the rules you know. And if you like, a shorter view.",
+    "source": "24ba44a4"
   },
   "lessons/L34-das-erste-zeichen/sections/0/heading": {
-    "text": "The same rules, written more briefly",
-    "source": "4fa23a22"
+    "text": "The symbol instead of the sensors",
+    "source": "c06d1ac3"
   },
   "lessons/L34-das-erste-zeichen/sections/0/paragraphs/0": {
-    "text": "Above the table it now says “Show rules” with two buttons: “In full” and “Short”.",
-    "source": "3c027882"
+    "text": "Above the table it now says “Show rules” with two buttons: “With sensors” and “With symbols”.",
+    "source": "61b35ec0"
   },
   "lessons/L34-das-erste-zeichen/sections/0/paragraphs/1": {
-    "text": "You already know “In full”: one row per rule. You also know that “Forward” is locked.",
-    "source": "b396f716"
+    "text": "You already know “With sensors”. There almost every rule says “Rock ahead: no”. Only the last rule has “Rock ahead: yes”. That is where the word is over.",
+    "source": "405afe50"
   },
   "lessons/L34-das-erste-zeichen/sections/0/paragraphs/2": {
-    "text": "“Short” writes the same rules more briefly: one card per state, only the next state for each symbol.",
-    "source": "af71f69b"
+    "text": "“With symbols” writes the same rules more briefly: instead of the sensors it shows only the symbol, “bamboo” or “gap”. The last rule is simply called “End of word”.",
+    "source": "38427b6e"
   },
   "lessons/L34-das-erste-zeichen/sections/0/more/0": {
     "text": "You can switch at any time. It only changes the view, never your program.",
     "source": "9e7003fe"
   },
-  "lessons/L34-das-erste-zeichen/sections/0/more/1": {
-    "text": "Do you like “Short” better? Then tap “Make this the standard”. You can also do that in the settings under “Display”.",
-    "source": "27050b19"
-  },
-  "lessons/L36-das-letzte-zeichen/title": {
-    "text": "Writing less",
-    "source": "f4d05031"
-  },
-  "lessons/L36-das-letzte-zeichen/lead": {
-    "text": "The table gets shorter: what is always the same, you no longer have to write down.",
-    "source": "4f02de46"
-  },
-  "lessons/L36-das-letzte-zeichen/sections/0/heading": {
+  "lessons/L34-das-erste-zeichen/sections/1/heading": {
     "text": "Forward happens by itself",
     "source": "b349a556"
   },
+  "lessons/L34-das-erste-zeichen/sections/1/paragraphs/0": {
+    "text": "While reading, the panda moves one square further after every symbol. In “With sensors” that is written in every rule.",
+    "source": "0f8c01e2"
+  },
+  "lessons/L34-das-erste-zeichen/sections/1/paragraphs/1": {
+    "text": "In “With symbols” it is no longer written. It still happens. You only take care of what matters: which state comes next?",
+    "source": "c60fccc5"
+  },
+  "lessons/L36-das-letzte-zeichen/title": {
+    "text": "Short",
+    "source": "26c2eb15"
+  },
+  "lessons/L36-das-letzte-zeichen/lead": {
+    "text": "Even shorter: one card per state.",
+    "source": "0a6a1373"
+  },
+  "lessons/L36-das-letzte-zeichen/sections/0/heading": {
+    "text": "One card per state",
+    "source": "97865017"
+  },
   "lessons/L36-das-letzte-zeichen/sections/0/paragraphs/0": {
-    "text": "While reading, the panda moves one square further after every symbol. Until now that was written in every rule.",
-    "source": "1d6a9163"
+    "text": "Above the table there is now a third button: “Short”.",
+    "source": "2dfccf5e"
   },
   "lessons/L36-das-letzte-zeichen/sections/0/paragraphs/1": {
-    "text": "Now it happens by itself. You only take care of what matters: which state comes next?",
-    "source": "b4f6a33f"
+    "text": "“Short” writes the same rules even more briefly: one card per state, only the next state for each symbol.",
+    "source": "3d919b85"
   },
-  "lessons/L36-das-letzte-zeichen/sections/1/heading": {
-    "text": "The symbol instead of the sensors",
-    "source": "c06d1ac3"
-  },
-  "lessons/L36-das-letzte-zeichen/sections/1/paragraphs/0": {
-    "text": "Until now almost every rule said “Rock ahead: no”. Only the last rule had “Rock ahead: yes”. That is where the word is over.",
-    "source": "2508d8a5"
-  },
-  "lessons/L36-das-letzte-zeichen/sections/1/paragraphs/1": {
-    "text": "That is why from now on a rule only shows the symbol: “bamboo” or “gap”. The last rule is now simply called “End of word”.",
-    "source": "e84f5030"
-  },
-  "lessons/L36-das-letzte-zeichen/sections/1/more/0": {
-    "text": "If you chose “Short”, only one thing changes: “forward” is no longer shown.",
-    "source": "dd1b08f1"
+  "lessons/L36-das-letzte-zeichen/sections/0/more/0": {
+    "text": "Don’t you like a view? With “⋯” next to the buttons you can hide it. You get it back in the settings under “Display”.",
+    "source": "4b3350ef"
   },
   "lessons/L37-gerade-bluetenzahl/title": {
     "text": "Yes states",
     "source": "532a4d94"
   },
   "lessons/L37-gerade-bluetenzahl/lead": {
-    "text": "You already know counting without numbers. Now you also mark the states that mean Yes.",
-    "source": "6adaf43e"
+    "text": "You already know counting without numbers. Now the states that say Yes get a name.",
+    "source": "f6a99f40"
   },
   "lessons/L37-gerade-bluetenzahl/sections/0/heading": {
-    "text": "Marking yes states",
-    "source": "5f643034"
+    "text": "Yes states",
+    "source": "532a4d94"
   },
   "lessons/L37-gerade-bluetenzahl/sections/0/paragraphs/0": {
-    "text": "Instead of setting “End: Yes” or “End: No” for every state, you only mark the yes states.",
-    "source": "9e723885"
+    "text": "If a state says Yes at the end of the word, it is called a yes state. In the graph and in “Short” it has a double border.",
+    "source": "f71bb1d0"
   },
   "lessons/L37-gerade-bluetenzahl/sections/0/paragraphs/1": {
-    "text": "If the word ends in any other state, the answer is No.",
-    "source": "16c6cb3e"
+    "text": "You don’t have to set anything new for it: at the end of the word you choose Yes or No as before.",
+    "source": "b5e1c1f7"
   },
   "lessons/L37-gerade-bluetenzahl/sections/1/heading": {
     "text": "The empty word",
@@ -996,24 +992,28 @@
     "source": "5b0805fa"
   },
   "lessons/L39-nur-blueten/title": {
-    "text": "The silent no",
-    "source": "c062990a"
+    "text": "No instead of a trap",
+    "source": "ee6dc4a9"
   },
   "lessons/L39-nur-blueten/lead": {
-    "text": "Writing even less: now a rule may simply be missing.",
-    "source": "4013dd4e"
+    "text": "In “No two gaps” you built a trap. From now on it also works without one.",
+    "source": "3ccd8b1b"
   },
   "lessons/L39-nur-blueten/sections/0/heading": {
-    "text": "Missing rules",
-    "source": "5d59905f"
+    "text": "A trap that is already built in",
+    "source": "4c1eb07f"
   },
   "lessons/L39-nur-blueten/sections/0/paragraphs/0": {
-    "text": "If the rule for a symbol is missing, the panda stops reading at once. The answer is then No.",
-    "source": "b9e315b1"
+    "text": "Instead of “go to Trap” you can now choose “No” directly. “No” is a trap that is already built in. You find it in the list below the states.",
+    "source": "35ef7a7e"
   },
   "lessons/L39-nur-blueten/sections/0/paragraphs/1": {
-    "text": "So you do not need a trap any more. That saves states and clicks.",
-    "source": "5d13e9e9"
+    "text": "The difference: in your trap the panda still reads the word to the end. With “No” it stops at once. The answer is the same.",
+    "source": "cb5edf8c"
+  },
+  "lessons/L39-nur-blueten/sections/0/more/0": {
+    "text": "In the graph, “No” is a red dot, not a circle: it is not a state in which the panda reads on. Both automata above are equivalent – they say the same for every word.",
+    "source": "9dd013f7"
   },
   "lessons/L40-genau-zwei-blueten/title": {
     "text": "Bug hunt",
@@ -1096,8 +1096,8 @@
     "source": "9783942c"
   },
   "lessons/L44-nach-weiss-kein-rosa/sections/0/paragraphs/0": {
-    "text": "As in “Only bamboo”, a rule may be missing. Then the answer is a silent no.",
-    "source": "26d6674c"
+    "text": "As in “Only bamboo” you need no trap: a rule can say “No” right away.",
+    "source": "f7012696"
   },
   "lessons/L44-nach-weiss-kein-rosa/sections/0/paragraphs/1": {
     "text": "Think first: what does the panda have to remember? For each thing it remembers, you need a state.",
@@ -1404,8 +1404,8 @@
     "source": "2be64593"
   },
   "lessons/L63-gleich-oder-verschieden/sections/0/more/0": {
-    "text": "The two may look completely different. Perhaps one has a trap and the other a silent no.",
-    "source": "bb7fe2d9"
+    "text": "The two may look completely different. Perhaps one has a trap and the other says “No” right away.",
+    "source": "237b67e6"
   },
   "lessons/L63-gleich-oder-verschieden/sections/1/heading": {
     "text": "A word that makes a difference",

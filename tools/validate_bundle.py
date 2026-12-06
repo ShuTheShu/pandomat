@@ -25,11 +25,13 @@ SENSORS = ('rockFront', 'rockLeft', 'rockRight', 'bonsaiFront', 'onBlossom', 'bl
 # Answers per sensor; "Bambus?" (blossomKind) has three (PD-012).
 DOMAINS = {s: (True, False) for s in SENSORS}
 DOMAINS['blossomKind'] = ('none', 'pink', 'white')
-# Help stages of acceptors (PD-012): open end allowed / missing rule = silent no / complete to finish.
+# Stored stages of acceptors (ADR-133): `classic` is the level rule „Ohne Falle“, every other stage
+# „Mit Falle“ (PD-076). decide: an open end is an error; silent: a missing rule says „Nein“.
+WITH_TRAP = {'decide': True, 'silent': False}
 STAGES = {
-    'explicit': {'decide': True, 'silent': False},
-    'readsForward': {'decide': True, 'silent': False},
-    'acceptingStates': {'decide': False, 'silent': False},
+    'explicit': WITH_TRAP,
+    'readsForward': WITH_TRAP,
+    'acceptingStates': WITH_TRAP,
     'classic': {'decide': False, 'silent': True},
 }
 ACTIONS = ('move', 'turnLeft', 'turnRight', 'pickBlossom', 'placeBlossom')
@@ -542,7 +544,7 @@ def task_errors(lvl):
             errors.append('TASK_SPEC_MISMATCH')
         for program in task['programs']:
             errors += given_program_errors(lvl, program, must_run=True)
-            # Help stages 1-3: no open case, so every word gets two verdicts (ADR-099).
+            # „Mit Falle“: no open case, so every word gets two verdicts (ADR-099).
             spec = lvl.get('acceptor')
             if spec is not None and spec['stage'] != 'classic' and is_acceptor(program):
                 _, warns = validate_automaton(program, spec['alphabet'], spec['stage'])
@@ -712,7 +714,7 @@ def expected_answer(lvl, q):
 def acceptors_equivalent(a, b, alphabet, stage):
     """None if both acceptors give the same outcome on every word, else the shortest word with different
     outcomes, the first in alphabet order among those (ADR-099). A position is ('state', id),
-    ('sink', 'reject') for the silent no of stage 4 or ('sink', 'error') for a failed run; the search is
+    ('sink', 'reject') for „Nein“ „Ohne Falle“ (stage classic) or ('sink', 'error') for a failed run; the search is
     breadth-first over pairs of positions."""
     symbols = [s for s in WORD_SYMBOLS if s in alphabet]
 
@@ -1105,7 +1107,7 @@ def main():
             assert_true(normalize(res['world']) == normalize(exp['world']), f'{c["id"]}: world mismatch')
             n_runs += 1
 
-    # Acceptor golden cases (PD-012): runs per help stage and validation
+    # Acceptor golden cases (PD-012): runs per level rule and validation
     acc = read('fixtures/golden/acceptor-cases.json')
     assert_true(acc['format'] == 'pandomat-golden-acceptor-cases', 'acceptor cases format')
     for c in acc['cases']:

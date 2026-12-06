@@ -33,7 +33,7 @@ import {
   setMode,
   setOfferSplit,
   setRequired,
-  setStage,
+  setTrap,
   setStartProgram,
   setTaskChoice,
   setTaskProgram,
@@ -203,7 +203,9 @@ describe('acceptor levels (PD-012)', () => {
     const main = setMainWord(setWordExpected(added.level, 'w3', 'reject'), 'w3')
     expect(main.acceptor?.words[0]).toEqual({ id: 'w3', word: ['pink', 'none'], expected: 'reject' })
     expect(removeWord(main, 'w3').acceptor?.words).toHaveLength(2)
-    expect(levelSemantics(setStage(main, 'classic'))).not.toBe(levelSemantics(main))
+    expect(levelSemantics(setTrap(main, 'optional'))).not.toBe(levelSemantics(main))
+    expect(setTrap(main, 'optional').acceptor?.stage).toBe('classic')
+    expect(setTrap(main, 'required').acceptor?.stage).toBe('explicit')
   })
 
   it('completes all words up to a length without duplicates', () => {
@@ -580,7 +582,7 @@ describe('acceptor level words and kind (PD-012)', () => {
     expect(() => setWordExpected(base, 'w1', 'reject')).toThrow('not an acceptor level')
     expect(() => setMainWord(base, 'w1')).toThrow('not an acceptor level')
     expect(() => setAlphabet(base, ['pink'])).toThrow('not an acceptor level')
-    expect(() => setStage(base, 'classic')).toThrow('not an acceptor level')
+    expect(() => setTrap(base, 'optional')).toThrow('not an acceptor level')
     expect(() => addWordsUpTo(base, 1, () => 'x')).toThrow('not an acceptor level')
   })
 

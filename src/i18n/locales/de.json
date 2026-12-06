@@ -261,7 +261,7 @@
     },
     "ACCEPTOR_SPEC_MISMATCH": {
       "title": "Angaben zur Sprache passen nicht",
-      "detail": "Ein Akzeptor-Level braucht Alphabet, Hilfestufe und Beispielwörter. Andere Level haben das nicht."
+      "detail": "Ein Akzeptor-Level braucht Alphabet, „Nein sagen“ und Beispielwörter. Andere Level haben das nicht."
     },
     "DUPLICATE_WORD": {
       "title": "Wort doppelt",
@@ -543,8 +543,7 @@
     "stateDetails": "Zustand ansehen",
     "ruleDetails": "Regel ansehen",
     "selectHint": "Wähle einen Zustand oder eine Regel aus, um sie genauer anzusehen.",
-    "cellText": "{cell}: {value}",
-    "notAccepting": "kein Ja-Zustand"
+    "cellText": "{cell}: {value}"
   },
   "sandbox": {
     "heading": "Sandbox",
@@ -1047,10 +1046,8 @@
     "displayHeading": "Darstellung",
     "reduceMotion": "Bewegung reduzieren",
     "reduceMotionHelp": "Schaltet Animationen ab: Der Panda springt dann direkt ins nächste Feld, Hinweise erscheinen ohne Einblenden. Die Systemeinstellung „Bewegung reduzieren“ wird ohnehin beachtet.",
-    "rulesLegend": "Regeln eines Akzeptors",
-    "rulesLong": "Ausführlich: wie die Tabelle aller Programme, eine Zeile pro Regel",
-    "rulesShort": "Kurz: eine Karte pro Zustand, bei jedem Zeichen nur der Folgezustand",
-    "rulesHelp": "Über der Tabelle kannst du jederzeit umschalten. Beide Ansichten zeigen dieselben Regeln.",
+    "rulesLegend": "Ansichten der Akzeptor-Regeln",
+    "rulesHelp": "Über der Tabelle schaltest du zwischen den Ansichten um. Alle zeigen dieselben Regeln. Eine Ansicht bleibt immer an. Im Lernpfad kommen „Mit Zeichen“ und „Kurz“ nach und nach dazu.",
     "outfit": {
       "heading": "Dein Panda",
       "intro": "Such dir aus, wie dein Panda aussieht:",
@@ -1086,7 +1083,12 @@
       "note": "Gilt für dieses Gerät. Ab „Bis zu drei Formen je Level“ stehen Felsen und Bonsais auch seitenverkehrt."
     },
     "glossaryHeading": "Lexikon",
-    "glossaryIntro": "Die wichtigsten Begriffe aus Pandomat, kurz erklärt. Im Lernpfad erscheinen sie unter „Neu in diesem Level“, sobald du sie brauchst."
+    "glossaryIntro": "Die wichtigsten Begriffe aus Pandomat, kurz erklärt. Im Lernpfad erscheinen sie unter „Neu in diesem Level“, sobald du sie brauchst.",
+    "rulesView": {
+      "sensors": "„Mit Sensoren“: wie die Tabelle aller Programme, mit „Auf Bambus“ und „Felsen vorne“",
+      "symbols": "„Mit Zeichen“: eine Zeile pro Zeichen, vorwärts geht es von selbst",
+      "short": "„Kurz“: eine Karte pro Zustand, bei jedem Zeichen nur der Folgezustand"
+    }
   },
   "storage": {
     "indicator": {
@@ -1129,10 +1131,7 @@
       "accept": "Ja",
       "reject": "Nein"
     },
-    "readMove": "vorwärts,",
     "readMoveHint": "Beim Lesen geht der Panda immer ein Feld weiter. Das passiert von selbst.",
-    "acceptingState": "Ja-Zustand",
-    "yesBadge": "Ja",
     "selectHint": "Wähle einen Zustand oder einen Pfeil, um seine Regeln zu bearbeiten.",
     "end": {
       "open": "? noch offen",
@@ -1148,23 +1147,15 @@
       "startFor": "„{state}“ ist der Start",
       "goTo": "weiter mit {state}",
       "missing": "– fehlt noch",
-      "noRule": "– keine Regel",
-      "silentNo": "→ Nein (keine Regel)",
       "readRuleEnd": "So liest du einen Zustand: Steht der Panda in diesem Zustand auf einem Zeichen, geht er weiter mit dem gewählten Zustand. Ist das Wort zu Ende, gilt, was beim Wortende steht.",
-      "readRuleMark": "So liest du einen Zustand: Steht der Panda in diesem Zustand auf einem Zeichen, geht er weiter mit dem gewählten Zustand. Endet das Wort in einem Ja-Zustand, sagt der Automat Ja.",
-      "acceptingFor": "„{state}“ ist ein Ja-Zustand"
+      "no": "✕ Nein (sofort)",
+      "noSeparator": "──────────"
     },
     "trap": {
       "needed": "Noch ohne Regel: {n}. Eine Falle fängt alle diese Fälle auf.",
-      "optional": "Ohne Regel: {n}. Hier heißt das still Nein. Eine Falle macht es sichtbar.",
       "add": "Fangzustand ergänzen"
     },
-    "moreHelp": "Mehr Hilfe anzeigen",
     "layout": {
-      "label": "Regeln anzeigen",
-      "long": "Ausführlich",
-      "short": "Kurz",
-      "makeStandard": "Als Standard verwenden",
       "sensor": "Sensor: „Zeichen“ – steht fest",
       "sensors": "Sensoren: {sensors} – stehen fest",
       "noAction": "keine",
@@ -1174,9 +1165,9 @@
     },
     "graph": {
       "endToggle": "Wortende in „{state}“: {value}. Umschalten",
-      "silentNo": "ohne Regel: {symbols} → Nein",
       "edge": "Pfeil bei {symbols}",
-      "readMove": "vorwärts"
+      "no": "Nein",
+      "noEdge": "Pfeil bei {symbols} zu Nein"
     },
     "emptyWordShort": "leeres Wort",
     "wordBar": {
@@ -1204,13 +1195,11 @@
       "belongs": "Dieses Wort gehört zur Sprache.",
       "notBelongs": "Dieses Wort gehört nicht zur Sprache.",
       "says": "Dein Automat sagt: {verdict}.",
-      "silentNo": "Für ein Zeichen fehlte die Regel, darum stand das Nein fest."
+      "silentNo": "Eine Regel sagte Nein, darum stand die Antwort sofort fest."
     },
     "debugger": {
       "endRule": "Wort zu Ende. In „{state}“ gilt: {verdict}.",
-      "acceptingState": "Wort zu Ende. „{state}“ ist ein Ja-Zustand, also: Ja.",
-      "notAccepting": "Wort zu Ende. „{state}“ ist kein Ja-Zustand, also: Nein.",
-      "noRule": "In „{state}“ gibt es keine Regel für „{symbol}“. Also: Nein.",
+      "noRule": "In „{state}“ bei „{symbol}“: Regel sagt Nein. Das Wort gehört nicht dazu, der Rest wird nicht mehr gelesen.",
       "symbol": "Zeichen: {symbol}"
     },
     "openCases": {
@@ -1220,32 +1209,11 @@
       "heading": "Alle Beispielwörter",
       "passedCount": "{passed} von {total} Wörtern richtig beurteilt."
     },
-    "newStage": {
-      "heading": "Neu in diesem Level",
-      "lessonHeading": "Neue Hilfestufe in der Tabelle",
-      "explicit": "Jetzt antwortet der Automat selbst. Jede Regel zeigt „vorwärts“. Jeder Zustand sagt, was am Wortende gilt: Ja oder Nein.",
-      "readsForward": "Beim Lesen geht der Panda immer vorwärts. Darum steht „vorwärts“ nicht mehr bei den Regeln. Es passiert trotzdem. Statt der Sensoren steht in jeder Regel nur noch das Zeichen.",
-      "acceptingStates": "Aus „Ende: Ja“ wird ein Ja-Zustand mit doppeltem Rand. Zustände ohne Markierung sagen am Wortende Nein.",
-      "classic": "Du darfst Regeln weglassen. Fehlt eine Regel, steht das Nein sofort fest. Die Falle brauchst du dann nicht mehr.",
-      "example": {
-        "withMove": "Bambus → vorwärts, weiter mit B",
-        "withoutMove": "Bambus → weiter mit B",
-        "trap": "Lücke → weiter mit Falle",
-        "state": "gerade"
-      }
-    },
-    "stage": {
-      "explicit": "Hilfestufe 1: Alles sichtbar",
-      "readsForward": "Hilfestufe 2: Lesen heißt vorwärts",
-      "acceptingStates": "Hilfestufe 3: Ja-Zustände",
-      "classic": "Hilfestufe 4: Klassischer DEA"
-    },
     "editor": {
       "heading": "Sprache und Beispielwörter",
       "alphabet": "Zeichen im Beet",
       "alphabetBlossom": "Lücke und Bambus",
       "alphabetColours": "Lücke, grün und golden",
-      "stage": "Hilfestufe",
       "notation": "Schreibweise der Sprache (nur zur Anzeige)",
       "wordsHeading": "Beispielwörter ({count} von höchstens {max})",
       "expectedFor": "Erwartetes Urteil für Wort {n}",
@@ -1267,6 +1235,37 @@
       "bed": "Beet",
       "newMealy": "Neues Programm mit Garten",
       "newAcceptor": "Neuer Akzeptor mit Wort"
+    },
+    "views": {
+      "label": "Regeln anzeigen",
+      "sensors": "Mit Sensoren",
+      "symbols": "Mit Zeichen",
+      "short": "Kurz",
+      "new": "neu",
+      "more": "Mehr zu den Ansichten",
+      "hide": "„{view}“ ausblenden",
+      "hideNote": "Wieder einblenden kannst du sie in den Einstellungen unter „Darstellung“.",
+      "inviteTitle": "Neu: „{view}“.",
+      "invite": {
+        "sensors": "Dieselben Regeln mit den Sensoren „Auf Bambus“ und „Felsen vorne“, wie bei allen Programmen.",
+        "symbols": "Dieselben Regeln, kürzer: Statt der Sensoren steht nur das Zeichen da. Vorwärts geht es von selbst.",
+        "short": "Dieselben Regeln, noch kürzer: eine Karte pro Zustand, bei jedem Zeichen nur der Folgezustand."
+      },
+      "tryIt": "Ausprobieren",
+      "later": "Später"
+    },
+    "rule": {
+      "label": "Nein sagen",
+      "required": "Mit Falle",
+      "optional": "Ohne Falle („Nein“ als Folgezustand)"
+    },
+    "news": {
+      "heading": "Neu in diesem Level",
+      "lessonHeading": "Neu in der Tabelle",
+      "symbols": "Neue Ansicht „Mit Zeichen“: Jede Regel nennt nur das Zeichen. Vorwärts geht es von selbst. Du findest sie über der Tabelle bei „Regeln anzeigen“.",
+      "short": "Neue Ansicht „Kurz“: eine Karte pro Zustand, bei jedem Zeichen nur der Folgezustand. Du findest sie über der Tabelle bei „Regeln anzeigen“.",
+      "optional": "Ohne Falle: Als Folgezustand kannst du jetzt „✕ Nein (sofort)“ wählen. Dann hört der Panda sofort auf zu lesen, und die Antwort ist Nein.",
+      "required": "Mit Falle: Hier gibt es „Nein“ nicht als Folgezustand. Für ein Nein brauchst du wieder eine Falle, und jede Regel muss ausgefüllt sein."
     }
   },
   "acceptorHelp": {
@@ -1274,19 +1273,17 @@
     "intro": "Ein Akzeptor liest ein Wort im Beet, Feld für Feld. Am Ende sagt er Ja oder Nein: Gehört das Wort zur Sprache?",
     "readHeading": "Lesen – ein Zeichen pro Schritt",
     "readWhat": "In jedem Schritt liest der Panda das Zeichen unter sich und geht ein Feld weiter. Sein Zustand merkt sich, was er bisher gelesen hat.",
-    "stageHeading": "Das zeigt dir diese Aufgabe",
-    "stage": {
-      "explicit": "Jede Regel zeigt „vorwärts“, denn beim Lesen geht der Panda immer weiter. Überlege für jeden Zustand: Was gilt, wenn das Wort jetzt endet? Wähle Ende: Ja oder Ende: Nein.",
-      "readsForward": "„Vorwärts“ steht nicht mehr da, es passiert trotzdem bei jedem Schritt. Jeder Zustand braucht weiter eine Wortende-Regel: Ja oder Nein.",
-      "acceptingStates": "Statt „Ende: Ja“ markierst du Ja-Zustände. Im Graph haben sie einen doppelten Rand. Endet das Wort in einem anderen Zustand, heißt es Nein.",
-      "classic": "Du darfst Regeln weglassen. Fehlt eine Regel, steht die Antwort sofort fest: Nein. Eine Falle musst du dann nicht mehr bauen."
-    },
     "stepState": "Lege mit „Zustand hinzufügen“ einen Zustand für jede Sache an, die sich der Panda merken muss.",
     "stepCells": "Wähle in jedem Zustand für jedes Zeichen, mit welchem Zustand es weitergeht.",
     "stepEnd": "Lege bei „bei Wortende“ fest, was gilt, wenn das Wort in diesem Zustand endet.",
     "stepTest": "Teste ein Beispielwort und gehe mit „Einzelschritt“ Zeichen für Zeichen durch.",
     "graphStepConnect": "Ziehe vom Punkt am Rand eines Zustands zu einem anderen Zustand. So entsteht ein Pfeil für ein Zeichen.",
-    "graphStepEdit": "Klicke auf einen Zustand. Rechts wählst du für jedes Zeichen den nächsten Zustand und das Wortende."
+    "graphStepEdit": "Klicke auf einen Zustand. Rechts wählst du für jedes Zeichen den nächsten Zustand und das Wortende.",
+    "ruleHeading": "Das gilt in dieser Aufgabe",
+    "trap": {
+      "required": "Mit Falle: Jede Regel braucht einen Folgezustand, und jeder Zustand sagt am Wortende Ja oder Nein. Steht ein Nein schon vor dem Wortende fest, baust du eine Falle.",
+      "optional": "Ohne Falle: Als Folgezustand kannst du „✕ Nein (sofort)“ wählen. Dann hört der Panda sofort auf zu lesen, und die Antwort ist Nein. Eine Falle brauchst du nicht."
+    }
   },
   "guide": {
     "newState": "Zustand {n}",
@@ -1403,7 +1400,7 @@
     "optionalNoteTutorialNoDemo": "Die Anleitung ist freiwillig. Du kannst sie im Level jederzeit ausblenden und wieder zeigen.",
     "helpNote": "Kommst du nicht weiter? Im Level hilft dir jederzeit der Knopf „Hilfe“: mit der Aufgabe in anderen Worten, mit Tipps oder mit dem nächsten Schritt.",
     "newTerms": "Neu: {terms}",
-    "newStage": "Neue Hilfestufe",
+    "newStage": "Neu in diesem Level",
     "missions": "Aufgaben zu dieser Einführung",
     "missionsDone": "Alle Aufgaben geschafft – diese Einführung ist im Lernbuch jetzt golden.",
     "playLabel": "Probier es aus: Steuere den Panda",
@@ -1431,9 +1428,7 @@
       "layoutsCaption": "Dieselben Regeln, zweimal aufgeschrieben. Hier sind es nur Bilder.",
       "layoutsState": "Suchen",
       "layoutsFound": "Gefunden",
-      "sensorsToSymbolCaption": "Derselbe Zustand, bisher und ab jetzt. Hier sind es nur Bilder.",
-      "before": "Bisher",
-      "now": "Ab jetzt",
+      "sensorsToSymbolCaption": "Derselbe Zustand in beiden Ansichten. Hier sind es nur Bilder.",
       "symbolCount_one": "{count} Zeichen",
       "symbolCount_other": "{count} Zeichen",
       "controlName": "„{name}“",
@@ -1452,6 +1447,14 @@
         "east": "schaut nach rechts",
         "south": "schaut nach unten",
         "west": "schaut nach links"
+      },
+      "noTrap": {
+        "caption": "Dieselbe Sprache zweimal gebaut. Hier sind es nur Bilder.",
+        "with": "Mit Falle",
+        "without": "Ohne Falle",
+        "good": "Gut",
+        "trap": "Falle",
+        "stateColumn": "Zustand"
       }
     }
   },

@@ -297,10 +297,10 @@ describe('device and profile stores', () => {
     const hooks = await fresh()
     expect(hooks.motion()).toBe(hooks.motion())
     expect(hooks.outfit()).toBe(hooks.outfit())
-    expect(hooks.acceptorHelp()).toBe(hooks.acceptorHelp())
+    expect(hooks.ruleViews()).toBe(hooks.ruleViews())
     expect(hooks.onboarding()).toBe(hooks.onboarding())
     const { result } = renderHook(() => ({
-      moreHelp: hooks.useAcceptorHelp((s) => s.moreHelp),
+      view: hooks.useRuleViews((s) => s.chosen),
       onboarding: hooks.useOnboarding((s) => s.active),
       completed: hooks.useProgress((s) => Object.keys(s.entries).length),
       reduceMotion: hooks.useMotion((s) => s.reduceMotion),
@@ -309,7 +309,7 @@ describe('device and profile stores', () => {
       profiles: hooks.useProfiles((s) => s.profiles.length),
     }))
     expect(result.current).toEqual({
-      moreHelp: false,
+      view: undefined,
       onboarding: true,
       completed: 0,
       reduceMotion: false,
@@ -318,7 +318,7 @@ describe('device and profile stores', () => {
       profiles: 1,
     })
     act(() => {
-      hooks.acceptorHelp().getState().setMoreHelp(true)
+      hooks.ruleViews().getState().choose('short')
       hooks.onboarding().getState().finish()
       hooks.progress().getState().markCompleted(L01.id, L01.revision)
       hooks.motion().getState().setReduceMotion(true)
@@ -326,7 +326,7 @@ describe('device and profile stores', () => {
       hooks.profiles().getState().create('Lena')
     })
     expect(result.current).toEqual({
-      moreHelp: true,
+      view: 'short',
       onboarding: false,
       completed: 1,
       reduceMotion: true,

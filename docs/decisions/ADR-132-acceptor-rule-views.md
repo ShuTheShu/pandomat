@@ -1,6 +1,6 @@
 # ADR-132: Acceptor rules in two views, chosen in the acceptor help store
 
-**Status:** Accepted (2026-12-05; project owner, PD-073)  
+**Status:** Accepted (2026-12-05; project owner, PD-073), amended by [ADR-133](ADR-133-acceptor-views-and-level-rule.md) (2026-12-06): three views in `state/rule-views.ts`, no standard, no help stages.  
 **Applies to:** Pandomat v1
 
 ## Context
@@ -32,3 +32,4 @@ Testers without a computing background found the first acceptor rules confusing:
 ## History
 - 2026-12-05: written with PD-073 after tester feedback on chapter 9.
 - 2026-12-06: „Ausführlich“ with the sensors „Auf Bambus“ and „Felsen vorne“ in help stage 1 (PD-075); `sensorRules` in `acceptorRules`, `showSensors` in `acceptorView`, the lesson figure `sensorsToSymbol`.
+- 2026-12-06: amended by ADR-133 (PD-076): „Mit Sensoren“, „Mit Zeichen“ and „Kurz“ in a profile store `state/rule-views.ts`; `state/acceptor-help.ts`, the standard and „Als Standard verwenden“ removed.

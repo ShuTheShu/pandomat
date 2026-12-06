@@ -1,4 +1,4 @@
-// „Sprache und Beispielwörter“ of an acceptor level (PD-012, concept §5.6): alphabet, help stage,
+// „Sprache und Beispielwörter“ of an acceptor level (PD-012, concept §5.6): alphabet, level rule,
 // notation and the example words with their expected verdicts.
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { useState } from 'react'
@@ -109,7 +109,7 @@ describe('WordsEditor: example words (PD-012)', () => {
   })
 })
 
-describe('WordsEditor: alphabet, help stage and notation', () => {
+describe('WordsEditor: alphabet, level rule and notation', () => {
   it('with two colours the symbols are „grün“ and „golden“ and words are generated up to length 3', () => {
     const { state } = renderWords(acceptorLevel)
     const upTo = screen.getByRole('combobox', { name: 'Alle Wörter bis Länge' })
@@ -138,17 +138,19 @@ describe('WordsEditor: alphabet, help stage and notation', () => {
     expect(state.level.acceptor?.alphabet).toEqual(['none', 'pink'])
   })
 
-  it('sets the help stage and the notation of the language', () => {
+  it('sets the level rule and the notation of the language', () => {
     const { state } = renderWords(acceptorLevel)
-    const stage = screen.getByRole('combobox', { name: 'Hilfestufe' })
-    expect([...stage.querySelectorAll('option')].map((o) => o.textContent)).toEqual([
-      'Hilfestufe 1: Alles sichtbar',
-      'Hilfestufe 2: Lesen heißt vorwärts',
-      'Hilfestufe 3: Ja-Zustände',
-      'Hilfestufe 4: Klassischer DEA',
+    const rule = screen.getByRole('combobox', { name: 'Nein sagen' })
+    expect([...rule.querySelectorAll('option')].map((o) => o.textContent)).toEqual([
+      'Mit Falle',
+      'Ohne Falle („Nein“ als Folgezustand)',
     ])
-    fireEvent.change(stage, { target: { value: 'classic' } })
+    expect(rule).toHaveValue('required')
+    // „Ohne Falle“ is stored as the stage „classic“ (ADR-133).
+    fireEvent.change(rule, { target: { value: 'optional' } })
     expect(state.level.acceptor?.stage).toBe('classic')
+    fireEvent.change(rule, { target: { value: 'required' } })
+    expect(state.level.acceptor?.stage).toBe('explicit')
     const notation = screen.getByRole('textbox', { name: 'Schreibweise der Sprache (nur zur Anzeige)' })
     fireEvent.change(notation, { target: { value: ' Bambus* ' } })
     fireEvent.keyDown(notation, { key: 'Enter' })

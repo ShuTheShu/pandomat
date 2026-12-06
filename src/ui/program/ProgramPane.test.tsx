@@ -6,7 +6,8 @@ import type { AcceptorContext } from '../../core/acceptor'
 import type { Automaton, EditLocks, World } from '../../core/types'
 import { createWorld } from '../../core/world-commands'
 import { commit, createDocumentHistory } from '../../state/document-history'
-import { acceptorHelp, type ProgramEditorStoreApi } from '../../state/hooks'
+import { ruleViews, type ProgramEditorStoreApi } from '../../state/hooks'
+import type { RuleView } from '../../state/rule-views'
 import { resetProgramHelpSeen } from '../../state/program-help'
 import {
   createProgramEditorStore,
@@ -67,7 +68,7 @@ interface PaneOptions {
   readonly showHelp?: boolean
   readonly helpAtStart?: boolean
   readonly world?: World
-  readonly ruleViews?: boolean
+  readonly views?: readonly RuleView[]
 }
 
 function renderStore(store: ProgramEditorStoreApi, options: PaneOptions = {}) {
@@ -85,7 +86,7 @@ function renderStore(store: ProgramEditorStoreApi, options: PaneOptions = {}) {
       example={options.example ?? false}
       showHelp={options.showHelp ?? false}
       helpAtStart={options.helpAtStart ?? true}
-      ruleViews={options.ruleViews ?? true}
+      {...(options.views === undefined ? {} : { views: options.views })}
     />,
   )
   return { ...view, simulation }
@@ -250,78 +251,86 @@ describe('program pane: help (ADR-044, ADR-048)', () => {
   })
 
   it('an acceptor gets the acceptor help', () => {
-    const context: AcceptorContext = { alphabet: ['none', 'pink'], stage: 'explicit' }
+    const context: AcceptorContext = { alphabet: ['none', 'pink'], trap: 'optional' }
     renderStore(createProgramEditorStore(initialProgramEditorState(context)), { showHelp: true })
     expect(screen.getByText('Hilfe: So baust du einen Akzeptor')).toBeVisible()
+    expect(screen.getByText(/^Ohne Falle: Als Folgezustand kannst du/)).toBeInTheDocument()
     expect(screen.queryByText('Hilfe: So baust du ein Programm')).toBeNull()
   })
 })
 
-describe('program pane: acceptors (PD-012)', () => {
+describe('program pane: acceptors and the views of their rules (PD-012, PD-076)', () => {
+  const acceptor = (trap: 'required' | 'optional' = 'required') =>
+    createProgramEditorStore(initialProgramEditorState({ alphabet: ['none', 'pink'], trap }))
+  const group = () => screen.getByRole('group', { name: 'Regeln anzeigen' })
+  const viewButton = (name: string) => within(group()).getByRole('button', { name: new RegExp(`^${name}`) })
+
   afterEach(() => {
     act(() => {
-      acceptorHelp().getState().setMoreHelp(false)
-      acceptorHelp().getState().setStandardLayout('long')
+      ruleViews().setState({ chosen: undefined, hidden: [], tried: [], later: [] })
     })
     localStorage.clear()
   })
 
-  it('„Regeln anzeigen“ switches between „Ausführlich“ and „Kurz“; „Als Standard verwenden“ keeps it (PD-073)', () => {
-    renderStore(
-      createProgramEditorStore(initialProgramEditorState({ alphabet: ['none', 'pink'], stage: 'explicit' })),
-    )
-    const group = screen.getByRole('group', { name: 'Regeln anzeigen' })
-    const long = within(group).getByRole('button', { name: 'Ausführlich' })
-    const short = within(group).getByRole('button', { name: 'Kurz' })
-    // „Ausführlich“ is the standard: a table of rules per state, no „Als Standard verwenden“.
-    expect(long).toHaveAttribute('aria-pressed', 'true')
-    expect(screen.getByRole('table', { name: 'Regeln von „Zustand 1“' })).toBeInTheDocument()
-    expect(within(group).queryByRole('button', { name: 'Als Standard verwenden' })).toBeNull()
-    fireEvent.click(short)
-    expect(short).toHaveAttribute('aria-pressed', 'true')
-    expect(screen.queryByRole('table')).toBeNull()
-    expect(screen.getByText('bei Lücke')).toBeInTheDocument()
-    fireEvent.click(within(group).getByRole('button', { name: 'Als Standard verwenden' }))
-    expect(acceptorHelp().getState().standardLayout).toBe('short')
-    expect(within(group).queryByRole('button', { name: 'Als Standard verwenden' })).toBeNull()
-  })
-
-  it('before the level that introduces „Kurz“ the rules are written out in full, without a switch', () => {
-    act(() => {
-      acceptorHelp().getState().setStandardLayout('short')
-    })
-    renderStore(
-      createProgramEditorStore(initialProgramEditorState({ alphabet: ['none', 'pink'], stage: 'explicit' })),
-      { ruleViews: false },
-    )
-    expect(screen.queryByRole('group', { name: 'Regeln anzeigen' })).toBeNull()
-    expect(screen.getByRole('table', { name: 'Regeln von „Zustand 1“' })).toBeInTheDocument()
-  })
-
-  it('shows the acceptor table; help stage 1 has no „Mehr Hilfe anzeigen“', () => {
-    renderStore(
-      createProgramEditorStore(initialProgramEditorState({ alphabet: ['none', 'pink'], stage: 'explicit' })),
-    )
+  it('starts „Mit Sensoren“; the other views carry „neu“ until tried, and the choice sticks', () => {
+    const { unmount } = renderStore(acceptor())
     expect(screen.getByRole('list', { name: 'Regeln deines Akzeptors' })).toBeInTheDocument()
-    expect(screen.queryByRole('checkbox', { name: 'Mehr Hilfe anzeigen' })).toBeNull()
+    expect(viewButton('Mit Sensoren')).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('columnheader', { name: 'Auf Bambus' })).toBeInTheDocument()
+    expect(viewButton('Mit Zeichen')).toHaveTextContent('Mit Zeichenneu')
+    expect(viewButton('Kurz')).toHaveTextContent('Kurzneu')
+    fireEvent.click(viewButton('Mit Zeichen'))
+    expect(viewButton('Mit Zeichen')).toHaveAttribute('aria-pressed', 'true')
+    expect(viewButton('Mit Zeichen')).toHaveTextContent(/^Mit Zeichen$/)
+    expect(screen.getByRole('columnheader', { name: 'Zeichen' })).toBeInTheDocument()
+    fireEvent.click(viewButton('Kurz'))
+    expect(screen.queryByRole('table')).toBeNull()
+    expect(screen.getAllByText('bei Lücke').length).toBeGreaterThan(0)
+    expect(ruleViews().getState()).toMatchObject({ chosen: 'short', tried: ['symbols', 'short'] })
+    expect(localStorage.getItem('pandomat:acceptor-view')).toBe('short')
+    unmount()
+    // Another acceptor of the profile shows the view last chosen.
+    renderStore(acceptor())
+    expect(viewButton('Kurz')).toHaveAttribute('aria-pressed', 'true')
   })
 
-  it('„Mehr Hilfe anzeigen“ adds the end-of-word rule to a later help stage, as a profile setting', () => {
-    const store = createProgramEditorStore(
-      initialProgramEditorState({ alphabet: ['none', 'pink'], stage: 'classic' }),
-    )
-    renderStore(store)
-    // Help stage 4 marks Ja-Zustände; the end of the word is not a rule there.
-    expect(screen.getByRole('checkbox', { name: '„Zustand 1“ ist ein Ja-Zustand' })).toBeInTheDocument()
-    expect(screen.queryByLabelText('Am Wortende in „Zustand 1“')).toBeNull()
-    const more = screen.getByRole('checkbox', { name: 'Mehr Hilfe anzeigen' })
-    expect(more).not.toBeChecked()
-    fireEvent.click(more)
-    expect(acceptorHelp().getState().moreHelp).toBe(true)
-    expect(screen.getByLabelText('Am Wortende in „Zustand 1“')).toHaveValue('no')
+  it('the panda invites to try a new view; „Später“ hides the invitation, „neu“ stays', () => {
+    renderStore(acceptor(), { views: ['sensors', 'symbols'] })
+    const invitation = () => screen.queryByRole('complementary', { name: 'Neu: „Mit Zeichen“.' })
+    expect(invitation()).toBeVisible()
+    // A new view is never chosen by force.
+    expect(viewButton('Mit Sensoren')).toHaveAttribute('aria-pressed', 'true')
+    fireEvent.click(screen.getByRole('button', { name: 'Später' }))
+    expect(invitation()).toBeNull()
+    expect(viewButton('Mit Zeichen')).toHaveTextContent('neu')
+    act(() => {
+      ruleViews().setState({ later: [] })
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Ausprobieren' }))
+    expect(viewButton('Mit Zeichen')).toHaveAttribute('aria-pressed', 'true')
+    expect(invitation()).toBeNull()
+  })
+
+  it('„⋯“ hides the current view; with one view left the whole switch disappears', () => {
+    renderStore(acceptor(), { views: ['sensors', 'symbols'] })
+    fireEvent.click(screen.getByTitle('Mehr zu den Ansichten'))
     expect(
-      screen.getByText('Ohne Regel: 2. Hier heißt das still Nein. Eine Falle macht es sichtbar.'),
-    ).toBeVisible()
+      screen.getByText('Wieder einblenden kannst du sie in den Einstellungen unter „Darstellung“.'),
+    ).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: '„Mit Sensoren“ ausblenden' }))
+    expect(ruleViews().getState().hidden).toEqual(['sensors'])
+    expect(screen.queryByRole('group', { name: 'Regeln anzeigen' })).toBeNull()
+    expect(screen.getByRole('columnheader', { name: 'Zeichen' })).toBeInTheDocument()
+  })
+
+  it('one view offered: no switch; a level that offers only hidden views shows its newest one', () => {
+    act(() => {
+      ruleViews().getState().choose('short')
+      ruleViews().getState().hide('sensors')
+    })
+    renderStore(acceptor(), { views: ['sensors'] })
+    expect(screen.queryByRole('group', { name: 'Regeln anzeigen' })).toBeNull()
+    expect(screen.getByRole('columnheader', { name: 'Felsen vorne' })).toBeInTheDocument()
   })
 })
 

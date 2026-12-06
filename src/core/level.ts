@@ -1,5 +1,5 @@
 // Level validation and success criteria (level-and-project-model.md §2, PD-005, diagnostics §5).
-import { normalizeAlphabet, wordKey, wordWorld, type AcceptorContext } from './acceptor'
+import { normalizeAlphabet, trapOfStage, wordKey, wordWorld, type AcceptorContext } from './acceptor'
 import {
   automatonStructureErrors,
   isAcceptor,
@@ -122,10 +122,10 @@ export function programRulesOf(level: Pick<Level, 'maxActionsPerRule' | 'allowed
   }
 }
 
-/** Alphabet and help stage of an acceptor level; undefined for other levels. */
+/** Alphabet and level rule of an acceptor level; undefined for other levels. */
 export function acceptorContextOf(level: Pick<Level, 'acceptor'>): AcceptorContext | undefined {
   const spec = level.acceptor
-  return spec === undefined ? undefined : { alphabet: spec.alphabet, stage: spec.stage }
+  return spec === undefined ? undefined : { alphabet: spec.alphabet, trap: trapOfStage(spec.stage) }
 }
 
 /** Example words of an acceptor level (PD-012, concept §4.1). */
@@ -277,7 +277,7 @@ function taskDiagnostics(level: Level): Diagnostic[] {
     const context = acceptorContextOf(level)
     for (const [i, program] of task.programs.entries()) {
       errors.push(...givenProgramErrors(level, `programs.${String(i)}`, program, true))
-      // Help stages 1-3: a missing rule or undecided end gives no verdict, so a shortest
+      // „Mit Falle“: a missing rule or undecided end gives no verdict, so a shortest
       // distinguishing word could have only one; both acceptors must be complete (ADR-099).
       if (context !== undefined && isAcceptor(program) && openCasesOf(program, context).length > 0)
         errors.push(mismatch(`programs.${String(i)}.incomplete`))

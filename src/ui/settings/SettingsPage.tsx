@@ -1,23 +1,24 @@
 // "Einstellungen und Hilfe" (security-and-recovery.md, ADR-026): storage status and data-safety
 // notice, full backup export/import, quarantined records, restarting the introduction.
 import { levelMode } from '../../core/types'
-import { formatDateTime, t, tPlural } from '../../i18n'
+import { formatDateTime, t, tPlural, type MessageKey } from '../../i18n'
 import { GLOSSARY } from '../../state/learn-path'
 import { saveRawJson, clearQuarantine, canKeepVersions } from '../../state/files'
 import { AppVersion } from '../AppVersion'
 import { exportBackup } from '../backup-export'
 import {
-  acceptorHelp,
   motion,
   navigationStore,
   onboarding,
-  useAcceptorHelp,
+  ruleViews,
   useAppUpdate,
   useLevelLibrary,
   useMotion,
   useProfiles,
+  useRuleViews,
   useStorage,
 } from '../../state/hooks'
+import { RULE_VIEWS, type RuleView } from '../../state/rule-views'
 import type { StorageMode } from '../../state/storage'
 import { ImportFlow } from '../files/ImportFlow'
 import { profileName, ProfilesSection, ResetSection } from './ProfilesSection'
@@ -34,6 +35,12 @@ const MODE_TEXT = {
   memory: 'settings.mode.memory',
 } as const satisfies Record<StorageMode, `settings.mode.${StorageMode}`>
 
+const VIEW_SETTING = {
+  sensors: 'settings.rulesView.sensors',
+  symbols: 'settings.rulesView.symbols',
+  short: 'settings.rulesView.short',
+} as const satisfies Record<RuleView, MessageKey>
+
 export function SettingsPage() {
   const mode = useStorage((s) => s.mode)
   const persisted = useStorage((s) => s.persisted)
@@ -41,7 +48,7 @@ export function SettingsPage() {
   const quarantine = useStorage((s) => s.quarantine)
   const offlineReady = useAppUpdate((s) => s.offlineReady)
   const reduceMotion = useMotion((s) => s.reduceMotion)
-  const rulesLayout = useAcceptorHelp((s) => s.standardLayout)
+  const hiddenViews = useRuleViews((s) => s.hidden)
   const activeName = useProfiles((s) => {
     const index = s.profiles.findIndex((p) => p.id === s.activeId)
     const active = s.profiles[index]
@@ -148,22 +155,27 @@ export function SettingsPage() {
           <span>{t('settings.reduceMotion')}</span>
         </label>
         <p className="muted">{t('settings.reduceMotionHelp')}</p>
-        {/* PD-073: the standard view of acceptor rules; switching above the table keeps it. */}
+        {/* PD-076: the views of acceptor rules; hidden ones come back only here, one always stays. */}
         <fieldset className="settings-choice">
           <legend>{t('settings.rulesLegend')}</legend>
-          {(['long', 'short'] as const).map((layout) => (
-            <label key={layout} className="check-chip">
-              <input
-                type="radio"
-                name="rules-layout"
-                checked={rulesLayout === layout}
-                onChange={() => {
-                  acceptorHelp().getState().setStandardLayout(layout)
-                }}
-              />
-              <span>{t(layout === 'long' ? 'settings.rulesLong' : 'settings.rulesShort')}</span>
-            </label>
-          ))}
+          {RULE_VIEWS.map((v) => {
+            const shown = !hiddenViews.includes(v)
+            const last = shown && RULE_VIEWS.every((x) => x === v || hiddenViews.includes(x))
+            return (
+              <label key={v} className="check-chip">
+                <input
+                  type="checkbox"
+                  checked={shown}
+                  disabled={last}
+                  onChange={(e) => {
+                    if (e.target.checked) ruleViews().getState().unhide(v)
+                    else ruleViews().getState().hide(v)
+                  }}
+                />
+                <span>{t(VIEW_SETTING[v])}</span>
+              </label>
+            )
+          })}
           <p className="muted">{t('settings.rulesHelp')}</p>
         </fieldset>
       </section>

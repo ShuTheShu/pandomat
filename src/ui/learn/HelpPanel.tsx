@@ -4,7 +4,7 @@
 // error means. "Anleitung" levels and the demo keep their step-by-step card.
 import { useEffect, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { helpTopics, situational, stuckHelp, type HelpTopic } from '../../core/help'
-import { testCasesOf } from '../../core/level'
+import { acceptorContextOf, testCasesOf } from '../../core/level'
 import { judgesByHand, levelMode, taskType, type Level } from '../../core/types'
 import { t, type MessageKey } from '../../i18n'
 import {
@@ -476,7 +476,7 @@ function Answer({
           {level.acceptor === undefined ? (
             <ProgramHelpBody view={view} />
           ) : (
-            <AcceptorHelpBody view={view} stage={level.acceptor.stage} />
+            <AcceptorHelpBody view={view} trap={acceptorContextOf(level)?.trap ?? 'required'} />
           )}
           {level.locks !== undefined && <p className="help-text">{t('levelHelp.locks')}</p>}
           {level.start?.purpose === 'continue' && <p className="help-text">{t('levelHelp.takeover')}</p>}

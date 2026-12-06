@@ -94,7 +94,7 @@ export interface SimulationSources {
   readonly maxSteps?: () => number
   /** Maximum number of direct actions (direct-control levels, ADR-035); unlimited when omitted. */
   readonly practiceLimit?: () => number | undefined
-  /** Alphabet and help stage when the program is an acceptor (PD-012). */
+  /** Alphabet and level rule when the program is an acceptor (PD-012). */
   readonly acceptor?: () => AcceptorContext | undefined
   /** Rules of the level for its programs, e.g. one action per rule (PD-011). */
   readonly rules?: () => ProgramRules

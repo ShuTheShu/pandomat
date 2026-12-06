@@ -219,10 +219,10 @@ describe('examples to watch and try (ADR-113)', () => {
   })
 })
 
-describe('introductions of acceptor stages and bonus levels (PD-012, concept §3.4)', () => {
-  it('shows the new help stage of the table', () => {
+describe('introductions of acceptor news and bonus levels (PD-076, concept §3.4)', () => {
+  it('shows what is new in the table', () => {
     render(<LessonPage levelId="L36-das-letzte-zeichen" />)
-    expect(screen.getByRole('heading', { name: 'Neue Hilfestufe in der Tabelle' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Neu in der Tabelle' })).toBeInTheDocument()
   })
 
   it('names a bonus level as such', () => {

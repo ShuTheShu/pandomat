@@ -243,11 +243,11 @@
         },
         {
           "levelId": "L34-das-erste-zeichen",
-          "concepts": ["kurze-schreibweise"]
+          "concepts": ["ansicht-mit-zeichen", "lesen-vorwaerts"]
         },
         {
           "levelId": "L36-das-letzte-zeichen",
-          "concepts": ["lesen-vorwaerts"]
+          "concepts": ["kurze-schreibweise"]
         },
         {
           "levelId": "L37-gerade-bluetenzahl",

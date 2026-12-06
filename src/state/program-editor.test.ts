@@ -199,19 +199,19 @@ describe('„In Einzelschritte aufteilen“ (PD-011, ADR-101)', () => {
 })
 
 describe('acceptor table (PD-012)', () => {
-  const context = (stage: 'explicit' | 'acceptingStates') => ({ alphabet: ['none', 'pink'] as const, stage })
+  const context = (trap: 'required' | 'optional') => ({ alphabet: ['none', 'pink'] as const, trap })
 
-  it('a new state already says „Nein“ at the end of the word only in help stages 3–4', () => {
-    const decided = createProgramEditorStore(initialProgramEditorState(context('acceptingStates')))
+  it('a new state already says „Nein“ at the end of the word only „Ohne Falle“', () => {
+    const decided = createProgramEditorStore(initialProgramEditorState(context('optional')))
     decided.getState().addState()
     expect(currentAutomaton(decided.getState()).states.map((st) => st.accepting)).toEqual([false, false])
-    const open = createProgramEditorStore(initialProgramEditorState(context('explicit')))
+    const open = createProgramEditorStore(initialProgramEditorState(context('required')))
     open.getState().addState()
     expect(currentAutomaton(open.getState()).states.map((st) => st.accepting)).toEqual([undefined, undefined])
   })
 
   it('sets and clears the target of a table cell; „Neuer Zustand …“ is one undo step', () => {
-    const store = createProgramEditorStore(initialProgramEditorState(context('explicit')))
+    const store = createProgramEditorStore(initialProgramEditorState(context('required')))
     const s = () => store.getState()
     s().setSymbolTarget('s1', 'pink', 's1')
     expect(currentAutomaton(s()).transitions).toEqual([
@@ -230,7 +230,7 @@ describe('acceptor table (PD-012)', () => {
   })
 
   it('a new rule of an acceptor reads the next open symbol and stays in its state', () => {
-    const store = createProgramEditorStore(initialProgramEditorState(context('explicit')))
+    const store = createProgramEditorStore(initialProgramEditorState(context('required')))
     const s = () => store.getState()
     s().addTransition('s1')
     expect(currentAutomaton(s()).transitions).toEqual([
@@ -241,7 +241,7 @@ describe('acceptor table (PD-012)', () => {
   })
 
   it('„Fangzustand ergänzen“ does nothing without open cases and keeps a hand-made layout', () => {
-    const store = createProgramEditorStore(initialProgramEditorState(context('acceptingStates')))
+    const store = createProgramEditorStore(initialProgramEditorState(context('optional')))
     const s = () => store.getState()
     s().moveNode('s1', { x: 40, y: 40 })
     s().addTrapState()

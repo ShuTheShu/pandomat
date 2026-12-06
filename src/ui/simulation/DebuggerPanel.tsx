@@ -5,11 +5,9 @@ import { readWord, WORD_SYMBOLS } from '../../core/acceptor'
 import { isAcceptor } from '../../core/automaton'
 import { LIMITS, STOP_STATE_ID } from '../../core/limits'
 import { readSensor } from '../../core/sensors'
-import { acceptorView } from '../../state/acceptor-help'
 import type { Automaton } from '../../core/types'
 import { t, type MessageKey } from '../../i18n'
 import {
-  useAcceptorHelp,
   useProgramEditor,
   useSimulation,
   type ProgramEditorStoreApi,
@@ -32,8 +30,8 @@ import { DIRECTION_KEYS } from '../world-editor/describe'
 import { symbolLabel, verdictLabel } from '../program/acceptor-labels'
 import '../styles/acceptor.css'
 
-/** The verdict of an acceptor run in words (concept §3.4): per help stage, with the reason. */
-function verdictText(run: Run, moreHelp: boolean): string | undefined {
+/** The verdict of an acceptor run in words (concept §3.4, PD-076), with the reason. */
+function verdictText(run: Run): string | undefined {
   const { snapshot, config } = run
   if (snapshot.verdict === undefined || config.acceptor === undefined) return undefined
   const name = stateName(config.automaton, snapshot.stateId)
@@ -46,11 +44,7 @@ function verdictText(run: Run, moreHelp: boolean): string | undefined {
       symbol: symbolLabel(label, config.acceptor.alphabet),
     })
   }
-  if (acceptorView(config.acceptor, moreHelp).endAsRule)
-    return t('acceptor.debugger.endRule', { state: name, verdict })
-  return snapshot.verdict === 'accept'
-    ? t('acceptor.debugger.acceptingState', { state: name })
-    : t('acceptor.debugger.notAccepting', { state: name })
+  return t('acceptor.debugger.endRule', { state: name, verdict })
 }
 
 /**
@@ -193,8 +187,7 @@ export function DebuggerPanel({
   const failed = snapshot?.failedStep
   const last = failed ?? snapshot?.lastStep
   const shownWorld = failed?.world ?? snapshot?.world
-  const moreHelp = useAcceptorHelp((s) => s.moreHelp)
-  const verdict = run === undefined ? undefined : verdictText(run, moreHelp)
+  const verdict = run === undefined ? undefined : verdictText(run)
   // An acceptor reads one symbol per step: its step limit is the length of the word.
   const stepMax =
     run !== undefined && isAcceptor(run.config.automaton)

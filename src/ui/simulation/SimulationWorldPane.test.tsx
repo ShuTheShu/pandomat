@@ -266,7 +266,7 @@ describe('SimulationWorldPane: acceptor bed (PD-012)', () => {
     const sim = createSimulationStore({
       world: () => bed,
       automaton: () => even,
-      acceptor: () => ({ alphabet: ['none', 'pink'], stage: 'acceptingStates' }),
+      acceptor: () => ({ alphabet: ['none', 'pink'], trap: 'required' }),
     })
     await shown({
       simulation: sim,

@@ -72,7 +72,7 @@ function unknownTransition(id: string): never {
 
 /**
  * A new acceptor (PD-012): one state that reads the symbol. With `decided`, the end of the word is
- * already "no" (help stages 3-4); otherwise it is open and the learner decides (stages 1-2).
+ * already "no" („Ohne Falle“); otherwise („Mit Falle“) it is open and the learner decides.
  */
 export function createAcceptor(stateId: string, stateName: string, decided: boolean): Automaton {
   return {
@@ -99,7 +99,7 @@ export function addState(a: Automaton, id: string, name: string, decided = false
   return ok({ ...a, states: [...a.states, state] })
 }
 
-/** Ja-Zustand (`true`), Nein (`false`) or still open (`undefined`, help stages 1-2). */
+/** Ja-Zustand (`true`), Nein (`false`) or still open (`undefined`; „Ohne Falle“: Nein). */
 export function setAccepting(a: Automaton, id: string, accepting: boolean | undefined): AutomatonEdit {
   if (!hasState(a, id)) return unknownState(id)
   return ok(
@@ -137,7 +137,7 @@ export interface TrapIds {
 
 /**
  * "Fangzustand ergänzen" (concept §3.5): a state that is never a Ja-Zustand and never leaves; every
- * missing case leads there. The language stays the same as with the silent "no" of help stage 4.
+ * missing case leads there. The language stays the same as with „Nein“ „Ohne Falle“.
  */
 export function addTrapState(a: Automaton, alphabet: readonly WordSymbol[], ids: TrapIds): AutomatonEdit {
   const missing = missingCases(a, alphabet)

@@ -1,9 +1,9 @@
-// Sandbox acceptor (PD-012, concept §3.5): the word to try, alphabet and help stage instead of the
+// Sandbox acceptor (PD-012, concept §3.5): the word to try, alphabet and level rule instead of the
 // world editor. The bed is generated from the word; changing the stage keeps the automaton.
-import { wordWorld } from '../../core/acceptor'
+import { trapOfStage, wordWorld } from '../../core/acceptor'
 import { LIMITS } from '../../core/limits'
-import { ACCEPTOR_STAGES, type AcceptorStage } from '../../core/types'
-import { t, type MessageKey } from '../../i18n'
+import { ACCEPTOR_TRAPS } from '../../core/types'
+import { t } from '../../i18n'
 import {
   useBed,
   useProgramEditor,
@@ -13,18 +13,11 @@ import {
 } from '../../state/hooks'
 import { currentAutomaton } from '../../state/program-editor'
 import { Icon } from '../icons'
-import { symbolLabel } from '../program/acceptor-labels'
+import { symbolLabel, TRAP_LABELS } from '../program/acceptor-labels'
 import { stateName } from '../program/labels'
 import { SimulationWorldPane } from '../simulation/SimulationWorldPane'
 import { SymbolGlyph } from '../simulation/WordBar'
 import '../styles/acceptor.css'
-
-const STAGE_LABELS = {
-  explicit: 'acceptor.stage.explicit',
-  readsForward: 'acceptor.stage.readsForward',
-  acceptingStates: 'acceptor.stage.acceptingStates',
-  classic: 'acceptor.stage.classic',
-} as const satisfies Record<AcceptorStage, MessageKey>
 
 interface Props {
   readonly bed: BedStoreApi
@@ -36,7 +29,7 @@ interface Props {
 export function BedPanel({ bed, program, simulation, foldDetails = false }: Props) {
   const word = useBed(bed, (s) => s.word)
   const alphabet = useBed(bed, (s) => s.alphabet)
-  const stage = useBed(bed, (s) => s.stage)
+  const trap = useBed(bed, (s) => trapOfStage(s.stage))
   const automaton = useProgramEditor(program, currentAutomaton)
   const b = () => bed.getState()
   return (
@@ -57,17 +50,17 @@ export function BedPanel({ bed, program, simulation, foldDetails = false }: Prop
             </select>
           </label>
           <label className="field inline-field">
-            <span>{t('acceptor.editor.stage')}</span>
+            <span>{t('acceptor.rule.label')}</span>
             <select
-              value={stage}
+              value={trap}
               onChange={(e) => {
-                const next = ACCEPTOR_STAGES.find((s) => s === e.target.value)
-                if (next !== undefined) b().setStage(next)
+                const next = ACCEPTOR_TRAPS.find((x) => x === e.target.value)
+                if (next !== undefined) b().setTrap(next)
               }}
             >
-              {ACCEPTOR_STAGES.map((s) => (
-                <option key={s} value={s}>
-                  {t(STAGE_LABELS[s])}
+              {ACCEPTOR_TRAPS.map((x) => (
+                <option key={x} value={x}>
+                  {t(TRAP_LABELS[x])}
                 </option>
               ))}
             </select>

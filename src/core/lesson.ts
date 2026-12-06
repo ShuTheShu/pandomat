@@ -40,10 +40,12 @@ export type LessonFigure =
   | { readonly kind: 'renameState'; readonly from: string; readonly to: string }
   /** Words as small beds (PD-072): a soil bed per symbol, the flag at the end, then the rock. */
   | { readonly kind: 'beds'; readonly words: readonly Word[] }
-  /** One state of an acceptor written „Ausführlich“ and „Kurz“ side by side (PD-073). */
+  /** One state of an acceptor in the views „Mit Zeichen“ and „Kurz“ side by side (PD-076). */
   | { readonly kind: 'ruleLayouts' }
-  /** The rules of one state with the two sensors (help stage 1) and with the symbol (PD-075). */
+  /** The rules of one state „Mit Sensoren“ and „Mit Zeichen“ side by side (PD-075, PD-076). */
   | { readonly kind: 'sensorsToSymbol' }
+  /** The same language with a trap and with „Nein“, as tables and graph sketches (PD-076). */
+  | { readonly kind: 'noInsteadOfTrap' }
 
 /** A small world in which the learner steers the panda with the buttons of the level (ADR-049). */
 export interface LessonPlay {

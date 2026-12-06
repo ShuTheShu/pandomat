@@ -68,7 +68,7 @@ export interface ProgramEditorState {
   readonly history: DocumentHistory<ProgramDocument>
   readonly selection: Selection
   readonly rejection: Diagnostic | undefined
-  /** Acceptors: alphabet and help stage of the level or sandbox project (PD-012). */
+  /** Acceptors: alphabet and level rule of the level or sandbox project (PD-012). */
   readonly acceptor?: AcceptorContext
   /** Levels without white blossoms do not offer the sensor "Bambus?" (PD-012, concept §2.4). */
   readonly hideBlossomKind?: boolean
@@ -87,9 +87,9 @@ export interface ProgramEditorState {
   readonly offerSplit?: boolean
 }
 
-/** In help stages 3-4 a new state's end of word is already "no"; in stages 1-2 it stays open. */
+/** „Ohne Falle“ a new state's end of word already says Nein; „Mit Falle“ it stays open (PD-076). */
 export const decidedByDefault = (context: AcceptorContext): boolean =>
-  acceptorRules(context.stage).endOfWord === 'defaultReject'
+  acceptorRules(context.trap).endOfWord === 'defaultReject'
 
 /**
  * Positions of all nodes (ADR-039). Without stored positions the diagram arranges itself and
@@ -253,7 +253,7 @@ export interface ProgramEditorActions {
   setSymbolTargetToNewState(stateId: string, symbol: WordSymbol): void
   /** Acceptors: "Fangzustand ergänzen" for every missing rule. */
   addTrapState(): void
-  /** Sandbox acceptors: another alphabet or help stage; the automaton stays as it is. */
+  /** Sandbox acceptors: another alphabet or level rule; the automaton stays as it is. */
   setAcceptorContext(context: AcceptorContext): void
   select(selection: Selection): void
   undo(): void

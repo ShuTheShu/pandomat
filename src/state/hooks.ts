@@ -3,8 +3,8 @@
 // app renders (bootstrap.ts), or lazily and empty (tests, render lab).
 import { useStore, type StoreApi } from 'zustand'
 import type { Automaton, Level } from '../core/types'
-import { createAcceptorHelpStore, type AcceptorHelpStore } from './acceptor-help'
 import type { BedStore } from './bed'
+import { createRuleViewsStore, type RuleViewsStore } from './rule-views'
 import { readActiveProfileId, readProfiles, reloadApp } from '../platform/profiles'
 import { createProfilesStore, type ProfilesStore } from './profiles'
 import { appUpdateStore, type AppUpdateState } from './app-update'
@@ -66,7 +66,7 @@ let app: AppState | undefined
 let navigation: StoreApi<NavigationStore> | undefined
 let onboardingInstance: StoreApi<OnboardingStore> | undefined
 let motionInstance: StoreApi<MotionStore> | undefined
-let acceptorHelpInstance: StoreApi<AcceptorHelpStore> | undefined
+let ruleViewsInstance: StoreApi<RuleViewsStore> | undefined
 let profilesInstance: StoreApi<ProfilesStore> | undefined
 const testWorldEditors = new Map<string, WorldEditorStoreApi>()
 
@@ -344,13 +344,14 @@ export async function resetLevel(levelId: string): Promise<void> {
   await storageController().flush()
 }
 
-export function acceptorHelp(): StoreApi<AcceptorHelpStore> {
-  acceptorHelpInstance ??= createAcceptorHelpStore()
-  return acceptorHelpInstance
+/** The views of acceptor rules of the active profile (PD-076). */
+export function ruleViews(): StoreApi<RuleViewsStore> {
+  ruleViewsInstance ??= createRuleViewsStore()
+  return ruleViewsInstance
 }
 
-export function useAcceptorHelp<T>(selector: (s: AcceptorHelpStore) => T): T {
-  return useStore(acceptorHelp(), selector)
+export function useRuleViews<T>(selector: (s: RuleViewsStore) => T): T {
+  return useStore(ruleViews(), selector)
 }
 
 export function useOnboarding<T>(selector: (s: OnboardingStore) => T): T {

@@ -161,19 +161,24 @@
       "text": "Alle Wörter, zu denen der Automat Ja sagt. Das können unendlich viele sein."
     },
     {
+      "id": "ansicht-mit-zeichen",
+      "term": "Ansicht „Mit Zeichen“",
+      "text": "Dieselben Regeln eines Akzeptors, kürzer: Jede Regel nennt nur das Zeichen, die letzte heißt „Wortende“. Über der Tabelle schaltest du bei „Regeln anzeigen“ um."
+    },
+    {
       "id": "kurze-schreibweise",
-      "term": "Kurze Schreibweise",
-      "text": "Dieselben Regeln eines Akzeptors, nur kürzer aufgeschrieben: eine Karte pro Zustand, bei jedem Zeichen nur der Folgezustand. Über der Tabelle schaltest du zwischen „Ausführlich“ und „Kurz“ um."
+      "term": "Ansicht „Kurz“",
+      "text": "Dieselben Regeln eines Akzeptors als eine Karte pro Zustand, bei jedem Zeichen nur der Folgezustand. Über der Tabelle schaltest du bei „Regeln anzeigen“ um."
     },
     {
       "id": "lesen-vorwaerts",
       "term": "Lesen heißt vorwärts",
-      "text": "Beim Lesen geht der Panda nach jedem Zeichen ein Feld weiter. Das passiert von selbst, darum steht es nicht mehr dabei."
+      "text": "Beim Lesen geht der Panda nach jedem Zeichen ein Feld weiter. Das passiert von selbst, darum steht es in „Mit Zeichen“ und „Kurz“ nicht dabei."
     },
     {
       "id": "akzeptierender-zustand",
       "term": "Ja-Zustand (akzeptierender Zustand)",
-      "text": "Endet das Lesen in einem Ja-Zustand, sagt der Automat Ja. Im Graph hat er einen doppelten Rand."
+      "text": "Ein Zustand, der am Wortende Ja sagt. Endet das Lesen dort, sagt der Automat Ja. Im Graph und in „Kurz“ hat er einen doppelten Rand."
     },
     {
       "id": "leeres-wort",
@@ -187,8 +192,8 @@
     },
     {
       "id": "stilles-nein",
-      "term": "Stilles Nein",
-      "text": "Fehlt eine Regel, steht die Antwort sofort fest: Nein. So sparst du dir die Falle."
+      "term": "Nein statt Falle",
+      "text": "„Nein“ als Folgezustand: Der Panda hört sofort auf zu lesen, die Antwort ist Nein. „Nein“ ist eine Falle, die schon eingebaut ist."
     },
     {
       "id": "gegenbeispiel",

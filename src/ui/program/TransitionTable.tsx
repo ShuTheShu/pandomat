@@ -39,6 +39,8 @@ export interface ActiveMarks {
   /** Acceptors: the symbol read in the last step, and whether the end of the word decided. */
   readonly symbol?: WordSymbol | undefined
   readonly endOfWord?: boolean | undefined
+  /** Acceptors „Ohne Falle“: a rule of the active state said „Nein“ (PD-076). */
+  readonly noRule?: boolean | undefined
 }
 
 /**

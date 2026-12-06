@@ -1,7 +1,7 @@
 // Pure editing commands for levels (PD-002, PD-005, PD-007, level-and-project-model.md §2/§5).
 // Rules kept by every command: exactly one main test world, always required; `haltedNormally`
 // stays in every test world; limits from PD-007. Unknown ids are programming errors.
-import { normalizeAlphabet, wordKey, wordsUpTo } from './acceptor'
+import { normalizeAlphabet, stageOfTrap, wordKey, wordsUpTo } from './acceptor'
 import { canonicalJson, canonicalLevel } from './canonical'
 import { error, type Diagnostic, type DiagnosticCode } from './diagnostics'
 import { LIMITS } from './limits'
@@ -9,7 +9,7 @@ import {
   levelMode,
   SENSORS,
   type AcceptorSpec,
-  type AcceptorStage,
+  type AcceptorTrap,
   type Automaton,
   type EditLocks,
   type Level,
@@ -456,7 +456,7 @@ export function levelSemantics(level: Level): string {
         metadata: { title: '', description: '', difficulty: 1 },
         hints: [],
       }).testCases.map((tc) => ({ ...tc, name: '' })),
-      // Words, expected verdicts, alphabet and help stage decide success of acceptor levels (PD-012).
+      // Words, expected verdicts, alphabet and level rule decide success of acceptor levels (PD-012).
       ...(level.acceptor === undefined ? [] : [level.acceptor]),
       // Allowing fewer actions per rule changes which programs pass (PD-011).
       ...(level.maxActionsPerRule === undefined ? [] : [{ maxActionsPerRule: level.maxActionsPerRule }]),
@@ -510,8 +510,9 @@ export function setAlphabet(level: Level, alphabet: readonly WordSymbol[]): Leve
   return editSpec(level, (s) => ({ ...s, alphabet: normalizeAlphabet(['none', ...alphabet]) }))
 }
 
-export function setStage(level: Level, stage: AcceptorStage): Level {
-  return editSpec(level, (s) => ({ ...s, stage }))
+/** „Mit Falle“ or „Ohne Falle“ (PD-076), stored as `stage` (ADR-133). */
+export function setTrap(level: Level, trap: AcceptorTrap): Level {
+  return editSpec(level, (s) => ({ ...s, stage: stageOfTrap(trap) }))
 }
 
 export function setLanguageNotation(level: Level, notation: string): LevelEdit {

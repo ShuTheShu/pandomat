@@ -27,7 +27,7 @@ export function createSandbox(
       ? {}
       : { maxSteps: () => BED_MAX_STEPS, acceptor: () => program.getState().acceptor }),
   })
-  // Alphabet and help stage of the project decide validation and runs of the acceptor.
+  // Alphabet and level rule of the project decide validation and runs of the acceptor.
   bed?.subscribe((state, previous) => {
     if (state.alphabet !== previous.alphabet || state.stage !== previous.stage)
       program.getState().setAcceptorContext(bedContext(state))

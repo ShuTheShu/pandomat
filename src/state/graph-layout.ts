@@ -20,7 +20,7 @@ export interface NodePosition {
 export const LAYER_X = 480
 export const ROW_Y = 300
 /** Approximate node size in the diagram, used to keep new states off existing ones. */
-const NODE_WIDTH = 220
+export const NODE_WIDTH = 220
 const NODE_HEIGHT = 110
 
 function successors(automaton: Automaton, id: string): string[] {

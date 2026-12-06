@@ -2,16 +2,13 @@ import { describe, expect, it } from 'vitest'
 import { prng } from '../../tests/support/prng'
 import { runToCompletion } from '../simulation/headless'
 import { ACCEPTOR_MAX_STEPS } from '../simulation/level-checker'
-import { wordsUpTo, wordWorld, type AcceptorContext } from './acceptor'
+import { trapOfStage, wordsUpTo, wordWorld, type AcceptorContext } from './acceptor'
 import { acceptorOutcome, acceptorsEquivalent, type WordOutcome } from './acceptor-equivalence'
 import { ACCEPTOR_STAGES, type Automaton, type Transition, type Word, type WordSymbol } from './types'
 
-const ctx = (
-  stage: AcceptorContext['stage'],
-  alphabet: WordSymbol[] = ['none', 'pink'],
-): AcceptorContext => ({
+const ctx = (trap: AcceptorContext['trap'], alphabet: WordSymbol[] = ['none', 'pink']): AcceptorContext => ({
   alphabet,
-  stage,
+  trap,
 })
 
 const rule = (id: string, from: string, to: string, symbol: WordSymbol | 'any'): Transition => ({
@@ -60,7 +57,7 @@ const evenBig: Automaton = {
   ],
 }
 
-/** Only blossoms, silent no (one state). */
+/** Only blossoms, „Nein“ instead of a trap (one state). */
 const onlyBlossoms: Automaton = {
   kind: 'acceptor',
   startStateId: 'z',
@@ -81,8 +78,8 @@ const onlyBlossomsTrap: Automaton = {
 
 describe('acceptorsEquivalent', () => {
   it('finds that different automata can recognize the same language', () => {
-    expect(acceptorsEquivalent(even, evenBig, ctx('acceptingStates'))).toEqual({ equivalent: true })
-    expect(acceptorsEquivalent(onlyBlossoms, onlyBlossomsTrap, ctx('classic'))).toEqual({ equivalent: true })
+    expect(acceptorsEquivalent(even, evenBig, ctx('required'))).toEqual({ equivalent: true })
+    expect(acceptorsEquivalent(onlyBlossoms, onlyBlossomsTrap, ctx('optional'))).toEqual({ equivalent: true })
   })
 
   it('returns the shortest distinguishing word, first in alphabet order', () => {
@@ -90,19 +87,19 @@ describe('acceptorsEquivalent', () => {
       ...even,
       states: even.states.map((s) => ({ ...s, accepting: s.accepting !== true })),
     }
-    expect(acceptorsEquivalent(even, odd, ctx('acceptingStates'))).toEqual({
+    expect(acceptorsEquivalent(even, odd, ctx('required'))).toEqual({
       equivalent: false,
       shortest: [],
     })
-    expect(acceptorsEquivalent(even, onlyBlossomsTrap, ctx('classic'))).toEqual({
+    expect(acceptorsEquivalent(even, onlyBlossomsTrap, ctx('optional'))).toEqual({
       equivalent: false,
       shortest: ['none'],
     })
   })
 
-  it('treats a missing rule as a silent no only where the help stage says so', () => {
-    expect(acceptorOutcome(onlyBlossoms, ctx('classic'), ['none'])).toBe('reject')
-    expect(acceptorOutcome(onlyBlossoms, ctx('acceptingStates'), ['none'])).toBe('error')
+  it('treats a missing rule as „Nein“ only „Ohne Falle“', () => {
+    expect(acceptorOutcome(onlyBlossoms, ctx('optional'), ['none'])).toBe('reject')
+    expect(acceptorOutcome(onlyBlossoms, ctx('required'), ['none'])).toBe('error')
   })
 })
 
@@ -141,7 +138,7 @@ describe('acceptorsEquivalent (property)', () => {
     for (let seed = 1; seed <= 120; seed++) {
       const alphabet = alphabets[seed % 2] ?? ['none', 'pink']
       const stage = ACCEPTOR_STAGES[seed % ACCEPTOR_STAGES.length] ?? 'classic'
-      const context = ctx(stage, alphabet)
+      const context = ctx(trapOfStage(stage), alphabet)
       const a = randomAcceptor(seed, alphabet)
       const b = randomAcceptor(seed + 1000, alphabet)
       const words = wordsUpTo(alphabet, alphabet.length === 2 ? 8 : 5)

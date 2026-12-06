@@ -1,11 +1,12 @@
 // What a level of the learning path offers (ADR-045, ADR-049, PD-012): actions one after the other,
-// and the help stage of the acceptor level before it.
+// the level rule of the acceptor level before it and the views of acceptor rules (PD-076).
 import { describe, expect, it } from 'vitest'
 import { ACTIONS } from '../core/types'
 import {
   actionsAvailableAt,
-  previousAcceptorStage,
-  ruleViewsAvailableAt,
+  newViewAt,
+  previousAcceptorTrap,
+  ruleViewsAt,
   sensorsAvailableAt,
 } from './learn-path'
 
@@ -22,23 +23,30 @@ describe('actionsAvailableAt (ADR-049)', () => {
   })
 })
 
-describe('ruleViewsAvailableAt (PD-073)', () => {
-  it('offers the short view of the rules from „Das erste Zeichen“ on, and off the path', () => {
-    expect(ruleViewsAvailableAt('L35-irgendwo-eine-bluete')).toBe(false)
-    expect(ruleViewsAvailableAt('L34-das-erste-zeichen')).toBe(true)
-    expect(ruleViewsAvailableAt('L37-gerade-bluetenzahl')).toBe(true)
-    expect(ruleViewsAvailableAt('custom-1')).toBe(true)
+describe('ruleViewsAt (PD-076)', () => {
+  it('introduces the views one by one on the path and offers all three off the path', () => {
+    expect(ruleViewsAt('L35-irgendwo-eine-bluete')).toEqual(['sensors'])
+    expect(ruleViewsAt('L34-das-erste-zeichen')).toEqual(['sensors', 'symbols'])
+    expect(ruleViewsAt('L36-das-letzte-zeichen')).toEqual(['sensors', 'symbols', 'short'])
+    expect(ruleViewsAt('L45-keine-gleichen-nachbarn')).toEqual(['sensors', 'symbols', 'short'])
+    expect(ruleViewsAt('custom-1')).toEqual(['sensors', 'symbols', 'short'])
+  })
+
+  it('names the view a level introduces', () => {
+    expect(newViewAt('L35-irgendwo-eine-bluete')).toBeUndefined()
+    expect(newViewAt('L34-das-erste-zeichen')).toBe('symbols')
+    expect(newViewAt('L36-das-letzte-zeichen')).toBe('short')
+    expect(newViewAt('custom-1')).toBeUndefined()
   })
 })
 
-describe('previousAcceptorStage (PD-012)', () => {
-  it('is the help stage of the acceptor level before, none for the first one or off the path', () => {
+describe('previousAcceptorTrap (PD-076)', () => {
+  it('is the level rule of the acceptor level before, none for the first one or off the path', () => {
     // „Ja oder Nein? Von Hand“ comes first but has no rules; „Irgendwo ein Bambus“ is the first acceptor.
-    expect(previousAcceptorStage('L35-irgendwo-eine-bluete')).toBeUndefined()
-    expect(previousAcceptorStage('L34-das-erste-zeichen')).toBe('explicit')
-    expect(previousAcceptorStage('L36-das-letzte-zeichen')).toBe('explicit')
-    expect(previousAcceptorStage('L37-gerade-bluetenzahl')).toBe('readsForward')
-    expect(previousAcceptorStage('L39-nur-blueten')).toBe('acceptingStates')
-    expect(previousAcceptorStage('custom-1')).toBeUndefined()
+    expect(previousAcceptorTrap('L35-irgendwo-eine-bluete')).toBeUndefined()
+    expect(previousAcceptorTrap('L34-das-erste-zeichen')).toBe('required')
+    expect(previousAcceptorTrap('L39-nur-blueten')).toBe('required')
+    expect(previousAcceptorTrap('L40-genau-zwei-blueten')).toBe('optional')
+    expect(previousAcceptorTrap('custom-1')).toBeUndefined()
   })
 })

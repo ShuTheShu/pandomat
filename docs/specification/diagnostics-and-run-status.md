@@ -25,7 +25,7 @@ Runtime errors also carry the step context `{ step, stateId, transitionId, actio
 | `BLOSSOM_ALREADY_PRESENT` | `placeBlossom` on a cell with a blossom | `x`, `y` |
 | `NO_MATCHING_TRANSITION` | No transition of the current state matches | `stateId`, sensor values |
 | `AMBIGUOUS_TRANSITION` | More than one transition matches – reachable only with an unvalidated automaton through the engine API (PD-006) | `transitionIds` |
-| `UNDECIDED_AT_END_OF_WORD` | Acceptor, help stage 1–2: the word ends in a state without an end-of-word decision (PD-012) | `step`, `stateId` |
+| `UNDECIDED_AT_END_OF_WORD` | Acceptor, level rule „Mit Falle“: the word ends in a state without an end-of-word decision (PD-012) | `step`, `stateId` |
 
 The catalog texts of the four action errors name the cell. In a level's result box, in „Erkläre den Fehler“ (explain the error) and in direct control, the app tells them relative to the panda instead („Vor dem Panda liegt ein Felsen. Er kann nicht vorwärts gehen.“) and gives the cell only to screen readers (PD-055); the debugger details and the sandbox show the catalog text. Code and parameters are the same.
 
@@ -64,16 +64,16 @@ Validation runs in **two phases**. Phase 2 runs only if phase 1 yields no errors
 | `STOP_UNREACHABLE` | Warning | No transition leads from the start state to `STOP`; the program can never end normally |
 | `DUPLICATE_STATE_NAME` | Warning | Two states have the same name after trimming and ignoring case |
 
-Acceptors are checked with the alphabet and help stage of their level or project (PD-012). Instead of `INCOMPLETE_COVERAGE` and `STOP_UNREACHABLE`, the following applies:
+Acceptors are checked with the alphabet and level rule („Mit Falle“ / „Ohne Falle“, PD-076) of their level or project (PD-012). Instead of `INCOMPLETE_COVERAGE` and `STOP_UNREACHABLE`, the following applies:
 
 | Code | Severity | Meaning |
 |---|---|---|
-| `ACCEPTOR_INCOMPLETE` | Warning | Help stage 1–3 only: a state lacks the rule for a symbol of the alphabet (`symbol`). In these stages it prevents completing the level. |
-| `END_OF_WORD_UNDECIDED` | Warning | Help stage 1–2 only: a state has no end-of-word decision yet (`stateId`). Prevents completion. |
+| `ACCEPTOR_INCOMPLETE` | Warning | „Mit Falle“ only: a state lacks the rule for a symbol of the alphabet (`symbol`) – the table shows „– fehlt noch“. It prevents completing the level. Under „Ohne Falle“ a missing rule says „Nein“. |
+| `END_OF_WORD_UNDECIDED` | Warning | „Mit Falle“ only: a state has no end-of-word decision yet (`stateId`) – „? noch offen“. Prevents completion. Under „Ohne Falle“ it means „Nein“. |
 | `SYMBOL_NOT_IN_ALPHABET` | Warning | A rule names a symbol that does not occur in the alphabet (`symbol`) |
 | `NO_ACCEPTING_STATE` | Warning | No reachable state is a yes state; the automaton always says no |
 
-The severity is fixed per code; the help stage only decides whether a code is reported.
+The severity is fixed per code; the level rule only decides whether a code is reported (`acceptorRules(trap)`).
 
 ## 3a. Rejected editor actions
 

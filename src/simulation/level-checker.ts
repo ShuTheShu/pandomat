@@ -53,7 +53,7 @@ export interface LevelCheckResult {
   readonly levelRevision: number
   readonly results: readonly TestCaseResult[]
   /**
-   * True only if every required test world passed (PD-004); for acceptor levels in help stages 1-3
+   * True only if every required test world passed (PD-004); for acceptor levels „Mit Falle“
    * additionally no case may be open (`openCases`).
    */
   readonly completed: boolean

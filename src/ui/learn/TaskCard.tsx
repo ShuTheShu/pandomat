@@ -8,7 +8,7 @@ import { formatRoute } from '../../state/navigation'
 import { usePandaSprite } from '../panda-sprite'
 import { Icon } from '../icons'
 import type { Level } from '../../core/types'
-import { StageIntro } from './StageIntro'
+import { AcceptorNews } from './AcceptorNews'
 
 /** The panda's line above the task (ADR-035). */
 function PandaSays({ level }: { readonly level: Level }) {
@@ -38,7 +38,7 @@ export function TaskCard({ level }: { readonly level: Level }) {
       <p className="task-description">{level.metadata.description}</p>
       {lesson === undefined ? (
         // Own levels: the before/after of an acceptor stage stays in the task.
-        <StageIntro level={level} />
+        <AcceptorNews level={level} />
       ) : (
         // New concepts and controls have a page of their own (ADR-046); the demo shows them once
         // before learners try them (ADR-045).

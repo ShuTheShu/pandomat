@@ -200,7 +200,9 @@ licensed `@xyflow/react` core; no Pro templates are used
 
 - **Nodes** are the states and, for Mealy automata, „Stopp“. A node shows its name, start marker,
   selected sensors, error and warning counts, and the active marker from the last debugger step.
-  Acceptor nodes show the accepting double border or the end-of-word flag, depending on the help stage.
+  Acceptor nodes show their end of the word („Ende: Ja“ / „Ende: Nein“ / „Ende: ?“), a Ja-state with
+  the double border. Under „Ohne Falle“ the rules that say „Nein“ lead to a red dot „Nein“ right of
+  all states (node type `no`, not draggable; PD-076, ADR-133).
 - **Edges** use custom floating geometry ([`edge-geometry.ts`](../../src/ui/program/edge-geometry.ts)):
   they run between node centres and are clipped at node borders; parallel and opposite edges get
   separate lanes; self-loops are stacked above their node with the label on top of each loop, and
