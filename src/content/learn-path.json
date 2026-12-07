@@ -407,8 +407,12 @@
           "levelId": "L73-zwei-automaten-eine-sprache"
         },
         {
+          "levelId": "L102-die-zustandstabelle",
+          "concepts": ["zustandsmenge", "zustandstabelle"]
+        },
+        {
           "levelId": "L74-aus-mengen-werden-zustaende",
-          "concepts": ["zustandsmenge", "umwandeln"]
+          "concepts": ["umwandeln"]
         },
         {
           "levelId": "L75-selbst-umwandeln"

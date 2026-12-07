@@ -52,9 +52,23 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | Several runs: NFAs and ε-NFAs (path 3) | Done (2026-12-06) for the web version; merged as PR #14 and deployed | Log "Several runs: path 3 „Panda-Meister“"; branch `feat/nfa-acceptors`; PD-079, PD-080, ADR-135 |
 | Patterns: path 4 „Panda-Detektiv“ | Done (2026-12-06) for the web version | Log "Patterns: path 4 „Panda-Detektiv“"; branch `feat/patterns`; PD-081, ADR-136 |
 | iPhone: layout and new versions | Done (2026-12-06) for the web version; the owner's iPhone is the check | Log "iPhone: layout and new versions"; branch `fix/iphone-layout-and-updates`; ADR-137 |
+| Path 3: clearer start and the state table | Done (2026-12-07) for the web version | Log "Path 3: a clearer start and the state table"; branch `feat/clearer-runs-and-state-table`; PD-082, PD-083, ADR-138 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-12-07 – Path 3: a clearer start and the state table (PD-082, PD-083, ADR-138)
+
+**Reason:** the project owner played path 3 and found L64 unclear (a new task, acting in the debugger, two words, and no completion after solving both), the eight questions of L67 too many, and L74 hard (how many states, what to call them, which say Ja). Decisions: one word with a guide in L64, four questions in L67, and L74 split into two levels with rows that appear by themselves.
+
+**What changed:**
+- **L64, L67 (PD-082):** one word „Bambus, Bambus, Lücke“ with a reading guide; found runs stored in the level project (`foundRuns`), so a reload no longer loses them – the cause of the missing completion on the iPhone; four questions in L67.
+- **State table (PD-083, ADR-138):** `src/core/state-table.ts` (reachable sets breadth first, at most eight rows; rows shown once a checked cell reaches them), the task `stateTable` with validation, level commands and the Python reference; `StateTableCard` with checkboxes per state, „Kein Zustand“, Ja/Nein, „Prüfen“ and „Neue Zeile: …“; the answers in the level project (at most 64 now).
+- **New level `L102-die-zustandstabelle`** with its introduction and glossary term before L74; **L74 revision 2** shows the finished table first (`acceptor.givenTable`) and its guide follows the rows.
+- **„Level erstellen“:** the task „Zustandstabelle“, „Als Zustandstabelle zeigen“, and a program picker for „Lauf finden“ and „Zustandstabelle“.
+- **Found while checking:** the summary below the bed counted „0 von 0 Wörtern“ for a state table – it now counts the table as one answer; on a 390 px phone the read-only table ran past its card – headings now hyphenate there, and an E2E check guards it.
+
+**Verification (Windows 11):** typecheck, lint, prettier, licenses, `python tools/validate_bundle.py` (138 ADRs, 92 task cases, 1 state table checked as a DFA against its NFA) and the English content check green; `pnpm test:coverage` 174 files, 2570 passed, 1 skipped (macOS starter), 94.2 % statements, 91.1 % branches; full E2E suite 711 passed, 320 skipped by project filter, 8 failed – two stale path 3 counts in `levels.spec` (all projects, fixed), the long state table test over 30 s in WebKit while the whole suite ran (now `test.slow()`) and the offline test on chromium-desktop under the same load; then `levels`, `several-runs` and `pwa` in all seven projects: 132 passed. L102 and L74 looked at in the built app at 1440 px and 390 px. Documentation screenshots and pixel baselines show none of the changed pages (path 1 map, sandbox, L84 and L94) and are unchanged. Android not run (M8 postponed).
 
 ### 2026-12-06 – iPhone: layout and new versions (ADR-137)
 

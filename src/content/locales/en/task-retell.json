@@ -252,8 +252,8 @@
     "source": "0b631551"
   },
   "retell/L64-finde-einen-lauf": {
-    "text": "At every bamboo in A, choose: A or B? At the end the run should stand in C. You need that for both words.",
-    "source": "05a22fd0"
+    "text": "At every bamboo in A, choose: A or B? At the end the run should stand in C. The guide shows you how.",
+    "source": "75dac45e"
   },
   "retell/L65-gibt-es-einen-lauf": {
     "text": "Say Yes or No for every word. Yes if a run ends in C. No if none makes it.",
@@ -291,9 +291,13 @@
     "text": "Do Mia and Ben say the same for every word? Look for a word on which they answer differently.",
     "source": "886f6f19"
   },
+  "retell/L102-die-zustandstabelle": {
+    "text": "In every row, tick where the runs go with gap and with bamboo. Say whether a yes state is in the set. New rows appear when you check.",
+    "source": "06d44d58"
+  },
   "retell/L74-aus-mengen-werden-zustaende": {
-    "text": "Rebuild the given automaton with one rule per symbol. Follow the guide.",
-    "source": "104bb0c7"
+    "text": "Make each row of the table a state with its name. Follow the guide.",
+    "source": "e1350463"
   },
   "retell/L75-selbst-umwandeln": {
     "text": "Convert the given automaton. Each set of states becomes a state.",

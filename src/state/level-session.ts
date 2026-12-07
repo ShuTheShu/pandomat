@@ -2,6 +2,7 @@
 // "Alle Gärten testen" and hints (PD-002, PD-004, level-and-project-model.md §3).
 import { createStore, type StoreApi } from 'zustand/vanilla'
 import { canonicalAutomaton, canonicalJson } from '../core/canonical'
+import { stateTable, tableProgress } from '../core/state-table'
 import type { Diagnostic } from '../core/diagnostics'
 import {
   acceptorContextOf,
@@ -120,6 +121,11 @@ export interface LevelSessionState {
   readonly startSource: StartSource | undefined
   /** „Lauf finden“ (PD-079): the words for which the learner chose a run to Ja in this visit. */
   readonly foundRuns: readonly string[]
+  /**
+   * „Zustandstabelle“ (PD-083): the answers as they were at the last „Prüfen“. The rows shown and the
+   * marks follow them, so a cell changed since then counts as not checked.
+   */
+  readonly tableChecked: Readonly<Record<string, string>>
 }
 
 /** `previous`: the learner's own program of the previous level; `example`: the level's program. */
@@ -158,6 +164,11 @@ export interface LevelSessionActions {
    * plays the run of the shown world.
    */
   checkAnswers(): void
+  /**
+   * „Zustandstabelle“ (PD-083): checks every cell filled in; new rows appear for the sets the correct
+   * cells reach, and a complete table completes the level.
+   */
+  checkTable(): void
   /** „Ich weiß es nicht – zeig es mir“: plays the run without answers; counts once as strong help. */
   revealRun(): void
   /** Distinguish levels: shows the run of the first or second acceptor on the current word. */
@@ -329,7 +340,7 @@ export function pickQuestion(
 /** The program a session shows when the learner has none saved (PD-034). */
 function givenProgram(level: Level, start: Automaton | undefined): Automaton | undefined {
   const task = level.task
-  if (task?.type === 'predict' || task?.type === 'findRun') return task.program
+  if (task?.type === 'predict' || task?.type === 'findRun' || task?.type === 'stateTable') return task.program
   if (task?.type === 'distinguish') return task.programs[0]
   return start ?? level.start?.automaton
 }
@@ -347,6 +358,9 @@ export interface LevelSessionOptions {
   /** „Was passiert?“: saved answers, and a callback to save new ones. */
   readonly initialAnswers?: Readonly<Record<string, string>>
   readonly onAnswersChange?: (answers: Readonly<Record<string, string>>, level: Level) => void
+  /** „Lauf finden“: the words found before (PD-079), and a callback to save new ones. */
+  readonly initialFoundRuns?: readonly string[]
+  readonly onFoundRunsChange?: (foundRuns: readonly string[], level: Level) => void
 }
 
 export function createLevelSession(
@@ -407,16 +421,24 @@ export function createLevelSession(
   }
 
   const distinguish = type === 'distinguish'
+  // The table replaces the example words (PD-083): the bed shows the learner's own word.
+  const ownWordOnly = distinguish || type === 'stateTable'
+  const tableOf = () => {
+    const current = level()
+    return current.task?.type === 'stateTable' && current.acceptor !== undefined
+      ? stateTable(current.task.program, current.acceptor.alphabet)
+      : undefined
+  }
   const session = createStore<LevelSessionStore>()((set, get) => ({
     // A distinguish level has no example words: the world shows the learner's word.
-    selectedTestCaseId: distinguish
+    selectedTestCaseId: ownWordOnly
       ? CUSTOM_WORD_ID
       : (firstQuestion?.testCaseId ?? selectedTestCase(level(), 'main').id),
     results: undefined,
     worldResults: {},
     testErrors: [],
     hintsShown: 0,
-    customWord: distinguish ? [] : undefined,
+    customWord: ownWordOnly ? [] : undefined,
     guideConfirmed: [],
     helpOpen: false,
     helpTopic: undefined,
@@ -431,7 +453,9 @@ export function createLevelSession(
     distinguishResult: undefined,
     startSource:
       build && level().start?.purpose === 'continue' ? (options.startSource ?? 'example') : undefined,
-    foundRuns: [],
+    foundRuns: options.initialFoundRuns ?? [],
+    // Saved cells count as checked (they were checked before the reload, or are checked now).
+    tableChecked: type === 'stateTable' ? (options.initialAnswers ?? {}) : {},
     setAnswer: (questionId, answer) => {
       if (get().answers[questionId] === answer) return
       const answers = { ...get().answers, [questionId]: answer }
@@ -454,6 +478,14 @@ export function createLevelSession(
       set({ checked: Object.fromEntries(results.map((r) => [r.questionId, r])), answersChecked: true })
       playShownWorld()
       if (results.every((r) => r.correct)) progress.getState().markCompleted(levelId, current.revision)
+    },
+    checkTable: () => {
+      const table = tableOf()
+      if (table === undefined) return
+      started()
+      const answers = get().answers
+      set({ tableChecked: answers })
+      if (tableProgress(table, answers).complete) progress.getState().markCompleted(levelId, level().revision)
     },
     revealRun: () => {
       if (get().revealed) return
@@ -645,6 +677,8 @@ export function createLevelSession(
     const foundRuns = [...found, wordId]
     session.setState({ foundRuns })
     const current = level()
+    // Saved at once: a home-screen app on the iPhone is often reloaded between two words.
+    options.onFoundRunsChange?.(foundRuns, current)
     if (current.acceptor?.words.every((w) => foundRuns.includes(w.id)) === true)
       progress.getState().markCompleted(levelId, current.revision)
   }

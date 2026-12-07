@@ -1627,53 +1627,77 @@
     "text": "Computer scientists say: for every NFA there is a DFA that recognizes the same language. DFA means “deterministic finite automaton”.",
     "source": "c7826122"
   },
+  "lessons/L102-die-zustandstabelle/title": {
+    "text": "All sets in one table",
+    "source": "58428b8c"
+  },
+  "lessons/L102-die-zustandstabelle/lead": {
+    "text": "You know the row “States” of the table of runs. Now you collect all sets in one table.",
+    "source": "8e0bf269"
+  },
+  "lessons/L102-die-zustandstabelle/sections/0/heading": {
+    "text": "The states of the runs",
+    "source": "b371ba6d"
+  },
+  "lessons/L102-die-zustandstabelle/sections/0/paragraphs/0": {
+    "text": "Here are all runs for “bamboo, gap, bamboo”. The last row shows in which states the runs are right now.",
+    "source": "e3795b12"
+  },
+  "lessons/L102-die-zustandstabelle/sections/0/paragraphs/1": {
+    "text": "First “A”, then “A, B”, then “A, C”, then “A, B” again.",
+    "source": "55fd5e0a"
+  },
+  "lessons/L102-die-zustandstabelle/sections/0/figure/automaton/states/A/name": {
+    "text": "A",
+    "source": "c40bf6cc"
+  },
+  "lessons/L102-die-zustandstabelle/sections/0/figure/automaton/states/B/name": {
+    "text": "B",
+    "source": "c70bfb85"
+  },
+  "lessons/L102-die-zustandstabelle/sections/0/figure/automaton/states/C/name": {
+    "text": "C",
+    "source": "c60bf9f2"
+  },
+  "lessons/L102-die-zustandstabelle/sections/1/heading": {
+    "text": "One row per set",
+    "source": "6dc867d6"
+  },
+  "lessons/L102-die-zustandstabelle/sections/1/paragraphs/0": {
+    "text": "Each set gets a row. The row for “A, B” is called “A+B” for short. Next to it stands where the runs go with gap and with bamboo.",
+    "source": "e8ab63f8"
+  },
+  "lessons/L102-die-zustandstabelle/sections/1/paragraphs/1": {
+    "text": "If they go to a new set, that set gets a row too. When there is no new set left, the table is complete.",
+    "source": "6db5d3f0"
+  },
+  "lessons/L102-die-zustandstabelle/sections/1/paragraphs/2": {
+    "text": "The last column says: is there a yes state in the set?",
+    "source": "78447f21"
+  },
   "lessons/L74-aus-mengen-werden-zustaende/title": {
     "text": "One set, one state",
     "source": "02781751"
   },
   "lessons/L74-aus-mengen-werden-zustaende/lead": {
-    "text": "You know the row “States” of the table of runs. Now it becomes an automaton.",
-    "source": "8b129c2e"
+    "text": "The state table is complete. Now it becomes an automaton.",
+    "source": "0644b14f"
   },
   "lessons/L74-aus-mengen-werden-zustaende/sections/0/heading": {
-    "text": "The states of the runs",
-    "source": "b371ba6d"
-  },
-  "lessons/L74-aus-mengen-werden-zustaende/sections/0/paragraphs/0": {
-    "text": "Here are all runs for “bamboo, gap, bamboo”. The last row shows in which states the runs are right now.",
-    "source": "e3795b12"
-  },
-  "lessons/L74-aus-mengen-werden-zustaende/sections/0/paragraphs/1": {
-    "text": "First “A”, then “A, B”, then “A, C”, then “A, B” again.",
-    "source": "55fd5e0a"
-  },
-  "lessons/L74-aus-mengen-werden-zustaende/sections/0/figure/automaton/states/A/name": {
-    "text": "A",
-    "source": "c40bf6cc"
-  },
-  "lessons/L74-aus-mengen-werden-zustaende/sections/0/figure/automaton/states/B/name": {
-    "text": "B",
-    "source": "c70bfb85"
-  },
-  "lessons/L74-aus-mengen-werden-zustaende/sections/0/figure/automaton/states/C/name": {
-    "text": "C",
-    "source": "c60bf9f2"
-  },
-  "lessons/L74-aus-mengen-werden-zustaende/sections/1/heading": {
     "text": "Each set becomes a state",
     "source": "e682d864"
   },
-  "lessons/L74-aus-mengen-werden-zustaende/sections/1/paragraphs/0": {
-    "text": "For each set you build one state. The state “A+B” means: the runs are in A or in B.",
-    "source": "1cff47ab"
+  "lessons/L74-aus-mengen-werden-zustaende/sections/0/paragraphs/0": {
+    "text": "Each row of the table becomes a state with exactly this name. The state “A+B” means: the runs are in A and in B.",
+    "source": "233a1cc8"
   },
-  "lessons/L74-aus-mengen-werden-zustaende/sections/1/paragraphs/1": {
-    "text": "From a set, each symbol leads to exactly one new set. So each symbol has only one rule.",
-    "source": "4af2ad66"
+  "lessons/L74-aus-mengen-werden-zustaende/sections/0/paragraphs/1": {
+    "text": "From a set, each symbol leads to exactly one set. So each symbol has only one rule.",
+    "source": "d0bdb75d"
   },
-  "lessons/L74-aus-mengen-werden-zustaende/sections/1/paragraphs/2": {
-    "text": "A state says Yes if its set contains a yes state.",
-    "source": "8f218ba9"
+  "lessons/L74-aus-mengen-werden-zustaende/sections/0/paragraphs/2": {
+    "text": "A state says yes if there is a yes state in its row.",
+    "source": "dce25eda"
   },
   "lessons/L76-die-leere-menge/title": {
     "text": "No run left",

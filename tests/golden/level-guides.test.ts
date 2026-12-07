@@ -36,9 +36,13 @@ function passedMain(level: Level, store: ReturnType<typeof createProgramEditorSt
 describe('level guides', () => {
   it('there are seven building tutorials, each followed by a level with "Was muss ich jetzt tun?"', () => {
     const tutorials = BUILTIN_LEVELS.filter((l) => l.guide?.mode === 'tutorial')
-    // 1.3 of path 3 is a „Was passiert?“ level: its guide reads the Lauf-Tabelle (PD-079).
-    expect(tutorials.filter((l) => taskType(l) === 'predict').map((l) => l.id)).toEqual(['L66-alle-laeufe'])
-    const building = tutorials.filter((l) => taskType(l) !== 'predict')
+    // Path 3 opens with two guides that read along (PD-079, PD-082): choosing a run in „Lauf finden“
+    // and the Lauf-Tabelle in a „Was passiert?“ level.
+    expect(tutorials.filter((l) => taskType(l) !== 'build').map((l) => l.id)).toEqual([
+      'L64-finde-einen-lauf',
+      'L66-alle-laeufe',
+    ])
+    const building = tutorials.filter((l) => taskType(l) === 'build')
     // Path 3 adds the first conversion, the first jump and the first removal of a jump (PD-079);
     // path 4 the first automaton built from a pattern (PD-081).
     expect(building.map((l) => l.id).slice(-4)).toEqual([
@@ -78,8 +82,9 @@ describe('level guides', () => {
         )
         expect(guideTargetKey(step.target)).not.toBe('')
       })
-      // A „Was passiert?“ level is completed by its answers; its guide only has to come to an end.
-      if (taskType(level) === 'predict') {
+      // „Was passiert?“ and „Lauf finden“ are completed by answers and chosen runs; their guide only
+      // has to come to an end.
+      if (taskType(level) !== 'build') {
         expect(currentGuideStep(guide, currentAutomaton(store.getState()), run(), confirmed)).toBe(
           guide.steps.length,
         )

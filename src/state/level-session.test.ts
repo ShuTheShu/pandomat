@@ -448,6 +448,87 @@ describe('„Lauf finden“ (PD-079)', () => {
   })
 })
 
+describe('„Zustandstabelle“ (PD-083)', () => {
+  const secondLast: Automaton = {
+    kind: 'acceptor',
+    startStateId: 'A',
+    states: ['A', 'B', 'C'].map((id) => ({
+      id,
+      name: id,
+      selectedSensors: ['blossomKind'],
+      accepting: id === 'C',
+    })),
+    transitions: [
+      ['aL', 'A', 'A', 'none'],
+      ['aB', 'A', 'A', 'pink'],
+      ['aBb', 'A', 'B', 'pink'],
+      ['bL', 'B', 'C', 'none'],
+      ['bB', 'B', 'C', 'pink'],
+    ].map(([id, from, to, symbol]) => ({
+      id: id ?? '',
+      from: from ?? '',
+      to: to ?? '',
+      conditions: { blossomKind: symbol as 'none' | 'pink' },
+      actions: ['move' as const],
+    })),
+  }
+  const table = base('state-table', {
+    mode: 'acceptor',
+    testCases: [],
+    acceptor: { alphabet: ['none', 'pink'], stage: 'classic', nondeterminism: 'nextStates', words: [] },
+    task: { type: 'stateTable', program: secondLast },
+  })
+  const fill = (session: LevelSession, answers: Record<string, string>) => {
+    for (const [id, answer] of Object.entries(answers)) session.session.getState().setAnswer(id, answer)
+  }
+  const rows = {
+    'r0-none': 'A',
+    'r0-pink': 'A,B',
+    'r0-end': 'reject',
+    'r1-none': 'A,C',
+    'r1-pink': 'A,B,C',
+    'r1-end': 'reject',
+    'r2-none': 'A',
+    'r2-pink': 'A,B',
+    'r2-end': 'accept',
+    'r3-none': 'A,C',
+    'r3-pink': 'A,B,C',
+    'r3-end': 'accept',
+  }
+
+  it('shows the own word and the given program; „Prüfen“ completes the level once the table is full', () => {
+    const { progress, library } = setup([table])
+    const session = createLevelSession(table.id, library, progress)
+    const state = () => session.session.getState()
+    expect(state().selectedTestCaseId).toBe(CUSTOM_WORD_ID)
+    expect(state().customWord).toEqual([])
+    expect(currentProgram(session.program.getState()).automaton).toEqual(secondLast)
+    // Answers alone check nothing.
+    fill(session, { 'r0-none': 'A', 'r0-pink': 'A,B' })
+    expect(state().tableChecked).toEqual({})
+    state().checkTable()
+    expect(state().tableChecked).toEqual({ 'r0-none': 'A', 'r0-pink': 'A,B' })
+    expect(statusOf(progress.getState(), table.id, 1)).toBe('inProgress')
+    fill(session, rows)
+    state().checkTable()
+    expect(statusOf(progress.getState(), table.id, 1)).toBe('completed')
+  })
+
+  it('a saved table counts as checked when the level is opened again', () => {
+    const { progress, library } = setup([table])
+    const session = createLevelSession(table.id, library, progress, { initialAnswers: { 'r0-none': 'A' } })
+    expect(session.session.getState().tableChecked).toEqual({ 'r0-none': 'A' })
+  })
+
+  it('checking does nothing in another kind of level', () => {
+    const other = base('build', {})
+    const { progress, library } = setup([table, other])
+    const session = createLevelSession(other.id, library, progress)
+    session.session.getState().checkTable()
+    expect(session.session.getState().tableChecked).toEqual({})
+  })
+})
+
 describe('„Muster schreiben“ (PD-081)', () => {
   // „Endet mit Lücke, Bambus“; the listed words alone would also pass „B | LB | BLB“.
   const write = base('write-pattern', {

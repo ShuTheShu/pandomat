@@ -36,6 +36,7 @@ const TYPE_TEXT = {
   continue: 'task.type.continue',
   distinguish: 'task.type.distinguish',
   findRun: 'task.type.findRun',
+  stateTable: 'task.type.stateTable',
 } as const satisfies Record<string, MessageKey>
 
 /** The kind of task as a label (path map, book, level page). */

@@ -109,8 +109,9 @@ describe('four learning paths (PD-078, PD-079, PD-081)', () => {
       'spruenge',
       'spruenge-entfernen',
     ])
-    expect(levelsOfPath(PATH_3, true)).toHaveLength(18)
-    expect(levelsOfPath(PATH_3)).toHaveLength(23)
+    // PD-083 put the state table before the first conversion.
+    expect(levelsOfPath(PATH_3, true)).toHaveLength(19)
+    expect(levelsOfPath(PATH_3)).toHaveLength(24)
   })
 
   it('path 4 „Panda-Detektiv“: reading patterns, writing them, patterns become automata (PD-081)', () => {

@@ -86,7 +86,10 @@ export function WordsEditor({ level, edit }: Props) {
           }}
         >
           {/* „Lauf finden“ always has several runs (PD-079). */}
-          <option value="deterministic" disabled={level.task?.type === 'findRun'}>
+          <option
+            value="deterministic"
+            disabled={level.task?.type === 'findRun' || level.task?.type === 'stateTable'}
+          >
             {t('acceptor.rule.deterministic')}
           </option>
           {NONDETERMINISMS.map((x) => (
@@ -146,137 +149,142 @@ export function WordsEditor({ level, edit }: Props) {
         }}
       />
 
-      <h3>{t('acceptor.editor.wordsHeading', { count: spec.words.length, max: LIMITS.wordsMax })}</h3>
-      <ul className="word-edit-list">
-        {spec.words.map((entry, i) => (
-          <li key={entry.id}>
-            <WordGlyphs word={entry.word} alphabet={spec.alphabet} />
-            <label className="field inline-field">
-              <span className="visually-hidden">{t('acceptor.editor.expectedFor', { n: i + 1 })}</span>
-              <select
-                value={entry.expected}
-                onChange={(e) => {
-                  const expected: Verdict = e.target.value === 'accept' ? 'accept' : 'reject'
-                  edit(okEdit((l) => setWordExpected(l, entry.id, expected)))
-                }}
-              >
-                <option value="accept">
-                  {t('acceptor.words.expected', { verdict: verdictLabel('accept') })}
-                </option>
-                <option value="reject">
-                  {t('acceptor.words.expected', { verdict: verdictLabel('reject') })}
-                </option>
-              </select>
-            </label>
-            {i === 0 ? (
-              <span className="badge start-badge">{t('acceptor.editor.mainWord')}</span>
-            ) : (
+      {/* A state table has no example words (PD-083): the table replaces them. */}
+      {level.task?.type !== 'stateTable' && (
+        <>
+          <h3>{t('acceptor.editor.wordsHeading', { count: spec.words.length, max: LIMITS.wordsMax })}</h3>
+          <ul className="word-edit-list">
+            {spec.words.map((entry, i) => (
+              <li key={entry.id}>
+                <WordGlyphs word={entry.word} alphabet={spec.alphabet} />
+                <label className="field inline-field">
+                  <span className="visually-hidden">{t('acceptor.editor.expectedFor', { n: i + 1 })}</span>
+                  <select
+                    value={entry.expected}
+                    onChange={(e) => {
+                      const expected: Verdict = e.target.value === 'accept' ? 'accept' : 'reject'
+                      edit(okEdit((l) => setWordExpected(l, entry.id, expected)))
+                    }}
+                  >
+                    <option value="accept">
+                      {t('acceptor.words.expected', { verdict: verdictLabel('accept') })}
+                    </option>
+                    <option value="reject">
+                      {t('acceptor.words.expected', { verdict: verdictLabel('reject') })}
+                    </option>
+                  </select>
+                </label>
+                {i === 0 ? (
+                  <span className="badge start-badge">{t('acceptor.editor.mainWord')}</span>
+                ) : (
+                  <button
+                    type="button"
+                    className="tool-button"
+                    onClick={() => {
+                      edit(okEdit((l) => setMainWord(l, entry.id)))
+                    }}
+                  >
+                    {t('acceptor.editor.makeMain', { n: i + 1 })}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className="mini-button"
+                  disabled={spec.words.length === 1}
+                  aria-label={t('acceptor.editor.remove', { n: i + 1 })}
+                  title={t('acceptor.editor.remove', { n: i + 1 })}
+                  onClick={() => {
+                    edit(okEdit((l) => removeWord(l, entry.id)))
+                  }}
+                >
+                  <Icon name="trash" />
+                </button>
+              </li>
+            ))}
+          </ul>
+
+          <h3>{t('acceptor.editor.newWord')}</h3>
+          <div className="own-word-row">
+            <WordGlyphs word={draft} alphabet={spec.alphabet} />
+          </div>
+          <div className="own-word-buttons" role="group" aria-label={t('acceptor.ownWord.symbols')}>
+            {spec.alphabet.map((symbol) => (
               <button
+                key={symbol}
                 type="button"
                 className="tool-button"
+                disabled={draft.length >= LIMITS.wordLengthMax}
                 onClick={() => {
-                  edit(okEdit((l) => setMainWord(l, entry.id)))
+                  setDraft([...draft, symbol])
                 }}
               >
-                {t('acceptor.editor.makeMain', { n: i + 1 })}
+                <SymbolGlyph symbol={symbol} />
+                <span>{t('acceptor.ownWord.add', { symbol: symbolLabel(symbol, spec.alphabet) })}</span>
               </button>
-            )}
+            ))}
             <button
               type="button"
-              className="mini-button"
-              disabled={spec.words.length === 1}
-              aria-label={t('acceptor.editor.remove', { n: i + 1 })}
-              title={t('acceptor.editor.remove', { n: i + 1 })}
+              className="tool-button"
+              disabled={draft.length === 0}
               onClick={() => {
-                edit(okEdit((l) => removeWord(l, entry.id)))
+                setDraft(draft.slice(0, -1))
               }}
             >
-              <Icon name="trash" />
+              <Icon name="erase" />
+              <span>{t('acceptor.ownWord.remove')}</span>
             </button>
-          </li>
-        ))}
-      </ul>
+          </div>
+          <div className="level-actions">
+            <button
+              type="button"
+              className="button"
+              onClick={() => {
+                add('accept')
+              }}
+            >
+              {t('acceptor.editor.addYes')}
+            </button>
+            <button
+              type="button"
+              className="button"
+              onClick={() => {
+                add('reject')
+              }}
+            >
+              {t('acceptor.editor.addNo')}
+            </button>
+          </div>
 
-      <h3>{t('acceptor.editor.newWord')}</h3>
-      <div className="own-word-row">
-        <WordGlyphs word={draft} alphabet={spec.alphabet} />
-      </div>
-      <div className="own-word-buttons" role="group" aria-label={t('acceptor.ownWord.symbols')}>
-        {spec.alphabet.map((symbol) => (
-          <button
-            key={symbol}
-            type="button"
-            className="tool-button"
-            disabled={draft.length >= LIMITS.wordLengthMax}
-            onClick={() => {
-              setDraft([...draft, symbol])
-            }}
-          >
-            <SymbolGlyph symbol={symbol} />
-            <span>{t('acceptor.ownWord.add', { symbol: symbolLabel(symbol, spec.alphabet) })}</span>
-          </button>
-        ))}
-        <button
-          type="button"
-          className="tool-button"
-          disabled={draft.length === 0}
-          onClick={() => {
-            setDraft(draft.slice(0, -1))
-          }}
-        >
-          <Icon name="erase" />
-          <span>{t('acceptor.ownWord.remove')}</span>
-        </button>
-      </div>
-      <div className="level-actions">
-        <button
-          type="button"
-          className="button"
-          onClick={() => {
-            add('accept')
-          }}
-        >
-          {t('acceptor.editor.addYes')}
-        </button>
-        <button
-          type="button"
-          className="button"
-          onClick={() => {
-            add('reject')
-          }}
-        >
-          {t('acceptor.editor.addNo')}
-        </button>
-      </div>
-
-      <div className="level-actions">
-        <label className="field inline-field">
-          <span>{t('acceptor.editor.upTo')}</span>
-          <select
-            value={Math.min(length, maxGenerate)}
-            onChange={(e) => {
-              setLength(Number(e.target.value))
-            }}
-          >
-            {Array.from({ length: maxGenerate }, (_, i) => i + 1).map((n) => (
-              <option key={n} value={n}>
-                {n}
-              </option>
-            ))}
-          </select>
-        </label>
-        <button
-          type="button"
-          className="tool-button"
-          onClick={() => {
-            edit(okEdit((l) => addWordsUpTo(l, Math.min(length, maxGenerate), nextWordId)))
-          }}
-        >
-          <Icon name="plus" />
-          <span>{t('acceptor.editor.generate')}</span>
-        </button>
-      </div>
-      <p className="muted">{t('acceptor.editor.generateHint')}</p>
+          <div className="level-actions">
+            <label className="field inline-field">
+              <span>{t('acceptor.editor.upTo')}</span>
+              <select
+                value={Math.min(length, maxGenerate)}
+                onChange={(e) => {
+                  setLength(Number(e.target.value))
+                }}
+              >
+                {Array.from({ length: maxGenerate }, (_, i) => i + 1).map((n) => (
+                  <option key={n} value={n}>
+                    {n}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <button
+              type="button"
+              className="tool-button"
+              onClick={() => {
+                edit(okEdit((l) => addWordsUpTo(l, Math.min(length, maxGenerate), nextWordId)))
+              }}
+            >
+              <Icon name="plus" />
+              <span>{t('acceptor.editor.generate')}</span>
+            </button>
+          </div>
+          <p className="muted">{t('acceptor.editor.generateHint')}</p>
+        </>
+      )}
     </section>
   )
 }

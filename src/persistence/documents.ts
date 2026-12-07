@@ -47,6 +47,8 @@ export interface ProjectDocument {
   readonly start?: Automaton
   /** „Was passiert?“ level projects: the learner's answers by question id (ADR-098). */
   readonly answers?: Readonly<Record<string, string>>
+  /** „Lauf finden“ level projects: the words with a found run to Ja (PD-079), for `level.revision`. */
+  readonly foundRuns?: readonly string[]
   readonly editor?: {
     readonly graph?: { readonly nodes?: Readonly<Record<string, GraphNodePosition>> }
   }

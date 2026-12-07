@@ -270,7 +270,7 @@ classDiagram
 
 `mode` says which automaton and world a level uses; the optional `task` says what the learner does
 (PD-034, [ADR-100](../decisions/ADR-100-task-type-separate-from-mode.md)). `taskType(level)` is
-`build` (default), `predict`, `distinguish` or `findRun`.
+`build` (default), `predict`, `distinguish`, `findRun` or `stateTable`.
 
 ```mermaid
 classDiagram
@@ -311,11 +311,16 @@ classDiagram
     +string type = findRun
     +Automaton program
   }
+  class StateTableTask {
+    +string type = stateTable
+    +Automaton program
+  }
   Level *-- "0..1" LevelStart
   Level *-- "0..1" EditLocks
   Level *-- "0..1" PredictTask
   Level *-- "0..1" DistinguishTask
   Level *-- "0..1" FindRunTask
+  Level *-- "0..1" StateTableTask
   PredictTask *-- "1..10" Question
 ```
 
@@ -338,8 +343,15 @@ classDiagram
   have a run to Ja; the learner chooses a run to Ja for each word in the given `program`. The
   predict questions `statesAfter` (the set after `step` symbols, 0 … the word's length) and
   `runCount` exist only in nondeterministic levels.
-- Level projects store the start snapshot of a `continue` level (`start`) and the answers of a
-  predict level (`answers`).
+- **„Zustandstabelle“** (`stateTable`, PD-083, [ADR-138](../decisions/ADR-138-state-table-task.md))
+  levels are nondeterministic acceptor levels without example words; the learner fills in the
+  state table of `program` ([`state-table.ts`](../../src/core/state-table.ts): the reachable sets
+  breadth first, at most eight rows). A row appears once a checked cell reaches its set; a complete
+  table completes the level. `acceptor.givenTable` shows the automaton to convert (`given`) as its
+  finished table beside a build task.
+- Level projects store the start snapshot of a `continue` level (`start`), the answers of a
+  predict level or the cells of a state table (`answers`, at most 64) and the words with a found run of a „Lauf finden“ level (`foundRuns`,
+  for the level revision in `level`, PD-082).
 
 ## Lessons and help
 

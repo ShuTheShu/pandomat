@@ -4464,7 +4464,7 @@
     },
     {
       "levelId": "L74-aus-mengen-werden-zustaende",
-      "revision": 1,
+      "revision": 2,
       "automaton": {
         "kind": "acceptor",
         "startStateId": "d0",

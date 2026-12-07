@@ -45,59 +45,62 @@ export function WordList({ level, session, program, quiz = false }: Props) {
   const testCases = testCasesOf(level)
   return (
     <div className="word-list-area">
-      <ul className="word-list" aria-label={t('acceptor.words.heading')}>
-        {spec.words.map((entry, i) => {
-          const tc = testCases[i]
-          const result = currentWorldResult(worldResults, entry.id, automaton, level)
-          const status = finding
-            ? foundRuns.includes(entry.id)
-              ? 'pass'
-              : 'open'
-            : quiz || result === undefined
-              ? 'open'
-              : result.outcome === 'pass'
+      {/* A state table has no example words (PD-083): only the own word to try. */}
+      {spec.words.length > 0 && (
+        <ul className="word-list" aria-label={t('acceptor.words.heading')}>
+          {spec.words.map((entry, i) => {
+            const tc = testCases[i]
+            const result = currentWorldResult(worldResults, entry.id, automaton, level)
+            const status = finding
+              ? foundRuns.includes(entry.id)
                 ? 'pass'
-                : 'fail'
-          const active = entry.id === selected
-          const word = tc === undefined ? entry.word : (readWord(tc.world) ?? entry.word)
-          return (
-            <li key={entry.id}>
-              <button
-                type="button"
-                className={`word-entry status-${status}${active ? ' is-selected' : ''}`}
-                aria-pressed={active}
-                onClick={() => {
-                  session.getState().selectTestCase(entry.id)
-                }}
-              >
-                {!quiz && (
-                  <span className="word-entry-icon" aria-hidden="true">
-                    {status === 'pass' ? '✓' : status === 'fail' ? '✗' : '○'}
-                  </span>
-                )}
-                <WordGlyphs word={word} alphabet={spec.alphabet} />
-                {!quiz && (
-                  <>
-                    {finding ? (
-                      <span className={`word-expected is-found-${String(status === 'pass')}`}>
-                        {t(status === 'pass' ? 'acceptor.words.runFound' : 'acceptor.words.findRun')}
-                      </span>
-                    ) : (
-                      <span className={`word-expected is-${entry.expected}`}>
-                        {t('acceptor.words.expected', { verdict: verdictLabel(entry.expected) })}
-                      </span>
-                    )}
-                    <span className="visually-hidden">
-                      {' – '}
-                      {t(STATUS_TEXT[status])}
+                : 'open'
+              : quiz || result === undefined
+                ? 'open'
+                : result.outcome === 'pass'
+                  ? 'pass'
+                  : 'fail'
+            const active = entry.id === selected
+            const word = tc === undefined ? entry.word : (readWord(tc.world) ?? entry.word)
+            return (
+              <li key={entry.id}>
+                <button
+                  type="button"
+                  className={`word-entry status-${status}${active ? ' is-selected' : ''}`}
+                  aria-pressed={active}
+                  onClick={() => {
+                    session.getState().selectTestCase(entry.id)
+                  }}
+                >
+                  {!quiz && (
+                    <span className="word-entry-icon" aria-hidden="true">
+                      {status === 'pass' ? '✓' : status === 'fail' ? '✗' : '○'}
                     </span>
-                  </>
-                )}
-              </button>
-            </li>
-          )
-        })}
-      </ul>
+                  )}
+                  <WordGlyphs word={word} alphabet={spec.alphabet} />
+                  {!quiz && (
+                    <>
+                      {finding ? (
+                        <span className={`word-expected is-found-${String(status === 'pass')}`}>
+                          {t(status === 'pass' ? 'acceptor.words.runFound' : 'acceptor.words.findRun')}
+                        </span>
+                      ) : (
+                        <span className={`word-expected is-${entry.expected}`}>
+                          {t('acceptor.words.expected', { verdict: verdictLabel(entry.expected) })}
+                        </span>
+                      )}
+                      <span className="visually-hidden">
+                        {' – '}
+                        {t(STATUS_TEXT[status])}
+                      </span>
+                    </>
+                  )}
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      )}
       {!quiz && <OwnWord session={session} alphabet={spec.alphabet} active={selected === CUSTOM_WORD_ID} />}
     </div>
   )

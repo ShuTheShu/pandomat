@@ -196,4 +196,16 @@ describe('WordsEditor: several runs (PD-079)', () => {
     renderWords(find)
     expect(screen.getByRole('option', { name: 'Ein Folgezustand je Zeichen' })).toBeDisabled()
   })
+  it('„Zustandstabelle“ has no example words and always several runs (PD-083)', () => {
+    const table = setTaskChoice(acceptorLevel, 'stateTable', {
+      kind: 'acceptor',
+      startStateId: 'a',
+      states: [{ id: 'a', name: 'A', selectedSensors: ['blossomKind'], accepting: true }],
+      transitions: [],
+    })
+    renderWords(table)
+    expect(screen.getByRole('option', { name: 'Ein Folgezustand je Zeichen' })).toBeDisabled()
+    expect(screen.queryByRole('heading', { name: /^Beispielwörter/ })).toBeNull()
+    expect(document.querySelector('.word-edit-list')).toBeNull()
+  })
 })

@@ -292,6 +292,11 @@
       "text": "Die Zustände, in denen die Läufe gerade sind, zusammen: zum Beispiel „A, B“. Beim Umwandeln wird daraus ein Zustand „A+B“."
     },
     {
+      "id": "zustandstabelle",
+      "term": "Zustandstabelle",
+      "text": "Eine Tabelle mit einer Zeile pro Zustandsmenge. Die Tabelle zeigt, zu welcher Menge die Läufe bei jedem Zeichen gehen, und ob ein Ja-Zustand dabei ist."
+    },
+    {
       "id": "umwandeln",
       "term": "Umwandeln",
       "text": "Aus einem Automaten mit mehreren Folgezuständen wird einer mit nur einer Regel je Zeichen. Er sagt bei jedem Wort dasselbe."

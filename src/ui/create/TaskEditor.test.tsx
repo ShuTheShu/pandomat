@@ -520,3 +520,44 @@ describe('TaskEditor: patterns (PD-081)', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Die beiden sagen zu jedem Wort dasselbe.')
   })
 })
+
+describe('TaskEditor: state table (PD-083)', () => {
+  afterEach(() => {
+    act(() => {
+      projectLibrary().getState().remove('p-yes')
+    })
+  })
+
+  it('„Zustandstabelle“ is a task of acceptor levels and takes the automaton of „Ausprobieren“', () => {
+    const state = renderLive(acceptorLevel, acceptor(true))
+    expect(options(choice())).toContain('Zustandstabelle (die Zustandsmengen eines Automaten eintragen)')
+    fireEvent.change(choice(), { target: { value: 'stateTable' } })
+    expect(state.level.task).toEqual({ type: 'stateTable', program: acceptor(true) })
+    expect(state.level.acceptor).toMatchObject({ words: [], nondeterminism: 'nextStates' })
+    expect(screen.getByText('Jetzt: 1 Zustände, 2 Regeln.')).toBeVisible()
+  })
+
+  it('the automaton to convert can stand beside the task as its finished state table', () => {
+    act(() => {
+      projectLibrary()
+        .getState()
+        .upsert(
+          projectDocument({
+            id: 'p-yes',
+            title: 'Mein Akzeptor',
+            program: { automaton: acceptor(true), layout: {} },
+          }),
+        )
+    })
+    const state = renderLive(acceptorLevel, acceptor(true))
+    expect(screen.queryByRole('checkbox', { name: 'Als Zustandstabelle zeigen' })).toBeNull()
+    const pickers = screen.getAllByRole('combobox', { name: /^Programm übernehmen aus/ })
+    fireEvent.change(pickers.at(-1)!, { target: { value: 'p-yes' } })
+    const table = screen.getByRole('checkbox', { name: 'Als Zustandstabelle zeigen' })
+    fireEvent.click(table)
+    expect(state.level.acceptor?.givenTable).toBe(true)
+    expect(screen.getByText(/zuerst die fertige Zustandstabelle/)).toBeVisible()
+    fireEvent.click(table)
+    expect(state.level.acceptor?.givenTable).toBeUndefined()
+  })
+})

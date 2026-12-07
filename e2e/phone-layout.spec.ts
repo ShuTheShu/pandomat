@@ -20,6 +20,8 @@ const PAGES = [
   '/#/learn/L70-bambus-luecke-bambus/task',
   '/#/learn/L87-bambus-dann-luecke/task',
   '/#/learn/L92-nur-bambus-als-muster/task',
+  '/#/learn/L102-die-zustandstabelle/task',
+  '/#/learn/L74-aus-mengen-werden-zustaende/task',
 ]
 
 test('no page is wider than the screen', async ({ page }) => {

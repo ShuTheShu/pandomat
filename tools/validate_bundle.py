@@ -416,6 +416,31 @@ def nfa_sets(a, word):
     return out
 
 
+STATE_TABLE_ROWS_MAX = 8
+
+
+def state_table(a, alphabet, rows_max=STATE_TABLE_ROWS_MAX):
+    """„Zustandstabelle“ (PD-083): [(set, [next row per symbol], accepting)] in breadth-first order from
+    the start set, or None beyond rows_max rows."""
+    sets = [jump_closure(a, [a['startStateId']])[0]]
+    rows = []
+    i = 0
+    while i < len(sets):
+        nxt = []
+        for symbol in alphabet:
+            moved = [t['to'] for s in sets[i] for t in reading_rules(a, s, symbol)]
+            to = jump_closure(a, moved)[0]
+            if to not in sets:
+                sets.append(to)
+            nxt.append(sets.index(to))
+        accepting = any(s.get('accepting') is True for s in a['states'] if s['id'] in sets[i])
+        rows.append((sets[i], nxt, accepting))
+        if len(sets) > rows_max:
+            return None
+        i += 1
+    return rows
+
+
 def nfa_outcome(a, word):
     """(verdict, haltReason, steps) of all runs at once."""
     sets = nfa_sets(a, word)
@@ -554,8 +579,9 @@ def base_level_errors(lvl):
         words = spec['words']
         if len(words) > WORDS_MAX:
             errors.append('LIMIT_EXCEEDED')
-        # A distinguish level has no example words: the learner finds the word (ADR-099).
-        if not words and task_type(lvl) != 'distinguish':
+        # A distinguish level has no example words: the learner finds the word (ADR-099); a state
+        # table replaces them (PD-083).
+        if not words and task_type(lvl) not in ('distinguish', 'stateTable'):
             errors.append('NO_MAIN_TEST_CASE')
         if len({w['id'] for w in words}) != len(words):
             errors.append('DUPLICATE_TEST_CASE_ID')
@@ -576,6 +602,9 @@ def base_level_errors(lvl):
         given = spec.get('given')
         if given is not None and (not is_acceptor(given)
                                   or validate_automaton(given, alphabet, 'classic', nondeterminism='jumps')[0]):
+            errors.append('TASK_SPEC_MISMATCH')
+        # The given automaton as its state table (PD-083): needs the automaton, and must fit on a screen.
+        if 'givenTable' in spec and (given is None or state_table(given, alphabet) is None):
             errors.append('TASK_SPEC_MISMATCH')
         return errors
     tcs = lvl['testCases']
@@ -735,7 +764,32 @@ def task_errors(lvl):
         if not program_errors and any(w['expected'] != 'accept' or nfa_outcome(task['program'], w['word'])[0] != 'accept'
                                       for w in words):
             errors.append('TASK_SPEC_MISMATCH')
+    if task is not None and task['type'] == 'stateTable':
+        # „Zustandstabelle“ (PD-083): a nondeterministic program whose table fits; no example words
+        if level_mode(lvl) != 'acceptor' or nondeterminism_of(lvl) is None:
+            errors.append('TASK_SPEC_MISMATCH')
+        program_errors = given_program_errors(lvl, task['program'], must_run=True)
+        errors += program_errors
+        spec = lvl.get('acceptor', {})
+        if spec.get('words'):
+            errors.append('TASK_SPEC_MISMATCH')
+        if not program_errors and 'alphabet' in spec and state_table(task['program'], spec['alphabet']) is None:
+            errors.append('TASK_SPEC_MISMATCH')
     return errors
+
+
+def check_state_table(program, alphabet, where):
+    """The table, read as an automaton with one rule per symbol, says what the NFA says on every word
+    up to length 6 (PD-083): the rows are the right sets."""
+    rows = state_table(program, alphabet)
+    assert_true(rows is not None, f'{where}: state table too big')
+    for word in words_up_to(alphabet, 6):
+        row = 0
+        for symbol in word:
+            row = rows[row][1][alphabet.index(symbol)]
+        verdict = 'accept' if rows[row][2] else 'reject'
+        assert_true(verdict == nfa_outcome(program, word)[0], f'{where}: state table differs on {word}')
+    return len(rows)
 
 
 def sorted_sensors(state):
@@ -1197,7 +1251,7 @@ def check_builtin_levels(seed, solutions, validate):
     assert_true(len(index) == len(solutions), 'duplicate reference entry')
     assert_true(len({lvl['id'] for lvl in seed}) == len(seed), 'duplicate seed level id')
     by_id = {lvl['id']: lvl for lvl in seed}
-    stats = {'checks': 0, 'acceptor': 0, 'start': 0, 'predict': 0, 'questions': 0, 'distinguish': 0, 'findRun': 0,
+    stats = {'checks': 0, 'acceptor': 0, 'start': 0, 'predict': 0, 'questions': 0, 'distinguish': 0, 'findRun': 0, 'stateTable': 0,
              'pattern': 0}
     multi_state = 0
     used_sensors, used_actions, wraps = set(), set(), False
@@ -1221,6 +1275,12 @@ def check_builtin_levels(seed, solutions, validate):
         if task_type(lvl) == 'findRun':  # level_errors proved a run to Ja for every word (PD-079)
             stats['findRun'] += 1
             continue
+        if task_type(lvl) == 'stateTable':
+            check_state_table(lvl['task']['program'], lvl['acceptor']['alphabet'], where)
+            stats['stateTable'] += 1
+            continue
+        if 'givenTable' in lvl.get('acceptor', {}):
+            check_state_table(lvl['acceptor']['given'], lvl['acceptor']['alphabet'], where + ' given')
         assert_true(ref is not None and 'automaton' in ref, f'{where}: no reference automaton for '
                                                             f'revision {lvl["revision"]}')
         a = ref['automaton']
@@ -1457,7 +1517,7 @@ def main():
           f'{task_counts["equivalence"]} equivalence, {task_counts["levelValidation"]} level validation), '
           f'{len(seed)} seed levels ({stats["acceptor"]} acceptor build levels, {stats["start"]} with a start '
           f'program, {stats["predict"]} predict with {stats["questions"]} questions, {stats["distinguish"]} '
-          f'distinguish, {stats["pattern"]} patterns), {stats["checks"]} seed-world and example-word reference checks')
+          f'distinguish, {stats["stateTable"]} state tables, {stats["pattern"]} patterns), {stats["checks"]} seed-world and example-word reference checks')
     if validate:
         print('OK: fixtures validated against JSON schemas (jsonschema, Draft-7 keyword subset)')
     else:

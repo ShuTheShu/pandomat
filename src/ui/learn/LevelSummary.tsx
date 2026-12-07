@@ -3,6 +3,7 @@
 import { acceptorContextOf, levelRequirements, testCasesOf } from '../../core/level'
 import { levelMode, taskType, type Level } from '../../core/types'
 import { openCasesOf } from '../../core/automaton'
+import { stateTable, tableProgress } from '../../core/state-table'
 import { t } from '../../i18n'
 import {
   levelLibrary,
@@ -50,6 +51,7 @@ export function LevelSummary({ level, builtIn, session, program, simulation, onR
   const start = useProgramEditor(program, (s) => s.start?.automaton)
   const checked = useLevelSession(session, (s) => s.checked)
   const distinguished = useLevelSession(session, (s) => s.distinguishResult?.result.correct === true)
+  const tableChecked = useLevelSession(session, (s) => s.tableChecked)
   const worldResults = useLevelSession(session, (s) => s.worldResults)
   const completed = useProgress((s) => statusOf(s, level.id, level.revision) === 'completed')
   const library = useLevelLibrary((s) => s)
@@ -64,8 +66,19 @@ export function LevelSummary({ level, builtIn, session, program, simulation, onR
   const build = type === 'build'
   const questions = questionsOf(level)
   const required = results.filter((r) => r.tc.required)
+  // A state table counts as one answer: done once every row is there and right (PD-083).
+  const table =
+    level.task?.type === 'stateTable' && level.acceptor !== undefined
+      ? stateTable(level.task.program, level.acceptor.alphabet)
+      : undefined
+  const tableDone = table !== undefined && tableProgress(table, tableChecked).complete
   // Predict levels count right answers, distinguish levels the one answer (PD-034).
-  const total = type === 'predict' ? questions.length : type === 'distinguish' ? 1 : required.length
+  const total =
+    type === 'predict'
+      ? questions.length
+      : type === 'distinguish' || type === 'stateTable'
+        ? 1
+        : required.length
   const passedRequired =
     type === 'predict'
       ? questions.filter((q) => checked[q.id]?.correct === true).length
@@ -73,7 +86,11 @@ export function LevelSummary({ level, builtIn, session, program, simulation, onR
         ? distinguished
           ? 1
           : 0
-        : required.filter((r) => r.result?.outcome === 'pass').length
+        : type === 'stateTable'
+          ? tableDone
+            ? 1
+            : 0
+          : required.filter((r) => r.result?.outcome === 'pass').length
   const allPassed = passedRequired === total
   const openItems = build ? levelRequirements(level, automaton, start) : []
   const direct = levelMode(level) === 'direct'
@@ -101,9 +118,11 @@ export function LevelSummary({ level, builtIn, session, program, simulation, onR
             ? distinguished
               ? t('distinguish.summaryDone')
               : t('distinguish.summaryOpen')
-            : context === undefined
-              ? t('learn.passedCount', { passed: passedRequired, total })
-              : t('acceptor.summary.passedCount', { passed: passedRequired, total })}
+            : type === 'stateTable'
+              ? t(tableDone ? 'stateTable.summaryDone' : 'stateTable.summaryOpen')
+              : context === undefined
+                ? t('learn.passedCount', { passed: passedRequired, total })
+                : t('acceptor.summary.passedCount', { passed: passedRequired, total })}
       </p>
       {build && allPassed && openItems.length > 0 && (
         <div className="notice open-cases" role="status">
