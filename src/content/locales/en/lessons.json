@@ -1544,20 +1544,20 @@
     "source": "79f139c3"
   },
   "lessons/L66-alle-laeufe/sections/1/paragraphs/1": {
-    "text": "The automaton is then in several states at the same time.",
-    "source": "bec01fa8"
+    "text": "The automaton is then in several states at once. Together these states are called a set of states.",
+    "source": "e33b9789"
   },
   "lessons/L66-alle-laeufe/sections/1/more/0": {
-    "text": "Computer scientists call this a set of states.",
-    "source": "c146a1a7"
+    "text": "Computer scientists write a set of states with curly brackets, for example “{A, B}”.",
+    "source": "5792d90f"
   },
   "lessons/L67-in-welchen-zustaenden/title": {
     "text": "In several states",
     "source": "216953c5"
   },
   "lessons/L67-in-welchen-zustaenden/lead": {
-    "text": "From now on the debugger follows all runs at once.",
-    "source": "273ac9aa"
+    "text": "From now on the debugger shows all runs at once: as a set of states.",
+    "source": "737537fa"
   },
   "lessons/L67-in-welchen-zustaenden/sections/0/heading": {
     "text": "All runs",
@@ -1568,8 +1568,8 @@
     "source": "78dedc16"
   },
   "lessons/L67-in-welchen-zustaenden/sections/0/paragraphs/1": {
-    "text": "If a state has no rule for the symbol, it drops out. If no state is left, the answer is No.",
-    "source": "e6c23475"
+    "text": "If a state has no rule for the symbol, it drops out. If no state is left, the answer is No. With this automaton that never happens: A has a rule for every symbol.",
+    "source": "cf06a624"
   },
   "lessons/L67-in-welchen-zustaenden/sections/0/paragraphs/2": {
     "text": "At the end the automaton says Yes if one of its states is a yes state. Then a run to Yes lights up in the graph.",
@@ -1804,8 +1804,8 @@
     "source": "135ab9f3"
   },
   "lessons/L82-wohin-ohne-lesen/sections/0/paragraphs/1": {
-    "text": "So already at the start it is in three states: Start, only bamboo and even.",
-    "source": "25ab1137"
+    "text": "So already at the start it is in three states: Start, only bamboo and even. Start itself reads no symbol: after the first symbol it is no longer there.",
+    "source": "2b048163"
   },
   "lessons/L82-wohin-ohne-lesen/sections/0/paragraphs/2": {
     "text": "After every symbol it follows all jumps again, in the same step.",
@@ -1896,8 +1896,8 @@
     "source": "a40dbdd7"
   },
   "lessons/L87-bambus-dann-luecke/sections/0/paragraphs/0": {
-    "text": "A pattern is a row of tiles. Each tile is a symbol: bamboo or gap.",
-    "source": "fe6c3791"
+    "text": "A pattern is a row of tiles. Here each tile is a symbol: bamboo or gap. Later, tiles for “or” and “any number of times” are added.",
+    "source": "20308d9f"
   },
   "lessons/L87-bambus-dann-luecke/sections/0/paragraphs/1": {
     "text": "A word fits the pattern if it matches it symbol by symbol. Only “bamboo, gap” fits this pattern.",
@@ -1912,12 +1912,12 @@
     "source": "0ef9e7af"
   },
   "lessons/L87-bambus-dann-luecke/sections/1/paragraphs/0": {
-    "text": "Each tile is a place with a number. When the panda reads a symbol, the place where it is in the pattern right now lights up.",
-    "source": "b9fae796"
+    "text": "Each symbol tile is a place with a number. When the panda reads a symbol, the place where it is in the pattern lights up.",
+    "source": "016959d1"
   },
   "lessons/L87-bambus-dann-luecke/sections/1/paragraphs/1": {
-    "text": "If the last place lights up at the end of the word, the word fits. If no place lights up any more, it does not fit.",
-    "source": "4fac9d41"
+    "text": "When the word is over, look at the places that light up. If the pattern may stop at one of them, the word fits. Here that is only the last place. If no place lights up any more, it does not fit.",
+    "source": "2fba3deb"
   },
   "lessons/L87-bambus-dann-luecke/sections/1/more/0": {
     "text": "The places are the states of an automaton. At the beginning it is in no place: it has not read anything yet.",
@@ -1940,16 +1940,16 @@
     "source": "6b318fc4"
   },
   "lessons/L88-das-eine-oder-das-andere/sections/0/paragraphs/1": {
-    "text": "“Bamboo” and “gap, gap” fit this pattern. While reading, the place on the side that fits the word lights up.",
-    "source": "61910d52"
+    "text": "“Bamboo” and “gap, gap” fit this pattern. While reading, the place on the side that fits the word lights up. The pattern may stop after place 1 and after place 3.",
+    "source": "8e8c8d8d"
   },
   "lessons/L89-beliebig-oft/title": {
     "text": "The star",
     "source": "0420aee6"
   },
   "lessons/L89-beliebig-oft/lead": {
-    "text": "A star says: what is before it may repeat.",
-    "source": "24a165d2"
+    "text": "A star says: what stands directly before it may repeat.",
+    "source": "b507cc52"
   },
   "lessons/L89-beliebig-oft/sections/0/heading": {
     "text": "Any number of times",
@@ -1960,8 +1960,8 @@
     "source": "0336f921"
   },
   "lessons/L89-beliebig-oft/sections/0/paragraphs/1": {
-    "text": "It may also not appear at all! All of these words fit “gap, bamboo any number of times”, even “gap” alone.",
-    "source": "adf35bd6"
+    "text": "It may also come not at all! All these words fit “gap, bamboo any number of times”, even “gap” on its own. So the pattern may already stop after place 1.",
+    "source": "9b90a136"
   },
   "lessons/L89-beliebig-oft/sections/1/heading": {
     "text": "In several places at once",
@@ -1972,8 +1972,8 @@
     "source": "dfa1508d"
   },
   "lessons/L89-beliebig-oft/sections/1/paragraphs/1": {
-    "text": "Here two places light up after a bamboo: maybe it was the bamboo that repeats. Maybe it was already the second one.",
-    "source": "4cd72ff1"
+    "text": "Here places 1 and 2 light up after one bamboo: maybe it was the bamboo at place 1, which repeats. Maybe it was already the bamboo at place 2.",
+    "source": "0b94ca11"
   },
   "lessons/L90-klammern/title": {
     "text": "What repeats?",
@@ -1994,6 +1994,10 @@
   "lessons/L90-klammern/sections/0/paragraphs/1": {
     "text": "If more should repeat, put it in brackets. Here the whole piece “bamboo, gap” repeats.",
     "source": "d72059e9"
+  },
+  "lessons/L90-klammern/sections/0/paragraphs/2": {
+    "text": "Brackets also help with “or”: “gap, (bamboo or gap)” fits “gap, bamboo” and “gap, gap”. Without brackets, “gap, bamboo or gap” means: “gap, bamboo” or “gap”.",
+    "source": "59173a3b"
   },
   "lessons/L90-klammern/sections/1/heading": {
     "text": "Comparing two patterns",
@@ -2039,6 +2043,10 @@
     "text": "If it does not fit exactly yet, it shows you the shortest word with a difference. You can try that right away.",
     "source": "35c468b4"
   },
+  "lessons/L92-nur-bambus-als-muster/sections/1/more/0": {
+    "text": "Patterns exist in everyday life too. Search fields, text editors and forms check text with regular expressions. A postcode, for example, fits the pattern “five digits”.",
+    "source": "1b367439"
+  },
   "lessons/L97-ein-baustein-pro-zeichen/title": {
     "text": "From pattern to automaton",
     "source": "6b687295"
@@ -2059,13 +2067,17 @@
     "text": "One after the other means: a jump leads from the end of one building block to the beginning of the next. The end of the last building block says Yes.",
     "source": "646abc52"
   },
+  "lessons/L97-ein-baustein-pro-zeichen/sections/0/paragraphs/2": {
+    "text": "Two symbols directly one after the other also work without a jump: the second block then starts in the last state of the first.",
+    "source": "dec3c72c"
+  },
   "lessons/L97-ein-baustein-pro-zeichen/sections/1/heading": {
     "text": "Or and any number of times",
     "source": "6c930206"
   },
   "lessons/L97-ein-baustein-pro-zeichen/sections/1/paragraphs/0": {
-    "text": "“Or” is a new start. It jumps to each part. From the end of each part, it goes on to the shared end.",
-    "source": "3924db3b"
+    "text": "“or” is a new start. It jumps to each part without reading. From the end of each part it goes on with what comes after the “or”. If nothing comes after it, the end of each part says Yes.",
+    "source": "39904050"
   },
   "lessons/L97-ein-baustein-pro-zeichen/sections/1/paragraphs/1": {
     "text": "“Any number of times” is a new state, beginning and end at once. One jump leads into the building block, one jump leads back. Always use a new state for this, otherwise the automaton may fit too many words.",
@@ -2074,5 +2086,9 @@
   "lessons/L97-ein-baustein-pro-zeichen/sections/1/more/0": {
     "text": "This construction is called the Thompson construction, after Ken Thompson. In 1968 he used it to search for patterns in a text editor.",
     "source": "0d8b31e9"
+  },
+  "lessons/L97-ein-baustein-pro-zeichen/sections/1/more/1": {
+    "text": "In path 3 you already glued automata together with jumps: “Either – or” is an “or”, “First one, then the other” is one after the other, and “Again and again” is “any number of times”.",
+    "source": "51fcfdcc"
   }
 }

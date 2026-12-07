@@ -445,6 +445,7 @@ function LevelWorkspace({
             level
             levelResult={levelResult}
             runViewLocked={viewLocked}
+            pattern={patternLevel}
           />
         )}
       </main>
@@ -494,6 +495,7 @@ function LevelWorkspace({
               level
               levelResult={levelResult}
               runViewLocked={viewLocked}
+              pattern={patternLevel}
             />
           )}
           <section className="debugger-program" aria-labelledby="debugger-program-heading">

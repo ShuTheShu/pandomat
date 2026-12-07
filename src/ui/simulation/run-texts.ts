@@ -131,12 +131,19 @@ export function choiceQuestion(run: Run, choices: readonly Choice[]): string {
   })
 }
 
-/** The verdict of a nondeterministic run in words; undefined for every other run. */
-export function runsVerdictText(run: Run): string | undefined {
+/**
+ * The verdict of a nondeterministic run in words; undefined for every other run. A pattern (PD-081)
+ * speaks of its places: „Kein Platz mehr im Muster – Nein.“
+ */
+export function runsVerdictText(run: Run, pattern = false): string | undefined {
   const view = runViewOf(run.config)
   const { snapshot } = run
   if (view === undefined || snapshot.verdict === undefined) return undefined
   const a = run.config.automaton
+  if (view === 'all' && pattern) {
+    if (snapshot.haltReason === 'noStateLeft') return t('runs.verdict.patternNone')
+    return t(snapshot.verdict === 'accept' ? 'runs.verdict.patternYes' : 'runs.verdict.patternNo')
+  }
   if (view === 'all') {
     if (snapshot.haltReason === 'noStateLeft') return t('runs.verdict.noStateLeft')
     const path = runToYes(run)

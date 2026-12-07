@@ -309,12 +309,12 @@
     {
       "id": "sprung",
       "term": "Sprung ohne Lesen",
-      "text": "Eine Regel ohne „Vorwärts“: Der Automat wechselt den Zustand, ohne ein Zeichen zu lesen. Im Graph ist ihr Pfeil gestrichelt."
+      "text": "Eine Regel „— ohne Lesen“: Der Automat wechselt den Zustand, ohne ein Zeichen zu lesen. Im Graphen ist ihr Pfeil gestrichelt."
     },
     {
       "id": "muster",
       "term": "Muster",
-      "text": "Eine kurze Beschreibung einer Sprache aus Kacheln: Zeichen, „oder“, „beliebig oft“ und Klammern. Ein Wort passt, wenn es zum Muster passt. Informatiker sagen „regulärer Ausdruck“."
+      "text": "Eine kurze Beschreibung einer Sprache aus Kacheln: Zeichen, „oder“, „beliebig oft“ und Klammern. Ein Wort passt, wenn das Muster es Zeichen für Zeichen beschreibt. Informatiker sagen „regulärer Ausdruck“."
     },
     {
       "id": "stelle",
@@ -334,7 +334,7 @@
     {
       "id": "klammer",
       "term": "Klammern",
-      "text": "Klammern fassen einen Teil des Musters zusammen. „(Bambus, Lücke) beliebig oft“ wiederholt das ganze Stück, nicht nur die Lücke."
+      "text": "Klammern fassen einen Teil des Musters zusammen. „(Bambus, Lücke) beliebig oft“ wiederholt das ganze Stück, nicht nur die Lücke. Auch „oder“ gilt dann nur in der Klammer."
     },
     {
       "id": "muster-schreiben",

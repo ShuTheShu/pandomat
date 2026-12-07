@@ -268,6 +268,63 @@ describe('„Gleich oder verschieden?“ levels (PD-034, ADR-099)', () => {
   )
 })
 
+describe('a conversion checks every word, not only the listed ones (PD-084)', () => {
+  const passesWords = (level: Level, automaton: Automaton) => {
+    const result = checkLevel(level, automaton)
+    if (!result.ok) throw new Error(`${level.id}: unexpected validation failure`)
+    expect(result.check.results.every((r) => r.outcome === 'pass')).toBe(true)
+    return result.check
+  }
+
+  it('a wrong rule that no listed word reads fails beside the given automaton', () => {
+    const level = levelById('L74-aus-mengen-werden-zustaende')
+    const reference = referenceFor(level)
+    const id = (name: string) => reference.states.find((st) => st.name === name)?.id
+    // From A, „Lücke“ now leads to „A+C“: Ja to „Lücke“, which no listed word tries.
+    const wrong: Automaton = {
+      ...reference,
+      transitions: reference.transitions.map((t) =>
+        t.from === id('A') && t.conditions.blossomKind === 'none' ? { ...t, to: id('A+C') ?? t.to } : t,
+      ),
+    }
+    const check = passesWords(level, wrong)
+    expect(check.completed).toBe(false)
+    expect(check.openItems?.map((d) => [d.code, d.params.word, d.params.fits, d.params.pattern])).toEqual([
+      ['GIVEN_LANGUAGE_DIFFERS', 'L', true, false],
+    ])
+  })
+
+  it('a jump back too many fails beside the given pattern', () => {
+    const level = levelById('L97-ein-baustein-pro-zeichen')
+    const reference = referenceFor(level)
+    const last = reference.states.find((st) => st.accepting === true)?.id ?? ''
+    // A jump from the end back to the start: „Bambus, Lücke“ any number of times.
+    const wrong: Automaton = {
+      ...reference,
+      transitions: [
+        ...reference.transitions,
+        {
+          id: 'back',
+          from: last,
+          to: reference.startStateId,
+          conditions: { blossomKind: 'any' },
+          actions: [],
+        },
+      ],
+    }
+    const check = passesWords(level, wrong)
+    expect(check.completed).toBe(false)
+    expect(check.openItems?.map((d) => [d.code, d.params.word, d.params.fits, d.params.pattern])).toEqual([
+      ['GIVEN_LANGUAGE_DIFFERS', 'BLBL', true, true],
+    ])
+  })
+
+  it('a build level without anything to convert does not compare', () => {
+    const level = levelById('L69-das-vorletzte-zeichen')
+    expect(levelRequirements(level, referenceFor(level))).toEqual([])
+  })
+})
+
 describe('REF-02/REF-04 broken solutions fail and name level and test world', () => {
   it('a reference with removed transitions fails with a runtime error in a named world', () => {
     const level = levels[0]

@@ -264,12 +264,12 @@
     "source": "b1de71be"
   },
   "retell/L67-in-welchen-zustaenden": {
-    "text": "Follow all states at once. Which are they after the symbol? Yes or No at the end?",
-    "source": "5e97def1"
+    "text": "Follow all states at once. Which states is the automaton in after each symbol? Does it say Yes or No at the end?",
+    "source": "fa1e13b5"
   },
   "retell/L68-wie-viele-laeufe": {
-    "text": "Count the runs for four bamboos. And count the states.",
-    "source": "672aa2e1"
+    "text": "Count the runs for four bamboos and name the states. What is left after a gap?",
+    "source": "d9b1b342"
   },
   "retell/L69-das-vorletzte-zeichen": {
     "text": "Yes if a bamboo stands second to last. Use two rules for bamboo.",
@@ -288,8 +288,8 @@
     "source": "0f357139"
   },
   "retell/L73-zwei-automaten-eine-sprache": {
-    "text": "Do Mia and Ben say the same for every word? Look for a word on which they answer differently.",
-    "source": "886f6f19"
+    "text": "Do Mia and Ben say the same for every word? Look for a word where they answer differently. Or say that there is none.",
+    "source": "3936265d"
   },
   "retell/L102-die-zustandstabelle": {
     "text": "In every row, tick where the runs go with gap and with bamboo. Say whether a yes state is in the set. New rows appear when you check.",
@@ -368,8 +368,8 @@
     "source": "10a33533"
   },
   "retell/L92-nur-bambus-als-muster": {
-    "text": "Write a pattern that fits every word made only of bamboo. Also the empty word.",
-    "source": "aef99993"
+    "text": "Write a pattern that fits exactly the words of bamboo only. The empty word too.",
+    "source": "b64e27e2"
   },
   "retell/L93-erst-luecken-dann-bambus-als-muster": {
     "text": "Write a pattern: first only gaps, then only bamboo. Either part may be missing.",
@@ -400,11 +400,11 @@
     "source": "4986762c"
   },
   "retell/L100-alles-zusammen": {
-    "text": "Build an automaton for the pattern next to the task. It must fit exactly the same words.",
-    "source": "39b34dd9"
+    "text": "Build an automaton for the pattern beside the task. It says Yes to exactly the words the pattern fits.",
+    "source": "5601122d"
   },
   "retell/L101-vom-automaten-zum-muster": {
-    "text": "An automaton is next to the task. Write a pattern that fits the same words.",
-    "source": "e85c3832"
+    "text": "Beside the task is an automaton. Write a pattern that fits exactly the words it says Yes to.",
+    "source": "9458eb99"
   }
 }

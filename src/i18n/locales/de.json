@@ -327,6 +327,10 @@
       "title": "Muster passt noch nicht genau",
       "detail": "Dein Muster und die Sprache sind bei {word} verschieden."
     },
+    "GIVEN_LANGUAGE_DIFFERS": {
+      "title": "Noch nicht bei jedem Wort dasselbe",
+      "detail": "Dein Automat und der gegebene sagen bei {word} Verschiedenes."
+    },
     "READ_ONLY_PROGRAM": {
       "title": "Nur zum Lesen",
       "detail": "Dieses Programm kannst du hier nur lesen, nicht ändern."
@@ -1367,7 +1371,8 @@
       "symbols": "Neue Ansicht „Mit Zeichen“: Jede Regel nennt nur das Zeichen. Vorwärts geht es von selbst. Du findest sie über der Tabelle bei „Regeln anzeigen“.",
       "short": "Neue Ansicht „Kurz“: eine Karte pro Zustand, bei jedem Zeichen nur der Folgezustand. Du findest sie über der Tabelle bei „Regeln anzeigen“.",
       "optional": "Ohne Falle: Als Folgezustand kannst du jetzt „✕ Nein (sofort)“ wählen. Dann hört der Panda sofort auf zu lesen, und die Antwort ist Nein.",
-      "required": "Mit Falle: Hier gibt es „Nein“ nicht als Folgezustand. Für ein Nein brauchst du wieder eine Falle, und jede Regel muss ausgefüllt sein."
+      "required": "Mit Falle: Hier gibt es „Nein“ nicht als Folgezustand. Für ein Nein brauchst du wieder eine Falle, und jede Regel muss ausgefüllt sein.",
+      "runs": "Mehrere Folgezustände: Fehlt einem Zustand eine Regel, endet nur dieser Lauf. Eine Falle brauchst du nicht."
     }
   },
   "acceptorHelp": {
@@ -1384,7 +1389,9 @@
     "ruleHeading": "Das gilt in dieser Aufgabe",
     "trap": {
       "required": "Mit Falle: Jede Regel braucht einen Folgezustand, und jeder Zustand sagt am Wortende Ja oder Nein. Steht ein Nein schon vor dem Wortende fest, baust du eine Falle.",
-      "optional": "Ohne Falle: Als Folgezustand kannst du „✕ Nein (sofort)“ wählen. Dann hört der Panda sofort auf zu lesen, und die Antwort ist Nein. Eine Falle brauchst du nicht."
+      "optional": "Ohne Falle: Als Folgezustand kannst du „✕ Nein (sofort)“ wählen. Dann hört der Panda sofort auf zu lesen, und die Antwort ist Nein. Eine Falle brauchst du nicht.",
+      "nextStates": "Mehrere Folgezustände: Ein Zustand darf für ein Zeichen mehrere Regeln haben oder keine. Ohne Regel endet nur dieser Lauf. Der Automat sagt Ja, wenn ein Lauf in einem Ja-Zustand endet.",
+      "jumps": "Mehrere Folgezustände und Sprünge: Ein Zustand darf für ein Zeichen mehrere Regeln haben oder keine. Ohne Regel endet nur dieser Lauf. Ein Sprung ohne Lesen wechselt den Zustand, ohne ein Zeichen zu lesen. Der Automat sagt Ja, wenn ein Lauf in einem Ja-Zustand endet."
     }
   },
   "guide": {
@@ -1582,7 +1589,13 @@
       "howtoAcceptor": "Wie baue ich einen Akzeptor?",
       "howtoRead": "Wie lese ich ein Programm?",
       "howtoCompare": "Wie vergleiche ich zwei Automaten?",
-      "whyAnswer": "Warum stimmt meine Antwort nicht?"
+      "whyAnswer": "Warum stimmt meine Antwort nicht?",
+      "howtoReadRuns": "Wie verfolge ich die Läufe?",
+      "howtoReadPattern": "Wie lese ich ein Muster?",
+      "howtoComparePatterns": "Wie vergleiche ich zwei Muster?",
+      "howtoFindRun": "Wie finde ich einen Lauf?",
+      "howtoStateTable": "Wie fülle ich die Zustandstabelle aus?",
+      "howtoWritePattern": "Wie schreibe ich ein Muster?"
     },
     "moreHint": "Noch ein Tipp ({n} von {total})",
     "lastHint": "Das war der letzte Tipp.",
@@ -1615,11 +1628,47 @@
     "whyPredict": "Frage {n}: Deine Antwort war: {given}. Richtig ist: {expected}.",
     "whyPredictDebug": "Geh im Debugger Schritt für Schritt durch. Dann siehst du, wo es anders lief.",
     "whyDistinguishWord": "Bei diesem Wort sagen beide dasselbe. Probiere ein anderes Wort.",
-    "whyDistinguishSame": "Es gibt ein Wort, bei dem die beiden verschieden antworten. Es hat {n} Zeichen."
+    "whyDistinguishSame": "Es gibt ein Wort, bei dem die beiden verschieden antworten. Es hat {n} Zeichen.",
+    "readRuns": {
+      "start": "Der Automat beginnt im Startzustand. Bei jedem Zeichen nimmt er die Regel für dieses Zeichen.",
+      "split": "Hat ein Zustand für das Zeichen mehrere Regeln, teilt sich der Lauf. Hat er keine, ist dieser Lauf zu Ende.",
+      "jumps": "Folge am Anfang und nach jedem Zeichen allen Sprüngen ohne Lesen.",
+      "sets": "Schreib nach jedem Zeichen auf, in welchen Zuständen die Läufe sind. Jeder Zustand zählt nur einmal.",
+      "end": "Endet mindestens ein Lauf in einem Ja-Zustand, sagt der Automat Ja.",
+      "endOne": "Am Ende des Wortes sagt der Zustand, in dem der Lauf steht, Ja oder Nein."
+    },
+    "readPattern": {
+      "intro": "Das Muster liest das Wort Zeichen für Zeichen. Nach jedem Zeichen leuchten die Stellen, an denen dieses Zeichen gewesen sein kann.",
+      "several": "Bei „oder“ und „beliebig oft“ leuchten oft mehrere Stellen gleichzeitig.",
+      "end": "Ist das Wort zu Ende, schau auf die leuchtenden Stellen. Darf das Muster an einer davon aufhören, passt das Wort.",
+      "none": "Leuchtet nach einem Zeichen keine Stelle mehr, passt das Wort nicht."
+    },
+    "comparePatterns": {
+      "intro": "Zwei Muster sind gleichwertig, wenn sie auf dieselben Wörter passen.",
+      "same": "Findest du keins, überlege: Beschreiben beide dieselben Wörter, nur anders geschrieben?"
+    },
+    "findRun": {
+      "step": "Drück „Einzelschritt“. Hat der Zustand für das Zeichen mehrere Regeln, fragt der Debugger, wie es weitergeht.",
+      "choose": "Wähle einen Folgezustand. Überleg vorher: Welcher Weg kann am Ende in einem Ja-Zustand sein?",
+      "back": "Endet der Lauf nicht in einem Ja-Zustand, geh mit „Schritt zurück“ zur letzten Wahl. Probier dort den anderen Weg.",
+      "done": "Ein Wort ist gefunden, wenn dein Lauf das ganze Wort liest und in einem Ja-Zustand endet."
+    },
+    "stateTable": {
+      "row": "Nimm eine Zeile. Schau für jeden Zustand der Menge nach, wohin seine Regeln mit dem Zeichen führen.",
+      "union": "Kreuz alle Ziele zusammen an. Hat keiner eine Regel, kreuz „Kein Zustand“ an.",
+      "end": "Ist ein Ja-Zustand in der Menge, wähle „Ja“. Sonst wähle „Nein“.",
+      "check": "Drück „Prüfen“. Für jede neue Menge kommt eine Zeile dazu. Kommt keine neue mehr, ist die Tabelle fertig."
+    },
+    "writePattern": {
+      "build": "Bau dein Muster mit den Knöpfen unter dem Muster oder mit der Tastatur.",
+      "operators": "„oder“ trennt zwei Möglichkeiten. „beliebig oft“ wiederholt, was direkt davor steht – auch keinmal.",
+      "brackets": "Klammern fassen Teile zusammen. Dann gilt „oder“ nur in der Klammer, und „beliebig oft“ wiederholt die ganze Klammer.",
+      "test": "Probier Wörter im Beet aus. Passt dein Muster genau auf die Wörter der Sprache, ist das Level geschafft."
+    }
   },
   "book": {
     "heading": "Lernbuch",
-    "intro": "Alle Einführungen zum Nachlesen, in zwei Teilen wie die Lernpfade und darin nach Kapiteln geordnet. Hast du alle Aufgaben zu einer Einführung geschafft, wird sie golden. Knobel-Level zählen nicht mit.",
+    "intro": "Alle Einführungen zum Nachlesen, nach Lernpfaden und darin nach Kapiteln geordnet. Hast du alle Aufgaben zu einer Einführung geschafft, wird sie golden. Knobel-Level zählen nicht mit.",
     "progress": "{done} von {total} Aufgaben geschafft",
     "chapterDone": "Alles geschafft!",
     "part": "Pfad {n}: {title}"
@@ -1647,7 +1696,10 @@
       "noSplit": "Teile die Aktionen von Hand auf. Der Knopf dafür fehlt hier mit Absicht.",
       "predict": "Lies das Programm. Sag vorher, was der Panda tut. Dann prüfst du es.",
       "judge": "Hier gibt es kein Programm. Schau dir jedes Wort an und sag Ja oder Nein. Dann prüfst du alle Antworten.",
-      "distinguish": "Hier sind zwei Automaten. Sagen sie immer dasselbe? Oder findest du ein Wort, bei dem sie verschieden antworten?"
+      "distinguish": "Hier sind zwei Automaten. Sagen sie immer dasselbe? Oder findest du ein Wort, bei dem sie verschieden antworten?",
+      "predictAcceptor": "Lies den Automaten. Sag vorher, was beim Lesen passiert. Dann prüfst du es.",
+      "predictPattern": "Lies das Muster. Sag vorher, ob jedes Wort passt. Dann prüfst du es.",
+      "distinguishPatterns": "Hier sind zwei Muster. Passen sie immer auf dieselben Wörter? Oder findest du ein Wort, auf das nur eins passt?"
     },
     "editKind": {
       "addStates": "Zustände hinzufügen",
@@ -1688,7 +1740,8 @@
       "belongs": "Gehört das Wort „{word}“ zur Sprache?",
       "statesAfter": "In welchen Zuständen sind die Läufe, nachdem der Automat {step} Zeichen von „{word}“ gelesen hat?",
       "statesAtStart": "In welchen Zuständen sind die Läufe am Anfang von „{word}“, bevor der Automat liest?",
-      "runCount": "Wie viele Läufe gibt es für das Wort „{word}“?"
+      "runCount": "Wie viele Läufe gibt es für das Wort „{word}“?",
+      "verdictPattern": "Passt das Wort „{word}“ auf das Muster?"
     },
     "choose": "– wählen –",
     "pickHint": "Tippe im Garten auf das Feld.",
@@ -1738,14 +1791,23 @@
     "wrongSame": "Nicht ganz. Es gibt ein Wort mit {n} Zeichen, bei dem sie verschieden antworten.",
     "wrongSameEmpty": "Nicht ganz. Schon beim leeren Wort antworten sie verschieden.",
     "summaryOpen": "Noch keine richtige Antwort.",
-    "summaryDone": "Richtig beantwortet."
+    "summaryDone": "Richtig beantwortet.",
+    "headingPatterns": "Zwei Muster vergleichen",
+    "introPatterns": "Baue ein Wort. Dann siehst du, ob beide Muster darauf passen."
   },
   "given": {
     "heading": "Gegebener Automat",
     "note": "Nur zum Lesen. Dein Automat soll bei jedem Wort dasselbe sagen.",
     "views": "Darstellung des gegebenen Automaten",
     "tableView": "Zustandstabelle",
-    "tableNote": "Jede Zeile wird ein Zustand mit genau diesem Namen. Ein Zustand sagt Ja, wenn in seiner Zeile ein Ja-Zustand ist."
+    "tableNote": "Jede Zeile wird ein Zustand mit genau diesem Namen. Ein Zustand sagt Ja, wenn in seiner Zeile ein Ja-Zustand ist.",
+    "differs": {
+      "yes": "Dein Automat sagt Ja zu {word}, der gegebene sagt Nein.",
+      "no": "Dein Automat sagt Nein zu {word}, der gegebene sagt Ja.",
+      "patternYes": "Dein Automat sagt Ja zu {word}, aber das Muster passt nicht darauf.",
+      "patternNo": "Das Muster passt auf {word}, aber dein Automat sagt Nein."
+    },
+    "notePattern": "Nur zum Lesen. Dein Muster soll genau auf die Wörter passen, zu denen dieser Automat Ja sagt."
   },
   "runs": {
     "and": "{first} und {last}",
@@ -1786,7 +1848,10 @@
       "noStateLeft": "Kein Zustand mehr – Nein. Alle Läufe sind vorher zu Ende.",
       "chosenYes": "Dieser Lauf endet im Ja-Zustand {state} – Ja! Lauf: {run}",
       "chosenNo": "Dieser Lauf endet in {state}, nicht im Ja-Zustand. Vielleicht schafft es ein anderer? Geh mit „Schritt zurück“ zur letzten Wahl.",
-      "chosenOver": "Dieser Lauf ist zu Ende: {state} hat keine Regel für {symbol}. Vielleicht schafft es ein anderer?"
+      "chosenOver": "Dieser Lauf ist zu Ende: {state} hat keine Regel für {symbol}. Vielleicht schafft es ein anderer?",
+      "patternNone": "Kein Platz mehr im Muster – Nein.",
+      "patternYes": "Ja – das Wort passt auf das Muster.",
+      "patternNo": "Nein – an keiner leuchtenden Stelle darf das Muster aufhören."
     },
     "stateLine": {
       "set": "Zustände: {states}",
@@ -1827,11 +1892,11 @@
     "tileNumber": "Stelle {n}",
     "given": {
       "heading": "Gegebenes Muster",
-      "note": "Baue einen Automaten, der auf genau dieselben Wörter passt."
+      "note": "Baue einen Automaten, der genau zu den Wörtern Ja sagt, auf die das Muster passt."
     },
     "editor": {
       "heading": "Dein Muster",
-      "row": "Dein Muster, Schreibmarke nach {n} von {total} Teilen",
+      "row": "Dein Muster, Schreibmarke nach {n} von {total} Kacheln",
       "palette": "Muster bauen",
       "or": "oder",
       "star": "beliebig oft",
@@ -1852,7 +1917,7 @@
       "unclosed": "Eine Klammer ist nicht geschlossen.",
       "unopened": "Hier ist eine Klammer zu viel geschlossen.",
       "symbolNotInAlphabet": "Dieses Zeichen gibt es in den Beeten nicht.",
-      "tooLong": "Das Muster ist zu lang: höchstens 40 Teile."
+      "tooLong": "Das Muster ist zu lang: höchstens 40 Kacheln."
     },
     "lit": "Leuchtet: {tiles}",
     "litNone": "Keine Stelle leuchtet.",

@@ -26,6 +26,8 @@ export function DistinguishPane({
   readonly session: LevelSessionStoreApi
 }) {
   const headingId = useId()
+  // Two patterns instead of two automata (PD-081).
+  const patterns = level.task?.type === 'distinguish' && level.task.patterns !== undefined
   const spec = level.acceptor
   const programs = distinguishPrograms(level)
   const stored = useLevelSession(session, (s) => s.customWord)
@@ -57,8 +59,8 @@ export function DistinguishPane({
 
   return (
     <section className="distinguish-pane" aria-labelledby={headingId}>
-      <h2 id={headingId}>{t('distinguish.heading')}</h2>
-      <p className="muted">{t('distinguish.intro')}</p>
+      <h2 id={headingId}>{t(patterns ? 'distinguish.headingPatterns' : 'distinguish.heading')}</h2>
+      <p className="muted">{t(patterns ? 'distinguish.introPatterns' : 'distinguish.intro')}</p>
       <div className="own-word-row" aria-live="polite">
         <WordGlyphs word={word} alphabet={alphabet} />
         <span className="visually-hidden">{t('distinguish.word', { word: wordText(word, alphabet) })}</span>

@@ -102,6 +102,16 @@ describe('all runs with jumps', () => {
     const run = play(runOf([L], 'all'), [undefined, undefined])
     expect(runsVerdictText(run)).toBe('Nein – kein Lauf endet in einem Ja-Zustand.')
   })
+
+  it('a pattern speaks of its places, not of states (PD-081)', () => {
+    const none = play(runOf([L, B, L], 'all'), [undefined, undefined])
+    expect(runsVerdictText(none, true)).toBe('Kein Platz mehr im Muster – Nein.')
+    const no = play(runOf([L], 'all'), [undefined, undefined])
+    expect(runsVerdictText(no, true)).toBe('Nein – an keiner leuchtenden Stelle darf das Muster aufhören.')
+    const yes = play(runOf([B], 'all'), [undefined, undefined])
+    expect(runsVerdictText(yes)).toMatch(/^Ja – ein Lauf endet im Ja-Zustand Q/)
+    expect(runsVerdictText(yes, true)).toBe('Ja – das Wort passt auf das Muster.')
+  })
 })
 
 describe('one chosen run with jumps', () => {

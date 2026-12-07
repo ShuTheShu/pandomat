@@ -66,13 +66,13 @@
     "L64-finde-einen-lauf": "Wähle bei jedem Bambus in A: A oder B? Am Ende soll der Lauf in C stehen. Die Anleitung zeigt dir, wie.",
     "L65-gibt-es-einen-lauf": "Sag bei jedem Wort Ja oder Nein. Ja, wenn ein Lauf in C endet. Nein, wenn keiner es schafft.",
     "L66-alle-laeufe": "Öffne die Lauf-Tabelle. Zähl die Läufe und lies ab, in welchen Zuständen sie sind.",
-    "L67-in-welchen-zustaenden": "Verfolge alle Zustände auf einmal. Welche sind es nach dem Zeichen? Ja oder Nein am Ende?",
-    "L68-wie-viele-laeufe": "Zähle die Läufe für vier Bambusse. Und zähle die Zustände.",
+    "L67-in-welchen-zustaenden": "Verfolge alle Zustände auf einmal. In welchen ist der Automat nach jedem Zeichen? Sagt er am Ende Ja oder Nein?",
+    "L68-wie-viele-laeufe": "Zähle die Läufe für vier Bambusse und nenne die Zustände. Was bleibt nach einer Lücke übrig?",
     "L69-das-vorletzte-zeichen": "Ja, wenn an vorletzter Stelle ein Bambus steht. Nutze zwei Regeln für Bambus.",
     "L70-bambus-luecke-bambus": "Ja, wenn das Wort irgendwo „Bambus, Lücke, Bambus“ enthält.",
     "L71-endet-mit-luecke-bambus": "Ja, wenn die letzten zwei Zeichen Lücke und Bambus sind.",
     "L72-das-drittletzte-zeichen": "Ja, wenn an drittletzter Stelle ein Bambus steht.",
-    "L73-zwei-automaten-eine-sprache": "Sagen Mia und Ben bei jedem Wort dasselbe? Such ein Wort, bei dem sie verschieden antworten.",
+    "L73-zwei-automaten-eine-sprache": "Sagen Mia und Ben bei jedem Wort dasselbe? Such ein Wort, bei dem sie verschieden antworten. Oder sag, dass es keins gibt.",
     "L102-die-zustandstabelle": "Kreuz in jeder Zeile an, wohin die Läufe mit Lücke und mit Bambus gehen. Sag, ob ein Ja-Zustand dabei ist. Neue Zeilen kommen beim Prüfen dazu.",
     "L74-aus-mengen-werden-zustaende": "Mach aus jeder Zeile der Tabelle einen Zustand mit ihrem Namen. Folge der Anleitung.",
     "L75-selbst-umwandeln": "Wandle den gegebenen Automaten um. Jede Zustandsmenge wird ein Zustand.",
@@ -92,7 +92,7 @@
     "L89-beliebig-oft": "Erst eine Lücke, dann Bambus, so oft er will. Auch keinmal. Sag bei jedem Wort, ob es passt.",
     "L90-klammern": "Mia und Ben haben fast dasselbe Muster. Such ein Wort, auf das nur eins passt.",
     "L91-gleich-oder-verschieden": "Passen Mias und Bens Muster auf dieselben Wörter? Such ein Wort mit Unterschied, oder sag „immer dasselbe“.",
-    "L92-nur-bambus-als-muster": "Schreib ein Muster, das auf jedes Wort aus nur Bambus passt. Auch auf das leere Wort.",
+    "L92-nur-bambus-als-muster": "Schreib ein Muster, das genau auf die Wörter aus nur Bambus passt. Auch auf das leere Wort.",
     "L93-erst-luecken-dann-bambus-als-muster": "Schreib ein Muster: erst nur Lücken, dann nur Bambus. Beides darf fehlen.",
     "L94-endet-mit-luecke-bambus-als-muster": "Schreib ein Muster für Wörter, die mit „Lücke, Bambus“ enden.",
     "L95-immer-wieder-bambus-luecke-als-muster": "Schreib ein Muster für „Bambus, Lücke“, immer wieder. Auch keinmal.",
@@ -100,7 +100,7 @@
     "L97-ein-baustein-pro-zeichen": "Baue aus dem Muster einen Automaten: ein Baustein pro Zeichen, Sprünge dazwischen.",
     "L98-oder-mit-zwei-spruengen": "Baue einen Automaten für das Muster. Ein neuer Start springt zu beiden Teilen.",
     "L99-beliebig-oft-mit-sprung-zurueck": "Baue einen Automaten für das Muster. Ein neuer Anfang ist auch das Ende, ein Sprung führt zurück.",
-    "L100-alles-zusammen": "Baue einen Automaten für das Muster neben der Aufgabe. Er muss auf genau dieselben Wörter passen.",
-    "L101-vom-automaten-zum-muster": "Neben der Aufgabe steht ein Automat. Schreib ein Muster, das auf dieselben Wörter passt."
+    "L100-alles-zusammen": "Baue einen Automaten für das Muster neben der Aufgabe. Er sagt genau zu den Wörtern Ja, auf die das Muster passt.",
+    "L101-vom-automaten-zum-muster": "Neben der Aufgabe steht ein Automat. Schreib ein Muster, das genau auf die Wörter passt, zu denen er Ja sagt."
   }
 }

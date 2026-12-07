@@ -34,10 +34,10 @@ import { RunsControls } from './RunsControls'
 import '../styles/acceptor.css'
 
 /** The verdict of an acceptor run in words (concept §3.4, PD-076, PD-079), with the reason. */
-function verdictText(run: Run): string | undefined {
+function verdictText(run: Run, pattern: boolean): string | undefined {
   const { snapshot, config } = run
   if (snapshot.verdict === undefined || config.acceptor === undefined) return undefined
-  const runs = runsVerdictText(run)
+  const runs = runsVerdictText(run, pattern)
   if (runs !== undefined) return runs
   const name = stateName(config.automaton, snapshot.stateId)
   const verdict = verdictLabel(snapshot.verdict)
@@ -139,6 +139,8 @@ interface Props {
   readonly level?: boolean
   /** „Was passiert?“ with `tryRuns` (PD-079): the run view stays the level's until „Prüfen“. */
   readonly runViewLocked?: boolean
+  /** A pattern runs (PD-081): the verdict speaks of places in the pattern, not of states. */
+  readonly pattern?: boolean
 }
 
 /** Publishes the dock height as `--dock-height`, so sticky columns above can leave room for it. */
@@ -172,6 +174,7 @@ export function DebuggerPanel({
   levelResult,
   level = false,
   runViewLocked = false,
+  pattern = false,
 }: Props) {
   const dockRef = useDockHeight(dock)
   const run = useSimulation(simulation, (s) => s.run)
@@ -202,7 +205,7 @@ export function DebuggerPanel({
   // With several runs the last step took a rule from every state of the set (PD-079).
   const lastSet = failed === undefined ? snapshot?.lastStep?.set : undefined
   const shownWorld = failed?.world ?? snapshot?.world
-  const verdict = run === undefined ? undefined : verdictText(run)
+  const verdict = run === undefined ? undefined : verdictText(run, pattern)
   // An acceptor reads one symbol per step: its step limit is the length of the word.
   const stepMax =
     run !== undefined && isAcceptor(run.config.automaton)

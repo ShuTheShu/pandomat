@@ -40,6 +40,13 @@ const TYPE_TEXT = {
 } as const satisfies Record<string, MessageKey>
 
 /** The kind of task as a label (path map, book, level page). */
+/** „Was passiert?“: a program, an automaton with its runs (PD-079), a pattern (PD-081) or no program. */
+function predictBanner(level: Level): MessageKey {
+  if (judgesByHand(level)) return 'task.banner.judge'
+  if (level.task?.type === 'predict' && level.task.pattern !== undefined) return 'task.banner.predictPattern'
+  return level.acceptor === undefined ? 'task.banner.predict' : 'task.banner.predictAcceptor'
+}
+
 export function taskTypeLabel(level: Level): string {
   const purpose = level.start?.purpose
   if (taskType(level) === 'build' && purpose !== undefined) return t(TYPE_TEXT[purpose])
@@ -86,8 +93,15 @@ export function StartBanner({
   const purpose = level.start?.purpose
   const icon = taskTypeIcon(level)
   const lines: string[] = []
-  if (type === 'predict') lines.push(t(judgesByHand(level) ? 'task.banner.judge' : 'task.banner.predict'))
-  if (type === 'distinguish') lines.push(t('task.banner.distinguish'))
+  if (type === 'predict') lines.push(t(predictBanner(level)))
+  if (type === 'distinguish')
+    lines.push(
+      t(
+        level.task?.type === 'distinguish' && level.task.patterns !== undefined
+          ? 'task.banner.distinguishPatterns'
+          : 'task.banner.distinguish',
+      ),
+    )
   if (purpose === 'fix') lines.push(t('task.banner.fix'))
   if (purpose === 'complete') lines.push(t('task.banner.complete'))
   if (purpose === 'continue') {

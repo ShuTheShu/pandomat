@@ -17,6 +17,7 @@ import {
   projectLibrary,
   workspace,
 } from '../../state/hooks'
+import { findLevel } from '../../state/level-library'
 import type { LevelSession } from '../../state/level-session'
 import { HelpPanel } from './HelpPanel'
 
@@ -601,5 +602,55 @@ describe('levels with a guide on request: „Ich komme gar nicht weiter“ (PD-0
     fireEvent.keyDown(screen.getByRole('heading', { name: 'Hilfe' }), { key: 'Escape' })
     expect(s.session.getState().helpOpen).toBe(true)
     expect(screen.queryByRole('heading', { name: 'Hilfe' })).toBeNull()
+  })
+})
+
+describe('„Wie …?“ fits the task of paths 3 and 4 (PD-079, PD-081, PD-083)', () => {
+  const builtIn = (id: string) => findLevel(levelLibrary().getState(), id)!.level
+  const howto = (id: string, label: string) => {
+    const level = builtIn(id)
+    // A step-by-step guide takes the place of the questions: compare a copy without it.
+    const { guide, ...rest } = level
+    const plain: Level = guide?.mode === 'tutorial' ? { ...rest, id: `${id}-copy` } : level
+    renderHelp(plain === level ? levelSession(id) : open(plain), plain)
+    openHelp()
+    fireEvent.click(screen.getByRole('button', { name: label }))
+    return answer()
+  }
+
+  it.each([
+    ['L67-in-welchen-zustaenden', 'Wie verfolge ich die Läufe?', 'levelHelp.readRuns.split'],
+    ['L82-wohin-ohne-lesen', 'Wie verfolge ich die Läufe?', 'levelHelp.readRuns.jumps'],
+    ['L102-die-zustandstabelle', 'Wie fülle ich die Zustandstabelle aus?', 'levelHelp.stateTable.union'],
+    ['L87-bambus-dann-luecke', 'Wie lese ich ein Muster?', 'levelHelp.readPattern.end'],
+    ['L90-klammern', 'Wie vergleiche ich zwei Muster?', 'levelHelp.comparePatterns.intro'],
+    ['L92-nur-bambus-als-muster', 'Wie schreibe ich ein Muster?', 'levelHelp.writePattern.brackets'],
+  ] as const)('%s: „%s“', (id, label, key) => {
+    const text = howto(id, label)
+    expect(text).toHaveTextContent(t(key))
+    // Nothing about sensors or „Stopp“ where there is no program.
+    expect(text).not.toHaveTextContent(t('levelHelp.read.end'))
+  })
+
+  it('„Lauf finden“ says how to choose and go back', () => {
+    expect(howto('L64-finde-einen-lauf', 'Wie finde ich einen Lauf?')).toHaveTextContent(
+      t('levelHelp.findRun.back'),
+    )
+  })
+
+  it('in L67 the runs are followed without jumps; in a DFA there is one run', () => {
+    expect(howto('L67-in-welchen-zustaenden', 'Wie verfolge ich die Läufe?')).not.toHaveTextContent(
+      t('levelHelp.readRuns.jumps'),
+    )
+  })
+
+  it('building with several next states or jumps explains runs, not „✕ Nein (sofort)“', () => {
+    expect(howto('L69-das-vorletzte-zeichen', 'Wie baue ich einen Akzeptor?')).toHaveTextContent(
+      t('acceptorHelp.trap.nextStates'),
+    )
+    cleanup()
+    const jumps = howto('L80-erst-das-eine-dann-das-andere', 'Wie baue ich einen Akzeptor?')
+    expect(jumps).toHaveTextContent(t('acceptorHelp.trap.jumps'))
+    expect(jumps).not.toHaveTextContent('Nein (sofort)')
   })
 })

@@ -134,7 +134,7 @@ export function LevelSummary({ level, builtIn, session, program, simulation, onR
               <li key={`${d.code}-${String(i)}`}>
                 {describeDiagnostic(automaton, d).detail}
                 {/* „Muster schreiben“ (PD-081): the word that decides goes on the bed at one tap. */}
-                {d.code === 'PATTERN_LANGUAGE_DIFFERS' && (
+                {(d.code === 'PATTERN_LANGUAGE_DIFFERS' || d.code === 'GIVEN_LANGUAGE_DIFFERS') && (
                   <>
                     {' '}
                     <button

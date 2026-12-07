@@ -1251,7 +1251,7 @@ def check_builtin_levels(seed, solutions, validate):
     assert_true(len(index) == len(solutions), 'duplicate reference entry')
     assert_true(len({lvl['id'] for lvl in seed}) == len(seed), 'duplicate seed level id')
     by_id = {lvl['id']: lvl for lvl in seed}
-    stats = {'checks': 0, 'acceptor': 0, 'start': 0, 'predict': 0, 'questions': 0, 'distinguish': 0, 'findRun': 0, 'stateTable': 0,
+    stats = {'checks': 0, 'acceptor': 0, 'start': 0, 'predict': 0, 'questions': 0, 'distinguish': 0, 'findRun': 0, 'stateTable': 0, 'conversions': 0,
              'pattern': 0}
     multi_state = 0
     used_sensors, used_actions, wraps = set(), set(), False
@@ -1305,6 +1305,17 @@ def check_builtin_levels(seed, solutions, validate):
                     given = acceptor_verdict(w['word'], spec['given'], 'classic', 'jumps')
                     assert_true(given == w['expected'], f'{where}/{w["id"]}: given says {given}')
                 stats['checks'] += 1
+            # A conversion (PD-084): the reference says the same as the given automaton or pattern on
+            # every word, not only the listed ones (here: every word up to length 8).
+            if task_type(lvl) == 'build' and 'writePattern' not in spec and ('given' in spec or 'givenPattern' in spec):
+                for w in words_up_to(spec['alphabet'], 8):
+                    if 'given' in spec:
+                        expected = acceptor_verdict(w, spec['given'], 'classic', 'jumps')
+                    else:
+                        expected = 'accept' if pattern_fits(spec['givenPattern'], w) else 'reject'
+                    ours = acceptor_verdict(w, a, 'classic', 'jumps')
+                    assert_true(ours == expected, f'{where}: reference says {ours} to {w}, the given one {expected}')
+                stats['conversions'] += 1
             stats['acceptor'] += 1
             continue
         errors, _ = validate_automaton(a, max_actions=lvl.get('maxActionsPerRule'),
@@ -1517,7 +1528,7 @@ def main():
           f'{task_counts["equivalence"]} equivalence, {task_counts["levelValidation"]} level validation), '
           f'{len(seed)} seed levels ({stats["acceptor"]} acceptor build levels, {stats["start"]} with a start '
           f'program, {stats["predict"]} predict with {stats["questions"]} questions, {stats["distinguish"]} '
-          f'distinguish, {stats["stateTable"]} state tables, {stats["pattern"]} patterns), {stats["checks"]} seed-world and example-word reference checks')
+          f'distinguish, {stats["stateTable"]} state tables, {stats["conversions"]} conversions checked on every word up to length 8, {stats["pattern"]} patterns), {stats["checks"]} seed-world and example-word reference checks')
     if validate:
         print('OK: fixtures validated against JSON schemas (jsonschema, Draft-7 keyword subset)')
     else:

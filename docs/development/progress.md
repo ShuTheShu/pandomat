@@ -53,9 +53,21 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | Patterns: path 4 „Panda-Detektiv“ | Done (2026-12-06) for the web version | Log "Patterns: path 4 „Panda-Detektiv“"; branch `feat/patterns`; PD-081, ADR-136 |
 | iPhone: layout and new versions | Done (2026-12-06) for the web version; the owner's iPhone is the check | Log "iPhone: layout and new versions"; branch `fix/iphone-layout-and-updates`; ADR-137 |
 | Path 3: clearer start and the state table | Done (2026-12-07) for the web version | Log "Path 3: a clearer start and the state table"; branch `feat/clearer-runs-and-state-table`; PD-082, PD-083, ADR-138 |
+| Paths 3 and 4 reviewed | Done (2026-12-07) for the web version | Log "Paths 3 and 4 reviewed"; branch `fix/paths-3-4-review`; PD-084, ADR-139 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-12-07 – Paths 3 and 4 reviewed (PD-084, ADR-139)
+
+**Reason:** the project owner asked for a review of paths 3 and 4 for content, didactics and logic, with the fixes made without asking („prüfe die Pfade 3 und 4 auf ihre Didaktische Eignung und fixe Probleme an Inhalt, Didaktik und Logik eigenständig“).
+
+**Found and fixed:**
+- **Logic:** conversions („Gegebener Automat“, „Gegebenes Muster“) checked only the listed words, so an automaton wrong on another word completed the level – now the requirement `GIVEN_LANGUAGE_DIFFERS` compares the whole language and names the shortest differing word (ADR-139); the Python validator checks the 12 built-in conversions on every word up to length 8. „Klammern“ (L90) answered itself on the empty word – now `L(BL)*` against `LBL*`.
+- **Help and texts:** „Hilfe“ explained sensors and „Stopp“ in acceptor levels with several runs, patterns and state tables – now one fitting question per task kind and a rule card for several next states and jumps; „Was ist neu?“ promised „Nein (sofort)“ where only one run ends, and pattern levels said „Ja“/„Nein“ instead of „passt“.
+- **Content:** L82 five questions (revision 2); L89 asks `LBLB` (revision 2); `(BL)*` before `(B|L)*LB` in „Muster schreiben“; the end-of-word rule for patterns, brackets around „oder“, the „oder“ construction as the L98 guide builds it, links to path 3, „Zustandsmenge“ as a main term, „Muster im Alltag“; clearer tasks, hints and retellings in L65–L101 and three glossary terms; English overlay updated.
+
+**Verification (Windows 11):** spec check, typecheck, lint, prettier, licenses, `python tools/validate_bundle.py` (139 ADRs, 12 conversions checked on every word up to length 8) and the English content check green; `pnpm test:coverage` 175 files, 2591 passed, 1 skipped (macOS starter), 94.2 % statements, 91.2 % branches; E2E `patterns`, `several-runs`, `levels`, `guides`, `task-types`, `acceptors`, `lessons`, `english` in all projects: 336 passed; `visual.spec` 64 passed (baselines unchanged). Documentation screenshots recaptured: only `learning-path.png` changed (the page sits 2 px lower than in the old picture); `start.png` and `level-solved.png` differed only in animation phases and were kept. Android not run (M8 postponed).
 
 ### 2026-12-07 – Path 3: a clearer start and the state table (PD-082, PD-083, ADR-138)
 

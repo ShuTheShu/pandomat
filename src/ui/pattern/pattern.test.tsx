@@ -55,7 +55,7 @@ describe('PatternEditor', () => {
     // Modifier keys stay with the browser.
     fireEvent.keyDown(row, { key: 'b', ctrlKey: true })
     expect(currentProgram(store.getState()).pattern).toBe('BL*|')
-    expect(row).toHaveAccessibleName('Dein Muster, Schreibmarke nach 4 von 4 Teilen')
+    expect(row).toHaveAccessibleName('Dein Muster, Schreibmarke nach 4 von 4 Kacheln')
   })
 
   it('builds a pattern with the palette and says what is missing, without blocking', () => {

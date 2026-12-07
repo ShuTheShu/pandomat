@@ -27,7 +27,9 @@ export function GivenAutomaton({ level }: { readonly level: Level }) {
   return (
     <section className="given-automaton" aria-labelledby={headingId}>
       <h2 id={headingId}>{t('given.heading')}</h2>
-      <p className="muted">{t('given.note')}</p>
+      <p className="muted">
+        {t(level.acceptor?.writePattern === undefined ? 'given.note' : 'given.notePattern')}
+      </p>
       <div className="given-views" role="group" aria-label={t('given.views')}>
         {(withTable ? (['states', 'table', 'graph'] as const) : (['table', 'graph'] as const)).map((v) => (
           <button

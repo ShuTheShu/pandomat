@@ -115,6 +115,7 @@ Requirements block completion but never a run (PD-034). The level checker report
 | `LOCKED_PART_CHANGED` | The program changed a locked part compared with the start program (param `lock`: the kind of change, `state` for a locked state, `rule` for a locked rule; target: the state, rule or automaton, ADR-096). |
 | `TOO_MANY_STATES` | The program has more states than the level allows (`actual`, `max`; ADR-101). |
 | `PATTERN_LANGUAGE_DIFFERS` | „Muster schreiben“ (PD-081, ADR-136): the learner's pattern does not fit exactly the language of the level's reference pattern. `word`: the shortest word where they differ (as stored letters, the first in alphabet order), `fits`: whether the learner's pattern fits it. |
+| `GIVEN_LANGUAGE_DIFFERS` | A conversion (PD-084, ADR-139): an automaton built beside a given automaton or pattern (`acceptor.given`, `acceptor.givenPattern`) does not say the same on every word. `word`: the shortest word where they differ (as stored letters, the first in alphabet order), `fits`: whether the learner's automaton says Ja to it, `pattern`: whether the given one is a pattern. |
 
 „Lösbarkeit nicht bestätigt“ (solvability not confirmed) is **not** a diagnostic but a level status (PD-003).
 

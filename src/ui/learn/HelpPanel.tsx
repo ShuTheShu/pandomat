@@ -24,7 +24,7 @@ import { currentAutomaton, programReport } from '../../state/program-editor'
 import { statusOf } from '../../state/progress'
 import { Icon } from '../icons'
 import { describeDiagnostic, runErrorAt } from '../program/labels'
-import { AcceptorHelpBody, ProgramHelpBody } from '../program/ProgramHelp'
+import { AcceptorHelpBody, ProgramHelpBody, ruleHelpOf, type AcceptorRuleHelp } from '../program/ProgramHelp'
 import { actionErrorText, unmetGoalTexts } from './criteria'
 import { Placed } from './Placed'
 import { guideBarIntroSeen } from '../../state/guide-bar'
@@ -61,11 +61,118 @@ const TOPIC_LABELS = {
 /** „Er hält an.“ inside „Deine Antwort war: {given}. …“: the sentence brings its own full stop. */
 const withoutFinalStop = (text: string): string => text.replace(/\.$/, '')
 
+/**
+ * The „Wie …?“ help of a level whose task is not building rules (concept §6.3): reading, comparing,
+ * finding a run (PD-079), a state table (PD-083), and reading or writing patterns (PD-081).
+ */
+type Howto =
+  | 'read'
+  | 'readRuns'
+  | 'readPattern'
+  | 'compare'
+  | 'comparePatterns'
+  | 'findRun'
+  | 'stateTable'
+  | 'writePattern'
+
+function howtoOf(level: Level): Howto | undefined {
+  const task = level.task
+  if (level.acceptor?.writePattern !== undefined) return 'writePattern'
+  switch (task?.type) {
+    case 'predict':
+      if (task.pattern !== undefined) return 'readPattern'
+      return level.acceptor === undefined ? 'read' : 'readRuns'
+    case 'distinguish':
+      return task.patterns === undefined ? 'compare' : 'comparePatterns'
+    case 'findRun':
+    case 'stateTable':
+      return task.type
+    default:
+      return undefined
+  }
+}
+
+const HOWTO_LABELS = {
+  read: 'levelHelp.topic.howtoRead',
+  readRuns: 'levelHelp.topic.howtoReadRuns',
+  readPattern: 'levelHelp.topic.howtoReadPattern',
+  compare: 'levelHelp.topic.howtoCompare',
+  comparePatterns: 'levelHelp.topic.howtoComparePatterns',
+  findRun: 'levelHelp.topic.howtoFindRun',
+  stateTable: 'levelHelp.topic.howtoStateTable',
+  writePattern: 'levelHelp.topic.howtoWritePattern',
+} as const satisfies Record<Howto, MessageKey>
+
+function howtoTexts(level: Level, howto: Howto): readonly MessageKey[] {
+  const nondeterminism = level.acceptor?.nondeterminism
+  switch (howto) {
+    case 'read':
+      return ['levelHelp.read.intro', 'levelHelp.read.rule', 'levelHelp.read.trace', 'levelHelp.read.end']
+    case 'readRuns':
+      return nondeterminism === undefined
+        ? ['levelHelp.readRuns.start', 'levelHelp.readRuns.endOne']
+        : [
+            'levelHelp.readRuns.start',
+            'levelHelp.readRuns.split',
+            ...(nondeterminism === 'jumps' ? (['levelHelp.readRuns.jumps'] as const) : []),
+            'levelHelp.readRuns.sets',
+            'levelHelp.readRuns.end',
+          ]
+    case 'readPattern':
+      return [
+        'levelHelp.readPattern.intro',
+        'levelHelp.readPattern.several',
+        'levelHelp.readPattern.end',
+        'levelHelp.readPattern.none',
+      ]
+    case 'compare':
+      return [
+        'levelHelp.compare.intro',
+        'levelHelp.compare.try',
+        'levelHelp.compare.different',
+        'levelHelp.compare.same',
+      ]
+    case 'comparePatterns':
+      return [
+        'levelHelp.comparePatterns.intro',
+        'levelHelp.compare.try',
+        'levelHelp.compare.different',
+        'levelHelp.comparePatterns.same',
+      ]
+    case 'findRun':
+      return [
+        'levelHelp.findRun.step',
+        'levelHelp.findRun.choose',
+        'levelHelp.findRun.back',
+        'levelHelp.findRun.done',
+      ]
+    case 'stateTable':
+      return [
+        'levelHelp.stateTable.row',
+        'levelHelp.stateTable.union',
+        'levelHelp.stateTable.end',
+        'levelHelp.stateTable.check',
+      ]
+    case 'writePattern':
+      return [
+        'levelHelp.writePattern.build',
+        'levelHelp.writePattern.operators',
+        'levelHelp.writePattern.brackets',
+        'levelHelp.writePattern.test',
+      ]
+  }
+}
+
+/** What „Das gilt in dieser Aufgabe“ explains for an acceptor level. */
+function ruleOf(level: Level): AcceptorRuleHelp {
+  const context = acceptorContextOf(level)
+  return context === undefined ? 'required' : ruleHelpOf(context)
+}
+
 function topicLabel(topic: HelpTopic, level: Level): string {
   const type = taskType(level)
-  // Predict and distinguish levels: reading and comparing instead of building (concept §6.3).
-  if (topic === 'howto' && type === 'predict') return t('levelHelp.topic.howtoRead')
-  if (topic === 'howto' && type === 'distinguish') return t('levelHelp.topic.howtoCompare')
+  const howto = howtoOf(level)
+  if (topic === 'howto' && howto !== undefined) return t(HOWTO_LABELS[howto])
   if (topic === 'why' && type !== 'build') return t('levelHelp.topic.whyAnswer')
   return t(
     topic === 'howto' && level.acceptor !== undefined ? 'levelHelp.topic.howtoAcceptor' : TOPIC_LABELS[topic],
@@ -470,13 +577,14 @@ function Answer({
     case 'howto': {
       // The help that stood below the program (ADR-044), now one of the questions (ADR-048).
       const view = props.view === 'graph' ? 'graph' : 'table'
-      if (taskType(level) !== 'build') return <ReadOrCompare level={level} />
+      const howto = howtoOf(level)
+      if (howto !== undefined) return <HowtoText level={level} howto={howto} />
       return (
         <div className="help-howto">
           {level.acceptor === undefined ? (
             <ProgramHelpBody view={view} />
           ) : (
-            <AcceptorHelpBody view={view} trap={acceptorContextOf(level)?.trap ?? 'required'} />
+            <AcceptorHelpBody view={view} trap={ruleOf(level)} />
           )}
           {level.locks !== undefined && <p className="help-text">{t('levelHelp.locks')}</p>}
           {level.start?.purpose === 'continue' && <p className="help-text">{t('levelHelp.takeover')}</p>}
@@ -504,25 +612,11 @@ function DebugPointer({ level, view, wide, text }: Props & { readonly text: stri
   return <GuideHighlight targetKey="debug" label={text} anchored={wide} />
 }
 
-/** „Wie lese ich ein Programm?“ / „Wie vergleiche ich zwei Automaten?“ (concept §6.3). */
-function ReadOrCompare({ level }: { readonly level: Level }) {
-  const keys =
-    taskType(level) === 'distinguish'
-      ? ([
-          'levelHelp.compare.intro',
-          'levelHelp.compare.try',
-          'levelHelp.compare.different',
-          'levelHelp.compare.same',
-        ] as const)
-      : ([
-          'levelHelp.read.intro',
-          'levelHelp.read.rule',
-          'levelHelp.read.trace',
-          'levelHelp.read.end',
-        ] as const)
+/** The text of the „Wie …?“ help of a level that does not build rules. */
+function HowtoText({ level, howto }: { readonly level: Level; readonly howto: Howto }) {
   return (
     <div className="help-howto">
-      {keys.map((key) => (
+      {howtoTexts(level, howto).map((key) => (
         <p key={key} className="help-text">
           {t(key)}
         </p>

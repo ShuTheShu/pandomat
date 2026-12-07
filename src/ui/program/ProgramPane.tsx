@@ -28,7 +28,7 @@ import { usePandaSprite } from '../panda-sprite'
 import { useEditAccess } from './edit-access'
 import { describeDiagnostic } from './labels'
 import { AcceptorDetails, AcceptorTable } from './AcceptorTable'
-import { AcceptorHelp, ProgramHelp } from './ProgramHelp'
+import { AcceptorHelp, ProgramHelp, ruleHelpOf } from './ProgramHelp'
 import { SelectionDetails } from './SelectionDetails'
 import { TransitionTable, type ActiveMarks } from './TransitionTable'
 import '../styles/acceptor.css'
@@ -386,7 +386,7 @@ export function ProgramPane({
       ) : (
         <AcceptorHelp
           view={view}
-          trap={acceptor.trap}
+          trap={ruleHelpOf(acceptor)}
           openAtStart={helpAtStart && automaton.transitions.length === 0}
         />
       )}
