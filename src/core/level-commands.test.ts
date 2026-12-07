@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { codesOf } from './diagnostics'
 import { QUESTIONS_MAX, validateLevel } from './level'
 import { LIMITS } from './limits'
+import { nfaVerdict } from './nfa'
 import {
   addCriterion,
   addQuestion,
@@ -38,6 +39,7 @@ import {
   setOfferSplit,
   setRequired,
   setRunView,
+  setShowRuns,
   setTrap,
   setTryRuns,
   setStartProgram,
@@ -699,6 +701,43 @@ describe('acceptor levels with several runs (PD-079)', () => {
       program: other,
     })
     expect(setTaskChoice(table, 'build', nfa).task).toBeUndefined()
+  })
+
+  it('„Mitlaufen“ takes its verdicts from the given program, never a chosen run (PD-085)', () => {
+    const several = setRunView(setNondeterminism(words, 'nextStates'), 'choose')
+    const follow = setTaskChoice(several, 'followRun', nfa)
+    expect(follow.task).toEqual({ type: 'followRun', program: nfa })
+    // „Selbst wählen“ goes: the debugger follows all runs at once.
+    expect(follow.acceptor?.runView).toBeUndefined()
+    // Every word says what the program says: „Bambus, Lücke, Bambus“ leaves no state, so Nein.
+    for (const w of follow.acceptor?.words ?? []) expect(w.expected).toBe(nfaVerdict(nfa, w.word))
+    expect(follow.acceptor?.words.find((w) => w.id === 'w9')?.expected).toBe('reject')
+    expect(validateLevel(follow).errors).toEqual([])
+    const added = take(addWord(follow, 'w10', ['pink', 'pink', 'pink', 'pink'], 'reject'))
+    expect(added.acceptor?.words.at(-1)?.expected).toBe('accept')
+    // The program decides: the verdict cannot be set by hand.
+    expect(setWordExpected(added, 'w10', 'reject')).toBe(added)
+    const generated = addWordsUpTo(follow, 2, (taken) => `g${String(taken.length)}`)
+    expect(generated.acceptor?.words.find((w) => w.word.join() === 'pink,pink')?.expected).toBe('accept')
+    // A new program brings new verdicts.
+    const never: Automaton = { ...nfa, states: nfa.states.map((st) => ({ ...st, accepting: false })) }
+    expect(setTaskProgram(added, never).acceptor?.words.every((w) => w.expected === 'reject')).toBe(true)
+    expect(setTaskChoice(follow, 'build', nfa).task).toBeUndefined()
+  })
+
+  it('„Mitlaufen“ shows the runs to merge only with several runs (PD-085)', () => {
+    const follow = setTaskChoice(setNondeterminism(words, 'nextStates'), 'followRun', nfa)
+    const runs = setShowRuns(follow, true)
+    expect(runs.task).toEqual({ type: 'followRun', program: nfa, showRuns: true })
+    expect(setShowRuns(runs, false).task).toEqual(follow.task)
+    // Kept when the program changes, gone with one next state per symbol.
+    expect(setTaskChoice(runs, 'followRun', nfa).task).toEqual(runs.task)
+    expect(setNondeterminism(runs, undefined).task).toEqual({ type: 'followRun', program: nfa })
+    expect(setShowRuns(setNondeterminism(follow, undefined), true).task).toEqual({
+      type: 'followRun',
+      program: nfa,
+    })
+    expect(setShowRuns(words, true)).toBe(words)
   })
 
   it('the given automaton can stand beside the task as its state table, and goes with it (PD-083)', () => {

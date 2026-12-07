@@ -1,7 +1,7 @@
 // Further task types (PD-034): predict, fix, complete, build on it and compare, in every browser and
 // viewport project, with axe on every new view.
 import { expect, test, type Page } from '@playwright/test'
-import { axeViolations, cellCenter, clickCell, stayAfterCompletion } from './support'
+import { axeViolations, cellCenter, clickCell, clearDockEdge, stayAfterCompletion } from './support'
 
 const narrow = (page: Page) => (page.viewportSize()?.width ?? 0) < 1024
 
@@ -20,6 +20,8 @@ async function expectAccessible(page: Page, label: string): Promise<void> {
   await page.evaluate(() => {
     window.scrollTo(0, 0)
   })
+  // A long word list can reach under the debugger dock even there; users scroll it free.
+  await clearDockEdge(page)
   expect(await axeViolations(page, label)).toEqual([])
 }
 

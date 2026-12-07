@@ -1,6 +1,8 @@
 // „Lauf-Tabelle“ (table of runs, PD-079, concept §4.5): one row per run, one column per symbol read.
 // In „Selbst wählen“ the runs tried so far and how many there are; in „Alle Läufe“ every run up to
-// the current step and, as the last row, the set of states of each column – the runs merged.
+// the current step and, as the last row, the set of states of each column – the runs merged. An
+// acceptor with one next state per symbol has one run: one row, no row of sets (PD-086). „Ganzer
+// Lauf“ shows every column at once, marks the current one, and a column header goes to its step.
 import { useId } from 'react'
 import { readWord } from '../../core/acceptor'
 import type { Automaton, WordSymbol } from '../../core/types'
@@ -14,6 +16,11 @@ interface Props {
   readonly run: Run
   readonly tried: readonly TriedRunEntry[]
   readonly alphabet: readonly WordSymbol[]
+  /** „Ganzer Lauf“ (PD-086): every column at once; not in „Selbst wählen“. */
+  readonly whole?: boolean
+  readonly onWhole?: (whole: boolean) => void
+  /** Goes to the step of a column (symbols read); with „Ganzer Lauf“ the headers are buttons. */
+  readonly onColumn?: (column: number) => void
 }
 
 /** The text of one cell: the states of the run there, „zu Ende“ where it is over, ✓ at a Ja-end. */
@@ -45,10 +52,14 @@ function prefixRows(rows: readonly RunTableRow[], step: number): RunTableRow[] {
   return out
 }
 
-export function RunTable({ run, tried, alphabet }: Props) {
+export function RunTable({ run, tried, alphabet, whole = false, onWhole, onColumn }: Props) {
   const headingId = useId()
   const a = run.config.automaton
-  const view = runViewOf(run.config)
+  // One next state per symbol (PD-086): the one run, shown like „Alle Läufe“ without the sets.
+  const single = runViewOf(run.config) === undefined
+  const view = runViewOf(run.config) ?? 'all'
+  const canWhole = view === 'all' && onWhole !== undefined
+  const showWhole = canWhole && whole
   const word = readWord(run.config.initialWorld) ?? []
   const all = allRuns(a, word)
   const last = word.length
@@ -58,15 +69,18 @@ export function RunTable({ run, tried, alphabet }: Props) {
   ]
   const step = run.snapshot.step
   const triedList = triedRunsFor(tried, run)
-  const rows = view === 'choose' ? triedRows(triedList, word) : prefixRows(all.rows, step)
+  const rows =
+    view === 'choose' ? triedRows(triedList, word) : showWhole ? all.rows : prefixRows(all.rows, step)
   // The run to Ja lights up in the table as in the graph (10.18).
   const lit = runToYes(run)
   const note =
     view === 'choose'
       ? t('runs.table.tried', { tried: triedList.length, total: all.count })
-      : all.more
-        ? t('runs.table.manyTotal', { total: all.count, step })
-        : t('runs.table.all', { total: all.count, step })
+      : single
+        ? t('runs.table.single', { step })
+        : all.more
+          ? t('runs.table.manyTotal', { total: all.count, step })
+          : t('runs.table.all', { total: all.count, step })
   // At most 16 runs are listed (concept §4.5); the rest are counted below the table.
   const hidden = all.count - all.rows.length
   const rest =
@@ -80,6 +94,18 @@ export function RunTable({ run, tried, alphabet }: Props) {
       <div className="run-table-head">
         <h3 id={headingId}>{t('runs.table.heading')}</h3>
         <span className="muted">{note}</span>
+        {canWhole && (
+          <label className="check-chip run-table-whole">
+            <input
+              type="checkbox"
+              checked={whole}
+              onChange={(e) => {
+                onWhole(e.target.checked)
+              }}
+            />
+            {t('runs.table.whole')}
+          </label>
+        )}
       </div>
       {view === 'choose' && rows.length === 0 ? (
         <p className="muted">{t('runs.table.empty')}</p>
@@ -91,8 +117,26 @@ export function RunTable({ run, tried, alphabet }: Props) {
               <tr>
                 <th scope="col">{t('runs.table.run')}</th>
                 {columns.map((c, i) => (
-                  <th key={i} scope="col">
-                    {c}
+                  <th
+                    key={i}
+                    scope="col"
+                    className={showWhole && i === step ? 'is-current' : undefined}
+                    {...(showWhole && i === step ? { 'aria-current': 'step' as const } : {})}
+                  >
+                    {showWhole && onColumn !== undefined ? (
+                      <button
+                        type="button"
+                        className="run-table-go"
+                        aria-label={t('runs.table.goTo', { column: c })}
+                        onClick={() => {
+                          onColumn(i)
+                        }}
+                      >
+                        {c}
+                      </button>
+                    ) : (
+                      c
+                    )}
                   </th>
                 ))}
               </tr>
@@ -105,19 +149,21 @@ export function RunTable({ run, tried, alphabet }: Props) {
                   <tr key={r} className={isLit ? 'is-lit' : row.accepted ? 'is-yes' : undefined}>
                     <th scope="row">{r + 1}</th>
                     {columns.map((_, i) => (
-                      <td key={i}>{cellText(a, row, i, last)}</td>
+                      <td key={i} className={showWhole && i === step ? 'is-current' : undefined}>
+                        {cellText(a, row, i, last)}
+                      </td>
                     ))}
                   </tr>
                 )
               })}
-              {view === 'all' && (
+              {view === 'all' && !single && (
                 <tr className="run-table-sets">
                   <th scope="row">{t('runs.table.sets')}</th>
                   {columns.map((_, i) => {
                     // After an empty set nothing more is read: those columns stay empty.
-                    const set = i <= step ? all.sets[i] : undefined
+                    const set = i <= step || showWhole ? all.sets[i] : undefined
                     return (
-                      <td key={i}>
+                      <td key={i} className={showWhole && i === step ? 'is-current' : undefined}>
                         {set === undefined
                           ? ''
                           : set.length === 0

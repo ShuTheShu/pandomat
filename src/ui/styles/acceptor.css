@@ -921,6 +921,20 @@
   }
 }
 
+/* „Mitlaufen“ (PD-085): the arrows the open column follows, after „Zeig mir die Pfeile“ – dotted
+   in blue, with the card's words; they never take a step. */
+.rule-edge.is-hint {
+  stroke: #2f6f9c;
+  stroke-width: 4;
+  stroke-dasharray: 2 6;
+  stroke-linecap: round;
+}
+
+.edge-label.is-hint {
+  border-color: #2f6f9c;
+  border-style: dotted;
+}
+
 .rules-table tr.is-choice > th[scope='row'],
 .symbol-cell.is-choice {
   box-shadow: inset 5px 0 0 var(--color-terracotta);

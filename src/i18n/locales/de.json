@@ -781,7 +781,9 @@
         "statesAfter": "In welchen Zuständen sind die Läufe?",
         "runCount": "Wie viele Läufe gibt es?"
       },
-      "stateTable": "Zustandstabelle (die Zustandsmengen eines Automaten eintragen)"
+      "stateTable": "Zustandstabelle (die Zustandsmengen eines Automaten eintragen)",
+      "followRun": "Mitlaufen (die Lauf-Tabelle Spalte für Spalte ausfüllen)",
+      "showRuns": "Läufe über der offenen Spalte zeigen (zum Zusammenfassen)"
     },
     "pattern": {
       "role": "Muster",
@@ -1276,7 +1278,9 @@
       "heading": "Beispielwörter",
       "expected": "soll: {verdict}",
       "findRun": "Lauf zum Ja finden",
-      "runFound": "Lauf zum Ja gefunden"
+      "runFound": "Lauf zum Ja gefunden",
+      "follow": "Mitlaufen",
+      "followed": "Fertig"
     },
     "ownWord": {
       "summary": "Eigenes Wort testen",
@@ -1327,7 +1331,8 @@
       "generate": "Fehlende Wörter ergänzen",
       "generateHint": "Neue Wörter bekommen zuerst „soll: Nein“. Stelle das Urteil danach für jedes Wort ein.",
       "wordName": "Wort {n}",
-      "confirmKind": "Beim Wechsel zwischen Testgärten und Beispielwörtern gehen die bisherigen Testgärten oder Wörter verloren. Über „Versionen“ kannst du sie zurückholen. Trotzdem wechseln?"
+      "confirmKind": "Beim Wechsel zwischen Testgärten und Beispielwörtern gehen die bisherigen Testgärten oder Wörter verloren. Über „Versionen“ kannst du sie zurückholen. Trotzdem wechseln?",
+      "addWord": "Wort hinzufügen"
     },
     "sandbox": {
       "heading": "Wort zum Ausprobieren",
@@ -1595,7 +1600,8 @@
       "howtoComparePatterns": "Wie vergleiche ich zwei Muster?",
       "howtoFindRun": "Wie finde ich einen Lauf?",
       "howtoStateTable": "Wie fülle ich die Zustandstabelle aus?",
-      "howtoWritePattern": "Wie schreibe ich ein Muster?"
+      "howtoWritePattern": "Wie schreibe ich ein Muster?",
+      "howtoFollow": "Wie laufe ich mit?"
     },
     "moreHint": "Noch ein Tipp ({n} von {total})",
     "lastHint": "Das war der letzte Tipp.",
@@ -1664,6 +1670,13 @@
       "operators": "„oder“ trennt zwei Möglichkeiten. „beliebig oft“ wiederholt, was direkt davor steht – auch keinmal.",
       "brackets": "Klammern fassen Teile zusammen. Dann gilt „oder“ nur in der Klammer, und „beliebig oft“ wiederholt die ganze Klammer.",
       "test": "Probier Wörter im Beet aus. Passt dein Muster genau auf die Wörter der Sprache, ist das Level geschafft."
+    },
+    "follow": {
+      "column": "Schau auf die letzte ausgefüllte Spalte. Dort stehen die Zustände, in denen die Läufe gerade sind.",
+      "rules": "Nimm das Zeichen über der offenen Spalte. Folge von jedem dieser Zustände allen Regeln mit diesem Zeichen.",
+      "union": "Kreuz alle Ziele an. Hat keiner eine Regel, kreuz „Kein Zustand“ an.",
+      "end": "Am Ende: Ist ein Ja-Zustand in der letzten Spalte, wähle „Ja“. Sonst wähle „Nein“.",
+      "single": "Hier gibt es für jedes Zeichen nur eine Regel. In jeder Spalte steht genau ein Zustand."
     }
   },
   "book": {
@@ -1683,7 +1696,8 @@
       "continue": "Baue weiter",
       "distinguish": "Gleich oder verschieden?",
       "findRun": "Lauf finden",
-      "stateTable": "Zustandstabelle"
+      "stateTable": "Zustandstabelle",
+      "followRun": "Mitlaufen"
     },
     "banner": {
       "fix": "Dieses Programm hat einen Fehler. Finde ihn und repariere ihn!",
@@ -1875,7 +1889,10 @@
       "first": "… und {n} weitere Läufe",
       "many": "… und mehr als {n} weitere Läufe",
       "empty": "Noch kein Lauf probiert. Jeder Lauf, den du zu Ende spielst, kommt hier hinein.",
-      "manyTotal": "Mehr als {total} Läufe · bis Zeichen {step}"
+      "manyTotal": "Mehr als {total} Läufe · bis Zeichen {step}",
+      "single": "Ein Lauf · bis Zeichen {step}",
+      "whole": "Ganzer Lauf",
+      "goTo": "Zu {column} springen"
     }
   },
   "pattern": {
@@ -1962,5 +1979,37 @@
     "tryWord": "Zum Nachprüfen: Probier unten ein eigenes Wort mit „Alle Läufe“. Die Zeile „Zustände“ zeigt die Menge nach jedem Zeichen.",
     "summaryDone": "Die Tabelle ist fertig.",
     "summaryOpen": "Die Tabelle ist noch nicht fertig. Prüfe, bis keine neue Zeile mehr dazukommt."
+  },
+  "follow": {
+    "heading": "Mitlaufen",
+    "introSingle": "Trag Spalte für Spalte ein, in welchem Zustand der Lauf nach dem Zeichen ist. Prüfe jede Spalte. Am Ende sagst du, ob der Automat Ja sagt.",
+    "introSets": "Trag Spalte für Spalte ein, in welchen Zuständen die Läufe nach dem Zeichen sind. Prüfe jede Spalte. Am Ende sagst du, ob der Automat Ja sagt.",
+    "introRuns": "Die Zeilen darüber sind die einzelnen Läufe. Fass ihre Zustände in der Zeile „Zustände“ zusammen. Gleiche Zustände zählen nur einmal.",
+    "stateRow": "Zustand",
+    "endColumn": "Am Ende",
+    "cell": "Nach Zeichen {n} ({symbol})",
+    "end": "Sagt der Automat am Ende Ja?",
+    "check": "Prüfen",
+    "hint": "Zeig mir die Pfeile",
+    "hintShown": "Die Pfeile für dieses Zeichen leuchten im Graphen.",
+    "pick": "Du kannst die Zustände auch im Graphen antippen.",
+    "right": "Stimmt. Weiter mit der nächsten Spalte.",
+    "wordDone": "Fertig mit diesem Wort.",
+    "next": "Weiter mit dem nächsten Wort",
+    "allDone": "Du bist bei jedem Wort richtig mitgelaufen.",
+    "chooseWord": "Wähle oben ein Beispielwort zum Mitlaufen.",
+    "locked": "Der Debugger geht mit: Er steht immer bei der letzten richtigen Spalte. Wenn du fertig bist, kannst du ihn frei benutzen.",
+    "summaryDone": "Bei jedem Wort richtig mitgelaufen.",
+    "summaryOpen": "Noch nicht bei jedem Wort mitgelaufen."
+  },
+  "mistake": {
+    "missing": "{state} fehlt: {from} geht mit {symbol} nach {state}.",
+    "missingStay": "{state} fehlt: {state} bleibt mit {symbol} in {state}.",
+    "missingJump": "{state} fehlt: Von {from} geht es ohne Lesen weiter nach {state}.",
+    "over": "{state} ist zu viel: {state} hat bei {symbol} keine Regel. Dort ist der Lauf zu Ende.",
+    "extra": "{state} ist zu viel: Keine Regel mit {symbol} führt nach {state}.",
+    "endYes": "{state} ist ein Ja-Zustand. Ein Lauf endet dort, also Ja.",
+    "endNo": "Hier ist kein Ja-Zustand dabei. Also Nein.",
+    "endNone": "Kein Lauf ist übrig. Also Nein."
   }
 }

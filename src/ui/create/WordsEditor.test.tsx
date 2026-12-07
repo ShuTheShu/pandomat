@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { describe, expect, it } from 'vitest'
 import type { Diagnostic } from '../../core/diagnostics'
 import { createLevel, setLevelKind, setTaskChoice, type LevelEdit } from '../../core/level-commands'
-import type { Level } from '../../core/types'
+import type { Automaton, Level } from '../../core/types'
 import { createWorld } from '../../core/world-commands'
 import { WordsEditor } from './WordsEditor'
 
@@ -207,5 +207,41 @@ describe('WordsEditor: several runs (PD-079)', () => {
     expect(screen.getByRole('option', { name: 'Ein Folgezustand je Zeichen' })).toBeDisabled()
     expect(screen.queryByRole('heading', { name: /^Beispielwörter/ })).toBeNull()
     expect(document.querySelector('.word-edit-list')).toBeNull()
+  })
+})
+
+describe('WordsEditor: „Mitlaufen“ (PD-085)', () => {
+  /** Even number of bamboos: Ja. */
+  const even: Automaton = {
+    kind: 'acceptor',
+    startStateId: 'g',
+    states: [
+      { id: 'g', name: 'gerade', selectedSensors: ['blossomKind'], accepting: true },
+      { id: 'u', name: 'ungerade', selectedSensors: ['blossomKind'], accepting: false },
+    ],
+    transitions: [
+      { id: 'g0', from: 'g', to: 'g', conditions: { blossomKind: 'none' }, actions: ['move'] },
+      { id: 'g1', from: 'g', to: 'u', conditions: { blossomKind: 'pink' }, actions: ['move'] },
+      { id: 'u0', from: 'u', to: 'u', conditions: { blossomKind: 'none' }, actions: ['move'] },
+      { id: 'u1', from: 'u', to: 'g', conditions: { blossomKind: 'pink' }, actions: ['move'] },
+    ],
+  }
+
+  it('the verdicts come from the given automaton: shown, not chosen', () => {
+    const { state } = renderWords(setTaskChoice(acceptorLevel, 'followRun', even))
+    expect(screen.queryByRole('combobox', { name: /^Erwartetes Urteil/ })).toBeNull()
+    const items = within(list()).getAllByRole('listitem')
+    expect(items[0]).toHaveTextContent('soll: Ja')
+    expect(items[1]).toHaveTextContent('soll: Nein')
+    expect(screen.queryByRole('button', { name: 'Als Ja-Wort hinzufügen' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Bambus anhängen' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Lücke anhängen' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Bambus anhängen' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Wort hinzufügen' }))
+    expect(words(state.level).at(-1)).toEqual(['pink none pink', 'accept'])
+    fireEvent.click(screen.getByRole('button', { name: 'Lücke anhängen' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Bambus anhängen' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Wort hinzufügen' }))
+    expect(words(state.level).at(-1)).toEqual(['none pink', 'reject'])
   })
 })

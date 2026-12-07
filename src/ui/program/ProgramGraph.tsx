@@ -113,6 +113,8 @@ type RuleEdgeData = {
   lit?: boolean
   /** One of the rules the next step waits for („Selbst wählen“): a click takes it. */
   choice?: boolean
+  /** „Mitlaufen“ (PD-085): an arrow the open column follows, lit after „Zeig mir die Pfeile“. */
+  hint?: boolean
   /** Lane within the group of edges between the same two states (centred around 0). */
   lane: number
   /** Edges of a group share one orientation, so lanes of opposite edges never coincide. */
@@ -346,7 +348,7 @@ function RuleEdgeView(props: EdgeProps<RuleEdge>) {
   const { path, labelX, labelY } = geometry
   // A self-loop's label stands on top of the loop; other labels sit centred on their edge.
   const anchor = selfLoop ? 'translate(-50%, -100%)' : 'translate(-50%, -50%)'
-  const runClasses = `${data.jump === true ? ' is-jump' : ''}${data.lit === true ? ' is-lit' : ''}${data.choice === true ? ' is-choice' : ''}`
+  const runClasses = `${data.jump === true ? ' is-jump' : ''}${data.lit === true ? ' is-lit' : ''}${data.choice === true ? ' is-choice' : ''}${data.hint === true ? ' is-hint' : ''}`
   const className = `rule-edge${data.error ? ' has-error' : ''}${data.last ? ' is-last' : ''}${runClasses}${selected ? ' is-selected' : ''}`
   return (
     <>
@@ -749,6 +751,7 @@ function acceptorEdges(props: BuildProps, acceptor: NonNullable<Props['acceptor'
           ...(jump ? { jump: true } : {}),
           ...(some(runs?.litTransitionIds) ? { lit: true } : {}),
           ...(some(runs?.choiceIds) ? { choice: true } : {}),
+          ...(some(active.hintIds) ? { hint: true } : {}),
           ...(lanes.get(first.id) ?? { lane: 0, flip: false, loop: 0 }),
           selfLoop: first.from === first.to,
           innerLoops: loops.get(first.id) ?? NO_LOOPS,
@@ -810,7 +813,7 @@ function buildEdges(props: BuildProps): RuleEdge[] {
 
 export function ProgramGraph(props: Props) {
   const { store, automaton, layout, diagnostics, selection, acceptor } = props
-  const { stateId, transitionId, endOfWord, noRule, runs, choose } = props.active
+  const { stateId, transitionId, endOfWord, noRule, runs, choose, hintIds, pick } = props.active
   const access = useEditAccess(store, automaton)
   // Rebuild only when the displayed data changes, so a drag in progress is not reset by unrelated renders.
   const derivedNodes = useMemo(
@@ -848,7 +851,7 @@ export function ProgramGraph(props: Props) {
         layout,
         diagnostics,
         selection,
-        active: { stateId, transitionId, noRule, runs, choose },
+        active: { stateId, transitionId, noRule, runs, choose, hintIds },
         access,
         ...(acceptor === undefined ? {} : { acceptor }),
       }),
@@ -863,6 +866,7 @@ export function ProgramGraph(props: Props) {
       noRule,
       runs,
       choose,
+      hintIds,
       acceptor,
       access,
     ],
@@ -928,7 +932,10 @@ export function ProgramGraph(props: Props) {
             store.getState().moveNode(node.id, node.position)
           }}
           onNodeClick={(_event, node) => {
-            if (node.type === 'state') store.getState().select({ kind: 'state', id: node.id })
+            if (node.type !== 'state') return
+            // „Mitlaufen“ (PD-085): the tap ticks the state in the open column.
+            if (pick !== undefined) pick(node.id)
+            else store.getState().select({ kind: 'state', id: node.id })
           }}
           onEdgeClick={(_event, edge) => {
             // The same as its label: an arrow to „Nein“ selects its state, an arrow to choose from

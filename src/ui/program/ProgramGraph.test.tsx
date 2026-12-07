@@ -645,4 +645,26 @@ describe('acceptor diagram with several runs (PD-079)', () => {
     fireEvent.click(labels().find((l) => l.textContent.startsWith('Bambus')) ?? document.body)
     expect(store.getState().selection).toEqual({ kind: 'transition', id: 't2' })
   })
+
+  it('„Mitlaufen“ (PD-085): hint arrows glow; a click on a state picks it for the open column', async () => {
+    const picked: string[] = []
+    const store = storeOf(nfa, { acceptor: several })
+    const active: ActiveMarks = {
+      stateId: undefined,
+      transitionId: undefined,
+      hintIds: ['t2', 't4'],
+      pick: (id) => {
+        picked.push(id)
+      },
+    }
+    render(<Graph store={store} active={active} />)
+    await diagramReady()
+    const hinted = labels().filter((l) => l.classList.contains('is-hint'))
+    // One arrow per pair of states: A to A (also with Lücke) and A to B; the jump stays plain.
+    expect(hinted.map((l) => l.textContent)).toEqual(['Lücke, Bambus', 'Bambus'])
+    expect(document.querySelector('.react-flow__edge-path.is-hint')).not.toBeNull()
+    fireEvent.click(await node('B'))
+    expect(picked).toEqual(['s2'])
+    expect(store.getState().selection).toBeUndefined()
+  })
 })

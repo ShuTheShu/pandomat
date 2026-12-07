@@ -2,6 +2,7 @@
 // each word with its expected verdict and result, plus "Eigenes Wort testen".
 import { useState } from 'react'
 import { readWord } from '../../core/acceptor'
+import { followColumnsOf, followDone, followProgress } from '../../core/follow-run'
 import { testCasesOf } from '../../core/level'
 import { LIMITS } from '../../core/limits'
 import { taskType, type Level, type WordSymbol } from '../../core/types'
@@ -39,9 +40,17 @@ export function WordList({ level, session, program, quiz = false }: Props) {
   const worldResults = useLevelSession(session, (s) => s.worldResults)
   const automaton = useProgramEditor(program, currentAutomaton)
   const foundRuns = useLevelSession(session, (s) => s.foundRuns)
+  const followChecked = useLevelSession(session, (s) => s.followChecked)
   if (spec === undefined) return null
   // „Lauf finden“ (PD-079): a word is done once a chosen run to Ja was found for it.
   const finding = taskType(level) === 'findRun'
+  // „Mitlaufen“ (PD-085): a word is done once every column and the end are right. Its verdict is
+  // the last question, so the list never shows it.
+  const following = taskType(level) === 'followRun'
+  const followed = (id: string) => {
+    const columns = followColumnsOf(level, id)
+    return columns !== undefined && followProgress(columns, id, followChecked).done
+  }
   const testCases = testCasesOf(level)
   return (
     <div className="word-list-area">
@@ -55,11 +64,15 @@ export function WordList({ level, session, program, quiz = false }: Props) {
               ? foundRuns.includes(entry.id)
                 ? 'pass'
                 : 'open'
-              : quiz || result === undefined
-                ? 'open'
-                : result.outcome === 'pass'
+              : following
+                ? followed(entry.id)
                   ? 'pass'
-                  : 'fail'
+                  : 'open'
+                : quiz || result === undefined
+                  ? 'open'
+                  : result.outcome === 'pass'
+                    ? 'pass'
+                    : 'fail'
             const active = entry.id === selected
             const word = tc === undefined ? entry.word : (readWord(tc.world) ?? entry.word)
             return (
@@ -84,6 +97,10 @@ export function WordList({ level, session, program, quiz = false }: Props) {
                         <span className={`word-expected is-found-${String(status === 'pass')}`}>
                           {t(status === 'pass' ? 'acceptor.words.runFound' : 'acceptor.words.findRun')}
                         </span>
+                      ) : following ? (
+                        <span className={`word-expected is-found-${String(status === 'pass')}`}>
+                          {t(status === 'pass' ? 'acceptor.words.followed' : 'acceptor.words.follow')}
+                        </span>
                       ) : (
                         <span className={`word-expected is-${entry.expected}`}>
                           {t('acceptor.words.expected', { verdict: verdictLabel(entry.expected) })}
@@ -101,7 +118,10 @@ export function WordList({ level, session, program, quiz = false }: Props) {
           })}
         </ul>
       )}
-      {!quiz && <OwnWord session={session} alphabet={spec.alphabet} active={selected === CUSTOM_WORD_ID} />}
+      {/* „Mitlaufen“: the own word runs in the debugger, which follows the table until it is done. */}
+      {!quiz && !(following && !followDone(level, followChecked)) && (
+        <OwnWord session={session} alphabet={spec.alphabet} active={selected === CUSTOM_WORD_ID} />
+      )}
     </div>
   )
 }

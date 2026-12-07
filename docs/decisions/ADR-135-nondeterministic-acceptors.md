@@ -46,3 +46,4 @@ PD-079 adds NFAs and ε-NFAs for acceptors in a third learning path: several rul
 - 2026-12-07 (PD-082): found runs are saved in the level project (`foundRuns`); before, they lived only as long as the page, and a reload between two words left the level open.
 - 2026-12-07: amended by [ADR-138](ADR-138-state-table-task.md) (PD-083): the task type `stateTable` and `acceptor.givenTable`; `setTaskProgram` now also replaces the program of `findRun`, which had no program picker before.
 - 2026-12-07: amended by [ADR-139](ADR-139-given-language-check.md) (PD-084): a build task with `given` is checked on every word, not only on the listed ones (`GIVEN_LANGUAGE_DIFFERS`).
+- 2026-12-08: amended by [ADR-140](ADR-140-follow-run-task.md) (PD-085, PD-086): the task type `followRun`; the Lauf-Tabelle is shown for every acceptor, with „Ganzer Lauf“; the simulation store gets `seek`.

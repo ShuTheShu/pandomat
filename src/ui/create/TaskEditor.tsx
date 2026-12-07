@@ -20,6 +20,7 @@ import {
   setTaskChoice,
   setTaskPatterns,
   setTaskProgram,
+  setShowRuns,
   setTryRuns,
   updateQuestion,
   type BuildPatternRole,
@@ -64,6 +65,7 @@ const CHOICE_TEXT = {
   distinguish: 'levelEditor.task.distinguish',
   findRun: 'levelEditor.task.findRun',
   stateTable: 'levelEditor.task.stateTable',
+  followRun: 'levelEditor.task.followRun',
 } as const satisfies Record<TaskChoice, MessageKey>
 
 const EDIT_KIND_TEXT = {
@@ -121,7 +123,7 @@ export function TaskEditor({ level, edit, tryOutProgram }: Props) {
     'complete',
     'continue',
     'predict',
-    ...(acceptor ? (['distinguish', 'findRun', 'stateTable'] as const) : []),
+    ...(acceptor ? (['distinguish', 'findRun', 'stateTable', 'followRun'] as const) : []),
   ]
   const set = (fn: (l: Level) => Level) => {
     edit((l) => done(fn(l)))
@@ -207,7 +209,22 @@ export function TaskEditor({ level, edit, tryOutProgram }: Props) {
         </>
       )}
       {level.task?.type === 'distinguish' && <Distinguish level={level} set={set} />}
-      {(level.task?.type === 'findRun' || level.task?.type === 'stateTable') && (
+      {level.task?.type === 'followRun' && level.acceptor?.nondeterminism !== undefined && (
+        <label className="check-chip">
+          <input
+            type="checkbox"
+            checked={level.task.showRuns === true}
+            onChange={(e) => {
+              const on = e.target.checked
+              set((l) => setShowRuns(l, on))
+            }}
+          />
+          <span>{t('levelEditor.task.showRuns')}</span>
+        </label>
+      )}
+      {(level.task?.type === 'findRun' ||
+        level.task?.type === 'stateTable' ||
+        level.task?.type === 'followRun') && (
         <ProgramPicker
           level={level}
           label={t('levelEditor.task.givenProgram')}

@@ -364,6 +364,41 @@ describe('DebuggerPanel: acceptor verdicts (PD-012, concept §3.4)', () => {
     expect(screen.getByText('Wort zu Ende. In „ungerade“ gilt: Nein.')).toBeInTheDocument()
   })
 
+  it('one next state per symbol: the Lauf-Tabelle has one row and no row of sets (PD-086)', () => {
+    acceptorBar(even, ['pink', 'none', 'pink'], 'required')
+    // No choices to make, so no view switch – only the table.
+    expect(screen.queryByRole('group', { name: 'Läufe' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Selbst wählen' })).toBeNull()
+    fireEvent.click(control('Lauf-Tabelle'))
+    expect(screen.getByText('Ein Lauf · bis Zeichen 0')).toBeInTheDocument()
+    fireEvent.click(control('Einzelschritt'))
+    const rows = () =>
+      within(screen.getByRole('table'))
+        .getAllByRole('row')
+        .map((r) => r.textContent)
+    expect(rows()).toEqual(['LaufStart1. Bambus2. Lücke3. Bambus', '1geradeungerade'])
+  })
+
+  it('„Ganzer Lauf“ shows the whole word, marks the current column and jumps to a column (PD-086)', () => {
+    acceptorBar(even, ['pink', 'none', 'pink'], 'required')
+    fireEvent.click(control('Lauf-Tabelle'))
+    fireEvent.click(control('Einzelschritt'))
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Ganzer Lauf' }))
+    const table = () => screen.getByRole('table')
+    expect(within(table()).getAllByRole('row')[1]).toHaveTextContent('1geradeungeradeungeradegerade ✓')
+    const current = () => within(table()).getByRole('columnheader', { current: 'step' })
+    expect(current()).toHaveTextContent('1. Bambus')
+    fireEvent.click(screen.getByRole('button', { name: 'Zu 3. Bambus springen' }))
+    expect(current()).toHaveTextContent('3. Bambus')
+    expect(screen.getByText('Ein Lauf · bis Zeichen 3')).toBeInTheDocument()
+    // Back to the start: the run is replayed from its history.
+    fireEvent.click(screen.getByRole('button', { name: 'Zu Start springen' }))
+    expect(current()).toHaveTextContent('Start')
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Ganzer Lauf' }))
+    expect(within(table()).queryByRole('button')).toBeNull()
+    expect(within(table()).getAllByRole('row')[1]).toHaveTextContent(/^1gerade$/)
+  })
+
   it('every level rule states the end of the word as a rule of the state (PD-076)', () => {
     const { runToEnd } = acceptorBar(even, ['none'], 'optional')
     runToEnd()
@@ -576,6 +611,21 @@ describe('DebuggerPanel: several runs (PD-079)', () => {
       'ZuständeAA, BA, C',
     ])
     expect(rows[2]).toHaveClass('is-lit')
+  })
+
+  it('„Ganzer Lauf“ shows every run and set at once; „Selbst wählen“ has no whole run', () => {
+    severalBar(['pink', 'none'])
+    fireEvent.click(control('Lauf-Tabelle'))
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Ganzer Lauf' }))
+    const rows = within(screen.getByRole('table')).getAllByRole('row')
+    expect(rows.map((r) => r.textContent)).toEqual([
+      'LaufStart1. Bambus2. Lücke',
+      '1AAA',
+      '2ABC ✓',
+      'ZuständeAA, BA, C',
+    ])
+    fireEvent.click(screen.getByRole('button', { name: 'Selbst wählen' }))
+    expect(screen.queryByRole('checkbox', { name: 'Ganzer Lauf' })).toBeNull()
   })
 
   it('lists at most 16 runs and counts the rest', () => {

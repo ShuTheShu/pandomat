@@ -95,7 +95,9 @@ Binding mapping between the English terms used in the documentation, the German 
 | given automaton | Gegebener Automat | `acceptor.given`, `givenContextOf`, `createGivenAutomaton`, `GivenAutomaton` | the automaton to convert, read-only below the task (PD-079, chapters 3 and 5 of path 3) |
 | set of states, converting | Zustandsmenge, Umwandeln | DFA states named „A+B“; guide checks `stateName`, `symbolTarget`, `accepting` | each set of states of an NFA becomes one state of a DFA (PD-079) |
 | state table | Zustandstabelle | `StateTable`, task `stateTable`, `acceptor.givenTable`, answer ids `r{row}-{symbol}` / `r{row}-end` | one row per reachable set of states: the set after each symbol and whether a Ja-state is in it – the subset construction by hand (PD-083) |
-| table of runs | Lauf-Tabelle | `RunTable`, `allRuns`, `triedRows` | one row per run, one column per symbol read |
+| table of runs | Lauf-Tabelle | `RunTable`, `allRuns`, `triedRows` | one row per run, one column per symbol read; every acceptor has it, one row with one next state per symbol (PD-086) |
+| whole run | Ganzer Lauf | `RunTable` prop `whole`, `seek` | every column of the word at once, the current one marked; a column heading goes to its step (PD-086) |
+| follow along | Mitlaufen | task `followRun`, `follow-run.ts`, `FollowRunCard`, answer ids `f-{word}-{column}` / `f-{word}-end`, `showRuns` | the learner fills in the Lauf-Tabelle of a given acceptor one column at a time, then says Ja or Nein (PD-085) |
 | find a run | Lauf finden | `task.type: 'findRun'`, `foundRuns` | a chosen run to Ja per word (PD-079) |
 | pattern | Muster („Regulärer Ausdruck“ only in „Mehr dazu“) | `pattern` (stored letters `L`, `B`, `W` and `\| * ( )`), `PatternNode`, `parsePattern`, `patternTokens` | a short description of a language for acceptors (PD-081, ADR-136) |
 | one after the other / or / any number of times / bracket | nacheinander / oder / beliebig oft (auch keinmal) / Klammer auf, Klammer zu | `seq` / `or` (`\|`) / `star` (`*`), `(` `)` | the four operators of a pattern; „beliebig oft“ includes no time at all |

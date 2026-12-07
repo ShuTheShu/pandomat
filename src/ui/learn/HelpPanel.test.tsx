@@ -35,6 +35,22 @@ const world: World = {
   bonsais: [],
   blossoms: [],
 }
+/** „Gerade viele Bambusse“ with one next state per symbol: one run, one state per column. */
+const EVEN: Automaton = {
+  kind: 'acceptor',
+  startStateId: 'g',
+  states: [
+    { id: 'g', name: 'gerade', selectedSensors: ['blossomKind'], accepting: true },
+    { id: 'u', name: 'ungerade', selectedSensors: ['blossomKind'], accepting: false },
+  ],
+  transitions: [
+    { id: 'g0', from: 'g', to: 'g', conditions: { blossomKind: 'none' }, actions: ['move'] },
+    { id: 'g1', from: 'g', to: 'u', conditions: { blossomKind: 'pink' }, actions: ['move'] },
+    { id: 'u0', from: 'u', to: 'u', conditions: { blossomKind: 'none' }, actions: ['move'] },
+    { id: 'u1', from: 'u', to: 'g', conditions: { blossomKind: 'pink' }, actions: ['move'] },
+  ],
+}
+
 const main = (goalX: number): TestCase => ({
   id: 'main',
   name: 'Hauptgarten',
@@ -619,7 +635,8 @@ describe('„Wie …?“ fits the task of paths 3 and 4 (PD-079, PD-081, PD-083)
   }
 
   it.each([
-    ['L67-in-welchen-zustaenden', 'Wie verfolge ich die Läufe?', 'levelHelp.readRuns.split'],
+    ['L65-gibt-es-einen-lauf', 'Wie verfolge ich die Läufe?', 'levelHelp.readRuns.split'],
+    ['L67-in-welchen-zustaenden', 'Wie laufe ich mit?', 'levelHelp.follow.union'],
     ['L82-wohin-ohne-lesen', 'Wie verfolge ich die Läufe?', 'levelHelp.readRuns.jumps'],
     ['L102-die-zustandstabelle', 'Wie fülle ich die Zustandstabelle aus?', 'levelHelp.stateTable.union'],
     ['L87-bambus-dann-luecke', 'Wie lese ich ein Muster?', 'levelHelp.readPattern.end'],
@@ -638,10 +655,33 @@ describe('„Wie …?“ fits the task of paths 3 and 4 (PD-079, PD-081, PD-083)
     )
   })
 
-  it('in L67 the runs are followed without jumps; in a DFA there is one run', () => {
-    expect(howto('L67-in-welchen-zustaenden', 'Wie verfolge ich die Läufe?')).not.toHaveTextContent(
+  it('in L65 the runs are followed without jumps; in a DFA there is one run', () => {
+    expect(howto('L65-gibt-es-einen-lauf', 'Wie verfolge ich die Läufe?')).not.toHaveTextContent(
       t('levelHelp.readRuns.jumps'),
     )
+  })
+
+  it('„Mitlaufen“ with several runs ticks all targets; with one run one state per column (PD-085)', () => {
+    const sets = howto('L66-alle-laeufe', 'Wie laufe ich mit?')
+    expect(sets).toHaveTextContent(t('levelHelp.follow.union'))
+    expect(sets).not.toHaveTextContent(t('levelHelp.follow.single'))
+    cleanup()
+    const base = builtIn('L66-alle-laeufe')
+    const one: Level = {
+      ...base,
+      id: 'follow-one-run',
+      // One next state per symbol: the same words, without „mehrere Folgezustände“.
+      acceptor: {
+        alphabet: base.acceptor?.alphabet ?? [],
+        stage: 'explicit',
+        words: base.acceptor?.words ?? [],
+      },
+      task: { type: 'followRun', program: EVEN },
+    }
+    renderHelp(open(one), one)
+    openHelp()
+    fireEvent.click(screen.getByRole('button', { name: 'Wie laufe ich mit?' }))
+    expect(answer()).toHaveTextContent(t('levelHelp.follow.single'))
   })
 
   it('building with several next states or jumps explains runs, not „✕ Nein (sofort)“', () => {

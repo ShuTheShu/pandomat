@@ -419,6 +419,11 @@ def nfa_sets(a, word):
 STATE_TABLE_ROWS_MAX = 8
 
 
+# „Mitlaufen“ (PD-085): at most 8 symbols per word and 48 answers per level (src/core/follow-run.ts).
+FOLLOW_WORD_MAX = 8
+FOLLOW_ANSWERS_MAX = 48
+
+
 def state_table(a, alphabet, rows_max=STATE_TABLE_ROWS_MAX):
     """„Zustandstabelle“ (PD-083): [(set, [next row per symbol], accepting)] in breadth-first order from
     the start set, or None beyond rows_max rows."""
@@ -763,6 +768,20 @@ def task_errors(lvl):
         words = lvl.get('acceptor', {}).get('words', [])
         if not program_errors and any(w['expected'] != 'accept' or nfa_outcome(task['program'], w['word'])[0] != 'accept'
                                       for w in words):
+            errors.append('TASK_SPEC_MISMATCH')
+    if task is not None and task['type'] == 'followRun':
+        # „Mitlaufen“ (PD-085): all runs at once, words that say what the program says, a short table
+        spec = lvl.get('acceptor')
+        if level_mode(lvl) != 'acceptor' or spec is None or spec.get('runView') == 'choose':
+            errors.append('TASK_SPEC_MISMATCH')
+        if task.get('showRuns') is True and nondeterminism_of(lvl) is None:
+            errors.append('TASK_SPEC_MISMATCH')
+        program_errors = given_program_errors(lvl, task['program'], must_run=True)
+        errors += program_errors
+        words = (spec or {}).get('words', [])
+        if not program_errors and any(w['expected'] != nfa_outcome(task['program'], w['word'])[0] for w in words):
+            errors.append('TASK_SPEC_MISMATCH')
+        if any(len(w['word']) > FOLLOW_WORD_MAX for w in words) or sum(len(w['word']) + 1 for w in words) > FOLLOW_ANSWERS_MAX:
             errors.append('TASK_SPEC_MISMATCH')
     if task is not None and task['type'] == 'stateTable':
         # „Zustandstabelle“ (PD-083): a nondeterministic program whose table fits; no example words
@@ -1251,7 +1270,7 @@ def check_builtin_levels(seed, solutions, validate):
     assert_true(len(index) == len(solutions), 'duplicate reference entry')
     assert_true(len({lvl['id'] for lvl in seed}) == len(seed), 'duplicate seed level id')
     by_id = {lvl['id']: lvl for lvl in seed}
-    stats = {'checks': 0, 'acceptor': 0, 'start': 0, 'predict': 0, 'questions': 0, 'distinguish': 0, 'findRun': 0, 'stateTable': 0, 'conversions': 0,
+    stats = {'checks': 0, 'acceptor': 0, 'start': 0, 'predict': 0, 'questions': 0, 'distinguish': 0, 'findRun': 0, 'followRun': 0, 'stateTable': 0, 'conversions': 0,
              'pattern': 0}
     multi_state = 0
     used_sensors, used_actions, wraps = set(), set(), False
@@ -1274,6 +1293,9 @@ def check_builtin_levels(seed, solutions, validate):
             continue
         if task_type(lvl) == 'findRun':  # level_errors proved a run to Ja for every word (PD-079)
             stats['findRun'] += 1
+            continue
+        if task_type(lvl) == 'followRun':  # level_errors proved every verdict against the program (PD-085)
+            stats['followRun'] += 1
             continue
         if task_type(lvl) == 'stateTable':
             check_state_table(lvl['task']['program'], lvl['acceptor']['alphabet'], where)
@@ -1528,7 +1550,7 @@ def main():
           f'{task_counts["equivalence"]} equivalence, {task_counts["levelValidation"]} level validation), '
           f'{len(seed)} seed levels ({stats["acceptor"]} acceptor build levels, {stats["start"]} with a start '
           f'program, {stats["predict"]} predict with {stats["questions"]} questions, {stats["distinguish"]} '
-          f'distinguish, {stats["stateTable"]} state tables, {stats["conversions"]} conversions checked on every word up to length 8, {stats["pattern"]} patterns), {stats["checks"]} seed-world and example-word reference checks')
+          f'distinguish, {stats["followRun"]} follow-along, {stats["stateTable"]} state tables, {stats["conversions"]} conversions checked on every word up to length 8, {stats["pattern"]} patterns), {stats["checks"]} seed-world and example-word reference checks')
     if validate:
         print('OK: fixtures validated against JSON schemas (jsonschema, Draft-7 keyword subset)')
     else:

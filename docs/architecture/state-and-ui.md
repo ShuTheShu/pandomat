@@ -195,16 +195,25 @@ wait behind „Mehr“ ([ADR-117](../decisions/ADR-117-debugger-bar-states-the-l
 The world pane gets `haltMood` from `LevelStage`, so the panda is sad after a missed goal
 ([ADR-119](../decisions/ADR-119-sad-pose-and-halt-mood.md)).
 
-For a nondeterministic acceptor (PD-079, [ADR-135](../decisions/ADR-135-nondeterministic-acceptors.md))
-the dock adds [`RunsControls.tsx`](../../src/ui/simulation/RunsControls.tsx): the switch „Selbst
-wählen“ / „Alle Läufe“ (`setRunView` starts over), the step log, the choice card that passes the
-learner's choice to `choose` – the engine waits in `snapshot.choices` and never guesses – and the
-[`RunTable.tsx`](../../src/ui/simulation/RunTable.tsx). Table and graph read `runMarks(run)` from
+For every acceptor (PD-086, [ADR-140](../decisions/ADR-140-follow-run-task.md)) the dock adds
+[`RunsControls.tsx`](../../src/ui/simulation/RunsControls.tsx) with the
+[`RunTable.tsx`](../../src/ui/simulation/RunTable.tsx): one row with one next state per symbol,
+and „Ganzer Lauf“, which shows the whole word and makes the column headings call `seek`. For a
+nondeterministic acceptor (PD-079, [ADR-135](../decisions/ADR-135-nondeterministic-acceptors.md))
+it also has the switch „Selbst wählen“ / „Alle Läufe“ (`setRunView` starts over), the step log and
+the choice card that passes the learner's choice to `choose` – the engine waits in
+`snapshot.choices` and never guesses. Table and graph read `runMarks(run)` from
 `state/runs.ts`: every current state, every rule taken in the last step, the lit path (the run to Ja
 after „Ja“, or the run chosen so far) and the rules to choose from. In a „Was passiert?“ level the
 dock stays hidden until „Prüfen“ (ADR-104) unless the level sets `acceptor.tryRuns`: then
 `debuggerHidden` lets it show while answering, and `runViewLocked` disables the other view of the
 switch until the run is unlocked.
+
+„Mitlaufen“ ([`FollowRun.tsx`](../../src/ui/learn/FollowRun.tsx), PD-085, ADR-140) keeps the dock
+hidden until every word is done. The session's `checkFollow` stores the checked columns
+(`followChecked`) and seeks the simulation to the last right column, so the graph shows where the
+runs are. `LevelPage` passes the hint arrows (`followHintIds`) and `pick` (a tap on a state ticks
+it in the open cell, `toggleFollowState`) to the graph through `ProgramPane`.
 
 ## Navigation
 

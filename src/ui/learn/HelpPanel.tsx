@@ -73,6 +73,7 @@ type Howto =
   | 'comparePatterns'
   | 'findRun'
   | 'stateTable'
+  | 'followRun'
   | 'writePattern'
 
 function howtoOf(level: Level): Howto | undefined {
@@ -86,6 +87,7 @@ function howtoOf(level: Level): Howto | undefined {
       return task.patterns === undefined ? 'compare' : 'comparePatterns'
     case 'findRun':
     case 'stateTable':
+    case 'followRun':
       return task.type
     default:
       return undefined
@@ -100,6 +102,7 @@ const HOWTO_LABELS = {
   comparePatterns: 'levelHelp.topic.howtoComparePatterns',
   findRun: 'levelHelp.topic.howtoFindRun',
   stateTable: 'levelHelp.topic.howtoStateTable',
+  followRun: 'levelHelp.topic.howtoFollow',
   writePattern: 'levelHelp.topic.howtoWritePattern',
 } as const satisfies Record<Howto, MessageKey>
 
@@ -153,6 +156,20 @@ function howtoTexts(level: Level, howto: Howto): readonly MessageKey[] {
         'levelHelp.stateTable.end',
         'levelHelp.stateTable.check',
       ]
+    case 'followRun':
+      return nondeterminism === undefined
+        ? [
+            'levelHelp.follow.single',
+            'levelHelp.follow.column',
+            'levelHelp.follow.rules',
+            'levelHelp.follow.end',
+          ]
+        : [
+            'levelHelp.follow.column',
+            'levelHelp.follow.rules',
+            'levelHelp.follow.union',
+            'levelHelp.follow.end',
+          ]
     case 'writePattern':
       return [
         'levelHelp.writePattern.build',

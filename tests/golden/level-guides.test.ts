@@ -36,11 +36,10 @@ function passedMain(level: Level, store: ReturnType<typeof createProgramEditorSt
 describe('level guides', () => {
   it('there are seven building tutorials, each followed by a level with "Was muss ich jetzt tun?"', () => {
     const tutorials = BUILTIN_LEVELS.filter((l) => l.guide?.mode === 'tutorial')
-    // Path 3 opens with two guides that read along (PD-079, PD-082): choosing a run in „Lauf finden“
-    // and the Lauf-Tabelle in a „Was passiert?“ level.
+    // Path 3 opens with a guide that reads along (PD-079, PD-082): choosing a run in „Lauf finden“.
+    // L66 needs none since „Mitlaufen“ (PD-085): the table itself is the task.
     expect(tutorials.filter((l) => taskType(l) !== 'build').map((l) => l.id)).toEqual([
       'L64-finde-einen-lauf',
-      'L66-alle-laeufe',
     ])
     const building = tutorials.filter((l) => taskType(l) === 'build')
     // Path 3 adds the first conversion, the first jump and the first removal of a jump (PD-079);

@@ -183,8 +183,9 @@ export function DebuggerPanel({
   const discarded = useSimulation(simulation, (s) => s.discarded)
   const automaton: Automaton = useProgramEditor(program, currentAutomaton)
   const context = useProgramEditor(program, (s) => s.acceptor)
-  // Several runs (PD-079): the view switch, the choices and the Lauf-Tabelle.
-  const severalRuns = context !== undefined && isAcceptor(automaton) && isNondeterministic(context)
+  // Several runs (PD-079): the view switch and the choices. Every acceptor has the Lauf-Tabelle (PD-086).
+  const acceptorRun = context !== undefined && isAcceptor(automaton)
+  const severalRuns = acceptorRun && isNondeterministic(context)
   const limitId = useId()
   const historyId = useId()
   const detailsId = useId()
@@ -341,8 +342,13 @@ export function DebuggerPanel({
         )}
       </div>
 
-      {severalRuns && (
-        <RunsControls simulation={simulation} alphabet={context.alphabet} viewLocked={runViewLocked} />
+      {acceptorRun && (
+        <RunsControls
+          simulation={simulation}
+          alphabet={context.alphabet}
+          viewLocked={runViewLocked}
+          severalRuns={severalRuns}
+        />
       )}
       {discarded && (
         <p className="notice" role="status">

@@ -21,6 +21,7 @@ import { Icon } from '../icons'
 import { symbolLabel } from '../program/acceptor-labels'
 import { stateName } from '../program/labels'
 import '../styles/task-types.css'
+import { endMistakeText, setMistakeText } from './mistake-texts'
 
 const nameOf = (program: Automaton, set: readonly string[]): string =>
   rowName(set, t('question.noState'), (id) => stateName(program, id))
@@ -155,9 +156,12 @@ function TableRow({
         </div>
         <CellMark
           mark={endMark}
-          wrong={t('stateTable.wrongEnd', {
-            states: set.length === 0 ? name : set.map((id) => stateName(program, id)).join(', '),
-          })}
+          wrong={
+            endMistakeText(program, set, answers[endId] === TABLE_YES ? 'accept' : 'reject') ??
+            t('stateTable.wrongEnd', {
+              states: set.length === 0 ? name : set.map((id) => stateName(program, id)).join(', '),
+            })
+          }
         />
       </fieldset>
     </div>
@@ -230,10 +234,12 @@ function SetCell({
         wrong={
           rowSet.length === 0
             ? t('stateTable.wrongCellNone')
-            : t('stateTable.wrongCell', {
+            : // The first mistake, named with its rule (PD-085); the general question if none is found.
+              (setMistakeText(program, rowSet, symbol, chosen ?? [], alphabet) ??
+              t('stateTable.wrongCell', {
                 states: rowSet.map((s) => stateName(program, s)).join(', '),
                 symbol: label,
-              })
+              }))
         }
       />
     </fieldset>

@@ -11784,14 +11784,14 @@
       "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L66-alle-laeufe",
-      "revision": 1,
+      "revision": 2,
       "metadata": {
         "title": "Alle Läufe auf einmal",
-        "description": "Ein neuer Automat: Er sagt Ja, wenn mindestens ein Bambus im Wort ist. Die Lauf-Tabelle zeigt jetzt alle Läufe auf einmal. Wie viele Läufe gibt es für „Bambus, Bambus, Lücke“? In welchen Zuständen sind sie nach jedem Zeichen?",
+        "description": "Ein neuer Automat: Er sagt Ja, wenn mindestens ein Bambus im Wort ist. Oben in der Tabelle stehen alle Läufe für „Bambus, Bambus, Lücke“. Fass sie Spalte für Spalte in der Zeile „Zustände“ zusammen. Am Ende sagst du, ob der Automat Ja sagt.",
         "difficulty": 2,
         "story": "Manche Läufe treffen sich. Dann muss ich sie nur einmal merken.",
         "author": "Pandomat",
-        "tags": ["laeufe", "vorhersage"]
+        "tags": ["laeufe", "mitlaufen"]
       },
       "mode": "acceptor",
       "testCases": [],
@@ -11800,7 +11800,6 @@
         "stage": "classic",
         "nondeterminism": "nextStates",
         "runView": "all",
-        "tryRuns": true,
         "words": [
           {
             "id": "w1",
@@ -11810,7 +11809,7 @@
         ]
       },
       "task": {
-        "type": "predict",
+        "type": "followRun",
         "program": {
           "kind": "acceptor",
           "startStateId": "A",
@@ -11876,105 +11875,26 @@
             }
           ]
         },
-        "questions": [
-          {
-            "id": "n1",
-            "kind": "runCount",
-            "testCaseId": "w1"
-          },
-          {
-            "id": "s1",
-            "kind": "statesAfter",
-            "testCaseId": "w1",
-            "step": 1
-          },
-          {
-            "id": "s2",
-            "kind": "statesAfter",
-            "testCaseId": "w1",
-            "step": 2
-          },
-          {
-            "id": "s3",
-            "kind": "statesAfter",
-            "testCaseId": "w1",
-            "step": 3
-          },
-          {
-            "id": "v1",
-            "kind": "verdict",
-            "testCaseId": "w1"
-          }
-        ]
-      },
-      "guide": {
-        "mode": "tutorial",
-        "steps": [
-          {
-            "text": "Öffne im Debugger die „Lauf-Tabelle“.",
-            "target": {
-              "kind": "runTable"
-            },
-            "done": {
-              "type": "confirm"
-            }
-          },
-          {
-            "text": "Drück dreimal „Einzelschritt“. Mit jedem Zeichen bekommt die Tabelle eine Spalte mehr.",
-            "target": {
-              "kind": "step"
-            },
-            "done": {
-              "type": "confirm"
-            }
-          },
-          {
-            "text": "Schau die Spalte „2. Bambus“ an: Die drei Läufe sind in A, in B und in B.",
-            "target": {
-              "kind": "runTable"
-            },
-            "done": {
-              "type": "confirm"
-            }
-          },
-          {
-            "text": "Zwei Läufe in B machen ab hier genau dasselbe. Der Automat muss sich nur merken, in welchen Zuständen die Läufe gerade sind: A und B.",
-            "target": {
-              "kind": "runTable"
-            },
-            "done": {
-              "type": "confirm"
-            }
-          },
-          {
-            "text": "Genau das steht in der letzten Zeile „Zustände“. Beantworte jetzt die Fragen.",
-            "target": {
-              "kind": "none"
-            },
-            "done": {
-              "type": "confirm"
-            }
-          }
-        ]
+        "showRuns": true
       },
       "hints": [
-        "Jede Zeile der Lauf-Tabelle ist ein Lauf. Zähl die Zeilen.",
-        "Lies eine Spalte von oben nach unten. Gleiche Zustände zählen nur einmal.",
-        "Nach dem ersten Bambus sind die Läufe in A und in B. B bleibt danach immer B."
+        "Lies die offene Spalte von oben nach unten. Gleiche Zustände zählen nur einmal.",
+        "Nach dem ersten Bambus sind die Läufe in A und in B. B bleibt danach immer B.",
+        "Ist B in der letzten Spalte, sagt der Automat Ja. B ist der Ja-Zustand."
       ]
     },
     {
       "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L67-in-welchen-zustaenden",
-      "revision": 2,
+      "revision": 3,
       "metadata": {
         "title": "In welchen Zuständen?",
-        "description": "Wieder der Automat für „Das vorletzte Zeichen ist ein Bambus“. Jetzt verfolgt er alle Läufe auf einmal und ist in mehreren Zuständen gleichzeitig. Sag vorher: In welchen Zuständen ist er nach dem ersten und nach dem zweiten Zeichen? Und sagt er am Ende Ja oder Nein?",
+        "description": "Wieder der Automat für „Das vorletzte Zeichen ist ein Bambus“. Diesmal stehen die einzelnen Läufe nicht mehr da. Trag Spalte für Spalte ein, in welchen Zuständen der Automat ist. Am Ende sagst du, ob er Ja sagt.",
         "difficulty": 3,
         "story": "A, B, C – ich merke mir alle auf einmal.",
         "author": "Pandomat",
-        "tags": ["laeufe", "vorhersage"]
+        "tags": ["laeufe", "mitlaufen"]
       },
       "mode": "acceptor",
       "testCases": [],
@@ -11986,18 +11906,18 @@
         "words": [
           {
             "id": "w1",
-            "word": ["pink", "none", "pink", "none"],
+            "word": ["pink", "pink", "none"],
             "expected": "accept"
           },
           {
-            "id": "w3",
-            "word": ["none", "pink", "none", "none"],
+            "id": "w2",
+            "word": ["pink", "none", "none"],
             "expected": "reject"
           }
         ]
       },
       "task": {
-        "type": "predict",
+        "type": "followRun",
         "program": {
           "kind": "acceptor",
           "startStateId": "A",
@@ -12068,35 +11988,11 @@
               "actions": ["move"]
             }
           ]
-        },
-        "questions": [
-          {
-            "id": "s11",
-            "kind": "statesAfter",
-            "testCaseId": "w1",
-            "step": 1
-          },
-          {
-            "id": "s12",
-            "kind": "statesAfter",
-            "testCaseId": "w1",
-            "step": 2
-          },
-          {
-            "id": "v1",
-            "kind": "verdict",
-            "testCaseId": "w1"
-          },
-          {
-            "id": "v3",
-            "kind": "verdict",
-            "testCaseId": "w3"
-          }
-        ]
+        }
       },
       "hints": [
-        "A bleibt immer dabei: A hat für jedes Zeichen eine Regel zurück nach A.",
-        "Nach einem Bambus kommt B dazu. Nach B kommt immer C, egal welches Zeichen.",
+        "Schau auf die letzte ausgefüllte Spalte. Folge von jedem Zustand dort allen Regeln mit dem neuen Zeichen.",
+        "A bleibt immer dabei. Nach einem Bambus kommt B dazu. Nach B kommt immer C.",
         "C hat keine Regel. Kommt nach C noch ein Zeichen, fällt C weg."
       ]
     },
@@ -12104,14 +12000,14 @@
       "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L68-wie-viele-laeufe",
-      "revision": 1,
+      "revision": 2,
       "metadata": {
         "title": "Wie viele Läufe?",
-        "description": "In diesem Automaten geht es bei Bambus von A und von B weiter mit A und mit B. Wie viele Läufe gibt es für vier Bambusse? In welchen Zuständen ist der Automat dann? Und was ist bei „Bambus, Lücke“?",
+        "description": "In diesem Automaten geht es bei Bambus von A und von B weiter mit A und mit B. Lauf bei drei Bambussen mit: Wie viele Läufe stehen in der Tabelle? In welchen Zuständen sind sie? Danach kommt „Bambus, Lücke“.",
         "difficulty": 3,
         "story": "So viele Läufe – und doch nur zwei Zustände!",
         "author": "Pandomat",
-        "tags": ["laeufe", "vorhersage"]
+        "tags": ["laeufe", "mitlaufen"]
       },
       "mode": "acceptor",
       "testCases": [],
@@ -12123,7 +12019,7 @@
         "words": [
           {
             "id": "w1",
-            "word": ["pink", "pink", "pink", "pink"],
+            "word": ["pink", "pink", "pink"],
             "expected": "accept"
           },
           {
@@ -12134,7 +12030,7 @@
         ]
       },
       "task": {
-        "type": "predict",
+        "type": "followRun",
         "program": {
           "kind": "acceptor",
           "startStateId": "A",
@@ -12191,35 +12087,12 @@
             }
           ]
         },
-        "questions": [
-          {
-            "id": "n1",
-            "kind": "runCount",
-            "testCaseId": "w1"
-          },
-          {
-            "id": "s4",
-            "kind": "statesAfter",
-            "testCaseId": "w1",
-            "step": 4
-          },
-          {
-            "id": "v1",
-            "kind": "verdict",
-            "testCaseId": "w1"
-          },
-          {
-            "id": "s2",
-            "kind": "statesAfter",
-            "testCaseId": "w2",
-            "step": 2
-          }
-        ]
+        "showRuns": true
       },
       "hints": [
-        "Nach einem Bambus gibt es zwei Läufe. Wie viele nach zwei?",
-        "Jeder Lauf teilt sich bei jedem Bambus in zwei: 2, 4, 8 …",
-        "Bei einer Lücke hat kein Zustand eine Regel. Dann ist kein Zustand mehr übrig."
+        "Jeder Lauf teilt sich bei jedem Bambus in zwei: 2, 4, 8 … Die Zustände bleiben trotzdem A und B.",
+        "Bei einer Lücke hat kein Zustand eine Regel. Dann kreuz „Kein Zustand“ an.",
+        "Ist kein Zustand mehr übrig, sagt der Automat Nein."
       ]
     },
     {

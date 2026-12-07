@@ -265,4 +265,29 @@ describe('other kinds of levels (PD-012, PD-034)', () => {
     expect(summary()).toHaveTextContent('Die Tabelle ist fertig.')
     expect(screen.getByRole('status')).toHaveTextContent('Level geschafft!')
   })
+
+  it('„Mitlaufen“ counts as done once every word is followed to its end (PD-085)', () => {
+    const level = findLevel(levelLibrary().getState(), 'L67-in-welchen-zustaenden')!.level
+    const s = renderSummary(level, true)
+    expect(summary()).toHaveTextContent('Noch nicht bei jedem Wort mitgelaufen.')
+    act(() => {
+      const answers: [string, string][] = [
+        ['f-w1-1', 'A,B'],
+        ['f-w1-2', 'A,B,C'],
+        ['f-w1-3', 'A,C'],
+        ['f-w1-end', 'accept'],
+        ['f-w2-1', 'A,B'],
+        ['f-w2-2', 'A,C'],
+        ['f-w2-3', 'A'],
+        ['f-w2-end', 'reject'],
+      ]
+      for (const [id, answer] of answers) s.session.getState().setAnswer(id, answer)
+      for (const word of ['w1', 'w2']) {
+        s.session.getState().selectTestCase(word)
+        s.session.getState().checkFollow()
+      }
+    })
+    expect(summary()).toHaveTextContent('Bei jedem Wort richtig mitgelaufen.')
+    expect(screen.getByRole('status')).toHaveTextContent('Level geschafft!')
+  })
 })

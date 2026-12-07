@@ -7,7 +7,15 @@
 import { describe, expect, it } from 'vitest'
 import { applyAction } from '../../src/core/actions'
 import { openCasesOf } from '../../src/core/automaton'
+import { setAnswer } from '../../src/core/answers'
 import { canonicalAutomaton } from '../../src/core/canonical'
+import {
+  followCellId,
+  followColumnsOf,
+  followDone,
+  followEndId,
+  FOLLOW_WORD_MAX,
+} from '../../src/core/follow-run'
 import { acceptorContextOf, levelRequirements, validateLevel } from '../../src/core/level'
 import { STOP_STATE_ID } from '../../src/core/limits'
 import {
@@ -34,6 +42,7 @@ const byTask = (type: ReturnType<typeof taskType>) => levels.filter((l) => taskT
 const buildLevels = byTask('build')
 const predictLevels = byTask('predict')
 const distinguishLevels = byTask('distinguish')
+const followLevels = byTask('followRun')
 const cases = (list: readonly Level[]) => list.map((l) => [l.id, l] as const)
 
 function referenceFor(level: Level): Automaton {
@@ -266,6 +275,41 @@ describe('„Gleich oder verschieden?“ levels (PD-034, ADR-099)', () => {
       for (const program of level.task.programs) expect(openCasesOf(program, context)).toEqual([])
     },
   )
+})
+
+describe('„Mitlaufen“ levels (PD-085)', () => {
+  /** The answers of a learner who follows every word without a mistake. */
+  function rightAnswers(level: Level): Record<string, string> {
+    const answers: Record<string, string> = {}
+    for (const word of level.acceptor?.words ?? []) {
+      const columns = followColumnsOf(level, word.id)
+      if (columns === undefined) throw new Error(`${level.id}: no columns for ${word.id}`)
+      columns.sets.forEach((set, i) => {
+        if (i > 0) answers[followCellId(word.id, i)] = setAnswer(set)
+      })
+      answers[followEndId(word.id)] = columns.verdict
+    }
+    return answers
+  }
+
+  it('there are follow-along levels, some showing the runs to merge', () => {
+    expect(followLevels.length).toBeGreaterThan(0)
+    expect(followLevels.some((l) => l.task?.type === 'followRun' && l.task.showRuns === true)).toBe(true)
+  })
+
+  it.each(cases(followLevels))('%s: following every word without a mistake completes it', (_id, level) => {
+    const answers = rightAnswers(level)
+    expect(followDone(level, answers)).toBe(true)
+    // One wrong verdict at the end of a word is not done.
+    const [endId, verdict] = Object.entries(answers).find(([id]) => id.endsWith('-end')) ?? []
+    if (endId === undefined) throw new Error('no word')
+    expect(followDone(level, { ...answers, [endId]: verdict === 'accept' ? 'reject' : 'accept' })).toBe(false)
+  })
+
+  it.each(cases(followLevels))('%s: every word is short enough to follow on a phone', (_id, level) => {
+    for (const w of level.acceptor?.words ?? [])
+      expect(w.word.length, w.id).toBeLessThanOrEqual(FOLLOW_WORD_MAX)
+  })
 })
 
 describe('a conversion checks every word, not only the listed ones (PD-084)', () => {

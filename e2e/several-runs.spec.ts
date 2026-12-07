@@ -1,6 +1,7 @@
 // Path 3 „Panda-Meister“ (PD-079) in every browser/viewport project: choosing a run to Ja in
 // „Lauf finden“, filling in a state table (PD-083), a conversion with the finished state table
-// beside the task and its guide, jumps without reading added in the table, and removing a jump with the ε-NFA beside the task.
+// beside the task and its guide, jumps without reading added in the table, removing a jump with the ε-NFA beside the task,
+// and „Mitlaufen“ (PD-085) with the whole run in the debugger's Lauf-Tabelle (PD-086).
 import { expect, test, type Page } from '@playwright/test'
 import { axeViolations, clearDockEdge, guideStep } from './support'
 
@@ -55,6 +56,60 @@ test('„Lauf finden“: the learner chooses at each bamboo and finds a run to J
   await expect(words.getByRole('button').first()).toContainText('Lauf zum Ja gefunden')
 })
 
+test('„Mitlaufen“: the learner fills in the Lauf-Tabelle column by column, then the debugger is free', async ({
+  page,
+}) => {
+  // Seven columns, two ends and two axe scans: slow in WebKit while the whole suite runs.
+  test.slow()
+  await openLevel(page, 'L67-in-welchen-zustaenden')
+  const card = page.getByRole('region', { name: 'Mitlaufen', exact: true })
+  const open = () => card.getByRole('group', { name: /^Nach Zeichen/ })
+  const check = () => card.getByRole('button', { name: 'Prüfen' }).click()
+  const tick = async (names: readonly string[]) => {
+    for (const name of names) await open().getByRole('checkbox', { name, exact: true }).check()
+  }
+  const end = async (answer: 'Ja' | 'Nein') => {
+    await card
+      .getByRole('group', { name: 'Sagt der Automat am Ende Ja?' })
+      .getByRole('radio', { name: answer })
+      .check()
+    await check()
+  }
+  // The first mistake is named with the rule that is missed.
+  await expect(open()).toHaveAccessibleName('Nach Zeichen 1 (Bambus)')
+  await tick(['A'])
+  await check()
+  await expect(card.getByRole('status')).toContainText('B fehlt: A geht mit Bambus nach B.')
+  await expectAccessible(page, 'follow along with a mistake')
+  await tick(['B'])
+  await check()
+  await expect(card.getByRole('status')).toContainText('Stimmt.')
+  await tick(['A', 'B', 'C'])
+  await check()
+  await tick(['A', 'C'])
+  await check()
+  await end('Ja')
+  await card.getByRole('button', { name: 'Weiter mit dem nächsten Wort' }).click()
+  for (const set of [['A', 'B'], ['A', 'C'], ['A']]) {
+    await tick(set)
+    await check()
+  }
+  await end('Nein')
+  await expect(page.getByRole('dialog', { name: 'Super, geschafft!' })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(card.getByRole('status')).toContainText('Du bist bei jedem Wort richtig mitgelaufen.')
+  await expectAccessible(page, 'follow along done')
+  // Done: the debugger is free and shows the whole run of the word at once.
+  if (narrow(page)) await openLevel(page, 'L67-in-welchen-zustaenden', 'debugger')
+  const debuggerRegion = page.getByRole('region', { name: 'Simulation und Debugger' })
+  await debuggerRegion.getByRole('button', { name: 'Lauf-Tabelle' }).click()
+  await debuggerRegion.getByRole('checkbox', { name: 'Ganzer Lauf' }).check()
+  const current = debuggerRegion.locator('th[aria-current="step"]')
+  await debuggerRegion.getByRole('button', { name: 'Zu 2. Lücke springen' }).click()
+  await expect(current).toHaveText('2. Lücke')
+  await expect(debuggerRegion.getByText(/bis Zeichen 2/)).toBeVisible()
+})
+
 test('„Zustandstabelle“: rows appear for every new set until the table is complete', async ({ page }) => {
   // Twelve cells, four checks and two axe scans: slow in WebKit while the whole suite runs.
   test.slow()
@@ -63,10 +118,10 @@ test('„Zustandstabelle“: rows appear for every new set until the table is co
   const cell = (row: string, symbol: string) => card.getByRole('group', { name: `Von ${row} mit ${symbol}` })
   const check = () => card.getByRole('button', { name: 'Prüfen' }).click()
   await expect(card.getByRole('group', { name: /^Zeile / })).toHaveCount(1)
-  // A wrong cell says what to look at.
+  // A wrong cell names its first mistake with the rule (PD-085).
   await cell('A', 'Bambus').getByRole('checkbox', { name: 'B', exact: true }).check()
   await check()
-  await expect(cell('A', 'Bambus')).toContainText('Wohin führen die Regeln von A mit Bambus?')
+  await expect(cell('A', 'Bambus')).toContainText('A fehlt: A bleibt mit Bambus in A.')
   await expectAccessible(page, 'state table with a wrong cell')
   // A, A+B, A+C, A+B+C: where the runs are after Lücke and Bambus, and whether C is in the set.
   const rows: [string, string[], string[], 'Ja' | 'Nein'][] = [

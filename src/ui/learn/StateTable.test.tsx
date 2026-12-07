@@ -63,17 +63,16 @@ describe('StateTableCard', () => {
     tick(cell('A', 'Bambus'), 'B')
     end('A', 'Ja')
     check()
-    expect(
-      within(cell('A', 'Bambus')).getByText(/Wohin führen die Regeln von A mit Bambus\?/),
-    ).toBeInTheDocument()
+    // The first mistake, named with the rule that explains it (PD-085).
+    expect(within(cell('A', 'Bambus')).getByText('A fehlt: A bleibt mit Bambus in A.')).toBeInTheDocument()
     expect(
       within(screen.getByRole('group', { name: 'Ist in A ein Ja-Zustand?' })).getByText(
-        /ob einer von A ein Ja-Zustand ist/,
+        'Hier ist kein Ja-Zustand dabei. Also Nein.',
       ),
     ).toBeInTheDocument()
     expect(screen.getAllByRole('group', { name: /^Zeile / })).toHaveLength(1)
     tick(cell('A', 'Bambus'), 'A')
-    expect(within(cell('A', 'Bambus')).queryByText(/Stimmt noch nicht/)).toBeNull()
+    expect(within(cell('A', 'Bambus')).queryByText(/fehlt/)).toBeNull()
     expect(within(cell('A', 'Bambus')).getByRole('checkbox', { name: 'A' })).toBeEnabled()
   })
 

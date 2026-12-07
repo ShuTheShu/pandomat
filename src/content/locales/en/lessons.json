@@ -1547,6 +1547,10 @@
     "text": "The automaton is then in several states at once. Together these states are called a set of states.",
     "source": "e33b9789"
   },
+  "lessons/L66-alle-laeufe/sections/1/paragraphs/2": {
+    "text": "That is exactly the row you fill in in this level, column by column.",
+    "source": "e084d3db"
+  },
   "lessons/L66-alle-laeufe/sections/1/more/0": {
     "text": "Computer scientists write a set of states with curly brackets, for example “{A, B}”.",
     "source": "5792d90f"
@@ -1564,8 +1568,8 @@
     "source": "e73c21d1"
   },
   "lessons/L67-in-welchen-zustaenden/sections/0/paragraphs/0": {
-    "text": "Below the bed it says in which states the automaton is right now: “States: A, C”.",
-    "source": "78dedc16"
+    "text": "Now you only fill in the row “States”. From one column to the next you follow every rule with the new symbol.",
+    "source": "18605569"
   },
   "lessons/L67-in-welchen-zustaenden/sections/0/paragraphs/1": {
     "text": "If a state has no rule for the symbol, it drops out. If no state is left, the answer is No. With this automaton that never happens: A has a rule for every symbol.",

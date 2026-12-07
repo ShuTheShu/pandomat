@@ -561,3 +561,30 @@ describe('TaskEditor: state table (PD-083)', () => {
     expect(state.level.acceptor?.givenTable).toBeUndefined()
   })
 })
+
+describe('TaskEditor: „Mitlaufen“ (PD-085)', () => {
+  it('takes the automaton of „Ausprobieren“; the words follow it', () => {
+    const state = renderLive(acceptorLevel, acceptor(false))
+    expect(options(choice())).toContain('Mitlaufen (die Lauf-Tabelle Spalte für Spalte ausfüllen)')
+    fireEvent.change(choice(), { target: { value: 'followRun' } })
+    expect(state.level.task).toEqual({ type: 'followRun', program: acceptor(false) })
+    // The new acceptor level's empty word was a Ja-Wort; this automaton says Nein to it.
+    expect(state.level.acceptor?.words.map((w) => w.expected)).toEqual(['reject', 'reject'])
+    // One run per word: there are no runs to show above the open column.
+    expect(screen.queryByRole('checkbox', { name: /^Läufe über der offenen Spalte/ })).toBeNull()
+  })
+
+  it('with several runs it can show the runs above the open column', () => {
+    const state = renderLive(
+      setTaskChoice(setNondeterminism(acceptorLevel, 'nextStates'), 'followRun', acceptor(true)),
+      acceptor(true),
+    )
+    const runs = screen.getByRole('checkbox', {
+      name: 'Läufe über der offenen Spalte zeigen (zum Zusammenfassen)',
+    })
+    fireEvent.click(runs)
+    expect(state.level.task).toEqual({ type: 'followRun', program: acceptor(true), showRuns: true })
+    fireEvent.click(runs)
+    expect(state.level.task).toEqual({ type: 'followRun', program: acceptor(true) })
+  })
+})

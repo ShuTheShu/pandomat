@@ -2360,8 +2360,8 @@
     "source": "758befa1"
   },
   "levels/L66-alle-laeufe/metadata/description": {
-    "text": "A new automaton: it says Yes if there is at least one bamboo in the word. The table of runs now shows all runs at once. How many runs are there for “bamboo, bamboo, gap”? In which states are they after each symbol?",
-    "source": "74f584ef"
+    "text": "A new automaton: it says Yes if there is at least one bamboo in the word. At the top of the table are all runs for “bamboo, bamboo, gap”. Merge them column by column in the row “States”. At the end you say whether the automaton says Yes.",
+    "source": "cd980edd"
   },
   "levels/L66-alle-laeufe/metadata/story": {
     "text": "Some runs meet. Then I only have to remember them once.",
@@ -2375,45 +2375,25 @@
     "text": "B",
     "source": "c70bfb85"
   },
-  "levels/L66-alle-laeufe/guide/steps/0/text": {
-    "text": "Open the “Table of runs” in the debugger.",
-    "source": "8db83daf"
-  },
-  "levels/L66-alle-laeufe/guide/steps/1/text": {
-    "text": "Press “Single step” three times. With each symbol the table gets one more column.",
-    "source": "8a80b298"
-  },
-  "levels/L66-alle-laeufe/guide/steps/2/text": {
-    "text": "Look at the column “2. Bamboo”: the three runs are in A, in B and in B.",
-    "source": "cc3ce1ac"
-  },
-  "levels/L66-alle-laeufe/guide/steps/3/text": {
-    "text": "From here on, two runs in B do exactly the same. The automaton only has to remember in which states the runs are right now: A and B.",
-    "source": "db5c5ecd"
-  },
-  "levels/L66-alle-laeufe/guide/steps/4/text": {
-    "text": "That is exactly what the last row “States” says. Now answer the questions.",
-    "source": "988e4d58"
-  },
   "levels/L66-alle-laeufe/hints/0": {
-    "text": "Each row of the table of runs is one run. Count the rows.",
-    "source": "9b52360a"
+    "text": "Read the open column from top to bottom. Equal states count only once.",
+    "source": "3ea58b8f"
   },
   "levels/L66-alle-laeufe/hints/1": {
-    "text": "Read one column from top to bottom. Equal states count only once.",
-    "source": "25a6a5ff"
-  },
-  "levels/L66-alle-laeufe/hints/2": {
     "text": "After the first bamboo the runs are in A and in B. After that, B always stays B.",
     "source": "f17be461"
+  },
+  "levels/L66-alle-laeufe/hints/2": {
+    "text": "If B is in the last column, the automaton says Yes. B is the yes state.",
+    "source": "26957fd0"
   },
   "levels/L67-in-welchen-zustaenden/metadata/title": {
     "text": "In which states?",
     "source": "3e162e4a"
   },
   "levels/L67-in-welchen-zustaenden/metadata/description": {
-    "text": "Again the automaton for “The second-to-last symbol is a bamboo”. Now it follows all runs at once and is in several states at the same time. Predict: in which states is it after the first and after the second symbol? And does it say Yes or No at the end?",
-    "source": "0a1758aa"
+    "text": "Again the automaton for “The second-to-last symbol is a bamboo”. This time the single runs are not shown. Fill in column by column which states the automaton is in. At the end you say whether it says Yes.",
+    "source": "699e5306"
   },
   "levels/L67-in-welchen-zustaenden/metadata/story": {
     "text": "A, B, C – I remember them all at once.",
@@ -2432,12 +2412,12 @@
     "source": "c60bf9f2"
   },
   "levels/L67-in-welchen-zustaenden/hints/0": {
-    "text": "A is always there: A has a rule back to A for every symbol.",
-    "source": "9f20c8ec"
+    "text": "Look at the last filled column. From each state there, follow every rule with the new symbol.",
+    "source": "4f65d933"
   },
   "levels/L67-in-welchen-zustaenden/hints/1": {
-    "text": "After a bamboo, B joins. After B always comes C, whatever the symbol.",
-    "source": "f31aec2e"
+    "text": "A is always there. After a bamboo, B joins. After B always comes C.",
+    "source": "d2d676a6"
   },
   "levels/L67-in-welchen-zustaenden/hints/2": {
     "text": "C has no rule. If another symbol comes after C, C drops out.",
@@ -2448,8 +2428,8 @@
     "source": "58af5296"
   },
   "levels/L68-wie-viele-laeufe/metadata/description": {
-    "text": "In this automaton, on bamboo both A and B go on to A and to B. How many runs are there for four bamboos? Which states is the automaton in then? And what about “bamboo, gap”?",
-    "source": "7e6feee4"
+    "text": "In this automaton, on bamboo both A and B go on to A and to B. Follow along with three bamboos: how many runs are in the table? Which states are they in? Then comes “bamboo, gap”.",
+    "source": "44a4600c"
   },
   "levels/L68-wie-viele-laeufe/metadata/story": {
     "text": "So many runs – and still only two states!",
@@ -2464,16 +2444,16 @@
     "source": "c70bfb85"
   },
   "levels/L68-wie-viele-laeufe/hints/0": {
-    "text": "After one bamboo there are two runs. How many after two?",
-    "source": "63638b78"
+    "text": "Every run splits in two at every bamboo: 2, 4, 8 … The states still stay A and B.",
+    "source": "e983dd60"
   },
   "levels/L68-wie-viele-laeufe/hints/1": {
-    "text": "Every run splits in two at every bamboo: 2, 4, 8 …",
-    "source": "b06908a7"
+    "text": "At a gap no state has a rule. Then tick “No state”.",
+    "source": "0cb8087f"
   },
   "levels/L68-wie-viele-laeufe/hints/2": {
-    "text": "At a gap no state has a rule. Then no state is left.",
-    "source": "fa3887d1"
+    "text": "If no state is left, the automaton says No.",
+    "source": "ccbd5db0"
   },
   "levels/L69-das-vorletzte-zeichen/metadata/title": {
     "text": "The second-to-last symbol",
