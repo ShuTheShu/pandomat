@@ -1,7 +1,7 @@
 // Learn mode for one level (PD-002, PD-004, ADR-010/030/035): task and test worlds, program (table
 // and graph), debugger on the selected test world. Direct-control levels (difficulty 0) have no
 // program: the learner steers the panda below the world. Level worlds are read-only here.
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { judgesByHand, levelMode, taskType } from '../../core/types'
 import { t, type MessageKey } from '../../i18n'
 import {
@@ -19,6 +19,7 @@ import { pathEntries, pathEntry, ruleViewsAt } from '../../state/learn-path'
 import { FEATURES } from '../features'
 import { findLevel } from '../../state/level-library'
 import { readWord } from '../../core/acceptor'
+import { followHintIds, followOpenCell } from '../../core/follow-run'
 import {
   currentWorldResult,
   debuggerHidden,
@@ -54,6 +55,9 @@ import '../styles/world-editor.css'
 import '../styles/sandbox.css'
 import '../styles/levels.css'
 import { GardenSeedContext } from '../world-editor/garden-seed'
+
+/** One empty list, so the selector of the hint arrows keeps its result between renders. */
+const NO_IDS: readonly string[] = []
 
 const VIEW_LABELS = {
   task: 'level.view.task',
@@ -225,6 +229,19 @@ function LevelWorkspace({
   // with `tryRuns` the learner tries the runs while answering, in the start view only (PD-079).
   const runLocked = useLevelSession(session, (s) => level !== undefined && debuggerHidden(level, s))
   const viewLocked = useLevelSession(session, (s) => level !== undefined && runViewLocked(level, s))
+  // „Mitlaufen“ (PD-085): lit arrows after „Zeig mir die Pfeile“, and states to tap in the graph.
+  const followHintOn = useLevelSession(session, (s) => s.followHint)
+  const followChecked = useLevelSession(session, (s) => s.followChecked)
+  const follow = useMemo(() => {
+    if (level === undefined || taskType(level) !== 'followRun') return undefined
+    if (followOpenCell(level, selectedId, followChecked)?.end !== false) return undefined
+    return {
+      hintIds: followHintOn ? followHintIds(level, selectedId, followChecked) : NO_IDS,
+      pick: (stateId: string) => {
+        session.getState().toggleFollowState(stateId)
+      },
+    }
+  }, [level, selectedId, followChecked, followHintOn, session])
   // Distinguish levels: the debugger follows the acceptor whose run the world shows.
   const shownProgram = side === 1 && secondProgram !== undefined ? secondProgram : program
   const automaton = useProgramEditor(shownProgram, currentAutomaton)
@@ -257,7 +274,14 @@ function LevelWorkspace({
       return <LevelPattern level={level} program={program} simulation={simulation} side={side} />
     if (secondProgram === undefined || taskType(level) !== 'distinguish')
       return (
-        <ProgramPane store={program} simulation={simulation} showHelp={false} view={v} views={ruleViews} />
+        <ProgramPane
+          store={program}
+          simulation={simulation}
+          showHelp={false}
+          view={v}
+          views={ruleViews}
+          {...(follow === undefined ? {} : { follow })}
+        />
       )
     const names = distinguishNames(level)
     return (
@@ -485,7 +509,9 @@ function LevelWorkspace({
                 })}
           />
           {runLocked ? (
-            <p className="notice">{t('question.runLocked')}</p>
+            <p className="notice">
+              {t(taskType(level) === 'followRun' ? 'follow.locked' : 'question.runLocked')}
+            </p>
           ) : (
             <DebuggerPanel
               simulation={simulation}

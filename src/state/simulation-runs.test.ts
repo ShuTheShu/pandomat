@@ -141,3 +141,51 @@ describe('choosing the next step („Selbst wählen“)', () => {
     expect(sim().tried).toEqual([])
   })
 })
+
+describe('seek (PD-085, PD-086)', () => {
+  it('goes forward beyond the steps played, back again, and stops at the end of the run', () => {
+    const sim = simulation({ word: [B, B, L] })
+    sim().seek(2)
+    expect(sim().run?.snapshot.step).toBe(2)
+    expect(sim().run?.snapshot.stateIds).toEqual(['A', 'B', 'C'])
+    expect(sim().animation).toBeUndefined()
+    sim().seek(1)
+    expect(sim().run?.snapshot.stateIds).toEqual(['A', 'B'])
+    sim().seek(9)
+    expect(sim().run?.snapshot.step).toBe(3)
+    expect(sim().run?.snapshot.verdict).toBe('accept')
+    sim().seek(0)
+    expect(sim().run?.snapshot.step).toBe(0)
+  })
+
+  it('pauses a playing run first, and works with one next state per symbol', () => {
+    const sim = simulation({ word: [B, B, L] })
+    sim().play()
+    sim().seek(2)
+    expect(sim().run?.snapshot.status).toBe('paused')
+    const store = createSimulationStore({
+      world: () => wordWorld([B, L, B]),
+      automaton: () => ({
+        ...SECOND_LAST,
+        transitions: SECOND_LAST.transitions.filter((t) => t.id !== 'aBb'),
+      }),
+      acceptor: () => ({ alphabet: ['none', 'pink'], trap: 'optional' }),
+    })
+    store.getState().seek(3)
+    expect(store.getState().run?.snapshot.step).toBe(3)
+    expect(store.getState().run?.snapshot.stateId).toBe('A')
+  })
+
+  it('does nothing when the program cannot run', () => {
+    const store = createSimulationStore({
+      world: () => wordWorld([B]),
+      automaton: () => SECOND_LAST,
+      acceptor: () => NFA,
+      blocked: () => [
+        { code: 'PATTERN_EMPTY', severity: 'error', target: { kind: 'level', id: 'x' } } as never,
+      ],
+    })
+    store.getState().seek(1)
+    expect(store.getState().run).toBeUndefined()
+  })
+})

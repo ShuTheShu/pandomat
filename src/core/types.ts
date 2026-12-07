@@ -296,6 +296,12 @@ export type LevelTask =
    * the table is complete; new rows appear for the sets the correct cells reach.
    */
   | { readonly type: 'stateTable'; readonly program: Automaton }
+  /**
+   * „Mitlaufen“ (PD-085): fill in the Lauf-Tabelle of the given acceptor column by column for every
+   * example word, then say whether a Ja-state is in the last column. With `showRuns` (several next
+   * states only) the rows of the runs stand above the open column: the learner merges them.
+   */
+  | { readonly type: 'followRun'; readonly program: Automaton; readonly showRuns?: boolean }
 
 export type TaskType = 'build' | LevelTask['type']
 /** A level without `task` is built from a program (today's levels). */

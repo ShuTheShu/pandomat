@@ -46,6 +46,10 @@ export interface ActiveMarks {
   readonly runs?: RunMarks | undefined
   /** „Selbst wählen“: takes the chosen rule or jump as the next step (table row, graph arrow). */
   readonly choose?: ((transitionId: string) => void) | undefined
+  /** „Mitlaufen“ (PD-085): the arrows the open column follows, lit as a hint. */
+  readonly hintIds?: readonly string[] | undefined
+  /** „Mitlaufen“: a tap on a state ticks it in the open column (instead of selecting it). */
+  readonly pick?: ((stateId: string) => void) | undefined
 }
 
 /**

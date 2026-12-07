@@ -781,7 +781,9 @@
         "statesAfter": "Which states are the runs in?",
         "runCount": "How many runs are there?"
       },
-      "stateTable": "State table (fill in the sets of states of an automaton)"
+      "stateTable": "State table (fill in the sets of states of an automaton)",
+      "followRun": "Follow along (fill in the run table column by column)",
+      "showRuns": "Show the runs above the open column (for merging)"
     },
     "pattern": {
       "role": "Pattern",
@@ -1276,7 +1278,9 @@
       "heading": "Example words",
       "expected": "should be: {verdict}",
       "findRun": "Find a run to Yes",
-      "runFound": "Run to Yes found"
+      "runFound": "Run to Yes found",
+      "follow": "Follow along",
+      "followed": "Done"
     },
     "ownWord": {
       "summary": "Test your own word",
@@ -1327,7 +1331,8 @@
       "generate": "Add missing words",
       "generateHint": "New words start with “should be: No”. Then set the verdict for each word.",
       "wordName": "Word {n}",
-      "confirmKind": "When you switch between test gardens and example words, the current test gardens or words are lost. You can get them back via “Earlier version”. Switch anyway?"
+      "confirmKind": "When you switch between test gardens and example words, the current test gardens or words are lost. You can get them back via “Earlier version”. Switch anyway?",
+      "addWord": "Add word"
     },
     "sandbox": {
       "heading": "Word to try out",
@@ -1595,7 +1600,8 @@
       "howtoComparePatterns": "How do I compare two patterns?",
       "howtoFindRun": "How do I find a run?",
       "howtoStateTable": "How do I fill in the state table?",
-      "howtoWritePattern": "How do I write a pattern?"
+      "howtoWritePattern": "How do I write a pattern?",
+      "howtoFollow": "How do I follow along?"
     },
     "moreHint": "Another hint ({n} of {total})",
     "lastHint": "That was the last hint.",
@@ -1664,6 +1670,13 @@
       "operators": "“or” separates two choices. “any number of times” repeats what stands directly before it – also zero times.",
       "brackets": "Brackets group parts. Then “or” holds only inside the bracket, and “any number of times” repeats the whole bracket.",
       "test": "Try words in the bed. If your pattern fits exactly the words of the language, the level is done."
+    },
+    "follow": {
+      "column": "Look at the last filled column. It holds the states the runs are in right now.",
+      "rules": "Take the symbol above the open column. From each of these states, follow every rule with this symbol.",
+      "union": "Tick every target. If none of them has a rule, tick “No state”.",
+      "end": "At the end: if a yes state is in the last column, choose “Yes”. Otherwise choose “No”.",
+      "single": "Here every symbol has just one rule. Each column holds exactly one state."
     }
   },
   "book": {
@@ -1683,7 +1696,8 @@
       "continue": "Keep building",
       "distinguish": "Same or different?",
       "findRun": "Find a run",
-      "stateTable": "State table"
+      "stateTable": "State table",
+      "followRun": "Follow along"
     },
     "banner": {
       "fix": "This program has a bug. Find it and fix it!",
@@ -1875,7 +1889,10 @@
       "first": "… and {n} more runs",
       "many": "… and more than {n} more runs",
       "empty": "No run tried yet. Every run you play to the end goes in here.",
-      "manyTotal": "More than {total} runs · up to symbol {step}"
+      "manyTotal": "More than {total} runs · up to symbol {step}",
+      "single": "One run · up to symbol {step}",
+      "whole": "Whole run",
+      "goTo": "Go to {column}"
     }
   },
   "pattern": {
@@ -1962,5 +1979,37 @@
     "tryWord": "To check: try a word of your own below with “All runs”. The line “States” shows the set after every symbol.",
     "summaryDone": "The table is complete.",
     "summaryOpen": "The table is not complete yet. Check until no new row is added."
+  },
+  "follow": {
+    "heading": "Follow along",
+    "introSingle": "Fill in column by column which state the run is in after the symbol. Check each column. At the end you say whether the automaton says Yes.",
+    "introSets": "Fill in column by column which states the runs are in after the symbol. Check each column. At the end you say whether the automaton says Yes.",
+    "introRuns": "The rows above are the single runs. Merge their states in the row “States”. Equal states count only once.",
+    "stateRow": "State",
+    "endColumn": "At the end",
+    "cell": "After symbol {n} ({symbol})",
+    "end": "Does the automaton say Yes at the end?",
+    "check": "Check",
+    "hint": "Show me the arrows",
+    "hintShown": "The arrows for this symbol light up in the graph.",
+    "pick": "You can also tap the states in the graph.",
+    "right": "Right. On to the next column.",
+    "wordDone": "Done with this word.",
+    "next": "On to the next word",
+    "allDone": "You followed every word correctly.",
+    "chooseWord": "Choose an example word above to follow along.",
+    "locked": "The debugger follows you: it always stands at the last right column. When you are done, you can use it freely.",
+    "summaryDone": "Followed every word correctly.",
+    "summaryOpen": "Not every word followed yet."
+  },
+  "mistake": {
+    "missing": "{state} is missing: {from} goes to {state} with {symbol}.",
+    "missingStay": "{state} is missing: {state} stays in {state} with {symbol}.",
+    "missingJump": "{state} is missing: from {from} it goes on to {state} without reading.",
+    "over": "{state} is too much: {state} has no rule for {symbol}. The run ends there.",
+    "extra": "{state} is too much: no rule with {symbol} leads to {state}.",
+    "endYes": "{state} is a yes state. A run ends there, so Yes.",
+    "endNo": "There is no yes state here. So No.",
+    "endNone": "No run is left. So No."
   }
 }

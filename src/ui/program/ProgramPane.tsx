@@ -62,6 +62,11 @@ interface Props {
    * one by one (`ruleViewsAt`), elsewhere all three.
    */
   readonly views?: readonly RuleView[]
+  /**
+   * „Mitlaufen“ (PD-085): the arrows lit as a hint, and a tap on a state that ticks it in the open
+   * column of the table.
+   */
+  readonly follow?: { readonly hintIds: readonly string[]; readonly pick: (stateId: string) => void }
 }
 
 function targetOf(d: Diagnostic): { kind: 'state' | 'transition'; id: string } | undefined {
@@ -79,6 +84,7 @@ export function ProgramPane({
   example = false,
   showHelp = true,
   views = RULE_VIEWS,
+  follow,
 }: Props) {
   const doc = useProgramEditor(store, currentProgram)
   const automaton = useProgramEditor(store, currentAutomaton)
@@ -123,6 +129,7 @@ export function ProgramPane({
     noRule,
     runs,
     choose,
+    ...(follow === undefined ? {} : { hintIds: follow.hintIds, pick: follow.pick }),
   }
   const diagnostics = useMemo(() => [...report.errors, ...report.warnings], [report])
   // Stable layout object: the graph keeps a drag in progress across unrelated re-renders.

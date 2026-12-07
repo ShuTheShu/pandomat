@@ -1652,6 +1652,108 @@
       "expected": { "errors": ["TASK_SPEC_MISMATCH"] }
     },
     {
+      "id": "LVL-FOLLOW-RUN",
+      "category": "levelValidation",
+      "description": "„Mitlaufen“: several runs, the rows of the runs shown, verdicts as the program says (PD-085)",
+      "level": {
+        "mode": "acceptor",
+        "acceptor": {
+          "alphabet": ["none", "pink"],
+          "stage": "classic",
+          "nondeterminism": "nextStates",
+          "words": [
+            { "id": "w1", "word": ["pink", "none", "pink"], "expected": "reject" },
+            { "id": "w2", "word": ["pink", "pink", "none"], "expected": "accept" }
+          ]
+        },
+        "task": { "type": "followRun", "program": "secondLast", "showRuns": true }
+      },
+      "expected": { "errors": [] }
+    },
+    {
+      "id": "LVL-FOLLOW-RUN-ONE-RUN",
+      "category": "levelValidation",
+      "description": "„Mitlaufen“ with one next state per symbol: one state per column",
+      "level": {
+        "mode": "acceptor",
+        "acceptor": {
+          "alphabet": ["none", "pink"],
+          "stage": "explicit",
+          "words": [{ "id": "w1", "word": ["pink", "none", "pink"], "expected": "accept" }]
+        },
+        "task": { "type": "followRun", "program": "even2" }
+      },
+      "expected": { "errors": [] }
+    },
+    {
+      "id": "LVL-FOLLOW-RUN-VERDICT",
+      "category": "levelValidation",
+      "description": "„Mitlaufen“: a word must say what the given program says",
+      "level": {
+        "mode": "acceptor",
+        "acceptor": {
+          "alphabet": ["none", "pink"],
+          "stage": "explicit",
+          "words": [{ "id": "w1", "word": ["pink"], "expected": "accept" }]
+        },
+        "task": { "type": "followRun", "program": "even2" }
+      },
+      "expected": { "errors": ["TASK_SPEC_MISMATCH"] }
+    },
+    {
+      "id": "LVL-FOLLOW-RUN-SHOW-RUNS",
+      "category": "levelValidation",
+      "description": "„Mitlaufen“: rows of runs to merge need several runs",
+      "level": {
+        "mode": "acceptor",
+        "acceptor": {
+          "alphabet": ["none", "pink"],
+          "stage": "explicit",
+          "words": [{ "id": "w1", "word": ["pink", "pink"], "expected": "accept" }]
+        },
+        "task": { "type": "followRun", "program": "even2", "showRuns": true }
+      },
+      "expected": { "errors": ["TASK_SPEC_MISMATCH"] }
+    },
+    {
+      "id": "LVL-FOLLOW-RUN-CHOOSE",
+      "category": "levelValidation",
+      "description": "„Mitlaufen“ follows all runs at once, never a chosen one",
+      "level": {
+        "mode": "acceptor",
+        "acceptor": {
+          "alphabet": ["none", "pink"],
+          "stage": "classic",
+          "nondeterminism": "nextStates",
+          "runView": "choose",
+          "words": [{ "id": "w1", "word": ["pink", "pink", "none"], "expected": "accept" }]
+        },
+        "task": { "type": "followRun", "program": "secondLast" }
+      },
+      "expected": { "errors": ["TASK_SPEC_MISMATCH"] }
+    },
+    {
+      "id": "LVL-FOLLOW-RUN-TOO-LONG",
+      "category": "levelValidation",
+      "description": "„Mitlaufen“: at most 8 symbols per word, so the table fits",
+      "level": {
+        "mode": "acceptor",
+        "acceptor": {
+          "alphabet": ["none", "pink"],
+          "stage": "explicit",
+          "words": [
+            {
+              "id": "w1",
+              "word": ["pink", "pink", "pink", "pink", "pink", "pink", "pink", "pink", "pink"],
+              "expected": "reject"
+            }
+          ]
+        },
+        "task": { "type": "followRun", "program": "even2" }
+      },
+      "expected": { "errors": ["TASK_SPEC_MISMATCH"] }
+    },
+    {
       "id": "LVL-STATE-TABLE",
       "category": "levelValidation",
       "description": "„Zustandstabelle“: a nondeterministic program, no example words (PD-083)",

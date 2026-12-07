@@ -129,3 +129,52 @@
   font-weight: 600;
   color: var(--color-moss-dark);
 }
+
+/* „Ganzer Lauf“ (PD-086): the column of the current step, and headers that go to their step. */
+.run-table .is-current {
+  background: #fdf1d8;
+  font-weight: 700;
+}
+
+.run-table th:first-child.is-current {
+  background: #fdf1d8;
+}
+
+.run-table-go {
+  padding: 2px 4px;
+  border: 0;
+  border-bottom: 2px dotted currentColor;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  min-height: 24px;
+}
+
+.run-table-whole {
+  margin-left: auto;
+}
+
+/* „Mitlaufen“ (PD-085): the open column holds the boxes to tick. */
+.follow-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.follow-card h2,
+.follow-card p {
+  margin: 0;
+}
+
+.follow-table td.follow-open {
+  white-space: normal;
+  min-width: 9rem;
+  background: #fdf1d8;
+  vertical-align: top;
+}
+
+.follow-own-row th,
+.follow-own-row td {
+  font-weight: 700;
+}

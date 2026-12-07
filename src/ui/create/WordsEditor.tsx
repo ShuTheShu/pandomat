@@ -56,6 +56,8 @@ export function WordsEditor({ level, edit }: Props) {
   if (spec === undefined) return null
   const colours = spec.alphabet.includes('white')
   const maxGenerate = colours ? 3 : 5
+  // „Mitlaufen“ (PD-085): every word says what the given program says.
+  const derived = level.task?.type === 'followRun'
   const add = (expected: Verdict) => {
     edit((l) => addWord(l, nextWordId(l.acceptor?.words.map((w) => w.id) ?? []), draft, expected))
     setDraft([])
@@ -157,23 +159,30 @@ export function WordsEditor({ level, edit }: Props) {
             {spec.words.map((entry, i) => (
               <li key={entry.id}>
                 <WordGlyphs word={entry.word} alphabet={spec.alphabet} />
-                <label className="field inline-field">
-                  <span className="visually-hidden">{t('acceptor.editor.expectedFor', { n: i + 1 })}</span>
-                  <select
-                    value={entry.expected}
-                    onChange={(e) => {
-                      const expected: Verdict = e.target.value === 'accept' ? 'accept' : 'reject'
-                      edit(okEdit((l) => setWordExpected(l, entry.id, expected)))
-                    }}
-                  >
-                    <option value="accept">
-                      {t('acceptor.words.expected', { verdict: verdictLabel('accept') })}
-                    </option>
-                    <option value="reject">
-                      {t('acceptor.words.expected', { verdict: verdictLabel('reject') })}
-                    </option>
-                  </select>
-                </label>
+                {/* „Mitlaufen“ (PD-085): the given program decides the verdict. */}
+                {derived ? (
+                  <span className={`word-expected is-${entry.expected}`}>
+                    {t('acceptor.words.expected', { verdict: verdictLabel(entry.expected) })}
+                  </span>
+                ) : (
+                  <label className="field inline-field">
+                    <span className="visually-hidden">{t('acceptor.editor.expectedFor', { n: i + 1 })}</span>
+                    <select
+                      value={entry.expected}
+                      onChange={(e) => {
+                        const expected: Verdict = e.target.value === 'accept' ? 'accept' : 'reject'
+                        edit(okEdit((l) => setWordExpected(l, entry.id, expected)))
+                      }}
+                    >
+                      <option value="accept">
+                        {t('acceptor.words.expected', { verdict: verdictLabel('accept') })}
+                      </option>
+                      <option value="reject">
+                        {t('acceptor.words.expected', { verdict: verdictLabel('reject') })}
+                      </option>
+                    </select>
+                  </label>
+                )}
                 {i === 0 ? (
                   <span className="badge start-badge">{t('acceptor.editor.mainWord')}</span>
                 ) : (
@@ -235,24 +244,38 @@ export function WordsEditor({ level, edit }: Props) {
             </button>
           </div>
           <div className="level-actions">
-            <button
-              type="button"
-              className="button"
-              onClick={() => {
-                add('accept')
-              }}
-            >
-              {t('acceptor.editor.addYes')}
-            </button>
-            <button
-              type="button"
-              className="button"
-              onClick={() => {
-                add('reject')
-              }}
-            >
-              {t('acceptor.editor.addNo')}
-            </button>
+            {derived ? (
+              <button
+                type="button"
+                className="button"
+                onClick={() => {
+                  add('accept')
+                }}
+              >
+                {t('acceptor.editor.addWord')}
+              </button>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  className="button"
+                  onClick={() => {
+                    add('accept')
+                  }}
+                >
+                  {t('acceptor.editor.addYes')}
+                </button>
+                <button
+                  type="button"
+                  className="button"
+                  onClick={() => {
+                    add('reject')
+                  }}
+                >
+                  {t('acceptor.editor.addNo')}
+                </button>
+              </>
+            )}
           </div>
 
           <div className="level-actions">

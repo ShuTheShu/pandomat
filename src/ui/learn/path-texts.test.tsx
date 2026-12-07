@@ -39,7 +39,7 @@ describe('pattern levels speak of patterns (PD-081)', () => {
   })
 
   it('an automaton with several runs is read as an automaton, not as a program with a panda', () => {
-    const runs = level('L67-in-welchen-zustaenden')
+    const runs = level('L65-gibt-es-einen-lauf')
     render(<StartBanner level={runs} session={levelSession(runs.id).session} onRestart={() => undefined} />)
     expect(screen.getByText(t('task.banner.predictAcceptor'))).toBeInTheDocument()
   })

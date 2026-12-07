@@ -529,6 +529,105 @@ describe('„Zustandstabelle“ (PD-083)', () => {
   })
 })
 
+describe('„Mitlaufen“ (PD-085)', () => {
+  const secondLast: Automaton = {
+    kind: 'acceptor',
+    startStateId: 'A',
+    states: ['A', 'B', 'C'].map((id) => ({
+      id,
+      name: id,
+      selectedSensors: ['blossomKind'],
+      accepting: id === 'C',
+    })),
+    transitions: [
+      ['aL', 'A', 'A', 'none'],
+      ['aB', 'A', 'A', 'pink'],
+      ['aBb', 'A', 'B', 'pink'],
+      ['bL', 'B', 'C', 'none'],
+      ['bB', 'B', 'C', 'pink'],
+    ].map(([id, from, to, symbol]) => ({
+      id: id ?? '',
+      from: from ?? '',
+      to: to ?? '',
+      conditions: { blossomKind: symbol as 'none' | 'pink' },
+      actions: ['move' as const],
+    })),
+  }
+  const follow = base('follow-run', {
+    mode: 'acceptor',
+    testCases: [],
+    acceptor: {
+      alphabet: ['none', 'pink'],
+      stage: 'classic',
+      nondeterminism: 'nextStates',
+      words: [
+        { id: 'w1', word: ['pink', 'none'], expected: 'accept' },
+        { id: 'w2', word: ['none'], expected: 'reject' },
+      ],
+    },
+    task: { type: 'followRun', program: secondLast },
+  })
+
+  it('checks column by column; the debugger stands at the last right column; every word completes it', () => {
+    const { progress, library } = setup([follow])
+    const session = createLevelSession(follow.id, library, progress)
+    const state = () => session.session.getState()
+    const sim = () => session.simulation.getState()
+    expect(state().selectedTestCaseId).toBe('w1')
+    expect(currentProgram(session.program.getState()).automaton).toEqual(secondLast)
+    // Until every word is done the debugger stays hidden: it would show the next column.
+    expect(debuggerHidden(follow, state())).toBe(true)
+    // A tap in the graph or the table ticks the state in the open column.
+    state().toggleFollowState('A')
+    expect(state().answers).toEqual({ 'f-w1-1': 'A' })
+    state().checkFollow()
+    expect(sim().run?.snapshot.step).toBe(0)
+    state().toggleFollowState('B')
+    expect(state().answers['f-w1-1']).toBe('A,B')
+    state().showFollowHint()
+    expect(state().followHint).toBe(true)
+    state().checkFollow()
+    // Right: the hint is used up and the debugger shows the run after the first symbol.
+    expect(state().followHint).toBe(false)
+    expect(sim().run?.snapshot.step).toBe(1)
+    expect(sim().run?.snapshot.stateIds).toEqual(['A', 'B'])
+    for (const id of ['A', 'C']) state().toggleFollowState(id)
+    state().checkFollow()
+    expect(sim().run?.snapshot.step).toBe(2)
+    // The end is answered with Ja or Nein, never by a tap on a state.
+    state().toggleFollowState('A')
+    expect(state().answers['f-w1-end']).toBeUndefined()
+    state().setAnswer('f-w1-end', 'accept')
+    state().checkFollow()
+    expect(statusOf(progress.getState(), follow.id, 1)).toBe('inProgress')
+    state().selectTestCase('w2')
+    expect(sim().run?.snapshot.step).toBe(0)
+    state().toggleFollowState('A')
+    state().checkFollow()
+    state().setAnswer('f-w2-end', 'reject')
+    state().checkFollow()
+    expect(statusOf(progress.getState(), follow.id, 1)).toBe('completed')
+    expect(debuggerHidden(follow, state())).toBe(false)
+  })
+
+  it('opens on the first word not done, with saved answers counting as checked', () => {
+    const { progress, library } = setup([follow])
+    const saved = { 'f-w1-1': 'A,B', 'f-w1-2': 'A,C', 'f-w1-end': 'accept' }
+    const session = createLevelSession(follow.id, library, progress, { initialAnswers: saved })
+    expect(session.session.getState().selectedTestCaseId).toBe('w2')
+    expect(session.session.getState().followChecked).toEqual(saved)
+  })
+
+  it('a tap does nothing on another kind of level', () => {
+    const other = base('build', {})
+    const { progress, library } = setup([follow, other])
+    const session = createLevelSession(other.id, library, progress)
+    session.session.getState().toggleFollowState('A')
+    expect(session.session.getState().answers).toEqual({})
+    expect(session.session.getState().followChecked).toEqual({})
+  })
+})
+
 describe('„Muster schreiben“ (PD-081)', () => {
   // „Endet mit Lücke, Bambus“; the listed words alone would also pass „B | LB | BLB“.
   const write = base('write-pattern', {

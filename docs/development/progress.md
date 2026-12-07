@@ -54,9 +54,24 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | iPhone: layout and new versions | Done (2026-12-06) for the web version; the owner's iPhone is the check | Log "iPhone: layout and new versions"; branch `fix/iphone-layout-and-updates`; ADR-137 |
 | Path 3: clearer start and the state table | Done (2026-12-07) for the web version | Log "Path 3: a clearer start and the state table"; branch `feat/clearer-runs-and-state-table`; PD-082, PD-083, ADR-138 |
 | Paths 3 and 4 reviewed | Done (2026-12-07) for the web version | Log "Paths 3 and 4 reviewed"; branch `fix/paths-3-4-review`; PD-084, ADR-139 |
+| Path 3: „Mitlaufen“ and the whole run | Done (2026-12-08) for the web version; step 1 of 3 (state tables of DFAs, „Finde alle Läufe“, „Warum?“ questions, recap and a new first chapter follow) | Log "Path 3: follow along in the table of runs"; branch `feat/run-table-and-follow-along`; PD-085, PD-086, ADR-140 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-12-08 – Path 3: follow along in the table of runs (PD-085, PD-086, ADR-140)
+
+**Reason:** the project owner still found path 3 hard, and the question levels L66–L68 needed pen and paper. They asked for the whole run as a table in the debugger and for the same table as the input form, and approved a plan in three steps; this is the first.
+
+**What changed:**
+- **„Mitlaufen“ (PD-085, ADR-140):** `src/core/follow-run.ts` (the columns of a word, the open column, mistakes with their rule, hint arrows), the task `followRun` with validation, level commands, golden cases and the Python mirror; `FollowRunCard` with one open column, check chips or radios, „Prüfen“, Ja/Nein at the end and „Weiter mit dem nächsten Wort“; the debugger hidden until every word is done but following the last right column (`seek`); „Zeig mir die Pfeile“ and tapping states in the graph.
+- **Mistakes with their rule** in „Mitlaufen“ and in the „Zustandstabelle“ (`mistake-texts.ts`).
+- **The Lauf-Tabelle for every acceptor and „Ganzer Lauf“ (PD-086):** one row with one next state per symbol; the whole word at once, the current column marked, a column heading goes to its step.
+- **Content:** L66 (revision 2), L67 (revision 3) and L68 (revision 2) are „Mitlaufen“ levels; L66 without its guide; English overlay updated.
+- **„Level erstellen“:** the task „Mitlaufen“, verdicts taken from the automaton, „Läufe über der offenen Spalte zeigen“.
+- **Found while checking:** the validator went on to the reference check after a follow-along level (missing `continue`); the dock of DFA levels is one line taller now (the „Lauf-Tabelle“ button), so the axe check of „Baue weiter“ (L62, a long word list) clears the dock edge like the other specs.
+
+**Verification (Windows 11):** spec check, typecheck, lint, prettier, `python tools/validate_bundle.py` (140 ADRs, 98 task cases, 3 follow-along levels) green; `pnpm test:coverage` 177 files, 2630 passed, 1 skipped (macOS starter), 94.3 % statements, 91.3 % branches; full E2E suite 717 passed, 320 skipped by project filter, 8 failed – the state table spec still expected the old hint text (7 projects) and the „Baue weiter“ axe check (2 projects), both fixed; then `several-runs`, `acceptors`, `levels`, `phone-layout` in all projects 163 passed and `task-types` 36 passed. L62, L66 and L67 looked at in the built app at 1440 px and on a phone. Documentation screenshots recaptured: only `level-solved.png` differed, in the animation phase, and was kept; `visual.spec` 64 passed (baselines unchanged, no picture shows the changed views). Android not run (M8 postponed).
 
 ### 2026-12-07 – Paths 3 and 4 reviewed (PD-084, ADR-139)
 

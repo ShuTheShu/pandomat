@@ -1,5 +1,6 @@
 // Level validation and success criteria (level-and-project-model.md §2, PD-005, diagnostics §5).
 import { stateTable } from './state-table'
+import { FOLLOW_ANSWERS_MAX, FOLLOW_WORD_MAX } from './follow-run'
 import { normalizeAlphabet, trapOfStage, wordKey, wordWorld, type AcceptorContext } from './acceptor'
 import {
   automatonStructureErrors,
@@ -388,6 +389,22 @@ function taskDiagnostics(level: Level): Diagnostic[] {
       words.some((w) => w.expected !== 'accept' || nfaVerdict(task.program, w.word) !== 'accept')
     )
       errors.push(mismatch('words'))
+  }
+  if (task?.type === 'followRun') {
+    // „Mitlaufen“ (PD-085): an acceptor whose runs the debugger follows all at once, words that say
+    // what the program says, and a table short enough to fill in by hand.
+    const spec = level.acceptor
+    if (levelMode(level) !== 'acceptor' || spec === undefined || spec.runView === 'choose')
+      errors.push(mismatch('mode'))
+    if (task.showRuns === true && spec?.nondeterminism === undefined) errors.push(mismatch('showRuns'))
+    const programErrors = givenProgramErrors(level, 'program', task.program, true)
+    errors.push(...programErrors)
+    const words = spec?.words ?? []
+    if (programErrors.length === 0 && words.some((w) => w.expected !== nfaVerdict(task.program, w.word)))
+      errors.push(mismatch('words'))
+    const cells = words.reduce((sum, w) => sum + w.word.length + 1, 0)
+    if (words.some((w) => w.word.length > FOLLOW_WORD_MAX) || cells > FOLLOW_ANSWERS_MAX)
+      errors.push(mismatch('tableSize'))
   }
   if (task?.type === 'stateTable') {
     // „Zustandstabelle“ (PD-083): a nondeterministic program whose table fits on a screen; no

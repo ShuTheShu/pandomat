@@ -260,16 +260,16 @@
     "source": "dc6969b0"
   },
   "retell/L66-alle-laeufe": {
-    "text": "Open the table of runs. Count the runs and read off in which states they are.",
-    "source": "b1de71be"
+    "text": "Merge the runs of each column in the row “States”. Equal states count only once. At the end say Yes or No.",
+    "source": "a251c637"
   },
   "retell/L67-in-welchen-zustaenden": {
-    "text": "Follow all states at once. Which states is the automaton in after each symbol? Does it say Yes or No at the end?",
-    "source": "fa1e13b5"
+    "text": "Fill in column by column which states the automaton is in. Does it say Yes or No at the end?",
+    "source": "5c997829"
   },
   "retell/L68-wie-viele-laeufe": {
-    "text": "Count the runs for four bamboos and name the states. What is left after a gap?",
-    "source": "d9b1b342"
+    "text": "Follow along with three bamboos: the runs get more, the states do not. What is left after a gap?",
+    "source": "3067fe97"
   },
   "retell/L69-das-vorletzte-zeichen": {
     "text": "Yes if a bamboo stands second to last. Use two rules for bamboo.",

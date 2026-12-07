@@ -155,7 +155,9 @@ flowchart LR
 Replay uses only the recorded actions, not the automaton, because the record already says what
 happened; a replay failure would be a bug and throws. `stepBack` and `jumpTo` move the snapshot
 within the recorded steps (status becomes `paused`, except on the step of `run.end`, see above); the
-future stays available until a new step is executed, which truncates it. Internally, versions that extend each other share one append-only
+future stays available until a new step is executed, which truncates it. `seek(step)` in the store
+also goes beyond the recorded steps: it pauses a playing run and steps forward without animation
+until the step or the end of the run (the Lauf-Tabelle's „Ganzer Lauf“ and „Mitlaufen“, ADR-140). Internally, versions that extend each other share one append-only
 branch; truncation forks a new branch, so older `History` values stay valid. The 100 000-step load
 test is [`tests/integration/long-run.test.ts`](../../tests/integration/long-run.test.ts).
 
@@ -335,6 +337,10 @@ flowchart TD
 - **Display data** in `core/nfa.ts`: `acceptingRun` (one run to Ja, from the stored predecessors) and
   `runsOf` (the Lauf-Tabelle, depth-first in program order, counted up to 100 000) never decide
   anything.
+- **„Mitlaufen“** ([`core/follow-run.ts`](../../src/core/follow-run.ts), ADR-140) uses the same
+  `startSet` and `readSymbol` for the learner's columns: one acceptor step reads one symbol, so the
+  step of the debugger is the column of the table. The same holds with one next state per symbol,
+  where every set has one state.
 
 `languageSample()` in the checker runs the automaton on all short words of the alphabet for the
 „Was dein Automat sagt“ (what your automaton says) view.

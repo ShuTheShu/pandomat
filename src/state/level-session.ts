@@ -2,6 +2,14 @@
 // "Alle Gärten testen" and hints (PD-002, PD-004, level-and-project-model.md §3).
 import { createStore, type StoreApi } from 'zustand/vanilla'
 import { canonicalAutomaton, canonicalJson } from '../core/canonical'
+import {
+  followColumnsOf,
+  followDone,
+  followOpenCell,
+  followOpenWord,
+  followProgress,
+  toggledSet,
+} from '../core/follow-run'
 import { stateTable, tableProgress } from '../core/state-table'
 import type { Diagnostic } from '../core/diagnostics'
 import {
@@ -126,6 +134,13 @@ export interface LevelSessionState {
    * marks follow them, so a cell changed since then counts as not checked.
    */
   readonly tableChecked: Readonly<Record<string, string>>
+  /**
+   * „Mitlaufen“ (PD-085): the answers as they were at the last „Prüfen“; the columns confirmed and
+   * the debugger follow them.
+   */
+  readonly followChecked: Readonly<Record<string, string>>
+  /** „Mitlaufen“: the arrows of the open column are lit in the graph (a hint, until the next „Prüfen“). */
+  readonly followHint: boolean
 }
 
 /** `previous`: the learner's own program of the previous level; `example`: the level's program. */
@@ -169,6 +184,15 @@ export interface LevelSessionActions {
    * cells reach, and a complete table completes the level.
    */
   checkTable(): void
+  /**
+   * „Mitlaufen“ (PD-085): checks the open column (or the end) of the shown word; the debugger then
+   * stands at the last right column, and every word done completes the level.
+   */
+  checkFollow(): void
+  /** „Mitlaufen“: ticks or unticks a state in the open column of the shown word (graph or table). */
+  toggleFollowState(stateId: string): void
+  /** „Mitlaufen“: lights the arrows the open column follows (PD-085, „Zeig mir die Pfeile“). */
+  showFollowHint(): void
   /** „Ich weiß es nicht – zeig es mir“: plays the run without answers; counts once as strong help. */
   revealRun(): void
   /** Distinguish levels: shows the run of the first or second acceptor on the current word. */
@@ -311,8 +335,11 @@ export function runUnlocked(s: Pick<LevelSessionState, 'revealed' | 'answersChec
  */
 export function debuggerHidden(
   level: Level,
-  s: Pick<LevelSessionState, 'questionId' | 'revealed' | 'answersChecked'>,
+  s: Pick<LevelSessionState, 'questionId' | 'revealed' | 'answersChecked'> &
+    Partial<Pick<LevelSessionState, 'followChecked'>>,
 ): boolean {
+  // „Mitlaufen“ (PD-085): the debugger would show the next column; it follows the right columns only.
+  if (level.task?.type === 'followRun') return !followDone(level, s.followChecked ?? {})
   return s.questionId !== undefined && !runUnlocked(s) && level.acceptor?.tryRuns !== true
 }
 
@@ -340,7 +367,13 @@ export function pickQuestion(
 /** The program a session shows when the learner has none saved (PD-034). */
 function givenProgram(level: Level, start: Automaton | undefined): Automaton | undefined {
   const task = level.task
-  if (task?.type === 'predict' || task?.type === 'findRun' || task?.type === 'stateTable') return task.program
+  if (
+    task?.type === 'predict' ||
+    task?.type === 'findRun' ||
+    task?.type === 'stateTable' ||
+    task?.type === 'followRun'
+  )
+    return task.program
   if (task?.type === 'distinguish') return task.programs[0]
   return start ?? level.start?.automaton
 }
@@ -416,6 +449,8 @@ export function createLevelSession(
         })
       : undefined
   const firstQuestion = questionsOf(level())[0]
+  // „Mitlaufen“ opens on the first word that is not done yet (saved answers count as checked).
+  const followFirst = type === 'followRun' ? followOpenWord(level(), options.initialAnswers ?? {}) : undefined
   const started = () => {
     progress.getState().markStarted(levelId, level().revision)
   }
@@ -433,7 +468,7 @@ export function createLevelSession(
     // A distinguish level has no example words: the world shows the learner's word.
     selectedTestCaseId: ownWordOnly
       ? CUSTOM_WORD_ID
-      : (firstQuestion?.testCaseId ?? selectedTestCase(level(), 'main').id),
+      : (firstQuestion?.testCaseId ?? followFirst ?? selectedTestCase(level(), 'main').id),
     results: undefined,
     worldResults: {},
     testErrors: [],
@@ -456,6 +491,8 @@ export function createLevelSession(
     foundRuns: options.initialFoundRuns ?? [],
     // Saved cells count as checked (they were checked before the reload, or are checked now).
     tableChecked: type === 'stateTable' ? (options.initialAnswers ?? {}) : {},
+    followChecked: type === 'followRun' ? (options.initialAnswers ?? {}) : {},
+    followHint: false,
     setAnswer: (questionId, answer) => {
       if (get().answers[questionId] === answer) return
       const answers = { ...get().answers, [questionId]: answer }
@@ -486,6 +523,24 @@ export function createLevelSession(
       const answers = get().answers
       set({ tableChecked: answers })
       if (tableProgress(table, answers).complete) progress.getState().markCompleted(levelId, level().revision)
+    },
+    checkFollow: () => {
+      const current = level()
+      started()
+      set({ followChecked: get().answers, followHint: false })
+      followDebugger()
+      if (followDone(current, get().followChecked))
+        progress.getState().markCompleted(levelId, current.revision)
+    },
+    toggleFollowState: (stateId) => {
+      const current = level()
+      const open = followOpenCell(current, get().selectedTestCaseId, get().followChecked)
+      if (open === undefined || open.end || current.task?.type !== 'followRun') return
+      const single = current.acceptor?.nondeterminism === undefined
+      get().setAnswer(open.id, toggledSet(current.task.program, get().answers[open.id], stateId, single))
+    },
+    showFollowHint: () => {
+      set({ followHint: true })
     },
     revealRun: () => {
       if (get().revealed) return
@@ -536,8 +591,9 @@ export function createLevelSession(
     },
     selectTestCase: (id) => {
       if (id === get().selectedTestCaseId) return
-      set({ selectedTestCaseId: selectedTestCase(level(), id, get().customWord).id })
+      set({ selectedTestCaseId: selectedTestCase(level(), id, get().customWord).id, followHint: false })
       simulation.getState().reset()
+      if (taskType(level()) === 'followRun') followDebugger()
     },
     tryWord: (word) => {
       set({ customWord: word.slice(0, LIMITS.wordLengthMax), selectedTestCaseId: CUSTOM_WORD_ID })
@@ -601,6 +657,13 @@ export function createLevelSession(
     // „Gehört das Wort dazu?“ levels have no program and so no run.
     if (given === undefined) return
     session.getState().testSelected()
+  }
+  /** „Mitlaufen“: the debugger stands at the last right column of the shown word (PD-085). */
+  function followDebugger(): void {
+    const s = session.getState()
+    const columns = followColumnsOf(level(), s.selectedTestCaseId)
+    if (columns === undefined) return
+    simulation.getState().seek(followProgress(columns, s.selectedTestCaseId, s.followChecked).confirmed)
   }
   const runAutomaton = (): Automaton =>
     session.getState().distinguishSide === 1 && secondProgram !== undefined

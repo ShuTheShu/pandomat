@@ -4,6 +4,13 @@ The app is in German and, since PD-066, in English. UI labels are quoted exactly
 
 ## Unreleased
 
+### Path 3: follow along in the table of runs (2026-12-08)
+- **„Mitlaufen“ (follow along) instead of question levels.** In „Alle Läufe auf einmal“, „In welchen Zuständen?“ and „Wie viele Läufe?“ you fill in the „Lauf-Tabelle“ (table of runs) of the given automaton column by column – „Start | 1. Bambus | 2. Lücke | … | Am Ende“ – instead of answering questions you needed pen and paper for. Only the next column is open, and „Prüfen“ checks it (PD-085).
+- **Mistakes name their rule.** „B fehlt: A geht mit Bambus nach B.“ or „C ist zu viel: C hat bei Lücke keine Regel.“ – also in „Die Zustandstabelle“.
+- **„Zeig mir die Pfeile“** (show me the arrows) lights the arrows for the next symbol in the graph; a tap on a state in the graph ticks it.
+- **Every acceptor has the Lauf-Tabelle** in the debugger, also with one next state per symbol (one row). **„Ganzer Lauf“** (whole run) shows the whole word at once and marks where the debugger stands; a tap on a column heading goes there (PD-086).
+- **„Level erstellen“** offers „Mitlaufen“ for own acceptor levels; the words then take their verdict from the automaton.
+
 ### Paths 3 and 4 reviewed (2026-12-07)
 - **Conversions check every word.** Where an automaton or a pattern stands beside the task, your automaton must say the same on every word, not only on the listed ones. If it differs somewhere, the result names the shortest such word, and „Dieses Wort ausprobieren“ puts it on the bed (PD-084).
 - **Help that fits the task.** In path 3 and 4 levels, „Hilfe“ asks „Wie verfolge ich die Läufe?“, „Wie finde ich einen Lauf?“, „Wie fülle ich die Zustandstabelle aus?“ or, for patterns, how to read, compare and write them – instead of explaining sensors and „Stopp“. The rule card explains several next states and jumps.

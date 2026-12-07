@@ -36,3 +36,4 @@ PD-083 splits the first conversion of path 3 in two. First the learner fills in 
 
 ## History
 - 2026-12-07: written with PD-083.
+- 2026-12-08: amended by [ADR-140](ADR-140-follow-run-task.md) (PD-085): a wrong cell names its first mistake with the rule (`setMistakes`, `endMistake`) instead of only what to look at.

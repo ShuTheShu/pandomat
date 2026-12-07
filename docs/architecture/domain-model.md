@@ -270,7 +270,7 @@ classDiagram
 
 `mode` says which automaton and world a level uses; the optional `task` says what the learner does
 (PD-034, [ADR-100](../decisions/ADR-100-task-type-separate-from-mode.md)). `taskType(level)` is
-`build` (default), `predict`, `distinguish`, `findRun` or `stateTable`.
+`build` (default), `predict`, `distinguish`, `findRun`, `stateTable` or `followRun`.
 
 ```mermaid
 classDiagram
@@ -315,12 +315,18 @@ classDiagram
     +string type = stateTable
     +Automaton program
   }
+  class FollowRunTask {
+    +string type = followRun
+    +Automaton program
+    +boolean showRuns
+  }
   Level *-- "0..1" LevelStart
   Level *-- "0..1" EditLocks
   Level *-- "0..1" PredictTask
   Level *-- "0..1" DistinguishTask
   Level *-- "0..1" FindRunTask
   Level *-- "0..1" StateTableTask
+  Level *-- "0..1" FollowRunTask
   PredictTask *-- "1..10" Question
 ```
 
@@ -351,8 +357,14 @@ classDiagram
   breadth first, at most eight rows). A row appears once a checked cell reaches its set; a complete
   table completes the level. `acceptor.givenTable` shows the automaton to convert (`given`) as its
   finished table beside a build task.
+- **„Mitlaufen“** (`followRun`, PD-085, [ADR-140](../decisions/ADR-140-follow-run-task.md)) levels
+  are acceptor levels whose words take their verdict from `program`; the learner fills in the
+  Lauf-Tabelle of each word one column at a time ([`follow-run.ts`](../../src/core/follow-run.ts):
+  the set of states per column, the open column, the first mistake with its rule, the hint arrows).
+  A word has at most eight symbols. `showRuns` shows the single runs above the open column (several
+  next states only). Every word followed to its end completes the level.
 - Level projects store the start snapshot of a `continue` level (`start`), the answers of a
-  predict level or the cells of a state table (`answers`, at most 64) and the words with a found run of a „Lauf finden“ level (`foundRuns`,
+  predict level, the cells of a state table or the columns of „Mitlaufen“ (`answers`, at most 64) and the words with a found run of a „Lauf finden“ level (`foundRuns`,
   for the level revision in `level`, PD-082).
 
 ## Lessons and help

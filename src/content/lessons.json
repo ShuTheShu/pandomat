@@ -1963,7 +1963,8 @@
           "terms": ["mehrere-zustaende"],
           "paragraphs": [
             "Der Automat muss sich nur merken, in welchen Zuständen die Läufe gerade sind. Das steht in der letzten Zeile: „A, B“.",
-            "Der Automat ist dann in mehreren Zuständen gleichzeitig. Diese Zustände zusammen heißen Zustandsmenge."
+            "Der Automat ist dann in mehreren Zuständen gleichzeitig. Diese Zustände zusammen heißen Zustandsmenge.",
+            "Genau diese Zeile trägst du in diesem Level ein, Spalte für Spalte."
           ],
           "more": [
             "Informatiker schreiben eine Zustandsmenge mit geschweiften Klammern, zum Beispiel „{A, B}“."
@@ -1980,7 +1981,7 @@
           "heading": "Alle Läufe",
           "terms": ["kein-zustand-mehr"],
           "paragraphs": [
-            "Unter dem Beet steht, in welchen Zuständen der Automat gerade ist: „Zustände: A, C“.",
+            "Jetzt trägst du nur noch die Zeile „Zustände“ ein. Von einer Spalte zur nächsten folgst du allen Regeln mit dem neuen Zeichen.",
             "Hat ein Zustand keine Regel für das Zeichen, fällt er weg. Ist kein Zustand mehr übrig, ist die Antwort Nein. Bei diesem Automaten passiert das nie: A hat für jedes Zeichen eine Regel.",
             "Am Ende sagt der Automat Ja, wenn einer seiner Zustände ein Ja-Zustand ist. Dann leuchtet ein Lauf zum Ja im Graphen auf."
           ],

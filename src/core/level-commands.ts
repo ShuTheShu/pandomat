@@ -5,6 +5,7 @@ import { normalizeAlphabet, stageOfTrap, wordKey, wordsUpTo } from './acceptor'
 import { canonicalJson, canonicalLevel } from './canonical'
 import { error, type Diagnostic, type DiagnosticCode } from './diagnostics'
 import { LIMITS } from './limits'
+import { nfaVerdict } from './nfa'
 import { parsePatternText, patternAutomaton } from './pattern'
 import {
   levelMode,
@@ -255,6 +256,48 @@ export function setTaskChoice(level: Level, choice: TaskChoice, program: Automat
         task: { type: 'stateTable', program: given },
       }
     }
+    case 'followRun': {
+      // „Mitlaufen“ (PD-085): the debugger follows all runs at once, and the words say what the given
+      // program says (the learner reads the verdict from the last column).
+      const given =
+        level.task?.type === 'followRun' ||
+        level.task?.type === 'stateTable' ||
+        level.task?.type === 'findRun'
+          ? level.task.program
+          : (predictProgramOf(level) ?? program)
+      const acceptor: Mutable<AcceptorSpec> | undefined =
+        base.acceptor === undefined ? undefined : { ...base.acceptor }
+      if (acceptor !== undefined) delete acceptor.runView
+      const showRuns = level.task?.type === 'followRun' ? level.task.showRuns : undefined
+      return withFollowVerdicts({
+        ...base,
+        ...(acceptor === undefined ? {} : { acceptor }),
+        task: { type: 'followRun', program: given, ...(showRuns === undefined ? {} : { showRuns }) },
+      })
+    }
+  }
+}
+
+/** „Mitlaufen“ (PD-085): every word says what the given program says; other levels stay as they are. */
+export function withFollowVerdicts(level: Level): Level {
+  const task = level.task
+  if (task?.type !== 'followRun' || level.acceptor === undefined) return level
+  const program = task.program
+  return editSpec(level, (s) => ({
+    ...s,
+    words: s.words.map((w) => ({ ...w, expected: nfaVerdict(program, w.word) })),
+  }))
+}
+
+/** „Mitlaufen“: the rows of the runs above the open column (several next states only, PD-085). */
+export function setShowRuns(level: Level, on: boolean): Level {
+  const task = level.task
+  if (task?.type !== 'followRun') return level
+  const next: Mutable<Extract<LevelTask, { type: 'followRun' }>> = { ...task }
+  delete next.showRuns
+  return {
+    ...level,
+    task: on && level.acceptor?.nondeterminism !== undefined ? { ...next, showRuns: true } : next,
   }
 }
 
@@ -324,6 +367,8 @@ export function setOfferSplit(level: Level, offer: boolean): Level {
 /** The given program of a predict level or one of the two acceptors of a distinguish level. */
 export function setTaskProgram(level: Level, automaton: Automaton, index: 0 | 1 = 0): Level {
   const task = level.task
+  if (task?.type === 'followRun')
+    return withFollowVerdicts({ ...level, task: { ...task, program: automaton } })
   if (task?.type === 'predict' || task?.type === 'findRun' || task?.type === 'stateTable')
     return { ...level, task: { ...task, program: automaton } }
   if (task?.type === 'distinguish') {
@@ -603,6 +648,8 @@ export function setNondeterminism(level: Level, nondeterminism: Nondeterminism |
     return next
   })
   const task = edited.task
+  // „Mitlaufen“ with one next state per symbol has only one run: no rows of runs to merge.
+  if (nondeterminism === undefined && task?.type === 'followRun') return setShowRuns(edited, false)
   if (nondeterminism !== undefined || task?.type !== 'predict') return edited
   return {
     ...edited,
@@ -732,7 +779,9 @@ export function addWord(level: Level, id: string, word: Word, expected: Verdict)
   if (spec.words.some((w) => wordKey(w.word) === wordKey(word))) {
     return { ok: false, diagnostic: error('DUPLICATE_WORD', wordTarget(id)) }
   }
-  return ok(editSpec(level, (s) => ({ ...s, words: [...s.words, { id, word, expected }] })))
+  return ok(
+    withFollowVerdicts(editSpec(level, (s) => ({ ...s, words: [...s.words, { id, word, expected }] }))),
+  )
 }
 
 export function removeWord(level: Level, id: string): Level {
@@ -740,6 +789,8 @@ export function removeWord(level: Level, id: string): Level {
 }
 
 export function setWordExpected(level: Level, id: string, expected: Verdict): Level {
+  // „Mitlaufen“: the given program decides (PD-085).
+  if (level.task?.type === 'followRun') return level
   return editSpec(level, (s) => ({ ...s, words: s.words.map((w) => (w.id === id ? { ...w, expected } : w)) }))
 }
 
@@ -760,7 +811,7 @@ export function addWordsUpTo(
   maxLength: number,
   nextId: (taken: readonly string[]) => string,
 ): Level {
-  return editSpec(level, (s) => {
+  const edited = editSpec(level, (s) => {
     const words = [...s.words]
     const known = new Set(words.map((w) => wordKey(w.word)))
     for (const word of wordsUpTo(s.alphabet, maxLength)) {
@@ -771,4 +822,5 @@ export function addWordsUpTo(
     }
     return { ...s, words }
   })
+  return withFollowVerdicts(edited)
 }

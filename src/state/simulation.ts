@@ -146,6 +146,11 @@ export interface SimulationActions {
   stop(): void
   reset(): void
   jumpTo(step: number): void
+  /**
+   * Shows the run at `step`, also beyond the steps played so far (it steps on without animation);
+   * stops early at the end of the run. The Lauf-Tabelle („Ganzer Lauf“) and „Mitlaufen“ use it.
+   */
+  seek(step: number): void
   setSpeed(speed: Speed): void
   setMaxSteps(maxSteps: number): void
   /**
@@ -328,6 +333,22 @@ export function createSimulationStore(sources: SimulationSources): StoreApi<Simu
       jumpTo: (step) => {
         const run = get().run
         if (run !== undefined) set({ run: jumpTo(run, step), animation: undefined })
+      },
+      seek: (step) => {
+        const created = ensureRun()
+        if (created === undefined) return
+        let run = created.snapshot.status === 'running' ? pause(created) : created
+        if (step <= run.history.length) {
+          set({ run: jumpTo(run, step), animation: undefined })
+          return
+        }
+        run = jumpTo(run, run.history.length)
+        while (run.snapshot.step < step && !isTerminal(run.snapshot.status)) {
+          const next = stepForward(run)
+          if (next === run) break
+          run = next
+        }
+        set({ run, animation: undefined })
       },
       setSpeed: (speed) => {
         set({ speed })
