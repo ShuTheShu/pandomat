@@ -307,6 +307,18 @@ export const taskType = (level: { readonly task?: LevelTask }): TaskType => leve
 export const judgesByHand = (level: { readonly task?: LevelTask }): boolean =>
   level.task?.type === 'predict' && level.task.program === undefined
 
+/**
+ * A pattern level (PD-081) that shows a pattern instead of rules, or lets the learner write one:
+ * „Passt das Wort?“ and „Gleich oder verschieden?“ with patterns, and „Muster schreiben“.
+ */
+export const showsPattern = (level: {
+  readonly task?: LevelTask
+  readonly acceptor?: { readonly writePattern?: string }
+}): boolean =>
+  level.acceptor?.writePattern !== undefined ||
+  (level.task?.type === 'predict' && level.task.pattern !== undefined) ||
+  (level.task?.type === 'distinguish' && level.task.patterns !== undefined)
+
 export interface Level {
   readonly format: 'pandomat-level'
   readonly schemaVersion: 1

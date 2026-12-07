@@ -5,7 +5,14 @@
 import { describe, expect, it } from 'vitest'
 import { LEARN_PATH } from '../../src/content/learn-path'
 import { BUILTIN_LEVELS } from '../../src/content/levels'
-import { ACCEPTOR_TRAPS, taskType, type Automaton, type Level, type Word } from '../../src/core/types'
+import {
+  ACCEPTOR_TRAPS,
+  showsPattern,
+  taskType,
+  type Automaton,
+  type Level,
+  type Word,
+} from '../../src/core/types'
 import { wordKey, wordsUpTo } from '../../src/core/acceptor'
 import { isJump } from '../../src/core/automaton'
 import { acceptorContextOf, givenContextOf } from '../../src/core/level'
@@ -97,7 +104,10 @@ const DISTINGUISH_LANGUAGES: Readonly<Record<string, readonly [(w: Word) => bool
   {
     'L63-gleich-oder-verschieden': [(w) => count(w, 'pink') === 2, (w) => count(w, 'pink') >= 2],
     'L73-zwei-automaten-eine-sprache': [secondLast, secondLast],
-    'L90-klammern': [bambooGapPieces, (w) => w[0] === 'pink' && w.slice(1).every((s) => s === 'none')],
+    'L90-klammern': [
+      (w) => w[0] === 'none' && bambooGapPieces(w.slice(1)),
+      (w) => w[0] === 'none' && w[1] === 'pink' && w.slice(2).every((s) => s === 'none'),
+    ],
     'L91-gleich-oder-verschieden': [() => true, () => true],
   }
 
@@ -210,7 +220,13 @@ describe('built-in acceptor levels', () => {
     for (const entry of LEARN_PATH.flatMap((c) => c.levels)) {
       const level = BUILTIN_LEVELS.find((l) => l.id === entry.levelId)
       const trap = level === undefined ? undefined : acceptorContextOf(level)?.trap
-      if (trap === undefined || level?.acceptor?.words.length === 0) continue
+      // Levels that show a pattern instead of rules (PD-081) say nothing about rules.
+      if (
+        trap === undefined ||
+        level?.acceptor?.words.length === 0 ||
+        (level !== undefined && showsPattern(level))
+      )
+        continue
       if (previous !== undefined && trap !== previous) {
         changes.push(entry.levelId)
         expect(lessonFor(entry.levelId)?.acceptorNews, entry.levelId).toBe(true)
@@ -219,7 +235,8 @@ describe('built-in acceptor levels', () => {
     }
     // „Nur Bambus“ starts „Ohne Falle“; chapter 10 begins „Mit Falle“ once more and then drops it.
     // In path 3 the conversions to one next state per symbol are „Mit Falle“ (chapter 3 and 5.K), the
-    // automata with several next states or jumps „Ohne Falle“. Path 4 is „Ohne Falle“ throughout.
+    // automata with several next states or jumps „Ohne Falle“. Path 4 shows patterns until its first
+    // automaton, L97, which says it is „Ohne Falle“ again.
     expect(changes).toEqual([
       'L39-nur-blueten',
       'L43-eine-weisse-dabei',
@@ -227,7 +244,7 @@ describe('built-in acceptor levels', () => {
       'L74-aus-mengen-werden-zustaende',
       'L78-erst-luecken-dann-bambus',
       'L86-direkt-zum-dea',
-      'L87-bambus-dann-luecke',
+      'L97-ein-baustein-pro-zeichen',
     ])
   })
 })

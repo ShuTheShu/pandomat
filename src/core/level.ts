@@ -12,7 +12,7 @@ import {
 import { error, warning, type Diagnostic, type ValidationReport } from './diagnostics'
 import { LIMITS } from './limits'
 import { locksRespected, missingLockTargets } from './locks'
-import { nfaVerdict } from './nfa'
+import { isNondeterministic, nfaVerdict } from './nfa'
 import { acceptorsEquivalent } from './acceptor-equivalence'
 import { isPositionAutomatonOf, parsePatternText, patternAutomaton, patternText } from './pattern'
 import {
@@ -419,7 +419,49 @@ export function levelRequirements(level: Level, automaton: Automaton, start?: Au
     max !== undefined && automaton.states.length > max
       ? [error('TOO_MANY_STATES', { kind: 'automaton' }, { actual: automaton.states.length, max })]
       : []
-  return [...locks, ...tooMany, ...patternLanguage(level, automaton)]
+  return [...locks, ...tooMany, ...patternLanguage(level, automaton), ...givenLanguage(level, automaton)]
+}
+
+const givens = new WeakMap<Level, Automaton | undefined>()
+/** The automaton or the position automaton of the pattern a build task converts (PD-079, PD-081). */
+function givenOf(level: Level): Automaton | undefined {
+  if (givens.has(level)) return givens.get(level)
+  const spec = level.acceptor
+  const parsed =
+    spec?.givenPattern === undefined ? undefined : parsePatternText(spec.givenPattern, spec.alphabet)
+  const given = spec?.given ?? (parsed?.ok === true ? patternAutomaton(parsed.node) : undefined)
+  givens.set(level, given)
+  return given
+}
+
+/**
+ * A conversion (PD-084): an automaton built beside a given automaton or pattern must say the same on
+ * every word, not only on the listed ones. Otherwise `GIVEN_LANGUAGE_DIFFERS` names the shortest
+ * word where they differ (as letters), whether the learner's automaton says Ja to it, and whether the
+ * given one is a pattern. Both are read with the sets of states of all runs, so a DFA, an NFA and an
+ * automaton with jumps compare alike; a missing rule ends a run, as in „Ohne Falle“.
+ */
+function givenLanguage(level: Level, automaton: Automaton): Diagnostic[] {
+  if (taskType(level) !== 'build' || level.acceptor?.writePattern !== undefined) return []
+  const given = givenOf(level)
+  const context = acceptorContextOf(level)
+  if (given === undefined || context === undefined) return []
+  const runs: AcceptorContext = isNondeterministic(context)
+    ? context
+    : { ...context, nondeterminism: 'nextStates' }
+  const result = acceptorsEquivalent(automaton, given, runs)
+  if (result.equivalent) return []
+  return [
+    error(
+      'GIVEN_LANGUAGE_DIFFERS',
+      { kind: 'automaton' },
+      {
+        word: patternText(result.shortest),
+        fits: nfaVerdict(automaton, result.shortest) === 'accept',
+        pattern: level.acceptor?.given === undefined,
+      },
+    ),
+  ]
 }
 
 const references = new WeakMap<Level, Automaton | undefined>()

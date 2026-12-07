@@ -8,7 +8,7 @@ import { BUILTIN_LEVELS } from '../content/levels'
 import type { LessonExample, LessonPlay, LessonSection } from '../core/lesson'
 import { createAutomaton } from '../core/automaton-commands'
 import { trapOfStage } from '../core/acceptor'
-import { judgesByHand } from '../core/types'
+import { judgesByHand, showsPattern } from '../core/types'
 import { readFlag, writeFlag } from '../platform/preferences'
 import { t } from '../i18n'
 import {
@@ -46,7 +46,7 @@ export interface LessonPageContent {
  */
 export function hasAcceptorNews(levelId: string): boolean {
   const level = BUILTIN_LEVELS.find((l) => l.id === levelId)
-  if (level?.acceptor === undefined || judgesByHand(level)) return false
+  if (level?.acceptor === undefined || judgesByHand(level) || showsPattern(level)) return false
   const previous = previousAcceptorTrap(levelId)
   return (
     newViewAt(levelId) !== undefined ||

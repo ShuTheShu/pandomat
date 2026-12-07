@@ -45,10 +45,21 @@ function quotedWord(word: Word, alphabet: readonly WordSymbol[]): string {
 
 /** „Dein Muster passt auf … – das Wort gehört aber nicht zur Sprache.“ or the other way round. */
 export function differsText(letters: string, fits: boolean): string {
+  const text = lettersText(letters)
+  return fits ? t('pattern.differs.fits', { word: text }) : t('pattern.differs.misses', { word: text })
+}
+
+/** A conversion that differs from the given automaton or pattern (PD-084), with the word that decides. */
+export function givenDiffersText(letters: string, fits: boolean, pattern: boolean): string {
+  const word = lettersText(letters)
+  if (pattern) return t(fits ? 'given.differs.patternYes' : 'given.differs.patternNo', { word })
+  return t(fits ? 'given.differs.yes' : 'given.differs.no', { word })
+}
+
+function lettersText(letters: string): string {
   const word = wordOfLetters(letters)
   const alphabet: readonly WordSymbol[] = word.includes('white')
     ? ['none', 'pink', 'white']
     : ['none', 'pink']
-  const text = quotedWord(word, alphabet)
-  return fits ? t('pattern.differs.fits', { word: text }) : t('pattern.differs.misses', { word: text })
+  return quotedWord(word, alphabet)
 }

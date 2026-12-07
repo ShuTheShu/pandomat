@@ -327,6 +327,10 @@
       "title": "Pattern does not fit exactly yet",
       "detail": "Your pattern and the language differ on {word}."
     },
+    "GIVEN_LANGUAGE_DIFFERS": {
+      "title": "Not yet the same on every word",
+      "detail": "Your automaton and the given one say different things to {word}."
+    },
     "READ_ONLY_PROGRAM": {
       "title": "Read only",
       "detail": "You can only read this program here, not change it."
@@ -1367,7 +1371,8 @@
       "symbols": "New view “With symbols”: every rule names only the symbol. Moving forward happens by itself. You find it above the table at “Show rules”.",
       "short": "New view “Short”: one card per state, only the next state for each symbol. You find it above the table at “Show rules”.",
       "optional": "Without a trap: as a next state you can now choose “✕ No (at once)”. Then the panda stops reading at once, and the answer is No.",
-      "required": "With a trap: here “No” is not a next state. For a No you need a trap again, and every rule must be filled in."
+      "required": "With a trap: here “No” is not a next state. For a No you need a trap again, and every rule must be filled in.",
+      "runs": "Several next states: if a state has no rule, only this run ends. You don’t need a trap."
     }
   },
   "acceptorHelp": {
@@ -1384,7 +1389,9 @@
     "ruleHeading": "What applies in this task",
     "trap": {
       "required": "With a trap: every rule needs a next state, and every state says Yes or No at the end of the word. If a No is certain before the end of the word, you build a trap.",
-      "optional": "Without a trap: as a next state you can choose “✕ No (at once)”. Then the panda stops reading at once, and the answer is No. You don’t need a trap."
+      "optional": "Without a trap: as a next state you can choose “✕ No (at once)”. Then the panda stops reading at once, and the answer is No. You don’t need a trap.",
+      "nextStates": "Several next states: a state may have several rules for a symbol, or none. Without a rule only this run ends. The automaton says yes if a run ends in a yes state.",
+      "jumps": "Several next states and jumps: a state may have several rules for a symbol, or none. Without a rule only this run ends. A jump without reading changes the state without reading a symbol. The automaton says yes if a run ends in a yes state."
     }
   },
   "guide": {
@@ -1582,7 +1589,13 @@
       "howtoAcceptor": "How do I build an acceptor?",
       "howtoRead": "How do I read a program?",
       "howtoCompare": "How do I compare two automata?",
-      "whyAnswer": "Why is my answer wrong?"
+      "whyAnswer": "Why is my answer wrong?",
+      "howtoReadRuns": "How do I follow the runs?",
+      "howtoReadPattern": "How do I read a pattern?",
+      "howtoComparePatterns": "How do I compare two patterns?",
+      "howtoFindRun": "How do I find a run?",
+      "howtoStateTable": "How do I fill in the state table?",
+      "howtoWritePattern": "How do I write a pattern?"
     },
     "moreHint": "Another hint ({n} of {total})",
     "lastHint": "That was the last hint.",
@@ -1615,11 +1628,47 @@
     "whyPredict": "Question {n}: your answer was: {given}. The right answer is: {expected}.",
     "whyPredictDebug": "Go through it step by step in the debugger. Then you’ll see where it went differently.",
     "whyDistinguishWord": "For this word both say the same thing. Try a different word.",
-    "whyDistinguishSame": "There is a word for which the two give different answers. It has {n} symbols."
+    "whyDistinguishSame": "There is a word for which the two give different answers. It has {n} symbols.",
+    "readRuns": {
+      "start": "The automaton starts in the start state. At every symbol it takes the rule for this symbol.",
+      "split": "If a state has several rules for the symbol, the run splits. If it has none, this run is over.",
+      "jumps": "At the start and after every symbol, follow all jumps without reading.",
+      "sets": "After every symbol, write down which states the runs are in. Each state counts only once.",
+      "end": "If at least one run ends in a yes state, the automaton says yes.",
+      "endOne": "At the end of the word, the state the run is in says yes or no."
+    },
+    "readPattern": {
+      "intro": "The pattern reads the word symbol by symbol. After every symbol the places light up where this symbol may have been.",
+      "several": "With “or” and “any number of times”, several places often light up at once.",
+      "end": "When the word is over, look at the places that are lit. If the pattern may stop at one of them, the word fits.",
+      "none": "If no place is lit after a symbol, the word does not fit."
+    },
+    "comparePatterns": {
+      "intro": "Two patterns are equivalent if they fit the same words.",
+      "same": "If you find none, think: do both describe the same words, just written differently?"
+    },
+    "findRun": {
+      "step": "Press “Single step”. If the state has several rules for the symbol, the debugger asks how to go on.",
+      "choose": "Choose a next state. Think first: which way can end in a yes state?",
+      "back": "If the run does not end in a yes state, go back to the last choice with “Step back”. Try the other way there.",
+      "done": "A word is found when your run reads the whole word and ends in a yes state."
+    },
+    "stateTable": {
+      "row": "Take a row. For every state of the set, look where its rules lead with the symbol.",
+      "union": "Tick all targets together. If none has a rule, tick “No state”.",
+      "end": "If a yes state is in the set, choose “Yes”. Otherwise choose “No”.",
+      "check": "Press “Check”. Every new set gets a row. When no new one comes, the table is complete."
+    },
+    "writePattern": {
+      "build": "Build your pattern with the buttons below the pattern or with the keyboard.",
+      "operators": "“or” separates two choices. “any number of times” repeats what stands directly before it – also zero times.",
+      "brackets": "Brackets group parts. Then “or” holds only inside the bracket, and “any number of times” repeats the whole bracket.",
+      "test": "Try words in the bed. If your pattern fits exactly the words of the language, the level is done."
+    }
   },
   "book": {
     "heading": "Handbook",
-    "intro": "All introductions to read again, in two parts like the learning paths and sorted by chapters within them. Once you’ve solved all the tasks for an introduction, it turns golden. Puzzle levels don’t count.",
+    "intro": "All introductions to read again, sorted by learning paths and by chapters within them. Once you’ve solved all the tasks for an introduction, it turns golden. Puzzle levels don’t count.",
     "progress": "{done} of {total} tasks solved",
     "chapterDone": "All solved!",
     "part": "Path {n}: {title}"
@@ -1647,7 +1696,10 @@
       "noSplit": "Split the actions up by hand. The button for it is missing here on purpose.",
       "predict": "Read the program. Say beforehand what the panda will do. Then you check it.",
       "judge": "There is no program here. Look at each word and say yes or no. Then you check all your answers.",
-      "distinguish": "Here are two automata. Do they always say the same thing? Or can you find a word for which they give different answers?"
+      "distinguish": "Here are two automata. Do they always say the same thing? Or can you find a word for which they give different answers?",
+      "predictAcceptor": "Read the automaton. Predict what happens while it reads. Then you check it.",
+      "predictPattern": "Read the pattern. Predict whether each word fits. Then you check it.",
+      "distinguishPatterns": "Here are two patterns. Do they always fit the same words? Or can you find a word that only one fits?"
     },
     "editKind": {
       "addStates": "add states",
@@ -1688,7 +1740,8 @@
       "belongs": "Does the word “{word}” belong to the language?",
       "statesAfter": "Which states are the runs in after the automaton has read {step} symbols of “{word}”?",
       "statesAtStart": "Which states are the runs in at the start of “{word}”, before the automaton reads?",
-      "runCount": "How many runs are there for the word “{word}”?"
+      "runCount": "How many runs are there for the word “{word}”?",
+      "verdictPattern": "Does the word “{word}” fit the pattern?"
     },
     "choose": "– choose –",
     "pickHint": "Tap the square in the garden.",
@@ -1738,14 +1791,23 @@
     "wrongSame": "Not quite. There is a word with {n} symbols for which they give different answers.",
     "wrongSameEmpty": "Not quite. They already give different answers for the empty word.",
     "summaryOpen": "No correct answer yet.",
-    "summaryDone": "Answered correctly."
+    "summaryDone": "Answered correctly.",
+    "headingPatterns": "Compare two patterns",
+    "introPatterns": "Build a word. Then you see whether both patterns fit it."
   },
   "given": {
     "heading": "Given automaton",
     "note": "Read only. Your automaton should say the same for every word.",
     "views": "View of the given automaton",
     "tableView": "State table",
-    "tableNote": "Each row becomes a state with exactly this name. A state says yes if its row has a yes state."
+    "tableNote": "Each row becomes a state with exactly this name. A state says yes if its row has a yes state.",
+    "differs": {
+      "yes": "Your automaton says yes to {word}, the given one says no.",
+      "no": "Your automaton says no to {word}, the given one says yes.",
+      "patternYes": "Your automaton says yes to {word}, but the pattern does not fit it.",
+      "patternNo": "The pattern fits {word}, but your automaton says no."
+    },
+    "notePattern": "Read only. Your pattern should fit exactly the words this automaton says yes to."
   },
   "runs": {
     "and": "{first} and {last}",
@@ -1786,7 +1848,10 @@
       "noStateLeft": "No state left – No. All runs ended early.",
       "chosenYes": "This run ends in the yes state {state} – Yes! Run: {run}",
       "chosenNo": "This run ends in {state}, not in a yes state. Maybe another one makes it? Use “Step back” to go to the last choice.",
-      "chosenOver": "This run is over: {state} has no rule for {symbol}. Maybe another one makes it?"
+      "chosenOver": "This run is over: {state} has no rule for {symbol}. Maybe another one makes it?",
+      "patternNone": "No place left in the pattern – no.",
+      "patternYes": "Yes – the word fits the pattern.",
+      "patternNo": "No – the pattern may not stop at any lit place."
     },
     "stateLine": {
       "set": "States: {states}",
@@ -1827,11 +1892,11 @@
     "tileNumber": "Place {n}",
     "given": {
       "heading": "Given pattern",
-      "note": "Build an automaton that fits exactly the same words."
+      "note": "Build an automaton that says yes to exactly the words the pattern fits."
     },
     "editor": {
       "heading": "Your pattern",
-      "row": "Your pattern, cursor after {n} of {total} parts",
+      "row": "Your pattern, cursor after {n} of {total} tiles",
       "palette": "Build the pattern",
       "or": "or",
       "star": "any number of times",
@@ -1852,7 +1917,7 @@
       "unclosed": "A bracket is not closed.",
       "unopened": "Here a bracket is closed too many times.",
       "symbolNotInAlphabet": "The beds do not have this symbol.",
-      "tooLong": "The pattern is too long: at most 40 parts."
+      "tooLong": "The pattern is too long: at most 40 tiles."
     },
     "lit": "Lit: {tiles}",
     "litNone": "No place is lit.",

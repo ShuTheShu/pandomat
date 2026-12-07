@@ -3,7 +3,8 @@
 // while the program has no rule yet; afterwards it starts folded (ADR-044). An X closes it. In
 // levels the same text is the answer to "Wie baue ich ein Programm?" in "Hilfe" (ADR-048).
 import { useEffect, useId, useState, type ReactNode } from 'react'
-import type { AcceptorTrap } from '../../core/types'
+import type { AcceptorContext } from '../../core/acceptor'
+import type { AcceptorTrap, Nondeterminism } from '../../core/types'
 import { t, type MessageKey } from '../../i18n'
 import { markProgramHelpSeen, programHelpSeen, type ProgramHelpKind } from '../../state/program-help'
 import { Icon } from '../icons'
@@ -121,13 +122,21 @@ export function ProgramHelpBody({ view }: { readonly view: 'table' | 'graph' }) 
   )
 }
 
+/** What „Das gilt in dieser Aufgabe“ explains: the level rule, or several runs (PD-079). */
+export type AcceptorRuleHelp = AcceptorTrap | Nondeterminism
+
+export const ruleHelpOf = (context: AcceptorContext): AcceptorRuleHelp =>
+  context.nondeterminism ?? context.trap
+
 const TRAP_HELP = {
   required: 'acceptorHelp.trap.required',
   optional: 'acceptorHelp.trap.optional',
-} as const satisfies Record<AcceptorTrap, MessageKey>
+  nextStates: 'acceptorHelp.trap.nextStates',
+  jumps: 'acceptorHelp.trap.jumps',
+} as const satisfies Record<AcceptorRuleHelp, MessageKey>
 
 /** "So baust du einen Akzeptor" (PD-012): what the acceptor does and what the level rule says (PD-076). */
-export function AcceptorHelp({ view, trap, openAtStart }: Props & { readonly trap: AcceptorTrap }) {
+export function AcceptorHelp({ view, trap, openAtStart }: Props & { readonly trap: AcceptorRuleHelp }) {
   return (
     <HelpFrame kind="acceptor" openAtStart={openAtStart} summary={t('acceptorHelp.summary')}>
       <AcceptorHelpBody view={view} trap={trap} />
@@ -141,7 +150,7 @@ export function AcceptorHelpBody({
   trap,
 }: {
   readonly view: 'table' | 'graph'
-  readonly trap: AcceptorTrap
+  readonly trap: AcceptorRuleHelp
 }) {
   const id = useId()
   const steps =

@@ -79,6 +79,7 @@ export const REQUIREMENT_CODES = [
   'LOCKED_PART_CHANGED',
   'TOO_MANY_STATES',
   'PATTERN_LANGUAGE_DIFFERS',
+  'GIVEN_LANGUAGE_DIFFERS',
 ] as const
 
 /** Rejected editor operations (diagnostics-and-run-status.md §3a). */

@@ -1963,23 +1963,25 @@
           "terms": ["mehrere-zustaende"],
           "paragraphs": [
             "Der Automat muss sich nur merken, in welchen Zuständen die Läufe gerade sind. Das steht in der letzten Zeile: „A, B“.",
-            "Der Automat ist dann in mehreren Zuständen gleichzeitig."
+            "Der Automat ist dann in mehreren Zuständen gleichzeitig. Diese Zustände zusammen heißen Zustandsmenge."
           ],
-          "more": ["Informatiker nennen das eine Zustandsmenge."]
+          "more": [
+            "Informatiker schreiben eine Zustandsmenge mit geschweiften Klammern, zum Beispiel „{A, B}“."
+          ]
         }
       ]
     },
     {
       "levelId": "L67-in-welchen-zustaenden",
       "title": "In mehreren Zuständen",
-      "lead": "Ab jetzt verfolgt der Debugger alle Läufe auf einmal.",
+      "lead": "Ab jetzt zeigt der Debugger alle Läufe auf einmal: als Menge von Zuständen.",
       "sections": [
         {
           "heading": "Alle Läufe",
           "terms": ["kein-zustand-mehr"],
           "paragraphs": [
             "Unter dem Beet steht, in welchen Zuständen der Automat gerade ist: „Zustände: A, C“.",
-            "Hat ein Zustand keine Regel für das Zeichen, fällt er weg. Ist kein Zustand mehr übrig, ist die Antwort Nein.",
+            "Hat ein Zustand keine Regel für das Zeichen, fällt er weg. Ist kein Zustand mehr übrig, ist die Antwort Nein. Bei diesem Automaten passiert das nie: A hat für jedes Zeichen eine Regel.",
             "Am Ende sagt der Automat Ja, wenn einer seiner Zustände ein Ja-Zustand ist. Dann leuchtet ein Lauf zum Ja im Graphen auf."
           ],
           "more": ["„Selbst wählen“ und die Lauf-Tabelle findest du weiter im Debugger."]
@@ -2208,7 +2210,7 @@
           "terms": ["sprung"],
           "paragraphs": [
             "Der Automat aus „Entweder – oder“ startet in „Start“. Von dort springt er zu „nur Bambus“ und zu „gerade“.",
-            "Also ist er schon am Anfang in drei Zuständen: Start, nur Bambus und gerade.",
+            "Also ist er schon am Anfang in drei Zuständen: Start, nur Bambus und gerade. Start selbst liest kein Zeichen: Nach dem ersten Zeichen ist er nicht mehr dabei.",
             "Nach jedem Zeichen folgt er wieder allen Sprüngen, im selben Schritt."
           ]
         }
@@ -2270,7 +2272,7 @@
           "heading": "Ein Muster",
           "terms": ["muster"],
           "paragraphs": [
-            "Ein Muster ist eine Reihe von Kacheln. Jede Kachel ist ein Zeichen: Bambus oder Lücke.",
+            "Ein Muster ist eine Reihe von Kacheln. Hier ist jede Kachel ein Zeichen: Bambus oder Lücke. Später kommen Kacheln für „oder“ und „beliebig oft“ dazu.",
             "Ein Wort passt auf das Muster, wenn es Zeichen für Zeichen dazu passt. Auf dieses Muster passt nur „Bambus, Lücke“."
           ],
           "figure": {
@@ -2285,8 +2287,8 @@
           "heading": "Eine Stelle leuchtet",
           "terms": ["stelle"],
           "paragraphs": [
-            "Jede Kachel ist eine Stelle mit einer Nummer. Liest der Panda ein Zeichen, leuchtet die Stelle, an der er gerade im Muster ist.",
-            "Leuchtet am Ende des Wortes die letzte Stelle, passt das Wort. Leuchtet keine Stelle mehr, passt es nicht."
+            "Jede Zeichen-Kachel ist eine Stelle mit einer Nummer. Liest der Panda ein Zeichen, leuchtet die Stelle, an der er gerade im Muster ist.",
+            "Ist das Wort zu Ende, schau auf die leuchtenden Stellen. Darf das Muster an einer davon aufhören, passt das Wort. Hier ist das nur die letzte Stelle. Leuchtet keine Stelle mehr, passt es nicht."
           ],
           "figure": {
             "kind": "pattern",
@@ -2309,7 +2311,7 @@
           "terms": ["oder"],
           "paragraphs": [
             "Ein senkrechter Strich heißt „oder“. Das Muster passt auf das, was links davon steht, oder auf das, was rechts davon steht.",
-            "Auf dieses Muster passen „Bambus“ und „Lücke, Lücke“. Beim Lesen leuchtet die Stelle der Seite, die zum Wort passt."
+            "Auf dieses Muster passen „Bambus“ und „Lücke, Lücke“. Beim Lesen leuchtet die Stelle der Seite, die zum Wort passt. Das Muster darf nach Stelle 1 aufhören und nach Stelle 3."
           ],
           "figure": {
             "kind": "pattern",
@@ -2322,14 +2324,14 @@
     {
       "levelId": "L89-beliebig-oft",
       "title": "Der Stern",
-      "lead": "Ein Stern sagt: Das davor darf sich wiederholen.",
+      "lead": "Ein Stern sagt: Was direkt davor steht, darf sich wiederholen.",
       "sections": [
         {
           "heading": "Beliebig oft",
           "terms": ["beliebig-oft"],
           "paragraphs": [
             "Ein Stern heißt „beliebig oft“. Was direkt davor steht, darf sich wiederholen, so oft es will.",
-            "Es darf auch keinmal kommen! Auf „Lücke, Bambus beliebig oft“ passen alle diese Wörter, auch „Lücke“ allein."
+            "Es darf auch keinmal kommen! Auf „Lücke, Bambus beliebig oft“ passen alle diese Wörter, auch „Lücke“ allein. Das Muster darf also schon nach Stelle 1 aufhören."
           ],
           "figure": {
             "kind": "beds",
@@ -2340,7 +2342,7 @@
           "heading": "An mehreren Stellen zugleich",
           "paragraphs": [
             "Bei „beliebig oft“ weiß der Panda nicht immer, wo er im Muster ist. Dann leuchten mehrere Stellen zugleich, wie die Zustände in Pfad 3.",
-            "Hier leuchten nach einem Bambus zwei Stellen: Vielleicht war es der Bambus, der sich wiederholt. Vielleicht war es schon der zweite."
+            "Hier leuchten nach einem Bambus die Stellen 1 und 2: Vielleicht war es der Bambus an Stelle 1, der sich wiederholt. Vielleicht war es schon der Bambus an Stelle 2."
           ],
           "figure": {
             "kind": "pattern",
@@ -2360,7 +2362,8 @@
           "terms": ["klammer"],
           "paragraphs": [
             "„beliebig oft“ wiederholt nur das, was direkt davor steht. Bei „Bambus, Lücke beliebig oft“ ist das nur die Lücke.",
-            "Soll sich mehr wiederholen, kommt es in Klammern. Hier wiederholt sich das ganze Stück „Bambus, Lücke“."
+            "Soll sich mehr wiederholen, kommt es in Klammern. Hier wiederholt sich das ganze Stück „Bambus, Lücke“.",
+            "Klammern helfen auch bei „oder“: „Lücke, (Bambus oder Lücke)“ passt auf „Lücke, Bambus“ und auf „Lücke, Lücke“. Ohne Klammern heißt „Lücke, Bambus oder Lücke“: „Lücke, Bambus“ oder „Lücke“."
           ],
           "figure": {
             "kind": "pattern",
@@ -2395,6 +2398,9 @@
           "paragraphs": [
             "Dein Muster muss auf genau die Wörter der Sprache passen, nicht nur auf die Beispiele. Die App prüft jedes Wort.",
             "Passt es noch nicht genau, zeigt sie dir das kürzeste Wort mit Unterschied. Das kannst du gleich ausprobieren."
+          ],
+          "more": [
+            "Muster gibt es auch im Alltag. Suchfelder, Texteditoren und Formulare prüfen Text mit regulären Ausdrücken. Eine Postleitzahl passt zum Beispiel auf das Muster „fünf Ziffern“."
           ]
         }
       ]
@@ -2409,17 +2415,19 @@
           "terms": ["baustein"],
           "paragraphs": [
             "Jedes Zeichen im Muster wird ein Baustein: zwei Zustände und eine Regel, die das Zeichen liest.",
-            "Hintereinander heißt: Ein Sprung führt vom Ende des einen Bausteins zum Anfang des nächsten. Das Ende des letzten Bausteins sagt Ja."
+            "Hintereinander heißt: Ein Sprung führt vom Ende des einen Bausteins zum Anfang des nächsten. Das Ende des letzten Bausteins sagt Ja.",
+            "Zwei Zeichen direkt hintereinander gehen auch ohne Sprung: Der zweite Baustein beginnt dann im letzten Zustand des ersten."
           ]
         },
         {
           "heading": "Oder und beliebig oft",
           "paragraphs": [
-            "„oder“ ist ein neuer Start. Er springt zu jedem Teil. Vom Ende jedes Teils geht es weiter zum gemeinsamen Ende.",
+            "„oder“ ist ein neuer Start. Er springt zu jedem Teil, ohne zu lesen. Vom Ende jedes Teils geht es mit dem weiter, was nach dem „oder“ kommt. Kommt nichts mehr, sagt das Ende jedes Teils Ja.",
             "„beliebig oft“ ist ein neuer Zustand, Anfang und Ende zugleich. Ein Sprung führt in den Baustein, ein Sprung zurück. Nimm dafür immer einen neuen Zustand, sonst passt der Automat vielleicht auf zu viele Wörter."
           ],
           "more": [
-            "Dieser Bau heißt Thompson-Konstruktion, nach Ken Thompson. Er hat 1968 damit Muster in einem Texteditor gesucht."
+            "Dieser Bau heißt Thompson-Konstruktion, nach Ken Thompson. Er hat 1968 damit Muster in einem Texteditor gesucht.",
+            "In Pfad 3 hast du schon Automaten mit Sprüngen zusammengeklebt: „Entweder – oder“ ist ein „oder“, „Erst das eine, dann das andere“ ist hintereinander, und „Immer wieder von vorn“ ist „beliebig oft“."
           ]
         }
       ]

@@ -484,16 +484,16 @@
     "source": "cec3f09d"
   },
   "terms/sprung/text": {
-    "text": "A rule without “Forward”: the automaton switches the state without reading a symbol. In the graph its arrow is dashed.",
-    "source": "67417844"
+    "text": "A rule “— without reading”: the automaton switches the state without reading a symbol. In the graph its arrow is dashed.",
+    "source": "c425b927"
   },
   "terms/muster/term": {
     "text": "Pattern",
     "source": "19df30bf"
   },
   "terms/muster/text": {
-    "text": "A short description of a language made of tiles: symbols, “or”, “any number of times” and brackets. A word fits if it matches the pattern. Computer scientists say “regular expression”.",
-    "source": "930bf019"
+    "text": "A short description of a language made of tiles: symbols, “or”, “any number of times” and brackets. A word fits if the pattern describes it symbol by symbol. Computer scientists say “regular expression”.",
+    "source": "bfe951e9"
   },
   "terms/stelle/term": {
     "text": "Place in the pattern",
@@ -524,8 +524,8 @@
     "source": "a739eeda"
   },
   "terms/klammer/text": {
-    "text": "Brackets group a part of the pattern. “(bamboo, gap) any number of times” repeats the whole piece, not only the gap.",
-    "source": "57b56e9f"
+    "text": "Brackets group part of the pattern. “(bamboo, gap) any number of times” repeats the whole piece, not only the gap. “or” then also applies only inside the brackets.",
+    "source": "8bd64c47"
   },
   "terms/muster-schreiben/term": {
     "text": "Write a pattern",

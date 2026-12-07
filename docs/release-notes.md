@@ -4,6 +4,12 @@ The app is in German and, since PD-066, in English. UI labels are quoted exactly
 
 ## Unreleased
 
+### Paths 3 and 4 reviewed (2026-12-07)
+- **Conversions check every word.** Where an automaton or a pattern stands beside the task, your automaton must say the same on every word, not only on the listed ones. If it differs somewhere, the result names the shortest such word, and „Dieses Wort ausprobieren“ puts it on the bed (PD-084).
+- **Help that fits the task.** In path 3 and 4 levels, „Hilfe“ asks „Wie verfolge ich die Läufe?“, „Wie finde ich einen Lauf?“, „Wie fülle ich die Zustandstabelle aus?“ or, for patterns, how to read, compare and write them – instead of explaining sensors and „Stopp“. The rule card explains several next states and jumps.
+- **Patterns speak of fitting.** Start banners, questions, the comparison and the debugger say „passt“ / „passt nicht“ for patterns; „Was ist neu?“ no longer promises an immediate „Nein“ where a missing rule only ends one run.
+- **Clearer levels.** „Wohin ohne Lesen?“ asks five questions instead of seven; „Klammern“ compares „Lücke, (Bambus, Lücke) beliebig oft“ with „Lücke, Bambus, Lücke beliebig oft“, so the empty word no longer answers it; „Beliebig oft“ asks „Lücke, Bambus, Lücke, Bambus“; „Immer wieder Bambus, Lücke“ now comes before „Endet mit Lücke, Bambus“. Introductions say when a word fits at its end, that brackets also limit „oder“, and how the „oder“ construction fits the guide; many tasks and hints of paths 3 and 4 are clearer.
+
 ### Path 3: clearer start into several runs, and the state table (2026-12-07)
 - **„Finde einen Lauf zum Ja“ (L64)** has one word and a step-by-step guide: where the debugger asks, why B fits only at the second-to-last symbol, and how „Schritt zurück“ helps. The task says what each state does (PD-082).
 - **Found runs are kept.** Before, „Lauf zum Ja gefunden“ was lost when the app reloaded – on the iPhone this happens often between two words – and the level did not complete although every word was found.

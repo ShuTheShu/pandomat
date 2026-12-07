@@ -46,3 +46,4 @@ PD-081 adds patterns („Muster“, regular expressions) for acceptors: learners
 ## History
 - 2026-12-06: written with the first implementation of PD-081, after the concept [`patterns-and-regular-expressions.md`](../concepts/patterns-and-regular-expressions.md).
 - 2026-12-06: the sandbox kind „Muster“ with „Automat bauen“ and the pattern fields of „Level erstellen“ added.
+- 2026-12-07: amended by [ADR-139](ADR-139-given-language-check.md) (PD-084): a build task with `givenPattern` is checked on every word too (`GIVEN_LANGUAGE_DIFFERS`), like `writePattern`.

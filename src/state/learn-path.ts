@@ -20,7 +20,14 @@ export { taskRetell } from '../content/task-retell'
 import { glossaryTerm } from '../content/glossary'
 import { pathEntries as entries, type PathEntry } from '../content/learn-path'
 import { BUILTIN_LEVELS } from '../content/levels'
-import { ACTIONS, judgesByHand, type AcceptorTrap, type ActionId, type SensorId } from '../core/types'
+import {
+  ACTIONS,
+  judgesByHand,
+  showsPattern,
+  type AcceptorTrap,
+  type ActionId,
+  type SensorId,
+} from '../core/types'
 import { trapOfStage } from '../core/acceptor'
 import { RULE_VIEWS, type RuleView } from './rule-views'
 
@@ -45,14 +52,16 @@ export function sensorsAvailableAt(levelId: string): readonly SensorId[] | undef
 /**
  * Level rule of the acceptor level before this one on the path (PD-076): a different rule gets the
  * card "Neu in diesem Level". Undefined for the first acceptor level of the path. Levels that judge
- * words by hand (L61) have no rules to show and do not count.
+ * words by hand (L61) or show a pattern instead of rules (PD-081) have no rules to show and do not
+ * count.
  */
 export function previousAcceptorTrap(levelId: string): AcceptorTrap | undefined {
   const order = entries().map((e) => e.levelId)
   const index = order.indexOf(levelId)
   for (let i = index - 1; i >= 0; i--) {
     const level = BUILTIN_LEVELS.find((l) => l.id === order[i])
-    const spec = level === undefined || judgesByHand(level) ? undefined : level.acceptor
+    const spec =
+      level === undefined || judgesByHand(level) || showsPattern(level) ? undefined : level.acceptor
     if (spec !== undefined) return trapOfStage(spec.stage)
   }
   return undefined

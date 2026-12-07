@@ -332,8 +332,10 @@ classDiagram
   compare the program with the start program by state and rule id. `programChanges` names one
   `EditKind` per change; `locksRespected` turns forbidden ones into `LOCKED_PART_CHANGED`.
 - **Requirements** (`levelRequirements`): broken locks and more states than `maxStates`
-  ([ADR-101](../decisions/ADR-101-state-limit-and-split-tool-as-level-options.md)) block completion,
-  never a run. `offerSplit: false` hides „In Einzelschritte aufteilen“.
+  ([ADR-101](../decisions/ADR-101-state-limit-and-split-tool-as-level-options.md)), a written pattern
+  with another language (`PATTERN_LANGUAGE_DIFFERS`, ADR-136) and a conversion that differs from its
+  given automaton or pattern on some word (`GIVEN_LANGUAGE_DIFFERS`,
+  [ADR-139](../decisions/ADR-139-given-language-check.md)) block completion, never a run. `offerSplit: false` hides „In Einzelschritte aufteilen“.
 - **Predict** levels ask questions about `task.program` on their test worlds or example words; the
   answers are computed, never stored ([ADR-098](../decisions/ADR-098-predictions-with-computed-answers.md)).
 - **Distinguish** levels are acceptor levels without example words; the learner compares the two

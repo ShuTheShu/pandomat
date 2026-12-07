@@ -64,6 +64,9 @@ export function questionText(level: Level, q: Question): string {
   const word =
     entry === undefined || level.acceptor === undefined ? '' : wordText(entry.word, level.acceptor.alphabet)
   if (q.kind === 'statesAfter' && (q.step ?? 0) === 0) return t('question.kind.statesAtStart', { word })
+  // „Passt das Wort?“ (PD-081): the learner sees a pattern, not an automaton.
+  if (q.kind === 'verdict' && level.task?.type === 'predict' && level.task.pattern !== undefined)
+    return t('question.kind.verdictPattern', { word })
   return t(KIND_TEXT[q.kind], { world, word, step: q.step ?? 0 })
 }
 

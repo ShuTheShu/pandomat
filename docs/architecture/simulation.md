@@ -215,7 +215,7 @@ use the same `runToCompletion` (PD-034):
 ```mermaid
 flowchart LR
   subgraph build["build levels"]
-    cl["checkLevel(level, automaton, { start })"] --> req["levelRequirements:<br/>locks, maxStates → openItems"]
+    cl["checkLevel(level, automaton, { start })"] --> req["levelRequirements:<br/>locks, maxStates, pattern and<br/>given language → openItems"]
   end
   subgraph predict["predict levels"]
     cp["checkPrediction(level, answers)"] --> ea["expectedAnswer(level, question)"]

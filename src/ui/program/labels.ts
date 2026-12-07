@@ -11,7 +11,7 @@ import {
   type Transition,
 } from '../../core/types'
 import { formatDiagnostic, t, tPlural, type DiagnosticText, type MessageKey } from '../../i18n'
-import { differsText, patternErrorMessage } from '../pattern/pattern-text'
+import { differsText, givenDiffersText, patternErrorMessage } from '../pattern/pattern-text'
 
 export const SENSOR_LABELS = {
   rockFront: 'sensor.rockFront',
@@ -162,6 +162,12 @@ export function describeDiagnostic(a: Automaton, d: Diagnostic): DiagnosticText 
     return formatDiagnostic(d, { reason: patternErrorMessage(String(p.reason)) })
   if (d.code === 'PATTERN_LANGUAGE_DIFFERS') {
     return { title: formatDiagnostic(d).title, detail: differsText(String(p.word), p.fits === true) }
+  }
+  if (d.code === 'GIVEN_LANGUAGE_DIFFERS') {
+    return {
+      title: formatDiagnostic(d).title,
+      detail: givenDiffersText(String(p.word), p.fits === true, p.pattern === true),
+    }
   }
   const extra: Record<string, string> = {}
   const at = runErrorAt(a, d)

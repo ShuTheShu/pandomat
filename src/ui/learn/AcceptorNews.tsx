@@ -2,7 +2,7 @@
 // rules (L34 „Mit Zeichen“, L36 „Kurz“) or whose level rule differs from the acceptor level before
 // it (L39 „Ohne Falle“, L43 „Mit Falle“ again) says so in one short paragraph each.
 import { acceptorContextOf } from '../../core/level'
-import { judgesByHand, type AcceptorTrap, type Level } from '../../core/types'
+import { judgesByHand, showsPattern, type AcceptorTrap, type Level } from '../../core/types'
 import { t, type MessageKey } from '../../i18n'
 import { newViewAt, previousAcceptorTrap } from '../../state/learn-path'
 import type { RuleView } from '../../state/rule-views'
@@ -28,8 +28,8 @@ export function AcceptorNews({
   readonly inLesson?: boolean
 }) {
   const context = acceptorContextOf(level)
-  // Judging words by hand (L61) shows no rules, so no news about them either.
-  if (context === undefined || judgesByHand(level)) return null
+  // Judging words by hand (L61) and patterns (PD-081) show no rules, so no news about them either.
+  if (context === undefined || judgesByHand(level) || showsPattern(level)) return null
   const view = newViewAt(level.id)
   const viewText = view === undefined ? undefined : VIEW_NEWS[view]
   const previous = previousAcceptorTrap(level.id)
@@ -41,7 +41,12 @@ export function AcceptorNews({
         {t(inLesson ? 'acceptor.news.lessonHeading' : 'acceptor.news.heading')}
       </h3>
       {viewText !== undefined && <p>{t(viewText)}</p>}
-      {ruleChanged && <p>{t(RULE_NEWS[context.trap])}</p>}
+      {ruleChanged && (
+        <p>
+          {/* With several runs a missing rule ends one run, not the word („✕ Nein (sofort)“ is not offered). */}
+          {t(context.nondeterminism === undefined ? RULE_NEWS[context.trap] : 'acceptor.news.runs')}
+        </p>
+      )}
     </section>
   )
 }
