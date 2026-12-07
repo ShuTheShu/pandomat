@@ -233,6 +233,28 @@ export function setTaskChoice(level: Level, choice: TaskChoice, program: Automat
         task: { type: 'findRun', program: given },
       }
     }
+    case 'stateTable': {
+      // „Zustandstabelle“ (PD-083): a nondeterministic level „Ohne Falle“; the table replaces the
+      // example words, and the learner's own word is for trying out.
+      const given =
+        level.task?.type === 'stateTable' || level.task?.type === 'findRun'
+          ? level.task.program
+          : (predictProgramOf(level) ?? program)
+      const acceptor =
+        base.acceptor === undefined
+          ? undefined
+          : {
+              ...base.acceptor,
+              stage: stageOfTrap('optional'),
+              nondeterminism: base.acceptor.nondeterminism ?? ('nextStates' as const),
+              words: [],
+            }
+      return {
+        ...base,
+        ...(acceptor === undefined ? {} : { acceptor }),
+        task: { type: 'stateTable', program: given },
+      }
+    }
   }
 }
 
@@ -302,7 +324,8 @@ export function setOfferSplit(level: Level, offer: boolean): Level {
 /** The given program of a predict level or one of the two acceptors of a distinguish level. */
 export function setTaskProgram(level: Level, automaton: Automaton, index: 0 | 1 = 0): Level {
   const task = level.task
-  if (task?.type === 'predict') return { ...level, task: { ...task, program: automaton } }
+  if (task?.type === 'predict' || task?.type === 'findRun' || task?.type === 'stateTable')
+    return { ...level, task: { ...task, program: automaton } }
   if (task?.type === 'distinguish') {
     const programs =
       index === 0 ? ([automaton, task.programs[1]] as const) : ([task.programs[0], automaton] as const)
@@ -565,10 +588,12 @@ const SEVERAL_RUNS_KINDS: ReadonlySet<Question['kind']> = new Set(['statesAfter'
 /**
  * „Art des Automaten“ (PD-079): several next states, and jumps, need „Ohne Falle“. One next state per
  * symbol drops what only several runs have: the start view, trying runs while answering and the
- * questions about several runs. „Lauf finden“ always has several runs, so it keeps them.
+ * questions about several runs. „Lauf finden“ and „Zustandstabelle“ always have several runs, so
+ * they keep them.
  */
 export function setNondeterminism(level: Level, nondeterminism: Nondeterminism | undefined): Level {
-  if (nondeterminism === undefined && level.task?.type === 'findRun') return level
+  if (nondeterminism === undefined && (level.task?.type === 'findRun' || level.task?.type === 'stateTable'))
+    return level
   const edited = editSpec(level, (s) => {
     const next: Mutable<AcceptorSpec> = { ...s }
     if (nondeterminism !== undefined) return { ...next, nondeterminism, stage: stageOfTrap('optional') }
@@ -608,7 +633,18 @@ export function setGiven(level: Level, automaton: Automaton | undefined): Level 
   return editSpec(level, (s) => {
     const next: Mutable<AcceptorSpec> = { ...s }
     delete next.given
+    // The table of the given automaton goes with it (PD-083).
+    if (automaton === undefined) delete next.givenTable
     return automaton === undefined ? next : { ...next, given: automaton }
+  })
+}
+
+/** „Als Zustandstabelle zeigen“ (PD-083): the given automaton beside the task as its filled table. */
+export function setGivenTable(level: Level, table: boolean): Level {
+  return editSpec(level, (s) => {
+    const next: Mutable<AcceptorSpec> = { ...s }
+    delete next.givenTable
+    return table && s.given !== undefined ? { ...next, givenTable: true } : next
   })
 }
 

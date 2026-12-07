@@ -900,6 +900,17 @@ On 2026-11-28 the project owner asked for a UX review with prototypes. The codin
 - **L67 „In welchen Zuständen?“** asks **four questions** instead of eight: after the first and the second symbol of „Bambus, Lücke, Bambus, Lücke“ and its Ja or Nein, then Ja or Nein for „Lücke, Bambus, Lücke, Lücke“, where C drops out. The word „Bambus, Bambus, Bambus, Bambus“ is gone.
 - **A guide that only reads along** (L64 and L66: nothing to build) ends with „Das war die Anleitung. Jetzt bist du dran!“ instead of „Du hast das Programm Schritt für Schritt gebaut“, and offers no „Vorführung“ (demo), which builds programs.
 
+## PD-083 – The state table first, then the conversion: L74 split into two levels
+
+*Decided on 2026-12-07 by the project owner after playing path 3 („L74 ist schwer. Wir brauchen viele Zustände. Es ist unklar, wie die Zustände sinnvoll benannt werden sollten. Welche Zustände sollten final sein.“; „Sollen wir einfach mal die vollständige Zustandstabelle ausfüllen? Und im nächsten Schritt dann aus der gegebenen Tabelle einen Automaten konstruieren?“; answer „Zwei Level, Zeilen automatisch“). Amends PD-079; implemented in [ADR-138](../decisions/ADR-138-state-table-task.md).*
+
+- **New task type „Zustandstabelle“** (state table): the learner fills in the sets of states of a given NFA, one row per set. For each row and each symbol, checkboxes with the states and „Kein Zustand“ (no state) say where the runs are after that symbol; „Ja“ or „Nein“ says whether a Ja-state is in the set. The first row is the start set.
+- **Rows appear by themselves.** „Prüfen“ (check) marks every answered cell „Stimmt“ (right, then locked) or „Stimmt noch nicht“ (not yet right, with a hint what to look at: „Wohin führen die Regeln von A, B mit Lücke? Nimm alle Ziele zusammen.“). Every right cell that reaches a new set adds its row („Neue Zeile: A+B“). The learner never has to find the sets alone, and never sees how many rows there will be. The table is complete when every row is there and every cell is right; that completes the level. Answers and checks are kept across leaving the level and reloading.
+- **New level „Die Zustandstabelle“** in chapter 3 „Umwandeln“ of path 3, right before L74: the table of the NFA for „Das vorletzte Zeichen ist ein Bambus“, with an introduction „Alle Mengen in einer Tabelle“ and the term „Zustandstabelle“ in the glossary. An own word with „Alle Läufe“ stays available to check a row („Zustände: …“).
+- **L74 „Aus Zustandsmengen werden Zustände“** builds the DFA from the **finished** table, shown read-only beside the task as the first view of „Gegebener Automat“ (then „Tabelle“ and „Graph“ of the NFA): every row becomes a state with exactly the name of the row, and a state says Ja if a Ja-state is in its row. The guide follows the rows. This answers the owner's three questions – how many states, what they are called, which ones say Ja – before building starts.
+- **„Level erstellen“** offers „Zustandstabelle“ for acceptor levels (with the automaton of „Ausprobieren“ or a saved project, always several next states, no example words) and, for a build task with an automaton to convert, „Als Zustandstabelle zeigen“ (show as a state table).
+- Path 3 now has 24 levels, 19 of them required; chapter 3 has six levels, one of them a Knobel level.
+
 ## Non-goals for version 1
 
 No cloud synchronization, no multi-user account (local profiles without login per PD-014 are not accounts), no role management, no hidden exam tests, no automatic solvability search for custom levels, no bounded world edges.

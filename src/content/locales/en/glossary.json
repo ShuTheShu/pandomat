@@ -455,6 +455,14 @@
     "text": "The states in which the runs are right now, taken together: for example “A, B”. When converting, it becomes a state “A+B”.",
     "source": "a1ba78f8"
   },
+  "terms/zustandstabelle/term": {
+    "text": "State table",
+    "source": "13a13f76"
+  },
+  "terms/zustandstabelle/text": {
+    "text": "A table with one row per set of states. The table shows which set the runs go to with each symbol, and whether a yes state is in it.",
+    "source": "a0529aed"
+  },
   "terms/umwandeln/term": {
     "text": "Converting",
     "source": "685f5d62"

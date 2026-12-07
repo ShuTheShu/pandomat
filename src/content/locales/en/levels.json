@@ -2272,8 +2272,8 @@
     "source": "e81808c3"
   },
   "levels/L64-finde-einen-lauf/metadata/description": {
-    "text": "This automaton says yes if the second-to-last symbol is a bamboo. A reads and waits. For bamboo, A has two rules. With one it stays in A. With the other it guesses “This is the second-to-last!” and goes to B. From B the last symbol leads to C, the yes state. Because A has two rules for bamboo, there are several runs. At every bamboo in A you choose how it goes on. Find a run that ends in C.",
-    "source": "99007058"
+    "text": "This automaton says yes if the second-to-last symbol is a bamboo. A reads and waits. For bamboo, A has two rules. With one it stays in A. With the other it guesses “This is the second-to-last symbol!” and goes to B. From B the last symbol leads to C, the yes state. Because A has two rules for bamboo, there are several runs. At every bamboo in A you choose how it goes on. Find a run that ends in C.",
+    "source": "9380f735"
   },
   "levels/L64-finde-einen-lauf/metadata/story": {
     "text": "Two ways at a bamboo? I will try one!",
@@ -2631,13 +2631,49 @@
     "text": "You find no word? Then maybe they really always say the same.",
     "source": "835dc048"
   },
+  "levels/L102-die-zustandstabelle/metadata/title": {
+    "text": "The state table",
+    "source": "4828d70c"
+  },
+  "levels/L102-die-zustandstabelle/metadata/description": {
+    "text": "Again the automaton for “The second-to-last symbol is a bamboo”. Fill in its state table. The first row is the set “A”, because that is where the automaton starts. An example: from A with a gap the run stays in A. So for gap you tick only A. Check now and then. For every new set, a row is added. The table is complete when no new set turns up any more.",
+    "source": "afe33148"
+  },
+  "levels/L102-die-zustandstabelle/metadata/story": {
+    "text": "First the table, then the automaton. One thing after the other!",
+    "source": "ecb53d9a"
+  },
+  "levels/L102-die-zustandstabelle/task/program/states/A/name": {
+    "text": "A",
+    "source": "c40bf6cc"
+  },
+  "levels/L102-die-zustandstabelle/task/program/states/B/name": {
+    "text": "B",
+    "source": "c70bfb85"
+  },
+  "levels/L102-die-zustandstabelle/task/program/states/C/name": {
+    "text": "C",
+    "source": "c60bf9f2"
+  },
+  "levels/L102-die-zustandstabelle/hints/0": {
+    "text": "Look at each state of the set on its own: where does its rule lead with this symbol? Then take all targets together.",
+    "source": "b5a7f7c3"
+  },
+  "levels/L102-die-zustandstabelle/hints/1": {
+    "text": "A goes to A with a gap, and to A and to B with a bamboo. B goes to C with every symbol. C has no rule.",
+    "source": "392a53a0"
+  },
+  "levels/L102-die-zustandstabelle/hints/2": {
+    "text": "There are four rows: A, A+B, A+C and A+B+C. A yes state is in it if C is in the set.",
+    "source": "b78503a0"
+  },
   "levels/L74-aus-mengen-werden-zustaende/metadata/title": {
     "text": "Sets of states become states",
     "source": "93d0ccc6"
   },
   "levels/L74-aus-mengen-werden-zustaende/metadata/description": {
-    "text": "Beside the task stands the automaton for “The second-to-last symbol is a bamboo”. Build an automaton with only one rule per symbol that says the same for every word. Each set of states becomes a state. The guide shows you how.",
-    "source": "14f5cd8d"
+    "text": "Beside the task stands the complete state table for “The second-to-last symbol is a bamboo”. Build an automaton from it with only one rule per symbol. Each row becomes a state with the name of the row. A state says yes if there is a yes state in its row. The guide shows you how.",
+    "source": "b9fde3b7"
   },
   "levels/L74-aus-mengen-werden-zustaende/metadata/story": {
     "text": "A and B at once? Then my state is simply called “A+B”!",
@@ -2656,36 +2692,36 @@
     "source": "c60bf9f2"
   },
   "levels/L74-aus-mengen-werden-zustaende/guide/steps/0/text": {
-    "text": "The automaton starts in A. Your first state stands for the set “A”. Name it “A”.",
-    "source": "c5f49e41"
+    "text": "The first row of the state table is called “A”. Name your first state “A”.",
+    "source": "5f59ff7b"
   },
   "levels/L74-aus-mengen-werden-zustaende/guide/steps/0/done/name": {
     "text": "A",
     "source": "c40bf6cc"
   },
   "levels/L74-aus-mengen-werden-zustaende/guide/steps/1/text": {
-    "text": "From A with a gap the runs stay in A. Choose “A” for gap.",
-    "source": "f7401257"
+    "text": "In row A, “A” stands at gap. Choose “A” for gap.",
+    "source": "83eef061"
   },
   "levels/L74-aus-mengen-werden-zustaende/guide/steps/2/text": {
-    "text": "From A with a bamboo the runs are in A and in B. Choose “+ New state” for bamboo.",
-    "source": "1017517e"
+    "text": "At bamboo stands “A+B”. This state does not exist yet. Choose “+ New state”.",
+    "source": "1ca893d5"
   },
   "levels/L74-aus-mengen-werden-zustaende/guide/steps/3/text": {
-    "text": "Name the new state “A+B”.",
-    "source": "2072a27a"
+    "text": "Name it “A+B”, just like the row.",
+    "source": "90639b2a"
   },
   "levels/L74-aus-mengen-werden-zustaende/guide/steps/3/done/name": {
     "text": "A+B",
     "source": "9660c2a5"
   },
   "levels/L74-aus-mengen-werden-zustaende/guide/steps/4/text": {
-    "text": "In A no run is in the yes state C. Choose “No” at the end of the word of A.",
-    "source": "098cce33"
+    "text": "There is no yes state in row A. Choose “No” at the end of the word of A.",
+    "source": "7f25c215"
   },
   "levels/L74-aus-mengen-werden-zustaende/guide/steps/5/text": {
-    "text": "From A+B with a gap: A goes to A, B goes to C. That is “A+C”. Choose “+ New state”.",
-    "source": "229e30d2"
+    "text": "Now row A+B. At gap stands “A+C”. Choose “+ New state”.",
+    "source": "909a040a"
   },
   "levels/L74-aus-mengen-werden-zustaende/guide/steps/6/text": {
     "text": "Name it “A+C”.",
@@ -2696,60 +2732,60 @@
     "source": "9560c112"
   },
   "levels/L74-aus-mengen-werden-zustaende/guide/steps/7/text": {
-    "text": "From A+B with a bamboo: A goes to A and B, B to C. Choose “+ New state”.",
-    "source": "6892cb95"
+    "text": "At bamboo stands “A+B+C”. Choose “+ New state”.",
+    "source": "5b4d69c2"
   },
   "levels/L74-aus-mengen-werden-zustaende/guide/steps/8/text": {
-    "text": "That is the set “A+B+C”. Name the state so.",
-    "source": "7e18041b"
+    "text": "Name it “A+B+C”.",
+    "source": "cc1c9776"
   },
   "levels/L74-aus-mengen-werden-zustaende/guide/steps/8/done/name": {
     "text": "A+B+C",
     "source": "a283db6b"
   },
   "levels/L74-aus-mengen-werden-zustaende/guide/steps/9/text": {
-    "text": "In A+B no run is in C either. Choose “No” at the end of the word.",
-    "source": "7df54be9"
+    "text": "There is no yes state in row A+B either. Choose “No” at the end of the word.",
+    "source": "5fd711f9"
   },
   "levels/L74-aus-mengen-werden-zustaende/guide/steps/10/text": {
-    "text": "From A+C with a gap: A goes to A, C has no rule. What is left is “A”.",
-    "source": "34ec41de"
+    "text": "Row A+C: at gap stands “A”. Choose “A”.",
+    "source": "f990c968"
   },
   "levels/L74-aus-mengen-werden-zustaende/guide/steps/11/text": {
-    "text": "From A+C with a bamboo the runs are in A and B again. Choose “A+B”.",
-    "source": "71e2c210"
+    "text": "At bamboo stands “A+B”. Choose “A+B”.",
+    "source": "67e09ddf"
   },
   "levels/L74-aus-mengen-werden-zustaende/guide/steps/12/text": {
-    "text": "In A+C one run is in the yes state C. Choose “Yes” at the end of the word.",
-    "source": "24934d17"
+    "text": "There is a yes state in row A+C. Choose “Yes” at the end of the word.",
+    "source": "ca0022c5"
   },
   "levels/L74-aus-mengen-werden-zustaende/guide/steps/13/text": {
-    "text": "From A+B+C with a gap: A to A, B to C, C drops out. Choose “A+C”.",
-    "source": "4e2d259f"
+    "text": "The last row A+B+C: at gap stands “A+C”. Choose “A+C”.",
+    "source": "c60cb9ab"
   },
   "levels/L74-aus-mengen-werden-zustaende/guide/steps/14/text": {
-    "text": "From A+B+C with a bamboo: A to A and B, B to C. Choose “A+B+C”.",
-    "source": "b389a478"
+    "text": "At bamboo stands “A+B+C”. Choose “A+B+C”.",
+    "source": "32a3b253"
   },
   "levels/L74-aus-mengen-werden-zustaende/guide/steps/15/text": {
-    "text": "A+B+C contains C too. Choose “Yes” at the end of the word.",
-    "source": "5996ee00"
+    "text": "There is a yes state in row A+B+C too. Choose “Yes” at the end of the word.",
+    "source": "469d2929"
   },
   "levels/L74-aus-mengen-werden-zustaende/guide/steps/16/text": {
     "text": "Test your automaton. It says the same as the given one for every word.",
     "source": "489c6d6b"
   },
   "levels/L74-aus-mengen-werden-zustaende/hints/0": {
-    "text": "Start with the set “A”. Where do the runs from A go with a gap and with a bamboo?",
-    "source": "7801b0a3"
+    "text": "Each row of the state table becomes a state. Name it exactly like the row.",
+    "source": "900950f2"
   },
   "levels/L74-aus-mengen-werden-zustaende/hints/1": {
-    "text": "Each new set becomes a new state: “A+B”, “A+C” and “A+B+C”.",
-    "source": "e70aa28a"
+    "text": "The columns “With gap” and “With bamboo” say where the rule of the state goes.",
+    "source": "1f8cb89c"
   },
   "levels/L74-aus-mengen-werden-zustaende/hints/2": {
-    "text": "A set with C is a yes state. All others say No at the end of the word.",
-    "source": "90ffebed"
+    "text": "If “Yes state in it?” says Yes, the state says yes at the end of the word.",
+    "source": "a7d1332f"
   },
   "levels/L75-selbst-umwandeln/metadata/title": {
     "text": "Convert it yourself",

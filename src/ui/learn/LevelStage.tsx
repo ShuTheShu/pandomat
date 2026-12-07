@@ -27,6 +27,7 @@ import { actionErrorText, unmetGoalTexts, type PlacedText } from './criteria'
 import { Placed } from './Placed'
 import { DirectPlay } from './DirectPlay'
 import { actionsAvailableAt } from '../../state/learn-path'
+import { StateTableCard } from './StateTable'
 import { WordList } from './WordList'
 import { QuestionCard } from './QuestionCard'
 import { DistinguishPane } from './DistinguishPane'
@@ -403,6 +404,7 @@ export function LevelStage({ level, session, program, simulation, onDebug, quest
           }}
         />
       )}
+      {type === 'stateTable' && <StateTableCard level={level} session={session} />}
       {type === 'distinguish' ? (
         <DistinguishPane level={level} session={session} />
       ) : spec === undefined ? (

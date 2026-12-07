@@ -70,9 +70,9 @@
       "$ref": "automaton-v1.schema.json"
     },
     "answers": {
-      "description": "„Was passiert?“: the learner's answers by question id (ADR-098).",
+      "description": "„Was passiert?“: the learner's answers by question id (ADR-098); „Zustandstabelle“: the cells by cell id (PD-083).",
       "type": "object",
-      "maxProperties": 10,
+      "maxProperties": 64,
       "propertyNames": {
         "$ref": "common-v1.schema.json#/$defs/id"
       },

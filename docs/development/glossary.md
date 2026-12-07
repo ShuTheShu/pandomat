@@ -94,6 +94,7 @@ Binding mapping between the English terms used in the documentation, the German 
 | run view | Selbst wählen / Alle Läufe | `RunView` `'choose'` / `'all'`, `acceptor.runView`, `setRunView`, `choose` | display of one run or of all runs; switching starts over (PD-079); `acceptor.tryRuns` opens the debugger while answering, in the start view only |
 | given automaton | Gegebener Automat | `acceptor.given`, `givenContextOf`, `createGivenAutomaton`, `GivenAutomaton` | the automaton to convert, read-only below the task (PD-079, chapters 3 and 5 of path 3) |
 | set of states, converting | Zustandsmenge, Umwandeln | DFA states named „A+B“; guide checks `stateName`, `symbolTarget`, `accepting` | each set of states of an NFA becomes one state of a DFA (PD-079) |
+| state table | Zustandstabelle | `StateTable`, task `stateTable`, `acceptor.givenTable`, answer ids `r{row}-{symbol}` / `r{row}-end` | one row per reachable set of states: the set after each symbol and whether a Ja-state is in it – the subset construction by hand (PD-083) |
 | table of runs | Lauf-Tabelle | `RunTable`, `allRuns`, `triedRows` | one row per run, one column per symbol read |
 | find a run | Lauf finden | `task.type: 'findRun'`, `foundRuns` | a chosen run to Ja per word (PD-079) |
 | pattern | Muster („Regulärer Ausdruck“ only in „Mehr dazu“) | `pattern` (stored letters `L`, `B`, `W` and `\| * ( )`), `PatternNode`, `parsePattern`, `patternTokens` | a short description of a language for acceptors (PD-081, ADR-136) |

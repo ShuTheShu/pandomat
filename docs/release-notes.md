@@ -4,11 +4,14 @@ The app is in German and, since PD-066, in English. UI labels are quoted exactly
 
 ## Unreleased
 
-### Path 3: clearer start into several runs (2026-12-07)
+### Path 3: clearer start into several runs, and the state table (2026-12-07)
 - **„Finde einen Lauf zum Ja“ (L64)** has one word and a step-by-step guide: where the debugger asks, why B fits only at the second-to-last symbol, and how „Schritt zurück“ helps. The task says what each state does (PD-082).
 - **Found runs are kept.** Before, „Lauf zum Ja gefunden“ was lost when the app reloaded – on the iPhone this happens often between two words – and the level did not complete although every word was found.
 - **„In welchen Zuständen?“ (L67)** asks four questions instead of eight.
 - A guide that only reads along now ends with „Das war die Anleitung. Jetzt bist du dran!“ instead of saying that you built a program.
+- **New level „Die Zustandstabelle“** (the state table, PD-083) right before „Aus Zustandsmengen werden Zustände“: you fill in where the runs are after Lücke and after Bambus, one row per set of states, and whether a Ja-state is in the set. „Prüfen“ marks each cell and adds a row for every new set you reached („Neue Zeile: A+B“), until the table is complete.
+- **„Aus Zustandsmengen werden Zustände“ (L74)** then shows the finished table beside the task: each row becomes a state with the name of its row, and it says Ja if its row says Ja. The guide follows the rows. Path 3 now has 24 levels.
+- **„Level erstellen“** offers the task „Zustandstabelle“ for own acceptor levels, and can show the automaton to convert as its state table. „Lauf finden“ can now take its automaton from a saved project too.
 
 ### iPhone: layout and new versions (2026-12-06)
 - **The start page and the settings fit the iPhone again.** Safari sized them by „Dein Panda“ with all nine outfits in one row, so the page was wider than the screen and iOS zoomed it out; the header covered only part of the width. Now the outfits wrap as on other phones.

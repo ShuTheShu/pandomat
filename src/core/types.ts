@@ -170,6 +170,11 @@ export interface AcceptorSpec {
    */
   readonly given?: Automaton
   /**
+   * The given automaton is shown as its filled „Zustandstabelle“ (PD-083): one row per set of
+   * states, the row names „A+B“ as the states to build. Needs `given`.
+   */
+  readonly givenTable?: true
+  /**
    * „Muster schreiben“ (PD-081): the learner writes a pattern instead of building an automaton; this
    * is the reference pattern (stored letters, `pattern.ts`). The learner's pattern must fit exactly
    * the same words – the whole language, not only the example words. Needs „Ohne Falle“ and several
@@ -286,6 +291,11 @@ export type LevelTask =
     }
   /** „Lauf finden“ (PD-079): choose a run of the given NFA that ends in a Ja-state, for every word. */
   | { readonly type: 'findRun'; readonly program: Automaton }
+  /**
+   * „Zustandstabelle“ (PD-083): fill in the sets of states of the given NFA, one row per set, until
+   * the table is complete; new rows appear for the sets the correct cells reach.
+   */
+  | { readonly type: 'stateTable'; readonly program: Automaton }
 
 export type TaskType = 'build' | LevelTask['type']
 /** A level without `task` is built from a program (today's levels). */

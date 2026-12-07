@@ -776,7 +776,8 @@
         "belongs": "Gehört das Wort zur Sprache?",
         "statesAfter": "In welchen Zuständen sind die Läufe?",
         "runCount": "Wie viele Läufe gibt es?"
-      }
+      },
+      "stateTable": "Zustandstabelle (die Zustandsmengen eines Automaten eintragen)"
     },
     "pattern": {
       "role": "Muster",
@@ -793,7 +794,9 @@
       "letters": "Buchstaben: B Bambus, L Lücke, | oder, * beliebig oft, ( und ) Klammern.",
       "lettersColours": "Buchstaben: L Lücke, B grün, W golden, | oder, * beliebig oft, ( und ) Klammern.",
       "unknown": "Im Muster gehen nur diese Buchstaben und Zeichen."
-    }
+    },
+    "givenTable": "Als Zustandstabelle zeigen",
+    "givenTableNote": "Neben der Aufgabe steht dann zuerst die fertige Zustandstabelle des gegebenen Automaten."
   },
   "learn": {
     "heading": "Lernen",
@@ -1630,7 +1633,8 @@
       "complete": "Ergänze das Programm",
       "continue": "Baue weiter",
       "distinguish": "Gleich oder verschieden?",
-      "findRun": "Lauf finden"
+      "findRun": "Lauf finden",
+      "stateTable": "Zustandstabelle"
     },
     "banner": {
       "fix": "Dieses Programm hat einen Fehler. Finde ihn und repariere ihn!",
@@ -1739,7 +1743,9 @@
   "given": {
     "heading": "Gegebener Automat",
     "note": "Nur zum Lesen. Dein Automat soll bei jedem Wort dasselbe sagen.",
-    "views": "Darstellung des gegebenen Automaten"
+    "views": "Darstellung des gegebenen Automaten",
+    "tableView": "Zustandstabelle",
+    "tableNote": "Jede Zeile wird ein Zustand mit genau diesem Namen. Ein Zustand sagt Ja, wenn in seiner Zeile ein Ja-Zustand ist."
   },
   "runs": {
     "and": "{first} und {last}",
@@ -1868,5 +1874,28 @@
       "buildNote": "Baut aus dem Muster einen Automaten mit Sprüngen, Baustein für Baustein, und öffnet ihn als neues Projekt.",
       "builtTitle": "Automat aus Muster {pattern}"
     }
+  },
+  "stateTable": {
+    "heading": "Zustandstabelle",
+    "intro": "Jede Zeile ist eine Zustandsmenge. Kreuz an, in welchen Zuständen die Läufe nach Lücke und nach Bambus sind. Sag dazu, ob ein Ja-Zustand in der Menge ist. Dann prüfe.",
+    "newRows": "Für jede neue Menge kommt beim Prüfen eine Zeile dazu.",
+    "setColumn": "Zustandsmenge",
+    "symbolColumn": "Mit {symbol}",
+    "endColumn": "Ja-Zustand dabei?",
+    "row": "Zeile {name}",
+    "cell": "Von {row} mit {symbol}",
+    "end": "Ist in {row} ein Ja-Zustand?",
+    "yes": "Ja",
+    "no": "Nein",
+    "check": "Prüfen",
+    "right": "Stimmt",
+    "wrongCell": "Stimmt noch nicht. Wohin führen die Regeln von {states} mit {symbol}? Nimm alle Ziele zusammen.",
+    "wrongCellNone": "Stimmt noch nicht. Ohne Zustand gibt es auch keine Regel.",
+    "wrongEnd": "Stimmt noch nicht. Schau nach, ob einer von {states} ein Ja-Zustand ist.",
+    "added": "Neue Zeile: {names}",
+    "complete": "Die Tabelle ist fertig. Jede Zustandsmenge hat ihre Zeile.",
+    "tryWord": "Zum Nachprüfen: Probier unten ein eigenes Wort mit „Alle Läufe“. Die Zeile „Zustände“ zeigt die Menge nach jedem Zeichen.",
+    "summaryDone": "Die Tabelle ist fertig.",
+    "summaryOpen": "Die Tabelle ist noch nicht fertig. Prüfe, bis keine neue Zeile mehr dazukommt."
   }
 }

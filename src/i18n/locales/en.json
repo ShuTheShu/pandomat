@@ -776,7 +776,8 @@
         "belongs": "Does the word belong to the language?",
         "statesAfter": "Which states are the runs in?",
         "runCount": "How many runs are there?"
-      }
+      },
+      "stateTable": "State table (fill in the sets of states of an automaton)"
     },
     "pattern": {
       "role": "Pattern",
@@ -793,7 +794,9 @@
       "letters": "Letters: B bamboo, L gap, | or, * any number of times, ( and ) brackets.",
       "lettersColours": "Letters: L gap, B green, W golden, | or, * any number of times, ( and ) brackets.",
       "unknown": "A pattern takes only these letters and signs."
-    }
+    },
+    "givenTable": "Show as a state table",
+    "givenTableNote": "Beside the task, the finished state table of the given automaton then comes first."
   },
   "learn": {
     "heading": "Learn",
@@ -1630,7 +1633,8 @@
       "complete": "Complete the program",
       "continue": "Keep building",
       "distinguish": "Same or different?",
-      "findRun": "Find a run"
+      "findRun": "Find a run",
+      "stateTable": "State table"
     },
     "banner": {
       "fix": "This program has a bug. Find it and fix it!",
@@ -1739,7 +1743,9 @@
   "given": {
     "heading": "Given automaton",
     "note": "Read only. Your automaton should say the same for every word.",
-    "views": "View of the given automaton"
+    "views": "View of the given automaton",
+    "tableView": "State table",
+    "tableNote": "Each row becomes a state with exactly this name. A state says yes if its row has a yes state."
   },
   "runs": {
     "and": "{first} and {last}",
@@ -1868,5 +1874,28 @@
       "buildNote": "Builds an automaton with jumps from the pattern, block by block, and opens it as a new project.",
       "builtTitle": "Automaton from pattern {pattern}"
     }
+  },
+  "stateTable": {
+    "heading": "State table",
+    "intro": "Each row is a set of states. Tick the states the runs are in after gap and after bamboo. Also say whether a yes state is in the set. Then check.",
+    "newRows": "For every new set, checking adds a row.",
+    "setColumn": "Set of states",
+    "symbolColumn": "With {symbol}",
+    "endColumn": "Yes state in it?",
+    "row": "Row {name}",
+    "cell": "From {row} with {symbol}",
+    "end": "Is there a yes state in {row}?",
+    "yes": "Yes",
+    "no": "No",
+    "check": "Check",
+    "right": "Right",
+    "wrongCell": "Not right yet. Where do the rules of {states} lead with {symbol}? Take all their targets together.",
+    "wrongCellNone": "Not right yet. Without a state there is no rule either.",
+    "wrongEnd": "Not right yet. Look whether one of {states} is a yes state.",
+    "added": "New row: {names}",
+    "complete": "The table is complete. Every set of states has its row.",
+    "tryWord": "To check: try a word of your own below with “All runs”. The line “States” shows the set after every symbol.",
+    "summaryDone": "The table is complete.",
+    "summaryOpen": "The table is not complete yet. Check until no new row is added."
   }
 }

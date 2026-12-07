@@ -12,6 +12,7 @@ import {
   setDistinguishName,
   setFromLevel,
   setGiven,
+  setGivenTable,
   setLocks,
   setMaxStates,
   setOfferSplit,
@@ -62,6 +63,7 @@ const CHOICE_TEXT = {
   predict: 'levelEditor.task.predict',
   distinguish: 'levelEditor.task.distinguish',
   findRun: 'levelEditor.task.findRun',
+  stateTable: 'levelEditor.task.stateTable',
 } as const satisfies Record<TaskChoice, MessageKey>
 
 const EDIT_KIND_TEXT = {
@@ -119,7 +121,7 @@ export function TaskEditor({ level, edit, tryOutProgram }: Props) {
     'complete',
     'continue',
     'predict',
-    ...(acceptor ? (['distinguish', 'findRun'] as const) : []),
+    ...(acceptor ? (['distinguish', 'findRun', 'stateTable'] as const) : []),
   ]
   const set = (fn: (l: Level) => Level) => {
     edit((l) => done(fn(l)))
@@ -205,6 +207,16 @@ export function TaskEditor({ level, edit, tryOutProgram }: Props) {
         </>
       )}
       {level.task?.type === 'distinguish' && <Distinguish level={level} set={set} />}
+      {(level.task?.type === 'findRun' || level.task?.type === 'stateTable') && (
+        <ProgramPicker
+          level={level}
+          label={t('levelEditor.task.givenProgram')}
+          program={level.task.program}
+          onPick={(a) => {
+            set((l) => setTaskProgram(l, a))
+          }}
+        />
+      )}
     </section>
   )
 }
@@ -276,6 +288,22 @@ function Given({ level, set }: { readonly level: Level; readonly set: (fn: (l: L
           set((l) => setGiven(l, a))
         }}
       />
+      {given !== undefined && (
+        <label className="check-chip">
+          <input
+            type="checkbox"
+            checked={level.acceptor?.givenTable === true}
+            onChange={(e) => {
+              const on = e.target.checked
+              set((l) => setGivenTable(l, on))
+            }}
+          />
+          <span>{t('levelEditor.givenTable')}</span>
+        </label>
+      )}
+      {given !== undefined && level.acceptor?.givenTable === true && (
+        <p className="muted">{t('levelEditor.givenTableNote')}</p>
+      )}
       {given === undefined ? (
         <p className="muted">{t('levelEditor.task.givenNone')}</p>
       ) : (

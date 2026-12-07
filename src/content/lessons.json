@@ -1851,10 +1851,7 @@
           ],
           "figure": {
             "kind": "beds",
-            "words": [
-              ["none", "pink", "none"],
-              ["pink", "pink", "none"]
-            ]
+            "words": [["pink", "pink", "none"]]
           }
         }
       ]
@@ -2025,9 +2022,9 @@
       ]
     },
     {
-      "levelId": "L74-aus-mengen-werden-zustaende",
-      "title": "Eine Menge, ein Zustand",
-      "lead": "Du kennst die Zeile „Zustände“ der Lauf-Tabelle. Aus ihr wird jetzt ein Automat.",
+      "levelId": "L102-die-zustandstabelle",
+      "title": "Alle Mengen in einer Tabelle",
+      "lead": "Du kennst die Zeile „Zustände“ der Lauf-Tabelle. Jetzt sammelst du alle Mengen in einer Tabelle.",
       "sections": [
         {
           "heading": "Die Zustände der Läufe",
@@ -2113,12 +2110,28 @@
           }
         },
         {
+          "heading": "Eine Zeile pro Menge",
+          "terms": ["zustandstabelle"],
+          "paragraphs": [
+            "Jede Menge bekommt eine Zeile. Die Zeile für „A, B“ heißt kurz „A+B“. Daneben steht, wohin die Läufe mit Lücke und mit Bambus gehen.",
+            "Geht es zu einer neuen Menge, bekommt auch sie eine Zeile. Gibt es keine neue Menge mehr, ist die Tabelle fertig.",
+            "Die letzte Spalte sagt: Ist ein Ja-Zustand in der Menge?"
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L74-aus-mengen-werden-zustaende",
+      "title": "Eine Menge, ein Zustand",
+      "lead": "Die Zustandstabelle ist fertig. Aus ihr wird jetzt ein Automat.",
+      "sections": [
+        {
           "heading": "Jede Menge wird ein Zustand",
           "terms": ["umwandeln"],
           "paragraphs": [
-            "Für jede Menge baust du einen Zustand. Der Zustand „A+B“ heißt: Die Läufe sind in A oder in B.",
-            "Von einer Menge geht es bei jedem Zeichen zu genau einer neuen Menge. So hat jedes Zeichen nur eine Regel.",
-            "Ein Zustand sagt Ja, wenn seine Menge einen Ja-Zustand enthält."
+            "Jede Zeile der Tabelle wird ein Zustand mit genau diesem Namen. Der Zustand „A+B“ heißt: Die Läufe sind in A und in B.",
+            "Von einer Menge geht es bei jedem Zeichen zu genau einer Menge. So hat jedes Zeichen nur eine Regel.",
+            "Ein Zustand sagt Ja, wenn in seiner Zeile ein Ja-Zustand dabei ist."
           ]
         }
       ]

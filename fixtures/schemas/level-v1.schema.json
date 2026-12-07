@@ -172,7 +172,7 @@
       "additionalProperties": false
     },
     "task": {
-      "description": "Missing: build a program. predict: „Was passiert?“ questions about a given program; distinguish: „Gleich oder verschieden?“ with two acceptors (PD-034, ADR-098, ADR-099, ADR-100); findRun: „Lauf finden“, choose a run of a given NFA that ends in a Ja-state (PD-079).",
+      "description": "Missing: build a program. predict: „Was passiert?“ questions about a given program; distinguish: „Gleich oder verschieden?“ with two acceptors (PD-034, ADR-098, ADR-099, ADR-100); findRun: „Lauf finden“, choose a run of a given NFA that ends in a Ja-state (PD-079); stateTable: fill in the state table of a given NFA (PD-083).",
       "oneOf": [
         {
           "type": "object",
@@ -287,6 +287,22 @@
           "properties": {
             "type": {
               "const": "findRun"
+            },
+            "program": {
+              "$ref": "automaton-v1.schema.json"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "program"
+          ],
+          "properties": {
+            "type": {
+              "const": "stateTable"
             },
             "program": {
               "$ref": "automaton-v1.schema.json"
@@ -508,6 +524,10 @@
         "given": {
           "description": "An automaton shown read-only beside the task (the conversions, PD-079); it may use several next states and jumps.",
           "$ref": "automaton-v1.schema.json"
+        },
+        "givenTable": {
+          "description": "Show the given automaton as its filled state table (PD-083), one row per set of states. Needs given.",
+          "const": true
         },
         "writePattern": {
           "description": "„Muster schreiben“ (PD-081): the reference pattern; the learner writes a pattern that fits exactly the same words. Needs nondeterminism nextStates (the rules of the position automaton).",

@@ -3,6 +3,7 @@
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import references from '../../../fixtures/levels/seed-reference-automata.json'
+import { stateTable, tableAnswers } from '../../core/state-table'
 import type { Automaton, Level, TestCase, World } from '../../core/types'
 import { createDocumentHistory } from '../../state/document-history'
 import { findLevel, solvability } from '../../state/level-library'
@@ -249,5 +250,19 @@ describe('other kinds of levels (PD-012, PD-034)', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Level geschafft!')
     // Given programs are not reference solutions.
     expect(screen.queryByRole('button', { name: 'Als Referenzlösung übernehmen' })).toBeNull()
+  })
+  it('a „Zustandstabelle“ counts as done once the whole table is right (PD-083)', () => {
+    const level = findLevel(levelLibrary().getState(), 'L102-die-zustandstabelle')!.level
+    if (level.task?.type !== 'stateTable') throw new Error('L102 is a state table')
+    const table = stateTable(level.task.program, ['none', 'pink'])!
+    const s = renderSummary(level, true)
+    expect(summary()).toHaveTextContent('Die Tabelle ist noch nicht fertig.')
+    expect(screen.queryByText(/von 0 Wörtern/)).toBeNull()
+    act(() => {
+      for (const [id, answer] of tableAnswers(table)) s.session.getState().setAnswer(id, answer)
+      s.session.getState().checkTable()
+    })
+    expect(summary()).toHaveTextContent('Die Tabelle ist fertig.')
+    expect(screen.getByRole('status')).toHaveTextContent('Level geschafft!')
   })
 })

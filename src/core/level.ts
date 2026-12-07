@@ -1,4 +1,5 @@
 // Level validation and success criteria (level-and-project-model.md §2, PD-005, diagnostics §5).
+import { stateTable } from './state-table'
 import { normalizeAlphabet, trapOfStage, wordKey, wordWorld, type AcceptorContext } from './acceptor'
 import {
   automatonStructureErrors,
@@ -168,8 +169,9 @@ function acceptorLevelDiagnostics(level: Level, spec: AcceptorSpec): ValidationR
       }),
     )
   }
-  // A distinguish level has no example words: the learner finds the word (PD-034).
-  if (spec.words.length === 0 && taskType(level) !== 'distinguish')
+  // A distinguish level has no example words: the learner finds the word (PD-034); a state table
+  // replaces them (PD-083).
+  if (spec.words.length === 0 && taskType(level) !== 'distinguish' && taskType(level) !== 'stateTable')
     errors.push(error('NO_MAIN_TEST_CASE', levelTarget))
   const ids = new Set<string>()
   const words = new Set<string>()
@@ -200,6 +202,12 @@ function acceptorLevelDiagnostics(level: Level, spec: AcceptorSpec): ValidationR
     (spec.tryRuns !== undefined && (!nondeterministic || taskType(level) !== 'predict'))
   )
     errors.push(error('ACCEPTOR_SPEC_MISMATCH', levelTarget))
+  // The table of the given automaton needs the automaton and has to fit on a screen (PD-083).
+  if (
+    spec.givenTable !== undefined &&
+    (spec.given === undefined || stateTable(spec.given, alphabet) === undefined)
+  )
+    errors.push(error('TASK_SPEC_MISMATCH', levelTarget, { part: 'givenTable' }))
   if (spec.given !== undefined) {
     const context = givenContextOf(level)
     const first = isAcceptor(spec.given) ? validateAutomaton(spec.given, context).errors[0] : undefined
@@ -380,6 +388,21 @@ function taskDiagnostics(level: Level): Diagnostic[] {
       words.some((w) => w.expected !== 'accept' || nfaVerdict(task.program, w.word) !== 'accept')
     )
       errors.push(mismatch('words'))
+  }
+  if (task?.type === 'stateTable') {
+    // „Zustandstabelle“ (PD-083): a nondeterministic program whose table fits on a screen; no
+    // example words (the table replaces them).
+    if (levelMode(level) !== 'acceptor' || level.acceptor?.nondeterminism === undefined)
+      errors.push(mismatch('mode'))
+    const programErrors = givenProgramErrors(level, 'program', task.program, true)
+    errors.push(...programErrors)
+    if ((level.acceptor?.words.length ?? 0) > 0) errors.push(mismatch('words'))
+    if (
+      programErrors.length === 0 &&
+      level.acceptor !== undefined &&
+      stateTable(task.program, level.acceptor.alphabet) === undefined
+    )
+      errors.push(mismatch('tableSize'))
   }
   return errors
 }

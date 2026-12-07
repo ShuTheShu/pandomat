@@ -2,15 +2,26 @@
 // path 3 show it below the task, with its own switch between table and graph.
 import { useId, useState } from 'react'
 import type { Level } from '../../core/types'
-import { t } from '../../i18n'
+import { t, type MessageKey } from '../../i18n'
 import { createGivenAutomaton } from '../../state/given-automaton'
 import { ruleViewsAt } from '../../state/learn-path'
 import { ProgramPane } from '../program/ProgramPane'
+import { StateTableView } from './StateTable'
 import '../styles/task-types.css'
+
+const VIEW_TEXT = {
+  states: 'given.tableView',
+  table: 'sandbox.view.table',
+  graph: 'sandbox.view.graph',
+} as const satisfies Record<GivenView, MessageKey>
+
+type GivenView = 'states' | 'table' | 'graph'
 
 export function GivenAutomaton({ level }: { readonly level: Level }) {
   const [stores] = useState(() => createGivenAutomaton(level))
-  const [view, setView] = useState<'table' | 'graph'>('table')
+  // With `givenTable` (PD-083) the filled state table comes first; the automaton stays one click away.
+  const withTable = level.acceptor?.givenTable === true
+  const [view, setView] = useState<GivenView>(withTable ? 'states' : 'table')
   const headingId = useId()
   if (stores === undefined) return null
   return (
@@ -18,7 +29,7 @@ export function GivenAutomaton({ level }: { readonly level: Level }) {
       <h2 id={headingId}>{t('given.heading')}</h2>
       <p className="muted">{t('given.note')}</p>
       <div className="given-views" role="group" aria-label={t('given.views')}>
-        {(['table', 'graph'] as const).map((v) => (
+        {(withTable ? (['states', 'table', 'graph'] as const) : (['table', 'graph'] as const)).map((v) => (
           <button
             key={v}
             type="button"
@@ -28,17 +39,24 @@ export function GivenAutomaton({ level }: { readonly level: Level }) {
               setView(v)
             }}
           >
-            {t(v === 'table' ? 'sandbox.view.table' : 'sandbox.view.graph')}
+            {t(VIEW_TEXT[v])}
           </button>
         ))}
       </div>
-      <ProgramPane
-        store={stores.program}
-        simulation={stores.simulation}
-        view={view}
-        example
-        views={ruleViewsAt(level.id)}
-      />
+      {view === 'states' && level.acceptor?.given !== undefined ? (
+        <>
+          <p>{t('given.tableNote')}</p>
+          <StateTableView program={level.acceptor.given} alphabet={level.acceptor.alphabet} />
+        </>
+      ) : (
+        <ProgramPane
+          store={stores.program}
+          simulation={stores.simulation}
+          view={view === 'graph' ? 'graph' : 'table'}
+          example
+          views={ruleViewsAt(level.id)}
+        />
+      )}
     </section>
   )
 }

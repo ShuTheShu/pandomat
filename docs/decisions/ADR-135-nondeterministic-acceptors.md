@@ -44,3 +44,4 @@ PD-079 adds NFAs and ε-NFAs for acceptors in a third learning path: several rul
 - 2026-12-06: written with PD-079 after the concept `docs/concepts/nondeterministic-and-epsilon-automata.md` and its mock-up.
 - 2026-12-06: amended by [ADR-136](ADR-136-patterns.md) (PD-081): the position automaton of a pattern is a nondeterministic acceptor without jumps; its set of states is the set of lit tiles.
 - 2026-12-07 (PD-082): found runs are saved in the level project (`foundRuns`); before, they lived only as long as the page, and a reload between two words left the level open.
+- 2026-12-07: amended by [ADR-138](ADR-138-state-table-task.md) (PD-083): the task type `stateTable` and `acceptor.givenTable`; `setTaskProgram` now also replaces the program of `findRun`, which had no program picker before.

@@ -22,6 +22,7 @@ import {
   setDistinguishName,
   setFromLevel,
   setGiven,
+  setGivenTable,
   setHints,
   setLanguageNotation,
   setLevelKind,
@@ -676,6 +677,39 @@ describe('acceptor levels with several runs (PD-079)', () => {
     expect(given.acceptor?.given).toBe(nfa)
     expect(validateLevel(given).errors).toEqual([])
     expect(setGiven(given, undefined).acceptor).toEqual(strict.acceptor)
+  })
+
+  it('„Zustandstabelle“ has several runs and no example words; its program can be replaced (PD-083)', () => {
+    const table = setTaskChoice(words, 'stateTable', nfa)
+    expect(table.task).toEqual({ type: 'stateTable', program: nfa })
+    expect(table.acceptor).toMatchObject({ words: [], nondeterminism: 'nextStates', stage: 'classic' })
+    expect(validateLevel(table).errors).toEqual([])
+    expect(setNondeterminism(table, undefined)).toBe(table)
+    // From „Lauf finden“ the given program is kept, and back to building it goes away.
+    const fromFind = setTaskChoice(
+      setTaskChoice(words, 'findRun', nfa),
+      'stateTable',
+      strict.acceptor?.given ?? nfa,
+    )
+    expect(fromFind.task).toEqual({ type: 'stateTable', program: nfa })
+    const other = { ...nfa, states: nfa.states.map((st) => ({ ...st, name: `${st.name}!` })) }
+    expect(setTaskProgram(table, other).task).toEqual({ type: 'stateTable', program: other })
+    expect(setTaskProgram(setTaskChoice(words, 'findRun', nfa), other).task).toEqual({
+      type: 'findRun',
+      program: other,
+    })
+    expect(setTaskChoice(table, 'build', nfa).task).toBeUndefined()
+  })
+
+  it('the given automaton can stand beside the task as its state table, and goes with it (PD-083)', () => {
+    const given = setGiven(strict, nfa)
+    const table = setGivenTable(given, true)
+    expect(table.acceptor?.givenTable).toBe(true)
+    expect(validateLevel(table).errors).toEqual([])
+    expect(setGivenTable(table, false).acceptor).toEqual(given.acceptor)
+    // Without a given automaton there is no table.
+    expect(setGivenTable(strict, true).acceptor).toEqual(strict.acceptor)
+    expect(setGiven(table, undefined).acceptor).toEqual(strict.acceptor)
   })
 })
 
