@@ -19,7 +19,7 @@ import {
   type ChoiceMistake,
   type RunChoice,
 } from '../core/run-entry'
-import { stateTable, tableProgress } from '../core/state-table'
+import { taskTable, taskTableProgress } from '../core/state-table'
 import type { Diagnostic } from '../core/diagnostics'
 import {
   acceptorContextOf,
@@ -478,12 +478,6 @@ export function createLevelSession(
   const distinguish = type === 'distinguish'
   // The table replaces the example words (PD-083): the bed shows the learner's own word.
   const ownWordOnly = distinguish || type === 'stateTable'
-  const tableOf = () => {
-    const current = level()
-    return current.task?.type === 'stateTable' && current.acceptor !== undefined
-      ? stateTable(current.task.program, current.acceptor.alphabet)
-      : undefined
-  }
   const session = createStore<LevelSessionStore>()((set, get) => ({
     // A distinguish level has no example words: the world shows the learner's word.
     selectedTestCaseId: ownWordOnly
@@ -536,12 +530,13 @@ export function createLevelSession(
       if (results.every((r) => r.correct)) progress.getState().markCompleted(levelId, current.revision)
     },
     checkTable: () => {
-      const table = tableOf()
+      const table = taskTable(level())
       if (table === undefined) return
       started()
       const answers = get().answers
       set({ tableChecked: answers })
-      if (tableProgress(table, answers).complete) progress.getState().markCompleted(levelId, level().revision)
+      if (taskTableProgress(table, answers).complete)
+        progress.getState().markCompleted(levelId, level().revision)
     },
     checkFollow: () => {
       const current = level()

@@ -75,6 +75,7 @@ type Howto =
   | 'findRun'
   | 'findAll'
   | 'stateTable'
+  | 'jumpTable'
   | 'followRun'
   | 'writePattern'
 
@@ -90,6 +91,7 @@ function howtoOf(level: Level): Howto | undefined {
     case 'findRun':
       return task.all === true ? 'findAll' : 'findRun'
     case 'stateTable':
+      return task.table === 'jumps' ? 'jumpTable' : 'stateTable'
     case 'followRun':
       return task.type
     default:
@@ -106,6 +108,7 @@ const HOWTO_LABELS = {
   findRun: 'levelHelp.topic.howtoFindRun',
   findAll: 'levelHelp.topic.howtoFindAll',
   stateTable: 'levelHelp.topic.howtoStateTable',
+  jumpTable: 'levelHelp.topic.howtoJumpTable',
   followRun: 'levelHelp.topic.howtoFollow',
   writePattern: 'levelHelp.topic.howtoWritePattern',
 } as const satisfies Record<Howto, MessageKey>
@@ -186,6 +189,14 @@ function howtoTexts(level: Level, howto: Howto): readonly MessageKey[] {
             'levelHelp.stateTable.end',
             'levelHelp.stateTable.check',
           ]
+    case 'jumpTable':
+      // „Sprungtabelle“ (PD-098): reach without reading, read, Ja, check.
+      return [
+        'levelHelp.jumpTable.reach',
+        'levelHelp.jumpTable.read',
+        'levelHelp.jumpTable.end',
+        'levelHelp.jumpTable.check',
+      ]
     case 'followRun':
       return nondeterminism === undefined
         ? [

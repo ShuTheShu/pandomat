@@ -1057,6 +1057,16 @@ On 2026-11-28 the project owner asked for a UX review with prototypes. The codin
 - **„Start“ goes on after a choice.** With „Selbst wählen“ a playing run pauses at a choice; once the learner chose, it plays on by itself instead of waiting for „Fortsetzen“ (continue). „Pause“, „Einzelschritt“ and „Schritt zurück“ end the playing, so a run stepped by hand still waits.
 - **„Lauf-Tabelle“ in the control row for every acceptor.** The button sits next to the other debugger buttons also with several runs (amends PD-092); the row of „Selbst wählen | Alle Läufe“ keeps only the view switch.
 
+## PD-098 – A jump table before removing jumps, and the start as a jump target
+
+*Decided on 2026-12-08 by the project owner after testing path 3 („„Den Sprung weglassen“ ist ebenso wirr“, „Bei „Ohne Sprünge“ sollten wir ggf. auch erstmal eine Tabelle herleiten, sonst ist das viel auf einmal“; go: „Setze die geplanten Änderungen um.“). Architecture: ADR-148.*
+
+- **„Wohin ohne Lesen?“ (L82, revision 4)** follows the automaton of „Immer wieder von vorn“, which the learner has just built: A reads bamboo to B, B reads a gap to C, and C jumps back to A. Words „Bambus, Lücke, Bambus, Lücke“ (Ja) and „Bambus, Lücke, Lücke“ (Nein). Its introduction „Zurück zum Start“ (back to the start) replaces „Nach jedem Zeichen springen“.
+- **New level „Die Sprungtabelle“ (the jump table, L115)** right before „Ohne Sprünge“: the automaton of „Erst Lücken, dann Bambus“ as a table with one fixed row per state and the columns „Ohne Lesen erreichbar | Mit Bambus | Mit Lücke | Am Ende“. A: „A, B | B | A | Ja“; B: „B | B | Kein Zustand | Ja“. The symbol columns hold where the rules of the reachable states lead, without the jumps after reading, so each row is a state of the automaton without jumps. A guide does row A with the learner; the introduction is „Was ein Zustand ohne Lesen erreicht“.
+- **„Ohne Sprünge“ (L83)** shows that jump table beside the task first (the automaton stays one click away), and its task says „Die Tabelle hast du im letzten Level selbst hergeleitet.“ The guide reads the rows of the table; the step for bamboo says „Mit Sprung liest erst B den Bambus. Jetzt liest A ihn selbst.“ Its introduction „Den Sprung weglassen“ is shorter and in plain words: a jump is a shortcut without reading; the run „Lücke, Bambus“ with the jump and without it; and the rule „Springt A nach B, bekommt A die Regeln von B“ with Ja. The words and the revision stay: what the learner builds is unchanged.
+- **„Level erstellen“** offers the jump table for a „Zustandstabelle“ with jumps and for a given automaton with jumps beside the task.
+- Path 3 now has six chapters and 37 levels (31 main levels); all paths: 115 levels in 19 chapters.
+
 ## Non-goals for version 1
 
 No cloud synchronization, no multi-user account (local profiles without login per PD-014 are not accounts), no role management, no hidden exam tests, no automatic solvability search for custom levels, no bounded world edges.

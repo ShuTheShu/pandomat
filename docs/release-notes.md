@@ -10,6 +10,8 @@ The app is in German and, since PD-066, in English. UI labels are quoted exactly
 - **Only jumps in „Entweder – oder“** (either – or, PD-096): there and in „Erst das eine, dann das andere“ you may only add jumps; reading rules, new states and Ja/Nein are locked. „Level erstellen“ offers „Sprünge“ (jumps) among the allowed changes.
 - **„Start“ goes on after a choice:** with „Selbst wählen“ the run plays on by itself once you picked the next step.
 - **„Lauf-Tabelle“ always in the control row**, also for automata with several runs.
+- **„Wohin ohne Lesen?“** follows the automaton from „Immer wieder von vorn“, whose jump leads back to the start, with the new introduction „Zurück zum Start“ (back to the start).
+- **New level „Die Sprungtabelle“** (the jump table, PD-098) before „Ohne Sprünge“: one row per state – where a run gets without reading, where the rules of those states lead, and Ja or Nein. „Ohne Sprünge“ then shows that table beside the task, with a shorter introduction and an example run. Path 3 now has 37 levels.
 
 ### Path 3: one automaton, and tables before converting (2026-12-08)
 - **The same automaton throughout the chapter** (PD-093): „Alle Läufe auf einmal“ and „Mengen in der Tabelle“ now also use the automaton for „Das vorletzte Zeichen ist ein Bambus“ (A, B and C), instead of switching to a smaller one in between.

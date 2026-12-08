@@ -455,6 +455,26 @@ def state_table(a, alphabet, rows_max=STATE_TABLE_ROWS_MAX):
     return rows
 
 
+def jump_table(a, alphabet, rows_max=STATE_TABLE_ROWS_MAX):
+    """„Sprungtabelle“ (PD-098): [(state, reach, [targets per symbol], accepting)], one row per state,
+    or None beyond rows_max states. reach: the states reachable without reading; the targets are those
+    of the reading rules of reach, without the jumps after reading (src/core/state-table.ts)."""
+    if len(a['states']) > rows_max:
+        return None
+    rows = []
+    for s in a['states']:
+        reach = jump_closure(a, [s['id']])[0]
+        nxt = [in_program_order(a, [t['to'] for r in reach for t in reading_rules(a, r, symbol)])
+               for symbol in table_columns(alphabet)]
+        accepting = any(x.get('accepting') is True for x in a['states'] if x['id'] in reach)
+        rows.append((s['id'], reach, nxt, accepting))
+    return rows
+
+
+def has_jumps(a):
+    return any(is_jump(t) for t in a['transitions'])
+
+
 def nfa_outcome(a, word):
     """(verdict, haltReason, steps) of all runs at once."""
     sets = nfa_sets(a, word)
@@ -659,7 +679,9 @@ def base_level_errors(lvl):
                                   or validate_automaton(given, alphabet, 'classic', nondeterminism='jumps')[0]):
             errors.append('TASK_SPEC_MISMATCH')
         # The given automaton as its state table (PD-083): needs the automaton, and must fit on a screen.
-        if 'givenTable' in spec and (given is None or state_table(given, alphabet) is None):
+        if 'givenTable' in spec and (given is None or (
+                not has_jumps(given) or jump_table(given, alphabet) is None
+                if spec['givenTable'] == 'jumps' else state_table(given, alphabet) is None)):
             errors.append('TASK_SPEC_MISMATCH')
         return errors
     tcs = lvl['testCases']
@@ -855,7 +877,12 @@ def task_errors(lvl):
         spec = lvl.get('acceptor', {})
         if spec.get('words'):
             errors.append('TASK_SPEC_MISMATCH')
-        if not program_errors and 'alphabet' in spec and state_table(task['program'], spec['alphabet']) is None:
+        jumps = task.get('table') == 'jumps'
+        table_of = jump_table if jumps else state_table
+        if not program_errors and 'alphabet' in spec and table_of(task['program'], spec['alphabet']) is None:
+            errors.append('TASK_SPEC_MISMATCH')
+        # „Sprungtabelle“ (PD-098): a program with jumps, at a level with jumps
+        if jumps and (spec.get('nondeterminism') != 'jumps' or not has_jumps(task['program'])):
             errors.append('TASK_SPEC_MISMATCH')
     return errors
 
@@ -872,6 +899,22 @@ def check_state_table(program, alphabet, where):
             row = rows[row][1][columns.index(symbol)]
         verdict = 'accept' if rows[row][2] else 'reject'
         assert_true(verdict == nfa_outcome(program, word)[0], f'{where}: state table differs on {word}')
+    return len(rows)
+
+
+def check_jump_table(program, alphabet, where):
+    """The jump table, read as an automaton without jumps (each row a state, each cell its rules),
+    says what the program says on every word up to length 6 (PD-098)."""
+    rows = jump_table(program, alphabet)
+    assert_true(rows is not None, f'{where}: jump table too big')
+    columns = table_columns(alphabet)
+    table = {state: (nxt, accepting) for state, _, nxt, accepting in rows}
+    for word in words_up_to(alphabet, 6):
+        current = [program['startStateId']]
+        for symbol in word:
+            current = sorted({to for s in current for to in table[s][0][columns.index(symbol)]})
+        verdict = 'accept' if any(table[s][1] for s in current) else 'reject'
+        assert_true(verdict == nfa_outcome(program, word)[0], f'{where}: jump table differs on {word}')
     return len(rows)
 
 
@@ -1371,11 +1414,13 @@ def check_builtin_levels(seed, solutions, validate):
             stats['followRun'] += 1
             continue
         if task_type(lvl) == 'stateTable':
-            check_state_table(lvl['task']['program'], lvl['acceptor']['alphabet'], where)
+            check_table = check_jump_table if lvl['task'].get('table') == 'jumps' else check_state_table
+            check_table(lvl['task']['program'], lvl['acceptor']['alphabet'], where)
             stats['stateTable'] += 1
             continue
         if 'givenTable' in lvl.get('acceptor', {}):
-            check_state_table(lvl['acceptor']['given'], lvl['acceptor']['alphabet'], where + ' given')
+            check_table = check_jump_table if lvl['acceptor']['givenTable'] == 'jumps' else check_state_table
+            check_table(lvl['acceptor']['given'], lvl['acceptor']['alphabet'], where + ' given')
         assert_true(ref is not None and 'automaton' in ref, f'{where}: no reference automaton for '
                                                             f'revision {lvl["revision"]}')
         a = ref['automaton']

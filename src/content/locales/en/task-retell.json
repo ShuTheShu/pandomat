@@ -368,12 +368,16 @@
     "source": "cceb796c"
   },
   "retell/L82-wohin-ohne-lesen": {
-    "text": "Fill in all states after each symbol. If a run reaches “even”, it jumps on.",
-    "source": "381f1ee9"
+    "text": "After each symbol, enter all states. If a run reaches C, it jumps back to A.",
+    "source": "13d91f8a"
+  },
+  "retell/L115-die-sprungtabelle": {
+    "text": "Fill in the jump table: where does each state get without reading, and where do its rules lead then?",
+    "source": "e8c1676c"
   },
   "retell/L83-ohne-spruenge": {
-    "text": "Rebuild the given automaton without a jump. Follow the guide.",
-    "source": "8e6292e1"
+    "text": "Build an automaton without a jump from the jump table. Follow the guide.",
+    "source": "2ca4c57f"
   },
   "retell/L111-regeln-wandern": {
     "text": "Start gets the rules of “even”: gap to “even”, bamboo to “odd”.",

@@ -585,6 +585,71 @@ describe('TaskEditor: state table (PD-083)', () => {
   })
 })
 
+describe('TaskEditor: „Sprungtabelle“ (PD-098)', () => {
+  // „Immer Ja“ with a jump to a second state that reads bamboo.
+  const jumpy = (): Automaton => {
+    const a = acceptor(true)
+    return {
+      ...a,
+      states: [...a.states, { id: 's2', name: 'Zwei', selectedSensors: ['blossomKind'], accepting: false }],
+      transitions: [
+        ...a.transitions,
+        { id: 'j', from: 's1', to: 's2', conditions: { blossomKind: 'any' }, actions: [] },
+      ],
+    }
+  }
+  afterEach(() => {
+    act(() => {
+      projectLibrary().getState().remove('p-jumps')
+    })
+  })
+
+  it('a state table with jumps can have one row per state', () => {
+    const state = renderLive(
+      setTaskChoice(setNondeterminism(acceptorLevel, 'jumps'), 'stateTable', jumpy()),
+      jumpy(),
+    )
+    const box = screen.getByRole('checkbox', { name: 'Als Sprungtabelle: eine Zeile je Zustand' })
+    fireEvent.click(box)
+    expect(state.level.task).toEqual({ type: 'stateTable', program: jumpy(), table: 'jumps' })
+    fireEvent.click(box)
+    expect(state.level.task).toEqual({ type: 'stateTable', program: jumpy() })
+  })
+
+  it('without jumps there is no jump table to choose', () => {
+    renderLive(
+      setTaskChoice(setNondeterminism(acceptorLevel, 'jumps'), 'stateTable', acceptor(true)),
+      acceptor(true),
+    )
+    expect(screen.queryByRole('checkbox', { name: /Sprungtabelle/ })).toBeNull()
+  })
+
+  it('a given automaton with jumps can stand beside the task as its jump table', () => {
+    act(() => {
+      projectLibrary()
+        .getState()
+        .upsert(
+          projectDocument({
+            id: 'p-jumps',
+            title: 'Mit Sprung',
+            program: { automaton: jumpy(), layout: {} },
+          }),
+        )
+    })
+    const state = renderLive(acceptorLevel, acceptor(true))
+    const pickers = screen.getAllByRole('combobox', { name: /^Programm übernehmen aus/ })
+    fireEvent.change(pickers.at(-1)!, { target: { value: 'p-jumps' } })
+    expect(screen.queryByRole('checkbox', { name: 'Als Sprungtabelle (eine Zeile je Zustand)' })).toBeNull()
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Als Zustandstabelle zeigen' }))
+    const jumps = screen.getByRole('checkbox', { name: 'Als Sprungtabelle (eine Zeile je Zustand)' })
+    fireEvent.click(jumps)
+    expect(state.level.acceptor?.givenTable).toBe('jumps')
+    expect(screen.getByText(/zuerst die fertige Sprungtabelle/)).toBeVisible()
+    fireEvent.click(jumps)
+    expect(state.level.acceptor?.givenTable).toBe(true)
+  })
+})
+
 describe('TaskEditor: „Finde alle Läufe“ (PD-088)', () => {
   it('„Lauf finden“ can ask for every run of every word', () => {
     const state = renderLive(

@@ -21,6 +21,7 @@ import {
   setTaskPatterns,
   setTaskProgram,
   setFindAll,
+  setJumpTable,
   setShowRuns,
   setTryRuns,
   updateQuestion,
@@ -29,6 +30,7 @@ import {
   type TaskChoice,
 } from '../../core/level-commands'
 import { testCasesOf } from '../../core/level'
+import { isJump } from '../../core/nfa'
 import {
   EDIT_KINDS,
   QUESTION_KINDS,
@@ -225,6 +227,21 @@ export function TaskEditor({ level, edit, tryOutProgram }: Props) {
           <span>{t('levelEditor.task.findAll')}</span>
         </label>
       )}
+      {level.task?.type === 'stateTable' &&
+        level.acceptor?.nondeterminism === 'jumps' &&
+        level.task.program.transitions.some(isJump) && (
+          <label className="check-chip">
+            <input
+              type="checkbox"
+              checked={level.task.table === 'jumps'}
+              onChange={(e) => {
+                const on = e.target.checked
+                set((l) => setJumpTable(l, on))
+              }}
+            />
+            <span>{t('levelEditor.task.jumpTable')}</span>
+          </label>
+        )}
       {level.task?.type === 'followRun' && level.acceptor?.nondeterminism !== undefined && (
         <label className="check-chip">
           <input
@@ -325,7 +342,7 @@ function Given({ level, set }: { readonly level: Level; readonly set: (fn: (l: L
         <label className="check-chip">
           <input
             type="checkbox"
-            checked={level.acceptor?.givenTable === true}
+            checked={level.acceptor?.givenTable !== undefined}
             onChange={(e) => {
               const on = e.target.checked
               set((l) => setGivenTable(l, on))
@@ -334,8 +351,27 @@ function Given({ level, set }: { readonly level: Level; readonly set: (fn: (l: L
           <span>{t('levelEditor.givenTable')}</span>
         </label>
       )}
-      {given !== undefined && level.acceptor?.givenTable === true && (
-        <p className="muted">{t('levelEditor.givenTableNote')}</p>
+      {given !== undefined && level.acceptor?.givenTable !== undefined && given.transitions.some(isJump) && (
+        <label className="check-chip">
+          <input
+            type="checkbox"
+            checked={level.acceptor.givenTable === 'jumps'}
+            onChange={(e) => {
+              const jumps = e.target.checked
+              set((l) => setGivenTable(l, jumps ? 'jumps' : true))
+            }}
+          />
+          <span>{t('levelEditor.givenJumpTable')}</span>
+        </label>
+      )}
+      {given !== undefined && level.acceptor?.givenTable !== undefined && (
+        <p className="muted">
+          {t(
+            level.acceptor.givenTable === 'jumps'
+              ? 'levelEditor.givenJumpTableNote'
+              : 'levelEditor.givenTableNote',
+          )}
+        </p>
       )}
       {given === undefined ? (
         <p className="muted">{t('levelEditor.task.givenNone')}</p>

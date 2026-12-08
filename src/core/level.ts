@@ -1,5 +1,5 @@
 // Level validation and success criteria (level-and-project-model.md §2, PD-005, diagnostics §5).
-import { stateTable } from './state-table'
+import { jumpTable, stateTable, taskTable } from './state-table'
 import { FOLLOW_ANSWERS_MAX, FOLLOW_WORD_MAX } from './follow-run'
 import { normalizeAlphabet, trapOfStage, wordKey, wordWorld, type AcceptorContext } from './acceptor'
 import {
@@ -13,7 +13,7 @@ import {
 import { error, warning, type Diagnostic, type ValidationReport } from './diagnostics'
 import { LIMITS } from './limits'
 import { locksRespected, missingLockTargets } from './locks'
-import { FIND_ALL_RUNS_MAX, isNondeterministic, nfaVerdict, runsOf } from './nfa'
+import { FIND_ALL_RUNS_MAX, isJump, isNondeterministic, nfaVerdict, runsOf } from './nfa'
 import { acceptorsEquivalent } from './acceptor-equivalence'
 import { isPositionAutomatonOf, parsePatternText, patternAutomaton, patternText } from './pattern'
 import {
@@ -30,6 +30,9 @@ import {
   type World,
 } from './types'
 import { containsCell, sameCell, validateWorld } from './world'
+
+/** The program has a jump (PD-092): a rule that reads nothing. */
+const hasJumps = (program: Automaton): boolean => program.transitions.some(isJump)
 
 /** Evaluates one criterion on the final world. `haltedNormally` depends only on the run status. */
 export function evaluateCriterion(
@@ -204,9 +207,13 @@ function acceptorLevelDiagnostics(level: Level, spec: AcceptorSpec): ValidationR
   )
     errors.push(error('ACCEPTOR_SPEC_MISMATCH', levelTarget))
   // The table of the given automaton needs the automaton and has to fit on a screen (PD-083).
+  // The jump table (PD-098) needs a given automaton with jumps.
   if (
     spec.givenTable !== undefined &&
-    (spec.given === undefined || stateTable(spec.given, alphabet) === undefined)
+    (spec.given === undefined ||
+      (spec.givenTable === 'jumps'
+        ? !hasJumps(spec.given) || jumpTable(spec.given, alphabet) === undefined
+        : stateTable(spec.given, alphabet) === undefined))
   )
     errors.push(error('TASK_SPEC_MISMATCH', levelTarget, { part: 'givenTable' }))
   if (spec.given !== undefined) {
@@ -439,12 +446,11 @@ function taskDiagnostics(level: Level): Diagnostic[] {
     const programErrors = givenProgramErrors(level, 'program', task.program, true)
     errors.push(...programErrors)
     if ((level.acceptor?.words.length ?? 0) > 0) errors.push(mismatch('words'))
-    if (
-      programErrors.length === 0 &&
-      level.acceptor !== undefined &&
-      stateTable(task.program, level.acceptor.alphabet) === undefined
-    )
+    if (programErrors.length === 0 && level.acceptor !== undefined && taskTable(level) === undefined)
       errors.push(mismatch('tableSize'))
+    // „Sprungtabelle“ (PD-098): a program with jumps, at a level with jumps.
+    if (task.table === 'jumps' && (level.acceptor?.nondeterminism !== 'jumps' || !hasJumps(task.program)))
+      errors.push(mismatch('table'))
   }
   return errors
 }

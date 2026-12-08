@@ -114,9 +114,10 @@ describe('four learning paths (PD-078, PD-079, PD-081)', () => {
     // tables of an automaton with one next state per symbol and moves the state table of sets
     // right after following the runs. PD-092 lets the learner follow and play a jump before building
     // one, and adds a smaller step and a state table to removing jumps. PD-094 derives the table of
-    // each conversion in a level of its own before building from it.
-    expect(levelsOfPath(PATH_3, true)).toHaveLength(30)
-    expect(levelsOfPath(PATH_3)).toHaveLength(36)
+    // each conversion in a level of its own before building from it, PD-098 the jump table before
+    // removing the first jump.
+    expect(levelsOfPath(PATH_3, true)).toHaveLength(31)
+    expect(levelsOfPath(PATH_3)).toHaveLength(37)
     expect(levelsOfPath(PATH_3, true).slice(0, 10)).toEqual([
       'L103-mitlaufen',
       'L104-die-tabelle-eines-automaten',
@@ -149,6 +150,7 @@ describe('four learning paths (PD-078, PD-079, PD-081)', () => {
     ])
     expect(chapter('spruenge-entfernen')).toEqual([
       'L82-wohin-ohne-lesen',
+      'L115-die-sprungtabelle',
       'L83-ohne-spruenge',
       'L111-regeln-wandern',
       'L84-entweder-oder-ohne-spruenge',

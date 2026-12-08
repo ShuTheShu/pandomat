@@ -785,7 +785,8 @@
       "stateTable": "State table (fill in the sets of states of an automaton)",
       "followRun": "Follow along (fill in the run table column by column)",
       "showRuns": "Show the runs above the open column (for merging)",
-      "findAll": "Let learners find all runs (also those to No)"
+      "findAll": "Let learners find all runs (also those to No)",
+      "jumpTable": "As a jump table: one row per state"
     },
     "pattern": {
       "role": "Pattern",
@@ -804,7 +805,9 @@
       "unknown": "A pattern takes only these letters and signs."
     },
     "givenTable": "Show as a state table",
-    "givenTableNote": "Beside the task, the finished state table of the given automaton then comes first."
+    "givenTableNote": "Beside the task, the finished state table of the given automaton then comes first.",
+    "givenJumpTable": "As a jump table (one row per state)",
+    "givenJumpTableNote": "Beside the task, the finished jump table of the given automaton then comes first."
   },
   "learn": {
     "heading": "Learn",
@@ -1610,7 +1613,8 @@
       "howtoStateTable": "How do I fill in the state table?",
       "howtoWritePattern": "How do I write a pattern?",
       "howtoFollow": "How do I follow along?",
-      "howtoFindAll": "How do I find all runs?"
+      "howtoFindAll": "How do I find all runs?",
+      "howtoJumpTable": "How do I fill in the jump table?"
     },
     "moreHint": "Another hint ({n} of {total})",
     "lastHint": "That was the last hint.",
@@ -1680,6 +1684,12 @@
       "pickSingle": "Choose that state. If the state has no rule for the symbol, choose “No state”.",
       "endSingle": "If the state is a yes state, choose “Yes”. Otherwise choose “No”.",
       "checkSingle": "Press “Check”. Every new state gets a row. When no new one comes, the table is complete."
+    },
+    "jumpTable": {
+      "reach": "Take a row. Tick the state and every state it jumps to – also over several jumps.",
+      "read": "For each ticked state, look where its rules lead with the symbol. Tick all targets.",
+      "end": "If one of the ticked states is a yes state, choose “Yes”. Otherwise choose “No”.",
+      "check": "Press “Check”. Each cell gets a mark. When all are right, the table is done."
     },
     "writePattern": {
       "build": "Build your pattern with the buttons below the pattern or with the keyboard.",
@@ -1846,7 +1856,8 @@
       "patternYes": "Your automaton says yes to {word}, but the pattern does not fit it.",
       "patternNo": "The pattern fits {word}, but your automaton says no."
     },
-    "notePattern": "Read only. Your pattern should fit exactly the words this automaton says yes to."
+    "notePattern": "Read only. Your pattern should fit exactly the words this automaton says yes to.",
+    "jumpTableNote": "Each row is a state without jumps. Its rules are in the columns “With bamboo” and “With gap”."
   },
   "runs": {
     "and": "{first} and {last}",
@@ -2014,6 +2025,22 @@
     "completeSingle": "The table is complete. Every state has its row.",
     "tryWordSingle": "To check: try a word of your own below. The table of runs in the debugger shows the state after every symbol."
   },
+  "jumpTable": {
+    "heading": "Jump table",
+    "intro": "Each row is a state. First tick where a run from there can be without reading. The state itself counts.",
+    "read": "Then all these states read: where do their rules lead with bamboo and with a gap? Jumps after that do not count.",
+    "reachColumn": "Reachable without reading",
+    "endColumn": "At the end",
+    "reach": "Reachable from {row} without reading",
+    "cell": "Row {row} with {symbol}",
+    "end": "If the word ends in {row}: yes or no?",
+    "wrongReach": "Not right yet. Follow every jump from {row}, also several in a row.",
+    "wrongCell": "Not right yet. Where do the rules of {states} lead with {symbol}?",
+    "wrongEnd": "Not right yet. Is one of {states} a yes state?",
+    "complete": "The jump table is done. Each row is a state without jumps.",
+    "rowsAreStates": "Each row becomes a state of the automaton without jumps. The cells are its rules.",
+    "summaryOpen": "The jump table is not done yet."
+  },
   "follow": {
     "heading": "Follow along",
     "introSingle": "Fill in column by column which state the run is in after the symbol. Check each column. At the end you say whether the automaton says Yes.",
@@ -2088,6 +2115,9 @@
     "endYes": "{state} is a yes state. A run ends there, so Yes.",
     "endNo": "There is no yes state here. So No.",
     "endNoOne": "{state} is not a yes state. So No.",
-    "endNone": "No run is left. So No."
+    "endNone": "No run is left. So No.",
+    "missingSelf": "{state} is missing: without reading, a run stays in {state}. That counts.",
+    "notReachable": "{state} is too much: no run gets from {row} to {state} without reading.",
+    "afterJump": "{state} is too much: the run jumps there only after reading. Only the rules count here."
   }
 }

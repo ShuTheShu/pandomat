@@ -5,7 +5,7 @@ import { levelMode, taskType, type Level } from '../../core/types'
 import { openCasesOf } from '../../core/automaton'
 import { followDone } from '../../core/follow-run'
 import { findRunDone } from '../../core/run-entry'
-import { stateTable, tableProgress } from '../../core/state-table'
+import { taskTable, taskTableProgress } from '../../core/state-table'
 import { t } from '../../i18n'
 import {
   levelLibrary,
@@ -71,11 +71,8 @@ export function LevelSummary({ level, builtIn, session, program, simulation, onR
   const questions = questionsOf(level)
   const required = results.filter((r) => r.tc.required)
   // A state table counts as one answer: done once every row is there and right (PD-083).
-  const table =
-    level.task?.type === 'stateTable' && level.acceptor !== undefined
-      ? stateTable(level.task.program, level.acceptor.alphabet)
-      : undefined
-  const tableDone = table !== undefined && tableProgress(table, tableChecked).complete
+  const table = taskTable(level)
+  const tableDone = table !== undefined && taskTableProgress(table, tableChecked).complete
   // „Mitlaufen“ counts as one answer too: done once every word is (PD-085).
   const followed = followDone(level, followChecked)
   // „Lauf finden“ as well: done once every word has its run, or all its runs (PD-097).
@@ -135,7 +132,13 @@ export function LevelSummary({ level, builtIn, session, program, simulation, onR
               ? t('distinguish.summaryDone')
               : t('distinguish.summaryOpen')
             : type === 'stateTable'
-              ? t(tableDone ? 'stateTable.summaryDone' : 'stateTable.summaryOpen')
+              ? t(
+                  tableDone
+                    ? 'stateTable.summaryDone'
+                    : table?.kind === 'jumps'
+                      ? 'jumpTable.summaryOpen'
+                      : 'stateTable.summaryOpen',
+                )
               : type === 'followRun'
                 ? t(followed ? 'follow.summaryDone' : 'follow.summaryOpen')
                 : type === 'findRun'

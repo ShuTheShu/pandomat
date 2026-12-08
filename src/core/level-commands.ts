@@ -5,7 +5,7 @@ import { normalizeAlphabet, stageOfTrap, wordKey, wordsUpTo } from './acceptor'
 import { canonicalJson, canonicalLevel } from './canonical'
 import { error, type Diagnostic, type DiagnosticCode } from './diagnostics'
 import { LIMITS } from './limits'
-import { needsSeveralRuns, nfaVerdict } from './nfa'
+import { isJump, needsSeveralRuns, nfaVerdict } from './nfa'
 import { parsePatternText, patternAutomaton } from './pattern'
 import {
   levelMode,
@@ -255,11 +255,14 @@ export function setTaskChoice(level: Level, choice: TaskChoice, program: Automat
                 words: [],
               }
             : { ...base.acceptor, words: [] }
-      return {
-        ...base,
-        ...(acceptor === undefined ? {} : { acceptor }),
-        task: { type: 'stateTable', program: given },
-      }
+      return withJumpTable(
+        {
+          ...base,
+          ...(acceptor === undefined ? {} : { acceptor }),
+          task: { type: 'stateTable', program: given },
+        },
+        level.task?.type === 'stateTable' && level.task.table === 'jumps',
+      )
     }
     case 'followRun': {
       // „Mitlaufen“ (PD-085): the debugger follows all runs at once, and the words say what the given
@@ -313,6 +316,21 @@ export function setFindAll(level: Level, on: boolean): Level {
     ...s,
     words: s.words.map((w) => ({ ...w, expected: 'accept' as const })),
   }))
+}
+
+/** „Sprungtabelle“ (PD-098): one row per state instead of one per set; only with jumps. */
+export function setJumpTable(level: Level, on: boolean): Level {
+  return withJumpTable(level, on)
+}
+
+/** The jump table where it is wanted and possible: a level with jumps and a program with a jump. */
+function withJumpTable(level: Level, on: boolean): Level {
+  const task = level.task
+  if (task?.type !== 'stateTable') return level
+  const next: Mutable<Extract<LevelTask, { type: 'stateTable' }>> = { ...task }
+  delete next.table
+  const possible = level.acceptor?.nondeterminism === 'jumps' && task.program.transitions.some(isJump)
+  return { ...level, task: on && possible ? { ...next, table: 'jumps' } : next }
 }
 
 /** „Mitlaufen“: the rows of the runs above the open column (several next states only, PD-085). */
@@ -395,8 +413,9 @@ export function setTaskProgram(level: Level, automaton: Automaton, index: 0 | 1 
   const task = level.task
   if (task?.type === 'followRun' || task?.type === 'findRun')
     return withDerivedVerdicts({ ...level, task: { ...task, program: automaton } })
-  if (task?.type === 'predict' || task?.type === 'stateTable')
-    return { ...level, task: { ...task, program: automaton } }
+  if (task?.type === 'stateTable')
+    return withJumpTable({ ...level, task: { ...task, program: automaton } }, task.table === 'jumps')
+  if (task?.type === 'predict') return { ...level, task: { ...task, program: automaton } }
   if (task?.type === 'distinguish') {
     const programs =
       index === 0 ? ([automaton, task.programs[1]] as const) : ([task.programs[0], automaton] as const)
@@ -678,6 +697,8 @@ export function setNondeterminism(level: Level, nondeterminism: Nondeterminism |
     return next
   })
   const task = edited.task
+  // The jump table (PD-098) needs jumps.
+  if (task?.type === 'stateTable') return withJumpTable(edited, task.table === 'jumps')
   // „Mitlaufen“ with one next state per symbol has only one run: no rows of runs to merge.
   if (nondeterminism === undefined && task?.type === 'followRun') return setShowRuns(edited, false)
   if (nondeterminism !== undefined || task?.type !== 'predict') return edited
@@ -712,16 +733,22 @@ export function setGiven(level: Level, automaton: Automaton | undefined): Level 
     delete next.given
     // The table of the given automaton goes with it (PD-083).
     if (automaton === undefined) delete next.givenTable
+    // The jump table needs a jump (PD-098); without one the table of sets stays.
+    else if (next.givenTable === 'jumps' && !automaton.transitions.some(isJump)) next.givenTable = true
     return automaton === undefined ? next : { ...next, given: automaton }
   })
 }
 
-/** „Als Zustandstabelle zeigen“ (PD-083): the given automaton beside the task as its filled table. */
-export function setGivenTable(level: Level, table: boolean): Level {
+/**
+ * „Als Zustandstabelle zeigen“ (PD-083): the given automaton beside the task as its filled table;
+ * `'jumps'` as its „Sprungtabelle“ (PD-098), only if it has a jump.
+ */
+export function setGivenTable(level: Level, table: boolean | 'jumps'): Level {
   return editSpec(level, (s) => {
     const next: Mutable<AcceptorSpec> = { ...s }
     delete next.givenTable
-    return table && s.given !== undefined ? { ...next, givenTable: true } : next
+    if (s.given === undefined || table === false) return next
+    return { ...next, givenTable: table === 'jumps' && s.given.transitions.some(isJump) ? 'jumps' : true }
   })
 }
 

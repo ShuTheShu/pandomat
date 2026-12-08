@@ -59,9 +59,22 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | Path 3: a gentler start (new first chapter) | Done (2026-12-08) for the web version; step 3 of 3; the jump chapters and a test with lay people follow | Log "Path 3: a gentler start"; branch `feat/path3-gentle-content`; PD-091 |
 | Path 3: gentler jump chapters, „Lauf-Tabelle“ in the control row | Done (2026-12-08) for the web version; a test with lay people follows | Log "Path 3: gentler jumps"; branch `feat/path3-jumps-gentler`; PD-092 |
 | Path 3: one automaton for „Mehrere Läufe“, tables before converting, bamboo first | Done (2026-12-08) for the web version | Log "Path 3: one automaton for „Mehrere Läufe“"; branch `feat/one-automaton-chapter-runs`; PD-093–PD-095, ADR-145 |
+| Path 3: runs in a table, only jumps, the jump table | Done (2026-12-09) for the web version; a test with lay people follows | Log "Path 3: runs in a table and the jump table"; branch `feat/path3-runs-and-jumps`; PD-096–PD-098, ADR-146–ADR-148 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-12-09 – Path 3: runs in a table and the jump table (PD-096–PD-098)
+
+**Reason:** the owner tested the jump chapters as a learner without a CS background: judging debugger runs was unclear, „Entweder – oder“ allowed more than jumps, „Wohin ohne Lesen?“ and „Den Sprung weglassen“ were confusing, and „Ohne Sprünge“ asked for too much at once.
+
+**What changed:**
+- **Only jumps (PD-096, ADR-146):** `jumps` is an edit kind; L79 and L80 (revision 2) allow only jumps.
+- **Runs in a table (PD-097, ADR-147):** `core/run-entry.ts` and `FindRunCard`; L64, L106 and L110 rewritten (new revisions); L110 uses „Erst Lücken, dann Bambus“. „Start“ plays on after a choice; „Lauf-Tabelle“ sits in the control row for every acceptor.
+- **Jump table (PD-098, ADR-148):** `stateTable` with `table: 'jumps'` and `givenTable: 'jumps'` (`jumpTable`, `JumpTableCard`, `JumpTableView`, help topic, level editor options, schema, Python mirror). New level „Die Sprungtabelle“ (L115) with a guide for row A; L83 shows the table beside the task, with a new introduction and guide texts; L82 (revision 4) follows the automaton of L81 with the introduction „Zurück zum Start“.
+- Path 3: 37 levels (31 main); all paths: 115 levels, 67 introductions. English overlays, user guide, README, release notes; screenshots recaptured.
+
+**Verification (Windows 11):** typecheck, lint, prettier, `node tools/i18n-content.mjs` (nothing left to translate), `python tools/validate_bundle.py` (115 seed levels, 7 state tables incl. the jump table checked on every word up to length 6); unit tests with coverage 2740 passed, 1 skipped, thresholds met; E2E `several-runs`, `levels`, `lessons`, `learn-flow`, `task-types`, `phone-layout`, `acceptors`, `english`, `guides` in all projects: 427 passed; `visual` 64 passed, baselines unchanged; screenshots (start page, learning path, pattern with the toggle in the control row) looked at.
 
 ### 2026-12-08 – Path 3: one automaton for „Mehrere Läufe“, tables before converting, bamboo first (PD-093–PD-095)
 

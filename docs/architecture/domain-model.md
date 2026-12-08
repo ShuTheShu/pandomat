@@ -366,7 +366,11 @@ classDiagram
   [ADR-145](../decisions/ADR-145-state-table-in-rule-order.md)). Saved answers belong to one level
   revision. A row appears once a checked cell reaches its set; a complete
   table completes the level. `acceptor.givenTable` shows the automaton to convert (`given`) as its
-  finished table beside a build task.
+  finished table beside a build task. With `table: 'jumps'` (and `givenTable: 'jumps'`) it is the
+  „Sprungtabelle“ (PD-098, [ADR-148](../decisions/ADR-148-jump-table.md)): one fixed row per state –
+  the states reachable without reading (`r{row}-reach`), the targets of their reading rules per
+  symbol without the jumps after reading, and Ja – for a program with jumps; every row is there from
+  the start.
 - **„Mitlaufen“** (`followRun`, PD-085, [ADR-140](../decisions/ADR-140-follow-run-task.md)) levels
   are acceptor levels whose words take their verdict from `program`; the learner fills in the
   Lauf-Tabelle of each word one column at a time ([`follow-run.ts`](../../src/core/follow-run.ts):

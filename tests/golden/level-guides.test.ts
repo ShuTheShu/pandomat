@@ -39,11 +39,12 @@ describe('level guides', () => {
     // Path 3 opens with a guide that reads along (PD-079, PD-082): choosing a run in „Lauf finden“.
     // L66 needs none since „Mitlaufen“ (PD-085): the table itself is the task. The first state table
     // fills its first row together with the learner, then lets go; so does the first table of sets
-    // of states (PD-093).
+    // of states (PD-093), and the jump table its row A (PD-098).
     expect(tutorials.filter((l) => taskType(l) !== 'build').map((l) => l.id)).toEqual([
       'L104-die-tabelle-eines-automaten',
       'L64-finde-einen-lauf',
       'L107-mengen-in-der-tabelle',
+      'L115-die-sprungtabelle',
     ])
     const building = tutorials.filter((l) => taskType(l) === 'build')
     // Path 3 adds the first conversion, the first jump and the first removal of a jump (PD-079);

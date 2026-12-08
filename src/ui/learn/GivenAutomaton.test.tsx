@@ -41,6 +41,25 @@ describe('GivenAutomaton', () => {
     expect(within(views).getByRole('button', { name: 'Graph' })).toHaveAttribute('aria-pressed', 'true')
   })
 
+  it('shows a given automaton with jumps as its jump table first (PD-098)', () => {
+    render(<GivenAutomaton level={builtIn('L83-ohne-spruenge')} />)
+    const section = screen.getByRole('region', { name: 'Gegebener Automat' })
+    const views = within(section).getByRole('group', { name: 'Darstellung des gegebenen Automaten' })
+    expect(within(views).getByRole('button', { name: 'Sprungtabelle' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    expect(section).toHaveTextContent('Jede Zeile ist ein Zustand ohne Sprung.')
+    const table = within(section).getByRole('table', { name: 'Sprungtabelle' })
+    expect(
+      within(table)
+        .getAllByRole('row')
+        .map((r) => r.textContent),
+    ).toEqual(['ZustandOhne Lesen erreichbarMit BambusMit LückeAm Ende', 'AA, BBAJa', 'BBBKein ZustandJa'])
+    fireEvent.click(within(views).getByRole('button', { name: 'Graph' }))
+    expect(within(section).queryByRole('table', { name: 'Sprungtabelle' })).toBeNull()
+  })
+
   it('renders nothing for a level without one', () => {
     const { container } = render(<GivenAutomaton level={builtIn('L69-das-vorletzte-zeichen')} />)
     expect(container).toBeEmptyDOMElement()

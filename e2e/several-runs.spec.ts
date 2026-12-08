@@ -314,12 +314,56 @@ test('removing a jump: the automaton with the jump stands beside the task, the g
 }) => {
   await openLevel(page, 'L83-ohne-spruenge')
   const given = page.getByRole('region', { name: 'Gegebener Automat' })
+  // The jump table of the level before comes first (PD-098).
+  const table = given.getByRole('table', { name: 'Sprungtabelle' })
+  await expect(table.getByRole('row', { name: /^A A, B B A Ja$/ })).toBeVisible()
+  await given.getByRole('button', { name: 'Tabelle', exact: true }).click()
   // „Mit Sensoren“: a jump reads nothing and does nothing.
   await expect(given.getByRole('row', { name: /egal egal keine Sprung ohne Lesen in „A“: B/ })).toBeVisible()
   // The invitation to a new view belongs to the learner's table, not to the given automaton.
   await expect(given.getByRole('complementary', { name: 'Neu: „Mit Zeichen“.' })).toHaveCount(0)
   await expect(guideStep(page)).toContainText('Nenne den ersten Zustand „A“.')
   await expectAccessible(page, 'removing a jump')
+})
+
+test('the jump table: one row per state, what it reaches without reading and its rules (PD-098)', async ({
+  page,
+}) => {
+  await openLevel(page, 'L115-die-sprungtabelle')
+  await expect(guideStep(page)).toContainText('Zeile A: A springt ohne Lesen nach B.')
+  const card = page.getByRole('region', { name: 'Sprungtabelle' })
+  await expect(card.getByRole('group', { name: /^Zeile [AB]$/ })).toHaveCount(2)
+  const tick = async (group: string, names: string[]) => {
+    for (const name of names)
+      await card.getByRole('group', { name: group }).getByRole('checkbox', { name, exact: true }).check()
+  }
+  const yes = (row: string) =>
+    card
+      .getByRole('group', { name: `Endet das Wort in ${row}: Ja oder Nein?` })
+      .getByRole('radio', { name: 'Ja' })
+      .check()
+  await tick('Von A ohne Lesen erreichbar', ['A', 'B'])
+  await tick('Zeile A mit Bambus', ['B'])
+  // A mistake first: B comes only by the jump after reading.
+  await tick('Zeile A mit Lücke', ['A', 'B'])
+  await yes('A')
+  await card.getByRole('button', { name: 'Prüfen' }).click()
+  await expect(card.getByRole('group', { name: 'Zeile A mit Lücke' })).toContainText(
+    'Dorthin springt der Lauf erst nach dem Lesen.',
+  )
+  await expectAccessible(page, 'jump table with a mistake')
+  await card
+    .getByRole('group', { name: 'Zeile A mit Lücke' })
+    .getByRole('checkbox', { name: 'B', exact: true })
+    .uncheck()
+  await tick('Von B ohne Lesen erreichbar', ['B'])
+  await tick('Zeile B mit Bambus', ['B'])
+  await tick('Zeile B mit Lücke', ['Kein Zustand'])
+  await yes('B')
+  await card.getByRole('button', { name: 'Prüfen' }).click()
+  await expect(page.getByRole('dialog', { name: 'Super, geschafft!' })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(card.getByRole('status')).toContainText('Die Sprungtabelle ist fertig.')
 })
 
 test('„Mitlaufen mit Sprung“: after every Lücke the jump puts the runs in B as well', async ({ page }) => {

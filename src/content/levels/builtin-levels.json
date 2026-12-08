@@ -15614,12 +15614,12 @@
       "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L82-wohin-ohne-lesen",
-      "revision": 3,
+      "revision": 4,
       "metadata": {
         "title": "Wohin ohne Lesen?",
-        "description": "Das ist der Automat aus „Erst das eine, dann das andere“. Lauf mit: Trag nach jedem Zeichen alle Zustände ein. Erreicht ein Lauf „gerade“, springt er sofort weiter.",
+        "description": "Das ist ein Automat für „Immer wieder von vorn“. Lauf mit: Trag nach jedem Zeichen alle Zustände ein. Erreicht ein Lauf C, springt er sofort zurück nach A.",
         "difficulty": 3,
-        "story": "Ich springe nach jedem Zeichen, ohne zu lesen.",
+        "story": "Nach jedem Stück springe ich zurück zum Start.",
         "author": "Pandomat",
         "tags": ["spruenge", "mitlaufen"]
       },
@@ -15633,12 +15633,12 @@
         "words": [
           {
             "id": "w1",
-            "word": ["pink", "none", "pink"],
+            "word": ["pink", "none", "pink", "none"],
             "expected": "accept"
           },
           {
             "id": "w2",
-            "word": ["pink", "none"],
+            "word": ["pink", "none", "none"],
             "expected": "reject"
           }
         ]
@@ -15647,77 +15647,50 @@
         "type": "followRun",
         "program": {
           "kind": "acceptor",
-          "startStateId": "g",
+          "startStateId": "a",
           "states": [
             {
-              "id": "g",
-              "name": "gerade",
-              "selectedSensors": ["blossomKind"],
-              "accepting": false
-            },
-            {
-              "id": "u",
-              "name": "ungerade",
-              "selectedSensors": ["blossomKind"],
-              "accepting": false
-            },
-            {
-              "id": "n",
-              "name": "nur Bambus",
+              "id": "a",
+              "name": "A",
               "selectedSensors": ["blossomKind"],
               "accepting": true
+            },
+            {
+              "id": "b",
+              "name": "B",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            },
+            {
+              "id": "c",
+              "name": "C",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
             }
           ],
           "transitions": [
             {
-              "id": "g1",
-              "from": "g",
-              "to": "u",
+              "id": "a1",
+              "from": "a",
+              "to": "b",
               "conditions": {
                 "blossomKind": "pink"
               },
               "actions": ["move"]
             },
             {
-              "id": "g0",
-              "from": "g",
-              "to": "g",
+              "id": "b0",
+              "from": "b",
+              "to": "c",
               "conditions": {
                 "blossomKind": "none"
               },
               "actions": ["move"]
             },
             {
-              "id": "u1",
-              "from": "u",
-              "to": "g",
-              "conditions": {
-                "blossomKind": "pink"
-              },
-              "actions": ["move"]
-            },
-            {
-              "id": "u0",
-              "from": "u",
-              "to": "u",
-              "conditions": {
-                "blossomKind": "none"
-              },
-              "actions": ["move"]
-            },
-            {
-              "id": "n1",
-              "from": "n",
-              "to": "n",
-              "conditions": {
-                "blossomKind": "pink"
-              },
-              "actions": ["move"]
-            },
-            {
-              "id": "g-n",
-              "from": "g",
-              "to": "n",
+              "id": "c-a",
+              "from": "c",
+              "to": "a",
               "conditions": {
                 "blossomKind": "any"
               },
@@ -15727,9 +15700,129 @@
         }
       },
       "hints": [
-        "Ist „gerade“ dabei, ist auch „nur Bambus“ dabei. Denn „gerade“ springt dorthin.",
-        "„nur Bambus“ hat keine Regel für Lücke. Nach einer Lücke fällt er weg.",
-        "„gerade“ und „ungerade“ wechseln bei jedem Bambus. Eine Lücke ändert nichts."
+        "Nach „Bambus, Lücke“ ist ein Lauf in C. C springt sofort nach A. Also sind A und C dabei.",
+        "C hat keine Regel zum Lesen. Beim nächsten Zeichen liest nur A weiter.",
+        "A ist der Ja-Zustand. Ist A am Ende dabei, sagt der Automat Ja."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "id": "L115-die-sprungtabelle",
+      "revision": 1,
+      "metadata": {
+        "title": "Die Sprungtabelle",
+        "description": "Das ist der Automat aus „Erst Lücken, dann Bambus“. Fülle seine Sprungtabelle aus: eine Zeile für A, eine für B. Im nächsten Level baust du daraus den Automaten ohne Sprung.",
+        "difficulty": 3,
+        "story": "Wohin komme ich, ohne zu lesen?",
+        "author": "Pandomat",
+        "tags": ["spruenge", "tabelle"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "nondeterminism": "jumps",
+        "runView": "all",
+        "words": []
+      },
+      "task": {
+        "type": "stateTable",
+        "program": {
+          "kind": "acceptor",
+          "startStateId": "a",
+          "states": [
+            {
+              "id": "a",
+              "name": "A",
+              "selectedSensors": ["blossomKind"],
+              "accepting": true
+            },
+            {
+              "id": "b",
+              "name": "B",
+              "selectedSensors": ["blossomKind"],
+              "accepting": true
+            }
+          ],
+          "transitions": [
+            {
+              "id": "a0",
+              "from": "a",
+              "to": "a",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "a-b",
+              "from": "a",
+              "to": "b",
+              "conditions": {
+                "blossomKind": "any"
+              },
+              "actions": []
+            },
+            {
+              "id": "b1",
+              "from": "b",
+              "to": "b",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            }
+          ]
+        },
+        "table": "jumps"
+      },
+      "guide": {
+        "mode": "tutorial",
+        "steps": [
+          {
+            "text": "Zeile A: A springt ohne Lesen nach B. Kreuze bei „Ohne Lesen erreichbar“ also A und B an.",
+            "target": {
+              "kind": "none"
+            },
+            "done": {
+              "type": "confirm"
+            }
+          },
+          {
+            "text": "Jetzt lesen A und B. Mit Bambus geht nur B weiter, nach B. Kreuze bei Bambus B an.",
+            "target": {
+              "kind": "none"
+            },
+            "done": {
+              "type": "confirm"
+            }
+          },
+          {
+            "text": "Mit Lücke geht nur A weiter, nach A. Kreuze bei Lücke A an.",
+            "target": {
+              "kind": "none"
+            },
+            "done": {
+              "type": "confirm"
+            }
+          },
+          {
+            "text": "A und B sind Ja-Zustände. Wähle am Ende „Ja“. Die Zeile B füllst du allein aus. Dann drück „Prüfen“.",
+            "target": {
+              "kind": "none"
+            },
+            "done": {
+              "type": "confirm"
+            }
+          }
+        ]
+      },
+      "hints": [
+        "Von A kommt ein Lauf ohne Lesen nach A und nach B. Denn A springt nach B.",
+        "In Zeile A lesen also A und B. A geht mit Lücke nach A, B mit Bambus nach B.",
+        "B springt nicht. In Zeile B liest nur B: mit Bambus nach B, mit Lücke kein Zustand."
       ]
     },
     {
@@ -15739,7 +15832,7 @@
       "revision": 1,
       "metadata": {
         "title": "Ohne Sprünge",
-        "description": "Neben der Aufgabe steht der Automat aus „Erst Lücken, dann Bambus“. Er hat einen Sprung. Baue einen Automaten ohne Sprung, der bei jedem Wort dasselbe sagt. Die Anleitung zeigt dir, wie.",
+        "description": "Neben der Aufgabe steht die Sprungtabelle von „Erst Lücken, dann Bambus“. Die Tabelle hast du im letzten Level selbst hergeleitet. Baue daraus einen Automaten ohne Sprung. Die Anleitung zeigt dir, wie.",
         "difficulty": 3,
         "story": "Springt A nach B, darf A alles, was B darf.",
         "author": "Pandomat",
@@ -15859,13 +15952,14 @@
             "word": ["none", "none", "pink"],
             "expected": "accept"
           }
-        ]
+        ],
+        "givenTable": "jumps"
       },
       "guide": {
         "mode": "tutorial",
         "steps": [
           {
-            "text": "Baue den gegebenen Automaten ohne Sprung nach. Nenne den ersten Zustand „A“.",
+            "text": "Jede Zeile der Sprungtabelle wird ein Zustand. Nenne den ersten Zustand „A“.",
             "target": {
               "kind": "stateName",
               "state": 0
@@ -15877,7 +15971,7 @@
             }
           },
           {
-            "text": "A liest Lücken wie vorher. Wähle bei Lücke „A“.",
+            "text": "Zeile A, Spalte „Mit Lücke“: A. Wähle bei Lücke „A“.",
             "target": {
               "kind": "symbolTarget",
               "state": 0,
@@ -15891,7 +15985,7 @@
             }
           },
           {
-            "text": "A sagt am Wortende Ja, wie im gegebenen Automaten.",
+            "text": "Zeile A sagt am Ende Ja. Mach A zum Ja-Zustand.",
             "target": {
               "kind": "endOfWord",
               "state": 0
@@ -15903,7 +15997,7 @@
             }
           },
           {
-            "text": "Jetzt der Trick: A springt nach B, also darf A alles, was B darf. B geht bei Bambus nach B. Wähle bei Bambus in A „+ Neuer Zustand“.",
+            "text": "Mit Sprung liest erst B den Bambus. Jetzt liest A ihn selbst. Wähle bei Bambus in A „+ Neuer Zustand“.",
             "target": {
               "kind": "symbolTarget",
               "state": 0,
@@ -15929,7 +16023,7 @@
             }
           },
           {
-            "text": "B liest Bambus wie vorher. Wähle bei Bambus „B“.",
+            "text": "Zeile B, Spalte „Mit Bambus“: B. Wähle bei Bambus „B“.",
             "target": {
               "kind": "symbolTarget",
               "state": 1,
@@ -15943,7 +16037,7 @@
             }
           },
           {
-            "text": "B sagt am Wortende Ja.",
+            "text": "Zeile B sagt am Ende auch Ja.",
             "target": {
               "kind": "endOfWord",
               "state": 1
@@ -15966,7 +16060,7 @@
         ]
       },
       "hints": [
-        "A springt nach B. Also bekommt A die Regel von B für Bambus.",
+        "In der Sprungtabelle steht: Zeile A geht mit Bambus nach B. Also bekommt A diese Regel.",
         "B ist ein Ja-Zustand. A ist schon einer.",
         "Zwei Zustände reichen: A liest Lücken und Bambus, B nur Bambus."
       ]

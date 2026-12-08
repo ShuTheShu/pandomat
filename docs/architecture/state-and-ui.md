@@ -224,6 +224,11 @@ hidden as well until every word is done. The card holds the chosen step and the 
 local state; the session's `chooseRunStep`, `runStepBack` and `nextRun` change the rows in
 `answers`, which are saved at once. A run played in the debugger is never a result.
 
+A „Zustandstabelle“ task shows `StateTableCard` ([`StateTable.tsx`](../../src/ui/learn/StateTable.tsx))
+or, with `table: 'jumps'`, `JumpTableCard` ([`JumpTable.tsx`](../../src/ui/learn/JumpTable.tsx),
+PD-098, ADR-148); both write cells into `answers` and check them with the session's `checkTable`,
+which asks `taskTableProgress` whether the table is complete.
+
 ## Navigation
 
 There is no router library ([ADR-024](../decisions/ADR-024-navigation-without-router.md)). The route
