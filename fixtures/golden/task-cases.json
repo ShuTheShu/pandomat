@@ -1765,6 +1765,17 @@
       "expected": { "errors": [] }
     },
     {
+      "id": "LVL-STATE-TABLE-DFA",
+      "category": "levelValidation",
+      "description": "„Zustandstabelle“ of a program with one next state per symbol: one row per state (PD-087)",
+      "level": {
+        "mode": "acceptor",
+        "acceptor": { "alphabet": ["none", "pink"], "stage": "explicit", "words": [] },
+        "task": { "type": "stateTable", "program": "odd" }
+      },
+      "expected": { "errors": [] }
+    },
+    {
       "id": "LVL-STATE-TABLE-WORDS",
       "category": "levelValidation",
       "description": "„Zustandstabelle“ replaces the example words",
@@ -1783,7 +1794,7 @@
     {
       "id": "LVL-STATE-TABLE-WITHOUT-NFA",
       "category": "levelValidation",
-      "description": "„Zustandstabelle“ needs several runs",
+      "description": "„Zustandstabelle“ of a program with several next states needs several runs",
       "level": {
         "mode": "acceptor",
         "acceptor": { "alphabet": ["none", "pink"], "stage": "classic", "words": [] },

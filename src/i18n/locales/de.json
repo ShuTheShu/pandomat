@@ -1663,7 +1663,11 @@
       "row": "Nimm eine Zeile. Schau für jeden Zustand der Menge nach, wohin seine Regeln mit dem Zeichen führen.",
       "union": "Kreuz alle Ziele zusammen an. Hat keiner eine Regel, kreuz „Kein Zustand“ an.",
       "end": "Ist ein Ja-Zustand in der Menge, wähle „Ja“. Sonst wähle „Nein“.",
-      "check": "Drück „Prüfen“. Für jede neue Menge kommt eine Zeile dazu. Kommt keine neue mehr, ist die Tabelle fertig."
+      "check": "Drück „Prüfen“. Für jede neue Menge kommt eine Zeile dazu. Kommt keine neue mehr, ist die Tabelle fertig.",
+      "rowSingle": "Nimm eine Zeile. Schau nach, wohin die Regel des Zustands mit dem Zeichen führt.",
+      "pickSingle": "Wähle diesen Zustand. Hat der Zustand keine Regel für das Zeichen, wähle „Kein Zustand“.",
+      "endSingle": "Ist der Zustand ein Ja-Zustand, wähle „Ja“. Sonst wähle „Nein“.",
+      "checkSingle": "Drück „Prüfen“. Jeder neue Zustand bekommt eine Zeile. Kommt keiner mehr dazu, ist die Tabelle fertig."
     },
     "writePattern": {
       "build": "Bau dein Muster mit den Knöpfen unter dem Muster oder mit der Tastatur.",
@@ -1978,7 +1982,16 @@
     "complete": "Die Tabelle ist fertig. Jede Zustandsmenge hat ihre Zeile.",
     "tryWord": "Zum Nachprüfen: Probier unten ein eigenes Wort mit „Alle Läufe“. Die Zeile „Zustände“ zeigt die Menge nach jedem Zeichen.",
     "summaryDone": "Die Tabelle ist fertig.",
-    "summaryOpen": "Die Tabelle ist noch nicht fertig. Prüfe, bis keine neue Zeile mehr dazukommt."
+    "summaryOpen": "Die Tabelle ist noch nicht fertig. Prüfe, bis keine neue Zeile mehr dazukommt.",
+    "introSingle": "Jede Zeile ist ein Zustand. Wähle, wohin der Automat von dort mit Lücke und mit Bambus geht. Sag dazu, ob es ein Ja-Zustand ist. Dann prüfe.",
+    "newRowsSingle": "Für jeden neuen Zustand kommt beim Prüfen eine Zeile dazu.",
+    "setColumnSingle": "Zustand",
+    "endColumnSingle": "Ja-Zustand?",
+    "endSingle": "Ist {row} ein Ja-Zustand?",
+    "wrongCellSingle": "Stimmt noch nicht. Wohin führt die Regel von {states} mit {symbol}?",
+    "wrongEndSingle": "Stimmt noch nicht. Schau nach, ob {states} ein Ja-Zustand ist.",
+    "completeSingle": "Die Tabelle ist fertig. Jeder Zustand hat seine Zeile.",
+    "tryWordSingle": "Zum Nachprüfen: Probier unten ein eigenes Wort. Die Lauf-Tabelle im Debugger zeigt den Zustand nach jedem Zeichen."
   },
   "follow": {
     "heading": "Mitlaufen",
@@ -2010,6 +2023,7 @@
     "extra": "{state} ist zu viel: Keine Regel mit {symbol} führt nach {state}.",
     "endYes": "{state} ist ein Ja-Zustand. Ein Lauf endet dort, also Ja.",
     "endNo": "Hier ist kein Ja-Zustand dabei. Also Nein.",
+    "endNoOne": "{state} ist kein Ja-Zustand. Also Nein.",
     "endNone": "Kein Lauf ist übrig. Also Nein."
   }
 }

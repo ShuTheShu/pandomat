@@ -784,8 +784,8 @@ def task_errors(lvl):
         if any(len(w['word']) > FOLLOW_WORD_MAX for w in words) or sum(len(w['word']) + 1 for w in words) > FOLLOW_ANSWERS_MAX:
             errors.append('TASK_SPEC_MISMATCH')
     if task is not None and task['type'] == 'stateTable':
-        # „Zustandstabelle“ (PD-083): a nondeterministic program whose table fits; no example words
-        if level_mode(lvl) != 'acceptor' or nondeterminism_of(lvl) is None:
+        # „Zustandstabelle“ (PD-083, PD-087): a program whose table fits; no example words
+        if level_mode(lvl) != 'acceptor':
             errors.append('TASK_SPEC_MISMATCH')
         program_errors = given_program_errors(lvl, task['program'], must_run=True)
         errors += program_errors

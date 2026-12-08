@@ -3,7 +3,7 @@
 // deterministic, atomic step from one set to the next – or the learner chooses one run. Runs are
 // the definition of acceptance: Ja if at least one run reads the whole word and ends in a Ja-state.
 // Everything here is ordered: states in the order of the program, rules in the order of the program.
-import type { AcceptorContext } from './acceptor'
+import { WORD_SYMBOLS, type AcceptorContext } from './acceptor'
 import { findState, isJump, outgoingTransitions, transitionMatches } from './automaton'
 import type { Automaton, Transition, Verdict, Word, WordSymbol } from './types'
 
@@ -35,6 +35,17 @@ export function jumpsFrom(a: Automaton, stateId: string): Transition[] {
 export function rulesFor(a: Automaton, stateId: string, symbol: WordSymbol): Transition[] {
   return outgoingTransitions(a, stateId).filter(
     (t) => !isJump(t) && transitionMatches(t, ['blossomKind'], { blossomKind: symbol }),
+  )
+}
+
+/**
+ * Whether the automaton has several runs on some word: a jump, or two reading rules of one state
+ * for one symbol. Without either it has one next state per symbol (a DFA, PD-087).
+ */
+export function needsSeveralRuns(a: Automaton): boolean {
+  return a.states.some(
+    (s) =>
+      jumpsFrom(a, s.id).length > 0 || WORD_SYMBOLS.some((symbol) => rulesFor(a, s.id, symbol).length > 1),
   )
 }
 

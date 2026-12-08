@@ -1663,7 +1663,11 @@
       "row": "Take a row. For every state of the set, look where its rules lead with the symbol.",
       "union": "Tick all targets together. If none has a rule, tick “No state”.",
       "end": "If a yes state is in the set, choose “Yes”. Otherwise choose “No”.",
-      "check": "Press “Check”. Every new set gets a row. When no new one comes, the table is complete."
+      "check": "Press “Check”. Every new set gets a row. When no new one comes, the table is complete.",
+      "rowSingle": "Take a row. Look where the rule of the state leads with the symbol.",
+      "pickSingle": "Choose that state. If the state has no rule for the symbol, choose “No state”.",
+      "endSingle": "If the state is a yes state, choose “Yes”. Otherwise choose “No”.",
+      "checkSingle": "Press “Check”. Every new state gets a row. When no new one comes, the table is complete."
     },
     "writePattern": {
       "build": "Build your pattern with the buttons below the pattern or with the keyboard.",
@@ -1978,7 +1982,16 @@
     "complete": "The table is complete. Every set of states has its row.",
     "tryWord": "To check: try a word of your own below with “All runs”. The line “States” shows the set after every symbol.",
     "summaryDone": "The table is complete.",
-    "summaryOpen": "The table is not complete yet. Check until no new row is added."
+    "summaryOpen": "The table is not complete yet. Check until no new row is added.",
+    "introSingle": "Each row is a state. Choose where the automaton goes from there with gap and with bamboo. Also say whether it is a yes state. Then check.",
+    "newRowsSingle": "For every new state, checking adds a row.",
+    "setColumnSingle": "State",
+    "endColumnSingle": "Yes state?",
+    "endSingle": "Is {row} a yes state?",
+    "wrongCellSingle": "Not right yet. Where does the rule of {states} lead with {symbol}?",
+    "wrongEndSingle": "Not right yet. Look whether {states} is a yes state.",
+    "completeSingle": "The table is complete. Every state has its row.",
+    "tryWordSingle": "To check: try a word of your own below. The table of runs in the debugger shows the state after every symbol."
   },
   "follow": {
     "heading": "Follow along",
@@ -2010,6 +2023,7 @@
     "extra": "{state} is too much: no rule with {symbol} leads to {state}.",
     "endYes": "{state} is a yes state. A run ends there, so Yes.",
     "endNo": "There is no yes state here. So No.",
+    "endNoOne": "{state} is not a yes state. So No.",
     "endNone": "No run is left. So No."
   }
 }

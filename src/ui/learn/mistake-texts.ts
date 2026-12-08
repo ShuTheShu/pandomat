@@ -45,5 +45,8 @@ export function endMistakeText(
   const mistake = endMistake(program, set, answer)
   if (mistake === undefined) return undefined
   if (mistake.kind === 'yesState') return t('mistake.endYes', { state: stateName(program, mistake.state) })
+  const [only] = set
+  if (only !== undefined && set.length === 1)
+    return t('mistake.endNoOne', { state: stateName(program, only) })
   return set.length === 0 ? t('mistake.endNone') : t('mistake.endNo')
 }

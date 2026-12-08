@@ -5,7 +5,7 @@ import { normalizeAlphabet, stageOfTrap, wordKey, wordsUpTo } from './acceptor'
 import { canonicalJson, canonicalLevel } from './canonical'
 import { error, type Diagnostic, type DiagnosticCode } from './diagnostics'
 import { LIMITS } from './limits'
-import { nfaVerdict } from './nfa'
+import { needsSeveralRuns, nfaVerdict } from './nfa'
 import { parsePatternText, patternAutomaton } from './pattern'
 import {
   levelMode,
@@ -235,8 +235,9 @@ export function setTaskChoice(level: Level, choice: TaskChoice, program: Automat
       }
     }
     case 'stateTable': {
-      // „Zustandstabelle“ (PD-083): a nondeterministic level „Ohne Falle“; the table replaces the
-      // example words, and the learner's own word is for trying out.
+      // „Zustandstabelle“ (PD-083): the table replaces the example words, and the learner's own word
+      // is for trying out. A nondeterministic program needs several next states („Ohne Falle“); one
+      // with one next state per symbol keeps the level as it is (PD-087).
       const given =
         level.task?.type === 'stateTable' || level.task?.type === 'findRun'
           ? level.task.program
@@ -244,12 +245,14 @@ export function setTaskChoice(level: Level, choice: TaskChoice, program: Automat
       const acceptor =
         base.acceptor === undefined
           ? undefined
-          : {
-              ...base.acceptor,
-              stage: stageOfTrap('optional'),
-              nondeterminism: base.acceptor.nondeterminism ?? ('nextStates' as const),
-              words: [],
-            }
+          : needsSeveralRuns(given) || base.acceptor.nondeterminism !== undefined
+            ? {
+                ...base.acceptor,
+                stage: stageOfTrap('optional'),
+                nondeterminism: base.acceptor.nondeterminism ?? ('nextStates' as const),
+                words: [],
+              }
+            : { ...base.acceptor, words: [] }
       return {
         ...base,
         ...(acceptor === undefined ? {} : { acceptor }),
@@ -633,11 +636,15 @@ const SEVERAL_RUNS_KINDS: ReadonlySet<Question['kind']> = new Set(['statesAfter'
 /**
  * „Art des Automaten“ (PD-079): several next states, and jumps, need „Ohne Falle“. One next state per
  * symbol drops what only several runs have: the start view, trying runs while answering and the
- * questions about several runs. „Lauf finden“ and „Zustandstabelle“ always have several runs, so
- * they keep them.
+ * questions about several runs. „Lauf finden“ always has several runs, and so does a „Zustandstabelle“
+ * of a program with several next states or jumps, so they keep them.
  */
 export function setNondeterminism(level: Level, nondeterminism: Nondeterminism | undefined): Level {
-  if (nondeterminism === undefined && (level.task?.type === 'findRun' || level.task?.type === 'stateTable'))
+  if (
+    nondeterminism === undefined &&
+    (level.task?.type === 'findRun' ||
+      (level.task?.type === 'stateTable' && needsSeveralRuns(level.task.program)))
+  )
     return level
   const edited = editSpec(level, (s) => {
     const next: Mutable<AcceptorSpec> = { ...s }

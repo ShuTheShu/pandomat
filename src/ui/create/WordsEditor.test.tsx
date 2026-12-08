@@ -196,17 +196,31 @@ describe('WordsEditor: several runs (PD-079)', () => {
     renderWords(find)
     expect(screen.getByRole('option', { name: 'Ein Folgezustand je Zeichen' })).toBeDisabled()
   })
-  it('„Zustandstabelle“ has no example words and always several runs (PD-083)', () => {
-    const table = setTaskChoice(acceptorLevel, 'stateTable', {
+  it('„Zustandstabelle“ has no example words; with an NFA always several runs (PD-083, PD-087)', () => {
+    const guess = (to: string) =>
+      ({ id: `a-${to}`, from: 'a', to, conditions: { blossomKind: 'pink' }, actions: ['move'] }) as const
+    const nfa = setTaskChoice(acceptorLevel, 'stateTable', {
+      kind: 'acceptor',
+      startStateId: 'a',
+      states: [
+        { id: 'a', name: 'A', selectedSensors: ['blossomKind'], accepting: false },
+        { id: 'b', name: 'B', selectedSensors: ['blossomKind'], accepting: true },
+      ],
+      transitions: [guess('a'), guess('b')],
+    })
+    const { unmount } = renderWords(nfa)
+    expect(screen.getByRole('option', { name: 'Ein Folgezustand je Zeichen' })).toBeDisabled()
+    expect(screen.queryByRole('heading', { name: /^Beispielwörter/ })).toBeNull()
+    expect(document.querySelector('.word-edit-list')).toBeNull()
+    unmount()
+    const dfa = setTaskChoice(acceptorLevel, 'stateTable', {
       kind: 'acceptor',
       startStateId: 'a',
       states: [{ id: 'a', name: 'A', selectedSensors: ['blossomKind'], accepting: true }],
       transitions: [],
     })
-    renderWords(table)
-    expect(screen.getByRole('option', { name: 'Ein Folgezustand je Zeichen' })).toBeDisabled()
-    expect(screen.queryByRole('heading', { name: /^Beispielwörter/ })).toBeNull()
-    expect(document.querySelector('.word-edit-list')).toBeNull()
+    renderWords(dfa)
+    expect(screen.getByRole('option', { name: 'Ein Folgezustand je Zeichen' })).toBeEnabled()
   })
 })
 

@@ -18,6 +18,7 @@ import {
   type LevelEdit,
 } from '../../core/level-commands'
 import { trapOfStage } from '../../core/acceptor'
+import { needsSeveralRuns } from '../../core/nfa'
 import {
   ACCEPTOR_TRAPS,
   NONDETERMINISMS,
@@ -87,10 +88,13 @@ export function WordsEditor({ level, edit }: Props) {
             edit(okEdit((l) => setNondeterminism(l, next)))
           }}
         >
-          {/* „Lauf finden“ always has several runs (PD-079). */}
+          {/* „Lauf finden“ always has several runs (PD-079), a table of an NFA too (PD-087). */}
           <option
             value="deterministic"
-            disabled={level.task?.type === 'findRun' || level.task?.type === 'stateTable'}
+            disabled={
+              level.task?.type === 'findRun' ||
+              (level.task?.type === 'stateTable' && needsSeveralRuns(level.task.program))
+            }
           >
             {t('acceptor.rule.deterministic')}
           </option>

@@ -2,7 +2,7 @@
 // cells say what to look at, and the read-only table beside a conversion task.
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
-import type { Level } from '../../core/types'
+import type { Automaton, Level } from '../../core/types'
 import { levelLibrary } from '../../state/hooks'
 import { createLevelLibrary, findLevel } from '../../state/level-library'
 import { createProgressStore, statusOf } from '../../state/progress'
@@ -12,6 +12,34 @@ import { StateTableCard, StateTableView } from './StateTable'
 
 const builtIn = (id: string) => findLevel(levelLibrary().getState(), id)!.level
 const L102 = 'L102-die-zustandstabelle'
+
+/** „Ungerade viele Bambusse“ with one next state per symbol, and a trap for a golden bamboo. */
+const rule = (id: string, from: string, to: string, symbol: 'none' | 'pink') =>
+  ({ id, from, to, conditions: { blossomKind: symbol }, actions: ['move'] }) as const
+const odd: Automaton = {
+  kind: 'acceptor',
+  startStateId: 'g',
+  states: [
+    { id: 'g', name: 'gerade', selectedSensors: ['blossomKind'], accepting: false },
+    { id: 'u', name: 'ungerade', selectedSensors: ['blossomKind'], accepting: true },
+  ],
+  transitions: [
+    rule('g0', 'g', 'g', 'none'),
+    rule('g1', 'g', 'u', 'pink'),
+    rule('u0', 'u', 'u', 'none'),
+    rule('u1', 'u', 'g', 'pink'),
+  ],
+}
+/** A level with the table of `odd`, built from L102 (PD-087). */
+const dfaLevel = (): Level => {
+  const base = builtIn(L102)
+  return {
+    ...base,
+    id: 'dfa-table',
+    acceptor: { alphabet: ['none', 'pink'], stage: 'explicit', words: [] },
+    task: { type: 'stateTable', program: odd },
+  }
+}
 
 function renderCard(level: Level) {
   const progress = createProgressStore(() => '2026-12-07T12:00:00.000Z')
@@ -67,7 +95,7 @@ describe('StateTableCard', () => {
     expect(within(cell('A', 'Bambus')).getByText('A fehlt: A bleibt mit Bambus in A.')).toBeInTheDocument()
     expect(
       within(screen.getByRole('group', { name: 'Ist in A ein Ja-Zustand?' })).getByText(
-        'Hier ist kein Ja-Zustand dabei. Also Nein.',
+        'A ist kein Ja-Zustand. Also Nein.',
       ),
     ).toBeInTheDocument()
     expect(screen.getAllByRole('group', { name: /^Zeile / })).toHaveLength(1)
@@ -124,6 +152,55 @@ describe('StateTableCard', () => {
   })
 })
 
+describe('StateTableCard with one next state per symbol (PD-087)', () => {
+  it('a row is a state and a cell is one choice; the table completes the level', () => {
+    const level = dfaLevel()
+    const { progress } = renderCard(level)
+    expect(screen.getByText(/Jede Zeile ist ein Zustand\./)).toBeInTheDocument()
+    const pick = (group: HTMLElement, name: string) => {
+      fireEvent.click(within(group).getByRole('radio', { name }))
+    }
+    expect(within(cell('gerade', 'Lücke')).queryByRole('checkbox')).toBeNull()
+    pick(cell('gerade', 'Lücke'), 'ungerade')
+    pick(cell('gerade', 'Lücke'), 'gerade')
+    expect(within(cell('gerade', 'Lücke')).getByRole('radio', { name: 'ungerade' })).not.toBeChecked()
+    pick(cell('gerade', 'Bambus'), 'gerade')
+    check()
+    // The first mistake with its rule.
+    expect(cell('gerade', 'Bambus')).toHaveTextContent(
+      'ungerade fehlt: gerade geht mit Bambus nach ungerade.',
+    )
+    pick(cell('gerade', 'Bambus'), 'ungerade')
+    fireEvent.click(
+      within(screen.getByRole('group', { name: 'Ist gerade ein Ja-Zustand?' })).getByRole('radio', {
+        name: 'Ja',
+      }),
+    )
+    check()
+    expect(screen.getByRole('status')).toHaveTextContent('Neue Zeile: ungerade')
+    expect(screen.getByRole('group', { name: 'Ist gerade ein Ja-Zustand?' })).toHaveTextContent(
+      'gerade ist kein Ja-Zustand. Also Nein.',
+    )
+    fireEvent.click(
+      within(screen.getByRole('group', { name: 'Ist gerade ein Ja-Zustand?' })).getByRole('radio', {
+        name: 'Nein',
+      }),
+    )
+    pick(cell('ungerade', 'Lücke'), 'ungerade')
+    pick(cell('ungerade', 'Bambus'), 'gerade')
+    fireEvent.click(
+      within(screen.getByRole('group', { name: 'Ist ungerade ein Ja-Zustand?' })).getByRole('radio', {
+        name: 'Ja',
+      }),
+    )
+    check()
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Die Tabelle ist fertig. Jeder Zustand hat seine Zeile.',
+    )
+    expect(statusOf(progress.getState(), level.id, level.revision)).toBe('completed')
+  })
+})
+
 describe('StateTableView', () => {
   it('shows every set with its next sets and whether it says Ja', () => {
     const level = builtIn(L102)
@@ -139,6 +216,18 @@ describe('StateTableView', () => {
       ['A+B', 'A+C', 'A+B+C', 'Nein'],
       ['A+C', 'A', 'A+B', 'Ja'],
       ['A+B+C', 'A+C', 'A+B+C', 'Ja'],
+    ])
+  })
+
+  it('with one next state per symbol the rows are states', () => {
+    render(<StateTableView program={odd} alphabet={['none', 'pink']} />)
+    const lines = within(screen.getByRole('table', { name: 'Zustandstabelle' }))
+      .getAllByRole('row')
+      .map((r) => [...r.querySelectorAll('th, td')].map((c) => c.textContent))
+    expect(lines).toEqual([
+      ['Zustand', 'Mit Lücke', 'Mit Bambus', 'Ja-Zustand?'],
+      ['gerade', 'gerade', 'ungerade', 'Nein'],
+      ['ungerade', 'ungerade', 'gerade', 'Ja'],
     ])
   })
 })

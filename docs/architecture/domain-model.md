@@ -352,7 +352,8 @@ classDiagram
   predict questions `statesAfter` (the set after `step` symbols, 0 … the word's length) and
   `runCount` exist only in nondeterministic levels.
 - **„Zustandstabelle“** (`stateTable`, PD-083, [ADR-138](../decisions/ADR-138-state-table-task.md))
-  levels are nondeterministic acceptor levels without example words; the learner fills in the
+  levels are acceptor levels without example words – nondeterministic, or with one next state per
+  symbol, where every row is one state (PD-087, [ADR-141](../decisions/ADR-141-state-table-of-a-dfa.md)); the learner fills in the
   state table of `program` ([`state-table.ts`](../../src/core/state-table.ts): the reachable sets
   breadth first, at most eight rows). A row appears once a checked cell reaches its set; a complete
   table completes the level. `acceptor.givenTable` shows the automaton to convert (`given`) as its

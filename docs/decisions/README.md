@@ -141,9 +141,10 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 135 | [Nondeterministic acceptors as sets of states, with chosen runs as input](ADR-135-nondeterministic-acceptors.md) | Accepted, amended by ADR-136, ADR-138, ADR-139 and ADR-140 |
 | 136 | [Patterns as a small language of the core, run on the acceptor engine](ADR-136-patterns.md) | Accepted, amended by ADR-139 |
 | 137 | [The open app looks for a new version when it comes back and once an hour](ADR-137-look-for-updates-on-resume.md) | Accepted |
-| 138 | [The state table as a task type, and as a view of the automaton to convert](ADR-138-state-table-task.md) | Accepted, amended by ADR-140 |
+| 138 | [The state table as a task type, and as a view of the automaton to convert](ADR-138-state-table-task.md) | Accepted, amended by ADR-140 and ADR-141 |
 | 139 | [A conversion is checked on the whole language](ADR-139-given-language-check.md) | Accepted |
 | 140 | [„Mitlaufen“ as a task type, and the Lauf-Tabelle for every acceptor](ADR-140-follow-run-task.md) | Accepted |
+| 141 | [The state table also for automata with one next state per symbol](ADR-141-state-table-of-a-dfa.md) | Accepted |
 
 ## How to write an ADR
 

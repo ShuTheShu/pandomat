@@ -1,4 +1,4 @@
-// „Zustandstabelle“ (state table, PD-083): the sets of states of a nondeterministic acceptor, one row
+// „Zustandstabelle“ (state table, PD-083): the sets of states of an acceptor, one row
 // per set, as the learner fills it in before building the automaton with one rule per symbol. A row
 // says, for every symbol, which set the runs reach, and whether a Ja-state is in the set. The rows
 // are the sets reachable from the start set, in a fixed order: the start set first, then each new
@@ -123,6 +123,12 @@ export function tableProgress(table: StateTable, answers: Readonly<Record<string
   const complete = shown.size === table.rows.length && correct.size === expected.size
   return { shown: [...shown].sort((a, b) => a - b), correct, complete }
 }
+
+/**
+ * Every row is one state or none (PD-087): the table of an automaton with one next state per
+ * symbol. Then a cell is one choice, and the rows are the states themselves.
+ */
+export const singleTable = (table: StateTable): boolean => table.rows.every((row) => row.set.length <= 1)
 
 /** The name of a row: the names of its states joined by „+“ („A+B“), as the states of the DFA. */
 export const rowName = (set: readonly string[], noState: string, nameOf: (id: string) => string): string =>

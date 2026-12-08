@@ -533,7 +533,9 @@ describe('TaskEditor: state table (PD-083)', () => {
     expect(options(choice())).toContain('Zustandstabelle (die Zustandsmengen eines Automaten eintragen)')
     fireEvent.change(choice(), { target: { value: 'stateTable' } })
     expect(state.level.task).toEqual({ type: 'stateTable', program: acceptor(true) })
-    expect(state.level.acceptor).toMatchObject({ words: [], nondeterminism: 'nextStates' })
+    // One next state per symbol: one row per state, and the level keeps its kind (PD-087).
+    expect(state.level.acceptor?.words).toEqual([])
+    expect(state.level.acceptor?.nondeterminism).toBeUndefined()
     expect(screen.getByText('Jetzt: 1 Zustände, 2 Regeln.')).toBeVisible()
   })
 

@@ -703,6 +703,27 @@ describe('acceptor levels with several runs (PD-079)', () => {
     expect(setTaskChoice(table, 'build', nfa).task).toBeUndefined()
   })
 
+  it('a „Zustandstabelle“ of an automaton with one next state per symbol keeps the level as it is (PD-087)', () => {
+    // The first rule of each state and symbol: one next state per symbol.
+    const dfa = {
+      ...nfa,
+      transitions: nfa.transitions.filter(
+        (t, i, all) =>
+          all.findIndex((u) => u.from === t.from && u.conditions.blossomKind === t.conditions.blossomKind) ===
+          i,
+      ),
+    }
+    const table = setTaskChoice(words, 'stateTable', dfa)
+    expect(table.task).toEqual({ type: 'stateTable', program: dfa })
+    expect(table.acceptor?.nondeterminism).toBeUndefined()
+    expect(table.acceptor?.stage).toBe(words.acceptor?.stage)
+    expect(table.acceptor?.words).toEqual([])
+    expect(validateLevel(table).errors).toEqual([])
+    // Several next states can be switched off again: the program needs none.
+    const several = setNondeterminism(table, 'nextStates')
+    expect(setNondeterminism(several, undefined).acceptor?.nondeterminism).toBeUndefined()
+  })
+
   it('„Mitlaufen“ takes its verdicts from the given program, never a chosen run (PD-085)', () => {
     const several = setRunView(setNondeterminism(words, 'nextStates'), 'choose')
     const follow = setTaskChoice(several, 'followRun', nfa)

@@ -941,6 +941,14 @@ On 2026-11-28 the project owner asked for a UX review with prototypes. The codin
 - **Every acceptor has the Lauf-Tabelle** in the debugger, not only those with several runs. With one next state per symbol it has one row and no row „Zustände“: „Ein Lauf · bis Zeichen 2“. The view switch „Selbst wählen“ / „Alle Läufe“ and the choices stay for several runs.
 - **„Ganzer Lauf“** (whole run, a check chip in „Alle Läufe“ and for one run) shows every column of the word at once instead of the columns read so far, and marks the current one. A column heading then goes to that step („Zu 2. Lücke springen“), forwards or back. Program levels (pandas in a garden) keep their debugger as it is.
 
+## PD-087 – The state table also for automata with one next state per symbol
+
+*Decided on 2026-12-08 by the project owner with the plan for path 3 („Vielleicht sollten wir die Übergangstabellen ganz zu Anfang von Pfad 3 einführen. Noch bevor wir nicht-determinismus einführen.“; approved with „Ja, und auch mit 5.“). Amends PD-083; implemented in [ADR-141](../decisions/ADR-141-state-table-of-a-dfa.md). Step 2 of three; the levels that use it come with the new first chapter of path 3.*
+
+- **A „Zustandstabelle“ (state table) may belong to an automaton with one next state per symbol.** Then every row is one state: „Jede Zeile ist ein Zustand. Wähle, wohin der Automat von dort mit Lücke und mit Bambus geht.“ A cell is one choice (radio buttons) instead of ticks. The column heads say „Zustand“ and „Ja-Zustand?“, the end asks „Ist gerade ein Ja-Zustand?“. Rows still appear by themselves when a checked cell reaches a new state, and mistakes are named with their rule („ungerade fehlt: gerade geht mit Bambus nach ungerade.“, „gerade ist kein Ja-Zustand. Also Nein.“).
+- So the table can be learned before several runs: first for an automaton the learner knows, then for sets of states (L102). The same holds for the read-only table beside a conversion.
+- **„Level erstellen“** keeps an acceptor level with one next state per symbol as it is when „Zustandstabelle“ is chosen; only an automaton with several next states or jumps switches to several runs.
+
 ## Non-goals for version 1
 
 No cloud synchronization, no multi-user account (local profiles without login per PD-014 are not accounts), no role management, no hidden exam tests, no automatic solvability search for custom levels, no bounded world edges.

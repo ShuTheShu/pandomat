@@ -407,10 +407,9 @@ function taskDiagnostics(level: Level): Diagnostic[] {
       errors.push(mismatch('tableSize'))
   }
   if (task?.type === 'stateTable') {
-    // „Zustandstabelle“ (PD-083): a nondeterministic program whose table fits on a screen; no
-    // example words (the table replaces them).
-    if (levelMode(level) !== 'acceptor' || level.acceptor?.nondeterminism === undefined)
-      errors.push(mismatch('mode'))
+    // „Zustandstabelle“ (PD-083): a program whose table fits on a screen – with several next states
+    // or, one row per state, with one (PD-087); no example words (the table replaces them).
+    if (levelMode(level) !== 'acceptor') errors.push(mismatch('mode'))
     const programErrors = givenProgramErrors(level, 'program', task.program, true)
     errors.push(...programErrors)
     if ((level.acceptor?.words.length ?? 0) > 0) errors.push(mismatch('words'))
