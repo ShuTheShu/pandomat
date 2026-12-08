@@ -270,6 +270,9 @@ export function createSimulationStore(sources: SimulationSources): StoreApi<Simu
       }
     }
 
+    // „Start“ was pressed and not paused since (PD-097): a run that waits for a choice goes on once
+    // the learner chose, instead of waiting for „Fortsetzen“.
+    let playing = false
     return {
       run: undefined,
       speed: 'normal',
@@ -286,13 +289,16 @@ export function createSimulationStore(sources: SimulationSources): StoreApi<Simu
       tried: [],
       play: () => {
         const run = ensureRun()
+        playing = run !== undefined
         if (run !== undefined) set({ run: start(run) })
       },
       pause: () => {
+        playing = false
         const run = get().run
         if (run !== undefined) set({ run: pause(run) })
       },
       stepForward: () => {
+        playing = false
         const run = ensureRun()
         if (run === undefined) return
         set(advance(run.snapshot.status === 'running' ? pause(run) : run, true))
@@ -300,24 +306,29 @@ export function createSimulationStore(sources: SimulationSources): StoreApi<Simu
       choose: (choice) => {
         const run = ensureRun()
         if (run === undefined) return
-        set(advance(run.snapshot.status === 'running' ? pause(run) : run, true, choice))
+        const next = advance(run.snapshot.status === 'running' ? pause(run) : run, true, choice)
+        set(playing && next.run.snapshot.status === 'paused' ? { ...next, run: start(next.run) } : next)
       },
       startView: () => get().runView ?? sources.runView?.() ?? 'all',
       prepare: () => {
         ensureRun()
       },
       setRunView: (view) => {
+        playing = false
         set({ runView: view, run: undefined, animation: undefined, startErrors: [] })
       },
       stepBack: () => {
+        playing = false
         const run = get().run
         if (run !== undefined) set({ run: stepBack(run), animation: undefined })
       },
       stop: () => {
+        playing = false
         const run = get().run
         if (run !== undefined) set({ run: stop(run) })
       },
       reset: () => {
+        playing = false
         set({
           run: undefined,
           startErrors: [],

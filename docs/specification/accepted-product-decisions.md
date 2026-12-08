@@ -1054,6 +1054,8 @@ On 2026-11-28 the project owner asked for a UX review with prototypes. The codin
 - **„Finde einen Lauf zum Ja“** needs one row that ends in a Ja-state; a row to Nein or one that stops says so and asks for „Schritt zurück“. **„Finde alle Läufe“** needs every run of the word once: „Nächster Lauf“ adds a row, a row written twice is named, and the count „1 von 3 Läufen“ stays.
 - **The debugger is not judged.** It is hidden until the level is done, as in „Mitlaufen“; then it is free to replay the runs („Selbst wählen“).
 - **L64, L106 and L110** are rewritten for the table (new revisions). L110 „Wo springt der Lauf?“ uses the automaton of „Erst Lücken, dann Bambus“ (words „Lücke, Bambus“ and „Lücke, Lücke, Bambus“) and a new lesson „Der Sprung ist eine Wahl“ (owner: „Der Text in „Jede Stelle ein Lauf“ ist komplett wirr. Auch der Automat zu „Wo springt der Lauf“ ist wirr“).
+- **„Start“ goes on after a choice.** With „Selbst wählen“ a playing run pauses at a choice; once the learner chose, it plays on by itself instead of waiting for „Fortsetzen“ (continue). „Pause“, „Einzelschritt“ and „Schritt zurück“ end the playing, so a run stepped by hand still waits.
+- **„Lauf-Tabelle“ in the control row for every acceptor.** The button sits next to the other debugger buttons also with several runs (amends PD-092); the row of „Selbst wählen | Alle Läufe“ keeps only the view switch.
 
 ## Non-goals for version 1
 

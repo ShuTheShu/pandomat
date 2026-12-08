@@ -1,8 +1,8 @@
 // The debugger part for acceptors: the Lauf-Tabelle (every acceptor, PD-086) and, with several runs
 // (PD-079, concept §2.2 and §4), the switch between „Selbst wählen“ and „Alle Läufe“, what the last
 // step did and the choice of the next step. The engine decides; this only shows and passes the
-// learner's choice on. With one run the toggle of the table sits in the debugger's control row
-// (PD-092), so the dock needs no row of its own for it.
+// learner's choice on. The toggle of the table sits in the debugger's control row (PD-092, PD-097),
+// so the dock needs no row of its own for it.
 import { useEffect, useId, useState } from 'react'
 import type { WordSymbol } from '../../core/types'
 import { t } from '../../i18n'
@@ -20,9 +20,8 @@ interface Props {
   readonly viewLocked?: boolean
   /** Several next states or jumps: the view switch and the choices; otherwise only the table. */
   readonly severalRuns?: boolean
-  /** Whether the Lauf-Tabelle is open; the debugger keeps it, as its toggle may sit in the bar. */
+  /** Whether the Lauf-Tabelle is open; the debugger keeps it, as its toggle sits in the bar. */
   readonly tableOpen: boolean
-  readonly onTableOpen: (open: boolean) => void
   /** The id of the table's container, for the toggle's `aria-controls`. */
   readonly tableId: string
 }
@@ -59,7 +58,6 @@ export function RunsControls({
   viewLocked = false,
   severalRuns = true,
   tableOpen,
-  onTableOpen,
   tableId,
 }: Props) {
   const run = useSimulation(simulation, (s) => s.run)
@@ -101,7 +99,6 @@ export function RunsControls({
               </button>
             ))}
           </div>
-          <RunTableToggle open={tableOpen} onOpen={onTableOpen} tableId={tableId} />
         </div>
       )}
       {viewLocked && (

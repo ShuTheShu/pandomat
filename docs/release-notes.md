@@ -8,6 +8,8 @@ The app is in German and, since PD-066, in English. UI labels are quoted exactly
 - **Runs in a table** (PD-097): „Finde einen Lauf zum Ja“, „Finde alle Läufe“ and „Wo springt der Lauf?“ no longer judge the debugger. You write each run into the Lauf-Tabelle step by step – „Liest Bambus, weiter mit:“, „Springt ohne Lesen nach:“, „Hört auf“ – and „Prüfen“ names a step the automaton cannot take. The debugger opens once you are done.
 - **„Wo springt der Lauf?“** uses the automaton for „Erst Lücken, dann Bambus“ you already know, with a new introduction „Der Sprung ist eine Wahl“ (the jump is a choice).
 - **Only jumps in „Entweder – oder“** (either – or, PD-096): there and in „Erst das eine, dann das andere“ you may only add jumps; reading rules, new states and Ja/Nein are locked. „Level erstellen“ offers „Sprünge“ (jumps) among the allowed changes.
+- **„Start“ goes on after a choice:** with „Selbst wählen“ the run plays on by itself once you picked the next step.
+- **„Lauf-Tabelle“ always in the control row**, also for automata with several runs.
 
 ### Path 3: one automaton, and tables before converting (2026-12-08)
 - **The same automaton throughout the chapter** (PD-093): „Alle Läufe auf einmal“ and „Mengen in der Tabelle“ now also use the automaton for „Das vorletzte Zeichen ist ein Bambus“ (A, B and C), instead of switching to a smaller one in between.
