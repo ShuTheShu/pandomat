@@ -654,7 +654,7 @@ export function setAlphabet(level: Level, alphabet: readonly WordSymbol[]): Leve
 }
 
 /** Questions about several runs (PD-079): only a nondeterministic level asks them. */
-const SEVERAL_RUNS_KINDS: ReadonlySet<Question['kind']> = new Set(['statesAfter', 'runCount'])
+const SEVERAL_RUNS_KINDS: ReadonlySet<Question['kind']> = new Set(['statesAfter', 'runCount', 'why'])
 
 /**
  * „Art des Automaten“ (PD-079): several next states, and jumps, need „Ohne Falle“. One next state per
@@ -775,7 +775,10 @@ export function setTaskPatterns(
   if (first === undefined || automata.includes(undefined)) return level
   const withRuns =
     level.acceptor?.nondeterminism === undefined ? setNondeterminism(level, 'nextStates') : level
-  if (task.type === 'predict') return { ...withRuns, task: { ...task, program: first, pattern: p0 } }
+  // „Warum?“ asks about the runs of an automaton, which a pattern level does not show (PD-089).
+  const questions = task.type === 'predict' ? task.questions.filter((q) => q.kind !== 'why') : []
+  if (task.type === 'predict')
+    return { ...withRuns, task: { ...task, program: first, pattern: p0, questions } }
   if (second === undefined || p1 === undefined) return level
   return { ...withRuns, task: { ...task, programs: [first, second], patterns: [p0, p1] } }
 }

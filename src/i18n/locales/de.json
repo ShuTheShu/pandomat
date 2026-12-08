@@ -309,7 +309,7 @@
     },
     "QUESTION_UNDEFINED": {
       "title": "Frage hat keine Antwort",
-      "detail": "Auf die Frage {question} gibt es keine sichere Antwort. Vielleicht hält der Lauf nicht an oder endet zu früh. Bei „Hört nie auf“ muss sich der Lauf vor der Schrittgrenze wiederholen. Erhöhe sonst die Schrittgrenze."
+      "detail": "Auf die Frage {question} gibt es keine sichere Antwort. Vielleicht hält der Lauf nicht an oder endet zu früh. Bei „Hört nie auf“ muss sich der Lauf vor der Schrittgrenze wiederholen. Erhöhe sonst die Schrittgrenze. Bei „Warum Ja oder Nein?“ braucht das Wort mindestens zwei Läufe. Ein Ja-Wort braucht auch einen Lauf, der nicht im Ja-Zustand endet."
     },
     "START_ALREADY_SOLVES": {
       "title": "Startprogramm löst schon alles",
@@ -779,7 +779,8 @@
         "verdict": "Was sagt der Automat?",
         "belongs": "Gehört das Wort zur Sprache?",
         "statesAfter": "In welchen Zuständen sind die Läufe?",
-        "runCount": "Wie viele Läufe gibt es?"
+        "runCount": "Wie viele Läufe gibt es?",
+        "why": "Warum Ja oder Nein?"
       },
       "stateTable": "Zustandstabelle (die Zustandsmengen eines Automaten eintragen)",
       "followRun": "Mitlaufen (die Lauf-Tabelle Spalte für Spalte ausfüllen)",
@@ -953,6 +954,10 @@
       "nextWhere": "Du findest ihn unter „Lernen“, wann immer du Lust hast.",
       "knobel": "Die Knobel-Level von Pfad {n} bleiben auf der Karte.",
       "home": "Zur Startseite"
+    },
+    "recap": {
+      "heading": "Das kannst du jetzt",
+      "example": "Beispiel:"
     }
   },
   "level": {
@@ -1767,7 +1772,8 @@
       "statesAfter": "In welchen Zuständen sind die Läufe, nachdem der Automat {step} Zeichen von „{word}“ gelesen hat?",
       "statesAtStart": "In welchen Zuständen sind die Läufe am Anfang von „{word}“, bevor der Automat liest?",
       "runCount": "Wie viele Läufe gibt es für das Wort „{word}“?",
-      "verdictPattern": "Passt das Wort „{word}“ auf das Muster?"
+      "verdictPattern": "Passt das Wort „{word}“ auf das Muster?",
+      "why": "Warum sagt der Automat bei „{word}“ Ja oder Nein?"
     },
     "choose": "– wählen –",
     "pickHint": "Tippe im Garten auf das Feld.",
@@ -1798,7 +1804,13 @@
     "summary": "{passed} von {total} Fragen richtig",
     "summaryHeading": "Deine Antworten",
     "runLocked": "Erst überlegen, dann zuschauen: Beantworte alle Fragen und drück „Prüfen“. Oder wähle „Ich weiß es nicht – zeig es mir“.",
-    "noState": "Kein Zustand"
+    "noState": "Kein Zustand",
+    "why": {
+      "someYes": "Ja: Mindestens ein Lauf endet in einem Ja-Zustand.",
+      "everyYes": "Ja: Jeder Lauf endet in einem Ja-Zustand.",
+      "someNotYes": "Nein: Ein Lauf endet nicht in einem Ja-Zustand.",
+      "noneYes": "Nein: Kein Lauf endet in einem Ja-Zustand."
+    }
   },
   "distinguish": {
     "heading": "Zwei Automaten vergleichen",

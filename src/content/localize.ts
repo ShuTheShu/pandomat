@@ -62,7 +62,9 @@ function isText(key: string, parent: Readonly<Record<string, Json>>, path: reado
   if (path[0] === 'retell') return true
   // The renaming figure shows an old and a new state name (lessons.json, ADR-049); elsewhere `from`
   // and `to` are state ids.
-  return (key === 'from' || key === 'to') && parent.kind === 'renameState'
+  if ((key === 'from' || key === 'to') && parent.kind === 'renameState') return true
+  // The small example of „Das kannst du jetzt“ (learn-path.json, PD-090); lessons have other examples.
+  return key === 'example' && path.at(-1) === 'recap'
 }
 
 /** Every display text of a content file: path → German text, in document order. */

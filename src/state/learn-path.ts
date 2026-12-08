@@ -2,6 +2,7 @@
 // (ADR-019); it reads the path, branch points and glossary terms through state.
 export {
   branchesOf,
+  chapterRecapAt,
   LEARN_PATH,
   LEARN_PATHS,
   levelsOfPath,
@@ -10,6 +11,7 @@ export {
   pathEntry,
   pathOf,
   type Chapter,
+  type ChapterRecap,
   type LearnPath,
   type PathEntry,
   type PathLevel,

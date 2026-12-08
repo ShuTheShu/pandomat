@@ -218,7 +218,8 @@
                       "verdict",
                       "belongs",
                       "statesAfter",
-                      "runCount"
+                      "runCount",
+                      "why"
                     ]
                   },
                   "testCaseId": {

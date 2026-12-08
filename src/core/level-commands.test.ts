@@ -842,6 +842,10 @@ describe('acceptor levels with patterns (PD-081)', () => {
     expect(parts(shown)).toEqual([])
     // A pattern that does not parse changes nothing; none shows the program again.
     expect(setTaskPatterns(shown, ['(B'], 'Anfang')).toBe(shown)
+    // „Warum?“ asks about the runs of an automaton, which a pattern level does not show (PD-089).
+    const withWhy = take(addQuestion(predict, { id: 'y', kind: 'why', testCaseId: 'w1' }))
+    const whyTask = setTaskPatterns(withWhy, ['(BL)*'], 'Anfang').task
+    expect(whyTask?.type === 'predict' ? whyTask.questions.map((q) => q.kind) : []).not.toContain('why')
     const back = setTaskPatterns(shown, undefined, 'Anfang')
     expect(back.task?.type === 'predict' ? back.task.pattern : 'x').toBeUndefined()
     // Keeping the kind of task keeps the pattern.

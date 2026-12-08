@@ -355,6 +355,10 @@
       "id": "mehrere-laeufe",
       "title": "Mehrere Läufe",
       "intro": "Ein Zustand hat bei Bambus zwei Regeln. Welcher Lauf führt zum Ja?",
+      "recap": {
+        "text": "Hat ein Zustand für ein Zeichen zwei Regeln, teilt sich der Lauf. Der Automat sagt Ja, wenn mindestens ein Lauf in einem Ja-Zustand endet.",
+        "example": "Bei „Bambus, Lücke“ endet der Lauf A → A → A in A. Der Lauf A → B → C endet im Ja-Zustand C. Also Ja."
+      },
       "levels": [
         {
           "levelId": "L64-finde-einen-lauf",
@@ -382,6 +386,10 @@
       "id": "mehrere-folgezustaende",
       "title": "Mehrere Folgezustände",
       "intro": "Jetzt baust du selbst Automaten mit mehreren Folgezuständen.",
+      "recap": {
+        "text": "Ein Automat darf raten: Mit zwei Regeln für ein Zeichen probiert er beide Wege. So brauchst du oft nur wenige Zustände.",
+        "example": "„Das vorletzte Zeichen ist Bambus“: A bleibt bei jedem Zeichen in A. Bei Bambus rät A auch nach B. B geht mit jedem Zeichen zum Ja-Zustand C."
+      },
       "levels": [
         {
           "levelId": "L69-das-vorletzte-zeichen"
@@ -402,6 +410,10 @@
       "id": "umwandeln",
       "title": "Umwandeln",
       "intro": "Zu jedem Automaten mit mehreren Folgezuständen gibt es einen mit nur einer Regel je Zeichen.",
+      "recap": {
+        "text": "Du schreibst auf, in welchen Zuständen die Läufe zugleich sein können. Jede solche Menge wird ein Zustand eines Automaten mit einer Regel je Zeichen.",
+        "example": "Aus „A“ wird mit Bambus „A, B“. Diese Zeile heißt kurz „A+B“. Ist ein Ja-Zustand in der Menge, sagt die Zeile Ja."
+      },
       "levels": [
         {
           "levelId": "L73-zwei-automaten-eine-sprache"
@@ -431,6 +443,10 @@
       "id": "spruenge",
       "title": "Sprünge ohne Lesen",
       "intro": "Ein Sprung wechselt den Zustand, ohne ein Zeichen zu lesen. So klebst du Automaten zusammen.",
+      "recap": {
+        "text": "Ein Sprung wechselt den Zustand, ohne ein Zeichen zu lesen. Damit hängst du Automaten hintereinander oder lässt den Lauf zwischen zwei Automaten wählen.",
+        "example": "„Erst Lücken, dann Bambus“: Ein Sprung führt vom Teil für die Lücken in den Teil für den Bambus."
+      },
       "levels": [
         {
           "levelId": "L78-erst-luecken-dann-bambus",
@@ -452,6 +468,10 @@
       "id": "spruenge-entfernen",
       "title": "Sprünge entfernen",
       "intro": "Zu jedem Automaten mit Sprüngen gibt es einen ohne Sprünge. Er sagt bei jedem Wort dasselbe.",
+      "recap": {
+        "text": "Du suchst alle Zustände, die ein Lauf ohne Lesen erreicht. Damit baust du einen Automaten ohne Sprünge, der bei jedem Wort dasselbe sagt.",
+        "example": "Springt A ohne Lesen nach B, dann sind die Läufe schon am Anfang in „A, B“."
+      },
       "levels": [
         {
           "levelId": "L82-wohin-ohne-lesen"

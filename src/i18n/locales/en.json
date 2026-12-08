@@ -309,7 +309,7 @@
     },
     "QUESTION_UNDEFINED": {
       "title": "Question has no answer",
-      "detail": "There is no certain answer to question {question}. Maybe the run doesn’t stop or ends too early. For “Never stops” the run must repeat itself before the step limit. Otherwise, raise the step limit."
+      "detail": "There is no certain answer to question {question}. Maybe the run doesn’t stop or ends too early. For “Never stops” the run must repeat itself before the step limit. Otherwise, raise the step limit. For “Why Yes or No?” the word needs at least two runs. A yes word also needs a run that does not end in a yes state."
     },
     "START_ALREADY_SOLVES": {
       "title": "Start program already solves everything",
@@ -779,7 +779,8 @@
         "verdict": "What does the automaton say?",
         "belongs": "Does the word belong to the language?",
         "statesAfter": "Which states are the runs in?",
-        "runCount": "How many runs are there?"
+        "runCount": "How many runs are there?",
+        "why": "Why Yes or No?"
       },
       "stateTable": "State table (fill in the sets of states of an automaton)",
       "followRun": "Follow along (fill in the run table column by column)",
@@ -953,6 +954,10 @@
       "nextWhere": "You find it under “Learn” whenever you like.",
       "knobel": "The puzzle levels of path {n} stay on the map.",
       "home": "To the start page"
+    },
+    "recap": {
+      "heading": "What you can do now",
+      "example": "Example:"
     }
   },
   "level": {
@@ -1767,7 +1772,8 @@
       "statesAfter": "Which states are the runs in after the automaton has read {step} symbols of “{word}”?",
       "statesAtStart": "Which states are the runs in at the start of “{word}”, before the automaton reads?",
       "runCount": "How many runs are there for the word “{word}”?",
-      "verdictPattern": "Does the word “{word}” fit the pattern?"
+      "verdictPattern": "Does the word “{word}” fit the pattern?",
+      "why": "Why does the automaton say Yes or No to “{word}”?"
     },
     "choose": "– choose –",
     "pickHint": "Tap the square in the garden.",
@@ -1798,7 +1804,13 @@
     "summary": "{passed} of {total} questions correct",
     "summaryHeading": "Your answers",
     "runLocked": "Think first, then watch: answer all the questions and press “Check”. Or choose “I don’t know – show me”.",
-    "noState": "No state"
+    "noState": "No state",
+    "why": {
+      "someYes": "Yes: at least one run ends in a yes state.",
+      "everyYes": "Yes: every run ends in a yes state.",
+      "someNotYes": "No: one run does not end in a yes state.",
+      "noneYes": "No: no run ends in a yes state."
+    }
   },
   "distinguish": {
     "heading": "Compare two automata",

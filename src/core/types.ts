@@ -253,6 +253,7 @@ export const QUESTION_KINDS = [
   'belongs',
   'statesAfter',
   'runCount',
+  'why',
 ] as const
 export type QuestionKind = (typeof QUESTION_KINDS)[number]
 
@@ -264,6 +265,13 @@ export interface Question {
   /** `stateAfter`: the step number (1 … 30); `statesAfter`: the symbols read (0 … word length). */
   readonly step?: number
 }
+
+/**
+ * Answers of a „Warum?“ question (PD-089): why the automaton says Ja or Nein to a word. Only
+ * `someYes` (Ja) and `noneYes` (Nein) are ever right; the other two are the usual wrong ideas.
+ */
+export const WHY_ANSWERS = ['someYes', 'everyYes', 'someNotYes', 'noneYes'] as const
+export type WhyAnswer = (typeof WHY_ANSWERS)[number]
 
 /** How a run ends, as a „Wie endet der Lauf?“ answer; `neverStops` only with a proven cycle. */
 export const RUN_OUTCOMES = ['halts', 'error', 'neverStops'] as const

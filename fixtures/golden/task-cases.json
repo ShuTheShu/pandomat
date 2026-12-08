@@ -228,6 +228,18 @@
         { "id": "bL", "from": "B", "to": "C", "conditions": { "blossomKind": "none" }, "actions": ["move"] },
         { "id": "bB", "from": "B", "to": "C", "conditions": { "blossomKind": "pink" }, "actions": ["move"] }
       ]
+    },
+    "twoYes": {
+      "kind": "acceptor",
+      "startStateId": "A",
+      "states": [
+        { "id": "A", "name": "A", "selectedSensors": ["blossomKind"], "accepting": true },
+        { "id": "B", "name": "B", "selectedSensors": ["blossomKind"], "accepting": true }
+      ],
+      "transitions": [
+        { "id": "aA", "from": "A", "to": "A", "conditions": { "blossomKind": "pink" }, "actions": ["move"] },
+        { "id": "aB", "from": "A", "to": "B", "conditions": { "blossomKind": "pink" }, "actions": ["move"] }
+      ]
     }
   },
   "cases": [
@@ -566,11 +578,15 @@
             { "id": "n1", "kind": "runCount", "testCaseId": "w1" },
             { "id": "n3", "kind": "runCount", "testCaseId": "w3" },
             { "id": "v1", "kind": "verdict", "testCaseId": "w1" },
-            { "id": "v2", "kind": "verdict", "testCaseId": "w2" }
+            { "id": "v2", "kind": "verdict", "testCaseId": "w2" },
+            { "id": "y1", "kind": "why", "testCaseId": "w1" },
+            { "id": "y2", "kind": "why", "testCaseId": "w2" }
           ]
         }
       },
       "expected": {
+        "y1": { "answer": "someYes" },
+        "y2": { "answer": "noneYes" },
         "s0": { "answer": "A" },
         "s2": { "answer": "A,B,C" },
         "s3": { "answer": "A,B" },
@@ -579,6 +595,32 @@
         "v1": { "answer": "accept" },
         "v2": { "answer": "reject" }
       }
+    },
+    {
+      "id": "PRED-WHY-UNDEFINED",
+      "category": "predict",
+      "description": "„Warum?“ (PD-089) needs two runs or more, and a Ja-word needs a run that does not end in a Ja-state",
+      "level": {
+        "mode": "acceptor",
+        "acceptor": {
+          "alphabet": ["none", "pink"],
+          "stage": "classic",
+          "nondeterminism": "nextStates",
+          "words": [
+            { "id": "w1", "word": ["pink"], "expected": "accept" },
+            { "id": "w2", "word": [], "expected": "accept" }
+          ]
+        },
+        "task": {
+          "type": "predict",
+          "program": "twoYes",
+          "questions": [
+            { "id": "y1", "kind": "why", "testCaseId": "w1" },
+            { "id": "y2", "kind": "why", "testCaseId": "w2" }
+          ]
+        }
+      },
+      "expected": { "y1": { "undefined": "everyRunYes" }, "y2": { "undefined": "oneRun" } }
     },
     {
       "id": "CYC-TORUS-LOOP",

@@ -33,3 +33,4 @@
 ## History
 - 2026-11-26: recorded with PD-034.
 - 2026-11-26: completion and UI amended by ADR-104 after tester feedback (PD-036).
+- 2026-12-08: amended by [ADR-143](ADR-143-why-question.md) (PD-089): the question kind `why`, whose answer is the rule for several runs; reasons `oneRun` and `everyRunYes` for `QUESTION_UNDEFINED`.

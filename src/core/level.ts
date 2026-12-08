@@ -261,9 +261,9 @@ export const QUESTION_STEP_MAX = 30
 /** At most this many questions in a „Was passiert?“ level. */
 export const QUESTIONS_MAX = 10
 
-const ACCEPTOR_QUESTIONS = new Set<Question['kind']>(['verdict', 'belongs', 'statesAfter', 'runCount'])
-/** Questions about several runs (PD-079): only in levels with a nondeterministic program. */
-const NONDETERMINISTIC_QUESTIONS = new Set<Question['kind']>(['statesAfter', 'runCount'])
+const ACCEPTOR_QUESTIONS = new Set<Question['kind']>(['verdict', 'belongs', 'statesAfter', 'runCount', 'why'])
+/** Questions about several runs (PD-079, PD-089): only in levels with a nondeterministic program. */
+const NONDETERMINISTIC_QUESTIONS = new Set<Question['kind']>(['statesAfter', 'runCount', 'why'])
 
 /** A given program must run (predict, distinguish); a start program only needs a valid structure. */
 function givenProgramErrors(level: Level, part: string, program: Automaton, mustRun: boolean): Diagnostic[] {
@@ -280,6 +280,8 @@ function givenProgramErrors(level: Level, part: string, program: Automaton, must
 function questionDiagnostics(level: Level, questions: readonly Question[]): Diagnostic[] {
   const errors: Diagnostic[] = []
   const acceptor = levelMode(level) === 'acceptor'
+  // „Warum?“ asks about the runs of the automaton: a pattern level does not show one (PD-089).
+  const pattern = level.task?.type === 'predict' && level.task.pattern !== undefined
   const worldIds = new Set(testCasesOf(level).map((tc) => tc.id))
   if (questions.length === 0 || questions.length > QUESTIONS_MAX)
     errors.push(error('TASK_SPEC_MISMATCH', { kind: 'level', id: level.id }, { part: 'questions' }))
@@ -290,7 +292,8 @@ function questionDiagnostics(level: Level, questions: readonly Question[]): Diag
     ids.add(q.id)
     if (
       ACCEPTOR_QUESTIONS.has(q.kind) !== acceptor ||
-      (NONDETERMINISTIC_QUESTIONS.has(q.kind) && level.acceptor?.nondeterminism === undefined)
+      (NONDETERMINISTIC_QUESTIONS.has(q.kind) && level.acceptor?.nondeterminism === undefined) ||
+      (q.kind === 'why' && pattern)
     )
       errors.push(error('TASK_SPEC_MISMATCH', target, { part: 'questionKind' }))
     const needsWorld = q.kind !== 'failingWorld'

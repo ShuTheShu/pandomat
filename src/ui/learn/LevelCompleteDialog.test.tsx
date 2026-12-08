@@ -268,7 +268,33 @@ describe('„Super, geschafft!“ when a level becomes completed (ADR-045, ADR-1
     const dialog = screen.getByRole('dialog', { name: 'Du bist ein Panda-Meister!' })
     expect(dialog).toHaveTextContent('Pfad 3 „Panda-Meister“ geschafft')
     expect(within(dialog).getByText('19 Level')).toBeInTheDocument()
-    expect(within(dialog).getByRole('region')).toHaveTextContent('Panda-Detektiv')
+    expect(within(dialog).getByRole('region', { name: /^Neu für dich/ })).toHaveTextContent('Panda-Detektiv')
+    // The last chapter's recap stands at the end of the path too (PD-090).
+    expect(within(dialog).getByRole('region', { name: 'Das kannst du jetzt' })).toHaveTextContent(
+      'ohne Sprünge',
+    )
+  })
+
+  it('PD-090: the last main level of a chapter says „Das kannst du jetzt“', () => {
+    const last = 'L67-in-welchen-zustaenden'
+    renderDialog(last)
+    complete(last)
+    act(() => {
+      vi.advanceTimersByTime(CELEBRATION_PAUSE_MS)
+    })
+    const dialog = screen.getByRole('dialog', { name: 'Super, geschafft!' })
+    const recap = within(dialog).getByRole('region', { name: 'Das kannst du jetzt' })
+    expect(recap).toHaveTextContent('mindestens ein Lauf in einem Ja-Zustand endet')
+    expect(recap).toHaveTextContent('Beispiel: Bei „Bambus, Lücke“')
+  })
+
+  it('PD-090: other levels, and the end of a path without a recap, have none', () => {
+    renderDialog(BRANCHING)
+    complete(BRANCHING)
+    act(() => {
+      vi.advanceTimersByTime(CELEBRATION_PAUSE_MS)
+    })
+    expect(screen.queryByRole('region', { name: 'Das kannst du jetzt' })).toBeNull()
   })
 
   it('opens at once with „Bewegung reduzieren“', () => {

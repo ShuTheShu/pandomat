@@ -4,6 +4,14 @@ The app is in German and, since PD-066, in English. UI labels are quoted exactly
 
 ## Unreleased
 
+### Path 3: tools for a gentler start (2026-12-08)
+- **„Die Zustandstabelle“ also for automata with one next state per symbol** (PD-087): every row is one state, and each cell takes one next state. A mistake at the end says, for example, „gerade ist kein Ja-Zustand. Also Nein.“
+- **„Finde alle Läufe“** (find all runs, PD-088): with „Selbst wählen“ you play every run of a word – to Ja, to Nein, and those that stop early. The word list counts „1 von 3 Läufen gefunden“ until „Alle Läufe gefunden“.
+- **„Warum Ja oder Nein?“** (PD-089): a new question for automata with several runs. You pick the reason of the answer among four – „Mindestens ein Lauf …“, „Jeder Lauf …“, „Ein Lauf … nicht …“, „Kein Lauf …“.
+- **„Das kannst du jetzt“** (what you can do now, PD-090): after the last main level of each chapter of path 3, „Super, geschafft!“ sums up the chapter in two sentences and a small example; the Lernbuch keeps it under the chapter.
+- **„Level erstellen“** offers all of them: „Zustandstabelle“ for any acceptor, „Alle Läufe finden lassen (auch die zum Nein)“ for „Lauf finden“, and the question „Warum Ja oder Nein?“.
+- The levels that use the first three tools come with the next content update of path 3.
+
 ### Path 3: follow along in the table of runs (2026-12-08)
 - **„Mitlaufen“ (follow along) instead of question levels.** In „Alle Läufe auf einmal“, „In welchen Zuständen?“ and „Wie viele Läufe?“ you fill in the „Lauf-Tabelle“ (table of runs) of the given automaton column by column – „Start | 1. Bambus | 2. Lücke | … | Am Ende“ – instead of answering questions you needed pen and paper for. Only the next column is open, and „Prüfen“ checks it (PD-085).
 - **Mistakes name their rule.** „B fehlt: A geht mit Bambus nach B.“ or „C ist zu viel: C hat bei Lücke keine Regel.“ – also in „Die Zustandstabelle“.

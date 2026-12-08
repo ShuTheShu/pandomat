@@ -447,6 +447,18 @@ describe('TaskEditor: several runs (PD-079)', () => {
     expect(state.level.acceptor?.tryRuns).toBeUndefined()
   })
 
+  it('only a prediction with several runs asks why, and not while it shows a pattern', () => {
+    const predict = setTaskChoice(setNondeterminism(acceptorLevel, 'nextStates'), 'predict', acceptor(true))
+    renderLive(predict, acceptor(true))
+    expect(options(screen.getByRole('combobox', { name: 'Art der Frage 1' }))).toContain(
+      'Warum Ja oder Nein?',
+    )
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Muster statt Automat zeigen' }))
+    expect(options(screen.getByRole('combobox', { name: 'Art der Frage 1' }))).not.toContain(
+      'Warum Ja oder Nein?',
+    )
+  })
+
   it('without several runs there is nothing to try while answering', () => {
     renderLive(setTaskChoice(acceptorLevel, 'predict', acceptor(true)), acceptor(true))
     expect(screen.queryByRole('checkbox', { name: /Läufe schon beim Antworten/ })).toBeNull()

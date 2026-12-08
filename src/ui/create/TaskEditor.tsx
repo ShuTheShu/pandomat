@@ -94,11 +94,12 @@ const KIND_TEXT = {
   belongs: 'levelEditor.task.kind.belongs',
   statesAfter: 'levelEditor.task.kind.statesAfter',
   runCount: 'levelEditor.task.kind.runCount',
+  why: 'levelEditor.task.kind.why',
 } as const satisfies Record<Question['kind'], MessageKey>
 
-const ACCEPTOR_KINDS = new Set<Question['kind']>(['verdict', 'belongs', 'statesAfter', 'runCount'])
-/** Questions about several runs (PD-079): only for a nondeterministic level. */
-const NONDETERMINISTIC_KINDS = new Set<Question['kind']>(['statesAfter', 'runCount'])
+const ACCEPTOR_KINDS = new Set<Question['kind']>(['verdict', 'belongs', 'statesAfter', 'runCount', 'why'])
+/** Questions about several runs (PD-079, PD-089): only for a nondeterministic level. */
+const NONDETERMINISTIC_KINDS = new Set<Question['kind']>(['statesAfter', 'runCount', 'why'])
 
 export function taskChoiceOf(level: Level): TaskChoice {
   const type = taskType(level)
@@ -494,8 +495,13 @@ function Questions({
   const program = level.task?.type === 'predict' ? level.task.program : undefined
   const acceptor = levelMode(level) === 'acceptor'
   const severalRuns = level.acceptor?.nondeterminism !== undefined
+  // „Warum?“ asks about the runs of an automaton, which a pattern level does not show (PD-089).
+  const pattern = level.task?.type === 'predict' && level.task.pattern !== undefined
   const kinds = QUESTION_KINDS.filter(
-    (k) => ACCEPTOR_KINDS.has(k) === acceptor && (severalRuns || !NONDETERMINISTIC_KINDS.has(k)),
+    (k) =>
+      ACCEPTOR_KINDS.has(k) === acceptor &&
+      (severalRuns || !NONDETERMINISTIC_KINDS.has(k)) &&
+      !(k === 'why' && pattern),
   )
   const worlds = testCasesOf(level)
   const worldName = (id: string) => {

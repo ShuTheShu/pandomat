@@ -217,3 +217,55 @@ describe('„Lauf finden“', () => {
     expect(level.acceptor?.words.every((w) => w.expected === 'accept')).toBe(true)
   })
 })
+
+describe('„Warum Ja oder Nein?“ (PD-089)', () => {
+  const why = (testCaseId: string): Question => ({ id: 'y', kind: 'why', testCaseId })
+  const answerOf = (level: Level) => {
+    const q = level.task?.type === 'predict' ? level.task.questions[0] : undefined
+    if (q === undefined) throw new Error('question')
+    return expectedAnswer(level, q)
+  }
+
+  it('says „at least one run“ for Ja and „no run“ for Nein', () => {
+    // „Bambus, Bambus, Lücke“: A A B C ends in the Ja-state C, A A A A does not.
+    expect(answerOf(predictLevel([why('w1')]))).toEqual({ ok: true, answer: 'someYes' })
+    expect(answerOf(predictLevel([why('w2')]))).toEqual({ ok: true, answer: 'noneYes' })
+    expect(errorsOf(predictLevel([why('w1'), { ...why('w2'), id: 'z' }]))).toEqual([])
+  })
+
+  it('has no answer when a wrong idea would be right as well', () => {
+    const undefinedReason = (level: Level) => {
+      const a = answerOf(level)
+      return a.ok ? undefined : a.diagnostic.params.reason
+    }
+    // The empty word has one run only: „jeder“ and „mindestens ein“ say the same.
+    const empty = spec({ words: [{ id: 'w1', word: [], expected: 'reject' }] })
+    expect(undefinedReason(predictLevel([why('w1')], empty))).toBe('oneRun')
+    // Every run of „Bambus“ ends in a Ja-state.
+    const bothYes: Automaton = {
+      ...SECOND_LAST,
+      states: SECOND_LAST.states.map((s) => ({ ...s, accepting: true })),
+      transitions: [rule('aA', 'A', 'A', B), rule('aB', 'A', 'B', B)],
+    }
+    const allYes: Level = {
+      ...predictLevel([why('w1')], spec({ words: [{ id: 'w1', word: [B], expected: 'accept' }] })),
+    }
+    const level: Level = { ...allYes, task: { type: 'predict', program: bothYes, questions: [why('w1')] } }
+    expect(undefinedReason(level)).toBe('everyRunYes')
+    // Far more runs than the Lauf-Tabelle lists.
+    const long = spec({
+      words: [{ id: 'w1', word: [B, B, B, B, B, B, B, B, B, B, B, B, B, B, B, B, B], expected: 'accept' }],
+    })
+    expect(undefinedReason(predictLevel([why('w1')], long))).toBe('tooManyRuns')
+  })
+
+  it('is a question about several runs, never in a pattern level', () => {
+    expect(errorsOf(predictLevel([why('w1')], deterministic(spec())))).toContain('TASK_SPEC_MISMATCH')
+    const level = predictLevel([why('w1')])
+    const pattern: Level = {
+      ...level,
+      task: { type: 'predict', program: SECOND_LAST, pattern: 'x', questions: [why('w1')] },
+    }
+    expect(validateLevel(pattern).errors.some((e) => e.params.part === 'questionKind')).toBe(true)
+  })
+})

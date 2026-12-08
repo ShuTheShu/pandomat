@@ -959,6 +959,30 @@ On 2026-11-28 the project owner asked for a UX review with prototypes. The codin
 - **Kept, but not every run:** a word with every run played stays found after leaving the level or reloading; runs played of a word that is not done yet are kept only during the visit.
 - **„Level erstellen“** offers „Alle Läufe finden lassen (auch die zum Nein)“ for „Lauf finden“; the words then take their verdict from the automaton.
 
+## PD-089 – „Warum Ja oder Nein?“: say why an automaton with several runs decides
+
+*Decided on 2026-12-08 by the project owner („Was könnten wir zusätzlich noch machen, um das verständlicher zu machen. Wir erwarten keine Informatik Grundkenntnisse, die man nicht in dieser App lernt.“; the concrete design approved with „Ja, passt so“). Amends PD-079; implemented in [ADR-143](../decisions/ADR-143-why-question.md).*
+
+- **A new question of „Was passiert?“** for automata with several runs: „Warum sagt der Automat bei „…“ Ja oder Nein?“ (why does the automaton say yes or no to …?). It has four fixed answers, each with its verdict first:
+  - „Ja: Mindestens ein Lauf endet in einem Ja-Zustand.“ (yes: at least one run ends in a yes state)
+  - „Ja: Jeder Lauf endet in einem Ja-Zustand.“ (yes: every run …)
+  - „Nein: Ein Lauf endet nicht in einem Ja-Zustand.“ (no: one run does not …)
+  - „Nein: Kein Lauf endet in einem Ja-Zustand.“ (no: no run …)
+- **Only the rule is right:** „Mindestens ein Lauf“ for a Ja-word, „Kein Lauf“ for a Nein-word. The app computes it like every other answer. The verdict is part of the answer, so the question gives nothing away and can stand in for a plain Ja/Nein question.
+- **The wrong ideas must be wrong:** the word has two runs or more, and a Ja-word also has a run that does not end in a Ja-state. Otherwise the question has no answer, and the level editor says so. At most as many runs as the Lauf-Tabelle lists (16).
+- **Not in pattern levels:** they show a pattern, not the automaton whose runs the question is about.
+- The help names the given and the right answer as for every question. Levels that use it come with the new content of path 3.
+
+## PD-090 – „Das kannst du jetzt“: a short recap at the end of a chapter
+
+*Decided on 2026-12-08 by the project owner with PD-089 (approved with „Ja, passt so“).*
+
+- **What a chapter taught,** in two short sentences and a small example („Beispiel: …“), under the heading „Das kannst du jetzt“ (what you can do now).
+- **Where:** in „Super, geschafft!“ of the chapter's last main level, below the title – also when that level finishes the path. Puzzle levels never show it.
+- **In the Lernbuch** it stands under its chapter once every main level of the chapter is completed.
+- **First for path 3:** each of its five chapters has a recap; new chapters of path 3 get theirs with their content. Other paths may follow; a chapter without one shows nothing.
+- Sentences have at most 20 words, as in all content.
+
 ## Non-goals for version 1
 
 No cloud synchronization, no multi-user account (local profiles without login per PD-014 are not accounts), no role management, no hidden exam tests, no automatic solvability search for custom levels, no bounded world edges.
