@@ -15,9 +15,11 @@ import {
   setRunView,
   setTrap,
   setWordExpected,
+  derivedVerdicts,
   type LevelEdit,
 } from '../../core/level-commands'
 import { trapOfStage } from '../../core/acceptor'
+import { needsSeveralRuns } from '../../core/nfa'
 import {
   ACCEPTOR_TRAPS,
   NONDETERMINISMS,
@@ -56,8 +58,8 @@ export function WordsEditor({ level, edit }: Props) {
   if (spec === undefined) return null
   const colours = spec.alphabet.includes('white')
   const maxGenerate = colours ? 3 : 5
-  // „Mitlaufen“ (PD-085): every word says what the given program says.
-  const derived = level.task?.type === 'followRun'
+  // „Mitlaufen“ (PD-085) and „Finde alle Läufe“ (PD-088): every word says what the given program says.
+  const derived = derivedVerdicts(level) !== undefined
   const add = (expected: Verdict) => {
     edit((l) => addWord(l, nextWordId(l.acceptor?.words.map((w) => w.id) ?? []), draft, expected))
     setDraft([])
@@ -87,10 +89,13 @@ export function WordsEditor({ level, edit }: Props) {
             edit(okEdit((l) => setNondeterminism(l, next)))
           }}
         >
-          {/* „Lauf finden“ always has several runs (PD-079). */}
+          {/* „Lauf finden“ always has several runs (PD-079), a table of an NFA too (PD-087). */}
           <option
             value="deterministic"
-            disabled={level.task?.type === 'findRun' || level.task?.type === 'stateTable'}
+            disabled={
+              level.task?.type === 'findRun' ||
+              (level.task?.type === 'stateTable' && needsSeveralRuns(level.task.program))
+            }
           >
             {t('acceptor.rule.deterministic')}
           </option>

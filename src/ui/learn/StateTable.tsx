@@ -1,11 +1,13 @@
 // „Zustandstabelle“ (state table, PD-083): the sets of states of a given NFA, one row per set. The
 // learner fills in each row – where the runs are after each symbol, and whether a Ja-state is in
 // the set – and „Prüfen“ adds a row for every new set a correct cell reaches. Read-only, the same
-// table stands beside a conversion task (`acceptor.givenTable`): each row becomes a state.
+// table stands beside a conversion task (`acceptor.givenTable`): each row becomes a state. With one
+// next state per symbol (PD-087) a row is a state and a cell is one choice.
 import { useId, useState } from 'react'
 import { NO_STATE, setAnswer } from '../../core/answers'
 import {
   rowName,
+  singleTable,
   stateTable,
   TABLE_NO,
   TABLE_YES,
@@ -48,6 +50,7 @@ export function StateTableCard({
   const table = stateTable(program, alphabet)
   if (table === undefined) return null
   const progress = tableProgress(table, checked)
+  const single = singleTable(table)
   const unchanged = (id: string) => (answers[id] ?? '') === (checked[id] ?? '')
   // A cell is marked by the last „Prüfen“ only while its answer is still the one checked.
   const mark = (id: string): 'right' | 'wrong' | 'open' =>
@@ -64,8 +67,8 @@ export function StateTableCard({
   return (
     <section className="state-table-card" aria-labelledby={headingId}>
       <h2 id={headingId}>{t('stateTable.heading')}</h2>
-      <p>{t('stateTable.intro')}</p>
-      <p className="muted">{t('stateTable.newRows')}</p>
+      <p>{t(single ? 'stateTable.introSingle' : 'stateTable.intro')}</p>
+      <p className="muted">{t(single ? 'stateTable.newRowsSingle' : 'stateTable.newRows')}</p>
       <div className="state-table">
         {progress.shown.map((row) => (
           <TableRow
@@ -73,6 +76,7 @@ export function StateTableCard({
             row={row}
             table={table}
             program={program}
+            single={single}
             answers={answers}
             mark={mark}
             onAnswer={(id, answer) => {
@@ -88,12 +92,12 @@ export function StateTableCard({
       </div>
       <p className="state-table-status" role="status">
         {progress.complete
-          ? t('stateTable.complete')
+          ? t(single ? 'stateTable.completeSingle' : 'stateTable.complete')
           : added.length > 0
             ? t('stateTable.added', { names: added.join(', ') })
             : ''}
       </p>
-      <p className="muted">{t('stateTable.tryWord')}</p>
+      <p className="muted">{t(single ? 'stateTable.tryWordSingle' : 'stateTable.tryWord')}</p>
     </section>
   )
 }
@@ -102,6 +106,7 @@ function TableRow({
   row,
   table,
   program,
+  single,
   answers,
   mark,
   onAnswer,
@@ -109,6 +114,7 @@ function TableRow({
   readonly row: number
   readonly table: StateTable
   readonly program: Automaton
+  readonly single: boolean
   readonly answers: Readonly<Record<string, string>>
   readonly mark: (id: string) => 'right' | 'wrong' | 'open'
   readonly onAnswer: (id: string, answer: string) => void
@@ -131,13 +137,14 @@ function TableRow({
           symbol={symbol}
           alphabet={table.alphabet}
           program={program}
+          single={single}
           answer={answers[tableCellId(row, symbol)]}
           mark={mark(tableCellId(row, symbol))}
           onAnswer={onAnswer}
         />
       ))}
       <fieldset className="state-table-cell">
-        <legend>{t('stateTable.end', { row: name })}</legend>
+        <legend>{t(single ? 'stateTable.endSingle' : 'stateTable.end', { row: name })}</legend>
         <div className="state-table-chips">
           {([TABLE_YES, TABLE_NO] as const).map((value) => (
             <label key={value} className={`check-chip${endMark === 'right' ? ' is-locked' : ''}`}>
@@ -158,7 +165,7 @@ function TableRow({
           mark={endMark}
           wrong={
             endMistakeText(program, set, answers[endId] === TABLE_YES ? 'accept' : 'reject') ??
-            t('stateTable.wrongEnd', {
+            t(single ? 'stateTable.wrongEndSingle' : 'stateTable.wrongEnd', {
               states: set.length === 0 ? name : set.map((id) => stateName(program, id)).join(', '),
             })
           }
@@ -175,6 +182,7 @@ function SetCell({
   symbol,
   alphabet,
   program,
+  single,
   answer,
   mark,
   onAnswer,
@@ -185,6 +193,8 @@ function SetCell({
   readonly symbol: WordSymbol
   readonly alphabet: readonly WordSymbol[]
   readonly program: Automaton
+  /** One next state per symbol (PD-087): one choice, not a set. */
+  readonly single: boolean
   readonly answer: string | undefined
   readonly mark: 'right' | 'wrong' | 'open'
   readonly onAnswer: (id: string, answer: string) => void
@@ -192,6 +202,10 @@ function SetCell({
   const chosen = parseSet(answer)
   const locked = mark === 'right'
   const toggle = (stateId: string, on: boolean) => {
+    if (single) {
+      onAnswer(id, setAnswer([stateId]))
+      return
+    }
     const next = new Set(chosen ?? [])
     if (on) next.add(stateId)
     else next.delete(stateId)
@@ -207,7 +221,8 @@ function SetCell({
         {program.states.map((s) => (
           <label key={s.id} className={`check-chip${locked ? ' is-locked' : ''}`}>
             <input
-              type="checkbox"
+              type={single ? 'radio' : 'checkbox'}
+              name={single ? id : undefined}
               checked={chosen?.includes(s.id) === true}
               disabled={locked}
               onChange={(e) => {
@@ -219,7 +234,8 @@ function SetCell({
         ))}
         <label className={`check-chip${locked ? ' is-locked' : ''}`}>
           <input
-            type="checkbox"
+            type={single ? 'radio' : 'checkbox'}
+            name={single ? id : undefined}
             checked={answer === NO_STATE}
             disabled={locked}
             onChange={(e) => {
@@ -236,7 +252,7 @@ function SetCell({
             ? t('stateTable.wrongCellNone')
             : // The first mistake, named with its rule (PD-085); the general question if none is found.
               (setMistakeText(program, rowSet, symbol, chosen ?? [], alphabet) ??
-              t('stateTable.wrongCell', {
+              t(single ? 'stateTable.wrongCellSingle' : 'stateTable.wrongCell', {
                 states: rowSet.map((s) => stateName(program, s)).join(', '),
                 symbol: label,
               }))
@@ -272,18 +288,19 @@ export function StateTableView({
 }) {
   const table = stateTable(program, alphabet)
   if (table === undefined) return null
+  const single = singleTable(table)
   return (
     <table className="state-table-view">
       <caption className="visually-hidden">{t('given.tableView')}</caption>
       <thead>
         <tr>
-          <th scope="col">{t('stateTable.setColumn')}</th>
+          <th scope="col">{t(single ? 'stateTable.setColumnSingle' : 'stateTable.setColumn')}</th>
           {alphabet.map((symbol) => (
             <th key={symbol} scope="col">
               {t('stateTable.symbolColumn', { symbol: symbolLabel(symbol, alphabet) })}
             </th>
           ))}
-          <th scope="col">{t('stateTable.endColumn')}</th>
+          <th scope="col">{t(single ? 'stateTable.endColumnSingle' : 'stateTable.endColumn')}</th>
         </tr>
       </thead>
       <tbody>

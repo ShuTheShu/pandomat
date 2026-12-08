@@ -39,6 +39,7 @@ import {
   setOfferSplit,
   setRequired,
   setRunView,
+  setFindAll,
   setShowRuns,
   setTrap,
   setTryRuns,
@@ -703,6 +704,48 @@ describe('acceptor levels with several runs (PD-079)', () => {
     expect(setTaskChoice(table, 'build', nfa).task).toBeUndefined()
   })
 
+  it('a „Zustandstabelle“ of an automaton with one next state per symbol keeps the level as it is (PD-087)', () => {
+    // The first rule of each state and symbol: one next state per symbol.
+    const dfa = {
+      ...nfa,
+      transitions: nfa.transitions.filter(
+        (t, i, all) =>
+          all.findIndex((u) => u.from === t.from && u.conditions.blossomKind === t.conditions.blossomKind) ===
+          i,
+      ),
+    }
+    const table = setTaskChoice(words, 'stateTable', dfa)
+    expect(table.task).toEqual({ type: 'stateTable', program: dfa })
+    expect(table.acceptor?.nondeterminism).toBeUndefined()
+    expect(table.acceptor?.stage).toBe(words.acceptor?.stage)
+    expect(table.acceptor?.words).toEqual([])
+    expect(validateLevel(table).errors).toEqual([])
+    // Several next states can be switched off again: the program needs none.
+    const several = setNondeterminism(table, 'nextStates')
+    expect(setNondeterminism(several, undefined).acceptor?.nondeterminism).toBeUndefined()
+  })
+
+  it('„Finde alle Läufe“ takes the verdicts from the program; back to one run every word needs Ja (PD-088)', () => {
+    const find = setTaskChoice(words, 'findRun', nfa)
+    expect(find.acceptor?.words.every((w) => w.expected === 'accept')).toBe(true)
+    const all = setFindAll(find, true)
+    expect(all.task).toEqual({ type: 'findRun', program: nfa, all: true })
+    for (const w of all.acceptor?.words ?? []) expect(w.expected).toBe(nfaVerdict(nfa, w.word))
+    // The words cannot be set by hand, and a new program sets them again.
+    const first = all.acceptor?.words[0]
+    if (first === undefined) throw new Error('no word')
+    expect(setWordExpected(all, first.id, first.expected === 'accept' ? 'reject' : 'accept')).toBe(all)
+    const other = { ...nfa, states: nfa.states.map((st) => ({ ...st, accepting: !st.accepting })) }
+    for (const w of setTaskProgram(all, other).acceptor?.words ?? [])
+      expect(w.expected).toBe(nfaVerdict(other, w.word))
+    // Choosing „Lauf finden“ again keeps the option.
+    expect(setTaskChoice(all, 'findRun', nfa).task).toEqual({ type: 'findRun', program: nfa, all: true })
+    const one = setFindAll(all, false)
+    expect(one.task).toEqual({ type: 'findRun', program: nfa })
+    expect(one.acceptor?.words.every((w) => w.expected === 'accept')).toBe(true)
+    expect(setFindAll(words, true)).toBe(words)
+  })
+
   it('„Mitlaufen“ takes its verdicts from the given program, never a chosen run (PD-085)', () => {
     const several = setRunView(setNondeterminism(words, 'nextStates'), 'choose')
     const follow = setTaskChoice(several, 'followRun', nfa)
@@ -799,6 +842,10 @@ describe('acceptor levels with patterns (PD-081)', () => {
     expect(parts(shown)).toEqual([])
     // A pattern that does not parse changes nothing; none shows the program again.
     expect(setTaskPatterns(shown, ['(B'], 'Anfang')).toBe(shown)
+    // „Warum?“ asks about the runs of an automaton, which a pattern level does not show (PD-089).
+    const withWhy = take(addQuestion(predict, { id: 'y', kind: 'why', testCaseId: 'w1' }))
+    const whyTask = setTaskPatterns(withWhy, ['(BL)*'], 'Anfang').task
+    expect(whyTask?.type === 'predict' ? whyTask.questions.map((q) => q.kind) : []).not.toContain('why')
     const back = setTaskPatterns(shown, undefined, 'Anfang')
     expect(back.task?.type === 'predict' ? back.task.pattern : 'x').toBeUndefined()
     // Keeping the kind of task keeps the pattern.

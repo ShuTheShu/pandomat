@@ -6,6 +6,7 @@ import { useId, type ReactNode } from 'react'
 import {
   DIRECTIONS,
   RUN_OUTCOMES,
+  WHY_ANSWERS,
   type Automaton,
   type Direction,
   type Level,
@@ -49,7 +50,16 @@ const KIND_TEXT = {
   belongs: 'question.kind.belongs',
   statesAfter: 'question.kind.statesAfter',
   runCount: 'question.kind.runCount',
+  why: 'question.kind.why',
 } as const satisfies Record<Question['kind'], MessageKey>
+
+/** The four answers of „Warum?“ (PD-089), each with its verdict first. */
+const WHY_TEXT = {
+  someYes: 'question.why.someYes',
+  everyYes: 'question.why.everyYes',
+  someNotYes: 'question.why.someNotYes',
+  noneYes: 'question.why.noneYes',
+} as const satisfies Record<(typeof WHY_ANSWERS)[number], MessageKey>
 
 const OUTCOME_TEXT = {
   halts: 'question.outcome.halts',
@@ -98,6 +108,10 @@ export function answerText(level: Level, program: Automaton, q: Question, answer
     case 'blossomsLeft':
     case 'runCount':
       return answer
+    case 'why':
+      return WHY_ANSWERS.includes(answer as never)
+        ? t(WHY_TEXT[answer as (typeof WHY_ANSWERS)[number]])
+        : answer
     case 'statesAfter':
       return answer === NO_STATE
         ? t('question.noState')
@@ -191,7 +205,7 @@ export function QuestionCard({ level, session, program, onDebug, onChooseCell }:
                 onChange={(value) => {
                   select(q.id)
                   s().setAnswer(q.id, value)
-                  if (q.kind === 'belongs' || q.kind === 'verdict') advanceAfter(i)
+                  if (q.kind === 'belongs' || q.kind === 'verdict' || q.kind === 'why') advanceAfter(i)
                 }}
                 onChooseCell={() => {
                   select(q.id)
@@ -330,6 +344,8 @@ function AnswerInput({ level, automaton, question: q, answer, onChange, onChoose
     case 'verdict':
     case 'belongs':
       return radios((['accept', 'reject'] as const).map((v) => ({ value: v, label: verdictLabel(v) })))
+    case 'why':
+      return radios(WHY_ANSWERS.map((w) => ({ value: w, label: t(WHY_TEXT[w]) })))
     case 'endState':
     case 'stateAfter':
       return (

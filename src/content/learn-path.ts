@@ -19,11 +19,18 @@ export interface PathLevel {
   readonly actions?: readonly ActionId[]
 }
 
+/** „Das kannst du jetzt“ (PD-090): what a chapter taught, in two sentences and a small example. */
+export interface ChapterRecap {
+  readonly text: string
+  readonly example: string
+}
+
 export interface Chapter {
   readonly id: string
   readonly title: string
   readonly intro: string
   readonly levels: readonly PathLevel[]
+  readonly recap?: ChapterRecap
 }
 
 /** One of the learning paths (PD-078): a run of chapters with its own numbering and its own end. */
@@ -133,6 +140,21 @@ export function nextMainLevel(
   const entry = entries[index]
   if (entry === undefined) return undefined
   return entries.slice(index + 1).find((e) => e.optional !== true && e.pathId === entry.pathId)?.levelId
+}
+
+/**
+ * „Das kannst du jetzt“ (PD-090): the recap of the chapter whose last main level this is. Undefined
+ * for every other level and for chapters without a recap.
+ */
+export function chapterRecapAt(
+  levelId: string,
+  paths: readonly LearnPath[] = LEARN_PATHS,
+): { readonly chapter: Chapter; readonly recap: ChapterRecap } | undefined {
+  for (const chapter of paths.flatMap((p) => p.chapters)) {
+    const last = chapter.levels.filter((l) => l.optional !== true).at(-1)
+    if (last?.levelId === levelId && chapter.recap !== undefined) return { chapter, recap: chapter.recap }
+  }
+  return undefined
 }
 
 /** Optional levels that branch off a main level. */

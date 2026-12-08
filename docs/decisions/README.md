@@ -38,7 +38,7 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 032 | [IndexedDB database layout and projects](ADR-032-storage-exchange-and-recovery.md) | Accepted |
 | 033 | [Content Security Policy without `unsafe-eval`](ADR-033-pwa-and-content-security-policy.md) | Accepted (amended by PD-040) |
 | 034 | [Test the selected world first, as an animated run](ADR-034-learn-flow-graph-and-panda-after-owner-feedback.md) | Accepted |
-| 035 | [The learning path is data, with optional branches](ADR-035-learning-path-content-and-engagement.md) | Accepted |
+| 035 | [The learning path is data, with optional branches](ADR-035-learning-path-content-and-engagement.md) | Accepted, amended by ADR-144 |
 | 036 | [CI workflow for the web version](ADR-036-release-qa-ci-hosting-and-versioning.md) | Accepted |
 | 037 | [At most one action per rule](ADR-037-one-action-per-rule-and-unambiguous-tasks.md) | Superseded by ADR-091 |
 | 038 | [Scrolling the page takes precedence over zooming world and diagram](ADR-038-scroll-zoom-debugger-dock-path-and-help.md) | Accepted |
@@ -101,7 +101,7 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 095 | [Identifiers never name members of `Object.prototype`](ADR-095-ids-never-name-object-prototype-members.md) | Accepted |
 | 096 | [Start programs and edit locks](ADR-096-start-programs-and-edit-locks.md) | Accepted |
 | 097 | [Start from the program of a previous level](ADR-097-start-from-a-previous-level.md) | Accepted |
-| 098 | [Predictions with computed answers and proven cycles](ADR-098-predictions-with-computed-answers.md) | Accepted (amended by ADR-104) |
+| 098 | [Predictions with computed answers and proven cycles](ADR-098-predictions-with-computed-answers.md) | Accepted (amended by ADR-104 and ADR-143) |
 | 099 | [Equivalence check for two acceptors](ADR-099-acceptor-equivalence-check.md) | Accepted, amended by ADR-135 |
 | 100 | [Task type separate from the level mode; optional fields in schema v1](ADR-100-task-type-separate-from-mode.md) | Accepted |
 | 101 | [State limit and split tool as level options](ADR-101-state-limit-and-split-tool-as-level-options.md) | Accepted |
@@ -131,19 +131,23 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 125 | [The state diagram fits its measured content between 65 % and 160 %](ADR-125-diagram-fits-its-measured-content.md) | Accepted |
 | 126 | [„Super, geschafft!“ is a non-modal panel that waits for the panda](ADR-126-completion-panel-waits-for-the-panda.md) | Accepted |
 | 127 | [A download package with local starters on GitHub releases](ADR-127-download-package-on-github-releases.md) | Accepted |
-| 128 | [English locale with a start-up locale loader and content overlays](ADR-128-english-locale-and-content-overlays.md) | Accepted |
+| 128 | [English locale with a start-up locale loader and content overlays](ADR-128-english-locale-and-content-overlays.md) | Accepted, amended by ADR-144 |
 | 129 | [Garden shapes, a shared ground line and ground decoration](ADR-129-garden-shapes-ground-line-and-decoration.md) | Accepted, amended by ADR-130 |
 | 130 | [Garden style as a device preference, dressed after the layout per level](ADR-130-garden-style-as-device-preference.md) | Accepted, amended by ADR-131 |
 | 131 | [Ground decoration in themed patches on a jittered grid](ADR-131-ground-decoration-in-themed-patches.md) | Accepted |
 | 132 | [Acceptor rules in two views, chosen in the acceptor help store](ADR-132-acceptor-rule-views.md) | Accepted, amended by ADR-133 |
 | 133 | [Three rule views in a profile store, and the level rule „Mit Falle“ / „Ohne Falle“](ADR-133-acceptor-views-and-level-rule.md) | Accepted, amended by ADR-135 |
 | 134 | [Two learning paths in `learn-path.json`, numbered and ended per path](ADR-134-two-learning-paths.md) | Accepted |
-| 135 | [Nondeterministic acceptors as sets of states, with chosen runs as input](ADR-135-nondeterministic-acceptors.md) | Accepted, amended by ADR-136, ADR-138, ADR-139 and ADR-140 |
+| 135 | [Nondeterministic acceptors as sets of states, with chosen runs as input](ADR-135-nondeterministic-acceptors.md) | Accepted, amended by ADR-136, ADR-138, ADR-139, ADR-140, ADR-142 and ADR-143 |
 | 136 | [Patterns as a small language of the core, run on the acceptor engine](ADR-136-patterns.md) | Accepted, amended by ADR-139 |
 | 137 | [The open app looks for a new version when it comes back and once an hour](ADR-137-look-for-updates-on-resume.md) | Accepted |
-| 138 | [The state table as a task type, and as a view of the automaton to convert](ADR-138-state-table-task.md) | Accepted, amended by ADR-140 |
+| 138 | [The state table as a task type, and as a view of the automaton to convert](ADR-138-state-table-task.md) | Accepted, amended by ADR-140 and ADR-141 |
 | 139 | [A conversion is checked on the whole language](ADR-139-given-language-check.md) | Accepted |
 | 140 | [„Mitlaufen“ as a task type, and the Lauf-Tabelle for every acceptor](ADR-140-follow-run-task.md) | Accepted |
+| 141 | [The state table also for automata with one next state per symbol](ADR-141-state-table-of-a-dfa.md) | Accepted |
+| 142 | [„Finde alle Läufe“ as an option of „Lauf finden“](ADR-142-find-all-runs.md) | Accepted |
+| 143 | [„Warum Ja oder Nein?“ as a question kind with a computed reason](ADR-143-why-question.md) | Accepted |
+| 144 | [„Das kannst du jetzt“ as an optional recap of a chapter in `learn-path.json`](ADR-144-chapter-recap.md) | Accepted |
 
 ## How to write an ADR
 

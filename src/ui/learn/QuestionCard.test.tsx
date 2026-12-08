@@ -164,6 +164,75 @@ describe('inputs by kind of question (PD-036)', () => {
   })
 })
 
+describe('„Warum Ja oder Nein?“ (PD-089)', () => {
+  const rule = (id: string, from: string, to: string, symbol: 'none' | 'pink') => ({
+    id,
+    from,
+    to,
+    conditions: { blossomKind: symbol },
+    actions: ['move' as const],
+  })
+  /** „Das vorletzte Zeichen ist ein Bambus“: several runs per word. */
+  const secondLast: Automaton = {
+    kind: 'acceptor',
+    startStateId: 'A',
+    states: ['A', 'B', 'C'].map((id) => ({
+      id,
+      name: id,
+      selectedSensors: ['blossomKind' as const],
+      accepting: id === 'C',
+    })),
+    transitions: [
+      rule('aL', 'A', 'A', 'none'),
+      rule('aB', 'A', 'A', 'pink'),
+      rule('aBb', 'A', 'B', 'pink'),
+      rule('bL', 'B', 'C', 'none'),
+      rule('bB', 'B', 'C', 'pink'),
+    ],
+  }
+
+  it('offers the four reasons and accepts only „at least one run“ for a Ja', () => {
+    const questions: Question[] = [{ id: 'y', kind: 'why', testCaseId: 'w1' }]
+    const level = predictLevel(questions, {
+      mode: 'acceptor',
+      testCases: [],
+      acceptor: {
+        alphabet: ['none', 'pink'],
+        stage: 'classic',
+        nondeterminism: 'nextStates',
+        words: [{ id: 'w1', word: ['pink', 'pink', 'none'], expected: 'accept' }],
+      },
+      task: { type: 'predict', program: secondLast, questions },
+    })
+    renderCard(level)
+    const group = screen.getByRole('group', {
+      name: 'Warum sagt der Automat bei „Bambus, Bambus, Lücke“ Ja oder Nein?',
+    })
+    expect(
+      within(group)
+        .getAllByRole('radio')
+        .map((r) => r.closest('label')?.textContent),
+    ).toEqual([
+      'Ja: Mindestens ein Lauf endet in einem Ja-Zustand.',
+      'Ja: Jeder Lauf endet in einem Ja-Zustand.',
+      'Nein: Ein Lauf endet nicht in einem Ja-Zustand.',
+      'Nein: Kein Lauf endet in einem Ja-Zustand.',
+    ])
+    fireEvent.click(within(group).getByRole('radio', { name: 'Ja: Jeder Lauf endet in einem Ja-Zustand.' }))
+    check()
+    expect(screen.getByRole('status')).toHaveTextContent('0 von 1 Antworten richtig.')
+    fireEvent.click(
+      within(group).getByRole('radio', { name: 'Ja: Mindestens ein Lauf endet in einem Ja-Zustand.' }),
+    )
+    check()
+    expect(screen.getByRole('status')).toHaveTextContent('Alles richtig!')
+    expect(answerText(level, secondLast, questions[0]!, 'noneYes')).toBe(
+      'Nein: Kein Lauf endet in einem Ja-Zustand.',
+    )
+    expect(answerText(level, secondLast, questions[0]!, 'maybe')).toBe('maybe')
+  })
+})
+
 describe('after „Prüfen“ (ADR-104)', () => {
   it('a wrong answer about the run leads to the debugger', () => {
     const level = predictLevel([{ id: 'q1', kind: 'outcome', testCaseId: 'main' }])

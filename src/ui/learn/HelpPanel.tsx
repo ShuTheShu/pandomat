@@ -5,6 +5,7 @@
 import { useEffect, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { helpTopics, situational, stuckHelp, type HelpTopic } from '../../core/help'
 import { acceptorContextOf, testCasesOf } from '../../core/level'
+import { singleTable, stateTable } from '../../core/state-table'
 import { judgesByHand, levelMode, taskType, type Level } from '../../core/types'
 import { t, type MessageKey } from '../../i18n'
 import {
@@ -72,6 +73,7 @@ type Howto =
   | 'compare'
   | 'comparePatterns'
   | 'findRun'
+  | 'findAll'
   | 'stateTable'
   | 'followRun'
   | 'writePattern'
@@ -86,6 +88,7 @@ function howtoOf(level: Level): Howto | undefined {
     case 'distinguish':
       return task.patterns === undefined ? 'compare' : 'comparePatterns'
     case 'findRun':
+      return task.all === true ? 'findAll' : 'findRun'
     case 'stateTable':
     case 'followRun':
       return task.type
@@ -101,10 +104,20 @@ const HOWTO_LABELS = {
   compare: 'levelHelp.topic.howtoCompare',
   comparePatterns: 'levelHelp.topic.howtoComparePatterns',
   findRun: 'levelHelp.topic.howtoFindRun',
+  findAll: 'levelHelp.topic.howtoFindAll',
   stateTable: 'levelHelp.topic.howtoStateTable',
   followRun: 'levelHelp.topic.howtoFollow',
   writePattern: 'levelHelp.topic.howtoWritePattern',
 } as const satisfies Record<Howto, MessageKey>
+
+/** The state table of the level has one state per row (PD-087), as the card shows it. */
+function singleTableOf(level: Level): boolean {
+  const table =
+    level.task?.type === 'stateTable' && level.acceptor !== undefined
+      ? stateTable(level.task.program, level.acceptor.alphabet)
+      : undefined
+  return table !== undefined && singleTable(table)
+}
 
 function howtoTexts(level: Level, howto: Howto): readonly MessageKey[] {
   const nondeterminism = level.acceptor?.nondeterminism
@@ -149,13 +162,28 @@ function howtoTexts(level: Level, howto: Howto): readonly MessageKey[] {
         'levelHelp.findRun.back',
         'levelHelp.findRun.done',
       ]
-    case 'stateTable':
+    case 'findAll':
       return [
-        'levelHelp.stateTable.row',
-        'levelHelp.stateTable.union',
-        'levelHelp.stateTable.end',
-        'levelHelp.stateTable.check',
+        'levelHelp.findRun.step',
+        'levelHelp.findRun.all',
+        'levelHelp.findRun.backAll',
+        'levelHelp.findRun.allDone',
       ]
+    case 'stateTable':
+      // One next state per symbol (PD-087): a row is a state, a cell one choice.
+      return singleTableOf(level)
+        ? [
+            'levelHelp.stateTable.rowSingle',
+            'levelHelp.stateTable.pickSingle',
+            'levelHelp.stateTable.endSingle',
+            'levelHelp.stateTable.checkSingle',
+          ]
+        : [
+            'levelHelp.stateTable.row',
+            'levelHelp.stateTable.union',
+            'levelHelp.stateTable.end',
+            'levelHelp.stateTable.check',
+          ]
     case 'followRun':
       return nondeterminism === undefined
         ? [

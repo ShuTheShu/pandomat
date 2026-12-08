@@ -941,6 +941,48 @@ On 2026-11-28 the project owner asked for a UX review with prototypes. The codin
 - **Every acceptor has the Lauf-Tabelle** in the debugger, not only those with several runs. With one next state per symbol it has one row and no row „Zustände“: „Ein Lauf · bis Zeichen 2“. The view switch „Selbst wählen“ / „Alle Läufe“ and the choices stay for several runs.
 - **„Ganzer Lauf“** (whole run, a check chip in „Alle Läufe“ and for one run) shows every column of the word at once instead of the columns read so far, and marks the current one. A column heading then goes to that step („Zu 2. Lücke springen“), forwards or back. Program levels (pandas in a garden) keep their debugger as it is.
 
+## PD-087 – The state table also for automata with one next state per symbol
+
+*Decided on 2026-12-08 by the project owner with the plan for path 3 („Vielleicht sollten wir die Übergangstabellen ganz zu Anfang von Pfad 3 einführen. Noch bevor wir nicht-determinismus einführen.“; approved with „Ja, und auch mit 5.“). Amends PD-083; implemented in [ADR-141](../decisions/ADR-141-state-table-of-a-dfa.md). Step 2 of three; the levels that use it come with the new first chapter of path 3.*
+
+- **A „Zustandstabelle“ (state table) may belong to an automaton with one next state per symbol.** Then every row is one state: „Jede Zeile ist ein Zustand. Wähle, wohin der Automat von dort mit Lücke und mit Bambus geht.“ A cell is one choice (radio buttons) instead of ticks. The column heads say „Zustand“ and „Ja-Zustand?“, the end asks „Ist gerade ein Ja-Zustand?“. Rows still appear by themselves when a checked cell reaches a new state, and mistakes are named with their rule („ungerade fehlt: gerade geht mit Bambus nach ungerade.“, „gerade ist kein Ja-Zustand. Also Nein.“).
+- So the table can be learned before several runs: first for an automaton the learner knows, then for sets of states (L102). The same holds for the read-only table beside a conversion.
+- **„Level erstellen“** keeps an acceptor level with one next state per symbol as it is when „Zustandstabelle“ is chosen; only an automaton with several next states or jumps switches to several runs.
+
+## PD-088 – „Finde alle Läufe“: every run of a word, played one by one
+
+*Decided on 2026-12-08 by the project owner with the plan for path 3 („Dann sollte man lernen, wie man verschiedene einzelne Runs (alle) herleitet. Dann, wie man mehrere Runs kombiniert.“; approved with „Ja, und auch mit 5.“). Amends PD-079; implemented in [ADR-142](../decisions/ADR-142-find-all-runs.md). The level that uses it comes after „Finde einen Lauf zum Ja“ with the new first chapter of path 3.*
+
+- **„Lauf finden“ can ask for every run** („Finde alle Läufe“, find all runs): with „Selbst wählen“ the learner plays each run of each word to its end – the runs to Ja, the runs to Nein, and the runs that stop early because a state has no rule. The Lauf-Tabelle lists the runs played, as it does today.
+- **The word list counts:** „1 von 3 Läufen gefunden“, then „Alle Läufe gefunden“. A run played twice counts once. A word is done when each of its runs was played; the level is completed when every word is.
+- **The words say what the automaton says.** Unlike „Lauf finden“, a word may say Nein: its runs are what counts. Each word has two to six runs, so they can be played by hand.
+- **Kept, but not every run:** a word with every run played stays found after leaving the level or reloading; runs played of a word that is not done yet are kept only during the visit.
+- **„Level erstellen“** offers „Alle Läufe finden lassen (auch die zum Nein)“ for „Lauf finden“; the words then take their verdict from the automaton.
+
+## PD-089 – „Warum Ja oder Nein?“: say why an automaton with several runs decides
+
+*Decided on 2026-12-08 by the project owner („Was könnten wir zusätzlich noch machen, um das verständlicher zu machen. Wir erwarten keine Informatik Grundkenntnisse, die man nicht in dieser App lernt.“; the concrete design approved with „Ja, passt so“). Amends PD-079; implemented in [ADR-143](../decisions/ADR-143-why-question.md).*
+
+- **A new question of „Was passiert?“** for automata with several runs: „Warum sagt der Automat bei „…“ Ja oder Nein?“ (why does the automaton say yes or no to …?). It has four fixed answers, each with its verdict first:
+  - „Ja: Mindestens ein Lauf endet in einem Ja-Zustand.“ (yes: at least one run ends in a yes state)
+  - „Ja: Jeder Lauf endet in einem Ja-Zustand.“ (yes: every run …)
+  - „Nein: Ein Lauf endet nicht in einem Ja-Zustand.“ (no: one run does not …)
+  - „Nein: Kein Lauf endet in einem Ja-Zustand.“ (no: no run …)
+- **Only the rule is right:** „Mindestens ein Lauf“ for a Ja-word, „Kein Lauf“ for a Nein-word. The app computes it like every other answer. The verdict is part of the answer, so the question gives nothing away and can stand in for a plain Ja/Nein question.
+- **The wrong ideas must be wrong:** the word has two runs or more, and a Ja-word also has a run that does not end in a Ja-state. Otherwise the question has no answer, and the level editor says so. At most as many runs as the Lauf-Tabelle lists (16).
+- **Not in pattern levels:** they show a pattern, not the automaton whose runs the question is about.
+- The help names the given and the right answer as for every question. Levels that use it come with the new content of path 3.
+
+## PD-090 – „Das kannst du jetzt“: a short recap at the end of a chapter
+
+*Decided on 2026-12-08 by the project owner with PD-089 (approved with „Ja, passt so“).*
+
+- **What a chapter taught,** in two short sentences and a small example („Beispiel: …“), under the heading „Das kannst du jetzt“ (what you can do now).
+- **Where:** in „Super, geschafft!“ of the chapter's last main level, below the title – also when that level finishes the path. Puzzle levels never show it.
+- **In the Lernbuch** it stands under its chapter once every main level of the chapter is completed.
+- **First for path 3:** each of its five chapters has a recap; new chapters of path 3 get theirs with their content. Other paths may follow; a chapter without one shows nothing.
+- Sentences have at most 20 words, as in all content.
+
 ## Non-goals for version 1
 
 No cloud synchronization, no multi-user account (local profiles without login per PD-014 are not accounts), no role management, no hidden exam tests, no automatic solvability search for custom levels, no bounded world edges.

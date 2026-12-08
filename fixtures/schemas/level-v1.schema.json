@@ -218,7 +218,8 @@
                       "verdict",
                       "belongs",
                       "statesAfter",
-                      "runCount"
+                      "runCount",
+                      "why"
                     ]
                   },
                   "testCaseId": {
@@ -290,6 +291,10 @@
             },
             "program": {
               "$ref": "automaton-v1.schema.json"
+            },
+            "all": {
+              "const": true,
+              "description": "„Finde alle Läufe“ (PD-088): play every run of every word, not one run to Ja."
             }
           },
           "additionalProperties": false

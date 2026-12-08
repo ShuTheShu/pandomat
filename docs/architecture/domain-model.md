@@ -310,6 +310,7 @@ classDiagram
   class FindRunTask {
     +string type = findRun
     +Automaton program
+    +boolean all
   }
   class StateTableTask {
     +string type = stateTable
@@ -348,11 +349,16 @@ classDiagram
   acceptors ([ADR-099](../decisions/ADR-099-acceptor-equivalence-check.md),
   [`acceptor-equivalence.ts`](../../src/core/acceptor-equivalence.ts)).
 - **„Lauf finden“** (`findRun`, PD-079) levels are nondeterministic acceptor levels whose words all
-  have a run to Ja; the learner chooses a run to Ja for each word in the given `program`. The
-  predict questions `statesAfter` (the set after `step` symbols, 0 … the word's length) and
-  `runCount` exist only in nondeterministic levels.
+  have a run to Ja; the learner chooses a run to Ja for each word in the given `program`. With
+  `all` („Finde alle Läufe“, PD-088, [ADR-142](../decisions/ADR-142-find-all-runs.md)) the learner
+  plays every run of every word (two to six each), and the words take their verdict from `program`. The
+  predict questions `statesAfter` (the set after `step` symbols, 0 … the word's length),
+  `runCount` and `why` („Warum Ja oder Nein?“, PD-089, [ADR-143](../decisions/ADR-143-why-question.md):
+  the rule „at least one run“ or „no run“ among four reasons) exist only in nondeterministic levels;
+  `why` not in pattern levels.
 - **„Zustandstabelle“** (`stateTable`, PD-083, [ADR-138](../decisions/ADR-138-state-table-task.md))
-  levels are nondeterministic acceptor levels without example words; the learner fills in the
+  levels are acceptor levels without example words – nondeterministic, or with one next state per
+  symbol, where every row is one state (PD-087, [ADR-141](../decisions/ADR-141-state-table-of-a-dfa.md)); the learner fills in the
   state table of `program` ([`state-table.ts`](../../src/core/state-table.ts): the reachable sets
   breadth first, at most eight rows). A row appears once a checked cell reaches its set; a complete
   table completes the level. `acceptor.givenTable` shows the automaton to convert (`given`) as its

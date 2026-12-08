@@ -424,6 +424,39 @@ describe('„Lauf finden“ (PD-079)', () => {
     expect(statusOf(progress.getState(), findRun.id, 1)).toBe('completed')
   })
 
+  it('„Finde alle Läufe“ is done once every run of every word is played, also to Nein (PD-088)', () => {
+    const findAll: Level = {
+      ...findRun,
+      id: 'find-all',
+      acceptor: {
+        ...findRun.acceptor!,
+        words: [{ id: 'w2', word: ['pink', 'pink', 'none'], expected: 'accept' }],
+      },
+      task: { type: 'findRun', program: secondLast, all: true },
+    }
+    const { progress, library } = setup([findAll])
+    const session = createLevelSession(findAll.id, library, progress)
+    const sim = () => session.simulation.getState()
+    /** Plays one run: the choices in order, then on to its end. */
+    const play = (...choices: string[]) => {
+      sim().reset()
+      for (const c of choices) sim().choose(c)
+      runToEnd(session)
+    }
+    // Three runs: A A A A (Nein), A A B C (Ja) and A B C, which is over at the Lücke.
+    play('aBb')
+    expect(sim().run?.snapshot.haltReason).toBe('runOver')
+    play('aB', 'aBb')
+    expect(sim().run?.snapshot.verdict).toBe('accept')
+    // A run to Ja alone does not find the word, and playing one again counts once.
+    play('aB', 'aBb')
+    expect(session.session.getState().foundRuns).toEqual([])
+    play('aB', 'aB')
+    expect(sim().run?.snapshot.verdict).toBe('reject')
+    expect(session.session.getState().foundRuns).toEqual(['w2'])
+    expect(statusOf(progress.getState(), findAll.id, 1)).toBe('completed')
+  })
+
   it('„Was passiert?“ hides the debugger until „Prüfen“, unless the level lets the learner try the runs', () => {
     const predict: Level = {
       ...findRun,

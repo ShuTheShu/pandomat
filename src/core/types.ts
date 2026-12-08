@@ -253,6 +253,7 @@ export const QUESTION_KINDS = [
   'belongs',
   'statesAfter',
   'runCount',
+  'why',
 ] as const
 export type QuestionKind = (typeof QUESTION_KINDS)[number]
 
@@ -264,6 +265,13 @@ export interface Question {
   /** `stateAfter`: the step number (1 … 30); `statesAfter`: the symbols read (0 … word length). */
   readonly step?: number
 }
+
+/**
+ * Answers of a „Warum?“ question (PD-089): why the automaton says Ja or Nein to a word. Only
+ * `someYes` (Ja) and `noneYes` (Nein) are ever right; the other two are the usual wrong ideas.
+ */
+export const WHY_ANSWERS = ['someYes', 'everyYes', 'someNotYes', 'noneYes'] as const
+export type WhyAnswer = (typeof WHY_ANSWERS)[number]
 
 /** How a run ends, as a „Wie endet der Lauf?“ answer; `neverStops` only with a proven cycle. */
 export const RUN_OUTCOMES = ['halts', 'error', 'neverStops'] as const
@@ -289,8 +297,11 @@ export type LevelTask =
       /** Two patterns instead of two automata (PD-081); `programs` are their position automata. */
       readonly patterns?: readonly [string, string]
     }
-  /** „Lauf finden“ (PD-079): choose a run of the given NFA that ends in a Ja-state, for every word. */
-  | { readonly type: 'findRun'; readonly program: Automaton }
+  /**
+   * „Lauf finden“ (PD-079): choose a run of the given NFA that ends in a Ja-state, for every word.
+   * With `all`, „Finde alle Läufe“ (PD-088): play every run of every word, also those to Nein.
+   */
+  | { readonly type: 'findRun'; readonly program: Automaton; readonly all?: true }
   /**
    * „Zustandstabelle“ (PD-083): fill in the sets of states of the given NFA, one row per set, until
    * the table is complete; new rows appear for the sets the correct cells reach.

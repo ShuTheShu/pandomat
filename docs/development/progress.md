@@ -55,9 +55,23 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | Path 3: clearer start and the state table | Done (2026-12-07) for the web version | Log "Path 3: a clearer start and the state table"; branch `feat/clearer-runs-and-state-table`; PD-082, PD-083, ADR-138 |
 | Paths 3 and 4 reviewed | Done (2026-12-07) for the web version | Log "Paths 3 and 4 reviewed"; branch `fix/paths-3-4-review`; PD-084, ADR-139 |
 | Path 3: „Mitlaufen“ and the whole run | Done (2026-12-08) for the web version; step 1 of 3 (state tables of DFAs, „Finde alle Läufe“, „Warum?“ questions, recap and a new first chapter follow) | Log "Path 3: follow along in the table of runs"; branch `feat/run-table-and-follow-along`; PD-085, PD-086, ADR-140 |
+| Path 3: DFA state table, „Finde alle Läufe“, „Warum?“, recap | Done (2026-12-08) for the web version; step 2 of 3 (the new first chapter and the levels that use the tools follow) | Log "Path 3: tools for a gentler start"; branch `feat/dfa-table-all-runs-why`; PD-087–PD-090, ADR-141–ADR-144 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-12-08 – Path 3: tools for a gentler start (PD-087–PD-090, ADR-141–ADR-144)
+
+**Reason:** step 2 of the owner's plan for path 3: state tables before nondeterminism, every single run before merging them, and more help for learners without a computer science background („Wir erwarten keine Informatik Grundkenntnisse, die man nicht in dieser App lernt.“). The designs of „Warum?“ and the recap were approved with „Ja, passt so“.
+
+**What changed:**
+- **State table of a DFA (PD-087, ADR-141):** `stateTable` no longer needs `nondeterminism`; with one next state per symbol every row is one state and every cell a single choice, with its own texts and help.
+- **„Finde alle Läufe“ (PD-088, ADR-142):** `findRun` with `all`; `playedRuns` in the session, `allRunKeys`; the word list counts the runs; validation, golden cases, Python mirror and the editor option.
+- **„Warum Ja oder Nein?“ (PD-089, ADR-143):** the question kind `why` with four reasons; the answer is computed, undefined (`oneRun`, `everyRunYes`, `tooManyRuns`) where a wrong idea would also be true; not in pattern levels.
+- **„Das kannst du jetzt“ (PD-090, ADR-144):** `recap` for the five chapters of path 3 (German and English), in the completion dialog of a chapter's last main level (also at the end of the path) and in the Lernbuch once the chapter is done; on phones it spans the bottom sheet.
+- No built-in level uses the DFA table, „Finde alle Läufe“ or „Warum?“ yet: they come with step 3.
+
+**Verification (Windows 11):** typecheck, lint, prettier, `node tools/i18n-content.mjs` and `python tools/validate_bundle.py` (144 ADRs, 103 task cases) green; `pnpm test:coverage` 177 files, 2655 passed, 1 skipped (macOS starter), 94.3 % statements, 91.3 % branches; E2E `several-runs`, `lessons`, `levels`, `learn-flow`, `task-types` and `visual` in all projects: 358 passed, 308 skipped by project filter, none failed (`visual.spec` baselines unchanged: no pixel fixture shows the new views). The recap looked at in the built app at 1440 px and on a phone, where it first stood in one column of the bottom sheet's grid and now spans it. Documentation screenshots recaptured: `start.png` and `level-solved.png` differed only by rendering noise and were kept; no picture shows the changed views. Android not run (M8 postponed).
 
 ### 2026-12-08 – Path 3: follow along in the table of runs (PD-085, PD-086, ADR-140)
 

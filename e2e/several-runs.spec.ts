@@ -95,7 +95,12 @@ test('„Mitlaufen“: the learner fills in the Lauf-Tabelle column by column, t
     await check()
   }
   await end('Nein')
-  await expect(page.getByRole('dialog', { name: 'Super, geschafft!' })).toBeVisible()
+  const dialog = page.getByRole('dialog', { name: 'Super, geschafft!' })
+  await expect(dialog).toBeVisible()
+  // The last main level of „Mehrere Läufe“ sums up the chapter (PD-090).
+  await expect(dialog.getByRole('region', { name: 'Das kannst du jetzt' })).toContainText(
+    'mindestens ein Lauf in einem Ja-Zustand endet',
+  )
   await page.keyboard.press('Escape')
   await expect(card.getByRole('status')).toContainText('Du bist bei jedem Wort richtig mitgelaufen.')
   await expectAccessible(page, 'follow along done')

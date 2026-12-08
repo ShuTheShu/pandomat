@@ -151,6 +151,14 @@
     "text": "A state has two rules for bamboo. Which run leads to Yes?",
     "source": "7e6c5f0d"
   },
+  "chapters/mehrere-laeufe/recap/text": {
+    "text": "If a state has two rules for a symbol, the run splits. The automaton says yes if at least one run ends in a yes state.",
+    "source": "0a151c69"
+  },
+  "chapters/mehrere-laeufe/recap/example": {
+    "text": "For “bamboo, gap” the run A → A → A ends in A. The run A → B → C ends in the yes state C. So yes.",
+    "source": "36906305"
+  },
   "chapters/mehrere-folgezustaende/title": {
     "text": "Several next states",
     "source": "dcbfd277"
@@ -158,6 +166,14 @@
   "chapters/mehrere-folgezustaende/intro": {
     "text": "Now you build automata with several next states yourself.",
     "source": "407e820b"
+  },
+  "chapters/mehrere-folgezustaende/recap/text": {
+    "text": "An automaton may guess: with two rules for a symbol it tries both ways. Then you often need only a few states.",
+    "source": "ff5c92cb"
+  },
+  "chapters/mehrere-folgezustaende/recap/example": {
+    "text": "“The second-to-last symbol is bamboo”: A stays in A with every symbol. With bamboo, A also guesses B. B goes to the yes state C with every symbol.",
+    "source": "cb94f901"
   },
   "chapters/umwandeln/title": {
     "text": "Converting",
@@ -167,6 +183,14 @@
     "text": "For every automaton with several next states there is one with only one rule per symbol.",
     "source": "f789a0e0"
   },
+  "chapters/umwandeln/recap/text": {
+    "text": "You write down in which states the runs can be at the same time. Each such set becomes a state of an automaton with one rule per symbol.",
+    "source": "74f038f1"
+  },
+  "chapters/umwandeln/recap/example": {
+    "text": "With bamboo, “A” becomes “A, B”. This row is called “A+B” for short. If a yes state is in the set, the row says yes.",
+    "source": "c53fe592"
+  },
   "chapters/spruenge/title": {
     "text": "Jumps without reading",
     "source": "5624de67"
@@ -175,6 +199,14 @@
     "text": "A jump switches the state without reading a symbol. That is how you glue automata together.",
     "source": "7506291d"
   },
+  "chapters/spruenge/recap/text": {
+    "text": "A jump switches the state without reading a symbol. With it you put automata one after the other, or let the run choose between two automata.",
+    "source": "4c0a56d2"
+  },
+  "chapters/spruenge/recap/example": {
+    "text": "“First gaps, then bamboo”: a jump leads from the part for the gaps into the part for the bamboo.",
+    "source": "0bc46eba"
+  },
   "chapters/spruenge-entfernen/title": {
     "text": "Removing jumps",
     "source": "ce3ef741"
@@ -182,6 +214,14 @@
   "chapters/spruenge-entfernen/intro": {
     "text": "For every automaton with jumps there is one without jumps. It says the same for every word.",
     "source": "647b512e"
+  },
+  "chapters/spruenge-entfernen/recap/text": {
+    "text": "You look for every state a run reaches without reading. With them you build an automaton without jumps that says the same to every word.",
+    "source": "b1f39b5f"
+  },
+  "chapters/spruenge-entfernen/recap/example": {
+    "text": "If A jumps to B without reading, the runs are in “A, B” right at the start.",
+    "source": "b554a6dd"
   },
   "chapters/muster-lesen/title": {
     "text": "Reading patterns",

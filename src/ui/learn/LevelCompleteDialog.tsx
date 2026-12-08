@@ -11,6 +11,7 @@
 // PD-078: the level that finishes a path (every main level of it completed) gets a clear ending
 // instead of „Weiter mit …“: the celebration of the path, a note on the next path without a button
 // into it, and one way on – „Zur Startseite“.
+// PD-090: the last main level of a chapter with a recap shows „Das kannst du jetzt“ below the title.
 import { useEffect, useId, useRef, useState } from 'react'
 import type { Level } from '../../core/types'
 import { t } from '../../i18n'
@@ -22,7 +23,15 @@ import {
   type LevelSessionStoreApi,
   type SimulationStoreApi,
 } from '../../state/hooks'
-import { branchesOf, levelsOfPath, nextMainLevel, pathEntry, pathOf } from '../../state/learn-path'
+import {
+  branchesOf,
+  chapterRecapAt,
+  levelsOfPath,
+  nextMainLevel,
+  pathEntry,
+  pathOf,
+  type ChapterRecap as Recap,
+} from '../../state/learn-path'
 import { findLevel } from '../../state/level-library'
 import { formatRoute } from '../../state/navigation'
 import { statusOf } from '../../state/progress'
@@ -31,6 +40,7 @@ import { Icon } from '../icons'
 import { usePandaSprite } from '../panda-sprite'
 import { useMediaQuery } from '../useMediaQuery'
 import { pathProgress, type PathProgress } from './suggestion'
+import { ChapterRecap } from './ChapterRecap'
 import { TryAlone } from './TryAlone'
 
 /** Pause after the panda's last movement before the dialog appears. */
@@ -96,6 +106,7 @@ export function LevelCompleteDialog({
   const total = here?.total ?? 0
   // This level finished its path: every main level of the path is completed now (PD-078).
   const pathFinished = here?.complete === true && pathEntry(level.id)?.optional !== true
+  const recap = builtIn ? chapterRecapAt(level.id)?.recap : undefined
   const entryHref = useLevelEntryHref()
   const sprite = usePandaSprite()
   const reduceMotionSetting = useMotion((s) => s.reduceMotion)
@@ -169,6 +180,7 @@ export function LevelCompleteDialog({
             <PathFinished
               id={id}
               entry={here}
+              recap={recap}
               next={paths[here.number]}
               levels={builtInLevels}
               homeRef={nextRef}
@@ -182,6 +194,7 @@ export function LevelCompleteDialog({
                 <h2 id={`${id}-title`}>{t('learn.completeDialog.title')}</h2>
                 <p>{t('learn.completeDialog.text', { title: level.metadata.title })}</p>
               </div>
+              {recap !== undefined && <ChapterRecap recap={recap} headingLevel={3} />}
               <div className="celebration-progress">
                 <p>{t('learn.completeDialog.progress', { done, total, path: here?.number ?? '' })}</p>
                 <span className="path-bar" aria-hidden="true">
@@ -257,6 +270,7 @@ export function LevelCompleteDialog({
 function PathFinished({
   id,
   entry,
+  recap,
   next,
   levels,
   homeRef,
@@ -264,6 +278,8 @@ function PathFinished({
 }: {
   readonly id: string
   readonly entry: PathProgress
+  /** „Das kannst du jetzt“ of the last chapter (PD-090). */
+  readonly recap: Recap | undefined
   /** The path after this one, if any. */
   readonly next: PathProgress | undefined
   readonly levels: readonly Level[]
@@ -282,6 +298,7 @@ function PathFinished({
         <h2 id={`${id}-title`}>{path.done.title}</h2>
         <p>{path.done.text}</p>
       </div>
+      {recap !== undefined && <ChapterRecap recap={recap} headingLevel={3} />}
       <ul className="path-done-facts">
         <li>{t('learn.pathDone.chapters', { n: path.chapters.length })}</li>
         <li>{t('learn.pathDone.levels', { n: main.length })}</li>

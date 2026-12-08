@@ -309,7 +309,7 @@
     },
     "QUESTION_UNDEFINED": {
       "title": "Question has no answer",
-      "detail": "There is no certain answer to question {question}. Maybe the run doesn’t stop or ends too early. For “Never stops” the run must repeat itself before the step limit. Otherwise, raise the step limit."
+      "detail": "There is no certain answer to question {question}. Maybe the run doesn’t stop or ends too early. For “Never stops” the run must repeat itself before the step limit. Otherwise, raise the step limit. For “Why Yes or No?” the word needs at least two runs. A yes word also needs a run that does not end in a yes state."
     },
     "START_ALREADY_SOLVES": {
       "title": "Start program already solves everything",
@@ -779,11 +779,13 @@
         "verdict": "What does the automaton say?",
         "belongs": "Does the word belong to the language?",
         "statesAfter": "Which states are the runs in?",
-        "runCount": "How many runs are there?"
+        "runCount": "How many runs are there?",
+        "why": "Why Yes or No?"
       },
       "stateTable": "State table (fill in the sets of states of an automaton)",
       "followRun": "Follow along (fill in the run table column by column)",
-      "showRuns": "Show the runs above the open column (for merging)"
+      "showRuns": "Show the runs above the open column (for merging)",
+      "findAll": "Let learners find all runs (also those to No)"
     },
     "pattern": {
       "role": "Pattern",
@@ -952,6 +954,10 @@
       "nextWhere": "You find it under “Learn” whenever you like.",
       "knobel": "The puzzle levels of path {n} stay on the map.",
       "home": "To the start page"
+    },
+    "recap": {
+      "heading": "What you can do now",
+      "example": "Example:"
     }
   },
   "level": {
@@ -1280,7 +1286,9 @@
       "findRun": "Find a run to Yes",
       "runFound": "Run to Yes found",
       "follow": "Follow along",
-      "followed": "Done"
+      "followed": "Done",
+      "findAll": "{found} of {total} runs found",
+      "allFound": "All runs found"
     },
     "ownWord": {
       "summary": "Test your own word",
@@ -1601,7 +1609,8 @@
       "howtoFindRun": "How do I find a run?",
       "howtoStateTable": "How do I fill in the state table?",
       "howtoWritePattern": "How do I write a pattern?",
-      "howtoFollow": "How do I follow along?"
+      "howtoFollow": "How do I follow along?",
+      "howtoFindAll": "How do I find all runs?"
     },
     "moreHint": "Another hint ({n} of {total})",
     "lastHint": "That was the last hint.",
@@ -1657,13 +1666,20 @@
       "step": "Press “Single step”. If the state has several rules for the symbol, the debugger asks how to go on.",
       "choose": "Choose a next state. Think first: which way can end in a yes state?",
       "back": "If the run does not end in a yes state, go back to the last choice with “Step back”. Try the other way there.",
-      "done": "A word is found when your run reads the whole word and ends in a yes state."
+      "done": "A word is found when your run reads the whole word and ends in a yes state.",
+      "all": "Play every run to its end. Runs to No count too, and so do runs that stop early.",
+      "backAll": "Go back to the last choice with “Step back”. Try the way you have not played yet there.",
+      "allDone": "The table of runs keeps count. A word is done when you have played each of its runs."
     },
     "stateTable": {
       "row": "Take a row. For every state of the set, look where its rules lead with the symbol.",
       "union": "Tick all targets together. If none has a rule, tick “No state”.",
       "end": "If a yes state is in the set, choose “Yes”. Otherwise choose “No”.",
-      "check": "Press “Check”. Every new set gets a row. When no new one comes, the table is complete."
+      "check": "Press “Check”. Every new set gets a row. When no new one comes, the table is complete.",
+      "rowSingle": "Take a row. Look where the rule of the state leads with the symbol.",
+      "pickSingle": "Choose that state. If the state has no rule for the symbol, choose “No state”.",
+      "endSingle": "If the state is a yes state, choose “Yes”. Otherwise choose “No”.",
+      "checkSingle": "Press “Check”. Every new state gets a row. When no new one comes, the table is complete."
     },
     "writePattern": {
       "build": "Build your pattern with the buttons below the pattern or with the keyboard.",
@@ -1697,7 +1713,8 @@
       "distinguish": "Same or different?",
       "findRun": "Find a run",
       "stateTable": "State table",
-      "followRun": "Follow along"
+      "followRun": "Follow along",
+      "findAll": "Find all runs"
     },
     "banner": {
       "fix": "This program has a bug. Find it and fix it!",
@@ -1755,7 +1772,8 @@
       "statesAfter": "Which states are the runs in after the automaton has read {step} symbols of “{word}”?",
       "statesAtStart": "Which states are the runs in at the start of “{word}”, before the automaton reads?",
       "runCount": "How many runs are there for the word “{word}”?",
-      "verdictPattern": "Does the word “{word}” fit the pattern?"
+      "verdictPattern": "Does the word “{word}” fit the pattern?",
+      "why": "Why does the automaton say Yes or No to “{word}”?"
     },
     "choose": "– choose –",
     "pickHint": "Tap the square in the garden.",
@@ -1786,7 +1804,13 @@
     "summary": "{passed} of {total} questions correct",
     "summaryHeading": "Your answers",
     "runLocked": "Think first, then watch: answer all the questions and press “Check”. Or choose “I don’t know – show me”.",
-    "noState": "No state"
+    "noState": "No state",
+    "why": {
+      "someYes": "Yes: at least one run ends in a yes state.",
+      "everyYes": "Yes: every run ends in a yes state.",
+      "someNotYes": "No: one run does not end in a yes state.",
+      "noneYes": "No: no run ends in a yes state."
+    }
   },
   "distinguish": {
     "heading": "Compare two automata",
@@ -1978,7 +2002,16 @@
     "complete": "The table is complete. Every set of states has its row.",
     "tryWord": "To check: try a word of your own below with “All runs”. The line “States” shows the set after every symbol.",
     "summaryDone": "The table is complete.",
-    "summaryOpen": "The table is not complete yet. Check until no new row is added."
+    "summaryOpen": "The table is not complete yet. Check until no new row is added.",
+    "introSingle": "Each row is a state. Choose where the automaton goes from there with gap and with bamboo. Also say whether it is a yes state. Then check.",
+    "newRowsSingle": "For every new state, checking adds a row.",
+    "setColumnSingle": "State",
+    "endColumnSingle": "Yes state?",
+    "endSingle": "Is {row} a yes state?",
+    "wrongCellSingle": "Not right yet. Where does the rule of {states} lead with {symbol}?",
+    "wrongEndSingle": "Not right yet. Look whether {states} is a yes state.",
+    "completeSingle": "The table is complete. Every state has its row.",
+    "tryWordSingle": "To check: try a word of your own below. The table of runs in the debugger shows the state after every symbol."
   },
   "follow": {
     "heading": "Follow along",
@@ -2010,6 +2043,7 @@
     "extra": "{state} is too much: no rule with {symbol} leads to {state}.",
     "endYes": "{state} is a yes state. A run ends there, so Yes.",
     "endNo": "There is no yes state here. So No.",
+    "endNoOne": "{state} is not a yes state. So No.",
     "endNone": "No run is left. So No."
   }
 }

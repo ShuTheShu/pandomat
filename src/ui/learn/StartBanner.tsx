@@ -36,6 +36,7 @@ const TYPE_TEXT = {
   continue: 'task.type.continue',
   distinguish: 'task.type.distinguish',
   findRun: 'task.type.findRun',
+  findAll: 'task.type.findAll',
   stateTable: 'task.type.stateTable',
   followRun: 'task.type.followRun',
 } as const satisfies Record<string, MessageKey>
@@ -52,6 +53,7 @@ export function taskTypeLabel(level: Level): string {
   const purpose = level.start?.purpose
   if (taskType(level) === 'build' && purpose !== undefined) return t(TYPE_TEXT[purpose])
   if (judgesByHand(level)) return t(TYPE_TEXT.judge)
+  if (level.task?.type === 'findRun' && level.task.all === true) return t(TYPE_TEXT.findAll)
   return t(TYPE_TEXT[taskType(level)])
 }
 

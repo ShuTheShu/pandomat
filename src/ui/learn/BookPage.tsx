@@ -2,6 +2,7 @@
 // place, like a book, ordered by the chapters of the path. An entry turns golden once every required
 // level of its introduction is completed; optional ("Knobel") levels are listed but not needed.
 // One book in two parts like the two paths (PD-078); chapters and entries are numbered per part.
+// A chapter whose main levels are all completed shows „Das kannst du jetzt“ (PD-090).
 import { t } from '../../i18n'
 import { useLevelLibrary, useProgress } from '../../state/hooks'
 import { LEARN_PATHS } from '../../state/learn-path'
@@ -9,6 +10,7 @@ import { lessonBook, lessonDone, lessonFor, lessonMissions, lessonSeen } from '.
 import { formatRoute } from '../../state/navigation'
 import { statusOf } from '../../state/progress'
 import { Icon } from '../icons'
+import { ChapterRecap } from './ChapterRecap'
 import '../styles/lesson.css'
 
 export function BookPage() {
@@ -39,6 +41,7 @@ export function BookPage() {
             {parts.map(({ chapter, lessons }) => {
               const chapterNumber = path.chapters.indexOf(chapter) + 1
               const partDone = lessons.every((id) => lessonDone(id, completed))
+              const chapterDone = chapter.levels.every((l) => l.optional === true || completed(l.levelId))
               const headingId = `book-${chapter.id}`
               return (
                 <section
@@ -51,6 +54,9 @@ export function BookPage() {
                     {chapter.title}
                     {partDone && <span className="book-gold">{t('book.chapterDone')}</span>}
                   </h3>
+                  {chapter.recap !== undefined && chapterDone && (
+                    <ChapterRecap recap={chapter.recap} headingLevel={4} />
+                  )}
                   <ol className="book-entries">
                     {lessons.map((id) => {
                       number++

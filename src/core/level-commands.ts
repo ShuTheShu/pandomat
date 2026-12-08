@@ -5,7 +5,7 @@ import { normalizeAlphabet, stageOfTrap, wordKey, wordsUpTo } from './acceptor'
 import { canonicalJson, canonicalLevel } from './canonical'
 import { error, type Diagnostic, type DiagnosticCode } from './diagnostics'
 import { LIMITS } from './limits'
-import { nfaVerdict } from './nfa'
+import { needsSeveralRuns, nfaVerdict } from './nfa'
 import { parsePatternText, patternAutomaton } from './pattern'
 import {
   levelMode,
@@ -217,8 +217,10 @@ export function setTaskChoice(level: Level, choice: TaskChoice, program: Automat
       }
     }
     case 'findRun': {
-      // „Lauf finden“ (PD-079) needs a nondeterministic level „Ohne Falle“ and words with a run to Ja.
+      // „Lauf finden“ (PD-079) needs a nondeterministic level „Ohne Falle“ and words with a run to Ja;
+      // „Finde alle Läufe“ (PD-088) keeps its option, and its words say what the program says.
       const given = level.task?.type === 'findRun' ? level.task.program : (predictProgramOf(level) ?? program)
+      const all = level.task?.type === 'findRun' && level.task.all === true
       const acceptor =
         base.acceptor === undefined
           ? undefined
@@ -228,15 +230,16 @@ export function setTaskChoice(level: Level, choice: TaskChoice, program: Automat
               nondeterminism: base.acceptor.nondeterminism ?? ('nextStates' as const),
               words: base.acceptor.words.map((w) => ({ ...w, expected: 'accept' as const })),
             }
-      return {
+      return withDerivedVerdicts({
         ...base,
         ...(acceptor === undefined ? {} : { acceptor }),
-        task: { type: 'findRun', program: given },
-      }
+        task: { type: 'findRun', program: given, ...(all ? { all: true as const } : {}) },
+      })
     }
     case 'stateTable': {
-      // „Zustandstabelle“ (PD-083): a nondeterministic level „Ohne Falle“; the table replaces the
-      // example words, and the learner's own word is for trying out.
+      // „Zustandstabelle“ (PD-083): the table replaces the example words, and the learner's own word
+      // is for trying out. A nondeterministic program needs several next states („Ohne Falle“); one
+      // with one next state per symbol keeps the level as it is (PD-087).
       const given =
         level.task?.type === 'stateTable' || level.task?.type === 'findRun'
           ? level.task.program
@@ -244,12 +247,14 @@ export function setTaskChoice(level: Level, choice: TaskChoice, program: Automat
       const acceptor =
         base.acceptor === undefined
           ? undefined
-          : {
-              ...base.acceptor,
-              stage: stageOfTrap('optional'),
-              nondeterminism: base.acceptor.nondeterminism ?? ('nextStates' as const),
-              words: [],
-            }
+          : needsSeveralRuns(given) || base.acceptor.nondeterminism !== undefined
+            ? {
+                ...base.acceptor,
+                stage: stageOfTrap('optional'),
+                nondeterminism: base.acceptor.nondeterminism ?? ('nextStates' as const),
+                words: [],
+              }
+            : { ...base.acceptor, words: [] }
       return {
         ...base,
         ...(acceptor === undefined ? {} : { acceptor }),
@@ -269,7 +274,7 @@ export function setTaskChoice(level: Level, choice: TaskChoice, program: Automat
         base.acceptor === undefined ? undefined : { ...base.acceptor }
       if (acceptor !== undefined) delete acceptor.runView
       const showRuns = level.task?.type === 'followRun' ? level.task.showRuns : undefined
-      return withFollowVerdicts({
+      return withDerivedVerdicts({
         ...base,
         ...(acceptor === undefined ? {} : { acceptor }),
         task: { type: 'followRun', program: given, ...(showRuns === undefined ? {} : { showRuns }) },
@@ -278,14 +283,35 @@ export function setTaskChoice(level: Level, choice: TaskChoice, program: Automat
   }
 }
 
-/** „Mitlaufen“ (PD-085): every word says what the given program says; other levels stay as they are. */
-export function withFollowVerdicts(level: Level): Level {
+/** The words of the level take their verdict from the given program (or not, then `undefined`). */
+export function derivedVerdicts(level: Level): Automaton | undefined {
   const task = level.task
-  if (task?.type !== 'followRun' || level.acceptor === undefined) return level
-  const program = task.program
+  // „Mitlaufen“ (PD-085) and „Finde alle Läufe“ (PD-088): the learner reads the verdict off the runs.
+  if (task?.type === 'followRun' || (task?.type === 'findRun' && task.all === true)) return task.program
+  return undefined
+}
+
+/** Every word says what the given program says, where the task asks for it; other levels stay. */
+export function withDerivedVerdicts(level: Level): Level {
+  const program = derivedVerdicts(level)
+  if (program === undefined || level.acceptor === undefined) return level
   return editSpec(level, (s) => ({
     ...s,
     words: s.words.map((w) => ({ ...w, expected: nfaVerdict(program, w.word) })),
+  }))
+}
+
+/** „Finde alle Läufe“ (PD-088): every run of every word, not one run to Ja. */
+export function setFindAll(level: Level, on: boolean): Level {
+  const task = level.task
+  if (task?.type !== 'findRun') return level
+  const next: Mutable<Extract<LevelTask, { type: 'findRun' }>> = { ...task }
+  delete next.all
+  if (on) return withDerivedVerdicts({ ...level, task: { ...next, all: true } })
+  // Back to one run to Ja: every word needs one.
+  return editSpec({ ...level, task: next }, (s) => ({
+    ...s,
+    words: s.words.map((w) => ({ ...w, expected: 'accept' as const })),
   }))
 }
 
@@ -367,9 +393,9 @@ export function setOfferSplit(level: Level, offer: boolean): Level {
 /** The given program of a predict level or one of the two acceptors of a distinguish level. */
 export function setTaskProgram(level: Level, automaton: Automaton, index: 0 | 1 = 0): Level {
   const task = level.task
-  if (task?.type === 'followRun')
-    return withFollowVerdicts({ ...level, task: { ...task, program: automaton } })
-  if (task?.type === 'predict' || task?.type === 'findRun' || task?.type === 'stateTable')
+  if (task?.type === 'followRun' || task?.type === 'findRun')
+    return withDerivedVerdicts({ ...level, task: { ...task, program: automaton } })
+  if (task?.type === 'predict' || task?.type === 'stateTable')
     return { ...level, task: { ...task, program: automaton } }
   if (task?.type === 'distinguish') {
     const programs =
@@ -628,16 +654,20 @@ export function setAlphabet(level: Level, alphabet: readonly WordSymbol[]): Leve
 }
 
 /** Questions about several runs (PD-079): only a nondeterministic level asks them. */
-const SEVERAL_RUNS_KINDS: ReadonlySet<Question['kind']> = new Set(['statesAfter', 'runCount'])
+const SEVERAL_RUNS_KINDS: ReadonlySet<Question['kind']> = new Set(['statesAfter', 'runCount', 'why'])
 
 /**
  * „Art des Automaten“ (PD-079): several next states, and jumps, need „Ohne Falle“. One next state per
  * symbol drops what only several runs have: the start view, trying runs while answering and the
- * questions about several runs. „Lauf finden“ and „Zustandstabelle“ always have several runs, so
- * they keep them.
+ * questions about several runs. „Lauf finden“ always has several runs, and so does a „Zustandstabelle“
+ * of a program with several next states or jumps, so they keep them.
  */
 export function setNondeterminism(level: Level, nondeterminism: Nondeterminism | undefined): Level {
-  if (nondeterminism === undefined && (level.task?.type === 'findRun' || level.task?.type === 'stateTable'))
+  if (
+    nondeterminism === undefined &&
+    (level.task?.type === 'findRun' ||
+      (level.task?.type === 'stateTable' && needsSeveralRuns(level.task.program)))
+  )
     return level
   const edited = editSpec(level, (s) => {
     const next: Mutable<AcceptorSpec> = { ...s }
@@ -745,7 +775,10 @@ export function setTaskPatterns(
   if (first === undefined || automata.includes(undefined)) return level
   const withRuns =
     level.acceptor?.nondeterminism === undefined ? setNondeterminism(level, 'nextStates') : level
-  if (task.type === 'predict') return { ...withRuns, task: { ...task, program: first, pattern: p0 } }
+  // „Warum?“ asks about the runs of an automaton, which a pattern level does not show (PD-089).
+  const questions = task.type === 'predict' ? task.questions.filter((q) => q.kind !== 'why') : []
+  if (task.type === 'predict')
+    return { ...withRuns, task: { ...task, program: first, pattern: p0, questions } }
   if (second === undefined || p1 === undefined) return level
   return { ...withRuns, task: { ...task, programs: [first, second], patterns: [p0, p1] } }
 }
@@ -780,7 +813,7 @@ export function addWord(level: Level, id: string, word: Word, expected: Verdict)
     return { ok: false, diagnostic: error('DUPLICATE_WORD', wordTarget(id)) }
   }
   return ok(
-    withFollowVerdicts(editSpec(level, (s) => ({ ...s, words: [...s.words, { id, word, expected }] }))),
+    withDerivedVerdicts(editSpec(level, (s) => ({ ...s, words: [...s.words, { id, word, expected }] }))),
   )
 }
 
@@ -789,8 +822,8 @@ export function removeWord(level: Level, id: string): Level {
 }
 
 export function setWordExpected(level: Level, id: string, expected: Verdict): Level {
-  // „Mitlaufen“: the given program decides (PD-085).
-  if (level.task?.type === 'followRun') return level
+  // „Mitlaufen“ and „Finde alle Läufe“: the given program decides (PD-085, PD-088).
+  if (derivedVerdicts(level) !== undefined) return level
   return editSpec(level, (s) => ({ ...s, words: s.words.map((w) => (w.id === id ? { ...w, expected } : w)) }))
 }
 
@@ -822,5 +855,5 @@ export function addWordsUpTo(
     }
     return { ...s, words }
   })
-  return withFollowVerdicts(edited)
+  return withDerivedVerdicts(edited)
 }

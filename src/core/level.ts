@@ -13,7 +13,7 @@ import {
 import { error, warning, type Diagnostic, type ValidationReport } from './diagnostics'
 import { LIMITS } from './limits'
 import { locksRespected, missingLockTargets } from './locks'
-import { isNondeterministic, nfaVerdict } from './nfa'
+import { FIND_ALL_RUNS_MAX, isNondeterministic, nfaVerdict, runsOf } from './nfa'
 import { acceptorsEquivalent } from './acceptor-equivalence'
 import { isPositionAutomatonOf, parsePatternText, patternAutomaton, patternText } from './pattern'
 import {
@@ -261,9 +261,9 @@ export const QUESTION_STEP_MAX = 30
 /** At most this many questions in a „Was passiert?“ level. */
 export const QUESTIONS_MAX = 10
 
-const ACCEPTOR_QUESTIONS = new Set<Question['kind']>(['verdict', 'belongs', 'statesAfter', 'runCount'])
-/** Questions about several runs (PD-079): only in levels with a nondeterministic program. */
-const NONDETERMINISTIC_QUESTIONS = new Set<Question['kind']>(['statesAfter', 'runCount'])
+const ACCEPTOR_QUESTIONS = new Set<Question['kind']>(['verdict', 'belongs', 'statesAfter', 'runCount', 'why'])
+/** Questions about several runs (PD-079, PD-089): only in levels with a nondeterministic program. */
+const NONDETERMINISTIC_QUESTIONS = new Set<Question['kind']>(['statesAfter', 'runCount', 'why'])
 
 /** A given program must run (predict, distinguish); a start program only needs a valid structure. */
 function givenProgramErrors(level: Level, part: string, program: Automaton, mustRun: boolean): Diagnostic[] {
@@ -280,6 +280,8 @@ function givenProgramErrors(level: Level, part: string, program: Automaton, must
 function questionDiagnostics(level: Level, questions: readonly Question[]): Diagnostic[] {
   const errors: Diagnostic[] = []
   const acceptor = levelMode(level) === 'acceptor'
+  // „Warum?“ asks about the runs of the automaton: a pattern level does not show one (PD-089).
+  const pattern = level.task?.type === 'predict' && level.task.pattern !== undefined
   const worldIds = new Set(testCasesOf(level).map((tc) => tc.id))
   if (questions.length === 0 || questions.length > QUESTIONS_MAX)
     errors.push(error('TASK_SPEC_MISMATCH', { kind: 'level', id: level.id }, { part: 'questions' }))
@@ -290,7 +292,8 @@ function questionDiagnostics(level: Level, questions: readonly Question[]): Diag
     ids.add(q.id)
     if (
       ACCEPTOR_QUESTIONS.has(q.kind) !== acceptor ||
-      (NONDETERMINISTIC_QUESTIONS.has(q.kind) && level.acceptor?.nondeterminism === undefined)
+      (NONDETERMINISTIC_QUESTIONS.has(q.kind) && level.acceptor?.nondeterminism === undefined) ||
+      (q.kind === 'why' && pattern)
     )
       errors.push(error('TASK_SPEC_MISMATCH', target, { part: 'questionKind' }))
     const needsWorld = q.kind !== 'failingWorld'
@@ -378,17 +381,32 @@ function taskDiagnostics(level: Level): Diagnostic[] {
       errors.push(mismatch('patterns'))
   }
   if (task?.type === 'findRun') {
-    // „Lauf finden“ (PD-079): a nondeterministic program with a run to Ja for every word.
+    // „Lauf finden“ (PD-079): a nondeterministic program with a run to Ja for every word. „Finde
+    // alle Läufe“ (PD-088): every word says what the program says, and has few enough runs to play.
     if (levelMode(level) !== 'acceptor' || level.acceptor?.nondeterminism === undefined)
       errors.push(mismatch('mode'))
     const programErrors = givenProgramErrors(level, 'program', task.program, true)
     errors.push(...programErrors)
     const words = level.acceptor?.words ?? []
+    const all = task.all === true
     if (
       programErrors.length === 0 &&
-      words.some((w) => w.expected !== 'accept' || nfaVerdict(task.program, w.word) !== 'accept')
+      words.some((w) =>
+        all
+          ? w.expected !== nfaVerdict(task.program, w.word)
+          : w.expected !== 'accept' || nfaVerdict(task.program, w.word) !== 'accept',
+      )
     )
       errors.push(mismatch('words'))
+    if (
+      all &&
+      programErrors.length === 0 &&
+      words.some((w) => {
+        const runs = runsOf(task.program, w.word, 0)
+        return runs.more || runs.count < 2 || runs.count > FIND_ALL_RUNS_MAX
+      })
+    )
+      errors.push(mismatch('runCount'))
   }
   if (task?.type === 'followRun') {
     // „Mitlaufen“ (PD-085): an acceptor whose runs the debugger follows all at once, words that say
@@ -407,10 +425,9 @@ function taskDiagnostics(level: Level): Diagnostic[] {
       errors.push(mismatch('tableSize'))
   }
   if (task?.type === 'stateTable') {
-    // „Zustandstabelle“ (PD-083): a nondeterministic program whose table fits on a screen; no
-    // example words (the table replaces them).
-    if (levelMode(level) !== 'acceptor' || level.acceptor?.nondeterminism === undefined)
-      errors.push(mismatch('mode'))
+    // „Zustandstabelle“ (PD-083): a program whose table fits on a screen – with several next states
+    // or, one row per state, with one (PD-087); no example words (the table replaces them).
+    if (levelMode(level) !== 'acceptor') errors.push(mismatch('mode'))
     const programErrors = givenProgramErrors(level, 'program', task.program, true)
     errors.push(...programErrors)
     if ((level.acceptor?.words.length ?? 0) > 0) errors.push(mismatch('words'))

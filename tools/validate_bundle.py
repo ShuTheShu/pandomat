@@ -419,6 +419,9 @@ def nfa_sets(a, word):
 STATE_TABLE_ROWS_MAX = 8
 
 
+# „Finde alle Läufe“ (PD-088): two to six runs per word (src/core/nfa.ts).
+FIND_ALL_RUNS_MAX = 6
+
 # „Mitlaufen“ (PD-085): at most 8 symbols per word and 48 answers per level (src/core/follow-run.ts).
 FOLLOW_WORD_MAX = 8
 FOLLOW_ANSWERS_MAX = 48
@@ -496,6 +499,47 @@ def nfa_run_count(a, word, limit=100_000):
 
     go(a['startStateId'], 0, {a['startStateId']})
     return count
+
+
+RUN_LIST_MAX = 16  # runs the Lauf-Tabelle lists (RUN_LIST_MAX in core/nfa.ts)
+
+
+def nfa_run_ends(a, word, limit=RUN_LIST_MAX + 1):
+    """Whether each run (in the order of nfa_run_count, at most `limit`) read the whole word and ends in a
+    Ja-state; a run that is over early never does."""
+    ends = []
+
+    def go(state, pos, here):
+        if len(ends) >= limit:
+            return
+        symbol = word[pos] if pos < len(word) else None
+        reading = [] if symbol is None else reading_rules(a, state, symbol)
+        jumps = [t for t in outgoing_of(a, state) if is_jump(t) and t['to'] not in here]
+        if symbol is None:
+            ends.append(next(s for s in a['states'] if s['id'] == state).get('accepting') is True)
+        elif not (reading or jumps):
+            ends.append(False)
+        for t in outgoing_of(a, state):
+            if t in jumps:
+                go(t['to'], pos, here | {t['to']})
+            elif t in reading:
+                go(t['to'], pos + 1, {t['to']})
+
+    go(a['startStateId'], 0, {a['startStateId']})
+    return ends
+
+
+def why_answer(a, word):
+    """„Warum?“ (PD-089): someYes or noneYes, defined only for two to 16 runs and, for a Ja-word, a run that
+    does not end in a Ja-state."""
+    ends = nfa_run_ends(a, word)
+    if len(ends) > RUN_LIST_MAX:
+        return 'undefined', 'tooManyRuns'
+    if len(ends) < 2:
+        return 'undefined', 'oneRun'
+    if all(ends):
+        return 'undefined', 'everyRunYes'
+    return 'ok', 'someYes' if any(ends) else 'noneYes'
 
 
 def chosen_run(a, word, choices):
@@ -640,9 +684,9 @@ def base_level_errors(lvl):
 # ------------------------------------------------------------- task types (PD-034)
 
 QUESTION_STEP_MAX, QUESTIONS_MAX = 30, 10
-ACCEPTOR_QUESTIONS = ('verdict', 'belongs', 'statesAfter', 'runCount')
+ACCEPTOR_QUESTIONS = ('verdict', 'belongs', 'statesAfter', 'runCount', 'why')
 # Questions about several runs (PD-079): only in nondeterministic levels.
-NONDETERMINISTIC_QUESTIONS = ('statesAfter', 'runCount')
+NONDETERMINISTIC_QUESTIONS = ('statesAfter', 'runCount', 'why')
 NO_STATE = '-'
 
 
@@ -688,7 +732,9 @@ def question_errors(lvl, questions):
         errors.append('TASK_SPEC_MISMATCH')
     for q in questions:
         if ((q['kind'] in ACCEPTOR_QUESTIONS) != acceptor
-                or (q['kind'] in NONDETERMINISTIC_QUESTIONS and nondeterminism_of(lvl) is None)):
+                or (q['kind'] in NONDETERMINISTIC_QUESTIONS and nondeterminism_of(lvl) is None)
+                # „Warum?“ asks about the runs of an automaton, which a pattern level does not show (PD-089).
+                or (q['kind'] == 'why' and 'pattern' in lvl.get('task', {}))):
             errors.append('TASK_SPEC_MISMATCH')
         if q['kind'] == 'failingWorld':
             world_ok = 'testCaseId' not in q
@@ -760,14 +806,21 @@ def task_errors(lvl):
         if any(not n.strip() or len(n) > 40 for n in task['names']):
             errors.append('TASK_SPEC_MISMATCH')
     if task is not None and task['type'] == 'findRun':
-        # „Lauf finden“ (PD-079): a nondeterministic program with a run to Ja for every word
+        # „Lauf finden“ (PD-079): a nondeterministic program with a run to Ja for every word;
+        # „Finde alle Läufe“ (PD-088): words that say what the program says, with two to six runs each
         if level_mode(lvl) != 'acceptor' or nondeterminism_of(lvl) is None:
             errors.append('TASK_SPEC_MISMATCH')
         program_errors = given_program_errors(lvl, task['program'], must_run=True)
         errors += program_errors
         words = lvl.get('acceptor', {}).get('words', [])
-        if not program_errors and any(w['expected'] != 'accept' or nfa_outcome(task['program'], w['word'])[0] != 'accept'
-                                      for w in words):
+        find_all = task.get('all') is True
+        if not program_errors and any(
+                (w['expected'] != nfa_outcome(task['program'], w['word'])[0]) if find_all
+                else (w['expected'] != 'accept' or nfa_outcome(task['program'], w['word'])[0] != 'accept')
+                for w in words):
+            errors.append('TASK_SPEC_MISMATCH')
+        if find_all and not program_errors and any(
+                not 2 <= nfa_run_count(task['program'], w['word']) <= FIND_ALL_RUNS_MAX for w in words):
             errors.append('TASK_SPEC_MISMATCH')
     if task is not None and task['type'] == 'followRun':
         # „Mitlaufen“ (PD-085): all runs at once, words that say what the program says, a short table
@@ -784,8 +837,8 @@ def task_errors(lvl):
         if any(len(w['word']) > FOLLOW_WORD_MAX for w in words) or sum(len(w['word']) + 1 for w in words) > FOLLOW_ANSWERS_MAX:
             errors.append('TASK_SPEC_MISMATCH')
     if task is not None and task['type'] == 'stateTable':
-        # „Zustandstabelle“ (PD-083): a nondeterministic program whose table fits; no example words
-        if level_mode(lvl) != 'acceptor' or nondeterminism_of(lvl) is None:
+        # „Zustandstabelle“ (PD-083, PD-087): a program whose table fits; no example words
+        if level_mode(lvl) != 'acceptor':
             errors.append('TASK_SPEC_MISMATCH')
         program_errors = given_program_errors(lvl, task['program'], must_run=True)
         errors += program_errors
@@ -940,6 +993,8 @@ def expected_answer(lvl, q):
             return 'undefined', 'world'
         if q['kind'] == 'runCount':
             return 'ok', str(nfa_run_count(program, entry['word']))
+        if q['kind'] == 'why':
+            return why_answer(program, entry['word'])
         sets = nfa_sets(program, entry['word'][:q['step']])
         states = sets[-1][0] if len(sets) - 1 == q['step'] else []
         return 'ok', ','.join(states) or NO_STATE

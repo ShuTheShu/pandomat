@@ -45,6 +45,19 @@ export function triedRunOf(run: Run): TriedRun | undefined {
 export const triedRunKey = (r: TriedRun): string =>
   `${r.stops.map((s) => `${s.state}@${String(s.position)}`).join(',')}|${r.outcome}`
 
+/**
+ * „Finde alle Läufe“ (PD-088): the key of every run of the word, as `triedRunKey` names a run played
+ * with „Selbst wählen“. A word is done when each of them has been played.
+ */
+export function allRunKeys(a: Automaton, word: Word): string[] {
+  return runsOf(a, word).runs.map((path) =>
+    triedRunKey({
+      stops: stopsOf(a, path),
+      outcome: path.over ? 'over' : path.accepted ? 'accept' : 'reject',
+    }),
+  )
+}
+
 /** The word an acceptor run reads, as a key (tried runs belong to one word and one program). */
 export function wordKey(run: Run): string {
   return (readWord(run.config.initialWorld) ?? []).join(',')

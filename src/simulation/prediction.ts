@@ -6,7 +6,7 @@ import { cellAnswer, NO_STATE, parseCellAnswer, setAnswer } from '../core/answer
 import { error, type Diagnostic } from '../core/diagnostics'
 import { acceptorContextOf, testCasesOf } from '../core/level'
 import { STOP_STATE_ID } from '../core/limits'
-import { ordered, runsOf, statesAfter } from '../core/nfa'
+import { nfaVerdict, ordered, RUN_LIST_MAX, runsOf, statesAfter } from '../core/nfa'
 import type { Automaton, Level, Question, RunOutcome } from '../core/types'
 import { runToCompletion } from './headless'
 import { ACCEPTOR_MAX_STEPS, checkTestCase } from './level-checker'
@@ -86,6 +86,7 @@ export function expectedAnswer(level: Level, q: Question): ExpectedAnswer {
     const runs = runsOf(program, entry.word, 0)
     return runs.more ? undefinedAnswer(level, q, 'tooManyRuns') : ok(String(runs.count))
   }
+  if (q.kind === 'why') return whyAnswer(level, q, program)
   const tc = level.testCases.find((x) => x.id === q.testCaseId)
   if (tc === undefined) return undefinedAnswer(level, q, 'world')
   if (q.kind === 'stateAfter') {
@@ -114,6 +115,22 @@ export function expectedAnswer(level: Level, q: Question): ExpectedAnswer {
         ? ok(String(run.world.blossoms.length))
         : undefinedAnswer(level, q, 'notHalting')
   }
+}
+
+/**
+ * „Warum?“ (PD-089): Ja because at least one run ends in a Ja-state, Nein because none does. The
+ * question only makes sense when the wrong ideas are wrong: the word has two runs or more, all of
+ * them fit in the Lauf-Tabelle, and a Ja-word also has a run that does not end in a Ja-state.
+ */
+function whyAnswer(level: Level, q: Question, program: Automaton): ExpectedAnswer {
+  const entry = level.acceptor?.words.find((w) => w.id === q.testCaseId)
+  if (entry === undefined) return undefinedAnswer(level, q, 'world')
+  const runs = runsOf(program, entry.word)
+  if (runs.more || runs.count > RUN_LIST_MAX) return undefinedAnswer(level, q, 'tooManyRuns')
+  if (runs.count < 2) return undefinedAnswer(level, q, 'oneRun')
+  const yes = nfaVerdict(program, entry.word) === 'accept'
+  if (yes && runs.runs.every((r) => r.accepted)) return undefinedAnswer(level, q, 'everyRunYes')
+  return { ok: true, answer: yes ? 'someYes' : 'noneYes' }
 }
 
 /** Normal form of a learner's answer, so „ 07 “ equals „7“ and world sets ignore their order. */

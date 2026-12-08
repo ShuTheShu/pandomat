@@ -2,6 +2,7 @@
 // "Alle Gärten testen" and hints (PD-002, PD-004, level-and-project-model.md §3).
 import { createStore, type StoreApi } from 'zustand/vanilla'
 import { canonicalAutomaton, canonicalJson } from '../core/canonical'
+import { readWord } from '../core/acceptor'
 import {
   followColumnsOf,
   followDone,
@@ -53,6 +54,7 @@ import {
   type TestCaseResult,
 } from '../simulation/level-checker'
 import { isTerminal, runViewOf } from '../simulation/run'
+import { allRunKeys, triedRunKey, triedRunOf } from './runs'
 import { stuckHelp, type HelpTopic } from '../core/help'
 import { sensorsAvailableAt } from './learn-path'
 import { findLevel, type LevelLibraryStore } from './level-library'
@@ -129,6 +131,11 @@ export interface LevelSessionState {
   readonly startSource: StartSource | undefined
   /** „Lauf finden“ (PD-079): the words for which the learner chose a run to Ja in this visit. */
   readonly foundRuns: readonly string[]
+  /**
+   * „Finde alle Läufe“ (PD-088): per word, the runs played so far in this visit (`triedRunKey`). A
+   * word goes into `foundRuns` once every run of it is here.
+   */
+  readonly playedRuns: Readonly<Record<string, readonly string[]>>
   /**
    * „Zustandstabelle“ (PD-083): the answers as they were at the last „Prüfen“. The rows shown and the
    * marks follow them, so a cell changed since then counts as not checked.
@@ -489,6 +496,7 @@ export function createLevelSession(
     startSource:
       build && level().start?.purpose === 'continue' ? (options.startSource ?? 'example') : undefined,
     foundRuns: options.initialFoundRuns ?? [],
+    playedRuns: {},
     // Saved cells count as checked (they were checked before the reload, or are checked now).
     tableChecked: type === 'stateTable' ? (options.initialAnswers ?? {}) : {},
     followChecked: type === 'followRun' ? (options.initialAnswers ?? {}) : {},
@@ -712,8 +720,23 @@ export function createLevelSession(
     // The learner's own word is only for trying out: it has no expected verdict.
     if (tc.id === CUSTOM_WORD_ID) return
     // „Lauf finden“ (PD-079): a chosen run that ends in a Ja-state finds a run for its word.
-    if (taskType(level()) === 'findRun') {
-      if (runViewOf(run.config) === 'choose' && run.snapshot.verdict === 'accept') foundRun(tc.id)
+    const task = level().task
+    if (task?.type === 'findRun') {
+      if (runViewOf(run.config) !== 'choose') return
+      if (task.all !== true) {
+        if (run.snapshot.verdict === 'accept') foundRun(tc.id)
+        return
+      }
+      // „Finde alle Läufe“ (PD-088): done once every run of the word has been played.
+      const played = triedRunOf(run)
+      if (played === undefined) return
+      const before = session.getState().playedRuns[tc.id] ?? []
+      const key = triedRunKey(played)
+      if (before.includes(key)) return
+      const keys = [...before, key]
+      session.setState({ playedRuns: { ...session.getState().playedRuns, [tc.id]: keys } })
+      const word = readWord(run.config.initialWorld) ?? []
+      if (allRunKeys(run.config.automaton, word).every((k) => keys.includes(k))) foundRun(tc.id)
       return
     }
     // Runs of a given program are not tests of the learner's work.

@@ -447,6 +447,18 @@ describe('TaskEditor: several runs (PD-079)', () => {
     expect(state.level.acceptor?.tryRuns).toBeUndefined()
   })
 
+  it('only a prediction with several runs asks why, and not while it shows a pattern', () => {
+    const predict = setTaskChoice(setNondeterminism(acceptorLevel, 'nextStates'), 'predict', acceptor(true))
+    renderLive(predict, acceptor(true))
+    expect(options(screen.getByRole('combobox', { name: 'Art der Frage 1' }))).toContain(
+      'Warum Ja oder Nein?',
+    )
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Muster statt Automat zeigen' }))
+    expect(options(screen.getByRole('combobox', { name: 'Art der Frage 1' }))).not.toContain(
+      'Warum Ja oder Nein?',
+    )
+  })
+
   it('without several runs there is nothing to try while answering', () => {
     renderLive(setTaskChoice(acceptorLevel, 'predict', acceptor(true)), acceptor(true))
     expect(screen.queryByRole('checkbox', { name: /Läufe schon beim Antworten/ })).toBeNull()
@@ -533,7 +545,9 @@ describe('TaskEditor: state table (PD-083)', () => {
     expect(options(choice())).toContain('Zustandstabelle (die Zustandsmengen eines Automaten eintragen)')
     fireEvent.change(choice(), { target: { value: 'stateTable' } })
     expect(state.level.task).toEqual({ type: 'stateTable', program: acceptor(true) })
-    expect(state.level.acceptor).toMatchObject({ words: [], nondeterminism: 'nextStates' })
+    // One next state per symbol: one row per state, and the level keeps its kind (PD-087).
+    expect(state.level.acceptor?.words).toEqual([])
+    expect(state.level.acceptor?.nondeterminism).toBeUndefined()
     expect(screen.getByText('Jetzt: 1 Zustände, 2 Regeln.')).toBeVisible()
   })
 
@@ -559,6 +573,21 @@ describe('TaskEditor: state table (PD-083)', () => {
     expect(screen.getByText(/zuerst die fertige Zustandstabelle/)).toBeVisible()
     fireEvent.click(table)
     expect(state.level.acceptor?.givenTable).toBeUndefined()
+  })
+})
+
+describe('TaskEditor: „Finde alle Läufe“ (PD-088)', () => {
+  it('„Lauf finden“ can ask for every run of every word', () => {
+    const state = renderLive(
+      setTaskChoice(setNondeterminism(acceptorLevel, 'nextStates'), 'findRun', acceptor(false)),
+      acceptor(false),
+    )
+    const all = screen.getByRole('checkbox', { name: 'Alle Läufe finden lassen (auch die zum Nein)' })
+    fireEvent.click(all)
+    expect(state.level.task).toEqual({ type: 'findRun', program: acceptor(false), all: true })
+    expect(state.level.acceptor?.words.map((w) => w.expected)).toEqual(['reject', 'reject'])
+    fireEvent.click(all)
+    expect(state.level.task).toEqual({ type: 'findRun', program: acceptor(false) })
   })
 })
 

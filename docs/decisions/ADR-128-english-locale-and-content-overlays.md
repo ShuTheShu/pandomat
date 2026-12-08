@@ -38,3 +38,4 @@ PD-066 adds English to an app that had German only. ADR-023 built the i18n layer
 
 ## History
 - 2026-12-02: recorded together with PD-066.
+- 2026-12-08: [ADR-144](ADR-144-chapter-recap.md) (PD-090): `example` is a text key directly under a chapter's `recap`.

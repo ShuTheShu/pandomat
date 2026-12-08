@@ -204,6 +204,8 @@ describe('task labels and icons (path map, book, level page; concept §5.4)', ()
         'Gleich oder verschieden?',
         'scales',
       ],
+      [{ task: { type: 'findRun', program } }, 'Lauf finden', undefined],
+      [{ task: { type: 'findRun', program, all: true } }, 'Finde alle Läufe', undefined],
     ]
     for (const [fields, label, icon] of cases) {
       const level = customLevel(fields)

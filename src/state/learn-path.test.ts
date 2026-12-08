@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { ACTIONS } from '../core/types'
 import {
   actionsAvailableAt,
+  chapterRecapAt,
   newViewAt,
   previousAcceptorTrap,
   ruleViewsAt,
@@ -48,5 +49,30 @@ describe('previousAcceptorTrap (PD-076)', () => {
     expect(previousAcceptorTrap('L39-nur-blueten')).toBe('required')
     expect(previousAcceptorTrap('L40-genau-zwei-blueten')).toBe('optional')
     expect(previousAcceptorTrap('custom-1')).toBeUndefined()
+  })
+})
+
+describe('chapterRecapAt (PD-090)', () => {
+  it('belongs to the last main level of a chapter with a recap', () => {
+    // „Mehrere Läufe“ ends with the optional L68; its last main level is L67.
+    expect(chapterRecapAt('L67-in-welchen-zustaenden')?.chapter.id).toBe('mehrere-laeufe')
+    expect(chapterRecapAt('L67-in-welchen-zustaenden')?.recap.text).toMatch(/mindestens ein Lauf/)
+    expect(chapterRecapAt('L68-wie-viele-laeufe')).toBeUndefined()
+    expect(chapterRecapAt('L66-alle-laeufe')).toBeUndefined()
+  })
+
+  it('every chapter of path 3 has one, written in short sentences', () => {
+    for (const id of [
+      'L67-in-welchen-zustaenden',
+      'L71-endet-mit-luecke-bambus',
+      'L76-die-leere-menge',
+      'L80-erst-das-eine-dann-das-andere',
+      'L85-hintereinander-ohne-spruenge',
+    ]) {
+      const recap = chapterRecapAt(id)?.recap
+      expect(recap, id).toBeDefined()
+      for (const sentence of `${recap?.text ?? ''} ${recap?.example ?? ''}`.split(/(?<=[.?!])\s+/))
+        expect(sentence.split(/\s+/).length, sentence).toBeLessThanOrEqual(20)
+    }
   })
 })

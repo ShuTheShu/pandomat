@@ -27,6 +27,14 @@ describe('content translations (ADR-128)', () => {
     ])
   })
 
+  it('treats the example of a chapter recap as text, but no other example (PD-090)', () => {
+    const chapters = [{ id: 'c', recap: { text: 'Du kannst es.', example: 'A → B' }, example: 'x' }]
+    expect([...contentTexts({ chapters })]).toEqual([
+      ['chapters/c/recap/text', 'Du kannst es.'],
+      ['chapters/c/recap/example', 'A → B'],
+    ])
+  })
+
   it('treats every value of the retell map as text', () => {
     expect([...contentTexts({ retell: { L1: 'Lauf los.' } })]).toEqual([['retell/L1', 'Lauf los.']])
   })
