@@ -783,7 +783,8 @@
       },
       "stateTable": "Zustandstabelle (die Zustandsmengen eines Automaten eintragen)",
       "followRun": "Mitlaufen (die Lauf-Tabelle Spalte für Spalte ausfüllen)",
-      "showRuns": "Läufe über der offenen Spalte zeigen (zum Zusammenfassen)"
+      "showRuns": "Läufe über der offenen Spalte zeigen (zum Zusammenfassen)",
+      "findAll": "Alle Läufe finden lassen (auch die zum Nein)"
     },
     "pattern": {
       "role": "Muster",
@@ -1280,7 +1281,9 @@
       "findRun": "Lauf zum Ja finden",
       "runFound": "Lauf zum Ja gefunden",
       "follow": "Mitlaufen",
-      "followed": "Fertig"
+      "followed": "Fertig",
+      "findAll": "{found} von {total} Läufen gefunden",
+      "allFound": "Alle Läufe gefunden"
     },
     "ownWord": {
       "summary": "Eigenes Wort testen",
@@ -1601,7 +1604,8 @@
       "howtoFindRun": "Wie finde ich einen Lauf?",
       "howtoStateTable": "Wie fülle ich die Zustandstabelle aus?",
       "howtoWritePattern": "Wie schreibe ich ein Muster?",
-      "howtoFollow": "Wie laufe ich mit?"
+      "howtoFollow": "Wie laufe ich mit?",
+      "howtoFindAll": "Wie finde ich alle Läufe?"
     },
     "moreHint": "Noch ein Tipp ({n} von {total})",
     "lastHint": "Das war der letzte Tipp.",
@@ -1657,7 +1661,10 @@
       "step": "Drück „Einzelschritt“. Hat der Zustand für das Zeichen mehrere Regeln, fragt der Debugger, wie es weitergeht.",
       "choose": "Wähle einen Folgezustand. Überleg vorher: Welcher Weg kann am Ende in einem Ja-Zustand sein?",
       "back": "Endet der Lauf nicht in einem Ja-Zustand, geh mit „Schritt zurück“ zur letzten Wahl. Probier dort den anderen Weg.",
-      "done": "Ein Wort ist gefunden, wenn dein Lauf das ganze Wort liest und in einem Ja-Zustand endet."
+      "done": "Ein Wort ist gefunden, wenn dein Lauf das ganze Wort liest und in einem Ja-Zustand endet.",
+      "all": "Spiel jeden Lauf bis zu seinem Ende. Auch die Läufe zum Nein zählen und die, die vorher aufhören.",
+      "backAll": "Geh mit „Schritt zurück“ zur letzten Wahl. Probier dort den Weg, den du noch nicht gespielt hast.",
+      "allDone": "Die Lauf-Tabelle zählt mit. Ein Wort ist fertig, wenn du jeden seiner Läufe gespielt hast."
     },
     "stateTable": {
       "row": "Nimm eine Zeile. Schau für jeden Zustand der Menge nach, wohin seine Regeln mit dem Zeichen führen.",
@@ -1701,7 +1708,8 @@
       "distinguish": "Gleich oder verschieden?",
       "findRun": "Lauf finden",
       "stateTable": "Zustandstabelle",
-      "followRun": "Mitlaufen"
+      "followRun": "Mitlaufen",
+      "findAll": "Finde alle Läufe"
     },
     "banner": {
       "fix": "Dieses Programm hat einen Fehler. Finde ihn und repariere ihn!",

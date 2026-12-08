@@ -138,13 +138,14 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 132 | [Acceptor rules in two views, chosen in the acceptor help store](ADR-132-acceptor-rule-views.md) | Accepted, amended by ADR-133 |
 | 133 | [Three rule views in a profile store, and the level rule „Mit Falle“ / „Ohne Falle“](ADR-133-acceptor-views-and-level-rule.md) | Accepted, amended by ADR-135 |
 | 134 | [Two learning paths in `learn-path.json`, numbered and ended per path](ADR-134-two-learning-paths.md) | Accepted |
-| 135 | [Nondeterministic acceptors as sets of states, with chosen runs as input](ADR-135-nondeterministic-acceptors.md) | Accepted, amended by ADR-136, ADR-138, ADR-139 and ADR-140 |
+| 135 | [Nondeterministic acceptors as sets of states, with chosen runs as input](ADR-135-nondeterministic-acceptors.md) | Accepted, amended by ADR-136, ADR-138, ADR-139, ADR-140 and ADR-142 |
 | 136 | [Patterns as a small language of the core, run on the acceptor engine](ADR-136-patterns.md) | Accepted, amended by ADR-139 |
 | 137 | [The open app looks for a new version when it comes back and once an hour](ADR-137-look-for-updates-on-resume.md) | Accepted |
 | 138 | [The state table as a task type, and as a view of the automaton to convert](ADR-138-state-table-task.md) | Accepted, amended by ADR-140 and ADR-141 |
 | 139 | [A conversion is checked on the whole language](ADR-139-given-language-check.md) | Accepted |
 | 140 | [„Mitlaufen“ as a task type, and the Lauf-Tabelle for every acceptor](ADR-140-follow-run-task.md) | Accepted |
 | 141 | [The state table also for automata with one next state per symbol](ADR-141-state-table-of-a-dfa.md) | Accepted |
+| 142 | [„Finde alle Läufe“ as an option of „Lauf finden“](ADR-142-find-all-runs.md) | Accepted |
 
 ## How to write an ADR
 

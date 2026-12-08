@@ -127,6 +127,60 @@ describe('WordList (PD-012)', () => {
     expect(words()[0]).toHaveAccessibleName(/Lauf zum Ja gefunden/)
   })
 
+  it('„Finde alle Läufe“ counts the runs played of each word (PD-088)', () => {
+    const pink = (id: string, from: string, to: string, symbol: 'none' | 'pink') => ({
+      id,
+      from,
+      to,
+      conditions: { blossomKind: symbol },
+      actions: ['move' as const],
+    })
+    const base = acceptorLevel()
+    const level: Level = {
+      ...base,
+      acceptor: {
+        ...base.acceptor!,
+        nondeterminism: 'nextStates',
+        runView: 'choose',
+        words: [{ id: 'w1', word: ['pink', 'none'], expected: 'accept' }],
+      },
+      task: {
+        type: 'findRun',
+        all: true,
+        program: {
+          kind: 'acceptor',
+          startStateId: 'A',
+          states: ['A', 'B', 'C'].map((id) => ({
+            id,
+            name: id,
+            selectedSensors: ['blossomKind' as const],
+            accepting: id === 'C',
+          })),
+          transitions: [
+            pink('aL', 'A', 'A', 'none'),
+            pink('aB', 'A', 'A', 'pink'),
+            pink('aBb', 'A', 'B', 'pink'),
+            pink('bL', 'B', 'C', 'none'),
+          ],
+        },
+      },
+    }
+    const s = renderWords(level)
+    const sim = () => s.simulation.getState()
+    expect(words()[0]).toHaveAccessibleName(/0 von 2 Läufen gefunden/)
+    act(() => {
+      sim().choose('aBb')
+      sim().stepForward()
+    })
+    expect(words()[0]).toHaveAccessibleName(/1 von 2 Läufen gefunden/)
+    act(() => {
+      sim().reset()
+      sim().choose('aB')
+      sim().stepForward()
+    })
+    expect(words()[0]).toHaveAccessibleName(/Alle Läufe gefunden/)
+  })
+
   it('renders nothing for a level with gardens instead of words', () => {
     const level: Level = {
       format: 'pandomat-level',

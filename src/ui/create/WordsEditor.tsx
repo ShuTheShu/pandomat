@@ -15,6 +15,7 @@ import {
   setRunView,
   setTrap,
   setWordExpected,
+  derivedVerdicts,
   type LevelEdit,
 } from '../../core/level-commands'
 import { trapOfStage } from '../../core/acceptor'
@@ -57,8 +58,8 @@ export function WordsEditor({ level, edit }: Props) {
   if (spec === undefined) return null
   const colours = spec.alphabet.includes('white')
   const maxGenerate = colours ? 3 : 5
-  // „Mitlaufen“ (PD-085): every word says what the given program says.
-  const derived = level.task?.type === 'followRun'
+  // „Mitlaufen“ (PD-085) and „Finde alle Läufe“ (PD-088): every word says what the given program says.
+  const derived = derivedVerdicts(level) !== undefined
   const add = (expected: Verdict) => {
     edit((l) => addWord(l, nextWordId(l.acceptor?.words.map((w) => w.id) ?? []), draft, expected))
     setDraft([])

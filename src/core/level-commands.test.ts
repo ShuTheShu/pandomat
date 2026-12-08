@@ -39,6 +39,7 @@ import {
   setOfferSplit,
   setRequired,
   setRunView,
+  setFindAll,
   setShowRuns,
   setTrap,
   setTryRuns,
@@ -722,6 +723,27 @@ describe('acceptor levels with several runs (PD-079)', () => {
     // Several next states can be switched off again: the program needs none.
     const several = setNondeterminism(table, 'nextStates')
     expect(setNondeterminism(several, undefined).acceptor?.nondeterminism).toBeUndefined()
+  })
+
+  it('„Finde alle Läufe“ takes the verdicts from the program; back to one run every word needs Ja (PD-088)', () => {
+    const find = setTaskChoice(words, 'findRun', nfa)
+    expect(find.acceptor?.words.every((w) => w.expected === 'accept')).toBe(true)
+    const all = setFindAll(find, true)
+    expect(all.task).toEqual({ type: 'findRun', program: nfa, all: true })
+    for (const w of all.acceptor?.words ?? []) expect(w.expected).toBe(nfaVerdict(nfa, w.word))
+    // The words cannot be set by hand, and a new program sets them again.
+    const first = all.acceptor?.words[0]
+    if (first === undefined) throw new Error('no word')
+    expect(setWordExpected(all, first.id, first.expected === 'accept' ? 'reject' : 'accept')).toBe(all)
+    const other = { ...nfa, states: nfa.states.map((st) => ({ ...st, accepting: !st.accepting })) }
+    for (const w of setTaskProgram(all, other).acceptor?.words ?? [])
+      expect(w.expected).toBe(nfaVerdict(other, w.word))
+    // Choosing „Lauf finden“ again keeps the option.
+    expect(setTaskChoice(all, 'findRun', nfa).task).toEqual({ type: 'findRun', program: nfa, all: true })
+    const one = setFindAll(all, false)
+    expect(one.task).toEqual({ type: 'findRun', program: nfa })
+    expect(one.acceptor?.words.every((w) => w.expected === 'accept')).toBe(true)
+    expect(setFindAll(words, true)).toBe(words)
   })
 
   it('„Mitlaufen“ takes its verdicts from the given program, never a chosen run (PD-085)', () => {

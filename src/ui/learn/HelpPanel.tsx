@@ -73,6 +73,7 @@ type Howto =
   | 'compare'
   | 'comparePatterns'
   | 'findRun'
+  | 'findAll'
   | 'stateTable'
   | 'followRun'
   | 'writePattern'
@@ -87,6 +88,7 @@ function howtoOf(level: Level): Howto | undefined {
     case 'distinguish':
       return task.patterns === undefined ? 'compare' : 'comparePatterns'
     case 'findRun':
+      return task.all === true ? 'findAll' : 'findRun'
     case 'stateTable':
     case 'followRun':
       return task.type
@@ -102,6 +104,7 @@ const HOWTO_LABELS = {
   compare: 'levelHelp.topic.howtoCompare',
   comparePatterns: 'levelHelp.topic.howtoComparePatterns',
   findRun: 'levelHelp.topic.howtoFindRun',
+  findAll: 'levelHelp.topic.howtoFindAll',
   stateTable: 'levelHelp.topic.howtoStateTable',
   followRun: 'levelHelp.topic.howtoFollow',
   writePattern: 'levelHelp.topic.howtoWritePattern',
@@ -158,6 +161,13 @@ function howtoTexts(level: Level, howto: Howto): readonly MessageKey[] {
         'levelHelp.findRun.choose',
         'levelHelp.findRun.back',
         'levelHelp.findRun.done',
+      ]
+    case 'findAll':
+      return [
+        'levelHelp.findRun.step',
+        'levelHelp.findRun.all',
+        'levelHelp.findRun.backAll',
+        'levelHelp.findRun.allDone',
       ]
     case 'stateTable':
       // One next state per symbol (PD-087): a row is a state, a cell one choice.

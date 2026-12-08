@@ -20,6 +20,7 @@ import {
   setTaskChoice,
   setTaskPatterns,
   setTaskProgram,
+  setFindAll,
   setShowRuns,
   setTryRuns,
   updateQuestion,
@@ -209,6 +210,19 @@ export function TaskEditor({ level, edit, tryOutProgram }: Props) {
         </>
       )}
       {level.task?.type === 'distinguish' && <Distinguish level={level} set={set} />}
+      {level.task?.type === 'findRun' && (
+        <label className="check-chip">
+          <input
+            type="checkbox"
+            checked={level.task.all === true}
+            onChange={(e) => {
+              const on = e.target.checked
+              set((l) => setFindAll(l, on))
+            }}
+          />
+          <span>{t('levelEditor.task.findAll')}</span>
+        </label>
+      )}
       {level.task?.type === 'followRun' && level.acceptor?.nondeterminism !== undefined && (
         <label className="check-chip">
           <input

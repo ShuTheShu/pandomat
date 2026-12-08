@@ -564,6 +564,21 @@ describe('TaskEditor: state table (PD-083)', () => {
   })
 })
 
+describe('TaskEditor: „Finde alle Läufe“ (PD-088)', () => {
+  it('„Lauf finden“ can ask for every run of every word', () => {
+    const state = renderLive(
+      setTaskChoice(setNondeterminism(acceptorLevel, 'nextStates'), 'findRun', acceptor(false)),
+      acceptor(false),
+    )
+    const all = screen.getByRole('checkbox', { name: 'Alle Läufe finden lassen (auch die zum Nein)' })
+    fireEvent.click(all)
+    expect(state.level.task).toEqual({ type: 'findRun', program: acceptor(false), all: true })
+    expect(state.level.acceptor?.words.map((w) => w.expected)).toEqual(['reject', 'reject'])
+    fireEvent.click(all)
+    expect(state.level.task).toEqual({ type: 'findRun', program: acceptor(false) })
+  })
+})
+
 describe('TaskEditor: „Mitlaufen“ (PD-085)', () => {
   it('takes the automaton of „Ausprobieren“; the words follow it', () => {
     const state = renderLive(acceptorLevel, acceptor(false))

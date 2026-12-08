@@ -949,6 +949,16 @@ On 2026-11-28 the project owner asked for a UX review with prototypes. The codin
 - So the table can be learned before several runs: first for an automaton the learner knows, then for sets of states (L102). The same holds for the read-only table beside a conversion.
 - **„Level erstellen“** keeps an acceptor level with one next state per symbol as it is when „Zustandstabelle“ is chosen; only an automaton with several next states or jumps switches to several runs.
 
+## PD-088 – „Finde alle Läufe“: every run of a word, played one by one
+
+*Decided on 2026-12-08 by the project owner with the plan for path 3 („Dann sollte man lernen, wie man verschiedene einzelne Runs (alle) herleitet. Dann, wie man mehrere Runs kombiniert.“; approved with „Ja, und auch mit 5.“). Amends PD-079; implemented in [ADR-142](../decisions/ADR-142-find-all-runs.md). The level that uses it comes after „Finde einen Lauf zum Ja“ with the new first chapter of path 3.*
+
+- **„Lauf finden“ can ask for every run** („Finde alle Läufe“, find all runs): with „Selbst wählen“ the learner plays each run of each word to its end – the runs to Ja, the runs to Nein, and the runs that stop early because a state has no rule. The Lauf-Tabelle lists the runs played, as it does today.
+- **The word list counts:** „1 von 3 Läufen gefunden“, then „Alle Läufe gefunden“. A run played twice counts once. A word is done when each of its runs was played; the level is completed when every word is.
+- **The words say what the automaton says.** Unlike „Lauf finden“, a word may say Nein: its runs are what counts. Each word has two to six runs, so they can be played by hand.
+- **Kept, but not every run:** a word with every run played stays found after leaving the level or reloading; runs played of a word that is not done yet are kept only during the visit.
+- **„Level erstellen“** offers „Alle Läufe finden lassen (auch die zum Nein)“ for „Lauf finden“; the words then take their verdict from the automaton.
+
 ## Non-goals for version 1
 
 No cloud synchronization, no multi-user account (local profiles without login per PD-014 are not accounts), no role management, no hidden exam tests, no automatic solvability search for custom levels, no bounded world edges.

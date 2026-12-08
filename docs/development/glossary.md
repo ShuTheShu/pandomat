@@ -99,6 +99,7 @@ Binding mapping between the English terms used in the documentation, the German 
 | whole run | Ganzer Lauf | `RunTable` prop `whole`, `seek` | every column of the word at once, the current one marked; a column heading goes to its step (PD-086) |
 | follow along | Mitlaufen | task `followRun`, `follow-run.ts`, `FollowRunCard`, answer ids `f-{word}-{column}` / `f-{word}-end`, `showRuns` | the learner fills in the Lauf-Tabelle of a given acceptor one column at a time, then says Ja or Nein (PD-085) |
 | find a run | Lauf finden | `task.type: 'findRun'`, `foundRuns` | a chosen run to Ja per word (PD-079) |
+| find all runs | Finde alle Läufe | `findRun` with `all`, `playedRuns`, `allRunKeys` | every run of every word played with „Selbst wählen“, also to Nein (PD-088) |
 | pattern | Muster („Regulärer Ausdruck“ only in „Mehr dazu“) | `pattern` (stored letters `L`, `B`, `W` and `\| * ( )`), `PatternNode`, `parsePattern`, `patternTokens` | a short description of a language for acceptors (PD-081, ADR-136) |
 | one after the other / or / any number of times / bracket | nacheinander / oder / beliebig oft (auch keinmal) / Klammer auf, Klammer zu | `seq` / `or` (`\|`) / `star` (`*`), `(` `)` | the four operators of a pattern; „beliebig oft“ includes no time at all |
 | tile (of a pattern), place | Kachel, Stelle („1“, „2“ …) | `PatternTiles`, `tileState`, `litTiles` | one symbol of a pattern; while reading, the tiles the last symbol may have been light up (the states of the position automaton) |

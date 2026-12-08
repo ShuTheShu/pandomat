@@ -208,6 +208,9 @@ export interface RunList {
   readonly more: boolean
 }
 
+/** „Finde alle Läufe“ (PD-088): every word has two to this many runs, all to be played by hand. */
+export const FIND_ALL_RUNS_MAX = 6
+
 /** At most this many runs are listed; the count goes on to `RUN_COUNT_MAX`. */
 export const RUN_LIST_MAX = 16
 export const RUN_COUNT_MAX = 100_000

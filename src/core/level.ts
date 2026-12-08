@@ -13,7 +13,7 @@ import {
 import { error, warning, type Diagnostic, type ValidationReport } from './diagnostics'
 import { LIMITS } from './limits'
 import { locksRespected, missingLockTargets } from './locks'
-import { isNondeterministic, nfaVerdict } from './nfa'
+import { FIND_ALL_RUNS_MAX, isNondeterministic, nfaVerdict, runsOf } from './nfa'
 import { acceptorsEquivalent } from './acceptor-equivalence'
 import { isPositionAutomatonOf, parsePatternText, patternAutomaton, patternText } from './pattern'
 import {
@@ -378,17 +378,32 @@ function taskDiagnostics(level: Level): Diagnostic[] {
       errors.push(mismatch('patterns'))
   }
   if (task?.type === 'findRun') {
-    // „Lauf finden“ (PD-079): a nondeterministic program with a run to Ja for every word.
+    // „Lauf finden“ (PD-079): a nondeterministic program with a run to Ja for every word. „Finde
+    // alle Läufe“ (PD-088): every word says what the program says, and has few enough runs to play.
     if (levelMode(level) !== 'acceptor' || level.acceptor?.nondeterminism === undefined)
       errors.push(mismatch('mode'))
     const programErrors = givenProgramErrors(level, 'program', task.program, true)
     errors.push(...programErrors)
     const words = level.acceptor?.words ?? []
+    const all = task.all === true
     if (
       programErrors.length === 0 &&
-      words.some((w) => w.expected !== 'accept' || nfaVerdict(task.program, w.word) !== 'accept')
+      words.some((w) =>
+        all
+          ? w.expected !== nfaVerdict(task.program, w.word)
+          : w.expected !== 'accept' || nfaVerdict(task.program, w.word) !== 'accept',
+      )
     )
       errors.push(mismatch('words'))
+    if (
+      all &&
+      programErrors.length === 0 &&
+      words.some((w) => {
+        const runs = runsOf(task.program, w.word, 0)
+        return runs.more || runs.count < 2 || runs.count > FIND_ALL_RUNS_MAX
+      })
+    )
+      errors.push(mismatch('runCount'))
   }
   if (task?.type === 'followRun') {
     // „Mitlaufen“ (PD-085): an acceptor whose runs the debugger follows all at once, words that say

@@ -1618,6 +1618,57 @@
       "expected": { "errors": [] }
     },
     {
+      "id": "LVL-FIND-ALL",
+      "category": "levelValidation",
+      "description": "„Finde alle Läufe“: words with two to six runs that say what the program says (PD-088)",
+      "level": {
+        "mode": "acceptor",
+        "acceptor": {
+          "alphabet": ["none", "pink"],
+          "stage": "classic",
+          "nondeterminism": "nextStates",
+          "words": [
+            { "id": "w1", "word": ["pink", "pink", "none"], "expected": "accept" },
+            { "id": "w2", "word": ["pink", "none", "none"], "expected": "reject" }
+          ]
+        },
+        "task": { "type": "findRun", "program": "secondLast", "all": true }
+      },
+      "expected": { "errors": [] }
+    },
+    {
+      "id": "LVL-FIND-ALL-VERDICT",
+      "category": "levelValidation",
+      "description": "„Finde alle Läufe“ with a word whose verdict is not the program's",
+      "level": {
+        "mode": "acceptor",
+        "acceptor": {
+          "alphabet": ["none", "pink"],
+          "stage": "classic",
+          "nondeterminism": "nextStates",
+          "words": [{ "id": "w2", "word": ["pink", "none", "none"], "expected": "accept" }]
+        },
+        "task": { "type": "findRun", "program": "secondLast", "all": true }
+      },
+      "expected": { "errors": ["TASK_SPEC_MISMATCH"] }
+    },
+    {
+      "id": "LVL-FIND-ALL-TOO-MANY",
+      "category": "levelValidation",
+      "description": "„Finde alle Läufe“ with a word of more than six runs",
+      "level": {
+        "mode": "acceptor",
+        "acceptor": {
+          "alphabet": ["none", "pink"],
+          "stage": "classic",
+          "nondeterminism": "nextStates",
+          "words": [{ "id": "w1", "word": ["pink", "pink", "pink", "pink", "pink", "pink", "none"], "expected": "accept" }]
+        },
+        "task": { "type": "findRun", "program": "secondLast", "all": true }
+      },
+      "expected": { "errors": ["TASK_SPEC_MISMATCH"] }
+    },
+    {
       "id": "LVL-FIND-RUN-NO-RUN",
       "category": "levelValidation",
       "description": "„Lauf finden“ with a word that has no run to Ja",

@@ -419,6 +419,9 @@ def nfa_sets(a, word):
 STATE_TABLE_ROWS_MAX = 8
 
 
+# „Finde alle Läufe“ (PD-088): two to six runs per word (src/core/nfa.ts).
+FIND_ALL_RUNS_MAX = 6
+
 # „Mitlaufen“ (PD-085): at most 8 symbols per word and 48 answers per level (src/core/follow-run.ts).
 FOLLOW_WORD_MAX = 8
 FOLLOW_ANSWERS_MAX = 48
@@ -760,14 +763,21 @@ def task_errors(lvl):
         if any(not n.strip() or len(n) > 40 for n in task['names']):
             errors.append('TASK_SPEC_MISMATCH')
     if task is not None and task['type'] == 'findRun':
-        # „Lauf finden“ (PD-079): a nondeterministic program with a run to Ja for every word
+        # „Lauf finden“ (PD-079): a nondeterministic program with a run to Ja for every word;
+        # „Finde alle Läufe“ (PD-088): words that say what the program says, with two to six runs each
         if level_mode(lvl) != 'acceptor' or nondeterminism_of(lvl) is None:
             errors.append('TASK_SPEC_MISMATCH')
         program_errors = given_program_errors(lvl, task['program'], must_run=True)
         errors += program_errors
         words = lvl.get('acceptor', {}).get('words', [])
-        if not program_errors and any(w['expected'] != 'accept' or nfa_outcome(task['program'], w['word'])[0] != 'accept'
-                                      for w in words):
+        find_all = task.get('all') is True
+        if not program_errors and any(
+                (w['expected'] != nfa_outcome(task['program'], w['word'])[0]) if find_all
+                else (w['expected'] != 'accept' or nfa_outcome(task['program'], w['word'])[0] != 'accept')
+                for w in words):
+            errors.append('TASK_SPEC_MISMATCH')
+        if find_all and not program_errors and any(
+                not 2 <= nfa_run_count(task['program'], w['word']) <= FIND_ALL_RUNS_MAX for w in words):
             errors.append('TASK_SPEC_MISMATCH')
     if task is not None and task['type'] == 'followRun':
         # „Mitlaufen“ (PD-085): all runs at once, words that say what the program says, a short table

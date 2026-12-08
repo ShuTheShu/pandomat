@@ -289,8 +289,11 @@ export type LevelTask =
       /** Two patterns instead of two automata (PD-081); `programs` are their position automata. */
       readonly patterns?: readonly [string, string]
     }
-  /** „Lauf finden“ (PD-079): choose a run of the given NFA that ends in a Ja-state, for every word. */
-  | { readonly type: 'findRun'; readonly program: Automaton }
+  /**
+   * „Lauf finden“ (PD-079): choose a run of the given NFA that ends in a Ja-state, for every word.
+   * With `all`, „Finde alle Läufe“ (PD-088): play every run of every word, also those to Nein.
+   */
+  | { readonly type: 'findRun'; readonly program: Automaton; readonly all?: true }
   /**
    * „Zustandstabelle“ (PD-083): fill in the sets of states of the given NFA, one row per set, until
    * the table is complete; new rows appear for the sets the correct cells reach.

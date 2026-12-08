@@ -310,6 +310,7 @@ classDiagram
   class FindRunTask {
     +string type = findRun
     +Automaton program
+    +boolean all
   }
   class StateTableTask {
     +string type = stateTable
@@ -348,7 +349,9 @@ classDiagram
   acceptors ([ADR-099](../decisions/ADR-099-acceptor-equivalence-check.md),
   [`acceptor-equivalence.ts`](../../src/core/acceptor-equivalence.ts)).
 - **„Lauf finden“** (`findRun`, PD-079) levels are nondeterministic acceptor levels whose words all
-  have a run to Ja; the learner chooses a run to Ja for each word in the given `program`. The
+  have a run to Ja; the learner chooses a run to Ja for each word in the given `program`. With
+  `all` („Finde alle Läufe“, PD-088, [ADR-142](../decisions/ADR-142-find-all-runs.md)) the learner
+  plays every run of every word (two to six each), and the words take their verdict from `program`. The
   predict questions `statesAfter` (the set after `step` symbols, 0 … the word's length) and
   `runCount` exist only in nondeterministic levels.
 - **„Zustandstabelle“** (`stateTable`, PD-083, [ADR-138](../decisions/ADR-138-state-table-task.md))

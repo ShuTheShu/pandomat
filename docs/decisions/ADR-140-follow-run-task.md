@@ -40,3 +40,4 @@ PD-085 replaces the question levels L66–L68 („Was passiert?“ with `statesA
 
 ## History
 - 2026-12-08: written with PD-085 and PD-086.
+- 2026-12-08: `withFollowVerdicts` became `withDerivedVerdicts` with ADR-142, which also derives the verdicts of „Finde alle Läufe“.

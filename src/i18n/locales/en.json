@@ -783,7 +783,8 @@
       },
       "stateTable": "State table (fill in the sets of states of an automaton)",
       "followRun": "Follow along (fill in the run table column by column)",
-      "showRuns": "Show the runs above the open column (for merging)"
+      "showRuns": "Show the runs above the open column (for merging)",
+      "findAll": "Let learners find all runs (also those to No)"
     },
     "pattern": {
       "role": "Pattern",
@@ -1280,7 +1281,9 @@
       "findRun": "Find a run to Yes",
       "runFound": "Run to Yes found",
       "follow": "Follow along",
-      "followed": "Done"
+      "followed": "Done",
+      "findAll": "{found} of {total} runs found",
+      "allFound": "All runs found"
     },
     "ownWord": {
       "summary": "Test your own word",
@@ -1601,7 +1604,8 @@
       "howtoFindRun": "How do I find a run?",
       "howtoStateTable": "How do I fill in the state table?",
       "howtoWritePattern": "How do I write a pattern?",
-      "howtoFollow": "How do I follow along?"
+      "howtoFollow": "How do I follow along?",
+      "howtoFindAll": "How do I find all runs?"
     },
     "moreHint": "Another hint ({n} of {total})",
     "lastHint": "That was the last hint.",
@@ -1657,7 +1661,10 @@
       "step": "Press “Single step”. If the state has several rules for the symbol, the debugger asks how to go on.",
       "choose": "Choose a next state. Think first: which way can end in a yes state?",
       "back": "If the run does not end in a yes state, go back to the last choice with “Step back”. Try the other way there.",
-      "done": "A word is found when your run reads the whole word and ends in a yes state."
+      "done": "A word is found when your run reads the whole word and ends in a yes state.",
+      "all": "Play every run to its end. Runs to No count too, and so do runs that stop early.",
+      "backAll": "Go back to the last choice with “Step back”. Try the way you have not played yet there.",
+      "allDone": "The table of runs keeps count. A word is done when you have played each of its runs."
     },
     "stateTable": {
       "row": "Take a row. For every state of the set, look where its rules lead with the symbol.",
@@ -1701,7 +1708,8 @@
       "distinguish": "Same or different?",
       "findRun": "Find a run",
       "stateTable": "State table",
-      "followRun": "Follow along"
+      "followRun": "Follow along",
+      "findAll": "Find all runs"
     },
     "banner": {
       "fix": "This program has a bug. Find it and fix it!",

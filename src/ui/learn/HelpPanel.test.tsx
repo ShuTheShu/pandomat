@@ -684,6 +684,21 @@ describe('„Wie …?“ fits the task of paths 3 and 4 (PD-079, PD-081, PD-083)
     expect(answer()).toHaveTextContent(t('levelHelp.follow.single'))
   })
 
+  it('„Finde alle Läufe“ asks for every run, also those to Nein (PD-088)', () => {
+    const base = builtIn('L65-gibt-es-einen-lauf')
+    if (base.task?.type !== 'predict' || base.task.program === undefined) throw new Error('L65 has a program')
+    const all: Level = {
+      ...base,
+      id: 'find-all',
+      task: { type: 'findRun', program: base.task.program, all: true },
+    }
+    renderHelp(open(all), all)
+    openHelp()
+    fireEvent.click(screen.getByRole('button', { name: 'Wie finde ich alle Läufe?' }))
+    expect(answer()).toHaveTextContent(t('levelHelp.findRun.all'))
+    expect(answer()).not.toHaveTextContent(t('levelHelp.findRun.done'))
+  })
+
   it('the state table of an automaton with one next state per symbol is filled in state by state (PD-087)', () => {
     const base = builtIn('L102-die-zustandstabelle')
     const dfa: Level = {
