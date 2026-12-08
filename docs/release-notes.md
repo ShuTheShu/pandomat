@@ -4,6 +4,13 @@ The app is in German and, since PD-066, in English. UI labels are quoted exactly
 
 ## Unreleased
 
+### Path 3: a gentler start (2026-12-08)
+- **New first chapter „Die Zustandstabelle“** (the state table, PD-091): first you follow the even/odd automaton in the Lauf-Tabelle („Mitlaufen“), then you fill in its state table – the guide does the first row with you. „Drei Tabellen“ explains rule table, Lauf-Tabelle and state table. A puzzle level builds an automaton from a given table.
+- **„Finde alle Läufe“** comes right after „Finde einen Lauf zum Ja“; **„Gibt es einen Lauf zum Ja?“** also asks „Warum?“.
+- **A small state table first:** „Mengen in der Tabelle“ (sets in the table) has two rows; „Die Zustandstabelle“ now ends „Mehrere Läufe“ instead of opening „Umwandeln“.
+- **„Eine Regel fehlt“** opens „Mehrere Folgezustände“: add the one missing rule with „+ Regel“.
+- **Introductions tell a story:** why guessing helps („Warum raten?“), and states as game pieces on the graph – „8 Läufe, aber nur zwei Steine“. Path 3 now has 30 levels in six chapters.
+
 ### Path 3: tools for a gentler start (2026-12-08)
 - **„Die Zustandstabelle“ also for automata with one next state per symbol** (PD-087): every row is one state, and each cell takes one next state. A mistake at the end says, for example, „gerade ist kein Ja-Zustand. Also Nein.“
 - **„Finde alle Läufe“** (find all runs, PD-088): with „Selbst wählen“ you play every run of a word – to Ja, to Nein, and those that stop early. The word list counts „1 von 3 Läufen gefunden“ until „Alle Läufe gefunden“.

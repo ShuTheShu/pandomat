@@ -101,17 +101,32 @@ describe('four learning paths (PD-078, PD-079, PD-081)', () => {
     expect(LEARN_PATHS.map((p) => p.difficulty)).toEqual([1, 2, 3, 3])
   })
 
-  it('path 3 „Panda-Meister“: several runs, several next states, converting, jumps, removing jumps', () => {
+  it('path 3 „Panda-Meister“: tables, several runs, several next states, converting, jumps, removing jumps', () => {
     expect(PATH_3.chapters.map((c) => c.id)).toEqual([
+      'zustandstabelle',
       'mehrere-laeufe',
       'mehrere-folgezustaende',
       'umwandeln',
       'spruenge',
       'spruenge-entfernen',
     ])
-    // PD-083 put the state table before the first conversion.
-    expect(levelsOfPath(PATH_3, true)).toHaveLength(19)
-    expect(levelsOfPath(PATH_3)).toHaveLength(24)
+    // PD-083 put the state table before the first conversion; PD-091 opens the path with the
+    // tables of an automaton with one next state per symbol and moves the state table of sets
+    // right after following the runs.
+    expect(levelsOfPath(PATH_3, true)).toHaveLength(24)
+    expect(levelsOfPath(PATH_3)).toHaveLength(30)
+    expect(levelsOfPath(PATH_3, true).slice(0, 10)).toEqual([
+      'L103-mitlaufen',
+      'L104-die-tabelle-eines-automaten',
+      'L64-finde-einen-lauf',
+      'L106-finde-alle-laeufe',
+      'L65-gibt-es-einen-lauf',
+      'L66-alle-laeufe',
+      'L67-in-welchen-zustaenden',
+      'L107-mengen-in-der-tabelle',
+      'L102-die-zustandstabelle',
+      'L108-eine-regel-fehlt',
+    ])
   })
 
   it('path 4 „Panda-Detektiv“: reading patterns, writing them, patterns become automata (PD-081)', () => {
@@ -144,7 +159,8 @@ describe('four learning paths (PD-078, PD-079, PD-081)', () => {
     expect(nextMainLevel('L30-labyrinth')).toBeUndefined()
     expect(nextMainLevel('L45-keine-gleichen-nachbarn')).toBeUndefined()
     expect(pathOf('L50-kehrtwende-einzeln')?.id).toBe('pfad-2')
-    expect(pathEntry('L64-finde-einen-lauf')).toMatchObject({ pathNumber: 3, chapterNumber: 1, number: 1 })
+    expect(pathEntry('L103-mitlaufen')).toMatchObject({ pathNumber: 3, chapterNumber: 1, number: 1 })
+    expect(pathEntry('L64-finde-einen-lauf')).toMatchObject({ pathNumber: 3, chapterNumber: 2, number: 3 })
     expect(nextMainLevel('L76-die-leere-menge')).toBe('L78-erst-luecken-dann-bambus')
     expect(nextMainLevel('L80-erst-das-eine-dann-das-andere')).toBe('L82-wohin-ohne-lesen')
     expect(nextMainLevel('L85-hintereinander-ohne-spruenge')).toBeUndefined()

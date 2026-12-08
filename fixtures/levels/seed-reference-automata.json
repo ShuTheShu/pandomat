@@ -7272,6 +7272,191 @@
           }
         ]
       }
+    },
+    {
+      "levelId": "L105-automat-aus-der-tabelle",
+      "revision": 1,
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "A",
+        "states": [
+          {
+            "id": "A",
+            "name": "A",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          },
+          {
+            "id": "B",
+            "name": "B",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          },
+          {
+            "id": "C",
+            "name": "C",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          }
+        ],
+        "transitions": [
+          {
+            "id": "aL",
+            "from": "A",
+            "to": "A",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "aB",
+            "from": "A",
+            "to": "B",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "bL",
+            "from": "B",
+            "to": "B",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "bB",
+            "from": "B",
+            "to": "C",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "cL",
+            "from": "C",
+            "to": "C",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "cB",
+            "from": "C",
+            "to": "A",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L108-eine-regel-fehlt",
+      "revision": 1,
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "A",
+        "states": [
+          {
+            "id": "A",
+            "name": "A",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          },
+          {
+            "id": "B",
+            "name": "B",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          }
+        ],
+        "transitions": [
+          {
+            "id": "aL",
+            "from": "A",
+            "to": "A",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "aB",
+            "from": "A",
+            "to": "A",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "aBb",
+            "from": "A",
+            "to": "B",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "bL",
+            "from": "B",
+            "to": "B",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "bB",
+            "from": "B",
+            "to": "B",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      }
     }
   ],
   "note": "Verified with the real core engine by tests/golden/reference-levels.test.ts (REF-01)."

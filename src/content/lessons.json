@@ -1817,6 +1817,112 @@
       ]
     },
     {
+      "levelId": "L103-mitlaufen",
+      "title": "Worum geht es in Pfad 3?",
+      "lead": "In diesem Pfad lernt ein Automat zu raten. Vorher lernst du zwei Tabellen, die dir dabei helfen.",
+      "sections": [
+        {
+          "heading": "Warum raten?",
+          "paragraphs": [
+            "Bald darf ein Zustand für ein Zeichen zwei Regeln haben. Dann rät der Automat, welcher Weg der richtige ist.",
+            "So werden viele Automaten kleiner. Aber wie prüfst du einen Automaten, der rät? Dafür brauchst du Tabellen."
+          ]
+        },
+        {
+          "heading": "Mitlaufen",
+          "terms": ["mitlaufen"],
+          "paragraphs": [
+            "Die Lauf-Tabelle hat eine Spalte pro Zeichen. Darunter steht, in welchem Zustand der Automat danach ist.",
+            "Du füllst immer nur die nächste Spalte aus und prüfst sie. Am Ende sagst du, ob der Automat Ja sagt."
+          ],
+          "figure": {
+            "kind": "runTable",
+            "automaton": {
+              "kind": "acceptor",
+              "startStateId": "g",
+              "states": [
+                {
+                  "id": "g",
+                  "name": "gerade",
+                  "selectedSensors": ["blossomKind"],
+                  "accepting": true
+                },
+                {
+                  "id": "u",
+                  "name": "ungerade",
+                  "selectedSensors": ["blossomKind"],
+                  "accepting": false
+                }
+              ],
+              "transitions": [
+                {
+                  "id": "gL",
+                  "from": "g",
+                  "to": "g",
+                  "conditions": {
+                    "blossomKind": "none"
+                  },
+                  "actions": ["move"]
+                },
+                {
+                  "id": "gB",
+                  "from": "g",
+                  "to": "u",
+                  "conditions": {
+                    "blossomKind": "pink"
+                  },
+                  "actions": ["move"]
+                },
+                {
+                  "id": "uL",
+                  "from": "u",
+                  "to": "u",
+                  "conditions": {
+                    "blossomKind": "none"
+                  },
+                  "actions": ["move"]
+                },
+                {
+                  "id": "uB",
+                  "from": "u",
+                  "to": "g",
+                  "conditions": {
+                    "blossomKind": "pink"
+                  },
+                  "actions": ["move"]
+                }
+              ]
+            },
+            "word": ["pink", "none", "pink"]
+          }
+        }
+      ]
+    },
+    {
+      "levelId": "L104-die-tabelle-eines-automaten",
+      "title": "Die Zustandstabelle",
+      "lead": "Die Lauf-Tabelle zeigt ein Wort. Die Zustandstabelle zeigt den ganzen Automaten.",
+      "sections": [
+        {
+          "heading": "Eine Zeile pro Zustand",
+          "terms": ["zustandstabelle"],
+          "paragraphs": [
+            "Jeder Zustand bekommt eine Zeile. Daneben steht, wohin er mit Lücke und mit Bambus geht.",
+            "Die letzte Spalte sagt, ob es ein Ja-Zustand ist.",
+            "Mit der Tabelle liest du jedes Wort ohne den Graphen: Such die Zeile, dann die Spalte des Zeichens."
+          ]
+        },
+        {
+          "heading": "Drei Tabellen",
+          "paragraphs": [
+            "Die Tabelle im Editor zeigt die Regeln, so wie du sie baust.",
+            "Die Lauf-Tabelle im Debugger zeigt, wie der Automat ein Wort liest.",
+            "Die Zustandstabelle zeigt in einer Zeile pro Zustand, wohin jedes Zeichen führt."
+          ]
+        }
+      ]
+    },
+    {
       "levelId": "L64-finde-einen-lauf",
       "title": "Mehrere Läufe",
       "lead": "Bisher hatte ein Zustand für jedes Zeichen höchstens eine Regel. Jetzt kann er zwei haben.",
@@ -1852,6 +1958,28 @@
           "figure": {
             "kind": "beds",
             "words": [["pink", "pink", "none"]]
+          }
+        }
+      ]
+    },
+    {
+      "levelId": "L106-finde-alle-laeufe",
+      "title": "Alle Läufe",
+      "lead": "Ein Lauf zum Ja genügt für Ja. Doch welche Läufe gibt es überhaupt?",
+      "sections": [
+        {
+          "heading": "Jeder Weg ist ein Lauf",
+          "paragraphs": [
+            "Bei jeder Wahl teilt sich der Lauf. Jeder Weg vom Start bis zum Ende ist ein eigener Lauf.",
+            "Manche Läufe enden im Ja-Zustand, manche nicht. Manche hören vorher auf, weil ein Zustand keine Regel hat.",
+            "Spiel jeden Lauf einmal. Die Wortliste zählt mit."
+          ],
+          "figure": {
+            "kind": "beds",
+            "words": [
+              ["pink", "none"],
+              ["pink", "pink", "none"]
+            ]
           }
         }
       ]
@@ -1964,6 +2092,8 @@
           "paragraphs": [
             "Der Automat muss sich nur merken, in welchen Zuständen die Läufe gerade sind. Das steht in der letzten Zeile: „A, B“.",
             "Der Automat ist dann in mehreren Zuständen gleichzeitig. Diese Zustände zusammen heißen Zustandsmenge.",
+            "Stell dir auf jedem dieser Zustände einen Spielstein vor. Bei jedem Zeichen folgt jeder Stein allen passenden Pfeilen.",
+            "An einer Gabel teilt sich ein Stein. Landen zwei Steine auf demselben Zustand, bleibt einer.",
             "Genau diese Zeile trägst du in diesem Level ein, Spalte für Spalte."
           ],
           "more": [
@@ -1982,26 +2112,38 @@
           "terms": ["kein-zustand-mehr"],
           "paragraphs": [
             "Jetzt trägst du nur noch die Zeile „Zustände“ ein. Von einer Spalte zur nächsten folgst du allen Regeln mit dem neuen Zeichen.",
-            "Hat ein Zustand keine Regel für das Zeichen, fällt er weg. Ist kein Zustand mehr übrig, ist die Antwort Nein. Bei diesem Automaten passiert das nie: A hat für jedes Zeichen eine Regel.",
-            "Am Ende sagt der Automat Ja, wenn einer seiner Zustände ein Ja-Zustand ist. Dann leuchtet ein Lauf zum Ja im Graphen auf."
+            "Hat ein Zustand keine Regel für das Zeichen, fällt sein Stein vom Brett. Liegt kein Stein mehr, ist die Antwort Nein. Bei diesem Automaten passiert das nie: A hat für jedes Zeichen eine Regel.",
+            "Am Ende sagt der Automat Ja, wenn ein Stein auf einem Ja-Zustand liegt. Dann leuchtet ein Lauf zum Ja im Graphen auf."
           ],
           "more": ["„Selbst wählen“ und die Lauf-Tabelle findest du weiter im Debugger."]
         }
       ]
     },
     {
-      "levelId": "L69-das-vorletzte-zeichen",
-      "title": "Mehrere Folgezustände bauen",
-      "lead": "Jetzt baust du selbst einen Automaten mit mehreren Folgezuständen.",
+      "levelId": "L108-eine-regel-fehlt",
+      "title": "Eine Regel dazu",
+      "lead": "Jetzt baust du selbst Automaten, die raten. Zuerst fehlt nur eine Regel.",
       "sections": [
         {
           "heading": "Eine weitere Regel",
           "paragraphs": [
             "Unter jedem Zustand steht „+ Regel“. Damit bekommt ein Zeichen eine weitere Regel mit einem anderen Folgezustand.",
             "Hat ein Zustand für ein Zeichen keine Regel, endet dort der Lauf. Ein „Nein“ braucht es nicht."
-          ],
-          "more": [
-            "Mit mehreren Folgezuständen brauchst du oft weniger Zustände. Ein Automat mit nur einer Regel pro Zeichen braucht für diese Sprache vier."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L69-das-vorletzte-zeichen",
+      "title": "Warum raten?",
+      "lead": "Raten macht Automaten klein.",
+      "sections": [
+        {
+          "heading": "Drei statt vier Zustände",
+          "paragraphs": [
+            "Dein Automat rät bei einem Bambus: „Das ist das vorletzte Zeichen!“ Dann reichen drei Zustände.",
+            "Ohne Raten braucht ein Automat vier. Er muss sich die letzten zwei Zeichen merken.",
+            "Wie aus einem ratenden Automaten einer ohne Raten wird, lernst du im nächsten Kapitel."
           ]
         }
       ]
@@ -2025,13 +2167,32 @@
       ]
     },
     {
+      "levelId": "L107-mengen-in-der-tabelle",
+      "title": "Eine Zeile pro Menge",
+      "lead": "Du kennst die Zustandstabelle und die Zeile „Zustände“ der Lauf-Tabelle. Jetzt kommt beides zusammen.",
+      "sections": [
+        {
+          "heading": "Eine Zeile pro Menge",
+          "terms": ["zustandsmenge"],
+          "paragraphs": [
+            "Jetzt bekommt jede Zustandsmenge eine Zeile. Die Zeile für „A, B“ heißt kurz „A+B“.",
+            "In jeder Zelle kreuzt du alle Zustände an, in die die Läufe mit diesem Zeichen gehen.",
+            "Geht es zu einer neuen Menge, bekommt auch sie eine Zeile. Gibt es keine neue Menge mehr, ist die Tabelle fertig.",
+            "Die letzte Spalte sagt: Ist ein Ja-Zustand in der Menge?"
+          ],
+          "more": [
+            "Mit den Spielsteinen: Jede Zeile ist eine Lage der Steine. Hier liegt einer auf A, oder je einer auf A und auf B."
+          ]
+        }
+      ]
+    },
+    {
       "levelId": "L102-die-zustandstabelle",
-      "title": "Alle Mengen in einer Tabelle",
-      "lead": "Du kennst die Zeile „Zustände“ der Lauf-Tabelle. Jetzt sammelst du alle Mengen in einer Tabelle.",
+      "title": "Vier Zeilen",
+      "lead": "Dieselbe Tabelle, nur größer: Für „Das vorletzte Zeichen ist ein Bambus“ gibt es mehr Mengen.",
       "sections": [
         {
           "heading": "Die Zustände der Läufe",
-          "terms": ["zustandsmenge"],
           "paragraphs": [
             "Hier sind alle Läufe für „Bambus, Lücke, Bambus“. Die letzte Zeile zeigt, in welchen Zuständen die Läufe gerade sind.",
             "Zuerst „A“, dann „A, B“, dann „A, C“, dann wieder „A, B“."
@@ -2111,15 +2272,6 @@
             },
             "word": ["pink", "none", "pink"]
           }
-        },
-        {
-          "heading": "Eine Zeile pro Menge",
-          "terms": ["zustandstabelle"],
-          "paragraphs": [
-            "Jede Menge bekommt eine Zeile. Die Zeile für „A, B“ heißt kurz „A+B“. Daneben steht, wohin die Läufe mit Lücke und mit Bambus gehen.",
-            "Geht es zu einer neuen Menge, bekommt auch sie eine Zeile. Gibt es keine neue Menge mehr, ist die Tabelle fertig.",
-            "Die letzte Spalte sagt: Ist ein Ja-Zustand in der Menge?"
-          ]
         }
       ]
     },

@@ -1423,6 +1423,86 @@
     "text": "Try short words first, then longer ones. Can’t find one? Then perhaps the two always say the same thing.",
     "source": "5bd07897"
   },
+  "lessons/L103-mitlaufen/title": {
+    "text": "What is path 3 about?",
+    "source": "e188ae2b"
+  },
+  "lessons/L103-mitlaufen/lead": {
+    "text": "In this path an automaton learns to guess. First you learn two tables that help you with it.",
+    "source": "13c0d408"
+  },
+  "lessons/L103-mitlaufen/sections/0/heading": {
+    "text": "Why guess?",
+    "source": "82587e3c"
+  },
+  "lessons/L103-mitlaufen/sections/0/paragraphs/0": {
+    "text": "Soon a state may have two rules for one symbol. Then the automaton guesses which way is the right one.",
+    "source": "ed640dde"
+  },
+  "lessons/L103-mitlaufen/sections/0/paragraphs/1": {
+    "text": "That makes many automata smaller. But how do you check an automaton that guesses? For that you need tables.",
+    "source": "02206d6e"
+  },
+  "lessons/L103-mitlaufen/sections/1/heading": {
+    "text": "Follow along",
+    "source": "24f5c58a"
+  },
+  "lessons/L103-mitlaufen/sections/1/paragraphs/0": {
+    "text": "The table of runs has one column per symbol. Below it stands which state the automaton is in afterwards.",
+    "source": "6b76140e"
+  },
+  "lessons/L103-mitlaufen/sections/1/paragraphs/1": {
+    "text": "You always fill in only the next column and check it. At the end you say whether the automaton says Yes.",
+    "source": "3e586dc8"
+  },
+  "lessons/L103-mitlaufen/sections/1/figure/automaton/states/g/name": {
+    "text": "even",
+    "source": "d49379db"
+  },
+  "lessons/L103-mitlaufen/sections/1/figure/automaton/states/u/name": {
+    "text": "odd",
+    "source": "4223ad74"
+  },
+  "lessons/L104-die-tabelle-eines-automaten/title": {
+    "text": "The state table",
+    "source": "4828d70c"
+  },
+  "lessons/L104-die-tabelle-eines-automaten/lead": {
+    "text": "The table of runs shows one word. The state table shows the whole automaton.",
+    "source": "99893ae6"
+  },
+  "lessons/L104-die-tabelle-eines-automaten/sections/0/heading": {
+    "text": "One row per state",
+    "source": "7af9f049"
+  },
+  "lessons/L104-die-tabelle-eines-automaten/sections/0/paragraphs/0": {
+    "text": "Each state gets a row. Next to it stands where it goes with gap and with bamboo.",
+    "source": "7cc846d8"
+  },
+  "lessons/L104-die-tabelle-eines-automaten/sections/0/paragraphs/1": {
+    "text": "The last column says whether it is a yes state.",
+    "source": "2ac892cf"
+  },
+  "lessons/L104-die-tabelle-eines-automaten/sections/0/paragraphs/2": {
+    "text": "With the table you read any word without the graph: find the row, then the column of the symbol.",
+    "source": "1b03051f"
+  },
+  "lessons/L104-die-tabelle-eines-automaten/sections/1/heading": {
+    "text": "Three tables",
+    "source": "086e5f02"
+  },
+  "lessons/L104-die-tabelle-eines-automaten/sections/1/paragraphs/0": {
+    "text": "The table in the editor shows the rules as you build them.",
+    "source": "90bc435f"
+  },
+  "lessons/L104-die-tabelle-eines-automaten/sections/1/paragraphs/1": {
+    "text": "The table of runs in the debugger shows how the automaton reads a word.",
+    "source": "1d0c622d"
+  },
+  "lessons/L104-die-tabelle-eines-automaten/sections/1/paragraphs/2": {
+    "text": "The state table shows, with one row per state, where each symbol leads.",
+    "source": "1103ddde"
+  },
   "lessons/L64-finde-einen-lauf/title": {
     "text": "Several runs",
     "source": "0cb78113"
@@ -1478,6 +1558,30 @@
   "lessons/L64-finde-einen-lauf/sections/2/paragraphs/2": {
     "text": "Your run does not end in C? With “Step back” you go back to the last choice and try the other way.",
     "source": "28d9c943"
+  },
+  "lessons/L106-finde-alle-laeufe/title": {
+    "text": "All runs",
+    "source": "e73c21d1"
+  },
+  "lessons/L106-finde-alle-laeufe/lead": {
+    "text": "One run to Yes is enough for Yes. But which runs are there at all?",
+    "source": "c6053e20"
+  },
+  "lessons/L106-finde-alle-laeufe/sections/0/heading": {
+    "text": "Every way is a run",
+    "source": "b21a4fde"
+  },
+  "lessons/L106-finde-alle-laeufe/sections/0/paragraphs/0": {
+    "text": "At every choice the run splits. Every way from the start to the end is a run of its own.",
+    "source": "0d52977f"
+  },
+  "lessons/L106-finde-alle-laeufe/sections/0/paragraphs/1": {
+    "text": "Some runs end in the yes state, some do not. Some stop early, because a state has no rule.",
+    "source": "0a74af97"
+  },
+  "lessons/L106-finde-alle-laeufe/sections/0/paragraphs/2": {
+    "text": "Play every run once. The word list counts along.",
+    "source": "9efe0ef1"
   },
   "lessons/L65-gibt-es-einen-lauf/title": {
     "text": "For No, all runs",
@@ -1548,6 +1652,14 @@
     "source": "e33b9789"
   },
   "lessons/L66-alle-laeufe/sections/1/paragraphs/2": {
+    "text": "Imagine a game stone on each of these states. With every symbol each stone follows all matching arrows.",
+    "source": "e3eb8dee"
+  },
+  "lessons/L66-alle-laeufe/sections/1/paragraphs/3": {
+    "text": "At a fork a stone splits. If two stones land on the same state, one stays.",
+    "source": "2455373e"
+  },
+  "lessons/L66-alle-laeufe/sections/1/paragraphs/4": {
     "text": "That is exactly the row you fill in in this level, column by column.",
     "source": "e084d3db"
   },
@@ -1572,40 +1684,60 @@
     "source": "18605569"
   },
   "lessons/L67-in-welchen-zustaenden/sections/0/paragraphs/1": {
-    "text": "If a state has no rule for the symbol, it drops out. If no state is left, the answer is No. With this automaton that never happens: A has a rule for every symbol.",
-    "source": "cf06a624"
+    "text": "If a state has no rule for the symbol, its stone falls off the board. If no stone is left, the answer is No. With this automaton that never happens: A has a rule for every symbol.",
+    "source": "bc519280"
   },
   "lessons/L67-in-welchen-zustaenden/sections/0/paragraphs/2": {
-    "text": "At the end the automaton says Yes if one of its states is a yes state. Then a run to Yes lights up in the graph.",
-    "source": "45408c71"
+    "text": "At the end the automaton says Yes if a stone lies on a yes state. Then a run to Yes lights up in the graph.",
+    "source": "9ff943f9"
   },
   "lessons/L67-in-welchen-zustaenden/sections/0/more/0": {
     "text": "You still find “Choose yourself” and the table of runs in the debugger.",
     "source": "86c828a0"
   },
-  "lessons/L69-das-vorletzte-zeichen/title": {
-    "text": "Building several next states",
-    "source": "c629016c"
-  },
-  "lessons/L69-das-vorletzte-zeichen/lead": {
-    "text": "Now you build an automaton with several next states yourself.",
-    "source": "61d0fea6"
-  },
-  "lessons/L69-das-vorletzte-zeichen/sections/0/heading": {
+  "lessons/L108-eine-regel-fehlt/title": {
     "text": "One more rule",
+    "source": "0f51211d"
+  },
+  "lessons/L108-eine-regel-fehlt/lead": {
+    "text": "Now you build automata that guess yourself. At first only one rule is missing.",
+    "source": "2fbcbd12"
+  },
+  "lessons/L108-eine-regel-fehlt/sections/0/heading": {
+    "text": "Another rule",
     "source": "2b59c9c4"
   },
-  "lessons/L69-das-vorletzte-zeichen/sections/0/paragraphs/0": {
+  "lessons/L108-eine-regel-fehlt/sections/0/paragraphs/0": {
     "text": "Below every state there is “+ Rule”. With it a symbol gets another rule with another next state.",
     "source": "79c39b59"
   },
-  "lessons/L69-das-vorletzte-zeichen/sections/0/paragraphs/1": {
+  "lessons/L108-eine-regel-fehlt/sections/0/paragraphs/1": {
     "text": "If a state has no rule for a symbol, the run ends there. It does not need a “No”.",
     "source": "82001b19"
   },
-  "lessons/L69-das-vorletzte-zeichen/sections/0/more/0": {
-    "text": "With several next states you often need fewer states. An automaton with only one rule per symbol needs four for this language.",
-    "source": "10537753"
+  "lessons/L69-das-vorletzte-zeichen/title": {
+    "text": "Why guess?",
+    "source": "82587e3c"
+  },
+  "lessons/L69-das-vorletzte-zeichen/lead": {
+    "text": "Guessing makes automata small.",
+    "source": "e3519fc9"
+  },
+  "lessons/L69-das-vorletzte-zeichen/sections/0/heading": {
+    "text": "Three states instead of four",
+    "source": "ea73cc4a"
+  },
+  "lessons/L69-das-vorletzte-zeichen/sections/0/paragraphs/0": {
+    "text": "Your automaton guesses at a bamboo: “This is the second-to-last symbol!” Then three states are enough.",
+    "source": "62abba7e"
+  },
+  "lessons/L69-das-vorletzte-zeichen/sections/0/paragraphs/1": {
+    "text": "Without guessing an automaton needs four. It has to remember the last two symbols.",
+    "source": "6e2fb220"
+  },
+  "lessons/L69-das-vorletzte-zeichen/sections/0/paragraphs/2": {
+    "text": "How a guessing automaton becomes one without guessing, you learn in the next chapter.",
+    "source": "0ce76279"
   },
   "lessons/L73-zwei-automaten-eine-sprache/title": {
     "text": "Can it be done without?",
@@ -1631,13 +1763,45 @@
     "text": "Computer scientists say: for every NFA there is a DFA that recognizes the same language. DFA means “deterministic finite automaton”.",
     "source": "c7826122"
   },
+  "lessons/L107-mengen-in-der-tabelle/title": {
+    "text": "One row per set",
+    "source": "6dc867d6"
+  },
+  "lessons/L107-mengen-in-der-tabelle/lead": {
+    "text": "You know the state table and the row “States” of the table of runs. Now both come together.",
+    "source": "c224c1b9"
+  },
+  "lessons/L107-mengen-in-der-tabelle/sections/0/heading": {
+    "text": "One row per set",
+    "source": "6dc867d6"
+  },
+  "lessons/L107-mengen-in-der-tabelle/sections/0/paragraphs/0": {
+    "text": "Now each set of states gets a row. The row for “A, B” is called “A+B” for short.",
+    "source": "1b007f6e"
+  },
+  "lessons/L107-mengen-in-der-tabelle/sections/0/paragraphs/1": {
+    "text": "In each cell you tick every state the runs go to with this symbol.",
+    "source": "bd2f5f09"
+  },
+  "lessons/L107-mengen-in-der-tabelle/sections/0/paragraphs/2": {
+    "text": "If they go to a new set, that set gets a row too. When there is no new set left, the table is complete.",
+    "source": "6db5d3f0"
+  },
+  "lessons/L107-mengen-in-der-tabelle/sections/0/paragraphs/3": {
+    "text": "The last column says: is there a yes state in the set?",
+    "source": "78447f21"
+  },
+  "lessons/L107-mengen-in-der-tabelle/sections/0/more/0": {
+    "text": "With the game stones: each row is one way the stones can lie. Here one lies on A, or one each on A and on B.",
+    "source": "1466665e"
+  },
   "lessons/L102-die-zustandstabelle/title": {
-    "text": "All sets in one table",
-    "source": "58428b8c"
+    "text": "Four rows",
+    "source": "ad35c822"
   },
   "lessons/L102-die-zustandstabelle/lead": {
-    "text": "You know the row “States” of the table of runs. Now you collect all sets in one table.",
-    "source": "8e0bf269"
+    "text": "The same table, only bigger: for “The second-to-last symbol is a bamboo” there are more sets.",
+    "source": "9c0cce80"
   },
   "lessons/L102-die-zustandstabelle/sections/0/heading": {
     "text": "The states of the runs",
@@ -1662,22 +1826,6 @@
   "lessons/L102-die-zustandstabelle/sections/0/figure/automaton/states/C/name": {
     "text": "C",
     "source": "c60bf9f2"
-  },
-  "lessons/L102-die-zustandstabelle/sections/1/heading": {
-    "text": "One row per set",
-    "source": "6dc867d6"
-  },
-  "lessons/L102-die-zustandstabelle/sections/1/paragraphs/0": {
-    "text": "Each set gets a row. The row for “A, B” is called “A+B” for short. Next to it stands where the runs go with gap and with bamboo.",
-    "source": "e8ab63f8"
-  },
-  "lessons/L102-die-zustandstabelle/sections/1/paragraphs/1": {
-    "text": "If they go to a new set, that set gets a row too. When there is no new set left, the table is complete.",
-    "source": "6db5d3f0"
-  },
-  "lessons/L102-die-zustandstabelle/sections/1/paragraphs/2": {
-    "text": "The last column says: is there a yes state in the set?",
-    "source": "78447f21"
   },
   "lessons/L74-aus-mengen-werden-zustaende/title": {
     "text": "One set, one state",

@@ -423,6 +423,14 @@
     "text": "If a symbol has several rules, you choose in the debugger how the run goes on. So you play one run after the other.",
     "source": "efeb93d6"
   },
+  "terms/mitlaufen/term": {
+    "text": "Follow along",
+    "source": "24f5c58a"
+  },
+  "terms/mitlaufen/text": {
+    "text": "Column by column, you fill in the table of runs with where the automaton is after each symbol. At the end you say whether it says Yes.",
+    "source": "ef7deb13"
+  },
   "terms/lauf-tabelle/term": {
     "text": "Table of runs",
     "source": "02ce2b39"
@@ -460,8 +468,8 @@
     "source": "13a13f76"
   },
   "terms/zustandstabelle/text": {
-    "text": "A table with one row per set of states. The table shows which set the runs go to with each symbol, and whether a yes state is in it.",
-    "source": "a0529aed"
+    "text": "A table with one row per state. The table shows where the automaton goes with each symbol, and whether it is a yes state. Later each row holds a set of states.",
+    "source": "2adbc22f"
   },
   "terms/umwandeln/term": {
     "text": "Converting",

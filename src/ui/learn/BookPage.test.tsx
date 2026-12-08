@@ -80,15 +80,18 @@ describe('BookPage (ADR-048)', () => {
 
   it('PD-090: a chapter shows „Das kannst du jetzt“ once its main levels are completed', () => {
     render(<BookPage />)
-    const chapter = screen.getByRole('region', { name: /^Kapitel 1 Mehrere Läufe/ })
+    const chapter = screen.getByRole('region', { name: /^Kapitel 2 Mehrere Läufe/ })
     expect(within(chapter).queryByRole('region', { name: 'Das kannst du jetzt' })).toBeNull()
     act(() => {
       // L68 is optional: it is not needed.
       for (const id of [
         'L64-finde-einen-lauf',
+        'L106-finde-alle-laeufe',
         'L65-gibt-es-einen-lauf',
         'L66-alle-laeufe',
         'L67-in-welchen-zustaenden',
+        'L107-mengen-in-der-tabelle',
+        'L102-die-zustandstabelle',
       ])
         complete(id)
     })

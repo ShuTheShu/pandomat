@@ -251,9 +251,25 @@
     "text": "Find a word where Mia and Ben give different answers. Or say that there isn’t one.",
     "source": "0b631551"
   },
+  "retell/L103-mitlaufen": {
+    "text": "Fill in which state the automaton is in after each symbol. Say Yes or No at the end.",
+    "source": "21c8c5a3"
+  },
+  "retell/L104-die-tabelle-eines-automaten": {
+    "text": "In each row choose where the state goes with gap and with bamboo. Say whether it is a yes state.",
+    "source": "ec5eb51c"
+  },
+  "retell/L105-automat-aus-der-tabelle": {
+    "text": "Turn each row of the table into a state with its name. The columns are its rules.",
+    "source": "6a916ec8"
+  },
   "retell/L64-finde-einen-lauf": {
     "text": "At every bamboo in A, choose: A or B? At the end the run should stand in C. The guide shows you how.",
     "source": "75dac45e"
+  },
+  "retell/L106-finde-alle-laeufe": {
+    "text": "Play every run of every word once to its end, also those to No.",
+    "source": "d350c289"
   },
   "retell/L65-gibt-es-einen-lauf": {
     "text": "Say Yes or No for every word. Yes if a run ends in C. No if none makes it.",
@@ -267,9 +283,17 @@
     "text": "Fill in column by column which states the automaton is in. Does it say Yes or No at the end?",
     "source": "5c997829"
   },
+  "retell/L107-mengen-in-der-tabelle": {
+    "text": "In each row tick every state the runs go to. Say whether a yes state is among them.",
+    "source": "fca0acec"
+  },
   "retell/L68-wie-viele-laeufe": {
     "text": "Follow along with three bamboos: the runs get more, the states do not. What is left after a gap?",
     "source": "3067fe97"
+  },
+  "retell/L108-eine-regel-fehlt": {
+    "text": "Give A a second rule for bamboo that goes to B.",
+    "source": "38f3217c"
   },
   "retell/L69-das-vorletzte-zeichen": {
     "text": "Yes if a bamboo stands second to last. Use two rules for bamboo.",

@@ -34,7 +34,7 @@ describe('„Lernen“ on the start page (PD-078)', () => {
     expect(lines()).toEqual([
       'Pfad 1 „Panda-Programme“: 0 von 41 geschafft',
       'Pfad 2 „Panda-Profi“: 0 von 22 geschafft',
-      'Pfad 3 „Panda-Meister“: 0 von 24 geschafft',
+      'Pfad 3 „Panda-Meister“: 0 von 30 geschafft',
       'Pfad 4 „Panda-Detektiv“: 0 von 15 geschafft',
     ])
   })
@@ -47,7 +47,7 @@ describe('„Lernen“ on the start page (PD-078)', () => {
       'Pfad 2 „Panda-Profi“: neu',
     ])
     // Path 3 waits for path 2: it is not „neu“ yet.
-    expect(lines()[2]).toBe('Pfad 3 „Panda-Meister“: 0 von 24 geschafft')
+    expect(lines()[2]).toBe('Pfad 3 „Panda-Meister“: 0 von 30 geschafft')
     complete(['L50-kehrtwende-einzeln'])
     expect(lines()[1]).toBe('Pfad 2 „Panda-Profi“: 1 von 22 geschafft')
   })

@@ -1,7 +1,9 @@
 // Path 3 „Panda-Meister“ (PD-079) in every browser/viewport project: choosing a run to Ja in
 // „Lauf finden“, filling in a state table (PD-083), a conversion with the finished state table
 // beside the task and its guide, jumps without reading added in the table, removing a jump with the ε-NFA beside the task,
-// and „Mitlaufen“ (PD-085) with the whole run in the debugger's Lauf-Tabelle (PD-086).
+// and „Mitlaufen“ (PD-085) with the whole run in the debugger's Lauf-Tabelle (PD-086). The new start
+// of path 3 (PD-091): the state table of an automaton with one next state per symbol with its guide,
+// and „Finde alle Läufe“ (PD-088).
 import { expect, test, type Page } from '@playwright/test'
 import { axeViolations, clearDockEdge, guideStep } from './support'
 
@@ -95,12 +97,7 @@ test('„Mitlaufen“: the learner fills in the Lauf-Tabelle column by column, t
     await check()
   }
   await end('Nein')
-  const dialog = page.getByRole('dialog', { name: 'Super, geschafft!' })
-  await expect(dialog).toBeVisible()
-  // The last main level of „Mehrere Läufe“ sums up the chapter (PD-090).
-  await expect(dialog.getByRole('region', { name: 'Das kannst du jetzt' })).toContainText(
-    'mindestens ein Lauf in einem Ja-Zustand endet',
-  )
+  await expect(page.getByRole('dialog', { name: 'Super, geschafft!' })).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(card.getByRole('status')).toContainText('Du bist bei jedem Wort richtig mitgelaufen.')
   await expectAccessible(page, 'follow along done')
@@ -144,11 +141,69 @@ test('„Zustandstabelle“: rows appear for every new set until the table is co
       .check()
     await check()
   }
-  await expect(page.getByRole('dialog', { name: 'Super, geschafft!' })).toBeVisible()
+  const dialog = page.getByRole('dialog', { name: 'Super, geschafft!' })
+  await expect(dialog).toBeVisible()
+  // The last main level of „Mehrere Läufe“ sums up the chapter (PD-090).
+  await expect(dialog.getByRole('region', { name: 'Das kannst du jetzt' })).toContainText(
+    'mindestens ein Lauf in einem Ja-Zustand endet',
+  )
   await page.keyboard.press('Escape')
   await expect(card.getByRole('status')).toContainText('Die Tabelle ist fertig.')
   await expect(cell('A+B+C', 'Bambus').getByRole('checkbox', { name: 'C', exact: true })).toBeDisabled()
   await expectAccessible(page, 'complete state table')
+})
+
+test('the first state table: one state per row, the guide fills the first row with the learner', async ({
+  page,
+}) => {
+  await openLevel(page, 'L104-die-tabelle-eines-automaten')
+  await expect(guideStep(page)).toContainText('Die erste Zeile ist „gerade“')
+  const card = page.getByRole('region', { name: 'Zustandstabelle' })
+  const choose = async (row: string, gap: string, bamboo: string, yes: 'Ja' | 'Nein') => {
+    await card
+      .getByRole('group', { name: `Von ${row} mit Lücke` })
+      .getByRole('radio', { name: gap, exact: true })
+      .check()
+    await card
+      .getByRole('group', { name: `Von ${row} mit Bambus` })
+      .getByRole('radio', { name: bamboo, exact: true })
+      .check()
+    await card
+      .getByRole('group', { name: `Ist ${row} ein Ja-Zustand?` })
+      .getByRole('radio', { name: yes })
+      .check()
+    await card.getByRole('button', { name: 'Prüfen' }).click()
+  }
+  await choose('gerade', 'gerade', 'ungerade', 'Ja')
+  await expect(card.getByRole('group', { name: /^Zeile / })).toHaveCount(2)
+  await expectAccessible(page, 'state table of one state per row')
+  await choose('ungerade', 'ungerade', 'gerade', 'Nein')
+  await expect(page.getByRole('dialog', { name: 'Super, geschafft!' })).toBeVisible()
+})
+
+test('„Finde alle Läufe“: every run of a word, also the one to Nein, before the word is done', async ({
+  page,
+}) => {
+  const id = 'L106-finde-alle-laeufe'
+  await openLevel(page, id, narrow(page) ? 'debugger' : 'task')
+  const debuggerRegion = page.getByRole('region', { name: 'Simulation und Debugger' })
+  const choice = debuggerRegion.getByRole('group', { name: 'Wähle, wie der Lauf weitergeht' })
+  const stepButton = debuggerRegion.getByRole('button', { name: /Einzelschritt/ })
+  // „Bambus, Lücke“: A A A ends in Nein, A B C in Ja.
+  await stepButton.click()
+  await choice.getByRole('button', { name: 'Weiter mit A' }).click()
+  await stepButton.click()
+  await expect(page.getByText(/Dieser Lauf endet in A, nicht im Ja-Zustand/).first()).toBeVisible()
+  await debuggerRegion.getByRole('button', { name: 'Zurücksetzen' }).click()
+  await stepButton.click()
+  await choice.getByRole('button', { name: 'Weiter mit B' }).click()
+  await stepButton.click()
+  await expect(page.getByText(/Dieser Lauf endet im Ja-Zustand C – Ja!/).first()).toBeVisible()
+  if (narrow(page)) await openLevel(page, id, 'task')
+  const words = page.getByRole('list', { name: 'Beispielwörter' })
+  await expect(words.getByRole('button').first()).toContainText('Alle Läufe gefunden')
+  await expect(words.getByRole('button').nth(1)).toContainText('0 von 3 Läufen gefunden')
+  await expectAccessible(page, 'find all runs')
 })
 
 test('a conversion shows the finished state table and guides to the first row', async ({ page }) => {

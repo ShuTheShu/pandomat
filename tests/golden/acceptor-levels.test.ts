@@ -52,12 +52,17 @@ const LANGUAGES: Readonly<Record<string, (w: Word) => boolean>> = {
   'L46-zwei-mal-gerade': (w) => count(w, 'pink') % 2 === 0 && count(w, 'white') % 2 === 0,
   'L61-von-hand': (w) => w.includes('pink'),
   'L62-ungerade-viele': (w) => count(w, 'pink') % 2 === 1,
+  // Path 3, chapter „Die Zustandstabelle“: automata with one next state per symbol first.
+  'L103-mitlaufen': (w) => count(w, 'pink') % 2 === 0,
+  'L105-automat-aus-der-tabelle': (w) => count(w, 'pink') % 3 === 0,
   // Path 3 (PD-079): the nondeterministic levels.
   'L64-finde-einen-lauf': secondLast,
+  'L106-finde-alle-laeufe': secondLast,
   'L65-gibt-es-einen-lauf': secondLast,
   'L66-alle-laeufe': (w) => w.includes('pink'),
   'L67-in-welchen-zustaenden': secondLast,
   'L68-wie-viele-laeufe': (w) => w.length > 0 && w.every((s) => s === 'pink'),
+  'L108-eine-regel-fehlt': (w) => w.includes('pink'),
   'L69-das-vorletzte-zeichen': secondLast,
   'L70-bambus-luecke-bambus': (w) => wordKey(w).includes('pink,none,pink'),
   'L71-endet-mit-luecke-bambus': (w) => wordKey(w.slice(-2)) === 'none,pink',
@@ -174,7 +179,8 @@ describe('built-in acceptor levels', () => {
       if (language === undefined || given === undefined) throw new Error(`no language for ${level.id}`)
       expect(wrongWords(level, given, language, givenContextOf(level))).toEqual([])
       // Converting (PD-079): the given automaton has several next states or jumps, the learner's has
-      // one rule per symbol (chapter 3, 5.K) or no jumps (chapter 5).
+      // one rule per symbol (chapter 3, 5.K) or no jumps (chapter 5). „Automat aus der Tabelle“
+      // (PD-091) builds an automaton with one next state per symbol from its table: nothing to convert.
       const reading = given.transitions.filter((t) => !isJump(t))
       const reads = reading.map((t) => `${t.from}:${String(t.conditions.blossomKind)}`)
       const twice = new Set(reads).size < reads.length
@@ -182,6 +188,10 @@ describe('built-in acceptor levels', () => {
       const learner = acceptorContextOf(level)?.nondeterminism
       // „Vom Automaten zum Muster“ (PD-081): the learner writes a pattern for any automaton.
       if (level.acceptor?.writePattern !== undefined) return
+      if (level.id === 'L105-automat-aus-der-tabelle') {
+        expect([twice, jumps, learner]).toEqual([false, false, undefined])
+        return
+      }
       if (learner === undefined) expect(twice || jumps, level.id).toBe(true)
       else {
         expect(learner).toBe('nextStates')

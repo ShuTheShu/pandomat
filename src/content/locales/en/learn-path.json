@@ -36,8 +36,8 @@
     "source": "0b092d8b"
   },
   "paths/pfad-3/intro": {
-    "text": "Several runs, several next states and jumps without reading: an automaton can be in several states at the same time.",
-    "source": "c271ee0c"
+    "text": "An automaton may guess and take several ways at once. Tables help you keep track.",
+    "source": "3b8e6d9c"
   },
   "paths/pfad-3/done/title": {
     "text": "You are a panda master!",
@@ -143,29 +143,45 @@
     "text": "Green or golden? More kinds of bamboo mean more symbols.",
     "source": "cb5f92fd"
   },
+  "chapters/zustandstabelle/title": {
+    "text": "The state table",
+    "source": "4828d70c"
+  },
+  "chapters/zustandstabelle/intro": {
+    "text": "Soon an automaton may guess. First you learn two tables that let you follow any automaton exactly.",
+    "source": "e152b5ea"
+  },
+  "chapters/zustandstabelle/recap/text": {
+    "text": "The table of runs shows a word column by column. The state table shows, for each state, where it goes with each symbol.",
+    "source": "1fbbe884"
+  },
+  "chapters/zustandstabelle/recap/example": {
+    "text": "“even” goes to “odd” with bamboo and stays in “even” with a gap. “even” is a yes state.",
+    "source": "3dd5f968"
+  },
   "chapters/mehrere-laeufe/title": {
     "text": "Several runs",
     "source": "0cb78113"
   },
   "chapters/mehrere-laeufe/intro": {
-    "text": "A state has two rules for bamboo. Which run leads to Yes?",
-    "source": "7e6c5f0d"
+    "text": "Now an automaton may guess: a state has two rules for bamboo. Which run leads to Yes?",
+    "source": "b868e860"
   },
   "chapters/mehrere-laeufe/recap/text": {
     "text": "If a state has two rules for a symbol, the run splits. The automaton says yes if at least one run ends in a yes state.",
     "source": "0a151c69"
   },
   "chapters/mehrere-laeufe/recap/example": {
-    "text": "For “bamboo, gap” the run A → A → A ends in A. The run A → B → C ends in the yes state C. So yes.",
-    "source": "36906305"
+    "text": "For “bamboo, gap” the runs are first in “A”, then in “A, B”, then in “A, C”. C is a yes state, so yes.",
+    "source": "f87262f8"
   },
   "chapters/mehrere-folgezustaende/title": {
     "text": "Several next states",
     "source": "dcbfd277"
   },
   "chapters/mehrere-folgezustaende/intro": {
-    "text": "Now you build automata with several next states yourself.",
-    "source": "407e820b"
+    "text": "Now you build automata that guess yourself. That often makes them much smaller.",
+    "source": "997f7d06"
   },
   "chapters/mehrere-folgezustaende/recap/text": {
     "text": "An automaton may guess: with two rules for a symbol it tries both ways. Then you often need only a few states.",
@@ -180,16 +196,16 @@
     "source": "685f5d62"
   },
   "chapters/umwandeln/intro": {
-    "text": "For every automaton with several next states there is one with only one rule per symbol.",
-    "source": "f789a0e0"
+    "text": "The panda cannot guess. But for every guessing automaton there is one with only one rule per symbol.",
+    "source": "71d3b276"
   },
   "chapters/umwandeln/recap/text": {
-    "text": "You write down in which states the runs can be at the same time. Each such set becomes a state of an automaton with one rule per symbol.",
-    "source": "74f038f1"
+    "text": "Each row of the state table becomes a state. So for every guessing automaton there is one with only one rule per symbol.",
+    "source": "c2baf696"
   },
   "chapters/umwandeln/recap/example": {
-    "text": "With bamboo, “A” becomes “A, B”. This row is called “A+B” for short. If a yes state is in the set, the row says yes.",
-    "source": "c53fe592"
+    "text": "The row “A+B” becomes the state “A+B”. If a yes state is in the set, it is a yes state too.",
+    "source": "3d6ee902"
   },
   "chapters/spruenge/title": {
     "text": "Jumps without reading",
