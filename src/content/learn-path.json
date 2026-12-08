@@ -488,11 +488,17 @@
       },
       "levels": [
         {
-          "levelId": "L78-erst-luecken-dann-bambus",
+          "levelId": "L109-mitlaufen-mit-sprung",
           "concepts": ["sprung"]
         },
         {
+          "levelId": "L78-erst-luecken-dann-bambus"
+        },
+        {
           "levelId": "L79-entweder-oder"
+        },
+        {
+          "levelId": "L110-wo-springt-der-lauf"
         },
         {
           "levelId": "L80-erst-das-eine-dann-das-andere"
@@ -508,7 +514,7 @@
       "title": "Sprünge entfernen",
       "intro": "Zu jedem Automaten mit Sprüngen gibt es einen ohne Sprünge. Er sagt bei jedem Wort dasselbe.",
       "recap": {
-        "text": "Du suchst alle Zustände, die ein Lauf ohne Lesen erreicht. Damit baust du einen Automaten ohne Sprünge, der bei jedem Wort dasselbe sagt.",
+        "text": "Springt ein Zustand, bekommt er die Regeln seines Ziels. In der Zustandstabelle nimmst du nach jedem Zeichen die Ziele der Sprünge dazu.",
         "example": "Springt A ohne Lesen nach B, dann sind die Läufe schon am Anfang in „A, B“."
       },
       "levels": [
@@ -519,10 +525,16 @@
           "levelId": "L83-ohne-spruenge"
         },
         {
+          "levelId": "L111-regeln-wandern"
+        },
+        {
           "levelId": "L84-entweder-oder-ohne-spruenge"
         },
         {
           "levelId": "L85-hintereinander-ohne-spruenge"
+        },
+        {
+          "levelId": "L112-spruenge-in-der-tabelle"
         },
         {
           "levelId": "L86-direkt-zum-dea",

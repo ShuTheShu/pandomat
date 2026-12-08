@@ -335,13 +335,21 @@
     "text": "Convert the given automaton. It becomes eight states.",
     "source": "54eff913"
   },
+  "retell/L109-mitlaufen-mit-sprung": {
+    "text": "Fill in all states after each symbol. Think of the jump from A to B.",
+    "source": "d2abe5fa"
+  },
   "retell/L78-erst-luecken-dann-bambus": {
-    "text": "First gaps, then bamboo: build two states and a jump between them. Follow the guide.",
-    "source": "b94ddce6"
+    "text": "Rebuild the automaton from the last level: two states and a jump. Follow the guide.",
+    "source": "b502a36f"
   },
   "retell/L79-entweder-oder": {
     "text": "Yes for only bamboo or for an even number of bamboos. The start jumps to both automata.",
     "source": "ab34602a"
+  },
+  "retell/L110-wo-springt-der-lauf": {
+    "text": "Play every run to its end. Take the jump early, late, and not at all.",
+    "source": "84282e04"
   },
   "retell/L80-erst-das-eine-dann-das-andere": {
     "text": "First an even number of bamboos, then only bamboo. A jump leads from the first automaton to the second.",
@@ -352,24 +360,32 @@
     "source": "cceb796c"
   },
   "retell/L82-wohin-ohne-lesen": {
-    "text": "Predict in which states the automaton is. Think of the jumps at the start.",
-    "source": "8502e5d1"
+    "text": "Fill in all states after each symbol. If a run reaches “even”, it jumps on.",
+    "source": "381f1ee9"
   },
   "retell/L83-ohne-spruenge": {
     "text": "Rebuild the given automaton without a jump. Follow the guide.",
     "source": "8e6292e1"
   },
+  "retell/L111-regeln-wandern": {
+    "text": "Start gets the rules of “even”: gap to “even”, bamboo to “odd”.",
+    "source": "463dcc14"
+  },
   "retell/L84-entweder-oder-ohne-spruenge": {
-    "text": "Rebuild the given automaton without jumps. Start gets the rules of the states it jumps to.",
-    "source": "57aa49df"
+    "text": "Give Start all rules of the states it jumps to. Then Start becomes a yes state.",
+    "source": "e77733e5"
   },
   "retell/L85-hintereinander-ohne-spruenge": {
     "text": "Rebuild the given automaton without jumps. The Yes moves over the jump.",
     "source": "30f4b8cb"
   },
+  "retell/L112-spruenge-in-der-tabelle": {
+    "text": "Fill in the state table. After each symbol add the targets of the jumps.",
+    "source": "7b9aa529"
+  },
   "retell/L86-direkt-zum-dea": {
-    "text": "Build an automaton with one rule per symbol. Each set with its jumps becomes a state.",
-    "source": "a0026af0"
+    "text": "Build an automaton with one rule per symbol. Each row of your state table becomes a state.",
+    "source": "903a94d6"
   },
   "retell/L87-bambus-dann-luecke": {
     "text": "The pattern is: bamboo, then gap. For every word, say whether it looks exactly like that.",

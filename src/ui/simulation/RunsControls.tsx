@@ -1,7 +1,8 @@
 // The debugger part for acceptors: the Lauf-Tabelle (every acceptor, PD-086) and, with several runs
 // (PD-079, concept §2.2 and §4), the switch between „Selbst wählen“ and „Alle Läufe“, what the last
 // step did and the choice of the next step. The engine decides; this only shows and passes the
-// learner's choice on.
+// learner's choice on. With one run the toggle of the table sits in the debugger's control row
+// (PD-092), so the dock needs no row of its own for it.
 import { useEffect, useId, useState } from 'react'
 import type { WordSymbol } from '../../core/types'
 import { t } from '../../i18n'
@@ -19,18 +20,55 @@ interface Props {
   readonly viewLocked?: boolean
   /** Several next states or jumps: the view switch and the choices; otherwise only the table. */
   readonly severalRuns?: boolean
+  /** Whether the Lauf-Tabelle is open; the debugger keeps it, as its toggle may sit in the bar. */
+  readonly tableOpen: boolean
+  readonly onTableOpen: (open: boolean) => void
+  /** The id of the table's container, for the toggle's `aria-controls`. */
+  readonly tableId: string
 }
 
-export function RunsControls({ simulation, alphabet, viewLocked = false, severalRuns = true }: Props) {
+interface ToggleProps {
+  readonly open: boolean
+  readonly onOpen: (open: boolean) => void
+  readonly tableId: string
+  readonly className?: string
+}
+
+/** „Lauf-Tabelle“: opens and closes the table of runs. */
+export function RunTableToggle({ open, onOpen, tableId, className }: ToggleProps) {
+  return (
+    <button
+      type="button"
+      className={className === undefined ? 'tool-button' : `tool-button ${className}`}
+      aria-expanded={open}
+      aria-controls={tableId}
+      data-guide="run-table"
+      onClick={() => {
+        onOpen(!open)
+      }}
+    >
+      <Icon name={open ? 'arrowUp' : 'arrowDown'} />
+      <span>{t('runs.table.toggle')}</span>
+    </button>
+  )
+}
+
+export function RunsControls({
+  simulation,
+  alphabet,
+  viewLocked = false,
+  severalRuns = true,
+  tableOpen,
+  onTableOpen,
+  tableId,
+}: Props) {
   const run = useSimulation(simulation, (s) => s.run)
   const tried = useSimulation(simulation, (s) => s.tried)
   // Reading `runView` makes the switch follow the learner's choice before a run exists.
   useSimulation(simulation, (s) => s.runView)
   const view = run?.config.runView ?? simulation.getState().startView()
-  const [tableOpen, setTableOpen] = useState(false)
   // „Ganzer Lauf“ (PD-086): the whole word at once instead of up to the current step.
   const [whole, setWhole] = useState(false)
-  const tableId = useId()
   const lockedId = useId()
   const sim = () => simulation.getState()
   const choices = run === undefined || isTerminal(run.snapshot.status) ? undefined : run.snapshot.choices
@@ -41,9 +79,10 @@ export function RunsControls({ simulation, alphabet, viewLocked = false, several
     if (tableOpen && run === undefined && !discarded) simulation.getState().prepare()
   }, [tableOpen, run, discarded, simulation])
   return (
-    <div className="runs-controls">
-      <div className="runs-bar">
-        {severalRuns && (
+    // With one run and the table closed there is nothing to show: no empty row in the dock.
+    <div className="runs-controls" hidden={!severalRuns && !tableOpen}>
+      {severalRuns && (
+        <div className="runs-bar">
           <div className="run-view-switch" role="group" aria-label={t('runs.view.label')}>
             {(['choose', 'all'] as const).map((v) => (
               <button
@@ -62,21 +101,9 @@ export function RunsControls({ simulation, alphabet, viewLocked = false, several
               </button>
             ))}
           </div>
-        )}
-        <button
-          type="button"
-          className="tool-button"
-          aria-expanded={tableOpen}
-          aria-controls={tableId}
-          data-guide="run-table"
-          onClick={() => {
-            setTableOpen((o) => !o)
-          }}
-        >
-          <Icon name={tableOpen ? 'arrowUp' : 'arrowDown'} />
-          <span>{t('runs.table.toggle')}</span>
-        </button>
-      </div>
+          <RunTableToggle open={tableOpen} onOpen={onTableOpen} tableId={tableId} />
+        </div>
+      )}
       {viewLocked && (
         <p className="muted run-view-locked" id={lockedId}>
           {t(view === 'choose' ? 'runs.view.lockedChoose' : 'runs.view.lockedAll')}

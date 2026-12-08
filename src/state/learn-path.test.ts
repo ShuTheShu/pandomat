@@ -68,7 +68,7 @@ describe('chapterRecapAt (PD-090)', () => {
       'L71-endet-mit-luecke-bambus',
       'L76-die-leere-menge',
       'L80-erst-das-eine-dann-das-andere',
-      'L85-hintereinander-ohne-spruenge',
+      'L112-spruenge-in-der-tabelle',
     ]) {
       const recap = chapterRecapAt(id)?.recap
       expect(recap, id).toBeDefined()

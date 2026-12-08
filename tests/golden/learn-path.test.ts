@@ -112,9 +112,10 @@ describe('four learning paths (PD-078, PD-079, PD-081)', () => {
     ])
     // PD-083 put the state table before the first conversion; PD-091 opens the path with the
     // tables of an automaton with one next state per symbol and moves the state table of sets
-    // right after following the runs.
-    expect(levelsOfPath(PATH_3, true)).toHaveLength(24)
-    expect(levelsOfPath(PATH_3)).toHaveLength(30)
+    // right after following the runs. PD-092 lets the learner follow and play a jump before building
+    // one, and adds a smaller step and a state table to removing jumps.
+    expect(levelsOfPath(PATH_3, true)).toHaveLength(28)
+    expect(levelsOfPath(PATH_3)).toHaveLength(34)
     expect(levelsOfPath(PATH_3, true).slice(0, 10)).toEqual([
       'L103-mitlaufen',
       'L104-die-tabelle-eines-automaten',
@@ -126,6 +127,24 @@ describe('four learning paths (PD-078, PD-079, PD-081)', () => {
       'L107-mengen-in-der-tabelle',
       'L102-die-zustandstabelle',
       'L108-eine-regel-fehlt',
+    ])
+    const chapter = (id: string) => PATH_3.chapters.find((c) => c.id === id)?.levels.map((l) => l.levelId)
+    expect(chapter('spruenge')).toEqual([
+      'L109-mitlaufen-mit-sprung',
+      'L78-erst-luecken-dann-bambus',
+      'L79-entweder-oder',
+      'L110-wo-springt-der-lauf',
+      'L80-erst-das-eine-dann-das-andere',
+      'L81-immer-wieder-von-vorn',
+    ])
+    expect(chapter('spruenge-entfernen')).toEqual([
+      'L82-wohin-ohne-lesen',
+      'L83-ohne-spruenge',
+      'L111-regeln-wandern',
+      'L84-entweder-oder-ohne-spruenge',
+      'L85-hintereinander-ohne-spruenge',
+      'L112-spruenge-in-der-tabelle',
+      'L86-direkt-zum-dea',
     ])
   })
 
@@ -161,9 +180,10 @@ describe('four learning paths (PD-078, PD-079, PD-081)', () => {
     expect(pathOf('L50-kehrtwende-einzeln')?.id).toBe('pfad-2')
     expect(pathEntry('L103-mitlaufen')).toMatchObject({ pathNumber: 3, chapterNumber: 1, number: 1 })
     expect(pathEntry('L64-finde-einen-lauf')).toMatchObject({ pathNumber: 3, chapterNumber: 2, number: 3 })
-    expect(nextMainLevel('L76-die-leere-menge')).toBe('L78-erst-luecken-dann-bambus')
+    expect(nextMainLevel('L76-die-leere-menge')).toBe('L109-mitlaufen-mit-sprung')
     expect(nextMainLevel('L80-erst-das-eine-dann-das-andere')).toBe('L82-wohin-ohne-lesen')
-    expect(nextMainLevel('L85-hintereinander-ohne-spruenge')).toBeUndefined()
+    expect(nextMainLevel('L85-hintereinander-ohne-spruenge')).toBe('L112-spruenge-in-der-tabelle')
+    expect(nextMainLevel('L112-spruenge-in-der-tabelle')).toBeUndefined()
     expect(pathOf('custom-1')).toBeUndefined()
   })
 

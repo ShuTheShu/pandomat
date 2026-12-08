@@ -3,7 +3,8 @@
 // beside the task and its guide, jumps without reading added in the table, removing a jump with the ε-NFA beside the task,
 // and „Mitlaufen“ (PD-085) with the whole run in the debugger's Lauf-Tabelle (PD-086). The new start
 // of path 3 (PD-091): the state table of an automaton with one next state per symbol with its guide,
-// and „Finde alle Läufe“ (PD-088).
+// and „Finde alle Läufe“ (PD-088). The gentler jump chapters (PD-092): following and playing a jump,
+// the state table with jumps, and the toggle of the Lauf-Tabelle in the control row of a DFA.
 import { expect, test, type Page } from '@playwright/test'
 import { axeViolations, clearDockEdge, guideStep } from './support'
 
@@ -252,4 +253,102 @@ test('removing a jump: the automaton with the jump stands beside the task, the g
   await expect(given.getByRole('complementary', { name: 'Neu: „Mit Zeichen“.' })).toHaveCount(0)
   await expect(guideStep(page)).toContainText('Nenne den ersten Zustand „A“.')
   await expectAccessible(page, 'removing a jump')
+})
+
+test('„Mitlaufen mit Sprung“: after every Lücke the jump puts the runs in B as well', async ({ page }) => {
+  await openLevel(page, 'L109-mitlaufen-mit-sprung')
+  const card = page.getByRole('region', { name: 'Mitlaufen', exact: true })
+  const open = () => card.getByRole('group', { name: /^Nach Zeichen/ })
+  const check = () => card.getByRole('button', { name: 'Prüfen' }).click()
+  const tick = async (names: readonly string[]) => {
+    for (const name of names) await open().getByRole('checkbox', { name, exact: true }).check()
+  }
+  // The start column is given: A and, by the jump, B.
+  await expect(card.getByRole('table')).toContainText('A, B')
+  // Forgetting the jump is named with the jump.
+  await tick(['A'])
+  await check()
+  await expect(card.getByRole('status')).toContainText('B fehlt')
+  await expectAccessible(page, 'follow along with a jump')
+  await tick(['B'])
+  await check()
+  await expect(card.getByRole('status')).toContainText('Stimmt.')
+  await tick(['A', 'B'])
+  await check()
+  await tick(['B'])
+  await check()
+  await card
+    .getByRole('group', { name: 'Sagt der Automat am Ende Ja?' })
+    .getByRole('radio', { name: 'Ja' })
+    .check()
+  await check()
+  await expect(card.getByRole('button', { name: 'Weiter mit dem nächsten Wort' })).toBeVisible()
+})
+
+test('„Wo springt der Lauf?“: the jump is a choice of „Selbst wählen“, also at the start', async ({
+  page,
+}) => {
+  const id = 'L110-wo-springt-der-lauf'
+  await openLevel(page, id, narrow(page) ? 'debugger' : 'task')
+  const debuggerRegion = page.getByRole('region', { name: 'Simulation und Debugger' })
+  const choice = debuggerRegion.getByRole('group', { name: 'Wähle, wie der Lauf weitergeht' })
+  await debuggerRegion.getByRole('button', { name: /Einzelschritt/ }).click()
+  await expect(choice.getByRole('button', { name: 'Weiter mit ungerade' })).toBeVisible()
+  await expectAccessible(page, 'a jump to choose')
+  // Jump at once: „nur Bambus“ reads both bamboos.
+  await choice.getByRole('button', { name: 'Sprung nach nur Bambus' }).click()
+  const step = debuggerRegion.getByRole('button', { name: /Einzelschritt/ })
+  for (let i = 0; i < 3 && (await step.isEnabled()); i++) await step.click()
+  await expect(page.getByText(/Dieser Lauf endet im Ja-Zustand nur Bambus – Ja!/).first()).toBeVisible()
+  if (narrow(page)) await openLevel(page, id, 'task')
+  const words = page.getByRole('list', { name: 'Beispielwörter' })
+  await expect(words.getByRole('button').first()).toContainText('1 von 3 Läufen gefunden')
+})
+
+test('the state table with jumps: the first row is the start with the targets of its jumps', async ({
+  page,
+}) => {
+  // Fifteen cells, five checks and an axe scan: slow in WebKit while the whole suite runs.
+  test.slow()
+  await openLevel(page, 'L112-spruenge-in-der-tabelle')
+  const card = page.getByRole('region', { name: 'Zustandstabelle' })
+  const cell = (row: string, symbol: string) => card.getByRole('group', { name: `Von ${row} mit ${symbol}` })
+  await expect(card.getByRole('group', { name: /^Zeile / })).toHaveCount(1)
+  const rows: [string, string[], string[], 'Ja' | 'Nein'][] = [
+    ['Start+nur Bambus+gerade', ['gerade'], ['nur Bambus', 'ungerade'], 'Ja'],
+    ['gerade', ['gerade'], ['ungerade'], 'Ja'],
+    ['nur Bambus+ungerade', ['ungerade'], ['nur Bambus', 'gerade'], 'Ja'],
+    ['ungerade', ['ungerade'], ['gerade'], 'Nein'],
+    ['nur Bambus+gerade', ['gerade'], ['nur Bambus', 'ungerade'], 'Ja'],
+  ]
+  for (const [row, gap, bamboo, yes] of rows) {
+    for (const name of gap) await cell(row, 'Lücke').getByRole('checkbox', { name, exact: true }).check()
+    for (const name of bamboo) await cell(row, 'Bambus').getByRole('checkbox', { name, exact: true }).check()
+    await card
+      .getByRole('group', { name: `Ist in ${row} ein Ja-Zustand?` })
+      .getByRole('radio', { name: yes })
+      .check()
+    await card.getByRole('button', { name: 'Prüfen' }).click()
+  }
+  const dialog = page.getByRole('dialog', { name: 'Du bist ein Panda-Meister!' })
+  await expect(dialog.or(page.getByRole('dialog', { name: 'Super, geschafft!' }))).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(card.getByRole('status')).toContainText('Die Tabelle ist fertig.')
+  await expectAccessible(page, 'state table with jumps')
+})
+
+test('one next state per symbol: „Lauf-Tabelle“ sits in the control row of the debugger', async ({
+  page,
+}) => {
+  await openLevel(page, 'L105-automat-aus-der-tabelle', narrow(page) ? 'debugger' : 'task')
+  const debuggerRegion = page.getByRole('region', { name: 'Simulation und Debugger' })
+  const toggle = debuggerRegion.getByRole('button', { name: 'Lauf-Tabelle' })
+  await expect(
+    debuggerRegion.locator('.debugger-bar').getByRole('button', { name: 'Lauf-Tabelle' }),
+  ).toBeVisible()
+  // Checked closed: open, the tall dock makes the verdict depend on where the page is scrolled.
+  await expectAccessible(page, 'Lauf-Tabelle in the control row')
+  await toggle.click()
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+  await expect(debuggerRegion.getByRole('table')).toBeVisible()
 })

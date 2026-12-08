@@ -637,7 +637,9 @@ describe('„Wie …?“ fits the task of paths 3 and 4 (PD-079, PD-081, PD-083)
   it.each([
     ['L65-gibt-es-einen-lauf', 'Wie verfolge ich die Läufe?', 'levelHelp.readRuns.split'],
     ['L67-in-welchen-zustaenden', 'Wie laufe ich mit?', 'levelHelp.follow.union'],
-    ['L82-wohin-ohne-lesen', 'Wie verfolge ich die Läufe?', 'levelHelp.readRuns.jumps'],
+    ['L82-wohin-ohne-lesen', 'Wie laufe ich mit?', 'levelHelp.readRuns.jumps'],
+    ['L109-mitlaufen-mit-sprung', 'Wie laufe ich mit?', 'levelHelp.readRuns.jumps'],
+    ['L112-spruenge-in-der-tabelle', 'Wie fülle ich die Zustandstabelle aus?', 'levelHelp.readRuns.jumps'],
     ['L102-die-zustandstabelle', 'Wie fülle ich die Zustandstabelle aus?', 'levelHelp.stateTable.union'],
     ['L87-bambus-dann-luecke', 'Wie lese ich ein Muster?', 'levelHelp.readPattern.end'],
     ['L90-klammern', 'Wie vergleiche ich zwei Muster?', 'levelHelp.comparePatterns.intro'],

@@ -945,8 +945,9 @@ button.palette-action[aria-pressed='true'] {
   margin-left: auto;
 }
 
-/* Narrow screens: „Mehr“ next to the buttons, then the status, then the speed. */
+/* Narrow screens: „Lauf-Tabelle“ and „Mehr“ next to the buttons, then the status, then the speed. */
 @media (max-width: 1023px) {
+  .debugger-run-table,
   .debugger-more {
     order: 1;
     padding-inline: var(--space-2);

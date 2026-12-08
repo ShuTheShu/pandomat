@@ -14500,11 +14500,100 @@
     {
       "format": "pandomat-level",
       "schemaVersion": 1,
+      "revision": 1,
+      "id": "L109-mitlaufen-mit-sprung",
+      "metadata": {
+        "title": "Mitlaufen mit Sprung",
+        "description": "Das ist ein Automat für „Erst Lücken, dann Bambus“. A springt nach B, ohne zu lesen. Darum ist er schon am Anfang in A und in B. Lauf mit und denk nach jedem Zeichen an den Sprung.",
+        "difficulty": 3,
+        "story": "Ich springe, ohne zu lesen. Sofort!",
+        "author": "Pandomat",
+        "tags": ["spruenge", "mitlaufen"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "nondeterminism": "jumps",
+        "runView": "all",
+        "words": [
+          {
+            "id": "w1",
+            "word": ["none", "none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": ["none", "pink", "none"],
+            "expected": "reject"
+          }
+        ]
+      },
+      "task": {
+        "type": "followRun",
+        "program": {
+          "kind": "acceptor",
+          "startStateId": "a",
+          "states": [
+            {
+              "id": "a",
+              "name": "A",
+              "selectedSensors": ["blossomKind"],
+              "accepting": true
+            },
+            {
+              "id": "b",
+              "name": "B",
+              "selectedSensors": ["blossomKind"],
+              "accepting": true
+            }
+          ],
+          "transitions": [
+            {
+              "id": "a0",
+              "from": "a",
+              "to": "a",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "a-b",
+              "from": "a",
+              "to": "b",
+              "conditions": {
+                "blossomKind": "any"
+              },
+              "actions": []
+            },
+            {
+              "id": "b1",
+              "from": "b",
+              "to": "b",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Ist der Automat in A, ist er durch den Sprung sofort auch in B.",
+        "A liest Lücke und bleibt in A. B liest Bambus und bleibt in B.",
+        "Nach einer Lücke ist er also in A und in B. Nach einem Bambus nur noch in B."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
       "id": "L78-erst-luecken-dann-bambus",
       "revision": 1,
       "metadata": {
         "title": "Erst Lücken, dann Bambus",
-        "description": "Dein Automat sagt Ja, wenn erst nur Lücken kommen und dann nur Bambus. Beide Teile dürfen leer sein. Neu: Ein Sprung wechselt den Zustand, ohne zu lesen. Bei „+ Regel“ heißt er „— ohne Lesen“.",
+        "description": "Baue den Automaten aus dem letzten Level nach: Er sagt Ja, wenn erst nur Lücken kommen und dann nur Bambus. Beide Teile dürfen leer sein. Den Sprung findest du bei „+ Regel“ unter „— ohne Lesen“.",
         "difficulty": 3,
         "story": "Ich springe weiter, ohne zu lesen!",
         "author": "Pandomat",
@@ -14888,6 +14977,129 @@
     {
       "format": "pandomat-level",
       "schemaVersion": 1,
+      "revision": 1,
+      "id": "L110-wo-springt-der-lauf",
+      "metadata": {
+        "title": "Wo springt der Lauf?",
+        "description": "Das ist ein Automat für „Erst das eine, dann das andere“. „gerade“ springt zu „nur Bambus“. Spiel mit „Selbst wählen“ jeden Lauf bis zum Ende. Jeder springt an einer anderen Stelle, oder gar nicht.",
+        "difficulty": 3,
+        "story": "Wo endet das erste Stück? Ich probiere jede Stelle!",
+        "author": "Pandomat",
+        "tags": ["spruenge", "laeufe"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "nondeterminism": "jumps",
+        "runView": "choose",
+        "words": [
+          {
+            "id": "w1",
+            "word": ["pink", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": ["none", "pink"],
+            "expected": "accept"
+          }
+        ]
+      },
+      "task": {
+        "type": "findRun",
+        "program": {
+          "kind": "acceptor",
+          "startStateId": "g",
+          "states": [
+            {
+              "id": "g",
+              "name": "gerade",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            },
+            {
+              "id": "u",
+              "name": "ungerade",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            },
+            {
+              "id": "n",
+              "name": "nur Bambus",
+              "selectedSensors": ["blossomKind"],
+              "accepting": true
+            }
+          ],
+          "transitions": [
+            {
+              "id": "g1",
+              "from": "g",
+              "to": "u",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "g0",
+              "from": "g",
+              "to": "g",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "u1",
+              "from": "u",
+              "to": "g",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "u0",
+              "from": "u",
+              "to": "u",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "n1",
+              "from": "n",
+              "to": "n",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "g-n",
+              "from": "g",
+              "to": "n",
+              "conditions": {
+                "blossomKind": "any"
+              },
+              "actions": []
+            }
+          ]
+        },
+        "all": true
+      },
+      "hints": [
+        "Der Sprung ist eine Wahl wie jede Regel. Nimm ihn einmal früh, einmal spät und einmal gar nicht.",
+        "Auch am Wortende darfst du noch springen. Oder du beendest den Lauf dort.",
+        "„Bambus, Bambus“ hat drei Läufe: Der Sprung kommt am Anfang, am Ende oder gar nicht."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
       "id": "L80-erst-das-eine-dann-das-andere",
       "revision": 1,
       "metadata": {
@@ -15142,14 +15354,14 @@
       "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L82-wohin-ohne-lesen",
-      "revision": 2,
+      "revision": 3,
       "metadata": {
         "title": "Wohin ohne Lesen?",
-        "description": "Das ist der Automat aus „Entweder – oder“. Sag vorher: In welchen Zuständen ist er, bevor er ein Zeichen liest? Und nach dem ersten Zeichen? Am Ende: Ja oder Nein?",
+        "description": "Das ist der Automat aus „Erst das eine, dann das andere“. Lauf mit: Trag nach jedem Zeichen alle Zustände ein. Erreicht ein Lauf „gerade“, springt er sofort weiter.",
         "difficulty": 3,
-        "story": "Ich springe schon, bevor ich lese.",
+        "story": "Ich springe nach jedem Zeichen, ohne zu lesen.",
         "author": "Pandomat",
-        "tags": ["spruenge", "vorhersage"]
+        "tags": ["spruenge", "mitlaufen"]
       },
       "mode": "acceptor",
       "testCases": [],
@@ -15166,20 +15378,26 @@
           },
           {
             "id": "w2",
-            "word": ["none", "pink"],
+            "word": ["pink", "none"],
             "expected": "reject"
           }
         ]
       },
       "task": {
-        "type": "predict",
+        "type": "followRun",
         "program": {
           "kind": "acceptor",
-          "startStateId": "s",
+          "startStateId": "g",
           "states": [
             {
-              "id": "s",
-              "name": "Start",
+              "id": "g",
+              "name": "gerade",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            },
+            {
+              "id": "u",
+              "name": "ungerade",
               "selectedSensors": ["blossomKind"],
               "accepting": false
             },
@@ -15188,30 +15406,9 @@
               "name": "nur Bambus",
               "selectedSensors": ["blossomKind"],
               "accepting": true
-            },
-            {
-              "id": "g",
-              "name": "gerade",
-              "selectedSensors": ["blossomKind"],
-              "accepting": true
-            },
-            {
-              "id": "u",
-              "name": "ungerade",
-              "selectedSensors": ["blossomKind"],
-              "accepting": false
             }
           ],
           "transitions": [
-            {
-              "id": "n1",
-              "from": "n",
-              "to": "n",
-              "conditions": {
-                "blossomKind": "pink"
-              },
-              "actions": ["move"]
-            },
             {
               "id": "g1",
               "from": "g",
@@ -15249,60 +15446,30 @@
               "actions": ["move"]
             },
             {
-              "id": "s-n",
-              "from": "s",
+              "id": "n1",
+              "from": "n",
               "to": "n",
               "conditions": {
-                "blossomKind": "any"
+                "blossomKind": "pink"
               },
-              "actions": []
+              "actions": ["move"]
             },
             {
-              "id": "s-g",
-              "from": "s",
-              "to": "g",
+              "id": "g-n",
+              "from": "g",
+              "to": "n",
               "conditions": {
                 "blossomKind": "any"
               },
               "actions": []
             }
           ]
-        },
-        "questions": [
-          {
-            "id": "s10",
-            "kind": "statesAfter",
-            "testCaseId": "w1",
-            "step": 0
-          },
-          {
-            "id": "s11",
-            "kind": "statesAfter",
-            "testCaseId": "w1",
-            "step": 1
-          },
-          {
-            "id": "v1",
-            "kind": "verdict",
-            "testCaseId": "w1"
-          },
-          {
-            "id": "s21",
-            "kind": "statesAfter",
-            "testCaseId": "w2",
-            "step": 1
-          },
-          {
-            "id": "v2",
-            "kind": "verdict",
-            "testCaseId": "w2"
-          }
-        ]
+        }
       },
       "hints": [
-        "Am Anfang folgt der Automat allen Sprüngen von „Start“. Start selbst hat keine Regel zum Lesen. Beim ersten Zeichen fällt er weg.",
+        "Ist „gerade“ dabei, ist auch „nur Bambus“ dabei. Denn „gerade“ springt dorthin.",
         "„nur Bambus“ hat keine Regel für Lücke. Nach einer Lücke fällt er weg.",
-        "„gerade“ und „ungerade“ wechseln bei jedem Bambus."
+        "„gerade“ und „ungerade“ wechseln bei jedem Bambus. Eine Lücke ändert nichts."
       ]
     },
     {
@@ -15547,11 +15714,328 @@
     {
       "format": "pandomat-level",
       "schemaVersion": 1,
-      "id": "L84-entweder-oder-ohne-spruenge",
       "revision": 1,
+      "id": "L111-regeln-wandern",
+      "metadata": {
+        "title": "Regeln wandern",
+        "description": "Neben der Aufgabe steht der Automat aus „Entweder – oder“, mit Sprüngen. Dein Automat ist derselbe, nur ohne Sprünge, und fast fertig. Start hat die Regel von „nur Bambus“ schon. Gib Start auch die Regeln von „gerade“.",
+        "difficulty": 3,
+        "story": "Springt Start zu „gerade“, darf Start alles, was „gerade“ darf.",
+        "author": "Pandomat",
+        "tags": ["spruenge"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "nondeterminism": "nextStates",
+        "given": {
+          "kind": "acceptor",
+          "startStateId": "s",
+          "states": [
+            {
+              "id": "s",
+              "name": "Start",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            },
+            {
+              "id": "n",
+              "name": "nur Bambus",
+              "selectedSensors": ["blossomKind"],
+              "accepting": true
+            },
+            {
+              "id": "g",
+              "name": "gerade",
+              "selectedSensors": ["blossomKind"],
+              "accepting": true
+            },
+            {
+              "id": "u",
+              "name": "ungerade",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            }
+          ],
+          "transitions": [
+            {
+              "id": "n1",
+              "from": "n",
+              "to": "n",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "g1",
+              "from": "g",
+              "to": "u",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "g0",
+              "from": "g",
+              "to": "g",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "u1",
+              "from": "u",
+              "to": "g",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "u0",
+              "from": "u",
+              "to": "u",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "s-n",
+              "from": "s",
+              "to": "n",
+              "conditions": {
+                "blossomKind": "any"
+              },
+              "actions": []
+            },
+            {
+              "id": "s-g",
+              "from": "s",
+              "to": "g",
+              "conditions": {
+                "blossomKind": "any"
+              },
+              "actions": []
+            }
+          ]
+        },
+        "words": [
+          {
+            "id": "w1",
+            "word": ["pink", "pink", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": [],
+            "expected": "accept"
+          },
+          {
+            "id": "w3",
+            "word": ["pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w4",
+            "word": ["none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w5",
+            "word": ["pink", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w6",
+            "word": ["none", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w7",
+            "word": ["pink", "none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w8",
+            "word": ["none", "pink", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w9",
+            "word": ["pink", "pink", "none", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w10",
+            "word": ["none", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w11",
+            "word": ["pink", "none", "none", "pink", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w12",
+            "word": ["pink", "pink", "pink", "pink", "pink"],
+            "expected": "accept"
+          }
+        ]
+      },
+      "start": {
+        "purpose": "complete",
+        "automaton": {
+          "kind": "acceptor",
+          "startStateId": "s",
+          "states": [
+            {
+              "id": "s",
+              "name": "Start",
+              "selectedSensors": ["blossomKind"],
+              "accepting": true
+            },
+            {
+              "id": "n",
+              "name": "nur Bambus",
+              "selectedSensors": ["blossomKind"],
+              "accepting": true
+            },
+            {
+              "id": "g",
+              "name": "gerade",
+              "selectedSensors": ["blossomKind"],
+              "accepting": true
+            },
+            {
+              "id": "u",
+              "name": "ungerade",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            }
+          ],
+          "transitions": [
+            {
+              "id": "sn",
+              "from": "s",
+              "to": "n",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "n1",
+              "from": "n",
+              "to": "n",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "g1",
+              "from": "g",
+              "to": "u",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "g0",
+              "from": "g",
+              "to": "g",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "u1",
+              "from": "u",
+              "to": "g",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "u0",
+              "from": "u",
+              "to": "u",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            }
+          ]
+        }
+      },
+      "locks": {
+        "lockedStates": ["n", "g", "u"],
+        "lockedRules": ["sn"]
+      },
+      "guide": {
+        "mode": "onRequest",
+        "steps": [
+          {
+            "text": "Start springt zu „{state2}“. Der bleibt bei Lücke bei sich. Wähle bei Lücke in {state0} „{state2}“.",
+            "target": {
+              "kind": "symbolTarget",
+              "state": 0,
+              "symbol": "none"
+            },
+            "done": {
+              "type": "symbolTarget",
+              "state": 0,
+              "symbol": "none",
+              "to": 2
+            }
+          },
+          {
+            "text": "„{state2}“ geht bei Bambus zu „{state3}“. Das darf Start auch. Klicke bei {state0} auf „+ Regel“, wähle Bambus und „{state3}“.",
+            "target": {
+              "kind": "addRule",
+              "state": 0
+            },
+            "done": {
+              "type": "rule",
+              "state": 0,
+              "read": "pink",
+              "to": 3
+            }
+          },
+          {
+            "text": "Teste deinen Automaten.",
+            "target": {
+              "kind": "testWorld"
+            },
+            "done": {
+              "type": "passed"
+            }
+          }
+        ]
+      },
+      "hints": [
+        "„gerade“ hat zwei Regeln: Lücke nach „gerade“ und Bambus nach „ungerade“.",
+        "Start bekommt beide Regeln: Lücke nach „gerade“ und Bambus nach „ungerade“.",
+        "Bei Bambus hat Start dann zwei Regeln. Das ist erlaubt: Der Automat darf raten."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "id": "L84-entweder-oder-ohne-spruenge",
+      "revision": 2,
       "metadata": {
         "title": "Entweder – oder ohne Sprünge",
-        "description": "Neben der Aufgabe steht der Automat aus „Entweder – oder“. Baue einen Automaten ohne Sprünge, der bei jedem Wort dasselbe sagt. Start darf alles, was die Zustände dürfen, zu denen er springt.",
+        "description": "Wieder der Automat aus „Entweder – oder“. Jetzt hat Start noch keine Regel. Gib ihm alle Regeln der Zustände, zu denen er springt. Ist einer davon ein Ja-Zustand, wird auch Start einer.",
         "difficulty": 4,
         "story": "Start bekommt die ersten Regeln von beiden Automaten.",
         "author": "Pandomat",
@@ -15725,19 +16209,7 @@
         "mode": "onRequest",
         "steps": [
           {
-            "text": "Fang mit dem Start an. Nenne den ersten Zustand „Start“.",
-            "target": {
-              "kind": "stateName",
-              "state": 0
-            },
-            "done": {
-              "type": "stateName",
-              "state": 0,
-              "name": "Start"
-            }
-          },
-          {
-            "text": "Start springt zu „nur Bambus“. Der geht bei Bambus zu sich selbst. Wähle bei Bambus in Start „+ Neuer Zustand“.",
+            "text": "Start springt zu „{state1}“. Der bleibt bei Bambus bei sich. Wähle bei Bambus in {state0} „{state1}“.",
             "target": {
               "kind": "symbolTarget",
               "state": 0,
@@ -15751,45 +16223,7 @@
             }
           },
           {
-            "text": "Nenne ihn „nur Bambus“.",
-            "target": {
-              "kind": "stateName",
-              "state": 1
-            },
-            "done": {
-              "type": "stateName",
-              "state": 1,
-              "name": "nur Bambus"
-            }
-          },
-          {
-            "text": "„nur Bambus“ bleibt bei Bambus bei sich. Wähle bei Bambus „nur Bambus“.",
-            "target": {
-              "kind": "symbolTarget",
-              "state": 1,
-              "symbol": "pink"
-            },
-            "done": {
-              "type": "symbolTarget",
-              "state": 1,
-              "symbol": "pink",
-              "to": 1
-            }
-          },
-          {
-            "text": "„nur Bambus“ sagt am Wortende Ja.",
-            "target": {
-              "kind": "endOfWord",
-              "state": 1
-            },
-            "done": {
-              "type": "accepting",
-              "state": 1,
-              "value": true
-            }
-          },
-          {
-            "text": "Start springt auch zu „gerade“. Der bleibt bei Lücke bei sich. Wähle bei Lücke in Start „+ Neuer Zustand“.",
+            "text": "Start springt auch zu „{state2}“. Der bleibt bei Lücke bei sich. Wähle bei Lücke in {state0} „{state2}“.",
             "target": {
               "kind": "symbolTarget",
               "state": 0,
@@ -15803,19 +16237,7 @@
             }
           },
           {
-            "text": "Nenne ihn „gerade“.",
-            "target": {
-              "kind": "stateName",
-              "state": 2
-            },
-            "done": {
-              "type": "stateName",
-              "state": 2,
-              "name": "gerade"
-            }
-          },
-          {
-            "text": "„gerade“ geht bei Bambus zu „ungerade“. Das darf Start auch. Klicke bei Start auf „+ Regel“, wähle Bambus und „+ Neuer Zustand“.",
+            "text": "„{state2}“ geht bei Bambus zu „{state3}“. Das darf Start auch. Klicke bei {state0} auf „+ Regel“, wähle Bambus und „{state3}“.",
             "target": {
               "kind": "addRule",
               "state": 0
@@ -15828,87 +16250,7 @@
             }
           },
           {
-            "text": "Nenne ihn „ungerade“.",
-            "target": {
-              "kind": "stateName",
-              "state": 3
-            },
-            "done": {
-              "type": "stateName",
-              "state": 3,
-              "name": "ungerade"
-            }
-          },
-          {
-            "text": "„gerade“ bleibt bei Lücke bei sich. Wähle bei Lücke „gerade“.",
-            "target": {
-              "kind": "symbolTarget",
-              "state": 2,
-              "symbol": "none"
-            },
-            "done": {
-              "type": "symbolTarget",
-              "state": 2,
-              "symbol": "none",
-              "to": 2
-            }
-          },
-          {
-            "text": "„gerade“ geht bei Bambus zu „ungerade“. Wähle bei Bambus „ungerade“.",
-            "target": {
-              "kind": "symbolTarget",
-              "state": 2,
-              "symbol": "pink"
-            },
-            "done": {
-              "type": "symbolTarget",
-              "state": 2,
-              "symbol": "pink",
-              "to": 3
-            }
-          },
-          {
-            "text": "„gerade“ sagt am Wortende Ja.",
-            "target": {
-              "kind": "endOfWord",
-              "state": 2
-            },
-            "done": {
-              "type": "accepting",
-              "state": 2,
-              "value": true
-            }
-          },
-          {
-            "text": "„ungerade“ bleibt bei Lücke bei sich. Wähle bei Lücke „ungerade“.",
-            "target": {
-              "kind": "symbolTarget",
-              "state": 3,
-              "symbol": "none"
-            },
-            "done": {
-              "type": "symbolTarget",
-              "state": 3,
-              "symbol": "none",
-              "to": 3
-            }
-          },
-          {
-            "text": "„ungerade“ geht bei Bambus zu „gerade“. Wähle bei Bambus „gerade“.",
-            "target": {
-              "kind": "symbolTarget",
-              "state": 3,
-              "symbol": "pink"
-            },
-            "done": {
-              "type": "symbolTarget",
-              "state": 3,
-              "symbol": "pink",
-              "to": 2
-            }
-          },
-          {
-            "text": "Start springt zu Ja-Zuständen. Also wird Start selbst einer. Wähle bei Start am Wortende „Ja“.",
+            "text": "Start springt zu Ja-Zuständen. Also wird Start selbst einer. Wähle bei {state0} am Wortende „Ja“.",
             "target": {
               "kind": "endOfWord",
               "state": 0
@@ -15934,7 +16276,90 @@
         "Start springt zu „nur Bambus“ und zu „gerade“. Er bekommt die Regeln von beiden.",
         "Bei Bambus hat Start dann zwei Regeln: zu „nur Bambus“ und zu „ungerade“.",
         "Beide Ziele der Sprünge sind Ja-Zustände. Also wird auch Start ein Ja-Zustand."
-      ]
+      ],
+      "start": {
+        "purpose": "complete",
+        "automaton": {
+          "kind": "acceptor",
+          "startStateId": "s",
+          "states": [
+            {
+              "id": "s",
+              "name": "Start",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            },
+            {
+              "id": "n",
+              "name": "nur Bambus",
+              "selectedSensors": ["blossomKind"],
+              "accepting": true
+            },
+            {
+              "id": "g",
+              "name": "gerade",
+              "selectedSensors": ["blossomKind"],
+              "accepting": true
+            },
+            {
+              "id": "u",
+              "name": "ungerade",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            }
+          ],
+          "transitions": [
+            {
+              "id": "n1",
+              "from": "n",
+              "to": "n",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "g1",
+              "from": "g",
+              "to": "u",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "g0",
+              "from": "g",
+              "to": "g",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "u1",
+              "from": "u",
+              "to": "g",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "u0",
+              "from": "u",
+              "to": "u",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            }
+          ]
+        }
+      },
+      "locks": {
+        "lockedStates": ["n", "g", "u"]
+      }
     },
     {
       "format": "pandomat-level",
@@ -16107,11 +16532,137 @@
     {
       "format": "pandomat-level",
       "schemaVersion": 1,
+      "revision": 1,
+      "id": "L112-spruenge-in-der-tabelle",
+      "metadata": {
+        "title": "Sprünge in der Tabelle",
+        "description": "Wieder der Automat aus „Entweder – oder“. Fülle seine Zustandstabelle aus. Die erste Zeile ist der Start mit allen Zuständen, zu denen er springt. Nach jedem Zeichen nimmst du die Ziele der Sprünge dazu.",
+        "difficulty": 3,
+        "story": "Erst springen, dann die Zeile aufschreiben!",
+        "author": "Pandomat",
+        "tags": ["spruenge", "tabelle"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "nondeterminism": "jumps",
+        "runView": "all",
+        "words": []
+      },
+      "task": {
+        "type": "stateTable",
+        "program": {
+          "kind": "acceptor",
+          "startStateId": "s",
+          "states": [
+            {
+              "id": "s",
+              "name": "Start",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            },
+            {
+              "id": "n",
+              "name": "nur Bambus",
+              "selectedSensors": ["blossomKind"],
+              "accepting": true
+            },
+            {
+              "id": "g",
+              "name": "gerade",
+              "selectedSensors": ["blossomKind"],
+              "accepting": true
+            },
+            {
+              "id": "u",
+              "name": "ungerade",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            }
+          ],
+          "transitions": [
+            {
+              "id": "n1",
+              "from": "n",
+              "to": "n",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "g1",
+              "from": "g",
+              "to": "u",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "g0",
+              "from": "g",
+              "to": "g",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "u1",
+              "from": "u",
+              "to": "g",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "u0",
+              "from": "u",
+              "to": "u",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "s-n",
+              "from": "s",
+              "to": "n",
+              "conditions": {
+                "blossomKind": "any"
+              },
+              "actions": []
+            },
+            {
+              "id": "s-g",
+              "from": "s",
+              "to": "g",
+              "conditions": {
+                "blossomKind": "any"
+              },
+              "actions": []
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Die erste Zeile ist „Start+nur Bambus+gerade“. Start selbst liest kein Zeichen.",
+        "Von dort geht es mit Lücke nach „gerade“ und mit Bambus nach „nur Bambus+ungerade“.",
+        "Es gibt fünf Zeilen. Eine Zeile sagt Ja, wenn „nur Bambus“ oder „gerade“ darin ist."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
       "id": "L86-direkt-zum-dea",
       "revision": 1,
       "metadata": {
         "title": "Direkt zu einer Regel je Zeichen",
-        "description": "Neben der Aufgabe steht der Automat aus „Entweder – oder“, mit Sprüngen. Baue gleich einen Automaten mit nur einer Regel je Zeichen, der bei jedem Wort dasselbe sagt. Jede Zustandsmenge wird ein Zustand. Nimm immer alle Zustände dazu, die die Menge mit Sprüngen erreicht.",
+        "description": "Neben der Aufgabe steht der Automat aus „Entweder – oder“, mit Sprüngen. Baue gleich einen Automaten mit nur einer Regel je Zeichen, der bei jedem Wort dasselbe sagt. Jede Zeile deiner Zustandstabelle wird ein Zustand.",
         "difficulty": 4,
         "story": "Sprünge und Mengen auf einmal. Das ist die Meisterprüfung!",
         "author": "Pandomat",

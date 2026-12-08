@@ -57,9 +57,23 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | Path 3: „Mitlaufen“ and the whole run | Done (2026-12-08) for the web version; step 1 of 3 (state tables of DFAs, „Finde alle Läufe“, „Warum?“ questions, recap and a new first chapter follow) | Log "Path 3: follow along in the table of runs"; branch `feat/run-table-and-follow-along`; PD-085, PD-086, ADR-140 |
 | Path 3: DFA state table, „Finde alle Läufe“, „Warum?“, recap | Done (2026-12-08) for the web version; step 2 of 3 (the new first chapter and the levels that use the tools follow) | Log "Path 3: tools for a gentler start"; branch `feat/dfa-table-all-runs-why`; PD-087–PD-090, ADR-141–ADR-144 |
 | Path 3: a gentler start (new first chapter) | Done (2026-12-08) for the web version; step 3 of 3; the jump chapters and a test with lay people follow | Log "Path 3: a gentler start"; branch `feat/path3-gentle-content`; PD-091 |
+| Path 3: gentler jump chapters, „Lauf-Tabelle“ in the control row | Done (2026-12-08) for the web version; a test with lay people follows | Log "Path 3: gentler jumps"; branch `feat/path3-jumps-gentler`; PD-092 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-12-08 – Path 3: gentler jumps (PD-092)
+
+**Reason:** the owner's plan for the two jump chapters, approved together with the button move („Ja, beides“). Same tools as PD-085 to PD-091; no new task type.
+
+**What changed:**
+- **„Sprünge ohne Lesen“:** „Mitlaufen mit Sprung“ (L109) before L78 carries the jump's introduction, now with the game piece sentence and „Wozu Sprünge?“; L78 keeps a short lesson on „— ohne Lesen“. „Wo springt der Lauf?“ (L110, „Finde alle Läufe“ on the finished automaton of L80, two words with three runs each) before L80.
+- **„Sprünge entfernen“:** L82 becomes „Mitlaufen“ on the automaton of L80 (revision 3), whose jump comes back after reading; the „Warum?“ question of the plan does not fit a „Mitlaufen“ level and was left out. „Regeln wandern“ (L111, `complete` with locked parts, guide on request after the tutorial of L83); L84 starts with the parts given (revision 2, guide 16 → 5 steps, new reference). „Sprünge in der Tabelle“ (L112, state table of „Entweder – oder“, five rows) before L86, and now the last main level of path 3.
+- **Help:** „Wie laufe ich mit?“ and „Wie fülle ich die Zustandstabelle aus?“ add the jump sentence in levels with jumps.
+- **Debugger:** with one next state per symbol the „Lauf-Tabelle“ toggle (`RunTableToggle`) sits in the control row; `DebuggerPanel` keeps the open state, and the part below the bar is hidden while the table is closed. On phones the dock is one row shorter.
+- English overlays for every new or changed text; golden languages for L109–L111; path 3: 34 levels (28 main); all paths: 112 levels, 66 introductions.
+
+**Verification (Windows 11):** see the PR; typecheck, lint, prettier, `node tools/i18n-content.mjs`, unit tests, E2E in all projects, `visual` (64 passed, baselines unchanged) and `python tools/validate_bundle.py`. Screenshots recaptured and looked at (start page, learning path, level solved); the new levels and lessons looked at on phone and desktop.
 
 ### 2026-12-08 – Path 3: a gentler start (PD-091)
 

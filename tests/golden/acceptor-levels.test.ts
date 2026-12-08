@@ -25,6 +25,13 @@ const buildAcceptorLevels = acceptorLevels.filter((l) => taskType(l) === 'build'
 const wordLevels = acceptorLevels.filter((l) => (l.acceptor?.words.length ?? 0) > 0)
 const count = (w: Word, s: string) => w.filter((x) => x === s).length
 const secondLast = (w: Word) => w.length >= 2 && w.at(-2) === 'pink'
+/** „Erst Lücken, dann Bambus“: no Lücke after the first Bambus. */
+const lueckenDannBambus = (w: Word) =>
+  !w.slice(Math.max(0, w.indexOf('pink'))).includes('none') || !w.includes('pink')
+/** „Erst das eine, dann das andere“: an even number of Bambus, then only Bambus. */
+const hintereinander = (w: Word) =>
+  w.some((_, k) => count(w.slice(0, k), 'pink') % 2 === 0 && !w.slice(k).includes('none')) ||
+  count(w, 'pink') % 2 === 0
 const endsGapBamboo = (w: Word) => wordKey(w.slice(-2)) === 'none,pink'
 const gapsThenBamboo = (w: Word) =>
   !w.slice(Math.max(0, w.indexOf('pink'))).includes('none') || !w.includes('pink')
@@ -72,19 +79,18 @@ const LANGUAGES: Readonly<Record<string, (w: Word) => boolean>> = {
   'L75-selbst-umwandeln': (w) => wordKey(w.slice(-2)) === 'none,pink',
   'L76-die-leere-menge': (w) => w[0] === 'pink' && w.at(-1) === 'pink',
   'L77-acht-zustaende': (w) => w.length >= 3 && w.at(-3) === 'pink',
-  // Chapter „Sprünge ohne Lesen“: jumps glue automata together.
-  'L78-erst-luecken-dann-bambus': (w) =>
-    !w.slice(Math.max(0, w.indexOf('pink'))).includes('none') || !w.includes('pink'),
+  // Chapter „Sprünge ohne Lesen“: jumps glue automata together; first follow and play them (PD-092).
+  'L109-mitlaufen-mit-sprung': lueckenDannBambus,
+  'L78-erst-luecken-dann-bambus': lueckenDannBambus,
   'L79-entweder-oder': (w) => !w.includes('none') || count(w, 'pink') % 2 === 0,
-  'L80-erst-das-eine-dann-das-andere': (w) =>
-    w.some((_, k) => count(w.slice(0, k), 'pink') % 2 === 0 && !w.slice(k).includes('none')) ||
-    count(w, 'pink') % 2 === 0,
+  'L110-wo-springt-der-lauf': hintereinander,
+  'L80-erst-das-eine-dann-das-andere': hintereinander,
   'L81-immer-wieder-von-vorn': (w) =>
     w.length % 2 === 0 && w.every((s, i) => s === (i % 2 === 0 ? 'pink' : 'none')),
   // Chapter „Sprünge entfernen“: the languages of chapter 4, now without jumps.
-  'L82-wohin-ohne-lesen': (w) => !w.includes('none') || count(w, 'pink') % 2 === 0,
-  'L83-ohne-spruenge': (w) =>
-    !w.slice(Math.max(0, w.indexOf('pink'))).includes('none') || !w.includes('pink'),
+  'L82-wohin-ohne-lesen': hintereinander,
+  'L83-ohne-spruenge': lueckenDannBambus,
+  'L111-regeln-wandern': (w) => !w.includes('none') || count(w, 'pink') % 2 === 0,
   'L84-entweder-oder-ohne-spruenge': (w) => !w.includes('none') || count(w, 'pink') % 2 === 0,
   'L85-hintereinander-ohne-spruenge': (w) => count(w, 'pink') % 2 === 0 || w.at(-1) === 'pink',
   'L86-direkt-zum-dea': (w) => !w.includes('none') || count(w, 'pink') % 2 === 0,
@@ -252,7 +258,7 @@ describe('built-in acceptor levels', () => {
       'L43-eine-weisse-dabei',
       'L44-nach-weiss-kein-rosa',
       'L74-aus-mengen-werden-zustaende',
-      'L78-erst-luecken-dann-bambus',
+      'L109-mitlaufen-mit-sprung',
       'L86-direkt-zum-dea',
       'L97-ein-baustein-pro-zeichen',
     ])

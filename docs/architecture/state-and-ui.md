@@ -198,7 +198,10 @@ The world pane gets `haltMood` from `LevelStage`, so the panda is sad after a mi
 For every acceptor (PD-086, [ADR-140](../decisions/ADR-140-follow-run-task.md)) the dock adds
 [`RunsControls.tsx`](../../src/ui/simulation/RunsControls.tsx) with the
 [`RunTable.tsx`](../../src/ui/simulation/RunTable.tsx): one row with one next state per symbol,
-and „Ganzer Lauf“, which shows the whole word and makes the column headings call `seek`. For a
+and „Ganzer Lauf“, which shows the whole word and makes the column headings call `seek`. The
+debugger keeps whether the table is open: with one next state per symbol its toggle
+(`RunTableToggle`) sits in the control row, and the part below the bar stays hidden until the
+table opens (PD-092); with several runs the toggle stays next to the view switch. For a
 nondeterministic acceptor (PD-079, [ADR-135](../decisions/ADR-135-nondeterministic-acceptors.md))
 it also has the switch „Selbst wählen“ / „Alle Läufe“ (`setRunView` starts over), the step log and
 the choice card that passes the learner's choice to `choose` – the engine waits in

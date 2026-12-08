@@ -1871,33 +1871,77 @@
     "text": "The empty set becomes a state like any other: a trap. The trap stays with itself at every symbol and says No at the end of the word.",
     "source": "0516c53f"
   },
-  "lessons/L78-erst-luecken-dann-bambus/title": {
+  "lessons/L109-mitlaufen-mit-sprung/title": {
     "text": "On without reading",
     "source": "475c21e1"
   },
-  "lessons/L78-erst-luecken-dann-bambus/lead": {
+  "lessons/L109-mitlaufen-mit-sprung/lead": {
     "text": "So far every rule reads a symbol. A jump reads none.",
     "source": "f14a9772"
   },
-  "lessons/L78-erst-luecken-dann-bambus/sections/0/heading": {
+  "lessons/L109-mitlaufen-mit-sprung/sections/0/heading": {
     "text": "The jump",
     "source": "f92410f1"
   },
-  "lessons/L78-erst-luecken-dann-bambus/sections/0/paragraphs/0": {
+  "lessons/L109-mitlaufen-mit-sprung/sections/0/paragraphs/0": {
     "text": "A jump is a rule without “Forward”. The automaton switches the state, and the panda stays where it is.",
     "source": "fae5db5d"
   },
-  "lessons/L78-erst-luecken-dann-bambus/sections/0/paragraphs/1": {
+  "lessons/L109-mitlaufen-mit-sprung/sections/0/paragraphs/1": {
     "text": "If A jumps to B, the automaton is in A and in B at once. A run may take the jump or not.",
     "source": "5ff51334"
   },
-  "lessons/L78-erst-luecken-dann-bambus/sections/0/paragraphs/2": {
-    "text": "In the table you choose “— without reading” at “+ Rule” for it. In the graph the arrow is dashed.",
-    "source": "e064b7a2"
+  "lessons/L109-mitlaufen-mit-sprung/sections/0/paragraphs/2": {
+    "text": "With the game stones: a jump adds a stone at once, without reading a symbol.",
+    "source": "a5b74ccb"
   },
-  "lessons/L78-erst-luecken-dann-bambus/sections/0/more/0": {
+  "lessons/L109-mitlaufen-mit-sprung/sections/0/figure/automaton/states/a/name": {
+    "text": "A",
+    "source": "c40bf6cc"
+  },
+  "lessons/L109-mitlaufen-mit-sprung/sections/0/figure/automaton/states/b/name": {
+    "text": "B",
+    "source": "c70bfb85"
+  },
+  "lessons/L109-mitlaufen-mit-sprung/sections/0/more/0": {
     "text": "Computer scientists write ε (epsilon) for a jump. An automaton with jumps they call ε-NFA.",
     "source": "32fd8b32"
+  },
+  "lessons/L109-mitlaufen-mit-sprung/sections/1/heading": {
+    "text": "What are jumps for?",
+    "source": "83693b20"
+  },
+  "lessons/L109-mitlaufen-mit-sprung/sections/1/paragraphs/0": {
+    "text": "With jumps you glue together automata you already know. The next levels show how.",
+    "source": "ad2dd0bc"
+  },
+  "lessons/L109-mitlaufen-mit-sprung/sections/1/paragraphs/1": {
+    "text": "In path 4 you build automata from patterns this way, block by block.",
+    "source": "0be42082"
+  },
+  "lessons/L109-mitlaufen-mit-sprung/sections/1/paragraphs/2": {
+    "text": "Every jump can be removed again. As with guessing, jumps make building easier. But an automaton without jumps can do the same.",
+    "source": "cb81a3db"
+  },
+  "lessons/L78-erst-luecken-dann-bambus/title": {
+    "text": "Building a jump",
+    "source": "26a0bbde"
+  },
+  "lessons/L78-erst-luecken-dann-bambus/lead": {
+    "text": "Now you build the automaton with the jump yourself.",
+    "source": "e1a988c1"
+  },
+  "lessons/L78-erst-luecken-dann-bambus/sections/0/heading": {
+    "text": "“— without reading”",
+    "source": "42847314"
+  },
+  "lessons/L78-erst-luecken-dann-bambus/sections/0/paragraphs/0": {
+    "text": "In the table you choose “— without reading” at “+ Rule”. Then you choose the state the jump leads to.",
+    "source": "e2879ebb"
+  },
+  "lessons/L78-erst-luecken-dann-bambus/sections/0/paragraphs/1": {
+    "text": "In the graph the arrow of a jump is dashed.",
+    "source": "9401d305"
   },
   "lessons/L79-entweder-oder/title": {
     "text": "Two automata, one start",
@@ -1918,6 +1962,30 @@
   "lessons/L79-entweder-oder/sections/0/paragraphs/1": {
     "text": "If one of them says Yes at the end of the word, there is a run to Yes. Then the whole automaton says Yes.",
     "source": "54c53182"
+  },
+  "lessons/L110-wo-springt-der-lauf/title": {
+    "text": "Every place a run",
+    "source": "1a71d778"
+  },
+  "lessons/L110-wo-springt-der-lauf/lead": {
+    "text": "An automaton for two pieces one after the other: first an even number of bamboos, then only bamboo.",
+    "source": "f429c2ae"
+  },
+  "lessons/L110-wo-springt-der-lauf/sections/0/heading": {
+    "text": "When does the run jump?",
+    "source": "fb82ad1c"
+  },
+  "lessons/L110-wo-springt-der-lauf/sections/0/paragraphs/0": {
+    "text": "“even” and “odd” read the first piece. “only bamboo” reads the second.",
+    "source": "a0bd70a4"
+  },
+  "lessons/L110-wo-springt-der-lauf/sections/0/paragraphs/1": {
+    "text": "In between, “even” jumps to “only bamboo”. A run may jump at every place where it is in “even”.",
+    "source": "e7c3b761"
+  },
+  "lessons/L110-wo-springt-der-lauf/sections/0/paragraphs/2": {
+    "text": "So there is a run for every place, and one without a jump too. Play them all.",
+    "source": "70d08e48"
   },
   "lessons/L80-erst-das-eine-dann-das-andere/title": {
     "text": "One after the other",
@@ -1940,28 +2008,28 @@
     "source": "726b8eff"
   },
   "lessons/L82-wohin-ohne-lesen/title": {
-    "text": "Jumps first",
-    "source": "3bc311db"
+    "text": "Jumping after every symbol",
+    "source": "2ffce038"
   },
   "lessons/L82-wohin-ohne-lesen/lead": {
-    "text": "Before the automaton reads a symbol, it already follows all jumps.",
-    "source": "f8907cb1"
+    "text": "After every symbol the automaton follows all jumps at once.",
+    "source": "6a2370de"
   },
   "lessons/L82-wohin-ohne-lesen/sections/0/heading": {
     "text": "Where to without reading?",
     "source": "148a55ec"
   },
   "lessons/L82-wohin-ohne-lesen/sections/0/paragraphs/0": {
-    "text": "The automaton from “Either – or” starts in “Start”. From there it jumps to “only bamboo” and to “even”.",
-    "source": "135ab9f3"
+    "text": "The automaton from “First one, then the other” starts in “even”. “even” jumps to “only bamboo”.",
+    "source": "96e9e82c"
   },
   "lessons/L82-wohin-ohne-lesen/sections/0/paragraphs/1": {
-    "text": "So already at the start it is in three states: Start, only bamboo and even. Start itself reads no symbol: after the first symbol it is no longer there.",
-    "source": "2b048163"
+    "text": "So already at the start it is in “even” and in “only bamboo”.",
+    "source": "4bf2de09"
   },
   "lessons/L82-wohin-ohne-lesen/sections/0/paragraphs/2": {
-    "text": "After every symbol it follows all jumps again, in the same step.",
-    "source": "be50b1ae"
+    "text": "If a run gets to “even” again after a symbol, it jumps on at once. Then “only bamboo” is there again too.",
+    "source": "976c5f03"
   },
   "lessons/L83-ohne-spruenge/title": {
     "text": "Leaving the jump out",
@@ -1991,6 +2059,30 @@
     "text": "Computer scientists call this removing the ε-transitions. The ε-NFA becomes an NFA.",
     "source": "f03e69a2"
   },
+  "lessons/L111-regeln-wandern/title": {
+    "text": "Two targets, all rules",
+    "source": "b3f1f584"
+  },
+  "lessons/L111-regeln-wandern/lead": {
+    "text": "If a state jumps to two states, it gets the rules of both.",
+    "source": "a50a0335"
+  },
+  "lessons/L111-regeln-wandern/sections/0/heading": {
+    "text": "Start in “Either – or”",
+    "source": "f64a121c"
+  },
+  "lessons/L111-regeln-wandern/sections/0/paragraphs/0": {
+    "text": "Start jumps to “only bamboo” and to “even”. So Start may do everything these two may do.",
+    "source": "e6c755ce"
+  },
+  "lessons/L111-regeln-wandern/sections/0/paragraphs/1": {
+    "text": "From “only bamboo” it gets: bamboo to “only bamboo”. From “even”: gap to “even” and bamboo to “odd”.",
+    "source": "aed971b2"
+  },
+  "lessons/L111-regeln-wandern/sections/0/paragraphs/2": {
+    "text": "For bamboo Start then has two rules. That is allowed: an automaton may guess.",
+    "source": "54301f62"
+  },
   "lessons/L85-hintereinander-ohne-spruenge/title": {
     "text": "A yes state moves",
     "source": "fc0c72a9"
@@ -2011,6 +2103,34 @@
     "text": "So “even” becomes a yes state. That is how the Yes moves forward over the jump.",
     "source": "2e9411fb"
   },
+  "lessons/L112-spruenge-in-der-tabelle/title": {
+    "text": "The table with jumps",
+    "source": "20976c53"
+  },
+  "lessons/L112-spruenge-in-der-tabelle/lead": {
+    "text": "You know the state table. With jumps one step is added.",
+    "source": "fe8239e4"
+  },
+  "lessons/L112-spruenge-in-der-tabelle/sections/0/heading": {
+    "text": "Jump first, then fill in",
+    "source": "09aee45f"
+  },
+  "lessons/L112-spruenge-in-der-tabelle/sections/0/paragraphs/0": {
+    "text": "The first row is the start with all states it jumps to.",
+    "source": "48ce5098"
+  },
+  "lessons/L112-spruenge-in-der-tabelle/sections/0/paragraphs/1": {
+    "text": "After every symbol you add the targets of the jumps. Only then is the set complete.",
+    "source": "6c815604"
+  },
+  "lessons/L112-spruenge-in-der-tabelle/sections/0/paragraphs/2": {
+    "text": "If a yes state is in the set, the row says Yes.",
+    "source": "4b1f7c81"
+  },
+  "lessons/L112-spruenge-in-der-tabelle/sections/0/more/0": {
+    "text": "With the game stones: first all stones move. Then every jump adds a stone at once.",
+    "source": "ca1e6c83"
+  },
   "lessons/L86-direkt-zum-dea/title": {
     "text": "Both at once",
     "source": "16afcad1"
@@ -2020,16 +2140,16 @@
     "source": "87bb0baf"
   },
   "lessons/L86-direkt-zum-dea/sections/0/heading": {
-    "text": "Sets with jumps",
-    "source": "d89e007e"
+    "text": "Building from the table",
+    "source": "47816219"
   },
   "lessons/L86-direkt-zum-dea/sections/0/paragraphs/0": {
     "text": "You can also get straight to an automaton with one rule per symbol.",
     "source": "8cee1482"
   },
   "lessons/L86-direkt-zum-dea/sections/0/paragraphs/1": {
-    "text": "Each set of states becomes a state. Always add all states the set reaches by jumps.",
-    "source": "71e34bcc"
+    "text": "Each row of your state table becomes a state. It says Yes if its row says Yes.",
+    "source": "d2b226b7"
   },
   "lessons/L86-direkt-zum-dea/sections/0/more/0": {
     "text": "That is how an ε-NFA becomes a DFA directly. NFA, ε-NFA and DFA are equally powerful: they recognize the same languages.",

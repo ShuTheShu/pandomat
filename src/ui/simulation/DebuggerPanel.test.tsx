@@ -337,7 +337,7 @@ describe('DebuggerPanel: acceptor verdicts (PD-012, concept §3.4)', () => {
       automaton: () => automaton,
       acceptor: () => context,
     })
-    render(<DebuggerPanel simulation={simulation} program={program} />)
+    const { container } = render(<DebuggerPanel simulation={simulation} program={program} />)
     /** One step per symbol and one for the end of the word. */
     const runToEnd = () => {
       for (let i = 0; i <= word.length; i++) {
@@ -345,7 +345,7 @@ describe('DebuggerPanel: acceptor verdicts (PD-012, concept §3.4)', () => {
         fireEvent.click(control('Einzelschritt'))
       }
     }
-    return { runToEnd }
+    return { runToEnd, container }
   }
 
   it('an even word ends in the Ja-state „gerade“; the limit is the word length', () => {
@@ -377,6 +377,24 @@ describe('DebuggerPanel: acceptor verdicts (PD-012, concept §3.4)', () => {
         .getAllByRole('row')
         .map((r) => r.textContent)
     expect(rows()).toEqual(['LaufStart1. Bambus2. Lücke3. Bambus', '1geradeungerade'])
+  })
+
+  it('one next state per symbol: „Lauf-Tabelle“ sits in the control row, with no row of its own (PD-092)', () => {
+    const { container } = acceptorBar(even, ['pink', 'none'], 'required')
+    const toggle = control('Lauf-Tabelle')
+    expect(toggle.closest('.debugger-bar')).not.toBeNull()
+    expect(container.querySelector('.runs-bar')).toBeNull()
+    // Closed, the part below the bar is hidden; open, it holds the table the toggle controls.
+    const below = container.querySelector('.runs-controls')
+    expect(below).not.toBeVisible()
+    fireEvent.click(toggle)
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    expect(below).toBeVisible()
+    const controlled = document.getElementById(toggle.getAttribute('aria-controls') ?? '')
+    if (controlled === null) throw new Error('no table')
+    expect(within(controlled).getByRole('table')).toBeInTheDocument()
+    fireEvent.click(toggle)
+    expect(screen.queryByRole('table')).toBeNull()
   })
 
   it('„Ganzer Lauf“ shows the whole word, marks the current column and jumps to a column (PD-086)', () => {
@@ -580,6 +598,13 @@ describe('DebuggerPanel: several runs (PD-079)', () => {
     fireEvent.click(control('Einzelschritt'))
     fireEvent.click(control('Einzelschritt'))
     expect(screen.getByText('Dieser Lauf endet im Ja-Zustand C – Ja! Lauf: A → B → C')).toBeInTheDocument()
+  })
+
+  it('several runs: „Lauf-Tabelle“ stays next to the view switch, not in the control row', () => {
+    severalBar(['pink', 'none'], 'choose')
+    const toggle = screen.getByRole('button', { name: 'Lauf-Tabelle' })
+    expect(toggle.closest('.debugger-bar')).toBeNull()
+    expect(toggle.closest('.runs-bar')).not.toBeNull()
   })
 
   it('the Lauf-Tabelle lists the tried runs and, in „Alle Läufe“, every run with the sets', () => {
