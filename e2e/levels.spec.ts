@@ -144,8 +144,8 @@ test('the learning path is a garden path map with chapters, branches and a sugge
   await expect(notice).toHaveCount(0)
   await expect(page.getByRole('heading', { level: 2, name: 'Pfad 3: Panda-Meister' })).toBeFocused()
   // Path 3 opens with the state table of an automaton without guessing (PD-091).
-  await expect(third.locator('.station:not(.is-lesson)')).toHaveCount(30)
-  await expect(third.locator('.station.is-lesson')).toHaveCount(21)
+  await expect(third.locator('.station:not(.is-lesson)')).toHaveCount(34)
+  await expect(third.locator('.station.is-lesson')).toHaveCount(25)
   await expect(third.getByRole('heading', { level: 3 }).first()).toHaveText('Kapitel 1 Die Zustandstabelle')
   await expect(station(page, 'Finde einen Lauf zum Ja')).toHaveAccessibleName(/^Level 3: Finde einen Lauf/)
   await expectAccessible(page, 'learn list, path 3')

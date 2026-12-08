@@ -181,6 +181,8 @@ function howtoTexts(level: Level, howto: Howto): readonly MessageKey[] {
         : [
             'levelHelp.stateTable.row',
             'levelHelp.stateTable.union',
+            // With jumps (PD-092) every set takes in the targets of its jumps.
+            ...(nondeterminism === 'jumps' ? (['levelHelp.readRuns.jumps'] as const) : []),
             'levelHelp.stateTable.end',
             'levelHelp.stateTable.check',
           ]
@@ -196,6 +198,7 @@ function howtoTexts(level: Level, howto: Howto): readonly MessageKey[] {
             'levelHelp.follow.column',
             'levelHelp.follow.rules',
             'levelHelp.follow.union',
+            ...(nondeterminism === 'jumps' ? (['levelHelp.readRuns.jumps'] as const) : []),
             'levelHelp.follow.end',
           ]
     case 'writePattern':

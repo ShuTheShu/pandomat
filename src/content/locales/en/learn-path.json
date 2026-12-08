@@ -232,8 +232,8 @@
     "source": "647b512e"
   },
   "chapters/spruenge-entfernen/recap/text": {
-    "text": "You look for every state a run reaches without reading. With them you build an automaton without jumps that says the same to every word.",
-    "source": "b1f39b5f"
+    "text": "If a state jumps, it gets the rules of its target. In the state table you add the targets of the jumps after every symbol.",
+    "source": "efbd5cd4"
   },
   "chapters/spruenge-entfernen/recap/example": {
     "text": "If A jumps to B without reading, the runs are in “A, B” right at the start.",

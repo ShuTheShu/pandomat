@@ -30,7 +30,7 @@ import {
 import { DIRECTION_KEYS } from '../world-editor/describe'
 import { symbolLabel, verdictLabel } from '../program/acceptor-labels'
 import { runsVerdictText, stateLineText } from './run-texts'
-import { RunsControls } from './RunsControls'
+import { RunsControls, RunTableToggle } from './RunsControls'
 import '../styles/acceptor.css'
 
 /** The verdict of an acceptor run in words (concept §3.4, PD-076, PD-079), with the reason. */
@@ -189,6 +189,9 @@ export function DebuggerPanel({
   const limitId = useId()
   const historyId = useId()
   const detailsId = useId()
+  const runTableId = useId()
+  // The Lauf-Tabelle stays open across runs; with one run its toggle sits in the bar (PD-092).
+  const [runTableOpen, setRunTableOpen] = useState(false)
   // Details (field, rule, sensors, history) wait behind „Mehr“, so the bar stays one row.
   const [expanded, setExpanded] = useState(false)
   const sim = () => simulation.getState()
@@ -326,6 +329,14 @@ export function DebuggerPanel({
             </>
           )}
         </div>
+        {acceptorRun && !severalRuns && (
+          <RunTableToggle
+            open={runTableOpen}
+            onOpen={setRunTableOpen}
+            tableId={runTableId}
+            className="debugger-run-table"
+          />
+        )}
         {snapshot !== undefined && (
           <button
             type="button"
@@ -348,6 +359,9 @@ export function DebuggerPanel({
           alphabet={context.alphabet}
           viewLocked={runViewLocked}
           severalRuns={severalRuns}
+          tableOpen={runTableOpen}
+          onTableOpen={setRunTableOpen}
+          tableId={runTableId}
         />
       )}
       {discarded && (

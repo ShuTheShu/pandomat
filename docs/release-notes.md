@@ -4,6 +4,14 @@ The app is in German and, since PD-066, in English. UI labels are quoted exactly
 
 ## Unreleased
 
+### Path 3: gentler jumps (2026-12-08)
+- **Follow a jump before you build one** (PD-092): „Mitlaufen mit Sprung“ opens „Sprünge ohne Lesen“. The introduction adds what jumps are for and that a jump puts a game piece down at once.
+- **„Wo springt der Lauf?“** (where does the run jump?): play every run of the automaton for two pieces one after the other – the jump comes early, late or not at all.
+- **„Wohin ohne Lesen?“ is now „Mitlaufen“** instead of a quiz.
+- **Smaller steps to remove jumps:** „Regeln wandern“ (rules move) is almost done, and „Entweder – oder ohne Sprünge“ starts with the parts given. „Sprünge in der Tabelle“ (jumps in the table) fills in a state table with jumps before the puzzle.
+- **„Lauf-Tabelle“ in the control row:** for automata with one next state per symbol the button sits next to the other debugger buttons, so the dock is one row shorter.
+- Path 3 now has 34 levels.
+
 ### Path 3: a gentler start (2026-12-08)
 - **New first chapter „Die Zustandstabelle“** (the state table, PD-091): first you follow the even/odd automaton in the Lauf-Tabelle („Mitlaufen“), then you fill in its state table – the guide does the first row with you. „Drei Tabellen“ explains rule table, Lauf-Tabelle and state table. A puzzle level builds an automaton from a given table.
 - **„Finde alle Läufe“** comes right after „Finde einen Lauf zum Ja“; **„Gibt es einen Lauf zum Ja?“** also asks „Warum?“.

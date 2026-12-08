@@ -72,7 +72,7 @@ describe('pattern levels speak of patterns (PD-081)', () => {
 
 describe('several runs have no „✕ Nein (sofort)“ (PD-079)', () => {
   it('back to several next states after a conversion says that a missing rule ends one run', () => {
-    render(<AcceptorNews level={level('L78-erst-luecken-dann-bambus')} />)
+    render(<AcceptorNews level={level('L109-mitlaufen-mit-sprung')} />)
     expect(screen.getByText(t('acceptor.news.runs'))).toBeInTheDocument()
     expect(screen.queryByText(/Nein \(sofort\)/)).toBeNull()
   })

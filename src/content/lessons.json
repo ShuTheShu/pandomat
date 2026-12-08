@@ -2307,7 +2307,7 @@
       ]
     },
     {
-      "levelId": "L78-erst-luecken-dann-bambus",
+      "levelId": "L109-mitlaufen-mit-sprung",
       "title": "Weiter, ohne zu lesen",
       "lead": "Bisher liest jede Regel ein Zeichen. Ein Sprung liest keins.",
       "sections": [
@@ -2317,10 +2317,83 @@
           "paragraphs": [
             "Ein Sprung ist eine Regel ohne „Vorwärts“. Der Automat wechselt den Zustand, und der Panda bleibt stehen.",
             "Springt A nach B, ist der Automat in A und in B zugleich. Ein Lauf darf den Sprung nehmen oder nicht.",
-            "In der Tabelle wählst du dafür bei „+ Regel“ „— ohne Lesen“. Im Graph ist der Pfeil gestrichelt."
+            "Mit den Spielsteinen: Ein Sprung stellt sofort einen Stein dazu, ohne ein Zeichen zu lesen."
           ],
+          "figure": {
+            "kind": "runTable",
+            "automaton": {
+              "kind": "acceptor",
+              "startStateId": "a",
+              "states": [
+                {
+                  "id": "a",
+                  "name": "A",
+                  "selectedSensors": ["blossomKind"],
+                  "accepting": true
+                },
+                {
+                  "id": "b",
+                  "name": "B",
+                  "selectedSensors": ["blossomKind"],
+                  "accepting": true
+                }
+              ],
+              "transitions": [
+                {
+                  "id": "a0",
+                  "from": "a",
+                  "to": "a",
+                  "conditions": {
+                    "blossomKind": "none"
+                  },
+                  "actions": ["move"]
+                },
+                {
+                  "id": "a-b",
+                  "from": "a",
+                  "to": "b",
+                  "conditions": {
+                    "blossomKind": "any"
+                  },
+                  "actions": []
+                },
+                {
+                  "id": "b1",
+                  "from": "b",
+                  "to": "b",
+                  "conditions": {
+                    "blossomKind": "pink"
+                  },
+                  "actions": ["move"]
+                }
+              ]
+            },
+            "word": ["none", "pink"]
+          },
           "more": [
             "Informatiker schreiben für einen Sprung ε (Epsilon). Einen Automaten mit Sprüngen nennen sie ε-NEA."
+          ]
+        },
+        {
+          "heading": "Wozu Sprünge?",
+          "paragraphs": [
+            "Mit Sprüngen klebst du Automaten zusammen, die du schon kennst. Das zeigen die nächsten Level.",
+            "In Pfad 4 baust du so Automaten aus Mustern, Baustein für Baustein.",
+            "Jeder Sprung lässt sich wieder entfernen. Wie beim Raten gilt: Sprünge machen das Bauen leichter. Ein Automat ohne Sprünge kann aber dasselbe."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L78-erst-luecken-dann-bambus",
+      "title": "Einen Sprung bauen",
+      "lead": "Jetzt baust du den Automaten mit dem Sprung selbst.",
+      "sections": [
+        {
+          "heading": "„— ohne Lesen“",
+          "paragraphs": [
+            "In der Tabelle wählst du bei „+ Regel“ „— ohne Lesen“. Dann wählst du den Zustand, zu dem der Sprung führt.",
+            "Im Graphen ist der Pfeil eines Sprungs gestrichelt."
           ]
         }
       ]
@@ -2340,6 +2413,28 @@
       ]
     },
     {
+      "levelId": "L110-wo-springt-der-lauf",
+      "title": "Jede Stelle ein Lauf",
+      "lead": "Ein Automat für zwei Stücke hintereinander: erst gerade viele Bambusse, dann nur Bambus.",
+      "sections": [
+        {
+          "heading": "Wann springt der Lauf?",
+          "paragraphs": [
+            "„gerade“ und „ungerade“ lesen das erste Stück. „nur Bambus“ liest das zweite.",
+            "Dazwischen springt „gerade“ zu „nur Bambus“. Ein Lauf darf an jeder Stelle springen, an der er in „gerade“ ist.",
+            "So gibt es für jede Stelle einen Lauf, auch einen ohne Sprung. Spiel sie alle."
+          ],
+          "figure": {
+            "kind": "beds",
+            "words": [
+              ["pink", "pink"],
+              ["none", "pink"]
+            ]
+          }
+        }
+      ]
+    },
+    {
       "levelId": "L80-erst-das-eine-dann-das-andere",
       "title": "Hintereinander",
       "lead": "Erst liest der eine Automat, dann der andere.",
@@ -2355,16 +2450,16 @@
     },
     {
       "levelId": "L82-wohin-ohne-lesen",
-      "title": "Sprünge zuerst",
-      "lead": "Bevor der Automat ein Zeichen liest, folgt er schon allen Sprüngen.",
+      "title": "Nach jedem Zeichen springen",
+      "lead": "Nach jedem Zeichen folgt der Automat sofort allen Sprüngen.",
       "sections": [
         {
           "heading": "Wohin ohne Lesen?",
           "terms": ["sprung"],
           "paragraphs": [
-            "Der Automat aus „Entweder – oder“ startet in „Start“. Von dort springt er zu „nur Bambus“ und zu „gerade“.",
-            "Also ist er schon am Anfang in drei Zuständen: Start, nur Bambus und gerade. Start selbst liest kein Zeichen: Nach dem ersten Zeichen ist er nicht mehr dabei.",
-            "Nach jedem Zeichen folgt er wieder allen Sprüngen, im selben Schritt."
+            "Der Automat aus „Erst das eine, dann das andere“ startet in „gerade“. „gerade“ springt zu „nur Bambus“.",
+            "Also ist er schon am Anfang in „gerade“ und in „nur Bambus“.",
+            "Kommt ein Lauf nach einem Zeichen wieder in „gerade“, springt er sofort weiter. Dann ist auch „nur Bambus“ wieder dabei."
           ]
         }
       ]
@@ -2386,6 +2481,21 @@
       ]
     },
     {
+      "levelId": "L111-regeln-wandern",
+      "title": "Zwei Ziele, alle Regeln",
+      "lead": "Springt ein Zustand zu zwei Zuständen, bekommt er die Regeln von beiden.",
+      "sections": [
+        {
+          "heading": "Start im „Entweder – oder“",
+          "paragraphs": [
+            "Start springt zu „nur Bambus“ und zu „gerade“. Also darf Start alles, was diese beiden dürfen.",
+            "Von „nur Bambus“ bekommt er: Bambus nach „nur Bambus“. Von „gerade“: Lücke nach „gerade“ und Bambus nach „ungerade“.",
+            "Bei Bambus hat Start dann zwei Regeln. Das ist erlaubt: Ein Automat darf raten."
+          ]
+        }
+      ]
+    },
+    {
       "levelId": "L85-hintereinander-ohne-spruenge",
       "title": "Ein Ja-Zustand wandert",
       "lead": "Beim Weglassen eines Sprungs kann ein Zustand Ja-Zustand werden.",
@@ -2400,15 +2510,33 @@
       ]
     },
     {
+      "levelId": "L112-spruenge-in-der-tabelle",
+      "title": "Die Tabelle mit Sprüngen",
+      "lead": "Die Zustandstabelle kennst du. Mit Sprüngen kommt ein Schritt dazu.",
+      "sections": [
+        {
+          "heading": "Erst springen, dann eintragen",
+          "paragraphs": [
+            "Die erste Zeile ist der Start mit allen Zuständen, zu denen er springt.",
+            "Nach jedem Zeichen nimmst du die Ziele der Sprünge dazu. Erst dann ist die Menge fertig.",
+            "Ist ein Ja-Zustand in der Menge, sagt die Zeile Ja."
+          ],
+          "more": [
+            "Mit den Spielsteinen: Erst ziehen alle Steine. Dann stellt jeder Sprung sofort einen Stein dazu."
+          ]
+        }
+      ]
+    },
+    {
       "levelId": "L86-direkt-zum-dea",
       "title": "Beides auf einmal",
       "lead": "Du kennst zwei Wege: Sprünge weglassen und Mengen zu Zuständen machen.",
       "sections": [
         {
-          "heading": "Mengen mit Sprüngen",
+          "heading": "Aus der Tabelle bauen",
           "paragraphs": [
             "Du kannst auch direkt zu einem Automaten mit einer Regel je Zeichen kommen.",
-            "Jede Zustandsmenge wird ein Zustand. Nimm dabei immer alle Zustände dazu, die die Menge mit Sprüngen erreicht."
+            "Jede Zeile deiner Zustandstabelle wird ein Zustand. Er sagt Ja, wenn seine Zeile Ja sagt."
           ],
           "more": [
             "So wird aus einem ε-NEA direkt ein DEA. NEA, ε-NEA und DEA sind gleich mächtig: Sie erkennen dieselben Sprachen."
