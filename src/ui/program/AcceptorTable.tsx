@@ -195,8 +195,15 @@ function RuleTargetSelect({
     ? t('acceptor.table.jumpFor', { state: state.name })
     : t('acceptor.table.cellFor', { symbol: symbolLabel(read, context.alphabet), state: state.name })
   const none = jump ? t('acceptor.table.noJump') : t('acceptor.table.noRun')
-  const editable = rule === undefined ? access.state(state.id, 'addRules') : access.rule(rule, 'targets')
-  const canClear = rule === undefined || access.rule(rule, 'removeRules')
+  // Jumps are a kind of change of their own (PD-096): a level may allow only them.
+  const editable = jump
+    ? rule === undefined
+      ? access.state(state.id, 'jumps')
+      : access.rule(rule, 'jumps')
+    : rule === undefined
+      ? access.state(state.id, 'addRules')
+      : access.rule(rule, 'targets')
+  const canClear = rule === undefined || access.rule(rule, jump ? 'jumps' : 'removeRules')
   if (!editable) {
     return (
       <ValueText
@@ -299,9 +306,13 @@ function EntryTarget(props: ControlProps & { readonly entry: RuleEntry; readonly
 function AddRule({ store, automaton, context, state, access }: ControlProps) {
   const [open, setOpen] = useState(false)
   const rules = rulesOf(context)
-  const reads: RuleRead[] = [...sensorRowOrder(context.alphabet), ...(rules.jumps ? (['jump'] as const) : [])]
+  // Reading rules need „Regeln hinzufügen“, jumps „Sprünge“ (PD-096).
+  const reads: RuleRead[] = [
+    ...(access.state(state.id, 'addRules') ? sensorRowOrder(context.alphabet) : []),
+    ...(rules.jumps && access.state(state.id, 'jumps') ? (['jump'] as const) : []),
+  ]
   const [chosen, setChosen] = useState<RuleRead | undefined>(undefined)
-  if (!rules.nextStates || !access.state(state.id, 'addRules')) return null
+  if (!rules.nextStates || reads.length === 0) return null
   const read = chosen !== undefined && reads.includes(chosen) ? chosen : (reads[0] ?? 'pink')
   const label = t('acceptor.table.addRuleFor', { state: state.name })
   if (!open) {

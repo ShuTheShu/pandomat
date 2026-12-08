@@ -1037,6 +1037,14 @@ On 2026-11-28 the project owner asked for a UX review with prototypes. The codin
 - **Texts follow the order:** the intro of the table, the guides of L104, L107, L74 and L75, hints and the short retellings name bamboo before gap.
 - Saved cells of a table whose rows moved are not shown again (new revisions of L102, L107 and L112).
 
+## PD-096 – „Entweder – oder“ allows only jumps
+
+*Decided on 2026-12-08 by the project owner („Können wir die Bambus -> x und Lücke -> x Regeln sperren und nur Sprünge zulassen? Zustand hinzufügen sollte auch gesperrt sein.“). Architecture: ADR-146.*
+
+- **A level can allow only jumps.** Locks get the kind „Sprünge“ (jumps): adding, deleting and retargeting jumps. Reading rules, new states and Ja/Nein stay locked.
+- **L79 „Entweder – oder“ and L80 „Erst das eine, dann das andere“** use it: the learner only adds jumps, so the two given automata cannot be bypassed with reading rules. The task says „Du darfst nur Sprünge ergänzen.“
+- **„Level erstellen“** offers „Sprünge“ among the allowed changes of acceptor levels with jumps.
+
 ## Non-goals for version 1
 
 No cloud synchronization, no multi-user account (local profiles without login per PD-014 are not accounts), no role management, no hidden exam tests, no automatic solvability search for custom levels, no bounded world edges.

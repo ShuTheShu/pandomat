@@ -901,15 +901,22 @@ def program_changes(start, current):
         out.append('targets automaton')
     rules_before = {t['id']: t for t in start['transitions']}
     rules_now = {t['id']: t for t in current['transitions']}
-    out += [f'addRules transition:{i}' for i in rules_now if i not in rules_before]
+    # An acceptor's jump is a kind of change of its own (PD-096).
+    acceptor = 'acceptor' in (start.get('kind'), current.get('kind'))
+
+    def jump_rule(t):
+        return acceptor and is_jump(t)
+    out += [f"{'jumps' if jump_rule(t) else 'addRules'} transition:{i}" for i, t in rules_now.items()
+            if i not in rules_before]
     for i, t in rules_before.items():
         n = rules_now.get(i)
+        removed = 'jumps' if jump_rule(t) else 'removeRules'
         if n is None:
-            out.append(f'removeRules transition:{i}')
+            out.append(f'{removed} transition:{i}')
             continue
         if n['from'] != t['from']:
             # A rule that moved to another state is a different rule: one change, nothing more.
-            out.append(f'removeRules transition:{i}')
+            out.append(f'{removed} transition:{i}')
             continue
         # Conditions on a sensor that was added or removed belong to the change of sensors.
         selected_before = before[t['from']]['selectedSensors'] if t['from'] in before else []
@@ -920,7 +927,7 @@ def program_changes(start, current):
         if t['actions'] != n['actions']:
             out.append(f'actions transition:{i}')
         if t['to'] != n['to']:
-            out.append(f'targets transition:{i}')
+            out.append(f"{'jumps' if jump_rule(t) and jump_rule(n) else 'targets'} transition:{i}")
     return out
 
 

@@ -15058,10 +15058,10 @@
       "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L79-entweder-oder",
-      "revision": 1,
+      "revision": 2,
       "metadata": {
         "title": "Entweder – oder",
-        "description": "Dein Automat sagt Ja, wenn im Beet nur Bambus wächst oder wenn gerade viele Bambusse wachsen. Beide Automaten kennst du schon, sie stehen im Programm. Ergänze den Start mit zwei Sprüngen.",
+        "description": "Dein Automat sagt Ja, wenn im Beet nur Bambus wächst oder wenn gerade viele Bambusse wachsen. Beide Automaten kennst du schon, sie stehen im Programm. Ergänze den Start mit zwei Sprüngen. Du darfst nur Sprünge ergänzen.",
         "difficulty": 4,
         "story": "Zwei Automaten, ein Start. Sagt einer Ja, reicht mir das.",
         "author": "Pandomat",
@@ -15217,6 +15217,7 @@
         }
       },
       "locks": {
+        "editable": ["jumps"],
         "lockedStates": ["n", "g", "u"]
       },
       "guide": {
@@ -15392,10 +15393,10 @@
       "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L80-erst-das-eine-dann-das-andere",
-      "revision": 1,
+      "revision": 2,
       "metadata": {
         "title": "Erst das eine, dann das andere",
-        "description": "Dein Automat sagt Ja, wenn das Wort aus zwei Stücken besteht. Erst kommt ein Stück mit gerade vielen Bambussen, dann ein Stück nur aus Bambus. Jedes Stück darf leer sein. Beide Automaten stehen im Programm. Ergänze einen Sprung vom ersten zum zweiten Automaten.",
+        "description": "Dein Automat sagt Ja, wenn das Wort aus zwei Stücken besteht. Erst kommt ein Stück mit gerade vielen Bambussen, dann ein Stück nur aus Bambus. Jedes Stück darf leer sein. Beide Automaten stehen im Programm. Ergänze einen Sprung vom ersten zum zweiten Automaten. Du darfst nur Sprünge ergänzen.",
         "difficulty": 4,
         "story": "Wo endet das erste Stück? Der Sprung probiert jede Stelle.",
         "author": "Pandomat",
@@ -15545,6 +15546,7 @@
         }
       },
       "locks": {
+        "editable": ["jumps"],
         "lockedStates": ["u", "n"]
       },
       "hints": [

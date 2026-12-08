@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  addAcceptorRule,
   addState,
   addTransition,
   createAcceptor,
@@ -145,6 +146,32 @@ describe('changes that touch more than one cell', () => {
     expect(locksRespected(acceptor, yes, { editable: ['accepting'] })).toEqual([])
     expect(locksRespected(acceptor, yes, { lockedStates: ['s1'] })).toEqual([
       expect.objectContaining({ target: { kind: 'state', id: 's1' }, params: { lock: 'state' } }),
+    ])
+  })
+})
+
+describe('jumps (PD-096)', () => {
+  const twoStates = edited(addState(createAcceptor('a', 'A', false), 'b', 'B'))
+  const withRule = edited(addAcceptorRule(twoStates, 'r', 'a', 'b', 'pink'))
+
+  it('counts adding, retargeting and removing a jump as a change of jumps', () => {
+    const jumped = edited(addAcceptorRule(withRule, 'j', 'a', 'b', 'jump'))
+    expect(programChanges(withRule, jumped)).toEqual([
+      { kind: 'jumps', target: { kind: 'transition', id: 'j' } },
+    ])
+    const retargeted = edited(setTransitionTarget(jumped, 'j', 'a'))
+    expect(programChanges(jumped, retargeted).map((c) => c.kind)).toEqual(['jumps'])
+    const removed = edited(removeTransition(jumped, 'j'))
+    expect(programChanges(jumped, removed).map((c) => c.kind)).toEqual(['jumps'])
+  })
+
+  it('allows only jumps with `editable: [jumps]`, and reading rules stay locked', () => {
+    const jumped = edited(addAcceptorRule(withRule, 'j', 'a', 'b', 'jump'))
+    expect(locksRespected(withRule, jumped, { editable: ['jumps'] })).toEqual([])
+    const read = edited(addAcceptorRule(withRule, 'r2', 'a', 'a', 'none'))
+    expect(codesOf(locksRespected(withRule, read, { editable: ['jumps'] }))).toEqual(['LOCKED_PART_CHANGED'])
+    expect(locksRespected(withRule, jumped, { editable: ['addRules', 'targets'] })).toEqual([
+      expect.objectContaining({ params: { lock: 'jumps' } }),
     ])
   })
 })

@@ -1741,7 +1741,8 @@
       "conditions": "conditions",
       "actions": "actions",
       "targets": "next states",
-      "accepting": "yes states"
+      "accepting": "yes states",
+      "jumps": "jumps"
     },
     "openPrevious": "To the level “{title}”",
     "restartExample": "Restart with the example program",

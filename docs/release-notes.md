@@ -4,6 +4,9 @@ The app is in German and, since PD-066, in English. UI labels are quoted exactly
 
 ## Unreleased
 
+### Path 3: clearer jumps (2026-12-08)
+- **Only jumps in „Entweder – oder“** (either – or, PD-096): there and in „Erst das eine, dann das andere“ you may only add jumps; reading rules, new states and Ja/Nein are locked. „Level erstellen“ offers „Sprünge“ (jumps) among the allowed changes.
+
 ### Path 3: one automaton, and tables before converting (2026-12-08)
 - **The same automaton throughout the chapter** (PD-093): „Alle Läufe auf einmal“ and „Mengen in der Tabelle“ now also use the automaton for „Das vorletzte Zeichen ist ein Bambus“ (A, B and C), instead of switching to a smaller one in between.
 - **„Mengen in der Tabelle“** fills in the first row of its state table with a guide; „Die Zustandstabelle“ is the same table on your own.

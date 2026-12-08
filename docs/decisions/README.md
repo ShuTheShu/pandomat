@@ -99,7 +99,7 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 093 | [Error boundary and start-up failure screen](ADR-093-error-boundary-and-start-failure-screen.md) | Accepted |
 | 094 | [Relative base path for the web build](ADR-094-relative-base-path.md) | Accepted |
 | 095 | [Identifiers never name members of `Object.prototype`](ADR-095-ids-never-name-object-prototype-members.md) | Accepted |
-| 096 | [Start programs and edit locks](ADR-096-start-programs-and-edit-locks.md) | Accepted |
+| 096 | [Start programs and edit locks](ADR-096-start-programs-and-edit-locks.md) | Accepted, amended by ADR-146 |
 | 097 | [Start from the program of a previous level](ADR-097-start-from-a-previous-level.md) | Accepted |
 | 098 | [Predictions with computed answers and proven cycles](ADR-098-predictions-with-computed-answers.md) | Accepted (amended by ADR-104 and ADR-143) |
 | 099 | [Equivalence check for two acceptors](ADR-099-acceptor-equivalence-check.md) | Accepted, amended by ADR-135 |
@@ -149,6 +149,7 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 143 | [„Warum Ja oder Nein?“ as a question kind with a computed reason](ADR-143-why-question.md) | Accepted |
 | 144 | [„Das kannst du jetzt“ as an optional recap of a chapter in `learn-path.json`](ADR-144-chapter-recap.md) | Accepted |
 | 145 | [State table columns in the order of the rule table, and table answers per revision](ADR-145-state-table-in-rule-order.md) | Accepted |
+| 146 | [Jumps as an edit kind of their own](ADR-146-jumps-as-an-edit-kind.md) | Accepted |
 
 ## How to write an ADR
 

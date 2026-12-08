@@ -222,6 +222,15 @@ describe('TaskEditor: locks of a start program (ADR-096)', () => {
     expect(state.level.locks).toEqual({ lockedStates: ['S0'] })
     fireEvent.click(screen.getByRole('checkbox', { name: 'Zustand „Laufen“ sperren' }))
     expect(state.level.locks?.lockedStates ?? []).toEqual([])
+    // „Sprünge“ is only offered where an automaton may jump (PD-096).
+    expect(screen.queryByRole('checkbox', { name: 'Sprünge' })).toBeNull()
+  })
+
+  it('an acceptor level with jumps can allow only jumps (PD-096)', () => {
+    const jumps = setTaskChoice(setNondeterminism(acceptorLevel, 'jumps'), 'complete', acceptor(false))
+    const state = renderLive(jumps)
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Sprünge' }))
+    expect(state.level.locks).toEqual({ editable: ['jumps'] })
   })
 })
 

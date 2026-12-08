@@ -1,6 +1,6 @@
 # ADR-096: Start programs and edit locks
 
-**Status:** Accepted (2026-11-26; decision of the project owner in PD-034, implementation details by the coding agent)  
+**Status:** Accepted (2026-11-26; decision of the project owner in PD-034, implementation details by the coding agent). Amended by [ADR-146](ADR-146-jumps-as-an-edit-kind.md) (edit kind `jumps`).  
 **Applies to:** Pandomat v1
 
 ## Context

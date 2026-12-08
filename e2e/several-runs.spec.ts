@@ -286,6 +286,9 @@ test('jumps without reading glue two automata to one start', async ({ page }) =>
   for (const target of ['nur Bambus', 'gerade']) {
     await page.getByRole('button', { name: 'Neue Regel in „Start“' }).click()
     const form = page.getByRole('group', { name: 'Neue Regel in „Start“' })
+    // Only jumps may be added (PD-096): no reading rule, no new state.
+    await expect(form.getByLabel('Liest').locator('option')).toHaveText(['— ohne Lesen'])
+    await expect(form.getByLabel('Folgezustand').locator('option', { hasText: 'Neuer Zustand' })).toHaveCount(0)
     await form.getByLabel('Liest').selectOption({ label: '— ohne Lesen' })
     await form.getByLabel('Folgezustand').selectOption({ label: target })
   }

@@ -136,7 +136,7 @@
       "properties": {
         "editable": {
           "type": "array",
-          "maxItems": 9,
+          "maxItems": 10,
           "uniqueItems": true,
           "items": {
             "enum": [
@@ -148,7 +148,8 @@
               "conditions",
               "actions",
               "targets",
-              "accepting"
+              "accepting",
+              "jumps"
             ]
           }
         },

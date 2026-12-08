@@ -1741,7 +1741,8 @@
       "conditions": "Bedingungen",
       "actions": "Aktionen",
       "targets": "Folgezustände",
-      "accepting": "Ja-Zustände"
+      "accepting": "Ja-Zustände",
+      "jumps": "Sprünge"
     },
     "openPrevious": "Zum Level „{title}“",
     "restartExample": "Mit dem Beispielprogramm neu beginnen",

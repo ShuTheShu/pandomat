@@ -79,6 +79,7 @@ const EDIT_KIND_TEXT = {
   actions: 'task.editKind.actions',
   targets: 'task.editKind.targets',
   accepting: 'task.editKind.accepting',
+  jumps: 'task.editKind.jumps',
 } as const satisfies Record<EditKind, MessageKey>
 
 const KIND_TEXT = {
@@ -396,24 +397,26 @@ function Locks({ level, set }: { readonly level: Level; readonly set: (fn: (l: L
     <>
       <fieldset className="field check-group">
         <legend>{t('levelEditor.task.editable')}</legend>
-        {EDIT_KINDS.map((kind) => (
-          <label key={kind} className="check-chip">
-            <input
-              type="checkbox"
-              checked={editable.includes(kind)}
-              onChange={(e) => {
-                const next = e.target.checked ? [...editable, kind] : editable.filter((k) => k !== kind)
-                const ordered = EDIT_KINDS.filter((k) => next.includes(k))
-                const rest = {
-                  ...(locks.lockedStates === undefined ? {} : { lockedStates: locks.lockedStates }),
-                  ...(locks.lockedRules === undefined ? {} : { lockedRules: locks.lockedRules }),
-                }
-                set((l) => setLocks(l, ordered.length === 0 ? rest : { ...rest, editable: ordered }))
-              }}
-            />
-            <span>{t(EDIT_KIND_TEXT[kind])}</span>
-          </label>
-        ))}
+        {EDIT_KINDS.filter((kind) => kind !== 'jumps' || level.acceptor?.nondeterminism === 'jumps').map(
+          (kind) => (
+            <label key={kind} className="check-chip">
+              <input
+                type="checkbox"
+                checked={editable.includes(kind)}
+                onChange={(e) => {
+                  const next = e.target.checked ? [...editable, kind] : editable.filter((k) => k !== kind)
+                  const ordered = EDIT_KINDS.filter((k) => next.includes(k))
+                  const rest = {
+                    ...(locks.lockedStates === undefined ? {} : { lockedStates: locks.lockedStates }),
+                    ...(locks.lockedRules === undefined ? {} : { lockedRules: locks.lockedRules }),
+                  }
+                  set((l) => setLocks(l, ordered.length === 0 ? rest : { ...rest, editable: ordered }))
+                }}
+              />
+              <span>{t(EDIT_KIND_TEXT[kind])}</span>
+            </label>
+          ),
+        )}
       </fieldset>
       {start !== undefined && (
         <fieldset className="field check-group">

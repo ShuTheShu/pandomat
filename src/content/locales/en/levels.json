@@ -3360,8 +3360,8 @@
     "source": "2e58e0b8"
   },
   "levels/L79-entweder-oder/metadata/description": {
-    "text": "Your automaton says Yes if only bamboo grows in the bed or if an even number of bamboos grows. You know both automata already; they are in the program. Complete the start with two jumps.",
-    "source": "09a4704b"
+    "text": "Your automaton says Yes if only bamboo grows in the bed or if an even number of bamboos grows. You know both automata already; they are in the program. Complete the start with two jumps. You may only add jumps.",
+    "source": "4378dcd1"
   },
   "levels/L79-entweder-oder/metadata/story": {
     "text": "Two automata, one start. If one of them says Yes, that is enough for me.",
@@ -3448,8 +3448,8 @@
     "source": "d143ad94"
   },
   "levels/L80-erst-das-eine-dann-das-andere/metadata/description": {
-    "text": "Your automaton says Yes if the word consists of two pieces. First comes a piece with an even number of bamboos, then a piece of bamboo only. Each piece may be empty. Both automata are in the program. Add a jump from the first automaton to the second.",
-    "source": "8d3cea18"
+    "text": "Your automaton says Yes if the word consists of two pieces. First comes a piece with an even number of bamboos, then a piece of bamboo only. Each piece may be empty. Both automata are in the program. Add a jump from the first automaton to the second. You may only add jumps.",
+    "source": "abb7227e"
   },
   "levels/L80-erst-das-eine-dann-das-andere/metadata/story": {
     "text": "Where does the first piece end? The jump tries every place.",

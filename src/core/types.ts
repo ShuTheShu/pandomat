@@ -227,6 +227,8 @@ export const EDIT_KINDS = [
   'actions',
   'targets',
   'accepting',
+  /** Jumps of an acceptor (PD-079): adding, removing and retargeting them (PD-096). */
+  'jumps',
 ] as const
 export type EditKind = (typeof EDIT_KINDS)[number]
 
