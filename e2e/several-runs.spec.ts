@@ -124,9 +124,14 @@ test('„Mitlaufen“: the learner fills in the Lauf-Tabelle column by column, t
   if (narrow(page)) await openLevel(page, 'L67-in-welchen-zustaenden', 'debugger')
   const debuggerRegion = page.getByRole('region', { name: 'Simulation und Debugger' })
   await debuggerRegion.getByRole('button', { name: 'Lauf-Tabelle' }).click()
-  await debuggerRegion.getByRole('checkbox', { name: 'Ganzer Lauf' }).check()
+  // By keyboard: on a phone the dock scrolls (at most 45vh), and with the fonts of the Linux runner
+  // „Ganzer Lauf“ sits at its lower edge, where a pointer hit test keeps meeting the edge (as with
+  // `clearDockEdge`). Users scroll the dock; the keys need no hit test.
+  const whole = debuggerRegion.getByRole('checkbox', { name: 'Ganzer Lauf' })
+  await whole.press('Space')
+  await expect(whole).toBeChecked()
   const current = debuggerRegion.locator('th[aria-current="step"]')
-  await debuggerRegion.getByRole('button', { name: 'Zu 2. Lücke springen' }).click()
+  await debuggerRegion.getByRole('button', { name: 'Zu 2. Lücke springen' }).press('Enter')
   await expect(current).toHaveText('2. Lücke')
   await expect(debuggerRegion.getByText(/bis Zeichen 2/)).toBeVisible()
 })
