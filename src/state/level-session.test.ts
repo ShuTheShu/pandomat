@@ -2,6 +2,7 @@
 // tests, acceptor words, given programs, the learner's own word and the shown world.
 import { describe, expect, it, vi } from 'vitest'
 import { wordWorld } from '../core/acceptor'
+import { wordRuns, type RunChoice } from '../core/run-entry'
 import type { Automaton, Level, TestCase, World } from '../core/types'
 import { createLevelLibrary } from './level-library'
 import {
@@ -395,36 +396,52 @@ describe('„Lauf finden“ (PD-079)', () => {
     task: { type: 'findRun', program: secondLast },
   })
 
-  it('a chosen run to Ja finds the word; a wrong guess or „Alle Läufe“ finds nothing', () => {
+  it('PD-097 a run to Ja written into the table finds the word; the debugger counts for nothing', () => {
+    const saved: Record<string, string>[] = []
     const { progress, library } = setup([findRun])
-    const session = createLevelSession(findRun.id, library, progress)
+    const session = createLevelSession(findRun.id, library, progress, {
+      onAnswersChange: (answers) => saved.push({ ...answers }),
+    })
+    const s = () => session.session.getState()
+    expect(debuggerHidden(findRun, s())).toBe(true)
+    // A run to Ja in the debugger is no longer a result.
     const sim = () => session.simulation.getState()
-    // The given program runs, starting in the level's view.
-    expect(sim().startView()).toBe('choose')
-    sim().choose('aB')
-    sim().stepForward()
-    expect(sim().run?.snapshot.verdict).toBe('reject')
-    expect(session.session.getState().foundRuns).toEqual([])
-    sim().reset()
     sim().choose('aBb')
     sim().stepForward()
-    expect(session.session.getState().foundRuns).toEqual(['w1'])
     expect(statusOf(progress.getState(), findRun.id, 1)).not.toBe('completed')
-    // „Alle Läufe“ says Ja, but the learner did not find the run.
-    session.session.getState().selectTestCase('w2')
-    sim().setRunView('all')
-    runToEnd(session)
-    expect(sim().run?.snapshot.verdict).toBe('accept')
-    expect(session.session.getState().foundRuns).toEqual(['w1'])
-    sim().setRunView('choose')
-    sim().choose('aB')
-    sim().choose('aBb')
-    sim().stepForward()
-    expect(session.session.getState().foundRuns).toEqual(['w1', 'w2'])
+    // A step the automaton cannot take is named and not written.
+    expect(s().chooseRunStep({ kind: 'read', to: 'C' })).toEqual({
+      kind: 'wrongTarget',
+      state: 'A',
+      symbol: 'pink',
+      to: 'C',
+    })
+    expect(s().answers).toEqual({})
+    // w1 „Bambus, Lücke“: A → B → C.
+    expect(s().chooseRunStep({ kind: 'read', to: 'B' })).toBeUndefined()
+    expect(s().chooseRunStep({ kind: 'read', to: 'C' })).toBeUndefined()
+    expect(s().answers).toEqual({ 'run-w1-1': 'A,B,C' })
+    expect(saved.at(-1)).toEqual({ 'run-w1-1': 'A,B,C' })
+    // A finished row takes no more steps.
+    expect(s().chooseRunStep({ kind: 'over' })).toBeUndefined()
+    expect(s().answers).toEqual({ 'run-w1-1': 'A,B,C' })
+    expect(statusOf(progress.getState(), findRun.id, 1)).not.toBe('completed')
+    // w2 „Bambus, Bambus, Lücke“: a way to Nein first, then one step back to the other rule.
+    s().selectTestCase('w2')
+    s().chooseRunStep({ kind: 'read', to: 'A' })
+    s().chooseRunStep({ kind: 'read', to: 'A' })
+    s().chooseRunStep({ kind: 'read', to: 'A' })
+    expect(s().answers['run-w2-1']).toBe('A,A,A,A')
+    s().runStepBack()
+    s().runStepBack()
+    expect(s().answers['run-w2-1']).toBe('A,A')
+    s().chooseRunStep({ kind: 'read', to: 'B' })
+    s().chooseRunStep({ kind: 'read', to: 'C' })
     expect(statusOf(progress.getState(), findRun.id, 1)).toBe('completed')
+    expect(debuggerHidden(findRun, s())).toBe(false)
   })
 
-  it('„Finde alle Läufe“ is done once every run of every word is played, also to Nein (PD-088)', () => {
+  it('PD-097 „Finde alle Läufe“ is done once every run of every word is a row, also to Nein', () => {
     const findAll: Level = {
       ...findRun,
       id: 'find-all',
@@ -436,25 +453,32 @@ describe('„Lauf finden“ (PD-079)', () => {
     }
     const { progress, library } = setup([findAll])
     const session = createLevelSession(findAll.id, library, progress)
-    const sim = () => session.simulation.getState()
-    /** Plays one run: the choices in order, then on to its end. */
-    const play = (...choices: string[]) => {
-      sim().reset()
-      for (const c of choices) sim().choose(c)
-      runToEnd(session)
+    const s = () => session.session.getState()
+    const write = (...choices: RunChoice[]) => {
+      for (const c of choices) expect(s().chooseRunStep(c)).toBeUndefined()
     }
+    const to = (state: string): RunChoice => ({ kind: 'read', to: state })
     // Three runs: A A A A (Nein), A A B C (Ja) and A B C, which is over at the Lücke.
-    play('aBb')
-    expect(sim().run?.snapshot.haltReason).toBe('runOver')
-    play('aB', 'aBb')
-    expect(sim().run?.snapshot.verdict).toBe('accept')
-    // A run to Ja alone does not find the word, and playing one again counts once.
-    play('aB', 'aBb')
-    expect(session.session.getState().foundRuns).toEqual([])
-    play('aB', 'aB')
-    expect(sim().run?.snapshot.verdict).toBe('reject')
-    expect(session.session.getState().foundRuns).toEqual(['w2'])
+    write(to('B'), to('C'))
+    expect(s().chooseRunStep({ kind: 'read', to: 'C' })).toEqual({
+      kind: 'noRule',
+      state: 'C',
+      symbol: 'none',
+    })
+    write({ kind: 'over' })
+    s().nextRun()
+    write(to('A'), to('B'), to('C'))
+    // The same run again does not count; a step back opens the row again.
+    s().nextRun()
+    write(to('A'), to('B'), to('C'))
+    expect(wordRuns(findAll, 'w2', s().answers).lastProblem).toEqual({ kind: 'again', row: 2 })
+    s().nextRun()
+    expect(s().answers['run-w2-4']).toBeUndefined()
+    s().runStepBack()
+    s().runStepBack()
+    write(to('A'), to('A'))
     expect(statusOf(progress.getState(), findAll.id, 1)).toBe('completed')
+    expect(s().answers).toEqual({ 'run-w2-1': 'A,B,C,!', 'run-w2-2': 'A,A,B,C', 'run-w2-3': 'A,A,A,A' })
   })
 
   it('„Was passiert?“ hides the debugger until „Prüfen“, unless the level lets the learner try the runs', () => {

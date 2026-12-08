@@ -1663,13 +1663,13 @@
       "same": "If you find none, think: do both describe the same words, just written differently?"
     },
     "findRun": {
-      "step": "Press “Single step”. If the state has several rules for the symbol, the debugger asks how to go on.",
-      "choose": "Choose a next state. Think first: which way can end in a yes state?",
+      "step": "Look at which state the run is in and which symbol comes next. Read off the automaton where its rules lead.",
+      "choose": "If the state has several rules for the symbol, you may choose. Think first: which way can end in a yes state?",
       "back": "If the run does not end in a yes state, go back to the last choice with “Step back”. Try the other way there.",
-      "done": "A word is found when your run reads the whole word and ends in a yes state.",
-      "all": "Play every run to its end. Runs to No count too, and so do runs that stop early.",
-      "backAll": "Go back to the last choice with “Step back”. Try the way you have not played yet there.",
-      "allDone": "The table of runs keeps count. A word is done when you have played each of its runs."
+      "done": "A word is done when your run reads the whole word and ends in a yes state.",
+      "all": "Each run is a row. Runs to No count too, and so do runs that stop early. If a state has no rule for the symbol, choose “Stops”.",
+      "backAll": "Once a row is done, “Next run” adds the next one. At a choice, take the way you have not written down yet.",
+      "allDone": "Below the table you see how many runs the word has. A word is done when every run has a row."
     },
     "stateTable": {
       "row": "Take a row. For every state of the set, look where its rules lead with the symbol.",
@@ -2035,6 +2035,49 @@
     "locked": "The debugger follows you: it always stands at the last right column. When you are done, you can use it freely.",
     "summaryDone": "Followed every word correctly.",
     "summaryOpen": "Not every word followed yet."
+  },
+  "findRun": {
+    "heading": "Write down a run",
+    "headingAll": "Write down every run",
+    "intro": "Write down a run that ends in a Yes state. Choose step by step where the run goes, and check each step.",
+    "introAll": "Write down every run of the word, also those to No and those that stop. Each run is a row.",
+    "where": "Run {n} is in {state}. The next symbol is {symbol}. How does it go on?",
+    "whereEnd": "Run {n} is in {state}. The word is read. Does the run still jump?",
+    "read": "Reads {symbol}, on to:",
+    "jump": "Jumps without reading to:",
+    "over": "Stops",
+    "end": "Run ends here",
+    "check": "Check",
+    "back": "Step back",
+    "nextRun": "Next run",
+    "nextWord": "On to the next word",
+    "right": "Right. On to the next step.",
+    "rowDone": "This run is done: {found} of {total} runs.",
+    "count": "{found} of {total} runs written down.",
+    "wordDone": "Found! This run ends in a Yes state.",
+    "wordDoneAll": "You wrote down every run of this word.",
+    "allDone": "You did every word.",
+    "chooseWord": "Choose an example word above.",
+    "noYes": "This run ends in {state}. {state} is not a Yes state. Go to a choice with “Step back” and take the other way.",
+    "overEarly": "This run stops before the word is read. Go to a choice with “Step back” and take the other way.",
+    "again": "You have this run already in row {n}. Go to a choice with “Step back” and take the other way.",
+    "locked": "You can use the debugger once you have written down all the runs.",
+    "outcome": {
+      "accept": "Yes",
+      "reject": "No",
+      "over": "stops"
+    },
+    "mistake": {
+      "noRule": "{state} has no rule for {symbol}.",
+      "wrongTarget": "{state} does not go to {to} with {symbol}.",
+      "wordRead": "The word is read already. The run reads nothing more.",
+      "noJump": "{state} does not jump to {to} here.",
+      "notOver": "{state} has a rule for {symbol}. The run does not stop here.",
+      "canJump": "{state} can still jump. The run does not stop here.",
+      "notEnd": "The word is not read yet."
+    },
+    "summaryDone": "Wrote down the run for every word.",
+    "summaryOpen": "Not every word done yet."
   },
   "mistake": {
     "missing": "{state} is missing: {from} goes to {state} with {symbol}.",

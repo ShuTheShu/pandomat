@@ -98,8 +98,8 @@ Binding mapping between the English terms used in the documentation, the German 
 | table of runs | Lauf-Tabelle | `RunTable`, `allRuns`, `triedRows` | one row per run, one column per symbol read; every acceptor has it, one row with one next state per symbol (PD-086) |
 | whole run | Ganzer Lauf | `RunTable` prop `whole`, `seek` | every column of the word at once, the current one marked; a column heading goes to its step (PD-086) |
 | follow along | Mitlaufen | task `followRun`, `follow-run.ts`, `FollowRunCard`, answer ids `f-{word}-{column}` / `f-{word}-end`, `showRuns` | the learner fills in the Lauf-Tabelle of a given acceptor one column at a time, then says Ja or Nein (PD-085) |
-| find a run | Lauf finden | `task.type: 'findRun'`, `foundRuns` | a chosen run to Ja per word (PD-079) |
-| find all runs | Finde alle Läufe | `findRun` with `all`, `playedRuns`, `allRunKeys` | every run of every word played with „Selbst wählen“, also to Nein (PD-088) |
+| find a run | Lauf finden | `task.type: 'findRun'`, `run-entry.ts`, `runRowId` | a run to Ja per word, written into a table step by step (PD-079, PD-097) |
+| find all runs | Finde alle Läufe | `findRun` with `all`, `wordRuns`, `runKeysOf` | every run of every word as a row of the table, also to Nein (PD-088, PD-097) |
 | why yes or no | Warum Ja oder Nein? | question kind `why`, `WHY_ANSWERS` (`someYes`, `everyYes`, `someNotYes`, `noneYes`) | the learner picks the reason of a verdict; only „Mindestens ein Lauf …“ and „Kein Lauf …“ are ever right (PD-089) |
 | chapter recap | Das kannst du jetzt | `Chapter.recap` (`text`, `example`), `chapterRecapAt`, `ChapterRecap` | what a chapter taught, in the completion dialog of its last main level and in the Lernbuch (PD-090) |
 | pattern | Muster („Regulärer Ausdruck“ only in „Mehr dazu“) | `pattern` (stored letters `L`, `B`, `W` and `\| * ( )`), `PatternNode`, `parsePattern`, `patternTokens` | a short description of a language for acceptors (PD-081, ADR-136) |

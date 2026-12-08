@@ -145,11 +145,12 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 139 | [A conversion is checked on the whole language](ADR-139-given-language-check.md) | Accepted |
 | 140 | [„Mitlaufen“ as a task type, and the Lauf-Tabelle for every acceptor](ADR-140-follow-run-task.md) | Accepted |
 | 141 | [The state table also for automata with one next state per symbol](ADR-141-state-table-of-a-dfa.md) | Accepted |
-| 142 | [„Finde alle Läufe“ as an option of „Lauf finden“](ADR-142-find-all-runs.md) | Accepted |
+| 142 | [„Finde alle Läufe“ as an option of „Lauf finden“](ADR-142-find-all-runs.md) | Accepted, amended by ADR-147 |
 | 143 | [„Warum Ja oder Nein?“ as a question kind with a computed reason](ADR-143-why-question.md) | Accepted |
 | 144 | [„Das kannst du jetzt“ as an optional recap of a chapter in `learn-path.json`](ADR-144-chapter-recap.md) | Accepted |
 | 145 | [State table columns in the order of the rule table, and table answers per revision](ADR-145-state-table-in-rule-order.md) | Accepted |
 | 146 | [Jumps as an edit kind of their own](ADR-146-jumps-as-an-edit-kind.md) | Accepted |
+| 147 | [„Lauf finden“ writes the runs into a table](ADR-147-runs-written-into-a-table.md) | Accepted |
 
 ## How to write an ADR
 

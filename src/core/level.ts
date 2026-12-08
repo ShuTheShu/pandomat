@@ -407,6 +407,14 @@ function taskDiagnostics(level: Level): Diagnostic[] {
       })
     )
       errors.push(mismatch('runCount'))
+    // The runs are written into a table by hand (PD-097): short words and few rows in all.
+    const rows = all
+      ? programErrors.length === 0
+        ? words.reduce((sum, w) => sum + runsOf(task.program, w.word, 0).count, 0)
+        : 0
+      : words.length
+    if (words.some((w) => w.word.length > FOLLOW_WORD_MAX) || rows > FOLLOW_ANSWERS_MAX)
+      errors.push(mismatch('tableSize'))
   }
   if (task?.type === 'followRun') {
     // „Mitlaufen“ (PD-085): an acceptor whose runs the debugger follows all at once, words that say

@@ -218,6 +218,11 @@ hidden until every word is done. The session's `checkFollow` stores the checked 
 runs are. `LevelPage` passes the hint arrows (`followHintIds`) and `pick` (a tap on a state ticks
 it in the open cell, `toggleFollowState`) to the graph through `ProgramPane`.
 
+„Lauf finden“ ([`FindRun.tsx`](../../src/ui/learn/FindRun.tsx), PD-097, ADR-147) keeps the dock
+hidden as well until every word is done. The card holds the chosen step and the last mistake as
+local state; the session's `chooseRunStep`, `runStepBack` and `nextRun` change the rows in
+`answers`, which are saved at once. A run played in the debugger is never a result.
+
 ## Navigation
 
 There is no router library ([ADR-024](../decisions/ADR-024-navigation-without-router.md)). The route

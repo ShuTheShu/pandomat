@@ -510,7 +510,13 @@ function LevelWorkspace({
           />
           {runLocked ? (
             <p className="notice">
-              {t(taskType(level) === 'followRun' ? 'follow.locked' : 'question.runLocked')}
+              {t(
+                taskType(level) === 'followRun'
+                  ? 'follow.locked'
+                  : taskType(level) === 'findRun'
+                    ? 'findRun.locked'
+                    : 'question.runLocked',
+              )}
             </p>
           ) : (
             <DebuggerPanel

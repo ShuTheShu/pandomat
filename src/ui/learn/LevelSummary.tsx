@@ -4,6 +4,7 @@ import { acceptorContextOf, levelRequirements, testCasesOf } from '../../core/le
 import { levelMode, taskType, type Level } from '../../core/types'
 import { openCasesOf } from '../../core/automaton'
 import { followDone } from '../../core/follow-run'
+import { findRunDone } from '../../core/run-entry'
 import { stateTable, tableProgress } from '../../core/state-table'
 import { t } from '../../i18n'
 import {
@@ -54,6 +55,7 @@ export function LevelSummary({ level, builtIn, session, program, simulation, onR
   const distinguished = useLevelSession(session, (s) => s.distinguishResult?.result.correct === true)
   const tableChecked = useLevelSession(session, (s) => s.tableChecked)
   const followChecked = useLevelSession(session, (s) => s.followChecked)
+  const answers = useLevelSession(session, (s) => s.answers)
   const worldResults = useLevelSession(session, (s) => s.worldResults)
   const completed = useProgress((s) => statusOf(s, level.id, level.revision) === 'completed')
   const library = useLevelLibrary((s) => s)
@@ -76,11 +78,13 @@ export function LevelSummary({ level, builtIn, session, program, simulation, onR
   const tableDone = table !== undefined && tableProgress(table, tableChecked).complete
   // „Mitlaufen“ counts as one answer too: done once every word is (PD-085).
   const followed = followDone(level, followChecked)
+  // „Lauf finden“ as well: done once every word has its run, or all its runs (PD-097).
+  const found = findRunDone(level, answers)
   // Predict levels count right answers, distinguish levels the one answer (PD-034).
   const total =
     type === 'predict'
       ? questions.length
-      : type === 'distinguish' || type === 'stateTable' || type === 'followRun'
+      : type === 'distinguish' || type === 'stateTable' || type === 'followRun' || type === 'findRun'
         ? 1
         : required.length
   const passedRequired =
@@ -98,7 +102,11 @@ export function LevelSummary({ level, builtIn, session, program, simulation, onR
             ? followed
               ? 1
               : 0
-            : required.filter((r) => r.result?.outcome === 'pass').length
+            : type === 'findRun'
+              ? found
+                ? 1
+                : 0
+              : required.filter((r) => r.result?.outcome === 'pass').length
   const allPassed = passedRequired === total
   const openItems = build ? levelRequirements(level, automaton, start) : []
   const direct = levelMode(level) === 'direct'
@@ -130,9 +138,11 @@ export function LevelSummary({ level, builtIn, session, program, simulation, onR
               ? t(tableDone ? 'stateTable.summaryDone' : 'stateTable.summaryOpen')
               : type === 'followRun'
                 ? t(followed ? 'follow.summaryDone' : 'follow.summaryOpen')
-                : context === undefined
-                  ? t('learn.passedCount', { passed: passedRequired, total })
-                  : t('acceptor.summary.passedCount', { passed: passedRequired, total })}
+                : type === 'findRun'
+                  ? t(found ? 'findRun.summaryDone' : 'findRun.summaryOpen')
+                  : context === undefined
+                    ? t('learn.passedCount', { passed: passedRequired, total })
+                    : t('acceptor.summary.passedCount', { passed: passedRequired, total })}
       </p>
       {build && allPassed && openItems.length > 0 && (
         <div className="notice open-cases" role="status">

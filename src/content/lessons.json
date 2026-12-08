@@ -1951,9 +1951,10 @@
           "heading": "Du wählst den Weg",
           "terms": ["selbst-waehlen"],
           "paragraphs": [
-            "Bei jedem Bambus in A wartet der Automat. Er fragt: „Weiter mit A oder mit B?“",
-            "Du wählst im Debugger, in der Tabelle oder im Graphen.",
-            "Endet dein Lauf nicht in C? Mit „Schritt zurück“ gehst du zur letzten Wahl und probierst den anderen Weg."
+            "Bei jedem Bambus in A gibt es zwei Wege: weiter mit A oder weiter mit B.",
+            "Du trägst den Lauf Zeichen für Zeichen in eine Tabelle ein. Bei jedem Bambus in A wählst du.",
+            "Endet dein Lauf nicht in C? Mit „Schritt zurück“ gehst du zur letzten Wahl und probierst den anderen Weg.",
+            "Bist du fertig, spielst du die Läufe im Debugger nach. Dort heißt das „Selbst wählen“."
           ],
           "figure": {
             "kind": "beds",
@@ -1972,7 +1973,7 @@
           "paragraphs": [
             "Bei jeder Wahl teilt sich der Lauf. Jeder Weg vom Start bis zum Ende ist ein eigener Lauf.",
             "Manche Läufe enden im Ja-Zustand, manche nicht. Manche hören vorher auf, weil ein Zustand keine Regel hat.",
-            "Spiel jeden Lauf einmal. Die Wortliste zählt mit."
+            "Trag jeden Lauf als eigene Zeile ein. Unter der Tabelle steht, wie viele es sind."
           ],
           "figure": {
             "kind": "beds",
@@ -2405,21 +2406,22 @@
     },
     {
       "levelId": "L110-wo-springt-der-lauf",
-      "title": "Jede Stelle ein Lauf",
-      "lead": "Ein Automat für zwei Stücke hintereinander: erst gerade viele Bambusse, dann nur Bambus.",
+      "title": "Der Sprung ist eine Wahl",
+      "lead": "Ein Sprung ist eine Wahl, wie zwei Regeln für ein Zeichen.",
       "sections": [
         {
           "heading": "Wann springt der Lauf?",
           "paragraphs": [
-            "„gerade“ und „ungerade“ lesen das erste Stück. „nur Bambus“ liest das zweite.",
-            "Dazwischen springt „gerade“ zu „nur Bambus“. Ein Lauf darf an jeder Stelle springen, an der er in „gerade“ ist.",
-            "So gibt es für jede Stelle einen Lauf, auch einen ohne Sprung. Spiel sie alle."
+            "Der Automat für „Erst Lücken, dann Bambus“: A liest Lücken, B liest Bambus. Dazwischen springt A ohne Lesen nach B.",
+            "Vor jedem Zeichen darf ein Lauf in A springen. Er kann aber auch in A bleiben und weiterlesen.",
+            "Springt er zu früh, kommt in B noch eine Lücke. B hat dafür keine Regel, also hört der Lauf auf.",
+            "Nur der Lauf, der direkt vor dem Bambus springt, liest das ganze Wort."
           ],
           "figure": {
             "kind": "beds",
             "words": [
-              ["pink", "pink"],
-              ["none", "pink"]
+              ["none", "pink"],
+              ["none", "none", "pink"]
             ]
           }
         }

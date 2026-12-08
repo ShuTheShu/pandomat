@@ -1045,6 +1045,16 @@ On 2026-11-28 the project owner asked for a UX review with prototypes. The codin
 - **L79 „Entweder – oder“ and L80 „Erst das eine, dann das andere“** use it: the learner only adds jumps, so the two given automata cannot be bypassed with reading rules. The task says „Du darfst nur Sprünge ergänzen.“
 - **„Level erstellen“** offers „Sprünge“ among the allowed changes of acceptor levels with jumps.
 
+## PD-097 – „Lauf finden“: runs are written into a table, not played in the debugger
+
+*Decided on 2026-12-08 by the project owner („Ich denke es wäre besser, wenn wir irgendwie kompakt Tabellen ausfüllen würden, statt Debuggerläufe zu bewerten.“, „Könne wir die Debuggerlevel ähnlich wie Mitlaufen umbauen?“; go after testing: „Setze die geplanten Änderungen um.“). Amends PD-079 and PD-088. Architecture: ADR-147.*
+
+- **A run is a row of the Lauf-Tabelle.** The card „Lauf eintragen“ (write down a run) shows the columns of the debugger's Lauf-Tabelle. The open row grows one step at a time: the learner picks where the run goes next – „Liest Bambus, weiter mit:“ a state, „Springt ohne Lesen nach:“ a state (levels with jumps), „Hört auf“, or at the end of the word „Lauf endet hier“ – and „Prüfen“ writes the step.
+- **Every state is offered**, so the rule has to be read off the automaton. A step the automaton cannot take is named and not written („A geht mit Bambus nicht nach C.“, „C hat keine Regel für Lücke.“, „A kann noch springen. Der Lauf hört hier nicht auf.“). „Schritt zurück“ takes the last step back.
+- **„Finde einen Lauf zum Ja“** needs one row that ends in a Ja-state; a row to Nein or one that stops says so and asks for „Schritt zurück“. **„Finde alle Läufe“** needs every run of the word once: „Nächster Lauf“ adds a row, a row written twice is named, and the count „1 von 3 Läufen“ stays.
+- **The debugger is not judged.** It is hidden until the level is done, as in „Mitlaufen“; then it is free to replay the runs („Selbst wählen“).
+- **L64, L106 and L110** are rewritten for the table (new revisions). L110 „Wo springt der Lauf?“ uses the automaton of „Erst Lücken, dann Bambus“ (words „Lücke, Bambus“ and „Lücke, Lücke, Bambus“) and a new lesson „Der Sprung ist eine Wahl“ (owner: „Der Text in „Jede Stelle ein Lauf“ ist komplett wirr. Auch der Automat zu „Wo springt der Lauf“ ist wirr“).
+
 ## Non-goals for version 1
 
 No cloud synchronization, no multi-user account (local profiles without login per PD-014 are not accounts), no role management, no hidden exam tests, no automatic solvability search for custom levels, no bounded world edges.

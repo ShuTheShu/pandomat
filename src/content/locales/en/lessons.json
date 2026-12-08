@@ -1548,16 +1548,20 @@
     "source": "77d24c44"
   },
   "lessons/L64-finde-einen-lauf/sections/2/paragraphs/0": {
-    "text": "At every bamboo in A the automaton waits. It asks: “On with A or with B?”",
-    "source": "aa942e2c"
+    "text": "At every bamboo in A there are two ways: on with A or on with B.",
+    "source": "400a29a4"
   },
   "lessons/L64-finde-einen-lauf/sections/2/paragraphs/1": {
-    "text": "You choose in the debugger, in the table or in the graph.",
-    "source": "17a29c07"
+    "text": "You write the run into a table, symbol by symbol. At every bamboo in A you choose.",
+    "source": "7661ead8"
   },
   "lessons/L64-finde-einen-lauf/sections/2/paragraphs/2": {
     "text": "Your run does not end in C? With “Step back” you go back to the last choice and try the other way.",
     "source": "28d9c943"
+  },
+  "lessons/L64-finde-einen-lauf/sections/2/paragraphs/3": {
+    "text": "Once you are done, you replay the runs in the debugger. There it is called “Choose yourself”.",
+    "source": "089dfd52"
   },
   "lessons/L106-finde-alle-laeufe/title": {
     "text": "All runs",
@@ -1580,8 +1584,8 @@
     "source": "0a74af97"
   },
   "lessons/L106-finde-alle-laeufe/sections/0/paragraphs/2": {
-    "text": "Play every run once. The word list counts along.",
-    "source": "9efe0ef1"
+    "text": "Write each run down as a row of its own. Below the table you see how many there are.",
+    "source": "8d87f957"
   },
   "lessons/L65-gibt-es-einen-lauf/title": {
     "text": "For No, all runs",
@@ -1948,28 +1952,32 @@
     "source": "54c53182"
   },
   "lessons/L110-wo-springt-der-lauf/title": {
-    "text": "Every place a run",
-    "source": "1a71d778"
+    "text": "The jump is a choice",
+    "source": "b560a730"
   },
   "lessons/L110-wo-springt-der-lauf/lead": {
-    "text": "An automaton for two pieces one after the other: first an even number of bamboos, then only bamboo.",
-    "source": "f429c2ae"
+    "text": "A jump is a choice, like two rules for one symbol.",
+    "source": "e2db4ed2"
   },
   "lessons/L110-wo-springt-der-lauf/sections/0/heading": {
     "text": "When does the run jump?",
     "source": "fb82ad1c"
   },
   "lessons/L110-wo-springt-der-lauf/sections/0/paragraphs/0": {
-    "text": "“even” and “odd” read the first piece. “only bamboo” reads the second.",
-    "source": "a0bd70a4"
+    "text": "The automaton for “First gaps, then bamboo”: A reads gaps, B reads bamboo. In between, A jumps to B without reading.",
+    "source": "a97c5776"
   },
   "lessons/L110-wo-springt-der-lauf/sections/0/paragraphs/1": {
-    "text": "In between, “even” jumps to “only bamboo”. A run may jump at every place where it is in “even”.",
-    "source": "e7c3b761"
+    "text": "Before every symbol a run in A may jump. But it can also stay in A and read on.",
+    "source": "59805015"
   },
   "lessons/L110-wo-springt-der-lauf/sections/0/paragraphs/2": {
-    "text": "So there is a run for every place, and one without a jump too. Play them all.",
-    "source": "70d08e48"
+    "text": "If it jumps too early, a gap still comes in B. B has no rule for it, so the run stops.",
+    "source": "d268ba64"
+  },
+  "lessons/L110-wo-springt-der-lauf/sections/0/paragraphs/3": {
+    "text": "Only the run that jumps right before the bamboo reads the whole word.",
+    "source": "9cf3bd4d"
   },
   "lessons/L80-erst-das-eine-dann-das-andere/title": {
     "text": "One after the other",

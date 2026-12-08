@@ -81,7 +81,7 @@ describe('WordList (PD-012)', () => {
     expect(screen.queryByText('Eigenes Wort testen')).toBeNull()
   })
 
-  it('„Lauf finden“ marks each word as found once a chosen run reached Ja (PD-079)', () => {
+  it('„Lauf finden“ marks each word as found once its row holds a run to Ja (PD-079, PD-097)', () => {
     const pink = (id: string, from: string, to: string, symbol: 'none' | 'pink') => ({
       id,
       from,
@@ -121,13 +121,13 @@ describe('WordList (PD-012)', () => {
     expect(words()[0]).toHaveAccessibleName(/Bambus, Lücke\s*Lauf zum Ja finden/)
     expect(screen.queryByText(/soll:/)).toBeNull()
     act(() => {
-      s.simulation.getState().choose('aBb')
-      s.simulation.getState().stepForward()
+      s.session.getState().chooseRunStep({ kind: 'read', to: 'B' })
+      s.session.getState().chooseRunStep({ kind: 'read', to: 'C' })
     })
     expect(words()[0]).toHaveAccessibleName(/Lauf zum Ja gefunden/)
   })
 
-  it('„Finde alle Läufe“ counts the runs played of each word (PD-088)', () => {
+  it('„Finde alle Läufe“ counts the rows of each word (PD-088, PD-097)', () => {
     const pink = (id: string, from: string, to: string, symbol: 'none' | 'pink') => ({
       id,
       from,
@@ -166,17 +166,17 @@ describe('WordList (PD-012)', () => {
       },
     }
     const s = renderWords(level)
-    const sim = () => s.simulation.getState()
+    const state = () => s.session.getState()
     expect(words()[0]).toHaveAccessibleName(/0 von 2 Läufen gefunden/)
     act(() => {
-      sim().choose('aBb')
-      sim().stepForward()
+      state().chooseRunStep({ kind: 'read', to: 'B' })
+      state().chooseRunStep({ kind: 'read', to: 'C' })
     })
     expect(words()[0]).toHaveAccessibleName(/1 von 2 Läufen gefunden/)
     act(() => {
-      sim().reset()
-      sim().choose('aB')
-      sim().stepForward()
+      state().nextRun()
+      state().chooseRunStep({ kind: 'read', to: 'A' })
+      state().chooseRunStep({ kind: 'read', to: 'A' })
     })
     expect(words()[0]).toHaveAccessibleName(/Alle Läufe gefunden/)
   })

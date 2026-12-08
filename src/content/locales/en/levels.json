@@ -2388,8 +2388,8 @@
     "source": "e81808c3"
   },
   "levels/L64-finde-einen-lauf/metadata/description": {
-    "text": "This automaton says yes if the second-to-last symbol is a bamboo. A reads and waits. For bamboo, A has two rules. With one it stays in A. With the other it guesses “This is the second-to-last symbol!” and goes to B. From B the last symbol leads to C, the yes state. Because A has two rules for bamboo, there are several runs. At every bamboo in A you choose how it goes on. Find a run that ends in C.",
-    "source": "9380f735"
+    "text": "This automaton says yes if the second-to-last symbol is a bamboo. A reads and waits. For bamboo, A has two rules. With one it stays in A. With the other it guesses “This is the second-to-last symbol!” and goes to B. From B the last symbol leads to C, the yes state. Write a run into the table that ends in C. At every bamboo in A you choose the way.",
+    "source": "b207cd43"
   },
   "levels/L64-finde-einen-lauf/metadata/story": {
     "text": "Two ways at a bamboo? I will try one!",
@@ -2408,16 +2408,16 @@
     "source": "c60bf9f2"
   },
   "levels/L64-finde-einen-lauf/guide/steps/0/text": {
-    "text": "Press “Single step”. The panda reads the first bamboo. A has two rules for it, so the debugger asks you how the run goes on.",
-    "source": "1d815f25"
+    "text": "The run starts in A. The first symbol is bamboo. A has two rules for it: on with A and on with B. You may choose.",
+    "source": "441d618a"
   },
   "levels/L64-finde-einen-lauf/guide/steps/1/text": {
-    "text": "C is the yes state, but it has no rule: after C no symbol may come. From B you get to C with exactly one symbol. So choose B only at the second-to-last symbol.",
-    "source": "19ee633b"
+    "text": "C is the yes state, but it has no rule. After C no symbol may come. So choose B only at the second-to-last symbol.",
+    "source": "0658d509"
   },
   "levels/L64-finde-einen-lauf/guide/steps/2/text": {
-    "text": "The word is “bamboo, bamboo, gap”. At the first bamboo: “Go on with A”. At the second bamboo: “Go on with B”. Then one more “Single step” for the gap.",
-    "source": "20d01d5c"
+    "text": "The word is “bamboo, bamboo, gap”. Choose A at the first bamboo, B at the second bamboo and C at the gap. Press “Check” after every choice.",
+    "source": "2b026045"
   },
   "levels/L64-finde-einen-lauf/guide/steps/3/text": {
     "text": "If the run ends in C, you have found a run to yes. If not: go back to the last choice with “Step back” and take the other way.",
@@ -2440,8 +2440,8 @@
     "source": "273795ef"
   },
   "levels/L106-finde-alle-laeufe/metadata/description": {
-    "text": "Again the automaton for “The second-to-last symbol is a bamboo”. This time you do not look for one run, but for all of them. With “Choose yourself” play every run to its end. The runs to No count too, and those that stop early.",
-    "source": "c0453e6c"
+    "text": "Again the automaton for “The second-to-last symbol is a bamboo”. This time you do not look for one run, but for all of them. Write each run down as a row of its own. The runs to No count too, and those that stop early.",
+    "source": "996a68e0"
   },
   "levels/L106-finde-alle-laeufe/metadata/story": {
     "text": "Every way once! Then I know them all.",
@@ -2460,16 +2460,16 @@
     "source": "c60bf9f2"
   },
   "levels/L106-finde-alle-laeufe/hints/0": {
-    "text": "Each choice gives another run. Go back to the last choice with “Step back” and take the other way.",
-    "source": "025074fd"
+    "text": "Every choice gives another run. In the next row, take the other way at a choice.",
+    "source": "f9aa6999"
   },
   "levels/L106-finde-alle-laeufe/hints/1": {
     "text": "“bamboo, bamboo, gap” has three runs. One of them stops before the end of the word.",
     "source": "ac718728"
   },
   "levels/L106-finde-alle-laeufe/hints/2": {
-    "text": "If you choose B at the first bamboo, the run is in C too early. C has no rule, so it stops.",
-    "source": "618d95e5"
+    "text": "If you choose B at the first bamboo, the run is in C too early. C has no rule for gap, so choose “Stops”.",
+    "source": "94658295"
   },
   "levels/L65-gibt-es-einen-lauf/metadata/title": {
     "text": "Is there a run to Yes?",
@@ -3412,36 +3412,32 @@
     "source": "e2635bb6"
   },
   "levels/L110-wo-springt-der-lauf/metadata/description": {
-    "text": "This is an automaton for “First one, then the other”. “even” jumps to “only bamboo”. With “Choose yourself” play every run to its end. Each one jumps at another place, or not at all.",
-    "source": "a0e6659b"
+    "text": "Again the automaton for “First gaps, then bamboo”. A reads the gaps and jumps to B without reading. B reads the bamboo. Write each run down as a row of its own. Each run jumps at another place.",
+    "source": "d5983d62"
   },
   "levels/L110-wo-springt-der-lauf/metadata/story": {
-    "text": "Where does the first piece end? I try every place!",
-    "source": "19105bb2"
+    "text": "When do I jump to B? I try every place!",
+    "source": "3519c61e"
   },
-  "levels/L110-wo-springt-der-lauf/task/program/states/g/name": {
-    "text": "even",
-    "source": "d49379db"
+  "levels/L110-wo-springt-der-lauf/task/program/states/a/name": {
+    "text": "A",
+    "source": "c40bf6cc"
   },
-  "levels/L110-wo-springt-der-lauf/task/program/states/u/name": {
-    "text": "odd",
-    "source": "4223ad74"
-  },
-  "levels/L110-wo-springt-der-lauf/task/program/states/n/name": {
-    "text": "only bamboo",
-    "source": "173e0088"
+  "levels/L110-wo-springt-der-lauf/task/program/states/b/name": {
+    "text": "B",
+    "source": "c70bfb85"
   },
   "levels/L110-wo-springt-der-lauf/hints/0": {
-    "text": "The jump is a choice like any rule. Take it once early, once late and once not at all.",
-    "source": "0085746a"
+    "text": "The jump is a choice like every rule. Take it once early and once late.",
+    "source": "c47dbc98"
   },
   "levels/L110-wo-springt-der-lauf/hints/1": {
-    "text": "At the end of the word you may still jump. Or you end the run there.",
-    "source": "55f425a4"
+    "text": "If the run jumps to B before a gap, it stops. B has no rule for gap.",
+    "source": "cd27b296"
   },
   "levels/L110-wo-springt-der-lauf/hints/2": {
-    "text": "“bamboo, bamboo” has three runs: the jump comes at the start, at the end or not at all.",
-    "source": "d94c0e5f"
+    "text": "“Gap, gap, bamboo” has three runs: the jump comes before the first gap, before the second or before the bamboo.",
+    "source": "4b7870a5"
   },
   "levels/L80-erst-das-eine-dann-das-andere/metadata/title": {
     "text": "First one, then the other",

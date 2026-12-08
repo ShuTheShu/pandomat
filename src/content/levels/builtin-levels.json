@@ -11879,10 +11879,10 @@
       "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L64-finde-einen-lauf",
-      "revision": 2,
+      "revision": 3,
       "metadata": {
         "title": "Finde einen Lauf zum Ja",
-        "description": "Dieser Automat sagt Ja, wenn das vorletzte Zeichen ein Bambus ist. A liest und wartet. Bei Bambus hat A zwei Regeln. Mit der einen bleibt er in A. Mit der anderen rät er „Das ist das vorletzte Zeichen!“ und geht nach B. Von B geht es mit dem letzten Zeichen nach C, dem Ja-Zustand. Weil A bei Bambus zwei Regeln hat, gibt es mehrere Läufe. Bei jedem Bambus in A wählst du, wie es weitergeht. Finde einen Lauf, der in C endet.",
+        "description": "Dieser Automat sagt Ja, wenn das vorletzte Zeichen ein Bambus ist. A liest und wartet. Bei Bambus hat A zwei Regeln. Mit der einen bleibt er in A. Mit der anderen rät er „Das ist das vorletzte Zeichen!“ und geht nach B. Von B geht es mit dem letzten Zeichen nach C, dem Ja-Zustand. Trag in die Tabelle einen Lauf ein, der in C endet. Bei jedem Bambus in A wählst du den Weg.",
         "difficulty": 2,
         "story": "Zwei Wege bei Bambus? Ich probiere einen aus!",
         "author": "Pandomat",
@@ -11981,16 +11981,7 @@
         "mode": "tutorial",
         "steps": [
           {
-            "text": "Drück „Einzelschritt“. Der Panda liest den ersten Bambus. A hat dafür zwei Regeln, darum fragt dich der Debugger, wie der Lauf weitergeht.",
-            "target": {
-              "kind": "step"
-            },
-            "done": {
-              "type": "confirm"
-            }
-          },
-          {
-            "text": "C ist der Ja-Zustand, hat aber keine Regel: Nach C darf kein Zeichen mehr kommen. Von B kommt man mit genau einem Zeichen nach C. Wähle B also erst beim vorletzten Zeichen.",
+            "text": "Der Lauf beginnt in A. Das erste Zeichen ist Bambus. A hat dafür zwei Regeln: weiter mit A und weiter mit B. Du darfst wählen.",
             "target": {
               "kind": "none"
             },
@@ -11999,9 +11990,18 @@
             }
           },
           {
-            "text": "Das Wort ist „Bambus, Bambus, Lücke“. Beim ersten Bambus: „Weiter mit A“. Beim zweiten Bambus: „Weiter mit B“. Dann noch ein „Einzelschritt“ für die Lücke.",
+            "text": "C ist der Ja-Zustand, hat aber keine Regel. Nach C darf kein Zeichen mehr kommen. Wähle B also erst beim vorletzten Zeichen.",
             "target": {
-              "kind": "step"
+              "kind": "none"
+            },
+            "done": {
+              "type": "confirm"
+            }
+          },
+          {
+            "text": "Das Wort ist „Bambus, Bambus, Lücke“. Wähle beim ersten Bambus A, beim zweiten Bambus B und bei der Lücke C. Drück nach jeder Wahl „Prüfen“.",
+            "target": {
+              "kind": "none"
             },
             "done": {
               "type": "confirm"
@@ -12027,11 +12027,11 @@
     {
       "format": "pandomat-level",
       "schemaVersion": 1,
-      "revision": 1,
+      "revision": 2,
       "id": "L106-finde-alle-laeufe",
       "metadata": {
         "title": "Finde alle Läufe",
-        "description": "Wieder der Automat für „Das vorletzte Zeichen ist ein Bambus“. Diesmal suchst du nicht einen Lauf, sondern alle. Spiel mit „Selbst wählen“ jeden Lauf bis zum Ende. Auch die Läufe zum Nein zählen, und die, die vorher aufhören.",
+        "description": "Wieder der Automat für „Das vorletzte Zeichen ist ein Bambus“. Diesmal suchst du nicht einen Lauf, sondern alle. Trag jeden Lauf als eigene Zeile ein. Auch die Läufe zum Nein zählen, und die, die vorher aufhören.",
         "difficulty": 2,
         "story": "Jeden Weg einmal! Dann kenne ich alle.",
         "author": "Pandomat",
@@ -12133,9 +12133,9 @@
         "all": true
       },
       "hints": [
-        "Jede Wahl gibt einen anderen Lauf. Geh mit „Schritt zurück“ zur letzten Wahl und nimm den anderen Weg.",
+        "Jede Wahl gibt einen anderen Lauf. Nimm in der nächsten Zeile an einer Wahl den anderen Weg.",
         "„Bambus, Bambus, Lücke“ hat drei Läufe. Einer hört schon vor dem Wortende auf.",
-        "Wählst du beim ersten Bambus B, ist der Lauf zu früh in C. C hat keine Regel, also hört er auf."
+        "Wählst du beim ersten Bambus B, ist der Lauf zu früh in C. C hat keine Regel für Lücke, also wähle „Hört auf“."
       ]
     },
     {
@@ -15269,13 +15269,13 @@
     {
       "format": "pandomat-level",
       "schemaVersion": 1,
-      "revision": 1,
+      "revision": 2,
       "id": "L110-wo-springt-der-lauf",
       "metadata": {
         "title": "Wo springt der Lauf?",
-        "description": "Das ist ein Automat für „Erst das eine, dann das andere“. „gerade“ springt zu „nur Bambus“. Spiel mit „Selbst wählen“ jeden Lauf bis zum Ende. Jeder springt an einer anderen Stelle, oder gar nicht.",
+        "description": "Wieder der Automat für „Erst Lücken, dann Bambus“. A liest die Lücken und springt ohne Lesen nach B. B liest den Bambus. Trag jeden Lauf als eigene Zeile ein. Jeder Lauf springt an einer anderen Stelle.",
         "difficulty": 3,
-        "story": "Wo endet das erste Stück? Ich probiere jede Stelle!",
+        "story": "Wann springe ich nach B? Ich probiere jede Stelle!",
         "author": "Pandomat",
         "tags": ["spruenge", "laeufe"]
       },
@@ -15289,12 +15289,12 @@
         "words": [
           {
             "id": "w1",
-            "word": ["pink", "pink"],
+            "word": ["none", "pink"],
             "expected": "accept"
           },
           {
             "id": "w2",
-            "word": ["none", "pink"],
+            "word": ["none", "none", "pink"],
             "expected": "accept"
           }
         ]
@@ -15303,90 +15303,57 @@
         "type": "findRun",
         "program": {
           "kind": "acceptor",
-          "startStateId": "g",
+          "startStateId": "a",
           "states": [
             {
-              "id": "g",
-              "name": "gerade",
+              "id": "a",
+              "name": "A",
               "selectedSensors": ["blossomKind"],
-              "accepting": false
+              "accepting": true
             },
             {
-              "id": "u",
-              "name": "ungerade",
-              "selectedSensors": ["blossomKind"],
-              "accepting": false
-            },
-            {
-              "id": "n",
-              "name": "nur Bambus",
+              "id": "b",
+              "name": "B",
               "selectedSensors": ["blossomKind"],
               "accepting": true
             }
           ],
           "transitions": [
             {
-              "id": "g1",
-              "from": "g",
-              "to": "u",
-              "conditions": {
-                "blossomKind": "pink"
-              },
-              "actions": ["move"]
-            },
-            {
-              "id": "g0",
-              "from": "g",
-              "to": "g",
+              "id": "a0",
+              "from": "a",
+              "to": "a",
               "conditions": {
                 "blossomKind": "none"
               },
               "actions": ["move"]
             },
             {
-              "id": "u1",
-              "from": "u",
-              "to": "g",
-              "conditions": {
-                "blossomKind": "pink"
-              },
-              "actions": ["move"]
-            },
-            {
-              "id": "u0",
-              "from": "u",
-              "to": "u",
-              "conditions": {
-                "blossomKind": "none"
-              },
-              "actions": ["move"]
-            },
-            {
-              "id": "n1",
-              "from": "n",
-              "to": "n",
-              "conditions": {
-                "blossomKind": "pink"
-              },
-              "actions": ["move"]
-            },
-            {
-              "id": "g-n",
-              "from": "g",
-              "to": "n",
+              "id": "a-b",
+              "from": "a",
+              "to": "b",
               "conditions": {
                 "blossomKind": "any"
               },
               "actions": []
+            },
+            {
+              "id": "b1",
+              "from": "b",
+              "to": "b",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
             }
           ]
         },
         "all": true
       },
       "hints": [
-        "Der Sprung ist eine Wahl wie jede Regel. Nimm ihn einmal früh, einmal spät und einmal gar nicht.",
-        "Auch am Wortende darfst du noch springen. Oder du beendest den Lauf dort.",
-        "„Bambus, Bambus“ hat drei Läufe: Der Sprung kommt am Anfang, am Ende oder gar nicht."
+        "Der Sprung ist eine Wahl wie jede Regel. Nimm ihn einmal früh und einmal spät.",
+        "Springt der Lauf vor einer Lücke nach B, hört er auf. B hat keine Regel für Lücke.",
+        "„Lücke, Lücke, Bambus“ hat drei Läufe: Der Sprung kommt vor der ersten Lücke, vor der zweiten oder vor dem Bambus."
       ]
     },
     {

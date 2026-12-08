@@ -27,6 +27,7 @@ import { actionErrorText, unmetGoalTexts, type PlacedText } from './criteria'
 import { Placed } from './Placed'
 import { DirectPlay } from './DirectPlay'
 import { actionsAvailableAt } from '../../state/learn-path'
+import { FindRunCard } from './FindRun'
 import { FollowRunCard } from './FollowRun'
 import { StateTableCard } from './StateTable'
 import { WordList } from './WordList'
@@ -407,6 +408,7 @@ export function LevelStage({ level, session, program, simulation, onDebug, quest
       )}
       {type === 'stateTable' && <StateTableCard level={level} session={session} />}
       {type === 'followRun' && <FollowRunCard level={level} session={session} />}
+      {type === 'findRun' && <FindRunCard level={level} session={session} />}
       {type === 'distinguish' ? (
         <DistinguishPane level={level} session={session} />
       ) : spec === undefined ? (

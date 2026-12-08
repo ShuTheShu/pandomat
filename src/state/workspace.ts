@@ -180,18 +180,16 @@ export function createWorkspace(deps: WorkspaceDeps): Workspace {
       readonly program?: ReturnType<typeof currentProgram>
       readonly start?: Automaton
       readonly answers?: Readonly<Record<string, string>>
-      readonly foundRuns?: readonly string[]
     },
   ): void {
     const existing = levelProjectFor(projects.getState(), levelId)
     const id = existing?.id ?? newProjectId()
     sessionProjects.set(levelId, id)
     const start = fields.start ?? existing?.start
-    // Answers and found runs belong to one revision of the level (PD-079, ADR-138): a new revision,
-    // whose questions or table may have changed, starts empty.
+    // Answers belong to one revision of the level (ADR-138, ADR-145): a new revision, whose
+    // questions, table or runs may have changed, starts empty.
     const sameRevision = existing?.level?.revision === level.revision
     const answers = fields.answers ?? (sameRevision ? existing.answers : undefined)
-    const foundRuns = fields.foundRuns ?? (sameRevision ? existing.foundRuns : undefined)
     const open = sessions.get(levelId)
     const program =
       fields.program ??
@@ -208,7 +206,6 @@ export function createWorkspace(deps: WorkspaceDeps): Workspace {
         level: { id: level.id, revision: level.revision },
         ...(start === undefined ? {} : { start }),
         ...(answers === undefined ? {} : { answers }),
-        ...(foundRuns === undefined ? {} : { foundRuns }),
       }),
     )
   }
@@ -305,16 +302,10 @@ export function createWorkspace(deps: WorkspaceDeps): Workspace {
           ...(stored?.answers === undefined || stored.level?.revision !== level?.revision
             ? {}
             : { initialAnswers: stored.answers }),
-          ...(stored?.foundRuns === undefined || stored.level?.revision !== level?.revision
-            ? {}
-            : { initialFoundRuns: stored.foundRuns }),
           ...(resolved === undefined ? {} : { start: resolved.start, startSource: resolved.source }),
           onProgramChange: saveLevelProgram(levelId),
           onAnswersChange: (answers, current) => {
             writeLevelProject(levelId, current, { answers })
-          },
-          onFoundRunsChange: (foundRuns, current) => {
-            writeLevelProject(levelId, current, { foundRuns })
           },
         })
         sessions.set(levelId, session)

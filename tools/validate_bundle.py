@@ -828,6 +828,10 @@ def task_errors(lvl):
         if find_all and not program_errors and any(
                 not 2 <= nfa_run_count(task['program'], w['word']) <= FIND_ALL_RUNS_MAX for w in words):
             errors.append('TASK_SPEC_MISMATCH')
+        # The runs are written into a table by hand (PD-097): short words and few rows in all.
+        rows = (sum(nfa_run_count(task['program'], w['word']) for w in words) if not program_errors else 0)             if find_all else len(words)
+        if any(len(w['word']) > FOLLOW_WORD_MAX for w in words) or rows > FOLLOW_ANSWERS_MAX:
+            errors.append('TASK_SPEC_MISMATCH')
     if task is not None and task['type'] == 'followRun':
         # „Mitlaufen“ (PD-085): all runs at once, words that say what the program says, a short table
         spec = lvl.get('acceptor')
