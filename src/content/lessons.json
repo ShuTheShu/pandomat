@@ -1907,7 +1907,7 @@
           "heading": "Eine Zeile pro Zustand",
           "terms": ["zustandstabelle"],
           "paragraphs": [
-            "Jeder Zustand bekommt eine Zeile. Daneben steht, wohin er mit Lücke und mit Bambus geht.",
+            "Jeder Zustand bekommt eine Zeile. Daneben steht, wohin er mit Bambus und mit Lücke geht.",
             "Die letzte Spalte sagt, ob es ein Ja-Zustand ist.",
             "Mit der Tabelle liest du jedes Wort ohne den Graphen: Such die Zeile, dann die Spalte des Zeichens."
           ]
@@ -2293,21 +2293,6 @@
             "Jede Zeile der Tabelle wird ein Zustand mit genau diesem Namen. Der Zustand „A+B“ heißt: Die Läufe sind in A und in B.",
             "Von einer Menge geht es bei jedem Zeichen zu genau einer Menge. So hat jedes Zeichen nur eine Regel.",
             "Ein Zustand sagt Ja, wenn in seiner Zeile ein Ja-Zustand dabei ist."
-          ]
-        }
-      ]
-    },
-    {
-      "levelId": "L76-die-leere-menge",
-      "title": "Kein Lauf mehr",
-      "lead": "Manchmal ist nach einem Zeichen kein Lauf mehr übrig.",
-      "sections": [
-        {
-          "heading": "Die leere Menge wird eine Falle",
-          "terms": ["leere-menge"],
-          "paragraphs": [
-            "Hat kein Zustand der Menge eine Regel für das Zeichen, ist die neue Menge leer.",
-            "Die leere Menge wird ein Zustand wie jeder andere: eine Falle. Die Falle bleibt bei jedem Zeichen bei sich selbst und sagt am Wortende Nein."
           ]
         }
       ]
@@ -2715,6 +2700,21 @@
           "more": [
             "Dieser Bau heißt Thompson-Konstruktion, nach Ken Thompson. Er hat 1968 damit Muster in einem Texteditor gesucht.",
             "In Pfad 3 hast du schon Automaten mit Sprüngen zusammengeklebt: „Entweder – oder“ ist ein „oder“, „Erst das eine, dann das andere“ ist hintereinander, und „Immer wieder von vorn“ ist „beliebig oft“."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L114-kein-zustand-in-der-tabelle",
+      "title": "Kein Lauf mehr",
+      "lead": "Manchmal ist nach einem Zeichen kein Lauf mehr übrig.",
+      "sections": [
+        {
+          "heading": "Die leere Menge wird eine Falle",
+          "terms": ["leere-menge"],
+          "paragraphs": [
+            "Hat kein Zustand der Menge eine Regel für das Zeichen, ist die neue Menge leer. In der Tabelle kreuzt du dann „Kein Zustand“ an.",
+            "Die leere Menge bekommt eine Zeile wie jede andere. Später wird sie ein Zustand: eine Falle. Die Falle bleibt bei jedem Zeichen bei sich selbst und sagt am Wortende Nein."
           ]
         }
       ]

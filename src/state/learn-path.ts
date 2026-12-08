@@ -28,6 +28,7 @@ import {
   showsPattern,
   type AcceptorTrap,
   type ActionId,
+  type Level,
   type SensorId,
 } from '../core/types'
 import { trapOfStage } from '../core/acceptor'
@@ -55,15 +56,18 @@ export function sensorsAvailableAt(levelId: string): readonly SensorId[] | undef
  * Level rule of the acceptor level before this one on the path (PD-076): a different rule gets the
  * card "Neu in diesem Level". Undefined for the first acceptor level of the path. Levels that judge
  * words by hand (L61) or show a pattern instead of rules (PD-081) have no rules to show and do not
- * count.
+ * count, nor do state tables (PD-094): a table of sets needs „Ohne Falle“ for its guessing automaton,
+ * but the learner fills in sets and never meets the rule.
  */
+export const showsLevelRule = (level: Level): boolean =>
+  !judgesByHand(level) && !showsPattern(level) && level.task?.type !== 'stateTable'
+
 export function previousAcceptorTrap(levelId: string): AcceptorTrap | undefined {
   const order = entries().map((e) => e.levelId)
   const index = order.indexOf(levelId)
   for (let i = index - 1; i >= 0; i--) {
     const level = BUILTIN_LEVELS.find((l) => l.id === order[i])
-    const spec =
-      level === undefined || judgesByHand(level) || showsPattern(level) ? undefined : level.acceptor
+    const spec = level === undefined || !showsLevelRule(level) ? undefined : level.acceptor
     if (spec !== undefined) return trapOfStage(spec.stage)
   }
   return undefined

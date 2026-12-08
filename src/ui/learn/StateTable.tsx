@@ -295,7 +295,7 @@ export function StateTableView({
       <thead>
         <tr>
           <th scope="col">{t(single ? 'stateTable.setColumnSingle' : 'stateTable.setColumn')}</th>
-          {alphabet.map((symbol) => (
+          {table.alphabet.map((symbol) => (
             <th key={symbol} scope="col">
               {t('stateTable.symbolColumn', { symbol: symbolLabel(symbol, alphabet) })}
             </th>
@@ -307,7 +307,7 @@ export function StateTableView({
         {table.rows.map((row, i) => (
           <tr key={i}>
             <th scope="row">{nameOf(program, row.set)}</th>
-            {alphabet.map((symbol, s) => (
+            {table.alphabet.map((symbol, s) => (
               <td key={symbol}>{nameOf(program, table.rows[row.next[s] ?? 0]?.set ?? [])}</td>
             ))}
             <td>{t(row.accepting ? 'stateTable.yes' : 'stateTable.no')}</td>

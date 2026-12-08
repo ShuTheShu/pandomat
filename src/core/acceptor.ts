@@ -18,6 +18,14 @@ import type {
 export const WORD_SYMBOLS = ['none', 'pink', 'white'] as const satisfies readonly WordSymbol[]
 
 /**
+ * The order of the symbols in every table of rules: bamboo first, the gap last – the rows of the
+ * rule table (owner sketch, PD-075) and the columns of the state table (PD-095), so both read alike.
+ */
+export function tableSymbolOrder(alphabet: readonly WordSymbol[]): readonly WordSymbol[] {
+  return [...alphabet.filter((s) => s !== 'none'), ...alphabet.filter((s) => s === 'none')]
+}
+
+/**
  * What the level rule „Mit Falle“ / „Ohne Falle“ means (PD-076, ADR-133). Engine, checker,
  * diagnostics and UI only ever ask this function; how the rules are written is a view (`RuleView`)
  * and never changes a result.

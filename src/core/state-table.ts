@@ -1,9 +1,11 @@
 // „Zustandstabelle“ (state table, PD-083): the sets of states of an acceptor, one row
 // per set, as the learner fills it in before building the automaton with one rule per symbol. A row
-// says, for every symbol, which set the runs reach, and whether a Ja-state is in the set. The rows
-// are the sets reachable from the start set, in a fixed order: the start set first, then each new
-// set in the order of the rows and of the alphabet that first reach it (breadth first). That order
-// numbers the cells of the learner's answers, so it never depends on the order of filling in.
+// says, for every symbol, which set the runs reach, and whether a Ja-state is in the set. The
+// columns have the order of the rule table, bamboo first and the gap last (PD-095). The rows are the
+// sets reachable from the start set, in a fixed order: the start set first, then each new set in the
+// order of the rows and of the columns that first reach it (breadth first). That order numbers the
+// cells of the learner's answers, so it never depends on the order of filling in.
+import { tableSymbolOrder } from './acceptor'
 import { setAnswer } from './answers'
 import { ordered, readSymbol, setVerdict, startSet } from './nfa'
 import type { Automaton, WordSymbol } from './types'
@@ -21,6 +23,7 @@ export interface StateTableRow {
 }
 
 export interface StateTable {
+  /** The symbols in the order of the columns: bamboo first, the gap last (PD-095). */
   readonly alphabet: readonly WordSymbol[]
   readonly rows: readonly StateTableRow[]
 }
@@ -28,14 +31,16 @@ export interface StateTable {
 const keyOf = (set: readonly string[]): string => set.join(',')
 
 /**
- * The full table of `program` over `alphabet`, or `undefined` if it would have more than `rowsMax`
- * rows (then the level is too big to fill in by hand).
+ * The full table of `program` over `symbols` (in any order; the columns are ordered by
+ * `tableSymbolOrder`), or `undefined` if it would have more than `rowsMax` rows (then the level is
+ * too big to fill in by hand).
  */
 export function stateTable(
   program: Automaton,
-  alphabet: readonly WordSymbol[],
+  symbols: readonly WordSymbol[],
   rowsMax: number = STATE_TABLE_ROWS_MAX,
 ): StateTable | undefined {
+  const alphabet = tableSymbolOrder(symbols)
   const sets: string[][] = [[...startSet(program).states]]
   const index = new Map<string, number>([[keyOf(sets[0] ?? []), 0]])
   const next: number[][] = []

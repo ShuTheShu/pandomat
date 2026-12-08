@@ -1983,7 +1983,7 @@
   },
   "stateTable": {
     "heading": "Zustandstabelle",
-    "intro": "Jede Zeile ist eine Zustandsmenge. Kreuz an, in welchen Zuständen die Läufe nach Lücke und nach Bambus sind. Sag dazu, ob ein Ja-Zustand in der Menge ist. Dann prüfe.",
+    "intro": "Jede Zeile ist eine Zustandsmenge. Kreuz an, in welchen Zuständen die Läufe nach Bambus und nach Lücke sind. Sag dazu, ob ein Ja-Zustand in der Menge ist. Dann prüfe.",
     "newRows": "Für jede neue Menge kommt beim Prüfen eine Zeile dazu.",
     "setColumn": "Zustandsmenge",
     "symbolColumn": "Mit {symbol}",
@@ -2003,7 +2003,7 @@
     "tryWord": "Zum Nachprüfen: Probier unten ein eigenes Wort mit „Alle Läufe“. Die Zeile „Zustände“ zeigt die Menge nach jedem Zeichen.",
     "summaryDone": "Die Tabelle ist fertig.",
     "summaryOpen": "Die Tabelle ist noch nicht fertig. Prüfe, bis keine neue Zeile mehr dazukommt.",
-    "introSingle": "Jede Zeile ist ein Zustand. Wähle, wohin der Automat von dort mit Lücke und mit Bambus geht. Sag dazu, ob es ein Ja-Zustand ist. Dann prüfe.",
+    "introSingle": "Jede Zeile ist ein Zustand. Wähle, wohin der Automat von dort mit Bambus und mit Lücke geht. Sag dazu, ob es ein Ja-Zustand ist. Dann prüfe.",
     "newRowsSingle": "Für jeden neuen Zustand kommt beim Prüfen eine Zeile dazu.",
     "setColumnSingle": "Zustand",
     "endColumnSingle": "Ja-Zustand?",

@@ -4,9 +4,11 @@ The app is in German and, since PD-066, in English. UI labels are quoted exactly
 
 ## Unreleased
 
-### Path 3: one automaton for „Mehrere Läufe“ (2026-12-08)
+### Path 3: one automaton, and tables before converting (2026-12-08)
 - **The same automaton throughout the chapter** (PD-093): „Alle Läufe auf einmal“ and „Mengen in der Tabelle“ now also use the automaton for „Das vorletzte Zeichen ist ein Bambus“ (A, B and C), instead of switching to a smaller one in between.
 - **„Mengen in der Tabelle“** fills in the first row of its state table with a guide; „Die Zustandstabelle“ is the same table on your own.
+- **No pen and paper for converting** (PD-094): „Erst die Tabelle“ and „Kein Zustand in der Tabelle“ let you fill in the table of the next automaton first; „Selbst umwandeln“ and „Die leere Menge“ then show your table beside the task. Path 3 now has 36 levels.
+- **Bamboo first in every state table** (PD-095): the columns read „Mit Bambus | Mit Lücke“, like the rules of your program.
 
 ### Path 3: gentler jumps (2026-12-08)
 - **Follow a jump before you build one** (PD-092): „Mitlaufen mit Sprung“ opens „Sprünge ohne Lesen“. The introduction adds what jumps are for and that a jump puts a game piece down at once.

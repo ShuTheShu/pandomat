@@ -427,9 +427,15 @@ FOLLOW_WORD_MAX = 8
 FOLLOW_ANSWERS_MAX = 48
 
 
+def table_columns(alphabet):
+    """The columns of a state table: bamboo first, the gap last, like the rule table (PD-095)."""
+    return [s for s in alphabet if s != 'none'] + [s for s in alphabet if s == 'none']
+
+
 def state_table(a, alphabet, rows_max=STATE_TABLE_ROWS_MAX):
     """„Zustandstabelle“ (PD-083): [(set, [next row per symbol], accepting)] in breadth-first order from
-    the start set, or None beyond rows_max rows."""
+    the start set, or None beyond rows_max rows. Columns: bamboo first, the gap last (PD-095)."""
+    alphabet = table_columns(alphabet)
     sets = [jump_closure(a, [a['startStateId']])[0]]
     rows = []
     i = 0
@@ -855,10 +861,11 @@ def check_state_table(program, alphabet, where):
     up to length 6 (PD-083): the rows are the right sets."""
     rows = state_table(program, alphabet)
     assert_true(rows is not None, f'{where}: state table too big')
+    columns = table_columns(alphabet)
     for word in words_up_to(alphabet, 6):
         row = 0
         for symbol in word:
-            row = rows[row][1][alphabet.index(symbol)]
+            row = rows[row][1][columns.index(symbol)]
         verdict = 'accept' if rows[row][2] else 'reject'
         assert_true(verdict == nfa_outcome(program, word)[0], f'{where}: state table differs on {word}')
     return len(rows)

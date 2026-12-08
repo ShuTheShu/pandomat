@@ -903,6 +903,8 @@ On 2026-11-28 the project owner asked for a UX review with prototypes. The codin
 
 ## PD-083 – The state table first, then the conversion: L74 split into two levels
 
+*Amended by PD-095: the columns now list bamboo first.*
+
 *Decided on 2026-12-07 by the project owner after playing path 3 („L74 ist schwer. Wir brauchen viele Zustände. Es ist unklar, wie die Zustände sinnvoll benannt werden sollten. Welche Zustände sollten final sein.“; „Sollen wir einfach mal die vollständige Zustandstabelle ausfüllen? Und im nächsten Schritt dann aus der gegebenen Tabelle einen Automaten konstruieren?“; answer „Zwei Level, Zeilen automatisch“). Amends PD-079; implemented in [ADR-138](../decisions/ADR-138-state-table-task.md).*
 
 - **New task type „Zustandstabelle“** (state table): the learner fills in the sets of states of a given NFA, one row per set. For each row and each symbol, checkboxes with the states and „Kein Zustand“ (no state) say where the runs are after that symbol; „Ja“ or „Nein“ says whether a Ja-state is in the set. The first row is the start set.
@@ -1014,6 +1016,26 @@ On 2026-11-28 the project owner asked for a UX review with prototypes. The codin
 - **Every level of „Mehrere Läufe“ uses the automaton for „Das vorletzte Zeichen ist ein Bambus“** (A, B and the Ja-state C), except the optional puzzle L68. Before, „Alle Läufe auf einmal“ (L66) and „Mengen in der Tabelle“ (L107) used a smaller automaton for „Mindestens ein Bambus“ (A and B), so the automaton changed back and forth from level to level, and a learner looked for C where there was none.
 - **L66** (revision 3) shows the three runs of „Lücke, Bambus, Bambus“. None of them stops, so the first set level only merges: „A“, „A“, „A, B“, „A, B, C“. That a state without a rule drops out comes in L67, as before. The introduction no longer says that runs meet: with this automaton two runs are never in the same state at once. Pieces that meet stay in the introduction as a rule and in the puzzle L68.
 - **L107** (revision 2) is the state table of the same automaton with four rows. A tutorial guide does the first row with the learner and leaves the others, as in L104 („Erst vormachen, dann loslassen“). **L102** (revision 2) is the same table without a guide, as the last main level of the chapter.
+
+## PD-094 – Each conversion first derives its table in a level of its own
+
+*Decided on 2026-12-08 by the project owner after playing path 3 („In Pfad 3 Aufgabe 16 braucht man wieder Papier und Bleistift, lass uns erst die Tabelle herleiten (neue Aufgabe) und dann benutzen wir diese Tabelle – mit explizitem Hinweis, dass wir die Tabelle vorher selbst hergeleitet hatten“; for L75 and L76: „beide“). Content only.*
+
+- **„Erst die Tabelle“** (first the table, L113) before „Selbst umwandeln“ (L75): the state table of the guessing automaton for „Das Wort endet mit Lücke, Bambus“, three rows, with a guide on request (after the tutorial of L74).
+- **„Kein Zustand in der Tabelle“** (L114) before „Die leere Menge“ (L76): the table of „Das Wort beginnt und endet mit Bambus“, where the row „Kein Zustand“ appears. The introduction of the empty set moves to L114; it also says that this row becomes a trap later.
+- **L75 and L76** (revision 2) show the guessing automaton and its finished table beside the task (`givenTable`, as in L74). The task says so: „Die Tabelle hast du im letzten Level selbst hergeleitet.“ Their hints and the guide of L75 read the rows of the table instead of working out the sets.
+- **The optional puzzle L77** („Acht Zustände“) stays without a table.
+- **The card „Neu: Mit Falle / Ohne Falle“ skips state tables:** a table of sets needs „Ohne Falle“ for its guessing automaton, but the learner fills in sets and builds no rule, so L113, L75, L114 and L76 do not announce the level rule again and again.
+- Path 3 now has six chapters and 36 levels (30 main levels); all paths: 114 levels in 19 chapters.
+
+## PD-095 – State tables list bamboo first, like the rule table
+
+*Decided on 2026-12-08 by the project owner („In Pfad 3 Aufgabe 15, ist in der Tabelle zuerst Lücke, dann Bambus aber in der Tabelle ist die Reihenfolge andersrum, das verwirrt“; of the two ways offered: „Empfehlung ist gut“). Amends PD-083.*
+
+- **Every state table has the columns „Mit Bambus | Mit Lücke“**, in the input of „Zustandstabelle“ and in the finished table beside a conversion. The rule table keeps bamboo first, as sketched by the owner in PD-075, so the table beside L74 and the learner's rules read alike.
+- **Rows follow the columns:** a new set appears in the order bamboo, then gap.
+- **Texts follow the order:** the intro of the table, the guides of L104, L107, L74 and L75, hints and the short retellings name bamboo before gap.
+- Saved cells of a table whose rows moved are not shown again (new revisions of L102, L107 and L112).
 
 ## Non-goals for version 1
 

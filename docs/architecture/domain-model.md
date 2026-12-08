@@ -360,7 +360,9 @@ classDiagram
   levels are acceptor levels without example words – nondeterministic, or with one next state per
   symbol, where every row is one state (PD-087, [ADR-141](../decisions/ADR-141-state-table-of-a-dfa.md)); the learner fills in the
   state table of `program` ([`state-table.ts`](../../src/core/state-table.ts): the reachable sets
-  breadth first, at most eight rows). A row appears once a checked cell reaches its set; a complete
+  breadth first, at most eight rows; columns bamboo first like the rule table, `tableSymbolOrder`,
+  [ADR-145](../decisions/ADR-145-state-table-in-rule-order.md)). Saved answers belong to one level
+  revision. A row appears once a checked cell reaches its set; a complete
   table completes the level. `acceptor.givenTable` shows the automaton to convert (`given`) as its
   finished table beside a build task.
 - **„Mitlaufen“** (`followRun`, PD-085, [ADR-140](../decisions/ADR-140-follow-run-task.md)) levels

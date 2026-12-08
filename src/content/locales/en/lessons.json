@@ -1476,8 +1476,8 @@
     "source": "7af9f049"
   },
   "lessons/L104-die-tabelle-eines-automaten/sections/0/paragraphs/0": {
-    "text": "Each state gets a row. Next to it stands where it goes with gap and with bamboo.",
-    "source": "7cc846d8"
+    "text": "Each state gets a row. Next to it stands where it goes with bamboo and with gap.",
+    "source": "f9af33c0"
   },
   "lessons/L104-die-tabelle-eines-automaten/sections/0/paragraphs/1": {
     "text": "The last column says whether it is a yes state.",
@@ -1854,26 +1854,6 @@
   "lessons/L74-aus-mengen-werden-zustaende/sections/0/paragraphs/2": {
     "text": "A state says yes if there is a yes state in its row.",
     "source": "dce25eda"
-  },
-  "lessons/L76-die-leere-menge/title": {
-    "text": "No run left",
-    "source": "4eb4d0ae"
-  },
-  "lessons/L76-die-leere-menge/lead": {
-    "text": "Sometimes no run is left after a symbol.",
-    "source": "6e65d65d"
-  },
-  "lessons/L76-die-leere-menge/sections/0/heading": {
-    "text": "The empty set becomes a trap",
-    "source": "a45d9517"
-  },
-  "lessons/L76-die-leere-menge/sections/0/paragraphs/0": {
-    "text": "If no state of the set has a rule for the symbol, the new set is empty.",
-    "source": "3e68cd80"
-  },
-  "lessons/L76-die-leere-menge/sections/0/paragraphs/1": {
-    "text": "The empty set becomes a state like any other: a trap. The trap stays with itself at every symbol and says No at the end of the word.",
-    "source": "0516c53f"
   },
   "lessons/L109-mitlaufen-mit-sprung/title": {
     "text": "On without reading",
@@ -2366,5 +2346,25 @@
   "lessons/L97-ein-baustein-pro-zeichen/sections/1/more/1": {
     "text": "In path 3 you already glued automata together with jumps: “Either – or” is an “or”, “First one, then the other” is one after the other, and “Again and again” is “any number of times”.",
     "source": "51fcfdcc"
+  },
+  "lessons/L114-kein-zustand-in-der-tabelle/title": {
+    "text": "No run left",
+    "source": "4eb4d0ae"
+  },
+  "lessons/L114-kein-zustand-in-der-tabelle/lead": {
+    "text": "Sometimes no run is left after a symbol.",
+    "source": "6e65d65d"
+  },
+  "lessons/L114-kein-zustand-in-der-tabelle/sections/0/heading": {
+    "text": "The empty set becomes a trap",
+    "source": "a45d9517"
+  },
+  "lessons/L114-kein-zustand-in-der-tabelle/sections/0/paragraphs/0": {
+    "text": "If no state of the set has a rule for the symbol, the new set is empty. In the table you then tick “No state”.",
+    "source": "ec3b7095"
+  },
+  "lessons/L114-kein-zustand-in-der-tabelle/sections/0/paragraphs/1": {
+    "text": "The empty set gets a row like any other. Later it becomes a state: a trap. The trap stays with itself at every symbol and says No at the end of the word.",
+    "source": "42d53f47"
   }
 }

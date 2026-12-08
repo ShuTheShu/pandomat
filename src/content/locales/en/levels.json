@@ -2304,8 +2304,8 @@
     "source": "cf826484"
   },
   "levels/L104-die-tabelle-eines-automaten/metadata/description": {
-    "text": "The same automaton for “An even number of bamboos”. Fill in its state table: one row per state. Fill in where it goes with gap and with bamboo. Also say whether it is a yes state. The guide does the first row with you.",
-    "source": "bf761114"
+    "text": "The same automaton for “An even number of bamboos”. Fill in its state table: one row per state. Enter where it goes with bamboo and with gap. Also say whether it is a yes state. The guide does the first row with you.",
+    "source": "6e39cb5c"
   },
   "levels/L104-die-tabelle-eines-automaten/metadata/story": {
     "text": "Each row a state. Then I don't need the graph!",
@@ -2320,12 +2320,12 @@
     "source": "4223ad74"
   },
   "levels/L104-die-tabelle-eines-automaten/guide/steps/0/text": {
-    "text": "The first row is “even”, because that is where the automaton starts. With a gap it stays in “even”. So for gap choose “even”.",
-    "source": "a0fa9d97"
+    "text": "The first row is “even”, because that is where the automaton starts. With bamboo it goes to “odd”. So for bamboo choose “odd”.",
+    "source": "67c85766"
   },
   "levels/L104-die-tabelle-eines-automaten/guide/steps/1/text": {
-    "text": "With bamboo “even” goes to “odd”. Choose that for bamboo.",
-    "source": "cc833b5e"
+    "text": "With gap “even” stays in “even”. Choose that for gap.",
+    "source": "b0205e1a"
   },
   "levels/L104-die-tabelle-eines-automaten/guide/steps/2/text": {
     "text": "“even” is a yes state: it has a double border in the graph. Choose “Yes” in the last column. Then press “Check”.",
@@ -2336,8 +2336,8 @@
     "source": "350a6038"
   },
   "levels/L104-die-tabelle-eines-automaten/hints/0": {
-    "text": "Look at the state of the row in the graph. Where does its arrow go with gap, where with bamboo?",
-    "source": "7faf40cf"
+    "text": "Look at the state of the row in the graph. Where does its arrow go with bamboo, where with gap?",
+    "source": "5df8c05d"
   },
   "levels/L104-die-tabelle-eines-automaten/hints/1": {
     "text": "A bamboo switches between “even” and “odd”. A gap changes nothing.",
@@ -2376,8 +2376,8 @@
     "source": "ac6e7aa4"
   },
   "levels/L105-automat-aus-der-tabelle/hints/1": {
-    "text": "The column for gap and the column for bamboo say where the rules of the state go.",
-    "source": "e4464ba2"
+    "text": "The column for bamboo and the column for gap say where the rules of the state go.",
+    "source": "d7da83b2"
   },
   "levels/L105-automat-aus-der-tabelle/hints/2": {
     "text": "If the last column says Yes, the state is a yes state.",
@@ -2604,12 +2604,12 @@
     "source": "c60bf9f2"
   },
   "levels/L107-mengen-in-der-tabelle/guide/steps/0/text": {
-    "text": "The first row is “A”, because that is where the automaton starts. With a gap A stays in A. So for gap tick only A.",
-    "source": "73c8a518"
+    "text": "The first row is “A”, because that is where the automaton starts. With bamboo A has two rules: to A and to B. Tick both for bamboo.",
+    "source": "f2e27eaf"
   },
   "levels/L107-mengen-in-der-tabelle/guide/steps/1/text": {
-    "text": "With bamboo A has two rules: to A and to B. Tick both for bamboo.",
-    "source": "189104f3"
+    "text": "With a gap A stays in A. So for gap tick only A.",
+    "source": "af007f1c"
   },
   "levels/L107-mengen-in-der-tabelle/guide/steps/2/text": {
     "text": "There is no yes state in “A”, because only C is one. Choose “No” in the last column. Then press “Check”.",
@@ -2660,8 +2660,8 @@
     "source": "b5a7f7c3"
   },
   "levels/L102-die-zustandstabelle/hints/1": {
-    "text": "A goes to A with a gap, and to A and to B with a bamboo. B goes to C with every symbol. C has no rule.",
-    "source": "392a53a0"
+    "text": "A goes to A and to B with a bamboo, and to A with a gap. B goes to C with every symbol. C has no rule.",
+    "source": "1ff17619"
   },
   "levels/L102-die-zustandstabelle/hints/2": {
     "text": "There are four rows: A, A+B, A+C and A+B+C. A yes state is in it if C is in the set.",
@@ -2920,76 +2920,76 @@
     "source": "c40bf6cc"
   },
   "levels/L74-aus-mengen-werden-zustaende/guide/steps/1/text": {
-    "text": "In row A, “A” stands at gap. Choose “A” for gap.",
-    "source": "83eef061"
+    "text": "In row A, “A+B” stands at bamboo. This state does not exist yet. Choose “+ New state”.",
+    "source": "75b23617"
   },
   "levels/L74-aus-mengen-werden-zustaende/guide/steps/2/text": {
-    "text": "At bamboo stands “A+B”. This state does not exist yet. Choose “+ New state”.",
-    "source": "1ca893d5"
-  },
-  "levels/L74-aus-mengen-werden-zustaende/guide/steps/3/text": {
     "text": "Name it “A+B”, just like the row.",
     "source": "90639b2a"
   },
-  "levels/L74-aus-mengen-werden-zustaende/guide/steps/3/done/name": {
+  "levels/L74-aus-mengen-werden-zustaende/guide/steps/2/done/name": {
     "text": "A+B",
     "source": "9660c2a5"
+  },
+  "levels/L74-aus-mengen-werden-zustaende/guide/steps/3/text": {
+    "text": "At gap stands “A”. Choose “A” for gap.",
+    "source": "be8228c3"
   },
   "levels/L74-aus-mengen-werden-zustaende/guide/steps/4/text": {
     "text": "There is no yes state in row A. Choose “No” at the end of the word of A.",
     "source": "7f25c215"
   },
   "levels/L74-aus-mengen-werden-zustaende/guide/steps/5/text": {
-    "text": "Now row A+B. At gap stands “A+C”. Choose “+ New state”.",
-    "source": "909a040a"
+    "text": "Now row A+B. At bamboo stands “A+B+C”. Choose “+ New state”.",
+    "source": "20567e6c"
   },
   "levels/L74-aus-mengen-werden-zustaende/guide/steps/6/text": {
-    "text": "Name it “A+C”.",
-    "source": "1f05b6cf"
-  },
-  "levels/L74-aus-mengen-werden-zustaende/guide/steps/6/done/name": {
-    "text": "A+C",
-    "source": "9560c112"
-  },
-  "levels/L74-aus-mengen-werden-zustaende/guide/steps/7/text": {
-    "text": "At bamboo stands “A+B+C”. Choose “+ New state”.",
-    "source": "5b4d69c2"
-  },
-  "levels/L74-aus-mengen-werden-zustaende/guide/steps/8/text": {
     "text": "Name it “A+B+C”.",
     "source": "cc1c9776"
   },
-  "levels/L74-aus-mengen-werden-zustaende/guide/steps/8/done/name": {
+  "levels/L74-aus-mengen-werden-zustaende/guide/steps/6/done/name": {
     "text": "A+B+C",
     "source": "a283db6b"
+  },
+  "levels/L74-aus-mengen-werden-zustaende/guide/steps/7/text": {
+    "text": "At gap stands “A+C”. Choose “+ New state”.",
+    "source": "7c773d60"
+  },
+  "levels/L74-aus-mengen-werden-zustaende/guide/steps/8/text": {
+    "text": "Name it “A+C”.",
+    "source": "1f05b6cf"
+  },
+  "levels/L74-aus-mengen-werden-zustaende/guide/steps/8/done/name": {
+    "text": "A+C",
+    "source": "9560c112"
   },
   "levels/L74-aus-mengen-werden-zustaende/guide/steps/9/text": {
     "text": "There is no yes state in row A+B either. Choose “No” at the end of the word.",
     "source": "5fd711f9"
   },
   "levels/L74-aus-mengen-werden-zustaende/guide/steps/10/text": {
-    "text": "Row A+C: at gap stands “A”. Choose “A”.",
-    "source": "f990c968"
+    "text": "Row A+B+C: at bamboo stands “A+B+C”. Choose “A+B+C”.",
+    "source": "a3709b56"
   },
   "levels/L74-aus-mengen-werden-zustaende/guide/steps/11/text": {
-    "text": "At bamboo stands “A+B”. Choose “A+B”.",
-    "source": "67e09ddf"
+    "text": "At gap stands “A+C”. Choose “A+C”.",
+    "source": "d60de50c"
   },
   "levels/L74-aus-mengen-werden-zustaende/guide/steps/12/text": {
-    "text": "There is a yes state in row A+C. Choose “Yes” at the end of the word.",
-    "source": "ca0022c5"
+    "text": "There is a yes state in row A+B+C. Choose “Yes” at the end of the word.",
+    "source": "caef5448"
   },
   "levels/L74-aus-mengen-werden-zustaende/guide/steps/13/text": {
-    "text": "The last row A+B+C: at gap stands “A+C”. Choose “A+C”.",
-    "source": "c60cb9ab"
+    "text": "The last row A+C: at bamboo stands “A+B”. Choose “A+B”.",
+    "source": "adb88023"
   },
   "levels/L74-aus-mengen-werden-zustaende/guide/steps/14/text": {
-    "text": "At bamboo stands “A+B+C”. Choose “A+B+C”.",
-    "source": "32a3b253"
+    "text": "At gap stands “A”. Choose “A”.",
+    "source": "a64f47b8"
   },
   "levels/L74-aus-mengen-werden-zustaende/guide/steps/15/text": {
-    "text": "There is a yes state in row A+B+C too. Choose “Yes” at the end of the word.",
-    "source": "469d2929"
+    "text": "There is a yes state in row A+C too. Choose “Yes” at the end of the word.",
+    "source": "bbec0af8"
   },
   "levels/L74-aus-mengen-werden-zustaende/guide/steps/16/text": {
     "text": "Test your automaton. It says the same as the given one for every word.",
@@ -3000,24 +3000,76 @@
     "source": "900950f2"
   },
   "levels/L74-aus-mengen-werden-zustaende/hints/1": {
-    "text": "The columns “With gap” and “With bamboo” say where the rule of the state goes.",
-    "source": "1f8cb89c"
+    "text": "The columns “With bamboo” and “With gap” say where the rule of the state goes.",
+    "source": "1cc38d80"
   },
   "levels/L74-aus-mengen-werden-zustaende/hints/2": {
     "text": "If “Yes state in it?” says Yes, the state says yes at the end of the word.",
     "source": "a7d1332f"
+  },
+  "levels/L113-erst-die-tabelle/metadata/title": {
+    "text": "First the table",
+    "source": "ba81003e"
+  },
+  "levels/L113-erst-die-tabelle/metadata/description": {
+    "text": "Here is a guessing automaton for “The word ends with gap, bamboo”. Fill in its state table. In the next level you build the automaton with one rule per symbol from your table.",
+    "source": "6efd3147"
+  },
+  "levels/L113-erst-die-tabelle/metadata/story": {
+    "text": "First the table, then the automaton. That way I need no paper!",
+    "source": "47b6eca2"
+  },
+  "levels/L113-erst-die-tabelle/task/program/states/A/name": {
+    "text": "A",
+    "source": "c40bf6cc"
+  },
+  "levels/L113-erst-die-tabelle/task/program/states/B/name": {
+    "text": "B",
+    "source": "c70bfb85"
+  },
+  "levels/L113-erst-die-tabelle/task/program/states/C/name": {
+    "text": "C",
+    "source": "c60bf9f2"
+  },
+  "levels/L113-erst-die-tabelle/guide/steps/0/text": {
+    "text": "The first row is “A”, because that is where the automaton starts. With bamboo A stays in A. For bamboo tick only A.",
+    "source": "7db0ab8d"
+  },
+  "levels/L113-erst-die-tabelle/guide/steps/1/text": {
+    "text": "With gap A has two rules: to A and to B. For gap tick A and B.",
+    "source": "97f4a3e6"
+  },
+  "levels/L113-erst-die-tabelle/guide/steps/2/text": {
+    "text": "There is no yes state in “A”. Choose “No” and press “Check”. Then the row “A+B” is added.",
+    "source": "315bfd71"
+  },
+  "levels/L113-erst-die-tabelle/guide/steps/3/text": {
+    "text": "For “A+B” look at A and at B on their own. Take all targets together. Go on like this until no new row comes.",
+    "source": "d2bc9152"
+  },
+  "levels/L113-erst-die-tabelle/hints/0": {
+    "text": "Look at each state of the set on its own: where does its rule lead with this symbol? Take all targets together.",
+    "source": "e21013c0"
+  },
+  "levels/L113-erst-die-tabelle/hints/1": {
+    "text": "B has only one rule: with bamboo to C. C has no rule at all.",
+    "source": "acf532e5"
+  },
+  "levels/L113-erst-die-tabelle/hints/2": {
+    "text": "There are three rows: A, A+B and A+C. Only A+C holds the yes state C.",
+    "source": "905b4523"
   },
   "levels/L75-selbst-umwandeln/metadata/title": {
     "text": "Convert it yourself",
     "source": "e26eee1d"
   },
   "levels/L75-selbst-umwandeln/metadata/description": {
-    "text": "Beside the task is an automaton for “The word ends with gap, bamboo”. Build an automaton with only one rule per symbol that says the same for every word. This time there is no finished table. Start with the set “A” and look where the runs go at each symbol. Every new set of states becomes a state.",
-    "source": "05df8222"
+    "text": "Next to the task are the guessing automaton for “The word ends with gap, bamboo” and its state table. You derived the table yourself in the last level. Build from it an automaton with only one rule per symbol. Each row becomes a state with the name of the row.",
+    "source": "ba51b16c"
   },
   "levels/L75-selbst-umwandeln/metadata/story": {
-    "text": "Now I convert it myself.",
-    "source": "968df91c"
+    "text": "My own table! Now it becomes an automaton.",
+    "source": "4f5739d0"
   },
   "levels/L75-selbst-umwandeln/acceptor/given/states/A/name": {
     "text": "A",
@@ -3032,88 +3084,124 @@
     "source": "c60bf9f2"
   },
   "levels/L75-selbst-umwandeln/guide/steps/0/text": {
-    "text": "Name the first state “A”, like the set where everything starts.",
-    "source": "6a81a592"
+    "text": "The first row is called “A”. Name your first state “A”.",
+    "source": "dbf483fd"
   },
   "levels/L75-selbst-umwandeln/guide/steps/0/done/name": {
     "text": "A",
     "source": "c40bf6cc"
   },
   "levels/L75-selbst-umwandeln/guide/steps/1/text": {
-    "text": "From A with a gap the runs are in A and B. Choose “+ New state”.",
-    "source": "e00c4290"
+    "text": "In row A, “A” stands at bamboo. Choose “A” for bamboo.",
+    "source": "64e950b1"
   },
   "levels/L75-selbst-umwandeln/guide/steps/2/text": {
-    "text": "Name it “A+B”.",
-    "source": "8fe3ee6c"
+    "text": "At gap stands “A+B”. This state does not exist yet. Choose “+ New state”.",
+    "source": "634028fa"
   },
-  "levels/L75-selbst-umwandeln/guide/steps/2/done/name": {
+  "levels/L75-selbst-umwandeln/guide/steps/3/text": {
+    "text": "Name it “A+B”, just like the row.",
+    "source": "90639b2a"
+  },
+  "levels/L75-selbst-umwandeln/guide/steps/3/done/name": {
     "text": "A+B",
     "source": "9660c2a5"
   },
-  "levels/L75-selbst-umwandeln/guide/steps/3/text": {
-    "text": "From A with a bamboo the runs stay in A. Choose “A”.",
-    "source": "c5cd93a3"
-  },
   "levels/L75-selbst-umwandeln/guide/steps/4/text": {
-    "text": "A is not a yes state. Choose “No” at the end of the word.",
-    "source": "6cf9e851"
+    "text": "There is no yes state in row A. Choose “No” at the end of the word of A.",
+    "source": "7f25c215"
   },
   "levels/L75-selbst-umwandeln/guide/steps/5/text": {
-    "text": "From A+B with a gap: A goes to A and B, B has no rule. Choose “A+B”.",
-    "source": "ec29a888"
+    "text": "Row A+B: at bamboo stands “A+C”. Choose “+ New state”.",
+    "source": "58230f06"
   },
   "levels/L75-selbst-umwandeln/guide/steps/6/text": {
-    "text": "From A+B with a bamboo: A goes to A, B to C. Choose “+ New state”.",
-    "source": "88e5115a"
-  },
-  "levels/L75-selbst-umwandeln/guide/steps/7/text": {
     "text": "Name it “A+C”.",
     "source": "1f05b6cf"
   },
-  "levels/L75-selbst-umwandeln/guide/steps/7/done/name": {
+  "levels/L75-selbst-umwandeln/guide/steps/6/done/name": {
     "text": "A+C",
     "source": "9560c112"
   },
+  "levels/L75-selbst-umwandeln/guide/steps/7/text": {
+    "text": "At gap stands “A+B”. Choose “A+B”.",
+    "source": "57670a62"
+  },
   "levels/L75-selbst-umwandeln/guide/steps/8/text": {
-    "text": "In A+B no run is in C. Choose “No” at the end of the word.",
-    "source": "a3946904"
+    "text": "There is no yes state in row A+B either. Choose “No” at the end of the word.",
+    "source": "5fd711f9"
   },
   "levels/L75-selbst-umwandeln/guide/steps/9/text": {
-    "text": "From A+C with a gap: A and B again. Choose “A+B”.",
-    "source": "5695bc48"
+    "text": "Row A+C: at bamboo stands “A”. Choose “A”.",
+    "source": "d81f0491"
   },
   "levels/L75-selbst-umwandeln/guide/steps/10/text": {
-    "text": "From A+C with a bamboo only A is left. Choose “A”.",
-    "source": "61e951d2"
+    "text": "At gap stands “A+B”. Choose “A+B”.",
+    "source": "57670a62"
   },
   "levels/L75-selbst-umwandeln/guide/steps/11/text": {
-    "text": "A+C contains the yes state C. Choose “Yes” at the end of the word.",
-    "source": "fdcbd99e"
+    "text": "There is a yes state in row A+C. Choose “Yes” at the end of the word.",
+    "source": "ca0022c5"
   },
   "levels/L75-selbst-umwandeln/guide/steps/12/text": {
     "text": "Test your automaton.",
     "source": "86d480df"
   },
   "levels/L75-selbst-umwandeln/hints/0": {
-    "text": "The start is the set “A”. Where do the runs from A go with a gap?",
-    "source": "da3051b8"
+    "text": "Each row of your table becomes a state. Name it just like the row.",
+    "source": "4f6a5eaa"
   },
   "levels/L75-selbst-umwandeln/hints/1": {
-    "text": "Every new set becomes a new state. You are done when no new set comes up any more.",
-    "source": "8cf4a815"
+    "text": "The columns “With bamboo” and “With gap” say where the rules of the state go.",
+    "source": "62d26c6b"
   },
   "levels/L75-selbst-umwandeln/hints/2": {
-    "text": "There are three sets: “A”, “A+B” and “A+C”. Only “A+C” contains the Yes state C.",
-    "source": "890df440"
+    "text": "Only row “A+C” holds a yes state. This state says Yes at the end of the word.",
+    "source": "32fa7665"
+  },
+  "levels/L114-kein-zustand-in-der-tabelle/metadata/title": {
+    "text": "No state in the table",
+    "source": "6d170716"
+  },
+  "levels/L114-kein-zustand-in-der-tabelle/metadata/description": {
+    "text": "Here is a guessing automaton for “The word begins and ends with bamboo”. Fill in its state table. Careful: here the set can become empty. Then you tick “No state”.",
+    "source": "c32d7911"
+  },
+  "levels/L114-kein-zustand-in-der-tabelle/metadata/story": {
+    "text": "No run left? That gets a row too.",
+    "source": "b8132ce5"
+  },
+  "levels/L114-kein-zustand-in-der-tabelle/task/program/states/A/name": {
+    "text": "A",
+    "source": "c40bf6cc"
+  },
+  "levels/L114-kein-zustand-in-der-tabelle/task/program/states/B/name": {
+    "text": "B",
+    "source": "c70bfb85"
+  },
+  "levels/L114-kein-zustand-in-der-tabelle/task/program/states/C/name": {
+    "text": "C",
+    "source": "c60bf9f2"
+  },
+  "levels/L114-kein-zustand-in-der-tabelle/hints/0": {
+    "text": "From A with gap no state has a rule. Tick “No state”.",
+    "source": "1dabe562"
+  },
+  "levels/L114-kein-zustand-in-der-tabelle/hints/1": {
+    "text": "The row “No state” goes to “No state” again with every symbol and says No.",
+    "source": "f29d8032"
+  },
+  "levels/L114-kein-zustand-in-der-tabelle/hints/2": {
+    "text": "There are four rows: A, B+C, No state and B.",
+    "source": "ab05de62"
   },
   "levels/L76-die-leere-menge/metadata/title": {
     "text": "The empty set",
     "source": "94f8c636"
   },
   "levels/L76-die-leere-menge/metadata/description": {
-    "text": "Beside the task stands an automaton for “The word starts and ends with bamboo”. Build an automaton with only one rule per symbol that says the same for every word. Careful: here the set can become empty.",
-    "source": "23eb4779"
+    "text": "Next to the task are the guessing automaton for “The word begins and ends with bamboo” and its state table. You derived the table yourself in the last level. Build from it an automaton with only one rule per symbol. The row “No state” becomes a trap.",
+    "source": "8fe312a2"
   },
   "levels/L76-die-leere-menge/metadata/story": {
     "text": "No run left? Then I need a trap.",
@@ -3132,12 +3220,12 @@
     "source": "c60bf9f2"
   },
   "levels/L76-die-leere-menge/hints/0": {
-    "text": "From A with a gap no state has a rule. The set is empty.",
-    "source": "362d7b29"
+    "text": "Each row of your table becomes a state, “No state” too.",
+    "source": "b66f30ea"
   },
   "levels/L76-die-leere-menge/hints/1": {
-    "text": "The empty set becomes a trap. The trap stays with itself at every symbol and says No.",
-    "source": "f562bcac"
+    "text": "“No state” becomes a trap: the trap stays with itself at every symbol and says No.",
+    "source": "e41f82c7"
   },
   "levels/L76-die-leere-menge/hints/2": {
     "text": "Four states are enough: “A”, “B+C”, “B” and the trap.",
@@ -3736,8 +3824,8 @@
     "source": "30b8407f"
   },
   "levels/L112-spruenge-in-der-tabelle/hints/1": {
-    "text": "From there a gap leads to “even” and a bamboo to “only bamboo+odd”.",
-    "source": "84eb969c"
+    "text": "From there a bamboo leads to “only bamboo+odd” and a gap to “even”.",
+    "source": "d1b4cb94"
   },
   "levels/L112-spruenge-in-der-tabelle/hints/2": {
     "text": "There are five rows. A row says Yes if “only bamboo” or “even” is in it.",

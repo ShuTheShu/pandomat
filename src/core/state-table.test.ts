@@ -67,12 +67,14 @@ const SECOND_LAST = acceptor(
 describe('state table (PD-083)', () => {
   it('lists the reachable sets breadth first, with the next row per symbol and Ja', () => {
     const table = stateTable(SECOND_LAST, ALPHABET)
-    expect(table?.rows.map((r) => r.set.join('+'))).toEqual(['A', 'A+B', 'A+C', 'A+B+C'])
+    // The columns read like the rule table: bamboo first, the gap last (PD-095).
+    expect(table?.alphabet).toEqual([B, L])
+    expect(table?.rows.map((r) => r.set.join('+'))).toEqual(['A', 'A+B', 'A+B+C', 'A+C'])
     expect(table?.rows.map((r) => r.next)).toEqual([
-      [0, 1],
+      [1, 0],
       [2, 3],
-      [0, 1],
       [2, 3],
+      [1, 0],
     ])
     expect(table?.rows.map((r) => r.accepting)).toEqual([false, false, true, true])
   })
@@ -81,7 +83,7 @@ describe('state table (PD-083)', () => {
     const table = stateTable(SECOND_LAST, ALPHABET)
     if (table === undefined) throw new Error('no table')
     for (const word of wordsUpTo(ALPHABET, 6)) {
-      const row = word.reduce((r, symbol) => table.rows[r]?.next[ALPHABET.indexOf(symbol as 'none')] ?? 0, 0)
+      const row = word.reduce((r, symbol) => table.rows[r]?.next[table.alphabet.indexOf(symbol)] ?? 0, 0)
       expect(table.rows[row]?.accepting ? 'accept' : 'reject').toBe(nfaVerdict(SECOND_LAST, word))
     }
   })
@@ -95,7 +97,7 @@ describe('state table (PD-083)', () => {
       [jump('j', 'Q', 'S'), rule('s', 'S', 'T', B), rule('tL', 'T', 'T', L), rule('tB', 'T', 'T', B)],
     )
     const table = stateTable(startsWithB, ALPHABET)
-    expect(table?.rows.map((r) => r.set.join('+'))).toEqual(['Q+S', '', 'T'])
+    expect(table?.rows.map((r) => r.set.join('+'))).toEqual(['Q+S', 'T', ''])
     expect(rowName([], 'Kein Zustand', (id) => id)).toBe('Kein Zustand')
     expect(rowName(['A', 'B'], 'Kein Zustand', (id) => `«${id}»`)).toBe('«A»+«B»')
   })
@@ -126,9 +128,9 @@ describe('state table (PD-083)', () => {
     const first = { [tableCellId(0, L)]: 'A', [tableCellId(0, B)]: 'A,B', [tableEndId(0)]: TABLE_NO }
     const progress = tableProgress(table, first)
     expect(progress.shown).toEqual([0, 1])
-    expect([...progress.correct]).toEqual([tableCellId(0, L), tableCellId(0, B), tableEndId(0)])
+    expect([...progress.correct]).toEqual([tableCellId(0, B), tableCellId(0, L), tableEndId(0)])
     // An answer for a row not reached yet counts only once the row is shown.
-    const ahead = { ...first, [tableCellId(2, L)]: 'A' }
+    const ahead = { ...first, [tableCellId(2, L)]: 'A,C' }
     expect(tableProgress(table, ahead).correct.has(tableCellId(2, L))).toBe(false)
     const all = Object.fromEntries(tableAnswers(table))
     expect(tableProgress(table, all)).toMatchObject({ shown: [0, 1, 2, 3], complete: true })
