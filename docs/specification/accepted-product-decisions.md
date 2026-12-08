@@ -983,6 +983,17 @@ On 2026-11-28 the project owner asked for a UX review with prototypes. The codin
 - **First for path 3:** each of its five chapters has a recap; new chapters of path 3 get theirs with their content. Other paths may follow; a chapter without one shows nothing.
 - Sentences have at most 20 words, as in all content.
 
+## PD-091 – Path 3 starts with the state table and gets gentler steps
+
+*Decided on 2026-12-08 by the project owner (plan approved with „Ja“), step 3 of the plan of PD-085 to PD-090. Content only; the tools are PD-087 to PD-090.*
+
+- **A new first chapter „Die Zustandstabelle“** (the state table), before any guessing, with the even/odd automaton („gerade“ / „ungerade“, even / odd): first „Mitlaufen“ (follow along, L103), then its state table with one row per state (L104). Its guide does the first row with the learner and leaves the second („Erst vormachen, dann loslassen“, show first, then let go). The optional puzzle builds an automaton from a given state table (L105). The introduction „Drei Tabellen“ (three tables) tells the rule table, the Lauf-Tabelle and the state table apart.
+- **„Mehrere Läufe“** gains „Finde alle Läufe“ (L106) right after „Finde einen Lauf zum Ja“; „Gibt es einen Lauf zum Ja?“ (L65) asks „Warum?“ for two of its three words (revision 2). After „In welchen Zuständen?“ a small state table with two rows, one per set of states, comes first (L107); the big one, „Die Zustandstabelle“ (L102), moves from „Umwandeln“ right after it, so the chapter ends with the table.
+- **„Mehrere Folgezustände“** starts with „Eine Regel fehlt“ (one rule is missing, L108): a given automaton lacks one rule for Bambus, and the learner adds it with „+ Regel“.
+- **A story „Warum raten?“** (why guess?) runs through the introductions: guessing gives three states instead of four in „Das vorletzte Zeichen“, and the next chapter shows that it always works without guessing.
+- **Game pieces as words only:** the introductions compare the states of a run to „Spielsteine“ (game pieces) on the graph. A run is the way of one stone; stones on the same state are one stone („8 Läufe, aber nur zwei Steine“). The app draws no stones, and „Lauf“ keeps its meaning.
+- Path 3 now has six chapters and 30 levels (24 main levels); the chapter recaps (PD-090) follow the new chapters.
+
 ## Non-goals for version 1
 
 No cloud synchronization, no multi-user account (local profiles without login per PD-014 are not accounts), no role management, no hidden exam tests, no automatic solvability search for custom levels, no bounded world edges.

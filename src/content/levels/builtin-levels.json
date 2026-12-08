@@ -11498,6 +11498,386 @@
     {
       "format": "pandomat-level",
       "schemaVersion": 1,
+      "revision": 1,
+      "id": "L103-mitlaufen",
+      "metadata": {
+        "title": "Mitlaufen",
+        "description": "Erinnerst du dich an „Gerade viele Bambusse“? Hier ist ein Automat dafür. Lauf mit: Trag Spalte für Spalte ein, in welchem Zustand er nach jedem Zeichen ist. Am Ende sagst du, ob er Ja sagt.",
+        "difficulty": 2,
+        "story": "Ein Zeichen, ein Zustand. Ich schreibe mit!",
+        "author": "Pandomat",
+        "tags": ["laeufe", "mitlaufen"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "words": [
+          {
+            "id": "w1",
+            "word": ["pink", "none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": ["none", "pink", "none"],
+            "expected": "reject"
+          }
+        ]
+      },
+      "task": {
+        "type": "followRun",
+        "program": {
+          "kind": "acceptor",
+          "startStateId": "g",
+          "states": [
+            {
+              "id": "g",
+              "name": "gerade",
+              "selectedSensors": ["blossomKind"],
+              "accepting": true
+            },
+            {
+              "id": "u",
+              "name": "ungerade",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            }
+          ],
+          "transitions": [
+            {
+              "id": "gL",
+              "from": "g",
+              "to": "g",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "gB",
+              "from": "g",
+              "to": "u",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "uL",
+              "from": "u",
+              "to": "u",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "uB",
+              "from": "u",
+              "to": "g",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Schau auf die letzte ausgefüllte Spalte. Welche Regel hat dieser Zustand für das neue Zeichen?",
+        "Ein Bambus wechselt zwischen „gerade“ und „ungerade“. Eine Lücke ändert nichts.",
+        "„gerade“ ist der Ja-Zustand. Endet der Lauf dort, sagt der Automat Ja."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "revision": 1,
+      "id": "L104-die-tabelle-eines-automaten",
+      "metadata": {
+        "title": "Die Tabelle eines Automaten",
+        "description": "Derselbe Automat für „Gerade viele Bambusse“. Fülle seine Zustandstabelle aus: eine Zeile pro Zustand. Trag ein, wohin er mit Lücke und mit Bambus geht. Sag dazu, ob es ein Ja-Zustand ist. Die Anleitung macht die erste Zeile mit dir.",
+        "difficulty": 2,
+        "story": "Jede Zeile ein Zustand. Dann brauche ich den Graphen nicht!",
+        "author": "Pandomat",
+        "tags": ["tabelle"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "words": []
+      },
+      "task": {
+        "type": "stateTable",
+        "program": {
+          "kind": "acceptor",
+          "startStateId": "g",
+          "states": [
+            {
+              "id": "g",
+              "name": "gerade",
+              "selectedSensors": ["blossomKind"],
+              "accepting": true
+            },
+            {
+              "id": "u",
+              "name": "ungerade",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            }
+          ],
+          "transitions": [
+            {
+              "id": "gL",
+              "from": "g",
+              "to": "g",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "gB",
+              "from": "g",
+              "to": "u",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "uL",
+              "from": "u",
+              "to": "u",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "uB",
+              "from": "u",
+              "to": "g",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            }
+          ]
+        }
+      },
+      "guide": {
+        "mode": "tutorial",
+        "steps": [
+          {
+            "text": "Die erste Zeile ist „gerade“, denn dort beginnt der Automat. Mit Lücke bleibt er in „gerade“. Wähle bei Lücke also „gerade“.",
+            "target": {
+              "kind": "none"
+            },
+            "done": {
+              "type": "confirm"
+            }
+          },
+          {
+            "text": "Mit Bambus geht „gerade“ nach „ungerade“. Wähle das bei Bambus.",
+            "target": {
+              "kind": "none"
+            },
+            "done": {
+              "type": "confirm"
+            }
+          },
+          {
+            "text": "„gerade“ ist ein Ja-Zustand: Er hat im Graphen einen doppelten Rand. Wähle in der letzten Spalte „Ja“. Dann drück „Prüfen“.",
+            "target": {
+              "kind": "none"
+            },
+            "done": {
+              "type": "confirm"
+            }
+          },
+          {
+            "text": "Jetzt kommt die Zeile „ungerade“ dazu. Die füllst du allein aus. Schau dafür in den Graphen.",
+            "target": {
+              "kind": "none"
+            },
+            "done": {
+              "type": "confirm"
+            }
+          }
+        ]
+      },
+      "hints": [
+        "Schau im Graphen auf den Zustand der Zeile. Wohin führt sein Pfeil mit Lücke, wohin mit Bambus?",
+        "Ein Bambus wechselt zwischen „gerade“ und „ungerade“. Eine Lücke ändert nichts.",
+        "Nur „gerade“ ist ein Ja-Zustand."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "revision": 1,
+      "id": "L105-automat-aus-der-tabelle",
+      "metadata": {
+        "title": "Automat aus der Tabelle",
+        "description": "Neben der Aufgabe steht die Zustandstabelle eines Automaten. Er sagt Ja, wenn die Anzahl Bambusse durch drei teilbar ist. Baue ihn nach: Jede Zeile wird ein Zustand mit dem Namen der Zeile. Die Spalten sagen, wohin seine Regeln gehen.",
+        "difficulty": 3,
+        "story": "Erst die Tabelle, dann der Graph!",
+        "author": "Pandomat",
+        "tags": ["tabelle"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "given": {
+          "kind": "acceptor",
+          "startStateId": "A",
+          "states": [
+            {
+              "id": "A",
+              "name": "A",
+              "selectedSensors": ["blossomKind"],
+              "accepting": true
+            },
+            {
+              "id": "B",
+              "name": "B",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            },
+            {
+              "id": "C",
+              "name": "C",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            }
+          ],
+          "transitions": [
+            {
+              "id": "aL",
+              "from": "A",
+              "to": "A",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "aB",
+              "from": "A",
+              "to": "B",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "bL",
+              "from": "B",
+              "to": "B",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "bB",
+              "from": "B",
+              "to": "C",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "cL",
+              "from": "C",
+              "to": "C",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "cB",
+              "from": "C",
+              "to": "A",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            }
+          ]
+        },
+        "givenTable": true,
+        "words": [
+          {
+            "id": "w1",
+            "word": [],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": ["pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w3",
+            "word": ["pink", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w4",
+            "word": ["pink", "pink", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w5",
+            "word": ["none", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w6",
+            "word": ["pink", "none", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w7",
+            "word": ["pink", "none", "pink", "none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w8",
+            "word": ["none", "pink", "pink", "none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w9",
+            "word": ["pink", "pink", "pink", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w10",
+            "word": ["pink", "none", "none", "pink"],
+            "expected": "reject"
+          }
+        ]
+      },
+      "hints": [
+        "Jede Zeile wird ein Zustand. Nenne ihn genau wie die Zeile.",
+        "Die Spalte für Lücke und die Spalte für Bambus sagen, wohin die Regeln des Zustands gehen.",
+        "Steht in der letzten Spalte Ja, ist der Zustand ein Ja-Zustand."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
       "id": "L64-finde-einen-lauf",
       "revision": 2,
       "metadata": {
@@ -11647,11 +12027,125 @@
     {
       "format": "pandomat-level",
       "schemaVersion": 1,
-      "id": "L65-gibt-es-einen-lauf",
       "revision": 1,
+      "id": "L106-finde-alle-laeufe",
+      "metadata": {
+        "title": "Finde alle Läufe",
+        "description": "Wieder der Automat für „Das vorletzte Zeichen ist ein Bambus“. Diesmal suchst du nicht einen Lauf, sondern alle. Spiel mit „Selbst wählen“ jeden Lauf bis zum Ende. Auch die Läufe zum Nein zählen, und die, die vorher aufhören.",
+        "difficulty": 2,
+        "story": "Jeden Weg einmal! Dann kenne ich alle.",
+        "author": "Pandomat",
+        "tags": ["laeufe"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "nondeterminism": "nextStates",
+        "runView": "choose",
+        "words": [
+          {
+            "id": "w1",
+            "word": ["pink", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": ["pink", "pink", "none"],
+            "expected": "accept"
+          }
+        ]
+      },
+      "task": {
+        "type": "findRun",
+        "program": {
+          "kind": "acceptor",
+          "startStateId": "A",
+          "states": [
+            {
+              "id": "A",
+              "name": "A",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            },
+            {
+              "id": "B",
+              "name": "B",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            },
+            {
+              "id": "C",
+              "name": "C",
+              "selectedSensors": ["blossomKind"],
+              "accepting": true
+            }
+          ],
+          "transitions": [
+            {
+              "id": "aL",
+              "from": "A",
+              "to": "A",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "aB",
+              "from": "A",
+              "to": "A",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "aBb",
+              "from": "A",
+              "to": "B",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "bL",
+              "from": "B",
+              "to": "C",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "bB",
+              "from": "B",
+              "to": "C",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            }
+          ]
+        },
+        "all": true
+      },
+      "hints": [
+        "Jede Wahl gibt einen anderen Lauf. Geh mit „Schritt zurück“ zur letzten Wahl und nimm den anderen Weg.",
+        "„Bambus, Bambus, Lücke“ hat drei Läufe. Einer hört schon vor dem Wortende auf.",
+        "Wählst du beim ersten Bambus B, ist der Lauf zu früh in C. C hat keine Regel, also hört er auf."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "id": "L65-gibt-es-einen-lauf",
+      "revision": 2,
       "metadata": {
         "title": "Gibt es einen Lauf zum Ja?",
-        "description": "Derselbe Automat. Sagt er bei diesen Wörtern Ja oder Nein? Ja heißt: Mindestens ein Lauf endet im Ja-Zustand. Für ein Nein musst du alle Läufe probieren. Die Lauf-Tabelle zählt mit.",
+        "description": "Derselbe Automat. Warum sagt er bei diesen Wörtern Ja oder Nein? Ja heißt: Mindestens ein Lauf endet im Ja-Zustand. Für ein Nein musst du alle Läufe probieren. Die Lauf-Tabelle zählt mit.",
         "difficulty": 2,
         "story": "Ein Lauf genügt für Ja. Für Nein muss ich alle probieren.",
         "author": "Pandomat",
@@ -11759,12 +12253,12 @@
         "questions": [
           {
             "id": "q1",
-            "kind": "verdict",
+            "kind": "why",
             "testCaseId": "w1"
           },
           {
             "id": "q2",
-            "kind": "verdict",
+            "kind": "why",
             "testCaseId": "w2"
           },
           {
@@ -11999,6 +12493,204 @@
     {
       "format": "pandomat-level",
       "schemaVersion": 1,
+      "revision": 1,
+      "id": "L107-mengen-in-der-tabelle",
+      "metadata": {
+        "title": "Mengen in der Tabelle",
+        "description": "Wieder der Automat für „Mindestens ein Bambus“. Fülle seine Zustandstabelle aus. Jetzt steht in einer Zelle eine Menge: alle Zustände, in die die Läufe gehen. Die erste Zeile ist „A“, denn dort beginnt der Automat.",
+        "difficulty": 2,
+        "story": "Zwei Zustände auf einmal? Dann kreuze ich beide an!",
+        "author": "Pandomat",
+        "tags": ["tabelle", "laeufe"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "nondeterminism": "nextStates",
+        "runView": "all",
+        "words": []
+      },
+      "task": {
+        "type": "stateTable",
+        "program": {
+          "kind": "acceptor",
+          "startStateId": "A",
+          "states": [
+            {
+              "id": "A",
+              "name": "A",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            },
+            {
+              "id": "B",
+              "name": "B",
+              "selectedSensors": ["blossomKind"],
+              "accepting": true
+            }
+          ],
+          "transitions": [
+            {
+              "id": "aL",
+              "from": "A",
+              "to": "A",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "aB",
+              "from": "A",
+              "to": "A",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "aBb",
+              "from": "A",
+              "to": "B",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "bL",
+              "from": "B",
+              "to": "B",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "bB",
+              "from": "B",
+              "to": "B",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Von A mit Bambus gibt es zwei Regeln: nach A und nach B. Kreuze beide an.",
+        "Für die Zeile „A+B“ schaust du auf A und auf B. Nimm alle Ziele zusammen.",
+        "Es gibt nur zwei Zeilen: A und A+B. B ist der Ja-Zustand."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "id": "L102-die-zustandstabelle",
+      "revision": 1,
+      "metadata": {
+        "title": "Die Zustandstabelle",
+        "description": "Wieder der Automat für „Das vorletzte Zeichen ist ein Bambus“. Fülle seine Zustandstabelle aus. Die erste Zeile ist die Menge „A“, denn dort beginnt der Automat. Ein Beispiel: Von A mit Lücke bleibt der Lauf in A. Also kreuzt du bei Lücke nur A an. Prüfe zwischendurch. Für jede neue Menge kommt eine Zeile dazu. Die Tabelle ist fertig, wenn keine neue Menge mehr auftaucht.",
+        "difficulty": 3,
+        "story": "Erst die Tabelle, dann der Automat. Eins nach dem anderen!",
+        "author": "Pandomat",
+        "tags": ["umwandeln"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "nondeterminism": "nextStates",
+        "runView": "all",
+        "words": []
+      },
+      "task": {
+        "type": "stateTable",
+        "program": {
+          "kind": "acceptor",
+          "startStateId": "A",
+          "states": [
+            {
+              "id": "A",
+              "name": "A",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            },
+            {
+              "id": "B",
+              "name": "B",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            },
+            {
+              "id": "C",
+              "name": "C",
+              "selectedSensors": ["blossomKind"],
+              "accepting": true
+            }
+          ],
+          "transitions": [
+            {
+              "id": "ALA",
+              "from": "A",
+              "to": "A",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "ABA",
+              "from": "A",
+              "to": "A",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "ABB",
+              "from": "A",
+              "to": "B",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "BLC",
+              "from": "B",
+              "to": "C",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "BBC",
+              "from": "B",
+              "to": "C",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Schau für jeden Zustand der Menge einzeln: Wohin führt seine Regel mit diesem Zeichen? Dann nimm alle Ziele zusammen.",
+        "A geht mit Lücke nach A und mit Bambus nach A und nach B. B geht mit jedem Zeichen nach C. C hat keine Regel.",
+        "Es gibt vier Zeilen: A, A+B, A+C und A+B+C. Ein Ja-Zustand ist dabei, wenn C in der Menge ist."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
       "id": "L68-wie-viele-laeufe",
       "revision": 2,
       "metadata": {
@@ -12092,7 +12784,137 @@
       "hints": [
         "Jeder Lauf teilt sich bei jedem Bambus in zwei: 2, 4, 8 … Die Zustände bleiben trotzdem A und B.",
         "Bei einer Lücke hat kein Zustand eine Regel. Dann kreuz „Kein Zustand“ an.",
-        "Ist kein Zustand mehr übrig, sagt der Automat Nein."
+        "Nach drei Bambussen gibt es 8 Läufe, aber nur zwei Steine: einen auf A und einen auf B."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "revision": 1,
+      "id": "L108-eine-regel-fehlt",
+      "metadata": {
+        "title": "Eine Regel fehlt",
+        "description": "Dieser Automat soll Ja sagen, wenn mindestens ein Bambus im Wort ist. Ihm fehlt eine Regel: A soll bei Bambus auch nach B raten dürfen. Gib A eine zweite Regel für Bambus.",
+        "difficulty": 2,
+        "story": "Noch ein Pfeil, und ich kann raten!",
+        "author": "Pandomat",
+        "tags": ["laeufe"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "nondeterminism": "nextStates",
+        "words": [
+          {
+            "id": "w1",
+            "word": ["pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": ["none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w3",
+            "word": [],
+            "expected": "reject"
+          },
+          {
+            "id": "w4",
+            "word": ["none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w5",
+            "word": ["pink", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w6",
+            "word": ["none", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w7",
+            "word": ["none", "pink", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w8",
+            "word": ["none", "none", "none"],
+            "expected": "reject"
+          }
+        ]
+      },
+      "start": {
+        "purpose": "complete",
+        "automaton": {
+          "kind": "acceptor",
+          "startStateId": "A",
+          "states": [
+            {
+              "id": "A",
+              "name": "A",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            },
+            {
+              "id": "B",
+              "name": "B",
+              "selectedSensors": ["blossomKind"],
+              "accepting": true
+            }
+          ],
+          "transitions": [
+            {
+              "id": "aL",
+              "from": "A",
+              "to": "A",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "aB",
+              "from": "A",
+              "to": "A",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "bL",
+              "from": "B",
+              "to": "B",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "bB",
+              "from": "B",
+              "to": "B",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            }
+          ]
+        }
+      },
+      "locks": {
+        "lockedRules": ["aL", "aB", "bL", "bB"]
+      },
+      "hints": [
+        "Unter A steht „+ Regel“. Damit bekommt A eine weitere Regel.",
+        "Die neue Regel liest Bambus und geht nach B.",
+        "A behält seine alte Regel für Bambus. Mit beiden zusammen kann der Lauf raten."
       ]
     },
     {
@@ -12102,7 +12924,7 @@
       "revision": 1,
       "metadata": {
         "title": "Das vorletzte Zeichen",
-        "description": "Baue einen Automaten, der Ja sagt, wenn das vorletzte Zeichen ein Bambus ist. Sonst sagt er Nein. Neu: Ein Zustand darf für ein Zeichen mehrere Regeln haben. Mit „+ Regel“ bekommt er eine weitere.",
+        "description": "Baue einen Automaten, der Ja sagt, wenn das vorletzte Zeichen ein Bambus ist. Sonst sagt er Nein. Lass ihn bei einem Bambus raten: Ist das das vorletzte Zeichen?",
         "difficulty": 3,
         "story": "Jetzt baue ich selbst einen Automaten mit zwei Wegen.",
         "author": "Pandomat",
@@ -12653,108 +13475,6 @@
         "Probier Wörter, bei denen das vorletzte Zeichen ein Bambus ist. Und solche, bei denen es keiner ist.",
         "Ben merkt sich die letzten zwei Zeichen. Seine Zustände heißen so.",
         "Beide Automaten sagen genau dann Ja, wenn das vorletzte Zeichen ein Bambus ist. Also sagen sie immer dasselbe."
-      ]
-    },
-    {
-      "format": "pandomat-level",
-      "schemaVersion": 1,
-      "id": "L102-die-zustandstabelle",
-      "revision": 1,
-      "metadata": {
-        "title": "Die Zustandstabelle",
-        "description": "Wieder der Automat für „Das vorletzte Zeichen ist ein Bambus“. Fülle seine Zustandstabelle aus. Die erste Zeile ist die Menge „A“, denn dort beginnt der Automat. Ein Beispiel: Von A mit Lücke bleibt der Lauf in A. Also kreuzt du bei Lücke nur A an. Prüfe zwischendurch. Für jede neue Menge kommt eine Zeile dazu. Die Tabelle ist fertig, wenn keine neue Menge mehr auftaucht.",
-        "difficulty": 3,
-        "story": "Erst die Tabelle, dann der Automat. Eins nach dem anderen!",
-        "author": "Pandomat",
-        "tags": ["umwandeln"]
-      },
-      "mode": "acceptor",
-      "testCases": [],
-      "acceptor": {
-        "alphabet": ["none", "pink"],
-        "stage": "classic",
-        "nondeterminism": "nextStates",
-        "runView": "all",
-        "words": []
-      },
-      "task": {
-        "type": "stateTable",
-        "program": {
-          "kind": "acceptor",
-          "startStateId": "A",
-          "states": [
-            {
-              "id": "A",
-              "name": "A",
-              "selectedSensors": ["blossomKind"],
-              "accepting": false
-            },
-            {
-              "id": "B",
-              "name": "B",
-              "selectedSensors": ["blossomKind"],
-              "accepting": false
-            },
-            {
-              "id": "C",
-              "name": "C",
-              "selectedSensors": ["blossomKind"],
-              "accepting": true
-            }
-          ],
-          "transitions": [
-            {
-              "id": "ALA",
-              "from": "A",
-              "to": "A",
-              "conditions": {
-                "blossomKind": "none"
-              },
-              "actions": ["move"]
-            },
-            {
-              "id": "ABA",
-              "from": "A",
-              "to": "A",
-              "conditions": {
-                "blossomKind": "pink"
-              },
-              "actions": ["move"]
-            },
-            {
-              "id": "ABB",
-              "from": "A",
-              "to": "B",
-              "conditions": {
-                "blossomKind": "pink"
-              },
-              "actions": ["move"]
-            },
-            {
-              "id": "BLC",
-              "from": "B",
-              "to": "C",
-              "conditions": {
-                "blossomKind": "none"
-              },
-              "actions": ["move"]
-            },
-            {
-              "id": "BBC",
-              "from": "B",
-              "to": "C",
-              "conditions": {
-                "blossomKind": "pink"
-              },
-              "actions": ["move"]
-            }
-          ]
-        }
-      },
-      "hints": [
-        "Schau für jeden Zustand der Menge einzeln: Wohin führt seine Regel mit diesem Zeichen? Dann nimm alle Ziele zusammen.",
-        "A geht mit Lücke nach A und mit Bambus nach A und nach B. B geht mit jedem Zeichen nach C. C hat keine Regel.",
-        "Es gibt vier Zeilen: A, A+B, A+C und A+B+C. Ein Ja-Zustand ist dabei, wenn C in der Menge ist."
       ]
     },
     {

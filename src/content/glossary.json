@@ -272,6 +272,11 @@
       "text": "Hat ein Zeichen mehrere Regeln, wählst du im Debugger, wie der Lauf weitergeht. So spielst du einen Lauf nach dem anderen."
     },
     {
+      "id": "mitlaufen",
+      "term": "Mitlaufen",
+      "text": "Du trägst in die Lauf-Tabelle Spalte für Spalte ein, wo der Automat nach jedem Zeichen ist. Am Ende sagst du, ob er Ja sagt."
+    },
+    {
       "id": "lauf-tabelle",
       "term": "Lauf-Tabelle",
       "text": "Eine Tabelle im Debugger: eine Zeile pro Lauf, eine Spalte pro Zeichen. Die letzte Zeile zeigt, in welchen Zuständen die Läufe gerade sind."
@@ -294,7 +299,7 @@
     {
       "id": "zustandstabelle",
       "term": "Zustandstabelle",
-      "text": "Eine Tabelle mit einer Zeile pro Zustandsmenge. Die Tabelle zeigt, zu welcher Menge die Läufe bei jedem Zeichen gehen, und ob ein Ja-Zustand dabei ist."
+      "text": "Eine Tabelle mit einer Zeile pro Zustand. Die Tabelle zeigt, wohin der Automat bei jedem Zeichen geht, und ob es ein Ja-Zustand ist. Später steht in jeder Zeile eine Zustandsmenge."
     },
     {
       "id": "umwandeln",

@@ -56,9 +56,24 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | Paths 3 and 4 reviewed | Done (2026-12-07) for the web version | Log "Paths 3 and 4 reviewed"; branch `fix/paths-3-4-review`; PD-084, ADR-139 |
 | Path 3: „Mitlaufen“ and the whole run | Done (2026-12-08) for the web version; step 1 of 3 (state tables of DFAs, „Finde alle Läufe“, „Warum?“ questions, recap and a new first chapter follow) | Log "Path 3: follow along in the table of runs"; branch `feat/run-table-and-follow-along`; PD-085, PD-086, ADR-140 |
 | Path 3: DFA state table, „Finde alle Läufe“, „Warum?“, recap | Done (2026-12-08) for the web version; step 2 of 3 (the new first chapter and the levels that use the tools follow) | Log "Path 3: tools for a gentler start"; branch `feat/dfa-table-all-runs-why`; PD-087–PD-090, ADR-141–ADR-144 |
+| Path 3: a gentler start (new first chapter) | Done (2026-12-08) for the web version; step 3 of 3; the jump chapters and a test with lay people follow | Log "Path 3: a gentler start"; branch `feat/path3-gentle-content`; PD-091 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-12-08 – Path 3: a gentler start (PD-091)
+
+**Reason:** step 3 of the owner's plan for path 3 (approved with „Ja“): the levels that use the tools of PD-087 to PD-090, so learners without a computer science background meet tables before guessing and every single run before merging them.
+
+**What changed:**
+- **New chapter „Die Zustandstabelle“** first in path 3: „Mitlaufen“ (L103, the even/odd automaton), „Die Tabelle eines Automaten“ (L104, DFA state table with a tutorial guide that does the first row with the learner) and the optional „Automat aus der Tabelle“ (L105, build an automaton from a given table, counting bamboos in threes). Lessons „Worum geht es in Pfad 3?“ and „Drei Tabellen“.
+- **„Mehrere Läufe“:** „Finde alle Läufe“ (L106) after L64; L65 asks „Warum?“ for two words (revision 2); „Mengen in der Tabelle“ (L107, two rows) after L67; „Die Zustandstabelle“ (L102) moves here from „Umwandeln“ and carries the chapter recap.
+- **„Mehrere Folgezustände“** starts with „Eine Regel fehlt“ (L108, a `complete` start program with locked rules); L69 tells „Warum raten?“.
+- **Spielsteine as text only** in the lessons of L66, L67 and L107 and in a hint of L68 („8 Läufe, aber nur zwei Steine“); English overlays for every new or changed text; references for L105 and L108 in `seed-reference-automata.json`.
+- Path 3: 6 chapters, 30 levels (24 main); all paths: 108 levels in 19 chapters. User guide, README counts, release notes.
+- The screenshot script had captured an old build: a `vite preview` from an earlier worktree still held port 4398. It was stopped, and the screenshots now show the current app.
+
+**Verification (Windows 11):** typecheck, lint, prettier, `node tools/i18n-content.mjs` and `python tools/validate_bundle.py` (108 seed levels, 4 follow-along, 3 state tables) green; `pnpm test:coverage` 94.3 % statements, 91.3 % branches; E2E `levels`, `phone-layout`, `several-runs`, `lessons`, `learn-flow`, `task-types` in all projects green after updating the path-3 map test; `visual` 64 passed, baselines unchanged; screenshots recaptured and looked at (start page, learning path, level solved, pattern).
 
 ### 2026-12-08 – Path 3: tools for a gentler start (PD-087–PD-090, ADR-141–ADR-144)
 

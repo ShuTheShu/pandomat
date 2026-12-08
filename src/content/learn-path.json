@@ -26,8 +26,15 @@
       "id": "pfad-3",
       "difficulty": 3,
       "title": "Panda-Meister",
-      "intro": "Mehrere Läufe, mehrere Folgezustände und Sprünge ohne Lesen: Ein Automat kann in mehreren Zuständen gleichzeitig sein.",
-      "chapters": ["mehrere-laeufe", "mehrere-folgezustaende", "umwandeln", "spruenge", "spruenge-entfernen"],
+      "intro": "Ein Automat darf raten und mehrere Wege auf einmal gehen. Mit Tabellen behältst du den Überblick.",
+      "chapters": [
+        "zustandstabelle",
+        "mehrere-laeufe",
+        "mehrere-folgezustaende",
+        "umwandeln",
+        "spruenge",
+        "spruenge-entfernen"
+      ],
       "done": {
         "title": "Du bist ein Panda-Meister!",
         "text": "Du verfolgst viele Läufe auf einmal, baust Automaten mit mehreren Folgezuständen und Sprüngen und wandelst sie um."
@@ -352,17 +359,43 @@
       ]
     },
     {
+      "id": "zustandstabelle",
+      "title": "Die Zustandstabelle",
+      "intro": "Bald darf ein Automat raten. Vorher lernst du zwei Tabellen, mit denen du jeden Automaten genau verfolgst.",
+      "recap": {
+        "text": "Die Lauf-Tabelle zeigt ein Wort Spalte für Spalte. Die Zustandstabelle zeigt für jeden Zustand, wohin er bei jedem Zeichen geht.",
+        "example": "„gerade“ geht mit Bambus nach „ungerade“ und bleibt mit Lücke in „gerade“. „gerade“ ist ein Ja-Zustand."
+      },
+      "levels": [
+        {
+          "levelId": "L103-mitlaufen",
+          "concepts": ["mitlaufen"]
+        },
+        {
+          "levelId": "L104-die-tabelle-eines-automaten",
+          "concepts": ["zustandstabelle"]
+        },
+        {
+          "levelId": "L105-automat-aus-der-tabelle",
+          "optional": true
+        }
+      ]
+    },
+    {
       "id": "mehrere-laeufe",
       "title": "Mehrere Läufe",
-      "intro": "Ein Zustand hat bei Bambus zwei Regeln. Welcher Lauf führt zum Ja?",
+      "intro": "Jetzt darf ein Automat raten: Ein Zustand hat bei Bambus zwei Regeln. Welcher Lauf führt zum Ja?",
       "recap": {
         "text": "Hat ein Zustand für ein Zeichen zwei Regeln, teilt sich der Lauf. Der Automat sagt Ja, wenn mindestens ein Lauf in einem Ja-Zustand endet.",
-        "example": "Bei „Bambus, Lücke“ endet der Lauf A → A → A in A. Der Lauf A → B → C endet im Ja-Zustand C. Also Ja."
+        "example": "Bei „Bambus, Lücke“ sind die Läufe zuerst in „A“, dann in „A, B“, dann in „A, C“. C ist ein Ja-Zustand, also Ja."
       },
       "levels": [
         {
           "levelId": "L64-finde-einen-lauf",
           "concepts": ["mehrere-folgezustaende", "lauf-zum-ja", "selbst-waehlen"]
+        },
+        {
+          "levelId": "L106-finde-alle-laeufe"
         },
         {
           "levelId": "L65-gibt-es-einen-lauf",
@@ -377,6 +410,13 @@
           "concepts": ["kein-zustand-mehr"]
         },
         {
+          "levelId": "L107-mengen-in-der-tabelle",
+          "concepts": ["zustandsmenge"]
+        },
+        {
+          "levelId": "L102-die-zustandstabelle"
+        },
+        {
           "levelId": "L68-wie-viele-laeufe",
           "optional": true
         }
@@ -385,12 +425,15 @@
     {
       "id": "mehrere-folgezustaende",
       "title": "Mehrere Folgezustände",
-      "intro": "Jetzt baust du selbst Automaten mit mehreren Folgezuständen.",
+      "intro": "Jetzt baust du selbst Automaten, die raten. Das macht sie oft viel kleiner.",
       "recap": {
         "text": "Ein Automat darf raten: Mit zwei Regeln für ein Zeichen probiert er beide Wege. So brauchst du oft nur wenige Zustände.",
         "example": "„Das vorletzte Zeichen ist Bambus“: A bleibt bei jedem Zeichen in A. Bei Bambus rät A auch nach B. B geht mit jedem Zeichen zum Ja-Zustand C."
       },
       "levels": [
+        {
+          "levelId": "L108-eine-regel-fehlt"
+        },
         {
           "levelId": "L69-das-vorletzte-zeichen"
         },
@@ -409,18 +452,14 @@
     {
       "id": "umwandeln",
       "title": "Umwandeln",
-      "intro": "Zu jedem Automaten mit mehreren Folgezuständen gibt es einen mit nur einer Regel je Zeichen.",
+      "intro": "Der Panda kann nicht raten. Zu jedem ratenden Automaten gibt es aber einen mit nur einer Regel je Zeichen.",
       "recap": {
-        "text": "Du schreibst auf, in welchen Zuständen die Läufe zugleich sein können. Jede solche Menge wird ein Zustand eines Automaten mit einer Regel je Zeichen.",
-        "example": "Aus „A“ wird mit Bambus „A, B“. Diese Zeile heißt kurz „A+B“. Ist ein Ja-Zustand in der Menge, sagt die Zeile Ja."
+        "text": "Aus jeder Zeile der Zustandstabelle wird ein Zustand. So gibt es zu jedem ratenden Automaten einen mit nur einer Regel je Zeichen.",
+        "example": "Die Zeile „A+B“ wird der Zustand „A+B“. Ist ein Ja-Zustand in der Menge, ist auch er ein Ja-Zustand."
       },
       "levels": [
         {
           "levelId": "L73-zwei-automaten-eine-sprache"
-        },
-        {
-          "levelId": "L102-die-zustandstabelle",
-          "concepts": ["zustandsmenge", "zustandstabelle"]
         },
         {
           "levelId": "L74-aus-mengen-werden-zustaende",

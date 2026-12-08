@@ -54,16 +54,17 @@ describe('previousAcceptorTrap (PD-076)', () => {
 
 describe('chapterRecapAt (PD-090)', () => {
   it('belongs to the last main level of a chapter with a recap', () => {
-    // „Mehrere Läufe“ ends with the optional L68; its last main level is L67.
-    expect(chapterRecapAt('L67-in-welchen-zustaenden')?.chapter.id).toBe('mehrere-laeufe')
-    expect(chapterRecapAt('L67-in-welchen-zustaenden')?.recap.text).toMatch(/mindestens ein Lauf/)
+    // „Mehrere Läufe“ ends with the optional L68; its last main level is L102.
+    expect(chapterRecapAt('L102-die-zustandstabelle')?.chapter.id).toBe('mehrere-laeufe')
+    expect(chapterRecapAt('L102-die-zustandstabelle')?.recap.text).toMatch(/mindestens ein Lauf/)
     expect(chapterRecapAt('L68-wie-viele-laeufe')).toBeUndefined()
-    expect(chapterRecapAt('L66-alle-laeufe')).toBeUndefined()
+    expect(chapterRecapAt('L67-in-welchen-zustaenden')).toBeUndefined()
   })
 
   it('every chapter of path 3 has one, written in short sentences', () => {
     for (const id of [
-      'L67-in-welchen-zustaenden',
+      'L104-die-tabelle-eines-automaten',
+      'L102-die-zustandstabelle',
       'L71-endet-mit-luecke-bambus',
       'L76-die-leere-menge',
       'L80-erst-das-eine-dann-das-andere',

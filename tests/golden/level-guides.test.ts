@@ -37,8 +37,10 @@ describe('level guides', () => {
   it('there are seven building tutorials, each followed by a level with "Was muss ich jetzt tun?"', () => {
     const tutorials = BUILTIN_LEVELS.filter((l) => l.guide?.mode === 'tutorial')
     // Path 3 opens with a guide that reads along (PD-079, PD-082): choosing a run in „Lauf finden“.
-    // L66 needs none since „Mitlaufen“ (PD-085): the table itself is the task.
+    // L66 needs none since „Mitlaufen“ (PD-085): the table itself is the task. The first state table
+    // fills its first row together with the learner, then lets go.
     expect(tutorials.filter((l) => taskType(l) !== 'build').map((l) => l.id)).toEqual([
+      'L104-die-tabelle-eines-automaten',
       'L64-finde-einen-lauf',
     ])
     const building = tutorials.filter((l) => taskType(l) === 'build')
