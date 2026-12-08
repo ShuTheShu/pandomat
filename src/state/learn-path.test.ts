@@ -1,6 +1,8 @@
 // What a level of the learning path offers (ADR-045, ADR-049, PD-012): actions one after the other,
 // the level rule of the acceptor level before it and the views of acceptor rules (PD-076).
 import { describe, expect, it } from 'vitest'
+import { BUILTIN_LEVELS } from '../content/levels'
+import { trapOfStage } from '../core/acceptor'
 import { ACTIONS } from '../core/types'
 import {
   actionsAvailableAt,
@@ -10,6 +12,7 @@ import {
   ruleViewsAt,
   sensorsAvailableAt,
 } from './learn-path'
+import { hasAcceptorNews } from './lessons'
 
 describe('actionsAvailableAt (ADR-049)', () => {
   it('offers the actions introduced so far, then every action', () => {
@@ -49,6 +52,17 @@ describe('previousAcceptorTrap (PD-076)', () => {
     expect(previousAcceptorTrap('L39-nur-blueten')).toBe('required')
     expect(previousAcceptorTrap('L40-genau-zwei-blueten')).toBe('optional')
     expect(previousAcceptorTrap('custom-1')).toBeUndefined()
+  })
+
+  it('skips state tables: their guessing automaton needs „Ohne Falle“, but no rule is built (PD-094)', () => {
+    // L113 fills in the table between two conversions built „Mit Falle“.
+    expect(
+      trapOfStage(BUILTIN_LEVELS.find((l) => l.id === 'L113-erst-die-tabelle')?.acceptor?.stage ?? 'classic'),
+    ).toBe('optional')
+    expect(previousAcceptorTrap('L75-selbst-umwandeln')).toBe('required')
+    expect(previousAcceptorTrap('L76-die-leere-menge')).toBe('required')
+    expect(hasAcceptorNews('L113-erst-die-tabelle')).toBe(false)
+    expect(hasAcceptorNews('L75-selbst-umwandeln')).toBe(false)
   })
 })
 

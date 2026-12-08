@@ -113,9 +113,10 @@ describe('four learning paths (PD-078, PD-079, PD-081)', () => {
     // PD-083 put the state table before the first conversion; PD-091 opens the path with the
     // tables of an automaton with one next state per symbol and moves the state table of sets
     // right after following the runs. PD-092 lets the learner follow and play a jump before building
-    // one, and adds a smaller step and a state table to removing jumps.
-    expect(levelsOfPath(PATH_3, true)).toHaveLength(28)
-    expect(levelsOfPath(PATH_3)).toHaveLength(34)
+    // one, and adds a smaller step and a state table to removing jumps. PD-094 derives the table of
+    // each conversion in a level of its own before building from it.
+    expect(levelsOfPath(PATH_3, true)).toHaveLength(30)
+    expect(levelsOfPath(PATH_3)).toHaveLength(36)
     expect(levelsOfPath(PATH_3, true).slice(0, 10)).toEqual([
       'L103-mitlaufen',
       'L104-die-tabelle-eines-automaten',
@@ -129,6 +130,15 @@ describe('four learning paths (PD-078, PD-079, PD-081)', () => {
       'L108-eine-regel-fehlt',
     ])
     const chapter = (id: string) => PATH_3.chapters.find((c) => c.id === id)?.levels.map((l) => l.levelId)
+    expect(chapter('umwandeln')).toEqual([
+      'L73-zwei-automaten-eine-sprache',
+      'L74-aus-mengen-werden-zustaende',
+      'L113-erst-die-tabelle',
+      'L75-selbst-umwandeln',
+      'L114-kein-zustand-in-der-tabelle',
+      'L76-die-leere-menge',
+      'L77-acht-zustaende',
+    ])
     expect(chapter('spruenge')).toEqual([
       'L109-mitlaufen-mit-sprung',
       'L78-erst-luecken-dann-bambus',

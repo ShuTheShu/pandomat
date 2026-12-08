@@ -1476,8 +1476,8 @@
     "source": "7af9f049"
   },
   "lessons/L104-die-tabelle-eines-automaten/sections/0/paragraphs/0": {
-    "text": "Each state gets a row. Next to it stands where it goes with gap and with bamboo.",
-    "source": "7cc846d8"
+    "text": "Each state gets a row. Next to it stands where it goes with bamboo and with gap.",
+    "source": "f9af33c0"
   },
   "lessons/L104-die-tabelle-eines-automaten/sections/0/paragraphs/1": {
     "text": "The last column says whether it is a yes state.",
@@ -1612,24 +1612,24 @@
     "source": "1751930c"
   },
   "lessons/L66-alle-laeufe/title": {
-    "text": "Runs meet",
-    "source": "d55f53b6"
+    "text": "From runs to states",
+    "source": "5c46ae5e"
   },
   "lessons/L66-alle-laeufe/lead": {
     "text": "Trying all runs one by one takes long. Can it be done at once?",
     "source": "86224d1f"
   },
   "lessons/L66-alle-laeufe/sections/0/heading": {
-    "text": "Runs meet",
-    "source": "d55f53b6"
+    "text": "Three runs, one table",
+    "source": "8069029d"
   },
   "lessons/L66-alle-laeufe/sections/0/paragraphs/0": {
-    "text": "Here all runs for “bamboo, bamboo, gap” stand in one table. Each row is a run, each column a symbol.",
-    "source": "fc4177d2"
+    "text": "Here all runs for “gap, bamboo, bamboo” are in one table. Each row is a run, each column a symbol.",
+    "source": "1932fed2"
   },
   "lessons/L66-alle-laeufe/sections/0/paragraphs/1": {
-    "text": "After the second bamboo two runs are in B. From here on they do exactly the same.",
-    "source": "aaf9d700"
+    "text": "At every bamboo, the run that is in A splits. At the end the three runs are in A, B and C.",
+    "source": "cebc9939"
   },
   "lessons/L66-alle-laeufe/sections/0/figure/automaton/states/A/name": {
     "text": "A",
@@ -1639,13 +1639,17 @@
     "text": "B",
     "source": "c70bfb85"
   },
+  "lessons/L66-alle-laeufe/sections/0/figure/automaton/states/C/name": {
+    "text": "C",
+    "source": "c60bf9f2"
+  },
   "lessons/L66-alle-laeufe/sections/1/heading": {
     "text": "States instead of runs",
     "source": "b8e0538a"
   },
   "lessons/L66-alle-laeufe/sections/1/paragraphs/0": {
-    "text": "The automaton only has to remember in which states the runs are right now. That is in the last row: “A, B”.",
-    "source": "79f139c3"
+    "text": "The automaton only has to remember in which states the runs are right now. That is in the last row: at the end “A, B, C”.",
+    "source": "c5d948d2"
   },
   "lessons/L66-alle-laeufe/sections/1/paragraphs/1": {
     "text": "The automaton is then in several states at once. Together these states are called a set of states.",
@@ -1792,16 +1796,16 @@
     "source": "78447f21"
   },
   "lessons/L107-mengen-in-der-tabelle/sections/0/more/0": {
-    "text": "With the game stones: each row is one way the stones can lie. Here one lies on A, or one each on A and on B.",
-    "source": "1466665e"
+    "text": "With the game stones: each row is one way the stones can lie. Here there are four: on A, on A and B, on A and C, or on all three.",
+    "source": "92d81cab"
   },
   "lessons/L102-die-zustandstabelle/title": {
     "text": "Four rows",
     "source": "ad35c822"
   },
   "lessons/L102-die-zustandstabelle/lead": {
-    "text": "The same table, only bigger: for “The second-to-last symbol is a bamboo” there are more sets.",
-    "source": "9c0cce80"
+    "text": "The same table as before, now without a guide. Where do its sets come from?",
+    "source": "091aafff"
   },
   "lessons/L102-die-zustandstabelle/sections/0/heading": {
     "text": "The states of the runs",
@@ -1850,26 +1854,6 @@
   "lessons/L74-aus-mengen-werden-zustaende/sections/0/paragraphs/2": {
     "text": "A state says yes if there is a yes state in its row.",
     "source": "dce25eda"
-  },
-  "lessons/L76-die-leere-menge/title": {
-    "text": "No run left",
-    "source": "4eb4d0ae"
-  },
-  "lessons/L76-die-leere-menge/lead": {
-    "text": "Sometimes no run is left after a symbol.",
-    "source": "6e65d65d"
-  },
-  "lessons/L76-die-leere-menge/sections/0/heading": {
-    "text": "The empty set becomes a trap",
-    "source": "a45d9517"
-  },
-  "lessons/L76-die-leere-menge/sections/0/paragraphs/0": {
-    "text": "If no state of the set has a rule for the symbol, the new set is empty.",
-    "source": "3e68cd80"
-  },
-  "lessons/L76-die-leere-menge/sections/0/paragraphs/1": {
-    "text": "The empty set becomes a state like any other: a trap. The trap stays with itself at every symbol and says No at the end of the word.",
-    "source": "0516c53f"
   },
   "lessons/L109-mitlaufen-mit-sprung/title": {
     "text": "On without reading",
@@ -2362,5 +2346,25 @@
   "lessons/L97-ein-baustein-pro-zeichen/sections/1/more/1": {
     "text": "In path 3 you already glued automata together with jumps: “Either – or” is an “or”, “First one, then the other” is one after the other, and “Again and again” is “any number of times”.",
     "source": "51fcfdcc"
+  },
+  "lessons/L114-kein-zustand-in-der-tabelle/title": {
+    "text": "No run left",
+    "source": "4eb4d0ae"
+  },
+  "lessons/L114-kein-zustand-in-der-tabelle/lead": {
+    "text": "Sometimes no run is left after a symbol.",
+    "source": "6e65d65d"
+  },
+  "lessons/L114-kein-zustand-in-der-tabelle/sections/0/heading": {
+    "text": "The empty set becomes a trap",
+    "source": "a45d9517"
+  },
+  "lessons/L114-kein-zustand-in-der-tabelle/sections/0/paragraphs/0": {
+    "text": "If no state of the set has a rule for the symbol, the new set is empty. In the table you then tick “No state”.",
+    "source": "ec3b7095"
+  },
+  "lessons/L114-kein-zustand-in-der-tabelle/sections/0/paragraphs/1": {
+    "text": "The empty set gets a row like any other. Later it becomes a state: a trap. The trap stays with itself at every symbol and says No at the end of the word.",
+    "source": "42d53f47"
   }
 }

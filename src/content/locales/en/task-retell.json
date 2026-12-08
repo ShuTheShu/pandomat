@@ -256,8 +256,8 @@
     "source": "21c8c5a3"
   },
   "retell/L104-die-tabelle-eines-automaten": {
-    "text": "In each row choose where the state goes with gap and with bamboo. Say whether it is a yes state.",
-    "source": "ec5eb51c"
+    "text": "In every row, choose where the state goes with bamboo and with gap. Say whether it is a yes state.",
+    "source": "a2909c64"
   },
   "retell/L105-automat-aus-der-tabelle": {
     "text": "Turn each row of the table into a state with its name. The columns are its rules.",
@@ -316,20 +316,28 @@
     "source": "3936265d"
   },
   "retell/L102-die-zustandstabelle": {
-    "text": "In every row, tick where the runs go with gap and with bamboo. Say whether a yes state is in the set. New rows appear when you check.",
-    "source": "06d44d58"
+    "text": "In every row, tick where the runs go with bamboo and with gap. Say whether a yes state is in it. New rows appear when you check.",
+    "source": "e86f83a0"
   },
   "retell/L74-aus-mengen-werden-zustaende": {
     "text": "Make each row of the table a state with its name. Follow the guide.",
     "source": "e1350463"
   },
+  "retell/L113-erst-die-tabelle": {
+    "text": "In every row, tick where the runs go with bamboo and with gap. Say whether a yes state is in it.",
+    "source": "0a3c9cfd"
+  },
   "retell/L75-selbst-umwandeln": {
-    "text": "Convert the given automaton. Each set of states becomes a state.",
-    "source": "da5bb574"
+    "text": "Build the automaton from your table. Each row becomes a state.",
+    "source": "47955dbc"
+  },
+  "retell/L114-kein-zustand-in-der-tabelle": {
+    "text": "Fill in the state table. If the set becomes empty, tick “No state”.",
+    "source": "bba4a5ed"
   },
   "retell/L76-die-leere-menge": {
-    "text": "Convert the given automaton. The empty set becomes a trap.",
-    "source": "69f6d0d5"
+    "text": "Build the automaton from your table. “No state” becomes a trap.",
+    "source": "ab94cee3"
   },
   "retell/L77-acht-zustaende": {
     "text": "Convert the given automaton. It becomes eight states.",

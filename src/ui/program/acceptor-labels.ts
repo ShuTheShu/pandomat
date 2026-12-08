@@ -1,5 +1,6 @@
 // German names of word symbols and verdicts (PD-012). In an alphabet with only one blossom kind the
 // symbol is simply "Bambus"; with two kinds the kinds are "grün" and "golden" (PD-041).
+import { tableSymbolOrder } from '../../core/acceptor'
 import type { AcceptorTrap, ConditionValue, SensorId, Verdict, Word, WordSymbol } from '../../core/types'
 import { t, type MessageKey } from '../../i18n'
 
@@ -30,9 +31,7 @@ export function symbolCondition(symbol: WordSymbol, sensor: SensorId): Condition
 }
 
 /** Rows of the sensor view: bamboo first, the gap last (owner sketch, PD-075). */
-export function sensorRowOrder(alphabet: readonly WordSymbol[]): readonly WordSymbol[] {
-  return [...alphabet.filter((s) => s !== 'none'), ...alphabet.filter((s) => s === 'none')]
-}
+export const sensorRowOrder = tableSymbolOrder
 
 /** "Bambus, leer, Bambus" or "leeres Wort". */
 export function wordText(word: Word, alphabet: readonly WordSymbol[]): string {

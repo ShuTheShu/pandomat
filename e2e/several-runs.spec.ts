@@ -4,7 +4,9 @@
 // and „Mitlaufen“ (PD-085) with the whole run in the debugger's Lauf-Tabelle (PD-086). The new start
 // of path 3 (PD-091): the state table of an automaton with one next state per symbol with its guide,
 // and „Finde alle Läufe“ (PD-088). The gentler jump chapters (PD-092): following and playing a jump,
-// the state table with jumps, and the toggle of the Lauf-Tabelle in the control row of a DFA.
+// the state table with jumps, and the toggle of the Lauf-Tabelle in the control row of a DFA. One
+// automaton for „Mehrere Läufe“ (PD-093): the first table of sets uses it, with its guide. Each
+// conversion derives its table first (PD-094), bamboo first as in the rule table (PD-095).
 import { expect, test, type Page } from '@playwright/test'
 import { axeViolations, clearDockEdge, guideStep } from './support'
 
@@ -154,6 +156,26 @@ test('„Zustandstabelle“: rows appear for every new set until the table is co
   await expectAccessible(page, 'complete state table')
 })
 
+test('the first table of sets: the automaton of the chapter, the guide fills the first row (PD-093)', async ({
+  page,
+}) => {
+  await openLevel(page, 'L107-mengen-in-der-tabelle')
+  await expect(guideStep(page)).toContainText('Die erste Zeile ist „A“')
+  const card = page.getByRole('region', { name: 'Zustandstabelle' })
+  const cell = (symbol: string) => card.getByRole('group', { name: `Von A mit ${symbol}` })
+  // The automaton of the whole chapter: A, B and C, so C can be ticked too.
+  await expect(cell('Bambus').getByRole('checkbox')).toHaveCount(4)
+  await cell('Lücke').getByRole('checkbox', { name: 'A', exact: true }).check()
+  for (const name of ['A', 'B']) await cell('Bambus').getByRole('checkbox', { name, exact: true }).check()
+  await card
+    .getByRole('group', { name: 'Ist in A ein Ja-Zustand?' })
+    .getByRole('radio', { name: 'Nein' })
+    .check()
+  await card.getByRole('button', { name: 'Prüfen' }).click()
+  await expect(card.getByRole('group', { name: /^Zeile / })).toHaveCount(2)
+  await expect(card.getByRole('group', { name: 'Zeile A+B' })).toBeVisible()
+})
+
 test('the first state table: one state per row, the guide fills the first row with the learner', async ({
   page,
 }) => {
@@ -205,6 +227,40 @@ test('„Finde alle Läufe“: every run of a word, also the one to Nein, before
   await expect(words.getByRole('button').first()).toContainText('Alle Läufe gefunden')
   await expect(words.getByRole('button').nth(1)).toContainText('0 von 3 Läufen gefunden')
   await expectAccessible(page, 'find all runs')
+})
+
+test('a conversion: first the table in a level of its own, then the automaton from it (PD-094)', async ({
+  page,
+}) => {
+  await openLevel(page, 'L113-erst-die-tabelle')
+  const card = page.getByRole('region', { name: 'Zustandstabelle' })
+  const cell = (row: string, symbol: string) => card.getByRole('group', { name: `Von ${row} mit ${symbol}` })
+  // Bamboo first, as in the rule table (PD-095).
+  await expect(card.getByRole('group', { name: /^Von A mit / }).first()).toHaveAccessibleName(
+    'Von A mit Bambus',
+  )
+  const rows: [string, string[], string[], 'Ja' | 'Nein'][] = [
+    ['A', ['A'], ['A', 'B'], 'Nein'],
+    ['A+B', ['A', 'C'], ['A', 'B'], 'Nein'],
+    ['A+C', ['A'], ['A', 'B'], 'Ja'],
+  ]
+  for (const [row, bamboo, gap, yes] of rows) {
+    for (const name of bamboo) await cell(row, 'Bambus').getByRole('checkbox', { name, exact: true }).check()
+    for (const name of gap) await cell(row, 'Lücke').getByRole('checkbox', { name, exact: true }).check()
+    await card
+      .getByRole('group', { name: `Ist in ${row} ein Ja-Zustand?` })
+      .getByRole('radio', { name: yes })
+      .check()
+    await card.getByRole('button', { name: 'Prüfen' }).click()
+  }
+  await expect(page.getByRole('dialog', { name: 'Super, geschafft!' })).toBeVisible()
+  // The next level builds from that table and says so.
+  await openLevel(page, 'L75-selbst-umwandeln')
+  await expect(page.getByText('Die Tabelle hast du im letzten Level selbst hergeleitet.')).toBeVisible()
+  const given = page.getByRole('region', { name: 'Gegebener Automat' })
+  await expect(given.getByRole('button', { name: 'Zustandstabelle' })).toHaveAttribute('aria-pressed', 'true')
+  await expect(given.getByRole('columnheader').nth(1)).toHaveText('Mit Bambus')
+  await expect(given.getByRole('rowheader', { name: 'A+C' })).toBeVisible()
 })
 
 test('a conversion shows the finished state table and guides to the first row', async ({ page }) => {

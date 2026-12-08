@@ -1983,7 +1983,7 @@
   },
   "stateTable": {
     "heading": "State table",
-    "intro": "Each row is a set of states. Tick the states the runs are in after gap and after bamboo. Also say whether a yes state is in the set. Then check.",
+    "intro": "Each row is a set of states. Tick the states the runs are in after bamboo and after gap. Also say whether a yes state is in the set. Then check.",
     "newRows": "For every new set, checking adds a row.",
     "setColumn": "Set of states",
     "symbolColumn": "With {symbol}",
@@ -2003,7 +2003,7 @@
     "tryWord": "To check: try a word of your own below with “All runs”. The line “States” shows the set after every symbol.",
     "summaryDone": "The table is complete.",
     "summaryOpen": "The table is not complete yet. Check until no new row is added.",
-    "introSingle": "Each row is a state. Choose where the automaton goes from there with gap and with bamboo. Also say whether it is a yes state. Then check.",
+    "introSingle": "Each row is a state. Choose where the automaton goes from there with bamboo and with gap. Also say whether it is a yes state. Then check.",
     "newRowsSingle": "For every new state, checking adds a row.",
     "setColumnSingle": "State",
     "endColumnSingle": "Yes state?",

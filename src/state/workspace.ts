@@ -187,10 +187,11 @@ export function createWorkspace(deps: WorkspaceDeps): Workspace {
     const id = existing?.id ?? newProjectId()
     sessionProjects.set(levelId, id)
     const start = fields.start ?? existing?.start
-    const answers = fields.answers ?? existing?.answers
-    // Found runs belong to one revision of the level (PD-079): a new revision starts empty.
-    const foundRuns =
-      fields.foundRuns ?? (existing?.level?.revision === level.revision ? existing.foundRuns : undefined)
+    // Answers and found runs belong to one revision of the level (PD-079, ADR-138): a new revision,
+    // whose questions or table may have changed, starts empty.
+    const sameRevision = existing?.level?.revision === level.revision
+    const answers = fields.answers ?? (sameRevision ? existing.answers : undefined)
+    const foundRuns = fields.foundRuns ?? (sameRevision ? existing.foundRuns : undefined)
     const open = sessions.get(levelId)
     const program =
       fields.program ??
@@ -301,7 +302,9 @@ export function createWorkspace(deps: WorkspaceDeps): Workspace {
         if (stored !== undefined) sessionProjects.set(levelId, stored.id)
         session = createLevelSession(levelId, library, progress, {
           ...(stored === undefined ? {} : { initialProgram: programFromProject(stored) }),
-          ...(stored?.answers === undefined ? {} : { initialAnswers: stored.answers }),
+          ...(stored?.answers === undefined || stored.level?.revision !== level?.revision
+            ? {}
+            : { initialAnswers: stored.answers }),
           ...(stored?.foundRuns === undefined || stored.level?.revision !== level?.revision
             ? {}
             : { initialFoundRuns: stored.foundRuns }),

@@ -4596,7 +4596,7 @@
     },
     {
       "levelId": "L75-selbst-umwandeln",
-      "revision": 1,
+      "revision": 2,
       "automaton": {
         "kind": "acceptor",
         "startStateId": "d0",
@@ -4698,7 +4698,7 @@
     },
     {
       "levelId": "L76-die-leere-menge",
-      "revision": 1,
+      "revision": 2,
       "automaton": {
         "kind": "acceptor",
         "startStateId": "d0",

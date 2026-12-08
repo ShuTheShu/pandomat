@@ -114,6 +114,29 @@ describe('sessions follow their level (PD-034)', () => {
     expect(workspace.levelSession(predict.id).session.getState().answers).toEqual({ [question.id]: '1,1' })
   })
 
+  it('answers belong to one revision: a new revision of the level starts without them (ADR-138)', () => {
+    const { library, projects, workspace } = setup()
+    const table = BUILTIN_LEVELS.find((l) => l.task?.type === 'stateTable')
+    if (table?.acceptor === undefined || table.task === undefined) throw new Error('no state table level')
+    const id = library.getState().createCustom()
+    const custom = library.getState().custom.find((l) => l.id === id)
+    if (custom === undefined) throw new Error('level missing')
+    library
+      .getState()
+      .putCustom({ ...custom, mode: 'acceptor', testCases: [], acceptor: table.acceptor, task: table.task })
+    workspace.levelSession(id).session.getState().setAnswer('r0-pink', 'A')
+    workspace.dropLevelSession(id)
+    expect(workspace.levelSession(id).session.getState().answers).toEqual({ 'r0-pink': 'A' })
+    // The rows of a new revision may mean other sets (PD-095): the old cells are not shown again.
+    const revised = library.getState().custom.find((l) => l.id === id)
+    if (revised === undefined) throw new Error('level missing')
+    library.getState().putCustom({ ...revised, revision: revised.revision + 1 })
+    workspace.dropLevelSession(id)
+    expect(workspace.levelSession(id).session.getState().answers).toEqual({})
+    workspace.levelSession(id).session.getState().setAnswer('r0-none', 'A')
+    expect(levelProjectFor(projects.getState(), id)?.answers).toEqual({ 'r0-none': 'A' })
+  })
+
   it('„Lauf finden“ keeps the found runs of the revision across a reload (PD-079)', () => {
     const { library, projects, workspace } = setup()
     const l64 = BUILTIN_LEVELS.find((l) => l.task?.type === 'findRun')

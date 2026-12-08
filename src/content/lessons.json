@@ -1907,7 +1907,7 @@
           "heading": "Eine Zeile pro Zustand",
           "terms": ["zustandstabelle"],
           "paragraphs": [
-            "Jeder Zustand bekommt eine Zeile. Daneben steht, wohin er mit Lücke und mit Bambus geht.",
+            "Jeder Zustand bekommt eine Zeile. Daneben steht, wohin er mit Bambus und mit Lücke geht.",
             "Die letzte Spalte sagt, ob es ein Ja-Zustand ist.",
             "Mit der Tabelle liest du jedes Wort ohne den Graphen: Such die Zeile, dann die Spalte des Zeichens."
           ]
@@ -2007,14 +2007,14 @@
     },
     {
       "levelId": "L66-alle-laeufe",
-      "title": "Läufe treffen sich",
+      "title": "Von Läufen zu Zuständen",
       "lead": "Alle Läufe einzeln zu probieren dauert lange. Geht es auch auf einmal?",
       "sections": [
         {
-          "heading": "Läufe treffen sich",
+          "heading": "Drei Läufe, eine Tabelle",
           "paragraphs": [
-            "Hier stehen alle Läufe für „Bambus, Bambus, Lücke“ in einer Tabelle. Jede Zeile ist ein Lauf, jede Spalte ein Zeichen.",
-            "Nach dem zweiten Bambus sind zwei Läufe in B. Ab hier machen sie genau dasselbe."
+            "Hier stehen alle Läufe für „Lücke, Bambus, Bambus“ in einer Tabelle. Jede Zeile ist ein Lauf, jede Spalte ein Zeichen.",
+            "Bei jedem Bambus teilt sich der Lauf, der in A ist. Am Ende sind die drei Läufe in A, B und C."
           ],
           "figure": {
             "kind": "runTable",
@@ -2031,6 +2031,12 @@
                 {
                   "id": "B",
                   "name": "B",
+                  "selectedSensors": ["blossomKind"],
+                  "accepting": false
+                },
+                {
+                  "id": "C",
+                  "name": "C",
                   "selectedSensors": ["blossomKind"],
                   "accepting": true
                 }
@@ -2066,7 +2072,7 @@
                 {
                   "id": "bL",
                   "from": "B",
-                  "to": "B",
+                  "to": "C",
                   "conditions": {
                     "blossomKind": "none"
                   },
@@ -2075,7 +2081,7 @@
                 {
                   "id": "bB",
                   "from": "B",
-                  "to": "B",
+                  "to": "C",
                   "conditions": {
                     "blossomKind": "pink"
                   },
@@ -2083,14 +2089,14 @@
                 }
               ]
             },
-            "word": ["pink", "pink", "none"]
+            "word": ["none", "pink", "pink"]
           }
         },
         {
           "heading": "Zustände statt Läufe",
           "terms": ["mehrere-zustaende"],
           "paragraphs": [
-            "Der Automat muss sich nur merken, in welchen Zuständen die Läufe gerade sind. Das steht in der letzten Zeile: „A, B“.",
+            "Der Automat muss sich nur merken, in welchen Zuständen die Läufe gerade sind. Das steht in der letzten Zeile: am Ende „A, B, C“.",
             "Der Automat ist dann in mehreren Zuständen gleichzeitig. Diese Zustände zusammen heißen Zustandsmenge.",
             "Stell dir auf jedem dieser Zustände einen Spielstein vor. Bei jedem Zeichen folgt jeder Stein allen passenden Pfeilen.",
             "An einer Gabel teilt sich ein Stein. Landen zwei Steine auf demselben Zustand, bleibt einer.",
@@ -2181,7 +2187,7 @@
             "Die letzte Spalte sagt: Ist ein Ja-Zustand in der Menge?"
           ],
           "more": [
-            "Mit den Spielsteinen: Jede Zeile ist eine Lage der Steine. Hier liegt einer auf A, oder je einer auf A und auf B."
+            "Mit den Spielsteinen: Jede Zeile ist eine Lage der Steine. Hier gibt es vier Lagen: auf A, auf A und B, auf A und C, oder auf allen dreien."
           ]
         }
       ]
@@ -2189,7 +2195,7 @@
     {
       "levelId": "L102-die-zustandstabelle",
       "title": "Vier Zeilen",
-      "lead": "Dieselbe Tabelle, nur größer: Für „Das vorletzte Zeichen ist ein Bambus“ gibt es mehr Mengen.",
+      "lead": "Dieselbe Tabelle wie eben, jetzt ohne Anleitung. Woher kommen ihre Mengen?",
       "sections": [
         {
           "heading": "Die Zustände der Läufe",
@@ -2287,21 +2293,6 @@
             "Jede Zeile der Tabelle wird ein Zustand mit genau diesem Namen. Der Zustand „A+B“ heißt: Die Läufe sind in A und in B.",
             "Von einer Menge geht es bei jedem Zeichen zu genau einer Menge. So hat jedes Zeichen nur eine Regel.",
             "Ein Zustand sagt Ja, wenn in seiner Zeile ein Ja-Zustand dabei ist."
-          ]
-        }
-      ]
-    },
-    {
-      "levelId": "L76-die-leere-menge",
-      "title": "Kein Lauf mehr",
-      "lead": "Manchmal ist nach einem Zeichen kein Lauf mehr übrig.",
-      "sections": [
-        {
-          "heading": "Die leere Menge wird eine Falle",
-          "terms": ["leere-menge"],
-          "paragraphs": [
-            "Hat kein Zustand der Menge eine Regel für das Zeichen, ist die neue Menge leer.",
-            "Die leere Menge wird ein Zustand wie jeder andere: eine Falle. Die Falle bleibt bei jedem Zeichen bei sich selbst und sagt am Wortende Nein."
           ]
         }
       ]
@@ -2709,6 +2700,21 @@
           "more": [
             "Dieser Bau heißt Thompson-Konstruktion, nach Ken Thompson. Er hat 1968 damit Muster in einem Texteditor gesucht.",
             "In Pfad 3 hast du schon Automaten mit Sprüngen zusammengeklebt: „Entweder – oder“ ist ein „oder“, „Erst das eine, dann das andere“ ist hintereinander, und „Immer wieder von vorn“ ist „beliebig oft“."
+          ]
+        }
+      ]
+    },
+    {
+      "levelId": "L114-kein-zustand-in-der-tabelle",
+      "title": "Kein Lauf mehr",
+      "lead": "Manchmal ist nach einem Zeichen kein Lauf mehr übrig.",
+      "sections": [
+        {
+          "heading": "Die leere Menge wird eine Falle",
+          "terms": ["leere-menge"],
+          "paragraphs": [
+            "Hat kein Zustand der Menge eine Regel für das Zeichen, ist die neue Menge leer. In der Tabelle kreuzt du dann „Kein Zustand“ an.",
+            "Die leere Menge bekommt eine Zeile wie jede andere. Später wird sie ein Zustand: eine Falle. Die Falle bleibt bei jedem Zeichen bei sich selbst und sagt am Wortende Nein."
           ]
         }
       ]

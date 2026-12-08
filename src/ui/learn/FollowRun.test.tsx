@@ -127,14 +127,14 @@ describe('FollowRunCard', () => {
     renderCard(builtIn(L66))
     expect(screen.getByText(/Die Zeilen darüber sind die einzelnen Läufe/)).toBeInTheDocument()
     const runRows = () => screen.getAllByRole('row').filter((r) => /^\d/.test(r.textContent))
-    // Up to the open column: the first symbol shows the runs in A and in B.
-    expect(runRows().map((r) => within(r).getAllByRole('cell')[1]?.textContent)).toEqual(['A', 'A', 'B'])
+    // Up to the open column: after the gap every run is in A.
+    expect(runRows().map((r) => within(r).getAllByRole('cell')[1]?.textContent)).toEqual(['A', 'A', 'A'])
     expect(runRows().map((r) => within(r).getAllByRole('cell')[2]?.textContent)).toEqual(['', '', ''])
-    tick('A', 'B')
+    tick('A')
     check()
     tick('A', 'B')
     check()
-    tick('A', 'B')
+    tick('A', 'B', 'C')
     check()
     expect(screen.queryByText(/✓/)).toBeNull()
     endWith('Ja')

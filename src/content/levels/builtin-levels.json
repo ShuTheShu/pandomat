@@ -11598,7 +11598,7 @@
       "id": "L104-die-tabelle-eines-automaten",
       "metadata": {
         "title": "Die Tabelle eines Automaten",
-        "description": "Derselbe Automat für „Gerade viele Bambusse“. Fülle seine Zustandstabelle aus: eine Zeile pro Zustand. Trag ein, wohin er mit Lücke und mit Bambus geht. Sag dazu, ob es ein Ja-Zustand ist. Die Anleitung macht die erste Zeile mit dir.",
+        "description": "Derselbe Automat für „Gerade viele Bambusse“. Fülle seine Zustandstabelle aus: eine Zeile pro Zustand. Trag ein, wohin er mit Bambus und mit Lücke geht. Sag dazu, ob es ein Ja-Zustand ist. Die Anleitung macht die erste Zeile mit dir.",
         "difficulty": 2,
         "story": "Jede Zeile ein Zustand. Dann brauche ich den Graphen nicht!",
         "author": "Pandomat",
@@ -11674,7 +11674,7 @@
         "mode": "tutorial",
         "steps": [
           {
-            "text": "Die erste Zeile ist „gerade“, denn dort beginnt der Automat. Mit Lücke bleibt er in „gerade“. Wähle bei Lücke also „gerade“.",
+            "text": "Die erste Zeile ist „gerade“, denn dort beginnt der Automat. Mit Bambus geht er nach „ungerade“. Wähle bei Bambus also „ungerade“.",
             "target": {
               "kind": "none"
             },
@@ -11683,7 +11683,7 @@
             }
           },
           {
-            "text": "Mit Bambus geht „gerade“ nach „ungerade“. Wähle das bei Bambus.",
+            "text": "Mit Lücke bleibt „gerade“ in „gerade“. Wähle das bei Lücke.",
             "target": {
               "kind": "none"
             },
@@ -11712,7 +11712,7 @@
         ]
       },
       "hints": [
-        "Schau im Graphen auf den Zustand der Zeile. Wohin führt sein Pfeil mit Lücke, wohin mit Bambus?",
+        "Schau im Graphen auf den Zustand der Zeile. Wohin führt sein Pfeil mit Bambus, wohin mit Lücke?",
         "Ein Bambus wechselt zwischen „gerade“ und „ungerade“. Eine Lücke ändert nichts.",
         "Nur „gerade“ ist ein Ja-Zustand."
       ]
@@ -11871,7 +11871,7 @@
       },
       "hints": [
         "Jede Zeile wird ein Zustand. Nenne ihn genau wie die Zeile.",
-        "Die Spalte für Lücke und die Spalte für Bambus sagen, wohin die Regeln des Zustands gehen.",
+        "Die Spalte für Bambus und die Spalte für Lücke sagen, wohin die Regeln des Zustands gehen.",
         "Steht in der letzten Spalte Ja, ist der Zustand ein Ja-Zustand."
       ]
     },
@@ -12278,12 +12278,12 @@
       "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L66-alle-laeufe",
-      "revision": 2,
+      "revision": 3,
       "metadata": {
         "title": "Alle Läufe auf einmal",
-        "description": "Ein neuer Automat: Er sagt Ja, wenn mindestens ein Bambus im Wort ist. Oben in der Tabelle stehen alle Läufe für „Bambus, Bambus, Lücke“. Fass sie Spalte für Spalte in der Zeile „Zustände“ zusammen. Am Ende sagst du, ob der Automat Ja sagt.",
+        "description": "Wieder der Automat für „Das vorletzte Zeichen ist ein Bambus“. Oben in der Tabelle stehen alle Läufe für „Lücke, Bambus, Bambus“. Fass sie Spalte für Spalte in der Zeile „Zustände“ zusammen. Am Ende sagst du, ob der Automat Ja sagt.",
         "difficulty": 2,
-        "story": "Manche Läufe treffen sich. Dann muss ich sie nur einmal merken.",
+        "story": "Drei Läufe, eine Zeile. So behalte ich den Überblick!",
         "author": "Pandomat",
         "tags": ["laeufe", "mitlaufen"]
       },
@@ -12297,7 +12297,7 @@
         "words": [
           {
             "id": "w1",
-            "word": ["pink", "pink", "none"],
+            "word": ["none", "pink", "pink"],
             "expected": "accept"
           }
         ]
@@ -12317,6 +12317,12 @@
             {
               "id": "B",
               "name": "B",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            },
+            {
+              "id": "C",
+              "name": "C",
               "selectedSensors": ["blossomKind"],
               "accepting": true
             }
@@ -12352,7 +12358,7 @@
             {
               "id": "bL",
               "from": "B",
-              "to": "B",
+              "to": "C",
               "conditions": {
                 "blossomKind": "none"
               },
@@ -12361,7 +12367,7 @@
             {
               "id": "bB",
               "from": "B",
-              "to": "B",
+              "to": "C",
               "conditions": {
                 "blossomKind": "pink"
               },
@@ -12373,8 +12379,8 @@
       },
       "hints": [
         "Lies die offene Spalte von oben nach unten. Gleiche Zustände zählen nur einmal.",
-        "Nach dem ersten Bambus sind die Läufe in A und in B. B bleibt danach immer B.",
-        "Ist B in der letzten Spalte, sagt der Automat Ja. B ist der Ja-Zustand."
+        "Nach der Lücke sind alle Läufe in A. Mit jedem Bambus kommt ein Zustand dazu.",
+        "Ist C in der letzten Spalte, sagt der Automat Ja. C ist der Ja-Zustand."
       ]
     },
     {
@@ -12493,11 +12499,11 @@
     {
       "format": "pandomat-level",
       "schemaVersion": 1,
-      "revision": 1,
+      "revision": 2,
       "id": "L107-mengen-in-der-tabelle",
       "metadata": {
         "title": "Mengen in der Tabelle",
-        "description": "Wieder der Automat für „Mindestens ein Bambus“. Fülle seine Zustandstabelle aus. Jetzt steht in einer Zelle eine Menge: alle Zustände, in die die Läufe gehen. Die erste Zeile ist „A“, denn dort beginnt der Automat.",
+        "description": "Wieder der Automat für „Das vorletzte Zeichen ist ein Bambus“. Fülle seine Zustandstabelle aus. Jetzt steht in einer Zelle eine Menge: alle Zustände, in die die Läufe gehen. Die Anleitung macht die erste Zeile mit dir.",
         "difficulty": 2,
         "story": "Zwei Zustände auf einmal? Dann kreuze ich beide an!",
         "author": "Pandomat",
@@ -12527,6 +12533,12 @@
             {
               "id": "B",
               "name": "B",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            },
+            {
+              "id": "C",
+              "name": "C",
               "selectedSensors": ["blossomKind"],
               "accepting": true
             }
@@ -12562,7 +12574,7 @@
             {
               "id": "bL",
               "from": "B",
-              "to": "B",
+              "to": "C",
               "conditions": {
                 "blossomKind": "none"
               },
@@ -12571,7 +12583,7 @@
             {
               "id": "bB",
               "from": "B",
-              "to": "B",
+              "to": "C",
               "conditions": {
                 "blossomKind": "pink"
               },
@@ -12580,20 +12592,61 @@
           ]
         }
       },
+      "guide": {
+        "mode": "tutorial",
+        "steps": [
+          {
+            "text": "Die erste Zeile ist „A“, denn dort beginnt der Automat. Mit Bambus hat A zwei Regeln: nach A und nach B. Kreuze bei Bambus beide an.",
+            "target": {
+              "kind": "none"
+            },
+            "done": {
+              "type": "confirm"
+            }
+          },
+          {
+            "text": "Mit Lücke bleibt A in A. Kreuze bei Lücke also nur A an.",
+            "target": {
+              "kind": "none"
+            },
+            "done": {
+              "type": "confirm"
+            }
+          },
+          {
+            "text": "In „A“ ist kein Ja-Zustand, denn nur C ist einer. Wähle in der letzten Spalte „Nein“. Dann drück „Prüfen“.",
+            "target": {
+              "kind": "none"
+            },
+            "done": {
+              "type": "confirm"
+            }
+          },
+          {
+            "text": "Jetzt kommt die Zeile „A+B“ dazu. Diese und alle weiteren Zeilen füllst du allein aus.",
+            "target": {
+              "kind": "none"
+            },
+            "done": {
+              "type": "confirm"
+            }
+          }
+        ]
+      },
       "hints": [
-        "Von A mit Bambus gibt es zwei Regeln: nach A und nach B. Kreuze beide an.",
-        "Für die Zeile „A+B“ schaust du auf A und auf B. Nimm alle Ziele zusammen.",
-        "Es gibt nur zwei Zeilen: A und A+B. B ist der Ja-Zustand."
+        "Schau für jeden Zustand der Menge einzeln: Wohin führt seine Regel mit diesem Zeichen? Nimm alle Ziele zusammen.",
+        "B geht mit jedem Zeichen nach C. C hat keine Regel.",
+        "Es gibt vier Zeilen: A, A+B, A+C und A+B+C. Ein Ja-Zustand ist dabei, wenn C in der Menge ist."
       ]
     },
     {
       "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L102-die-zustandstabelle",
-      "revision": 1,
+      "revision": 2,
       "metadata": {
         "title": "Die Zustandstabelle",
-        "description": "Wieder der Automat für „Das vorletzte Zeichen ist ein Bambus“. Fülle seine Zustandstabelle aus. Die erste Zeile ist die Menge „A“, denn dort beginnt der Automat. Ein Beispiel: Von A mit Lücke bleibt der Lauf in A. Also kreuzt du bei Lücke nur A an. Prüfe zwischendurch. Für jede neue Menge kommt eine Zeile dazu. Die Tabelle ist fertig, wenn keine neue Menge mehr auftaucht.",
+        "description": "Noch einmal die Zustandstabelle für „Das vorletzte Zeichen ist ein Bambus“, jetzt ganz allein. Die erste Zeile ist die Menge „A“, denn dort beginnt der Automat. Prüfe zwischendurch. Für jede neue Menge kommt eine Zeile dazu. Die Tabelle ist fertig, wenn keine neue Menge mehr auftaucht.",
         "difficulty": 3,
         "story": "Erst die Tabelle, dann der Automat. Eins nach dem anderen!",
         "author": "Pandomat",
@@ -12684,7 +12737,7 @@
       },
       "hints": [
         "Schau für jeden Zustand der Menge einzeln: Wohin führt seine Regel mit diesem Zeichen? Dann nimm alle Ziele zusammen.",
-        "A geht mit Lücke nach A und mit Bambus nach A und nach B. B geht mit jedem Zeichen nach C. C hat keine Regel.",
+        "A geht mit Bambus nach A und nach B, mit Lücke nach A. B geht mit jedem Zeichen nach C. C hat keine Regel.",
         "Es gibt vier Zeilen: A, A+B, A+C und A+B+C. Ein Ja-Zustand ist dabei, wenn C in der Menge ist."
       ]
     },
@@ -13636,21 +13689,7 @@
             }
           },
           {
-            "text": "In der Zeile A steht bei Lücke „A“. Wähle bei Lücke „A“.",
-            "target": {
-              "kind": "symbolTarget",
-              "state": 0,
-              "symbol": "none"
-            },
-            "done": {
-              "type": "symbolTarget",
-              "state": 0,
-              "symbol": "none",
-              "to": 0
-            }
-          },
-          {
-            "text": "Bei Bambus steht „A+B“. Diesen Zustand gibt es noch nicht. Wähle „+ Neuer Zustand“.",
+            "text": "In der Zeile A steht bei Bambus „A+B“. Diesen Zustand gibt es noch nicht. Wähle „+ Neuer Zustand“.",
             "target": {
               "kind": "symbolTarget",
               "state": 0,
@@ -13676,6 +13715,20 @@
             }
           },
           {
+            "text": "Bei Lücke steht „A“. Wähle bei Lücke „A“.",
+            "target": {
+              "kind": "symbolTarget",
+              "state": 0,
+              "symbol": "none"
+            },
+            "done": {
+              "type": "symbolTarget",
+              "state": 0,
+              "symbol": "none",
+              "to": 0
+            }
+          },
+          {
             "text": "In der Zeile A ist kein Ja-Zustand dabei. Wähle beim Wortende von A „Nein“.",
             "target": {
               "kind": "endOfWord",
@@ -13688,33 +13741,7 @@
             }
           },
           {
-            "text": "Jetzt die Zeile A+B. Bei Lücke steht „A+C“. Wähle „+ Neuer Zustand“.",
-            "target": {
-              "kind": "symbolTarget",
-              "state": 1,
-              "symbol": "none"
-            },
-            "done": {
-              "type": "symbolTarget",
-              "state": 1,
-              "symbol": "none",
-              "to": 2
-            }
-          },
-          {
-            "text": "Nenne ihn „A+C“.",
-            "target": {
-              "kind": "stateName",
-              "state": 2
-            },
-            "done": {
-              "type": "stateName",
-              "state": 2,
-              "name": "A+C"
-            }
-          },
-          {
-            "text": "Bei Bambus steht „A+B+C“. Wähle „+ Neuer Zustand“.",
+            "text": "Jetzt die Zeile A+B. Bei Bambus steht „A+B+C“. Wähle „+ Neuer Zustand“.",
             "target": {
               "kind": "symbolTarget",
               "state": 1,
@@ -13724,11 +13751,37 @@
               "type": "symbolTarget",
               "state": 1,
               "symbol": "pink",
-              "to": 3
+              "to": 2
             }
           },
           {
             "text": "Nenne ihn „A+B+C“.",
+            "target": {
+              "kind": "stateName",
+              "state": 2
+            },
+            "done": {
+              "type": "stateName",
+              "state": 2,
+              "name": "A+B+C"
+            }
+          },
+          {
+            "text": "Bei Lücke steht „A+C“. Wähle „+ Neuer Zustand“.",
+            "target": {
+              "kind": "symbolTarget",
+              "state": 1,
+              "symbol": "none"
+            },
+            "done": {
+              "type": "symbolTarget",
+              "state": 1,
+              "symbol": "none",
+              "to": 3
+            }
+          },
+          {
+            "text": "Nenne ihn „A+C“.",
             "target": {
               "kind": "stateName",
               "state": 3
@@ -13736,7 +13789,7 @@
             "done": {
               "type": "stateName",
               "state": 3,
-              "name": "A+B+C"
+              "name": "A+C"
             }
           },
           {
@@ -13752,21 +13805,7 @@
             }
           },
           {
-            "text": "Die Zeile A+C: Bei Lücke steht „A“. Wähle „A“.",
-            "target": {
-              "kind": "symbolTarget",
-              "state": 2,
-              "symbol": "none"
-            },
-            "done": {
-              "type": "symbolTarget",
-              "state": 2,
-              "symbol": "none",
-              "to": 0
-            }
-          },
-          {
-            "text": "Bei Bambus steht „A+B“. Wähle „A+B“.",
+            "text": "Die Zeile A+B+C: Bei Bambus steht „A+B+C“. Wähle „A+B+C“.",
             "target": {
               "kind": "symbolTarget",
               "state": 2,
@@ -13776,11 +13815,25 @@
               "type": "symbolTarget",
               "state": 2,
               "symbol": "pink",
-              "to": 1
+              "to": 2
             }
           },
           {
-            "text": "In der Zeile A+C ist ein Ja-Zustand dabei. Wähle beim Wortende „Ja“.",
+            "text": "Bei Lücke steht „A+C“. Wähle „A+C“.",
+            "target": {
+              "kind": "symbolTarget",
+              "state": 2,
+              "symbol": "none"
+            },
+            "done": {
+              "type": "symbolTarget",
+              "state": 2,
+              "symbol": "none",
+              "to": 3
+            }
+          },
+          {
+            "text": "In der Zeile A+B+C ist ein Ja-Zustand dabei. Wähle beim Wortende „Ja“.",
             "target": {
               "kind": "endOfWord",
               "state": 2
@@ -13792,21 +13845,7 @@
             }
           },
           {
-            "text": "Die letzte Zeile A+B+C: Bei Lücke steht „A+C“. Wähle „A+C“.",
-            "target": {
-              "kind": "symbolTarget",
-              "state": 3,
-              "symbol": "none"
-            },
-            "done": {
-              "type": "symbolTarget",
-              "state": 3,
-              "symbol": "none",
-              "to": 2
-            }
-          },
-          {
-            "text": "Bei Bambus steht „A+B+C“. Wähle „A+B+C“.",
+            "text": "Die letzte Zeile A+C: Bei Bambus steht „A+B“. Wähle „A+B“.",
             "target": {
               "kind": "symbolTarget",
               "state": 3,
@@ -13816,11 +13855,25 @@
               "type": "symbolTarget",
               "state": 3,
               "symbol": "pink",
-              "to": 3
+              "to": 1
             }
           },
           {
-            "text": "Auch in der Zeile A+B+C ist ein Ja-Zustand dabei. Wähle beim Wortende „Ja“.",
+            "text": "Bei Lücke steht „A“. Wähle „A“.",
+            "target": {
+              "kind": "symbolTarget",
+              "state": 3,
+              "symbol": "none"
+            },
+            "done": {
+              "type": "symbolTarget",
+              "state": 3,
+              "symbol": "none",
+              "to": 0
+            }
+          },
+          {
+            "text": "Auch in der Zeile A+C ist ein Ja-Zustand dabei. Wähle beim Wortende „Ja“.",
             "target": {
               "kind": "endOfWord",
               "state": 3
@@ -13844,20 +13897,154 @@
       },
       "hints": [
         "Jede Zeile der Zustandstabelle wird ein Zustand. Nenne ihn genau wie die Zeile.",
-        "Die Spalten „Mit Lücke“ und „Mit Bambus“ sagen, wohin die Regel des Zustands geht.",
+        "Die Spalten „Mit Bambus“ und „Mit Lücke“ sagen, wohin die Regel des Zustands geht.",
         "Steht bei „Ja-Zustand dabei?“ ein Ja, sagt der Zustand am Wortende Ja."
       ]
     },
     {
       "format": "pandomat-level",
       "schemaVersion": 1,
-      "id": "L75-selbst-umwandeln",
+      "id": "L113-erst-die-tabelle",
       "revision": 1,
       "metadata": {
-        "title": "Selbst umwandeln",
-        "description": "Neben der Aufgabe steht ein Automat für „Das Wort endet mit Lücke, Bambus“. Baue einen Automaten mit nur einer Regel je Zeichen, der bei jedem Wort dasselbe sagt. Diesmal gibt es keine fertige Tabelle. Fang mit der Menge „A“ an und schau bei jedem Zeichen, wohin die Läufe gehen. Jede neue Zustandsmenge wird ein Zustand.",
+        "title": "Erst die Tabelle",
+        "description": "Hier ist ein ratender Automat für „Das Wort endet mit Lücke, Bambus“. Fülle seine Zustandstabelle aus. Im nächsten Level baust du aus deiner Tabelle den Automaten mit einer Regel je Zeichen.",
+        "story": "Erst die Tabelle, dann der Automat. So brauche ich kein Papier!",
         "difficulty": 3,
-        "story": "Jetzt wandle ich selbst um.",
+        "author": "Pandomat",
+        "tags": ["umwandeln", "tabelle"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "nondeterminism": "nextStates",
+        "runView": "all",
+        "words": []
+      },
+      "task": {
+        "type": "stateTable",
+        "program": {
+          "kind": "acceptor",
+          "startStateId": "A",
+          "states": [
+            {
+              "id": "A",
+              "name": "A",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            },
+            {
+              "id": "B",
+              "name": "B",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            },
+            {
+              "id": "C",
+              "name": "C",
+              "selectedSensors": ["blossomKind"],
+              "accepting": true
+            }
+          ],
+          "transitions": [
+            {
+              "id": "ALA",
+              "from": "A",
+              "to": "A",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "ABA",
+              "from": "A",
+              "to": "A",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "ALB",
+              "from": "A",
+              "to": "B",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "BBC",
+              "from": "B",
+              "to": "C",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            }
+          ]
+        }
+      },
+      "guide": {
+        "mode": "onRequest",
+        "steps": [
+          {
+            "text": "Die erste Zeile ist „A“, denn dort beginnt der Automat. Mit Bambus bleibt A in A. Kreuze bei Bambus nur A an.",
+            "target": {
+              "kind": "none"
+            },
+            "done": {
+              "type": "confirm"
+            }
+          },
+          {
+            "text": "Mit Lücke hat A zwei Regeln: nach A und nach B. Kreuze bei Lücke A und B an.",
+            "target": {
+              "kind": "none"
+            },
+            "done": {
+              "type": "confirm"
+            }
+          },
+          {
+            "text": "In „A“ ist kein Ja-Zustand. Wähle „Nein“ und drück „Prüfen“. Dann kommt die Zeile „A+B“ dazu.",
+            "target": {
+              "kind": "none"
+            },
+            "done": {
+              "type": "confirm"
+            }
+          },
+          {
+            "text": "Für „A+B“ schaust du auf A und auf B einzeln. Nimm alle Ziele zusammen. So geht es weiter, bis keine neue Zeile kommt.",
+            "target": {
+              "kind": "none"
+            },
+            "done": {
+              "type": "confirm"
+            }
+          }
+        ]
+      },
+      "hints": [
+        "Schau für jeden Zustand der Menge einzeln: Wohin führt seine Regel mit diesem Zeichen? Nimm alle Ziele zusammen.",
+        "B hat nur eine Regel: mit Bambus nach C. C hat gar keine Regel.",
+        "Es gibt drei Zeilen: A, A+B und A+C. Nur in A+C ist der Ja-Zustand C."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "id": "L75-selbst-umwandeln",
+      "revision": 2,
+      "metadata": {
+        "title": "Selbst umwandeln",
+        "description": "Neben der Aufgabe stehen der ratende Automat für „Das Wort endet mit Lücke, Bambus“ und seine Zustandstabelle. Die Tabelle hast du im letzten Level selbst hergeleitet. Baue daraus einen Automaten mit nur einer Regel je Zeichen. Jede Zeile wird ein Zustand mit dem Namen der Zeile.",
+        "difficulty": 3,
+        "story": "Meine eigene Tabelle! Jetzt wird ein Automat daraus.",
         "author": "Pandomat",
         "tags": ["umwandeln"]
       },
@@ -13928,6 +14115,7 @@
             }
           ]
         },
+        "givenTable": true,
         "words": [
           {
             "id": "w1",
@@ -13990,7 +14178,7 @@
         "mode": "onRequest",
         "steps": [
           {
-            "text": "Nenne den ersten Zustand „A“, wie die Menge, in der alles beginnt.",
+            "text": "Die erste Zeile heißt „A“. Nenne deinen ersten Zustand „A“.",
             "target": {
               "kind": "stateName",
               "state": 0
@@ -14002,33 +14190,7 @@
             }
           },
           {
-            "text": "Von A mit Lücke sind die Läufe in A und B. Wähle „+ Neuer Zustand“.",
-            "target": {
-              "kind": "symbolTarget",
-              "state": 0,
-              "symbol": "none"
-            },
-            "done": {
-              "type": "symbolTarget",
-              "state": 0,
-              "symbol": "none",
-              "to": 1
-            }
-          },
-          {
-            "text": "Nenne ihn „A+B“.",
-            "target": {
-              "kind": "stateName",
-              "state": 1
-            },
-            "done": {
-              "type": "stateName",
-              "state": 1,
-              "name": "A+B"
-            }
-          },
-          {
-            "text": "Von A mit Bambus bleiben die Läufe in A. Wähle „A“.",
+            "text": "In der Zeile A steht bei Bambus „A“. Wähle bei Bambus „A“.",
             "target": {
               "kind": "symbolTarget",
               "state": 0,
@@ -14042,7 +14204,33 @@
             }
           },
           {
-            "text": "A ist kein Ja-Zustand. Wähle beim Wortende „Nein“.",
+            "text": "Bei Lücke steht „A+B“. Diesen Zustand gibt es noch nicht. Wähle „+ Neuer Zustand“.",
+            "target": {
+              "kind": "symbolTarget",
+              "state": 0,
+              "symbol": "none"
+            },
+            "done": {
+              "type": "symbolTarget",
+              "state": 0,
+              "symbol": "none",
+              "to": 1
+            }
+          },
+          {
+            "text": "Nenne ihn „A+B“, genau wie die Zeile.",
+            "target": {
+              "kind": "stateName",
+              "state": 1
+            },
+            "done": {
+              "type": "stateName",
+              "state": 1,
+              "name": "A+B"
+            }
+          },
+          {
+            "text": "In der Zeile A ist kein Ja-Zustand dabei. Wähle beim Wortende von A „Nein“.",
             "target": {
               "kind": "endOfWord",
               "state": 0
@@ -14054,21 +14242,7 @@
             }
           },
           {
-            "text": "Von A+B mit Lücke: A geht nach A und B, B hat keine Regel. Wähle „A+B“.",
-            "target": {
-              "kind": "symbolTarget",
-              "state": 1,
-              "symbol": "none"
-            },
-            "done": {
-              "type": "symbolTarget",
-              "state": 1,
-              "symbol": "none",
-              "to": 1
-            }
-          },
-          {
-            "text": "Von A+B mit Bambus: A geht nach A, B nach C. Wähle „+ Neuer Zustand“.",
+            "text": "Die Zeile A+B: Bei Bambus steht „A+C“. Wähle „+ Neuer Zustand“.",
             "target": {
               "kind": "symbolTarget",
               "state": 1,
@@ -14094,7 +14268,21 @@
             }
           },
           {
-            "text": "In A+B ist kein Lauf in C. Wähle beim Wortende „Nein“.",
+            "text": "Bei Lücke steht „A+B“. Wähle „A+B“.",
+            "target": {
+              "kind": "symbolTarget",
+              "state": 1,
+              "symbol": "none"
+            },
+            "done": {
+              "type": "symbolTarget",
+              "state": 1,
+              "symbol": "none",
+              "to": 1
+            }
+          },
+          {
+            "text": "Auch in der Zeile A+B ist kein Ja-Zustand dabei. Wähle beim Wortende „Nein“.",
             "target": {
               "kind": "endOfWord",
               "state": 1
@@ -14106,21 +14294,7 @@
             }
           },
           {
-            "text": "Von A+C mit Lücke: wieder A und B. Wähle „A+B“.",
-            "target": {
-              "kind": "symbolTarget",
-              "state": 2,
-              "symbol": "none"
-            },
-            "done": {
-              "type": "symbolTarget",
-              "state": 2,
-              "symbol": "none",
-              "to": 1
-            }
-          },
-          {
-            "text": "Von A+C mit Bambus bleibt nur A. Wähle „A“.",
+            "text": "Die Zeile A+C: Bei Bambus steht „A“. Wähle „A“.",
             "target": {
               "kind": "symbolTarget",
               "state": 2,
@@ -14134,7 +14308,21 @@
             }
           },
           {
-            "text": "A+C enthält den Ja-Zustand C. Wähle beim Wortende „Ja“.",
+            "text": "Bei Lücke steht „A+B“. Wähle „A+B“.",
+            "target": {
+              "kind": "symbolTarget",
+              "state": 2,
+              "symbol": "none"
+            },
+            "done": {
+              "type": "symbolTarget",
+              "state": 2,
+              "symbol": "none",
+              "to": 1
+            }
+          },
+          {
+            "text": "In der Zeile A+C ist ein Ja-Zustand dabei. Wähle beim Wortende „Ja“.",
             "target": {
               "kind": "endOfWord",
               "state": 2
@@ -14157,19 +14345,121 @@
         ]
       },
       "hints": [
-        "Start ist die Menge „A“. Wohin gehen die Läufe aus A bei Lücke?",
-        "Jede neue Menge wird ein neuer Zustand. Du bist fertig, wenn keine neue Menge mehr dazukommt.",
-        "Es sind drei Mengen: „A“, „A+B“ und „A+C“. Nur „A+C“ enthält den Ja-Zustand C."
+        "Jede Zeile deiner Tabelle wird ein Zustand. Nenne ihn genau wie die Zeile.",
+        "Die Spalten „Mit Bambus“ und „Mit Lücke“ sagen, wohin die Regeln des Zustands gehen.",
+        "Nur in der Zeile „A+C“ ist ein Ja-Zustand dabei. Dieser Zustand sagt am Wortende Ja."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "id": "L114-kein-zustand-in-der-tabelle",
+      "revision": 1,
+      "metadata": {
+        "title": "Kein Zustand in der Tabelle",
+        "description": "Hier ist ein ratender Automat für „Das Wort beginnt und endet mit Bambus“. Fülle seine Zustandstabelle aus. Achtung: Hier kann die Menge leer werden. Dann kreuzt du „Kein Zustand“ an.",
+        "story": "Kein Lauf mehr? Auch das bekommt eine Zeile.",
+        "difficulty": 3,
+        "author": "Pandomat",
+        "tags": ["umwandeln", "tabelle"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "nondeterminism": "nextStates",
+        "runView": "all",
+        "words": []
+      },
+      "task": {
+        "type": "stateTable",
+        "program": {
+          "kind": "acceptor",
+          "startStateId": "A",
+          "states": [
+            {
+              "id": "A",
+              "name": "A",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            },
+            {
+              "id": "B",
+              "name": "B",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            },
+            {
+              "id": "C",
+              "name": "C",
+              "selectedSensors": ["blossomKind"],
+              "accepting": true
+            }
+          ],
+          "transitions": [
+            {
+              "id": "ABB",
+              "from": "A",
+              "to": "B",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "ABC",
+              "from": "A",
+              "to": "C",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "BLB",
+              "from": "B",
+              "to": "B",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "BBB",
+              "from": "B",
+              "to": "B",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "BBC",
+              "from": "B",
+              "to": "C",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Von A mit Lücke hat kein Zustand eine Regel. Kreuze „Kein Zustand“ an.",
+        "Die Zeile „Kein Zustand“ geht mit jedem Zeichen wieder zu „Kein Zustand“ und sagt Nein.",
+        "Es gibt vier Zeilen: A, B+C, Kein Zustand und B."
       ]
     },
     {
       "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L76-die-leere-menge",
-      "revision": 1,
+      "revision": 2,
       "metadata": {
         "title": "Die leere Menge",
-        "description": "Neben der Aufgabe steht ein Automat für „Das Wort beginnt und endet mit Bambus“. Baue einen Automaten mit nur einer Regel je Zeichen, der bei jedem Wort dasselbe sagt. Achtung: Hier kann die Menge leer werden.",
+        "description": "Neben der Aufgabe stehen der ratende Automat für „Das Wort beginnt und endet mit Bambus“ und seine Zustandstabelle. Die Tabelle hast du im letzten Level selbst hergeleitet. Baue daraus einen Automaten mit nur einer Regel je Zeichen. Die Zeile „Kein Zustand“ wird eine Falle.",
         "difficulty": 3,
         "story": "Kein Lauf mehr? Dann brauche ich eine Falle.",
         "author": "Pandomat",
@@ -14251,6 +14541,7 @@
             }
           ]
         },
+        "givenTable": true,
         "words": [
           {
             "id": "w1",
@@ -14310,8 +14601,8 @@
         ]
       },
       "hints": [
-        "Von A mit Lücke hat kein Zustand eine Regel. Die Menge ist leer.",
-        "Die leere Menge wird eine Falle. Die Falle bleibt bei jedem Zeichen bei sich selbst und sagt Nein.",
+        "Jede Zeile deiner Tabelle wird ein Zustand, auch „Kein Zustand“.",
+        "„Kein Zustand“ wird eine Falle: Die Falle bleibt bei jedem Zeichen bei sich selbst und sagt Nein.",
         "Vier Zustände genügen: „A“, „B+C“, „B“ und die Falle."
       ]
     },
@@ -16532,7 +16823,7 @@
     {
       "format": "pandomat-level",
       "schemaVersion": 1,
-      "revision": 1,
+      "revision": 2,
       "id": "L112-spruenge-in-der-tabelle",
       "metadata": {
         "title": "Sprünge in der Tabelle",
@@ -16651,7 +16942,7 @@
       },
       "hints": [
         "Die erste Zeile ist „Start+nur Bambus+gerade“. Start selbst liest kein Zeichen.",
-        "Von dort geht es mit Lücke nach „gerade“ und mit Bambus nach „nur Bambus+ungerade“.",
+        "Von dort geht es mit Bambus nach „nur Bambus+ungerade“ und mit Lücke nach „gerade“.",
         "Es gibt fünf Zeilen. Eine Zeile sagt Ja, wenn „nur Bambus“ oder „gerade“ darin ist."
       ]
     },

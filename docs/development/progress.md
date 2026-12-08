@@ -58,9 +58,24 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | Path 3: DFA state table, „Finde alle Läufe“, „Warum?“, recap | Done (2026-12-08) for the web version; step 2 of 3 (the new first chapter and the levels that use the tools follow) | Log "Path 3: tools for a gentler start"; branch `feat/dfa-table-all-runs-why`; PD-087–PD-090, ADR-141–ADR-144 |
 | Path 3: a gentler start (new first chapter) | Done (2026-12-08) for the web version; step 3 of 3; the jump chapters and a test with lay people follow | Log "Path 3: a gentler start"; branch `feat/path3-gentle-content`; PD-091 |
 | Path 3: gentler jump chapters, „Lauf-Tabelle“ in the control row | Done (2026-12-08) for the web version; a test with lay people follows | Log "Path 3: gentler jumps"; branch `feat/path3-jumps-gentler`; PD-092 |
+| Path 3: one automaton for „Mehrere Läufe“, tables before converting, bamboo first | Done (2026-12-08) for the web version | Log "Path 3: one automaton for „Mehrere Läufe“"; branch `feat/one-automaton-chapter-runs`; PD-093–PD-095, ADR-145 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-12-08 – Path 3: one automaton for „Mehrere Läufe“, tables before converting, bamboo first (PD-093–PD-095)
+
+**Reason:** the owner found level 8 of path 3 („Mengen in der Tabelle“) strange: the cells offered A and B but no C. L66 and L107 used a smaller automaton than the rest of the chapter, so the automaton switched back and forth. Then: L74 listed gap first in its table but bamboo first in the rules, and L75 needed pen and paper.
+
+**What changed:**
+- **L66** (revision 3) uses the automaton of the chapter and the word „Lücke, Bambus, Bambus“ (three runs, none stops); new introduction text and figure („Von Läufen zu Zuständen“), hints and story.
+- **L107** (revision 2) uses the same automaton (four rows) and gets a tutorial guide for the first row; **L102** (revision 2) says it is the same table without the guide.
+- English overlays, golden language of L66, the guide list of the golden test, the `FollowRunCard` test of L66, and a new E2E test for L107 with its guide.
+- **Tables before converting (PD-094):** new state-table levels „Erst die Tabelle“ (L113, guide on request) and „Kein Zustand in der Tabelle“ (L114, with the introduction of the empty set); L75 and L76 (revision 2) show the table beside the task and say that the learner derived it; L75's guide reads the rows. `showsLevelRule` lets the card „Neu: Mit Falle / Ohne Falle“ skip state tables. Reference fixtures of L75 and L76 at revision 2.
+- **Bamboo first (PD-095, ADR-145):** `tableSymbolOrder` orders the columns and rows of every state table like the rule table; the Python mirror follows; texts, guides (L104, L107, L74, L75) and retellings name bamboo first; L112 revision 2. Saved answers now come back only for the same level revision.
+- Path 3: 36 levels (30 main); all paths: 114 levels. User guide, README, release notes; screenshots recaptured (start page and learning path show the new counts).
+
+**Verification (Windows 11):** typecheck, lint, prettier, `node tools/i18n-content.mjs`, `python tools/validate_bundle.py` (114 seed levels, 6 state tables); unit tests 2701 passed, 1 skipped; E2E `several-runs`, `levels`, `lessons`, `learn-flow`, `task-types`, `phone-layout` in all projects: 349 passed (new tests: L107 with its guide, L113 to L75 with the table); `visual` 64 passed, baselines unchanged; screenshots looked at.
 
 ### 2026-12-08 – Path 3: gentler jumps (PD-092)
 

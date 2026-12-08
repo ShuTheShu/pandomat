@@ -518,14 +518,15 @@ describe('„Zustandstabelle“ (PD-083)', () => {
     'r0-none': 'A',
     'r0-pink': 'A,B',
     'r0-end': 'reject',
+    // Rows in the order of the columns, bamboo first (PD-095): A, A+B, A+B+C, A+C.
     'r1-none': 'A,C',
     'r1-pink': 'A,B,C',
     'r1-end': 'reject',
-    'r2-none': 'A',
-    'r2-pink': 'A,B',
+    'r2-none': 'A,C',
+    'r2-pink': 'A,B,C',
     'r2-end': 'accept',
-    'r3-none': 'A,C',
-    'r3-pink': 'A,B,C',
+    'r3-none': 'A',
+    'r3-pink': 'A,B',
     'r3-end': 'accept',
   }
 

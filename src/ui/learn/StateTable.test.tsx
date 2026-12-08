@@ -211,11 +211,12 @@ describe('StateTableView', () => {
       .getAllByRole('row')
       .map((r) => [...r.querySelectorAll('th, td')].map((c) => c.textContent))
     expect(lines).toEqual([
-      ['Zustandsmenge', 'Mit Lücke', 'Mit Bambus', 'Ja-Zustand dabei?'],
-      ['A', 'A', 'A+B', 'Nein'],
-      ['A+B', 'A+C', 'A+B+C', 'Nein'],
-      ['A+C', 'A', 'A+B', 'Ja'],
-      ['A+B+C', 'A+C', 'A+B+C', 'Ja'],
+      // Bamboo first, the gap last, as in the rule table (PD-095).
+      ['Zustandsmenge', 'Mit Bambus', 'Mit Lücke', 'Ja-Zustand dabei?'],
+      ['A', 'A+B', 'A', 'Nein'],
+      ['A+B', 'A+B+C', 'A+C', 'Nein'],
+      ['A+B+C', 'A+B+C', 'A+C', 'Ja'],
+      ['A+C', 'A+B', 'A', 'Ja'],
     ])
   })
 
@@ -225,9 +226,9 @@ describe('StateTableView', () => {
       .getAllByRole('row')
       .map((r) => [...r.querySelectorAll('th, td')].map((c) => c.textContent))
     expect(lines).toEqual([
-      ['Zustand', 'Mit Lücke', 'Mit Bambus', 'Ja-Zustand?'],
-      ['gerade', 'gerade', 'ungerade', 'Nein'],
-      ['ungerade', 'ungerade', 'gerade', 'Ja'],
+      ['Zustand', 'Mit Bambus', 'Mit Lücke', 'Ja-Zustand?'],
+      ['gerade', 'ungerade', 'gerade', 'Nein'],
+      ['ungerade', 'gerade', 'ungerade', 'Ja'],
     ])
   })
 })

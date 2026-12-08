@@ -18,6 +18,7 @@ import {
   pathEntry,
   newViewAt,
   previousAcceptorTrap,
+  showsLevelRule,
   sensorsAvailableAt,
   type Chapter,
   type PathEntry,
@@ -50,7 +51,7 @@ export function hasAcceptorNews(levelId: string): boolean {
   const previous = previousAcceptorTrap(levelId)
   return (
     newViewAt(levelId) !== undefined ||
-    (previous !== undefined && previous !== trapOfStage(level.acceptor.stage))
+    (showsLevelRule(level) && previous !== undefined && previous !== trapOfStage(level.acceptor.stage))
   )
 }
 

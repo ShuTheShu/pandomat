@@ -466,11 +466,17 @@
           "concepts": ["umwandeln"]
         },
         {
+          "levelId": "L113-erst-die-tabelle"
+        },
+        {
           "levelId": "L75-selbst-umwandeln"
         },
         {
-          "levelId": "L76-die-leere-menge",
+          "levelId": "L114-kein-zustand-in-der-tabelle",
           "concepts": ["leere-menge"]
+        },
+        {
+          "levelId": "L76-die-leere-menge"
         },
         {
           "levelId": "L77-acht-zustaende",

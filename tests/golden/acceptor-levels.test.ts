@@ -66,7 +66,7 @@ const LANGUAGES: Readonly<Record<string, (w: Word) => boolean>> = {
   'L64-finde-einen-lauf': secondLast,
   'L106-finde-alle-laeufe': secondLast,
   'L65-gibt-es-einen-lauf': secondLast,
-  'L66-alle-laeufe': (w) => w.includes('pink'),
+  'L66-alle-laeufe': secondLast,
   'L67-in-welchen-zustaenden': secondLast,
   'L68-wie-viele-laeufe': (w) => w.length > 0 && w.every((s) => s === 'pink'),
   'L108-eine-regel-fehlt': (w) => w.includes('pink'),
