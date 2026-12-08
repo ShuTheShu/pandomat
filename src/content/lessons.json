@@ -2007,14 +2007,14 @@
     },
     {
       "levelId": "L66-alle-laeufe",
-      "title": "Läufe treffen sich",
+      "title": "Von Läufen zu Zuständen",
       "lead": "Alle Läufe einzeln zu probieren dauert lange. Geht es auch auf einmal?",
       "sections": [
         {
-          "heading": "Läufe treffen sich",
+          "heading": "Drei Läufe, eine Tabelle",
           "paragraphs": [
-            "Hier stehen alle Läufe für „Bambus, Bambus, Lücke“ in einer Tabelle. Jede Zeile ist ein Lauf, jede Spalte ein Zeichen.",
-            "Nach dem zweiten Bambus sind zwei Läufe in B. Ab hier machen sie genau dasselbe."
+            "Hier stehen alle Läufe für „Lücke, Bambus, Bambus“ in einer Tabelle. Jede Zeile ist ein Lauf, jede Spalte ein Zeichen.",
+            "Bei jedem Bambus teilt sich der Lauf, der in A ist. Am Ende sind die drei Läufe in A, B und C."
           ],
           "figure": {
             "kind": "runTable",
@@ -2031,6 +2031,12 @@
                 {
                   "id": "B",
                   "name": "B",
+                  "selectedSensors": ["blossomKind"],
+                  "accepting": false
+                },
+                {
+                  "id": "C",
+                  "name": "C",
                   "selectedSensors": ["blossomKind"],
                   "accepting": true
                 }
@@ -2066,7 +2072,7 @@
                 {
                   "id": "bL",
                   "from": "B",
-                  "to": "B",
+                  "to": "C",
                   "conditions": {
                     "blossomKind": "none"
                   },
@@ -2075,7 +2081,7 @@
                 {
                   "id": "bB",
                   "from": "B",
-                  "to": "B",
+                  "to": "C",
                   "conditions": {
                     "blossomKind": "pink"
                   },
@@ -2083,14 +2089,14 @@
                 }
               ]
             },
-            "word": ["pink", "pink", "none"]
+            "word": ["none", "pink", "pink"]
           }
         },
         {
           "heading": "Zustände statt Läufe",
           "terms": ["mehrere-zustaende"],
           "paragraphs": [
-            "Der Automat muss sich nur merken, in welchen Zuständen die Läufe gerade sind. Das steht in der letzten Zeile: „A, B“.",
+            "Der Automat muss sich nur merken, in welchen Zuständen die Läufe gerade sind. Das steht in der letzten Zeile: am Ende „A, B, C“.",
             "Der Automat ist dann in mehreren Zuständen gleichzeitig. Diese Zustände zusammen heißen Zustandsmenge.",
             "Stell dir auf jedem dieser Zustände einen Spielstein vor. Bei jedem Zeichen folgt jeder Stein allen passenden Pfeilen.",
             "An einer Gabel teilt sich ein Stein. Landen zwei Steine auf demselben Zustand, bleibt einer.",
@@ -2181,7 +2187,7 @@
             "Die letzte Spalte sagt: Ist ein Ja-Zustand in der Menge?"
           ],
           "more": [
-            "Mit den Spielsteinen: Jede Zeile ist eine Lage der Steine. Hier liegt einer auf A, oder je einer auf A und auf B."
+            "Mit den Spielsteinen: Jede Zeile ist eine Lage der Steine. Hier gibt es vier Lagen: auf A, auf A und B, auf A und C, oder auf allen dreien."
           ]
         }
       ]
@@ -2189,7 +2195,7 @@
     {
       "levelId": "L102-die-zustandstabelle",
       "title": "Vier Zeilen",
-      "lead": "Dieselbe Tabelle, nur größer: Für „Das vorletzte Zeichen ist ein Bambus“ gibt es mehr Mengen.",
+      "lead": "Dieselbe Tabelle wie eben, jetzt ohne Anleitung. Woher kommen ihre Mengen?",
       "sections": [
         {
           "heading": "Die Zustände der Läufe",

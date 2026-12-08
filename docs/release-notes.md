@@ -4,6 +4,10 @@ The app is in German and, since PD-066, in English. UI labels are quoted exactly
 
 ## Unreleased
 
+### Path 3: one automaton for „Mehrere Läufe“ (2026-12-08)
+- **The same automaton throughout the chapter** (PD-093): „Alle Läufe auf einmal“ and „Mengen in der Tabelle“ now also use the automaton for „Das vorletzte Zeichen ist ein Bambus“ (A, B and C), instead of switching to a smaller one in between.
+- **„Mengen in der Tabelle“** fills in the first row of its state table with a guide; „Die Zustandstabelle“ is the same table on your own.
+
 ### Path 3: gentler jumps (2026-12-08)
 - **Follow a jump before you build one** (PD-092): „Mitlaufen mit Sprung“ opens „Sprünge ohne Lesen“. The introduction adds what jumps are for and that a jump puts a game piece down at once.
 - **„Wo springt der Lauf?“** (where does the run jump?): play every run of the automaton for two pieces one after the other – the jump comes early, late or not at all.

@@ -4,7 +4,8 @@
 // and „Mitlaufen“ (PD-085) with the whole run in the debugger's Lauf-Tabelle (PD-086). The new start
 // of path 3 (PD-091): the state table of an automaton with one next state per symbol with its guide,
 // and „Finde alle Läufe“ (PD-088). The gentler jump chapters (PD-092): following and playing a jump,
-// the state table with jumps, and the toggle of the Lauf-Tabelle in the control row of a DFA.
+// the state table with jumps, and the toggle of the Lauf-Tabelle in the control row of a DFA. One
+// automaton for „Mehrere Läufe“ (PD-093): the first table of sets uses it, with its guide.
 import { expect, test, type Page } from '@playwright/test'
 import { axeViolations, clearDockEdge, guideStep } from './support'
 
@@ -152,6 +153,26 @@ test('„Zustandstabelle“: rows appear for every new set until the table is co
   await expect(card.getByRole('status')).toContainText('Die Tabelle ist fertig.')
   await expect(cell('A+B+C', 'Bambus').getByRole('checkbox', { name: 'C', exact: true })).toBeDisabled()
   await expectAccessible(page, 'complete state table')
+})
+
+test('the first table of sets: the automaton of the chapter, the guide fills the first row (PD-093)', async ({
+  page,
+}) => {
+  await openLevel(page, 'L107-mengen-in-der-tabelle')
+  await expect(guideStep(page)).toContainText('Die erste Zeile ist „A“')
+  const card = page.getByRole('region', { name: 'Zustandstabelle' })
+  const cell = (symbol: string) => card.getByRole('group', { name: `Von A mit ${symbol}` })
+  // The automaton of the whole chapter: A, B and C, so C can be ticked too.
+  await expect(cell('Bambus').getByRole('checkbox')).toHaveCount(4)
+  await cell('Lücke').getByRole('checkbox', { name: 'A', exact: true }).check()
+  for (const name of ['A', 'B']) await cell('Bambus').getByRole('checkbox', { name, exact: true }).check()
+  await card
+    .getByRole('group', { name: 'Ist in A ein Ja-Zustand?' })
+    .getByRole('radio', { name: 'Nein' })
+    .check()
+  await card.getByRole('button', { name: 'Prüfen' }).click()
+  await expect(card.getByRole('group', { name: /^Zeile / })).toHaveCount(2)
+  await expect(card.getByRole('group', { name: 'Zeile A+B' })).toBeVisible()
 })
 
 test('the first state table: one state per row, the guide fills the first row with the learner', async ({

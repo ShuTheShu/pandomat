@@ -988,7 +988,7 @@ On 2026-11-28 the project owner asked for a UX review with prototypes. The codin
 *Decided on 2026-12-08 by the project owner (plan approved with „Ja“), step 3 of the plan of PD-085 to PD-090. Content only; the tools are PD-087 to PD-090.*
 
 - **A new first chapter „Die Zustandstabelle“** (the state table), before any guessing, with the even/odd automaton („gerade“ / „ungerade“, even / odd): first „Mitlaufen“ (follow along, L103), then its state table with one row per state (L104). Its guide does the first row with the learner and leaves the second („Erst vormachen, dann loslassen“, show first, then let go). The optional puzzle builds an automaton from a given state table (L105). The introduction „Drei Tabellen“ (three tables) tells the rule table, the Lauf-Tabelle and the state table apart.
-- **„Mehrere Läufe“** gains „Finde alle Läufe“ (L106) right after „Finde einen Lauf zum Ja“; „Gibt es einen Lauf zum Ja?“ (L65) asks „Warum?“ for two of its three words (revision 2). After „In welchen Zuständen?“ a small state table with two rows, one per set of states, comes first (L107); the big one, „Die Zustandstabelle“ (L102), moves from „Umwandeln“ right after it, so the chapter ends with the table.
+- **„Mehrere Läufe“** gains „Finde alle Läufe“ (L106) right after „Finde einen Lauf zum Ja“; „Gibt es einen Lauf zum Ja?“ (L65) asks „Warum?“ for two of its three words (revision 2). After „In welchen Zuständen?“ a small state table with two rows, one per set of states, comes first (L107; *changed by PD-093:* it now uses the automaton of the chapter, with a guide for the first row); the big one, „Die Zustandstabelle“ (L102), moves from „Umwandeln“ right after it, so the chapter ends with the table.
 - **„Mehrere Folgezustände“** starts with „Eine Regel fehlt“ (one rule is missing, L108): a given automaton lacks one rule for Bambus, and the learner adds it with „+ Regel“.
 - **A story „Warum raten?“** (why guess?) runs through the introductions: guessing gives three states instead of four in „Das vorletzte Zeichen“, and the next chapter shows that it always works without guessing.
 - **Game pieces as words only:** the introductions compare the states of a run to „Spielsteine“ (game pieces) on the graph. A run is the way of one stone; stones on the same state are one stone („8 Läufe, aber nur zwei Steine“). The app draws no stones, and „Lauf“ keeps its meaning.
@@ -1006,6 +1006,14 @@ On 2026-11-28 the project owner asked for a UX review with prototypes. The codin
 - The recap of „Sprünge entfernen“ now says: a state that jumps gets the rules of its target, and the state table adds the targets of the jumps after every symbol. L112 is the last main level of path 3, so „Du bist ein Panda-Meister!“ follows it.
 - **The „Lauf-Tabelle“ button sits in the debugger's control row** when the acceptor has one next state per symbol: there is no view switch then, and the button no longer takes a row of its own in the dock. On narrow screens it stands next to „Mehr“. With several runs it stays next to „Selbst wählen“ / „Alle Läufe“.
 - Path 3 now has six chapters and 34 levels (28 main levels); all paths: 112 levels in 19 chapters.
+
+## PD-093 – One automaton for the chapter „Mehrere Läufe“
+
+*Decided on 2026-12-08 by the project owner after playing path 3 („Wir hatten ja bis dahin immer den gleichen Automat, das ist verwirrend“; „Können wir einfach den gleichen Automaten behalten?“). Content only.*
+
+- **Every level of „Mehrere Läufe“ uses the automaton for „Das vorletzte Zeichen ist ein Bambus“** (A, B and the Ja-state C), except the optional puzzle L68. Before, „Alle Läufe auf einmal“ (L66) and „Mengen in der Tabelle“ (L107) used a smaller automaton for „Mindestens ein Bambus“ (A and B), so the automaton changed back and forth from level to level, and a learner looked for C where there was none.
+- **L66** (revision 3) shows the three runs of „Lücke, Bambus, Bambus“. None of them stops, so the first set level only merges: „A“, „A“, „A, B“, „A, B, C“. That a state without a rule drops out comes in L67, as before. The introduction no longer says that runs meet: with this automaton two runs are never in the same state at once. Pieces that meet stay in the introduction as a rule and in the puzzle L68.
+- **L107** (revision 2) is the state table of the same automaton with four rows. A tutorial guide does the first row with the learner and leaves the others, as in L104 („Erst vormachen, dann loslassen“). **L102** (revision 2) is the same table without a guide, as the last main level of the chapter.
 
 ## Non-goals for version 1
 

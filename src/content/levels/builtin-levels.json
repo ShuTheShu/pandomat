@@ -12278,12 +12278,12 @@
       "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L66-alle-laeufe",
-      "revision": 2,
+      "revision": 3,
       "metadata": {
         "title": "Alle Läufe auf einmal",
-        "description": "Ein neuer Automat: Er sagt Ja, wenn mindestens ein Bambus im Wort ist. Oben in der Tabelle stehen alle Läufe für „Bambus, Bambus, Lücke“. Fass sie Spalte für Spalte in der Zeile „Zustände“ zusammen. Am Ende sagst du, ob der Automat Ja sagt.",
+        "description": "Wieder der Automat für „Das vorletzte Zeichen ist ein Bambus“. Oben in der Tabelle stehen alle Läufe für „Lücke, Bambus, Bambus“. Fass sie Spalte für Spalte in der Zeile „Zustände“ zusammen. Am Ende sagst du, ob der Automat Ja sagt.",
         "difficulty": 2,
-        "story": "Manche Läufe treffen sich. Dann muss ich sie nur einmal merken.",
+        "story": "Drei Läufe, eine Zeile. So behalte ich den Überblick!",
         "author": "Pandomat",
         "tags": ["laeufe", "mitlaufen"]
       },
@@ -12297,7 +12297,7 @@
         "words": [
           {
             "id": "w1",
-            "word": ["pink", "pink", "none"],
+            "word": ["none", "pink", "pink"],
             "expected": "accept"
           }
         ]
@@ -12317,6 +12317,12 @@
             {
               "id": "B",
               "name": "B",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            },
+            {
+              "id": "C",
+              "name": "C",
               "selectedSensors": ["blossomKind"],
               "accepting": true
             }
@@ -12352,7 +12358,7 @@
             {
               "id": "bL",
               "from": "B",
-              "to": "B",
+              "to": "C",
               "conditions": {
                 "blossomKind": "none"
               },
@@ -12361,7 +12367,7 @@
             {
               "id": "bB",
               "from": "B",
-              "to": "B",
+              "to": "C",
               "conditions": {
                 "blossomKind": "pink"
               },
@@ -12373,8 +12379,8 @@
       },
       "hints": [
         "Lies die offene Spalte von oben nach unten. Gleiche Zustände zählen nur einmal.",
-        "Nach dem ersten Bambus sind die Läufe in A und in B. B bleibt danach immer B.",
-        "Ist B in der letzten Spalte, sagt der Automat Ja. B ist der Ja-Zustand."
+        "Nach der Lücke sind alle Läufe in A. Mit jedem Bambus kommt ein Zustand dazu.",
+        "Ist C in der letzten Spalte, sagt der Automat Ja. C ist der Ja-Zustand."
       ]
     },
     {
@@ -12493,11 +12499,11 @@
     {
       "format": "pandomat-level",
       "schemaVersion": 1,
-      "revision": 1,
+      "revision": 2,
       "id": "L107-mengen-in-der-tabelle",
       "metadata": {
         "title": "Mengen in der Tabelle",
-        "description": "Wieder der Automat für „Mindestens ein Bambus“. Fülle seine Zustandstabelle aus. Jetzt steht in einer Zelle eine Menge: alle Zustände, in die die Läufe gehen. Die erste Zeile ist „A“, denn dort beginnt der Automat.",
+        "description": "Wieder der Automat für „Das vorletzte Zeichen ist ein Bambus“. Fülle seine Zustandstabelle aus. Jetzt steht in einer Zelle eine Menge: alle Zustände, in die die Läufe gehen. Die Anleitung macht die erste Zeile mit dir.",
         "difficulty": 2,
         "story": "Zwei Zustände auf einmal? Dann kreuze ich beide an!",
         "author": "Pandomat",
@@ -12527,6 +12533,12 @@
             {
               "id": "B",
               "name": "B",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            },
+            {
+              "id": "C",
+              "name": "C",
               "selectedSensors": ["blossomKind"],
               "accepting": true
             }
@@ -12562,7 +12574,7 @@
             {
               "id": "bL",
               "from": "B",
-              "to": "B",
+              "to": "C",
               "conditions": {
                 "blossomKind": "none"
               },
@@ -12571,7 +12583,7 @@
             {
               "id": "bB",
               "from": "B",
-              "to": "B",
+              "to": "C",
               "conditions": {
                 "blossomKind": "pink"
               },
@@ -12580,20 +12592,61 @@
           ]
         }
       },
+      "guide": {
+        "mode": "tutorial",
+        "steps": [
+          {
+            "text": "Die erste Zeile ist „A“, denn dort beginnt der Automat. Mit Lücke bleibt A in A. Kreuze bei Lücke also nur A an.",
+            "target": {
+              "kind": "none"
+            },
+            "done": {
+              "type": "confirm"
+            }
+          },
+          {
+            "text": "Mit Bambus hat A zwei Regeln: nach A und nach B. Kreuze bei Bambus beide an.",
+            "target": {
+              "kind": "none"
+            },
+            "done": {
+              "type": "confirm"
+            }
+          },
+          {
+            "text": "In „A“ ist kein Ja-Zustand, denn nur C ist einer. Wähle in der letzten Spalte „Nein“. Dann drück „Prüfen“.",
+            "target": {
+              "kind": "none"
+            },
+            "done": {
+              "type": "confirm"
+            }
+          },
+          {
+            "text": "Jetzt kommt die Zeile „A+B“ dazu. Diese und alle weiteren Zeilen füllst du allein aus.",
+            "target": {
+              "kind": "none"
+            },
+            "done": {
+              "type": "confirm"
+            }
+          }
+        ]
+      },
       "hints": [
-        "Von A mit Bambus gibt es zwei Regeln: nach A und nach B. Kreuze beide an.",
-        "Für die Zeile „A+B“ schaust du auf A und auf B. Nimm alle Ziele zusammen.",
-        "Es gibt nur zwei Zeilen: A und A+B. B ist der Ja-Zustand."
+        "Schau für jeden Zustand der Menge einzeln: Wohin führt seine Regel mit diesem Zeichen? Nimm alle Ziele zusammen.",
+        "B geht mit jedem Zeichen nach C. C hat keine Regel.",
+        "Es gibt vier Zeilen: A, A+B, A+C und A+B+C. Ein Ja-Zustand ist dabei, wenn C in der Menge ist."
       ]
     },
     {
       "format": "pandomat-level",
       "schemaVersion": 1,
       "id": "L102-die-zustandstabelle",
-      "revision": 1,
+      "revision": 2,
       "metadata": {
         "title": "Die Zustandstabelle",
-        "description": "Wieder der Automat für „Das vorletzte Zeichen ist ein Bambus“. Fülle seine Zustandstabelle aus. Die erste Zeile ist die Menge „A“, denn dort beginnt der Automat. Ein Beispiel: Von A mit Lücke bleibt der Lauf in A. Also kreuzt du bei Lücke nur A an. Prüfe zwischendurch. Für jede neue Menge kommt eine Zeile dazu. Die Tabelle ist fertig, wenn keine neue Menge mehr auftaucht.",
+        "description": "Noch einmal die Zustandstabelle für „Das vorletzte Zeichen ist ein Bambus“, jetzt ganz allein. Die erste Zeile ist die Menge „A“, denn dort beginnt der Automat. Prüfe zwischendurch. Für jede neue Menge kommt eine Zeile dazu. Die Tabelle ist fertig, wenn keine neue Menge mehr auftaucht.",
         "difficulty": 3,
         "story": "Erst die Tabelle, dann der Automat. Eins nach dem anderen!",
         "author": "Pandomat",

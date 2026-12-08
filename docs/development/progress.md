@@ -58,9 +58,21 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | Path 3: DFA state table, „Finde alle Läufe“, „Warum?“, recap | Done (2026-12-08) for the web version; step 2 of 3 (the new first chapter and the levels that use the tools follow) | Log "Path 3: tools for a gentler start"; branch `feat/dfa-table-all-runs-why`; PD-087–PD-090, ADR-141–ADR-144 |
 | Path 3: a gentler start (new first chapter) | Done (2026-12-08) for the web version; step 3 of 3; the jump chapters and a test with lay people follow | Log "Path 3: a gentler start"; branch `feat/path3-gentle-content`; PD-091 |
 | Path 3: gentler jump chapters, „Lauf-Tabelle“ in the control row | Done (2026-12-08) for the web version; a test with lay people follows | Log "Path 3: gentler jumps"; branch `feat/path3-jumps-gentler`; PD-092 |
+| Path 3: one automaton for „Mehrere Läufe“ | Done (2026-12-08) for the web version | Log "Path 3: one automaton for „Mehrere Läufe“"; branch `feat/one-automaton-chapter-runs`; PD-093 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-12-08 – Path 3: one automaton for „Mehrere Läufe“ (PD-093)
+
+**Reason:** the owner found level 8 of path 3 („Mengen in der Tabelle“) strange: the cells offered A and B but no C. L66 and L107 used a smaller automaton than the rest of the chapter, so the automaton switched back and forth.
+
+**What changed:**
+- **L66** (revision 3) uses the automaton of the chapter and the word „Lücke, Bambus, Bambus“ (three runs, none stops); new introduction text and figure („Von Läufen zu Zuständen“), hints and story.
+- **L107** (revision 2) uses the same automaton (four rows) and gets a tutorial guide for the first row; **L102** (revision 2) says it is the same table without the guide.
+- English overlays, golden language of L66, the guide list of the golden test, the `FollowRunCard` test of L66, and a new E2E test for L107 with its guide.
+
+**Verification (Windows 11):** see the PR.
 
 ### 2026-12-08 – Path 3: gentler jumps (PD-092)
 

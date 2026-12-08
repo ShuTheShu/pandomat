@@ -2512,12 +2512,12 @@
     "source": "758befa1"
   },
   "levels/L66-alle-laeufe/metadata/description": {
-    "text": "A new automaton: it says Yes if there is at least one bamboo in the word. At the top of the table are all runs for “bamboo, bamboo, gap”. Merge them column by column in the row “States”. At the end you say whether the automaton says Yes.",
-    "source": "cd980edd"
+    "text": "Again the automaton for “The second-to-last symbol is a bamboo”. At the top, the table shows all runs for “gap, bamboo, bamboo”. Combine them column by column in the row “States”. At the end you say whether the automaton says Yes.",
+    "source": "903cb16f"
   },
   "levels/L66-alle-laeufe/metadata/story": {
-    "text": "Some runs meet. Then I only have to remember them once.",
-    "source": "3fee3d33"
+    "text": "Three runs, one row. That way I keep track!",
+    "source": "f39ce64c"
   },
   "levels/L66-alle-laeufe/task/program/states/A/name": {
     "text": "A",
@@ -2527,17 +2527,21 @@
     "text": "B",
     "source": "c70bfb85"
   },
+  "levels/L66-alle-laeufe/task/program/states/C/name": {
+    "text": "C",
+    "source": "c60bf9f2"
+  },
   "levels/L66-alle-laeufe/hints/0": {
     "text": "Read the open column from top to bottom. Equal states count only once.",
     "source": "3ea58b8f"
   },
   "levels/L66-alle-laeufe/hints/1": {
-    "text": "After the first bamboo the runs are in A and in B. After that, B always stays B.",
-    "source": "f17be461"
+    "text": "After the gap all runs are in A. With every bamboo one more state is added.",
+    "source": "5a1d9933"
   },
   "levels/L66-alle-laeufe/hints/2": {
-    "text": "If B is in the last column, the automaton says Yes. B is the yes state.",
-    "source": "26957fd0"
+    "text": "If C is in the last column, the automaton says Yes. C is the yes state.",
+    "source": "467d06c0"
   },
   "levels/L67-in-welchen-zustaenden/metadata/title": {
     "text": "In which states?",
@@ -2580,8 +2584,8 @@
     "source": "190ef96c"
   },
   "levels/L107-mengen-in-der-tabelle/metadata/description": {
-    "text": "Again the automaton for “At least one bamboo”. Fill in its state table. Now a cell holds a set: every state the runs go to. The first row is “A”, because that is where the automaton starts.",
-    "source": "fe3b98ed"
+    "text": "Again the automaton for “The second-to-last symbol is a bamboo”. Fill in its state table. Now a cell holds a set: all states the runs go to. The guide does the first row with you.",
+    "source": "24cf026f"
   },
   "levels/L107-mengen-in-der-tabelle/metadata/story": {
     "text": "Two states at once? Then I tick both!",
@@ -2595,25 +2599,45 @@
     "text": "B",
     "source": "c70bfb85"
   },
+  "levels/L107-mengen-in-der-tabelle/task/program/states/C/name": {
+    "text": "C",
+    "source": "c60bf9f2"
+  },
+  "levels/L107-mengen-in-der-tabelle/guide/steps/0/text": {
+    "text": "The first row is “A”, because that is where the automaton starts. With a gap A stays in A. So for gap tick only A.",
+    "source": "73c8a518"
+  },
+  "levels/L107-mengen-in-der-tabelle/guide/steps/1/text": {
+    "text": "With bamboo A has two rules: to A and to B. Tick both for bamboo.",
+    "source": "189104f3"
+  },
+  "levels/L107-mengen-in-der-tabelle/guide/steps/2/text": {
+    "text": "There is no yes state in “A”, because only C is one. Choose “No” in the last column. Then press “Check”.",
+    "source": "0df3b02e"
+  },
+  "levels/L107-mengen-in-der-tabelle/guide/steps/3/text": {
+    "text": "Now the row “A+B” is added. You fill in this row and all further rows on your own.",
+    "source": "078c71b6"
+  },
   "levels/L107-mengen-in-der-tabelle/hints/0": {
-    "text": "From A with bamboo there are two rules: to A and to B. Tick both.",
-    "source": "4e85c327"
+    "text": "Look at each state of the set on its own: where does its rule lead with this symbol? Take all targets together.",
+    "source": "e21013c0"
   },
   "levels/L107-mengen-in-der-tabelle/hints/1": {
-    "text": "For the row “A+B” you look at A and at B. Put all targets together.",
-    "source": "22dbac68"
+    "text": "B goes to C with every symbol. C has no rule.",
+    "source": "4ba30f30"
   },
   "levels/L107-mengen-in-der-tabelle/hints/2": {
-    "text": "There are only two rows: A and A+B. B is the yes state.",
-    "source": "d3f0909e"
+    "text": "There are four rows: A, A+B, A+C and A+B+C. A yes state is in it if C is in the set.",
+    "source": "b78503a0"
   },
   "levels/L102-die-zustandstabelle/metadata/title": {
     "text": "The state table",
     "source": "4828d70c"
   },
   "levels/L102-die-zustandstabelle/metadata/description": {
-    "text": "Again the automaton for “The second-to-last symbol is a bamboo”. Fill in its state table. The first row is the set “A”, because that is where the automaton starts. An example: from A with a gap the run stays in A. So for gap you tick only A. Check now and then. For every new set, a row is added. The table is complete when no new set turns up any more.",
-    "source": "afe33148"
+    "text": "Once more the state table for “The second-to-last symbol is a bamboo”, now all on your own. The first row is the set “A”, because that is where the automaton starts. Check now and then. For every new set, a row is added. The table is complete when no new set turns up any more.",
+    "source": "85d50fbc"
   },
   "levels/L102-die-zustandstabelle/metadata/story": {
     "text": "First the table, then the automaton. One thing after the other!",
