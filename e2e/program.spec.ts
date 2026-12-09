@@ -124,8 +124,15 @@ test('a chosen action tile moves left or right, changes or goes with one click (
   expect(await tiles()).toEqual(['Rechts drehen', 'Vorwärts', 'Rechts drehen'])
   await page.locator('.program-toolbar').getByRole('button', { name: 'Rückgängig', exact: true }).click()
   expect(await tiles()).toEqual(['Rechts drehen', 'Vorwärts', 'Vorwärts', 'Rechts drehen'])
-  // On Linux WebKit the fixed debugger dock half covered „+ Aktion“ here (target-size, main run
-  // after PD-100); the verdict must not depend on the scroll position, see `clearDockEdge`.
+  // On Linux WebKit axe reported „+ Aktion“ as too small here (target-size, main runs after PD-100
+  // and after 1.0.0-rc.2). After „Rückgängig“ the last tile slides in from the right for 0.4 s and
+  // covers „+ Aktion“ up to 2.7 px, so axe must wait for the slide. The verdict must not depend on
+  // the scroll position either, see `clearDockEdge`.
+  await page.waitForFunction(() =>
+    document
+      .getAnimations()
+      .every((a) => a.playState !== 'running' || a.effect?.getTiming().iterations === Infinity),
+  )
   await clearDockEdge(page)
   expect(await axeViolations(page, 'action tiles')).toEqual([])
 })
