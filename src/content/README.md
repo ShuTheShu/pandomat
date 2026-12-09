@@ -80,3 +80,15 @@ The levels follow the concept [`patterns-and-regular-expressions.md`](../../docs
 - **3.K „Vom Automaten zum Muster“ uses „Nach jedem Bambus kommt sofort eine Lücke“** (`(L | B L)*`), not „Gerade viele Bambusse“ as the concept says: that language is already 2.K, and two levels with the same language are twins (tester feedback #25). The automaton stands beside the task (`acceptor.given`), the learner writes the pattern.
 - **3.1 has a step-by-step guide** (a block per symbol, the jump between them), **3.2 and 3.3 their steps behind „Was muss ich jetzt tun?“.** The guides build the blocks as the introduction describes; any automaton with the right language passes.
 
+## Puzzles with an idea, not a big automaton (PD-100)
+
+Thirteen optional levels in paths 1 to 3, five of them in „Bunte Beete“, each right after the main level it builds on. They introduce nothing (no `concepts`, no introduction) and leave every existing level as it was. `tests/golden/puzzle-levels.test.ts` shows for each that the obvious try fails.
+
+- **`L116-bonsais-einparken`** is the only direct-control puzzle (difficulty 0). The right bonsai can only be pushed down; it reaches its bamboo through the doors in the outer rock columns, across the edge. A breadth-first search in the test proves 26 actions as the shortest way and no way without the edge.
+- **`L117-unter-welchem-bonsai`** has no rocks: pushing a bonsai on would pile it onto the next one (`CANNOT_PUSH_BONSAI`), so the panda pushes once, looks and walks round. The number of bonsais and the one with the bamboo differ in every world.
+- **`L118-die-falsche-luecke`** puts a rock behind every bonsai of the row, so the program of L07 fails at the first bonsai instead of walking through a wrong gap unnoticed.
+- **`L119-bonsai-weltreise`** checks `bonsaiAt` and `blossomAt` on the start cell of the bonsai: the bamboo under it must survive the trip. The marker the panda plants stays; no criterion can forbid it, and the task does not ask to remove it.
+- **`L125-die-goldene-spur`** is a program level with colored bamboo, like L42. Each green bamboo lies beside the trail, where a probe would find it, so „Auf Bambus“ instead of „Bambus?“ harvests it. The trail never touches itself, so a probe never finds a later part of it.
+- **`L120-hin-und-her-mit-zwei-zustaenden`** copies the worlds of L52 and adds `maxStates: 2`, the first built-in level with a state limit.
+- **`L123-vorn-und-hinten-abschneiden`** gives the chain „Bambus, Lücke, Bambus“ with `locks.editable: ['jumps']` and no locked state, so jumps may start anywhere; its words reject the jumps of `L124-es-darf-etwas-fehlen`, and the other way round.
+

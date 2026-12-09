@@ -458,5 +458,57 @@
   "retell/L101-vom-automaten-zum-muster": {
     "text": "Beside the task is an automaton. Write a pattern that fits exactly the words it says Yes to.",
     "source": "9458eb99"
+  },
+  "retell/L116-bonsais-einparken": {
+    "text": "Push both bonsais onto the bamboos. One way leads across the edge.",
+    "source": "472fbf3a"
+  },
+  "retell/L117-unter-welchem-bonsai": {
+    "text": "Look under every bonsai until you find the bamboo. Harvest it and stop.",
+    "source": "707931b9"
+  },
+  "retell/L118-die-falsche-luecke": {
+    "text": "Go through the real gap in the row of rocks, not through a bonsai. Stop before the next rock.",
+    "source": "4cecaff8"
+  },
+  "retell/L119-bonsai-weltreise": {
+    "text": "Push the bonsai once round the whole world. At the end it stands on its bamboo again.",
+    "source": "42d50166"
+  },
+  "retell/L120-hin-und-her-mit-zwei-zustaenden": {
+    "text": "There, turn round and back, one action per rule. This time with only two states.",
+    "source": "c5c16523"
+  },
+  "retell/L121-keine-einsame-luecke": {
+    "text": "No as soon as “bamboo, gap, bamboo” occurs. Otherwise Yes.",
+    "source": "d5dfa7e6"
+  },
+  "retell/L122-goldene-punkte": {
+    "text": "Green counts one point, golden two. Yes at 0, 3, 6, 9 and so on points.",
+    "source": "8382321c"
+  },
+  "retell/L123-vorn-und-hinten-abschneiden": {
+    "text": "Yes to every piece of “bamboo, gap, bamboo”, shortened at the front and back. Only add jumps.",
+    "source": "c1e9b573"
+  },
+  "retell/L124-es-darf-etwas-fehlen": {
+    "text": "Yes to “bamboo, gap, bamboo, gap”, even if symbols are missing. The order stays.",
+    "source": "1957f8a4"
+  },
+  "retell/L125-die-goldene-spur": {
+    "text": "Follow the golden trail and harvest it. You only feel the square under you.",
+    "source": "914536a1"
+  },
+  "retell/L126-immer-im-kreis": {
+    "text": "Yes if green, golden and gap always follow each other in a circle.",
+    "source": "b6ee41b2"
+  },
+  "retell/L127-gold-zwischen-gruen": {
+    "text": "Yes if every golden bamboo stands right between two green ones.",
+    "source": "4367079b"
+  },
+  "retell/L128-der-farbrahmen": {
+    "text": "Yes if the first and the last bamboo have the same color. Gaps don’t count.",
+    "source": "aee74d29"
   }
 }

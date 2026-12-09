@@ -112,7 +112,7 @@ describe('„Super, geschafft!“ when a level becomes completed (ADR-045, ADR-1
     })
     const dialog = screen.getByRole('dialog', { name: 'Super, geschafft!' })
     expect(dialog).toHaveTextContent('Du hast „Der Bambus am Felsen“ gelöst.')
-    expect(dialog).toHaveTextContent('1 von 41 Leveln in Pfad 1 geschafft')
+    expect(dialog).toHaveTextContent('1 von 45 Leveln in Pfad 1 geschafft')
     expect(within(dialog).getByText('Hauptweg')).toBeInTheDocument()
     const next = within(dialog).getByRole('link', { name: 'Weiter mit „Bis zum Bambus schieben“' })
     expect(next).toHaveAttribute('href', '#/learn/L19-bis-zur-bluete-schieben/task')
@@ -155,7 +155,13 @@ describe('„Super, geschafft!“ when a level becomes completed (ADR-045, ADR-1
 
   it('after the last main level of an unfinished path leads back to the overview; solved bonus levels are not offered again', () => {
     act(() => {
-      progress().getState().markCompleted('L46-zwei-mal-gerade', builtIn('L46-zwei-mal-gerade').revision)
+      for (const id of [
+        'L46-zwei-mal-gerade',
+        'L122-goldene-punkte',
+        'L127-gold-zwischen-gruen',
+        'L128-der-farbrahmen',
+      ])
+        progress().getState().markCompleted(id, builtIn(id).revision)
     })
     renderDialog(LAST_MAIN)
     complete(LAST_MAIN)
@@ -168,7 +174,7 @@ describe('„Super, geschafft!“ when a level becomes completed (ADR-045, ADR-1
       '#/learn',
     )
     expect(within(dialog).queryByRole('region', { name: 'Abzweigung zum Knobeln' })).toBeNull()
-    expect(dialog).toHaveTextContent('2 von 22 Leveln in Pfad 2 geschafft')
+    expect(dialog).toHaveTextContent('5 von 29 Leveln in Pfad 2 geschafft')
   })
 
   /** Completes every main level of a path except `except`. */

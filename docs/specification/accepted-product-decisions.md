@@ -1079,6 +1079,34 @@ On 2026-11-28 the project owner asked for a UX review with prototypes. The codin
 - **Smaller fixes:** a hint of „Ohne Sprünge“ (L83) said „A ist schon einer“, but the learner builds A from scratch; the puzzle „Direkt zu einer Regel je Zeichen“ (L86) names sets like the rows of the table („Start+nur Bambus+gerade“); L102 is renamed „Die Tabelle allein“ (the table on your own), because „Die Zustandstabelle“ is already the first chapter and an introduction, and its story no longer promises an automaton that only comes two chapters later; the introduction of L69 is „Raten spart Zustände“, because „Warum raten?“ already heads a section of L103.
 - **Kept on purpose:** L107 and L102 stay the same table, guided and alone (PD-093); L111 and L84 stay two steps on the same automaton (PD-092).
 
+## PD-100 – More puzzles in paths 1 to 3: a creative idea, a small automaton
+
+*Decided on 2026-12-09 by the project owner („Prüfe, ob wir noch zusätzliche (Knobel-) Level in Pfad 1 und 2 und 3 einbauen können. Dabei soll es vor allem um kreative Rätsellösungen gehen ohne riesige Automaten bauen zu müssen. […] Es sollen keine neuen Konzepte eingeführt werden. Insbesondere machen wir mit dem Bonsai schieben in Pfad 1 noch zu wenig. […] Bestehende Level sollen in diesem Schritt nicht angefasst werden.“). All new levels are optional, and there are as many as there are ideas that really work. Then, the same day: „Das Tester Feedback zu den Bunten Beeten war sehr positiv. Da auch auf jeden Fall mehr von.“*
+
+- **Thirteen optional puzzle levels** („Knobel“), each right after the main level it builds on. No existing level changes; no new concept, term or introduction. Each reference has at most five states.
+
+| Level | After | Idea | Reference |
+|---|---|---|---|
+| L116 „Bonsais einparken“ (Parking the bonsais) | L14, chapter 1 | Direct control: push two bonsais onto two bamboos. The right one first goes down, then reaches its bamboo only through the doors across the edge. The shortest way takes 26 actions; the budget is 30. | 26 actions |
+| L117 „Unter welchem Bonsai?“ (Under which bonsai?) | L22, chapter 5 | A bamboo hides under one of several bonsais. Push a bonsai one square to stand where it stood and look; then walk round it as in „Um den Felsen herum“. Pushing on piles the bonsais up. | 2 states; „Bonsai vorne“, „Auf Bambus“ |
+| L118 „Die falsche Lücke“ (The wrong gap) | L09, chapter 5 | As in „Durch die Lücke“, but bonsais stand in the rock row, with a rock behind each. A bonsai is no rock, so „Felsen links“ says „nein“ there: turn, look with „Bonsai vorne“, and turn back. | 2 states; „Felsen links“, „Felsen vorne“, „Bonsai vorne“ |
+| L119 „Bonsai-Weltreise“ (Bonsai round the world) | L27, chapter 6 | Push the bonsai once round the corridor, back onto its bamboo. At the end the panda stands behind the bonsai and cannot feel that bamboo: it plants a marker and steps over the bonsai's bamboo before it watches for the marker. | 2 states; „Auf Bambus“ |
+| L120 „Hin und her mit zwei Zuständen“ (Back and forth with two states) | L52, chapter 8 | L52's task and worlds with `maxStates: 2`. The rocks around tell the second state whether it has just turned (free corridor on the left) or arrived (wall on the left). | 2 states; „Felsen vorne“, „Felsen links“; one action per rule |
+| L121 „Keine einsame Lücke“ (No lonely gap) | L41, chapter 9 | Ja unless „Bambus, Lücke, Bambus“ occurs. After a second gap everything starts again. | 3 states, „Ohne Falle“ |
+| L125 „Die goldene Spur“ (The golden trail) | L42, chapter 10 | A program: follow a trail of golden bamboo and harvest it; green bamboo lies beside the trail. The panda feels only its own square, so it tries straight on, left and right, and steps back after each miss. | 3 states; „Bambus?“ |
+| L126 „Immer im Kreis“ (Round and round) | L44, chapter 10 | Green, golden, gap and round again; a bed may start and stop anywhere in the circle. One state per last symbol, each with one rule. | 4 states |
+| L122 „Goldene Punkte“ (Golden points) | L46, chapter 10 | Green bamboo scores one point, golden two; Ja in the three times table. A golden bamboo goes two states on. | 3 states |
+| L127 „Gold zwischen Grün“ (Gold between green) | L122, chapter 10 | Every golden bamboo stands right between two green ones. The state „after golden“ says Nein until green comes. | 3 states |
+| L128 „Der Farbrahmen“ (The color frame) | L127, chapter 10 | The first and the last bamboo have the same color; gaps don't count. The automaton remembers the first color and the last one. | 5 states |
+| L123 „Vorn und hinten abschneiden“ (Cut off front and back) | L79, chapter 15 | The chain for „Bambus, Lücke, Bambus“ is given; only jumps may be added so that pieces of it without gaps are accepted. Three jumps suffice, since a run may jump twice in a row. | 4 states, 3 jumps |
+| L124 „Es darf etwas fehlen“ (Something may be missing) | L80, chapter 15 | „Bambus, Lücke, Bambus, Lücke“ with symbols left out anywhere: a jump beside each reading rule. Together with L123: where the jumps lead decides what may be missing. | 5 states, 4 jumps |
+
+- **Most puzzles go to „Bunte Beete“:** testers liked the colored beds best, so chapter 10 gets five, among them the only program puzzle with colors (after L42). The acceptor puzzles come after „Nach Golden kein Grün“ (L44), the first level „Ohne Falle“ with three symbols, so the level rule never changes at a puzzle.
+- **Path 4 gets none:** the request names paths 1 to 3.
+- **Difficulty:** the direct-control puzzle is 0, as every direct-control level of the learning path; the others are 3 or 4.
+- **Kept on purpose:** a bamboo under a bonsai stays visible in the garden, as in „Der versteckte Bambus“ (L20). The program still has to find it in every test garden. The worlds of L120 are those of L52, so that only the state limit is new.
+- **Tested:** `tests/golden/puzzle-levels.test.ts` replays the first idea a learner would try and shows that it fails: pushing on (L117), the program of „Durch die Lücke“ (L118), stopping on a bamboo (L119), the three states of L52 (L120), one point per bamboo (L122), the jumps of the other jump puzzle (L123, L124), „Auf Bambus“ instead of „Bambus?“ (L125), the automaton of „Keine gleichen Nachbarn“ (L126), every state a Ja-state (L127). A search shows that L116 has no solution without crossing the edge.
+
 ## Non-goals for version 1
 
 No cloud synchronization, no multi-user account (local profiles without login per PD-014 are not accounts), no role management, no hidden exam tests, no automatic solvability search for custom levels, no bounded world edges.

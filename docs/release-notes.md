@@ -4,6 +4,13 @@ The app is in German and, since PD-066, in English. UI labels are quoted exactly
 
 ## Unreleased
 
+### Thirteen new puzzles (2026-12-09)
+- **Puzzles for paths 1 to 3** (PD-100): thirteen optional „Knobel“ levels that need an idea, not a big automaton. Nothing new to learn, and no existing level changes.
+- **More bonsai pushing in path 1:** „Bonsais einparken“ (park two bonsais; one way leads across the edge), „Unter welchem Bonsai?“ (look under every bonsai), „Die falsche Lücke“ (a bonsai in the rock row is no gap) and „Bonsai-Weltreise“ (push a bonsai once round the world).
+- **Path 2:** „Hin und her mit zwei Zuständen“ (the rocks help you remember) and „Keine einsame Lücke“.
+- **More colored beds:** „Die goldene Spur“ (follow a golden trail, feeling one square at a time), „Immer im Kreis“, „Goldene Punkte“ (green scores one point, golden two), „Gold zwischen Grün“ and „Der Farbrahmen“.
+- **Path 3:** „Vorn und hinten abschneiden“ and „Es darf etwas fehlen“ – where the jumps lead decides what may be missing.
+
 ### Path 3: review (2026-12-09)
 - **No main level needs a puzzle** (PD-099): „Wohin ohne Lesen?“ says which words its automaton takes – pieces „Bambus, Lücke“ – instead of pointing to the puzzle „Immer wieder von vorn“. Path 4 points to „Wohin ohne Lesen?“ as well.
 - **Two tables, two names:** „Sprünge in der Tabelle“ is now **„Zustandstabelle mit Sprüngen“**, and its introduction explains how it differs from „Die Sprungtabelle“. „Die Zustandstabelle“ in „Mehrere Läufe“ is now **„Die Tabelle allein“** (the table on your own).

@@ -37,10 +37,22 @@ const gapsThenBamboo = (w: Word) =>
   !w.slice(Math.max(0, w.indexOf('pink'))).includes('none') || !w.includes('pink')
 const bambooGapPieces = (w: Word) =>
   w.length % 2 === 0 && w.every((s, i) => s === (i % 2 === 0 ? 'pink' : 'none'))
+/** A piece of `whole` without gaps: something may be cut off at the front and at the back. */
+const pieceOf = (whole: Word) => (w: Word) =>
+  whole.some((_, i) => wordKey(whole.slice(i, i + w.length)) === wordKey(w)) || w.length === 0
+/** `whole` with some symbols left out, anywhere; the order stays. */
+const shortenedFrom = (whole: Word) => (w: Word) => {
+  let i = 0
+  for (const s of whole) if (w[i] === s) i++
+  return i === w.length
+}
 const is =
   (...keys: string[]) =>
   (w: Word) =>
     keys.includes(wordKey(w))
+
+/** „Immer im Kreis“: green, then golden, then a gap, then green again. */
+const NEXT_IN_CIRCLE: Readonly<Record<string, string>> = { pink: 'white', white: 'none', none: 'pink' }
 
 /** The languages as the descriptions state them. */
 const LANGUAGES: Readonly<Record<string, (w: Word) => boolean>> = {
@@ -57,6 +69,16 @@ const LANGUAGES: Readonly<Record<string, (w: Word) => boolean>> = {
     !w.slice(Math.max(0, w.indexOf('white'))).includes('pink') || !w.includes('white'),
   'L45-keine-gleichen-nachbarn': (w) => w.every((s, i) => i === 0 || s === 'none' || s !== w[i - 1]),
   'L46-zwei-mal-gerade': (w) => count(w, 'pink') % 2 === 0 && count(w, 'white') % 2 === 0,
+  // Puzzles of PD-100: green counts one point, golden two; and no single gap between two bamboos.
+  'L121-keine-einsame-luecke': (w) => !wordKey(w).includes('pink,none,pink'),
+  'L122-goldene-punkte': (w) => (count(w, 'pink') + 2 * count(w, 'white')) % 3 === 0,
+  'L126-immer-im-kreis': (w) => w.every((s, i) => i === 0 || NEXT_IN_CIRCLE[w[i - 1] as string] === s),
+  'L127-gold-zwischen-gruen': (w) =>
+    w.every((s, i) => s !== 'white' || (w[i - 1] === 'pink' && w[i + 1] === 'pink')),
+  'L128-der-farbrahmen': (w) => {
+    const bamboos = w.filter((s) => s !== 'none')
+    return bamboos.length === 0 || bamboos[0] === bamboos.at(-1)
+  },
   'L61-von-hand': (w) => w.includes('pink'),
   'L62-ungerade-viele': (w) => count(w, 'pink') % 2 === 1,
   // Path 3, chapter „Die Zustandstabelle“: automata with one next state per symbol first.
@@ -85,6 +107,8 @@ const LANGUAGES: Readonly<Record<string, (w: Word) => boolean>> = {
   'L79-entweder-oder': (w) => !w.includes('none') || count(w, 'pink') % 2 === 0,
   'L110-wo-springt-der-lauf': hintereinander,
   'L80-erst-das-eine-dann-das-andere': hintereinander,
+  'L123-vorn-und-hinten-abschneiden': pieceOf(['pink', 'none', 'pink']),
+  'L124-es-darf-etwas-fehlen': shortenedFrom(['pink', 'none', 'pink', 'none']),
   'L81-immer-wieder-von-vorn': (w) =>
     w.length % 2 === 0 && w.every((s, i) => s === (i % 2 === 0 ? 'pink' : 'none')),
   // Chapter „Sprünge entfernen“: the languages of chapter 4, now without jumps.

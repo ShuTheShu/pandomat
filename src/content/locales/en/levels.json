@@ -119,6 +119,34 @@
     "text": "Walk forward three times over the edge and harvest the bamboo.",
     "source": "b2660598"
   },
+  "levels/L116-bonsais-einparken/metadata/title": {
+    "text": "Parking the bonsais",
+    "source": "d31756df"
+  },
+  "levels/L116-bonsais-einparken/metadata/description": {
+    "text": "Two bonsais should go onto the two bamboos. Push each bonsai onto a bamboo. You can’t push rocks. Nor two bonsais one behind the other. When both bonsais stand on a bamboo, press “Done”.",
+    "source": "783e897d"
+  },
+  "levels/L116-bonsais-einparken/metadata/story": {
+    "text": "My bonsais want to stand on the bamboo. This will be tricky!",
+    "source": "8bf3e927"
+  },
+  "levels/L116-bonsais-einparken/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L116-bonsais-einparken/hints/0": {
+    "text": "If you push the right bonsai up, it gets stuck. It has to go down and then onto the bamboo to its left.",
+    "source": "86699d67"
+  },
+  "levels/L116-bonsais-einparken/hints/1": {
+    "text": "On the left and on the right there is a door in the rocks. Across the edge a way leads from one door to the other.",
+    "source": "85da590a"
+  },
+  "levels/L116-bonsais-einparken/hints/2": {
+    "text": "Push the left bonsai only at the very end. Otherwise it is in your way.",
+    "source": "8eab859f"
+  },
   "levels/L04-bluete-ablegen/metadata/title": {
     "text": "Plant a bamboo",
     "source": "52d877b3"
@@ -1059,6 +1087,42 @@
     "text": "After the detour the panda stays in the same state. That way it finds the next rock too.",
     "source": "55adf9b6"
   },
+  "levels/L117-unter-welchem-bonsai/metadata/title": {
+    "text": "Under which bonsai?",
+    "source": "efe2da6f"
+  },
+  "levels/L117-unter-welchem-bonsai/metadata/description": {
+    "text": "Straight ahead of you there are several bonsais. A bamboo is hidden under one of them. Find it, harvest it and stop. Beside the bonsais there is room on both sides. How many bonsais there are and which one hides the bamboo differs in each test garden.",
+    "source": "832bc65c"
+  },
+  "levels/L117-unter-welchem-bonsai/metadata/story": {
+    "text": "Under which bonsai is my bamboo? I’ll look under every one!",
+    "source": "8293fc6b"
+  },
+  "levels/L117-unter-welchem-bonsai/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L117-unter-welchem-bonsai/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L117-unter-welchem-bonsai/testCases/variant-2/name": {
+    "text": "Test garden 3",
+    "source": "787ec64d"
+  },
+  "levels/L117-unter-welchem-bonsai/hints/0": {
+    "text": "If you push a bonsai one square further, you stand where it stood. Then “On bamboo” tells you whether something is there.",
+    "source": "b11432d6"
+  },
+  "levels/L117-unter-welchem-bonsai/hints/1": {
+    "text": "If you keep pushing, the bonsai bumps into the next one. After looking, walk round it on the outside.",
+    "source": "5eae5124"
+  },
+  "levels/L117-unter-welchem-bonsai/hints/2": {
+    "text": "A second state remembers: I have just pushed and am looking now.",
+    "source": "c2c8c225"
+  },
   "levels/L07-durch-die-luecke/metadata/title": {
     "text": "Through the gap",
     "source": "cba8c950"
@@ -1130,6 +1194,42 @@
   "levels/L09-spiegelbild/start/automaton/states/S1/name": {
     "text": "Through",
     "source": "84f8ade4"
+  },
+  "levels/L118-die-falsche-luecke/metadata/title": {
+    "text": "The wrong gap",
+    "source": "944f74aa"
+  },
+  "levels/L118-die-falsche-luecke/metadata/description": {
+    "text": "To your left there is again a row of rocks with exactly one gap. But there are bonsais in the row too. Behind each bonsai there is a rock. Go through the real gap. Then walk straight on until there is a rock right in front of you. Stop there.",
+    "source": "5cba6216"
+  },
+  "levels/L118-die-falsche-luecke/metadata/story": {
+    "text": "A gap? Or just a bonsai? I have to look closely.",
+    "source": "4450344b"
+  },
+  "levels/L118-die-falsche-luecke/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L118-die-falsche-luecke/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L118-die-falsche-luecke/testCases/variant-2/name": {
+    "text": "Test garden 3",
+    "source": "787ec64d"
+  },
+  "levels/L118-die-falsche-luecke/hints/0": {
+    "text": "A bonsai is not a rock. So next to a bonsai “Rock left” says “no”.",
+    "source": "c6822c63"
+  },
+  "levels/L118-die-falsche-luecke/hints/1": {
+    "text": "At every “no”, turn left and take a look. With “Bonsai ahead” you spot the wrong gap.",
+    "source": "091cf99d"
+  },
+  "levels/L118-die-falsche-luecke/hints/2": {
+    "text": "If a bonsai is in front of you, turn back and walk on. Otherwise go through.",
+    "source": "c0b2f11f"
   },
   "levels/L23-hin-und-her/metadata/title": {
     "text": "Back and forth",
@@ -1342,6 +1442,42 @@
   "levels/L27-hin-und-zurueck/hints/2": {
     "text": "Three states: “plant marker”, “there” and “back”. At the rock you turn twice in one rule.",
     "source": "5a96629a"
+  },
+  "levels/L119-bonsai-weltreise/metadata/title": {
+    "text": "Bonsai round the world",
+    "source": "2d2f2c76"
+  },
+  "levels/L119-bonsai-weltreise/metadata/description": {
+    "text": "You are standing in a corridor between two rows of rocks. Right in front of you a bonsai stands on a bamboo. The corridor goes all the way round. Push the bonsai all the way round once, until it stands on its bamboo again. Then stop. The test gardens have different widths.",
+    "source": "47352c8a"
+  },
+  "levels/L119-bonsai-weltreise/metadata/story": {
+    "text": "My bonsai wants to see the world. But how do I notice that it is home again?",
+    "source": "dee92730"
+  },
+  "levels/L119-bonsai-weltreise/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L119-bonsai-weltreise/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L119-bonsai-weltreise/testCases/variant-2/name": {
+    "text": "Test garden 3",
+    "source": "787ec64d"
+  },
+  "levels/L119-bonsai-weltreise/hints/0": {
+    "text": "At the end you stand behind the bonsai. Then you can’t feel the bamboo under it.",
+    "source": "69616700"
+  },
+  "levels/L119-bonsai-weltreise/hints/1": {
+    "text": "Plant a bamboo as a marker at the start. That is where you stand when the bonsai is home again.",
+    "source": "4306ab13"
+  },
+  "levels/L119-bonsai-weltreise/hints/2": {
+    "text": "Right after the first step you stand on the bonsai’s bamboo. Walk past it first.",
+    "source": "dcd80810"
   },
   "levels/L28-gerade-oder-ungerade/metadata/title": {
     "text": "Even or odd?",
@@ -1739,6 +1875,38 @@
     "text": "In the state “back” you stop at the second rock.",
     "source": "6061e305"
   },
+  "levels/L120-hin-und-her-mit-zwei-zustaenden/metadata/title": {
+    "text": "Back and forth with two states",
+    "source": "d9713a52"
+  },
+  "levels/L120-hin-und-her-mit-zwei-zustaenden/metadata/description": {
+    "text": "As in “Back and forth in single steps”: walk up to the rock in front of you. Turn round and walk back to the other rock. Stop there. Each rule may have only one action. This time you have only two states.",
+    "source": "68d657c0"
+  },
+  "levels/L120-hin-und-her-mit-zwei-zustaenden/metadata/story": {
+    "text": "There, turn round and back with only two states? I’ll have to look around carefully.",
+    "source": "faea6043"
+  },
+  "levels/L120-hin-und-her-mit-zwei-zustaenden/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L120-hin-und-her-mit-zwei-zustaenden/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L120-hin-und-her-mit-zwei-zustaenden/hints/0": {
+    "text": "The second state turns you and brings you back. It must notice when it is done.",
+    "source": "f1e219a5"
+  },
+  "levels/L120-hin-und-her-mit-zwei-zustaenden/hints/1": {
+    "text": "Look around: after the first turn, the free corridor is to your left. At the end, the wall of rocks is to your left.",
+    "source": "83f4fcb8"
+  },
+  "levels/L120-hin-und-her-mit-zwei-zustaenden/hints/2": {
+    "text": "In the second state, use “Rock ahead” and “Rock left” together.",
+    "source": "9539bed4"
+  },
   "levels/L53-umweg-einzeln/metadata/title": {
     "text": "Detour in single steps",
     "source": "2a6d45b6"
@@ -2127,6 +2295,30 @@
     "text": "The same symbol again? There is no rule for that, so No.",
     "source": "e968bfd0"
   },
+  "levels/L121-keine-einsame-luecke/metadata/title": {
+    "text": "No lonely gap",
+    "source": "b3d7fed6"
+  },
+  "levels/L121-keine-einsame-luecke/metadata/description": {
+    "text": "Your automaton says No if “bamboo, gap, bamboo” comes one after the other anywhere. Otherwise it says Yes. Two gaps between two bamboos are allowed.",
+    "source": "fbbcc6c4"
+  },
+  "levels/L121-keine-einsame-luecke/metadata/story": {
+    "text": "A single gap between two bamboos? It looks so lonely.",
+    "source": "fb03b939"
+  },
+  "levels/L121-keine-einsame-luecke/hints/0": {
+    "text": "Remember what came last: a bamboo, or a bamboo and then a gap.",
+    "source": "76e1a3c9"
+  },
+  "levels/L121-keine-einsame-luecke/hints/1": {
+    "text": "After “bamboo, gap” the next symbol decides. Bamboo means No. After a second gap everything starts again.",
+    "source": "ab99e53e"
+  },
+  "levels/L121-keine-einsame-luecke/hints/2": {
+    "text": "You need three states, and all of them say Yes at the end.",
+    "source": "48117563"
+  },
   "levels/L42-nur-die-weissen/metadata/title": {
     "text": "Only the golden ones",
     "source": "9e3818ba"
@@ -2170,6 +2362,38 @@
   "levels/L42-nur-die-weissen/hints/2": {
     "text": "On “none” or “green” you go forward. If there is a rock ahead, you stop.",
     "source": "456724ed"
+  },
+  "levels/L125-die-goldene-spur/metadata/title": {
+    "text": "The golden trail",
+    "source": "95376fcf"
+  },
+  "levels/L125-die-goldene-spur/metadata/description": {
+    "text": "A trail of golden bamboos leads through the garden. You are standing on its start, facing along it. Follow the trail and harvest every golden bamboo. The green bamboos stay. The trail goes straight on or turns, but it never splits. When no golden bamboo comes any more, stop.",
+    "source": "fd3e2600"
+  },
+  "levels/L125-die-goldene-spur/metadata/story": {
+    "text": "A golden trail! But I can only feel what I am standing on.",
+    "source": "f617d26d"
+  },
+  "levels/L125-die-goldene-spur/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L125-die-goldene-spur/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L125-die-goldene-spur/hints/0": {
+    "text": "You only feel what you stand on. So you try: one step forward, and if there is no golden bamboo there, back again.",
+    "source": "55f925d2"
+  },
+  "levels/L125-die-goldene-spur/hints/1": {
+    "text": "Try straight on first, then left, then right. Each try is a state of its own.",
+    "source": "dc4acb57"
+  },
+  "levels/L125-die-goldene-spur/hints/2": {
+    "text": "If there is no golden bamboo on the right either, the trail has ended.",
+    "source": "d3e0e177"
   },
   "levels/L43-eine-weisse-dabei/metadata/title": {
     "text": "A golden one among them",
@@ -2219,6 +2443,30 @@
     "text": "In “after golden” there is no rule for green. That means a silent no.",
     "source": "08d18a97"
   },
+  "levels/L126-immer-im-kreis/metadata/title": {
+    "text": "Round and round",
+    "source": "41e639d5"
+  },
+  "levels/L126-immer-im-kreis/metadata/description": {
+    "text": "This bed goes round in a circle: after green comes golden, after golden a gap, after a gap green again. Your automaton says Yes if the whole bed looks like this. It may start and stop at any point of the circle.",
+    "source": "4a1045c2"
+  },
+  "levels/L126-immer-im-kreis/metadata/story": {
+    "text": "Green, golden, gap – and round again. My bed goes round in a circle!",
+    "source": "44eec106"
+  },
+  "levels/L126-immer-im-kreis/hints/0": {
+    "text": "Remember what came last. That decides what may come next.",
+    "source": "6ccdf16c"
+  },
+  "levels/L126-immer-im-kreis/hints/1": {
+    "text": "There is a state for each symbol: “after green”, “after golden” and “after gap”. Each has only one rule.",
+    "source": "a7073c38"
+  },
+  "levels/L126-immer-im-kreis/hints/2": {
+    "text": "The start may read anything. All states say Yes at the end.",
+    "source": "cb9cefba"
+  },
   "levels/L45-keine-gleichen-nachbarn/metadata/title": {
     "text": "No equal neighbours",
     "source": "45561c05"
@@ -2266,6 +2514,78 @@
   "levels/L46-zwei-mal-gerade/hints/2": {
     "text": "Green only switches the first one, golden only the second. Gaps change nothing.",
     "source": "d8e1bc5a"
+  },
+  "levels/L122-goldene-punkte/metadata/title": {
+    "text": "Golden points",
+    "source": "5b6631d2"
+  },
+  "levels/L122-goldene-punkte/metadata/description": {
+    "text": "Each green bamboo scores one point, each golden bamboo two points. Gaps score nothing. Your automaton says Yes if the points are in the three times table: 0, 3, 6, 9 and so on.",
+    "source": "2bfaefae"
+  },
+  "levels/L122-goldene-punkte/metadata/story": {
+    "text": "I am collecting points. At 3, 6 or 9 points I get a reward!",
+    "source": "fc183848"
+  },
+  "levels/L122-goldene-punkte/hints/0": {
+    "text": "3 points are like 0 points. 4 points are like 1 point.",
+    "source": "4436eb42"
+  },
+  "levels/L122-goldene-punkte/hints/1": {
+    "text": "Three states are enough: “0”, “1” and “2”. A green bamboo goes one state on.",
+    "source": "8fa8556e"
+  },
+  "levels/L122-goldene-punkte/hints/2": {
+    "text": "A golden bamboo goes two states on. So from “2” you get to “1”.",
+    "source": "7780e33e"
+  },
+  "levels/L127-gold-zwischen-gruen/metadata/title": {
+    "text": "Gold between green",
+    "source": "57cb14a9"
+  },
+  "levels/L127-gold-zwischen-gruen/metadata/description": {
+    "text": "Golden bamboos are shy. Your automaton says Yes if every golden bamboo stands right between two green ones. So right before it and right after it a green bamboo must grow.",
+    "source": "50705c35"
+  },
+  "levels/L127-gold-zwischen-gruen/metadata/story": {
+    "text": "A golden bamboo doesn’t dare to stand alone. It needs a green one on the left and on the right.",
+    "source": "c52a87eb"
+  },
+  "levels/L127-gold-zwischen-gruen/hints/0": {
+    "text": "A golden bamboo may only come right after a green one.",
+    "source": "c1db9537"
+  },
+  "levels/L127-gold-zwischen-gruen/hints/1": {
+    "text": "After a golden bamboo a green one must come at once. Until then the answer is No.",
+    "source": "0e04776e"
+  },
+  "levels/L127-gold-zwischen-gruen/hints/2": {
+    "text": "Three states are enough: “otherwise”, “after green” and “after golden”. Only “after golden” says No at the end.",
+    "source": "17e517ad"
+  },
+  "levels/L128-der-farbrahmen/metadata/title": {
+    "text": "The color frame",
+    "source": "d87db690"
+  },
+  "levels/L128-der-farbrahmen/metadata/description": {
+    "text": "Your automaton says Yes if the first and the last bamboo have the same color. Gaps don’t count. If only one bamboo grows, it is first and last at once. Without any bamboo it says Yes.",
+    "source": "8bd12946"
+  },
+  "levels/L128-der-farbrahmen/metadata/story": {
+    "text": "My bed is like a picture frame: the same color at the front and at the back.",
+    "source": "37b98e07"
+  },
+  "levels/L128-der-farbrahmen/hints/0": {
+    "text": "Remember the color of the first bamboo. It never changes again.",
+    "source": "3df8949a"
+  },
+  "levels/L128-der-farbrahmen/hints/1": {
+    "text": "Also remember the color of the last bamboo so far. Gaps change nothing.",
+    "source": "2768ea49"
+  },
+  "levels/L128-der-farbrahmen/hints/2": {
+    "text": "Five states are enough: “Beginning”, “green … green”, “green … golden”, “golden … golden” and “golden … green”.",
+    "source": "eb357978"
   },
   "levels/L103-mitlaufen/metadata/title": {
     "text": "Follow along",
@@ -3407,6 +3727,46 @@
     "text": "Start needs no rule for reading. Its two jumps are enough.",
     "source": "4f00598c"
   },
+  "levels/L123-vorn-und-hinten-abschneiden/metadata/title": {
+    "text": "Cut off front and back",
+    "source": "ada8aceb"
+  },
+  "levels/L123-vorn-und-hinten-abschneiden/metadata/description": {
+    "text": "The program holds an automaton for “bamboo, gap, bamboo”. Now it should also say Yes if something is missing at the front or at the back. For example for “gap, bamboo”. Nothing may be missing in the middle: for “bamboo, bamboo” it says No. Only add jumps.",
+    "source": "c1b8ecf0"
+  },
+  "levels/L123-vorn-und-hinten-abschneiden/metadata/story": {
+    "text": "I cut a piece off at the front and at the back. What is left belongs to it.",
+    "source": "81324329"
+  },
+  "levels/L123-vorn-und-hinten-abschneiden/start/automaton/states/A/name": {
+    "text": "A",
+    "source": "c40bf6cc"
+  },
+  "levels/L123-vorn-und-hinten-abschneiden/start/automaton/states/B/name": {
+    "text": "B",
+    "source": "c70bfb85"
+  },
+  "levels/L123-vorn-und-hinten-abschneiden/start/automaton/states/C/name": {
+    "text": "C",
+    "source": "c60bf9f2"
+  },
+  "levels/L123-vorn-und-hinten-abschneiden/start/automaton/states/D/name": {
+    "text": "D",
+    "source": "c10bf213"
+  },
+  "levels/L123-vorn-und-hinten-abschneiden/hints/0": {
+    "text": "If something is missing at the front, the automaton starts further back. It jumps there from A.",
+    "source": "f8730ed0"
+  },
+  "levels/L123-vorn-und-hinten-abschneiden/hints/1": {
+    "text": "If something is missing at the back, it stops earlier. From there it jumps to D.",
+    "source": "4db18989"
+  },
+  "levels/L123-vorn-und-hinten-abschneiden/hints/2": {
+    "text": "Three jumps are enough. A run may also jump twice in a row.",
+    "source": "d08b3021"
+  },
   "levels/L110-wo-springt-der-lauf/metadata/title": {
     "text": "Where does the run jump?",
     "source": "e2635bb6"
@@ -3474,6 +3834,30 @@
   "levels/L80-erst-das-eine-dann-das-andere/hints/2": {
     "text": "One jump from “even” to “only bamboo” is enough.",
     "source": "97c3625a"
+  },
+  "levels/L124-es-darf-etwas-fehlen/metadata/title": {
+    "text": "Something may be missing",
+    "source": "007fa1dc"
+  },
+  "levels/L124-es-darf-etwas-fehlen/metadata/description": {
+    "text": "Your automaton says Yes to “bamboo, gap, bamboo, gap”. It also says Yes if symbols are missing from it, no matter where. But the order stays the same. For example, it says Yes to “gap, gap”. For “gap, bamboo, bamboo” it says No.",
+    "source": "b6695962"
+  },
+  "levels/L124-es-darf-etwas-fehlen/metadata/story": {
+    "text": "A few squares are missing from my bed. But the order is still right!",
+    "source": "c26d7302"
+  },
+  "levels/L124-es-darf-etwas-fehlen/hints/0": {
+    "text": "First build the automaton for “bamboo, gap, bamboo, gap”: a chain of five states.",
+    "source": "49d933a0"
+  },
+  "levels/L124-es-darf-etwas-fehlen/hints/1": {
+    "text": "If a symbol may be missing, the automaton jumps past it without reading.",
+    "source": "12e50236"
+  },
+  "levels/L124-es-darf-etwas-fehlen/hints/2": {
+    "text": "Next to each rule for reading belongs a jump to the same target.",
+    "source": "db79c02b"
   },
   "levels/L81-immer-wieder-von-vorn/metadata/title": {
     "text": "Again and again",
