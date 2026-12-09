@@ -5148,7 +5148,7 @@
     },
     {
       "levelId": "L79-entweder-oder",
-      "revision": 1,
+      "revision": 2,
       "automaton": {
         "kind": "acceptor",
         "startStateId": "s",
@@ -5265,7 +5265,7 @@
     },
     {
       "levelId": "L80-erst-das-eine-dann-das-andere",
-      "revision": 1,
+      "revision": 2,
       "automaton": {
         "kind": "acceptor",
         "startStateId": "g",

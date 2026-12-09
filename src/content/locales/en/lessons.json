@@ -1548,16 +1548,20 @@
     "source": "77d24c44"
   },
   "lessons/L64-finde-einen-lauf/sections/2/paragraphs/0": {
-    "text": "At every bamboo in A the automaton waits. It asks: “On with A or with B?”",
-    "source": "aa942e2c"
+    "text": "At every bamboo in A there are two ways: on with A or on with B.",
+    "source": "400a29a4"
   },
   "lessons/L64-finde-einen-lauf/sections/2/paragraphs/1": {
-    "text": "You choose in the debugger, in the table or in the graph.",
-    "source": "17a29c07"
+    "text": "You write the run into a table, symbol by symbol. At every bamboo in A you choose.",
+    "source": "7661ead8"
   },
   "lessons/L64-finde-einen-lauf/sections/2/paragraphs/2": {
     "text": "Your run does not end in C? With “Step back” you go back to the last choice and try the other way.",
     "source": "28d9c943"
+  },
+  "lessons/L64-finde-einen-lauf/sections/2/paragraphs/3": {
+    "text": "Once you are done, you replay the runs in the debugger. There it is called “Choose yourself”.",
+    "source": "089dfd52"
   },
   "lessons/L106-finde-alle-laeufe/title": {
     "text": "All runs",
@@ -1580,8 +1584,8 @@
     "source": "0a74af97"
   },
   "lessons/L106-finde-alle-laeufe/sections/0/paragraphs/2": {
-    "text": "Play every run once. The word list counts along.",
-    "source": "9efe0ef1"
+    "text": "Write each run down as a row of its own. Below the table you see how many there are.",
+    "source": "8d87f957"
   },
   "lessons/L65-gibt-es-einen-lauf/title": {
     "text": "For No, all runs",
@@ -1948,28 +1952,32 @@
     "source": "54c53182"
   },
   "lessons/L110-wo-springt-der-lauf/title": {
-    "text": "Every place a run",
-    "source": "1a71d778"
+    "text": "The jump is a choice",
+    "source": "b560a730"
   },
   "lessons/L110-wo-springt-der-lauf/lead": {
-    "text": "An automaton for two pieces one after the other: first an even number of bamboos, then only bamboo.",
-    "source": "f429c2ae"
+    "text": "A jump is a choice, like two rules for one symbol.",
+    "source": "e2db4ed2"
   },
   "lessons/L110-wo-springt-der-lauf/sections/0/heading": {
     "text": "When does the run jump?",
     "source": "fb82ad1c"
   },
   "lessons/L110-wo-springt-der-lauf/sections/0/paragraphs/0": {
-    "text": "“even” and “odd” read the first piece. “only bamboo” reads the second.",
-    "source": "a0bd70a4"
+    "text": "The automaton for “First gaps, then bamboo”: A reads gaps, B reads bamboo. In between, A jumps to B without reading.",
+    "source": "a97c5776"
   },
   "lessons/L110-wo-springt-der-lauf/sections/0/paragraphs/1": {
-    "text": "In between, “even” jumps to “only bamboo”. A run may jump at every place where it is in “even”.",
-    "source": "e7c3b761"
+    "text": "Before every symbol a run in A may jump. But it can also stay in A and read on.",
+    "source": "59805015"
   },
   "lessons/L110-wo-springt-der-lauf/sections/0/paragraphs/2": {
-    "text": "So there is a run for every place, and one without a jump too. Play them all.",
-    "source": "70d08e48"
+    "text": "If it jumps too early, a gap still comes in B. B has no rule for it, so the run stops.",
+    "source": "d268ba64"
+  },
+  "lessons/L110-wo-springt-der-lauf/sections/0/paragraphs/3": {
+    "text": "Only the run that jumps right before the bamboo reads the whole word.",
+    "source": "9cf3bd4d"
   },
   "lessons/L80-erst-das-eine-dann-das-andere/title": {
     "text": "One after the other",
@@ -1992,54 +2000,102 @@
     "source": "726b8eff"
   },
   "lessons/L82-wohin-ohne-lesen/title": {
-    "text": "Jumping after every symbol",
-    "source": "2ffce038"
+    "text": "Back to the start",
+    "source": "a184baec"
   },
   "lessons/L82-wohin-ohne-lesen/lead": {
-    "text": "After every symbol the automaton follows all jumps at once.",
-    "source": "6a2370de"
+    "text": "A jump can also lead back to the start.",
+    "source": "ab45de4d"
   },
   "lessons/L82-wohin-ohne-lesen/sections/0/heading": {
     "text": "Where to without reading?",
     "source": "148a55ec"
   },
   "lessons/L82-wohin-ohne-lesen/sections/0/paragraphs/0": {
-    "text": "The automaton from “First one, then the other” starts in “even”. “even” jumps to “only bamboo”.",
-    "source": "96e9e82c"
+    "text": "In the automaton for “Again and again”, C jumps back to A.",
+    "source": "bbb733db"
   },
   "lessons/L82-wohin-ohne-lesen/sections/0/paragraphs/1": {
-    "text": "So already at the start it is in “even” and in “only bamboo”.",
-    "source": "4bf2de09"
+    "text": "If a run gets to C, it is in A at once as well. Then enter A and C.",
+    "source": "c990a29b"
   },
   "lessons/L82-wohin-ohne-lesen/sections/0/paragraphs/2": {
-    "text": "If a run gets to “even” again after a symbol, it jumps on at once. Then “only bamboo” is there again too.",
-    "source": "976c5f03"
+    "text": "C reads nothing. At the next symbol only A reads on.",
+    "source": "771d9c4b"
+  },
+  "lessons/L115-die-sprungtabelle/title": {
+    "text": "What a state reaches without reading",
+    "source": "8cfddde0"
+  },
+  "lessons/L115-die-sprungtabelle/lead": {
+    "text": "Before you leave out a jump, you write down what each state reaches without reading.",
+    "source": "43b3e5fe"
+  },
+  "lessons/L115-die-sprungtabelle/sections/0/heading": {
+    "text": "One row per state",
+    "source": "857ba821"
+  },
+  "lessons/L115-die-sprungtabelle/sections/0/paragraphs/0": {
+    "text": "First tick where a run gets from the state without reading. The state itself always counts.",
+    "source": "42a6ce2b"
+  },
+  "lessons/L115-die-sprungtabelle/sections/0/paragraphs/1": {
+    "text": "Then all these states read the symbol. Enter where their rules lead.",
+    "source": "88bcfddc"
+  },
+  "lessons/L115-die-sprungtabelle/sections/0/paragraphs/2": {
+    "text": "If one of them is a yes state, the row says yes at the end.",
+    "source": "7a50f35c"
+  },
+  "lessons/L115-die-sprungtabelle/sections/0/more/0": {
+    "text": "Each row becomes a state without a jump. The cells are its rules.",
+    "source": "846ec24f"
   },
   "lessons/L83-ohne-spruenge/title": {
     "text": "Leaving the jump out",
     "source": "d848eb9a"
   },
   "lessons/L83-ohne-spruenge/lead": {
-    "text": "For every automaton with jumps there is one without jumps.",
-    "source": "fadca0be"
+    "text": "A jump is a shortcut without reading. You can replace it with a normal rule.",
+    "source": "e2ef30f9"
   },
   "lessons/L83-ohne-spruenge/sections/0/heading": {
-    "text": "A may do everything B may do",
-    "source": "571bc062"
+    "text": "A run with a jump",
+    "source": "5b8962a4"
   },
   "lessons/L83-ohne-spruenge/sections/0/paragraphs/0": {
-    "text": "If A jumps to B, A may do everything B may do. If B has a rule to B for bamboo, A gets it too.",
-    "source": "62eec4f5"
+    "text": "Take the word “gap, bamboo”. A reads the gap and stays in A.",
+    "source": "14474f43"
   },
   "lessons/L83-ohne-spruenge/sections/0/paragraphs/1": {
-    "text": "If B is a yes state, A becomes one too.",
-    "source": "8601a479"
+    "text": "Then the run jumps to B without reading. B reads the bamboo. At the end it is in B: yes.",
+    "source": "71f3608e"
   },
-  "lessons/L83-ohne-spruenge/sections/0/paragraphs/2": {
-    "text": "Then you do not need the jump any more.",
-    "source": "1fe6ee37"
+  "lessons/L83-ohne-spruenge/sections/1/heading": {
+    "text": "The same run without a jump",
+    "source": "3ae5238c"
   },
-  "lessons/L83-ohne-spruenge/sections/0/more/0": {
+  "lessons/L83-ohne-spruenge/sections/1/paragraphs/0": {
+    "text": "Now A reads the bamboo itself and goes straight to B. That is what row A of the jump table says.",
+    "source": "2d3eb205"
+  },
+  "lessons/L83-ohne-spruenge/sections/1/paragraphs/1": {
+    "text": "The run ends in B again: yes. Only the jump is gone.",
+    "source": "75740274"
+  },
+  "lessons/L83-ohne-spruenge/sections/2/heading": {
+    "text": "This always works",
+    "source": "1cc0fbaf"
+  },
+  "lessons/L83-ohne-spruenge/sections/2/paragraphs/0": {
+    "text": "If A jumps to B, A gets the rules of B.",
+    "source": "9a42d9b1"
+  },
+  "lessons/L83-ohne-spruenge/sections/2/paragraphs/1": {
+    "text": "If B says yes at the end of the word, A must say yes too. Then you no longer need the jump.",
+    "source": "8ebd627e"
+  },
+  "lessons/L83-ohne-spruenge/sections/2/more/0": {
     "text": "Computer scientists call this removing the ε-transitions. The ε-NFA becomes an NFA.",
     "source": "f03e69a2"
   },

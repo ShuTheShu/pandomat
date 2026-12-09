@@ -27,3 +27,4 @@
 
 ## History
 - 2026-12-08: written with PD-088.
+- 2026-12-08: amended by [ADR-147](ADR-147-runs-written-into-a-table.md) (PD-097): the runs are written into a table; `playedRuns`, `allRunKeys` and the count from the debugger are gone.

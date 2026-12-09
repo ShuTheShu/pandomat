@@ -264,12 +264,12 @@
     "source": "6a916ec8"
   },
   "retell/L64-finde-einen-lauf": {
-    "text": "At every bamboo in A, choose: A or B? At the end the run should stand in C. The guide shows you how.",
-    "source": "75dac45e"
+    "text": "Choose at every bamboo in A: A or B? Write the run down. At the end it should stand in C.",
+    "source": "31d486c3"
   },
   "retell/L106-finde-alle-laeufe": {
-    "text": "Play every run of every word once to its end, also those to No.",
-    "source": "d350c289"
+    "text": "Write each run of each word down as a row of its own, also those to No.",
+    "source": "8cf90720"
   },
   "retell/L65-gibt-es-einen-lauf": {
     "text": "Say Yes or No for every word. Yes if a run ends in C. No if none makes it.",
@@ -356,8 +356,8 @@
     "source": "ab34602a"
   },
   "retell/L110-wo-springt-der-lauf": {
-    "text": "Play every run to its end. Take the jump early, late, and not at all.",
-    "source": "84282e04"
+    "text": "Write each run down as a row. The jump comes early or late.",
+    "source": "4b2ea089"
   },
   "retell/L80-erst-das-eine-dann-das-andere": {
     "text": "First an even number of bamboos, then only bamboo. A jump leads from the first automaton to the second.",
@@ -368,12 +368,16 @@
     "source": "cceb796c"
   },
   "retell/L82-wohin-ohne-lesen": {
-    "text": "Fill in all states after each symbol. If a run reaches “even”, it jumps on.",
-    "source": "381f1ee9"
+    "text": "After each symbol, enter all states. If a run reaches C, it jumps back to A.",
+    "source": "13d91f8a"
+  },
+  "retell/L115-die-sprungtabelle": {
+    "text": "Fill in the jump table: where does each state get without reading, and where do its rules lead then?",
+    "source": "e8c1676c"
   },
   "retell/L83-ohne-spruenge": {
-    "text": "Rebuild the given automaton without a jump. Follow the guide.",
-    "source": "8e6292e1"
+    "text": "Build an automaton without a jump from the jump table. Follow the guide.",
+    "source": "2ca4c57f"
   },
   "retell/L111-regeln-wandern": {
     "text": "Start gets the rules of “even”: gap to “even”, bamboo to “odd”.",

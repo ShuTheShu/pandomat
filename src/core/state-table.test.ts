@@ -4,6 +4,10 @@ import { describe, expect, it } from 'vitest'
 import { wordsUpTo } from './acceptor'
 import { nfaVerdict } from './nfa'
 import {
+  jumpCellMistakes,
+  jumpTable,
+  jumpTableAnswers,
+  jumpTableProgress,
   rowName,
   stateTable,
   STATE_TABLE_ROWS_MAX,
@@ -13,8 +17,11 @@ import {
   tableCellId,
   tableEndId,
   tableProgress,
+  tableReachId,
+  taskTable,
+  taskTableProgress,
 } from './state-table'
-import type { Automaton, Transition, WordSymbol } from './types'
+import type { Automaton, Level, Transition, WordSymbol } from './types'
 
 const L: WordSymbol = 'none'
 const B: WordSymbol = 'pink'
@@ -137,5 +144,118 @@ describe('state table (PD-083)', () => {
     expect(all[tableEndId(3)]).toBe(TABLE_YES)
     // The empty set is answered as „-“, never as an empty string (no answer yet).
     expect(tableProgress(table, { ...all, [tableCellId(3, L)]: '' }).complete).toBe(false)
+  })
+})
+
+describe('Sprungtabelle (PD-098)', () => {
+  // „Erst Lücken, dann Bambus“: A reads gaps and jumps to B, B reads bamboo; both say Ja.
+  const GAPS_THEN_BAMBOO = acceptor(
+    'A',
+    ['A', 'B'],
+    ['A', 'B'],
+    [rule('a0', 'A', 'A', L), jump('ab', 'A', 'B'), rule('b1', 'B', 'B', B)],
+  )
+  // A jumps to B, B to C (a chain); only C reads and only C says Ja.
+  const CHAIN = acceptor(
+    'A',
+    ['C'],
+    ['A', 'B', 'C'],
+    [jump('ab', 'A', 'B'), jump('bc', 'B', 'C'), rule('c1', 'C', 'A', B), rule('a0', 'A', 'C', L)],
+  )
+
+  it('has one row per state: reach without reading, the targets of their rules, and Ja', () => {
+    const table = jumpTable(GAPS_THEN_BAMBOO, ALPHABET)
+    expect(table?.alphabet).toEqual([B, L])
+    expect(table?.rows).toEqual([
+      { state: 'A', reach: ['A', 'B'], next: [['B'], ['A']], accepting: true },
+      { state: 'B', reach: ['B'], next: [['B'], []], accepting: true },
+    ])
+  })
+
+  it('follows jumps in a row, and the jumps after reading do not count', () => {
+    const table = jumpTable(CHAIN, ALPHABET)
+    expect(table?.rows.map((r) => [r.reach, r.next, r.accepting])).toEqual([
+      [['A', 'B', 'C'], [['A'], ['C']], true],
+      [['B', 'C'], [['A'], []], true],
+      [['C'], [['A'], []], true],
+    ])
+  })
+
+  it('read as an automaton without jumps, it says what the automaton says', () => {
+    for (const program of [GAPS_THEN_BAMBOO, CHAIN]) {
+      const table = jumpTable(program, ALPHABET)
+      if (table === undefined) throw new Error('no table')
+      const rowOf = (id: string) => table.rows.find((r) => r.state === id)
+      for (const word of wordsUpTo(ALPHABET, 5)) {
+        let current = [program.startStateId]
+        for (const symbol of word)
+          current = [
+            ...new Set(current.flatMap((id) => rowOf(id)?.next[table.alphabet.indexOf(symbol)] ?? [])),
+          ]
+        const verdict = current.some((id) => rowOf(id)?.accepting === true) ? 'accept' : 'reject'
+        expect(verdict, word.join(',')).toBe(nfaVerdict(program, word))
+      }
+    }
+  })
+
+  it('is too big beyond the row limit', () => {
+    const states = Array.from({ length: STATE_TABLE_ROWS_MAX + 1 }, (_, i) => `S${String(i)}`)
+    expect(jumpTable(acceptor('S0', [], states, []), ALPHABET)).toBeUndefined()
+  })
+
+  it('shows every row from the start, and is complete when every cell is right', () => {
+    const table = jumpTable(GAPS_THEN_BAMBOO, ALPHABET)
+    if (table === undefined) throw new Error('no table')
+    const all = Object.fromEntries(jumpTableAnswers(table))
+    expect(all).toEqual({
+      [tableReachId(0)]: 'A,B',
+      [tableCellId(0, B)]: 'B',
+      [tableCellId(0, L)]: 'A',
+      [tableEndId(0)]: TABLE_YES,
+      [tableReachId(1)]: 'B',
+      [tableCellId(1, B)]: 'B',
+      [tableCellId(1, L)]: '-',
+      [tableEndId(1)]: TABLE_YES,
+    })
+    const empty = jumpTableProgress(table, {})
+    expect(empty.shown).toEqual([0, 1])
+    expect(empty.complete).toBe(false)
+    const one = jumpTableProgress(table, { [tableReachId(0)]: 'A,B', [tableCellId(0, L)]: 'A,B' })
+    expect([...one.correct]).toEqual([tableReachId(0)])
+    expect(jumpTableProgress(table, all).complete).toBe(true)
+    expect(jumpTableProgress(table, { ...all, [tableEndId(1)]: TABLE_NO }).complete).toBe(false)
+  })
+
+  it('names the first mistake of a cell', () => {
+    const table = jumpTable(CHAIN, ALPHABET)
+    const [a, b] = table?.rows ?? []
+    if (a === undefined || b === undefined) throw new Error('no rows')
+    expect(jumpCellMistakes(CHAIN, a, 'reach', ['B', 'C'])).toEqual([{ kind: 'missingSelf', state: 'A' }])
+    expect(jumpCellMistakes(CHAIN, a, 'reach', ['A', 'B'])).toEqual([
+      { kind: 'missingJump', state: 'C', from: 'B' },
+    ])
+    expect(jumpCellMistakes(CHAIN, b, 'reach', ['A', 'B', 'C'])).toEqual([
+      { kind: 'notReachable', state: 'A' },
+    ])
+    // C reads bamboo to A; A then jumps to B and C, but the column counts the rules only.
+    expect(jumpCellMistakes(CHAIN, b, B, [])).toEqual([{ kind: 'missing', state: 'A', from: 'C' }])
+    expect(jumpCellMistakes(CHAIN, b, B, ['A', 'B'])).toEqual([{ kind: 'afterJump', state: 'B' }])
+    expect(jumpCellMistakes(CHAIN, a, L, ['C', 'A'])).toEqual([{ kind: 'extra', state: 'A' }])
+    expect(jumpCellMistakes(CHAIN, a, L, ['C'])).toEqual([])
+  })
+
+  it('a level asks for the table of its task: of sets, or with `table: jumps` of states', () => {
+    const level = (table?: 'jumps') =>
+      ({
+        acceptor: { alphabet: [...ALPHABET], stage: 'classic', nondeterminism: 'jumps', words: [] },
+        task: { type: 'stateTable', program: GAPS_THEN_BAMBOO, ...(table === undefined ? {} : { table }) },
+      }) as unknown as Level
+    const sets = taskTable(level())
+    const jumps = taskTable(level('jumps'))
+    expect(sets?.kind).toBe('sets')
+    expect(jumps?.kind).toBe('jumps')
+    if (jumps?.kind !== 'jumps') throw new Error('no jump table')
+    expect(taskTableProgress(jumps, Object.fromEntries(jumpTableAnswers(jumps.table))).complete).toBe(true)
+    expect(taskTable({ ...level(), task: undefined } as unknown as Level)).toBeUndefined()
   })
 })

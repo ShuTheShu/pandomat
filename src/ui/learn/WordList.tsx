@@ -3,9 +3,10 @@
 import { useState } from 'react'
 import { readWord } from '../../core/acceptor'
 import { followColumnsOf, followDone, followProgress } from '../../core/follow-run'
+import { wordRuns } from '../../core/run-entry'
 import { testCasesOf } from '../../core/level'
 import { LIMITS } from '../../core/limits'
-import { taskType, type Level, type Word, type WordSymbol } from '../../core/types'
+import { taskType, type Level, type WordSymbol } from '../../core/types'
 import { t } from '../../i18n'
 import {
   useLevelSession,
@@ -15,7 +16,6 @@ import {
 } from '../../state/hooks'
 import { CUSTOM_WORD_ID, currentWorldResult } from '../../state/level-session'
 import { currentAutomaton } from '../../state/program-editor'
-import { allRunKeys } from '../../state/runs'
 import { Icon } from '../icons'
 import { symbolLabel, verdictLabel, wordText } from '../program/acceptor-labels'
 import { SymbolGlyph, WordGlyphs } from '../simulation/WordBar'
@@ -40,23 +40,17 @@ export function WordList({ level, session, program, quiz = false }: Props) {
   const selected = useLevelSession(session, (s) => s.selectedTestCaseId)
   const worldResults = useLevelSession(session, (s) => s.worldResults)
   const automaton = useProgramEditor(program, currentAutomaton)
-  const foundRuns = useLevelSession(session, (s) => s.foundRuns)
-  const playedRuns = useLevelSession(session, (s) => s.playedRuns)
+  const answers = useLevelSession(session, (s) => s.answers)
   const followChecked = useLevelSession(session, (s) => s.followChecked)
   if (spec === undefined) return null
-  // „Lauf finden“ (PD-079): a word is done once a chosen run to Ja was found for it.
+  // „Lauf finden“ (PD-097): a word is done once its rows in the table hold a run to Ja, or every run.
   const finding = taskType(level) === 'findRun'
-  // „Finde alle Läufe“ (PD-088): how many of the word's runs were played.
-  const findAll = level.task?.type === 'findRun' && level.task.all === true ? level.task.program : undefined
-  const findText = (id: string, word: Word, found: boolean): string => {
-    if (findAll === undefined) return t(found ? 'acceptor.words.runFound' : 'acceptor.words.findRun')
-    if (found) return t('acceptor.words.allFound')
-    const all = allRunKeys(findAll, word)
-    const played = playedRuns[id] ?? []
-    return t('acceptor.words.findAll', {
-      found: all.filter((k) => played.includes(k)).length,
-      total: all.length,
-    })
+  const findAll = level.task?.type === 'findRun' && level.task.all === true
+  const findText = (id: string): string => {
+    const runs = wordRuns(level, id, answers)
+    if (!findAll) return t(runs.done ? 'acceptor.words.runFound' : 'acceptor.words.findRun')
+    if (runs.done) return t('acceptor.words.allFound')
+    return t('acceptor.words.findAll', { found: runs.found, total: runs.total })
   }
   // „Mitlaufen“ (PD-085): a word is done once every column and the end are right. Its verdict is
   // the last question, so the list never shows it.
@@ -75,7 +69,7 @@ export function WordList({ level, session, program, quiz = false }: Props) {
             const tc = testCases[i]
             const result = currentWorldResult(worldResults, entry.id, automaton, level)
             const status = finding
-              ? foundRuns.includes(entry.id)
+              ? wordRuns(level, entry.id, answers).done
                 ? 'pass'
                 : 'open'
               : following
@@ -109,7 +103,7 @@ export function WordList({ level, session, program, quiz = false }: Props) {
                     <>
                       {finding ? (
                         <span className={`word-expected is-found-${String(status === 'pass')}`}>
-                          {findText(entry.id, entry.word, status === 'pass')}
+                          {findText(entry.id)}
                         </span>
                       ) : following ? (
                         <span className={`word-expected is-found-${String(status === 'pass')}`}>

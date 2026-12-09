@@ -785,7 +785,8 @@
       "stateTable": "Zustandstabelle (die Zustandsmengen eines Automaten eintragen)",
       "followRun": "Mitlaufen (die Lauf-Tabelle Spalte für Spalte ausfüllen)",
       "showRuns": "Läufe über der offenen Spalte zeigen (zum Zusammenfassen)",
-      "findAll": "Alle Läufe finden lassen (auch die zum Nein)"
+      "findAll": "Alle Läufe finden lassen (auch die zum Nein)",
+      "jumpTable": "Als Sprungtabelle: eine Zeile je Zustand"
     },
     "pattern": {
       "role": "Muster",
@@ -804,7 +805,9 @@
       "unknown": "Im Muster gehen nur diese Buchstaben und Zeichen."
     },
     "givenTable": "Als Zustandstabelle zeigen",
-    "givenTableNote": "Neben der Aufgabe steht dann zuerst die fertige Zustandstabelle des gegebenen Automaten."
+    "givenTableNote": "Neben der Aufgabe steht dann zuerst die fertige Zustandstabelle des gegebenen Automaten.",
+    "givenJumpTable": "Als Sprungtabelle (eine Zeile je Zustand)",
+    "givenJumpTableNote": "Neben der Aufgabe steht dann zuerst die fertige Sprungtabelle des gegebenen Automaten."
   },
   "learn": {
     "heading": "Lernen",
@@ -1610,7 +1613,8 @@
       "howtoStateTable": "Wie fülle ich die Zustandstabelle aus?",
       "howtoWritePattern": "Wie schreibe ich ein Muster?",
       "howtoFollow": "Wie laufe ich mit?",
-      "howtoFindAll": "Wie finde ich alle Läufe?"
+      "howtoFindAll": "Wie finde ich alle Läufe?",
+      "howtoJumpTable": "Wie fülle ich die Sprungtabelle aus?"
     },
     "moreHint": "Noch ein Tipp ({n} von {total})",
     "lastHint": "Das war der letzte Tipp.",
@@ -1663,13 +1667,13 @@
       "same": "Findest du keins, überlege: Beschreiben beide dieselben Wörter, nur anders geschrieben?"
     },
     "findRun": {
-      "step": "Drück „Einzelschritt“. Hat der Zustand für das Zeichen mehrere Regeln, fragt der Debugger, wie es weitergeht.",
-      "choose": "Wähle einen Folgezustand. Überleg vorher: Welcher Weg kann am Ende in einem Ja-Zustand sein?",
+      "step": "Schau, in welchem Zustand der Lauf ist und welches Zeichen als Nächstes kommt. Lies im Automaten ab, wohin seine Regeln führen.",
+      "choose": "Hat der Zustand mehrere Regeln für das Zeichen, darfst du wählen. Überleg vorher: Welcher Weg kann am Ende in einem Ja-Zustand sein?",
       "back": "Endet der Lauf nicht in einem Ja-Zustand, geh mit „Schritt zurück“ zur letzten Wahl. Probier dort den anderen Weg.",
-      "done": "Ein Wort ist gefunden, wenn dein Lauf das ganze Wort liest und in einem Ja-Zustand endet.",
-      "all": "Spiel jeden Lauf bis zu seinem Ende. Auch die Läufe zum Nein zählen und die, die vorher aufhören.",
-      "backAll": "Geh mit „Schritt zurück“ zur letzten Wahl. Probier dort den Weg, den du noch nicht gespielt hast.",
-      "allDone": "Die Lauf-Tabelle zählt mit. Ein Wort ist fertig, wenn du jeden seiner Läufe gespielt hast."
+      "done": "Ein Wort ist fertig, wenn dein Lauf das ganze Wort liest und in einem Ja-Zustand endet.",
+      "all": "Jeder Lauf ist eine Zeile. Auch die Läufe zum Nein zählen und die, die vorher aufhören. Hat ein Zustand keine Regel für das Zeichen, wähle „Hört auf“.",
+      "backAll": "Ist eine Zeile fertig, kommt mit „Nächster Lauf“ die nächste. Nimm an einer Wahl den Weg, den du noch nicht eingetragen hast.",
+      "allDone": "Unter der Tabelle steht, wie viele Läufe das Wort hat. Ein Wort ist fertig, wenn jeder Lauf eine Zeile hat."
     },
     "stateTable": {
       "row": "Nimm eine Zeile. Schau für jeden Zustand der Menge nach, wohin seine Regeln mit dem Zeichen führen.",
@@ -1680,6 +1684,12 @@
       "pickSingle": "Wähle diesen Zustand. Hat der Zustand keine Regel für das Zeichen, wähle „Kein Zustand“.",
       "endSingle": "Ist der Zustand ein Ja-Zustand, wähle „Ja“. Sonst wähle „Nein“.",
       "checkSingle": "Drück „Prüfen“. Jeder neue Zustand bekommt eine Zeile. Kommt keiner mehr dazu, ist die Tabelle fertig."
+    },
+    "jumpTable": {
+      "reach": "Nimm eine Zeile. Kreuz den Zustand an und alle, zu denen er springt – auch über mehrere Sprünge.",
+      "read": "Schau bei jedem angekreuzten Zustand nach, wohin seine Regeln mit dem Zeichen führen. Kreuz alle Ziele an.",
+      "end": "Ist einer der angekreuzten Zustände ein Ja-Zustand, wähle „Ja“. Sonst wähle „Nein“.",
+      "check": "Drück „Prüfen“. Jede Zelle bekommt ein Zeichen. Sind alle richtig, ist die Tabelle fertig."
     },
     "writePattern": {
       "build": "Bau dein Muster mit den Knöpfen unter dem Muster oder mit der Tastatur.",
@@ -1741,7 +1751,8 @@
       "conditions": "Bedingungen",
       "actions": "Aktionen",
       "targets": "Folgezustände",
-      "accepting": "Ja-Zustände"
+      "accepting": "Ja-Zustände",
+      "jumps": "Sprünge"
     },
     "openPrevious": "Zum Level „{title}“",
     "restartExample": "Mit dem Beispielprogramm neu beginnen",
@@ -1845,7 +1856,8 @@
       "patternYes": "Dein Automat sagt Ja zu {word}, aber das Muster passt nicht darauf.",
       "patternNo": "Das Muster passt auf {word}, aber dein Automat sagt Nein."
     },
-    "notePattern": "Nur zum Lesen. Dein Muster soll genau auf die Wörter passen, zu denen dieser Automat Ja sagt."
+    "notePattern": "Nur zum Lesen. Dein Muster soll genau auf die Wörter passen, zu denen dieser Automat Ja sagt.",
+    "jumpTableNote": "Jede Zeile ist ein Zustand ohne Sprung. Seine Regeln stehen in den Spalten „Mit Bambus“ und „Mit Lücke“."
   },
   "runs": {
     "and": "{first} und {last}",
@@ -2013,6 +2025,22 @@
     "completeSingle": "Die Tabelle ist fertig. Jeder Zustand hat seine Zeile.",
     "tryWordSingle": "Zum Nachprüfen: Probier unten ein eigenes Wort. Die Lauf-Tabelle im Debugger zeigt den Zustand nach jedem Zeichen."
   },
+  "jumpTable": {
+    "heading": "Sprungtabelle",
+    "intro": "Jede Zeile ist ein Zustand. Kreuz zuerst an, wo ein Lauf von dort ohne Lesen sein kann. Der Zustand selbst zählt mit.",
+    "read": "Dann lesen all diese Zustände: Wohin führen ihre Regeln mit Bambus und mit Lücke? Sprünge danach zählen nicht.",
+    "reachColumn": "Ohne Lesen erreichbar",
+    "endColumn": "Am Ende",
+    "reach": "Von {row} ohne Lesen erreichbar",
+    "cell": "Zeile {row} mit {symbol}",
+    "end": "Endet das Wort in {row}: Ja oder Nein?",
+    "wrongReach": "Stimmt noch nicht. Folge allen Sprüngen ab {row}, auch mehreren hintereinander.",
+    "wrongCell": "Stimmt noch nicht. Wohin führen die Regeln von {states} mit {symbol}?",
+    "wrongEnd": "Stimmt noch nicht. Ist einer von {states} ein Ja-Zustand?",
+    "complete": "Die Sprungtabelle ist fertig. Jede Zeile ist ein Zustand ohne Sprung.",
+    "rowsAreStates": "Jede Zeile wird ein Zustand des Automaten ohne Sprünge. Die Zellen sind seine Regeln.",
+    "summaryOpen": "Die Sprungtabelle ist noch nicht fertig."
+  },
   "follow": {
     "heading": "Mitlaufen",
     "introSingle": "Trag Spalte für Spalte ein, in welchem Zustand der Lauf nach dem Zeichen ist. Prüfe jede Spalte. Am Ende sagst du, ob der Automat Ja sagt.",
@@ -2035,6 +2063,49 @@
     "summaryDone": "Bei jedem Wort richtig mitgelaufen.",
     "summaryOpen": "Noch nicht bei jedem Wort mitgelaufen."
   },
+  "findRun": {
+    "heading": "Lauf eintragen",
+    "headingAll": "Alle Läufe eintragen",
+    "intro": "Trag einen Lauf ein, der im Ja-Zustand endet. Wähle Schritt für Schritt, wohin der Lauf geht, und prüfe jeden Schritt.",
+    "introAll": "Trag jeden Lauf des Wortes ein, auch die zum Nein und die, die aufhören. Jeder Lauf ist eine Zeile.",
+    "where": "Lauf {n} ist in {state}. Das nächste Zeichen ist {symbol}. Wie geht es weiter?",
+    "whereEnd": "Lauf {n} ist in {state}. Das Wort ist gelesen. Springt der Lauf noch?",
+    "read": "Liest {symbol}, weiter mit:",
+    "jump": "Springt ohne Lesen nach:",
+    "over": "Hört auf",
+    "end": "Lauf endet hier",
+    "check": "Prüfen",
+    "back": "Schritt zurück",
+    "nextRun": "Nächster Lauf",
+    "nextWord": "Weiter mit dem nächsten Wort",
+    "right": "Stimmt. Weiter mit dem nächsten Schritt.",
+    "rowDone": "Dieser Lauf ist fertig: {found} von {total} Läufen.",
+    "count": "{found} von {total} Läufen eingetragen.",
+    "wordDone": "Gefunden! Dieser Lauf endet im Ja-Zustand.",
+    "wordDoneAll": "Du hast jeden Lauf dieses Wortes eingetragen.",
+    "allDone": "Du hast jedes Wort geschafft.",
+    "chooseWord": "Wähle oben ein Beispielwort.",
+    "noYes": "Dieser Lauf endet in {state}. {state} ist kein Ja-Zustand. Geh mit „Schritt zurück“ zu einer Wahl und nimm den anderen Weg.",
+    "overEarly": "Dieser Lauf hört auf, bevor das Wort gelesen ist. Geh mit „Schritt zurück“ zu einer Wahl und nimm den anderen Weg.",
+    "again": "Diesen Lauf hast du schon in Zeile {n}. Geh mit „Schritt zurück“ zu einer Wahl und nimm den anderen Weg.",
+    "locked": "Den Debugger kannst du benutzen, wenn du alle Läufe eingetragen hast.",
+    "outcome": {
+      "accept": "Ja",
+      "reject": "Nein",
+      "over": "hört auf"
+    },
+    "mistake": {
+      "noRule": "{state} hat keine Regel für {symbol}.",
+      "wrongTarget": "{state} geht mit {symbol} nicht nach {to}.",
+      "wordRead": "Das Wort ist schon gelesen. Der Lauf liest nichts mehr.",
+      "noJump": "{state} springt hier nicht nach {to}.",
+      "notOver": "{state} hat eine Regel für {symbol}. Der Lauf hört hier nicht auf.",
+      "canJump": "{state} kann noch springen. Der Lauf hört hier nicht auf.",
+      "notEnd": "Das Wort ist noch nicht gelesen."
+    },
+    "summaryDone": "Bei jedem Wort den Lauf eingetragen.",
+    "summaryOpen": "Noch nicht bei jedem Wort fertig."
+  },
   "mistake": {
     "missing": "{state} fehlt: {from} geht mit {symbol} nach {state}.",
     "missingStay": "{state} fehlt: {state} bleibt mit {symbol} in {state}.",
@@ -2044,6 +2115,9 @@
     "endYes": "{state} ist ein Ja-Zustand. Ein Lauf endet dort, also Ja.",
     "endNo": "Hier ist kein Ja-Zustand dabei. Also Nein.",
     "endNoOne": "{state} ist kein Ja-Zustand. Also Nein.",
-    "endNone": "Kein Lauf ist übrig. Also Nein."
+    "endNone": "Kein Lauf ist übrig. Also Nein.",
+    "missingSelf": "{state} fehlt: Ohne zu lesen bleibt ein Lauf in {state}. Das zählt mit.",
+    "notReachable": "{state} ist zu viel: Von {row} kommt kein Lauf ohne Lesen nach {state}.",
+    "afterJump": "{state} ist zu viel: Dorthin springt der Lauf erst nach dem Lesen. Hier zählen nur die Regeln."
   }
 }

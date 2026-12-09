@@ -329,7 +329,7 @@ export function DebuggerPanel({
             </>
           )}
         </div>
-        {acceptorRun && !severalRuns && (
+        {acceptorRun && (
           <RunTableToggle
             open={runTableOpen}
             onOpen={setRunTableOpen}
@@ -360,7 +360,6 @@ export function DebuggerPanel({
           viewLocked={runViewLocked}
           severalRuns={severalRuns}
           tableOpen={runTableOpen}
-          onTableOpen={setRunTableOpen}
           tableId={runTableId}
         />
       )}

@@ -1037,6 +1037,36 @@ On 2026-11-28 the project owner asked for a UX review with prototypes. The codin
 - **Texts follow the order:** the intro of the table, the guides of L104, L107, L74 and L75, hints and the short retellings name bamboo before gap.
 - Saved cells of a table whose rows moved are not shown again (new revisions of L102, L107 and L112).
 
+## PD-096 – „Entweder – oder“ allows only jumps
+
+*Decided on 2026-12-08 by the project owner („Können wir die Bambus -> x und Lücke -> x Regeln sperren und nur Sprünge zulassen? Zustand hinzufügen sollte auch gesperrt sein.“). Architecture: ADR-146.*
+
+- **A level can allow only jumps.** Locks get the kind „Sprünge“ (jumps): adding, deleting and retargeting jumps. Reading rules, new states and Ja/Nein stay locked.
+- **L79 „Entweder – oder“ and L80 „Erst das eine, dann das andere“** use it: the learner only adds jumps, so the two given automata cannot be bypassed with reading rules. The task says „Du darfst nur Sprünge ergänzen.“
+- **„Level erstellen“** offers „Sprünge“ among the allowed changes of acceptor levels with jumps.
+
+## PD-097 – „Lauf finden“: runs are written into a table, not played in the debugger
+
+*Decided on 2026-12-08 by the project owner („Ich denke es wäre besser, wenn wir irgendwie kompakt Tabellen ausfüllen würden, statt Debuggerläufe zu bewerten.“, „Könne wir die Debuggerlevel ähnlich wie Mitlaufen umbauen?“; go after testing: „Setze die geplanten Änderungen um.“). Amends PD-079 and PD-088. Architecture: ADR-147.*
+
+- **A run is a row of the Lauf-Tabelle.** The card „Lauf eintragen“ (write down a run) shows the columns of the debugger's Lauf-Tabelle. The open row grows one step at a time: the learner picks where the run goes next – „Liest Bambus, weiter mit:“ a state, „Springt ohne Lesen nach:“ a state (levels with jumps), „Hört auf“, or at the end of the word „Lauf endet hier“ – and „Prüfen“ writes the step.
+- **Every state is offered**, so the rule has to be read off the automaton. A step the automaton cannot take is named and not written („A geht mit Bambus nicht nach C.“, „C hat keine Regel für Lücke.“, „A kann noch springen. Der Lauf hört hier nicht auf.“). „Schritt zurück“ takes the last step back.
+- **„Finde einen Lauf zum Ja“** needs one row that ends in a Ja-state; a row to Nein or one that stops says so and asks for „Schritt zurück“. **„Finde alle Läufe“** needs every run of the word once: „Nächster Lauf“ adds a row, a row written twice is named, and the count „1 von 3 Läufen“ stays.
+- **The debugger is not judged.** It is hidden until the level is done, as in „Mitlaufen“; then it is free to replay the runs („Selbst wählen“).
+- **L64, L106 and L110** are rewritten for the table (new revisions). L110 „Wo springt der Lauf?“ uses the automaton of „Erst Lücken, dann Bambus“ (words „Lücke, Bambus“ and „Lücke, Lücke, Bambus“) and a new lesson „Der Sprung ist eine Wahl“ (owner: „Der Text in „Jede Stelle ein Lauf“ ist komplett wirr. Auch der Automat zu „Wo springt der Lauf“ ist wirr“).
+- **„Start“ goes on after a choice.** With „Selbst wählen“ a playing run pauses at a choice; once the learner chose, it plays on by itself instead of waiting for „Fortsetzen“ (continue). „Pause“, „Einzelschritt“ and „Schritt zurück“ end the playing, so a run stepped by hand still waits.
+- **„Lauf-Tabelle“ in the control row for every acceptor.** The button sits next to the other debugger buttons also with several runs (amends PD-092); the row of „Selbst wählen | Alle Läufe“ keeps only the view switch.
+
+## PD-098 – A jump table before removing jumps, and the start as a jump target
+
+*Decided on 2026-12-08 by the project owner after testing path 3 („„Den Sprung weglassen“ ist ebenso wirr“, „Bei „Ohne Sprünge“ sollten wir ggf. auch erstmal eine Tabelle herleiten, sonst ist das viel auf einmal“; go: „Setze die geplanten Änderungen um.“). Architecture: ADR-148.*
+
+- **„Wohin ohne Lesen?“ (L82, revision 4)** follows the automaton of „Immer wieder von vorn“, which the learner has just built: A reads bamboo to B, B reads a gap to C, and C jumps back to A. Words „Bambus, Lücke, Bambus, Lücke“ (Ja) and „Bambus, Lücke, Lücke“ (Nein). Its introduction „Zurück zum Start“ (back to the start) replaces „Nach jedem Zeichen springen“.
+- **New level „Die Sprungtabelle“ (the jump table, L115)** right before „Ohne Sprünge“: the automaton of „Erst Lücken, dann Bambus“ as a table with one fixed row per state and the columns „Ohne Lesen erreichbar | Mit Bambus | Mit Lücke | Am Ende“. A: „A, B | B | A | Ja“; B: „B | B | Kein Zustand | Ja“. The symbol columns hold where the rules of the reachable states lead, without the jumps after reading, so each row is a state of the automaton without jumps. A guide does row A with the learner; the introduction is „Was ein Zustand ohne Lesen erreicht“.
+- **„Ohne Sprünge“ (L83)** shows that jump table beside the task first (the automaton stays one click away), and its task says „Die Tabelle hast du im letzten Level selbst hergeleitet.“ The guide reads the rows of the table; the step for bamboo says „Mit Sprung liest erst B den Bambus. Jetzt liest A ihn selbst.“ Its introduction „Den Sprung weglassen“ is shorter and in plain words: a jump is a shortcut without reading; the run „Lücke, Bambus“ with the jump and without it; and the rule „Springt A nach B, bekommt A die Regeln von B“ with Ja. The words and the revision stay: what the learner builds is unchanged.
+- **„Level erstellen“** offers the jump table for a „Zustandstabelle“ with jumps and for a given automaton with jumps beside the task.
+- Path 3 now has six chapters and 37 levels (31 main levels); all paths: 115 levels in 19 chapters.
+
 ## Non-goals for version 1
 
 No cloud synchronization, no multi-user account (local profiles without login per PD-014 are not accounts), no role management, no hidden exam tests, no automatic solvability search for custom levels, no bounded world edges.

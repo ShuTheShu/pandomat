@@ -1,5 +1,5 @@
-// Path 3 „Panda-Meister“ (PD-079) in every browser/viewport project: choosing a run to Ja in
-// „Lauf finden“, filling in a state table (PD-083), a conversion with the finished state table
+// Path 3 „Panda-Meister“ (PD-079) in every browser/viewport project: writing a run to Ja into the
+// table of „Lauf finden“ (PD-097), filling in a state table (PD-083), a conversion with the finished state table
 // beside the task and its guide, jumps without reading added in the table, removing a jump with the ε-NFA beside the task,
 // and „Mitlaufen“ (PD-085) with the whole run in the debugger's Lauf-Tabelle (PD-086). The new start
 // of path 3 (PD-091): the state table of an automaton with one next state per symbol with its guide,
@@ -36,25 +36,41 @@ async function expectAccessible(page: Page, label: string): Promise<void> {
 
 const L64 = 'L64-finde-einen-lauf'
 
-test('„Lauf finden“: the learner chooses at each bamboo and finds a run to Ja', async ({ page }) => {
-  await openLevel(page, L64, narrow(page) ? 'debugger' : 'task')
-  const debuggerRegion = page.getByRole('region', { name: 'Simulation und Debugger' })
-  await expect(debuggerRegion.getByRole('button', { name: 'Selbst wählen' })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  )
+/** „Lauf finden“ (PD-097): the card, its choices of the open row and „Prüfen“. */
+function runCard(page: Page, all = false) {
+  const card = page.getByRole('region', { name: all ? 'Alle Läufe eintragen' : 'Lauf eintragen' })
+  const choice = card.getByRole('group', { name: /^Lauf \d+ ist in/ })
+  const pick = async (group: RegExp, name: string) => {
+    await choice.getByRole('group', { name: group }).getByRole('radio', { name, exact: true }).check()
+    await card.getByRole('button', { name: 'Prüfen' }).click()
+  }
+  return {
+    card,
+    read: (name: string) => pick(/^Liest/, name),
+    jump: (name: string) => pick(/^Springt ohne Lesen/, name),
+    stop: async () => {
+      await choice.getByRole('radio', { name: 'Hört auf' }).check()
+      await card.getByRole('button', { name: 'Prüfen' }).click()
+    },
+    nextRun: () => card.getByRole('button', { name: 'Nächster Lauf' }).click(),
+  }
+}
+
+test('„Lauf finden“: the learner writes a run to Ja into the Lauf-Tabelle, step by step (PD-097)', async ({
+  page,
+}) => {
+  await openLevel(page, L64)
+  const { card, read } = runCard(page)
+  // A step the automaton cannot take is named and not written.
+  await read('C')
+  await expect(card.getByRole('status')).toContainText('A geht mit Bambus nicht nach C.')
+  await expectAccessible(page, 'writing a run')
   // „Bambus, Bambus, Lücke“ (PD-082): stay in A at the first bamboo, guess B at the second.
-  await debuggerRegion.getByRole('button', { name: /Einzelschritt/ }).click()
-  const choice = debuggerRegion.getByRole('group', { name: 'Wähle, wie der Lauf weitergeht' })
-  await expect(choice).toContainText('Bambus gelesen. Weiter mit A oder mit B?')
-  await expectAccessible(page, 'choice of a run')
-  await choice.getByRole('button', { name: 'Weiter mit A' }).click()
-  await choice.getByRole('button', { name: 'Weiter mit B' }).click()
-  await debuggerRegion.getByRole('button', { name: /Einzelschritt/ }).click()
-  await expect(page.getByText(/Dieser Lauf endet im Ja-Zustand C – Ja!/).first()).toBeVisible()
-  // The one word is found: the level is done.
+  for (const name of ['A', 'B', 'C']) await read(name)
+  await expect(card.getByRole('row', { name: /^1 / })).toContainText('Ja')
   await expect(page.getByRole('dialog', { name: 'Super, geschafft!' })).toBeVisible()
-  // The found run is saved: after a reload the word is still found (an iPhone app reloads often).
+  // The run is saved: after a reload the word is still found (an iPhone app reloads often).
+  await expect(page.locator('.save-indicator')).toContainText('Gespeichert', { timeout: 10_000 })
   await page.reload()
   await openLevel(page, L64, 'task')
   const words = page.getByRole('list', { name: 'Beispielwörter' })
@@ -108,9 +124,14 @@ test('„Mitlaufen“: the learner fills in the Lauf-Tabelle column by column, t
   if (narrow(page)) await openLevel(page, 'L67-in-welchen-zustaenden', 'debugger')
   const debuggerRegion = page.getByRole('region', { name: 'Simulation und Debugger' })
   await debuggerRegion.getByRole('button', { name: 'Lauf-Tabelle' }).click()
-  await debuggerRegion.getByRole('checkbox', { name: 'Ganzer Lauf' }).check()
+  // By keyboard: on a phone the dock scrolls (at most 45vh), and with the fonts of the Linux runner
+  // „Ganzer Lauf“ sits at its lower edge, where a pointer hit test keeps meeting the edge (as with
+  // `clearDockEdge`). Users scroll the dock; the keys need no hit test.
+  const whole = debuggerRegion.getByRole('checkbox', { name: 'Ganzer Lauf' })
+  await whole.press('Space')
+  await expect(whole).toBeChecked()
   const current = debuggerRegion.locator('th[aria-current="step"]')
-  await debuggerRegion.getByRole('button', { name: 'Zu 2. Lücke springen' }).click()
+  await debuggerRegion.getByRole('button', { name: 'Zu 2. Lücke springen' }).press('Enter')
   await expect(current).toHaveText('2. Lücke')
   await expect(debuggerRegion.getByText(/bis Zeichen 2/)).toBeVisible()
 })
@@ -204,25 +225,15 @@ test('the first state table: one state per row, the guide fills the first row wi
   await expect(page.getByRole('dialog', { name: 'Super, geschafft!' })).toBeVisible()
 })
 
-test('„Finde alle Läufe“: every run of a word, also the one to Nein, before the word is done', async ({
-  page,
-}) => {
-  const id = 'L106-finde-alle-laeufe'
-  await openLevel(page, id, narrow(page) ? 'debugger' : 'task')
-  const debuggerRegion = page.getByRole('region', { name: 'Simulation und Debugger' })
-  const choice = debuggerRegion.getByRole('group', { name: 'Wähle, wie der Lauf weitergeht' })
-  const stepButton = debuggerRegion.getByRole('button', { name: /Einzelschritt/ })
+test('„Finde alle Läufe“: every run of a word is a row, also the one to Nein (PD-097)', async ({ page }) => {
+  await openLevel(page, 'L106-finde-alle-laeufe')
+  const { card, read, nextRun } = runCard(page, true)
   // „Bambus, Lücke“: A A A ends in Nein, A B C in Ja.
-  await stepButton.click()
-  await choice.getByRole('button', { name: 'Weiter mit A' }).click()
-  await stepButton.click()
-  await expect(page.getByText(/Dieser Lauf endet in A, nicht im Ja-Zustand/).first()).toBeVisible()
-  await debuggerRegion.getByRole('button', { name: 'Zurücksetzen' }).click()
-  await stepButton.click()
-  await choice.getByRole('button', { name: 'Weiter mit B' }).click()
-  await stepButton.click()
-  await expect(page.getByText(/Dieser Lauf endet im Ja-Zustand C – Ja!/).first()).toBeVisible()
-  if (narrow(page)) await openLevel(page, id, 'task')
+  for (const name of ['A', 'A']) await read(name)
+  await expect(card.getByRole('status')).toContainText('Dieser Lauf ist fertig: 1 von 2 Läufen.')
+  await nextRun()
+  for (const name of ['B', 'C']) await read(name)
+  await expect(card.getByRole('status')).toContainText('Du hast jeden Lauf dieses Wortes eingetragen.')
   const words = page.getByRole('list', { name: 'Beispielwörter' })
   await expect(words.getByRole('button').first()).toContainText('Alle Läufe gefunden')
   await expect(words.getByRole('button').nth(1)).toContainText('0 von 3 Läufen gefunden')
@@ -286,6 +297,11 @@ test('jumps without reading glue two automata to one start', async ({ page }) =>
   for (const target of ['nur Bambus', 'gerade']) {
     await page.getByRole('button', { name: 'Neue Regel in „Start“' }).click()
     const form = page.getByRole('group', { name: 'Neue Regel in „Start“' })
+    // Only jumps may be added (PD-096): no reading rule, no new state.
+    await expect(form.getByLabel('Liest').locator('option')).toHaveText(['— ohne Lesen'])
+    await expect(form.getByLabel('Folgezustand').locator('option', { hasText: 'Neuer Zustand' })).toHaveCount(
+      0,
+    )
     await form.getByLabel('Liest').selectOption({ label: '— ohne Lesen' })
     await form.getByLabel('Folgezustand').selectOption({ label: target })
   }
@@ -303,12 +319,56 @@ test('removing a jump: the automaton with the jump stands beside the task, the g
 }) => {
   await openLevel(page, 'L83-ohne-spruenge')
   const given = page.getByRole('region', { name: 'Gegebener Automat' })
+  // The jump table of the level before comes first (PD-098).
+  const table = given.getByRole('table', { name: 'Sprungtabelle' })
+  await expect(table.getByRole('row', { name: /^A A, B B A Ja$/ })).toBeVisible()
+  await given.getByRole('button', { name: 'Tabelle', exact: true }).click()
   // „Mit Sensoren“: a jump reads nothing and does nothing.
   await expect(given.getByRole('row', { name: /egal egal keine Sprung ohne Lesen in „A“: B/ })).toBeVisible()
   // The invitation to a new view belongs to the learner's table, not to the given automaton.
   await expect(given.getByRole('complementary', { name: 'Neu: „Mit Zeichen“.' })).toHaveCount(0)
   await expect(guideStep(page)).toContainText('Nenne den ersten Zustand „A“.')
   await expectAccessible(page, 'removing a jump')
+})
+
+test('the jump table: one row per state, what it reaches without reading and its rules (PD-098)', async ({
+  page,
+}) => {
+  await openLevel(page, 'L115-die-sprungtabelle')
+  await expect(guideStep(page)).toContainText('Zeile A: A springt ohne Lesen nach B.')
+  const card = page.getByRole('region', { name: 'Sprungtabelle' })
+  await expect(card.getByRole('group', { name: /^Zeile [AB]$/ })).toHaveCount(2)
+  const tick = async (group: string, names: string[]) => {
+    for (const name of names)
+      await card.getByRole('group', { name: group }).getByRole('checkbox', { name, exact: true }).check()
+  }
+  const yes = (row: string) =>
+    card
+      .getByRole('group', { name: `Endet das Wort in ${row}: Ja oder Nein?` })
+      .getByRole('radio', { name: 'Ja' })
+      .check()
+  await tick('Von A ohne Lesen erreichbar', ['A', 'B'])
+  await tick('Zeile A mit Bambus', ['B'])
+  // A mistake first: B comes only by the jump after reading.
+  await tick('Zeile A mit Lücke', ['A', 'B'])
+  await yes('A')
+  await card.getByRole('button', { name: 'Prüfen' }).click()
+  await expect(card.getByRole('group', { name: 'Zeile A mit Lücke' })).toContainText(
+    'Dorthin springt der Lauf erst nach dem Lesen.',
+  )
+  await expectAccessible(page, 'jump table with a mistake')
+  await card
+    .getByRole('group', { name: 'Zeile A mit Lücke' })
+    .getByRole('checkbox', { name: 'B', exact: true })
+    .uncheck()
+  await tick('Von B ohne Lesen erreichbar', ['B'])
+  await tick('Zeile B mit Bambus', ['B'])
+  await tick('Zeile B mit Lücke', ['Kein Zustand'])
+  await yes('B')
+  await card.getByRole('button', { name: 'Prüfen' }).click()
+  await expect(page.getByRole('dialog', { name: 'Super, geschafft!' })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(card.getByRole('status')).toContainText('Die Sprungtabelle ist fertig.')
 })
 
 test('„Mitlaufen mit Sprung“: after every Lücke the jump puts the runs in B as well', async ({ page }) => {
@@ -341,24 +401,24 @@ test('„Mitlaufen mit Sprung“: after every Lücke the jump puts the runs in B
   await expect(card.getByRole('button', { name: 'Weiter mit dem nächsten Wort' })).toBeVisible()
 })
 
-test('„Wo springt der Lauf?“: the jump is a choice of „Selbst wählen“, also at the start', async ({
+test('„Wo springt der Lauf?“: a jump is a choice of its own, in the column where it happens', async ({
   page,
 }) => {
-  const id = 'L110-wo-springt-der-lauf'
-  await openLevel(page, id, narrow(page) ? 'debugger' : 'task')
-  const debuggerRegion = page.getByRole('region', { name: 'Simulation und Debugger' })
-  const choice = debuggerRegion.getByRole('group', { name: 'Wähle, wie der Lauf weitergeht' })
-  await debuggerRegion.getByRole('button', { name: /Einzelschritt/ }).click()
-  await expect(choice.getByRole('button', { name: 'Weiter mit ungerade' })).toBeVisible()
+  await openLevel(page, 'L110-wo-springt-der-lauf')
+  const { card, read, jump, stop, nextRun } = runCard(page, true)
+  // The open row offers reading and jumping, each as a group of its own.
+  await expect(card.getByRole('group', { name: 'Springt ohne Lesen nach:' })).toBeVisible()
   await expectAccessible(page, 'a jump to choose')
-  // Jump at once: „nur Bambus“ reads both bamboos.
-  await choice.getByRole('button', { name: 'Sprung nach nur Bambus' }).click()
-  const step = debuggerRegion.getByRole('button', { name: /Einzelschritt/ })
-  for (let i = 0; i < 3 && (await step.isEnabled()); i++) await step.click()
-  await expect(page.getByText(/Dieser Lauf endet im Ja-Zustand nur Bambus – Ja!/).first()).toBeVisible()
-  if (narrow(page)) await openLevel(page, id, 'task')
+  // „Lücke, Bambus“: jumping at once ends at the Lücke, since B has no rule for it.
+  await jump('B')
+  await expect(card.getByRole('row', { name: /^1 / })).toContainText('A → B')
+  await stop()
+  await nextRun()
+  await read('A')
+  await jump('B')
+  await read('B')
   const words = page.getByRole('list', { name: 'Beispielwörter' })
-  await expect(words.getByRole('button').first()).toContainText('1 von 3 Läufen gefunden')
+  await expect(words.getByRole('button').first()).toContainText('Alle Läufe gefunden')
 })
 
 test('the state table with jumps: the first row is the start with the targets of its jumps', async ({

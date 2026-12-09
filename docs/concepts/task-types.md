@@ -114,7 +114,7 @@ export interface LevelStart {
 
 export type EditKind =
   | 'addStates' | 'removeStates' | 'sensors' | 'addRules' | 'removeRules'
-  | 'conditions' | 'actions' | 'targets' | 'accepting'
+  | 'conditions' | 'actions' | 'targets' | 'accepting' | 'jumps' // jumps: ADR-146
 export interface EditLocks {
   /** What may change at all; missing = everything. Renaming and graph layout are always allowed. */
   readonly editable?: readonly EditKind[]

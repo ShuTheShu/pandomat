@@ -341,6 +341,10 @@ flowchart TD
   `startSet` and `readSymbol` for the learner's columns: one acceptor step reads one symbol, so the
   step of the debugger is the column of the table. The same holds with one next state per symbol,
   where every set has one state.
+- **„Lauf finden“** ([`core/run-entry.ts`](../../src/core/run-entry.ts), ADR-147) checks every step
+  the learner writes with the rules of `runsOf`: a run stops only without a rule for the next symbol
+  and without a jump, and at the end of the word it may still jump. A finished row has the key of
+  its run in `runsOf`, so „Finde alle Läufe“ compares rows with the runs the Lauf-Tabelle lists.
 
 `languageSample()` in the checker runs the automaton on all short words of the alphabet for the
 „Was dein Automat sagt“ (what your automaton says) view.

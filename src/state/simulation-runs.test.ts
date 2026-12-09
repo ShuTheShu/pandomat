@@ -96,6 +96,22 @@ describe('choosing the next step („Selbst wählen“)', () => {
     expect(sim().run?.snapshot.verdict).toBe('accept')
   })
 
+  it('a playing run goes on after a choice; a paused or stepped one waits (PD-097)', () => {
+    const sim = simulation({ runView: 'choose', word: [B, B, L] })
+    sim().play()
+    vi.runOnlyPendingTimers()
+    expect(sim().run?.snapshot.status).toBe('paused')
+    expect(sim().run?.snapshot.choices).toHaveLength(2)
+    sim().choose('aB')
+    expect(sim().run?.snapshot.status).toBe('running')
+    vi.runOnlyPendingTimers()
+    expect(sim().run?.snapshot.status).toBe('paused')
+    sim().stepForward()
+    sim().choose('aBb')
+    expect(sim().run?.snapshot.stateId).toBe('B')
+    expect(sim().run?.snapshot.status).toBe('paused')
+  })
+
   it('remembers each finished run once, for its word and program', () => {
     const sim = simulation({ runView: 'choose' })
     sim().choose('aB')

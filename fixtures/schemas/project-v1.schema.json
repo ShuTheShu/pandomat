@@ -70,7 +70,7 @@
       "$ref": "automaton-v1.schema.json"
     },
     "answers": {
-      "description": "„Was passiert?“: the learner's answers by question id (ADR-098); „Zustandstabelle“: the cells by cell id (PD-083); „Mitlaufen“: the columns and ends of the words (PD-085).",
+      "description": "„Was passiert?“: the learner's answers by question id (ADR-098); „Zustandstabelle“: the cells by cell id (PD-083); „Mitlaufen“: the columns and ends of the words (PD-085); „Lauf finden“: the rows of the runs (PD-097).",
       "type": "object",
       "maxProperties": 64,
       "propertyNames": {
@@ -82,7 +82,7 @@
       }
     },
     "foundRuns": {
-      "description": "„Lauf finden“: the example words with a found run to Ja (PD-079), for the level revision in `level`.",
+      "description": "„Lauf finden“ before PD-097: the example words with a found run to Ja (PD-079), for the level revision in `level`. No longer written: the runs written into the table are `answers`.",
       "type": "array",
       "maxItems": 20,
       "uniqueItems": true,

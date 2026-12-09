@@ -600,11 +600,11 @@ describe('DebuggerPanel: several runs (PD-079)', () => {
     expect(screen.getByText('Dieser Lauf endet im Ja-Zustand C – Ja! Lauf: A → B → C')).toBeInTheDocument()
   })
 
-  it('several runs: „Lauf-Tabelle“ stays next to the view switch, not in the control row', () => {
+  it('several runs: „Lauf-Tabelle“ sits in the control row too, once (PD-097)', () => {
     severalBar(['pink', 'none'], 'choose')
     const toggle = screen.getByRole('button', { name: 'Lauf-Tabelle' })
-    expect(toggle.closest('.debugger-bar')).toBeNull()
-    expect(toggle.closest('.runs-bar')).not.toBeNull()
+    expect(toggle.closest('.debugger-bar')).not.toBeNull()
+    expect(toggle.closest('.runs-bar')).toBeNull()
   })
 
   it('the Lauf-Tabelle lists the tried runs and, in „Alle Läufe“, every run with the sets', () => {

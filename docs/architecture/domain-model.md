@@ -349,9 +349,11 @@ classDiagram
   acceptors ([ADR-099](../decisions/ADR-099-acceptor-equivalence-check.md),
   [`acceptor-equivalence.ts`](../../src/core/acceptor-equivalence.ts)).
 - **„Lauf finden“** (`findRun`, PD-079) levels are nondeterministic acceptor levels whose words all
-  have a run to Ja; the learner chooses a run to Ja for each word in the given `program`. With
-  `all` („Finde alle Läufe“, PD-088, [ADR-142](../decisions/ADR-142-find-all-runs.md)) the learner
-  plays every run of every word (two to six each), and the words take their verdict from `program`. The
+  have a run to Ja; the learner writes a run to Ja for each word of the given `program` into a table,
+  one checked step at a time (PD-097, [ADR-147](../decisions/ADR-147-runs-written-into-a-table.md),
+  [`run-entry.ts`](../../src/core/run-entry.ts)). With `all` („Finde alle Läufe“, PD-088,
+  [ADR-142](../decisions/ADR-142-find-all-runs.md)) every run of every word (two to six each) is a row,
+  and the words take their verdict from `program`. The
   predict questions `statesAfter` (the set after `step` symbols, 0 … the word's length),
   `runCount` and `why` („Warum Ja oder Nein?“, PD-089, [ADR-143](../decisions/ADR-143-why-question.md):
   the rule „at least one run“ or „no run“ among four reasons) exist only in nondeterministic levels;
@@ -364,7 +366,11 @@ classDiagram
   [ADR-145](../decisions/ADR-145-state-table-in-rule-order.md)). Saved answers belong to one level
   revision. A row appears once a checked cell reaches its set; a complete
   table completes the level. `acceptor.givenTable` shows the automaton to convert (`given`) as its
-  finished table beside a build task.
+  finished table beside a build task. With `table: 'jumps'` (and `givenTable: 'jumps'`) it is the
+  „Sprungtabelle“ (PD-098, [ADR-148](../decisions/ADR-148-jump-table.md)): one fixed row per state –
+  the states reachable without reading (`r{row}-reach`), the targets of their reading rules per
+  symbol without the jumps after reading, and Ja – for a program with jumps; every row is there from
+  the start.
 - **„Mitlaufen“** (`followRun`, PD-085, [ADR-140](../decisions/ADR-140-follow-run-task.md)) levels
   are acceptor levels whose words take their verdict from `program`; the learner fills in the
   Lauf-Tabelle of each word one column at a time ([`follow-run.ts`](../../src/core/follow-run.ts):
@@ -372,8 +378,9 @@ classDiagram
   A word has at most eight symbols. `showRuns` shows the single runs above the open column (several
   next states only). Every word followed to its end completes the level.
 - Level projects store the start snapshot of a `continue` level (`start`), the answers of a
-  predict level, the cells of a state table or the columns of „Mitlaufen“ (`answers`, at most 64) and the words with a found run of a „Lauf finden“ level (`foundRuns`,
-  for the level revision in `level`, PD-082).
+  predict level, the cells of a state table, the columns of „Mitlaufen“ or the rows of „Lauf finden“
+  (`answers`, at most 64, for the level revision in `level`). `foundRuns` (PD-082) is only read from old
+  projects and no longer written (PD-097).
 
 ## Lessons and help
 

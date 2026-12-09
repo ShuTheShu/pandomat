@@ -25,6 +25,7 @@ const EDIT_KIND_TEXT = {
   actions: 'task.editKind.actions',
   targets: 'task.editKind.targets',
   accepting: 'task.editKind.accepting',
+  jumps: 'task.editKind.jumps',
 } as const satisfies Record<string, MessageKey>
 
 const TYPE_TEXT = {

@@ -137,7 +137,7 @@ describe('sessions follow their level (PD-034)', () => {
     expect(levelProjectFor(projects.getState(), id)?.answers).toEqual({ 'r0-none': 'A' })
   })
 
-  it('„Lauf finden“ keeps the found runs of the revision across a reload (PD-079)', () => {
+  it('„Lauf finden“ keeps the rows of the revision across a reload (PD-079, PD-097)', () => {
     const { library, projects, workspace } = setup()
     const l64 = BUILTIN_LEVELS.find((l) => l.task?.type === 'findRun')
     if (l64?.task?.type !== 'findRun' || l64.acceptor === undefined) throw new Error('no findRun level')
@@ -160,21 +160,24 @@ describe('sessions follow their level (PD-034)', () => {
     }
     library.getState().putCustom(twoWords)
     const first = workspace.levelSession(id)
-    const sim = () => first.simulation.getState()
-    sim().stepForward()
-    sim().choose('aBb')
-    sim().stepForward()
-    expect(first.session.getState().foundRuns).toEqual(['w1'])
-    expect(levelProjectFor(projects.getState(), id)?.foundRuns).toEqual(['w1'])
-    // A reload builds the session again from the saved project.
+    const s = () => first.session.getState()
+    // w1 „Lücke, Bambus, Lücke“: A → A → B → C.
+    s().chooseRunStep({ kind: 'read', to: 'A' })
+    s().chooseRunStep({ kind: 'read', to: 'B' })
+    s().chooseRunStep({ kind: 'read', to: 'C' })
+    const rows = { 'run-w1-1': 'A,A,B,C' }
+    expect(levelProjectFor(projects.getState(), id)?.answers).toEqual(rows)
+    // A reload builds the session again from the saved project, on the word still open.
     workspace.dropLevelSession(id)
-    expect(workspace.levelSession(id).session.getState().foundRuns).toEqual(['w1'])
-    // A new revision of the level starts without found runs.
+    const again = workspace.levelSession(id).session.getState()
+    expect(again.answers).toEqual(rows)
+    expect(again.selectedTestCaseId).toBe('w2')
+    // A new revision of the level starts without rows.
     const revised = library.getState().custom.find((l) => l.id === id)
     if (revised === undefined) throw new Error('level missing')
     library.getState().putCustom({ ...revised, revision: revised.revision + 1 })
     workspace.dropLevelSession(id)
-    expect(workspace.levelSession(id).session.getState().foundRuns).toEqual([])
+    expect(workspace.levelSession(id).session.getState().answers).toEqual({})
   })
 
   it('„Mit dem Beispielprogramm neu beginnen“ leaves a level without an example program alone', () => {

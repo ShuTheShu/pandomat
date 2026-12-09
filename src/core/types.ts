@@ -171,9 +171,10 @@ export interface AcceptorSpec {
   readonly given?: Automaton
   /**
    * The given automaton is shown as its filled „Zustandstabelle“ (PD-083): one row per set of
-   * states, the row names „A+B“ as the states to build. Needs `given`.
+   * states, the row names „A+B“ as the states to build. Needs `given`. With `'jumps'` it is the
+   * filled „Sprungtabelle“ (PD-098) instead, one row per state; the given automaton has jumps.
    */
-  readonly givenTable?: true
+  readonly givenTable?: true | 'jumps'
   /**
    * „Muster schreiben“ (PD-081): the learner writes a pattern instead of building an automaton; this
    * is the reference pattern (stored letters, `pattern.ts`). The learner's pattern must fit exactly
@@ -227,6 +228,8 @@ export const EDIT_KINDS = [
   'actions',
   'targets',
   'accepting',
+  /** Jumps of an acceptor (PD-079): adding, removing and retargeting them (PD-096). */
+  'jumps',
 ] as const
 export type EditKind = (typeof EDIT_KINDS)[number]
 
@@ -306,7 +309,15 @@ export type LevelTask =
    * „Zustandstabelle“ (PD-083): fill in the sets of states of the given NFA, one row per set, until
    * the table is complete; new rows appear for the sets the correct cells reach.
    */
-  | { readonly type: 'stateTable'; readonly program: Automaton }
+  | {
+      readonly type: 'stateTable'
+      readonly program: Automaton
+      /**
+       * „Sprungtabelle“ (jump table, PD-098): one fixed row per state instead of one per set – the
+       * states reachable without reading, where their rules lead for each symbol, and Ja.
+       */
+      readonly table?: 'jumps'
+    }
   /**
    * „Mitlaufen“ (PD-085): fill in the Lauf-Tabelle of the given acceptor column by column for every
    * example word, then say whether a Ja-state is in the last column. With `showRuns` (several next

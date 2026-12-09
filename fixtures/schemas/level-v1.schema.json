@@ -136,7 +136,7 @@
       "properties": {
         "editable": {
           "type": "array",
-          "maxItems": 9,
+          "maxItems": 10,
           "uniqueItems": true,
           "items": {
             "enum": [
@@ -148,7 +148,8 @@
               "conditions",
               "actions",
               "targets",
-              "accepting"
+              "accepting",
+              "jumps"
             ]
           }
         },
@@ -311,6 +312,10 @@
             },
             "program": {
               "$ref": "automaton-v1.schema.json"
+            },
+            "table": {
+              "description": "„Sprungtabelle“ (PD-098): one row per state – the states reachable without reading, the targets of their rules per symbol, and Ja. Needs nondeterminism jumps and a program with jumps.",
+              "const": "jumps"
             }
           },
           "additionalProperties": false
@@ -551,8 +556,8 @@
           "$ref": "automaton-v1.schema.json"
         },
         "givenTable": {
-          "description": "Show the given automaton as its filled state table (PD-083), one row per set of states. Needs given.",
-          "const": true
+          "description": "Show the given automaton as its filled state table (PD-083), one row per set of states. Needs given. 'jumps': its filled „Sprungtabelle“ instead (PD-098), one row per state; the given automaton has jumps.",
+          "enum": [true, "jumps"]
         },
         "writePattern": {
           "description": "„Muster schreiben“ (PD-081): the reference pattern; the learner writes a pattern that fits exactly the same words. Needs nondeterminism nextStates (the rules of the position automaton).",

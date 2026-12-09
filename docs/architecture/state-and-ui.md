@@ -199,13 +199,14 @@ For every acceptor (PD-086, [ADR-140](../decisions/ADR-140-follow-run-task.md)) 
 [`RunsControls.tsx`](../../src/ui/simulation/RunsControls.tsx) with the
 [`RunTable.tsx`](../../src/ui/simulation/RunTable.tsx): one row with one next state per symbol,
 and „Ganzer Lauf“, which shows the whole word and makes the column headings call `seek`. The
-debugger keeps whether the table is open: with one next state per symbol its toggle
-(`RunTableToggle`) sits in the control row, and the part below the bar stays hidden until the
-table opens (PD-092); with several runs the toggle stays next to the view switch. For a
+debugger keeps whether the table is open: its toggle (`RunTableToggle`) sits in the control row
+for every acceptor (PD-092, PD-097), and with one next state per symbol the part below the bar
+stays hidden until the table opens. For a
 nondeterministic acceptor (PD-079, [ADR-135](../decisions/ADR-135-nondeterministic-acceptors.md))
 it also has the switch „Selbst wählen“ / „Alle Läufe“ (`setRunView` starts over), the step log and
 the choice card that passes the learner's choice to `choose` – the engine waits in
-`snapshot.choices` and never guesses. Table and graph read `runMarks(run)` from
+`snapshot.choices` and never guesses. A run started with „Start“ plays on after the choice; the
+store remembers that until „Pause“, „Einzelschritt“, „Schritt zurück“, „Stopp“ or a reset (PD-097). Table and graph read `runMarks(run)` from
 `state/runs.ts`: every current state, every rule taken in the last step, the lit path (the run to Ja
 after „Ja“, or the run chosen so far) and the rules to choose from. In a „Was passiert?“ level the
 dock stays hidden until „Prüfen“ (ADR-104) unless the level sets `acceptor.tryRuns`: then
@@ -217,6 +218,16 @@ hidden until every word is done. The session's `checkFollow` stores the checked 
 (`followChecked`) and seeks the simulation to the last right column, so the graph shows where the
 runs are. `LevelPage` passes the hint arrows (`followHintIds`) and `pick` (a tap on a state ticks
 it in the open cell, `toggleFollowState`) to the graph through `ProgramPane`.
+
+„Lauf finden“ ([`FindRun.tsx`](../../src/ui/learn/FindRun.tsx), PD-097, ADR-147) keeps the dock
+hidden as well until every word is done. The card holds the chosen step and the last mistake as
+local state; the session's `chooseRunStep`, `runStepBack` and `nextRun` change the rows in
+`answers`, which are saved at once. A run played in the debugger is never a result.
+
+A „Zustandstabelle“ task shows `StateTableCard` ([`StateTable.tsx`](../../src/ui/learn/StateTable.tsx))
+or, with `table: 'jumps'`, `JumpTableCard` ([`JumpTable.tsx`](../../src/ui/learn/JumpTable.tsx),
+PD-098, ADR-148); both write cells into `answers` and check them with the session's `checkTable`,
+which asks `taskTableProgress` whether the table is complete.
 
 ## Navigation
 

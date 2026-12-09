@@ -267,7 +267,7 @@ describe('„Super, geschafft!“ when a level becomes completed (ADR-045, ADR-1
     })
     const dialog = screen.getByRole('dialog', { name: 'Du bist ein Panda-Meister!' })
     expect(dialog).toHaveTextContent('Pfad 3 „Panda-Meister“ geschafft')
-    expect(within(dialog).getByText('30 Level')).toBeInTheDocument()
+    expect(within(dialog).getByText('31 Level')).toBeInTheDocument()
     expect(within(dialog).getByRole('region', { name: /^Neu für dich/ })).toHaveTextContent('Panda-Detektiv')
     // The last chapter's recap stands at the end of the path too (PD-090).
     expect(within(dialog).getByRole('region', { name: 'Das kannst du jetzt' })).toHaveTextContent(

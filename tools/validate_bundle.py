@@ -455,6 +455,26 @@ def state_table(a, alphabet, rows_max=STATE_TABLE_ROWS_MAX):
     return rows
 
 
+def jump_table(a, alphabet, rows_max=STATE_TABLE_ROWS_MAX):
+    """„Sprungtabelle“ (PD-098): [(state, reach, [targets per symbol], accepting)], one row per state,
+    or None beyond rows_max states. reach: the states reachable without reading; the targets are those
+    of the reading rules of reach, without the jumps after reading (src/core/state-table.ts)."""
+    if len(a['states']) > rows_max:
+        return None
+    rows = []
+    for s in a['states']:
+        reach = jump_closure(a, [s['id']])[0]
+        nxt = [in_program_order(a, [t['to'] for r in reach for t in reading_rules(a, r, symbol)])
+               for symbol in table_columns(alphabet)]
+        accepting = any(x.get('accepting') is True for x in a['states'] if x['id'] in reach)
+        rows.append((s['id'], reach, nxt, accepting))
+    return rows
+
+
+def has_jumps(a):
+    return any(is_jump(t) for t in a['transitions'])
+
+
 def nfa_outcome(a, word):
     """(verdict, haltReason, steps) of all runs at once."""
     sets = nfa_sets(a, word)
@@ -659,7 +679,9 @@ def base_level_errors(lvl):
                                   or validate_automaton(given, alphabet, 'classic', nondeterminism='jumps')[0]):
             errors.append('TASK_SPEC_MISMATCH')
         # The given automaton as its state table (PD-083): needs the automaton, and must fit on a screen.
-        if 'givenTable' in spec and (given is None or state_table(given, alphabet) is None):
+        if 'givenTable' in spec and (given is None or (
+                not has_jumps(given) or jump_table(given, alphabet) is None
+                if spec['givenTable'] == 'jumps' else state_table(given, alphabet) is None)):
             errors.append('TASK_SPEC_MISMATCH')
         return errors
     tcs = lvl['testCases']
@@ -828,6 +850,10 @@ def task_errors(lvl):
         if find_all and not program_errors and any(
                 not 2 <= nfa_run_count(task['program'], w['word']) <= FIND_ALL_RUNS_MAX for w in words):
             errors.append('TASK_SPEC_MISMATCH')
+        # The runs are written into a table by hand (PD-097): short words and few rows in all.
+        rows = (sum(nfa_run_count(task['program'], w['word']) for w in words) if not program_errors else 0)             if find_all else len(words)
+        if any(len(w['word']) > FOLLOW_WORD_MAX for w in words) or rows > FOLLOW_ANSWERS_MAX:
+            errors.append('TASK_SPEC_MISMATCH')
     if task is not None and task['type'] == 'followRun':
         # „Mitlaufen“ (PD-085): all runs at once, words that say what the program says, a short table
         spec = lvl.get('acceptor')
@@ -851,7 +877,12 @@ def task_errors(lvl):
         spec = lvl.get('acceptor', {})
         if spec.get('words'):
             errors.append('TASK_SPEC_MISMATCH')
-        if not program_errors and 'alphabet' in spec and state_table(task['program'], spec['alphabet']) is None:
+        jumps = task.get('table') == 'jumps'
+        table_of = jump_table if jumps else state_table
+        if not program_errors and 'alphabet' in spec and table_of(task['program'], spec['alphabet']) is None:
+            errors.append('TASK_SPEC_MISMATCH')
+        # „Sprungtabelle“ (PD-098): a program with jumps, at a level with jumps
+        if jumps and (spec.get('nondeterminism') != 'jumps' or not has_jumps(task['program'])):
             errors.append('TASK_SPEC_MISMATCH')
     return errors
 
@@ -868,6 +899,22 @@ def check_state_table(program, alphabet, where):
             row = rows[row][1][columns.index(symbol)]
         verdict = 'accept' if rows[row][2] else 'reject'
         assert_true(verdict == nfa_outcome(program, word)[0], f'{where}: state table differs on {word}')
+    return len(rows)
+
+
+def check_jump_table(program, alphabet, where):
+    """The jump table, read as an automaton without jumps (each row a state, each cell its rules),
+    says what the program says on every word up to length 6 (PD-098)."""
+    rows = jump_table(program, alphabet)
+    assert_true(rows is not None, f'{where}: jump table too big')
+    columns = table_columns(alphabet)
+    table = {state: (nxt, accepting) for state, _, nxt, accepting in rows}
+    for word in words_up_to(alphabet, 6):
+        current = [program['startStateId']]
+        for symbol in word:
+            current = sorted({to for s in current for to in table[s][0][columns.index(symbol)]})
+        verdict = 'accept' if any(table[s][1] for s in current) else 'reject'
+        assert_true(verdict == nfa_outcome(program, word)[0], f'{where}: jump table differs on {word}')
     return len(rows)
 
 
@@ -901,15 +948,22 @@ def program_changes(start, current):
         out.append('targets automaton')
     rules_before = {t['id']: t for t in start['transitions']}
     rules_now = {t['id']: t for t in current['transitions']}
-    out += [f'addRules transition:{i}' for i in rules_now if i not in rules_before]
+    # An acceptor's jump is a kind of change of its own (PD-096).
+    acceptor = 'acceptor' in (start.get('kind'), current.get('kind'))
+
+    def jump_rule(t):
+        return acceptor and is_jump(t)
+    out += [f"{'jumps' if jump_rule(t) else 'addRules'} transition:{i}" for i, t in rules_now.items()
+            if i not in rules_before]
     for i, t in rules_before.items():
         n = rules_now.get(i)
+        removed = 'jumps' if jump_rule(t) else 'removeRules'
         if n is None:
-            out.append(f'removeRules transition:{i}')
+            out.append(f'{removed} transition:{i}')
             continue
         if n['from'] != t['from']:
             # A rule that moved to another state is a different rule: one change, nothing more.
-            out.append(f'removeRules transition:{i}')
+            out.append(f'{removed} transition:{i}')
             continue
         # Conditions on a sensor that was added or removed belong to the change of sensors.
         selected_before = before[t['from']]['selectedSensors'] if t['from'] in before else []
@@ -920,7 +974,7 @@ def program_changes(start, current):
         if t['actions'] != n['actions']:
             out.append(f'actions transition:{i}')
         if t['to'] != n['to']:
-            out.append(f'targets transition:{i}')
+            out.append(f"{'jumps' if jump_rule(t) and jump_rule(n) else 'targets'} transition:{i}")
     return out
 
 
@@ -1360,11 +1414,13 @@ def check_builtin_levels(seed, solutions, validate):
             stats['followRun'] += 1
             continue
         if task_type(lvl) == 'stateTable':
-            check_state_table(lvl['task']['program'], lvl['acceptor']['alphabet'], where)
+            check_table = check_jump_table if lvl['task'].get('table') == 'jumps' else check_state_table
+            check_table(lvl['task']['program'], lvl['acceptor']['alphabet'], where)
             stats['stateTable'] += 1
             continue
         if 'givenTable' in lvl.get('acceptor', {}):
-            check_state_table(lvl['acceptor']['given'], lvl['acceptor']['alphabet'], where + ' given')
+            check_table = check_jump_table if lvl['acceptor']['givenTable'] == 'jumps' else check_state_table
+            check_table(lvl['acceptor']['given'], lvl['acceptor']['alphabet'], where + ' given')
         assert_true(ref is not None and 'automaton' in ref, f'{where}: no reference automaton for '
                                                             f'revision {lvl["revision"]}')
         a = ref['automaton']

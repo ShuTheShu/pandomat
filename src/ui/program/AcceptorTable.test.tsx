@@ -604,6 +604,26 @@ describe('acceptor table with several next states and jumps (PD-079)', () => {
     expect(rulesOf(store, 's2').some((x) => x.actions.length === 0)).toBe(false)
   })
 
+  it('only jumps (PD-096): „+ Regel“ reads nothing, no new state, and reading rules are text', () => {
+    const { ctx } = several('jumps')
+    const store = createProgramEditorStore({
+      ...initialProgramEditorState(ctx),
+      history: createDocumentHistory({ automaton: given, layout: {} }),
+      start: { automaton: given, locks: { editable: ['jumps'] } },
+    })
+    render(<TableOf store={store} ctx={ctx} layout="symbols" />)
+    expect(screen.queryByLabelText('Bei „Bambus“ in „A“')).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Neue Regel in „A“' }))
+    const group = screen.getByRole('group', { name: 'Neue Regel in „A“' })
+    expect(options(within(group).getByLabelText('Liest'))).toEqual(['— ohne Lesen'])
+    expect(options(within(group).getByLabelText('Folgezustand'))).not.toContain('+ Neuer Zustand')
+    fireEvent.change(within(group).getByLabelText('Folgezustand'), { target: { value: 's2' } })
+    expect(rulesOf(store, 's1').find((x) => x.actions.length === 0)?.to).toBe('s2')
+    // The new jump keeps its controls: its target can change and it can go again.
+    fireEvent.change(screen.getByLabelText('Sprung ohne Lesen in „A“'), { target: { value: '' } })
+    expect(rulesOf(store, 's1').some((x) => x.actions.length === 0)).toBe(false)
+  })
+
   it('without jumps „+ Regel“ offers no jump, and a deterministic acceptor has no „+ Regel“', () => {
     const { store, ctx } = several('nextStates')
     const { unmount } = render(<TableOf store={store} ctx={ctx} />)

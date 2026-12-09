@@ -2388,8 +2388,8 @@
     "source": "e81808c3"
   },
   "levels/L64-finde-einen-lauf/metadata/description": {
-    "text": "This automaton says yes if the second-to-last symbol is a bamboo. A reads and waits. For bamboo, A has two rules. With one it stays in A. With the other it guesses “This is the second-to-last symbol!” and goes to B. From B the last symbol leads to C, the yes state. Because A has two rules for bamboo, there are several runs. At every bamboo in A you choose how it goes on. Find a run that ends in C.",
-    "source": "9380f735"
+    "text": "This automaton says yes if the second-to-last symbol is a bamboo. A reads and waits. For bamboo, A has two rules. With one it stays in A. With the other it guesses “This is the second-to-last symbol!” and goes to B. From B the last symbol leads to C, the yes state. Write a run into the table that ends in C. At every bamboo in A you choose the way.",
+    "source": "b207cd43"
   },
   "levels/L64-finde-einen-lauf/metadata/story": {
     "text": "Two ways at a bamboo? I will try one!",
@@ -2408,16 +2408,16 @@
     "source": "c60bf9f2"
   },
   "levels/L64-finde-einen-lauf/guide/steps/0/text": {
-    "text": "Press “Single step”. The panda reads the first bamboo. A has two rules for it, so the debugger asks you how the run goes on.",
-    "source": "1d815f25"
+    "text": "The run starts in A. The first symbol is bamboo. A has two rules for it: on with A and on with B. You may choose.",
+    "source": "441d618a"
   },
   "levels/L64-finde-einen-lauf/guide/steps/1/text": {
-    "text": "C is the yes state, but it has no rule: after C no symbol may come. From B you get to C with exactly one symbol. So choose B only at the second-to-last symbol.",
-    "source": "19ee633b"
+    "text": "C is the yes state, but it has no rule. After C no symbol may come. So choose B only at the second-to-last symbol.",
+    "source": "0658d509"
   },
   "levels/L64-finde-einen-lauf/guide/steps/2/text": {
-    "text": "The word is “bamboo, bamboo, gap”. At the first bamboo: “Go on with A”. At the second bamboo: “Go on with B”. Then one more “Single step” for the gap.",
-    "source": "20d01d5c"
+    "text": "The word is “bamboo, bamboo, gap”. Choose A at the first bamboo, B at the second bamboo and C at the gap. Press “Check” after every choice.",
+    "source": "2b026045"
   },
   "levels/L64-finde-einen-lauf/guide/steps/3/text": {
     "text": "If the run ends in C, you have found a run to yes. If not: go back to the last choice with “Step back” and take the other way.",
@@ -2440,8 +2440,8 @@
     "source": "273795ef"
   },
   "levels/L106-finde-alle-laeufe/metadata/description": {
-    "text": "Again the automaton for “The second-to-last symbol is a bamboo”. This time you do not look for one run, but for all of them. With “Choose yourself” play every run to its end. The runs to No count too, and those that stop early.",
-    "source": "c0453e6c"
+    "text": "Again the automaton for “The second-to-last symbol is a bamboo”. This time you do not look for one run, but for all of them. Write each run down as a row of its own. The runs to No count too, and those that stop early.",
+    "source": "996a68e0"
   },
   "levels/L106-finde-alle-laeufe/metadata/story": {
     "text": "Every way once! Then I know them all.",
@@ -2460,16 +2460,16 @@
     "source": "c60bf9f2"
   },
   "levels/L106-finde-alle-laeufe/hints/0": {
-    "text": "Each choice gives another run. Go back to the last choice with “Step back” and take the other way.",
-    "source": "025074fd"
+    "text": "Every choice gives another run. In the next row, take the other way at a choice.",
+    "source": "f9aa6999"
   },
   "levels/L106-finde-alle-laeufe/hints/1": {
     "text": "“bamboo, bamboo, gap” has three runs. One of them stops before the end of the word.",
     "source": "ac718728"
   },
   "levels/L106-finde-alle-laeufe/hints/2": {
-    "text": "If you choose B at the first bamboo, the run is in C too early. C has no rule, so it stops.",
-    "source": "618d95e5"
+    "text": "If you choose B at the first bamboo, the run is in C too early. C has no rule for gap, so choose “Stops”.",
+    "source": "94658295"
   },
   "levels/L65-gibt-es-einen-lauf/metadata/title": {
     "text": "Is there a run to Yes?",
@@ -3360,8 +3360,8 @@
     "source": "2e58e0b8"
   },
   "levels/L79-entweder-oder/metadata/description": {
-    "text": "Your automaton says Yes if only bamboo grows in the bed or if an even number of bamboos grows. You know both automata already; they are in the program. Complete the start with two jumps.",
-    "source": "09a4704b"
+    "text": "Your automaton says Yes if only bamboo grows in the bed or if an even number of bamboos grows. You know both automata already; they are in the program. Complete the start with two jumps. You may only add jumps.",
+    "source": "4378dcd1"
   },
   "levels/L79-entweder-oder/metadata/story": {
     "text": "Two automata, one start. If one of them says Yes, that is enough for me.",
@@ -3412,44 +3412,40 @@
     "source": "e2635bb6"
   },
   "levels/L110-wo-springt-der-lauf/metadata/description": {
-    "text": "This is an automaton for “First one, then the other”. “even” jumps to “only bamboo”. With “Choose yourself” play every run to its end. Each one jumps at another place, or not at all.",
-    "source": "a0e6659b"
+    "text": "Again the automaton for “First gaps, then bamboo”. A reads the gaps and jumps to B without reading. B reads the bamboo. Write each run down as a row of its own. Each run jumps at another place.",
+    "source": "d5983d62"
   },
   "levels/L110-wo-springt-der-lauf/metadata/story": {
-    "text": "Where does the first piece end? I try every place!",
-    "source": "19105bb2"
+    "text": "When do I jump to B? I try every place!",
+    "source": "3519c61e"
   },
-  "levels/L110-wo-springt-der-lauf/task/program/states/g/name": {
-    "text": "even",
-    "source": "d49379db"
+  "levels/L110-wo-springt-der-lauf/task/program/states/a/name": {
+    "text": "A",
+    "source": "c40bf6cc"
   },
-  "levels/L110-wo-springt-der-lauf/task/program/states/u/name": {
-    "text": "odd",
-    "source": "4223ad74"
-  },
-  "levels/L110-wo-springt-der-lauf/task/program/states/n/name": {
-    "text": "only bamboo",
-    "source": "173e0088"
+  "levels/L110-wo-springt-der-lauf/task/program/states/b/name": {
+    "text": "B",
+    "source": "c70bfb85"
   },
   "levels/L110-wo-springt-der-lauf/hints/0": {
-    "text": "The jump is a choice like any rule. Take it once early, once late and once not at all.",
-    "source": "0085746a"
+    "text": "The jump is a choice like every rule. Take it once early and once late.",
+    "source": "c47dbc98"
   },
   "levels/L110-wo-springt-der-lauf/hints/1": {
-    "text": "At the end of the word you may still jump. Or you end the run there.",
-    "source": "55f425a4"
+    "text": "If the run jumps to B before a gap, it stops. B has no rule for gap.",
+    "source": "cd27b296"
   },
   "levels/L110-wo-springt-der-lauf/hints/2": {
-    "text": "“bamboo, bamboo” has three runs: the jump comes at the start, at the end or not at all.",
-    "source": "d94c0e5f"
+    "text": "“Gap, gap, bamboo” has three runs: the jump comes before the first gap, before the second or before the bamboo.",
+    "source": "4b7870a5"
   },
   "levels/L80-erst-das-eine-dann-das-andere/metadata/title": {
     "text": "First one, then the other",
     "source": "d143ad94"
   },
   "levels/L80-erst-das-eine-dann-das-andere/metadata/description": {
-    "text": "Your automaton says Yes if the word consists of two pieces. First comes a piece with an even number of bamboos, then a piece of bamboo only. Each piece may be empty. Both automata are in the program. Add a jump from the first automaton to the second.",
-    "source": "8d3cea18"
+    "text": "Your automaton says Yes if the word consists of two pieces. First comes a piece with an even number of bamboos, then a piece of bamboo only. Each piece may be empty. Both automata are in the program. Add a jump from the first automaton to the second. You may only add jumps.",
+    "source": "abb7227e"
   },
   "levels/L80-erst-das-eine-dann-das-andere/metadata/story": {
     "text": "Where does the first piece end? The jump tries every place.",
@@ -3508,44 +3504,92 @@
     "source": "148a55ec"
   },
   "levels/L82-wohin-ohne-lesen/metadata/description": {
-    "text": "This is the automaton from “First one, then the other”. Follow along: after each symbol fill in all states. If a run reaches “even”, it jumps on at once.",
-    "source": "a052b29e"
+    "text": "This is an automaton for “Again and again”. Follow along: after each symbol, enter all states. If a run reaches C, it jumps back to A at once.",
+    "source": "6c6cb948"
   },
   "levels/L82-wohin-ohne-lesen/metadata/story": {
-    "text": "I jump after every symbol, without reading.",
-    "source": "38121128"
+    "text": "After each piece I jump back to the start.",
+    "source": "70c4e400"
   },
-  "levels/L82-wohin-ohne-lesen/task/program/states/g/name": {
-    "text": "even",
-    "source": "d49379db"
+  "levels/L82-wohin-ohne-lesen/task/program/states/a/name": {
+    "text": "A",
+    "source": "c40bf6cc"
   },
-  "levels/L82-wohin-ohne-lesen/task/program/states/u/name": {
-    "text": "odd",
-    "source": "4223ad74"
+  "levels/L82-wohin-ohne-lesen/task/program/states/b/name": {
+    "text": "B",
+    "source": "c70bfb85"
   },
-  "levels/L82-wohin-ohne-lesen/task/program/states/n/name": {
-    "text": "only bamboo",
-    "source": "173e0088"
+  "levels/L82-wohin-ohne-lesen/task/program/states/c/name": {
+    "text": "C",
+    "source": "c60bf9f2"
   },
   "levels/L82-wohin-ohne-lesen/hints/0": {
-    "text": "If “even” is there, “only bamboo” is there too. Because “even” jumps there.",
-    "source": "f3b5266f"
+    "text": "After “bamboo, gap” a run is in C. C jumps to A at once. So A and C are in.",
+    "source": "cbf85fbd"
   },
   "levels/L82-wohin-ohne-lesen/hints/1": {
-    "text": "“only bamboo” has no rule for gap. After a gap it drops out.",
-    "source": "c4410f21"
+    "text": "C has no rule for reading. At the next symbol only A reads on.",
+    "source": "a547b176"
   },
   "levels/L82-wohin-ohne-lesen/hints/2": {
-    "text": "“even” and “odd” switch at every bamboo. A gap changes nothing.",
-    "source": "2bcb681d"
+    "text": "A is the yes state. If A is in at the end, the automaton says yes.",
+    "source": "4b3c79ca"
+  },
+  "levels/L115-die-sprungtabelle/metadata/title": {
+    "text": "The jump table",
+    "source": "9a1c30c7"
+  },
+  "levels/L115-die-sprungtabelle/metadata/description": {
+    "text": "This is the automaton from “First gaps, then bamboo”. Fill in its jump table: one row for A, one for B. In the next level you build the automaton without a jump from it.",
+    "source": "5c1526e5"
+  },
+  "levels/L115-die-sprungtabelle/metadata/story": {
+    "text": "Where do I get without reading?",
+    "source": "c408b1c4"
+  },
+  "levels/L115-die-sprungtabelle/task/program/states/a/name": {
+    "text": "A",
+    "source": "c40bf6cc"
+  },
+  "levels/L115-die-sprungtabelle/task/program/states/b/name": {
+    "text": "B",
+    "source": "c70bfb85"
+  },
+  "levels/L115-die-sprungtabelle/guide/steps/0/text": {
+    "text": "Row A: A jumps to B without reading. So tick A and B under “Reachable without reading”.",
+    "source": "01b5976e"
+  },
+  "levels/L115-die-sprungtabelle/guide/steps/1/text": {
+    "text": "Now A and B read. With bamboo only B goes on, to B. Tick B for bamboo.",
+    "source": "7260bc07"
+  },
+  "levels/L115-die-sprungtabelle/guide/steps/2/text": {
+    "text": "With a gap only A goes on, to A. Tick A for gap.",
+    "source": "7aab90c8"
+  },
+  "levels/L115-die-sprungtabelle/guide/steps/3/text": {
+    "text": "A and B are yes states. Choose “Yes” at the end. You fill in row B on your own. Then press “Check”.",
+    "source": "00c79874"
+  },
+  "levels/L115-die-sprungtabelle/hints/0": {
+    "text": "From A a run gets to A and to B without reading. Because A jumps to B.",
+    "source": "10479bc5"
+  },
+  "levels/L115-die-sprungtabelle/hints/1": {
+    "text": "So in row A, A and B read. A goes to A with a gap, B goes to B with bamboo.",
+    "source": "0bf2f701"
+  },
+  "levels/L115-die-sprungtabelle/hints/2": {
+    "text": "B does not jump. In row B only B reads: to B with bamboo, no state with a gap.",
+    "source": "afd46239"
   },
   "levels/L83-ohne-spruenge/metadata/title": {
     "text": "Without jumps",
     "source": "a43e3142"
   },
   "levels/L83-ohne-spruenge/metadata/description": {
-    "text": "Beside the task stands the automaton from “First gaps, then bamboo”. It has a jump. Build an automaton without a jump that says the same for every word. The guide shows you how.",
-    "source": "3982dd11"
+    "text": "Beside the task is the jump table of “First gaps, then bamboo”. You worked out the table yourself in the last level. Build an automaton without a jump from it. The guide shows you how.",
+    "source": "97652d24"
   },
   "levels/L83-ohne-spruenge/metadata/story": {
     "text": "If A jumps to B, A may do everything B may do.",
@@ -3560,24 +3604,24 @@
     "source": "c70bfb85"
   },
   "levels/L83-ohne-spruenge/guide/steps/0/text": {
-    "text": "Rebuild the given automaton without a jump. Name the first state “A”.",
-    "source": "1c32cb88"
+    "text": "Each row of the jump table becomes a state. Name the first state “A”.",
+    "source": "b6efb418"
   },
   "levels/L83-ohne-spruenge/guide/steps/0/done/name": {
     "text": "A",
     "source": "c40bf6cc"
   },
   "levels/L83-ohne-spruenge/guide/steps/1/text": {
-    "text": "A reads gaps as before. Choose “A” for gap.",
-    "source": "45222909"
+    "text": "Row A, column “With gap”: A. Choose “A” for gap.",
+    "source": "6e2c0362"
   },
   "levels/L83-ohne-spruenge/guide/steps/2/text": {
-    "text": "A says Yes at the end of the word, as in the given automaton.",
-    "source": "6eb1590f"
+    "text": "Row A says yes at the end. Make A a yes state.",
+    "source": "9f67acc2"
   },
   "levels/L83-ohne-spruenge/guide/steps/3/text": {
-    "text": "Now the trick: A jumps to B, so A may do everything B may do. B goes to B with a bamboo. Choose “+ New state” for bamboo in A.",
-    "source": "6bda8e19"
+    "text": "With the jump, B reads the bamboo first. Now A reads it itself. Choose “+ New state” for bamboo in A.",
+    "source": "e3a4bd74"
   },
   "levels/L83-ohne-spruenge/guide/steps/4/text": {
     "text": "Name the new state “B”.",
@@ -3588,20 +3632,20 @@
     "source": "c70bfb85"
   },
   "levels/L83-ohne-spruenge/guide/steps/5/text": {
-    "text": "B reads bamboo as before. Choose “B” for bamboo.",
-    "source": "e8da5fe3"
+    "text": "Row B, column “With bamboo”: B. Choose “B” for bamboo.",
+    "source": "47091eab"
   },
   "levels/L83-ohne-spruenge/guide/steps/6/text": {
-    "text": "B says Yes at the end of the word.",
-    "source": "fa80fd8b"
+    "text": "Row B also says yes at the end.",
+    "source": "94d1832d"
   },
   "levels/L83-ohne-spruenge/guide/steps/7/text": {
     "text": "Test your automaton. It does without a jump.",
     "source": "b5dcbb10"
   },
   "levels/L83-ohne-spruenge/hints/0": {
-    "text": "A jumps to B. So A gets the rule of B for bamboo.",
-    "source": "431b64c0"
+    "text": "The jump table says: row A goes to B with bamboo. So A gets this rule.",
+    "source": "92ebf603"
   },
   "levels/L83-ohne-spruenge/hints/1": {
     "text": "B is a yes state. A already is one.",

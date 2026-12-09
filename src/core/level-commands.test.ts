@@ -40,6 +40,7 @@ import {
   setRequired,
   setRunView,
   setFindAll,
+  setJumpTable,
   setShowRuns,
   setTrap,
   setTryRuns,
@@ -792,6 +793,59 @@ describe('acceptor levels with several runs (PD-079)', () => {
     // Without a given automaton there is no table.
     expect(setGivenTable(strict, true).acceptor).toEqual(strict.acceptor)
     expect(setGiven(table, undefined).acceptor).toEqual(strict.acceptor)
+  })
+
+  // „A springt nach B“: the same automaton with a jump.
+  const jumpy: Automaton = {
+    ...nfa,
+    transitions: [
+      ...nfa.transitions,
+      { id: 'j', from: 'a', to: 'b', conditions: { blossomKind: 'any' }, actions: [] },
+    ],
+  }
+
+  it('„Sprungtabelle“: one row per state, only with jumps; kept while it is possible (PD-098)', () => {
+    const table = setTaskChoice(setNondeterminism(words, 'jumps'), 'stateTable', jumpy)
+    const jumps = setJumpTable(table, true)
+    expect(jumps.task).toEqual({ type: 'stateTable', program: jumpy, table: 'jumps' })
+    expect(validateLevel(jumps).errors).toEqual([])
+    expect(setJumpTable(jumps, false).task).toEqual(table.task)
+    // Choosing the task again keeps it; a program without a jump or a level without jumps drops it.
+    expect(setTaskChoice(jumps, 'stateTable', jumpy).task).toEqual(jumps.task)
+    expect(setTaskProgram(jumps, nfa).task).toEqual({ type: 'stateTable', program: nfa })
+    expect(setNondeterminism(jumps, 'nextStates').task).toEqual({ type: 'stateTable', program: jumpy })
+    expect(setJumpTable(setTaskChoice(words, 'stateTable', nfa), true).task).toEqual({
+      type: 'stateTable',
+      program: nfa,
+    })
+    expect(setJumpTable(words, true)).toBe(words)
+    // Written by hand, the level is checked: jumps at the level and in the program.
+    const mismatches = (l: Level) =>
+      validateLevel(l)
+        .errors.filter((d) => d.code === 'TASK_SPEC_MISMATCH')
+        .map((d) => String(d.params.part))
+    const level = (program: Automaton, nondeterminism: 'jumps' | 'nextStates') =>
+      ({
+        ...jumps,
+        acceptor: { ...jumps.acceptor, nondeterminism },
+        task: { type: 'stateTable', program, table: 'jumps' },
+      }) as Level
+    expect(mismatches(level(nfa, 'jumps'))).toEqual(['table'])
+    expect(mismatches(level(jumpy, 'nextStates'))).toContain('table')
+    const given = (program: Automaton) =>
+      ({ ...strict, acceptor: { ...strict.acceptor, given: program, givenTable: 'jumps' } }) as Level
+    expect(mismatches(given(nfa))).toEqual(['givenTable'])
+    expect(mismatches(given(jumpy))).toEqual([])
+  })
+
+  it('a given automaton with jumps can stand beside the task as its jump table (PD-098)', () => {
+    const given = setGiven(strict, jumpy)
+    const table = setGivenTable(given, 'jumps')
+    expect(table.acceptor?.givenTable).toBe('jumps')
+    expect(validateLevel(table).errors).toEqual([])
+    // Without a jump it is the table of sets.
+    expect(setGiven(table, nfa).acceptor?.givenTable).toBe(true)
+    expect(setGivenTable(setGiven(strict, nfa), 'jumps').acceptor?.givenTable).toBe(true)
   })
 })
 

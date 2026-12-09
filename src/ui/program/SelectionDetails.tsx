@@ -1,6 +1,7 @@
 // Editing panel for the element selected in the graph; uses the same controls as the table. A
 // read-only program or a locked part shows its values as text (PD-034, ADR-096).
 import type { ReactNode } from 'react'
+import { isAcceptor, isJump } from '../../core/automaton'
 import type { Automaton } from '../../core/types'
 import { t } from '../../i18n'
 import type { ProgramEditorStoreApi } from '../../state/hooks'
@@ -139,7 +140,8 @@ export function SelectionDetails({ store, automaton, selection }: Props) {
   const can = {
     conditions: access.rule(rule, 'conditions'),
     actions: access.rule(rule, 'actions'),
-    targets: access.rule(rule, 'targets'),
+    // A jump's target is a change of jumps (PD-096).
+    targets: access.rule(rule, isAcceptor(automaton) && isJump(rule) ? 'jumps' : 'targets'),
   }
   return (
     <section

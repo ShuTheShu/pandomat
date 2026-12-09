@@ -262,7 +262,13 @@ function SetCell({
   )
 }
 
-function CellMark({ mark, wrong }: { readonly mark: 'right' | 'wrong' | 'open'; readonly wrong: string }) {
+export function CellMark({
+  mark,
+  wrong,
+}: {
+  readonly mark: 'right' | 'wrong' | 'open'
+  readonly wrong: string
+}) {
   if (mark === 'open') return null
   return mark === 'right' ? (
     <p className="state-table-mark is-pass">

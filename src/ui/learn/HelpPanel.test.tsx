@@ -641,6 +641,7 @@ describe('„Wie …?“ fits the task of paths 3 and 4 (PD-079, PD-081, PD-083)
     ['L109-mitlaufen-mit-sprung', 'Wie laufe ich mit?', 'levelHelp.readRuns.jumps'],
     ['L112-spruenge-in-der-tabelle', 'Wie fülle ich die Zustandstabelle aus?', 'levelHelp.readRuns.jumps'],
     ['L102-die-zustandstabelle', 'Wie fülle ich die Zustandstabelle aus?', 'levelHelp.stateTable.union'],
+    ['L115-die-sprungtabelle', 'Wie fülle ich die Sprungtabelle aus?', 'levelHelp.jumpTable.reach'],
     ['L87-bambus-dann-luecke', 'Wie lese ich ein Muster?', 'levelHelp.readPattern.end'],
     ['L90-klammern', 'Wie vergleiche ich zwei Muster?', 'levelHelp.comparePatterns.intro'],
     ['L92-nur-bambus-als-muster', 'Wie schreibe ich ein Muster?', 'levelHelp.writePattern.brackets'],

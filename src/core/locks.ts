@@ -1,6 +1,7 @@
 // Edit locks of levels with a start program (PD-034, ADR-096). Locks compare the learner's program
 // with the start program by state and rule ids; editor commands keep ids, so a change of one cell is a
 // change of exactly one id. Renaming states and moving nodes are always allowed.
+import { isAcceptor, isJump } from './automaton'
 import { error, type Diagnostic, type DiagnosticTarget } from './diagnostics'
 import {
   SENSORS,
@@ -61,24 +62,29 @@ export function programChanges(start: Automaton, current: Automaton): ProgramCha
     changes.push({ kind: 'targets', target: { kind: 'automaton' } })
   const startRules = new Map(start.transitions.map((t) => [t.id, t]))
   const currentRules = new Map(current.transitions.map((t) => [t.id, t]))
+  // An acceptor's jump is a kind of change of its own (PD-096): a level may allow only jumps.
+  const acceptor = isAcceptor(start) || isAcceptor(current)
+  const jumpRule = (t: Transition) => acceptor && isJump(t)
   for (const t of current.transitions)
-    if (!startRules.has(t.id)) changes.push({ kind: 'addRules', target: { kind: 'transition', id: t.id } })
+    if (!startRules.has(t.id))
+      changes.push({ kind: jumpRule(t) ? 'jumps' : 'addRules', target: { kind: 'transition', id: t.id } })
   for (const t of start.transitions) {
     const now = currentRules.get(t.id)
     const target = { kind: 'transition', id: t.id } as const
+    const jump = jumpRule(t)
     if (now === undefined) {
-      changes.push({ kind: 'removeRules', target })
+      changes.push({ kind: jump ? 'jumps' : 'removeRules', target })
       continue
     }
     // A rule that moved to another state is a different rule: one change, nothing more.
     if (now.from !== t.from) {
-      changes.push({ kind: 'removeRules', target })
+      changes.push({ kind: jump ? 'jumps' : 'removeRules', target })
       continue
     }
     if (!sameConditions(t, now, commonSensors(start, current, t.from)))
       changes.push({ kind: 'conditions', target })
     if (!sameList(t.actions, now.actions)) changes.push({ kind: 'actions', target })
-    if (t.to !== now.to) changes.push({ kind: 'targets', target })
+    if (t.to !== now.to) changes.push({ kind: jump && jumpRule(now) ? 'jumps' : 'targets', target })
   }
   return changes
 }

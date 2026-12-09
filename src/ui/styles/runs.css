@@ -178,3 +178,26 @@
 .follow-own-row td {
   font-weight: 700;
 }
+
+/* „Lauf finden“ as a table (PD-097): the cell to fill next shows „?“; the choices sit below. */
+.find-run-card .follow-table td.follow-open {
+  min-width: 2.5rem;
+  text-align: center;
+}
+
+.find-run-choice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.find-run-choice legend {
+  font-weight: 700;
+}
+
+.find-run-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
