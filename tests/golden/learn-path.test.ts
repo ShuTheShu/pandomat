@@ -144,9 +144,9 @@ describe('four learning paths (PD-078, PD-079, PD-081)', () => {
     // right after following the runs. PD-092 lets the learner follow and play a jump before building
     // one, and adds a smaller step and a state table to removing jumps. PD-094 derives the table of
     // each conversion in a level of its own before building from it, PD-098 the jump table before
-    // removing the first jump.
+    // removing the first jump. PD-100 adds two puzzles about where jumps lead.
     expect(levelsOfPath(PATH_3, true)).toHaveLength(31)
-    expect(levelsOfPath(PATH_3)).toHaveLength(37)
+    expect(levelsOfPath(PATH_3)).toHaveLength(39)
     expect(levelsOfPath(PATH_3, true).slice(0, 10)).toEqual([
       'L103-mitlaufen',
       'L104-die-tabelle-eines-automaten',
@@ -173,8 +173,10 @@ describe('four learning paths (PD-078, PD-079, PD-081)', () => {
       'L109-mitlaufen-mit-sprung',
       'L78-erst-luecken-dann-bambus',
       'L79-entweder-oder',
+      'L123-vorn-und-hinten-abschneiden',
       'L110-wo-springt-der-lauf',
       'L80-erst-das-eine-dann-das-andere',
+      'L124-es-darf-etwas-fehlen',
       'L81-immer-wieder-von-vorn',
     ])
     expect(chapter('spruenge-entfernen')).toEqual([

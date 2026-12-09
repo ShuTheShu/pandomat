@@ -318,6 +318,157 @@
     {
       "format": "pandomat-level",
       "schemaVersion": 1,
+      "id": "L116-bonsais-einparken",
+      "revision": 1,
+      "metadata": {
+        "title": "Bonsais einparken",
+        "description": "Zwei Bonsais sollen auf die zwei Bambusse. Schiebe jeden Bonsai auf einen Bambus. Felsen kannst du nicht schieben. Zwei Bonsais hintereinander auch nicht. Stehen beide Bonsais auf einem Bambus, drücke „Fertig“.",
+        "difficulty": 0,
+        "story": "Meine Bonsais wollen auf den Bambus. Das wird knifflig!",
+        "author": "Pandomat",
+        "tags": ["direkt", "bonsai", "torus", "knobel"]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptgarten",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 7,
+            "height": 5,
+            "topology": "torus",
+            "panda": {
+              "x": 3,
+              "y": 2,
+              "direction": "west"
+            },
+            "rocks": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 1,
+                "y": 0
+              },
+              {
+                "x": 2,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 0
+              },
+              {
+                "x": 4,
+                "y": 0
+              },
+              {
+                "x": 5,
+                "y": 0
+              },
+              {
+                "x": 6,
+                "y": 0
+              },
+              {
+                "x": 0,
+                "y": 1
+              },
+              {
+                "x": 6,
+                "y": 1
+              },
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 6,
+                "y": 2
+              },
+              {
+                "x": 0,
+                "y": 4
+              },
+              {
+                "x": 1,
+                "y": 4
+              },
+              {
+                "x": 2,
+                "y": 4
+              },
+              {
+                "x": 3,
+                "y": 4
+              },
+              {
+                "x": 4,
+                "y": 4
+              },
+              {
+                "x": 5,
+                "y": 4
+              },
+              {
+                "x": 6,
+                "y": 4
+              }
+            ],
+            "bonsais": [
+              {
+                "x": 1,
+                "y": 2
+              },
+              {
+                "x": 5,
+                "y": 2
+              }
+            ],
+            "blossoms": [
+              {
+                "x": 1,
+                "y": 3
+              },
+              {
+                "x": 4,
+                "y": 3
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "bonsaiAt",
+                "x": 1,
+                "y": 3
+              },
+              {
+                "type": "bonsaiAt",
+                "x": 4,
+                "y": 3
+              }
+            ]
+          },
+          "maxSteps": 30
+        }
+      ],
+      "hints": [
+        "Schiebst du den rechten Bonsai nach oben, steckt er fest. Er muss nach unten und dann auf den Bambus links neben ihm.",
+        "Links und rechts ist eine Tür in den Felsen. Über den Rand führt ein Weg von einer Tür zur anderen.",
+        "Schiebe den linken Bonsai erst zum Schluss. Sonst steht er dir im Weg."
+      ],
+      "mode": "direct"
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
       "id": "L04-bluete-ablegen",
       "revision": 2,
       "metadata": {
@@ -3800,6 +3951,174 @@
     {
       "format": "pandomat-level",
       "schemaVersion": 1,
+      "id": "L117-unter-welchem-bonsai",
+      "revision": 1,
+      "metadata": {
+        "title": "Unter welchem Bonsai?",
+        "description": "In gerader Linie vor dir stehen mehrere Bonsais. Unter einem von ihnen ist ein Bambus versteckt. Finde ihn, ernte ihn und halte an. Neben den Bonsais ist auf beiden Seiten Platz. Wie viele Bonsais es sind und unter welchem der Bambus liegt, ist in jedem Testgarten anders.",
+        "difficulty": 3,
+        "story": "Unter welchem Bonsai liegt mein Bambus? Ich schaue unter jeden!",
+        "author": "Pandomat",
+        "tags": ["sensoren", "bonsai", "knobel"]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptgarten",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 13,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [],
+            "bonsais": [
+              {
+                "x": 3,
+                "y": 1
+              },
+              {
+                "x": 6,
+                "y": 1
+              },
+              {
+                "x": 9,
+                "y": 1
+              }
+            ],
+            "blossoms": [
+              {
+                "x": 6,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              }
+            ]
+          },
+          "maxSteps": 60
+        },
+        {
+          "id": "variant-1",
+          "name": "Testgarten 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 16,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [],
+            "bonsais": [
+              {
+                "x": 3,
+                "y": 1
+              },
+              {
+                "x": 6,
+                "y": 1
+              },
+              {
+                "x": 9,
+                "y": 1
+              },
+              {
+                "x": 12,
+                "y": 1
+              }
+            ],
+            "blossoms": [
+              {
+                "x": 12,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              }
+            ]
+          },
+          "maxSteps": 60
+        },
+        {
+          "id": "variant-2",
+          "name": "Testgarten 3",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 9,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [],
+            "bonsais": [
+              {
+                "x": 3,
+                "y": 1
+              },
+              {
+                "x": 6,
+                "y": 1
+              }
+            ],
+            "blossoms": [
+              {
+                "x": 3,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              }
+            ]
+          },
+          "maxSteps": 60
+        }
+      ],
+      "hints": [
+        "Schiebst du einen Bonsai ein Feld weiter, stehst du dort, wo er stand. Dann sagt „Auf Bambus“, ob dort etwas liegt.",
+        "Schiebst du immer weiter, stößt der Bonsai an den nächsten. Geh nach dem Nachschauen außen um ihn herum.",
+        "Ein zweiter Zustand merkt sich: Ich habe gerade geschoben und schaue jetzt nach."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
       "id": "L07-durch-die-luecke",
       "revision": 1,
       "metadata": {
@@ -4130,6 +4449,244 @@
       "locks": {
         "editable": ["sensors", "addRules", "removeRules", "conditions", "actions", "targets"]
       }
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "id": "L118-die-falsche-luecke",
+      "revision": 1,
+      "metadata": {
+        "title": "Die falsche Lücke",
+        "description": "Links neben dir verläuft wieder eine Felsenreihe mit genau einer Lücke. Aber in der Reihe stehen auch Bonsais. Hinter jedem Bonsai steht ein Felsen. Gehe durch die echte Lücke. Gehe dann geradeaus weiter, bis direkt vor dir ein Felsen steht. Halte dort an.",
+        "difficulty": 3,
+        "story": "Eine Lücke? Oder nur ein Bonsai? Da muss ich genau hinschauen.",
+        "author": "Pandomat",
+        "tags": ["sensoren", "bonsai", "knobel"]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptgarten",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 7,
+            "height": 5,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 3,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 4,
+                "y": 0
+              },
+              {
+                "x": 2,
+                "y": 1
+              },
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 1,
+                "y": 2
+              },
+              {
+                "x": 3,
+                "y": 2
+              },
+              {
+                "x": 5,
+                "y": 2
+              },
+              {
+                "x": 6,
+                "y": 2
+              }
+            ],
+            "bonsais": [
+              {
+                "x": 2,
+                "y": 2
+              }
+            ],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 4,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 80
+        },
+        {
+          "id": "variant-1",
+          "name": "Testgarten 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 9,
+            "height": 5,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 3,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 6,
+                "y": 0
+              },
+              {
+                "x": 2,
+                "y": 1
+              },
+              {
+                "x": 3,
+                "y": 1
+              },
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 1,
+                "y": 2
+              },
+              {
+                "x": 4,
+                "y": 2
+              },
+              {
+                "x": 5,
+                "y": 2
+              },
+              {
+                "x": 7,
+                "y": 2
+              },
+              {
+                "x": 8,
+                "y": 2
+              }
+            ],
+            "bonsais": [
+              {
+                "x": 2,
+                "y": 2
+              },
+              {
+                "x": 3,
+                "y": 2
+              }
+            ],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 6,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 80
+        },
+        {
+          "id": "variant-2",
+          "name": "Testgarten 3",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 8,
+            "height": 5,
+            "topology": "torus",
+            "panda": {
+              "x": 0,
+              "y": 3,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 1,
+                "y": 0
+              },
+              {
+                "x": 5,
+                "y": 1
+              },
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 2,
+                "y": 2
+              },
+              {
+                "x": 3,
+                "y": 2
+              },
+              {
+                "x": 4,
+                "y": 2
+              },
+              {
+                "x": 6,
+                "y": 2
+              },
+              {
+                "x": 7,
+                "y": 2
+              }
+            ],
+            "bonsais": [
+              {
+                "x": 5,
+                "y": 2
+              }
+            ],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 80
+        }
+      ],
+      "hints": [
+        "Ein Bonsai ist kein Felsen. Neben einem Bonsai sagt „Felsen links“ darum „nein“.",
+        "Dreh dich bei jedem „nein“ nach links und schau nach. Mit „Bonsai vorne“ erkennst du die falsche Lücke.",
+        "Steht ein Bonsai vor dir, drehst du dich zurück und gehst weiter. Sonst gehst du hindurch."
+      ]
     },
     {
       "format": "pandomat-level",
@@ -5463,6 +6020,326 @@
         "Wie findest du dein Startfeld wieder? Ein Merkzeichen hilft.",
         "Pflanze am Start einen Bambus. Auf dem Rückweg hältst du auf ihm an und erntest ihn wieder.",
         "Drei Zustände: „Merkzeichen pflanzen“, „hin“ und „zurück“. Am Felsen drehst du dich in einer Regel zweimal."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "id": "L119-bonsai-weltreise",
+      "revision": 1,
+      "metadata": {
+        "title": "Bonsai-Weltreise",
+        "description": "Du stehst in einem Gang zwischen zwei Felsenreihen. Direkt vor dir steht ein Bonsai auf einem Bambus. Der Gang führt einmal rundherum. Schiebe den Bonsai einmal rundherum, bis er wieder auf seinem Bambus steht. Halte dann an. Die Testgärten sind verschieden breit.",
+        "difficulty": 3,
+        "story": "Mein Bonsai will die Welt sehen. Aber woran merke ich, dass er wieder zu Hause ist?",
+        "author": "Pandomat",
+        "tags": ["zustaende", "bonsai", "torus", "knobel"]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptgarten",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 6,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 1,
+                "y": 0
+              },
+              {
+                "x": 2,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 0
+              },
+              {
+                "x": 4,
+                "y": 0
+              },
+              {
+                "x": 5,
+                "y": 0
+              },
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 1,
+                "y": 2
+              },
+              {
+                "x": 2,
+                "y": 2
+              },
+              {
+                "x": 3,
+                "y": 2
+              },
+              {
+                "x": 4,
+                "y": 2
+              },
+              {
+                "x": 5,
+                "y": 2
+              }
+            ],
+            "bonsais": [
+              {
+                "x": 2,
+                "y": 1
+              }
+            ],
+            "blossoms": [
+              {
+                "x": 2,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "bonsaiAt",
+                "x": 2,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 2,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 40
+        },
+        {
+          "id": "variant-1",
+          "name": "Testgarten 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 9,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 5,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 1,
+                "y": 0
+              },
+              {
+                "x": 2,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 0
+              },
+              {
+                "x": 4,
+                "y": 0
+              },
+              {
+                "x": 5,
+                "y": 0
+              },
+              {
+                "x": 6,
+                "y": 0
+              },
+              {
+                "x": 7,
+                "y": 0
+              },
+              {
+                "x": 8,
+                "y": 0
+              },
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 1,
+                "y": 2
+              },
+              {
+                "x": 2,
+                "y": 2
+              },
+              {
+                "x": 3,
+                "y": 2
+              },
+              {
+                "x": 4,
+                "y": 2
+              },
+              {
+                "x": 5,
+                "y": 2
+              },
+              {
+                "x": 6,
+                "y": 2
+              },
+              {
+                "x": 7,
+                "y": 2
+              },
+              {
+                "x": 8,
+                "y": 2
+              }
+            ],
+            "bonsais": [
+              {
+                "x": 6,
+                "y": 1
+              }
+            ],
+            "blossoms": [
+              {
+                "x": 6,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "bonsaiAt",
+                "x": 6,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 6,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 40
+        },
+        {
+          "id": "variant-2",
+          "name": "Testgarten 3",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 4,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 3,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 1,
+                "y": 0
+              },
+              {
+                "x": 2,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 0
+              },
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 1,
+                "y": 2
+              },
+              {
+                "x": 2,
+                "y": 2
+              },
+              {
+                "x": 3,
+                "y": 2
+              }
+            ],
+            "bonsais": [
+              {
+                "x": 0,
+                "y": 1
+              }
+            ],
+            "blossoms": [
+              {
+                "x": 0,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "bonsaiAt",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "type": "blossomAt",
+                "x": 0,
+                "y": 1
+              }
+            ]
+          },
+          "maxSteps": 40
+        }
+      ],
+      "hints": [
+        "Am Ende stehst du hinter dem Bonsai. Den Bambus unter ihm spürst du dann nicht.",
+        "Pflanze am Anfang einen Bambus als Merkzeichen. Dort stehst du, wenn der Bonsai wieder zu Hause ist.",
+        "Gleich nach dem ersten Schritt stehst du auf dem Bambus des Bonsais. Geh erst darüber hinweg."
       ]
     },
     {
@@ -9302,6 +10179,257 @@
     {
       "format": "pandomat-level",
       "schemaVersion": 1,
+      "id": "L120-hin-und-her-mit-zwei-zustaenden",
+      "revision": 1,
+      "metadata": {
+        "title": "Hin und her mit zwei Zuständen",
+        "description": "Wie in „Hin und her in Einzelschritten“: Gehe bis zum Felsen vor dir. Drehe dich um und gehe zurück bis zum anderen Felsen. Halte dort an. Jede Regel darf nur eine Aktion haben. Diesmal hast du nur zwei Zustände.",
+        "difficulty": 4,
+        "story": "Hin, umdrehen und zurück mit nur zwei Zuständen? Da muss ich mich gut umschauen.",
+        "author": "Pandomat",
+        "tags": ["eine-aktion", "knobel"]
+      },
+      "maxActionsPerRule": 1,
+      "maxStates": 2,
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptgarten",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 8,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 2,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 1,
+                "y": 0
+              },
+              {
+                "x": 2,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 0
+              },
+              {
+                "x": 4,
+                "y": 0
+              },
+              {
+                "x": 5,
+                "y": 0
+              },
+              {
+                "x": 6,
+                "y": 0
+              },
+              {
+                "x": 7,
+                "y": 0
+              },
+              {
+                "x": 0,
+                "y": 1
+              },
+              {
+                "x": 6,
+                "y": 1
+              },
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 1,
+                "y": 2
+              },
+              {
+                "x": 2,
+                "y": 2
+              },
+              {
+                "x": 3,
+                "y": 2
+              },
+              {
+                "x": 4,
+                "y": 2
+              },
+              {
+                "x": 5,
+                "y": 2
+              },
+              {
+                "x": 6,
+                "y": 2
+              },
+              {
+                "x": 7,
+                "y": 2
+              }
+            ],
+            "bonsais": [],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "type": "pandaFacing",
+                "direction": "west"
+              }
+            ]
+          },
+          "maxSteps": 60
+        },
+        {
+          "id": "variant-1",
+          "name": "Testgarten 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 9,
+            "height": 3,
+            "topology": "torus",
+            "panda": {
+              "x": 5,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 1,
+                "y": 0
+              },
+              {
+                "x": 2,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 0
+              },
+              {
+                "x": 4,
+                "y": 0
+              },
+              {
+                "x": 5,
+                "y": 0
+              },
+              {
+                "x": 6,
+                "y": 0
+              },
+              {
+                "x": 7,
+                "y": 0
+              },
+              {
+                "x": 8,
+                "y": 0
+              },
+              {
+                "x": 1,
+                "y": 1
+              },
+              {
+                "x": 8,
+                "y": 1
+              },
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 1,
+                "y": 2
+              },
+              {
+                "x": 2,
+                "y": 2
+              },
+              {
+                "x": 3,
+                "y": 2
+              },
+              {
+                "x": 4,
+                "y": 2
+              },
+              {
+                "x": 5,
+                "y": 2
+              },
+              {
+                "x": 6,
+                "y": 2
+              },
+              {
+                "x": 7,
+                "y": 2
+              },
+              {
+                "x": 8,
+                "y": 2
+              }
+            ],
+            "bonsais": [],
+            "blossoms": []
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "pandaAt",
+                "x": 2,
+                "y": 1
+              },
+              {
+                "type": "pandaFacing",
+                "direction": "west"
+              }
+            ]
+          },
+          "maxSteps": 60
+        }
+      ],
+      "hints": [
+        "Der zweite Zustand dreht dich und bringt dich zurück. Er muss erkennen, wann er fertig ist.",
+        "Schau dich um: Nach der ersten Drehung ist links von dir der freie Gang. Am Ende ist links von dir die Felsenwand.",
+        "Nutze im zweiten Zustand „Felsen vorne“ und „Felsen links“ zusammen."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
       "id": "L53-umweg-einzeln",
       "revision": 1,
       "metadata": {
@@ -10809,6 +11937,108 @@
     {
       "format": "pandomat-level",
       "schemaVersion": 1,
+      "id": "L121-keine-einsame-luecke",
+      "revision": 1,
+      "metadata": {
+        "title": "Keine einsame Lücke",
+        "description": "Dein Automat sagt Nein, wenn irgendwo „Bambus, Lücke, Bambus“ hintereinander steht. Sonst sagt er Ja. Zwei Lücken zwischen zwei Bambussen sind erlaubt.",
+        "difficulty": 4,
+        "story": "Eine einzelne Lücke zwischen zwei Bambussen? Die sieht so einsam aus.",
+        "author": "Pandomat",
+        "tags": ["woerter", "knobel"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "words": [
+          {
+            "id": "w1",
+            "word": [],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": ["pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w3",
+            "word": ["none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w4",
+            "word": ["pink", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w5",
+            "word": ["none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w6",
+            "word": ["pink", "none", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w7",
+            "word": ["pink", "pink", "none", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w8",
+            "word": ["pink", "none", "none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w9",
+            "word": ["pink", "none", "pink", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w10",
+            "word": ["none", "pink", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w11",
+            "word": ["none", "pink", "none", "pink", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w12",
+            "word": ["pink", "pink", "none", "none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w13",
+            "word": ["none", "pink", "pink", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w14",
+            "word": ["pink", "none", "none", "pink", "none", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w15",
+            "word": ["pink", "pink", "none", "none"],
+            "expected": "accept"
+          }
+        ]
+      },
+      "hints": [
+        "Merk dir, was zuletzt kam: ein Bambus, oder ein Bambus und dann eine Lücke.",
+        "Nach „Bambus, Lücke“ entscheidet das nächste Zeichen. Bambus heißt Nein. Nach einer zweiten Lücke geht es von vorn los.",
+        "Du brauchst drei Zustände, und alle sagen am Ende Ja."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
       "id": "L42-nur-die-weissen",
       "revision": 1,
       "metadata": {
@@ -11145,6 +12375,243 @@
     {
       "format": "pandomat-level",
       "schemaVersion": 1,
+      "id": "L125-die-goldene-spur",
+      "revision": 1,
+      "metadata": {
+        "title": "Die goldene Spur",
+        "description": "Eine Spur aus goldenen Bambussen führt durch den Garten. Du stehst auf ihrem Anfang und schaust in ihre Richtung. Folge der Spur und ernte jeden goldenen Bambus. Die grünen Bambusse bleiben stehen. Die Spur geht geradeaus oder biegt ab, aber sie teilt sich nie. Kommt kein goldener Bambus mehr, halte an.",
+        "difficulty": 5,
+        "story": "Eine goldene Spur! Aber ich spüre nur, worauf ich gerade stehe.",
+        "author": "Pandomat",
+        "tags": ["bluetensorten", "knobel"]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptgarten",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 8,
+            "height": 6,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 1,
+                "y": 1,
+                "kind": "white"
+              },
+              {
+                "x": 2,
+                "y": 1,
+                "kind": "white"
+              },
+              {
+                "x": 3,
+                "y": 1,
+                "kind": "white"
+              },
+              {
+                "x": 3,
+                "y": 2,
+                "kind": "white"
+              },
+              {
+                "x": 3,
+                "y": 3,
+                "kind": "white"
+              },
+              {
+                "x": 4,
+                "y": 3,
+                "kind": "white"
+              },
+              {
+                "x": 5,
+                "y": 3,
+                "kind": "white"
+              },
+              {
+                "x": 5,
+                "y": 2,
+                "kind": "white"
+              },
+              {
+                "x": 5,
+                "y": 1,
+                "kind": "white"
+              },
+              {
+                "x": 4,
+                "y": 1
+              },
+              {
+                "x": 3,
+                "y": 4
+              },
+              {
+                "x": 6,
+                "y": 3
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining",
+                "kind": "white"
+              },
+              {
+                "type": "blossomAt",
+                "x": 4,
+                "y": 1,
+                "kind": "pink"
+              },
+              {
+                "type": "blossomAt",
+                "x": 3,
+                "y": 4,
+                "kind": "pink"
+              },
+              {
+                "type": "blossomAt",
+                "x": 6,
+                "y": 3,
+                "kind": "pink"
+              }
+            ]
+          },
+          "maxSteps": 100
+        },
+        {
+          "id": "variant-1",
+          "name": "Testgarten 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 6,
+            "height": 5,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 3,
+              "direction": "north"
+            },
+            "rocks": [],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 1,
+                "y": 3,
+                "kind": "white"
+              },
+              {
+                "x": 1,
+                "y": 2,
+                "kind": "white"
+              },
+              {
+                "x": 1,
+                "y": 1,
+                "kind": "white"
+              },
+              {
+                "x": 2,
+                "y": 1,
+                "kind": "white"
+              },
+              {
+                "x": 3,
+                "y": 1,
+                "kind": "white"
+              },
+              {
+                "x": 3,
+                "y": 2,
+                "kind": "white"
+              },
+              {
+                "x": 3,
+                "y": 3,
+                "kind": "white"
+              },
+              {
+                "x": 1,
+                "y": 0
+              },
+              {
+                "x": 4,
+                "y": 1
+              },
+              {
+                "x": 3,
+                "y": 0
+              },
+              {
+                "x": 4,
+                "y": 3
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining",
+                "kind": "white"
+              },
+              {
+                "type": "blossomAt",
+                "x": 1,
+                "y": 0,
+                "kind": "pink"
+              },
+              {
+                "type": "blossomAt",
+                "x": 4,
+                "y": 1,
+                "kind": "pink"
+              },
+              {
+                "type": "blossomAt",
+                "x": 3,
+                "y": 0,
+                "kind": "pink"
+              },
+              {
+                "type": "blossomAt",
+                "x": 4,
+                "y": 3,
+                "kind": "pink"
+              }
+            ]
+          },
+          "maxSteps": 100
+        }
+      ],
+      "hints": [
+        "Du spürst nur, worauf du stehst. Also probierst du: einen Schritt vor, und ist dort kein goldener Bambus, wieder zurück.",
+        "Probier erst geradeaus, dann links, dann rechts. Jeder Versuch ist ein eigener Zustand.",
+        "Ist auch rechts kein goldener Bambus, ist die Spur zu Ende."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
       "id": "L43-eine-weisse-dabei",
       "revision": 1,
       "metadata": {
@@ -11314,6 +12781,128 @@
         "Merke dir: Habe ich schon einen goldenen Bambus gesehen?",
         "Zwei Ja-Zustände: „vor Golden“ und „nach Golden“.",
         "In „nach Golden“ gibt es keine Regel für grün. Das bedeutet still Nein."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "id": "L126-immer-im-kreis",
+      "revision": 1,
+      "metadata": {
+        "title": "Immer im Kreis",
+        "description": "In diesem Beet geht es im Kreis: Nach Grün kommt Golden, nach Golden eine Lücke, nach einer Lücke wieder Grün. Dein Automat sagt Ja, wenn das ganze Beet so aussieht. Anfangen und aufhören darf es an jeder Stelle des Kreises.",
+        "difficulty": 3,
+        "story": "Grün, golden, Lücke – und wieder von vorn. Mein Beet dreht sich im Kreis!",
+        "author": "Pandomat",
+        "tags": ["bluetensorten", "knobel"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink", "white"],
+        "stage": "classic",
+        "words": [
+          {
+            "id": "w1",
+            "word": [],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": ["pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w3",
+            "word": ["white"],
+            "expected": "accept"
+          },
+          {
+            "id": "w4",
+            "word": ["none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w5",
+            "word": ["pink", "white"],
+            "expected": "accept"
+          },
+          {
+            "id": "w6",
+            "word": ["white", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w7",
+            "word": ["none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w8",
+            "word": ["pink", "white", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w9",
+            "word": ["pink", "white", "none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w10",
+            "word": ["white", "none", "pink", "white", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w11",
+            "word": ["none", "pink", "white", "none", "pink", "white"],
+            "expected": "accept"
+          },
+          {
+            "id": "w12",
+            "word": ["pink", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w13",
+            "word": ["pink", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w14",
+            "word": ["white", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w15",
+            "word": ["none", "white"],
+            "expected": "reject"
+          },
+          {
+            "id": "w16",
+            "word": ["pink", "white", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w17",
+            "word": ["pink", "white", "none", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w18",
+            "word": ["none", "pink", "white", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w19",
+            "word": ["white", "none", "pink", "none"],
+            "expected": "reject"
+          }
+        ]
+      },
+      "hints": [
+        "Merk dir, was zuletzt kam. Davon hängt ab, was als Nächstes kommen darf.",
+        "Für jedes Zeichen gibt es einen Zustand: „nach Grün“, „nach Golden“ und „nach Lücke“. Jeder hat nur eine Regel.",
+        "Der Anfang darf alles lesen. Alle Zustände sagen am Ende Ja."
       ]
     },
     {
@@ -11493,6 +13082,322 @@
         "Du musst dir zwei Dinge merken: grün gerade oder ungerade, und golden gerade oder ungerade.",
         "Das ergibt vier Zustände, zum Beispiel „grün gerade, golden gerade“.",
         "Grün wechselt nur das erste, golden nur das zweite. Lücken ändern nichts."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "id": "L122-goldene-punkte",
+      "revision": 1,
+      "metadata": {
+        "title": "Goldene Punkte",
+        "description": "Jeder grüne Bambus bringt einen Punkt, jeder goldene Bambus zwei Punkte. Lücken bringen nichts. Dein Automat sagt Ja, wenn die Punkte in der Dreierreihe liegen: 0, 3, 6, 9 und so weiter.",
+        "difficulty": 4,
+        "story": "Ich sammle Punkte. Bei 3, 6 oder 9 Punkten bekomme ich eine Belohnung!",
+        "author": "Pandomat",
+        "tags": ["bluetensorten", "zaehlen", "knobel"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink", "white"],
+        "stage": "classic",
+        "words": [
+          {
+            "id": "w1",
+            "word": [],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": ["none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w3",
+            "word": ["pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w4",
+            "word": ["white"],
+            "expected": "reject"
+          },
+          {
+            "id": "w5",
+            "word": ["pink", "pink", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w6",
+            "word": ["pink", "white"],
+            "expected": "accept"
+          },
+          {
+            "id": "w7",
+            "word": ["white", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w8",
+            "word": ["white", "white"],
+            "expected": "reject"
+          },
+          {
+            "id": "w9",
+            "word": ["white", "white", "white"],
+            "expected": "accept"
+          },
+          {
+            "id": "w10",
+            "word": ["pink", "pink", "white"],
+            "expected": "reject"
+          },
+          {
+            "id": "w11",
+            "word": ["pink", "white", "white"],
+            "expected": "reject"
+          },
+          {
+            "id": "w12",
+            "word": ["white", "pink", "white", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w13",
+            "word": ["pink", "none", "white"],
+            "expected": "accept"
+          },
+          {
+            "id": "w14",
+            "word": ["pink", "pink", "pink", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w15",
+            "word": ["white", "none", "white", "none", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w16",
+            "word": ["pink", "pink", "white", "pink", "pink"],
+            "expected": "accept"
+          }
+        ]
+      },
+      "hints": [
+        "Bei 3 Punkten ist es wie bei 0 Punkten. Bei 4 Punkten ist es wie bei 1 Punkt.",
+        "Drei Zustände reichen: „0“, „1“ und „2“. Ein grüner Bambus geht einen Zustand weiter.",
+        "Ein goldener Bambus geht zwei Zustände weiter. Von „2“ kommst du so zu „1“."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "id": "L127-gold-zwischen-gruen",
+      "revision": 1,
+      "metadata": {
+        "title": "Gold zwischen Grün",
+        "description": "Goldene Bambusse sind schüchtern. Dein Automat sagt Ja, wenn jeder goldene Bambus direkt zwischen zwei grünen steht. Direkt davor und direkt danach muss also ein grüner Bambus wachsen.",
+        "difficulty": 4,
+        "story": "Allein traut sich ein goldener Bambus nicht. Er braucht links und rechts einen grünen.",
+        "author": "Pandomat",
+        "tags": ["bluetensorten", "knobel"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink", "white"],
+        "stage": "classic",
+        "words": [
+          {
+            "id": "w1",
+            "word": [],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": ["pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w3",
+            "word": ["none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w4",
+            "word": ["white"],
+            "expected": "reject"
+          },
+          {
+            "id": "w5",
+            "word": ["pink", "white"],
+            "expected": "reject"
+          },
+          {
+            "id": "w6",
+            "word": ["white", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w7",
+            "word": ["pink", "white", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w8",
+            "word": ["pink", "white", "pink", "white", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w9",
+            "word": ["pink", "white", "white", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w10",
+            "word": ["pink", "none", "white", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w11",
+            "word": ["pink", "white", "none", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w12",
+            "word": ["none", "pink", "white", "pink", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w13",
+            "word": ["pink", "pink", "white", "pink", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w14",
+            "word": ["pink", "white", "pink", "none", "white"],
+            "expected": "reject"
+          },
+          {
+            "id": "w15",
+            "word": ["pink", "pink", "none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w16",
+            "word": ["pink", "white", "pink", "white"],
+            "expected": "reject"
+          }
+        ]
+      },
+      "hints": [
+        "Ein goldener Bambus darf nur direkt nach einem grünen kommen.",
+        "Nach einem goldenen Bambus muss sofort ein grüner kommen. Bis dahin ist die Antwort Nein.",
+        "Drei Zustände reichen: „sonst“, „nach Grün“ und „nach Golden“. Nur „nach Golden“ sagt am Ende Nein."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "id": "L128-der-farbrahmen",
+      "revision": 1,
+      "metadata": {
+        "title": "Der Farbrahmen",
+        "description": "Dein Automat sagt Ja, wenn der erste und der letzte Bambus dieselbe Farbe haben. Lücken zählen nicht. Wächst nur ein Bambus, ist er erster und letzter zugleich. Ohne Bambus sagt er Ja.",
+        "difficulty": 4,
+        "story": "Mein Beet ist wie ein Bilderrahmen: vorn und hinten dieselbe Farbe.",
+        "author": "Pandomat",
+        "tags": ["bluetensorten", "knobel"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink", "white"],
+        "stage": "classic",
+        "words": [
+          {
+            "id": "w1",
+            "word": [],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": ["none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w3",
+            "word": ["pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w4",
+            "word": ["white"],
+            "expected": "accept"
+          },
+          {
+            "id": "w5",
+            "word": ["pink", "white"],
+            "expected": "reject"
+          },
+          {
+            "id": "w6",
+            "word": ["pink", "none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w7",
+            "word": ["white", "pink", "white"],
+            "expected": "accept"
+          },
+          {
+            "id": "w8",
+            "word": ["white", "pink", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w9",
+            "word": ["pink", "white", "white", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w10",
+            "word": ["none", "pink", "white", "none", "white", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w11",
+            "word": ["none", "white", "pink", "pink", "white"],
+            "expected": "accept"
+          },
+          {
+            "id": "w12",
+            "word": ["pink", "pink", "pink", "white"],
+            "expected": "reject"
+          },
+          {
+            "id": "w13",
+            "word": ["white", "none", "none", "white"],
+            "expected": "accept"
+          },
+          {
+            "id": "w14",
+            "word": ["white", "pink", "white", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w15",
+            "word": ["none", "none", "pink", "none"],
+            "expected": "accept"
+          }
+        ]
+      },
+      "hints": [
+        "Merk dir die Farbe des ersten Bambus. Die ändert sich nie mehr.",
+        "Merk dir außerdem die Farbe des letzten Bambus bisher. Lücken ändern nichts.",
+        "Fünf Zustände reichen: „Anfang“, „grün … grün“, „grün … golden“, „golden … golden“ und „golden … grün“."
       ]
     },
     {
@@ -15269,6 +17174,159 @@
     {
       "format": "pandomat-level",
       "schemaVersion": 1,
+      "id": "L123-vorn-und-hinten-abschneiden",
+      "revision": 1,
+      "metadata": {
+        "title": "Vorn und hinten abschneiden",
+        "description": "Im Programm steht ein Automat für „Bambus, Lücke, Bambus“. Jetzt soll er auch Ja sagen, wenn vorn oder hinten etwas fehlt. Zum Beispiel bei „Lücke, Bambus“. In der Mitte darf nichts fehlen: Bei „Bambus, Bambus“ sagt er Nein. Ergänze nur Sprünge.",
+        "difficulty": 4,
+        "story": "Ich schneide vorn und hinten ein Stück ab. Was übrig bleibt, gehört dazu.",
+        "author": "Pandomat",
+        "tags": ["spruenge", "knobeln"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "nondeterminism": "jumps",
+        "words": [
+          {
+            "id": "w1",
+            "word": ["pink", "none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": [],
+            "expected": "accept"
+          },
+          {
+            "id": "w3",
+            "word": ["pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w4",
+            "word": ["none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w5",
+            "word": ["pink", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w6",
+            "word": ["none", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w7",
+            "word": ["pink", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w8",
+            "word": ["none", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w9",
+            "word": ["none", "pink", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w10",
+            "word": ["pink", "none", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w11",
+            "word": ["pink", "none", "pink", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w12",
+            "word": ["none", "none", "pink"],
+            "expected": "reject"
+          }
+        ]
+      },
+      "start": {
+        "purpose": "complete",
+        "automaton": {
+          "kind": "acceptor",
+          "startStateId": "A",
+          "states": [
+            {
+              "id": "A",
+              "name": "A",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            },
+            {
+              "id": "B",
+              "name": "B",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            },
+            {
+              "id": "C",
+              "name": "C",
+              "selectedSensors": ["blossomKind"],
+              "accepting": false
+            },
+            {
+              "id": "D",
+              "name": "D",
+              "selectedSensors": ["blossomKind"],
+              "accepting": true
+            }
+          ],
+          "transitions": [
+            {
+              "id": "a1",
+              "from": "A",
+              "to": "B",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "b0",
+              "from": "B",
+              "to": "C",
+              "conditions": {
+                "blossomKind": "none"
+              },
+              "actions": ["move"]
+            },
+            {
+              "id": "c1",
+              "from": "C",
+              "to": "D",
+              "conditions": {
+                "blossomKind": "pink"
+              },
+              "actions": ["move"]
+            }
+          ]
+        }
+      },
+      "locks": {
+        "editable": ["jumps"]
+      },
+      "hints": [
+        "Fehlt vorn etwas, fängt der Automat weiter hinten an. Dorthin springt er von A aus.",
+        "Fehlt hinten etwas, hört er früher auf. Von dort springt er zu D.",
+        "Drei Sprünge reichen. Ein Lauf darf auch zweimal hintereinander springen."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
       "revision": 2,
       "id": "L110-wo-springt-der-lauf",
       "metadata": {
@@ -15520,6 +17578,114 @@
         "Erst liest der Automat für gerade viele Bambusse. Dann liest „nur Bambus“ den Rest.",
         "Wo das erste Stück zu Ende sein kann, springt der Automat zum zweiten.",
         "Ein Sprung von „gerade“ zu „nur Bambus“ reicht."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
+      "id": "L124-es-darf-etwas-fehlen",
+      "revision": 1,
+      "metadata": {
+        "title": "Es darf etwas fehlen",
+        "description": "Dein Automat sagt Ja zu „Bambus, Lücke, Bambus, Lücke“. Er sagt auch Ja, wenn darin Zeichen fehlen, egal wo. Die Reihenfolge bleibt aber gleich. Zum Beispiel sagt er Ja zu „Lücke, Lücke“. Bei „Lücke, Bambus, Bambus“ sagt er Nein.",
+        "difficulty": 4,
+        "story": "Aus meinem Beet fehlen ein paar Felder. Aber die Reihenfolge stimmt noch!",
+        "author": "Pandomat",
+        "tags": ["spruenge", "knobeln"]
+      },
+      "mode": "acceptor",
+      "testCases": [],
+      "acceptor": {
+        "alphabet": ["none", "pink"],
+        "stage": "classic",
+        "nondeterminism": "jumps",
+        "words": [
+          {
+            "id": "w1",
+            "word": ["pink", "none", "pink", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w2",
+            "word": [],
+            "expected": "accept"
+          },
+          {
+            "id": "w3",
+            "word": ["pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w4",
+            "word": ["none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w5",
+            "word": ["none", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w6",
+            "word": ["pink", "pink"],
+            "expected": "accept"
+          },
+          {
+            "id": "w7",
+            "word": ["pink", "none", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w8",
+            "word": ["none", "pink", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w9",
+            "word": ["pink", "pink", "none"],
+            "expected": "accept"
+          },
+          {
+            "id": "w10",
+            "word": ["none", "none", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w11",
+            "word": ["pink", "pink", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w12",
+            "word": ["none", "pink", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w13",
+            "word": ["pink", "none", "pink", "none", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w14",
+            "word": ["none", "none", "none"],
+            "expected": "reject"
+          },
+          {
+            "id": "w15",
+            "word": ["pink", "none", "none", "pink"],
+            "expected": "reject"
+          },
+          {
+            "id": "w16",
+            "word": ["none", "pink", "none", "pink"],
+            "expected": "reject"
+          }
+        ]
+      },
+      "hints": [
+        "Baue zuerst den Automaten für „Bambus, Lücke, Bambus, Lücke“: eine Kette aus fünf Zuständen.",
+        "Darf ein Zeichen fehlen, springt der Automat daran vorbei, ohne zu lesen.",
+        "Neben jede Regel zum Lesen gehört ein Sprung zum selben Ziel."
       ]
     },
     {

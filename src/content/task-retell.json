@@ -114,6 +114,19 @@
     "L98-oder-mit-zwei-spruengen": "Baue einen Automaten für das Muster. Ein neuer Start springt zu beiden Teilen.",
     "L99-beliebig-oft-mit-sprung-zurueck": "Baue einen Automaten für das Muster. Ein neuer Anfang ist auch das Ende, ein Sprung führt zurück.",
     "L100-alles-zusammen": "Baue einen Automaten für das Muster neben der Aufgabe. Er sagt genau zu den Wörtern Ja, auf die das Muster passt.",
-    "L101-vom-automaten-zum-muster": "Neben der Aufgabe steht ein Automat. Schreib ein Muster, das genau auf die Wörter passt, zu denen er Ja sagt."
+    "L101-vom-automaten-zum-muster": "Neben der Aufgabe steht ein Automat. Schreib ein Muster, das genau auf die Wörter passt, zu denen er Ja sagt.",
+    "L116-bonsais-einparken": "Schiebe beide Bonsais auf die Bambusse. Ein Weg führt über den Rand.",
+    "L117-unter-welchem-bonsai": "Schau unter jeden Bonsai, bis du den Bambus findest. Ernte ihn und halte an.",
+    "L118-die-falsche-luecke": "Geh durch die echte Lücke in der Felsenreihe, nicht durch einen Bonsai. Halte vor dem nächsten Felsen an.",
+    "L119-bonsai-weltreise": "Schiebe den Bonsai einmal um die ganze Welt. Am Ende steht er wieder auf seinem Bambus.",
+    "L120-hin-und-her-mit-zwei-zustaenden": "Hin, umdrehen und zurück, eine Aktion pro Regel. Diesmal mit nur zwei Zuständen.",
+    "L121-keine-einsame-luecke": "Nein, sobald „Bambus, Lücke, Bambus“ vorkommt. Sonst Ja.",
+    "L122-goldene-punkte": "Grün zählt einen Punkt, golden zwei. Ja bei 0, 3, 6, 9 und so weiter Punkten.",
+    "L123-vorn-und-hinten-abschneiden": "Ja zu jedem Stück aus „Bambus, Lücke, Bambus“, vorn und hinten gekürzt. Nur Sprünge ergänzen.",
+    "L124-es-darf-etwas-fehlen": "Ja zu „Bambus, Lücke, Bambus, Lücke“, auch wenn Zeichen fehlen. Die Reihenfolge bleibt.",
+    "L125-die-goldene-spur": "Folge der goldenen Spur und ernte sie. Du spürst nur das Feld unter dir.",
+    "L126-immer-im-kreis": "Ja, wenn immer Grün, Golden, Lücke im Kreis aufeinander folgen.",
+    "L127-gold-zwischen-gruen": "Ja, wenn jeder goldene Bambus direkt zwischen zwei grünen steht.",
+    "L128-der-farbrahmen": "Ja, wenn der erste und der letzte Bambus dieselbe Farbe haben. Lücken zählen nicht."
   }
 }

@@ -79,6 +79,10 @@
         {
           "levelId": "L14-ueber-den-rand",
           "concepts": ["rand"]
+        },
+        {
+          "levelId": "L116-bonsais-einparken",
+          "optional": true
         }
       ]
     },
@@ -188,12 +192,20 @@
           "optional": true
         },
         {
+          "levelId": "L117-unter-welchem-bonsai",
+          "optional": true
+        },
+        {
           "levelId": "L07-durch-die-luecke",
           "concepts": ["sensor-felsen-links"]
         },
         {
           "levelId": "L09-spiegelbild",
           "concepts": ["sensor-felsen-rechts"]
+        },
+        {
+          "levelId": "L118-die-falsche-luecke",
+          "optional": true
         },
         {
           "levelId": "L23-hin-und-her"
@@ -222,6 +234,10 @@
         },
         {
           "levelId": "L27-hin-und-zurueck"
+        },
+        {
+          "levelId": "L119-bonsai-weltreise",
+          "optional": true
         },
         {
           "levelId": "L28-gerade-oder-ungerade"
@@ -270,6 +286,10 @@
         },
         {
           "levelId": "L52-hin-und-her-einzeln"
+        },
+        {
+          "levelId": "L120-hin-und-her-mit-zwei-zustaenden",
+          "optional": true
         },
         {
           "levelId": "L53-umweg-einzeln",
@@ -330,6 +350,10 @@
         {
           "levelId": "L41-abwechselnd",
           "optional": true
+        },
+        {
+          "levelId": "L121-keine-einsame-luecke",
+          "optional": true
         }
       ]
     },
@@ -343,6 +367,10 @@
           "concepts": ["bluetensorte", "sensor-bluete-welche"]
         },
         {
+          "levelId": "L125-die-goldene-spur",
+          "optional": true
+        },
+        {
           "levelId": "L43-eine-weisse-dabei",
           "concepts": ["alphabet"]
         },
@@ -350,10 +378,26 @@
           "levelId": "L44-nach-weiss-kein-rosa"
         },
         {
+          "levelId": "L126-immer-im-kreis",
+          "optional": true
+        },
+        {
           "levelId": "L45-keine-gleichen-nachbarn"
         },
         {
           "levelId": "L46-zwei-mal-gerade",
+          "optional": true
+        },
+        {
+          "levelId": "L122-goldene-punkte",
+          "optional": true
+        },
+        {
+          "levelId": "L127-gold-zwischen-gruen",
+          "optional": true
+        },
+        {
+          "levelId": "L128-der-farbrahmen",
           "optional": true
         }
       ]
@@ -504,10 +548,18 @@
           "levelId": "L79-entweder-oder"
         },
         {
+          "levelId": "L123-vorn-und-hinten-abschneiden",
+          "optional": true
+        },
+        {
           "levelId": "L110-wo-springt-der-lauf"
         },
         {
           "levelId": "L80-erst-das-eine-dann-das-andere"
+        },
+        {
+          "levelId": "L124-es-darf-etwas-fehlen",
+          "optional": true
         },
         {
           "levelId": "L81-immer-wieder-von-vorn",

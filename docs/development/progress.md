@@ -61,9 +61,21 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | Path 3: one automaton for „Mehrere Läufe“, tables before converting, bamboo first | Done (2026-12-08) for the web version | Log "Path 3: one automaton for „Mehrere Läufe“"; branch `feat/one-automaton-chapter-runs`; PD-093–PD-095, ADR-145 |
 | Path 3: runs in a table, only jumps, the jump table | Done (2026-12-09) for the web version; a test with lay people follows | Log "Path 3: runs in a table and the jump table"; branch `feat/path3-runs-and-jumps`; PD-096–PD-098, ADR-146–ADR-148 |
 | Path 3 review: no main level builds on a puzzle, distinct table names | Done (2026-12-09) for the web version | Log "Path 3: review"; branch `fix/path3-review`; PD-099 |
+| Thirteen puzzles in paths 1–3: a creative idea, a small automaton | Done (2026-12-09) for the web version | Log "Thirteen new puzzles"; branch `feat/knobel-levels`; PD-100 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-12-09 – Thirteen new puzzles (PD-100)
+
+**Reason:** the owner asked for more optional puzzle levels in paths 1 to 3 – creative solutions without big automata, fun and rewarding, no new concepts, more bonsai pushing in path 1, and no change to existing levels. Later the same day: testers liked „Bunte Beete“ very much, so more of those.
+
+**What changed (content only; no existing level, no revision):**
+- Thirteen optional levels L116–L128 right after the main level they build on: four in path 1 (three of them push bonsais), seven in path 2 (five in „Bunte Beete“), two in path 3. References with at most five states in `fixtures/levels/seed-reference-automata.json`; English overlays and retellings.
+- New golden test `tests/golden/puzzle-levels.test.ts`: the obvious try fails in each puzzle, and a breadth-first search shows that „Bonsais einparken“ needs the edge (26 actions at least). Language predicates for the seven acceptor puzzles; path, card and station counts in unit and E2E tests.
+- PD-100, user guide, release notes, README, `src/content/README.md`, `fixtures/levels/README.md` (its counts were stale since M5); screenshots `start.png`, `learning-path.png`, `level-solved.png` and the pixel baseline of the first path chapter recaptured; the path-map E2E test gets `test.slow()`.
+
+**Verification:** typecheck and lint clean; unit tests 2809 passed (1 skipped, as before); `python tools/validate_bundle.py` OK (128 seed levels); content translations complete. E2E: the full run with the first nine puzzles passed (779 passed, 320 skipped). The full run with all thirteen had one timeout: the path-map test in WebKit under parallel load (27.6 s of 30 s already before; 8 s alone). It now has `test.slow()`, and `levels.spec.ts` and `profiles.spec.ts` then passed on every project (102 passed). Pixel baseline of the first path chapter renewed. Android (M8) is postponed and not affected.
 
 ### 2026-12-09 – Path 3: review (PD-099)
 
