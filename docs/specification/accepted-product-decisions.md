@@ -1103,7 +1103,7 @@ On 2026-11-28 the project owner asked for a UX review with prototypes. The codin
 
 - **Most puzzles go to „Bunte Beete“:** testers liked the colored beds best, so chapter 10 gets five, among them the only program puzzle with colors (after L42). The acceptor puzzles come after „Nach Golden kein Grün“ (L44), the first level „Ohne Falle“ with three symbols, so the level rule never changes at a puzzle.
 - **Path 4 gets none:** the request names paths 1 to 3.
-- **Difficulty:** the direct-control puzzle is 0, as every direct-control level of the learning path; the others are 3 or 4.
+- **Difficulty:** the direct-control puzzle is 0, as every direct-control level of the learning path; the others are 3 or 4, except „Die goldene Spur“ (L125) with 5, like „Keine gleichen Nachbarn“ (L45) and „Zweimal gerade“ (L46) in the same chapter.
 - **Kept on purpose:** a bamboo under a bonsai stays visible in the garden, as in „Der versteckte Bambus“ (L20). The program still has to find it in every test garden. The worlds of L120 are those of L52, so that only the state limit is new.
 - **Tested:** `tests/golden/puzzle-levels.test.ts` replays the first idea a learner would try and shows that it fails: pushing on (L117), the program of „Durch die Lücke“ (L118), stopping on a bamboo (L119), the three states of L52 (L120), one point per bamboo (L122), the jumps of the other jump puzzle (L123, L124), „Auf Bambus“ instead of „Bambus?“ (L125), the automaton of „Keine gleichen Nachbarn“ (L126), every state a Ja-state (L127). A search shows that L116 has no solution without crossing the edge.
 
