@@ -1830,7 +1830,7 @@
         },
         {
           "heading": "Mitlaufen",
-          "terms": ["mitlaufen"],
+          "terms": ["mitlaufen", "lauf-tabelle"],
           "paragraphs": [
             "Die Lauf-Tabelle hat eine Spalte pro Zeichen. Darunter steht, in welchem Zustand der Automat danach ist.",
             "Du füllst immer nur die nächste Spalte aus und prüfst sie. Am Ende sagst du, ob der Automat Ja sagt."
@@ -1949,12 +1949,10 @@
         },
         {
           "heading": "Du wählst den Weg",
-          "terms": ["selbst-waehlen"],
           "paragraphs": [
             "Bei jedem Bambus in A gibt es zwei Wege: weiter mit A oder weiter mit B.",
             "Du trägst den Lauf Zeichen für Zeichen in eine Tabelle ein. Bei jedem Bambus in A wählst du.",
-            "Endet dein Lauf nicht in C? Mit „Schritt zurück“ gehst du zur letzten Wahl und probierst den anderen Weg.",
-            "Bist du fertig, spielst du die Läufe im Debugger nach. Dort heißt das „Selbst wählen“."
+            "Endet dein Lauf nicht in C? Mit „Schritt zurück“ gehst du zur letzten Wahl und probierst den anderen Weg."
           ],
           "figure": {
             "kind": "beds",
@@ -1998,10 +1996,11 @@
           ]
         },
         {
-          "heading": "Die Lauf-Tabelle",
-          "terms": ["lauf-tabelle"],
+          "heading": "Selbst wählen",
+          "terms": ["selbst-waehlen"],
           "paragraphs": [
-            "Im Debugger gibt es den Knopf „Lauf-Tabelle“. Die Tabelle sammelt jeden Lauf, den du zu Ende spielst, und zählt mit: „Läufe probiert: 2 von 3“."
+            "Im Debugger probierst du die Läufe mit „Selbst wählen“. Bei jeder Wahl entscheidest du, wie es weitergeht.",
+            "Mit dem Knopf „Lauf-Tabelle“ siehst du jeden Lauf, den du zu Ende spielst. Darunter steht: „Läufe probiert: 2 von 3“."
           ]
         }
       ]
@@ -2142,7 +2141,7 @@
     },
     {
       "levelId": "L69-das-vorletzte-zeichen",
-      "title": "Warum raten?",
+      "title": "Raten spart Zustände",
       "lead": "Raten macht Automaten klein.",
       "sections": [
         {
@@ -2447,10 +2446,10 @@
       "lead": "Ein Sprung kann auch zurück zum Start führen.",
       "sections": [
         {
-          "heading": "Wohin ohne Lesen?",
+          "heading": "Nach jedem Stück zum Start",
           "terms": ["sprung"],
           "paragraphs": [
-            "Im Automaten für „Immer wieder von vorn“ springt C zurück nach A.",
+            "Dieser Automat liest lauter Stücke „Bambus, Lücke“. Nach jedem Stück springt C ohne Lesen zurück nach A.",
             "Kommt ein Lauf nach C, ist er sofort auch in A. Trag dann A und C ein.",
             "C liest nichts. Beim nächsten Zeichen liest nur A weiter."
           ]
@@ -2520,21 +2519,22 @@
     },
     {
       "levelId": "L85-hintereinander-ohne-spruenge",
-      "title": "Ein Ja-Zustand wandert",
-      "lead": "Beim Weglassen eines Sprungs kann ein Zustand Ja-Zustand werden.",
+      "title": "Die Sprungtabelle im Kopf",
+      "lead": "Jetzt entfernst du einen Sprung ganz allein. Denk an die Zeilen der Sprungtabelle.",
       "sections": [
         {
-          "heading": "Das Ja wandert nach vorn",
+          "heading": "Wie in der Sprungtabelle",
           "paragraphs": [
-            "„gerade“ springt zu „nur Bambus“, und „nur Bambus“ ist ein Ja-Zustand.",
-            "Also wird „gerade“ ein Ja-Zustand. So wandert das Ja über den Sprung nach vorn."
+            "Welche Zustände erreicht „gerade“ ohne Lesen? Deren Regeln bekommt „gerade“.",
+            "Ist einer davon ein Ja-Zustand, sagt auch „gerade“ am Ende Ja.",
+            "Zustände ohne Sprung behalten ihre Regeln. Dein Automat selbst hat keinen Sprung."
           ]
         }
       ]
     },
     {
       "levelId": "L112-spruenge-in-der-tabelle",
-      "title": "Die Tabelle mit Sprüngen",
+      "title": "Mengen mit Sprüngen",
       "lead": "Die Zustandstabelle kennst du. Mit Sprüngen kommt ein Schritt dazu.",
       "sections": [
         {
@@ -2546,6 +2546,13 @@
           ],
           "more": [
             "Mit den Spielsteinen: Erst ziehen alle Steine. Dann stellt jeder Sprung sofort einen Stein dazu."
+          ]
+        },
+        {
+          "heading": "Anders als die Sprungtabelle",
+          "paragraphs": [
+            "Die Sprungtabelle hat eine Zeile je Zustand. Sprünge nach dem Lesen zählen dort nicht.",
+            "Die Zustandstabelle hat eine Zeile je Menge. Hier nimmst du die Sprünge nach jedem Zeichen dazu."
           ]
         }
       ]
@@ -2731,7 +2738,7 @@
           ],
           "more": [
             "Dieser Bau heißt Thompson-Konstruktion, nach Ken Thompson. Er hat 1968 damit Muster in einem Texteditor gesucht.",
-            "In Pfad 3 hast du schon Automaten mit Sprüngen zusammengeklebt: „Entweder – oder“ ist ein „oder“, „Erst das eine, dann das andere“ ist hintereinander, und „Immer wieder von vorn“ ist „beliebig oft“."
+            "In Pfad 3 hast du schon Automaten mit Sprüngen zusammengeklebt: „Entweder – oder“ ist ein „oder“, „Erst das eine, dann das andere“ ist hintereinander, und der Sprung zurück zum Start in „Wohin ohne Lesen?“ ist „beliebig oft“."
           ]
         }
       ]

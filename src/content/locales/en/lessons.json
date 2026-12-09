@@ -1559,10 +1559,6 @@
     "text": "Your run does not end in C? With “Step back” you go back to the last choice and try the other way.",
     "source": "28d9c943"
   },
-  "lessons/L64-finde-einen-lauf/sections/2/paragraphs/3": {
-    "text": "Once you are done, you replay the runs in the debugger. There it is called “Choose yourself”.",
-    "source": "089dfd52"
-  },
   "lessons/L106-finde-alle-laeufe/title": {
     "text": "All runs",
     "source": "e73c21d1"
@@ -1608,12 +1604,16 @@
     "source": "805c741c"
   },
   "lessons/L65-gibt-es-einen-lauf/sections/1/heading": {
-    "text": "The table of runs",
-    "source": "abe10d37"
+    "text": "Choose yourself",
+    "source": "61eb7f6c"
   },
   "lessons/L65-gibt-es-einen-lauf/sections/1/paragraphs/0": {
-    "text": "The debugger has the button “Table of runs”. The table collects every run you play to the end, and counts along: “Runs tried: 2 of 3”.",
-    "source": "1751930c"
+    "text": "In the debugger you try the runs with “Choose yourself”. At every choice you decide how it goes on.",
+    "source": "2cc90f5f"
+  },
+  "lessons/L65-gibt-es-einen-lauf/sections/1/paragraphs/1": {
+    "text": "With the button “Table of runs” you see every run you play to the end. Below it says: “Runs tried: 2 of 3”.",
+    "source": "95c66e2b"
   },
   "lessons/L66-alle-laeufe/title": {
     "text": "From runs to states",
@@ -1724,8 +1724,8 @@
     "source": "82001b19"
   },
   "lessons/L69-das-vorletzte-zeichen/title": {
-    "text": "Why guess?",
-    "source": "82587e3c"
+    "text": "Guessing saves states",
+    "source": "5ad576b2"
   },
   "lessons/L69-das-vorletzte-zeichen/lead": {
     "text": "Guessing makes automata small.",
@@ -2008,12 +2008,12 @@
     "source": "ab45de4d"
   },
   "lessons/L82-wohin-ohne-lesen/sections/0/heading": {
-    "text": "Where to without reading?",
-    "source": "148a55ec"
+    "text": "Back to the start after every piece",
+    "source": "f8eb2f1d"
   },
   "lessons/L82-wohin-ohne-lesen/sections/0/paragraphs/0": {
-    "text": "In the automaton for “Again and again”, C jumps back to A.",
-    "source": "bbb733db"
+    "text": "This automaton reads nothing but pieces “bamboo, gap”. After every piece, C jumps back to A without reading.",
+    "source": "ba23ba66"
   },
   "lessons/L82-wohin-ohne-lesen/sections/0/paragraphs/1": {
     "text": "If a run gets to C, it is in A at once as well. Then enter A and C.",
@@ -2124,28 +2124,32 @@
     "source": "54301f62"
   },
   "lessons/L85-hintereinander-ohne-spruenge/title": {
-    "text": "A yes state moves",
-    "source": "fc0c72a9"
+    "text": "The jump table in your head",
+    "source": "301b06ed"
   },
   "lessons/L85-hintereinander-ohne-spruenge/lead": {
-    "text": "When a jump is left out, a state can become a yes state.",
-    "source": "27329c94"
+    "text": "Now you remove a jump all by yourself. Think of the rows of the jump table.",
+    "source": "210f481c"
   },
   "lessons/L85-hintereinander-ohne-spruenge/sections/0/heading": {
-    "text": "The Yes moves forward",
-    "source": "c7839772"
+    "text": "As in the jump table",
+    "source": "10e76a36"
   },
   "lessons/L85-hintereinander-ohne-spruenge/sections/0/paragraphs/0": {
-    "text": "“even” jumps to “only bamboo”, and “only bamboo” is a yes state.",
-    "source": "dd21a9f1"
+    "text": "Which states does “even” reach without reading? “even” gets their rules.",
+    "source": "7707a058"
   },
   "lessons/L85-hintereinander-ohne-spruenge/sections/0/paragraphs/1": {
-    "text": "So “even” becomes a yes state. That is how the Yes moves forward over the jump.",
-    "source": "2e9411fb"
+    "text": "If one of them is a yes state, “even” says Yes at the end too.",
+    "source": "0622464a"
+  },
+  "lessons/L85-hintereinander-ohne-spruenge/sections/0/paragraphs/2": {
+    "text": "States without a jump keep their rules. Your automaton itself has no jump.",
+    "source": "dd40b849"
   },
   "lessons/L112-spruenge-in-der-tabelle/title": {
-    "text": "The table with jumps",
-    "source": "20976c53"
+    "text": "Sets with jumps",
+    "source": "d89e007e"
   },
   "lessons/L112-spruenge-in-der-tabelle/lead": {
     "text": "You know the state table. With jumps one step is added.",
@@ -2170,6 +2174,18 @@
   "lessons/L112-spruenge-in-der-tabelle/sections/0/more/0": {
     "text": "With the game stones: first all stones move. Then every jump adds a stone at once.",
     "source": "ca1e6c83"
+  },
+  "lessons/L112-spruenge-in-der-tabelle/sections/1/heading": {
+    "text": "Not like the jump table",
+    "source": "fe8ad964"
+  },
+  "lessons/L112-spruenge-in-der-tabelle/sections/1/paragraphs/0": {
+    "text": "The jump table has one row per state. Jumps after reading do not count there.",
+    "source": "23bd5636"
+  },
+  "lessons/L112-spruenge-in-der-tabelle/sections/1/paragraphs/1": {
+    "text": "The state table has one row per set. Here you add the jumps after every symbol.",
+    "source": "87b8279d"
   },
   "lessons/L86-direkt-zum-dea/title": {
     "text": "Both at once",
@@ -2400,8 +2416,8 @@
     "source": "0d8b31e9"
   },
   "lessons/L97-ein-baustein-pro-zeichen/sections/1/more/1": {
-    "text": "In path 3 you already glued automata together with jumps: “Either – or” is an “or”, “First one, then the other” is one after the other, and “Again and again” is “any number of times”.",
-    "source": "51fcfdcc"
+    "text": "In path 3 you already glued automata together with jumps: “Either – or” is an “or”, “First one, then the other” is one after the other, and the jump back to the start in “Where to without reading?” is “any number of times”.",
+    "source": "9c8a354b"
   },
   "lessons/L114-kein-zustand-in-der-tabelle/title": {
     "text": "No run left",

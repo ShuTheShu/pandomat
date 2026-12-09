@@ -4,6 +4,12 @@ The app is in German and, since PD-066, in English. UI labels are quoted exactly
 
 ## Unreleased
 
+### Path 3: review (2026-12-09)
+- **No main level needs a puzzle** (PD-099): „Wohin ohne Lesen?“ says which words its automaton takes – pieces „Bambus, Lücke“ – instead of pointing to the puzzle „Immer wieder von vorn“. Path 4 points to „Wohin ohne Lesen?“ as well.
+- **Two tables, two names:** „Sprünge in der Tabelle“ is now **„Zustandstabelle mit Sprüngen“**, and its introduction explains how it differs from „Die Sprungtabelle“. „Die Zustandstabelle“ in „Mehrere Läufe“ is now **„Die Tabelle allein“** (the table on your own).
+- **Terms when you first need them:** „Lauf-Tabelle“ in „Mitlaufen“, „Selbst wählen“ in „Gibt es einen Lauf zum Ja?“. The recap of „Sprünge entfernen“ names the jump table.
+- **Fixed:** a hint of „Ohne Sprünge“ said A was a Ja-state already; „Hintereinander ohne Sprünge“ has a new introduction, „Die Sprungtabelle im Kopf“.
+
 ### Path 3: clearer jumps (2026-12-08)
 - **Runs in a table** (PD-097): „Finde einen Lauf zum Ja“, „Finde alle Läufe“ and „Wo springt der Lauf?“ no longer judge the debugger. You write each run into the Lauf-Tabelle step by step – „Liest Bambus, weiter mit:“, „Springt ohne Lesen nach:“, „Hört auf“ – and „Prüfen“ names a step the automaton cannot take. The debugger opens once you are done.
 - **„Wo springt der Lauf?“** uses the automaton for „Erst Lücken, dann Bambus“ you already know, with a new introduction „Der Sprung ist eine Wahl“ (the jump is a choice).

@@ -436,8 +436,8 @@
     "source": "02ce2b39"
   },
   "terms/lauf-tabelle/text": {
-    "text": "A table in the debugger: one row per run, one column per symbol. The last row shows in which states the runs are right now.",
-    "source": "8b08c870"
+    "text": "A table with one column per symbol: below it stands where the automaton is after each symbol. With several runs each run gets a row, and the row “States” sums them up. In the debugger the button “Table of runs” opens it.",
+    "source": "3e6dd8ae"
   },
   "terms/mehrere-zustaende/term": {
     "text": "In several states at the same time",

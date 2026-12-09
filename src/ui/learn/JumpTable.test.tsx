@@ -26,7 +26,7 @@ const program: Automaton = {
     { id: 'b1', from: 'b', to: 'b', conditions: { blossomKind: 'pink' }, actions: ['move'] },
   ],
 }
-/** A jump table level, built from „Sprünge in der Tabelle“. */
+/** A jump table level, built from „Zustandstabelle mit Sprüngen“. */
 const jumpLevel = (): Level => ({
   ...builtIn('L112-spruenge-in-der-tabelle'),
   id: 'jump-table',

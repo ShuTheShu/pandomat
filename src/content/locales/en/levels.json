@@ -2476,8 +2476,8 @@
     "source": "9c993c94"
   },
   "levels/L65-gibt-es-einen-lauf/metadata/description": {
-    "text": "The same automaton. Why does it say Yes or No to these words? Yes means: at least one run ends in the yes state. For a No you have to try every run. The table of runs counts along.",
-    "source": "d341c93a"
+    "text": "The same automaton. Why does it say Yes or No to these words? Yes means: at least one run ends in the yes state. For a No you have to try every run. Try them in the debugger with “Choose yourself”. The table of runs counts along.",
+    "source": "d7f85092"
   },
   "levels/L65-gibt-es-einen-lauf/metadata/story": {
     "text": "One run is enough for Yes. For No I have to try them all.",
@@ -2632,16 +2632,16 @@
     "source": "b78503a0"
   },
   "levels/L102-die-zustandstabelle/metadata/title": {
-    "text": "The state table",
-    "source": "4828d70c"
+    "text": "The table on your own",
+    "source": "a0884595"
   },
   "levels/L102-die-zustandstabelle/metadata/description": {
     "text": "Once more the state table for “The second-to-last symbol is a bamboo”, now all on your own. The first row is the set “A”, because that is where the automaton starts. Check now and then. For every new set, a row is added. The table is complete when no new set turns up any more.",
     "source": "85d50fbc"
   },
   "levels/L102-die-zustandstabelle/metadata/story": {
-    "text": "First the table, then the automaton. One thing after the other!",
-    "source": "ecb53d9a"
+    "text": "No more guide. I find the rows on my own!",
+    "source": "36ae0083"
   },
   "levels/L102-die-zustandstabelle/task/program/states/A/name": {
     "text": "A",
@@ -3504,8 +3504,8 @@
     "source": "148a55ec"
   },
   "levels/L82-wohin-ohne-lesen/metadata/description": {
-    "text": "This is an automaton for “Again and again”. Follow along: after each symbol, enter all states. If a run reaches C, it jumps back to A at once.",
-    "source": "6c6cb948"
+    "text": "This automaton says Yes if the word is made of nothing but pieces “bamboo, gap”. Follow along: after each symbol, enter all states. If a run reaches C, it jumps back to A at once.",
+    "source": "359dfd50"
   },
   "levels/L82-wohin-ohne-lesen/metadata/story": {
     "text": "After each piece I jump back to the start.",
@@ -3648,8 +3648,8 @@
     "source": "92ebf603"
   },
   "levels/L83-ohne-spruenge/hints/1": {
-    "text": "B is a yes state. A already is one.",
-    "source": "c3616a65"
+    "text": "Row A and row B say Yes at the end. So A and B become yes states.",
+    "source": "ee987da9"
   },
   "levels/L83-ohne-spruenge/hints/2": {
     "text": "Two states are enough: A reads gaps and bamboo, B only bamboo.",
@@ -3836,8 +3836,8 @@
     "source": "c8d15c1e"
   },
   "levels/L112-spruenge-in-der-tabelle/metadata/title": {
-    "text": "Jumps in the table",
-    "source": "8aa020c7"
+    "text": "State table with jumps",
+    "source": "84020959"
   },
   "levels/L112-spruenge-in-der-tabelle/metadata/description": {
     "text": "Again the automaton from “Either – or”. Fill in its state table. The first row is the start with all states it jumps to. After every symbol you add the targets of the jumps.",
@@ -3904,12 +3904,12 @@
     "source": "4223ad74"
   },
   "levels/L86-direkt-zum-dea/hints/0": {
-    "text": "The first set is “Start, only bamboo, even”: the start with its jumps.",
-    "source": "8525700d"
+    "text": "The first set is “Start+only bamboo+even”: the start with its jumps.",
+    "source": "bdf6bc09"
   },
   "levels/L86-direkt-zum-dea/hints/1": {
-    "text": "From this set a bamboo leads to “only bamboo, odd” and a gap to “even”.",
-    "source": "7a3d70ba"
+    "text": "From this set a bamboo leads to “only bamboo+odd” and a gap to “even”.",
+    "source": "20bf699f"
   },
   "levels/L86-direkt-zum-dea/hints/2": {
     "text": "Five sets are enough. A set says Yes if “only bamboo” or “even” is in it.",
@@ -4384,8 +4384,8 @@
     "source": "e383f859"
   },
   "levels/L99-beliebig-oft-mit-sprung-zurueck/metadata/description": {
-    "text": "Build an automaton for the pattern beside the task. For “any number of times” you need a new state: it is beginning and end at once. One jump leads into the block, one jump back. You know the language from “Again and again” in path 3.",
-    "source": "a0de1035"
+    "text": "Build an automaton for the pattern beside the task. For “any number of times” you need a new state: it is beginning and end at once. One jump leads into the block, one jump back. You know the language from “Where to without reading?” in path 3.",
+    "source": "139d79b8"
   },
   "levels/L99-beliebig-oft-mit-sprung-zurueck/metadata/story": {
     "text": "Once more, once more – with a jump back.",
