@@ -8,7 +8,14 @@ import { Icon } from '../icons'
 import { CRITERION_TYPE_LABELS, criterionText } from '../learn/criteria'
 import { DIRECTION_KEYS } from '../world-editor/describe'
 
-const EDITABLE_TYPES = ['pandaAt', 'pandaFacing', 'blossomAt', 'bonsaiAt', 'noBlossomsRemaining'] as const
+const EDITABLE_TYPES = [
+  'pandaAt',
+  'pandaFacing',
+  'blossomAt',
+  'noBlossomAt',
+  'bonsaiAt',
+  'noBlossomsRemaining',
+] as const
 type EditableType = (typeof EDITABLE_TYPES)[number]
 
 function withType(c: SuccessCriterion, type: EditableType): SuccessCriterion {

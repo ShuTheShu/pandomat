@@ -229,7 +229,8 @@ classDiagram
   ([ADR-017](../decisions/ADR-017-bundled-level-reference-solutions.md), PD-004).
 - **Success criteria** (`successCriteria.all`, evaluated by `evaluateCriterion` in
   [`level.ts`](../../src/core/level.ts)): `haltedNormally` (mandatory), `noBlossomsRemaining`
-  (optionally per kind), `pandaAt`, `pandaFacing`, `blossomAt` (optionally per kind), `bonsaiAt`.
+  (optionally per kind), `pandaAt`, `pandaFacing`, `blossomAt` (optionally per kind), `noBlossomAt`
+  (ADR-149), `bonsaiAt`.
 - **Acceptor levels** store no test cases. `testCasesOf(level)` turns every `WordEntry` into a test
   case whose world is the generated bed (`wordWorld(word)`), so selection, debugger and results
   work as for program levels. The first word is the main word.

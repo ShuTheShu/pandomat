@@ -93,7 +93,7 @@ The severity is fixed per code; the level rule only decides whether a code is re
 
 Acceptor levels (PD-012): errors `ACCEPTOR_SPEC_MISMATCH` (mode and data do not match, invalid alphabet, test worlds present), `DUPLICATE_WORD`, `WORD_SYMBOL_NOT_IN_ALPHABET`, `NO_MAIN_TEST_CASE` (no words), `LIMIT_EXCEEDED` (`wordsMax`, `wordLengthMax`); warnings `NO_POSITIVE_EXAMPLE`, `NO_NEGATIVE_EXAMPLE`. The level checker reports `AUTOMATON_KIND_MISMATCH` if the kind of automaton does not match the mode.
 
-Errors (other levels): `NO_MAIN_TEST_CASE`, `MULTIPLE_MAIN_TEST_CASES`, `MAIN_TEST_CASE_NOT_REQUIRED`, `DUPLICATE_TEST_CASE_ID`, `MISSING_HALTED_NORMALLY`, `CRITERION_OUT_OF_BOUNDS`, and all world errors per test world (`target.kind = testCase`). Warning: `CONFLICTING_CRITERIA` (e.g., two different `pandaAt` or `pandaFacing` in the same test world).
+Errors (other levels): `NO_MAIN_TEST_CASE`, `MULTIPLE_MAIN_TEST_CASES`, `MAIN_TEST_CASE_NOT_REQUIRED`, `DUPLICATE_TEST_CASE_ID`, `MISSING_HALTED_NORMALLY`, `CRITERION_OUT_OF_BOUNDS`, and all world errors per test world (`target.kind = testCase`). Warning: `CONFLICTING_CRITERIA` (e.g., two different `pandaAt` or `pandaFacing` in the same test world, or `blossomAt` and `noBlossomAt` on the same square, ADR-149).
 
 Further task types (PD-034, ADR-100), errors:
 

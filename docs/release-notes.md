@@ -4,6 +4,9 @@ The app is in German and, since PD-066, in English. UI labels are quoted exactly
 
 ## Unreleased
 
+### New goal for your own levels (2026-12-09)
+- **„Kein Bambus auf Feld“** (no bamboo on square, ADR-149): a test world can now ask for a square to stay empty. Unmet, the result names it: „Auf Feld (3 | 2) soll kein Bambus wachsen.“ (no bamboo should grow on square (3 | 2)).
+
 ### „Die Bambusspur“ (2026-12-09)
 - **„Die goldene Spur“ is now „Die Bambusspur“** (PD-101): a trail of green bamboo in „Labyrinthe“, right after „An der Wand entlang“. The colors only doubled rules. The hard part stays: you harvest the trail behind you, so going back tells you nothing.
 

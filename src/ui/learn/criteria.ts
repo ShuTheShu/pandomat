@@ -12,6 +12,7 @@ export const CRITERION_TYPE_LABELS = {
   pandaFacing: 'criterion.type.pandaFacing',
   blossomAt: 'criterion.type.blossomAt',
   bonsaiAt: 'criterion.type.bonsaiAt',
+  noBlossomAt: 'criterion.type.noBlossomAt',
 } as const satisfies Record<SuccessCriterion['type'], MessageKey>
 
 const KIND_KEYS = { pink: 'criterion.kind.pink', white: 'criterion.kind.white' } as const
@@ -32,6 +33,8 @@ export function criterionText(c: SuccessCriterion): string {
         : t('criterion.blossomOfKindAt', { x: c.x, y: c.y, kind: t(KIND_KEYS[c.kind]) })
     case 'bonsaiAt':
       return t('criterion.bonsaiAt', { x: c.x, y: c.y })
+    case 'noBlossomAt':
+      return t('criterion.noBlossomAt', { x: c.x, y: c.y })
     case 'pandaFacing':
       return t('criterion.pandaFacing', { direction: t(DIRECTION_KEYS[c.direction]) })
   }
@@ -40,7 +43,7 @@ export function criterionText(c: SuccessCriterion): string {
 type PositionCriterion = Extract<SuccessCriterion, { readonly x: number }>
 
 function isPosition(c: SuccessCriterion): c is PositionCriterion {
-  return c.type === 'pandaAt' || c.type === 'blossomAt' || c.type === 'bonsaiAt'
+  return c.type === 'pandaAt' || c.type === 'blossomAt' || c.type === 'bonsaiAt' || c.type === 'noBlossomAt'
 }
 
 /**
@@ -71,6 +74,10 @@ function positionText(c: PositionCriterion, cells: readonly Cell[], total: numbe
       return total === 1
         ? t('goal.bonsaiAt.single', { cells: list })
         : tPlural('goal.bonsaiAt.some', failed, { cells: list })
+    case 'noBlossomAt':
+      return total === 1
+        ? t('goal.noBlossomAt.single', { cells: list })
+        : tPlural('goal.noBlossomAt.some', failed, { cells: list })
     case 'blossomAt':
       if (c.kind === undefined)
         return total === 1

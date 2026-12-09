@@ -193,7 +193,7 @@
     },
     "CONFLICTING_CRITERIA": {
       "title": "Widersprüchliche Ziele",
-      "detail": "Die Erfolgskriterien verlangen gleichzeitig verschiedene Positionen oder Blickrichtungen des Pandas."
+      "detail": "Die Erfolgskriterien verlangen gleichzeitig verschiedene Positionen oder Blickrichtungen des Pandas, oder Bambus und keinen Bambus auf demselben Feld."
     },
     "FILE_TOO_LARGE": {
       "title": "Datei zu groß",
@@ -984,13 +984,15 @@
     "pandaFacing": "Panda schaut {direction}",
     "blossomAt": "Bambus wächst auf Feld ({x} | {y})",
     "bonsaiAt": "Bonsai steht auf Feld ({x} | {y})",
+    "noBlossomAt": "Kein Bambus auf Feld ({x} | {y})",
     "type": {
       "haltedNormally": "Programm endet normal",
       "noBlossomsRemaining": "Kein Bambus übrig",
       "pandaAt": "Panda auf Feld",
       "pandaFacing": "Blickrichtung des Pandas",
       "blossomAt": "Bambus auf Feld",
-      "bonsaiAt": "Bonsai auf Feld"
+      "bonsaiAt": "Bonsai auf Feld",
+      "noBlossomAt": "Kein Bambus auf Feld"
     },
     "noBlossomsOfKind": "Kein {kind} Bambus mehr im Garten",
     "blossomOfKindAt": "Ein {kind} Bambus wächst auf Feld ({x} | {y})",
@@ -1010,6 +1012,11 @@
       "single": "Auf Feld {cells} soll {kind} Bambus wachsen.",
       "some_one": "Auf einem Feld fehlt noch {kind} Bambus: {cells}.",
       "some_other": "Auf {count} Feldern fehlt noch {kind} Bambus: {cells}."
+    },
+    "noBlossomAt": {
+      "single": "Auf Feld {cells} soll kein Bambus wachsen.",
+      "some_one": "Auf einem Feld wächst noch Bambus, der dort nicht hingehört: {cells}.",
+      "some_other": "Auf {count} Feldern wächst noch Bambus, der dort nicht hingehört: {cells}."
     },
     "bonsaiAt": {
       "single": "Der Bonsai soll auf Feld {cells} stehen.",

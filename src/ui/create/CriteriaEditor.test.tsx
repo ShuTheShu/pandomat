@@ -79,6 +79,12 @@ describe('CriteriaEditor (PD-005)', () => {
     // A goal without a cell starts again at (0 | 0).
     fireEvent.change(kindOfGoal(), { target: { value: 'bonsaiAt' } })
     expect(criteria()[1]).toEqual({ type: 'bonsaiAt', x: 0, y: 0 })
+
+    // „Kein Bambus auf Feld“ keeps the cell and has no kind (ADR-149).
+    fireEvent.change(screen.getByRole('spinbutton', { name: 'y (Zeile)' }), { target: { value: '1' } })
+    fireEvent.change(kindOfGoal(), { target: { value: 'noBlossomAt' } })
+    expect(criteria()[1]).toEqual({ type: 'noBlossomAt', x: 0, y: 1 })
+    expect(screen.queryByRole('combobox', { name: 'Sorte' })).toBeNull()
   })
 
   it('removes a goal by its text', () => {

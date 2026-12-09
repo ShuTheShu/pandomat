@@ -193,7 +193,7 @@
     },
     "CONFLICTING_CRITERIA": {
       "title": "Goals that contradict each other",
-      "detail": "The success criteria ask for different positions or facings of the panda at the same time."
+      "detail": "The success criteria ask for different positions or facings of the panda at the same time, or for bamboo and no bamboo on the same square."
     },
     "FILE_TOO_LARGE": {
       "title": "File too big",
@@ -984,13 +984,15 @@
     "pandaFacing": "Panda faces {direction}",
     "blossomAt": "Bamboo grows on square ({x} | {y})",
     "bonsaiAt": "Bonsai is on square ({x} | {y})",
+    "noBlossomAt": "No bamboo on square ({x} | {y})",
     "type": {
       "haltedNormally": "Program ends normally",
       "noBlossomsRemaining": "No bamboo left",
       "pandaAt": "Panda on square",
       "pandaFacing": "Panda’s facing",
       "blossomAt": "Bamboo on square",
-      "bonsaiAt": "Bonsai on square"
+      "bonsaiAt": "Bonsai on square",
+      "noBlossomAt": "No bamboo on square"
     },
     "noBlossomsOfKind": "No {kind} bamboo left in the garden",
     "blossomOfKindAt": "A {kind} bamboo grows on square ({x} | {y})",
@@ -1010,6 +1012,11 @@
       "single": "There should be {kind} bamboo growing on square {cells}.",
       "some_one": "One square still needs {kind} bamboo: {cells}.",
       "some_other": "{count} squares still need {kind} bamboo: {cells}."
+    },
+    "noBlossomAt": {
+      "single": "No bamboo should grow on square {cells}.",
+      "some_one": "Bamboo still grows on one square where it doesn’t belong: {cells}.",
+      "some_other": "Bamboo still grows on {count} squares where it doesn’t belong: {cells}."
     },
     "bonsaiAt": {
       "single": "The bonsai should be on square {cells}.",

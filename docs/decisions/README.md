@@ -152,6 +152,7 @@ All ADRs are **accepted** product or architecture decisions unless marked otherw
 | 146 | [Jumps as an edit kind of their own](ADR-146-jumps-as-an-edit-kind.md) | Accepted |
 | 147 | [„Lauf finden“ writes the runs into a table](ADR-147-runs-written-into-a-table.md) | Accepted |
 | 148 | [The „Sprungtabelle“ as a form of the state table task](ADR-148-jump-table.md) | Accepted |
+| 149 | [The success criterion „Kein Bambus auf Feld“ (`noBlossomAt`)](ADR-149-no-blossom-at.md) | Accepted |
 
 ## How to write an ADR
 

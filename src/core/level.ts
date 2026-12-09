@@ -58,6 +58,8 @@ export function evaluateCriterion(
       )
     case 'bonsaiAt':
       return containsCell(world.bonsais, criterion)
+    case 'noBlossomAt':
+      return !world.blossoms.some((b) => sameCell(b, criterion))
   }
 }
 
@@ -92,6 +94,10 @@ function testCaseDiagnostics(tc: TestCase): ValidationReport {
     const keys = new Set(criteria.filter((c) => c.type === type).map(criterionKey))
     if (keys.size > 1) warnings.push(warning('CONFLICTING_CRITERIA', target, { type }))
   }
+  // Bamboo and no bamboo on the same square can never both hold (ADR-149).
+  const empty = criteria.filter((c) => c.type === 'noBlossomAt')
+  if (criteria.some((c) => c.type === 'blossomAt' && empty.some((e) => sameCell(e, c))))
+    warnings.push(warning('CONFLICTING_CRITERIA', target, { type: 'noBlossomAt' }))
   return { errors, warnings }
 }
 
