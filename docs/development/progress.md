@@ -63,9 +63,22 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | Path 3 review: no main level builds on a puzzle, distinct table names | Done (2026-12-09) for the web version | Log "Path 3: review"; branch `fix/path3-review`; PD-099 |
 | Thirteen puzzles in paths 1–3: a creative idea, a small automaton | Done (2026-12-09) for the web version | Log "Thirteen new puzzles"; branch `feat/knobel-levels`; PD-100 |
 | „Die goldene Spur“ becomes „Die Bambusspur“ in „Labyrinthe“ | Done (2026-12-09) for the web version | Log "„Die Bambusspur“"; branch `feat/bamboo-trail`; PD-101 |
+| Chapter „Rechnen mit Bambus“, nineteen more puzzles, criterion „Kein Bambus auf Feld“ | Done (2026-12-09) for the web version | Log "„Rechnen mit Bambus“ and nineteen puzzles"; branch `feat/pd-102-more-puzzles`; PD-102, ADR-149 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-12-09 – „Rechnen mit Bambus“ and nineteen puzzles (PD-102)
+
+**Reason:** the owner pitched bonsai ideas of their own (push a row of bonsais three squares on, push a bonsai onto the first bamboo or up to a rock) and asked for copying tasks („n Bambus, lege 2n, 3n+1 oder n/2“) and for ideas in paths 2 and 3. They accepted all 21 ideas („Alles super, Go“) and chose the first hint of „Genau in der Mitte“.
+
+**What changed:**
+- New success criterion „Kein Bambus auf Feld“ (`noBlossomAt`, ADR-149): core, schema (additive, ADR-073), criteria editor, Python bundle check. Without it, planting everywhere would pass every copying task.
+- 22 new levels L129–L150 (content only; no existing level changes): the new path 1 chapter „Rechnen mit Bambus“ between „Zählen und merken“ and „Labyrinthe“ with two main levels and five puzzles; one more main level in „Bunte Beete“ (L142); fourteen more puzzles in paths 1 to 3. References in `fixtures/levels/seed-reference-automata.json`, English overlays and retellings.
+- `tests/golden/puzzle-levels.test.ts`: the first idea fails in every new program puzzle; removing any jump fails in L148; the run counts of L147 and the eight rows of L149 are checked. Language predicates for L141, L143, L147, L148 and L150; path, card and chapter counts in unit and E2E tests.
+- PD-102, ADR-149, user guide (150 levels in 20 chapters), release notes, README, `src/content/README.md`, `fixtures/levels/README.md`; screenshots `start.png`, `learning-path.png` and `level-solved.png` recaptured (counts, three „Knobel“ branches). No pixel baseline changed.
+
+**Verification:** typecheck, lint and prettier clean; unit tests 2891 passed (1 skipped, as before); `python tools/validate_bundle.py` OK (150 seed levels); content translations complete. Every reference automaton completes its level. E2E on every project: `levels`, `guides`, `lessons`, `profiles` and `learn-flow` 258 passed; the path-map test failed on all six projects because it still counted 46 stations in path 1. It now counts 58, 34 and 43 levels and eight chapters, and it passed on all six projects. All other specs except the pixel tests: 451 passed, 12 skipped. Pixel tests: 64 passed, no baseline changed. Android (M8) is postponed and not affected.
 
 ### 2026-12-09 – „Die Bambusspur“ (PD-101)
 

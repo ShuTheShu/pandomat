@@ -93,10 +93,10 @@ test('the learning path is a garden path map with chapters, branches and a sugge
   const pathSection = (name: string) =>
     page.locator('section', { has: page.getByRole('heading', { level: 2, name }) })
   const path = pathSection('Pfad 1: Panda-Programme')
-  await expect(path.locator('.station:not(.is-lesson)')).toHaveCount(46)
+  await expect(path.locator('.station:not(.is-lesson)')).toHaveCount(58)
   // Every introduction is a book station of its own (ADR-048).
   await expect(path.locator('.station.is-lesson')).toHaveCount(21)
-  await expect(path.getByRole('heading', { level: 3 })).toHaveCount(7)
+  await expect(path.getByRole('heading', { level: 3 })).toHaveCount(8)
   await expect(path.getByRole('heading', { level: 3 }).first()).toHaveText('Kapitel 1 Den Panda kennenlernen')
   await expect(path).toContainText('0 von 58 Leveln abgeschlossen')
   // Main levels are numbered; optional "Knobel" levels branch off without a number.
@@ -108,7 +108,7 @@ test('the learning path is a garden path map with chapters, branches and a sugge
     /^Einführung: Willkommen im Garten\s*, noch nicht gelesen, als Nächstes empfohlen$/,
   )
   await expect(station(page, 'Lücken füllen')).toHaveAccessibleName(/^Knobel Lücken füllen\s*, /)
-  await expect(path.locator('.station.is-optional:not(.is-lesson)')).toHaveCount(10)
+  await expect(path.locator('.station.is-optional:not(.is-lesson)')).toHaveCount(20)
   const choice = page.getByRole('group', { name: 'Lernpfad wählen' })
   await expect(choice.getByRole('button', { pressed: true })).toContainText('Panda-Programme')
   await expect(choice.getByRole('button', { name: /Panda-Profi/ })).toContainText('Am besten nach Pfad 1')
@@ -117,7 +117,7 @@ test('the learning path is a garden path map with chapters, branches and a sugge
   await expectAccessible(page, 'learn list')
   await choice.getByRole('button', { name: /Panda-Profi/ }).click()
   const second = pathSection('Pfad 2: Panda-Profi')
-  await expect(second.locator('.station:not(.is-lesson)')).toHaveCount(28)
+  await expect(second.locator('.station:not(.is-lesson)')).toHaveCount(34)
   await expect(second.locator('.station.is-lesson')).toHaveCount(14)
   await expect(second.getByRole('heading', { level: 3 }).first()).toHaveText(
     'Kapitel 1 Eine Aktion pro Regel',
@@ -147,7 +147,7 @@ test('the learning path is a garden path map with chapters, branches and a sugge
   await expect(notice).toHaveCount(0)
   await expect(page.getByRole('heading', { level: 2, name: 'Pfad 3: Panda-Meister' })).toBeFocused()
   // Path 3 opens with the state table of an automaton without guessing (PD-091).
-  await expect(third.locator('.station:not(.is-lesson)')).toHaveCount(39)
+  await expect(third.locator('.station:not(.is-lesson)')).toHaveCount(43)
   await expect(third.locator('.station.is-lesson')).toHaveCount(26)
   await expect(third.getByRole('heading', { level: 3 }).first()).toHaveText('Kapitel 1 Die Zustandstabelle')
   await expect(station(page, 'Finde einen Lauf zum Ja')).toHaveAccessibleName(/^Level 3: Finde einen Lauf/)
