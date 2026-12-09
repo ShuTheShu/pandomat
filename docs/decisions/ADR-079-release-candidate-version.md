@@ -26,3 +26,4 @@ M7 completes the web/PWA version. Not all release conditions can be met in this 
 
 ## History
 - Split from ADR-036 on 2026-11-26.
+- 2026-12-09: the second download package is `1.0.0-rc.2`, because the manual accessibility review is still open. Each further candidate counts up the same way until the conditions above are met.

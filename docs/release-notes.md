@@ -4,6 +4,12 @@ The app is in German and, since PD-066, in English. UI labels are quoted exactly
 
 ## Unreleased
 
+Nothing yet.
+
+## 1.0.0-rc.2 (2026-12-09)
+
+The second release candidate, with a new `pandomat-web.zip` on GitHub. It brings everything since the first download: Pandomat in English, three more learning paths, many new levels and the garden in several looks. Progress from `1.0.0-rc.1` stays.
+
 ### Calculating with bamboo, and nineteen new puzzles (2026-12-09)
 - **New chapter „Rechnen mit Bambus“** (calculating with bamboo, PD-102) in path 1, before „Labyrinthe“. The panda can't count, so the bamboo counts for it: copy a row two rows down, then plant below as many bamboos as grow on top. Puzzles: everyone moves up one, the bonsai keeps count, twice as many, half as many, three times plus one.
 - **More bonsai puzzles:** „Punktlandung“ (push the bonsai exactly onto the first bamboo), „Bonsai an den Felsen“ (right up to a rock it hides) and „Bonsai-Kolonne“ (a row of bonsais, three squares each).
@@ -168,6 +174,10 @@ The app is in German and, since PD-066, in English. UI labels are quoted exactly
 ### Pandomat in English (2026-12-02)
 - **The whole app in English** (PD-066): buttons, messages, all 63 levels with their stories, hints and step-by-step guides, the introductions in the „Lernbuch“ (Handbook), the glossary and the learning path. The app starts in the browser's language – German for a German browser, English otherwise.
 - **„Sprache · Language“** in „Einstellungen und Hilfe“ (Settings and help) switches between „Wie der Browser“ (Like the browser), „Deutsch“ and „English“ for the whole device. The app reloads; progress, programs and levels stay the same in both languages.
+
+## 1.0.0-rc.1 – download package (2026-12-02)
+
+The first public `pandomat-web.zip` on GitHub. Its version number stayed `1.0.0-rc.1`; it contains these changes on top of the first release candidate.
 
 ### Download and run without installing (2026-12-02)
 - **Ready-made download** (ADR-127): every release on GitHub carries `pandomat-web.zip`. Unpack it and double-click `Pandomat starten (Windows).cmd` on Windows or `Pandomat starten (Mac, Linux).command` on a Mac: a small server starts on this computer and the browser opens Pandomat. Nothing to install on Windows; the Mac needs Python 3. Progress stays in the browser from version to version, because the address is always `http://localhost:8317`. The folder `app/` inside is the same app for a school web server.

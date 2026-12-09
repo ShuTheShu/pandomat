@@ -26,7 +26,7 @@ Pandomat is an offline-capable learning environment in German and English for **
 
 Path 3 is university material in many curricula; the app says so honestly on its card. More in the [guide for teachers and parents](docs/user-guide.md#for-teachers-and-parents-which-path-for-whom).
 
-**Status:** web version `1.0.0-rc.1` (release candidate), milestones M1–M7 complete; Android follows with M8. Evidence: [`release-report-web.md`](docs/development/release-report-web.md), [`progress.md`](docs/development/progress.md).
+**Status:** web version `1.0.0-rc.2` (release candidate), milestones M1–M7 complete; Android follows with M8. Evidence: [`release-report-web.md`](docs/development/release-report-web.md), [`progress.md`](docs/development/progress.md).
 
 ## Key features
 

@@ -1,7 +1,7 @@
 {
   "name": "pandomat",
   "private": true,
-  "version": "1.0.0-rc.1",
+  "version": "1.0.0-rc.2",
   "type": "module",
   "description": "Pandomat – children program a panda with state machines; learning app in German and English, offline PWA",
   "packageManager": "pnpm@12.23.0",
