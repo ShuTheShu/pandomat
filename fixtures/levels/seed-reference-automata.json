@@ -2393,6 +2393,112 @@
       }
     },
     {
+      "levelId": "L125-die-goldene-spur",
+      "revision": 2,
+      "automaton": {
+        "startStateId": "F",
+        "states": [
+          {
+            "id": "F",
+            "name": "Geradeaus",
+            "selectedSensors": [
+              "onBlossom"
+            ]
+          },
+          {
+            "id": "L",
+            "name": "Links probieren",
+            "selectedSensors": [
+              "onBlossom"
+            ]
+          },
+          {
+            "id": "R",
+            "name": "Rechts probieren",
+            "selectedSensors": [
+              "onBlossom"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "Fy",
+            "from": "F",
+            "to": "F",
+            "conditions": {
+              "onBlossom": true
+            },
+            "actions": [
+              "pickBlossom",
+              "move"
+            ]
+          },
+          {
+            "id": "Fn",
+            "from": "F",
+            "to": "L",
+            "conditions": {
+              "onBlossom": false
+            },
+            "actions": [
+              "turnLeft",
+              "turnLeft",
+              "move",
+              "turnRight",
+              "move"
+            ]
+          },
+          {
+            "id": "Ly",
+            "from": "L",
+            "to": "F",
+            "conditions": {
+              "onBlossom": true
+            },
+            "actions": [
+              "pickBlossom",
+              "move"
+            ]
+          },
+          {
+            "id": "Ln",
+            "from": "L",
+            "to": "R",
+            "conditions": {
+              "onBlossom": false
+            },
+            "actions": [
+              "turnLeft",
+              "turnLeft",
+              "move",
+              "move"
+            ]
+          },
+          {
+            "id": "Ry",
+            "from": "R",
+            "to": "F",
+            "conditions": {
+              "onBlossom": true
+            },
+            "actions": [
+              "pickBlossom",
+              "move"
+            ]
+          },
+          {
+            "id": "Rn",
+            "from": "R",
+            "to": "STOP",
+            "conditions": {
+              "onBlossom": false
+            },
+            "actions": []
+          }
+        ]
+      }
+    },
+    {
       "levelId": "L30-labyrinth",
       "revision": 1,
       "automaton": {
@@ -3488,150 +3594,6 @@
             "to": "STOP",
             "conditions": {
               "rockFront": true,
-              "blossomKind": "pink"
-            },
-            "actions": []
-          }
-        ]
-      }
-    },
-    {
-      "levelId": "L125-die-goldene-spur",
-      "revision": 1,
-      "automaton": {
-        "startStateId": "F",
-        "states": [
-          {
-            "id": "F",
-            "name": "Geradeaus",
-            "selectedSensors": [
-              "blossomKind"
-            ]
-          },
-          {
-            "id": "L",
-            "name": "Links probieren",
-            "selectedSensors": [
-              "blossomKind"
-            ]
-          },
-          {
-            "id": "R",
-            "name": "Rechts probieren",
-            "selectedSensors": [
-              "blossomKind"
-            ]
-          }
-        ],
-        "transitions": [
-          {
-            "id": "Fw",
-            "from": "F",
-            "to": "F",
-            "conditions": {
-              "blossomKind": "white"
-            },
-            "actions": [
-              "pickBlossom",
-              "move"
-            ]
-          },
-          {
-            "id": "Fn",
-            "from": "F",
-            "to": "L",
-            "conditions": {
-              "blossomKind": "none"
-            },
-            "actions": [
-              "turnLeft",
-              "turnLeft",
-              "move",
-              "turnRight",
-              "move"
-            ]
-          },
-          {
-            "id": "Fp",
-            "from": "F",
-            "to": "L",
-            "conditions": {
-              "blossomKind": "pink"
-            },
-            "actions": [
-              "turnLeft",
-              "turnLeft",
-              "move",
-              "turnRight",
-              "move"
-            ]
-          },
-          {
-            "id": "Lw",
-            "from": "L",
-            "to": "F",
-            "conditions": {
-              "blossomKind": "white"
-            },
-            "actions": [
-              "pickBlossom",
-              "move"
-            ]
-          },
-          {
-            "id": "Ln",
-            "from": "L",
-            "to": "R",
-            "conditions": {
-              "blossomKind": "none"
-            },
-            "actions": [
-              "turnLeft",
-              "turnLeft",
-              "move",
-              "move"
-            ]
-          },
-          {
-            "id": "Lp",
-            "from": "L",
-            "to": "R",
-            "conditions": {
-              "blossomKind": "pink"
-            },
-            "actions": [
-              "turnLeft",
-              "turnLeft",
-              "move",
-              "move"
-            ]
-          },
-          {
-            "id": "Rw",
-            "from": "R",
-            "to": "F",
-            "conditions": {
-              "blossomKind": "white"
-            },
-            "actions": [
-              "pickBlossom",
-              "move"
-            ]
-          },
-          {
-            "id": "Rn",
-            "from": "R",
-            "to": "STOP",
-            "conditions": {
-              "blossomKind": "none"
-            },
-            "actions": []
-          },
-          {
-            "id": "Rp",
-            "from": "R",
-            "to": "STOP",
-            "conditions": {
               "blossomKind": "pink"
             },
             "actions": []

@@ -134,7 +134,7 @@ test('"Level neu beginnen" resets program, hints, guide and progress of this lev
   // Saved at once: a reload shows the level as not started.
   await page.reload()
   await page.goto('/#/learn')
-  await expect(page.getByText(/von 45 Leveln abgeschlossen/)).toHaveText(/^0 von 45/)
+  await expect(page.getByText(/von 46 Leveln abgeschlossen/)).toHaveText(/^0 von 46/)
 })
 
 test('"Hilfe: So baust du ein Programm" in the sandbox opens only the first time, below the program, with an X', async ({

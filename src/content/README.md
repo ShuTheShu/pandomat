@@ -82,13 +82,13 @@ The levels follow the concept [`patterns-and-regular-expressions.md`](../../docs
 
 ## Puzzles with an idea, not a big automaton (PD-100)
 
-Thirteen optional levels in paths 1 to 3, five of them in „Bunte Beete“, each right after the main level it builds on. They introduce nothing (no `concepts`, no introduction) and leave every existing level as it was. `tests/golden/puzzle-levels.test.ts` shows for each that the obvious try fails.
+Thirteen optional levels in paths 1 to 3, four of them in „Bunte Beete“ (five until PD-101), each right after the main level it builds on. They introduce nothing (no `concepts`, no introduction) and leave every existing level as it was. `tests/golden/puzzle-levels.test.ts` shows for each that the obvious try fails.
 
 - **`L116-bonsais-einparken`** is the only direct-control puzzle (difficulty 0). The right bonsai can only be pushed down; it reaches its bamboo through the doors in the outer rock columns, across the edge. A breadth-first search in the test proves 26 actions as the shortest way and no way without the edge.
 - **`L117-unter-welchem-bonsai`** has no rocks: pushing a bonsai on would pile it onto the next one (`CANNOT_PUSH_BONSAI`), so the panda pushes once, looks and walks round. The number of bonsais and the one with the bamboo differ in every world.
 - **`L118-die-falsche-luecke`** puts a rock behind every bonsai of the row, so the program of L07 fails at the first bonsai instead of walking through a wrong gap unnoticed.
 - **`L119-bonsai-weltreise`** checks `bonsaiAt` and `blossomAt` on the start cell of the bonsai: the bamboo under it must survive the trip. The marker the panda plants stays; no criterion can forbid it, and the task does not ask to remove it.
-- **`L125-die-goldene-spur`** is a program level with colored bamboo, like L42. Each green bamboo lies beside the trail, where a probe would find it, so „Auf Bambus“ instead of „Bambus?“ harvests it. The trail never touches itself, so a probe never finds a later part of it.
+- **`L125-die-goldene-spur`** keeps its id but is „Die Bambusspur“ since revision 2 (PD-101): a trail of green bamboo in chapter 7, right after L29, with „Auf Bambus“. Harvesting wipes out the trail behind the panda, so each probe – straight on, left, right – is a state. The trail never touches itself, so a probe never finds a later part of it and any order of probes works; the test proves both orders.
 - **`L120-hin-und-her-mit-zwei-zustaenden`** copies the worlds of L52 and adds `maxStates: 2`, the first built-in level with a state limit.
 - **`L123-vorn-und-hinten-abschneiden`** gives the chain „Bambus, Lücke, Bambus“ with `locks.editable: ['jumps']` and no locked state, so jumps may start anywhere; its words reject the jumps of `L124-es-darf-etwas-fehlen`, and the other way round.
 

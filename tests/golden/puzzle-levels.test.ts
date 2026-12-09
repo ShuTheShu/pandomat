@@ -330,33 +330,85 @@ describe('the jump puzzles: where the jumps lead decides what may be missing', (
   })
 })
 
-describe('„Die goldene Spur“: feel your way along, by color', () => {
+describe('„Die Bambusspur“ (PD-101): feel your way along a trail that the harvest wipes out behind you', () => {
   const id = 'L125-die-goldene-spur'
+  const DIRECTIONS = ['north', 'east', 'south', 'west'] as const
+  const harvest: ActionId[] = ['pickBlossom', 'move']
+  const back: ActionId[] = ['turnLeft', 'turnLeft', 'move']
+  // The probes, each from the empty square of the failed probe before it.
+  const toLeft: ActionId[] = [...back, 'turnRight', 'move']
+  const toRight: ActionId[] = [...back, 'turnLeft', 'move']
+  const across: ActionId[] = [...back, 'move']
+  const probes = (steps: { first: ActionId[]; second?: ActionId[] }): Automaton => {
+    const states = ['F', 'A', ...(steps.second === undefined ? [] : ['B'])]
+    return {
+      startStateId: 'F',
+      states: states.map((s) => ({ id: s, name: s, selectedSensors: ['onBlossom'] })),
+      transitions: [
+        ...states.map((s) => rule(s, 'F', { onBlossom: true }, harvest)),
+        rule('F', 'A', { onBlossom: false }, steps.first),
+        steps.second === undefined
+          ? rule('A', 'STOP', { onBlossom: false }, [])
+          : rule('A', 'B', { onBlossom: false }, steps.second),
+        ...(steps.second === undefined ? [] : [rule('B', 'STOP', { onBlossom: false }, [])]),
+      ],
+    }
+  }
 
-  it('every world: the panda starts on golden bamboo, and green bamboo lies beside the trail', () => {
+  it('every world is one green trail that never touches itself; the panda stands on its start, facing along it', () => {
     for (const w of worlds(id)) {
-      const golden = w.blossoms.filter((b) => b.kind === 'white')
-      expect(containsCell(golden, w.panda)).toBe(true)
-      for (const green of w.blossoms.filter((b) => b.kind !== 'white'))
-        expect(
-          (['north', 'east', 'south', 'west'] as const).some((d) =>
-            containsCell(golden, neighbor(w, green, d)),
-          ),
-        ).toBe(true)
+      const trail = w.blossoms
+      expect(trail.every((b) => b.kind === undefined || b.kind === 'pink')).toBe(true)
+      const around = (c: Cell) =>
+        DIRECTIONS.map((d) => neighbor(w, c, d)).filter((n) => containsCell(trail, n))
+      // A path: two ends, every other square with exactly two neighbours on the trail, all connected.
+      expect(trail.filter((c) => around(c).length === 1)).toHaveLength(2)
+      expect(trail.every((c) => around(c).length <= 2)).toBe(true)
+      const reached: Cell[] = [w.panda]
+      // The iterator also visits the squares pushed while it runs: a breadth-first search.
+      for (const c of reached) for (const n of around(c)) if (!containsCell(reached, n)) reached.push(n)
+      expect(reached).toHaveLength(trail.length)
+      expect(around(w.panda)).toEqual([neighbor(w, w.panda, w.panda.direction)])
     }
   })
 
-  it('with „Auf Bambus“ instead of „Bambus?“ the panda follows the green bamboo too', () => {
-    const ref = reference(id)
-    const byOnBlossom: Automaton = {
-      ...ref,
-      states: ref.states.map((s) => ({ ...s, selectedSensors: ['onBlossom'] })),
-      transitions: ref.transitions
-        .filter((t) => t.conditions.blossomKind !== 'pink')
-        .map((t) => ({ ...t, conditions: { onBlossom: t.conditions.blossomKind === 'white' } })),
+  it('the trail bends both ways, so probing only straight on, or never to one side, is not enough', () => {
+    expect(solves(id, probes({ first: toLeft }))).toBe(false)
+    expect(solves(id, probes({ first: toRight }))).toBe(false)
+    const straightOnly: Automaton = {
+      startStateId: 'F',
+      states: [{ id: 'F', name: 'F', selectedSensors: ['onBlossom'] }],
+      transitions: [
+        rule('F', 'F', { onBlossom: true }, harvest),
+        rule('F', 'STOP', { onBlossom: false }, []),
+      ],
     }
-    expect(solves(id, byOnBlossom)).toBe(false)
-    expect(solves(id, ref)).toBe(true)
+    expect(solves(id, straightOnly)).toBe(false)
+  })
+
+  it('stepping back to feel again finds nothing: the square behind is harvested', () => {
+    // A learner's first idea: go back after a miss and decide there. Back on the trail the panda
+    // feels the same as on the miss, so a state cannot tell „back on the trail“ from „lost“.
+    const w = worlds(id)[0]!
+    let world = w
+    for (const action of [...harvest, ...back]) {
+      const result = applyAction(world, action)
+      if (!result.ok) throw new Error(action)
+      world = result.world
+    }
+    expect({ x: world.panda.x, y: world.panda.y }).toEqual({ x: w.panda.x, y: w.panda.y })
+    expect(containsCell(world.blossoms, world.panda)).toBe(false)
+  })
+
+  it('probing right before left works as well as the reference, since the trail never touches itself', () => {
+    expect(solves(id, probes({ first: toRight, second: across }))).toBe(true)
+    expect(solves(id, probes({ first: toLeft, second: across }))).toBe(true)
+    expect(solves(id, reference(id))).toBe(true)
+    expect(reference(id).states.map((s) => s.selectedSensors)).toEqual([
+      ['onBlossom'],
+      ['onBlossom'],
+      ['onBlossom'],
+    ])
   })
 })
 

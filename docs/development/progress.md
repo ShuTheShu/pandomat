@@ -62,9 +62,21 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | Path 3: runs in a table, only jumps, the jump table | Done (2026-12-09) for the web version; a test with lay people follows | Log "Path 3: runs in a table and the jump table"; branch `feat/path3-runs-and-jumps`; PD-096–PD-098, ADR-146–ADR-148 |
 | Path 3 review: no main level builds on a puzzle, distinct table names | Done (2026-12-09) for the web version | Log "Path 3: review"; branch `fix/path3-review`; PD-099 |
 | Thirteen puzzles in paths 1–3: a creative idea, a small automaton | Done (2026-12-09) for the web version | Log "Thirteen new puzzles"; branch `feat/knobel-levels`; PD-100 |
+| „Die goldene Spur“ becomes „Die Bambusspur“ in „Labyrinthe“ | Done (2026-12-09) for the web version | Log "„Die Bambusspur“"; branch `feat/bamboo-trail`; PD-101 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-12-09 – „Die Bambusspur“ (PD-101)
+
+**Reason:** the owner solved „Die goldene Spur“ (L125). The colors only doubled rules; the hard part was to make the automaton stop, because going back does not help. They asked for a version with green bamboo only, in another chapter.
+
+**What changed (L125, revision 2; content only):**
+- „Die Bambusspur“: a trail of green bamboo with „Auf Bambus“, three worlds (both bends, one across the edge), new hints about the harvested trail behind the panda. The id `L125-die-goldene-spur` stays.
+- Moved from chapter 10 „Bunte Beete“ to chapter 7 „Labyrinthe“, right after „An der Wand entlang“ (L29), in the learning path, the level collection and the reference fixture. Path 1 now has 46 levels, path 2 28.
+- `tests/golden/puzzle-levels.test.ts`: every world is one trail that never touches itself; probing only straight on or to one side fails; both probe orders pass. UI and E2E counts, English overlays, PD-101 (amends PD-100), user guide, release notes, `src/content/README.md`; screenshots `start.png`, `learning-path.png` and `level-solved.png` recaptured (counts). No pixel baseline changed.
+
+**Verification:** typecheck, lint and prettier clean; unit tests 2811 passed (1 skipped, as before); `python tools/validate_bundle.py` OK (128 seed levels); content translations complete. E2E of `levels`, `guides`, `lessons`, `profiles` and `learn-flow` on every project: 263 passed, 1 failed – WebKit, `guides.spec.ts` „Level neu beginnen“, under parallel load on Windows; it passed alone (18 s; in CI it takes 7 s). Pixel tests: 64 passed, no baseline changed. Android (M8) is postponed and not affected.
 
 ### 2026-12-09 – Thirteen new puzzles (PD-100)
 

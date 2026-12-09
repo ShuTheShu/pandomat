@@ -15,19 +15,19 @@ async function solveFirstProgramLevel(page: Page): Promise<void> {
   await expect(page.getByText('Level geschafft!')).toBeVisible()
 }
 
-const pathProgress = (page: Page) => page.getByText(/von 45 Leveln abgeschlossen/)
+const pathProgress = (page: Page) => page.getByText(/von 46 Leveln abgeschlossen/)
 
 test('"Lernpfad zurücksetzen" starts the path again and keeps the sandbox', async ({ page }) => {
   await solveFirstProgramLevel(page)
   await page.goto('/#/learn')
-  await expect(pathProgress(page)).toHaveText(/^1 von 45/)
+  await expect(pathProgress(page)).toHaveText(/^1 von 46/)
   await page.goto('/#/settings')
   await page.getByRole('button', { name: 'Lernpfad zurücksetzen' }).click()
   await expect(page.getByText(/Wirklich zurücksetzen\?/)).toBeVisible()
   await page.getByRole('button', { name: 'Ja, Lernpfad zurücksetzen' }).click()
   await expect(page.getByText('Der Lernpfad ist zurückgesetzt.', { exact: false })).toBeVisible()
   await page.goto('/#/learn')
-  await expect(pathProgress(page)).toHaveText(/^0 von 45/)
+  await expect(pathProgress(page)).toHaveText(/^0 von 46/)
   // The level program is gone as well: a new one, whose rule has no action yet (PD-046).
   await page.goto('/#/learn/L04-bluete-ablegen/table')
   await expect(actionTile(page, 1, 'Zustand 1', 1)).toHaveCount(0)
@@ -37,7 +37,7 @@ test('"Lernpfad zurücksetzen" starts the path again and keeps the sandbox', asy
   // Survives a reload: the records were deleted from the database.
   await page.reload()
   await page.goto('/#/learn')
-  await expect(pathProgress(page)).toHaveText(/^0 von 45/)
+  await expect(pathProgress(page)).toHaveText(/^0 von 46/)
 })
 
 test('profiles keep separate learning paths and can be switched', async ({ page }) => {
@@ -48,13 +48,13 @@ test('profiles keep separate learning paths and can be switched', async ({ page 
   await page.getByRole('button', { name: 'Zu „Lena“ wechseln' }).click()
   await expect(page.getByText('Profil: Lena')).toBeVisible()
   await page.goto('/#/learn')
-  await expect(pathProgress(page)).toHaveText(/^0 von 45/)
+  await expect(pathProgress(page)).toHaveText(/^0 von 46/)
   // Back to the first profile: its progress is still there.
   await page.goto('/#/settings')
   await page.getByRole('button', { name: 'Zu „Mein Profil“ wechseln' }).click()
   await expect(page.getByText('Profil: Mein Profil')).toBeVisible()
   await page.goto('/#/learn')
-  await expect(pathProgress(page)).toHaveText(/^1 von 45/)
+  await expect(pathProgress(page)).toHaveText(/^1 von 46/)
   // Lena can be renamed and deleted from another profile.
   await page.goto('/#/settings')
   await page.getByRole('button', { name: '„Lena“ löschen' }).click()

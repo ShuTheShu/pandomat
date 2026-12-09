@@ -2364,16 +2364,16 @@
     "source": "456724ed"
   },
   "levels/L125-die-goldene-spur/metadata/title": {
-    "text": "The golden trail",
-    "source": "95376fcf"
+    "text": "The bamboo trail",
+    "source": "1208e7a1"
   },
   "levels/L125-die-goldene-spur/metadata/description": {
-    "text": "A trail of golden bamboos leads through the garden. You are standing on its start, facing along it. Follow the trail and harvest every golden bamboo. The green bamboos stay. The trail goes straight on or turns, but it never splits. When no golden bamboo comes any more, stop.",
-    "source": "fd3e2600"
+    "text": "As in “Along the wall”, you follow a way. But here there are no walls, only a trail of bamboo. You are standing on its start, facing along it. Follow the trail and harvest every bamboo. The trail goes straight on or turns, but it never splits. When no bamboo comes any more, stop.",
+    "source": "4663f803"
   },
   "levels/L125-die-goldene-spur/metadata/story": {
-    "text": "A golden trail! But I can only feel what I am standing on.",
-    "source": "f617d26d"
+    "text": "No walls, only bamboo! And I can only feel what I am standing on.",
+    "source": "9bec0a94"
   },
   "levels/L125-die-goldene-spur/testCases/main/name": {
     "text": "Main garden",
@@ -2383,17 +2383,21 @@
     "text": "Test garden 2",
     "source": "777ec4ba"
   },
+  "levels/L125-die-goldene-spur/testCases/ueber-den-rand/name": {
+    "text": "Over the edge",
+    "source": "8bc58056"
+  },
   "levels/L125-die-goldene-spur/hints/0": {
-    "text": "You only feel what you stand on. So you try: one step forward, and if there is no golden bamboo there, back again.",
-    "source": "55f925d2"
+    "text": "You only feel what you stand on. So you try one step, and go back if there is no bamboo there.",
+    "source": "99540186"
   },
   "levels/L125-die-goldene-spur/hints/1": {
-    "text": "Try straight on first, then left, then right. Each try is a state of its own.",
-    "source": "dc4acb57"
+    "text": "Back on the trail you feel nothing any more, because you have harvested the bamboo there. Your state must remember what you have tried.",
+    "source": "cee49285"
   },
   "levels/L125-die-goldene-spur/hints/2": {
-    "text": "If there is no golden bamboo on the right either, the trail has ended.",
-    "source": "d3e0e177"
+    "text": "Straight on, left, right: each try is a state. Going back and making the next try fit into one rule.",
+    "source": "9a9de0be"
   },
   "levels/L43-eine-weisse-dabei/metadata/title": {
     "text": "A golden one among them",
