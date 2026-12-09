@@ -510,5 +510,93 @@
   "retell/L128-der-farbrahmen": {
     "text": "Yes if the first and the last bamboo have the same color. Gaps don’t count.",
     "source": "aee74d29"
+  },
+  "retell/L129-punktlandung": {
+    "text": "Push the bonsai onto the first bamboo. The bamboo stays where it is.",
+    "source": "4f8abd72"
+  },
+  "retell/L130-bonsai-an-den-felsen": {
+    "text": "Push the bonsai right up to the rock, but not into it.",
+    "source": "908e24a9"
+  },
+  "retell/L131-bonsai-kolonne": {
+    "text": "Push every bonsai three squares on, onto its bamboo. Then back to the start.",
+    "source": "2c7b9a77"
+  },
+  "retell/L132-schnitzeljagd": {
+    "text": "A rock beside you shows where to turn at the next bamboo. Harvest everything.",
+    "source": "d018fbf1"
+  },
+  "retell/L133-genau-in-der-mitte": {
+    "text": "Find the square exactly between the two bamboos and stop there.",
+    "source": "96c33b4a"
+  },
+  "retell/L134-bambus-kopieren": {
+    "text": "Two rows further down, plant an exact copy of the bamboo row.",
+    "source": "2abc6cd8"
+  },
+  "retell/L135-alle-eins-weiter": {
+    "text": "Every bamboo moves one square forward. The gaps move with them.",
+    "source": "678827c8"
+  },
+  "retell/L136-der-bonsai-zaehlt-mit": {
+    "text": "For every bamboo you harvest, the bonsai moves one square back.",
+    "source": "899cd436"
+  },
+  "retell/L137-zusammenruecken": {
+    "text": "Below, from the rock on, plant as many bamboos as grow on top. No gaps.",
+    "source": "ca2cbb4d"
+  },
+  "retell/L138-doppelt-so-viele": {
+    "text": "For every bamboo on top, plant two below, from the rock on.",
+    "source": "e2280b38"
+  },
+  "retell/L139-halb-so-viele": {
+    "text": "For every two bamboos on top, plant one below, from the rock on.",
+    "source": "3773c64a"
+  },
+  "retell/L140-dreimal-plus-eins": {
+    "text": "Below, three times as many bamboos should grow as on top, and one more.",
+    "source": "8dfebfab"
+  },
+  "retell/L141-gleich-viele-wechsel": {
+    "text": "Yes if the bed changes from bamboo to gap as often as the other way round.",
+    "source": "cb57f082"
+  },
+  "retell/L142-gold-nach-oben-gruen-nach-unten": {
+    "text": "Plant a bamboo above every golden bamboo, and one below every green one.",
+    "source": "4bb047ba"
+  },
+  "retell/L143-die-waage": {
+    "text": "Green weighs left, gold right. Yes if the scales never tip far and end up level.",
+    "source": "2100708e"
+  },
+  "retell/L144-punkte-auszahlen": {
+    "text": "Green counts one point, gold two. Plant one bamboo per point below, at the rock.",
+    "source": "c77a70df"
+  },
+  "retell/L145-goldsuche-im-labyrinth": {
+    "text": "Harvest all the gold in the maze and come back to your starting square.",
+    "source": "87873592"
+  },
+  "retell/L146-gold-im-bunten-labyrinth": {
+    "text": "Harvest only the gold in the maze. Stop when the bonsai is in front of you again.",
+    "source": "e90df987"
+  },
+  "retell/L147-laeufe-wie-kaninchen": {
+    "text": "Count the runs for longer and longer rows of bamboo. Can you see a pattern?",
+    "source": "b3a92f9c"
+  },
+  "retell/L148-eine-sorte-fehlt": {
+    "text": "Yes if gap, green or golden doesn’t occur in the word at all.",
+    "source": "b46a1934"
+  },
+  "retell/L149-was-kann-noch-fehlen": {
+    "text": "Fill in the state table of the guessing automaton. Start with all targets of the jumps.",
+    "source": "1b88e7dc"
+  },
+  "retell/L150-ja-und-nein-tauschen": {
+    "text": "Mia and Ben swap Yes and No. Find a word on which they disagree.",
+    "source": "4613cb79"
   }
 }

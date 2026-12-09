@@ -122,8 +122,9 @@ describe('four learning paths (PD-078, PD-079, PD-081)', () => {
     expect(LEARN_PATHS.map((p) => p.id)).toEqual(['pfad-1', 'pfad-2', 'pfad-3', 'pfad-4'])
     expect(LEARN_PATHS[0]?.chapters.at(-1)?.id).toBe('labyrinthe')
     expect(LEARN_PATHS[1]?.chapters[0]?.id).toBe('eine-aktion')
-    expect(levelsOfPath(PATH_1, true)).toHaveLength(36)
-    expect(levelsOfPath(PATH_2, true)).toHaveLength(17)
+    // PD-102 adds the chapter „Rechnen mit Bambus“ with two main levels, and one main level to „Bunte Beete“.
+    expect(levelsOfPath(PATH_1, true)).toHaveLength(38)
+    expect(levelsOfPath(PATH_2, true)).toHaveLength(18)
   })
 
   it('gets harder path by path: „Einstieg“, „Fortgeschritten“, „Meisterklasse“ (PD-080, PD-081)', () => {
@@ -144,9 +145,9 @@ describe('four learning paths (PD-078, PD-079, PD-081)', () => {
     // right after following the runs. PD-092 lets the learner follow and play a jump before building
     // one, and adds a smaller step and a state table to removing jumps. PD-094 derives the table of
     // each conversion in a level of its own before building from it, PD-098 the jump table before
-    // removing the first jump. PD-100 adds two puzzles about where jumps lead.
+    // removing the first jump. PD-100 adds two puzzles about where jumps lead, PD-102 four more puzzles.
     expect(levelsOfPath(PATH_3, true)).toHaveLength(31)
-    expect(levelsOfPath(PATH_3)).toHaveLength(39)
+    expect(levelsOfPath(PATH_3)).toHaveLength(43)
     expect(levelsOfPath(PATH_3, true).slice(0, 10)).toEqual([
       'L103-mitlaufen',
       'L104-die-tabelle-eines-automaten',
@@ -162,6 +163,7 @@ describe('four learning paths (PD-078, PD-079, PD-081)', () => {
     const chapter = (id: string) => PATH_3.chapters.find((c) => c.id === id)?.levels.map((l) => l.levelId)
     expect(chapter('umwandeln')).toEqual([
       'L73-zwei-automaten-eine-sprache',
+      'L150-ja-und-nein-tauschen',
       'L74-aus-mengen-werden-zustaende',
       'L113-erst-die-tabelle',
       'L75-selbst-umwandeln',
@@ -178,6 +180,7 @@ describe('four learning paths (PD-078, PD-079, PD-081)', () => {
       'L80-erst-das-eine-dann-das-andere',
       'L124-es-darf-etwas-fehlen',
       'L81-immer-wieder-von-vorn',
+      'L148-eine-sorte-fehlt',
     ])
     expect(chapter('spruenge-entfernen')).toEqual([
       'L82-wohin-ohne-lesen',
@@ -188,6 +191,7 @@ describe('four learning paths (PD-078, PD-079, PD-081)', () => {
       'L85-hintereinander-ohne-spruenge',
       'L112-spruenge-in-der-tabelle',
       'L86-direkt-zum-dea',
+      'L149-was-kann-noch-fehlen',
     ])
   })
 
@@ -216,7 +220,7 @@ describe('four learning paths (PD-078, PD-079, PD-081)', () => {
   })
 
   it('starts the numbering again in each path, and „Weiter mit“ ends with each path', () => {
-    expect(pathEntry('L30-labyrinth')).toMatchObject({ pathNumber: 1, chapterNumber: 7, number: 36 })
+    expect(pathEntry('L30-labyrinth')).toMatchObject({ pathNumber: 1, chapterNumber: 8, number: 38 })
     expect(pathEntry('L50-kehrtwende-einzeln')).toMatchObject({ pathNumber: 2, chapterNumber: 1, number: 1 })
     expect(nextMainLevel('L30-labyrinth')).toBeUndefined()
     expect(nextMainLevel('L45-keine-gleichen-nachbarn')).toBeUndefined()

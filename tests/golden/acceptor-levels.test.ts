@@ -79,6 +79,17 @@ const LANGUAGES: Readonly<Record<string, (w: Word) => boolean>> = {
     const bamboos = w.filter((s) => s !== 'none')
     return bamboos.length === 0 || bamboos[0] === bamboos.at(-1)
   },
+  // Puzzles of PD-102: no counting needed for the changes, a balance with three positions, a missing kind.
+  'L141-gleich-viele-wechsel': (w) => w.length === 0 || w[0] === w.at(-1),
+  'L143-die-waage': (w) => {
+    let weight = 0
+    for (const s of w) {
+      weight += s === 'pink' ? 1 : s === 'white' ? -1 : 0
+      if (Math.abs(weight) > 1) return false
+    }
+    return weight === 0
+  },
+  'L148-eine-sorte-fehlt': (w) => !(['none', 'pink', 'white'] as const).every((s) => w.includes(s)),
   'L61-von-hand': (w) => w.includes('pink'),
   'L62-ungerade-viele': (w) => count(w, 'pink') % 2 === 1,
   // Path 3, chapter „Die Zustandstabelle“: automata with one next state per symbol first.
@@ -91,6 +102,7 @@ const LANGUAGES: Readonly<Record<string, (w: Word) => boolean>> = {
   'L66-alle-laeufe': secondLast,
   'L67-in-welchen-zustaenden': secondLast,
   'L68-wie-viele-laeufe': (w) => w.length > 0 && w.every((s) => s === 'pink'),
+  'L147-laeufe-wie-kaninchen': (w) => w.length > 0 && w.every((s) => s === 'pink'),
   'L108-eine-regel-fehlt': (w) => w.includes('pink'),
   'L69-das-vorletzte-zeichen': secondLast,
   'L70-bambus-luecke-bambus': (w) => wordKey(w).includes('pink,none,pink'),
@@ -139,6 +151,8 @@ const DISTINGUISH_LANGUAGES: Readonly<Record<string, readonly [(w: Word) => bool
   {
     'L63-gleich-oder-verschieden': [(w) => count(w, 'pink') === 2, (w) => count(w, 'pink') >= 2],
     'L73-zwei-automaten-eine-sprache': [secondLast, secondLast],
+    // PD-102: swapping Ja and Nein turns Ben's automaton into the opposite, but Mia's says Ja to all.
+    'L150-ja-und-nein-tauschen': [() => true, (w) => !secondLast(w)],
     'L90-klammern': [
       (w) => w[0] === 'none' && bambooGapPieces(w.slice(1)),
       (w) => w[0] === 'none' && w[1] === 'pink' && w.slice(2).every((s) => s === 'none'),

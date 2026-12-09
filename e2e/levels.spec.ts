@@ -82,7 +82,7 @@ async function testWorld(page: Page, world: string, speed = 'max'): Promise<void
 test('the learning path is a garden path map with chapters, branches and a suggested start', async ({
   page,
 }) => {
-  // Four axe scans of the whole path map: with the puzzles of PD-100 (128 levels) WebKit needed more
+  // Four axe scans of the whole path map: with the puzzles of PD-100 (128 levels, 150 since PD-102) WebKit needed more
   // than the default 30 s in a full parallel run (8 s alone), so this test gets the slow budget.
   test.slow()
   await page.goto('/#/learn')
@@ -98,7 +98,7 @@ test('the learning path is a garden path map with chapters, branches and a sugge
   await expect(path.locator('.station.is-lesson')).toHaveCount(21)
   await expect(path.getByRole('heading', { level: 3 })).toHaveCount(7)
   await expect(path.getByRole('heading', { level: 3 }).first()).toHaveText('Kapitel 1 Den Panda kennenlernen')
-  await expect(path).toContainText('0 von 46 Leveln abgeschlossen')
+  await expect(path).toContainText('0 von 58 Leveln abgeschlossen')
   // Main levels are numbered; optional "Knobel" levels branch off without a number.
   await expect(station(page, 'Erste Schritte')).toHaveAccessibleName(
     /^Level 1: Erste Schritte\s*, Noch nicht begonnen, Schwierigkeit 0 von 5$/,

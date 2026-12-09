@@ -5,7 +5,16 @@
       "difficulty": 1,
       "title": "Panda-Programme",
       "intro": "Erst steuerst du den Panda selbst, dann schreibst du Programme: Sensoren, Zustände und am Ende Labyrinthe.",
-      "chapters": ["kennenlernen", "erste-programme", "blueten", "bonsai", "wege", "merken", "labyrinthe"],
+      "chapters": [
+        "kennenlernen",
+        "erste-programme",
+        "blueten",
+        "bonsai",
+        "wege",
+        "merken",
+        "rechnen",
+        "labyrinthe"
+      ],
       "done": {
         "title": "Du kannst den Panda programmieren!",
         "text": "Vom ersten Schritt bis durchs Labyrinth: Sensoren, Zustände und Regeln hast du alle schon benutzt."
@@ -176,6 +185,10 @@
         },
         {
           "levelId": "L08-bluete-zum-bonsai"
+        },
+        {
+          "levelId": "L129-punktlandung",
+          "optional": true
         }
       ]
     },
@@ -213,6 +226,10 @@
         {
           "levelId": "L24-einmal-rundherum",
           "concepts": ["merkzeichen"]
+        },
+        {
+          "levelId": "L130-bonsai-an-den-felsen",
+          "optional": true
         }
       ]
     },
@@ -244,6 +261,47 @@
         },
         {
           "levelId": "L59-spur-lesen"
+        },
+        {
+          "levelId": "L131-bonsai-kolonne",
+          "optional": true
+        },
+        {
+          "levelId": "L132-schnitzeljagd",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "rechnen",
+      "title": "Rechnen mit Bambus",
+      "intro": "Der Panda kann nicht zählen. Aber Bambus kann für ihn zählen: Für jeden geernteten Bambus pflanzt er woanders etwas.",
+      "levels": [
+        {
+          "levelId": "L134-bambus-kopieren"
+        },
+        {
+          "levelId": "L135-alle-eins-weiter",
+          "optional": true
+        },
+        {
+          "levelId": "L136-der-bonsai-zaehlt-mit",
+          "optional": true
+        },
+        {
+          "levelId": "L137-zusammenruecken"
+        },
+        {
+          "levelId": "L138-doppelt-so-viele",
+          "optional": true
+        },
+        {
+          "levelId": "L139-halb-so-viele",
+          "optional": true
+        },
+        {
+          "levelId": "L140-dreimal-plus-eins",
+          "optional": true
         }
       ]
     },
@@ -269,6 +327,10 @@
         },
         {
           "levelId": "L32-grosses-labyrinth",
+          "optional": true
+        },
+        {
+          "levelId": "L133-genau-in-der-mitte",
           "optional": true
         }
       ]
@@ -358,6 +420,10 @@
         {
           "levelId": "L121-keine-einsame-luecke",
           "optional": true
+        },
+        {
+          "levelId": "L141-gleich-viele-wechsel",
+          "optional": true
         }
       ]
     },
@@ -369,6 +435,9 @@
         {
           "levelId": "L42-nur-die-weissen",
           "concepts": ["bluetensorte", "sensor-bluete-welche"]
+        },
+        {
+          "levelId": "L142-gold-nach-oben-gruen-nach-unten"
         },
         {
           "levelId": "L43-eine-weisse-dabei",
@@ -398,6 +467,22 @@
         },
         {
           "levelId": "L128-der-farbrahmen",
+          "optional": true
+        },
+        {
+          "levelId": "L143-die-waage",
+          "optional": true
+        },
+        {
+          "levelId": "L144-punkte-auszahlen",
+          "optional": true
+        },
+        {
+          "levelId": "L145-goldsuche-im-labyrinth",
+          "optional": true
+        },
+        {
+          "levelId": "L146-gold-im-bunten-labyrinth",
           "optional": true
         }
       ]
@@ -463,6 +548,10 @@
         {
           "levelId": "L68-wie-viele-laeufe",
           "optional": true
+        },
+        {
+          "levelId": "L147-laeufe-wie-kaninchen",
+          "optional": true
         }
       ]
     },
@@ -504,6 +593,10 @@
       "levels": [
         {
           "levelId": "L73-zwei-automaten-eine-sprache"
+        },
+        {
+          "levelId": "L150-ja-und-nein-tauschen",
+          "optional": true
         },
         {
           "levelId": "L74-aus-mengen-werden-zustaende",
@@ -564,6 +657,10 @@
         {
           "levelId": "L81-immer-wieder-von-vorn",
           "optional": true
+        },
+        {
+          "levelId": "L148-eine-sorte-fehlt",
+          "optional": true
         }
       ]
     },
@@ -599,6 +696,10 @@
         },
         {
           "levelId": "L86-direkt-zum-dea",
+          "optional": true
+        },
+        {
+          "levelId": "L149-was-kann-noch-fehlen",
           "optional": true
         }
       ]

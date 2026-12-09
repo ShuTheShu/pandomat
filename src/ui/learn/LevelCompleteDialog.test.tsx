@@ -34,7 +34,7 @@ describe('delay of „Super, geschafft!“ (PD-063)', () => {
 // the bonus level „Lücken füllen“ branching off; „Labyrinth“ has two; the last main level has none
 // after it.
 const BRANCHING = 'L03-zwei-blueten'
-const TWO_BRANCHES = 'L30-labyrinth'
+const SEVERAL_BRANCHES = 'L30-labyrinth'
 const LAST_MAIN = 'L45-keine-gleichen-nachbarn'
 
 function builtIn(id: string) {
@@ -112,7 +112,7 @@ describe('„Super, geschafft!“ when a level becomes completed (ADR-045, ADR-1
     })
     const dialog = screen.getByRole('dialog', { name: 'Super, geschafft!' })
     expect(dialog).toHaveTextContent('Du hast „Der Bambus am Felsen“ gelöst.')
-    expect(dialog).toHaveTextContent('1 von 46 Leveln in Pfad 1 geschafft')
+    expect(dialog).toHaveTextContent('1 von 58 Leveln in Pfad 1 geschafft')
     expect(within(dialog).getByText('Hauptweg')).toBeInTheDocument()
     const next = within(dialog).getByRole('link', { name: 'Weiter mit „Bis zum Bambus schieben“' })
     expect(next).toHaveAttribute('href', '#/learn/L19-bis-zur-bluete-schieben/task')
@@ -141,14 +141,14 @@ describe('„Super, geschafft!“ when a level becomes completed (ADR-045, ADR-1
   })
 
   it('closes on Escape although it is not modal', () => {
-    renderDialog(TWO_BRANCHES)
-    complete(TWO_BRANCHES)
+    renderDialog(SEVERAL_BRANCHES)
+    complete(SEVERAL_BRANCHES)
     act(() => {
       vi.advanceTimersByTime(CELEBRATION_PAUSE_MS)
     })
     const dialog = screen.getByRole('dialog', { name: 'Super, geschafft!' })
     expect(dialog).toHaveTextContent('Hier zweigen Knobel-Level ab.')
-    expect(within(dialog).getAllByRole('link', { name: /^Knobel-Level/ })).toHaveLength(2)
+    expect(within(dialog).getAllByRole('link', { name: /^Knobel-Level/ })).toHaveLength(3)
     fireEvent.keyDown(dialog, { key: 'Escape' })
     expect(screen.queryByRole('heading', { name: 'Super, geschafft!' })).toBeNull()
   })
@@ -160,6 +160,10 @@ describe('„Super, geschafft!“ when a level becomes completed (ADR-045, ADR-1
         'L122-goldene-punkte',
         'L127-gold-zwischen-gruen',
         'L128-der-farbrahmen',
+        'L143-die-waage',
+        'L144-punkte-auszahlen',
+        'L145-goldsuche-im-labyrinth',
+        'L146-gold-im-bunten-labyrinth',
       ])
         progress().getState().markCompleted(id, builtIn(id).revision)
     })
@@ -174,7 +178,7 @@ describe('„Super, geschafft!“ when a level becomes completed (ADR-045, ADR-1
       '#/learn',
     )
     expect(within(dialog).queryByRole('region', { name: 'Abzweigung zum Knobeln' })).toBeNull()
-    expect(dialog).toHaveTextContent('5 von 28 Leveln in Pfad 2 geschafft')
+    expect(dialog).toHaveTextContent('9 von 34 Leveln in Pfad 2 geschafft')
   })
 
   /** Completes every main level of a path except `except`. */
@@ -187,16 +191,16 @@ describe('„Super, geschafft!“ when a level becomes completed (ADR-045, ADR-1
   const [PATH_1, PATH_2, PATH_3, PATH_4] = LEARN_PATHS as [LearnPath, LearnPath, LearnPath, LearnPath]
 
   it('PD-078: the level that finishes path 1 ends it clearly – a note on path 2 and „Zur Startseite“', () => {
-    completeMainOf(PATH_1, TWO_BRANCHES)
-    renderDialog(TWO_BRANCHES)
-    complete(TWO_BRANCHES)
+    completeMainOf(PATH_1, SEVERAL_BRANCHES)
+    renderDialog(SEVERAL_BRANCHES)
+    complete(SEVERAL_BRANCHES)
     act(() => {
       vi.advanceTimersByTime(CELEBRATION_PAUSE_MS)
     })
     const dialog = screen.getByRole('dialog', { name: 'Du kannst den Panda programmieren!' })
     expect(dialog).toHaveTextContent('Pfad 1 „Panda-Programme“ geschafft')
-    expect(within(dialog).getByText('7 Kapitel')).toBeInTheDocument()
-    expect(within(dialog).getByText('36 Level')).toBeInTheDocument()
+    expect(within(dialog).getByText('8 Kapitel')).toBeInTheDocument()
+    expect(within(dialog).getByText('38 Level')).toBeInTheDocument()
     expect(within(dialog).getByText('„Labyrinth“ gelöst')).toBeInTheDocument()
     const note = within(dialog).getByRole('region', { name: 'Neu für dich: Pfad 2 „Panda-Profi“' })
     expect(note).toHaveTextContent('Du findest ihn unter „Lernen“, wann immer du Lust hast.')
@@ -213,15 +217,15 @@ describe('„Super, geschafft!“ when a level becomes completed (ADR-045, ADR-1
   })
 
   it('PD-078: no note on path 2 once it is started, and no Knobel line once they are solved', () => {
-    completeMainOf(PATH_1, TWO_BRANCHES)
+    completeMainOf(PATH_1, SEVERAL_BRANCHES)
     act(() => {
       for (const id of levelsOfPath(PATH_1)) {
-        if (id !== TWO_BRANCHES) progress().getState().markCompleted(id, builtIn(id).revision)
+        if (id !== SEVERAL_BRANCHES) progress().getState().markCompleted(id, builtIn(id).revision)
       }
       progress().getState().markStarted('L50-kehrtwende-einzeln', builtIn('L50-kehrtwende-einzeln').revision)
     })
-    renderDialog(TWO_BRANCHES)
-    complete(TWO_BRANCHES)
+    renderDialog(SEVERAL_BRANCHES)
+    complete(SEVERAL_BRANCHES)
     act(() => {
       vi.advanceTimersByTime(CELEBRATION_PAUSE_MS)
     })
@@ -240,7 +244,7 @@ describe('„Super, geschafft!“ when a level becomes completed (ADR-045, ADR-1
     const dialog = screen.getByRole('dialog', { name: 'Du bist ein Panda-Profi!' })
     expect(dialog).toHaveTextContent('Pfad 2 „Panda-Profi“ geschafft')
     expect(within(dialog).getByText('3 Kapitel')).toBeInTheDocument()
-    expect(within(dialog).getByText('17 Level')).toBeInTheDocument()
+    expect(within(dialog).getByText('18 Level')).toBeInTheDocument()
     expect(
       within(dialog).getByRole('region', { name: 'Neu für dich: Pfad 3 „Panda-Meister“' }),
     ).toBeInTheDocument()
@@ -325,8 +329,8 @@ describe('„Super, geschafft!“ when a level becomes completed (ADR-045, ADR-1
   })
 
   it('never opens for an own level (its author keeps working)', () => {
-    renderDialog(TWO_BRANCHES, { builtIn: false })
-    complete(TWO_BRANCHES)
+    renderDialog(SEVERAL_BRANCHES, { builtIn: false })
+    complete(SEVERAL_BRANCHES)
     act(() => {
       vi.advanceTimersByTime(5000)
     })

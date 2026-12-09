@@ -9256,6 +9256,2228 @@
           }
         ]
       }
+    },
+    {
+      "levelId": "L129-punktlandung",
+      "revision": 1,
+      "automaton": {
+        "startStateId": "s",
+        "states": [
+          {
+            "id": "s",
+            "name": "Schieben",
+            "selectedSensors": [
+              "onBlossom"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "s",
+            "to": "s",
+            "conditions": {
+              "onBlossom": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t2",
+            "from": "s",
+            "to": "STOP",
+            "conditions": {
+              "onBlossom": true
+            },
+            "actions": [
+              "turnLeft",
+              "move",
+              "turnRight",
+              "move",
+              "move",
+              "turnRight",
+              "move",
+              "turnRight",
+              "move"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L130-bonsai-an-den-felsen",
+      "revision": 1,
+      "automaton": {
+        "startStateId": "a",
+        "states": [
+          {
+            "id": "a",
+            "name": "Zum Felsen",
+            "selectedSensors": [
+              "rockFront",
+              "bonsaiFront"
+            ]
+          },
+          {
+            "id": "b",
+            "name": "Zurück zum Bonsai",
+            "selectedSensors": [
+              "bonsaiFront"
+            ]
+          },
+          {
+            "id": "c",
+            "name": "Schieben",
+            "selectedSensors": [
+              "onBlossom"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "a",
+            "to": "a",
+            "conditions": {
+              "rockFront": false,
+              "bonsaiFront": true
+            },
+            "actions": [
+              "turnLeft",
+              "move",
+              "turnRight",
+              "move",
+              "move",
+              "turnRight",
+              "move",
+              "turnLeft"
+            ]
+          },
+          {
+            "id": "t2",
+            "from": "a",
+            "to": "a",
+            "conditions": {
+              "rockFront": false,
+              "bonsaiFront": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t3",
+            "from": "a",
+            "to": "b",
+            "conditions": {
+              "rockFront": true,
+              "bonsaiFront": false
+            },
+            "actions": [
+              "turnLeft",
+              "turnLeft",
+              "move",
+              "placeBlossom"
+            ]
+          },
+          {
+            "id": "t4",
+            "from": "b",
+            "to": "b",
+            "conditions": {
+              "bonsaiFront": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t5",
+            "from": "b",
+            "to": "c",
+            "conditions": {
+              "bonsaiFront": true
+            },
+            "actions": [
+              "turnRight",
+              "move",
+              "turnLeft",
+              "move",
+              "move",
+              "turnLeft",
+              "move",
+              "turnLeft"
+            ]
+          },
+          {
+            "id": "t6",
+            "from": "c",
+            "to": "c",
+            "conditions": {
+              "onBlossom": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t7",
+            "from": "c",
+            "to": "STOP",
+            "conditions": {
+              "onBlossom": true
+            },
+            "actions": [
+              "pickBlossom"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L131-bonsai-kolonne",
+      "revision": 1,
+      "automaton": {
+        "startStateId": "v",
+        "states": [
+          {
+            "id": "v",
+            "name": "Nach vorne",
+            "selectedSensors": [
+              "rockFront",
+              "bonsaiFront"
+            ]
+          },
+          {
+            "id": "z",
+            "name": "Zurück",
+            "selectedSensors": [
+              "rockFront",
+              "bonsaiFront"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "v",
+            "to": "v",
+            "conditions": {
+              "rockFront": false,
+              "bonsaiFront": true
+            },
+            "actions": [
+              "turnLeft",
+              "move",
+              "turnRight",
+              "move",
+              "move",
+              "turnRight",
+              "move",
+              "turnLeft"
+            ]
+          },
+          {
+            "id": "t2",
+            "from": "v",
+            "to": "v",
+            "conditions": {
+              "rockFront": false,
+              "bonsaiFront": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t3",
+            "from": "v",
+            "to": "z",
+            "conditions": {
+              "rockFront": true,
+              "bonsaiFront": false
+            },
+            "actions": [
+              "turnLeft",
+              "turnLeft"
+            ]
+          },
+          {
+            "id": "t4",
+            "from": "z",
+            "to": "z",
+            "conditions": {
+              "rockFront": false,
+              "bonsaiFront": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t5",
+            "from": "z",
+            "to": "z",
+            "conditions": {
+              "rockFront": false,
+              "bonsaiFront": true
+            },
+            "actions": [
+              "turnRight",
+              "move",
+              "turnLeft",
+              "move",
+              "move",
+              "turnLeft",
+              "move",
+              "turnLeft",
+              "move",
+              "move",
+              "move",
+              "turnLeft",
+              "turnLeft"
+            ]
+          },
+          {
+            "id": "t6",
+            "from": "z",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "bonsaiFront": false
+            },
+            "actions": []
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L132-schnitzeljagd",
+      "revision": 1,
+      "automaton": {
+        "startStateId": "n",
+        "states": [
+          {
+            "id": "n",
+            "name": "Suchen",
+            "selectedSensors": [
+              "rockFront",
+              "rockLeft",
+              "rockRight"
+            ]
+          },
+          {
+            "id": "l",
+            "name": "Links abbiegen",
+            "selectedSensors": [
+              "onBlossom"
+            ]
+          },
+          {
+            "id": "r",
+            "name": "Rechts abbiegen",
+            "selectedSensors": [
+              "onBlossom"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "n",
+            "to": "n",
+            "conditions": {
+              "rockFront": false,
+              "rockLeft": false,
+              "rockRight": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t2",
+            "from": "n",
+            "to": "l",
+            "conditions": {
+              "rockFront": false,
+              "rockLeft": true,
+              "rockRight": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t3",
+            "from": "n",
+            "to": "r",
+            "conditions": {
+              "rockFront": false,
+              "rockLeft": false,
+              "rockRight": true
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t4",
+            "from": "n",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "rockLeft": "any",
+              "rockRight": "any"
+            },
+            "actions": []
+          },
+          {
+            "id": "t5",
+            "from": "l",
+            "to": "l",
+            "conditions": {
+              "onBlossom": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t6",
+            "from": "l",
+            "to": "n",
+            "conditions": {
+              "onBlossom": true
+            },
+            "actions": [
+              "pickBlossom",
+              "turnLeft",
+              "move"
+            ]
+          },
+          {
+            "id": "t7",
+            "from": "r",
+            "to": "r",
+            "conditions": {
+              "onBlossom": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t8",
+            "from": "r",
+            "to": "n",
+            "conditions": {
+              "onBlossom": true
+            },
+            "actions": [
+              "pickBlossom",
+              "turnRight",
+              "move"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L133-genau-in-der-mitte",
+      "revision": 1,
+      "automaton": {
+        "startStateId": "e",
+        "states": [
+          {
+            "id": "e",
+            "name": "Nach rechts",
+            "selectedSensors": [
+              "onBlossom"
+            ]
+          },
+          {
+            "id": "w0",
+            "name": "Gerade gepflanzt, links",
+            "selectedSensors": [
+              "onBlossom"
+            ]
+          },
+          {
+            "id": "w",
+            "name": "Nach links",
+            "selectedSensors": [
+              "onBlossom"
+            ]
+          },
+          {
+            "id": "e0",
+            "name": "Gerade gepflanzt, rechts",
+            "selectedSensors": [
+              "onBlossom"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "e",
+            "to": "e",
+            "conditions": {
+              "onBlossom": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t2",
+            "from": "e",
+            "to": "w0",
+            "conditions": {
+              "onBlossom": true
+            },
+            "actions": [
+              "turnLeft",
+              "turnLeft",
+              "move",
+              "placeBlossom",
+              "move"
+            ]
+          },
+          {
+            "id": "t3",
+            "from": "w0",
+            "to": "w",
+            "conditions": {
+              "onBlossom": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t4",
+            "from": "w0",
+            "to": "STOP",
+            "conditions": {
+              "onBlossom": true
+            },
+            "actions": [
+              "turnLeft",
+              "turnLeft",
+              "move"
+            ]
+          },
+          {
+            "id": "t5",
+            "from": "w",
+            "to": "w",
+            "conditions": {
+              "onBlossom": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t6",
+            "from": "w",
+            "to": "e0",
+            "conditions": {
+              "onBlossom": true
+            },
+            "actions": [
+              "turnLeft",
+              "turnLeft",
+              "move",
+              "placeBlossom",
+              "move"
+            ]
+          },
+          {
+            "id": "t7",
+            "from": "e0",
+            "to": "e",
+            "conditions": {
+              "onBlossom": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t8",
+            "from": "e0",
+            "to": "STOP",
+            "conditions": {
+              "onBlossom": true
+            },
+            "actions": [
+              "turnLeft",
+              "turnLeft",
+              "move"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L134-bambus-kopieren",
+      "revision": 1,
+      "automaton": {
+        "startStateId": "k",
+        "states": [
+          {
+            "id": "k",
+            "name": "Kopieren",
+            "selectedSensors": [
+              "rockFront",
+              "onBlossom"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "k",
+            "to": "k",
+            "conditions": {
+              "rockFront": false,
+              "onBlossom": true
+            },
+            "actions": [
+              "turnRight",
+              "move",
+              "move",
+              "placeBlossom",
+              "turnRight",
+              "turnRight",
+              "move",
+              "move",
+              "turnRight",
+              "move"
+            ]
+          },
+          {
+            "id": "t2",
+            "from": "k",
+            "to": "k",
+            "conditions": {
+              "rockFront": false,
+              "onBlossom": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t3",
+            "from": "k",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "onBlossom": true
+            },
+            "actions": [
+              "turnRight",
+              "move",
+              "move",
+              "placeBlossom"
+            ]
+          },
+          {
+            "id": "t4",
+            "from": "k",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "onBlossom": false
+            },
+            "actions": []
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L135-alle-eins-weiter",
+      "revision": 1,
+      "automaton": {
+        "startStateId": "n",
+        "states": [
+          {
+            "id": "n",
+            "name": "Nichts in der Pfote",
+            "selectedSensors": [
+              "rockFront",
+              "onBlossom"
+            ]
+          },
+          {
+            "id": "b",
+            "name": "Bambus in der Pfote",
+            "selectedSensors": [
+              "rockFront",
+              "onBlossom"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "n",
+            "to": "b",
+            "conditions": {
+              "rockFront": false,
+              "onBlossom": true
+            },
+            "actions": [
+              "pickBlossom",
+              "move"
+            ]
+          },
+          {
+            "id": "t2",
+            "from": "n",
+            "to": "n",
+            "conditions": {
+              "rockFront": false,
+              "onBlossom": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t3",
+            "from": "n",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "onBlossom": true
+            },
+            "actions": []
+          },
+          {
+            "id": "t4",
+            "from": "n",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "onBlossom": false
+            },
+            "actions": []
+          },
+          {
+            "id": "t5",
+            "from": "b",
+            "to": "b",
+            "conditions": {
+              "rockFront": false,
+              "onBlossom": true
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t6",
+            "from": "b",
+            "to": "n",
+            "conditions": {
+              "rockFront": false,
+              "onBlossom": false
+            },
+            "actions": [
+              "placeBlossom",
+              "move"
+            ]
+          },
+          {
+            "id": "t7",
+            "from": "b",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "onBlossom": true
+            },
+            "actions": []
+          },
+          {
+            "id": "t8",
+            "from": "b",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "onBlossom": false
+            },
+            "actions": [
+              "placeBlossom"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L136-der-bonsai-zaehlt-mit",
+      "revision": 1,
+      "automaton": {
+        "startStateId": "s",
+        "states": [
+          {
+            "id": "s",
+            "name": "Bambus suchen",
+            "selectedSensors": [
+              "rockFront",
+              "onBlossom"
+            ]
+          },
+          {
+            "id": "z",
+            "name": "Zum Bonsai",
+            "selectedSensors": [
+              "bonsaiFront"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "s",
+            "to": "z",
+            "conditions": {
+              "rockFront": "any",
+              "onBlossom": true
+            },
+            "actions": [
+              "pickBlossom",
+              "turnLeft",
+              "turnLeft"
+            ]
+          },
+          {
+            "id": "t2",
+            "from": "s",
+            "to": "s",
+            "conditions": {
+              "rockFront": false,
+              "onBlossom": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t3",
+            "from": "s",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "onBlossom": false
+            },
+            "actions": []
+          },
+          {
+            "id": "t4",
+            "from": "z",
+            "to": "z",
+            "conditions": {
+              "bonsaiFront": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t5",
+            "from": "z",
+            "to": "s",
+            "conditions": {
+              "bonsaiFront": true
+            },
+            "actions": [
+              "move",
+              "turnLeft",
+              "turnLeft"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L137-zusammenruecken",
+      "revision": 1,
+      "automaton": {
+        "startStateId": "o",
+        "states": [
+          {
+            "id": "o",
+            "name": "Oben suchen",
+            "selectedSensors": [
+              "rockFront",
+              "onBlossom"
+            ]
+          },
+          {
+            "id": "u",
+            "name": "Unten pflanzen",
+            "selectedSensors": [
+              "rockFront",
+              "onBlossom"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "o",
+            "to": "u",
+            "conditions": {
+              "rockFront": "any",
+              "onBlossom": true
+            },
+            "actions": [
+              "pickBlossom",
+              "turnRight",
+              "move",
+              "turnRight"
+            ]
+          },
+          {
+            "id": "t2",
+            "from": "o",
+            "to": "o",
+            "conditions": {
+              "rockFront": false,
+              "onBlossom": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t3",
+            "from": "o",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "onBlossom": false
+            },
+            "actions": []
+          },
+          {
+            "id": "t4",
+            "from": "u",
+            "to": "u",
+            "conditions": {
+              "rockFront": false,
+              "onBlossom": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t5",
+            "from": "u",
+            "to": "o",
+            "conditions": {
+              "rockFront": "any",
+              "onBlossom": true
+            },
+            "actions": [
+              "turnLeft",
+              "turnLeft",
+              "move",
+              "placeBlossom",
+              "turnLeft",
+              "move",
+              "turnRight"
+            ]
+          },
+          {
+            "id": "t6",
+            "from": "u",
+            "to": "o",
+            "conditions": {
+              "rockFront": true,
+              "onBlossom": false
+            },
+            "actions": [
+              "placeBlossom",
+              "turnRight",
+              "move",
+              "turnRight"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L138-doppelt-so-viele",
+      "revision": 1,
+      "automaton": {
+        "startStateId": "o",
+        "states": [
+          {
+            "id": "o",
+            "name": "Oben suchen",
+            "selectedSensors": [
+              "rockFront",
+              "onBlossom"
+            ]
+          },
+          {
+            "id": "l",
+            "name": "Lücke suchen",
+            "selectedSensors": [
+              "onBlossom"
+            ]
+          },
+          {
+            "id": "z",
+            "name": "Zurück zum Felsen",
+            "selectedSensors": [
+              "rockFront"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "o",
+            "to": "l",
+            "conditions": {
+              "rockFront": "any",
+              "onBlossom": true
+            },
+            "actions": [
+              "pickBlossom",
+              "turnRight",
+              "move",
+              "turnLeft"
+            ]
+          },
+          {
+            "id": "t2",
+            "from": "o",
+            "to": "o",
+            "conditions": {
+              "rockFront": false,
+              "onBlossom": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t3",
+            "from": "o",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "onBlossom": false
+            },
+            "actions": []
+          },
+          {
+            "id": "t4",
+            "from": "l",
+            "to": "l",
+            "conditions": {
+              "onBlossom": true
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t5",
+            "from": "l",
+            "to": "z",
+            "conditions": {
+              "onBlossom": false
+            },
+            "actions": [
+              "placeBlossom",
+              "move",
+              "placeBlossom",
+              "turnLeft",
+              "turnLeft"
+            ]
+          },
+          {
+            "id": "t6",
+            "from": "z",
+            "to": "z",
+            "conditions": {
+              "rockFront": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t7",
+            "from": "z",
+            "to": "o",
+            "conditions": {
+              "rockFront": true
+            },
+            "actions": [
+              "turnRight",
+              "move",
+              "turnRight"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L139-halb-so-viele",
+      "revision": 1,
+      "automaton": {
+        "startStateId": "o",
+        "states": [
+          {
+            "id": "o",
+            "name": "Oben suchen",
+            "selectedSensors": [
+              "rockFront",
+              "onBlossom"
+            ]
+          },
+          {
+            "id": "e",
+            "name": "Einen habe ich schon",
+            "selectedSensors": [
+              "onBlossom"
+            ]
+          },
+          {
+            "id": "u",
+            "name": "Unten pflanzen",
+            "selectedSensors": [
+              "rockFront",
+              "onBlossom"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "o",
+            "to": "e",
+            "conditions": {
+              "rockFront": "any",
+              "onBlossom": true
+            },
+            "actions": [
+              "pickBlossom",
+              "move"
+            ]
+          },
+          {
+            "id": "t2",
+            "from": "o",
+            "to": "o",
+            "conditions": {
+              "rockFront": false,
+              "onBlossom": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t3",
+            "from": "o",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "onBlossom": false
+            },
+            "actions": []
+          },
+          {
+            "id": "t4",
+            "from": "e",
+            "to": "u",
+            "conditions": {
+              "onBlossom": true
+            },
+            "actions": [
+              "pickBlossom",
+              "turnRight",
+              "move",
+              "turnRight"
+            ]
+          },
+          {
+            "id": "t5",
+            "from": "e",
+            "to": "o",
+            "conditions": {
+              "onBlossom": false
+            },
+            "actions": []
+          },
+          {
+            "id": "t6",
+            "from": "u",
+            "to": "u",
+            "conditions": {
+              "rockFront": false,
+              "onBlossom": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t7",
+            "from": "u",
+            "to": "o",
+            "conditions": {
+              "rockFront": "any",
+              "onBlossom": true
+            },
+            "actions": [
+              "turnLeft",
+              "turnLeft",
+              "move",
+              "placeBlossom",
+              "turnLeft",
+              "move",
+              "turnRight"
+            ]
+          },
+          {
+            "id": "t8",
+            "from": "u",
+            "to": "o",
+            "conditions": {
+              "rockFront": true,
+              "onBlossom": false
+            },
+            "actions": [
+              "placeBlossom",
+              "turnRight",
+              "move",
+              "turnRight"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L140-dreimal-plus-eins",
+      "revision": 1,
+      "automaton": {
+        "startStateId": "p",
+        "states": [
+          {
+            "id": "p",
+            "name": "Plus eins",
+            "selectedSensors": []
+          },
+          {
+            "id": "o",
+            "name": "Oben suchen",
+            "selectedSensors": [
+              "rockFront",
+              "onBlossom"
+            ]
+          },
+          {
+            "id": "l",
+            "name": "Lücke suchen",
+            "selectedSensors": [
+              "onBlossom"
+            ]
+          },
+          {
+            "id": "z",
+            "name": "Zurück zum Felsen",
+            "selectedSensors": [
+              "rockFront"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "p",
+            "to": "o",
+            "conditions": {},
+            "actions": [
+              "placeBlossom",
+              "turnLeft",
+              "move",
+              "turnRight"
+            ]
+          },
+          {
+            "id": "t2",
+            "from": "o",
+            "to": "l",
+            "conditions": {
+              "rockFront": "any",
+              "onBlossom": true
+            },
+            "actions": [
+              "pickBlossom",
+              "turnRight",
+              "move",
+              "turnLeft"
+            ]
+          },
+          {
+            "id": "t3",
+            "from": "o",
+            "to": "o",
+            "conditions": {
+              "rockFront": false,
+              "onBlossom": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t4",
+            "from": "o",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "onBlossom": false
+            },
+            "actions": []
+          },
+          {
+            "id": "t5",
+            "from": "l",
+            "to": "l",
+            "conditions": {
+              "onBlossom": true
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t6",
+            "from": "l",
+            "to": "z",
+            "conditions": {
+              "onBlossom": false
+            },
+            "actions": [
+              "placeBlossom",
+              "move",
+              "placeBlossom",
+              "move",
+              "placeBlossom",
+              "turnLeft",
+              "turnLeft"
+            ]
+          },
+          {
+            "id": "t7",
+            "from": "z",
+            "to": "z",
+            "conditions": {
+              "rockFront": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t8",
+            "from": "z",
+            "to": "o",
+            "conditions": {
+              "rockFront": true
+            },
+            "actions": [
+              "turnRight",
+              "move",
+              "turnRight"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L141-gleich-viele-wechsel",
+      "revision": 1,
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "s",
+        "states": [
+          {
+            "id": "s",
+            "name": "Anfang",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          },
+          {
+            "id": "bb",
+            "name": "Bambus … Bambus",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          },
+          {
+            "id": "bl",
+            "name": "Bambus … Lücke",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          },
+          {
+            "id": "ll",
+            "name": "Lücke … Lücke",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          },
+          {
+            "id": "lb",
+            "name": "Lücke … Bambus",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "s",
+            "to": "bb",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t2",
+            "from": "s",
+            "to": "ll",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t3",
+            "from": "bb",
+            "to": "bb",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t4",
+            "from": "bb",
+            "to": "bl",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t5",
+            "from": "bl",
+            "to": "bb",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t6",
+            "from": "bl",
+            "to": "bl",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t7",
+            "from": "ll",
+            "to": "ll",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t8",
+            "from": "ll",
+            "to": "lb",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t9",
+            "from": "lb",
+            "to": "ll",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t10",
+            "from": "lb",
+            "to": "lb",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L142-gold-nach-oben-gruen-nach-unten",
+      "revision": 1,
+      "automaton": {
+        "startStateId": "k",
+        "states": [
+          {
+            "id": "k",
+            "name": "Kopieren",
+            "selectedSensors": [
+              "rockFront",
+              "blossomKind"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "k",
+            "to": "k",
+            "conditions": {
+              "rockFront": false,
+              "blossomKind": "white"
+            },
+            "actions": [
+              "turnLeft",
+              "move",
+              "placeBlossom",
+              "turnLeft",
+              "turnLeft",
+              "move",
+              "turnLeft",
+              "move"
+            ]
+          },
+          {
+            "id": "t2",
+            "from": "k",
+            "to": "k",
+            "conditions": {
+              "rockFront": false,
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "turnRight",
+              "move",
+              "placeBlossom",
+              "turnLeft",
+              "turnLeft",
+              "move",
+              "turnRight",
+              "move"
+            ]
+          },
+          {
+            "id": "t3",
+            "from": "k",
+            "to": "k",
+            "conditions": {
+              "rockFront": false,
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t4",
+            "from": "k",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "blossomKind": "white"
+            },
+            "actions": [
+              "turnLeft",
+              "move",
+              "placeBlossom"
+            ]
+          },
+          {
+            "id": "t5",
+            "from": "k",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "turnRight",
+              "move",
+              "placeBlossom"
+            ]
+          },
+          {
+            "id": "t6",
+            "from": "k",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "blossomKind": "none"
+            },
+            "actions": []
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L143-die-waage",
+      "revision": 1,
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "g",
+        "states": [
+          {
+            "id": "g",
+            "name": "Gerade",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          },
+          {
+            "id": "l",
+            "name": "Links schwerer",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          },
+          {
+            "id": "r",
+            "name": "Rechts schwerer",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "g",
+            "to": "l",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t2",
+            "from": "g",
+            "to": "r",
+            "conditions": {
+              "blossomKind": "white"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t3",
+            "from": "g",
+            "to": "g",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t4",
+            "from": "l",
+            "to": "g",
+            "conditions": {
+              "blossomKind": "white"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t5",
+            "from": "l",
+            "to": "l",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t6",
+            "from": "r",
+            "to": "g",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t7",
+            "from": "r",
+            "to": "r",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L144-punkte-auszahlen",
+      "revision": 1,
+      "automaton": {
+        "startStateId": "o",
+        "states": [
+          {
+            "id": "o",
+            "name": "Oben suchen",
+            "selectedSensors": [
+              "rockFront",
+              "blossomKind"
+            ]
+          },
+          {
+            "id": "u",
+            "name": "Unten auszahlen",
+            "selectedSensors": [
+              "rockFront",
+              "blossomKind"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "o",
+            "to": "u",
+            "conditions": {
+              "rockFront": "any",
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "pickBlossom",
+              "turnLeft",
+              "move",
+              "turnLeft"
+            ]
+          },
+          {
+            "id": "t2",
+            "from": "o",
+            "to": "u",
+            "conditions": {
+              "rockFront": "any",
+              "blossomKind": "white"
+            },
+            "actions": [
+              "pickBlossom",
+              "placeBlossom",
+              "turnLeft",
+              "move",
+              "turnLeft"
+            ]
+          },
+          {
+            "id": "t3",
+            "from": "o",
+            "to": "o",
+            "conditions": {
+              "rockFront": false,
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t4",
+            "from": "o",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": true,
+              "blossomKind": "none"
+            },
+            "actions": []
+          },
+          {
+            "id": "t5",
+            "from": "u",
+            "to": "u",
+            "conditions": {
+              "rockFront": false,
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t6",
+            "from": "u",
+            "to": "o",
+            "conditions": {
+              "rockFront": true,
+              "blossomKind": "none"
+            },
+            "actions": [
+              "placeBlossom",
+              "turnLeft",
+              "move",
+              "turnLeft"
+            ]
+          },
+          {
+            "id": "t7",
+            "from": "u",
+            "to": "o",
+            "conditions": {
+              "rockFront": "any",
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "turnLeft",
+              "turnLeft",
+              "move",
+              "placeBlossom",
+              "turnRight",
+              "move",
+              "turnLeft"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L145-goldsuche-im-labyrinth",
+      "revision": 1,
+      "automaton": {
+        "startStateId": "m",
+        "states": [
+          {
+            "id": "m",
+            "name": "Merkzeichen",
+            "selectedSensors": []
+          },
+          {
+            "id": "s",
+            "name": "Schauen",
+            "selectedSensors": [
+              "blossomKind"
+            ]
+          },
+          {
+            "id": "l",
+            "name": "Laufen",
+            "selectedSensors": [
+              "rockFront",
+              "rockRight"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "m",
+            "to": "s",
+            "conditions": {},
+            "actions": [
+              "placeBlossom",
+              "move"
+            ]
+          },
+          {
+            "id": "t2",
+            "from": "s",
+            "to": "l",
+            "conditions": {
+              "blossomKind": "white"
+            },
+            "actions": [
+              "pickBlossom"
+            ]
+          },
+          {
+            "id": "t3",
+            "from": "s",
+            "to": "l",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": []
+          },
+          {
+            "id": "t4",
+            "from": "s",
+            "to": "STOP",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": []
+          },
+          {
+            "id": "t5",
+            "from": "l",
+            "to": "s",
+            "conditions": {
+              "rockFront": "any",
+              "rockRight": false
+            },
+            "actions": [
+              "turnRight",
+              "move"
+            ]
+          },
+          {
+            "id": "t6",
+            "from": "l",
+            "to": "s",
+            "conditions": {
+              "rockFront": false,
+              "rockRight": true
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t7",
+            "from": "l",
+            "to": "l",
+            "conditions": {
+              "rockFront": true,
+              "rockRight": true
+            },
+            "actions": [
+              "turnLeft"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L146-gold-im-bunten-labyrinth",
+      "revision": 1,
+      "automaton": {
+        "startStateId": "l",
+        "states": [
+          {
+            "id": "l",
+            "name": "Laufen",
+            "selectedSensors": [
+              "rockFront",
+              "rockRight",
+              "bonsaiFront"
+            ]
+          },
+          {
+            "id": "s",
+            "name": "Schauen",
+            "selectedSensors": [
+              "blossomKind"
+            ]
+          }
+        ],
+        "transitions": [
+          {
+            "id": "t1",
+            "from": "l",
+            "to": "STOP",
+            "conditions": {
+              "rockFront": false,
+              "rockRight": "any",
+              "bonsaiFront": true
+            },
+            "actions": []
+          },
+          {
+            "id": "t2",
+            "from": "l",
+            "to": "s",
+            "conditions": {
+              "rockFront": "any",
+              "rockRight": false,
+              "bonsaiFront": false
+            },
+            "actions": [
+              "turnRight",
+              "move"
+            ]
+          },
+          {
+            "id": "t3",
+            "from": "l",
+            "to": "s",
+            "conditions": {
+              "rockFront": false,
+              "rockRight": true,
+              "bonsaiFront": false
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "t4",
+            "from": "l",
+            "to": "l",
+            "conditions": {
+              "rockFront": true,
+              "rockRight": true,
+              "bonsaiFront": false
+            },
+            "actions": [
+              "turnLeft"
+            ]
+          },
+          {
+            "id": "t5",
+            "from": "s",
+            "to": "l",
+            "conditions": {
+              "blossomKind": "white"
+            },
+            "actions": [
+              "pickBlossom"
+            ]
+          },
+          {
+            "id": "t6",
+            "from": "s",
+            "to": "l",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": []
+          },
+          {
+            "id": "t7",
+            "from": "s",
+            "to": "l",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": []
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L148-eine-sorte-fehlt",
+      "revision": 1,
+      "automaton": {
+        "kind": "acceptor",
+        "startStateId": "s",
+        "states": [
+          {
+            "id": "s",
+            "name": "Start",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": false
+          },
+          {
+            "id": "ol",
+            "name": "ohne Lücke",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          },
+          {
+            "id": "og",
+            "name": "ohne Grün",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          },
+          {
+            "id": "ow",
+            "name": "ohne Gold",
+            "selectedSensors": [
+              "blossomKind"
+            ],
+            "accepting": true
+          }
+        ],
+        "transitions": [
+          {
+            "id": "s-ol",
+            "from": "s",
+            "to": "ol",
+            "conditions": {
+              "blossomKind": "any"
+            },
+            "actions": []
+          },
+          {
+            "id": "s-og",
+            "from": "s",
+            "to": "og",
+            "conditions": {
+              "blossomKind": "any"
+            },
+            "actions": []
+          },
+          {
+            "id": "s-ow",
+            "from": "s",
+            "to": "ow",
+            "conditions": {
+              "blossomKind": "any"
+            },
+            "actions": []
+          },
+          {
+            "id": "olg",
+            "from": "ol",
+            "to": "ol",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "olw",
+            "from": "ol",
+            "to": "ol",
+            "conditions": {
+              "blossomKind": "white"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "ogl",
+            "from": "og",
+            "to": "og",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "ogw",
+            "from": "og",
+            "to": "og",
+            "conditions": {
+              "blossomKind": "white"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "owl",
+            "from": "ow",
+            "to": "ow",
+            "conditions": {
+              "blossomKind": "none"
+            },
+            "actions": [
+              "move"
+            ]
+          },
+          {
+            "id": "owg",
+            "from": "ow",
+            "to": "ow",
+            "conditions": {
+              "blossomKind": "pink"
+            },
+            "actions": [
+              "move"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "levelId": "L150-ja-und-nein-tauschen",
+      "revision": 1,
+      "answer": {
+        "kind": "word",
+        "word": [
+          "pink",
+          "none"
+        ]
+      }
     }
   ],
   "note": "Verified with the real core engine by tests/golden/reference-levels.test.ts (REF-01)."
