@@ -30,7 +30,7 @@ Path 3 is university material in many curricula; the app says so honestly on its
 
 ## Key features
 
-- **A learning path that children finish on their own:** 128 levels in 19 chapters on four garden paths, „Panda-Programme“, „Panda-Profi“, „Panda-Meister“ and „Panda-Detektiv“, from steering by hand to automata with several states, acceptors, automata with several runs and jumps, and patterns (regular expressions) to read, write and turn into automata; 67 short introductions, step-by-step guides, hints revealed one by one, a „Hilfe“ (help) button that asks what the child needs, a glossary of 69 terms and optional puzzle levels.
+- **A learning path that children finish on their own:** 150 levels in 20 chapters on four garden paths, „Panda-Programme“, „Panda-Profi“, „Panda-Meister“ and „Panda-Detektiv“, from steering by hand to automata with several states, acceptors, automata with several runs and jumps, and patterns (regular expressions) to read, write and turn into automata; 67 short introductions, step-by-step guides, hints revealed one by one, a „Hilfe“ (help) button that asks what the child needs, a glossary of 69 terms and optional puzzle levels.
 - **One automaton, two editors:** the transition table and the graphical state diagram edit the same model; on phones the table is the main editor and the diagram stays one tap away.
 - **A debugger that explains:** run, single step, step back; the active state and rule are highlighted, and a failed run says in words where and why it got stuck.
 - **Real test worlds:** every level checks one program against several gardens, so a solution has to be general, not memorised.
@@ -48,7 +48,7 @@ Path 3 is university material in many curricula; the app says so honestly on its
 | | |
 |:---:|:---:|
 | ![The start page with a small garden, the panda and the button „Los geht's“](docs/media/screenshots/start.png) | ![The four learning paths as cards with their difficulty above the garden way of path 1](docs/media/screenshots/learning-path.png) |
-| **Start page** – one button leads to the next level | **Learning path** – 128 levels as a garden way |
+| **Start page** – one button leads to the next level | **Learning path** – 150 levels as a garden way |
 | ![A program with four states as a state diagram](docs/media/screenshots/state-diagram.png) | ![A solved maze level with the „Super, geschafft!“ panel](docs/media/screenshots/level-solved.png) |
 | **State diagram** – the same program as the table | **Solved** – all test gardens passed, on to the next level |
 | ![The sandbox with tools to design a garden and an empty program](docs/media/screenshots/sandbox.png) | <img src="docs/media/screenshots/phone.png" width="260" alt="Pandomat on a phone: the debugger tab with the garden in the middle of a run"> |

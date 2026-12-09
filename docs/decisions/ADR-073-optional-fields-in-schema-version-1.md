@@ -23,3 +23,4 @@ All fixtures pass the version-1 schemas (ADR-021); `python tools/validate_bundle
 
 ## History
 - Precedent from ADR-035 (2026-11-26), applied again in ADR-040 and ADR-041 (2026-11-26). Merged into this record on 2026-11-26.
+- 2026-12-09: applied to the criterion `noBlossomAt` (ADR-149).

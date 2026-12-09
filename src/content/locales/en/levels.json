@@ -1027,6 +1027,42 @@
     "text": "Your program is finished. Click the green button “Test …” and watch the panda.",
     "source": "f6873ff2"
   },
+  "levels/L129-punktlandung/metadata/title": {
+    "text": "Pinpoint landing",
+    "source": "ade2f702"
+  },
+  "levels/L129-punktlandung/metadata/description": {
+    "text": "In front of you there is a bonsai, further ahead bamboo is growing. Push the bonsai exactly onto the first bamboo and stop. The bamboo should stay. There is room on both sides of the bonsai.",
+    "source": "0fbebc7b"
+  },
+  "levels/L129-punktlandung/metadata/story": {
+    "text": "My bonsai wants to stand exactly on the bamboo. Not in front of it and not behind it.",
+    "source": "635a162c"
+  },
+  "levels/L129-punktlandung/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L129-punktlandung/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L129-punktlandung/testCases/variant-2/name": {
+    "text": "Test garden 3",
+    "source": "787ec64d"
+  },
+  "levels/L129-punktlandung/hints/0": {
+    "text": "You can’t feel the bamboo under the bonsai. Push until you are standing on the bamboo yourself.",
+    "source": "5cdd2a28"
+  },
+  "levels/L129-punktlandung/hints/1": {
+    "text": "Then the bonsai is one square too far. Walk round it on the outside and push it back one square.",
+    "source": "5c2c6514"
+  },
+  "levels/L129-punktlandung/hints/2": {
+    "text": "One state is enough. The rule for “On bamboo: yes” has nine actions.",
+    "source": "53cd6d77"
+  },
   "levels/L21-um-den-felsen/metadata/title": {
     "text": "Round the rock",
     "source": "9e6008da"
@@ -1299,6 +1335,42 @@
     "text": "Three states: “Plant marker”, “Find bamboo” and “Go home”. After planting you set off straight away.",
     "source": "82e60e58"
   },
+  "levels/L130-bonsai-an-den-felsen/metadata/title": {
+    "text": "Bonsai to the rock",
+    "source": "767a2664"
+  },
+  "levels/L130-bonsai-an-den-felsen/metadata/description": {
+    "text": "In front of you there is a bonsai, further ahead in the same row a rock. Push the bonsai until it is directly in front of the rock. If you push it against the rock, there is an error. At the end no bamboo should grow in the garden.",
+    "source": "d0af4503"
+  },
+  "levels/L130-bonsai-an-den-felsen/metadata/story": {
+    "text": "My bonsai wants to lean against the rock. But not too hard!",
+    "source": "465257f6"
+  },
+  "levels/L130-bonsai-an-den-felsen/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L130-bonsai-an-den-felsen/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L130-bonsai-an-den-felsen/testCases/variant-2/name": {
+    "text": "Test garden 3",
+    "source": "787ec64d"
+  },
+  "levels/L130-bonsai-an-den-felsen/hints/0": {
+    "text": "Behind the bonsai you can’t see the rock. First walk past the bonsai to the rock.",
+    "source": "df86bbba"
+  },
+  "levels/L130-bonsai-an-den-felsen/hints/1": {
+    "text": "Take one step back from the rock and plant a marker. When you stand on it later while pushing, the bonsai is in the right place.",
+    "source": "e026b1ad"
+  },
+  "levels/L130-bonsai-an-den-felsen/hints/2": {
+    "text": "Three states are enough: “To the rock”, “Back to the bonsai” and “Pushing”. Finally you harvest the marker.",
+    "source": "6490e664"
+  },
   "levels/L25-die-dritte-bluete/metadata/title": {
     "text": "The third bamboo",
     "source": "2042e062"
@@ -1555,6 +1627,346 @@
     "text": "At the rock the panda turns left in the state “Even”. In the state “Odd” it turns right.",
     "source": "4377f979"
   },
+  "levels/L131-bonsai-kolonne/metadata/title": {
+    "text": "Bonsai convoy",
+    "source": "64734048"
+  },
+  "levels/L131-bonsai-kolonne/metadata/description": {
+    "text": "In front of you bonsais stand in a row, with some room between them. Push every bonsai exactly three squares on. The bamboos show where to. You can’t push two bonsais at once. Then stop on your starting square again.",
+    "source": "5bfd9ceb"
+  },
+  "levels/L131-bonsai-kolonne/metadata/story": {
+    "text": "All my bonsais want to move. But none of them wants to queue at the back.",
+    "source": "629e9a46"
+  },
+  "levels/L131-bonsai-kolonne/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L131-bonsai-kolonne/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L131-bonsai-kolonne/testCases/variant-2/name": {
+    "text": "Test garden 3",
+    "source": "787ec64d"
+  },
+  "levels/L131-bonsai-kolonne/hints/0": {
+    "text": "If you push the back bonsai first, it bumps into the front one. So start at the front.",
+    "source": "22620f76"
+  },
+  "levels/L131-bonsai-kolonne/hints/1": {
+    "text": "First walk past all the bonsais to the rock. On the way back you push one bonsai after the other.",
+    "source": "43c4654a"
+  },
+  "levels/L131-bonsai-kolonne/hints/2": {
+    "text": "Two states are enough: “Forward” and “Back”. On the way back you walk round each bonsai and push it three times.",
+    "source": "24f99843"
+  },
+  "levels/L132-schnitzeljagd/metadata/title": {
+    "text": "Treasure trail",
+    "source": "5c01e6f9"
+  },
+  "levels/L132-schnitzeljagd/metadata/description": {
+    "text": "Follow the treasure trail. A rock on your left means: at the next bamboo you turn left. A rock on your right means: turn right. Harvest every bamboo. Stop in front of the rock at the end.",
+    "source": "d6b6dd55"
+  },
+  "levels/L132-schnitzeljagd/metadata/story": {
+    "text": "Who put the rocks down so oddly? It must be a treasure trail!",
+    "source": "ff9019a2"
+  },
+  "levels/L132-schnitzeljagd/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L132-schnitzeljagd/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L132-schnitzeljagd/testCases/variant-2/name": {
+    "text": "Test garden 3",
+    "source": "787ec64d"
+  },
+  "levels/L132-schnitzeljagd/hints/0": {
+    "text": "At the bamboo the signpost is already behind you. You have to remember the direction before.",
+    "source": "02c672f6"
+  },
+  "levels/L132-schnitzeljagd/hints/1": {
+    "text": "If you see a rock on the left, you switch to the state “Turn left”. There you walk to the bamboo.",
+    "source": "1089ca0f"
+  },
+  "levels/L132-schnitzeljagd/hints/2": {
+    "text": "Three states are enough: “Searching”, “Turn left” and “Turn right”. After turning you search again.",
+    "source": "b47ca7a5"
+  },
+  "levels/L134-bambus-kopieren/metadata/title": {
+    "text": "Copying bamboo",
+    "source": "52cd8400"
+  },
+  "levels/L134-bambus-kopieren/metadata/description": {
+    "text": "In front of you a row of bamboo grows, at the end there is a rock. Two rows further down, plant exactly the same row. Where no bamboo grows on top, none should grow below either. The top row stays as it is.",
+    "source": "059f975c"
+  },
+  "levels/L134-bambus-kopieren/metadata/story": {
+    "text": "My bed is so lovely. I’d like to have it twice!",
+    "source": "5bc38397"
+  },
+  "levels/L134-bambus-kopieren/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L134-bambus-kopieren/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L134-bambus-kopieren/testCases/variant-2/name": {
+    "text": "Test garden 3",
+    "source": "787ec64d"
+  },
+  "levels/L134-bambus-kopieren/hints/0": {
+    "text": "If you are standing on bamboo, go two squares down and plant one there. Then go back.",
+    "source": "19272a4e"
+  },
+  "levels/L134-bambus-kopieren/hints/1": {
+    "text": "The rule for bamboo has ten actions. Afterwards you are one square further on in the top row.",
+    "source": "f7959735"
+  },
+  "levels/L134-bambus-kopieren/hints/2": {
+    "text": "In front of the rock you need two rules: with bamboo you still plant, without bamboo you stop straight away.",
+    "source": "d2752edb"
+  },
+  "levels/L135-alle-eins-weiter/metadata/title": {
+    "text": "Everyone move up one",
+    "source": "9b516386"
+  },
+  "levels/L135-alle-eins-weiter/metadata/description": {
+    "text": "In front of you a row of bamboo with gaps grows, at the end there is a rock. Move every bamboo one square further forward. The square in front of the rock is always free.",
+    "source": "c7498f7b"
+  },
+  "levels/L135-alle-eins-weiter/metadata/story": {
+    "text": "Everyone move up one, please! It’s getting too crowded at the back.",
+    "source": "736f2708"
+  },
+  "levels/L135-alle-eins-weiter/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L135-alle-eins-weiter/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L135-alle-eins-weiter/testCases/variant-2/name": {
+    "text": "Test garden 3",
+    "source": "787ec64d"
+  },
+  "levels/L135-alle-eins-weiter/hints/0": {
+    "text": "“Harvest, forward, plant” doesn’t work. If there is already a bamboo ahead, you can’t plant there.",
+    "source": "735e19ea"
+  },
+  "levels/L135-alle-eins-weiter/hints/1": {
+    "text": "Pretend you are holding the harvested bamboo in your paw. You remember that in a state.",
+    "source": "618eb8fd"
+  },
+  "levels/L135-alle-eins-weiter/hints/2": {
+    "text": "If you have bamboo in your paw and stand on bamboo, just walk on. On a gap you plant.",
+    "source": "2e98b79e"
+  },
+  "levels/L136-der-bonsai-zaehlt-mit/metadata/title": {
+    "text": "The bonsai keeps count",
+    "source": "40688ac2"
+  },
+  "levels/L136-der-bonsai-zaehlt-mit/metadata/description": {
+    "text": "Behind you there is a bonsai, in front of you bamboos are growing. Harvest all the bamboos. For every bamboo you push the bonsai one square back. At the end, stop in front of the rock.",
+    "source": "eb599556"
+  },
+  "levels/L136-der-bonsai-zaehlt-mit/metadata/story": {
+    "text": "I can’t count. But my bonsai can do it for me!",
+    "source": "21fb62b3"
+  },
+  "levels/L136-der-bonsai-zaehlt-mit/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L136-der-bonsai-zaehlt-mit/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L136-der-bonsai-zaehlt-mit/testCases/variant-2/name": {
+    "text": "Test garden 3",
+    "source": "787ec64d"
+  },
+  "levels/L136-der-bonsai-zaehlt-mit/testCases/variant-3/name": {
+    "text": "Test garden 4",
+    "source": "717ebb48"
+  },
+  "levels/L136-der-bonsai-zaehlt-mit/hints/0": {
+    "text": "You can’t count. But the bonsai can count for you.",
+    "source": "e1e4e6d4"
+  },
+  "levels/L136-der-bonsai-zaehlt-mit/hints/1": {
+    "text": "Harvest a bamboo, turn round and walk to the bonsai. Push it one square and turn round again.",
+    "source": "939c12da"
+  },
+  "levels/L136-der-bonsai-zaehlt-mit/hints/2": {
+    "text": "Two states are enough: “Looking for bamboo” and “To the bonsai”.",
+    "source": "3de6ad84"
+  },
+  "levels/L137-zusammenruecken/metadata/title": {
+    "text": "Closing up",
+    "source": "a7a9a956"
+  },
+  "levels/L137-zusammenruecken/metadata/description": {
+    "text": "In the top row bamboos grow with gaps. The bottom row starts on the left at a rock. Plant just as many bamboos there, without gaps. On top you may harvest everything.",
+    "source": "1864b307"
+  },
+  "levels/L137-zusammenruecken/metadata/story": {
+    "text": "My bamboos are so scattered. Down below they should close up.",
+    "source": "a1e397ad"
+  },
+  "levels/L137-zusammenruecken/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L137-zusammenruecken/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L137-zusammenruecken/testCases/variant-2/name": {
+    "text": "Test garden 3",
+    "source": "787ec64d"
+  },
+  "levels/L137-zusammenruecken/testCases/variant-3/name": {
+    "text": "Test garden 4",
+    "source": "717ebb48"
+  },
+  "levels/L137-zusammenruecken/hints/0": {
+    "text": "Harvest a bamboo on top and go one row down. There you walk to the left.",
+    "source": "b8519629"
+  },
+  "levels/L137-zusammenruecken/hints/1": {
+    "text": "If you are below and in front of the rock, plant right here. If you are standing on bamboo, plant one square further right.",
+    "source": "17b67087"
+  },
+  "levels/L137-zusammenruecken/hints/2": {
+    "text": "Two states are enough: “Searching on top” and “Planting below”. After planting you go back up.",
+    "source": "fde56646"
+  },
+  "levels/L138-doppelt-so-viele/metadata/title": {
+    "text": "Twice as many",
+    "source": "9e30f2f8"
+  },
+  "levels/L138-doppelt-so-viele/metadata/description": {
+    "text": "On top bamboos grow without gaps, starting on the left. Below, plant twice as many, from the rock on and without gaps. On top you may harvest everything.",
+    "source": "19f160b4"
+  },
+  "levels/L138-doppelt-so-viele/metadata/story": {
+    "text": "Twice as much bamboo? I won’t say no to that!",
+    "source": "90b6a36c"
+  },
+  "levels/L138-doppelt-so-viele/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L138-doppelt-so-viele/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L138-doppelt-so-viele/testCases/variant-2/name": {
+    "text": "Test garden 3",
+    "source": "787ec64d"
+  },
+  "levels/L138-doppelt-so-viele/testCases/variant-3/name": {
+    "text": "Test garden 4",
+    "source": "717ebb48"
+  },
+  "levels/L138-doppelt-so-viele/hints/0": {
+    "text": "Harvest a bamboo on top. For it you plant two below.",
+    "source": "c1fdeeba"
+  },
+  "levels/L138-doppelt-so-viele/hints/1": {
+    "text": "Below you land in the middle of your bamboos. Walk right to the first gap.",
+    "source": "a295d590"
+  },
+  "levels/L138-doppelt-so-viele/hints/2": {
+    "text": "Then walk back below to the rock and go up again there. Three states are enough.",
+    "source": "edda43a1"
+  },
+  "levels/L139-halb-so-viele/metadata/title": {
+    "text": "Half as many",
+    "source": "34b4eced"
+  },
+  "levels/L139-halb-so-viele/metadata/description": {
+    "text": "On top bamboos grow without gaps, starting on the left. Below, plant half as many, from the rock on and without gaps. If one is left over at the end, it doesn’t count. On top you may harvest everything.",
+    "source": "62278bc3"
+  },
+  "levels/L139-halb-so-viele/metadata/story": {
+    "text": "I like sharing. Half for you, half for me.",
+    "source": "c4cf6cef"
+  },
+  "levels/L139-halb-so-viele/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L139-halb-so-viele/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L139-halb-so-viele/testCases/variant-2/name": {
+    "text": "Test garden 3",
+    "source": "787ec64d"
+  },
+  "levels/L139-halb-so-viele/testCases/variant-3/name": {
+    "text": "Test garden 4",
+    "source": "717ebb48"
+  },
+  "levels/L139-halb-so-viele/hints/0": {
+    "text": "Always harvest two bamboos one after the other. Then you plant one below.",
+    "source": "cdc2f35a"
+  },
+  "levels/L139-halb-so-viele/hints/1": {
+    "text": "After the first bamboo you remember in a state: “I already have one”.",
+    "source": "7593b9d4"
+  },
+  "levels/L139-halb-so-viele/hints/2": {
+    "text": "If the second bamboo is missing, the first one doesn’t count. Then you walk on without planting.",
+    "source": "94709516"
+  },
+  "levels/L140-dreimal-plus-eins/metadata/title": {
+    "text": "Three times plus one",
+    "source": "f3361f4c"
+  },
+  "levels/L140-dreimal-plus-eins/metadata/description": {
+    "text": "On top bamboos grow without gaps, starting on the left. You stand below next to the rock. Below, plant three times as many and one more, without gaps. On top you may harvest everything.",
+    "source": "4d81b9ec"
+  },
+  "levels/L140-dreimal-plus-eins/metadata/story": {
+    "text": "Three times as much and one extra. The extra one is for me.",
+    "source": "a325817f"
+  },
+  "levels/L140-dreimal-plus-eins/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L140-dreimal-plus-eins/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L140-dreimal-plus-eins/testCases/variant-2/name": {
+    "text": "Test garden 3",
+    "source": "787ec64d"
+  },
+  "levels/L140-dreimal-plus-eins/hints/0": {
+    "text": "You plant the one extra bamboo right at the start. A start state of its own is enough for that.",
+    "source": "f298f2ba"
+  },
+  "levels/L140-dreimal-plus-eins/hints/1": {
+    "text": "For every bamboo on top you plant three below. Below you land in the middle of your bamboos.",
+    "source": "7c39aa93"
+  },
+  "levels/L140-dreimal-plus-eins/hints/2": {
+    "text": "Walk right below to the first gap and plant three. Then back to the rock and up again.",
+    "source": "79ac440c"
+  },
   "levels/L29-an-der-wand-entlang/metadata/title": {
     "text": "Along the wall",
     "source": "9d00965c"
@@ -1586,6 +1998,42 @@
   "levels/L29-an-der-wand-entlang/hints/2": {
     "text": "Check “On bamboo” first. Then you have reached the goal.",
     "source": "5c3df5b5"
+  },
+  "levels/L125-die-goldene-spur/metadata/title": {
+    "text": "The bamboo trail",
+    "source": "1208e7a1"
+  },
+  "levels/L125-die-goldene-spur/metadata/description": {
+    "text": "As in “Along the wall”, you follow a way. But here there are no walls, only a trail of bamboo. You are standing on its start, facing along it. Follow the trail and harvest every bamboo. The trail goes straight on or turns, but it never splits. When no bamboo comes any more, stop.",
+    "source": "4663f803"
+  },
+  "levels/L125-die-goldene-spur/metadata/story": {
+    "text": "No walls, only bamboo! And I can only feel what I am standing on.",
+    "source": "9bec0a94"
+  },
+  "levels/L125-die-goldene-spur/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L125-die-goldene-spur/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L125-die-goldene-spur/testCases/ueber-den-rand/name": {
+    "text": "Over the edge",
+    "source": "8bc58056"
+  },
+  "levels/L125-die-goldene-spur/hints/0": {
+    "text": "You only feel what you stand on. So you try one step, and go back if there is no bamboo there.",
+    "source": "99540186"
+  },
+  "levels/L125-die-goldene-spur/hints/1": {
+    "text": "Back on the trail you feel nothing any more, because you have harvested the bamboo there. Your state must remember what you have tried.",
+    "source": "cee49285"
+  },
+  "levels/L125-die-goldene-spur/hints/2": {
+    "text": "Straight on, left, right: each try is a state. Going back and making the next try fit into one rule.",
+    "source": "9a9de0be"
   },
   "levels/L30-labyrinth/metadata/title": {
     "text": "Maze",
@@ -1682,6 +2130,50 @@
   "levels/L32-grosses-labyrinth/hints/1": {
     "text": "Test at high speed – the way is long.",
     "source": "d1492201"
+  },
+  "levels/L133-genau-in-der-mitte/metadata/title": {
+    "text": "Right in the middle",
+    "source": "7b5d1544"
+  },
+  "levels/L133-genau-in-der-mitte/metadata/description": {
+    "text": "A bamboo grows behind you, and another one further ahead. Stop exactly in the middle between the two. The distance is different in every test garden.",
+    "source": "f1e9d609"
+  },
+  "levels/L133-genau-in-der-mitte/metadata/story": {
+    "text": "I want it to be really fair: no square closer to one bamboo than to the other.",
+    "source": "3cdd3776"
+  },
+  "levels/L133-genau-in-der-mitte/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L133-genau-in-der-mitte/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L133-genau-in-der-mitte/testCases/variant-2/name": {
+    "text": "Test garden 3",
+    "source": "787ec64d"
+  },
+  "levels/L133-genau-in-der-mitte/testCases/variant-3/name": {
+    "text": "Test garden 4",
+    "source": "717ebb48"
+  },
+  "levels/L133-genau-in-der-mitte/hints/0": {
+    "text": "At the end nobody checks where bamboo grows. You may plant as much as you like.",
+    "source": "3114939e"
+  },
+  "levels/L133-genau-in-der-mitte/hints/1": {
+    "text": "Walk back and forth. At each end you turn round and plant a marker. That way the free stretch gets shorter and shorter.",
+    "source": "234d8552"
+  },
+  "levels/L133-genau-in-der-mitte/hints/2": {
+    "text": "If you stand on bamboo again right after planting, the square you just planted was the middle.",
+    "source": "a03fdba8"
+  },
+  "levels/L133-genau-in-der-mitte/hints/3": {
+    "text": "Four states are enough: two for each direction.",
+    "source": "b9e88321"
   },
   "levels/L50-kehrtwende-einzeln/metadata/title": {
     "text": "U-turn in single steps",
@@ -2319,6 +2811,34 @@
     "text": "You need three states, and all of them say Yes at the end.",
     "source": "48117563"
   },
+  "levels/L141-gleich-viele-wechsel/metadata/title": {
+    "text": "As many changes",
+    "source": "4da46281"
+  },
+  "levels/L141-gleich-viele-wechsel/metadata/description": {
+    "text": "A change is a place where bamboo and gap follow each other directly. Your automaton says Yes if there are as many changes from bamboo to gap as from gap to bamboo.",
+    "source": "f54e2fd2"
+  },
+  "levels/L141-gleich-viele-wechsel/metadata/story": {
+    "text": "Up, down, up, down. How often does it actually go each way?",
+    "source": "b4cadb9b"
+  },
+  "levels/L141-gleich-viele-wechsel/hints/0": {
+    "text": "Your automaton can’t count. Write down a few words and compare their changes.",
+    "source": "034c2e33"
+  },
+  "levels/L141-gleich-viele-wechsel/hints/1": {
+    "text": "After a change from bamboo to gap, the next one is always from gap to bamboo. The changes take turns.",
+    "source": "8421a8ef"
+  },
+  "levels/L141-gleich-viele-wechsel/hints/2": {
+    "text": "There are as many changes exactly when the first and the last symbol are the same.",
+    "source": "fa87fd5c"
+  },
+  "levels/L141-gleich-viele-wechsel/hints/3": {
+    "text": "Five states are enough: “Beginning”, “bamboo … bamboo”, “bamboo … gap”, “gap … gap” and “gap … bamboo”.",
+    "source": "c32b3004"
+  },
   "levels/L42-nur-die-weissen/metadata/title": {
     "text": "Only the golden ones",
     "source": "9e3818ba"
@@ -2363,41 +2883,41 @@
     "text": "On “none” or “green” you go forward. If there is a rock ahead, you stop.",
     "source": "456724ed"
   },
-  "levels/L125-die-goldene-spur/metadata/title": {
-    "text": "The bamboo trail",
-    "source": "1208e7a1"
+  "levels/L142-gold-nach-oben-gruen-nach-unten/metadata/title": {
+    "text": "Gold goes up, green goes down",
+    "source": "2dc1a6c0"
   },
-  "levels/L125-die-goldene-spur/metadata/description": {
-    "text": "As in “Along the wall”, you follow a way. But here there are no walls, only a trail of bamboo. You are standing on its start, facing along it. Follow the trail and harvest every bamboo. The trail goes straight on or turns, but it never splits. When no bamboo comes any more, stop.",
-    "source": "4663f803"
+  "levels/L142-gold-nach-oben-gruen-nach-unten/metadata/description": {
+    "text": "In your row green and golden bamboos grow, at the end there is a rock. Plant a bamboo above every golden bamboo. Plant one below every green one too. Otherwise nothing should grow above or below the row. You always plant green bamboo.",
+    "source": "c9b69300"
   },
-  "levels/L125-die-goldene-spur/metadata/story": {
-    "text": "No walls, only bamboo! And I can only feel what I am standing on.",
-    "source": "9bec0a94"
+  "levels/L142-gold-nach-oben-gruen-nach-unten/metadata/story": {
+    "text": "Gold aims high, green has deep roots. At least that’s what my granny says.",
+    "source": "a4a9c7a5"
   },
-  "levels/L125-die-goldene-spur/testCases/main/name": {
+  "levels/L142-gold-nach-oben-gruen-nach-unten/testCases/main/name": {
     "text": "Main garden",
     "source": "243cba00"
   },
-  "levels/L125-die-goldene-spur/testCases/variant-1/name": {
+  "levels/L142-gold-nach-oben-gruen-nach-unten/testCases/variant-1/name": {
     "text": "Test garden 2",
     "source": "777ec4ba"
   },
-  "levels/L125-die-goldene-spur/testCases/ueber-den-rand/name": {
-    "text": "Over the edge",
-    "source": "8bc58056"
+  "levels/L142-gold-nach-oben-gruen-nach-unten/testCases/variant-2/name": {
+    "text": "Test garden 3",
+    "source": "787ec64d"
   },
-  "levels/L125-die-goldene-spur/hints/0": {
-    "text": "You only feel what you stand on. So you try one step, and go back if there is no bamboo there.",
-    "source": "99540186"
+  "levels/L142-gold-nach-oben-gruen-nach-unten/hints/0": {
+    "text": "Choose the sensors “Bamboo?” and “Rock ahead”. Then you need six rules.",
+    "source": "a256bb0c"
   },
-  "levels/L125-die-goldene-spur/hints/1": {
-    "text": "Back on the trail you feel nothing any more, because you have harvested the bamboo there. Your state must remember what you have tried.",
-    "source": "cee49285"
+  "levels/L142-gold-nach-oben-gruen-nach-unten/hints/1": {
+    "text": "On golden you turn left, take a step and plant. Then you go back into your row and one square on.",
+    "source": "6882a654"
   },
-  "levels/L125-die-goldene-spur/hints/2": {
-    "text": "Straight on, left, right: each try is a state. Going back and making the next try fit into one rule.",
-    "source": "9a9de0be"
+  "levels/L142-gold-nach-oben-gruen-nach-unten/hints/2": {
+    "text": "In front of the rock you still plant if needed. Then you stop.",
+    "source": "e0bfd1e9"
   },
   "levels/L43-eine-weisse-dabei/metadata/title": {
     "text": "A golden one among them",
@@ -2590,6 +3110,134 @@
   "levels/L128-der-farbrahmen/hints/2": {
     "text": "Five states are enough: “Beginning”, “green … green”, “green … golden”, “golden … golden” and “golden … green”.",
     "source": "eb357978"
+  },
+  "levels/L143-die-waage/metadata/title": {
+    "text": "The scales",
+    "source": "63554d5e"
+  },
+  "levels/L143-die-waage/metadata/description": {
+    "text": "Every green bamboo puts a weight on the left of the scales, every golden one on the right. Gaps weigh nothing. Your automaton says Yes if the scales never tip by more than one weight and are level at the end.",
+    "source": "5451e054"
+  },
+  "levels/L143-die-waage/metadata/story": {
+    "text": "Green on the left, gold on the right. I hope my scales don’t tip over!",
+    "source": "84a82918"
+  },
+  "levels/L143-die-waage/hints/0": {
+    "text": "The scales have only three allowed positions: level, heavier on the left and heavier on the right.",
+    "source": "bbce585e"
+  },
+  "levels/L143-die-waage/hints/1": {
+    "text": "If the scales tip any further, the answer is No. You need no rule for that.",
+    "source": "e2b06c98"
+  },
+  "levels/L143-die-waage/hints/2": {
+    "text": "Three states are enough. Only “Level” says Yes at the end.",
+    "source": "d0864a1b"
+  },
+  "levels/L144-punkte-auszahlen/metadata/title": {
+    "text": "Paying out points",
+    "source": "a6149033"
+  },
+  "levels/L144-punkte-auszahlen/metadata/description": {
+    "text": "On top green and golden bamboos grow. A green one is worth one point, a golden one two. Below, plant one bamboo for every point. Below they stand without a gap on the right at the rock. On top you may harvest everything.",
+    "source": "05cd466c"
+  },
+  "levels/L144-punkte-auszahlen/metadata/story": {
+    "text": "Gold is worth twice as much. But I only plant green bamboo …",
+    "source": "c38beada"
+  },
+  "levels/L144-punkte-auszahlen/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L144-punkte-auszahlen/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L144-punkte-auszahlen/testCases/variant-2/name": {
+    "text": "Test garden 3",
+    "source": "787ec64d"
+  },
+  "levels/L144-punkte-auszahlen/hints/0": {
+    "text": "You always plant green bamboo. That is exactly the trick.",
+    "source": "600957f1"
+  },
+  "levels/L144-punkte-auszahlen/hints/1": {
+    "text": "Harvest a golden bamboo and plant a green one in the same place. Then you pay out one point.",
+    "source": "e307264a"
+  },
+  "levels/L144-punkte-auszahlen/hints/2": {
+    "text": "The new green bamboo is still worth one point. You will pass it again later.",
+    "source": "9282c346"
+  },
+  "levels/L145-goldsuche-im-labyrinth/metadata/title": {
+    "text": "Gold hunt in the maze",
+    "source": "c9d89278"
+  },
+  "levels/L145-goldsuche-im-labyrinth/metadata/description": {
+    "text": "You are standing in a dead end of a maze. Golden bamboo grows in the passages. Harvest every golden bamboo. Then stop on your starting square again.",
+    "source": "4ba449cb"
+  },
+  "levels/L145-goldsuche-im-labyrinth/metadata/story": {
+    "text": "Something golden is glittering somewhere in here. And how do I find my way out again?",
+    "source": "96c56546"
+  },
+  "levels/L145-goldsuche-im-labyrinth/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L145-goldsuche-im-labyrinth/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L145-goldsuche-im-labyrinth/testCases/variant-2/name": {
+    "text": "Test garden 3",
+    "source": "787ec64d"
+  },
+  "levels/L145-goldsuche-im-labyrinth/hints/0": {
+    "text": "Plant a green bamboo at the start. With “Bamboo?” you will recognise it later.",
+    "source": "1da965b5"
+  },
+  "levels/L145-goldsuche-im-labyrinth/hints/1": {
+    "text": "Walk along the wall with your right paw. That way you get through every passage and back again.",
+    "source": "24028e89"
+  },
+  "levels/L145-goldsuche-im-labyrinth/hints/2": {
+    "text": "Three states are enough: one plants the marker, one walks, one looks for bamboo.",
+    "source": "77ced892"
+  },
+  "levels/L146-gold-im-bunten-labyrinth/metadata/title": {
+    "text": "Gold in the colourful maze",
+    "source": "479d7b2e"
+  },
+  "levels/L146-gold-im-bunten-labyrinth/metadata/description": {
+    "text": "Green and golden bamboo grows in the maze. Harvest only the golden one. Behind you there is a bonsai. Stop when it is directly in front of you again.",
+    "source": "ae961c94"
+  },
+  "levels/L146-gold-im-bunten-labyrinth/metadata/story": {
+    "text": "I leave the green, I take the gold. And my bonsai is waiting for me.",
+    "source": "9e062506"
+  },
+  "levels/L146-gold-im-bunten-labyrinth/testCases/main/name": {
+    "text": "Main garden",
+    "source": "243cba00"
+  },
+  "levels/L146-gold-im-bunten-labyrinth/testCases/variant-1/name": {
+    "text": "Test garden 2",
+    "source": "777ec4ba"
+  },
+  "levels/L146-gold-im-bunten-labyrinth/hints/0": {
+    "text": "A green marker doesn’t help here. Green bamboo already grows in the maze.",
+    "source": "48aee704"
+  },
+  "levels/L146-gold-im-bunten-labyrinth/hints/1": {
+    "text": "The bonsai is your marker. When it is in front of you, you are back at the beginning.",
+    "source": "9b1b1ee2"
+  },
+  "levels/L146-gold-im-bunten-labyrinth/hints/2": {
+    "text": "Walk along the wall with your right paw. After every step you look at what is growing under you.",
+    "source": "463aa615"
   },
   "levels/L103-mitlaufen/metadata/title": {
     "text": "Follow along",
@@ -3023,6 +3671,38 @@
     "text": "After three bamboos there are 8 runs, but only two stones: one on A and one on B.",
     "source": "80e98677"
   },
+  "levels/L147-laeufe-wie-kaninchen/metadata/title": {
+    "text": "Runs like rabbits",
+    "source": "6af0860b"
+  },
+  "levels/L147-laeufe-wie-kaninchen/metadata/description": {
+    "text": "On every bamboo a run in A splits: it stays in A or goes to B. A run in B always goes back to A. How many runs are there with one, two, three and four bamboos? And with six?",
+    "source": "c9c7e70c"
+  },
+  "levels/L147-laeufe-wie-kaninchen/metadata/story": {
+    "text": "One run becomes two, two become three … It’s just like rabbits!",
+    "source": "00d84726"
+  },
+  "levels/L147-laeufe-wie-kaninchen/task/program/states/A/name": {
+    "text": "A",
+    "source": "c40bf6cc"
+  },
+  "levels/L147-laeufe-wie-kaninchen/task/program/states/B/name": {
+    "text": "B",
+    "source": "c70bfb85"
+  },
+  "levels/L147-laeufe-wie-kaninchen/hints/0": {
+    "text": "Write down the runs for one and for two bamboos. How many are there?",
+    "source": "32b1dc35"
+  },
+  "levels/L147-laeufe-wie-kaninchen/hints/1": {
+    "text": "Every run ends in A or in B. Only the runs in A split on the next bamboo.",
+    "source": "f8440833"
+  },
+  "levels/L147-laeufe-wie-kaninchen/hints/2": {
+    "text": "Look at the numbers: 2, 3, 5 … Each is the sum of the two before it.",
+    "source": "cdcfda52"
+  },
   "levels/L108-eine-regel-fehlt/metadata/title": {
     "text": "A rule is missing",
     "source": "eef299f2"
@@ -3210,6 +3890,66 @@
   "levels/L73-zwei-automaten-eine-sprache/hints/2": {
     "text": "Both automata say Yes exactly when the second-to-last symbol is a bamboo. So they always say the same.",
     "source": "f492ccb8"
+  },
+  "levels/L150-ja-und-nein-tauschen/metadata/title": {
+    "text": "Swap Yes and No?",
+    "source": "88548781"
+  },
+  "levels/L150-ja-und-nein-tauschen/metadata/description": {
+    "text": "Mia and Ben want an automaton for the opposite of “The second-to-last symbol is a bamboo”. Mia swaps Yes and No in her guessing automaton. Ben swaps them in his automaton with one rule per symbol. Do both say the same for every word? Find a word on which they answer differently. Or say that they always say the same.",
+    "source": "67b0d914"
+  },
+  "levels/L150-ja-und-nein-tauschen/metadata/story": {
+    "text": "Just swap Yes and No. What could possibly go wrong?",
+    "source": "3831ec3e"
+  },
+  "levels/L150-ja-und-nein-tauschen/task/programs/0/states/A/name": {
+    "text": "A",
+    "source": "c40bf6cc"
+  },
+  "levels/L150-ja-und-nein-tauschen/task/programs/0/states/B/name": {
+    "text": "B",
+    "source": "c70bfb85"
+  },
+  "levels/L150-ja-und-nein-tauschen/task/programs/0/states/C/name": {
+    "text": "C",
+    "source": "c60bf9f2"
+  },
+  "levels/L150-ja-und-nein-tauschen/task/programs/1/states/q0/name": {
+    "text": "Start",
+    "source": "36471b20"
+  },
+  "levels/L150-ja-und-nein-tauschen/task/programs/1/states/q1/name": {
+    "text": "…, bamboo",
+    "source": "e2b0980b"
+  },
+  "levels/L150-ja-und-nein-tauschen/task/programs/1/states/q2/name": {
+    "text": "bamboo, gap",
+    "source": "8ce479b0"
+  },
+  "levels/L150-ja-und-nein-tauschen/task/programs/1/states/q3/name": {
+    "text": "bamboo, bamboo",
+    "source": "6e49e609"
+  },
+  "levels/L150-ja-und-nein-tauschen/task/names/0": {
+    "text": "Mia",
+    "source": "239434a6"
+  },
+  "levels/L150-ja-und-nein-tauschen/task/names/1": {
+    "text": "Ben",
+    "source": "bfb3574a"
+  },
+  "levels/L150-ja-und-nein-tauschen/hints/0": {
+    "text": "First try the empty word and words with one symbol. Then try words with two symbols.",
+    "source": "932f8a07"
+  },
+  "levels/L150-ja-und-nein-tauschen/hints/1": {
+    "text": "With Mia there is always a run that stays in A. And A is now a yes state.",
+    "source": "9f0cdc32"
+  },
+  "levels/L150-ja-und-nein-tauschen/hints/2": {
+    "text": "In a guessing automaton Yes means: at least one run ends in yes. Swapping doesn’t turn that round.",
+    "source": "4dcc9f8c"
   },
   "levels/L74-aus-mengen-werden-zustaende/metadata/title": {
     "text": "Sets of states become states",
@@ -3887,6 +4627,30 @@
     "text": "The start is a yes state, because of the empty word.",
     "source": "c93d4f0f"
   },
+  "levels/L148-eine-sorte-fehlt/metadata/title": {
+    "text": "One kind is missing",
+    "source": "535b7516"
+  },
+  "levels/L148-eine-sorte-fehlt/metadata/description": {
+    "text": "There are three kinds in the bed: gap, green and golden. Your automaton says Yes if at least one kind is missing from the word. With jumps, four states are enough.",
+    "source": "33e37f1c"
+  },
+  "levels/L148-eine-sorte-fehlt/metadata/story": {
+    "text": "Gap, green, golden – something is always missing. Isn’t it?",
+    "source": "0108ff47"
+  },
+  "levels/L148-eine-sorte-fehlt/hints/0": {
+    "text": "Guess at the beginning which kind is missing. For that you jump from the start into three states.",
+    "source": "176cda60"
+  },
+  "levels/L148-eine-sorte-fehlt/hints/1": {
+    "text": "Each of these states has rules only for the two other kinds. If the missing one does come, the run ends.",
+    "source": "222c49da"
+  },
+  "levels/L148-eine-sorte-fehlt/hints/2": {
+    "text": "All three states say Yes. The start needs no rule that reads a symbol.",
+    "source": "be832b25"
+  },
   "levels/L82-wohin-ohne-lesen/metadata/title": {
     "text": "Where to without reading?",
     "source": "148a55ec"
@@ -4302,6 +5066,46 @@
   "levels/L86-direkt-zum-dea/hints/2": {
     "text": "Five sets are enough. A set says Yes if “only bamboo” or “even” is in it.",
     "source": "06bc7888"
+  },
+  "levels/L149-was-kann-noch-fehlen/metadata/title": {
+    "text": "What can still be missing?",
+    "source": "3f2437a9"
+  },
+  "levels/L149-was-kann-noch-fehlen/metadata/description": {
+    "text": "This automaton says Yes if at least one kind is missing from the word. At the beginning it guesses which one. Fill in its state table. The first row is the start with all states it jumps to.",
+    "source": "4dbe0a8f"
+  },
+  "levels/L149-was-kann-noch-fehlen/metadata/story": {
+    "text": "Every row tells me which kinds can still be missing.",
+    "source": "5377588c"
+  },
+  "levels/L149-was-kann-noch-fehlen/task/program/states/s/name": {
+    "text": "Start",
+    "source": "0ae8097f"
+  },
+  "levels/L149-was-kann-noch-fehlen/task/program/states/ol/name": {
+    "text": "no gap",
+    "source": "26d1658e"
+  },
+  "levels/L149-was-kann-noch-fehlen/task/program/states/og/name": {
+    "text": "no green",
+    "source": "d2e22cf6"
+  },
+  "levels/L149-was-kann-noch-fehlen/task/program/states/ow/name": {
+    "text": "no gold",
+    "source": "a6c4af17"
+  },
+  "levels/L149-was-kann-noch-fehlen/hints/0": {
+    "text": "The first row is “Start+no gap+no green+no gold”. Start itself reads no symbol.",
+    "source": "f79ee0dd"
+  },
+  "levels/L149-was-kann-noch-fehlen/hints/1": {
+    "text": "Every row says which kinds can still be missing. With every symbol one possibility drops out.",
+    "source": "1d6af558"
+  },
+  "levels/L149-was-kann-noch-fehlen/hints/2": {
+    "text": "There are eight rows, the last one is “No state”. Without guessing you would need just as many states.",
+    "source": "c9035d59"
   },
   "levels/L87-bambus-dann-luecke/metadata/title": {
     "text": "Bamboo, then gap",

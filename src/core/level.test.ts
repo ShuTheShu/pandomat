@@ -56,6 +56,14 @@ describe('evaluateCriterion', () => {
     expect(evaluateCriterion({ type: 'blossomAt', x: 0, y: 0 }, world, true)).toBe(true)
     expect(evaluateCriterion({ type: 'bonsaiAt', x: 3, y: 1 }, world, true)).toBe(true)
     expect(evaluateCriterion({ type: 'bonsaiAt', x: 4, y: 1 }, world, true)).toBe(false)
+    expect(evaluateCriterion({ type: 'noBlossomAt', x: 0, y: 0 }, world, true)).toBe(false)
+    expect(evaluateCriterion({ type: 'noBlossomAt', x: 1, y: 0 }, world, true)).toBe(true)
+  })
+
+  it('„noBlossomAt“ forbids bamboo of every kind on its square (ADR-149)', () => {
+    const golden: World = { ...world, blossoms: [{ x: 2, y: 0, kind: 'white' }] }
+    expect(evaluateCriterion({ type: 'noBlossomAt', x: 2, y: 0 }, golden, true)).toBe(false)
+    expect(evaluateCriterion({ type: 'noBlossomAt', x: 0, y: 0 }, golden, true)).toBe(true)
   })
 })
 
@@ -108,6 +116,25 @@ describe('validateLevel (diagnostics §5)', () => {
     const report = validateLevel(level([tc]))
     expect(report.errors).toEqual([])
     expect(report.warnings.map((w) => [w.code, w.params.type])).toEqual([['CONFLICTING_CRITERIA', 'pandaAt']])
+  })
+
+  it('warns when one square should have bamboo and no bamboo (ADR-149)', () => {
+    const goals = (x: number) =>
+      testCase({
+        successCriteria: {
+          all: [
+            { type: 'haltedNormally' },
+            { type: 'blossomAt', x: 1, y: 1 },
+            { type: 'noBlossomAt', x, y: 1 },
+          ],
+        },
+      })
+    expect(validateLevel(level([goals(2)])).warnings).toEqual([])
+    const report = validateLevel(level([goals(1)]))
+    expect(report.errors).toEqual([])
+    expect(report.warnings.map((w) => [w.code, w.params.type])).toEqual([
+      ['CONFLICTING_CRITERIA', 'noBlossomAt'],
+    ])
   })
 
   it('limits the number of test worlds (PD-007)', () => {

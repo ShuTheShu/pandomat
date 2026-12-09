@@ -446,7 +446,8 @@
                         "type": {
                           "enum": [
                             "pandaAt",
-                            "bonsaiAt"
+                            "bonsaiAt",
+                            "noBlossomAt"
                           ]
                         },
                         "x": {

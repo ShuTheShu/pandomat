@@ -4,6 +4,17 @@ The app is in German and, since PD-066, in English. UI labels are quoted exactly
 
 ## Unreleased
 
+### Calculating with bamboo, and nineteen new puzzles (2026-12-09)
+- **New chapter „Rechnen mit Bambus“** (calculating with bamboo, PD-102) in path 1, before „Labyrinthe“. The panda can't count, so the bamboo counts for it: copy a row two rows down, then plant below as many bamboos as grow on top. Puzzles: everyone moves up one, the bonsai keeps count, twice as many, half as many, three times plus one.
+- **More bonsai puzzles:** „Punktlandung“ (push the bonsai exactly onto the first bamboo), „Bonsai an den Felsen“ (right up to a rock it hides) and „Bonsai-Kolonne“ (a row of bonsais, three squares each).
+- **Path 1 also gets** „Schnitzeljagd“ (a treasure trail of rocks) and „Genau in der Mitte“ (stop halfway between two bamboos).
+- **More colored beds:** „Gold nach oben, Grün nach unten“ (a new main level), „Die Waage“ (the scales), „Punkte auszahlen“ (paying out points) and two gold hunts in mazes. „Wörter und Sprachen“ gets „Gleich viele Wechsel“.
+- **Path 3:** „Läufe wie Kaninchen“ (2, 3, 5, 8 … runs), „Eine Sorte fehlt“ with its state table „Was kann noch fehlen?“, and „Ja und Nein tauschen?“.
+- Path 1 now has 58 levels, path 2 34, path 3 43.
+
+### New goal for your own levels (2026-12-09)
+- **„Kein Bambus auf Feld“** (no bamboo on square, ADR-149): a test world can now ask for a square to stay empty. Unmet, the result names it: „Auf Feld (3 | 2) soll kein Bambus wachsen.“ (no bamboo should grow on square (3 | 2)).
+
 ### „Die Bambusspur“ (2026-12-09)
 - **„Die goldene Spur“ is now „Die Bambusspur“** (PD-101): a trail of green bamboo in „Labyrinthe“, right after „An der Wand entlang“. The colors only doubled rules. The hard part stays: you harvest the trail behind you, so going back tells you nothing.
 

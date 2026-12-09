@@ -46,6 +46,7 @@ describe('criterionText: every kind of goal in words (task card, level editor)',
     [{ type: 'blossomAt', x: 0, y: 3 }, 'Bambus wächst auf Feld (0 | 3)'],
     [{ type: 'blossomAt', x: 0, y: 3, kind: 'pink' }, 'Ein grüner Bambus wächst auf Feld (0 | 3)'],
     [{ type: 'bonsaiAt', x: 4, y: 0 }, 'Bonsai steht auf Feld (4 | 0)'],
+    [{ type: 'noBlossomAt', x: 5, y: 1 }, 'Kein Bambus auf Feld (5 | 1)'],
     [{ type: 'pandaFacing', direction: 'west' }, 'Panda schaut nach links'],
   ] satisfies [SuccessCriterion, string][])('%o', (criterion, text) => {
     expect(criterionText(criterion)).toBe(text)
@@ -73,6 +74,20 @@ describe('unmet goals by kind (PD-055)', () => {
     ])
     expect(unmetGoalTexts([white(1)], [white(1)])).toEqual([
       { text: 'Auf Feld (1 | 2) soll goldener Bambus wachsen.' },
+    ])
+  })
+
+  it('names bamboo that should not be there, one square or several (ADR-149)', () => {
+    const empty = (x: number): SuccessCriterion => ({ type: 'noBlossomAt', x, y: 2 })
+    expect(unmetGoalTexts([empty(3)], [empty(3)])).toEqual([
+      { text: 'Auf Feld (3 | 2) soll kein Bambus wachsen.' },
+    ])
+    expect(unmetGoalTexts([empty(3)], [empty(3), empty(4)])).toEqual([
+      { text: 'Auf einem Feld wächst noch Bambus, der dort nicht hingehört: (3 | 2).' },
+    ])
+    expect(unmetGoalTexts([empty(3), empty(4), blossom(0)], [empty(3), empty(4), blossom(0)])).toEqual([
+      { text: 'Auf 2 Feldern wächst noch Bambus, der dort nicht hingehört: (3 | 2), (4 | 2).' },
+      { text: 'Auf Feld (0 | 1) soll Bambus wachsen.' },
     ])
   })
 

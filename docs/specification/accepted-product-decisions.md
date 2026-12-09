@@ -1118,6 +1118,46 @@ On 2026-11-28 the project owner asked for a UX review with prototypes. The codin
 - **Same id, new revision:** `L125-die-goldene-spur` stays, as ids do when a title changes (L42 „Nur die goldenen“); the task changes, so the revision is 2. The new title is „Die Bambusspur“ (the bamboo trail).
 - **Three worlds:** the trail bends both ways, and one world leads across the edge. It never touches itself, so any order of probes works. `tests/golden/puzzle-levels.test.ts` checks both orders, and shows that probing only straight on or to one side fails.
 
+## PD-102 – A chapter „Rechnen mit Bambus“ and nineteen more puzzles in paths 1 to 3
+
+*Decided on 2026-12-09 by the project owner. They added ideas of their own („Wie wäre es denn eine Reihe von 2 Bonsais drei Felder nach vorne zu schieben? […] Oder einen Bonsai zu schieben, bis er auf dem ersten Bambus in der Reihe steht. […] wir schieben den Bonsai an einen Stein.“) and asked for copying tasks („Z.B in Reihe 1 liegen linksbündig n Bambus, lege in Reihe 2 2n, 3n+1 oder n/2 Bambus?“) and ideas for paths 2 and 3. They chose the hint for „Genau in der Mitte“ („Bei #9 sollte der erste Tipp sein, dass am Ende die Bambusse im Garten nicht geprüft werden.“). Then they accepted the whole pitch of ideas #1 to #21: „Alles super, Go“.*
+
+- **22 new levels.** 19 are optional puzzles („Knobel“), which introduce no new concept and need at most five states. Three are main levels: two open the new chapter, and „Bunte Beete“ gets one more program level. No existing level changes.
+- **New chapter „Rechnen mit Bambus“ (Calculating with bamboo)** in path 1, between „Zählen und merken“ and „Labyrinthe“. The panda cannot count, so the bamboo counts for it: the panda harvests the top row bamboo by bamboo and plants the right amount below for each one. The lower row starts at a rock, so the panda finds its beginning. The chapter also takes three puzzles that were pitched for „Zählen und merken“, which would otherwise have become too full.
+- **New success criterion „Kein Bambus auf Feld“** (no bamboo on square, ADR-149). Without it, planting everywhere would pass every copying task. Seven levels use it.
+
+| Level | Where | Idea | Reference |
+|---|---|---|---|
+| L129 „Punktlandung“ (Pinpoint landing) | after L08, „Bonsai im Kübel“ | Push the bonsai onto the first bamboo. The panda pushes until it stands on the bamboo itself, then walks round and pushes the bonsai one square back. In one test garden the bonsai starts on its bamboo. | 1 state, „Auf Bambus“, 2 rules |
+| L130 „Bonsai an den Felsen“ (Bonsai to the rock) | after L24, „Wege finden“ | Push the bonsai right up to a rock it hides. The panda walks past the bonsai to the rock, plants a marker one step back, returns behind the bonsai and pushes until it stands on the marker. | 3 states, 7 rules |
+| L131 „Bonsai-Kolonne“ (Bonsai convoy) | end of „Zählen und merken“ | Push every bonsai of a row three squares on. Pushing the back one first runs into the next, so the panda walks to the rock first and works from the front. Idea #5.1, three bonsais, is a test garden here and not a level of its own. | 2 states, 6 rules |
+| L132 „Schnitzeljagd“ (Treasure trail) | end of „Zählen und merken“ | A rock on the left or right says where to turn at the next bamboo. When the panda reaches the bamboo, the sign is behind it, so a state must remember the direction. | 3 states, 8 rules |
+| L134 „Bambus kopieren“ (Copying bamboo) | main level, opens „Rechnen mit Bambus“ | Plant the same row of bamboo two rows further down. | 1 state, 4 rules |
+| L135 „Alle eins weiter“ (Everyone move up one) | „Rechnen mit Bambus“ | Move every bamboo one square forward. „Harvest, forward, plant“ fails at the first neighbour. A state remembers „Bambus in der Pfote“ (bamboo in the paw). | 2 states, 8 rules |
+| L136 „Der Bonsai zählt mit“ (The bonsai keeps count) | „Rechnen mit Bambus“ | For every bamboo harvested, push the bonsai behind one square back. The bonsai is the counter. | 2 states, 5 rules |
+| L137 „Zusammenrücken“ (Closing up) | main level, „Rechnen mit Bambus“ | Plant as many bamboos below as grow on top, without gaps, from the rock on. | 2 states, 6 rules |
+| L138 „Doppelt so viele“ (Twice as many) | „Rechnen mit Bambus“ | 2n below. Below, the panda lands among its own bamboos and walks to the first gap. | 3 states, 7 rules |
+| L139 „Halb so viele“ (Half as many) | „Rechnen mit Bambus“ | n/2 below, rounded down. A state remembers „Einen habe ich schon“. | 3 states, 8 rules |
+| L140 „Dreimal plus eins“ (Three times plus one) | „Rechnen mit Bambus“ | 3n + 1 below. A start state plants the extra one; one test garden has no bamboo on top. | 4 states, 8 rules |
+| L133 „Genau in der Mitte“ (Right in the middle) | end of „Labyrinthe“ | Stop halfway between two bamboos. The panda walks back and forth and plants a marker at each end, so the free stretch shrinks. Difficulty 5. | 4 states, „Auf Bambus“, 8 rules |
+| L141 „Gleich viele Wechsel“ (As many changes) | end of „Wörter und Sprachen“ | As many changes from bamboo to gap as back. It looks like counting, but the changes take turns: first and last symbol are the same. | 5 states, 10 rules |
+| L142 „Gold nach oben, Grün nach unten“ (Gold goes up, green goes down) | main level after L42, „Bunte Beete“ | Copying in colour: plant above each golden bamboo and below each green one. | 1 state, 6 rules |
+| L143 „Die Waage“ (The scales) | end of „Bunte Beete“ | Green weighs left, gold right; Ja if the scales never tip by more than one and end level. Three positions, so three states. | 3 states, 7 rules, „Ohne Falle“ |
+| L144 „Punkte auszahlen“ (Paying out points) | end of „Bunte Beete“ | Green is one point, gold two: plant one bamboo per point. The panda replaces a golden bamboo by a green one, which is still worth a point. | 2 states, 7 rules |
+| L145 „Goldsuche im Labyrinth“ (Gold hunt in the maze) | end of „Bunte Beete“ | Harvest all gold in a maze and stop on the start. A green marker at the start, the right paw on the wall. | 3 states, 7 rules |
+| L146 „Gold im bunten Labyrinth“ (Gold in the colourful maze) | end of „Bunte Beete“ | The same with green bamboo in the maze; the bonsai behind the start is the marker. | 2 states, 7 rules |
+| L147 „Läufe wie Kaninchen“ (Runs like rabbits) | end of „Mehrere Läufe“ | „Was passiert?“: how many runs for 1, 2, 3, 4 and 6 bamboos? 2, 3, 5, 8, 21: each is the sum of the two before. | computed answers |
+| L150 „Ja und Nein tauschen?“ (Swap Yes and No?) | after L73, „Umwandeln“ | „Gleich oder verschieden?“: both swap Ja and Nein. Ben's automaton with one rule per symbol becomes the opposite; Mia's guessing one says Ja to every word. | stored word „Bambus, Lücke“ |
+| L148 „Eine Sorte fehlt“ (One kind is missing) | end of „Sprünge ohne Lesen“ | Ja if gap, green or golden is missing. With jumps the automaton guesses which one. | 4 states, 3 jumps, 6 rules |
+| L149 „Was kann noch fehlen?“ (What can still be missing?) | end of „Sprünge entfernen“ | The state table of that guessing automaton: eight rows, one of them „Kein Zustand“. These are the eight states needed without guessing. | computed table |
+
+- **The first hint of „Genau in der Mitte“** is the owner's: „Am Ende wird nicht geprüft, wo Bambus steht. Pflanzen darfst du, so viel du willst.“
+- **„Ja und Nein tauschen?“ follows L73, not L74.** „Aus Mengen werden Zustände“ (L74) is a building tutorial, and its next level must be the one with help on request (ADR-041). L150 also reuses the two automata of L73, and the level rule stays „Ohne Falle“ there.
+- **No puzzle names another puzzle**, since puzzles may be skipped (PD-099): „Was kann noch fehlen?“ describes its automaton instead of naming „Eine Sorte fehlt“.
+- **„Gold nach oben, Grün nach unten“ does not check the middle row.** A test world has at most 20 criteria, and the task does not touch that row anyway.
+- **Path sizes:** path 1 has 8 chapters and 58 levels (38 main levels, 20 puzzles), path 2 34 (18, 16), path 3 43 (31, 12); path 4 is unchanged.
+- **Tested:** `tests/golden/puzzle-levels.test.ts` shows that the first idea fails. That is pushing on (L129, L130, L131), always turning the same way (L132), counting steps (L133), „harvest, forward, plant“ (L135) and one bamboo per bamboo (L138–L140). So are one point per bamboo (L144), the right paw without a marker (L145), a green marker among green bamboo (L146), the last symbol alone (L141) and „Zweimal gerade“ for the scales (L143). Removing any jump fails in L148. It also checks the run counts of L147 and the eight rows of L149. Planting everywhere does not pass L134.
+
 ## Non-goals for version 1
 
 No cloud synchronization, no multi-user account (local profiles without login per PD-014 are not accounts), no role management, no hidden exam tests, no automatic solvability search for custom levels, no bounded world edges.

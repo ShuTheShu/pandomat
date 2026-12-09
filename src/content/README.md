@@ -87,8 +87,20 @@ Thirteen optional levels in paths 1 to 3, four of them in „Bunte Beete“ (fiv
 - **`L116-bonsais-einparken`** is the only direct-control puzzle (difficulty 0). The right bonsai can only be pushed down; it reaches its bamboo through the doors in the outer rock columns, across the edge. A breadth-first search in the test proves 26 actions as the shortest way and no way without the edge.
 - **`L117-unter-welchem-bonsai`** has no rocks: pushing a bonsai on would pile it onto the next one (`CANNOT_PUSH_BONSAI`), so the panda pushes once, looks and walks round. The number of bonsais and the one with the bamboo differ in every world.
 - **`L118-die-falsche-luecke`** puts a rock behind every bonsai of the row, so the program of L07 fails at the first bonsai instead of walking through a wrong gap unnoticed.
-- **`L119-bonsai-weltreise`** checks `bonsaiAt` and `blossomAt` on the start cell of the bonsai: the bamboo under it must survive the trip. The marker the panda plants stays; no criterion can forbid it, and the task does not ask to remove it.
+- **`L119-bonsai-weltreise`** checks `bonsaiAt` and `blossomAt` on the start cell of the bonsai: the bamboo under it must survive the trip. The marker the panda plants stays; the task does not ask to remove it.
 - **`L125-die-goldene-spur`** keeps its id but is „Die Bambusspur“ since revision 2 (PD-101): a trail of green bamboo in chapter 7, right after L29, with „Auf Bambus“. Harvesting wipes out the trail behind the panda, so each probe – straight on, left, right – is a state. The trail never touches itself, so a probe never finds a later part of it and any order of probes works; the test proves both orders.
 - **`L120-hin-und-her-mit-zwei-zustaenden`** copies the worlds of L52 and adds `maxStates: 2`, the first built-in level with a state limit.
 - **`L123-vorn-und-hinten-abschneiden`** gives the chain „Bambus, Lücke, Bambus“ with `locks.editable: ['jumps']` and no locked state, so jumps may start anywhere; its words reject the jumps of `L124-es-darf-etwas-fehlen`, and the other way round.
+
+## Calculating with bamboo, and nineteen more puzzles (PD-102)
+
+A new chapter „Rechnen mit Bambus“ (id `rechnen`) between „Zählen und merken“ and „Labyrinthe“, with two main levels and five puzzles, and fourteen more puzzles in paths 1 to 3. One main level, `L142-gold-nach-oben-gruen-nach-unten`, follows L42 in „Bunte Beete“. The puzzles introduce nothing; `tests/golden/puzzle-levels.test.ts` shows for each that the obvious try fails.
+
+- **„Kein Bambus auf Feld“ (`noBlossomAt`, ADR-149)** makes copying exact: the copying levels require bamboo on some squares of the target row and none on all the others. Otherwise planting everywhere would pass.
+- **Rows that count:** in `L137`–`L140` and `L144` the lower row starts (or ends) at a rock, so the panda finds where to plant. The top bamboos of `L138`–`L140` start right of the panda without gaps; the references depend on that, and the descriptions say so.
+- **`L142` checks at most 20 criteria per world** (the schema limit): it checks the rows above and below, not the row itself.
+- **`L144-punkte-auszahlen`** keeps the bamboo on top far enough left that the paid-out row never reaches it: the panda goes back up next to the leftmost paid bamboo, which must not skip the green one it has just planted.
+- **`L145` and `L146`** are mazes without cycles, with the start in a dead end, so the right paw on the wall comes back to the start. In `L146` the bonsai in that dead end is the marker, since green bamboo grows in the maze.
+- **`L150-ja-und-nein-tauschen`** comes right after L73, whose automata it flips, and before the tutorial L74, which must be followed by its level with help on request (ADR-041).
+- **`L149-was-kann-noch-fehlen`** describes the guessing automaton of `L148` instead of naming that puzzle (PD-099).
 

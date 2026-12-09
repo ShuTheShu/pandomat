@@ -96,6 +96,8 @@ export type SuccessCriterion =
   /** With `kind`: no blossom of that kind remains (PD-012). */
   | { readonly type: 'noBlossomsRemaining'; readonly kind?: BlossomKind }
   | { readonly type: 'pandaAt' | 'bonsaiAt'; readonly x: number; readonly y: number }
+  /** No blossom of any kind on the cell (ADR-149). */
+  | { readonly type: 'noBlossomAt'; readonly x: number; readonly y: number }
   | { readonly type: 'blossomAt'; readonly x: number; readonly y: number; readonly kind?: BlossomKind }
   | { readonly type: 'pandaFacing'; readonly direction: Direction }
 

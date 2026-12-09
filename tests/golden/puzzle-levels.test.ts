@@ -1,12 +1,14 @@
-// The puzzles of PD-100: optional Knobel levels that need a creative idea rather than a big
-// automaton, and that introduce no new concept. Each check replays with the real engine the program a
+// The puzzles of PD-100 and PD-102: optional Knobel levels that need a creative idea rather than a
+// big automaton, and that introduce no new concept. Each check replays with the real engine the program a
 // learner would try first, and shows that it is not enough, so the puzzle really asks for the idea.
 import { describe, expect, it } from 'vitest'
 import { pathEntries } from '../../src/content/learn-path'
 import { BUILTIN_LEVELS } from '../../src/content/levels'
 import { applyAction } from '../../src/core/actions'
+import { stateTable } from '../../src/core/state-table'
 import {
   levelMode,
+  taskType,
   type ActionId,
   type Automaton,
   type Cell,
@@ -16,6 +18,7 @@ import {
 } from '../../src/core/types'
 import { containsCell, neighbor, turnLeft } from '../../src/core/world'
 import { checkLevel, type LevelCheck } from '../../src/simulation/level-checker'
+import { expectedAnswer } from '../../src/simulation/prediction'
 import { referenceSolutions } from './fixtures'
 
 const PUZZLES = [
@@ -32,6 +35,26 @@ const PUZZLES = [
   'L126-immer-im-kreis',
   'L127-gold-zwischen-gruen',
   'L128-der-farbrahmen',
+  // PD-102
+  'L129-punktlandung',
+  'L130-bonsai-an-den-felsen',
+  'L131-bonsai-kolonne',
+  'L132-schnitzeljagd',
+  'L133-genau-in-der-mitte',
+  'L135-alle-eins-weiter',
+  'L136-der-bonsai-zaehlt-mit',
+  'L138-doppelt-so-viele',
+  'L139-halb-so-viele',
+  'L140-dreimal-plus-eins',
+  'L141-gleich-viele-wechsel',
+  'L143-die-waage',
+  'L144-punkte-auszahlen',
+  'L145-goldsuche-im-labyrinth',
+  'L146-gold-im-bunten-labyrinth',
+  'L147-laeufe-wie-kaninchen',
+  'L148-eine-sorte-fehlt',
+  'L149-was-kann-noch-fehlen',
+  'L150-ja-und-nein-tauschen',
 ]
 
 function level(id: string): Level {
@@ -57,7 +80,7 @@ const rule = (from: string, to: string, conditions: Transition['conditions'], ac
   actions,
 })
 
-describe('the puzzles of PD-100 are optional Knobel levels without a new concept', () => {
+describe('the puzzles of PD-100 and PD-102 are optional Knobel levels without a new concept', () => {
   it('each is optional, tagged as a puzzle and introduces nothing', () => {
     for (const id of PUZZLES) {
       const entry = pathEntries().find((e) => e.levelId === id)
@@ -71,8 +94,8 @@ describe('the puzzles of PD-100 are optional Knobel levels without a new concept
   })
 
   it('needs a small automaton: at most five states in each reference', () => {
-    for (const id of PUZZLES.filter((p) => levelMode(level(p)) !== 'direct'))
-      expect(reference(id).states.length, id).toBeLessThanOrEqual(5)
+    const building = PUZZLES.filter((p) => levelMode(level(p)) !== 'direct' && taskType(level(p)) === 'build')
+    for (const id of building) expect(reference(id).states.length, id).toBeLessThanOrEqual(5)
   })
 })
 
@@ -427,5 +450,231 @@ describe('the colored-bed puzzles need their own idea, not an older automaton', 
 
   it('„Der Farbrahmen“ needs five states: the first color and the last one', () => {
     expect(reference('L128-der-farbrahmen').states).toHaveLength(5)
+  })
+})
+
+/** The diagnostic of the main world, when a program does not pass it. */
+function mainDiagnostic(id: string, automaton: Automaton): string | undefined {
+  const check = checkLevel(level(id), automaton)
+  return check.ok ? check.check.results.find((r) => r.testCaseId === 'main')?.diagnostic?.code : undefined
+}
+
+/** One state that walks on and does one thing on bamboo; at a rock it stops. */
+function onBamboo(actions: ActionId[]): Automaton {
+  return {
+    startStateId: 'S',
+    states: [{ id: 'S', name: 'S', selectedSensors: ['rockFront', 'onBlossom'] }],
+    transitions: [
+      rule('S', 'S', { rockFront: false, onBlossom: true }, actions),
+      rule('S', 'S', { rockFront: false, onBlossom: false }, ['move']),
+      rule('S', 'STOP', { rockFront: true, onBlossom: 'any' }, []),
+    ],
+  }
+}
+
+describe('PD-102, path 1: bonsai puzzles where the panda cannot see far enough', () => {
+  it('„Punktlandung“: pushing until the panda stands on the bamboo puts the bonsai one too far', () => {
+    const id = 'L129-punktlandung'
+    const pushOn: Automaton = {
+      startStateId: 'S',
+      states: [{ id: 'S', name: 'Schieben', selectedSensors: ['onBlossom'] }],
+      transitions: [
+        rule('S', 'S', { onBlossom: false }, ['move']),
+        rule('S', 'STOP', { onBlossom: true }, []),
+      ],
+    }
+    expect(solves(id, pushOn)).toBe(false)
+    // In one world the bonsai already stands on the bamboo; the reference brings it back there.
+    expect(worlds(id).some((w) => w.bonsais.some((b) => containsCell(w.blossoms, b)))).toBe(true)
+    expect(solves(id, reference(id))).toBe(true)
+  })
+
+  it('„Bonsai an den Felsen“: pushing until a rock is ahead pushes the bonsai into the rock', () => {
+    const id = 'L130-bonsai-an-den-felsen'
+    const pushOn: Automaton = {
+      startStateId: 'S',
+      states: [{ id: 'S', name: 'Schieben', selectedSensors: ['rockFront'] }],
+      transitions: [
+        rule('S', 'S', { rockFront: false }, ['move']),
+        rule('S', 'STOP', { rockFront: true }, []),
+      ],
+    }
+    expect(mainDiagnostic(id, pushOn)).toBe('CANNOT_PUSH_BONSAI')
+  })
+
+  it('„Bonsai-Kolonne“: pushing the first bonsai from behind runs into the next one', () => {
+    const id = 'L131-bonsai-kolonne'
+    const pushEach: Automaton = {
+      startStateId: 'S',
+      states: [{ id: 'S', name: 'S', selectedSensors: ['rockFront', 'bonsaiFront'] }],
+      transitions: [
+        rule('S', 'S', { rockFront: false, bonsaiFront: true }, ['move', 'move', 'move']),
+        rule('S', 'S', { rockFront: false, bonsaiFront: false }, ['move']),
+        rule('S', 'STOP', { rockFront: true, bonsaiFront: false }, []),
+      ],
+    }
+    expect(mainDiagnostic(id, pushEach)).toBe('CANNOT_PUSH_BONSAI')
+    // Two bonsais in one garden, three in another: counting them does not help.
+    expect(new Set(worlds(id).map((w) => w.bonsais.length)).size).toBeGreaterThan(1)
+  })
+
+  it('„Der Bonsai zählt mit“: the number of bamboos differs, the bonsai counts them', () => {
+    const id = 'L136-der-bonsai-zaehlt-mit'
+    expect(new Set(worlds(id).map((w) => w.blossoms.length)).size).toBe(worlds(id).length)
+    expect(reference(id).states).toHaveLength(2)
+  })
+})
+
+describe('PD-102, path 1: remembering and meeting in the middle', () => {
+  it('„Schnitzeljagd“: always turning the same way at the bamboo gets lost', () => {
+    const id = 'L132-schnitzeljagd'
+    expect(solves(id, onBamboo(['pickBlossom', 'turnLeft', 'move']))).toBe(false)
+    expect(solves(id, onBamboo(['pickBlossom', 'turnRight', 'move']))).toBe(false)
+    expect(solves(id, reference(id))).toBe(true)
+  })
+
+  it('„Genau in der Mitte“: counting steps fits one garden only; the distances all differ', () => {
+    const id = 'L133-genau-in-der-mitte'
+    const threeSteps: Automaton = {
+      startStateId: 'S',
+      states: [{ id: 'S', name: 'S', selectedSensors: [] }],
+      transitions: [rule('S', 'STOP', {}, ['move', 'move', 'move'])],
+    }
+    expect(mainDiagnostic(id, threeSteps)).toBeUndefined()
+    expect(solves(id, threeSteps)).toBe(false)
+    const distances = worlds(id).map(
+      (w) => Math.max(...w.blossoms.map((b) => b.x)) - Math.min(...w.blossoms.map((b) => b.x)),
+    )
+    expect(new Set(distances).size).toBe(distances.length)
+    expect(reference(id).states.every((s) => s.selectedSensors.join() === 'onBlossom')).toBe(true)
+  })
+})
+
+describe('PD-102, „Rechnen mit Bambus“: the top row is the counter', () => {
+  it('„Alle eins weiter“: harvest, forward, plant fails at the first neighbour', () => {
+    const id = 'L135-alle-eins-weiter'
+    expect(mainDiagnostic(id, onBamboo(['pickBlossom', 'move', 'placeBlossom', 'move']))).toBe(
+      'BLOSSOM_ALREADY_PRESENT',
+    )
+  })
+
+  it('one bamboo below for each bamboo on top is not double, not half, not three times plus one', () => {
+    const oneEach = reference('L137-zusammenruecken')
+    expect(solves('L137-zusammenruecken', oneEach)).toBe(true)
+    expect(solves('L138-doppelt-so-viele', oneEach)).toBe(false)
+    expect(solves('L139-halb-so-viele', oneEach)).toBe(false)
+    expect(solves('L140-dreimal-plus-eins', reference('L138-doppelt-so-viele'))).toBe(false)
+  })
+
+  it('planting everywhere is not copying: „Kein Bambus auf Feld“ checks the gaps (ADR-149)', () => {
+    const id = 'L134-bambus-kopieren'
+    const everywhere = onBamboo([
+      'turnRight',
+      'move',
+      'move',
+      'placeBlossom',
+      'turnLeft',
+      'turnLeft',
+      'move',
+      'move',
+      'turnRight',
+      'move',
+    ])
+    const all: Automaton = {
+      ...everywhere,
+      transitions: everywhere.transitions.map((t) =>
+        t.conditions.onBlossom === false ? { ...t, actions: everywhere.transitions[0]!.actions } : t,
+      ),
+    }
+    expect(solves(id, all)).toBe(false)
+    expect(
+      level(id).testCases.every((tc) => tc.successCriteria.all.some((c) => c.type === 'noBlossomAt')),
+    ).toBe(true)
+  })
+})
+
+describe('PD-102, path 2: words, a balance, points and golden mazes', () => {
+  it('„Gleich viele Wechsel“: the last symbol alone does not decide', () => {
+    expect(solves('L141-gleich-viele-wechsel', reference('L36-das-letzte-zeichen'))).toBe(false)
+    expect(solves('L141-gleich-viele-wechsel', reference('L141-gleich-viele-wechsel'))).toBe(true)
+  })
+
+  it('„Die Waage“: an even number of each kind is not a balance', () => {
+    expect(solves('L143-die-waage', reference('L46-zwei-mal-gerade'))).toBe(false)
+    expect(reference('L143-die-waage').states).toHaveLength(3)
+  })
+
+  it('„Punkte auszahlen“: one point for every bamboo is too few', () => {
+    const id = 'L144-punkte-auszahlen'
+    const ref = reference(id)
+    const green = ref.transitions.find((t) => t.from === 'o' && t.conditions.blossomKind === 'pink')!
+    const onePointEach: Automaton = {
+      ...ref,
+      transitions: ref.transitions.map((t) =>
+        t.from === 'o' && t.conditions.blossomKind === 'white' ? { ...t, actions: green.actions } : t,
+      ),
+    }
+    expect(solves(id, onePointEach)).toBe(false)
+    expect(solves(id, ref)).toBe(true)
+  })
+
+  it('„Goldsuche im Labyrinth“: without a marker the right hand never stops', () => {
+    const id = 'L145-goldsuche-im-labyrinth'
+    const ref = reference(id)
+    const noMarker: Automaton = {
+      ...ref,
+      transitions: ref.transitions.map((t) => (t.from === 'm' ? { ...t, actions: ['move'] } : t)),
+    }
+    expect(solves(id, noMarker)).toBe(false)
+    expect(solves(id, ref)).toBe(true)
+  })
+
+  it('„Gold im bunten Labyrinth“: a green marker is mistaken for the green bamboo', () => {
+    expect(solves('L146-gold-im-bunten-labyrinth', reference('L145-goldsuche-im-labyrinth'))).toBe(false)
+    expect(solves('L146-gold-im-bunten-labyrinth', reference('L146-gold-im-bunten-labyrinth'))).toBe(true)
+  })
+})
+
+describe('PD-102, path 3: counting runs, guessing what is missing, swapping Ja and Nein', () => {
+  it('„Läufe wie Kaninchen“: 2, 3, 5, 8 and 21 runs, each the sum of the two before', () => {
+    const id = 'L147-laeufe-wie-kaninchen'
+    const task = level(id).task
+    if (task?.type !== 'predict') throw new Error('not a predict level')
+    const answers = task.questions.map((q) => {
+      const a = expectedAnswer(level(id), q)
+      return a.ok ? Number(a.answer) : undefined
+    })
+    expect(answers).toEqual([2, 3, 5, 8, 21])
+  })
+
+  it('„Eine Sorte fehlt“: each of the three jumps is needed', () => {
+    const id = 'L148-eine-sorte-fehlt'
+    const ref = reference(id)
+    const jumps = ref.transitions.filter((t) => t.actions.length === 0)
+    expect(jumps).toHaveLength(3)
+    for (const jump of jumps)
+      expect(solves(id, { ...ref, transitions: ref.transitions.filter((t) => t !== jump) }), jump.id).toBe(
+        false,
+      )
+  })
+
+  it('„Was kann noch fehlen?“: eight rows, as many states as an automaton without guessing needs', () => {
+    const id = 'L149-was-kann-noch-fehlen'
+    const task = level(id).task
+    if (task?.type !== 'stateTable') throw new Error('not a state table level')
+    const table = stateTable(task.program, level(id).acceptor?.alphabet ?? [])
+    expect(table?.rows).toHaveLength(8)
+    expect(table?.alphabet).toHaveLength(3)
+    // One row is „Kein Zustand“: every kind has turned up.
+    expect(table?.rows.filter((r) => r.set.length === 0)).toHaveLength(1)
+  })
+
+  it('„Ja und Nein tauschen?“: Mia keeps the run that stays in A, so she says Ja to every word', () => {
+    const id = 'L150-ja-und-nein-tauschen'
+    const task = level(id).task
+    if (task?.type !== 'distinguish') throw new Error('not a distinguish level')
+    const [mia] = task.programs
+    expect(mia.transitions.filter((t) => t.from === 'A' && t.to === 'A')).toHaveLength(2)
+    expect(mia.states.find((s) => s.id === 'A')?.accepting).toBe(true)
   })
 })

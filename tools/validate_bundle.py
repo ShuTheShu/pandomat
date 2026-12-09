@@ -621,6 +621,8 @@ def check_criterion(result, c):
                    for b in w['blossoms'])
     if typ == 'bonsaiAt':
         return (c['x'], c['y']) in set(map(at, w['bonsais']))
+    if typ == 'noBlossomAt':
+        return all(at(b) != (c['x'], c['y']) for b in w['blossoms'])
     raise ValueError('unknown criterion ' + typ)
 
 

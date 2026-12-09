@@ -111,6 +111,14 @@
     "text": "Sensors can’t count – but states can remember things.",
     "source": "f21ba224"
   },
+  "chapters/rechnen/title": {
+    "text": "Calculating with bamboo",
+    "source": "81931d90"
+  },
+  "chapters/rechnen/intro": {
+    "text": "The panda can’t count. But bamboo can count for it: for every bamboo it harvests, it plants something somewhere else.",
+    "source": "37f4d209"
+  },
   "chapters/labyrinthe/title": {
     "text": "Mazes",
     "source": "ad554c57"
