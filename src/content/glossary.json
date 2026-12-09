@@ -279,7 +279,7 @@
     {
       "id": "lauf-tabelle",
       "term": "Lauf-Tabelle",
-      "text": "Eine Tabelle im Debugger: eine Zeile pro Lauf, eine Spalte pro Zeichen. Die letzte Zeile zeigt, in welchen Zuständen die Läufe gerade sind."
+      "text": "Eine Tabelle mit einer Spalte pro Zeichen: Darunter steht, wo der Automat nach jedem Zeichen ist. Mit mehreren Läufen bekommt jeder Lauf eine Zeile, und die Zeile „Zustände“ fasst sie zusammen. Im Debugger öffnet sie der Knopf „Lauf-Tabelle“."
     },
     {
       "id": "mehrere-zustaende",

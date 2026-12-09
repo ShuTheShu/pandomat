@@ -232,12 +232,12 @@
     "source": "647b512e"
   },
   "chapters/spruenge-entfernen/recap/text": {
-    "text": "If a state jumps, it gets the rules of its target. In the state table you add the targets of the jumps after every symbol.",
-    "source": "efbd5cd4"
+    "text": "The jump table shows what each state reaches without reading. Each row becomes a state without a jump. In the state table you add the targets of the jumps after every symbol.",
+    "source": "5cc6b95e"
   },
   "chapters/spruenge-entfernen/recap/example": {
-    "text": "If A jumps to B without reading, the runs are in “A, B” right at the start.",
-    "source": "b554a6dd"
+    "text": "If A jumps to B, A gets the rules of B. If B is a yes state, A becomes one too.",
+    "source": "ab56e3ed"
   },
   "chapters/muster-lesen/title": {
     "text": "Reading patterns",

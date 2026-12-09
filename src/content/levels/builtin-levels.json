@@ -12145,7 +12145,7 @@
       "revision": 2,
       "metadata": {
         "title": "Gibt es einen Lauf zum Ja?",
-        "description": "Derselbe Automat. Warum sagt er bei diesen Wörtern Ja oder Nein? Ja heißt: Mindestens ein Lauf endet im Ja-Zustand. Für ein Nein musst du alle Läufe probieren. Die Lauf-Tabelle zählt mit.",
+        "description": "Derselbe Automat. Warum sagt er bei diesen Wörtern Ja oder Nein? Ja heißt: Mindestens ein Lauf endet im Ja-Zustand. Für ein Nein musst du alle Läufe probieren. Probier sie im Debugger mit „Selbst wählen“. Die Lauf-Tabelle zählt mit.",
         "difficulty": 2,
         "story": "Ein Lauf genügt für Ja. Für Nein muss ich alle probieren.",
         "author": "Pandomat",
@@ -12645,10 +12645,10 @@
       "id": "L102-die-zustandstabelle",
       "revision": 2,
       "metadata": {
-        "title": "Die Zustandstabelle",
+        "title": "Die Tabelle allein",
         "description": "Noch einmal die Zustandstabelle für „Das vorletzte Zeichen ist ein Bambus“, jetzt ganz allein. Die erste Zeile ist die Menge „A“, denn dort beginnt der Automat. Prüfe zwischendurch. Für jede neue Menge kommt eine Zeile dazu. Die Tabelle ist fertig, wenn keine neue Menge mehr auftaucht.",
         "difficulty": 3,
-        "story": "Erst die Tabelle, dann der Automat. Eins nach dem anderen!",
+        "story": "Keine Anleitung mehr. Die Zeilen finde ich allein!",
         "author": "Pandomat",
         "tags": ["umwandeln"]
       },
@@ -15617,7 +15617,7 @@
       "revision": 4,
       "metadata": {
         "title": "Wohin ohne Lesen?",
-        "description": "Das ist ein Automat für „Immer wieder von vorn“. Lauf mit: Trag nach jedem Zeichen alle Zustände ein. Erreicht ein Lauf C, springt er sofort zurück nach A.",
+        "description": "Dieser Automat sagt Ja, wenn das Wort aus lauter Stücken „Bambus, Lücke“ besteht. Lauf mit: Trag nach jedem Zeichen alle Zustände ein. Erreicht ein Lauf C, springt er sofort zurück nach A.",
         "difficulty": 3,
         "story": "Nach jedem Stück springe ich zurück zum Start.",
         "author": "Pandomat",
@@ -16061,7 +16061,7 @@
       },
       "hints": [
         "In der Sprungtabelle steht: Zeile A geht mit Bambus nach B. Also bekommt A diese Regel.",
-        "B ist ein Ja-Zustand. A ist schon einer.",
+        "Zeile A und Zeile B sagen am Ende Ja. Also werden A und B Ja-Zustände.",
         "Zwei Zustände reichen: A liest Lücken und Bambus, B nur Bambus."
       ]
     },
@@ -16889,7 +16889,7 @@
       "revision": 2,
       "id": "L112-spruenge-in-der-tabelle",
       "metadata": {
-        "title": "Sprünge in der Tabelle",
+        "title": "Zustandstabelle mit Sprüngen",
         "description": "Wieder der Automat aus „Entweder – oder“. Fülle seine Zustandstabelle aus. Die erste Zeile ist der Start mit allen Zuständen, zu denen er springt. Nach jedem Zeichen nimmst du die Ziele der Sprünge dazu.",
         "difficulty": 3,
         "story": "Erst springen, dann die Zeile aufschreiben!",
@@ -17186,8 +17186,8 @@
         ]
       },
       "hints": [
-        "Die erste Menge ist „Start, nur Bambus, gerade“: der Start mit seinen Sprüngen.",
-        "Von dieser Menge geht es bei Bambus zu „nur Bambus, ungerade“ und bei Lücke zu „gerade“.",
+        "Die erste Menge ist „Start+nur Bambus+gerade“: der Start mit seinen Sprüngen.",
+        "Von dieser Menge geht es bei Bambus zu „nur Bambus+ungerade“ und bei Lücke zu „gerade“.",
         "Fünf Mengen reichen. Eine Menge sagt Ja, wenn „nur Bambus“ oder „gerade“ dabei ist."
       ]
     },
@@ -18570,7 +18570,7 @@
       "revision": 1,
       "metadata": {
         "title": "Beliebig oft mit einem Sprung zurück",
-        "description": "Baue einen Automaten für das Muster neben der Aufgabe. Für „beliebig oft“ brauchst du einen neuen Zustand: Er ist Anfang und Ende zugleich. Ein Sprung führt in den Baustein, ein Sprung zurück. Die Sprache kennst du aus „Immer wieder von vorn“ in Pfad 3.",
+        "description": "Baue einen Automaten für das Muster neben der Aufgabe. Für „beliebig oft“ brauchst du einen neuen Zustand: Er ist Anfang und Ende zugleich. Ein Sprung führt in den Baustein, ein Sprung zurück. Die Sprache kennst du aus „Wohin ohne Lesen?“ in Pfad 3.",
         "difficulty": 3,
         "story": "Noch einmal, noch einmal – mit einem Sprung zurück.",
         "author": "Pandomat",

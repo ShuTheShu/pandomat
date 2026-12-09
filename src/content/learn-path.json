@@ -369,7 +369,7 @@
       "levels": [
         {
           "levelId": "L103-mitlaufen",
-          "concepts": ["mitlaufen"]
+          "concepts": ["mitlaufen", "lauf-tabelle"]
         },
         {
           "levelId": "L104-die-tabelle-eines-automaten",
@@ -392,14 +392,14 @@
       "levels": [
         {
           "levelId": "L64-finde-einen-lauf",
-          "concepts": ["mehrere-folgezustaende", "lauf-zum-ja", "selbst-waehlen"]
+          "concepts": ["mehrere-folgezustaende", "lauf-zum-ja"]
         },
         {
           "levelId": "L106-finde-alle-laeufe"
         },
         {
           "levelId": "L65-gibt-es-einen-lauf",
-          "concepts": ["lauf-tabelle"]
+          "concepts": ["selbst-waehlen"]
         },
         {
           "levelId": "L66-alle-laeufe",
@@ -520,8 +520,8 @@
       "title": "Sprünge entfernen",
       "intro": "Zu jedem Automaten mit Sprüngen gibt es einen ohne Sprünge. Er sagt bei jedem Wort dasselbe.",
       "recap": {
-        "text": "Springt ein Zustand, bekommt er die Regeln seines Ziels. In der Zustandstabelle nimmst du nach jedem Zeichen die Ziele der Sprünge dazu.",
-        "example": "Springt A ohne Lesen nach B, dann sind die Läufe schon am Anfang in „A, B“."
+        "text": "Die Sprungtabelle zeigt, was jeder Zustand ohne Lesen erreicht. Jede Zeile wird ein Zustand ohne Sprung. In der Zustandstabelle nimmst du nach jedem Zeichen die Ziele der Sprünge dazu.",
+        "example": "Springt A nach B, bekommt A die Regeln von B. Ist B ein Ja-Zustand, wird auch A einer."
       },
       "levels": [
         {

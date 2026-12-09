@@ -60,9 +60,21 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | Path 3: gentler jump chapters, „Lauf-Tabelle“ in the control row | Done (2026-12-08) for the web version; a test with lay people follows | Log "Path 3: gentler jumps"; branch `feat/path3-jumps-gentler`; PD-092 |
 | Path 3: one automaton for „Mehrere Läufe“, tables before converting, bamboo first | Done (2026-12-08) for the web version | Log "Path 3: one automaton for „Mehrere Läufe“"; branch `feat/one-automaton-chapter-runs`; PD-093–PD-095, ADR-145 |
 | Path 3: runs in a table, only jumps, the jump table | Done (2026-12-09) for the web version; a test with lay people follows | Log "Path 3: runs in a table and the jump table"; branch `feat/path3-runs-and-jumps`; PD-096–PD-098, ADR-146–ADR-148 |
+| Path 3 review: no main level builds on a puzzle, distinct table names | Done (2026-12-09) for the web version | Log "Path 3: review"; branch `fix/path3-review`; PD-099 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
+
+### 2026-12-09 – Path 3: review (PD-099)
+
+**Reason:** the owner asked for a review of path 3 after PD-096–PD-098 – inconsistencies and repetitions from the last changes, didactic order, UX and logic – and to fix the findings without further input.
+
+**What changed (content only, no revision changes):**
+- L82 names its language instead of the optional puzzle L81; path 4 (L97 introduction, L99 task) points to L82. New golden test: no main level names a puzzle.
+- L112 „Zustandstabelle mit Sprüngen“ with the introduction „Mengen mit Sprüngen“ and a new section „Anders als die Sprungtabelle“; L102 „Die Tabelle allein“ with a new story; L69 introduction „Raten spart Zustände“.
+- Terms: „Lauf-Tabelle“ at L103, „Selbst wählen“ at L65 (lessons, learn path, glossary text); L65 task mentions „Selbst wählen“.
+- Recap of „Sprünge entfernen“ with the jump table; L85 introduction „Die Sprungtabelle im Kopf“; L83 hint 2 and L86 hints 1–2 fixed.
+- English overlays, user guide, release notes, `src/content/README.md`.
 
 ### 2026-12-09 – Path 3: runs in a table and the jump table (PD-096–PD-098)
 

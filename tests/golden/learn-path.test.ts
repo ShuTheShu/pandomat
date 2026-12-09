@@ -78,6 +78,35 @@ describe('learning path structure', () => {
     expect(branchesOf('m2', path)).toEqual(['o2'])
   })
 
+  it('main levels never build on a puzzle by its name, since a puzzle may be skipped (PD-099)', () => {
+    const title = (id: string) => BUILTIN_LEVELS.find((l) => l.id === id)?.metadata.title ?? id
+    const main = entries.filter((e) => e.optional !== true)
+    const mainTitles = new Set(main.map((e) => title(e.levelId)))
+    const puzzles = entries
+      .filter((e) => e.optional === true)
+      .map((e) => title(e.levelId))
+      .filter((t) => !mainTitles.has(t))
+    const textsOf = (id: string): string[] => {
+      const level = BUILTIN_LEVELS.find((l) => l.id === id)
+      const lesson = LESSONS.find((l) => l.levelId === id)
+      return [
+        level?.metadata.description ?? '',
+        level?.metadata.story ?? '',
+        ...(level?.hints ?? []),
+        ...(level?.guide?.steps ?? []).map((s) => s.text),
+        TASK_RETELLS[id] ?? '',
+        lesson?.lead ?? '',
+        ...(lesson?.sections ?? []).flatMap((s) => [...s.paragraphs, ...(s.more ?? [])]),
+      ]
+    }
+    const found = main.flatMap((e) =>
+      textsOf(e.levelId)
+        .filter((text) => puzzles.some((t) => text.includes(`„${t}“`)))
+        .map((text) => `${e.levelId}: ${text}`),
+    )
+    expect(found).toEqual([])
+  })
+
   it('introduces every concept from the glossary, each only once', () => {
     const concepts = entries.flatMap((e) => e.concepts ?? [])
     for (const c of concepts) expect(glossaryTerm(c), c).toBeDefined()
