@@ -7219,6 +7219,219 @@
     {
       "format": "pandomat-level",
       "schemaVersion": 1,
+      "id": "L125-die-goldene-spur",
+      "revision": 2,
+      "metadata": {
+        "title": "Die Bambusspur",
+        "description": "Wie in „An der Wand entlang“ folgst du einem Weg. Doch hier gibt es keine Wände, nur eine Spur aus Bambus. Du stehst auf ihrem Anfang und schaust in ihre Richtung. Folge der Spur und ernte jeden Bambus. Die Spur geht geradeaus oder biegt ab, aber sie teilt sich nie. Kommt kein Bambus mehr, halte an.",
+        "difficulty": 5,
+        "story": "Keine Wände, nur Bambus! Und ich spüre nur, worauf ich gerade stehe.",
+        "author": "Pandomat",
+        "tags": ["labyrinth", "knobel"]
+      },
+      "testCases": [
+        {
+          "id": "main",
+          "name": "Hauptgarten",
+          "role": "main",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 8,
+            "height": 6,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 1,
+              "direction": "east"
+            },
+            "rocks": [],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 1,
+                "y": 1
+              },
+              {
+                "x": 2,
+                "y": 1
+              },
+              {
+                "x": 3,
+                "y": 1
+              },
+              {
+                "x": 3,
+                "y": 2
+              },
+              {
+                "x": 3,
+                "y": 3
+              },
+              {
+                "x": 4,
+                "y": 3
+              },
+              {
+                "x": 5,
+                "y": 3
+              },
+              {
+                "x": 5,
+                "y": 2
+              },
+              {
+                "x": 5,
+                "y": 1
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              }
+            ]
+          },
+          "maxSteps": 100
+        },
+        {
+          "id": "variant-1",
+          "name": "Testgarten 2",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 6,
+            "height": 5,
+            "topology": "torus",
+            "panda": {
+              "x": 1,
+              "y": 3,
+              "direction": "north"
+            },
+            "rocks": [],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 1,
+                "y": 3
+              },
+              {
+                "x": 1,
+                "y": 2
+              },
+              {
+                "x": 1,
+                "y": 1
+              },
+              {
+                "x": 2,
+                "y": 1
+              },
+              {
+                "x": 3,
+                "y": 1
+              },
+              {
+                "x": 3,
+                "y": 2
+              },
+              {
+                "x": 3,
+                "y": 3
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              }
+            ]
+          },
+          "maxSteps": 100
+        },
+        {
+          "id": "ueber-den-rand",
+          "name": "Über den Rand",
+          "role": "additional",
+          "required": true,
+          "visibility": "visible",
+          "world": {
+            "width": 7,
+            "height": 5,
+            "topology": "torus",
+            "panda": {
+              "x": 5,
+              "y": 2,
+              "direction": "east"
+            },
+            "rocks": [],
+            "bonsais": [],
+            "blossoms": [
+              {
+                "x": 5,
+                "y": 2
+              },
+              {
+                "x": 6,
+                "y": 2
+              },
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 0,
+                "y": 1
+              },
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 6,
+                "y": 0
+              },
+              {
+                "x": 5,
+                "y": 0
+              },
+              {
+                "x": 5,
+                "y": 4
+              }
+            ]
+          },
+          "successCriteria": {
+            "all": [
+              {
+                "type": "haltedNormally"
+              },
+              {
+                "type": "noBlossomsRemaining"
+              }
+            ]
+          },
+          "maxSteps": 100
+        }
+      ],
+      "hints": [
+        "Du spürst nur, worauf du stehst. Also probierst du einen Schritt und gehst zurück, wenn dort kein Bambus ist.",
+        "Zurück auf der Spur spürst du nichts mehr, denn den Bambus dort hast du geerntet. Dein Zustand muss sich merken, was du schon probiert hast.",
+        "Geradeaus, links, rechts: Jeder Versuch ist ein Zustand. Zurückgehen und den nächsten Versuch machen passt in eine Regel."
+      ]
+    },
+    {
+      "format": "pandomat-level",
+      "schemaVersion": 1,
       "id": "L30-labyrinth",
       "revision": 1,
       "metadata": {
@@ -12370,243 +12583,6 @@
         "Wähle für deinen Zustand den Sensor „Bambus?“ und dazu „Felsen vorne“.",
         "Bei „golden“ erntest du. Danach wächst dort kein Bambus mehr, und du gehst weiter.",
         "Bei „keiner“ oder „grün“ gehst du vorwärts. Steht vorne ein Felsen, hältst du an."
-      ]
-    },
-    {
-      "format": "pandomat-level",
-      "schemaVersion": 1,
-      "id": "L125-die-goldene-spur",
-      "revision": 1,
-      "metadata": {
-        "title": "Die goldene Spur",
-        "description": "Eine Spur aus goldenen Bambussen führt durch den Garten. Du stehst auf ihrem Anfang und schaust in ihre Richtung. Folge der Spur und ernte jeden goldenen Bambus. Die grünen Bambusse bleiben stehen. Die Spur geht geradeaus oder biegt ab, aber sie teilt sich nie. Kommt kein goldener Bambus mehr, halte an.",
-        "difficulty": 5,
-        "story": "Eine goldene Spur! Aber ich spüre nur, worauf ich gerade stehe.",
-        "author": "Pandomat",
-        "tags": ["bluetensorten", "knobel"]
-      },
-      "testCases": [
-        {
-          "id": "main",
-          "name": "Hauptgarten",
-          "role": "main",
-          "required": true,
-          "visibility": "visible",
-          "world": {
-            "width": 8,
-            "height": 6,
-            "topology": "torus",
-            "panda": {
-              "x": 1,
-              "y": 1,
-              "direction": "east"
-            },
-            "rocks": [],
-            "bonsais": [],
-            "blossoms": [
-              {
-                "x": 1,
-                "y": 1,
-                "kind": "white"
-              },
-              {
-                "x": 2,
-                "y": 1,
-                "kind": "white"
-              },
-              {
-                "x": 3,
-                "y": 1,
-                "kind": "white"
-              },
-              {
-                "x": 3,
-                "y": 2,
-                "kind": "white"
-              },
-              {
-                "x": 3,
-                "y": 3,
-                "kind": "white"
-              },
-              {
-                "x": 4,
-                "y": 3,
-                "kind": "white"
-              },
-              {
-                "x": 5,
-                "y": 3,
-                "kind": "white"
-              },
-              {
-                "x": 5,
-                "y": 2,
-                "kind": "white"
-              },
-              {
-                "x": 5,
-                "y": 1,
-                "kind": "white"
-              },
-              {
-                "x": 4,
-                "y": 1
-              },
-              {
-                "x": 3,
-                "y": 4
-              },
-              {
-                "x": 6,
-                "y": 3
-              }
-            ]
-          },
-          "successCriteria": {
-            "all": [
-              {
-                "type": "haltedNormally"
-              },
-              {
-                "type": "noBlossomsRemaining",
-                "kind": "white"
-              },
-              {
-                "type": "blossomAt",
-                "x": 4,
-                "y": 1,
-                "kind": "pink"
-              },
-              {
-                "type": "blossomAt",
-                "x": 3,
-                "y": 4,
-                "kind": "pink"
-              },
-              {
-                "type": "blossomAt",
-                "x": 6,
-                "y": 3,
-                "kind": "pink"
-              }
-            ]
-          },
-          "maxSteps": 100
-        },
-        {
-          "id": "variant-1",
-          "name": "Testgarten 2",
-          "role": "additional",
-          "required": true,
-          "visibility": "visible",
-          "world": {
-            "width": 6,
-            "height": 5,
-            "topology": "torus",
-            "panda": {
-              "x": 1,
-              "y": 3,
-              "direction": "north"
-            },
-            "rocks": [],
-            "bonsais": [],
-            "blossoms": [
-              {
-                "x": 1,
-                "y": 3,
-                "kind": "white"
-              },
-              {
-                "x": 1,
-                "y": 2,
-                "kind": "white"
-              },
-              {
-                "x": 1,
-                "y": 1,
-                "kind": "white"
-              },
-              {
-                "x": 2,
-                "y": 1,
-                "kind": "white"
-              },
-              {
-                "x": 3,
-                "y": 1,
-                "kind": "white"
-              },
-              {
-                "x": 3,
-                "y": 2,
-                "kind": "white"
-              },
-              {
-                "x": 3,
-                "y": 3,
-                "kind": "white"
-              },
-              {
-                "x": 1,
-                "y": 0
-              },
-              {
-                "x": 4,
-                "y": 1
-              },
-              {
-                "x": 3,
-                "y": 0
-              },
-              {
-                "x": 4,
-                "y": 3
-              }
-            ]
-          },
-          "successCriteria": {
-            "all": [
-              {
-                "type": "haltedNormally"
-              },
-              {
-                "type": "noBlossomsRemaining",
-                "kind": "white"
-              },
-              {
-                "type": "blossomAt",
-                "x": 1,
-                "y": 0,
-                "kind": "pink"
-              },
-              {
-                "type": "blossomAt",
-                "x": 4,
-                "y": 1,
-                "kind": "pink"
-              },
-              {
-                "type": "blossomAt",
-                "x": 3,
-                "y": 0,
-                "kind": "pink"
-              },
-              {
-                "type": "blossomAt",
-                "x": 4,
-                "y": 3,
-                "kind": "pink"
-              }
-            ]
-          },
-          "maxSteps": 100
-        }
-      ],
-      "hints": [
-        "Du spürst nur, worauf du stehst. Also probierst du: einen Schritt vor, und ist dort kein goldener Bambus, wieder zurück.",
-        "Probier erst geradeaus, dann links, dann rechts. Jeder Versuch ist ein eigener Zustand.",
-        "Ist auch rechts kein goldener Bambus, ist die Spur zu Ende."
       ]
     },
     {

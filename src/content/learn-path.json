@@ -257,6 +257,10 @@
           "concepts": ["rechte-hand"]
         },
         {
+          "levelId": "L125-die-goldene-spur",
+          "optional": true
+        },
+        {
           "levelId": "L30-labyrinth"
         },
         {
@@ -365,10 +369,6 @@
         {
           "levelId": "L42-nur-die-weissen",
           "concepts": ["bluetensorte", "sensor-bluete-welche"]
-        },
-        {
-          "levelId": "L125-die-goldene-spur",
-          "optional": true
         },
         {
           "levelId": "L43-eine-weisse-dabei",

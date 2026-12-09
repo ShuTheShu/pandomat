@@ -1101,11 +1101,22 @@ On 2026-11-28 the project owner asked for a UX review with prototypes. The codin
 | L123 „Vorn und hinten abschneiden“ (Cut off front and back) | L79, chapter 15 | The chain for „Bambus, Lücke, Bambus“ is given; only jumps may be added so that pieces of it without gaps are accepted. Three jumps suffice, since a run may jump twice in a row. | 4 states, 3 jumps |
 | L124 „Es darf etwas fehlen“ (Something may be missing) | L80, chapter 15 | „Bambus, Lücke, Bambus, Lücke“ with symbols left out anywhere: a jump beside each reading rule. Together with L123: where the jumps lead decides what may be missing. | 5 states, 4 jumps |
 
+- *Amended by PD-101 (2026-12-09):* L125 is „Die Bambusspur“, a green trail in chapter 7 „Labyrinthe“ right after L29; „Bunte Beete“ keeps four of the puzzles, and path 1 gets five.
 - **Most puzzles go to „Bunte Beete“:** testers liked the colored beds best, so chapter 10 gets five, among them the only program puzzle with colors (after L42). The acceptor puzzles come after „Nach Golden kein Grün“ (L44), the first level „Ohne Falle“ with three symbols, so the level rule never changes at a puzzle.
 - **Path 4 gets none:** the request names paths 1 to 3.
 - **Difficulty:** the direct-control puzzle is 0, as every direct-control level of the learning path; the others are 3 or 4, except „Die goldene Spur“ (L125) with 5, like „Keine gleichen Nachbarn“ (L45) and „Zweimal gerade“ (L46) in the same chapter.
 - **Kept on purpose:** a bamboo under a bonsai stays visible in the garden, as in „Der versteckte Bambus“ (L20). The program still has to find it in every test garden. The worlds of L120 are those of L52, so that only the state limit is new.
 - **Tested:** `tests/golden/puzzle-levels.test.ts` replays the first idea a learner would try and shows that it fails: pushing on (L117), the program of „Durch die Lücke“ (L118), stopping on a bamboo (L119), the three states of L52 (L120), one point per bamboo (L122), the jumps of the other jump puzzle (L123, L124), „Auf Bambus“ instead of „Bambus?“ (L125), the automaton of „Keine gleichen Nachbarn“ (L126), every state a Ja-state (L127). A search shows that L116 has no solution without crossing the edge.
+
+## PD-101 – „Die goldene Spur“ becomes „Die Bambusspur“ in „Labyrinthe“
+
+*Decided on 2026-12-09 by the project owner after solving it („Goldene Spur ist tatsächlich nicht einfach. Aber nicht, wegen dem grünen oder goldenen Bambus. Das sorgt eigentlich nur für wiederholte Regeln, weil grüner Bambus genauso behandelt werden muss wie Lücken. Schwierig ist den Automaten so zu bauen, dass er auch hält. Einfach zurückgehen löst das nämlich nicht. Kannst du diese Aufgabe so aufbauen, dass sie nur mit grünem Bambus auskommt (dann kommt sie in ein anderes Kapitel)“). Amends PD-100.*
+
+- **Only green bamboo.** The trail is green; nothing else grows in the garden. „Auf Bambus“ is enough, and every state has two rules instead of three. The criteria are: halted, and no bamboo left.
+- **The puzzle that stays:** the panda harvests the trail behind itself. Going back after a miss feels the same as being lost, so going back and the next probe belong in one rule. Each probe – straight on, left, right – is a state, and after a miss on the right the trail has ended. The reference has three states, one sensor and six rules; the hints say this in three steps.
+- **Chapter 7 „Labyrinthe“, right after „An der Wand entlang“ (L29):** the same task – follow a winding way and stop at its end – but without walls. Difficulty 5, like the other levels of the chapter. Path 1 has 46 levels (10 puzzles), path 2 28 (11 puzzles).
+- **Same id, new revision:** `L125-die-goldene-spur` stays, as ids do when a title changes (L42 „Nur die goldenen“); the task changes, so the revision is 2. The new title is „Die Bambusspur“ (the bamboo trail).
+- **Three worlds:** the trail bends both ways, and one world leads across the edge. It never touches itself, so any order of probes works. `tests/golden/puzzle-levels.test.ts` checks both orders, and shows that probing only straight on or to one side fails.
 
 ## Non-goals for version 1
 

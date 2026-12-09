@@ -359,7 +359,7 @@ test('after much help, solving the level suggests trying it again alone', async 
     page.getByRole('button', { name: 'Aktion für Regel 1 in „Zustand 1“', exact: true }),
   ).toBeVisible()
   await page.goto('/#/learn')
-  await expect(page.getByText(/von 45 Leveln abgeschlossen/)).toHaveText(/^1 von 45/)
+  await expect(page.getByText(/von 46 Leveln abgeschlossen/)).toHaveText(/^1 von 46/)
 })
 
 test('the first introduction shows the garden and lets the learner steer in a small world', async ({

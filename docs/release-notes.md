@@ -4,11 +4,14 @@ The app is in German and, since PD-066, in English. UI labels are quoted exactly
 
 ## Unreleased
 
+### „Die Bambusspur“ (2026-12-09)
+- **„Die goldene Spur“ is now „Die Bambusspur“** (PD-101): a trail of green bamboo in „Labyrinthe“, right after „An der Wand entlang“. The colors only doubled rules. The hard part stays: you harvest the trail behind you, so going back tells you nothing.
+
 ### Thirteen new puzzles (2026-12-09)
 - **Puzzles for paths 1 to 3** (PD-100): thirteen optional „Knobel“ levels that need an idea, not a big automaton. Nothing new to learn, and no existing level changes.
 - **More bonsai pushing in path 1:** „Bonsais einparken“ (park two bonsais; one way leads across the edge), „Unter welchem Bonsai?“ (look under every bonsai), „Die falsche Lücke“ (a bonsai in the rock row is no gap) and „Bonsai-Weltreise“ (push a bonsai once round the world).
 - **Path 2:** „Hin und her mit zwei Zuständen“ (the rocks help you remember) and „Keine einsame Lücke“.
-- **More colored beds:** „Die goldene Spur“ (follow a golden trail, feeling one square at a time), „Immer im Kreis“, „Goldene Punkte“ (green scores one point, golden two), „Gold zwischen Grün“ and „Der Farbrahmen“.
+- **More colored beds:** „Immer im Kreis“, „Goldene Punkte“ (green scores one point, golden two), „Gold zwischen Grün“ and „Der Farbrahmen“.
 - **Path 3:** „Vorn und hinten abschneiden“ and „Es darf etwas fehlen“ – where the jumps lead decides what may be missing.
 
 ### Path 3: review (2026-12-09)
