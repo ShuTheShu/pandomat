@@ -64,7 +64,7 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 | Thirteen puzzles in paths 1–3: a creative idea, a small automaton | Done (2026-12-09) for the web version | Log "Thirteen new puzzles"; branch `feat/knobel-levels`; PD-100 |
 | „Die goldene Spur“ becomes „Die Bambusspur“ in „Labyrinthe“ | Done (2026-12-09) for the web version | Log "„Die Bambusspur“"; branch `feat/bamboo-trail`; PD-101 |
 | Chapter „Rechnen mit Bambus“, nineteen more puzzles, criterion „Kein Bambus auf Feld“ | Done (2026-12-09) for the web version | Log "„Rechnen mit Bambus“ and nineteen puzzles"; branch `feat/pd-102-more-puzzles`; PD-102, ADR-149 |
-| Release `1.0.0-rc.2` with a new `pandomat-web.zip` | Prepared (2026-12-09); the tag `v1.0.0-rc.2` follows the merge | Log "Release 1.0.0-rc.2"; branch `chore/release-1.0.0-rc.2`; ADR-079, ADR-127 |
+| Release `1.0.0-rc.2` with a new `pandomat-web.zip` | Done (2026-12-09): release `v1.0.0-rc.2`, marked latest | Log "Release 1.0.0-rc.2"; branch `chore/release-1.0.0-rc.2`; ADR-079, ADR-127 |
 | M8 Android | Postponed (decision of the project owner, 2026-11-25) | – |
 
 ## Log
@@ -76,6 +76,8 @@ Milestones as defined in [`roadmap.md`](roadmap.md) (M0–M7). After every actua
 **What changed:** version `1.0.0-rc.2` in `package.json`, not `1.0.0`: the manual accessibility review of ADR-079 is still open (history line added there). Release notes: the "Unreleased" changes become the section `1.0.0-rc.2`. The changes that the first download already contained get their own heading "1.0.0-rc.1 – download package", found from the release notes at the tag `v1.0.0-rc.1`. README and CONTRIBUTING name the new version. The database version is unchanged (1) and level ids are stable, so progress from `1.0.0-rc.1` stays. No screenshot shows the version.
 
 **Verification (Windows 11):** `pnpm build && pnpm package:web` staged „Pandomat 1.0.0-rc.2“ with the starters, `app/` and the licenses. `tests/tools/package-web.test.ts`, `tests/spec/deployment.test.ts` and the version tests: 26 passed, 1 skipped (the execute bit, Linux/macOS only). After the merge, the tag `v1.0.0-rc.2` runs `release.yml`.
+
+**Released:** the tag `v1.0.0-rc.2` on the merge commit ran `release.yml` green (run 48348383502); the main run of the merge, with the Cloudflare closed test, was green as well (run 48348365406). The release „Pandomat v1.0.0-rc.2“ is marked latest. `pandomat-web.zip` (1.1 MB) downloaded anonymously from the `latest` link. Its `LIESMICH.txt` names `1.0.0-rc.2`, the app bundle contains „Rechnen mit Bambus“, and the `.command` starter keeps its execute bit. Its `serve.ps1` served `index.html` and `sw.js` with the right MIME types on Windows 11.
 
 ### 2026-12-09 – „Rechnen mit Bambus“ and nineteen puzzles (PD-102)
 
