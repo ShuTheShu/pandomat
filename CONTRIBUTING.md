@@ -1,6 +1,6 @@
 # Contributing
 
-Pandomat is a working web app (release candidate `1.0.0-rc.1`); Android is postponed. Contributions must follow the [binding product decisions](docs/specification/accepted-product-decisions.md) and [semantics](docs/specification/game-semantics.md).
+Pandomat is a working web app (release candidate `1.0.0-rc.2`); Android is postponed. Contributions must follow the [binding product decisions](docs/specification/accepted-product-decisions.md) and [semantics](docs/specification/game-semantics.md).
 
 - Set up with [`docs/development/environment.md`](docs/development/environment.md); run `pnpm check` before every commit, and `pnpm test:coverage`, `pnpm build` and `pnpm test:e2e` before a pull request ([`docs/testing.md`](docs/testing.md)).
 
